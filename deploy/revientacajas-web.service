@@ -1,0 +1,38 @@
+# Terminal web (ttyd) que abre una partida de Revientacajas por cada visitante.
+# Solo escucha en la propia máquina; Cloudflare Tunnel lo publica en Internet.
+[Unit]
+Description=Revientacajas en el navegador (ttyd)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=juego
+Group=juego
+ExecStart=/usr/bin/ttyd \
+    --port 7681 \
+    --interface lo \
+    --writable \
+    --max-clients 40 \
+    --client-option titleFixed=Revientacajas \
+    --client-option fontSize=17 \
+    --client-option disableLeaveAlert=true \
+    /usr/local/bin/revientacajas
+Restart=always
+RestartSec=2
+
+# Aislamiento: el juego no puede escribir en el sistema ni ganar privilegios.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryMax=300M
+TasksMax=200
+
+[Install]
+WantedBy=multi-user.target
