@@ -55,11 +55,19 @@ cargo build --release --manifest-path "$DIR_CODIGO/Cargo.toml"
 install -m 755 "$DIR_CODIGO/target/release/revientacajas" /usr/local/bin/revientacajas
 
 echo "==> Servicio de terminal web (ttyd)"
+# El paquete ttyd de Ubuntu trae su propio servicio, que ofrece una
+# pantalla de inicio de sesión del sistema en el puerto 7681. Lo apagamos
+# y bloqueamos: nunca debe quedar expuesto, y además ocupa nuestro puerto.
+systemctl disable --now ttyd 2>/dev/null || true
+systemctl mask ttyd
 install -m 644 "$DIR_CODIGO/deploy/revientacajas-web.service" /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable --now revientacajas-web
 systemctl restart revientacajas-web
 
-echo "==> Listo. Comprobación local:"
-sleep 1
-curl -s -o /dev/null -w "ttyd responde con HTTP %{http_code}\n" http://127.0.0.1:7681/
+echo "==> Comprobación"
+sleep 2
+systemctl is-active revientacajas-web
+sudo -u juego /usr/local/bin/revientacajas < /dev/null | grep -q "R E V I E N T A C A J A S" \
+    && echo "El juego arranca correctamente con el usuario 'juego'."
+echo "Listo. Falta publicarlo con Cloudflare Tunnel (ver deploy/README.md)."

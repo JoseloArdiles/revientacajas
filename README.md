@@ -15,6 +15,9 @@ pistas:
 Si se te acaban los intentos, salta la alarma. Con el botín compras herramientas en
 el mercado negro (estetoscopios y silenciadores) para las cajas más difíciles.
 
+**Juega online:** https://revientacajas.joseardiles.online
+(cómo está publicado: [deploy/README.md](deploy/README.md))
+
 ---
 
 ## Paso 0: juega primero
