@@ -1,0 +1,59 @@
+# Registro de créditos y licencias de los recursos de terceros.
+# Copiado de la prueba de arte (docs/plan/arte/CREDITOS.toml) en el spike S6, con las rutas nuevas.
+# `cargo xtask creditos` (pendiente) generará a partir de él:
+#   - app/static/creditos.json  (la pantalla «Créditos» del juego)
+#   - CREDITS.md en la raíz     (para quien lea el repositorio)
+# y CI falla si un archivo publicado no tiene entrada aquí ni está marcado como propio.
+#
+# Campos:
+#   id          identificador estable (kebab-case, ASCII)
+#   titulo      nombre de la obra tal como la publica su autor
+#   autor       persona o estudio, como pide la licencia
+#   licencia    identificador SPDX (CC0-1.0, CC-BY-4.0, OFL-1.1, ...)
+#   origen      URL de la ficha original (la página, no el enlace de descarga)
+#   consultado  fecha en que se comprobó la licencia en la ficha (AAAA-MM-DD)
+#   cambios     qué se ha modificado (obligatorio en CC BY si hay cambios)
+#   usado_en    rutas o patrones de los archivos publicados que derivan de esta obra
+#   atribucion  texto exacto que se muestra en la pantalla de créditos (si la licencia lo pide)
+
+[[obra]]
+id = "hdri-studio-small-01"
+titulo = "Studio Small 01 (versión de 1K incluida en Blender como studio.exr)"
+autor = "Greg Zaal (Poly Haven)"
+licencia = "CC0-1.0"
+origen = "https://polyhaven.com/a/studio_small_01"
+consultado = "2026-12-16"
+cambios = "Teñido con la paleta y usado solo como iluminación y reflejos; no aparece en imagen."
+usado_en = ["arte/blender/biblioteca/herrumbre.blend", "app/static/arte/caja-fuerte/*"]
+atribucion = ""  # CC0: no exige atribución; se lista por cortesía y trazabilidad
+nota = "El license.txt de Blender 5.2 dice «Probably studio_small_01»: confirmar el original antes de publicar."
+
+[[obra]]
+id = "fuente-georgia-solo-prueba"
+titulo = "Georgia Bold (fuente del sistema de Windows)"
+autor = "Matthew Carter (Microsoft)"
+licencia = "LicenseRef-Microsoft-fuente-del-sistema"
+origen = "C:/Windows/Fonts/georgiab.ttf"
+consultado = "2026-12-16"
+cambios = "Rasterizada en los números del dial y en la placa de la caja fuerte."
+usado_en = ["app/static/arte/caja-fuerte/*"]
+atribucion = ""
+nota = "SOLO PRUEBA. construir_caja_fuerte.py usa Besley (OFL-1.1) en cuanto esté en arte/fuentes/; hasta entonces cae en Georgia. No se distribuye el archivo de fuente."
+
+[[obra]]
+id = "sonido-cerradura-boveda-v6"
+titulo = "Bank Vault Combination Lock Sound - V6"
+autor = "Pixeliota"
+licencia = "CC0-1.0"
+origen = "https://freesound.org/people/Pixeliota/sounds/678254/"
+consultado = "2026-12-16"
+cambios = ""
+usado_en = []   # candidato: aún no se usa en ningún archivo publicado
+atribucion = ""
+nota = "Candidato para dial_trinquete y cerca_cae. Escuchar y recortar antes de aceptarlo."
+
+[[propio]]
+# Todo lo que se produce en el proyecto. La licencia la decide el usuario (ver arquitectura §7.1, R15).
+patrones = ["arte/scripts/**", "arte/recetas/**", "arte/blender/**", "arte/svg/**", "app/static/arte/**", "app/src/lib/caja/dial.svg"]
+licencia = "PENDIENTE"   # recomendación: CC-BY-SA-4.0 para arte y audio; MIT o Apache-2.0 para los scripts
+autor = "Revientacajas (proyecto)"
