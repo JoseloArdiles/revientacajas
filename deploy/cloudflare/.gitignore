@@ -1,0 +1,5 @@
+# Estado local de wrangler dev: no se versiona.
+.wrangler/
+node_modules/
+# La copia con las URL de versión encendidas la genera web-vista-previa.yml.
+wrangler.encendida.jsonc

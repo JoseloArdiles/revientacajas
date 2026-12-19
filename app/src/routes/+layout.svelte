@@ -10,6 +10,7 @@
 	import { onMount, type Snippet } from 'svelte';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { interceptarEnlacesExternos } from '#lib/plataforma.ts';
+	import { iniciarSinConexion } from '#lib/sin-conexion.ts';
 
 	let { children }: { children: Snippet } = $props();
 
@@ -20,6 +21,10 @@
 	// En el escritorio, los enlaces externos se abren en el navegador del sistema y nunca dentro
 	// de la ventana del juego (plan 6.10.3, spike S9). En la web no hace nada.
 	onMount(() => interceptarEnlacesExternos());
+
+	// El service worker solo en las compilaciones web con la bandera (spike S7); sin ella, se
+	// retira el que hubiera. Nunca en el escritorio ni en `npm run dev`.
+	onMount(() => iniciarSinConexion());
 </script>
 
 {@render children()}

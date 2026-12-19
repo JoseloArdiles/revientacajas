@@ -17,7 +17,195 @@ arquitectura con estos datos.
 | S10. Taller ampliado | **Superado** en el equipo de desarrollo y en Windows Sandbox sin Build Tools (9 de 9 criterios): arnés propio de `#[test]` con los tres casos de `should_panic`, carpeta de solo lectura, `win.ini` con «Operation not permitted», tu cerradura por tuberías, etapa 05 con `azar`, varios archivos y biblioteca más binario. Programa del instalador: 21,6 MB (unos 23,7 MB cuando la app use el arnés propio) | 19-12-2026 |
 | S6. Arte y apertura | **Superado** en las pruebas automáticas: capa frontal de 19,3 KB, apertura de 458 KB a 2x, los 24 fotogramas listos en 78 a 307 ms (Chromium y Firefox) y sin fotogramas saltados, axe sin violaciones de noche y de día. Biblioteca de materiales y luces, receta, anclajes, conversión y reproductor. Falta que apruebes el aspecto ([guía](s6-revision.md)), Safari de verdad y un móvil | 19-12-2026 |
 | S11. Regresión visual y tipografía | **Superado** en el equipo, dentro de la imagen oficial de Playwright con Docker: la misma captura 10 veces seguidas da 0 píxeles de diferencia (130 de 130 con tolerancia 0, y 100 de 100 en una réplica limpia del trabajo nuevo de la CI); Archivo y Besley pesan 82,8 KB de 90 y Recursive 39,0 KB de 40, con ejes recortados (el plan B); el cero lleva barra siempre. Las capturas han cazado un fallo de la lámina de S3. Falta que apruebes la tipografía ([guía](s11-revision.md)) y ver el trabajo nuevo en la CI | 19-12-2026 |
-| S7 y S12 | Sin empezar | |
+| S7. Despliegue | **Medido en local; la parte desplegada está pendiente.** Con `wrangler dev` y la configuración real, en Chromium, Firefox y WebKit: enlace profundo, cero violaciones de CSP y cero errores en la consola, **cero peticiones a otros orígenes** (de 183 a 290 por recorrido), sin conexión tras la primera visita (58 archivos precargados), Opus en WebM elegido y reproducido en Chromium y Firefox, AVIF de 10 bits en Chromium y Firefox. Lighthouse de accesibilidad 100; LCP de 3,6 s con el 4G simulado de Lighthouse (en local). Faltan la URL de versión en Cloudflare (crear, subir, encender, probar, apagar) y Safari de verdad ([guía](s7-prueba-safari.md)) | 19-12-2026 |
+| S12 | Sin empezar | |
+
+---
+
+## S7. Despliegue
+
+**Rama:** `h0/s7-despliegue`. **Dónde se midió:** en el equipo de desarrollo (Windows 11 Pro), con
+Node 24.22.1, Playwright 1.66.0 (Chromium 1259, Firefox y WebKit de Playwright), `wrangler` 4.173.1
+(`wrangler dev`, sin *token* ni cuenta) y Lighthouse 13.9.1 con el Chromium de Playwright. **Nada
+se ha desplegado**: todo lo de esta sección es **en local**, contra `wrangler dev` con
+`deploy/cloudflare/wrangler.jsonc` y el `_headers` de verdad. La fase desplegada (la URL de versión
+en Cloudflare y Safari en un iPhone o un Mac) está pendiente y tiene sus pasos al final.
+
+### Qué se ha construido
+
+| Pieza | Dónde | Qué hace |
+|---|---|---|
+| Configuración del Worker | `deploy/cloudflare/wrangler.jsonc` | El estado «antes del cambio» de 6.11.1: archivos estáticos sin código de Worker, `not_found_handling: "single-page-application"`, `workers_dev: false` y `preview_urls: false`. Sin rutas, sin dominio |
+| Wrangler fijado | `deploy/cloudflare/package.json` y `package-lock.json` | `wrangler` **4.173.1**, versión exacta. Es la más reciente con más de 7 días publicada (la última, 4.176.0, salió el 17-12-2026), como el `cooldown` de Dependabot de 6.11.4 |
+| Comprobaciones antes de usar el *token* | `deploy/cloudflare/comprobar-estado-antes.sh` y `comprobar-artefacto.sh` | La primera falla si `wrangler.jsonc` declara rutas, `custom_domain`, un nombre de `joseardiles.online`, `main` o `build`, o si `workers_dev` o `preview_urls` no están en `false`. La segunda falla si el artefacto no trae `index.html` o un `_headers` sellado, o si trae `_worker.js`, `_routes.json`, `_redirects`, `.assetsignore` o enlaces simbólicos |
+| Cabeceras | `app/static/_headers` | La CSP de 6.11.1 **con `script-src` y `style-src`** (ver «Lo que el plan tiene que ajustar», 1), `nosniff`, `Referrer-Policy`, `Permissions-Policy` y la caché de cada tipo. El manifiesto del arte y `/service-worker.js`, sin caché larga |
+| Sellado de la CSP | `app/scripts/sellar-cabeceras.mjs`, dentro de `npm run build` | Copia a la cabecera los *hashes* del script de arranque que SvelteKit pone en su `<meta>`. Falla si falta la `<meta>`, si un script en línea no tiene su *hash* o si la cabecera y la `<meta>` no dicen lo mismo |
+| CSP de SvelteKit | `app/vite.config.ts` | `csp: { mode: 'hash', directives: { 'script-src': ['self', 'wasm-unsafe-eval'], 'style-src': ['self', 'unsafe-inline'] } }`, como dice el plan |
+| *Service worker* | `app/src/service-worker/index.ts` (con su `tsconfig.json`) | El de SvelteKit, sin Workbox. Precarga la interfaz, el WASM, las fuentes, el contenido y la página; el arte, el audio y los distritos con *hash*, caché primero y se guardan al pasar; las páginas, red primero con la SPA de respaldo. **Lista blanca** de prefijos: lo demás no se intercepta y el archivo no nombra la ruta de los datos de uso. No guarda nunca HTML con el nombre de otro archivo y corta trozos (206) para los `<audio>` de Safari |
+| Quién lo registra | `app/src/lib/sin-conexion.ts`, desde `+layout.svelte` | Solo con la bandera `VITE_SERVICE_WORKER=si`; nunca en el escritorio ni en `npm run dev`. Sin la bandera (la compilación de publicación de H1) da de baja cualquier *service worker* del origen y borra sus cachés: es la «versión que se retira sola» de 6.11.1 |
+| Diagnóstico | `app/src/routes/dev/despliegue/` y `app/static/dev/s7.webmanifest` | Estado del *service worker* y sus cachés, la «partida de prueba» en IndexedDB y localStorage, `persist()`, si se abrió desde la pantalla de inicio, el audio (Opus en WebM con AAC de respaldo) y el AVIF de 10 bits. Un resumen para copiar. Solo en compilaciones de desarrollo, como las otras `/dev` |
+| Muestras | `app/static/audio/prueba/` y la carpeta de la página | `tic_dial` de `docs/plan/arte/audio-prueba/` en Opus/WebM y AAC/M4A, con el *hash* en el nombre (2,6 KB); `avif10_noche.avif` de `docs/plan/arte/pruebas/` |
+| Pruebas | `app/playwright.despliegue.config.ts`, `app/test/despliegue/despliegue.spec.ts`, `npm run e2e:despliegue` | Contra `REVIENTACAJAS_URL_BASE` o, sin ella, contra `wrangler dev` (compila con la bandera y sella). También en la CI: dos pasos nuevos al final del trabajo «Web» |
+| Flujos | `.github/workflows/web-vista-previa.yml` y `web.yml` | Ver abajo. Acciones fijadas por SHA, permisos mínimos, `persist-credentials: false`; `actionlint` 1.7.12 y `zizmor` 1.33.1 sin avisos |
+| Guía de Safari | `docs/plan/spikes/s7-prueba-safari.md` | La prueba de 6.5.7 en un iPhone o un Mac |
+
+**`web-vista-previa.yml`** (solo `workflow_dispatch`, solo desde `main`) tiene una entrada `accion`:
+
+| Acción | Trabajos | Qué hace |
+|---|---|---|
+| `compilar` | `compilar` (sin secretos) | Deja el artefacto `web` para probarlo en local |
+| `crear` | `compilar` y `crear` (entorno `vista-previa`) | El primer despliegue: `wrangler deploy` de la compilación de publicación con el estado «antes». El Worker existe y no responde en ninguna dirección |
+| `subir` | `compilar` y `subir` (entorno `vista-previa`) | `wrangler versions upload --preview-alias <alias>-<sufijo>`. El sufijo (8 hexadecimales) se genera en el trabajo y se enmascara; la salida de wrangler no se imprime |
+| `encender` | `interruptor` (entorno `vista-previa`) | `wrangler triggers deploy` con una copia de `wrangler.jsonc` que solo cambia `preview_urls` a `true` (el flujo comprueba que cambia una sola línea) |
+| `apagar` | `interruptor` (entorno `vista-previa`) | `wrangler triggers deploy` con `wrangler.jsonc` tal cual (`preview_urls: false`) |
+
+`compilacion: desarrollo` compila con `--mode desarrollo` (rutas `/dev`) y el *service worker*. El
+trabajo sin secretos puede compilar una PR (`pr`), sin escribir en la caché de Rust; los trabajos con
+*token* hacen *checkout* de `main`, instalan el wrangler fijado con `npm ci --ignore-scripts` y solo
+toman de la PR el artefacto. `web.yml` (a mano o con `web-v*`, entorno `produccion`) compila sin
+cachés y despliega; mientras dure el estado «antes» se para si `wrangler.jsonc` tiene rutas o dominio.
+
+### Criterios medidos
+
+| Criterio (tabla 6.13) | Resultado en local | ¿Cumple? |
+|---|---|---|
+| Un enlace profundo funciona | `/ajustes/aspecto` responde 200 y pinta Ajustes; `/plano` responde 200 y la web enseña su 404. En los 3 motores | Sí, en local |
+| Cero errores de CSP | Recorrido por `/` (respondiendo una rueda con el WASM), `/ajustes/aspecto`, `/dev/apertura` (girando la manivela), `/dev/editor` (CodeMirror), `/dev/lamina` y `/dev/despliegue`: **0** eventos `securitypolicyviolation` y **0** errores en la consola, en los 3 motores. La cabecera lleva los mismos *hashes* que la `<meta>` | Sí, en local |
+| Cero peticiones a otros orígenes | En ese recorrido, **0** de 290 (Chromium), 0 de 183 (Firefox) y 0 de 218 (WebKit), contando las del *service worker* | Sí, en local |
+| Funciona sin conexión tras la primera visita | 58 archivos en la caché de la versión. Con `context.setOffline(true)`: la portada recarga, el WASM responde una rueda, `/ajustes/aspecto` escrito a mano sale y `/dev/despliegue` dice «controla esta página». En los 3 motores | Sí, en local |
+| Opus en WebM suena, con AAC de respaldo en WebKit | Chromium y Firefox: `canPlayType` «probably» para los dos, eligen **Opus en WebM** y suena hasta el final. El WebKit de Playwright para Windows dice «probably» para los dos y no carga ninguno: no tiene reproductor de audio | Chromium y Firefox, sí; **Safari, pendiente** |
+| AVIF de 10 bits en Safari | Se descodifica en Chromium y Firefox (1600 × 1000). El WebKit de Playwright para Windows no trae AVIF (como en S6) | **Pendiente de Safari** |
+| Lighthouse de accesibilidad ≥ 95 | **100** en `/` y en `/ajustes/aspecto` (Lighthouse 13.9.1, móvil por defecto, contra `wrangler dev`) | Sí, en local |
+| Carga ≤ 4 s en 4G simulado | Lighthouse móvil (4G lento simulado, CPU ×4): **LCP 3,6 s**, FCP 0,9 s, TBT 20 ms, rendimiento 90 en `/`. Playwright por CDP, hasta que el núcleo está listo (la marca `nucleo-listo`) y con la CPU ×4: **1,55 s** con el 4G rápido de las DevTools y **5,3 s** con su 4G lento aplicado (562,5 ms de latencia por petición). 296 KB transferidos (brotli de `wrangler dev`). Ver «Lo que el plan tiene que ajustar», 8 | Sí con el 4G de Lighthouse y el rápido; no con el lento aplicado. **En local**: falta medirlo contra Cloudflare |
+| Una URL de versión con alias abre la web encendida y deja de responder apagada | En local solo se comprueba la comprobación: `wrangler dev` sí sirve la web y un puerto cerrado no | **Pendiente de la fase desplegada** |
+| Safari: la partida tras 7 días, con y sin `persist()`, y en la pantalla de inicio | [Guía](s7-prueba-safari.md) y la página `/dev/despliegue` | **Pendiente** (te toca, si tienes iPhone o Mac) |
+
+Además: `npm run e2e:despliegue -- --repeat-each=3` pasa 57 de 57 (24 saltadas a propósito: lo que
+solo se mide una vez o solo en Chromium); también sin `app/static/contenido` (como en la CI). Las
+pruebas que ya había siguen pasando con la CSP nueva: `npm run e2e`, **220 pasan** y 6 se saltan;
+`npm run check` sin avisos (ahora también comprueba el *service worker* con `tsc`);
+`cargo xtask tokens --comprobar`, `cargo xtask fuentes` (82,8 KB de 90 y 39,0 KB de 40) y
+`medir-editor.mjs` (140,7 KB de 160). **La app de escritorio** con la `<meta>` de la CSP dentro:
+compilada en depuración (`tauri build --debug --no-bundle --features depuracion-remota`, sin
+publicación), las 6 pruebas de humo de S9 pasan; no registra el *service worker*. `wrangler deploy
+--dry-run`, `versions upload --dry-run` y `triggers deploy --dry-run` leen la configuración sin
+errores; el último dice «No targets to deploy»: no hay rutas que tocar.
+
+### Lo que queda para la fase desplegada
+
+Desde `main`, después de fusionar (con la etiqueta `seguridad-revisada`: la PR toca `deploy/**` y
+`.github/workflows/*`). Cada trabajo con *token* espera tu aprobación en el entorno `vista-previa`:
+
+1. **Crear el Worker sin dirección** (una vez):
+   `gh workflow run web-vista-previa.yml --ref main -f accion=crear -f compilacion=publicacion`.
+   Apruebas `crear`. Comprueba en el panel que `revientacajas` existe sin rutas ni dominios y con
+   `workers.dev` y las URL de versión apagadas.
+2. **Subir la versión de la prueba:**
+   `gh workflow run web-vista-previa.yml --ref main -f accion=subir -f alias=s7 -f compilacion=desarrollo`.
+   Apruebas `subir`. (Para Safari, también `-f alias=s7-safari` y `-f alias=s7-persist`.)
+3. **Encender:** `gh workflow run web-vista-previa.yml --ref main -f accion=encender`. Apruebas
+   `interruptor`. Copia del panel la dirección completa (*Deployments*, la versión con el alias).
+4. **Probar** desde `app/` (PowerShell), con `cargo xtask wasm` y `npm ci` hechos y los navegadores
+   de Playwright instalados:
+   `$env:REVIENTACAJAS_URL_BASE = "https://s7-<sufijo>-revientacajas.<cuenta>.workers.dev"; npm run e2e:despliegue`.
+   Apunta las anotaciones (peticiones, 4G, `x-robots-tag`). Si quieres, Lighthouse (comando en
+   «Cómo probarlo»). Y el día 0 de la guía de Safari.
+5. **Apagar:** `gh workflow run web-vista-previa.yml --ref main -f accion=apagar`. Apruebas.
+6. **Comprobar que deja de responder:**
+   `$env:REVIENTACAJAS_URL_APAGADA = $env:REVIENTACAJAS_URL_BASE; npm run e2e:despliegue -- -g "apagada" --project=chromium`.
+   Apunta lo que responde Cloudflare (la anotación `apagada`).
+7. **Safari, día 8 o después:** encender (3), la guía, apagar (5).
+
+**Si algo sale mal:** `accion=apagar` deja las URL de versión apagadas; si el apagado fallara, en el
+panel: *Workers & Pages > revientacajas > Settings > Domains & Routes*, desactivar *Preview URLs* [sin verificar: el nombre exacto en el panel].
+Como último recurso, borrar el Worker `revientacajas` en el panel: no tiene rutas ni dominio, así que
+**`revientacajas.joseardiles.online` no se entera** (sigue sirviendo el juego de terminal por el
+túnel; ningún paso toca el DNS ni las rutas, y el *token* de `vista-previa` no podría). En el
+repositorio, revertir el *commit* de la PR.
+
+### Lo que el plan tiene que ajustar
+
+1. **La CSP de `_headers` de 6.11.1 rompe la web.** Sin `script-src`, la cabecera cae en
+   `default-src 'self'`, y el navegador aplica la cabecera y la `<meta>` a la vez: bloquea el script
+   de arranque de SvelteKit (en línea), WebAssembly (`'wasm-unsafe-eval'`) y los estilos en línea. La
+   cabecera necesita `script-src 'self' 'wasm-unsafe-eval'` con los *hashes* y `style-src 'self'
+   'unsafe-inline'`. Como el *hash* cambia en cada compilación (el script lleva la versión), lo pone
+   `scripts/sellar-cabeceras.mjs` dentro de `npm run build`. Una compilación sin sellar no arranca:
+   `comprobar-artefacto.sh` la para antes de subirla.
+2. **`/arte/*` inmutable atrapa `manifiesto.json`**, que no lleva *hash*: quedaría un año en la
+   caché. Se añade `/arte/:carpeta/manifiesto.json` con `no-cache`. Lo mismo valdrá para los
+   manifiestos de cada parada y del audio.
+3. **El respaldo de la SPA responde 200 con `index.html` a cualquier archivo que no existe** (un
+   arte, un JSON), también a peticiones que no son navegaciones (comprobado con `wrangler dev`; en
+   Cloudflare, [sin verificar]). El *service worker* no guarda HTML con el nombre de otro archivo, y
+   la web debería mirar el `content-type` antes de leer un JSON.
+4. **SvelteKit 3 cambió el *service worker*:** va en `src/service-worker/index.ts` con su propio
+   `tsconfig.json` (`$app/tsconfig/service-worker`), y los módulos son `$app/manifest` (`immutable`,
+   `assets`), `$app/env` (`version`) y `$app/service-worker` (`self`), no `$service-worker`.
+   `svelte-check` no lo mira: `npm run check` añade `tsc -p src/service-worker`.
+5. **H1 sin *service worker*, pero con el código dentro.** La bandera `VITE_SERVICE_WORKER=si` lo
+   enciende (S7, compilación `desarrollo`); la de publicación va sin ella y, al cargar, da de baja
+   cualquier *service worker* del origen. La «versión que se retira sola» vive en la página, no en
+   el *service worker*: funciona porque las páginas van siempre red primero, así que el HTML de una
+   vuelta atrás llega. AP19 (H2) solo tiene que poner la bandera en `web.yml`.
+6. **Cómo se encienden y se apagan las URL de versión** (6.11.1 lo dejaba [sin verificar]):
+   `wrangler versions upload` no cambia el ajuste; `wrangler triggers deploy` sí, con `preview_urls`
+   explícito, y con esta configuración no toca nada más (en el *dry run*: «No targets»). Wrangler
+   4.173.1 lo marca como experimental. Que el *token* de solo *Workers Scripts: Edit* baste para ese
+   ajuste y para `versions upload` está [sin verificar] hasta la fase desplegada. Al encender se
+   encienden **todos** los alias guardados (hasta 1000), no solo el de la prueba: más razón para el
+   sufijo enmascarado.
+7. **El primer despliegue.** Si `versions upload` puede crear el Worker está [sin verificar]; para no
+   depender de ello, `crear` hace un `wrangler deploy` en `vista-previa` con la compilación de
+   publicación. La tabla de «Las versiones internas» dice que el Worker lo despliega `web.yml`: el
+   plan tiene que decir si ese primer despliegue va por `vista-previa` (así se ha hecho) o por
+   `produccion`.
+8. **«4G» necesita definición.** Con el 4G simulado de Lighthouse (móvil, el de serie) el LCP de
+   `/` es 3,6 s; midiendo hasta que el núcleo está listo con el 4G lento aplicado por las DevTools
+   (562,5 ms por petición) salen 5,3 s, y con el 4G rápido, 1,55 s. Propuesta: el criterio es el LCP
+   de Lighthouse móvil y la marca `nucleo-listo` con el 4G rápido y la CPU ×4. Todo es en local, sin
+   la latencia real de Cloudflare: falta medirlo desplegado.
+9. **La prueba de Safari no cabe en «1 día»:** necesita 7 días de uso de Safari entre dos visitas, y
+   cada variante (sin `persist()`, con `persist()`) es un origen distinto, así que son dos alias. Las
+   URL de versión se encienden dos veces (día 0 y día 8).
+10. **El `manifest.webmanifest` de 6.5.7 no existe todavía.** La prueba de la pantalla de inicio usa
+    uno propio, solo en `/dev/despliegue` (`/dev/s7.webmanifest`, con el icono de la app de
+    escritorio). El de verdad (nombre, iconos, colores) es una tarea de la interfaz.
+11. **Dependabot** necesita una entrada para `deploy/cloudflare` (npm), que tiene su propio
+    `package-lock.json`, como proponía 6.11.5.
+12. **`web.yml` no usa cachés** (ni la de Rust ni la de npm): `zizmor` las marca como
+    envenenamiento de caché en un flujo que publica. Compila más despacio que la CI.
+13. **Los flujos nuevos fijan las acciones por SHA; `ci.yml` todavía no** (usa `@v4`). Y el trabajo
+    `sensibles` de 6.11.4 no existe todavía: esta PR toca `deploy/**` y `.github/workflows/*`.
+14. **Las muestras de S7 van en todas las compilaciones** (`static/audio/prueba/`, 2,6 KB, y
+    `static/dev/s7.webmanifest`): lo que hay en `static/` no se puede dejar fuera de la de
+    publicación. Se pueden borrar cuando termine la fase desplegada de S7.
+15. **El WebKit de Playwright para Windows no reproduce audio** aunque `canPlayType` diga «probably»
+    para Opus y AAC: el audio de WebKit solo se puede medir en Safari.
+
+### Cómo probarlo en tu equipo
+
+Las pruebas del despliegue, en local (sin *token*):
+
+```powershell
+cargo xtask wasm
+cargo xtask contenido
+cd deploy/cloudflare
+npm ci --ignore-scripts
+cd ../../app
+npm ci
+npm run e2e:despliegue
+npm run build   # deja app/build con la compilación de publicación otra vez
+```
+
+Para mirarlo a mano: `npm run build` en `app/` y, en `deploy/cloudflare`,
+`npx wrangler dev --config wrangler.jsonc`; abre <http://localhost:8787/>. Lighthouse (no está en
+las dependencias; con el Chromium de Playwright):
+
+```powershell
+$env:CHROME_PATH = (node -e "console.log(require('@playwright/test').chromium.executablePath())")
+npx lighthouse@13.9.1 http://localhost:8787/ --only-categories=accessibility,performance --chrome-flags="--headless=new" --view
+```
 
 ---
 

@@ -134,6 +134,14 @@ jobs:
       - name: Pruebas del editor, la lámina y el tema (Playwright y axe en Chromium, Firefox y WebKit)
         run: npm run e2e
         working-directory: app
+      - name: Wrangler fijado (deploy/cloudflare/package-lock.json), sin token
+        run: npm ci --ignore-scripts
+        working-directory: deploy/cloudflare
+      - name: "Pruebas del despliegue con wrangler dev: CSP, otros orígenes, sin conexión, enlace profundo (S7)"
+        run: npm run e2e:despliegue
+        working-directory: app
+        env:
+          WRANGLER_SEND_METRICS: "false"
       - name: Guardar las trazas de Playwright si algo falla
         if: failure()
         uses: actions/upload-artifact@v4

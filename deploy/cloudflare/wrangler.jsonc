@@ -1,0 +1,31 @@
+// deploy/cloudflare/wrangler.jsonc
+//
+// La web en Cloudflare Workers con archivos estáticos, sin código de Worker (plan maestro 6.11.1).
+// Estado «antes del cambio»: desde S7 hasta el día de publicar la v0.1.0. El Worker existe pero no
+// tiene ninguna dirección: ni rutas, ni dominio, ni workers.dev.
+//
+// Este archivo es sensible (6.11.4): una PR que lo cambie necesita la etiqueta
+// `seguridad-revisada`. Los estados del día del cambio (con `routes`) y de la limpieza (con
+// `custom_domain`) NO se escriben aquí antes de tiempo (6.11.5, «wrangler.jsonc y los flujos»).
+//
+// Las URL de versión (`<alias>-revientacajas.<cuenta>.workers.dev`) solo se encienden durante una
+// prueba técnica sin personas: el flujo `web-vista-previa.yml` (acción `encender`) aplica una copia
+// de este archivo con `preview_urls: true` y la acción `apagar` vuelve a aplicar este tal cual.
+// `preview_urls` explícito manda sobre `workers_dev` (hecho 14 de 6.11.5).
+//
+// En local, sin token: `npx wrangler dev --config wrangler.jsonc` desde esta carpeta, con la web
+// ya compilada en app/build (`npm run build` en app/).
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "revientacajas",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "../../app/build",
+    // Los enlaces profundos (/plano, /ajustes/aspecto...) devuelven index.html con un 200.
+    "not_found_handling": "single-page-application"
+  },
+  // Sin dirección pública en revientacajas.<cuenta>.workers.dev [usuario FP14].
+  "workers_dev": false,
+  // URL de versión apagadas; se encienden solo durante una prueba técnica sin personas.
+  "preview_urls": false
+}

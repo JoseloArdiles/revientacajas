@@ -1,0 +1,10 @@
+{
+	"name": "Revientacajas (prueba S7)",
+	"short_name": "Prueba S7",
+	"description": "Solo para la prueba de Safari del spike S7: abre el diagnóstico del despliegue.",
+	"start_url": "/dev/despliegue",
+	"scope": "/",
+	"display": "standalone",
+	"background_color": "#16332C",
+	"theme_color": "#16332C"
+}
