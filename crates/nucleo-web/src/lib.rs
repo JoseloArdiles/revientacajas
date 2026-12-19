@@ -4,8 +4,11 @@
 //! `VistaPartida`...) se generan en TypeScript con `tsify`: si alguien cambia un campo en Rust y
 //! olvida la interfaz, `svelte-check` falla (plan maestro 6.5.2).
 //!
-//! La interfaz usa una sola clase, `Motor`, y su puerta `despachar(accion, ahora)`.
+//! La interfaz usa una sola clase, `Motor`, y su puerta `despachar(accion, ahora)`. Las láminas
+//! (spike S3) entran por `guion_resuelto(id, ancho)`: el guion ya resuelto por el motor de memoria,
+//! cada paso con su escena, su disposición y su error si lo hay.
 
+use memoria::{Guion, GuionResuelto};
 use nucleo::{Accion, Catalogo, Partida, Resultado, VistaPartida};
 use tsify::{Ts, Tsify};
 use wasm_bindgen::prelude::*;
@@ -48,4 +51,30 @@ impl Motor {
 #[wasm_bindgen]
 pub fn version_nucleo() -> String {
     env!("CARGO_PKG_VERSION").to_string()
+}
+
+/// Los guiones de las láminas, en JSON. Los genera `build.rs` desde `crates/memoria/guiones/`.
+const GUIONES: &str = include_str!(concat!(env!("OUT_DIR"), "/guiones.json"));
+
+fn guiones() -> Result<Vec<Guion>, JsError> {
+    serde_json::from_str(GUIONES).map_err(|e| JsError::new(&format!("guiones ilegibles: {e}")))
+}
+
+/// Los identificadores de los guiones que hay: `["G05-mover-string", ...]`.
+#[wasm_bindgen]
+pub fn guiones_disponibles() -> Result<Vec<String>, JsError> {
+    Ok(guiones()?.into_iter().map(|g| g.id).collect())
+}
+
+/// «El guion X resuelto» para una lámina de `ancho` unidades (480 en escritorio, 320 en móvil):
+/// cada paso con su escena, su disposición y su error si lo hay (plan 6.9.9).
+#[wasm_bindgen]
+pub fn guion_resuelto(id: &str, ancho: i32) -> Result<Ts<GuionResuelto>, JsError> {
+    let guion = guiones()?
+        .into_iter()
+        .find(|g| g.id == id)
+        .ok_or_else(|| JsError::new(&format!("no hay ningún guion «{id}»")))?;
+    let resuelto =
+        memoria::preparar(&guion, ancho).map_err(|e| JsError::new(&format!("{id}: {e}")))?;
+    Ok(resuelto.into_ts()?)
 }

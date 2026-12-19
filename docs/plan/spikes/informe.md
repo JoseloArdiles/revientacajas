@@ -10,8 +10,140 @@ arquitectura con estos datos.
 | S1. Esqueleto de punta a punta | **Superado** (CI en verde, PR #1 fusionada) | 19-12-2026 |
 | S2. Taller en un Windows limpio | **Superado** en Windows Sandbox (PR #2 fusionada) | 19-12-2026 |
 | S4. Editor | **Superado** en las pruebas automáticas (Chromium, Firefox, WebKit y WebView2) y en la prueba manual con teclado latinoamericano en Chromium. Quedan Firefox y la app de escritorio con teclado físico. PR #4 fusionada con la CI en verde | 19-12-2026 |
-| S5. Contenido | **Superado** en el equipo de desarrollo: Taplo marca los errores y la verificación caza los 3 retos mal etiquetados en 2 s. Falta verlo en VS Code y que la CI pase en GitHub | 19-12-2026 |
-| S3 y S6 a S12 | Sin empezar | |
+| S5. Contenido | **Superado**: Taplo marca los errores y la verificación caza los 3 retos mal etiquetados en 2 s. Falta verlo en VS Code. PR #3 fusionada con la CI en verde | 19-12-2026 |
+| S3. Motor didáctico | **Superado** en las pruebas automáticas: triple coherencia con rustc 1.100, instantáneas, Chromium, Firefox y WebKit, y 60 fps con la CPU frenada 4×. Quedan la prueba con NVDA y la CI en GitHub | 19-12-2026 |
+| S6 a S12 | Sin empezar | |
+
+---
+
+## S3. Motor didáctico
+
+**Rama:** `h0/s3-memoria`. **Dónde se midió:** en el equipo de desarrollo (Windows 11 Pro, Rust
+1.100.0, Node 24.22.1), con el taller de S2 compilando con el `rustc` 1.100.0 de verdad, y con
+Playwright 1.66.0 y sus navegadores (Chromium, Firefox y WebKit). La guía de la prueba con NVDA
+está en [`s3-prueba-nvda.md`](s3-prueba-nvda.md).
+
+### Qué se ha construido
+
+| Pieza | Dónde | Qué hace |
+|---|---|---|
+| Guion | `crates/memoria/src/guion.rs` | El formato de 6.9.11 con `serde`: pasos con operaciones (`entrar`, `abrir_ambito`, `cerrar_ambito`, `declarar`, `asignar`, `mover`, `copiar`, `clonar`, `prestar`, `usar`, `modificar` e `imprimir`), valores `{ texto = "oro" }`... Rechaza los campos y las operaciones desconocidos. `leer_toml` (con la *feature* `toml`) lee el TOML |
+| Escena | `escena.rs` | Mostrador con bandejas y ámbitos, consigna con taquillas, casilleros, llaves y pases con su cinta (`desde`, `ultimo_uso`). Cada pieza tiene un `id` que no cambia en toda la lámina |
+| Comprobador | `aplicar.rs` y `vidas.rs` | Dos pasadas, como pide 6.9.4: `vidas` calcula hasta qué paso vive cada pase (NLL: de la creación al último uso; el sombreado corta la vida) y `aplicar` comprueba y cambia la escena. Da E0382, E0384, E0499, E0502, E0505, E0506, E0596 y E0597 con su línea principal y sus relacionadas; E0381, sin verificar |
+| Resolver | `resolver.rs` | El guion entero: la escena de cada paso, el primer error y los pasos de «Lo que vendría después» (sin comprobar nada). Genera el **texto equivalente** de cada paso a partir de los cambios |
+| Disposición | `disponer.rs` | Coordenadas enteras a 480 (lado a lado) y 320 (una zona encima de otra), conectores de Bézier, halo y marcas del error (✕ y realce) |
+| Triple coherencia | `validar.rs` y `verificar.rs` | `validar`: forma, cobertura de líneas, ni `imprimir` en un programa que no compila, y que cada variable de un paso aparezca en su línea (con el *lexer* de `rustc`). `verificar`: guion = comprobador = `rustc`, con las líneas relacionadas |
+| Guiones | `crates/memoria/guiones/` | `G05-mover-string` (E0382) y `G06-dos-pases-de-obra`, el programa de R06.51 (E0499) |
+| Guion falso | `crates/memoria/tests/falsos/G06-dos-pases-falso.toml` | R06.51 con la línea 5 en `lineas_sin_paso` «porque solo escribe»: dice «compila», el comprobador le da la razón y `rustc` da E0499 |
+| Pruebas | `crates/memoria/tests/` | 6 instantáneas `insta` (escenas y disposición a 480 y 320 de los dos guiones), 13 programas comparados con `rustc`, el guion falso y propiedades con 2000 guiones al azar (generador propio) |
+| Taller | `crates/taller/src/compilar.rs` e `informe.rs` | `Diagnostico` trae ahora `relacionadas`: las líneas de las marcas `---` de `main.rs` |
+| Fachada | `crates/nucleo-web/` | `guion_resuelto(id, ancho)` y `guiones_disponibles()`, con tipos de `tsify`. `build.rs` pasa los guiones de TOML a JSON (y los valida) antes de compilar: el WASM no lleva lector de TOML |
+| Lámina | `app/src/lib/visual/` | `Lamina.svelte` (código, escenario, narración, ficha del Escribano, hipótesis y terminal), `Escenario.svelte` (el SVG, con animación por diferencias), `Manivela.svelte`, `Definiciones.svelte` (trama e iconos) y la piel `piel/herrumbre/Pieza.svelte`. `CodigoLeible` acepta `lineaActual` (flecha de latón y `aria-current="step"`) y `relacionadas` |
+| Banco de pruebas | `app/src/routes/dev/lamina/` | Guion, movimiento y modo de color. Da un 404 en la compilación de publicación |
+| Pruebas web | `app/test/e2e/lamina.spec.ts` y `lamina-rendimiento.spec.ts` | 7 pruebas en los tres navegadores y la medida de fotogramas en Chromium |
+| CI | `.github/workflows/ci.yml` | Trabajo nuevo «Láminas (motor de memoria y triple coherencia con rustc)»: `rustfmt`, `clippy -D warnings` y `cargo test -p memoria`. Las pruebas de Playwright van en el paso que ya existía en «Web» |
+
+### Qué cubre la prueba automática y qué no
+
+La triple coherencia se prueba de verdad: cada programa se compila con el taller y se compara lo que
+dice `rustc` (código, línea de la marca `^^^` y líneas de las marcas `---`) con lo que dicen el
+guion y el comprobador. En la CI no se puede saltar: si no hay taller, la prueba falla.
+
+NVDA no se puede automatizar. Playwright comprueba la mitad que sí: que la región `aria-live`
+(educada y atómica) cambia en cada paso con «Paso 2 de 5. Línea 2:» y la narración del guion (leída
+del propio TOML), que ese texto está en el árbol de accesibilidad, y que el dibujo es una imagen
+con su descripción completa. Queda oír qué dice NVDA de verdad: [`s3-prueba-nvda.md`](s3-prueba-nvda.md).
+
+### Criterios medidos
+
+| Criterio (tabla 6.13) | Resultado | ¿Cumple? |
+|---|---|---|
+| Instantáneas estables | 6 instantáneas de texto (escenas y disposición a 480 y 320) más una prueba de que dos resoluciones dan lo mismo. Coordenadas enteras: no dependen de cómo redondea cada máquina | Sí |
+| E0382 y E0499 donde los da `rustc`, con las mismas relacionadas | G05: E0382 en la línea 5, relacionadas 2 y 3, igual que `rustc`. G06: E0499 en la 4, relacionadas 3 y 5, igual. Además, los 11 programas del prototipo del plan y dos más: E0502 (dos), E0505, E0506, E0596, E0597, E0384, E0382 y tres que compilan. **13 de 13 iguales a `rustc` a la primera** | Sí |
+| La CI detecta un guion falso puesto a propósito | `verificar` lo rechaza: «el guion dice «compila», el comprobador de juguete dice «compila» y rustc dice «E0499 en la línea 4 (relacionadas: 3 y 5)»». La prueba exige ese mensaje | Sí en local. Falta ver la CI en GitHub |
+| 60 fps en un portátil modesto | Chromium con la CPU frenada 4×, solo: **60,0 fps** de media en las 10 transiciones de los dos guiones, peor fotograma 16,8 ms, ninguno por encima de 20 ms. La respuesta al clic tarda como mucho 50 ms (el paso que crea la primera taquilla). Con todas las pruebas a la vez baja a unos 50 fps, por el reparto de la CPU | Sí (simulado). Falta un portátil modesto de verdad |
+| Movimiento reducido y halo fijo | Con `prefers-reduced-motion: reduce`, ninguna animación en marcha y `transition-duration` 0 s; los 3 halos del paso 3 (`botin`, `maleta` y la llave) siguen ahí, fijos. En los tres navegadores | Sí |
+| NVDA lee la narración de cada paso | Región `aria-live="polite"` y `aria-atomic="true"` con el texto correcto en los tres navegadores | Falta la prueba manual con NVDA |
+
+**Plan B** (Motion): no hace falta. Las transiciones de CSS sobre piezas con `id` estable bastan: la
+llave se desliza y la medida da 60 fps con la CPU frenada.
+
+### Lo que el plan tiene que ajustar
+
+1. **`aplicar` no puede devolver solo `Result<Escena, ErrorPrestamo>` (6.9.1).** Con un error, la
+   lámina necesita la escena **con** el choque dibujado (los dos pases de obra a la vez) y los pasos
+   de «Lo que vendría después». `aplicar` devuelve un `Fallo` que trae el error y la escena, o un
+   error del autor del guion (variable sin declarar, `mover` un tipo `Copy`...).
+2. **El guion falso enseña un agujero de `lineas_sin_paso` (6.9.8, garantía 5).** Saltar una línea
+   que usa un pase acorta su vida: el comprobador deja de ver el choque y la lámina dibujaría como
+   válido algo que `rustc` rechaza. Lo caza la tercera pata (`rustc`), pero conviene una regla de
+   validación: una línea sin paso no puede nombrar una variable que guarde un pase.
+3. **«Taquillas: rejilla de 3 por fila» (6.9.6) no cabe.** A 480, la consigna mide 213 unidades: un
+   tercio son 4 letras. Ahora caben hasta 3 por fila si caben, y un texto largo sigue en la fila
+   siguiente de la cinta (16 unidades por byte, la `ñ` ocupa dos).
+4. **La consigna no debe moverse en móvil.** Con las zonas una encima de otra, la consigna bajaba
+   cada vez que el mostrador crecía. `preparar` reserva para el mostrador el alto mayor de todos los
+   pasos (`disponer_con`). Lo mismo con el alto del dibujo: es el mayor de todos los pasos.
+5. **E0597 se detecta en el paso de la `}` pero su línea principal es la del préstamo.** La lámina
+   tiene que marcar como principal la línea 5 mientras la flecha está en la 6. El plan lo da por
+   hecho; conviene decirlo en 6.9.7.
+6. **`usar` no crea un pase temporal (tabla de G05, paso 4).** Si lo creara, contaría para el
+   comprobador y lo separaría del prototipo verificado. Para dibujarlo haría falta un pase
+   «decorativo» que el comprobador no mire.
+7. **Asignar no alarga un pase (6.9.4).** El prototipo contaba `asignar` como uso; con NLL,
+   sobrescribir una variable no usa el valor viejo. Aquí no cuenta, y el sombreado corta la vida.
+8. **Formato del guion.** `lineas_sin_paso` es una lista de `{ linea, motivo }` en vez de una lista
+   más `motivo_saltos`. `mover` acepta `mutable` (para `let mut a = b;`). `tapado` es un campo
+   aparte y no un estado: un casillero tapado puede estar también movido.
+9. **Movimiento reducido (6.9.7 y canon d.13).** El plan dice que «Reducidas» funde y «Mínimas» no
+   anima nada, pero no dice qué nivel toca con `prefers-reduced-motion`. Aquí: preferencia del
+   sistema = sin ninguna animación (como pedía el criterio); `data-movimiento="reducido"`, solo
+   fundidos. Conviene fijarlo en d.14.
+10. **Peso del WASM (6.12.1).** El motor añade 46 KB con brotli: de 70,6 a **116,6 KB** (132,4 KB
+    con la superficie completa), dentro de los 200 KB. 20 KB son solo leer los guiones en JSON: los
+    `enum` con `#[serde(tag = "op")]` generan mucho código. Si el presupuesto aprieta en H2, que
+    `xtask contenido` entregue las operaciones en una forma plana o las escenas ya resueltas.
+11. **`medir-editor.mjs` cuenta ahora el *runtime* de Svelte.** Al usar `CodigoLeible` dos páginas,
+    Vite lo junta con la gramática de Lezer y el trozo pasa a depender del de Svelte. La medida sube
+    de 119,8 a 142,6 KB sin que el editor pese más (lo propio sigue en 80,2 KB). El guion debería
+    descontar los trozos que ya carga la entrada.
+12. **Integración con `xtask contenido` (S5).** Cuando S5 esté en `main`: los guiones pasan a
+    `contenido/distritos/*/guiones/`; `xtask contenido` los lee con `memoria::leer_toml`, los valida
+    con `memoria::validar` y comprueba la triple coherencia con `memoria::verificar` y el taller,
+    como hace hoy `tests/rustc.rs`; las instantáneas pasan a `contenido/instantaneas/`; el JSON va
+    con el resto del contenido, y el `build.rs` de `nucleo-web` desaparece.
+13. **Pendiente, sin ser criterio de S3:** las cintas de tiempo en el margen del código (los datos
+    ya salen en `cintas`), «Reproducir» y «Pausar», la vista de tabla, el enlace código-lámina en
+    los dos sentidos, Ferro, las sondas de liberación y capacidad, y las operaciones `volver`,
+    `empujar`, `declarar_funcion`, `panico` y `soltar_ficha`.
+
+### Cómo probarlo en tu equipo
+
+El motor, con `rustc` de verdad (necesita `wasm32-wasip1`, que ya instala `rust-toolchain.toml`):
+
+```powershell
+cargo test -p memoria -- --nocapture
+```
+
+Si cambias el motor a propósito, revisa las instantáneas con `cargo insta review` (o
+`$env:INSTA_UPDATE="always"; cargo test -p memoria`) y mira el *diff* antes de aceptarlo.
+
+La lámina en el navegador:
+
+```powershell
+cargo xtask wasm --desarrollo
+cd app
+npm run dev
+```
+
+y abre <http://localhost:5173/dev/lamina>. Las pruebas de Playwright, desde `app/`:
+
+```powershell
+npx playwright test test/e2e/lamina.spec.ts
+npx playwright test test/e2e/lamina-rendimiento --project=chromium --workers=1
+```
+
+La prueba con NVDA: [`s3-prueba-nvda.md`](s3-prueba-nvda.md).
 
 ---
 
