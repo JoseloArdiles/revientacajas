@@ -5,3 +5,6 @@ build/
 src/lib/nucleo/generado/
 # Lo genera `cargo xtask contenido` desde contenido/: no se edita a mano ni se versiona.
 static/contenido/
+# Resultados de Playwright (npm run e2e).
+test-results/
+playwright-report/

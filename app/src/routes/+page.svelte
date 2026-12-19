@@ -71,6 +71,8 @@
 		<p class="placa">
 			Esqueleto S1 · núcleo {version || '…'} · {esEscritorio() ? 'escritorio' : 'web'}
 			{#if esEscritorio()}· <a href="/taller">Ir al taller</a>{/if}
+			<!-- Solo en desarrollo: en la app de escritorio no hay barra de direcciones para llegar. -->
+			{#if import.meta.env.DEV}· <a href="/dev/editor">Banco del editor</a>{/if}
 		</p>
 	</header>
 

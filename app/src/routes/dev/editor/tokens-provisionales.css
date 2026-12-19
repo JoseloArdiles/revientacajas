@@ -1,0 +1,31 @@
+/*
+ * Tokens provisionales para el banco de pruebas del editor (spike S4).
+ *
+ * Son los valores del extracto de `tokens.css` del plan maestro (6.5.8), copiados a mano. El
+ * archivo de verdad lo generará `cargo xtask tokens` desde `tokens.toml` en el spike S8; cuando
+ * exista, esta copia se borra y el banco de pruebas usa el de verdad.
+ */
+:root {
+	color-scheme: light dark;
+	--esmalte: light-dark(#d8e4dc, #16332c);
+	--esmalte-alto: light-dark(#eef4ef, #1f433a);
+	--pizarra: light-dark(#f6f9f4, #0f2621);
+	--texto: light-dark(#13281f, #f1e8cf);
+	--texto-tenue: light-dark(#3d584d, #bcc2ac);
+	--laton: light-dark(#7a5a10, #e2bc5e);
+	--borde: light-dark(#5f7368, #8c9c72);
+	--linea-actual: light-dark(#e8efd9, #1f3e34);
+	--codigo-comentario: light-dark(#4a4a40, #c4c8c8);
+	/* Los semánticos del canon (d.13): el extracto del plan no los trae. */
+	--error: light-dark(#a8231b, #ff9a8f);
+	--aviso: light-dark(#8a4b00, #f6a957);
+	--fuente-texto: 'Archivo', system-ui, sans-serif;
+	--fuente-codigo: 'Recursive', ui-monospace, monospace;
+	--escala-texto: 1;
+}
+:root[data-tema='noche'] {
+	color-scheme: dark;
+}
+:root[data-tema='dia'] {
+	color-scheme: light;
+}
