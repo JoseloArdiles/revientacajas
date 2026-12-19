@@ -1,0 +1,44 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G05-mover-string a 320 de ancho, 304 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×76
+   b1             bandeja de main                            (8, 36) 304×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×92
+   b1             bandeja de main                            (8, 36) 304×88
+   c5             casillero botin Vivo                       (18, 62) 284×48 halo
+   t3             taquilla 08 «lingotes» (8 casillas)        (8, 232) 140×64 halo
+   l4             llave de la 08                             (266, 72) 28×28 halo
+   k-l4           Llave: (280, 100) → (32, 232)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×92
+   b1             bandeja de main                            (8, 36) 304×144
+   c5             casillero botin Movido { linea: 3 }        (18, 62) 284×48 halo
+   c6             casillero maleta Vivo                      (18, 118) 284×48 halo
+   t3             taquilla 08 «lingotes» (8 casillas)        (8, 232) 140×64
+   l4             llave de la 08                             (266, 128) 28×28 halo
+   k-l4           Llave: (280, 156) → (32, 232)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×92
+   b1             bandeja de main                            (8, 36) 304×144
+   c5             casillero botin Movido { linea: 3 }        (18, 62) 284×48
+   c6             casillero maleta Vivo                      (18, 118) 284×48 halo
+   t3             taquilla 08 «lingotes» (8 casillas)        (8, 232) 140×64
+   l4             llave de la 08                             (266, 128) 28×28
+   k-l4           Llave: (280, 156) → (32, 232)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×92
+   b1             bandeja de main                            (8, 36) 304×144
+   c5             casillero botin Movido { linea: 3 }        (18, 62) 284×48 halo ✕
+   c6             casillero maleta Vivo                      (18, 118) 284×48 realce
+   t3             taquilla 08 «lingotes» (8 casillas)        (8, 232) 140×64
+   l4             llave de la 08                             (266, 128) 28×28
+   k-l4           Llave: (280, 156) → (32, 232)

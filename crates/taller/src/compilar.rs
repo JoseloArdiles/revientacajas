@@ -129,6 +129,7 @@ pub fn compilar(rustc: &Rustc, codigo: &str) -> Result<Compilado, String> {
                 mensaje: format!("rustc terminó sin compilar ({estado})"),
                 linea: None,
                 columna: None,
+                relacionadas: Vec::new(),
                 texto: stderr,
             });
         }
@@ -155,10 +156,18 @@ fn leer_diagnosticos(stderr: &str) -> Vec<Diagnostico> {
                 || v.get("code").is_some_and(|c| !c.is_null())
         })
         .map(|v| {
-            let primario = v
+            let marcas = v
                 .get("spans")
                 .and_then(|s| s.as_array())
-                .and_then(|s| s.iter().find(|s| s.get("is_primary") == Some(&true.into())));
+                .map(Vec::as_slice)
+                .unwrap_or_default();
+            let primario = marcas
+                .iter()
+                .find(|s| s.get("is_primary") == Some(&true.into()));
+            let linea = primario
+                .and_then(|s| s.get("line_start"))
+                .and_then(|l| l.as_u64())
+                .map(|l| l as u32);
             Diagnostico {
                 nivel: texto(&v, "level"),
                 codigo: v
@@ -167,10 +176,8 @@ fn leer_diagnosticos(stderr: &str) -> Vec<Diagnostico> {
                     .and_then(|c| c.as_str())
                     .map(String::from),
                 mensaje: texto(&v, "message"),
-                linea: primario
-                    .and_then(|s| s.get("line_start"))
-                    .and_then(|l| l.as_u64())
-                    .map(|l| l as u32),
+                linea,
+                relacionadas: relacionadas(marcas, linea),
                 columna: primario
                     .and_then(|s| s.get("column_start"))
                     .and_then(|l| l.as_u64())
@@ -179,6 +186,22 @@ fn leer_diagnosticos(stderr: &str) -> Vec<Diagnostico> {
             }
         })
         .collect()
+}
+
+/// Las líneas de las marcas secundarias que están en `main.rs` (las de las macros de la biblioteca
+/// estándar apuntan a otros archivos y no cuentan).
+fn relacionadas(marcas: &[serde_json::Value], principal: Option<u32>) -> Vec<u32> {
+    let mut lineas: Vec<u32> = marcas
+        .iter()
+        .filter(|s| s.get("is_primary") != Some(&true.into()))
+        .filter(|s| s.get("file_name").and_then(|f| f.as_str()) == Some("main.rs"))
+        .filter_map(|s| s.get("line_start").and_then(|l| l.as_u64()))
+        .map(|l| l as u32)
+        .filter(|&l| Some(l) != principal)
+        .collect();
+    lineas.sort_unstable();
+    lineas.dedup();
+    lineas
 }
 
 fn texto(valor: &serde_json::Value, campo: &str) -> String {

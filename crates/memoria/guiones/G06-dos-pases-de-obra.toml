@@ -1,0 +1,52 @@
+# Guion G06-dos-pases-de-obra: el programa del reto R06.51 (plan, motor de retos 1.x). No compila,
+# E0499: dos pases de obra (`&mut`) vivos a la vez sobre el mismo `String`.
+id = "G06-dos-pases-de-obra"
+titulo = "Dos pases de obra sobre el mismo plano"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut plano = String::from("planta baja");
+    let pase_a = &mut plano;
+    let pase_b = &mut plano;
+    pase_a.push_str(", torre norte");
+    pase_b.push_str(", torre sur");
+    println!("{plano}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0499", linea = 4 }] }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "El Escribano empieza a leer por `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "plano", tipo = "String", mutable = true, valor = { texto = "planta baja" } }]
+narracion = "`plano` es dueña de la taquilla 08, con «planta baja». Su casillero tiene la tapa abierta: es `mut`."
+
+[[paso]]
+linea = 3
+ops = [{ op = "prestar", de = "plano", a = "pase_a", tipo = "obra" }]
+narracion = "`pase_a` recibe un pase de obra sobre `plano`. Su cinta empieza aquí. ¿Hasta dónde llega?"
+
+[[paso]]
+linea = 4
+ops = [{ op = "prestar", de = "plano", a = "pase_b", tipo = "obra" }]
+narracion = "`pase_b` pide otro pase de obra, pero el de `pase_a` sigue vivo: se usa en la línea 5. Solo puede haber uno. Artículo E0499."
+hipotesis = "Si el Escribano lo dejara pasar, `pase_a` y `pase_b` podrían escribir a la vez en el mismo plano y pisarse."
+
+[[paso]]
+linea = 5
+ops = [{ op = "modificar", variable = "pase_a", nuevo = { texto = "planta baja, torre norte" } }]
+narracion = "Aquí se usaría `pase_a` por última vez. Por eso su cinta llega hasta esta línea y choca con el pase de `pase_b`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "modificar", variable = "pase_b", nuevo = { texto = "planta baja, torre norte, torre sur" } }]
+narracion = "Después escribiría `pase_b`, ya sin nadie más con pase de obra."
+
+[[paso]]
+linea = 7
+ops = [{ op = "usar", variable = "plano" }]
+narracion = "Y al final `plano` miraría su taquilla, cuando ya no quedara ningún pase vivo."

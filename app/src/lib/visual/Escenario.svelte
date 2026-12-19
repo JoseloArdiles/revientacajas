@@ -1,0 +1,214 @@
+<script lang="ts">
+	// El escenario de la lámina: el `<svg>` con la disposición del paso actual (plan 6.9.9).
+	//
+	// **Animación por diferencias.** Cada pieza conserva su `id` en todos los pasos (lo garantiza
+	// el motor en Rust), y aquí se dibuja con `{#each ... (id)}`. Al cambiar de paso, Svelte no
+	// rehace el dibujo: cambia el `transform` de las piezas que se mueven, y la transición de CSS
+	// las desliza en 320 ms con la curva mecánica. Lo que aparece se funde; lo que desaparece, también.
+	//
+	// **Movimiento** (canon d.13 y K60):
+	// - Completas: deslizar (320 ms) y fundir (200 ms).
+	// - `data-movimiento="reducido"`: sin deslizar; lo nuevo aparece con un fundido.
+	// - `prefers-reduced-motion: reduce` o `data-movimiento="ninguno"`: sin ninguna animación.
+	// - El **halo** de lo que cambió es fijo y está en los tres niveles: no es movimiento, es la
+	//   información de qué cambió.
+	// - Si se avanza durante una animación, se salta al estado final (plan 6.9.7).
+	import { fade } from 'svelte/transition';
+	import { prefersReducedMotion } from 'svelte/motion';
+	import type { Nodo, PasoGuion } from '#lib/nucleo/motor.ts';
+	import Definiciones from './Definiciones.svelte';
+	import Pieza from './piel/herrumbre/Pieza.svelte';
+	import { quitarComillas, rutaConector } from './lamina.ts';
+
+	let { paso, titulo, prefijo = 'lam' }: { paso: PasoGuion; titulo: string; prefijo?: string } =
+		$props();
+
+	const d = $derived(paso.disposicion);
+	const ICONOS = new Set(['llave', 'pase']);
+	// Primero las cajas, después los conectores y encima los iconos de llaves y pases.
+	const cajas = $derived(d.nodos.filter((n) => !ICONOS.has(n.pieza.clase)));
+	const iconos = $derived(d.nodos.filter((n) => ICONOS.has(n.pieza.clase)));
+
+	const DURACION_DESLIZAR = 320;
+
+	/** «completo», «reducido» o «ninguno», según el ajuste del juego o el del sistema. */
+	function nivelMovimiento(): 'completo' | 'reducido' | 'ninguno' {
+		const ajuste = document.documentElement.dataset.movimiento;
+		if (ajuste === 'reducido' || ajuste === 'ninguno') return ajuste;
+		return prefersReducedMotion.current ? 'ninguno' : 'completo';
+	}
+
+	// Saltar al estado final si el paso cambia mientras todavía se desliza el anterior.
+	let saltar = $state(false);
+	let ultimoCambio = -Infinity;
+	$effect.pre(() => {
+		void paso.numero;
+		const ahora = performance.now();
+		saltar = ahora - ultimoCambio < DURACION_DESLIZAR;
+		ultimoCambio = ahora;
+	});
+
+	/** Parámetros del fundido de lo que aparece o desaparece. */
+	function fundido() {
+		const nivel = nivelMovimiento();
+		return { duration: saltar || nivel === 'ninguno' ? 0 : 200 };
+	}
+
+	function descripcionPieza(n: Nodo): string | undefined {
+		const p = n.pieza;
+		switch (p.clase) {
+			case 'casillero':
+				return `${p.nombre}: ${p.tipo}`;
+			case 'taquilla':
+				return `Taquilla ${String(p.numero).padStart(2, '0')}`;
+			case 'llave':
+				return `Llave de la taquilla ${String(p.taquilla).padStart(2, '0')}`;
+			case 'pase':
+				return `Pase ${p.tipo === 'obra' ? 'de obra (&mut)' : 'de visita (&)'}${p.vivo ? '' : ', caducado'}`;
+			default:
+				return undefined;
+		}
+	}
+</script>
+
+<svg
+	class="escenario"
+	class:saltar
+	class:gris={paso.despues_del_error}
+	viewBox="0 0 {d.ancho} {d.alto}"
+	role="img"
+	aria-labelledby="{prefijo}-titulo {prefijo}-desc"
+	data-paso={paso.numero}
+>
+	<title id="{prefijo}-titulo">{titulo}. Paso {paso.numero}, línea {paso.linea}.</title>
+	<desc id="{prefijo}-desc">{quitarComillas(paso.texto_equivalente)}</desc>
+	<Definiciones {prefijo} />
+
+	{#each cajas as n (n.id)}
+		<g
+			class="nodo {n.pieza.clase}"
+			data-id={n.id}
+			style:transform="translate({n.x}px, {n.y}px)"
+			transition:fade={fundido()}
+		>
+			{#if descripcionPieza(n)}<title>{descripcionPieza(n)}</title>{/if}
+			{#if n.halo}
+				<rect class="halo" x="-5" y="-5" width={n.ancho + 10} height={n.alto + 10} rx="8" />
+			{/if}
+			{#if n.marca === 'relacionada'}
+				<rect class="realce" x="-4" y="-4" width={n.ancho + 8} height={n.alto + 8} rx="7" />
+			{/if}
+			<Pieza nodo={n} {prefijo} />
+			{#if n.marca === 'culpable'}
+				<g class="culpable" transform="translate({n.ancho - 14} -10)">
+					<path d="M-8 -16 L8 -16 L16 -8 L16 8 L8 16 L-8 16 L-16 8 L-16 -8 Z" />
+					<path class="aspa" d="M-6 -6 L6 6 M6 -6 L-6 6" />
+				</g>
+			{/if}
+		</g>
+	{/each}
+
+	{#each d.conectores as c (c.id)}
+		<path
+			class="conector {c.clase}"
+			data-id={c.id}
+			d={rutaConector(c)}
+			style:d={`path("${rutaConector(c)}")`}
+			marker-end="url(#{prefijo}-punta-{c.clase})"
+			transition:fade={fundido()}
+		/>
+	{/each}
+
+	{#each iconos as n (n.id)}
+		<g
+			class="nodo icono {n.pieza.clase}"
+			data-id={n.id}
+			style:transform="translate({n.x}px, {n.y}px)"
+			transition:fade={fundido()}
+		>
+			<title>{descripcionPieza(n)}</title>
+			{#if n.halo}
+				<rect class="halo" x="-4" y="-4" width={n.ancho + 8} height={n.alto + 8} rx="7" />
+			{/if}
+			{#if n.marca === 'relacionada'}
+				<rect class="realce" x="-3" y="-3" width={n.ancho + 6} height={n.alto + 6} rx="6" />
+			{/if}
+			<Pieza nodo={n} {prefijo} />
+		</g>
+	{/each}
+</svg>
+
+<style>
+	.escenario {
+		display: block;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+	}
+	/* Lo que se mueve: solo lo que cambia de sitio. */
+	.nodo {
+		transition: transform var(--dur-media, 320ms) var(--curva-mecanica, cubic-bezier(0.5, 0, 0.1, 1));
+	}
+	.conector {
+		fill: none;
+		stroke-width: 2;
+		transition: d var(--dur-media, 320ms) var(--curva-mecanica, cubic-bezier(0.5, 0, 0.1, 1));
+	}
+	.conector.llave {
+		stroke: var(--mem-dueno);
+	}
+	.conector.visita {
+		stroke: var(--mem-compartido);
+		stroke-dasharray: 6 4;
+	}
+	.conector.obra {
+		stroke: var(--mem-mutable);
+		stroke-width: 2.5;
+	}
+	/* El halo es fijo: no parpadea ni se anima (canon K60). */
+	.halo {
+		fill: none;
+		stroke: var(--laton);
+		stroke-width: 4;
+		opacity: 0.65;
+		stroke-linejoin: round;
+	}
+	.realce {
+		fill: none;
+		stroke: var(--laton);
+		stroke-width: 2;
+		stroke-dasharray: 4 3;
+	}
+	.culpable path {
+		fill: var(--pizarra);
+		stroke: var(--error);
+		stroke-width: 2.5;
+	}
+	.culpable .aspa {
+		fill: none;
+		stroke-width: 3;
+		stroke-linecap: round;
+	}
+	.gris {
+		filter: grayscale(1);
+		opacity: 0.6;
+	}
+
+	/* Saltar al final, movimiento reducido y movimiento mínimo: sin deslizar. */
+	.saltar .nodo,
+	.saltar .conector {
+		transition: none;
+	}
+	:global([data-movimiento='reducido']) .nodo,
+	:global([data-movimiento='reducido']) .conector,
+	:global([data-movimiento='ninguno']) .nodo,
+	:global([data-movimiento='ninguno']) .conector {
+		transition: none;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.nodo,
+		.conector {
+			transition: none;
+		}
+	}
+</style>

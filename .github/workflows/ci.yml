@@ -38,6 +38,23 @@ jobs:
       - name: Pruebas del taller (prefiltro, compilar y ejecutar en wasmtime)
         run: cargo test --locked -p taller
 
+  laminas:
+    name: Láminas (motor de memoria y triple coherencia con rustc)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Rust (versión de rust-toolchain.toml), rustfmt y clippy
+        run: |
+          rustup toolchain install
+          rustup component add rustfmt clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Formato de los crates de S3 (memoria, nucleo-web y taller)
+        run: cargo fmt -p memoria -p nucleo-web -p taller --check
+      - name: Clippy sin avisos en los crates de S3
+        run: cargo clippy --locked -p memoria -p nucleo-web -p taller --all-targets -- -D warnings
+      - name: "Motor de memoria: instantáneas, propiedades, triple coherencia con rustc y el guion falso"
+        run: cargo test --locked -p memoria -- --nocapture
+
   taller-windows:
     name: Taller en Windows (Job Object y criterios de S2)
     runs-on: windows-latest
@@ -83,7 +100,7 @@ jobs:
       - name: Navegadores de Playwright
         run: npx playwright install --with-deps chromium firefox webkit
         working-directory: app
-      - name: Pruebas del editor (Playwright en Chromium, Firefox y WebKit)
+      - name: Pruebas del editor y de la lámina (Playwright en Chromium, Firefox y WebKit)
         run: npm run e2e
         working-directory: app
       - name: Guardar las trazas de Playwright si algo falla

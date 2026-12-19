@@ -1,0 +1,61 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `plano` (String) es dueño de la taquilla 08: «planta baja», 11 de 11 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 mut plano: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «planta baja», 11 de Some(11), ocupada
+── Paso 3 · línea 3
+   Línea 3: `pase_a` recibe un pase de obra sobre `plano`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 mut plano: String, vivo, llave l4 de t3
+     c7 pase_a: &mut String, vivo, pase p6
+   taquilla t3 n.º 08: «planta baja», 11 de Some(11), ocupada
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-5
+── Paso 4 · línea 4
+   Línea 4: `pase_b` recibe un pase de obra sobre `plano`. Su cinta de tiempo empieza aquí. Artículo E0499: no puede haber dos pases de obra vivos sobre `plano`. El pase de `pase_a`, de la línea 3, se usa todavía en la línea 5.
+   bandeja b1 de main
+     c5 mut plano: String, vivo, llave l4 de t3
+     c7 pase_a: &mut String, vivo, pase p6
+     c9 pase_b: &mut String, vivo, pase p8
+   taquilla t3 n.º 08: «planta baja», 11 de Some(11), ocupada
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-5
+   pase p8 Obra sobre Casillero { casillero: "c5" }, titular Some("c9"), cinta 4-6
+   ✕ E0499 en la línea 4, relacionadas [3, 5], culpable Some("c5"), piezas ["p6", "c7"]
+── Paso 5 · línea 5
+   (lo que vendría después)
+   Línea 5, lo que vendría después (el programa no llega a existir): Cambia la taquilla 08 a través del pase de obra de `pase_a`: ahora «planta baja, torre norte», 24 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c5 mut plano: String, vivo, llave l4 de t3
+     c7 pase_a: &mut String, vivo, pase p6
+     c9 pase_b: &mut String, vivo, pase p8
+   taquilla t3 n.º 08: «planta baja, torre norte», 24 de None, ocupada
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-5
+   pase p8 Obra sobre Casillero { casillero: "c5" }, titular Some("c9"), cinta 4-6
+── Paso 6 · línea 6
+   (lo que vendría después)
+   Línea 6, lo que vendría después (el programa no llega a existir): Cambia la taquilla 08 a través del pase de obra de `pase_b`: ahora «planta baja, torre norte, torre sur», 35 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c5 mut plano: String, vivo, llave l4 de t3
+     c7 pase_a: &mut String, vivo, pase p6
+     c9 pase_b: &mut String, vivo, pase p8
+   taquilla t3 n.º 08: «planta baja, torre norte, torre sur», 35 de None, ocupada
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-5, caducado
+   pase p8 Obra sobre Casillero { casillero: "c5" }, titular Some("c9"), cinta 4-6
+── Paso 7 · línea 7
+   (lo que vendría después)
+   Línea 7, lo que vendría después (el programa no llega a existir): `plano` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 mut plano: String, vivo, llave l4 de t3
+     c7 pase_a: &mut String, vivo, pase p6
+     c9 pase_b: &mut String, vivo, pase p8
+   taquilla t3 n.º 08: «planta baja, torre norte, torre sur», 35 de None, ocupada
+   pase p6 Obra sobre Casillero { casillero: "c5" }, titular Some("c7"), cinta 3-5, caducado
+   pase p8 Obra sobre Casillero { casillero: "c5" }, titular Some("c9"), cinta 4-6, caducado
+cinta p6 (Some("pase_a"), Obra): líneas 3 a 5
+cinta p8 (Some("pase_b"), Obra): líneas 4 a 6

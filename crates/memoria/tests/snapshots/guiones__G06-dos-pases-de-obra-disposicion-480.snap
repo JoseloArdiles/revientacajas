@@ -1,0 +1,81 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G06-dos-pases-de-obra a 480 de ancho, 252 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×236
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×236
+   b1             bandeja de main                            (8, 36) 213×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×236
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×236
+   b1             bandeja de main                            (8, 36) 213×88
+   c5             casillero plano Vivo                       (18, 62) 193×48 halo
+   t3             taquilla 08 «planta baja» (11 casillas)    (259, 36) 188×64 halo
+   l4             llave de la 08                             (175, 72) 28×28 halo
+   k-l4           Llave: (203, 86) → (259, 69)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×236
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×236
+   b1             bandeja de main                            (8, 36) 213×144
+   c5             casillero plano Vivo                       (18, 62) 193×48
+   c7             casillero pase_a Vivo                      (18, 118) 193×48 halo
+   t3             taquilla 08 «planta baja» (11 casillas)    (259, 36) 188×64
+   l4             llave de la 08                             (175, 72) 28×28
+   p6             pase Obra                                  (175, 128) 28×28 halo
+   k-l4           Llave: (203, 86) → (259, 69)
+   k-p6           Obra: (203, 142) → (211, 86)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×236
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×236
+   b1             bandeja de main                            (8, 36) 213×200
+   c5             casillero plano Vivo                       (18, 62) 193×48 ✕
+   c7             casillero pase_a Vivo                      (18, 118) 193×48 realce
+   c9             casillero pase_b Vivo                      (18, 174) 193×48 halo
+   t3             taquilla 08 «planta baja» (11 casillas)    (259, 36) 188×64
+   l4             llave de la 08                             (175, 72) 28×28
+   p6             pase Obra                                  (175, 128) 28×28 realce
+   p8             pase Obra                                  (175, 184) 28×28 halo
+   k-l4           Llave: (203, 86) → (259, 69)
+   k-p6           Obra: (203, 142) → (211, 86)
+   k-p8           Obra: (203, 198) → (211, 86)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×236
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×236
+   b1             bandeja de main                            (8, 36) 213×200
+   c5             casillero plano Vivo                       (18, 62) 193×48
+   c7             casillero pase_a Vivo                      (18, 118) 193×48 halo
+   c9             casillero pase_b Vivo                      (18, 174) 193×48
+   t3             taquilla 08 «planta baja, torre norte» (24 casillas) (259, 36) 204×86 halo
+   l4             llave de la 08                             (175, 72) 28×28
+   p6             pase Obra                                  (175, 128) 28×28
+   p8             pase Obra                                  (175, 184) 28×28
+   k-l4           Llave: (203, 86) → (259, 69)
+   k-p6           Obra: (203, 142) → (211, 86)
+   k-p8           Obra: (203, 198) → (211, 86)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×236
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×236
+   b1             bandeja de main                            (8, 36) 213×200
+   c5             casillero plano Vivo                       (18, 62) 193×48
+   c7             casillero pase_a Vivo                      (18, 118) 193×48
+   c9             casillero pase_b Vivo                      (18, 174) 193×48 halo
+   t3             taquilla 08 «planta baja, torre norte, torre sur» (35 casillas) (259, 36) 204×108 halo
+   l4             llave de la 08                             (175, 72) 28×28
+   p6             pase Obra caducado                         (175, 128) 28×28
+   p8             pase Obra                                  (175, 184) 28×28
+   k-l4           Llave: (203, 86) → (259, 69)
+   k-p8           Obra: (203, 198) → (211, 86)
+── Paso 7 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×236
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×236
+   b1             bandeja de main                            (8, 36) 213×200
+   c5             casillero plano Vivo                       (18, 62) 193×48 halo
+   c7             casillero pase_a Vivo                      (18, 118) 193×48
+   c9             casillero pase_b Vivo                      (18, 174) 193×48
+   t3             taquilla 08 «planta baja, torre norte, torre sur» (35 casillas) (259, 36) 204×108
+   l4             llave de la 08                             (175, 72) 28×28
+   p6             pase Obra caducado                         (175, 128) 28×28
+   p8             pase Obra caducado                         (175, 184) 28×28
+   k-l4           Llave: (203, 86) → (259, 69)

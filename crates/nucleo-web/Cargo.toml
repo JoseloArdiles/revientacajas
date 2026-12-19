@@ -15,9 +15,18 @@ superficie-completa = ["nucleo/superficie-completa"]
 
 [dependencies]
 nucleo = { path = "../nucleo", features = ["ts"] }
+# El motor de las láminas, sin el lector de TOML: aquí los guiones llegan en JSON (ver build.rs).
+memoria = { path = "../memoria", default-features = false, features = ["ts"] }
 serde.workspace = true
+serde_json.workspace = true
 # wasm-bindgen y wasm-bindgen-cli tienen que ser exactamente la misma versión (plan 6.3.1).
 wasm-bindgen = "=0.2.130"
 tsify = { version = "0.5.8", default-features = false, features = ["js"] }
 serde-wasm-bindgen = "0.6.5"
 console_error_panic_hook = "0.1.7"
+
+[build-dependencies]
+# build.rs convierte los guiones de TOML a JSON con el lector de `memoria` (solo en el equipo que
+# compila: no entra en el WASM).
+memoria = { path = "../memoria" }
+serde_json.workspace = true

@@ -18,6 +18,11 @@ pub struct Diagnostico {
     pub mensaje: String,
     pub linea: Option<u32>,
     pub columna: Option<u32>,
+    /// Las líneas de las marcas secundarias (`---`) en el código del jugador, ordenadas, sin
+    /// repetir y sin la línea principal. La lámina las ilumina, y el motor de memoria las compara
+    /// con las de su comprobador de juguete (plan 6.9.4).
+    #[serde(default)]
+    pub relacionadas: Vec<u32>,
     /// El mensaje completo, con el dibujo de las líneas, como lo enseña `rustc` en la terminal.
     pub texto: String,
 }
