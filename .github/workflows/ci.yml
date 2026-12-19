@@ -77,3 +77,19 @@ jobs:
       - name: Compilar la web
         run: npm run build
         working-directory: app
+      - name: CodeMirror diferido y dentro del presupuesto (160 KB con brotli)
+        run: node scripts/medir-editor.mjs >> "$GITHUB_STEP_SUMMARY"
+        working-directory: app
+      - name: Navegadores de Playwright
+        run: npx playwright install --with-deps chromium firefox webkit
+        working-directory: app
+      - name: Pruebas del editor (Playwright en Chromium, Firefox y WebKit)
+        run: npm run e2e
+        working-directory: app
+      - name: Guardar las trazas de Playwright si algo falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-trazas
+          path: app/test-results/
+          retention-days: 7

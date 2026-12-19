@@ -1,0 +1,68 @@
+{
+ "_origen": "rustc 1.100.0 --error-format=json --edition 2024 sobre el programa de /dev/editor (sin marcadores). Generado a mano para el spike S4.",
+ "diagnostico": {
+  "$message_type": "diagnostic",
+  "message": "cannot find value `monedass` in this scope",
+  "code": {
+   "code": "E0425",
+   "explanation": null
+  },
+  "level": "error",
+  "spans": [
+   {
+    "file_name": "tildes.rs",
+    "byte_start": 159,
+    "byte_end": 167,
+    "line_start": 4,
+    "line_end": 4,
+    "column_start": 55,
+    "column_end": 63,
+    "is_primary": true,
+    "text": [
+     {
+      "text": "    println!(\"¿Cuántas monedas quedan en el año? {}\", monedass);",
+      "highlight_start": 55,
+      "highlight_end": 63
+     }
+    ],
+    "label": "not found in this scope",
+    "suggested_replacement": null,
+    "suggestion_applicability": null,
+    "expansion": null
+   }
+  ],
+  "children": [
+   {
+    "message": "a local variable with a similar name exists",
+    "code": null,
+    "level": "help",
+    "spans": [
+     {
+      "file_name": "tildes.rs",
+      "byte_start": 159,
+      "byte_end": 167,
+      "line_start": 4,
+      "line_end": 4,
+      "column_start": 55,
+      "column_end": 63,
+      "is_primary": true,
+      "text": [
+       {
+        "text": "    println!(\"¿Cuántas monedas quedan en el año? {}\", monedass);",
+        "highlight_start": 55,
+        "highlight_end": 63
+       }
+      ],
+      "label": null,
+      "suggested_replacement": "monedas",
+      "suggestion_applicability": "MaybeIncorrect",
+      "expansion": null
+     }
+    ],
+    "children": [],
+    "rendered": null
+   }
+  ],
+  "rendered": "error[E0425]: cannot find value `monedass` in this scope\n --> tildes.rs:4:55\n  |\n4 |     println!(\"¿Cuántas monedas quedan en el año? {}\", monedass);\n  |                                                       ^^^^^^^^ not found in this scope\n  |\nhelp: a local variable with a similar name exists\n  |\n4 -     println!(\"¿Cuántas monedas quedan en el año? {}\", monedass);\n4 +     println!(\"¿Cuántas monedas quedan en el año? {}\", monedas);\n  |\n\n"
+ }
+}
