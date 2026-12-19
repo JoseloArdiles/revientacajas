@@ -7,12 +7,17 @@
 	import '#lib/tema/base.css';
 	import { onMount, type Snippet } from 'svelte';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
+	import { interceptarEnlacesExternos } from '#lib/plataforma.ts';
 
 	let { children }: { children: Snippet } = $props();
 
 	// `iniciar` lee lo guardado y se queda escuchando al sistema, al reloj y a las otras pestañas.
 	// Lo que devuelve lo para si este marco desaparece (no pasa nunca, pero así queda limpio).
 	onMount(() => ajustes.iniciar());
+
+	// En el escritorio, los enlaces externos se abren en el navegador del sistema y nunca dentro
+	// de la ventana del juego (plan 6.10.3, spike S9). En la web no hace nada.
+	onMount(() => interceptarEnlacesExternos());
 </script>
 
 {@render children()}

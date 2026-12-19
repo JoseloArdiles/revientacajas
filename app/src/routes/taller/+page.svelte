@@ -49,6 +49,12 @@
 <main>
 	<p><a href="/">Volver a la portada</a></p>
 	<h1>El taller</h1>
+	<p>
+		Si te atascas con las funciones, están en el
+		<a href="https://book.rustlang-es.org/ch03-03-how-functions-work.html" rel="external"
+			>capítulo 3.3 del Libro</a
+		>.
+	</p>
 
 	{#if !esEscritorio()}
 		<p>El taller solo existe en la versión de escritorio: allí se compila Rust de verdad.</p>
@@ -56,7 +62,8 @@
 		<p>Buscando Rust en este equipo…</p>
 	{:else if estado.tipo === 'SinRust'}
 		<p>
-			No se ha encontrado Rust en este equipo. Instálalo desde rustup.rs: si el instalador
+			No se ha encontrado Rust en este equipo. Instálalo desde
+			<a href="https://rustup.rs/" rel="external">rustup.rs</a>: si el instalador
 			pregunta por Visual Studio, para el taller basta la opción 3 (no instalarlo).
 		</p>
 		<button type="button" class="boton boton--secundario" onclick={comprobarEstado}>

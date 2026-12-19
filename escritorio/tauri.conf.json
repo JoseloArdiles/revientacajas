@@ -19,6 +19,8 @@
   "app": {
     "windows": [
       {
+        "label": "main",
+        "create": false,
         "title": "Revientacajas",
         "width": 1100,
         "height": 760,
