@@ -1,0 +1,4 @@
+# Dependencias del guion de las fuentes (herramientas/fuentes/generar.py), con la versión exacta.
+# El guion las instala solo en un entorno virtual dentro de target/fuentes/.
+fonttools==4.69.1
+brotli==1.2.1

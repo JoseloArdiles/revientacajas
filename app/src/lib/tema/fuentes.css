@@ -1,0 +1,52 @@
+/*
+ * Las fuentes del juego, autoalojadas en `woff2` con subconjunto latino (plan 5.4, spike S11).
+ *
+ * Los archivos están en `app/static/fuentes/` y salen de `herramientas/fuentes/generar.py`, que
+ * los recorta desde los TTF oficiales de google/fonts. Las licencias (OFL) van al lado. El peso lo
+ * vigila `cargo xtask fuentes` en la CI (plan 6.12.1):
+ *
+ * - Archivo y Besley se cargan al abrir: 90 KB como mucho entre las dos. `app.html` las precarga
+ *   para que no esperen a que la página pinte su primer texto.
+ * - Recursive es diferida: el navegador solo descarga una fuente cuando algo visible la usa, así
+ *   que llega al mostrar el primer código. 40 KB como mucho.
+ *
+ * `font-display: swap`: mientras llega la fuente, el texto se lee con la de respaldo de
+ * `--fuente-*` (nunca texto invisible). Los rangos de `font-weight` y `font-stretch` son los ejes
+ * que se han guardado: un valor fuera del rango se queda en el extremo más cercano.
+ *
+ * Los nombres de familia son los de `--fuente-titulos`, `--fuente-texto` y `--fuente-codigo`
+ * (`tokens.toml`).
+ */
+
+/* Interfaz y lectura. Peso de 400 a 700; anchura de 75 % (HUD) a 100 %. */
+@font-face {
+	font-family: 'Archivo';
+	src: url('/fuentes/archivo.woff2') format('woff2');
+	font-weight: 400 700;
+	font-stretch: 75% 100%;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* Títulos y placas. Peso de 400 a 800 (`t-placa`). */
+@font-face {
+	font-family: 'Besley';
+	src: url('/fuentes/besley.woff2') format('woff2');
+	font-weight: 400 800;
+	font-style: normal;
+	font-display: swap;
+}
+
+/*
+ * Código. Monoespaciada (`MONO 1`), peso de 420 (`t-codigo`: un `font-weight: normal` se queda en
+ * 420) a 600 (palabras clave) y el eje informal `CASL` de 0 a 1 (los comentarios lo ponen a 1 con
+ * `font-variation-settings`). El cero lleva barra de serie: no hace falta activar nada.
+ * Sin cursiva propia: las cadenas salen en oblicua sintética (no cabe en los 40 KB).
+ */
+@font-face {
+	font-family: 'Recursive';
+	src: url('/fuentes/recursive-codigo.woff2') format('woff2');
+	font-weight: 420 600;
+	font-style: normal;
+	font-display: swap;
+}

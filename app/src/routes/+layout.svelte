@@ -1,8 +1,10 @@
 <script lang="ts">
 	// El marco de todas las pantallas: carga el tema y empieza a seguir los ajustes de aspecto.
 	//
-	// Los dos CSS se importan aquí, en el `+layout` raíz, para que SvelteKit los enlace en el
+	// Los CSS se importan aquí, en el `+layout` raíz, para que SvelteKit los enlace en el
 	// <head> de la página: el navegador no pinta nada hasta tenerlos (spike S8, sin destello).
+	// `fuentes.css` solo declara las fuentes (spike S11): cada una se descarga cuando se usa.
+	import '#lib/tema/fuentes.css';
 	import '#lib/tema/tokens.css';
 	import '#lib/tema/base.css';
 	import { onMount, type Snippet } from 'svelte';

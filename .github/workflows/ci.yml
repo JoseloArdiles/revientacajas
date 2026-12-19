@@ -117,6 +117,8 @@ jobs:
         run: cargo xtask tokens --comprobar >> "$GITHUB_STEP_SUMMARY"
       - name: WASM de publicación dentro del presupuesto (200 KB con brotli)
         run: cargo xtask medir >> "$GITHUB_STEP_SUMMARY"
+      - name: Fuentes dentro del presupuesto (Archivo y Besley 90 KB; Recursive 40 KB)
+        run: cargo xtask fuentes >> "$GITHUB_STEP_SUMMARY"
       - name: Tipos de la frontera Rust-TypeScript (svelte-check)
         run: npm run check
         working-directory: app
@@ -202,4 +204,52 @@ jobs:
         with:
           name: escritorio-trazas
           path: app/test-results/escritorio/
+          retention-days: 7
+
+  visual:
+    name: Regresión visual (Playwright en contenedor)
+    # Spike S11 (plan 7.6.5): una lámina, dos pantallas y la tipografía, de noche y de día, dentro
+    # de la imagen oficial de Playwright de la misma versión que @playwright/test (las capturas solo
+    # se comparan ahí). Cada captura se repite 10 veces sin reintentos y con tolerancia 0: el
+    # criterio de S11 es que la misma captura dé siempre 0 píxeles de diferencia.
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+      # Chromium usa /dev/shm para dibujar; el de serie de Docker (64 MB) se queda corto.
+      options: --ipc=host
+    timeout-minutes: 30
+    env:
+      REVIENTACAJAS_CONTENEDOR: "1"
+      REVIENTACAJAS_VISUAL_EXACTO: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilador de C para los build scripts de Rust (la imagen no lo trae)
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends gcc libc6-dev
+      - name: Instalar rustup (la imagen no trae Rust)
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - name: Instalar Rust (versión de rust-toolchain.toml)
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - name: Instalar wasm-bindgen-cli 0.2.130 (la misma versión que el crate)
+        uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@0.2.130
+      - name: WASM del núcleo (el de desarrollo basta para las capturas)
+        run: cargo xtask wasm --desarrollo
+      - name: Dependencias de la interfaz
+        run: npm ci --ignore-scripts
+        working-directory: app
+      - name: Capturas de noche y de día, 10 veces seguidas, 0 píxeles de diferencia
+        run: npx playwright test -c playwright.visual.config.ts --repeat-each=10
+        working-directory: app
+      - name: Guardar las capturas y las diferencias si algo falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regresion-visual
+          path: app/test-results/visual/
           retention-days: 7

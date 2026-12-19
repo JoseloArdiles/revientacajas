@@ -16,7 +16,139 @@ arquitectura con estos datos.
 | S9. Pruebas del escritorio | **Superado** en local: las pruebas de humo (y las de los enlaces) pasan 126 veces seguidas sin reintentos contra la app real por CDP; la compilación de publicación no abre el puerto de depuración, ni siquiera con `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS`; el enlace del Libro se abre en el navegador del sistema sin mover la ventana. En `windows-latest` el trabajo nuevo pasó en 16,5 min. Falta el aviso de U17 con la app instalada. PR #7 fusionada con la CI en verde | 19-12-2026 |
 | S10. Taller ampliado | **Superado** en el equipo de desarrollo y en Windows Sandbox sin Build Tools (9 de 9 criterios): arnés propio de `#[test]` con los tres casos de `should_panic`, carpeta de solo lectura, `win.ini` con «Operation not permitted», tu cerradura por tuberías, etapa 05 con `azar`, varios archivos y biblioteca más binario. Programa del instalador: 21,6 MB (unos 23,7 MB cuando la app use el arnés propio) | 19-12-2026 |
 | S6. Arte y apertura | **Superado** en las pruebas automáticas: capa frontal de 19,3 KB, apertura de 458 KB a 2x, los 24 fotogramas listos en 78 a 307 ms (Chromium y Firefox) y sin fotogramas saltados, axe sin violaciones de noche y de día. Biblioteca de materiales y luces, receta, anclajes, conversión y reproductor. Falta que apruebes el aspecto ([guía](s6-revision.md)), Safari de verdad y un móvil | 19-12-2026 |
-| S7, S11 y S12 | Sin empezar | |
+| S11. Regresión visual y tipografía | **Superado** en el equipo, dentro de la imagen oficial de Playwright con Docker: la misma captura 10 veces seguidas da 0 píxeles de diferencia (130 de 130 con tolerancia 0, y 100 de 100 en una réplica limpia del trabajo nuevo de la CI); Archivo y Besley pesan 82,8 KB de 90 y Recursive 39,0 KB de 40, con ejes recortados (el plan B); el cero lleva barra siempre. Las capturas han cazado un fallo de la lámina de S3. Falta que apruebes la tipografía ([guía](s11-revision.md)) y ver el trabajo nuevo en la CI | 19-12-2026 |
+| S7 y S12 | Sin empezar | |
+
+---
+
+## S11. Regresión visual y tipografía
+
+**Rama:** `h0/s11-visual`. **Dónde se midió:** las capturas, dentro de la imagen oficial
+`mcr.microsoft.com/playwright:v1.66.0-noble` (Chromium 1259, Node 26) con Docker Desktop 4.34 en el
+equipo de desarrollo (Windows 11 Pro); además, una réplica del trabajo nuevo de la CI en un
+contenedor limpio de la misma imagen (rustup, `gcc`, WASM compilado en Linux, `npm ci` y las
+capturas). Las fuentes, con fontTools 4.69.1 y brotli 1.2.1. Las pruebas que ya había, en el equipo
+con Playwright 1.66.0 en Chromium, Firefox y WebKit. La guía para tu revisión está en
+[`s11-revision.md`](s11-revision.md).
+
+### Qué se ha construido
+
+| Pieza | Dónde | Qué hace |
+|---|---|---|
+| Fuentes | `app/static/fuentes/` | `archivo.woff2`, `besley.woff2` y `recursive-codigo.woff2`, con el `OFL.txt` de cada familia (`OFL-*.txt`) y `LICENCIAS.md` (origen, autores y cambios) |
+| Guion de las fuentes | `herramientas/fuentes/generar.py` y `requisitos.txt` | Descarga los TTF variables de `google/fonts` en un commit fijo y comprueba su SHA-256; recorta los ejes (`instancer`), los caracteres y las características (`subset`); pone el cero con barra de Recursive como glifo del `0`, y escribe los `woff2`. Crea su propio entorno virtual en `target/fuentes/` con las versiones exactas. La salida es idéntica byte a byte; con `--comprobar` falla si lo versionado no es lo que genera. Se eligió un guion de Python y no una orden de `xtask` porque fontTools no tiene equivalente en Rust |
+| `@font-face` | `app/src/lib/tema/fuentes.css`, importado en `routes/+layout.svelte` | Las tres familias con los nombres de `--fuente-*`, `font-display: swap` y los rangos de peso y anchura que se guardan. Recursive declara de 420 a 600: un `font-weight: normal` se queda en 420, el peso de `t-codigo`, sin tocar ningún CSS |
+| Precarga | `app/src/app.html` | `<link rel="preload">` de Archivo y Besley. Recursive no se precarga: el navegador la pide cuando algo visible la usa |
+| Presupuesto | `cargo xtask fuentes` (`xtask/src/orden_fuentes.rs`) y un paso en el trabajo «Web» | Mide cada `woff2` y falla si un grupo pasa de su presupuesto, si un archivo falta o no es `woff2` o si aparece un `woff2` sin grupo. La tabla va al resumen del trabajo |
+| Muestrario | `app/src/routes/dev/tipografia/` | La escala de 5.4.3 a su tamaño real, el cero frente a la O a 16 px, el código y los caracteres del español, con el conmutador de noche y día y el estado de carga de cada fuente |
+| Regresión visual | `app/playwright.visual.config.ts`, `app/test/visual/capturas.spec.ts` y `referencias/` | 10 capturas versionadas: la lámina G05 en su último paso, la portada, Ajustes (Aspecto), el muestrario de tipografía y el cero a 16 px, de noche y de día, en Chromium a 1280 px y 1x. Se niega a ejecutarse fuera del contenedor |
+| Cuándo llega cada fuente | `app/test/visual/fuentes.spec.ts` | La precarga está en el `<head>`; una pantalla sin código (Ajustes, Movimiento) pide solo Archivo y Besley y deja Recursive sin cargar; la portada pide las tres, cada una una vez |
+| Docker en el equipo | `app/test/visual/en-contenedor.mjs`, `npm run visual:docker` | Lanza las capturas en la imagen de la versión exacta de `@playwright/test`, con `node_modules` de Linux en un volumen aparte. `--exacto` pone la tolerancia a 0 |
+| CI | `.github/workflows/ci.yml`, trabajo «Regresión visual (Playwright en contenedor)» | `ubuntu-latest` con `container:` la imagen oficial. Instala `gcc` y rustup (la imagen no los trae), compila el WASM de desarrollo y pasa las capturas 10 veces seguidas, sin reintentos y con tolerancia 0. Si falla, sube las capturas y las diferencias |
+
+### Criterios medidos
+
+| Criterio (tabla 6.13) | Resultado | ¿Cumple? |
+|---|---|---|
+| La misma captura 10 veces seguidas da 0 píxeles de diferencia | `npm run visual:docker -- --exacto --repeat-each=10`: **130 de 130** (las 10 capturas y las 3 pruebas de carga, 10 veces cada una, 2 a la vez), con `maxDiffPixelRatio: 0` y `threshold: 0` (ni un píxel distinto, tampoco por debajo del umbral de color). Las referencias se hicieron en otro contenedor. En la réplica de la CI, con el WASM compilado en Linux en vez de en Windows: **100 de 100** | Sí |
+| Archivo y Besley ≤ 90 KB en `woff2` | `archivo.woff2` 49 772 bytes (48,6 KB) + `besley.woff2` 34 980 bytes (34,2 KB) = **84 752 bytes (82,8 KB)** | Sí |
+| Recursive ≤ 40 KB en `woff2` | `recursive-codigo.woff2`: **39 968 bytes (39,0 KB)**, con 992 bytes de margen. No cabe la variable de 5 ejes: ver abajo | Sí, con ejes recortados (el plan B) |
+| `0` y `O` distinguibles a 16 px en Recursive | El `0` es el cero con barra (`zero.slash`, de la característica `zero`) siempre, sin activar nada en el CSS. Captura de referencia: `app/test/visual/referencias/cero-16px-noche.png` y `cero-16px-dia.png` (la prueba comprueba además que la muestra está a 16 px y en Recursive) | Sí |
+| Las pruebas que ya había siguen pasando | `npm run e2e`: 191 pasan y 2 se saltan (el rendimiento de la lámina fuera de Chromium, como antes), dos veces seguidas: editor, lámina, tema, axe en noche y día, texto al 200 % a 1280 y 390 px y foco. `cargo xtask tokens --comprobar`, `npm run check` sin avisos y `medir-editor.mjs` (140,4 KB de 160) también. Ninguna dependía de la métrica de las fuentes del sistema | Sí |
+| Apruebas la tipografía en pantalla | Guía en [`s11-revision.md`](s11-revision.md) | Te toca |
+
+### Los ejes y los pesos de cada fuente
+
+| Fuente | Se guarda | Caracteres | Peso |
+|---|---|---|---|
+| Archivo | Peso 400 a 700; anchura 75 a 100 (`t-hud` a 75) | Latín para el español: ASCII, Latin-1 entero, Œ œ, guiones, comillas, `…`, `€`, flechas y signo menos | 48,6 KB (la variable entera con el subconjunto «latin» de Google: 92,2 KB) |
+| Besley | Peso 400 a 800 (`t-placa` es 800) | Los mismos | 34,2 KB (entera: 37,1 KB) |
+| Recursive | `MONO 1`, `CRSV 0`, `slnt 0`; peso 420 a 600; `CASL` 0 a 1 (comentarios) | ASCII y lo que usa el español en comentarios y cadenas (`á é í ó ú ü ñ` en las dos cajas, `¿ ¡ « » º ª ° ·`, rayas, comillas, `…`, `€`). Lo que falte sale, letra a letra, de la siguiente fuente de `--fuente-codigo` | 39,0 KB |
+
+Lo que se midió con Recursive por el camino (latín de Google completo y con más características):
+los 5 ejes, 312,6 KB; con `MONO 1` y `CRSV 0`, 202,3 KB; sin inclinación, 111,5 KB; peso 400 a 700
+con `CASL` fijo, 72,0 KB. Con los caracteres del código: una instancia estática de 420, 12,5 KB; la
+informal, 13,7 KB; peso 400 a 700, 21,5 KB; `CASL` 0 a 1 con el peso fijo, 24,4 KB; y `CASL` más
+peso de 420 a 600, 39,4 KB, que es la que queda (sin `kern`, que con `MONO 1` vale 0 en sus 8320
+parejas). La inclinación de verdad (`slnt` −15 a 0) suma unos 12 KB.
+
+### Lo que el plan tiene que ajustar
+
+1. **Recursive solo cabe en 40 KB recortada.** Con `MONO 1` fijo, sin cursiva de verdad (las cadenas
+   y los *lifetimes* salen en oblicua sintética), peso de 420 a 600 y un juego de caracteres propio
+   del código. 5.4.3 pide además las **notas a lápiz** (`t-lapiz`: `MONO 0`, `CASL 1`, 500), que no
+   están: serían otro archivo de unos 22 KB, diferido a la primera lámina con notas, y 6.12.1 no le
+   da presupuesto. Si se quiere la cursiva de verdad, hay que subir Recursive a unos 52 KB.
+2. **Las cursivas de Archivo y Besley no caben en los 90 KB.** Archivo cursiva (anchura 100, peso
+   400 a 700) pesa unos 35 KB y Besley cursiva unos 40 KB. Hoy no se sirven y el navegador inclina
+   la redonda. 5.4.2 usa la cursiva para los términos en inglés y el logo secundario la usa en
+   Besley: el plan tiene que decir si son diferidas (al aparecer la primera cursiva) y con qué
+   presupuesto, o si basta la oblicua.
+3. **El cero distinguible ya tiene nombre (5.4.2):** `zero` da el cero con barra (`zero.slash`) y
+   `ss10`, con punto (`zero.dotted`). Activarlo desde el CSS no basta: `font-variant-numeric` no se
+   suma, así que el `tabular-nums` de `.cr-numero` lo quitaría justo en los números. Por eso el guion
+   lo deja como glifo del `0`. Si prefieres el punto, es una línea del guion.
+4. **`font-display` no estaba en el plan.** Se usa `swap` en las tres y precarga de Archivo y Besley
+   en `app.html`. Al abrir sin caché se ve un instante la fuente de respaldo.
+5. **«Esperar a que carguen las fuentes» no es solo `document.fonts.ready`.** Una fuente que todavía
+   no se ha usado no está «cargando», así que `ready` puede resolver antes de que llegue. Las pruebas
+   comprueban además que cada familia que la página usa está `loaded`.
+6. **«Fecha fija» no puede ser el reloj de Playwright.** `page.clock.setFixedTime` también para
+   `performance.now()`, y las transiciones de Svelte, que miden el tiempo con él, no terminan nunca.
+   Las pruebas fijan `Date` y `Math.random` con un guion propio antes de cargar la página.
+7. **Fallo de la lámina (S3) que han cazado las capturas.** Si se avanza en los primeros 320 ms
+   después de abrir la lámina («Hasta el final», «Paso adelante» o la tecla `Fin`), `Escenario`
+   lo toma por un avance durante el deslizamiento (`saltar`) y, en el Chromium de la imagen, el
+   dibujo queda fuera de su recuadro: un SVG de 1280 px de ancho en `y = −100`, ampliado encima del
+   título, el código y la ficha, y así se queda. Pasó en 14 de 15 intentos y nunca esperando 500 ms.
+   En Windows salió en una captura de página entera. La prueba espera 400 ms antes de saltar; hay
+   que arreglarlo en `Escenario.svelte` (H1) y quitar esa espera.
+8. **No se pueden ver la noche y el día a la vez con `color-scheme`.** Un panel con
+   `color-scheme: dark` dentro de una página de día sigue con los colores de día: el `light-dark()`
+   de los tokens se resuelve en `:root`, donde se declaran. Las maquetas o muestrarios que quieran los
+   dos modos lado a lado necesitan `iframe` o capturas. El muestrario usa el conmutador.
+9. **Tolerancias.** Con la imagen oficial y las fuentes propias no ha hecho falta ninguna: la CI
+   corre con tolerancia 0 (`REVIENTACAJAS_VISUAL_EXACTO`). Las del plan (0,1 % y 1 %) quedan para
+   ejecutarlo sin `--exacto`. Propuesta: mantener 0 hasta la primera falsa alarma (R24).
+10. **El trabajo de la CI compila Rust dentro del contenedor** (la imagen no trae Rust ni `gcc`).
+    Si tarda demasiado, el trabajo «Web» podría pasarle el WASM como artefacto; no se ha hecho para
+    no tocar ese trabajo. La regla de 7.6.5 de actualizar referencias solo con la etiqueta
+    `actualizar-capturas` tampoco está: hoy se actualizan a mano con `--update-snapshots`.
+11. **Los TTF de origen no se versionan.** El guion los descarga por SHA-256 a
+    `target/fuentes/origen/`. 5.16 pide copiarlos a `arte/fuentes/` para los renders de Blender
+    (Besley en placas y dial): eso queda para quien haga los renders (S6), con el mismo commit.
+12. **Quedan dos textos de S8 desfasados**, que este *spike* no podía tocar: la nota del grupo de
+    tipografía de `tokens.toml` («Las fuentes llegan en S11; mientras, las de respaldo») y el aviso
+    de `s8-revision.md` de que las fuentes no se cargan.
+
+### Cómo probarlo en tu equipo
+
+Las fuentes y su presupuesto:
+
+```powershell
+python herramientas/fuentes/generar.py --comprobar
+cargo xtask fuentes
+```
+
+Las capturas, con Docker Desktop abierto (la primera vez descarga la imagen, unos 3,7 GB):
+
+```powershell
+cargo xtask wasm --desarrollo
+cd app
+npm ci
+npm run visual:docker -- --exacto --repeat-each=10
+```
+
+Las pruebas que ya había:
+
+```powershell
+cargo xtask tokens --comprobar
+cd app
+npm run check
+npm run e2e
+```
+
+Para mirarlo tú, sigue [`s11-revision.md`](s11-revision.md).
 
 ---
 
