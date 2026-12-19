@@ -1,0 +1,28 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.58"
+tipo = "leer_ficha"
+titulo = "La ficha del maletín"
+nivel = "N1"
+conceptos = ["C05.5"]
+estado = "borrador"
+enunciado = "Lee la ficha del Escribano del programa de «Guardar sin perder el botín» y contesta a cada pregunta:"
+libro = "4.1"
+explicacion = """
+La primera línea dice **qué pasó** (artículo E0382). La flecha `-->` dice **dónde**: línea 8. Las
+marcas `---` cuentan la historia: en la 7 `botin` entrega la llave a `guardar`. El `help:` propone
+`.clone()`: funciona, pero no siempre es lo mejor.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una ficha se lee de arriba abajo: primero el artículo, después la flecha." },
+    { herramienta = "rayos_x", texto = "Busca la línea que empieza por `-->`: el número antes de los dos puntos es la línea." },
+    { herramienta = "chuleta", texto = "En `--> src/main.rs:5:16`, la línea es la 5 y la columna, la 16." },
+]
+
+[leer_ficha]
+de = "R05.52"
+preguntas = [
+    { tipo = "codigo" },
+    { tipo = "linea_principal" },
+    { tipo = "linea_de_etiqueta", etiqueta = "value moved here" },
+    { tipo = "que_propone_help" },
+]

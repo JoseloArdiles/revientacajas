@@ -1,0 +1,25 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R05.53. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/05-el-puerto/retos/R05.53-el-plano-entregado.toml
+---
+{
+  "reto": "R05.53",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `plano`",
+          "linea": 4,
+          "columna": 16,
+          "texto": "error[E0382]: borrow of moved value: `plano`\n --> src/main.rs:4:16\n  |\n2 |     let plano = String::from(\"muelle 3\");\n  |         ----- move occurs because `plano` has type `String`, which does not implement the `Copy` trait\n3 |     let copia = plano;\n  |                 ----- value moved here\n4 |     println!(\"{plano} y {copia}\");\n  |                ^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let copia = plano.clone();\n  |                      ++++++++"
+        }
+      ]
+    }
+  ]
+}

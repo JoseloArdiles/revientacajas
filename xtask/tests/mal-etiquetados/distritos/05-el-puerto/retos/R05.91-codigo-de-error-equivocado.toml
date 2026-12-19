@@ -1,0 +1,57 @@
+#:schema ../../../../../../contenido/esquema/reto.schema.json
+# MAL ETIQUETADO A PROPÓSITO: rustc da E0382 en la línea 4, no E0505.
+id = "R05.91"
+tipo = "compila"
+titulo = "El plano entregado (código equivocado)"
+nivel = "N2"
+conceptos = ["C05.4"]
+estado = "borrador"
+enunciado = "¿Compila este programa?"
+codigo = '''
+fn main() {
+    let plano = String::from("muelle 3");
+    let copia = plano;
+    println!("{plano} y {copia}");
+}
+'''
+libro = "4.1"
+explicacion = "`let copia = plano;` entrega la llave: en la línea 4 `plano` ya no la tiene."
+pistas = [
+    { herramienta = "estetoscopio", texto = "Esto va de **mover**." },
+    { herramienta = "rayos_x", texto = "Sigue a `plano` desde la línea 3.", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "Con números sí compila: los enteros se fotocopian." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0505", linea = 4 }]
+
+[compila]
+
+[[compila.motivos]]
+texto = "`plano` entregó su llave a `copia`"
+correcto = true
+
+[[compila.motivos]]
+texto = "Falta `mut` en `let plano`"
+malentendido = "mut-para-mover"
+feedback = "Mover la llave no necesita `mut`."
+
+[[compila.motivos]]
+texto = "No se puede imprimir dos textos a la vez"
+malentendido = "imprimir-consume"
+feedback = "`println!` puede imprimir varios valores."
+
+[[compila.salidas]]
+salida = '''
+muelle 3 y muelle 3
+'''
+malentendido = "mover-copia"
+feedback = "Un `String` no se fotocopia solo."
+
+[[compila.salidas]]
+salida = '''
+ y muelle 3
+'''
+malentendido = "mover-vacia-el-original"
+feedback = "Mover no deja un texto vacío: deja la variable sin llave."

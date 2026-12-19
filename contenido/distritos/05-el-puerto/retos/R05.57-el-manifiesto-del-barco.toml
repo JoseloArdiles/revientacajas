@@ -1,0 +1,67 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.57"
+tipo = "elegir_tipo"
+titulo = "El manifiesto del barco"
+nivel = "N2"
+conceptos = ["C05.2"]
+estado = "borrador"
+enunciado = "El contramaestre apunta cinco datos del barco. Elige el molde de cada uno:"
+libro = "4.1"
+explicacion = """
+Un texto escrito entre comillas en el programa ya existe: basta con mirarlo con `&str`. Un texto
+que va a crecer necesita su propia taquilla en la consigna: `String`. Una letra sola es un
+`char`, un número de cajas que nunca es negativo va bien en `u32` y un sí o no es un `bool`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Para cada dato: ¿es un texto fijo, un texto que crece, una letra, un número o un sí o no?" },
+    { herramienta = "rayos_x", texto = "Mira cómo está escrito cada valor: entre comillas dobles, con `String::from`, entre comillas simples..." },
+    { herramienta = "chuleta", texto = "El nombre de una calle escrito en el código iría en `&str`; una lista de la compra que va creciendo, en `String`." },
+]
+
+[elegir_tipo]
+modo = "tabla"
+opciones = ["&str", "String", "char", "u32", "i32", "bool"]
+
+[[elegir_tipo.filas]]
+dato = "Nombre del muelle, escrito en el programa"
+variable = "muelle"
+valor = '"Muelle 3"'
+mejor = "&str"
+feedback_general = "Un texto entre comillas dobles ya está dentro del programa: se mira con `&str`."
+
+[[elegir_tipo.filas]]
+dato = "Lista de carga, que irá creciendo"
+variable = "lista_de_carga"
+valor = 'String::from("sal")'
+mejor = "String"
+feedback_general = "Lo que crece necesita su propia taquilla en la consigna: un `String`."
+
+[[elegir_tipo.filas]]
+dato = "Inicial de la naviera"
+variable = "inicial"
+valor = "'N'"
+mejor = "char"
+feedback_general = "Una sola letra entre comillas simples es un `char`."
+
+[[elegir_tipo.filas]]
+dato = "Cajas en la bodega"
+variable = "cajas"
+valor = "40"
+mejor = "u32"
+validos = ["i32"]
+nota_validos = "Vale, pero unas cajas nunca son negativas: `u32` lo deja claro."
+feedback_general = "Un número entero de cosas que se cuentan va en un tipo de enteros."
+
+[[elegir_tipo.filas]]
+dato = "¿El barco ha atracado?"
+variable = "atracado"
+valor = "true"
+mejor = "bool"
+feedback_general = "Las respuestas de sí o no son `bool`: `true` o `false`."
+
+[porque]
+razones = [
+    { texto = "Un `String` tiene taquilla propia y crece; un `&str` solo mira un texto", correcta = true },
+    { texto = "`String` y `&str` son el mismo tipo de texto con distinto nombre", malentendido = "string-y-str-iguales" },
+    { texto = "Un `&str` es un `String` más corto, para textos de pocas letras", malentendido = "str-es-texto-corto" },
+]

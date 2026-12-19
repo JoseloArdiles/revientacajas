@@ -1,0 +1,48 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.52. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.52-el-botin-que-no-cuadra.toml
+---
+{
+  "reto": "R04.52",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Total: 650\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 4: for i in 0..3 {",
+      "compila": true,
+      "salida": "Total: 750\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 4: for i in 0..botines.len() {",
+      "compila": true,
+      "salida": "Total: 750\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo incorrecto linea 4: for i in 1..=3 {",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "index out of bounds: the len is 3 but the index is 3",
+        "linea": 5
+      }
+    }
+  ]
+}

@@ -20,6 +20,7 @@ pub mod estado;
 pub mod informe;
 pub mod prefiltro;
 
+pub use ejecutar::{Ejecucion, FinPrograma};
 pub use estado::{EstadoTaller, Rustc, buscar_rustc};
 pub use informe::{Diagnostico, InformeTaller, Prueba, ResultadoPrueba};
 

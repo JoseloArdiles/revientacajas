@@ -1,0 +1,237 @@
+//! La validación rápida (sin `rustc`): el contenido del repositorio está limpio, el esquema está
+//! al día y los errores típicos de quien escribe un reto salen con un mensaje que dice qué hacer.
+
+use std::path::{Path, PathBuf};
+
+use xtask::contenido::fuente::{DistritoFuente, RetoFuente};
+use xtask::contenido::leer::{RetoLeido, traducir_error};
+use xtask::contenido::{Problemas, esquema, leer, textos, validar};
+
+fn repo() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .expect("xtask está dentro del repositorio")
+        .to_path_buf()
+}
+
+fn terminos() -> Vec<textos::TerminoProhibido> {
+    textos::cargar_terminos(&repo().join("contenido/terminos-prohibidos.toml")).unwrap()
+}
+
+#[test]
+fn el_contenido_del_repositorio_no_tiene_errores() {
+    let repo = repo();
+    let mut problemas = Problemas::default();
+    let contenido = leer::leer(&repo.join("contenido"), &repo, &mut problemas);
+    validar::validar(&contenido, &terminos(), &mut problemas);
+    let errores: Vec<String> = problemas.lista.iter().map(|p| p.to_string()).collect();
+    assert_eq!(problemas.errores(), 0, "{errores:#?}");
+    assert!(contenido.retos().count() >= 10);
+}
+
+#[test]
+fn el_esquema_guardado_esta_al_dia() {
+    let guardado = std::fs::read_to_string(repo().join("contenido/esquema/reto.schema.json"))
+        .expect("existe contenido/esquema/reto.schema.json");
+    let generado = serde_json::to_string_pretty(&esquema::esquema_reto()).unwrap() + "\n";
+    assert!(
+        guardado.replace("\r\n", "\n") == generado,
+        "el esquema cambió: ejecuta `cargo xtask esquema`"
+    );
+}
+
+/// Un reto «¿Compila?» correcto; cada prueba le cambia una cosa.
+const BASE: &str = r#"id = "R05.99"
+tipo = "compila"
+titulo = "Un reto de prueba"
+nivel = "N2"
+conceptos = ["C05.4"]
+estado = "borrador"
+enunciado = "¿Compila este programa?"
+codigo = '''
+fn main() {
+    let plano = String::from("muelle 3");
+    let copia = plano;
+    println!("{plano} y {copia}");
+}
+'''
+libro = "4.1"
+explicacion = "`let copia = plano;` entrega la llave."
+pistas = [
+    { herramienta = "estetoscopio", texto = "Esto va de **mover**." },
+    { herramienta = "rayos_x", texto = "Sigue a `plano`.", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "Con números sí compila." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 4 }]
+
+[compila]
+
+[[compila.motivos]]
+texto = "`plano` entregó su llave"
+correcto = true
+
+[[compila.motivos]]
+texto = "Falta `mut`"
+malentendido = "mut-para-mover"
+feedback = "Mover no necesita `mut`."
+
+[[compila.motivos]]
+texto = "No se imprimen dos textos"
+malentendido = "imprimir-consume"
+feedback = "`println!` imprime varios."
+
+[[compila.salidas]]
+salida = "muelle 3 y muelle 3"
+malentendido = "mover-copia"
+feedback = "Un `String` no se fotocopia."
+
+[[compila.salidas]]
+salida = " y muelle 3"
+malentendido = "mover-vacia-el-original"
+feedback = "Mover deja la variable sin llave."
+"#;
+
+fn distrito() -> DistritoFuente {
+    DistritoFuente {
+        id: "05-el-puerto".into(),
+        parada: 5,
+        nombre: "El Puerto".into(),
+        capitulos_temario: vec![5],
+    }
+}
+
+/// Valida `texto` como si fuera `R05.99-prueba.toml` y devuelve los mensajes.
+fn mensajes(texto: &str) -> Vec<String> {
+    let fuente: RetoFuente = match toml::from_str(texto) {
+        Ok(fuente) => fuente,
+        Err(error) => {
+            let (linea, mensaje) = traducir_error(error.message(), error.span(), texto);
+            return vec![format!("línea {:?}: {mensaje}", linea.map(|l| l.0))];
+        }
+    };
+    let reto = RetoLeido {
+        ruta: "R05.99-prueba.toml".into(),
+        archivo: "R05.99-prueba.toml".into(),
+        distrito: "05-el-puerto".into(),
+        texto: texto.into(),
+        fuente,
+    };
+    let mut problemas = Problemas::default();
+    validar::validar_reto(&reto, &distrito(), &terminos(), &mut problemas);
+    problemas.lista.iter().map(|p| p.to_string()).collect()
+}
+
+fn contiene(lista: &[String], trozo: &str) -> bool {
+    lista.iter().any(|m| m.contains(trozo))
+}
+
+#[test]
+fn el_reto_base_es_valido() {
+    let lista = mensajes(BASE);
+    assert!(lista.is_empty(), "{lista:#?}");
+}
+
+#[test]
+fn un_campo_mal_escrito_dice_cual_y_sugiere_el_bueno() {
+    let lista = mensajes(&BASE.replace("explicacion =", "explicasion ="));
+    assert!(
+        contiene(
+            &lista,
+            "el campo «explicasion» no existe aquí. ¿Querías decir «explicacion»?"
+        ),
+        "{lista:#?}"
+    );
+    assert!(contiene(&lista, "línea Some(16)"), "{lista:#?}");
+}
+
+#[test]
+fn la_tabla_de_otro_tipo_sobra() {
+    let lista = mensajes(&BASE.replace("tipo = \"compila\"", "tipo = \"hueco\""));
+    assert!(contiene(&lista, "falta su tabla [hueco]"), "{lista:#?}");
+    assert!(
+        contiene(&lista, "[compila]: sobra esta tabla"),
+        "{lista:#?}"
+    );
+}
+
+#[test]
+fn las_pistas_van_en_orden_y_son_tres() {
+    let lista = mensajes(&BASE.replace(
+        "{ herramienta = \"chuleta\", texto = \"Con números sí compila.\" },",
+        "",
+    ));
+    assert!(contiene(&lista, "hay 2: son exactamente 3"), "{lista:#?}");
+    let lista = mensajes(&BASE.replace("\"estetoscopio\"", "\"chuleta\""));
+    assert!(
+        contiene(&lista, "la pista 1 tiene que ser «estetoscopio»"),
+        "{lista:#?}"
+    );
+}
+
+#[test]
+fn el_enunciado_termina_en_interrogacion_o_dos_puntos() {
+    let lista = mensajes(&BASE.replace("¿Compila este programa?", "Mira este programa."));
+    assert!(
+        contiene(&lista, "tiene que terminar en «?» o en «:»"),
+        "{lista:#?}"
+    );
+}
+
+#[test]
+fn una_linea_de_error_que_no_existe() {
+    let lista = mensajes(&BASE.replace("linea = 4 }]", "linea = 9 }]"));
+    assert!(
+        contiene(&lista, "la línea 9 no existe: el código tiene 5 líneas"),
+        "{lista:#?}"
+    );
+}
+
+#[test]
+fn los_terminos_prohibidos_del_canon() {
+    let lista = mensajes(&BASE.replace(
+        "`let copia = plano;` entrega la llave.",
+        "Lee el informe: es simplemente un golpe más.",
+    ));
+    assert!(contiene(&lista, "«informe» no se usa así"), "{lista:#?}");
+    assert!(
+        contiene(&lista, "«simplemente» no se usa así"),
+        "{lista:#?}"
+    );
+    assert!(contiene(&lista, "«golpe» no se usa así"), "{lista:#?}");
+}
+
+#[test]
+fn la_chuleta_no_puede_ser_el_mismo_programa() {
+    let texto = BASE.replace(
+        "{ herramienta = \"chuleta\", texto = \"Con números sí compila.\" },",
+        "{ herramienta = \"chuleta\", texto = \"Mira:\", codigo = \"fn main() {\\n    let plano = String::from(\\\"muelle 4\\\");\\n    let copia = plano;\\n    println!(\\\"{copia}\\\");\\n}\\n\", salida = \"muelle 4\" },",
+    );
+    let lista = mensajes(&texto);
+    assert!(
+        contiene(&lista, "el código de la chuleta se parece un"),
+        "{lista:#?}"
+    );
+}
+
+#[test]
+fn una_columna_de_mas_y_un_tabulador() {
+    let texto = BASE.replace(
+        "    let copia = plano;",
+        "\tlet copia = plano; // un comentario muy largo que pasa de setenta y dos columnas",
+    );
+    let lista = mensajes(&texto);
+    assert!(contiene(&lista, "tiene un tabulador"), "{lista:#?}");
+    assert!(contiene(&lista, "columnas (máximo 72)"), "{lista:#?}");
+}
+
+#[test]
+fn el_porque_sobra_en_un_reto_que_no_es_de_elegir() {
+    let con_porque = format!(
+        "{BASE}\n[porque]\nrazones = [{{ texto = \"a\", correcta = true }}, {{ texto = \"b\", malentendido = \"x\" }}, {{ texto = \"c\", malentendido = \"y\" }}]\n"
+    );
+    let lista = mensajes(&con_porque);
+    assert!(contiene(&lista, "[porque]: sobra"), "{lista:#?}");
+}

@@ -8,9 +8,158 @@ arquitectura con estos datos.
 | *Spike* | Estado | Fecha |
 |---|---|---|
 | S1. Esqueleto de punta a punta | **Superado** (CI en verde, PR #1 fusionada) | 19-12-2026 |
-| S2. Taller en un Windows limpio | **Superado** en Windows Sandbox, a falta de que la CI pase en GitHub | 19-12-2026 |
-| S4. Editor | **Superado** en las pruebas automáticas (Chromium, Firefox, WebKit y WebView2) y en la prueba manual con teclado latinoamericano en Chromium. Quedan Firefox y la app de escritorio con teclado físico, y la CI en GitHub | 19-12-2026 |
-| S3 a S12 | Sin empezar | |
+| S2. Taller en un Windows limpio | **Superado** en Windows Sandbox (PR #2 fusionada) | 19-12-2026 |
+| S4. Editor | **Superado** en las pruebas automáticas (Chromium, Firefox, WebKit y WebView2) y en la prueba manual con teclado latinoamericano en Chromium. Quedan Firefox y la app de escritorio con teclado físico. PR #4 fusionada con la CI en verde | 19-12-2026 |
+| S5. Contenido | **Superado** en el equipo de desarrollo: Taplo marca los errores y la verificación caza los 3 retos mal etiquetados en 2 s. Falta verlo en VS Code y que la CI pase en GitHub | 19-12-2026 |
+| S3 y S6 a S12 | Sin empezar | |
+
+---
+
+## S5. Contenido
+
+**Rama:** `h0/s5-contenido`. **Equipo:** el de desarrollo (Windows 11 Pro, Rust 1.100.0, 16 hilos).
+Taplo se probó con su CLI nativa (`taplo-cli` 0.10.0) y con la de npm (`@taplo/cli`, que trae
+Taplo 0.9.0), las dos instaladas en una carpeta temporal.
+
+### Qué se ha construido
+
+| Pieza | Dónde | Qué hace |
+|---|---|---|
+| Tipos fuente | `xtask/src/contenido/fuente.rs` | `RetoFuente` con `serde` y `schemars`: la cabecera común, `[verificacion]`, `[[pistas]]`, `[porque]` y las tablas de los 15 tipos (14 y el montaje). Rechazan los campos desconocidos. Los comentarios `///` salen en el esquema, y VS Code los enseña al pasar el ratón |
+| Lectura | `xtask/src/contenido/leer.rs` | UTF-8 sin BOM, LF y la primera línea `#:schema`. Los errores de `toml`/`serde` se traducen: «línea 16: el campo «explicasion» no existe aquí. ¿Querías decir «explicacion»?» |
+| Validación rápida | `validar.rs`, `codigo.rs`, `textos.rs` | Formato de los identificadores, nombre del archivo y capítulo del distrito, longitudes, enunciado con `?` o `:`, tabla del tipo y ninguna otra, código (líneas por capítulo, aviso a partir de 60 columnas y error a partir de 73, sin tabuladores ni emoji, nombres ASCII con el *lexer* de `rustc`, ni `std::time` ni `rand`), marcadores `@@`, 3 pistas en orden y sin la respuesta, chuleta parecida a lo sumo en un 80 % (por fichas), `[porque]`, reglas de cada tipo y términos prohibidos de `contenido/terminos-prohibidos.toml`, con sus excepciones y `# lint: permitir <id>` |
+| Esquema | `cargo xtask esquema` → `contenido/esquema/{reto,distrito}.schema.json` | `schemars` en borrador 7, más un `allOf` con 15 cláusulas `if`/`then`: `tipo = "hueco"` exige `[hueco]` y prohíbe las otras 14 tablas. También exige o prohíbe `codigo`, `[verificacion]` y `[porque]` según el tipo |
+| Taplo | `.taplo.toml` y la primera línea de cada TOML | Asocia retos y distritos con su esquema |
+| `cargo xtask contenido` | `xtask/src/orden_contenido.rs`, `json.rs` | Valida en 0,05 s y escribe `app/static/contenido/indice.json` y un JSON por distrito con *hash* en el nombre (no se versiona). Cada reto lleva sus resultados precalculados, sacados de las instantáneas |
+| `--verificar` | `verificar.rs`, `ejecucion.rs` | Desglosa cada reto en programas: el original, la chuleta, cada aceptada e incorrecta del hueco, los órdenes libres, las trampas y los intercambios de líneas vecinas al ordenar, los arreglos, la paleta del `match` y las filas de elegir el tipo. Los compila en el taller (`wasm32-wasip1`, wasmtime con límites) y los que deben imprimir, también en nativo, ejecutándolos 3 veces. Compara el resultado, el conjunto exacto de `{codigo, linea}`, los avisos, la salida normalizada (6.7.2), el pánico, el determinismo, que el taller imprima lo mismo que la terminal y el formato de `rustfmt` |
+| Instantáneas | `instantaneas.rs` → `contenido/instantaneas/<distrito>/<id>.snap` | Con `insta`, en su propia ruta. Guardan los diagnósticos (código, línea, columna y el texto de `rustc` sin rutas del equipo), la salida, cómo terminó y cuántas ejecuciones nativas coincidieron |
+| Taller | `crates/taller/src/ejecutar.rs` y `compilar.rs` | `Ejecutor::ejecutar_programa(modulo, entrada, argumentos)` ejecuta un programa con su `main` y devuelve la salida tal cual y `FinPrograma`. El código se escribe ahora en `src/main.rs`: los mensajes dicen `--> src/main.rs:5:16`, como en un proyecto de Cargo (6.8.3). Lleva 5 pruebas nuevas (`tests/programa.rs`) |
+| Contenido | `contenido/distritos/04-cocheras-del-tranvia` y `05-el-puerto` | 10 retos `borrador` de 10 tipos distintos: ordenar, encontrar el *bug*, opción múltiple, arreglar, ¿compila?, señalar, predecir la salida, hueco, elegir el tipo y leer la ficha. Hay un `distrito.toml` mínimo en cada distrito |
+| Mal etiquetados | `xtask/tests/mal-etiquetados/` y `xtask/tests/mal_etiquetados.rs` | Tres retos que mienten: R05.91, código de error equivocado; R05.92, salida equivocada, y R05.93, «compila» falso. La prueba exige un error por reto con el mensaje exacto |
+| Guía | `contenido/COMO-ESCRIBIR-UN-RETO.md` | El peldaño 1, paso a paso, con `R05.60` reservado |
+| CI | `.github/workflows/ci.yml` | El trabajo «Rust» añade `cargo test -p xtask`. Hay un trabajo nuevo, «Contenido», que comprueba que el esquema está al día, ejecuta `cargo xtask contenido --verificar --hilos 4` y falla si una instantánea cambia |
+
+### Criterios medidos
+
+| Criterio (tabla 6.13) | Resultado | ¿Cumple? |
+|---|---|---|
+| VS Code autocompleta y marca un campo mal escrito | Con la CLI de Taplo, que es el motor de Even Better TOML: `explicasion` da «Additional properties are not allowed ('explicasion' was unexpected)» y «"explicacion" is a required property»; `herramienta = "rayos-x"` da «"rayos-x" is not one of ["estetoscopio","rayos_x","chuleta"]». Los 10 retos y los 2 distritos: 0 errores. **VS Code no se pudo abrir desde aquí** | Sí en Taplo; falta que lo veas en VS Code |
+| … incluida la cláusula `if`/`then` por tipo | `tipo = "hueco"` con la tabla `[compila]` da «"hueco" is a required property» y «False schema does not allow {…}» sobre `[compila]` | Sí (en Taplo) |
+| La verificación detecta 3 retos mal etiquetados | Los 3, en 0,6 s. R05.91: «rustc da E0382 en la línea 4, pero declaras E0505 en la línea 4». R05.92: «la salida real es «ron añejo⏎ron», pero declaras «ron añejo⏎ron añejo» (línea 2 de la salida: rustc imprime «ron» y declaras «ron añejo»)». R05.93: «declaras `resultado = "compila"`, pero no compila: E0382 en la línea 4». La prueba automática lo comprueba en cada `cargo test` | Sí |
+| `insta` con ruta propia de instantáneas | `contenido/instantaneas/<distrito>/<id>.snap`. `cargo insta pending-snapshots` (cargo-insta 1.49.0, desde la raíz) encontró las 10 nuevas y `cargo insta accept` las aceptó. Una segunda pasada no cambia nada | Sí |
+| Tarda ≤ 2 min | 10 retos, 57 trabajos: 57 compilaciones en el taller y 14 programas también en nativo (3 ejecuciones cada uno). **15,8 s** la primera vez tras compilar `xtask`; después, **1,7 s** con 16 hilos y **2,9 s** con 4. La validación rápida, **0,05 s** | Sí, con mucho margen |
+| Forma del campo `[porque]` | Fijada (ver abajo) y comprobada en 4 retos | Sí |
+| El usuario escribe un reto (peldaño 1) | Guía lista e identificador `R05.60` reservado | Te toca |
+
+Todo lo que afirman los 10 retos lo confirmó `rustc` 1.100.0. Entre otras cosas, que en R04.51
+intercambiar `paradas -= 1;` con la `}` produce un bucle sin fin (se corta a los 64 KB) y que cada
+tipo no clasificado de R05.57 da E0308. El JSON de los dos distritos pesa 26,4 KB sin comprimir:
+5,5 KB con gzip para los 8 retos de El Puerto.
+
+### La forma de `[porque]`
+
+La que proponía 6.6.8, ya comprobada:
+
+```toml
+[porque]
+razones = [
+    { texto = "Solo vacía su taquilla quien conserva la llave al cerrar la `}`", correcta = true },
+    { texto = "`println!` vacía la taquilla después de imprimir", malentendido = "imprimir-consume" },
+    { texto = "Rust vacía las taquillas en orden alfabético", malentendido = "orden-de-liberacion-inventado" },
+]
+```
+
+- Lleva **exactamente 3** razones; **una** tiene `correcta = true` y no lleva `malentendido`. Las
+  otras dos llevan `malentendido`, que va al Cuaderno como idea a revisar.
+- Cada texto es Markdown en línea de hasta 120 caracteres, y no puede haber dos iguales. Se avisa si
+  la correcta es la más larga y supera en un 40 % la media de las otras: se acertaría por la longitud.
+- No hay `feedback`. Si se falla el porqué, la rueda «encaja con dudas» y se enseña la razón
+  correcta, que ya es la frase que explica (sistemas §3.8).
+- Es **obligatorio** en los retos de elegir: `opcion_multiple`, `elegir_tipo`, `senalar` y
+  `predecir_salida` con `modo = "elegir"`. En los demás tipos está **prohibido**, porque nunca se
+  pregunta. Se escribe con la misma forma que las opciones de T01 (`correcta = true`), que quien
+  escribe retos ya conoce.
+
+### Lo que el plan tiene que ajustar
+
+1. **Dónde viven los tipos.** El plan (6.6.9) pone `RetoFuente` en `xtask` y el `Reto` compilado en
+   `nucleo`. Así se ha hecho, para que el WASM no cargue con `toml` ni con `schemars`. NR02 debería
+   decir que solo los tipos **compilados** van en `nucleo`. El JSON de S5 lleva la forma fuente más
+   los precalculados; el `Reto` con los marcadores resueltos en posiciones sigue pendiente en NR02.
+2. **Las reglas de `.taplo.toml` no funcionan en Windows.** Taplo 0.10 compara los patrones de
+   `include` (que en Windows quedan como `C:\...`) con la ruta de la URL del archivo (`/C:/...`), y
+   nunca coinciden. Las dos CLI ignoran las reglas, y con toda probabilidad la extensión también,
+   porque usa el mismo código. La solución es que **cada TOML empiece por**
+   `#:schema ../../../esquema/reto.schema.json`, la directiva de Taplo. La validación lo exige y
+   dice qué línea poner. `.taplo.toml` se queda para Linux y macOS, donde no se ha probado.
+   Además, la CLI de npm no encuentra archivos con rutas relativas en Windows: hay que pasarle
+   rutas absolutas.
+3. **Los mensajes de Taplo están en inglés y son genéricos.** Por ejemplo, «False schema does not
+   allow {…}» vuelca la tabla entera. Los mensajes en español con archivo, campo y arreglo solo
+   salen de `cargo xtask contenido`.
+4. **El esquema tiene que ser del borrador 7**, el que mejor entiende Taplo; `schemars` 1.x genera el
+   2020-12 por defecto. Además, se quitan los `null` de los `Option`, porque en TOML no existen.
+5. **Instantáneas.** `insta` (1.49.0) guarda `.snap` con una cabecera YAML, no `.json`, así que la
+   ruta es `contenido/instantaneas/<distrito>/<id>.snap`. Como no se ejecuta dentro de un `#[test]`,
+   `xtask` compara primero por su cuenta y solo llama a `insta` si algo cambia. `cargo insta review`
+   se lanza desde la **raíz** del repositorio. Para aceptar todas: `--aceptar` o
+   `INSTA_UPDATE=always`. El paso `git diff --exit-code contenido/instantaneas` de 6.8.7 sobra (con
+   `CI=true`, `insta` no escribe y la orden ya falla), aunque se ha dejado. Las instantáneas no
+   llevan `huella`, y las relacionadas y los hijos `help:`/`note:` no van estructurados: van en el
+   texto de `rustc`.
+6. **Columnas.** 6.6.3 dice «error desde 72», y el ejemplo de 6.8.2, «74 columnas (máximo 72)». Se
+   ha tomado 72 como máximo permitido, igual que `max_width = 72` de `rustfmt`, y el aviso a partir
+   de 61.
+7. **`rustfmt` en la CI.** `rust-toolchain.toml` no pide componentes, así que el trabajo
+   «Contenido» añade `rustup component add rustfmt`. La otra opción es poner
+   `components = ["rustfmt"]` en `rust-toolchain.toml`.
+8. **Ejecución nativa.** Necesita el enlazador del sistema (Build Tools en Windows, `cc` en Linux).
+   Solo se compila en nativo lo que tiene que imprimir algo (14 de 57). Los diagnósticos salen de
+   la compilación a `wasm32-wasip1`, que es lo que verá el jugador en el taller.
+9. **T07 genera `println!("{variable}")`.** Las tuplas y los *arrays* no tienen `Display`: para
+   ellos habría que generar `{variable:?}`.
+10. **El ejemplo R06.51 de 6.6.8 usa «ala norte» y «ala sur»**, prohibido por el canon (b.10, K10).
+    El reto equivalente de S5 no lo copia.
+11. **Versiones:** `toml` 1.2.3, `schemars` 1.2.3 e `insta` 1.49.0 existen y funcionan, así que se
+    pueden marcar como V. Fijar `regex` = 1.13.2 (6.3.1 decía «a fijar»). `xtask` usa además
+    `tempfile` 3.27.0 y la herramienta `cargo-insta` 1.49.0, que se instala aparte.
+12. **Queda para XT02:**
+    - las referencias a `conceptos.toml`, `malentendidos.toml`, `libro.toml` y los guiones, que
+      todavía no existen;
+    - las cajas y las ranuras de `distrito.toml`;
+    - `[[archivo]]`;
+    - verificar `traza`, `escribir`, `encargo`, `montaje` y las plantillas;
+    - la caché por SHA-256;
+    - las 200 permutaciones al azar de ordenar (ahora: órdenes libres, trampas, intercambios de
+      líneas vecinas y todo con `exhaustivo`);
+    - la traducción de las fichas del Escribano;
+    - el presupuesto con brotli.
+
+    `completar_match` ya se verifica (toda la paleta en todos los brazos), pero ningún reto de los
+    10 lo usa.
+
+### Cómo probarlo en tu equipo
+
+```powershell
+cargo xtask esquema
+```
+
+```powershell
+cargo xtask contenido --verificar
+```
+
+```powershell
+cargo xtask contenido --verificar --raiz xtask/tests/mal-etiquetados --sin-instantaneas
+```
+
+```powershell
+cargo test -p xtask -p taller
+```
+
+En VS Code, con Even Better TOML, abre un reto de `contenido/distritos/05-el-puerto/retos/` y cambia
+`explicacion` por `explicasion`, o `tipo = "compila"` por `tipo = "hueco"`: tiene que subrayarlo.
+Para revisar las instantáneas una a una: `cargo install cargo-insta --version 1.49.0 --locked` y
+`cargo insta review`.
 
 ---
 
@@ -194,8 +343,11 @@ Visual Studio (`link.exe` y `cl.exe` ausentes). El resultado tal cual está en
    - Errores de la instancia: `Trap::{StackOverflow, Interrupt, OutOfFuel}` e `I32Exit`.
    - La *feature* `p1` de `wasmtime-wasi` arrastra `component-model` y `async` de wasmtime. Aun así,
      el programa cabe.
-3. **Con 20 épocas de 100 ms, el corte llega tarde: 2,13 s.** Con 19 llega a 1,88 s. El límite es
-   «19 épocas».
+3. **No hay que contar épocas: hay que mirar la hora real.** Con 20 épocas de 100 ms el corte
+   llegaba a los 2,13 s, y con 19 a los 1,88 s en este equipo, pero a los 2,02 s en la CI de GitHub
+   tras fusionar S2: si el equipo va cargado, el hilo del reloj se despierta tarde. Desde S5, la
+   época avanza cada 20 ms y en cada aviso un `epoch_deadline_callback` compara el tiempo real con
+   1,8 s (`UpdateDeadline::Interrupt` o `Continue(1)`). El bucle infinito se corta a los 1,82 s.
 4. **La salida llena no hace entrar en pánico al programa.** En wasmtime-wasi 48, cuando la tubería
    se llena, la escritura falla y la instancia termina con error. El taller lo reconoce porque hay
    64 KB de salida, y no porque haya un `panic!`.

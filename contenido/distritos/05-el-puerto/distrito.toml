@@ -1,0 +1,7 @@
+#:schema ../../esquema/distrito.schema.json
+# Versión mínima del spike S5: solo los campos que necesita la validación de los retos.
+# Las cajas, las ranuras, el plan del Jefe y el pestillo llegan con XT02 (plan 6.6.4).
+id = "05-el-puerto"
+parada = 5
+nombre = "El Puerto"
+capitulos_temario = [5]

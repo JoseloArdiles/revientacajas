@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.51"
+tipo = "opcion_multiple"
+titulo = "¿Cuántas veces se vacía la taquilla?"
+nivel = "N2"
+conceptos = ["C05.8", "C05.4"]
+estado = "borrador"
+enunciado = "Al terminar `main`, ¿cuántas veces se libera la memoria de las letras «lingotes»?"
+codigo = '''
+fn main() {
+    let botin = String::from("lingotes");
+    let maleta = botin;
+    println!("{maleta}");
+}
+'''
+libro = "4.1"
+explicacion = """
+La taquilla tiene **una sola llave**. En la línea 3 pasa de `botin` a `maleta` ([[mover]]). Al
+llegar a la `}`, Rust vacía las taquillas de quien **todavía tiene llave**: una sola liberación,
+en un punto exacto que decide el compilador.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Esto va de **quién tiene la llave** cuando se cierra la `}`." },
+    { herramienta = "rayos_x", texto = "Mira la línea 3: después de ella, ¿quién guarda la llave?", lineas = [3, 5] },
+    { herramienta = "chuleta", texto = "Parecido: tras `let copia = plano.clone();` hay dos taquillas con dos llaves, y en la `}` se vacía cada una una vez." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+lingotes
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "Una vez, al cerrar la `}` de la línea 5"
+correcta = true
+al_acertar = "Eso es: una llave, un dueño, una sola liberación."
+
+[[opcion_multiple.opciones]]
+texto = "Dos veces: una por `botin` y otra por `maleta`"
+malentendido = "doble-liberacion"
+feedback = "Tiene lógica si cada variable vaciara «su» taquilla. Pero solo hay una taquilla y una llave: `botin` la entregó en la línea 3."
+
+[[opcion_multiple.opciones]]
+texto = "Una vez, en la línea 3, al mover la llave"
+malentendido = "mover-borra-datos"
+feedback = "Mover no vacía nada: solo cambia quién tiene la llave. Las letras siguen ahí y `maleta` las imprime."
+
+[[opcion_multiple.opciones]]
+texto = "Ninguna: se recoge cuando termina el programa"
+malentendido = "liberacion-diferida"
+feedback = "Otros lenguajes tienen un recolector que pasa cuando le parece. En Rust la liberación tiene sitio fijo: la `}` del dueño."
+
+# La pregunta del porqué (forma fijada en el spike S5): tres razones, una correcta.
+[porque]
+razones = [
+    { texto = "Solo vacía su taquilla quien conserva la llave al cerrar la `}`", correcta = true },
+    { texto = "`println!` vacía la taquilla después de imprimir", malentendido = "imprimir-consume" },
+    { texto = "Rust vacía las taquillas en orden alfabético", malentendido = "orden-de-liberacion-inventado" },
+]

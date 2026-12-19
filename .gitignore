@@ -1,3 +1,5 @@
 /target
 record_revientacajas.txt
 ranking_revientacajas.txt
+# Copias de trabajo y ajustes locales de las herramientas de IA: nunca se versionan.
+/.claude/

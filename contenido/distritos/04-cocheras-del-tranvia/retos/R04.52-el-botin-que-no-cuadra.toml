@@ -1,0 +1,58 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.52"
+tipo = "encontrar_bug"
+titulo = "El botín que no cuadra"
+nivel = "N3"
+conceptos = ["C04.6", "C04.7"]
+estado = "borrador"
+enunciado = "Debería imprimir `Total: 750`, pero imprime `Total: 650`. Toca la línea culpable y arréglala:"
+codigo = '''
+fn main() {
+    let botines = [100, 250, 400];
+    let mut total = 0;
+    for i in 1..3 {
+        total += botines[i];
+    }
+    println!("Total: {total}");
+}
+'''
+libro = "3.5"
+explicacion = """
+Las posiciones de un array empiezan en **0**. `1..3` recorre 1 y 2 y se salta el primer botín.
+Hace falta `0..3`, o mejor `0..botines.len()`, que no se rompe si mañana hay cuatro botines.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Faltan exactamente 100. ¿Qué botín no se está sumando?" },
+    { herramienta = "rayos_x", texto = "Apunta qué valores toma `i` en cada vuelta del bucle.", lineas = [4] },
+    { herramienta = "chuleta", texto = "En un array de tres, las posiciones son 0, 1 y 2." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Total: 650
+'''
+
+[encontrar_bug]
+salida_esperada = '''
+Total: 750
+'''
+lineas_culpables = [4]
+modo_arreglo = "escribir"
+arreglos = [
+    { linea = 4, texto = "    for i in 0..3 {" },
+    { linea = 4, texto = "    for i in 0..botines.len() {", nota = "El mejor: si el array cambia de tamaño, el bucle se adapta solo." },
+]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 4
+texto = "    for i in 1..=3 {"
+malentendido = "posiciones-desde-uno"
+feedback = "Tiene sentido si se cuenta desde 1, como las personas. Pero la posición 3 no existe: la inspectora te para al ejecutar."
+resultado = "panico"
+panico = { linea = 5, mensaje = "index out of bounds: the len is 3 but the index is 3" }
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 5
+malentendido = "la-suma-esta-mal"
+feedback = "La suma está bien escrita. El problema es **qué posiciones** recorre el bucle."
