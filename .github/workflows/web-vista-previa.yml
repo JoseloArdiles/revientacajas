@@ -1,0 +1,263 @@
+# Vista previa de la web en una URL de versión de workers.dev (plan maestro 6.11.4 y 6.11.5).
+#
+# Solo a mano y siempre desde main (el entorno `vista-previa` rechaza cualquier otra rama y pide tu
+# aprobación antes de cada trabajo que usa el token). Nunca en pull_request ni desde un fork.
+#
+# Acciones (entrada `accion`):
+# - compilar: solo compila (sin secretos) y deja el artefacto `web` para probarlo en local con
+#   `wrangler dev` (`gh run download <id> -n web -D app/build`). Es lo normal para la candidata.
+# - crear:    el primer despliegue (S7). Crea el Worker `revientacajas` con la compilación de
+#   publicación, SIN dirección: sin rutas, sin dominio, `workers_dev: false` y `preview_urls: false`.
+#   Solo hace falta una vez, si el Worker todavía no existe.
+# - subir:    sube una versión con alias (`wrangler versions upload --preview-alias`). El alias real
+#   es `<alias>-<sufijo>`, con un sufijo aleatorio que se genera aquí y se enmascara en el registro:
+#   la dirección completa solo se ve en el panel de Cloudflare. Subir no enciende nada.
+# - encender: enciende las URL de versión del Worker (`preview_urls: true`) para una prueba técnica
+#   sin personas. Se encienden TODAS las de los alias guardados (6.11.5, regla 4).
+# - apagar:   las vuelve a apagar (aplica deploy/cloudflare/wrangler.jsonc tal cual).
+#
+# Encender y apagar usan `wrangler triggers deploy`, que con esta configuración (sin rutas ni cron)
+# solo cambia el ajuste de workers.dev y de las URL de versión del Worker: `preview_urls` explícito
+# manda (hecho 14 de 6.11.5). El token de `vista-previa` solo tiene Workers Scripts: Edit, así que
+# no puede tocar rutas ni dominios; además, cada trabajo con token comprueba que wrangler.jsonc no
+# los declara.
+#
+# El trabajo que compila no tiene secretos y puede compilar una PR sin revisar; los trabajos con el
+# token nunca hacen checkout de la PR ni ejecutan nada de ella: solo suben el artefacto `app/build`
+# (archivos estáticos) con el wrangler y la configuración de main.
+name: web-vista-previa
+
+on:
+  workflow_dispatch:
+    inputs:
+      accion:
+        description: "compilar, crear (primer despliegue, sin dirección), subir (versión con alias), encender o apagar las URL de versión"
+        type: choice
+        options: [compilar, subir, encender, apagar, crear]
+        default: compilar
+      alias:
+        description: "Para «subir»: nombre de la URL de versión (pr-12, candidata, s7). Se le añade un sufijo aleatorio"
+        required: false
+        default: ""
+      pr:
+        description: "Número de la PR que se compila (vacío: se compila main)"
+        required: false
+        default: ""
+      compilacion:
+        description: "publicacion (igual que producción) o desarrollo (con /dev y el service worker de S7)"
+        type: choice
+        options: [publicacion, desarrollo]
+        default: publicacion
+
+permissions: {}
+
+concurrency:
+  group: web-vista-previa
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  # Wrangler no manda estadísticas de uso a Cloudflare.
+  WRANGLER_SEND_METRICS: "false"
+
+jobs:
+  entradas:
+    name: Comprobar las entradas
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Alias, PR y combinaciones válidas; lanzado desde main
+        env:
+          ACCION: ${{ inputs.accion }}
+          ALIAS: ${{ inputs.alias }}
+          PR: ${{ inputs.pr }}
+          COMPILACION: ${{ inputs.compilacion }}
+          REF: ${{ github.ref }}
+        run: |
+          [[ "$REF" == "refs/heads/main" ]] || { echo "Este flujo se lanza solo desde main (es $REF)"; exit 1; }
+          [[ -z "$PR" || "$PR" =~ ^[0-9]{1,6}$ ]] || { echo "PR no válida"; exit 1; }
+          case "$ACCION" in
+            subir)
+              # Alias + «-» + sufijo de 8 + «-revientacajas» no pueden pasar de 63 (hecho 14).
+              [[ "$ALIAS" =~ ^[a-z][a-z0-9-]{0,29}$ ]] || { echo "Alias no válido: minúsculas, cifras y guiones, como mucho 30"; exit 1; } ;;
+            crear)
+              [[ "$COMPILACION" == "publicacion" ]] || { echo "«crear» despliega la compilación de publicación"; exit 1; }
+              [[ -z "$PR" ]] || { echo "«crear» compila main, no una PR"; exit 1; } ;;
+            compilar|encender|apagar) ;;
+            *) echo "Acción no válida"; exit 1 ;;
+          esac
+
+  compilar:
+    name: Compilar la web (sin secretos)
+    needs: entradas
+    if: inputs.accion == 'compilar' || inputs.accion == 'subir' || inputs.accion == 'crear'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.pr && format('refs/pull/{0}/head', inputs.pr) || github.sha }}
+      - name: Instalar Rust (versión de rust-toolchain.toml)
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          # El código de una PR sin revisar no escribe en la caché que luego usa main.
+          save-if: ${{ inputs.pr == '' }}
+      - name: Instalar wasm-bindgen-cli 0.2.130 (la misma versión que el crate)
+        uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
+        with:
+          tool: wasm-bindgen@0.2.130
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Dependencias de la interfaz
+        run: npm ci --ignore-scripts
+        working-directory: app
+      - name: WASM de publicación y contenido
+        run: |
+          cargo xtask wasm
+          cargo xtask contenido
+      - name: Compilar (publicación)
+        if: inputs.compilacion == 'publicacion'
+        run: npm run build
+        working-directory: app
+      - name: Compilar (desarrollo, con /dev y el service worker)
+        if: inputs.compilacion == 'desarrollo'
+        env:
+          VITE_SERVICE_WORKER: "si"
+        run: |
+          npx vite build --mode desarrollo
+          node scripts/sellar-cabeceras.mjs
+        working-directory: app
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: web
+          path: app/build
+          if-no-files-found: error
+          retention-days: 7
+
+  crear:
+    name: Crear el Worker sin dirección (primer despliegue)
+    needs: compilar
+    if: inputs.accion == 'crear'
+    runs-on: ubuntu-latest
+    environment: vista-previa
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Wrangler fijado (deploy/cloudflare/package-lock.json)
+        run: npm ci --ignore-scripts
+        working-directory: deploy/cloudflare
+      - name: "wrangler.jsonc está en el estado «antes»: sin rutas, sin dominio, sin direcciones"
+        run: bash deploy/cloudflare/comprobar-estado-antes.sh
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: web
+          path: app/build
+      - name: El artefacto solo trae archivos estáticos
+        run: bash deploy/cloudflare/comprobar-artefacto.sh app/build
+      - name: Crear el Worker (sin rutas, sin workers.dev, URL de versión apagadas)
+        working-directory: deploy/cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --no-install wrangler deploy --config wrangler.jsonc --message "Primer despliegue sin dirección (S7)" > /dev/null
+          echo "Worker revientacajas desplegado sin ninguna dirección."
+
+  subir:
+    name: Subir una versión con alias
+    needs: compilar
+    if: inputs.accion == 'subir'
+    runs-on: ubuntu-latest
+    environment: vista-previa
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # main, nunca la rama de la PR
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Wrangler fijado (deploy/cloudflare/package-lock.json)
+        run: npm ci --ignore-scripts
+        working-directory: deploy/cloudflare
+      - name: wrangler.jsonc está en el estado «antes»
+        run: bash deploy/cloudflare/comprobar-estado-antes.sh
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: web
+          path: app/build # lo único que llega de la PR
+      - name: El artefacto solo trae archivos estáticos
+        run: bash deploy/cloudflare/comprobar-artefacto.sh app/build
+      - name: Subir la versión
+        working-directory: deploy/cloudflare
+        env:
+          ALIAS: ${{ inputs.alias }}
+          PR: ${{ inputs.pr }}
+          COMPILACION: ${{ inputs.compilacion }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          # Sufijo difícil de adivinar, enmascarado antes de usarlo (regla 4 de «Las versiones
+          # internas», 6.11.5). La salida de wrangler (con la URL completa) no se imprime.
+          SUFIJO="$(openssl rand -hex 4)"
+          echo "::add-mask::$SUFIJO"
+          echo "::add-mask::$ALIAS-$SUFIJO"
+          npx --no-install wrangler versions upload --config wrangler.jsonc \
+            --preview-alias "$ALIAS-$SUFIJO" \
+            --message "web-vista-previa ${PR:+PR $PR }($COMPILACION, main $GITHUB_SHA)" > /dev/null
+          echo "Versión subida con el alias «$ALIAS-…». La dirección completa está en el panel de Cloudflare."
+
+  interruptor:
+    name: ${{ inputs.accion == 'encender' && 'Encender' || 'Apagar' }} las URL de versión
+    needs: entradas
+    if: inputs.accion == 'encender' || inputs.accion == 'apagar'
+    runs-on: ubuntu-latest
+    environment: vista-previa
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Wrangler fijado (deploy/cloudflare/package-lock.json)
+        run: npm ci --ignore-scripts
+        working-directory: deploy/cloudflare
+      - name: wrangler.jsonc está en el estado «antes»
+        run: bash deploy/cloudflare/comprobar-estado-antes.sh
+      - name: ${{ inputs.accion == 'encender' && 'Encender' || 'Apagar' }}
+        working-directory: deploy/cloudflare
+        env:
+          ACCION: ${{ inputs.accion }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          # `triggers deploy` no sube archivos, pero la configuración nombra la carpeta.
+          mkdir -p ../../app/build
+          if [ "$ACCION" = "encender" ]; then
+            # La misma configuración con una sola diferencia: preview_urls a true.
+            sed 's/"preview_urls": false/"preview_urls": true/' wrangler.jsonc > wrangler.encendida.jsonc
+            [ "$(diff wrangler.jsonc wrangler.encendida.jsonc | grep -c '^>')" = "1" ] || { echo "La copia encendida no cambia exactamente una línea"; exit 1; }
+            CONFIG=wrangler.encendida.jsonc
+          else
+            CONFIG=wrangler.jsonc
+          fi
+          npx --no-install wrangler triggers deploy --config "$CONFIG" > /dev/null
+          echo "URL de versión: $ACCION hecho. workers.dev sigue apagado."

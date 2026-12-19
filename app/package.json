@@ -9,15 +9,16 @@
   "license": "MIT OR Apache-2.0",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build",
+    "build": "vite build && node scripts/sellar-cabeceras.mjs",
     "preview": "vite preview",
-    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings && tsc -p src/service-worker",
     "tauri": "tauri",
     "e2e": "playwright test",
     "e2e:escritorio": "playwright test -c playwright.escritorio.config.ts",
     "visual": "playwright test -c playwright.visual.config.ts",
     "visual:docker": "node test/visual/en-contenedor.mjs",
-    "medir-editor": "node scripts/medir-editor.mjs"
+    "medir-editor": "node scripts/medir-editor.mjs",
+    "e2e:despliegue": "playwright test -c playwright.despliegue.config.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

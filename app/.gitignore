@@ -8,3 +8,5 @@ static/contenido/
 # Resultados de Playwright (npm run e2e).
 test-results/
 playwright-report/
+# Estado local de wrangler dev (pruebas del despliegue, spike S7).
+.wrangler/

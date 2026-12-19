@@ -1,0 +1,9 @@
+{
+  "name": "revientacajas-despliegue",
+  "private": true,
+  "license": "MIT OR Apache-2.0",
+  "description": "Wrangler fijado para desplegar la web (plan maestro 6.11.4 y 6.11.5).",
+  "devDependencies": {
+    "wrangler": "4.173.1"
+  }
+}

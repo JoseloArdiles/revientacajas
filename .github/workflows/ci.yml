@@ -134,6 +134,24 @@ jobs:
       - name: Pruebas del editor, la lámina y el tema (Playwright y axe en Chromium, Firefox y WebKit)
         run: npm run e2e
         working-directory: app
+      - name: Wrangler fijado (deploy/cloudflare/package-lock.json), sin token
+        run: npm ci --ignore-scripts
+        working-directory: deploy/cloudflare
+      # Los ejecutores de Linux no tienen tarjeta de sonido: sin ninguna salida de audio, Firefox no
+      # reproduce nada («OnMediaSinkAudioError») y la prueba del audio no puede comprobar que suena.
+      # Una salida nula de PulseAudio hace de tarjeta de sonido.
+      - name: Tarjeta de sonido virtual para Firefox (salida nula de PulseAudio)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pulseaudio
+          pulseaudio -D --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=nula
+          pactl set-default-sink nula
+      - name: "Pruebas del despliegue con wrangler dev: CSP, otros orígenes, sin conexión, enlace profundo (S7)"
+        run: npm run e2e:despliegue
+        working-directory: app
+        env:
+          WRANGLER_SEND_METRICS: "false"
       - name: Guardar las trazas de Playwright si algo falla
         if: failure()
         uses: actions/upload-artifact@v4

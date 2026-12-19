@@ -1,0 +1,39 @@
+# Cabeceras de la web en Cloudflare Workers (plan maestro 6.11.1, spike S7).
+#
+# La CSP de la cabecera es la política completa. `npm run build` la sella después de compilar
+# (scripts/sellar-cabeceras.mjs): añade a script-src los hashes del script de arranque en línea
+# que SvelteKit pone en index.html, los mismos que lleva su <meta>. Sin sellar, la cabecera
+# bloquea ese script y la web no arranca: es a propósito, para que nadie despliegue sin sellar.
+#
+# El HTML no lleva Cache-Control propio: el de serie de Workers (max-age=0, must-revalidate) hace
+# que el navegador lo revalide en cada visita (hecho 10 de 6.11.5).
+#
+# Si dos reglas ponen la misma cabecera, Workers une los valores con una coma: por eso
+# «! Cache-Control» quita la anterior antes de poner la nueva.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+/_app/immutable/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+/contenido/distritos/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+/contenido/indice.json
+  ! Cache-Control
+  Cache-Control: no-cache
+/arte/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+# El manifiesto del arte no lleva hash en el nombre: va después de /arte/* para quitarle la caché.
+/arte/:carpeta/manifiesto.json
+  ! Cache-Control
+  Cache-Control: no-cache
+/audio/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+/service-worker.js
+  ! Cache-Control
+  Cache-Control: no-cache
