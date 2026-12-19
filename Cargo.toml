@@ -6,3 +6,35 @@ license = "MIT OR Apache-2.0"
 
 [dependencies]
 rand = "0.9"
+
+# ---------------------------------------------------------------------------------------------
+# Workspace del juego gráfico (plan maestro 6.4.2). El paquete de arriba es el juego de terminal
+# y no cambia: `cargo run` y `cargo test` en la raíz siguen actuando SOLO sobre él.
+# Para lo demás: `cargo test --workspace` o `cargo build -p nombre`.
+# ---------------------------------------------------------------------------------------------
+[workspace]
+resolver = "3"
+members = ["crates/*", "xtask", "escritorio"]
+default-members = ["."]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.100"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+
+# El WASM de la web: `cargo build --profile wasm`. LTO no se puede fijar para un solo paquete,
+# por eso tiene su propio perfil, optimizado por tamaño (presupuesto de 6.12.1).
+[profile.wasm]
+inherits = "release"
+lto = true
+codegen-units = 1
+opt-level = "z"
+panic = "abort"
+
+# En desarrollo, las dependencias van optimizadas para que Tauri vaya fluido.
+[profile.dev.package."*"]
+opt-level = 2
