@@ -1,0 +1,21 @@
+PATH heredado incluye .cargo: false
+1. Estado al arrancar: SinRust
+2. Esperando a C:\Users\WDAGUtilityAccount\Desktop\resultados\rustup-listo.txt ...
+   rustup instalado tras 104 s
+3. Estado sin reiniciar: FaltaObjetivo (rustc 1.100.1 (20ddd0171 2026-11-25))
+4. Preparar el taller (6 s): bien
+info: downloading component rust-std
+   Estado tras preparar: Listo (rustc 1.100.1 (20ddd0171 2026-11-25))
+   rustc real: C:\Users\WDAGUtilityAccount\.rustup\toolchains\stable-x86_64-pc-windows-msvc\bin\rustc.exe
+5. Compilar y probar: compila=true en 1610 ms (total 3623 ms)
+   Hola: Pasa { ms: 1 }
+   Bucle infinito: SinTiempo { ms: 1868 }
+   Después del bucle: Pasa { ms: 0 }
+   Pánico en la prueba 3: Panico { mensaje: "la caja está vacía\nsegunda línea del mensaje", linea: Some(8) }
+   La 4 tras el pánico: Pasa { ms: 0 }
+   Salida de 10 MB: SalidaDemasiadoLarga (65536 bytes guardados)
+   Recursión sin fin: PilaAgotada
+   Bomba de memoria: SinMemoria
+
+6. include_str!: Some("Línea 1: `include_str!` lee archivos o variables al compilar, y el taller no lo permite.")
+FIN

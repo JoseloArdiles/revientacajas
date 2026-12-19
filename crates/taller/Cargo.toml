@@ -1,0 +1,23 @@
+[package]
+name = "taller"
+version = "0.0.1"
+description = "El taller: compila el código Rust del jugador con su propio rustc y lo ejecuta aislado en wasmtime."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+rustc_lexer = { package = "ra-ap-rustc_lexer", version = "=0.190.0" }
+tempfile = "3.27.0"
+# LTS de wasmtime (plan 6.3.1). Sin las funciones que no hacen falta, para que pese menos (K71).
+wasmtime = { version = "~48.0", default-features = false, features = ["cranelift", "runtime", "std"] }
+wasmtime-wasi = { version = "~48.0", default-features = false, features = ["p1"] }
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56.0"
+# Job Object de Windows con límite de memoria y de procesos. win32job 2.1 no expone esos dos
+# límites, así que se usa la API de Windows directamente (ver compilar.rs).
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_System_JobObjects", "Win32_System_Threading"] }

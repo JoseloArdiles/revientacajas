@@ -35,6 +35,19 @@ jobs:
         run: cargo test --locked -p nucleo
       - name: El núcleo compila con la superficie completa
         run: cargo build --locked -p nucleo --features superficie-completa
+      - name: Pruebas del taller (prefiltro, compilar y ejecutar en wasmtime)
+        run: cargo test --locked -p taller
+
+  taller-windows:
+    name: Taller en Windows (Job Object y criterios de S2)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Rust (versión de rust-toolchain.toml)
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - name: Pruebas del taller
+        run: cargo test --locked -p taller -- --nocapture
 
   web:
     name: Web (WASM, tipos y SvelteKit)

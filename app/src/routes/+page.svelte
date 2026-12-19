@@ -70,6 +70,7 @@
 		<h1>Revientacajas</h1>
 		<p class="placa">
 			Esqueleto S1 · núcleo {version || '…'} · {esEscritorio() ? 'escritorio' : 'web'}
+			{#if esEscritorio()}· <a href="/taller">Ir al taller</a>{/if}
 		</p>
 	</header>
 
@@ -139,6 +140,9 @@
 		font-family: Georgia, serif;
 		color: #e8c35a;
 		margin: 0;
+	}
+	.placa a {
+		color: #e8c35a;
 	}
 	.placa,
 	.contador {
