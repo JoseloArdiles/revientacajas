@@ -39,7 +39,7 @@ o dos: es mucho más fácil entender un código cuando ya sabes qué hace.
 
 ## Cómo aprender con este proyecto
 
-El juego está construido en **8 etapas**. Cada etapa es un programa completo y
+El juego está construido en **14 etapas**. Cada etapa es un programa completo y
 jugable que añade unos pocos conceptos nuevos. Están en la carpeta `examples/`.
 
 **Para cada etapa:**
@@ -67,7 +67,24 @@ siguiente, que contiene el mismo código y algo más.
 | 6 | `cargo run --example etapa06_entrada_segura` | `Option`, `Result`, `match`, manejar errores |
 | 7 | `cargo run --example etapa07_struct_caja` | `struct`, `impl`, **propiedad y préstamos** (`&`, `&mut`) |
 | 8 | `cargo run --example etapa08_enums` | `enum`, `enum` con datos, `match` exhaustivo |
-| Final | `cargo run` | Módulos (`mod`, `pub`, `use`), pruebas automáticas |
+| 9 | `cargo run --example etapa09_modulos` | Módulos (`mod`, `pub`, `use`, `crate::`), privacidad · *el mercado negro* |
+| 10 | `cargo run --example etapa10_traits` | `trait`, `impl Trait for`, `Box<dyn Trait>`, `Display` · *rayos X* |
+| 11 | `cargo run --example etapa11_pruebas` | Pruebas automáticas: `#[test]`, `assert_eq!`, `#[cfg(test)]` · *cámara acorazada* |
+| 12 | `cargo run --example etapa12_iteradores` | Closures (`\|x\| ...`), iteradores: `map`, `filter`, `count`, `sum`, `all`... · *el cuaderno* |
+| 13 | `cargo run --example etapa13_archivos` | Archivos (`std::fs`), el operador `?`, `map_err` · *el récord* |
+| 14 | `cargo run --example etapa14_hashmap` | `HashMap`, `entry().or_insert()`, ordenar con `sort_by` · *la banda y el ranking* |
+| Final | `cargo run` | Todo junto, con cada módulo en su propio archivo |
+
+Desde la etapa 11, las etapas traen sus propias pruebas automáticas. Se pasan
+cambiando `run` por `test`, por ejemplo:
+
+```powershell
+cargo test --example etapa11_pruebas
+```
+
+Las etapas 13 y 14 guardan el récord y el ranking en `record_revientacajas.txt` y
+`ranking_revientacajas.txt`, en la carpeta desde la que ejecutas el juego. Puedes
+abrirlos con el Bloc de notas o borrarlos para empezar de cero.
 
 Tómate tu tiempo. Hacer una etapa por día está muy bien.
 
@@ -126,17 +143,18 @@ error provoca muchos más.
 
 ## Retos para el juego completo
 
-Cuando termines las 8 etapas, intenta mejorar el juego de verdad:
+Cuando termines las 14 etapas, intenta mejorar el juego de verdad:
 
 - **Fácil:** cambia los números de `src/ajustes.rs` hasta que la dificultad te guste.
 - **Fácil:** cambia los dibujos ASCII de las cajas en `src/caja.rs`.
 - **Medio:** añade un tipo de caja nuevo (`Joyeria`) en `TipoCaja`. El compilador te
   dirá todos los sitios que tienes que actualizar.
 - **Medio:** añade una herramienta nueva a la tienda: "Rayos X", que te dice si un
-  dígito concreto está en el código.
+  dígito concreto está en el código. (En la etapa 10 ya hiciste unas parecidas.)
 - **Medio:** añade un bonus: si abres la caja al primer intento, el botín se triplica.
 - **Difícil:** guarda el récord de dinero en un archivo `record.txt` con
   `std::fs::write` y léelo al empezar con `std::fs::read_to_string`.
+  (La etapa 13 te enseña cómo: ahora llévalo al juego completo.)
 - **Difícil:** modo dos jugadores: uno escribe el código y el otro lo adivina.
 
 ---
@@ -167,3 +185,9 @@ Cuando termines las 8 etapas, intenta mejorar el juego de verdad:
 | **Préstamo** | Dejar usar un dato sin regalarlo: `&` para mirar, `&mut` para cambiar |
 | **Crate** | Una biblioteca de Rust. Este juego usa `rand` para el azar. |
 | **panic** | Cuando el programa se detiene de golpe por un error grave |
+| **Módulo** | Un "cajón" con nombre para ordenar el código: `mod tienda { ... }` |
+| **Trait** | Una lista de cosas que un tipo promete saber hacer: `trait Herramienta` |
+| **Prueba (test)** | Una función que comprueba que otra funciona bien: `#[test]` |
+| **Closure** | Una función pequeña y sin nombre: `\|x\| x * 2` |
+| **Iterador** | Recorrer una lista encadenando pasos: `.iter().filter(...).count()` |
+| **HashMap** | Una agenda de parejas clave -> valor: nombre -> dinero |

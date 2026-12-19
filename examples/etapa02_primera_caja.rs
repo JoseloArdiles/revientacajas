@@ -74,4 +74,17 @@ fn main() {
 //  4. Añade otra rama `else if` que diga "¡Casi!" si el número está a
 //     solo 1 de distancia. Pista: `numero + 1 == codigo_secreto`.
 //     ¡Cuidado con el orden de los `if`!
+//
+//  ---------------------------------------------------------------------
+//  PISTAS (léelas solo si te atascas)
+//  ---------------------------------------------------------------------
+//  1. Son dos números: el de `let codigo_secreto` y el del mensaje de
+//     "Te llevas 50 monedas".
+//  2. No hay que arreglar nada todavía: fíjate en que el mensaje del panic
+//     es el texto que pusiste en `expect`.
+//  3. Sin `trim`, el texto es "7" MÁS el salto de línea invisible, y
+//     `parse` no sabe convertir eso en número.
+//  4. Pon la rama nueva justo después del primer `if`, con dos casos
+//     unidos por `||` ("o"): `numero + 1 == codigo_secreto ||
+//     numero == codigo_secreto + 1`. Si la pones al final, nunca llega.
 // =====================================================================

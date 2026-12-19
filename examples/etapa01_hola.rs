@@ -84,4 +84,16 @@ fn main() {
 //     ¿Qué pasa? (Pista: `u32` no admite negativos. Rust puede avisarte
 //     al compilar o pararse al ejecutar.)
 //     Lee el mensaje y después deja el código como estaba.
+//
+//  ---------------------------------------------------------------------
+//  PISTAS (léelas solo si te atascas)
+//  ---------------------------------------------------------------------
+//  1. Cambia solo lo que hay entre comillas en `let nombre = "El Gato";`.
+//  2. No hay nada que arreglar: lee el error, fíjate en la línea `help:`
+//     y vuelve a poner el `mut` donde estaba.
+//  3. Dos líneas: `let herramientas = 3;` y un `println!` con
+//     `{herramientas}` dentro del texto.
+//  4. Un `u32` no puede bajar de 0. Si el error sale al compilar, Rust lo
+//     ha visto venir ("this arithmetic operation will overflow"); si sale
+//     al ejecutar, verás "attempt to subtract with overflow".
 // =====================================================================

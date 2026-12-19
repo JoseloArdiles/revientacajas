@@ -135,4 +135,15 @@ fn calcular_pistas(codigo: &Vec<u32>, intento: &Vec<u32>) -> String {
 //     todo el rato para ver qué pasa por dentro.
 //
 //  4. Haz que el número de intentos también sea aleatorio, entre 5 y 9.
+//
+//  ---------------------------------------------------------------------
+//  PISTAS (léelas solo si te atascas)
+//  ---------------------------------------------------------------------
+//  1. Solo cambia `const LONGITUD: usize = 4;`.
+//  2. `generar_codigo` intenta coger 11 dígitos de una lista de 10. Lee
+//     el error: "range end index 11 out of range for slice of length 10".
+//  3. Ponlo justo después de `let codigo = generar_codigo(LONGITUD);`.
+//     ¡Y acuérdate de quitarlo antes de jugar en serio!
+//  4. `let mut intentos_restantes = rand::rng().random_range(5..=9);`.
+//     Si después Rust avisa de que `INTENTOS` no se usa, bórrala.
 // =====================================================================

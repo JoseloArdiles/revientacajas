@@ -131,4 +131,15 @@ fn calcular_pistas(codigo: &Vec<u32>, intento: &Vec<u32>) -> String {
 //     out of bounds": has pedido una posición de la lista que no existe.
 //
 //  4. Haz que las pistas usen otros símbolos, como "O", "?" y "X".
+//
+//  ---------------------------------------------------------------------
+//  PISTAS (léelas solo si te atascas)
+//  ---------------------------------------------------------------------
+//  1. Además del `vec![...]`, busca el texto "Escribe 3 dígitos" y pon
+//     `{}` con `codigo.len()` en su lugar, como en el `println!` de arriba.
+//  2. Escribe la función FUERA de `main` (por ejemplo, al final del
+//     archivo) y llámala dentro con `mostrar_titulo();`.
+//  3. No hay que arreglar nada: lee el error y vuelve a poner el bloque.
+//  4. Todo está en `calcular_pistas`: cambia lo que hay dentro de los
+//     `push_str`.
 // =====================================================================

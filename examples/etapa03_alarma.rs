@@ -85,4 +85,16 @@ fn main() {
 //  4. ROMPE ALGO A PROPÓSITO: cambia `let mut intentos_restantes = 7;`
 //     por `let mut intentos_restantes = 0;`. Ejecuta y prueba un número
 //     incorrecto. ¿Qué ocurre al restar 1 a 0? Lee el error.
+//
+//  ---------------------------------------------------------------------
+//  PISTAS (léelas solo si te atascas)
+//  ---------------------------------------------------------------------
+//  1. Cambia el 7 de `let mut intentos_restantes: u32 = 7;`.
+//  2. Con `while intentos_restantes > 0 { ... }` ya no necesitas el
+//     último `if ... break` para la alarma: muestra el mensaje de la
+//     alarma DESPUÉS del bucle (pero solo si no abriste la caja).
+//  3. Crea `historial` ANTES del `loop`, o se vaciaría en cada vuelta.
+//     Añade también `historial.push_str(" ");` para separar los números.
+//  4. Igual que en la etapa 1: un `u32` no puede ser negativo. Lee el
+//     mensaje "attempt to subtract with overflow" y deja el 7.
 // =====================================================================

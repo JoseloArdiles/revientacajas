@@ -195,4 +195,15 @@ fn leer_combinacion(texto: &str, longitud: usize) -> Result<Vec<u32>, String> {
 //  4. Truco para principiantes: si el compilador se queja de préstamos
 //     y no sabes arreglarlo, usar `.clone()` (hacer una copia) casi
 //     siempre funciona. No es lo más eficiente, ¡pero no pasa nada!
+//
+//  ---------------------------------------------------------------------
+//  PISTAS (léelas solo si te atascas)
+//  ---------------------------------------------------------------------
+//  1. Tres sitios: el campo en `struct Caja`, su valor en `Caja::nueva`
+//     (puedes usar `rand::rng().random_range(...)` con `use rand::Rng;`)
+//     y un `println!` con `caja.botin` al abrir la caja.
+//  2. `fn pista_gratis(&self) -> u32 { self.codigo[0] }` dentro de
+//     `impl Caja`. Llámala en `main` después de crear la caja.
+//  3. No hay que arreglar nada: lee los errores y deshaz los cambios.
+//  4. No es un reto: es un consejo para cuando te atasques.
 // =====================================================================

@@ -11,9 +11,10 @@
 //    - `match` exhaustivo: Rust te obliga a cubrir TODAS las opciones.
 //    - Recorrer una lista de cajas con `for` para jugar una noche entera.
 //
-//  Después de esta etapa solo te falta el juego completo (`cargo run`),
-//  que añade la tienda, las herramientas, la policía... y reparte el
-//  código en varios archivos (módulos).
+//  Después de esta etapa vienen seis más (de la 9 a la 14): módulos,
+//  traits, pruebas, iteradores, archivos y HashMap. Con ellas entenderás
+//  el juego completo (`cargo run`), que añade la tienda, las
+//  herramientas, la policía... y reparte el código en varios archivos.
 // =====================================================================
 
 use rand::Rng;
@@ -219,6 +220,20 @@ fn leer_linea() -> String {
 //  3. Añade un comando nuevo, `Comando::Rendirse`, que con "r" muestre
 //     el código secreto y cuente como alarma.
 //
-//  4. Cuando termines, ejecuta el juego completo con `cargo run` y abre
-//     `src/main.rs`. ¡Vas a reconocer casi todo!
+//  4. Ejecuta el juego completo con `cargo run` y abre `src/main.rs`.
+//     ¡Ya vas a reconocer muchas cosas! Lo que aún no entiendas (`mod`,
+//     `pub`, `use`...) lo verás en las etapas 9 a 14.
+//
+//  ---------------------------------------------------------------------
+//  PISTAS (léelas solo si te atascas)
+//  ---------------------------------------------------------------------
+//  1. Hay que añadir una rama `TipoCaja::Joyeria => ...` en CADA `match`
+//     de `impl TipoCaja`. Deja que el compilador te diga cuáles faltan.
+//  2. Añade `TipoCaja::Joyeria` dentro de los corchetes de `noche`.
+//  3. Tres sitios: la opción `Rendirse` en `enum Comando`, la línea
+//     `"r" => return Ok(Comando::Rendirse),` en `interpretar` y una rama
+//     nueva en el `match` de `asaltar` que muestre el código y devuelva
+//     `Resultado::Alarma`.
+//  4. No hace falta entenderlo todo: fíjate en las líneas `mod ...;` del
+//     principio de `src/main.rs`. Son lo que aprenderás en la etapa 9.
 // =====================================================================

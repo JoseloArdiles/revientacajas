@@ -144,4 +144,14 @@ fn calcular_pistas(codigo: &Vec<u32>, intento: &Vec<u32>) -> String {
 //  4. ROMPE ALGO A PROPÓSITO: en el `match caracter.to_digit(10)`, borra
 //     la rama `None => { ... }` entera. Rust no compilará: te dirá que no
 //     has cubierto todos los casos. `match` te obliga a pensar en todo.
+//
+//  ---------------------------------------------------------------------
+//  PISTAS (léelas solo si te atascas)
+//  ---------------------------------------------------------------------
+//  1. Los mensajes de error están en `leer_combinacion`, en los
+//     `format!(...)` de cada `Err`.
+//  2. `if caracter == ' ' { continue; }` justo al principio del `for`.
+//  3. `if texto == "salir" { break; }` justo después de `let texto = ...`.
+//  4. No hay que arreglar nada: lee el error E0004 ("non-exhaustive
+//     patterns") y vuelve a poner la rama `None`.
 // =====================================================================
