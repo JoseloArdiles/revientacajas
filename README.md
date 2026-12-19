@@ -191,3 +191,12 @@ Cuando termines las 14 etapas, intenta mejorar el juego de verdad:
 | **Closure** | Una función pequeña y sin nombre: `\|x\| x * 2` |
 | **Iterador** | Recorrer una lista encadenando pasos: `.iter().filter(...).count()` |
 | **HashMap** | Una agenda de parejas clave -> valor: nombre -> dinero |
+
+## Licencia
+
+- **El código** (`src/`, `examples/` y el resto de programas y guiones) se puede usar con
+  la licencia **MIT** o con la **Apache-2.0**, a tu elección: [`LICENSE-MIT`](LICENSE-MIT) y
+  [`LICENSE-APACHE`](LICENSE-APACHE).
+- **El contenido didáctico, el arte propio y la documentación** (`docs/` y `contenido/`) van con
+  **CC BY-SA 4.0**: [`contenido/LICENSE`](contenido/LICENSE). Los fragmentos de código de los retos
+  y las lecciones van con la licencia del código, y las obras de terceros conservan la suya.
