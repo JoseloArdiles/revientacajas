@@ -13,7 +13,166 @@ arquitectura con estos datos.
 | S5. Contenido | **Superado**: Taplo marca los errores y la verificación caza los 3 retos mal etiquetados en 2 s. Falta verlo en VS Code. PR #3 fusionada con la CI en verde | 19-12-2026 |
 | S3. Motor didáctico | **Superado** en las pruebas automáticas: triple coherencia con rustc 1.100, instantáneas, Chromium, Firefox y WebKit, y 60 fps con la CPU frenada 4×. Queda la prueba con NVDA. PR #5 fusionada con la CI en verde | 19-12-2026 |
 | S8. Tema y accesibilidad | **Superado** en las pruebas automáticas (Chromium, Firefox y WebKit): sin destello, axe sin violaciones en noche y día, texto al 200 % sin cortes a 1280 y 390 px, foco visible y 54 parejas de contraste comprobadas por `cargo xtask tokens`. Ningún color del canon tuvo que cambiar. Falta que el usuario revise los dos modos en su pantalla ([guía](s8-revision.md)) | 19-12-2026 |
-| S6, S7 y S9 a S12 | Sin empezar | |
+| S9. Pruebas del escritorio | **Superado** en local: las pruebas de humo (y las de los enlaces) pasan 126 veces seguidas sin reintentos contra la app real por CDP; la compilación de publicación no abre el puerto de depuración, ni siquiera con `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS`; el enlace del Libro se abre en el navegador del sistema sin mover la ventana. Falta ver el trabajo nuevo en `windows-latest` y el aviso de U17 con la app instalada | 19-12-2026 |
+| S6, S7 y S10 a S12 | Sin empezar | |
+
+---
+
+## S9. Pruebas del escritorio de extremo a extremo
+
+**Rama:** `h0/s9-escritorio`. **Dónde se midió:** en el equipo de desarrollo (Windows 11 Pro, Rust
+1.100.0, Node 24.22.1, Tauri 2.13.1 y WebView2 159.0.4402.72), con Playwright 1.66.0 conectado a la
+app por CDP. El trabajo nuevo de la CI está escrito, pero todavía no se ha visto en `windows-latest`.
+El plan B, por si las pruebas automáticas dejan de servir, es [`s9-humo-manual.md`](s9-humo-manual.md).
+
+### Qué se ha construido
+
+| Pieza | Dónde | Qué hace |
+|---|---|---|
+| Ventana creada en el código | `escritorio/tauri.conf.json` (`"create": false`) y `escritorio/src/main.rs` | La ventana se crea en `setup` con la misma configuración, para poder engancharle `on_navigation`, `on_new_window` y, en depuración, el puerto |
+| Navegación | `escritorio/src/navegacion.rs` | `on_navigation` solo deja cargar el origen de la app (`http(s)://tauri.localhost`, o `tauri://localhost`) y, con `tauri dev`, el `devUrl`. `on_new_window` deniega siempre. Lo bloqueado queda en la salida de errores. 3 pruebas unitarias con 19 direcciones (subdominios parecidos, otro puerto, `file:`, `javascript:`, `data:`...) |
+| Puerto de depuración | `escritorio/src/depuracion.rs` y la *feature* `depuracion-remota` | Solo existe con `debug_assertions` (`tauri dev`) o con la *feature*, y solo abre el puerto si se pide con `REVIENTACAJAS_PUERTO_CDP`. Repite los argumentos que wry pone por defecto, porque los suyos se sustituyen, no se suman |
+| La publicación borra `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` | `escritorio/src/main.rs` | La primera línea de `main`, solo en publicación. Ver «Lo que el plan tiene que ajustar», punto 1 |
+| Enlaces externos | `tauri-plugin-opener` 2.7.3, `@tauri-apps/plugin-opener` 2.7.3 y `capabilities/predeterminada.json` | Solo `opener:allow-open-url` (nunca `opener:default`) con 5 direcciones: `doc.rust-lang.org`, `book.rustlang-es.org`, `play.rust-lang.org`, `github.com/JoseloArdiles/revientacajas` y `rustup.rs` |
+| Interceptar los clics | `app/src/lib/plataforma.ts` y `app/src/routes/+layout.svelte` | En el escritorio, un clic (o un clic con la rueda) en un enlace a otro origen se cancela y va a `openUrl` con la dirección normalizada. En la web no hace nada. 3 pruebas unitarias en `app/test/unidad/plataforma.spec.ts` |
+| Enlaces del Libro | Portada («El Libro») y `/taller` (capítulo 3.3 y rustup.rs) | Los que usan las pruebas y la lista manual |
+| Recordatorio de U17 | `escritorio/src/recordatorio.rs` y la *feature* `recordatorio` | `tauri-plugin-notification` 2.8.1 y un comando `probar_recordatorio` que lanza el aviso **desde Rust**: la ventana no tiene ningún permiso `notification:*`. La publicación no lo lleva |
+| Pruebas de extremo a extremo | `app/test/escritorio/` y `app/playwright.escritorio.config.ts` | Cada prueba arranca su propio `escritorio.exe` con un puerto libre, conecta Playwright por CDP y cierra el árbol de procesos al acabar. Sin reintentos y con trazas, captura y salida de la app si falla. `npm run e2e:escritorio` |
+| Comprobación del puerto | `app/scripts/comprobar-puerto-publicacion.mjs` | Arranca un ejecutable con las dos variables que piden el puerto y mira tres cosas: si algo responde al protocolo de DevTools, si algún proceso de WebView2 lleva `--remote-debugging-port` y si la app o sus procesos escuchan en algún puerto TCP. Con `--debe-abrir` es el control: el ejecutable de pruebas tiene que dar positivo en las tres |
+| Compilar la web una sola vez | `escritorio/tauri.sin-web.conf.json` | Quita el `beforeBuildCommand` para que `tauri build` use `app/build` tal como está |
+| CI | `.github/workflows/ci.yml` | Trabajo nuevo «Escritorio (pruebas de humo en Windows)» en `windows-latest`: formato, la web una vez, la app de publicación (`--no-bundle`), las pruebas unitarias, la app de pruebas, la comprobación del puerto y su control, las pruebas de humo con `--repeat-each=5` y, una vez, las que abren el navegador y lanzan el aviso. Sube las trazas si falla |
+
+**¿Por qué Playwright por CDP y no `tauri-driver`?** `tauri-driver` habla WebDriver y en Windows
+necesita un `msedgedriver.exe` de la misma versión que el WebView2 instalado. WebView2 se actualiza
+solo, así que en `windows-latest` se rompería cada pocas semanas, además de añadir otra pila de
+pruebas (WebdriverIO o Selenium). CDP viene dentro de WebView2, Playwright ya está en el proyecto
+con su `expect`, sus trazas y `page.route`, y S4 ya lo había usado. El coste es el puerto, que se
+resuelve con la *feature* y con la comprobación de la publicación.
+
+**Cómo se prueba el enlace sin abrir el navegador en cada pasada.** El objeto
+`__TAURI_INTERNALS__.invoke` no se puede sustituir (Tauri lo define como no modificable), pero la
+IPC de Tauri en Windows es un `fetch` a `http://ipc.localhost/plugin%3Aopener%7Copen_url`, y
+Playwright lo puede interceptar con `page.route`. La prueba responde «bien» sin llamar al *backend*
+y apunta la dirección pedida. Antes de pulsar el enlace hace una sonda con `https://example.com/`:
+si la intercepción fallara, esa llamada llegaría al *backend*, que la rechaza, y la prueba se pararía
+sin abrir nada.
+
+### Las pruebas
+
+| Prueba | Qué comprueba |
+|---|---|
+| Arranca | El reto «Dos pases de obra sobre el mismo plano», la placa «núcleo 0.0.1 · escritorio», la marca `nucleo-listo` y el aviso `nucleo_listo` en la salida del *backend* (de **394 a 428 ms** desde que arranca el proceso, en 10 arranques) |
+| Carga una partida | No hay guardado todavía: carga la partida inicial, responde «No compila», ve «¡Clac! Rueda alineada» con E0499, pasa a «Rueda 2 de 2 · alineadas: 1» |
+| Taller | Va a `/taller` por el enlace (sin salir del origen), escribe `saludo`, pulsa «Compilar y probar» y espera «✓ Saluda a Reme: Pasa» y «✓ Saluda al Tuerto: Pasa». Unos 3 s; 20 s la primera vez tras compilar |
+| Enlace del Libro | Al pulsar «El Libro», opener recibe exactamente `https://book.rustlang-es.org/` y la dirección de la ventana no cambia |
+| `on_navigation` | `location.href = 'https://example.com/'` y `window.open(...)` desde la página, saltándose la interfaz: la ventana sigue en la portada, no aparece otra y la app escribe «navegación bloqueada» y «ventana nueva bloqueada» |
+| Permiso de opener | El *backend* rechaza con `Not allowed to open url` 8 direcciones: `example.com`, el Libro por `http`, `book.rustlang-es.org.malo.com`, otro repositorio de GitHub, `revientacajas-falso`, `file:`, `ms-settings:` y el Libro «con» `notepad.exe`. `open_path` no está en la capacidad |
+| Efectos en el sistema (una vez) | Sin interceptar: `open_url` del Libro se resuelve bien y el navegador del sistema (aquí Chrome) abre la pestaña; `probar_recordatorio` devuelve bien y el aviso aparece en el historial de notificaciones de Windows |
+
+### Criterios medidos
+
+| Criterio (tabla 6.13) | Resultado | ¿Cumple? |
+|---|---|---|
+| Las 3 pruebas pasan 5 veces seguidas en `windows-latest` | En local, **126 de 126 sin reintentos ni fallos**: una ronda, `--repeat-each=5` dos veces (30 de 30, en unos 52 s cada vez) y `--repeat-each=10` (60 de 60 en 1,7 min), con las tres de humo y las tres de enlaces. El trabajo de la CI hace lo mismo con `--repeat-each=5` | Sí en local. Falta ver la CI en GitHub |
+| La compilación de publicación **no** abre el puerto de depuración | `comprobar-puerto-publicacion.mjs`, 3 de 3: con `REVIENTACAJAS_PUERTO_CDP` y `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` puestas, nada responde, ningún proceso lleva el argumento y nada escucha. El control con el ejecutable de pruebas lo detecta por las tres vías. **Sin borrar la variable de WebView2, la publicación sí lo abría** (medido antes de añadirlo) | Sí |
+| Al pulsar un enlace del Libro se abre el navegador del sistema y la ventana no cambia de dirección | Interceptado, en cada pasada: opener recibe la dirección y la ventana sigue igual. `on_navigation` bloquea la navegación directa. Una vez de verdad: Chrome abrió `book.rustlang-es.org` | Sí |
+| Verificación del *plugin* de notificaciones para U17 | `tauri-plugin-notification` 2.8.1 compila con Tauri 2.13.1, el permiso queda en «Granted» y el aviso llega al centro de notificaciones. Desde `target\release` sale con la identidad de PowerShell; instalada con NSIS, el acceso directo lleva el AUMID `online.joseardiles.revientacajas` (visto en el `installer.nsi` que genera Tauri), que es el que usa el *plugin*. **En escritorio el *plugin* no programa avisos** (ver punto 6) | Verificado en lo técnico. Falta verlo con la app instalada (lista manual, punto 7) |
+
+**Plan B** (humo manual): no hace falta, pero la lista queda escrita, porque el navegador del
+sistema, el aviso con el nombre de la app y el instalador solo se ven a mano.
+
+### Lo que el plan tiene que ajustar
+
+1. **6.10.8: la variable `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` abre el puerto en la app
+   publicada.** WebView2 la lee del entorno de cualquier programa y la pone por encima de los
+   argumentos que da la app (los sustituye enteros: con las dos, el puerto de la app no se abría y
+   el de la variable sí). Medido: la publicación sin más abría el puerto. La app ahora la borra en
+   la primera línea de `main`, solo en publicación. Añadirlo a la tabla de amenazas (proceso local
+   que maneja la ventana y sus comandos) y a 6.10.3. Quedan sin tocar
+   `WEBVIEW2_BROWSER_EXECUTABLE_FOLDER` y `WEBVIEW2_USER_DATA_FOLDER`, y las políticas de WebView2
+   del registro [sin verificar si alguna abre algo parecido]; quien puede cambiar el entorno o el
+   registro del jugador ya controla su cuenta.
+2. **6.10.3: la ventana se crea en el código.** `on_navigation` no se puede poner desde
+   `tauri.conf.json`: la ventana lleva `"create": false` y se crea en `setup` con
+   `WebviewWindowBuilder::from_config`. Añadir también `on_new_window` → `Deny`.
+3. **6.10.3: nunca `opener:default`.** Permite cualquier `http`, `https`, `mailto` y `tel`, y
+   enseñar archivos en el Explorador. Solo `opener:allow-open-url` con su lista. El *plugin*
+   compara el texto tal cual con un *glob* (el `*` también cruza `/`), así que la interfaz manda la
+   dirección normalizada (`new URL(href).href`): `https://rustup.rs` sin barra no encajaría.
+4. **6.3.1: versiones.** `tauri-plugin-opener` **2.7.3** (pide `tauri ^2.12`) y
+   `@tauri-apps/plugin-opener` 2.7.3; `tauri-plugin-notification` **2.8.1**. Los dos tienen ya una
+   3.0 en alfa, como Tauri. Ya no hace falta «[sin verificar la versión exacta]».
+5. **7.6: la herramienta de «Escritorio de extremo a extremo» es Playwright por CDP**, con la
+   *feature* `depuracion-remota` en el perfil de publicación (así la app de pruebas y la publicada
+   comparten las dependencias compiladas; solo cambia el *crate* `escritorio`). El flujo de
+   publicación (ES) debe pasar `comprobar-puerto-publicacion.mjs` sobre el ejecutable que empaqueta
+   y no puede llevar esa *feature*. Frecuencia: el plan dice «con cada etiqueta `v*` y una vez por
+   semana», y este trabajo corre en cada PR, como pedía el *spike*. Cuando se vea su tiempo en la
+   CI [sin medir], propongo dejar en las PR una sola ronda y las 5 rondas en la semanal.
+6. **U17: en escritorio el *plugin* no programa avisos.** Su documentación lo dice: en escritorio
+   ignora `schedule`. Un aviso «a una hora» solo puede salir si la app está abierta a esa hora. Para
+   avisar con la app cerrada haría falta otra cosa (una tarea programada de Windows o un
+   `ScheduledToastNotification` con el *crate* `windows`) [sin verificar]. Esto cambia la pregunta de
+   U17: «recordatorio con la app abierta» o «recordatorio con tarea programada». Además: el aviso
+   debe lanzarlo el *backend* (como aquí), sin permisos `notification:*` en la capacidad; y sin
+   instalar (ejecutable suelto) sale como PowerShell.
+7. **El ejecutable instalado se llama `escritorio.exe`.** NSIS lo pone en
+   `%LOCALAPPDATA%\Revientacajas\escritorio.exe`. Conviene fijar `mainBinaryName` (o renombrar el
+   *crate*) antes de la primera versión, porque cambiarlo después obliga al instalador a limpiar el
+   antiguo.
+8. **Tamaño:** el ejecutable de publicación pesa **22,9 MB** (8,4 MB en S1; la diferencia es
+   wasmtime y el taller) y el instalador NSIS, unos 5,2 MB. El criterio de S10 pide «el programa del
+   instalador ≤ 25 MB»: queda poco margen.
+9. **El taller usa la carpeta de trabajo.** `rustup which rustc` elige la versión según
+   `rust-toolchain.toml` de la carpeta desde la que se arranca la app. Las pruebas la arrancan desde
+   la raíz del repositorio (1.100.0 con `wasm32-wasip1`); el jugador, desde el menú Inicio, usa su
+   versión por defecto, que es lo correcto.
+10. **«Carga una partida» todavía no carga nada.** Cuando existan `guardar_partida` y
+    `cargar_partida` (6.10.3), la prueba pasa a: jugar una rueda, cerrar la app, volver a abrirla y
+    seguir en la rueda 2. El accesorio ya arranca y cierra la app en cada prueba; solo falta usar una
+    carpeta de datos temporal para no tocar la del equipo.
+11. **Arranque:** el núcleo está listo a los **~400 ms** de lanzar el proceso (653 ms en S1).
+
+### Cómo probarlo en tu equipo
+
+Desde la raíz del repositorio, en PowerShell. Compila la web una vez y las dos apps (la de
+publicación y la de pruebas):
+
+```powershell
+cargo xtask wasm
+npm ci --ignore-scripts --prefix app
+npm run build --prefix app
+app\node_modules\.bin\tauri build --no-bundle -c escritorio\tauri.sin-web.conf.json
+Copy-Item target\release\escritorio.exe target\release\escritorio-publicacion.exe
+app\node_modules\.bin\tauri build --no-bundle --features depuracion-remota,recordatorio -c escritorio\tauri.sin-web.conf.json
+```
+
+Las pruebas unitarias del escritorio y de los enlaces:
+
+```powershell
+cargo test --release -p escritorio --features tauri/custom-protocol,depuracion-remota,recordatorio
+cd app
+npx playwright test test/unidad/plataforma.spec.ts --project=unidad
+```
+
+El puerto (desde `app/`):
+
+```powershell
+node scripts/comprobar-puerto-publicacion.mjs ..\target\release\escritorio-publicacion.exe
+node scripts/comprobar-puerto-publicacion.mjs ..\target\release\escritorio.exe --debe-abrir
+```
+
+Las pruebas de humo, 5 veces seguidas, y una vez las que abren tu navegador y lanzan un aviso:
+
+```powershell
+npm run e2e:escritorio -- --repeat-each=5
+$env:REVIENTACAJAS_EFECTOS_DEL_SISTEMA = "1"
+npm run e2e:escritorio -- -g "efectos en el sistema"
+Remove-Item Env:REVIENTACAJAS_EFECTOS_DEL_SISTEMA
+```
+
+Con `tauri dev` el puerto también se puede abrir para mirar con Playwright o con
+`edge://inspect`: `$env:REVIENTACAJAS_PUERTO_CDP = "9223"` antes de `app\node_modules\.bin\tauri dev`.
 
 ---
 

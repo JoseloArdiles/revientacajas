@@ -139,3 +139,67 @@ jobs:
           name: playwright-trazas
           path: app/test-results/
           retention-days: 7
+
+  escritorio:
+    name: Escritorio (pruebas de humo en Windows)
+    # Spike S9 (plan 6.13 y 7.6): la app de Tauri real, con WebView2, el núcleo, el taller y los
+    # enlaces externos. Compila la web una vez y Rust una vez por variante (las dependencias se
+    # comparten: solo cambia el crate `escritorio`).
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Rust (versión de rust-toolchain.toml, con wasm32-wasip1 para el taller) y rustfmt
+        run: |
+          rustup toolchain install
+          rustup component add rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - name: Instalar wasm-bindgen-cli 0.2.130 (la misma versión que el crate)
+        uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@0.2.130
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Dependencias de la interfaz
+        run: npm ci --ignore-scripts
+        working-directory: app
+      - name: Formato del crate escritorio
+        run: cargo fmt -p escritorio --check
+      - name: Compilar la web una sola vez (WASM de publicación y SvelteKit)
+        run: |
+          cargo xtask wasm
+          npm run build --prefix app
+      # `tauri.sin-web.conf.json` quita el `beforeBuildCommand`: la web ya está en app/build.
+      - name: Compilar la app tal como se publica (sin features)
+        run: |
+          app\node_modules\.bin\tauri build --no-bundle -c escritorio\tauri.sin-web.conf.json
+          Copy-Item target\release\escritorio.exe target\release\escritorio-publicacion.exe
+      - name: Pruebas unitarias del escritorio (navegación permitida y puerto de depuración)
+        # Con las mismas features que `tauri build` (custom-protocol), para reutilizar lo compilado.
+        run: cargo test --release --locked -p escritorio --features tauri/custom-protocol,depuracion-remota,recordatorio
+      - name: Compilar la app de las pruebas (puerto de depuración y recordatorio de U17)
+        run: app\node_modules\.bin\tauri build --no-bundle --features depuracion-remota,recordatorio -c escritorio\tauri.sin-web.conf.json
+      - name: La compilación de publicación NO abre el puerto de depuración
+        run: node scripts/comprobar-puerto-publicacion.mjs ..\target\release\escritorio-publicacion.exe
+        working-directory: app
+      - name: "Control: la de las pruebas sí lo abre (la comprobación anterior no es ciega)"
+        run: node scripts/comprobar-puerto-publicacion.mjs ..\target\release\escritorio.exe --debe-abrir
+        working-directory: app
+      - name: Pruebas de humo, 5 veces seguidas y sin reintentos
+        run: npm run e2e:escritorio -- --repeat-each=5
+        working-directory: app
+      - name: "Efectos en el sistema, una vez: el navegador abre el Libro y el aviso de U17 llega a Windows"
+        run: npm run e2e:escritorio -- -g "efectos en el sistema"
+        working-directory: app
+        env:
+          REVIENTACAJAS_EFECTOS_DEL_SISTEMA: "1"
+      - name: Guardar las trazas de Playwright si algo falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: escritorio-trazas
+          path: app/test-results/escritorio/
+          retention-days: 7

@@ -1,7 +1,19 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "predeterminada",
-  "description": "Permisos de la ventana principal. Solo lo imprescindible: nada de archivos ni red.",
+  "description": "Permisos de la ventana principal. Solo lo imprescindible: nada de archivos ni de procesos. Los enlaces externos se abren en el navegador del sistema, y solo estos (plan maestro 6.10.3).",
   "windows": ["main"],
-  "permissions": ["core:default"]
+  "permissions": [
+    "core:default",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        { "url": "https://doc.rust-lang.org/*" },
+        { "url": "https://book.rustlang-es.org/*" },
+        { "url": "https://play.rust-lang.org/*" },
+        { "url": "https://github.com/JoseloArdiles/revientacajas/*" },
+        { "url": "https://rustup.rs/*" }
+      ]
+    }
+  ]
 }
