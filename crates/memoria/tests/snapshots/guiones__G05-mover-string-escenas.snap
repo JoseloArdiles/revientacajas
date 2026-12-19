@@ -1,0 +1,31 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `botin` (String) es dueño de la taquilla 08: «lingotes», 8 de 8 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 botin: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «lingotes», 8 de Some(8), ocupada
+── Paso 3 · línea 3
+   Línea 3: La llave de la taquilla 08 pasa de `botin` a `maleta`. `botin` ya no se puede usar.
+   bandeja b1 de main
+     c5 botin: String, movido en la línea 3, gancho vacío
+     c6 maleta: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «lingotes», 8 de Some(8), ocupada
+── Paso 4 · línea 4
+   Línea 4: `maleta` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 botin: String, movido en la línea 3, gancho vacío
+     c6 maleta: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «lingotes», 8 de Some(8), ocupada
+── Paso 5 · línea 5
+   Línea 5: `botin` quiere mirar, pero no puede. Artículo E0382: `botin` se usa en la línea 5, pero entregó su llave en la línea 3.
+   bandeja b1 de main
+     c5 botin: String, movido en la línea 3, gancho vacío
+     c6 maleta: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «lingotes», 8 de Some(8), ocupada
+   ✕ E0382 en la línea 5, relacionadas [2, 3], culpable Some("c5"), piezas ["c6"]

@@ -1,0 +1,41 @@
+# Guion G05-mover-string (plan maestro 6.9.11). Mover un String: no compila, E0382.
+#
+# Lugar provisional: cuando S5 esté en main, los guiones irán a contenido/distritos/*/guiones/ y
+# `cargo xtask contenido` los leerá con `memoria::leer_toml` (ver el informe de S3).
+id = "G05-mover-string"
+titulo = "Mover un String"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let botin = String::from("lingotes");
+    let maleta = botin;
+    println!("{maleta}");
+    println!("{botin}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0382", linea = 5 }] }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "El Escribano empieza a leer por `main` y pone su bandeja en el mostrador."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "botin", tipo = "String", valor = { texto = "lingotes" } }]
+narracion = "`botin` es dueño de un `String`. Las letras van a la taquilla 08; en la bandeja solo queda la llave."
+
+[[paso]]
+linea = 3
+ops = [{ op = "mover", de = "botin", a = "maleta" }]
+narracion = "La llave pasa a `maleta`. Las letras no se mueven ni se copian: solo cambia quién manda."
+
+[[paso]]
+linea = 4
+ops = [{ op = "usar", variable = "maleta" }]
+narracion = "`maleta` mira la taquilla: tiene la llave."
+
+[[paso]]
+linea = 5
+ops = [{ op = "usar", variable = "botin" }]
+narracion = "`botin` quiere mirar, pero su gancho está vacío. El Escribano lo para: artículo E0382."

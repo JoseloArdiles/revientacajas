@@ -7,6 +7,9 @@
 	//   números visibles son un contador de CSS oculto para el lector.
 	// - Cada `@@id@@` es un `<input>` de verdad dentro de la línea, con su etiqueta
 	//   («Hueco 2 de 3, línea 4»). Lo escrito se devuelve en `valores`, por identificador.
+	// - En una lámina (spike S3), `lineaActual` marca la línea del paso con la flecha de latón, el
+	//   fondo `--linea-actual` y `aria-current="step"`; `relacionadas`, las líneas que el error del
+	//   Escribano ilumina (las marcas `---` de rustc).
 	import './codigo.css';
 	import { prepararCodigo } from './leible.ts';
 
@@ -17,9 +20,19 @@
 		etiqueta?: string;
 		/** Lo escrito en cada hueco, por su identificador. */
 		valores?: Record<string, string>;
+		/** La línea del paso actual de una lámina (desde 1). */
+		lineaActual?: number;
+		/** Líneas relacionadas con el error del paso actual. */
+		relacionadas?: number[];
 	}
 
-	let { codigo, etiqueta = 'Código del reto', valores = $bindable({}) }: Props = $props();
+	let {
+		codigo,
+		etiqueta = 'Código del reto',
+		valores = $bindable({}),
+		lineaActual,
+		relacionadas = []
+	}: Props = $props();
 
 	const preparado = $derived(prepararCodigo(codigo));
 	const totalLineas = $derived(preparado.lineas.length);
@@ -46,7 +59,13 @@
 	<!-- `role="list"`: con `list-style: none`, Safari y VoiceOver dejan de tratarla como lista. -->
 	<ol role="list">
 		{#each preparado.lineas as linea (linea.numero)}
-			<li>
+			{@const actual = linea.numero === lineaActual}
+			{@const relacionada = relacionadas.includes(linea.numero)}
+			<li
+				class={[actual && 'actual', relacionada && 'relacionada']}
+				aria-current={actual ? 'step' : undefined}
+				data-linea={linea.numero}
+			>
 				{#each linea.trozos as trozo, i (i)}
 					{#if trozo.tipo === 'hueco'}
 						<input
@@ -64,6 +83,7 @@
 						<span class={[trozo.clase, trozo.zona && 'zona']}>{trozo.texto}</span>
 					{/if}
 				{/each}
+				{#if relacionada}<span class="solo-lector"> (línea relacionada con el error)</span>{/if}
 			</li>
 		{/each}
 	</ol>
@@ -124,6 +144,43 @@
 	.hueco:focus-visible {
 		outline: 3px solid var(--laton);
 		outline-offset: 2px;
+	}
+	/* La línea del paso actual: fondo `--linea-actual` y la flecha de latón en el margen. El fondo
+	   se desliza en 160 ms (plan 6.9.7); con movimiento reducido, cambia sin transición. */
+	li {
+		position: relative;
+		transition: background-color 160ms linear;
+	}
+	li.actual {
+		background: var(--linea-actual);
+	}
+	li.actual::after {
+		content: '▶' / '';
+		position: absolute;
+		left: 0.15ch;
+		color: var(--laton);
+	}
+	li.relacionada {
+		box-shadow: inset 3px 0 0 var(--laton);
+		text-decoration: underline dashed var(--laton);
+		text-underline-offset: 4px;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		li {
+			transition: none;
+		}
+	}
+	:global([data-movimiento='reducido']) li,
+	:global([data-movimiento='ninguno']) li {
+		transition: none;
+	}
+	.solo-lector {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 	.zona {
 		outline: 1px dashed var(--laton);

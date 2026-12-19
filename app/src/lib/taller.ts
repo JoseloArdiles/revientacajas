@@ -16,6 +16,8 @@ export type Diagnostico = {
 	mensaje: string;
 	linea: number | null;
 	columna: number | null;
+	/** Líneas de las marcas secundarias (`---`), sin la principal. */
+	relacionadas: number[];
 	texto: string;
 };
 

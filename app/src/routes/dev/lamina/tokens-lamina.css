@@ -1,0 +1,40 @@
+/*
+ * Tokens provisionales de la lámina (spike S3): los del banco del editor
+ * (`../editor/tokens-provisionales.css`) más los estados de la memoria (`--mem-*`), materiales y
+ * movimiento, con los valores del canon (d.13). Es una copia y no un `import` del archivo del
+ * editor: si las dos páginas compartieran la hoja, Vite juntaría sus trozos y la medida del peso
+ * del editor (`scripts/medir-editor.mjs`) contaría también el de la lámina. Cuando exista el
+ * `tokens.css` de verdad (S8), esta copia se borra.
+ */
+:root {
+	color-scheme: light dark;
+	--esmalte: light-dark(#d8e4dc, #16332c);
+	--esmalte-alto: light-dark(#eef4ef, #1f433a);
+	--pizarra: light-dark(#f6f9f4, #0f2621);
+	--texto: light-dark(#13281f, #f1e8cf);
+	--texto-tenue: light-dark(#3d584d, #bcc2ac);
+	--laton: light-dark(#7a5a10, #e2bc5e);
+	--borde: light-dark(#5f7368, #8c9c72);
+	--linea-actual: light-dark(#e8efd9, #1f3e34);
+	--codigo-comentario: light-dark(#4a4a40, #c4c8c8);
+	--error: light-dark(#a8231b, #ff9a8f);
+	--aviso: light-dark(#8a4b00, #f6a957);
+	--fuente-texto: 'Archivo', system-ui, sans-serif;
+	--fuente-codigo: 'Recursive', ui-monospace, monospace;
+	--escala-texto: 1;
+	--mem-dueno: light-dark(#13281f, #f1e8cf);
+	--mem-compartido: light-dark(#1d5a94, #8cc8ff);
+	--mem-mutable: light-dark(#a4470f, #f4975a);
+	--mem-movido: light-dark(#6f8078, #7e918a);
+	--granate-texto: light-dark(#8b2a36, #ec979e);
+	--sobre-laton: light-dark(#fffbf0, #16332c);
+	--dur-base: 200ms;
+	--dur-media: 320ms;
+	--curva-mecanica: cubic-bezier(0.5, 0, 0.1, 1);
+}
+:root[data-tema='noche'] {
+	color-scheme: dark;
+}
+:root[data-tema='dia'] {
+	color-scheme: light;
+}

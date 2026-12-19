@@ -1,13 +1,25 @@
 // Envoltura del núcleo (plan maestro 6.5.2): carga el WASM y expone el `Motor`.
 // Los tipos vienen de Rust, generados por `tsify` en `generado/nucleo.d.ts`.
-import iniciar, { Motor, version_nucleo } from './generado/nucleo.js';
+import iniciar, {
+	Motor,
+	guion_resuelto,
+	guiones_disponibles,
+	version_nucleo
+} from './generado/nucleo.js';
 import urlWasm from './generado/nucleo_bg.wasm?url';
 
 export type {
 	Accion,
 	ClaseFicha,
+	Conector,
+	Disposicion,
+	ErrorPrestamo,
 	Evento,
 	Ficha,
+	GuionResuelto,
+	Nodo,
+	PasoGuion,
+	Pieza,
 	Respuesta,
 	Resultado,
 	VistaPartida,
@@ -19,9 +31,29 @@ let cargado: Promise<void> | undefined;
 
 /** Carga el WASM una sola vez y devuelve un motor con una partida nueva. */
 export async function cargarMotor(): Promise<{ motor: Motor; version: string }> {
+	await cargarWasm();
+	return { motor: new Motor(undefined), version: version_nucleo() };
+}
+
+/** Carga el WASM una sola vez (sin crear partida). */
+async function cargarWasm(): Promise<void> {
 	cargado ??= iniciar({ module_or_path: urlWasm }).then(() => undefined);
 	await cargado;
-	return { motor: new Motor(undefined), version: version_nucleo() };
+}
+
+/**
+ * Láminas (spike S3): «el guion `id` resuelto» por el motor de memoria para `ancho` unidades SVG
+ * (480 en escritorio, 320 en móvil). Cada paso trae su escena, su disposición y su error.
+ */
+export async function guionResuelto(id: string, ancho: number) {
+	await cargarWasm();
+	return guion_resuelto(id, ancho);
+}
+
+/** Los guiones que lleva el WASM. */
+export async function guionesDisponibles(): Promise<string[]> {
+	await cargarWasm();
+	return guiones_disponibles();
 }
 
 /** Época fija del juego: el núcleo no tiene reloj y recibe minutos locales desde aquí. */

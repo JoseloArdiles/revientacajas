@@ -1,0 +1,54 @@
+# GUION FALSO A PROPÓSITO (criterio de S3: «la CI detecta un guion falso puesto a propósito»).
+#
+# Es el programa de R06.51 con un error de autor muy fácil de cometer: el autor salta la línea 5
+# («solo escribe en el plano») con un motivo que suena razonable. Sin ese paso, el comprobador de
+# juguete no ve el último uso de `pase_a`, cree que su pase ya caducó en la línea 3 y la lámina
+# dibujaría como válido el segundo pase de obra. El guion declara «compila», el comprobador está
+# de acuerdo... y rustc dice E0499. Solo la tercera pata de la triple coherencia lo caza.
+#
+# Las pruebas (tests/guiones.rs) comprueban que la verificación lo rechaza. NO se mueve a guiones/.
+id = "G06-dos-pases-falso"
+titulo = "Dos pases de obra que parecen compatibles"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut plano = String::from("planta baja");
+    let pase_a = &mut plano;
+    let pase_b = &mut plano;
+    pase_a.push_str(", torre norte");
+    pase_b.push_str(", torre sur");
+    println!("{plano}");
+}
+'''
+resultado = { tipo = "compila", salida = "planta baja, torre norte, torre sur\n" }
+lineas_sin_paso = [{ linea = 5, motivo = "Solo escribe en el plano: no cambia ningún pase." }]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "plano", tipo = "String", mutable = true, valor = { texto = "planta baja" } }]
+narracion = "`plano` es dueña de la taquilla 08."
+
+[[paso]]
+linea = 3
+ops = [{ op = "prestar", de = "plano", a = "pase_a", tipo = "obra" }]
+narracion = "`pase_a` recibe un pase de obra."
+
+[[paso]]
+linea = 4
+ops = [{ op = "prestar", de = "plano", a = "pase_b", tipo = "obra" }]
+narracion = "`pase_b` recibe otro pase de obra: el de `pase_a` ya no se usa."
+
+[[paso]]
+linea = 6
+ops = [{ op = "modificar", variable = "pase_b", nuevo = { texto = "planta baja, torre norte, torre sur" } }]
+narracion = "`pase_b` escribe en el plano."
+
+[[paso]]
+linea = 7
+ops = [{ op = "usar", variable = "plano" }, { op = "imprimir", texto = "planta baja, torre norte, torre sur" }]
+narracion = "`plano` imprime lo que ha quedado."

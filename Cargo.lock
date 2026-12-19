@@ -2120,6 +2120,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "memoria"
+version = "0.0.1"
+dependencies = [
+ "insta",
+ "ra-ap-rustc_lexer",
+ "serde",
+ "serde_json",
+ "taller",
+ "toml",
+ "tsify",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "mime"
 version = "0.3.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2237,9 +2251,11 @@ name = "nucleo-web"
 version = "0.0.1"
 dependencies = [
  "console_error_panic_hook",
+ "memoria",
  "nucleo",
  "serde",
  "serde-wasm-bindgen",
+ "serde_json",
  "tsify",
  "wasm-bindgen",
 ]
