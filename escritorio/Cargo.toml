@@ -7,11 +7,25 @@ rust-version.workspace = true
 license.workspace = true
 publish = false
 
+[features]
+# Abre el puerto de depuración remota de WebView2 si se pide con la variable de entorno
+# `REVIENTACAJAS_PUERTO_CDP` (spike S9). Con `tauri dev` ya está, porque allí hay
+# `debug_assertions`; esta *feature* sirve para las pruebas de extremo a extremo sobre una
+# compilación optimizada (el taller con wasmtime va mucho más rápido). La compilación que se
+# publica NUNCA la lleva: lo comprueba `app/scripts/comprobar-puerto-publicacion.mjs` en la CI.
+depuracion-remota = []
+# El recordatorio de repaso [usuario U17], solo para verificarlo (spike S9). Hasta que U17 se
+# decida al empezar H2, la app de publicación no lo lleva.
+recordatorio = ["dep:tauri-plugin-notification"]
+
 [build-dependencies]
 tauri-build = { version = "2.8.1", features = [] }
 
 [dependencies]
 tauri = { version = "2.13.1", features = [] }
+# 2.7.3 es la última 2.x (pide `tauri ^2.12`); la 3.0 está en alfa, como Tauri 3.
+tauri-plugin-opener = "2.7.3"
+tauri-plugin-notification = { version = "2.8.1", optional = true }
 serde.workspace = true
 serde_json.workspace = true
 taller = { path = "../crates/taller" }

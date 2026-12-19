@@ -1,0 +1,221 @@
+// Pruebas de humo de la app de escritorio real (spike S9): las tres del plan (arranca, carga una
+// partida y compila «hola» en el taller) y las de los enlaces externos (6.10.3).
+//
+// Cómo compilar y lanzar: mira `playwright.escritorio.config.ts`.
+
+import { execFileSync } from 'node:child_process';
+import type { Page, Route } from '@playwright/test';
+import { expect, invocar, ORIGEN, test } from './app.ts';
+
+const LIBRO = 'https://book.rustlang-es.org/';
+
+/** El título del reto de la portada: si se ve, el núcleo está cargado y ha pintado un reto. */
+const tituloDelReto = (pagina: Page) => pagina.getByRole('heading', { level: 2 });
+
+test('arranca: la ventana carga, el núcleo está listo y se ve el primer reto', async ({ app }) => {
+	const { pagina } = app;
+	await expect(tituloDelReto(pagina)).toHaveText('Dos pases de obra sobre el mismo plano', {
+		timeout: 30_000
+	});
+	// La portada sabe que está en el escritorio (`__TAURI_INTERNALS__`) y muestra el núcleo.
+	await expect(pagina.locator('header .placa')).toContainText(/núcleo \d+\.\d+\.\d+ · escritorio/);
+	// La marca que pone la portada cuando el núcleo está listo...
+	expect(await pagina.evaluate(() => performance.getEntriesByName('nucleo-listo').length)).toBe(1);
+	// ... y el aviso que llega al backend por IPC (`nucleo_listo`), con lo que tardó.
+	await expect.poll(app.salida).toMatch(/nucleo_listo: núcleo .* a los \d+ ms/);
+	console.log(app.salida().match(/nucleo_listo: .*/)?.[0]);
+});
+
+test('carga una partida: el estado inicial, responde un reto y pasa a la rueda siguiente', async ({
+	app
+}) => {
+	// Todavía no hay guardado (llega con `guardar_partida` y `cargar_partida`, 6.10.3): la
+	// partida que se carga es la inicial del núcleo.
+	const { pagina } = app;
+	await expect(pagina.getByText(/Rueda 1 de 2 · alineadas: 0/)).toBeVisible({ timeout: 30_000 });
+
+	await pagina.getByRole('radio', { name: 'No compila' }).check();
+	await pagina.getByRole('button', { name: 'Probar combinación' }).click();
+	const veredicto = pagina.getByRole('status');
+	await expect(veredicto).toContainText('¡Clac! Rueda alineada');
+	await expect(veredicto).toContainText('E0499');
+
+	await pagina.getByRole('button', { name: 'Siguiente rueda' }).click();
+	await expect(pagina.getByText(/Rueda 2 de 2 · alineadas: 1/)).toBeVisible();
+	await expect(tituloDelReto(pagina)).toHaveText('Muchos pases de visita a la vez');
+});
+
+test('abre el taller y compila «hola» con el rustc del equipo', async ({ app }) => {
+	const { pagina } = app;
+	await pagina.getByRole('link', { name: 'Ir al taller' }).click();
+	await expect(pagina.getByRole('heading', { name: 'El taller' })).toBeVisible();
+	// La ruta cambia dentro de la app (SvelteKit), sin salir del origen.
+	expect(new URL(pagina.url()).origin).toBe(ORIGEN);
+
+	// El taller encuentra rustc 1.100.0 con wasm32-wasip1 (`estado_taller`).
+	const codigo = pagina.getByLabel('Tu código');
+	await expect(codigo).toBeVisible({ timeout: 30_000 });
+	await codigo.fill('fn saludo(nombre: &str) -> String {\n    format!("¡Hola, {nombre}!")\n}\n');
+	await pagina.getByRole('button', { name: 'Compilar y probar' }).click();
+
+	// rustc compila a wasm32-wasip1 y wasmtime ejecuta cada prueba: las dos en verde.
+	const informe = pagina.getByRole('status');
+	await expect(informe.getByRole('listitem')).toHaveText(
+		['✓ Saluda a Reme: Pasa', '✓ Saluda al Tuerto: Pasa'],
+		{ timeout: 60_000 }
+	);
+	await expect(informe).toContainText(/Compilado en \d+ ms/);
+});
+
+/** Responde por el backend a las llamadas a `open_url`, sin abrir nada, y las apunta. */
+async function interceptarOpener(pagina: Page): Promise<string[]> {
+	const pedidas: string[] = [];
+	// La IPC de Tauri en Windows es un `fetch` a `http://ipc.localhost/<comando>`.
+	await pagina.route(
+		(url) => url.hostname === 'ipc.localhost' && decodeURIComponent(url.pathname) === '/plugin:opener|open_url',
+		async (ruta: Route) => {
+			pedidas.push((ruta.request().postDataJSON() as { url: string }).url);
+			await ruta.fulfill({
+				status: 200,
+				contentType: 'application/json',
+				headers: {
+					'Tauri-Response': 'ok',
+					// Es otra «web» (ipc.localhost): sin esto la página no ve la cabecera.
+					'Access-Control-Allow-Origin': '*',
+					'Access-Control-Expose-Headers': 'Tauri-Response'
+				},
+				body: 'null'
+			});
+		}
+	);
+	// Comprobación de seguridad antes de pulsar el enlace de verdad: si la intercepción no
+	// funcionara, esta llamada llegaría al backend, que la rechaza (no está en la capacidad), y
+	// la prueba pararía aquí sin abrir ningún navegador.
+	expect(await invocar(pagina, 'plugin:opener|open_url', { url: 'https://example.com/sonda' })).toBe(
+		'bien'
+	);
+	expect(pedidas).toEqual(['https://example.com/sonda']);
+	pedidas.length = 0;
+	return pedidas;
+}
+
+test('el enlace del Libro se pide a opener y la ventana del juego no cambia de dirección', async ({
+	app
+}) => {
+	const { pagina } = app;
+	await expect(tituloDelReto(pagina)).toBeVisible({ timeout: 30_000 });
+	const pedidas = await interceptarOpener(pagina);
+	const antes = pagina.url();
+
+	await pagina.getByRole('link', { name: 'El Libro' }).click();
+	await expect.poll(() => pedidas).toEqual([LIBRO]);
+
+	// Un rato después, la ventana sigue en la portada y con el reto a la vista.
+	await pagina.waitForTimeout(1_000);
+	expect(pagina.url()).toBe(antes);
+	await expect(tituloDelReto(pagina)).toBeVisible();
+});
+
+test('on_navigation: la ventana no sale del origen de la app aunque se salte la interfaz', async ({
+	app
+}) => {
+	const { pagina } = app;
+	await expect(tituloDelReto(pagina)).toBeVisible({ timeout: 30_000 });
+	const antes = pagina.url();
+	const paginasAntes = pagina.context().pages().length;
+
+	// Sin pasar por el clic que intercepta la interfaz: navegación directa y ventana nueva.
+	await pagina.evaluate(() => {
+		window.location.href = 'https://example.com/';
+	});
+	await pagina.evaluate(() => {
+		window.open('https://example.com/otra', '_blank');
+	});
+	await pagina.waitForTimeout(1_500);
+
+	expect(pagina.url()).toBe(antes);
+	expect(pagina.context().pages().length).toBe(paginasAntes);
+	await expect(tituloDelReto(pagina)).toBeVisible();
+	await expect.poll(app.salida).toContain('navegación bloqueada: https://example.com/');
+	await expect.poll(app.salida).toContain('ventana nueva bloqueada: https://example.com/otra');
+});
+
+test('el permiso de opener solo deja abrir las direcciones de 6.10.3', async ({ app }) => {
+	const { pagina } = app;
+	await expect(tituloDelReto(pagina)).toBeVisible({ timeout: 30_000 });
+	// Ninguna de estas debe abrirse: el backend las rechaza antes de llamar al sistema.
+	for (const [url, con] of [
+		['https://example.com/', undefined],
+		['http://book.rustlang-es.org/', undefined],
+		['https://book.rustlang-es.org.malo.com/', undefined],
+		['https://github.com/otra-persona/otro-repo', undefined],
+		['https://github.com/JoseloArdiles/revientacajas-falso/', undefined],
+		['file:///C:/Windows/win.ini', undefined],
+		['ms-settings:privacy', undefined],
+		// Una dirección permitida, pero con otro programa: tampoco.
+		[LIBRO, 'C:\\Windows\\System32\\notepad.exe']
+	] as const) {
+		const resultado = await invocar(pagina, 'plugin:opener|open_url', { url, with: con });
+		expect(resultado, url).toContain('Not allowed to open url');
+	}
+	// Y el resto de opener (rutas y carpetas) ni siquiera está en la capacidad.
+	expect(await invocar(pagina, 'plugin:opener|open_path', { path: 'C:\\Windows' })).toMatch(
+		/not allowed/i
+	);
+});
+
+// ---------------------------------------------------------------------------------------------
+// Efectos en el sistema: abren el navegador de verdad y lanzan un aviso de Windows. Solo con
+// REVIENTACAJAS_EFECTOS_DEL_SISTEMA=1: la CI las pasa una vez; en tu equipo, con --repeat-each,
+// abrirían una pestaña y un aviso en cada pasada.
+// ---------------------------------------------------------------------------------------------
+
+/** Una orden de PowerShell; devuelve lo que escribe. */
+const powershell = (orden: string) =>
+	execFileSync('powershell', ['-NoProfile', '-Command', orden], { encoding: 'utf8' }).trim();
+
+test.describe('efectos en el sistema', () => {
+	test.skip(
+		!process.env.REVIENTACAJAS_EFECTOS_DEL_SISTEMA,
+		'solo con REVIENTACAJAS_EFECTOS_DEL_SISTEMA=1'
+	);
+
+	test('el navegador del sistema abre el Libro', async ({ app }) => {
+		const { pagina } = app;
+		await expect(tituloDelReto(pagina)).toBeVisible({ timeout: 30_000 });
+		const antes = pagina.url();
+
+		// Sin interceptar: si el permiso o Windows (ShellExecute) fallan, la llamada se rechaza.
+		expect(await invocar(pagina, 'plugin:opener|open_url', { url: LIBRO })).toBe('bien');
+		await pagina.waitForTimeout(2_000);
+		expect(pagina.url()).toBe(antes);
+
+		// Qué programa lo abrió (si aún vive): queda anotado en el informe de la prueba.
+		const procesos = powershell(
+			"Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -like '*book.rustlang-es.org*' } | ForEach-Object { $_.Name }"
+		);
+		const navegador = procesos || 'ninguno con la dirección a la vista (ya se la pasó a otro proceso)';
+		test.info().annotations.push({ type: 'navegador', description: navegador });
+		console.log(`Proceso que abrió el Libro: ${navegador}`);
+	});
+
+	test('U17: el aviso de prueba llega a Windows', async ({ app }) => {
+		const { pagina } = app;
+		await expect(tituloDelReto(pagina)).toBeVisible({ timeout: 30_000 });
+		const resultado = await invocar(pagina, 'probar_recordatorio', {});
+		test.skip(/not found/i.test(resultado), 'compilada sin la feature recordatorio');
+		expect(resultado).toBe('bien');
+
+		// Desde target\release el plugin no pone el AUMID de la app (solo lo hace instalada con
+		// NSIS), y Windows lo enseña como un aviso de PowerShell. Se anota lo que quedó en el
+		// centro de notificaciones.
+		await pagina.waitForTimeout(2_000);
+		const avisos = powershell(
+			"[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType=WindowsRuntime] | Out-Null; " +
+				"[Windows.UI.Notifications.ToastNotificationManager]::History.GetHistory('{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\WindowsPowerShell\\v1.0\\powershell.exe') | " +
+				"ForEach-Object { $_.Content.GetXml() } | Select-String 'llaves que piden repaso' | Measure-Object | ForEach-Object { $_.Count }"
+		);
+		test.info().annotations.push({ type: 'avisos en el centro de notificaciones', description: avisos });
+		console.log(`Avisos de la app en el centro de notificaciones: ${avisos}`);
+	});
+});

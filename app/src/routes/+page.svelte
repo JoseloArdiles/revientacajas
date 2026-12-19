@@ -72,6 +72,8 @@
 			Esqueleto S1 · núcleo {version || '…'} · {esEscritorio() ? 'escritorio' : 'web'}
 			{#if esEscritorio()}· <a href="/taller">Ir al taller</a>{/if}
 			· <a href="/ajustes/aspecto">Ajustes</a>
+			<!-- En el escritorio se abre en el navegador del sistema, no en esta ventana (S9). -->
+			· <a href="https://book.rustlang-es.org/" rel="external">El Libro</a>
 			<!-- Solo en desarrollo: en la app de escritorio no hay barra de direcciones para llegar. -->
 			{#if import.meta.env.DEV}
 				· <a href="/dev/editor">Banco del editor</a> · <a href="/dev/tema">Muestrario del tema</a>

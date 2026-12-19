@@ -14,6 +14,7 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
     "tauri": "tauri",
     "e2e": "playwright test",
+    "e2e:escritorio": "playwright test -c playwright.escritorio.config.ts",
     "medir-editor": "node scripts/medir-editor.mjs"
   },
   "devDependencies": {
@@ -33,6 +34,7 @@
     "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@tauri-apps/api": "2.13.0",
     "@tauri-apps/cli": "2.13.1",
+    "@tauri-apps/plugin-opener": "2.7.3",
     "@types/node": "24.19.5",
     "svelte": "5.61.1",
     "svelte-check": "4.8.1",
