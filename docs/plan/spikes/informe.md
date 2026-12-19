@@ -214,8 +214,11 @@ Visual Studio (`link.exe` y `cl.exe` ausentes). El resultado tal cual está en
    - Errores de la instancia: `Trap::{StackOverflow, Interrupt, OutOfFuel}` e `I32Exit`.
    - La *feature* `p1` de `wasmtime-wasi` arrastra `component-model` y `async` de wasmtime. Aun así,
      el programa cabe.
-3. **Con 20 épocas de 100 ms, el corte llega tarde: 2,13 s.** Con 19 llega a 1,88 s. El límite es
-   «19 épocas».
+3. **No hay que contar épocas: hay que mirar la hora real.** Con 20 épocas de 100 ms el corte
+   llegaba a los 2,13 s, y con 19 a los 1,88 s en este equipo, pero a los 2,02 s en la CI de GitHub
+   tras fusionar S2: si el equipo va cargado, el hilo del reloj se despierta tarde. Desde S5, la
+   época avanza cada 20 ms y en cada aviso un `epoch_deadline_callback` compara el tiempo real con
+   1,8 s (`UpdateDeadline::Interrupt` o `Continue(1)`). El bucle infinito se corta a los 1,82 s.
 4. **La salida llena no hace entrar en pánico al programa.** En wasmtime-wasi 48, cuando la tubería
    se llena, la escritura falla y la instancia termina con error. El taller lo reconoce porque hay
    64 KB de salida, y no porque haya un `panic!`.

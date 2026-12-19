@@ -9,7 +9,9 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
-use wasmtime::{Config, Engine, Linker, Module, Store, StoreLimits, StoreLimitsBuilder, Trap};
+use wasmtime::{
+    Config, Engine, Linker, Module, Store, StoreLimits, StoreLimitsBuilder, Trap, UpdateDeadline,
+};
 use wasmtime_wasi::p1::WasiP1Ctx;
 use wasmtime_wasi::p2::pipe::{MemoryInputPipe, MemoryOutputPipe};
 use wasmtime_wasi::{HostMonotonicClock, HostWallClock, I32Exit, WasiCtxBuilder};
@@ -21,10 +23,13 @@ use crate::informe::ResultadoPrueba;
 /// Límites de cada prueba (canon d.17).
 pub const SALIDA_MAXIMA: usize = 64 * 1024;
 pub const MEMORIA_MAXIMA: usize = 64 * 1024 * 1024;
-/// La época avanza cada 100 ms. Con 19, una prueba se corta entre 1,8 y 1,9 s más lo que tarde en
-/// arrancar la instancia: dentro de los 2 s del canon.
-const TICK: Duration = Duration::from_millis(100);
-const EPOCAS_POR_PRUEBA: u64 = 19;
+/// La época avanza cada 20 ms. En cada aviso se mira la **hora real** que lleva la prueba, en lugar
+/// de contar avisos: si el equipo va cargado, el hilo del reloj puede despertarse tarde y 19 avisos
+/// de 100 ms llegaron a durar 2,02 s en la CI de GitHub. Así el corte llega a los 1,8 s más, como
+/// mucho, el retraso de un aviso.
+const TICK: Duration = Duration::from_millis(20);
+/// Tiempo máximo de una prueba (canon d.17: 2 s), con margen para el último aviso.
+pub const TIEMPO_POR_PRUEBA: Duration = Duration::from_millis(1_800);
 /// Combustible de reserva, por si la época fallara: de sobra para cualquier reto honrado.
 const COMBUSTIBLE: u64 = 20_000_000_000;
 
@@ -178,8 +183,15 @@ impl Ejecutor {
         let mut store = Store::new(&self.engine, Estado { wasi, limites });
         store.limiter(|estado| &mut estado.limites);
         store.set_fuel(COMBUSTIBLE).map_err(|e| e.to_string())?;
-        store.set_epoch_deadline(EPOCAS_POR_PRUEBA);
-        store.epoch_deadline_trap();
+        // En cada aviso del reloj: ¿ha pasado ya el tiempo de la prueba? Si no, otro aviso más.
+        store.set_epoch_deadline(1);
+        store.epoch_deadline_callback(move |_| {
+            if inicio.elapsed() >= TIEMPO_POR_PRUEBA {
+                Ok(UpdateDeadline::Interrupt)
+            } else {
+                Ok(UpdateDeadline::Continue(1))
+            }
+        });
 
         let mut linker: Linker<Estado> = Linker::new(&self.engine);
         wasmtime_wasi::p1::add_to_linker_sync(&mut linker, |estado| &mut estado.wasi)
