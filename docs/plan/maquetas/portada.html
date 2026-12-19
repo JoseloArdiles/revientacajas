@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Revientacajas: portada</title>
+<title>Revientacajas: el golpe del siglo</title>
 <script src="estilos/tema.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,18 +18,26 @@
   .portada {
     min-height: 100vh;
     display: grid;
-    grid-template-columns: minmax(440px, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(460px, 5fr) minmax(0, 7fr);
     grid-template-rows: auto 1fr auto;
     column-gap: var(--esp-6);
-    padding: var(--esp-5) var(--esp-7) var(--esp-5);
+    padding: var(--esp-4) var(--esp-7) var(--esp-4);
   }
   .barra { grid-column: 1 / -1; display: flex; justify-content: flex-end; }
 
-  /* ---- Logo de rotulista ---- */
-  .lado { grid-column: 1; grid-row: 2; align-self: center; display: flex; flex-direction: column; gap: var(--esp-6); max-width: 560px; min-width: 0; }
-  .logo { display: flex; flex-direction: column; gap: 2px; }
+  /* ---- Selector de modo de color: cuatro teclas con texto (K54); en móvil, un desplegable ---- */
+  .conmutador-tema [data-ahora] { font-weight: 500; }
+  .selector-tema { display: none; align-items: center; gap: var(--esp-3); font-size: 1rem; font-weight: 600; }
+  .selector-tema select {
+    min-height: 44px; padding: 6px 12px; border-radius: var(--radio-campo); border: 0;
+    background: var(--pizarra); box-shadow: var(--grabado), inset 0 0 0 1px var(--borde); font-weight: 600;
+  }
+
+  /* ---- Logo de rotulista y placa de la versión temprana ---- */
+  .lado { grid-column: 1; grid-row: 2; align-self: center; display: flex; flex-direction: column; gap: var(--esp-4); max-width: 580px; min-width: 0; }
+  .logo { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
   .logo h1 {
-    font-family: var(--fuente-titulos); font-weight: 800; font-size: clamp(2.5rem, 4.4vw, 4.25rem); line-height: 1; letter-spacing: -.01em;
+    font-family: var(--fuente-titulos); font-weight: 800; font-size: clamp(2.5rem, 3.6vw, 3.25rem); line-height: 1; letter-spacing: -.01em;
     width: max-content; max-width: 100%; padding-right: 6px;
     background: linear-gradient(180deg, light-dark(#A07A2A, #FBE6A6) 0%, light-dark(#7A5A10, #E2BC5E) 48%, light-dark(#5E440C, #C9A23F) 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -37,35 +45,72 @@
     padding-bottom: 6px;
   }
   :root[data-contraste="alto"] .logo h1 { background: none; color: var(--laton); filter: none; }
-  .logo .lema-corto { font-family: var(--fuente-titulos); font-style: italic; font-weight: 500; font-size: 1.75rem; line-height: 1.2; color: var(--texto); padding-left: 4px; }
-  .filete { width: 300px; height: 22px; margin-top: var(--esp-3); color: var(--pan-de-oro); }
+  .logo .lema-corto { font-family: var(--fuente-titulos); font-style: italic; font-weight: 500; font-size: 1.5rem; line-height: 1.2; color: var(--texto); padding-left: 4px; }
+  .placa--version { margin: var(--esp-2) 0 0 2px; padding: 4px 34px 5px; text-decoration: none; font-size: 1rem; font-weight: 600; line-height: 1.3; }
+  .placa--version::before {
+    background:
+      radial-gradient(circle at 14px 50%, #FFF3C8 0 1.2px, #8A6A22 2px 3.2px, transparent 3.6px),
+      radial-gradient(circle at calc(100% - 14px) 50%, #FFF3C8 0 1.2px, #8A6A22 2px 3.2px, transparent 3.6px),
+      var(--cepillado), var(--laton-pulido);
+  }
+  .placa--version:hover { filter: drop-shadow(0 2px 0 var(--sombra-chapa)) brightness(1.06); }
+  .filete { width: 300px; height: 22px; margin-top: var(--esp-2); color: var(--pan-de-oro); }
 
-  /* ---- Menú: lista sobria; quien señala es el dial ---- */
-  .menu ul { list-style: none; padding: 0; display: grid; gap: 6px; }
-  .menu a {
-    display: grid; gap: 0; padding: 10px 18px 11px; border-radius: var(--radio-boton);
-    color: var(--texto); text-decoration: none; min-height: 56px; align-content: center;
+  /* ---- Menú agrupado (plan 4.4.1): «Esta noche», «Tu banda» y un pie. Quien señala es el dial ---- */
+  .menu { display: grid; gap: var(--esp-3); }
+  .bloque h2 { font-size: 1rem; font-weight: 700; line-height: 1.3; color: var(--texto-tenue); margin: 0 0 6px 18px; }
+  .bloque ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+  .bloque--noche ul { padding: 6px; border-radius: var(--radio-ventanilla); background: color-mix(in srgb, var(--pizarra) 55%, transparent); box-shadow: var(--grabado); gap: 4px; }
+  .menu a.op {
+    display: grid; gap: 0; padding: 7px 18px 8px; border-radius: var(--radio-boton);
+    color: var(--texto); text-decoration: none; min-height: 48px; align-content: center;
     box-shadow: inset 0 0 0 2px transparent;
     transition: background-color var(--dur-rapida) var(--curva-salida), box-shadow var(--dur-rapida) var(--curva-salida);
   }
-  .menu .titulo { font-weight: 600; font-size: 1.3125rem; line-height: 1.3; }
+  .menu .titulo { font-weight: 600; font-size: 1.25rem; line-height: 1.3; }
   .menu .detalle { font-size: 1rem; line-height: 1.4; color: var(--texto-tenue); }
+  .bloque--banda .titulo { font-size: 1.125rem; }
+  .bloque--banda a.op { min-height: 44px; padding-block: 5px 6px; }
+  .bloque--banda .detalle { font-size: .9375rem; }
   .menu a.apuntada { background: var(--esmalte-alto); box-shadow: var(--relieve-1), inset 0 0 0 2px var(--laton); }
-  .menu a.principal { background: var(--cepillado), var(--laton); color: var(--sobre-laton); box-shadow: var(--relieve-1); }
+  .menu a.principal { background: var(--cepillado), var(--laton); color: var(--sobre-laton); box-shadow: var(--relieve-1); min-height: 60px; }
   .menu a.principal .detalle { color: var(--sobre-laton); opacity: .86; font-weight: 500; }
   .menu a.principal .titulo { font-size: 1.5rem; font-family: var(--fuente-titulos); font-weight: 700; }
   .menu a.principal.apuntada { box-shadow: var(--relieve-1), 0 0 0 3px var(--esmalte), 0 0 0 5px var(--laton); }
-  .menu li.aparte { margin-top: var(--esp-4); }
-  .menu li.aparte a .titulo { font-size: 1.125rem; font-weight: 600; }
+  /* Expediente: dos accesos directos a sus pestañas, en la línea de debajo */
+  .con-accesos { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: var(--esp-2); }
+  .accesos { display: flex; flex-wrap: wrap; gap: 0 var(--esp-2); font-size: 1rem; line-height: 1.4; }
+  .accesos a { color: var(--texto-tenue); padding: 9px 8px; border-radius: var(--radio-campo); text-underline-offset: 4px; }
+  .accesos a:hover { color: var(--texto); }
+  .accesos a.apuntada { color: var(--texto); background: var(--esmalte-alto); box-shadow: inset 0 0 0 2px var(--laton); }
+  /* El pie del menú: no mueve el dial */
+  .pie-menu { list-style: none; padding: 0 0 0 18px; margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--esp-4); font-size: 1rem; }
+  .pie-menu a { color: var(--texto); font-weight: 600; text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; }
+  .pie-menu a:hover { text-decoration: underline; text-decoration-color: var(--laton); }
+  .pie-menu .ahora-juega { font-weight: 500; color: var(--texto-tenue); }
+  .pie-menu .externo { display: flex; align-items: baseline; gap: var(--esp-2); flex-wrap: wrap; }
+  .pie-menu .externo a { min-height: 44px; }
+  .pie-menu .externo span { font-size: .875rem; color: var(--texto-tenue); }
+
+  /* Web o escritorio (?plataforma=escritorio): Taller y «Salir del juego» solo en escritorio */
+  :root:not([data-plataforma="escritorio"]) [data-solo="escritorio"],
+  :root[data-plataforma="escritorio"] [data-solo="web"] { display: none !important; }
 
   /* ---- La puerta ---- */
   .escena { grid-column: 2; grid-row: 2 / 4; display: grid; place-items: center; align-content: center; gap: var(--esp-3); position: relative; }
-  .puerta { width: min(100%, calc(100vh - 150px), 760px); aspect-ratio: 1; overflow: visible; }
+  .puerta { width: min(100%, calc(100vh - 190px), 760px); aspect-ratio: 1; overflow: visible; }
   .pie-puerta { display: flex; align-items: center; gap: var(--esp-3); font-size: 1rem; color: var(--texto-tenue); }
   .pie-puerta strong { color: var(--texto); font-weight: 600; }
 
-  .pie { grid-column: 1; grid-row: 3; display: flex; gap: var(--esp-5); align-items: center; font-size: 1rem; color: var(--texto-tenue); padding-top: var(--esp-4); }
+  .pie { grid-column: 1; grid-row: 3; display: flex; gap: var(--esp-5); align-items: center; font-size: .875rem; color: var(--texto-tenue); padding: var(--esp-3) 0 0 18px; }
   .pie a { color: var(--texto-tenue); }
+
+  /* Tira de pestillos: sustituye a la puerta en el móvil (plan 4.4.1) */
+  .tira { display: none; align-items: center; gap: var(--esp-3); flex-wrap: wrap; }
+  .tira ol { display: flex; gap: 3px; list-style: none; padding: 0; margin: 0; }
+  .tira svg { width: 14px; height: 30px; }
+  .tira p { font-size: 1rem; font-weight: 600; }
+  .tira .cerradero { fill: light-dark(#2B3F37, #061411); }
 
   /* Materiales de la puerta */
   .marco { fill: light-dark(#C3D3C9, #0F2924); }
@@ -86,19 +131,28 @@
     .escena { grid-column: 1; grid-row: 3; }
     .pie { grid-row: 4; }
     .puerta { width: min(86vw, 520px); }
-    .menu { order: 2; }
   }
+  /* Móvil: el menú va antes que la puerta, que se reduce a la tira de pestillos; sin dial */
   @media (max-width: 767px) {
-    .logo h1 { font-size: 2.75rem; }
-    .pie-puerta { flex-wrap: wrap; justify-content: center; text-align: center; gap: 2px 8px; }
-    .logo .lema-corto { font-size: 1.375rem; }
+    .portada { row-gap: var(--esp-4); align-content: start; }
+    .con-accesos { grid-template-columns: minmax(0, 1fr); }
+    .accesos { padding-left: 10px; margin-top: -8px; }
     .lado { display: contents; }
-    .logo { grid-row: 2; }
-    .escena { grid-row: 3; }
-    .menu { grid-row: 4; }
-    .pie { grid-row: 5; flex-wrap: wrap; }
-    .puerta { width: min(84vw, 340px); }
+    .logo { grid-row: 1; }
+    .logo h1 { font-size: 2.75rem; }
+    .logo .lema-corto { font-size: 1.375rem; }
     .filete { width: 220px; }
+    .barra { grid-row: 2; justify-content: flex-start; }
+    .conmutador-tema { display: none; }
+    .selector-tema { display: flex; }
+    .tira { display: flex; grid-row: 3; }
+    .menu { grid-row: 4; }
+    .escena { display: none; }
+    .pie { grid-row: 5; flex-wrap: wrap; padding-left: 0; }
+    .bloque h2 { margin-left: 4px; }
+    .pie-menu { padding-left: 0; flex-direction: column; align-items: flex-start; gap: 0; }
+    .pie-menu .externo { display: grid; gap: 0; }
+    .pie-menu .externo a { min-height: 0; padding-top: 10px; }
   }
 </style>
 </head>
@@ -107,15 +161,27 @@
 <div class="portada">
   <div class="barra">
     <div class="conmutador-tema" role="radiogroup" aria-label="Modo de color" data-conmutador-tema>
+      <label><input type="radio" name="tema" value="sistema"><svg class="icono" aria-hidden="true"><use href="#i-automatico"/></svg>Como el sistema<span data-ahora></span></label>
+      <label><input type="radio" name="tema" value="hora"><svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg>Según la hora<span data-ahora></span></label>
       <label><input type="radio" name="tema" value="noche"><svg class="icono" aria-hidden="true"><use href="#i-luna"/></svg>Noche</label>
       <label><input type="radio" name="tema" value="dia"><svg class="icono" aria-hidden="true"><use href="#i-sol"/></svg>Día</label>
     </div>
+    <label class="selector-tema">Modo de color
+      <select data-selector-tema>
+        <option value="sistema">Como el sistema</option>
+        <option value="hora">Según la hora</option>
+        <option value="noche">Noche</option>
+        <option value="dia">Día</option>
+      </select>
+    </label>
   </div>
 
   <div class="lado">
     <header class="logo">
       <h1>Revientacajas</h1>
       <p class="lema-corto">el golpe del siglo</p>
+      <!-- Hasta la 1.0 (canon K108): nunca «beta» ni «alfa», y sin fecha -->
+      <a class="placa placa--version" href="#esta-version" aria-label="Versión temprana 0.1: qué incluye">Versión temprana 0.1</a>
       <svg class="filete" viewBox="0 0 300 22" aria-hidden="true">
         <g fill="none" stroke="currentColor" stroke-linecap="round">
           <path d="M4 11 H122" stroke-width="2.5"/><path d="M14 15.5 H118" stroke-width="1" opacity=".7"/>
@@ -127,14 +193,38 @@
       </svg>
     </header>
 
+    <div class="tira" aria-hidden="true">
+      <ol id="tira-pestillos"></ol>
+      <p>4 de 15 pestillos</p>
+    </div>
+
     <nav class="menu" id="menu" aria-label="Menú principal">
-      <ul>
-        <li><a class="principal" href="reto-compila.html"><span class="titulo">Seguir el golpe</span><span class="detalle">El Puerto, caja fuerte 2 de 4</span></a></li>
-        <li><a href="plano.html"><span class="titulo">Plano de Herrumbre</span><span class="detalle">Vas por la parada 5 de la Línea 1</span></a></li>
-        <li><a href="lamina-ownership.html"><span class="titulo">Repasar llaves</span><span class="detalle">3 llaves se están oxidando: unos 6 minutos</span></a></li>
-        <li><a href="logros.html"><span class="titulo">Insignias</span><span class="detalle">9 de 33 en el estuche</span></a></li>
-        <li><a href="ajustes.html"><span class="titulo">Ajustes</span></a></li>
-        <li class="aparte"><a href="ajustes.html#datos"><span class="titulo">Empezar una partida nueva</span></a></li>
+      <section class="bloque bloque--noche" aria-labelledby="b-noche">
+        <h2 id="b-noche">Esta noche</h2>
+        <ul>
+          <li class="opcion"><a class="op principal" href="reto-compila.html"><span class="titulo">Seguir el golpe</span><span class="detalle">El Puerto, caja fuerte 2 de 4</span></a></li>
+          <li class="opcion"><a class="op" href="lamina-ownership.html"><span class="titulo">Repasar ahora</span><span class="detalle">3 llaves piden repaso. Unos 4 minutos.</span></a></li>
+          <li class="opcion"><a class="op" href="#"><span class="titulo">Empezar el golpe del día</span><span class="detalle">5 ruedas, unos 8 minutos</span></a></li>
+        </ul>
+      </section>
+      <section class="bloque bloque--banda" aria-labelledby="b-banda">
+        <h2 id="b-banda">Tu banda</h2>
+        <ul>
+          <li class="opcion"><a class="op" href="plano.html"><span class="titulo">Plano de Herrumbre</span><span class="detalle">Vas por la parada 5 de la Línea 1</span></a></li>
+          <li class="opcion con-accesos"><a class="op" href="#"><span class="titulo">Expediente</span></a>
+            <span class="accesos"><a href="#">Llavero</a><a href="logros.html">Insignias: 9 de 116 en el estuche</a></span></li>
+          <li class="opcion"><a class="op" href="#"><span class="titulo">Cuaderno</span></a></li>
+          <li class="opcion"><a class="op" href="#"><span class="titulo">La trastienda</span></a></li>
+          <li class="opcion" data-solo="escritorio"><a class="op" href="#"><span class="titulo">Taller</span></a></li>
+          <li class="opcion" data-solo="web"><a class="op" href="#"><span class="titulo">Versión de escritorio</span><span class="detalle">Para escribir y compilar código de verdad</span></a></li>
+        </ul>
+      </section>
+      <ul class="pie-menu">
+        <li><a href="ajustes.html">Ajustes</a></li>
+        <li><a href="#">Cambiar de partida&nbsp;<span class="ahora-juega">(ahora juega Gato)</span></a></li>
+        <li><a href="#">Créditos y licencias</a></li>
+        <li data-solo="web" class="externo"><a href="https://revientacajas-terminal.joseardiles.online" target="_blank" rel="noopener">Jugar al modo clásico (terminal)</a><span>Se abre en otra pestaña.</span></li>
+        <li data-solo="escritorio"><a href="#">Salir del juego</a></li>
       </ul>
     </nav>
   </div>
@@ -203,14 +293,14 @@
 
   <footer class="pie">
     <a href="index.html">Todas las maquetas</a>
-    <a href="#">Créditos y licencias</a>
   </footer>
 </div>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  const NS = "http://www.w3.org/2000/svg";
   const { polar } = Herrumbre;
+  // Web (por defecto) o escritorio: ?plataforma=escritorio
+  if (Herrumbre.params.get("plataforma") === "escritorio") document.documentElement.dataset.plataforma = "escritorio";
 
   // Remaches del marco
   const remaches = document.getElementById("remaches");
@@ -239,10 +329,22 @@ document.addEventListener("DOMContentLoaded", () => {
     pestillos.querySelectorAll(".luz").forEach((r) => r.setAttribute("opacity", e.detail === "dia" ? .8 : .9));
   });
 
-  // El dial apunta a la opción del menú que tiene el foco o el puntero
+  // Tira de pestillos del móvil: la misma información que la puerta, sin dial
+  const tira = document.getElementById("tira-pestillos");
+  for (let n = 1; n <= 15; n++) {
+    const r = n <= retirados;
+    tira.insertAdjacentHTML("beforeend", `<li><svg viewBox="0 0 22 46" aria-hidden="true">
+      <rect class="cerradero" x="1" y="1" width="20" height="16" rx="2"/>
+      ${r ? `<rect x="3" y="3" width="16" height="12" rx="1.5" fill="#F6C66B" opacity=".85"/><rect x="4" y="22" width="14" height="22" rx="3" fill="var(--laton)"/>`
+          : `<rect x="4" y="4" width="14" height="40" rx="3" fill="var(--hierro)"/>`}</svg></li>`);
+  }
+
+  // El dial sigue solo a los dos bloques (como mucho 8 posiciones); el pie no lo mueve.
   const svgDial = document.getElementById("dial-portada");
   const dial = Herrumbre.dial(svgDial, { id: "portada", inicial: -60 });
-  const enlaces = [...document.querySelectorAll(".menu a")];
+  const enlaces = [...document.querySelectorAll(".menu .bloque a")].filter((a) => a.offsetParent !== null);
+  const opciones = [...document.querySelectorAll(".menu .bloque li.opcion")].filter((li) => li.offsetParent !== null);
+  const posicion = (a) => opciones.indexOf(a.closest("li.opcion"));
   let indiceActual = 0;
 
   function anguloHacia(el) {
@@ -250,31 +352,36 @@ document.addEventListener("DOMContentLoaded", () => {
     const cx = c.left + c.width / 2, cy = c.top + c.height / 2;
     const r = el.getBoundingClientRect();
     const ey = r.top + r.height / 2;
-    // El enlace puede estar a la izquierda (escritorio) o debajo (móvil): se apunta a su punto más cercano.
+    // El enlace puede estar a la izquierda (escritorio) o debajo (pantallas medianas): se apunta a su punto más cercano.
     const tx = (cx >= r.left && cx <= r.right) ? cx : (cx > r.right ? r.right : r.left);
     return Math.atan2(tx - cx, -(ey - cy)) * 180 / Math.PI;
   }
   function apuntar(i, conSaltos = true) {
     enlaces.forEach((a, n) => a.classList.toggle("apuntada", n === i));
-    dial.girarA(anguloHacia(enlaces[i]), conSaltos ? Math.max(1, Math.abs(i - indiceActual)) : 1);
+    const saltos = Math.max(1, Math.abs(posicion(enlaces[i]) - posicion(enlaces[indiceActual])));
+    dial.girarA(anguloHacia(enlaces[i]), conSaltos ? saltos : 1);
     indiceActual = i;
   }
   enlaces.forEach((a, i) => {
     a.addEventListener("focus", () => apuntar(i));
     a.addEventListener("pointerenter", () => apuntar(i));
   });
-  document.querySelector(".menu").addEventListener("pointerleave", () => {
+  document.querySelectorAll(".menu .bloque").forEach((b) => b.addEventListener("pointerleave", () => {
     const enFoco = enlaces.indexOf(document.activeElement);
     apuntar(enFoco >= 0 ? enFoco : 0);
-  });
-  // Flechas arriba y abajo recorren el menú, como en un mando
+  }));
+  // Flechas arriba y abajo recorren todo el menú (también el pie), como en un mando
+  const todos = () => [...document.querySelectorAll(".menu a")].filter((a) => a.offsetParent !== null);
   document.querySelector(".menu").addEventListener("keydown", (e) => {
-    const i = enlaces.indexOf(document.activeElement);
+    const lista = todos(), i = lista.indexOf(document.activeElement);
     if (i < 0) return;
-    if (e.key === "ArrowDown") { e.preventDefault(); enlaces[(i + 1) % enlaces.length].focus(); }
-    if (e.key === "ArrowUp") { e.preventDefault(); enlaces[(i - 1 + enlaces.length) % enlaces.length].focus(); }
+    if (e.key === "ArrowDown") { e.preventDefault(); lista[(i + 1) % lista.length].focus(); }
+    if (e.key === "ArrowUp") { e.preventDefault(); lista[(i - 1 + lista.length) % lista.length].focus(); }
   });
-  const inicial = Number(Herrumbre.params.get("apunta") || 0);
+  // ?apunta= admite el número de enlace (0 a 9) o un nombre
+  const NOMBRES = { seguir: 0, repasar: 1, "golpe-del-dia": 2, plano: 3, expediente: 4, llavero: 5, insignias: 6, cuaderno: 7, trastienda: 8, taller: 9 };
+  const pedido = Herrumbre.params.get("apunta") || "0";
+  const inicial = Math.min(enlaces.length - 1, NOMBRES[pedido] ?? Number(pedido) ?? 0);
   requestAnimationFrame(() => apuntar(inicial, false));
   addEventListener("resize", () => apuntar(indiceActual, false));
 });

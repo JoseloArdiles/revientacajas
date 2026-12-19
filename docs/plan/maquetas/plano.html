@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plano de Herrumbre: Línea 1</title>
+<title>Plano de Herrumbre. Revientacajas</title>
 <script src="estilos/tema.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -89,9 +89,10 @@
   .cajas li.actual { font-weight: 600; }
   .cajas li.actual .icono { color: var(--laton); }
   .llaves .estado-llave { color: var(--texto-tenue); }
-  .llaves li.oxidada .estado-llave { color: var(--aviso); font-weight: 600; }
-  .llaves li.oxidada .icono { color: var(--aviso); }
-  .llaves li.tallada .icono { color: var(--laton); }
+  /* La talla y el óxido son dos datos distintos (canon K66): el óxido va aparte, con su palabra */
+  .llaves .oxido { color: var(--aviso); font-weight: 600; }
+  .llaves li.con-oxido .icono { color: var(--aviso); }
+  .llaves li.tallada .icono, .llaves li.pulida .icono { color: var(--laton); }
   .dos-col { display: grid; grid-template-columns: 1fr; gap: var(--esp-3); }
   .cajas { grid-template-columns: 1fr 1fr; column-gap: var(--esp-4); }
   .cajas li { align-items: flex-start; line-height: 1.3; }
@@ -184,6 +185,7 @@
           <li><svg viewBox="-30 -30 60 60" data-leyenda="en-curso"></svg>En curso</li>
           <li><svg viewBox="-30 -30 60 60" data-leyenda="disponible"></svg>Disponible, sin empezar</li>
           <li><svg viewBox="-30 -30 60 60" data-leyenda="bloqueado"></svg>Todavía cerrada</li>
+          <li><svg viewBox="-30 -30 60 60" data-leyenda="convalidada"></svg>Convalidada: falta la caja del distrito</li>
           <li>Cada muesca del anillo es una caja del distrito</li>
         </ul>
       </div>
@@ -219,19 +221,19 @@ document.addEventListener("DOMContentLoaded", () => {
   // ---- Datos de la Línea 1 (direccion-creativa.md §2.2). Las cajas por distrito las fija el temario.
   const LIBRO = "https://book.rustlang-es.org/";
   const P = [
-    { n: 0,  nombre: "Estación del Norte", cap: "1 y 2", url: "ch01-00-getting-started.html", resumen: "Qué es un programa: fn main, println! y cargo. Abres tu primera hucha.", cajas: 3 },
+    { n: 0,  nombre: "Estación del Norte", cap: "1 y 2", url: "ch01-00-getting-started.html", resumen: "Qué es un programa: fn main, println! y cargo. Tu primera caja es la taquilla de la estación.", cajas: 4, prologo: true },
     { n: 1,  nombre: "Barrio de los Casilleros", cap: "3.1", url: "ch03-01-variables-and-mutability.html", resumen: "Variables con let, mut, constantes y shadowing.", cajas: 4 },
     { n: 2,  nombre: "Mercado de Pesos y Medidas", cap: "3.2", url: "ch03-02-data-types.html", resumen: "Tipos: enteros, decimales, bool, char, tuplas y arrays.", cajas: 4 },
     { n: 3,  nombre: "Calle de los Oficios", cap: "3.3 y 3.4", url: "ch03-03-how-functions-work.html", resumen: "Funciones, parámetros, valores de retorno y expresiones.", cajas: 4 },
     { n: 4,  nombre: "Cocheras del Tranvía", cap: "3.5", url: "ch03-05-control-flow.html", resumen: "if, loop, while, for y break con valor.", cajas: 4 },
     { n: 5,  nombre: "El Puerto", cap: "4.1", url: "ch04-01-what-is-ownership.html", resumen: "Ownership: quién tiene la llave de cada valor. Mover, copiar, clonar y liberar.", cajas: 4,
-      llaves: [["Mover", "tallada"], ["Copiar", "tallada"], ["Clonar", "en bruto"], ["Liberar", "oxidada"]] },
+      llaves: [["Mover", "tallada, 2 dientes"], ["Copiar", "tallada, 1 diente"], ["Clonar", "en bruto"], ["Liberar", "tallada, 3 dientes", "óxido medio"]] },
     { n: 6,  nombre: "El Archivo Municipal", cap: "4.2 y 4.3", url: "ch04-02-references-and-borrowing.html", resumen: "Referencias y préstamos: pases de visita y de obra. Slices y &str.", cajas: 4 },
     { n: 7,  nombre: "La Jefatura", cap: "5", url: "ch05-00-structs.html", resumen: "struct, métodos e impl: el formulario y la ficha.", cajas: 4 },
     { n: 8,  nombre: "Casino Oriente", cap: "6", url: "ch06-00-enums.html", resumen: "enum, Option y match exhaustivo.", cajas: 4 },
     { n: 9,  nombre: "El Ayuntamiento", cap: "7", url: "ch07-00-managing-growing-projects-with-packages-crates-and-modules.html", resumen: "Paquetes, crates, módulos, pub y use.", cajas: 4 },
     { n: 10, nombre: "Gran Hotel Continental", cap: "8", url: "ch08-00-common-collections.html", resumen: "Colecciones: Vec, String en UTF-8 y HashMap.", cajas: 4,
-      llaves: [["Vec", "tallada"], ["String y UTF-8", "tallada"], ["HashMap", "en bruto"], ["Mover a una colección", "en bruto"]] },
+      llaves: [["Vec", "tallada, 2 dientes"], ["String y UTF-8", "tallada, 1 diente"], ["HashMap", "en bruto"], ["Mover a una colección", "en bruto"]] },
     { n: 11, nombre: "Correos y Telégrafos", cap: "9", url: "ch09-00-error-handling.html", resumen: "Errores: panic!, Result, unwrap, expect y el operador ?.", cajas: 4 },
     { n: 12, nombre: "Barrio de los Gremios", cap: "10.1 y 10.2", url: "ch10-00-generics.html", resumen: "Genéricos y traits: el molde ajustable y la insignia de gremio.", cajas: 4 },
     { n: 13, nombre: "La Torre del Reloj", cap: "10.3", url: "ch10-03-lifetime-syntax.html", resumen: "Lifetimes: cintas de tiempo e hilos de latón.", cajas: 4 },
@@ -242,33 +244,49 @@ document.addEventListener("DOMContentLoaded", () => {
   // Prerrequisitos (adaptados del grafo del temario: tras Casino Oriente se abren a la vez el Ayuntamiento y el Gran Hotel)
   const REQ = { 1: [0], 2: [1], 3: [2], 4: [3], 5: [4], 6: [5], 7: [6], 8: [7], 9: [8], 10: [8], 11: [10], 12: [11], 13: [12], 14: [11], 15: [13, 14], 16: [9, 15] };
 
-  // Partidas de ejemplo: ?partida=puerto (por defecto) o ?partida=hotel
+  // Partidas de ejemplo: ?partida=puerto (por defecto) o ?partida=hotel.
+  // En «hotel», La Jefatura (7) está convalidada con la prueba de acceso: abre la parada siguiente,
+  // pero su pestillo sigue echado hasta abrir su caja del distrito (regla 4 de FP13).
   const PARTIDAS = {
-    puerto: { hechas: [0, 1, 2, 3, 4], enCurso: { n: 5, abiertas: 1, rueda: "1 de 4" }, monedas: 340 },
-    hotel:  { hechas: [0, 1, 2, 3, 4, 5, 6, 7, 8], enCurso: { n: 10, abiertas: 2, rueda: "3 de 4" }, monedas: 1260 },
+    puerto: { hechas: [0, 1, 2, 3, 4], enCurso: { n: 5, abiertas: 1, rueda: "1 de 5" }, monedas: 340 },
+    hotel:  { hechas: [0, 1, 2, 3, 4, 5, 6, 8], convalidadas: [7], enCurso: { n: 10, abiertas: 2, rueda: "3 de 5" }, monedas: 1260 },
   };
   const partida = PARTIDAS[Herrumbre.params.get("partida")] || PARTIDAS.puerto;
   const hecha = (n) => partida.hechas.includes(n);
+  const convalidada = (n) => (partida.convalidadas || []).includes(n);
+  // Una parada convalidada abre la siguiente, como una terminada
+  const pasada = (n) => hecha(n) || convalidada(n);
   function estadoDe(p) {
     if (hecha(p.n)) return "completado";
+    if (convalidada(p.n)) return "convalidada";
     if (partida.enCurso.n === p.n) return "en-curso";
-    return (REQ[p.n] || []).every(hecha) ? "disponible" : "bloqueado";
+    return (REQ[p.n] || []).every(pasada) ? "disponible" : "bloqueado";
   }
   const nombreCorto = (n) => P[n].nombre;
   function esLaSiguiente(p) {
     // Cerrada, pero le falta un solo distrito y ese distrito está en curso o disponible
-    const faltan = (REQ[p.n] || []).filter((r) => !hecha(r));
+    const faltan = (REQ[p.n] || []).filter((r) => !pasada(r));
     return faltan.length === 1 && ["en-curso", "disponible"].includes(estadoDe(P[faltan[0]]));
   }
   function textoMapa(p, e) {
     if (e === "bloqueado" && !esLaSiguiente(p) && !p.estrella) return `<span class="solo-lector">Todavía cerrada</span>`;
+    // El prólogo dice «prólogo» en lugar de «N de N cajas» (UX P05; regla 2 de FP13)
+    if (p.prologo && e === "completado") return "prólogo";
+    if (e === "convalidada") return "Convalidada";
     return textoEstado(p, e);
+  }
+  // Nombre accesible de las paradas con texto propio (UX P05)
+  function nombreAccesible(p, e) {
+    if (p.prologo && e === "completado") return `Parada 0, ${p.nombre}, prólogo: ${p.cajas} de ${p.cajas} cajas`;
+    if (e === "convalidada") return `Parada ${p.n}, ${p.nombre}: convalidada con la prueba de acceso, 0 de ${p.cajas} cajas.`;
+    return null;
   }
   function textoEstado(p, e) {
     if (e === "completado") return `${p.cajas} de ${p.cajas} cajas`;
+    if (e === "convalidada") return "Convalidada. El pestillo pide su caja del distrito.";
     if (e === "en-curso") return `${partida.enCurso.abiertas} de ${p.cajas} cajas`;
     if (e === "disponible") return "Sin empezar";
-    const faltan = (REQ[p.n] || []).filter((r) => !hecha(r));
+    const faltan = (REQ[p.n] || []).filter((r) => !pasada(r));
     if (p.estrella) return "Se abre con los 15 pestillos";
     return `Se abre al terminar ${faltan.map(nombreCorto).join(" y ")}`;
   }
@@ -305,7 +323,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const p0 = [R * Math.cos(a0 * Math.PI / 180), R * Math.sin(a0 * Math.PI / 180)];
       const p1 = [R * Math.cos(a1 * Math.PI / 180), R * Math.sin(a1 * Math.PI / 180)];
       const grande = (a1 - a0) > 180 ? 1 : 0;
-      const llena = estado === "completado" || (estado === "en-curso" && s < abiertas);
+      const llena = estado === "completado" || ((estado === "en-curso" || estado === "convalidada") && s < abiertas);
       const clase = estado === "bloqueado" ? "seg-cerrado" : llena ? "seg-lleno" : "seg-vacio";
       const d = segs === 1 ? `M 0 ${-R} A ${R} ${R} 0 1 1 -0.01 ${-R}` : `M ${p0[0].toFixed(2)} ${p0[1].toFixed(2)} A ${R} ${R} 0 ${grande} 1 ${p1[0].toFixed(2)} ${p1[1].toFixed(2)}`;
       anillo += `<path class="${clase}" d="${d}"/>`;
@@ -315,12 +333,16 @@ document.addEventListener("DOMContentLoaded", () => {
       "en-curso": `<circle r="18" class="c-en-curso"/>`,
       "disponible": `<circle r="17" class="c-disponible"/>`,
       "bloqueado": `<circle r="17" class="c-bloqueado"/>`,
+      "convalidada": `<circle r="17" class="c-disponible"/>`,
     }[estado];
     const texto = estrella
       ? `<path class="t-${estado}" d="M0 -9 L2.6 -3 9 -2.8 4 1.4 5.6 7.8 0 4.2 -5.6 7.8 -4 1.4 -9 -2.8 -2.6 -3 Z"/>`
       : `<text class="t-${estado}" y="1">${numero}</text>`;
-    return `<svg class="disco" viewBox="-30 -30 60 60" aria-hidden="true">${anillo}${centro}${texto}</svg>`;
+    // Convalidada: disco sin rellenar y un sello propio, redondo con ✓ (forma, no solo color)
+    const sello = estado === "convalidada" ? `<g transform="translate(19 -19)">${SELLO}</g>` : "";
+    return `<svg class="disco" viewBox="-30 -30 60 60" aria-hidden="true">${anillo}${centro}${texto}${sello}</svg>`;
   }
+  const SELLO = `<circle r="10" class="sello-fondo"/><circle r="7.4" class="sello-cuentas"/><path class="sello-check" d="M-3.8 0.2 L-1 3 L4 -2.6"/>`;
   const estiloDiscos = document.createElement("style");
   estiloDiscos.textContent = `
     .disco path { fill: none; stroke-width: 5; stroke-linecap: butt; }
@@ -333,14 +355,17 @@ document.addEventListener("DOMContentLoaded", () => {
     .c-bloqueado { fill: var(--esmalte); stroke: var(--borde); stroke-width: 1.5; stroke-dasharray: 3 3; }
     .disco text { font-family: var(--fuente-titulos); font-weight: 700; font-size: 17px; text-anchor: middle; dominant-baseline: central; }
     .t-completado { fill: var(--texto); } .t-en-curso { fill: var(--sobre-laton); }
-    .t-disponible { fill: var(--texto); } .t-bloqueado { fill: var(--texto-tenue); }
+    .t-disponible { fill: var(--texto); } .t-bloqueado { fill: var(--texto-tenue); } .t-convalidada { fill: var(--texto); }
+    .sello-fondo { fill: var(--esmalte-alto); stroke: var(--laton); stroke-width: 2; }
+    .sello-cuentas { fill: none; stroke: var(--laton); stroke-width: 1.2; stroke-dasharray: 1.2 1.6; }
+    .disco .sello-check, .sello-suelto .sello-check { fill: none; stroke: var(--texto); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
     path.t-completado, path.t-disponible { fill: var(--texto); } path.t-en-curso { fill: var(--sobre-laton); } path.t-bloqueado { fill: none; stroke: var(--texto-tenue); stroke-width: 1.5; }
   `;
   document.head.appendChild(estiloDiscos);
 
   // ---- Vías
   let seguidas = -1;
-  while (hecha(seguidas + 1)) seguidas++;
+  while (pasada(seguidas + 1)) seguidas++;
   const hastaDonde = partida.enCurso.n === seguidas + 1 ? partida.enCurso.n : seguidas;
   document.getElementById("vias").innerHTML =
     `<path class="via-pendiente" d="${trazado(0, 16)}"/><path class="via-hecha" d="${trazado(0, hastaDonde)}"/>`;
@@ -353,7 +378,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const abiertas = e === "en-curso" ? partida.enCurso.abiertas : 0;
     const li = document.createElement("li");
     li.style.setProperty("--x", x); li.style.setProperty("--y", y);
-    li.innerHTML = `<button class="parada ${e}" type="button" aria-pressed="false" aria-controls="ficha-parada" data-i="${i}">
+    const etiqueta = nombreAccesible(p, e);
+    li.innerHTML = `<button class="parada ${e}" type="button" aria-pressed="false" aria-controls="ficha-parada" data-i="${i}"${etiqueta ? ` aria-label="${etiqueta}"` : ""}>
         ${e === "en-curso" ? `<span class="aqui">Estás aquí</span>` : ""}
         ${disco(e, p.cajas, abiertas, p.n, p.estrella)}
         <span class="nombre"><span class="solo-lector">${p.estrella ? "Final" : "Parada " + p.n}: </span>${p.nombre}</span>
@@ -363,7 +389,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   lista.style.setProperty("--hecho", ((hastaDonde + .5) / 17 * 100).toFixed(1) + "%");
   document.querySelectorAll("[data-leyenda]").forEach((s) => {
-    s.outerHTML = disco(s.dataset.leyenda, 4, 2, "", false).replace('class="disco"', 'class="disco" width="28" height="28"');
+    s.outerHTML = disco(s.dataset.leyenda, 4, s.dataset.leyenda === "convalidada" ? 0 : 2, "", false).replace('class="disco"', 'class="disco" width="28" height="28"');
   });
 
   // ---- Pestillos (1 a 15)
@@ -385,7 +411,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("monedas").textContent = partida.monedas;
 
   // ---- Ficha de la parada elegida
-  const NOMBRES_CAJA = (p) => p.cajas === 1 ? ["La cámara de los 15 pestillos"] : p.cajas === 3 ? ["Hucha 1", "Hucha 2", "La consigna de la estación"] : ["Hucha 1", "Caja fuerte 2", "Caja fuerte 3", "Caja del distrito"];
+  // El prólogo tiene 4 cajas: la taquilla cuenta como caja 1 (K103, regla 2 de FP13)
+  const NOMBRES_CAJA = (p) => p.cajas === 1 ? ["La cámara de los 15 pestillos"] : p.prologo ? ["Caja 1: La taquilla de la estación", "Hucha 2", "Hucha 3", "Caja del distrito: La prueba de la banda"] : ["Hucha 1", "Caja fuerte 2", "Caja fuerte 3", "Caja del distrito"];
   const LLAVES_GENERICAS = [["Concepto 1", "en bruto"], ["Concepto 2", "en bruto"], ["Concepto 3", "en bruto"]];
   function mostrar(i) {
     const p = P[i], e = estadoDe(p);
@@ -398,23 +425,29 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("fp-render").classList.toggle("apagado", e === "bloqueado");
     const bloqueo = document.getElementById("fp-bloqueo");
     bloqueo.innerHTML = e === "bloqueado"
-      ? `<p class="aviso-bloqueo"><svg class="icono" aria-hidden="true"><use href="#i-candado"/></svg><span>${textoEstado(p, e)}. Mientras tanto puedes repasar las paradas terminadas.</span></p>` : "";
+      ? `<p class="aviso-bloqueo"><svg class="icono" aria-hidden="true"><use href="#i-candado"/></svg><span>${textoEstado(p, e)}. Mientras tanto puedes repasar las paradas terminadas.</span></p>`
+      : e === "convalidada"
+      ? `<p class="aviso-bloqueo"><svg class="icono sello-suelto" viewBox="-12 -12 24 24" aria-hidden="true">${SELLO}</svg><span><strong>${textoEstado(p, e)}</strong> Aprobaste la prueba de acceso y se abrió la parada siguiente. El pestillo ${p.n} sigue echado.</span></p>` : "";
     const cajas = NOMBRES_CAJA(p).map((nom, k) => {
       let est, ic, cls = "";
       if (e === "completado" || (e === "en-curso" && k < partida.enCurso.abiertas)) { est = "Abierta"; ic = "abierto"; cls = "abierta"; }
       else if (e === "en-curso" && k === partida.enCurso.abiertas) { est = `Ruedas ${partida.enCurso.rueda}`; ic = "dial"; cls = "actual"; }
+      else if (e === "convalidada" && k === NOMBRES_CAJA(p).length - 1) { est = "Te espera: retira el pestillo"; ic = "dial"; cls = "actual"; }
+      else if (e === "convalidada") { est = "Sin abrir"; ic = "candado"; }
       else { est = "Cerrada"; ic = "candado"; }
       return `<li class="${cls}"><svg class="icono" aria-hidden="true"><use href="#i-${ic}"/></svg><span>${nom}<span class="est">${est}</span></span></li>`;
     }).join("");
     document.getElementById("fp-cajas").innerHTML = cajas;
-    const llaves = (e === "bloqueado" || e === "disponible") ? [] : (p.llaves || (e === "completado" ? [["Todas las del distrito", "tallada"]] : LLAVES_GENERICAS));
+    const llaves = (e === "bloqueado" || e === "disponible") ? [] : (p.llaves || (e === "completado" ? [["Todas las del distrito", "tallada"]] : e === "convalidada" ? [["Las de la prueba de acceso", "tallada"]] : LLAVES_GENERICAS));
+    // [concepto, talla, óxido opcional]: «Liberar: tallada, 3 dientes; óxido medio»
     document.getElementById("fp-llaves").innerHTML = llaves.length
-      ? llaves.map(([c, est]) => `<li class="${est.replace(" ", "-")}"><svg class="icono" aria-hidden="true"><use href="#i-llave"/></svg><span>${c}: <span class="estado-llave">${est}</span></span></li>`).join("")
+      ? llaves.map(([c, talla, oxido]) => `<li class="${talla.split(",")[0].replace(" ", "-")}${oxido ? " con-oxido" : ""}"><svg class="icono" aria-hidden="true"><use href="#i-llave"/></svg><span>${c}: <span class="estado-llave">${talla}</span>${oxido ? `; <span class="oxido">${oxido}</span>` : ""}</span></li>`).join("")
       : `<li class="tenue">Las llaves aparecen al aprender cada concepto.</li>`;
     const acc = document.getElementById("fp-acciones");
     acc.innerHTML = {
-      "en-curso": `<a class="boton boton--principal" href="reto-compila.html">Seguir en ${p.nombre}</a><a class="boton boton--texto" href="#">Leer el briefing otra vez</a>`,
+      "en-curso": `<a class="boton boton--principal" href="reto-compila.html">Seguir en ${p.nombre}</a><a class="boton boton--texto" href="#">Leer el plan del Jefe</a>`,
       "disponible": `<a class="boton boton--principal" href="#">Empezar ${p.nombre}</a>`,
+      "convalidada": `<a class="boton boton--principal" href="#">Empezar la caja del distrito</a><a class="boton boton--texto" href="#">Leer el plan del Jefe</a>`,
       "completado": `<a class="boton boton--secundario" href="#">Repetir una caja</a><a class="boton boton--texto" href="logros.html">Ver su insignia</a>`,
       "bloqueado": "",
     }[e];

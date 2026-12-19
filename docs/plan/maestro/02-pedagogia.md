@@ -810,7 +810,7 @@ El montaje abre la caja y retira el pestillo igual que en escritorio; la insigni
 para quien la escribe en escritorio. El último paso invita a escribirlo de verdad en la versión de
 escritorio. En total hay unos 70 pasos de montaje (3 a 6 por caja).
 
-[detalle](plan/secciones/motor-de-retos-y-contenido.md#114-la-bóveda-y-su-montaje-web)
+[detalle](plan/secciones/motor-de-retos-y-contenido.md#114-la-caja-del-distrito-y-su-montaje-web)
 
 ### 2.4.5 Respuestas desconocidas
 

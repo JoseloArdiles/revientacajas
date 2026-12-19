@@ -7,9 +7,10 @@ primero no está en esta carpeta, sino un nivel más arriba:
 del plan, los anexos, el glosario y el registro de cambios. Todo lo demás de esta carpeta es su
 material de apoyo.
 
-Versión del plan: 1.2, del 16 de diciembre de 2026, con el canon 1.2. Estado: plan aprobado. Las
+Versión del plan: 1.3, del 18 de diciembre de 2026, con el canon 1.3. Estado: plan aprobado. Las
 seis decisiones de la Fase P (U01 a U06) están tomadas y aplicadas, y las diez que ya había tomado
-el canon quedan aceptadas sin cambios; las demás (U07 a U19) siguen pendientes, cada una con su
+el canon quedan aceptadas sin cambios. Los conflictos K97 y K103 y las cuatro reglas de FP13 se
+cerraron el 18-12-2026; las demás (U07 a U19) siguen pendientes, cada una con su
 fecha (apartado 7.12.3 del plan maestro).
 
 ## Por dónde empezar
@@ -31,7 +32,7 @@ fecha (apartado 7.12.3 del plan maestro).
    diseños de los datos de uso anónimos (U04: apartados 6.11.6 y 4.11.8) y del cambio de dominio
    (U05: apartado 6.11.5) solo están ahí.
 3. Las secciones de [`secciones/`](secciones/), cada una en su tema. Se escribieron antes que el
-   canon y se ajustarán en la Fase P (tarea FP3).
+   canon y se ajustaron a él el 18-12-2026 (tarea FP3).
 4. Las maquetas de [`maquetas/`](maquetas/): mandan en lo visual, no en los textos ni en las cifras.
 5. Las tres propuestas de arquitectura descartadas: solo historia.
 
@@ -42,8 +43,9 @@ fecha (apartado 7.12.3 del plan maestro).
 | Archivo | Qué es |
 |---|---|
 | [`README.md`](README.md) | Este índice |
-| [`canon.md`](canon.md) | La fuente única de verdad: orden de autoridad, glosario canónico, tabla maestra de paradas y temario, cifras canónicas, registro de los 113 conflictos (K01 a K113; K97 y K103 se cierran en la Fase P) y las 19 decisiones del usuario (U01 a U19; U01 a U06, ya decididas) |
-| [`decisiones.md`](decisiones.md) | Tus decisiones, con su fecha: U01 a U06 y la aceptación sin cambios del canon f.2, del 16-12-2026. Lo que no aparece sigue pendiente; para anotar las siguientes, la plantilla del apartado 7.12.6 del plan maestro |
+| [`canon.md`](canon.md) | La fuente única de verdad: orden de autoridad, glosario canónico, tabla maestra de paradas y temario, cifras canónicas, registro de los 113 conflictos (K01 a K113, todos cerrados; K97 y K103, el 18-12-2026) y las 19 decisiones del usuario (U01 a U19; U01 a U06, ya decididas) |
+| [`decisiones.md`](decisiones.md) | Tus decisiones, con su fecha: U01 a U06 y la aceptación sin cambios del canon f.2, del 16-12-2026; FP14 y FP15; K97, K103 y las reglas de FP13, del 18-12-2026. Lo que no aparece sigue pendiente; para anotar las siguientes, la plantilla del apartado 7.12.6 del plan maestro |
+| [`propuestas-fase-p.md`](propuestas-fase-p.md) | Las seis decisiones que cierran la Fase P (K97, K103 y las cuatro reglas de FP13), cada una con sus opciones y una recomendación. Respondidas el 18-12-2026: la opción A en las seis |
 
 ### `maestro/`: los capítulos del plan maestro
 

@@ -1,5 +1,7 @@
 # Pedagogía y temario: «Revientacajas, la escuela del golpe»
 
+> Ajustada al canon 1.2 el 18-12-2026 (tarea FP3).
+
 > Anexo de detalle del plan maestro. En caso de conflicto mandan docs/PLAN_MAESTRO.md y docs/plan/canon.md.
 
 > **Sección del plan maestro:** diseño instruccional y temario completo.
@@ -30,22 +32,22 @@
 
 ## 0. Resumen y decisiones clave
 
-El juego enseña Rust con un ciclo muy corto: **leer un poco, responder, ver por qué**. Cada cerradura es una pregunta sobre código Rust real. Acertar abre la caja; fallar hace saltar la alarma, pero **siempre** se muestra la explicación, con la lámina que hace visible lo que el compilador «ve». El progreso se mide por **conceptos dominados**, no por cajas abiertas.
+El juego enseña Rust con un ciclo muy corto: **leer un poco, responder, ver por qué**. Cada rueda de una caja es una pregunta sobre código Rust real. Alinear todas las ruedas abre la caja; fallar enciende un piloto de alarma, pero **siempre** se muestra la explicación, con la lámina que hace visible lo que el compilador «ve». El progreso se mide por **conceptos dominados**, no por cajas abiertas.
 
 | # | Decisión | Por qué |
 |---|----------|---------|
 | D1 | **17 capítulos**: un capítulo 0 de iniciación y 16 capítulos que siguen el orden del Rust Book (caps. 1 a 13), más un **proyecto final** basado en el cap. 12 del libro. | El brief pide seguir el libro; el capítulo 0 cubre a quien no sabe qué es un programa. Los caps. 14 a 21 del libro (Cargo avanzado, punteros inteligentes, concurrencia, async...) quedan para una «temporada 2». |
-| D2 | La unidad de progreso es el **concepto** (≈150 conceptos con identificador `Cxx.y`), no el reto. | Un mismo concepto se practica con retos de tipos distintos; así se mide comprensión y no memoria de una pregunta concreta. |
-| D3 | **14 tipos de reto**. Doce funcionan sin compilar nada (válidos en la web). Dos son solo de escritorio: «escribir código real» y «taller». | Compilar código de desconocidos en el servidor es un riesgo de seguridad (decisión ya aprobada). |
+| D2 | La unidad de progreso es el **concepto** (148 conceptos, las **llaves** del llavero, con identificador `Cxx.y`), no el reto. | Un mismo concepto se practica con retos de tipos distintos; así se mide comprensión y no memoria de una pregunta concreta. |
+| D3 | **14 tipos de reto**. Doce funcionan sin compilar nada (válidos en la web). Dos compilan código real en escritorio: «escribir código real» y «taller»; el primero tiene además en la web la forma «escribir con red» en las paradas 0 a 4 [canon K81]. | Compilar código de desconocidos en el servidor es un riesgo de seguridad (decisión ya aprobada). |
 | D4 | Las respuestas de los retos web están **precalculadas y verificadas en CI** con `rustc` antes de publicar. | Garantiza que lo que dice el juego sobre un programa es lo que hace `rustc` de verdad. |
 | D5 | **Feedback por distractor**: cada opción incorrecta tiene su propia explicación de por qué tentaba. | Ataca la concepción errónea concreta, no solo «incorrecto». |
 | D6 | El compilador tiene voz propia: **el Escribano** (personaje de la dirección creativa), el autómata que revisa el código antes de dejar mover el mecanismo. Sus fichas son los mensajes reales de `rustc`, con traducción y anotaciones. Los errores **al ejecutar** (pánicos) los trae otra persona: **la inspectora Montero**. | Convierte los errores en maestros y entrena a leerlos tal como saldrán en la vida real. |
-| D7 | **Leitner de 6 cajas por concepto** (intervalos 0, 1, 3, 7, 16 y 35 días). Un concepto está *dominado* con caja ≥ 4, aciertos limpios en ≥ 2 tipos de reto y en ≥ 2 días distintos. | Simple, explicable al jugador y fácil de programar (código en [§6](#6-sistema-de-dominio-y-repetición-espaciada)). |
-| D8 | Las **pistas** son la escalera del Tuerto: estetoscopio (qué concepto está en juego), rayos X (la lámina del mecanismo y dónde mirar) y chuleta (un caso parecido resuelto), más el silenciador (otro intento sin alarma). | Cumple el brief («el estetoscopio pasa a ser una pista conceptual») y gradúa la ayuda. |
+| D7 | **Leitner de 6 cajas por concepto** (intervalos 0, 1, 3, 7, 16 y 35 días), con los tres ajustes de sistemas (canon d.8, K35). Un concepto está *dominado* («pulida» en el llavero) con caja ≥ 4, aciertos limpios en ≥ 2 tipos de reto y en ≥ 2 días distintos. | Simple, explicable al jugador y fácil de programar (código en [§6](#6-sistema-de-dominio-y-repetición-espaciada)). |
+| D8 | Las **pistas** son la escalera del Tuerto: estetoscopio (qué concepto está en juego), rayos X (la lámina del mecanismo y dónde mirar) y chuleta (un caso parecido resuelto), más el silenciador (si la combinación falla, no se enciende piloto y la rueda vuelve con otra variante) [canon K30]. | Cumple el brief («el estetoscopio pasa a ser una pista conceptual») y gradúa la ayuda. |
 | D9 | El fallo **nunca** quita progreso de aprendizaje: solo efectos narrativos (alarma, menos botín). | Mentalidad de crecimiento: fallar es parte del método. |
 | D10 | La lámina estrella es **la consigna del puerto** (pila y montículo, propiedad y préstamos). El resto de láminas son sobrias y avanzan con la manivela, paso a paso, cuando la persona lo pide. | Directriz de diseño: la audacia en un solo sitio, movimiento escaso e intencional. |
 
-**Nota de coordinación con la dirección creativa** (`direccion-creativa.md`, escrita en paralelo). Este documento usa sus nombres y su vocabulario visual: la ciudad de Herrumbre y sus distritos (§2.2), el Jefe, el Escribano (el compilador), la inspectora Montero (los pánicos al ejecutar), El Tuerto (la escalera de pistas), Reme (la mentora) y Ferro (el puntero), el Palanca (los antiejemplos) y las láminas con manivela (§6). Diferencias que hay que decidir en el plan maestro: 1) aquí las *slices* (libro 4.3) tienen capítulo propio, el 7, dentro del mismo distrito que las referencias (Archivo Municipal); 2) aquí los comentarios (libro 3.4) van en el capítulo 0 porque hacen falta para leer los primeros programas; 3) el juego de adivinar (libro 2) se **juega** en la parada 0 y se **programa** en el capítulo 4, cuando ya se conocen `if` y `loop`; 4) la tercera pista de cada reto de este documento es un remate breve, y la dirección creativa dice que el Tuerto nunca da la solución (propuesta en §4.2).
+**Nota de coordinación con la dirección creativa** (`direccion-creativa.md`, escrita en paralelo). Este documento usa sus nombres y su vocabulario visual: la ciudad de Herrumbre y sus distritos (§2.2), el Jefe, el Escribano (el compilador), la inspectora Montero (los pánicos al ejecutar), El Tuerto (la escalera de pistas), Reme (la mentora) y Ferro (el puntero), el Palanca (los antiejemplos) y las láminas con manivela (§6). Diferencias que hay que decidir en el plan maestro: 1) aquí las *slices* (libro 4.3) tienen capítulo propio, el 7, dentro del mismo distrito que las referencias (Archivo Municipal); 2) aquí los comentarios (libro 3.4) van en el capítulo 0 porque hacen falta para leer los primeros programas; 3) el juego de adivinar (libro 2) se **juega** en la parada 0 y se **programa** en el capítulo 4, cuando ya se conocen `if` y `loop`; 4) la tercera pista de cada reto de este documento era un remate breve, y la dirección creativa dice que el Tuerto nunca da la solución. Las cuatro están resueltas en el canon: tabla c.1, K22 y K32 (no hay remate: quien quiere ver la solución usa «No lo sé todavía»).
 
 ---
 
@@ -55,45 +57,47 @@ El juego enseña Rust con un ciclo muy corto: **leer un poco, responder, ver por
 
 | Principio | Qué dice la investigación (resumen) | Mecánica concreta en el juego | Dónde se ve |
 |-----------|-------------------------------------|-------------------------------|-------------|
-| **Aprendizaje activo** | Se aprende más haciendo y prediciendo que leyendo. | Nunca más de ~90 segundos de lectura seguida. El briefing del Jefe intercala una micro-pregunta cada 2 o 3 pantallas. Jugar consiste en responder. | Briefing, cerraduras. |
-| **Práctica de recuperación** (*retrieval practice*) | Recordar algo sin mirarlo fortalece la memoria más que releerlo. | Todos los retos piden **predecir antes de ver**. El briefing termina con 2 preguntas «sin chuleta». El cuaderno de notas se oculta durante los retos de repaso. | Final del briefing, repaso diario. |
-| **Repetición espaciada** | Repasar con intervalos crecientes retiene mucho más que repasar todo seguido. | Leitner por concepto ([§6](#6-sistema-de-dominio-y-repetición-espaciada)). Misión diaria «El trabajito de la noche» con los conceptos que tocan hoy. Los conceptos que llevan tiempo sin repasar se ven «con polvo» en el mapa. | Mapa de la ciudad, misión diaria. |
-| **Práctica intercalada** (*interleaving*) | Mezclar tipos de problema mejora la capacidad de elegir la estrategia correcta. | A partir del capítulo 6, el 30 % de las cerraduras de cada golpe son de capítulos anteriores. Los repasos mezclan capítulos. | Golpes de capítulos avanzados. |
+| **Aprendizaje activo** | Se aprende más haciendo y prediciendo que leyendo. | Nunca más de ~90 segundos de lectura seguida. El plan del Jefe intercala una micro-pregunta cada 2 o 3 pantallas. Jugar consiste en responder. | Plan del Jefe, ruedas. |
+| **Práctica de recuperación** (*retrieval practice*) | Recordar algo sin mirarlo fortalece la memoria más que releerlo. | Todos los retos piden **predecir antes de ver**. El plan del Jefe termina con 2 preguntas «sin chuleta». El Cuaderno se oculta durante los retos de repaso. | Final del plan del Jefe, repaso diario. |
+| **Repetición espaciada** | Repasar con intervalos crecientes retiene mucho más que repasar todo seguido. | Leitner por concepto ([§6](#6-sistema-de-dominio-y-repetición-espaciada)). Misión diaria «El trabajito de la noche» con las llaves que tocan hoy. Las llaves que llevan tiempo sin repasar muestran **óxido** (leve, medio o fuerte) en el llavero y en el plano [canon K06]. | Llavero, plano, misión diaria. |
+| **Práctica intercalada** (*interleaving*) | Mezclar tipos de problema mejora la capacidad de elegir la estrategia correcta. | Desde la parada 6, 1 o 2 ruedas de cada caja (≈ 30 %) son de llaves de paradas anteriores, con su etiqueta de origen («Del Puerto»). Los repasos mezclan capítulos. | Cajas desde la parada 6. |
 | **Carga cognitiva** | La memoria de trabajo es limitada; hay que quitar lo que no ayuda. | Un solo concepto nuevo por reto. Límite de líneas por capítulo ([§1.6](#16-reglas-de-carga-cognitiva-para-quien-escribe-retos)). Nombres del mundo del juego (familiares). Las líneas relevantes se resaltan. El error de `rustc` se ancla en la línea del código, no en otra pantalla. Las animaciones avanzan paso a paso. | Todos los retos. |
-| **Ejemplo resuelto, completar, escribir** (*fading*) | Para principiantes, estudiar ejemplos resueltos rinde más que resolver desde cero; la ayuda se retira poco a poco. | Cada concepto nuevo sigue la secuencia: 1) ejemplo resuelto y comentado por el Jefe, 2) el mismo patrón con huecos, 3) arreglar o escribir. Si alguien acierta el primer «completar», se salta los ejemplos siguientes (efecto de inversión de la pericia). | Briefing y primeras cerraduras de cada golpe. |
+| **Ejemplo resuelto, completar, escribir** (*fading*) | Para principiantes, estudiar ejemplos resueltos rinde más que resolver desde cero; la ayuda se retira poco a poco. | Cada concepto nuevo sigue la secuencia: 1) ejemplo resuelto y comentado por el Jefe, 2) el mismo patrón con huecos, 3) arreglar o escribir. Si alguien acierta el primer «completar», se salta los ejemplos siguientes (efecto de inversión de la pericia). | Plan del Jefe y primeras ruedas de cada caja. |
 | **Feedback inmediato y explicativo** | El feedback que explica el porqué es mucho más útil que el de «bien/mal». | Tras cada respuesta: veredicto, explicación, por qué tentaba **tu** opción, lámina y enlace al taller. | Panel de resultado ([§1.3](#13-anatomía-del-panel-de-resultado)). |
-| **Errores del compilador como maestros** | Leer mensajes de error es una habilidad que se entrena. | El Escribano muestra el mensaje real de `rustc` anotado: qué pasó, dónde, por qué y cómo se arregla. Hay retos específicos de «leer el error» y de «arreglar el error». Logro «Amigo del Escribano» por arreglar errores leyendo `help:`. | Ficha del Escribano ([§1.4](#14-la-ficha-del-escribano-por-dentro)). |
-| **Mentalidad de crecimiento** | Atribuir el resultado al esfuerzo y a la estrategia, no al talento, mejora la persistencia. | Lenguaje «todavía no». Logros por estrategia (leer el `help:`, usar la lámina, volver a intentar), no por velocidad. Los fallos dan «experiencia de calle». Nada bloquea el avance de forma permanente. | Copy, logros. |
-| **Metacognición y calibración** | Saber lo que uno sabe mejora el estudio. Corregir un error cometido con mucha seguridad se recuerda especialmente bien (efecto de hipercorrección). | Antes de comprobar, la persona puede marcar su seguridad (1 a 3 ganzúas). Si falla con seguridad alta, el juego lo destaca: «Estabas seguro y no era así: este concepto merece atención». | Selector opcional en cada cerradura. |
-| **Autonomía y motivación** | Elegir y ver el propio progreso sostiene la motivación. | Dentro de un capítulo se eligen los golpes en el orden que se quiera. Modo «Leyenda» opcional (sin pistas, botín doble). | Mapa, ajustes. |
+| **Errores del compilador como maestros** | Leer mensajes de error es una habilidad que se entrena. | El Escribano muestra el mensaje real de `rustc` anotado: qué pasó, dónde, por qué y cómo se arregla. Hay retos específicos de «leer el error» y de «arreglar el error». Insignia «Con el favor del Escribano» por arreglar errores leyendo `help:`. | Ficha del Escribano ([§1.4](#14-la-ficha-del-escribano-por-dentro)). |
+| **Mentalidad de crecimiento** | Atribuir el resultado al esfuerzo y a la estrategia, no al talento, mejora la persistencia. | Lenguaje «todavía no»; botón «No lo sé todavía» sin piloto. Insignias por estrategia (leer el `help:`, usar la lámina, volver tras un fallo), no por velocidad. Fallar nunca quita lo ganado: ruedas alineadas, llaves, rango ni oficio. Nada bloquea el avance de forma permanente. | Copy, insignias. |
+| **Metacognición y calibración** | Saber lo que uno sabe mejora el estudio. Corregir un error cometido con mucha seguridad se recuerda especialmente bien (efecto de hipercorrección). | Antes de probar, la persona puede marcar su seguridad: «Lo sé», «Creo que sí» o «Lo dudo» [canon K17]. Si falla con «Lo sé», el juego lo destaca: «Marcaste "Lo sé" y no era así: esta llave merece atención». | Selector opcional en cada rueda. |
+| **Autonomía y motivación** | Elegir y ver el propio progreso sostiene la motivación. | Tres dificultades que se cambian cuando se quiera sin perder nada: Aprendiz, Oficial (por defecto) y Maestro, con pistas más caras y botín ×1,5, nunca sin pistas [canon K37]. Dos ramas en el plano y prueba de acceso para convalidar una parada. | Plano, ajustes. |
 | **Transferencia** | Lo aprendido en un formato debe funcionar fuera del juego. | Modo taller con el editor real y las 14 etapas de `examples/`. Jefes de escritorio que se compilan de verdad. Proyecto final que se enchufa al juego. | Taller, jefes, proyecto final. |
 
 ### 1.2 El ciclo de un capítulo
 
 ```mermaid
 flowchart TD
-    A[Briefing del Jefe<br/>mini-lección interactiva, 5-8 min] --> B[Ejemplo resuelto<br/>con la animación paso a paso]
-    B --> C[Cerraduras guiadas<br/>nivel 1: reconocer]
-    C --> D[Cerraduras de aplicación<br/>nivel 2: completar, ¿compila?]
-    D --> E[Cerraduras de análisis<br/>nivel 3: arreglar, encontrar el bug]
-    E --> F{¿Conceptos del capítulo<br/>en caja 2 o más?}
-    F -- todavía no --> G[Refuerzo: Reme lo explica<br/>lámina + ejemplo resuelto + reto de completar]
-    G --> D
-    F -- sí --> H[Jefe del capítulo<br/>web: reto combinado<br/>escritorio: código real]
-    H --> I[Botín, rango y logros]
+    A[El plan del Jefe<br/>mini-lección interactiva, 5-8 min] --> B[Ejemplo resuelto<br/>con la lámina paso a paso]
+    B --> C[Hucha: ruedas guiadas<br/>N1: reconocer]
+    C --> D[Cajas fuertes: ruedas de aplicación<br/>N2: completar, ¿compila?]
+    D --> E[Ruedas de análisis<br/>N3: arreglar, encontrar el bug]
+    D -. 2 fallos seguidos en una llave .-> G[Refuerzo de Reme<br/>lámina + ejemplo resuelto + reto de completar sin alarma]
+    G -.-> D
+    E --> F{¿Llaves flojas?}
+    F -- sí --> RJ[Revisión del Jefe<br/>ensayo corto sin alarmas, nunca bloquea]
+    RJ --> H
+    F -- no --> H[Caja del distrito<br/>web: montaje<br/>escritorio: código real]
+    H --> I[Pestillo, botín, oficio e insignias]
     I --> J[Repaso espaciado<br/>«El trabajito de la noche»]
     J -.-> C
 ```
 
-Cada **golpe** (nivel) dentro de un capítulo tiene de 6 a 10 cerraduras y dura de 8 a 15 minutos. Un capítulo tiene de 3 a 5 golpes más el jefe.
+Cada **caja** de un distrito tiene de 4 a 6 **ruedas** (retos) y dura de 6 a 12 minutos [canon K20, K23]. Un distrito tiene 3 cajas obligatorias (la hucha y dos cajas fuertes), una caja blindada opcional (en 12 distritos) y la caja del distrito (el jefe del capítulo); el orden es fijo y cada caja abre la siguiente (canon d.2).
 
 ### 1.3 Anatomía del panel de resultado
 
-El panel aparece **siempre** tras comprobar, se acierte o no. Orden fijo, de lo más importante a lo menos:
+El panel aparece **siempre** tras probar la combinación, se acierte o no. Orden fijo, de lo más importante a lo menos:
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────┐
-│ [icono] ¡Caja abierta!   o bien   [icono] Ha saltado la alarma       │
+│ [icono] Rueda alineada   o bien   [icono] Esta vez no                │
 │                                                                      │
 │ 1. LA RESPUESTA  No compila: `plano` se movió a `copia` (línea 3).   │
 │                                                                      │
@@ -105,9 +109,9 @@ El panel aparece **siempre** tras comprobar, se acierte o no. Orden fijo, de lo 
 │    (si falló)    Tiene sentido: con números funcionaría así. Pero    │
 │                  un String no se copia solo; se mueve.               │
 │                                                                      │
-│ 4. [ Ver la lámina ]  [ Ver la ficha del Escribano ]                 │
+│ 4. [ Ver la lámina paso a paso ]  [ Ver la ficha del Escribano ]     │
 │                                                                      │
-│ 5. [ Probarlo en el taller ]        [ Siguiente cerradura ]          │
+│ 5. [ Probarlo en el taller ]        [ Siguiente rueda ]              │
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -115,9 +119,9 @@ Reglas:
 
 - El veredicto usa **icono + texto + color**, nunca solo color.
 - El bloque 3 solo aparece si se falló, y su texto depende de la opción elegida (feedback por distractor).
-- «Ver la lámina» reproduce la explicación visual con el código **del propio reto**, paso a paso con la manivela.
-- El botón principal tras un fallo es «Ver la lámina»; tras un acierto, «Siguiente cerradura».
-- En modo de movimiento reducido (`prefers-reduced-motion`), la animación se sustituye por una secuencia de fotogramas fijos con «Paso anterior» y «Paso siguiente».
+- «Ver la lámina paso a paso» reproduce la explicación visual con el código **del propio reto**, paso a paso con la manivela.
+- El botón principal tras un fallo es «Ver la lámina paso a paso»; tras un acierto, «Siguiente rueda» [canon K55]. Tras un fallo, la rueda vuelve después con otra variante («Esta rueda volverá después de la rueda 4 con otro código»).
+- En modo de movimiento reducido (`prefers-reduced-motion`), la animación se sustituye por una secuencia de fotogramas fijos con «Paso atrás» y «Paso adelante».
 
 ### 1.4 La ficha del Escribano por dentro
 
@@ -153,16 +157,16 @@ Lo que se entrena explícitamente a lo largo del juego:
 
 | Situación | Evitar | Usar |
 |-----------|--------|------|
-| Fallo | «Incorrecto.» / «¡Error!» | «Ha saltado la alarma. Mira por qué:» |
+| Fallo | «Incorrecto.» / «¡Error!» / «¡Fallaste!» | «Esta vez no. Mira por qué:» |
 | Fallo repetido | «Sigues fallando.» | «Todavía no. Vamos a verlo en la lámina.» |
-| Acierto con pistas | «Correcto (con ayuda).» | «Caja abierta. Los rayos X te ayudaron; la próxima vez prueba sin ellos.» |
-| Botón de pista | «Pista →» | «Usar el estetoscopio (−25 % de botín)» |
-| Botón de comprobar | «Enviar» | «Comprobar respuesta» |
+| Acierto con pistas | «Correcto (con ayuda).» | «Rueda alineada. Los rayos X te ayudaron; la próxima vez prueba sin ellos.» |
+| Botón de pista | «Pista →» | «Usar el estetoscopio», con la línea «El Tuerto se queda 10 de las 40 monedas de esta rueda (la cuarta parte).» [canon K33] |
+| Botón de probar | «Enviar», «Comprobar respuesta» | «Probar combinación» [canon K55] |
 | Error de entrada | «Entrada inválida.» | «Escribe solo el número de la opción (1 a 4).» |
-| Concepto olvidado | «Has olvidado esto.» | «Este concepto tiene polvo: hace 9 días que no lo practicas.» |
-| Fallo con seguridad alta | «Te equivocaste.» | «Estabas seguro y no era así. Apúntalo: esto se recuerda muy bien después.» |
+| Llave vencida | «Has olvidado esto.» | «Esta llave tiene óxido: hace 9 días que no la repasas.» [canon K06] |
+| Fallo con «Lo sé» | «Te equivocaste.» | «Marcaste "Lo sé" y no era así. Apúntalo: esto se recuerda muy bien después.» |
 
-Reglas: voz activa, frases cortas, segunda persona del singular, sin jerga sin explicar, el primer uso de cada término técnico lleva una glosa («`mut`, de *mutable*: que puede cambiar»).
+Reglas: voz activa, frases cortas, segunda persona del singular (el Escribano es el único que habla de usted), sin jerga sin explicar, el primer uso de cada término técnico lleva una glosa («`mut`, de *mutable*: que puede cambiar»). Los términos prohibidos de canon b.10 no aparecen en ningún texto del juego.
 
 ### 1.6 Reglas de carga cognitiva para quien escribe retos
 
@@ -177,17 +181,17 @@ Reglas: voz activa, frases cortas, segunda persona del singular, sin jerga sin e
 Más reglas:
 
 - **Identificadores sin tildes ni eñes** (`botin`, `anadir`), aunque Rust los admite, para que coincidan con la convención del ecosistema y con las etapas de `examples/`. Los **textos** sí llevan tildes y eñes, y se usan a propósito para enseñar UTF-8.
-- **Un solo foco por reto.** Si un reto de préstamos necesita un `struct`, el `struct` debe ser trivial y ya conocido.
+- **Un solo foco por reto.** Si un reto de préstamos necesita un `struct`, el `struct` debe ser mínimo y ya conocido.
 - **Nada de trampas tipográficas.** Los distractores deben ser errores de concepto plausibles, no erratas escondidas.
 - **El código de los retos sigue `rustfmt`** (formato estándar), salvo que el reto trate del formato.
 - **Cada reto se puede leer sin desplazarse** en una pantalla de 1366×768 con el tamaño de letra por defecto.
 
 ### 1.7 Accesibilidad pedagógica
 
-- **Sin temporizadores por defecto.** El contrarreloj existe solo como modo opcional para conceptos ya dominados.
+- **Sin temporizadores por defecto.** El contrarreloj (la ronda del sereno) existe solo como modo opcional, apagado por defecto, para llaves ya pulidas.
 - **Movimiento reducido:** cada animación tiene versión de fotogramas fijos con controles. Nada se mueve solo más de 5 segundos sin que la persona lo pida.
 - **Color nunca como único canal:** pase de visita (`&`) = icono de ojo; pase de obra (`&mut`) = icono de llave inglesa; valor movido = gancho vacío y sello «Movido»; pánico = cono de linterna de la inspectora.
-- **Teclado completo:** opciones con las teclas 1 a 4, `Intro` para comprobar, `P` para pista, `A` para repetir la animación. Foco visible siempre.
+- **Teclado completo:** opciones con las teclas 1 a 4, `Intro` para probar la combinación, `N` para «No lo sé todavía», `P` para pista, `L` para abrir la lámina y `O` para el mensaje original de `rustc` [canon K57]. Foco visible siempre.
 - **Lectores de pantalla:** el código se expone como texto real (no imagen); las animaciones tienen una descripción textual paso a paso equivalente.
 - **Tipografía de código** con `0/O` e `l/1/I` bien distintos, tamaño ajustable sin romper el layout.
 - **Contraste AA** en ambos modos (día y noche), incluido el resaltado de sintaxis.
@@ -196,7 +200,7 @@ Más reglas:
 
 ## 2. Capítulo 0: «La entrevista» (para quien nunca ha programado)
 
-**Escenario:** la Estación del Norte (prólogo; parada 0 del plano de la Línea 1). Acabas de llegar en el tren nocturno y el Jefe te pone a prueba antes de aceptarte en la banda. No se escribe código todavía: se **lee**.
+**Escenario:** la Estación del Norte (prólogo; parada 0 del plano de la Línea 1). Acabas de llegar en el tren nocturno y el Jefe te pone a prueba antes de aceptarte en la banda. Casi todo es **leer** código; al final, la caja del distrito pide teclear sin fichas las primeras líneas («escribir con red», canon K81).
 **Rust Book:** cap. 1 (Empezando: instalación, ¡Hola, mundo!, ¡Hola, Cargo!) y cap. 3.4 (Comentarios).
 **Duración estimada:** 30 a 45 minutos.
 **Prerrequisitos:** ninguno. Saber usar el ratón y el teclado.
@@ -212,6 +216,28 @@ Al terminar, la persona puede:
 5. Distinguir un error al compilar de un error al ejecutar. *Evidencia:* clasifica bien 4 de 5 situaciones.
 6. Localizar en un mensaje de error la línea afectada y la sugerencia `help:`. *Evidencia:* señala ambas en 2 mensajes reales.
 7. Describir una variable como «una caja con nombre que guarda un valor» (avance del capítulo 1). *Evidencia:* elige la imagen correcta.
+8. Señalar dónde falta un `;` en una ficha real del Escribano. *Evidencia:* lo señala en la ficha de R00.3 [usuario FP13, regla 1].
+
+**Las nueve llaves del capítulo 0** [usuario FP13, regla 1; antes, propuesta del plan maestro 2.6]. Lista aprobada tal cual: 9 llaves, y las 148 del juego no cambian (canon c.1).
+
+| Llave | Concepto | Escena (§2.2) | Objetivo (§2.1) |
+|-------|----------|---------------|-----------------|
+| C00.1 | Un programa es una lista de instrucciones que se siguen en orden y al pie de la letra | 0.1 | 1 |
+| C00.2 | Código fuente (texto que escribes) frente a programa ejecutable | 0.2 | 2 |
+| C00.3 | Compilar (traducir y revisar) frente a ejecutar; `cargo run` hace las dos cosas | 0.2 | 2 |
+| C00.4 | `fn main`: la puerta por la que empieza todo programa | 0.3 | 3 |
+| C00.5 | `println!`: el `!`, las comillas y lo que aparece en pantalla | 0.3 | 4 |
+| C00.6 | Comentarios `//`: notas para personas que el compilador ignora | 0.4 | 4 |
+| C00.7 | La forma del código: llaves `{ }` y punto y coma `;` | 0.3 | 8 |
+| C00.8 | Error al compilar (lo para el Escribano) frente a error al ejecutar (llega la inspectora) | 0.5 | 5 |
+| C00.9 | Leer una ficha: la primera línea, `-->`, `^^^` y `help:` | 0.5 | 6 |
+
+Precisiones [usuario FP13, regla 1]:
+
+- **9 llaves y 8 ranuras.** Las dos huchas del prólogo tienen 8 ruedas y cada ranura tiene un solo concepto principal (sistemas §3.1). C00.2 no tiene ranura propia: es concepto **secundario** de C00.3, y un acierto sube también las llaves secundarias del reto ([sistemas §4.7](sistemas-de-juego.md#47-dominio-por-concepto-y-el-llavero)).
+- **Orden.** Los números siguen el orden en que cada llave se evalúa por primera vez (R00.1 antes que R00.3), no el de las escenas: C00.7 se enseña en la escena 0.3, antes que C00.6 (escena 0.4).
+- **R00.2 va en la segunda hucha**, después de la escena 0.5, porque pide leer la línea `help:` (C00.9). Ver [§5.0](#50-capítulo-0-qué-es-programar).
+- **C00.8, tarea de contenido pendiente.** C00.8 no tiene todavía reto propio en el prólogo (su primer reto con código es R02.6). Al escribir los retos del prólogo (CO02) hay que elegir entre un reto con `panic!` explícito, solo para leerlo, o dejar C00.8 en «clasificar situaciones» (escena 0.5). La misma elección vale para el paso 5 de la lámina L00.
 
 ### 2.2 Escenas (micro-lecciones)
 
@@ -240,7 +266,7 @@ Al terminar, la persona puede:
 1. La hoja entra por el ventanuco. La pluma del Escribano recorre las líneas de arriba abajo; las líneas de comentario se ven atenuadas y la pluma pasa sobre ellas sin detenerse.
 2. **Si hay un problema**, el mecanismo se detiene y el Escribano entrega su **ficha**: el mensaje real de `rustc` anclado en la línea exacta, en inglés y con traducción. No hay programa que ejecutar.
 3. **Si todo está bien**, estampa el sello **Conforme** y la puerta de la caja (el ejecutable) queda lista.
-4. Al pulsar «Ejecutar», **Ferro** (el cangrejo de cuerda de Reme) camina por la hoja señalando cada línea con la pinza y, a la vez, cada `println!` hace aparecer su texto en la terminal. Los comentarios no producen nada.
+4. En el paso siguiente de la manivela (el programa se ejecuta), **Ferro** (el cangrejo de cuerda de Reme) camina por la hoja señalando cada línea con la pinza y, a la vez, cada `println!` hace aparecer su texto en la terminal. Los comentarios no producen nada.
 5. Escena 0.5: si el programa se detiene **al ejecutar**, no aparece el Escribano: llega **la inspectora Montero** con su linterna a la línea del fallo. Su frase separa para siempre los dos tipos de error: «El Escribano te avisa antes de ejecutar. Yo llego después».
 
 Movimiento reducido: cinco fotogramas fijos con el mismo texto.
@@ -254,7 +280,7 @@ Movimiento reducido: cinco fotogramas fijos con el mismo texto.
 | «Los comentarios también hacen cosas.» | R00.1: el comentario no se imprime. |
 | «`println!` imprime el código.» | R00.1: se imprime solo el texto entre comillas, sin comillas. |
 | «Si compila, funciona perfectamente.» | Escena 0.5: hay errores que solo aparecen al ejecutar (se ve en el capítulo 2). |
-| «Un error significa que lo hago mal / no valgo.» | Frase de Reme: «Una ficha del Escribano es un informe, no una nota». Logro «Primera ficha leída». |
+| «Un error significa que lo hago mal / no valgo.» | Frase de Reme: «La ficha del Escribano explica; no pone nota». Insignia «Una ficha, no una nota» al leer entera la primera ficha [canon K93]. |
 
 ### 2.5 Errores del compilador del capítulo 0
 
@@ -267,9 +293,10 @@ Movimiento reducido: cinco fotogramas fijos con el mismo texto.
 
 ### 2.6 Jefe del capítulo 0: «La prueba de la banda»
 
-- **Versión web:** predecir la salida exacta de un programa de 6 líneas con comentarios (reto R00.6) y, después, ordenar las líneas de un programa que imprime tu ficha de ladrón (parsons con dos líneas trampa).
-- **Versión escritorio:** escribir desde cero el programa que imprime exactamente el cartel que se muestra. El juego compila y compara la salida, carácter a carácter, mostrando las diferencias si las hay.
-- **Recompensa:** carné de la banda (se desbloquea el plano de la Línea 1) y logro «Bienvenido a la banda».
+- **Versión web (montaje):** predecir la salida exacta de un programa de 6 líneas con comentarios (reto R00.6) y, después, ordenar las líneas de un programa que imprime tu carné de la banda (parsons con dos líneas trampa).
+- **Último paso del montaje:** teclear sin fichas las líneas clave del programa que imprime el cartel que se muestra (`fn main() {` y su `println!`), validadas como «escribir con red» [canon K81].
+- **Versión escritorio:** la misma que la web. `J00` a `J02` son siempre de montaje, también en escritorio, para que nadie tenga que instalar Rust en el prólogo [canon K98]. (Antes, esta versión pedía escribir desde cero el programa del cartel.)
+- **Recompensa:** carné de la banda (se desbloquea el plano de la Línea 1) e insignia «Ya eres de la banda».
 
 ---
 
@@ -281,7 +308,7 @@ La ciudad de Herrumbre es el mapa: cada capítulo ocurre en un **distrito** del 
 
 | Cap. | Parada y distrito (plano de la Línea 1) | Tema | Rust Book | Etapa de `examples/` | Conceptos | Retos previstos* | Duración** |
 |------|-----------|------|-----------|----------------------|-----------|------------------|-----------|
-| 0 | 0 · Estación del Norte | Qué es programar | 1, 3.4 | 01 | 9 | 15 | 30-45 min |
+| 0 | 0 · Estación del Norte | Qué es programar | 1, 3.4 | 01 | 9 | 17 | 30-45 min |
 | 1 | 1 · Barrio de los Casilleros | Variables y mutabilidad | 3.1 | 01 | 9 | 30 | 1 h |
 | 2 | 2 · Mercado de Pesos y Medidas | Tipos de datos | 3.2 | 01, 02 | 9 | 35 | 1,5 h |
 | 3 | 3 · Calle de los Oficios | Funciones | 3.3 | 04 | 8 | 30 | 1 h |
@@ -300,7 +327,7 @@ La ciudad de Herrumbre es el mapa: cada capítulo ocurre en un **distrito** del 
 | 16 | 15 · La Conservera del Muelle | *Closures* e iteradores | 13 | 12 | 10 | 40 | 2 h |
 | Final | ★ · Banco Central de Herrumbre | Proyecto integrador | 12 (y todo) | `src/`, 13, 14 | — | 6 fases | 4-6 h |
 
-\* Retos previstos en el juego completo (≈575). En este documento hay entre 6 y 10 retos de ejemplo completos por capítulo (123 en total), más 16 jefes.
+\* Retos previstos en el juego completo: **557**, más 17 cajas del distrito (`J00` a `J16`) y 6 fases del Banco Central, 580 piezas evaluables [canon K25, d.1; usuario FP12, K97: antes 555 y 578]. El prólogo pasa de 15 a 17 retos para que cada una de sus 8 ranuras tenga dos variantes, más R00.6, que se usa dentro de `J00` (K97). Las ruedas intercaladas desde la parada 6 explican por qué 557 retos alcanzan para las 298 ranuras. En este documento hay entre 6 y 10 retos de ejemplo completos por capítulo (123 en total), más 16 jefes.
 \** Tiempo de una persona principiante, sin contar repasos espaciados (≈10 min/día).
 
 **Temporada 2 (fuera de alcance de este temario):** Rust Book 14 (Cargo avanzado), 15 (`Box`, `Rc`, `RefCell`), 16 (hilos), 17 (*async*), 18 (patrones orientados a objetos), 19 (patrones en profundidad), 20 (avanzado) y 21 (servidor web). El sistema de capítulos y conceptos está pensado para añadirlos sin cambiar nada.
@@ -325,12 +352,13 @@ flowchart LR
     C16 --> F
 ```
 
-**Desbloqueo:** el orden recomendado es el lineal del libro. Para dar autonomía, tras el capítulo 9 se desbloquean a la vez el 10 y el 11, y tras el 12 a la vez el 13 y el 15. El capítulo 14 exige el 13; el 16 exige el 14 y el 15.
+**Desbloqueo:** el orden recomendado es el lineal del libro. Para dar autonomía, tras el capítulo 9 se desbloquean a la vez el 10 y el 11, y tras el 12 a la vez el 13 y el 15. El capítulo 14 exige el 13; el 16 exige el 14 y el 15. En el plano, cada parada se abre al retirar el pestillo de la anterior o al convalidarla con la prueba de acceso, y el Banco Central exige los 15 pestillos (canon c.4).
 
 ### 3.3 Convenciones de esta sección
 
 - **Identificadores de concepto:** `Cxx.y` (capítulo `xx`, concepto `y`). Los retos se etiquetan con uno a tres conceptos.
-- **Identificadores de reto:** `Rxx.n` (capítulo `xx`, reto `n`). Los jefes: `Jxx`.
+- **Identificadores de reto:** `Rxx.n` (capítulo `xx`, reto `n`). Los jefes: `Jxx`. En este documento, «jefe del capítulo» es lo que el canon llama **caja del distrito** (`J00` a `J16`); en pantalla nunca se dice «jefe» (canon b.3). Las fases del proyecto final son `PF1` a `PF6` (canon a.3, K91).
+- **Unidades de juego** [canon K20, K23]: un reto, tal como lo ve el jugador, es una **rueda**; un grupo de 4 a 6 ruedas que se abren seguidas es una **caja**. «Golpe» queda para el golpe del siglo y el golpe del día; «la cerradura» es la pantalla del reto y el mecanismo de la caja, nunca una unidad que se cuenta.
 - **Mensajes de `rustc`:** se citan en inglés, tal cual los imprime rustc 1.100, porque así los verá la persona. En el juego, el Escribano añade la traducción.
 - **Ruta en los mensajes:** se muestra `src/main.rs`, como en un proyecto Cargo. La línea y la columna coinciden con el código del reto.
 - **Niveles de reto:** N1 *reconocer* (opción múltiple, predecir con código corto), N2 *aplicar* (rellenar, ¿compila?, elegir tipo), N3 *analizar* (arreglar, encontrar el bug, ordenar con trampas), J *sintetizar* (jefe).
@@ -390,7 +418,7 @@ Cada capítulo tiene: escenario, Rust Book, etapa de `examples/`, prerrequisitos
 | Concepción errónea | Reto que la ataca |
 |--------------------|-------------------|
 | `=` es la igualdad de matemáticas; `copia = botin` hace que `copia` siga a `botin` para siempre. | R01.1 |
-| Inmutable significa lo mismo que constante. | R01.5 y briefing |
+| Inmutable significa lo mismo que constante. | R01.5 y el plan del Jefe |
 | *Shadowing* es lo mismo que `mut`. | R01.3, R01.4 |
 | Una variable creada dentro de un bloque sigue existiendo fuera. | R01.3 |
 | Hay que poner `mut` «por si acaso». | Aviso `unused_mut` mostrado en el panel |
@@ -418,8 +446,8 @@ Cada capítulo tiene: escenario, Rust Book, etapa de `examples/`, prerrequisitos
 **Jefe J01: «La hucha del quiosco»**
 
 - **Web:** una tabla de traza (qué vale cada variable tras cada línea, reto R01.6) y después «arreglar en oleadas»: un programa con tres errores donde el Escribano muestra primero dos y, al arreglarlos, aparece el tercero (se enseña que los errores llegan por fases).
-- **Escritorio:** el mismo programa en el editor real; se valida que compile y que imprima `150 1 Noche tranquila` (ver J01 en [§5.1](#51-capítulo-1-variables-y-mutabilidad)).
-- **Recompensa:** primera llave del llavero; logro «Ni una sola alarma» si se hace sin pistas.
+- **Escritorio:** como en la web: `J00` a `J02` son siempre de montaje, también en escritorio [canon K98]. El paso de «arreglar en oleadas» se valida porque compile e imprima `150 1 Noche tranquila` (ver J01 en [§5.1](#51-capítulo-1-variables-y-mutabilidad)), y el último paso pide teclear sin fichas el `let mut` y el `+=` («escribir con red», canon K81).
+- **Recompensa:** pestillo 1 e insignia «Lacre y bisagra»; si se abre sin alarmas y sin pistas, también «Ni una sola alarma» (catálogo de sistemas §6, canon K48).
 
 ---
 
@@ -490,8 +518,8 @@ Cada capítulo tiene: escenario, Rust Book, etapa de `examples/`, prerrequisitos
 **Jefe J02: «El tasador»**
 
 - **Web:** clasificar 8 objetos del botín por tipo (elegir el tipo) y predecir qué pasa con `250u8 + 10` en depuración y en `--release`.
-- **Escritorio:** arreglar un programa con tres errores de tipos que llegan en dos oleadas (primero E0277 y E0308; al arreglarlos aparece el literal fuera de rango). Se valida que compile e imprima `666 256 T`. Detalle curioso que el Jefe comenta: `12.0 * 55.5` se imprime como `666`, sin decimales, porque el valor es exacto.
-- **Recompensa:** lupa de tasador (decorativa) y logro «Ojo de tasador».
+- **Escritorio:** como en la web, `J02` es de montaje [canon K98]; uno de sus pasos es arreglar un programa con tres errores de tipos que llegan en dos oleadas (primero E0277 y E0308; al arreglarlos aparece el literal fuera de rango). Se valida que compile e imprima `666 256 T`. Detalle curioso que el Jefe comenta: `12.0 * 55.5` se imprime como `666`, sin decimales, porque el valor es exacto.
+- **Recompensa:** lupa de tasador (trofeo de la trastienda), pestillo 2 e insignia «Ojo de tasador».
 
 ---
 
@@ -533,7 +561,7 @@ Cada capítulo tiene: escenario, Rust Book, etapa de `examples/`, prerrequisitos
 | `return` es obligatorio. | R03.4 |
 | Hacer `println!` dentro de la función es «devolver» el valor. | Opción múltiple del banco completo |
 | La función cambia la variable de quien la llama. | R03.5 |
-| Hay que definir la función antes de usarla. | Ejemplo resuelto del briefing (verificado: compila) |
+| Hay que definir la función antes de usarla. | Ejemplo resuelto del plan del Jefe (verificado: compila) |
 
 **Errores del compilador**
 
@@ -555,8 +583,8 @@ Cada capítulo tiene: escenario, Rust Book, etapa de `examples/`, prerrequisitos
 **Jefe J03: «Las herramientas del cerrajero»**
 
 - **Web:** ordenar líneas de tres funciones (parsons con dos líneas trampa: una con `;` final y otra sin tipo en el parámetro) y predecir el resultado de llamarlas.
-- **Escritorio:** escribir `parte_de_cada_uno`, `lo_que_sobra` y `bonus`. Pruebas ocultas incluidas en [§5.3](#53-capítulo-3-funciones).
-- **Recompensa:** banco de trabajo del taller (se desbloquea el modo taller con la etapa 04).
+- **Escritorio** (con el taller preparado; sin él, el montaje de la web, canon K98): escribir `parte_de_cada_uno`, `lo_que_sobra` y `bonus`. Pruebas ocultas incluidas en [§5.3](#53-capítulo-3-funciones).
+- **Recompensa:** banco de trabajo del taller (se desbloquea el modo taller con la etapa 04), pestillo 3 e insignia «Lo último, sin punto y coma».
 
 ---
 
@@ -621,9 +649,9 @@ Cada capítulo tiene: escenario, Rust Book, etapa de `examples/`, prerrequisitos
 
 **Jefe J04: «La ronda del vigilante»**
 
-- **Web:** parsons de la ronda (con un `1..15` trampa que deja fuera el piso 15) y predicción de lo que se imprime en los pisos 9, 10 y 15.
-- **Escritorio:** escribir el programa completo; se compara la salida exacta de 15 líneas.
-- **Recompensa:** billete de tranvía de la Línea 1; se desbloquea en el taller la etapa 03 (la alarma).
+- **Web:** parsons de la ronda (con un `1..15` trampa que deja fuera el piso 15) y predicción de lo que se imprime en los pisos 9, 10 y 15. Como en `J00` a `J03`, el último paso del montaje se teclea sin fichas [canon K81].
+- **Escritorio** (con el taller preparado, K98): escribir el programa completo; se compara la salida exacta de 15 líneas.
+- **Recompensa:** billete de tranvía de la Línea 1 (trofeo), pestillo 4 e insignia «La palanca de freno»; se desbloquea en el taller la etapa 03 (la alarma).
 
 ---
 
@@ -653,7 +681,7 @@ Cada capítulo tiene: escenario, Rust Book, etapa de `examples/`, prerrequisitos
 | C05.3 | Las tres reglas de la propiedad |
 | C05.4 | Mover al asignar (`let b = a;`) |
 | C05.5 | Mover al pasar a una función y al devolver |
-| C05.6 | Tipos `Copy` (enteros, `bool`, `char`, tuplas de ellos): se copian solos |
+| C05.6 | Tipos `Copy` (enteros, `bool`, `char`, tuplas de ellos): se copian solos porque copiarlos tal cual es seguro; **no depende del tamaño** [canon K83] |
 | C05.7 | `.clone()`: copia completa, explícita y con coste |
 | C05.8 | Liberación (*drop*) al final del ámbito, en orden inverso |
 | C05.9 | Devolver la propiedad (también con tuplas) |
@@ -668,7 +696,7 @@ Cada capítulo tiene: escenario, Rust Book, etapa de `examples/`, prerrequisitos
 | Los enteros también se mueven. | R05.2 |
 | La memoria se libera al acabar el programa. | R05.5 |
 | `clone()` es siempre malo / siempre la solución. | R05.4 y panel del jefe |
-| `String` y `&str` son lo mismo. | Briefing y capítulo 7 |
+| `String` y `&str` son lo mismo. | Plan del Jefe y capítulo 7 |
 
 **Errores del compilador**
 
@@ -686,7 +714,7 @@ Tres columnas: a la izquierda, el **código** con la línea actual (avanza con l
 1. `let plano = String::from("Banco Central, planta 2");`: en la bandeja de `main` aparece el casillero `plano` con una **llave patentada** colgada; su chapa lleva tres datos: *taquilla* (dirección), *ocupado* (23) y *capacidad* (23). En la consigna, la taquilla se llena con las letras.
 2. `let copia = plano;`: la llave **viaja** al casillero `copia`. `plano` queda con el **gancho vacío** y el sello **Movido**. La taquilla **no se toca**: un destello breve muestra que sigue igual (ni se copia ni se borra).
 3. `println!("{plano}");`: Ferro intenta seguir la llave de `plano` y no encuentra ninguna. El Escribano entrega la ficha **E0382** con tres hilos finos hacia las anotaciones reales del mensaje: «move occurs because...», «value moved here» y «value borrowed here after move».
-4. Variante con `.clone()`: **encargar un duplicado**: taquilla nueva con el mismo contenido y llave nueva para `copia`; aparece un relojito con el contador de bytes: «esto cuesta».
+4. Variante con `.clone()`: **encargar una taquilla gemela** [canon K84]: taquilla nueva con el mismo contenido y su propia llave para `copia`; aparece un relojito con el contador de bytes: «esto cuesta».
 5. Variante con enteros (`let copia = codigo;`): **fotocopia** en la bandeja; no hay llave ni consigna. Rótulo: «Los tipos `Copy` se copian solos».
 6. Fin de ámbito `}`: la bandeja se retira y sus casilleros se apagan **en orden inverso** a su creación. Si un casillero tenía llave, su taquilla se **vacía** (*drop*). Un casillero con el gancho vacío no vacía nada: por eso no hay doble liberación.
 7. Llamada a función: se pone una **bandeja nueva** encima. La llave viaja a la bandeja de la función. Al retirarse esa bandeja, si nadie ha devuelto la llave, la taquilla se vacía.
@@ -695,7 +723,7 @@ Tres columnas: a la izquierda, el **código** con la línea actual (avanza con l
 
 - **Web:** traza de propiedad: para cada línea de un programa de 12 líneas, marcar el estado de `carga` (viva, movida, liberada). Después, elegir las dos correcciones válidas de cuatro propuestas.
 - **Escritorio:** arreglar el programa **sin usar `.clone()`**, devolviendo la propiedad con una tupla (versión rota y solución verificadas en [§5.5](#55-capítulo-5-propiedad)). El validador busca `.clone()` en el texto y, si aparece, pide otra solución.
-- **Recompensa:** se desbloquea **la lámina de la consigna** como herramienta del taller: cualquier fragmento de los capítulos 5 a 7 se puede ver paso a paso con la manivela.
+- **Recompensa:** pestillo 5 e insignia «Una llave, un dueño»; se desbloquea **la lámina de la consigna** como herramienta del taller: cualquier fragmento de los capítulos 5 a 7 se puede ver paso a paso con la manivela.
 
 ---
 
@@ -762,7 +790,7 @@ Tres columnas: a la izquierda, el **código** con la línea actual (avanza con l
 
 - **Web:** reordenar 8 líneas (parsons) para que el programa compile e imprima una salida dada, viendo en vivo las cintas de tiempo de cada orden que se prueba.
 - **Escritorio:** escribir `anadir_herramienta(mochila: &mut String, herramienta: &str)` y `cuantas_herramientas(mochila: &String) -> usize`. Pruebas ocultas en [§5.6](#56-capítulo-6-referencias-y-préstamos).
-- **Recompensa:** carné del Archivo; logro «Ni un préstamo de más».
+- **Recompensa:** carné del Archivo (decorativo). `J06` es la caja de la sala «Ventanillas de consulta» y no retira pestillo: el pestillo 6 llega con `J07` [canon K21]. La insignia de maestría «Ni un préstamo de más» se gana al pulir todas las llaves `C06.*` (sistemas §6).
 
 ---
 
@@ -826,7 +854,7 @@ Tres columnas: a la izquierda, el **código** con la línea actual (avanza con l
 
 - **Web:** completar con huecos una función `ultima_palabra` (recorrido de bytes hacia atrás) y predecir su resultado con `"cámara acorazada"`, `"botín"` y `""`.
 - **Escritorio:** escribir `ultima_palabra(texto: &str) -> &str` que funcione con tildes y eñes. Pruebas en [§5.7](#57-capítulo-7-slices-y-texto).
-- **Recompensa:** grapa de latón (decorativa); logro «Ni un byte partido».
+- **Recompensa:** grapa de latón (decorativa), pestillo 6 e insignia «Pase de visita» (el Archivo Municipal entero). La insignia de maestría «Ni un byte partido» se gana al pulir todas las llaves `C07.*`.
 
 ---
 
@@ -865,9 +893,10 @@ Tres columnas: a la izquierda, el **código** con la línea actual (avanza con l
 |--------------------|------|
 | Se puede hacer `mut` un solo campo. | R08.2 |
 | `println!("{}", ...)` sirve para cualquier `struct`. | R08.1 |
-| Hay que pasar `self` a mano al llamar un método. | Ejemplo resuelto del briefing |
+| Hay que pasar `self` a mano al llamar un método. | Ejemplo resuelto del plan del Jefe |
 | `caja.nueva(...)` crea otra caja. | R08.6 |
 | `..otro` copia todo. | R08.5 |
+| Un `struct` que solo tiene números se copia solo, como los enteros. | R08.7 (`Caja` con un `u32` se mueve: no es `Copy` salvo `#[derive(Clone, Copy)]`) [canon K83] |
 | Un método modifica la instancia aunque reciba `&self`. | R08.4 |
 
 **Errores del compilador**
@@ -893,7 +922,7 @@ Tres columnas: a la izquierda, el **código** con la línea actual (avanza con l
 
 - **Web:** completar el `impl Caja` eligiendo para cada método `&self`, `&mut self` o `self` y predecir la salida de una secuencia de llamadas.
 - **Escritorio:** implementar `Caja::nueva`, `probar` y `agotada`. Pruebas ocultas en [§5.8](#58-capítulo-8-structs-y-métodos).
-- **Recompensa:** sello de la Jefatura; se desbloquea en el taller la etapa 07.
+- **Recompensa:** sello de la Jefatura, pestillo 7 e insignia «Ficha bien rellena»; se desbloquea en el taller la etapa 07.
 
 ---
 
@@ -933,7 +962,7 @@ Tres columnas: a la izquierda, el **código** con la línea actual (avanza con l
 
 | Concepción errónea | Reto |
 |--------------------|------|
-| Una variante es un texto. | Briefing: `TipoCaja::Hucha` no es `"Hucha"` |
+| Una variante es un texto. | Plan del Jefe: `TipoCaja::Hucha` no es `"Hucha"` |
 | `Option<u32>` se puede usar como un `u32`. | R09.3 |
 | `_` siempre es buena idea. | R09.6 (oculta variantes y avisos) |
 | Los brazos «caen» al siguiente, como `switch` en C. | R09.2 |
@@ -954,14 +983,14 @@ Tres columnas: a la izquierda, el **código** con la línea actual (avanza con l
 1. Un *enum* es un **selector rotativo** con posiciones fijas; la aguja apunta exactamente a una. Las variantes con datos tienen un **compartimento** junto a su posición.
 2. `match` son las **rampas clasificadoras**, una por brazo, de arriba abajo. La ficha cae y prueba las rampas **en orden**; entra por la primera que encaja. Si el brazo extrae datos (`Probar(codigo)`), el contenido del compartimento sale con la etiqueta `codigo`.
 3. Si falta la rampa de alguna variante, el Escribano **no deja abrir la mesa de juego**: dibuja la rampa que falta con contorno punteado y la etiqueta `TipoCaja::Banco` (E0004). Nunca se llega a ejecutar.
-4. `_` es el **cajón de restos**. Al final, recoge lo que sobra. Arriba del todo, se lo traga todo y las rampas de debajo se cubren de polvo con la nota al margen «no value can reach this».
+4. `_` es el **cajón de restos**. Al final, recoge lo que sobra. Arriba del todo, se lo traga todo y las rampas de debajo quedan a oscuras, sin uso, con la nota al margen «no value can reach this».
 5. `Option` es el **apartado de correos**: con carta (`Some(carta)`) o con la tarjeta «vacío» (`None`). Para usar la carta hay que mirar antes (`match`, `if let`, `let...else`). `pista + 1` es intentar sumar un apartado cerrado a un número (E0369). `unwrap()` es abrirlo a lo bruto: si está vacío, llega la inspectora.
 
 **Jefe J09: «La alarma del casino»**
 
 - **Web:** completar un `match` con guardas que describe la máquina de estados de la alarma y predecir el estado tras una secuencia de eventos.
 - **Escritorio:** implementar `Alarma::avanzar(self, ruido: bool) -> Alarma` con las transiciones Apagada, Sonando y Policía. Pruebas en [§5.9](#59-capítulo-9-enums-option-y-match).
-- **Recompensa:** ficha dorada del casino y la **alarma silenciosa** (los fallos en repasos ya no suben el «calor policial»).
+- **Recompensa:** ficha del Casino Oriente (trofeo de la trastienda), pestillo 8 e insignia «Todas las rampas». El repaso nunca tiene alarmas, así que no hay «alarma silenciosa» ni «calor policial» que ganar [canon K45].
 
 ---
 
@@ -1001,7 +1030,7 @@ Tres columnas: a la izquierda, el **código** con la línea actual (avanza con l
 | `pub struct` hace públicos todos los campos. | R10.2 |
 | `use` copia código o «importa» el archivo. | R10.4 (hace falta `mod`) |
 | Cada archivo `.rs` es un módulo automáticamente. | R10.4 |
-| «Privado» es para ocultar secretos a otras personas. | Briefing: es para que el código no se use mal (anti-trampas) |
+| «Privado» es para ocultar secretos a otras personas. | Plan del Jefe: es para que el código no se use mal (anti-trampas) |
 | Un módulo hijo no ve lo privado de su padre. | R10.3 |
 
 **Errores del compilador**
@@ -1026,8 +1055,8 @@ Tres columnas: a la izquierda, el **código** con la línea actual (avanza con l
 **Jefe J10: «El organigrama»**
 
 - **Web:** colocar las etiquetas `pub` mínimas para que el programa compile (se puntúa no dar más permisos de los necesarios) y predecir la salida.
-- **Escritorio:** repartir el programa de un solo archivo en `ajustes.rs`, `banda.rs` y `tienda.rs`. Se valida con `cargo build`, `cargo test` (pruebas de la API pública) y una comprobación de que `dinero` sigue siendo privado. Versión de un solo archivo verificada en [§5.10](#510-capítulo-10-módulos-paquetes-y-crates).
-- **Recompensa:** tarjeta de visita del Ayuntamiento; se desbloquea la etapa 09 en el taller.
+- **Escritorio:** repartir el programa de un solo archivo en `ajustes.rs`, `banda.rs` y `tienda.rs`. El reto declara sus archivos (`[[archivo]]`) y el taller los compila con `rustc`, que admite `mod x;` si `x.rs` es del reto; se validan las pruebas de la API pública y que `dinero` sigue siendo privado [canon K82]. Versión de un solo archivo verificada en [§5.10](#510-capítulo-10-módulos-paquetes-y-crates).
+- **Recompensa:** tarjeta de visita del Ayuntamiento, pestillo 9 e insignia «Atención al público»; se desbloquea la etapa 09 en el taller.
 
 ---
 
@@ -1096,7 +1125,7 @@ Tres columnas: a la izquierda, el **código** con la línea actual (avanza con l
 
 - **Web:** completar con huecos una función que suma el botín por ladrón con `entry().or_insert()` y predecir el resultado.
 - **Escritorio:** escribir `total_por_ladron(golpes: &[(&str, u32)]) -> HashMap<String, u32>`. Pruebas en [§5.11](#511-capítulo-11-colecciones).
-- **Recompensa:** resguardo dorado del guardarropa; se desbloquea la etapa 14 (ranking) en el taller.
+- **Recompensa:** resguardo dorado del guardarropa, pestillo 10 e insignia «Resguardo en mano»; se desbloquea la etapa 14 (ranking) en el taller.
 
 ---
 
@@ -1111,7 +1140,7 @@ Tres columnas: a la izquierda, el **código** con la línea actual (avanza con l
 |---|----------|-----------|
 | 1 | Distinguir errores recuperables (`Result`) de irrecuperables (`panic!`). | Clasifica 6 situaciones. |
 | 2 | Manejar un `Result` con `match`. | Predice R12.3. |
-| 3 | Decidir cuándo `unwrap`/`expect` son aceptables (prototipos, pruebas, invariantes) y cuándo no (entrada del usuario). | Opción múltiple con justificación. |
+| 3 | Decidir cuándo `unwrap`/`expect` son aceptables (prototipos, pruebas, invariantes) y cuándo no (entrada de quien usa el programa). | Opción múltiple con justificación. |
 | 4 | Propagar errores con `?` y arreglar los dos errores típicos de `?`. | R12.1 y R12.7. |
 | 5 | Convertir errores con `ok_or` y `map_err`; escribir `main` que devuelve `Result`. | R12.5. |
 | 6 | Diseñar un *enum* de errores propio. | Jefe J12. |
@@ -1158,7 +1187,7 @@ Tres columnas: a la izquierda, el **código** con la línea actual (avanza con l
 
 1. Un `Result` es un **telegrama**: `Ok(valor)` o `Err(motivo)`. Además del color, la forma: el telegrama de error lleva una franja y el icono de alerta.
 2. `match` lee el telegrama y decide qué hacer en cada caso.
-3. `unwrap` es **abrirlo a lo bruto**: si es un `Ok`, sale el valor; si es un `Err`, suena la alarma general y llega la inspectora con la linterna a la línea, con el mensaje real del pánico.
+3. `unwrap` es **abrirlo a lo bruto**: si es un `Ok`, sale el valor; si es un `Err`, el programa entra en pánico y llega la inspectora con la linterna a la línea, con el mensaje real del pánico.
 4. `?` es **devolver el telegrama de error al remitente**: los `Ok` se abren y la función sigue; un `Err` sale por el **tubo neumático** hacia la bandeja de quien llamó (se ve la bandeja de arriba de la pila recibiéndolo) y la función termina ahí: las líneas que faltaban se atenúan.
 5. En una función que devuelve `()`, el tubo neumático está dibujado con contorno punteado y no lleva a ningún sitio: el Escribano señala la firma de la función (E0277).
 6. R12.7: el traductor de telegramas (`From`) no sabe convertir un `ParseIntError` en `String`; la lámina lleva el sello **Simplificado**.
@@ -1167,7 +1196,7 @@ Tres columnas: a la izquierda, el **código** con la línea actual (avanza con l
 
 - **Web:** clasificar entradas del jugador (`" 409"`, `"4a9"`, `"449"`, `"40"`, `"ñ12"`) según el error que producen y completar el `match` que muestra un mensaje claro para cada uno.
 - **Escritorio:** escribir `leer_combinacion(texto: &str, longitud: usize) -> Result<Vec<u8>, ErrorCombinacion>` con errores `Longitud`, `NoEsDigito(char)` y `Repetido(u8)`. Es la función real de la etapa 06 del juego. Pruebas en [§5.12](#512-capítulo-12-manejo-de-errores).
-- **Recompensa:** sello de Correos; se desbloquea la etapa 13 en el taller.
+- **Recompensa:** sello de Correos, pestillo 11 e insignia «Telegrama devuelto»; se desbloquea la etapa 13 en el taller.
 
 ---
 
@@ -1206,7 +1235,7 @@ Tres columnas: a la izquierda, el **código** con la línea actual (avanza con l
 | Concepción errónea | Reto |
 |--------------------|------|
 | Un genérico acepta «cualquier cosa» y decide al ejecutar. | Lámina del molde (monomorfización) |
-| Un *trait* es una clase de la que se hereda. | Briefing: el carné de oficio |
+| Un *trait* es una clase de la que se hereda. | Plan del Jefe: el carné de oficio |
 | Hay que implementar también los métodos por defecto. | R13.3 |
 | Con `T` se puede comparar o sumar sin más. | R13.1 |
 | `#[derive]` sirve para cualquier *trait*. | Opción múltiple del banco completo (verificado: `#[derive(Display)]` da `` cannot find derive macro `Display` in this scope `` con la nota `` `Display` is a trait, not a derive macro ``) |
@@ -1235,7 +1264,7 @@ Tres columnas: a la izquierda, el **código** con la línea actual (avanza con l
 
 - **Web:** completar `impl Herramienta for RayosX` y predecir qué imprime la mochila al usar cada tecla.
 - **Escritorio:** definir el *trait* `Herramienta` con `tecla`, `usar` y `precio` (por defecto 50) e implementarlo para estetoscopio, silenciador y rayos X. Pruebas en [§5.13](#513-capítulo-13-genéricos-y-traits).
-- **Recompensa:** insignia del gremio; se desbloquea la etapa 10 en el taller.
+- **Recompensa:** el escudo del gremio (trofeo), pestillo 12 e insignia «Insignia de gremio»; se desbloquea la etapa 10 en el taller.
 
 ---
 
@@ -1276,7 +1305,7 @@ Tres columnas: a la izquierda, el **código** con la línea actual (avanza con l
 | `'a` es una duración que eliges. | Lámina: el hilo de latón ata cintas; la salida vive como la entrada más corta |
 | Hay que anotar todas las referencias. | R14.7 (elisión) |
 | `'static` lo arregla todo. | Panel de E0106: el `help:` lo desaconseja |
-| Los *lifetimes* existen al ejecutar. | Briefing |
+| Los *lifetimes* existen al ejecutar. | Plan del Jefe |
 | El `help:` del compilador siempre acierta. | R14.8: su primera sugerencia no basta |
 
 **Errores del compilador**
@@ -1301,7 +1330,7 @@ Tres columnas: a la izquierda, el **código** con la línea actual (avanza con l
 
 - **Web:** para 6 firmas, decidir si compilan tal cual (elisión) o qué anotación necesitan; después, predecir si un programa con ámbitos anidados compila.
 - **Escritorio:** escribir `buscar<'a>(palabra: &str, contenido: &'a str) -> Vec<&'a str>`, el corazón del proyecto final. Pruebas en [§5.14](#514-capítulo-14-lifetimes).
-- **Recompensa:** hilo de latón de la Torre; logro «Ni una referencia colgando».
+- **Recompensa:** engranaje de la torre (trofeo), pestillo 13 e insignia «Hilo de latón». La insignia de maestría «Ni una referencia colgando» se gana al pulir todas las llaves `C14.*`.
 
 ---
 
@@ -1344,7 +1373,7 @@ Tres columnas: a la izquierda, el **código** con la línea actual (avanza con l
 | Si las pruebas pasan, no hay errores. | Jefe J15 (mutantes) |
 | `left` es siempre «lo que obtuve» y `right` «lo esperado». | R15.1: son solo etiquetas de los dos argumentos |
 | `expected` tiene que coincidir con el mensaje entero. | R15.3 |
-| Las pruebas son cosa de expertos. | Tono del briefing: «un ayudante que revisa la cerradura» |
+| Las pruebas son cosa de expertos. | Tono del plan del Jefe: «un ayudante que revisa la cerradura» |
 
 **Errores del compilador y de las pruebas**
 
@@ -1360,15 +1389,15 @@ Tres columnas: a la izquierda, el **código** con la línea actual (avanza con l
 
 1. Una **maqueta a escala** del Banco Central; cada `#[test]` es un **ensayo** con su nombre en un letrero, en español.
 2. Al pulsar «Pasar las pruebas», los ensayos se ejecutan **a la vez y terminan en orden variable** (verificado: la salida de las pruebas no sigue el orden del archivo). Verde con icono de check: sale bien. Rojo con icono de cruz: falla.
-3. Al pulsar un ensayo rojo, la inspectora Montero (que en la Maqueta enseña las pruebas: «Yo no me fío: compruebo») despliega el informe: dos columnas, `left` y `right`, con la diferencia resaltada carácter a carácter, y la línea de la prueba señalada.
-4. `should_panic`: el ensayo solo se pone verde si **suena la alarma** y el mensaje contiene el fragmento esperado; se muestra el fragmento buscado dentro del mensaje real (subrayado) o su ausencia.
+3. Al pulsar un ensayo rojo, la inspectora Montero (que en la Maqueta enseña las pruebas: «Yo no me fío: compruebo») despliega su parte: dos columnas, `left` y `right`, con la diferencia resaltada carácter a carácter, y la línea de la prueba señalada.
+4. `should_panic`: el ensayo solo se pone verde si **el programa entra en pánico** (llega la inspectora) y el mensaje contiene el fragmento esperado; se muestra el fragmento buscado dentro del mensaje real (subrayado) o su ausencia.
 
 **Jefe J15: «Las chapuzas del Palanca» (pruebas de mutación)**
 
 - **Idea:** la función `repartir` es correcta. La persona escribe pruebas. Después, el Palanca cuela en la Maqueta **tres chapuzas** (versiones con un fallo sutil). Gana si sus pruebas **descubren** las tres (fallan con cada chapuza) y pasan con la versión buena.
 - **Web:** elegir, de una lista de 6 aserciones, las que descubren cada chapuza.
 - **Escritorio:** escribir las pruebas reales. Versión buena y chapuzas verificadas en [§5.15](#515-capítulo-15-pruebas-automáticas).
-- **Recompensa:** placa de «Cerrajero certificado»; logro «Cazachapuzas». Narrativa: el Palanca descubre las pruebas (su arco de redención, dirección creativa §2.6).
+- **Recompensa:** placa de «Cerrajero certificado» (decorativa), pestillo 14 e insignia «Ensayo general». Narrativa: el Palanca descubre las pruebas (su arco de redención, dirección creativa §2.6).
 
 ---
 
@@ -1437,7 +1466,7 @@ Tres columnas: a la izquierda, el **código** con la línea actual (avanza con l
 
 - **Web:** reescribir 3 bucles `for` como cadenas de iteradores eligiendo piezas (parsons de cadenas) y predecir el resultado.
 - **Escritorio:** escribir `abiertas`, `botin_total` y `ranking` sin bucles `for` (el validador comprueba que no aparece la palabra `for` dentro de esas funciones). Pruebas en [§5.16](#516-capítulo-16-closures-e-iteradores).
-- **Recompensa:** se desbloquea el **Banco Central** (proyecto final) y la etapa 12 en el taller.
+- **Recompensa:** pestillo 15 e insignia «La cinta arranca»; se desbloquea la etapa 12 en el taller. El **Banco Central** (proyecto final) se abre con los 15 pestillos (canon c.4).
 
 ---
 
@@ -1459,25 +1488,29 @@ Tres columnas: a la izquierda, el **código** con la línea actual (avanza con l
 | T10 | Traza (tabla de valores o de propiedad) | N2 | Sí | Sí | Por casilla | Igual |
 | T11 | Leer la ficha del Escribano | N2 | Sí | Sí | Clave por pregunta | Igual |
 | T12 | Señalar en el código | N1-N2 | Sí | Sí | Conjunto de líneas o fragmentos correctos | Igual |
-| T13 | Escribir código real | N3-J | **No** | Sí | — | Compilar + pruebas ocultas |
+| T13 | Escribir código real | N3-J | «Con red», paradas 0 a 4 [canon K81] | Sí | Fichas del *lexer* contra programas aceptados que compiló la CI | Compilar + pruebas ocultas |
 | T14 | Encargo del taller | N3 | **No** | Sí | — | Compilar/ejecutar las etapas de `examples/` |
 
-**Por qué la web no compila nada:** el servidor no ejecuta ni compila código del jugador (decisión de seguridad ya aprobada). Todas las respuestas de T01 a T12 se calculan **antes** de publicar, con `rustc`, en el proceso de verificación del banco de retos ([§9](#9-verificación-técnica-y-mantenimiento-del-banco-de-retos)). Para quien juega en la web y quiere experimentar, el panel ofrece «Abrir en el Playground oficial de Rust», que compila en la infraestructura del proyecto Rust, no en la nuestra (ver [§8.4](#84-recursos-externos-dentro-del-juego)).
+**Por qué la web no compila nada:** el servidor no ejecuta ni compila código del jugador (decisión de seguridad ya aprobada). Todas las respuestas de T01 a T12, y los programas aceptados de «escribir con red», se calculan **antes** de publicar, con `rustc`, en el proceso de verificación del banco de retos ([§9](#9-verificación-técnica-y-mantenimiento-del-banco-de-retos)). Para quien juega en la web y quiere experimentar, el panel ofrece «Abrir en el Playground oficial de Rust», que compila en la infraestructura del proyecto Rust, no en la nuestra (ver [§8.4](#84-recursos-externos-dentro-del-juego)).
 
 ### 4.2 Pistas y ayudas comunes a todos los tipos
 
-| Herramienta | Nivel | Qué da | Coste en botín | Efecto en el dominio ([§6](#6-sistema-de-dominio-y-repetición-espaciada)) |
+| Herramienta | Nivel | Qué da | Coste (Oficial; sale del botín de la rueda) | Efecto en el dominio ([§6](#6-sistema-de-dominio-y-repetición-espaciada)) |
 |-------------|-------|--------|----------------|--------------------------------------------------------------------------|
-| **Estetoscopio** | Pista 1, conceptual | Qué concepto está en juego y una pregunta guía («¿Qué le pasa a un `String` cuando lo asignas a otra variable?»). Enlace a la parte del briefing correspondiente. | −25 % | Un acierto con esta pista cuenta, pero no sube de caja. |
-| **Rayos X** | Pista 2, el mecanismo | Abre la lámina del capítulo con el código del reto y la manivela en la línea conflictiva; resalta lo relevante. En opción múltiple, además, tacha un distractor. | −50 % | El acierto baja una caja (mínimo 1). |
-| **Chuleta** | Pista 3, caso parecido | Un ejemplo resuelto **parecido, no igual** (efecto de ejemplo resuelto). Al pie, plegado, el **remate** del reto (la «pista 3» de los ejemplos de §5). | −75 % | El acierto baja una caja (mínimo 1). Si se despliega el remate, cuenta como fallo para el dominio, sin alarma. |
-| **Silenciador** | Segundo intento | Tras un fallo, permite otro intento sin que suene la alarma. | −50 % | Un acierto en el segundo intento cuenta como acierto con 2 pistas. |
+| **Estetoscopio** | Pista 1, conceptual | Qué concepto está en juego y una pregunta guía («¿Qué le pasa a un `String` cuando lo asignas a otra variable?»). Enlace a la página del plan del Jefe correspondiente. | El Tuerto se queda la cuarta parte | Un acierto con esta pista cuenta, pero no sube de caja. |
+| **Rayos X** | Pista 2, el mecanismo | Resalta las líneas decisivas y abre la lámina del capítulo con el código del reto, parada justo antes de la línea conflictiva. **Nunca elimina opciones** [canon K31]. | La mitad | El acierto baja una caja (mínimo 1). |
+| **Chuleta** | Pista 3, caso parecido | Un ejemplo resuelto y comentado **parecido, no igual** (efecto de ejemplo resuelto); en los retos de escribir código, pseudocódigo en español. Nunca da la solución de este reto [canon K32]. | Tres cuartas partes | El acierto baja una caja (mínimo 1). |
+| **Silenciador** | Aparte: consumible del mercado | Se pone **antes** de probar: si esa combinación falla, no se enciende piloto. La rueda vuelve igual con otra variante. Cuesta 30 monedas del monedero, como mucho 3 en el bolsillo; no se ofrece en Aprendiz [canon K30]. | El botín de la rueda baja igual que en cualquier fallo | Ninguno: si falla, es un fallo normal. Solo protege la prima de la caja y la bolsa. |
+
+En Aprendiz el estetoscopio es gratis y los rayos X y la chuleta dejan el 75 % y el 50 % del botín de la rueda; en Maestro, el 60 %, el 35 % y el 15 % (canon d.5). La interfaz lo dice en monedas y en fracción: «El Tuerto se queda 10 de las 40 monedas de esta rueda (la cuarta parte)» [canon K33].
 
 Reglas:
 
 - Las pistas se piden **en orden** (no se puede saltar a la chuleta).
-- **Propuesta de coordinación:** la dirección creativa dice que el Tuerto «nunca da la solución». Este documento lo respeta así: la chuleta enseña un caso parecido y el remate queda plegado; desplegarlo equivale a rendirse en ese reto (se ve la explicación completa, cuenta como fallo para el dominio y no suena la alarma).
-- **Nunca se bloquean por falta de dinero**: el Tuerto no fía («Aquí no se fía, colega»), pero si no hay botín, Reme te presta lo que haga falta. El aprendizaje no depende de la economía del juego.
+- **Ninguna pista da la solución ni elimina opciones** [canon K31, K32]. Quien quiere ver la solución usa «No lo sé todavía»: abre la explicación completa sin encender piloto y deja el 60 % del botín de la rueda. (Este documento proponía un «remate» plegado al pie de la chuleta; el canon lo suprime.)
+- **Nunca se bloquean por falta de dinero**: el coste sale del botín de esa rueda, nunca del monedero, así que nadie fía ni presta [canon K08]. «Aquí no se fía, colega» queda para el mercado de cosméticos del Tuerto.
+- Tras 3 minutos sin responder, el estetoscopio es gratis una vez por rueda. El juego **ofrece** la primera pista (en Oficial, tras 2 fallos o 3 minutos) pero nunca la abre sin pedirla.
+- Tras 2 fallos seguidos en la misma llave llega, gratis, el **refuerzo de Reme** ([§6.6](#66-adaptación-cuando-alguien-falla-mucho-y-cuando-va-sobrado)).
 - La explicación completa se muestra **siempre** al final, se use o no alguna pista.
 - Cada pista está escrita a mano para cada reto (no hay pistas genéricas), salvo en retos generados por plantilla, donde la pista se genera con la misma plantilla.
 
@@ -1485,9 +1518,9 @@ Reglas:
 
 #### T01 · Opción múltiple
 
-- **Presentación:** una pregunta y 3 o 4 opciones. Puede incluir un fragmento de código. Teclas 1 a 4. Selector opcional de seguridad (1 a 3 ganzúas).
+- **Presentación:** una pregunta y 3 o 4 opciones. Puede incluir un fragmento de código. Teclas 1 a 4. Con 3 opciones, la pregunta del porqué es obligatoria (canon d.4). Selector opcional de seguridad, visible desde la parada 1: «Lo sé», «Creo que sí» o «Lo dudo» [canon K17].
 - **Validación:** clave única. Variante «varias correctas» con casillas, que se puntúa solo si se marcan todas y ninguna más.
-- **Pistas:** estetoscopio = concepto; rayos X = elimina un distractor; chuleta (remate) = deja dos.
+- **Pistas:** estetoscopio = concepto y pregunta guía; rayos X = resalta las líneas que deciden y abre la lámina ahí; chuleta = un caso parecido resuelto, cuya respuesta es otra opción. Ninguna elimina opciones [canon K31].
 - **Feedback al acertar:** una frase de refuerzo con el porqué («Sí: `u32` no admite negativos, y el saldo puede serlo»).
 - **Feedback al fallar:** explicación + texto específico del distractor elegido.
 - **Escritura de distractores:** cada distractor representa **una concepción errónea documentada** (las tablas de §3). Se prohíben opciones absurdas o «todas las anteriores».
@@ -1496,8 +1529,8 @@ Reglas:
 
 - **Presentación:** programa completo (hasta el límite de líneas del capítulo) y un recuadro con aspecto de terminal donde escribir lo que imprime. En N1 se ofrecen 3 o 4 salidas candidatas; en N2 se escribe.
 - **Validación:** comparación línea a línea con la salida real verificada en CI. Se ignoran espacios al final de línea y líneas vacías finales; el resto cuenta (mayúsculas, tildes, puntuación). Si el programa entra en pánico, la opción correcta es «Se detiene con un error al ejecutar» y, en N2, hay que elegir además el mensaje.
-- **Pistas:** estetoscopio = qué mirar («fíjate en si el rango incluye el último número»); rayos X = resalta la línea decisiva; chuleta (remate) = da la primera línea de la salida.
-- **Feedback al acertar:** «Caja abierta» + botón para ver la ejecución paso a paso.
+- **Pistas:** estetoscopio = qué mirar («fíjate en si el rango incluye el último número»); rayos X = la manivela se para en la línea decisiva; chuleta = un programa parecido con su salida comentada línea a línea.
+- **Feedback al acertar:** «Rueda alineada» + botón para ver la ejecución paso a paso.
 - **Feedback al fallar:** la salida real y la escrita, **una al lado de la otra**, con las diferencias resaltadas; después, ejecución paso a paso con la lámina del capítulo.
 
 #### T03 · ¿Compila?
@@ -1505,85 +1538,87 @@ Reglas:
 - **Presentación:** programa completo y dos botones: «Compila» y «No compila». Paso 2 según la respuesta:
   - Si «No compila»: elegir el motivo entre 3 o 4 explicaciones en lenguaje llano (cada una corresponde a un error real) y, en N3, señalar la línea donde el Escribano pondrá la marca `^^^`.
   - Si «Compila»: elegir qué imprime (o si entra en pánico).
-- **Validación:** clave. Puntuación completa solo si ambos pasos son correctos; si el primero es correcto y el segundo no, cuenta como acierto con 1 pista.
-- **Pistas:** estetoscopio = regla implicada («recuerda: o muchos lectores o un escritor»); rayos X = resalta las dos líneas en conflicto; chuleta (remate) = muestra la primera línea del mensaje del Escribano, en inglés y sin traducir.
-- **Feedback:** siempre se muestra el **informe real** de `rustc` (o «compila sin errores», con la salida) con la lectura guiada del §1.4 y la lámina.
+- **Validación:** clave. Acierto solo si ambos pasos son correctos; si el primero es correcto y el segundo no, es un **«casi»**: no enciende piloto, deja el 60 % del botín de la rueda y para el dominio cuenta como fallo, porque lo que se evalúa es el porqué [canon K34].
+- **Pistas:** estetoscopio = regla implicada («recuerda: o muchos lectores o un escritor»); rayos X = resalta las dos líneas en conflicto; chuleta = un ejemplo parecido que compila y otro que no, con su ficha.
+- **Feedback:** siempre se muestra la **ficha del Escribano** con el mensaje real de `rustc` (o «compila sin errores», con la salida) con la lectura guiada del §1.4 y la lámina.
 - **Nota:** este tipo es el corazón del juego. Entrena a «ser el compilador», que es la habilidad que más acelera aprender Rust.
 
 #### T04 · Rellenar el hueco
 
 - **Presentación:** programa con 1 a 3 huecos. En N1 los huecos se rellenan **arrastrando fichas** de una paleta (con 1 o 2 fichas trampa); en N2 se escriben.
-- **Validación web:** se normalizan espacios (pero **no** se eliminan `;` ni símbolos) y se compara con la lista de respuestas aceptadas. Cada respuesta aceptada se compila en CI con el hueco relleno. Hay además una lista de **respuestas incorrectas conocidas** con feedback propio (por ejemplo, `n * 3;` en vez de `n * 3`). Si la respuesta no está en ninguna lista: «No tengo esa respuesta en mis planos. Mira las que sí valen. Si crees que la tuya también funciona, pruébala en el taller o en el Playground». Cuenta como fallo para el repaso, sin restar botín, y se puede enviar a revisión (si la persona lo acepta) para ampliar la lista.
+- **Validación web:** se normalizan espacios (pero **no** se eliminan `;` ni símbolos) y se compara con la lista de respuestas aceptadas. Cada respuesta aceptada se compila en CI con el hueco relleno. Hay además una lista de **respuestas incorrectas conocidas** con feedback propio (por ejemplo, `n * 3;` en vez de `n * 3`). Si la respuesta no está en ninguna lista: «No tengo esa respuesta en mis planos. Estas son las que sí abren la caja. Si crees que la tuya también vale, pruébala en la versión de escritorio o en el Playground oficial». Es un **intento neutro**: sin piloto y sin perder botín; el reto vuelve más tarde en la misma caja y su siguiente acierto cuenta como acierto con chuleta, porque ya se vieron las respuestas [canon K41]. La respuesta nunca se envía sola: se guarda en el equipo y quien quiera la exporta para ampliar la lista.
 - **Validación escritorio:** se compila de verdad con el hueco relleno (y se ejecuta si el reto pide una salida).
-- **Pistas:** estetoscopio = qué tipo de cosa va en el hueco («va un tipo», «va una expresión sin `;`»); rayos X = la primera ficha o letra; chuleta (remate) = la respuesta con un carácter oculto.
+- **Pistas:** estetoscopio = qué tipo de cosa va en el hueco («va un tipo», «va una expresión sin `;`»); rayos X = la lámina enseña qué valor tiene que llegar al hueco; chuleta = un ejemplo parecido completo.
 - **Feedback al fallar:** la respuesta aceptada canónica, el feedback específico si la respuesta era una incorrecta conocida y, si existe, el error real que daría.
 
 #### T05 · Ordenar líneas (*parsons*)
 
 - **Presentación:** líneas desordenadas para arrastrar a una columna. Incluye 1 o 2 **líneas trampa** (por ejemplo, `fn principal() {`, `println("Dos");` o un `1..15` donde hace falta `1..=15`). La sangría se coloca sola (en Rust no cambia el significado).
 - **Validación:** el orden elegido se compara con el conjunto de **órdenes aceptados**: el CI genera todas las permutaciones válidas de las líneas independientes y compila cada una para confirmarlas.
-- **Pistas:** estetoscopio = estrategia («empieza por la firma de `main`»); rayos X = fija la primera y la última línea; chuleta (remate) = marca las líneas trampa.
+- **Pistas:** estetoscopio = estrategia («empieza por la firma de `main`»); rayos X = fija la primera y la última línea; chuleta = otro programa con la misma estructura, ya ordenado.
 - **Feedback:** las líneas en posición correcta se marcan con icono de check; las trampas usadas se explican una a una.
 - **Variante de préstamos (capítulo 6):** al reordenar, las cintas de tiempo se actualizan en vivo; es un reto exploratorio.
 
 #### T06 · Arreglar el error del compilador
 
-- **Presentación:** programa que no compila y el ficha real del Escribano. En la web, el código es editable **solo en zonas marcadas** (para que la validación sea fiable). En N2 se puede elegir entre 3 o 4 arreglos propuestos.
+- **Presentación:** programa que no compila y la ficha real del Escribano. En la web, el código es editable **solo en zonas marcadas** (para que la validación sea fiable). En N2 se puede elegir entre 3 o 4 arreglos propuestos.
 - **Validación web:** el código editado se normaliza y se compara con los arreglos aceptados (cada uno compilado en CI) más reglas del reto (por ejemplo, «sin `.clone()`»). Mismo tratamiento que T04 para arreglos desconocidos.
 - **Validación escritorio:** compilar de verdad; si compila, pasar las pruebas ocultas del reto (para que «compila» no sea suficiente si el arreglo cambia el comportamiento).
-- **Pistas:** estetoscopio = traducción y lectura guiada del informe; rayos X = señala el `help:` o la línea a cambiar; chuleta (remate) = el arreglo con un hueco.
+- **Pistas:** estetoscopio = traducción y lectura guiada de la ficha; rayos X = señala el `help:` o la línea a cambiar; chuleta = el arreglo de un error parecido en otro código.
 - **Feedback al acertar:** muestra **otros arreglos válidos** y cuándo conviene cada uno (por ejemplo, para E0382: clonar, devolver la propiedad o prestar).
-- **Logro asociado:** «Amigo del Escribano» (10 arreglos aplicando el `help:` sin pistas).
+- **Insignia asociada:** «Con el favor del Escribano» (10 arreglos aplicando el `help:` sin pistas).
 
 #### T07 · Elegir el tipo
 
 - **Presentación:** una tabla de datos del juego («edad del Jefe», «saldo que puede ser negativo», «posición en el código», «inicial del apodo»...) y un desplegable de tipos por fila. En capítulos avanzados: elegir la firma (`&self`, `&mut self`, `self`; `T`, `&T`, `&mut T`; `String` o `&str`).
 - **Validación:** conjunto de tipos válidos por fila, con uno marcado como «el más adecuado». Elegir uno válido pero no el más adecuado cuenta como acierto con una nota («`u64` vale, pero `u8` basta para una edad»).
-- **Pistas:** estetoscopio = la pregunta clave («¿puede ser negativo? ¿cuánto puede crecer?»); rayos X = descarta tipos imposibles; chuleta (remate) = deja dos.
+- **Pistas:** estetoscopio = la pregunta clave («¿puede ser negativo? ¿cuánto puede crecer?»); rayos X = la lámina del molde con los rangos de los tipos candidatos; chuleta = una tabla parecida resuelta con otros datos. Ninguna descarta opciones [canon K31].
 - **Feedback:** una frase por fila.
 
 #### T08 · Encontrar el *bug*
 
 - **Presentación:** programa que **compila** pero hace algo mal, con una descripción de lo esperado y, a menudo, la salida de una prueba fallida. Se hace clic en la línea culpable y después se elige (o escribe) el arreglo.
 - **Validación:** línea correcta (conjunto) y arreglo (como T04/T06).
-- **Pistas:** estetoscopio = qué caso falla; rayos X = acota a 3 líneas; chuleta (remate) = señala la línea.
+- **Pistas:** estetoscopio = qué caso falla; rayos X = traza del caso que falla, acotada a 3 líneas; chuleta = un error parecido resuelto.
 - **Feedback:** traza paso a paso con el caso que falla, mostrando dónde diverge lo esperado de lo real.
 
 #### T09 · Completar el `match`
 
 - **Presentación:** un `match` con brazos incompletos (patrones o cuerpos en blanco) sobre un *enum* del juego. Paleta de patrones en N1.
 - **Validación:** patrones aceptados por brazo (por ejemplo, `None` o `_` en el último brazo, con nota si se usa `_`). Se comprueba la exhaustividad: si falta una variante, el feedback muestra el E0004 real.
-- **Pistas:** estetoscopio = recuerda la exhaustividad; rayos X = lista las variantes que faltan; chuleta (remate) = rellena un brazo.
+- **Pistas:** estetoscopio = recuerda la exhaustividad; rayos X = lista las variantes que faltan; chuleta = un `match` resuelto sobre otro *enum*.
 - **Feedback:** lámina de las rampas clasificadoras con los patrones de la persona.
 
 #### T10 · Traza
 
 - **Presentación:** tabla con una fila por línea de código y una columna por variable (o por estado de propiedad: viva, movida, prestada, liberada). Se rellena casilla a casilla.
 - **Validación:** por casilla; puntuación parcial. Para el dominio cuenta como acierto limpio si ≥ 90 % de las casillas son correctas.
-- **Pistas:** estetoscopio = recordatorio de la regla; rayos X = marca la primera casilla incorrecta; chuleta (remate) = rellena una fila.
+- **Pistas:** estetoscopio = recordatorio de la regla; rayos X = marca la primera casilla incorrecta; chuleta = la traza resuelta de otro programa.
 - **Feedback:** la lámina del capítulo avanza **en paralelo** a la tabla, línea a línea.
 
 #### T11 · Leer la ficha del Escribano
 
 - **Presentación:** un mensaje real de `rustc` (sin el código, o con el código) y 2 o 3 preguntas: «¿En qué línea está el problema?», «¿Qué significa la primera línea?», «¿Qué propone el `help:`?», «¿Qué anotación marca dónde se movió el valor?».
 - **Validación:** clave por pregunta.
-- **Pistas:** estetoscopio = recuerda la anatomía de un informe; rayos X = resalta la parte del informe que responde; chuleta (remate) = traduce la frase clave.
+- **Pistas:** estetoscopio = recuerda la anatomía de una ficha; rayos X = resalta la parte de la ficha que responde; chuleta = una ficha parecida, anotada.
 - **Objetivo:** que leer errores en inglés deje de dar miedo. Se usa sobre todo en los capítulos 0 a 6.
 
 #### T12 · Señalar en el código
 
 - **Presentación:** «Toca la línea donde se mueve el valor», «¿Dónde se libera la memoria de `b`?», «¿Dónde termina el préstamo de `vistazo`?».
 - **Validación:** conjunto de líneas (o fragmentos) correctos.
-- **Pistas:** estetoscopio = la regla; rayos X = reduce a un bloque; chuleta (remate) = deja dos líneas.
+- **Pistas:** estetoscopio = la regla; rayos X = reduce a un bloque; chuleta = un ejemplo parecido ya señalado.
 - **Feedback:** la lámina salta exactamente a esa línea.
 
-#### T13 · Escribir código real (solo escritorio)
+#### T13 · Escribir código real (escritorio; «con red» también en la web)
+
+- **Escribir con red (paradas 0 a 4, web y escritorio)** [canon K81]: se teclea entero el cuerpo de `main` (hasta 8 líneas) a partir de un enunciado, sin fichas. El núcleo corta el código en fichas con el *lexer* y lo compara con un conjunto de programas aceptados que la CI compiló y ejecutó; si no está, es un intento neutro (como en T04) con el botón «Abrir en el Playground oficial». Las cajas del distrito `J00` a `J04` terminan con un paso así.
 
 - **Presentación:** enunciado, firma de la función (o esqueleto) y lista **visible** de casos de ejemplo; las pruebas que validan son **ocultas** (más casos que los visibles). Se edita en el editor del juego o en el editor externo de la persona.
-- **Validación:** `cargo test` en una carpeta de trabajo aislada, con límites de tiempo (60 s compilar, 10 s ejecutar) y sin acceso a red. Primero se muestran los errores de compilación con la ficha del Escribano; después, el panel del ensayo (§3.19) con nombres de prueba en español.
-- **Pistas:** estetoscopio = concepto y enlace al briefing; rayos X = qué prueba falla y por qué, o el esqueleto con la estructura; chuleta (remate) = pseudocódigo en español.
+- **Validación:** el taller compila con el `rustc` del jugador directo a `wasm32-wasip1` y ejecuta cada prueba oculta en un *sandbox* con wasmtime, sin red; los límites son los de canon d.17 y se calibran en el *spike* S2 [canon K42]. Desde `J03` y solo con el taller preparado; `J00` a `J02` son siempre de montaje [canon K98]. Primero se muestran los errores de compilación con la ficha del Escribano; después, el panel del ensayo (§3.19) con nombres de prueba en español.
+- **Pistas:** estetoscopio = concepto y enlace al plan del Jefe; rayos X = qué prueba falla y por qué, o el esqueleto con la estructura; chuleta = pseudocódigo en español.
 - **Feedback al acertar:** «Cómo lo hizo el Jefe»: la solución de referencia al lado de la propia, con comentarios sobre alternativas.
-- **Métrica extra:** número de compilaciones hasta el éxito (no penaliza; se usa para adaptar la dificultad y para el panel de progreso).
+- **Métrica extra:** número de compilaciones hasta el éxito (no penaliza: los errores de compilación y las pruebas que fallan no encienden pilotos; se usa para adaptar la dificultad y para el expediente).
 
 #### T14 · Encargo del taller (solo escritorio)
 
@@ -1595,11 +1630,13 @@ Reglas:
 
 ## 5. Banco de retos de ejemplo por capítulo
 
-**Cómo leer cada reto.** Cabecera: `ID · Tipo · «título» (nivel · conceptos)`. Después: enunciado, código, respuesta correcta, distractores con el motivo por el que alguien los elegiría, explicación que se muestra tras responder, y las tres pistas: 1) estetoscopio, 2) rayos X (qué ilumina la lámina) y 3) remate de la chuleta (ver §4.2). En los retos de «¿compila?», el **informe real** de rustc 1.100 (se omiten las líneas finales `error: aborting due to...` y `For more information...`). En los pánicos, el número entre paréntesis tras `thread 'main'` es el identificador del hilo: cambia en cada ejecución.
+**Cómo leer cada reto.** Cabecera: `ID · Tipo · «título» (nivel · conceptos)`. Después: enunciado, código, respuesta correcta, distractores con el motivo por el que alguien los elegiría, explicación que se muestra tras responder, y las tres pistas: 1) estetoscopio, 2) rayos X (qué ilumina la lámina) y 3) chuleta. **Pendiente [canon K32]:** la tercera pista de estos ejemplos es todavía el antiguo «remate», que daba casi la solución; al pasar cada reto al banco se reescribe como chuleta (un caso parecido, no igual, resuelto y compilado) y ninguna pista elimina opciones (K31). En los retos de «¿compila?», el **mensaje real** de rustc 1.100 que muestra la ficha del Escribano (se omiten las líneas finales `error: aborting due to...` y `For more information...`). En los pánicos, el número entre paréntesis tras `thread 'main'` es el identificador del hilo: cambia en cada ejecución.
 
 Los comentarios HTML invisibles `<!-- rustc: ... -->` que hay antes de cada bloque son las **marcas de verificación**: el script de [§9](#9-verificación-técnica-y-mantenimiento-del-banco-de-retos) compila cada bloque y comprueba que el resultado coincide con lo que dice el documento.
 
 ### 5.0 Capítulo 0. Qué es programar
+
+**Reparto en las cajas del prólogo** [usuario FP12 y FP13]. El prólogo tiene 4 cajas: la taquilla de la estación (caja 1, juego clásico sin Rust), dos huchas de 4 ruedas y `J00` (canon d.2, K103), y 17 retos: dos variantes por cada una de las 8 ranuras de las huchas, más R00.6, que se usa dentro de `J00` (K97). **R00.2 va en la segunda hucha**, después de la escena 0.5, porque pide leer la línea `help:` (C00.9). C00.2 es concepto secundario de C00.3 ([§2.1](#21-objetivos-de-aprendizaje-medibles)). **Pendiente (tarea de contenido, CO02):** C00.8 no tiene reto propio en el prólogo; hay que elegir entre un reto con `panic!` explícito, solo para leerlo, o dejar C00.8 en «clasificar situaciones». Este documento no escribe ese reto.
 
 #### R00.1 · Predecir la salida · «Notas para humanos» (N1 · C00.5, C00.6)
 
@@ -1630,7 +1667,7 @@ Cojo el botín.
 
 **Explicación.** Todo lo que va detrás de `//` es un **comentario**: una nota para las personas que el compilador ignora por completo. `println!` muestra el texto que hay **entre** las comillas, sin las comillas.
 
-**Pistas.** 1) *Estetoscopio:* ¿qué hace el ordenador con lo que va detrás de `//`? 2) *Rayos X:* mira la línea 3; ¿empieza igual que las otras? 3) *Remate de la chuleta:* la salida tiene dos líneas.
+**Pistas.** 1) *Estetoscopio:* ¿qué hace el ordenador con lo que va detrás de `//`? 2) *Rayos X:* mira la línea 3; ¿empieza igual que las otras? 3) *Chuleta* (pendiente de reescribir como caso parecido, K32): la salida tiene dos líneas.
 
 #### R00.2 · ¿Compila? · «Un símbolo lo cambia todo» (N2 · C00.5, C00.9)
 
@@ -1668,13 +1705,13 @@ help: use `!` to invoke the macro
 | No compila porque falta `;` al final. | Ve un problema real de otros programas, pero aquí el `;` está. |
 | No compila porque el texto tiene una coma. | Desconfía de la puntuación dentro del texto. |
 
-**Explicación.** El ordenador sigue las instrucciones **al pie de la letra**. Sin el `!`, Rust busca una función llamada `println` y no la encuentra. Fíjate en el `help:` del informe: propone exactamente el arreglo, y los `+` marcan lo que hay que añadir.
+**Explicación.** El ordenador sigue las instrucciones **al pie de la letra**. Sin el `!`, Rust busca una función llamada `println` y no la encuentra. Fíjate en el `help:` de la ficha: propone exactamente el arreglo, y los `+` marcan lo que hay que añadir.
 
-**Pistas.** 1) Compara esta línea con las de R00.1, letra a letra. 2) La diferencia está justo después de `println`. 3) Lee la línea `help:` del informe.
+**Pistas.** 1) Compara esta línea con las de R00.1, letra a letra. 2) La diferencia está justo después de `println`. 3) Lee la línea `help:` de la ficha.
 
 #### R00.3 · Leer la ficha del Escribano · «El punto y coma» (N2 · C00.7, C00.9)
 
-**Enunciado.** Este programa no compila. Mira el informe y responde: a) ¿en qué línea y columna está el problema?, b) ¿qué propone el Escribano?
+**Enunciado.** Este programa no compila. Mira la ficha del Escribano y responde: a) ¿en qué línea y columna está el problema?, b) ¿qué propone el Escribano?
 
 <!-- rustc: error R00.3 -->
 ```rust
@@ -1704,7 +1741,7 @@ error: expected `;`, found `println`
 
 **Explicación.** El `;` separa instrucciones. Sin él, Rust lee la línea 2 y sigue leyendo la 3 como si fueran una sola cosa; al encontrar `println` donde esperaba un `;`, se detiene. Este error no tiene código E0xxx porque es de **sintaxis** (de escritura), el primer filtro del Escribano.
 
-**Pistas.** 1) Busca en el informe la flecha `-->`. 2) El `^` marca el sitio exacto. 3) La respuesta está en la palabra `help:`.
+**Pistas.** 1) Busca en la ficha la flecha `-->`. 2) El `^` marca el sitio exacto. 3) La respuesta está en la palabra `help:`.
 
 #### R00.4 · ¿Compila? · «La puerta de entrada» (N2 · C00.4)
 
@@ -1947,7 +1984,7 @@ fn main() {
 
 **Explicación.** Este es el ejemplo del Rust Book. Es la gran diferencia entre `mut` y *shadowing*: `mut` reutiliza la misma caja (misma forma); `let` otra vez crea una caja nueva, que puede tener otra forma.
 
-**Pistas.** 1) ¿Qué tipo tiene `"   "`? ¿Y `espacios.len()`? 2) Fíjate en `expected ... found` del informe. 3) Usa `let` en la línea 3 en vez de reasignar.
+**Pistas.** 1) ¿Qué tipo tiene `"   "`? ¿Y `espacios.len()`? 2) Fíjate en `expected ... found` de la ficha. 3) Usa `let` en la línea 3 en vez de reasignar.
 
 #### R01.5 · Rellenar el hueco · «La constante del Jefe» (N2 · C01.8)
 
@@ -2076,7 +2113,7 @@ help: consider assigning a value
 
 **Pistas.** 1) ¿Qué hay dentro de `botin` en la línea 3? 2) Mira dónde dice `left uninitialized`. 3) Dale un valor en la línea 2.
 
-#### J01 · Jefe (escritorio) · «La hucha del quiosco»: arreglar en oleadas (J · C01.*)
+#### J01 · Jefe (montaje, web y escritorio) · «La hucha del quiosco»: arreglar en oleadas (J · C01.*)
 
 **Enunciado.** Este programa tiene **tres** errores, pero el Escribano solo te enseñará dos a la vez. Arréglalo hasta que imprima `150 1 Noche tranquila`.
 
@@ -2176,15 +2213,15 @@ fn main() {
 | Dato | Respuesta más adecuada | También válido | Nota del feedback |
 |------|------------------------|----------------|-------------------|
 | Edad del Jefe | `u8` | `u16`, `u32` | Nadie vive más de 255 años; no hay edades negativas. |
-| Saldo de la banda (puede haber deudas) | `i64` | `i32` | Puede ser negativo: hace falta signo. |
+| Saldo de la banda (puede quedar en negativo) | `i64` | `i32` | Puede ser negativo: hace falta signo. |
 | Posición de un dígito dentro del código | `usize` | — | Rust usa `usize` para posiciones y tamaños; es lo que pide `codigo[i]`. |
 | Temperatura de la cámara frigorífica (−18,5 °C) | `f64` | `f32` | Tiene decimales y puede ser negativa. |
 | ¿Alarma activada? | `bool` | — | Solo sí o no. |
 | Inicial del apodo | `char` | — | Un solo carácter, con comillas simples. |
 
-**Distractores típicos:** `u32` para el saldo (no admite deudas), `i32` para la posición (`codigo[i]` exige `usize`), `String` para la inicial.
+**Distractores típicos:** `u32` para el saldo (no admite negativos), `i32` para la posición (`codigo[i]` exige `usize`), `String` para la inicial.
 
-**Pistas.** 1) Pregúntate: ¿puede ser negativo?, ¿tiene decimales?, ¿cuánto puede crecer? 2) Los rayos X tachan los tipos imposibles de cada fila. 3) La chuleta muestra una tabla parecida resuelta y deja dos opciones por fila.
+**Pistas.** 1) Pregúntate: ¿puede ser negativo?, ¿tiene decimales?, ¿cuánto puede crecer? 2) Los rayos X abren la lámina del molde con los rangos de cada tipo. 3) La chuleta muestra una tabla parecida resuelta, con otros datos (ninguna pista tacha opciones, canon K31).
 
 #### R02.3 · ¿Compila? · «Monedas y gramos» (N2 · C02.2, C02.4)
 
@@ -2209,7 +2246,7 @@ error[E0277]: cannot add a float to an integer
   = help: the trait `Add<{float}>` is not implemented for `{integer}`
 ```
 
-(El informe real sigue con una lista larga de tipos que sí se pueden sumar; el juego la pliega bajo «Ver más».)
+(El mensaje real sigue con una lista larga de tipos que sí se pueden sumar; el juego la pliega bajo «Ver más».)
 
 | Distractor | Por qué tienta |
 |------------|----------------|
@@ -2218,7 +2255,7 @@ error[E0277]: cannot add a float to an integer
 
 **Explicación.** Arreglos: escribir `10.0 + 2.5` (dos decimales) o convertir de forma explícita. Rust prefiere que las conversiones se **vean**.
 
-**Pistas.** 1) ¿Qué tipo tiene `10`? ¿Y `2.5`? 2) Mira `{integer} + {float}` en el informe. 3) Escribe `10.0`.
+**Pistas.** 1) ¿Qué tipo tiene `10`? ¿Y `2.5`? 2) Mira `{integer} + {float}` en la ficha. 3) Escribe `10.0`.
 
 #### R02.4 · ¿Compila? · «La cerradura de 8 casillas» (N2 · C02.1, C02.3)
 
@@ -2361,7 +2398,7 @@ help: if you meant to write a `char` literal, use single quotes
   |
 ```
 
-**Distractor:** «Compila, porque `"G"` tiene una sola letra». Tienta porque visualmente es lo mismo. **Explicación:** un `char` es una ficha suelta; `"G"` es una tira de fichas que solo tiene una. Este informe muestra otra forma del `help:`: líneas con `-` (lo que se quita) y `+` (lo que se pone).
+**Distractor:** «Compila, porque `"G"` tiene una sola letra». Tienta porque visualmente es lo mismo. **Explicación:** un `char` es una ficha suelta; `"G"` es una tira de fichas que solo tiene una. Esta ficha muestra otra forma del `help:`: líneas con `-` (lo que se quita) y `+` (lo que se pone).
 
 **Pistas.** 1) ¿Qué comillas usa un `char`? 2) Mira las líneas con `-` y `+`. 3) `'G'`.
 
@@ -2426,9 +2463,9 @@ attempt to add with overflow
 | Imprime `260`. | Olvida el límite de `u8`. |
 | Imprime `255`. | Cree que se queda en el máximo (eso hace `saturating_add`, no `+`). |
 
-**Pistas.** 1) ¿Cuánto es 250 + 10? ¿Cabe en un `u8`? 2) ¿El Escribano sabe, sin ejecutar, cuánto valdrá `cerrojos`? 3) Al ejecutar, salta la alarma.
+**Pistas.** 1) ¿Cuánto es 250 + 10? ¿Cabe en un `u8`? 2) ¿El Escribano sabe, sin ejecutar, cuánto valdrá `cerrojos`? 3) Al ejecutar, llega la inspectora: el programa entra en pánico.
 
-#### J02 · Jefe (escritorio) · «El tasador» (J · C02.*)
+#### J02 · Jefe (montaje, web y escritorio) · «El tasador» (J · C02.*)
 
 **Enunciado.** Arregla el programa para que imprima `666 256 T`. Hay errores en dos oleadas.
 
@@ -2830,7 +2867,7 @@ error[E0308]: `if` and `else` have incompatible types
   |                               expected because of this
 ```
 
-**Segunda parte (misma cerradura):** ¿y si quitamos el `else`?
+**Segunda parte (misma rueda):** ¿y si quitamos el `else`?
 
 <!-- rustc: E0317 R04.4b -->
 ```rust
@@ -3050,9 +3087,9 @@ fn main() {
 4092 4092
 ```
 
-**Distractor:** «No compila: `codigo` se movió a `copia`». Tienta justo después de R05.1: **sobregeneraliza** la regla. **Explicación:** los enteros caben enteros en su casillero del mostrador: son tipos `Copy` y se fotocopian solos. Se mueven los tipos con datos en el almacén (`String`, `Vec`...). Estos dos retos se presentan seguidos a propósito (contraste).
+**Distractor:** «No compila: `codigo` se movió a `copia`». Tienta justo después de R05.1: **sobregeneraliza** la regla. **Explicación:** los enteros son tipos `Copy`: Rust los fotocopia al asignarlos porque copiarlos tal cual es seguro, no por su tamaño. Se mueven los tipos que no son `Copy`, como los que tienen datos en la consigna (`String`, `Vec`...) o un `struct` propio sin `#[derive(Clone, Copy)]` (R08.7). Estos dos retos se presentan seguidos a propósito (contraste).
 
-**Pistas.** 1) ¿Un entero tiene datos en la consigna? 2) Busca «Copy» en el informe de R05.1. 3) Compila.
+**Pistas.** 1) ¿Un entero tiene datos en la consigna? 2) Busca «Copy» en la ficha de R05.1. 3) Compila.
 
 #### R05.3 · ¿Compila? · «El escondite» (N2 · C05.5)
 
@@ -3113,7 +3150,7 @@ fn main() {
 mapa / mapa falso
 ```
 
-**Distractor:** `mapa falso / mapa falso` (cree que `clone` comparte los datos). **Explicación:** `clone()` encarga un **duplicado completo** en otra taquilla de la consigna (lámina: taquilla nueva, llave nueva y el relojito «esto cuesta»). Cambiar la copia no toca el original. Cuesta tiempo y memoria; por eso Rust no lo hace sin que lo pidas.
+**Distractor:** `mapa falso / mapa falso` (cree que `clone` comparte los datos). **Explicación:** `clone()` encarga una **taquilla gemela**, con todo el contenido, en la consigna (lámina: taquilla nueva, llave nueva y el relojito «esto cuesta»). Cambiar la copia no toca el original. Cuesta tiempo y memoria; por eso Rust no lo hace sin que lo pidas.
 
 **Pistas.** 1) ¿`clone` llena otra taquilla o comparte la misma? 2) ¿A quién se le añade `" falso"`? 3) El original no cambia.
 
@@ -3302,7 +3339,7 @@ planos [sellado]
 | Compila: `sobre` es `mut` en `main`. | Cree que el `mut` de la variable se «contagia» al préstamo. |
 | No compila: falta devolver el `String`. | Recuerda el capítulo 5 (devolver la propiedad), pero con préstamos no hace falta. |
 
-**Explicación.** Un `&` es un **pase de visita**: deja mirar, no tocar. El informe incluye además el aviso real `variable does not need to be mutable` sobre el `mut` de `main`: como el préstamo es de lectura, ese `mut` no sirve de nada. Tras aplicar el `help:` en la firma, también hay que cambiar la llamada a `sellar(&mut sobre)`.
+**Explicación.** Un `&` es un **pase de visita**: deja mirar, no tocar. La ficha incluye además el aviso real `variable does not need to be mutable` sobre el `mut` de `main`: como el préstamo es de lectura, ese `mut` no sirve de nada. Tras aplicar el `help:` en la firma, también hay que cambiar la llamada a `sellar(&mut sobre)`.
 
 **Pistas.** 1) ¿Qué permite un `&`? ¿Y un `&mut`? 2) Mira la firma de `sellar`. 3) `&mut String` en la firma y `&mut sobre` en la llamada.
 
@@ -3596,7 +3633,7 @@ mod pruebas_del_jefe {
 }
 ```
 
-**Esqueleto que recibe el jugador:** las dos firmas con `todo!()` en el cuerpo. **Remate de la chuleta:** «si la mochila no está vacía, añade primero `", "`».
+**Esqueleto que recibe el jugador:** las dos firmas con `todo!()` en el cuerpo. **Pista para la chuleta** (pendiente de reescribir como caso parecido, K32): «si la mochila no está vacía, añade primero `", "`».
 
 ---
 
@@ -3653,7 +3690,7 @@ error[E0277]: the type `str` cannot be indexed by `{integer}`
   = note: you can use `.chars().nth()` or `.bytes().nth()`
 ```
 
-**Distractor:** «Compila e imprime `r`». Tienta porque en Python o JavaScript funciona. **Explicación:** en UTF-8 una letra puede ocupar 1, 2, 3 o 4 bytes (`í` ocupa 2). `clave[0]` sería ambiguo: ¿el primer byte o la primera letra? Rust obliga a decirlo: `clave.chars().next()` (la primera letra) o `&clave[0..1]` (el primer byte, si es una letra entera). El propio informe enlaza el capítulo 8 del Rust Book.
+**Distractor:** «Compila e imprime `r`». Tienta porque en Python o JavaScript funciona. **Explicación:** en UTF-8 una letra puede ocupar 1, 2, 3 o 4 bytes (`í` ocupa 2). `clave[0]` sería ambiguo: ¿el primer byte o la primera letra? Rust obliga a decirlo: `clave.chars().next()` (la primera letra) o `&clave[0..1]` (el primer byte, si es una letra entera). El propio mensaje de `rustc` enlaza el capítulo 8 del Rust Book.
 
 **Pistas.** 1) ¿Cuántos bytes ocupa `í`? 2) Lee la `note:`. 3) `clave.chars().next()`.
 
@@ -4886,7 +4923,7 @@ El Gato compra un estetoscopio. Le quedan 20.
 El Gato no tiene dinero suficiente.
 ```
 
-**Versión web del reto:** el código llega **sin ningún `pub`**; hay que arrastrar el mínimo de etiquetas `pub` para que compile. Puntuación extra si `dinero` queda privado («mínimo privilegio»). **Versión escritorio:** repartirlo en archivos con `mod ajustes;`, `mod banda;` y `mod tienda;`; el validador ejecuta `cargo build`, comprueba la salida y verifica que `dinero` sigue siendo privado.
+**Versión web del reto:** el código llega **sin ningún `pub`**; hay que arrastrar el mínimo de etiquetas `pub` para que compile. Puntuación extra si `dinero` queda privado («mínimo privilegio»). **Versión escritorio:** repartirlo en archivos con `mod ajustes;`, `mod banda;` y `mod tienda;`; el taller compila los archivos del reto con `rustc` (canon K82), comprueba la salida y verifica que `dinero` sigue siendo privado.
 
 ---
 
@@ -5100,7 +5137,7 @@ error[E0308]: mismatched types
 
 <!-- rustc: test-ok J11 -->
 ```rust
-// Solución de referencia del jefe del capítulo 11: el inventario del almacén
+// Solución de referencia del jefe del capítulo 11: el inventario del hotel
 use std::collections::HashMap;
 
 fn total_por_ladron(golpes: &[(&str, u32)]) -> HashMap<String, u32> {
@@ -5404,7 +5441,7 @@ error[E0277]: `?` couldn't convert the error to `String`
 | Una prueba automática necesita un valor de ejemplo. | `unwrap` está bien | En pruebas, un pánico es un fallo visible. |
 | La red falla al descargar un paquete de retos nuevo. | `Result` | Es un fallo externo y recuperable. |
 
-**Pistas.** 1) ¿Es algo que puede pasar en un uso normal? 2) ¿Quién tiene la culpa: el usuario, el entorno o el programador? 3) Usuario y entorno: `Result`; programador: pánico.
+**Pistas.** 1) ¿Es algo que puede pasar en un uso normal? 2) ¿Quién tiene la culpa: quien usa el programa, el entorno o quien lo programó? 3) Quien lo usa y el entorno: `Result`; quien lo programó: pánico.
 
 #### J12 · Jefe (escritorio) · «El interrogatorio» (J · C12.*)
 
@@ -6980,34 +7017,40 @@ mod pruebas_del_jefe {
 
 - **La unidad es el concepto** (`C05.4`, «mover al asignar»), no el reto. Cada reto lleva de 1 a 3 conceptos; el primero es el **principal** y es el que actualiza su estado.
 - **Cada distractor está etiquetado** con la concepción errónea que representa y con el concepto al que pertenece. Si alguien elige el distractor «los enteros también se mueven» en un reto del capítulo 6, el fallo se anota **también** en `C05.6` (tipos `Copy`). Así el juego diagnostica qué idea falla, no solo qué pregunta.
-- Se guardan, por concepto: caja, fecha del próximo repaso, tipos de reto acertados en limpio, días distintos con acierto limpio y fallos seguidos. Todo en local (en el escritorio, en el perfil del usuario; en la web, en el almacenamiento del navegador o en la cuenta si existe).
+- Se guardan, por concepto: caja, fecha del próximo repaso, tipos de reto acertados en limpio, días distintos con acierto limpio y fallos seguidos. Todo en local (en el escritorio, en el perfil del usuario; en la web, en el almacenamiento del navegador). No hay cuentas en la v1 y los datos de uso, si quien juega decide compartirlos, nunca restauran ni sincronizan la partida [canon K79, usuario U04].
 
 ### 6.2 Leitner de 6 cajas
 
-| Caja | Nombre que ve el jugador | Próximo repaso | Cómo se entra |
-|------|--------------------------|----------------|---------------|
-| 0 | Nuevo | — | Nunca practicado. |
-| 1 | Aprendiendo | 1 día (o en la misma sesión tras un fallo) | Primer acierto, o tras cualquier fallo. |
-| 2 | Aprendiendo | 3 días | Acierto limpio desde la caja 1. |
-| 3 | Afianzando | 7 días | Acierto limpio desde la caja 2. |
-| 4 | **Dominado** (si se cumplen las condiciones) | 16 días | Acierto limpio desde la caja 3. |
-| 5 | Consolidado | 35 días | Acierto limpio desde la caja 4. |
+El algoritmo canónico es el de **sistemas, apéndice A**: Leitner de 6 cajas con tres ajustes (canon d.8) [canon K35]. Sustituye a la versión sin ajustes que tenía este apartado. En los documentos se escribe siempre «caja de Leitner» para no confundirla con una caja del juego; el jugador no ve ese nombre, sino la **talla** de la llave.
 
-**Transiciones:**
+| Caja de Leitner | Cómo se ve en el llavero | Próximo repaso | Cómo se entra |
+|------|--------------------------|----------------|---------------|
+| 0 | En bruto | — | Nunca practicada. |
+| 1 | Tallada, 1 diente | 1 día (el mismo día tras un fallo) | Primer acierto, o tras un fallo. |
+| 2 | Tallada, 2 dientes | 3 días | Acierto limpio desde la caja 1, o un fallo desde la 4 o la 5 (caída amortiguada). |
+| 3 | Tallada, 3 dientes | 7 días | Acierto limpio desde la caja 2. |
+| 4 | **Pulida** si cumple las condiciones de dominio; si no, tallada, 3 dientes | 16 días | Acierto limpio desde la caja 3. |
+| 5 | **Consolidada** si cumple las condiciones de dominio | 35 días | Acierto limpio desde la caja 4. |
+
+**Transiciones** (canon d.8):
 
 | Resultado | Efecto en la caja | Notas |
 |-----------|-------------------|-------|
-| Acierto limpio (primer intento, sin pistas, seguridad media o alta) | +1 (máximo 5) | Suma un tipo de reto y un día a la cuenta de «limpios». |
-| Acierto con dudas (sin pistas, pero marcó «no estoy seguro») | Se queda | Calibración: si dudaba, aún no está afianzado. |
-| Acierto con el estetoscopio (1 pista) | Se queda | |
-| Acierto con rayos X o chuleta (2-3 pistas), o con el silenciador | −1 (mínimo 1) | |
-| Fallo | Vuelve a la 1 | Se repite **en la misma sesión** con otro reto del mismo concepto, después de 2 o 3 retos distintos. |
+| Acierto limpio (primer intento, sin pistas; en los retos de elegir N1 y N2, además con «Lo sé» o «Creo que sí» y la pregunta del porqué bien, si sale) | +1 (máximo 5). De la 0 a la 2 se puede subir el mismo día; desde la 2, como mucho una subida por día de juego (ajuste 1) | Suma un tipo de reto y un día a la cuenta de «limpios». |
+| Acierto con dudas («Lo dudo» o la pregunta del porqué fallada), con el estetoscopio, o la variante que vuelve tras un fallo | Se queda (mínimo 1) (ajuste 2) | Calibración: si dudaba, aún no está afianzada. |
+| Acierto con rayos X o chuleta | −1 (mínimo 1) | |
+| «No lo sé todavía» | No sube; desde la caja 3, baja una; en la 1 o la 2 se queda; repaso mañana [canon K86] | Es mejor que un fallo: la salida honesta no puede salir peor que adivinar. |
+| Fallo o «casi» | A la caja 1; a la 2 si estaba en la 4 o la 5 (ajuste 3, caída amortiguada) | Vuelve **el mismo día** con otra variante del mismo concepto, después de 2 ruedas. Con silenciador, igual: el silenciador solo evita el piloto [canon K30]. |
+| Práctica de una llave no vencida o contrarreloj | No cambia la caja | Un fallo adelanta el repaso a mañana. |
+| No jugar | **Nunca baja de caja** | Solo aparece el óxido. |
 
-**Dominado** = caja ≥ 4 **y** aciertos limpios en al menos **2 tipos de reto distintos** **y** en al menos **2 días distintos**. Esto evita «dominar» un concepto por haber memorizado una pregunta o por acertar tres veces seguidas el mismo día.
+**Dominado** («pulida» en el llavero) = caja ≥ 4 **y** aciertos limpios en al menos **2 tipos de reto distintos** **y** en al menos **2 días distintos**. Esto evita «dominar» un concepto por haber memorizado una pregunta o por acertar tres veces seguidas el mismo día. La marca «Estuvo pulida» no se pierde nunca.
 
-**Con polvo** = el repaso lleva más días de retraso que el intervalo de su caja. En el mapa, el escenario del capítulo se ve con una capa de polvo proporcional a los conceptos así; se limpia repasando. Nunca se baja de caja por no jugar.
+**Óxido** [canon K06, K66]: un recordatorio de repaso, aparte de la talla. **Leve** si el repaso lleva desde 1 día de retraso hasta el intervalo de su caja; **medio** si el retraso es mayor que el intervalo y hasta el doble; **fuerte** si supera el doble. La llave se ve oxidada en el llavero, con color herrumbre, textura granulada y texto, y el plano lo resume por parada; se quita repasando. Nunca se baja de caja por no jugar. (Lo que la versión anterior de este documento llamaba «con polvo» equivale a óxido medio o fuerte.)
 
 ### 6.3 Implementación de referencia (verificada)
+
+**La implementación canónica es la de sistemas, apéndice A** (Leitner con los tres ajustes, 19 pruebas verificadas con `rustc` 1.100) [canon K35]: es la que se porta al núcleo. El código de abajo es la versión sin ajustes; se conserva porque es la base de aquella (sus pruebas siguen pasando con la de sistemas) y como ejemplo de lectura. Su función `oxido_medio_o_fuerte` es solo un resumen: los tres grados de óxido están en sistemas.
 
 <!-- rustc: test-ok DOM -->
 ```rust
@@ -7020,13 +7063,13 @@ const INTERVALOS: [u32; 6] = [0, 1, 3, 7, 16, 35];
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Resultado {
-    /// Acierto al primer intento, sin pistas y con seguridad media o alta.
+    /// Acierto al primer intento, sin pistas y con «Lo sé» o «Creo que sí».
     Limpio,
-    /// Acierto sin pistas, pero el jugador marcó «no estoy seguro».
+    /// Acierto sin pistas, pero el jugador marcó «Lo dudo».
     LimpioConDudas,
-    /// Acierto usando pistas (1, 2 o 3) o el silenciador (cuenta como 2).
+    /// Acierto usando pistas (1, 2 o 3). El silenciador no cambia el resultado: un fallo es un fallo.
     ConPistas(u8),
-    /// Fallo: salta la alarma, pero siempre se muestra la explicación.
+    /// Fallo: se enciende un piloto, pero siempre se muestra la explicación.
     Fallo,
 }
 
@@ -7042,7 +7085,7 @@ pub enum TipoReto {
     EncontrarBug,
     CompletarMatch,
     Traza,
-    LeerInforme,
+    LeerFicha,
     Senalar,
     EscribirCodigo,
 }
@@ -7109,7 +7152,7 @@ impl EstadoConcepto {
         self.caja >= 4 && self.tipos_limpios.len() >= 2 && self.dias_limpios.len() >= 2
     }
 
-    /// Tras 2 fallos seguidos: refuerzo (animación + ejemplo resuelto + completar).
+    /// Tras 2 fallos seguidos: refuerzo de Reme (lámina + ejemplo resuelto + completar).
     pub fn necesita_refuerzo(&self) -> bool {
         self.fallos_seguidos >= 2
     }
@@ -7119,8 +7162,8 @@ impl EstadoConcepto {
         if self.caja == 0 { 0 } else { hoy.saturating_sub(self.proximo_repaso) }
     }
 
-    /// «Con polvo»: el retraso supera el propio intervalo de su caja.
-    pub fn con_polvo(&self, hoy: u32) -> bool {
+    /// Óxido medio o fuerte: el retraso supera el propio intervalo de su caja.
+    pub fn oxido_medio_o_fuerte(&self, hoy: u32) -> bool {
         self.caja > 0 && self.retraso(hoy) > INTERVALOS[self.caja].max(1)
     }
 }
@@ -7185,50 +7228,53 @@ mod pruebas {
         let c = EstadoConcepto::nuevo("C"); // nunca visto: no entra en el repaso
         let estados = vec![b, a, c];
         assert_eq!(conceptos_del_dia(&estados, 10, 8), vec!["A", "B"]);
-        assert!(estados[1].con_polvo(10));
+        assert!(estados[1].oxido_medio_o_fuerte(10));
     }
 }
 ```
 
-Este código está escrito con lo que se enseña en el propio temario (capítulos 8, 9, 11, 15 y 16): cuando la persona llegue al final, puede leer cómo el juego decide sus repasos. Se puede ofrecer como **lectura extra** («El cuaderno del Jefe») tras el capítulo 16.
+Este código está escrito con lo que se enseña en el propio temario (capítulos 8, 9, 11, 15 y 16): cuando la persona llegue al final, puede leer cómo el juego decide sus repasos. La versión de sistemas (apéndice A) se puede ofrecer como **lectura extra** («El cuaderno del Jefe») tras el capítulo 16.
 
 ### 6.4 El repaso diario: «El trabajito de la noche»
 
-1. **Conceptos que tocan:** `conceptos_del_dia(estados, hoy, 8)`: hasta 8 conceptos con repaso vencido, primero los de caja baja y los más retrasados.
+1. **Llaves que tocan:** `conceptos_del_dia(estados, hoy, 8)`: hasta 8 llaves con repaso vencido (8 por defecto, ajustable de 4 a 15), primero los de caja baja y los más retrasados.
 2. **Un reto por concepto**, elegido así: de un **tipo distinto** al último usado con ese concepto; que no se haya visto en los últimos 14 días; si es una plantilla paramétrica, con valores nuevos (nombres, números o textos distintos, siempre verificados en CI).
 3. **Hasta 2 retos nuevos** del capítulo en curso, para que el repaso también avance. Total: 10 retos como máximo, de 8 a 12 minutos.
 4. **Intercalado:** nunca dos retos seguidos del mismo capítulo si se puede evitar.
-5. **Sin repasos pendientes:** «Noche libre». Se ofrece un golpe de práctica opcional, sin presión.
-6. **Recompensa:** botín del día y avance de la racha. La racha es **flexible**: un día de comodín por semana, y romperla no quita nada más que el número.
+5. **Sin repasos pendientes:** «Noche libre». Se ofrece la mesa de trabajo (práctica libre de una llave), sin presión.
+6. **Sin alarmas.** Recompensa: 8 monedas por rueda y 20 al terminar el trabajito, y una noche más en **«Noches trabajadas»**, un total que nunca baja. No se cuentan noches consecutivas: dejar de jugar una noche no quita nada [canon K36].
+7. **Lo que sobra espera sin perder nada:** «Hoy, 8 llaves. Las otras 6 esperan sin prisa.»
 
 ### 6.5 Curva de dificultad
 
-**Dentro de cada capítulo** (por golpes):
+**Dentro de cada distrito** (por cajas, canon d.2):
 
-| Golpe | N1 reconocer | N2 aplicar | N3 analizar | Notas |
+| Caja | N1 reconocer | N2 aplicar | N3 analizar | Notas |
 |-------|--------------|------------|-------------|-------|
-| 1 | 60 % | 40 % | 0 % | Empieza con el ejemplo resuelto del briefing. |
-| 2 | 20 % | 60 % | 20 % | Aparecen los pares de contraste (R05.1/R05.2, R06.3/R06.4). |
-| 3 | 0 % | 50 % | 50 % | Arreglar, encontrar el *bug*, *parsons* con trampas. |
-| 4 (opcional) | 0 % | 30 % | 70 % | Para quien quiere más antes del jefe. |
-| Jefe | — | — | — | Síntesis (web o escritorio). |
+| 1. Hucha (4 ruedas) | 60 % | 40 % | 0 % | Empieza con el ejemplo resuelto del plan del Jefe. |
+| 2. Caja fuerte (5 ruedas) | 20 % | 60 % | 20 % | Aparecen los pares de contraste (R05.1/R05.2, R06.3/R06.4). |
+| 3. Caja fuerte (5 ruedas) | 0 % | 50 % | 50 % | Arreglar, encontrar el *bug*, *parsons* con trampas. |
+| Caja blindada (opcional, 6 ruedas, en 12 distritos) | 0 % | 30 % | 70 % | Para quien quiere más antes de la caja del distrito. |
+| Caja del distrito (jefe) | — | — | — | Síntesis (web o escritorio). |
 
-**Entre capítulos:** desde el capítulo 6, el 30 % de cada golpe son retos de capítulos anteriores (preferentemente de conceptos en caja 1-3).
+En las paradas 9, 13 y 14 las tres cajas tienen 4 ruedas y no hay caja blindada; la parada 0 tiene la taquilla, dos huchas y `J00` (canon d.2).
 
-**Objetivo:** que la tasa de acierto al primer intento esté entre el **70 % y el 85 %** (zona de desafío). La dificultad de cada reto empieza con la estimación de quien lo escribe y se recalibra con datos reales si hay telemetría aceptada (ver [§7.3](#73-métricas-para-mejorar-el-juego)).
+**Entre capítulos:** desde la parada 6, 1 o 2 ruedas de cada caja (≈ 30 %) son de llaves de paradas anteriores (preferentemente en las cajas de Leitner 1 a 3), con su etiqueta de origen.
+
+**Objetivo:** que la tasa de acierto al primer intento esté entre el **70 % y el 85 %** (zona de desafío). La dificultad de cada reto empieza con la estimación de quien lo escribe y se recalibra con datos reales si quien juega comparte sus datos de uso (ver [§7.3](#73-métricas-para-mejorar-el-juego)). El ajuste automático «Ajustar las cerraduras a mi ritmo» solo cambia qué variante sale, nunca qué se aprende (canon d.9).
 
 ### 6.6 Adaptación cuando alguien falla mucho (y cuando va sobrado)
 
 | Señal | Respuesta del juego | Mensaje (ejemplo) |
 |-------|---------------------|-------------------|
 | 2 fallos seguidos en el mismo concepto | **Refuerzo de Reme:** lámina del concepto con el código del reto, un ejemplo resuelto y un reto de completar, sin alarma. | «Reme se sienta a tu lado: "A mí también me costó. Vamos a verlo en la lámina".» |
-| 3 fallos seguidos en la sesión (de cualquier concepto) | Siguiente reto de nivel N1 del concepto más débil; se sugiere una pausa. | «Vamos a bajar una marcha. Un golpe fácil y seguimos.» |
-| Precisión < 50 % en los últimos 10 retos del capítulo | Se ofrece volver al briefing y se activa el **modo práctica** (sin alarma ni botín) hasta 3 aciertos seguidos. | «Este capítulo es duro para todo el mundo. ¿Repasamos el plan?» |
-| El mismo distractor elegido 2 o más veces en retos distintos | **Concepción errónea detectada:** se programa un par de contraste específico y se anota en el cuaderno. | «Ojo: dos veces has supuesto que un `String` se copia al asignarlo.» |
-| Más de 3 minutos sin responder | Se ofrece el estetoscopio sin coste (una vez por reto). | «¿Te ayudo a escuchar la cerradura? Esta vez no cuesta nada.» |
-| Pistas en más del 50 % de los retos de un golpe | Se sugiere el briefing; no hay penalización extra. | «Las pistas están para usarlas. Si quieres, repasamos antes el plan.» |
-| Precisión > 90 % sin pistas en los 2 primeros golpes | Se ofrece el **examen de acceso** (5 retos N3) para ir directo al jefe. | «Vas sobrado. ¿Te atreves con el examen de acceso?» |
-| Más de 7 días sin jugar | Al volver: «puesta al día» de 5 retos de los conceptos con más polvo. Nunca culpa. | «Bienvenido de vuelta. Quitemos un poco de polvo.» |
+| Tercer piloto en una caja (alarma general) | Reme ofrece **«Bajar una marcha»**: terminar la caja sin alarmas y con ruedas más guiadas (botín al 50 %); se sugiere una pausa (canon b.5). | «Vamos a bajar una marcha. Ruedas más guiadas y seguimos.» |
+| Precisión < 50 % en los últimos 10 retos del capítulo | Se ofrece volver al plan del Jefe y se activa el **modo práctica** (sin alarma ni botín) hasta 3 aciertos seguidos. | «Este capítulo es duro para todo el mundo. ¿Repasamos el plan?» |
+| El mismo distractor elegido 2 o más veces en retos distintos | **Concepción errónea detectada:** se programa un par de contraste específico y se anota en el Cuaderno como «idea a revisar». | «Ojo: dos veces has supuesto que un `String` se copia al asignarlo.» |
+| Más de 3 minutos sin responder | Se ofrece el estetoscopio sin coste (una vez por rueda). | «¿Te ayudo a escuchar la cerradura? Esta vez no cuesta nada.» |
+| Pistas en más del 50 % de las ruedas de una caja | Se sugiere el plan del Jefe; no hay penalización extra. | «Las pistas están para usarlas. Si quieres, repasamos antes el plan.» |
+| Más del 90 % sin pistas en las 2 primeras cajas | Se ofrece el **examen de acceso** (5 ruedas N3; con 4 de 5, directo a la caja del distrito). | «Vas sobrado. ¿Te atreves con el examen de acceso?» |
+| Más de 7 días sin jugar | Al volver: «puesta al día» de 5 ruedas sin alarmas con las llaves más oxidadas. Nunca culpa. | «De vuelta en Herrumbre. Vamos a quitar un poco de óxido.» |
 
 ---
 
@@ -7238,13 +7284,13 @@ Este código está escrito con lo que se enseña en el propio temario (capítulo
 
 | Tipo | Cuándo | Qué es | Efecto |
 |------|--------|--------|--------|
-| **Diagnóstica** (opcional) | Al empezar un capítulo | «Prueba de acceso»: 6-8 retos N2-N3. | Con ≥ 85 %, los conceptos evaluados pasan a la caja 2 y se desbloquea el capítulo siguiente. |
+| **Diagnóstica** (opcional) | Al entrar en una parada sin empezar | «Prueba de acceso»: 8 ruedas N2-N3, sin pistas ni alarmas. | Con 7 de 8, la parada queda **convalidada** y se abre la siguiente (canon d.2, K40). |
 | **Formativa** | Cada reto | Feedback inmediato y Leitner. | No bloquea nada. |
-| **Sumativa** | Final de capítulo | Jefe + «prueba de salida» de 8 retos mezclados N2-N3. | Rango del capítulo (bronce, plata, oro según aciertos limpios), nunca bloqueo. |
+| **Sumativa** | Final de distrito | La caja del distrito (el jefe). No hay prueba de salida [canon K40]; antes, si hay llaves flojas, la revisión del Jefe, que nunca bloquea. | Retira el pestillo. No hay rango por distrito: su papel lo cumple el **pestillo dorado** (todas las llaves del distrito pulidas alguna vez) [canon K38]. |
 | **De retención** | Repasos a ≥ 7 días | Aciertos en cajas 3-5. | Base de la métrica de retención. |
-| **De transferencia** | Escritorio | Jefes T13, encargos del taller, proyecto final. | Medalla «Código real». |
+| **De transferencia** | Escritorio | Jefes T13, encargos del taller, proyecto final. | Insignia «Código real». |
 
-### 7.2 Métricas que ve el jugador («La ficha del ladrón»)
+### 7.2 Métricas que ve el jugador (el expediente)
 
 | Métrica | Definición | Cómo se muestra |
 |---------|------------|-----------------|
@@ -7252,16 +7298,16 @@ Este código está escrito con lo que se enseña en el propio temario (capítulo
 | Precisión al primer intento | Aciertos sin pistas en el primer intento / retos, por capítulo. | Barras horizontales con el valor en texto. |
 | Uso de pistas | % de retos con alguna pista, por herramienta. | Tres cifras con icono. |
 | Retención | Precisión en repasos con intervalo ≥ 7 días. | Cifra y tendencia de las últimas 4 semanas. |
-| Calibración | Precisión cuando marcó «seguro» frente a «no seguro». | Dos cifras lado a lado; mensaje si «seguro» < 80 %. |
-| Concepciones erróneas activas | Distractores elegidos 2+ veces sin corregir después. | Lista en el cuaderno, con enlace al reto de contraste. |
-| Lectura de errores | % de retos de arreglar resueltos sin pistas; en escritorio, compilaciones medianas hasta compilar. | Cifra y logro «Amigo del Escribano». |
+| Calibración | Precisión cuando marcó «Lo sé» frente a «Lo dudo». | Dos cifras lado a lado; mensaje si «Lo sé» < 80 %. |
+| Concepciones erróneas activas | Distractores elegidos 2+ veces sin corregir después. | «Ideas a revisar» en el Cuaderno, con enlace al reto de contraste. |
+| Lectura de errores | % de retos de arreglar resueltos sin pistas; en escritorio, compilaciones medianas hasta compilar. | Cifra e insignia «Con el favor del Escribano». |
 | Transferencia | Jefes de escritorio superados; encargos del taller. | Insignias. |
 
-Reglas de presentación: cada cifra con su texto (no solo color), sin rankings contra otras personas por defecto, y siempre con una acción sugerida («Repasar los 3 conceptos con polvo»). El estilo visual de gráficos lo fija la sección de diseño.
+Reglas de presentación: cada cifra con su texto (no solo color), sin rankings contra otras personas por defecto, y siempre con una acción sugerida («Repasar ahora»: «3 llaves piden repaso. Unos 4 minutos.»). El expediente es la pantalla P19 (Resumen y Diario) [canon K15]. El estilo visual de gráficos lo fija la sección de diseño.
 
 ### 7.3 Métricas para mejorar el juego
 
-Solo con **consentimiento explícito** (opción desactivada por defecto) y de forma anónima y agregada. Sin consentimiento, todo se queda en el dispositivo.
+Solo si quien juega pulsa **«Compartir datos de uso»**: apagado por defecto, una sola pregunta por partida y solo desde los 16 años [usuario U04]. Los datos de uso son hechos del juego sin nombre, pero llevan un número de sesión al azar: son seudónimos y se tratan como datos personales. Nunca llevan lo que se teclea, el alias ni el código. Sin consentimiento, todo se queda en el equipo. Diseño completo en el plan maestro 6.11.6.
 
 | Métrica por reto | Umbral de alarma | Acción |
 |------------------|------------------|--------|
@@ -7281,18 +7327,18 @@ Solo con **consentimiento explícito** (opción desactivada por defecto) y de fo
 
 ### 7.5 Proyecto final: «El golpe del siglo» (Banco Central)
 
-**Rust Book:** cap. 12 (proyecto de línea de comandos) e integración de todo el temario. **Duración:** 4 a 6 horas. **Requisito:** capítulos 10 y 16 completados.
+**Rust Book:** cap. 12 (proyecto de línea de comandos) e integración de todo el temario. **Duración:** 4 a 6 horas. **Requisito:** los 15 pestillos (canon c.4). Las fases se identifican `PF1` a `PF6` (canon a.3).
 
 | Fase | Nombre | Qué se construye | Capítulos que integra | Validación |
 |------|--------|------------------|-----------------------|------------|
 | 1 | La cerradura | `enum Pista { Exacto, Desplazado, Ausente }` con `Display` (`#`, `~`, `.`). | 9, 13 | Pruebas ocultas. |
 | 2 | Las pistas | `evaluar(secreto: &[u8], intento: &[u8]) -> Vec<Pista>`. | 7, 11, 16 | Pruebas ocultas + pruebas propias (≥ 4). |
-| 3 | La entrada | `leer_combinacion` con su *enum* de errores (jefe J12). | 12 | Pruebas ocultas. |
+| 3 | La entrada | `leer_combinacion` con su *enum* de errores (caja del distrito `J12`). | 12 | Pruebas ocultas. |
 | 4 | La caja | `struct Caja` con historial, intentos y `probar(&mut self, ...) -> Result<Vec<Pista>, ErrorCaja>`. | 8, 12 | Pruebas ocultas. |
-| 5 | El chivato | Programa de línea de comandos que busca palabras en la radio de la policía: argumentos, lectura de archivo, variable de entorno `IGNORAR_MAYUSCULAS`, errores por `stderr` y código de salida. | 12 del libro, 10, 12, 14, 16 | Pruebas de integración que ejecutan el binario. |
-| 6 | El gran golpe | **Tu cerradura dentro del juego:** el juego ejecuta tu programa como subproceso (una línea por intento: `<secreto> <intento>`; respuesta: las pistas o `ERROR <motivo>`) y juega el atraco al Banco Central con ella. Si tu cerradura responde distinto que la del Jefe, salta la alarma y se muestra el caso. | Todo | Partida completa sin discrepancias; límites de tiempo por línea. |
+| 5 | El chivato | Programa de línea de comandos que busca palabras en la radio de la policía: argumentos, lectura de archivo, variable de entorno `IGNORAR_MAYUSCULAS`, errores por `stderr` y código de salida. | 12 del libro, 10, 12, 14, 16 | Pruebas de integración que ejecutan el programa en el *sandbox* del taller: solo recibe una carpeta temporal y una variable de entorno fijada por el arnés [canon K43]. |
+| 6 | El gran golpe | **Tu cerradura dentro del juego:** el juego ejecuta tu programa como módulo WASM en el *sandbox* del taller, con la entrada y la salida por tuberías [canon K43; se confirma en el *spike* S10] (una línea por intento: `<secreto> <intento>`; respuesta: las pistas o `ERROR <motivo>`) y juega el atraco al Banco Central con ella. Si tu cerradura responde distinto que la del Jefe, salta la alarma y se muestra el caso. | Todo | Partida completa sin discrepancias; límites de tiempo por línea. |
 
-**Versión web:** «golpe guiado» con *parsons*, huecos y predicciones para cada fase, y el atraco final jugado con la cerradura de referencia. Diploma «Graduado» (web) o «Graduado con código real» (escritorio).
+**Versión web:** versión guiada con *parsons*, huecos y predicciones para cada fase, y el atraco final jugado con la cerradura de referencia. No hay diploma: el final da el **rango 12** e insignia «El golpe del siglo» (web y escritorio); escribir y compilar tu propia cerradura en escritorio da además «La siguiente caja» [canon K80].
 
 **Referencia de las fases 1 y 2 (verificada):**
 
@@ -7469,9 +7515,9 @@ Error de la aplicación: El sistema no puede encontrar el archivo especificado. 
 
 La última línea es un buen momento pedagógico: el mensaje del sistema operativo sale **en español** porque lo genera Windows, mientras que los de la biblioteca estándar de Rust (como `ParseIntError`) salen en inglés. En PowerShell la variable de entorno se pone con `$env:IGNORAR_MAYUSCULAS=1` (el Rust Book lo explica en 12.5).
 
-**Rúbrica del proyecto (escritorio):**
+**Rúbrica del proyecto (escritorio)**, con los metales de las insignias (latón, plata y pan de oro) [canon K38]:
 
-| Criterio | Bronce | Plata | Oro |
+| Criterio | Latón | Plata | Pan de oro |
 |----------|--------|-------|-----|
 | Funciona | Pasan las pruebas ocultas de las fases 1-4 | Y la fase 5 | Y el gran golpe sin discrepancias |
 | Pruebas propias | ≥ 4 | ≥ 8, con casos límite (vacío, repetidos, tildes) | Además descubren las chapuzas del Palanca |
@@ -7512,7 +7558,7 @@ Las 14 etapas son programas completos y jugables con RETOS y PISTAS en sus comen
 
 **Botones** (cada uno dice lo que hace):
 
-- «Ejecutar la etapa» (`cargo run --example etapaNN_...`, con la salida en un panel de terminal integrado).
+- «Compilar y probar» (compila la etapa y la ejecuta, con la salida en un panel de terminal integrado; es el verbo canónico del taller, canon b.9, que sustituye a «Ejecutar la etapa»).
 - «Pasar las pruebas» (`cargo test --example ...`, etapas 11 a 14), con el panel del ensayo del capítulo 15.
 - «Abrir en mi editor» (VS Code si está instalado; si no, el editor del sistema). Se recomienda la extensión rust-analyzer, como dice el README.
 - «Restaurar el original».
@@ -7529,7 +7575,7 @@ Las 14 etapas son programas completos y jugables con RETOS y PISTAS en sus comen
 | Pruebas | Etapas 11-14 | `cargo test --example` pasa | Por implementar |
 | Manual | Retos abiertos («mejora el juego») | Casilla «Lo he hecho»; no cuenta para el dominio | — |
 
-Los cuatro «Sí» se comprobaron con rustc 1.100 sobre una **copia** del proyecto en una carpeta temporal, compilando sin red (`--offline`): la *crate* `rand` 0.9.5 ya estaba en la caché local de Cargo. En una instalación limpia, la primera compilación de las etapas 05 en adelante descarga `rand`; el instalador del juego debería dejarla preparada (por ejemplo con `cargo fetch`) para que el taller funcione sin conexión.
+Los cuatro «Sí» se comprobaron con rustc 1.100 sobre una **copia** del proyecto en una carpeta temporal, compilando sin red (`--offline`): la *crate* `rand` 0.9.5 ya estaba en la caché local de Cargo. En una instalación limpia, la primera compilación de las etapas 05 en adelante descarga `rand`; el instalador del juego debería dejarla preparada (por ejemplo con `cargo fetch`) para que el taller funcione sin conexión. **Pendiente [usuario U12]:** el canon recomienda otra vía, compilar las etapas a WASM sin red cambiando `rand` por un módulo `azar` en la copia del jugador, porque compilar `rand` exige las Build Tools (K82); se decide tras el *spike* S10.
 
 **Recorrido recomendado tras cada capítulo:** 1) el encargo del taller, 2) los ejercicios de Rustlings equivalentes, 3) la lectura opcional del capítulo del libro.
 
@@ -7576,8 +7622,8 @@ Los cuatro «Sí» se comprobaron con rustc 1.100 sobre una **copia** del proyec
 ### 9.1 Qué se ha verificado en este documento
 
 - **Entorno:** rustc 1.100.0 (0ef1bc386 2026-11-09) y cargo 1.100.0, edition 2024, Windows 11, en una carpeta temporal fuera del repositorio.
-- **Método:** cada bloque `rust` del documento lleva una marca invisible (`<!-- rustc: ... -->`). Un script (apéndice C) extrae los bloques, los compila uno a uno como `src/main.rs` de un *crate* llamado `golpe`, los ejecuta si compilan y comprueba: que compila o no; los códigos de error esperados; que entra en pánico cuando debe; que las pruebas pasan o fallan; que la salida coincide **exactamente** con el bloque «salida»; y que cada línea de los informes del Escribano citados aparece en la salida real de rustc.
-- **Resultado:** **166 bloques Rust compilados y comprobados, 0 fallos.** Coinciden con lo que produce rustc 1.100: 72 salidas exactas, 64 informes de error o avisos (línea a línea) y 10 pánicos. Las 8 plantillas con huecos (marca `skip`) se verifican a través de su versión rellena. El documento contiene 123 retos de ejemplo (entre 6 y 10 por capítulo), 16 jefes y 3 programas de referencia (sistema de dominio y proyecto final), y cita 30 códigos de error distintos.
+- **Método:** cada bloque `rust` del documento lleva una marca invisible (`<!-- rustc: ... -->`). Un script (apéndice C) extrae los bloques, los compila uno a uno como `src/main.rs` de un *crate* llamado `golpe`, los ejecuta si compilan y comprueba: que compila o no; los códigos de error esperados; que entra en pánico cuando debe; que las pruebas pasan o fallan; que la salida coincide **exactamente** con el bloque «salida»; y que cada línea de los mensajes de error citados (los de las fichas del Escribano) aparece en la salida real de rustc.
+- **Resultado:** **166 bloques Rust compilados y comprobados, 0 fallos.** Coinciden con lo que produce rustc 1.100: 72 salidas exactas, 64 mensajes de error o avisos (línea a línea) y 10 pánicos. Las 8 plantillas con huecos (marca `skip`) se verifican a través de su versión rellena. El documento contiene 123 retos de ejemplo (entre 6 y 10 por capítulo), 16 jefes y 3 programas de referencia (sistema de dominio y proyecto final), y cita 30 códigos de error distintos.
 - **Verificado aparte:** el error de `mod tienda;` (dos archivos reales), el mensaje de `cargo build` para `rand` sin declarar, el comportamiento de `250u8 + 10` con `rustc -O` (imprime `4`), el orden variable del `HashMap` (tres ejecuciones, tres órdenes), la ejecución de «El chivato» con argumentos y variable de entorno, y los sabotajes del taller sobre una copia de las etapas 01 y 07.
 
 ### 9.2 Marcas de verificación
@@ -7591,14 +7637,14 @@ Los cuatro «Sí» se comprobaron con rustc 1.100 sobre una **copia** del proyec
 | `rustc: test-ok ID` / `test-fail ID` | Con `--test`: todas las pruebas pasan / alguna falla. |
 | `rustc: test-E0425 ID` | Con `--test`: no compila con ese código. |
 | `rustc: skip` | Plantilla con huecos; se verifica su versión rellena. |
-| `salida ID`, `panico ID`, `error ID` | El bloque `text` siguiente es la salida, el pánico o el informe esperado del bloque `ID`. |
+| `salida ID`, `panico ID`, `error ID` | El bloque `text` siguiente es la salida, el pánico o el mensaje de error esperado del bloque `ID`. |
 
 ### 9.3 Proceso propuesto para el banco de retos del juego
 
-1. **Cada reto es un archivo de datos** (formato en el apéndice A) con su código y el resultado esperado.
-2. **Toolchain fijada** por versión del juego (`rust-toolchain.toml` en la herramienta de verificación), para que todos los mensajes coincidan con lo que ve el jugador... con un matiz: el jugador puede tener otra versión de Rust. El Escribano avisa: «Este informe es de rustc 1.100; en tu versión puede cambiar alguna palabra».
+1. **Cada reto es un archivo de datos** (formato del motor, resumido en el apéndice A) con su código y el resultado esperado.
+2. **Toolchain fijada** por versión del juego (`rust-toolchain.toml` en la herramienta de verificación), para que todos los mensajes coincidan con lo que ve el jugador... con un matiz: el jugador puede tener otra versión de Rust. El Escribano avisa: «Esta ficha es de rustc 1.100; en su versión puede cambiar alguna palabra».
 3. **CI en cada cambio** del banco de retos: compila el código del reto, cada respuesta aceptada de los huecos (debe compilar y dar la salida esperada), cada respuesta incorrecta conocida (debe fallar o dar otra salida), cada orden aceptado de los *parsons* y cada arreglo aceptado de «arreglar el error». Si algo no coincide, el CI falla.
-4. **Actualización de Rust** (propuesta: trimestral): se cambia la toolchain, el CI regenera los informes, y una persona revisa las diferencias antes de aceptarlas. Ejemplos de cambios reales entre versiones que este documento ya refleja: el identificador de hilo en los pánicos (`thread 'main' (11652) panicked at ...`) y el formato del pánico de UTF-8 (`end byte index 1 is not a char boundary; it is inside 'Ñ' (bytes 0..2 of string)`). Los tutoriales antiguos muestran versiones distintas de estos mensajes.
+4. **Actualización de Rust** (propuesta: trimestral): se cambia la toolchain, el CI regenera los mensajes guardados (las instantáneas del motor), y una persona revisa las diferencias antes de aceptarlas. Ejemplos de cambios reales entre versiones que este documento ya refleja: el identificador de hilo en los pánicos (`thread 'main' (11652) panicked at ...`) y el formato del pánico de UTF-8 (`end byte index 1 is not a char boundary; it is inside 'Ñ' (bytes 0..2 of string)`). Los tutoriales antiguos muestran versiones distintas de estos mensajes.
 5. **Traducciones del Escribano:** una plantilla revisada a mano por cada código de error del temario (≈ 45 códigos), con huecos para los nombres que extrae del mensaje (`` `plano` ``, `` `String` ``). Si llega un error sin plantilla, se muestra el original con la anatomía general del §1.4.
 
 ---
@@ -7607,38 +7653,38 @@ Los cuatro «Sí» se comprobaron con rustc 1.100 sobre una **copia** del proyec
 
 | Riesgo | Impacto | Mitigación |
 |--------|---------|------------|
-| Volumen de contenido (≈ 575 retos con feedback por distractor y 3 pistas) | Alto | MVP con capítulos 0 a 6 (≈ 225 retos, el núcleo diferencial de Rust); plantillas paramétricas para retos de predecir y elegir el tipo; el CI acelera la revisión. |
+| Volumen de contenido (557 retos con feedback por distractor y 3 pistas [canon K25; usuario FP12, K97]) | Alto | MVP con las paradas 0 a 2 [usuario U03] y alfa con las paradas 0 a 6 (capítulos 0 a 7, 257 retos, el núcleo diferencial de Rust) [canon K29]; plantillas paramétricas para retos de predecir y elegir el tipo; el CI acelera la revisión. |
 | Respuestas válidas no previstas en la web | Medio | Formatos con paleta en N1; listas de respuestas ampliables; reclamación con verificación en CI. |
 | Los mensajes de rustc cambian entre versiones | Medio | Toolchain fijada + CI + revisión trimestral (§9.3). |
 | Traducciones del Escribano incorrectas | Medio | Plantillas revisadas a mano; el original siempre visible al lado. |
 | Capítulos 5, 6 y 14 son una barrera para principiantes | Alto | Lámina de la consigna, pares de contraste, refuerzo de Reme, modo práctica sin alarma. |
 | Animaciones complejas poco accesibles | Medio | Versión de fotogramas fijos y descripción textual paso a paso. |
-| Motivación a largo plazo | Medio | Repaso diario corto, racha flexible, proyecto final que se enchufa al juego. |
+| Motivación a largo plazo | Medio | Repaso diario corto, «noches trabajadas» (un total que nunca baja [canon K36]), proyecto final que se enchufa al juego. |
 | El taller depende de tener Rust instalado | Medio | Detectarlo al iniciar y guiar la instalación con `rustup`; en la web no hace falta. |
 
-**Preguntas para decidir con el usuario:**
+**Preguntas para decidir con el usuario** (estado según el canon 1.2):
 
-1. ¿Se confirman los nombres y el vocabulario de la dirección creativa tal como los usa este documento, y la propuesta de §4.2 para el remate de la chuleta?
-2. ¿Se activa la telemetría anónima **opcional** para mejorar los retos, o todo queda siempre en local?
-3. ¿El MVP cubre los capítulos 0 a 6 y el resto se publica por entregas?
-4. ¿Se planifica una temporada 2 (Rust Book 15 a 21: `Box`/`Rc`/`RefCell`, hilos, *async*)?
-5. ¿Se crea en el futuro una etapa nueva de `examples/` para *lifetimes* (capítulo 14)?
+1. ¿Se confirman los nombres y el vocabulario de la dirección creativa, y la propuesta de §4.2 para el remate de la chuleta? **Resuelta:** nombres del canon (glosario b) y sin remate (K32).
+2. ¿Se activan datos de uso **opcionales** para mejorar los retos, o todo queda siempre en local? **Decidida [usuario U04]:** datos de uso opcionales, apagados por defecto (plan maestro 6.11.6); la partida sigue solo en el equipo.
+3. ¿El MVP cubre los capítulos 0 a 6 y el resto se publica por entregas? **Decidida [usuario U03]:** el MVP son las paradas 0 a 2; las paradas 0 a 6 son la alfa (K29).
+4. ¿Se planifica una temporada 2 (Rust Book 15 a 21: `Box`/`Rc`/`RefCell`, hilos, *async*)? **Pendiente [usuario U19]**; recomendación: planificarla tras la 1.0 (canon c.5).
+5. ¿Se crea en el futuro una etapa nueva de `examples/` para *lifetimes* (capítulo 14)? **Pendiente [usuario U14]**; recomendación: no en la v1.
 
 ---
 
 ## Apéndice A. Formato de datos de un reto
 
-Propuesta en TOML (legible y fácil de editar a mano). Ejemplo con R05.1:
+**El formato canónico es el del motor** (`motor-de-retos-y-contenido.md` §1): cada distrito vive en `contenido/distritos/05-el-puerto/`, con un `distrito.toml` que describe sus cajas, ranuras y variantes, y un archivo TOML por reto en `retos/` [canon K74]. La referencia campo a campo está en motor §1.7 a §1.12; aquí solo se muestra un ejemplo completo con R05.1, ya en ese formato. La propuesta original de este apéndice (con un campo `remate` en la chuleta y la metáfora del «almacén») queda sustituida (K32, K05).
 
 ```toml
+# contenido/distritos/05-el-puerto/retos/R05.1-el-plano-que-cambio-de-manos.toml
 id = "R05.1"
-capitulo = 5
 tipo = "compila"            # T03
-nivel = 2
-conceptos = ["C05.4", "C05.3"]
 titulo = "El plano que cambió de manos"
-plataformas = ["web", "escritorio"]
-enunciado = "¿Compila este programa? Si no, ¿por qué?"
+nivel = "N2"
+conceptos = ["C05.4", "C05.3"]   # el primero es el principal (actualiza su caja de Leitner)
+estado = "revisado"
+enunciado = "¿Compila este programa?"
 codigo = '''
 fn main() {
     let plano = String::from("Banco Central, planta 2");
@@ -7646,40 +7692,68 @@ fn main() {
     println!("{plano}");
 }
 '''
+guion = "G05-mover-string"  # la lámina de la consigna con este mismo código
+libro = "4.1"
+explicacion = """
+Un `String` guarda sus letras en la consigna (el montículo). `let copia = plano;` no copia las
+letras: entrega la **llave** (la propiedad) a `copia`, y `plano` se queda con el gancho vacío. Un
+valor solo tiene un dueño. Arreglo: usa `copia`, o `plano.clone()` si de verdad necesitas dos.
+"""
 
-[verificacion]              # lo comprueba el CI con la toolchain fijada
-compila = false
-codigos_error = ["E0382"]
-informe = "informes/R05.1.txt"   # generado por el CI y revisado por una persona
+[verificacion]              # lo comprueba la CI con la toolchain fijada
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 4 }]
+avisos = ["unused_variables"]
 
-[respuesta]
-compila = false
-motivo = "movido"
-linea = 4
+[[pistas]]
+herramienta = "estetoscopio"
+texto = "Esto va de **dueños**. ¿Cuántos dueños puede tener un valor a la vez?"
 
-[[distractores]]
-texto = "Compila e imprime el plano"
-concepcion_erronea = "asignar-copia-siempre"
-concepto = "C05.4"
-feedback = "Así funciona con números. Un String no se copia: se mueve."
+[[pistas]]
+herramienta = "rayos_x"
+texto = "Sigue a `plano`: ¿qué le pasa en la línea 3? ¿Quién tiene la llave en la línea 4?"
+lineas = [3, 4]
 
-[[distractores]]
-texto = "Compila e imprime una línea vacía"
-concepcion_erronea = "movido-queda-vacio"
-concepto = "C05.4"
-feedback = "Tras moverse, el valor no queda vacío: el compilador no deja ni leerlo."
+[[pistas]]
+herramienta = "chuleta"     # un caso parecido, no igual; nunca la solución ni opciones descartadas
+texto = "Un caso parecido que sí compila: después de entregar la llave, se usa al nuevo dueño."
+codigo = '''
+fn main() {
+    let llave = String::from("taquilla 8");
+    let bolsillo = llave;
+    println!("{bolsillo}");
+}
+'''
+salida = '''
+taquilla 8
+'''
 
-[pistas]
-estetoscopio = "¿Cuántos dueños puede tener un valor?"
-rayos_x = { lineas = [3], lamina = "consigna", paso = 2 }
-chuleta = { ejemplo = "chuletas/mover-string.toml", remate = "Usa `copia`, o `plano.clone()` si de verdad necesitas dos." }
+[compila]
+pide_linea = false          # en N3 se pide además la línea de la marca ^^^
 
-[explicacion]
-texto = "Un String guarda sus letras en el almacén..."
-lamina = { escena = "consigna", pasos = ["crear", "mover", "usar-movido"] }
+[[compila.motivos]]
+texto = "El `String` se movió de `plano` a `copia`"
+correcto = true
+
+[[compila.motivos]]
+texto = "`copia` no se usa en ningún sitio"
+malentendido = "aviso-es-error"
+feedback = "Tiene sentido: `rustc` avisa de que `copia` no se usa. Pero un aviso es una nota al margen y no impide compilar; el error es otro."
+
+[[compila.salidas]]
+salida = '''
+Banco Central, planta 2
+'''
+malentendido = "asignar-copia-siempre"
+feedback = "Tiene sentido: con números funcionaría así. Pero un `String` no se fotocopia al asignarlo: se mueve."
+
+[[compila.salidas]]
+salida = "\n"
+malentendido = "movido-queda-vacio"
+feedback = "Tras moverse, el valor no se queda vacío: el Escribano no deja ni leerlo."
 ```
 
-Para un hueco (T04), además: `respuestas_aceptadas = ["-> u32"]`, `incorrectas_conocidas = [{ texto = "n * 3;", feedback = "..." }]`; el CI compila cada una sustituyendo el hueco.
+Para un hueco (T04), la tabla `[hueco]` lleva sus huecos (`[[hueco.huecos]]`) con las respuestas aceptadas y las incorrectas conocidas, cada una con su `feedback`; la CI compila cada una sustituyendo el marcador `@@id@@` del código (motor §1.12). El código de la chuleta del ejemplo se compiló con `rustc` 1.100 e imprime `taquilla 8`; el del reto da E0382 en la línea 4 y el aviso `unused_variables` [verificado].
 
 ---
 

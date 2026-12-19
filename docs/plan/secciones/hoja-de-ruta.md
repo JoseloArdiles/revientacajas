@@ -1,5 +1,21 @@
 # Hoja de ruta: de los spikes a la 1.0 (y lo que viene después)
 
+> Ajustada al canon 1.2 el 18-12-2026 (tarea FP3).
+>
+> **Para fechas, esfuerzo, riesgos y la Fase P manda el capítulo 7 del plan maestro**
+> (`docs/PLAN_MAESTRO.md`, versión 1.2). Esta sección se escribió antes del canon y de tus
+> decisiones U01 a U06: su calendario, sus hitos, sus costes y su registro de riesgos quedaron
+> superados por ese capítulo, que ya incluye lo que añaden los datos de uso [usuario U04] y la
+> publicación en el dominio principal [usuario U05]. Aquí se conserva como detalle y como
+> razonamiento; donde una fecha o una cifra contradice de forma visible el plan maestro, se marca
+> **[superado]** con el apartado que manda. Los datos de uso los rigen el plan 6.11.6 y 4.11.8, y
+> el dominio, el plan 6.11.5.
+>
+> **Identificadores** (canon a.3, K91): las decisiones del usuario pasan de `Dn` a `U01`-`U19`
+> (equivalencias en §10); las tareas de la Fase P, de `Pn` a `FPn`; la gravedad de los defectos, de
+> `P1`-`P4` a `G1`-`G4`; las pantallas usan los identificadores y las rutas del canon (b.8, K26 y
+> K27); los recorridos de extremo a extremo conservan `R1` a `R18` porque son los del plan 7.6.4.
+
 > Anexo de detalle del plan maestro. En caso de conflicto mandan docs/PLAN_MAESTRO.md y docs/plan/canon.md.
 
 > Sección del plan maestro de **Revientacajas: el golpe del siglo**, el videojuego para aprender
@@ -24,7 +40,7 @@
 > **Marcas:** **[verificado]** = comprobado en esta sesión (fuente o comando citado en §13);
 > **[estimación]** = cálculo o juicio de esta jefatura; **[de arquitectura]**, **[de dirección]**,
 > **[del temario]** = tomado de esa sección; **[spike Sn]** = se resuelve en ese spike;
-> **[decisión Dn]** = depende de una decisión pendiente del usuario (§10).
+> **[decisión Unn]** = depende de una decisión del usuario (§10; antes `Dn`).
 
 ---
 
@@ -54,30 +70,30 @@ ha programado puede jugar, y con esa persona jugándolo. Nada se da por bueno po
 se da por bueno cuando enseña bien, se ve bien, se oye bien y se puede usar con teclado y lector
 de pantalla.
 
-| Hito | Versión | Nombre | Qué existe al terminarlo | Fecha objetivo [estimación] | Rango probable |
+| Hito | Versión | Nombre | Qué existe al terminarlo | Fecha objetivo [estimación; optimista, sin colchón, K89] | Rango probable |
 |---|---|---|---|---|---|
-| **H-P** | — | Preparación | Decisiones bloqueantes tomadas, nombres unificados entre secciones, licencia elegida, repositorio consolidado | 8-01-2027 | ±1 semana |
-| **H0** | `v0.0.x` (prototipos) | Fase 0: spikes S1-S11 | Datos medidos que confirman (o reabren) la ADR-001 | 5-02-2027 | 3 a 6 semanas tras H-P |
-| **H1a** | `v0.1.0-pre.1` (interno) | «La consigna» | El prólogo completo jugable de principio a fin, con arte provisional | 26-03-2027 | marzo-abril 2027 |
-| **H1** | `v0.1.0` | MVP «La primera noche» | Prólogo + Barrio de los Casilleros + Mercado de Pesos y Medidas, con arte y sonido del MVP, en la web de vista previa; primera ronda con principiantes | 28-05-2027 | abril-julio 2027 |
-| **H2** | `v0.2.0` | Alfa «El Puerto» | Distritos 3 a 6 (funciones, control de flujo, propiedad, préstamos y *slices*), motor didáctico completo, escritorio con taller, la web nueva pasa al dominio principal | 29-10-2027 | septiembre 2027-enero 2028 |
+| **H-P** | — | Preparación | Decisiones bloqueantes tomadas (U01 a U06, el 16-12-2026), canon aplicado, licencia, repositorio consolidado y la parte legal de los datos de uso (FP15) | 8-01-2027 | ±1 semana |
+| **H0** | `v0.0.x` (prototipos) | Fase 0: spikes S1-S12 (S12: datos de uso [usuario U04]) | Datos medidos que confirman (o reabren) la ADR-001 | 5-02-2027 | 3 a 6 semanas tras H-P |
+| **H1a** | `v0.1.0-pre.1` (interno) | «La consigna» | El prólogo completo jugable de principio a fin, con arte provisional; solo en local, en tu equipo [usuario FP14]; el modo clásico responde también en `revientacajas-terminal.joseardiles.online` [usuario U05] | 26-03-2027 | marzo-abril 2027 |
+| **H1** | `v0.1.0` | MVP «La primera noche» | Prólogo + Barrio de los Casilleros + Mercado de Pesos y Medidas, con arte y sonido del MVP, publicado en `revientacajas.joseardiles.online` [usuario U05; antes, «en la web de vista previa»]; primera ronda con principiantes | 28-05-2027 | [superado: plan 7.2.4; canon d.18] |
+| **H2** | `v0.2.0` | Alfa «El Puerto» | Distritos 3 a 6 (funciones, control de flujo, propiedad, préstamos y *slices*), motor didáctico completo, escritorio con taller (el paso al dominio principal se adelantó a H1 [usuario U05]) | 29-10-2027 | septiembre 2027-enero 2028 |
 | **H3** | `v0.3` a `v0.6` | Beta por entregas | v0.3, distritos 7-9; v0.4, distritos 10-12; v0.5, distritos 13-15; v0.6, Banco Central, giro y epílogo. Al cerrar la v0.6 el juego está completo | v0.6: 29-09-2028 | junio 2028-febrero 2029 |
 | **H4** | `v0.9.0` | Candidata | Contenido y textos congelados, auditorías de accesibilidad y rendimiento, cuarta ronda con principiantes | 24-11-2028 | |
-| **H5** | `v1.0.0` | 1.0 | Publicación de la web y del instalador de Windows | 15-12-2028 | junio 2028 (con la «1.0 esencial») a mediados de 2029 |
+| **H5** | `v1.0.0` | 1.0 | Publicación de la web y del instalador de Windows | 15-12-2028 (fecha razonable de la «1.0 esencial», K89) | [superado: canon d.18; la 1.0 completa, P50 finales de mayo y P80 principios de noviembre de 2029] |
 | **H6** | `v1.x`, `v2.0` | Expansión | Temporada 2 (`Box`/`Rc`/`RefCell`, hilos, `async`), taller 3D, firma de código, macOS y Linux | 2029 en adelante | |
 
 **Cifras clave [estimación]:**
 
 | Medida | Valor |
 |---|---|
-| Tamaño total del trabajo hasta la 1.0 | **580 a 990 jornadas-persona** (JP, de 6 h) |
-| Tiempo del propio usuario (decidir, revisar, jugar, arte, pruebas) | **1.500 a 2.600 h** |
-| Con 20 h/semana del usuario y agentes en paralelo | 1.0 completa hacia **diciembre de 2028**; «1.0 esencial» hacia **junio de 2028** |
-| Contenido evaluable | 555 retos de capítulo + 17 cajas de distrito + proyecto final en 6 fases (≈ 575 piezas, como dice el temario) |
+| Tamaño total del trabajo hasta la 1.0 | **580 a 990 jornadas-persona** (JP, de 6 h) [superado: plan 7.5.2, que suma U04 y U05] |
+| Tiempo del propio usuario (decidir, revisar, jugar, arte, pruebas) | **1.500 a 2.600 h** [superado: plan 7.2 y 7.5.2] |
+| Con 20 h/semana del usuario y agentes en paralelo | [superado, K89: diciembre de 2028 es la fecha de la «1.0 esencial»; la 1.0 completa llega en 2029 (canon d.18)] |
+| Contenido evaluable | 557 retos de capítulo + 17 cajas del distrito + proyecto final en 6 fases = **580 piezas** (K25; antes «≈ 575»; 555 y 578 hasta K97, cerrado [usuario FP12]) |
 | Láminas didácticas | 20 (L00 a L19) + 4 minijuegos |
-| Pantallas | 22 (P01 a P22) |
-| Insignias | 10 en el MVP, 40 en la 1.0 |
-| Coste en dinero imprescindible | **0 €** (todo en niveles gratuitos; el dominio ya lo paga el usuario) |
+| Pantallas | **32 de UX + 4 del canon** (P01 a P36), más las variantes P08.17 a P08.19 y, por U04, P37 y P38 (canon b.8; K26). Los 22 identificadores antiguos de esta hoja de ruta dejan de usarse |
+| Insignias | **3** en H1a, **12** en el MVP, **40** en la alfa y **118** en la 1.0 (canon d.11; K47) |
+| Coste en dinero imprescindible | **0 €** (todo en niveles gratuitos; el dominio ya lo paga el usuario). Con U04, quizá una consulta legal y un representante en la UE de pago [sin verificar] (canon e.8; plan 6.11.6) |
 
 **Las tres ideas que sostienen este plan:**
 
@@ -85,7 +101,8 @@ de pantalla.
    y no coinciden en cosas que el jugador verá en cada pantalla (el Escribano o el Perito, 15 o
    16 distritos, las pistas, «oxidada» o «con polvo», el taller con `rustc` o con `cargo test`).
    La Fase P lo resuelve en unas tres semanas, con las fiestas en medio (§2). Sin eso, cada agente escribiría contenido
-   contradictorio.
+   contradictorio. **Hecho:** el canon (`docs/plan/canon.md`) fija una sola respuesta para cada
+   caso; esta tarea (FP3) lo aplica a las secciones.
 2. **El cuello de botella no es el código: es el contenido y el tiempo de revisión del usuario.**
    El plan lo protege así: la verdad técnica la decide la CI con el `rustc` real; los agentes
    redactan; el usuario revisa la **claridad** (al estar aprendiendo, es el revisor ideal: si él
@@ -122,7 +139,7 @@ de pantalla.
 | Área | Parte del tamaño (JP) que consume tiempo del usuario | Por qué |
 |---|---|---|
 | Código (núcleo, app, visualizaciones, escritorio, web, CI, documentación) | 25 a 35 % | Revisar PR, probar en su equipo, decidir cuando hay alternativas |
-| Contenido (retos, briefings, guiones, diálogos) | 40 a 50 % | Leer cada reto como principiante, marcar lo que no se entiende, aprobar el tono |
+| Contenido (retos, planes del Jefe, guiones, diálogos) | 40 a 50 % | Leer cada reto como principiante, marcar lo que no se entiende, aprobar el tono |
 | Arte 2D y 3D | 40 a 60 % (100 % si dibuja él los personajes) | Dirección de arte: aprobar, pedir cambios, retocar |
 | Audio | 40 a 60 % (100 % en la grabación propia) | Grabar foley, escuchar, aprobar mezcla |
 | Accesibilidad manual, QA manual y pilotos | 80 a 100 % | Son tareas presenciales o de juicio |
@@ -130,8 +147,10 @@ de pantalla.
 
 ### 1.4 Escenarios de dedicación
 
-El calendario depende de cuántas horas por semana dedique el usuario **[decisión D2]**. Desde
-el 11-01-2027 (inicio de la Fase 0):
+El calendario depende de cuántas horas por semana dedique el usuario: **decidido, 20 h** [usuario
+U02]. Desde el 11-01-2027 (inicio de la Fase 0). **[Superado:** los escenarios vigentes, con P50 y
+P80, están en el plan 7.2.4; las fechas de esta tabla no llevan las 4 semanas al año sin trabajo
+ni lo que añaden U04 y U05.**]**
 
 | Escenario | Horas/semana del usuario | 1.0 completa (1.500-2.600 h) | 1.0 esencial (1.100-1.850 h) | Recomendación |
 |---|---|---|---|---|
@@ -143,10 +162,10 @@ el 11-01-2027 (inicio de la Fase 0):
 
 | Hito | Horas del usuario | Lo que más pesa |
 |---|---|---|
-| H-P | 15-30 | Decisiones D1-D8 y D18, consolidar el repositorio |
+| H-P | 15-30 | Decisiones U01 a U06 (tomadas el 16-12-2026), consolidar el repositorio |
 | H0 | 40-70 | Activar Windows Sandbox (S2), mirar y medir los prototipos, decidir |
 | H1a | 60-100 | Revisar el prólogo, primeras pruebas de tono |
-| H1 | 170-290 | 63+ retos, arte del MVP, grabación de foley, ronda 1 |
+| H1 | 170-290 | 73 retos [usuario FP12, K97; antes «63+»], arte del MVP, grabación de foley, ronda 1 |
 | H2 | 400-660 | 190 retos del núcleo de Rust, láminas de memoria, taller, ronda 2 |
 | v0.3 | 190-330 | 100 retos, láminas de *structs*, *enums* y módulos |
 | v0.4 | 190-330 | 110 retos, colecciones, errores, *traits* |
@@ -158,15 +177,15 @@ el 11-01-2027 (inicio de la Fase 0):
 
 ### 1.5 La «1.0 esencial»: palancas para proteger la fecha
 
-Si al cerrar la **v0.4** la velocidad medida apunta a una 1.0 más allá de lo que el usuario está
-dispuesto a esperar, se activan estas palancas **[decisión D9]**. Ninguna toca la veracidad, la
+Si al cerrar **H2** (antes decía la v0.4; K89) la velocidad medida apunta a una 1.0 más allá de lo
+que el usuario está dispuesto a esperar, se activan estas palancas **[decisión U07]**. Ninguna toca la veracidad, la
 accesibilidad ni la regla «la explicación siempre aparece».
 
 | Palanca | 1.0 completa | 1.0 esencial | Ahorro aproximado [estimación] |
 |---|---|---|---|
-| Retos por distrito | 100 % de los previstos (555) | Suelo de **2/3** (≈ 370), priorizando N2 y N3 y los pares de contraste; el resto llega en actualizaciones 1.x | 50-90 JP |
+| Retos por distrito | 100 % de los previstos (557) | Suelo de **2/3** (≈ 370), priorizando N2 y N3 y los pares de contraste; el resto llega en actualizaciones 1.x | 50-90 JP |
 | Música | 4 capas adaptativas por distrito | Una pista por distrito + capa de tensión común | 15-30 JP |
-| Fondos de briefing en 3D | 16 fondos × noche y día con paralaje | 16 fondos sin paralaje, reutilizando el kit modular | 8-15 JP |
+| Fondos del plan del Jefe en 3D | 16 fondos × noche y día con paralaje | 16 fondos sin paralaje, reutilizando el kit modular | 8-15 JP |
 | Vista Ciudad (render axonométrico) | Sí | Pospuesta a 1.1 (la vista Plano ya es completa y accesible) | 6-12 JP |
 | Expresiones de personajes | 6 por personaje | 3 (neutral, contento, preocupado) | 8-15 JP |
 | Encargos del taller con `examples/` (T14) | Sí, si el spike S10 lo avala | Pospuestos a 1.1 | 3-6 JP |
@@ -174,7 +193,8 @@ accesibilidad ni la regla «la explicación siempre aparece».
 
 ### 1.6 Reglas de calendario
 
-1. **Colchón del 20 %** dentro de cada hito: las fechas de §0 ya lo incluyen.
+1. **Colchón del 20 %** dentro de cada hito. **[Superado, K89:** las fechas de §0 son optimistas y
+   **no** lo incluyen; el plan 7.2.4 publica fechas P50 y P80, con el colchón en la P80.**]**
 2. **Ninguna fecha se anuncia en público** antes de que el hito anterior esté cerrado.
 3. **Al cerrar cada hito, se replanifica** con la velocidad medida (JP terminadas por hora del
    usuario). Si la desviación supera el 30 %, se recorta alcance antes de mover fechas.
@@ -191,6 +211,11 @@ Cada una es sólida por separado, pero juntas se contradicen en nombres, en el n
 en las pistas y en el taller. Si se empieza a producir contenido sin resolverlo, se escribirán
 cientos de retos con los nombres equivocados.
 
+**Estado (18-12-2026).** La Fase P vigente es la del plan 7.3 (tareas FP1 a FP15 y su criterio
+de salida). El canon (`docs/plan/canon.md`) es el resultado de la tarea FP2 y cierra las
+contradicciones de §2.1: la columna «Decisión» dice con qué conflicto del canon (Knn) se cerró
+cada una.
+
 ### 2.1 Contradicciones detectadas y resolución propuesta
 
 La columna «Manda» aplica la regla de reparto: **la dirección creativa manda en el mundo, los
@@ -201,48 +226,51 @@ arquitectura marca su paleta y sus fuentes como provisionales.
 
 | # | Tema | Arquitectura | Dirección creativa | Temario | Propuesta | Manda | Decisión |
 |---|---|---|---|---|---|---|---|
-| C01 | Nombre del compilador | — | **El Escribano** (autómata, habla de usted) | **El Perito** | El Escribano. «Informe del Perito» pasa a «Ficha del Escribano» en todo el temario | Dirección | **D3** |
-| C02 | Número de distritos | «niveles» sin número fijo | Prólogo + **15 distritos** + Banco Central; **15 pestillos** | Capítulo 0 + **16 capítulos** (separa referencias y *slices*) + proyecto final | 15 distritos. El **Archivo Municipal** tiene dos alas: «Ventanillas de consulta» (capítulo 6 del temario, préstamos) y «Sala de recortes» (capítulo 7, *slices* y texto), cada una con su caja; el pestillo se retira al abrir las dos | Dirección (estructura) y temario (corte de conceptos) | **D4** |
-| C03 | Nombres de los escenarios | — | Distritos de Herrumbre (Casilleros, Mercado de Pesos y Medidas, Calle de los Oficios...) | Escenarios propios (La hucha del quiosco, La casa de empeños, El taller del cerrajero...) | Los distritos de la dirección. Los escenarios del temario se reutilizan como **nombres de cajas** dentro de cada distrito (p. ej., «La hucha del quiosco» es la primera caja del Barrio de los Casilleros) | Dirección | D3 (mismo bloque) |
-| C04 | Prólogo | — | **Estación del Norte**: la consigna, tu primera hucha | **Bar La Ganzúa**: la entrevista | Estación del Norte. La «entrevista» del Jefe ocurre en el andén; La Ganzúa queda como bar de la banda en el Acto I | Dirección | D3 |
-| C05 | Pistas | — | Estetoscopio, **Rayos X**, **Chuleta**, Silenciador (venta del Tuerto) | Estetoscopio, **Linterna**, **Ganzúa**, Silenciador | En este orden: **Estetoscopio** (concepto), **Rayos X** (dónde mirar, y abre la lámina) y **Ganzúa** (casi la solución); aparte, **Silenciador** (otro intento sin alarma). La **Chuleta** pasa a ser el refuerzo automático del Tuerto (ejemplo resuelto parecido, §6.6 del temario). Se descarta «linterna» porque la linterna es la firma visual de la inspectora Montero (pánicos al ejecutar): usarla también para pistas mezclaría «compilar» con «ejecutar», justo lo que la dirección quiere separar. Costes y efectos en el dominio: los del temario | Temario (mecánica), dirección (nombres) | **D5** |
-| C06 | Repaso | — | Llavero: en bruto, tallada, pulida, **oxidada** | Leitner de 6 cajas; conceptos **«con polvo»** | Leitner del temario como motor; el llavero de la dirección como cara visible. Caja 0 = en bruto; cajas 1-3 = tallada; dominado (caja ≥ 4 + condiciones) = pulida; repaso vencido = **oxidada** (sustituye a «con polvo») | Temario (motor), dirección (nombres) | Sin decisión: resolución directa |
+| C01 | Nombre del compilador | — | **El Escribano** (autómata, habla de usted) | **El Perito** | El Escribano. «Informe del Perito» pasa a «Ficha del Escribano» en todo el temario | Dirección | **Cerrado: el Escribano** (K01; canon f.2, antes D3) |
+| C02 | Número de distritos | «niveles» sin número fijo | Prólogo + **15 distritos** + Banco Central; **15 pestillos** | Capítulo 0 + **16 capítulos** (separa referencias y *slices*) + proyecto final | 15 distritos. El **Archivo Municipal** tiene dos salas (K10): la sala «Ventanillas de consulta» (`p06a`, capítulo 6 del temario, préstamos) y la «Sala de recortes» (`p06b`, capítulo 7, *slices* y texto), cada una con sus cajas; `J06` es la caja de la primera sala y el pestillo se retira al abrir `J07`, la caja del distrito | Dirección (estructura) y temario (corte de conceptos) | **Cerrado: paradas 0 a 15 y ★, 15 pestillos** (K21; canon f.2, antes D4) |
+| C03 | Nombres de los escenarios | — | Distritos de Herrumbre (Casilleros, Mercado de Pesos y Medidas, Calle de los Oficios...) | Escenarios propios (La hucha del quiosco, La casa de empeños, El taller del cerrajero...) | Los distritos de la dirección. Los escenarios del temario pasan a ser **lugares dentro de las paradas** (canon c.3) y nombres de las cajas del distrito | Dirección | **Cerrado** (K04; canon f.2) |
+| C04 | Prólogo | — | **Estación del Norte**: la consigna, tu primera hucha | **Bar La Ganzúa**: la entrevista | Estación del Norte. La «entrevista» del Jefe ocurre en el andén; el Bar La Ganzúa queda como bar de la banda en el Barrio de los Casilleros (acto I) | Dirección | **Cerrado** (K03; canon f.2) |
+| C05 | Pistas | — | Estetoscopio, **Rayos X**, **Chuleta**, Silenciador (venta del Tuerto) | Estetoscopio, **Linterna**, **Ganzúa**, Silenciador | **Canon (K02, K07, K30, K31):** en este orden, **estetoscopio** (concepto), **rayos X** (dónde mirar, y abre la lámina) y **chuleta** (un ejemplo parecido, no igual); ninguna elimina opciones. Aparte, el **silenciador**, consumible de 30 monedas que se pone antes de probar. El refuerzo tras dos fallos es **de Reme**. La linterna es solo de la inspectora Montero (pánicos al ejecutar). Coste: una parte del botín de la rueda (canon d.5). La propuesta anterior de esta hoja de ruta, con la ganzúa como tercera pista y la chuleta como refuerzo del Tuerto, queda descartada | Sistemas (mecánica), dirección (nombres) | **Cerrado** (K02; canon f.2, antes D5) |
+| C06 | Repaso | — | Llavero: en bruto, tallada, pulida, **oxidada** | Leitner de 6 cajas; conceptos **«con polvo»** | Leitner de sistemas (con tres ajustes) como motor; el llavero de la dirección como cara visible. Caja 0 = en bruto; cajas 1-3 = tallada; dominado (caja ≥ 4 + condiciones) = pulida (y consolidada en la caja 5); el repaso vencido se ve como **óxido** (leve, medio, fuerte), aparte de la talla | Sistemas (motor), dirección (nombres) | **Cerrado** (K06, K35, K66) |
 | C07 | Metáfora de memoria | — | **Consigna** del puerto (montículo) y **mostrador con bandejas** (pila); llave patentada; pases | **«El Almacén»** (pila y montón) | Consigna y mostrador | Dirección | Directa |
 | C08 | Momento audaz | «La apertura», 2,4 s | «La apertura», **2,6 s** (`--dur-escena`) | «La animación estrella es el Almacén» | Un solo momento orquestado: la apertura (2,6 s, se salta con cualquier tecla). Las láminas de la consigna son la pieza pedagógica más cuidada, pero sobrias: solo se mueven cuando el jugador gira la manivela | Dirección | Directa |
 | C09 | Taller y validación de código real | `rustc` directo hacia `wasm32-wasip1`, ejecución en wasmtime, sin Cargo, 20 s | — | T13 con **`cargo test`**, 60 s compilar, 10 s ejecutar | Arquitectura (seguridad): pruebas ocultas con `rustc --test` hacia `wasm32-wasip1`, una instancia por prueba; límites calibrados en S2 | Arquitectura | Directa (S10 confirma) |
 | C10 | Proyecto final, fases 5 y 6 | Sandbox sin archivos, red ni variables de entorno | — | Fase 5 lee un archivo y una variable de entorno; fase 6 ejecuta «tu cerradura» como **subproceso** | El taller abre al programa **solo** una carpeta temporal con los archivos del reto (*preopen* de WASI) y una variable de entorno fijada por el arnés; «tu cerradura» se ejecuta como módulo WASM con entrada y salida por tuberías, no como proceso nativo | Arquitectura | Spike **S10** |
-| C11 | Encargos con las etapas de `examples/` (T14) | No previstos (el taller no usa Cargo) | — | Copia del repositorio, `cargo run --example`, `rand` descargada | Depende de S10: (A) compilar las etapas a `wasm32-wasip1` con `rand` incluida en el instalador y sin red; (B) `cargo run` nativo en una copia, como haría el jugador siguiendo el README; (C) posponer a 1.1 | Arquitectura | **D14** |
-| C12 | Cuentas y telemetría | Sin cuentas, sin analítica | «No manipula» | «En la cuenta si existe»; telemetría opcional | Sin cuentas en la v1. Telemetría: ninguna; para los pilotos, un **diario de sesión** que el jugador exporta y entrega si quiere (§5.8) | Arquitectura | **D7** |
+| C11 | Encargos con las etapas de `examples/` (T14) | No previstos (el taller no usa Cargo) | — | Copia del repositorio, `cargo run --example`, `rand` descargada | Depende de S10: (A) compilar las etapas a `wasm32-wasip1` sin red, cambiando `rand` por un módulo `azar` en la copia del jugador (K82); (B) `cargo run` nativo en una copia, como haría el jugador siguiendo el README; (C) posponer a 1.1 | Arquitectura | **U12** (antes D14) |
+| C12 | Cuentas y telemetría | Sin cuentas, sin analítica | «No manipula» | «En la cuenta si existe»; telemetría opcional | Sin cuentas en la v1 (K79). **Decidido U04 = (b)** el 16-12-2026: datos de uso opcionales, apagados por defecto y desde los 16 años, con un Worker aparte y una base D1 (plan 6.11.6); la partida sigue solo en el equipo. El **diario de sesión** exportable se mantiene para las rondas (§5.8; K111) | Plan maestro 6.11.6 | **Decidida: U04** (antes D7) |
 | C13 | Paleta y tipografías | Sodio/cianotipo; Big Shoulders, Atkinson (marcadas **provisionales**) | Esmalte verde botella/celadón; **Besley, Archivo, Recursive**; Atkinson como lectura fácil | — | Dirección | Dirección | Directa |
-| C14 | Atributos de tema en `<html>` | `data-tema`, `data-movimiento="completo\|reducido\|ninguno"` | `data-modo`; animaciones «Completas, Reducidas, Mínimas» | `prefers-reduced-motion` | `data-modo="noche\|dia"` y `data-movimiento="completas\|reducidas\|minimas"` (los nombres que ve el jugador); `minimas` equivale al `ninguno` de la arquitectura | Dirección (nombres), arquitectura (mecanismo) | Directa |
-| C15 | Tamaño del texto | 0,875 a 2,0 (y S8: «texto al 200 %») | 90 % a 150 % | Ajustable sin romper el diseño | **90 % a 200 %** en el ajuste del juego, y además zoom del navegador al 200 % sin pérdida y reflujo al 400 % (WCAG 1.4.4 y 1.4.10) | Arquitectura (accesibilidad) | Directa |
+| C14 | Atributos de tema en `<html>` | `data-tema`, `data-movimiento="completo\|reducido\|ninguno"` | `data-modo`; animaciones «Completas, Reducidas, Mínimas» | `prefers-reduced-motion` | **Canon (K51, K52):** `data-tema="noche\|dia"` y `data-movimiento="completo\|reducido\|ninguno"`, que en pantalla se rotulan Completas, Reducidas y Mínimas; los esmaltes alternativos usan `data-esmalte` | Arquitectura (mecanismo), dirección (nombres en pantalla) | **Cerrado** (K51, K52) |
+| C15 | Tamaño del texto | 0,875 a 2,0 (y S8: «texto al 200 %») | 90 % a 150 % | Ajustable sin romper el diseño | **90 % a 200 %** en el ajuste del juego, en 7 pasos (90, 100, 110, 125, 150, 175 y 200 %; K53), y además zoom del navegador al 200 % sin pérdida y reflujo al 400 % (WCAG 1.4.4 y 1.4.10) | Arquitectura (accesibilidad) | Directa |
 | C16 | Colores semánticos de memoria | `--c-dueno`, `--c-prestamo`, `--c-prestamo-mut` | `--mem-dueno`, `--mem-compartido`, `--mem-mutable`, `--mem-movido` | Roles `propietario`, `prestamo-lectura`, `prestamo-escritura`, `movido`, `liberado` | Tokens de la dirección; los roles del temario se mapean a ellos | Dirección | Directa |
 | C17 | Icono de `&mut` | Lápiz | **Llave inglesa** (pase de obra) | Lápiz y contorno doble | Llave inglesa **y** contorno doble (forma + icono, nunca solo color) | Dirección | Directa |
-| C18 | Pantallas de progreso | `/expediente` (logros, estadísticas, repaso), `/archivo` (glosario, errores) | Insignias (estuche), Cuaderno, Llavero | Expediente con métricas, cuaderno con concepciones erróneas | Ver catálogo de pantallas §3.0.2: Expediente = insignias + estadísticas; Llavero como pestaña del Expediente; Cuaderno y Repaso con ruta propia | Las tres | Directa |
-| C19 | Racha | — | Anti-pilar: «nada de rachas que culpabilizan» | Racha flexible con un comodín semanal | **Sin contador de racha visible por defecto.** El número de «noches seguidas» puede verse en el Expediente como dato, sin avisos ni mensajes al perderla | Dirección (anti-pilar) | **D17** |
-| C20 | Rangos | Evento `RangoNuevo` | Metales de insignias (hierro, latón, plata, pan de oro) | Rango por capítulo: bronce, plata, oro | Lo fija la sección de mecánicas (pendiente). Propuesta provisional: el rango del distrito usa los metales de la dirección (latón, plata, pan de oro) | Mecánicas (pendiente) | Pendiente |
-| C21 | Recuento de retos | — | — | Tabla: suma 555 retos de capítulo; texto: «≈ 575» | 555 retos + 17 cajas de distrito + proyecto final ≈ 575 piezas evaluables. Se corrige el texto del temario | Temario | Directa |
-| C22 | Etapa nueva de `examples/` para *lifetimes* | `examples/` intacto | — | Pregunta abierta: crear una etapa 15 | No en la v1. Añadir un archivo nuevo no modifica las 14 etapas, pero cambia la ruta del README: lo decide el usuario | Usuario | **D16** |
-| C23 | «Rayos X» significa dos cosas | Modo «Ver cómo está hecho (rayos X)»: el código Rust del núcleo que evaluó la respuesta | Pista del Tuerto «Rayos X»: abre la lámina del mecanismo | — | «Rayos X» queda solo para la pista del Tuerto (dentro del mundo). El modo de código se llama siempre **«Ver cómo está hecho»**, sin apodo; los marcadores del código siguen siendo `// rayos-x: inicio` y `// rayos-x: fin` porque no los ve el jugador | Dirección (mundo) | Directa |
+| C18 | Pantallas de progreso | `/expediente` (logros, estadísticas, repaso), `/archivo` (glosario, errores) | Insignias (estuche), Cuaderno, Llavero | Expediente con métricas, cuaderno con concepciones erróneas | Pantallas y rutas del canon (b.8): Expediente (P19) con Resumen y Diario; Llavero con ruta propia `/llavero` (P16), que también es pestaña del Expediente (K67); Insignias (P18), Cuaderno (P20) y Repaso (P17) con ruta propia | UX | **Cerrado** (K26, K27, K67) |
+| C19 | Racha | — | Anti-pilar: «nada de rachas que culpabilizan» | Racha flexible con un comodín semanal | **Canon (K36): sin rachas.** Solo «noches trabajadas», un total que nunca baja; tampoco hay un dato de noches seguidas, porque sigue siendo una racha. (La propuesta anterior, «solo dato en el Expediente», queda descartada) | Dirección (anti-pilar) | **Cerrado** (K36; canon f.2, antes D17) |
+| C20 | Rangos | Evento `RangoNuevo` | Metales de insignias (hierro, latón, plata, pan de oro) | Rango por capítulo: bronce, plata, oro | **Canon (K38, K39, K78):** la sección de mecánicas ya existe (`sistemas-de-juego.md`). Hay 12 rangos globales por oficio y **no hay rango por distrito**: su papel lo cumple el pestillo dorado. La rúbrica del Banco Central usa latón, plata y pan de oro | Sistemas | **Cerrado** (K38) |
+| C21 | Recuento de retos | — | — | Tabla: suma 555 retos de capítulo; texto: «≈ 575» | 555 retos + 17 cajas del distrito + 6 fases del proyecto final = **578 piezas evaluables** (K25); desde K97, 557 y 580 [usuario FP12]. Se corrige el texto del temario | Temario | **Cerrado** (K25) |
+| C22 | Etapa nueva de `examples/` para *lifetimes* | `examples/` intacto | — | Pregunta abierta: crear una etapa 15 | No en la v1. Añadir un archivo nuevo no modifica las 14 etapas, pero cambia la ruta del README: lo decide el usuario | Usuario | **U14** (antes D16) |
+| C23 | «Rayos X» significa dos cosas | Modo «Ver cómo está hecho (rayos X)»: el código Rust del núcleo que evaluó la respuesta | Pista del Tuerto «Rayos X»: abre la lámina del mecanismo | — | «Rayos X» queda solo para la pista del Tuerto (dentro del mundo). El modo de código se llama siempre **«Ver cómo está hecho»**, sin apodo; los marcadores del código siguen siendo `// rayos-x: inicio` y `// rayos-x: fin` porque no los ve el jugador | Dirección (mundo) | **Cerrado** (K11) |
 
 ### 2.2 Tareas de la Fase P
 
+La lista vigente, con su estado y las tareas nuevas FP11 a FP15, es la del plan 7.3. Aquí se
+conservan las diez primeras con su identificador canónico (antes `P1` a `P10`).
+
 | # | Tarea | Quién | Resultado verificable |
 |---|---|---|---|
-| P1 | Tomar las decisiones bloqueantes de §10 (D1 a D8 y D18) | Usuario | Respuestas anotadas en `docs/plan/decisiones.md` (archivo propuesto) |
-| P2 | Escribir el **canon de nombres** con las resoluciones de §2.1 | Agente de documentación | `docs/plan/nomenclatura.md` (propuesto): tabla término del mundo, término de Rust, término prohibido (p. ej., «Perito», «con polvo», «Almacén» si se aprueban C01, C06 y C07) |
-| P3 | Aplicar el canon al temario y a la dirección (buscar y sustituir revisado, no a ciegas) | Agente de documentación + revisión del usuario | Las tres secciones usan los mismos nombres; una búsqueda de términos prohibidos da cero resultados |
-| P4 | **Consolidar el repositorio.** Hoy hay cambios sin confirmar en `src/`, `examples/` (las etapas 09 a 14 aún sin seguimiento) y `README.md` [verificado con `git status`] | Usuario (hace el *commit*) | `git status` limpio; etiqueta **`clasico-v0.1.0`** que congela el juego de terminal y las 14 etapas como línea base (§7.6) |
-| P5 | Elegir licencia (D1) y añadir los archivos | Usuario + agente | `LICENSE-MIT`, `LICENSE-APACHE`, `contenido/LICENSE` (o lo que se decida). El repositorio es **público** y hoy **no declara licencia** [verificado con `gh repo view`] |
-| P6 | Configurar GitHub: proteger `main` (CI obligatoria antes de fusionar), entorno `produccion` con el usuario como aprobador, alertas de Dependabot, autenticación en dos pasos en la cuenta | Usuario | Capturas o lista de comprobación marcada |
-| P7 | Crear etiquetas de *issues* (`area/*`, `peldaño-1` a `peldaño-6`, `buena-primera-tarea`, `bloqueante`, `enseña-algo-falso`) y los *milestones* H0 a H5 | Agente (prepara un guion con `gh`) + usuario (lo ejecuta) | Etiquetas visibles en el repositorio |
-| P8 | Activar **Windows Sandbox** en el equipo (Windows 11 Pro lo incluye) para el spike S2 | Usuario | `WindowsSandbox.exe` abre |
-| P9 | **Empezar a reclutar probadores**: 3 a 5 personas sin experiencia en programación para la ronda 1 (mayo de 2027). Cuanto antes, mejor | Usuario | Lista de contactos con disponibilidad (sin datos personales en el repositorio) |
-| P10 | Escribir el **registro de horas** (hoja simple: fecha, hito, paquete, horas) | Usuario | Primera semana anotada; sirve para recalibrar (§1.6) |
+| FP1 | Tomar las decisiones bloqueantes de §10 (U01 a U06) | Usuario | **Hecho** el 16-12-2026: respuestas en `docs/plan/decisiones.md` |
+| FP2 | Escribir el **canon de nombres** con las resoluciones de §2.1 | Agente de documentación | **Hecho:** `docs/plan/canon.md`, que sustituye al `nomenclatura.md` propuesto; sus términos prohibidos están en b.10 |
+| FP3 | Aplicar el canon a todas las secciones y a las maquetas (buscar y sustituir revisado, no a ciegas), según la lista del canon e.6 | Agente de documentación + revisión del usuario | Las secciones usan los mismos nombres; una búsqueda de términos prohibidos da cero resultados fuera de las excepciones de b.10; y `contenido/terminos-prohibidos.toml` (plan 7.3) |
+| FP4 | **Consolidar el repositorio.** Hoy hay cambios sin confirmar en `src/`, `examples/` (las etapas 09 a 14 aún sin seguimiento) y `README.md` [verificado con `git status`] | Usuario (hace el *commit*) | `git status` limpio; etiqueta **`clasico-v0.1.0`** que congela el juego de terminal y las 14 etapas como línea base (§7.6) |
+| FP5 | Añadir la licencia elegida (U01 = (a): código «MIT o Apache-2.0» y contenido CC BY-SA 4.0) | Usuario + agente | `LICENSE-MIT`, `LICENSE-APACHE`, `contenido/LICENSE`. El repositorio es **público** y hoy **no declara licencia** [verificado con `gh repo view`] |
+| FP6 | Configurar GitHub: proteger `main` (CI obligatoria antes de fusionar), fusión con *squash* [usuario U06], entornos con el usuario como aprobador (plan 7.3), alertas de Dependabot, autenticación en dos pasos en la cuenta | Usuario | Capturas o lista de comprobación marcada |
+| FP7 | Crear etiquetas de *issues* (`area/*`, `peldaño-1` a `peldaño-6`, `buena-primera-tarea`, `bloqueante`, `enseña-algo-falso`) y los *milestones* H0 a H5 | Agente (prepara un guion con `gh`) + usuario (lo ejecuta) | Etiquetas visibles en el repositorio |
+| FP8 | Activar **Windows Sandbox** en el equipo (Windows 11 Pro lo incluye) para el spike S2 | Usuario | `WindowsSandbox.exe` abre |
+| FP9 | **Empezar a reclutar probadores**: 3 a 5 personas sin experiencia en programación para la ronda 1 (mayo de 2027). Cuanto antes, mejor | Usuario | Lista de contactos con disponibilidad (sin datos personales en el repositorio) |
+| FP10 | Escribir el **registro de horas** (hoja simple: fecha, hito, paquete, horas) | Usuario | Primera semana anotada; sirve para recalibrar (§1.6) |
 
-**Criterio de salida de la Fase P:** D1 a D8 y D18 decididas; canon de nombres aprobado por el
-usuario; repositorio limpio con la etiqueta `clasico-v0.1.0`; licencia en el repositorio; `main`
-protegida.
+**Criterio de salida de la Fase P:** [superado: el vigente es el del plan 7.3] U01 a U06 decididas
+(hecho el 16-12-2026); canon aprobado y aplicado; repositorio limpio con la etiqueta
+`clasico-v0.1.0`; licencia en el repositorio; `main` protegida.
 
 ---
 
@@ -254,18 +282,19 @@ Los hitos citan estos identificadores para que el alcance sea exacto y comprobab
 
 #### 3.0.1 Distritos, capítulos del temario y hito de construcción
 
-Con la resolución C02 (15 distritos; el Archivo con dos alas). «Retos» = retos previstos por el
+Con la resolución C02 (15 distritos; el Archivo con dos salas, K10). La tabla vigente es la del
+plan 7.4.1 a), con las cajas del canon (d.2 y c.2). «Retos» = retos previstos por el
 temario (§3.1 del temario). Las cajas de distrito se nombran `Jxx` como en el temario.
 
 | Parada | Distrito | Capítulos del temario | Libro de Rust | Retos | Cajas del distrito | Láminas | Minijuego | Hito |
 |---|---|---|---|---|---|---|---|---|
-| 0 | Estación del Norte (prólogo) | 0 | 1, 2 y 3.4 | 15 | J00 | L00 | — | H1a |
-| 1 | Barrio de los Casilleros | 1 | 3.1 | 30 | J01 | L01 | — | H1 (24) y H2 (resto) |
-| 2 | Mercado de Pesos y Medidas | 2 | 3.2 | 35 | J02 | L02 | — | H1 (24) y H2 (resto) |
+| 0 | Estación del Norte (prólogo) | 0 | 1, 2 y 3.4 | 17 | J00 | L00 | — | H1a |
+| 1 | Barrio de los Casilleros | 1 | 3.1 | 30 | J01 | L01 | — | H1 (28) y H2 (resto) |
+| 2 | Mercado de Pesos y Medidas | 2 | 3.2 | 35 | J02 | L02 | — | H1 (28) y H2 (resto) |
 | 3 | Calle de los Oficios | 3 | 3.3 y 3.4 | 30 | J03 | L03 | — | H2 |
 | 4 | Cocheras del Tranvía | 4 | 3.5 (y 2) | 35 | J04 | L04 | — | H2 |
 | 5 | El Puerto | 5 | 4.1 | 40 | J05 | L05, L06, L07 | M1 Carga del furgón | H2 |
-| 6 | El Archivo Municipal (ala de consulta + ala de recortes) | 6 y 7 | 4.2 y 4.3 | 40 + 30 | J06 y J07 | L08, L09, L10 | M2 Reparto de llaves | H2 |
+| 6 | El Archivo Municipal (sala «Ventanillas de consulta» + «Sala de recortes») | 6 y 7 | 4.2 y 4.3 | 40 + 30 | J06 y J07 | L08, L09, L10 | M2 Reparto de llaves | H2 |
 | 7 | La Jefatura | 8 | 5 | 35 | J08 | L11 | — | v0.3 |
 | 8 | Casino Oriente | 9 | 6 | 40 | J09 | L12 | M3 Puertas del `match` | v0.3 |
 | 9 | El Ayuntamiento | 10 | 7 (y 14) | 25 | J10 | L13 | — | v0.3 |
@@ -276,37 +305,39 @@ temario (§3.1 del temario). Las cajas de distrito se nombran `Jxx` como en el t
 | 14 | La Maqueta | 15 | 11 | 25 | J15 | L18 | — | v0.5 |
 | 15 | La Conservera del Muelle | 16 | 13 | 40 | J16 | L19 | — | v0.5 |
 | ★ | Banco Central | Proyecto final | 12 y todo | 6 fases | — | todas | — | v0.6 |
-| | **Total** | | | **555** | **17** | **20** | **4** | |
+| | **Total** | | | **557** | **17** | **20** | **4** | |
 
 #### 3.0.2 Pantallas
 
-Las rutas son las de la arquitectura (§4.1) más cuatro nuevas (marcadas con *nueva*, justificadas
-en §12).
+Identificadores y rutas del canon (b.8), que sustituyen a los 22 identificadores y a las rutas
+antiguas de esta hoja de ruta (K26, K27): `/ciudad`, `/nivel/...`, `/archivo`,
+`/expediente/llavero` y `/final` dejan de usarse. La columna «Antes» da el identificador antiguo.
+El catálogo completo es de 36 pantallas (32 de UX y 4 del canon), más P08.17 a P08.19 y, por la
+decisión U04, P37 y P38; su hito vigente está en el plan 7.4.1 b). Esta tabla solo recoge las
+pantallas que ya tenía la hoja de ruta.
 
-| ID | Pantalla | Ruta | Qué contiene | Primera versión | Versión final |
-|---|---|---|---|---|---|
-| P01 | Portada | `/` | Puerta de la cámara con 15 pestillos, logo, menú cuyo foco sigue el dial, modo día/noche | H1a (provisional) | H1 |
-| P02 | Primer arranque | `/` (diálogo) | Elegir alias, silueta y pañuelo; aviso de dónde se guarda la partida | H1a | H1 |
-| P03 | Plano de Herrumbre, vista Plano | `/ciudad` | Línea 1 con sus 17 paradas (0 a 15 y el Banco Central), estado de cada una, panel del distrito elegido | H1 | H2 |
-| P04 | Plano, vista Ciudad | `/ciudad?vista=ciudad` | Render axonométrico con ventanas encendidas según el progreso | v0.5 | v0.5 |
-| P05 | Briefing del Jefe | `/nivel/[id]` | Mini lección con láminas incrustadas y 2 preguntas «sin chuleta» al final | H1a | H1 |
-| P06 | Cerradura (reto) | `/nivel/[id]/cerradura/[reto]` | Placa, ventanilla de código, lámina, dial, ruedas, pistas, ficha del Escribano, panel de resultado | H1a | H2 (todos los tipos) |
-| P07 | Caja del distrito | `/nivel/[id]/boveda` | Reto final: «montaje» en web, código real en escritorio | H1a (web) | H2 (escritorio) |
-| P08 | La apertura | capa sobre P06 y P07 | Versión corta (≈ 800 ms) y completa (2,6 s); se salta con cualquier tecla | H1a (corta) | H1 |
-| P09 | Visualizador a pantalla completa | `/nivel/[id]/visual/[guion]` | Lámina con manivela, velocidad, vista de tabla; minijuegos | H1 | H2 |
-| P10 | Expediente | `/expediente` | Estuche de insignias; estadísticas del temario §7.2 | H1 (insignias) | H2 (estadísticas) |
-| P11 | Llavero | `/expediente/llavero` *nueva* | Una llave por concepto: en bruto, tallada, pulida, oxidada | H2 | H2 |
-| P12 | Cuaderno | `/cuaderno` *nueva* | Apuntes automáticos por concepto y concepciones erróneas detectadas | H2 | v0.3 |
-| P13 | Archivo | `/archivo` | Glosario y errores del compilador explicados | H1 (glosario mínimo) | H2 |
-| P14 | Repaso | `/repaso` *nueva* | «El trabajito de la noche» y Noches libres | H2 | v0.6 |
-| P15 | Ajustes | `/ajustes` | Las filas del boceto de la dirección (§4.3.6) | H1a (básicos) | H1 |
-| P16 | Créditos | `/creditos` | Licencias de fuentes, sonidos, bibliotecas; homenaje ASCII al juego original | H1 | H4 |
-| P17 | Taller | `/taller` (solo escritorio) | Editor completo, diagnósticos de `rustc` mientras se escribe, pruebas | H2 | v0.5 |
-| P18 | Golpe 0 «El equipo» | `/taller/preparar` (solo escritorio) | Detecta Rust, guía de instalación de `rustup`, «Preparar el taller» | H2 | H2 |
-| P19 | Versión de escritorio | `/escritorio` *nueva* (solo web) | Descarga, qué añade el escritorio, aviso de SmartScreen con capturas, SHA-256 | H2 | H4 |
-| P20 | Pantallas de sistema | varias | Sin WebAssembly o navegador antiguo, fallo de carga, 404, partida dañada (importar copia), modo privado | H1a (parcial) | H1 |
-| P21 | Final | `/final` | Giro, epílogo, créditos finales | v0.6 | v0.6 |
-| P22 | Galería y retos de desarrollo | `/dev/galeria`, `/dev/reto/[id]` | Cada componente en sus variantes y temas; cualquier reto en cualquier estado. Solo en desarrollo; base de la regresión visual | H0 | continuo |
+| Id | Pantalla | Ruta | Qué contiene | Primera versión | Versión final | Antes |
+|---|---|---|---|---|---|---|
+| P01 | Portada | `/` | Puerta de la cámara con 15 pestillos, logo, menú cuyo foco sigue el dial, modo día/noche; hasta la 1.0, placa «Versión temprana 0.N» [usuario U05] | H1a (provisional) | H1 | P01 |
+| P02 y P03 | ¿Quién juega? y Antes de subir al tren | `/partidas` y `/bienvenida` | Elegir partida (hasta 6); alias, trato, silueta y pañuelo; aviso de dónde se guarda la partida | H1a (P03) | H1 (P03); H2 (P02) | P02 |
+| P05 | Plano de Herrumbre, vista Plano | `/plano` | Línea 1 con sus 17 paradas (0 a 15 y el Banco Central), estado de cada una; las que la versión no publica, «Sin servicio todavía» (K109) | H1 | H2 | P03 |
+| P05 | Plano, vista Ciudad | `/plano?vista=ciudad` | Render axonométrico con ventanas encendidas según el progreso | v0.5 | v0.5 | P04 |
+| P07 | El plan del Jefe | `/distrito/[id]/plan` | Mini lección con láminas incrustadas y 2 preguntas «sin chuleta» al final | H1a | H1 | P05 |
+| P08 | La cerradura (pantalla de reto), con P09 Resultado y P10 Ficha del Escribano como capas | `/distrito/[id]/caja/[caja]/rueda/[n]` | Placa, ventanilla de código, lámina, dial, ruedas, pistas, ficha del Escribano, panel de resultado | H1a | H2 (todos los tipos) | P06 |
+| P08 (montaje web) | Caja del distrito | Misma ruta, con la caja del distrito | Reto final: «montaje» en web, código real en escritorio desde `J03` (K98) | H1a (web) | H2 (escritorio) | P07 |
+| P13 | La apertura | Capa de P08 | Versión corta (≈ 800 ms) y completa (2,6 s); se salta con cualquier tecla | H1a (corta) | H1 | P08 |
+| P12 | Lámina a pantalla completa | `/distrito/[id]/lamina/[guion]` | Lámina con manivela, velocidad, vista de tabla; minijuegos | H1 | H2 | P09 |
+| P19 y P18 | Expediente (Resumen y Diario) e Insignias (el estuche) | `/expediente`, `/expediente/diario` e `/insignias` | Estuche de insignias; estadísticas de sistemas §7 | H1 (insignias) | H2 (estadísticas) | P10 |
+| P16 | Llavero | `/llavero` (y pestaña del expediente) | Una llave por concepto: talla (en bruto, tallada, pulida, consolidada) y óxido aparte | H2 | H2 | P11 |
+| P20 | Cuaderno | `/cuaderno/...` (apuntes, glosario, láminas, artículos, sellos) | Apuntes automáticos por concepto, ideas a revisar, glosario y errores del compilador explicados | H1 (glosario y artículos mínimos) | v0.3 | P12 y P13 |
+| P17 | El trabajito de la noche (repaso) y su resumen P17.1 | `/repaso` y `/repaso/resumen` | «El trabajito de la noche» y Noches libres | H2 | v0.6 | P14 |
+| P22 | Ajustes | `/ajustes/[seccion]` | Las 10 secciones del canon (d.14) | H1a (básicos) | H1 | P15 |
+| P24 | Créditos | `/creditos` (apartado «Esta versión»: `/creditos#esta-version`) | Licencias de fuentes, sonidos, bibliotecas; homenaje ASCII al juego original | H1 | H4 | P16 |
+| P25 | Taller (solo escritorio), con «Preparar el taller» | `/taller`, `/taller/preparar`, `/taller/etapa/[n]` | Editor completo, diagnósticos de `rustc` mientras se escribe, pruebas; detecta Rust y guía la instalación de `rustup` | H2 | v0.5 | P17 y P18 |
+| P33 | Versión de escritorio (solo web) | `/escritorio` | Descarga, qué añade el escritorio, aviso de SmartScreen con capturas, SHA-256 | H2 | H4 | P19 |
+| P28 | Errores del sistema | Según el error | Sin WebAssembly o navegador antiguo, fallo de carga, 404, partida dañada (importar copia), modo privado | H1a (parcial) | H1 | P20 |
+| P30 | El golpe del siglo (cámara, giro y epílogo) | `/banco` | Giro, epílogo, créditos finales | v0.6 | v0.6 | P21 |
+| Desarrollo | Galería y retos de desarrollo | `/dev/galeria`, `/dev/reto/[id]` | Cada componente en sus variantes y temas; cualquier reto en cualquier estado. Solo en desarrollo; base de la regresión visual | H0 | continuo | P22 |
 
 #### 3.0.3 Láminas
 
@@ -369,7 +400,7 @@ sin depender de arrastrar [de arquitectura §4.8].
 | T11 | Leer la ficha del Escribano | Sí | Sí | H1a |
 | T12 | Señalar en el código | Sí | Sí | H1a |
 | T13 | Escribir código real | No | Sí | H2 |
-| T14 | Encargo del taller con las etapas de `examples/` | No | Sí | H2 si S10 lo avala; si no, 1.1 **[decisión D14]** |
+| T14 | Encargo del taller con las etapas de `examples/` | No | Sí | H2 si S10 lo avala; si no, 1.1 **[decisión U12]** |
 
 #### 3.0.6 Personajes por hito (arte 2D)
 
@@ -392,20 +423,21 @@ nada definitivo. **Periodo:** del 11-01-2027 al 5-02-2027 [estimación]. **Esfue
 
 Los spikes S1 a S8 son los de la arquitectura (§7.2), con sus criterios de éxito tal cual. Esta
 hoja de ruta añade S9, S10 y S11 (justificados en §12) porque cubren huecos que aparecieron al
-cruzar las tres secciones.
+cruzar las tres secciones. La decisión U04 añade **S12** (datos de uso de punta a punta), descrito
+en el plan 6.13; la tabla vigente de *spikes* es la del plan 7.4.2.
 
 | Spike | Qué se construye (resumen) | Criterio de éxito | Si falla | Días [estimación] | Agente | El usuario |
 |---|---|---|---|---|---|---|
 | **S1** Esqueleto de punta a punta | *Workspace*, `nucleo` con un reto «¿compila?», `nucleo-web` con `tsify`, página Svelte, la misma compilación en Tauri | Los de la arquitectura: `cargo run` y `cargo run --example etapa01_hola` intactos; un campo cambiado en Rust hace fallar `svelte-check`; recarga de componente < 1 s; cambio en Rust visible ≤ 10 s; WASM ≤ 250 KB brotli; Tauri arranca | `ts-rs`; si sigue mal, plan B (Leptos solo en `app/`) | 2-3 | Núcleo + interfaz | Comprueba los tiempos en su equipo |
-| **S2** Taller en un Windows limpio | `crates/taller` + comando de Tauri, en Windows Sandbox sin Build Tools | Los de la arquitectura (hola, bucle cortado ≤ 2 s, salida recortada a 64 KB, `panic!` en la prueba 3 no oculta la 4, `include_str!` rechazado, bomba de memoria detenida, instalador ≤ 35 MB) | El golpe 0 documenta las Build Tools; wasmi si el instalador se pasa | 2-3 | Taller | **Activa y usa Windows Sandbox** (P8) |
+| **S2** Taller en un Windows limpio | `crates/taller` + comando de Tauri, en Windows Sandbox sin Build Tools | Los de la arquitectura (hola, bucle cortado ≤ 2 s, salida recortada a 64 KB, `panic!` en la prueba 3 no oculta la 4, `include_str!` rechazado, bomba de memoria detenida, instalador ≤ 60 MB, K71) | «Preparar el taller» documenta las Build Tools; wasmi si el programa pasa de 25 MB (canon d.17) | 2-3 | Taller | **Activa y usa Windows Sandbox** (FP8) |
 | **S3** Motor didáctico | `memoria` con `aplicar`, NLL y `disponer`; guiones «mover un String» y «`&mut` doble»; `Escenario.svelte` | Los de la arquitectura (instantáneas estables, E0382 y E0499 donde los da `rustc`, guion falso detectado, 60 fps, movimiento reducido, NVDA lee cada paso) | Motion (MIT) si no basta la animación por diferencias | 3-4 | Núcleo + visualizaciones | Escucha la narración con NVDA |
 | **S4** Editor | `EditorRust` diferido, `CodigoLeible` con huecos | AltGr y teclas muertas (España y Latinoamérica) en Chromium, Firefox, WebKit y WebView2; diagnóstico bien colocado en una línea con tildes; CodeMirror ≤ 160 KB | Barra de teclas de Rust | 2 | Interfaz | Prueba con su teclado español |
 | **S5** Contenido | 10 retos de todos los tipos en TOML, esquema, `xtask contenido --verificar` | VS Code autocompleta y marca errores; detecta 3 retos mal etiquetados a propósito; ≤ 2 min | Ajustar el formato **antes** de escribir el temario | 2 | Contenido + xtask | Escribe un reto él mismo (peldaño 1) |
-| **S6** Arte | `.blend` de caja fuerte, `bpy` que renderiza dial y apertura en noche y día; opcional `.glb` + Threlte | Arte del nivel ≤ 600 KB; apertura fluida con sprites + CSS 3D | El 3D en tiempo real se queda en sprites | 2-3 | Arte técnico | Aprueba el aspecto en pantalla (noche y día) |
+| **S6** Arte | `.blend` de caja fuerte, `bpy` que renderiza dial y apertura en noche y día; opcional `.glb` + Threlte | Arte por parada ≤ 300 KB (canon d.17; antes «del nivel ≤ 600 KB»); apertura fluida con sprites + CSS 3D | El 3D en tiempo real se queda en sprites | 2-3 | Arte técnico | Aprueba el aspecto en pantalla (noche y día) |
 | **S7** Despliegue | Worker en `*.workers.dev` con `_headers`, CSP, *service worker* | Enlace profundo; cero errores de CSP; Lighthouse accesibilidad ≥ 95; ≤ 4 s en 4G simulado; sin conexión tras la primera visita; MP3 en WebKit | Ajustar CSP o caché | 1 | Web + CI | **Crea el token de Cloudflare** y los secretos |
 | **S8** Tema y accesibilidad | Tokens de la **dirección** (C13, C14), `tema-inicial.js`, ajustes | Sin destello de tema; texto al 200 % sin cortes; axe sin violaciones en noche y día; foco visible | Corregir tokens con la dirección | 1-2 | Interfaz | Revisa los dos modos en su pantalla |
 | **S9** *nuevo* Pruebas de extremo a extremo del escritorio | Humo de 3 pruebas sobre la app Tauri real: arranca, carga una partida, abre el taller y compila «hola». Opción A: Playwright conectado a WebView2 por CDP, con el puerto de depuración **solo** en compilaciones de depuración [verificado: Playwright documenta WebView2 con `connectOverCDP`]. Opción B: `tauri-driver` + `msedgedriver` de la misma versión que WebView2 [verificado en fuentes de terceros] | Las 3 pruebas pasan 5 veces seguidas en `windows-latest`; una prueba confirma que la compilación de publicación **no** abre el puerto de depuración | Humo manual con lista de comprobación en cada versión | 1-2 | QA | — |
-| **S10** *nuevo* Taller ampliado | (a) `rustc --test` hacia `wasm32-wasip1` y una instancia de wasmtime por prueba, filtrando por nombre; (b) `#[should_panic]` en un target que aborta al entrar en pánico (el arnés lee los atributos con `syn` y trata «abortó con pánico» como éxito de esa prueba); (c) *preopen* de una carpeta temporal con `radio.txt` y una variable de entorno fijada (proyecto final, fase 5); (d) «tu cerradura» como módulo WASM con entrada y salida por tuberías y tope de tiempo por línea (fase 6); (e) compilar `examples/etapa05_azar.rs` (usa `rand`) a `wasm32-wasip1` sin red, con `rand` incluida | (a) a (d) funcionan en Windows Sandbox sin Build Tools; abrir `C:\Windows\win.ini` desde el programa da error de permiso; (e) compila y se juega con entrada interactiva; instalador ≤ 35 MB con `rand` incluida | T14 se pospone (D14, opción C); fases 5 y 6 del proyecto final en versión «montaje» | 2-3 | Taller | Usa Windows Sandbox |
+| **S10** *nuevo* Taller ampliado | (a) `rustc --test` hacia `wasm32-wasip1` y una instancia de wasmtime por prueba, filtrando por nombre; (b) `#[should_panic]` en un target que aborta al entrar en pánico (el arnés lee los atributos con `syn` y trata «abortó con pánico» como éxito de esa prueba); (c) *preopen* de una carpeta temporal con `radio.txt` y una variable de entorno fijada (proyecto final, fase 5); (d) «tu cerradura» como módulo WASM con entrada y salida por tuberías y tope de tiempo por línea (fase 6); (e) compilar `examples/etapa05_azar.rs` (usa `rand`) a `wasm32-wasip1` sin red, con `rand` incluida | (a) a (d) funcionan en Windows Sandbox sin Build Tools; abrir `C:\Windows\win.ini` desde el programa da error de permiso; (e) compila y se juega con entrada interactiva (con `rand` cambiada por el módulo `azar`, K82); instalador ≤ 60 MB (K71) | T14 se pospone (U12, opción C); fases 5 y 6 del proyecto final en versión «montaje» | 2-3 | Taller | Usa Windows Sandbox |
 | **S11** *nuevo* Regresión visual determinista y tipografía | Capturas de Playwright (`toHaveScreenshot`) de una lámina y dos pantallas, en la imagen oficial de Playwright de la misma versión, con fuentes propias en `woff2` (Besley, Archivo, Recursive, subconjunto latino) | La misma captura 10 veces seguidas da 0 píxeles de diferencia; fuentes ≤ 150 KB brotli en total; `0` y `O` distinguibles a 16 px en Recursive; tipografía revisada en pantalla (la dirección no pudo hacerlo: su §10.3) | Instancias estáticas de Recursive; tolerancia de píxeles | 1-2 | QA + interfaz | Aprueba la tipografía en pantalla |
 
 **Orden y paralelismo:**
@@ -442,7 +474,7 @@ verificado el 16-12-2026 (mitigación: todo fijado y Dependabot mensual desde H1
 
 ### 3.2 H1a. «La consigna»: el prólogo jugable (interno)
 
-**Objetivo:** tener cuanto antes el bucle completo (briefing, cerradura, fallo con explicación,
+**Objetivo:** tener cuanto antes el bucle completo (plan del Jefe, cerradura, fallo con explicación,
 acierto con rueda, caja del distrito, apertura) para validar la **sensación de juego** y mantener
 la motivación. **Periodo:** del 8-02-2027 al 26-03-2027 [estimación]. **No se publica.**
 
@@ -451,16 +483,16 @@ render de la muestra `vitrina-esmaltada-*.png` como sustituto). El arte provisio
 
 | Dimensión | Alcance exacto |
 |---|---|
-| Pantallas | P01 (provisional), P02, P05, P06, P07 (web, «montaje»), P08 (versión corta), P15 (modo, tamaño del texto, animaciones), P20 (sin WebAssembly, fallo de carga), P22 |
-| Distritos | Prólogo: las 7 escenas del temario (su §2.2) como briefing interactivo |
-| Retos | 15 (los R00 ya verificados del temario más nuevos hasta 15) y la caja J00 en versión web (predecir la salida + ordenar líneas con 2 trampas) |
+| Pantallas | P01 (provisional), P03, P07, P08 (y la caja del distrito en montaje web), P13 (versión corta), P22 (modo, tamaño del texto, animaciones), P28 (sin WebAssembly, fallo de carga), `/dev`. Lista vigente: plan 7.4.1 b) y 7.4.3 |
+| Distritos | Prólogo: las 7 escenas del temario (su §2.2) como plan del Jefe interactivo |
+| Retos | 17 (los R00 ya verificados del temario más nuevos hasta 17: dos variantes por ranura, más R00.6 dentro de J00) [usuario FP12, K97] y la caja J00 en versión web (predecir la salida + ordenar líneas con 2 trampas) |
 | Tipos de reto | T01, T02, T03, T05, T11, T12 |
 | Láminas | L00 |
-| Sistemas | `despachar`, evaluación, botín, alarma, ruedas, explicación siempre, pistas (estetoscopio, rayos X, ganzúa) solo con texto, guardado en IndexedDB, exportar |
-| Insignias | 3: «Primer clac», «Informe leído», «Carné de la banda» (nombres provisionales, §3.3) |
+| Sistemas | `despachar`, evaluación, botín, alarma, ruedas, explicación siempre, pistas (estetoscopio, rayos X, chuleta; K02) solo con texto, guardado en IndexedDB, exportar |
+| Insignias | 3: `primer_clac`, `ya_eres_de_la_banda` y `un_informe_no_una_nota` (canon d.11; nombres de sistemas §6, K47) |
 | Arte | Provisional |
 | Audio | 6 efectos CC0 (tecla, trinquete, rueda, rechazo, sello, monedas) y motor de audio con un bus |
-| Plataformas | Web en local y en una URL privada de `*.workers.dev`; Tauri arranca en desarrollo |
+| Plataformas | Web solo en local, en tu equipo [usuario FP14; antes «y en una URL privada de `*.workers.dev`»]; Tauri arranca en desarrollo. El modo clásico responde también en `revientacajas-terminal.joseardiles.online` (WE04) [usuario U05] |
 
 **Criterios de aceptación:**
 
@@ -471,7 +503,7 @@ render de la muestra `vitrina-esmaltada-*.png` como sustituto). El arte provisio
    **cada** respuesta aparece el panel de resultado con el bloque «Por qué».
 3. Prueba de propiedad en `nucleo`: para cualquier secuencia de acciones `Responder`, cada
    respuesta produce exactamente un evento `ExplicacionLista`.
-4. `cargo xtask contenido --verificar` en verde para los 15 retos y J00.
+4. `cargo xtask contenido --verificar` en verde para los 17 retos y J00 [usuario FP12, K97].
 5. axe sin violaciones en las rutas del hito, en noche y en día.
 6. Recargar la página en mitad del prólogo conserva el progreso.
 
@@ -493,20 +525,20 @@ la cadena «contenido, CI, JSON, interfaz» **escala**. **Periodo:** del 29-03-2
 
 | Dimensión | Alcance exacto |
 |---|---|
-| Pantallas | P01 final (render de la puerta T01, logo A01, dial SVG que apunta a la opción con el foco, 15 pestillos); P02; P03 (vista Plano con las 17 paradas: 3 abiertas, el resto con «Se abre al terminar…»); P05; P06; P07 (web); P08 corta y completa; P09; P10 (insignias); P13 (glosario de los términos de las paradas 0 a 2); P15 completa; P16; P20 completas; P22 |
-| Distritos | Prólogo completo; Barrio de los Casilleros (golpes 1 a 3 + caja J01); Mercado de Pesos y Medidas (golpes 1 a 3 + caja J02) |
-| Retos | **≥ 63** (15 + ≥ 24 + ≥ 24) y 3 cajas de distrito en versión web. Reparto por nivel según el temario §6.5 (golpe 1: 60 % N1 y 40 % N2; golpe 2: 20/60/20; golpe 3: 0/50/50) |
+| Pantallas | P01 final (render de la puerta, logo, dial SVG que apunta a la opción con el foco, 15 pestillos, placa «Versión temprana 0.1»); P03; P05 (vista Plano con las 17 paradas: 3 abiertas y el resto «Sin servicio todavía», K109); P07; P08 con P09 y P10 (y la caja del distrito en web); P13 corta y completa; P12; P18 (insignias); P20 (glosario de los términos de las paradas 0 a 2); P22 completa; P24; P28 completas; `/dev`; P37 y P38 si la opción de datos de uso entra [usuario U04]. Lista vigente: plan 7.4.1 b) y 7.4.4 |
+| Distritos | Prólogo completo; Barrio de los Casilleros (cajas 1 a 3 + caja del distrito `J01`); Mercado de Pesos y Medidas (cajas 1 a 3 + caja del distrito `J02`) |
+| Retos | **73** (17 + 28 + 28): dos variantes en cada ranura desde el primer día, y 3 cajas de distrito en versión web. Reparto por nivel del canon d.2 (hucha: 60 % N1 y 40 % N2; caja fuerte 2: 20/60/20; caja fuerte 3: 0/50/50). K97 cerrado [usuario FP12; antes «≥ 63»] |
 | Tipos de reto | T01, T02, T03, T04 (fichas en N1, teclado en N2), T05, T06 (solo «elegir el arreglo»), T07, T11, T12 |
 | Láminas | L00, L01, L02, todas con manivela, vista de tabla, narración en `aria-live` y versión de movimiento reducido |
 | Motor `memoria` | `Declarar`, `Modificar`, `Usar`, `Sombrear`, `CerrarAmbito`; comprobador para E0384; disposición con instantáneas `insta` |
-| Sistemas | Economía y alarma (de la sección de mecánicas; si no existe a tiempo, las reglas del temario §4.2); pistas de 3 niveles + silenciador; botín; ruedas; pestillos (los 15 son de los distritos 1 a 15: Casilleros y Mercado retiran 2; el prólogo no tiene pestillo y entrega el carné de la banda); apertura completa en cada caja de distrito; guardado web con **formato de partida versión 1**; exportar e importar; `navigator.storage.persist()` y aviso en modo privado; director de eventos con los 3 niveles de movimiento; feedback por distractor; **diario de sesión** exportable para los pilotos (§5.8). El núcleo **registra ya los aciertos por concepto** (caja de Leitner, tipos, días) aunque el llavero no se vea hasta H2: así el historial existe desde el primer día y no hace falta reconstruirlo |
-| Insignias (10; nombres y condiciones provisionales, los fija la sección de mecánicas) | «Primer clac» (primera rueda alineada); «Informe leído» (abrir por primera vez el mensaje original de `rustc` y acertar un T11); «Carné de la banda» (abrir J00); «Manos limpias» (abrir una caja sin ninguna pista); «Lector de letra pequeña» (terminar un briefing sin saltarlo y acertar sus 2 preguntas); «Lacre y bisagra» (abrir J01); «Pesos y medidas» (abrir J02); «Todavía no» (acertar un reto tras haberlo fallado); «Paso a paso» (recorrer una lámina entera con la manivela); «La báscula no miente» (acertar 3 retos de desbordamiento) |
+| Sistemas | Economía y alarma (de `sistemas-de-juego.md`, que ya existe, K78); pistas de 3 niveles + silenciador; mercado mínimo y vitrina mínima (K100); botín; ruedas; pestillos (los 15 son de los distritos 1 a 15: Casilleros y Mercado retiran 2; el prólogo no tiene pestillo y entrega el carné de la banda); apertura completa en cada caja de distrito; guardado web con **formato de partida versión 1**; exportar e importar; `navigator.storage.persist()` y aviso en modo privado; director de eventos con los 3 niveles de movimiento; feedback por distractor; **diario de sesión** exportable para los pilotos (§5.8). El núcleo **registra ya los aciertos por concepto** (caja de Leitner, tipos, días) aunque el llavero no se vea hasta H2: así el historial existe desde el primer día y no hace falta reconstruirlo |
+| Insignias (12, canon d.11; nombres y condiciones de sistemas §6, K47 y K48) | `primer_clac`, `ya_eres_de_la_banda`, `un_informe_no_una_nota`, `lacre_y_bisagra`, `ojo_de_tasador`, `primera_vuelta_de_manivela`, `esta_vez_si`, `todavia`, `manos_limpias`, `escribano_o_inspectora`, `de_dia_y_de_noche` y `despues_del_timbre` (10 de 12 premian aprender). La lista provisional anterior de esta hoja de ruta queda sustituida |
 | Personajes | Ver §3.0.6, columna H1 |
-| Arte 2D | A01 logo; A02 icono de la aplicación; U01 a U12 (kit de interfaz completo); D01 bandeja y casilleros; D05 sellos (Movido, Conforme, Simplificado); 45 iconos; 10 insignias; plano de la Línea 1 en SVG con un `<a>` real por parada; fileteado de portada y estuche |
-| Arte 3D | Biblioteca de materiales y montajes de luz noche y día; T01 puerta de la cámara con 15 pestillos en capas; T02 caja fuerte frontal + apertura de 24 fotogramas (noche y día); T04 cerradura de cristal en corte; T05 fondos de briefing de las paradas **0, 1 y 2**; T09 Ferro (si llega) |
-| Audio | 19 efectos de la dirección §8.3 (`ui_tecla`, `ui_interruptor`, `ui_regulador`, `dial_trinquete`, `rueda_alineada`, `cerca_cae`, `pestillo`, `puerta_abre`, `luz_dentro`, `sello_conforme`, `escribano_lee`, `escribano_rechaza`, `nota_margen`, `alarma_suave`, `linterna`, `estetoscopio`, `monedas`, `insignia`, `ficha_papel`), al menos 3 grabados por el usuario (dial de un candado real, sello de goma, campanilla); 4 ambientes (portada, estación, casilleros, mercado); 4 piezas de música de una capa **[decisión D11]**; motor de audio completo (buses de música, ambiente y efectos + general, subtítulos de sonido, mono, modo calma, silencio al perder el foco, la música baja 8 dB al leer) |
+| Arte 2D | ART-A01 logo; ART-A02 icono de la aplicación; ART-U01 a ART-U12 (kit de interfaz completo); ART-D01 bandeja y casilleros; ART-D05 sellos (Movido, Conforme, Simplificado); 45 iconos; 12 insignias; plano de la Línea 1 en SVG con un `<a>` real por parada; fileteado de portada y estuche |
+| Arte 3D | Biblioteca de materiales y montajes de luz noche y día; ART-T01 puerta de la cámara con 15 pestillos en capas; ART-T02 caja fuerte frontal + apertura de 24 fotogramas (noche y día); ART-T04 cerradura de cristal en corte; ART-T05 fondos del plan del Jefe de las paradas **0, 1 y 2**; ART-T09 Ferro (si llega) |
+| Audio | 21 efectos (K100): los 19 de la dirección §8.3 (`ui_tecla`, `ui_interruptor`, `ui_regulador`, `dial_trinquete`, `rueda_alineada`, `cerca_cae`, `pestillo`, `puerta_abre`, `luz_dentro`, `sello_conforme`, `escribano_lee`, `escribano_rechaza`, `nota_margen`, `alarma_suave`, `linterna`, `estetoscopio`, `monedas`, `insignia`, `ficha_papel`) más `alarma_general` y `modo_luz` (plan 7.4.4), al menos 3 grabados por el usuario (dial de un candado real, sello de goma, campanilla); 4 ambientes (portada, estación, casilleros, mercado); 4 piezas de música de una capa **[decisión U09]**; motor de audio completo (buses de música, ambiente y efectos + general, subtítulos de sonido, mono, modo calma, silencio al perder el foco, la música baja 8 dB al leer) |
 | Plataformas | Web: últimas versiones de Chromium, Firefox y WebKit; móvil de gama media. Escritorio: compila en desarrollo, sin instalador público |
-| Publicación | URL de vista previa **[decisión D8]** |
+| Publicación | `revientacajas.joseardiles.online`, el dominio principal, con el modo clásico ya mudado a `revientacajas-terminal.joseardiles.online` (WE05) [usuario U05; antes, «URL de vista previa»]. La opción de compartir datos de uso entra si se cumplen A17 y A18 y la política está revisada (DO07); si no, se publica con la bandera apagada y llega en una `v0.1.1` (regla «U04 no retrasa el MVP», plan 7.4.4) |
 | Fuera de alcance | Instalador, taller, llavero, repaso, cuaderno, minijuegos, vista Ciudad, distritos 3 en adelante |
 
 **Criterios de aceptación** (cada uno dice cómo se comprueba):
@@ -514,22 +546,22 @@ la cadena «contenido, CI, JSON, interfaz» **escala**. **Periodo:** del 29-03-2
 | # | Criterio | Cómo se comprueba |
 |---|---|---|
 | A1 | El recorrido completo (prólogo, Casilleros, Mercado) se puede jugar de principio a fin | `primera-noche.spec.ts` en Chromium, Firefox y WebKit; una pasada **solo con teclado** en Chromium |
-| A2 | El contenido es verdad | `cargo xtask contenido --verificar` en verde: ≥ 63 retos y 3 cajas; 100 % de opciones incorrectas con `malentendido`; 100 % de retos con 3 pistas y explicación |
+| A2 | El contenido es verdad | `cargo xtask contenido --verificar` en verde: 73 retos y 3 cajas [usuario FP12, K97; antes «≥ 63»]; 100 % de opciones incorrectas con `malentendido`; 100 % de retos con 3 pistas y explicación |
 | A3 | La explicación aparece siempre | Prueba de propiedad del núcleo (criterio 3 de H1a) + aserción en todas las pruebas de extremo a extremo |
-| A4 | Accesibilidad automática | axe con 0 violaciones en P01-P03, P05-P10, P13, P15, P16 y P20, en noche y día, contraste normal y alto, y movimiento «Completas» y «Mínimas» |
+| A4 | Accesibilidad automática | axe con 0 violaciones en todas las pantallas del hito (P01, P03, P05, P07 a P13, P18, P20, P22, P24 y P28; antes, con la numeración vieja), en noche y día, contraste normal y alto, y movimiento «Completas» y «Mínimas» |
 | A5 | Accesibilidad manual | Lista de §5.6 completa para este alcance: NVDA + Firefox en el prólogo sin bloqueos; zoom al 200 % sin pérdida de contenido; colores forzados de Windows utilizables |
-| A6 | Rendimiento | Primera pantalla jugable ≤ 500 KB brotli; WASM ≤ 250 KB; LCP ≤ 4 s en 4G simulado (mediana de 3 ejecuciones de Lighthouse CI); apertura con ≤ 5 % de fotogramas por encima de 20 ms en el portátil de referencia |
-| A7 | Guardado fiable | Recargar en 10 puntos aleatorios conserva el estado (prueba de extremo a extremo); exportar en Chromium e importar en Firefox da la misma `VistaPartida`; una partida dañada lleva a P20 con «Importar una copia» |
-| A8 | Sin destello de tema | Prueba que carga con `rc.ajustes.v1` en «Día» y comprueba que `data-modo` está puesto antes del primer pintado (captura del primer fotograma) |
-| A9 | Regresión visual | Referencias aprobadas de L00-L02 (cada paso) y P01-P10 en 390, 1024 y 1440 px, en noche y día |
+| A6 | Rendimiento | Primera pantalla jugable ≤ 490 KB brotli; WASM ≤ 200 KB (canon d.17, K99); LCP ≤ 4 s en 4G simulado (mediana de 3 ejecuciones de Lighthouse CI); apertura con ≤ 5 % de fotogramas por encima de 20 ms en el portátil de referencia |
+| A7 | Guardado fiable | Recargar en 10 puntos aleatorios conserva el estado (prueba de extremo a extremo); exportar en Chromium e importar en Firefox da la misma `VistaPartida`; una partida dañada lleva a P28 con «Importar una copia» |
+| A8 | Sin destello de tema | Prueba que carga con `rc.ajustes.v1` en «Día» y comprueba que `data-tema` está puesto antes del primer pintado (captura del primer fotograma; K51) |
+| A9 | Regresión visual | Referencias aprobadas de L00-L02 (cada paso) y de las pantallas del hito (P01 a P13) en 390, 1024 y 1440 px, en noche y día |
 | A10 | El clásico sigue intacto | `cargo run`, `cargo build --examples` y el `git diff` contra `clasico-v0.1.0` en la CI |
-| A11 | Ronda 1 con principiantes (§5.8) | Con 3 personas: al menos 2 terminan el prólogo y los Casilleros sin ayuda externa en ≤ 90 min; ninguna lámina marcada como confusa por más de una persona; SUS medio ≥ 68 [estimación del umbral]; todos los defectos P1 y P2 corregidos antes de publicar |
-| A12 | Publicación limpia | La web está en la URL de vista previa; Playwright no registra ningún error de CSP en la consola |
+| A11 | Ronda 1 con principiantes (§5.8) | Con 3 personas: al menos 2 terminan el prólogo y los Casilleros sin ayuda externa en ≤ 90 min; ninguna lámina marcada como confusa por más de una persona; **ganas de volver**: al menos 2 de 3 dicen que sí a «¿Volverías mañana?» (K100); SUS medio ≥ 68 [estimación del umbral]; todos los defectos G1 y G2 corregidos antes de publicar |
+| A12 | Publicación limpia | La web está en `revientacajas.joseardiles.online` [usuario U05; la versión vigente de A12 es la del plan 7.4.4]; Playwright no registra ningún error de CSP en la consola |
 | A13 | Nada solo por sonido | Lista: cada sonido de la tabla de efectos tiene su equivalente visual; con el volumen general a 0 se completa el recorrido |
 | A14 | Textos | Revisión de los textos de interfaz con la guía de voz de la dirección (§9): verbos que dicen lo que hacen y se repiten igual en todo el flujo; errores que explican qué pasó y cómo arreglarlo |
 | A15 | Recalibración | Horas reales del usuario y JP completadas anotadas; previsión de H2 actualizada |
 
-**Entregables:** etiquetas `v0.1.0` y `web-v0.1.0`; web en la URL de vista previa; notas de la
+**Entregables:** etiquetas `v0.1.0` y `web-v0.1.0`; web en el dominio principal [usuario U05]; notas de la
 versión en español; informe de la ronda 1; vídeo de la apertura en noche y día para la revisión
 de arte; informe de velocidad.
 
@@ -541,27 +573,27 @@ probadores (R25); querer meter más distritos (la regla: lo que no cabe pasa a H
 ### 3.4 H2. Alfa «El Puerto» (`v0.2.0`)
 
 **Objetivo:** el corazón diferencial de Rust (propiedad, préstamos y *slices*) con el motor
-didáctico completo, el primer instalador de Windows con taller y la web nueva en el dominio
-principal. Al terminar, el juego cubre los capítulos 1 a 4 del Libro: lo que el temario llama su
-MVP. **Periodo:** del 31-05-2027 al 29-10-2027 [estimación].
+didáctico completo y el primer instalador de Windows con taller (la web nueva ya está en el
+dominio principal desde H1 [usuario U05]). Al terminar, el juego cubre los capítulos 1 a 4 del
+Libro: es la **alfa** (K29; el MVP son las paradas 0 a 2). **Periodo:** del 31-05-2027 al 29-10-2027 [estimación].
 
 | Dimensión | Alcance exacto |
 |---|---|
-| Pantallas | Nuevas: P11 Llavero, P12 Cuaderno (apuntes y concepciones erróneas), P14 Repaso, P17 Taller, P18 Golpe 0, P19 Versión de escritorio. Ampliadas: P10 con las estadísticas del temario §7.2; P13 con todos los errores del compilador vistos hasta la parada 6; P06 con T13 en escritorio; P09 con minijuegos |
-| Distritos | Completar Casilleros y Mercado al 100 % (+6 y +11 retos); Calle de los Oficios (30); Cocheras del Tranvía (35); El Puerto (40); Archivo Municipal, ala de consulta (40) y ala de recortes (30) |
-| Retos | +192; total acumulado ≈ **255** retos y 8 cajas de distrito (J00 a J07). En escritorio, J03 a J07 se juegan como T13 (código real) |
-| Tipos de reto | Nuevos: T06 con zonas editables, T08, T10, T13; T14 si S10 lo avala **[D14]** |
+| Pantallas | Nuevas: P16 Llavero, P17 El trabajito de la noche, P25 Taller con «Preparar el taller», P33 Versión de escritorio, P02 ¿Quién juega? Ampliadas: P19 con las estadísticas de sistemas §7; P20 con apuntes, ideas a revisar y todos los errores del compilador vistos hasta la parada 6; P08 con T13 en escritorio; P12 con minijuegos. Lista vigente: plan 7.4.1 b) y 7.4.5 |
+| Distritos | Completar Casilleros y Mercado al 100 % (+2 y +7 retos; 8 se adelantaron a H1 por K97 [usuario FP12]); Calle de los Oficios (30); Cocheras del Tranvía (35); El Puerto (40); Archivo Municipal, sala «Ventanillas de consulta» (40) y «Sala de recortes» (30) |
+| Retos | +184; total acumulado ≈ **257** retos y 8 cajas de distrito (J00 a J07). En escritorio, J03 a J07 se juegan como T13 (código real) |
+| Tipos de reto | Nuevos: T06 con zonas editables, T08, T10, T13; T14 si S10 lo avala **[U12]** |
 | Láminas | L03 a L10 |
 | Minijuegos | M1 Carga del furgón, M2 Reparto de llaves |
 | Motor `memoria` | Comprobador NLL completo (E0382, E0384, E0499, E0502, E0505, E0506, E0597) con `proptest`; `PrestarTramo`; disposición de `String`, `Vec` y *slices*; jugadas de minijuego traducidas a operaciones |
-| Sistemas | Dominio con Leitner de 6 cajas por concepto (la implementación de referencia del temario §6.3 se porta a `nucleo::dominio` con sus pruebas); llavero con 4 estados (C06); repaso diario «El trabajito de la noche»; refuerzo del Tuerto (la chuleta); concepciones erróneas detectadas; adaptación del temario §6.6; intercalado (30 % de retos anteriores desde la parada 6); examen de acceso opcional; selector opcional de seguridad (1 a 3 ganzúas) |
+| Sistemas | Dominio con Leitner de 6 cajas por concepto (se porta a `nucleo::dominio` la implementación de sistemas, apéndice A, con sus pruebas; K35); llavero con talla y óxido aparte (K66); repaso diario «El trabajito de la noche»; refuerzo de Reme (K07); ideas a revisar detectadas; adaptación de sistemas §4.6; intercalado (30 % de retos anteriores desde la parada 6); examen de acceso opcional; selector opcional de seguridad «Lo sé», «Creo que sí», «Lo dudo» (K17) |
 | Escritorio | Instalador NSIS por usuario; actualizaciones firmadas con clave propia; `partida.json` con escritura atómica y 3 copias; taller (compilar, probar, diagnósticos mientras se escribe); detección de Rust y guía de `rustup` |
-| Web | Migración del dominio (§7.8); *service worker* (juego sin conexión tras la primera visita) |
-| Insignias | +10 (20 en total). Propuestas: «Una llave, un dueño» (abrir J05), «Amigo del Escribano» (10 arreglos aplicando el `help:` sin pistas; el «Amigo del Perito» del temario), «Código real» (primera caja en escritorio), «Pase de visita» y «Pase de obra» (minijuego M2 sin errores), «Llave pulida» (primer concepto dominado), «Noche de trabajo» (completar un repaso), «Taquilla vacía» (predecir bien dónde se vacía una taquilla), «Ventanilla» (abrir J07), «Sin palanca» (resolver un E0382 sin `.clone()`) |
+| Web | *Service worker* (juego sin conexión tras la primera visita). La migración del dominio se adelantó a H1 [usuario U05] |
+| Insignias | **40** en la alfa (canon d.11), con los identificadores y nombres de sistemas §6 (K47, K48); la lista concreta, en el plan 3.10.4. Las propuestas anteriores de esta hoja de ruta quedan sustituidas |
 | Personajes | Montero y el Palanca con 4 expresiones; Ferro celebrando si no llegó en H1 |
-| Arte 2D | D02 consigna, D03 llave patentada, D04 pases, **D06 cintas de tiempo** (adelantada de la 1.0 porque el Archivo enseña la referencia colgante), insignias, iconos restantes |
-| Arte 3D | T03 hucha y cámara de banco con sus aperturas; T05 fondos de las paradas 3 a 6; arranque del kit modular de ciudad (T08) |
-| Audio | Ambientes y música de las paradas 3 a 6; **sistema de música por capas probado en El Puerto** (4 pistas sincronizadas) **[D11]**; efectos `alarma_general`, `tranvia`, `llave_oxidada` |
+| Arte 2D | ART-D02 consigna, ART-D03 llave patentada, ART-D04 pases, **ART-D06 cintas de tiempo** (adelantada de la 1.0 porque el Archivo enseña la referencia colgante), insignias, iconos restantes |
+| Arte 3D | ART-T03 hucha y cámara de banco con sus aperturas; ART-T05 fondos de las paradas 3 a 6; arranque del kit modular de ciudad (ART-T08) |
+| Audio | Ambientes y música de las paradas 3 a 6; **sistema de música por capas probado en El Puerto** (4 pistas sincronizadas) **[U09]**; efectos `alarma_general`, `tranvia`, `llave_oxidada` |
 | Accesibilidad | Auditoría manual completa con NVDA del Puerto y del Archivo (láminas y minijuegos con teclado) |
 
 **Criterios de aceptación:**
@@ -571,14 +603,14 @@ MVP. **Periodo:** del 31-05-2027 al 29-10-2027 [estimación].
 | B1 | Enseña lo difícil | Ronda 2 con 3 a 5 principiantes y pre y post test de 20 ítems de las paradas 0 a 6 (temario §7.4): post-test ≥ 70 %; ganancia normalizada ≥ 0,4; ninguna lámina confusa para más de una persona |
 | B2 | Las láminas no mienten | Triple coherencia en la CI para todos los guiones (guion declarado = comprobador de juguete = `rustc` real) |
 | B3 | El comprobador es sólido | `proptest` con ≥ 10.000 casos por propiedad (§5.2) sin fallos |
-| B4 | El taller funciona en un Windows limpio | En Windows Sandbox con solo `rustup` y `wasm32-wasip1` se resuelven J03 a J07; bucle infinito cortado en ≤ 2 s; salida recortada a 64 KB; `include_str!` rechazado con un mensaje claro |
-| B5 | El instalador es razonable | ≤ 35 MB; la app arranca en ≤ 3 s en el equipo de referencia; actualización de `v0.2.0` a `v0.2.1` instalada sola y con firma válida (prueba manual documentada) |
+| B4 | El taller funciona en un Windows limpio | En Windows Sandbox con solo `rustup` y `wasm32-wasip1` se resuelven J03 a J07; con los límites del canon d.17 (K42; se calibran en S2): compilación con `rustc` directo a `wasm32-wasip1`, 20 s de reloj, 1 GB y ≤ 8 procesos; ejecución de ≈ 2-5 s por prueba, 64 MB de memoria y 64 KB de salida; bucle infinito cortado; `include_str!` rechazado con un mensaje claro que dice el límite real |
+| B5 | El instalador es razonable | ≤ 60 MB (K71; canon d.17); la app arranca en ≤ 3 s en el equipo de referencia; actualización de `v0.2.0` a `v0.2.1` instalada sola y con firma válida (prueba manual documentada) |
 | B6 | Las partidas sobreviven | Una partida exportada de la web `v0.1.0` se importa en la `v0.2.0` (web y escritorio) sin perder progreso (prueba con el archivo de referencia `partida-v1.json`) |
-| B7 | El dominio cambia sin romper nada | La web nueva responde en `revientacajas.joseardiles.online` y el clásico en `revientacajas-terminal.joseardiles.online`; corte ≤ 5 min, anotado |
+| B7 | (Retirado [usuario U05]) | El cambio de dominio pasa a H1 (WE05, plan 6.11.5); ya no es un criterio de H2 |
 | B8 | Accesible | axe con 0 violaciones en todas las rutas; NVDA: recorrido completo del Puerto, con una lámina y el minijuego M1, sin bloqueos |
 | B9 | Minijuegos sin ratón | Prueba de extremo a extremo que completa M1 y M2 solo con teclado |
 | B10 | Presupuestos | Todos los de §5.9 en verde, incluido CodeMirror ≤ 160 KB cargado bajo demanda |
-| B11 | El repaso funciona | Pruebas del temario §6.3 en `nucleo::dominio` en verde; prueba de extremo a extremo de «repaso a los 3 días» con el reloj simulado de Playwright |
+| B11 | El repaso funciona | Pruebas de sistemas, apéndice A, en `nucleo::dominio` en verde; prueba de extremo a extremo de «repaso a los 3 días» con el reloj simulado de Playwright |
 | B12 | Sin conexión | Tras la primera visita, el prólogo se juega con la red cortada (`context.setOffline(true)`) |
 
 **Entregables:** `v0.2.0` (instalador en GitHub Releases como borrador; lo publica el usuario);
@@ -587,7 +619,7 @@ de la ronda 2; ADR si algo cambió.
 
 **Riesgos del hito:** las paradas 5 y 6 son la barrera de Rust para principiantes (temario);
 errores del comprobador (R04); el taller en equipos ajenos (R12, R13); SmartScreen asusta a los
-probadores de escritorio (R18); la migración del dominio (R19).
+probadores de escritorio (R18). (La migración del dominio, R19, pasa a H1 [usuario U05].)
 
 ### 3.5 H3. Beta por entregas (`v0.3` a `v0.6`)
 
@@ -597,10 +629,10 @@ web y del escritorio. Al cerrar la `v0.6`, el juego está **completo en funcione
 
 | Entrega | Nombre | Distritos | Retos | Cajas | Láminas | Minijuegos | Tipos y sistemas nuevos | Personajes y arte | Audio | Insignias acumuladas | Fecha [estimación] |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `v0.3` | «Los planos del Banco I» | 7 Jefatura, 8 Casino Oriente, 9 Ayuntamiento | 100 (≈ 355 acumulados) | J08, J09, J10 | L11, L12, L13 | M3 | T09; **«Ver cómo está hecho»** (el código del núcleo que evaluó la respuesta, con marcadores `// rayos-x:`); cuaderno completo | 6 expresiones para el Jefe, Reme, el Tuerto y el Palanca; fondos 7 a 9; D07 selector y rampas; D14 organigrama | Ambientes y música 7 a 9 | 26 | 28-01-2028 |
-| `v0.4` | «Los planos del Banco II» | 10 Gran Hotel, 11 Correos y Telégrafos, 12 Gremios | 110 (≈ 465) | J11, J12, J13 | L14, L15, L16 | — | Punto de decisión **D9** (1.0 completa o esencial) con la velocidad medida | Montero con 6 expresiones; fondos 10 a 12; D08 apartado y telegrama, D09 teletipo, D10 estante, D11 guardarropa, D12 insignias de gremio | Ambientes y música 10 a 12 | 32 | 28-04-2028 |
-| `v0.5` | «El plan» | 13 Torre del Reloj, 14 La Maqueta, 15 La Conservera | 90 (555) | J14, J15, J16 | L17, L18, L19 y L10 ampliada | M4 | T13 con `#[test]` en escritorio para la Maqueta (necesita S10.b); **vista Ciudad** (P04) | Fondos 13 a 15; ciudad axonométrica T06; D13 cinta y navaja; D15 maqueta | Ambientes y música 13 a 15 | 37 | 28-07-2028 |
-| `v0.6` | «El golpe del siglo» | ★ Banco Central | Proyecto final en 6 fases (escritorio) y «golpe guiado» (web) | La cámara de los 15 pestillos | Todas | — | Rúbrica del proyecto (bronce, plata, oro) calculada por el núcleo; giro, epílogo y créditos finales (P21); Noches libres después del final | Fondo del Banco; estuche 3D (T07); escena del giro | Música del Banco (big band) y del giro (piano solo); ambiente del Banco | 40 (3 secretas) | 29-09-2028 |
+| `v0.3` | «Los planos del Banco I» | 7 Jefatura, 8 Casino Oriente, 9 Ayuntamiento | 100 (≈ 357 acumulados) | J08, J09, J10 | L11, L12, L13 | M3 | T09; **«Ver cómo está hecho»** (el código del núcleo que evaluó la respuesta, con marcadores `// rayos-x:`); cuaderno completo | 6 expresiones para el Jefe, Reme, el Tuerto y el Palanca; fondos 7 a 9; ART-D07 selector y rampas; ART-D14 organigrama | Ambientes y música 7 a 9 | Crecen (canon d.11) | 28-01-2028 |
+| `v0.4` | «Los planos del Banco II» | 10 Gran Hotel, 11 Correos y Telégrafos, 12 Gremios | 110 (≈ 467) | J11, J12, J13 | L14, L15, L16 | — | [Superado, K89: U07, 1.0 completa o esencial, se decide al cerrar H2] | Montero con 6 expresiones; fondos 10 a 12; ART-D08 apartado y telegrama, ART-D09 teletipo, ART-D10 estante, ART-D11 guardarropa, ART-D12 insignias de gremio | Ambientes y música 10 a 12 | Crecen | 28-04-2028 |
+| `v0.5` | «El plan» | 13 Torre del Reloj, 14 La Maqueta, 15 La Conservera | 90 (557) | J14, J15, J16 | L17, L18, L19 y L10 ampliada | M4 | T13 con `#[test]` en escritorio para la Maqueta (necesita S10.b); **vista Ciudad** (P05) | Fondos 13 a 15; ciudad axonométrica ART-T06; ART-D13 cinta y navaja; ART-D15 maqueta | Ambientes y música 13 a 15 | Crecen | 28-07-2028 |
+| `v0.6` | «El golpe del siglo» | ★ Banco Central | Proyecto final en 6 fases (escritorio) y montaje guiado (web) | La cámara de los 15 pestillos | Todas | — | Rúbrica del proyecto (latón, plata y pan de oro, K38) calculada por el núcleo; giro, epílogo y créditos finales (P30); Noches libres después del final | Fondo del Banco; estuche 3D (ART-T07); escena del giro | Música del Banco (big band) y del giro (piano solo); ambiente del Banco | **118** (K47) | 29-09-2028 |
 
 **Criterios comunes a cada entrega beta:**
 
@@ -612,14 +644,14 @@ web y del escritorio. Al cerrar la `v0.6`, el juego está **completo en funcione
 | C4 | Presupuestos | §5.9 en verde |
 | C5 | Regresión visual | Referencias aprobadas de las láminas y pantallas nuevas |
 | C6 | El autor como primer probador | El usuario juega la entrega y responde al menos la mitad de los retos **como principiante**, antes de leer las soluciones; anota lo que no entendió |
-| C7 | Nada falso | Ningún defecto P1 abierto (P1 = enseña algo falso o bloquea el avance); P2 ≤ 3 |
+| C7 | Nada falso | Ningún defecto G1 abierto (G1 = enseña algo falso o bloquea el avance); G2 ≤ 3 |
 | C8 | Replanificación | Velocidad medida y calendario revisado |
 
 **Criterios propios de la `v0.6`:**
 
 1. Las 6 fases del proyecto final se pueden completar en escritorio en Windows Sandbox (incluidas
    la lectura del archivo y la variable de entorno de la fase 5 y «tu cerradura» de la fase 6).
-2. El «golpe guiado» de la web se completa de principio a fin (prueba de extremo a extremo).
+2. El montaje guiado del Banco Central en la web se completa de principio a fin (prueba de extremo a extremo).
 3. **Ronda 3**: retención a 2 semanas ≥ 60 % (temario §7.4) y SUS medio ≥ 75 [estimación del
    umbral] con 3 a 5 personas.
 4. Desde aquí, **congelación de funciones**: solo correcciones y pulido de contenido.
@@ -636,12 +668,12 @@ web y del escritorio. Al cerrar la `v0.6`, el juego está **completo en funcione
 | Licencias y créditos | `cargo-deny` para las licencias de las dependencias de Rust; licencias de npm; registro de créditos de audio, arte y fuentes; `OFL.txt` de cada familia junto a sus archivos |
 | Textos | Revisión completa con la guía de voz y tono de la dirección (§9) |
 | Enlaces | Revisión de los enlaces al Libro en español (su web bloquea las peticiones automáticas, según el temario: revisión manual) |
-| Descarga | Página P19 final con guía de SmartScreen y SHA-256 |
+| Descarga | Página P33 final con guía de SmartScreen y SHA-256 |
 | Audio | Mezcla final (niveles de la dirección §8.5) |
 | Ronda 4 | Personas nuevas: las dos primeras horas; y retención del grupo de la ronda 3 |
 | Caza de errores | Una semana dedicada |
 
-**Criterios de aceptación:** 0 defectos P1 y P2 abiertos; ≤ 10 P3 documentados; axe con 0
+**Criterios de aceptación:** 0 defectos G1 y G2 abiertos; ≤ 10 G3 documentados; axe con 0
 violaciones; lista manual al 100 %; presupuestos en verde; pruebas de extremo a extremo estables
 (≤ 1 % de fallos intermitentes en 20 ejecuciones); migración de partidas desde la `v0.1.0`
 hasta la `v0.9.0` probada; instalación limpia en Windows Sandbox: instalar, jugar, actualizar y
@@ -658,7 +690,7 @@ desinstalar sin perder la partida; ronda 4 con post-test ≥ 70 % y SUS ≥ 75.
   con regeneración de los mensajes de `rustc` y revisión humana (temario §9.3).
 
 **Criterios de aceptación:** definición de terminado de versión (§6.5) completa; la candidata
-pasa 2 semanas sin defectos P1 ni P2 nuevos; el usuario aprueba la versión jugando el prólogo y el
+pasa 2 semanas sin defectos G1 ni G2 nuevos; el usuario aprueba la versión jugando el prólogo y el
 Banco Central.
 
 ### 3.8 H6. Expansión (después de la 1.0)
@@ -666,7 +698,7 @@ Banco Central.
 | Línea | Contenido | Depende de | Tamaño [estimación] | Notas |
 |---|---|---|---|---|
 | 1.1 «Noches libres» | Plantillas paramétricas de retos (variantes nuevas verificadas en CI); completar el 100 % de los retos si se publicó la 1.0 esencial; T14 y la vista Ciudad si se pospusieron | 1.0 | 15-40 JP | Mantiene vivo el repaso |
-| 1.2 Distribución | Firma de código (§11); estudiar la Microsoft Store | Licencia libre (D1) para SignPath | 3-8 JP | La tienda es gratis para particulares [verificado], pero Tauri 2 no genera MSIX de serie [verificado]: haría falta un paquete propio, sin el actualizador de Tauri, y comprobar que la tienda admite que la app lance el `rustc` del jugador [sin verificar] |
+| 1.2 Distribución | Firma de código (§11); estudiar la Microsoft Store | Licencia libre (U01) para SignPath | 3-8 JP | La tienda es gratis para particulares [verificado], pero Tauri 2 no genera MSIX de serie [verificado]: haría falta un paquete propio, sin el actualizador de Tauri, y comprobar que la tienda admite que la app lance el `rustc` del jugador [sin verificar] |
 | 1.3 Taller 3D | T10: la cerradura de cristal en tiempo real con Threlte y glTF | S6 avalado | 6-10 JP | Siempre con alternativa de sprites |
 | 1.4 macOS y Linux | Taller sin Job Object (en Linux, `rlimit` y *cgroups*; en macOS, límites de proceso) | Spike propio | 8-15 JP | Firmar para macOS exige el programa de desarrolladores de Apple, de pago |
 | 2.0 Temporada 2 | Parada 16 Muelles de la Grúa (`Box`, `Rc`, `RefCell`; Montero revisa préstamos al ejecutar), 17 Central Telefónica (hilos, canales, `Mutex`), 18 Hipódromo (`async`, `.await`) | Temario de la temporada 2 (por escribir) | 40-70 JP por distrito | Cada distrito con su definición de terminado completa |
@@ -676,8 +708,11 @@ Banco Central.
 
 ## 4. Desglose del trabajo (WBS), estimaciones y dependencias
 
+**[Superado en parte:** los paquetes vigentes, con los que añaden U04 y U05 (S12, NR16, WE04 a
+WE07, AP25, AP26, XT07, CI07, ES07; WE03 retirado), y sus estimaciones están en el plan 7.5.**]**
+
 Todas las cifras son **[estimación]** en JP (jornadas-persona de 6 h, §1.1). «Depende de» cita
-otros paquetes, spikes (S*n*), tareas de la Fase P (P*n*) o decisiones (D*n*). «Hito» es el
+otros paquetes, spikes (S*n*), tareas de la Fase P (FP*n*) o decisiones (U*nn*). «Hito» es el
 primero en que se necesita; «continuo» significa que crece con cada distrito.
 
 ### 4.1 Paquetes de trabajo por área
@@ -686,19 +721,19 @@ primero en que se necesita; «continuo» significa que crece con cada distrito.
 
 | ID | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| NR01 | *Workspace*, `rust-toolchain.toml`, alias de `xtask`, reglas de dependencias comprobadas con `cargo tree` | 1-2 | P4 | H0 |
-| NR02 | Tipos de contenido, `Catalogo`, carga del JSON por nivel | 3-5 | NR01, XT02 | H0-H1a |
+| NR01 | *Workspace*, `rust-toolchain.toml`, alias de `xtask`, reglas de dependencias comprobadas con `cargo tree` | 1-2 | FP4 | H0 |
+| NR02 | Tipos de contenido, `Catalogo`, carga del JSON por distrito | 3-5 | NR01, XT02 | H0-H1a |
 | NR03 | `Partida`, `Accion`, `Evento`, `despachar`, `VistaPartida`, semilla determinista | 3-5 | NR01 | H0-H1a |
 | NR04 | Evaluación de T01-T05, T07, T11 y T12; comparación de respuestas con `ra-ap-rustc_lexer`; diferencias de salida con `similar` | 5-8 | NR02, NR03 | H1a-H1 |
 | NR05 | Evaluación de T06 (zonas editables), T08, T09 y T10 | 4-7 | NR04 | H2-v0.3 |
-| NR06 | Economía, alarma, botín, pistas y silenciador | 3-5 | NR03, sección de mecánicas | H1a-H1 |
+| NR06 | Economía, alarma, botín, pistas y silenciador | 3-5 | NR03, `sistemas-de-juego.md` (K78) | H1a-H1 |
 | NR07 | Motor de logros (condiciones como `enum` + `match`) | 2-4 | NR03 | H1a-H1 |
 | NR08 | Dominio: Leitner por concepto, repaso, concepciones erróneas, adaptación, intercalado | 5-8 | NR03 (los datos se registran desde H1) | H2 |
 | NR09 | Formato de partida versionado, migraciones y archivos de referencia | 1-3 (+ continuo) | NR03 | H1 y cada versión |
 | NR10 | Marcadores `// rayos-x` y extracción para «Ver cómo está hecho» | 1-2 | XT05 | v0.3 |
 | NR11 | `nucleo::clasico` (pistas `#`, `~`, `.`) como referencia de «tu cerradura» | 1-2 | NR03 | v0.6 |
 | NR12 | `nucleo-web`: fachada, tipos con `tsify`, `wasm-bindgen-test` | 3-5 | NR03 | H0-H1 |
-| NR13 | Rúbrica del proyecto final (bronce, plata, oro) | 1-2 | NR11, TA05 | v0.6 |
+| NR13 | Rúbrica del proyecto final (latón, plata y pan de oro, K38) | 1-2 | NR11, TA05 | v0.6 |
 
 #### Motor didáctico (ME): `crates/memoria`
 
@@ -716,7 +751,7 @@ primero en que se necesita; «continuo» significa que crece con cada distrito.
 | TA01 | `rustc` hacia `wasm32-wasip1`, wasmtime, Job Object, prefiltro con `syn`, límites | 5-8 | NR01, S2 | H0-H2 |
 | TA02 | Arnés de pruebas ocultas con `rustc --test`, una instancia por prueba, `should_panic` | 3-5 | TA01, S10 | H2 |
 | TA03 | Diagnósticos mientras se escribe (`--emit=metadata`), posiciones por línea y columna | 2-3 | TA01 | H2 |
-| TA04 | Etapas de `examples/` (T14) según D14 | 3-6 | TA01, S10, D14 | H2 o 1.1 |
+| TA04 | Etapas de `examples/` (T14) según U12 | 3-6 | TA01, S10, U12 | H2 o 1.1 |
 | TA05 | Proyecto final: *preopen*, entorno controlado, «tu cerradura» por tuberías | 3-5 | TA02, S10 | v0.6 |
 
 #### Herramientas (XT): `xtask`
@@ -724,11 +759,11 @@ primero en que se necesita; «continuo» significa que crece con cada distrito.
 | ID | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
 | XT01 | `cargo xtask wasm` y `cargo xtask web` | 2-3 | NR12 | H0 |
-| XT02 | `cargo xtask contenido`: validación, referencias cruzadas, JSON por nivel con *hash*, esquema con `schemars`, `.taplo.toml` | 4-6 | NR02, S5 | H0-H1a |
+| XT02 | `cargo xtask contenido`: validación, referencias cruzadas, JSON por distrito con *hash*, esquema con `schemars`, `.taplo.toml` | 4-6 | NR02, S5 | H0-H1a |
 | XT03 | `--verificar` con `rustc`: compila o no, códigos, salida en el sandbox del taller, huecos, permutaciones de *parsons*, arreglos, triple coherencia, instantáneas de mensajes, caché por *hash* | 6-10 | XT02, TA01, ME01 | H1a-H2 |
 | XT04 | `cargo xtask arte`: Blender sin ventana, hojas de sprites, AVIF y WebP | 2-4 | A301 | H1 |
 | XT05 | `presupuesto`, `version` (un solo número para escritorio y app), extracción de `rayos-x` | 2-3 | XT01 | H1-v0.3 |
-| XT06 | Lint pedagógico y del canon de nombres (§5.7); `cargo xtask diario` para analizar diarios de sesión | 2-4 | XT02, P2 | H1 |
+| XT06 | Lint pedagógico y del canon de nombres (§5.7), con `contenido/terminos-prohibidos.toml` (FP3); `cargo xtask diario` para analizar diarios de sesión | 2-4 | XT02, FP2 | H1 |
 
 #### Interfaz (AP): `app/`
 
@@ -740,16 +775,16 @@ primero en que se necesita; «continuo» significa que crece con cada distrito.
 | AP04 | Dial, ruedas, pestillos, llavero | 5-8 | AP03 | H1a-H2 |
 | AP05 | Director: cola de eventos, animación, sonido y anuncio con los 3 niveles de movimiento | 3-5 | AP01, AU01 | H1a |
 | AP06 | Portada, primer arranque, plano (vista Plano) | 4-7 | AP03, AP04, A207 | H1a-H1 |
-| AP07 | Briefings: árbol tipado, `:::visual`, `[[glosario]]`, preguntas finales | 3-5 | XT02, VI01 | H1a |
+| AP07 | Planes del Jefe: árbol tipado, `:::visual`, `[[glosario]]`, preguntas finales | 3-5 | XT02, VI01 | H1a |
 | AP08 | Cerradura: marco, panel de resultado, ficha del Escribano, pistas, diario de sesión | 5-8 | AP03, NR04 | H1a-H1 |
 | AP09 | Interfaces de T01-T05, T07, T11 y T12 | 8-12 | AP08, AP10 | H1a-H1 |
 | AP10 | `CodigoLeible` (Lezer) con huecos y `EditorRust` (CodeMirror cargado bajo demanda) | 7-11 | AP02, S4 | H0-H2 |
 | AP11 | Interfaces de T06 editable, T08, T09, T10 y T13 | 6-10 | AP09, AP10, TA03 | H2-v0.3 |
 | AP12 | La apertura (corta y completa) con sprites, CSS 3D y movimiento reducido | 4-6 | AP04, A303, AU02 | H1a-H1 |
-| AP13 | Expediente (insignias, estadísticas), llavero, cuaderno, archivo | 6-10 | NR07, NR08 | H1-v0.3 |
+| AP13 | Expediente (estadísticas), insignias, llavero y cuaderno (con glosario y artículos del Escribano) | 6-10 | NR07, NR08 | H1-v0.3 |
 | AP14 | Ajustes completos, créditos, exportar e importar, pantallas de sistema | 3-5 | AP02, NR09 | H1 |
 | AP15 | Repaso diario y Noches libres | 3-5 | NR08 | H2-v0.6 |
-| AP16 | Taller, golpe 0 y página de la versión de escritorio | 3-5 | TA01, ES03 | H2 |
+| AP16 | Taller, «Preparar el taller» y página de la versión de escritorio | 3-5 | TA01, ES03 | H2 |
 | AP17 | Vista Ciudad (render y máscaras de ventanas) | 3-5 | A308 | v0.5 |
 | AP18 | `/dev/galeria` y `/dev/reto/[id]` | 2-4 | AP03 | H0-continuo |
 | AP19 | *Service worker* y caché por versión | 2-3 | WE01 | H2 |
@@ -771,17 +806,17 @@ primero en que se necesita; «continuo» significa que crece con cada distrito.
 
 | ID | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| CO01 | Guía de redacción de retos y plantillas (a partir del temario y del canon) | 2-3 | P2, S5 | H1a |
-| CO02 | Prólogo: 7 escenas, 15 retos, J00, diálogos | 4-6 | CO01 | H1a |
-| CO03 | **Un distrito**: briefing, 25-40 retos con distractores y 3 pistas, 2-6 guiones, caja del distrito (web y escritorio), diálogos, glosario y errores nuevos. **× 15 distritos** | 8-14 por distrito; **120-210** en total | CO01 y las láminas del distrito | H1-v0.5 |
-| CO04 | `errores-rustc.toml`: ≈ 45 códigos con la explicación del Jefe | 6-10 | CO01 | H1-v0.5 |
-| CO05 | Glosario: ≈ 150 términos con su glosa | 3-5 | CO01 | continuo |
-| CO06 | 40 insignias: nombre, condición y pista de la silueta | 2-3 | NR07 | H1-v0.6 |
-| CO07 | Narrativa transversal: pistas sembradas del giro, giro, epílogo, voces de Montero y del Palanca | 4-7 | P2 | v0.3-v0.6 |
-| CO08 | Banco Central: 6 fases (escritorio) y golpe guiado (web) | 8-12 | TA05, NR11 | v0.6 |
+| CO01 | Guía de redacción de retos y plantillas (a partir del temario y del canon) | 2-3 | FP2, S5 | H1a |
+| CO02 | Prólogo: 7 escenas, 17 retos [usuario FP12, K97], J00, diálogos; elegir el reto de C00.8 (`panic!` o «clasificar situaciones») [usuario FP13, regla 1] | 4-6 | CO01 | H1a |
+| CO03 | **Un distrito**: plan del Jefe, 25-40 retos con distractores y 3 pistas, 2-6 guiones, caja del distrito (web y escritorio), diálogos, glosario y errores nuevos. **× 15 distritos** | 8-14 por distrito; **120-210** en total | CO01 y las láminas del distrito | H1-v0.5 |
+| CO04 | `errores-rustc.toml`: 47 fichas del Escribano (canon d.1; antes «≈ 45 códigos») | 6-10 | CO01 | H1-v0.5 |
+| CO05 | Glosario: unos 120 términos con su glosa (canon d.1; antes «≈ 150») | 3-5 | CO01 | continuo |
+| CO06 | 118 insignias (K47): el catálogo ya existe en sistemas §6; queda la pista de la silueta y el texto de ambiente | 2-3 | NR07 | H1-v0.6 |
+| CO07 | Narrativa transversal: pistas sembradas del giro, giro, epílogo, voces de Montero y del Palanca | 4-7 | FP2 | v0.3-v0.6 |
+| CO08 | Banco Central: 6 fases (escritorio) y montaje guiado (web) | 8-12 | TA05, NR11 | v0.6 |
 | CO09 | Instrumentos de los pilotos: pre y post test de 20 ítems, guion de sesión, hoja de observación | 2-3 | — | H1 |
 
-Desglose orientativo de un distrito medio (CO03) [estimación]: briefing 1-2 JP; 35 retos a
+Desglose orientativo de un distrito medio (CO03) [estimación]: plan del Jefe 1-2 JP; 35 retos a
 0,6-1 h cada uno (redacción, verificación y correcciones) ≈ 4-6 JP; guiones 1-2 JP; caja del
 distrito 1-2 JP; diálogos 0,5-1 JP; revisión de claridad del usuario 1-2 JP; correcciones tras
 la revisión 0,5-1 JP.
@@ -791,22 +826,22 @@ la revisión 0,5-1 JP.
 | ID | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
 | A201 | Logo (variantes) e icono de la aplicación | 3-5 | — | H1 |
-| A202 | Kit de interfaz en SVG (U01-U08) y texturas | 4-6 | — | H1a-H1 |
+| A202 | Kit de interfaz en SVG (ART-U01 a ART-U08) y texturas | 4-6 | — | H1a-H1 |
 | A203 | 45 iconos «grabado en latón» | 4-6 | — | H1 |
-| A204 | Piezas de las láminas D01-D15 | 8-14 | — | H1-v0.5 |
-| A205 | 40 insignias esmaltadas (4 metales) | 6-10 | CO06 | H1-v0.6 |
-| A206 | Personajes: 7 bustos con hasta 6 expresiones, cuerpo entero del Jefe, siluetas del jugador | 15-30 | D10 | H1-v0.4 |
+| A204 | Piezas de las láminas ART-D01 a ART-D15 | 8-14 | — | H1-v0.5 |
+| A205 | 118 insignias esmaltadas (4 metales con marca de forma, K104); dibujo central ≤ 3 KB cada uno (K47: revisar la estimación) | 6-10 | CO06 | H1-v0.6 |
+| A206 | Personajes: 7 bustos con hasta 6 expresiones, cuerpo entero del Jefe, siluetas del jugador | 15-30 | U08 | H1-v0.4 |
 | A207 | Plano de la Línea 1 (SVG accesible) | 2-4 | — | H1 |
 | A208 | Fileteado: portada, estuche, marco de la apertura | 2-4 | — | H1 |
 | A301 | Biblioteca de materiales, montajes de luz y `render_lote.py` | 3-5 | S6 | H0 |
-| A302 | T01 puerta de la cámara con 15 pestillos | 3-5 | A301 | H1 |
-| A303 | T02 caja fuerte y su apertura | 3-5 | A301 | H0-H1 |
-| A304 | T03 hucha y cámara de banco | 3-5 | A301 | H2 |
-| A305 | T04 cerradura de cristal en corte | 2-4 | A301 | H1 |
-| A306 | T09 Ferro: modelo y sprites | 3-5 | A301 | H1-H2 |
-| A307 | T05: 16 fondos de briefing en noche y día, con capas | 16-30 | A308 | H1-v0.6 |
-| A308 | T08 kit modular de ciudad y T06 ciudad axonométrica | 6-12 | A301 | H2-v0.5 |
-| A309 | T07 estuche de terciopelo | 1-2 | A301 | v0.6 |
+| A302 | ART-T01 puerta de la cámara con 15 pestillos | 3-5 | A301 | H1 |
+| A303 | ART-T02 caja fuerte y su apertura | 3-5 | A301 | H0-H1 |
+| A304 | ART-T03 hucha y cámara de banco | 3-5 | A301 | H2 |
+| A305 | ART-T04 cerradura de cristal en corte | 2-4 | A301 | H1 |
+| A306 | ART-T09 Ferro: modelo y sprites | 3-5 | A301 | H1-H2 |
+| A307 | ART-T05: 16 fondos del plan del Jefe en noche y día, con capas | 16-30 | A308 | H1-v0.6 |
+| A308 | ART-T08 kit modular de ciudad y ART-T06 ciudad axonométrica | 6-12 | A301 | H2-v0.5 |
+| A309 | ART-T07 estuche de terciopelo | 1-2 | A301 | v0.6 |
 
 #### Audio (AU)
 
@@ -815,8 +850,8 @@ la revisión 0,5-1 JP.
 | AU01 | Motor de audio: buses, subtítulos, mono, calma, silencio al perder el foco, bajar al leer | 3-5 | AP01 | H1a-H1 |
 | AU02 | 22 efectos: selección CC0, grabación propia, edición, variaciones | 5-9 | — | H1-H2 |
 | AU03 | Ambientes de 17 lugares (bucles de más de 60 s) | 6-10 | — | H1-v0.6 |
-| AU04 | Música del MVP (4 piezas de una capa) | 3-6 | D11 | H1 |
-| AU05 | Música de la 1.0 (18 arreglos del motivo, 4 capas) | 20-40, o encargo | D11 | H2-v0.6 |
+| AU04 | Música del MVP (4 piezas de una capa) | 3-6 | U09 | H1 |
+| AU05 | Música de la 1.0 (18 arreglos del motivo, 4 capas) | 20-40, o encargo | U09 | H2-v0.6 |
 | AU06 | Mezcla final y normalización | 2-4 | — | H4 |
 
 #### Accesibilidad (AC), escritorio (ES), web (WE), CI/CD (CI), QA y documentación (DO)
@@ -833,8 +868,8 @@ la revisión 0,5-1 JP.
 | ES05 | Pruebas de extremo a extremo del escritorio | 2-4 | ES04, S9 | H0-H2 |
 | ES06 | Página de descarga, guía de SmartScreen, SHA-256 | 1-2 | ES04 | H2 |
 | WE01 | `wrangler.jsonc`, `_headers`, CSP con *hashes* | 1-2 | AP01, S7 | H0 |
-| WE02 | Vista previa y entorno `produccion` | 1 | WE01, D8 | H1 |
-| WE03 | Migración del dominio (§7.8) | 1-2 | WE02 | H2 |
+| WE02 | Entorno `produccion` en el dominio principal (vista previa retirada [usuario U05]; plan 7.5) | 1 | WE01, U05 | H1 |
+| WE03 | (Retirado [usuario U05]: la mudanza del dominio pasa a WE04 y WE05, en H1a y H1; plan 6.11.5) | — | — | — |
 | CI01 | `ci.yml` base: formato, clippy, pruebas, ejemplos, `git diff` del clásico | 1-2 | NR01 | H0 |
 | CI02 | Trabajos de contenido, web y taller en Windows | 2-3 | XT03 | H1a |
 | CI03 | Matriz de Playwright, axe y regresión visual en contenedor | 2-4 | AP18, S11 | H0-H1 |
@@ -847,13 +882,13 @@ la revisión 0,5-1 JP.
 | QA04 | Rondas con principiantes (4 rondas: preparar, sesiones, análisis) | 16-24 | CO09 | H1-H4 |
 | QA05 | Rendimiento en dispositivos | 2-4 | — | H1, H4 |
 | QA06 | Caza de errores en cada hito | 5-10 | — | cada hito |
-| DO01 | `CONTRIBUIR.md`, escalera, plantillas de *issue* y PR | 2-3 | D1 | H1 |
-| DO02 | `README.md` y `deploy/README.md` | 1-2 | WE03 | H2 |
+| DO01 | `CONTRIBUIR.md`, escalera, plantillas de *issue* y PR | 2-3 | U01 | H1 |
+| DO02 | `README.md` y `deploy/README.md` | 1-2 | WE05 | H1 y H2 |
 | DO03 | Guía de contenido (cómo escribir un reto) | 2-3 | CO01 | H1 |
 | DO04 | ADR y registro de spikes | 1-2 | — | continuo |
 | DO05 | Documentación en el código (`rustdoc`) pensada para «Ver cómo está hecho» | 3-5 | — | continuo |
 | DO06 | Notas de versión (≈ 8 versiones) | 8 | CI06 | cada versión |
-| DO07 | Política de privacidad («no recogemos datos»), créditos y licencias | 1-2 | D1 | H1 |
+| DO07 | Política de privacidad, créditos y licencias. [Superado: con U04 = (b) la política ya no es «no recogemos datos»; se revisa antes del 30-04-2027 con la autoridad peruana (plan 6.11.6 y 7.5)] | 1-2 | U01, U04 | H1 |
 
 ### 4.2 Resumen por área y tiempo del usuario
 
@@ -876,7 +911,7 @@ la revisión 0,5-1 JP.
 | QA | 36 | 61 | 60 % | 130-220 |
 | Documentación | 18 | 25 | 30 % | 30-45 |
 | Gestión (Fase P, replanificación, decisiones) | — | — | 100 % | 60-100 |
-| **Total** | **≈ 580** | **≈ 990** | | **≈ 1.500-2.600** |
+| **Total** | **≈ 580** | **≈ 990** | | **≈ 1.500-2.600** [superado: plan 7.5.2] |
 
 Lectura: **el contenido es el 26 % del tamaño y el 27 % de las horas del usuario**; la interfaz y
 las visualizaciones juntas, otro 22 %. El arte y el audio, si se encargan fuera, pasan de horas
@@ -886,8 +921,8 @@ del usuario a dinero (§11).
 
 ```mermaid
 flowchart LR
-  P2["P2 canon de nombres"] --> CO01["CO01 guía de retos"]
-  P4["P4 repositorio limpio<br/>clasico-v0.1.0"] --> NR01["NR01 workspace"]
+  P2["FP2 canon (hecho)"] --> CO01["CO01 guía de retos"]
+  P4["FP4 repositorio limpio<br/>clasico-v0.1.0"] --> NR01["NR01 workspace"]
   NR01 --> S1["S1 esqueleto"]
   S1 --> NR03["NR03 Partida y despachar"]
   S1 --> AP01["AP01 app SPA"]
@@ -932,7 +967,7 @@ flowchart LR
   NR08 --> H2
 ```
 
-**Camino crítico** [estimación]: P4 → NR01 → S1 → S5 → XT02 → XT03 (necesita además TA01 y
+**Camino crítico** [estimación]: FP4 → NR01 → S1 → S5 → XT02 → XT03 (necesita además TA01 y
 ME01) → CO02 → H1a → contenido de Casilleros y Mercado → ronda 1 → **H1**; y después ME02 →
 VI03 → contenido del Puerto y del Archivo → ronda 2 → **H2**. El contenido está en el camino
 crítico de todos los hitos: por eso el formato de contenido se congela pronto (S5) y la
@@ -943,6 +978,9 @@ interfaz y kit firmado; arte 3D (guiones `bpy`); arte 2D (SVG); audio; contenido
 distrito una vez congelado el formato). Detalle de quién trabaja en cada carril en §8.3.
 
 ### 4.4 Calendario del escenario de referencia (20 h/semana del usuario)
+
+**[Superado:** el calendario vigente, con fechas P50 y P80, es el del plan 7.5.5; el cambio de
+dominio ya no va con la ronda 2, sino en H1 [usuario U05].**]**
 
 ```mermaid
 gantt
@@ -969,7 +1007,7 @@ gantt
     Taller e instalador                       :ta, 2027-06-14, 2027-09-10
     El Puerto                                 :d5, 2027-07-19, 2027-08-27
     El Archivo Municipal                      :d6, 2027-08-30, 2027-10-08
-    Ronda 2 y cambio de dominio               :r2, 2027-10-11, 2027-10-29
+    Ronda 2                                   :r2, 2027-10-11, 2027-10-29
     H2 alfa v0.2.0                            :milestone, h2, 2027-10-29, 0d
     section Beta
     v0.3 distritos 7 a 9                      :b1, 2027-11-01, 2028-01-28
@@ -988,8 +1026,8 @@ gantt
 |---|---|
 | Desviación ≤ 15 % | Ninguna: absorbe el colchón |
 | 15-30 % | Revisar qué paquete se comió el tiempo; si es contenido, subir el uso de plantillas paramétricas; si es arte, simplificar (palancas de §1.5) |
-| > 30 % | Activar palancas de la «1.0 esencial» (D9) **antes** de mover fechas |
-| El usuario no llega a sus horas tres semanas seguidas | Revisar el escenario de dedicación (D2) con él; nunca compensar con semanas de 40 h (R06) |
+| > 30 % | Activar palancas de la «1.0 esencial» (U07) **antes** de mover fechas |
+| El usuario no llega a sus horas tres semanas seguidas | Revisar el escenario de dedicación (U02) con él; nunca compensar con semanas de 40 h (R06) |
 
 ---
 
@@ -1006,7 +1044,7 @@ enseñar**, las personas que juegan.
 |---|---|---|---|---|
 | Unitarias, de propiedades e instantáneas de Rust | `cargo test`, `proptest` 1.12.0, `insta` 1.49.0 [de arquitectura]; `cargo-nextest` 0.9.154 opcional [verificado] | `nucleo`, `memoria`, `taller`, `xtask` | En cada *push*; en local al guardar (`bacon`) | `nucleo` + `memoria` < 1 min |
 | Fachada WASM | `wasm-bindgen-test` 0.3.80 [de arquitectura] en navegador sin ventana | Serialización entre Rust y TypeScript, errores | En cada *push* | < 2 min |
-| Contenido | `cargo xtask contenido --verificar` | §5.7 | En cada *push* y PR | ≤ 10 min con 555 retos, gracias a la caché por *hash* [estimación] |
+| Contenido | `cargo xtask contenido --verificar` | §5.7 | En cada *push* y PR | ≤ 10 min con 557 retos, gracias a la caché por *hash* [estimación] |
 | Tipos y accesibilidad estática | `svelte-check` | Tipos generados desde Rust; avisos de accesibilidad del compilador de Svelte (tratados como errores) | En cada *push* | < 1 min |
 | Componentes | `vitest` 5.1.2 [verificado] + `@testing-library/svelte` | §5.3 | En cada *push* | < 1 min |
 | Extremo a extremo | `@playwright/test` 1.66.0 [verificado] | §5.4 | Cada PR: Chromium; en `main` y antes de cada versión: Chromium, Firefox y WebKit | < 10 min por motor |
@@ -1027,11 +1065,11 @@ enseñar**, las personas que juegan.
   `&str` y `&  str` son la misma respuesta).
 - Propiedad «la explicación siempre llega»: para cualquier secuencia de acciones, cada `Responder`
   produce exactamente un `ExplicacionLista`.
-- Economía: el botín nunca es negativo; las pistas nunca se bloquean por falta de dinero (el
-  Tuerto fía, temario §4.2); el orden de las pistas se respeta.
+- Economía: el botín nunca es negativo; las pistas nunca se bloquean por falta de dinero (su coste
+  sale del botín de la rueda y no hay deuda, K08); el orden de las pistas se respeta.
 - Determinismo: misma semilla + mismas acciones = misma partida. Se graba la lista de acciones de
   un recorrido y se reproduce (prueba de repetición).
-- Dominio: las pruebas de la implementación de referencia del temario (§6.3) se portan tal cual.
+- Dominio: las pruebas de la implementación de referencia de sistemas (apéndice A, K35) se portan tal cual.
 - Logros: cada condición con un caso que la cumple y otro que se queda a una acción de cumplirla.
 - Partidas: ida y vuelta (`deserializar(serializar(p)) == p`, con `proptest`); cada archivo de
   referencia `partida-vN.json` carga y migra a la versión actual.
@@ -1089,10 +1127,10 @@ texto al 200 % (ajuste del juego), `locale: 'es-ES'`.
 | R1 Primer arranque | Alias, aviso de guardado, portada | H1a |
 | R2 Prólogo con aciertos | De principio a fin | H1a |
 | R3 Prólogo fallando cada reto una vez | La explicación aparece siempre | H1a |
-| R4 Pistas | En orden; no se salta a la ganzúa; sin botín, el Tuerto fía | H1 |
+| R4 Pistas | En orden; no se puede saltar a la chuleta; con la bolsa vacía la pista sigue disponible y se cobra de la rueda (K08) | H1 |
 | R5 Guardado | Recargar en puntos aleatorios conserva el estado | H1a |
 | R6 Exportar e importar | Entre dos navegadores distintos | H1 |
-| R7 Partida dañada | Lleva a P20 con «Importar una copia» | H1 |
+| R7 Partida dañada | Lleva a P28 con «Importar una copia» | H1 |
 | R8 Tema | Sin destello; el cambio de modo en Ajustes se ve en vivo | H1 |
 | R9 Solo teclado | Recorrido completo; el foco siempre visible (se comprueba el estilo calculado) | H1 |
 | R10 Movimiento reducido | Ninguna animación de desplazamiento (`document.getAnimations()`) | H1 |
@@ -1120,7 +1158,7 @@ Dos capas, porque cada una ve cosas distintas:
 | Qué se captura | Variantes | Tolerancia |
 |---|---|---|
 | Cada lámina en cada paso (desde `/dev/reto`) | Noche y día a 1280 px; contraste alto en una muestra | `maxDiffPixelRatio` 0,001 (las láminas deben ser exactas) |
-| Pantallas P01 a P21 | 390, 1024 y 1440 px; noche y día | 0,01 (los renders en AVIF o WebP varían un poco al decodificarse) |
+| Pantallas del canon (b.8) | 390, 1024 y 1440 px; noche y día | 0,01 (los renders en AVIF o WebP varían un poco al decodificarse) |
 | Componentes de la galería (`/dev/galeria`) | Todos sus estados; noche y día | 0,001 |
 
 **Para que sea determinista (S11):** imagen oficial de Playwright de la misma versión; fuentes
@@ -1150,12 +1188,12 @@ WebView2 (escritorio) no tienen referencias automáticas: se revisan a mano en c
 
 | Área | Comprobación | Criterio WCAG de referencia |
 |---|---|---|
-| Teclado | Orden de foco lógico; ninguna trampa; atajos del temario (1 a 4, Intro, P, A); Escape cierra fichas y etiquetas | 2.1.1, 2.1.2, 2.4.3 |
+| Teclado | Orden de foco lógico; ninguna trampa; atajos del canon d.15 (1 a 6, Intro, N, P, S, L, O, M...); Escape cierra fichas y etiquetas | 2.1.1, 2.1.2, 2.4.3 |
 | Foco | Anillo de latón visible siempre | 2.4.7 (y 2.4.11) |
 | Lector de pantalla | NVDA + Firefox y NVDA + Chrome en web; Narrador + WebView2 en escritorio. Nombres, roles y estados; un anuncio por evento, sin saturar; cada lámina narrada y su vista de tabla equivalente | 1.1.1, 1.3.1, 4.1.2, 4.1.3 |
 | Zoom y reflujo | Zoom del navegador al 200 % sin pérdida; reflujo a 320 px CSS; espaciado de texto aumentado | 1.4.4, 1.4.10, 1.4.12 |
 | Color | Colores forzados de Windows utilizables; simulación de protanopía, deuteranopía y tritanopía sin pérdida de información (forma + icono + palabra) | 1.4.1, 1.4.11 |
-| Movimiento | Los 3 niveles funcionan; nada se mueve solo más de 5 s sin pedirlo; nada parpadea más de 3 veces por segundo | 2.2.2, 2.3.1 |
+| Movimiento | Los 3 niveles funcionan; nada se mueve solo más de 5 s sin pedirlo; nada parpadea más de 2 veces por segundo (margen sobre el límite de 3; canon d.16, K58) | 2.2.2, 2.3.1 |
 | Sonido | Subtítulos de sonido, audio mono, modo calma; ninguna información solo por sonido | 1.2, 1.4.2 |
 | Objetivos táctiles | ≥ 44 × 44 px | 2.5.8 (y la regla de la dirección) |
 | Tiempo | Sin límites de tiempo por defecto | 2.2.1 |
@@ -1168,13 +1206,13 @@ WebView2 (escritorio) no tienen referencias automáticas: se revisan a mano en c
 
 | Grupo | Comprobación | Herramienta |
 |---|---|---|
-| Estructura | Esquema; identificadores únicos y **estables** (un identificador retirado nunca se reutiliza); referencias cruzadas (guiones, logros, etapas de `examples/`, conceptos `Cxx.y`); 1 a 3 conceptos por reto; nivel N1, N2, N3 o J | `xtask contenido` |
+| Estructura | Esquema; identificadores únicos y **estables** (un identificador retirado nunca se reutiliza); referencias cruzadas (guiones, insignias de `logros.toml`, etapas de `examples/`, conceptos `Cxx.y`); 1 a 3 conceptos por reto; nivel N1, N2, N3 o J | `xtask contenido` |
 | Verdad | Con `rustc` 1.100.0 fijado: compila o no; códigos y línea exactos; salida exacta ejecutada en el sandbox del taller; pánicos esperados; cada respuesta aceptada de un hueco compila y da la salida; cada incorrecta conocida falla o da otra salida; cada orden aceptado de un *parsons* compila; cada arreglo aceptado compila y pasa sus pruebas; **triple coherencia** de cada guion; instantáneas de los mensajes de `rustc` | `xtask contenido --verificar` |
-| Pedagogía | Cada opción incorrecta con `malentendido` y texto propio; 3 pistas escritas para ese reto; explicación presente; ≤ 60 columnas por línea; líneas por reto dentro del límite del temario (8, 15, 25, 35; 60 en cajas de distrito); identificadores de código sin tildes ni eñes; código con formato `rustfmt` (salvo retos sobre formato); reparto N1, N2 y N3 de cada golpe a ±10 puntos del temario §6.5 | Lint pedagógico (XT06) |
-| Canon y voz | Ningún término prohibido del canon (p. ej., «Perito», si se aprueba C01); ninguna de las palabras vetadas por el temario y la dirección («Incorrecto», «¡Error!», «Enviar»); comillas angulares en los diálogos; aviso si una frase supera 25 palabras; «usted» solo en boca del Escribano | Lint del canon (XT06) |
+| Pedagogía | Cada opción incorrecta con `malentendido` y texto propio; 3 pistas escritas para ese reto; explicación presente; ≤ 60 columnas por línea; líneas por reto dentro del límite del temario (8, 15, 25, 35; 60 en cajas de distrito); identificadores de código sin tildes ni eñes; código con formato `rustfmt` (salvo retos sobre formato); reparto N1, N2 y N3 de cada caja a ±10 puntos del canon d.2 | Lint pedagógico (XT06) |
+| Canon y voz | Ningún término prohibido del canon (b.10, con sus excepciones; `contenido/terminos-prohibidos.toml`); ninguna de las palabras vetadas por el temario y la dirección («Incorrecto», «¡Error!», «Enviar»); comillas angulares en los diálogos; aviso si una frase supera 25 palabras; «usted» solo en boca del Escribano | Lint del canon (XT06) |
 | Enlaces | Enlaces externos vivos (con `lychee` 0.24.2 [verificado]), salvo `book.rustlang-es.org`, que bloquea peticiones automáticas según el temario y se revisa a mano en cada hito; URL del Playground dentro de su límite de longitud | `lychee` |
 | Accesibilidad del contenido | Cada paso de guion con narración; cada imagen con texto alternativo; el código siempre como texto | `xtask contenido` |
-| Tamaño | JSON de cada nivel ≤ 40 KB | `xtask presupuesto` |
+| Tamaño | JSON de cada distrito ≤ 40 KB | `xtask presupuesto` |
 
 **Actualización trimestral de Rust** (temario §9.3): rama `actualizacion/rust-1.xxx`; la CI
 regenera los mensajes; el usuario revisa las diferencias de las instantáneas antes de aceptarlas.
@@ -1187,20 +1225,21 @@ máquinas; esto solo lo dicen las personas.
 **Participantes:** 3 a 5 por ronda, sin experiencia en programación; variedad de edades y de
 dispositivo (desde H2, al menos una persona en escritorio y otra en móvil); si es posible, alguien
 que use zoom o lupa. Personas nuevas en cada ronda, salvo las que se repiten para medir retención.
-**Ronda 0 continua:** el propio usuario juega cada distrito antes de estudiarlo.
+**Ronda 0 continua:** el propio usuario juega cada distrito antes de estudiarlo [usuario U15]. La
+tabla vigente de rondas es la del plan 7.6.8.
 
 | Ronda | Hito | Alcance | Formato | Mide sobre todo |
 |---|---|---|---|---|
 | R0 | Siempre | Cada distrito nuevo | El autor, como principiante, antes de leer soluciones | Claridad |
-| R1 | H1 | Prólogo, Casilleros, Mercado | 1 sesión de 90 min, presencial o por videollamada | Completar sin ayuda, confusiones, SUS |
+| R1 | H1 | Prólogo, Casilleros, Mercado | 1 sesión de 90 min, en tu equipo, presencial o por videollamada; nunca en una URL de `workers.dev` [usuario FP14] | Completar sin ayuda, confusiones, ganas de volver, SUS; si se entiende la pregunta de los datos de uso (A18) [usuario U04] |
 | R2 | H2 | Paradas 0 a 6 | 2-3 sesiones de 60-90 min en una semana; pre y post test | Aprendizaje (ganancia), láminas |
 | R3 | v0.6 | Juego completo, por partes | A lo largo de 4 semanas, a distancia; diario de sesión exportado | Retención a 2 semanas, motivación |
 | R4 | H4 | Las 2 primeras horas (personas nuevas) + retención (grupo de R3) | Como R1 + reencuentro | Todo; última comprobación |
 
 **Ética y privacidad:** consentimiento informado por escrito (qué se observa, que se evalúa el
 juego y no a la persona, que se puede parar en cualquier momento); sin grabar la cara; si se graba
-la pantalla, con permiso, y se borra tras el análisis; datos anónimos (P1, P2...); en el
-repositorio solo entran informes anónimos; gratificación según D15.
+la pantalla, con permiso, y se borra tras el análisis; datos anónimos (persona 1, persona 2...); en el
+repositorio solo entran informes anónimos; gratificación según U13.
 
 **Guion de una sesión de 90 minutos:**
 
@@ -1219,8 +1258,9 @@ negativa); gravedad (§5.10).
 **Diario de sesión:** como todo cambio de estado pasa por `despachar(Accion)` y devuelve
 `Evento`s, el núcleo puede registrar la sesión entera con marcas de tiempo. En Ajustes, «Exportar
 diario de sesión» guarda un JSON que la persona entrega **si quiere**; `cargo xtask diario
-analizar` calcula las métricas. No hay red ni analítica: se cumple la postura de privacidad de la
-arquitectura.
+analizar` calcula las métricas. El diario de sesión no sale del equipo de otra forma (K111). Con
+U04 = (b) existen además los datos de uso, que solo comparte quien elige «Compartir datos de uso»
+(plan 6.11.6); el diario sigue cubriendo las rondas y lo que los datos de uso no llevan.
 
 **Métricas y umbrales:**
 
@@ -1228,33 +1268,34 @@ arquitectura.
 |---|---|---|---|
 | Completar sin ayuda | Personas que terminan el alcance de la sesión sin intervención | R1: ≥ 2 de 3 terminan prólogo y Casilleros en ≤ 90 min | Revisar el primer punto de bloqueo |
 | Acierto al primer intento | Por reto, con el diario | Objetivo del temario: 70-85 % | < 30 % o > 95 % en N2/N3: revisar el reto (temario §7.3) |
-| Uso de pistas | Por golpe | ≤ 50 % de retos con pista | Revisar el briefing |
+| Uso de pistas | Por caja | ≤ 50 % de retos con pista | Revisar el plan del Jefe |
 | Tiempo por reto | Mediana por tipo y nivel | ≤ 3 veces la mediana | Revisar longitud o redacción |
 | Láminas confusas | Hoja de observación y pregunta abierta | Ninguna confusa para más de una persona | Rediseñar la lámina |
 | Aprendizaje | Pre y post test de 20 ítems (temario §7.4) | Post ≥ 70 %; ganancia normalizada g = (post − pre) / (100 − pre) ≥ 0,4 | Revisar el distrito con peor ganancia |
 | Retención | Ítems paralelos a las 2 semanas | ≥ 60 % | Revisar el repaso espaciado |
 | Usabilidad | SUS (10 preguntas estándar) | R1 ≥ 68; R3 y R4 ≥ 75 [umbrales de esta jefatura; 68 es la media habitual citada para el SUS, sin verificar en esta sesión] | Revisar los fallos de interfaz más repetidos |
 | Ganas de volver | «¿Volverías mañana?» | ≥ 2 de cada 3 dicen sí | Revisar ritmo y recompensas |
-| Bloqueos de interfaz | Hoja de observación | 0 | P1 |
+| Bloqueos de interfaz | Hoja de observación | 0 | G1 |
 
 **Qué se hace con los resultados:** cada hallazgo se convierte en un *issue* con la etiqueta de la
-ronda (`piloto-R1`...) y su gravedad. Los P1 se corrigen antes de la siguiente ronda. Todo cambio
+ronda (`piloto-R1`...) y su gravedad. Los G1 se corrigen antes de la siguiente ronda. Todo cambio
 de contenido vuelve a pasar la verificación de la CI.
 
 ### 5.9 Rendimiento: presupuestos
 
-Carga (de la arquitectura §4.11, se mantienen):
+Carga (de la arquitectura §4.11). **[Superado:** los presupuestos vigentes son los del canon d.17
+(K71, K99) y el plan 7.6.9; las cifras que cambiaron se corrigen abajo.**]**
 
 | Recurso | Presupuesto (brotli) |
 |---|---|
-| Interfaz inicial | ≤ 120 KB |
-| `nucleo_web_bg.wasm` | ≤ 250 KB |
-| Fuentes (3 familias, subconjunto latino) | ≤ 150 KB |
-| `indice.json` + un nivel | ≤ 20 KB + ≤ 40 KB |
-| Arte de un nivel | ≤ 600 KB |
+| Interfaz inicial | ≤ 100 KB (canon d.17; antes 120) |
+| `nucleo_web_bg.wasm` | ≤ 200 KB (canon d.17; antes 250) |
+| Fuentes (Archivo y Besley en la primera pantalla; Recursive y Atkinson, diferidas) | ≤ 90 KB (canon d.17; antes 150) |
+| `indice.json` + un distrito | ≤ 20 KB + ≤ 40 KB |
+| Arte por parada | ≤ 300 KB (canon d.17; antes «de un nivel ≤ 600 KB») |
 | CodeMirror (bajo demanda) | ≤ 160 KB |
-| Primera pantalla jugable | ≤ 500 KB; ≤ 4 s en 4G simulado |
-| Instalador de Windows | ≤ 35 MB |
+| Primera pantalla jugable (la primera rueda del prólogo) | ≤ 490 KB; ≤ 4 s en 4G simulado (K99) |
+| Instalador de Windows | ≤ 60 MB (K71; antes 35) |
 
 Ejecución (nuevos en esta hoja de ruta) [estimación, se calibran en H0 y H1]:
 
@@ -1268,7 +1309,7 @@ Ejecución (nuevos en esta hoja de ruta) [estimación, se calibran en H0 y H1]:
 | Arranque del motor (WASM + índice) tras la descarga | ≤ 300 ms | Ídem |
 | Láminas | 60 fps en el portátil modesto | Panel de rendimiento (S3) |
 | La apertura | ≤ 5 % de fotogramas por encima de 20 ms | Ídem |
-| Memoria de la pestaña tras 1 h de juego | ≤ 150 MB | Herramientas del navegador |
+| Memoria de la pestaña tras 1 h de juego | ≤ 250 MB (canon d.17, K99; antes 150) | Herramientas del navegador |
 | Arranque del escritorio | ≤ 3 s | Cronómetro en el equipo de referencia |
 | «Hola» en el taller (compilar y ejecutar) | ≤ 5 s | Prueba en `windows-latest` (se calibra en S2) |
 | Memoria del escritorio | ≤ 300 MB | Administrador de tareas |
@@ -1282,10 +1323,10 @@ como aproximación.
 
 | Nivel | Qué es | Ejemplos | Plazo |
 |---|---|---|---|
-| **P1** | Enseña algo falso; pierde la partida; bloquea el avance; fallo de seguridad del taller; un recorrido principal inaccesible con teclado o lector | Un reto marcado «compila» que no compila; una lámina que dibuja un préstamo que `rustc` rechaza | Se para lo demás; nada se publica con un P1 abierto |
-| **P2** | Funciona mal pero hay alternativa; texto confuso que provoca errores; regresión visual importante; presupuesto superado | El dial apunta a la opción equivocada; una explicación que no explica | Antes de cerrar el hito |
-| **P3** | Menor | Un desajuste de 2 px; una frase mejorable | Se planifica |
-| **P4** | Idea o mejora | «Estaría bien que...» | Registro |
+| **G1** | Enseña algo falso; pierde la partida; bloquea el avance; fallo de seguridad del taller; un recorrido principal inaccesible con teclado o lector; los datos de uso envían algo sin permiso o algo que no debían [usuario U04; plan 7.6.10] | Un reto marcado «compila» que no compila; una lámina que dibuja un préstamo que `rustc` rechaza | Se para lo demás; nada se publica con un G1 abierto |
+| **G2** | Funciona mal pero hay alternativa; texto confuso que provoca errores; regresión visual importante; presupuesto superado | El dial apunta a la opción equivocada; una explicación que no explica | Antes de cerrar el hito |
+| **G3** | Menor | Un desajuste de 2 px; una frase mejorable | Se planifica |
+| **G4** | Idea o mejora | «Estaría bien que...» | Registro |
 
 ---
 
@@ -1296,7 +1337,7 @@ o vuelve a su carril.
 
 ### 6.1 Un reto
 
-- [ ] Archivo TOML en `contenido/niveles/<distrito>/retos/` con identificador estable y de 1 a 3
+- [ ] Archivo TOML en `contenido/distritos/<distrito>/retos/` (K74) con identificador estable y de 1 a 3
       conceptos `Cxx.y` (el primero es el principal).
 - [ ] Un solo concepto nuevo; dentro del límite de líneas del temario para su capítulo; ≤ 60
       columnas por línea; código con `rustfmt`; identificadores sin tildes ni eñes.
@@ -1304,8 +1345,8 @@ o vuelve a su carril.
       tal código en tal línea, imprime tal salida, entra en pánico) es lo que hace `rustc` 1.100.
 - [ ] Cada distractor representa una concepción errónea documentada, con `malentendido` y texto
       propio que explica por qué tentaba. Sin opciones absurdas ni «todas las anteriores».
-- [ ] Tres pistas escritas para este reto (estetoscopio, rayos X, ganzúa), de lo general a lo
-      concreto.
+- [ ] Tres pistas escritas para este reto (estetoscopio, rayos X, chuleta; K02), de lo general a lo
+      concreto, sin eliminar opciones.
 - [ ] Explicación que se muestra siempre, con la regla en una frase y, si existe, el enlace a su
       lámina con el código del propio reto.
 - [ ] Huecos: lista de respuestas aceptadas (todas compiladas) y de incorrectas conocidas con su
@@ -1341,23 +1382,23 @@ o vuelve a su carril.
 
 ### 6.3 Un distrito
 
-- [ ] Briefing del Jefe con su estructura fija (situación, concepto con metáfora, ejemplo mínimo,
+- [ ] El plan del Jefe con su estructura fija (situación, concepto con metáfora, ejemplo mínimo,
       la regla en una frase, qué vigilará el Escribano), enlace al capítulo del Libro y 2 preguntas
       «sin chuleta» al final.
-- [ ] Todos sus retos cumplen §6.1; reparto por golpes según el temario §6.5; desde la parada 6,
+- [ ] Todos sus retos cumplen §6.1; reparto por cajas según el canon d.2; desde la parada 6,
       30 % de retos de distritos anteriores.
 - [ ] Todas sus láminas cumplen §6.2; su minijuego (si tiene) se completa con teclado.
-- [ ] Caja del distrito en web (montaje) y, desde H2, en escritorio (código real con pruebas
-      ocultas), con la apertura completa y su pestillo grabado.
+- [ ] Caja del distrito en web (montaje) y, desde H2 y desde `J03` (K98), en escritorio (código real
+      con pruebas ocultas), con la apertura completa y su pestillo grabado.
 - [ ] Errores del compilador nuevos explicados en `errores-rustc.toml`; términos nuevos en el
       glosario; conceptos con su llave en el llavero.
 - [ ] Insignias del distrito con nombre, condición y silueta.
-- [ ] Fondo de briefing (noche y día), ambiente y música del distrito, con créditos registrados.
+- [ ] Fondo del plan del Jefe (noche y día), ambiente y música del distrito, con créditos registrados.
 - [ ] Diálogos de los personajes con la voz de la dirección; pistas del giro sembradas donde toca.
-- [ ] `etapa_relacionada` apunta a la etapa de `examples/` que corresponda y el briefing la cita.
+- [ ] `etapa_relacionada` apunta a la etapa de `examples/` que corresponda y el plan del Jefe la cita.
 - [ ] Prueba de extremo a extremo que recorre el distrito; axe sin violaciones.
 - [ ] El usuario lo ha jugado entero como principiante (ronda 0) y sus notas están resueltas.
-- [ ] Presupuestos del nivel en verde (JSON ≤ 40 KB, arte ≤ 600 KB).
+- [ ] Presupuestos del distrito en verde (JSON ≤ 40 KB, arte ≤ 300 KB por parada; canon d.17).
 
 ### 6.4 Una pantalla
 
@@ -1381,7 +1422,7 @@ o vuelve a su carril.
 - [ ] Todos los criterios de aceptación de su hito (§3) comprobados y enlazados en el PR de cierre.
 - [ ] CI completa en verde en `main`: Rust, contenido, web (3 motores), taller en Windows,
       presupuestos, regresión visual.
-- [ ] Cero defectos P1; P2 según el hito.
+- [ ] Cero defectos G1; G2 según el hito.
 - [ ] Archivo de referencia `partida-vN.json` añadido si cambió el formato de partida, con su
       migración probada desde **todas** las versiones anteriores.
 - [ ] `src/` y `examples/` sin cambios respecto a `clasico-v0.1.0`.
@@ -1401,8 +1442,8 @@ o vuelve a su carril.
 
 | Rama | Para qué | Reglas |
 |---|---|---|
-| `main` | La única rama de integración. Siempre verde y jugable | Protegida (P6): solo por PR, con la CI obligatoria y la aprobación del usuario; historial lineal (fusión con *squash*, **[decisión D18]**) |
-| `<área>/<descripción-corta>` | Trabajo normal: `nucleo/evaluar-compila`, `contenido/casilleros-golpe-2`, `app/dial`, `arte/apertura-caja-fuerte`, `taller/should-panic`, `ci/regresion-visual` | Minúsculas, sin tildes; vida ≤ 1 semana; un PR es un cambio revisable (≈ 400 líneas de código o ≤ 10 retos) |
+| `main` | La única rama de integración. Siempre verde y jugable | Protegida (FP6): solo por PR, con la CI obligatoria y la aprobación del usuario; historial lineal (fusión con *squash*, **[usuario U06]**) |
+| `<área>/<descripción-corta>` | Trabajo normal: `nucleo/evaluar-compila`, `contenido/casilleros-caja-2`, `app/dial`, `arte/apertura-caja-fuerte`, `taller/should-panic`, `ci/regresion-visual` | Minúsculas, sin tildes; vida ≤ 1 semana; un PR es un cambio revisable (≈ 400 líneas de código o ≤ 10 retos) |
 | `spike/s<n>-<tema>` | Prototipos de la Fase 0 | No se fusionan; se reescribe lo aprovechable con pruebas |
 | `actualizacion/<pieza>-<versión>` | Actualizaciones mayores: Tauri 3, TypeScript 7.1, wasmtime 52, Rust trimestral | Rama aparte, como pide la arquitectura |
 | `peldano/<n>-<tema>` | Las contribuciones del propio usuario (§8.8) | Las revisa el agente mentor |
@@ -1411,8 +1452,9 @@ No hay rama `develop`: con una sola persona y agentes, integrar en `main` a diar
 agente trabaja en su propio `git worktree` (una carpeta por rama) para no pisar a otro.
 
 **`main` siempre publicable.** Un distrito a medias se puede fusionar sin que lo vean los
-jugadores: `nivel.toml` lleva `publicado = false` hasta que cumple su definición de terminado;
-`xtask` excluye esos niveles de la compilación de publicación (se ven en `/dev`). Así no hacen
+jugadores: `distrito.toml` (K74) lleva `publicado = false` hasta que cumple su definición de
+terminado; en la versión publicada esa parada se ve «Sin servicio todavía» (K109) y no se puede
+empezar (se juega en `/dev`). Así no hacen
 falta ramas de versión ni de corrección urgente.
 
 ### 7.2 Mensajes de *commit*
@@ -1434,14 +1476,14 @@ Cierra #12
 |---|---|
 | `nucleo`, `memoria`, `nucleo-web`, `taller`, `xtask` | Crates de Rust |
 | `app`, `visual` | Interfaz y láminas |
-| `contenido` | Retos, briefings, guiones, glosario, logros |
+| `contenido` | Retos, planes del Jefe, guiones, glosario, insignias (`logros.toml`) |
 | `arte`, `audio` | Recursos y sus guiones |
 | `escritorio`, `web` | Tauri; Cloudflare y `deploy/` |
 | `ci`, `docs`, `plan` | Automatización, documentación, plan maestro |
 | `clasico` | Solo si el usuario decide tocar el juego de terminal (§7.6) |
 
-Ejemplos: `nucleo: Añadir la evaluación de retos «¿compila?»`; `contenido: Escribir el golpe 2
-del Barrio de los Casilleros`; `memoria: Corregir la vida de un préstamo sin uso posterior`;
+Ejemplos: `nucleo: Añadir la evaluación de retos «¿compila?»`; `contenido: Escribir la caja
+fuerte 2 del Barrio de los Casilleros`; `memoria: Corregir la vida de un préstamo sin uso posterior`;
 `arte: Renderizar la apertura de la caja fuerte en noche y día`.
 
 **Reglas:** `RUPTURA:` es obligatorio si cambia el formato de partida o algún identificador de
@@ -1507,9 +1549,9 @@ sola. Las Releases antiguas no se borran (el actualizador y las partidas de refe
 |---|---|
 | `cargo run` en la raíz sigue lanzando el juego de terminal | `default-members = ["."]` (arquitectura §3.4); prueba en la CI |
 | `cargo run --example etapaNN_...` sigue igual | `cargo build --examples` en la CI |
-| `src/` y `examples/` no cambian | Etiqueta `clasico-v0.1.0` en la Fase P (P4) y `git diff --exit-code <última clasico-v*> -- src examples` en la CI. Si algún día el usuario quiere tocar el clásico, PR con la etiqueta `clasico`, área `clasico:` y etiqueta nueva `clasico-v0.1.1` |
+| `src/` y `examples/` no cambian | Etiqueta `clasico-v0.1.0` en la Fase P (FP4) y `git diff --exit-code <última clasico-v*> -- src examples` en la CI. Si algún día el usuario quiere tocar el clásico, PR con la etiqueta `clasico`, área `clasico:` y etiqueta nueva `clasico-v0.1.1` |
 | El juego nuevo no depende de `src/` | La mecánica `#`, `~`, `.` se **copia** a `nucleo::clasico` con sus pruebas (arquitectura §3.5) |
-| El juego nuevo enlaza la ruta de lectura | Cada `nivel.toml` declara `etapa_relacionada`; el briefing termina con su `cargo run --example` |
+| El juego nuevo enlaza la ruta de lectura | Cada `distrito.toml` declara `etapa_relacionada`; el plan del Jefe termina con su `cargo run --example` |
 | El taller nunca modifica el repositorio | T14 trabaja sobre una **copia** de las etapas (temario §8.2) |
 | El README explica las dos cosas | Orden propuesto: «Juega» (web nueva), «Versión de escritorio», «Modo clásico» (terminal en local y en línea), «Aprende con las 14 etapas», «Contribuir». Aviso de que la primera apertura descarga los targets de WebAssembly (arquitectura §3.5) |
 
@@ -1528,13 +1570,15 @@ terceros]; se revisa el tamaño antes de añadir archivos grandes.
 
 ### 7.8 Despliegue: la web, la VM de Oracle y el túnel
 
-Lo decide la arquitectura (§6.2); aquí se fija **cuándo**.
+Lo decide la arquitectura (§6.2); aquí se fija **cuándo**. **[Superado por U05:** el paso a paso
+vigente, con su vuelta atrás, es el del plan 6.11.5; la tabla ya lo refleja.**]**
 
 | Momento | Web nueva | Juego de terminal (VM de Oracle) | DNS |
 |---|---|---|---|
-| Hoy hasta H1 | Local y URL privada de `*.workers.dev` | Sin cambios en `revientacajas.joseardiles.online` (ttyd + túnel) | Sin cambios |
-| H1 (MVP) | Vista previa en **`revientacajas-beta.joseardiles.online`** (Worker con dominio personalizado; un solo nivel de subdominio, así que el certificado universal gratuito vale) **[decisión D8]** | Sin cambios | Cloudflare crea `revientacajas-beta` al asignar el dominio al Worker |
-| H2 (alfa) | Pasa a **`revientacajas.joseardiles.online`** con los 7 pasos de la arquitectura §6.2 (corte de ≈ 1 min a hora tranquila) | Pasa a **`revientacajas-terminal.joseardiles.online`** | `revientacajas` al Worker; `revientacajas-terminal` al túnel; `revientacajas-beta` queda como vista previa de la siguiente versión |
+| Hoy hasta H1a | Solo en local, en tu equipo [usuario FP14]; una URL de versión de `workers.dev` solo para pruebas técnicas sin personas | Sin cambios en `revientacajas.joseardiles.online` (ttyd + túnel) | Sin cambios |
+| H1a (semana del 22-03-2027, WE04) | Igual | Responde **también** en `revientacajas-terminal.joseardiles.online` | Se añade `revientacajas-terminal` al túnel [usuario U05] |
+| H1 (MVP, el día de publicar la `v0.1.0`, WE05) | Pasa a **`revientacajas.joseardiles.online`** con una ruta del Worker; entre 7 y 14 días después, la limpieza [usuario U05] | Queda solo en `revientacajas-terminal.joseardiles.online`; la web lo enlaza con «Jugar al modo clásico (terminal)» | `revientacajas` al Worker. El subdominio `revientacajas-beta` **no se crea nunca** |
+| H2 (alfa) | Sin cambios de dominio (la propuesta anterior, con la vista previa en `revientacajas-beta` en H1 y la mudanza en H2, queda superada por U05) | Sin cambios | Sin cambios |
 | Después de la 1.0 | — | Se mantiene mientras se use; si no, se apaga sin afectar al juego | — |
 
 **Quién lo hace:** el usuario (SSH a la VM, panel de Cloudflare). Los agentes preparan los pasos y
@@ -1559,7 +1603,7 @@ disponible con `cargo run`).
 
 | Secreto | Dónde | Notas |
 |---|---|---|
-| `CLOUDFLARE_API_TOKEN` (solo permiso de Workers), `CLOUDFLARE_ACCOUNT_ID` | Entorno `produccion` de GitHub | Solo los leen los trabajos que el usuario aprueba |
+| `CLOUDFLARE_API_TOKEN` (solo permiso de Workers), `CLOUDFLARE_ACCOUNT_ID` | Entorno `produccion` de GitHub (y el entorno `datos` para el Worker de los datos de uso [usuario U04]; plan 7.3, FP6) | Solo los leen los trabajos que el usuario aprueba |
 | `TAURI_SIGNING_PRIVATE_KEY` y su contraseña | Entorno `produccion` | **Copia de seguridad fuera de línea** (gestor de contraseñas + copia física): si se pierde, las instalaciones existentes **no podrán actualizarse solas** |
 | Credenciales del túnel | Solo en la VM y en copia fuera de línea | Nunca en Git |
 
@@ -1593,7 +1637,7 @@ Los agentes nunca leen ni escriben secretos ni archivos `.env`, ni los piden por
 | Visualizaciones | `app/src/lib/visual`, guiones de prueba | Escenario, pieles de las láminas, minijuegos | Cambiar el modelo de `memoria` sin el de núcleo |
 | Taller y escritorio | `crates/taller`, `escritorio/` | Taller, comandos, instalador, actualizaciones | Tocar `deploy/` |
 | Herramientas y CI | `xtask/`, `.github/` | Verificación de contenido, presupuestos, flujos de CI | Crear secretos o entornos (lo hace el usuario) |
-| Autor de contenido (uno por distrito) | `contenido/niveles/<distrito>/` | Briefing, retos, guiones, diálogos | Tocar código |
+| Autor de contenido (uno por distrito) | `contenido/distritos/<distrito>/` (K74) | Plan del Jefe, retos, guiones, diálogos | Tocar código |
 | Revisor técnico de contenido | Solo lectura | Revisa veracidad, concepciones erróneas, canon y voz; comenta en el PR | Reescribir el reto por su cuenta |
 | Arte técnico | `arte/`, `app/static/sprites` | Guiones `bpy`, SVG, optimización | Aprobar el aspecto (lo aprueba el usuario) |
 | Audio | `arte/audio`, `app/static/audio`, registro de créditos | Selección CC0, edición, variaciones, registro de licencias | Usar sonidos con licencia no comercial o sin licencia clara |
@@ -1605,9 +1649,9 @@ Los agentes nunca leen ni escriben secretos ni archivos `.env`, ni los piden por
 
 | Fase | En paralelo | Tiene que ir en serie |
 |---|---|---|
-| H-P | Canon de nombres; plantillas de *issues*; guion de Windows Sandbox | Las decisiones D1-D8 antes de aplicar el canon |
+| H-P | Canon de nombres; plantillas de *issues*; guion de Windows Sandbox | Las decisiones U01 a U06 antes de aplicar el canon (hecho el 16-12-2026) |
 | H0 | Ver la tabla de semanas de §3.1 (5 carriles) | S1 antes que S3, S4 y S5; S5 antes de escribir contenido en serio |
-| H1a y H1 | Núcleo, interfaz, visualizaciones, arte 3D, arte 2D, audio, contenido del prólogo | Formato de contenido (S5) y canon (P2) antes de los retos; tipos `Accion` y `Evento` en Rust antes de su interfaz |
+| H1a y H1 | Núcleo, interfaz, visualizaciones, arte 3D, arte 2D, audio, contenido del prólogo | Formato de contenido (S5) y canon (FP2, hecho) antes de los retos; tipos `Accion` y `Evento` en Rust antes de su interfaz |
 | H2 | Contenido de Oficios y Cocheras mientras se termina el comprobador; taller e instalador; arte 3D de los fondos | Comprobador NLL (ME02) antes de los guiones del Puerto y el Archivo |
 | Beta | Hasta **dos** distritos de contenido a la vez, más arte y audio del siguiente | La revisión del usuario: es el cuello de botella |
 
@@ -1672,7 +1716,7 @@ paquetes de §4):
 | Frecuencia | Qué | Duración |
 |---|---|---|
 | Diaria (opcional) | El usuario mira la cola de PR listos para revisar | 10-30 min |
-| Semanal | Demo jugable de la semana (en `/dev` o en la vista previa); revisar el tablero; decidir lo pendiente; preparar los encargos de la semana siguiente; anotar horas | 1 h |
+| Semanal | Demo jugable de la semana (en `/dev`, en local); revisar el tablero; decidir lo pendiente; preparar los encargos de la semana siguiente; anotar horas | 1 h |
 | Por hito | Comprobar criterios; ronda con principiantes; retrospectiva (qué funcionó, qué no); replanificar | 1-2 días |
 | Trimestral | Actualizar Rust y dependencias mayores en su rama | 1-2 días |
 
@@ -1686,9 +1730,9 @@ aprende en los distritos 2 a 7, para no esperar hasta los *enums* para tocar có
 | Peldaño | Se desbloquea al terminar | Primeras tareas concretas | Dónde | Cómo se comprueba | Tamaño |
 |---|---|---|---|---|---|
 | 1. Un reto en TOML | El prólogo | Escribir un reto de opción múltiple nuevo para el prólogo con sus distractores, `malentendido` y 3 pistas; corregir una errata en un reto publicado | `contenido/` | VS Code marca los errores del esquema; `cargo xtask contenido --verificar` | 30-60 min |
-| 2. Un briefing o una explicación | Barrio de los Casilleros | Mejorar la explicación de un reto que le costó; añadir una entrada al glosario; proponer una pista mejor | `contenido/`, `briefing.md` | Lint pedagógico + revisión del mentor | 30 min |
+| 2. Un plan del Jefe o una explicación | Barrio de los Casilleros | Mejorar la explicación de un reto que le costó; añadir una entrada al glosario; proponer una pista mejor | `contenido/`, `plan.md` | Lint pedagógico + revisión del mentor | 30 min |
 | Puente A: casos de prueba | Mercado de Pesos y Medidas | Añadir un caso a una prueba existente de `nucleo` copiando otra (p. ej., que `& str` y `&str` cuentan como la misma respuesta). Practica `let`, literales y `assert_eq!` | `crates/nucleo/tests` | `cargo test -p nucleo` | 30 min |
-| Puente B: una función pequeña | Calle de los Oficios y Cocheras | Escribir una función pura con su prueba, p. ej., `fn botin_tras_pistas(botin: u32, pistas: u8) -> u32` en `nucleo::economia` (según las reglas de la sección de mecánicas) | `crates/nucleo/src/economia.rs` | `cargo test -p nucleo` | 1-2 h |
+| Puente B: una función pequeña | Calle de los Oficios y Cocheras | Escribir una función pura con su prueba, p. ej., `fn botin_tras_pistas(botin: u32, pistas: u8) -> u32` en `nucleo::economia` (según las reglas de sistemas §3.9) | `crates/nucleo/src/economia.rs` | `cargo test -p nucleo` | 1-2 h |
 | Puente C: préstamos de verdad | El Puerto y el Archivo | Cambiar una función que recibe `String` para que reciba `&str`; arreglar un aviso real de `cargo clippy` (p. ej., un `.clone()` innecesario) | `crates/` | `cargo clippy -- -D warnings` | 1 h |
 | Puente D: un campo nuevo | La Jefatura | Añadir un campo a `Estadisticas` (p. ej., «lámina más vista») con su migración de partida y su archivo de referencia | `nucleo::progreso` | Pruebas de migración | 2-3 h |
 | 3. Un tipo de logro nuevo | Casino Oriente | Una variante nueva en la `enum` de condiciones de logro + su rama en el `match` + su prueba | `nucleo::logros` | `cargo test -p nucleo` | 2 h |
@@ -1709,80 +1753,95 @@ tareas.
 
 ## 9. Registro de riesgos
 
+**[Superado:** el registro vigente es el del plan 7.10 (R01 a R62), que añade los riesgos de U04 y
+U05 (R51 a R62). Aquí se conserva el original con los ajustes del canon.**]**
+
 Probabilidad (P) e impacto (I): **Alta**, **Media**, **Baja**. Los riesgos R1 a R15 de la
 arquitectura (§7.1) se integran aquí con la referencia «arq. Rn». Se revisa en cada cierre de hito.
 
 | ID | Riesgo | P | I | Mitigación | Responsable | Señal de alerta |
 |---|---|---|---|---|---|---|
-| R01 | **Volumen de contenido** (555 retos con distractores y 3 pistas, 17 cajas, proyecto final) supera la capacidad de revisión | Alta | Alto | Formato congelado pronto (S5); plantillas paramétricas; revisor técnico de contenido; la CI decide la verdad; «1.0 esencial» (§1.5) | Usuario (prioriza) y agente de contenido | Menos de 15 retos revisados por semana durante 3 semanas |
-| R02 | **Contradicciones entre secciones** llegan al contenido (Escribano o Perito, pistas, distritos) | Segura hoy | Medio | Fase P; canon de nombres; lint de términos prohibidos en la CI | Agente de documentación | Un término prohibido en un PR |
-| R03 | **Contenido que enseña algo falso** (arq. R2) | Media | Alto | `--verificar` con `rustc` real; triple coherencia; instantáneas de mensajes; P1 bloqueante | CI y revisor de contenido | Cualquier defecto P1 de contenido |
+| R01 | **Volumen de contenido** (557 retos con distractores y 3 pistas, 17 cajas, proyecto final) supera la capacidad de revisión | Alta | Alto | Formato congelado pronto (S5); plantillas paramétricas; revisor técnico de contenido; la CI decide la verdad; «1.0 esencial» (§1.5) | Usuario (prioriza) y agente de contenido | Menos de 15 retos revisados por semana durante 3 semanas |
+| R02 | **Contradicciones entre secciones** llegan al contenido (los nombres del compilador, las pistas, los distritos) | Mitigada: el canon las resolvió (FP2) | Medio | Fase P; canon (`canon.md`) aplicado en FP3; lint de términos prohibidos en la CI (b.10) | Agente de documentación | Un término prohibido en un PR |
+| R03 | **Contenido que enseña algo falso** (arq. R2) | Media | Alto | `--verificar` con `rustc` real; triple coherencia; instantáneas de mensajes; G1 bloqueante | CI y revisor de contenido | Cualquier defecto G1 de contenido |
 | R04 | **El comprobador de juguete se equivoca** en un caso no previsto (arq. R3) | Media | Alto | Solo guiones escritos a mano y contrastados con `rustc`; modela NLL; `proptest` | Agente de núcleo | Un guion que pasa el comprobador y falla en `rustc` |
 | R05 | **La ambición visual retrasa lo pedagógico** (arq. R4) | Alta | Alto | Arte provisional en H1a; un único momento audaz; 3D prerenderizado; «aprender va antes que adornar» | Usuario | Un hito que se retrasa por arte |
-| R06 | **Agotamiento o pérdida de motivación** del único desarrollador | Alta | Alto | Hitos jugables cortos (H1a a las 7 semanas); dedicación realista (D2); celebrar cada hito; sin semanas de 40 h; palancas de §1.5 | Usuario | Tres semanas seguidas por debajo de las horas previstas; el registro de impresiones se vuelve negativo |
+| R06 | **Agotamiento o pérdida de motivación** del único desarrollador | Alta | Alto | Hitos jugables cortos (H1a a las 7 semanas); dedicación realista (U02); celebrar cada hito; sin semanas de 40 h; palancas de §1.5 | Usuario | Tres semanas seguidas por debajo de las horas previstas; el registro de impresiones se vuelve negativo |
 | R07 | **El usuario es el cuello de botella** de la revisión | Alta | Alto | Límite de 5 PR esperando; revisión por lotes; agente revisor previo; listas de §8.4 | Usuario | Más de 5 PR esperando una semana |
 | R08 | **Errores de los agentes** (API inventadas, versiones antiguas, código que compila pero enseña mal) | Media | Alto | Verificar versiones; revisor cruzado; CI; regla «parar y preguntar» | Agentes y CI | Un PR con una dependencia o API que no existe |
 | R09 | **Dos lenguajes** para un principiante (arq. R1) | Alta | Medio | Frontera estrecha (`despachar`); la interfaz no contiene reglas; escalera con 6 peldaños antes de TypeScript | Agente de núcleo | El usuario no entiende un PR de la frontera |
 | R10 | **Fricción en la frontera Rust-TypeScript** (arq. R5) | Media | Medio | S1; `ts-rs` como alternativa; plan B (Leptos solo en `app/`) | Agente de núcleo | S1 por encima de 20 s por cambio |
 | R11 | **Cambios del ecosistema JavaScript** (arq. R6) | Media | Bajo-medio | Versiones fijadas; Dependabot agrupado; mayores en rama aparte | Agente de CI | Una actualización rompe la compilación |
-| R12 | **El taller no funciona sin Build Tools** (arq. R7) | Baja | Medio | S2 en Windows Sandbox; golpe 0 guía la instalación | Agente de taller | S2 falla al enlazar |
-| R13 | **El proyecto final o los encargos de `examples/` chocan con el sandbox** (archivos, variables de entorno, subproceso, `rand`, `should_panic`) | Media | Medio | S10; *preopen*; tuberías; posponer T14 (D14) | Agente de taller | S10 falla en (b), (c) o (d) |
+| R12 | **El taller no funciona sin Build Tools** (arq. R7) | Baja | Medio | S2 en Windows Sandbox; «Preparar el taller» guía la instalación | Agente de taller | S2 falla al enlazar |
+| R13 | **El proyecto final o los encargos de `examples/` chocan con el sandbox** (archivos, variables de entorno, subproceso, `rand`, `should_panic`) | Media | Medio | S10; *preopen*; tuberías; posponer T14 (U12) | Agente de taller | S10 falla en (b), (c) o (d) |
 | R14 | **Seguridad del taller** (arq. R8) | Baja | Medio | WASM sin capacidades; pruebas en `taller-windows`; sin contenido de terceros en la v1 | Agente de taller | Una prueba de aislamiento falla |
-| R15 | **Instalador grande** (arq. R9) | Media | Bajo | Presupuesto de 35 MB; wasmi como reserva | Agente de escritorio | Más de 35 MB |
+| R15 | **Instalador grande** (arq. R9) | Media | Bajo | Presupuesto de **60 MB** (K71): recursos ≤ 32 MB y programa ≤ 25 MB; wasmi si el programa se pasa; bajar la tasa del audio si los recursos se pasan | Agente de escritorio | Más de 60 MB |
 | R16 | **Pérdida de partidas**: navegador (arq. R10) o migraciones mal hechas | Media | Alto | `storage.persist()`; exportar en un clic; archivos de referencia de todas las versiones; copia antes de migrar | Agente de núcleo | Una migración sin archivo de referencia |
 | R17 | **La CSP rompe el arranque** (arq. R11) | Media | Bajo | Modo *hash*; R15 de §5.4 | Agente de web | Errores de CSP en la consola |
-| R18 | **SmartScreen asusta** a jugadores y probadores (arq. R12) | Alta | Bajo (medio en los pilotos de escritorio) | Página P19 con capturas y SHA-256; acompañar la instalación en los pilotos; SignPath tras la 1.0 | Usuario | Probadores que no instalan |
-| R19 | **La migración del dominio** deja el juego sin servicio (arq. R13) | Baja | Bajo | Pasos de la arquitectura §6.2; hora tranquila | Usuario | — |
+| R18 | **SmartScreen asusta** a jugadores y probadores (arq. R12) | Alta | Bajo (medio en los pilotos de escritorio) | Página P33 con capturas y SHA-256; acompañar la instalación en los pilotos; SignPath tras la 1.0 | Usuario | Probadores que no instalan |
+| R19 | **La migración del dominio** deja el juego sin servicio (arq. R13); con U05 ocurre en H1 | Baja | Bajo | Paso a paso del plan 6.11.5, con su vuelta atrás; hora tranquila | Usuario | — |
 | R20 | **Rendimiento en móviles modestos** (arq. R14) | Media | Medio | Presupuestos en la CI; sprites en lugar de 3D; animar solo `transform` y `opacity`; móvil de referencia | Agente de interfaz | Lighthouse por debajo del presupuesto |
-| R21 | **Sin licencia** (arq. R15) | Segura hoy | Bajo (alto para contribuciones y SignPath) | D1 en la Fase P | Usuario | — |
-| R22 | **Arte de personajes**: falta capacidad para ilustrar 7 personajes con calidad | Alta | Medio | Estilo de siluetas planas («retrato de rotulista»); 3 expresiones en el MVP; encargo (D10) | Usuario y agente de arte | El usuario no aprueba los bustos tras dos iteraciones |
-| R23 | **Música por capas cara** (dirección §10.1) | Media | Medio | Una capa en el MVP; capas solo en El Puerto como prueba; decisión de encargo en H2 (D11) | Usuario | — |
+| R21 | **Sin licencia** (arq. R15) | Segura hoy | Bajo (alto para contribuciones y SignPath) | U01, decidida el 16-12-2026 (FP5 añade los archivos) | Usuario | — |
+| R22 | **Arte de personajes**: falta capacidad para ilustrar 7 personajes con calidad | Alta | Medio | Estilo de siluetas planas («retrato de rotulista»); 3 expresiones en el MVP; encargo (U08) | Usuario y agente de arte | El usuario no aprueba los bustos tras dos iteraciones |
+| R23 | **Música por capas cara** (dirección §10.1) | Media | Medio | Una capa en el MVP; capas solo en El Puerto como prueba; decisión de encargo en H2 (U09) | Usuario | — |
 | R24 | **Regresión visual inestable** (falsos positivos) | Media | Medio | S11; imagen oficial de Playwright; fuentes propias; tolerancias por tipo | Agente de QA | Más de 1 falso positivo por semana |
-| R25 | **Pocos probadores** principiantes o abandono antes de medir la retención | Media | Medio | Reclutar desde la Fase P; sesiones a distancia; gratificación (D15); grupo de repuesto | Usuario | Menos de 3 personas confirmadas un mes antes de la ronda |
+| R25 | **Pocos probadores** principiantes o abandono antes de medir la retención | Media | Medio | Reclutar desde la Fase P; sesiones a distancia; gratificación (U13); grupo de repuesto | Usuario | Menos de 3 personas confirmadas un mes antes de la ronda |
 | R26 | **Los mensajes de `rustc` cambian** entre versiones (temario §10) | Media | Medio | Toolchain fijada; revisión trimestral con instantáneas | Agente de CI y usuario | Diferencias de instantáneas sin revisar |
 | R27 | **Oracle recupera la VM** por inactividad | Media | Bajo | §7.8: aceptar, guiones de reinstalación, entrar en la consola de vez en cuando | Usuario | Correo de Oracle |
 | R28 | **Cuota de Git LFS** | Baja | Medio | CI sin LFS; maestros de render fuera del repositorio; presupuesto de 5 GiB | Agente de arte | Más de 5 GiB usados |
 | R29 | **Enlaces al Libro en español** no comprobables automáticamente | Media | Bajo | Revisión manual en cada hito; exclusión en `lychee` | Agente de QA | Un enlace roto reportado |
 | R30 | **Minijuegos de arrastrar** poco accesibles | Media | Medio | Alternativa completa de teclado obligatoria; R17 de §5.4 | Agente de visualizaciones | axe o NVDA fallan en un minijuego |
 | R31 | **Las fuentes superan su presupuesto** (Recursive variable con 5 ejes) | Media | Bajo | S11; instancias estáticas o ejes recortados | Agente de interfaz | Más de 150 KB |
-| R32 | **Sin datos reales** para calibrar la dificultad (sin telemetría) | Media | Medio | Diario de sesión exportable en los pilotos; ronda 0 continua | Agente de QA | Retos sin datos de ninguna ronda |
-| R33 | **El Archivo Municipal (70 retos) desequilibra el ritmo** si se aprueba D4 (a) | Media | Bajo | Dos alas con caja propia cada una; descanso narrativo entre alas | Agente de contenido | Abandono en el Archivo en la ronda 2 |
+| R32 | **Sin datos reales** para calibrar la dificultad | Media | Medio | Diario de sesión exportable en los pilotos; ronda 0 continua; con U04 = (b), los datos de uso de quien elige compartirlos, que no representan a todos (plan 6.11.6, R61) | Agente de QA | Retos sin datos de ninguna ronda |
+| R33 | **El Archivo Municipal (70 retos) desequilibra el ritmo** (D4 cerrada por el canon, K21) | Media | Bajo | Dos salas con sus cajas cada una (K10); descanso narrativo entre salas | Agente de contenido | Abandono en el Archivo en la ronda 2 |
 | R34 | **Pérdida de la clave de firma de actualizaciones** de Tauri | Baja | Alto | Copia fuera de línea (§7.9) | Usuario | — |
-| R35 | **Las secciones pendientes** (mecánicas, economía, rangos) llegan tarde y bloquean NR06 y NR07 | Media | Medio | Valores provisionales del temario §4.2; los números viven en TOML para cambiarlos sin código | Usuario | NR06 sin reglas al empezar H1 |
+| R35 | **Cerrado** (K78): la sección de mecánicas, economía y rangos ya existe (`sistemas-de-juego.md`) | — | — | Los números viven en TOML para cambiarlos sin código | — | — |
 
 ---
 
 ## 10. Decisiones pendientes del usuario
 
-**Cuándo hace falta cada una:** las de la Fase P bloquean el inicio; las demás tienen su fecha
+**Estado (18-12-2026).** Las decisiones llevan el identificador del canon (`U01` a `U19`, f.1;
+K91); la columna «Antes» da el que tenían aquí. **U01 a U06 están decididas desde el 16-12-2026**
+(`docs/plan/decisiones.md`). **D3, D4, D5 y D17 las cerró el canon** (f.2) y las aceptaste sin
+cambios ese mismo día: dejan de ser decisiones pendientes. U16 a U19 vienen de la sección de
+sistemas y están en el canon f.1. Las fechas límite vigentes son las del canon f.1 y f.3 (K89,
+K90).
+
+**Cuándo hace falta cada una:** las de la Fase P bloqueaban el inicio; las demás tienen su fecha
 límite. Para cada una hay una recomendación; si el usuario no decide a tiempo, **no** se aplica la
 recomendación en silencio: se para lo que dependa de ella.
 
-| ID | Decisión | Opciones | Recomendación | Qué bloquea | Fecha límite |
-|---|---|---|---|---|---|
-| **D1** | Licencia | (a) código «MIT o Apache-2.0» (la convención de Rust) + contenido didáctico CC BY-SA 4.0, con los fragmentos de código de los retos bajo la licencia del código para que se puedan copiar sin fricción; (b) código MIT + contenido CC BY 4.0; (c) código GPL-3.0 + contenido CC BY-SA 4.0; (d) sin licencia (todos los derechos reservados) | **(a)**, como la arquitectura (R15) | Aceptar contribuciones; SignPath (exige licencia OSI); publicar los créditos | Fase P |
-| **D2** | Dedicación semanal | 10, 20 o 30 h | Una cifra honesta; 20 es la de referencia. Se recalibra en H1 | El calendario | Fase P |
-| **D3** | Nombres del mundo (C01, C03, C04) | (a) el Escribano, los distritos de la dirección, Estación del Norte; (b) el Perito y los escenarios del temario | **(a)**; los escenarios del temario pasan a ser nombres de cajas | Todo el contenido | Fase P |
-| **D4** | Número de distritos (C02) | (a) 15, con el Archivo Municipal en dos alas; (b) 16, con «La Joyería» (*slices*) como distrito propio y 16 pestillos (hay que rehacer el plano y la puerta T01) | **(a)**: conserva los 15 pestillos y el plano de la dirección | Plano, puerta, contenido del Archivo | Fase P |
-| **D5** | Pistas (C05) | (a) estetoscopio, rayos X, ganzúa + silenciador; la chuleta como refuerzo del Tuerto; (b) las del temario (con «linterna»); (c) las de la dirección (chuleta como tercera pista) | **(a)**: separa la linterna (pánicos) de las pistas | Interfaz de pistas y contenido | Fase P |
-| **D6** | Alcance del MVP | (a) prólogo + Casilleros + Mercado; (b) prólogo + distritos 1 a 6 (el MVP del temario; llegaría 5-7 meses más tarde); (c) solo el prólogo | **(a)** | Planificación de H1 | Fase P |
-| **D7** | Telemetría (C12) | (a) ninguna; diario de sesión exportable para los pilotos; (b) telemetría anónima opcional con un Worker y D1 (exige política de privacidad, consentimiento y mantenimiento) | **(a)** | Ajustes, privacidad, pilotos | Fase P |
-| **D8** | Dónde se publica el MVP | (a) `revientacajas-beta.joseardiles.online`; (b) una URL de `*.workers.dev`; (c) el dominio principal ya en H1, moviendo antes el clásico | **(a)**: nombre propio, certificado válido, el clásico no se toca hasta H2 | WE02 | Fase P |
-| D9 | 1.0 completa o «1.0 esencial» (§1.5) | Completa; esencial | Planificar completa; activar la esencial si la desviación supera el 30 % | Alcance de la beta | Cierre de la `v0.4` |
-| D10 | Quién hace los personajes | (a) agentes en SVG con el estilo «retrato de rotulista» y retoque del usuario en Inkscape; (b) el usuario los dibuja (Inkscape o Krita); (c) encargo a un ilustrador | **(a)** para el MVP; reevaluar en la `v0.3` | A206 | Inicio de H1 |
-| D11 | Música | (a) piezas sencillas de una capa (CC0, CC BY o propias) en el MVP y decidir el encargo en H2; (b) encargo desde el principio; (c) solo ambiente, sin música | **(a)** | AU04, AU05 | Inicio de H1 (y H2 para el encargo) |
-| D12 | IA generativa de imágenes, música o voces en los recursos finales | (a) no; solo para bocetos y referencias internas; (b) sí, con revisión | **(a)**: licencias poco claras, coherencia de estilo y algunas bibliotecas (Sonniss) prohíben usar sus sonidos para entrenar IA. Los SVG y guiones `bpy` escritos por agentes sí se permiten: son código revisable | Arte y audio | Inicio de H1 |
-| D13 | Firma de código | (a) sin firma hasta la 1.0 y solicitar SignPath después; (b) Azure Artifact Signing si es elegible; (c) certificado OV | **(a)** | ES06, §11 | Cierre de H4 |
-| D14 | Encargos con `examples/` (T14, C11) | (A) WASM sin red con `rand` incluida; (B) `cargo run` nativo en una copia; (C) posponer a 1.1 | **(A)** si S10 lo avala; si no, **(C)** | TA04 | Tras S10 |
-| D15 | Gratificación a los probadores | (a) simbólica; (b) ninguna | **(a)** | Reclutamiento | Inicio de H1 |
-| D16 | Etapa nueva de `examples/` para *lifetimes* (C22) | Sí (archivo nuevo, ruta del README cambiada); no | **No en la v1** | — | Antes de la `v0.5` |
-| D17 | Racha visible (C19) | Visible con comodín (temario); solo dato en el Expediente | **Solo dato** | AP13 | Inicio de H2 |
-| D18 | Forma de fusionar los PR | *Squash*; *merge* | ***Squash*** (historial legible para aprender) | P6 | Fase P |
-| D19 | El usuario como probador cero (juega cada distrito antes de estudiarlo) | Sí; no | **Sí** | Ronda 0 | Inicio de H1 |
+| ID | Antes | Decisión | Opciones | Recomendación | Qué bloquea | Estado o fecha límite |
+|---|---|---|---|---|---|---|
+| **U01** | D1 | Licencia | (a) código «MIT o Apache-2.0» (la convención de Rust) + contenido didáctico CC BY-SA 4.0, con los fragmentos de código de los retos bajo la licencia del código para que se puedan copiar sin fricción; (b) código MIT + contenido CC BY 4.0; (c) código GPL-3.0 + contenido CC BY-SA 4.0; (d) sin licencia (todos los derechos reservados) | **(a)**, como la arquitectura (R15) | Aceptar contribuciones; SignPath (exige licencia OSI); publicar los créditos | **Decidida: (a)**, el 16-12-2026 (la aplica FP5) |
+| **U02** | D2 | Dedicación semanal | 10, 20 o 30 h | Una cifra honesta; 20 es la de referencia. Se recalibra en H1 | El calendario | **Decidida: 20 h**, el 16-12-2026 |
+| — | D3 | Nombres del mundo (C01, C03, C04) | (a) el Escribano, los distritos de la dirección, Estación del Norte; (b) el Perito y los escenarios del temario | **(a)**; los escenarios del temario pasan a ser lugares de las paradas y nombres de cajas | Todo el contenido | **Cerrada por el canon** (K01, K03, K04; f.2) |
+| — | D4 | Número de distritos (C02) | (a) 15, con el Archivo Municipal en dos salas; (b) 16, con «La Joyería» (*slices*) como distrito propio y 16 pestillos (hay que rehacer el plano y la puerta ART-T01) | **(a)**: conserva los 15 pestillos y el plano de la dirección | Plano, puerta, contenido del Archivo | **Cerrada por el canon: (a)** (K21, K10; f.2) |
+| — | D5 | Pistas (C05) | (a) la propuesta anterior de esta hoja de ruta (la tercera pista no era la chuleta); (b) las del temario anterior (con «linterna»); (c) las de la dirección: estetoscopio, rayos X y chuleta, más el silenciador | El canon eligió **(c)**, con el refuerzo de Reme (K02, K07); la recomendación anterior, (a), queda descartada | Interfaz de pistas y contenido | **Cerrada por el canon: (c)** (K02; f.2) |
+| **U03** | D6 | Alcance del MVP | (a) prólogo + Casilleros + Mercado; (b) prólogo + distritos 1 a 6 (llegaría 5-7 meses más tarde; hoy es la alfa); (c) solo el prólogo | **(a)** | Planificación de H1 | **Decidida: (a)**, el 16-12-2026 (K29) |
+| **U04** | D7 | Telemetría o datos de uso (C12) | (a) ninguna; diario de sesión exportable para los pilotos; (b) datos de uso opcionales con un Worker y una base D1 (exige política de privacidad, consentimiento y mantenimiento) | Se recomendaba **(a)** | Ajustes, privacidad, pilotos | **Decidida: (b)**, el 16-12-2026. Diseño en plan 6.11.6 y 4.11.8; abre FP15, S12 y la regla «U04 no retrasa el MVP» (plan 7.4.4). En pantalla, «datos de uso», nunca «anónimos» (K110) |
+| **U05** | D8 | Dónde se publica el MVP | (a) `revientacajas-beta.joseardiles.online`; (b) una URL de `*.workers.dev`; (c) el dominio principal ya en H1, moviendo antes el clásico | Se recomendaba **(a)** | WE02, WE04, WE05 | **Decidida: (c)**, el 16-12-2026. Paso a paso en plan 6.11.5; el subdominio `revientacajas-beta` no se crea nunca |
+| **U07** | D9 | 1.0 completa o «1.0 esencial» (§1.5) | Completa; esencial | Planificar completa; activar la esencial si la desviación supera el 30 % | Alcance de la beta | Al cerrar H2 (K89; antes, al cerrar la `v0.4`) |
+| **U08** | D10 | Quién hace los personajes | (a) agentes en SVG con el estilo «retrato de rotulista» y retoque del usuario en Inkscape; (b) el usuario los dibuja (Inkscape o Krita); (c) encargo a un ilustrador | **(a)** para el MVP; reevaluar en la `v0.3` | A206 | 15-02-2027 (K90) |
+| **U09** | D11 | Música | (a) piezas sencillas de una capa (CC0, CC BY o propias) en el MVP y decidir el encargo en H2; (b) encargo desde el principio; (c) solo ambiente, sin música | **(a)** | AU04, AU05 | 15-02-2027 (K90; el encargo, en H2) |
+| **U10** | D12 | IA generativa de imágenes, música o voces en los recursos finales | (a) no; solo para bocetos y referencias internas; (b) sí, con revisión | **(a)**: licencias poco claras, coherencia de estilo y algunas bibliotecas (Sonniss) prohíben usar sus sonidos para entrenar IA. Los SVG y guiones `bpy` escritos por agentes sí se permiten: son código revisable | Arte y audio | 15-02-2027 (K90) |
+| **U11** | D13 | Firma de código | (a) sin firma hasta la 1.0 y solicitar SignPath después; (b) Azure Artifact Signing si es elegible; (c) certificado OV | **(a)** | ES06, §11 | Cierre de H4 |
+| **U12** | D14 | Encargos con `examples/` (T14, C11) | (A) WASM sin red, cambiando `rand` por un módulo `azar` en la copia del jugador (K82); (B) `cargo run` nativo en una copia; (C) posponer a 1.1 | **(A)** si S10 lo avala; si no, **(C)** | TA04 | Tras S10 |
+| **U13** | D15 | Gratificación a los probadores | (a) simbólica; (b) ninguna | **(a)** | Reclutamiento | 15-02-2027 (K90) |
+| **U14** | D16 | Etapa nueva de `examples/` para *lifetimes* (C22) | Sí (archivo nuevo, ruta del README cambiada); no | **No en la v1** | — | Antes de la `v0.5` |
+| — | D17 | Rachas (C19) | Racha visible con comodín (temario); solo dato en el Expediente; ninguna | El canon eligió **sin rachas**: solo noches trabajadas, un total que nunca baja (K36) | AP13 | **Cerrada por el canon** (K36; f.2) |
+| **U06** | D18 | Forma de fusionar los PR | *Squash*; *merge* | ***Squash*** (historial legible para aprender) | FP6 | **Decidida: *squash***, el 16-12-2026 |
+| **U15** | D19 | El usuario como probador cero (juega cada distrito antes de estudiarlo) | Sí; no | **Sí** | Ronda 0 | Inicio de H1 |
 
 ---
 
 ## 11. Costes
+
+**[Superado en parte:** lo que cuesta U04 (una política de privacidad revisada antes del
+30-04-2027, quizá una consulta legal y un representante en la UE de pago [sin verificar]; 0 € de
+infraestructura en el plan gratuito de Cloudflare hasta unas 100 sesiones con datos al día) está en
+el canon e.8 y el plan 6.11.6 y 7.11.**]**
 
 ### 11.1 Lo que es gratis
 
@@ -1790,7 +1849,7 @@ recomendación en silencio: se para lo que dependa de ella.
 |---|---|---|---|
 | GitHub con el repositorio **público** | Actions en los runners estándar de Linux y Windows, sin límite de minutos; Releases; Dependabot; entornos con aprobación | Sí | [verificado en fuentes de noviembre y diciembre de 2026 que citan la documentación de facturación de GitHub] |
 | Git LFS | 10 GiB de almacenamiento y 10 GiB de descarga al mes | Sí, con la política de §7.7 | [verificado en fuentes de 2026] |
-| Cloudflare Workers (plan gratuito) | Las peticiones a archivos estáticos son gratis e ilimitadas; 100.000 peticiones dinámicas al día (el juego no las usa) | Sí | [verificado en la página oficial de precios de Workers] |
+| Cloudflare Workers (plan gratuito) | Las peticiones a archivos estáticos son gratis e ilimitadas; 100.000 peticiones dinámicas al día (el juego no las usa; el Worker de los datos de uso sí [usuario U04]) | Sí | [verificado en la página oficial de precios de Workers] |
 | Cloudflare DNS y certificado universal | Dominio raíz y un nivel de subdominio | Sí | [de arquitectura] |
 | Oracle Always Free | Hasta 2 VM `E2.1.Micro` (1/8 OCPU, 1 GB) | Sí, con el riesgo de §7.8 | [verificado a través de terceros] |
 | Rust, Node, VS Code, Blender, Inkscape, Krita, Python | Software libre o gratuito | Sí | — |
@@ -1805,13 +1864,13 @@ recomendación en silencio: se para lo que dependa de ella.
 | Concepto | Cuándo | Importe | Estado | Recomendación |
 |---|---|---|---|---|
 | Dominio `joseardiles.online` | Ya existe; renovación anual | Lo paga ya el usuario. Si está en Cloudflare Registrar, `.online` renueva a 27,70 USD al año (precio de coste); con otro registrador puede variar | [verificado en listados de diciembre de 2026] | Este proyecto no añade coste: los subdominios son gratis |
-| Firma de código para Windows | Tras la 1.0, o antes si SmartScreen frena a los probadores | SignPath: 0. Azure Artifact Signing, plan Basic: 9,99 USD al mes con 5.000 firmas; para particulares solo en EE. UU. y Canadá (organizaciones también en la UE y el Reino Unido); se cobra desde que se crea la cuenta, aunque no se consiga el certificado. Certificado OV: ≈ 300-500 USD al año. EV: ≈ 300-900 USD al año | [verificado a través de terceros; no la página de precios de Microsoft] | SignPath (D13) |
-| Música por encargo | Decisión en H2 (D11) | Pedir 2 o 3 presupuestos (18 arreglos del motivo con 4 capas) | [sin verificar] | Opcional |
-| Ilustración de personajes por encargo | Decisión en la `v0.3` (D10) | Pedir presupuestos (7 personajes con hasta 6 expresiones) | [sin verificar] | Opcional |
+| Firma de código para Windows | Tras la 1.0, o antes si SmartScreen frena a los probadores | SignPath: 0. Azure Artifact Signing, plan Basic: 9,99 USD al mes con 5.000 firmas; para particulares solo en EE. UU. y Canadá (organizaciones también en la UE y el Reino Unido); se cobra desde que se crea la cuenta, aunque no se consiga el certificado. Certificado OV: ≈ 300-500 USD al año. EV: ≈ 300-900 USD al año | [verificado a través de terceros; no la página de precios de Microsoft] | SignPath (U11) |
+| Música por encargo | Decisión en H2 (U09) | Pedir 2 o 3 presupuestos (18 arreglos del motivo con 4 capas) | [sin verificar] | Opcional |
+| Ilustración de personajes por encargo | Decisión en la `v0.3` (U08) | Pedir presupuestos (7 personajes con hasta 6 expresiones) | [sin verificar] | Opcional |
 | Objetos para grabar foley | H1 | 20-60 €: un candado de combinación, un sello de goma, una campanilla de recepción | [estimación] | Recomendado: es lo que hará que el juego suene distinto |
 | Micrófono | H1 | 0 € (el móvil, grabando en un armario con ropa) a ≈ 100 € | [estimación] | Empezar con el móvil |
 | Móvil de referencia de gama media-baja | H1 | 0 € prestado; ≈ 100-150 € comprado | [estimación] | Pedirlo prestado |
-| Gratificación a probadores | Cada ronda (D15) | ≈ 10-20 € por persona y sesión; 4 rondas de 3-5 personas ≈ 120-400 € | [estimación] | Simbólica |
+| Gratificación a probadores | Cada ronda (U13) | ≈ 10-20 € por persona y sesión; 4 rondas de 3-5 personas ≈ 120-400 € | [estimación] | Simbólica |
 | Sesión con una persona usuaria de lector de pantalla | Antes de la 1.0 | Gratificación similar o donación a su asociación | [estimación] | Recomendado |
 | Git LFS por encima de la cuota | Solo si se superan 10 GiB | ≈ 0,07 USD por GiB al mes de almacenamiento y ≈ 0,0875 USD por GiB descargado | [verificado a través de terceros] | Evitarlo (§7.7) |
 | Programa de desarrolladores de Apple | Solo para publicar en macOS con firma (expansión) | De pago anual | [sin verificar el precio en esta sesión] | No en la v1 |
@@ -1839,17 +1898,17 @@ Lo que esta hoja de ruta cambia o añade respecto a las secciones decididas, y p
 | 2 | Arquitectura §7.2 | Se añaden los spikes **S9** (pruebas del escritorio), **S10** (taller ampliado) y **S11** (regresión visual y tipografía). Su fallo no reabre la ADR | Cubren huecos detectados al cruzar secciones: el temario pide archivos, variables de entorno, subprocesos y `should_panic` en el taller; la dirección no pudo revisar la tipografía en pantalla; la CI visual necesita ser determinista |
 | 3 | Arquitectura §7.3 | La «rebanada vertical» se divide en **H1a** (prólogo interno) y **H1** (MVP) | Ver el bucle completo a las 7 semanas protege la motivación (R06) y valida el formato antes de escribir 60 retos |
 | 4 | Temario §10, pregunta 3 | El MVP es prólogo + 2 distritos; los capítulos 0 a 6 del temario pasan a ser la **alfa** | El MVP del temario (≈ 225 retos) tardaría 5-7 meses más en enseñarse a alguien |
-| 5 | Dirección §7.5 | Fondos del MVP: paradas 0, 1 y **2** (no 5); Montero y el Palanca entran en el MVP con 2 expresiones; Ferro es opcional en el MVP (sale el marco de latón si no llega); **D06 cintas de tiempo** se adelanta a H2 | El MVP ya no incluye El Puerto; los pánicos y la báscula del Mercado necesitan a Montero y al Palanca; el Archivo enseña la referencia colgante |
-| 6 | Arquitectura §4.1 | Rutas nuevas: `/expediente/llavero`, `/cuaderno`, `/repaso`, `/escritorio`, `/taller/preparar`, `/final` | Pantallas de la dirección y del temario que la lista de rutas no recogía |
-| 7 | Arquitectura §4.7 | `data-modo` y `data-movimiento="completas\|reducidas\|minimas"`; texto del 90 % al 200 % | Los nombres que ve el jugador son los de la dirección; el 200 % lo pedía la propia arquitectura en S8 |
+| 5 | Dirección §7.5 | Fondos del MVP: paradas 0, 1 y **2** (no 5); Montero y el Palanca entran en el MVP con 2 expresiones; Ferro es opcional en el MVP (sale el marco de latón si no llega); **ART-D06 cintas de tiempo** se adelanta a H2 | El MVP ya no incluye El Puerto; los pánicos y la báscula del Mercado necesitan a Montero y al Palanca; el Archivo enseña la referencia colgante |
+| 6 | Arquitectura §4.1 | Rutas nuevas: `/expediente/llavero`, `/cuaderno`, `/repaso`, `/escritorio`, `/taller/preparar`, `/final`. **[Canon K27:** valen las rutas de b.8; `/expediente/llavero` pasa a `/llavero` y `/final` a `/banco`; las demás se conservan.**]** | Pantallas de la dirección y del temario que la lista de rutas no recogía |
+| 7 | Arquitectura §4.7 | Texto del 90 % al 200 % (en 7 pasos, K53). **[Canon K51 y K52:** se descarta el cambio de atributos: valen `data-tema` y `data-movimiento="completo\|reducido\|ninguno"`, rotulados Completas, Reducidas y Mínimas.**]** | Los nombres que ve el jugador son los de la dirección; el 200 % lo pedía la propia arquitectura en S8 |
 | 8 | Temario §4.3 (T13) y §7.5 | Taller con `rustc` directo hacia WASM (no `cargo test`); fases 5 y 6 del proyecto final adaptadas al sandbox | La seguridad la decide la arquitectura |
-| 9 | Temario §4.2 y dirección §2.6 | Pistas: estetoscopio, rayos X, ganzúa y silenciador; «linterna» deja de ser pista; la chuleta pasa a refuerzo | La linterna es la firma de los pánicos (Montero) |
-| 10 | Arquitectura §6.2 | Se fija el calendario: vista previa en `revientacajas-beta` en H1; cambio de dominio en H2 | La arquitectura decía cómo, no cuándo; el juego de terminal sigue siendo mejor experiencia completa hasta que exista la alfa |
+| 9 | Temario §4.2 y dirección §2.6 | «Linterna» deja de ser pista. **[Canon K02:** las pistas son estetoscopio, rayos X y chuleta, con el silenciador aparte; el refuerzo es de Reme (K07). La versión anterior de esta desviación, con otra tercera pista, queda descartada.**]** | La linterna es la firma de los pánicos (Montero) |
+| 10 | Arquitectura §6.2 | Se fija el calendario del dominio. **[Superado por U05:** el MVP se publica ya en el dominio principal en H1, con el modo clásico mudado antes a `revientacajas-terminal` (plan 6.11.5).**]** | La arquitectura decía cómo, no cuándo; el juego de terminal sigue siendo mejor experiencia completa hasta que exista la alfa |
 | 11 | Arquitectura §3.5 | Etiqueta `clasico-v0.1.0` y comprobación en la CI de que `src/` y `examples/` no cambian | Convierte «no se tocan» en algo verificable |
-| 12 | Arquitectura §6.4 | Prueba de contraste de los tokens, regresión visual en contenedor, caché de la verificación de contenido, `cargo-deny` | Necesarios para que la calidad no dependa de la memoria de nadie con 555 retos y 20 láminas |
-| 13 | Arquitectura §3.4 | `publicado = false` en `nivel.toml` para fusionar distritos a medias | Mantiene `main` siempre publicable sin ramas de versión |
-| 14 | Temario §6.4 | Sin contador de racha visible (solo dato en el Expediente) | Anti-pilar de la dirección («nada de rachas que culpabilizan») |
-| 15 | Temario §3.1 | 555 retos de capítulo (no 575) + 17 cajas + proyecto final | Es lo que suma su propia tabla |
+| 12 | Arquitectura §6.4 | Prueba de contraste de los tokens, regresión visual en contenedor, caché de la verificación de contenido, `cargo-deny` | Necesarios para que la calidad no dependa de la memoria de nadie con 557 retos y 20 láminas |
+| 13 | Arquitectura §3.4 | `publicado = false` en `distrito.toml` (K74) para fusionar distritos a medias | Mantiene `main` siempre publicable sin ramas de versión |
+| 14 | Temario §6.4 | **[Canon K36:** sin rachas, tampoco como dato: solo «noches trabajadas», un total que nunca baja.**]** | Anti-pilar de la dirección («nada de rachas que culpabilizan») |
+| 15 | Temario §3.1 | 555 retos de capítulo + 17 cajas + 6 fases del proyecto final = 578 piezas (K25); desde K97, 557 y 580 [usuario FP12] | Es lo que suma su propia tabla |
 | 16 | Arquitectura §2.4 y §4.12 | «Ver cómo está hecho» pierde el apodo «rayos X» | «Rayos X» es una pista del Tuerto en la dirección |
 | 17 | Arquitectura §4.12 | Tareas puente entre los peldaños 2 y 3 de la escalera | El usuario aprende funciones y préstamos mucho antes que *enums*: puede contribuir en Rust antes |
 
@@ -1879,7 +1938,7 @@ Lo que esta hoja de ruta cambia o añade respecto a las secciones decididas, y p
 | 16 | `tauri-driver` funciona en Windows con `msedgedriver` de la misma versión | Cierto según terceros; la página oficial de Tauri no se abrió | Búsqueda web |
 | 17 | `git-cliff` 2.14.2, `cargo-llvm-cov` 0.9.4, `lychee` 0.24.2, `cargo-deny` 0.22.3, `cargo-nextest` 0.9.154 | Cierto | `cargo search` |
 | 18 | `@lhci/cli` 0.17.0, `vitest` 5.1.2, `@playwright/test` 1.66.0, `@axe-core/playwright` 4.14.1, `svgo` 4.1.0, `lighthouse` 13.8.0 | Cierto | `npm view` |
-| 19 | La tabla del temario suma 555 retos | Cálculo | Suma de la columna «Retos previstos» |
+| 19 | La tabla del temario suma 557 retos (555 antes de K97) | Cálculo | Suma de la columna «Retos previstos» |
 
 **Sin verificar** (comprobar antes de usarlo): que `#[should_panic]` funcione en
 `wasm32-wasip1` (S10); la media de referencia del SUS (68); el precio del programa de

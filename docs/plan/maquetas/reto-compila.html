@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>El Puerto, caja fuerte 2 de 4: ¿compila?</title>
+<title>El Puerto. Caja fuerte 2. Rueda 2 de 5. Revientacajas</title>
 <script src="estilos/tema.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,11 +107,12 @@
   .dial-caja .eco { font-size: 1rem; color: var(--texto-tenue); text-align: center; min-height: 1.5em; }
 
   .lado-ruedas { display: grid; gap: var(--esp-4); align-content: center; }
-  .reto:not([data-estado="pregunta"]) .lado-ruedas { grid-column: 1 / -1; grid-template-columns: 210px 1fr; align-items: center; }
+  .reto:not([data-estado="pregunta"]) .lado-ruedas { grid-column: 1 / -1; grid-template-columns: 240px 1fr; align-items: center; }
   .ruedas { display: grid; gap: 6px; }
-  .ruedas svg { width: 100%; max-width: 236px; height: auto; }
+  .ruedas svg { width: 100%; max-width: 276px; height: auto; }
   .ruedas p { font-size: 1rem; }
   .botones { display: flex; flex-wrap: wrap; gap: var(--esp-3); margin-top: var(--esp-2); }
+  .vuelve { font-size: 1rem; color: var(--texto-tenue); flex-basis: 100%; }
   .atajos { font-size: .875rem; color: var(--texto-tenue); }
   .atajos kbd { font-family: var(--fuente-codigo); font-variation-settings: "MONO" 1; font-size: .875rem; padding: 0 6px; border-radius: 4px; background: var(--pizarra); box-shadow: var(--grabado); color: var(--texto); }
   .reto:not([data-estado="pregunta"]) .solo-pregunta { display: none; }
@@ -147,7 +148,7 @@
   .rustc .e { color: var(--error); font-weight: 700; }
   .rustc .h { color: var(--exito); font-weight: 700; }
   .rustc .nn { color: var(--info); font-weight: 700; }
-  .rustc .az { color: var(--s-tipo); }
+  .rustc .az { color: var(--texto-tenue); } /* guías del mensaje: sin azul (K87) */
   .rustc .mas { color: var(--exito); }
   .rustc .nota {
     display: grid; grid-template-columns: 26px 1fr; gap: 8px; margin: 2px 0 10px 2ch; padding: 4px 8px 5px 6px;
@@ -209,7 +210,7 @@
     <span class="alarmas" id="alarmas"><span class="pilotos" aria-hidden="true"><span class="piloto piloto--apagado"></span><span class="piloto piloto--apagado"></span><span class="piloto piloto--apagado"></span></span><span id="alarmas-texto">Alarmas: 0 de 3</span></span>
     <a class="enlace-icono" href="#"><svg class="icono" aria-hidden="true"><use href="#i-cuaderno"/></svg><span class="etiqueta">Cuaderno</span></a>
     <a class="enlace-icono" href="ajustes.html"><svg class="icono" aria-hidden="true"><use href="#i-engranaje"/></svg><span class="etiqueta">Ajustes</span></a>
-    <a class="enlace-icono" href="plano.html"><svg class="icono" aria-hidden="true"><use href="#i-plano"/></svg><span class="etiqueta">Guardar y volver al plano</span></a>
+    <a class="enlace-icono" href="plano.html"><svg class="icono" aria-hidden="true"><use href="#i-plano"/></svg><span class="etiqueta">Volver al plano</span></a>
     <div class="conmutador-tema" role="radiogroup" aria-label="Modo de color" data-conmutador-tema>
       <label><input type="radio" name="tema" value="noche"><svg class="icono" aria-hidden="true"><use href="#i-luna"/></svg>Noche</label>
       <label><input type="radio" name="tema" value="dia"><svg class="icono" aria-hidden="true"><use href="#i-sol"/></svg>Día</label>
@@ -262,14 +263,15 @@
 
       <div class="lado-ruedas">
         <div class="ruedas">
-          <svg viewBox="0 0 236 84" id="ruedas" aria-hidden="true"></svg>
-          <p id="ruedas-texto">Ruedas alineadas: 1 de 4</p>
+          <svg viewBox="0 0 276 84" id="ruedas" aria-hidden="true"></svg>
+          <p id="ruedas-texto">Ruedas alineadas: 1 de 5</p>
         </div>
         <p class="atajos solo-pregunta">Teclado: <kbd>1</kbd> a <kbd>4</kbd> eligen, <kbd>Intro</kbd> prueba, <kbd>P</kbd> pide pista.</p>
         <div class="botones solo-respuesta">
           <a class="boton boton--principal solo-fallo" href="lamina-ownership.html?paso=2">Ver la lámina paso a paso</a>
-          <a class="boton boton--secundario solo-fallo" href="reto-compila.html">Volver a intentarlo</a>
+          <a class="boton boton--secundario solo-fallo" href="reto-compila.html">Siguiente rueda</a>
           <a class="boton boton--principal solo-acierto" href="#">Siguiente rueda</a>
+          <p class="vuelve solo-fallo">Esta rueda volverá después de la rueda 4 con otro código.</p>
         </div>
       </div>
     </form>
@@ -311,7 +313,7 @@
         <text x="262" y="168" font-size="14" fill="var(--texto-tenue)">son de ejemplo.</text>
       </svg>
       <p class="lapiz">¿Qué le pasa a esta llave en la línea 5? Piénsalo antes de girar el dial.</p>
-      <p class="candado-lamina"><svg class="icono" aria-hidden="true"><use href="#i-candado"/></svg><span>Los pasos 5 y 6 de la lámina se abren al responder. Si te atascas, el Tuerto vende rayos X.</span></p>
+      <p class="candado-lamina"><svg class="icono" aria-hidden="true"><use href="#i-candado"/></svg><span>Los pasos 5 y 6 de la lámina se abren al responder. Si te atascas, pide rayos X al Tuerto.</span></p>
     </div>
   </section>
 
@@ -353,7 +355,7 @@
         <footer>El Escribano</footer>
       </blockquote>
 
-      <div class="tu-respuesta solo-fallo">
+      <div class="tu-respuesta solo-fallo" id="tu-respuesta">
         <h3>Elegiste «Compila y la línea 6 imprime <code>lingotes</code>»</h3>
         <p>Tiene sentido: con un número (<code>i32</code>) pasaría eso, porque los números se fotocopian. Un <code>String</code> no se fotocopia: en la línea 5, <code>guardar(botin)</code> le entrega la llave a <code>guardar</code>, y <code>botin</code> se queda con el gancho vacío.</p>
       </div>
@@ -362,7 +364,7 @@
         <h3 id="arreglos-titulo">Cómo arreglarlo</h3>
         <ol class="arreglos" style="margin-top: var(--esp-3)">
           <li><span><b>Presta en vez de entregar.</b> Cambia el parámetro a <code>&amp;str</code> y llama a <code>guardar(&amp;botin)</code>.<span class="coste">No cuesta nada: <code>guardar</code> solo mira la taquilla.</span></span></li>
-          <li><span><b>Encarga un duplicado.</b> Llama a <code>guardar(botin.clone())</code>, como propone el <code>help:</code>.<span class="coste">Funciona, pero abre otra taquilla con una copia de los datos.</span></span></li>
+          <li><span><b>Encarga una taquilla gemela.</b> Llama a <code>guardar(botin.clone())</code>, como propone el <code>help:</code>.<span class="coste">Funciona, pero abre otra taquilla, con su propia llave y una copia de los datos.</span></span></li>
         </ol>
       </section>
 
@@ -377,7 +379,7 @@
             <span>Notas en español: <span class="interruptor__estado" id="notas-estado">sí</span></span>
           </button>
         </div>
-<pre class="rustc" id="rustc" data-notas="si"><span class="r" data-parte="1"><span class="e">error[E0382]</span><b>: borrow of moved value: `botin`</b></span><span class="nota" data-parte="1" tabindex="0"><span class="nn-nota">1</span><span>Qué pasó: se presta un valor que ya se entregó. E0382 es el número de artículo.</span></span><span class="r" data-parte="2"> <span class="az">--&gt;</span> src/main.rs:6:16</span><span class="nota" data-parte="2" tabindex="0"><span class="nn-nota">2</span><span>Dónde: archivo src/main.rs, línea 6, columna 16.</span></span><span class="r"><span class="az">  |</span></span><span class="r" data-parte="3"><span class="az">4 |</span>     let botin = String::from("lingotes");</span><span class="r" data-parte="3"><span class="az">  |</span>         <span class="az">----- move occurs because `botin` has type `String`, which does not implement the `Copy` trait</span></span><span class="nota" data-parte="3" tabindex="0"><span class="nn-nota">3</span><span>Por qué: un String no se fotocopia (no es Copy), así que pasarlo entrega la llave.</span></span><span class="r" data-parte="4"><span class="az">5 |</span>     guardar(botin);</span><span class="r" data-parte="4"><span class="az">  |</span>             <span class="az">----- value moved here</span></span><span class="nota" data-parte="4" tabindex="0"><span class="nn-nota">4</span><span>Aquí entregaste la llave. Los guiones marcan lo relacionado.</span></span><span class="r" data-parte="5"><span class="az">6 |</span>     println!("{botin}");</span><span class="r" data-parte="5"><span class="az">  |</span>                <span class="e">^^^^^ value borrowed here after move</span></span><span class="nota" data-parte="5" tabindex="0"><span class="nn-nota">5</span><span>El choque: aquí miras la taquilla sin llave. Los ^^^ marcan el problema.</span></span><span class="r"><span class="az">  |</span></span><span class="r" data-parte="6"><span class="nn">note</span><b>: consider changing this parameter type in function `guardar` to borrow instead if owning the value isn't necessary</b></span><span class="r" data-parte="6"> <span class="az">--&gt;</span> src/main.rs:1:22</span><span class="r" data-parte="6"><span class="az">  |</span></span><span class="r" data-parte="6"><span class="az">1 |</span> fn guardar(_maletin: String) {}</span><span class="r" data-parte="6"><span class="az">  |    -------           </span><span class="e">^^^^^^ this parameter takes ownership of the value</span></span><span class="r" data-parte="6"><span class="az">  |    |</span></span><span class="r" data-parte="6"><span class="az">  |    in this function</span></span><span class="nota" data-parte="6" tabindex="0"><span class="nn-nota">6</span><span>Nota: el taller guardar se queda la llave. Si solo necesita mirar, que pida un pase de visita (&amp;str).</span></span><span class="r" data-parte="7"><span class="h">help</span><b>: consider cloning the value if the performance cost is acceptable</b></span><span class="r" data-parte="7"><span class="az">  |</span></span><span class="r" data-parte="7"><span class="az">5 |</span>     guardar(botin<span class="mas">.clone()</span>);</span><span class="r" data-parte="7"><span class="az">  |</span>                  <span class="mas">++++++++</span></span><span class="nota" data-parte="7" tabindex="0"><span class="nn-nota">7</span><span>Ayuda: encarga un duplicado con .clone(), si te vale el coste. Los +++ es lo que se añade.</span></span></pre>
+<pre class="rustc" id="rustc" data-notas="si"><span class="r" data-parte="1"><span class="e">error[E0382]</span><b>: borrow of moved value: `botin`</b></span><span class="nota" data-parte="1" tabindex="0"><span class="nn-nota">1</span><span>Qué pasó: se presta un valor que ya se entregó. E0382 es el número de artículo.</span></span><span class="r" data-parte="2"> <span class="az">--&gt;</span> src/main.rs:6:16</span><span class="nota" data-parte="2" tabindex="0"><span class="nn-nota">2</span><span>Dónde: archivo src/main.rs, línea 6, columna 16.</span></span><span class="r"><span class="az">  |</span></span><span class="r" data-parte="3"><span class="az">4 |</span>     let botin = String::from("lingotes");</span><span class="r" data-parte="3"><span class="az">  |</span>         <span class="az">----- move occurs because `botin` has type `String`, which does not implement the `Copy` trait</span></span><span class="nota" data-parte="3" tabindex="0"><span class="nn-nota">3</span><span>Por qué: un String no se fotocopia (no es Copy), así que pasarlo entrega la llave.</span></span><span class="r" data-parte="4"><span class="az">5 |</span>     guardar(botin);</span><span class="r" data-parte="4"><span class="az">  |</span>             <span class="az">----- value moved here</span></span><span class="nota" data-parte="4" tabindex="0"><span class="nn-nota">4</span><span>Aquí entregaste la llave. Los guiones marcan lo relacionado.</span></span><span class="r" data-parte="5"><span class="az">6 |</span>     println!("{botin}");</span><span class="r" data-parte="5"><span class="az">  |</span>                <span class="e">^^^^^ value borrowed here after move</span></span><span class="nota" data-parte="5" tabindex="0"><span class="nn-nota">5</span><span>El choque: aquí miras la taquilla sin llave. Los ^^^ marcan el problema.</span></span><span class="r"><span class="az">  |</span></span><span class="r" data-parte="6"><span class="nn">note</span><b>: consider changing this parameter type in function `guardar` to borrow instead if owning the value isn't necessary</b></span><span class="r" data-parte="6"> <span class="az">--&gt;</span> src/main.rs:1:22</span><span class="r" data-parte="6"><span class="az">  |</span></span><span class="r" data-parte="6"><span class="az">1 |</span> fn guardar(_maletin: String) {}</span><span class="r" data-parte="6"><span class="az">  |    -------           </span><span class="e">^^^^^^ this parameter takes ownership of the value</span></span><span class="r" data-parte="6"><span class="az">  |    |</span></span><span class="r" data-parte="6"><span class="az">  |    in this function</span></span><span class="nota" data-parte="6" tabindex="0"><span class="nn-nota">6</span><span>Nota: el taller guardar se queda la llave. Si solo necesita mirar, que pida un pase de visita (&amp;str).</span></span><span class="r" data-parte="7"><span class="h">help</span><b>: consider cloning the value if the performance cost is acceptable</b></span><span class="r" data-parte="7"><span class="az">  |</span></span><span class="r" data-parte="7"><span class="az">5 |</span>     guardar(botin<span class="mas">.clone()</span>);</span><span class="r" data-parte="7"><span class="az">  |</span>                  <span class="mas">++++++++</span></span><span class="nota" data-parte="7" tabindex="0"><span class="nn-nota">7</span><span>Ayuda: encarga una taquilla gemela con .clone(), si te vale el coste. Los +++ es lo que se añade.</span></span></pre>
       </section>
 
       <p class="enlaces-ficha">
@@ -417,12 +419,13 @@ document.addEventListener("DOMContentLoaded", () => {
   radios.forEach((r, i) => r.addEventListener("change", () => elegir(i)));
 
   // ---- Ruedas de la cerradura: una por reto de la caja
+  const RUEDAS = 5; // caja fuerte 2: 5 ruedas (canon d.2)
   function dibujarRuedas(alineadas, actual) {
-    let s = `<rect x="6" y="4" width="224" height="8" rx="3" fill="var(--hierro)"/>`;
-    for (let i = 0; i < 4; i++) {
-      const cx = 32 + i * 57, cy = 44, r = 22;
+    let s = `<rect x="6" y="4" width="264" height="8" rx="3" fill="var(--hierro)"/>`;
+    for (let i = 0; i < RUEDAS; i++) {
+      const cx = 30 + i * 54, cy = 44, r = 22;
       const ok = i < alineadas;
-      const ang = ok ? 0 : [0, 135, 220, 300][i];
+      const ang = ok ? 0 : [0, 135, 220, 300, 60][i];
       const esActual = i === actual;
       s += `<g>
         <circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--esmalte-alto)" stroke="${ok ? "var(--laton)" : esActual ? "var(--texto)" : "var(--borde)"}" stroke-width="${ok || esActual ? 3 : 2}" ${esActual && !ok ? 'stroke-dasharray="5 3"' : ""}/>
@@ -432,24 +435,39 @@ document.addEventListener("DOMContentLoaded", () => {
       </g>`;
     }
     document.getElementById("ruedas").innerHTML = s;
-    document.getElementById("ruedas-texto").textContent = `Ruedas alineadas: ${alineadas} de 4`;
+    document.getElementById("ruedas-texto").textContent = `Ruedas alineadas: ${alineadas} de ${RUEDAS}`;
   }
   dibujarRuedas(1, 1);
 
-  // ---- Probar combinación
+  // ---- «Tu respuesta»: por qué tentaba cada opción
+  const TIENTA = [
+    ["Compila y la línea 6 imprime <code>lingotes</code>", "Tiene sentido: con un número (<code>i32</code>) pasaría eso, porque los números se fotocopian. Un <code>String</code> no se fotocopia: en la línea 5, <code>guardar(botin)</code> le entrega la llave a <code>guardar</code>, y <code>botin</code> se queda con el gancho vacío."],
+    ["Compila, pero la línea 6 imprime una línea vacía", "Parece que mover deja la taquilla vacía y el casillero sigue ahí. No es así: mover entrega la llave. <code>botin</code> se queda con el gancho vacío y el Escribano no deja leerlo."],
+    null,
+    ["No compila: hay que escribir <code>let mut botin</code>", "Casi: el lado del dial es el bueno, no compila. Pero <code>mut</code> sirve para cambiar un valor, y aquí nadie lo cambia: el problema es que en la línea 5 <code>botin</code> entregó su llave a <code>guardar</code>."],
+  ];
+  // ---- Probar combinación. Puntuación del dial de dos sectores (canon K34):
+  // lado y posición buenos, acierto; lado bueno y posición mala, «casi» (sin piloto, cuenta
+  // como fallo para la llave); lado malo, fallo con piloto.
   function resolver(i) {
     const acierto = i === CORRECTA;
+    const casi = !acierto && (i < 2) === (CORRECTA < 2);
     reto.dataset.estado = acierto ? "acierto" : "fallo";
+    if (casi) reto.dataset.casi = ""; else delete reto.dataset.casi;
     form.querySelectorAll(".opcion").forEach((o, k) => o.classList.toggle("tuya", k === i));
     radios.forEach((r) => (r.disabled = true));
+    if (TIENTA[i]) document.getElementById("tu-respuesta").innerHTML = `<h3>Elegiste «${TIENTA[i][0]}»</h3><p>${TIENTA[i][1]}</p>`;
     if (acierto) {
       dibujarRuedas(2, 2);
       eco.textContent = "Rueda alineada: el dial está en la 3.";
+    } else if (casi) {
+      document.querySelector("#ficha-titulo span.solo-fallo").textContent = "Casi";
+      eco.textContent = "Casi: el lado es el bueno, el porqué no. No se enciende ningún piloto.";
     } else {
       const pilotos = document.querySelectorAll("#alarmas .piloto");
       pilotos[0].className = "piloto piloto--rojo late";
       document.getElementById("alarmas-texto").textContent = "Alarmas: 1 de 3";
-      eco.textContent = "Ha saltado la alarma. La alarma resta botín, no progreso.";
+      eco.textContent = "Alarmas: 1 de 3. Un piloto resta botín, nunca progreso.";
     }
     const ficha = document.getElementById("ficha");
     requestAnimationFrame(() => ficha.focus({ preventScroll: true }));
@@ -483,9 +501,10 @@ document.addEventListener("DOMContentLoaded", () => {
     n.addEventListener("focus", () => on(true)); n.addEventListener("blur", () => on(false));
   });
 
-  // ---- Estado inicial para revisar las maquetas: ?estado=fallo | acierto
+  // ---- Estado inicial para revisar las maquetas: ?estado=fallo | casi | acierto
   const estado = Herrumbre.params.get("estado");
   if (estado === "fallo") { elegir(0); resolver(0); }
+  if (estado === "casi") { elegir(3); resolver(3); }
   if (estado === "acierto") { elegir(2); resolver(2); }
   if (!estado && Herrumbre.params.has("elige")) elegir(Number(Herrumbre.params.get("elige")));
 });

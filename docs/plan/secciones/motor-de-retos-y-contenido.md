@@ -1,6 +1,10 @@
 # Motor de retos y contenido
 
 > Anexo de detalle del plan maestro. En caso de conflicto mandan docs/PLAN_MAESTRO.md y docs/plan/canon.md.
+>
+> Ajustada al canon 1.2 el 18-12-2026 (tarea FP3). Los cambios citan su conflicto (Knn, canon
+> apartado e). Las propuestas de la [sección 9](#9-desviaciones-propuestas) que el canon aceptó
+> ya son canon; sus filas lo indican.
 
 > Sección del plan maestro de **Revientacajas: el golpe del siglo**, el videojuego para aprender
 > Rust jugando.
@@ -61,7 +65,7 @@ y tiene una prueba**. En el contenido, eso se traduce en una segunda regla:
 
 | # | Decisión | Por qué |
 |---|---|---|
-| D1 | **Jerarquía del contenido: distrito → cajas → ranuras (ruedas) → variantes (retos) + caja del distrito.** Es la de `sistemas-de-juego.md` (§0, S1, y §3.1): 3 cajas obligatorias de 4 a 6 ruedas, una cámara opcional de 6 y la caja del distrito (el jefe del temario). Cada ranura declara su concepto, su nivel y al menos 2 variantes, que son retos completos. | Une el vocabulario visual (ruedas, cajas, pestillos) con el pedagógico (golpes, jefes) y permite que una rueda fallada «vuelva con otra combinación». |
+| D1 | **Jerarquía del contenido: distrito → cajas → ranuras (ruedas) → variantes (retos) + caja del distrito.** Es la de `sistemas-de-juego.md` (§0, S1, y §3.1): 3 cajas obligatorias de 4 a 6 ruedas, una caja blindada opcional de 6 (K09) y la caja del distrito (el jefe del temario). Cada ranura declara su concepto, su nivel y al menos 2 variantes, que son retos completos. | Une el vocabulario visual (ruedas, cajas, pestillos) con el pedagógico (los grupos de retos y los jefes del temario) y permite que una rueda fallada «vuelva con otra variante». |
 | D2 | **Un archivo TOML por reto**, con una cabecera común, una tabla `[verificacion]` (lo que dirá `rustc`) y una tabla con el nombre del tipo (`[compila]`, `[hueco]`...) con lo propio de cada tipo. | El autor ve en un sitio qué afirma el reto y en otro cómo se pregunta. El esquema JSON valida cada tipo por separado. |
 | D3 | **Lo que ves es lo que compila.** El código visible de un reto es siempre el programa completo que se verifica. No hay líneas ocultas; la única excepción es el arnés de las pruebas ocultas del taller, que va detrás del código del jugador (5.3). | Las líneas de los errores coinciden sin traducciones; el jugador puede copiar el código y obtener lo mismo. |
 | D4 | **Marcadores en el código:** `@@id@@` para un hueco vacío y `@@id:texto inicial@@` para una zona editable con contenido. | Una sola sintaxis para huecos, brazos de `match` y zonas de arreglo; `@@` nunca es Rust válido. |
@@ -70,30 +74,30 @@ y tiene una prueba**. En el contenido, eso se traduce en una segunda regla:
 | D7 | **Salidas comparadas línea a línea** tras normalizar finales de línea, espacios finales, líneas vacías finales y tildes compuestas. Mayúsculas, tildes y puntuación cuentan. | Es lo que pide el temario (T02) y lo que ve una persona en su terminal. |
 | D8 | **Errores esperados = conjunto exacto de (código, línea primaria)** más los avisos declarados. Los códigos pueden ser `E0xxx`, el nombre de un *lint* que deniega (`arithmetic_overflow`) o `sintaxis`. | `rustc` puede dar varios errores a la vez [verificado] y los errores de sintaxis y de *lints* no tienen código `E` [verificado]. |
 | D9 | **Triple coherencia de los guiones:** lo que declara el guion = lo que calcula el comprobador de juguete = lo que dice `rustc`, incluidas las líneas relacionadas (las de `-----`). Un prototipo del comprobador está verificado en el [apéndice A](#apéndice-a-prototipo-verificado-del-comprobador-de-préstamos-de-juguete). | Es la garantía de que una lámina no enseña algo falso. |
-| D10 | **Las fichas del Escribano se traducen al compilar el contenido**, no en el navegador. El núcleo WASM recibe el mensaje real de `rustc`, su traducción parte por parte y sus anotaciones ya resueltas. | Evita meter un motor de expresiones regulares en el WASM (presupuesto de 250 KB) y obliga a que cada mensaje publicado tenga traducción completa. |
+| D10 | **Las fichas del Escribano se traducen al compilar el contenido**, no en el navegador. El núcleo WASM recibe el mensaje real de `rustc`, su traducción parte por parte y sus anotaciones ya resueltas. | Evita meter un motor de expresiones regulares en el WASM (presupuesto de 200 KB, canon d.17) y obliga a que cada mensaje publicado tenga traducción completa. |
 | D11 | **Los programas con salida se ejecutan dos veces en CI:** en nativo y en `wasm32-wasip1` con el mismo sandbox del taller. | En WASM de 32 bits `usize` y `String` cambian de tamaño; un reto que dependa de eso daría una respuesta distinta en el taller (ver 3.5). |
 | D12 | **Taller: el arnés de pruebas ocultas lo genera el juego** y va detrás del código del jugador, con una instancia de wasmtime por prueba. El diseño se probó en nativo [verificado]; en WASM queda para [spike S2]. | Las líneas del jugador no se desplazan y un `panic!` en una prueba no tapa las demás. |
 | D13 | **Cada reto de código real trae «impostores»:** soluciones erróneas que alguna prueba oculta tiene que cazar. CI lo comprueba. | Impide pruebas ocultas débiles que den por bueno algo que no lo es. |
 | D14 | **El contenido lo redacta una persona o una IA, lo juzga CI y lo aprueba alguien que lo juega.** Nada se publica en estado `borrador`. | El usuario está aprendiendo Rust: no puede ser el revisor técnico, pero sí el mejor revisor pedagógico. La verdad técnica la pone `rustc`. |
-| D15 | **Volumen de la 1.0:** 555 retos (unos 457 escritos a mano y 98 variantes de plantilla), 17 bóvedas y el Banco Central en 6 fases, 69 guiones, 17 briefings y unas 47 fichas del Escribano. Unas 1.050 horas de producción con ayuda de IA, de las que unas 330 son de jugar y revisar [estimación]. | Cuadra con los ≈575 retos del temario. La [sección 8](#8-volumen-de-contenido-para-la-10-y-plan-de-producción) propone un corte por fases. |
+| D15 | **Volumen de la 1.0:** 557 retos (unos 459 escritos a mano y 98 variantes de plantilla), 17 cajas del distrito y el Banco Central en 6 fases (580 piezas evaluables, K25; antes 555 y 578, K97 [usuario FP12]), 69 guiones, 17 planes del Jefe y unas 47 fichas del Escribano. Unas 1.050 horas de producción con ayuda de IA, de las que unas 330 son de jugar y revisar [estimación]. | Cuadra con el temario: sus «≈ 575» pasan a 578 en el canon (K25) y a 580 con K97 [usuario FP12]. La [sección 8](#8-volumen-de-contenido-para-la-10-y-plan-de-producción) propone un corte por fases. |
 
 ### 0.1 Vocabulario de esta sección
 
 | Término | Qué es | Dónde se ve |
 |---|---|---|
 | **Distrito** | Una parada de la Línea 1 (0 a 15) más el Banco Central. Equivale a un capítulo del temario, salvo el Archivo Municipal, que reúne dos (tabla 0.2). | Plano de Herrumbre |
-| **Caja** | Grupo de 4 a 6 ruedas que se abren seguidas (el «golpe» del temario); la cámara opcional tiene 6. Aspecto: hucha, caja fuerte o caja de banco (sistemas de juego §1.2). | «El Puerto, caja fuerte 2» |
+| **Caja** | Grupo de 4 a 6 ruedas que se abren seguidas (lo que el temario llamaba «golpe», K20); la caja blindada, opcional, tiene 6 (K09). Aspecto: hucha, caja fuerte o caja de banco (sistemas de juego §1.2). | «Caja fuerte 2 de 4: La aduana del muelle» (K92) |
 | **Ranura** | Un hueco de la caja con su concepto principal, su nivel y al menos 2 variantes (sistemas de juego §3.1). | Solo en el contenido |
 | **Rueda** | Lo que ve el jugador: una ranura con la variante elegida esta vez. Al acertar, su muesca se alinea. | Componente «Ruedas» |
-| **Reto** | Una variante completa: un archivo TOML. «Cerradura» es el sinónimo del temario. | — |
-| **Bóveda** | En este documento, la caja del distrito (el jefe del temario). En escritorio se escribe código real; en la web se monta. Al abrirla se retira un pestillo del Banco Central. | «Caja del distrito» |
+| **Reto** | Una variante completa: un archivo TOML. El temario la llamaba «cerradura»; en pantalla, «la cerradura» es solo la pantalla del reto (P08) y lo que se cuenta son ruedas (K23). | — |
+| **Caja del distrito** | La última caja de cada distrito (`J00` a `J16`; el jefe del temario). Antes, «bóveda» en este documento (K73). En escritorio, con el taller preparado, se escribe código real desde `J03`; `J00` a `J02` son siempre de montaje (K98); en la web se monta. Al abrirla se retira un pestillo del Banco Central. | «Caja del distrito» |
 | **Guion** | Archivo TOML que describe, paso a paso y con operaciones, qué pasa en la memoria al leer o ejecutar un programa. | Lámina con manivela |
 | **Lámina** | El dibujo SVG que resulta de un guion en un paso concreto. | Columna derecha del reto |
 | **Ficha del Escribano** | La presentación de un mensaje real de `rustc` con su traducción, anotaciones y arreglos. | Tras un fallo de compilación |
 | **Malentendido** | Una idea equivocada documentada (p. ej. «mover borra los datos»). Cada opción incorrecta apunta a uno. | Cuaderno, repaso |
 | **Instantánea** | Lo que `rustc` dijo de verdad sobre un fragmento (diagnósticos JSON, salida, pánico), guardado en el repositorio y regenerado por CI. | Revisión al cambiar de versión de Rust |
 | **Plantilla** | Un reto con parámetros del que CI genera variantes, cada una verificada como un reto normal. | Repaso espaciado |
-| **Montaje** | La versión web de una bóveda: ordenar, rellenar y predecir sobre el mismo programa. | Bóveda en la web |
+| **Montaje** | La versión web de una caja del distrito: ordenar, rellenar y predecir sobre el mismo programa. | Caja del distrito en la web |
 | **Arnés** | El código que el taller añade detrás del código del jugador para ejecutar las pruebas ocultas. | Invisible |
 | **Impostor** | Una solución incorrecta escrita a propósito para comprobar que las pruebas ocultas la detectan. | Solo CI |
 
@@ -122,12 +126,13 @@ reto (`R05.1`) del temario **no cambian**: siguen el capítulo del temario, no e
 | 13 | `13-torre-del-reloj` | La Torre del Reloj | 14 | 10.3 | `C14`, `R14`, `J14` |
 | 14 | `14-la-maqueta` | La Maqueta | 15 | 11 | `C15`, `R15`, `J15` |
 | 15 | `15-la-conservera` | La Conservera del Muelle | 16 | 13 | `C16`, `R16`, `J16` |
-| ★ | `16-banco-central` | Banco Central de Herrumbre | Proyecto final | 12 y todo | `PF1` a `PF6` |
+| ★ | `16-banco-central` (con `parada = "banco"`; el nombre de la carpeta está pendiente, ver §10) | Banco Central de Herrumbre | Proyecto final | 12 y todo | `PF1` a `PF6` |
 
-**Consecuencia para el Archivo Municipal:** tiene dos alas (de consulta, préstamos; y de mapas,
-*slices*), cada una con sus cajas, y un solo pestillo. `J06` es la caja del ala de consulta y
-`J07` la caja del distrito, como fija `sistemas-de-juego.md` (§1.2). El esquema lo admite con el
-campo `ala` de cada caja (1.4).
+**Consecuencia para el Archivo Municipal:** tiene dos salas (la sala «Ventanillas de consulta»,
+`p06a`, con los préstamos; y la «Sala de recortes», `p06b`, con los *slices*; K10), cada una con sus
+cajas, y un solo pestillo. `J06` es la caja de la sala «Ventanillas de consulta» y `J07` la caja
+del distrito, como fija `sistemas-de-juego.md` (§1.2). El esquema lo admite con el campo `sala` de
+cada caja y la tabla `[[cajas_de_sala]]` para `J06` (1.4, K92).
 
 ---
 
@@ -143,7 +148,7 @@ contenido/
 ├─ distritos/
 │  ├─ 05-el-puerto/
 │  │  ├─ distrito.toml          # metadatos, cajas con sus ranuras y variantes, caja del distrito
-│  │  ├─ briefing.md            # el briefing del Jefe (Markdown con directivas, 1.6)
+│  │  ├─ plan.md                # el plan del Jefe (Markdown con directivas, 1.6)
 │  │  ├─ retos/
 │  │  │  ├─ R05.1-el-plano-que-cambio-de-manos.toml
 │  │  │  ├─ R05.2-los-numeros-se-fotocopian.toml
@@ -153,14 +158,14 @@ contenido/
 │  │  │  └─ ...
 │  │  ├─ plantillas/            # retos con parámetros (1.18)
 │  │  │  └─ P05.1-cuantas-letras.toml
-│  │  └─ boveda/
+│  │  └─ caja-distrito/         # antes `boveda/` (K73)
 │  │     └─ J05-el-contrabando-del-muelle.toml
 │  └─ ...
-├─ conceptos.toml               # los ≈150 conceptos C00.1 a C16.10 del temario
+├─ conceptos.toml               # los 148 conceptos (llaves) C00.1 a C16.10 del temario (canon d.1)
 ├─ malentendidos.toml           # ideas equivocadas documentadas (las tablas del temario)
 ├─ glosario.toml                # términos con su metáfora y su definición de una línea
 ├─ libro.toml                   # sección del Libro → URL en español y en inglés
-├─ logros.toml                  # insignias y su regla
+├─ logros.toml                  # las 118 insignias y su regla (formato de sistemas §6.11)
 ├─ errores-rustc.toml           # fichas del Escribano: traducción por código y por etiqueta
 ├─ instantaneas/                # GENERADO por CI y versionado: lo que dijo rustc (3.6)
 │  └─ 05-el-puerto/R05.1.json
@@ -184,15 +189,15 @@ Reglas del árbol:
 
 | Entidad | Formato (expresión regular) | Ejemplo | Regla de estabilidad |
 |---|---|---|---|
-| Distrito | `^\d{2}-[a-z0-9-]+$` | `05-el-puerto` | Estable desde que se publica. La partida guarda progreso por distrito. |
+| Distrito | `^\d{2}-[a-z0-9-]+$` | `05-el-puerto` | Estable desde que se publica. La partida guarda progreso por distrito. El número es el de la parada (0 a 15); el Banco Central no lleva número de parada (`parada = "banco"`, 1.4, K92) |
 | Concepto | `^C\d{2}\.\d{1,2}$` | `C05.4` | Del temario. Nunca se reutiliza un número retirado. |
 | Reto | `^R\d{2}\.\d{1,3}[a-z]?$` | `R05.1`, `R06.1b` | **Inmutable.** La partida guarda intentos y cajas de Leitner por `id`. Si un reto cambia de significado, se retira y se crea otro con un número nuevo. |
-| Jefe o bóveda | `^J\d{2}m?$` | `J05` (escritorio), `J05m` (su montaje web) | Inmutable. |
+| Caja del distrito | `^J\d{2}m?$` | `J05` (escribir), `J05m` (su montaje web) | Inmutable. |
 | Fase del proyecto final | `^PF[1-6]$` | `PF3` | Inmutable. |
 | Guion | `^G\d{2}-[a-z0-9-]+$` | `G05-mover-string` | Estable; un reto lo cita por `id`. |
 | Plantilla | `^P\d{2}\.\d{1,3}$` | `P05.1` | Sus variantes se llaman `P05.1~1`, `P05.1~2`... (1.18). |
 | Malentendido | `^[a-z0-9]+(-[a-z0-9]+)*$` | `mover-borra-datos` | Estable; el cuaderno del jugador los cita. |
-| Logro | `^[a-z0-9]+(_[a-z0-9]+)*$` | `lector_de_letra_pequena` | Estable; la partida los guarda. Formato de `sistemas-de-juego.md` §6.11 |
+| Insignia (`logro` en el código) | `^[a-z0-9]+(_[a-z0-9]+)*$` | `lector_de_letra_pequena` | Estable; la partida los guarda. Formato de `sistemas-de-juego.md` §6.11 |
 | Término del glosario | igual que malentendido | `mover` | Estable. |
 
 Los ejemplos de este documento usan números **a partir de 51** (`R05.51`) para no chocar con los
@@ -225,7 +230,7 @@ código (un archivo Rust termina en salto de línea).
 | Regla | Valor | Qué hace el validador |
 |---|---|---|
 | Columnas por línea | Aviso a partir de 60; error a partir de 72 | Cuenta caracteres, no bytes |
-| Líneas | Según el capítulo (temario §1.6): 8, 15, 25, 35; jefes 60 | Error si se pasa |
+| Líneas | Según el capítulo (temario §1.6): 8, 15, 25, 35; cajas del distrito 60 | Error si se pasa |
 | Identificadores | ASCII, `snake_case` para variables y funciones (sin tildes ni eñes) | Error con la lista de identificadores culpables |
 | Tabuladores | Prohibidos | Error |
 | Caracteres fuera del plano básico de Unicode (emoji) | Prohibidos | Error: CodeMirror cuenta en UTF-16 y las columnas dejarían de coincidir (4.9 de la arquitectura) |
@@ -236,30 +241,31 @@ código (un archivo Rust termina en salto de línea).
 | Campo | Tipo | Obligatorio | Validación |
 |---|---|---|---|
 | `id` | `Id` | sí | Coincide con el nombre de la carpeta |
-| `parada` | entero 0-16 | sí | Único; 16 = Banco Central (se dibuja ★) |
+| `parada` | entero 0-15 o el texto `"banco"` | sí | Único. El Banco Central es `"banco"` (en el núcleo, `Parada::Banco`; se dibuja ★): el 16 queda para Los Muelles de la Grúa de la temporada 2 (canon c.5, K92) |
 | `nombre` | `TextoCorto` ≤ 32 | sí | El de la dirección creativa §2.2 |
 | `capitulos_libro` | lista de `Ref<libro>` | sí | Existen en `libro.toml` |
 | `capitulos_temario` | lista de enteros 0-16 | sí | Sin repetir entre distritos |
 | `conceptos` | lista de `Ref<concepto>` | sí | Todos los conceptos de esos capítulos del temario, sin faltar ninguno |
 | `etapa_relacionada` | `TextoCorto` | no | Existe `examples/<etapa>.rs` (lo comprueba `xtask`) |
-| `briefing` | ruta | sí | Existe y pasa la validación de 1.6 |
+| `plan` | ruta | sí | El plan del Jefe (`plan.md`). Existe y pasa la validación de 1.6 |
 | `desbloqueo` | tabla `{ tras = [Ref<distrito>] }` | sí | Sin ciclos; el 0 tiene `tras = []` |
-| `pestillo` | `TextoCorto` ≤ 28 | sí (salvo el 16) | Texto grabado en el pestillo que retira (dirección creativa §4.9) |
-| `insignia` | `Ref<logro>` | sí | El logro de terminar el distrito (formato de `sistemas-de-juego.md` §6.11) |
-| `[[cajas]]` | lista de tablas | sí | 3 de clase `obligatoria` (3 por ala en el Archivo) y como mucho 1 `camara` (sistemas de juego §1.2); ver abajo |
+| `pestillo` | `TextoCorto` ≤ 28 | sí (salvo el Banco) | Texto grabado en el pestillo que retira (dirección creativa §4.9) |
+| `insignia` | `Ref<logro>` | sí | La insignia de terminar el distrito (formato de `sistemas-de-juego.md` §6.11) |
+| `[[cajas]]` | lista de tablas | sí | 3 de clase `obligatoria` (3 por sala en el Archivo) y como mucho 1 `blindada` (sistemas de juego §1.2; K09); ver abajo |
 | `[caja_del_distrito]` | tabla | sí | Ver abajo |
+| `[[cajas_de_sala]]` | lista de tablas | solo en el Archivo | Las cajas de sala que no retiran pestillo, como `J06`: `sala`, `reto`, `montaje` y `retira_pestillo = false`. La caja del distrito (`J07`) sigue en `[caja_del_distrito]` (K92) |
 
 Cada `[[cajas]]`:
 
 | Campo | Tipo | Obligatorio | Validación |
 |---|---|---|---|
 | `id` | `Id` corto | sí | Único en el distrito; aparece en la ruta `/distrito/[id]/caja/[caja]` |
-| `nombre` | `TextoCorto` ≤ 40 | sí | Título de frase (no «Caja 1») |
-| `aspecto` | `Enum`: `hucha`, `caja_fuerte`, `banco` | sí | Fija el arte de la cerradura |
-| `clase` | `Enum`: `obligatoria`, `camara` | sí | La cámara es opcional y da más botín |
-| `ala` | `Enum`: `consulta`, `mapas` | solo en el Archivo | Las dos alas del Archivo Municipal |
+| `nombre` | `TextoCorto` ≤ 40 | sí | Título de frase (no «Caja 1»). En la placa y en el título de la ventana va detrás del tipo y su contador: «Caja fuerte 2 de 4: La aduana del muelle» (K92, K24) |
+| `aspecto` | `Enum`: `hucha`, `caja_fuerte`, `caja_blindada` | sí | Fija el arte de la cerradura |
+| `clase` | `Enum`: `obligatoria`, `blindada` | sí | La caja blindada es opcional y da más botín (K09) |
+| `sala` | `Enum`: `p06a`, `p06b` | solo en el Archivo | Las dos salas del Archivo Municipal: «Ventanillas de consulta» (`p06a`) y «Sala de recortes» (`p06b`) (K10) |
 | `intercaladas` | entero 0 a 2 | no (0) | Ruedas de paradas anteriores que el núcleo añade al jugar (desde la parada 6; sistemas de juego §3.1) |
-| `ranuras` | lista de tablas en línea | sí: 4 a 6 (cámara: 6) | Ver abajo |
+| `ranuras` | lista de tablas en línea | sí: 4 a 6 (blindada: 6) | Ver abajo |
 
 Cada ranura: `concepto` (`Ref<concepto>`), `nivel` (`N1`, `N2`, `N3`) y `variantes` (lista de
 `Ref<reto>`, **al menos 2**). Validación: cada variante tiene ese concepto como **principal**,
@@ -272,8 +278,8 @@ de la caja se aleja más de 15 puntos de la curva del temario (§6.5).
 
 | Campo | Tipo | Obligatorio | Validación |
 |---|---|---|---|
-| `reto` | `Ref<reto>` de tipo `escribir` (escritorio) | sí | Existe |
-| `montaje` | `Ref<reto>` de tipo `montaje` (web) | sí | Existe; usa el mismo programa que `reto` (1.14) |
+| `reto` | `Ref<reto>` de tipo `escribir` (escritorio) | sí desde `J03`; no en `J00` a `J02` | Existe. `J00` a `J02` son siempre de montaje, también en escritorio (K98) |
+| `montaje` | `Ref<reto>` de tipo `montaje` (web y, sin taller, escritorio) | sí | Existe; usa el mismo programa que `reto` (1.14) |
 
 Ejemplo (todos los `id` son de este documento, del 51 en adelante; R05.51, R05.52 y R05.53 están
 escritos en 1.12 y 1.13, los demás solo ilustran el reparto):
@@ -287,7 +293,7 @@ capitulos_libro = ["4.1"]
 capitulos_temario = [5]
 conceptos = ["C05.1", "C05.2", "C05.3", "C05.4", "C05.5", "C05.6", "C05.7", "C05.8", "C05.9"]
 etapa_relacionada = "etapa07_struct_caja"
-briefing = "briefing.md"
+plan = "plan.md"
 desbloqueo = { tras = ["04-cocheras-del-tranvia"] }
 pestillo = "Una llave, un dueño"
 insignia = "una_llave_un_dueno"
@@ -306,7 +312,7 @@ ranuras = [
 
 [[cajas]]
 id = "aduana"
-nombre = "El almacén de la aduana"
+nombre = "La aduana del muelle"
 aspecto = "caja_fuerte"
 clase = "obligatoria"
 ranuras = [
@@ -317,7 +323,7 @@ ranuras = [
     { concepto = "C05.5", nivel = "N3", variantes = ["R05.52", "R05.70"] },
 ]
 
-# ... la tercera caja obligatoria y la cámara, igual
+# ... la tercera caja obligatoria y la caja blindada, igual
 
 [caja_del_distrito]
 reto = "J05"
@@ -337,6 +343,7 @@ montaje = "J05m"
 | `llave` | `TextoCorto` ≤ 28 | sí | Nombre de la llave en el llavero («Entregar la llave») |
 | `glosario` | lista de `Ref<termino>` | no | |
 | `prerrequisitos` | lista de `Ref<concepto>` | no | Sin ciclos |
+| `guion` | `Ref<guion>` | sí | El guion canónico de la llave: lo usa la lámina de los retos sin `guion` propio (1.7, K96) |
 
 ```toml
 [[concepto]]
@@ -397,7 +404,7 @@ distrito = "05-el-puerto"
 
 #### `libro.toml`
 
-Las URL del Libro se escriben en un solo sitio. Un reto o un briefing citan la sección (`"4.1"`)
+Las URL del Libro se escriben en un solo sitio. Un reto o un plan del Jefe citan la sección (`"4.1"`)
 y el juego construye el enlace.
 
 ```toml
@@ -412,7 +419,7 @@ La web de la traducción española bloquea las peticiones automáticas (temario 
 comprobación de enlaces no va en cada *push*: `cargo xtask enlaces` se lanza a mano una vez al
 mes y lo que no responda se revisa en un navegador. **[sin verificar: cada URL en español]**
 
-### 1.6 Briefing: Markdown con directivas
+### 1.6 El plan del Jefe: Markdown con directivas
 
 Arquitectura §4.6 fija dos extensiones (`:::visual id` y `[[término]]`). Aquí se completa el
 formato. `xtask` convierte el archivo en un **árbol tipado** con `pulldown-cmark` (no en HTML)
@@ -423,7 +430,7 @@ y la interfaz pinta cada nodo con su componente.
 | Campo | Tipo | Obligatorio | Validación |
 |---|---|---|---|
 | `titulo` | `TextoCorto` ≤ 48 | sí | |
-| `personaje` | `Enum`: `jefe` | sí | Los briefings los da siempre el Jefe (dirección creativa §2.6) |
+| `personaje` | `Enum`: `jefe` | sí | El plan lo da siempre el Jefe (dirección creativa §2.6) |
 | `libro` | lista de `Ref<libro>` | sí | |
 | `minutos` | entero 3-10 | sí | Lectura estimada; el validador avisa si el texto da más de 180 palabras por minuto declarado |
 
@@ -431,13 +438,13 @@ y la interfaz pinta cada nodo con su componente.
 
 | Directiva | Forma | Qué pinta | Reglas |
 |---|---|---|---|
-| `:::pantalla Título` | Hoja (una línea) | Empieza una pantalla del briefing («2 de 5») | Entre 4 y 8 pantallas; ≤ 120 palabras por pantalla (90 segundos de lectura, temario §1.1) |
+| `:::pantalla Título` | Hoja (una línea) | Empieza una pantalla del plan («2 de 5») | Entre 4 y 8 pantallas; ≤ 120 palabras por pantalla (90 segundos de lectura, temario §1.1) |
 | `:::dialogo jefe` ... `:::` | Contenedor | Bocadillo con retrato del personaje | `jefe`, `reme`, `tuerto`, `palanca`, `montero`, `escribano`; el Escribano habla de usted y el resto tutea (lo avisa el validador si detecta «usted» fuera del Escribano) |
 | `:::visual G05-mover-string` | Hoja | Lámina con manivela incrustada | El guion existe; opcional `paso=3` para abrirla en un paso |
 | `:::pregunta R05.51` | Hoja | Micro-pregunta incrustada | El reto existe, es de nivel N1 y de la web; una cada 2 o 3 pantallas (temario §1.1) |
-| `:::regla` ... `:::` | Contenedor | «La regla en una frase» | Obligatoria, una por briefing, ≤ 12 palabras |
-| `:::escribano` ... `:::` | Contenedor | «Qué vigilará el Escribano» | Obligatoria, una por briefing |
-| `:::simplificado` ... `:::` | Contenedor | Sello «Simplificado» con lo que se deja fuera | Obligatorio si el briefing simplifica algo (dirección creativa §6.1) |
+| `:::regla` ... `:::` | Contenedor | «La regla en una frase» | Obligatoria, una por plan, ≤ 12 palabras |
+| `:::escribano` ... `:::` | Contenedor | «Qué vigilará el Escribano» | Obligatoria, una por plan |
+| `:::simplificado` ... `:::` | Contenedor | Sello «Simplificado» con lo que se deja fuera | Obligatorio si el plan simplifica algo (dirección creativa §6.1) |
 | `:::cuaderno` ... `:::` | Contenedor | Nota que se copia al Cuaderno del jugador | ≤ 40 palabras |
 | `:::libro 4.1` | Hoja | «Leer más en el Libro: 4.1 ¿Qué es el ownership?» | Existe en `libro.toml` |
 | `:::ferro objetivo` | Hoja | Ferro camina y señala el elemento con ese `id` | Solo la primera vez que aparece una lámina de un tipo |
@@ -457,7 +464,7 @@ equipaje accesible.
 
 Un bloque de código sin etiqueta es un error de validación.
 
-Ejemplo de briefing (recortado a tres pantallas):
+Ejemplo de plan del Jefe (recortado a tres pantallas):
 
 ````markdown
 +++
@@ -470,7 +477,7 @@ minutos = 6
 :::pantalla Esta noche, en el Puerto
 
 :::dialogo jefe
-En el puerto, cada taquilla tiene una sola llave. Una. Ni copias ni duplicados de feria.
+En el puerto, cada taquilla tiene una sola llave. Una. Ni copias de feria.
 :::
 
 Las letras de un `String` viven en la [[monticulo|consigna del puerto]]. En la
@@ -519,18 +526,19 @@ del tipo (1.12).
 | `titulo` | `TextoCorto` 3-48 | sí | Título de frase; sin punto final |
 | `nivel` | `Enum`: `N1`, `N2`, `N3`, `J` | sí | Temario §3.3 |
 | `conceptos` | lista de `Ref<concepto>`, 1 a 3 | sí | El primero es el **principal** (el que actualiza Leitner, temario §6.1) |
-| `plataformas` | lista de `Enum`: `web`, `escritorio` | no (ambas) | `escribir` y `encargo` solo `escritorio` |
+| `plataformas` | lista de `Enum`: `web`, `escritorio` | no (ambas) | `encargo` solo `escritorio`; `escribir` solo `escritorio`, salvo los retos «escribir con red» de las paradas 0 a 4 (`[escribir] red = true`), que van en las dos (K81) |
 | `estado` | `Enum`: `borrador`, `revisado`, `publicado`, `retirado` | sí | El empaquetado de la web solo incluye `publicado` (y `revisado` en la versión de pruebas) |
 | `revision` | entero ≥ 1 | no (1) | Se sube cuando cambia algo que afecta a la respuesta; el núcleo descarta el historial de intentos de ese reto, no el del concepto |
 | `personaje` | `Enum`: `jefe`, `reme`, `tuerto`, `palanca`, `montero` | no (`jefe`) | Quién plantea el reto; `palanca` marca un «desastre del Palanca» |
-| `etiquetas` | lista de `TextoCorto` | no | Para logros y estadísticas (p. ej. `option-sin-unwrap`) |
+| `etiquetas` | lista de `TextoCorto` | no | Para insignias y estadísticas (p. ej. `option-sin-unwrap`) |
 | `enunciado` | `TextoEnLinea` ≤ 280 | sí | Una pregunta clara; termina en `?` o en `:` |
-| `codigo` | `Codigo` | según el tipo | Programa completo (D3); puede llevar marcadores `@@` solo en los tipos que los usan |
-| `guion` | `Ref<guion>` | no | El guion debe usar este mismo código, byte a byte |
+| `codigo` | `Codigo` | según el tipo | Programa completo (D3), que es `src/main.rs`; puede llevar marcadores `@@` solo en los tipos que los usan |
+| `[[archivo]]` | lista de tablas `{ ruta, contenido }` | no | Archivos adicionales del programa (`ruta = "src/tienda.rs"`, `contenido = '''...'''`). CI los escribe todos en la carpeta temporal junto a `src/main.rs` y el taller acepta varios archivos del jugador; si hay un `src/lib.rs`, se compila primero como biblioteca y después el binario con `--extern` (K82; 3.3 y 5.4) |
+| `guion` | `Ref<guion>` | no, salvo en los N2 y N3 de las paradas 5, 6 y 13, donde CI lo exige | El guion debe usar este mismo código, byte a byte. **Sin `guion`**, la lámina usa el guion canónico del concepto principal (campo `guion` de `conceptos.toml`), sin sincronía de líneas y con el sello «Simplificado»; los rayos X solo resaltan líneas (K96) |
 | `libro` | `Ref<libro>` | sí | Enlace de la explicación y de la ficha |
 | `explicacion` | `TextoLargo` ≤ 900 caracteres | sí | Se muestra siempre (D9 del temario); explica el porqué, no repite el enunciado |
 | `tiempo_estimado` | segundos | no | Lo usa `xtask estadisticas` (7.5) |
-| `[verificacion]` | tabla | sí, salvo en `elegir_tipo` (se genera), `traza`, `leer_informe` y `senalar` (la heredan de su guion o reto) y `encargo` (la da la etapa) | 1.8 |
+| `[verificacion]` | tabla | sí, salvo en `elegir_tipo` (se genera), `traza`, `leer_ficha` y `senalar` (la heredan de su guion o reto) y `encargo` (la da la etapa) | 1.8 |
 | `[[pistas]]` | 3 tablas | sí | 1.9 |
 
 ### 1.8 La tabla `[verificacion]`: lo que dirá `rustc`
@@ -554,29 +562,33 @@ contenido inicial o por la respuesta canónica, según el tipo) y comprueba cada
 ### 1.9 Pistas: la escalera del Tuerto
 
 Tres peldaños obligatorios, en este orden, escritos a mano para cada reto (temario §4.2). Los
-nombres son los de la dirección creativa §9.4; lo que da cada peldaño reúne lo del temario
-(véase la desviación 9.4).
+nombres y lo que da cada peldaño son los del canon (b.5 y d.5): estetoscopio, rayos X y chuleta.
+**Ninguna pista da la solución ni elimina opciones** (K31) y la chuleta **no tiene remate**: quien
+quiere ver la solución usa «No lo sé todavía» (K32).
 
-En la interfaz, los tres peldaños son los niveles del estetoscopio del Tuerto y el primero se
-llama «Escuchar» (`sistemas-de-juego.md`, S5); en el TOML se escribe `estetoscopio`. Lo que el
-Tuerto se lleva del botín lo fija esa sección.
+En la interfaz, los botones son «Usar el estetoscopio», «Mirar con rayos X» y «Ver la chuleta»
+(canon b.9); «Escuchar la cerradura» es solo la frase del Tuerto, no el nombre de la pista. En el
+TOML se escribe `estetoscopio`. Lo que el Tuerto se lleva del botín de la rueda lo fija
+`sistemas-de-juego.md` (§3.9; canon d.5).
 
 | Peldaño | `herramienta` | Qué da | Campos que puede usar |
 |---|---|---|---|
 | 1 | `estetoscopio` | Qué concepto está en juego y una pregunta guía | `texto` |
-| 2 | `rayos_x` | Dónde mirar: resalta líneas y abre la lámina en el paso conflictivo | `texto`, `lineas`, `paso_guion` |
-| 3 | `chuleta` | Un caso parecido resuelto, o casi la solución: descarta opciones | `texto`, `codigo` + `salida`, `descarta` |
-| aparte | `silenciador` | Otro intento sin alarma | No es una pista de texto: lo gestiona la mecánica (precio en la sección de mecánicas) |
+| 2 | `rayos_x` | Dónde mirar: resalta líneas y abre la lámina justo antes de la línea conflictiva | `texto`, `lineas`, `paso_guion` |
+| 3 | `chuleta` | Un ejemplo **parecido, no igual**, resuelto y comentado (en los retos de escribir, pseudocódigo en español). Nunca el remate de este reto ni descartar opciones | `texto`, `codigo` + `salida` |
+| aparte | `silenciador` | Se pone **antes** de probar: si la combinación falla, no se enciende piloto y la rueda vuelve con otra variante (K30) | No es una pista de texto: lo gestiona la mecánica (sistemas §3.10; canon d.5) |
 
 | Campo | Tipo | Obligatorio | Validación |
 |---|---|---|---|
 | `herramienta` | `Enum`: `estetoscopio`, `rayos_x`, `chuleta` | sí | Exactamente una de cada, en ese orden |
 | `texto` | `TextoEnLinea` ≤ 200 | sí | No contiene la respuesta literal (el validador busca la respuesta canónica dentro del texto del estetoscopio y del rayos X y falla si la encuentra) |
 | `lineas` | lista de `Linea` | no | Solo `rayos_x` |
-| `paso_guion` | entero | no | Solo `rayos_x`; el reto debe tener `guion` y el paso debe existir |
-| `descarta` | lista de índices de opción | no | Solo `chuleta`; nunca la correcta; deja al menos 2 opciones |
+| `paso_guion` | entero | no | Solo `rayos_x`; el reto debe tener `guion` y el paso debe existir y no pasar de la línea decisiva |
 | `codigo` | `Codigo` | no | Solo `chuleta`: **un caso parecido, no igual** (el validador compara fichas y falla si coincide con el código del reto en más de un 80 %) |
 | `salida` | `Salida` | si hay `codigo` | CI compila y ejecuta la chuleta como cualquier otro código |
+
+El campo `descarta` de la versión anterior de esta sección **no existe**: el canon prohíbe que una
+pista elimine opciones (K31).
 
 ### 1.10 Explicación y respuesta a cada error
 
@@ -592,7 +604,7 @@ Tuerto se lleva del botín lo fija esa sección.
 
 ### 1.11 Enlaces al Libro
 
-- La cabecera lleva `libro = "4.1"` y el briefing `:::libro 4.1`. Ningún texto lleva una URL del
+- La cabecera lleva `libro = "4.1"` y el plan del Jefe `:::libro 4.1`. Ningún texto lleva una URL del
   Libro escrita a mano.
 - La ficha del Escribano enlaza además el índice oficial de errores para su código:
   `https://doc.rust-lang.org/error_codes/E0382.html` (patrón fijo; lo comprueba
@@ -602,7 +614,7 @@ Tuerto se lleva del botín lo fija esa sección.
 
 Los 14 tipos del temario (§4), con el valor de `tipo` que se escribe en el TOML. Los diez que
 pide este documento se especifican campo a campo con un ejemplo completo; los cuatro restantes
-(traza, leer el informe, señalar y encargo) van resumidos en 1.13 porque **derivan su respuesta**
+(traza, leer la ficha del Escribano, señalar y encargo) van resumidos en 1.13 porque **derivan su respuesta**
 de un guion o de una instantánea y casi no tienen campos propios.
 
 | Temario | `tipo` | Web | Escritorio | Marcadores en `codigo` | De dónde sale la respuesta correcta |
@@ -617,11 +629,11 @@ de un guion o de una instantánea y casi no tienen campos propios.
 | T08 | `encontrar_bug` | sí | sí | no | Líneas culpables + arreglos (compilados y ejecutados) |
 | T09 | `completar_match` | sí | sí | `@@id@@` | Tabla de resultados de toda la paleta (compilada) |
 | T10 | `traza` | sí | sí | no | El guion citado |
-| T11 | `leer_informe` | sí | sí | no | La instantánea del reto citado |
+| T11 | `leer_ficha` (K19) | sí | sí | no | La instantánea del reto citado |
 | T12 | `senalar` | sí | sí | no | El guion citado o líneas declaradas |
-| T13 | `escribir` | no | sí | no | Pruebas ocultas en el taller |
+| T13 | `escribir` | solo «con red», en las paradas 0 a 4 (K81) | sí | no | Pruebas ocultas en el taller; «con red», los programas aceptados de `[escribir]` (1.12, T13) |
 | T14 | `encargo` | no | sí | no | Compilación de una etapa de `examples/` |
-| — | `montaje` | sí | sí | no | Los retos que encadena (1.14) |
+| Caja del distrito en la web | `montaje` | sí | sí | no | Los retos que encadena (1.14) |
 
 En los ejemplos, los comentarios `#` explican el campo; no hacen falta en los archivos reales.
 Todos los programas de los ejemplos se compilaron y ejecutaron con `rustc 1.100.0`, edición 2024,
@@ -647,9 +659,6 @@ parecidas (6.4).
 Qué comprueba CI: que `codigo` hace lo que dice `[verificacion]`. Las opciones son afirmaciones en
 lenguaje natural y no se pueden compilar: por eso este tipo exige revisión humana (6.6) y, cuando
 una opción afirma un comportamiento, un guion o un programa de apoyo que lo demuestre.
-
-Los índices de `descarta` (pista `chuleta`) cuentan desde 1, en el orden del archivo, antes de
-barajar.
 
 ```toml
 # contenido/distritos/05-el-puerto/retos/R05.51-cuantas-veces-se-vacia.toml
@@ -694,7 +703,6 @@ lineas = [3, 5]
 [[pistas]]
 herramienta = "chuleta"
 texto = "Solo vacía su taquilla quien conserva la llave al cerrar la `}`."
-descarta = [2]
 
 [opcion_multiple]
 varias = false
@@ -840,8 +848,8 @@ fn main() {
     let mut plano = String::from("planta baja");
     let pase_a = &mut plano;
     let pase_b = &mut plano;
-    pase_a.push_str(", ala norte");
-    pase_b.push_str(", ala sur");
+    pase_a.push_str(", torre norte");
+    pase_b.push_str(", torre sur");
     println!("{plano}");
 }
 '''
@@ -869,7 +877,6 @@ lineas = [3, 4, 5]
 [[pistas]]
 herramienta = "chuleta"
 texto = "Si las líneas 4 y 5 cambiaran de sitio, `pase_a` terminaría antes de que naciera `pase_b`."
-descarta = [2]
 
 [compila]
 pide_linea = false
@@ -890,14 +897,14 @@ feedback = "El permiso de obra ya está en `&mut`. `pase_a` no necesita `mut` po
 
 [[compila.salidas]]
 salida = '''
-planta baja, ala norte, ala sur
+planta baja, torre norte, torre sur
 '''
 malentendido = "obras-seguidas-no-chocan"
 feedback = "Tiene sentido: las dos escrituras van una detrás de otra. Pero cuenta cuándo **nace** cada pase y cuándo se usa por última vez: se solapan."
 
 [[compila.salidas]]
 salida = '''
-planta baja, ala sur
+planta baja, torre sur
 '''
 malentendido = "segundo-pase-pisa"
 feedback = "El segundo pase no borra lo que escribió el primero. Y de todas formas el Escribano no deja llegar a ejecutar: no compila."
@@ -1235,7 +1242,7 @@ libro = "4.1"
 explicacion = """
 `guardar` pide un `String`: al llamarla, `botin` **entrega su llave** y en la línea 8 ya no puede
 abrir la taquilla (E0382). Si `guardar` solo necesita mirar, que pida un pase de visita
-(`&str` o `&String`) y que la llamada lo entregue con `&botin`. Encargar un duplicado con
+(`&str` o `&String`) y que la llamada lo entregue con `&botin`. Encargar una taquilla gemela con
 `.clone()` también compila, pero gasta una taquilla nueva sin necesidad.
 """
 
@@ -1266,7 +1273,7 @@ Sigo teniendo: lingotes
 [[arreglar.arreglos]]
 zonas = { firma = "&str", llamada = "&botin" }
 recomendado = true
-nota = "La firma más útil: acepta un `String` prestado y también un texto literal. Lo verás en el ala de los *slices*."
+nota = "La firma más útil: acepta un `String` prestado y también un texto literal. Lo verás en la Sala de recortes."
 
 [[arreglar.arreglos]]
 zonas = { firma = "&String", llamada = "&botin" }
@@ -1274,7 +1281,7 @@ nota = "Correcto: `guardar` recibe un pase de visita y `botin` conserva la llave
 
 [[arreglar.arreglos]]
 zonas = { firma = "String", llamada = "botin.clone()" }
-nota = "Compila, pero encarga un duplicado de las letras solo para mirarlas. Funciona; cuesta más."
+nota = "Compila, pero encarga una taquilla gemela solo para mirar las letras. Funciona; cuesta más."
 
 [[arreglar.incorrectos]]
 zonas = { firma = "&String", llamada = "botin" }
@@ -1464,7 +1471,7 @@ nota = "El mejor: si el array cambia de tamaño, el bucle se adapta solo."
 [[encontrar_bug.arreglos]]
 linea = 4
 texto = "    for i in 0..=2 {"
-nota = "Correcto, aunque `0..3` se lee más fácil."
+nota = "Correcto, aunque `0..3` se lee mejor."
 
 [[encontrar_bug.arreglos_incorrectos]]
 linea = 4
@@ -1601,10 +1608,18 @@ Un detalle que justifica declarar los avisos (2.5): con `Verde(u8)` y el brazo
 nunca se lee (`dead_code`, «field `0` is never read») **[verificado]**. Ese aviso habría salido
 como nota al margen del Escribano en un reto que no trata de eso; CI lo habría parado.
 
-#### T13. Escribir código real (`escribir`, solo escritorio)
+#### T13. Escribir código real (`escribir`; «con red» también en la web)
 
-Qué entrena: transferir lo aprendido a código propio. Es el tipo de las bóvedas. Se juzga con
-pruebas ocultas en el taller (sección 5).
+Qué entrena: transferir lo aprendido a código propio. Es el tipo de las cajas del distrito. Se
+juzga con pruebas ocultas en el taller (sección 5).
+
+**Escribir con red (paradas 0 a 4, web y escritorio; K81).** En la web nadie compila, pero quien
+aprende tiene que escribir programas enteros desde el principio. La tabla `[escribir]` lleva
+`red = true`, el `enunciado`, los `nombres` obligatorios y `aceptados`: una lista de programas
+completos (el cuerpo de `main`, de hasta 8 líneas) que CI compila y ejecuta; todos tienen que dar
+la `salida` declarada. El núcleo compara por fichas del *lexer* (2.3) y una respuesta que no está
+en la lista es un intento neutro (2.8), con el enlace al Playground oficial. Las cajas del
+distrito `J00` a `J04` terminan con un paso de este tipo: sus líneas clave se teclean sin fichas.
 
 | Campo de `[escribir]` | Tipo | Obligatorio | Validación |
 |---|---|---|---|
@@ -1616,17 +1631,17 @@ pruebas ocultas en el taller (sección 5).
 | `capacidades` | tabla | no | Solo para el proyecto final: `archivos` (nombre → contenido) y `entorno` (variable → valor). Ver 5.7 |
 | `[[escribir.pruebas]]` | 3 a 20 tablas | sí | Ver abajo; al menos 2 visibles y 2 ocultas |
 | `[[escribir.impostores]]` | 1 a 5 tablas | sí | `nombre` y `codigo`: soluciones erróneas; CI exige que **cada una** falle al menos una prueba **oculta** |
-| `montaje` | `Ref<reto>` | si es bóveda | Su versión web |
+| `montaje` | `Ref<reto>` | si es caja del distrito | Su versión web |
 
 Cada prueba con `forma = "funciones"`: `nombre` (frase en español que ve el jugador), `visible`
 y `codigo` (cuerpo de la prueba; usa `comparar(obtenido, esperado)`, que trae el arnés). Con
 `forma = "programa"`: `nombre`, `visible`, `entrada`, `argumentos` y `salida`.
 
 ```toml
-# contenido/distritos/06-archivo-municipal/boveda/J06-la-subasta.toml
+# contenido/distritos/06-archivo-municipal/caja-distrito/J06-el-pase-de-obra.toml
 id = "J06"
 tipo = "escribir"
-titulo = "La subasta"
+titulo = "El pase de obra"
 nivel = "J"
 conceptos = ["C06.7", "C06.2", "C06.1"]
 plataformas = ["escritorio"]
@@ -1760,8 +1775,9 @@ El segundo impostor pasa las tres primeras pruebas y solo lo caza la cuarta, que
 es exactamente el papel de los impostores, demostrar que las pruebas ocultas no son decorativas
 (comprobado con el arnés en nativo, 5.3).
 
-Una prueba con `forma = "programa"` (la bóveda de escritorio de la Estación del Norte: «escribe
-el programa que imprime este cartel»):
+Una prueba con `forma = "programa"` (un programa que «imprime este cartel», como el del prólogo;
+en la Estación del Norte la caja del distrito es siempre de montaje, así que en escritorio este
+tipo de prueba sirve para los encargos y para las cajas del distrito desde `J03`, K98):
 
 ```toml
 [[escribir.pruebas]]
@@ -1784,7 +1800,7 @@ Es la forma más barata de tener retos que no pueden mentir.
 | Tipo | Campos propios | De dónde sale la respuesta |
 |---|---|---|
 | `traza` (T10) | `guion` (obligatorio en la cabecera); `[traza]` con `columnas` (variables), `lineas` y `vocabulario` (`propiedad` o `valores`) | El estado de cada casillero en cada línea, calculado por el motor de memoria a partir del guion. Con `propiedad`, cada casilla es una de: «—», «dueño», «movido», «pase de visita», «pase de obra», «liberado» |
-| `leer_informe` (T11) | `[leer_informe]` con `de` (`Ref<reto>`) y `preguntas` de un vocabulario fijo: `linea_principal`, `codigo`, `linea_de_etiqueta` (con el texto de la etiqueta) y `que_propone_help` | La instantánea del reto citado (los diagnósticos reales). Las opciones incorrectas se generan con otras líneas y otros `help:` del mismo informe |
+| `leer_ficha` (T11) | `[leer_ficha]` con `de` (`Ref<reto>`) y `preguntas` de un vocabulario fijo: `linea_principal`, `codigo`, `linea_de_etiqueta` (con el texto de la etiqueta) y `que_propone_help` | La instantánea del reto citado (los diagnósticos reales). Las opciones incorrectas se generan con otras líneas y otros `help:` del mismo informe |
 | `senalar` (T12) | `[senalar]` con `pregunta` y `de_guion = { evento = "mover", variable = "botin" }` o `lineas` | Preferente: el evento del guion (dónde se mueve, se presta o se libera). Si no hay guion, líneas declaradas y revisadas |
 | `encargo` (T14) | `[encargo]` con `etapa`, `validacion` (`sabotaje`, `salida_contiene`, `pruebas`, `manual`), `errores_minimos` y `texto` | Compilar la etapa de `examples/` en la carpeta de trabajo del taller (temario §8.2) |
 
@@ -1866,29 +1882,33 @@ validacion = "sabotaje"
 errores_minimos = ["E0384"]
 ```
 
-### 1.14 La bóveda y su montaje web
+### 1.14 La caja del distrito y su montaje web
 
-Cada distrito tiene una bóveda de tipo `escribir` (escritorio) y su **montaje** (web). El montaje
+Cada distrito tiene una caja del distrito (antes «bóveda» en este documento, K73) de tipo
+`escribir` (escritorio) y su **montaje** (web). `J00` a `J02` son siempre de montaje, también en
+escritorio, y desde `J03` se escribe código real solo con el taller preparado (K98). El montaje
 encadena entre 3 y 6 retos normales (`ordenar`, `hueco`, `predecir_salida`, `completar_match`)
-sobre **el mismo programa**: la solución de la bóveda más un `main` de demostración.
+sobre **el mismo programa**: la solución de la caja del distrito más un `main` de demostración. En
+`J00` a `J04`, el último paso es de «escribir con red»: las líneas clave se teclean sin fichas
+(K81).
 
 | Campo de `[montaje]` | Tipo | Obligatorio | Validación |
 |---|---|---|---|
-| `de` | `Ref<reto>` de tipo `escribir` | sí | Existe |
+| `de` | `Ref<reto>` de tipo `escribir` | sí, salvo en `J00` a `J02` | Existe. Sin `de`, el autor escribe el `programa` y CI lo compila igual |
 | `programa` | `Codigo` | sí | La `solucion` de `de` más un `main`; CI comprueba que contiene las funciones de la solución, byte a byte |
 | `pasos` | lista de `Ref<reto>` | sí, 3 a 6 | Cada reto, con sus respuestas canónicas puestas, tiene como `codigo` exactamente `programa` |
 | `invitacion` | `TextoEnLinea` | sí | El texto final que invita a escribirlo de verdad en escritorio (dirección creativa §2.4) |
 
-El montaje cuenta como bóveda abierta en la web (retira el pestillo); la insignia «Código real»
-queda para quien abra la de escritorio (temario §7.1).
+El montaje cuenta como caja del distrito abierta en la web (retira el pestillo); la insignia
+«Código real» queda para quien abra la de escritorio (temario §7.1).
 
-### 1.15 Logros (`logros.toml`)
+### 1.15 Insignias (`logros.toml`)
 
 El formato lo fija `sistemas-de-juego.md` (§6.11 y el `enum Condicion` de 9 formas alimentado
 por los **hechos** que emite el núcleo). Este documento no define otro: solo añade lo que el
 contenido de retos aporta y lo que `xtask` comprueba al cruzar los dos.
 
-| Lo que aporta el contenido de retos | Para qué sirve en los logros |
+| Lo que aporta el contenido de retos | Para qué sirve en las insignias |
 |---|---|
 | `etiquetas` de cada reto (1.7), p. ej. `palanca` u `option-sin-unwrap` | Filtros de los hechos de rueda alineada («Arregla 5 desastres del Palanca») |
 | `tipo` del reto | Filtros por tipo (`arreglar` en el contador `arreglos_con_help_sin_pistas`) |
@@ -1896,10 +1916,10 @@ contenido de retos aporta y lo que `xtask` comprueba al cruzar los dos.
 | Fichas del Escribano y mensajes originales | Contadores `fichas_leidas` y `mensajes_originales_leidos` |
 | Malentendidos | Contador de distractores explorados |
 
-Comprobaciones cruzadas de `cargo xtask contenido`: cada etiqueta que filtra un logro existe en
-algún reto publicado; cada logro de plataforma web se puede conseguir con los retos de la web
-(no depende de un `escribir`); y cada distrito tiene su logro de terminar (`insignia` en
-`distrito.toml`). Los identificadores de logro siguen el estilo de esa sección (`snake_case`,
+Comprobaciones cruzadas de `cargo xtask contenido`: cada etiqueta que filtra una insignia existe
+en algún reto publicado; cada insignia de plataforma web se puede conseguir con los retos de la web
+(no depende del taller); y cada distrito tiene su insignia de terminar (`insignia` en
+`distrito.toml`). Los identificadores de insignia (`logro` en el código) siguen el estilo de esa sección (`snake_case`,
 como `lector_de_letra_pequena`).
 
 ### 1.16 Guiones de visualización (formato)
@@ -1967,7 +1987,7 @@ texto = "La llave se entrega porque un `{t}` no se fotocopia (no es `Copy`)."
 
 [[error.ayudas]]
 patron = 'consider cloning the value if the performance cost is acceptable'
-texto = "Sugerencia: encargue un duplicado con `.clone()`, si el coste le parece aceptable."
+texto = "Sugerencia: encargue una taquilla gemela con `.clone()`, si el coste le parece aceptable."
 valoracion = "a_veces"
 
 [[error.ayudas]]
@@ -1980,13 +2000,13 @@ texto = "Presta en vez de entregar: `&botin`, y que quien lo recibe pida `&str` 
 coste = "Ninguno."
 
 [[error.arreglos]]
-texto = "Encarga un duplicado: `botin.clone()`."
+texto = "Encarga una taquilla gemela: `botin.clone()`."
 coste = "Una taquilla nueva con una copia de las letras."
 ```
 
 La valoración `trampa` existe porque el `help:` no siempre acierta (temario §1.4, punto 4). Un
 caso real **[verificado]**: en el E0505 de mover algo prestado, `rustc 1.100` propone
-`let vistazo = &plano.clone();`, que compila pero presta un duplicado temporal en vez de arreglar
+`let vistazo = &plano.clone();`, que compila pero presta una taquilla gemela temporal en vez de arreglar
 el orden de las líneas.
 
 ### 1.18 Plantillas paramétricas
@@ -2094,7 +2114,7 @@ pub enum Cuerpo {
     CompletarMatch { paleta: Vec<String>, brazos: Vec<Brazo>, tabla: TablaResultados },
     Escribir { forma: FormaEscribir, firmas: Vec<String>, plantilla: String, visibles: Vec<PruebaVisible> },
     Traza { columnas: Vec<String>, lineas: Vec<u16>, esperado: Vec<Vec<EstadoCasilla>> },
-    LeerInforme { informe: FichaEscribano, preguntas: Vec<PreguntaInforme> },
+    LeerFicha { ficha: FichaEscribano, preguntas: Vec<PreguntaFicha> },
     Senalar { pregunta: TextoRico, lineas: Vec<u16> },
     Encargo { etapa: String, validacion: ValidacionEncargo },
     Montaje { pasos: Vec<RetoId> },
@@ -2122,7 +2142,7 @@ escribir. **[spike S5: comprobar que Even Better TOML respeta `if`/`then`]**
 
 ```text
 app/static/contenido/
-├─ indice.json                       # distritos, cajas, conceptos, logros, glosario, libro (sin retos)
+├─ indice.json                       # distritos, cajas, conceptos, insignias, glosario, libro (sin retos)
 └─ distritos/
    ├─ 05-el-puerto.3f9a1c.json       # retos + guiones resueltos + fichas del Escribano del distrito
    └─ ...
@@ -2130,9 +2150,9 @@ app/static/contenido/
 
 | Archivo | Contenido | Tamaño estimado (brotli) | Presupuesto (arquitectura §4.11) |
 |---|---|---|---|
-| `indice.json` | 17 distritos, ≈150 conceptos, ≈300 malentendidos, ≈120 términos, ≈40 logros | 14-18 KB [estimación] | ≤ 20 KB |
+| `indice.json` | 17 distritos, 148 conceptos, ≈300 malentendidos, ≈120 términos, 118 insignias (K47) | 14-18 KB [estimación, hecha con 40 insignias: se recalcula con 118] | ≤ 20 KB |
 | Distrito medio (35 retos, 4 guiones con sus pasos ya calculados) | ≈ 150 KB sin comprimir | 25-35 KB [estimación] | ≤ 40 KB |
-| Archivo Municipal (70 retos, 12 guiones) | ≈ 300 KB sin comprimir | 50-60 KB [estimación] | **Se pasa**: se parte en dos archivos, uno por ala |
+| Archivo Municipal (70 retos, 12 guiones) | ≈ 300 KB sin comprimir | 50-60 KB [estimación] | **Se pasa**: se parte en dos archivos, uno por sala (`p06a` y `p06b`) |
 
 Los guiones viajan **ya resueltos** (cada paso con su escena y su disposición a un ancho de
 referencia de 480 unidades SVG); el núcleo solo recalcula la disposición si el ancho real difiere
@@ -2189,7 +2209,7 @@ persona en su terminal.
 
 La regla 4 se resuelve con una tabla de 15 caracteres del español en vez de la normalización
 Unicode completa: el *crate* `unicode-normalization` arrastra tablas grandes y el WASM tiene un
-presupuesto de 250 KB (arquitectura §4.11). Si algún día hace falta otro idioma, se cambia.
+presupuesto de 200 KB (canon d.17; arquitectura §4.11). Si algún día hace falta otro idioma, se cambia.
 
 Implementación de referencia, compilada con `--test` (6 pruebas, todas pasan) **[verificado]**:
 
@@ -2416,7 +2436,7 @@ compara con la del primer error.
 |---|---|---|---|---|
 | `opcion_multiple` | `Opcion { indice }` o `Opciones { indices }` | La correcta (o exactamente las correctas) | — | Cualquier otra: feedback de esa opción |
 | `predecir_salida` | `Texto { texto }` o `Opcion { indice }` | Igual a la real tras 2.2 | — | Feedback de la conocida si coincide; si no, diferencias línea a línea |
-| `compila` | `Compila { compila, motivo, linea, salida }` | Paso 1 y paso 2 correctos (y línea si se pide) | — | Paso 1 mal: fallo. Paso 1 bien y paso 2 mal: **acierto con una pista** (temario T03) |
+| `compila` | `Compila { compila, motivo, linea, salida }` | Paso 1 y paso 2 correctos (y línea si se pide) | — | Paso 1 mal: fallo. Paso 1 bien y paso 2 mal: **«casi»**: sin piloto, el 60 % del botín de la rueda y, para el dominio, un fallo (K34; canon d.4) |
 | `hueco` | `Huecos { valores }` | Cada valor en las aceptadas de su hueco (o la tupla en `soluciones`) | Aceptada con `nota` | Incorrecta conocida, combinación de la tabla o desconocida (2.8) |
 | `ordenar` | `Orden { fichas }` | 2.4 | — | Trampa, ficha mal colocada, faltan o sobran |
 | `arreglar` | `Zonas { valores }` o `Opcion { indice }` | Arreglo aceptado y sin fichas prohibidas | Aceptado no `recomendado` | Incorrecto conocido o desconocido |
@@ -2424,7 +2444,7 @@ compara con la del primer error.
 | `encontrar_bug` | `Bug { linea, arreglo }` | Línea culpable y arreglo aceptado | Arreglo con `nota` | Línea tentadora (con su feedback), arreglo incorrecto o desconocido |
 | `completar_match` | `Brazos { patrones }` | Fila de la tabla marcada como aceptada | Aceptada con nota (p. ej. `_`) | Cualquier otra fila (con su E0004, E0532... real) |
 | `traza` | `Casillas { valores }` | ≥ 90 % de casillas correctas (temario T10) | — | Menos del 90 %: se marcan las casillas mal |
-| `leer_informe` | `Opciones { por_pregunta }` | Todas | — | Cualquiera mal |
+| `leer_ficha` | `Opciones { por_pregunta }` | Todas | — | Cualquiera mal |
 | `senalar` | `Lineas { lineas }` | El conjunto exacto | — | Otro conjunto |
 | `escribir` | `RegistrarTaller { informe }` (arquitectura §4.4) | Todas las pruebas pasan | — | Alguna falla o no compila |
 
@@ -2432,8 +2452,15 @@ compara con la del primer error.
 `sistemas-de-juego.md`, S9) viven en `nucleo::dominio`; aquí solo se fija qué `Resultado`
 (temario §6.3) produce cada evaluación: acierto o acierto con nota
 al primer intento sin pistas = `Limpio` (o `LimpioConDudas` si el jugador marcó poca seguridad);
-«acierto con una pista» del paso 2 de `compila` = `ConPistas(1)`; acierto tras pedir pistas =
-`ConPistas(n)`; acierto con el silenciador = `ConPistas(2)`; fallo = `Fallo`.
+acierto tras pedir pistas = `ConPistas(n)`; fallo = `Fallo`. El «casi» del paso 2 de `compila`
+cuenta como `Fallo` (K34). El silenciador no cambia nada para el dominio: si la combinación falla,
+es un `Fallo` normal, aunque no se encienda piloto (K30), y si acierta, el resultado es el mismo que
+sin él (`Limpio` o `LimpioConDudas` si no se pidieron pistas): **un acierto con silenciador no es
+`ConPistas(2)`**, porque el silenciador no es una pista. Se gasta al probar la combinación, acierte
+o falle (también con un «casi»); con «No lo sé todavía» no se gasta. Eso lo lleva la mecánica de la
+caja (sistemas §3.10), no la evaluación [usuario FP13, regla 3]. «No lo sé todavía» es mejor que un fallo:
+no sube la llave y, desde la caja de Leitner 3, la baja una (K86). Las reglas exactas son las del
+canon d.4 y d.8.
 
 ```rust
 // crates/nucleo/src/evaluar.rs (esquema)
@@ -2463,8 +2490,8 @@ lista ni en la tabla precalculada.
 
 | Plataforma | Qué ve el jugador | Qué cuenta |
 |---|---|---|
-| Web | «No tengo esa respuesta en mis planos. Estas son las que sí abren la caja: [...]. Si crees que la tuya también vale, pruébala en la versión de escritorio o en el Playground oficial.» Botones: «Ver las respuestas válidas», «Abrir en el Playground oficial» (con el aviso de la arquitectura §5.2) | **Intento neutro**: ni acierto ni fallo; no suena la alarma ni se pierde botín. El reto vuelve más tarde en la misma caja y su siguiente acierto cuenta como `ConPistas(3)`, porque el jugador ya vio las respuestas |
-| Escritorio | El taller compila el programa con esa respuesta y lo ejecuta (o pasa las pruebas, si las hay). Si funciona: acierto y el mensaje «Tu respuesta no estaba en mis planos y funciona: la apunto». Si no: fallo con la ficha real del Escribano | Lo que diga la compilación |
+| Web | «No tengo esa respuesta en mis planos. Estas son las que sí abren la caja: [...]. Si crees que la tuya también vale, pruébala en la versión de escritorio o en el Playground oficial.» Botones: «Ver las respuestas válidas», «Abrir en el Playground oficial» (con el aviso de la arquitectura §5.2) | **Intento neutro**: ni acierto ni fallo; no se enciende ningún piloto ni se pierde botín. El reto vuelve más tarde en la misma caja y su siguiente acierto cuenta como `ConPistas(3)`, porque el jugador ya vio las respuestas |
+| Escritorio | El taller compila el programa con esa respuesta y lo ejecuta (o pasa las pruebas, si las hay). Si funciona: acierto y el mensaje «Tu respuesta no estaba en mis planos y funciona: queda anotada». Si no: fallo con la ficha real del Escribano | Lo que diga la compilación |
 
 El escritorio guarda las respuestas nuevas válidas en `propuestas.json` (en la carpeta de datos
 del juego). En Ajustes, «Exportar propuestas» crea un archivo que el jugador puede enviar a quien
@@ -2508,8 +2535,8 @@ flowchart LR
 |---|---|---|
 | 1. Leer | TOML y Markdown bien formados; UTF-8 sin BOM; LF | `R05.52: línea 14 del TOML: se esperaba '=' después de 'zonas'` |
 | 2. Esquema | Campos obligatorios, tipos, valores de los `Enum`, ningún campo desconocido, una sola tabla de tipo y que coincide con `tipo` | `R03.51: el campo «aceptada» no existe. ¿Querías decir «aceptadas»?` |
-| 3. Referencias | Conceptos, malentendidos, guiones, logros, libro, etapas de `examples/`, distritos; cada reto en una sola ranura; 3 cajas obligatorias de 4 a 6 ruedas y cámara de 6; al menos 2 variantes por ranura con su concepto como principal; sin ciclos de desbloqueo | `R06.51: el malentendido «mut-en-la-variable-del-pase» no está en malentendidos.toml` |
-| 4. Estilo y código | Longitudes, columnas, líneas por capítulo, identificadores ASCII, sin tabuladores ni emoji, marcadores bien formados, tres pistas en orden, la pista no contiene la respuesta, opciones sin «todas las anteriores», briefing con `:::regla` y `:::escribano` | `R04.52: línea 4 del código: 74 columnas (máximo 72)` |
+| 3. Referencias | Conceptos, malentendidos, guiones, logros, libro, etapas de `examples/`, distritos; cada reto en una sola ranura; 3 cajas obligatorias de 4 a 6 ruedas y caja blindada de 6; al menos 2 variantes por ranura con su concepto como principal; sin ciclos de desbloqueo | `R06.51: el malentendido «mut-en-la-variable-del-pase» no está en malentendidos.toml` |
+| 4. Estilo y código | Longitudes, columnas, líneas por capítulo, identificadores ASCII, sin tabuladores ni emoji, marcadores bien formados, tres pistas en orden, la pista no contiene la respuesta, opciones sin «todas las anteriores», plan del Jefe con `:::regla` y `:::escribano` | `R04.52: línea 4 del código: 74 columnas (máximo 72)` |
 | 5. Guiones | Cada guion pasa por el comprobador de juguete; los pasos cubren todas las líneas con código salvo las justificadas | `G06-estante: el paso de la línea 4 da E0502 pero el guion declara que compila` |
 | 6. Trabajos | Expande cada reto en las compilaciones necesarias (3.4) | — |
 | 7. Caché | Clave = SHA-256 de (código, opciones de `rustc`, versión de la *toolchain*, objetivo) | — |
@@ -2518,7 +2545,7 @@ flowchart LR
 | 10. Comparar | Resultado, errores, avisos, salida, pánico; aceptadas equivalentes a la canónica; incorrectas de verdad incorrectas; órdenes; paleta; impostores cazados | `R03.51: la aceptada «3 * n» imprime «42» (bien); la incorrecta «n * 3;» da E0308 en la línea 1, pero declaras la línea 2` |
 | 11. Coherencia | Guion = comprobador = `rustc` (código, línea principal y líneas relacionadas); salida simulada = salida real; sonda = orden de liberación de la lámina | `G05-mover-string: rustc marca como relacionadas las líneas 2 y 3; el comprobador, solo la 3` |
 | 12. Instantáneas | Se regeneran y se comparan con las del repositorio; cada mensaje, etiqueta y `help:` tiene traducción | `Falta traducir la etiqueta «value used here after partial move» (E0382, en R08.5)` |
-| 13. Generar | JSON por distrito con *hash* en el nombre, `indice.json`, esquema; presupuesto de tamaño | `06-archivo-municipal.json pesa 58 KB con brotli (máximo 40 KB): pártelo por alas` |
+| 13. Generar | JSON por distrito con *hash* en el nombre, `indice.json`, esquema; presupuesto de tamaño | `06-archivo-municipal.json pesa 58 KB con brotli (máximo 40 KB): pártelo por salas` |
 
 Todos los mensajes de CI están en español, dicen el archivo, la línea si la hay, qué se esperaba
 y qué se encontró. Son el primer profesor del autor: un principiante tiene que entenderlos.
@@ -2583,7 +2610,7 @@ de Windows detrás de `cfg(windows)` (pendiente para la arquitectura, sección 1
 | `montaje` | El programa común y la coherencia con cada paso | 1 |
 | Guion | `rustc` sobre su código; la sonda, si la hay | 1 o 2 |
 | Plantilla | Cada variante como un reto normal | variantes × lo de su tipo |
-| Briefing | Cada bloque de código según su etiqueta | 2 a 6 |
+| Plan del Jefe | Cada bloque de código según su etiqueta | 2 a 6 |
 
 **Las permutaciones pueden no terminar.** En R04.51, intercambiar `paradas -= 1;` con la `}`
 que la sigue saca el descuento del bucle y el programa no termina nunca **[verificado: el
@@ -2824,7 +2851,7 @@ peldaño 5 de la escalera de contribución.
 | `clonar` | `de`, `a` | Taquilla nueva con el mismo contenido y llave nueva; relojito «esto cuesta» | E0382, E0502 | `{ op = "clonar", de = "botin", a = "copia" }` |
 | `prestar` | `de`, `a` (sin él: pase temporal de un método), `tipo` (`visita` u `obra`), `elemento` (índice, opcional), `motivo` (texto del pase temporal) | Crea un pase; su cinta va desde esta línea hasta su último uso | E0382, E0596, E0499, E0502 | `{ op = "prestar", de = "botines", tipo = "obra", motivo = "push necesita un pase de obra" }` |
 | `usar` | `variable` | Mira el valor (o usa el pase que guarda) | E0382, E0381, E0502 | `{ op = "usar", variable = "maleta" }` |
-| `modificar` | `variable`, `nuevo` (contenido nuevo), `capacidad` (opcional) | Cambia el contenido de la taquilla a través del dueño `mut` o de un pase de obra | E0596, E0502, E0499 | `{ op = "modificar", variable = "plano", nuevo = { texto = "planta baja, ala norte" }, capacidad = 22 }` |
+| `modificar` | `variable`, `nuevo` (contenido nuevo), `capacidad` (opcional) | Cambia el contenido de la taquilla a través del dueño `mut` o de un pase de obra | E0596, E0502, E0499 | `{ op = "modificar", variable = "plano", nuevo = { texto = "planta baja, zona este" }, capacidad = 22 }` |
 | `empujar` | `vec`, `valor`, `capacidad` (opcional) | Añade al estante; si estaba lleno, el estante **puede** mudarse a otra taquilla | Los de `prestar` (obra) | `{ op = "empujar", vec = "botines", valor = { entero = 400 }, capacidad = 4 }` |
 | `imprimir` | `texto` | Añade una línea a la terminal | Error de validación en modo revisión | `{ op = "imprimir", texto = "oro y oro" }` |
 | `declarar_funcion` | `nombre`, `parametros` (tipos), `retorno` | Comprueba las reglas de elisión de *lifetimes* (4.5) | E0106 | `{ op = "declarar_funcion", nombre = "crear_llave", parametros = [], retorno = "&String" }` |
@@ -2942,7 +2969,8 @@ desliza de un casillero a otro.
 
 - **Qué muestra cada paso:** el estado **después** de ejecutar (o de leer) la línea del paso
   (dirección creativa §6.4). La línea actual lleva la flecha de latón en el margen y el fondo
-  `linea-actual`; lo que cambió en ese paso lleva un halo durante ese paso.
+  `linea-actual`; lo que cambió en ese paso lleva un halo durante ese paso (también con el
+  movimiento en «Mínimas», K60).
 - **Dos modos, sin mezclarlos** (dirección creativa §6.1, regla 3):
 
   | Modo | Cuándo | Cómo se ve |
@@ -2956,9 +2984,15 @@ desliza de un casillero a otro.
 - **Hipótesis:** un paso puede llevar `hipotesis = "..."` para dibujar en discontinuo y rotulado
   algo que **no** ocurre pero explica el error («si el estante se mudara...»). Nunca se dibuja
   una hipótesis como si fuera un hecho.
-- **Controles** (textos de la dirección creativa §6.4): «Paso atrás», «Girar la manivela» (paso
-  siguiente), «Hasta el final», «Volver al principio» y «Ver como tabla». Teclado: flecha
-  izquierda y derecha, Inicio y Fin. Por defecto, paso a paso manual.
+- **Controles** (la manivela, canon b.9 y K55): «Al principio», «Paso atrás», «Paso adelante»,
+  «Hasta el final», «Reproducir», «Pausar» y «Ver como tabla». «Girar la manivela» es solo el botón
+  de la apertura, nunca un control de la lámina. Teclado (canon d.15): flechas izquierda y derecha,
+  Espacio, Inicio y Fin; `T` la vista de tabla; `L` abre la lámina desde la cerradura (K57). Por
+  defecto, paso a paso manual.
+- **Retos sin guion propio (K96):** si un reto no lleva `guion`, la lámina usa el guion canónico
+  del concepto principal (`conceptos.toml`), sin sincronía de líneas con el código del reto y con
+  el sello «Simplificado»; los rayos X solo resaltan líneas. En los N2 y N3 de las paradas 5, 6 y
+  13 el guion propio es obligatorio.
 - **Enlace en los dos sentidos:** el núcleo devuelve, para cada paso, qué fichas del código son
   cada variable (calculado con el mismo lexer de 2.3); pasar el ratón o el foco por `botin` en
   el código ilumina su casillero, y al revés.
@@ -2992,7 +3026,7 @@ desliza de un casillero a otro.
 
 ```text
 Lamina.svelte                 figura completa: título, sello, manivela, narración, tabla
-├─ Manivela.svelte            «Paso atrás», «Girar la manivela», «Hasta el final», «Volver al principio»
+├─ Manivela.svelte            «Al principio», «Paso atrás», «Paso adelante», «Hasta el final» (K55)
 ├─ Escenario.svelte           <svg> con la Disposicion del paso actual
 │  ├─ Definiciones.svelte     <defs>: trama rayada, contornos, iconos (llave, ojo, llave inglesa, gancho)
 │  └─ piel/herrumbre/         Mostrador, Bandeja, Casillero, Consigna, Taquilla, Llave, Pase,
@@ -3166,12 +3200,12 @@ Modo revisión (no compila): sin terminal. CI comprueba: E0382 en la línea 5 co
   └────────────────────────────────┘       └──────────────┘
 ```
 
-#### G05-clonar: encargar un duplicado (compila)
+#### G05-clonar: encargar una taquilla gemela (compila)
 
 ```toml
 # contenido/distritos/05-el-puerto/guiones/G05-clonar.toml
 id = "G05-clonar"
-titulo = "Encargar un duplicado"
+titulo = "Encargar una taquilla gemela"
 escena = "memoria"
 codigo = '''
 fn main() {
@@ -3210,7 +3244,7 @@ narracion = "`botin` guarda la llave de la taquilla 08, con «oro» dentro."
 [[paso]]
 linea = 3
 ops = [{ op = "clonar", de = "botin", a = "copia" }]
-narracion = "`clone()` encarga una taquilla nueva, la 09, con las mismas letras y una llave propia. Esto cuesta: hay que copiar."
+narracion = "`clone()` encarga una taquilla gemela, la 09, con las mismas letras y una llave propia. Esto cuesta: hay que copiar."
 
 [[paso]]
 linea = 4
@@ -3255,17 +3289,17 @@ fn main() {
     let vistazo_a = &plano;
     let vistazo_b = &plano;
     println!("{vistazo_a} y {vistazo_b}");
-    plano.push_str(", ala norte");
+    plano.push_str(", zona este");
     println!("{plano}");
 }
 '''
-resultado = { tipo = "compila", salida = "planta baja y planta baja\nplanta baja, ala norte\n" }
+resultado = { tipo = "compila", salida = "planta baja y planta baja\nplanta baja, zona este\n" }
 simplificado = "En la línea 6, `push_str` pide un pase de obra que solo dura esa línea; se dibuja como un pase flotante."
 sonda = '''
 fn main() {
     let mut plano = String::from("planta baja");
     println!("{} {}", plano.len(), plano.capacity());
-    plano.push_str(", ala norte");
+    plano.push_str(", zona este");
     println!("{} {}", plano.len(), plano.capacity());
 }
 '''
@@ -3297,12 +3331,12 @@ narracion = "Último uso de los dos pases: aquí terminan sus cintas de tiempo."
 
 [[paso]]
 linea = 6
-ops = [{ op = "prestar", de = "plano", tipo = "obra", motivo = "push_str necesita un pase de obra" }, { op = "modificar", variable = "plano", nuevo = { texto = "planta baja, ala norte" }, capacidad = 22 }]
+ops = [{ op = "prestar", de = "plano", tipo = "obra", motivo = "push_str necesita un pase de obra" }, { op = "modificar", variable = "plano", nuevo = { texto = "planta baja, zona este" }, capacidad = 22 }]
 narracion = "Ya no queda ningún pase de visita vivo, así que `push_str` puede pedir uno de obra y escribir."
 
 [[paso]]
 linea = 7
-ops = [{ op = "usar", variable = "plano" }, { op = "imprimir", texto = "planta baja, ala norte" }]
+ops = [{ op = "usar", variable = "plano" }, { op = "imprimir", texto = "planta baja, zona este" }]
 narracion = "La dueña mira el resultado."
 
 [[paso]]
@@ -3317,8 +3351,8 @@ narracion = "Se cierra `main`: se vacía la taquilla de `plano`."
 | 3 | 3 | + `vistazo_a` con ojo | Igual | `vistazo_a` (3 a 5) | — |
 | 4 | 4 | + `vistazo_b` con ojo | Igual | `vistazo_a`, `vistazo_b` (4 a 5) | — |
 | 5 | 5 | Igual | Igual | Los dos terminan aquí (sus cintas se cierran) | `planta baja y planta baja` |
-| 6 | 6 | Igual; pase de obra temporal flotando junto a `plano` | 08: «planta baja, ala norte», 22 de 22 | Obra temporal (solo la 6) | Igual |
-| 7 | 7 | Igual | Igual | — | + `planta baja, ala norte` |
+| 6 | 6 | Igual; pase de obra temporal flotando junto a `plano` | 08: «planta baja, zona este», 22 de 22 | Obra temporal (solo la 6) | Igual |
+| 7 | 7 | Igual | Igual | — | + `planta baja, zona este` |
 | 8 | 8 | Retirada | 08 vaciada | — | Igual |
 
 La sonda imprime `11 11` y `22 22` **[verificado]**: son los números de la chapa en los pasos 2 y
@@ -3560,7 +3594,7 @@ sequenceDiagram
   participant E as EditorRust (Svelte)
   participant N as Núcleo (WASM)
   participant B as Backend Tauri (taller)
-  J->>E: Abre la bóveda del distrito
+  J->>E: Abre la caja del distrito
   E->>N: vista del reto J06
   N-->>E: enunciado, firmas, plantilla, pruebas visibles
   loop mientras escribe (pausa de 800 ms)
@@ -3572,11 +3606,11 @@ sequenceDiagram
   B->>B: prefiltro, arnés, rustc → wasm, una instancia por prueba
   B-->>E: InformeTaller (por prueba: pasa, falla, pánico, tiempo)
   E->>N: despachar(RegistrarTaller { reto, informe })
-  N-->>E: eventos (pines, explicación, bóveda abierta)
+  N-->>E: eventos (pines, explicación, caja del distrito abierta)
 ```
 
 El núcleo no se fía de la interfaz para decidir nada (arquitectura §4.2): recibe el informe que
-genera el *backend* nativo y es quien decide si la bóveda se abre.
+genera el *backend* nativo y es quien decide si la caja del distrito se abre.
 
 ### 5.2 Plantilla, firmas y pruebas
 
@@ -3588,7 +3622,7 @@ genera el *backend* nativo y es quien decide si la bóveda se abre.
 - **Pruebas ocultas:** se listan solo como «El Escribano tiene 2 pruebas más». Al fallar, se
   enseña su **nombre**, lo que se esperaba y lo que se obtuvo, pero no su código.
 - **Borradores:** el código del jugador se guarda solo en su equipo (arquitectura §4.3); al
-  volver a la bóveda sigue ahí. «Volver a la plantilla» pide confirmación.
+  volver a la caja del distrito sigue ahí. «Volver a la plantilla» pide confirmación.
 
 ### 5.3 El arnés de pruebas
 
@@ -3672,8 +3706,8 @@ enseña las dos salidas una al lado de la otra.
 
 **Retos que piden escribir pruebas** (La Maqueta): el jugador escribe funciones `#[test]`. Se
 compila con `--test` y cada prueba se ejecuta en su propia instancia con `--exact nombre`, porque
-un pánico aborta toda la instancia en `wasm32-wasip1`. Para el jefe «Los impostores» del temario
-(J15), el taller compila las pruebas del jugador contra la implementación buena (deben pasar) y
+un pánico aborta toda la instancia en `wasm32-wasip1`. Para la caja del distrito `J15` (en el temario,
+el jefe «Los impostores»; en el canon, «Las chapuzas del Palanca», c.1), el taller compila las pruebas del jugador contra la implementación buena (deben pasar) y
 contra cada impostor (alguna debe fallar) **[spike S2: libtest en `wasm32-wasip1` con
 `--exact`]**.
 
@@ -3687,6 +3721,10 @@ rustc --edition 2024 --crate-name golpe --crate-type bin
       -C debug-assertions=on -C overflow-checks=on
       src/main.rs -o golpe.wasm
 ```
+
+Si el reto trae varios archivos (`[[archivo]]`, 1.7), el taller los escribe todos en la carpeta
+temporal y `rustc` los encuentra por los `mod` de `src/main.rs`. Si uno es `src/lib.rs`, se
+compila primero como biblioteca (`--crate-type lib`) y después el binario con `--extern` (K82).
 
 Con el entorno vacío salvo `PATH`, `RUSTUP_HOME`, `CARGO_HOME` y `RUSTUP_TOOLCHAIN`; directorio
 de trabajo = carpeta temporal; dentro de un Job Object de Windows (1 GB, ≤ 8 procesos, 20 s,
@@ -3743,7 +3781,7 @@ pub fn ejecutar_prueba(motor: &Engine, modulo: &Module, n: usize, entrada: &[u8]
 ### 5.5 Lo que ve el jugador
 
 ```text
-┌─ El Archivo Municipal: La subasta ────────────────────────────────────── Ayuda  ⚙ ┐
+┌─ El Archivo Municipal: El pase de obra ───────────────────────────────── Ayuda  ⚙ ┐
 │                                                                                    │
 │  Lo que esperan las pruebas                                                        │
 │  fn anadir_herramienta(mochila: &mut String, herramienta: &str)                    │
@@ -3776,7 +3814,7 @@ pub fn ejecutar_prueba(motor: &Engine, modulo: &Module, n: usize, entrada: &[u8]
 | No compila | Rojo «No compila» | La ficha del Escribano con el mensaje real traducido en vivo; ✕ en el margen de cada línea con error |
 | Ensayo | Ámbar «Probando 3 de 4» | Cada prueba pasa de ○ a ✓ o ✕ según termina |
 | Alguna falla | Rojo «2 de 4 pruebas pasan» | La primera que falla, desplegada; Reme ofrece «explícamelo tú» |
-| Todas pasan | Verde «Conforme» | Sello «Conforme. Doy fe.» y, si es la bóveda, **la apertura** (el único momento orquestado) |
+| Todas pasan | Verde «Conforme» | Sello «Conforme. Doy fe.» y, si es la caja del distrito, **la apertura** completa (el único momento orquestado) |
 
 ### 5.6 Mensajes del taller
 
@@ -3801,7 +3839,7 @@ arreglarlo; el botón dice lo que hace.
 | Salida demasiado larga | **Tu programa ha escrito más de 64 KB en la prueba «...».** Es mucho más de lo que pide el reto: revisa si hay un `println!` dentro de un bucle. |
 | Pánico | La inspectora: «Línea 9: `index out of bounds: the len is 3 but the index is 3`. Pediste la posición 3 de una lista de 3; las posiciones van de 0 a 2.» |
 | La compilación tarda más de 20 s | **La compilación ha tardado más de 20 segundos y la hemos parado.** No es normal para un programa de este tamaño: vuelve a intentarlo y, si se repite, reinicia el juego. |
-| Respuesta válida que no estaba prevista (2.8) | **Tu solución no estaba en mis planos y funciona.** La apunto para revisarla. |
+| Respuesta válida que no estaba prevista (2.8) | **Tu solución no estaba en mis planos y funciona.** Queda anotada para revisarla. |
 
 ### 5.7 Seguridad
 
@@ -3814,10 +3852,10 @@ falla aunque el código esté a medio escribir; `syn` se usa solo para comprobac
 
 | Patrón | Por qué | Excepción |
 |---|---|---|
-| Identificadores `include_str`, `include_bytes`, `include`, `option_env`, `env`, `asm`, `global_asm`, `naked_asm`, en cualquier sitio (también como `r#...` y en un `use`) | Leen archivos o variables al compilar, o meten ensamblador. Rechazarlos en cualquier sitio (no solo seguidos de `!`) cierra el atajo `use std::include_str as leer;` | Ninguna. Los nombres del juego van en español; el mensaje propone otro nombre |
+| Identificadores `include_str`, `include_bytes`, `include`, `option_env`, `asm`, `global_asm`, `naked_asm`, en cualquier sitio (también como `r#...` y en un `use`); y `env` seguido de `!` o renombrado en un `use` (`env as ...`) | Leen archivos o variables al compilar, o meten ensamblador. Rechazarlos en cualquier sitio (no solo seguidos de `!`) cierra el atajo `use std::include_str as leer;` | La ruta `std::env` (el módulo de la biblioteca estándar) se admite: el prefiltro rechaza las macros de compilación, no esa ruta (K82). Los nombres del juego van en español; el mensaje propone otro nombre |
 | Palabras clave `unsafe` y `extern` | Sin ellas no se puede saltar el sistema de tipos ni enlazar código ajeno | Un reto que enseñe `unsafe` (fuera de la 1.0) lo declararía |
 | Atributos `#[path]`, `#[link]`, `#[link_name]`, `#[link_section]`, `#[export_name]`, `#[no_mangle]`, `#[global_allocator]` | Cargan archivos o tocan el enlazado | Ninguna |
-| `mod nombre;` sin cuerpo | Buscaría un archivo en disco | Ninguna |
+| `mod nombre;` sin cuerpo | Buscaría un archivo en disco | Se admite si `nombre.rs` es uno de los archivos del reto o del jugador (K82) |
 | Atributos internos `#![...]` | `recursion_limit`, `no_std`, `crate_type`... | `#![allow(...)]` |
 | Más de 16 KB o más de 400 líneas | Límite de la arquitectura | — |
 
@@ -3859,7 +3897,7 @@ sin procesos externos.
 
 ### 5.8 Y en la web
 
-La web no compila (arquitectura §5.2). Una bóveda se juega en **montaje** (1.14) y termina con la
+La web no compila (arquitectura §5.2). Una caja del distrito se juega en **montaje** (1.14) y termina con la
 invitación del reto («Para escribir tu cerradura de verdad, instala la versión de escritorio»).
 El botón «Abrir en el Playground oficial» está disponible con su aviso, nunca como forma de
 validar: lo que pase allí no cuenta para el juego.
@@ -3891,11 +3929,11 @@ a `contenido/AUTORIA.md` cuando se implemente.
 
 | Regla | Valor o ejemplo |
 |---|---|
-| Líneas por reto (temario §1.6) | Distritos 0 a 2: 8. Distritos 3 a 6: 15. Distritos 7 a 11: 25. Distritos 12 a 15: 35. Bóvedas: 60 |
+| Líneas por reto (temario §1.6) | Distritos 0 a 2: 8. Distritos 3 a 6: 15. Distritos 7 a 11: 25. Distritos 12 a 15: 35. Cajas del distrito: 60 |
 | Columnas | Aviso a partir de 60, error a partir de 72 (desviación 9.6) |
-| Un solo concepto nuevo por reto | Si un reto de préstamos necesita un `struct`, el `struct` es trivial y ya conocido |
+| Un solo concepto nuevo por reto | Si un reto de préstamos necesita un `struct`, el `struct` es mínimo y ya conocido |
 | Identificadores | En español, sin tildes ni eñes, `snake_case`: `botin`, `anadir_herramienta`, `cajon` |
-| Textos | Con tildes y eñes cuando el reto trata de texto (a partir del Archivo Municipal). **En las láminas de memoria anteriores al ala de *slices*, los `String` van sin tildes**, para que los bytes de la chapa coincidan con las letras que se ven |
+| Textos | Con tildes y eñes cuando el reto trata de texto (a partir del Archivo Municipal). **En las láminas de memoria anteriores a la Sala de recortes (*slices*), los `String` van sin tildes**, para que los bytes de la chapa coincidan con las letras que se ven |
 | Nombres con sentido en Herrumbre | `botin`, `plano`, `llave`, `mochila`, `paradas`; nunca `foo`, `x1`, `tmp` |
 | Formato | El de `rustfmt` (edición 2024, `max_width = 72`), salvo que el reto trate del formato |
 | Programa completo | Siempre `fn main` (lo que ves es lo que compila, D3), salvo los retos `escribir` de forma `funciones` |
@@ -3937,7 +3975,7 @@ texto = ""
 lineas = []
 
 [[pistas]]
-herramienta = "chuleta"          # un caso parecido resuelto, o descartar opciones
+herramienta = "chuleta"          # un caso parecido, no igual, resuelto (nunca descarta opciones)
 texto = ""
 
 [compila]
@@ -3992,7 +4030,7 @@ enseña a desconfiar, no a pensar.
 |---|---|---|
 | Estetoscopio | Nombrar el concepto y hacer una pregunta que oriente | Dar la respuesta ni la línea exacta |
 | Rayos X | Señalar dónde mirar (líneas, paso de la lámina) | Decir qué hay que cambiar |
-| Chuleta | Mostrar un caso **parecido** resuelto, o descartar opciones | Ser el mismo código con otros nombres (el validador compara fichas) |
+| Chuleta | Mostrar un caso **parecido** resuelto y comentado | Ser el mismo código con otros nombres (el validador compara fichas); descartar opciones o dar el remate (K31, K32) |
 | Explicación | Qué pasa, por qué y cómo se arregla o qué alternativa hay; enlazar el glosario | Repetir el enunciado; citar un mensaje de `rustc` escrito a mano (los mensajes salen de las instantáneas: el validador rechaza `error[E` dentro de una explicación) |
 
 ### 6.6 Lista de comprobación pedagógica
@@ -4158,15 +4196,22 @@ El índice no decide nada: sirve para encontrar retos que se salen de su caja (�
 índice de 14 en una caja donde la media es 6») y para ordenar una caja de menos a más.
 **[estimación: los pesos se recalibran con los primeros datos reales]**
 
-**Con datos: partidas de prueba.** No hay telemetría por defecto (arquitectura §5.3, temario
-§7.3). Los datos salen de **partidas de prueba exportadas a mano** por quien juega el piloto
-(Ajustes, «Exportar progreso»), que ya guardan el historial por reto. `cargo xtask estadisticas
---partidas carpeta/` calcula:
+**Con datos: partidas de prueba.** Los datos salen de **partidas de prueba exportadas a mano** por
+quien juega el piloto (Ajustes, «Exportar progreso», que ya guarda el historial por reto, o el
+diario de sesión con «Exportar diario de sesión», K111). `cargo xtask estadisticas --partidas
+carpeta/` calcula:
+
+> **Nota (U04).** Esta sección decía «no hay telemetría por defecto». Con la decisión U04 = (b)
+> existen además **datos de uso** opcionales, apagados por defecto y sin texto libre, que solo
+> comparte quien pulsa «Compartir datos de uso»; sus hechos (por ejemplo `H04 rueda`) alimentan
+> estas mismas métricas y la calibración de los retos. Manda el plan maestro (2.10.3 y 6.11.6)
+> [usuario U04]. Como no representan a todos (solo los comparte quien quiere), no sustituyen al
+> piloto con personas.
 
 | Métrica | Definición | Alarma (temario §7.3) | Acción |
 |---|---|---|---|
 | p | Aciertos al primer intento sin pistas / intentos | p < 0,30; o p > 0,95 en N2 y N3 | Revisar redacción o nivel; mover de caja |
-| Uso de pistas | Proporción de intentos con alguna pista, por peldaño | > 50 % en una caja | Revisar el briefing de esa caja |
+| Uso de pistas | Proporción de intentos con alguna pista, por peldaño | > 50 % en una caja | Revisar el plan del Jefe de esa parada |
 | Reparto de distractores | Veces que se eligió cada distractor | Alguno < 3 % | Sustituirlo por uno más plausible |
 | Distractor dominante | Un distractor elegido más que la correcta | Siempre | El enunciado probablemente engaña |
 | Tiempo mediano | Desde que se abre hasta la primera respuesta | > 3 veces la mediana de su tipo y nivel | Acortar o partir |
@@ -4193,7 +4238,7 @@ Estadísticas de 4 partidas de prueba (El Puerto)
 
 - **Conceptos × tipos de reto:** cada concepto necesita al menos 3 retos de al menos 2 tipos
   distintos (para que el dominio del temario §6.2, «aciertos limpios en ≥ 2 tipos», sea
-  alcanzable) y al menos 1 de nivel N3 antes de la bóveda.
+  alcanzable) y al menos 1 de nivel N3 antes de la caja del distrito.
 - **Malentendidos sin retos:** ideas del catálogo que ningún distractor ataca.
 - **Códigos de error sin ficha** y fichas que ningún reto usa.
 - **Guiones:** conceptos de memoria (distritos 5, 6 y 13) sin lámina.
@@ -4206,21 +4251,23 @@ Estadísticas de 4 partidas de prueba (El Puerto)
 
 ### 8.1 Volumen por distrito
 
-Parte del recuento del temario (§3.1, «retos previstos», ≈575 contando jefes y proyecto final) y
-de la estructura de `sistemas-de-juego.md` (§1.2: 226 ruedas obligatorias y 72 opcionales, con
-al menos 2 variantes por ranura, unas 600 variantes). Las dos cifras cuadran: los retos del
-temario **son** las variantes de las ranuras. Se propone que una de cada cinco variantes sea de
+Parte del recuento del temario (§3.1, «retos previstos»; su «≈575» pasa en el canon a 557 retos +
+17 cajas del distrito + 6 fases = **580 piezas**, K25; antes 555 y 578, hasta K97 [usuario FP12]) y de la estructura de
+`sistemas-de-juego.md` (§1.2: 226 ruedas obligatorias y 72 de cajas blindadas, 298 ranuras con al
+menos 2 variantes cada una). Las dos cifras cuadran: los retos del temario **son** las variantes
+de las ranuras, y desde la parada 6 las ruedas intercaladas reutilizan variantes de paradas
+anteriores, por eso 557 retos alcanzan (canon d.1). Se propone que una de cada cinco variantes sea de
 **plantilla** (1.18) donde el tipo lo permite: abarata el repaso sin rebajar la verificación.
 
-| Parada | Distrito | Retos (temario) | Escritos a mano | Variantes de plantilla | Cajas (obligatorias + cámara) | Guiones | Pantallas de briefing | Caja del distrito | Fichas del Escribano nuevas |
+| Parada | Distrito | Retos (temario) | Escritos a mano | Variantes de plantilla | Cajas (obligatorias + blindada) | Guiones | Pantallas del plan del Jefe | Caja del distrito | Fichas del Escribano nuevas |
 |---|---|---|---|---|---|---|---|---|---|
-| 0 | Estación del Norte | 15 | 15 | 0 | 2 + 0 | 2 | 6 | J00 | 4 |
+| 0 | Estación del Norte | 17 | 17 | 0 | 2 + 0 | 2 | 6 | J00 | 4 |
 | 1 | Barrio de los Casilleros | 30 | 24 | 6 | 3 + 1 | 3 | 6 | J01 | 3 |
 | 2 | Mercado de Pesos y Medidas | 35 | 26 | 9 | 3 + 1 | 3 | 7 | J02 | 4 |
 | 3 | Calle de los Oficios | 30 | 24 | 6 | 3 + 1 | 3 | 6 | J03 | 3 |
 | 4 | Cocheras del Tranvía | 35 | 27 | 8 | 3 + 1 | 3 | 6 | J04 | 2 |
 | 5 | El Puerto | 40 | 34 | 6 | 3 + 1 | 8 | 8 | J05 | 2 |
-| 6 | El Archivo Municipal | 70 | 58 | 12 | 6 + 1 (dos alas) | 12 | 10 | J06 (ala) y J07 | 6 |
+| 6 | El Archivo Municipal | 70 | 58 | 12 | 6 + 1 (dos salas) | 12 | 10 | J06 (caja de sala) y J07 | 6 |
 | 7 | La Jefatura | 35 | 29 | 6 | 3 + 1 | 4 | 7 | J08 | 3 |
 | 8 | Casino Oriente | 40 | 32 | 8 | 3 + 1 | 4 | 7 | J09 | 3 |
 | 9 | El Ayuntamiento | 25 | 22 | 3 | 3 + 0 | 2 | 6 | J10 | 4 |
@@ -4230,18 +4277,18 @@ temario **son** las variantes de las ranuras. Se propone que una de cada cinco v
 | 13 | La Torre del Reloj | 25 | 22 | 3 | 3 + 0 | 5 | 7 | J14 | 2 |
 | 14 | La Maqueta | 25 | 22 | 3 | 3 + 0 | 2 | 6 | J15 | 1 |
 | 15 | La Conservera del Muelle | 40 | 32 | 8 | 3 + 1 | 4 | 7 | J16 | 2 |
-| ★ | Banco Central | 6 fases | — | — | La cámara: 6 fases | 2 | 4 | PF1 a PF6 | — |
-| | **Total** | **555 + 6 fases** | **457** | **98** | **47 + 12** | **69** | **114** | **17 + 6 fases** | **47** |
+| ★ | Banco Central | 6 fases | — | — | La cámara del Banco: 6 fases | 2 | 4 | PF1 a PF6 | — |
+| | **Total** | **557 + 6 fases** | **459** | **98** | **47 + 12** | **69** | **114** | **17 + 6 fases** | **47** |
 
-A esto se suman: unos **70 pasos de montaje** (3 a 6 por bóveda, cortos porque reutilizan el
-programa de la bóveda), unos **150 conceptos**, unos **300 malentendidos** (la media de las
-tablas del temario es de 15 a 20 por capítulo), unos **120 términos de glosario** y unos **40
-logros**.
+A esto se suman: unos **70 pasos de montaje** (3 a 6 por caja del distrito, cortos porque reutilizan el
+programa de la caja), **148 conceptos** (canon d.1), unos **300 malentendidos** (la media de las
+tablas del temario es de 15 a 20 por capítulo), unos **120 términos de glosario** y **118
+insignias** (K47: 12 en el MVP, 40 en la alfa y 118 en la 1.0; canon d.11).
 
 **Reparto de tipos recomendado** (orientativo; el informe de cobertura lo vigila): `compila`
 22 %, `predecir_salida` 20 %, `hueco` 14 %, `opcion_multiple` 10 %, `arreglar` 8 %, `ordenar` 6 %,
 `encontrar_bug` 6 %, `senalar` 5 %, `traza` 3 %, `elegir_tipo` 3 %, `completar_match` 2 %
-(casi todo en el Casino) y `leer_informe` 1 % (casi todo en los distritos 0 a 6).
+(casi todo en el Casino) y `leer_ficha` 1 % (casi todo en los distritos 0 a 6).
 
 ### 8.2 Tamaños
 
@@ -4258,22 +4305,22 @@ Horas por pieza, con ayuda de IA para el primer borrador y la verificación de C
 
 | Pieza | Cantidad | Redactar con IA (h/u) | Jugar y revisar (h/u) | Total (h) |
 |---|---|---|---|---|
-| Reto sencillo (`opcion_multiple`, `predecir_salida`, `compila`, `senalar`) | 183 | 0,45 | 0,15 | 110 |
-| Reto intermedio (`hueco`, `ordenar`, `elegir_tipo`, `completar_match`, `traza`, `leer_informe`) | 183 | 0,65 | 0,20 | 156 |
+| Reto sencillo (`opcion_multiple`, `predecir_salida`, `compila`, `senalar`) | 185 | 0,45 | 0,15 | 111 |
+| Reto intermedio (`hueco`, `ordenar`, `elegir_tipo`, `completar_match`, `traza`, `leer_ficha`) | 183 | 0,65 | 0,20 | 156 |
 | Reto de análisis (`arreglar`, `encontrar_bug`) | 91 | 0,90 | 0,25 | 105 |
 | Variante de plantilla | 98 | 0,10 | 0,05 | 15 |
-| Bóveda de escritorio (plantilla, solución, pruebas, impostores) | 17 | 4 | 1 | 85 |
+| Caja del distrito de escritorio (plantilla, solución, pruebas, impostores) | 17 | 4 | 1 | 85 |
 | Paso de montaje | 70 | 0,30 | 0,10 | 28 |
 | Fase del proyecto final | 6 | 6 | 2 | 48 |
 | Guion (con narración, sonda y revisión de la lámina) | 69 | 2 | 0,5 | 173 |
-| Pantalla de briefing | 114 | 0,60 | 0,15 | 86 |
+| Pantalla del plan del Jefe | 114 | 0,60 | 0,15 | 86 |
 | Ficha del Escribano | 47 | 0,60 | 0,15 | 35 |
-| Catálogos (conceptos, malentendidos, glosario, logros) | — | — | — | 90 |
+| Catálogos (conceptos, malentendidos, glosario, insignias) | — | — | — | 90 |
 | Piloto con personas y recalibración (temario §7.4) | — | — | — | 120 |
 | **Total** | | | | **≈ 1.050** |
 
 De esas horas, unas **330** son de jugar, revisar y hacer el piloto: no se pueden delegar. Las
-otras **720** son de redactar con ayuda; bajan si la IA redacta lotes enteros (una caja de golpe)
+otras **720** son de redactar con ayuda; bajan si la IA redacta lotes enteros (una caja entera de una vez)
 y la persona solo revisa.
 
 ### 8.4 Plan por fases
@@ -4284,13 +4331,14 @@ juego va aparte). Con 15 horas semanales de contenido:
 | Fase | Contenido | Horas | Semanas | Resultado |
 |---|---|---|---|---|
 | 0. Spike S5 | Formato congelado (versión 1 del esquema); 10 retos de todos los tipos; 2 guiones; 3 fichas; 3 retos mal etiquetados a propósito que CI debe cazar (arquitectura §7.2) | 30 | 2 | `xtask contenido --verificar` funciona en CI en ≤ 2 min |
-| 1. Rebanada vertical | Distritos 0, 1 y 2: 65 retos a mano, 15 variantes, 8 guiones, 19 pantallas, 3 bóvedas con montaje, 11 fichas, catálogos de esos capítulos | 130 | 9 | Un principiante juega 30 minutos sin ayuda (arquitectura §7.3) |
-| 2. El corazón de Rust | Distritos 3 a 6: 143 a mano, 32 variantes, 26 guiones, 30 pantallas, 5 bóvedas, 13 fichas | 275 | 18 | **MVP** del temario (capítulos 0 a 7, temario §10): lo que ninguna otra herramienta enseña igual |
-| 3. Temario completo | Distritos 7 a 15 y el Banco Central: 249 a mano, 51 variantes, 35 guiones, 65 pantallas, 9 bóvedas, 6 fases, 23 fichas | 505 | 34 | Versión 1.0 |
+| 1. Rebanada vertical | Distritos 0, 1 y 2: 67 retos a mano, 15 variantes, 8 guiones, 19 pantallas, 3 cajas del distrito con montaje, 11 fichas, catálogos de esos capítulos | 130 | 9 | El **MVP** (H1): paradas 0 a 2 [usuario U03]. Publica 73 de estos retos (17 + 28 + 28), con dos variantes en cada ranura [usuario FP12, K97; antes «entre 63 y 73»]. Un principiante juega 30 minutos sin ayuda (arquitectura §7.3) |
+| 2. El corazón de Rust | Distritos 3 a 6: 143 a mano, 32 variantes, 26 guiones, 30 pantallas, 5 cajas del distrito, 13 fichas | 275 | 18 | La **alfa** (H2: paradas 0 a 6, lo que el temario §10 llamaba MVP; K29): lo que ninguna otra herramienta enseña igual |
+| 3. Temario completo | Distritos 7 a 15 y el Banco Central: 249 a mano, 51 variantes, 35 guiones, 65 pantallas, 9 cajas del distrito, 6 fases, 23 fichas | 505 | 34 | Versión 1.0 |
 | 4. Piloto y recalibración | 3 a 5 personas; pre y post test; ajuste de niveles, distractores y pistas con 7.4 | 120 | 8 (en paralelo con el final de la fase 3) | Criterios del temario §7.4 cumplidos |
 
-Total: unas 63 semanas de calendario con 15 horas semanales de contenido; el MVP (fases 0 a 2)
-llega en unas 29 semanas.
+Total: unas 63 semanas de calendario con 15 horas semanales de contenido; el MVP (fases 0 y 1)
+llega en unas 11 semanas y la alfa (hasta la fase 2), en unas 29. Las fechas del proyecto son las
+del canon d.18 y el plan maestro (7.2).
 
 ### 8.5 Ritmo de producción: una caja por semana
 
@@ -4310,7 +4358,7 @@ escribe (temario §7.4).
 
 | Riesgo | Probabilidad | Impacto | Mitigación |
 |---|---|---|---|
-| El volumen se come el proyecto | Alta | Alto | MVP en la fase 2; plantillas; una caja por semana; se publica por distritos |
+| El volumen se come el proyecto | Alta | Alto | MVP en la fase 1 y alfa en la fase 2; plantillas; una caja por semana; se publica por distritos |
 | La IA inventa un comportamiento de Rust | Media | **Alto** | Ningún mensaje, salida ni línea se escribe a mano (6.8); todo lo que se puede compilar se compila; las opciones en lenguaje natural exigen guion o revisión humana |
 | Distractores flojos que se descartan por forma | Media | Medio | Catálogo de malentendidos, aviso de longitud, estadísticas de reparto (7.4) |
 | Desequilibrio de tipos (todo «¿compila?») | Media | Medio | Informe de cobertura (7.5) |
@@ -4322,20 +4370,22 @@ escribe (temario §7.4).
 
 ## 9. Desviaciones propuestas
 
-Respecto a lo decidido en las otras secciones. Cada una, con su motivo.
+Respecto a lo decidido en las otras secciones. Cada una, con su motivo. Al final del motivo se
+anota cómo la resolvió el canon 1.2; la columna «Lo decidido» conserva lo que decían entonces las
+otras secciones.
 
 | # | Documento y punto | Lo decidido | Lo que se propone | Motivo |
 |---|---|---|---|---|
-| 9.1 | Arquitectura §3.4 y §4.6 | `contenido/niveles/05-propiedad/nivel.toml`, un «nivel» con sus retos y una bóveda | `contenido/distritos/05-el-puerto/distrito.toml` con **cajas, ranuras y variantes** dentro; el JSON se genera por distrito | La dirección creativa organiza el progreso en distritos, cajas (ruedas) y pestillos, y `sistemas-de-juego.md` fija las ranuras con variantes; un «nivel» de la arquitectura es una caja. Las rutas pasan a `/distrito/[id]/caja/[caja]/rueda/[n]`, como ya propone `ux-pantallas-y-componentes.md` (D7) |
-| 9.2 | Arquitectura §4.6 (ejemplo de reto) | Campos sueltos `compila`, `error_esperado`, `linea_error`, `[[opciones]]` | Tabla `[verificacion]` (con `errores` como conjunto) y una tabla por tipo (`[compila]`, `[hueco]`...) | Varios errores a la vez son reales (2.5); separar «lo que dice `rustc`» de «cómo se pregunta» permite validar cada tipo por separado |
-| 9.3 | Temario D6 y en todo el texto | El compilador es «el Perito» | **El Escribano** | Lo fija la dirección creativa (§2.6); el temario ya prevé la sustitución sin cambiar la mecánica (su nota de coordinación en §0) |
-| 9.4 | Temario §4.2 | Pistas: estetoscopio, linterna, ganzúa (+ silenciador) | Estetoscopio, **rayos X** y **chuleta** (+ silenciador), con lo que da cada una del temario: rayos X localiza como la linterna y abre la lámina; la chuleta da un caso parecido o descarta opciones como la ganzúa | Nombres de la dirección creativa (§2.6 y §9.4). El efecto en el dominio del temario (§6.2) se aplica por peldaño, no por nombre: acertar tras el primero (estetoscopio) mantiene la caja de Leitner; tras el segundo o el tercero, la baja una |
-| 9.5 | Arquitectura §4.8 y temario §3.3 | `&mut` con icono de lápiz | **Llave inglesa** y contorno doble; `&` con ojo y contorno discontinuo | Lo fija la dirección creativa (§4.1.5 y §6.2) |
-| 9.6 | Arquitectura §4.6 | Líneas de código ≤ 60 columnas | Aviso a partir de 60, error a partir de 72 | Los jefes verificados del temario tienen firmas de 64 columnas (`fn anadir_herramienta(mochila: &mut String, herramienta: &str) {`); en móvil, 60 tampoco caben, así que la ventanilla de código necesita desplazamiento horizontal o «Ajustar líneas» de todas formas |
+| 9.1 | Arquitectura §3.4 y §4.6 | `contenido/niveles/05-propiedad/nivel.toml`, un «nivel» con sus retos y una bóveda | `contenido/distritos/05-el-puerto/distrito.toml` con **cajas, ranuras y variantes** dentro; el JSON se genera por distrito | La dirección creativa organiza el progreso en distritos, cajas (ruedas) y pestillos, y `sistemas-de-juego.md` fija las ranuras con variantes; un «nivel» de la arquitectura es una caja. Las rutas pasan a `/distrito/[id]/caja/[caja]/rueda/[n]`, como ya propone `ux-pantallas-y-componentes.md` (D7). **Aceptada** (K74; rutas del canon b.8, K27) |
+| 9.2 | Arquitectura §4.6 (ejemplo de reto) | Campos sueltos `compila`, `error_esperado`, `linea_error`, `[[opciones]]` | Tabla `[verificacion]` (con `errores` como conjunto) y una tabla por tipo (`[compila]`, `[hueco]`...) | Varios errores a la vez son reales (2.5); separar «lo que dice `rustc`» de «cómo se pregunta» permite validar cada tipo por separado. **Aceptada** (K74) |
+| 9.3 | Temario D6 y en todo el texto | El compilador es «el Perito» | **El Escribano** | Lo fija la dirección creativa (§2.6); el temario ya prevé la sustitución sin cambiar la mecánica (su nota de coordinación en §0) y su texto actual ya usa «Escribano». **Cerrada** (K01): «informe del Perito» pasa a «ficha del Escribano» y el tipo T11 a `leer_ficha` (K19) |
+| 9.4 | Temario §4.2 | Pistas: estetoscopio, linterna, ganzúa (+ silenciador) | Estetoscopio, **rayos X** y **chuleta** (+ silenciador): rayos X localiza como la linterna y abre la lámina; la chuleta da un caso parecido, no igual. **Ninguna pista descarta opciones** (K31) y la chuleta no tiene remate (K32) | Nombres de la dirección creativa (§2.6 y §9.4). El efecto en el dominio del temario (§6.2) se aplica por peldaño, no por nombre: acertar tras el primero (estetoscopio) mantiene la caja de Leitner; tras el segundo o el tercero, la baja una. **Aceptada** con los nombres del canon (K02); el silenciador es el de sistemas (K30) y la linterna queda solo para la inspectora Montero |
+| 9.5 | Arquitectura §4.8 y temario §3.3 | `&mut` con icono de lápiz | **Llave inglesa** y contorno doble; `&` con ojo y contorno discontinuo | Lo fija la dirección creativa (§4.1.5 y §6.2). **Aceptada** (K72) |
+| 9.6 | Arquitectura §4.6 | Líneas de código ≤ 60 columnas | Aviso a partir de 60, error a partir de 72 | Las cajas del distrito verificadas del temario tienen firmas de 64 columnas (`fn anadir_herramienta(mochila: &mut String, herramienta: &str) {`); en móvil, 60 tampoco caben, así que la ventanilla de código necesita desplazamiento horizontal o «Ajustar líneas» de todas formas. **Aceptada** (canon d.17) |
 | 9.7 | Arquitectura §4.8 | `Prestar { de, a, exclusivo: bool }` y 11 operaciones | En TOML `tipo = "visita"` u `"obra"`; 17 operaciones (4.3) | Se lee mejor con la metáfora; las operaciones nuevas las piden los guiones de 4.10 (E0597 necesita `let x;` y bloques; E0106 necesita firmas) |
-| 9.8 | Temario T04 | Respuesta de hueco desconocida = fallo para el repaso | **Intento neutro**: sin alarma ni botín perdido, y el siguiente acierto cuenta como `ConPistas(3)` | Una respuesta que la web no puede compilar puede ser válida: contarla como fallo castigaría a quien sabe más de lo previsto. Ver las respuestas válidas sí debe pesar, de ahí `ConPistas(3)` |
+| 9.8 | Temario T04 | Respuesta de hueco desconocida = fallo para el repaso | **Intento neutro**: sin piloto ni botín perdido, y el siguiente acierto cuenta como `ConPistas(3)` | Una respuesta que la web no puede compilar puede ser válida: contarla como fallo castigaría a quien sabe más de lo previsto. Ver las respuestas válidas sí debe pesar, de ahí `ConPistas(3)`. **Aceptada** (K41) |
 | 9.9 | Arquitectura §4.6 | CI ejecuta la salida «en el mismo *sandbox* del taller» | Se ejecuta **en nativo y en WASM** y se exige que coincidan | Detecta los retos que dependen del ancho de puntero (3.5) |
-| 9.10 | Dirección creativa §6.3 | Mensajes con ruta `e0382.rs` | `src/main.rs` y *crate* `golpe` en todo el juego | Es lo que verá el jugador en un proyecto de Cargo y lo que usa el temario |
+| 9.10 | Dirección creativa §6.3 | Mensajes con ruta `e0382.rs` | `src/main.rs` y *crate* `golpe` en todo el juego | Es lo que verá el jugador en un proyecto de Cargo y lo que usa el temario. **Aceptada** (canon d.17) |
 
 ---
 
@@ -4343,19 +4393,21 @@ Respecto a lo decidido en las otras secciones. Cada una, con su motivo.
 
 | Tema | Depende de | Qué falta |
 |---|---|---|
-| Reparto exacto de los 555 retos en ranuras y su `id` definitivo | Temario y sistemas de juego | Este documento fija el formato y el volumen; el reparto lo hacen ellos (sistemas de juego lo deja como tarea, su §12) |
-| **Ruedas por caja: 4 a 6 o 6 a 10** | `sistemas-de-juego.md` (S1: 4 a 6) y `ux-pantallas-y-componentes.md` (U2: 6 a 10) | Las dos secciones no coinciden. Este documento sigue a sistemas de juego, que es quien fija la mecánica; el validador lee los límites de una constante, así que cambiarlos es una línea |
+| Reparto exacto de los 557 retos en ranuras y su `id` definitivo | Temario y sistemas de juego | Este documento fija el formato y el volumen; el reparto lo hacen ellos (sistemas de juego lo deja como tarea, su §12) |
+| **Ruedas por caja: 4 a 6 o 6 a 10** | `sistemas-de-juego.md` (S1: 4 a 6) y `ux-pantallas-y-componentes.md` (U2: 6 a 10) | **Cerrado** (K23): de 4 a 6, como sistemas de juego. El validador lee los límites de una constante (`RUEDAS_MIN` y `RUEDAS_MAX`, canon d.19) |
 | Formato de `logros.toml` | `sistemas-de-juego.md` §6.11 | Este documento no define otro (1.15); solo comprueba las etiquetas y tipos de reto que usan sus filtros |
-| Precios de las pistas, botín, alarmas, silenciador, «No lo sé todavía» y la pregunta del porqué | `sistemas-de-juego.md` | Aquí solo se define el contenido de las pistas y qué `Resultado` produce cada evaluación. La «pregunta del porqué» de 1 de cada 3 ruedas (S4) necesitará un campo `porque` en los retos de opción: se añade al esquema cuando esa sección fije su forma |
-| Rutas `/distrito/...` en vez de `/nivel/...` | Interfaz y arquitectura | Desviación 9.1; ya en `ux-pantallas-y-componentes.md` |
+| Precios de las pistas, botín, alarmas, silenciador, «No lo sé todavía» y la pregunta del porqué | `sistemas-de-juego.md` | Aquí solo se define el contenido de las pistas y qué `Resultado` produce cada evaluación. La «pregunta del porqué» de 1 de cada 3 ruedas (S4) necesitará un campo `porque` en los retos de opción: el plan maestro (6.6.6) ya lo llama `[porque]`; su forma interna se fija en el spike S5 |
+| Rutas `/distrito/...` en vez de `/nivel/...` | Interfaz y arquitectura | Desviación 9.1; ya en `ux-pantallas-y-componentes.md`. **Cerrado**: rutas del canon b.8 (K27) |
 | `taller` compilable en Linux (Job Object tras `cfg(windows)`) | Arquitectura | Lo necesita la ejecución en WASM del CI (3.3) |
 | Nombres exactos de la API de wasmtime 51 para combustible, época y salida de un proceso WASI | Spike S2 | Marcados como [sin verificar] en 5.4 |
 | Mensaje de pánico completo antes de la trampa en WASM; libtest con `--exact` en `wasm32-wasip1` | Spike S2 | 5.3 |
-| `ra-ap-rustc_lexer` dentro del presupuesto de 250 KB del WASM | Spike S1 | La arquitectura ya lo estima así |
+| `ra-ap-rustc_lexer` dentro del presupuesto de 200 KB del WASM (canon d.17, K99) | Spike S1 | La arquitectura estimaba 250 KB; el canon lo baja a 200 KB para que la primera pantalla quepa en 490 KB |
 | Even Better TOML con `if`/`then` del esquema; `insta` con ruta propia de instantáneas | Spike S5 | 1.19 y 3.6 |
 | Escenas de la fase 3 (cinta transportadora, apartado y telegrama, organigrama) | Dirección creativa y este motor | Mismo contrato que `memoria`; operaciones por diseñar |
 | URL de cada sección del Libro en español | Comprobación manual | La web bloquea peticiones automáticas (temario §8.3) |
-| Licencia del contenido | Usuario (arquitectura §7.1, R15) | Recomendada CC BY-SA 4.0 para `contenido/` |
+| Licencia del contenido | Usuario (arquitectura §7.1, RT15) | **Decidida** (U01 = a, 16-12-2026): CC BY-SA 4.0 para el contenido didáctico de `contenido/`, con los fragmentos de código de los retos bajo la licencia del código (MIT o Apache-2.0); la aplica la tarea FP5 |
+| Nombre de la carpeta del Banco Central | Canon (K92, c.5) | El Banco ya no es la parada 16 (`parada = "banco"`), pero su carpeta sigue siendo `16-banco-central` y el `id` de distrito exige dos cifras (1.2). Falta decidir el nombre y la expresión regular |
+| Prefijo `P` de las plantillas | Canon a.3 (K91) | `P05.1` o `P08.17` se confunden con los identificadores de pantalla (`P05`, `P08.17`); el canon no fija un prefijo para las plantillas |
 
 ---
 

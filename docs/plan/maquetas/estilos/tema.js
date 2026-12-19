@@ -4,8 +4,10 @@
       (parámetro de la URL > ajustes guardados en localStorage > sistema).
    2. Al cargar: inyecta los iconos, conecta el conmutador de tema y ofrece
       Herrumbre.dial(), el dial compartido (portada, reto y ajustes).
-   Parámetros útiles para capturas: ?tema=noche|dia  ?mov=completo|reducido|ninguno
-   ?contraste=alto  ?daltonismo=si  ?escala=0.9..1.5
+   Parámetros útiles para capturas: ?tema=sistema|hora|noche|dia
+   ?mov=completo|reducido|ninguno  ?contraste=alto  ?daltonismo=si  ?escala=0.9..2.0
+   Modo de color (canon K54): «Como el sistema» (sistema), «Según la hora» (hora: día de
+   8:00 a 20:00, los valores por defecto de d.14), «Noche» y «Día».
    ============================================================================= */
 (function () {
   "use strict";
@@ -25,9 +27,15 @@
   const sistemaOscuro = matchMedia("(prefers-color-scheme: dark)");
   const sistemaQuieto = matchMedia("(prefers-reduced-motion: reduce)");
 
+  const DIA_EMPIEZA = 8, NOCHE_EMPIEZA = 20;
+  function temaPedido(a) { return params.get("tema") || a.tema || "sistema"; }
   function temaEfectivo(a) {
-    const pedido = params.get("tema") || a.tema || "sistema";
+    const pedido = temaPedido(a);
     if (pedido === "noche" || pedido === "dia") return pedido;
+    if (pedido === "hora") {
+      const h = new Date().getHours();
+      return h >= DIA_EMPIEZA && h < NOCHE_EMPIEZA ? "dia" : "noche";
+    }
     return sistemaOscuro.matches ? "noche" : "dia";
   }
   function movimientoEfectivo(a) {
@@ -44,7 +52,8 @@
     raiz.dataset.tema = temaEfectivo(a);
     raiz.dataset.movimiento = movimientoEfectivo(a);
     raiz.dataset.contraste = a.contraste === "alto" ? "alto" : "normal";
-    if (a.daltonismo) raiz.dataset.daltonismo = "si"; else delete raiz.dataset.daltonismo;
+    // Colores para daltonismo (K64): «No», «Rojo y verde» y, cuando exista su paleta, «Azul y amarillo».
+    if (a.daltonismo && a.daltonismo !== "no") raiz.dataset.daltonismo = "si"; else delete raiz.dataset.daltonismo;
     if (a.fuente === "lectura-facil") raiz.dataset.fuente = "lectura-facil"; else delete raiz.dataset.fuente;
     raiz.style.setProperty("--escala-texto", String(a.escala || 1));
     // Las media queries no ven la escala del texto: con texto grande, las pantallas densas pasan a una columna.
@@ -52,8 +61,15 @@
   }
   aplicar(leerAjustes());
 
-  // Si el jugador está en «Automático», seguir al sistema en vivo.
+  // Con «Como el sistema», seguir al sistema en vivo; con «Según la hora», mirar el reloj al volver
+  // a la pestaña (sin temporizadores: nada se mueve si la persona no hace nada).
   sistemaOscuro.addEventListener("change", () => { aplicar(leerAjustes()); sincronizarConmutadores(); });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden || temaPedido(leerAjustes()) !== "hora") return;
+    const antes = raiz.dataset.tema;
+    aplicar(leerAjustes());
+    if (raiz.dataset.tema !== antes) { sincronizarConmutadores(); document.dispatchEvent(new CustomEvent("herrumbre:tema", { detail: raiz.dataset.tema })); }
+  });
   sistemaQuieto.addEventListener("change", () => aplicar(leerAjustes()));
 
   function cambiarTema(nuevo, guardar = true) {
@@ -66,9 +82,27 @@
     document.dispatchEvent(new CustomEvent("herrumbre:tema", { detail: raiz.dataset.tema }));
   }
 
+  // Un conmutador con las cuatro teclas marca lo pedido («Como el sistema», «Según la hora»...);
+  // uno con solo «Noche» y «Día» marca el modo que se ve. La tecla automática activa añade el
+  // modo de ahora en un <span data-ahora>: «Como el sistema: ahora noche».
   function sincronizarConmutadores() {
-    document.querySelectorAll("[data-conmutador-tema] input").forEach((i) => {
-      i.checked = i.value === raiz.dataset.tema;
+    const pedido = temaPedido(leerAjustes());
+    const ahora = raiz.dataset.tema === "dia" ? "día" : "noche";
+    document.querySelectorAll("[data-conmutador-tema]").forEach((grupo) => {
+      const entradas = [...grupo.querySelectorAll("input")];
+      const marca = entradas.some((i) => i.value === pedido) ? pedido : raiz.dataset.tema;
+      entradas.forEach((i) => {
+        i.checked = i.value === marca;
+        const span = i.parentElement.querySelector("[data-ahora]");
+        if (span) span.textContent = i.checked && (i.value === "sistema" || i.value === "hora") ? `: ahora ${ahora}` : "";
+      });
+    });
+    document.querySelectorAll("select[data-selector-tema]").forEach((sel) => {
+      sel.value = pedido;
+      [...sel.options].forEach((o) => {
+        const base = o.dataset.base || (o.dataset.base = o.textContent);
+        o.textContent = o.value === pedido && (pedido === "sistema" || pedido === "hora") ? `${base}: ahora ${ahora}` : base;
+      });
     });
   }
 
@@ -228,13 +262,16 @@
     return { girarA, marcarPosicion, get angulo() { return anguloActual; } };
   }
 
-  window.Herrumbre = { leerAjustes, guardarAjustes, aplicar, cambiarTema, dial, polar, params };
+  window.Herrumbre = { leerAjustes, guardarAjustes, aplicar, cambiarTema, sincronizarConmutadores, temaPedido, dial, polar, params };
 
   document.addEventListener("DOMContentLoaded", () => {
     insertarIconos();
     sincronizarConmutadores();
     document.querySelectorAll("[data-conmutador-tema] input").forEach((i) => {
       i.addEventListener("change", () => cambiarTema(i.value));
+    });
+    document.querySelectorAll("select[data-selector-tema]").forEach((sel) => {
+      sel.addEventListener("change", () => cambiarTema(sel.value));
     });
   });
 })();

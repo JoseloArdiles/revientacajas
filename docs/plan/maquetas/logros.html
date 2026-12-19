@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Insignias: el estuche</title>
+<title>Insignias. Revientacajas</title>
 <script src="estilos/tema.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,17 +19,14 @@
   .resumen .total strong { font-family: var(--fuente-titulos); font-weight: 700; font-size: 2.25rem; line-height: 1; }
   .resumen .total span { font-size: 1rem; color: var(--texto-tenue); }
   .metales { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--esp-5); list-style: none; padding: 0; margin: 0; }
-  .metal { display: grid; grid-template-columns: 26px 1fr; column-gap: 10px; row-gap: 4px; align-items: center; }
-  .metal .ficha-metal { width: 22px; height: 22px; border-radius: 50%; grid-row: 1 / 3; align-self: start; margin-top: 2px; box-shadow: inset 0 -2px 0 rgb(0 0 0 / .25), 0 0 0 1px rgb(0 0 0 / .25); }
+  .metal { display: grid; grid-template-columns: 28px 1fr; column-gap: 10px; row-gap: 4px; align-items: center; }
+  .metal .marca-metal { width: 28px; height: 28px; grid-row: 1 / 3; align-self: start; }
+  .marca-metal { overflow: visible; }
   .metal .nombre { font-weight: 600; font-size: 1rem; display: flex; justify-content: space-between; gap: 8px; }
   .metal .nombre span { color: var(--texto-tenue); font-weight: 500; font-variant-numeric: tabular-nums; }
   .regleta { height: 10px; border-radius: 5px; background: var(--pizarra); box-shadow: var(--grabado); overflow: hidden; position: relative; }
   .regleta i { position: absolute; inset: 0 auto 0 0; width: var(--p); background: var(--cepillado), var(--laton); border-radius: 5px; }
   .emblema { stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: butt; stroke-linejoin: round; }
-  .m-hierro { background: radial-gradient(circle at 35% 30%, #C5CDC8, #6F7B76 70%); }
-  .m-laton { background: radial-gradient(circle at 35% 30%, #FBE6A6, #C9A23F 70%); }
-  .m-plata { background: radial-gradient(circle at 35% 30%, #FFFFFF, #AEB7B2 70%); }
-  .m-oro { background: radial-gradient(circle at 35% 30%, #FFF0B8, #C9A23F 55%, #8A6418); }
 
   /* ---- El estuche: terciopelo verde, igual de día y de noche ---- */
   .estuche-caja { grid-column: 1 / 9; }
@@ -57,14 +54,14 @@
   .grupo-insignias + .grupo-insignias { margin-top: var(--esp-5); }
   .grupo-insignias h3 { display: flex; align-items: baseline; gap: var(--esp-3); font-family: var(--fuente-titulos); font-weight: 600; font-size: 1.125rem; color: var(--tx); margin: 0 0 var(--esp-3) var(--esp-2); }
   .grupo-insignias h3 span { font-family: var(--fuente-texto); font-weight: 500; font-size: .875rem; color: var(--tx-tenue); }
-  .rejilla { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: var(--esp-2) var(--esp-2); }
+  .rejilla { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: var(--esp-2) var(--esp-2); }
   .celda {
-    display: grid; justify-items: center; align-content: start; gap: 6px; width: 100%; min-height: 136px;
+    display: grid; justify-items: center; align-content: start; gap: 6px; width: 100%; min-height: 128px;
     padding: 6px 4px 8px; border: 0; border-radius: 10px; background: none; cursor: pointer; color: var(--tx); text-align: center;
   }
   .celda:hover { background: rgb(255 255 255 / .05); }
   .celda[aria-pressed="true"] { background: rgb(226 188 94 / .12); box-shadow: inset 0 0 0 2px #E2BC5E; }
-  .celda svg { width: 68px; height: 68px; overflow: visible; }
+  .celda svg { width: 62px; height: 62px; overflow: visible; }
   .celda .nombre { font-size: .875rem; font-weight: 600; line-height: 1.25; font-variation-settings: "wdth" 88; text-wrap: balance; }
   .celda.falta .nombre { color: var(--tx-tenue); font-weight: 500; }
   .celda .mini { width: 72px; height: 6px; border-radius: 3px; background: rgb(0 0 0 / .35); overflow: hidden; }
@@ -90,10 +87,9 @@
   .estado-insignia.conseguida .icono { color: var(--exito); }
   .progreso-detalle { display: grid; gap: 6px; }
   .progreso-detalle .regleta { height: 12px; }
-  .escala { display: flex; gap: 6px; list-style: none; padding: 0; margin: 4px 0 0; flex-wrap: wrap; }
-  .escala li { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 99px; font-size: .875rem; color: var(--texto-tenue); }
-  .escala li .ficha-metal { width: 16px; height: 16px; border-radius: 50%; }
-  .escala li.esta { color: var(--texto); font-weight: 700; box-shadow: inset 0 0 0 2px var(--laton); }
+  /* La rareza es una línea de texto con el icono del metal, no pastillas (canon e.6) */
+  .rareza { display: flex; align-items: center; gap: 10px; }
+  .rareza .marca-metal { width: 24px; height: 24px; flex: none; }
 
   @media (max-width: 1100px) {
     .pantalla { grid-template-columns: minmax(0, 1fr); padding: var(--esp-4); }
@@ -130,8 +126,8 @@
 
 <main class="pantalla">
   <section class="resumen" aria-label="Resumen">
-    <p class="total"><strong id="total">9 de 33</strong><span>insignias en el estuche</span></p>
-    <ul class="metales" id="metales" aria-label="Por metal. El metal dice lo difícil que es conseguirla."></ul>
+    <p class="total"><strong id="total">9 de 116</strong><span>insignias en el estuche</span></p>
+    <ul class="metales" id="metales" aria-label="Por metal. El metal dice su papel."></ul>
   </section>
 
   <section class="estuche-caja" aria-labelledby="estuche-titulo">
@@ -155,51 +151,218 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  // ---- Metales = rareza (direccion-creativa §4.9): hierro común, latón de distrito, plata de maestría, pan de oro secreta o final
-  const METAL = {
-    hierro: { nombre: "Hierro", rareza: "común", aro: ["#D3DAD6", "#8A958F", "#4E5A55"], clase: "m-hierro" },
-    laton:  { nombre: "Latón", rareza: "de distrito", aro: ["#FBE6A6", "#D9B253", "#8A6418"], clase: "m-laton" },
-    plata:  { nombre: "Plata", rareza: "de maestría", aro: ["#FFFFFF", "#C6CEC9", "#7F8984"], clase: "m-plata" },
-    oro:    { nombre: "Pan de oro", rareza: "la más rara", aro: ["#FFF0B8", "#D4AC48", "#7A560F"], clase: "m-oro" },
-  };
-  const D = (n, nombre, cond, emblema, extra = {}) => Object.assign({ grupo: "golpe", forma: "escudo", metal: "laton", esmalte: "#1F5A4A", nombre, cond, emblema, parada: n }, extra);
-  const O = (nombre, metal, cond, emblema, extra = {}) => Object.assign({ grupo: "oficio", forma: "circulo", metal, esmalte: metal === "plata" ? "#1D4A78" : "#7A1F2B", nombre, cond, emblema }, extra);
-  const INSIGNIAS = [
-    D(0, "Carné de la banda", "Termina la Estación del Norte.", "casa", { ok: "2 de diciembre", donde: "Estación del Norte", ambiente: "Ya tienes sitio en la mesa." }),
-    D(1, "Lacre y bisagra", "Termina el Barrio de los Casilleros.", "candado", { ok: "4 de diciembre", donde: "Barrio de los Casilleros", ambiente: "Sabes qué se puede cambiar y qué no." }),
-    D(2, "Fiel contraste", "Termina el Mercado de Pesos y Medidas.", "moneda", { ok: "6 de diciembre", donde: "Mercado de Pesos y Medidas", ambiente: "Cada cosa en su molde." }),
-    D(3, "Oficio aprendido", "Termina la Calle de los Oficios.", "lapiz", { ok: "8 de diciembre", donde: "Calle de los Oficios", ambiente: "Entra un encargo, sale un trabajo." }),
-    D(4, "Cambio de aguja", "Termina las Cocheras del Tranvía.", "tranvia", { ok: "11 de diciembre", donde: "Cocheras del Tranvía", ambiente: "Sabes cuándo parar la vuelta." }),
-    D(5, "Una llave, un dueño", "Termina El Puerto.", "llave", { prog: [1, 4], unidad: "cajas", ambiente: "Ya sabes quién tiene cada llave." }),
-    D(6, "Pase de visita", "Termina El Archivo Municipal.", "ojo", { ambiente: "Mirar sin tocar también es un oficio." }),
-    D(7, "Ficha en regla", "Termina La Jefatura.", "archivo"),
-    D(8, "Todas las rampas", "Termina Casino Oriente.", "dial"),
-    D(9, "Atención al público", "Termina El Ayuntamiento.", "casa"),
-    D(10, "Huésped de honor", "Termina el Gran Hotel Continental.", "campana"),
-    D(11, "Acuse de recibo", "Termina Correos y Telégrafos.", "importar"),
-    D(12, "Insignia de gremio", "Termina el Barrio de los Gremios.", "insignia"),
-    D(13, "A su hora", "Termina La Torre del Reloj.", "reloj"),
-    D(14, "Ensayo general", "Termina La Maqueta.", "exito"),
-    D(15, "Cinta en marcha", "Termina La Conservera del Muelle.", "ondas"),
-    D(16, "El golpe del siglo", "Abre la cámara del Banco Central.", "abierto", { metal: "oro", esmalte: "#0F2621" }),
-    O("Primer clac", "hierro", "Abre tu primera caja.", "abierto", { ok: "2 de diciembre", donde: "Estación del Norte", ambiente: "Todos empezamos por una hucha." }),
-    O("Manos limpias", "plata", "Abre una caja sin pedir ninguna pista.", "exito", { ok: "9 de diciembre", donde: "Calle de los Oficios", ambiente: "Ni estetoscopio ni chuleta." }),
-    O("Noche sin alarmas", "plata", "Termina un distrito sin que salte ninguna alarma.", "campana", { ok: "11 de diciembre", donde: "Cocheras del Tranvía", ambiente: "Ni un ruido." }),
-    O("A la tercera va la vencida", "hierro", "Abre una caja después de que salten dos alarmas en ella.", "reloj", { ok: "5 de diciembre", donde: "Mercado de Pesos y Medidas", ambiente: "Fallar dos veces también es practicar." }),
-    O("Lector de letra pequeña", "laton", "Lee 10 mensajes originales de rustc completos.", "lupa", { prog: [6, 10], unidad: "mensajes", ambiente: "El Escribano te saluda con la cabeza." }),
-    O("Amigo del Escribano", "plata", "Arregla 10 errores siguiendo el help: de rustc, sin pedir pistas.", "lapiz", { prog: [3, 10], unidad: "errores", ambiente: "Conforme. Doy fe." }),
-    O("Volver a mirar", "laton", "Usa la lámina paso a paso en 10 retos distintos.", "ojo", { prog: [4, 10], unidad: "retos", ambiente: "Ver el mecanismo es medio camino." }),
-    O("Desastre arreglado", "laton", "Arregla 5 desastres del Palanca.", "gancho", { prog: [2, 5], unidad: "desastres", ambiente: "El Palanca no te lo agradece. Todavía." }),
-    O("Sin óxido", "plata", "Ten todas las llaves de tu llavero sin óxido durante 7 días.", "llavero", { prog: [3, 7], unidad: "días", ambiente: "Brillan como el primer día." }),
-    O("Nada en el apartado", "hierro", "Maneja un None sin usar unwrap() en 5 retos.", "archivo", { prog: [0, 5], unidad: "retos", ambiente: "La inspectora no tuvo que venir." }),
-    O("Doble comprobación", "plata", "Escribe 10 pruebas que pasen en La Maqueta.", "exito", { prog: [0, 10], unidad: "pruebas", ambiente: "Montero toma nota." }),
-    O("La siguiente caja", "oro", "Escribe y compila tu propia cerradura en el reto final. Solo en la versión de escritorio.", "candado", { ambiente: "Herrumbre tiene maestro cerrajero nuevo." }),
-    { grupo: "secretas", forma: "rombo", metal: "oro", esmalte: "#0F2621", nombre: "Leer el plano", secreta: true },
-    { grupo: "secretas", forma: "rombo", metal: "oro", esmalte: "#0F2621", nombre: "Secreta 2", secreta: true },
-    { grupo: "secretas", forma: "rombo", metal: "oro", esmalte: "#0F2621", nombre: "Secreta 3", secreta: true },
-    { grupo: "secretas", forma: "rombo", metal: "oro", esmalte: "#0F2621", nombre: "Secreta 4", secreta: true },
+  // ---- Catálogo canónico: el de sistemas §6, con los nombres del plan maestro 3.10.4 (canon K47 y K48).
+  // [id, nombre, cómo se consigue, metal, categoría, oculta, solo escritorio]
+  const CATALOGO = [
+    ["ya_eres_de_la_banda", "Ya eres de la banda", "Termina la Estación del Norte.", "laton", "golpe", 0, 0],
+    ["lacre_y_bisagra", "Lacre y bisagra", "Termina el Barrio de los Casilleros.", "laton", "golpe", 0, 0],
+    ["ojo_de_tasador", "Ojo de tasador", "Termina el Mercado de Pesos y Medidas.", "laton", "golpe", 0, 0],
+    ["lo_ultimo_sin_punto_y_coma", "Lo último, sin punto y coma", "Termina la Calle de los Oficios.", "laton", "golpe", 0, 0],
+    ["la_palanca_de_freno", "La palanca de freno", "Termina las Cocheras del Tranvía.", "laton", "golpe", 0, 0],
+    ["una_llave_un_dueno", "Una llave, un dueño", "Termina El Puerto.", "laton", "golpe", 0, 0],
+    ["pase_de_visita", "Pase de visita", "Termina el Archivo Municipal.", "laton", "golpe", 0, 0],
+    ["ficha_bien_rellena", "Ficha bien rellena", "Termina la Jefatura.", "laton", "golpe", 0, 0],
+    ["todas_las_rampas", "Todas las rampas", "Termina Casino Oriente.", "laton", "golpe", 0, 0],
+    ["atencion_al_publico", "Atención al público", "Termina el Ayuntamiento.", "laton", "golpe", 0, 0],
+    ["resguardo_en_mano", "Resguardo en mano", "Termina el Gran Hotel Continental.", "laton", "golpe", 0, 0],
+    ["telegrama_devuelto", "Telegrama devuelto", "Termina Correos y Telégrafos.", "laton", "golpe", 0, 0],
+    ["insignia_de_gremio", "Insignia de gremio", "Termina el Barrio de los Gremios.", "laton", "golpe", 0, 0],
+    ["hilo_de_laton", "Hilo de latón", "Termina la Torre del Reloj.", "laton", "golpe", 0, 0],
+    ["ensayo_general", "Ensayo general", "Termina La Maqueta.", "laton", "golpe", 0, 0],
+    ["la_cinta_arranca", "La cinta arranca", "Termina La Conservera del Muelle.", "laton", "golpe", 0, 0],
+    ["el_golpe_del_siglo", "El golpe del siglo", "Abre la cámara del Banco Central.", "oro", "golpe", 0, 0],
+    ["la_siguiente_caja", "La siguiente caja", "Escribe y compila tu propia cerradura en el reto final (escritorio).", "oro", "golpe", 0, 1],
+    ["un_informe_no_una_nota", "Una ficha, no una nota", "Lee entera tu primera ficha del Escribano.", "hierro", "oficio", 0, 0],
+    ["con_su_permiso", "Con su permiso", "Lee enteras 50 fichas del Escribano.", "laton", "oficio", 0, 0],
+    ["lector_de_letra_pequena", "Letra pequeña", "Lee 10 mensajes originales de <code>rustc</code> completos.", "laton", "oficio", 0, 0],
+    ["traduccion_jurada", "Traducción jurada", "Lee el mensaje original de 25 códigos de error distintos.", "plata", "oficio", 0, 0],
+    ["amigo_del_escribano", "Con el favor del Escribano", "Arregla 10 errores aplicando la sugerencia <code>help:</code>, sin pistas.", "laton", "oficio", 0, 0],
+    ["primera_vuelta_de_manivela", "Primera vuelta de manivela", "Recorre una lámina entera con la manivela.", "hierro", "oficio", 0, 0],
+    ["mecanico_de_laminas", "Mecánico de láminas", "Recorre enteros con la manivela 30 guiones de lámina distintos.", "laton", "oficio", 0, 0],
+    ["marcha_atras", "Marcha atrás", "Usa «Paso atrás» 20 veces para volver a mirar un paso de una lámina.", "hierro", "oficio", 0, 0],
+    ["esta_vez_si", "Esta vez sí", "Alinea una rueda que habías fallado, después de leer su ficha.", "hierro", "oficio", 0, 0],
+    ["cada_error_una_leccion", "Cada error, una lección", "Alinea 25 ruedas que habías fallado, después de leer su ficha.", "laton", "oficio", 0, 0],
+    ["estabas_seguro", "Lo dabas por hecho", "Falla marcando «Lo sé», lee la explicación y acierta la variante.", "hierro", "oficio", 0, 0],
+    ["todavia", "Todavía", "Pulsa «No lo sé todavía», lee la explicación y acierta la variante sin pistas.", "hierro", "oficio", 0, 0],
+    ["honradez_de_oficio", "Honradez de oficio", "Haz lo mismo 10 veces.", "laton", "oficio", 0, 0],
+    ["explicamelo_como_a_ferro", "Explícamelo como a Ferro", "Acierta 10 preguntas del porqué.", "hierro", "oficio", 0, 0],
+    ["raton_de_biblioteca", "Ratón de biblioteca", "Abre el Libro desde 10 secciones distintas.", "hierro", "oficio", 0, 0],
+    ["el_libro_entero", "El Libro entero", "Abre todas las secciones del Libro que enlaza el juego.", "plata", "oficio", 0, 0],
+    ["etiquetas_de_equipaje", "Etiquetas de equipaje", "Abre 25 términos distintos del glosario.", "hierro", "oficio", 0, 0],
+    ["escribano_o_inspectora", "¿Escribano o inspectora?", "Clasifica bien 10 situaciones entre «no compila» y «se detiene al ejecutar».", "hierro", "oficio", 0, 0],
+    ["procura_que_no_nos_veamos", "Procura que no nos veamos", "Ve a la inspectora Montero explicar 5 pánicos distintos.", "hierro", "oficio", 0, 0],
+    ["y_por_que_no_la_otra", "¿Y por qué no la otra?", "Abre la explicación de alguna opción que no elegiste en 15 ruedas.", "hierro", "oficio", 0, 0],
+    ["hay_mas_de_un_camino", "Hay más de un camino", "Tras arreglar un error, mira los otros arreglos válidos 5 veces.", "hierro", "oficio", 0, 0],
+    ["ahora_si_lo_veo", "Ahora sí lo veo", "Corrige una idea a revisar que el juego te había anotado en el Cuaderno.", "laton", "oficio", 0, 0],
+    ["sin_chuleta", "Sin chuleta", "Acierta sin pistas las dos preguntas finales del plan del Jefe en 5 distritos.", "hierro", "oficio", 0, 0],
+    ["cuaderno_al_dia", "Cuaderno al día", "Relee en el Cuaderno el apunte de 10 conceptos.", "hierro", "oficio", 0, 0],
+    ["primera_talla", "Primera talla", "Talla tu primera llave.", "hierro", "maestria", 0, 0],
+    ["primer_brillo", "Primer brillo", "Pule tu primera llave.", "laton", "maestria", 0, 0],
+    ["diez_llaves_pulidas", "Diez llaves pulidas", "Pule 10 llaves.", "laton", "maestria", 0, 0],
+    ["bien_guardada", "Bien guardada", "Lleva una llave a consolidada.", "laton", "maestria", 0, 0],
+    ["aro_completo", "Aro completo", "Pule todas las llaves de un distrito.", "plata", "maestria", 0, 0],
+    ["el_oficio", "El oficio", "Pule todas las llaves de las paradas 1 a 4.", "plata", "maestria", 0, 0],
+    ["las_reglas", "Las reglas", "Pule todas las llaves de las paradas 5 a 9.", "plata", "maestria", 0, 0],
+    ["el_plan", "El plan", "Pule todas las llaves de las paradas 10 a 15.", "plata", "maestria", 0, 0],
+    ["llavero_de_maestro", "Llavero de maestro", "Pule todas las llaves del juego.", "plata", "maestria", 0, 0],
+    ["ni_un_prestamo_de_mas", "Ni un préstamo de más", "Pule todas las llaves de la sala «Ventanillas de consulta» del Archivo (préstamos).", "plata", "maestria", 0, 0],
+    ["ni_un_byte_partido", "Ni un byte partido", "Pule todas las llaves de la «Sala de recortes» del Archivo (<i>slices</i> y texto).", "plata", "maestria", 0, 0],
+    ["ni_una_referencia_colgando", "Ni una referencia colgando", "Pule todas las llaves de la Torre del Reloj.", "plata", "maestria", 0, 0],
+    ["manos_limpias", "Manos limpias", "Abre una caja sin pedir ninguna pista.", "plata", "maestria", 0, 0],
+    ["ni_una_sola_alarma", "Ni una sola alarma", "Abre una caja del distrito sin alarmas y sin pistas.", "laton", "maestria", 0, 0],
+    ["noche_sin_alarmas", "Noche sin alarmas", "Termina un distrito sin que salte ninguna alarma en sus cajas.", "plata", "maestria", 0, 0],
+    ["se_lo_que_se", "Sé lo que sé", "De tus últimas 40 respuestas marcadas «Lo sé», acierta 36 o más.", "plata", "maestria", 0, 0],
+    ["nada_en_el_apartado", "Nada en el apartado", "Acierta sin pistas 5 ruedas distintas que piden manejar un <code>None</code> sin <code>unwrap()</code>.", "hierro", "maestria", 0, 0],
+    ["cazaimpostores", "Cazaimpostores", "En La Maqueta, descubre con tus pruebas a todos los impostores de la caja del distrito.", "plata", "maestria", 0, 0],
+    ["doble_comprobacion", "Doble comprobación", "Escribe (o monta, en la web) 10 pruebas que pasen en La Maqueta.", "plata", "maestria", 0, 0],
+    ["codigo_real", "Código real", "Abre una caja del distrito escribiendo el código (escritorio).", "plata", "maestria", 0, 1],
+    ["todo_a_mano", "Todo a mano", "Abre en modo escritura todas las cajas del distrito que lo admiten (escritorio).", "plata", "maestria", 0, 1],
+    ["trabajo_de_orfebre", "Trabajo de orfebre", "Consigue pan de oro en todos los criterios de la rúbrica del Banco Central (escritorio).", "oro", "maestria", 0, 1],
+    ["primer_clac", "Primer clac", "Abre tu primera caja.", "hierro", "aguante", 0, 0],
+    ["cien_ruedas", "Cien ruedas", "Alinea 100 ruedas.", "hierro", "aguante", 0, 0],
+    ["quinientas_ruedas", "Quinientas ruedas", "Alinea 500 ruedas.", "laton", "aguante", 0, 0],
+    ["despues_del_timbre", "Después del timbre", "Abre una caja en la que sonó la alarma general.", "hierro", "aguante", 0, 0],
+    ["una_marcha_mas_corta", "Una marcha más corta", "Acepta «Bajar una marcha» y termina esa caja.", "hierro", "aguante", 0, 0],
+    ["se_ve_mejor_asi", "Se ve mejor así", "Termina un refuerzo de Reme y acierta la siguiente rueda de ese concepto.", "hierro", "aguante", 0, 0],
+    ["cliente_del_tuerto", "Cliente del Tuerto", "Alinea una rueda en la que usaste las tres pistas.", "hierro", "aguante", 0, 0],
+    ["el_trabajito_de_la_noche", "El trabajito de la noche", "Termina tu primer repaso.", "hierro", "aguante", 0, 0],
+    ["quitar_el_oxido", "Quitar el óxido", "Desoxida 10 llaves.", "hierro", "aguante", 0, 0],
+    ["lija_fina", "Lija fina", "Desoxida 100 llaves.", "laton", "aguante", 0, 0],
+    ["sin_oxido", "Sin óxido", "Deja tu llavero sin ninguna llave oxidada, con al menos 30 llaves talladas.", "plata", "aguante", 0, 0],
+    ["de_vuelta_en_herrumbre", "De vuelta en Herrumbre", "Vuelve después de 14 días o más y termina la puesta al día.", "hierro", "aguante", 0, 0],
+    ["cliente_de_la_casa", "Cliente de la casa", "Termina 10 golpes del día, los días que quieras.", "hierro", "aguante", 0, 0],
+    ["mesa_reservada", "Mesa reservada", "Termina 50 golpes del día.", "laton", "aguante", 0, 0],
+    ["lo_duro_hecho", "Lo duro, hecho", "Termina El Puerto, el Archivo Municipal y la Torre del Reloj.", "laton", "aguante", 0, 0],
+    ["con_soltura", "Con soltura", "Aprueba una prueba de acceso o un examen de acceso.", "laton", "aguante", 0, 0],
+    ["desastre_arreglado", "Desastre arreglado", "Arregla 5 desastres del Palanca.", "laton", "aguante", 0, 0],
+    ["herrumbre_desde_arriba", "Herrumbre desde arriba", "Abre la vista Ciudad del plano.", "hierro", "calle", 0, 0],
+    ["de_dia_y_de_noche", "De día y de noche", "Abre una caja con el modo noche y otra con el modo día.", "hierro", "calle", 0, 0],
+    ["fin_de_trayecto", "Fin de trayecto", "Lee el plan del Jefe de las 16 paradas.", "laton", "calle", 0, 0],
+    ["el_equipo", "El equipo", "Prepara el taller: Rust encontrado y destino <code>wasm32-wasip1</code> instalado (escritorio).", "hierro", "calle", 0, 1],
+    ["del_juego_al_codigo", "Del juego al código", "Ejecuta tu primera etapa de <code>examples/</code> desde el taller (escritorio).", "hierro", "calle", 0, 1],
+    ["la_ruta_completa", "La ruta completa", "Valida al menos un encargo en cada una de las 14 etapas (escritorio).", "plata", "calle", 0, 1],
+    ["fuera_de_casa", "Fuera de casa", "Abre un reto en el Playground oficial de Rust.", "hierro", "calle", 0, 0],
+    ["vieja_escuela", "Vieja escuela", "Abre el modo clásico (la máquina del Tuerto).", "hierro", "calle", 0, 0],
+    ["como_en_los_viejos_tiempos", "Como en los viejos tiempos", "Termina una noche en la máquina del Tuerto con el rango «Leyenda del hampa».", "laton", "calle", 0, 0],
+    ["carpeta_de_laminas", "La carpeta de láminas", "Vuelve a ver 10 láminas desde las Láminas del Cuaderno.", "hierro", "calle", 0, 0],
+    ["la_ronda_del_sereno", "La ronda del sereno", "Termina una ronda contrarreloj (solo con el modo activado).", "hierro", "calle", 0, 0],
+    ["sereno_de_oficio", "Sereno de oficio", "Acierta 9 de 10 en una ronda con el tiempo ×1.", "laton", "calle", 0, 0],
+    ["las_tripas_del_escribano", "Las tripas del Escribano", "Usa «Ver cómo está hecho» y abre la función que evaluó tu respuesta.", "hierro", "miron", 0, 0],
+    ["lector_de_codigo_fuente", "Código fuente a la vista", "Abre 10 funciones distintas del núcleo con «Ver cómo está hecho».", "laton", "miron", 0, 0],
+    ["la_version_larga", "La versión larga", "Abre la explicación larga de 5 códigos de error en el índice oficial.", "hierro", "miron", 0, 0],
+    ["notas_al_margen", "Notas al margen", "Lee 10 avisos del Escribano (sus notas a lápiz).", "hierro", "miron", 0, 0],
+    ["clic_clic", "Clic-clic", "Toca a Ferro 5 veces seguidas.", "hierro", "miron", 0, 0],
+    ["gente_de_oficio", "Gente de oficio", "Lee los créditos hasta el final.", "hierro", "miron", 0, 0],
+    ["el_cuaderno_del_jefe", "El cuaderno del Jefe", "Lee el código que decide tus repasos (se abre tras La Conservera).", "laton", "miron", 0, 0],
+    ["diccionario_de_bolsillo", "Diccionario de bolsillo", "Abre todas las entradas del glosario.", "laton", "miron", 0, 0],
+    ["leer_el_plano", "Leer el plano", "Encuentra las 6 pistas del giro antes del final.", "oro", "secretos", 1, 0],
+    ["me_debes_un_cafe", "Me debes un café", "Después del final, visita la Jefatura de noche.", "oro", "secretos", 1, 0],
+    ["vuelta_al_cero", "Vuelta al cero", "En la portada, lleva el dial al cero tres veces seguidas: tres pulsaciones seguidas en la marca 0 de la esfera, con puntero o con el dedo, o la tecla <code>0</code> tres veces.", "oro", "secretos", 1, 0],
+    ["un_cangrejo_conocido", "Un cangrejo conocido", "Encuentra al primo de Ferro en La Conservera.", "oro", "secretos", 1, 0],
+    ["herrumbre", "Herrumbre", "Pregunta a Reme por el nombre de la ciudad.", "oro", "secretos", 1, 0],
+    ["el_palanca_ensaya", "El Palanca ensaya", "En La Maqueta, ayuda al Palanca a escribir su primera prueba.", "oro", "secretos", 1, 0],
+    ["la_ultima_pagina", "La última página", "Lee la última página del Libro abierto en el taller de Ferrán.", "oro", "secretos", 1, 0],
+    ["esmalte_nuevo", "Esmalte nuevo", "Ponle al dial un esmalte distinto del de serie.", "hierro", "coleccion", 0, 0],
+    ["carta_de_esmaltes", "Carta de esmaltes", "Consigue 8 esmaltes del dial.", "laton", "coleccion", 0, 0],
+    ["placas_de_fabricante", "Placas de fabricante", "Consigue todas las placas.", "laton", "coleccion", 0, 0],
+    ["album_de_sellos", "Álbum de sellos", "Reúne 10 sellos del golpe del día.", "hierro", "coleccion", 0, 0],
+    ["album_completo", "Álbum completo", "Reúne los 40 sellos.", "laton", "coleccion", 0, 0],
+    ["estuche_a_medias", "Estuche a medias", "Consigue 30 insignias.", "laton", "coleccion", 0, 0],
+    ["estuche_lleno", "Estuche lleno", "Consigue todas las insignias que no son secretas (las de tu plataforma).", "plata", "coleccion", 0, 0],
+    ["cuaderno_lleno", "Cuaderno lleno", "Talla todas las llaves: un apunte por concepto.", "laton", "coleccion", 0, 0],
+    ["vecino_de_herrumbre", "Vecino de Herrumbre", "Paga 5 obras de la ciudad.", "hierro", "coleccion", 0, 0],
+    ["todas_las_farolas", "Todas las farolas", "Paga todas las obras de Herrumbre.", "laton", "coleccion", 0, 0],
   ];
-  INSIGNIAS.forEach((x, i) => { x.id = i; x.tiene = Boolean(x.ok); });
+
+  // ---- El metal dice su papel (canon d.11) y lleva una marca de forma en el aro (K104)
+  const METAL = {
+    hierro: { nombre: "Hierro", papel: "primeros pasos", aro: ["#D3DAD6", "#8A958F", "#4E5A55"] },
+    laton:  { nombre: "Latón", papel: "distritos y hábitos", aro: ["#FBE6A6", "#D9B253", "#8A6418"] },
+    plata:  { nombre: "Plata", papel: "maestría", aro: ["#FFFFFF", "#C6CEC9", "#7F8984"] },
+    oro:    { nombre: "Pan de oro", papel: "secretas y final", aro: ["#FFF0B8", "#D4AC48", "#7A560F"] },
+  };
+  // Encabezados con nombres del mundo (canon K107) y forma por categoría (d.11)
+  const GRUPOS = [
+    ["golpe", "Del golpe", "una por distrito", "escudo"],
+    ["oficio", "De oficio", "por cómo aprendes, no por correr", "circulo"],
+    ["maestria", "De maestría", "llaves pulidas y cajas limpias", "circulo"],
+    ["aguante", "De aguante", "por volver y seguir", "circulo"],
+    ["calle", "De calle", "por salir a mirar", "circulo"],
+    ["miron", "De mirón", "por curiosear el mecanismo", "circulo"],
+    ["secretos", "Secretos", "solo se ve que existen", "rombo"],
+    ["coleccion", "De colección", "para quien lo quiere todo", "circulo"],
+  ];
+  const ESMALTE = { golpe: "#1F5A4A", secretos: "#0F2621" };
+  const EMBLEMA = {
+    ya_eres_de_la_banda: "casa", lacre_y_bisagra: "candado", ojo_de_tasador: "lupa", lo_ultimo_sin_punto_y_coma: "lapiz",
+    la_palanca_de_freno: "tranvia", una_llave_un_dueno: "llave", pase_de_visita: "ojo", ficha_bien_rellena: "archivo",
+    todas_las_rampas: "dial", atencion_al_publico: "casa", resguardo_en_mano: "campana", telegrama_devuelto: "importar",
+    insignia_de_gremio: "insignia", hilo_de_laton: "reloj", ensayo_general: "exito", la_cinta_arranca: "ondas",
+    el_golpe_del_siglo: "abierto", la_siguiente_caja: "candado",
+    un_informe_no_una_nota: "archivo", con_su_permiso: "archivo", lector_de_letra_pequena: "lupa", traduccion_jurada: "texto",
+    amigo_del_escribano: "lapiz", primera_vuelta_de_manivela: "manivela", mecanico_de_laminas: "engranaje", marcha_atras: "atras",
+    esta_vez_si: "exito", cada_error_una_leccion: "exito", estabas_seguro: "aviso", todavia: "reloj", raton_de_biblioteca: "libro",
+    el_libro_entero: "libro", etiquetas_de_equipaje: "texto", escribano_o_inspectora: "error", cuaderno_al_dia: "cuaderno",
+    primera_talla: "llave", primer_brillo: "llave", diez_llaves_pulidas: "llavero", bien_guardada: "llave", aro_completo: "llavero",
+    llavero_de_maestro: "llavero", manos_limpias: "exito", ni_una_sola_alarma: "campana", noche_sin_alarmas: "campana",
+    primer_clac: "abierto", cien_ruedas: "dial", quinientas_ruedas: "dial", despues_del_timbre: "campana", quitar_el_oxido: "llavero",
+    lija_fina: "llavero", sin_oxido: "llavero", cliente_de_la_casa: "moneda", mesa_reservada: "moneda", desastre_arreglado: "gancho",
+    herrumbre_desde_arriba: "plano", de_dia_y_de_noche: "sol", fin_de_trayecto: "tranvia", el_equipo: "engranaje", vieja_escuela: "dial",
+    las_tripas_del_escribano: "engranaje", lector_de_codigo_fuente: "lupa", notas_al_margen: "lapiz", el_cuaderno_del_jefe: "cuaderno",
+    esmalte_nuevo: "contraste", album_de_sellos: "insignia", estuche_a_medias: "insignia", estuche_lleno: "insignia", cuaderno_lleno: "cuaderno",
+  };
+  const POR_DEFECTO = { golpe: "insignia", oficio: "libro", maestria: "llave", aguante: "reloj", calle: "plano", miron: "ojo", coleccion: "insignia" };
+
+  // ---- Partida de ejemplo (la del plano: El Puerto en curso). Fechas y lugares inventados.
+  const TIENE = {
+    primer_clac: ["en la Estación del Norte", "2 de diciembre", "Todos empezamos por una hucha."],
+    ya_eres_de_la_banda: ["en la Estación del Norte", "2 de diciembre", "Ya tienes sitio en la mesa."],
+    un_informe_no_una_nota: ["en la Estación del Norte", "2 de diciembre", "Se lee entera, como un contrato."],
+    lacre_y_bisagra: ["en el Barrio de los Casilleros", "4 de diciembre", "Sabes qué se puede cambiar y qué no."],
+    esta_vez_si: ["en el Mercado de Pesos y Medidas", "5 de diciembre", "Fallar también es practicar."],
+    ojo_de_tasador: ["en el Mercado de Pesos y Medidas", "6 de diciembre", "Cada cosa en su molde."],
+    lo_ultimo_sin_punto_y_coma: ["en la Calle de los Oficios", "8 de diciembre", "Entra un encargo, sale un trabajo."],
+    manos_limpias: ["en la Calle de los Oficios", "9 de diciembre", "Ni estetoscopio ni chuleta."],
+    la_palanca_de_freno: ["en las Cocheras del Tranvía", "11 de diciembre", "Sabes cuándo parar la vuelta."],
+  };
+  const PROGRESO = {
+    una_llave_un_dueno: [1, 4, "cajas"], lector_de_letra_pequena: [6, 10, "mensajes"], amigo_del_escribano: [3, 10, "errores"],
+    cien_ruedas: [62, 100, "ruedas"], etiquetas_de_equipaje: [11, 25, "términos"], estuche_a_medias: [9, 30, "insignias"],
+  };
+
+  // Con el contrarreloj apagado sus 2 insignias no existen; en la web (?plataforma=web) tampoco las 7 de escritorio.
+  const web = Herrumbre.params.get("plataforma") === "web";
+  const CONTRARRELOJ = ["la_ronda_del_sereno", "sereno_de_oficio"];
+  const INSIGNIAS = CATALOGO
+    .filter(([id, , , , , , esc]) => !CONTRARRELOJ.includes(id) && !(web && esc))
+    .map(([id, nombre, cond, metal, grupo, oculta], n) => {
+      const g = GRUPOS.find((x) => x[0] === grupo);
+      const t = TIENE[id], pr = PROGRESO[id];
+      return { n, id, nombre, cond, metal, grupo, forma: g[3], secreta: Boolean(oculta),
+        esmalte: ESMALTE[grupo] || (metal === "oro" ? "#0F2621" : metal === "plata" ? "#1D4A78" : "#7A1F2B"),
+        emblema: EMBLEMA[id] || POR_DEFECTO[grupo], tiene: Boolean(t),
+        donde: t && t[0], ok: t && t[1], ambiente: t && t[2], prog: pr && [pr[0], pr[1]], unidad: pr && pr[2] };
+    });
+
+  // ---- Marca de forma de cada metal (K104): liso, un filete, moleteado, doble filete con estrella
+  const ESTRELLA = "M0 -5 L1.5 -1.6 5 -1.5 2.3 .7 3.1 4.2 0 2.3 -3.1 4.2 -2.3 .7 -5 -1.5 -1.5 -1.6 Z";
+  function marcaAro(metal, f, color) {
+    if (metal === "laton") return `<path d="${f}" fill="none" stroke="${color}" stroke-width="1.4" transform="scale(.95)" opacity=".9"/>`;
+    if (metal === "plata") return `<path d="${f}" fill="none" stroke="rgb(40 48 44 / .55)" stroke-width="3.4" stroke-dasharray="1.2 2.2" transform="scale(.95)"/>`;
+    if (metal === "oro") return `<path d="${f}" fill="none" stroke="${color}" stroke-width="1.1" transform="scale(1.0)"/><path d="${f}" fill="none" stroke="${color}" stroke-width="1.1" transform="scale(.9)"/>
+      <path d="${ESTRELLA}" fill="${color}" stroke="#7A560F" stroke-width=".6" transform="translate(0 -27.5) scale(.9)"/>`;
+    return "";
+  }
+  function iconoMetal(clave) {
+    const m = METAL[clave], id = "im-" + clave + (uid++);
+    const c = "M0 -11 A 11 11 0 1 1 -0.01 -11 Z";
+    const cuerpo = clave === "oro"
+      ? `<path d="M0 -12 L3.6 -3.9 12.4 -3.6 5.5 1.9 7.6 10.6 0 5.8 -7.6 10.6 -5.5 1.9 -12.4 -3.6 -3.6 -3.9 Z" fill="url(#${id})" stroke="#5E440C" stroke-width="1"/><path d="M0 -8.2 L2.4 -2.7 8.5 -2.5 3.8 1.3 5.2 7.3 0 4 -5.2 7.3 -3.8 1.3 -8.5 -2.5 -2.4 -2.7 Z" fill="none" stroke="#5E440C" stroke-width=".8"/>`
+      : `<path d="${c}" fill="url(#${id})" stroke="rgb(0 0 0 / .45)" stroke-width="1"/>` +
+        (clave === "laton" ? `<circle r="7.5" fill="none" stroke="#6B4E14" stroke-width="1.2"/>` : "") +
+        (clave === "plata" ? `<circle r="9.4" fill="none" stroke="#56605B" stroke-width="2.6" stroke-dasharray="1 1.6"/>` : "");
+    return `<svg class="marca-metal" viewBox="-14 -14 28 28" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${m.aro[0]}"/><stop offset=".5" stop-color="${m.aro[1]}"/><stop offset="1" stop-color="${m.aro[2]}"/></linearGradient></defs>${cuerpo}</svg>`;
+  }
 
   // ---- Dibujo de una insignia esmaltada (cloisonné) o de su hueco en el terciopelo
   const FORMAS = {
@@ -208,7 +371,7 @@ document.addEventListener("DOMContentLoaded", () => {
     rombo: "M0 -33 L 13 -13 L 33 0 L 13 13 L 0 33 L -13 13 L -33 0 L -13 -13 Z",
   };
   let uid = 0;
-  function insignia(x, grande = false) {
+  function insignia(x) {
     const f = FORMAS[x.forma], m = METAL[x.metal], id = "g" + (uid++);
     if (!x.tiene) {
       return `<svg viewBox="-40 -40 80 80" aria-hidden="true">
@@ -222,6 +385,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${m.aro[0]}"/><stop offset=".5" stop-color="${m.aro[1]}"/><stop offset="1" stop-color="${m.aro[2]}"/></linearGradient></defs>
       <path d="${f}" fill="rgb(0 0 0 / .45)" transform="translate(1.5 3.5) scale(1.06)"/>
       <path d="${f}" fill="url(#${id})" transform="scale(1.06)"/>
+      ${marcaAro(x.metal, f, m.aro[2])}
       <path d="${f}" fill="${x.esmalte}" transform="scale(.84)"/>
       <path d="${f}" fill="none" stroke="url(#${id})" stroke-width="1.6" transform="scale(.66)"/>
       <use class="emblema" href="#i-${x.emblema}" x="-13" y="-14" width="26" height="26" style="color: ${m.aro[0]}"/>
@@ -229,60 +393,62 @@ document.addEventListener("DOMContentLoaded", () => {
     </svg>`;
   }
 
-  // ---- Resumen por metal
+  // ---- Resumen por metal: el metal dice su papel, sin «común» ni «la más rara»
   const metales = document.getElementById("metales");
   for (const [clave, m] of Object.entries(METAL)) {
     const de = INSIGNIAS.filter((x) => x.metal === clave), si = de.filter((x) => x.tiene).length;
-    metales.insertAdjacentHTML("beforeend", `<li class="metal"><span class="ficha-metal ${m.clase}" aria-hidden="true"></span>
-      <span class="nombre">${m.nombre}, ${m.rareza} <span>${si} de ${de.length}</span></span>
+    metales.insertAdjacentHTML("beforeend", `<li class="metal">${iconoMetal(clave)}
+      <span class="nombre">${m.nombre}: ${m.papel} <span>${si} de ${de.length}</span></span>
       <span class="regleta" aria-hidden="true"><i style="--p:${(si / de.length * 100).toFixed(1)}%"></i></span></li>`);
   }
   const total = INSIGNIAS.filter((x) => x.tiene).length;
   document.getElementById("total").textContent = `${total} de ${INSIGNIAS.length}`;
 
   // ---- El estuche
-  const GRUPOS = [["golpe", "Del golpe", "una por distrito"], ["oficio", "De oficio", "por cómo trabajas, no por correr"], ["secretas", "Secretas", "solo se ve que existen"]];
   const terciopelo = document.getElementById("terciopelo");
   terciopelo.innerHTML = GRUPOS.map(([g, titulo, nota]) => {
     const de = INSIGNIAS.filter((x) => x.grupo === g);
     return `<section class="grupo-insignias" aria-labelledby="gr-${g}">
       <h3 id="gr-${g}">${titulo} <span>${de.filter((x) => x.tiene).length} de ${de.length}, ${nota}</span></h3>
       <ul class="rejilla" role="list">${de.map((x) => `<li data-tiene="${x.tiene ? "si" : "no"}">
-        <button class="celda ${x.tiene ? "" : "falta"}" type="button" aria-pressed="false" data-id="${x.id}" aria-controls="detalle">
+        <button class="celda ${x.tiene ? "" : "falta"}" type="button" aria-pressed="false" data-n="${x.n}" aria-controls="detalle">
           ${insignia(x)}
-          <span class="nombre">${x.secreta ? "Insignia secreta" : x.nombre}</span>
+          <span class="nombre">${x.secreta && !x.tiene ? "Insignia secreta" : x.nombre}</span>
           ${x.prog ? `<span class="mini" aria-hidden="true"><i style="--p:${x.prog[0] / x.prog[1] * 100}%"></i></span><span class="cuenta">${x.prog[0]} de ${x.prog[1]}</span>` : ""}
-          <span class="solo-lector">${x.tiene ? "Conseguida." : x.secreta ? "Sin conseguir." : "Sin conseguir."}</span>
+          <span class="solo-lector">, ${METAL[x.metal].nombre.toLowerCase()}, ${x.tiene ? "conseguida." : "por conseguir."}</span>
         </button></li>`).join("")}</ul></section>`;
   }).join("") + `<p class="estuche__pie">Las insignias que faltan dicen cómo se consiguen. Las secretas, no.</p>`;
 
   // ---- Ficha de la insignia elegida
-  function mostrar(id) {
-    const x = INSIGNIAS[id], m = METAL[x.metal];
-    document.querySelectorAll(".celda").forEach((c) => c.setAttribute("aria-pressed", String(Number(c.dataset.id) === id)));
-    const escala = Object.entries(METAL).map(([k, mm]) => `<li class="${k === x.metal ? "esta" : ""}"><span class="ficha-metal ${mm.clase}" aria-hidden="true"></span>${mm.nombre}</li>`).join("");
+  function mostrar(n) {
+    const x = INSIGNIAS[n], m = METAL[x.metal];
+    const oculta = x.secreta && !x.tiene;
+    document.querySelectorAll(".celda").forEach((c) => c.setAttribute("aria-pressed", String(Number(c.dataset.n) === n)));
     let estado;
-    if (x.secreta) estado = `<p class="estado-insignia"><svg class="icono" aria-hidden="true"><use href="#i-candado"/></svg><span>Insignia secreta: sigue jugando.</span></p>`;
-    else if (x.tiene) estado = `<p class="estado-insignia conseguida"><svg class="icono" aria-hidden="true"><use href="#i-exito"/></svg><span>Conseguida el ${x.ok}, en ${x.donde}.</span></p>`;
+    if (oculta) estado = `<p class="estado-insignia"><svg class="icono" aria-hidden="true"><use href="#i-candado"/></svg><span>Insignia secreta: sigue jugando.</span></p>`;
+    else if (x.tiene) estado = `<p class="estado-insignia conseguida"><svg class="icono" aria-hidden="true"><use href="#i-exito"/></svg><span>Conseguida ${x.donde} el ${x.ok}.</span></p>`;
     else if (x.prog) {
       const [a, b] = x.prog;
       estado = `<div class="progreso-detalle"><p class="estado-insignia"><svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg><span>Llevas ${a} de ${b} ${x.unidad}. ${a === 0 ? "Todavía no has empezado." : `Te faltan ${b - a}.`}</span></p>
         <span class="regleta" role="progressbar" aria-valuemin="0" aria-valuemax="${b}" aria-valuenow="${a}" aria-label="Progreso de ${x.nombre}"><i style="--p:${a / b * 100}%"></i></span></div>`;
     } else estado = `<p class="estado-insignia"><svg class="icono" aria-hidden="true"><use href="#i-candado"/></svg><span>Todavía no la tienes.</span></p>`;
+    const grupo = GRUPOS.find((g) => g[0] === x.grupo)[1];
     document.getElementById("detalle").innerHTML = `
-      <div class="detalle__insignia">${insignia(x, true)}</div>
-      <div><h2 id="d-nombre">${x.secreta ? "Insignia secreta" : x.nombre}</h2>
-        <p class="clase">${m.nombre}, ${m.rareza}. ${x.grupo === "golpe" ? "Del golpe" : x.grupo === "oficio" ? "De oficio" : "Secreta"}.</p></div>
+      <div class="detalle__insignia">${insignia(x)}</div>
+      <div><h2 id="d-nombre">${oculta ? "Insignia secreta" : x.nombre}</h2>
+        <p class="clase">${grupo}.</p></div>
       <dl>
-        ${x.secreta ? "" : `<div><dt>Cómo se consigue</dt><dd>${x.cond}</dd></div>`}
+        ${oculta ? "" : `<div><dt>Cómo se consigue</dt><dd>${x.cond}</dd></div>`}
         <div><dt>Estado</dt><dd>${estado}</dd></div>
         ${x.tiene && x.ambiente ? `<div><dt>Lo que se dice en Herrumbre</dt><dd class="ambiente">«${x.ambiente}»</dd></div>` : ""}
-        <div><dt>Rareza</dt><dd><ul class="escala" aria-label="Escala de metales, de más común a más rara">${escala}</ul></dd></div>
+        <div><dt>Metal</dt><dd class="rareza">${iconoMetal(x.metal)}<span>${m.nombre}: ${m.papel}.</span></dd></div>
       </dl>`;
   }
-  terciopelo.addEventListener("click", (e) => { const c = e.target.closest(".celda"); if (c) mostrar(Number(c.dataset.id)); });
-  const SEL = { manos: 18, lector: 21, puerto: 5, secreta: 29, siglo: 16 };
-  mostrar(SEL[Herrumbre.params.get("sel")] ?? 18);
+  terciopelo.addEventListener("click", (e) => { const c = e.target.closest(".celda"); if (c) mostrar(Number(c.dataset.n)); });
+  const SEL = { manos: "manos_limpias", lector: "lector_de_letra_pequena", puerto: "una_llave_un_dueno", secreta: "leer_el_plano", siglo: "el_golpe_del_siglo" };
+  const pedida = Herrumbre.params.get("sel");
+  const elegida = INSIGNIAS.find((x) => x.id === (SEL[pedida] || pedida)) || INSIGNIAS.find((x) => x.id === "manos_limpias");
+  mostrar(elegida.n);
 
   // ---- Filtro
   document.querySelectorAll('input[name="filtro"]').forEach((r) => r.addEventListener("change", () => {

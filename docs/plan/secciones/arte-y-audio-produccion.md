@@ -1,5 +1,7 @@
 # Arte y audio: producción
 
+> Ajustada al canon 1.2 el 18-12-2026 (tarea FP3).
+
 > Anexo de detalle del plan maestro. En caso de conflicto mandan docs/PLAN_MAESTRO.md y docs/plan/canon.md.
 
 > **Revientacajas: el golpe del siglo.** Sección del plan maestro: dirección técnica de arte y
@@ -70,7 +72,7 @@ Material de prueba de esta sección, todo en `docs/plan/arte/`:
 | La apertura | **24 fotogramas a 30 fps, una imagen por fotograma** (AVIF con respaldo WebP), decodificadas por adelantado con `createImageBitmap` y pintadas en un `<canvas>` al ritmo del reloj de audio. La versión corta reutiliza los fotogramas 1 a 5. | Comparativa medida de 9 variantes (§3.13). Decodificar 24 fotogramas de 960×1200 en AVIF: 156 ms en total en este equipo [medido]. |
 | 2D | SVG con **colores literales de los tokens + una clase por material**; la hoja de estilos del juego cambia esos colores con variables CSS. Iconos con `currentColor`. Nada de `var()` en atributos de los SVG fuente y nada de `--` dentro de comentarios XML. | Inkscape pinta en negro los `var()` y rechaza el archivo con `--` en un comentario [medido]. |
 | Audio | **Opus en contenedor WebM** (`.webm`) con **AAC en `.m4a`** de respaldo, elegido con una sonda de decodificación real. Música por capas con Web Audio: bucles de 40 s como máximo, capas mono donde se pueda, cambios de capa en el siguiente compás. Subtítulos de sonido visuales. | Safari decodifica Opus en Ogg solo desde 18.4 y de forma irregular; en WebM es lo más fiable [verificado en fuentes de terceros]. |
-| Presupuesto | Arte de la primera pantalla ≤ 80 KB; por parada ≤ 300 KB de arte y ≤ 1,2 MB de audio (diferido); por tipo de caja ≤ 520 KB (apertura 2x). Juego completo ≈ 29 MB en un tema. | §6. |
+| Presupuesto | Arte de la primera pantalla jugable ≤ 60 KB, dentro de sus 490 KB (canon K99); por parada ≤ 300 KB de arte y ≤ 1,2 MB de audio (diferido); por tipo de caja ≤ 25 + 60 KB de capas y ≤ 500 KB de apertura a 2x. Juego completo ≈ 29 MB en un tema. Instalador de escritorio ≤ 60 MB, con ≤ 32 MB de recursos (canon K71). | §6; canon d.17. |
 | Licencias | Solo **CC0, CC BY 4.0, OFL 1.1** y la licencia de Sonniss #GameAudioGDC. Prohibidas CC BY-NC, Sampling+ y RemArc (BBC). Todo en `arte/CREDITOS.toml`, que genera la pantalla de créditos y `CREDITS.md`. | §7. |
 
 ---
@@ -90,22 +92,23 @@ No cubre el diseño de cada pantalla (dirección creativa), el motor de visualiz
 ### 1.2 Paradas de la ciudad frente a capítulos del temario
 
 La dirección creativa organiza la ciudad en **16 lugares** (prólogo + 15 distritos) y el Banco
-Central. El temario (`pedagogia-temario.md`) tiene **17 capítulos** (0 a 16) y un proyecto final, con
-otros nombres de escenario («La hucha del quiosco», «La casa de empeños»...). Los recursos se
+Central. El temario (`pedagogia-temario.md`) tiene **17 capítulos** (0 a 16) y un proyecto final.
+Sus escenarios propios («La hucha del quiosco», «La casa de empeños»...) son ahora **lugares dentro
+de las paradas** y dan nombre a las cajas del distrito (canon K04 y c.3). Los recursos se
 identifican por **parada de la dirección creativa** (`p00` a `p15`, `banco`), que es lo que se
-dibuja; el temario se engancha por su capítulo del Libro. La única diferencia de corte es que el
-temario separa *slices* (cap. 7) de referencias (cap. 6), y la dirección creativa los junta en el
-Archivo Municipal.
+dibuja; el temario se engancha por su capítulo. La única diferencia de corte es que el temario
+separa *slices* (cap. 7) de referencias (cap. 6): la parada 6, el Archivo Municipal, tiene **dos
+salas** y un solo pestillo (canon K21 y K10). Correspondencia completa en el canon (c.1).
 
 | Parada (arte) | Lugar | Libro | Capítulo del temario | Consecuencia para el arte |
 |---|---|---|---|---|
-| p00 | Estación del Norte | 1, 2 | 0 «La entrevista» (bar *La Ganzúa*) | Un fondo. Si narrativa adopta el bar, se cambia el escenario, no el id |
-| p01 | Barrio de los Casilleros | 3.1 | 1 | — |
+| p00 | Estación del Norte | 1 y 3.4 (el juego del cap. 2 se juega aquí, sin código) | 0 «La entrevista», en el andén | Un fondo (F00) |
+| p01 | Barrio de los Casilleros | 3.1 | 1 | Incluye el **Bar La Ganzúa**, el bar de la banda (escenas del acto I) |
 | p02 | Mercado de Pesos y Medidas | 3.2 | 2 | — |
-| p03 | Calle de los Oficios | 3.3, 3.4 | 3 | — |
-| p04 | Cocheras del Tranvía | 3.5 | 4 | — |
+| p03 | Calle de los Oficios | 3.3 | 3 | — |
+| p04 | Cocheras del Tranvía | 3.5 (y el juego del cap. 2, programado) | 4 | — |
 | p05 | El Puerto | 4.1 | 5 | — |
-| p06 | El Archivo Municipal | 4.2, 4.3 | 6 y 7 | **Dos salas**: `p06a` (ventanillas de consulta, préstamos) y `p06b` (sala de lectura, *slices* y texto). Un fondo extra |
+| p06 | El Archivo Municipal | 4.2, 4.3 | 6 y 7 | **Dos salas**: `p06a`, sala «Ventanillas de consulta» (préstamos), y `p06b`, «Sala de recortes» (*slices* y texto). Un fondo extra |
 | p07 | La Jefatura | 5 | 8 | — |
 | p08 | Casino Oriente | 6 | 9 | — |
 | p09 | El Ayuntamiento | 7 | 10 | — |
@@ -117,11 +120,15 @@ Archivo Municipal.
 | p15 | La Conservera del Muelle | 13 | 16 | — |
 | banco | Banco Central | todo | Proyecto final | Cámara de 15 pestillos; giro y epílogo |
 
-Quedan dos discrepancias de nombres que no son de esta sección y que el arte necesita resueltas
-antes de producir retratos: **el Escribano** (dirección creativa) frente a **el Perito** (temario), y
-las pistas **estetoscopio, rayos X, chuleta, silenciador** (dirección creativa) frente a
-**estetoscopio, linterna, ganzúa, silenciador** (temario; y la linterna ya es la herramienta de la
-inspectora). El juego de iconos de §2.4 incluye ambas variantes marcadas como pendientes.
+Las discrepancias de nombres que esta sección necesitaba resueltas antes de producir retratos e
+iconos ya están cerradas por el canon:
+
+- El compilador es **el Escribano** (canon K01); «el Perito» queda retirado.
+- Las pistas del Tuerto son **estetoscopio, rayos X y chuleta**, más el **silenciador** aparte; la
+  linterna es solo de la inspectora Montero (canon K02). El juego de iconos de §2.4 ya no lleva
+  alternativas.
+- El prólogo ocurre en la **Estación del Norte**, con la entrevista en el andén; el Bar La Ganzúa
+  es el bar de la banda en el Barrio de los Casilleros (canon K03). El fondo F00 no cambia.
 
 ---
 
@@ -130,13 +137,17 @@ inspectora). El juego de iconos de §2.4 incluye ambas variantes marcadas como p
 ### 2.1 Cómo leer las tablas
 
 - **Id**: se conservan los de `direccion-creativa.md` §7.5 (A, U, D, P, T, I) y se añaden IC (iconos
-  uno a uno), F (fondos por parada), S (secuencias), X (texturas), SFX, AMB y MUS (audio).
+  uno a uno), F (fondos por parada), S (secuencias), X (texturas), SFX, AMB y MUS (audio). Las
+  familias A, U, D, P, T, I y S llevan el prefijo `ART-` (`ART-U01`, `ART-T01`, `ART-S01`...) para
+  no chocar con las decisiones `U01`, las pantallas `P01` o los tipos de reto `T01`; los fondos
+  conservan `F00` (canon a.3 y K91).
 - **Tipo**: `2D SVG` (vector, temable), `2D SVG gen.` (lo dibuja el código a partir de datos),
   `3D render` (imagen fija de Blender), `3D capas` (varias imágenes con alfa que se componen),
   `secuencia` (fotogramas), `audio`.
 - **Día/noche**: `tokens` = un solo archivo que cambia con CSS; `2 renders` = un archivo por modo;
   `neutro` = igual en los dos.
-- **Prioridad**: **MVP** (rebanada vertical y primeras paradas), **1.0**, **Exp.** (expansión).
+- **Prioridad**: **MVP** (hito H1: paradas 0 a 2, la opción que elegiste en [usuario U03]),
+  **Alfa** (hito H2: paradas 0 a 6), **1.0**, **Exp.** (expansión).
 - **Tamaño objetivo**: tamaño en píxeles CSS en pantalla (1x). El 2x dobla cada lado.
 - **Peso objetivo**: transferido, por modo y por escala servida (normalmente 2x en AVIF). Los SVG,
   comprimidos con brotli.
@@ -145,34 +156,34 @@ inspectora). El juego de iconos de §2.4 incluye ambas variantes marcadas como p
 
 | Id | Recurso | Tipo | Dónde se usa | Día/noche | Prior. | Tamaño objetivo | Formato final | Peso obj. |
 |---|---|---|---|---|---|---|---|---|
-| A01 | Logo «Revientacajas» fileteado (horizontal, apilado, una tinta, reducido) | 2D SVG | Portada, créditos, carga, web de descarga | tokens (pan de oro y tinta por clase) | MVP | 520×160 (horizontal) | SVG en línea | ≤ 12 KB |
-| A02 | Icono de la aplicación: dial con bocallave | 2D SVG → PNG | Tauri (`icons/`), PWA, favicon | neutro | MVP | 16 a 1024 | `icon.ico`, `icon.icns`, PNG 32/128/256/512, maskable 512, `favicon.svg` (con `prefers-color-scheme` dentro) | ≤ 4 KB el SVG |
-| A03 | Imagen para redes (Open Graph) | 3D render + logo | Al compartir el enlace | noche | MVP | 1200×630 | JPEG calidad 85 (las redes no leen AVIF) | ≤ 120 KB |
-| A04 | Pantalla de carga: dial girando en trinquete | 2D SVG + CSS | Mientras carga el WASM | tokens | MVP | 96×96 | SVG en línea | ≤ 3 KB |
-| A05 | Cinta con lema «Las cajas no se fuerzan: se entienden» | 2D SVG | Portada | tokens | 1.0 | 420×60 | SVG (texto real) | ≤ 4 KB |
+| ART-A01 | Logo «Revientacajas» fileteado (horizontal, apilado, una tinta, reducido) | 2D SVG | Portada, créditos, carga, web de descarga | tokens (pan de oro y tinta por clase) | MVP | 520×160 (horizontal) | SVG en línea | ≤ 12 KB |
+| ART-A02 | Icono de la aplicación: dial con bocallave | 2D SVG → PNG | Tauri (`icons/`), PWA, favicon | neutro | MVP | 16 a 1024 | `icon.ico`, `icon.icns`, PNG 32/128/256/512, maskable 512, `favicon.svg` (con `prefers-color-scheme` dentro) | ≤ 4 KB el SVG |
+| ART-A03 | Imagen para redes (Open Graph) | 3D render + logo | Al compartir el enlace | noche | MVP | 1200×630 | JPEG calidad 85 (las redes no leen AVIF) | ≤ 120 KB |
+| ART-A04 | Pantalla de carga: dial girando en trinquete | 2D SVG + CSS | Mientras carga el WASM | tokens | MVP | 96×96 | SVG en línea | ≤ 3 KB |
+| ART-A05 | Cinta con lema «Las cajas no se fuerzan: se entienden» | 2D SVG | Portada | tokens | 1.0 | 420×60 | SVG (texto real) | ≤ 4 KB |
 
 ### 2.3 Interfaz (U)
 
 | Id | Recurso | Tipo | Dónde se usa | Día/noche | Prior. | Tamaño objetivo | Formato final | Peso obj. |
 |---|---|---|---|---|---|---|---|---|
-| U01 | Placa de latón con tornillos y chaflán | 2D SVG (9 zonas) | Cabeceras (`h1`/`h2`) | tokens | MVP | ancho libre × 48–64 | SVG en CSS `border-image` o componente | ≤ 2 KB |
-| U02 | Botones: latón, esmalte, texto | estilos + textura SVG | Todas las pantallas | tokens | MVP | alto 44–48 | CSS | — |
-| U03 | Interruptor de baquelita | 2D SVG | Ajustes | tokens | MVP | 52×28 | SVG en línea | ≤ 1,5 KB |
-| U04 | Regulador (mando de radio) | 2D SVG | Ajustes (volumen, texto) | tokens | MVP | ancho libre × 44 | SVG + `<input type=range>` | ≤ 2 KB |
-| U05 | **Dial** (2 a 6 posiciones; 100 marcas; números reales) | 2D SVG | Reto, portada, apertura | tokens de material + tinte de luz por modo | MVP | 140×140 en el reto; 133×133 sobre la caja de 480×600 | SVG en línea (componente) | ≤ 4 KB [medido: 5,8 KB sin comprimir] |
-| U06 | Ruedas de combinación (3 a 6) | 2D SVG gen. | Reto, apertura | tokens | MVP | 150×34 | SVG en línea | ≤ 2 KB |
-| U07 | Pilotos (apagado, verde, ámbar, rojo; forma propia cada uno) | 2D SVG | HUD, alarmas, compilando | tokens | MVP | 16×16 a 24×24 | `<symbol>` | ≤ 1 KB |
-| U08 | Etiqueta de equipaje (ayuda y glosario) | 2D SVG + estilos | Términos del glosario | tokens | MVP | libre | CSS `clip-path` + SVG del ojal | ≤ 1 KB |
-| U09 | Ficha del Escribano | estilos + textura de papel X03 | Resultado de compilar | tokens | MVP | 560 de ancho | CSS | — |
-| U10 | Ventanilla de código | estilos | Retos | tokens | MVP | 7 columnas | CSS | — |
-| U11 | Marco de lámina | estilos | Retos, briefings | tokens | MVP | 5 columnas | CSS | — |
-| U12 | Iconos (§2.4) | 2D SVG | Todo | `currentColor` | MVP | 20 y 24 | sprite `<symbol>` | ≤ 15 KB todo el juego |
-| U13 | Pestillos de la cámara (15, con concepto grabado) | 2D SVG gen. | Portada (progreso global), cámara final | tokens | MVP | 18×60 cada uno | SVG en línea | ≤ 4 KB |
-| U14 | Llavero: llave en bruto, tallada, pulida, oxidada | 2D SVG | Plano, Cuaderno | tokens (óxido = herrumbre decorativa) | MVP | 32×48 | `<symbol>` ×4 | ≤ 3 KB |
-| U15 | Disco de parada con anillo de segmentos | 2D SVG gen. | Plano de la Línea 1 | tokens | MVP | 40×40 | SVG en línea | ≤ 1 KB |
-| U16 | Plano esquemático de la Línea 1 (con `<a>` real por parada) | 2D SVG | Selector de distrito | tokens | MVP | 1200×700 | SVG en línea | ≤ 18 KB |
-| U17 | Superposición de luz de sodio de la apertura | CSS (degradado radial) | Apertura | noche: sodio; día: cálida suave | MVP | pantalla completa | CSS | — |
-| U18 | Ornamento fileteado (esquinas, volutas) | 2D SVG | Solo portada, estuche de insignias, marco de la apertura | tokens | 1.0 | 96×96 por esquina | SVG | ≤ 6 KB |
+| ART-U01 | Placa de latón con tornillos y chaflán (también la placa pequeña «Versión temprana 0.1» de la portada, canon K108) | 2D SVG (9 zonas) | Cabeceras (`h1`/`h2`) | tokens | MVP | ancho libre × 48–64 | SVG en CSS `border-image` o componente | ≤ 2 KB |
+| ART-U02 | Botones: latón, esmalte, texto | estilos + textura SVG | Todas las pantallas | tokens | MVP | alto 44–48 | CSS | — |
+| ART-U03 | Interruptor de baquelita | 2D SVG | Ajustes | tokens | MVP | 52×28 | SVG en línea | ≤ 1,5 KB |
+| ART-U04 | Regulador (mando de radio) | 2D SVG | Ajustes (volumen, texto) | tokens | MVP | ancho libre × 44 | SVG + `<input type=range>` | ≤ 2 KB |
+| ART-U05 | **Dial** (2 a 6 posiciones; 100 marcas; números reales) | 2D SVG | Reto, portada, apertura | tokens de material + tinte de luz por modo | MVP | 140×140 en el reto; 133×133 sobre la caja de 480×600 | SVG en línea (componente) | ≤ 4 KB [medido: 5,8 KB sin comprimir] |
+| ART-U06 | Ruedas de combinación (3 a 6) | 2D SVG gen. | Reto, apertura | tokens | MVP | 150×34 | SVG en línea | ≤ 2 KB |
+| ART-U07 | Pilotos (apagado, verde, ámbar, rojo; forma propia cada uno) | 2D SVG | HUD, alarmas, compilando | tokens | MVP | 16×16 a 24×24 | `<symbol>` | ≤ 1 KB |
+| ART-U08 | Etiqueta de equipaje (ayuda y glosario) | 2D SVG + estilos | Términos del glosario | tokens | MVP | libre | CSS `clip-path` + SVG del ojal | ≤ 1 KB |
+| ART-U09 | Ficha del Escribano | estilos + textura de papel X03 | Resultado de compilar | tokens | MVP | 560 de ancho | CSS | — |
+| ART-U10 | Ventanilla de código | estilos | Retos | tokens | MVP | 7 columnas | CSS | — |
+| ART-U11 | Marco de lámina | estilos | Retos, el plan del Jefe | tokens | MVP | 5 columnas | CSS | — |
+| ART-U12 | Iconos (§2.4) | 2D SVG | Todo | `currentColor` | MVP | 20 y 24 | sprite `<symbol>` | ≤ 15 KB todo el juego |
+| ART-U13 | Pestillos de la cámara (15, con concepto grabado) | 2D SVG gen. | Portada (progreso global), cámara final | tokens | MVP | 18×60 cada uno | SVG en línea | ≤ 4 KB |
+| ART-U14 | Llavero: 4 tallas (en bruto, tallada con 1 a 3 dientes, pulida, consolidada) × 3 óxidos (leve, medio, fuerte), más la marca «estuvo pulida» (canon K66) | 2D SVG | Llavero, plano, Cuaderno | tokens (óxido = herrumbre decorativa con textura granulada; siempre con texto) | Alfa (el llavero llega en H2) | 32×48 | `<symbol>` por talla, capas de óxido y marca | ≤ 3 KB |
+| ART-U15 | Disco de parada con anillo de segmentos (también el estado «Sin servicio todavía»: contorno discontinuo y tablilla colgada con una raya, canon K109; y el estado «Convalidada»: disco sin rellenar con el sello IC71 al lado [usuario FP13, regla 4]) | 2D SVG gen. | Plano de la Línea 1 | tokens | MVP | 40×40 | SVG en línea | ≤ 1 KB |
+| ART-U16 | Plano esquemático de la Línea 1 (con `<a>` real por parada) | 2D SVG | Selector de distrito | tokens | MVP | 1200×700 | SVG en línea | ≤ 18 KB |
+| ART-U17 | Superposición de luz de sodio de la apertura | CSS (degradado radial) | Apertura | noche: sodio; día: cálida suave | MVP | pantalla completa | CSS | — |
+| ART-U18 | Ornamento fileteado (esquinas, volutas) | 2D SVG | Solo portada, estuche de insignias, marco de la apertura | tokens | 1.0 | 96×96 por esquina | SVG | ≤ 6 KB |
 
 ### 2.4 Iconos: juego completo
 
@@ -190,7 +201,7 @@ prueba (marcados ✓ en la columna «Prueba»).
 | IC05 | `taquilla` | Puerta de taquilla con número | Montículo | MVP | |
 | IC06 | `taquilla-abierta` | Taquilla abierta vacía | Liberado (*drop*) | MVP | |
 | IC07 | `fotocopia` | Dos hojas desplazadas | `Copy` | MVP | |
-| IC08 | `duplicado` | Llave con signo de reloj | `clone()` | MVP | |
+| IC08 | `taquilla-gemela` | Dos taquillas y un relojito, sin llave («encargar una taquilla gemela», canon K84) | `clone()` | MVP | |
 | IC09 | `sello` | Sello de goma | Sellos «Movido», «Conforme», «Simplificado» | MVP | |
 | IC10 | `maletin` | Maletín | Ejecutable, botín | MVP | |
 | IC11 | `sobre` | Sobre cerrado | `Option` (apartado) | 1.0 | |
@@ -198,17 +209,17 @@ prueba (marcados ✓ en la columna «Prueba»).
 | IC13 | `dial` | Dial con cuatro marcas | Selector de respuesta | MVP | ✓ |
 | IC14 | `rueda` | Rueda de combinación con muesca | Progreso de caja | MVP | |
 | IC15 | `pestillo` | Pestillo con pasador | Progreso global | MVP | |
-| IC16 | `manivela` | Rueda de tres radios | «Girar la manivela» (apertura y paso a paso) | MVP | ✓ |
+| IC16 | `manivela` | Rueda de tres radios | «Girar la manivela» (apertura) y «Paso adelante» (lámina); canon K55 | MVP | ✓ |
 | IC17 | `paso-atras` | Flecha corta a la izquierda sobre trinquete | Lámina | MVP | |
 | IC18 | `paso-adelante` | Flecha corta a la derecha sobre trinquete | Lámina | MVP | |
 | IC19 | `hasta-el-final` | Doble flecha con tope | Lámina | MVP | |
 | IC20 | `al-principio` | Doble flecha con tope a la izquierda | Lámina | MVP | |
-| IC21 | `reproducir` / `pausar` | Triángulo / dos barras | Lámina en automático | 1.0 | |
+| IC21 | `reproducir` / `pausar` | Triángulo / dos barras | Lámina que avanza sola (ajuste «Láminas: Avanzan solas») | 1.0 | |
 | IC22 | `ver-como-tabla` | Rejilla de 3×3 | Lámina accesible | MVP | |
 | IC23 | `estetoscopio` | Estetoscopio | Pista 1 | MVP | |
-| IC24 | `rayos-x` *o* `linterna` | Placa de rayos X / linterna | Pista 2 (**pendiente de nombre**, §1.2) | MVP | |
-| IC25 | `chuleta` *o* `ganzua` | Papel doblado / ganzúa | Pista 3 (**pendiente de nombre**) | MVP | |
-| IC26 | `silenciador` | Silenciador | Segundo intento sin alarma | MVP | |
+| IC24 | `rayos-x` | Placa de rayos X | Pista 2 (canon K02: sin la alternativa de la linterna, que es solo de la inspectora) | MVP | |
+| IC25 | `chuleta` | Papel doblado | Pista 3 (canon K02) | MVP | |
+| IC26 | `silenciador` | Silenciador | Silenciador: si la combinación falla, no se enciende piloto (canon K30) | MVP | |
 | IC27 | `lupa` | Lupa | Ver el mensaje original de `rustc` | MVP | |
 | IC28 | `libro` | Libro abierto | Enlace al Libro | MVP | |
 | IC29 | `enlace-externo` | Cuadro con flecha saliente | Playground, Libro en otra pestaña | MVP | |
@@ -227,7 +238,7 @@ prueba (marcados ✓ en la columna «Prueba»).
 | IC42 | `ajustes` | Engranaje | Ajustes | MVP | |
 | IC43 | `luna` | Luna creciente | Modo noche | MVP | ✓ |
 | IC44 | `sol` | Sol | Modo día | MVP | ✓ |
-| IC45 | `automatico` | Mitad luna, mitad sol | Modo automático | MVP | |
+| IC45 | `como-el-sistema` | Mitad luna, mitad sol | Modo de color «Como el sistema» (canon K54) | MVP | |
 | IC46 | `altavoz` / `altavoz-silencio` | Altavoz con ondas / tachado | Sonido | MVP | |
 | IC47 | `nota-musical` | Corchea | Música | MVP | |
 | IC48 | `subtitulos` | Rectángulo con dos líneas | Subtítulos de sonido | MVP | |
@@ -243,7 +254,7 @@ prueba (marcados ✓ en la columna «Prueba»).
 | IC58 | `exito` | ✓ en círculo | Semántico: éxito | MVP | |
 | IC59 | `error` | ✕ en octógono | Semántico: error | MVP | |
 | IC60 | `candado-cerrado` / `candado-abierto` | Candado | Parada bloqueada / abierta | MVP | |
-| IC61 | `reiniciar` | Flecha circular | «Volver a intentarlo» | MVP | |
+| IC61 | `reiniciar` | Flecha circular | «Volver a intentarlo» (solo en la última rueda de una caja) | MVP | |
 | IC62 | `exportar` / `importar` | Caja con flecha que sale / entra | Tus datos | MVP | |
 | IC63 | `borrar` | Papelera de oficina | «Borrar mi progreso» | MVP | |
 | IC64 | `copiar` | Dos hojas | Copiar código | 1.0 | |
@@ -253,6 +264,10 @@ prueba (marcados ✓ en la columna «Prueba»).
 | IC68 | `taller` | Banco de trabajo | Taller (escritorio) | 1.0 | |
 | IC69 | `ferro` | Silueta del cangrejo | Ayudas de Ferro | 1.0 | |
 | IC70 | `oxido` | Llave con manchas | Llave que pide repaso | 1.0 | |
+| IC71 | `sello-convalidada` | Sello redondo de latón con borde de cuentas y una ✓ grabada en el centro; se distingue de `exito` (IC58) por la forma, no solo por el color | Plano (P05) y ficha de distrito (P06): parada «Convalidada» con la prueba de acceso, junto al disco sin rellenar [usuario FP13, regla 4] | Alfa | |
+
+Falta un icono para «Según la hora», el cuarto valor del modo de color (canon K54): se propone un
+reloj de estación con media luna y medio sol.
 
 ### 2.5 Láminas didácticas (D)
 
@@ -264,23 +279,23 @@ dibuja a mano en Inkscape son las **piezas** (la llave, el pase, el sello), que 
 
 | Id | Recurso | Tipo | Dónde | Día/noche | Prior. | Peso obj. |
 |---|---|---|---|---|---|---|
-| D01 | Bandeja y casilleros por tipo (sellado, con tapa, tapado) | 2D SVG gen. | p01–p05 | tokens | MVP | código |
-| D02 | Consigna: taquillas ocupada, vacía, vaciándose | 2D SVG gen. | p05, p06, p10 | tokens | MVP | código |
-| D03 | Llave patentada con chapa (dirección, ocupado, capacidad) | 2D SVG (pieza) | p05+ | tokens | MVP | ≤ 1,5 KB |
-| D04 | Pase de visita y pase de obra | 2D SVG (pieza) | p06+ | tokens | MVP | ≤ 2 KB |
-| D05 | Sellos «Movido», «Conforme», «Simplificado» | 2D SVG (pieza, texto real) | Todo | tokens | MVP | ≤ 2 KB |
-| D06 | Cintas de tiempo e hilos de latón | 2D SVG gen. | p06, p13 | tokens | 1.0 | código |
-| D07 | Selector rotativo y rampas clasificadoras | 2D SVG gen. | p08 | tokens | 1.0 | código |
-| D08 | Apartado de correos y telegrama | 2D SVG (pieza) | p08, p11 | tokens | 1.0 | ≤ 3 KB |
-| D09 | Cinta de teletipo UTF-8 | 2D SVG gen. | p06b, p10 | tokens | 1.0 | código |
-| D10 | Estante extensible (mudanza animada) | 2D SVG gen. | p10 | tokens | 1.0 | código |
-| D11 | Guardarropa con resguardos | 2D SVG gen. | p10 | tokens | 1.0 | código |
-| D12 | Insignias de gremio y molde ajustable | 2D SVG (pieza) | p12 | tokens | 1.0 | ≤ 3 KB |
-| D13 | Cinta transportadora y navaja con bolsillo | 2D SVG gen. | p15 | tokens | 1.0 | código |
-| D14 | Organigrama del Ayuntamiento | 2D SVG gen. | p09 | tokens | 1.0 | código |
-| D15 | Maqueta de ensayos (verde, rojo) | 2D SVG | p14 | tokens | 1.0 | ≤ 3 KB |
-| D16 | Máquina del Escribano (capítulo 0: hoja, máquina, pantalla) | 2D SVG + piezas | p00 | tokens | MVP | ≤ 6 KB |
-| D17 | Linterna de la inspectora (cono sobre la línea del pánico) | 2D SVG | Pánicos | tokens | MVP | ≤ 1 KB |
+| ART-D01 | Bandeja y casilleros por tipo (sellado, con tapa, tapado) | 2D SVG gen. | p01–p05 | tokens | MVP | código |
+| ART-D02 | Consigna: taquillas ocupada, vacía, vaciándose | 2D SVG gen. | p05, p06, p10 | tokens | Alfa | código |
+| ART-D03 | Llave patentada con chapa (dirección, ocupado, capacidad) | 2D SVG (pieza) | p05+ | tokens | Alfa | ≤ 1,5 KB |
+| ART-D04 | Pase de visita y pase de obra | 2D SVG (pieza) | p06+ | tokens | Alfa | ≤ 2 KB |
+| ART-D05 | Sellos «Movido», «Conforme», «Simplificado» | 2D SVG (pieza, texto real) | Todo | tokens | MVP | ≤ 2 KB |
+| ART-D06 | Cintas de tiempo e hilos de latón | 2D SVG gen. | p06, p13 | tokens | Alfa (cintas); 1.0 (hilos) | código |
+| ART-D07 | Selector rotativo y rampas clasificadoras | 2D SVG gen. | p08 | tokens | 1.0 | código |
+| ART-D08 | Apartado de correos y telegrama | 2D SVG (pieza) | p08, p11 | tokens | 1.0 | ≤ 3 KB |
+| ART-D09 | Cinta de teletipo UTF-8 | 2D SVG gen. | p06b, p10 | tokens | Alfa | código |
+| ART-D10 | Estante extensible (mudanza animada) | 2D SVG gen. | p10 | tokens | 1.0 | código |
+| ART-D11 | Guardarropa con resguardos | 2D SVG gen. | p10 | tokens | 1.0 | código |
+| ART-D12 | Insignias de gremio y molde ajustable | 2D SVG (pieza) | p12 | tokens | 1.0 | ≤ 3 KB |
+| ART-D13 | Cinta transportadora y navaja con bolsillo | 2D SVG gen. | p15 | tokens | 1.0 | código |
+| ART-D14 | Organigrama del Ayuntamiento | 2D SVG gen. | p09 | tokens | 1.0 | código |
+| ART-D15 | Maqueta de ensayos (verde, rojo) | 2D SVG | p14 | tokens | 1.0 | ≤ 3 KB |
+| ART-D16 | Máquina del Escribano (capítulo 0: hoja, máquina, pantalla) | 2D SVG + piezas | p00 | tokens | MVP | ≤ 6 KB |
+| ART-D17 | Cono de linterna de la inspectora (sobre la línea del pánico) | 2D SVG | Pánicos | tokens | MVP | ≤ 1 KB |
 
 ### 2.6 Personajes (P)
 
@@ -290,45 +305,47 @@ ventana. Contorno de 2,5 px a 1x. Grano de papel con la textura X03 en `mix-blen
 
 | Id | Personaje | Piezas | Dónde | Día/noche | Prior. | Tamaño obj. | Formato | Peso obj. |
 |---|---|---|---|---|---|---|---|---|
-| P01 | El Jefe | Busto × 6 expresiones; cuerpo entero (giro final) | Briefings, giro | tokens por capa | MVP | 200×240 (busto); 360×720 | SVG por expresión, cargado por parada | ≤ 14 KB por expresión |
-| P02 | Reme | Busto × 6 | Diálogos | tokens | MVP | 200×240 | SVG | ≤ 14 KB |
-| P03 | El Tuerto y su carrito | Busto × 6 + carrito | Pistas | tokens | MVP | 200×240 | SVG | ≤ 16 KB |
-| P04 | El Escribano (o el Perito) | Busto en el ventanuco: leyendo, aprobando, rechazando | Ficha | tokens | MVP | 120×120 | SVG | ≤ 10 KB |
-| P05 | El Palanca | 6 | Desastres | tokens | 1.0 | 200×240 | SVG | ≤ 14 KB |
-| P06 | Inspectora Montero | 6 + cono de linterna | Pánicos | tokens | 1.0 | 200×240 | SVG | ≤ 14 KB |
-| P07 | Jugador | 3 siluetas, pañuelo de color a elegir | Diálogos, epílogo | tokens (pañuelo = variable CSS) | MVP | 200×240 | SVG | ≤ 8 KB |
-| P08 | Ferro (cangrejo de cuerda) | Sprites: andar de lado 8, señalar 4, celebrar 6 | Señalar en láminas | 2 renders | MVP | 96×72 | Hoja AVIF + WebP con alfa (6×3 fotogramas a 2x = 1152×432) | ≤ 40 KB por modo |
+| ART-P01 | El Jefe | Busto × 6 expresiones; cuerpo entero (giro final) | El plan del Jefe, giro | tokens por capa | MVP | 200×240 (busto); 360×720 | SVG por expresión, cargado por parada | ≤ 14 KB por expresión |
+| ART-P02 | Reme | Busto × 6 | Diálogos | tokens | MVP | 200×240 | SVG | ≤ 14 KB |
+| ART-P03 | El Tuerto y su carrito | Busto × 6 + carrito | Pistas | tokens | MVP | 200×240 | SVG | ≤ 16 KB |
+| ART-P04 | El Escribano | Busto en el ventanuco: leyendo, aprobando, rechazando | Ficha | tokens | MVP | 120×120 | SVG | ≤ 10 KB |
+| ART-P05 | El Palanca | 6 | Desastres | tokens | MVP (2 expresiones; canon K77); 6 en la 1.0 | 200×240 | SVG | ≤ 14 KB |
+| ART-P06 | Inspectora Montero | 6 + cono de linterna | Pánicos | tokens | MVP (2 expresiones; canon K77); 6 en la 1.0 | 200×240 | SVG | ≤ 14 KB |
+| ART-P07 | Jugador | 3 siluetas, pañuelo de color (4 lisos al empezar: latón, granate, azul telégrafo y cardenillo; los demás por rango o en el mercado, canon K12) | Diálogos, epílogo | tokens (pañuelo = variable CSS) | MVP | 200×240 | SVG | ≤ 8 KB |
+| ART-P08 | Ferro (cangrejo de cuerda) | Sprites: andar de lado 8, señalar 4, celebrar 6 | Señalar en láminas | 2 renders | MVP | 96×72 | Hoja AVIF + WebP con alfa (6×3 fotogramas a 2x = 1152×432) | ≤ 40 KB por modo |
 
 ### 2.7 Insignias (I)
 
 | Id | Recurso | Tipo | Dónde | Día/noche | Prior. | Tamaño obj. | Formato | Peso obj. |
 |---|---|---|---|---|---|---|---|---|
-| I01 | Insignia esmaltada (*cloisonné*): plantilla con 4 metales (hierro, latón, plata, pan de oro) y estado «bloqueada» (hueco con silueta) | 2D SVG | Estuche, avisos | tokens (metal = clase) | MVP: 10; 1.0: 40 | 64×64 en el estuche, 96×96 en el aviso | Un SVG por insignia con el dibujo central; el marco y el metal los pone el componente | ≤ 3 KB por insignia |
-| I02 | Estuche de terciopelo (fondo del estuche) | 3D render | Pantalla de insignias | 2 renders | 1.0 | 1200×420 | AVIF + WebP | ≤ 60 KB |
+| ART-I01 | Insignia esmaltada (*cloisonné*): plantilla con 4 metales (hierro, latón, plata, pan de oro), cada uno con su **marca en el aro** (liso, un filete, moleteado, doble filete con estrella; canon K104), 3 formas (escudo, círculo, rombo) y los estados bloqueada (hueco con silueta), secreta, con progreso y conseguida | 2D SVG | Estuche, avisos | tokens (metal = clase) | MVP: 12; alfa: 40; 1.0: 118 (canon K47 y d.11) | 64×64 en el estuche, 96×96 en el aviso | Un SVG por insignia con el dibujo central; el marco, el metal y la marca los pone el componente | ≤ 3 KB por insignia |
+| ART-I02 | Estuche de terciopelo (fondo del estuche) | 3D render | Pantalla de insignias | 2 renders | 1.0 | 1200×420 | AVIF + WebP | ≤ 60 KB |
 
-La lista nominal de las 40 insignias la fija la sección de progreso; la dirección creativa §9.4
-tiene las 12 primeras.
+El catálogo nominal es el de `sistemas-de-juego.md` §6: 118 insignias con su metal y su forma
+(canon d.11 y K78). Hacen falta **118 dibujos centrales** para la 1.0, de ≤ 3 KB cada uno (canon
+K47); la dirección creativa §9.4 tiene ejemplos. El jugador ve el metal, nunca un porcentaje de
+jugadores (canon K112).
 
 ### 2.8 Objetos y escenas 3D (T)
 
 | Id | Recurso | Tipo | Dónde | Día/noche | Prior. | Tamaño obj. | Formato final | Peso obj. |
 |---|---|---|---|---|---|---|---|---|
-| T01 | Puerta de la cámara del Banco Central, 15 pestillos en capas | 3D capas (Cycles) | Portada, cámara final | 2 renders | MVP | 1440×900 (portada, a sangre) | AVIF 10 bits + WebP; pestillos como capas sueltas con alfa | ≤ 110 KB (2x) + ≤ 25 KB pestillos |
-| T02 | **Caja fuerte** frontal sin dial (capa de interfaz) | 3D render (EEVEE) | Retos, apertura | 2 renders | MVP | 480×600 | AVIF + WebP con alfa | ≤ 25 KB (2x) [medido: 19 KB] |
-| T03 | Hucha, caja de distrito y cámara de banco (frontales sin dial) | 3D render | Retos | 2 renders | 1.0 | 360×450 (hucha), 480×600, 560×700 | AVIF + WebP con alfa | ≤ 30 KB cada una |
-| T04 | Cerradura de cristal en corte: fondo, cerca, pestillos (ruedas en SVG) | 3D capas | Reto (ruedas), apertura (cerca y pestillos) | 2 renders | MVP | 360×360 | AVIF + WebP con alfa por capa | ≤ 60 KB el juego de capas |
-| T05 | Fondos de briefing | ver §2.9 | | | | | | |
-| T06 | Ciudad de Herrumbre en axonometría + capa de ventanas encendidas + polígonos de ventanas por parada | 3D render (Cycles) + JSON | Vista «Ciudad» del plano | 2 renders | 1.0 | 1600×1000 | AVIF 10 bits; polígonos en `ventanas.json` (proyectados por script) | ≤ 250 KB (2x) + ≤ 15 KB JSON |
-| T07 | Estuche de terciopelo | 3D render | = I02 | | | | | |
-| T08 | Kit modular de ciudad (fachadas, farolas, tranvía, grúa, casetas) | `.blend` | Fuente de T05 y T06 | — | 1.0 | — | `.blend` en Git LFS | — |
-| T09 | Modelo de Ferro con esqueleto | `.blend` | Fuente de P08 | — | MVP | — | `.blend` | — |
-| T10 | Taller interactivo (cerradura de cristal en tiempo real) | glTF | Opcional | tokens leídos con `getComputedStyle` | Exp. | — | `.glb` con Draco o meshopt (`gltf-transform`) | ≤ 1,5 MB (arquitectura §4.11) |
-| T11 | Interior de la cámara final: el taller de Ferrán (giro) | 3D render (Cycles) | Giro final | noche | 1.0 | 1440×900 | AVIF 10 bits | ≤ 110 KB |
-| T12 | Objetos de botín y recompensa (lingotes, lupa de tasador, martillo de subastas, carné de la banda) | 3D render | Fichas de resumen | neutro (luz de vitrina) | 1.0 | 160×160 | AVIF + WebP con alfa | ≤ 8 KB cada uno |
+| ART-T01 | Puerta de la cámara del Banco Central, 15 pestillos en capas | 3D capas (Cycles) | Portada, cámara final | 2 renders | MVP | 1440×900 (portada, a sangre) | AVIF 10 bits + WebP; pestillos como capas sueltas con alfa | ≤ 110 KB (2x) + ≤ 25 KB pestillos |
+| ART-T02 | **Caja fuerte** frontal sin dial (capa de interfaz) | 3D render (EEVEE) | Retos, apertura | 2 renders | MVP | 480×600 | AVIF + WebP con alfa | ≤ 25 KB (2x) [medido: 19 KB] |
+| ART-T03 | Hucha, caja de distrito y cámara de banco (frontales sin dial) | 3D render | Retos | 2 renders | 1.0 | 360×450 (hucha), 480×600, 560×700 | AVIF + WebP con alfa | ≤ 30 KB cada una |
+| ART-T04 | Cerradura de cristal en corte: fondo, cerca, pestillos (ruedas en SVG) | 3D capas | Reto (ruedas), apertura (cerca y pestillos) | 2 renders | MVP | 360×360 | AVIF + WebP con alfa por capa | ≤ 60 KB el juego de capas |
+| ART-T05 | Fondos del plan del Jefe (ids `F`) | ver §2.9 | | | | | | |
+| ART-T06 | Ciudad de Herrumbre en axonometría + capa de ventanas encendidas + polígonos de ventanas por parada | 3D render (Cycles) + JSON | Vista «Ciudad» del plano | 2 renders | 1.0 | 1600×1000 | AVIF 10 bits; polígonos en `ventanas.json` (proyectados por script) | ≤ 250 KB (2x) + ≤ 15 KB JSON |
+| ART-T07 | Estuche de terciopelo | 3D render | = ART-I02 | | | | | |
+| ART-T08 | Kit modular de ciudad (fachadas, farolas, tranvía, grúa, casetas) | `.blend` | Fuente de ART-T05 y ART-T06 | — | 1.0 | — | `.blend` en Git LFS | — |
+| ART-T09 | Modelo de Ferro con esqueleto | `.blend` | Fuente de ART-P08 | — | MVP | — | `.blend` | — |
+| ART-T10 | Taller interactivo (cerradura de cristal en tiempo real) | glTF | Opcional | tokens leídos con `getComputedStyle` | Exp. | — | `.glb` con Draco o meshopt (`gltf-transform`) | ≤ 1,5 MB (arquitectura §4.11) |
+| ART-T11 | Interior de la cámara final: el taller de Ferrán (giro) | 3D render (Cycles) | Giro final | noche | 1.0 | 1440×900 | AVIF 10 bits | ≤ 110 KB |
+| ART-T12 | Objetos de botín y recompensa (lingotes, lupa de tasador, martillo de subastas, carné de la banda) | 3D render | Fichas de resumen | neutro (luz de vitrina) | 1.0 | 160×160 | AVIF + WebP con alfa | ≤ 8 KB cada uno |
 
-### 2.9 Fondos de briefing por parada (F)
+### 2.9 Fondos del plan del Jefe por parada (F)
 
-Se ven **desenfocados al 30 %** detrás del briefing (dirección creativa §4.3.3), así que no
+Se ven **desenfocados al 30 %** detrás del plan del Jefe (dirección creativa §4.3.3), así que no
 necesitan 2x: se sirven a 1280×720 y el navegador los escala. Dos capas para el paralaje suave
 (fondo opaco y primer plano con alfa). Profundidad de campo de miniatura en la cámara, no en CSS
 (el desenfoque de CSS sobre una imagen grande es caro en móviles).
@@ -337,12 +354,12 @@ necesitan 2x: se sirven a 1280×720 y el navegador los escala. Dos capas para el
 |---|---|---|---|---|---|---|
 | F00 | Estación del Norte | Marquesina, consigna, reloj de andén, vapor | Farolas de sodio, lluvia | Luz gris de estación | MVP | ≤ 70 KB |
 | F01 | Barrio de los Casilleros | Oficina de apartados, casilleros con etiqueta | Ventana de la oficina | Sol nublado | MVP | ≤ 70 KB |
-| F02 | Mercado de Pesos y Medidas | Puestos cerrados, básculas, toldos | Bombillas de feria | Mañana de mercado | 1.0 | ≤ 70 KB |
-| F03 | Calle de los Oficios | Relojería, sastrería, cerrajería | Escaparates | Mediodía | 1.0 | ≤ 70 KB |
-| F04 | Cocheras del Tranvía | Agujas, vía circular, tranvías | Arcos eléctricos azules + sodio | Lucernario | 1.0 | ≤ 70 KB |
-| F05 | El Puerto | Consigna del muelle, grúas, niebla | Farolas, faro | Niebla blanca | MVP | ≤ 70 KB |
-| F06a | Archivo: ventanillas de consulta | Ventanillas, ficheros | Lámparas verdes de mesa | Ventanales | 1.0 | ≤ 70 KB |
-| F06b | Archivo: sala de lectura | Atriles, teletipo | Lámparas | Ventanales | 1.0 | ≤ 70 KB |
+| F02 | Mercado de Pesos y Medidas | Puestos cerrados, básculas, toldos | Bombillas de feria | Mañana de mercado | MVP (canon K77) | ≤ 70 KB |
+| F03 | Calle de los Oficios | Relojería La Puntual, sastrería, cerrajería | Escaparates | Mediodía | Alfa | ≤ 70 KB |
+| F04 | Cocheras del Tranvía | Agujas, vía circular, tranvías | Arcos eléctricos azules + sodio | Lucernario | Alfa | ≤ 70 KB |
+| F05 | El Puerto | Consigna del muelle, grúas, niebla | Farolas, faro | Niebla blanca | Alfa (canon K77) | ≤ 70 KB |
+| F06a | Archivo Municipal: sala «Ventanillas de consulta» | Ventanillas, ficheros | Lámparas verdes de mesa | Ventanales | Alfa | ≤ 70 KB |
+| F06b | Archivo Municipal: «Sala de recortes» (canon K10) | Mesas de recortes de prensa, tijeras, teletipo | Lámparas | Ventanales | Alfa | ≤ 70 KB |
 | F07 | La Jefatura | Sala de fichas, máquinas de escribir | Flexos | Persianas | 1.0 | ≤ 70 KB |
 | F08 | Casino Oriente | Ruleta, lámparas de araña | Lámparas cálidas | Cerrado de día, persianas | 1.0 | ≤ 70 KB |
 | F09 | El Ayuntamiento | Escalera monumental, ventanillas | Apliques | Cúpula | 1.0 | ≤ 70 KB |
@@ -355,18 +372,19 @@ necesitan 2x: se sirven a 1280×720 y el navegador los escala. Dos capas para el
 | Fbanco | Banco Central (vestíbulo) | Mármol, ventanillas, cámara al fondo | Luz de emergencia | Lucernario | 1.0 | ≤ 70 KB |
 | Fepi | Epílogo: la nueva cámara de la ciudad | Tu cerradura instalada | Amanecer | — | 1.0 | ≤ 70 KB |
 
-El MVP de la dirección creativa pide F00, F01 y F05 (más T01, T02, T04 y T09).
+El MVP, paradas 0 a 2 [usuario U03], pide F00, F01 y F02 (más ART-T01, ART-T02, ART-T04 y ART-T09); F05
+pasa a la alfa con el resto de las paradas 3 a 6 (canon K77 y c.2).
 
 ### 2.10 Secuencias (S)
 
 | Id | Recurso | Fotogramas | Dónde | Día/noche | Prior. | Tamaño obj. | Formato final | Peso obj. (2x, un modo) |
 |---|---|---|---|---|---|---|---|---|
-| S01 | Apertura de la caja fuerte | 24 a 30 fps; corta = 1 a 5 | Caja del distrito (completa) y cajas normales (corta) | 2 renders | MVP | 480×600 | Una imagen por fotograma, AVIF + WebP con alfa | ≤ 500 KB [medido: 493 KB AVIF] |
-| S02 | Apertura de la hucha | 16 | Cajas pequeñas | 2 renders | 1.0 | 360×450 | Igual | ≤ 220 KB |
-| S03 | Apertura de la cámara de banco | 24 | Caja de distrito avanzada | 2 renders | 1.0 | 560×700 | Igual | ≤ 650 KB |
-| S04 | Cámara final: 15 pestillos + puerta redonda | 36 | Banco Central | noche | 1.0 | 1440×900 (escena) | Igual | ≤ 1,4 MB (solo una vez en el juego) |
-| S05 | Ferro: andar, señalar, celebrar | 18 | Láminas | 2 renders | MVP | 96×72 | Hoja de sprites (pequeña: 0,5 Mpx) | ≤ 40 KB |
-| S06 | Brillo de la insignia (un destello) | 8 | Aviso de insignia | neutro | 1.0 | 96×96 | Hoja de sprites o CSS | ≤ 12 KB |
+| ART-S01 | Apertura de la caja fuerte | 24 a 30 fps; corta = 1 a 5 | Caja del distrito (completa) y cajas normales (corta) | 2 renders | MVP | 480×600 | Una imagen por fotograma, AVIF + WebP con alfa | ≤ 500 KB [medido: 493 KB AVIF] |
+| ART-S02 | Apertura de la hucha | 16 | Cajas pequeñas | 2 renders | 1.0 | 360×450 | Igual | ≤ 220 KB |
+| ART-S03 | Apertura de la cámara de banco | 24 | Caja de distrito avanzada | 2 renders | 1.0 | 560×700 | Igual | ≤ 650 KB |
+| ART-S04 | Cámara final: 15 pestillos + puerta redonda | 36 | Banco Central | noche | 1.0 | 1440×900 (escena) | Igual | ≤ 1,4 MB (solo una vez en el juego) |
+| ART-S05 | Ferro: andar, señalar, celebrar | 18 | Láminas | 2 renders | MVP | 96×72 | Hoja de sprites (pequeña: 0,5 Mpx) | ≤ 40 KB |
+| ART-S06 | Brillo de la insignia (un destello) | 8 | Aviso de insignia | neutro | 1.0 | 96×96 | Hoja de sprites o CSS | ≤ 12 KB |
 
 ### 2.11 Texturas (X)
 
@@ -392,11 +410,11 @@ Todas se desactivan con «Contraste alto» y ninguna toca el código (dirección
 
 | Bloque | Archivos publicados (aprox.) | Peso si se visita todo, un modo |
 |---|---|---|
-| Identidad, interfaz, iconos, láminas, retratos, insignias (SVG) | ≈ 180 | ≈ 0,6 MB |
-| Renders fijos (T, F, I02) | ≈ 70 × 2 formatos × 2 modos | ≈ 2,3 MB |
-| Secuencias (S) | 4 cajas × 24–36 fotogramas × 2 formatos × 2 escalas × 2 modos ≈ 820 | ≈ 2,9 MB |
+| Identidad, interfaz, iconos, láminas, retratos, insignias (SVG) | ≈ 260, con los 118 dibujos de insignias (antes ≈ 180, con 40; canon K47) | ≈ 0,8 MB [cálculo] |
+| Renders fijos (ART-T, F, ART-I02) | ≈ 70 × 2 formatos × 2 modos | ≈ 2,3 MB |
+| Secuencias (ART-S) | 4 cajas × 24–36 fotogramas × 2 formatos × 2 escalas × 2 modos ≈ 820 | ≈ 2,9 MB |
 | Audio | ≈ 120 (Opus y AAC) | ≈ 21 MB |
-| **Total** | **≈ 1500** | **≈ 27 MB** (sin la interfaz ni el WASM) |
+| **Total** | **≈ 1600** | **≈ 27 MB** (sin la interfaz ni el WASM) |
 
 El audio es el 80 % del peso. Por eso el audio se carga después del arte, solo si el sonido está
 activado y nunca en la primera pantalla (§6).
@@ -440,7 +458,7 @@ arte/
 │  ├─ biblioteca/
 │  │  ├─ materiales_herrumbre.blend  # esmalte, latón, pan de oro, marfil, tinta, granate, nogal, cristal, hierro oxidado
 │  │  ├─ luces_herrumbre.blend       # colecciones luz_noche, luz_dia, luz_apertura + mundo con HDRI
-│  │  └─ camaras_herrumbre.blend     # cam_heroe, cam_frontal, cam_axonometrica, cam_briefing, cam_sprite
+│  │  └─ camaras_herrumbre.blend     # cam_heroe, cam_frontal, cam_axonometrica, cam_plan, cam_sprite
 │  ├─ cajas/       hucha.blend  caja_fuerte.blend  camara_banco.blend  camara_final.blend
 │  ├─ cerradura/   cerradura_cristal.blend
 │  ├─ personajes/  ferro.blend
@@ -544,7 +562,7 @@ Exposición: héroe +0,25 de noche y −0,35 de día; frontal −0,2 y −0,45.
 | `cam_heroe` | Perspectiva 50 mm | En (1,95; −4,30; 1,50) mirando a (0; 0; 0,76); `shift_x = −0,13` (el objeto queda a la derecha, deja sitio al menú de la portada) | Portada, imágenes para redes |
 | `cam_frontal` | Ortográfica | Escala 1,78 m en vertical; centro x = −0,07 (deja sitio a la puerta abierta) | Capas de interfaz y apertura: el dial SVG se alinea exacto |
 | `cam_axonometrica` | Ortográfica, 30° | — | Ciudad y plano ilustrado |
-| `cam_briefing` | Perspectiva 35 mm, f/1,4 de profundidad de campo | — | Fondos de briefing (efecto miniatura) |
+| `cam_plan` (en la prueba, `cam_briefing`) | Perspectiva 35 mm, f/1,4 de profundidad de campo | — | Fondos del plan del Jefe (efecto miniatura) |
 | `cam_sprite` | Ortográfica lateral | — | Ferro |
 
 **Anclajes exportados.** El script calcula la posición en píxeles de lo que la interfaz tiene que
@@ -687,15 +705,15 @@ Sin el *hash* en el nombre no se puede servir con caché de un año (§6.3).
 
 | Clase | 1x (px CSS) | 2x | Notas |
 |---|---|---|---|
-| Portada (T01) | 1440×900 | 2880×1800 | La única imagen grande; `fetchpriority="high"` |
-| Caja frontal (T02/T03) | 480×600 | 960×1200 | Medido: 9–19 KB en AVIF |
-| Apertura (S01) | 480×600 | 960×1200 | 2x solo si `devicePixelRatio ≥ 1,5` y memoria ≥ 4 GB (§3.13) |
-| Cerradura de cristal (T04) | 360×360 | 720×720 | Capas |
-| Fondos de briefing (F) | 1280×720 | — | Van desenfocados: no hace falta 2x |
-| Ciudad (T06) | 1600×1000 | 3200×2000 | Con zoom; 2x solo al ampliar |
-| Botín y recompensas (T12) | 160×160 | 320×320 | |
-| Ferro (S05) | 96×72 por fotograma | 192×144 | Hoja de 6×3 |
-| Imagen para redes (A03) | 1200×630 | — | JPEG |
+| Portada (ART-T01) | 1440×900 | 2880×1800 | La única imagen grande; `fetchpriority="high"` |
+| Caja frontal (ART-T02/ART-T03) | 480×600 | 960×1200 | Medido: 9–19 KB en AVIF |
+| Apertura (ART-S01) | 480×600 | 960×1200 | 2x solo si `devicePixelRatio ≥ 1,5` y memoria ≥ 4 GB (§3.13) |
+| Cerradura de cristal (ART-T04) | 360×360 | 720×720 | Capas |
+| Fondos del plan del Jefe (F) | 1280×720 | — | Van desenfocados: no hace falta 2x |
+| Ciudad (ART-T06) | 1600×1000 | 3200×2000 | Con zoom; 2x solo al ampliar |
+| Botín y recompensas (ART-T12) | 160×160 | 320×320 | |
+| Ferro (ART-S05) | 96×72 por fotograma | 192×144 | Hoja de 6×3 |
+| Imagen para redes (ART-A03) | 1200×630 | — | JPEG |
 
 Los renders se hacen siempre a 2x y el 1x se obtiene reduciendo con Lanczos (más limpio que
 renderizar dos veces y siempre idéntico en composición).
@@ -733,13 +751,13 @@ AVIF a calidad 62 no muestra diferencias visibles con el PNG a tamaño real
 (`cubic-bezier(0.5, 0, 0.1, 1)` de la dirección creativa §5.4; en la prueba, una aproximación por
 potencias) y la `luz_dentro` sube de 0 a 55 W. 24 fotogramas a 30 fps = 800 ms, que es el tramo de
 1300 a 2100 ms de la coreografía. Lo de antes (dial a cero, cerca, pestillos) se hace con SVG y
-capas de T04 movidas con `transform`; lo de después (luz cálida, monedas, insignia) con CSS.
+capas de ART-T04 movidas con `transform`; lo de después (luz cálida, monedas, insignia) con CSS.
 
 ```
  0 ms ─────── 400 ─────── 700 ──────────────── 1300 ────────────────── 2100 ───── 2600
- │ dial SVG:     │ cerca (T04,  │ pestillos (T04,     │ FOTOGRAMAS 01→24     │ monedas,
- │ 3 saltos      │ CSS 4 px)    │ CSS, 120 ms c/u)    │ (canvas) + luz sodio  │ insignia
- │ de trinquete  │              │                     │ (CSS radial)          │ (CSS)
+ │ dial SVG:     │ cerca        │ pestillos           │ FOTOGRAMAS 01→24     │ monedas,
+ │ 3 saltos      │ (ART-T04,    │ (ART-T04, CSS,      │ (canvas) + luz sodio  │ insignia
+ │ de trinquete  │ CSS 4 px)    │ 120 ms c/u)         │ (CSS radial)          │ (CSS)
  └ el dial SVG se oculta en el instante en que se pinta el fotograma 01, que ya trae
    el dial 3D en la misma posición (cero arriba)
 ```
@@ -782,7 +800,7 @@ WebP 1x 64 ms. En un móvil medio hay que suponer de 3 a 5 veces más [sin verif
 Esquema de reproducción:
 
 ```ts
-// app/src/lib/boveda/apertura.ts (esquema)
+// app/src/lib/caja/apertura.ts (esquema; sin «boveda» en el código, canon K73)
 export interface Secuencia { fps: number; urls: string[]; corta: number } // urls ya resueltas por formato y escala
 
 export async function preparar(seq: Secuencia, señal: AbortSignal): Promise<ImageBitmap[]> {
@@ -898,7 +916,7 @@ Todo muy por debajo del límite de 3 minutos por render. A este ritmo, los ≈ 7
 ┌──────────────── .escena (480×600 CSS) ─────────────────┐
 │ z0  <picture> capa frontal sin dial (AVIF/WebP, alfa)   │
 │ z1  <svg class="dial"> en (263,6; 239,3), 133×133       │  ← gira con --dial-angulo
-│ z2  ruedas y pestillos (T04 + SVG) solo en la apertura  │
+│ z2  ruedas y pestillos (ART-T04 + SVG), solo al abrir   │
 │ z3  <canvas> de la apertura (oculto hasta el fot. 01)   │
 │ z4  luz de sodio: degradado radial CSS, mezcla «screen» │
 └─────────────────────────────────────────────────────────┘
@@ -960,7 +978,7 @@ arte/svg/
 
 ```mermaid
 flowchart TB
-  T["tokens.toml"] --> CSS["tokens.css<br/>[data-tema=noche|dia]"]
+  T["tokens.toml"] --> CSS["tokens.css<br/>light-dark y color-scheme<br/>según data-tema=noche|dia"]
   CSS --> I["Iconos<br/>currentColor ← color del texto"]
   CSS --> O["Objetos (dial, placa, insignias)<br/>clase de material → var(--material)<br/>+ tinte de luz por modo"]
   CSS --> L["Láminas generadas<br/>fill/stroke = var(--mem-…) escritos por el componente"]
@@ -1152,12 +1170,12 @@ lo que el jugador oye cientos de veces (dial, ruedas): es lo que hará que el ju
 | SFX11 `escribano_lee` | Compilando | Grabación: reloj mecánico + plumilla, en bucle corto | — | Propia | bucle | 1 | [el Escribano lee] |
 | SFX12 `escribano_rechaza` | No compila / fallo | Grabación: máquina de escribir (carro + campanilla) | Candidatos 623435 «Typewriter bell.wav» (eZZin), 345955 «Typewriter bell & carriage reset» (knufds), 712230 «typewriter ending bell» (khwez), 444813 (MasterNavigator) | Propia / CC0 | 600 ms | 2 | [ding: no compila] |
 | SFX13 `nota_margen` | Aviso | Grabación: lápiz rápido | — | Propia | 250 ms | 2 | [nota al margen] |
-| SFX14 `alarma_suave` | Fallo en caja normal | Grabación: campanilla de recepción doble | Kenney *Casino Audio* (campanas) | Propia / CC0 | 500 ms | 1 | [alarma] |
-| SFX15 `alarma_general` | Fallo en caja del distrito | Síntesis (Surge XT): timbre eléctrico filtrado por debajo de 4 kHz | — | Propia | 1,5 s | 1 (desactivable) | [alarma general] |
+| SFX14 `alarma_suave` | Alarma general (tercer piloto) en una caja normal | Grabación: campanilla de recepción doble | Kenney *Casino Audio* (campanas) | Propia / CC0 | 500 ms | 1 | [alarma] |
+| SFX15 `alarma_general` | Alarma general (tercer piloto) en la caja del distrito | Síntesis (Surge XT): timbre eléctrico filtrado por debajo de 4 kHz | — | Propia | 1,5 s | 1 (el ajuste «Alarma de la caja del distrito» lo cambia por SFX14 o lo deja solo visual; canon d.14) | [alarma general] |
 | SFX16 `linterna` | Pánico al ejecutar | Grabación: clic de linterna + dos pasos | Sonniss #GameAudioGDC (pasos) | Propia / licencia Sonniss | 400 ms | 1 | [llega la inspectora] |
 | SFX17 `estetoscopio` | Pista | Síntesis: latido amortiguado | — | Propia | 800 ms | 1 | [escuchas la cerradura] |
 | SFX18 `monedas` | Botín | Grabación: monedas en bolsa de tela | Candidatos 519645 «purse_coin» (cupido-1), 575584 (The_Frisbee_of_Peace), 722039 (Canakinsound); Kenney *Casino Audio* | Propia / CC0 | 600 ms | 3 | [monedas] |
-| SFX19 `insignia` | Logro | Grabación: alfiler en terciopelo + composición: tres notas de trompeta con sordina | Trompeta de VSCO 2 CE [sin verificar que la incluya] | Propia / CC0 | 1 s | por metal | [insignia conseguida] |
+| SFX19 `insignia` | Insignia conseguida | Grabación: alfiler en terciopelo + composición: tres notas de trompeta con sordina | Trompeta de VSCO 2 CE [sin verificar que la incluya] | Propia / CC0 | 1 s | por metal | [insignia conseguida] |
 | SFX20 `ferro_pasos` | Ferro camina | Grabación: juguete de cuerda | — | Propia | bucle | 1 | — |
 | SFX21 `ficha_papel` | Aparece una ficha | Grabación: papel | Kenney *Interface Sounds* | Propia / CC0 | 150 ms | 3 | — |
 | SFX22 `tranvia` | Viajar en el plano | Candidato 448366 «tram bell.wav» (AmazingRolo), 497561 «11-3 Tram bell» | — | CC0 | 700 ms | 1 | [tranvía] |
@@ -1257,12 +1275,12 @@ Reglas de juego (dirección creativa §8.4):
 
 | Momento | Capa base | Armonía | Melodía | Remate |
 |---|---|---|---|---|
-| Plano, briefing | 1 | 0 | 0 | — |
+| Plano, el plan del Jefe | 1 | 0 | 0 | — |
 | Empezar una caja | 1 | sube en el siguiente compás | 0 | — |
 | Mitad de las ruedas alineadas | 1 | 1 | sube en el siguiente compás | — |
 | Fallo | 1 | 1 | baja a 0,3 durante 4 s | — |
 | Apertura | baja a 0 en 300 ms | baja | baja | suena en el instante del «clac» |
-| Leer (briefing, ficha, explicación) | todo el bus de música −8 dB en 120 ms | | | |
+| Leer (el plan del Jefe, ficha, explicación) | todo el bus de música −8 dB en 120 ms | | | |
 
 Esquema del motor (≈ 150 líneas en total, sin bibliotecas, como decidió la arquitectura):
 
@@ -1352,7 +1370,7 @@ suman muchos efectos a la vez.
   región `aria-live` solo añadiría ruido (ver §10).
 - Datos en `contenido/sonidos.toml` (id → subtítulo), validados con el resto del contenido: CI falla
   si un efecto con subtítulo no tiene texto.
-- Ajuste «Subtítulos de sonido» encendido por defecto (dirección creativa §4.3.6).
+- Ajuste «Subtítulos de sonido» encendido por defecto (canon K62; dirección creativa §4.3.6).
 
 ### 5.8 Pipeline de audio
 
@@ -1383,23 +1401,23 @@ ffmpeg -i tic_dial.wav -c:a aac -b:a 64k tic_dial.m4a
 
 | Bloque | Cuándo se carga | Presupuesto | Dueño |
 |---|---|---|---|
-| Interfaz, WASM, fuentes | Al abrir | ≤ 120 + 250 + 150 KB | Arquitectura §4.11 |
-| **Arte de la primera pantalla**: portada T01 (AVIF 2x), logo, sprite de iconos, dial | Al abrir | **≤ 80 KB** | Esta sección |
+| Interfaz, WASM del núcleo, fuentes (solo Archivo y Besley), contenido | Al abrir | ≤ 100 + 200 + 90 + 40 KB | Canon d.17 (K99); arquitectura §4.11 |
+| **Arte de la primera pantalla jugable** (la primera rueda del prólogo): portada ART-T01, logo, sprite de iconos, dial y la taquilla de la estación | Al abrir | **≤ 60 KB**; con el resto, ≤ 490 KB en total (canon K99). La portada a 2x (≤ 110 KB, §2.8) no cabe: ver §11 | Esta sección |
 | Sprite de audio de interfaz + sonda | Tras el primer gesto | ≤ 60 KB | |
 | Música de la portada (base + armonía) | Tras el primer gesto, en segundo plano | ≤ 560 KB | |
-| Por tipo de caja: capa frontal + cerradura de cristal (T04) | Al entrar en la primera caja de ese tipo | ≤ 25 + 60 KB | |
+| Por tipo de caja: capa frontal + cerradura de cristal (ART-T04) | Al entrar en la primera caja de ese tipo | ≤ 25 + 60 KB | |
 | Por tipo de caja: apertura completa | Durante la caja (prioridad baja) | ≤ 500 KB (2x) / ≤ 230 KB (1x) | |
 | Sprite de audio de la apertura | Con la caja | ≤ 60 KB | |
-| **Por parada: arte** (fondo de briefing, retratos, piezas de lámina, recompensas) | Al entrar en la parada | **≤ 300 KB** (la arquitectura permite 600) | |
+| **Por parada: arte** (fondo del plan del Jefe, retratos, piezas de lámina, recompensas) | Al entrar en la parada | **≤ 300 KB** (la arquitectura permite 600) | |
 | **Por parada: audio** (ambiente + capas) | Después del arte, solo con sonido | **≤ 1,2 MB** | |
-| Cámara final (S04) | Al entrar en el Banco | ≤ 1,4 MB | |
+| Cámara final (ART-S04) | Al entrar en el Banco | ≤ 1,4 MB | |
 
 **Total si se visita todo en un tema**: ≈ 0,5 MB (interfaz) + 2 MB (común y cajas) + 18 × 1,5 MB
 (paradas) ≈ **29 MB**, de los que ≈ 21 MB son audio. Con los dos temas visitados, ≈ 32 MB.
 
 Límites de Cloudflare Workers (plan gratuito): 25 MiB por archivo y 20 000 archivos por versión
 [verificado por la arquitectura]. El archivo más grande previsto ronda 320 KB y el recuento total
-≈ 1500 archivos (§2.13).
+≈ 1600 archivos (§2.13).
 
 ### 6.2 Carga perezosa por parada
 
@@ -1415,7 +1433,7 @@ sequenceDiagram
   J->>UI: Entra en El Puerto
   UI->>SW: arte de p05 (caché primero)
   SW-->>CF: lo que falte
-  UI-->>J: Briefing visible con su arte (≤ 300 KB)
+  UI-->>J: El plan del Jefe con su arte (≤ 300 KB)
   UI->>SW: audio de p05 (si el sonido está activado)
   Note over UI: La música entra cuando el audio está decodificado;<br/>mientras tanto, silencio (nunca se bloquea la pantalla)
   J->>UI: Entra en la caja
@@ -1466,6 +1484,7 @@ quitar la cabecera antes de volver a ponerla [verificado en la documentación de
 | `/arte/*`, `/audio/*` (con *hash*) | Caché primero; si falta, red y se guarda | `rc-recursos` (no depende de la versión: los nombres cambian solos) |
 | Manifiestos | Red primero, caché si no hay red | `rc-nucleo-<versión>` |
 | Limpieza | Al activar, se borran cachés de versiones viejas y los recursos que ningún manifiesto nombra | — |
+| `/datos/*` | **Nunca se intercepta**: es la ruta reservada del Worker de los datos de uso (canon b.8) [usuario U04] | — |
 
 Ajuste «Guardar el juego en este equipo» (para jugar sin conexión): descarga todos los manifiestos
 y sus archivos, con el tamaño a la vista antes de empezar («Unos 29 MB») y una barra de progreso.
@@ -1479,7 +1498,7 @@ Pide `navigator.storage.persist()` (arquitectura R10).
 | Memoria de audio decodificado | ≤ 40 MB por lugar | Capas mono; bucles de ≤ 40 s; música simple si `deviceMemory ≤ 2` |
 | Decodificación de la apertura | Terminada antes de 1300 ms tras «Girar la manivela» | Empieza al entrar en la caja; medido 156 ms a 2x en escritorio |
 | Animación | 60 fps en un portátil modesto | Solo `transform` y `opacity` (arquitectura R14); el lienzo de la apertura no se escala con CSS |
-| Desenfoque del briefing | Sin `filter: blur()` sobre imágenes grandes | Desenfoque horneado en el render |
+| Desenfoque de los fondos del plan del Jefe | Sin `filter: blur()` sobre imágenes grandes | Desenfoque horneado en el render |
 
 ### 6.5 Escritorio (Tauri)
 
@@ -1487,8 +1506,11 @@ Pide `navigator.storage.persist()` (arquitectura R10).
   (las pantallas de escritorio con escala 1 reciben la 2x reducida por el navegador; el peso no
   importa en disco).
 - Peso estimado de los recursos en escritorio: arte ≈ 6 MB (dos temas) + audio ≈ 21 MB (solo Opus,
-  sin AAC: WebView2 lo decodifica) ≈ **27 MB**. La arquitectura fija **35 MB para todo el
-  instalador** con wasmtime dentro: **no cabe**. Opciones en §11.
+  sin AAC: WebView2 lo decodifica) ≈ **27 MB**. La arquitectura fijaba 35 MB para todo el
+  instalador con wasmtime dentro, y no cabía. El canon lo sube a **≤ 60 MB** (K71): recursos
+  ≤ 32 MB y programa ≤ 25 MB (Tauri, wasmtime, interfaz y núcleo). Así el juego funciona **sin
+  conexión desde la instalación**, sin descargas obligatorias después. Si los recursos pasan de
+  32 MB, se baja la tasa del audio de escritorio; si el programa pasa de 25 MB, se prueba wasmi.
 
 ### 6.6 Comprobación en CI
 
@@ -1497,7 +1519,7 @@ Pide `navigator.storage.persist()` (arquitectura R10).
 | Patrón | Límite por archivo | Límite por grupo |
 |---|---|---|
 | `arte/comun_*_2x*.avif` (fijos) | 120 KB | — |
-| `arte/comun_*-apertura_*_2x_*.avif` | 30 KB | 520 KB por caja y modo |
+| `arte/comun_*-apertura_*_2x_*.avif` | 30 KB | 500 KB por caja y modo (canon d.17) |
 | `arte/pNN_*` | 80 KB | 300 KB por parada y modo |
 | `arte/*.svg` | 20 KB (brotli) | `iconos.svg` ≤ 15 KB |
 | `audio/sfx-*` | 60 KB | — |
@@ -1539,7 +1561,8 @@ declara con un bloque `[[propio]]` y patrones de ruta.
 3. Genera `app/static/creditos.json` (pantalla «Créditos», agrupada por música, sonido, imagen,
    fuentes y herramientas) y `CREDITS.md` en la raíz del repositorio.
 
-Pantalla de créditos (texto de interfaz): título «Créditos»; secciones «Música», «Sonido»,
+Pantalla de créditos (texto de interfaz): título «Créditos»; hasta la 1.0, abre con el apartado
+«Esta versión» (canon K108 [usuario U05]); después, secciones «Música», «Sonido»,
 «Imagen», «Tipografía», «Herramientas»; cada entrada con su enlace; al final, «El juego de terminal
 original» (homenaje en ASCII, dirección creativa §1.3).
 
@@ -1559,9 +1582,11 @@ original» (homenaje en ASCII, dirección creativa §1.3).
 
 ### 7.4 Licencia del arte propio
 
-La decide el usuario (arquitectura §7.1, R15). Recomendación de esta sección: **CC BY-SA 4.0** para
-arte, música y sonidos propios (coherente con el contenido didáctico) y **MIT o Apache-2.0** para
-los scripts de `arte/scripts/`. Para encargos externos: contrato con cesión de derechos o licencia
+La licencia del proyecto ya está decidida [usuario U01]: código «MIT o Apache-2.0» y contenido
+didáctico CC BY-SA 4.0; la aplica la tarea FP5 de la Fase P. Recomendación de esta sección, coherente
+con esa decisión: **CC BY-SA 4.0** para arte, música y sonidos propios (como el contenido didáctico)
+y **MIT o Apache-2.0** para los scripts de `arte/scripts/` (como el código). Que U01 cubra también el
+arte propio lo confirma FP5. Para encargos externos: contrato con cesión de derechos o licencia
 CC BY 4.0 explícita, y entrega de los *stems* y proyectos.
 
 ---
@@ -1573,13 +1598,14 @@ Estimaciones para una persona que aprende mientras produce, con la ayuda de los 
 
 | Fase | Recursos | Herramienta | Esfuerzo | Resultado visible |
 |---|---|---|---|---|
-| **S6 (spike de arte, arquitectura §7.2)** | Biblioteca de materiales y luces como módulo `herrumbre`; T02 con receta; S01; anclajes; `convertir`; reproductor de la apertura en Svelte | Blender + Python | 3 días | La apertura en el navegador, noche y día, dentro del presupuesto |
-| MVP 1: identidad e interfaz | A01–A04, U01–U17, iconos MVP (≈ 55), D01–D05, D16–D17 | Inkscape + `generar_svg.py` | 2–3 semanas | Rebanada vertical vestida |
-| MVP 2: 3D imprescindible | T01, T02, T04, T09/P08, F00, F01, F05 | Blender | 2–3 semanas | Portada, caja y tres lugares |
-| MVP 3: personajes | P01–P04, P07 (bustos y expresiones) | Inkscape (± Krita) | 3–4 semanas | Briefings con retrato |
-| MVP 4: sonido | SFX01–SFX24 (grabación + candidatos), AMB-portada, AMB-p00, AMB-p01, AMB-p05, una pista por lugar del MVP | Grabadora, Audacity, ffmpeg | 2 semanas | Juego con sonido y subtítulos |
-| 1.0 | T03, T06, T11, T12, I01 (40), I02, F02–F15, Fbanco, Fepi, S02–S04, P05–P06, D06–D15, U18, A05, resto de iconos, ambientes, capas de música | Todas | 4–6 meses | Versión 1.0 |
-| Exp. | T10 (taller en tiempo real), lugares p16–p18 de la expansión | Blender + Threlte | — | — |
+| **S6 (spike de arte, arquitectura §7.2)** | Biblioteca de materiales y luces como módulo `herrumbre`; ART-T02 con receta; ART-S01; anclajes; `convertir`; reproductor de la apertura en Svelte | Blender + Python | 3 días | La apertura en el navegador, noche y día, dentro del presupuesto |
+| MVP 1: identidad e interfaz | ART-A01–ART-A04, ART-U01–ART-U13, ART-U15–ART-U17, iconos MVP (≈ 55), ART-D01, ART-D05, ART-D16–ART-D17, ART-I01 (12 dibujos) | Inkscape + `generar_svg.py` | 2–3 semanas | Rebanada vertical vestida |
+| MVP 2: 3D imprescindible | ART-T01, ART-T02, ART-T04, ART-T09/ART-P08, F00, F01, F02 (canon K77) | Blender | 2–3 semanas | Portada, caja y tres lugares |
+| MVP 3: personajes | ART-P01–ART-P04, ART-P07 (bustos y expresiones); ART-P05 y ART-P06 con 2 expresiones (canon K77) | Inkscape (± Krita) | 3–4 semanas | El plan del Jefe con retrato |
+| MVP 4: sonido | SFX01–SFX24 (grabación + candidatos), AMB-portada, AMB-p00, AMB-p01, AMB-p02, una pista por lugar del MVP | Grabadora, Audacity, ffmpeg | 2 semanas | Juego con sonido y subtítulos |
+| Alfa (H2, paradas 0 a 6) | ART-U14 (llavero), ART-D02–ART-D04, ART-D06 (cintas), ART-D09, ART-I01 (hasta 40 dibujos), F03–F06b, ambientes de p03 a p06 | Inkscape + Blender | — | Alfa «El Puerto» |
+| 1.0 | ART-T03, ART-T06, ART-T11, ART-T12, ART-I01 (hasta 118 dibujos; canon K47), ART-I02, F07–F15, Fbanco, Fepi, ART-S02–ART-S04, ART-P05–ART-P06 (6 expresiones), ART-D06 (hilos), ART-D07, ART-D08, ART-D10–ART-D15, ART-U18, ART-A05, resto de iconos, ambientes, capas de música | Todas | 4–6 meses | Versión 1.0 |
+| Exp. | ART-T10 (taller en tiempo real), lugares p16–p18 de la expansión | Blender + Threlte | — | — |
 
 ```mermaid
 gantt
@@ -1613,7 +1639,7 @@ gantt
 | AR6 | Un sonido de Freesound cambia de licencia o desaparece | Baja | Medio | Fecha de consulta en `CREDITOS.toml`; copia local del maestro en LFS; preferir grabación propia |
 | AR7 | El dial SVG no casa con el render (tinte, posición) | Media | Bajo | Anclajes calculados por script; tinte de luz por modo; prueba visual en CI con capturas de Playwright |
 | AR8 | Git LFS: cuotas de almacenamiento o ancho de banda | Media | Medio | Maestros fuera del repositorio (se regeneran); solo `.blend` y WAV fuente en LFS [sin verificar las cuotas actuales de GitHub] |
-| AR9 | El instalador de escritorio supera su presupuesto | Alta | Bajo | §11, punto 3 |
+| AR9 | El instalador de escritorio supera su presupuesto | Baja | Bajo | El canon lo fija en ≤ 60 MB, con ≤ 32 MB de recursos (K71); hoy se estiman ≈ 27 MB. Si los recursos pasan de 32 MB, se baja la tasa del audio de escritorio (§6.5) |
 | AR10 | Banda en los degradados de noche | Media | Bajo | AVIF de 10 bits desde maestros de 16 bits; tramado si se exporta a 8 |
 
 ---
@@ -1630,24 +1656,29 @@ gantt
 | 6 | Arquitectura §4.10: subtítulos de sonido **en `aria-live`** | Banda **visual** con `aria-hidden`; los eventos se anuncian con su texto propio | Leer «[tic del dial]» por voz satura el lector de pantalla y no da información nueva |
 | 7 | Dirección creativa §7.3: nombres `herrumbre_<distrito>_<recurso>_<modo>_<tamaño>` | `<ámbito>_<recurso>_<modo>_<escala>[_<fot.>].<hash>` | El prefijo no aporta información; el *hash* es imprescindible para la caché inmutable |
 | 8 | Dirección creativa §7.3: salidas en «atlas de sprites» | Atlas solo para secuencias pequeñas (Ferro: 0,5 Mpx); la apertura en imágenes sueltas | Límites de memoria y de tamaño de imagen en móviles |
-| 9 | Dirección creativa §7.1: fondos de briefing con capas para paralaje, sin tamaño fijado | Fondos a **1280×720 sin 2x**, desenfoque horneado en el render | Se ven desenfocados al 30 %: un 2x es peso tirado |
-| 10 | Arquitectura §4.11: instalador ≤ 35 MB | Revisar (≈ 27 MB solo de recursos) | Ver §11 |
+| 9 | Dirección creativa §7.1: fondos del plan del Jefe con capas para paralaje, sin tamaño fijado | Fondos a **1280×720 sin 2x**, desenfoque horneado en el render | Se ven desenfocados al 30 %: un 2x es peso tirado |
+| 10 | Arquitectura §4.11: instalador ≤ 35 MB | Revisar (≈ 27 MB solo de recursos) | **Resuelta por el canon**: ≤ 60 MB, con recursos ≤ 32 MB y programa ≤ 25 MB (K71) |
+
+El canon acepta las desviaciones 1 a 9 (K75): ya son la norma para la arquitectura y la dirección
+creativa, que se ajustan a ellas.
 
 ---
 
 ## 11. Pendientes y dependencias
 
-1. **Nombres que afectan a retratos e iconos**: Escribano o Perito; pistas (rayos X/chuleta o
-   linterna/ganzúa) y a quién pertenece la linterna. Sección de narrativa y temario.
-2. **Escenarios del temario frente a paradas**: si se adoptan los escenarios del temario (bar *La
-   Ganzúa*, casa de empeños...), cambian los fondos F00–F15, no los ids. Y falta confirmar las dos
-   salas del Archivo (p06a/p06b).
-3. **Presupuesto del instalador**: subirlo a ≈ 70 MB, o que el escritorio descargue el audio de
-   cada parada la primera vez (perdería «sin conexión desde el principio»), o audio de escritorio a
-   tasas más bajas. Decisión de arquitectura.
-4. **Lista de las 40 insignias** y su metal: sección de progreso.
-5. **Licencia del proyecto** (código, contenido, arte): decisión del usuario.
+1. **Nombres que afectan a retratos e iconos**: resuelto. El compilador es el Escribano; las pistas
+   son estetoscopio, rayos X y chuleta, y la linterna es solo de la inspectora (canon K01 y K02).
+2. **Escenarios del temario frente a paradas**: resuelto. Los escenarios del temario son lugares
+   dentro de las paradas (el Bar La Ganzúa, en el Barrio de los Casilleros; la casa de empeños, en
+   el Mercado...) y los fondos F00–F15 no cambian; las dos salas del Archivo son `p06a`, sala
+   «Ventanillas de consulta», y `p06b`, «Sala de recortes» (canon K03, K04, K10 y c.3).
+3. **Presupuesto del instalador**: resuelto. ≤ 60 MB, sin descargas obligatorias tras instalar
+   (canon K71; §6.5).
+4. **Lista de las insignias** y su metal: resuelto. Son las 118 de `sistemas-de-juego.md` §6: 12 en
+   el MVP, 40 en la alfa y 118 en la 1.0 (canon K47 y d.11).
+5. **Licencia del proyecto**: decidida [usuario U01]; la aplica la tarea FP5 (§7.4).
 6. **Música**: componer en casa (con VCSL y Salamander) o encargar; y quién toca el bandoneón.
+   Decisión [usuario U09], prevista para el 15-02-2027 (canon K90).
 7. **Pruebas en Safari real** (Mac o iPhone): decodificación de Opus/WebM, AVIF de 10 bits y AVIF
    con alfa, memoria de la apertura a 2x. Encaja en el spike S7.
 8. **Medir en un móvil medio** la decodificación de la apertura y la memoria de las capas de música.
@@ -1657,6 +1688,11 @@ gantt
     las licencias de Surge XT, LMMS y Audacity.
 11. **Curva de la apertura**: implementar `cubic-bezier(0.5, 0, 0.1, 1)` exacta en el script (la
     prueba usa una aproximación) para que el movimiento 3D case con el de la interfaz.
+12. **Arte de la primera pantalla jugable**: el canon le da ≤ 60 KB dentro de los 490 KB (K99), con
+    la portada, el logo, los iconos, el dial y la taquilla de la estación. La portada ART-T01 a 2x
+    tiene un presupuesto propio de ≤ 110 KB (§2.8; el héroe de prueba, de 1600×1000, midió 34 KB a 2x
+    y 14 KB a 1x en AVIF): hay que decidir
+    si la primera carga usa la portada a 1x o un recorte, y medirlo en el *spike* de arte.
 
 ---
 

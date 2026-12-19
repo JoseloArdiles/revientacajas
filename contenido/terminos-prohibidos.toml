@@ -1,0 +1,336 @@
+# Términos prohibidos en los textos que ve quien juega.
+#
+# Fuente: canon, apartado b.10 (docs/plan/canon.md), versión 1.2. Si el canon cambia, esta
+# lista cambia con él. La lee el lint de textos del criterio A14 (plan maestro): recorre los
+# textos visibles del contenido y de la interfaz y falla si encuentra un patrón fuera de sus
+# excepciones.
+#
+# Campos de cada [[termino]]:
+#   id           identificador estable (kebab-case, ASCII)
+#   patron       expresión regular (sintaxis del crate `regex`), sin distinguir mayúsculas
+#                ni minúsculas, que se busca en el texto
+#   sustituto    lo que se usa en su lugar (para el mensaje del lint)
+#   excepciones  expresiones regulares: si una de ellas cubre la aparición, no es un error
+#   contexto     cuándo no se aplica la regla y por qué; lo lee una persona. Lo que no se
+#                puede expresar con un patrón se resuelve marcando la línea con
+#                `# lint: permitir <id>` en el TOML del contenido
+#   ambito       "visible" (todo texto que ve quien juega) o "interfaz" (solo botones,
+#                títulos y avisos, no la prosa de las láminas)
+#   canon        conflicto o apartado del canon de donde sale
+
+[[termino]]
+id = "perito"
+patron = '\bperit[oa]s?\b|informe del perito'
+sustituto = "El Escribano; ficha del Escribano"
+excepciones = []
+contexto = "Ninguna"
+ambito = "visible"
+canon = "b.10, K01"
+
+[[termino]]
+id = "linterna-pista"
+patron = '\blinternas?\b'
+sustituto = "Rayos X"
+excepciones = ['linterna de (la inspectora )?Montero', 'inspectora[^.]{0,40}linterna', 'Montero[^.]{0,40}linterna']
+contexto = "Solo está permitida la linterna de la inspectora Montero (también en K85, el pánico)"
+ambito = "visible"
+canon = "b.10, K02"
+
+[[termino]]
+id = "ganzua"
+patron = '\bganz[uú]as?\b'
+sustituto = "Chuleta; «Lo sé / Creo que sí / Lo dudo»"
+excepciones = ['ganz[uú]a fina', 'bar la ganz[uú]a', 'la ganz[uú]a\b(?: \(bar\))?']
+contexto = "Rango «Ganzúa fina», el Bar La Ganzúa y los textos de ambiente (estos últimos, con `# lint: permitir ganzua`)"
+ambito = "visible"
+canon = "b.10, K17"
+
+[[termino]]
+id = "polvo"
+patron = '\bcon polvo\b|\bpolvo\b|\bpolvorient[oa]s?\b'
+sustituto = "Óxido (leve, medio, fuerte), oxidada"
+excepciones = []
+contexto = "Ninguna"
+ambito = "visible"
+canon = "b.10, K06"
+
+[[termino]]
+id = "almacen-memoria"
+patron = '\balmac[eé]n(es)?\b'
+sustituto = "La consigna (montículo) y el mostrador con bandejas (pila)"
+excepciones = ['almac[eé]n abandonado']
+contexto = "El almacén abandonado de La Maqueta (lugar)"
+ambito = "visible"
+canon = "b.10, K05"
+
+[[termino]]
+id = "duplicado-clone"
+patron = 'encargar un duplicado'
+sustituto = "Encargar una taquilla gemela"
+excepciones = []
+contexto = "Ninguna"
+ambito = "visible"
+canon = "b.10, K84"
+
+[[termino]]
+id = "alarma-general-panico"
+patron = 'alarma general'
+sustituto = "La inspectora y su linterna"
+excepciones = []
+contexto = "«Alarma general» solo es el nombre del tercer piloto de la cerradura: en ese texto se marca con `# lint: permitir alarma-general-panico`"
+ambito = "visible"
+canon = "b.10, K85"
+
+[[termino]]
+id = "informe"
+patron = '\binformes?\b'
+sustituto = "Ficha (del Escribano)"
+excepciones = ['un_informe_no_una_nota']
+contexto = "El id `un_informe_no_una_nota` (K93); su nombre visible es «Una ficha, no una nota»"
+ambito = "visible"
+canon = "b.10, K19, K93"
+
+[[termino]]
+id = "golpe-grupo"
+patron = '\bgolpes?\b'
+sustituto = "Caja; «Preparar el taller» (en vez de «golpe 0»)"
+excepciones = ['golpe del siglo', 'golpe del d[ií]a', 'seguir el golpe', 'empezar el golpe', 'diario de golpes', 'de golpe\b']
+contexto = "El golpe del siglo, Golpe del día, «Seguir el golpe», «Empezar el golpe» y el diario de golpes. «De golpe» (locución) no es el término"
+ambito = "visible"
+canon = "b.10, K20"
+
+[[termino]]
+id = "cerradura-reto"
+patron = 'siguiente cerradura|\bcerraduras?\s+\d|\d+\s+cerraduras?\b|\bcerraduras? (abiertas|superadas|resueltas)'
+sustituto = "Rueda; «Siguiente rueda»"
+excepciones = []
+contexto = "Se permite «La cerradura» como nombre de la pantalla y «tu propia cerradura» del final; el patrón solo busca la cerradura usada como reto que se cuenta"
+ambito = "visible"
+canon = "b.10, K23"
+
+[[termino]]
+id = "nivel-distrito"
+patron = '\bniveles?\b'
+sustituto = "Parada, distrito"
+excepciones = ['\bN[123]\b', 'nivel de (seguridad|óxido|oxido|dificultad|volumen|zoom|contraste)']
+contexto = "Los niveles N1, N2 y N3. Se prohíbe «nivel» como sinónimo de distrito o parada; otros usos técnicos van con `# lint: permitir nivel-distrito`"
+ambito = "visible"
+canon = "b.10"
+
+[[termino]]
+id = "boveda"
+patron = '\bb[oó]vedas?\b'
+sustituto = "Caja del distrito (en el código, `caja_distrito`)"
+excepciones = []
+contexto = "Ninguna"
+ambito = "visible"
+canon = "b.10, K73"
+
+[[termino]]
+id = "camara-opcional"
+patron = 'c[aá]maras? opcional(es)?'
+sustituto = "Caja blindada"
+excepciones = []
+contexto = "La cámara del Banco Central sí está permitida (no la cubre el patrón)"
+ambito = "visible"
+canon = "b.10, K09"
+
+[[termino]]
+id = "ala"
+patron = '\balas?\b|sala de lectura'
+sustituto = "Sala «Ventanillas de consulta», «Sala de recortes»"
+excepciones = []
+contexto = "Ninguna. Ojo: «ala» solo se prohíbe como parte de un edificio; el lint marca los casos y una persona los revisa"
+ambito = "visible"
+canon = "b.10, K10"
+
+[[termino]]
+id = "briefing"
+patron = '\bbriefings?\b'
+sustituto = "El plan del Jefe"
+excepciones = []
+contexto = "Solo en documentación interna, que el lint no recorre"
+ambito = "visible"
+canon = "b.10, K14"
+
+[[termino]]
+id = "logros-vitrina"
+patron = '\blogros?\b|\bvitrinas?\b'
+sustituto = "Insignias, estuche"
+excepciones = ['logros\.toml']
+contexto = "`logros.toml` y los tipos del código, que no ve quien juega"
+ambito = "visible"
+canon = "b.10, K16"
+
+[[termino]]
+id = "racha"
+patron = '\brachas?\b|d[ií]as seguidos'
+sustituto = "Noches trabajadas (un total que nunca baja)"
+excepciones = []
+contexto = "Ninguna"
+ambito = "visible"
+canon = "b.10, K36"
+
+[[termino]]
+id = "modo-leyenda"
+patron = 'modo leyenda'
+sustituto = "Dificultad Maestro"
+excepciones = []
+contexto = "«Leyenda del hampa» (rango 11) sí está permitida (no la cubre el patrón)"
+ambito = "visible"
+canon = "b.10, K37"
+
+[[termino]]
+id = "refuerzo-tuerto"
+patron = 'refuerzo del tuerto'
+sustituto = "Refuerzo de Reme"
+excepciones = []
+contexto = "Ninguna"
+ambito = "visible"
+canon = "b.10, K07"
+
+[[termino]]
+id = "deuda"
+patron = '\bdeudas?\b|\ba cuenta\b|te lo apunto'
+sustituto = "El Tuerto se lleva una parte del botín de la rueda"
+excepciones = []
+contexto = "Ninguna"
+ambito = "visible"
+canon = "b.10, K08"
+
+[[termino]]
+id = "remate"
+patron = '\bremates?\b'
+sustituto = "No lo sé todavía"
+excepciones = []
+contexto = "Ninguna"
+ambito = "visible"
+canon = "b.10, K32"
+
+[[termino]]
+id = "codex-archivo"
+patron = '\bc[oó]dex\b|ficha del ladr[oó]n|\barchivo\b'
+sustituto = "Cuaderno, Expediente"
+excepciones = ['archivo municipal']
+contexto = "El Archivo Municipal (parada 6). «Archivo» se prohíbe como nombre de pantalla; en las lecciones sobre `std::fs` el archivo es el de disco y va con `# lint: permitir codex-archivo`"
+ambito = "visible"
+canon = "b.10"
+
+[[termino]]
+id = "archivo-laminas"
+patron = 'archivo de l[aá]minas'
+sustituto = "Láminas (del Cuaderno)"
+excepciones = []
+contexto = "Ninguna"
+ambito = "visible"
+canon = "b.10"
+
+[[termino]]
+id = "leer-informe"
+patron = 'leer el informe'
+sustituto = "Leer la ficha del Escribano"
+excepciones = []
+contexto = "Ninguna"
+ambito = "visible"
+canon = "b.10, K19"
+
+[[termino]]
+id = "rayos-x-codigo"
+patron = 'rayos x (del|al|en el) (c[oó]digo|juego)'
+sustituto = "Ver cómo está hecho"
+excepciones = []
+contexto = "Rayos X es la pista; para mirar el código del propio juego se dice «Ver cómo está hecho». Los marcadores `// rayos-x:` del código no los ve quien juega"
+ambito = "visible"
+canon = "b.10, K11"
+
+[[termino]]
+id = "automatico-color"
+patron = 'autom[aá]tico'
+sustituto = "Como el sistema"
+excepciones = []
+contexto = "Solo en el modo de color de Ajustes"
+ambito = "interfaz"
+canon = "b.10, K54"
+
+[[termino]]
+id = "guardar-y-volver"
+patron = 'guardar y volver al plano'
+sustituto = "Volver al plano"
+excepciones = []
+contexto = "Ninguna"
+ambito = "visible"
+canon = "b.10, K55"
+
+[[termino]]
+id = "vidas-game-over"
+patron = '\bvidas?\b|game over|¡?fallaste!?|^\s*¡?incorrecto[.!]?\s*$'
+sustituto = "Pilotos, alarma; «Esta vez no»"
+excepciones = []
+contexto = "Ninguna. «Incorrecto» solo se prohíbe a secas, como mensaje entero"
+ambito = "visible"
+canon = "b.10"
+
+[[termino]]
+id = "usuario"
+patron = '\busuari[oa]s?\b'
+sustituto = "Tú"
+excepciones = []
+contexto = "Solo en documentación técnica, que el lint no recorre"
+ambito = "visible"
+canon = "b.10"
+
+[[termino]]
+id = "condescendencia"
+patron = '\bsimplemente\b|\bes f[aá]cil\b|\bobviamente\b|\btrivial(es|mente)?\b'
+sustituto = "(se quita)"
+excepciones = []
+contexto = "Ninguna"
+ambito = "visible"
+canon = "b.10"
+
+[[termino]]
+id = "telemetria"
+patron = '\btelemetr[ií]a\b|\banal[ií]tica\b|\brastreo\b|\btracking\b'
+sustituto = "Datos de uso; en P38, «hechos»"
+excepciones = ['anal[ií]tica de terceros']
+contexto = "En P37 (Privacidad) se permite al decir lo que no se recoge, como «analítica de terceros». La documentación técnica no la recorre el lint"
+ambito = "visible"
+canon = "b.10, K110 [usuario U04]"
+
+[[termino]]
+id = "anonimos"
+patron = '\ban[oó]nim[oa]s?\b'
+sustituto = "Datos de uso; donde ayude, «sin tu nombre»"
+excepciones = []
+contexto = "Solo en documentación técnica y en el nombre de la decisión U04"
+ambito = "visible"
+canon = "b.10, K110 [usuario U04]"
+
+[[termino]]
+id = "beta-alfa"
+patron = '\bbeta\b|\balfa\b'
+sustituto = "Versión temprana y su número: «Versión temprana 0.1»"
+excepciones = []
+contexto = "Solo en documentación interna y nombres de hitos (H2 es la alfa)"
+ambito = "visible"
+canon = "b.10, K108 [usuario U05]"
+
+[[termino]]
+id = "proximamente"
+patron = 'pr[oó]ximamente|muy pronto'
+sustituto = "En una próxima versión, sin fecha"
+excepciones = []
+contexto = "Ninguna"
+ambito = "visible"
+canon = "b.10, K109 [usuario U05]"
+
+# Verbos prohibidos en cualquier botón (canon b.9, UX §1.2 y dirección §9.5). Solo se aplican
+# a las etiquetas de botón, no a la prosa.
+[[termino]]
+id = "verbos-boton"
+patron = '^\s*(enviar|aceptar|ok|continuar|m[aá]s informaci[oó]n|reintentar|skip|submit|abrir)\s*$'
+sustituto = "Un verbo que diga qué pasa (canon b.9)"
+excepciones = []
+contexto = "Etiquetas de botón; «Abrir» solo está prohibido a secas"
+ambito = "interfaz"
+canon = "b.9"

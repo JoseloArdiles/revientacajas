@@ -1,5 +1,7 @@
 # Dirección creativa y de arte
 
+> Ajustada al canon 1.2 el 18-12-2026 (tarea FP3).
+
 > Anexo de detalle del plan maestro. En caso de conflicto mandan docs/PLAN_MAESTRO.md y docs/plan/canon.md.
 
 > **Revientacajas: el golpe del siglo** — el videojuego para aprender Rust jugando.
@@ -33,7 +35,7 @@
 |---|---|
 | Fantasía | Ser el revientacajas más fino de la ciudad: el que no fuerza las cerraduras, las **entiende**. Cada cerradura entendida es una regla de Rust aprendida. |
 | Ciudad | **Herrumbre**, puerto de mar inventado en unos años treinta que nunca existieron. El salitre oxida todo menos las cajas del maestro cerrajero Ferrán. («Herrumbre» es óxido: el guiño a Rust es deliberado.) |
-| Estructura | Prólogo + **15 distritos** (uno por bloque del Libro de Rust, en su orden) + el golpe final en el Banco Central. 3 distritos de expansión para los capítulos avanzados. |
+| Estructura | Prólogo + **15 distritos** (uno por bloque del Libro de Rust, en su orden; el Archivo Municipal tiene dos salas y un solo pestillo) + el golpe final en el Banco Central. 3 distritos de expansión para los capítulos avanzados. |
 | Compilador | **El Escribano**: un autómata de latón que vive dentro de cada cerradura, lee tu código antes de dejar moverse el mecanismo y escribe los errores reales de `rustc` en una ficha. Habla de usted. |
 | Tiempo de ejecución | **La inspectora Montero**: llega cuando el programa entra en pánico. Separa para siempre «error al compilar» (Escribano, antes) de «fallo al ejecutar» (inspectora, después). |
 | Giro final | El Jefe es Aurelio Ferrán, el cerrajero que construyó todas las cajas. El golpe del siglo era un aprendizaje: dentro de la cámara no hay dinero, hay un taller. El último reto es **escribir** tu propia cerradura (código Rust real, compilado en local). |
@@ -72,8 +74,8 @@ después, cada pieza tiene una razón y la cerradura cede sola.
 ### 1.3 Anti-pilares (lo que el juego **no** es)
 
 - **No es un examen disfrazado.** Nada de preguntas tipo test sobre fondo bonito. Cada pregunta ocurre en una cerradura, tiene consecuencia visible y se explica con el mecanismo.
-- **No es una terminal ni un IDE.** El juego es una interfaz gráfica. El editor de código completo aparece solo en el reto final de cada distrito en la versión de escritorio.
-- **No se gana a palancazos.** Probar todas las opciones no debe ser la mejor estrategia: el botín se reduce con cada alarma y la explicación aparece igual. (Lo concreta la sección de mecánicas.)
+- **No es una terminal ni un IDE.** El juego es una interfaz gráfica. El editor de código completo aparece solo en la versión de escritorio, con el taller preparado: en el taller y en la caja del distrito desde la parada 3 (`J03`; `J00` a `J02` son siempre de montaje, canon K98). En la web, las paradas 0 a 4 piden escribir unas pocas líneas «con red» (canon K81), sin editor completo.
+- **No se gana a palancazos.** Probar todas las opciones no debe ser la mejor estrategia: el botín se reduce con cada alarma y la explicación aparece igual. (Lo concreta `sistemas-de-juego.md`, §3.3 y §3.7; canon K78.)
 - **No miente para simplificar.** Toda metáfora es técnicamente fiel o lleva el sello «Simplificado» y dice qué deja fuera (ver §6.1).
 - **No castiga con tiempo ni borra progreso.** Sin límites de tiempo por defecto. Sin «vidas» que te devuelvan al principio.
 - **No manipula.** Nada de rachas que culpabilizan, notificaciones insistentes ni monedas de pago. Se vuelve al juego porque apetece.
@@ -83,12 +85,12 @@ después, cada pieza tiene una razón y la cerradura cede sola.
 ### 1.4 El bucle en una imagen
 
 ```
-  Plano de la Línea 1 ──▶ Briefing del Jefe ──▶ Cajas del distrito ──▶ Caja del distrito ──▶ Insignia
+  Plano de la Línea 1 ──▶ El plan del Jefe ───▶ Cajas del distrito ──▶ Caja del distrito ──▶ Insignia
    (elige distrito)       (mini-lección con      (retos cortos:          (reto grande; en        y pestillo
                            metáfora y código)     hucha, caja fuerte)     escritorio: código      retirado en
                                  ▲                       │                 real compilado)         la cámara
                                  │                       ▼                                         final
-                                 │              ¿Fallo? Alarma + ficha del
+                                 │              ¿Fallo? Piloto + ficha del
                                  └────────────  Escribano + lámina explicativa
                                                 + repetir con otra variante
 ```
@@ -105,7 +107,7 @@ oficinas, autómatas de relojería, farolas de sodio de luz ámbar recién insta
 casi todas las noches. No hay referencias a países, guerras ni políticos reales.
 
 **La regla del mundo (por qué las cajas son de Rust).** El salitre del puerto oxida todo: las
-barandillas, los tranvías, las bisagras. Todo menos las cajas que fabricó **Ferrán y Compañía**,
+barandillas, los tranvías, las bisagras. Todo menos las cajas que fabricó **Ferrán y Cía.**,
 la cerrajería del maestro **Aurelio Ferrán**. Ferrán no construía cajas más gruesas: construía
 cajas **con reglas**. Cada cerradura sigue un capítulo de su manual, **el Libro** (en el juego,
 el Libro es el *Rust Book*; enlazamos a su traducción en <https://book.rustlang-es.org>). Y
@@ -129,18 +131,19 @@ amenazante: es una ciudad que da un poco de miedo y bastante cariño. Comedia ne
 
 Los distritos siguen el orden del Libro. Los números de capítulo son los mismos en la edición
 original y en la traducción española [verificado en la tabla de contenidos de
-book.rustlang-es.org]. La sección de temario fija el corte exacto de cada reto; esta tabla fija
+book.rustlang-es.org]. La sección de temario fija el corte exacto de cada reto (por eso los
+comentarios, Libro 3.4, van en la parada 0; canon K22 y c.1); esta tabla fija
 **dónde ocurre**, **qué metáfora visual manda** y **cómo suena**.
 
 | Parada | Distrito | Capítulo del Libro | Conceptos | Escenario y caja | Metáfora visual que manda | Música y ambiente |
 |---|---|---|---|---|---|---|
-| 0 | **Estación del Norte** (prólogo) | 1 y 2 | `fn main`, `println!`, `cargo`, comentarios; el juego de adivinar del capítulo 2 **es** el Revientacajas original | La consigna de la estación: tu primera hucha | El programa es una receta que el Escribano lee de arriba abajo; `main` es la puerta de entrada | Piano solo, lluvia en la marquesina, silbato de tren |
+| 0 | **Estación del Norte** (prólogo) | 1 y 3.4 (el juego del capítulo 2 se **juega** aquí, sin código, y se programa en la parada 4) | `fn main`, `println!`, `cargo`, comentarios; el juego de adivinar del capítulo 2 **es** el Revientacajas original | La consigna de la estación: tu primera hucha | El programa es una receta que el Escribano lee de arriba abajo; `main` es la puerta de entrada | Piano solo, lluvia en la marquesina, silbato de tren |
 | 1 | **Barrio de los Casilleros** | 3.1 | `let`, `mut`, constantes, *shadowing* | Oficina de apartados del barrio | **Casillero con etiqueta**: sellado con lacre (inmutable) o con tapa abierta (`mut`); *shadowing* es poner la misma etiqueta en un casillero nuevo | Contrabajo en pizzicato y escobillas |
 | 2 | **Mercado de Pesos y Medidas** | 3.2 | Enteros (tamaño y signo), flotantes, `bool`, `char`, tuplas, arrays, desbordamiento | Mercado de abastos con básculas | **El molde**: cada tipo es un recipiente de tamaño fijo; un `u8` es una cajita de 8 compartimentos; el desbordamiento es la báscula que no marca más | Organillo callejero en 3/4, pregones |
-| 3 | **Calle de los Oficios** | 3.3 y 3.4 | Funciones, parámetros, retorno, expresiones y sentencias | Talleres de relojero, sastre y cerrajero | **El taller**: ventanilla de entrada (parámetros con tipo), mostrador de salida (retorno); lo último sin `;` es lo que se entrega | Marimba y percusión de taller |
-| 4 | **Cocheras del Tranvía** | 3.5 | `if`/`else`, `loop`, `while`, `for`, rangos, `break` con valor | Depósito de tranvías con agujas y una vía circular | **La aguja de desvío** (`if`), **la vía circular** (`loop`), **la palanca de freno** (`break`), **parada a parada** (`for`) | Swing rítmico, campanas de tranvía |
+| 3 | **Calle de los Oficios** | 3.3 | Funciones, parámetros, retorno, expresiones y sentencias | Talleres de relojero, sastre y cerrajero | **El taller**: ventanilla de entrada (parámetros con tipo), mostrador de salida (retorno); lo último sin `;` es lo que se entrega | Marimba y percusión de taller |
+| 4 | **Cocheras del Tranvía** | 3.5 (y el juego del capítulo 2, ahora programado) | `if`/`else`, `loop`, `while`, `for`, rangos, `break` con valor | Depósito de tranvías con agujas y una vía circular | **La aguja de desvío** (`if`), **la vía circular** (`loop`), **la palanca de freno** (`break`), **parada a parada** (`for`) | Swing rítmico, campanas de tranvía |
 | 5 | **El Puerto** | 4.1 | *Ownership*, pila y montículo, mover, `Copy`, `clone`, liberar (*drop*), `String` frente a literal | La consigna del muelle | **La llave patentada y la taquilla** (§6) | Viento grave, sirena de niebla, acordeón lento |
-| 6 | **El Archivo Municipal** | 4.2 y 4.3 | Referencias, `&` y `&mut`, reglas de préstamo, referencias colgantes, *slices*, `&str` | Archivo con ventanillas de consulta | **Pase de visita** (muchos a la vez) y **pase de obra** (uno, puerta cerrada); el *slice* es una ventanilla que enmarca un tramo | Cuarteto de cuerda en pizzicato, reloj de pared |
+| 6 | **El Archivo Municipal** | 4.2 y 4.3 | Referencias, `&` y `&mut`, reglas de préstamo, referencias colgantes, *slices*, `&str` | Archivo con dos salas: «Ventanillas de consulta» (`p06a`, referencias y préstamos) y «Sala de recortes» (`p06b`, *slices*); un solo pestillo | **Pase de visita** (muchos a la vez) y **pase de obra** (uno, puerta cerrada); el *slice* es una ventanilla que enmarca un tramo | Cuarteto de cuerda en pizzicato, reloj de pared |
 | 7 | **La Jefatura** | 5 | `struct`, instancias, métodos, `impl`, `&self`, funciones asociadas | Comisaría central, sala de fichas | **El formulario y la ficha**: la definición es el formulario en blanco; la instancia, la ficha rellena; los métodos, los sellos que se le aplican | Ostinato de contrabajo tenso, máquinas de escribir |
 | 8 | **Casino Oriente** | 6 | `enum`, variantes con datos, `Option`, `match` exhaustivo, `_`, `if let`, `let else` | Casino con ruleta | **Selector rotativo** (una sola posición a la vez) y **rampas clasificadoras** (`match`: una rampa por variante) | Bolero con trompeta con sordina, murmullo de sala |
 | 9 | **El Ayuntamiento** | 7 (y 14) | Paquetes, *crates*, `mod`, `pub`, rutas, `use`, archivos | Laberinto de departamentos | **El organigrama**: departamentos (módulos), ventanilla «Atención al público» (`pub`), despachos privados por defecto | Marcha pomposa con tuba (irónica) |
@@ -162,7 +165,7 @@ book.rustlang-es.org]. La sección de temario fija el corte exacto de cada reto;
 
 ### 2.3 El plano de Herrumbre
 
-El selector de niveles es **el plano de la Línea 1 del tranvía**: una línea con paradas, una por
+El selector de distritos es **el plano de la Línea 1 del tranvía**: una línea con paradas, una por
 distrito. La numeración tiene sentido porque el contenido **es** una secuencia. El plano tiene
 dos vistas: **Plano** (esquema de líneas, accesible con teclado y lector de pantalla) y
 **Ciudad** (render ilustrado de la ciudad, día o noche, con las ventanas del distrito encendidas
@@ -191,6 +194,16 @@ según tu progreso).
    └───────────────────────────────────────────────────────────────────────────────┘
    La Línea 1 recorre las paradas en orden: 0 → 1 → 2 → 3 → 4 → 5 → 6 → … → 15 → ★
 ```
+
+**Cómo se marca cada parada en la vista Plano.** Cada parada es un disco con un anillo de una
+muesca por caja obligatoria, contando la caja del distrito (canon d.2). La Estación del Norte
+también tiene 4: la taquilla de la estación cuenta como su caja 1 [usuario FP12, K103]. Una parada
+**convalidada** con la prueba de acceso se dibuja con el **disco sin rellenar**, el anillo con las
+cajas que de verdad están abiertas y un **sello propio** junto al disco: un sello redondo de latón
+con una ✓ grabada, que se distingue por la forma y no solo por el color, con el texto
+«Convalidada. El pestillo pide su caja del distrito.». No se dibuja como terminada: el pestillo de
+esa parada sigue echado hasta abrir su caja del distrito, y al abrirla pasa a «Terminada» (disco
+relleno) [usuario FP13, regla 4]. Estados completos en UX P05.
 
 ### 2.4 Arco narrativo
 
@@ -225,10 +238,11 @@ espera en el andén. Te pide abrir una taquilla de la consigna «para ver cómo 
 juego de adivinar del capítulo 2 del Libro: el Revientacajas original, ahora con interfaz.
 
 **Acto I: el oficio (paradas 1 a 4).** Trabajos pequeños. Aprendes a leer el código como lee el
-Escribano. Conoces a Reme y a su cangrejo de cuerda, Ferro, y al Tuerto en su carrito. Aparece
-el Palanca reventando una báscula del mercado (desbordamiento) y dejando un tranvía dando
-vueltas sin fin en las cocheras (`loop` sin `break`). La inspectora Montero aparece por primera
-vez, siguiendo el rastro del Palanca.
+Escribano. Conoces a Reme y a su cangrejo de cuerda, Ferro, y al Tuerto en su carrito; las
+escenas de la banda ocurren en el **Bar La Ganzúa**, en el Barrio de los Casilleros (canon c.3).
+Aparece el Palanca reventando una báscula del mercado (desbordamiento) y dejando un tranvía dando
+vueltas sin fin en las cocheras (`loop` sin `break`). La inspectora Montero, que ya asomó la
+primera noche en la estación (canon c.3), vuelve siguiendo el rastro del Palanca.
 
 **Acto II: las reglas (paradas 5 a 9).** El corazón del temario. En el Puerto aprendes la llave
 patentada y descubres que el Banco Central guarda «algo de Ferrán». En el Archivo buscas los
@@ -267,7 +281,7 @@ repaso para pulir las llaves que se han oxidado.
 Para que el giro se sienta justo, se siembran pistas que se entienden al volver a mirarlas:
 
 1. En el prólogo, el Jefe abre la consigna de la estación **sin mirar el número**.
-2. Nunca se quita los guantes. En el briefing del Mercado se ve una quemadura de fragua en la muñeca.
+2. Nunca se quita los guantes. En el plan del Jefe del Mercado se ve una quemadura de fragua en la muñeca.
 3. Su reloj de bolsillo lleva grabado «F. y Cía.», igual que todas las cerraduras.
 4. En la Jefatura, el Escribano se dirige a él una sola vez como «maestro». Nadie lo comenta.
 5. En el Barrio de los Gremios, el retrato del maestro desaparecido lleva el mismo bastón con empuñadura en forma de llave.
@@ -285,15 +299,15 @@ Cada personaje tiene un **rol pedagógico** concreto: nadie está de adorno. Tam
 | Rol narrativo | Recién llegado a Herrumbre. Aprendiz de la banda. |
 | Rol pedagógico | Es quien aprende. Su **Cuaderno** recoge apuntes automáticos de cada concepto y su **Llavero** muestra lo que domina (§4.9). |
 | Personalidad | La elige el jugador en algunas respuestas de diálogo: **prudente**, **chulesco** o **curioso**. No cambia la dificultad ni el contenido. |
-| Aspecto | Silueta con gorra o sombrero, bufanda y guantes de cuero. Rostro poco detallado para que cualquiera se identifique. Tres siluetas sin género marcado y un pañuelo con el color que elijas. |
-| Cómo se le nombra | Con el alias que escriba. Los textos usan construcciones neutras («Te esperan en el Puerto», no «Estás listo»). |
+| Aspecto | Silueta con gorra o sombrero, bufanda y guantes de cuero. Rostro poco detallado para que cualquiera se identifique. Tres siluetas sin género marcado y un pañuelo: al empezar, uno de cuatro colores lisos (latón, por defecto; granate, azul telégrafo y cardenillo); los demás se ganan por rango o se compran en el mercado (canon K12). |
+| Cómo se le nombra | Con el alias que escriba (de 1 a 20 caracteres). Por defecto, los textos usan construcciones neutras («Te esperan en el Puerto», no «Estás listo»); en Ajustes se puede elegir trato femenino o masculino (canon b.1). |
 
 #### El Jefe (nombre real: Aurelio Ferrán)
 
 | | |
 |---|---|
 | Rol narrativo | Organiza el golpe del siglo. Mentor distante. Es el giro final. |
-| Rol pedagógico | **Da los briefings**: la mini-lección al empezar cada distrito, siempre con la misma estructura: situación del golpe, concepto con metáfora, ejemplo mínimo de código, la regla en una frase y qué vigilará el Escribano. Cita «el Libro» y enlaza al capítulo real. |
+| Rol pedagógico | **Da el plan del Jefe**: la mini-lección al empezar cada distrito, siempre con la misma estructura: situación del golpe, concepto con metáfora, ejemplo mínimo de código, la regla en una frase y qué vigilará el Escribano. Cita «el Libro» y enlaza al capítulo real. |
 | Personalidad | Sobrio, paciente, frases cortas, ironía seca. Nunca grita, nunca improvisa. Odia las palancas. |
 | Muletillas | «Lo dice el Libro.» «Una caja no se fuerza: se entiende.» |
 | Aspecto | Unos 65 años, abrigo largo verde botella, bastón con empuñadura de latón en forma de llave, guantes que no se quita, reloj de bolsillo. Su base es la trastienda de una relojería cerrada, **Relojería La Puntual**. |
@@ -303,10 +317,10 @@ Cada personaje tiene un **rol pedagógico** concreto: nadie está de adorno. Tam
 
 | | |
 |---|---|
-| Rol narrativo | Vende en el mercado negro. Su carrito plegable aparece en cada distrito. |
-| Rol pedagógico | **La escalera de pistas**. Nunca da la solución: vende maneras de mirar. **Estetoscopio**: te dice qué concepto está en juego («escucha: esto va de préstamos»). **Rayos X**: abre la lámina del mecanismo para ese código. **Chuleta**: un ejemplo resuelto parecido, no igual. **Silenciador**: un intento extra sin alarma. (Precios y equilibrio: sección de mecánicas.) |
+| Rol narrativo | Vende en el mercado negro. Su **carrito** plegable aparece en cada distrito (las pistas, dentro de la rueda); su **mercado** vende cosméticos y su **máquina** es el modo clásico. |
+| Rol pedagógico | **La escalera de pistas**, siempre en orden. Nunca da la solución ni elimina opciones: vende maneras de mirar. **Estetoscopio**: te dice qué concepto está en juego («escucha: esto va de préstamos»). **Rayos X**: resalta las líneas decisivas y abre la lámina parada justo antes de la línea conflictiva. **Chuleta**: un ejemplo resuelto parecido, no igual. Aparte, el **silenciador** (30 monedas, hasta 3 en el bolsillo): se pone antes de probar y, si esa combinación falla, no se enciende piloto; la rueda vuelve igual, con otra variante (canon K30). Las pistas no se pagan con el monedero: el Tuerto se queda una parte del botín de esa rueda, que la interfaz dice en monedas, así que nunca bloquean ni dejan deudas (canon K08 y K33). Precios y equilibrio: `sistemas-de-juego.md` §3.9 y §3.10 y canon d.5. |
 | Personalidad | Pícaro, regateador adorable, refranero torcido. Bromea con todo menos con la calidad de su género. |
-| Muletillas | «Yo vendo pistas, no milagros.» «Aquí no se fía, colega.» (del juego original) |
+| Muletillas | «Yo vendo pistas, no milagros.» «Aquí no se fía, colega.» (del juego original; solo en el mercado de cosméticos, porque las pistas nunca se fían ni se niegan: canon K08) |
 | Aspecto | Parche en un ojo y lupa de joyero encajada en el otro. Chaleco de mil bolsillos. Un carrito-quiosco que se despliega como una caja de herramientas. |
 | Color firma | Granate. |
 
@@ -315,11 +329,11 @@ Cada personaje tiene un **rol pedagógico** concreto: nadie está de adorno. Tam
 | | |
 |---|---|
 | Rol narrativo | Compañera de banda. Antigua telegrafista de Correos, ahora cerrajera. |
-| Rol pedagógico | **La mentora durante los retos.** Explica los errores en llano después de la ficha del Escribano, reformula, hace de «patito de goma» («explícamelo tú») y celebra sin condescender. Admite cuando algo es difícil. |
+| Rol pedagógico | **La mentora durante los retos.** Explica los errores en llano después de la ficha del Escribano, reformula, hace de «patito de goma» («explícamelo tú») y celebra sin condescender. Admite cuando algo es difícil. Tras dos fallos seguidos en un mismo concepto da el **refuerzo de Reme** (gratis) y, tras la alarma general, propone «Bajar una marcha» (canon K07 y b.5). |
 | Personalidad | Cálida, rápida, curiosa, con humor ligero. Habla como alguien que también tuvo que aprenderlo. |
 | Aspecto | Gafas redondas, auriculares de telegrafista al cuello, mono de trabajo, lápiz en la oreja. |
 | Color firma | Azul telégrafo. |
-| **Ferro** | Un cangrejo de cuerda de latón que construyó Reme. Es un **guiño a Ferris**, la mascota de la comunidad Rust (Ferris está dedicado al dominio público con CC0 [verificado en rustacean.net]; aun así, Ferro es un diseño propio). Ferro es el **puntero de los tutoriales**: camina de lado por la interfaz y señala con la pinza una línea de código o una pieza de la lámina. No habla: hace clic-clic. |
+| **Ferro** | Un cangrejo de cuerda de latón que construyó Reme. Es un **guiño a Ferris**, la mascota de la comunidad Rust (Ferris está dedicado al dominio público con CC0 [verificado en rustacean.net]; aun así, Ferro es un diseño propio). Ferro es el **puntero de los consejos**: camina de lado por la interfaz y señala con la pinza una línea de código o una pieza de la lámina. No habla: hace clic-clic. |
 
 #### El Palanca (Rómulo Bravo)
 
@@ -356,7 +370,7 @@ Cada personaje tiene un **rol pedagógico** concreto: nadie está de adorno. Tam
 
 ### 2.7 Muestras de diálogo
 
-**Briefing del Jefe: El Puerto (ownership).**
+**El plan del Jefe: El Puerto (ownership).**
 
 > **El Jefe:** En el puerto, cada taquilla tiene una sola llave. Una. Ni copias ni duplicados de feria.
 >
@@ -376,9 +390,9 @@ Cada personaje tiene un **rol pedagógico** concreto: nadie está de adorno. Tam
 
 **El Tuerto, al pedir una pista.**
 
-> **El Tuerto:** Psst. ¿Atascado? Este estetoscopio oye en qué está pensando la cerradura. No te digo la combinación, te digo dónde escuchar. Cuarenta monedas.
+> **El Tuerto:** Psst. ¿Atascado? Este estetoscopio oye en qué está pensando la cerradura. No te digo la combinación, te digo dónde escuchar. Me quedo diez de las cuarenta monedas de esta rueda.
 >
-> **El Tuerto** (si no te llega el dinero): Aquí no se fía, colega. Vuelve con botín.
+> **El Tuerto** (si dudas): Sin miedo, que no cobro por adelantado: me llevo mi parte de lo que saques en esta rueda. Yo vendo pistas, no milagros.
 >
 > **El Tuerto** (al usar el estetoscopio): Escucha... ¿Lo oyes? Eso es un préstamo que dura más de la cuenta.
 
@@ -394,7 +408,7 @@ Cada personaje tiene un **rol pedagógico** concreto: nadie está de adorno. Tam
 
 > **El Escribano:** Con su permiso: no compila. Artículo E0382. Usted entregó `botin` en la línea 5 y pretende leerlo en la línea 6. La llave ya no está en su poder.
 >
-> **El Escribano:** Sugerencia del fabricante: preste el valor con `&botin`, o encargue un duplicado con `botin.clone()`.
+> **El Escribano:** Sugerencia del fabricante: preste el valor con `&botin`, o encargue una taquilla gemela con `botin.clone()`.
 >
 > **El Escribano** (aviso): Nota al margen: la variable `herramienta` no se usa. No impide abrir, pero ensucia el trabajo.
 >
@@ -404,7 +418,7 @@ Cada personaje tiene un **rol pedagógico** concreto: nadie está de adorno. Tam
 
 > **El Palanca:** ¿Leer el plano? Yo hago palanca. `unwrap()` y para adelante.
 >
-> **El Palanca** (Correos, después de que salte la alarma general): ¿Y yo qué sabía que el telegrama venía vacío?
+> **El Palanca** (Correos, después de que llegue la inspectora por su `unwrap()`): ¿Y yo qué sabía que el telegrama venía vacío?
 >
 > **El Palanca** (en la Maqueta, a regañadientes): Vale... a lo mejor ensayar antes del golpe no es tan mala idea.
 
@@ -620,7 +634,8 @@ planos del cerrajero.
 pantalla de reto del Puerto en modo noche y en modo día con estos tokens (placa, HUD,
 ventanilla de código con sintaxis, lámina de *ownership*, dial, ruedas, botones y ficha del
 Escribano). Se abre en cualquier navegador; las fuentes se cargan de Google Fonts, así que sin
-conexión se ven las de respaldo.
+conexión se ven las de respaldo. La muestra es anterior al canon: su resaltado del código en
+colores queda sustituido por el código sobrio de §4.1.6 (canon K87).
 
 ---
 
@@ -755,18 +770,24 @@ que ayuda a recordar, y el par azul/naranja es el más robusto para el daltonism
 
 #### 4.1.6 Sintaxis del código
 
-Sobre `pizarra`. Todas las razones verificadas.
+Sobre `pizarra`. **El código no usa los colores que significan algo en otra parte** (canon K87 y
+d.13): el azul y el naranja quedan para `&` y `&mut` (§4.1.5), el rojo y el rosado para el error y
+el latón para lo que se pulsa. Una primera versión de esta tabla pintaba los tipos en el azul del
+pase de visita: en `fn guardar(maletin: String)`, justo cuando el valor se **mueve**, `String`
+salía del color de «prestado». Por eso todo va en `texto` y las categorías se distinguen por peso,
+cursiva y fuente; el único color propio es el gris de lápiz de los comentarios. Razones tomadas del
+plan maestro (5.3.6) [cálculo].
 
 | Elemento | Noche | Razón | Día | Razón | Estilo |
 |---|---|---|---|---|---|
-| Texto | `#F1E8CF` | 13,02 | `#13281F` | 14,64 | Recursive Mono lineal |
-| Palabra clave (`let`, `fn`, `mut`, `match`) | `#F0A6A0` | 8,08 | `#9A2F3C` | 6,95 | Peso 600 |
-| Tipo (`String`, `u32`, `Option`) | `#8CC8FF` | 8,96 | `#1D5A94` | 6,72 | |
-| Cadena (`"oro"`) | `#B9DC8A` | 10,36 | `#3F6B12` | 5,95 | |
-| Número (`250`) | `#F6A957` | 8,13 | `#8A4B00` | 6,41 | |
-| Macro (`println!`) | `#E2BC5E` | 8,78 | `#7A5A10` | 6,00 | |
-| *Lifetime* (`'a`) | `#C9A8F0` | 7,84 | `#6B3FA0` | 6,95 | |
-| Comentario | `#9DB3A8` | 7,16 | `#55706A` | 5,05 | **Recursive Mono informal** (parece lápiz) |
+| Texto | `texto` `#F1E8CF` | 13,02 | `texto` `#13281F` | 14,64 | Recursive Mono lineal, peso 400 |
+| Palabra clave (`let`, `fn`, `mut`, `match`) | `texto` | 13,02 | `texto` | 14,64 | Peso 600 |
+| Tipo (`String`, `u32`, `Option`) | `texto` | 13,02 | `texto` | 14,64 | Peso 500 |
+| Cadena (`"oro"`) | `texto` | 13,02 | `texto` | 14,64 | Cursiva |
+| Número (`250`) | `texto` | 13,02 | `texto` | 14,64 | Cifras tabulares |
+| Macro (`println!`) | `texto` | 13,02 | `texto` | 14,64 | Peso 500; el `!` siempre visible |
+| *Lifetime* (`'a`) | `texto` | 13,02 | `texto` | 14,64 | Cursiva |
+| Comentario | Gris de lápiz `#C4C8C8` | 9,43 | Gris de lápiz `#4A4A40` | 8,43 | **Recursive Mono informal** (parece lápiz) |
 | Línea en ejecución | fondo `#1F3E34` | marfil 9,56 | fondo `#E8EFD9` | tinta 13,16 | Flecha de latón en el margen |
 | Error | subrayado ondulado `#FF9A8F` | | `#A8231B` | | Además, marca ✕ en el margen |
 
@@ -776,7 +797,7 @@ Nunca para texto ni para información.
 
 | Nombre | Hex | Dónde |
 |---|---|---|
-| Pan de oro | `#C9A23F` | Filetes, logo, insignias de oro (4,54 a 6,61 sobre las superficies de noche, pero no se usa como texto) |
+| Pan de oro | `#C9A23F` | Filetes, logo, insignias de pan de oro (4,54 a 6,61 sobre las superficies de noche, pero no se usa como texto) |
 | Herrumbre | `#B4532A` | Manchas de óxido, el rastro del Palanca, llaves oxidadas (2,19 a 3,19: solo ilustración) |
 | Cardenillo | `#5E9C8A` | Pátina de cobre en farolas y tejados |
 | Luz de sodio | `#F6C66B` | Luz de farolas y la luz que sale de la caja al abrirse |
@@ -787,13 +808,19 @@ Nunca para texto ni para información.
 - Noche: fondo `#0C221C`, texto `#FFFFFF` (16,65:1), acento `#FFD866` (12,10:1).
 - Día: fondo `#FFFFFF`, texto `#06140F` (18,84:1), acento `#5A3E00` (9,89:1).
 
-**Colores para daltonismo** (ajuste). Los iconos y formas ya hacen el trabajo, pero este ajuste
-cambia además los semánticos a pares de azul y naranja:
+**Colores para daltonismo** (ajuste con tres valores: No, Rojo y verde, Azul y amarillo; canon
+K64). Los iconos y formas ya hacen el trabajo, pero «Rojo y verde» cambia además los semánticos.
+Ninguno puede coincidir con un color de memoria `--mem-*` (canon K88): una primera versión usaba
+para el éxito el azul del pase de visita y para el error el naranja del pase de obra. Ahora el
+éxito va en marfil o tinta con el círculo ✓, y el error naranja se usa **solo fuera de las
+láminas**; dentro de ellas, el octógono del error va en el color del texto. «Azul y amarillo»
+(tritanopía) solo se ofrecerá cuando su paleta esté diseñada y verificada. Razones sobre
+`esmalte` / `esmalte-alto` / `pizarra`:
 
 | Rol | Noche | Día |
 |---|---|---|
-| Éxito | `#8CC8FF` (7,66 / 6,15 / 8,96) | `#1D5A94` (5,46 / 6,40 / 6,72) |
-| Error | `#F4975A` (6,10 / 4,90 / 7,14) | `#A4470F` (4,60 / 5,40 / 5,67) |
+| Éxito | Marfil `#F1E8CF` con el círculo ✓ (11,13 / 8,94 / 13,02) | Tinta `#13281F` con el círculo ✓ (11,88 / 13,93 / 14,64) |
+| Error (solo fuera de las láminas) | `#F4975A` (6,10 / 4,90 / 7,14) | `#A4470F` (4,60 / 5,40 / 5,67) |
 | Aviso | `#F2D35B` (9,23 / 7,41 / 10,80) | `#6E5A00` (5,14 / 6,02 / 6,33) |
 | Información | marfil `#F1E8CF` | tinta `#13281F` |
 
@@ -805,9 +832,9 @@ comprobados en los archivos `METADATA.pb` del repositorio `google/fonts` [verifi
 | Familia | Diseño | Ejes variables | Rol | Por qué esta |
 |---|---|---|---|---|
 | **Besley** | Owen Earl | `wght` 400 a 900, con cursiva | Títulos, placas, nombres de distrito, el logo secundario | Es una Clarendon: la letra de las placas de fabricante y de los rótulos de las cajas de caudales. Tiene peso para grabarse en latón. |
-| **Archivo** | Omnibus-Type (fundición de Buenos Aires) | `wdth` 62 a 125, `wght` 100 a 900, con cursiva | Toda la interfaz y la lectura: briefings, explicaciones, botones, HUD | Grotesca inspirada en las de finales del XIX, de la misma época que el mundo. El eje de anchura permite estrecharla para el HUD sin cambiar de familia. Excelente con tildes, `ñ`, `¿` y `¡`. |
+| **Archivo** | Omnibus-Type (fundición de Buenos Aires) | `wdth` 62 a 125, `wght` 100 a 900, con cursiva | Toda la interfaz y la lectura: el plan del Jefe, explicaciones, botones, HUD | Grotesca inspirada en las de finales del XIX, de la misma época que el mundo. El eje de anchura permite estrecharla para el HUD sin cambiar de familia. Excelente con tildes, `ñ`, `¿` y `¡`. |
 | **Recursive** | Arrow Type, Stephen Nixon | `MONO` 0 a 1, `CASL` 0 a 1, `wght` 300 a 1000, `slnt` −15 a 0, `CRSV` 0 a 1 | Código (`MONO 1`, `CASL 0`), comentarios del código (`MONO 1`, `CASL 1`), notas a lápiz de Reme en las láminas (`MONO 0`, `CASL 1`) | Una sola familia para el código y para la «letra a mano» sin perder el monoespaciado. Los comentarios parecen escritos a lápiz por Ferrán. |
-| **Atkinson Hyperlegible Next** (opcional) | Braille Institute y colaboradores | `wght` 200 a 800, con cursiva | Sustituye a Archivo si el jugador elige «Fuente de lectura fácil» | Diseñada para baja visión: distingue al máximo letras parecidas. |
+| **Atkinson Hyperlegible Next** (opcional) | Braille Institute y colaboradores | `wght` 200 a 800, con cursiva | Sustituye a Archivo si el jugador la elige en el ajuste «Fuente» (Lectura; canon d.14) | Diseñada para baja visión: distingue al máximo letras parecidas. |
 
 **Reglas tipográficas.**
 
@@ -823,16 +850,17 @@ comprobados en los archivos `METADATA.pb` del repositorio `google/fonts` [verifi
 
 Basada en la escala clásica de *The Elements of Typographic Style* (6, 7, 8, 9, 10, 11, 12, 14,
 16, 18, 21, 24, 36, 48, 60, 72). Tamaños en px a 100 % de zoom; el ajuste «Tamaño del texto»
-los multiplica de 90 % a 150 %.
+los multiplica en siete pasos: 90, 100, 110, 125, 150, 175 y 200 % (`--escala-texto` de 0,9 a
+2,0; canon K53). El 200 % es el que piden las WCAG (criterio 1.4.4).
 
 | Token | Tamaño / interlínea | Familia y ajustes | Uso |
 |---|---|---|---|
 | `t-placa` | 72 / 76 | Besley 800 | Portada, nombre del distrito en la apertura. Rara vez. |
-| `t-titulo-1` | 48 / 52 | Besley 700 | Nombre del distrito en el briefing |
+| `t-titulo-1` | 48 / 52 | Besley 700 | Nombre del distrito en el plan del Jefe |
 | `t-titulo-2` | 36 / 42 | Besley 700 | Título de pantalla (Insignias, Ajustes) |
 | `t-titulo-3` | 24 / 30 | Besley 600 | Nombre de la caja, título de la ficha del Escribano |
 | `t-subtitulo` | 21 / 28 | Archivo 600, `wdth` 100 | Preguntas del reto, subtítulos |
-| `t-cuerpo` | 18 / 28 | Archivo 400, `wdth` 100 | **Texto base**: briefings, explicaciones, opciones |
+| `t-cuerpo` | 18 / 28 | Archivo 400, `wdth` 100 | **Texto base**: el plan del Jefe, explicaciones, opciones |
 | `t-cuerpo-s` | 16 / 24 | Archivo 400 | Texto secundario, ayudas |
 | `t-hud` | 16 / 20 | Archivo 600, `wdth` 75, cifras tabulares | Monedas, contadores |
 | `t-nota` | 14 / 20 | Archivo 500 | Pies de lámina, metadatos. **Mínimo absoluto: nunca menos de 14 px.** |
@@ -840,8 +868,9 @@ los multiplica de 90 % a 150 %.
 | `t-codigo-s` | 16 / 24 | Igual | Código dentro de las láminas y de las fichas |
 | `t-lapiz` | 16 / 22 | Recursive `MONO 0`, `CASL 1`, `wght` 500 | Anotaciones a mano en las láminas |
 
-**Medida.** Briefings y explicaciones: máximo **64 caracteres** por línea. Interfaz general:
-máximo 72. Alineación siempre a la izquierda (nunca justificado: los ríos de espacios
+**Medida.** El plan del Jefe y las explicaciones: máximo **64 caracteres** por línea (80 con el
+ajuste «Ancho de los párrafos: Amplio»). Interfaz general: máximo 72. Código: 60 caracteres a
+18 px (canon d.13). Alineación siempre a la izquierda (nunca justificado: los ríos de espacios
 dificultan la lectura en pantalla, y el código se lee alineado a la izquierda).
 
 ### 4.3 Espaciado y maquetación
@@ -865,7 +894,9 @@ Móvil (menos de 768): una columna; la lámina pasa a una pestaña «Ver el meca
 
 El héroe: la puerta de la cámara del Banco Central (render 3D) con el logo fileteado. Sus
 **15 pestillos** muestran tu progreso global. El dial **responde a tu selección**: gira hasta
-apuntar a la opción del menú que tiene el foco.
+apuntar a la opción del menú que tiene el foco. Los textos del menú son los verbos canónicos
+(canon b.9; la portada definitiva, con el menú agrupado en «Esta noche» y «Tu banda», está en el
+plan maestro, 4.4.1).
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────┐
@@ -874,7 +905,7 @@ apuntar a la opción del menú que tiene el foco.
 │   │ Seguir el golpe          │◀─ foco │  ▓ ▓ ▓ ▓ ▓   pestillos   ▓ ▓ ▓ ▓ ▓    │     │
 │   │ El Puerto, caja 2 de 4   │        │ ▓                                    ▓ │     │
 │   ╰──────────────────────────╯        │ ▓     REVIENTACAJAS (fileteado)      ▓ │     │
-│     Empezar desde el principio        │ ▓      el golpe del siglo            ▓ │     │
+│     Cambiar de partida                │ ▓      el golpe del siglo            ▓ │     │
 │     Plano de Herrumbre                │ ▓            ╭───────╮               ▓ │     │
 │     Insignias                         │ ▓            │ dial ─┼── apunta a la ▓ │     │
 │     Ajustes                           │ ▓            ╰───────╯   opción      ▓ │     │
@@ -904,22 +935,30 @@ apuntar a la opción del menú que tiene el foco.
 │                                                                                    │
 │ ╭ El Puerto ───────────────────────────────────────────────────────────────────╮   │
 │ │ Ownership: quién tiene la llave de cada valor.   Libro, capítulo 4.1          │   │
-│ │ ruedas ◉ ◉ ○ ○        llaves: 3 talladas, 1 oxidada       [ Seguir en El Puerto ] │
+│ │ ruedas ◉ ◉ ○ ○        llaves: 4 talladas, 1 con óxido     [ Seguir en El Puerto ] │
 │ ╰──────────────────────────────────────────────────────────────────────────────╯   │
 └────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 Cada parada es un disco de esmalte con un anillo dividido en segmentos (uno por caja). Parada
-actual: anillo de latón. Parada bloqueada: solo contorno y el texto «Se abre al terminar…».
+actual: anillo de latón. Parada bloqueada: solo contorno y el texto «Se abre al terminar…». La
+talla y el óxido de las llaves se dicen por separado (canon K66). Una parada que aún no está en la
+versión publicada no está bloqueada, sino **sin servicio todavía**: contorno discontinuo y una
+tablilla colgada con una raya; su ficha se puede leer, pero no tiene botón de empezar, y solo la
+primera lleva el texto «Sin servicio todavía. El tranvía llegará hasta aquí en una próxima
+versión.» (canon K109).
 
-#### 4.3.3 Briefing
+#### 4.3.3 El plan del Jefe
+
+La mini-lección de cada distrito se llama **el plan del Jefe**; «briefing» queda fuera de la
+interfaz (canon K14). Al final del plan, «Empezar la primera caja» o «Saltar el plan».
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────┐
 │  [fondo: render del distrito, día o noche, desenfocado al 30 %]                     │
 │                                                                                    │
 │  ╭───────────────╮   El Puerto                                   (t-titulo-1)      │
-│  │  retrato del  │   Briefing del Jefe                                             │
+│  │  retrato del  │   El plan del Jefe                                              │
 │  │  Jefe (2D)    │                                                                 │
 │  ╰───────────────╯   «En el puerto, cada taquilla tiene una sola llave.            │
 │                       Una. Ni copias ni duplicados de feria.»       (64 car. máx.) │
@@ -932,14 +971,17 @@ actual: anillo de latón. Parada bloqueada: solo contorno y el texto «Se abre a
 │                      La regla: una llave, un dueño.                                │
 │                      Leer más en el Libro: 4.1 ¿Qué es el ownership?               │
 │                                                                                    │
-│   ◀ Anterior     2 de 5                                  [ Siguiente ]  [ Saltar ] │
+│   [ Anterior ]   2 de 5                          [ Siguiente ]  [ Saltar el plan ] │
 └────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 #### 4.3.4 Ficha del Escribano (fallo)
 
 Aparece sobre el reto, desde el ventanuco del Escribano. Nunca tapa el código: se coloca en la
-columna de la lámina, o debajo en móvil.
+columna de la lámina, o debajo en móvil. Tras un fallo, la rueda vuelve más tarde con otra
+variante, así que el botón es «Siguiente rueda»; «Volver a intentarlo» solo aparece si era la
+última rueda de la caja (canon b.9 y K55). En las 10 primeras fichas del juego, el mensaje original
+de `rustc` sale desplegado y anotado (§6.5).
 
 ```
 ╭─ Ficha del Escribano ─────────────────────────────────────── Artículo E0382 ─╮
@@ -957,11 +999,11 @@ columna de la lámina, o debajo en móvil.
 │  Cómo arreglarlo                                                             │
 │  1. Presta en vez de entregar: guardar(&botin), y cambia el parámetro        │
 │     a &str o &String.                                                        │
-│  2. O encarga un duplicado: guardar(botin.clone()). Cuesta más, funciona.    │
+│  2. O encarga una taquilla gemela: guardar(botin.clone()). Cuesta más.       │
 │                                                                              │
 │  ▸ Ver el mensaje original de rustc                                          │
 │  ▸ Leer en el Libro: 4.1 ¿Qué es el ownership?                               │
-│                                   [ Volver a intentarlo ]  [ Pedir pista ]   │
+│                     [ Siguiente rueda ]  [ Ver la lámina paso a paso ]       │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ```
 
@@ -969,13 +1011,13 @@ columna de la lámina, o debajo en móvil.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────┐
-│ ╭ Insignias ╮    12 de 40 conseguidas                       [ Todas ] [ Por distrito ] │
+│ ╭ Insignias ╮    12 de 116 conseguidas                      [ Todas ] [ Por distrito ] │
 │ ╰───────────╯                                                                      │
 │  ╭─ estuche de terciopelo verde ──────────────────────────────────────────────╮   │
-│  │   (◆)        (◆)        (◆)        ( )        ( )        (◆)               │   │
-│  │ Primer      Manos      Lector de  hueco con  hueco con  Una llave,       │   │
-│  │ clac        limpias    letra      silueta    silueta    un dueño         │   │
-│  │ latón       plata      pequeña                          oro              │   │
+│  │   (●)        (●)        (●)        ( )        ( )        (▼)               │   │
+│  │ Primer      Manos      Letra      hueco con  hueco con  Una llave,       │   │
+│  │ clac        limpias    pequeña    silueta    silueta    un dueño         │   │
+│  │ hierro      plata      latón                            latón            │   │
 │  ╰────────────────────────────────────────────────────────────────────────────╯   │
 │  ╭ Manos limpias ─────────────────────────────────────────────────────────────╮   │
 │  │ Abre una caja sin pedir ninguna pista.   Conseguida en El Puerto.          │   │
@@ -983,31 +1025,49 @@ columna de la lámina, o debajo en móvil.
 └────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
+(●) es la forma de círculo y (▼) la de escudo de las insignias de distrito; el rombo queda para
+las secretas (canon d.11 y K106). El recuento es el del catálogo de sistemas §6: 116 en
+escritorio con el contrarreloj apagado (109 en la web; canon d.11). Cada metal lleva además su
+marca en el aro (§4.9; canon K104), y el nombre «Letra pequeña» es la forma neutra de «Lector de
+letra pequeña» (canon K102).
+
 #### 4.3.6 Ajustes
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────┐
-│ ╭ Ajustes ╮                                                         [ Volver ]     │
+│ ╭ Ajustes ╮                                               [ Volver a la portada ]  │
 │ ╰─────────╯                                                                        │
-│  Aspecto            Modo de color      ( Automático )  ( Noche )  ( Día )           │
-│  Lectura            Tamaño del texto   ├──────●────────┤  110 %                     │
-│                     Fuente             ( Archivo )  ( Lectura fácil )               │
-│  Movimiento         Animaciones        ( Completas )  ( Reducidas )  ( Mínimas )    │
-│  Sonido             Música             ├────●──────────┤                            │
-│                     Ambiente           ├──────●────────┤                            │
-│                     Efectos            ├────────●──────┤                            │
-│                     Subtítulos de sonido          [interruptor: encendido]          │
-│  Accesibilidad      Contraste alto                [interruptor: apagado]            │
-│                     Colores para daltonismo       [interruptor: apagado]            │
-│                     Modo calma (sin alarmas sonoras)  [interruptor: apagado]        │
-│  Aprendizaje        Mostrar términos en inglés    [interruptor: encendido]          │
-│                     Abrir el mensaje original de rustc  [interruptor: apagado]      │
-│  Tus datos          [ Exportar progreso ]  [ Importar progreso ]  [ Borrar progreso ] │
+│  Aspecto        Modo de color               [ Como el sistema ▾ ]                  │
+│                 Contraste alto              [ Como el sistema ▾ ]                  │
+│                 Colores para daltonismo     [ No ▾ ]                               │
+│  Lectura        Tamaño del texto            ├───●────────────┤  110 %              │
+│                 Fuente                      [ Archivo ▾ ]                          │
+│                 Mostrar términos en inglés  [interruptor: encendido]               │
+│  Movimiento     Animaciones                 [ Como el sistema ▾ ]                  │
+│  Sonido         General                     ├────────────●───┤  80                 │
+│                 Música                      ├─────────●──────┤  60                 │
+│                 Ambiente                    ├───────●────────┤  50                 │
+│                 Efectos                     ├────────────●───┤  80                 │
+│                 Interfaz                    ├─────────●──────┤  60                 │
+│                 Subtítulos de sonido        [interruptor: encendido]               │
+│                 Modo calma                  [interruptor: apagado]                 │
+│  Juego          Mensaje original de rustc   [ Plegado ▾ ]                          │
+│  Accesibilidad  Foco más visible            [interruptor: apagado]                 │
+│  Tus datos      [ Exportar progreso ] [ Importar progreso ] [ Borrar mi progreso ] │
 └────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 La vista previa del modo de color es **en vivo**: al pasar de Noche a Día, la placa de
 «Aspecto» cambia de luz al momento, así se ve qué se está eligiendo.
+
+El boceto es un extracto. La pantalla tiene diez secciones: Aspecto, Lectura, Movimiento, Sonido,
+Juego, Tu perfil, Accesibilidad, Tus datos, Taller (solo escritorio) e Información (canon K65 y
+d.14). Valores que fija el canon: **Modo de color** con cuatro valores, Como el sistema (por
+defecto), Según la hora, Noche y Día (K54); tamaño del texto de 90 a 200 % en siete pasos (K53);
+volúmenes General 80, Música 60, Ambiente 50, Efectos 80 e Interfaz 60 (K63); subtítulos de sonido
+encendidos (K62); colores para daltonismo con tres valores (K64); y el mensaje original de `rustc`
+con tres valores, Plegado, Desplegado o Al lado de la traducción (K61). No hay botón de guardar:
+cada cambio se aplica al momento.
 
 ### 4.4 Radios por material
 
@@ -1074,8 +1134,9 @@ si tiene nombre accesible y ayuda emergente.
 
 Juego inicial (unos 45): llave patentada, ojo (pase de visita), llave inglesa (pase de obra),
 gancho vacío (movido), taquilla, taquilla abierta, maletín, sobre, telegrama, sello, lupa,
-estetoscopio, silenciador, rayos X, chuleta (papel doblado), campana, piloto, dial, rueda de
-combinación, pestillo, manivela, engranaje (ajustes), luna, sol, luna y sol (automático),
+estetoscopio, silenciador, rayos X, chuleta (papel doblado), taquilla gemela (dos taquillas y un
+relojito, para `clone()`; canon K84), campana, piloto, dial, rueda de
+combinación, pestillo, manivela, engranaje (ajustes), luna, sol, luna y sol (como el sistema),
 altavoz, nota musical, subtítulos, «Aa» (texto), ondas (movimiento), contraste, cuaderno,
 llavero, insignia, plano, tranvía, casa (portada), atrás, cerrar, ayuda, información, aviso,
 éxito, error, candado cerrado, candado abierto, paso adelante, reiniciar, Ferro.
@@ -1122,20 +1183,31 @@ Ninguna textura toca el área del código. Todas se desactivan con «Contraste a
 |---|---|---|---|
 | **Dial** | Selector de respuesta y eco visual: la lista de opciones es un grupo de botones de opción normal; el dial gira para apuntar a la elegida. | 2 a 6 posiciones, foco, confirmado | El propio grupo de opciones |
 | **Ruedas** | Progreso dentro de una caja: un reto, una rueda. Al acertar, la muesca se alinea bajo la cerca. Es como funciona de verdad una cerradura de combinación. | Desalineada, alineada, actual | «Ruedas alineadas: 2 de 4» |
-| **Pestillos** | Progreso global: los 15 pestillos de la cámara final. Cada distrito terminado retira uno, con su nombre grabado. | Echado, retirado | «5 de 15 pestillos retirados» |
-| **Llavero** | Dominio de cada concepto: una llave por concepto. **En bruto** (sin aprender), **tallada** (aprendido), **pulida** (dominado), **oxidada** (toca repasar). | 4 estados, siempre con texto | «Préstamos: tallada. Toca repasar en 2 días.» |
+| **Pestillos** | Progreso global: los 15 pestillos de la cámara final. Cada distrito terminado retira uno, con su nombre grabado. Se dora cuando todas las llaves del distrito se han pulido alguna vez. | Echado, retirado, retirado y dorado | «5 de 15 pestillos retirados» |
+| **Llavero** | Dominio de cada concepto: una llave por concepto (148), en un aro por parada. **Talla**: **en bruto** (sin aciertos), **tallada** (de 1 a 3 dientes), **pulida** (dominada) y **consolidada**. **Óxido**, aparte y sin bajar nunca la talla: leve, medio o fuerte, en herrumbre con textura granulada y texto. Una estrellita permanente marca la llave que «estuvo pulida» (canon K66 y d.8). | 4 tallas × 3 óxidos y la marca, siempre con texto | «Préstamos: tallada, 2 dientes. Óxido leve.» |
 | **Placa** | Cabecera de latón atornillada | Normal | Es un encabezado real (`h1`/`h2`) |
 | **Interruptor de baquelita** | Interruptores de ajustes | Encendido, apagado, foco, deshabilitado | `role="switch"` con estado |
 | **Regulador** | Deslizador con forma de mando de radio | Valor, foco | Valor en texto al lado |
-| **Piloto** | Lámpara de estado (alarmas, compilando) | Apagado, verde, ámbar, rojo; con forma distinta cada uno | Texto al lado |
+| **Piloto** | Lámpara de estado (alarmas, compilando) | Apagado, verde, ámbar, rojo; con forma distinta cada uno. «Compilando» es el piloto ocupado con un reloj (canon K106) | Texto al lado («Alarmas: 1 de 3») |
 | **Etiqueta de equipaje** | Ayuda emergente y glosario | Abierta al recibir foco o al pasar el ratón | `aria-describedby` |
 | **Ventanilla de código** | Panel del código | Lectura, hueco editable, línea actual, error | Código como texto real, nunca imagen |
 | **Lámina** | Panel del mecanismo | Paso a paso | Descripción textual de cada paso |
 | **Ficha del Escribano** | Resultado de compilar | Conforme, rechazo, nota al margen | Región `aria-live="polite"` |
-| **Insignia** | Logro: insignia de solapa esmaltada (estilo *cloisonné*) | Bloqueada (hueco con silueta y pista), conseguida | Nombre y condición en texto |
+| **Insignia** | Insignia de solapa esmaltada (estilo *cloisonné*) | Bloqueada (hueco con silueta y condición), secreta (rombo con «?»), con progreso («6 de 10»), conseguida | Nombre y condición en texto |
 
-**Metales de las insignias:** hierro (comunes), latón (de distrito), plata (de maestría), pan de
-oro (secretas).
+**Metales de las insignias** (canon K69 y d.11): hierro (primeros pasos y hábitos comunes), latón
+(distritos y hábitos sostenidos), plata (maestría) y pan de oro (las secretas, las dos del final y
+`trabajo_de_orfebre`). El jugador ve el metal, nunca un porcentaje de jugadores que la tienen. Como
+el latón y el pan de oro son dorados casi iguales, **el metal no va solo en el color** (canon
+K104): cada uno lleva una marca en el aro, que se repite en el resumen por metal del estuche, en el
+aviso y en la ficha:
+
+| Metal | Marca en el aro |
+|---|---|
+| Hierro | Aro liso |
+| Latón | Un filete |
+| Plata | Aro moleteado (estrías finas) |
+| Pan de oro | Doble filete con una estrella |
 
 **Opción elegida** (en listas de respuestas y ajustes): superficie `esmalte-alto` y borde de
 latón de 2 px (6,03:1 de noche y 5,71:1 de día frente a la superficie), más el punto relleno del
@@ -1144,12 +1216,17 @@ quedaba sucio y poco claro.
 
 ### 4.10 Tokens en código
 
-Una sola fuente de verdad (`tokens.json` o `tokens.toml`) que genera CSS y constantes de Rust
-(lo concreta la sección técnica). Ejemplo de salida CSS:
+Una sola fuente de verdad (`tokens.toml`) que genera CSS y constantes de Rust (lo concreta la
+sección técnica). El modo de color va en el atributo **`data-tema="noche|dia"`** de `<html>`; los
+esmaltes comprados en el mercado, en **`data-esmalte`** (canon K51). En el `tokens.css` generado,
+cada color se escribe una sola vez con `light-dark(día, noche)` y `color-scheme` forzado por
+`data-tema`, para que «Como el sistema» funcione antes de que cargue el JavaScript; las variantes
+(contraste alto, daltonismo, esmaltes) van en bloques aparte (canon K105). Los dos bloques de abajo
+son **la tabla de valores** de cada modo, no el mecanismo:
 
 ```css
-:root,
-[data-modo="noche"] {
+/* Valores de noche (en tokens.css: el segundo argumento de light-dark) */
+[data-tema="noche"] {
   --esmalte: #16332C;
   --esmalte-alto: #1F433A;
   --pizarra: #0F2621;
@@ -1169,9 +1246,11 @@ Una sola fuente de verdad (`tokens.json` o `tokens.toml`) que genera CSS y const
   --mem-compartido: #8CC8FF;
   --mem-mutable: #F4975A;
   --mem-movido: #7E918A;
+  --codigo-comentario: #C4C8C8;  /* gris de lápiz: el único color propio del código (K87) */
 }
 
-[data-modo="dia"] {
+/* Valores de día (en tokens.css: el primer argumento de light-dark) */
+[data-tema="dia"] {
   --esmalte: #D8E4DC;
   --esmalte-alto: #EEF4EF;
   --pizarra: #F6F9F4;
@@ -1191,11 +1270,17 @@ Una sola fuente de verdad (`tokens.json` o `tokens.toml`) que genera CSS y const
   --mem-compartido: #1D5A94;
   --mem-mutable: #A4470F;
   --mem-movido: #6F8078;
+  --codigo-comentario: #4A4A40;
 }
 
-@media (prefers-color-scheme: light) {
-  :root:not([data-modo]) { /* modo Automático: copia de los valores de día */ }
+/* Mecanismo real (extracto): sin atributo, manda el sistema («Como el sistema») */
+:root {
+  color-scheme: light dark;
+  --esmalte: light-dark(#D8E4DC, #16332C);
+  --texto:   light-dark(#13281F, #F1E8CF);
 }
+:root[data-tema="noche"] { color-scheme: dark; }
+:root[data-tema="dia"]   { color-scheme: light; }
 
 :root {
   --fuente-titulos: "Besley", Georgia, serif;
@@ -1211,8 +1296,16 @@ Una sola fuente de verdad (`tokens.json` o `tokens.toml`) que genera CSS y const
   font-family: var(--fuente-codigo);
   font-variation-settings: "MONO" 1, "CASL" 0;
   font-feature-settings: "liga" 0, "dlig" 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--texto);                       /* todo en texto (K87) */
 }
-.codigo .comentario { font-variation-settings: "MONO" 1, "CASL" 1; }
+.codigo .clave { font-weight: 600; }
+.codigo .tipo, .codigo .macro { font-weight: 500; }
+.codigo .cadena, .codigo .vida { font-style: italic; }
+.codigo .comentario {
+  font-variation-settings: "MONO" 1, "CASL" 1;
+  color: var(--codigo-comentario);
+}
 ```
 
 ---
@@ -1225,13 +1318,13 @@ Una sola fuente de verdad (`tokens.json` o `tokens.toml`) que genera CSS y const
 2. **El movimiento responde a lo que haces.** Pulsar, elegir, alinear, abrir. Nada se mueve «porque sí» al cargar una pantalla.
 3. **El movimiento es mecánico.** Las piezas tienen peso: arrancan despacio, frenan en seco, hacen clic. Nada flota ni rebota como goma.
 4. **El movimiento explica.** En las láminas, lo que se mueve es exactamente lo que cambia en la memoria.
-5. **Nada parpadea más de tres veces por segundo** (criterio 2.3.1 de las WCAG). La alarma no inunda la pantalla de rojo.
+5. **Nada parpadea más de dos veces por segundo** (el criterio 2.3.1 de las WCAG pone el límite en tres; el juego deja margen, canon K58 y d.16). La alarma no inunda la pantalla de rojo.
 
 ### 5.2 El momento orquestado: «La apertura»
 
 Se dispara cuando el jugador pulsa **Girar la manivela** después de alinear la última rueda. Es
 una acción suya, no una sorpresa. Dura unos 2,6 segundos y **se puede saltar** en cualquier
-momento (clic, Espacio o Escape llevan al estado final).
+momento (clic, Espacio, Escape o cualquier tecla llevan al estado final; canon K59).
 
 | Tiempo | Qué pasa | Sonido |
 |---|---|---|
@@ -1267,7 +1360,7 @@ normales, para no cansar.
 | Foco de teclado | Aparece el anillo de latón | Instantáneo | Ninguno |
 | Elegir una opción | El dial gira a esa posición en saltos de trinquete | 150 ms por salto, `steps()` | Tic por salto |
 | Respuesta correcta | La rueda gira hasta alinear la muesca y el piloto se enciende en verde | 240 ms, mecánica | Clic de rueda |
-| Respuesta incorrecta | El piloto rojo late dos veces; aparece la ficha del Escribano. **Sin sacudidas de pantalla** | 2 × 300 ms; ficha 200 ms | Campanilla de fin de línea de máquina de escribir |
+| Respuesta incorrecta | El piloto rojo late dos veces; aparece la ficha del Escribano. **Sin sacudidas de pantalla** | 2 latidos de 500 ms (canon K58); ficha 200 ms | Campanilla de fin de línea de máquina de escribir |
 | Interruptor | La palanca cambia de lado | 120 ms, salida | Clic doble |
 | Cambiar de modo día/noche | Fundido de colores, como una lámpara que se enciende despacio. Sin parpadeos | 400 ms | Interruptor de pared |
 | Abrir una ficha o etiqueta | Fundido y desplazamiento de 12 px desde su origen (el ventanuco, el término) | 200 ms, salida | Papel |
@@ -1275,7 +1368,7 @@ normales, para no cansar.
 | Paso a paso de la lámina | La línea actual se desplaza; en la lámina, solo se mueve lo que cambia (la llave viaja por un camino) | 160 ms la línea; 320 ms la llave | Tic de manivela |
 | Contar monedas | Cifra que sube | 600 ms, salida | Monedas |
 | Insignia conseguida | Escala de 0,9 a 1 y un único destello del metal | 160 ms + 400 ms | Pin y tres notas de trompeta con sordina |
-| Alarma | Tres latidos del piloto rojo y la campana | 3 × 333 ms | Campana (versión suave disponible) |
+| Alarma general (tercer piloto) | Tres latidos del piloto rojo y la campana. Nada inunda la pantalla | 3 latidos de 500 ms (canon K58) | Campanilla de recepción doble en las cajas normales; en la caja del distrito, timbre, campanilla suave o solo visual, según el ajuste «Alarma de la caja del distrito» (canon d.14) |
 
 ### 5.4 Tokens de duración y curva
 
@@ -1295,8 +1388,10 @@ normales, para no cansar.
 
 ### 5.5 Movimiento reducido
 
-El ajuste **Animaciones** tiene tres niveles. Por defecto sigue a `prefers-reduced-motion` del
-sistema (si está activo, empieza en «Reducidas»).
+El ajuste **Animaciones** tiene tres niveles, Completas, Reducidas y Mínimas, más el valor por
+defecto, «Como el sistema», que sigue a `prefers-reduced-motion` (si está activo, empieza en
+«Reducidas»). En el código, `data-movimiento` vale `completo`, `reducido` o `ninguno` (canon K52 y
+d.14).
 
 | Elemento | Completas | Reducidas | Mínimas |
 |---|---|---|---|
@@ -1304,11 +1399,12 @@ sistema (si está activo, empieza en «Reducidas»).
 | Dial | Gira en saltos | Salta a la posición sin girar | Salta |
 | Ruedas | Giran hasta alinearse | Cambian de estado con fundido de 120 ms | Cambio directo |
 | Ferro | Camina hasta el objetivo | Aparece junto al objetivo | Se sustituye por un marco de latón alrededor del objetivo |
-| Lámina paso a paso | La llave viaja por un camino | La llave aparece en su sitio nuevo con un halo durante un paso | Igual, sin halo |
+| Lámina paso a paso | La llave viaja por un camino | La llave aparece en su sitio nuevo con un halo durante un paso | Igual, también con el halo (canon K60) |
+| Halo de lo que cambió | Fijo durante el paso | Fijo durante el paso | **Fijo durante el paso**: el halo no es movimiento, es la información de qué cambió (canon K60) |
 | Fichas y etiquetas | Fundido y desplazamiento | Solo fundido de 120 ms | Aparecen |
 | Monedas | Cuentan | Valor final directo | Valor final |
 | Fondos con paralaje | Activo | Desactivado | Desactivado |
-| Alarma | Tres latidos | Piloto fijo en rojo y texto | Piloto fijo en rojo y texto |
+| Pilotos (fallo y alarma general) | Laten (2 o 3 latidos de 500 ms) | Piloto fijo en rojo y texto | Piloto fijo en rojo y texto |
 
 ### 5.6 Lo que no se anima nunca
 
@@ -1347,8 +1443,8 @@ Las láminas son la mitad del juego. Se ven junto al código, avanzan línea a l
 | Tipo | **El molde del casillero** | Forma y anchura según el tipo; un `u8` es una cajita de 8 compartimentos de bit | El tipo fija tamaño y operaciones | |
 | Dueño (*ownership*) | **La llave patentada** (no se puede duplicar) | Llave con una chapa grabada: número de taquilla (dirección), ocupado (longitud) y capacidad | Cada valor tiene un único dueño; `String` y `Vec` guardan en la pila exactamente esos tres datos | |
 | Mover | **Entregar la llave** | La llave viaja al casillero nuevo; el viejo queda con el gancho vacío y el sello **Movido** | Se copian los tres datos de la pila y el compilador prohíbe usar el origen | **No** se copian ni se borran los datos de la consigna |
-| `Copy` | **Fotocopia** | Valores que caben en la mano (números, `bool`, `char`) se fotocopian: los dos siguen valiendo | Los tipos `Copy` se duplican bit a bit | También son `Copy` los pases de visita (`&T`): se pueden fotocopiar. Los pases de obra (`&mut T`), no |
-| `clone()` | **Encargar un duplicado** | Taquilla nueva con el mismo contenido y llave nueva; aparece un relojito: «esto cuesta» | Copia profunda con memoria nueva | Para un tipo `Copy`, clonar es lo mismo que copiar |
+| `Copy` | **Fotocopia** | Los números, `bool`, `char`, los pases de visita y las tuplas o arrays de ellos se fotocopian: los dos siguen valiendo | Los tipos `Copy` se duplican bit a bit porque copiarlos tal cual es seguro | **No depende del tamaño** (canon K83): un formulario propio solo con números se mueve, salvo que se pida `#[derive(Clone, Copy)]`. Los pases de obra (`&mut T`) no se fotocopian |
+| `clone()` | **Encargar una taquilla gemela** (canon K84) | Otra taquilla con el mismo contenido y su propia llave; aparece un relojito: «esto cuesta» | Copia profunda con memoria nueva | Para un tipo `Copy`, clonar es lo mismo que copiar. No se duplica la llave: la llave es el dueño y duplicarla sugeriría dos dueños |
 | *Drop* | **Vaciar la taquilla** al retirar la bandeja | En `}`, la bandeja se retira; si un casillero tenía una llave, su taquilla se vacía | Se libera al salir del ámbito del dueño; el orden es el inverso al de declaración | Una variable movida no vacía nada (por eso no hay doble liberación) |
 | `&` | **Pase de visita** | Pase azul con un ojo; mira la taquilla por la ventanilla. Puede haber muchos | Muchas referencias compartidas a la vez | Mientras haya pases de visita en uso, **nadie** puede modificar ni mover el valor, ni siquiera el dueño |
 | `&mut` | **Pase de obra** | Pase naranja con llave inglesa; entra y puede cambiar el contenido. Solo uno | Una sola referencia mutable y ninguna compartida a la vez | Mientras el pase de obra está en uso, el dueño tampoco puede usar el valor |
@@ -1362,12 +1458,12 @@ Las láminas son la mitad del juego. Se ven junto al código, avanzan línea a l
 | Método `&self` / `&mut self` / `self` | **Consultar** la ficha / **corregirla** / **entregarla** | Pase de visita, pase de obra o llave | Cómo recibe el método a su instancia | |
 | `enum` | **Selector rotativo** con un compartimento | La aguja apunta a una sola posición; esa posición puede llevar datos | Un valor es exactamente una variante; los datos van con su variante | El tamaño en memoria es aproximadamente el de la variante más grande más una marca (con excepciones: [Simplificado]) |
 | `match` | **Rampas clasificadoras** | La ficha cae por la primera rampa que encaja, de arriba abajo; si falta una rampa para alguna variante, el Escribano no deja abrir la mesa | Brazos en orden, el primero que encaja gana; exhaustividad obligatoria | `_` es el **cajón de restos**: recoge todo lo que no tiene rampa propia |
-| `Option` | **El apartado de correos** | Con carta (`Some(carta)`) o con la tarjeta «vacío» (`None`) | En Rust no hay nulo: hay que mirar antes de usar | `unwrap()` es abrir el apartado a lo bruto: si está vacío, **alarma** (pánico al ejecutar) |
+| `Option` | **El apartado de correos** | Con carta (`Some(carta)`) o con la tarjeta «vacío» (`None`) | En Rust no hay nulo: hay que mirar antes de usar | `unwrap()` es abrir el apartado a lo bruto: si está vacío, **llega la inspectora** (pánico al ejecutar) |
 | `Result` | **El telegrama** | `Ok(valor)` o `Err(motivo)` | Errores recuperables como valores | |
 | `?` | **Devolver el telegrama de error al remitente** | Si llega `Err`, sale por el tubo neumático hacia quien te llamó y tu función termina ahí; si llega `Ok`, sacas el valor y sigues | Retorno anticipado del error | Puede convertir el error con `From` (un traductor de telegramas): [Simplificado] en el distrito 11 |
-| `panic!` | **Alarma general** | La inspectora llega con la linterna a la línea del fallo | El programa se detiene al ejecutar | No lo detecta el Escribano: ocurre al ejecutar |
+| `panic!` | **La inspectora y su linterna** (canon K85) | La inspectora llega con la linterna a la línea del fallo | El programa se detiene al ejecutar | No lo detecta el Escribano: ocurre al ejecutar. «Alarma general» es solo el tercer piloto de la cerradura: fallar en el juego no es un pánico |
 | `Vec` | **Estante extensible** en la consigna | Huecos contiguos; al llenarse, **se muda entero** a un estante más grande | Al superar la capacidad se reserva memoria nueva, se copian los elementos y se libera la vieja | **Por eso** no puedes guardar un pase a un elemento y a la vez añadir: el estante podría mudarse (error E0502) |
-| `String` | **Cinta de teletipo** de bytes UTF-8 | Cada letra ocupa de 1 a 4 casillas; la `ñ` ocupa 2 | `len()` cuenta bytes: `"año".len()` es 4 | Cortar en medio de la `ñ` hace saltar la alarma (pánico) |
+| `String` | **Cinta de teletipo** de bytes UTF-8 | Cada letra ocupa de 1 a 4 casillas; la `ñ` ocupa 2 | `len()` cuenta bytes: `"año".len()` es 4 | Cortar en medio de la `ñ` trae a la inspectora (pánico) |
 | `HashMap` | **El guardarropa con resguardos** | Das un resguardo (clave), te devuelven el abrigo (valor); las perchas no están en orden | Clave a valor; el orden de recorrido no está garantizado | Al dejar un `String` como abrigo, entregas también su llave (`insert` lo mueve) |
 | *Trait* | **Insignia de gremio** | Quien lleva la insignia promete saber hacer ciertas cosas; el Escribano comprueba que cumple todas | Comportamiento compartido comprobado al compilar | |
 | Genéricos con límite | **Oferta de trabajo «solo con la insignia X»** | `fn tasar<T: Valioso>` admite a cualquiera con la insignia | Límites de *trait* | |
@@ -1408,11 +1504,11 @@ let a = 5;                          // i32: Copy
 let b = a;                          // fotocopia: a y b valen 5
 let s1 = String::from("oro");
 let s2 = s1;                        // la llave pasa a s2
-let s3 = s2.clone();                // duplicado: taquilla y llave nuevas
+let s3 = s2.clone();                // taquilla gemela: otra taquilla, su propia llave
 ```
 
 ```
-  línea 2: fotocopia            línea 4: entregar la llave         línea 5: duplicado
+  línea 2: fotocopia            línea 4: entregar la llave         línea 5: taquilla gemela
   ┌──────┐ ┌──────┐             ┌────────────┐                     ┌────────────┐
   │ a  5 │ │ b  5 │             │ s1 ╳╳╳╳╳╳╳ │ sello «Movido»       │ s2 [llave]─┼──▶ taquilla 08
   └──────┘ └──────┘             │ s2 [llave]─┼──▶ taquilla 08      │ s3 [llave]─┼──▶ taquilla 11
@@ -1470,7 +1566,7 @@ del original y se ilumina su traducción):
 | `value moved here` | Aquí entregó la llave. |
 | `value borrowed here after move` | Y aquí intenta mirar la taquilla sin llave. |
 | `note: consider changing this parameter type ... to borrow` | El taller `guardar` se queda la llave. Si solo necesita mirar, que pida un pase de visita. |
-| `help: consider cloning the value` | Sugerencia: encargue un duplicado con `.clone()`, si el coste le parece aceptable. |
+| `help: consider cloning the value` | Sugerencia: encargue una taquilla gemela con `.clone()`, si el coste le parece aceptable. |
 
 #### 6.3.4 Pases de visita y de obra, y el estante que se muda (E0502)
 
@@ -1554,7 +1650,7 @@ error[E0597]: `llave` does not live long enough
 Mensaje real [verificado], resumido en la ficha: `non-exhaustive patterns: Ficha::Verde(_) not
 covered`. La lámina muestra las rampas: Roja, Negra... y una ficha verde con su número sin rampa
 donde caer. El arreglo sugerido por `rustc` (añadir `Ficha::Verde(_) => todo!()`) se explica:
-«`todo!()` es un cartel de "en obras": compila, pero si llega una ficha verde, salta la alarma».
+«`todo!()` es un cartel de "en obras": compila, pero si llega una ficha verde, llega la inspectora» (es un pánico al ejecutar).
 
 ```
      ficha que llega: Verde(36)
@@ -1597,7 +1693,7 @@ end byte index 2 is not a char boundary; it is inside 'ñ' (bytes 1..3 of string
                 │ Some(carta) │                      │ None: vacío │
                 └─────────────┘                      └─────────────┘
   match: si hay carta, la lees; si está vacío, haces otra cosa.
-  unwrap(): abrir a lo bruto. En el 15, alarma general.
+  unwrap(): abrir a lo bruto. En el 15, pánico: llega la inspectora.
 
   telegrama:  Ok(horario) ──▶ sigues con el horario
               Err(motivo) ──▶ con ?, vuelve por el tubo neumático a quien te lo encargó
@@ -1615,8 +1711,8 @@ end byte index 2 is not a char boundary; it is inside 'ñ' (bytes 1..3 of string
 
 ### 6.4 La manivela: paso a paso sincronizado
 
-- **Controles:** «Paso atrás», «Girar la manivela» (siguiente línea), «Hasta el final», «Volver al principio». Teclado: flechas izquierda y derecha.
-- **Sincronía:** la línea actual lleva una flecha de latón en el margen y el fondo `linea-actual`. La lámina muestra el estado **después** de ejecutar esa línea. Lo que cambió en ese paso lleva un halo durante ese paso.
+- **Controles** (canon b.9 y K55): «Al principio», «Paso atrás», «Paso adelante» (siguiente línea; el botón principal, con el icono de la manivela), «Hasta el final», y «Reproducir» y «Pausar» si las láminas avanzan solas. «Girar la manivela» queda reservado para la apertura de la caja. Teclado: flechas izquierda y derecha, Espacio, Inicio y Fin; `T` muestra la lámina como tabla.
+- **Sincronía:** la línea actual lleva una flecha de latón en el margen y el fondo `linea-actual`. La lámina muestra el estado **después** de ejecutar esa línea. Lo que cambió en ese paso lleva un halo durante ese paso, con cualquier nivel de movimiento (canon K60).
 - **Enlace en los dos sentidos:** pasar el ratón (o el foco) por una variable del código ilumina su casillero en la lámina, y al revés.
 - **Texto equivalente:** cada paso tiene una frase que lo describe («Línea 3: la llave de la taquilla 08 pasa de `s1` a `s2`. `s1` ya no se puede usar.»). Se lee en una región `aria-live` y se puede mostrar como subtítulo.
 - **Ferro** señala lo importante la primera vez que aparece cada tipo de lámina.
@@ -1627,9 +1723,9 @@ end byte index 2 is not a char boundary; it is inside 'ñ' (bytes 1..3 of string
 2. **Código implicado** con las líneas del error marcadas y anotaciones en español en el margen.
 3. **Lámina** del problema (la misma metáfora de siempre).
 4. **Cómo arreglarlo:** de una a tres opciones, de la más recomendable a la menos, cada una con su coste.
-5. **Mensaje original de `rustc`** plegado (o desplegado si el ajuste lo pide), con traducción parte por parte al pasar el ratón.
+5. **Mensaje original de `rustc`**, con traducción parte por parte al pasar el ratón. Plegado por defecto, pero **desplegado y anotado en las 10 primeras fichas del juego**, porque aprender a leer errores es el pilar 4; después decide el ajuste, con tres valores: Plegado, Desplegado o Al lado de la traducción (canon K61). Se abre con «Ver el mensaje original de `rustc`» o la tecla `O`.
 6. **Enlace al Libro** (capítulo exacto de book.rustlang-es.org).
-7. **Botones:** «Volver a intentarlo» y «Pedir pista».
+7. **Botones:** «Siguiente rueda» (la rueda volverá más tarde con otra variante) o, si era la última rueda de la caja, «Volver a intentarlo»; y «Ver la lámina paso a paso» (canon b.9 y K55).
 
 Los avisos (*warnings*) usan la misma ficha en versión **nota al margen** (aviso, letra a lápiz)
 y no bloquean.
@@ -1653,10 +1749,10 @@ y no bloquean.
 | Personajes (retratos y expresiones) | **2D ilustrado** (Inkscape o Krita) | Expresividad y coste |
 | Logo, iconos, insignias | **2D SVG** | Identidad nítida; las insignias en estilo *cloisonné* plano |
 | Puerta de la caja del reto, dial, ruedas, pestillos | **Híbrido**: puerta y pestillos en render 3D (capas y secuencias); **dial y ruedas en SVG** encima | El dial tiene que girar nítido a cualquier posición y responder al instante |
-| La apertura | **3D pre-renderizado** (24 a 36 fotogramas por tipo de caja, noche y día) | El único momento cinematográfico; pre-renderizado pesa poco y es fiable en cualquier equipo |
+| La apertura | **3D pre-renderizado**: 24 fotogramas por tipo de caja y modo (36 en la cámara final), como **imágenes sueltas**, no en hojas de sprites (canon K75; arte §3.13) | El único momento cinematográfico; pre-renderizado pesa poco y es fiable en cualquier equipo |
 | Portada | **3D pre-renderizado** (puerta de la cámara con 15 pestillos en capas) + logo SVG + dial SVG | Héroe con materiales reales |
 | Plano ilustrado de la ciudad (vista Ciudad) | **3D pre-renderizado** (axonometría, noche y día) + máscaras de ventanas por distrito | Una sola escena da los dos modos y permite encender ventanas según el progreso |
-| Fondos de briefing (uno por distrito) | **3D pre-renderizado** con capas para paralaje suave | Coherencia de luz y de cámara entre los 16 lugares |
+| Fondos del plan del Jefe (uno por parada) | **3D pre-renderizado** con dos capas para paralaje suave, a **1280 × 720 sin versión 2x** y con el desenfoque horneado en el render (canon K75) | Coherencia de luz y de cámara entre los 16 lugares; se ven desenfocados, así que el 2x sería peso tirado |
 | Ferro | **Modelo 3D renderizado a sprites** (andar de lado, señalar, celebrar) | Coherencia con el latón de los objetos y animación fluida |
 | Taller 3D interactivo (girar la cerradura de cristal) | **3D en tiempo real** (glTF), **opcional, después de la 1.0** | Bonito, pero no imprescindible para aprender; la versión web tiene que funcionar en equipos modestos |
 
@@ -1666,12 +1762,12 @@ Objetos en miniatura de una vitrina de museo: formas simplificadas con muchos bi
 fotorrealismo, nada de anime, nada de *low-poly* facetado ni de plastilina.
 
 - **Materiales cerrados a la paleta:** esmalte verde y celadón (con capa de barniz brillante), latón cepillado y pulido, pan de oro, marfil de esfera, cristal, madera de nogal oscura, hierro con herrumbre (solo para lo descuidado).
-- **Luz de noche:** farola de sodio de 2000 a 2200 K como luz principal, luna fría de 7500 K como contraluz, ventanas cálidas de relleno.
-- **Luz de día:** cielo nublado de 6500 K desde una ventana del taller, rebote cálido desde la madera.
+- **Luz de noche:** farola de sodio de unos 2300 K como luz principal (a 2100 K el esmalte vira a oliva, según la prueba de arte §3.5), luna fría de 7500 K como contraluz, ventanas cálidas de relleno.
+- **Luz de día:** cielo nublado de 6500 K desde una ventana del taller, rebote cálido desde la madera. El día es **la misma escena con otra luz**, no un dibujo distinto (canon K75).
 - **Cámaras fijas por tipo de recurso:** portada con 50 mm; cajas en vista frontal ortográfica (para alinear el SVG del dial); ciudad y distritos en axonometría ortográfica a 30°.
-- **Profundidad de campo** suave solo en los fondos de briefing (efecto miniatura).
+- **Profundidad de campo** suave solo en los fondos del plan del Jefe (efecto miniatura), horneada en el render y no con un desenfoque de CSS.
 - **Línea de contorno** fina en tinta verde (*Line Art* de Grease Pencil) en los objetos que conviven con personajes 2D.
-- **Gestión del color:** transformación de vista **Standard** para los recursos que deben coincidir exactamente con los hex de los tokens (puertas, dial, placas); **AgX** para los fondos escénicos.
+- **Gestión del color:** vista **AgX** («Medium High Contrast») en **todos** los renders. La propuesta original era la vista Standard para los recursos que debían coincidir con los hex de los tokens (puertas, dial, placas), pero en la prueba de arte Standard quemaba el barniz y volvía cobre el latón bajo la luz de sodio, y bajo luz de escena ningún hex coincide en ninguna vista: se calibra midiendo zonas de control (canon K75; arte §3.8 y §10, desviación 1).
 
 ### 7.3 Proceso en Blender 5.2.3 LTS
 
@@ -1680,9 +1776,9 @@ Versión instalada comprobada: `Blender 5.2.3 LTS`, compilada el 22 de octubre d
 
 - **Biblioteca de materiales** en un archivo propio (`materiales_herrumbre.blend`) enlazada desde el resto: `esmalte_verde`, `esmalte_celadon`, `laton_cepillado`, `laton_pulido`, `pan_de_oro`, `marfil_esfera`, `cristal`, `nogal`, `hierro_oxidado`.
 - **Dos montajes de luz** (`luz_noche`, `luz_dia`) en colecciones que se activan por guion: así cada recurso sale en los dos modos sin trabajo extra.
-- **Render por lotes desde la línea de órdenes** con un guion de Python (`bpy`), por ejemplo `blender -b caja_fuerte.blend --python render_lote.py -- --modo noche`. Motor: EEVEE para casi todo; Cycles solo si un recurso lo necesita (reflejos del cristal en la cerradura de corte).
-- **Salidas:** PNG de 16 bits como maestro; AVIF y WebP a 1x y 2x para el juego, con PNG de respaldo; las secuencias, en atlas de sprites.
-- **Nombres:** `herrumbre_<distrito>_<recurso>_<modo>_<tamaño>.<ext>`, por ejemplo `herrumbre_puerto_fondo_noche_2x.avif`.
+- **Render por lotes desde la línea de órdenes** con un guion de Python (`bpy`), por ejemplo `blender -b caja_fuerte.blend --python render_lote.py -- --modo noche`. Motor: EEVEE por defecto (capas de interfaz y secuencias); Cycles para la portada, los fondos y la ciudad, donde el latón tiene que reflejar lo que está fuera de cuadro, y si un recurso lo necesita (reflejos del cristal en la cerradura de corte). Un recurso nunca mezcla motores (arte §0).
+- **Salidas:** PNG de 16 bits como maestro; para el juego, AVIF (de 10 bits en los opacos) con WebP de respaldo, a 1x y 2x, sin PNG en la web salvo los iconos de la aplicación y la imagen para redes. La apertura va en **imágenes sueltas**, una por fotograma; los atlas de sprites quedan para secuencias pequeñas como Ferro (canon K75; arte §10, desviaciones 3 y 8).
+- **Nombres:** `<ámbito>_<recurso>[-<variante>]_<modo>_<escala>[_<fotograma>].<huella>.<ext>`, por ejemplo `p05_fondo-capa2_noche_1x.0c55e9f1.avif`. La huella (8 caracteres del SHA-256 del contenido) permite guardar cada archivo en caché un año; el prefijo `herrumbre_` de la propuesta original no aportaba información (canon K75; arte §3.10 y §10, desviación 7).
 - **Si algún día hay tiempo real:** glTF 2.0, menos de 30 000 triángulos por objeto principal, texturas de 2K como máximo.
 
 **Prueba de estilo ya hecha.** En `docs/plan/secciones/muestras/` están
@@ -1708,58 +1804,61 @@ Conclusiones:
 
 ### 7.5 Lista de recursos clave
 
-Prioridad: **MVP** (imprescindible para la primera versión jugable), **1.0**, **Exp.** (expansión).
+Prioridad: **MVP** (imprescindible para la primera versión jugable, el hito H1: paradas 0 a 2,
+[usuario U03]), **Alfa** (hito H2: paradas 0 a 6), **1.0**, **Exp.** (expansión). Los
+identificadores llevan el prefijo `ART-` para no chocar con otras familias (canon a.3 y K91); los
+fondos conservan `F00`. La lista de producción completa, con tamaños y pesos, está en arte §2.
 
 | Id | Recurso | Técnica | Estados o variantes | Prioridad |
 |---|---|---|---|---|
-| A01 | Logo «Revientacajas» fileteado | SVG (Inkscape) | Color, una tinta, reducido; horizontal y apilado | MVP |
-| A02 | Icono de la aplicación (dial con bocallave) | SVG → PNG de 16 a 512 y `.ico` | | MVP |
-| U01 | Placa de latón (cabecera) | SVG ampliable por 9 zonas | | MVP |
-| U02 | Botones: latón (principal), esmalte (secundario), texto | Estilos + textura SVG | Reposo, encima, pulsado, foco, deshabilitado | MVP |
-| U03 | Interruptor de baquelita | SVG | Encendido, apagado, foco, deshabilitado | MVP |
-| U04 | Regulador (deslizador) | SVG | Valor, foco | MVP |
-| U05 | Dial | SVG | 2 a 6 posiciones | MVP |
-| U06 | Ruedas de combinación | SVG | 3 a 6 ruedas; alineada o no | MVP |
-| U07 | Pilotos | SVG | Apagado, verde, ámbar, rojo (con forma propia) | MVP |
-| U08 | Etiqueta de equipaje | SVG y estilos | | MVP |
-| U09 | Ficha del Escribano | Estilos + textura de papel | Conforme, rechazo, nota al margen | MVP |
-| U10 | Ventanilla de código | Estilos | Lectura, hueco editable, línea actual, error | MVP |
-| U11 | Lámina | Estilos | | MVP |
-| U12 | Iconos (unos 45) | SVG | 20 y 24 px | MVP |
-| D01 | Bandeja y casilleros por tipo | SVG generado | Sellado, con tapa, tapado (*shadowing*) | MVP |
-| D02 | Consigna (taquillas) | SVG generado | Ocupada, vacía, vaciándose | MVP |
-| D03 | Llave patentada con chapa | SVG | | MVP |
-| D04 | Pase de visita y pase de obra | SVG | | MVP |
-| D05 | Sellos: Movido, Conforme, Simplificado | SVG | | MVP |
-| D06 | Cintas de tiempo e hilos de latón | SVG generado | | 1.0 |
-| D07 | Selector rotativo y rampas | SVG generado | | 1.0 |
-| D08 | Apartado de correos y telegrama | SVG | Some, None, Ok, Err | 1.0 |
-| D09 | Cinta de teletipo UTF-8 | SVG generado | | 1.0 |
-| D10 | Estante extensible | SVG generado | Mudanza animada | 1.0 |
-| D11 | Guardarropa | SVG generado | | 1.0 |
-| D12 | Insignias de gremio y molde | SVG | | 1.0 |
-| D13 | Cinta transportadora y navaja | SVG generado | | 1.0 |
-| D14 | Organigrama | SVG generado | | 1.0 |
-| D15 | Maqueta de ensayos | SVG | Verde, rojo | 1.0 |
-| P01 | El Jefe | 2D | Busto con 6 expresiones, cuerpo entero | MVP |
-| P02 | Reme | 2D | Busto con 6 expresiones | MVP |
-| P03 | El Tuerto y su carrito | 2D | Busto con 6 expresiones | MVP |
-| P04 | El Escribano | 2D (busto en el ventanuco) | Leyendo, aprobando, rechazando | MVP |
-| P05 | El Palanca | 2D | 6 expresiones | 1.0 |
-| P06 | La inspectora Montero | 2D + cono de linterna | 6 expresiones | 1.0 |
-| P07 | Jugador | 2D | 3 siluetas, pañuelo de color a elegir | MVP |
-| P08 | Ferro | Render 3D → sprites | Andar de lado (8 fotogramas), señalar (4), celebrar (6) | MVP |
-| T01 | Puerta de la cámara del Banco Central | 3D render | Noche y día; 15 pestillos en capas | MVP |
-| T02 | Caja fuerte (frontal) | 3D render | Noche y día; apertura de 24 fotogramas | MVP |
-| T03 | Hucha y cámara de banco (frontales) | 3D render | Noche y día; apertura | 1.0 |
-| T04 | Cerradura de cristal en corte (ruedas, cerca, pestillo) | 3D render por capas | | MVP |
-| T05 | Fondos de briefing (16) | 3D render | Noche y día; capas de paralaje | MVP: 0, 1 y 5; resto 1.0 |
-| T06 | Ciudad de Herrumbre (vista Ciudad) | 3D render axonométrico | Noche y día; máscaras de ventanas | 1.0 |
-| T07 | Estuche de terciopelo | 3D render | | 1.0 |
-| T08 | Kit modular de ciudad (fachadas, farolas, tranvía, grúa) | `.blend` | | 1.0 |
-| T09 | Modelo de Ferro | `.blend` | | MVP |
-| T10 | Taller interactivo (cerradura de cristal en tiempo real) | glTF | | Exp. |
-| I01 | Insignias esmaltadas | SVG | Hierro, latón, plata, pan de oro; bloqueada | MVP: 10; 1.0: 40 |
+| ART-A01 | Logo «Revientacajas» fileteado | SVG (Inkscape) | Color, una tinta, reducido; horizontal y apilado | MVP |
+| ART-A02 | Icono de la aplicación (dial con bocallave) | SVG → PNG de 16 a 512 y `.ico` | | MVP |
+| ART-U01 | Placa de latón (cabecera) | SVG ampliable por 9 zonas | | MVP |
+| ART-U02 | Botones: latón (principal), esmalte (secundario), texto | Estilos + textura SVG | Reposo, encima, pulsado, foco, deshabilitado | MVP |
+| ART-U03 | Interruptor de baquelita | SVG | Encendido, apagado, foco, deshabilitado | MVP |
+| ART-U04 | Regulador (deslizador) | SVG | Valor, foco | MVP |
+| ART-U05 | Dial | SVG | 2 a 6 posiciones | MVP |
+| ART-U06 | Ruedas de combinación | SVG | 3 a 6 ruedas; alineada o no | MVP |
+| ART-U07 | Pilotos | SVG | Apagado, verde, ámbar, rojo (con forma propia) | MVP |
+| ART-U08 | Etiqueta de equipaje | SVG y estilos | | MVP |
+| ART-U09 | Ficha del Escribano | Estilos + textura de papel | Conforme, rechazo, nota al margen | MVP |
+| ART-U10 | Ventanilla de código | Estilos | Lectura, hueco editable, línea actual, error | MVP |
+| ART-U11 | Lámina | Estilos | | MVP |
+| ART-U12 | Iconos (unos 45) | SVG | 20 y 24 px | MVP |
+| ART-D01 | Bandeja y casilleros por tipo | SVG generado | Sellado, con tapa, tapado (*shadowing*) | MVP |
+| ART-D02 | Consigna (taquillas) | SVG generado | Ocupada, vacía, vaciándose | Alfa |
+| ART-D03 | Llave patentada con chapa | SVG | | Alfa |
+| ART-D04 | Pase de visita y pase de obra | SVG | | Alfa |
+| ART-D05 | Sellos: Movido, Conforme, Simplificado | SVG | | MVP |
+| ART-D06 | Cintas de tiempo e hilos de latón | SVG generado | | Alfa (cintas); 1.0 (hilos) |
+| ART-D07 | Selector rotativo y rampas | SVG generado | | 1.0 |
+| ART-D08 | Apartado de correos y telegrama | SVG | Some, None, Ok, Err | 1.0 |
+| ART-D09 | Cinta de teletipo UTF-8 | SVG generado | | Alfa |
+| ART-D10 | Estante extensible | SVG generado | Mudanza animada | Alfa |
+| ART-D11 | Guardarropa | SVG generado | | 1.0 |
+| ART-D12 | Insignias de gremio y molde | SVG | | 1.0 |
+| ART-D13 | Cinta transportadora y navaja | SVG generado | | 1.0 |
+| ART-D14 | Organigrama | SVG generado | | 1.0 |
+| ART-D15 | Maqueta de ensayos | SVG | Verde, rojo | 1.0 |
+| ART-P01 | El Jefe | 2D | Busto con 6 expresiones, cuerpo entero | MVP |
+| ART-P02 | Reme | 2D | Busto con 6 expresiones | MVP |
+| ART-P03 | El Tuerto y su carrito | 2D | Busto con 6 expresiones | MVP |
+| ART-P04 | El Escribano | 2D (busto en el ventanuco) | Leyendo, aprobando, rechazando | MVP |
+| ART-P05 | El Palanca | 2D | 6 expresiones | MVP (2 expresiones; canon K77); 6 en la 1.0 |
+| ART-P06 | La inspectora Montero | 2D + cono de linterna | 6 expresiones | MVP (2 expresiones; canon K77); 6 en la 1.0 |
+| ART-P07 | Jugador | 2D | 3 siluetas; pañuelo como variable de color (4 lisos al empezar, canon K12) | MVP |
+| ART-P08 | Ferro | Render 3D → sprites | Andar de lado (8 fotogramas), señalar (4), celebrar (6) | MVP |
+| ART-T01 | Puerta de la cámara del Banco Central | 3D render | Noche y día; 15 pestillos en capas | MVP |
+| ART-T02 | Caja fuerte (frontal) | 3D render | Noche y día; apertura de 24 fotogramas | MVP |
+| ART-T03 | Hucha y cámara de banco (frontales) | 3D render | Noche y día; apertura | 1.0 |
+| ART-T04 | Cerradura de cristal en corte (ruedas, cerca, pestillo) | 3D render por capas | | MVP |
+| ART-T05 | Fondos del plan del Jefe (19, con los ids `F00` a `F15`, `F06a`, `F06b`, `Fbanco` y `Fepi`; arte §2.9) | 3D render | Noche y día; dos capas de paralaje | MVP: F00, F01 y F02; F05 y el resto de las paradas 3 a 6, en la alfa; los demás, 1.0 (canon K77) |
+| ART-T06 | Ciudad de Herrumbre (vista Ciudad) | 3D render axonométrico | Noche y día; máscaras de ventanas | 1.0 |
+| ART-T07 | Estuche de terciopelo (en arte, `ART-I02`) | 3D render | | 1.0 |
+| ART-T08 | Kit modular de ciudad (fachadas, farolas, tranvía, grúa) | `.blend` | | 1.0 |
+| ART-T09 | Modelo de Ferro | `.blend` | | MVP |
+| ART-T10 | Taller interactivo (cerradura de cristal en tiempo real) | glTF | | Exp. |
+| ART-I01 | Insignias esmaltadas: un dibujo central por insignia; marco, metal y marca en el aro los pone el componente (canon K104) | SVG | Hierro, latón, plata, pan de oro; bloqueada, secreta, con progreso | MVP: 12; alfa: 40; 1.0: 118 (canon K47 y d.11) |
 
 ---
 
@@ -1814,12 +1913,12 @@ empezar la línea, nada más.
 | `escribano_lee` | Compilando | Mecanismo de relojería y pluma (bucle corto) | bucle | 1 | [el Escribano lee] |
 | `escribano_rechaza` | No compila / respuesta incorrecta | Carro de máquina de escribir y campanilla de fin de línea | 600 ms | 2 | [ding: no compila] |
 | `nota_margen` | Aviso | Lápiz rápido | 250 ms | 2 | [nota al margen] |
-| `alarma_suave` | Fallo en caja normal | Campanilla de recepción doble | 500 ms | 1 | [alarma] |
-| `alarma_general` | Fallo en caja del distrito | Timbre eléctrico | 1,5 s | 1 (desactivable) | [alarma general] |
+| `alarma_suave` | Alarma general (tercer piloto) en una caja normal | Campanilla de recepción doble | 500 ms | 1 | [alarma] |
+| `alarma_general` | Alarma general (tercer piloto) en la caja del distrito | Timbre eléctrico | 1,5 s | 1 (el ajuste «Alarma de la caja del distrito» lo cambia por la campanilla suave o lo deja solo visual) | [alarma general] |
 | `linterna` | Pánico al ejecutar | Clic de linterna y pasos | 400 ms | 1 | [llega la inspectora] |
 | `estetoscopio` | Pista | Latido amortiguado | 800 ms | 1 | [escuchas la cerradura] |
 | `monedas` | Botín | Monedas cayendo en bolsa | 600 ms | 3 | [monedas] |
-| `insignia` | Logro | Pin sobre terciopelo y tres notas de trompeta con sordina | 1 s | metal según tipo | [insignia conseguida] |
+| `insignia` | Insignia conseguida | Pin sobre terciopelo y tres notas de trompeta con sordina | 1 s | metal según tipo | [insignia conseguida] |
 | `ferro_pasos` | Ferro camina | Clic-clic de cuerda | bucle | 1 | (sin subtítulo) |
 | `ficha_papel` | Aparece una ficha | Papel | 150 ms | 3 | (sin subtítulo) |
 | `tranvia` | Viajar en el plano | Campana de tranvía | 700 ms | 1 | [tranvía] |
@@ -1860,7 +1959,7 @@ de modo que la ciudad suena a una sola pieza.
 3. **Melodía** (trompeta o clarinete): entra cuando la mitad de las ruedas están alineadas.
 4. **Tutti**: solo en la apertura.
 
-Al fallar, la capa de melodía baja durante 4 segundos. Al leer (briefings, fichas,
+Al fallar, la capa de melodía baja durante 4 segundos. Al leer (el plan del Jefe, fichas,
 explicaciones), toda la música baja 8 dB: **cuando se lee, la música se aparta**.
 
 ### 8.5 Mezcla y niveles (punto de partida)
@@ -1877,11 +1976,11 @@ Son valores de partida para ajustar de oído; no hay un estándar único para ju
 ### 8.6 Accesibilidad sonora
 
 - **Ningún dato llega solo por sonido.** Todo sonido importante tiene su equivalente visual (piloto, ficha, texto).
-- **Subtítulos de sonido** opcionales (la columna «Subtítulo» de §8.3), en una banda discreta abajo a la izquierda.
-- **Volúmenes separados:** general, música, ambiente, efectos.
+- **Subtítulos de sonido** encendidos por defecto y desactivables (la columna «Subtítulo» de §8.3), en una banda visual discreta abajo a la izquierda (canon K62 y d.16).
+- **Volúmenes separados:** general, música, ambiente, efectos e interfaz; por defecto, 80, 60, 50, 80 y 60 (canon K63).
 - **Audio en mono** (para quien oye por un solo oído).
 - **Modo calma:** sin alarmas sonoras (se sustituyen por la campanilla suave) y sin música de tensión.
-- **Alarma suave por defecto** en las cajas normales; la general solo en la caja del distrito y desactivable.
+- **Campanilla suave** para la alarma general en las cajas normales; en la caja del distrito, el timbre, que el ajuste «Alarma de la caja del distrito» cambia por la campanilla suave o deja solo visual (canon d.14).
 - **Sin frecuencias agudas penetrantes** en las alarmas (nada de pitidos continuos por encima de 4 kHz).
 - **Silenciar al perder el foco** de la ventana (activado por defecto).
 
@@ -1908,16 +2007,16 @@ aunque la licencia no lo exija.
 
 | Registro | Dónde | Cómo suena | Ejemplo |
 |---|---|---|---|
-| **Interfaz** | Botones, menús, ajustes, errores del sistema, confirmaciones | Llano, exacto, voz activa, sin jerga del hampa | «Guardar y volver al plano» |
-| **Personajes** | Diálogos, briefings, comentarios | Sabor de cine negro con humor; jerga escasa y comprensible | «Una caja no se fuerza: se entiende.» |
+| **Interfaz** | Botones, menús, ajustes, errores del sistema, confirmaciones | Llano, exacto, voz activa, sin jerga del hampa | «Volver al plano» |
+| **Personajes** | Diálogos, el plan del Jefe, comentarios | Sabor de cine negro con humor; jerga escasa y comprensible | «Una caja no se fuerza: se entiende.» |
 | **Didáctico** | Explicaciones, fichas del Escribano, Cuaderno, láminas | Término real + metáfora + ejemplo mínimo; definiciones en la primera aparición | «Mover (en Rust, *move*) es entregar la llave: `let s2 = s1;`» |
 
 ### 9.2 Reglas
 
 1. **Tuteo** en todo el juego. **Solo el Escribano habla de usted**: es su firma.
-2. **Construcciones neutras** para el jugador («Te esperan en el Puerto», «Has abierto la caja»), salvo que el jugador elija «Gato» o «Gata».
+2. **Construcciones neutras** para el jugador («Te esperan en el Puerto», «Has abierto la caja»), salvo que elija trato femenino o masculino en «Cómo te nombra el juego» (canon b.1 y d.14). Los títulos y las insignias también tienen forma neutra (canon K102).
 3. **Frases cortas.** Una idea por frase. Párrafos de tres o cuatro líneas como mucho.
-4. **El botón dice lo que hace**, y la acción conserva su nombre en todo el flujo: si el botón dice «Comprobar respuesta», el resultado dice «Respuesta comprobada», no «Enviado».
+4. **El botón dice lo que hace**, y la acción conserva su nombre en todo el flujo: si el botón dice «Probar combinación», el resultado habla de la combinación probada, no de algo «Enviado». Los verbos canónicos de cada botón están en el canon (b.9).
 5. **Los errores dicen qué ha pasado, por qué y cómo arreglarlo.** No se disculpan ni son vagos.
 6. **Fallar se nombra sin dramatismo.** «Esta vez no» en lugar de «¡Fallaste!».
 7. **Nunca se llama fácil a algo.** Para quien empieza, «es fácil» significa «si no lo entiendes, el problema eres tú».
@@ -1938,6 +2037,8 @@ convención para que el jugador reconozca los términos cuando lea el Libro o bu
 | *move* | entregar la llave | mover | Pasar la propiedad de un valor a otra variable. |
 | *borrow* / referencia | pase de visita, pase de obra | préstamo, referencia | Usar un valor sin quedártelo. |
 | *borrow checker* | el Escribano revisando pases | comprobador de préstamos | La parte del compilador que vigila los préstamos. |
+| `Copy` | fotocopia | copiar | Tipos que Rust duplica al asignarlos porque copiarlos tal cual es seguro; no depende del tamaño (canon K83). |
+| `clone()` | encargar una taquilla gemela | clonar | Copia explícita del contenido en otra taquilla, con su propia llave y su coste (canon K84). |
 | *drop* | vaciar la taquilla | liberar | Devolver la memoria al terminar el ámbito del dueño. |
 | *stack* | el mostrador con bandejas | pila | Memoria para valores de tamaño conocido al compilar. |
 | *heap* | la consigna | montículo (*heap*) | Memoria para valores de tamaño variable. |
@@ -1950,28 +2051,33 @@ convención para que el jugador reconozca los términos cuando lea el Libro o bu
 | *lifetime* | cinta de tiempo | *lifetime* (tiempo de vida) | La parte del código en la que una referencia es válida. |
 | *closure* | navaja con bolsillo | *closure* | Función sin nombre que se lleva cosas de su entorno. |
 | *iterator* | cinta transportadora | iterador | Recorrer elementos de uno en uno, encadenando pasos. |
-| *panic* | alarma general (la inspectora) | pánico | El programa se detiene al ejecutar por un fallo. |
+| *panic* | la inspectora y su linterna | pánico | El programa se detiene al ejecutar por un fallo. |
 | *crate* | el expediente del Ayuntamiento | *crate* | Un paquete de código de Rust. |
 | *compiler error* | ficha del Escribano | error del compilador | Rust se niega a crear el programa y explica por qué. |
 | *warning* | nota al margen | aviso | Rust crea el programa, pero te señala algo mejorable. |
 
-El ajuste «Mostrar términos en inglés» quita o pone los paréntesis con el término original.
+El ajuste «Mostrar términos en inglés» quita o pone los paréntesis con el término original. La
+metáfora del pánico es la inspectora y su linterna; «alarma general» es solo el tercer piloto de la
+cerradura, porque fallar en el juego no es un pánico (canon K85). La tabla completa del juego está
+en el canon (b.6).
 
 ### 9.4 Ejemplos
 
 #### Botones
 
+La lista completa y canónica está en el canon (b.9); estos son los ejemplos de la voz.
+
 | Acción | Texto | Evitar |
 |---|---|---|
-| Confirmar una respuesta de opción | Probar combinación | Enviar, Aceptar, OK |
+| Confirmar una respuesta de opción | Probar combinación | Comprobar respuesta, Enviar, Aceptar, OK |
 | Comprobar código escrito (escritorio) | Compilar y probar | Ejecutar, Run |
-| Pedir ayuda al Tuerto | Pedir pista al Tuerto | Ayuda |
-| Abrir la explicación después de fallar | Ver por qué | Más info |
-| Repetir | Volver a intentarlo | Reintentar |
-| Pasar al siguiente reto | Siguiente caja | Continuar |
+| Pedir ayuda al Tuerto | Pedir pista al Tuerto | Ayuda, Pista |
+| Abrir la lámina del reto, también después de fallar | Ver la lámina paso a paso | Ver por qué, Ver la animación, Más información |
+| Repetir la rueda (solo si era la última de la caja) | Volver a intentarlo | Reintentar |
+| Pasar al siguiente reto | Siguiente rueda | Siguiente cerradura, Siguiente caja, Continuar |
 | Lanzar la apertura | Girar la manivela | Abrir |
-| Salir al plano | Guardar y volver al plano | Salir |
-| Seguir la partida | Seguir el golpe | Jugar |
+| Salir al plano | Volver al plano (sin confirmación: la caja te espera como la dejaste) | Guardar y volver al plano, Guardar y salir, Salir |
+| Seguir la partida | Seguir el golpe | Continuar, Jugar |
 | Borrar datos | Borrar mi progreso | Restablecer |
 | Cancelar un borrado | Mantener mi progreso | Cancelar (ambiguo junto a «Borrar») |
 | Saltar la apertura | Saltar la animación | Skip |
@@ -1984,14 +2090,14 @@ El ajuste «Mostrar términos en inglés» quita o pone los paréntesis con el t
 | Partida guardada dañada | **Tu partida guardada no se puede leer.** Puede que el archivo se cortara al guardar. Hemos recuperado la última copia buena, del jueves a las 22:40. Si prefieres empezar de cero, ve a Ajustes. |
 | Compilar en la versión web | **En la versión web no se compila código.** Compilar código de otras personas en nuestro servidor sería un riesgo de seguridad. Para escribir y compilar tu cerradura, instala la versión de escritorio. Mientras tanto, puedes resolver este reto montando las piezas. |
 | No se encuentra Rust en el equipo (escritorio) | **No encontramos Rust en este equipo.** Para compilar hace falta instalarlo con rustup. Sigue los pasos de «Preparar el taller» y vuelve aquí: tu código se queda guardado. |
-| El código tarda demasiado (escritorio) | **Tu programa lleva 10 segundos ejecutándose y lo hemos parado.** Suele pasar con un `loop` que nunca llega a `break`. Revisa la condición de salida de tus bucles. |
-| Respuesta vacía | Escribe algo en el hueco antes de probar. Si no sabes por dónde empezar, pide una pista. |
+| El código tarda demasiado (escritorio) | **Tu programa ha pasado del límite de {segundos} segundos y lo hemos parado.** Suele pasar con un `loop` que nunca llega a `break`. Revisa la condición de salida de tus bucles. (El número es el límite real del taller, que fija la arquitectura y se calibra en el *spike* S2; canon K42 y d.17.) |
+| Respuesta vacía | Escribe algo en el hueco antes de probar. Si no sabes por dónde empezar, pide pista al Tuerto o pulsa «No lo sé todavía». |
 
 #### Fallos en un reto (registro didáctico)
 
 > **Esta vez no.** La línea 6 usa `botin`, pero en la línea 5 entregaste su llave a `guardar`.
 > Desde ese momento, `botin` no puede abrir la taquilla.
-> Para seguir usándolo, préstalo (`guardar(&botin)`) o encarga un duplicado (`botin.clone()`).
+> Para seguir usándolo, préstalo (`guardar(&botin)`) o encarga una taquilla gemela (`botin.clone()`).
 
 > **Esta vez no.** Este código sí compila. Imprime `5`, no `6`: la línea 3 crea una variable
 > nueva con el mismo nombre (*shadowing*) dentro del bloque, y al cerrar la llave `}` vuelve a
@@ -1999,51 +2105,62 @@ El ajuste «Mostrar términos en inglés» quita o pone los paréntesis con el t
 
 #### Insignias (logros)
 
-| Insignia | Metal | Condición (se muestra tal cual) | Texto de ambiente |
-|---|---|---|---|
-| Primer clac | Hierro | Abre tu primera caja. | Todos empezamos por una hucha. |
-| Manos limpias | Plata | Abre una caja sin pedir ninguna pista. | Ni estetoscopio ni chuleta. |
-| Lector de letra pequeña | Latón | Lee 10 mensajes originales de `rustc` completos. | El Escribano te saluda con la cabeza. |
-| Una llave, un dueño | Latón | Termina El Puerto. | Ya sabes quién tiene cada llave. |
-| Pase de visita | Latón | Termina El Archivo Municipal. | Mirar sin tocar también es un oficio. |
-| Nada en el apartado | Hierro | Maneja un `None` sin usar `unwrap()` en 5 retos. | La inspectora no tuvo que venir. |
-| Doble comprobación | Plata | Escribe 10 pruebas que pasen en La Maqueta. | Montero toma nota. |
-| Sin óxido | Plata | Ten todas las llaves de tu llavero sin óxido durante 7 días. | Brillan como el primer día. |
-| Desastre arreglado | Latón | Arregla 5 desastres del Palanca. | El Palanca no te lo agradece. Todavía. |
-| Noche sin alarmas | Plata | Termina un distrito sin que salte ninguna alarma. | Ni un ruido. |
-| Leer el plano | Pan de oro (secreta) | Encuentra las 6 pistas del giro antes del final. | Lo sabías. |
-| La siguiente caja | Pan de oro | Escribe y compila tu propia cerradura en el reto final. | Herrumbre tiene maestro cerrajero nuevo. |
+Ejemplos del catálogo canónico, que es el de `sistemas-de-juego.md` §6 (118 insignias, con su
+identificador y condición exacta; canon d.11 y K47). Los nombres, metales y condiciones de abajo son
+los de ese catálogo; el texto de ambiente es de esta sección.
+
+| Id | Insignia | Metal | Condición (se muestra tal cual) | Texto de ambiente |
+|---|---|---|---|---|
+| `primer_clac` | Primer clac | Hierro | Abre tu primera caja. | Todos empezamos por la taquilla de la estación. [usuario FP12, K103] |
+| `manos_limpias` | Manos limpias | Plata | Abre una caja sin pedir ninguna pista. | Ni estetoscopio ni chuleta. |
+| `lector_de_letra_pequena` | Letra pequeña (forma neutra, canon K102) | Latón | Lee 10 mensajes originales de `rustc` completos. | El Escribano te saluda con la cabeza. |
+| `una_llave_un_dueno` | Una llave, un dueño | Latón | Termina El Puerto. | Ya sabes quién tiene cada llave. |
+| `pase_de_visita` | Pase de visita | Latón | Termina el Archivo Municipal. | Mirar sin tocar también es un oficio. |
+| `nada_en_el_apartado` | Nada en el apartado | Hierro | Acierta sin pistas 5 ruedas distintas que piden manejar un `None` sin `unwrap()`. | La inspectora no tuvo que venir. |
+| `doble_comprobacion` | Doble comprobación | Plata | Escribe (o monta, en la web) 10 pruebas que pasen en La Maqueta. | Montero toma nota. |
+| `sin_oxido` | Sin óxido | Plata | Deja tu llavero sin ninguna llave oxidada, con al menos 30 llaves talladas. | Brillan como el primer día. |
+| `desastre_arreglado` | Desastre arreglado | Latón | Arregla 5 desastres del Palanca. | El Palanca no te lo agradece. Todavía. |
+| `noche_sin_alarmas` | Noche sin alarmas | Plata | Termina un distrito sin que salte ninguna alarma en sus cajas. | Ni un ruido. |
+| `leer_el_plano` | Leer el plano | Pan de oro (secreta) | Encuentra las 6 pistas del giro antes del final. | Lo sabías. |
+| `la_siguiente_caja` | La siguiente caja | Pan de oro | Escribe y compila tu propia cerradura en el reto final (escritorio). | Herrumbre ya tiene quien escriba sus cerraduras. |
+
+«Sin óxido» pedía antes siete días seguidos sin óxido, que es una racha encubierta: vale la
+condición de sistemas (canon K44).
 
 Las insignias bloqueadas muestran su condición (sin sorpresas), salvo las secretas, que muestran
 solo «Insignia secreta: sigue jugando».
 
 #### Pistas del Tuerto (escalera)
 
-| Nivel | Nombre | Texto de ejemplo |
+| Pista | Botón | Texto de ejemplo |
 |---|---|---|
-| 1 | Estetoscopio | Escucha: esta cerradura va de **préstamos**. Mira qué pases hay vivos en la línea 4. |
-| 2 | Rayos X | (Abre la lámina del código con la manivela en la línea conflictiva.) |
-| 3 | Chuleta | Un caso parecido resuelto: aquí `primero` se usa **antes** del `push`, y compila. |
-| — | Silenciador | Un intento más sin que salte la alarma. |
+| 1 | Usar el estetoscopio | Escucha: esta cerradura va de **préstamos**. Mira qué pases hay vivos en la línea 4. |
+| 2 | Mirar con rayos X | (Resalta las líneas 4 y 6 y abre la lámina parada justo antes de la línea conflictiva.) |
+| 3 | Ver la chuleta | Un caso parecido resuelto: aquí `primero` se usa **antes** del `push`, y compila. |
+| Aparte | Poner el silenciador | Con esto puesto, si fallas, no se enciende el piloto. Se gasta al probar, aciertes o no. Y la rueda vuelve, ¿eh? Con otro código. [usuario FP13, regla 3] |
+
+Siempre en orden, sin eliminar opciones y sin dar la solución. Lo que cuestan sale del botín de la
+rueda y la interfaz lo dice en monedas: «El Tuerto se queda 10 de las 40 monedas de esta rueda (la
+cuarta parte)» (canon d.5, K31 y K33).
 
 #### Estados vacíos
 
 | Pantalla | Texto |
 |---|---|
-| Insignias, al empezar | Aún no tienes insignias. La primera se gana al abrir la consigna de la Estación del Norte. [Ir a la Estación del Norte] |
+| Insignias, al empezar | Aún no tienes insignias. La primera se gana al abrir tu primera caja, en la Estación del Norte. [Ir a la Estación del Norte] |
 | Cuaderno, al empezar | Tu cuaderno está en blanco. Cada concepto que aprendas se apuntará aquí solo, con su ejemplo. |
-| Llavero, al empezar | Todavía no tienes llaves. Cada concepto que domines te dará una. |
-| Repaso, sin llaves oxidadas | Todas tus llaves brillan. Vuelve mañana o sigue el golpe. |
+| Llavero, al empezar | Tus llaves están todavía en bruto. Cada concepto que practiques irá tallando la suya. |
+| Repaso, sin llaves pendientes | **Noche libre.** Todas tus llaves brillan. Vuelve mañana o sigue el golpe. |
 
 #### Confirmaciones y avisos breves
 
 | Situación | Texto |
 |---|---|
-| Borrar progreso | **¿Borrar todo tu progreso?** Perderás 5 distritos, 12 insignias y tu llavero. No se puede deshacer. [Borrar mi progreso] [Mantener mi progreso] |
-| Salir en mitad de una caja | **¿Volver al plano?** Esta caja empezará de nuevo, pero no pierdes nada de lo que ya has aprendido. [Volver al plano] [Seguir en la caja] |
+| Borrar progreso (P27-1) | **¿Borrar esta partida?** Pasará a «Partidas borradas» y podrás recuperarla durante 30 días. Después se borrará para siempre. [Borrar mi progreso] [Mantener mi progreso]. «No se puede deshacer» queda solo para vaciar las partidas borradas (canon K101) |
+| Salir en mitad de una caja | Sin confirmación: se sale y la caja te espera como la dejaste, porque se guarda tras cada rueda (canon K46 y K56). Solo si hay una combinación elegida y sin probar (P27-2): **¿Salir sin probar tu combinación?** Tu combinación no se guardará. Las ruedas que ya alineaste se quedan como están. [Salir sin probar] [Seguir en la caja] |
 | Aviso breve: insignia | Insignia conseguida: Manos limpias |
-| Aviso breve: guardado manual | Progreso guardado |
-| Aviso breve: llave oxidada | Tu llave de «Préstamos» se está oxidando. Un repaso de 2 minutos la deja como nueva. [Repasar ahora] |
+| Aviso breve: ajustes restablecidos | Sección restablecida. [Deshacer] (no hay botón de guardar: todo se guarda solo) |
+| Aviso breve: llave oxidada | Tu llave de «Préstamos» tiene óxido. Un repaso de 2 minutos la deja como nueva. [Repasar esta llave] |
 
 ### 9.5 Palabras que no usamos
 
@@ -2078,20 +2195,26 @@ solo «Insignia secreta: sigue jugando».
 
 | Riesgo | Mitigación |
 |---|---|
-| El esmalte verde cansa en sesiones largas | El modo día existe desde el principio; la `pizarra` del código es más neutra; se prueba con usuarios en sesiones de 30 minutos. |
+| El esmalte verde cansa en sesiones largas | El modo día existe desde el principio; la `pizarra` del código es más neutra; se prueba con jugadores en sesiones de 30 minutos. |
 | El fileteado se desborda y se vuelve recargado | Solo en tres sitios (§4.7). Revisión de arte con la regla «quitar un accesorio antes de salir». |
 | Las metáforas enseñan algo falso | Reglas de §6.1, sello «Simplificado», código de las láminas compilado en las pruebas, contraste con Aquascope. |
-| El 3D retrasa el proyecto | Todo el 3D es pre-renderizado y sustituible por ilustración plana; el MVP solo necesita T01, T02, T04, T09 y tres fondos. |
+| El 3D retrasa el proyecto | Todo el 3D es pre-renderizado y sustituible por ilustración plana; el MVP solo necesita ART-T01, ART-T02, ART-T04, ART-T09 y tres fondos (F00, F01 y F02; canon K77). |
 | La música por capas es cara | El MVP puede usar una pista por distrito y añadir capas en la 1.0. |
 | Herrumbre suena demasiado a juego de palabras | Se usa con naturalidad: es un nombre de ciudad creíble en español; el guiño se explica una sola vez (Reme, primera noche). |
-| El usted del Escribano choca con el tuteo | Es intencionado y corto; si las pruebas con usuarios muestran confusión, se pasa a tuteo formal. |
+| El usted del Escribano choca con el tuteo | Es intencionado y corto; si las pruebas con jugadores muestran confusión, se pasa a tuteo formal. |
 
 ### 10.2 Decisiones abiertas (para otras secciones)
 
-- Motor y tecnología (web, escritorio, o ambos con el mismo código): condiciona si el dial es SVG en navegador o un componente nativo. Los tokens de §4.10 sirven para los dos.
-- Mecánica exacta de alarmas, botín y precios del Tuerto (sección de mecánicas).
-- Corte fino de retos por distrito (sección de temario).
-- Sistema de repaso espaciado detrás de las llaves oxidadas (sección de progreso).
+Las cuatro que esta sección dejaba a otras ya están cerradas (canon K78):
+
+- Motor y tecnología: web y escritorio con el mismo código (Svelte, núcleo Rust en WASM y Tauri;
+  `arquitectura-decision.md`). El dial es SVG en los dos, sobre una capa 3D sin dial (arte §3.15).
+  Los tokens de §4.10 sirven para los dos.
+- Mecánica exacta de alarmas, botín y precios del Tuerto: `sistemas-de-juego.md` §3 (canon d.3 a
+  d.6).
+- Corte fino de retos por distrito: `pedagogia-temario.md` §3 (canon c.1 y c.2).
+- Sistema de repaso espaciado detrás de las llaves oxidadas: `sistemas-de-juego.md` §4.7 y
+  apéndice A (canon d.8).
 
 ### 10.3 Qué se ha verificado en esta sesión
 

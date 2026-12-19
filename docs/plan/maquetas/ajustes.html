@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ajustes</title>
+<title>Ajustes: aspecto. Revientacajas</title>
 <script src="estilos/tema.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,9 +113,10 @@
       <li><a href="#movimiento"><svg class="icono" aria-hidden="true"><use href="#i-ondas"/></svg>Movimiento</a></li>
       <li><a href="#sonido"><svg class="icono" aria-hidden="true"><use href="#i-altavoz"/></svg>Sonido</a></li>
       <li><a href="#juego"><svg class="icono" aria-hidden="true"><use href="#i-dial"/></svg>Juego</a></li>
+      <li><a href="#perfil"><svg class="icono" aria-hidden="true"><use href="#i-lapiz"/></svg>Tu perfil</a></li>
       <li><a href="#datos"><svg class="icono" aria-hidden="true"><use href="#i-archivo"/></svg>Tus datos</a></li>
     </ol>
-    <p class="guardado" role="status" id="guardado"><svg class="icono" aria-hidden="true"><use href="#i-exito"/></svg><span>Todo guardado en este navegador.</span></p>
+    <p class="guardado" role="status" id="guardado"><svg class="icono" aria-hidden="true"><use href="#i-exito"/></svg><span>Todo guardado en este equipo.</span></p>
   </nav>
 
   <main class="contenido">
@@ -124,10 +125,11 @@
       <h2 id="h-aspecto"><svg class="icono" aria-hidden="true"><use href="#i-automatico"/></svg>Aspecto</h2>
       <p class="intro">La misma caja con otra luz: de noche, esmalte verde bajo la farola; de día, esmalte de oficina.</p>
       <div class="fila">
-        <div class="fila__texto"><span class="etiqueta" id="l-tema">Modo de color</span><span class="ayuda" id="ayuda-tema">Automático sigue a tu sistema.</span></div>
+        <div class="fila__texto"><span class="etiqueta" id="l-tema">Modo de color</span><span class="ayuda" id="ayuda-tema">Como el sistema sigue a tu sistema; según la hora, es de día de 8:00 a 20:00.</span></div>
         <div class="fila__control">
           <div class="teclas" role="radiogroup" aria-labelledby="l-tema" aria-describedby="ayuda-tema">
-            <label><input type="radio" name="tema" value="sistema"><span class="bola" aria-hidden="true"></span>Automático</label>
+            <label><input type="radio" name="tema" value="sistema"><span class="bola" aria-hidden="true"></span>Como el sistema</label>
+            <label><input type="radio" name="tema" value="hora"><span class="bola" aria-hidden="true"></span>Según la hora</label>
             <label><input type="radio" name="tema" value="noche"><span class="bola" aria-hidden="true"></span>Noche</label>
             <label><input type="radio" name="tema" value="dia"><span class="bola" aria-hidden="true"></span>Día</label>
           </div>
@@ -138,8 +140,13 @@
         <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="false" aria-labelledby="l-contraste" aria-describedby="a-contraste" data-ajuste="contraste" data-si="alto" data-no="normal"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Apagado</span></button></div>
       </div>
       <div class="fila">
-        <div class="fila__texto"><span class="etiqueta" id="l-dalt">Colores para daltonismo</span><span class="ayuda" id="a-dalt">Cambia verde y rojo por azul y naranja. Los iconos y las formas ya distinguen cada estado.</span></div>
-        <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="false" aria-labelledby="l-dalt" aria-describedby="a-dalt" data-ajuste="daltonismo" data-si="true" data-no="false"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Apagado</span></button></div>
+        <div class="fila__texto"><span class="etiqueta" id="l-dalt">Colores para daltonismo</span><span class="ayuda" id="a-dalt">Rojo y verde: el acierto pasa a tinta o marfil y el error, a naranja. Los iconos y las formas ya distinguen cada estado. «Azul y amarillo» llegará cuando su paleta esté comprobada.</span></div>
+        <div class="fila__control">
+          <div class="teclas" role="radiogroup" aria-labelledby="l-dalt" aria-describedby="a-dalt">
+            <label><input type="radio" name="daltonismo" value="no"><span class="bola" aria-hidden="true"></span>No</label>
+            <label><input type="radio" name="daltonismo" value="rojo-verde"><span class="bola" aria-hidden="true"></span>Rojo y verde</label>
+          </div>
+        </div>
       </div>
       <div class="muestra" aria-label="Vista previa del aspecto">
 <pre class="codigo"><span class="l actual"><span class="n">6</span><span>    <span class="m">println!</span>(<span class="s">"{}"</span>, botin.len()); <span class="co">// 8 bytes</span></span></span></pre>
@@ -151,20 +158,20 @@
     <section class="seccion" id="lectura" aria-labelledby="h-lectura">
       <h2 id="h-lectura"><svg class="icono" aria-hidden="true"><use href="#i-texto"/></svg>Lectura</h2>
       <div class="fila">
-        <div class="fila__texto"><label class="etiqueta" for="escala">Tamaño del texto</label><span class="ayuda">Cambia todo el texto del juego, también el código. El zoom del navegador sigue funcionando.</span></div>
+        <div class="fila__texto"><label class="etiqueta" for="escala">Tamaño del texto</label><span class="ayuda">Cambia todo el texto del juego, también el código, hasta el doble. El zoom del navegador sigue funcionando.</span></div>
         <div class="fila__control">
           <div>
-            <div class="regulador-caja"><input class="regulador" type="range" id="escala" min="90" max="150" step="10" value="100" aria-valuetext="100 %"><span class="valor" id="v-escala">100 %</span></div>
-            <div class="marcas" aria-hidden="true" style="width:240px"><span>90</span><span>100</span><span>110</span><span>120</span><span>130</span><span>140</span><span>150</span></div>
+            <div class="regulador-caja"><input class="regulador" type="range" id="escala" min="0" max="6" step="1" value="1" aria-valuetext="100 %"><span class="valor" id="v-escala">100 %</span></div>
+            <div class="marcas" aria-hidden="true" style="width:240px"><span>90</span><span>100</span><span>110</span><span>125</span><span>150</span><span>175</span><span>200</span></div>
           </div>
         </div>
       </div>
       <div class="fila">
-        <div class="fila__texto"><span class="etiqueta" id="l-fuente">Letra de lectura</span><span class="ayuda" id="a-fuente">Lectura fácil usa Atkinson Hyperlegible, pensada para distinguir letras parecidas.</span></div>
+        <div class="fila__texto"><span class="etiqueta" id="l-fuente">Fuente</span><span class="ayuda" id="a-fuente">Atkinson Hyperlegible Next está pensada para distinguir letras parecidas.</span></div>
         <div class="fila__control">
           <div class="teclas" role="radiogroup" aria-labelledby="l-fuente" aria-describedby="a-fuente">
             <label><input type="radio" name="fuente" value="archivo"><span class="bola" aria-hidden="true"></span><span style="font-family: Archivo">Archivo</span></label>
-            <label><input type="radio" name="fuente" value="lectura-facil"><span class="bola" aria-hidden="true"></span><span style="font-family: 'Atkinson Hyperlegible Next'">Lectura fácil</span></label>
+            <label><input type="radio" name="fuente" value="lectura-facil"><span class="bola" aria-hidden="true"></span><span style="font-family: 'Atkinson Hyperlegible Next'">Atkinson Hyperlegible Next</span></label>
           </div>
         </div>
       </div>
@@ -172,10 +179,6 @@
       <div class="fila">
         <div class="fila__texto"><span class="etiqueta" id="l-ingles">Mostrar los términos en inglés</span><span class="ayuda" id="a-ingles">Así: préstamo (<i>borrow</i>). Ayuda a buscar en internet y a leer el Libro.</span></div>
         <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="true" aria-labelledby="l-ingles" aria-describedby="a-ingles" data-ajuste="ingles" data-si="true" data-no="false"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Encendido</span></button></div>
-      </div>
-      <div class="fila">
-        <div class="fila__texto"><span class="etiqueta" id="l-rustc">Abrir el mensaje original de rustc</span><span class="ayuda" id="a-rustc">La ficha del Escribano mostrará el mensaje en inglés ya desplegado, con sus notas.</span></div>
-        <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="false" aria-labelledby="l-rustc" aria-describedby="a-rustc" data-ajuste="rustc" data-si="true" data-no="false"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Apagado</span></button></div>
       </div>
     </section>
 
@@ -212,22 +215,34 @@
       <div class="fila"><div class="fila__texto"><label class="etiqueta" for="vol-general">Volumen general</label></div>
         <div class="fila__control"><div class="regulador-caja"><input class="regulador volumen" type="range" id="vol-general" min="0" max="100" step="5" value="80"><span class="valor">80 %</span></div></div></div>
       <div class="fila"><div class="fila__texto"><label class="etiqueta" for="vol-musica">Música</label><span class="ayuda">Jazz de salón por capas: crece al alinear ruedas.</span></div>
-        <div class="fila__control"><div class="regulador-caja"><input class="regulador volumen" type="range" id="vol-musica" min="0" max="100" step="5" value="45"><span class="valor">45 %</span></div></div></div>
+        <div class="fila__control"><div class="regulador-caja"><input class="regulador volumen" type="range" id="vol-musica" min="0" max="100" step="5" value="60"><span class="valor">60 %</span></div></div></div>
       <div class="fila"><div class="fila__texto"><label class="etiqueta" for="vol-ambiente">Ambiente</label><span class="ayuda">Lluvia, tranvías y el puerto.</span></div>
-        <div class="fila__control"><div class="regulador-caja"><input class="regulador volumen" type="range" id="vol-ambiente" min="0" max="100" step="5" value="60"><span class="valor">60 %</span></div></div></div>
+        <div class="fila__control"><div class="regulador-caja"><input class="regulador volumen" type="range" id="vol-ambiente" min="0" max="100" step="5" value="50"><span class="valor">50 %</span></div></div></div>
       <div class="fila"><div class="fila__texto"><label class="etiqueta" for="vol-efectos">Efectos</label><span class="ayuda">El dial, las ruedas, los pestillos y el sello.</span></div>
-        <div class="fila__control"><div class="regulador-caja"><input class="regulador volumen" type="range" id="vol-efectos" min="0" max="100" step="5" value="75"><span class="valor">75 %</span></div></div></div>
+        <div class="fila__control"><div class="regulador-caja"><input class="regulador volumen" type="range" id="vol-efectos" min="0" max="100" step="5" value="80"><span class="valor">80 %</span></div></div></div>
+      <div class="fila"><div class="fila__texto"><label class="etiqueta" for="vol-interfaz">Interfaz</label><span class="ayuda">Botones, avisos y el pin de las insignias.</span></div>
+        <div class="fila__control"><div class="regulador-caja"><input class="regulador volumen" type="range" id="vol-interfaz" min="0" max="100" step="5" value="60"><span class="valor">60 %</span></div></div></div>
       <div class="fila">
         <div class="fila__texto"><span class="etiqueta" id="l-subs">Subtítulos de sonido</span><span class="ayuda" id="a-subs">Una banda discreta abajo a la izquierda: «clic del dial», «campana de alarma».</span></div>
         <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="true" aria-labelledby="l-subs" aria-describedby="a-subs" data-ajuste="subtitulos" data-si="true" data-no="false"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Encendido</span></button></div>
       </div>
       <div class="fila">
-        <div class="fila__texto"><span class="etiqueta" id="l-calma">Modo calma</span><span class="ayuda" id="a-calma">Sin alarmas sonoras ni música de tensión. La alarma pasa a ser una campanilla suave.</span></div>
+        <div class="fila__texto"><span class="etiqueta" id="l-calma">Modo calma</span><span class="ayuda" id="a-calma">Sin música de tensión y con sonidos más suaves.</span></div>
         <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="false" aria-labelledby="l-calma" aria-describedby="a-calma" data-ajuste="calma" data-si="true" data-no="false"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Apagado</span></button></div>
       </div>
       <div class="fila">
         <div class="fila__texto"><span class="etiqueta" id="l-mono">Audio en mono</span><span class="ayuda" id="a-mono">Para oír todo por un solo auricular o un solo oído.</span></div>
         <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="false" aria-labelledby="l-mono" aria-describedby="a-mono" data-ajuste="mono" data-si="true" data-no="false"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Apagado</span></button></div>
+      </div>
+      <div class="fila">
+        <div class="fila__texto"><span class="etiqueta" id="l-alarma">Alarma de la caja del distrito</span><span class="ayuda" id="a-alarma">Cómo suena la alarma general en la última caja de cada distrito. Con «Solo visual», los pilotos y el texto lo dicen igual.</span></div>
+        <div class="fila__control">
+          <div class="teclas" role="radiogroup" aria-labelledby="l-alarma" aria-describedby="a-alarma">
+            <label><input type="radio" name="alarma" value="timbre"><span class="bola" aria-hidden="true"></span>Timbre</label>
+            <label><input type="radio" name="alarma" value="campanilla"><span class="bola" aria-hidden="true"></span>Campanilla suave</label>
+            <label><input type="radio" name="alarma" value="visual"><span class="bola" aria-hidden="true"></span>Solo visual</label>
+          </div>
+        </div>
       </div>
       <div class="fila">
         <div class="fila__texto"><span class="etiqueta" id="l-foco">Silenciar al cambiar de ventana</span><span class="ayuda" id="a-foco">El juego se calla cuando miras otra cosa.</span></div>
@@ -240,31 +255,42 @@
       <h2 id="h-juego"><svg class="icono" aria-hidden="true"><use href="#i-dial"/></svg>Juego</h2>
       <p class="intro">Nada de esto borra lo que has aprendido ni cambia lo que enseña cada caja.</p>
       <div class="fila">
-        <div class="fila__texto"><label class="etiqueta" for="alias">Tu alias en Herrumbre</label><span class="ayuda" id="a-alias">Así te llaman los personajes. Entre 2 y 20 letras.</span></div>
-        <div class="fila__control"><input class="campo" id="alias" type="text" value="Gato" maxlength="20" autocomplete="nickname" aria-describedby="a-alias"></div>
+        <div class="fila__texto"><span class="etiqueta" id="l-seg">Preguntar mi seguridad</span><span class="ayuda" id="a-seg">Antes de probar, eliges «Lo sé», «Creo que sí» o «Lo dudo». No cambia el botín. Si fallas con «Lo sé», el juego te lo señala: eso se recuerda muy bien.</span></div>
+        <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="true" aria-labelledby="l-seg" aria-describedby="a-seg" data-ajuste="seguridad" data-si="true" data-no="false"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Encendido</span></button></div>
       </div>
       <div class="fila">
-        <div class="fila__texto"><span class="etiqueta" id="l-seg">Marcar mi seguridad antes de probar</span><span class="ayuda" id="a-seg">Eliges de 1 a 3 ganzúas lo seguro que estás. Si fallas estando seguro, el juego te lo señala: eso se recuerda muy bien.</span></div>
-        <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="false" aria-labelledby="l-seg" aria-describedby="a-seg" data-ajuste="seguridad" data-si="true" data-no="false"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Apagado</span></button></div>
+        <div class="fila__texto"><span class="etiqueta" id="l-rustc">Mensaje original de rustc</span><span class="ayuda" id="a-rustc">Cómo sale el mensaje en inglés en la ficha del Escribano. Las 10 primeras fichas del juego lo enseñan desplegado y anotado.</span></div>
+        <div class="fila__control">
+          <div class="teclas" role="radiogroup" aria-labelledby="l-rustc" aria-describedby="a-rustc">
+            <label><input type="radio" name="rustc" value="plegado"><span class="bola" aria-hidden="true"></span>Plegado</label>
+            <label><input type="radio" name="rustc" value="desplegado"><span class="bola" aria-hidden="true"></span>Desplegado</label>
+            <label><input type="radio" name="rustc" value="al-lado"><span class="bola" aria-hidden="true"></span>Al lado de la traducción</label>
+          </div>
+        </div>
       </div>
       <div class="fila">
-        <div class="fila__texto"><span class="etiqueta" id="l-alarma">Alarma general en la caja del distrito</span><span class="ayuda" id="a-alarma">En las cajas normales la alarma siempre es suave. Apagado, también lo es en la caja del distrito.</span></div>
-        <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="true" aria-labelledby="l-alarma" aria-describedby="a-alarma" data-ajuste="alarma" data-si="true" data-no="false"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Encendido</span></button></div>
-      </div>
-      <div class="fila">
-        <div class="fila__texto"><span class="etiqueta" id="l-reloj">Contrarreloj en el repaso</span><span class="ayuda" id="a-reloj">Solo para llaves pulidas (conceptos dominados). Nunca en las cajas nuevas.</span></div>
+        <div class="fila__texto"><span class="etiqueta" id="l-reloj">Mostrar el contrarreloj</span><span class="ayuda" id="a-reloj">La ronda del sereno: 10 ruedas de llaves pulidas antes de que se apague su farol. Apagado, el modo y sus dos insignias no aparecen.</span></div>
         <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="false" aria-labelledby="l-reloj" aria-describedby="a-reloj" data-ajuste="contrarreloj" data-si="true" data-no="false"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Apagado</span></button></div>
       </div>
       <div class="fila">
-        <div class="fila__texto"><span class="etiqueta" id="l-oxido">Avisarme de las llaves oxidadas</span><span class="ayuda" id="a-oxido">Un aviso al abrir el juego, nunca fuera de él.</span></div>
+        <div class="fila__texto"><span class="etiqueta" id="l-oxido">Avisar en la portada de las llaves que piden repaso</span><span class="ayuda" id="a-oxido">Un aviso dentro del juego, nunca fuera de él.</span></div>
         <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="true" aria-labelledby="l-oxido" aria-describedby="a-oxido" data-ajuste="oxido" data-si="true" data-no="false"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Encendido</span></button></div>
+      </div>
+    </section>
+
+    <!-- ================= Tu perfil ================= -->
+    <section class="seccion" id="perfil" aria-labelledby="h-perfil">
+      <h2 id="h-perfil"><svg class="icono" aria-hidden="true"><use href="#i-lapiz"/></svg>Tu perfil</h2>
+      <div class="fila">
+        <div class="fila__texto"><label class="etiqueta" for="alias">Tu alias en Herrumbre</label><span class="ayuda" id="a-alias">Así te llaman los personajes. De 1 a 20 caracteres.</span></div>
+        <div class="fila__control"><input class="campo" id="alias" type="text" value="Gato" maxlength="20" autocomplete="nickname" aria-describedby="a-alias"></div>
       </div>
     </section>
 
     <!-- ================= Tus datos ================= -->
     <section class="seccion" id="datos" aria-labelledby="h-datos">
       <h2 id="h-datos"><svg class="icono" aria-hidden="true"><use href="#i-archivo"/></svg>Tus datos</h2>
-      <p class="intro">Tu partida se guarda solo en este navegador. Nadie más la ve: no hay cuentas ni servidor. Última copia: hoy a las 22:40.</p>
+      <p class="intro">Sin cuentas. Tu partida se guarda solo en este equipo. Los datos de uso solo se comparten si tú lo eliges (ahora: No). Última copia: hoy a las 22:40.</p>
       <div class="fila">
         <div class="fila__texto"><span class="etiqueta">Copia de tu partida</span><span class="ayuda">Un archivo <code>.json</code> con tu progreso, tus insignias y tu llavero. Sirve para cambiar de equipo o para la versión de escritorio.</span></div>
         <div class="fila__control datos-acciones">
@@ -272,8 +298,12 @@
           <button class="boton boton--secundario" type="button"><svg class="icono" aria-hidden="true"><use href="#i-importar"/></svg>Importar progreso</button>
         </div>
       </div>
+      <div class="fila">
+        <div class="fila__texto"><span class="etiqueta" id="l-uso">Compartir datos de uso</span><span class="ayuda" id="a-uso">Hechos del juego, sin tu nombre, para mejorar las cajas: nunca lo que escribes ni tu alias. Solo si tienes 16 años o más.</span></div>
+        <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="false" aria-labelledby="l-uso" aria-describedby="a-uso" data-ajuste="compartir_uso" data-si="true" data-no="false"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Apagado</span></button></div>
+      </div>
       <div class="zona-peligro">
-        <div><h3>Empezar una partida nueva</h3><p>Para empezar de cero hay que borrar tu progreso. Si quieres volver a esta partida, exporta antes una copia.</p></div>
+        <div><h3>Borrar esta partida</h3><p>Pasará a «Partidas borradas» y podrás recuperarla durante 30 días. Para jugar con otra, usa «Cambiar de partida» en la portada.</p></div>
         <button class="boton boton--peligro" type="button" id="abrir-borrar"><svg class="icono" aria-hidden="true"><use href="#i-papelera"/></svg>Borrar mi progreso</button>
       </div>
     </section>
@@ -282,8 +312,8 @@
 
 <dialog id="dlg-borrar" aria-labelledby="dlg-titulo" aria-describedby="dlg-texto">
   <form method="dialog" class="dialogo">
-    <h2 id="dlg-titulo">¿Borrar todo tu progreso?</h2>
-    <p id="dlg-texto">Perderás 4 distritos, 9 insignias y tu llavero. No se puede deshacer.</p>
+    <h2 id="dlg-titulo">¿Borrar esta partida?</h2>
+    <p id="dlg-texto">Pasará a «Partidas borradas» y podrás recuperarla durante 30 días. Después se borrará para siempre. Si quieres guardar una copia, exporta antes tu progreso.</p>
     <div class="acciones">
       <button class="boton boton--peligro" value="borrar">Borrar mi progreso</button>
       <button class="boton boton--principal" value="mantener" autofocus>Mantener mi progreso</button>
@@ -300,7 +330,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const a = H.guardarAjustes(cambios);
     H.aplicar(a);
     aviso.textContent = "Cambio guardado.";
-    clearTimeout(t); t = setTimeout(() => (aviso.textContent = "Todo guardado en este navegador."), 2500);
+    clearTimeout(t); t = setTimeout(() => (aviso.textContent = "Todo guardado en este equipo."), 2500);
     pintar();
     return a;
   }
@@ -312,12 +342,15 @@ document.addEventListener("DOMContentLoaded", () => {
       guardar({ [clave]: r.value });
       if (alCambiar) alCambiar(r.value);
       setTimeout(() => document.documentElement.classList.remove("cambiando-tema"), 450);
-      document.querySelectorAll('[data-conmutador-tema] input').forEach((i) => (i.checked = i.value === document.documentElement.dataset.tema));
+      H.sincronizarConmutadores();
     }));
   }
   enlazarRadios("tema", "tema");
   enlazarRadios("fuente", "fuente");
   enlazarRadios("movimiento", "movimiento");
+  enlazarRadios("daltonismo", "daltonismo");
+  enlazarRadios("alarma", "alarma");
+  enlazarRadios("rustc", "rustc");
 
   // ---- Interruptores de baquelita
   document.querySelectorAll(".interruptor[data-ajuste]").forEach((b) => b.addEventListener("click", () => {
@@ -330,13 +363,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ---- Reguladores: el valor siempre en texto al lado
   function relleno(r) { r.style.setProperty("--relleno", ((r.value - r.min) / (r.max - r.min) * 100) + "%"); }
+  // Tamaño del texto: 7 pasos (canon K53); el regulador va de 0 a 6 y dice el porcentaje
+  const PASOS_TEXTO = [90, 100, 110, 125, 150, 175, 200];
   const escala = document.getElementById("escala");
   escala.addEventListener("input", () => {
     relleno(escala);
-    const v = `${escala.value} %`;
+    const v = `${PASOS_TEXTO[escala.value]} %`;
     document.getElementById("v-escala").textContent = v;
     escala.setAttribute("aria-valuetext", v);
-    guardar({ escala: escala.value / 100 });
+    guardar({ escala: PASOS_TEXTO[escala.value] / 100 });
   });
   document.querySelectorAll(".regulador.volumen").forEach((r) => {
     relleno(r);
@@ -363,20 +398,28 @@ document.addEventListener("DOMContentLoaded", () => {
   // ---- Pintar el estado guardado
   function pintar() {
     const a = H.leerAjustes();
-    const tema = H.params.get("tema") || a.tema || "sistema";
+    const tema = H.temaPedido(a);
     document.querySelectorAll('input[name="tema"]').forEach((r) => (r.checked = r.value === tema));
-    const oscuro = matchMedia("(prefers-color-scheme: dark)").matches;
+    const ahora = document.documentElement.dataset.tema === "dia" ? "día" : "noche";
     document.getElementById("ayuda-tema").textContent = tema === "sistema"
-      ? `Automático sigue a tu sistema. Ahora mismo te pide ${oscuro ? "noche" : "día"}.`
-      : "Automático sigue a tu sistema.";
+      ? `Como el sistema sigue a tu sistema. Ahora mismo te pide ${ahora}.`
+      : tema === "hora" ? `Según la hora: de día de 8:00 a 20:00. Ahora es de ${ahora}.`
+      : "Como el sistema sigue a tu sistema; según la hora, es de día de 8:00 a 20:00.";
+    const marcar = (nombre, valor) => document.querySelectorAll(`input[name="${nombre}"]`).forEach((r) => (r.checked = r.value === valor));
+    marcar("daltonismo", H.params.get("daltonismo") === "si" ? "rojo-verde" : (a.daltonismo === true ? "rojo-verde" : a.daltonismo || "no"));
+    marcar("alarma", a.alarma || "timbre");
+    marcar("rustc", a.rustc || "plegado");
     const fuente = a.fuente || "archivo";
     document.querySelectorAll('input[name="fuente"]').forEach((r) => (r.checked = r.value === fuente));
     const mov = document.documentElement.dataset.movimiento;
     document.querySelectorAll('input[name="movimiento"]').forEach((r) => (r.checked = r.value === mov));
     document.getElementById("d-mov").textContent = TEXTO_MOV[mov];
     document.getElementById("aviso-mov").hidden = !(matchMedia("(prefers-reduced-motion: reduce)").matches && !a.movimiento);
-    escala.value = Math.round((a.escala || 1) * 100); relleno(escala);
-    document.getElementById("v-escala").textContent = `${escala.value} %`;
+    const pct = Math.round((Number(H.params.get("escala")) || a.escala || 1) * 100);
+    const paso = PASOS_TEXTO.reduce((m, v, k) => Math.abs(v - pct) < Math.abs(PASOS_TEXTO[m] - pct) ? k : m, 1);
+    escala.value = paso; relleno(escala);
+    document.getElementById("v-escala").textContent = `${PASOS_TEXTO[paso]} %`;
+    escala.setAttribute("aria-valuetext", `${PASOS_TEXTO[paso]} %`);
     document.querySelectorAll(".interruptor[data-ajuste]").forEach((b) => {
       const k = b.dataset.ajuste;
       if (!(k in a)) return;
@@ -402,7 +445,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const dlg = document.getElementById("dlg-borrar");
   document.getElementById("abrir-borrar").addEventListener("click", () => dlg.showModal());
   dlg.addEventListener("close", () => {
-    aviso.textContent = dlg.returnValue === "borrar" ? "Maqueta: aquí se borraría el progreso." : "Tu progreso sigue intacto.";
+    aviso.textContent = dlg.returnValue === "borrar" ? "Maqueta: aquí la partida pasaría a «Partidas borradas»." : "Tu progreso sigue intacto.";
   });
 });
 </script>

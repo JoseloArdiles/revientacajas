@@ -10,7 +10,8 @@
      en localStorage «rc.ajustes.v1» o el sistema).
    Atributos de accesibilidad (los mismos nombres que arquitectura-decision.md §4.7):
    data-movimiento="completo|reducido|ninguno", data-contraste="normal|alto",
-   data-daltonismo="si", data-fuente="lectura-facil" y la variable --escala-texto.
+   data-daltonismo="si", data-fuente="lectura-facil" y la variable --escala-texto
+   (de 0,9 a 2,0, K53).
    ============================================================================= */
 
 :root {
@@ -48,14 +49,10 @@
   --mem-mutable:    light-dark(#A4470F, #F4975A);
   --mem-movido:     light-dark(#6F8078, #7E918A);
 
-  /* ---- Sintaxis (§4.1.6), siempre sobre --pizarra -------------------------- */
-  --s-clave:   light-dark(#9A2F3C, #F0A6A0);
-  --s-tipo:    light-dark(#1D5A94, #8CC8FF);
-  --s-cadena:  light-dark(#3F6B12, #B9DC8A);
-  --s-numero:  light-dark(#8A4B00, #F6A957);
-  --s-macro:   light-dark(#7A5A10, #E2BC5E);
-  --s-vida:    light-dark(#6B3FA0, #C9A8F0);
-  --s-coment:  light-dark(#55706A, #9DB3A8);
+  /* ---- Código sobrio (canon K87 y d.13): todo en el color del texto, con peso,
+     cursiva y fuente. Solo los comentarios llevan un gris de lápiz propio. Nunca azul,
+     naranja, latón ni rojo: esos colores ya significan algo (préstamos, error, acento). */
+  --s-coment:  light-dark(#4A4A40, #C4C8C8);
 
   /* ---- Decorativos (§4.1.7): nunca texto ni información ------------------- */
   --pan-de-oro: #C9A23F;
@@ -114,9 +111,10 @@
 :root[data-tema="noche"] { color-scheme: dark; }
 :root[data-tema="dia"]   { color-scheme: light; }
 
-/* ---- Colores para daltonismo (§4.1.8) ------------------------------------- */
+/* ---- Colores para daltonismo rojo y verde (§4.1.8; canon K88: ningún semántico
+   coincide con un --mem-*). Éxito en tinta o marfil, siempre con su círculo y ✓. -- */
 :root[data-daltonismo="si"] {
-  --exito: light-dark(#1D5A94, #8CC8FF);
+  --exito: var(--texto);
   --error: light-dark(#A4470F, #F4975A);
   --aviso: light-dark(#6E5A00, #F2D35B);
   --info:  var(--texto);
@@ -286,7 +284,7 @@ code, .codigo-en-linea {
 .piloto--verde { background: var(--exito); border-radius: 50%; }
 .piloto--ambar { background: var(--aviso); clip-path: polygon(50% 4%, 100% 96%, 0 96%); }
 :root:not([data-contraste="alto"]) .piloto--rojo { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--error) 70%, transparent)); }
-.piloto.late { animation: latido 300ms var(--curva-salida) 2; }
+.piloto.late { animation: latido 500ms var(--curva-salida) 2; } /* 500 ms por latido (K58) */
 @keyframes latido { 50% { transform: scale(1.25); filter: brightness(1.35); } }
 :root:is([data-movimiento="reducido"], [data-movimiento="ninguno"]) .piloto.late { animation: none; }
 
@@ -371,12 +369,11 @@ code, .codigo-en-linea {
   content: ""; position: absolute; left: 8px; top: 50%; width: 0; height: 0; margin-top: -6px;
   border-left: 10px solid var(--laton); border-top: 6px solid transparent; border-bottom: 6px solid transparent;
 }
-.k { color: var(--s-clave); font-weight: 600; }
-.ty { color: var(--s-tipo); }
-.s { color: var(--s-cadena); }
-.nu { color: var(--s-numero); }
-.m { color: var(--s-macro); }
-.lt { color: var(--s-vida); }
+/* Resaltado sobrio (K87): palabra clave 600, tipo y macro 500, cadenas y lifetimes en cursiva. */
+.k { color: var(--texto); font-weight: 600; }
+.ty, .m { color: var(--texto); font-weight: 500; }
+.s, .lt { color: var(--texto); font-style: italic; }
+.nu { color: var(--texto); font-variant-numeric: tabular-nums; }
 .co { color: var(--s-coment); font-variation-settings: "MONO" 1, "CASL" 1; }
 .err { text-decoration: underline wavy var(--error); text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
 

@@ -33,6 +33,20 @@ pendiente.
 | FP15 | Edad mínima para compartir datos de uso | 16 años, con la casilla «Tengo 16 años o más» sin marcar | 18-12-2026 |
 | FP14 | ¿Usas Cloudflare Access para las versiones internas? (pide registrar un método de pago en Zero Trust, sin cobro) | No. Las versiones internas se prueban solo en local, en mi equipo; la ronda R1 también. `workers.dev` solo para pruebas técnicas sin personas | 18-12-2026 |
 
+## Conflictos y reglas que cierran la Fase P (FP12 y FP13)
+
+Opciones y motivos en [`propuestas-fase-p.md`](propuestas-fase-p.md). En las seis elegí la opción A,
+la recomendada.
+
+| Id | Mi decisión | Fecha |
+|---|---|---|
+| K97 | El MVP sube a 73 retos (17 + 28 + 28), para que cada ranura tenga dos variantes. El banco pasa a 557 retos y 580 piezas evaluables | 18-12-2026 |
+| K103 | La taquilla de la estación cuenta como caja 1 del prólogo: el prólogo tiene 4 cajas, como las demás paradas | 18-12-2026 |
+| FP13, regla 1 | Apruebo la lista de llaves `C00.1` a `C00.9` tal cual, con las precisiones a, b y c (R00.2 en la segunda hucha, reto de C00.8 por elegir, C00.2 como llave secundaria de C00.3 y un acierto que sube también las secundarias) | 18-12-2026 |
+| FP13, regla 2 | La placa del prólogo usa el formato de siempre: «Caja 1 de 4: La taquilla de la estación» | 18-12-2026 |
+| FP13, regla 3 | El silenciador se gasta al probar la combinación, acierte o falle; con «No lo sé todavía» no se gasta | 18-12-2026 |
+| FP13, regla 4 | Una parada convalidada se ve con el disco sin rellenar, sus cajas reales y un sello propio | 18-12-2026 |
+
 ## Grupo 2 y 3: más adelante
 
 Pendientes, cada una con su fecha en el apartado 7.12.3 del plan (U07 a U19).
