@@ -4,7 +4,12 @@
 //! vez; cada prueba usa un `Store` nuevo, con entrada y salidas en tuberías de memoria, el número
 //! de prueba como argumento, sin variables de entorno, sin carpetas y sin red, 64 MB de memoria y
 //! relojes y azar fijados (una prueba no falla «a veces»).
+//!
+//! La única excepción son las [`Capacidades`] que declara un reto (la fase 5 del Banco Central,
+//! «El chivato»): una carpeta temporal **nueva**, solo con los archivos declarados y abierta de
+//! solo lectura, y las variables de entorno declaradas, nada más (plan 6.10.8).
 
+use std::collections::BTreeMap;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
@@ -14,7 +19,7 @@ use wasmtime::{
 };
 use wasmtime_wasi::p1::WasiP1Ctx;
 use wasmtime_wasi::p2::pipe::{MemoryInputPipe, MemoryOutputPipe};
-use wasmtime_wasi::{HostMonotonicClock, HostWallClock, I32Exit, WasiCtxBuilder};
+use wasmtime_wasi::{FsPerms, HostMonotonicClock, HostWallClock, I32Exit, WasiCtxBuilder};
 
 use serde::{Deserialize, Serialize};
 
@@ -77,6 +82,29 @@ pub struct Ejecucion {
     pub ms: u64,
 }
 
+/// Lo que un reto deja ver al programa del jugador (el `[escribir.capacidades]` del TOML, 6.10.8).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Capacidades {
+    /// Nombre del archivo → su contenido. Los copia el taller desde el contenido del juego,
+    /// **nunca** del disco del jugador. Solo nombres sueltos, sin carpetas.
+    #[serde(default)]
+    pub archivos: BTreeMap<String, String>,
+    /// Las variables de entorno que verá el programa. Ninguna más: ni `PATH` ni `USERPROFILE`.
+    #[serde(default)]
+    pub entorno: BTreeMap<String, String>,
+}
+
+impl Capacidades {
+    /// Un nombre de archivo admitido: sin carpetas, sin unidades y sin `..`. Así un reto mal
+    /// escrito tampoco puede hacer que el taller escriba fuera de su carpeta temporal.
+    fn nombre_valido(nombre: &str) -> bool {
+        !nombre.is_empty()
+            && nombre != "."
+            && nombre != ".."
+            && !nombre.contains(['/', '\\', ':', '\0'])
+    }
+}
+
 pub struct Ejecutor {
     engine: Engine,
     parar_reloj: Arc<AtomicBool>,
@@ -131,7 +159,26 @@ impl Ejecutor {
         entrada: &str,
         argumentos: &[String],
     ) -> Ejecucion {
-        match self.correr(modulo, entrada.as_bytes().to_vec(), argumentos.to_vec()) {
+        self.ejecutar_programa_con(modulo, entrada, argumentos, &Capacidades::default())
+    }
+
+    /// Como [`Ejecutor::ejecutar_programa`], pero con las capacidades que declara el reto: una
+    /// carpeta temporal nueva con sus archivos, abierta de **solo lectura** como la carpeta actual
+    /// del programa (`.`), y sus variables de entorno. La carpeta se borra al terminar.
+    pub fn ejecutar_programa_con(
+        &self,
+        modulo: &Module,
+        entrada: &str,
+        argumentos: &[String],
+        capacidades: &Capacidades,
+    ) -> Ejecucion {
+        let resultado = self.correr_con(
+            modulo,
+            entrada.as_bytes().to_vec(),
+            argumentos.to_vec(),
+            capacidades,
+        );
+        match resultado {
             Ok(corrida) => {
                 let fin = clasificar_programa(corrida.resultado, &corrida.salida, &corrida.errores);
                 Ejecucion {
@@ -150,12 +197,54 @@ impl Ejecutor {
         }
     }
 
-    /// Crea una instancia nueva con sus límites, la ejecuta y recoge lo que escribió.
+    /// Ejecuta la prueba `n` del arnés propio (las `#[test]` del jugador) en una instancia nueva y
+    /// dice cómo acabó con las mismas reglas que las pruebas del reto. Decidir si eso es «pasa» o
+    /// «falla» depende de si la prueba esperaba un pánico, y lo hace [`crate::propias`].
+    pub(crate) fn ejecutar_prueba_propia(
+        &self,
+        modulo: &Module,
+        n: usize,
+        ficha: &str,
+    ) -> ResultadoPrueba {
+        match self.correr(modulo, Vec::new(), vec![n.to_string()]) {
+            Ok(corrida) => {
+                // `Err(e)` de una prueba que devuelve `Result`: el arnés escribe «ficha error ...».
+                let marca = format!("{ficha} error ");
+                if let Some(linea) = corrida.salida.lines().find(|l| l.starts_with(&marca)) {
+                    return ResultadoPrueba::Falla {
+                        obtenido: linea[marca.len()..].to_string(),
+                        esperado: "Ok(())".into(),
+                    };
+                }
+                clasificar(
+                    corrida.resultado,
+                    &corrida.salida,
+                    &corrida.errores,
+                    ficha,
+                    corrida.ms,
+                )
+            }
+            Err(detalle) => ResultadoPrueba::Otro { detalle },
+        }
+    }
+
+    /// Crea una instancia nueva con sus límites, sin capacidades, y la ejecuta.
     fn correr(
         &self,
         modulo: &Module,
         entrada: Vec<u8>,
         argumentos: Vec<String>,
+    ) -> Result<Corrida, String> {
+        self.correr_con(modulo, entrada, argumentos, &Capacidades::default())
+    }
+
+    /// Crea una instancia nueva con sus límites, la ejecuta y recoge lo que escribió.
+    fn correr_con(
+        &self,
+        modulo: &Module,
+        entrada: Vec<u8>,
+        argumentos: Vec<String>,
+        capacidades: &Capacidades,
     ) -> Result<Corrida, String> {
         let inicio = Instant::now();
         let stdout = MemoryOutputPipe::new(SALIDA_MAXIMA);
@@ -163,7 +252,37 @@ impl Ejecutor {
         // El primer argumento de un programa es siempre su nombre, como en la terminal.
         let mut args = vec!["golpe".to_string()];
         args.extend(argumentos);
-        let wasi = WasiCtxBuilder::new()
+        let mut constructor = WasiCtxBuilder::new();
+        // La carpeta vive hasta el final de esta función: al soltarla, se borra.
+        let _carpeta = if capacidades.archivos.is_empty() {
+            None
+        } else {
+            let carpeta = tempfile::Builder::new()
+                .prefix("revientacajas-capacidades-")
+                .tempdir()
+                .map_err(|e| format!("No se pudo crear la carpeta del reto: {e}"))?;
+            for (nombre, contenido) in &capacidades.archivos {
+                if !Capacidades::nombre_valido(nombre) {
+                    return Err(format!("Nombre de archivo no válido en el reto: {nombre}"));
+                }
+                std::fs::write(carpeta.path().join(nombre), contenido)
+                    .map_err(|e| format!("No se pudo preparar {nombre}: {e}"))?;
+            }
+            // `.`: el programa abre `radio-policia.txt` como en la carpeta de su proyecto.
+            // `ReadOnly`: ni crear, ni escribir, ni borrar, ni cambiar nada dentro.
+            constructor
+                .preopened_dir(carpeta.path(), ".", FsPerms::ReadOnly)
+                .map_err(|e| format!("No se pudo abrir la carpeta del reto: {e}"))?;
+            Some(carpeta)
+        };
+        let wasi = constructor
+            .envs(
+                &capacidades
+                    .entorno
+                    .iter()
+                    .map(|(k, v)| (k.as_str(), v.as_str()))
+                    .collect::<Vec<_>>(),
+            )
             .stdin(MemoryInputPipe::new(entrada))
             .stdout(stdout.clone())
             .stderr(stderr.clone())

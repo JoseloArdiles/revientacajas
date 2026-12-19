@@ -1,0 +1,83 @@
+== registro.txt (guion prueba-s10.ps1, Windows Sandbox) ==
+Inicio: 2026-12-19T12:53:14.7589753-05:00
+Windows: Microsoft Windows 11 Enterprise 10.0.26100
+link.exe en el PATH (Build Tools): False
+cl.exe en el PATH: False
+Visual Studio instalado: False
+rustc en el PATH antes: False
+C:\Windows\win.ini existe: True
+rustup-init: 126.9 s
+rustup target add wasm32-wasip1: 11.1 s
+rustc: rustc 1.100.1 (20ddd0171 2026-11-25)
+prueba_sandbox_s10: cÃ³digo de salida 0 en 13.7 s
+Fin: 2026-12-19T12:56:06.0855172-05:00
+
+== informe-s10.txt (prueba_sandbox_s10.exe) ==
+rustc: rustc 1.100.1 (20ddd0171 2026-11-25) en C:\Users\WDAGUtilityAccount\.rustup\toolchains\stable-x86_64-pc-windows-msvc\bin\rustc.exe
+
+(a) Arnés propio de las pruebas #[test] (sin libtest)
+   compila=true en 5168 ms (total 7184 ms, medido fuera 7184 ms)
+   tests::panico_esperado: Pasa
+   tests::panico_con_otro_mensaje: PanicoConOtroMensaje { mensaje: "la caja está llena", esperado: "vacía", linea: Some(3) }
+      cargo test: panic did not contain expected string /       panic message: "la caja está llena" /  expected substring: "vacía"
+   tests::sin_panico: SinPanico { esperado: Some("vacía") }
+      cargo test: test did not panic as expected at src/main.rs:31:8
+   tests::cualquier_panico: Pasa
+   tests::saca_la_ultima: Pasa
+   tests::falla_un_assert: Panico { mensaje: "assertion `left == right` failed\n  left: 2\n right: 1", linea: Some(48) }
+   tests::devuelve_error: DevolvioError { error: "\"sin llave\"" }
+      cargo test: Error: "sin llave"
+   tests::lenta: Ignorada
+   tests::bucle_sin_fin: Cortada { causa: SinTiempo { ms: 1817 } }
+   tests::despues_del_bucle: Pasa
+   en_la_raiz: Pasa
+   => El arnés propio distingue pánico esperado, pánico con otro mensaje y ausencia de pánico: CUMPLE
+
+(b) Fase 5: carpeta de solo lectura y una variable
+   El chivato «banco»: Termina / salida: "Sospechoso en el Banco Central.\nEl banco cierra a las 8.\nvariables: 1\n" / errores: ""
+   => Lee radio-policia.txt e IGNORAR_MAYUSCULAS (y ninguna variable más): CUMPLE
+   Fin: Termina
+   leer radio-policia.txt => ABIERTO (80 bytes)
+   leer C:\Windows\win.ini => Operation not permitted (os error 63) | Os { code: 63, kind: PermissionDenied, message: "Operation not permitted" } | PermissionDenied
+   leer C:/Windows/win.ini => Operation not permitted (os error 63) | Os { code: 63, kind: PermissionDenied, message: "Operation not permitted" } | PermissionDenied
+   leer /C:/Windows/win.ini => Operation not permitted (os error 63) | Os { code: 63, kind: PermissionDenied, message: "Operation not permitted" } | PermissionDenied
+   leer ../secreto.txt => Operation not permitted (os error 63) | Os { code: 63, kind: PermissionDenied, message: "Operation not permitted" } | PermissionDenied
+   leer /etc/passwd => No such file or directory (os error 44) | Os { code: 44, kind: NotFound, message: "No such file or directory" } | NotFound
+   read_to_string no-existe.txt => No such file or directory (os error 44) | Os { code: 44, kind: NotFound, message: "No such file or directory" } | NotFound
+   File::open no-existe.txt => No such file or directory (os error 44) | Os { code: 44, kind: NotFound, message: "No such file or directory" } | NotFound
+   escribir nuevo.txt => Operation not permitted (os error 63) | Os { code: 63, kind: PermissionDenied, message: "Operation not permitted" } | PermissionDenied
+   añadir a radio-policia.txt => Operation not permitted (os error 63) | Os { code: 63, kind: PermissionDenied, message: "Operation not permitted" } | PermissionDenied
+   borrar radio-policia.txt => Operation not permitted (os error 63) | Os { code: 63, kind: PermissionDenied, message: "Operation not permitted" } | PermissionDenied
+   crear carpeta => Operation not permitted (os error 63) | Os { code: 63, kind: PermissionDenied, message: "Operation not permitted" } | PermissionDenied
+   => Abrir C:\Windows\win.ini da error de permiso: CUMPLE
+   => Escribir, añadir, borrar y crear en la carpeta falla: CUMPLE
+
+(f) El mensaje real de un archivo que no existe
+   read_to_string: No such file or directory (os error 44) | Os { code: 44, kind: NotFound, message: "No such file or directory" } | NotFound
+   File::open: No such file or directory (os error 44) | Os { code: 44, kind: NotFound, message: "No such file or directory" } | NotFound
+   => El texto exacto es «No such file or directory (os error 44)»: CUMPLE
+
+(c) Fase 6: tu cerradura por tuberías
+   La buena: [".~.~", "~#~#", "ERROR longitud", "ERROR digito", "####"], alarma None
+   El impostor: ["...~", ".#~#", "ERROR longitud", "ERROR digito", "####"], alarma Some(Discrepancia { turno: 1, entrada: "4072 1234", tuya: Some("...~"), del_jefe: ".~.~" })
+   => La cerradura responde por tuberías y la alarma salta con el impostor: CUMPLE
+
+(d) La etapa 05 con el módulo azar
+   compila=true en 610 ms
+   Semilla 3: el código es 3465
+   | Una caja fuerte con un código de 4 dígitos distintos.
+   | Pistas:  # = correcto   ~ = en otro sitio   . = no está
+   | 
+   | Intentos restantes: 7. Escribe 4 dígitos:
+   |    3465  ->  # # # # 
+   | ¡CLIC! La caja se abre. Botín: 159 monedas.
+   => La etapa 05 con azar compila y se juega (determinista): CUMPLE
+
+(e) Varios archivos y biblioteca más binario
+   Tres archivos: 508 ms, salida "Reme paga 30\nTuerto paga 30\n"
+   mod otro: Err("Línea 1: `mod otro;` necesita el archivo `otro.rs`, y este reto no lo tiene. Sus archivos son banda.rs, tienda.rs. Usa uno de ellos o escribe el módulo con su cuerpo: `mod otro { ... }`.")
+   => Tres archivos compilan y `mod otro;` se rechaza: CUMPLE
+   Biblioteca + binario: 569 ms, salida "~#~#\n"
+   => Biblioteca y binario en dos invocaciones de rustc: CUMPLE
+
+FIN: 9 de 9 criterios cumplen

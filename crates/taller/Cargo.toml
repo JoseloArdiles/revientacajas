@@ -12,6 +12,12 @@ serde.workspace = true
 serde_json.workspace = true
 rustc_lexer = { package = "ra-ap-rustc_lexer", version = "=0.190.0" }
 tempfile = "3.27.0"
+# El arnés propio de las pruebas `#[test]` del jugador (plan 6.10.4) lee su código con `syn` (la
+# versión de 6.3.1). Solo el analizador de código completo, sin generar código ni macros.
+syn = { version = "3.0.10", default-features = false, features = ["full", "parsing"] }
+# `span-locations`: para saber en qué byte empieza y acaba cada atributo y poder borrarlo sin mover
+# ninguna línea ni columna del código del jugador.
+proc-macro2 = { version = "1.0.107", default-features = false, features = ["span-locations"] }
 # LTS de wasmtime (plan 6.3.1). Sin las funciones que no hacen falta, para que pese menos (K71).
 wasmtime = { version = "~48.0", default-features = false, features = ["cranelift", "runtime", "std"] }
 wasmtime-wasi = { version = "~48.0", default-features = false, features = ["p1"] }

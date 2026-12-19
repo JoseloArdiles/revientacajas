@@ -16,6 +16,10 @@ pub struct Diagnostico {
     pub nivel: String,
     pub codigo: Option<String>,
     pub mensaje: String,
+    /// El archivo de la marca principal (`src/main.rs`, `src/banda.rs`...). Con un solo archivo,
+    /// siempre `src/main.rs`; con varios (`[[archivo]]`, K82), dice a qué archivo va `linea`.
+    #[serde(default)]
+    pub archivo: Option<String>,
     pub linea: Option<u32>,
     pub columna: Option<u32>,
     /// Las líneas de las marcas secundarias (`---`) en el código del jugador, ordenadas, sin

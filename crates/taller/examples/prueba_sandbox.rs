@@ -9,6 +9,13 @@
 //!    (`rustup target add wasm32-wasip1`) y pasa los casos de la tabla de S2.
 //!
 //! Uso: `prueba_sandbox --esperar C:\ruta\rustup-listo.txt --salida C:\ruta\informe.txt`
+//!
+//! Se compila con el CRT estático, porque un Windows limpio no trae `VCRUNTIME140.dll`:
+//!
+//! ```powershell
+//! $env:RUSTFLAGS="-C target-feature=+crt-static"
+//! cargo build --release -p taller --example prueba_sandbox --target x86_64-pc-windows-msvc
+//! ```
 
 use std::fmt::Write as _;
 use std::path::PathBuf;

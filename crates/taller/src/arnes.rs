@@ -55,7 +55,7 @@ pub fn montar(codigo_jugador: &str, pruebas: &[Prueba]) -> Fuente {
 }
 
 /// Una ficha distinta en cada compilación. Es una barrera contra accidentes, no contra trampas.
-fn nueva_ficha() -> String {
+pub(crate) fn nueva_ficha() -> String {
     let nanos = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map(|d| d.as_nanos())

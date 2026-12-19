@@ -13,7 +13,159 @@ arquitectura con estos datos.
 | S5. Contenido | **Superado**: Taplo marca los errores y la verificación caza los 3 retos mal etiquetados en 2 s. Falta verlo en VS Code. PR #3 fusionada con la CI en verde | 19-12-2026 |
 | S3. Motor didáctico | **Superado** en las pruebas automáticas: triple coherencia con rustc 1.100, instantáneas, Chromium, Firefox y WebKit, y 60 fps con la CPU frenada 4×. Queda la prueba con NVDA. PR #5 fusionada con la CI en verde | 19-12-2026 |
 | S8. Tema y accesibilidad | **Superado** en las pruebas automáticas (Chromium, Firefox y WebKit): sin destello, axe sin violaciones en noche y día, texto al 200 % sin cortes a 1280 y 390 px, foco visible y 54 parejas de contraste comprobadas por `cargo xtask tokens`. Ningún color del canon tuvo que cambiar. Falta que el usuario revise los dos modos en su pantalla ([guía](s8-revision.md)) | 19-12-2026 |
-| S6, S7 y S9 a S12 | Sin empezar | |
+| S10. Taller ampliado | **Superado** en el equipo de desarrollo y en Windows Sandbox sin Build Tools (9 de 9 criterios): arnés propio de `#[test]` con los tres casos de `should_panic`, carpeta de solo lectura, `win.ini` con «Operation not permitted», tu cerradura por tuberías, etapa 05 con `azar`, varios archivos y biblioteca más binario. Programa del instalador: 21,6 MB (unos 23,7 MB cuando la app use el arnés propio) | 19-12-2026 |
+| S6, S7, S9, S11 y S12 | Sin empezar | |
+
+---
+
+## S10. Taller ampliado
+
+**Rama:** `h0/s10-taller`. **Dónde se midió:** en el equipo de desarrollo (Windows 11 Pro, Rust
+1.100.0, con Build Tools) con `cargo test -p taller`, y en **Windows Sandbox**: Windows 11 Enterprise
+10.0.26100 recién creado, sin Rust, sin Build Tools y sin Visual Studio (`link.exe` y `cl.exe`
+ausentes), tras `rustup-init -y` (rustc 1.100.1) y `rustup target add wasm32-wasip1`. El resultado
+tal cual está en [`s10-sandbox-informe.txt`](s10-sandbox-informe.txt). El guion para repetirlo está
+en `herramientas/sandbox/` (`prueba-s10.ps1` y su plantilla).
+
+### Qué se ha construido
+
+| Pieza | Dónde | Qué hace |
+|---|---|---|
+| (a) Arnés propio | `crates/taller/src/propias.rs` | Lee con `syn` 3.0.10 las funciones `#[test]` (en la raíz y en módulos con cuerpo, como `#[cfg(test)] mod tests`), su `#[should_panic]`, `#[should_panic(expected = "...")]` o `#[should_panic = "..."]` y su `#[ignore]`. Borra esos atributos **con espacios** (ninguna línea ni columna se mueve), añade antes de la llave que cierra cada módulo una función puente `pub(crate) fn __arnes_prueba_N()` en la misma línea, renombra el `main` del jugador a `_ain` (mismo largo) y pone detrás un `main` que elige la prueba por número. Compila con `--cfg test` (no `--test`) y ejecuta cada prueba en su instancia. Resultados: `Pasa`, `Ignorada`, `Panico`, `PanicoConOtroMensaje`, `SinPanico`, `DevolvioError` (pruebas que devuelven `Result`) y `Cortada` (tiempo, pila, memoria, salida), cada uno con su explicación en español y el texto que daría `cargo test` |
+| (b) Capacidades | `ejecutar.rs`: `Capacidades` y `Ejecutor::ejecutar_programa_con` | La forma del `[escribir.capacidades]` de 6.10.8 (`archivos` y `entorno`). Por ejecución, una carpeta temporal **nueva** con solo esos archivos, abierta en WASI como `.` con `FsPerms::ReadOnly`, y solo esas variables. Rechaza nombres con `/`, `\`, `:` o `..` |
+| (c) Tu cerradura | `cerradura.rs`: `jugar_atraco` | Manda los turnos (`<secreto> <intento>`, una línea cada uno) por la entrada estándar del módulo WASM, lee una respuesta por línea y la compara con la cerradura del Jefe (una función que pasa el juego). Devuelve las respuestas, la primera discrepancia (la alarma) y cómo terminó el programa. Sin procesos externos (K43) |
+| (d) Módulo `azar` | `azar.rs`: `MODULO_AZAR` y `copia_con_azar` | La copia de la etapa cambia `rand::` por `azar::` (por `crate::azar::` dentro de un `mod x { }`) y añade el módulo **al final**: ninguna línea de la etapa se mueve. *Xorshift* de 64 bits con `rng()`, `Rng::random_range` (para `a..=b` de `u32` y `0..n` de `usize`) y `seq::SliceRandom::shuffle`. La semilla es el primer argumento (el número de prueba) |
+| (e) Varios archivos | `compilar.rs`: `Archivo`, `Opciones` y `compilar_archivos`; `prefiltro::revisar_archivos` | Escribe `src/*.rs` en la carpeta temporal. Con `src/lib.rs`, dos invocaciones de `rustc`: `--crate-type lib` (deja `libgolpe.rlib`) y el binario con `--extern golpe=libgolpe.rlib`, con el tope de 20 s compartido. El prefiltro admite `mod banda;` solo si `src/banda.rs` es del reto, cuenta los 16 KB y las 400 líneas entre todos y admite hasta 6 archivos. `Diagnostico` trae ahora `archivo` |
+| Pruebas | `crates/taller/tests/criterios_s10.rs` y `tests/casos_s10/` | 10 pruebas (más 5 unitarias en `propias`, `prefiltro` y `azar`). Corren en los trabajos «Rust» y «Taller en Windows» de la CI, que ya pasan `cargo test -p taller` |
+| Sandbox | `crates/taller/examples/prueba_sandbox_s10.rs` | Pasa los mismos programas que las pruebas (los de `tests/casos_s10/`) y escribe «CUMPLE» o «NO CUMPLE» por criterio |
+
+La diferencia de la copia de la etapa 05 con la original es esta (más el módulo, al final):
+
+```diff
+-use rand::Rng; // Para `random_range`.
+-use rand::seq::SliceRandom; // Para `shuffle` (barajar).
++use azar::Rng; // Para `random_range`.
++use azar::seq::SliceRandom; // Para `shuffle` (barajar).
+-            let botin = rand::rng().random_range(120..=200);
++            let botin = azar::rng().random_range(120..=200);
+-    todos.shuffle(&mut rand::rng());
++    todos.shuffle(&mut azar::rng());
+-//  4. `let mut intentos_restantes = rand::rng().random_range(5..=9);`.
++//  4. `let mut intentos_restantes = azar::rng().random_range(5..=9);`.
+```
+
+### Criterios medidos
+
+| Criterio (tabla 6.13) | Equipo de desarrollo | Windows Sandbox limpio | ¿Cumple? |
+|---|---|---|---|
+| Todo funciona en Windows Sandbox sin Build Tools | `cargo test -p taller`: 30 pruebas en verde | 9 de 9 criterios «CUMPLE», en 13,7 s tras instalar Rust | Sí |
+| **El arnés propio distingue pánico esperado, pánico con otro mensaje y ausencia de pánico** | `Pasa`, `PanicoConOtroMensaje { mensaje: "la caja está llena", esperado: "vacía", linea: Some(3) }` y `SinPanico`. También: `should_panic` sin texto, `assert_eq!` que falla (con su línea, 48, sin mover), `Err(...)`, `#[ignore]`, bucle sin fin cortado a 1,8 s y la prueba siguiente, que pasa. Compila en 1,9 s | Igual (compila en 5,2 s la primera vez) | Sí |
+| Abrir `C:\Windows\win.ini` desde el programa da error de permiso | `Operation not permitted (os error 63)`, `PermissionDenied`. Igual con `C:/Windows/win.ini`, `/C:/Windows/win.ini` y `../secreto.txt` | Igual (y `win.ini` existe) | Sí |
+| La fase 5 lee su archivo y su variable, y nada más | «El chivato» lee `radio-policia.txt` e `IGNORAR_MAYUSCULAS`; `env::vars().count()` = 1. Escribir, añadir, borrar y crear carpeta: `os error 63` | Igual | Sí |
+| La etapa 05 con el módulo `azar` compila y se juega | Compila en 0,3 s. Con la semilla 3 el código es 3465; se abre a la primera con 159 monedas, y dos partidas con la misma semilla escriben lo mismo. Las semillas 0 a 5 dan 6 códigos distintos | Igual (compila en 0,6 s; mismo código y botín) | Sí |
+| El texto exacto del error de archivo queda anotado | Ver «Los textos exactos» | Igual | Sí |
+| Tu cerradura por tuberías (fase 6) | La buena: sin alarma. El impostor (solo mira a su izquierda): alarma en el turno 1, `4072 1234`, «...~» frente a «.~.~». Una que entra en pánico en el turno 3: alarma en el 3 | Igual | Sí |
+| Varios archivos y biblioteca más binario | Tres archivos: 0,35 s. `mod otro;` rechazado por el prefiltro. Un error en `banda.rs` llega con `archivo = "src/banda.rs"` y su línea. Biblioteca + binario: 0,43 s, y con otro nombre (`banco`) | Tres archivos 0,5 s; biblioteca + binario 0,6 s | Sí |
+| El programa del instalador sigue ≤ 25 MB (instalador ≤ 60 MB) | `escritorio.exe` de publicación: **21,6 MB** (22 616 576 bytes; S2: 21,3). Instalador NSIS: **4,9 MB**. Ojo: la app todavía no llama al arnés propio, así que `syn` no está dentro; medido aparte, enlazarlo suma **unos 2,1 MB** → unos 23,7 MB | | Sí, con poco margen |
+
+**Plan B** (encargos T14 a la 1.1 y fases 5 y 6 en montaje): no hace falta.
+
+### Los textos exactos
+
+Dentro del taller (`wasm32-wasip1` en wasmtime 48), iguales en el equipo de desarrollo y en el Sandbox:
+
+```text
+Archivo que no existe, con fs::read_to_string o File::open:
+  {error}    No such file or directory (os error 44)
+  {error:?}  Os { code: 44, kind: NotFound, message: "No such file or directory" }
+  .unwrap()  called `Result::unwrap()` on an `Err` value: Os { code: 44, kind: NotFound, message: "No such file or directory" }
+
+Fuera de la carpeta (C:\Windows\win.ini, ../secreto.txt) o escribir dentro de ella:
+  Operation not permitted (os error 63)                         kind: PermissionDenied
+Una ruta absoluta de estilo Unix (/etc/passwd):
+  No such file or directory (os error 44)
+En un reto sin capacidades, cualquier archivo (incluido radio-policia.txt):
+  No such file or directory (os error 44)
+```
+
+Los de `cargo test` (Rust 1.100.0 en Windows, comprobados con un proyecto nativo), que el arnés
+reproduce con `src/main.rs`:
+
+```text
+panic did not contain expected string
+      panic message: "la caja está llena"
+ expected substring: "vacía"
+
+test did not panic as expected at src\lib.rs:10:8      (la línea y la columna del nombre de la prueba)
+
+Error: "mal"                                          (una prueba que devuelve Err)
+```
+
+### Lo que el plan tiene que ajustar
+
+1. **2.8, «Un momento pedagógico de la fase 5»:** quitar «[sin verificar, spike S10]» y «se espera
+   algo como». El texto es exactamente `No such file or directory (os error 44)`. Vale la pena
+   añadir que salir de la carpeta da `Operation not permitted (os error 63)`, no «no existe».
+2. **6.10.4, el arnés propio.** Añadir cómo se hace sin mover líneas: atributos borrados con
+   espacios, funciones puente antes de la llave de cada módulo, `main` del jugador renombrado a
+   `_ain`, compilación con `--cfg test` (no `--test`, que trae libtest). Y los textos exactos de
+   arriba: desde hace poco, libtest añade **dónde** está la prueba que no entró en pánico
+   (`test did not panic as expected at src\lib.rs:10:8`). Límites de esta versión: no busca pruebas
+   en archivos aparte (`mod tests;`) ni dentro de funciones, y una prueba que llame a `main()` no
+   compila (se llama `_ain`).
+3. **6.3.1, `syn` 3.0.10:** existe. Hace falta `features = ["full", "parsing"]` sin las de por
+   defecto y `proc-macro2` con `span-locations` para tener bytes, líneas y columnas. Después de
+   leer, hay que llamar a `proc_macro2::extra::invalidate_current_thread_spans()`, porque si no
+   guarda una copia de cada código leído mientras la app esté abierta.
+4. **K71 y el peso:** `syn` con `full` suma unos 2,1 MB al programa: unos 23,7 MB de 25. Si otro
+   paquete aprieta, buscar las `#[test]` con las fichas de `rustc_lexer` (ya es dependencia) en lugar
+   de con `syn` ahorraría esos 2 MB.
+5. **6.10.5, las etapas con `rand` (K82, U12 opción A): sí se puede.** Las diez etapas con `rand`
+   (05 a 14) compilan con su copia en el taller, en 0,3 s cada una. Pero:
+   - El módulo `azar` tiene **unas 55 líneas**, no 20: dos formas de rango (`a..=b` y `0..n`) y los
+     *traits* `Rng` y `seq::SliceRandom`, para que las líneas `use` sigan iguales.
+   - Dentro de un módulo (etapa 09) hay que escribir `crate::azar::`.
+   - **Las etapas 09 a 14 pasan del límite**: de 17 a 21 KB y de 510 a 626 líneas, sobre todo por
+     los comentarios. Para T14 hace falta otra regla: contar sin comentarios, subir el límite para
+     el código que viene del juego o recortar los bloques «RETOS» y «PISTAS» de la copia.
+6. **6.10.8, capacidades:** en wasmtime-wasi 48 es
+   `preopened_dir(carpeta, ".", FsPerms::ReadOnly)` (no hay `DirPerms` ni `FilePerms`). La carpeta
+   se crea y se borra en cada ejecución.
+7. **2.8 y K43, la fase 6:** el protocolo no guarda estado (cada línea trae el secreto), así que
+   basta **una instancia por atraco con todos los turnos de una vez**. Si el atraco tiene que ser
+   turno a turno (el jugador decide el siguiente intento al ver la respuesta), hay dos opciones:
+   volver a ejecutar con los turnos acumulados, que es barato y vale porque no hay estado, o una
+   entrada en *streaming*, que obliga a cambiar el tope de 1,8 s de reloj por uno de CPU, porque el
+   programa espera mientras el jugador piensa.
+8. **6.10.5, varios archivos:** el tope de 20 s cuenta para las dos invocaciones juntas. La
+   biblioteca se llama `golpe`, como el binario (Cargo hace lo mismo con un paquete que tiene los
+   dos). Un reto que quiera otro nombre (`use banco::...`) tiene que declararlo: falta un campo en
+   `[[archivo]]` (K82). En Windows, el texto de `rustc` dice `--> src\banda.rs:6:27`, con barra
+   invertida, para los módulos. El campo `archivo` va normalizado; el Escribano debe normalizar
+   también el texto.
+9. **Comandos de Tauri que faltan (6.10.3),** sin añadir porque `escritorio/` es de S9:
+   `probar_pruebas_propias` (La Maqueta, PF2, J15), un `probar_programa` con `Capacidades` y
+   archivos (PF5) y `jugar_atraco` (PF6). También `probar_reto` con `[[archivo]]`, y el tipo
+   TypeScript de `Diagnostico` necesita `archivo` (`app/src/lib/taller.ts`).
+10. **Las plantillas `.wsb` no pueden llevar `--` en el comentario.** Un comentario de XML no lo
+    admite, y Windows Sandbox no arrancaba, sin dar ningún error. La de S2 tenía `--release`: se ha
+    corregido, y las órdenes para compilar están ahora en la cabecera de cada ejemplo. Además, los
+    `.ps1` necesitan BOM para que PowerShell 5.1 escriba bien las tildes (`prueba-s10.ps1` ya lo
+    lleva).
+
+### Cómo probarlo en tu equipo
+
+```powershell
+cargo test -p taller --test criterios_s10 -- --nocapture
+```
+
+En Windows Sandbox: sigue la cabecera de `herramientas/sandbox/prueba-s10.wsb.plantilla`. El
+ejecutable se compila así:
+
+```powershell
+$env:RUSTFLAGS="-C target-feature=+crt-static"
+cargo build --release -p taller --example prueba_sandbox_s10 --target x86_64-pc-windows-msvc
+```
 
 ---
 
