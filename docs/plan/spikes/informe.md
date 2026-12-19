@@ -9,7 +9,136 @@ arquitectura con estos datos.
 |---|---|---|
 | S1. Esqueleto de punta a punta | **Superado** (CI en verde, PR #1 fusionada) | 19-12-2026 |
 | S2. Taller en un Windows limpio | **Superado** en Windows Sandbox, a falta de que la CI pase en GitHub | 19-12-2026 |
+| S4. Editor | **Superado** en las pruebas automáticas (Chromium, Firefox, WebKit y WebView2) y en la prueba manual con teclado latinoamericano en Chromium. Quedan Firefox y la app de escritorio con teclado físico, y la CI en GitHub | 19-12-2026 |
 | S3 a S12 | Sin empezar | |
+
+---
+
+## S4. Editor
+
+**Rama:** `h0/s4-editor`. **Dónde se midió:** en el equipo de desarrollo (Windows 11 Pro, Node
+24.22.1, rustc 1.100.0), con Playwright 1.66.0 y sus navegadores (Chromium 160, Firefox 162 y WebKit
+27.2 para Windows), y en **WebView2** (Edge 159) dentro de la app de escritorio, conectando Playwright
+por el protocolo de DevTools. La guía de la prueba manual está en
+[`s4-prueba-manual.md`](s4-prueba-manual.md).
+
+### Qué se ha construido
+
+| Pieza | Dónde | Qué hace |
+|---|---|---|
+| `EditorRust` | `app/src/lib/codigo/EditorRust.svelte` y `editor.ts` | CodeMirror 6 cargado con `import()` al montar el componente; mientras llega, el mismo código como texto. Números de línea, línea activa, historial, cierre de paréntesis, sangría de 4 espacios, `Ctrl` + `Intro`, línea de estado («Línea 4, columna 9», en caracteres, como `rustc`) y autocompletado apagado. `editor.ts` es el único archivo que importa CodeMirror |
+| Tema | `tema.ts`, `codigo.css` y `resaltado.ts` | Todo con `var(--...)`: el modo noche o día cambia sin recrear el editor. Sintaxis sobria (K87): `tagHighlighter` con clases fijas (`cr-clave`, `cr-tipo`...) que comparten el editor y `CodigoLeible`; solo los comentarios cambian de color. Subrayado ondulado y ✕ o ! en el margen con `--error` y `--aviso` |
+| Diagnósticos | `columnas.ts` y `diagnosticos.ts` | Convierten un diagnóstico de `rustc --error-format=json` en un subrayado de `@codemirror/lint`, por línea y columna. No importan CodeMirror |
+| Zonas editables | `marcadores.ts` y `zonas.ts` | Leen `@@id@@` y `@@id:texto@@`. Un `StateField` sigue cada zona y un `changeFilter` anula cualquier cambio fuera de ellas (teclado, pegar, deshacer, barra). Contorno discontinuo de latón y un aviso educado si se intenta escribir fuera |
+| Teclado | `teclado.ts` | Quita los atajos que chocan con AltGr (ver el ajuste 1) y hace que `Escape` y después `Tab` salgan del editor sin el límite de 2 s de CodeMirror |
+| `CodigoLeible` | `CodigoLeible.svelte` y `leible.ts` | El código sin CodeMirror: lista ordenada con una línea por elemento, números ocultos al lector de pantalla, la misma gramática (`@lezer/rust`) y un `<input>` etiquetado por hueco («Hueco 2 de 3, línea 4») |
+| Barra de teclas de Rust | `BarraTeclasRust.svelte` | `{ } [ ] ( ) < > \| & &mut ; : :: ' " # ! ? = -> => \ ~`. Barra de herramientas ARIA: una parada de Tab, flechas dentro, cada botón con su nombre en palabras. Escribe en el cursor sin quitarle el foco al editor |
+| Banco de pruebas | `app/src/routes/dev/editor/` | Zona editable con el diagnóstico real de `rustc` sobre una línea con tildes, editor libre con cada carácter y su código Unicode, código con huecos y registro de `keydown`, `beforeinput` y composición, que se copia como texto. Da un 404 en la compilación de publicación |
+| Pruebas | `app/test/` y `app/playwright.config.ts` | 13 pruebas de unidad y 12 de extremo a extremo en cada uno de los tres navegadores. Se lanzan con `npm run e2e` |
+| WebView2 | `app/scripts/probar-webview2.mjs` | Las mismas simulaciones dentro de la app de escritorio |
+| Peso | `app/scripts/medir-editor.mjs` | Suma con brotli todo lo que necesita `import('./editor.ts')` según el manifiesto de Vite, y falla si alguna página importa CodeMirror de forma estática o si pasa de 160 KB |
+| CI | `.github/workflows/ci.yml` | Tres pasos nuevos en el trabajo «Web»: el peso de CodeMirror, los navegadores de Playwright y `npm run e2e` |
+
+### Qué cubre la prueba automática y qué no
+
+Playwright no puede pulsar un teclado físico español: sus teclas son las de EE. UU. y, con Ctrl o Alt
+pulsados, no escribe texto. Cada cosa que hace el teclado se reproduce en dos mitades que sí se
+pueden comprobar:
+
+- **AltGr:** en Windows llega como Ctrl + Alt. Se envía un `keydown` real con Ctrl + Alt y la tecla, y
+  se comprueba que el editor **no lo detiene**. Después, el carácter llega con `insertText`, que es
+  como el sistema entrega el texto ya resuelto por la distribución del teclado.
+- **Teclas muertas al estilo de Windows:** un `keydown` con `key: "Dead"` y, después, el carácter
+  compuesto.
+- **Teclas muertas con composición** (macOS, Linux, IME): composición de verdad en Chromium y en
+  WebView2 (`Input.imeSetComposition`); en Firefox y WebKit, solo eventos sintéticos, que prueban poco.
+
+Queda para la prueba manual: qué eventos manda de verdad cada navegador con AltGr y con cada tecla
+muerta, y el teclado físico en WebView2. WebKit en Windows no es Safari: Safari de verdad (Mac,
+iPhone) sigue sin probar.
+
+### Criterios medidos
+
+| Criterio (tabla 6.13) | Resultado | ¿Cumple? |
+|---|---|---|
+| AltGr: `{ } [ ] \| \ # ~ @` en Chromium, Firefox y WebKit | Los 9 llegan al editor; ningún `keydown` con Ctrl + Alt queda detenido. Prueba de control: con los atajos de serie de CodeMirror, `\` **sí** queda detenido | Sí (simulado). Falta el teclado físico |
+| Teclas muertas (`^`, `` ` ``, `´`, `¨` con vocal o espacio) en los tres | `` âàéü^`´¨ `` al estilo de Windows y `éü^ñ` con composición | Sí (simulado). Falta el teclado físico |
+| AltGr y teclas muertas en WebView2 | Las mismas 7 comprobaciones, todas bien, en la app de escritorio (Edge 159) | Sí (simulado). Falta el teclado físico |
+| Teclados de España y Latinoamérica | Simulación independiente de la distribución. **Prueba manual del 19-12-2026 con un teclado físico latinoamericano en Chromium** (el navegador de la app de escritorio de Claude): `{` (Quote), `}` (Backslash), `[` y `]` (con Mayús), `|` (Backquote), `#`, `@` (AltGr + Q), `<`, `+`, `*`, `ñ`, `´` + a → á y `¨` + a → ä llegan al editor; ninguna tecla queda detenida. `\`, `~`, `^`, `â` y `à` los escribió con los códigos Alt del teclado numérico (Alt+92, Alt+126, Alt+94…), que también funcionan. Una vez, AltGr + `´` seguido de `a` dio `a` y no `â`: falta comprobar en el Bloc de notas si es cosa de la distribución | Sí en Chromium con teclado latinoamericano. Falta el teclado de España, Firefox y la app de escritorio con teclado físico |
+| Diagnóstico bien colocado en una línea con tildes | Diagnóstico real de rustc 1.100.0 (E0425) en `println!("¿Cuántas monedas quedan en el año? {}", monedass);`: `column_start` 55; contando bytes saldría 58. El subrayado cubre exactamente `monedass` en los cuatro motores | Sí |
+| CodeMirror ≤ 160 KB con brotli | **119,8 KB** (427,3 KB sin comprimir): 80,4 KB del editor y 39,4 KB de la gramática de Lezer, que comparte con `CodigoLeible`. La portada no descarga nada de CodeMirror (comprobado en los tres navegadores) | Sí, sin recortar nada |
+
+**Plan B** (barra de teclas): no hace falta como arreglo, pero está construida, porque CMP-16 la pide
+siempre (y en pantallas táctiles).
+
+### Lo que el plan tiene que ajustar
+
+1. **«En un editor del DOM lo resuelve el navegador» (6.5.9) no es del todo cierto.** En Windows,
+   AltGr llega como Ctrl + Alt. El `defaultKeymap` de `@codemirror/commands` trae `Mod-Alt-\`
+   (reindentar), que en Windows es Ctrl-Alt-\. Con un teclado español, AltGr + º lanza ese atajo y
+   la `\` no se escribe nunca. CodeMirror solo protege AltGr en su segundo intento de buscar atajo,
+   no en el primero. `sinChoquesConAltGr` quita todos los atajos con Ctrl (o Mod), Alt y un solo
+   carácter. Cualquier mapa de teclas que se añada después tiene que pasar por ahí. Por ejemplo, el
+   de plegado trae `Ctrl-Alt-[` y `Ctrl-Alt-]`, que son AltGr + `` ` `` y AltGr + `+` en el teclado
+   español.
+2. **Paquetes (6.3.2).** No hace falta el paquete `codemirror` (su `basicSetup` arrastra búsqueda,
+   plegado y autocompletado). Hay que fijar `@codemirror/commands` 6.11.2 y `@codemirror/language`
+   6.13.1, que se importan directamente y el plan no fija, y `@types/node` 24.19.5 para los tipos de
+   la configuración de Playwright.
+3. **`column_start` cuenta puntos de código Unicode**, comprobado: «caracteres» es correcto. La
+   conversión a UTF-16 trata igualmente los emoji (dos unidades), por si llegan desde el taller.
+4. **Resaltado: `tagHighlighter` en lugar de `HighlightStyle` (6.5.8).** `HighlightStyle` inventa sus
+   propios nombres de clase. Con `tagHighlighter`, el editor y `CodigoLeible` usan las mismas clases
+   y el mismo `codigo.css`: el código se ve igual por construcción.
+5. **`CodigoLeible` con Lezer cuesta 39,4 KB con brotli**: el 40 % de los 100 KB de la interfaz de
+   la primera pantalla (6.12.1). Para la portada hay dos caminos: pintar el código con las fichas
+   del *lexer* de `rustc`, que ya están en el WASM (como en S1, aunque no distinguen tipos ni
+   macros sin reglas propias), o aceptar ese peso. Conviene decidirlo en AP10 con la portada real.
+6. **`setTabFocusMode(to?: boolean | number)` confirmado** (CMP-16 lo marcaba como sin verificar).
+   De serie, CodeMirror solo deja salir durante 2 s después de `Escape`. Aquí el modo dura hasta la
+   siguiente tecla o hasta perder el foco.
+7. **Sangría:** CodeMirror usa 2 espacios por defecto; hay que fijar `indentUnit` a 4 (`rustfmt`).
+8. **El subrayado y las marcas de `@codemirror/lint` son imágenes SVG en `data:` con el color
+   escrito dentro.** Se cambian por `text-decoration` y por ✕ y ! en texto, que aceptan variables y
+   respetan los colores forzados. De paso, el editor ya no necesita `img-src data:` en la CSP (S7).
+9. **K87 y el latón.** K87 prohíbe el latón en los colores de la sintaxis, y CMP-15 pone un contorno
+   discontinuo de latón en las zonas editables. No chocan: el contorno marca lo que se puede tocar,
+   que es justo lo que significa el latón. Conviene que el plan diga que K87 vale para las fichas
+   del código, no para los marcos.
+10. **`´` no es `'`.** Con el teclado español, la tecla de la tilde seguida de espacio da `´`
+    (U+00B4). `rustc` responde «unknown start of token: \u{b4}» y sugiere la comilla. Es un error
+    típico de principiante hispanohablante: merece su ficha del Escribano traducida.
+11. **Rutas `/dev/...`.** Dan un 404 cuando `import.meta.env.MODE` es `production`. Las pruebas
+    compilan con `vite build --mode pruebas`. El perfil `desarrollo` de `cargo xtask web` (6.3.3)
+    debería ser un `--mode` de Vite distinto de `production`.
+12. **Playwright en la CI.** El plan (7.6.1) pide solo Chromium en cada PR y los tres navegadores en
+    `main`. De momento, los tres tardan menos de un minuto y van en cada PR; habrá que separarlos
+    cuando crezca la batería. En local, con 8 procesos a la vez, Firefox no llega a abrir la página:
+    la configuración usa 3.
+13. **Pendiente, sin ser criterio de S4:**
+    - el panel de diagnósticos accesible y el anuncio del resumen al compilar (CMP-16);
+    - las fichas táctiles de los huecos en móvil;
+    - la fuente Recursive (S11) y los `tokens.css` de verdad (S8; ahora hay una copia provisional en
+      el banco de pruebas);
+    - NVDA y Narrador con la lista ordenada y con el editor (S8);
+    - conectar `comprobar_codigo` (`--emit=metadata`) al editor del taller.
+
+### Cómo probarlo en tu equipo
+
+Las pruebas automáticas, desde `app/` (la primera vez, `npx playwright install chromium firefox
+webkit`):
+
+```powershell
+npm run e2e
+```
+
+El peso de CodeMirror, después de `npm run build`:
+
+```powershell
+npm run medir-editor
+```
+
+La prueba manual, con tu teclado: [`s4-prueba-manual.md`](s4-prueba-manual.md).
 
 ---
 

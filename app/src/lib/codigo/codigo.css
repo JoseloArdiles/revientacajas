@@ -1,0 +1,40 @@
+/*
+ * Estilos de la sintaxis de Rust, comunes a `CodigoLeible` y `EditorRust` (canon K87, plan 5.3.6).
+ *
+ * Código sobrio: todo va en el color `--texto` y las categorías se distinguen por peso, cursiva y
+ * cifras tabulares. El único color propio es el gris de lápiz de los comentarios. Nunca azul,
+ * naranja, latón ni rojo: esos colores ya significan algo (`&`, `&mut`, lo que se pulsa, el error).
+ *
+ * Son clases globales a propósito: CodeMirror pinta su contenido fuera del alcance de los estilos
+ * de cada componente de Svelte, y así las dos vistas comparten exactamente las mismas reglas.
+ */
+
+.cr-clave {
+	font-weight: 600;
+}
+
+.cr-tipo,
+.cr-macro {
+	font-weight: 500;
+}
+
+.cr-cadena {
+	font-style: italic;
+}
+
+.cr-numero {
+	font-variant-numeric: tabular-nums;
+}
+
+/* La cinta de tiempo de las láminas explica qué es un *lifetime*: aquí, cursiva y punteado. */
+.cr-lifetime {
+	font-style: italic;
+	text-decoration: underline dotted;
+	text-underline-offset: 0.2em;
+}
+
+/* Gris de lápiz y el eje informal de Recursive (cuando llegue la fuente, S11): parece escrito a lápiz. */
+.cr-comentario {
+	color: var(--codigo-comentario);
+	font-variation-settings: 'CASL' 1;
+}
