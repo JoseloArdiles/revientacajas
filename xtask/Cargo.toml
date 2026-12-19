@@ -1,7 +1,7 @@
 [package]
 name = "xtask"
 version = "0.0.1"
-description = "Órdenes propias del proyecto: cargo xtask wasm, medir, contenido y esquema (plan 6.3.3)."
+description = "Órdenes propias del proyecto: cargo xtask wasm, medir, contenido, esquema, tokens y fuentes (plan 6.3.3)."
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true

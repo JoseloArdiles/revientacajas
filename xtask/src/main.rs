@@ -10,6 +10,8 @@
 //! - `cargo xtask esquema`: genera el esquema JSON de los retos en `contenido/esquema/`.
 //! - `cargo xtask tokens [--comprobar]`: genera `app/src/lib/tema/tokens.css` desde `tokens.toml` y
 //!   comprueba los contrastes declarados (plan 6.5.8). Ver `xtask::tokens`.
+//! - `cargo xtask fuentes`: comprueba que las fuentes `woff2` de `app/static/fuentes/` caben en su
+//!   presupuesto (plan 6.12.1, spike S11). Ver `orden_fuentes`.
 
 use std::env;
 use std::fs;
@@ -19,6 +21,7 @@ use std::process::{Command, ExitCode};
 use std::time::Instant;
 
 mod orden_contenido;
+mod orden_fuentes;
 mod orden_tokens;
 
 /// Presupuesto del WASM de la web comprimido con brotli (plan 6.12.1, criterio de S1).
@@ -36,6 +39,7 @@ fn main() -> ExitCode {
         Some("contenido") => orden_contenido::ejecutar(&argumentos[1..], &raiz()),
         Some("esquema") => orden_contenido::esquema(&raiz()),
         Some("tokens") => orden_tokens::ejecutar(&argumentos[1..], &raiz()),
+        Some("fuentes") => orden_fuentes::ejecutar(&argumentos[1..], &raiz()),
         _ => {
             eprintln!("Uso: cargo xtask wasm [--desarrollo] [--superficie-completa]");
             eprintln!("     cargo xtask medir");
@@ -44,6 +48,7 @@ fn main() -> ExitCode {
             );
             eprintln!("     cargo xtask esquema");
             eprintln!("     cargo xtask tokens [--comprobar]");
+            eprintln!("     cargo xtask fuentes");
             return ExitCode::from(2);
         }
     };

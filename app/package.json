@@ -15,6 +15,8 @@
     "tauri": "tauri",
     "e2e": "playwright test",
     "e2e:escritorio": "playwright test -c playwright.escritorio.config.ts",
+    "visual": "playwright test -c playwright.visual.config.ts",
+    "visual:docker": "node test/visual/en-contenedor.mjs",
     "medir-editor": "node scripts/medir-editor.mjs"
   },
   "devDependencies": {
