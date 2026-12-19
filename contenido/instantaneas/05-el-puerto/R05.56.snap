@@ -1,0 +1,57 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R05.56. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/05-el-puerto/retos/R05.56-dos-duenas.toml
+---
+{
+  "reto": "R05.56",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "plano del muelle\nplano del muelle\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada copia=original.to_string()",
+      "compila": true,
+      "salida": "plano del muelle\nplano del muelle\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta copia=original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `original`",
+          "linea": 4,
+          "columna": 16,
+          "texto": "error[E0382]: borrow of moved value: `original`\n --> src/main.rs:4:16\n  |\n2 |     let original = String::from(\"plano del muelle\");\n  |         -------- move occurs because `original` has type `String`, which does not implement the `Copy` trait\n3 |     let gemela = original;\n  |                  -------- value moved here\n4 |     println!(\"{original}\");\n  |                ^^^^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let gemela = original.clone();\n  |                          ++++++++"
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta copia=original.copy()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `copy` found for struct `String` in the current scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0599]: no method named `copy` found for struct `String` in the current scope\n --> src/main.rs:3:27\n  |\n3 |     let gemela = original.copy();\n  |                           ^^^^ method not found in `String`"
+        }
+      ]
+    }
+  ]
+}

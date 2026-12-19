@@ -1,0 +1,58 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.56"
+tipo = "hueco"
+titulo = "Dos dueñas, dos taquillas"
+nivel = "N2"
+conceptos = ["C05.7", "C05.4"]
+estado = "borrador"
+enunciado = "Completa la línea 3 para que `original` y `gemela` sean dueñas cada una de su propio texto:"
+codigo = '''
+fn main() {
+    let original = String::from("plano del muelle");
+    let gemela = @@copia@@;
+    println!("{original}");
+    println!("{gemela}");
+}
+'''
+libro = "4.1"
+explicacion = """
+Las dos variables se usan después de la línea 3, así que cada una necesita **su propia llave**.
+Con `let gemela = original;` la llave pasaría a `gemela` y la línea 4 no compilaría (E0382).
+`original.clone()` encarga una taquilla gemela: dos taquillas, dos llaves.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Las dos variables se usan después de la línea 3: ¿cuántas taquillas hacen falta?" },
+    { herramienta = "rayos_x", texto = "Mira las líneas 4 y 5: las dos variables tienen que seguir siendo dueñas.", lineas = [4, 5] },
+    { herramienta = "chuleta", texto = "Con números no hace falta nada: `let b = a;` fotocopia el valor. Con un `String` la copia hay que pedirla." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+plano del muelle
+plano del muelle
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "copia"
+aceptadas = [
+    { texto = "original.clone()" },
+    { texto = "original.to_string()", nota = "Funciona, pero `.clone()` dice mejor lo que haces: encargar una taquilla gemela." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "original"
+malentendido = "asignar-copia-string"
+feedback = "Tiene sentido: con números, `let b = a;` copia. Un `String` no se fotocopia: su llave pasa a `gemela` y `original` se queda sin ella."
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 4 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "original.copy()"
+malentendido = "copy-es-un-metodo"
+feedback = "`Copy` es una propiedad de algunos tipos, como los números, no un método que se llama. Para un `String`, la copia se pide con `.clone()`."
+resultado = "no_compila"
+errores = [{ codigo = "E0599", linea = 3 }]

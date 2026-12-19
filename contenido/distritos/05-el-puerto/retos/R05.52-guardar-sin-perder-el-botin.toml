@@ -1,0 +1,61 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.52"
+tipo = "arreglar"
+titulo = "Guardar sin perder el botín"
+nivel = "N3"
+conceptos = ["C05.5", "C06.7"]
+estado = "borrador"
+enunciado = "El Escribano no deja compilar. Cambia solo las zonas marcadas para que `main` pueda seguir usando `botin`:"
+codigo = '''
+fn guardar(maletin: @@firma:String@@) {
+    println!("Guardado: {maletin}");
+}
+
+fn main() {
+    let botin = String::from("lingotes");
+    guardar(@@llamada:botin@@);
+    println!("Sigo teniendo: {botin}");
+}
+'''
+libro = "4.1"
+explicacion = """
+`guardar` pide un `String`: al llamarla, `botin` **entrega su llave** y en la línea 8 ya no puede
+abrir la taquilla (E0382). Si `guardar` solo mira, que pida un pase de visita y que la llamada lo
+entregue con `&botin`. Un `.clone()` también compila, pero gasta una taquilla nueva.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La línea 7 **entrega** algo. ¿Necesita `guardar` quedarse con la llave o le basta con mirar?" },
+    { herramienta = "rayos_x", texto = "La ficha marca la línea 7 («value moved here») y la 8. Abre la lámina en la entrega.", lineas = [7, 8] },
+    { herramienta = "chuleta", texto = "Parecido: `fn medir(texto: &str) -> usize` se llama con `medir(&carta)` y `carta` sigue siendo dueña." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 8 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+Guardado: lingotes
+Sigo teniendo: lingotes
+'''
+
+[[arreglar.arreglos]]
+zonas = { firma = "&str", llamada = "&botin" }
+recomendado = true
+nota = "La firma más útil: acepta un `String` prestado y también un texto literal."
+
+[[arreglar.arreglos]]
+zonas = { firma = "&String", llamada = "&botin" }
+nota = "Funciona, pero `&str` sirve para más cosas: también para un texto escrito entre comillas."
+
+[[arreglar.arreglos]]
+zonas = { firma = "String", llamada = "botin.clone()" }
+nota = "Compila, pero encarga una taquilla gemela con las mismas letras solo para mirarlas. Funciona; cuesta más."
+
+[[arreglar.incorrectos]]
+zonas = { firma = "&String", llamada = "botin" }
+malentendido = "basta-con-la-firma"
+feedback = "La firma ya pide un pase, pero la llamada sigue entregando la llave. Falta el `&` en la línea 7."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 7 }]

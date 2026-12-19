@@ -1,0 +1,107 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.51. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.51-la-cuenta-atras.toml
+---
+{
+  "reto": "R04.51",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Línea 1: quedan 3\nLínea 1: quedan 2\nLínea 1: quedan 1\nLínea 1: fin\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "orden libre 2←3,3←2",
+      "compila": true,
+      "salida": "Línea 1: quedan 3\nLínea 1: quedan 2\nLínea 1: quedan 1\nLínea 1: fin\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa let paradas = 3;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `paradas`",
+          "linea": 6,
+          "columna": 9,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `paradas`\n --> src/main.rs:6:9\n  |\n3 |     let paradas = 3;\n  |         ------- first assignment to `paradas`\n...\n6 |         paradas -= 1;\n  |         ^^^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n3 |     let mut paradas = 3;\n  |         +++"
+        }
+      ]
+    },
+    {
+      "nombre": "trampa while paradas >= 0 {",
+      "compila": true,
+      "salida": "Línea 1: quedan 3\nLínea 1: quedan 2\nLínea 1: quedan 1\nLínea 1: quedan 0\nLínea 1: fin\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `paradas` in this scope",
+          "linea": 3,
+          "columna": 11,
+          "texto": "error[E0425]: cannot find value `paradas` in this scope\n --> src/main.rs:3:11\n  |\n3 |     while paradas > 0 {\n  |           ^^^^^^^ not found in this scope"
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←4",
+      "compila": true,
+      "salida": "Línea 1: quedan 3\nLínea 1: fin\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←5",
+      "compila": true,
+      "salida": "Línea 1: quedan 2\nLínea 1: quedan 1\nLínea 1: quedan 0\nLínea 1: fin\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←6",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `paradas` is never read",
+          "linea": 7,
+          "columna": 9,
+          "texto": "warning: value assigned to `paradas` is never read\n --> src/main.rs:7:9\n  |\n7 |         paradas -= 1;\n  |         ^^^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+        }
+      ],
+      "salida": "Línea 1: quedan 3\nLínea 1: quedan 3\nLínea 1: quedan 3\nLínea 1: quedan 3\nLínea 1: quedan 3\nLínea 1: quedan 3\nLínea 1: quedan 3\nLínea 1: quedan 3\nLínea 1: quedan 3\nLínea 1: quedan 3\nLínea 1: quedan 3\nLínea 1: quedan 3\nLínea 1: quedan 3\nLínea 1: quedan 3\nLínea 1: quedan 3\nLínea 1: quedan 3\nLínea 1: quedan 3\nLínea 1: quedan 3\nLínea 1: quedan 3\nLínea 1: quedan 3\nLínea 1: quedan 3\nLínea 1: quedan 3\nLíne… (recortada: 65536 bytes en total)",
+      "fin": {
+        "tipo": "salida_demasiado_larga"
+      }
+    },
+    {
+      "nombre": "orden no declarado 7←8,8←7",
+      "compila": true,
+      "salida": "Línea 1: quedan 3\nLínea 1: fin\nLínea 1: quedan 2\nLínea 1: fin\nLínea 1: quedan 1\nLínea 1: fin\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

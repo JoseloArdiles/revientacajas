@@ -1,0 +1,2451 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "opcion_multiple"
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "arreglar": false,
+          "compila": false,
+          "completar_match": false,
+          "elegir_tipo": false,
+          "encargo": false,
+          "encontrar_bug": false,
+          "escribir": false,
+          "hueco": false,
+          "leer_ficha": false,
+          "montaje": false,
+          "ordenar": false,
+          "predecir_salida": false,
+          "senalar": false,
+          "traza": false
+        },
+        "required": [
+          "opcion_multiple",
+          "codigo",
+          "verificacion",
+          "porque"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "predecir_salida"
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "arreglar": false,
+          "compila": false,
+          "completar_match": false,
+          "elegir_tipo": false,
+          "encargo": false,
+          "encontrar_bug": false,
+          "escribir": false,
+          "hueco": false,
+          "leer_ficha": false,
+          "montaje": false,
+          "opcion_multiple": false,
+          "ordenar": false,
+          "senalar": false,
+          "traza": false
+        },
+        "required": [
+          "predecir_salida",
+          "codigo",
+          "verificacion"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "compila"
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "arreglar": false,
+          "completar_match": false,
+          "elegir_tipo": false,
+          "encargo": false,
+          "encontrar_bug": false,
+          "escribir": false,
+          "hueco": false,
+          "leer_ficha": false,
+          "montaje": false,
+          "opcion_multiple": false,
+          "ordenar": false,
+          "porque": false,
+          "predecir_salida": false,
+          "senalar": false,
+          "traza": false
+        },
+        "required": [
+          "compila",
+          "codigo",
+          "verificacion"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "hueco"
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "arreglar": false,
+          "compila": false,
+          "completar_match": false,
+          "elegir_tipo": false,
+          "encargo": false,
+          "encontrar_bug": false,
+          "escribir": false,
+          "leer_ficha": false,
+          "montaje": false,
+          "opcion_multiple": false,
+          "ordenar": false,
+          "porque": false,
+          "predecir_salida": false,
+          "senalar": false,
+          "traza": false
+        },
+        "required": [
+          "hueco",
+          "codigo",
+          "verificacion"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "ordenar"
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "arreglar": false,
+          "compila": false,
+          "completar_match": false,
+          "elegir_tipo": false,
+          "encargo": false,
+          "encontrar_bug": false,
+          "escribir": false,
+          "hueco": false,
+          "leer_ficha": false,
+          "montaje": false,
+          "opcion_multiple": false,
+          "porque": false,
+          "predecir_salida": false,
+          "senalar": false,
+          "traza": false
+        },
+        "required": [
+          "ordenar",
+          "codigo",
+          "verificacion"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "arreglar"
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "compila": false,
+          "completar_match": false,
+          "elegir_tipo": false,
+          "encargo": false,
+          "encontrar_bug": false,
+          "escribir": false,
+          "hueco": false,
+          "leer_ficha": false,
+          "montaje": false,
+          "opcion_multiple": false,
+          "ordenar": false,
+          "porque": false,
+          "predecir_salida": false,
+          "senalar": false,
+          "traza": false
+        },
+        "required": [
+          "arreglar",
+          "codigo",
+          "verificacion"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "elegir_tipo"
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "arreglar": false,
+          "compila": false,
+          "completar_match": false,
+          "encargo": false,
+          "encontrar_bug": false,
+          "escribir": false,
+          "hueco": false,
+          "leer_ficha": false,
+          "montaje": false,
+          "opcion_multiple": false,
+          "ordenar": false,
+          "predecir_salida": false,
+          "senalar": false,
+          "traza": false,
+          "verificacion": false
+        },
+        "required": [
+          "elegir_tipo",
+          "porque"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "encontrar_bug"
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "arreglar": false,
+          "compila": false,
+          "completar_match": false,
+          "elegir_tipo": false,
+          "encargo": false,
+          "escribir": false,
+          "hueco": false,
+          "leer_ficha": false,
+          "montaje": false,
+          "opcion_multiple": false,
+          "ordenar": false,
+          "porque": false,
+          "predecir_salida": false,
+          "senalar": false,
+          "traza": false
+        },
+        "required": [
+          "encontrar_bug",
+          "codigo",
+          "verificacion"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "completar_match"
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "arreglar": false,
+          "compila": false,
+          "elegir_tipo": false,
+          "encargo": false,
+          "encontrar_bug": false,
+          "escribir": false,
+          "hueco": false,
+          "leer_ficha": false,
+          "montaje": false,
+          "opcion_multiple": false,
+          "ordenar": false,
+          "porque": false,
+          "predecir_salida": false,
+          "senalar": false,
+          "traza": false
+        },
+        "required": [
+          "completar_match",
+          "codigo",
+          "verificacion"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "traza"
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "arreglar": false,
+          "compila": false,
+          "completar_match": false,
+          "elegir_tipo": false,
+          "encargo": false,
+          "encontrar_bug": false,
+          "escribir": false,
+          "hueco": false,
+          "leer_ficha": false,
+          "montaje": false,
+          "opcion_multiple": false,
+          "ordenar": false,
+          "porque": false,
+          "predecir_salida": false,
+          "senalar": false,
+          "verificacion": false
+        },
+        "required": [
+          "traza",
+          "codigo"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "leer_ficha"
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "arreglar": false,
+          "codigo": false,
+          "compila": false,
+          "completar_match": false,
+          "elegir_tipo": false,
+          "encargo": false,
+          "encontrar_bug": false,
+          "escribir": false,
+          "hueco": false,
+          "montaje": false,
+          "opcion_multiple": false,
+          "ordenar": false,
+          "porque": false,
+          "predecir_salida": false,
+          "senalar": false,
+          "traza": false,
+          "verificacion": false
+        },
+        "required": [
+          "leer_ficha"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "senalar"
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "arreglar": false,
+          "compila": false,
+          "completar_match": false,
+          "elegir_tipo": false,
+          "encargo": false,
+          "encontrar_bug": false,
+          "escribir": false,
+          "hueco": false,
+          "leer_ficha": false,
+          "montaje": false,
+          "opcion_multiple": false,
+          "ordenar": false,
+          "predecir_salida": false,
+          "traza": false
+        },
+        "required": [
+          "senalar",
+          "codigo",
+          "porque"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "escribir"
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "arreglar": false,
+          "codigo": false,
+          "compila": false,
+          "completar_match": false,
+          "elegir_tipo": false,
+          "encargo": false,
+          "encontrar_bug": false,
+          "hueco": false,
+          "leer_ficha": false,
+          "montaje": false,
+          "opcion_multiple": false,
+          "ordenar": false,
+          "porque": false,
+          "predecir_salida": false,
+          "senalar": false,
+          "traza": false
+        },
+        "required": [
+          "escribir",
+          "verificacion"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "encargo"
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "arreglar": false,
+          "codigo": false,
+          "compila": false,
+          "completar_match": false,
+          "elegir_tipo": false,
+          "encontrar_bug": false,
+          "escribir": false,
+          "hueco": false,
+          "leer_ficha": false,
+          "montaje": false,
+          "opcion_multiple": false,
+          "ordenar": false,
+          "porque": false,
+          "predecir_salida": false,
+          "senalar": false,
+          "traza": false,
+          "verificacion": false
+        },
+        "required": [
+          "encargo"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "montaje"
+          }
+        },
+        "required": [
+          "tipo"
+        ]
+      },
+      "then": {
+        "properties": {
+          "arreglar": false,
+          "codigo": false,
+          "compila": false,
+          "completar_match": false,
+          "elegir_tipo": false,
+          "encargo": false,
+          "encontrar_bug": false,
+          "escribir": false,
+          "hueco": false,
+          "leer_ficha": false,
+          "opcion_multiple": false,
+          "ordenar": false,
+          "porque": false,
+          "predecir_salida": false,
+          "senalar": false,
+          "traza": false
+        },
+        "required": [
+          "montaje",
+          "verificacion"
+        ]
+      }
+    }
+  ],
+  "definitions": {
+    "Aceptada": {
+      "additionalProperties": false,
+      "properties": {
+        "nota": {
+          "description": "Si es válida pero no la ideal: qué sería mejor.",
+          "type": "string"
+        },
+        "texto": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "texto"
+      ],
+      "type": "object"
+    },
+    "ArchivoExtra": {
+      "additionalProperties": false,
+      "description": "Un archivo más del programa, junto a `src/main.rs`.",
+      "properties": {
+        "contenido": {
+          "description": "El contenido del archivo, entre `'''`.",
+          "type": "string"
+        },
+        "ruta": {
+          "description": "Ruta dentro del proyecto: `src/tienda.rs`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ruta",
+        "contenido"
+      ],
+      "type": "object"
+    },
+    "Arreglar": {
+      "additionalProperties": false,
+      "description": "T06. Arreglar el error.",
+      "properties": {
+        "arreglos": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/Arreglo"
+          },
+          "type": "array"
+        },
+        "edicion_libre_escritorio": {
+          "default": false,
+          "description": "`true`: en escritorio se edita todo y se juzga compilando.",
+          "type": "boolean"
+        },
+        "incorrectos": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/ArregloIncorrecto"
+          },
+          "type": "array"
+        },
+        "modo": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/ModoArreglar"
+            }
+          ],
+          "description": "`editar` (zonas marcadas) o `elegir` (N2, con `[[arreglar.propuestas]]`)."
+        },
+        "prohibido": {
+          "default": [],
+          "description": "Fichas que un arreglo no puede contener (`[\"clone\"]`).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "propuestas": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/Propuesta"
+          },
+          "type": "array"
+        },
+        "salida_esperada": {
+          "description": "Lo que debe imprimir cualquier arreglo aceptado.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "modo",
+        "salida_esperada"
+      ],
+      "type": "object"
+    },
+    "Arreglo": {
+      "additionalProperties": false,
+      "description": "Un arreglo aceptado: qué texto va en cada zona `@@id:...@@`.",
+      "properties": {
+        "nota": {
+          "type": "string"
+        },
+        "recomendado": {
+          "default": false,
+          "description": "Como mucho uno: el que se enseña primero.",
+          "type": "boolean"
+        },
+        "zonas": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "zonas"
+      ],
+      "type": "object"
+    },
+    "ArregloIncorrecto": {
+      "additionalProperties": false,
+      "description": "Un arreglo que no arregla.",
+      "properties": {
+        "avisos": {
+          "description": "Los avisos exactos que da, si se quieren declarar.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "errores": {
+          "default": [],
+          "description": "Si `no_compila`: los errores exactos que da.",
+          "items": {
+            "$ref": "#/definitions/ErrorEsperado"
+          },
+          "type": "array"
+        },
+        "feedback": {
+          "type": "string"
+        },
+        "malentendido": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "panico": {
+          "$ref": "#/definitions/PanicoEsperado",
+          "description": "Si `panico`: dónde y con qué mensaje."
+        },
+        "resultado": {
+          "$ref": "#/definitions/Resultado",
+          "description": "Qué pasa con esta respuesta: `compila`, `no_compila` o `panico`."
+        },
+        "salida": {
+          "description": "Lo que imprime, si compila.",
+          "type": "string"
+        },
+        "zonas": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "zonas",
+        "malentendido",
+        "feedback"
+      ],
+      "type": "object"
+    },
+    "ArregloLinea": {
+      "additionalProperties": false,
+      "properties": {
+        "linea": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "nota": {
+          "type": "string"
+        },
+        "texto": {
+          "description": "La línea entera corregida, con su sangría.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "linea",
+        "texto"
+      ],
+      "type": "object"
+    },
+    "ArregloLineaIncorrecto": {
+      "additionalProperties": false,
+      "description": "Un arreglo de línea que no arregla.",
+      "properties": {
+        "avisos": {
+          "description": "Los avisos exactos que da, si se quieren declarar.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "errores": {
+          "default": [],
+          "description": "Si `no_compila`: los errores exactos que da.",
+          "items": {
+            "$ref": "#/definitions/ErrorEsperado"
+          },
+          "type": "array"
+        },
+        "feedback": {
+          "type": "string"
+        },
+        "linea": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "malentendido": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "panico": {
+          "$ref": "#/definitions/PanicoEsperado",
+          "description": "Si `panico`: dónde y con qué mensaje."
+        },
+        "resultado": {
+          "$ref": "#/definitions/Resultado",
+          "description": "Qué pasa con esta respuesta: `compila`, `no_compila` o `panico`."
+        },
+        "salida": {
+          "description": "Lo que imprime, si compila.",
+          "type": "string"
+        },
+        "texto": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "linea",
+        "texto",
+        "malentendido",
+        "feedback"
+      ],
+      "type": "object"
+    },
+    "Brazo": {
+      "additionalProperties": false,
+      "properties": {
+        "aceptadas": {
+          "description": "Las fichas de la paleta que valen en este brazo; la primera es la canónica.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "aceptadas"
+      ],
+      "type": "object"
+    },
+    "CombinacionIncorrecta": {
+      "additionalProperties": false,
+      "description": "Una combinación de huecos enlazados que no vale.",
+      "properties": {
+        "avisos": {
+          "description": "Los avisos exactos que da, si se quieren declarar.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "errores": {
+          "default": [],
+          "description": "Si `no_compila`: los errores exactos que da.",
+          "items": {
+            "$ref": "#/definitions/ErrorEsperado"
+          },
+          "type": "array"
+        },
+        "feedback": {
+          "type": "string"
+        },
+        "malentendido": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "panico": {
+          "$ref": "#/definitions/PanicoEsperado",
+          "description": "Si `panico`: dónde y con qué mensaje."
+        },
+        "resultado": {
+          "$ref": "#/definitions/Resultado",
+          "description": "Qué pasa con esta respuesta: `compila`, `no_compila` o `panico`."
+        },
+        "salida": {
+          "description": "Lo que imprime, si compila.",
+          "type": "string"
+        },
+        "valores": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "valores",
+        "malentendido",
+        "feedback"
+      ],
+      "type": "object"
+    },
+    "Compila": {
+      "additionalProperties": false,
+      "description": "T03. ¿Compila?",
+      "properties": {
+        "motivos": {
+          "default": [],
+          "description": "Si no compila: 3 o 4 motivos en lenguaje llano, uno `correcto`.",
+          "items": {
+            "$ref": "#/definitions/Motivo"
+          },
+          "type": "array"
+        },
+        "pide_linea": {
+          "default": false,
+          "description": "En N3: el jugador toca además la línea de la marca `^^^`.",
+          "type": "boolean"
+        },
+        "salidas": {
+          "default": [],
+          "description": "Lo que se ofrece a quien dice «Compila»: 2 o 3 salidas.",
+          "items": {
+            "$ref": "#/definitions/SalidaOfrecida"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "CompletarMatch": {
+      "additionalProperties": false,
+      "description": "T09. Completar el `match`.",
+      "properties": {
+        "brazos": {
+          "description": "Un brazo por marcador `@@id@@`.",
+          "items": {
+            "$ref": "#/definitions/Brazo"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "fichas": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/FichaIncorrecta"
+          },
+          "type": "array"
+        },
+        "modo": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/ModoMatch"
+            }
+          ],
+          "description": "`paleta` (se elige entre fichas) o `escribir`."
+        },
+        "notas": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "description": "Ficha → texto, para aceptadas con matiz.",
+          "type": "object"
+        },
+        "paleta": {
+          "description": "De 3 a 6 fichas; como mucho 216 combinaciones.",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 6,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "modo",
+        "paleta",
+        "brazos"
+      ],
+      "type": "object"
+    },
+    "Desaconsejado": {
+      "additionalProperties": false,
+      "properties": {
+        "feedback": {
+          "type": "string"
+        },
+        "malentendido": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "tipo": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tipo",
+        "malentendido",
+        "feedback"
+      ],
+      "type": "object"
+    },
+    "ElegirTipo": {
+      "additionalProperties": false,
+      "description": "T07. Elegir el tipo. El código lo genera el juego: una línea por fila.",
+      "properties": {
+        "filas": {
+          "description": "De 3 a 6 filas.",
+          "items": {
+            "$ref": "#/definitions/FilaTipo"
+          },
+          "maxItems": 6,
+          "minItems": 3,
+          "type": "array"
+        },
+        "modo": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/ModoElegirTipo"
+            }
+          ],
+          "description": "`tabla` (una fila por dato) o `firma` (capítulos avanzados)."
+        },
+        "opciones": {
+          "description": "De 3 a 8 tipos: los del desplegable.",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "modo",
+        "opciones",
+        "filas"
+      ],
+      "type": "object"
+    },
+    "Encargo": {
+      "additionalProperties": false,
+      "description": "T14. Encargo del taller (solo escritorio).",
+      "properties": {
+        "errores_minimos": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "etapa": {
+          "description": "La etapa de `examples/`: `etapa01_hola`.",
+          "type": "string"
+        },
+        "texto": {
+          "type": "string"
+        },
+        "validacion": {
+          "$ref": "#/definitions/ValidacionEncargo"
+        }
+      },
+      "required": [
+        "etapa",
+        "validacion"
+      ],
+      "type": "object"
+    },
+    "EncontrarBug": {
+      "additionalProperties": false,
+      "description": "T08. Encontrar el *bug*.",
+      "properties": {
+        "arreglos": {
+          "description": "Cada arreglo sustituye la línea entera; tiene que dar `salida_esperada`.",
+          "items": {
+            "$ref": "#/definitions/ArregloLinea"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "arreglos_incorrectos": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/ArregloLineaIncorrecto"
+          },
+          "type": "array"
+        },
+        "lineas_culpables": {
+          "description": "Cualquiera de ellas cuenta como acierto del paso 1.",
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "lineas_tentadoras": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/LineaTentadora"
+          },
+          "type": "array"
+        },
+        "modo_arreglo": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/ModoArregloBug"
+            }
+          ],
+          "description": "`escribir` o `elegir`."
+        },
+        "salida_esperada": {
+          "description": "Lo que debería imprimir. Distinta de `verificacion.salida`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "salida_esperada",
+        "lineas_culpables",
+        "modo_arreglo",
+        "arreglos"
+      ],
+      "type": "object"
+    },
+    "ErrorEsperado": {
+      "additionalProperties": false,
+      "description": "Un error que da `rustc`: su código y la línea de la marca `^^^` principal.",
+      "properties": {
+        "codigo": {
+          "description": "`E0382`, el nombre de un *lint* que deniega (`arithmetic_overflow`) o `sintaxis`.",
+          "pattern": "^(E\\d{4}|[a-z][a-z0-9_]*)$",
+          "type": "string"
+        },
+        "linea": {
+          "description": "La línea de la marca `^^^` principal, desde 1.",
+          "format": "uint32",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "codigo",
+        "linea"
+      ],
+      "type": "object"
+    },
+    "Escribir": {
+      "additionalProperties": false,
+      "description": "T13. Escribir código real.",
+      "properties": {
+        "aceptados": {
+          "default": [],
+          "description": "«Con red»: programas completos aceptados.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "firmas": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "forma": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/FormaEscribir"
+            }
+          ],
+          "description": "`funciones` (el arnés trae `main`) o `programa`."
+        },
+        "impostores": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/Impostor"
+          },
+          "type": "array"
+        },
+        "montaje": {
+          "type": "string"
+        },
+        "nombres": {
+          "default": [],
+          "description": "«Con red»: nombres obligatorios.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "plantilla": {
+          "type": "string"
+        },
+        "pruebas": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/PruebaEscribir"
+          },
+          "type": "array"
+        },
+        "red": {
+          "default": false,
+          "description": "«Con red» (paradas 0 a 4): se juzga contra `aceptados`.",
+          "type": "boolean"
+        },
+        "solucion": {
+          "type": "string"
+        },
+        "tiempo_por_prueba_ms": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "forma"
+      ],
+      "type": "object"
+    },
+    "Estado": {
+      "enum": [
+        "borrador",
+        "revisado",
+        "publicado",
+        "retirado"
+      ],
+      "type": "string"
+    },
+    "EventoGuion": {
+      "additionalProperties": false,
+      "properties": {
+        "evento": {
+          "type": "string"
+        },
+        "variable": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "evento",
+        "variable"
+      ],
+      "type": "object"
+    },
+    "FichaIncorrecta": {
+      "additionalProperties": false,
+      "properties": {
+        "feedback": {
+          "type": "string"
+        },
+        "malentendido": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "texto": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "texto",
+        "malentendido",
+        "feedback"
+      ],
+      "type": "object"
+    },
+    "FilaTipo": {
+      "additionalProperties": false,
+      "description": "Una fila de T07. Se compila `let variable: tipo = valor;` con cada opción.",
+      "properties": {
+        "dato": {
+          "description": "Lo que ve el jugador: «Edad del Jefe».",
+          "type": "string"
+        },
+        "desaconsejados": {
+          "default": [],
+          "description": "Compilan pero son mala idea: fallo con su malentendido.",
+          "items": {
+            "$ref": "#/definitions/Desaconsejado"
+          },
+          "type": "array"
+        },
+        "feedback_general": {
+          "description": "Lo que se explica de la fila si se falla.",
+          "type": "string"
+        },
+        "mejor": {
+          "description": "El molde más ajustado.",
+          "type": "string"
+        },
+        "nota_validos": {
+          "type": "string"
+        },
+        "validos": {
+          "default": [],
+          "description": "Compilan y son razonables: acierto con `nota_validos`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "valor": {
+          "description": "Un literal Rust de ejemplo: `65`, `'G'`, `12.5`.",
+          "type": "string"
+        },
+        "variable": {
+          "description": "El nombre de la variable, en `snake_case` y ASCII.",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dato",
+        "variable",
+        "valor",
+        "mejor",
+        "feedback_general"
+      ],
+      "type": "object"
+    },
+    "FormaEscribir": {
+      "enum": [
+        "funciones",
+        "programa"
+      ],
+      "type": "string"
+    },
+    "Herramienta": {
+      "enum": [
+        "estetoscopio",
+        "rayos_x",
+        "chuleta"
+      ],
+      "type": "string"
+    },
+    "Hueco": {
+      "additionalProperties": false,
+      "description": "T04. Rellenar el hueco.",
+      "properties": {
+        "combinaciones_incorrectas": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/CombinacionIncorrecta"
+          },
+          "type": "array"
+        },
+        "enlazados": {
+          "default": false,
+          "description": "`true`: los huecos se juzgan juntos con `[[hueco.soluciones]]`.",
+          "type": "boolean"
+        },
+        "fichas": {
+          "default": [],
+          "description": "En `fichas`: todas las aceptadas y 1 o 2 trampas (que estén en `incorrectas`).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "huecos": {
+          "description": "De 1 a 3 huecos, uno por marcador `@@id@@`, en el orden en que aparecen.",
+          "items": {
+            "$ref": "#/definitions/HuecoDef"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "type": "array"
+        },
+        "modo": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/ModoHueco"
+            }
+          ],
+          "description": "`escribir` o `fichas` (N1, y en móvil si el jugador lo elige)."
+        },
+        "soluciones": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/Solucion"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "modo",
+        "huecos"
+      ],
+      "type": "object"
+    },
+    "HuecoDef": {
+      "additionalProperties": false,
+      "description": "Un hueco `@@id@@` del código.",
+      "properties": {
+        "aceptadas": {
+          "default": [],
+          "description": "La primera es la canónica: con ella se compila el código para `[verificacion]`.",
+          "items": {
+            "$ref": "#/definitions/Aceptada"
+          },
+          "type": "array"
+        },
+        "ancho": {
+          "description": "Caracteres visibles de la caja (por defecto, la canónica + 2).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "id": {
+          "description": "El del marcador: `@@cuerpo@@` → `cuerpo`.",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "type": "string"
+        },
+        "incorrectas": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/IncorrectaHueco"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "Impostor": {
+      "additionalProperties": false,
+      "properties": {
+        "codigo": {
+          "type": "string"
+        },
+        "nombre": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "nombre",
+        "codigo"
+      ],
+      "type": "object"
+    },
+    "IncorrectaHueco": {
+      "additionalProperties": false,
+      "description": "Una respuesta incorrecta conocida de un hueco.",
+      "properties": {
+        "avisos": {
+          "description": "Los avisos exactos que da, si se quieren declarar.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "errores": {
+          "default": [],
+          "description": "Si `no_compila`: los errores exactos que da.",
+          "items": {
+            "$ref": "#/definitions/ErrorEsperado"
+          },
+          "type": "array"
+        },
+        "feedback": {
+          "type": "string"
+        },
+        "malentendido": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "panico": {
+          "$ref": "#/definitions/PanicoEsperado",
+          "description": "Si `panico`: dónde y con qué mensaje."
+        },
+        "resultado": {
+          "$ref": "#/definitions/Resultado",
+          "description": "Qué pasa con esta respuesta: `compila`, `no_compila` o `panico`."
+        },
+        "salida": {
+          "description": "Lo que imprime, si compila.",
+          "type": "string"
+        },
+        "texto": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "texto",
+        "malentendido",
+        "feedback"
+      ],
+      "type": "object"
+    },
+    "LeerFicha": {
+      "additionalProperties": false,
+      "description": "T11. Leer la ficha del Escribano: las respuestas salen de la instantánea del reto `de`.",
+      "properties": {
+        "de": {
+          "description": "El reto cuya ficha se lee (uno que no compila).",
+          "pattern": "^R\\d{2}\\.\\d{1,3}[a-z]?$",
+          "type": "string"
+        },
+        "preguntas": {
+          "items": {
+            "$ref": "#/definitions/PreguntaFicha"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "de",
+        "preguntas"
+      ],
+      "type": "object"
+    },
+    "LineaTentadora": {
+      "additionalProperties": false,
+      "properties": {
+        "feedback": {
+          "type": "string"
+        },
+        "linea": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "malentendido": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "linea",
+        "malentendido",
+        "feedback"
+      ],
+      "type": "object"
+    },
+    "ModoArreglar": {
+      "enum": [
+        "editar",
+        "elegir"
+      ],
+      "type": "string"
+    },
+    "ModoArregloBug": {
+      "enum": [
+        "escribir",
+        "elegir"
+      ],
+      "type": "string"
+    },
+    "ModoElegirTipo": {
+      "enum": [
+        "tabla",
+        "firma"
+      ],
+      "type": "string"
+    },
+    "ModoHueco": {
+      "enum": [
+        "escribir",
+        "fichas"
+      ],
+      "type": "string"
+    },
+    "ModoMatch": {
+      "enum": [
+        "paleta",
+        "escribir"
+      ],
+      "type": "string"
+    },
+    "ModoSalida": {
+      "enum": [
+        "escribir",
+        "elegir"
+      ],
+      "type": "string"
+    },
+    "Montaje": {
+      "additionalProperties": false,
+      "description": "La caja del distrito en la web: encadena retos sobre el mismo programa.",
+      "properties": {
+        "de": {
+          "type": "string"
+        },
+        "invitacion": {
+          "type": "string"
+        },
+        "pasos": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 6,
+          "minItems": 3,
+          "type": "array"
+        },
+        "programa": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "programa",
+        "pasos",
+        "invitacion"
+      ],
+      "type": "object"
+    },
+    "Motivo": {
+      "additionalProperties": false,
+      "properties": {
+        "correcto": {
+          "default": false,
+          "type": "boolean"
+        },
+        "feedback": {
+          "type": "string"
+        },
+        "malentendido": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "texto": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "texto"
+      ],
+      "type": "object"
+    },
+    "Nivel": {
+      "enum": [
+        "N1",
+        "N2",
+        "N3",
+        "J"
+      ],
+      "type": "string"
+    },
+    "Opcion": {
+      "additionalProperties": false,
+      "description": "Una opción de T01.",
+      "properties": {
+        "al_acertar": {
+          "description": "En la correcta: la frase al acertar (hasta 160 caracteres).",
+          "type": "string"
+        },
+        "correcta": {
+          "default": false,
+          "type": "boolean"
+        },
+        "feedback": {
+          "description": "En las incorrectas: «por qué tentaba tu opción» (hasta 280 caracteres).",
+          "type": "string"
+        },
+        "malentendido": {
+          "description": "En las incorrectas: el malentendido que ataca.",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "texto": {
+          "description": "Markdown en línea, hasta 90 caracteres.",
+          "maxLength": 90,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "texto"
+      ],
+      "type": "object"
+    },
+    "OpcionMultiple": {
+      "additionalProperties": false,
+      "description": "T01. Opción múltiple.",
+      "properties": {
+        "opciones": {
+          "description": "3 o 4 opciones, de longitudes parecidas.",
+          "items": {
+            "$ref": "#/definitions/Opcion"
+          },
+          "maxItems": 4,
+          "minItems": 3,
+          "type": "array"
+        },
+        "orden_fijo": {
+          "default": false,
+          "description": "`true` para opciones con orden natural; si no, el núcleo las baraja.",
+          "type": "boolean"
+        },
+        "varias": {
+          "default": false,
+          "description": "`true`: casillas; solo puntúa si se marcan todas las correctas y ninguna más.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "opciones"
+      ],
+      "type": "object"
+    },
+    "Ordenar": {
+      "additionalProperties": false,
+      "description": "T05. Ordenar líneas.",
+      "properties": {
+        "exhaustivo": {
+          "default": false,
+          "description": "`true` (con 6 fichas móviles como mucho): se prueban todas las permutaciones.",
+          "type": "boolean"
+        },
+        "fijas": {
+          "default": [],
+          "description": "Líneas que se muestran ya colocadas (normalmente la primera y la última).",
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "libres": {
+          "default": [],
+          "description": "Grupos de líneas consecutivas cuyo orden entre sí da igual: `[[2, 3]]`.",
+          "items": {
+            "items": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "trampas": {
+          "default": [],
+          "description": "De 0 a 2 líneas casi correctas.",
+          "items": {
+            "$ref": "#/definitions/Trampa"
+          },
+          "maxItems": 2,
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "PanicoEsperado": {
+      "additionalProperties": false,
+      "description": "Dónde entra en pánico y con qué mensaje.",
+      "properties": {
+        "linea": {
+          "format": "uint32",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "mensaje": {
+          "description": "El mensaje de la inspectora, tal cual: `index out of bounds: the len is 3 but the index is 3`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "linea",
+        "mensaje"
+      ],
+      "type": "object"
+    },
+    "Personaje": {
+      "enum": [
+        "jefe",
+        "reme",
+        "tuerto",
+        "palanca",
+        "montero"
+      ],
+      "type": "string"
+    },
+    "Pista": {
+      "additionalProperties": false,
+      "description": "Un peldaño de la escalera del Tuerto (canon d.5).",
+      "properties": {
+        "codigo": {
+          "description": "Solo en `chuleta`: un programa parecido, no igual, que se compila y ejecuta.",
+          "type": "string"
+        },
+        "herramienta": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/Herramienta"
+            }
+          ],
+          "description": "`estetoscopio` (1), `rayos_x` (2) o `chuleta` (3), en ese orden."
+        },
+        "lineas": {
+          "default": [],
+          "description": "Solo en `rayos_x`: las líneas que se resaltan.",
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "paso_guion": {
+          "description": "Solo en `rayos_x` y con `guion`: el paso de la lámina que se abre.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "salida": {
+          "description": "Solo en `chuleta` y obligatoria si hay `codigo`: lo que imprime.",
+          "type": "string"
+        },
+        "texto": {
+          "description": "Markdown en línea, hasta 200 caracteres. Nunca la respuesta.",
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "herramienta",
+        "texto"
+      ],
+      "type": "object"
+    },
+    "Plataforma": {
+      "enum": [
+        "web",
+        "escritorio"
+      ],
+      "type": "string"
+    },
+    "Porque": {
+      "additionalProperties": false,
+      "description": "La pregunta del porqué (sistemas §3.8; forma fijada en el *spike* S5). Tras acertar, el\nEscribano dice «Conforme. Dígame por qué.» y enseña estas tres razones barajadas.",
+      "properties": {
+        "razones": {
+          "description": "Exactamente 3 razones: la buena (`correcta = true`) y dos malentendidos.",
+          "items": {
+            "$ref": "#/definitions/Razon"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "razones"
+      ],
+      "type": "object"
+    },
+    "PredecirSalida": {
+      "additionalProperties": false,
+      "description": "T02. Predecir la salida.",
+      "properties": {
+        "candidatas": {
+          "default": [],
+          "description": "En `elegir`: 2 o 3 salidas equivocadas, cada una con su malentendido.",
+          "items": {
+            "$ref": "#/definitions/SalidaConocida"
+          },
+          "type": "array"
+        },
+        "conocidas": {
+          "default": [],
+          "description": "Salidas escritas típicas, con su propio `feedback`.",
+          "items": {
+            "$ref": "#/definitions/SalidaConocida"
+          },
+          "type": "array"
+        },
+        "modo": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/ModoSalida"
+            }
+          ],
+          "description": "`elegir` (N1, entre candidatas) o `escribir` (N2 y N3)."
+        },
+        "mostrar_espacios": {
+          "default": false,
+          "description": "`true` cuando importan los espacios (formato con `{:>5}`).",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "modo"
+      ],
+      "type": "object"
+    },
+    "PreguntaFicha": {
+      "additionalProperties": false,
+      "properties": {
+        "etiqueta": {
+          "description": "Solo en `linea_de_etiqueta`: el texto de la etiqueta, tal cual en la ficha.",
+          "type": "string"
+        },
+        "tipo": {
+          "$ref": "#/definitions/TipoPregunta"
+        }
+      },
+      "required": [
+        "tipo"
+      ],
+      "type": "object"
+    },
+    "Propuesta": {
+      "additionalProperties": false,
+      "properties": {
+        "correcta": {
+          "default": false,
+          "type": "boolean"
+        },
+        "feedback": {
+          "type": "string"
+        },
+        "malentendido": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "zonas": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "zonas"
+      ],
+      "type": "object"
+    },
+    "PruebaEscribir": {
+      "additionalProperties": false,
+      "properties": {
+        "codigo": {
+          "type": "string"
+        },
+        "nombre": {
+          "type": "string"
+        },
+        "visible": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "nombre",
+        "visible",
+        "codigo"
+      ],
+      "type": "object"
+    },
+    "Razon": {
+      "additionalProperties": false,
+      "description": "Una razón de la pregunta del porqué.",
+      "properties": {
+        "correcta": {
+          "default": false,
+          "description": "`true` en la buena, y solo en una.",
+          "type": "boolean"
+        },
+        "malentendido": {
+          "description": "En las dos incorrectas: el malentendido que delata (va al Cuaderno, «ideas a revisar»).",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "texto": {
+          "description": "Una frase en Markdown en línea, de hasta 120 caracteres. La correcta es también la frase\nque se enseña si el jugador elige otra («encaja con dudas»).",
+          "maxLength": 120,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "texto"
+      ],
+      "type": "object"
+    },
+    "Resultado": {
+      "enum": [
+        "compila",
+        "no_compila",
+        "panico",
+        "pruebas_pasan",
+        "pruebas_fallan"
+      ],
+      "type": "string"
+    },
+    "SalidaConocida": {
+      "additionalProperties": false,
+      "description": "Una salida equivocada conocida.",
+      "properties": {
+        "feedback": {
+          "type": "string"
+        },
+        "malentendido": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "salida": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "salida",
+        "malentendido",
+        "feedback"
+      ],
+      "type": "object"
+    },
+    "SalidaOfrecida": {
+      "additionalProperties": false,
+      "properties": {
+        "correcta": {
+          "default": false,
+          "description": "Solo si el programa compila: la salida real.",
+          "type": "boolean"
+        },
+        "feedback": {
+          "type": "string"
+        },
+        "malentendido": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "salida": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "salida"
+      ],
+      "type": "object"
+    },
+    "Senalar": {
+      "additionalProperties": false,
+      "description": "T12. Señalar: tocar la línea donde pasa algo.",
+      "properties": {
+        "de_guion": {
+          "$ref": "#/definitions/EventoGuion",
+          "description": "Preferente: un evento del guion."
+        },
+        "lineas": {
+          "default": [],
+          "description": "Si no hay guion: las líneas que responden, declaradas y revisadas.",
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "pregunta": {
+          "description": "La pregunta concreta: «Toca la línea en la que `botin` entrega su llave.»",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pregunta"
+      ],
+      "type": "object"
+    },
+    "Solucion": {
+      "additionalProperties": false,
+      "properties": {
+        "nota": {
+          "type": "string"
+        },
+        "valores": {
+          "description": "Un texto por hueco, en orden.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "valores"
+      ],
+      "type": "object"
+    },
+    "TipoPregunta": {
+      "enum": [
+        "codigo",
+        "linea_principal",
+        "linea_de_etiqueta",
+        "que_propone_help"
+      ],
+      "type": "string"
+    },
+    "TipoReto": {
+      "description": "Los 14 tipos del temario y el montaje de la caja del distrito (6.6.7).",
+      "enum": [
+        "opcion_multiple",
+        "predecir_salida",
+        "compila",
+        "hueco",
+        "ordenar",
+        "arreglar",
+        "elegir_tipo",
+        "encontrar_bug",
+        "completar_match",
+        "traza",
+        "leer_ficha",
+        "senalar",
+        "escribir",
+        "encargo",
+        "montaje"
+      ],
+      "type": "string"
+    },
+    "Trampa": {
+      "additionalProperties": false,
+      "description": "Una línea trampa. La verificación la coloca en el sitio de `sustituye`.",
+      "properties": {
+        "avisos": {
+          "description": "Los avisos exactos que da, si se quieren declarar.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "errores": {
+          "default": [],
+          "description": "Si `no_compila`: los errores exactos que da.",
+          "items": {
+            "$ref": "#/definitions/ErrorEsperado"
+          },
+          "type": "array"
+        },
+        "feedback": {
+          "type": "string"
+        },
+        "malentendido": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "panico": {
+          "$ref": "#/definitions/PanicoEsperado",
+          "description": "Si `panico`: dónde y con qué mensaje."
+        },
+        "resultado": {
+          "$ref": "#/definitions/Resultado",
+          "description": "Qué pasa con esta respuesta: `compila`, `no_compila` o `panico`."
+        },
+        "salida": {
+          "description": "Lo que imprime, si compila.",
+          "type": "string"
+        },
+        "sustituye": {
+          "description": "La línea del código a la que se parece.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "texto": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "texto",
+        "sustituye",
+        "malentendido",
+        "feedback"
+      ],
+      "type": "object"
+    },
+    "Traza": {
+      "additionalProperties": false,
+      "description": "T10. Traza: la respuesta la calcula el motor de memoria a partir del guion.",
+      "properties": {
+        "columnas": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "lineas": {
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "vocabulario": {
+          "$ref": "#/definitions/Vocabulario"
+        }
+      },
+      "required": [
+        "columnas",
+        "lineas",
+        "vocabulario"
+      ],
+      "type": "object"
+    },
+    "ValidacionEncargo": {
+      "enum": [
+        "sabotaje",
+        "salida_contiene",
+        "pruebas",
+        "manual"
+      ],
+      "type": "string"
+    },
+    "Verificacion": {
+      "additionalProperties": false,
+      "description": "Lo que dirá `rustc` del código. Es la afirmación central del reto.",
+      "properties": {
+        "argumentos": {
+          "default": [],
+          "description": "Argumentos de la línea de órdenes.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "avisos": {
+          "default": [],
+          "description": "Conjunto exacto de avisos (nombres de *lint*: `unused_variables`). Por defecto, ninguno.",
+          "items": {
+            "pattern": "^(E\\d{4}|[a-z][a-z0-9_]*)$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "determinista": {
+          "default": true,
+          "description": "Si es `true` (lo normal), se ejecuta 3 veces y la salida tiene que ser la misma.",
+          "type": "boolean"
+        },
+        "entrada": {
+          "description": "Lo que se escribe por la entrada estándar.",
+          "type": "string"
+        },
+        "errores": {
+          "default": [],
+          "description": "Si `no_compila`: el conjunto exacto de errores, ni falta ni sobra ninguno.",
+          "items": {
+            "$ref": "#/definitions/ErrorEsperado"
+          },
+          "type": "array"
+        },
+        "motivo_formato": {
+          "description": "Si `rustfmt = false`: por qué. «El reto trata del punto y coma que falta».",
+          "type": "string"
+        },
+        "panico": {
+          "$ref": "#/definitions/PanicoEsperado",
+          "description": "Si `panico`: la línea de `panicked at src/main.rs:L:C` y el mensaje."
+        },
+        "resultado": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/Resultado"
+            }
+          ],
+          "description": "Qué pasa de verdad al compilar y ejecutar."
+        },
+        "rustfmt": {
+          "default": true,
+          "description": "Si es `true` (lo normal), el código tiene el formato de `rustfmt` con `max_width = 72`.",
+          "type": "boolean"
+        },
+        "salida": {
+          "description": "Si `compila` o `panico`: la salida exacta, entre `'''`. En `panico`, lo impreso antes.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "resultado"
+      ],
+      "type": "object"
+    },
+    "Vocabulario": {
+      "enum": [
+        "propiedad",
+        "valores"
+      ],
+      "type": "string"
+    }
+  },
+  "description": "Un reto de Revientacajas (plan maestro 6.6). Lo genera `cargo xtask esquema` desde xtask/src/contenido/fuente.rs: no se edita a mano.",
+  "properties": {
+    "archivo": {
+      "default": [],
+      "description": "Archivos adicionales del programa (`ruta = \"src/tienda.rs\"`).",
+      "items": {
+        "$ref": "#/definitions/ArchivoExtra"
+      },
+      "type": "array"
+    },
+    "arreglar": {
+      "$ref": "#/definitions/Arreglar",
+      "description": "Lo propio de `tipo = \"arreglar\"`."
+    },
+    "codigo": {
+      "description": "El programa completo (`src/main.rs`) entre `'''`. Marcadores `@@id@@` solo en los tipos\nque los usan.",
+      "type": "string"
+    },
+    "compila": {
+      "$ref": "#/definitions/Compila",
+      "description": "Lo propio de `tipo = \"compila\"`."
+    },
+    "completar_match": {
+      "$ref": "#/definitions/CompletarMatch",
+      "description": "Lo propio de `tipo = \"completar_match\"`."
+    },
+    "conceptos": {
+      "description": "De 1 a 3 llaves. La primera es la principal, la de la ranura; las demás, secundarias.",
+      "items": {
+        "pattern": "^C\\d{2}\\.\\d{1,2}$",
+        "type": "string"
+      },
+      "maxItems": 3,
+      "minItems": 1,
+      "type": "array"
+    },
+    "elegir_tipo": {
+      "$ref": "#/definitions/ElegirTipo",
+      "description": "Lo propio de `tipo = \"elegir_tipo\"`."
+    },
+    "encargo": {
+      "$ref": "#/definitions/Encargo",
+      "description": "Lo propio de `tipo = \"encargo\"`."
+    },
+    "encontrar_bug": {
+      "$ref": "#/definitions/EncontrarBug",
+      "description": "Lo propio de `tipo = \"encontrar_bug\"`."
+    },
+    "enunciado": {
+      "description": "La pregunta, en Markdown en línea, de hasta 280 caracteres. Termina en `?` o en `:`.",
+      "maxLength": 280,
+      "minLength": 1,
+      "type": "string"
+    },
+    "escribir": {
+      "$ref": "#/definitions/Escribir",
+      "description": "Lo propio de `tipo = \"escribir\"`."
+    },
+    "estado": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/Estado"
+        }
+      ],
+      "description": "`borrador`, `revisado` (alguien lo ha jugado), `publicado` o `retirado`."
+    },
+    "etiquetas": {
+      "default": [],
+      "description": "Para insignias y estadísticas, en minúsculas y con guiones: `option-sin-unwrap`.",
+      "items": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "explicacion": {
+      "description": "El porqué, en Markdown, de hasta 900 caracteres. Se enseña siempre, con acierto o fallo.",
+      "maxLength": 900,
+      "minLength": 1,
+      "type": "string"
+    },
+    "guion": {
+      "description": "El guion de la lámina, que usa este mismo código byte a byte: `G05-mover-string`.",
+      "pattern": "^G\\d{2}-[a-z0-9]+(-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "hueco": {
+      "$ref": "#/definitions/Hueco",
+      "description": "Lo propio de `tipo = \"hueco\"`."
+    },
+    "id": {
+      "description": "Identificador inmutable: `R` + capítulo del temario + número (`R05.51`). Si el reto cambia\nde significado, se retira y se crea otro con número nuevo.",
+      "pattern": "^R\\d{2}\\.\\d{1,3}[a-z]?$",
+      "type": "string"
+    },
+    "leer_ficha": {
+      "$ref": "#/definitions/LeerFicha",
+      "description": "Lo propio de `tipo = \"leer_ficha\"`."
+    },
+    "libro": {
+      "description": "Sección del Libro: `4.1`. La URL la pone `libro.toml`, nunca el reto.",
+      "pattern": "^\\d{1,2}(\\.\\d{1,2})?$",
+      "type": "string"
+    },
+    "montaje": {
+      "$ref": "#/definitions/Montaje",
+      "description": "Lo propio de `tipo = \"montaje\"`."
+    },
+    "nivel": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/Nivel"
+        }
+      ],
+      "description": "`N1` (reconocer), `N2` (aplicar), `N3` (analizar) o `J` (caja del distrito)."
+    },
+    "opcion_multiple": {
+      "$ref": "#/definitions/OpcionMultiple",
+      "description": "Lo propio de `tipo = \"opcion_multiple\"`."
+    },
+    "ordenar": {
+      "$ref": "#/definitions/Ordenar",
+      "description": "Lo propio de `tipo = \"ordenar\"`."
+    },
+    "personaje": {
+      "$ref": "#/definitions/Personaje",
+      "description": "Quién plantea el reto. `palanca` marca un «desastre del Palanca». Por defecto, `jefe`."
+    },
+    "pistas": {
+      "description": "La escalera del Tuerto: exactamente 3 pistas, en orden: estetoscopio, rayos X y chuleta.",
+      "items": {
+        "$ref": "#/definitions/Pista"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "plataformas": {
+      "description": "Dónde se juega. Si no se escribe, en las dos.",
+      "items": {
+        "$ref": "#/definitions/Plataforma"
+      },
+      "type": "array"
+    },
+    "porque": {
+      "$ref": "#/definitions/Porque",
+      "description": "La pregunta del porqué tras acertar un reto de elegir: tres razones, una correcta."
+    },
+    "predecir_salida": {
+      "$ref": "#/definitions/PredecirSalida",
+      "description": "Lo propio de `tipo = \"predecir_salida\"`."
+    },
+    "revision": {
+      "default": 1,
+      "description": "Se sube cuando cambia algo que afecta a la respuesta.",
+      "format": "uint32",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "senalar": {
+      "$ref": "#/definitions/Senalar",
+      "description": "Lo propio de `tipo = \"senalar\"`."
+    },
+    "tiempo_estimado": {
+      "description": "Segundos que se calcula que tarda. Lo usan las estadísticas.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "tipo": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/TipoReto"
+        }
+      ],
+      "description": "El tipo de reto. Exige la tabla con su mismo nombre (`tipo = \"hueco\"` → `[hueco]`) y\nninguna otra tabla de tipo."
+    },
+    "titulo": {
+      "description": "Título de frase, de 3 a 48 caracteres, sin punto final.",
+      "maxLength": 48,
+      "minLength": 3,
+      "type": "string"
+    },
+    "traza": {
+      "$ref": "#/definitions/Traza",
+      "description": "Lo propio de `tipo = \"traza\"`."
+    },
+    "verificacion": {
+      "$ref": "#/definitions/Verificacion",
+      "description": "Lo que dirá `rustc` del código. `cargo xtask contenido --verificar` lo comprueba."
+    }
+  },
+  "required": [
+    "id",
+    "tipo",
+    "titulo",
+    "nivel",
+    "conceptos",
+    "estado",
+    "enunciado",
+    "libro",
+    "explicacion",
+    "pistas"
+  ],
+  "title": "Reto de Revientacajas",
+  "type": "object"
+}

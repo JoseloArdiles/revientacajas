@@ -1,0 +1,80 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.55"
+tipo = "predecir_salida"
+titulo = "La taquilla gemela"
+nivel = "N1"
+conceptos = ["C05.7"]
+estado = "borrador"
+enunciado = "¿Qué aparece en la pantalla?"
+codigo = '''
+fn main() {
+    let mut original = String::from("ron");
+    let gemela = original.clone();
+    original.push_str(" añejo");
+    println!("{original}");
+    println!("{gemela}");
+}
+'''
+libro = "4.1"
+explicacion = """
+`clone()` encarga una **taquilla gemela** con su propia llave y una copia de las letras. Lo que
+se añade después a `original` (línea 4) entra solo en su taquilla: `gemela` sigue con «ron».
+"""
+
+# Con código en la chuleta se usa la forma [[pistas]]: también se compila y se ejecuta.
+[[pistas]]
+herramienta = "estetoscopio"
+texto = "Tras la línea 3, ¿cuántas taquillas hay? ¿Comparten las letras?"
+
+[[pistas]]
+herramienta = "rayos_x"
+texto = "La línea 4 cambia una sola variable. ¿Cuál?"
+lineas = [3, 4]
+
+[[pistas]]
+herramienta = "chuleta"
+texto = "Un caso parecido, ya resuelto:"
+codigo = '''
+fn main() {
+    let mut nota = String::from("sal");
+    let copia = nota.clone();
+    nota.push('!');
+    println!("{copia}");
+}
+'''
+salida = '''
+sal
+'''
+
+[verificacion]
+resultado = "compila"
+salida = '''
+ron añejo
+ron
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+ron añejo
+ron añejo
+'''
+malentendido = "clonar-comparte"
+feedback = "Tiene lógica si la gemela mirara la misma taquilla. Pero `clone()` hace una taquilla nueva: lo que se añade a una no llega a la otra."
+
+[[predecir_salida.candidatas]]
+salida = '''
+ron
+ron
+'''
+malentendido = "push-str-no-cambia"
+feedback = "`push_str` sí cambia la taquilla de `original`, que es `mut`. La que no cambia es la gemela."
+
+[porque]
+razones = [
+    { texto = "`clone()` encarga una taquilla gemela: cambiar una no toca la otra", correcta = true },
+    { texto = "La gemela mira la misma taquilla que el original", malentendido = "clonar-comparte" },
+    { texto = "`push_str` crea un `String` nuevo y deja el original igual", malentendido = "push-str-no-cambia" },
+]

@@ -30,7 +30,12 @@ pub fn compilar(rustc: &Rustc, codigo: &str) -> Result<Compilado, String> {
         .prefix("revientacajas-taller-")
         .tempdir()
         .map_err(|e| format!("No se pudo crear la carpeta temporal: {e}"))?;
-    let fuente = carpeta.path().join("main.rs");
+    // `src/main.rs`, como en un proyecto de Cargo: así los mensajes dicen `--> src/main.rs:5:16`
+    // y los pánicos `panicked at src/main.rs:5:18`, igual que en la terminal del jugador (6.8.3).
+    let carpeta_src = carpeta.path().join("src");
+    std::fs::create_dir(&carpeta_src)
+        .map_err(|e| format!("No se pudo crear la carpeta del código: {e}"))?;
+    let fuente = carpeta_src.join("main.rs");
     let salida = carpeta.path().join("golpe.wasm");
     std::fs::write(&fuente, codigo).map_err(|e| format!("No se pudo escribir el código: {e}"))?;
 
@@ -53,7 +58,7 @@ pub fn compilar(rustc: &Rustc, codigo: &str) -> Result<Compilado, String> {
             "debug-assertions=on",
             "-C",
             "overflow-checks=on",
-            "main.rs",
+            "src/main.rs",
             "-o",
             "golpe.wasm",
         ])
@@ -188,13 +193,18 @@ fn leer_diagnosticos(stderr: &str) -> Vec<Diagnostico> {
         .collect()
 }
 
-/// Las líneas de las marcas secundarias que están en `main.rs` (las de las macros de la biblioteca
-/// estándar apuntan a otros archivos y no cuentan).
+/// Las líneas de las marcas secundarias que están en el código del jugador, `src/main.rs` (las de
+/// las macros de la biblioteca estándar apuntan a otros archivos y no cuentan). Se aceptan las dos
+/// barras porque en Windows `rustc` puede escribir `src\main.rs`.
 fn relacionadas(marcas: &[serde_json::Value], principal: Option<u32>) -> Vec<u32> {
     let mut lineas: Vec<u32> = marcas
         .iter()
         .filter(|s| s.get("is_primary") != Some(&true.into()))
-        .filter(|s| s.get("file_name").and_then(|f| f.as_str()) == Some("main.rs"))
+        .filter(|s| {
+            s.get("file_name")
+                .and_then(|f| f.as_str())
+                .is_some_and(|f| f.replace('\\', "/") == "src/main.rs")
+        })
         .filter_map(|s| s.get("line_start").and_then(|l| l.as_u64()))
         .map(|l| l as u32)
         .filter(|&l| Some(l) != principal)

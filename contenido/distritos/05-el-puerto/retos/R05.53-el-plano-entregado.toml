@@ -1,0 +1,61 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.53"
+tipo = "compila"
+titulo = "El plano entregado"
+nivel = "N2"
+conceptos = ["C05.4", "C05.3"]
+estado = "borrador"
+enunciado = "¿Compila este programa?"
+codigo = '''
+fn main() {
+    let plano = String::from("muelle 3");
+    let copia = plano;
+    println!("{plano} y {copia}");
+}
+'''
+libro = "4.1"
+explicacion = """
+`let copia = plano;` no fotocopia el texto: **entrega la llave** de la taquilla a `copia`
+([[mover]]). Desde la línea 3, `plano` tiene el gancho vacío, y en la línea 4 se intenta abrir
+con él: artículo E0382. Con un número sí funcionaría, porque los enteros se fotocopian.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Esto va de **mover**: ¿qué le pasa a la llave de `plano` en la línea 3?" },
+    { herramienta = "rayos_x", texto = "Sigue a `plano`: ¿quién es su dueño después de la línea 3? ¿Quién lo usa en la 4?", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "Con números sí compila: tras `let a = 5; let b = a;` se pueden usar `a` y `b`, porque los enteros se fotocopian." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 4 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`plano` entregó su llave a `copia` en la línea 3"
+correcto = true
+
+[[compila.motivos]]
+texto = "Un `String` no se puede imprimir dos veces en la misma línea"
+malentendido = "imprimir-consume"
+feedback = "Tiene sentido si imprimir gastara el texto, pero `println!` solo lo mira. El problema es de quién es la llave."
+
+[[compila.motivos]]
+texto = "Falta `mut` en `let plano`"
+malentendido = "mut-para-mover"
+feedback = "`mut` deja cambiar lo que hay dentro, y aquí nadie lo cambia. Mover la llave no necesita `mut`."
+
+[[compila.salidas]]
+salida = '''
+muelle 3 y muelle 3
+'''
+malentendido = "mover-copia"
+feedback = "Tiene lógica: con números se haría una fotocopia. Un `String` no se fotocopia solo: su llave pasa a `copia`."
+
+[[compila.salidas]]
+salida = '''
+ y muelle 3
+'''
+malentendido = "mover-vacia-el-original"
+feedback = "Mover no deja un texto vacío en `plano`: lo deja sin llave. Por eso el Escribano ni siquiera deja ejecutar."

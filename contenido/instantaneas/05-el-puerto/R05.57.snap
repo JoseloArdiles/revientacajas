@@ -1,0 +1,371 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R05.57. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/05-el-puerto/retos/R05.57-el-manifiesto-del-barco.toml
+---
+{
+  "reto": "R05.57",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "fila muelle tipo &str",
+      "compila": true
+    },
+    {
+      "nombre": "fila muelle tipo String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 26,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:26\n  |\n2 |     let muelle: String = \"Muelle 3\";\n  |                 ------   ^^^^^^^^^^ expected `String`, found `&str`\n  |                 |\n  |                 expected due to this\n  |\nhelp: try using a conversion method\n  |\n2 |     let muelle: String = \"Muelle 3\".to_string();\n  |                                    ++++++++++++"
+        }
+      ]
+    },
+    {
+      "nombre": "fila muelle tipo char",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 24,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:24\n  |\n2 |     let muelle: char = \"Muelle 3\";\n  |                 ----   ^^^^^^^^^^ expected `char`, found `&str`\n  |                 |\n  |                 expected due to this"
+        }
+      ]
+    },
+    {
+      "nombre": "fila muelle tipo u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 23,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:23\n  |\n2 |     let muelle: u32 = \"Muelle 3\";\n  |                 ---   ^^^^^^^^^^ expected `u32`, found `&str`\n  |                 |\n  |                 expected due to this"
+        }
+      ]
+    },
+    {
+      "nombre": "fila muelle tipo i32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 23,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:23\n  |\n2 |     let muelle: i32 = \"Muelle 3\";\n  |                 ---   ^^^^^^^^^^ expected `i32`, found `&str`\n  |                 |\n  |                 expected due to this"
+        }
+      ]
+    },
+    {
+      "nombre": "fila muelle tipo bool",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 24,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:24\n  |\n2 |     let muelle: bool = \"Muelle 3\";\n  |                 ----   ^^^^^^^^^^ expected `bool`, found `&str`\n  |                 |\n  |                 expected due to this"
+        }
+      ]
+    },
+    {
+      "nombre": "fila lista_de_carga tipo &str",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 32,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:32\n  |\n2 |     let lista_de_carga: &str = String::from(\"sal\");\n  |                         ----   ^^^^^^^^^^^^^^^^^^^ expected `&str`, found `String`\n  |                         |\n  |                         expected due to this\n  |\nhelp: consider borrowing here\n  |\n2 |     let lista_de_carga: &str = &String::from(\"sal\");\n  |                                +"
+        }
+      ]
+    },
+    {
+      "nombre": "fila lista_de_carga tipo String",
+      "compila": true
+    },
+    {
+      "nombre": "fila lista_de_carga tipo char",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 32,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:32\n  |\n2 |     let lista_de_carga: char = String::from(\"sal\");\n  |                         ----   ^^^^^^^^^^^^^^^^^^^ expected `char`, found `String`\n  |                         |\n  |                         expected due to this"
+        }
+      ]
+    },
+    {
+      "nombre": "fila lista_de_carga tipo u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 31,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:31\n  |\n2 |     let lista_de_carga: u32 = String::from(\"sal\");\n  |                         ---   ^^^^^^^^^^^^^^^^^^^ expected `u32`, found `String`\n  |                         |\n  |                         expected due to this"
+        }
+      ]
+    },
+    {
+      "nombre": "fila lista_de_carga tipo i32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 31,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:31\n  |\n2 |     let lista_de_carga: i32 = String::from(\"sal\");\n  |                         ---   ^^^^^^^^^^^^^^^^^^^ expected `i32`, found `String`\n  |                         |\n  |                         expected due to this"
+        }
+      ]
+    },
+    {
+      "nombre": "fila lista_de_carga tipo bool",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 32,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:32\n  |\n2 |     let lista_de_carga: bool = String::from(\"sal\");\n  |                         ----   ^^^^^^^^^^^^^^^^^^^ expected `bool`, found `String`\n  |                         |\n  |                         expected due to this"
+        }
+      ]
+    },
+    {
+      "nombre": "fila inicial tipo &str",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:25\n  |\n2 |     let inicial: &str = 'N';\n  |                  ----   ^^^ expected `&str`, found `char`\n  |                  |\n  |                  expected due to this\n  |\nhelp: if you meant to write a string literal, use double quotes\n  |\n2 -     let inicial: &str = 'N';\n2 +     let inicial: &str = \"N\";\n  |"
+        }
+      ]
+    },
+    {
+      "nombre": "fila inicial tipo String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 27,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:27\n  |\n2 |     let inicial: String = 'N';\n  |                  ------   ^^^ expected `String`, found `char`\n  |                  |\n  |                  expected due to this\n  |\nhelp: try using a conversion method\n  |\n2 |     let inicial: String = 'N'.to_string();\n  |                              ++++++++++++"
+        }
+      ]
+    },
+    {
+      "nombre": "fila inicial tipo char",
+      "compila": true
+    },
+    {
+      "nombre": "fila inicial tipo u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 24,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:24\n  |\n2 |     let inicial: u32 = 'N';\n  |                  ---   ^^^ expected `u32`, found `char`\n  |                  |\n  |                  expected due to this\n  |\nhelp: you can cast a `char` to a `u32`, since a `char` always occupies 4 bytes\n  |\n2 |     let inicial: u32 = 'N' as u32;\n  |                            ++++++"
+        }
+      ]
+    },
+    {
+      "nombre": "fila inicial tipo i32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 24,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:24\n  |\n2 |     let inicial: i32 = 'N';\n  |                  ---   ^^^ expected `i32`, found `char`\n  |                  |\n  |                  expected due to this\n  |\nhelp: you can cast a `char` to an `i32`, since a `char` always occupies 4 bytes\n  |\n2 |     let inicial: i32 = 'N' as i32;\n  |                            ++++++"
+        }
+      ]
+    },
+    {
+      "nombre": "fila inicial tipo bool",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:25\n  |\n2 |     let inicial: bool = 'N';\n  |                  ----   ^^^ expected `bool`, found `char`\n  |                  |\n  |                  expected due to this"
+        }
+      ]
+    },
+    {
+      "nombre": "fila cajas tipo &str",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 23,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:23\n  |\n2 |     let cajas: &str = 40;\n  |                ----   ^^ expected `&str`, found integer\n  |                |\n  |                expected due to this"
+        }
+      ]
+    },
+    {
+      "nombre": "fila cajas tipo String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:25\n  |\n2 |     let cajas: String = 40;\n  |                ------   ^^ expected `String`, found integer\n  |                |\n  |                expected due to this\n  |\nhelp: try using a conversion method\n  |\n2 |     let cajas: String = 40.to_string();\n  |                           ++++++++++++"
+        }
+      ]
+    },
+    {
+      "nombre": "fila cajas tipo char",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 23,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:23\n  |\n2 |     let cajas: char = 40;\n  |                ----   ^^ expected `char`, found `u8`\n  |                |\n  |                expected due to this"
+        }
+      ]
+    },
+    {
+      "nombre": "fila cajas tipo u32",
+      "compila": true
+    },
+    {
+      "nombre": "fila cajas tipo i32",
+      "compila": true
+    },
+    {
+      "nombre": "fila cajas tipo bool",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 23,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:23\n  |\n2 |     let cajas: bool = 40;\n  |                ----   ^^ expected `bool`, found integer\n  |                |\n  |                expected due to this"
+        }
+      ]
+    },
+    {
+      "nombre": "fila atracado tipo &str",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 26,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:26\n  |\n2 |     let atracado: &str = true;\n  |                   ----   ^^^^ expected `&str`, found `bool`\n  |                   |\n  |                   expected due to this"
+        }
+      ]
+    },
+    {
+      "nombre": "fila atracado tipo String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 28,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:28\n  |\n2 |     let atracado: String = true;\n  |                   ------   ^^^^ expected `String`, found `bool`\n  |                   |\n  |                   expected due to this\n  |\nhelp: try using a conversion method\n  |\n2 |     let atracado: String = true.to_string();\n  |                                ++++++++++++"
+        }
+      ]
+    },
+    {
+      "nombre": "fila atracado tipo char",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 26,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:26\n  |\n2 |     let atracado: char = true;\n  |                   ----   ^^^^ expected `char`, found `bool`\n  |                   |\n  |                   expected due to this"
+        }
+      ]
+    },
+    {
+      "nombre": "fila atracado tipo u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:25\n  |\n2 |     let atracado: u32 = true;\n  |                   ---   ^^^^ expected `u32`, found `bool`\n  |                   |\n  |                   expected due to this"
+        }
+      ]
+    },
+    {
+      "nombre": "fila atracado tipo i32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:25\n  |\n2 |     let atracado: i32 = true;\n  |                   ---   ^^^^ expected `i32`, found `bool`\n  |                   |\n  |                   expected due to this"
+        }
+      ]
+    },
+    {
+      "nombre": "fila atracado tipo bool",
+      "compila": true
+    }
+  ]
+}
