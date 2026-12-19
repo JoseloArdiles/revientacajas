@@ -6,9 +6,13 @@
 
 use rustc_lexer::{FrontmatterAllowed, TokenKind, tokenize};
 
-/// Límites del canon (d.17).
+use crate::compilar::Archivo;
+
+/// Límites del canon (d.17), para todo el código del jugador junto (todos sus archivos).
 pub const MAX_BYTES: usize = 16 * 1024;
 pub const MAX_LINEAS: usize = 400;
+/// Hasta 6 archivos si el reto los admite (tabla de 6.10.5).
+pub const MAX_ARCHIVOS: usize = 6;
 
 /// Macros que leen archivos o variables al compilar, o meten ensamblador.
 const MACROS_PROHIBIDAS: &[&str] = &[
@@ -44,21 +48,69 @@ struct Ficha<'a> {
 }
 
 /// Devuelve `Err` con un mensaje en español si el código no se puede compilar en el taller.
+/// Un solo archivo: `mod nombre;` sin cuerpo se rechaza siempre.
 pub fn revisar(codigo: &str) -> Result<(), String> {
-    if codigo.len() > MAX_BYTES {
+    revisar_tamano(codigo.len(), codigo.lines().count())?;
+    revisar_fichas(codigo, &[])
+}
+
+/// Revisa un proyecto de varios archivos (`[[archivo]]`, K82). Los límites de tamaño cuentan para
+/// todos juntos, y `mod banda;` sin cuerpo solo se admite si `src/banda.rs` es uno de los archivos.
+/// Los mensajes de un archivo que no sea `src/main.rs` empiezan por su ruta.
+pub fn revisar_archivos(archivos: &[Archivo]) -> Result<(), String> {
+    if archivos.len() > MAX_ARCHIVOS {
+        return Err(format!(
+            "Tu código tiene {} archivos y el taller admite hasta {MAX_ARCHIVOS}.",
+            archivos.len()
+        ));
+    }
+    if let Some(malo) = archivos.iter().find(|a| a.modulo().is_none()) {
+        return Err(format!(
+            "El archivo «{}» no vale: los archivos van en src/ y se llaman como un módulo de \
+             Rust, por ejemplo src/banda.rs.",
+            malo.ruta
+        ));
+    }
+    revisar_tamano(
+        archivos.iter().map(|a| a.codigo.len()).sum(),
+        archivos.iter().map(|a| a.codigo.lines().count()).sum(),
+    )?;
+    // Los módulos que pueden ir sin cuerpo: los archivos del jugador que no son raíz de un crate.
+    let modulos: Vec<&str> = archivos
+        .iter()
+        .filter_map(Archivo::modulo)
+        .filter(|m| *m != "main" && *m != "lib")
+        .collect();
+    for archivo in archivos {
+        revisar_fichas(&archivo.codigo, &modulos).map_err(|motivo| {
+            if archivo.ruta == "src/main.rs" {
+                motivo
+            } else {
+                format!("{}: {motivo}", archivo.ruta)
+            }
+        })?;
+    }
+    Ok(())
+}
+
+fn revisar_tamano(bytes: usize, lineas: usize) -> Result<(), String> {
+    if bytes > MAX_BYTES {
         return Err(format!(
             "Tu código ocupa {} KB y el taller admite hasta {} KB.",
-            codigo.len() / 1024,
+            bytes / 1024,
             MAX_BYTES / 1024
         ));
     }
-    let lineas = codigo.lines().count();
     if lineas > MAX_LINEAS {
         return Err(format!(
             "Tu código tiene {lineas} líneas y el taller admite hasta {MAX_LINEAS}."
         ));
     }
+    Ok(())
+}
 
+/// Lo que se mira ficha a ficha. `modulos`: los nombres que admiten `mod nombre;` sin cuerpo.
+fn revisar_fichas(codigo: &str, modulos: &[&str]) -> Result<(), String> {
     let fichas = fichas_utiles(codigo);
     for (i, ficha) in fichas.iter().enumerate() {
         let siguiente = fichas.get(i + 1);
@@ -95,10 +147,26 @@ pub fn revisar(codigo: &str) -> Result<(), String> {
                 && let (Some(modulo), Some(despues)) = (siguiente, fichas.get(i + 2))
                 && despues.tipo == TokenKind::Semi
             {
+                // `mod banda;` hace que rustc lea `banda.rs`. Solo vale si es uno de los
+                // archivos del reto, que el taller ha copiado en su carpeta temporal.
+                let nombre_modulo = nombre_ident(modulo).unwrap_or(modulo.texto);
+                if modulos.contains(&nombre_modulo) {
+                    continue;
+                }
+                if modulos.is_empty() {
+                    return Err(format!(
+                        "Línea {}: `mod {nombre_modulo};` buscaría otro archivo en el disco. \
+                         Escribe el módulo con su cuerpo: `mod {nombre_modulo} {{ ... }}`.",
+                        ficha.linea
+                    ));
+                }
+                let lista: Vec<String> = modulos.iter().map(|m| format!("{m}.rs")).collect();
                 return Err(format!(
-                    "Línea {}: `mod {};` buscaría otro archivo en el disco. Escribe el módulo \
-                     con su cuerpo: `mod {} {{ ... }}`.",
-                    ficha.linea, modulo.texto, modulo.texto
+                    "Línea {}: `mod {nombre_modulo};` necesita el archivo `{nombre_modulo}.rs`, y \
+                     este reto no lo tiene. Sus archivos son {}. Usa uno de ellos o escribe el \
+                     módulo con su cuerpo: `mod {nombre_modulo} {{ ... }}`.",
+                    ficha.linea,
+                    lista.join(", ")
                 ));
             }
         }
@@ -275,6 +343,54 @@ mod pruebas {
         rechaza("fn main() { println!(\"{} ok\", __arnes::FICHA); }");
         rechaza("mod banda;\nfn main() {}");
         acepta("mod banda { pub fn f() {} }\nfn main() { banda::f(); }");
+    }
+
+    #[test]
+    fn varios_archivos_admiten_mod_solo_si_el_archivo_es_del_reto() {
+        use super::revisar_archivos;
+        use crate::compilar::Archivo;
+        let main = "mod banda;\nmod tienda;\nfn main() { banda::f(); tienda::g(); }\n";
+        let archivos = vec![
+            Archivo::new("src/main.rs", main),
+            Archivo::new("src/banda.rs", "pub fn f() {}\n"),
+            Archivo::new("src/tienda.rs", "pub fn g() {}\n"),
+        ];
+        assert_eq!(revisar_archivos(&archivos), Ok(()));
+
+        let mut con_otro = archivos.clone();
+        con_otro[0].codigo = format!("mod otro;\n{main}");
+        let motivo = revisar_archivos(&con_otro).unwrap_err();
+        assert!(motivo.contains("`otro.rs`"), "{motivo}");
+        assert!(motivo.contains("banda.rs, tienda.rs"), "{motivo}");
+
+        // Un archivo que no es del reto también se revisa, y su mensaje dice cuál es.
+        let mut malo = archivos.clone();
+        malo[1].codigo = "pub fn f() { unsafe {} }\n".into();
+        let motivo = revisar_archivos(&malo).unwrap_err();
+        assert!(motivo.starts_with("src/banda.rs: Línea 1"), "{motivo}");
+
+        // Rutas que saldrían de la carpeta del reto.
+        for ruta in [
+            "src/../x.rs",
+            "src/a/b.rs",
+            "C:/Windows/win.rs",
+            "src/1.rs",
+            "banda.rs",
+        ] {
+            let mut raro = archivos.clone();
+            raro.push(Archivo::new(ruta, ""));
+            assert!(revisar_archivos(&raro).is_err(), "{ruta}");
+        }
+
+        // Los límites cuentan para todos los archivos juntos.
+        let mut largo = archivos.clone();
+        largo[1].codigo = "// x\n".repeat(200);
+        largo[2].codigo = "// x\n".repeat(200);
+        assert!(revisar_archivos(&largo).is_err());
+        let siete: Vec<Archivo> = (0..7)
+            .map(|i| Archivo::new(format!("src/m{i}.rs"), ""))
+            .collect();
+        assert!(revisar_archivos(&siete).is_err());
     }
 
     #[test]

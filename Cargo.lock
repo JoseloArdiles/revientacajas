@@ -3802,9 +3802,11 @@ dependencies = [
 name = "taller"
 version = "0.0.1"
 dependencies = [
+ "proc-macro2",
  "ra-ap-rustc_lexer",
  "serde",
  "serde_json",
+ "syn 3.0.10",
  "tempfile",
  "wasmtime",
  "wasmtime-wasi",

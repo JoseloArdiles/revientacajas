@@ -12,15 +12,27 @@
 //!    memoria, procesos y tiempo.
 //! 3. **Ejecución** ([`ejecutar`]): una instancia nueva de wasmtime por prueba, con tiempo,
 //!    memoria y salida limitados. Así un pánico en la prueba 3 no oculta la 4.
+//!
+//! Además (*spike* S10):
+//!
+//! - [`propias`]: el arnés propio para las pruebas `#[test]` que escribe el jugador, sin libtest.
+//! - [`ejecutar::Capacidades`]: la carpeta de solo lectura y las variables de la fase 5.
+//! - [`cerradura`]: «tu cerradura» como módulo WASM al que el juego habla por tuberías (fase 6).
+//! - [`azar`]: la copia de una etapa con `rand` que compila sin Cargo.
+//! - [`compilar::compilar_archivos`]: varios archivos, y biblioteca más binario.
 
 pub mod arnes;
+pub mod azar;
+pub mod cerradura;
 pub mod compilar;
 pub mod ejecutar;
 pub mod estado;
 pub mod informe;
 pub mod prefiltro;
+pub mod propias;
 
-pub use ejecutar::{Ejecucion, FinPrograma};
+pub use compilar::{Archivo, Opciones};
+pub use ejecutar::{Capacidades, Ejecucion, FinPrograma};
 pub use estado::{EstadoTaller, Rustc, buscar_rustc};
 pub use informe::{Diagnostico, InformeTaller, Prueba, ResultadoPrueba};
 

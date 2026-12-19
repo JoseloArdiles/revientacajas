@@ -1,0 +1,32 @@
+<!--
+  Prueba del spike S10 en Windows Sandbox (plan maestro 6.13). Copia este archivo como
+  prueba-s10.wsb, cambia RUTA por una carpeta tuya FUERA de AppData (por ejemplo
+  C:\Users\tu\sandbox-s10), crea RUTA\entrada y RUTA\resultados, y pon en RUTA\entrada
+  prueba-s10.ps1 y prueba_sandbox_s10.exe compilado con CRT estático (un Windows limpio no trae
+  VCRUNTIME140.dll). Las órdenes para compilarlo están al principio de
+  crates/taller/examples/prueba_sandbox_s10.rs (aquí no se pueden copiar: un comentario de XML no
+  admite dos guiones seguidos, y con ellos Windows Sandbox no arranca).
+  Después, doble clic en prueba-s10.wsb. Los resultados quedan en RUTA\resultados
+  (informe-s10.txt) y, cuando termina, aparece RUTA\resultados\fin.txt.
+  vGPU va desactivado: con él, en este equipo la sesión se cortaba con el error 0x80072746.
+-->
+<Configuration>
+  <vGPU>Disable</vGPU>
+  <Networking>Enable</Networking>
+  <MemoryInMB>4096</MemoryInMB>
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>RUTA\entrada</HostFolder>
+      <SandboxFolder>C:\Users\WDAGUtilityAccount\Desktop\entrada</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>RUTA\resultados</HostFolder>
+      <SandboxFolder>C:\Users\WDAGUtilityAccount\Desktop\resultados</SandboxFolder>
+      <ReadOnly>false</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+  <LogonCommand>
+    <Command>powershell.exe -ExecutionPolicy Bypass -File C:\Users\WDAGUtilityAccount\Desktop\entrada\prueba-s10.ps1</Command>
+  </LogonCommand>
+</Configuration>

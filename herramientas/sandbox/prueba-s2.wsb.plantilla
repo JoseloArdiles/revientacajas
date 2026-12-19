@@ -2,9 +2,9 @@
   Prueba del spike S2 en Windows Sandbox (plan maestro 6.13). Copia este archivo como
   prueba-s2.wsb, cambia RUTA por una carpeta tuya FUERA de AppData (por ejemplo C:\Users\tu\sandbox-s2)
   y pon en RUTA\entrada: prueba-s2.ps1, el instalador de la app (target\release\bundle\nsis\*setup.exe)
-  y prueba_sandbox.exe compilado con CRT estático:
-    $env:RUSTFLAGS="-C target-feature=+crt-static"
-    cargo build --release -p taller --example prueba_sandbox --target x86_64-pc-windows-msvc
+  y prueba_sandbox.exe compilado con CRT estático (las órdenes están al principio de
+  crates/taller/examples/prueba_sandbox.rs: aquí no se pueden copiar, porque un comentario de XML
+  no admite dos guiones seguidos y con ellos Windows Sandbox no arranca).
   Después, doble clic en prueba-s2.wsb. Los resultados quedan en RUTA\resultados.
   vGPU va desactivado: con él, en este equipo la sesión se cortaba con el error 0x80072746.
 -->

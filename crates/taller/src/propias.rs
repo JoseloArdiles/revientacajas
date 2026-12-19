@@ -1,0 +1,717 @@
+//! El arnés propio para las pruebas `#[test]` que escribe el jugador (plan 6.10.4), **sin libtest**.
+//!
+//! ¿Por qué no libtest? Porque en `wasm32-wasip1` marca como **ignoradas** las pruebas con
+//! `should_panic`: allí un pánico aborta el programa entero y libtest no puede atraparlo. Una prueba
+//! correcta del jugador saldría «ignorada» y no cazaría ninguna chapuza. Así que el taller hace lo
+//! mismo que libtest, a su manera:
+//!
+//! 1. `syn` lee el código y encuentra las funciones `#[test]` (en la raíz o en módulos con cuerpo,
+//!    como el típico `#[cfg(test)] mod tests`), con su `#[should_panic]` o
+//!    `#[should_panic(expected = "...")]` y su `#[ignore]`.
+//! 2. Esos atributos se **borran con espacios**, carácter a carácter. Ninguna línea ni columna se
+//!    mueve, así que los errores y los pánicos señalan el sitio exacto del código del jugador. Sin
+//!    `#[test]`, la función ya no desaparece al compilar (sin `--test`, `rustc` las quita).
+//! 3. Antes de la llave que cierra cada módulo con pruebas, **en la misma línea**, se añade una
+//!    función puente `pub(crate) fn __arnes_prueba_N()` que llama a la prueba. Hace falta porque las
+//!    pruebas son privadas de su módulo y el `main` del arnés está fuera.
+//! 4. Detrás de todo va un `main` que elige la prueba por número, igual que el arnés de los retos.
+//! 5. Se compila con `--cfg test` (los `#[cfg(test)]` existen) y cada prueba corre en su propia
+//!    instancia de wasmtime: un pánico en una no oculta las demás.
+//!
+//! Una prueba `should_panic` pasa si la instancia acaba en pánico y el mensaje contiene `expected`.
+//! El arnés distingue los tres casos que pide el plan: pánico esperado (pasa), pánico con otro
+//! mensaje y ausencia de pánico (fallan, cada una con su explicación).
+
+use std::ops::Range;
+use std::time::Instant;
+
+use serde::{Deserialize, Serialize};
+use syn::{Attribute, Item, Meta};
+
+use crate::compilar::{Archivo, Opciones, compilar, compilar_archivos};
+use crate::ejecutar::Ejecutor;
+use crate::estado::Rustc;
+use crate::informe::{Diagnostico, ResultadoPrueba};
+use crate::prefiltro;
+
+/// Qué pánico espera una prueba.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "tipo", rename_all = "snake_case")]
+pub enum PanicoEsperado {
+    /// Una prueba normal: no debe entrar en pánico.
+    Ninguno,
+    /// `#[should_panic]`: vale cualquier pánico.
+    Cualquiera,
+    /// `#[should_panic(expected = "vacía")]`: el mensaje del pánico tiene que contener el texto.
+    ConMensaje { texto: String },
+}
+
+/// Una prueba `#[test]` del jugador.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PruebaPropia {
+    /// Como la llama `cargo test`: `tests::caja_vacia`.
+    pub nombre: String,
+    /// Dónde está el nombre de la función (línea y columna, desde 1).
+    pub linea: u32,
+    pub columna: u32,
+    pub panico: PanicoEsperado,
+    /// `#[ignore]`: no se ejecuta, como en `cargo test`.
+    pub ignorada: bool,
+}
+
+/// Cómo acabó una prueba del jugador.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "tipo")]
+pub enum ResultadoPropia {
+    /// Terminó sin pánico o, si lo esperaba, con el pánico esperado.
+    Pasa,
+    Ignorada,
+    /// Una prueba sin `should_panic` entró en pánico (un `assert_eq!` que no coincide, un
+    /// `unwrap` de `None`...).
+    Panico {
+        mensaje: String,
+        linea: Option<u32>,
+    },
+    /// `should_panic(expected = ...)`: hubo pánico, pero su mensaje no contiene lo esperado.
+    PanicoConOtroMensaje {
+        mensaje: String,
+        esperado: String,
+        linea: Option<u32>,
+    },
+    /// `should_panic`: la prueba terminó sin pánico.
+    SinPanico {
+        esperado: Option<String>,
+    },
+    /// La prueba devuelve `Result` y devolvió `Err(...)` (su `Debug`).
+    DevolvioError {
+        error: String,
+    },
+    /// Se cortó por tiempo, pila, memoria o salida, u otra cosa: igual que en las pruebas del reto.
+    Cortada {
+        causa: ResultadoPrueba,
+    },
+}
+
+impl ResultadoPropia {
+    pub fn pasa(&self) -> bool {
+        matches!(self, ResultadoPropia::Pasa)
+    }
+
+    /// El texto que habría escrito `cargo test` en el equipo del jugador, para enseñarlo junto a
+    /// la traducción. Comprobado con `cargo test` de Rust 1.100.0 en Windows.
+    pub fn texto_de_cargo_test(&self, prueba: &PruebaPropia) -> Option<String> {
+        match self {
+            ResultadoPropia::PanicoConOtroMensaje {
+                mensaje, esperado, ..
+            } => Some(format!(
+                "panic did not contain expected string\n      panic message: {mensaje:?}\n \
+                 expected substring: {esperado:?}"
+            )),
+            ResultadoPropia::SinPanico { .. } => Some(format!(
+                "test did not panic as expected at src/main.rs:{}:{}",
+                prueba.linea, prueba.columna
+            )),
+            ResultadoPropia::DevolvioError { error } => Some(format!("Error: {error}")),
+            _ => None,
+        }
+    }
+
+    /// La explicación en español que ve el jugador.
+    pub fn explicacion(&self, prueba: &PruebaPropia) -> String {
+        let nombre = &prueba.nombre;
+        match self {
+            ResultadoPropia::Pasa => format!("La prueba «{nombre}» pasa."),
+            ResultadoPropia::Ignorada => {
+                format!("La prueba «{nombre}» lleva `#[ignore]` y no se ha ejecutado.")
+            }
+            ResultadoPropia::Panico { mensaje, linea } => format!(
+                "La prueba «{nombre}» ha entrado en pánico{}: {mensaje}",
+                linea
+                    .map(|l| format!(" en la línea {l}"))
+                    .unwrap_or_default()
+            ),
+            ResultadoPropia::PanicoConOtroMensaje {
+                mensaje, esperado, ..
+            } => format!(
+                "La prueba «{nombre}» ha entrado en pánico, como esperabas, pero con otro \
+                 mensaje. El pánico dijo «{mensaje}» y tu prueba esperaba un mensaje que \
+                 contuviera «{esperado}». Rust lo cuenta como fallo: «el pánico no contenía el \
+                 texto esperado»."
+            ),
+            ResultadoPropia::SinPanico { esperado: None } => format!(
+                "La prueba «{nombre}» tenía que entrar en pánico (`#[should_panic]`) y ha \
+                 terminado sin pánico. Rust lo cuenta como fallo: «la prueba no entró en pánico \
+                 como se esperaba»."
+            ),
+            ResultadoPropia::SinPanico {
+                esperado: Some(esperado),
+            } => format!(
+                "La prueba «{nombre}» tenía que entrar en pánico con un mensaje que contuviera \
+                 «{esperado}» y ha terminado sin pánico. Rust lo cuenta como fallo: «la prueba no \
+                 entró en pánico como se esperaba»."
+            ),
+            ResultadoPropia::DevolvioError { error } => {
+                format!("La prueba «{nombre}» ha devuelto un error: {error}")
+            }
+            ResultadoPropia::Cortada { causa } => match causa {
+                ResultadoPrueba::SinTiempo { .. } => format!(
+                    "Tu programa lleva 2 segundos en la prueba «{nombre}» y lo hemos parado."
+                ),
+                ResultadoPrueba::PilaAgotada => {
+                    format!("Tu programa se ha quedado sin pila en la prueba «{nombre}».")
+                }
+                ResultadoPrueba::SinMemoria => {
+                    format!("Tu programa ha intentado usar más de 64 MB en la prueba «{nombre}».")
+                }
+                ResultadoPrueba::SalidaDemasiadoLarga { .. } => {
+                    format!("Tu programa ha escrito más de 64 KB en la prueba «{nombre}».")
+                }
+                otro => format!("La prueba «{nombre}» ha terminado de forma rara: {otro:?}"),
+            },
+        }
+    }
+}
+
+/// El código listo para compilar y las pruebas que encontró `syn`, en el orden del código.
+#[derive(Debug, Clone)]
+pub struct Preparado {
+    pub codigo: String,
+    pub pruebas: Vec<PruebaPropia>,
+    pub ficha: String,
+}
+
+/// Lo que devuelve el taller al probar las pruebas del jugador.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct InformePropias {
+    pub compila: bool,
+    pub rechazo: Option<String>,
+    pub error: Option<String>,
+    pub diagnosticos: Vec<Diagnostico>,
+    pub pruebas: Vec<(PruebaPropia, ResultadoPropia)>,
+    pub ms_compilacion: u64,
+    pub ms_total: u64,
+}
+
+impl InformePropias {
+    fn vacio() -> InformePropias {
+        InformePropias {
+            compila: false,
+            rechazo: None,
+            error: None,
+            diagnosticos: Vec::new(),
+            pruebas: Vec::new(),
+            ms_compilacion: 0,
+            ms_total: 0,
+        }
+    }
+}
+
+/// Una prueba encontrada, con lo que hace falta para llamarla.
+struct Encontrada {
+    prueba: PruebaPropia,
+    /// Los módulos desde la raíz: `["tests"]`.
+    ruta: Vec<String>,
+    funcion: String,
+}
+
+/// Un cambio en un trozo del código del jugador.
+enum Cambio {
+    /// Cada carácter se cambia por un espacio, salvo los saltos de línea: así no se mueve ninguna
+    /// línea ni columna (rustc cuenta las columnas en caracteres, no en bytes).
+    Borrar,
+    /// Se pone este texto en lugar del trozo (o en ese punto, si el trozo está vacío).
+    Poner(String),
+}
+
+/// Lo que se va recogiendo al recorrer el código.
+#[derive(Default)]
+struct Recorrido {
+    encontradas: Vec<Encontrada>,
+    /// Trozos del código que se cambian: atributos por espacios, `main` por `_ain`...
+    cambios: Vec<(Range<usize>, Cambio)>,
+    /// Cada módulo con cuerpo: su ruta y el byte de la llave que lo cierra.
+    modulos: Vec<(Vec<String>, usize)>,
+}
+
+/// Lee las pruebas del código del jugador y prepara el programa del arnés. `Err` con el mensaje de
+/// `syn` si el código no se puede leer (está a medio escribir).
+pub fn preparar(codigo: &str) -> Result<Preparado, String> {
+    // `syn` no admite la marca BOM ni la línea `#!` del principio: se salta y se suma al final.
+    let mut inicio = 0;
+    if codigo.starts_with('\u{feff}') {
+        inicio = '\u{feff}'.len_utf8();
+    }
+    let resto = &codigo[inicio..];
+    if resto.starts_with("#!") && !resto[2..].trim_start().starts_with('[') {
+        inicio += resto.find('\n').unwrap_or(resto.len());
+    }
+    let archivo = syn::parse_str::<syn::File>(&codigo[inicio..]);
+    let mut recorrido = Recorrido::default();
+    let leido = match archivo {
+        Ok(archivo) => {
+            recorrer(&archivo.items, &mut Vec::new(), &mut recorrido);
+            Ok(())
+        }
+        Err(error) => {
+            let lugar = error.span().start();
+            Err(format!(
+                "Línea {}, columna {}: {error}",
+                lugar.line,
+                lugar.column + 1
+            ))
+        }
+    };
+    // `syn` guarda una copia de cada texto que lee para poder dar líneas y columnas. En una app que
+    // está abierta horas, hay que soltarla al terminar (y ya no se puede preguntar por ningún
+    // `Span`: por eso todo lo de arriba guarda números, no `Span`).
+    proc_macro2::extra::invalidate_current_thread_spans();
+    leido?;
+    let desplazar = |r: Range<usize>| r.start + inicio..r.end + inicio;
+
+    // Las funciones puente, antes de la llave que cierra cada módulo de la ruta de cada prueba.
+    for (n, encontrada) in recorrido.encontradas.iter().enumerate() {
+        for profundidad in 1..=encontrada.ruta.len() {
+            let ruta = &encontrada.ruta[..profundidad];
+            let Some((_, cierre)) = recorrido.modulos.iter().find(|(r, _)| r == ruta) else {
+                continue;
+            };
+            let llamada = if profundidad == encontrada.ruta.len() {
+                format!("crate::__arnes::terminar({}())", encontrada.funcion)
+            } else {
+                format!("{}::__arnes_prueba_{n}()", encontrada.ruta[profundidad])
+            };
+            recorrido.cambios.push((
+                *cierre..*cierre,
+                Cambio::Poner(format!(
+                    " pub(crate) fn __arnes_prueba_{n}() {{ {llamada} }} "
+                )),
+            ));
+        }
+    }
+
+    let mut cambios: Vec<(Range<usize>, Cambio)> = recorrido
+        .cambios
+        .into_iter()
+        .map(|(r, cambio)| (desplazar(r), cambio))
+        .collect();
+    cambios.sort_by_key(|(r, _)| (r.start, r.end));
+    let mut nuevo = String::with_capacity(codigo.len() + 2048);
+    let mut posicion = 0;
+    for (rango, cambio) in cambios {
+        if rango.start < posicion {
+            continue; // No debería pasar: dos cambios sobre el mismo trozo.
+        }
+        nuevo.push_str(&codigo[posicion..rango.start]);
+        match cambio {
+            Cambio::Borrar => nuevo.extend(
+                codigo[rango.clone()]
+                    .chars()
+                    .map(|c| if c == '\n' || c == '\r' { c } else { ' ' }),
+            ),
+            Cambio::Poner(texto) => nuevo.push_str(&texto),
+        }
+        posicion = rango.end;
+    }
+    nuevo.push_str(&codigo[posicion..]);
+    if !nuevo.ends_with('\n') {
+        nuevo.push('\n');
+    }
+
+    let ficha = crate::arnes::nueva_ficha();
+    nuevo.push_str("\n// ---- arnés propio generado por el taller (el jugador no lo ve) ----\n");
+    nuevo.push_str("#[allow(dead_code)]\nmod __arnes {\n");
+    nuevo.push_str(&format!("    pub const FICHA: &str = \"{ficha}\";\n"));
+    // `Terminacion` hace lo que el `Termination` de libtest: `()` pasa y `Err(e)` falla.
+    nuevo.push_str(
+        "    pub trait Terminacion {\n\
+         \x20       fn terminar(self);\n\
+         \x20   }\n\
+         \x20   impl Terminacion for () {\n\
+         \x20       fn terminar(self) {}\n\
+         \x20   }\n\
+         \x20   impl<E: std::fmt::Debug> Terminacion for Result<(), E> {\n\
+         \x20       fn terminar(self) {\n\
+         \x20           if let Err(error) = self {\n\
+         \x20               println!(\"{FICHA} error {error:?}\");\n\
+         \x20               std::process::exit(1);\n\
+         \x20           }\n\
+         \x20       }\n\
+         \x20   }\n\
+         \x20   pub fn terminar<T: Terminacion>(resultado: T) {\n\
+         \x20       resultado.terminar()\n\
+         \x20   }\n}\n\n",
+    );
+    nuevo.push_str("fn main() {\n");
+    nuevo.push_str("    let n = std::env::args().nth(1).and_then(|a| a.parse::<usize>().ok());\n");
+    nuevo.push_str("    match n {\n");
+    for (n, encontrada) in recorrido.encontradas.iter().enumerate() {
+        let llamada = match encontrada.ruta.first() {
+            None => format!("__arnes::terminar({}())", encontrada.funcion),
+            Some(modulo) => format!("{modulo}::__arnes_prueba_{n}()"),
+        };
+        nuevo.push_str(&format!("        Some({n}) => {llamada},\n"));
+    }
+    nuevo.push_str("        _ => std::process::exit(2),\n    }\n");
+    nuevo.push_str("    println!(\"{} ok\", __arnes::FICHA);\n}\n");
+
+    Ok(Preparado {
+        codigo: nuevo,
+        pruebas: recorrido
+            .encontradas
+            .into_iter()
+            .map(|e| e.prueba)
+            .collect(),
+        ficha,
+    })
+}
+
+/// Recorre los elementos de un módulo (y de sus módulos con cuerpo) buscando pruebas.
+fn recorrer(items: &[Item], ruta: &mut Vec<String>, recorrido: &mut Recorrido) {
+    for item in items {
+        match item {
+            Item::Fn(funcion) => {
+                // El `main` del jugador se renombra a `_ain` (mismo largo: nada se mueve) porque
+                // el `main` lo pone el arnés, como hace `cargo test`. El `_` evita el aviso de
+                // función sin usar.
+                if ruta.is_empty() && funcion.sig.ident == "main" {
+                    recorrido.cambios.push((
+                        funcion.sig.ident.span().byte_range(),
+                        Cambio::Poner("_ain".into()),
+                    ));
+                }
+                if let Some(prueba) = leer_prueba(&funcion.attrs, &funcion.sig.ident, ruta) {
+                    for atributo in &funcion.attrs {
+                        if ["test", "should_panic", "ignore"]
+                            .iter()
+                            .any(|a| atributo.path().is_ident(a))
+                        {
+                            // Del `#` al `]` que cierra el atributo.
+                            let rango = atributo.pound_token.span.byte_range().start
+                                ..atributo.bracket_token.span.close().byte_range().end;
+                            recorrido.cambios.push((rango, Cambio::Borrar));
+                        }
+                    }
+                    recorrido.encontradas.push(Encontrada {
+                        prueba,
+                        ruta: ruta.clone(),
+                        funcion: funcion.sig.ident.to_string(),
+                    });
+                }
+            }
+            Item::Mod(modulo) => {
+                if let Some((llaves, contenido)) = &modulo.content {
+                    ruta.push(modulo.ident.to_string());
+                    recorrido
+                        .modulos
+                        .push((ruta.clone(), llaves.span.close().byte_range().start));
+                    recorrer(contenido, ruta, recorrido);
+                    ruta.pop();
+                }
+            }
+            _ => {}
+        }
+    }
+}
+
+/// Si la función lleva `#[test]`, la prueba con su `should_panic` y su `ignore`.
+fn leer_prueba(
+    atributos: &[Attribute],
+    nombre: &syn::Ident,
+    ruta: &[String],
+) -> Option<PruebaPropia> {
+    if !atributos.iter().any(|a| a.path().is_ident("test")) {
+        return None;
+    }
+    let mut panico = PanicoEsperado::Ninguno;
+    for atributo in atributos
+        .iter()
+        .filter(|a| a.path().is_ident("should_panic"))
+    {
+        panico = match &atributo.meta {
+            // `#[should_panic(expected = "vacía")]`
+            Meta::List(_) => {
+                let mut texto = None;
+                let _ = atributo.parse_nested_meta(|meta| {
+                    if meta.path.is_ident("expected") {
+                        let valor: syn::LitStr = meta.value()?.parse()?;
+                        texto = Some(valor.value());
+                    }
+                    Ok(())
+                });
+                match texto {
+                    Some(texto) => PanicoEsperado::ConMensaje { texto },
+                    None => PanicoEsperado::Cualquiera,
+                }
+            }
+            // `#[should_panic = "vacía"]`, la otra forma que admite Rust.
+            Meta::NameValue(valor) => match &valor.value {
+                syn::Expr::Lit(syn::ExprLit {
+                    lit: syn::Lit::Str(texto),
+                    ..
+                }) => PanicoEsperado::ConMensaje {
+                    texto: texto.value(),
+                },
+                _ => PanicoEsperado::Cualquiera,
+            },
+            Meta::Path(_) => PanicoEsperado::Cualquiera,
+        };
+    }
+    let lugar = nombre.span().start();
+    let mut completo = ruta.to_vec();
+    completo.push(nombre.to_string());
+    Some(PruebaPropia {
+        nombre: completo.join("::"),
+        linea: lugar.line as u32,
+        columna: lugar.column as u32 + 1,
+        panico,
+        ignorada: atributos.iter().any(|a| a.path().is_ident("ignore")),
+    })
+}
+
+/// Pasa las pruebas `#[test]` del jugador: prefiltro, arnés propio, compilación con `--cfg test` y
+/// una instancia de wasmtime por prueba.
+pub fn probar(rustc: &Rustc, codigo: &str) -> InformePropias {
+    let inicio = Instant::now();
+    if let Err(rechazo) = prefiltro::revisar(codigo) {
+        return InformePropias {
+            rechazo: Some(rechazo),
+            ..InformePropias::vacio()
+        };
+    }
+    let preparado = match preparar(codigo) {
+        Ok(preparado) => preparado,
+        Err(error_de_syn) => {
+            // El código no se puede leer: lo más útil es el mensaje de verdad de `rustc`.
+            return match compilar(rustc, codigo) {
+                Ok(compilado) if !compilado.compila => InformePropias {
+                    diagnosticos: compilado.diagnosticos,
+                    ms_compilacion: compilado.ms,
+                    ms_total: inicio.elapsed().as_millis() as u64,
+                    ..InformePropias::vacio()
+                },
+                Ok(_) => InformePropias {
+                    error: Some(error_de_syn),
+                    ..InformePropias::vacio()
+                },
+                Err(error) => InformePropias {
+                    error: Some(error),
+                    ..InformePropias::vacio()
+                },
+            };
+        }
+    };
+    let opciones = Opciones {
+        cfg_test: true,
+        ..Opciones::default()
+    };
+    let compilado = match compilar_archivos(
+        rustc,
+        &[Archivo::new("src/main.rs", preparado.codigo.as_str())],
+        &opciones,
+    ) {
+        Ok(compilado) => compilado,
+        Err(error) => {
+            return InformePropias {
+                error: Some(error),
+                ..InformePropias::vacio()
+            };
+        }
+    };
+    let mut informe = InformePropias {
+        compila: compilado.compila,
+        diagnosticos: compilado.diagnosticos,
+        ms_compilacion: compilado.ms,
+        ..InformePropias::vacio()
+    };
+    if !compilado.compila {
+        informe.ms_total = inicio.elapsed().as_millis() as u64;
+        return informe;
+    }
+    let ejecutor = match Ejecutor::nuevo() {
+        Ok(ejecutor) => ejecutor,
+        Err(error) => {
+            informe.error = Some(error);
+            return informe;
+        }
+    };
+    let modulo = match ejecutor.cargar(&compilado.wasm) {
+        Ok(modulo) => modulo,
+        Err(error) => {
+            informe.error = Some(error);
+            return informe;
+        }
+    };
+    informe.pruebas = preparado
+        .pruebas
+        .into_iter()
+        .enumerate()
+        .map(|(n, prueba)| {
+            let resultado = if prueba.ignorada {
+                ResultadoPropia::Ignorada
+            } else {
+                juzgar(
+                    &prueba.panico,
+                    ejecutor.ejecutar_prueba_propia(&modulo, n, &preparado.ficha),
+                )
+            };
+            (prueba, resultado)
+        })
+        .collect();
+    informe.ms_total = inicio.elapsed().as_millis() as u64;
+    informe
+}
+
+/// Decide si una prueba pasa según cómo acabó su instancia y el pánico que esperaba.
+fn juzgar(esperado: &PanicoEsperado, resultado: ResultadoPrueba) -> ResultadoPropia {
+    let texto_esperado = match esperado {
+        PanicoEsperado::ConMensaje { texto } => Some(texto.clone()),
+        _ => None,
+    };
+    match (esperado, resultado) {
+        // `ejecutar_prueba_propia` da `Falla` solo cuando la prueba devolvió `Err(...)`.
+        (_, ResultadoPrueba::Falla { obtenido, .. }) => {
+            ResultadoPropia::DevolvioError { error: obtenido }
+        }
+        (PanicoEsperado::Ninguno, ResultadoPrueba::Pasa { .. }) => ResultadoPropia::Pasa,
+        (PanicoEsperado::Ninguno, ResultadoPrueba::Panico { mensaje, linea }) => {
+            ResultadoPropia::Panico { mensaje, linea }
+        }
+        (_, ResultadoPrueba::Pasa { .. }) => ResultadoPropia::SinPanico {
+            esperado: texto_esperado,
+        },
+        (PanicoEsperado::Cualquiera, ResultadoPrueba::Panico { .. }) => ResultadoPropia::Pasa,
+        (PanicoEsperado::ConMensaje { texto }, ResultadoPrueba::Panico { mensaje, linea }) => {
+            if mensaje.contains(texto.as_str()) {
+                ResultadoPropia::Pasa
+            } else {
+                ResultadoPropia::PanicoConOtroMensaje {
+                    mensaje,
+                    esperado: texto.clone(),
+                    linea,
+                }
+            }
+        }
+        (_, causa) => ResultadoPropia::Cortada { causa },
+    }
+}
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+
+    #[test]
+    fn lee_las_pruebas_y_no_mueve_ninguna_linea() {
+        let codigo = "fn sacar(v: &mut Vec<u32>) -> u32 {\n    v.pop().expect(\"vacía\")\n}\n\n\
+                      fn main() {}\n\n\
+                      #[cfg(test)]\nmod tests {\n    use super::*;\n\n    #[test]\n    \
+                      #[should_panic(expected = \"vacía\")]\n    fn vacia() { sacar(&mut vec![]); }\n\n    \
+                      #[test] #[should_panic] fn cualquiera() {}\n\n    \
+                      #[test]\n    #[ignore]\n    fn lenta() {}\n}\n\n\
+                      #[test]\nfn en_la_raiz() -> Result<(), String> { Ok(()) }\n";
+        let preparado = preparar(codigo).unwrap();
+        let nombres: Vec<&str> = preparado
+            .pruebas
+            .iter()
+            .map(|p| p.nombre.as_str())
+            .collect();
+        assert_eq!(
+            nombres,
+            [
+                "tests::vacia",
+                "tests::cualquiera",
+                "tests::lenta",
+                "en_la_raiz"
+            ]
+        );
+        assert_eq!(
+            preparado.pruebas[0].panico,
+            PanicoEsperado::ConMensaje {
+                texto: "vacía".into()
+            }
+        );
+        assert_eq!(preparado.pruebas[0].linea, 13);
+        assert_eq!(preparado.pruebas[1].panico, PanicoEsperado::Cualquiera);
+        assert!(preparado.pruebas[2].ignorada);
+
+        // Las líneas del jugador siguen en su sitio, con sus columnas.
+        let originales: Vec<&str> = codigo.lines().collect();
+        let nuevas: Vec<&str> = preparado.codigo.lines().collect();
+        for (n, original) in originales.iter().enumerate() {
+            let nueva = nuevas[n];
+            assert!(
+                original.chars().count() <= nueva.chars().count(),
+                "línea {}",
+                n + 1
+            );
+            if !original.contains('#') && !original.contains("main") && original.trim() != "}" {
+                assert_eq!(*original, nueva, "línea {}", n + 1);
+            }
+        }
+        // Los atributos se han ido; el `main` del jugador es `_ain`.
+        let del_jugador = preparado
+            .codigo
+            .split("// ---- arnés propio")
+            .next()
+            .unwrap();
+        assert!(!del_jugador.contains("#[test]") && !del_jugador.contains("should_panic"));
+        assert!(del_jugador.contains("#[cfg(test)]"));
+        assert!(nuevas[4].starts_with("fn _ain()"));
+        assert!(nuevas[12].starts_with("    fn vacia()"), "{}", nuevas[12]);
+        assert_eq!(
+            nuevas[14].find("fn cualquiera"),
+            originales[14].find("fn cualquiera")
+        );
+    }
+
+    #[test]
+    fn el_codigo_a_medio_escribir_da_un_error_con_su_linea() {
+        let error = preparar("fn a() {\n    let x = ;\n}\n").unwrap_err();
+        assert!(error.starts_with("Línea 2"), "{error}");
+    }
+
+    #[test]
+    fn juzga_los_tres_casos_de_should_panic() {
+        let vacia = PanicoEsperado::ConMensaje {
+            texto: "vacía".into(),
+        };
+        let panico = |m: &str| ResultadoPrueba::Panico {
+            mensaje: m.into(),
+            linea: Some(2),
+        };
+        assert_eq!(
+            juzgar(&vacia, panico("la caja está vacía")),
+            ResultadoPropia::Pasa
+        );
+        assert_eq!(
+            juzgar(&vacia, panico("la caja está llena")),
+            ResultadoPropia::PanicoConOtroMensaje {
+                mensaje: "la caja está llena".into(),
+                esperado: "vacía".into(),
+                linea: Some(2)
+            }
+        );
+        assert_eq!(
+            juzgar(&vacia, ResultadoPrueba::Pasa { ms: 0 }),
+            ResultadoPropia::SinPanico {
+                esperado: Some("vacía".into())
+            }
+        );
+        assert_eq!(
+            juzgar(&PanicoEsperado::Cualquiera, panico("lo que sea")),
+            ResultadoPropia::Pasa
+        );
+        assert_eq!(
+            juzgar(&PanicoEsperado::Ninguno, panico("x")),
+            ResultadoPropia::Panico {
+                mensaje: "x".into(),
+                linea: Some(2)
+            }
+        );
+        assert_eq!(
+            juzgar(&vacia, ResultadoPrueba::PilaAgotada),
+            ResultadoPropia::Cortada {
+                causa: ResultadoPrueba::PilaAgotada
+            }
+        );
+    }
+}
