@@ -1547,7 +1547,7 @@ demás, se reabre esta ADR con los datos medidos.
 
 | Fase | Contenido | Resultado visible |
 |---|---|---|
-| 1. Rebanada vertical | Paradas 0 a 2, el alcance del MVP [usuario U03]; portada, plano, el plan del Jefe, la cerradura, explicación siempre visible; barras (botín, anillo de la parada, pilotos); 12 insignias (canon d.11); ajustes con noche/día, texto y movimiento; guardado y exportación; apertura con sprites; web publicada | Un principiante juega 30 minutos sin ayuda; axe sin errores |
+| 1. Rebanada vertical | Paradas 0 a 2, el alcance del MVP [usuario U03]; portada, plano, el plan del Jefe, la cerradura, explicación siempre visible; barras (botín, anillo de la parada, pilotos); 12 insignias (canon d.11); ajustes con noche/día, texto y movimiento; guardado y exportación; apertura con sprites; web publicada | Un principiante (el propio usuario, en su sesión de juego; no hay probadores externos [usuario FP9]) juega 30 minutos sin ayuda; axe sin errores |
 | 2. El corazón de Rust | Paradas 3 a 6, con la propiedad, los préstamos y los *slices*; motor didáctico completo y minijuegos; taller e instalador de Windows; puerta 3D si S6 lo avaló | Lo que ninguna otra herramienta enseña igual |
 | 3. Temario completo | Structs, enums y `match`, `Option`/`Result`, colecciones, traits, genéricos, tiempos de vida, iteradores; repaso nocturno; «Ver cómo está hecho» | Versión 1.0 |
 | 4. Pulido | Auditoría de accesibilidad con NVDA, rendimiento en móvil, firma de código si procede | Presupuestos cumplidos |

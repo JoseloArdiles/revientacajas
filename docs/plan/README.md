@@ -7,14 +7,19 @@ primero no está en esta carpeta, sino un nivel más arriba:
 del plan, los anexos, el glosario y el registro de cambios. Todo lo demás de esta carpeta es su
 material de apoyo.
 
-Versión del plan: 1.4, del 18 de diciembre de 2026, con el canon 1.4. Estado: plan aprobado. Las
-seis decisiones de la Fase P (U01 a U06) están tomadas y aplicadas, y las diez que ya había tomado
-el canon quedan aceptadas sin cambios. Los conflictos K97 y K103 y las cuatro reglas de FP13 se
-cerraron el 18-12-2026. La revisión 1.4, del mismo día, arregla quince contradicciones (K114 a
-K128) y prepara cinco decisiones pequeñas (K129 a K133, en
-[`propuestas-fase-p.md`](propuestas-fase-p.md), apartado C), que tomaste el mismo día con la
-opción recomendada. Las demás (U07 a U19) siguen
-pendientes, cada una con su fecha (apartado 7.12.3 del plan maestro).
+Versión del plan: 1.5, del 18 de diciembre de 2026, con el canon 1.5. Estado: plan aprobado y
+**Fase P cerrada el 18-12-2026**, salvo el `git push` y ejecutar
+`herramientas/configurar-github.ps1`, que haces tú. Las seis decisiones de la Fase P (U01 a U06)
+están tomadas y aplicadas, y las diez que ya había tomado el canon quedan aceptadas sin cambios. Los
+conflictos K97 y K103 y las cuatro reglas de FP13 se cerraron el 18-12-2026. La revisión 1.4, del
+mismo día, arregla quince contradicciones (K114 a K128) y prepara cinco decisiones pequeñas (K129 a
+K133, en [`propuestas-fase-p.md`](propuestas-fase-p.md), apartado C), que tomaste el mismo día con
+la opción recomendada. La revisión 1.5, también del 18-12-2026, recoge tu revisión del plan (canon
+aprobado) y las tres tareas que decidiste no hacer: sin autenticación en dos pasos en GitHub (FP6),
+sin probadores externos, porque las pruebas como principiante son sesiones de juego tuyas y, tras
+publicar, los datos de uso (FP9), y sin registro de horas, porque el avance se mide por hitos
+terminados (FP10). Las demás decisiones (U07 a U19) siguen pendientes, cada una con su fecha
+(apartado 7.12.3 del plan maestro), salvo U13, la gratificación a probadores, que queda sin objeto.
 
 ## Por dónde empezar
 
@@ -47,7 +52,7 @@ pendientes, cada una con su fecha (apartado 7.12.3 del plan maestro).
 |---|---|
 | [`README.md`](README.md) | Este índice |
 | [`canon.md`](canon.md) | La fuente única de verdad: orden de autoridad, glosario canónico, tabla maestra de paradas y temario, cifras canónicas, registro de los 113 conflictos (K01 a K113, todos cerrados; K97 y K103, el 18-12-2026) y las 19 decisiones del usuario (U01 a U19; U01 a U06, ya decididas) |
-| [`decisiones.md`](decisiones.md) | Tus decisiones, con su fecha: U01 a U06 y la aceptación sin cambios del canon f.2, del 16-12-2026; FP14 y FP15; K97, K103 y las reglas de FP13, del 18-12-2026. Lo que no aparece sigue pendiente; para anotar las siguientes, la plantilla del apartado 7.12.6 del plan maestro |
+| [`decisiones.md`](decisiones.md) | Tus decisiones, con su fecha: U01 a U06 y la aceptación sin cambios del canon f.2, del 16-12-2026; FP14 y FP15; K97, K103 y las reglas de FP13, del 18-12-2026; las tareas de la Fase P que decidiste no hacer (FP6 en parte, FP9 y FP10) y tu revisión del plan, del 18-12-2026. Lo que no aparece sigue pendiente; para anotar las siguientes, la plantilla del apartado 7.12.6 del plan maestro |
 | [`propuestas-fase-p.md`](propuestas-fase-p.md) | Las seis decisiones que cierran la Fase P (K97, K103 y las cuatro reglas de FP13), cada una con sus opciones y una recomendación. Respondidas el 18-12-2026: la opción A en las seis. Su apartado C prepara las cinco decisiones pequeñas de la revisión 1.4 (K129 a K133), respondidas el 18-12-2026: la opción A en las cinco |
 
 ### `maestro/`: los capítulos del plan maestro

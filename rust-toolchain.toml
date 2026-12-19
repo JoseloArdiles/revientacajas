@@ -1,0 +1,5 @@
+# Versión de Rust fijada para todo el proyecto (plan maestro 6.3.1 y 6.4.2). Así los errores que
+# esperan los retos no cambian sin querer. rustfmt y clippy los instala quien desarrolla.
+[toolchain]
+channel = "1.100.0"
+targets = ["wasm32-unknown-unknown", "wasm32-wasip1"]

@@ -1,6 +1,7 @@
 # Pedagogía y temario: «Revientacajas, la escuela del golpe»
 
-> Ajustada al canon 1.2 el 18-12-2026 (tarea FP3).
+> Ajustada al canon 1.2 el 18-12-2026 (tarea FP3). Aplica también la decisión FP9 del 18-12-2026
+> (plan 1.5): sin probadores externos, la evaluación del diseño la hace el propio autor (§7.4).
 
 > Anexo de detalle del plan maestro. En caso de conflicto mandan docs/PLAN_MAESTRO.md y docs/plan/canon.md.
 
@@ -7323,10 +7324,10 @@ Solo si quien juega pulsa **«Compartir datos de uso»**: apagado por defecto, u
 
 ### 7.4 Evaluación del diseño (piloto)
 
-- **Participantes:** 3 a 5 personas sin experiencia (la primera puede ser el propio autor del proyecto, siguiendo el temario desde cero).
-- **Pre y post test:** 20 ítems paralelos (mismos conceptos, distinto código), de los capítulos 0 a 6.
+- **Participantes:** el propio autor del proyecto, que aprende Rust desde cero siguiendo el temario, en sus sesiones de juego con el diario de sesión; no hay probadores externos [usuario FP9; antes, «3 a 5 personas sin experiencia»]. Tras publicar, los datos de uso de quien los comparte dicen cómo juegan otras personas (plan 7.6.8).
+- **Pre y post test:** 20 ítems paralelos (mismos conceptos, distinto código), de los capítulos 0 a 6. Los prepara un agente y el autor no los ve antes; el pre-test se hace al empezar H2, antes de jugar la parada 3 (plan 7.6.8).
 - **Pensar en voz alta** en los capítulos 0, 5 y 6 (los de más riesgo).
-- **Criterios de éxito:** post-test ≥ 70 %; ganancia normalizada ≥ 0,4; retención a 2 semanas ≥ 60 %; ninguna animación marcada como confusa por más de una persona.
+- **Criterios de éxito:** post-test ≥ 70 %; ganancia normalizada ≥ 0,4; retención a 2 semanas ≥ 60 %; ninguna animación que el autor anote como confusa se publica sin rediseñar [usuario FP9]. Como el autor deja con los meses de ser un principiante «puro», cada sesión se juega sobre paradas que aún no ha estudiado y, tras publicar, se contrasta con los datos de uso (riesgo R63 del plan).
 
 ### 7.5 Proyecto final: «El golpe del siglo» (Banco Central)
 

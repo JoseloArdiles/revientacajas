@@ -1,0 +1,12 @@
+[package]
+name = "xtask"
+version = "0.0.1"
+description = "Órdenes propias del proyecto: cargo xtask wasm, cargo xtask medir (plan 6.3.3)."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+# Solo para medir el tamaño comprimido como lo sirve Cloudflare (presupuesto de 6.12.1).
+brotli = "9.1.6"

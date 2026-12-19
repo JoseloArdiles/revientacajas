@@ -7,6 +7,11 @@
 > El apartado C, al final, prepara las cinco decisiones pequeñas de la revisión 1.4 (K129 a K133):
 > también respondidas el 18-12-2026, con la opción A en las cinco, y aplicadas.
 >
+> **Nota de la versión 1.5 del plan (18-12-2026).** Donde este registro habla de «rondas con
+> principiantes», de la «ronda 1» o del criterio A11 con varias personas, léase la sesión de juego
+> del propio usuario en H1 y, tras publicar, los datos de uso: no hay probadores externos
+> [usuario FP9] (plan 7.6.8). El razonamiento de cada opción no cambia.
+>
 > Documento de trabajo del 18-12-2026. Prepara las seis decisiones que piden las tareas **FP12** y
 > **FP13** de la Fase P (plan maestro, apartado 7.3) para que puedas elegir sin leerte el plan
 > entero. No cambia nada por sí mismo: cuando decidas, el agente de documentación lleva tu
@@ -84,9 +89,9 @@ los Casilleros y 35 para el Mercado; en el MVP solo se escribían 24 de cada uno
 
 | Opción | Ventajas | Costes | Qué cambia en el plan |
 |---|---|---|---|
-| **A. Subir a 73 retos (17 + 28 + 28) (Recomendada)** | Se cumple la regla en todas las ranuras desde el primer día. Las rondas con principiantes (criterio A11) y los datos de uso miden retos que no se pueden acertar descartando. La CI no necesita excepciones | Unas **6 a 10 horas** más de escritura en H1 (10 retos a 0,6-1 h cada uno, plan 7.5), de ellas 1,2 a 2 h en H1a. En el conjunto del proyecto solo se suman 2 retos | Banco: **555 → 557 retos** y piezas evaluables **578 → 580** (canon d.1). Prólogo: 15 → 17 (canon c.2, temario §3.1, sistemas §1.2, CO02). H1: «entre 63 y 73» pasa a **73** (resumen ejecutivo, 7.4.4 y A2). Criterio 4 de H1a: 17. Las fechas no se mueven: es menos del 1 % de las 170-290 JP de H1 [propuesta] |
+| **A. Subir a 73 retos (17 + 28 + 28) (Recomendada)** | Se cumple la regla en todas las ranuras desde el primer día. Las rondas con principiantes (criterio A11; desde la 1.5, tu sesión de H1 [usuario FP9]) y los datos de uso miden retos que no se pueden acertar descartando. La CI no necesita excepciones | Unas **6 a 10 horas** más de escritura en H1 (10 retos a 0,6-1 h cada uno, plan 7.5), de ellas 1,2 a 2 h en H1a. En el conjunto del proyecto solo se suman 2 retos | Banco: **555 → 557 retos** y piezas evaluables **578 → 580** (canon d.1). Prólogo: 15 → 17 (canon c.2, temario §3.1, sistemas §1.2, CO02). H1: «entre 63 y 73» pasa a **73** (resumen ejecutivo, 7.4.4 y A2). Criterio 4 de H1a: 17. Las fechas no se mueven: es menos del 1 % de las 170-290 JP de H1 [propuesta] |
 | B. Excepción solo en el prólogo (la alternativa tal como la escribe el plan) | Ahorra 2 retos (1,2 a 2 h) | **No cierra K97**: los Casilleros y el Mercado tienen que subir a 28 igualmente, así que el total queda en **71** (15 + 28 + 28). En 2 ranuras del prólogo la rueda fallada vuelve con la misma pregunta, justo en los primeros 30 minutos de quien nunca ha programado | Excepción escrita en canon d.1 («en el prólogo, una ranura puede tener una sola variante en H1a y H1»). La CI tiene que aceptar esa excepción. H1: 71 retos. El banco sigue en 555 |
-| C. Excepción en todo el MVP (63 retos, 15 + 24 + 24) | Ahorra 6 a 10 h en H1 | **10 ranuras** con una sola variante (2 + 4 + 4): en la versión que se publica y con la que se mide la ronda 1, una de cada cuatro ranuras deja acertar descartando. En H2 hay que volver a esas cajas | Excepción en canon d.1 para las paradas 0 a 2 hasta H2. La CI acepta una sola variante en esas paradas. A2 queda en 63. El riesgo R49 sigue abierto hasta H2 |
+| C. Excepción en todo el MVP (63 retos, 15 + 24 + 24) | Ahorra 6 a 10 h en H1 | **10 ranuras** con una sola variante (2 + 4 + 4): en la versión que se publica y con la que se mide la ronda 1 (desde la 1.5, tu sesión de H1 [usuario FP9]), una de cada cuatro ranuras deja acertar descartando. En H2 hay que volver a esas cajas | Excepción en canon d.1 para las paradas 0 a 2 hasta H2. La CI acepta una sola variante en esas paradas. A2 queda en 63. El riesgo R49 sigue abierto hasta H2 |
 
 **Recomendación: A (Recomendada).** El coste real son 2 retos nuevos y adelantar 8 que ya estaban
 previstos. A cambio, la regla que sostiene «nunca la misma pregunta» (canon d.4) se cumple en la
@@ -258,7 +263,7 @@ el `println!`, con llaves y punto y coma (C00.7).
 
 **Recomendación: A (Recomendada).** La lista es coherente y no conviene renumerar retos ya
 verificados a tres semanas del plazo. La opción C es una buena idea para revisar con los datos de la
-ronda 1, no ahora.
+ronda 1 (desde la 1.5, tu sesión de H1 y los datos de uso [usuario FP9]), no ahora.
 
 **Archivos y apartados que habrá que tocar** (con la opción A):
 

@@ -1,0 +1,3 @@
+[alias]
+# Órdenes propias del proyecto: `cargo xtask wasm`, `cargo xtask medir`... (plan maestro 6.3.3)
+xtask = "run --quiet --package xtask --"

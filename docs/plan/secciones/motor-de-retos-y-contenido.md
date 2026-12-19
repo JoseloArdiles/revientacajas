@@ -2,7 +2,8 @@
 
 > Anexo de detalle del plan maestro. En caso de conflicto mandan docs/PLAN_MAESTRO.md y docs/plan/canon.md.
 >
-> Ajustada al canon 1.2 el 18-12-2026 (tarea FP3). Los cambios citan su conflicto (Knn, canon
+> Ajustada al canon 1.2 el 18-12-2026 (tarea FP3); aplica también la decisión FP9 del 18-12-2026
+> (plan 1.5): sin probadores externos, el piloto lo juega el propio autor (§8.3 y §8.4). Los cambios citan su conflicto (Knn, canon
 > apartado e). Las propuestas de la [sección 9](#9-desviaciones-propuestas) que el canon aceptó
 > ya son canon; sus filas lo indican.
 
@@ -4202,7 +4203,7 @@ El índice no decide nada: sirve para encontrar retos que se salen de su caja (�
 **[estimación: los pesos se recalibran con los primeros datos reales]**
 
 **Con datos: partidas de prueba.** Los datos salen de **partidas de prueba exportadas a mano** por
-quien juega el piloto (Ajustes, «Exportar progreso», que ya guarda el historial por reto, o el
+el autor en sus sesiones de juego, que hacen de piloto [usuario FP9] (Ajustes, «Exportar progreso», que ya guarda el historial por reto, o el
 diario de sesión con «Exportar diario de sesión», K111). `cargo xtask estadisticas --partidas
 carpeta/` calcula:
 
@@ -4210,8 +4211,9 @@ carpeta/` calcula:
 > existen además **datos de uso** opcionales, apagados por defecto y sin texto libre, que solo
 > comparte quien pulsa «Compartir datos de uso»; sus hechos (por ejemplo `H04 rueda`) alimentan
 > estas mismas métricas y la calibración de los retos. Manda el plan maestro (2.10.3 y 6.11.6)
-> [usuario U04]. Como no representan a todos (solo los comparte quien quiere), no sustituyen al
-> piloto con personas.
+> [usuario U04]. Como no representan a todos (solo los comparte quien quiere), no sustituyen a
+> las sesiones del autor; y, como no hay probadores externos [usuario FP9], son la única vía para
+> saber cómo juegan otras personas.
 
 | Métrica | Definición | Alarma (temario §7.3) | Acción |
 |---|---|---|---|
@@ -4223,8 +4225,9 @@ carpeta/` calcula:
 | Discriminación | Correlación entre acertar este reto y el dominio global del jugador | < 0 | Reto defectuoso: revisar ya |
 | Desconocidas | Respuestas no previstas | ≥ 3 distintas | Compilarlas y ampliar las aceptadas o las incorrectas conocidas |
 
-Con 3 a 5 personas en el piloto (temario §7.4) los números son orientativos: con menos de 20
-intentos por reto, el informe los marca como «pocos datos» y solo destaca los extremos.
+Con una sola persona en el piloto, el autor (temario §7.4) [usuario FP9; antes, «3 a 5 personas»], los números
+son orientativos: con menos de 20 intentos por reto, el informe los marca como «pocos datos» y solo
+destaca los extremos. Tras publicar, los datos de uso dan el volumen que falta.
 
 Ejemplo de informe:
 
@@ -4321,10 +4324,11 @@ Horas por pieza, con ayuda de IA para el primer borrador y la verificación de C
 | Pantalla del plan del Jefe | 114 | 0,60 | 0,15 | 86 |
 | Ficha del Escribano | 47 | 0,60 | 0,15 | 35 |
 | Catálogos (conceptos, malentendidos, glosario, insignias) | — | — | — | 90 |
-| Piloto con personas y recalibración (temario §7.4) | — | — | — | 120 |
+| Piloto (las sesiones del autor [usuario FP9]) y recalibración (temario §7.4) | — | — | — | 120 |
 | **Total** | | | | **≈ 1.050** |
 
-De esas horas, unas **330** son de jugar, revisar y hacer el piloto: no se pueden delegar. Las
+De esas horas, unas **330** son de jugar, revisar y hacer el piloto: no se pueden delegar. Sin
+probadores externos el piloto pesa menos; la cifra no se recalcula aquí (plan 7.5.2) [usuario FP9]. Las
 otras **720** son de redactar con ayuda; bajan si la IA redacta lotes enteros (una caja entera de una vez)
 y la persona solo revisa.
 
@@ -4336,10 +4340,10 @@ juego va aparte). Con 15 horas semanales de contenido:
 | Fase | Contenido | Horas | Semanas | Resultado |
 |---|---|---|---|---|
 | 0. Spike S5 | Formato congelado (versión 1 del esquema); 10 retos de todos los tipos; 2 guiones; 3 fichas; 3 retos mal etiquetados a propósito que CI debe cazar (arquitectura §7.2) | 30 | 2 | `xtask contenido --verificar` funciona en CI en ≤ 2 min |
-| 1. Rebanada vertical | Distritos 0, 1 y 2: 67 retos a mano, 15 variantes, 8 guiones, 19 pantallas, 3 cajas del distrito con montaje, 11 fichas, catálogos de esos capítulos | 130 | 9 | El **MVP** (H1): paradas 0 a 2 [usuario U03]. Publica 73 de estos retos (17 + 28 + 28), con dos variantes en cada ranura [usuario FP12, K97; antes «entre 63 y 73»]. Un principiante juega 30 minutos sin ayuda (arquitectura §7.3) |
+| 1. Rebanada vertical | Distritos 0, 1 y 2: 67 retos a mano, 15 variantes, 8 guiones, 19 pantallas, 3 cajas del distrito con montaje, 11 fichas, catálogos de esos capítulos | 130 | 9 | El **MVP** (H1): paradas 0 a 2 [usuario U03]. Publica 73 de estos retos (17 + 28 + 28), con dos variantes en cada ranura [usuario FP12, K97; antes «entre 63 y 73»]. El autor, como principiante, juega 30 minutos sin ayuda (arquitectura §7.3) [usuario FP9] |
 | 2. El corazón de Rust | Distritos 3 a 6: 143 a mano, 32 variantes, 26 guiones, 30 pantallas, 5 cajas del distrito, 13 fichas | 275 | 18 | La **alfa** (H2: paradas 0 a 6, lo que el temario §10 llamaba MVP; K29): lo que ninguna otra herramienta enseña igual |
 | 3. Temario completo | Distritos 7 a 15 y el Banco Central: 249 a mano, 51 variantes, 35 guiones, 65 pantallas, 9 cajas del distrito, 6 fases, 23 fichas | 505 | 34 | Versión 1.0 |
-| 4. Piloto y recalibración | 3 a 5 personas; pre y post test; ajuste de niveles, distractores y pistas con 7.4 | 120 | 8 (en paralelo con el final de la fase 3) | Criterios del temario §7.4 cumplidos |
+| 4. Piloto y recalibración | Las sesiones del autor [usuario FP9; antes, «3 a 5 personas»] y, tras publicar, los datos de uso; pre y post test; ajuste de niveles, distractores y pistas con 7.4 | 120 | 8 (en paralelo con el final de la fase 3) | Criterios del temario §7.4 cumplidos |
 
 Total: unas 63 semanas de calendario con 15 horas semanales de contenido; el MVP (fases 0 y 1)
 llega en unas 11 semanas y la alfa (hasta la fase 2), en unas 29. Las fechas del proyecto son las
@@ -4355,9 +4359,11 @@ del canon d.18 y el plan maestro (7.2).
 | 4 | Jugar la caja entera en la vista previa: noche y día, móvil, movimiento reducido, cada distractor y cada pista | `/dev/reto/[id]` |
 | 5 | Correcciones, `estado = "revisado"`, *pull request* | CI |
 
-Cada cuatro cajas, una sesión de piloto con una persona que no conozca el contenido. El propio
-usuario es el primer piloto ideal: aprende Rust desde cero, que es exactamente para quien se
-escribe (temario §7.4).
+Cada cuatro cajas, una sesión de piloto con quien no conozca el contenido: el propio usuario, que
+aprende Rust desde cero, que es exactamente para quien se escribe, y que juega esas cajas antes de
+revisarlas (ronda 0; temario §7.4). No hay probadores externos [usuario FP9; antes, «una persona
+que no conozca el contenido»]; tras publicar, los datos de uso completan lo que una sola persona no
+ve (plan 7.6.8).
 
 ### 8.6 Riesgos de producción
 

@@ -1,0 +1,66 @@
+# Comprobaciones automáticas de cada pull request y de cada cambio en main (plan maestro 6.11.4).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust:
+    name: Rust (juego de terminal, etapas y núcleo)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Rust (versión de rust-toolchain.toml)
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - name: El juego de terminal sigue compilando con cargo build en la raíz
+        run: cargo build --locked
+      - name: Las 14 etapas siguen compilando
+        run: cargo build --locked --examples
+      - name: Pruebas del juego de terminal
+        run: cargo test --locked
+      - name: Pruebas del núcleo
+        run: cargo test --locked -p nucleo
+      - name: El núcleo compila con la superficie completa
+        run: cargo build --locked -p nucleo --features superficie-completa
+
+  web:
+    name: Web (WASM, tipos y SvelteKit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Rust (versión de rust-toolchain.toml)
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - name: Instalar wasm-bindgen-cli 0.2.130 (la misma versión que el crate)
+        uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@0.2.130
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Dependencias de la interfaz
+        run: npm ci --ignore-scripts
+        working-directory: app
+      - name: WASM de publicación dentro del presupuesto (200 KB con brotli)
+        run: cargo xtask medir >> "$GITHUB_STEP_SUMMARY"
+      - name: Tipos de la frontera Rust-TypeScript (svelte-check)
+        run: npm run check
+        working-directory: app
+      - name: Compilar la web
+        run: npm run build
+        working-directory: app

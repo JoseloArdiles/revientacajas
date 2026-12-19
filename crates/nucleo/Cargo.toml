@@ -1,0 +1,22 @@
+[package]
+name = "nucleo"
+version = "0.0.1"
+description = "Las reglas del juego: partida, retos y corrección. Rust puro, sin saber nada de la web."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+# Solo la activa `nucleo-web`: añade a los tipos de la frontera la generación de TypeScript.
+ts = ["dep:tsify", "dep:wasm-bindgen"]
+# Todas las acciones y eventos del diseño, para medir el WASM de H2 (plan 6.12.1). No se publica.
+superficie-completa = []
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+# El analizador léxico real de rustc. Versión exacta: no promete estabilidad (plan 6.3.1).
+rustc_lexer = { package = "ra-ap-rustc_lexer", version = "=0.190.0" }
+tsify = { version = "0.5.8", default-features = false, features = ["js"], optional = true }
+wasm-bindgen = { version = "=0.2.130", optional = true }
