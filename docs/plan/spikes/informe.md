@@ -15,7 +15,136 @@ arquitectura con estos datos.
 | S8. Tema y accesibilidad | **Superado** en las pruebas automáticas (Chromium, Firefox y WebKit): sin destello, axe sin violaciones en noche y día, texto al 200 % sin cortes a 1280 y 390 px, foco visible y 54 parejas de contraste comprobadas por `cargo xtask tokens`. Ningún color del canon tuvo que cambiar. Falta que el usuario revise los dos modos en su pantalla ([guía](s8-revision.md)) | 19-12-2026 |
 | S9. Pruebas del escritorio | **Superado** en local: las pruebas de humo (y las de los enlaces) pasan 126 veces seguidas sin reintentos contra la app real por CDP; la compilación de publicación no abre el puerto de depuración, ni siquiera con `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS`; el enlace del Libro se abre en el navegador del sistema sin mover la ventana. En `windows-latest` el trabajo nuevo pasó en 16,5 min. Falta el aviso de U17 con la app instalada. PR #7 fusionada con la CI en verde | 19-12-2026 |
 | S10. Taller ampliado | **Superado** en el equipo de desarrollo y en Windows Sandbox sin Build Tools (9 de 9 criterios): arnés propio de `#[test]` con los tres casos de `should_panic`, carpeta de solo lectura, `win.ini` con «Operation not permitted», tu cerradura por tuberías, etapa 05 con `azar`, varios archivos y biblioteca más binario. Programa del instalador: 21,6 MB (unos 23,7 MB cuando la app use el arnés propio) | 19-12-2026 |
-| S6, S7, S11 y S12 | Sin empezar | |
+| S6. Arte y apertura | **Superado** en las pruebas automáticas: capa frontal de 19,3 KB, apertura de 458 KB a 2x, los 24 fotogramas listos en 78 a 307 ms (Chromium y Firefox) y sin fotogramas saltados, axe sin violaciones de noche y de día. Biblioteca de materiales y luces, receta, anclajes, conversión y reproductor. Falta que apruebes el aspecto ([guía](s6-revision.md)), Safari de verdad y un móvil | 19-12-2026 |
+| S7, S11 y S12 | Sin empezar | |
+
+---
+
+## S6. Arte y apertura
+
+**Rama:** `h0/s6-arte`. **Dónde se midió:** en el equipo de desarrollo (Windows 11 Pro, portátil con
+i7-13620H y RTX 4060), con Blender 5.2.3 LTS (EEVEE), Python 3.15.1 con Pillow 13.0.0 (libavif
+1.4.2), Node 24.22.1 y Playwright 1.66.0 (Chromium 160, Firefox 162 y WebKit 27.2). **WebKit de
+Playwright no es Safari**: es el puerto de WebKit para Windows, sin tarjeta gráfica y sin AVIF.
+**El móvil medio no se ha medido**: la aproximación es Chromium con la CPU frenada 4 veces, que
+además frena poco esta medida (ver abajo). La guía para tu revisión está en
+[`s6-revision.md`](s6-revision.md).
+
+### Qué se ha construido
+
+| Pieza | Dónde | Qué hace |
+|---|---|---|
+| Biblioteca `herrumbre` | `arte/scripts/herrumbre/` | Módulos de Python para Blender: `tokens` (lee `app/src/lib/tema/tokens.toml` con `tomllib`, el mismo que usa `cargo xtask tokens`), `materiales` (los 13 de 5.10.4; los colores base salen de los tokens `esmalte`, `placa`, `pan-de-oro`, `marfil-esfera`, `tinta-esfera` y `granate`), `luces` (montajes de 5.10.5 y lo que cambia con cada modo), `camaras`, `contorno` (Line Art), `biblioteca`, `escena`, `anclajes`, `curva` y `acciones` |
+| Biblioteca de materiales y luces | `arte/blender/biblioteca/herrumbre.blend` (105 KB), la hace `arte/scripts/construir_biblioteca.py` | Materiales, colecciones `luz_noche` y `luz_dia` y mundos `mundo_noche` y `mundo_dia` (HDRI `studio.exr` teñido). Vista AgX «Medium High Contrast» en todos los renders |
+| La caja fuerte | `arte/blender/cajas/caja_fuerte.blend` (323 KB), la hace `arte/scripts/construir_caja_fuerte.py` | El modelo de la prueba previa, por guion, con las colecciones de 5.10.3 (`caja/puerta/dial/dial_detalle` sin contorno) y la biblioteca **enlazada** con ruta relativa (no copiada). Vacíos `ancla_dial`, `ancla_manivela` y `ancla_placa` con su radio |
+| Receta | `arte/recetas/caja-fuerte.toml` | La de 5.10.9: capa frontal sin dial (64 muestras) y apertura de 24 fotogramas a 30 fps (48 muestras), en noche y día, a 960 × 1200, con transparencia, exposición por modo, anclajes y zona de control de color |
+| Render por lotes | `arte/scripts/render_lote.py` | Abre el `.blend`, aplica cada modo (excluye la otra colección de luces, cambia mundo, fondo, opacidad del contorno y luz de dentro) y escribe PNG de 16 bits en `arte/.maestros/caja-fuerte/` (en `.gitignore`), `anclajes.json` y `registro.jsonl`. La apertura usa la `cubic-bezier(0.5, 0, 0.1, 1)` **exacta** del CSS (pendiente 11 de la sección de arte) |
+| Anclajes | `arte/.maestros/caja-fuerte/anclajes.json`, copiados al manifiesto | Proyección con `world_to_camera_view`: dial en (527,2; 478,7) con radio 126,7 px a 2x, **los mismos números que la prueba previa**; manivela en (641,8; 734,8), radio 99,1; placa en (527,2; 313,5), radio 121,3. El fotograma 01 da el mismo anclaje del dial |
+| Conversión | `arte/scripts/convertir.py` y `arte/scripts/medir_color.py` | AVIF y WebP a 2x y 1x (Lanczos) con la huella SHA-256 en el nombre (5.10.10), `manifiesto.json` con archivos, pesos y anclajes, comprobación del presupuesto y de las zonas de control (ΔE 2000). Falla si algo se pasa. Salida en `app/static/arte/caja-fuerte/` (201 archivos, 4,4 MB entre los dos modos, las dos escalas y los dos formatos) |
+| Dial en SVG | `arte/scripts/generar_svg.py` → `arte/svg/generados/dial.svg` y `app/src/lib/caja/dial.svg` | El de la prueba 2D, con los colores de los tokens y la geometría del dial 3D (cero arriba, numeración antihoraria, 100 marcas). 5977 bytes; 1,7 KB con brotli |
+| Todo de una vez | `arte/scripts/rehacer.py` | Biblioteca, caja, render, conversión y SVG, en orden: **2 min 26 s** |
+| Reproductor | `app/src/lib/caja/apertura.ts` y `app/src/lib/caja/Apertura.svelte` | Donde dice 5.7.4 (`caja/`, no `boveda/`, K73). Al montarse descarga los 24 fotogramas a la vez y los descodifica con `createImageBitmap` en cuanto llega cada uno; prueba AVIF y, si el navegador no puede, WebP. Escala por la regla de 5.7.4 (2x con densidad ≥ 1,5 y 4 GB o más). Capas de 5.9: capa frontal del modo que se ve (`<picture>` AVIF y WebP), dial SVG en su anclaje con un tinte de luz por modo, `<canvas>` y luz de dentro (degradado en modo `screen`, un único fundido). Reloj de la página (el del audio llegará con el sonido). Salta con clic, Espacio, Intro, Escape o cualquier tecla (K59); el foco pasa a «Saltar la animación» y después a «Volver a cerrar». «Reducidas»: fundido de 200 ms al estado abierto; «Mínimas»: el estado abierto sin más (sigue a `prefers-reduced-motion` a través de los ajustes). Libera los `ImageBitmap` al terminar. Versión corta (fotogramas 1 a 5) |
+| Página de revisión | `app/src/routes/dev/apertura/` | Como `/dev/tema` y `/dev/lamina`: solo en desarrollo. Conmutador de noche y día, movimiento, versión, escala, formato y una casilla para cambiar el dial SVG por el fotograma 01 y compararlos. Enseña las medidas de ese navegador y la tabla de pesos |
+| Pruebas | `app/test/e2e/apertura.spec.ts` (11 por navegador) | Las recoge `npm run e2e`: la suite entera, con ellas, da 220 pasadas y 6 saltadas (las de un solo navegador). `npm run check` sin avisos |
+
+**Threlte y `.glb` (opcional en 6.13): no probado.** La fase 2 se queda con imágenes.
+
+### Criterios medidos
+
+Pesos en KB de 1024 bytes, transferidos, a 2x y en AVIF salvo donde se dice. Tiempos con la prueba
+sola (`npx playwright test test/e2e/apertura --workers=1`), servidos por `vite preview` en el mismo
+equipo (sin red de verdad).
+
+| Criterio (tabla 6.13) | Resultado | ¿Cumple? |
+|---|---|---|
+| Capa frontal ≤ 25 KB | Noche **19,3 KB**, día **18,7 KB** (a 1x: 9,2 y 9,1 KB; WebP a 2x: 25,9 y 25,7 KB) | Sí |
+| Apertura ≤ 500 KB a 2x | Noche **458,2 KB**, día **455,5 KB** (a 1x: 216,1 y 207,1 KB). Con los ajustes de la prueba previa (`speed` 6) pasaban: 506 y 523 KB; ver «ajustar», punto 3. El WebP de respaldo pesa 775 y 874 KB | Sí, en AVIF |
+| Arte de una parada ≤ 300 KB | De esta parada solo existe la caja: capa frontal + dial = **21,0 KB** (19,3 + 1,7). Los fondos y retratos de una parada aún no existen | Sí (lo que hay) |
+| Dial ≤ 4 KB (ART-U05) | **1,7 KB** con brotli | Sí |
+| Descodificada antes de 1300 ms | Los 24 a 2x, descargados y descodificados, desde que la caja empieza a prepararlos: Chromium **78 a 125 ms**, Firefox **177 a 307 ms**, WebKit para Windows (WebP) **546 a 886 ms**. Chromium con la CPU frenada 4×: **131 a 345 ms** a 2x y **71 a 193 ms** a 1x. Memoria: 24 × 4,4 MiB = 105 MiB a 2x (presupuesto: 150) | Sí |
+| Apertura fluida | Fotogramas saltados de 24: Chromium **0** (peor hueco entre fotogramas de pantalla 18 a 27 ms), Firefox **0** (8 a 16 ms), Chromium con la CPU frenada 4× **0** (18 a 40 ms). WebKit para Windows: **0 a 7** (huecos de 30 a 77 ms, ver abajo) | Sí en Chromium y Firefox; WebKit para Windows no, sin que diga nada de Safari |
+| Sin violaciones de axe | WCAG 2.2 A y AA y buenas prácticas, con la caja cerrada y abierta, de noche y de día, en los 3 motores: **0** | Sí |
+| Noche y día, AgX | Los dos modos con la vista AgX y los colores de los tokens. Zona de control de la receta: ΔE00 **0,0** (ver punto 2 de «ajustar») | Sí |
+| (Opcional) Threlte ≥ 50 fps con ≤ 250 KB | No probado | — |
+| **Apruebas el aspecto en pantalla, noche y día** | Pendiente: [`s6-revision.md`](s6-revision.md) | Pendiente |
+
+Además, en los tres motores: «Reducidas» y «Mínimas» (también con `prefers-reduced-motion`), Escape
+salta y deja la caja abierta, la versión corta pinta 5 fotogramas, el cambio de modo trae la capa y
+los fotogramas del otro modo, y el dial SVG cae en el anclaje a menos de medio píxel.
+
+**Tiempos de render** (RTX 4060, EEVEE): capa frontal 4,7 a 5,8 s la primera (compila los
+sombreadores) y 1,1 s la del otro modo; apertura de 24 fotogramas, 31 s de noche y 25 s de día (1,0
+a 1,9 s por fotograma). La conversión tarda 65 s.
+
+**Lo que se vio al medir:**
+
+- **El WebKit de Playwright para Windows no descodifica AVIF** (ni en `<img>`): la apertura llega
+  ahí con el WebP de respaldo, y la prueba lo comprueba. Safari descodifica AVIF desde la versión 16
+  [sin verificar aquí]: sigue pendiente el Safari de verdad (pendiente 7, en S7).
+- **WebKit para Windows compone sin tarjeta gráfica** y con el perfil «Desktop Safari» (densidad 2):
+  con la luz de dentro encima del lienzo baja a unos 30 fps y se salta de 0 a 7 fotogramas según la
+  carga del equipo. Sin la luz, va a 15-16 ms por fotograma. La prueba ahí solo exige que se vea al
+  menos la mitad y apunta la medida.
+- **El primer dibujo del lienzo paraba Chromium 1,26 s** (22 fotogramas saltados) la primera vez:
+  crear el contexto y subir la imagen. Se arregla pintando el fotograma 01 en cuanto están listos (el
+  lienzo sigue oculto). Y la luz de dentro se pintaba por primera vez en mitad de la apertura (un
+  fotograma perdido): va en su propia capa desde el principio (`will-change: opacity`).
+- **Con varias pruebas a la vez** (`npm run e2e`, 3 navegadores en paralelo y otro agente
+  compilando) se llegaron a saltar 13 fotogramas en Firefox y a tardar 1552 ms en descodificar. Por
+  eso los umbrales del criterio solo se exigen con la prueba sola; en paralelo la prueba caza un
+  desastre (4 s y que la puerta se mueva), como la del rendimiento de la lámina.
+- **Frenar la CPU 4× apenas frena esto**: `createImageBitmap` descodifica fuera del hilo principal,
+  que es el único que frena el protocolo de DevTools. No sustituye a un móvil (pendiente 8).
+- **EEVEE no da los mismos bytes dos veces**: al volver a renderizar cambian las huellas de los 199
+  archivos (4,4 MB nuevos en Git), aunque a simple vista sea igual.
+
+### Lo que el plan tiene que ajustar
+
+1. **5.10.9, la receta de ejemplo:** el nombre `comun_caja-fuerte_frontal` no sigue la regla de
+   5.10.10 (`<ámbito>_<recurso>[-<variante>]_...`): es `comun_caja-fuerte-frontal`. Y conviene decir
+   que con `transparente = true` la colección `escenario` se excluye sola.
+2. **5.10.8 y 5.10.9, la zona de control:** el ejemplo mide la zona `[445, 415, 470, 425]` (el panel
+   de la puerta, que mira a la cámara, dentro del hueco del dial) contra los objetivos de «la cara
+   lateral en sombra» (`#2A5349` y `#1C3121`), que en la vista frontal no se ve. Falla con ΔE00 9,3
+   y 19,6, **también con la caja de la prueba previa, con los mismos píxeles**. La receta usa los
+   colores medidos (`#3F5739` y `#3A6C5E`) como vigía de que el aspecto no cambie; la tabla de 5.10.8
+   tiene que decir qué zona mide cada objetivo.
+3. **5.10.10, secuencias:** AVIF de calidad 55 con `speed = 4`, no 6: la misma calidad pesa un 13 %
+   menos. Con `speed` 6 la apertura con la curva exacta **no cabía** (506 y 523 KB). Cuesta unos 40 s
+   más por modo al convertir. Y cambiar «medido: 493 KB» por 458 y 456 KB.
+4. **5.7.4 y P13, la versión corta:** con la curva exacta la puerta va muy despacio al principio: en
+   el fotograma 5 ha girado unos 6,6° (progreso 0,063); en el 9, 52°. «Los fotogramas 1 a 5» apenas
+   entreabren la caja. Propuesta: la corta con los fotogramas 1 a 9 (unos 270 ms) o una secuencia
+   propia; lo decides al revisarla.
+5. **5.7.4 y 6.12.3, el reproductor:** añadir al esquema de `apertura.ts` que, al tener los
+   fotogramas, se pinta el 01 una vez en el lienzo oculto (calentarlo), y que la luz de sodio va en
+   su capa (`will-change: opacity`). Y que los fotogramas se piden todos a la vez y cada uno se
+   descodifica al llegar (en serie, uno detrás de otro, sumaría las esperas de la red).
+6. **5.7.4, el respaldo WebP sí hace falta** (WebKit para Windows no tiene AVIF), pero a 2x pesa
+   775 y 874 KB: por encima de los 500 KB. Decir que el presupuesto se mide en AVIF, o servir el WebP
+   solo a 1x (344 y 351 KB).
+7. **5.10.1 y 5.10.9, nombres con huella y renders que no se repiten al byte:** cada vuelta de
+   render cambia las 199 huellas. `cargo xtask arte render` tiene que saltar lo que no ha cambiado
+   (ya lo dice) y, además, `convertir` no debería volver a escribir lo que viene de un maestro sin
+   cambios; si no, cada ajuste de una receta mete 4,4 MB nuevos en Git.
+8. **5.10.3, biblioteca enlazada:** dos cosas de la API. Al guardar una caja, Blender no conserva lo
+   enlazado que nadie usa (el mundo y el fondo del otro modo): el guion vuelve a enlazarlos al
+   renderizar. Y lo enlazado no se puede modificar, así que los montajes de luz se encienden y
+   apagan excluyendo su colección de la capa de vista (`LayerCollection.exclude`), no con
+   `hide_render`.
+9. **5.10.4, tinta:** la tabla dice `#13281F`; el token de las marcas del dial es `tinta-esfera`
+   (`#16332C`), y es el que usa el guion. El contorno sí es `#13281F` (`texto` de día). Citar los
+   tokens en la tabla en vez de los hex.
+10. **P13, la luz de día:** el plan solo dice «más neutra». El guion usa 3400 K y 45 W (de noche,
+    2200 K y 55 W); lo apruebas o lo cambias al revisar.
+11. **5.9, el dial SVG frente al fotograma 01:** casan en posición y tamaño al píxel, pero no en
+    tono: la esfera del render sale casi blanca y sus números más finos que los del SVG, y el pomo
+    3D es latón pulido oscuro. Según lo que digas al revisarlo, bajar la exposición del marfil en
+    Blender o aclarar `--dial-esfera`.
+12. **6.13, la fila de S6:** el móvil medio no se puede aproximar con la CPU frenada (punto de
+    arriba): queda solo como pendiente 8. Threlte, sin probar: la fase 2 se queda con imágenes.
+13. **5.10.1, Git LFS:** no hace falta todavía (105 y 323 KB los dos `.blend`). Si un `.blend` pasa
+    de unos 5 MB, entonces.
 
 ---
 

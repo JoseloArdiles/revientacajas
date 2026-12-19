@@ -1,0 +1,53 @@
+# Receta de la caja fuerte de Ferrán y Cía.: qué se renderiza y cómo (plan maestro 5.10.9).
+#
+# La lee `arte/scripts/render_lote.py` dentro de Blender:
+#
+#   blender -b --factory-startup --python-exit-code 1 --python arte/scripts/render_lote.py -- \
+#       --receta arte/recetas/caja-fuerte.toml [--modo noche] [--salida comun_caja-fuerte-frontal]
+#
+# Las rutas son relativas a la carpeta `arte/`. La salida (PNG de 16 bits, `anclajes.json` y el
+# registro de tiempos) va a `maestros`, que no se versiona; `convertir.py` la pasa a la web.
+
+blend = "blender/cajas/caja_fuerte.blend"
+blender = "5.2.3"              # versión fijada: otra versión puede cambiar el aspecto (riesgo AR5)
+motor = "eevee"                # nunca se mezclan motores dentro de una receta
+vista = "agx"                  # AgX con el aspecto «Medium High Contrast» (5.10.8)
+maestros = ".maestros/caja-fuerte"
+
+# ART-T02: la capa frontal sin dial. El dial lo dibuja la interfaz en SVG, encima, en el anclaje.
+[[salida]]
+nombre = "comun_caja-fuerte-frontal"
+camara = "cam_frontal"
+modos = ["noche", "dia"]
+resolucion_2x = [960, 1200]
+muestras = 64
+transparente = true            # con fondo transparente también se excluye la colección `escenario`
+ocultar = ["caja/puerta/dial"]
+anclajes = ["dial", "manivela", "placa"]
+exposicion = { noche = -0.2, dia = -0.45 }
+# Zonas de control (5.10.8): el color medio de la zona tiene que quedar a ΔE00 ≤ tolerancia del
+# objetivo. La zona es [x0, y0, x1, y1] en píxeles del maestro a 2x. La mide `medir_color.py`
+# (lo llama `convertir.py`, que falla si alguna se pasa).
+# La zona es la del ejemplo del plan: dentro del hueco del dial, sobre el panel de la puerta, que
+# mira a la cámara. Los objetivos del plan (#2A5349 de noche y #1C3121 de día) son los de «la cara
+# lateral en sombra», que en la vista frontal no se ve: con ellos fallaban esta caja y también la
+# de la prueba previa (ΔE00 9,3 y 19,6, con los mismos píxeles exactos). Aquí van los colores
+# medidos en el render de S6 (el que se aprueba en /dev/apertura); así la zona vigila que el
+# aspecto no cambie sin querer.
+control_color = [
+  { zona = [445, 415, 470, 425], noche = "#3F5739", dia = "#3A6C5E", tolerancia_de = 6 },
+]
+
+# ART-S01: la apertura, 24 fotogramas sueltos a 30 fps (800 ms, el tramo de 1300 a 2100 ms de P13).
+# El fotograma 01 lleva el dial 3D en la misma posición que el SVG: la interfaz cambia uno por otro.
+[[salida]]
+nombre = "comun_caja-fuerte-apertura"
+camara = "cam_frontal"
+modos = ["noche", "dia"]
+resolucion_2x = [960, 1200]
+muestras = 48
+transparente = true
+ocultar = []
+anclajes = ["dial"]
+exposicion = { noche = -0.2, dia = -0.45 }
+secuencia = { fotogramas = 24, fps = 30, accion = "apertura", curva = [0.5, 0.0, 0.1, 1.0] }

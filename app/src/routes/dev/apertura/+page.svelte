@@ -1,0 +1,265 @@
+<script lang="ts">
+	// Banco de pruebas de la apertura (spike S6). Solo existe en desarrollo (ver `+page.ts`).
+	//
+	// Sirve para que el usuario apruebe el aspecto en su pantalla, de noche y de día
+	// (docs/plan/spikes/s6-revision.md), y para las pruebas de Playwright
+	// (app/test/e2e/apertura.spec.ts). Parámetros de la dirección (todos opcionales):
+	// - `?movimiento=completo`, `reducido` o `ninguno` (por defecto, el del ajuste, que sigue al sistema);
+	// - `?version=corta` (fotogramas 1 a 5) o `completa`;
+	// - `?escala=1x` o `2x` (por defecto, la regla de 5.7.4); `?formato=avif` o `webp`.
+	import { page } from '$app/state';
+	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
+	import ConmutadorTema from '#lib/tema/ConmutadorTema.svelte';
+	import Apertura, { type MedidaPreparar } from '#lib/caja/Apertura.svelte';
+	import { cargarManifiesto, type Manifiesto, type Reproduccion } from '#lib/caja/apertura.ts';
+
+	type Movimiento = 'sistema' | 'completo' | 'reducido' | 'ninguno';
+	const parametro = (nombre: string) => page.url.searchParams.get(nombre) ?? '';
+	const uno = <T extends string>(v: string, permitidos: readonly T[], defecto: T): T =>
+		(permitidos as readonly string[]).includes(v) ? (v as T) : defecto;
+
+	let movimiento = $state<Movimiento>(
+		uno(parametro('movimiento'), ['sistema', 'completo', 'reducido', 'ninguno'], 'sistema')
+	);
+	let version = $state(uno(parametro('version'), ['completa', 'corta'], 'completa'));
+	let escala = $state(uno(parametro('escala'), ['auto', '1x', '2x'], 'auto'));
+	let formato = $state(uno(parametro('formato'), ['auto', 'avif', 'webp'], 'auto'));
+	let compararDial = $state(false);
+
+	const modo = $derived(ajustes.resuelto?.tema ?? 'noche');
+	const movimientoUsado = $derived(
+		movimiento === 'sistema' ? (ajustes.resuelto?.movimiento ?? 'completo') : movimiento
+	);
+
+	let preparada = $state<MedidaPreparar | null>(null);
+	let reproduccion = $state<Reproduccion | null>(null);
+	let manifiesto = $state<Manifiesto | null>(null);
+	cargarManifiesto('/arte/caja-fuerte').then((m) => (manifiesto = m));
+
+	const kb = (b: number) => `${(b / 1024).toLocaleString('es-ES', { maximumFractionDigits: 1 })} KB`;
+	const ms = (n: number) => `${Math.round(n).toLocaleString('es-ES')} ms`;
+	const NOMBRES: Record<string, string> = {
+		'comun_caja-fuerte-frontal': 'Capa frontal sin dial (ART-T02)',
+		'comun_caja-fuerte-apertura': 'Apertura, 24 fotogramas (ART-S01)'
+	};
+</script>
+
+<svelte:head>
+	<title>Apertura de la caja fuerte (S6). Revientacajas</title>
+</svelte:head>
+
+<header class="cabecera">
+	<h1>Apertura de la caja fuerte</h1>
+	<div class="herramientas">
+		<a href="/dev/tema">Muestrario del tema</a>
+		<ConmutadorTema />
+	</div>
+</header>
+
+<main id="contenido">
+	<form class="mandos" onsubmit={(e) => e.preventDefault()}>
+		<label>
+			Movimiento
+			<select bind:value={movimiento}>
+				<option value="sistema">Como el ajuste ({ajustes.resuelto?.movimiento ?? 'completo'})</option>
+				<option value="completo">Completas</option>
+				<option value="reducido">Reducidas</option>
+				<option value="ninguno">Mínimas</option>
+			</select>
+		</label>
+		<label>
+			Versión
+			<select bind:value={version}>
+				<option value="completa">Completa (24 fotogramas)</option>
+				<option value="corta">Corta (fotogramas 1 a 5)</option>
+			</select>
+		</label>
+		<label>
+			Escala
+			<select bind:value={escala}>
+				<option value="auto">La de esta pantalla</option>
+				<option value="1x">1x (480 × 600)</option>
+				<option value="2x">2x (960 × 1200)</option>
+			</select>
+		</label>
+		<label>
+			Formato
+			<select bind:value={formato}>
+				<option value="auto">AVIF y, si no, WebP</option>
+				<option value="avif">Solo AVIF</option>
+				<option value="webp">Solo WebP</option>
+			</select>
+		</label>
+		<label class="casilla">
+			<input type="checkbox" bind:checked={compararDial} />
+			Ver el fotograma 01 (dial 3D) en lugar del dial SVG
+		</label>
+	</form>
+
+	<div class="escena">
+		<Apertura
+			{modo}
+			movimiento={movimientoUsado}
+			version={version as 'completa' | 'corta'}
+			escala={escala as 'auto' | '1x' | '2x'}
+			formato={formato as 'auto' | 'avif' | 'webp'}
+			{compararDial}
+			alPreparar={(m) => {
+				preparada = m;
+				reproduccion = null;
+			}}
+			alReproducir={(r) => (reproduccion = r)}
+		/>
+
+		<section class="medidas" aria-labelledby="t-medidas">
+			<h2 id="t-medidas">Medidas en este navegador</h2>
+			{#if preparada}
+				<dl>
+					<dt>Fotogramas listos</dt>
+					<dd id="medida-listos" data-valor={preparada.msListos}>
+						{preparada.fotogramas} en {ms(preparada.msListos)}
+						<span class="tenue">(descargados en {ms(preparada.msDescarga)}; el límite es 1300 ms)</span>
+					</dd>
+					<dt>Archivos</dt>
+					<dd id="medida-archivos" data-formato={preparada.formato} data-escala={preparada.escala}>
+						{preparada.formato.toUpperCase()} a {preparada.escala}, {preparada.modo === 'dia' ? 'día' : 'noche'}:
+						{kb(preparada.bytes)}
+					</dd>
+				</dl>
+			{:else}
+				<p>Preparando los fotogramas…</p>
+			{/if}
+			{#if reproduccion}
+				<dl>
+					<dt>Reproducción</dt>
+					<dd
+						id="medida-reproduccion"
+						data-pintados={reproduccion.pintados.length}
+						data-saltados={reproduccion.saltados}
+						data-peor={reproduccion.peorHuecoMs}
+						data-saltada={reproduccion.saltada}
+						data-huecos={reproduccion.huecosMs.join(' ')}
+					>
+						{reproduccion.pintados.length} fotogramas pintados, {reproduccion.saltados} saltados;
+						{ms(reproduccion.duracionMs)} (se esperaban {ms(reproduccion.esperadoMs)}); peor hueco entre
+						fotogramas de pantalla, {ms(reproduccion.peorHuecoMs)}{reproduccion.saltada ? '; saltada' : ''}
+					</dd>
+				</dl>
+			{/if}
+
+			{#if manifiesto}
+				<h2>Pesos (6.12.1)</h2>
+				<table>
+					<thead>
+						<tr><th scope="col">Recurso</th><th scope="col">Modo</th><th scope="col">AVIF 2x</th><th scope="col">WebP 2x</th><th scope="col">AVIF 1x</th></tr>
+					</thead>
+					<tbody>
+						{#each Object.entries(manifiesto.recursos) as [nombre, r] (nombre)}
+							{#each Object.entries(r.modos) as [m, e] (m)}
+								<tr>
+									<th scope="row">{NOMBRES[nombre] ?? nombre}</th>
+									<td>{m === 'dia' ? 'Día' : 'Noche'}</td>
+									<td>{kb(e['2x'].avif.bytes)}</td>
+									<td>{kb(e['2x'].webp.bytes)}</td>
+									<td>{kb(e['1x'].avif.bytes)}</td>
+								</tr>
+							{/each}
+						{/each}
+					</tbody>
+				</table>
+				<p class="tenue">Presupuesto: capa frontal ≤ 25 KB y apertura ≤ 500 KB, a 2x y en AVIF, por modo.</p>
+			{/if}
+		</section>
+	</div>
+</main>
+
+<style>
+	.cabecera {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--esp-4);
+		padding: var(--esp-5) var(--esp-5) 0;
+	}
+	.cabecera h1 {
+		margin: 0;
+		font-size: 2.25rem;
+	}
+	.herramientas {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--esp-4);
+	}
+	main {
+		max-width: 80rem;
+		padding: var(--esp-4) var(--esp-5) var(--esp-8);
+	}
+	.mandos {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: end;
+		gap: var(--esp-4);
+		margin-bottom: var(--esp-5);
+	}
+	.mandos label {
+		display: grid;
+		gap: var(--esp-1);
+	}
+	.mandos .casilla {
+		display: flex;
+		align-items: center;
+		gap: var(--esp-2);
+		min-height: var(--zona-pulsable);
+	}
+	select {
+		min-height: var(--zona-pulsable);
+		font: inherit;
+		color: var(--texto);
+		background: var(--esmalte-alto);
+		border: 1px solid var(--borde);
+		border-radius: var(--radio-campo);
+		padding: 0 var(--esp-2);
+	}
+	.escena {
+		display: grid;
+		grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+		gap: var(--esp-6);
+		align-items: start;
+	}
+	@media (max-width: 900px) {
+		.escena {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	.medidas h2 {
+		font-size: 1.25rem;
+		margin: var(--esp-4) 0 var(--esp-2);
+	}
+	dl {
+		margin: 0 0 var(--esp-3);
+	}
+	dt {
+		font-weight: 700;
+	}
+	dd {
+		margin: 0 0 var(--esp-2);
+	}
+	.tenue {
+		color: var(--texto-tenue);
+	}
+	table {
+		border-collapse: collapse;
+	}
+	th,
+	td {
+		text-align: left;
+		padding: var(--esp-1) var(--esp-3) var(--esp-1) 0;
+		border-bottom: 1px solid var(--borde);
+		font-variant-numeric: tabular-nums;
+	}
+	td {
+		white-space: nowrap;
+	}
+</style>
