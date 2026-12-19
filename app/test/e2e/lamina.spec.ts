@@ -137,8 +137,14 @@ test('movimiento reducido: sin animación y con halo fijo', async ({ page }) => 
 	await abrir(page, 'G05-mover-string');
 	await adelante(page).click();
 	await adelante(page).click();
+	// Nada del dibujo se mueve (canon K52: con «Reducidas» solo caben fundidos cortos, como el del
+	// botón al pasar el ratón, que no cuenta: se miran solo las animaciones dentro de la lámina).
 	const enMarcha = await page.evaluate(
-		() => document.getAnimations().filter((a) => a.playState === 'running').length
+		() =>
+			document.getAnimations().filter((a) => {
+				const objetivo = (a.effect as KeyframeEffect | null)?.target as Element | null;
+				return a.playState === 'running' && !!objetivo?.closest('svg.escenario');
+			}).length
 	);
 	expect(enMarcha).toBe(0);
 	const transicion = await page

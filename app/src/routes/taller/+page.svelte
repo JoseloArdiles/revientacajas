@@ -59,19 +59,30 @@
 			No se ha encontrado Rust en este equipo. Instálalo desde rustup.rs: si el instalador
 			pregunta por Visual Studio, para el taller basta la opción 3 (no instalarlo).
 		</p>
-		<button type="button" onclick={comprobarEstado}>Volver a buscar</button>
+		<button type="button" class="boton boton--secundario" onclick={comprobarEstado}>
+			Volver a buscar
+		</button>
 	{:else if estado.tipo === 'RustAntiguo'}
 		<p>Tu Rust ({estado.rustc.version}) es anterior a la 1.85. Ejecuta <code>rustup update</code>.</p>
-		<button type="button" onclick={comprobarEstado}>Volver a buscar</button>
+		<button type="button" class="boton boton--secundario" onclick={comprobarEstado}>
+			Volver a buscar
+		</button>
 	{:else if estado.tipo === 'FaltaObjetivo'}
 		<p>Rust está instalado ({estado.rustc.version}), pero falta preparar el taller.</p>
-		<button type="button" disabled={ocupado} onclick={preparar}>Preparar el taller</button>
+		<button type="button" class="boton boton--principal" disabled={ocupado} onclick={preparar}>
+			Preparar el taller
+		</button>
 	{:else}
 		<p class="placa">{estado.rustc.version}</p>
 		<p>Escribe la función <code>saludo</code> para que devuelva «¡Hola, nombre!».</p>
 		<label for="codigo">Tu código</label>
 		<textarea id="codigo" bind:value={codigo} rows="10" spellcheck="false"></textarea>
-		<button type="button" disabled={ocupado} onclick={compilarYProbar}>
+		<button
+			type="button"
+			class="boton boton--principal"
+			disabled={ocupado}
+			onclick={compilarYProbar}
+		>
 			{ocupado ? 'Compilando…' : 'Compilar y probar'}
 		</button>
 
@@ -109,30 +120,25 @@
 </main>
 
 <style>
+	/* Los colores salen de los tokens del tema (spike S8): nada escrito a mano. */
 	main {
 		max-width: 46rem;
 		margin: 0 auto;
 		padding: 2rem 1.25rem;
-		color: #f1ead8;
-	}
-	a {
-		color: #e8c35a;
 	}
 	h1 {
-		font-family: Georgia, serif;
-		color: #e8c35a;
+		color: var(--laton);
 	}
 	textarea,
 	pre {
 		width: 100%;
-		box-sizing: border-box;
-		background: #0b1714;
-		color: #f1ead8;
-		border: 1px solid #3c4f47;
-		border-radius: 6px;
+		background: var(--pizarra);
+		color: var(--texto);
+		border: 1px solid var(--borde);
+		border-radius: var(--radio-campo);
 		padding: 0.75rem;
-		font-family: ui-monospace, monospace;
-		font-size: 0.95rem;
+		font-family: var(--fuente-codigo);
+		font-size: 1rem;
 		white-space: pre-wrap;
 	}
 	label {
@@ -141,26 +147,16 @@
 	}
 	button {
 		margin-top: 0.75rem;
-		font: inherit;
-		padding: 0.6rem 1rem;
-		border-radius: 6px;
-		border: 1px solid #e8c35a;
-		background: #e8c35a;
-		color: #12241f;
-		cursor: pointer;
-	}
-	button:disabled {
-		opacity: 0.5;
 	}
 	.placa {
-		color: #b9b29e;
-		font-size: 0.9rem;
+		color: var(--texto-tenue);
+		font-size: 1rem;
 	}
 	.bien {
-		color: #cfe3c8;
+		color: var(--exito);
 	}
 	.mal {
-		color: #ffd0c4;
+		color: var(--error);
 	}
 	ul {
 		list-style: none;

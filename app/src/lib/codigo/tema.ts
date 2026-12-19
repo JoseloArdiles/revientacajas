@@ -26,8 +26,9 @@ export const tema = EditorView.theme({
 	},
 	'.cm-scroller': {
 		fontFamily: 'var(--fuente-codigo)',
-		// CMP-15: 18 px con 28 de interlínea, que crece con el tamaño de texto del jugador.
-		fontSize: 'calc(1.125rem * var(--escala-texto, 1))',
+		// CMP-15: 18 px con 28 de interlínea. Crece con el tamaño de texto del jugador porque el
+		// tema (S8) escala el `rem` de la raíz; multiplicar aquí otra vez lo escalaría dos veces.
+		fontSize: '1.125rem',
 		lineHeight: '1.56',
 		// Sin ligaduras: `=>` y `!=` se ven como se teclean.
 		fontVariantLigatures: 'none',

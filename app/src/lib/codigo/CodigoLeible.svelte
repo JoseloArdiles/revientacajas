@@ -98,7 +98,7 @@
 		padding: 0.5rem 0;
 		overflow-x: auto;
 		font-family: var(--fuente-codigo);
-		font-size: calc(1.125rem * var(--escala-texto, 1));
+		font-size: 1.125rem; /* el rem ya crece con el tamaño del texto (S8) */
 		line-height: 1.56;
 		font-variant-ligatures: none;
 		font-feature-settings:

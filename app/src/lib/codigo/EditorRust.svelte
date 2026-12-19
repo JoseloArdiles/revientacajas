@@ -139,7 +139,7 @@
 		margin: 0;
 		padding: 0.5rem 0.75rem 0.5rem 3.5rem;
 		font-family: var(--fuente-codigo);
-		font-size: calc(1.125rem * var(--escala-texto, 1));
+		font-size: 1.125rem; /* el rem ya crece con el tamaño del texto (S8) */
 		line-height: 1.56;
 		color: var(--texto);
 		background: var(--pizarra);

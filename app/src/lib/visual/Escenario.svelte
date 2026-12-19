@@ -144,6 +144,9 @@
 		width: 100%;
 		height: auto;
 		overflow: visible;
+		/* El dibujo es una imagen sin nada que pulsar. Los halos y las flechas que sobresalen del
+		   viewBox no deben tapar los botones de la manivela. */
+		pointer-events: none;
 	}
 	/* Lo que se mueve: solo lo que cambia de sitio. */
 	.nodo {

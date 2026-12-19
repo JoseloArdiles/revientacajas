@@ -40,7 +40,7 @@ jobs:
         run: cargo build --locked -p nucleo --features superficie-completa
       - name: Pruebas del taller (prefiltro, compilar y ejecutar en wasmtime)
         run: cargo test --locked -p taller
-      - name: Pruebas de xtask (validación del contenido y los 3 retos mal etiquetados)
+      - name: Pruebas de xtask (validación del contenido, los 3 retos mal etiquetados y los tokens del tema)
         run: cargo test --locked -p xtask
 
   contenido:
@@ -111,6 +111,10 @@ jobs:
       - name: Dependencias de la interfaz
         run: npm ci --ignore-scripts
         working-directory: app
+      - name: Tokens del tema al día y contrastes WCAG comprobados (cargo xtask tokens --comprobar)
+        # Falla si una pareja de tokens.toml no llega a su contraste mínimo, si una cifra del canon
+        # no coincide con la medida o si tokens.css no es exactamente lo que genera tokens.toml.
+        run: cargo xtask tokens --comprobar >> "$GITHUB_STEP_SUMMARY"
       - name: WASM de publicación dentro del presupuesto (200 KB con brotli)
         run: cargo xtask medir >> "$GITHUB_STEP_SUMMARY"
       - name: Tipos de la frontera Rust-TypeScript (svelte-check)
@@ -125,7 +129,7 @@ jobs:
       - name: Navegadores de Playwright
         run: npx playwright install --with-deps chromium firefox webkit
         working-directory: app
-      - name: Pruebas del editor y de la lámina (Playwright en Chromium, Firefox y WebKit)
+      - name: Pruebas del editor, la lámina y el tema (Playwright y axe en Chromium, Firefox y WebKit)
         run: npm run e2e
         working-directory: app
       - name: Guardar las trazas de Playwright si algo falla

@@ -71,8 +71,11 @@
 		<p class="placa">
 			Esqueleto S1 · núcleo {version || '…'} · {esEscritorio() ? 'escritorio' : 'web'}
 			{#if esEscritorio()}· <a href="/taller">Ir al taller</a>{/if}
+			· <a href="/ajustes/aspecto">Ajustes</a>
 			<!-- Solo en desarrollo: en la app de escritorio no hay barra de direcciones para llegar. -->
-			{#if import.meta.env.DEV}· <a href="/dev/editor">Banco del editor</a>{/if}
+			{#if import.meta.env.DEV}
+				· <a href="/dev/editor">Banco del editor</a> · <a href="/dev/tema">Muestrario del tema</a>
+			{/if}
 		</p>
 	</header>
 
@@ -100,7 +103,9 @@
 						La respuesta era: <strong>{nombreRespuesta[explicacion.respuesta_correcta]}</strong>.
 					</p>
 					<p>{explicacion.explicacion}</p>
-					<button type="button" onclick={siguienteRueda}>Siguiente rueda</button>
+					<button type="button" class="boton boton--principal" onclick={siguienteRueda}
+						>Siguiente rueda</button
+					>
 				</div>
 			{:else}
 				<fieldset>
@@ -113,10 +118,19 @@
 					{/each}
 				</fieldset>
 				<div class="acciones">
-					<button type="button" disabled={!elegida} onclick={() => responder('probar')}>
+					<button
+						type="button"
+						class="boton boton--principal"
+						disabled={!elegida}
+						onclick={() => responder('probar')}
+					>
 						Probar combinación
 					</button>
-					<button type="button" class="secundario" onclick={() => responder('no-lo-se')}>
+					<button
+						type="button"
+						class="boton boton--secundario"
+						onclick={() => responder('no-lo-se')}
+					>
 						No lo sé todavía
 					</button>
 				</div>
@@ -126,94 +140,76 @@
 </main>
 
 <style>
-	:global(body) {
-		margin: 0;
-		background: #12241f;
-		color: #f1ead8;
-		font-family: system-ui, sans-serif;
-		line-height: 1.5;
-	}
+	/* Los colores salen de los tokens del tema (spike S8): nada escrito a mano. */
 	main {
 		max-width: 46rem;
 		margin: 0 auto;
 		padding: 2rem 1.25rem;
 	}
 	h1 {
-		font-family: Georgia, serif;
-		color: #e8c35a;
+		color: var(--laton);
 		margin: 0;
-	}
-	.placa a {
-		color: #e8c35a;
 	}
 	.placa,
 	.contador {
-		color: #b9b29e;
-		font-size: 0.9rem;
+		color: var(--texto-tenue);
+		font-size: 1rem;
 	}
 	.codigo {
-		background: #0b1714;
-		border: 1px solid #3c4f47;
-		border-radius: 6px;
+		background: var(--pizarra);
+		box-shadow: var(--grabado);
+		border-radius: var(--radio-ventanilla);
 		padding: 1rem;
 		overflow-x: auto;
-		font-size: 0.95rem;
+		font-size: 1rem;
 	}
-	/* Código sobrio (canon K87): sin azul, naranja, latón ni rojo. */
+	/* Código sobrio (canon K87): todo en el color del texto, con peso y cursiva. */
 	.PalabraClave {
-		font-weight: 700;
+		font-weight: 600;
 	}
 	.Macro {
-		font-style: italic;
+		font-weight: 500;
 	}
 	.Texto {
-		color: #cfe3c8;
+		font-style: italic;
 	}
 	.Comentario {
-		color: #8e9a90;
+		color: var(--codigo-comentario);
 	}
 	fieldset {
-		border: 1px solid #3c4f47;
-		border-radius: 6px;
+		border: 1px solid var(--borde);
+		border-radius: var(--radio-campo);
 		display: flex;
-		gap: 1.5rem;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.5rem;
+	}
+	fieldset label {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: var(--zona-pulsable);
+	}
+	fieldset input {
+		width: 20px;
+		height: 20px;
+		accent-color: var(--laton);
 	}
 	.acciones {
 		display: flex;
+		flex-wrap: wrap;
 		gap: 0.75rem;
 		margin-top: 1rem;
 	}
-	button {
-		font: inherit;
-		padding: 0.6rem 1rem;
-		border-radius: 6px;
-		border: 1px solid #e8c35a;
-		background: #e8c35a;
-		color: #12241f;
-		cursor: pointer;
-	}
-	button:disabled {
-		opacity: 0.5;
-		cursor: not-allowed;
-	}
-	button.secundario {
-		background: transparent;
-		color: #f1ead8;
-	}
-	button:focus-visible {
-		outline: 3px solid #f1ead8;
-		outline-offset: 2px;
-	}
 	.veredicto {
-		border-left: 4px solid #e8c35a;
+		border-left: 4px solid var(--laton);
 		padding: 0.25rem 1rem;
 		margin-top: 1rem;
 	}
 	.titular {
 		font-weight: 700;
-		font-size: 1.1rem;
+		font-size: 1.25rem;
 	}
 	.error {
-		color: #ffd0c4;
+		color: var(--error);
 	}
 </style>

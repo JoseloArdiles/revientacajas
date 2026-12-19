@@ -1,0 +1,239 @@
+/*
+ * Tokens del tema «Esmalte y pan de oro» (canon d.13; plan 6.5.8).
+ *
+ * GENERADO por `cargo xtask tokens` desde `tokens.toml`. No lo edites a mano: cambia el TOML
+ * y vuelve a ejecutar la orden. La CI falla si este archivo no está al día.
+ *
+ * Un solo mecanismo (canon K105): cada color se escribe una vez con light-dark(día, noche).
+ * Sin atributo en <html> manda el sistema; data-tema="noche|dia" solo fuerza color-scheme.
+ */
+
+:root {
+	/* Sin atributo, manda el modo claro u oscuro del sistema. */
+	color-scheme: light dark;
+
+	/* Color base (canon d.13): verde botella y latón de noche, celadón y tinta verde de día */
+	--esmalte: light-dark(#D8E4DC, #16332C); /* fondo general */
+	--esmalte-alto: light-dark(#EEF4EF, #1F433A); /* paneles y superficies elevadas */
+	--pizarra: light-dark(#F6F9F4, #0F2621); /* ventanilla de código y láminas */
+	--texto: light-dark(#13281F, #F1E8CF); /* tinta verde y marfil */
+	--texto-tenue: light-dark(#3D584D, #BCC2AC);
+	--laton: light-dark(#7A5A10, #E2BC5E); /* acento interactivo: botón principal, foco, progreso */
+	--sobre-laton: light-dark(#FFFBF0, #16332C); /* texto del botón principal */
+	--placa: #E2BC5E; /* el latón de las placas es latón con cualquier luz */
+	--sobre-placa: light-dark(#13281F, #16332C);
+	--granate: light-dark(#8B2A36, #7A1F2B); /* alarma y sellos; de noche es una superficie */
+	--granate-texto: light-dark(#8B2A36, #EC979E); /* el granate cuando es texto (maqueta) */
+	--sobre-granate: light-dark(#FFFBF0, #F1E8CF); /* texto sobre una superficie granate */
+	--borde: light-dark(#5F7368, #8C9C72); /* bordes de los campos (3:1 o más) */
+	--linea-actual: light-dark(#E8EFD9, #1F3E34); /* línea de código en ejecución */
+
+	/* Semánticos (canon d.13): siempre con su icono de forma y su palabra, nunca solo el color */
+	--exito: light-dark(#1B6E41, #86E0A8);
+	--exito-fondo: light-dark(#D2EDDB, #1D4C3B);
+	--error: light-dark(#A8231B, #FF9A8F);
+	--error-fondo: light-dark(#F7DAD6, #4B2329);
+	--aviso: light-dark(#8A4B00, #F6A957);
+	--aviso-fondo: light-dark(#F6E4C6, #4A3519);
+	--info: light-dark(#1D5A94, #8CC8FF);
+	--info-fondo: light-dark(#D7E6F4, #1C3A52);
+
+	/* Estados de la memoria (canon d.13, K72): el mismo color significa lo mismo en todo el juego */
+	--mem-dueno: var(--texto);
+	--mem-compartido: light-dark(#1D5A94, #8CC8FF); /* préstamo & */
+	--mem-mutable: light-dark(#A4470F, #F4975A); /* préstamo &mut */
+	--mem-movido: light-dark(#6F8078, #7E918A);
+
+	/* Código sobrio (canon K87): todo en --texto; solo los comentarios llevan el gris de lápiz */
+	--codigo-comentario: light-dark(#4A4A40, #C4C8C8);
+
+	/* Decorativos (canon d.13): nunca texto ni información */
+	--pan-de-oro: #C9A23F;
+	--herrumbre: #B4532A; /* óxido, rastro del Palanca */
+	--cardenillo: #5E9C8A;
+	--luz-sodio: #F6C66B; /* apertura, pestillos retirados */
+
+	/* Materiales de los objetos (canon d.13): conservan su color con cualquier luz */
+	--terciopelo: light-dark(#1E463B, #12302A); /* forro del estuche */
+	--terciopelo-hueco: light-dark(#6E9184, #5E7F73); /* silueta de la insignia que falta */
+	--hierro: light-dark(#5D6A64, #7D8A84); /* pestillo echado */
+	--marfil-esfera: #F1E8CF; /* esfera del dial */
+	--tinta-esfera: #16332C; /* marcas y números del dial */
+	--baquelita: #2B231E; /* interruptores */
+
+	/* Relieve (dirección §4.5): sombras teñidas de esmalte, nunca gris común */
+	--luz-canto: light-dark(rgb(255 255 255 / 0.7), rgb(255 255 240 / 0.1));
+	--luz-canto-suave: light-dark(rgb(255 255 255 / 0.6), rgb(255 255 240 / 0.06));
+	--sombra-chapa: light-dark(rgb(19 40 31 / 0.18), rgb(4 16 13 / 0.55));
+	--sombra-caida: light-dark(rgb(19 40 31 / 0.22), rgb(4 16 13 / 0.6));
+	--sombra-hueco: light-dark(rgb(19 40 31 / 0.16), rgb(4 16 13 / 0.55));
+	--sombra-puerta: light-dark(rgb(19 40 31 / 0.28), rgb(4 16 13 / 0.7));
+	--relieve-1: inset 0 1px 0 var(--luz-canto), 0 2px 0 var(--sombra-chapa), 0 8px 16px -8px var(--sombra-caida);
+	--grabado: inset 0 2px 3px var(--sombra-hueco), inset 0 -1px 0 var(--luz-canto-suave);
+	--puerta: inset 0 1px 0 var(--luz-canto-suave), 0 24px 48px -24px var(--sombra-puerta);
+
+	/* Tipografía (canon d.13, K50). Las fuentes llegan en S11; mientras, las de respaldo */
+	--fuente-titulos: 'Besley', Georgia, serif;
+	--fuente-texto: 'Archivo', system-ui, sans-serif;
+	--fuente-codigo: 'Recursive', ui-monospace, 'Cascadia Mono', monospace;
+	--escala-texto: 1; /* de 0,9 a 2,0 en 7 pasos (K53); la pone tema-inicial.js */
+
+	/* Forma y espacio (canon d.13) */
+	--radio-puerta: 20px;
+	--radio-ventanilla: 12px;
+	--radio-boton: 8px;
+	--radio-campo: 6px;
+	--radio-ficha: 4px;
+	--esp-1: 4px;
+	--esp-2: 8px;
+	--esp-3: 12px;
+	--esp-4: 16px;
+	--esp-5: 24px;
+	--esp-6: 32px;
+	--esp-7: 48px;
+	--esp-8: 64px;
+	--esp-9: 96px;
+	--zona-pulsable: 44px; /* objetivo táctil mínimo (d.16) */
+
+	/* Foco (canon d.16): anillo de latón de 3 px con 2 px de separación, nunca animado */
+	--foco-anillo: 3px solid var(--laton);
+	--foco-separacion: 2px;
+
+	/* Movimiento (canon d.13) */
+	--dur-instante: 80ms;
+	--dur-rapida: 120ms;
+	--dur-base: 200ms;
+	--dur-media: 320ms;
+	--dur-lenta: 480ms;
+	--dur-escena: 2600ms; /* apertura completa (K59) */
+	--dur-salto-dial: 150ms; /* un diente del trinquete */
+	--dur-tema: 400ms; /* fundido al cambiar de modo, como una lámpara */
+	--curva-salida: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--curva-entrada: cubic-bezier(0.4, 0, 1, 1);
+	--curva-mecanica: cubic-bezier(0.5, 0, 0.1, 1);
+}
+
+/* El ajuste «Modo de color» fuerza un modo (canon K51). */
+:root[data-tema='noche'] {
+	color-scheme: dark;
+}
+:root[data-tema='dia'] {
+	color-scheme: light;
+}
+
+/* Esmalte «Azul telégrafo» (mercado del Tuerto): solo cambia la noche; de día se queda el de serie */
+:root[data-esmalte='azul-telegrafo'] {
+	--esmalte: light-dark(#D8E4DC, #172C3D);
+	--esmalte-alto: light-dark(#EEF4EF, #203A50);
+	--pizarra: light-dark(#F6F9F4, #0F2130);
+}
+
+/* Esmalte «Gris acero» (mercado del Tuerto): solo cambia el día; de noche se queda el de serie */
+:root[data-esmalte='gris-acero'] {
+	--esmalte: light-dark(#DCE2E4, #16332C);
+	--esmalte-alto: light-dark(#F0F3F4, #1F433A);
+	--pizarra: light-dark(#F7F9FA, #0F2621);
+}
+
+/* Colores para daltonismo rojo y verde (K64, K88): ningún semántico coincide con un --mem-* */
+:root[data-daltonismo='rojo-verde'] {
+	--exito: var(--texto);
+	--error: light-dark(#A4470F, #F4975A);
+	--aviso: light-dark(#6E5A00, #F2D35B);
+	--info: var(--texto);
+}
+
+/* Contraste alto (canon d.13): sin superficies intermedias, bordes del color del texto y relieve plano de 2 px */
+:root[data-contraste='alto'] {
+	--esmalte: light-dark(#FFFFFF, #0C221C);
+	--esmalte-alto: var(--esmalte);
+	--pizarra: var(--esmalte);
+	--texto: light-dark(#06140F, #FFFFFF);
+	--texto-tenue: var(--texto);
+	--laton: light-dark(#5A3E00, #FFD866);
+	--sobre-laton: light-dark(#FFFFFF, #0C221C);
+	--borde: var(--texto);
+	--linea-actual: light-dark(#FFF2C2, #2A3B1A);
+	--relieve-1: 0 0 0 2px var(--texto);
+	--grabado: inset 0 0 0 2px var(--texto);
+	--puerta: 0 0 0 2px var(--texto);
+}
+
+/* Animaciones «Reducidas» (K52): fundidos cortos, nada se desplaza */
+:root[data-movimiento='reducido'] {
+	--dur-media: 120ms;
+	--dur-lenta: 120ms;
+	--dur-escena: var(--dur-base);
+	--dur-salto-dial: 0ms;
+	--dur-tema: 120ms;
+}
+
+/* Animaciones «Mínimas» (K52): los cambios ocurren sin animación; el halo de las láminas se queda (K60) */
+:root[data-movimiento='ninguno'] {
+	--dur-instante: 0ms;
+	--dur-rapida: 0ms;
+	--dur-base: 0ms;
+	--dur-media: 0ms;
+	--dur-lenta: 0ms;
+	--dur-escena: 0ms;
+	--dur-salto-dial: 0ms;
+	--dur-tema: 0ms;
+}
+
+/*
+ * Contrastes comprobados (WCAG 2.x), noche y día:
+ * - texto sobre esmalte: noche 11,13, día 11,88 (mínimo 7,00)
+ * - texto sobre esmalte-alto: noche 8,94, día 13,93 (mínimo 7,00)
+ * - texto sobre pizarra: noche 13,02, día 14,64 (mínimo 7,00)
+ * - texto-tenue sobre esmalte: noche 7,42, día 5,94 (mínimo 4,50)
+ * - texto-tenue sobre esmalte-alto: noche 5,96, día 6,97 (mínimo 4,50)
+ * - texto-tenue sobre pizarra: noche 8,68, día 7,32 (mínimo 4,50)
+ * - laton sobre esmalte: noche 7,51, día 4,87 (mínimo 4,50)
+ * - laton sobre esmalte-alto: noche 6,03, día 5,71 (mínimo 4,50)
+ * - laton sobre pizarra: noche 8,78, día 6,00 (mínimo 3,00)
+ * - sobre-laton sobre laton: noche 7,51, día 6,16 (mínimo 4,50)
+ * - sobre-placa sobre placa: noche 7,51, día 8,58 (mínimo 4,50)
+ * - sobre-granate sobre granate: noche 8,35, día 8,18 (mínimo 4,50)
+ * - granate-texto sobre esmalte: noche 6,14, día 6,47 (mínimo 4,50)
+ * - borde sobre esmalte: noche 4,61, día 3,88 (mínimo 3,00)
+ * - borde sobre esmalte-alto: noche 3,70, día 4,55 (mínimo 3,00)
+ * - borde sobre pizarra: noche 5,39, día 4,78 (mínimo 3,00)
+ * - texto sobre linea-actual: noche 9,56, día 13,16 (mínimo 7,00)
+ * - codigo-comentario sobre pizarra: noche 9,43, día 8,43 (mínimo 4,50)
+ * - codigo-comentario sobre linea-actual: noche 6,92, día 7,58 (mínimo 4,50)
+ * - exito sobre esmalte: noche 8,58, día 4,79 (mínimo 4,50)
+ * - exito sobre exito-fondo: noche 6,16, día 5,03 (mínimo 4,50)
+ * - error sobre esmalte: noche 6,65, día 5,49 (mínimo 4,50)
+ * - error sobre error-fondo: noche 6,54, día 5,46 (mínimo 4,50)
+ * - aviso sobre esmalte: noche 6,95, día 5,20 (mínimo 4,50)
+ * - aviso sobre aviso-fondo: noche 5,91, día 5,45 (mínimo 4,50)
+ * - info sobre esmalte: noche 7,66, día 5,46 (mínimo 4,50)
+ * - info sobre info-fondo: noche 6,65, día 5,61 (mínimo 4,50)
+ * - texto sobre exito-fondo: noche 8,00, día 12,49 (mínimo 4,50)
+ * - texto sobre error-fondo: noche 10,93, día 11,81 (mínimo 4,50)
+ * - texto sobre aviso-fondo: noche 9,47, día 12,46 (mínimo 4,50)
+ * - texto sobre info-fondo: noche 9,67, día 12,22 (mínimo 4,50)
+ * - mem-compartido sobre pizarra: noche 8,96, día 6,72 (mínimo 3,00)
+ * - mem-mutable sobre pizarra: noche 7,14, día 5,67 (mínimo 3,00)
+ * - mem-movido sobre pizarra: noche 4,78, día 3,93 (mínimo 3,00)
+ * - texto sobre esmalte [azul-telegrafo]: noche 11,74, día 11,88 (mínimo 7,00)
+ * - texto-tenue sobre esmalte-alto [azul-telegrafo]: noche 6,42, día 6,97 (mínimo 4,50)
+ * - laton sobre esmalte-alto [azul-telegrafo]: noche 6,50, día 5,71 (mínimo 4,50)
+ * - borde sobre esmalte-alto [azul-telegrafo]: noche 3,99, día 4,55 (mínimo 3,00)
+ * - codigo-comentario sobre pizarra [azul-telegrafo]: noche 9,72, día 8,43 (mínimo 4,50)
+ * - texto sobre esmalte [gris-acero]: noche 11,13, día 11,87 (mínimo 7,00)
+ * - texto-tenue sobre esmalte [gris-acero]: noche 7,42, día 5,94 (mínimo 4,50)
+ * - laton sobre esmalte [gris-acero]: noche 7,51, día 4,86 (mínimo 4,50)
+ * - borde sobre esmalte [gris-acero]: noche 4,61, día 3,88 (mínimo 3,00)
+ * - codigo-comentario sobre pizarra [gris-acero]: noche 9,43, día 8,48 (mínimo 4,50)
+ * - error sobre error-fondo [daltonismo-rojo-verde]: noche 5,99, día 4,58 (mínimo 4,50)
+ * - aviso sobre aviso-fondo [daltonismo-rojo-verde]: noche 7,85, día 5,39 (mínimo 4,50)
+ * - exito sobre exito-fondo [daltonismo-rojo-verde]: noche 8,00, día 12,49 (mínimo 4,50)
+ * - texto sobre esmalte [contraste-alto]: noche 16,65, día 18,84 (mínimo 7,00)
+ * - laton sobre esmalte [contraste-alto]: noche 12,10, día 9,89 (mínimo 7,00)
+ * - sobre-laton sobre laton [contraste-alto]: noche 12,10, día 9,89 (mínimo 7,00)
+ * - texto sobre linea-actual [contraste-alto]: noche 12,08, día 16,80 (mínimo 7,00)
+ * - codigo-comentario sobre pizarra [contraste-alto]: noche 9,87, día 8,96 (mínimo 4,50)
+ * - error sobre esmalte [contraste-alto]: noche 8,14, día 7,19 (mínimo 4,50)
+ * - exito sobre esmalte [contraste-alto]: noche 10,50, día 6,26 (mínimo 4,50)
+ */
