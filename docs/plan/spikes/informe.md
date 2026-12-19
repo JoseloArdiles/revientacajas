@@ -182,6 +182,14 @@ repositorio, revertir el *commit* de la PR.
     publicación. Se pueden borrar cuando termine la fase desplegada de S7.
 15. **El WebKit de Playwright para Windows no reproduce audio** aunque `canPlayType` diga «probably»
     para Opus y AAC: el audio de WebKit solo se puede medir en Safari.
+16. **Los ejecutores de Linux de GitHub no tienen tarjeta de sonido**, y sin ninguna salida de audio
+    Firefox no reproduce nada: da `MediaError` 3 «OnMediaSinkAudioError» y, con varios `<source>`,
+    se quedaba «sonando» sin avisar. Falló en la CI de la PR y se reprodujo en la imagen de
+    Playwright (12 de 12); en Windows no pasa. Arreglo: la CI crea una salida nula de PulseAudio
+    antes de las pruebas, y la página elige la fuente con `canPlayType` y la pone en `src` para que
+    el error se vea. Las pruebas de audio de la CI (también las de H1 en adelante) necesitan esa
+    salida nula; y el juego debe tratar «no hay salida de sonido» como un caso normal (sin sonido,
+    sin error a la vista).
 
 ### Cómo probarlo en tu equipo
 

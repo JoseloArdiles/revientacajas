@@ -42,6 +42,7 @@
 	let puedeOpus = $state('');
 	let puedeAac = $state('');
 	let audioElegido = $state('');
+	let fuenteAudio = $state('');
 	let reproduccion = $state('sin probar');
 	let estadoAvif = $state('cargando');
 	let audio: HTMLAudioElement | undefined = $state();
@@ -177,7 +178,10 @@
 			});
 			reproduccion = 'sonó entero';
 		} catch (e) {
-			reproduccion = `error: ${e instanceof Error ? e.message : String(e)}`;
+			reproduccion =
+				e instanceof MediaError
+					? `error del audio ${e.code}: ${e.message || 'sin mensaje'}`
+					: `error: ${e instanceof Error ? e.message : String(e)}`;
 		}
 	}
 
@@ -196,8 +200,12 @@
 		const prueba = document.createElement('audio');
 		puedeOpus = prueba.canPlayType(TIPO_OPUS);
 		puedeAac = prueba.canPlayType(TIPO_AAC);
-		// Si ninguno de los dos se puede reproducir, `loadedmetadata` no llega nunca.
-		if (!puedeOpus && !puedeAac) audioElegido = 'ninguno';
+		// La fuente se elige aquí y va en `src`, no con varios `<source>`: así, si el audio falla (por
+		// ejemplo, Firefox sin ninguna salida de sonido da «OnMediaSinkAudioError»), el error llega al
+		// elemento y se ve; con `<source>`, Firefox se quedaba «sonando» sin avisar (S7). Si no sabe
+		// reproducir ninguno de los dos, `loadedmetadata` no llega nunca.
+		fuenteAudio = puedeOpus ? AUDIO_OPUS : puedeAac ? AUDIO_AAC : '';
+		if (!fuenteAudio) audioElegido = 'ninguno';
 		void actualizar();
 	});
 </script>
@@ -262,16 +270,14 @@
 			«<span data-testid="puede-aac">{puedeAac}</span>». Elegido:
 			<strong data-testid="audio-elegido">{audioElegido || '…'}</strong>.
 		</p>
-		<!-- El orden importa: el navegador se queda con la primera fuente que sabe reproducir. -->
-		<audio bind:this={audio} preload="metadata" onloadedmetadata={audioListo}>
-			<source src={AUDIO_OPUS} type={TIPO_OPUS} />
-			<!-- Si la última fuente falla, el navegador se ha quedado sin ninguna. -->
-			<source
-				src={AUDIO_AAC}
-				type={TIPO_AAC}
-				onerror={() => (audioElegido = 'ninguno (no pudo cargar ninguna fuente)')}
-			/>
-		</audio>
+		<!-- Opus si el navegador lo sabe reproducir y si no AAC: lo elige `onMount` con `canPlayType`. -->
+		<audio
+			bind:this={audio}
+			src={fuenteAudio || undefined}
+			preload="metadata"
+			onloadedmetadata={audioListo}
+			onerror={() => (audioElegido = `ninguno (no pudo cargar ${fuenteAudio})`)}
+		></audio>
 		<p>
 			<button class="boton boton--secundario" onclick={reproducir}>Reproducir el tic del dial</button>
 			<span data-testid="reproduccion" aria-live="polite">{reproduccion}</span>
