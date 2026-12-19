@@ -6,11 +6,14 @@
 // tener que escribir su nombre completo cada vez.
 use std::io::{self, Write};
 
-/// Muestra el símbolo `> `, espera a que el jugador escriba algo y
+use crate::estilo;
+
+/// Muestra el símbolo ` » `, espera a que el jugador escriba algo y
 /// pulse Enter, y devuelve el texto SIN espacios ni saltos de línea
 /// sobrantes al principio o al final.
 pub fn leer_linea() -> String {
-    print!("> ");
+    // El "»" dorado es la señal de que el juego espera que escribas.
+    print!("{} ", estilo::dorado("  »"));
     // `print!` (sin "ln") no salta de línea, y a veces el texto se queda
     // "esperando" en memoria. `flush` obliga a mostrarlo ya.
     io::stdout().flush().expect("No se pudo escribir en la pantalla");
@@ -24,7 +27,7 @@ pub fn leer_linea() -> String {
 
     if bytes_leidos == 0 {
         println!();
-        println!("(No hay más entrada. ¡Hasta la próxima!)");
+        println!("{}", estilo::tenue("(No hay más entrada. ¡Hasta la próxima!)"));
         std::process::exit(0);
     }
 
@@ -41,6 +44,9 @@ pub fn preguntar(pregunta: &str) -> String {
 /// Espera a que el jugador pulse Enter para continuar.
 pub fn pausa() {
     println!();
-    println!("(Pulsa Enter para continuar)");
+    println!(
+        "{}",
+        estilo::tenue("  ─────────────  Pulsa Enter para continuar  ─────────────")
+    );
     leer_linea();
 }

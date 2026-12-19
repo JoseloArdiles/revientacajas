@@ -12,30 +12,42 @@
 //  de abajo le dice a Rust: "existe src/<nombre>.rs, inclúyelo".
 // =====================================================================
 
-mod ajustes; // números para ajustar la dificultad
+mod ajustes; // números para ajustar la dificultad (y la pantalla)
+mod arte; // los dibujos hechos con letras y sus colores
 mod caja; // la caja fuerte, su código y sus pistas
 mod comandos; // entender lo que escribe el jugador
 mod entrada; // leer del teclado
+mod estilo; // colores, marcos y efectos de la pantalla
 mod jugador; // el ladrón (tú)
+mod pantalla; // las pantallas grandes: título, alarma, final...
 mod tienda; // el mercado negro
 
 use ajustes::{ALARMAS_MAXIMAS, BONUS_POR_INTENTO, INTENTOS_SILENCIADOR};
-use caja::{Caja, TipoCaja};
+use caja::{Caja, Pista, TipoCaja};
 use comandos::Comando;
-use jugador::Jugador;
+use jugador::{Jugador, Resultado};
 
-/// Las tres formas en que puede terminar el golpe a una caja.
-enum Resultado {
-    Abierta,
-    Alarma,
-    Huida,
-}
+/// La noche: las cajas en orden de dificultad.
+///
+/// Es una CONSTANTE (`const`) con un "array": una lista de tamaño fijo.
+/// `[TipoCaja; 5]` se lee "5 elementos de tipo TipoCaja". Al estar
+/// fuera de `main`, otros archivos pueden usarla con `crate::NOCHE`
+/// (`crate` significa "la raíz del proyecto", o sea, este archivo).
+const NOCHE: [TipoCaja; 5] = [
+    TipoCaja::Hucha,
+    TipoCaja::Hucha,
+    TipoCaja::Fuerte,
+    TipoCaja::Fuerte,
+    TipoCaja::Banco,
+];
 
 /// `main` es donde empieza el programa. Siempre.
 fn main() {
-    mostrar_titulo();
+    pantalla::mostrar_titulo();
 
-    let nombre = entrada::preguntar("¿Cómo te llaman en el mundo del hampa?");
+    let nombre = entrada::preguntar(&estilo::titulo(
+        "  ¿Cómo te llaman en el mundo del hampa?",
+    ));
     // Si el jugador no escribe nada, le ponemos un apodo por defecto.
     let nombre = if nombre.is_empty() {
         String::from("El Gato")
@@ -44,41 +56,50 @@ fn main() {
     };
     let mut jugador = Jugador::nuevo(nombre);
 
+    estilo::limpiar_pantalla();
     println!();
-    println!(
-        "Bienvenido, {}. Esta noche hay cinco cajas esperándote.",
-        jugador.nombre
+    estilo::teclear(
+        &format!(
+            "  Bienvenido, {}. Esta noche hay cinco cajas esperándote.",
+            jugador.nombre
+        ),
+        estilo::AMBAR,
     );
-    mostrar_instrucciones();
+    pantalla::mostrar_instrucciones();
     entrada::pausa();
 
-    // La noche: una lista con las cajas en orden de dificultad.
-    let noche = [
-        TipoCaja::Hucha,
-        TipoCaja::Hucha,
-        TipoCaja::Fuerte,
-        TipoCaja::Fuerte,
-        TipoCaja::Banco,
-    ];
-
-    for (indice, tipo) in noche.iter().enumerate() {
-        println!();
-        println!("===============  GOLPE {} DE {}  ===============", indice + 1, noche.len());
-        jugador.mostrar();
+    // Recorremos la noche caja a caja. `for tipo in NOCHE` nos da cada
+    // elemento de la lista, uno detrás de otro.
+    for tipo in NOCHE {
         tienda::visitar(&mut jugador);
 
-        // `*tipo` "saca" el valor de la referencia que nos da `iter()`.
-        match asaltar_caja(&mut jugador, *tipo) {
+        let resultado = asaltar_caja(&mut jugador, tipo);
+        // Apuntamos cómo acabó este golpe (para la cabecera y el final).
+        jugador.ruta.push(resultado);
+
+        match resultado {
             Resultado::Abierta => jugador.cajas_abiertas += 1,
-            Resultado::Huida => println!("Sales por la ventana sin hacer ruido. Mejor no arriesgar..."),
+            Resultado::Huida => {
+                println!();
+                estilo::teclear(
+                    "  Sales por la ventana sin hacer ruido. Mejor no arriesgar...",
+                    estilo::GRIS,
+                );
+            }
             Resultado::Alarma => {
                 jugador.alarmas += 1;
                 if jugador.esta_detenido() {
                     break; // `break` sale del bucle `for`: se acabó la noche.
                 }
+                println!();
                 println!(
-                    "Consigues escapar por los pelos. Alarmas: {}/{ALARMAS_MAXIMAS}",
-                    jugador.alarmas
+                    "  {} {}",
+                    estilo::aviso("Consigues escapar por los pelos."),
+                    estilo::peligro(&format!("Alarmas: {}/{ALARMAS_MAXIMAS}", jugador.alarmas))
+                );
+                println!(
+                    "  {}",
+                    estilo::tenue("La policía ya conoce tu cara. Una más y estás perdido.")
                 );
             }
         }
@@ -91,143 +112,221 @@ fn main() {
 /// El golpe a UNA caja: se repite hasta que la abres, huyes o salta la alarma.
 fn asaltar_caja(jugador: &mut Jugador, tipo: TipoCaja) -> Resultado {
     let mut caja = Caja::nueva(tipo);
-
-    println!("{}", tipo.dibujo());
-    println!(
-        "Delante de ti, una {} de {} dígitos. Tienes {} intentos antes de que salte la alarma.",
-        tipo.nombre(),
-        tipo.digitos(),
-        caja.intentos_restantes
-    );
+    // El mensaje que contestó la caja a lo último que hiciste. Lo
+    // enseñamos debajo del panel después de redibujar la pantalla.
+    let mut aviso = String::new();
+    let mut ver_ayuda = false;
+    let mut primera_vez = true;
 
     // `loop` repite para siempre... hasta que un `return` nos saca.
     loop {
+        if ver_ayuda {
+            // Con la ayuda no cabe todo en pantalla: enseñamos solo la
+            // cabecera y las reglas. El panel vuelve en el siguiente turno.
+            estilo::limpiar_pantalla();
+            jugador.mostrar();
+            pantalla::mostrar_instrucciones();
+            ver_ayuda = false;
+        } else {
+            dibujar_escena(jugador, &caja, primera_vez);
+            primera_vez = false;
+        }
+        if !aviso.is_empty() {
+            println!();
+            println!("{aviso}");
+        }
         println!();
         println!(
-            "Escribe {} dígitos  (e = estetoscopio x{}, s = silenciador x{}, h = huir, ? = ayuda)",
-            tipo.digitos(),
+            "  Escribe {} dígitos y pulsa Enter.",
+            estilo::dorado(&tipo.digitos().to_string())
+        );
+        println!(
+            "  {} estetoscopio x{}   {} silenciador x{}   {} huir   {} ayuda",
+            estilo::tecla("e"),
             jugador.estetoscopios,
-            jugador.silenciadores
+            estilo::tecla("s"),
+            jugador.silenciadores,
+            estilo::tecla("h"),
+            estilo::tecla("?")
         );
         let texto = entrada::leer_linea();
+        aviso = String::new();
 
         match comandos::interpretar(&texto, tipo.digitos()) {
             Ok(Comando::Probar(intento)) => {
                 let abierta = caja.probar(intento);
-                caja.mostrar();
 
                 if abierta {
                     let botin = tipo.botin_aleatorio();
                     let bonus = caja.intentos_restantes * BONUS_POR_INTENTO;
-                    println!();
-                    println!("  *** ¡CLIC! La {} se abre. ***", tipo.nombre());
-                    println!("  Botín: {botin} monedas  +  bonus por rapidez: {bonus}");
                     jugador.dinero += botin + bonus;
+                    dibujar_escena(jugador, &caja, false);
+                    pantalla::mostrar_botin(tipo.nombre(), botin, bonus);
                     return Resultado::Abierta;
                 }
 
                 if caja.intentos_restantes == 0 {
-                    println!();
-                    println!("  ¡¡RIIIIIIIIING!! ¡Salta la alarma!");
-                    println!("  El código era {}.", caja.codigo_texto());
+                    dibujar_escena(jugador, &caja, false);
+                    pantalla::mostrar_alarma(&caja.codigo_fichas());
                     return Resultado::Alarma;
                 }
+
+                aviso = comentar_intento(jugador, &caja);
             }
-            Ok(Comando::Estetoscopio) => usar_estetoscopio(jugador, &mut caja),
-            Ok(Comando::Silenciador) => usar_silenciador(jugador, &mut caja),
+            Ok(Comando::Estetoscopio) => aviso = usar_estetoscopio(jugador, &mut caja),
+            Ok(Comando::Silenciador) => aviso = usar_silenciador(jugador, &mut caja),
             Ok(Comando::Huir) => return Resultado::Huida,
-            Ok(Comando::Ayuda) => mostrar_instrucciones(),
-            Err(mensaje) => println!("  {mensaje}"),
+            Ok(Comando::Ayuda) => ver_ayuda = true,
+            Err(mensaje) => aviso = estilo::aviso(&format!("  ¡Ojo! {mensaje}")),
         }
     }
 }
 
-fn usar_estetoscopio(jugador: &mut Jugador, caja: &mut Caja) {
+/// Borra la pantalla y dibuja la cabecera, la caja y su panel.
+/// Mientras no hayas probado nada, también se ve el dibujo de la caja.
+fn dibujar_escena(jugador: &Jugador, caja: &Caja, con_efectos: bool) {
+    estilo::limpiar_pantalla();
+    jugador.mostrar();
+
+    if caja.historial.is_empty() {
+        println!();
+        let tipo = caja.tipo;
+        estilo::mostrar_dibujo(tipo.dibujo(), tipo.paleta(), con_efectos);
+        let frase_caja = format!(
+            "  Delante de ti, una {} de {} dígitos.",
+            tipo.nombre(),
+            tipo.digitos()
+        );
+        let frase_intentos = format!(
+            "  Tienes {} intentos antes de que salte la alarma.",
+            caja.intentos_restantes
+        );
+        if con_efectos {
+            estilo::teclear(&frase_caja, estilo::AMBAR);
+            estilo::teclear(&frase_intentos, estilo::GRIS);
+        } else {
+            println!("{}", estilo::aviso(&frase_caja));
+            println!("{}", estilo::tenue(&frase_intentos));
+        }
+    }
+
+    caja.mostrar();
+}
+
+/// Un comentario sobre el último intento: cuántos aciertos hubo, con
+/// un poco de teatro, y un aviso si queda un solo intento.
+fn comentar_intento(jugador: &Jugador, caja: &Caja) -> String {
+    let digitos = caja.tipo.digitos();
+    let mut exactos = 0;
+    let mut desplazados = 0;
+    // `last()` devuelve el último elemento de la lista, si lo hay.
+    if let Some(ultimo) = caja.historial.last() {
+        for pista in &ultimo.pistas {
+            match pista {
+                Pista::Exacto => exactos += 1,
+                Pista::Desplazado => desplazados += 1,
+                Pista::Nada => {}
+            }
+        }
+    }
+
+    let frase = if exactos == 0 && desplazados == 0 {
+        "Silencio total: ninguno de esos dígitos está en el código."
+    } else if exactos + 1 == digitos {
+        "¡Casi! Notas cómo la cerradura empieza a ceder..."
+    } else if desplazados == digitos {
+        "Todos los dígitos están... pero bailando de sitio."
+    } else if exactos > 0 {
+        "La rueda hace clic. Vas por buen camino."
+    } else {
+        "Algo suena dentro, pero nada encaja todavía."
+    };
+
+    let mut texto = format!(
+        "  {}\n  {}",
+        estilo::info(&format!(
+            "{exactos} en su sitio · {desplazados} en otro sitio."
+        )),
+        estilo::tenue(frase)
+    );
+
+    if caja.intentos_restantes == 1 {
+        texto.push_str(&format!(
+            "\n  {}",
+            estilo::peligro("¡ÚLTIMO INTENTO! La alarma está a punto de saltar.")
+        ));
+        if jugador.silenciadores > 0 {
+            texto.push_str(&format!(
+                "\n  {}",
+                estilo::info("Consejo: usa un silenciador con la tecla s.")
+            ));
+        }
+    }
+    texto
+}
+
+fn usar_estetoscopio(jugador: &mut Jugador, caja: &mut Caja) -> String {
     if jugador.estetoscopios == 0 {
-        println!("  No tienes estetoscopios. Se compran en el mercado negro.");
-        return;
+        return estilo::aviso("  No tienes estetoscopios. Se compran en el mercado negro.");
     }
     match caja.usar_estetoscopio() {
         Some((posicion, digito)) => {
             jugador.estetoscopios -= 1;
-            println!(
-                "  Apoyas el estetoscopio... clic, clic... ¡La posición {} es un {digito}!",
-                posicion + 1
+            println!();
+            estilo::teclear(
+                "  Apoyas el estetoscopio en la puerta... clic... clic...",
+                estilo::GRIS,
             );
-            caja.mostrar();
+            estilo::esperar(300);
+            format!(
+                "  {} {}",
+                estilo::info(&format!("¡La posición {} es un", posicion + 1)),
+                estilo::exito(&format!("{digito}!"))
+            )
         }
-        None => println!("  Ya conoces todos los dígitos. ¡Guarda el estetoscopio!"),
+        None => estilo::aviso("  Ya conoces todos los dígitos. ¡Guarda el estetoscopio!"),
     }
 }
 
-fn usar_silenciador(jugador: &mut Jugador, caja: &mut Caja) {
+fn usar_silenciador(jugador: &mut Jugador, caja: &mut Caja) -> String {
     if jugador.silenciadores == 0 {
-        println!("  No tienes silenciadores. Se compran en el mercado negro.");
-        return;
+        return estilo::aviso("  No tienes silenciadores. Se compran en el mercado negro.");
     }
     jugador.silenciadores -= 1;
     caja.intentos_restantes += INTENTOS_SILENCIADOR;
-    println!(
-        "  Cortas un cable de la alarma. +{INTENTOS_SILENCIADOR} intentos (ahora tienes {}).",
-        caja.intentos_restantes
+    println!();
+    estilo::teclear(
+        "  Cortas un cable de la alarma con mucho pulso... zzzt.",
+        estilo::GRIS,
     );
-}
-
-fn mostrar_titulo() {
-    println!();
-    println!("  ====================================================");
-    println!("        R E V I E N T A C A J A S");
-    println!("              el golpe del siglo");
-    println!("  ====================================================");
-    println!();
-}
-
-fn mostrar_instrucciones() {
-    println!();
-    println!("CÓMO SE JUEGA");
-    println!("  Cada caja tiene un código secreto de dígitos DISTINTOS (del 0 al 9).");
-    println!("  Escribe una combinación (por ejemplo 482) y pulsa Enter.");
-    println!("  La cerradura te da una pista por cada dígito:");
-    println!("     #   dígito correcto y en su sitio");
-    println!("     ~   el dígito está en el código, pero en otro sitio");
-    println!("     .   ese dígito no está en el código");
-    println!("  Si se te acaban los intentos, salta la alarma.");
-    println!("  Si la alarma salta {ALARMAS_MAXIMAS} veces, te atrapa la policía.");
-    println!();
-    println!("COMANDOS DELANTE DE UNA CAJA");
-    println!("  e   usar un estetoscopio (revela un dígito)");
-    println!("  s   usar un silenciador (+{INTENTOS_SILENCIADOR} intentos)");
-    println!("  h   huir (no te llevas nada, pero no salta la alarma)");
-    println!("  ?   ver esta ayuda");
+    estilo::esperar(300);
+    format!(
+        "  {} {}",
+        estilo::exito(&format!("+{INTENTOS_SILENCIADOR} intentos.")),
+        estilo::info(&format!("Ahora tienes {}.", caja.intentos_restantes))
+    )
 }
 
 fn mostrar_final(jugador: &mut Jugador) {
-    println!();
-    println!("  ====================================================");
     if jugador.esta_detenido() {
-        println!("  ¡SIRENAS! La policía te rodea. Se acabó la noche.");
-        println!("  Te confiscan la mitad del botín...");
-        jugador.dinero /= 2;
+        let antes = jugador.dinero;
+        jugador.dinero /= 2; // la policía te quita la mitad
+        pantalla::mostrar_detencion(antes, jugador.dinero);
     } else {
-        println!("  Amanece. Vuelves a casa con los bolsillos llenos.");
+        pantalla::mostrar_amanecer();
     }
 
-    // Un `if` también puede DEVOLVER un valor, que guardamos en `rango`.
-    let rango = if jugador.dinero < 200 {
-        "Ratero de barrio"
+    // Un `if` también puede DEVOLVER un valor. Aquí devuelve una
+    // "tupla" con dos cosas: el nombre del rango y su nivel (1 a 4).
+    let (rango, nivel) = if jugador.dinero < 200 {
+        ("Ratero de barrio", 1)
     } else if jugador.dinero < 600 {
-        "Carterista profesional"
+        ("Carterista profesional", 2)
     } else if jugador.dinero < 1200 {
-        "Ladrón de guante blanco"
+        ("Ladrón de guante blanco", 3)
     } else {
-        "LEYENDA DEL HAMPA"
+        ("Leyenda del hampa", 4)
     };
 
-    println!();
-    println!("  Ladrón:          {}", jugador.nombre);
-    println!("  Cajas abiertas:  {} de 5", jugador.cajas_abiertas);
-    println!("  Dinero final:    {} monedas", jugador.dinero);
-    println!("  Rango:           {rango}");
-    println!("  ====================================================");
-    println!();
+    pantalla::mostrar_expediente(jugador, rango, nivel);
 }

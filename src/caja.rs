@@ -5,7 +5,8 @@
 use rand::Rng;
 use rand::seq::SliceRandom;
 
-use crate::ajustes::USAR_COLORES;
+use crate::arte;
+use crate::estilo;
 
 // ---------------------------------------------------------------------
 //  TIPOS DE CAJA
@@ -68,37 +69,63 @@ impl TipoCaja {
         rand::rng().random_range(minimo..=maximo)
     }
 
-    /// Un dibujito para cada caja. `r"..."` es un texto "crudo": las
+    /// Un dibujo para cada caja. `r"..."` es un texto "crudo": las
     /// barras `\` se muestran tal cual en vez de tener significado especial.
+    /// Truco: ninguna línea debe pasar de 76 columnas, para que quepa en
+    /// cualquier terminal (hay una prueba automática que lo comprueba).
     pub fn dibujo(&self) -> &str {
         match self {
             TipoCaja::Hucha => {
                 r"
-         _______
-       /   $$   \__
-      |   HUCHA   __>
-       \_________/
-         ||   ||
+                  .---------------------.    /\
+              _.-'         [ $ ]         '-./  \
+            .'                                  '.
+      ~~~~~(        H  U  C  H  A           ·    (oo)
+            '.                                  .'
+              '-._   _.---------------._   _.-'
+                  |_|                   |_|
 "
             }
             TipoCaja::Fuerte => {
                 r"
-      +-------------+
-      |   [ (O) ]   |
-      |   FUERTE    |
-      |  ::::::::   |
-      +-------------+
+        ╔══════════════════════════════════╗
+        ║ ┌──────────────────────────────┐ ║
+        ║ │        .-'''-.               │ ║
+        ║ │      .' 0 · 5 '.      ═╗     │ ║
+        ║ │     |  ( (@) )  |      ║     │ ║
+        ║ │      '. 7 · 3 .'      ═╝     │ ║
+        ║ │        '-...-'               │ ║
+        ║ │    C A J A   F U E R T E     │ ║
+        ║ └──────────────────────────────┘ ║
+        ╚══╤════════════════════════════╤══╝
+           ╧                            ╧
 "
             }
             TipoCaja::Banco => {
                 r"
-    _________________________
-   |    BANCO CENTRAL        |
-   |  ||   [ ( @ ) ]   ||    |
-   |  ||   =========   ||    |
-   |__||_______________||____|
+   ┌────────────────────────────────────────────────────┐
+   │▓▓▓▓▓▓▓▓▓    B A N C O   C E N T R A L    ▓▓▓▓▓▓▓▓▓▓│
+   ├────────────────────────────────────────────────────┤
+   │ ║║║    .-''''''''''''-.                      ║║║   │
+   │ ║║║  .'   .--------.   '.       ╔══════╗     ║║║   │
+   │ ║║║ /   .'  \    /  '.   \      ║ $$$$ ║     ║║║   │
+   │ ║║║|   |  ----(@)----  |   |    ║ $$$$ ║     ║║║   │
+   │ ║║║ \   '.  /    \  .'   /      ╚══════╝     ║║║   │
+   │ ║║║  '.   '--------'   .'                    ║║║   │
+   │ ║║║    '-............-'                      ║║║   │
+   └────────────────────────────────────────────────────┘
 "
             }
+        }
+    }
+
+    /// Qué colores usa el dibujo de esta caja. Devuelve una FUNCIÓN (la
+    /// "paleta"): `fn(char) -> &'static str` se lee "una función que
+    /// recibe un carácter y devuelve un código de color".
+    pub fn paleta(&self) -> fn(char) -> &'static str {
+        match self {
+            TipoCaja::Hucha => arte::paleta_hucha,
+            TipoCaja::Fuerte | TipoCaja::Banco => arte::paleta_metal,
         }
     }
 }
@@ -128,18 +155,25 @@ impl Pista {
 
     /// Devuelve el símbolo con color (verde, amarillo o gris) si
     /// `USAR_COLORES` está activado. Los colores son "códigos ANSI":
-    /// textos especiales que la terminal entiende como "cambia de color".
+    /// textos especiales que la terminal entiende como "cambia de color"
+    /// (en `estilo.rs` tienes la explicación completa).
     pub fn pintar(&self) -> String {
-        let simbolo = self.simbolo();
-        if !USAR_COLORES {
-            return simbolo.to_string();
-        }
         let color = match self {
-            Pista::Exacto => "32",     // verde
-            Pista::Desplazado => "33", // amarillo
-            Pista::Nada => "90",       // gris
+            Pista::Exacto => estilo::VERDE,
+            Pista::Desplazado => estilo::DORADO,
+            Pista::Nada => estilo::GRIS,
         };
-        format!("\x1b[{color}m{simbolo}\x1b[0m")
+        estilo::pintar_negrita(&self.simbolo().to_string(), color)
+    }
+
+    /// El color de fondo de la "ficha" (como en el juego Wordle):
+    /// verde si está en su sitio, amarillo si está en otro, gris si no está.
+    pub fn color_ficha(&self) -> &'static str {
+        match self {
+            Pista::Exacto => estilo::FICHA_EXACTA,
+            Pista::Desplazado => estilo::FICHA_DESPLAZADA,
+            Pista::Nada => estilo::FICHA_NADA,
+        }
     }
 }
 
@@ -256,48 +290,140 @@ impl Caja {
         texto
     }
 
-    /// Dibuja en pantalla el estado de la caja: intentos y pistas.
+    /// El código como fichas doradas (para enseñarlo cuando salta la alarma).
+    pub fn codigo_fichas(&self) -> String {
+        let mut fichas = Vec::new();
+        // Reutilizamos `codigo_texto` y recorremos sus letras una a una.
+        for letra in self.codigo_texto().chars() {
+            fichas.push(estilo::ficha(letra, estilo::FICHA_DORADA));
+        }
+        // `join(" ")` une todas las fichas poniendo un espacio entre ellas.
+        fichas.join(" ")
+    }
+
+    /// Dibuja en pantalla el panel de la caja: un marco con todos los
+    /// intentos (con fichas de colores, como en Wordle), lo que ha
+    /// revelado el estetoscopio y una barra con los intentos que quedan.
+    ///
+    ///   ╔══[ CAJA FUERTE · 4 DÍGITOS ]══════════════════════════════╗
+    ///   ║    Nº   COMBINACIÓN       PISTAS                          ║
+    ///   ║     1    4   8   2   0    # ~ . .                         ║
+    ///   ║  oído    ?   ?   1   ?    <- estetoscopio                 ║
+    ///   ╟───────────────────────────────────────────────────────────╢
+    ///   ║  intentos  ██████░  6 de 7                                ║
+    ///   ╚═══════════════════════════════════════════════════════════╝
     pub fn mostrar(&self) {
+        let borde = &estilo::DOBLE;
+        let color_marco = estilo::ACERO;
+        let digitos = self.codigo.len();
+        // Las fichas ocupan 3 columnas y hay 1 espacio entre ellas.
+        let ancho_fichas = digitos * 4 - 1;
+
+        // Un atajo para no repetir tanto: escribe una línea del marco.
+        // (Es una función dentro de otra función; solo existe aquí.)
+        fn linea(texto: &str) {
+            println!(
+                "{}",
+                estilo::marco_linea(&estilo::DOBLE, texto, estilo::ACERO)
+            );
+        }
+
+        let nombre = format!(
+            "{} · {} DÍGITOS",
+            self.tipo.nombre().to_uppercase(),
+            digitos
+        );
         println!();
         println!(
-            "  [{}]  {} dígitos  ·  intentos restantes: {}",
-            self.tipo.nombre().to_uppercase(),
-            self.codigo.len(),
-            self.intentos_restantes
+            "{}",
+            estilo::marco_arriba(borde, &estilo::titulo(&nombre), color_marco)
         );
 
         if self.historial.is_empty() {
-            println!("  (Todavía no has probado ninguna combinación)");
+            linea("");
+            linea(&estilo::tenue(
+                "   La cerradura espera tu primera combinación...",
+            ));
+            linea("");
+        } else {
+            // Cabecera de la tabla. `{:>4}` alinea a la derecha en 4
+            // columnas; `{:<ancho_fichas$}` alinea a la izquierda en
+            // tantas columnas como diga la variable `ancho_fichas`.
+            linea(&estilo::tenue(&format!(
+                "  {:>4}   {:<ancho_fichas$}    PISTAS",
+                "Nº", "COMBINACIÓN"
+            )));
         }
 
         // `enumerate` nos da cada elemento junto a su número de orden.
         for (numero, intento) in self.historial.iter().enumerate() {
-            let mut linea_digitos = String::new();
-            for digito in &intento.digitos {
-                linea_digitos.push_str(&format!("{digito} "));
+            // Cada dígito, en una ficha del color de su pista.
+            let mut fichas = Vec::new();
+            let mut simbolos = Vec::new();
+            // `zip` recorre dos listas a la vez, por parejas.
+            for (digito, pista) in intento.digitos.iter().zip(&intento.pistas) {
+                // `char::from_digit(7, 10)` convierte el número 7 en la
+                // letra '7' (en base 10). Devuelve un `Option`, así que
+                // `unwrap_or('?')` pone '?' si algo fallara.
+                let letra = char::from_digit(*digito, 10).unwrap_or('?');
+                fichas.push(estilo::ficha(letra, pista.color_ficha()));
+                simbolos.push(pista.pintar());
             }
-
-            let mut linea_pistas = String::new();
-            for pista in &intento.pistas {
-                linea_pistas.push_str(&pista.pintar());
-                linea_pistas.push(' ');
-            }
-
-            // `{:>2}` alinea el número a la derecha ocupando 2 espacios.
-            println!("  {:>2}.  {linea_digitos}  |  {linea_pistas}", numero + 1);
+            linea(&format!(
+                "  {}   {}    {}",
+                estilo::tenue(&format!("{:>4}", numero + 1)),
+                fichas.join(" "),
+                simbolos.join(" ")
+            ));
         }
 
+        // Lo que ha "oído" el estetoscopio, alineado debajo de las fichas.
         if !self.reveladas.is_empty() {
-            let mut linea = String::new();
-            for posicion in 0..self.codigo.len() {
+            let mut fichas = Vec::new();
+            for posicion in 0..digitos {
                 if self.reveladas.contains(&posicion) {
-                    linea.push_str(&format!("{} ", self.codigo[posicion]));
+                    let letra = char::from_digit(self.codigo[posicion], 10).unwrap_or('?');
+                    fichas.push(estilo::ficha(letra, estilo::FICHA_EXACTA));
                 } else {
-                    linea.push_str("_ ");
+                    fichas.push(estilo::ficha('?', estilo::FICHA_OCULTA));
                 }
             }
-            println!("  Estetoscopio: {linea}");
+            linea(&format!(
+                "  {}   {}    {}",
+                estilo::info("oído"),
+                fichas.join(" "),
+                estilo::info("<- estetoscopio")
+            ));
         }
+
+        // Parte de abajo: la barra de intentos y la leyenda de pistas.
+        // Los usados son los del historial; el total incluye silenciadores.
+        let usados = self.historial.len() as u32;
+        let total = usados + self.intentos_restantes;
+        let color_barra = if self.intentos_restantes * 2 > total {
+            estilo::VERDE
+        } else if self.intentos_restantes > 1 {
+            estilo::AMBAR
+        } else {
+            estilo::ROJO
+        };
+        println!("{}", estilo::marco_separador(borde, color_marco));
+        linea(&format!(
+            "  {}  {}  {}",
+            estilo::tenue("intentos"),
+            estilo::barra(self.intentos_restantes, total, color_barra),
+            estilo::pintar_negrita(
+                &format!("quedan {} de {}", self.intentos_restantes, total),
+                color_barra
+            )
+        ));
+        linea(&format!(
+            "  {} en su sitio   {} en otro sitio   {} no está",
+            Pista::Exacto.pintar(),
+            Pista::Desplazado.pintar(),
+            Pista::Nada.pintar()
+        ));
+        println!("{}", estilo::marco_abajo(borde, color_marco));
     }
 }
 
