@@ -63,12 +63,10 @@ $etiquetas = @(
     @("bloqueante",          "b60205", "Impide cerrar el hito en el que está"),
     @("enseña-algo-falso",   "b60205", "El contenido enseña algo incorrecto sobre Rust (siempre G1)"),
 
-    # Rondas con principiantes (plan maestro 7.6.8)
+    # Pruebas como principiante (plan maestro 7.6.8). No hay probadores externos (FP9):
+    # tu ronda 0 y tus sesiones de juego de cada hito.
     @("piloto-R0",           "5319e7", "Hallazgo de tu ronda 0"),
-    @("piloto-R1",           "5319e7", "Hallazgo de la ronda 1 con principiantes (MVP)"),
-    @("piloto-R2",           "5319e7", "Hallazgo de la ronda 2 con principiantes"),
-    @("piloto-R3",           "5319e7", "Hallazgo de la ronda 3 con principiantes"),
-    @("piloto-R4",           "5319e7", "Hallazgo de la ronda 4 con principiantes")
+    @("sesion-propia",       "5319e7", "Hallazgo de una sesión de juego tuya")
 )
 
 # Hitos: título, fecha prevista (AAAA-MM-DD, escenario de 20 h por semana) y descripción.

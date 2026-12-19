@@ -1,11 +1,21 @@
 # Canon de Revientacajas: la fuente única de verdad
 
 > Documento del plan maestro de **Revientacajas: el golpe del siglo**, el videojuego para aprender
-> Rust jugando. Lo redacta la edición jefe del plan el 16 de diciembre de 2026. Versión 1.4 del canon:
+> Rust jugando. Lo redacta la edición jefe del plan el 16 de diciembre de 2026. Versión 1.5 del canon:
 > la versión 1, la revisión 1.1 del mismo día (K81 a K107, apartado e.7), la revisión 1.2, que
 > aplica tus decisiones del 16-12-2026 (K108 a K113, apartado e.8), la revisión 1.3, que aplica
-> tus decisiones del 18-12-2026 sobre FP12 y FP13 (apartado e.9), y la revisión 1.4, del mismo día,
-> que corrige contradicciones del propio canon y entre documentos (K114 a K133, apartado e.10).
+> tus decisiones del 18-12-2026 sobre FP12 y FP13 (apartado e.9), la revisión 1.4, del mismo día,
+> que corrige contradicciones del propio canon y entre documentos (K114 a K133, apartado e.10), y la
+> revisión 1.5, también del 18-12-2026, que aplica tus decisiones sobre FP6, FP9 y FP10 (apartado
+> e.11). **Aprobado por ti el 18-12-2026**, al revisar el plan [usuario].
+>
+> **Cambios de la versión 1.5.** Sin conflictos nuevos: aplica tres tareas de la Fase P que
+> decidiste no hacer [usuario FP6] [usuario FP9] [usuario FP10]. Sin probadores externos, las rondas
+> con principiantes `R1` a `R4` pasan a ser sesiones de juego tuyas, con el diario de sesión, y tras
+> publicar se contrastan con los datos de uso (a.3, b.11, K100, K111 y plan maestro 7.6.8); la ronda 0
+> se queda. U13 queda **sin objeto** (f.1 y f.3). Sin registro de horas, el avance se mide por hitos
+> terminados y fechas (d.18). Sin autenticación en dos pasos en GitHub. Con tu revisión del plan,
+> el canon queda aprobado y la Fase P, cerrada el 18-12-2026 (d.18). Detalle en e.11.
 >
 > **Cambios de la versión 1.4.** Quince arreglos sin decisión tuya (K114 a K128): el ejemplo de
 > desbordamiento de `J02`, que no compilaba; los minutos del llavero (K95); prefijos nuevos para que
@@ -113,11 +123,11 @@ signifique dos cosas:
 | Componentes de la interfaz | `CMP-01` a `CMP-33` |
 | Riesgos | Del registro general `R01` (siempre con dos cifras); de diseño `RD1`; técnicos `RT1` |
 | Gravedad de los defectos | `G1` a `G4` |
-| Rondas con principiantes | `R0` a `R4` (una cifra; los riesgos llevan siempre dos) |
+| Ronda 0 y sesiones de prueba | `R0`, tu ronda 0 (una cifra; los riesgos llevan siempre dos). `R1` a `R4`, las rondas con principiantes ajenos, quedan **retiradas** [usuario FP9]: las sesiones de prueba de cada hito no llevan código, se nombran por su hito («sesión de H1», «sesión de H2», «sesión de la v0.6», «sesión de H4»; plan maestro 7.6.8) |
 | Recorridos de extremo a extremo (Playwright) | `E2E-01` a `E2E-24`, siempre con dos cifras (antes `R1` a `R24`) (K118) |
 | Plantillas de retos | `PL05.1`, con sus variantes `PL05.1~1` (antes `P05.1`, que chocaba con las pantallas) (K116) |
 | Criterios | De la decisión de arquitectura, `CA1` a `CA10`; comunes a cada entrega de la hoja de ruta, `CE1` a `CE8` (antes `C1`, que chocaba con los conceptos `C10`) (K117) |
-| Listas propias de sistemas | Resumen de decisiones `SJ1` a `SJ15` (antes `S1`, como los *spikes*); desviaciones `DS1` a `DS16` (antes `D1`); fases de prueba `PJ0` a `PJ3` y `PJA` (antes `P0`, como las pantallas) (K119) |
+| Listas propias de sistemas | Resumen de decisiones `SJ1` a `SJ15` (antes `S1`, como los *spikes*); desviaciones `DS1` a `DS16` (antes `D1`); fases de prueba `PJ0` a `PJ3` y `PJA` (antes `P0`, como las pantallas) (K119); desde la revisión 1.5, `PJ0` y `PJA` no se hacen y `PJ1` a `PJ3` quedan como registro de la propuesta de sistemas, porque no hay probadores externos [usuario FP9] (e.11) |
 | *Spikes* y fases del Banco | `S1` a `S12`; `PF1` a `PF6` |
 | Hechos de los datos de uso [usuario U04] | `H01` a `H17`, siempre con dos cifras y, en la prosa, con su nombre (`H04 rueda`); los hitos llevan una cifra o una letra (`H-P`, `H0`, `H1a`, `H1`) (K113) |
 
@@ -496,7 +506,7 @@ son las de b.1 a b.5.
 | **Datos de uso** | Hechos del juego, sin nombre, que una partida comparte **solo si** quien juega pulsa «Compartir datos de uso»: apagado por defecto, una sola pregunta por partida, en el plano y después del prólogo, y solo desde los 16 años. Nunca lo que se teclea, el alias, el código ni los ajustes de accesibilidad. Llevan un número de sesión al azar: son **seudónimos** y se tratan como datos personales, así que en pantalla nunca se llaman «anónimos» (K110). La partida sigue guardándose solo en el equipo. Plan 6.11.6 [usuario U04] | Ninguno (en la documentación técnica se admite «telemetría») | Telemetría, analítica, rastreo, *tracking* y «anónimos» en la interfaz (b.10) |
 | **Hecho** | Una cosa que pasó en el juego y que se puede enviar: «la rueda R01.2 no encajó». Hay 17 tipos, de `H01 inicio` a `H17 arranque` (K113). Con ese nombre aparecen en P38. Plan 6.11.6 | Un evento del diario de sesión, ya reducido | Ninguno |
 | **Lo que se ha enviado** | P38: la copia que guarda el equipo de todo lo que la partida ha enviado en los últimos 180 días, tal cual salió. Desde ahí se descarga («Descargar lo enviado») y se borra del servidor («Borrar lo enviado», P27-11). Plan 4.11.8 [usuario U04] | Ninguno | Ninguno |
-| **Diario de sesión** | El registro local completo de una sesión que se usa en las rondas con principiantes y en tu ronda 0. No sale del equipo salvo que la persona lo entregue con «Exportar diario de sesión». Sigue existiendo con los datos de uso: cubre lo que ellos no llevan (K111). Plan 7.6.8 | Ninguno | «Registro de prueba» (K111) |
+| **Diario de sesión** | El registro local completo de una sesión que se usa en tus sesiones de prueba y en tu ronda 0 (no hay probadores externos [usuario FP9]; plan maestro 7.6.8). No sale del equipo salvo que la persona lo entregue con «Exportar diario de sesión». Sigue existiendo con los datos de uso: cubre lo que ellos no llevan (K111). Plan 7.6.8 | Ninguno | «Registro de prueba» (K111) |
 | **Solo si tienes 16 años o más** | Cómo se dice la edad mínima para compartir datos de uso, en la pregunta, en el ajuste y en P37; en la pregunta se confirma con la casilla **«Tengo 16 años o más»**, sin marcar. Por debajo de 16 años no se ofrece la opción y se juega igual [usuario U04; la edad, propuesta: 16 es la edad por defecto del RGPD y cubre a Perú y a España, donde basta con 14] | Ninguno | «Mayores de edad», «adultos» |
 | **Versión temprana** | Cómo se nombra en pantalla una versión publicada anterior a la 1.0: placa «Versión temprana 0.1» en la portada y apartado «Esta versión» en Créditos (`/creditos#esta-version`), sin fechas (K108) [usuario U05] | Ninguno | «Beta», «alfa» para una versión publicada: son nombres de hitos (H2 es la alfa) |
 | **Sin servicio todavía** | Estado de una parada que no está en la versión publicada (`publicado = false`): contorno discontinuo y una tablilla con una raya en el plano; su ficha se puede leer, pero no tiene botón de empezar. Solo la primera lleva texto visible: «Sin servicio todavía. El tranvía llegará hasta aquí en una próxima versión.» (K109) [usuario U05] | Ninguno | «Se abre al terminar…» para una parada que no existe en la versión; «próximamente» con fecha |
@@ -1236,7 +1246,7 @@ pueden apagar o reasignar (criterio 2.1.4 de las WCAG; UX D13). Cambios respecto
 
 | Hito | Versión | Alcance | Fecha objetivo [estimación; optimista, sin colchón, K89] |
 |---|---|---|---|
-| H-P | Ninguna | Fase P: decisiones bloqueantes (U01 a U06, tomadas el 16-12-2026), este canon aplicado, licencia, repositorio consolidado y la parte legal de los datos de uso (FP15) | 8-01-2027 |
+| H-P | Ninguna | Fase P: decisiones bloqueantes (U01 a U06, tomadas el 16-12-2026), este canon aprobado y aplicado, licencia, repositorio consolidado y la parte legal de los datos de uso (FP15). **Cerrada el 18-12-2026** [usuario], salvo el `git push` y ejecutar `herramientas/configurar-github.ps1` | 8-01-2027 |
 | H0 | `v0.0.x` | Spikes S1 a S12 (S12: datos de uso de punta a punta [usuario U04]) | 5-02-2027 |
 | H1a | `v0.1.0-pre.1` | «La consigna»: prólogo jugable, interno (en local, en tu equipo [usuario FP14]); el modo clásico responde también en `revientacajas-terminal.joseardiles.online` [usuario U05] | 26-03-2027 |
 | H1 | `v0.1.0` | MVP «La primera noche»: paradas 0 a 2 [usuario U03], publicado en `revientacajas.joseardiles.online` [usuario U05], con la opción de compartir datos de uso si cumple A17 y A18 y la política está revisada (DO07) [usuario U04] | 28-05-2027 |
@@ -1258,6 +1268,13 @@ mediados de julio de 2027 [cálculo]. Si se aplica la regla «U04 no retrasa el 
 día de publicar la `v0.1.0`, objetivo 28-05-2027, si no se cumplen A17 y A18 o la política no quedó
 revisada (DO07) antes del 30-04-2027, la web se publica con la bandera apagada y la opción llega en
 una `v0.1.1`), el MVP se queda con las fechas de U05 sola.
+
+**Un hito termina cuando cumple sus criterios de aceptación**, no cuando pasa su fecha ni cuando se
+gastan sus horas estimadas: no hay registro de horas [usuario FP10]. Al cerrar cada hito se anota su
+fecha real de cierre, que se compara con la P50 y la P80, y la velocidad se calcula con las JP
+estimadas de los paquetes terminados por semana de calendario (plan maestro 7.2.1, 7.2.6 y 7.5.6).
+Sin probadores externos [usuario FP9], las pruebas cuestan unas 10 a 15 JP menos (QA04); no se restan
+de las fechas de esta tabla ni de las P50 y P80: quedan como margen hasta la recalibración de A15.
 
 ### d.19 Las constantes en código
 
@@ -1550,7 +1567,7 @@ quedaron **abiertos** (K97 y K103) hasta la tarea FP12 de la Fase P: los cerrast
 | K97 | **Cerrado el 18-12-2026.** Variantes por ranura en el MVP | Regla de 2 variantes (d.1) frente a 15 + 24 + 24 retos (c.2) | **73 retos en el MVP (17 + 28 + 28)**, sin excepciones: 2 retos nuevos en el prólogo y 8 que se adelantan de H2 a H1; el banco pasa a 557 retos y las piezas a 580 [usuario FP12] | Con una sola variante, la rueda fallada vuelve con la misma pregunta y se acierta descartando; la CI y el criterio A2 ya no se contradicen | c.2; d.1; plan 7.4.3 y 7.4.4 |
 | K98 | ¿Las primeras cajas del distrito se escriben en escritorio? | «Escribir desde cero» `J00` (temario) frente a taller desde la parada 3 (d.10) | `J00` a `J02` siempre de montaje; desde `J03`, escritura en escritorio solo con el taller preparado | Nadie debe instalar Rust en el prólogo | b.3; d.2; motor §1.3 |
 | K99 | Presupuesto de la primera pantalla | Partes que suman más que el total (d.17); memoria total menor que sus partes | Primera pantalla = primera rueda del prólogo, ≤ 490 KB repartidos; memoria total ≤ 250 MB | Las cifras tienen que sumar | d.17; arquitectura §4.11 |
-| K100 | El MVP no prueba el juego | Sin mercado ni trastienda; A11 sin «ganas de volver»; SUS 75 frente a 68 | Mercado mínimo y estantería mínima de trofeos en H1 (antes «vitrina», K125); «ganas de volver» como criterio; SUS 68 en R1 y 75 desde R3; 21 efectos | «Un buen juego» también se mide | Hoja de ruta §3.3; sistemas §11 |
+| K100 | El MVP no prueba el juego | Sin mercado ni trastienda; A11 sin «ganas de volver»; SUS 75 frente a 68 | Mercado mínimo y estantería mínima de trofeos en H1 (antes «vitrina», K125); «ganas de volver» como criterio; SUS 68 en R1 y 75 desde R3; 21 efectos. Desde la revisión 1.5, sin probadores [usuario FP9]: SUS 68 en tu sesión de H1 y 75 desde la de la v0.6, y «ganas de volver» medido contigo y, tras publicar, con los datos de uso (e.11) | «Un buen juego» también se mide | Hoja de ruta §3.3; sistemas §11 |
 | K101 | Confirmaciones contradictorias | «No se puede deshacer» frente a 30 días; tres textos para salir sin probar | P27-1 promete los 30 días; «No se puede deshacer» solo al vaciar las borradas; P27-2 es el único texto de salida (la pausa avisa en línea) | Prometer cosas distintas rompe la confianza | UX P27; dirección §9 |
 | K102 | Títulos e insignias en masculino genérico | «Amigo del Escribano», «Estabas seguro»... | Forma neutra para todo lo que nombra a quien juega; renombres de plan 3.10.4 | El trato por defecto es neutro | Sistemas §6; UX P03 |
 | K103 | **Cerrado el 18-12-2026.** ¿La taquilla cuenta en el prólogo? | Maqueta «3 de 3» frente a taquilla, dos huchas y `J00` | **Cuenta: es la caja 1 de las 4 del prólogo** [usuario FP12]; la placa dice «Caja 1 de 4: La taquilla de la estación» (d.2) [usuario FP13]; `primer_clac` se gana en la taquilla, con la frase «Todos empezamos por la taquilla de la estación» | Una sola regla de contador en todo el juego (K24), sin casos especiales en el núcleo | c.2; d.2; UX P05 y P08; plan 1.10, 1.14.8 y 3.10.5; maqueta del plano |
@@ -1599,7 +1616,7 @@ f.1). El detalle, en el registro de cambios del plan maestro.
 | K108 | Nombre en pantalla de una versión anterior a la 1.0 | «Beta» o «alfa» (en el plan son nombres de hitos: H2 es la alfa) frente a «Versión temprana 0.N» (diseño de U05) | **«Versión temprana» con su número**: placa «Versión temprana 0.1» en la portada y apartado «Esta versión» al principio de Créditos (`/creditos#esta-version`), hasta la 1.0 y sin fechas [usuario U05] | Con U05 = (c) el MVP es público en el dominio principal: tiene que decir lo que es con palabras que entiende quien empieza, sin chocar con los nombres de los hitos | b.8, b.10, b.11; plan 4.4.1 y 4.11.3 |
 | K109 | Paradas que no existen en la versión publicada | «Se abre al terminar…» (plan 7.4.4), que en H1 promete algo falso al terminar el Mercado, frente a un estado propio | **«Sin servicio todavía»** en P05 y P06, derivado de `publicado = false`: contorno discontinuo y una tablilla con una raya; solo la primera lleva texto visible y las demás lo dicen al lector de pantalla. P15 de la última parada publicada: «Aquí termina la primera noche…» y [Volver al plano]. El Banco Central conserva «Se abre con los 15 pestillos» [usuario U05] | Lo que dice el juego tiene que ser verdad; la forma, no el color, distingue el estado | b.10, b.11; plan 4.5.1, 4.5.2, 4.8.2 y 7.4.4 |
 | K110 | Nombre del ajuste de los datos de uso y texto de Privacidad | «Enviar datos de uso anónimos» (plan 3.12.11; d.14) y «Sin cuentas, sin analítica. Tu partida se guarda en este dispositivo.» (plan 3.12.11, Información) frente al botón «Compartir datos de uso» (diseño de U04; «Enviar» está prohibido en los botones, b.9) | Ajuste **«Compartir datos de uso»** (`datos.compartir_uso`, por partida, **No** por defecto) y botón **«Compartir datos de uso»**. Información, Privacidad: «Sin cuentas. Tu partida se guarda solo en este equipo. Los datos de uso solo se comparten si tú lo eliges (ahora: No).», con el enlace «Leer la política de privacidad». **Ningún texto del juego dice «anónimos»**: donde ayuda, «sin tu nombre» (revisión de la 1.2, 17-12-2026) [usuario U04] | El ajuste y el botón dicen lo mismo; «sin analítica» dejaría de ser verdad; «equipo», como P01 a P03 (un nombre por cosa); y cada fila lleva un número de sesión al azar, así que los datos son seudónimos: prometer «anónimos» haría que el consentimiento no fuera plenamente informado | b.9, b.10, b.11, d.14; plan 3.12.11, 4.11.1, 4.11.8 y 6.11.6 |
-| K111 | Nombre del registro local de las rondas | «Exportar registro de prueba» (plan 3.12.11 y 3.14) frente a «diario de sesión» (plan 7.4.4 y 7.6.8; paquete AP08) | **«Diario de sesión»** y el botón **«Exportar diario de sesión»**. Sigue existiendo con U04 = (b): cubre las rondas, a quien no comparte y lo que los datos de uso no llevan (lo tecleado, la accesibilidad, unir el juego con la persona) | Un nombre por cosa; los hechos son una proyección reducida del diario y las dos fuentes se miden con la misma biblioteca (*crate* `datos-uso`) | b.9, b.11, d.14; plan 3.12.11, 3.14 y 7.6.8 |
+| K111 | Nombre del registro local de las rondas | «Exportar registro de prueba» (plan 3.12.11 y 3.14) frente a «diario de sesión» (plan 7.4.4 y 7.6.8; paquete AP08) | **«Diario de sesión»** y el botón **«Exportar diario de sesión»**. Sigue existiendo con U04 = (b): cubre las rondas, a quien no comparte y lo que los datos de uso no llevan (lo tecleado, la accesibilidad, unir el juego con la persona). Desde la revisión 1.5, las rondas son tus sesiones de prueba [usuario FP9] (e.11) | Un nombre por cosa; los hechos son una proyección reducida del diario y las dos fuentes se miden con la misma biblioteca (*crate* `datos-uso`) | b.9, b.11, d.14; plan 3.12.11, 3.14 y 7.6.8 |
 | K112 | Porcentaje de jugadores en las insignias cuando hay datos de uso | K47 y d.11 lo descartaban porque «sin servidor ni telemetría no hay datos»; con U04 = (b) habría datos | **Sigue sin mostrarse ningún porcentaje**: el jugador ve el metal. Los datos de uso (hecho `H12 insignia`) solo calibran la rareza interna del catálogo | El juego no te compara con otras personas (d.12; plan 2.10.2) y los datos de uso, que solo comparte quien quiere, no representan a todos (riesgo R61) | b.4, d.11; plan 3.10.1, 4.9.3 y 5.6.4 |
 | K113 | El prefijo H en hechos y en hitos | Hechos de los datos de uso `H01` a `H17` (diseño de U04, plan 6.11.6) frente a los hitos `H-P`, `H0`, `H1a` y `H1` a `H6` | Los hechos llevan **siempre dos cifras** y, en la prosa, su nombre (`H04 rueda`); los hitos, una cifra o una letra | El mismo criterio que separa los riesgos (`R01`) de las rondas (`R0`) (K91) | a.3, b.11; plan 6.11.6 |
 
@@ -1670,6 +1687,28 @@ respuesta, en [`decisiones.md`](decisiones.md).
 | K132 | La metáfora del *crate* | «El expediente del Ayuntamiento» (dirección §9.3) frente a la pantalla «Expediente» (P19) | **«El Ayuntamiento entero»**, el edificio, como la lámina L13 (plan 2.7.10): un programa es un edificio con puerta a la calle (`main`); una biblioteca solo atiende en ventanilla | b.6; dirección §9.3; plan, glosario (hecho) |
 | K133 | La palabra «taquilla» con tres sentidos | La taquilla de la estación (caja 1 del prólogo), la de la consigna (montículo, b.6) y R02.6 «La taquilla que no existe» (un hueco de un *array*) | **R02.6 pasa a «El casillero que no existe»**, como los casilleros de la lámina L02; «taquilla» queda para la estación y la consigna | Temario §3.6; plan 2.7.2, con el ancla antigua conservada (hecho) |
 
+### e.11 Revisión 1.5 (18-12-2026): FP6, FP9, FP10 y cierre de la Fase P
+
+El 18-12-2026 revisaste el plan y aprobaste este canon, y decidiste no hacer tres tareas de la Fase
+P (anotado en [`decisiones.md`](decisiones.md), «Tareas de la Fase P que decido no hacer»). Esta
+revisión las aplica. **No abre conflictos nuevos** (el registro sigue en K133) y no cambia ninguna
+cifra de d.1 a d.17 ni ninguna fecha objetivo de d.18.
+
+| Decisión | Lo que elegiste | Qué cambia en el canon | Plan maestro |
+|---|---|---|---|
+| **FP6** Autenticación en dos pasos | No se activa en GitHub [usuario FP6]; el resto de FP6 (fusión *squash*, `main` protegida, entornos con aprobación y Dependabot) está hecho | Nada: el canon no la pedía. Lo que protege el repositorio es la protección de `main` y los entornos con tu aprobación; SignPath la exige, así que habría que activarla si U11 elige SignPath | 7.3, 7.8.9 y 7.11.1 |
+| **FP9** Probadores | No hay probadores externos [usuario FP9]. Las rondas con principiantes `R1` a `R4` pasan a ser **sesiones de juego tuyas** (de H1, de H2, de la v0.6 y de H4), en tu equipo, con el diario de sesión y en los mismos momentos; la ronda 0 se queda y la de papel (`PJ0`) se retira. Después de publicar, los datos de uso son la vía para saber cómo juegan los demás | a.3 (`R1` a `R4` retirados); b.11 (diario de sesión); K100 y K111 (nota); U13 **sin objeto** en f.1 y f.3, sin borrarla; U15 gana peso (f.1) | 7.6.8 reescrito; criterios A11, A16, A18, B1, v0.6 y H4 con una parte medida contigo y otra con los datos de uso; R25 cerrado y R63 nuevo («ya no eres un principiante “puro”»); costes (7.11) |
+| **FP10** Registro de horas | No hay registro de horas [usuario FP10]. El avance se mide por hitos terminados (criterios cumplidos) y fechas; las horas y las JP son una estimación para planificar | d.18: un hito termina cuando cumple sus criterios; se compara su fecha real con la P50 y la P80 | 7.2.1, 7.2.4, 7.2.6, 7.5.6, A15, CE8, R06 y 7.9.7 |
+| Revisión del plan | Hecha [usuario]: apruebas el canon y las secciones ajustadas (FP2, FP3 y FP11). FP8, Windows Sandbox, hecho (falta reiniciar el equipo) | Este canon queda **aprobado**; d.18: la Fase P (H-P) queda **cerrada el 18-12-2026**, salvo el `git push` y ejecutar `herramientas/configurar-github.ps1` | Estado, resumen, 7.1 y 7.3 |
+
+**Etiquetas de *issues*.** `piloto-R0` (tu ronda 0) se queda y `sesion-propia` sustituye a
+`piloto-R1` a `piloto-R4` para los hallazgos de tus sesiones de juego (plan maestro 7.3, FP7, y
+7.6.8).
+
+**Sin cambios:** la ronda del sereno, la ronda contrarreloj y el botón «Empezar una ronda» (b.7 y
+b.9), que no tienen que ver con las pruebas; y las filas de e.1 a e.10, que cuentan lo que se decidió
+entonces.
+
 ---
 
 ## f) Decisiones que debe tomar el usuario
@@ -1683,14 +1722,16 @@ recomendación en silencio**; se para lo que dependa de ella.
 **U01 a U06 están decididas desde el 16-12-2026** (anotadas en [`decisiones.md`](decisiones.md)).
 Sus filas conservan las opciones y el porqué de la recomendación; la columna «¿Bloquea?» dice qué
 elegiste y qué pone en marcha. U04 y U05 eligen una opción distinta de la recomendada: el canon y
-el plan maestro las incorporan (e.8). U07 a U19 siguen pendientes.
+el plan maestro las incorporan (e.8). U07 a U19 siguen pendientes, salvo **U13, sin objeto desde el
+18-12-2026**: decidiste no tener probadores externos (FP9), así que no hay a quién gratificar
+[usuario FP9]. Su fila se conserva, marcada, para no renumerar (e.11).
 
 | Id | Decisión | Opciones | Recomendación y por qué | ¿Bloquea? Qué y cuándo | Origen |
 |---|---|---|---|---|---|
 | **U01** | Licencia del proyecto | (a) Código «MIT o Apache-2.0» + contenido didáctico CC BY-SA 4.0, con los fragmentos de código de los retos bajo la licencia del código. (b) MIT + CC BY 4.0. (c) GPL-3.0 + CC BY-SA 4.0. (d) Sin licencia | **(a)**: es la convención de Rust, permite contribuciones y la firma gratuita de SignPath (exige licencia libre) y protege el contenido didáctico | **Decidida: (a)**, la recomendada, el 16-12-2026 [usuario U01]. Ya no bloquea; la aplica la tarea FP5 (licencia) | Hoja de ruta D1; arquitectura R15; motor §10; arte §11.5 |
 | **U02** | Horas por semana que dedicarás | 10, 20 o 30 | **Una cifra honesta**; 20 es la de referencia del calendario. Se recalibra al cerrar H1 | **Decidida: 20 h por semana**, la cifra de referencia, el 16-12-2026 [usuario U02]. El calendario de referencia no cambia por U02 (sí por lo que añaden U04 y U05, d.18); se recalibra al cerrar H1 | Hoja de ruta D2 |
 | **U03** | Alcance del MVP | (a) Prólogo + Casilleros + Mercado (paradas 0-2), mayo de 2027. (b) Paradas 0-6, el núcleo de Rust, unos 5 a 7 meses más tarde. (c) Solo el prólogo | **(a)**: alguien sin experiencia puede jugar 3 horas mucho antes y se valida pronto si el bucle enseña; las paradas 0-6 llegan en la alfa | **Decidida: (a)**, la recomendada, el 16-12-2026 [usuario U03]: paradas 0 a 2 en H1, con las insignias, los fondos y los personajes de d.11 y K77. Ya no bloquea | Hoja de ruta D6; temario §10 pregunta 3; sistemas §13; motor §8.4 |
-| **U04** | Telemetría o datos de uso | (a) Ninguna; para las pruebas con principiantes, un diario de sesión que cada persona exporta y entrega si quiere. (b) Datos anónimos opcionales con un Worker y una base de datos (exige política de privacidad, consentimiento y mantenimiento) | Se recomendaba **(a)**, por lo sencillo de la promesa «tu partida se guarda en este equipo». **Elegiste (b)**, y la promesa se mantiene: la partida sigue solo en el equipo, sin cuentas (K79), y lo único que sale, solo con permiso, son hechos del juego, sin nombre (seudónimos: llevan un número de sesión al azar). El diario de sesión se queda para las rondas (K111) | **Decidida: (b)** el 16-12-2026 [usuario U04]. Ya no bloquea la Fase P; abre la tarea FP15 (dirección de privacidad, quién revisa la política antes del 30-04-2027 y edad mínima), el *spike* S12 y los paquetes NR16, WE06, AP26, XT07, CI07, ES07 y WE07 (≈ 12-24 JP y ≈ 70-115 h tuyas hasta la 1.0) [cálculo]. Regla «U04 no retrasa el MVP»: el día de publicar la `v0.1.0` (objetivo 28-05-2027), si no se cumplen A17 y A18 o la política no quedó revisada (DO07) antes del 30-04-2027, la web se publica con la bandera apagada y la opción llega en una `v0.1.1` [propuesta]. Diseño en plan 6.11.6 y 4.11.8 | Hoja de ruta D7; sistemas §13.1 y §9.8; temario §10 pregunta 2 y §7.3 |
+| **U04** | Telemetría o datos de uso | (a) Ninguna; para las pruebas con principiantes, un diario de sesión que cada persona exporta y entrega si quiere. (b) Datos anónimos opcionales con un Worker y una base de datos (exige política de privacidad, consentimiento y mantenimiento) | Se recomendaba **(a)**, por lo sencillo de la promesa «tu partida se guarda en este equipo». **Elegiste (b)**, y la promesa se mantiene: la partida sigue solo en el equipo, sin cuentas (K79), y lo único que sale, solo con permiso, son hechos del juego, sin nombre (seudónimos: llevan un número de sesión al azar). El diario de sesión se queda para las pruebas con principiantes, que desde el 18-12-2026 son tus sesiones de prueba [usuario FP9] (K111) | **Decidida: (b)** el 16-12-2026 [usuario U04]. Ya no bloquea la Fase P; abre la tarea FP15 (dirección de privacidad, quién revisa la política antes del 30-04-2027 y edad mínima), el *spike* S12 y los paquetes NR16, WE06, AP26, XT07, CI07, ES07 y WE07 (≈ 12-24 JP y ≈ 70-115 h tuyas hasta la 1.0) [cálculo]. Regla «U04 no retrasa el MVP»: el día de publicar la `v0.1.0` (objetivo 28-05-2027), si no se cumplen A17 y A18 o la política no quedó revisada (DO07) antes del 30-04-2027, la web se publica con la bandera apagada y la opción llega en una `v0.1.1` [propuesta]. Diseño en plan 6.11.6 y 4.11.8 | Hoja de ruta D7; sistemas §13.1 y §9.8; temario §10 pregunta 2 y §7.3 |
 | **U05** | Dónde se publica el MVP | (a) `revientacajas-beta.joseardiles.online`. (b) Una dirección de `*.workers.dev`. (c) El dominio principal ya en H1 | Se recomendaba **(a)**: nombre propio sin tocar el juego de terminal hasta H2. **Elegiste (c)**: las partidas del MVP nacen ya en su dirección definitiva y desaparece la mudanza de partidas de H2 (WE03 y B7, retirados); a cambio, el modo clásico se muda antes y el MVP se ve en abierto con la placa «Versión temprana 0.1» (K108, K109; riesgos R51 a R55) | **Decidida: (c)** el 16-12-2026 [usuario U05]. Ya no bloquea la Fase P; bloquea WE04 (cierre de H1a, semana del 22-03-2027: el modo clásico responde también en `revientacajas-terminal.joseardiles.online`) y WE05 (H1: el día de publicar la `v0.1.0`, el cambio con una ruta del Worker y, entre 7 y 14 días después, la limpieza). El subdominio `revientacajas-beta` no se crea nunca. Cuesta ≈ 6-12 h tuyas antes del MVP y +2 a +5 JP [estimación]. Paso a paso en plan 6.11.5 | Hoja de ruta D8 |
 | **U06** | Cómo se fusionan los cambios en GitHub | *Squash* (un solo *commit* por cambio) o *merge* | ***Squash***: historial legible para aprender | **Decidida: *squash***, la recomendada, el 16-12-2026 [usuario U06]. Ya no bloquea; la aplica la tarea FP6 | Hoja de ruta D18 |
 | **U07** | ¿1.0 completa o «1.0 esencial»? | Completa (557 retos, música por capas, vista Ciudad...) o esencial (unos 370 retos y menos adorno, lo demás en la 1.1) | **Planificar la completa** y activar la esencial si al cerrar H2 la desviación supera el 30 %. Se decide en H2 porque al cerrar la v0.4 el suelo de retos ya casi no ahorra (K89) | No hoy. Al cerrar H2 (alfa) | Hoja de ruta D9 y §1.5 |
@@ -1699,9 +1740,9 @@ el plan maestro las incorporan (e.8). U07 a U19 siguen pendientes.
 | **U10** | IA generativa de imágenes, música o voces en los recursos finales | (a) No; solo para bocetos internos. (b) Sí, con revisión | **(a)**: licencias poco claras, estilo incoherente y bibliotecas como Sonniss lo prohíben. Los SVG y guiones de Blender escritos por agentes sí se permiten: son código revisable | Sí: arte y audio. **15-02-2027** (K90) | Hoja de ruta D12 |
 | **U11** | Firma del instalador de Windows | (a) Sin firma hasta la 1.0 y pedir SignPath después. (b) Azure Artifact Signing si es elegible. (c) Certificado OV de pago | **(a)**, con la página de descarga que explica SmartScreen | No hoy. Al cerrar H4 | Hoja de ruta D13 |
 | **U12** | Encargos del taller con las etapas de `examples/` (tipo T14) | (A) Compilarlas a WASM sin red, cambiando `rand` por un módulo `azar` de unas 20 líneas en la copia del jugador (compilar `rand` exige Build Tools por los `build.rs` de `zerocopy` y `getrandom`, K82). (B) `cargo run` nativo en una copia. (C) Posponer a la 1.1 | **(A)** si el spike S10 lo avala; si no, **(C)** | Sí: paquete TA04. Tras el spike S10 | Hoja de ruta D14 |
-| **U13** | Gratificación a quienes prueben el juego | (a) Simbólica. (b) Ninguna | **(a)**: unos 10-20 € por persona y sesión | Sí: reclutamiento. **15-02-2027**, antes de escribir a los probadores (K90) | Hoja de ruta D15 |
+| ~~**U13**~~ | Gratificación a quienes prueben el juego | (a) Simbólica. (b) Ninguna | Era **(a)**: unos 10-20 € por persona y sesión | **Sin objeto** desde el 18-12-2026 [usuario FP9]: no hay probadores externos (la tarea FP9 no se hace), así que no hay reclutamiento ni gasto. No bloquea nada. Antes: 15-02-2027 (K90) | Hoja de ruta D15 |
 | **U14** | Etapa nueva de `examples/` para *lifetimes* | Sí (archivo nuevo y cambio de la ruta del README) o no | **No en la v1**: no se tocan las 14 etapas | No. Antes de la v0.5 | Hoja de ruta D16; temario §10 pregunta 5 |
-| **U15** | Ser el «probador cero» de cada distrito | Sí o no | **Sí**: juegas cada distrito antes de estudiarlo; eres justo la persona para quien se escribe | Sí: la ronda 0. Inicio de H1 | Hoja de ruta D19 |
+| **U15** | Ser el «probador cero» de cada distrito | Sí o no | **Sí**: juegas cada distrito antes de estudiarlo; eres justo la persona para quien se escribe. Sin probadores externos [usuario FP9], es además la defensa principal de tus sesiones de prueba frente al riesgo de dejar de ser un principiante «puro» (plan maestro R63) | Sí: la ronda 0. Inicio de H1 | Hoja de ruta D19 |
 | **U16** | Voces o murmullos de los personajes en la v1 | (a) Sin voces: la firma sonora de cada personaje se hace con efectos ya previstos (la pluma del Escribano, el clic-clic de Ferro, la linterna). (b) Murmullos cortos no verbales. (c) Voces dobladas | **(a)**: el audio ya es el 80 % del peso, el doblaje es caro y el texto con subtítulos cubre la accesibilidad. Hasta que haya voces, no se muestra el regulador «Voces y murmullos» | No. **15-02-2027** (alcance del audio) (K90) | Sistemas §13.2 y §9.4 |
 | **U17** | Recordatorio de repaso en escritorio | (a) Opcional y apagado por defecto: uno al día como mucho, con texto neutro. (b) Ninguno | **(a)**, a partir de H2 (cuando exista el repaso) y solo si el plugin de notificaciones de Tauri se verifica en el spike S9 | No. Inicio de H2 | Sistemas §13.3 y §4.8 |
 | **U18** | ¿El contrarreloj entra en la 1.0? | (a) Sí, apagado por defecto. (b) Después de la 1.0 | **(a)** con la 1.0 completa (es una variante pequeña de la cerradura y da variedad a quien ya domina); si se activa la «1.0 esencial» (U07), pasa a la 1.1 | No. v0.6 | Sistemas §13.4 |
@@ -1736,9 +1777,12 @@ dependa de ella; la columna derecha indica qué se vería afectado.
    DO07, en H1), antes del 8 de enero de 2027 y dentro del criterio de salida; **respondida el
    18-12-2026**: tu correo personal como contacto, la autoridad peruana como revisora y 16 años; y **FP14** (foto de partida del dominio), antes del *spike*
    S7, el 25-01-2027, sin bloquear el cierre de la Fase P.
-2. **El 15 de febrero de 2027:** U08, U09, U10, U13 y U16 (K90). **Al empezar H1 (marzo de 2027):**
-   U15.
+2. **El 15 de febrero de 2027:** U08, U09, U10 y U16 (K90); U13 queda sin objeto [usuario FP9].
+   **Al empezar H1 (marzo de 2027):** U15.
 3. **Hecho el 18-12-2026:** las cinco decisiones pequeñas de la revisión 1.4 (K129 a K133), con la
-   opción recomendada [usuario rev. 1.4] (e.10).
+   opción recomendada [usuario rev. 1.4] (e.10); tu revisión del plan, que aprueba este canon; y
+   las tres tareas de la Fase P que decidiste no hacer, FP6 (dos pasos), FP9 (probadores) y FP10
+   (registro de horas) (e.11). Con eso, la Fase P queda cerrada ese día, salvo el `git push` y el
+   guion de GitHub.
 4. **Más adelante:** U12 tras el spike S10; U17 al empezar H2; U07 al cerrar H2 (K89); U18 en la
    v0.6; U14 antes de la v0.5; U11 al cerrar H4; U19 después de la 1.0.

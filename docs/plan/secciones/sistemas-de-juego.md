@@ -2,6 +2,8 @@
 
 > Ajustada al canon 1.2 el 18-12-2026 (tarea FP3). Los nombres, las rutas y las cifras siguen
 > `docs/plan/canon.md`; donde esta sección conserva un nombre antiguo es para explicar un cambio.
+> Aplica también la decisión FP9 del 18-12-2026 (plan 1.5): no hay probadores externos, y las
+> pruebas de juego son sesiones del propio usuario con su diario y, tras publicar, los datos de uso.
 
 > Anexo de detalle del plan maestro. En caso de conflicto mandan docs/PLAN_MAESTRO.md y docs/plan/canon.md.
 
@@ -1984,7 +1986,7 @@ Accesibilidad: son el mismo control, no una copia, con las claves `acceso.contra
 | `datos.persistente` | Pedir al navegador que guarde la partida | `navigator.storage.persist()` | Acción (web) | Con aviso en modo privado |
 | `datos.borrar` | Borrar mi progreso | Confirmación con lo que se pierde (dirección creativa §9.4) y enlace «Exportar una copia antes» | Acción | Pasa a «Partidas borradas» 30 días; después se elimina |
 | `datos.recuperar` | Partidas borradas | Recuperar una partida borrada en los últimos 30 días | Acción | |
-| `datos.diario_sesion` | Exportar diario de sesión | Guarda el registro local de la sesión para entregarlo en las rondas con principiantes (K111) | Acción | No sale del equipo salvo que la persona lo entregue |
+| `datos.diario_sesion` | Exportar diario de sesión | Guarda el registro local de la sesión para analizar tus sesiones de juego (K111; plan 7.6.8) [usuario FP9] | Acción | No sale del equipo salvo que la persona lo entregue |
 | `datos.compartir_uso` | Compartir datos de uso | Sí, No; **No** por defecto | LS (bloque de la partida en `rc.ajustes.v1`; nunca en la exportación) | [usuario U04] Por partida, desde los 16 años y solo si la compilación trae la opción; encenderlo abre la misma pregunta del plano, con la casilla «Tengo 16 años o más» sin marcar (K110). Sustituye a la fila antigua de esta sección. Diseño en plan 6.11.6 y 4.11.8 |
 | `datos.enviados` | Lo que se ha enviado | P38 (`/ajustes/datos/enviados`): ver, descargar y borrar lo enviado | Acción | [usuario U04] |
 
@@ -2614,7 +2616,8 @@ pub enum Condicion {
 ### 11.1 Riesgos
 
 Los riesgos de diseño llevan el prefijo `RD` (K91: los del registro general son `R01`, con dos
-cifras, y las rondas con principiantes `R0` a `R4`).
+cifras, y la ronda 0 del usuario, `R0`; las rondas `R1` a `R4` con otras personas quedan retiradas
+[usuario FP9]).
 
 | # | Riesgo | Tipo | Señal medible | Umbral de alarma | Mitigación en el diseño |
 |---|---|---|---|---|---|
@@ -2622,16 +2625,16 @@ cifras, y las rondas con principiantes `R0` a `R4`).
 | RD2 | Las alarmas agobian | Frustración | Pregunta tras cada distrito: «¿Cuánto te han agobiado las alarmas?» (1-5); uso del modo calma; abandono justo tras una alarma general | Media ≥ 3,5 o más del 10 % de sesiones que terminan tras una alarma general | Alarmas solo de botín, «No lo sé todavía» sin piloto, modo calma, Aprendiz |
 | RD3 | Demasiado texto | Aburrimiento | Tiempo en el plan del Jefe; fichas cerradas en menos de 3 s tras un fallo | Más del 40 % de fichas cerradas en < 3 s | Planes del Jefe con preguntas cada 2-3 pantallas (temario), fichas en capas (lo esencial arriba, lo demás plegado) |
 | RD4 | Retos repetidos | Aburrimiento | Variantes vistas dos veces en 14 días; comentarios | Más del 15 % de ruedas repetidas | Al menos 2 variantes por ranura, plantillas paramétricas |
-| RD5 | El repaso se vive como deber | Presión | Días con repaso pendiente sin hacer frente a días jugados; entrevistas | Quien deja el juego lo atribuye al repaso | Límite de 8, sin rachas, sin avisos fuera del juego, óxido sin pérdidas, «Lo que sobra espera» |
+| RD5 | El repaso se vive como deber | Presión | Días con repaso pendiente sin hacer frente a días jugados; tus notas [usuario FP9] | Quien deja el juego lo atribuye al repaso | Límite de 8, sin rachas, sin avisos fuera del juego, óxido sin pérdidas, «Lo que sobra espera» |
 | RD6 | Tanteo | Trampa | % de sesiones con tanteo detectado (§3.7) | Más del 10 % de sesiones | Medidas de §3.7; si persiste, porqué más frecuente |
 | RD7 | Saltarse las explicaciones | Trampa | Fichas no leídas tras un fallo | Más del 40 % | «Ver la lámina paso a paso» como botón principal; ficha corta; la rueda vuelve con otra variante (sin leer, se falla otra vez) |
 | RD8 | Granjas de botín u oficio | Trampa y economía | Botín de repetir cajas sobre el total; días con el tope de lectura | Más del 20 % del botín por repetición | 25 % al repetir, topes, insignias sin monedas |
 | RD9 | Llavero inflado | Trampa | Fallos en el primer repaso tras pulir una llave | Más del 30 % | Subida limitada por día, dominio con 2 tipos y 2 días, práctica fuera de fecha sin efecto |
 | RD10 | Economía sin sentido | Economía | Monedas sin gastar; minuto de la primera compra | Más de 3000 sin gastar durante 10 días en más de la mitad; primera compra después de 90 min | Pañuelos baratos, obras visibles, catálogo que crece |
-| RD11 | Las insignias presionan | Presión | Repetir cajas solo por una insignia; entrevistas | Aparece en más de 1 de cada 5 entrevistas | Nada diario, progreso visible, secretas con pista tras el final |
+| RD11 | Las insignias presionan | Presión | Repetir cajas solo por una insignia; tus notas e *issues* [usuario FP9] | Aparece en tus notas o en un *issue* | Nada diario, progreso visible, secretas con pista tras el final |
 | RD12 | Vergüenza de pedir pistas | Frustración | Acierto bajo con pocas pistas | Acierto < 50 % y pistas < 10 % en el mismo jugador | Oficio igual con pistas, ofrecer tras 2 fallos, «Cliente del Tuerto» |
 | RD13 | La pregunta del porqué cansa | Aburrimiento | Tasa de «encaja con dudas»; valoración | Valoración ≤ 2/5 | 1 de cada 3, ajuste «Solo en conceptos nuevos» |
-| RD14 | Tres medidas que confunden (botín, oficio, llavero) | Comprensión | «¿Qué significa la barra de oficio?» en la entrevista | Más de 1 de cada 3 no lo sabe explicar | Etiquetas de equipaje, ficha de resumen que nombra cada una |
+| RD14 | Tres medidas que confunden (botín, oficio, llavero) | Comprensión | «¿Qué significa la barra de oficio?» en tus preguntas tras el distrito [usuario FP9] | No sabes explicarla con tus palabras | Etiquetas de equipaje, ficha de resumen que nombra cada una |
 | RD15 | Inaccesible con lector de pantalla o solo teclado | Accesibilidad | Tareas completadas con NVDA y solo teclado; `axe` | Cualquier tarea imposible; errores de `axe` | Grupo de opciones real bajo el dial, texto equivalente en ruedas, llaves y láminas, atajos reasignables |
 | RD16 | Web y escritorio desequilibrados | Frustración | Diferencia de avance entre plataformas | Quien juega en web siente que «le falta» el final | Mismo pestillo, botín y rango; invitación clara, no culpable, al escritorio |
 | RD17 | Rarezas y economía mal estimadas | Diseño | Datos reales de las pruebas | Desviación de más del 50 % | Todas las cifras están en contenido o constantes, no en código disperso; se recalibran |
@@ -2646,16 +2649,20 @@ del equipo de otra forma. **Datos de uso** [usuario U04, decidida (b) el 16-12-2
 elige «Compartir datos de uso» (apagado por defecto, desde los 16 años) envía una proyección
 reducida de esos hechos (`H01 inicio` a `H17 arranque`), con un número de sesión al azar y sin
 nombre, a un Worker aparte. Son seudónimos, no anónimos. El diario de sesión sigue existiendo: cubre
-las rondas, a quien no comparte y lo que los datos de uso no llevan. Diseño completo en plan 6.11.6
+las sesiones de juego del usuario (plan 7.6.8) [usuario FP9] y lo que los datos de uso no llevan. Diseño completo en plan 6.11.6
 y 4.11.8, que mandan sobre esta sección.
 
 ### 11.3 Plan de pruebas de juego
 
-Las rondas vigentes son las del plan maestro (7.6.8): ronda de papel en H0 y rondas R0 a R4. Esta
-tabla queda como propuesta de la sección; sus grupos mayores son deseables, no obligatorios. Sus
-fases llevan el prefijo `PJ` (prueba de juego) para no confundirlas con las pantallas (`P01`) ni
-con las rondas (canon K119): `PJ0` es la ronda de papel y `PJ1`, `PJ2` y `PJ3` equivalen, más o
-menos, a las rondas R1, R2 y R3.
+**Vigente: el plan maestro 7.6.8** [usuario FP9]. No hay probadores externos: no se recluta a
+nadie. Las pruebas de juego son la ronda 0 del usuario (cada distrito, antes de estudiarlo) y sus
+sesiones de juego en cada hito (H1, H2, la v0.6 y H4), en su equipo y con el diario de sesión; tras
+publicar, los datos de uso dicen cómo juegan otras personas. La ronda de papel queda retirada. Esta
+tabla queda solo como registro de la propuesta anterior de la sección, con grupos de personas que
+ya no se forman. Sus fases llevan el prefijo `PJ` (prueba de juego) para no confundirlas con las
+pantallas (`P01`) (canon K119): `PJ0` era la ronda de papel y `PJ1`, `PJ2` y `PJ3` equivalen, más o
+menos, a las sesiones del usuario de H1, H2 y la v0.6. `PJA` **no se hace [usuario FP9]**: serían
+probadores externos; la cubren las auditorías manuales (plan 7.6.6), que hace el usuario.
 
 | Fase | Cuándo | Con qué | Quién | Qué se mide |
 |---|---|---|---|---|
@@ -2665,7 +2672,8 @@ menos, a las rondas R1, R2 y R3.
 | PJ3 Beta | Todo el juego | Versión completa | 10 a 15 personas, incluidas algunas con algo de experiencia | Economía, insignias, repaso a 30 días, contrarreloj, taller |
 | PJA Accesibilidad | En PJ1 y PJ3 | Juego real | 2 personas con NVDA, 1 con baja visión, 1 con daltonismo, 1 solo con teclado | Tareas completas, tiempo, bloqueos |
 
-**Guion de observación por sesión** (la persona que observa marca, no pregunta):
+**Guion de observación por sesión** (en las sesiones del usuario, casi todo lo registra el diario;
+lo demás lo anota él mismo, plan 7.6.8):
 
 - ¿Lee la ficha tras fallar o la cierra enseguida?
 - ¿Usa «No lo sé todavía»? ¿Lo encuentra?
@@ -2676,21 +2684,22 @@ menos, a las rondas R1, R2 y R3.
 
 **Preguntas tras cada distrito** (escala de 1 a 5 y una abierta): ¿Cuánto has entendido? ¿Cuánto
 te han agobiado las alarmas? ¿Las pistas te ayudaron sin darte la respuesta? ¿Qué es lo que más
-te ha costado? Explícame con tus palabras qué aprendiste aquí.
+te ha costado? Explica con tus palabras qué aprendiste aquí.
 
-**Criterios de éxito de los sistemas:**
+**Criterios de éxito de los sistemas** (medidos en las sesiones del usuario y, tras publicar, con
+los datos de uso; la versión vigente, con las dos columnas, es la del plan 7.6.8) [usuario FP9]:
 
 | Criterio | Objetivo |
 |---|---|
 | Acierto al primer intento por parada | Entre 70 % y 85 % en al menos 12 de las 16 paradas |
 | Fichas leídas tras un fallo | ≥ 80 % |
 | Sesiones con tanteo detectado | < 10 % |
-| Personas que usan «No lo sé todavía» antes del Puerto | ≥ 60 % |
+| «No lo sé todavía» antes del Puerto | Lo usas en tus sesiones; tras publicar, ≥ 60 % de las sesiones de las paradas 0 a 4 |
 | Primera compra | Antes de 90 minutos de juego |
 | Sesión mediana | ≥ 20 minutos |
-| Nadie se siente castigado por el óxido | 0 menciones negativas en entrevistas |
-| SUS | ≥ 68 en R1 y ≥ 75 desde R3 (K100) |
-| Ganas de volver | En R1, al menos 2 de 3 personas dicen que sí a «¿Volverías mañana?» (K100; plan 7.4.4, A11) |
+| Nadie se siente castigado por el óxido | 0 menciones negativas en tus notas |
+| SUS | Tu SUS ≥ 68 en la sesión de H1 y ≥ 75 desde la de la v0.6 (K100); con una sola persona orienta, no prueba |
+| Ganas de volver | En tu sesión de H1, respondes que sí a «¿Volverías mañana?» y vuelves a jugar en 48 horas (K100; plan 7.4.4, A11); tras publicar, al menos un tercio de las sesiones son de partidas que vuelven (`ausencia` de H01) |
 | Post test (temario) | ≥ 70 % y ganancia normalizada ≥ 0,4 |
 | Retención a 2 semanas (temario) | ≥ 60 % |
 
@@ -2803,7 +2812,7 @@ fases y su alcance vigentes son los hitos del plan maestro, capítulo 7, y del c
 
 ### 14.2 Sin verificar o estimado
 
-- Todas las cifras de tiempo, rareza, economía y oficio (**[estimación]**): se calibran en las rondas R1 a R3 (plan 7.6.8; aquí, `PJ1` a `PJ3`).
+- Todas las cifras de tiempo, rareza, economía y oficio (**[estimación]**): se calibran en las sesiones del usuario de H1, H2 y la v0.6 y, tras publicar, con los datos de uso (plan 7.6.8; aquí, `PJ1` a `PJ3`) [usuario FP9].
 - Umbrales de detección de tanteo (4 de 6, 35 % de la lectura estimada).
 - Plugin de notificaciones de Tauri 2 y su versión.
 - Paleta para tritanopía.

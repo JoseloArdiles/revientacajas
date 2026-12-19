@@ -60,6 +60,16 @@ elegí la opción A, la recomendada.
 | K132 | El *crate* se explica como «el Ayuntamiento entero», el edificio, como en la lámina L13 | 18-12-2026 |
 | K133 | R02.6 pasa a llamarse «El casillero que no existe»; «taquilla» queda para la estación y la consigna | 18-12-2026 |
 
+## Tareas de la Fase P que decido no hacer (18-12-2026)
+
+| Tarea | Mi decisión | Fecha |
+|---|---|---|
+| FP6, autenticación en dos pasos | No la activo. El resto de FP6 (fusión con *squash*, `main` protegida, entornos y Dependabot) está hecho | 18-12-2026 |
+| FP9, probadores | No recluto probadores. No hay rondas con principiantes ajenos: las pruebas con quien empieza de cero las hago yo, que estoy aprendiendo Rust desde cero | 18-12-2026 |
+| FP10, registro de horas | No llevo registro de horas. El avance se mide por hitos terminados, no por horas | 18-12-2026 |
+| Revisión del plan | Hecha: apruebo el canon y las secciones ajustadas (FP3, FP11) | 18-12-2026 |
+| FP8, Windows Sandbox | Activado el 18-12-2026 (falta reiniciar el equipo) | 18-12-2026 |
+
 ## Grupo 2 y 3: más adelante
 
 Pendientes, cada una con su fecha en el apartado 7.12.3 del plan (U07 a U19).

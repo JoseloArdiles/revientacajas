@@ -1,6 +1,7 @@
 # Dirección creativa y de arte
 
-> Ajustada al canon 1.2 el 18-12-2026 (tarea FP3).
+> Ajustada al canon 1.2 el 18-12-2026 (tarea FP3). Aplica también la decisión FP9 del 18-12-2026
+> (plan 1.5): las pruebas de §10.1 las hace el propio usuario, sin probadores externos.
 
 > Anexo de detalle del plan maestro. En caso de conflicto mandan docs/PLAN_MAESTRO.md y docs/plan/canon.md.
 
@@ -2195,13 +2196,13 @@ cuarta parte)» (canon d.5, K31 y K33).
 
 | Riesgo | Mitigación |
 |---|---|
-| El esmalte verde cansa en sesiones largas | El modo día existe desde el principio; la `pizarra` del código es más neutra; se prueba con jugadores en sesiones de 30 minutos. |
+| El esmalte verde cansa en sesiones largas | El modo día existe desde el principio; la `pizarra` del código es más neutra; se prueba en sesiones de juego del usuario de 30 minutos (plan 7.6.8) [usuario FP9]. |
 | El fileteado se desborda y se vuelve recargado | Solo en tres sitios (§4.7). Revisión de arte con la regla «quitar un accesorio antes de salir». |
 | Las metáforas enseñan algo falso | Reglas de §6.1, sello «Simplificado», código de las láminas compilado en las pruebas, contraste con Aquascope. |
 | El 3D retrasa el proyecto | Todo el 3D es pre-renderizado y sustituible por ilustración plana; el MVP solo necesita ART-T01, ART-T02, ART-T04, ART-T09 y tres fondos (F00, F01 y F02; canon K77). |
 | La música por capas es cara | El MVP puede usar una pista por distrito y añadir capas en la 1.0. |
 | Herrumbre suena demasiado a juego de palabras | Se usa con naturalidad: es un nombre de ciudad creíble en español; el guiño se explica una sola vez (Reme, primera noche). |
-| El usted del Escribano choca con el tuteo | Es intencionado y corto; si las pruebas con jugadores muestran confusión, se pasa a tuteo formal. |
+| El usted del Escribano choca con el tuteo | Es intencionado y corto; si tus sesiones de juego o, tras publicar, los datos de uso muestran confusión, se pasa a tuteo formal [usuario FP9]. |
 
 ### 10.2 Decisiones abiertas (para otras secciones)
 

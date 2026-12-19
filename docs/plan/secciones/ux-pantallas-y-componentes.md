@@ -1,6 +1,7 @@
 # UX, pantallas y componentes
 
-> Ajustada al canon 1.2 el 18-12-2026 (tareas FP3 y FP11).
+> Ajustada al canon 1.2 el 18-12-2026 (tareas FP3 y FP11). Aplica también la decisión FP9 del
+> 18-12-2026 (plan 1.5): no hay probadores externos (§6.7 y §9).
 
 > Anexo de detalle del plan maestro. En caso de conflicto mandan docs/PLAN_MAESTRO.md y docs/plan/canon.md.
 >
@@ -4711,7 +4712,7 @@ logotipo]: dice «lectura fácil» como descripción del ajuste.
 | Teclado | Cada versión | Manual | Prólogo y un distrito completos sin ratón |
 | Lectores | Cada versión | Matriz de §6.4 | Un reto de cada tipo resuelto y una lámina recorrida |
 | Contraste del sistema | Cada versión | Windows, «Temas de contraste» (`forced-colors: active`) | Bordes, foco, pilotos y láminas visibles (ver §7.2: los relieves con `box-shadow` desaparecen en ese modo, así que los botones llevan además un borde transparente que el sistema pinta) |
-| Personas | Piloto del temario §7.4 | 3 a 5 principiantes; si es posible, alguien con dislexia y alguien con baja visión | Ninguna tarea bloqueada; ninguna lámina marcada como confusa por más de una persona |
+| Personas | Sesiones de juego del usuario (plan 7.6.8; temario §7.4) [usuario FP9; antes, «3 a 5 principiantes, si es posible alguien con dislexia y alguien con baja visión»] | El usuario, como principiante, con el diario de sesión; tras publicar, los datos de uso. La dislexia y la baja visión las cubren las auditorías manuales (lectura fácil, zoom, contraste), que hace él | Ninguna tarea bloqueada; ninguna lámina que anote como confusa se publica sin rediseñar |
 
 ---
 
@@ -4896,7 +4897,7 @@ Revisé este documento contra la lista de *defaults* prohibidos del brief. Lo qu
 | Audio | Subtítulo de cada sonido nuevo de este documento (tic de la manivela) | Audio |
 | Fichas nuevas | P33 a P36 y P08.17 a P08.19 ya tienen ficha (FP11); falta maquetar al menos el mercado (P34) y el golpe del día (P08.19) y validar los puntos marcados [propuesta] y [abierto] | Maquetas y tu revisión |
 | Datos de uso y publicación temprana | La pregunta, P37, P38, P27-11, P28-15 y los textos de U05 viven en el plan maestro (4.4.1, 4.5.1, 4.5.2, 4.8.2, 4.11.3, 4.11.8, 6.11.5 y 6.11.6); esta sección solo los cita | Plan maestro |
-| Pruebas con personas | Que «rueda», «lámina» y «combinación» se entienden sin explicación; el usted del Escribano; las palabras del selector de seguridad («Lo sé», «Creo que sí», «Lo dudo»); la regla del silenciador | Piloto del temario §7.4 |
+| Pruebas como principiante | Que «rueda», «lámina» y «combinación» se entienden sin explicación; el usted del Escribano; las palabras del selector de seguridad («Lo sé», «Creo que sí», «Lo dudo»); la regla del silenciador | Sesiones de juego del usuario (plan 7.6.8) y, tras publicar, los datos de uso; sin probadores externos [usuario FP9] |
 
 **Sin verificar en esta sesión** (confirmar en los spikes antes de implementar): código como `<ol>`
 con NVDA y Narrador (CMP-15); firma exacta de `setTabFocusMode` en CodeMirror (CMP-16); `calc()` con `ch`

@@ -1,6 +1,8 @@
 # Hoja de ruta: de los spikes a la 1.0 (y lo que viene después)
 
-> Ajustada al canon 1.2 el 18-12-2026 (tarea FP3).
+> Ajustada al canon 1.2 el 18-12-2026 (tarea FP3). Aplica también tus decisiones del 18-12-2026
+> sobre FP6 (sin autenticación en dos pasos), FP9 (sin probadores externos: las pruebas como
+> principiante son sesiones de juego tuyas) y FP10 (sin registro de horas), como el plan 1.5.
 >
 > **Para fechas, esfuerzo, riesgos y la Fase P manda el capítulo 7 del plan maestro**
 > (`docs/PLAN_MAESTRO.md`, versión 1.2). Esta sección se escribió antes del canon y de tus
@@ -15,7 +17,9 @@
 > (equivalencias en §10); las tareas de la Fase P, de `Pn` a `FPn`; la gravedad de los defectos, de
 > `P1`-`P4` a `G1`-`G4`; las pantallas usan los identificadores y las rutas del canon (b.8, K26 y
 > K27); los recorridos de extremo a extremo pasan de `R1`-`R18` a `E2E-01`-`E2E-18`, como en el plan
-> 7.6.4, para no confundirlos con las rondas `R0`-`R4` ni con los riesgos `R01` (K118).
+> 7.6.4, para no confundirlos con la ronda `R0` ni con los riesgos `R01` (K118). Las rondas `R1` a
+> `R4` con otras personas quedan retiradas [usuario FP9]: son ahora las sesiones de juego tuyas de
+> cada hito (plan 7.6.8).
 
 > Anexo de detalle del plan maestro. En caso de conflicto mandan docs/PLAN_MAESTRO.md y docs/plan/canon.md.
 
@@ -76,10 +80,10 @@ de pantalla.
 | **H-P** | — | Preparación | Decisiones bloqueantes tomadas (U01 a U06, el 16-12-2026), canon aplicado, licencia, repositorio consolidado y la parte legal de los datos de uso (FP15) | 8-01-2027 | ±1 semana |
 | **H0** | `v0.0.x` (prototipos) | Fase 0: spikes S1-S12 (S12: datos de uso [usuario U04]) | Datos medidos que confirman (o reabren) la ADR-001 | 5-02-2027 | 3 a 6 semanas tras H-P |
 | **H1a** | `v0.1.0-pre.1` (interno) | «La consigna» | El prólogo completo jugable de principio a fin, con arte provisional; solo en local, en tu equipo [usuario FP14]; el modo clásico responde también en `revientacajas-terminal.joseardiles.online` [usuario U05] | 26-03-2027 | marzo-abril 2027 |
-| **H1** | `v0.1.0` | MVP «La primera noche» | Prólogo + Barrio de los Casilleros + Mercado de Pesos y Medidas, con arte y sonido del MVP, publicado en `revientacajas.joseardiles.online` [usuario U05; antes, «en la web de vista previa»]; primera ronda con principiantes | 28-05-2027 | [superado: plan 7.2.4; canon d.18] |
+| **H1** | `v0.1.0` | MVP «La primera noche» | Prólogo + Barrio de los Casilleros + Mercado de Pesos y Medidas, con arte y sonido del MVP, publicado en `revientacajas.joseardiles.online` [usuario U05; antes, «en la web de vista previa»]; primera sesión de hito tuya, como principiante, con el diario de sesión [usuario FP9; antes, «primera ronda con principiantes»] | 28-05-2027 | [superado: plan 7.2.4; canon d.18] |
 | **H2** | `v0.2.0` | Alfa «El Puerto» | Distritos 3 a 6 (funciones, control de flujo, propiedad, préstamos y *slices*), motor didáctico completo, escritorio con taller (el paso al dominio principal se adelantó a H1 [usuario U05]) | 29-10-2027 | septiembre 2027-enero 2028 |
 | **H3** | `v0.3` a `v0.6` | Beta por entregas | v0.3, distritos 7-9; v0.4, distritos 10-12; v0.5, distritos 13-15; v0.6, Banco Central, giro y epílogo. Al cerrar la v0.6 el juego está completo | v0.6: 29-09-2028 | junio 2028-febrero 2029 |
-| **H4** | `v0.9.0` | Candidata | Contenido y textos congelados, auditorías de accesibilidad y rendimiento, cuarta ronda con principiantes | 24-11-2028 | |
+| **H4** | `v0.9.0` | Candidata | Contenido y textos congelados, auditorías de accesibilidad y rendimiento, última sesión de hito tuya y el informe de los datos de uso [usuario FP9; antes, «cuarta ronda con principiantes»] | 24-11-2028 | |
 | **H5** | `v1.0.0` | 1.0 | Publicación de la web y del instalador de Windows | 15-12-2028 (fecha razonable de la «1.0 esencial», K89) | [superado: canon d.18; la 1.0 completa, P50 finales de mayo y P80 principios de noviembre de 2029] |
 | **H6** | `v1.x`, `v2.0` | Expansión | Temporada 2 (`Box`/`Rc`/`RefCell`, hilos, `async`), taller 3D, firma de código, macOS y Linux | 2029 en adelante | |
 
@@ -109,9 +113,11 @@ de pantalla.
    redactan; el usuario revisa la **claridad** (al estar aprendiendo, es el revisor ideal: si él
    no lo entiende, un principiante tampoco); y existe una «1.0 esencial» con menos volumen si el
    ritmo real lo exige (§1.5).
-3. **Jugar es la prueba.** Cada hito se cierra con personas sin experiencia jugando, con un
-   protocolo y métricas fijados de antemano (§5.8). El primer probador de cada distrito es el
-   propio usuario, antes de estudiarlo.
+3. **Jugar es la prueba.** Cada hito se cierra con una sesión de juego del propio usuario, que
+   aprende Rust desde cero, con su diario de sesión y un protocolo y métricas fijados de antemano
+   (§5.8 y plan 7.6.8); desde la publicación, también con los datos de uso de quien los comparte.
+   No hay probadores externos [usuario FP9]. El primer probador de cada distrito es el propio
+   usuario, antes de estudiarlo.
 
 ---
 
@@ -125,13 +131,15 @@ de pantalla.
 - Todas las estimaciones son **rangos** (mínimo y máximo). El mínimo supone que nada se tuerce;
   el máximo, que hay que rehacer una vez lo principal.
 - Las estimaciones son **[estimación]** salvo que se diga otra cosa. Se recalibran al cerrar cada
-  hito con lo medido (horas reales del usuario y JP completadas).
+  hito con su fecha real de cierre y los paquetes terminados (con sus JP estimadas). Las horas y
+  las JP son una estimación de planificación: no se miden ni se lleva registro de horas
+  [usuario FP10].
 
 ### 1.2 Quién hace qué
 
 | Actor | Hace | No hace |
 |---|---|---|
-| **El usuario** | Decide (§10), revisa y aprueba cada cambio, juega cada versión, revisa la claridad del contenido, aprueba el arte, graba sonidos, dirige las sesiones con principiantes, hace los *commits* cuando quiere, el *push* y los despliegues | No necesita escribir Svelte ni TypeScript; no necesita saber Rust para revisar la claridad (sí para los peldaños de la escalera, §8.8) |
+| **El usuario** | Decide (§10), revisa y aprueba cada cambio, juega cada versión, revisa la claridad del contenido, aprueba el arte, graba sonidos, juega sus sesiones de prueba como principiante [usuario FP9; antes, «dirige las sesiones con principiantes»], hace los *commits* cuando quiere, el *push* y los despliegues | No necesita escribir Svelte ni TypeScript; no necesita saber Rust para revisar la claridad (sí para los peldaños de la escalera, §8.8) |
 | **Agentes de IA** | Redactan código, pruebas, contenido, SVG, guiones `bpy` de Blender, documentación; revisan el trabajo de otros agentes; preparan ramas y PR | No publican, no despliegan, no hacen *push*, no hacen *commit* salvo que el usuario lo pida, no aprueban su propio trabajo |
 | **La CI** | Decide la verdad técnica: si un reto dice «no compila con E0382 en la línea 4», `rustc` 1.100 lo comprueba; si una lámina dice E0502, el comprobador de juguete y `rustc` tienen que coincidir | No juzga la claridad ni el gusto |
 
@@ -143,7 +151,7 @@ de pantalla.
 | Contenido (retos, planes del Jefe, guiones, diálogos) | 40 a 50 % | Leer cada reto como principiante, marcar lo que no se entiende, aprobar el tono |
 | Arte 2D y 3D | 40 a 60 % (100 % si dibuja él los personajes) | Dirección de arte: aprobar, pedir cambios, retocar |
 | Audio | 40 a 60 % (100 % en la grabación propia) | Grabar foley, escuchar, aprobar mezcla |
-| Accesibilidad manual, QA manual y pilotos | 80 a 100 % | Son tareas presenciales o de juicio |
+| Accesibilidad manual, QA manual y sesiones de juego propias [usuario FP9] | 80 a 100 % | Son tareas presenciales o de juicio |
 | Decisiones | 100 % | Nadie las toma por él |
 
 ### 1.4 Escenarios de dedicación
@@ -166,19 +174,24 @@ ni lo que añaden U04 y U05.**]**
 | H-P | 15-30 | Decisiones U01 a U06 (tomadas el 16-12-2026), consolidar el repositorio |
 | H0 | 40-70 | Activar Windows Sandbox (S2), mirar y medir los prototipos, decidir |
 | H1a | 60-100 | Revisar el prólogo, primeras pruebas de tono |
-| H1 | 170-290 | 73 retos [usuario FP12, K97; antes «63+»], arte del MVP, grabación de foley, ronda 1 |
-| H2 | 400-660 | 190 retos del núcleo de Rust, láminas de memoria, taller, ronda 2 |
+| H1 | 170-290 | 73 retos [usuario FP12, K97; antes «63+»], arte del MVP, grabación de foley, sesión de H1 [usuario FP9] |
+| H2 | 400-660 | 190 retos del núcleo de Rust, láminas de memoria, taller, sesión de H2 [usuario FP9] |
 | v0.3 | 190-330 | 100 retos, láminas de *structs*, *enums* y módulos |
 | v0.4 | 190-330 | 110 retos, colecciones, errores, *traits* |
 | v0.5 | 210-350 | 90 retos, *lifetimes* (difícil), vista Ciudad |
-| v0.6 | 130-220 | Banco Central, final narrativo, ronda 3 |
-| H4 (RC) | 80-150 | Auditorías manuales, ronda 4, corrección |
+| v0.6 | 130-220 | Banco Central, final narrativo, sesión de la v0.6 [usuario FP9] |
+| H4 (RC) | 80-150 | Auditorías manuales, sesión de H4 [usuario FP9], corrección |
 | H5 | 15-30 | Publicación |
 | **Total** | **≈ 1.500-2.560** | Coincide con el resumen por áreas de §4.2 |
 
+Con FP9 (sin probadores externos) las rondas pesan menos que en esta tabla. Las cifras no se
+recalculan: la diferencia (≈ 10-15 JP, ≈ 50-90 h del usuario) queda como margen a favor y se aplica
+en la recalibración de A15 (plan 7.2.4) [usuario FP9]. Estas horas son una estimación de
+planificación; no se miden [usuario FP10].
+
 ### 1.5 La «1.0 esencial»: palancas para proteger la fecha
 
-Si al cerrar **H2** (antes decía la v0.4; K89) la velocidad medida apunta a una 1.0 más allá de lo
+Si al cerrar **H2** (antes decía la v0.4; K89) la fecha real de cierre y la velocidad (JP estimadas de los paquetes terminados por semana de calendario [usuario FP10]) apuntan a una 1.0 más allá de lo
 que el usuario está dispuesto a esperar, se activan estas palancas **[decisión U07]**. Ninguna toca la veracidad, la
 accesibilidad ni la regla «la explicación siempre aparece».
 
@@ -197,8 +210,11 @@ accesibilidad ni la regla «la explicación siempre aparece».
 1. **Colchón del 20 %** dentro de cada hito. **[Superado, K89:** las fechas de §0 son optimistas y
    **no** lo incluyen; el plan 7.2.4 publica fechas P50 y P80, con el colchón en la P80.**]**
 2. **Ninguna fecha se anuncia en público** antes de que el hito anterior esté cerrado.
-3. **Al cerrar cada hito, se replanifica** con la velocidad medida (JP terminadas por hora del
-   usuario). Si la desviación supera el 30 %, se recorta alcance antes de mover fechas.
+3. **Al cerrar cada hito, se replanifica** con su fecha real de cierre (el día en que cumple sus
+   criterios de aceptación) frente a su P50 y su P80, y con la velocidad: JP estimadas de los
+   paquetes terminados por semana de calendario. No se registran horas [usuario FP10]. Si el
+   retraso respecto a la P50 supera el 30 % de la duración P50 del hito, se recorta alcance antes
+   de mover fechas.
 4. **Lo que no cabe en un hito pasa al siguiente o a la expansión**, nunca se «aprieta». La regla
    de dirección «aprender va antes que adornar» decide qué se recorta primero: el adorno.
 
@@ -238,7 +254,7 @@ arquitectura marca su paleta y sus fuentes como provisionales.
 | C09 | Taller y validación de código real | `rustc` directo hacia `wasm32-wasip1`, ejecución en wasmtime, sin Cargo, 20 s | — | T13 con **`cargo test`**, 60 s compilar, 10 s ejecutar | Arquitectura (seguridad): pruebas ocultas con `rustc --test` hacia `wasm32-wasip1`, una instancia por prueba; límites calibrados en S2 | Arquitectura | Directa (S10 confirma) |
 | C10 | Proyecto final, fases 5 y 6 | Sandbox sin archivos, red ni variables de entorno | — | Fase 5 lee un archivo y una variable de entorno; fase 6 ejecuta «tu cerradura» como **subproceso** | El taller abre al programa **solo** una carpeta temporal con los archivos del reto (*preopen* de WASI) y una variable de entorno fijada por el arnés; «tu cerradura» se ejecuta como módulo WASM con entrada y salida por tuberías, no como proceso nativo | Arquitectura | Spike **S10** |
 | C11 | Encargos con las etapas de `examples/` (T14) | No previstos (el taller no usa Cargo) | — | Copia del repositorio, `cargo run --example`, `rand` descargada | Depende de S10: (A) compilar las etapas a `wasm32-wasip1` sin red, cambiando `rand` por un módulo `azar` en la copia del jugador (K82); (B) `cargo run` nativo en una copia, como haría el jugador siguiendo el README; (C) posponer a 1.1 | Arquitectura | **U12** (antes D14) |
-| C12 | Cuentas y telemetría | Sin cuentas, sin analítica | «No manipula» | «En la cuenta si existe»; telemetría opcional | Sin cuentas en la v1 (K79). **Decidido U04 = (b)** el 16-12-2026: datos de uso opcionales, apagados por defecto y desde los 16 años, con un Worker aparte y una base D1 (plan 6.11.6); la partida sigue solo en el equipo. El **diario de sesión** exportable se mantiene para las rondas (§5.8; K111) | Plan maestro 6.11.6 | **Decidida: U04** (antes D7) |
+| C12 | Cuentas y telemetría | Sin cuentas, sin analítica | «No manipula» | «En la cuenta si existe»; telemetría opcional | Sin cuentas en la v1 (K79). **Decidido U04 = (b)** el 16-12-2026: datos de uso opcionales, apagados por defecto y desde los 16 años, con un Worker aparte y una base D1 (plan 6.11.6); la partida sigue solo en el equipo. El **diario de sesión** exportable se mantiene para tus sesiones de juego (§5.8; K111) [usuario FP9] | Plan maestro 6.11.6 | **Decidida: U04** (antes D7) |
 | C13 | Paleta y tipografías | Sodio/cianotipo; Big Shoulders, Atkinson (marcadas **provisionales**) | Esmalte verde botella/celadón; **Besley, Archivo, Recursive**; Atkinson como lectura fácil | — | Dirección | Dirección | Directa |
 | C14 | Atributos de tema en `<html>` | `data-tema`, `data-movimiento="completo\|reducido\|ninguno"` | `data-modo`; animaciones «Completas, Reducidas, Mínimas» | `prefers-reduced-motion` | **Canon (K51, K52):** `data-tema="noche\|dia"` y `data-movimiento="completo\|reducido\|ninguno"`, que en pantalla se rotulan Completas, Reducidas y Mínimas; los esmaltes alternativos usan `data-esmalte` | Arquitectura (mecanismo), dirección (nombres en pantalla) | **Cerrado** (K51, K52) |
 | C15 | Tamaño del texto | 0,875 a 2,0 (y S8: «texto al 200 %») | 90 % a 150 % | Ajustable sin romper el diseño | **90 % a 200 %** en el ajuste del juego, en 7 pasos (90, 100, 110, 125, 150, 175 y 200 %; K53), y además zoom del navegador al 200 % sin pérdida y reflujo al 400 % (WCAG 1.4.4 y 1.4.10) | Arquitectura (accesibilidad) | Directa |
@@ -263,15 +279,17 @@ conservan las diez primeras con su identificador canónico (antes `P1` a `P10`).
 | FP3 | Aplicar el canon a todas las secciones y a las maquetas (buscar y sustituir revisado, no a ciegas), según la lista del canon e.6 | Agente de documentación + revisión del usuario | Las secciones usan los mismos nombres; una búsqueda de términos prohibidos da cero resultados fuera de las excepciones de b.10; y `contenido/terminos-prohibidos.toml` (plan 7.3) |
 | FP4 | **Consolidar el repositorio.** Hoy hay cambios sin confirmar en `src/`, `examples/` (las etapas 09 a 14 aún sin seguimiento) y `README.md` [verificado con `git status`] | Usuario (hace el *commit*) | `git status` limpio; etiqueta **`clasico-v0.1.0`** que congela el juego de terminal y las 14 etapas como línea base (§7.6) |
 | FP5 | Añadir la licencia elegida (U01 = (a): código «MIT o Apache-2.0» y contenido CC BY-SA 4.0) | Usuario + agente | `LICENSE-MIT`, `LICENSE-APACHE`, `contenido/LICENSE`. El repositorio es **público** y hoy **no declara licencia** [verificado con `gh repo view`] |
-| FP6 | Configurar GitHub: proteger `main` (CI obligatoria antes de fusionar), fusión con *squash* [usuario U06], entornos con el usuario como aprobador (plan 7.3), alertas de Dependabot, autenticación en dos pasos en la cuenta | Usuario | Capturas o lista de comprobación marcada |
-| FP7 | Crear etiquetas de *issues* (`area/*`, `peldaño-1` a `peldaño-6`, `buena-primera-tarea`, `bloqueante`, `enseña-algo-falso`) y los *milestones* H0 a H5 | Agente (prepara un guion con `gh`) + usuario (lo ejecuta) | Etiquetas visibles en el repositorio |
-| FP8 | Activar **Windows Sandbox** en el equipo (Windows 11 Pro lo incluye) para el spike S2 | Usuario | `WindowsSandbox.exe` abre |
-| FP9 | **Empezar a reclutar probadores**: 3 a 5 personas sin experiencia en programación para la ronda 1 (mayo de 2027). Cuanto antes, mejor | Usuario | Lista de contactos con disponibilidad (sin datos personales en el repositorio) |
-| FP10 | Escribir el **registro de horas** (hoja simple: fecha, hito, paquete, horas) | Usuario | Primera semana anotada; sirve para recalibrar (§1.6) |
+| FP6 | Configurar GitHub: proteger `main` (CI obligatoria antes de fusionar), fusión con *squash* [usuario U06], entornos con el usuario como aprobador (plan 7.3), alertas de Dependabot. La autenticación en dos pasos en la cuenta no se activa [usuario FP6] | Usuario. **Hecho el 18-12-2026**, salvo la CI obligatoria, que se añade en H0 | Capturas o lista de comprobación marcada |
+| FP7 | Crear etiquetas de *issues* (`area/*`, `peldaño-1` a `peldaño-6`, `buena-primera-tarea`, `bloqueante`, `enseña-algo-falso`, `piloto-R0` y `sesion-propia` [usuario FP9]) y los *milestones* H0 a H5 | Agente (prepara un guion con `gh`) + usuario (lo ejecuta) | Etiquetas visibles en el repositorio |
+| FP8 | Activar **Windows Sandbox** en el equipo (Windows 11 Pro lo incluye) para el spike S2 | Usuario. **Hecho el 18-12-2026** (Windows Sandbox activado; falta reiniciar el equipo) | `WindowsSandbox.exe` abre |
+| FP9 | ~~Empezar a reclutar probadores~~: 3 a 5 personas sin experiencia en programación para la ronda 1 (mayo de 2027) | **No se hace [usuario]** (18-12-2026): no hay probadores externos; las pruebas como principiante son sesiones de juego del propio usuario (§5.8 y plan 7.6.8) | Ninguno |
+| FP10 | ~~Escribir el registro de horas~~ (hoja simple: fecha, hito, paquete, horas) | **No se hace [usuario]** (18-12-2026): el avance se mide por hitos terminados y fechas (§1.6) | Ninguno |
 
 **Criterio de salida de la Fase P:** [superado: el vigente es el del plan 7.3] U01 a U06 decididas
 (hecho el 16-12-2026); canon aprobado y aplicado; repositorio limpio con la etiqueta
-`clasico-v0.1.0`; licencia en el repositorio; `main` protegida.
+`clasico-v0.1.0`; licencia en el repositorio; `main` protegida. El usuario revisó el plan y aprobó
+el canon el 18-12-2026: **la Fase P queda cerrada el 18-12-2026**, salvo el `git push` y ejecutar
+`herramientas/configurar-github.ps1`, que hace él (plan 7.3).
 
 ---
 
@@ -520,7 +538,7 @@ hito).
 **Objetivo:** la primera versión que se enseña a otras personas. Una persona que nunca ha
 programado juega unas tres horas (prólogo, Casilleros y Mercado) con la dirección de arte y el
 sonido definitivos de lo que existe, con guardado y ajustes completos, y accesible. Valida tres
-cosas: que el bucle **enseña** (ronda 1), que la dirección de arte **funciona en pantalla** y que
+cosas: que el bucle **enseña** (tu sesión de H1 y, tras publicar, los datos de uso [usuario FP9]), que la dirección de arte **funciona en pantalla** y que
 la cadena «contenido, CI, JSON, interfaz» **escala**. **Periodo:** del 29-03-2027 al 28-05-2027
 [estimación].
 
@@ -556,21 +574,21 @@ la cadena «contenido, CI, JSON, interfaz» **escala**. **Periodo:** del 29-03-2
 | A8 | Sin destello de tema | Prueba que carga con `rc.ajustes.v1` en «Día» y comprueba que `data-tema` está puesto antes del primer pintado (captura del primer fotograma; K51) |
 | A9 | Regresión visual | Referencias aprobadas de L00-L02 (cada paso) y de las pantallas del hito (P01 a P13) en 390, 1024 y 1440 px, en noche y día |
 | A10 | El clásico sigue intacto | `cargo run`, `cargo build --examples` y el `git diff` contra `clasico-v0.1.0` en la CI |
-| A11 | Ronda 1 con principiantes (§5.8) | Con 3 personas: al menos 2 terminan el prólogo y los Casilleros sin ayuda externa en ≤ 90 min; ninguna lámina marcada como confusa por más de una persona; **ganas de volver**: al menos 2 de 3 dicen que sí a «¿Volverías mañana?» (K100); SUS medio ≥ 68 [estimación del umbral]; todos los defectos G1 y G2 corregidos antes de publicar |
+| A11 | Tu sesión de H1 (§5.8) [usuario FP9; antes, «ronda 1 con 3 personas»] | Antes de publicar (cierra H1): terminas el prólogo y la primera caja de los Casilleros sin ayuda de fuera del juego en unos 70 min de juego, con partida nueva y el diario; ninguna lámina que anotes como confusa se publica sin rediseñar; **ganas de volver**: respondes que sí a «¿Volverías mañana?» y vuelves a jugar en las 48 horas siguientes (K100); tu SUS ≥ 68 [estimación del umbral; orienta, no prueba]; todos los defectos G1 y G2 corregidos antes de publicar. Tras publicar (informe de calibración a las 6 semanas; no bloquea H1): al menos el 60 % de las cajas del prólogo y de la primera de los Casilleros que se empiezan terminan abiertas (H03 y H09) y al menos un tercio de las sesiones son de partidas que vuelven (`ausencia` de H01) [estimación del umbral]. La versión vigente es la del plan 7.4.4 |
 | A12 | Publicación limpia | La web está en `revientacajas.joseardiles.online` [usuario U05; la versión vigente de A12 es la del plan 7.4.4]; Playwright no registra ningún error de CSP en la consola |
 | A13 | Nada solo por sonido | Lista: cada sonido de la tabla de efectos tiene su equivalente visual; con el volumen general a 0 se completa el recorrido |
 | A14 | Textos | Revisión de los textos de interfaz con la guía de voz de la dirección (§9): verbos que dicen lo que hacen y se repiten igual en todo el flujo; errores que explican qué pasó y cómo arreglarlo |
-| A15 | Recalibración | Horas reales del usuario y JP completadas anotadas; previsión de H2 actualizada |
+| A15 | Recalibración | Fecha real de cierre de H1 y paquetes terminados (con sus JP estimadas) anotados; previsión de H2 actualizada con ellos, sin registro de horas [usuario FP10] |
 
 **Entregables:** etiquetas `v0.1.0` y `web-v0.1.0`; web en el dominio principal [usuario U05]; notas de la
-versión en español; informe de la ronda 1; vídeo de la apertura en noche y día para la revisión
-de arte; informe de velocidad.
+versión en español; informe de tu sesión de H1 [usuario FP9]; vídeo de la apertura en noche y día para la revisión
+de arte; informe de velocidad (fechas y paquetes terminados [usuario FP10]).
 
 **Riesgos del hito:** el arte de personajes (R22); el desbordamiento del Mercado se comporta
 distinto en depuración y en publicación (R02.9, `cerrojos += 10` sobre un `mut`, imprime `4` con
 `rustc -O`; con valores que el compilador conoce, como `250u8 + 10`, ni siquiera compila, canon
-K114): la explicación tiene que decirlo y cada reto debe fijar el modo; reclutar a los
-probadores (R25); querer meter más distritos (la regla: lo que no cabe pasa a H2).
+K114): la explicación tiene que decirlo y cada reto debe fijar el modo; que ya no seas un
+principiante «puro» (R25 cerrado y R63 del plan [usuario FP9]); querer meter más distritos (la regla: lo que no cabe pasa a H2).
 
 ### 3.4 H2. Alfa «El Puerto» (`v0.2.0`)
 
@@ -602,7 +620,7 @@ Libro: es la **alfa** (K29; el MVP son las paradas 0 a 2). **Periodo:** del 31-0
 
 | # | Criterio | Cómo se comprueba |
 |---|---|---|
-| B1 | Enseña lo difícil | Ronda 2 con 3 a 5 principiantes y pre y post test de 20 ítems de las paradas 0 a 6 (temario §7.4): post-test ≥ 70 %; ganancia normalizada ≥ 0,4; ninguna lámina confusa para más de una persona |
+| B1 | Enseña lo difícil | Tu sesión de H2 [usuario FP9; antes, «ronda 2 con 3 a 5 principiantes»]: pre-test de 20 ítems de las paradas 0 a 6 al empezar H2, antes de tu ronda 0 de la parada 3, y post-test paralelo en la sesión de H2 (temario §7.4; ítems preparados por un agente, CO09, que no ves antes): post-test ≥ 70 %; ganancia normalizada ≥ 0,4; ninguna lámina que anotes como confusa sin rediseñar. Tras publicar la `v0.2.0`, en su informe de calibración: acierto al primer intento en las paradas 5 y 6 ≥ 60 % (H04; R36) [estimación del umbral]. La versión vigente es la del plan 7.4.5 |
 | B2 | Las láminas no mienten | Triple coherencia en la CI para todos los guiones (guion declarado = comprobador de juguete = `rustc` real) |
 | B3 | El comprobador es sólido | `proptest` con ≥ 10.000 casos por propiedad (§5.2) sin fallos |
 | B4 | El taller funciona en un Windows limpio | En Windows Sandbox con solo `rustup` y `wasm32-wasip1` se resuelven J03 a J07; con los límites del canon d.17 (K42; se calibran en S2): compilación con `rustc` directo a `wasm32-wasip1`, 20 s de reloj, 1 GB y ≤ 8 procesos; ejecución de ≈ 2-5 s por prueba, 64 MB de memoria y 64 KB de salida; bucle infinito cortado; `include_str!` rechazado con un mensaje claro que dice el límite real |
@@ -617,11 +635,11 @@ Libro: es la **alfa** (K29; el MVP son las paradas 0 a 2). **Periodo:** del 31-0
 
 **Entregables:** `v0.2.0` (instalador en GitHub Releases como borrador; lo publica el usuario);
 `web-v0.2.0`; `README.md` y `deploy/README.md` actualizados (juego nuevo y modo clásico); informe
-de la ronda 2; ADR si algo cambió.
+de tu sesión de H2 [usuario FP9]; ADR si algo cambió.
 
 **Riesgos del hito:** las paradas 5 y 6 son la barrera de Rust para principiantes (temario);
-errores del comprobador (R04); el taller en equipos ajenos (R12, R13); SmartScreen asusta a los
-probadores de escritorio (R18). (La migración del dominio, R19, pasa a H1 [usuario U05].)
+errores del comprobador (R04); el taller en equipos ajenos (R12, R13); SmartScreen asusta a quien juega en
+escritorio (R18). (La migración del dominio, R19, pasa a H1 [usuario U05].)
 
 ### 3.5 H3. Beta por entregas (`v0.3` a `v0.6`)
 
@@ -647,15 +665,16 @@ web y del escritorio. Al cerrar la `v0.6`, el juego está **completo en funcione
 | CE5 | Regresión visual | Referencias aprobadas de las láminas y pantallas nuevas |
 | CE6 | El autor como primer probador | El usuario juega la entrega y responde al menos la mitad de los retos **como principiante**, antes de leer las soluciones; anota lo que no entendió |
 | CE7 | Nada falso | Ningún defecto G1 abierto (G1 = enseña algo falso o bloquea el avance); G2 ≤ 3 |
-| CE8 | Replanificación | Velocidad medida y calendario revisado |
+| CE8 | Replanificación | Fecha real de cierre anotada y calendario revisado con ella y con los paquetes terminados [usuario FP10] |
 
 **Criterios propios de la `v0.6`:**
 
 1. Las 6 fases del proyecto final se pueden completar en escritorio en Windows Sandbox (incluidas
    la lectura del archivo y la variable de entorno de la fase 5 y «tu cerradura» de la fase 6).
 2. El montaje guiado del Banco Central en la web se completa de principio a fin (prueba de extremo a extremo).
-3. **Ronda 3**: retención a 2 semanas ≥ 60 % (temario §7.4) y SUS medio ≥ 75 [estimación del
-   umbral] con 3 a 5 personas.
+3. **Tu sesión de la v0.6** [usuario FP9; antes, «ronda 3 con 3 a 5 personas»]: tu retención a
+   2 semanas ≥ 60 % (temario §7.4) y tu SUS ≥ 75 [estimación del umbral]; con los datos de uso, en
+   el informe del hito, acierto con `intervalo` de 7 días o más en el repaso ≥ 60 % (H04).
 4. Desde aquí, **congelación de funciones**: solo correcciones y pulido de contenido.
 
 ### 3.6 H4. Candidata (`v0.9.0`)
@@ -672,14 +691,14 @@ web y del escritorio. Al cerrar la `v0.6`, el juego está **completo en funcione
 | Enlaces | Revisión de los enlaces al Libro en español (su web bloquea las peticiones automáticas, según el temario: revisión manual) |
 | Descarga | Página P33 final con guía de SmartScreen y SHA-256 |
 | Audio | Mezcla final (niveles de la dirección §8.5) |
-| Ronda 4 | Personas nuevas: las dos primeras horas; y retención del grupo de la ronda 3 |
+| Sesión de H4 [usuario FP9; antes, «ronda 4»] | Tu retención desde la sesión de la v0.6 y las dos primeras horas con una partida nueva; las dos primeras horas de quien llega de nuevo, con los datos de uso de las partidas nuevas |
 | Caza de errores | Una semana dedicada |
 
 **Criterios de aceptación:** 0 defectos G1 y G2 abiertos; ≤ 10 G3 documentados; axe con 0
 violaciones; lista manual al 100 %; presupuestos en verde; pruebas de extremo a extremo estables
 (≤ 1 % de fallos intermitentes en 20 ejecuciones); migración de partidas desde la `v0.1.0`
 hasta la `v0.9.0` probada; instalación limpia en Windows Sandbox: instalar, jugar, actualizar y
-desinstalar sin perder la partida; ronda 4 con post-test ≥ 70 % y SUS ≥ 75.
+desinstalar sin perder la partida; tu sesión de H4 con post-test ≥ 70 % y SUS ≥ 75 [usuario FP9].
 
 ### 3.7 H5. Versión 1.0 (`v1.0.0`)
 
@@ -816,7 +835,7 @@ primero en que se necesita; «continuo» significa que crece con cada distrito.
 | CO06 | 118 insignias (K47): el catálogo ya existe en sistemas §6; queda la pista de la silueta y el texto de ambiente | 2-3 | NR07 | H1-v0.6 |
 | CO07 | Narrativa transversal: pistas sembradas del giro, giro, epílogo, voces de Montero y del Palanca | 4-7 | FP2 | v0.3-v0.6 |
 | CO08 | Banco Central: 6 fases (escritorio) y montaje guiado (web) | 8-12 | TA05, NR11 | v0.6 |
-| CO09 | Instrumentos de los pilotos: pre y post test de 20 ítems, guion de sesión, hoja de observación | 2-3 | — | H1 |
+| CO09 | Instrumentos de tus sesiones de juego [usuario FP9]: pre y post test de 20 ítems y los enunciados de escritura (los prepara un agente y no los ves antes de la sesión), guion de sesión, plantilla de notas | 2-3 | — | H1 |
 
 Desglose orientativo de un distrito medio (CO03) [estimación]: plan del Jefe 1-2 JP; 35 retos a
 0,6-1 h cada uno (redacción, verificación y correcciones) ≈ 4-6 JP; guiones 1-2 JP; caja del
@@ -881,7 +900,7 @@ la revisión 0,5-1 JP.
 | QA01 | Plan de pruebas y archivos de referencia (partidas, retos) | 2-3 | — | H0 |
 | QA02 | Recorridos de extremo a extremo | 8-14 | AP* | H1-H4 (continuo) |
 | QA03 | Referencias de regresión visual | 3-6 | CI03 | H1-H4 (continuo) |
-| QA04 | Rondas con principiantes (4 rondas: preparar, sesiones, análisis) | 16-24 | CO09 | H1-H4 |
+| QA04 | Sesiones propias de hito (4: preparar, jugar, analizar el diario) [usuario FP9; antes, «rondas con principiantes»] | 6-10 (era 16-24; los totales no se recalculan, §4.2) | CO09 | H1-H4 |
 | QA05 | Rendimiento en dispositivos | 2-4 | — | H1, H4 |
 | QA06 | Caza de errores en cada hito | 5-10 | — | cada hito |
 | DO01 | `CONTRIBUIR.md`, escalera, plantillas de *issue* y PR | 2-3 | U01 | H1 |
@@ -917,7 +936,10 @@ la revisión 0,5-1 JP.
 
 Lectura: **el contenido es el 26 % del tamaño y el 27 % de las horas del usuario**; la interfaz y
 las visualizaciones juntas, otro 22 %. El arte y el audio, si se encargan fuera, pasan de horas
-del usuario a dinero (§11).
+del usuario a dinero (§11). La fila de QA y los totales todavía cuentan QA04 con probadores
+(16-24 JP): con FP9 son ≈ 10-15 JP menos, que quedan como margen a favor hasta la recalibración de
+A15 [usuario FP9]. Las horas de esta tabla son una estimación de planificación; no se miden
+[usuario FP10].
 
 ### 4.3 Grafo de dependencias principales
 
@@ -956,22 +978,22 @@ flowchart LR
   AP09 --> H1a
   AP12 --> H1a
   H1a --> CO03a["CO03 Casilleros y Mercado"]
-  CO03a --> R1["Ronda 1"]
-  R1 --> H1(("H1 MVP"))
+  CO03a --> SH1["Tu sesión de H1"]
+  SH1 --> H1(("H1 MVP"))
   VI03 --> CO03b["CO03 Puerto y Archivo"]
   TA01 --> TA02["TA02 pruebas ocultas"]
   S10["S10 taller ampliado"] --> TA02
   TA02 --> ES04["ES04 instalador"]
-  CO03b --> R2["Ronda 2"]
+  CO03b --> SH2["Tu sesión de H2"]
   ES04 --> H2(("H2 alfa"))
-  R2 --> H2
+  SH2 --> H2
   NR03 --> NR08["NR08 dominio y repaso"]
   NR08 --> H2
 ```
 
 **Camino crítico** [estimación]: FP4 → NR01 → S1 → S5 → XT02 → XT03 (necesita además TA01 y
-ME01) → CO02 → H1a → contenido de Casilleros y Mercado → ronda 1 → **H1**; y después ME02 →
-VI03 → contenido del Puerto y del Archivo → ronda 2 → **H2**. El contenido está en el camino
+ME01) → CO02 → H1a → contenido de Casilleros y Mercado → tu sesión de H1 → **H1**; y después ME02 →
+VI03 → contenido del Puerto y del Archivo → tu sesión de H2 → **H2** [usuario FP9]. El contenido está en el camino
 crítico de todos los hitos: por eso el formato de contenido se congela pronto (S5) y la
 verificación con `rustc` (XT03) va antes que casi toda la interfaz bonita.
 
@@ -982,7 +1004,8 @@ distrito una vez congelado el formato). Detalle de quién trabaja en cada carril
 ### 4.4 Calendario del escenario de referencia (20 h/semana del usuario)
 
 **[Superado:** el calendario vigente, con fechas P50 y P80, es el del plan 7.5.5; el cambio de
-dominio ya no va con la ronda 2, sino en H1 [usuario U05].**]**
+dominio ya no va con H2, sino en H1 [usuario U05]; las rondas pasan a ser tus sesiones de juego
+[usuario FP9].**]**
 
 ```mermaid
 gantt
@@ -1001,7 +1024,7 @@ gantt
     H1a La consigna                           :milestone, h1a, 2027-03-26, 0d
     Arte y audio del MVP                      :am, 2027-02-15, 2027-05-07
     Casilleros y Mercado                      :d12, 2027-03-29, 2027-05-07
-    Ronda 1 y correcciones                    :r1, 2027-05-10, 2027-05-28
+    Tu sesión de H1 y correcciones            :r1, 2027-05-10, 2027-05-28
     H1 MVP v0.1.0                             :milestone, h1, 2027-05-28, 0d
     section Alfa
     Motor didáctico completo                  :me, 2027-05-31, 2027-07-30
@@ -1009,27 +1032,30 @@ gantt
     Taller e instalador                       :ta, 2027-06-14, 2027-09-10
     El Puerto                                 :d5, 2027-07-19, 2027-08-27
     El Archivo Municipal                      :d6, 2027-08-30, 2027-10-08
-    Ronda 2                                   :r2, 2027-10-11, 2027-10-29
+    Tu sesión de H2                           :r2, 2027-10-11, 2027-10-29
     H2 alfa v0.2.0                            :milestone, h2, 2027-10-29, 0d
     section Beta
     v0.3 distritos 7 a 9                      :b1, 2027-11-01, 2028-01-28
     v0.4 distritos 10 a 12                    :b2, 2028-01-31, 2028-04-28
     v0.5 distritos 13 a 15                    :b3, 2028-05-01, 2028-07-28
-    v0.6 Banco Central y ronda 3              :b4, 2028-07-31, 2028-09-29
+    v0.6 Banco Central y tu sesión            :b4, 2028-07-31, 2028-09-29
     section Cierre
-    Candidata v0.9 y ronda 4                  :rc, 2028-10-02, 2028-11-24
+    Candidata v0.9 y tu sesión de H4          :rc, 2028-10-02, 2028-11-24
     Publicación de la 1.0                     :v1, 2028-11-27, 2028-12-15
     H5 versión 1.0                            :milestone, h5, 2028-12-15, 0d
 ```
 
 ### 4.5 Qué hacer si el calendario se desvía
 
+La desviación se mide con fechas, no con horas [usuario FP10]: el retraso de la fecha real de cierre
+del hito (cuando cumple sus criterios) respecto a su P50, en proporción a la duración P50 del hito.
+
 | Señal (al cerrar un hito) | Acción |
 |---|---|
 | Desviación ≤ 15 % | Ninguna: absorbe el colchón |
 | 15-30 % | Revisar qué paquete se comió el tiempo; si es contenido, subir el uso de plantillas paramétricas; si es arte, simplificar (palancas de §1.5) |
 | > 30 % | Activar palancas de la «1.0 esencial» (U07) **antes** de mover fechas |
-| El usuario no llega a sus horas tres semanas seguidas | Revisar el escenario de dedicación (U02) con él; nunca compensar con semanas de 40 h (R06) |
+| Tres semanas seguidas sin terminar ningún paquete ni avanzar un criterio del hito [usuario FP10] | Revisar el escenario de dedicación (U02) con él; nunca compensar con semanas de 40 h (R06) |
 
 ---
 
@@ -1038,7 +1064,7 @@ gantt
 **Principio:** cada tipo de fallo tiene un guardián distinto. Lo que puede **enseñar algo falso**
 lo vigilan `rustc` y el comprobador de juguete en la CI; lo que puede **verse o usarse mal**, las
 pruebas de componentes, de extremo a extremo, visuales y de accesibilidad; lo que puede **no
-enseñar**, las personas que juegan.
+enseñar**, quien juega: tus sesiones y, tras publicar, los datos de uso [usuario FP9].
 
 ### 5.1 Capas de prueba y dónde corre cada una
 
@@ -1056,7 +1082,7 @@ enseñar**, las personas que juegan.
 | Taller en Windows | `cargo test -p taller` en `windows-latest` | Límites, aislamiento, prefiltro | En cada *push* | < 10 min |
 | Escritorio de extremo a extremo | La opción que gane en S9 | Arranque, partida, taller | Con cada etiqueta `v*` y una vez por semana | < 10 min |
 | Accesibilidad manual | NVDA, Narrador, teclado, zoom, colores forzados | §5.6 | En cada hito | 1-3 días |
-| Pruebas con principiantes | Protocolo de §5.8 | ¿Enseña? ¿Se entiende? ¿Apetece volver? | En cada hito | 1-2 semanas |
+| Pruebas como principiante (tus sesiones de juego [usuario FP9]) | Protocolo de §5.8 | ¿Enseña? ¿Se entiende? ¿Apetece volver? | En cada hito | 1-2 semanas |
 
 ### 5.2 Pruebas de Rust
 
@@ -1201,8 +1227,9 @@ WebView2 (escritorio) no tienen referencias automáticas: se revisan a mano en c
 | Tiempo | Sin límites de tiempo por defecto | 2.2.1 |
 | Lenguaje | `lang="es"`; frases cortas; glosa en el primer uso de cada término; errores que explican qué pasó y cómo arreglarlo | 3.1.1, 3.3.1, 3.3.3 |
 
-**Deseable antes de la 1.0:** una sesión con una persona usuaria habitual de lector de pantalla
-(a través de alguna asociación), con gratificación (§11).
+~~**Deseable antes de la 1.0:** una sesión con una persona usuaria habitual de lector de pantalla
+(a través de alguna asociación), con gratificación (§11).~~ **No se hace [usuario FP9]:** sería un
+probador externo; la cubren las auditorías manuales (plan 7.6.6), que hace el usuario.
 
 ### 5.7 Validación del contenido en la CI
 
@@ -1222,66 +1249,66 @@ regenera los mensajes; el usuario revisa las diferencias de las instantáneas an
 ### 5.8 Pruebas de juego con principiantes
 
 **Objetivo:** saber si el juego enseña, si se entiende y si apetece volver. Lo demás lo dicen las
-máquinas; esto solo lo dicen las personas.
+máquinas; esto solo lo dice quien juega.
 
-**Participantes:** 3 a 5 por ronda, sin experiencia en programación; variedad de edades y de
-dispositivo (desde H2, al menos una persona en escritorio y otra en móvil); si es posible, alguien
-que use zoom o lupa. Personas nuevas en cada ronda, salvo las que se repiten para medir retención.
-**Ronda 0 continua:** el propio usuario juega cada distrito antes de estudiarlo [usuario U15]. La
-tabla vigente de rondas es la del plan 7.6.8.
+**Quién juega [usuario FP9].** No hay probadores externos: no se recluta a nadie y no hay rondas con
+otras personas. El principiante que prueba el juego es el propio usuario, que aprende Rust desde
+cero: en su equipo, con el diario de sesión (K111) y en los mismos momentos de cada hito en que
+esta sección ponía las rondas. Tras publicar, los datos de uso de quien los comparte (plan 6.11.6)
+son la vía para saber cómo juegan otras personas. **El protocolo vigente, con sus umbrales, es el
+del plan 7.6.8**; aquí queda el resumen. La propuesta anterior de esta sección (3 a 5 personas por
+ronda, consentimiento escrito, hoja de observación, gratificación según U13) queda retirada.
 
-| Ronda | Hito | Alcance | Formato | Mide sobre todo |
+**El límite (R25 cerrado y R63 del plan):** con los meses, el usuario deja de ser un principiante
+«puro». Defensas: cada sesión se juega sobre paradas que aún no ha estudiado (ronda 0) y con una
+partida nueva; los enunciados de escritura y los ítems los prepara un agente (CO09) y no los ve
+antes; los umbrales se miden con el diario, no con la impresión; y, tras publicar, se contrastan
+con los datos de uso (R61).
+
+| Sesión | Hito | Alcance | Formato | Mide sobre todo |
 |---|---|---|---|---|
-| R0 | Siempre | Cada distrito nuevo | El autor, como principiante, antes de leer soluciones | Claridad |
-| R1 | H1 | Prólogo, Casilleros, Mercado | 1 sesión de 90 min, en tu equipo, presencial o por videollamada; nunca en una URL de `workers.dev` [usuario FP14] | Completar sin ayuda, confusiones, ganas de volver, SUS; si se entiende la pregunta de los datos de uso (A18) [usuario U04] |
-| R2 | H2 | Paradas 0 a 6 | 2-3 sesiones de 60-90 min en una semana; pre y post test | Aprendizaje (ganancia), láminas |
-| R3 | v0.6 | Juego completo, por partes | A lo largo de 4 semanas, a distancia; diario de sesión exportado | Retención a 2 semanas, motivación |
-| R4 | H4 | Las 2 primeras horas (personas nuevas) + retención (grupo de R3) | Como R1 + reencuentro | Todo; última comprobación |
+| R0, ronda 0 | Siempre | Cada distrito nuevo | El usuario, como principiante, antes de estudiarlo y de leer soluciones [usuario U15] | Claridad |
+| Sesión de H1 | H1 | Prólogo, Casilleros, Mercado | 1 sesión de 90 min (unos 70 de juego), en su equipo, con la `candidata` en local y partida nueva; nunca en una URL de `workers.dev` [usuario FP14] | Completar sin ayuda, escribir sin ayuda, confusiones, ganas de volver, SUS; si entiende la pregunta de los datos de uso sin releer su diseño (A18) [usuario U04] |
+| Sesión de H2 | H2 | Paradas 0 a 6 | 2-3 sesiones de 60-90 min en una semana; pre-test al empezar H2, antes de la ronda 0 de la parada 3, y post-test en la última sesión | Aprendizaje (ganancia), láminas |
+| Sesión de la v0.6 | v0.6 | Juego completo, por partes | A lo largo de 4 semanas, con el diario de cada parte | Retención a 2 semanas, motivación |
+| Sesión de H4 | H4 | Retención desde la sesión de la v0.6 y las 2 primeras horas con partida nueva; las de quien llega de nuevo, con los datos de uso | Como la de H1 y un reencuentro | Todo; última comprobación |
 
-**Ética y privacidad:** consentimiento informado por escrito (qué se observa, que se evalúa el
-juego y no a la persona, que se puede parar en cualquier momento); sin grabar la cara; si se graba
-la pantalla, con permiso, y se borra tras el análisis; datos anónimos (persona 1, persona 2...); en el
-repositorio solo entran informes anónimos; gratificación según U13.
+**Guion de una sesión de 90 minutos** (detalle en el plan 7.6.8): preparar la partida nueva y el
+diario (0-5); pre-test, solo en la primera sesión de H2 si no se hizo al empezar el hito (5-15);
+juego «pensando en voz alta», sin ayuda de fuera del juego, y un bloqueo de más de 3 minutos se
+anota como incidente (15-75); escritura sin ayuda en la de H1 o post-test desde la de H2 (75-82);
+SUS y preguntas abiertas por escrito (82-88); exportar el diario y guardar las notas (88-90).
 
-**Guion de una sesión de 90 minutos:**
-
-| Minutos | Qué |
-|---|---|
-| 0-5 | Bienvenida y consentimiento. «Estamos probando el juego, no a ti.» |
-| 5-15 | Pre-test (desde R2) |
-| 15-75 | Juego con «pensar en voz alta». Quien observa **no ayuda** salvo bloqueo de más de 3 minutos, y entonces lo anota como incidente |
-| 75-85 | Post-test (desde R2) y cuestionario SUS + tres preguntas abiertas: qué fue lo más claro, qué fue lo más confuso, ¿volverías mañana? |
-| 85-90 | Cierre y gratificación |
-
-**Hoja de observación** (una fila por suceso): minuto; pantalla o reto; qué hizo; qué dijo; tipo
-(confusión de concepto, fallo de interfaz, fallo de contenido, emoción positiva, emoción
-negativa); gravedad (§5.10).
+**Notas de la sesión** (una fila por suceso): minuto; pantalla o reto; qué hizo; qué pensó; tipo
+(confusión de concepto, fallo de interfaz, fallo de contenido, emoción positiva, emoción negativa,
+«ya lo había visto»); gravedad (§5.10).
 
 **Diario de sesión:** como todo cambio de estado pasa por `despachar(Accion)` y devuelve
 `Evento`s, el núcleo puede registrar la sesión entera con marcas de tiempo. En Ajustes, «Exportar
-diario de sesión» guarda un JSON que la persona entrega **si quiere**; `cargo xtask diario
-analizar` calcula las métricas. El diario de sesión no sale del equipo de otra forma (K111). Con
-U04 = (b) existen además los datos de uso, que solo comparte quien elige «Compartir datos de uso»
-(plan 6.11.6); el diario sigue cubriendo las rondas y lo que los datos de uso no llevan.
+diario de sesión» guarda un JSON que se queda en el equipo; `cargo xtask diario analizar` calcula
+las métricas. El diario de sesión no sale del equipo de otra forma (K111). Con U04 = (b) existen
+además los datos de uso, que solo comparte quien elige «Compartir datos de uso» (plan 6.11.6); el
+diario sigue cubriendo las sesiones del usuario y lo que los datos de uso no llevan.
 
-**Métricas y umbrales:**
+**Métricas y umbrales** (la versión vigente, con su columna de datos de uso, es la del plan 7.6.8)
+[usuario FP9]:
 
-| Métrica | Cómo se calcula | Umbral | Si no se cumple |
-|---|---|---|---|
-| Completar sin ayuda | Personas que terminan el alcance de la sesión sin intervención | R1: ≥ 2 de 3 terminan prólogo y Casilleros en ≤ 90 min | Revisar el primer punto de bloqueo |
-| Acierto al primer intento | Por reto, con el diario | Objetivo del temario: 70-85 % | < 30 % o > 95 % en N2/N3: revisar el reto (temario §7.3) |
-| Uso de pistas | Por caja | ≤ 50 % de retos con pista | Revisar el plan del Jefe |
-| Tiempo por reto | Mediana por tipo y nivel | ≤ 3 veces la mediana | Revisar longitud o redacción |
-| Láminas confusas | Hoja de observación y pregunta abierta | Ninguna confusa para más de una persona | Rediseñar la lámina |
-| Aprendizaje | Pre y post test de 20 ítems (temario §7.4) | Post ≥ 70 %; ganancia normalizada g = (post − pre) / (100 − pre) ≥ 0,4 | Revisar el distrito con peor ganancia |
-| Retención | Ítems paralelos a las 2 semanas | ≥ 60 % | Revisar el repaso espaciado |
-| Usabilidad | SUS (10 preguntas estándar) | R1 ≥ 68; R3 y R4 ≥ 75 [umbrales de esta jefatura; 68 es la media habitual citada para el SUS, sin verificar en esta sesión] | Revisar los fallos de interfaz más repetidos |
-| Ganas de volver | «¿Volverías mañana?» | ≥ 2 de cada 3 dicen sí | Revisar ritmo y recompensas |
-| Bloqueos de interfaz | Hoja de observación | 0 | G1 |
+| Métrica | Cómo se calcula | Umbral en las sesiones del usuario | Tras publicar, con los datos de uso | Si no se cumple |
+|---|---|---|---|---|
+| Completar sin ayuda | Terminar el alcance de la sesión sin ayuda de fuera del juego | Sesión de H1: termina el prólogo y la primera caja de los Casilleros en unos 70 min de juego | ≥ 60 % de esas cajas empezadas terminan abiertas (H03 y H09) | Revisar el primer punto de bloqueo |
+| Acierto al primer intento | Por reto, con el diario | Objetivo del temario: 70-85 %, sin contar los retos que ya había visto | El mismo (H04) | < 30 % o > 95 % en N2/N3: revisar el reto (temario §7.3) |
+| Uso de pistas | Por caja | ≤ 50 % de retos con pista | El mismo | Revisar el plan del Jefe |
+| Tiempo por reto | Mediana por tipo y nivel | ≤ 3 veces la mediana | El mismo | Revisar longitud o redacción |
+| Láminas confusas | Notas y pregunta abierta | Ninguna lámina que anote como confusa se publica sin rediseñar | Las de menos pasos vistos (H05 y H06) se revisan primero | Rediseñar la lámina |
+| Aprendizaje | Pre y post test de 20 ítems (temario §7.4) | Post ≥ 70 %; ganancia normalizada g = (post − pre) / (100 − pre) ≥ 0,4 | No hay equivalente | Revisar el distrito con peor ganancia |
+| Retención | Ítems paralelos a las 2 semanas | ≥ 60 % | Desde H2, acierto con `intervalo` ≥ 7 días en el repaso ≥ 60 % (H04) | Revisar el repaso espaciado |
+| Usabilidad | SUS (10 preguntas estándar) | H1 ≥ 68; v0.6 y H4 ≥ 75 [umbrales de esta jefatura; 68 es la media habitual citada para el SUS, sin verificar en esta sesión]. Con una sola persona orienta, no prueba | No hay equivalente | Revisar los fallos de interfaz más repetidos |
+| Ganas de volver | «¿Volverías mañana?» y si vuelve | Responde que sí y vuelve a jugar en 48 h | Al menos un tercio de las sesiones son de partidas que vuelven (`ausencia` de H01) | Revisar ritmo y recompensas |
+| Bloqueos de interfaz | Notas y diario | 0 | Errores del sistema (H16) e *issues* | G1 |
 
-**Qué se hace con los resultados:** cada hallazgo se convierte en un *issue* con la etiqueta de la
-ronda (`piloto-R1`...) y su gravedad. Los G1 se corrigen antes de la siguiente ronda. Todo cambio
-de contenido vuelve a pasar la verificación de la CI.
+**Qué se hace con los resultados:** cada hallazgo se convierte en un *issue* con la etiqueta
+`sesion-propia` (los de la ronda 0, `piloto-R0`) y su gravedad. Los G1 se corrigen antes de la
+siguiente sesión. Todo cambio de contenido vuelve a pasar la verificación de la CI.
 
 ### 5.9 Rendimiento: presupuestos
 
@@ -1609,7 +1636,9 @@ disponible con `cargo run`).
 | `TAURI_SIGNING_PRIVATE_KEY` y su contraseña | Entorno `produccion` | **Copia de seguridad fuera de línea** (gestor de contraseñas + copia física): si se pierde, las instalaciones existentes **no podrán actualizarse solas** |
 | Credenciales del túnel | Solo en la VM y en copia fuera de línea | Nunca en Git |
 
-Autenticación en dos pasos en GitHub y en Cloudflare (obligatoria además para SignPath, §11).
+Autenticación en dos pasos en Cloudflare. En GitHub **no se usa** [usuario FP6]: la mitigación es la
+protección de `main` y los entornos con aprobación (FP6). SignPath la exige (§11): si se elige en
+U11, habría que activarla entonces.
 Los agentes nunca leen ni escriben secretos ni archivos `.env`, ni los piden por chat.
 
 ---
@@ -1677,7 +1706,7 @@ a adaptarse, y `svelte-check` lo detecta).
 | Audio | En contexto, con el juego, a volumen normal y bajo | ≈ 20 min por grupo | Aprueba |
 | Capturas de regresión visual | Las imágenes de diferencias | ≈ 10 min por PR visual | El cambio era el buscado |
 | Versiones | Juega la compilación; DoD de versión | 2-4 h | Crea etiquetas, aprueba despliegue, publica |
-| Pilotos | Dirige las sesiones (§5.8) | 1-2 semanas por ronda | Informe hecho |
+| Tus sesiones de juego [usuario FP9] | Las juegas tú, como principiante, y analizas el diario (§5.8) | 1-2 semanas por sesión de hito | Informe hecho |
 
 ### 8.5 Ficha de encargo para un agente
 
@@ -1718,8 +1747,8 @@ paquetes de §4):
 | Frecuencia | Qué | Duración |
 |---|---|---|
 | Diaria (opcional) | El usuario mira la cola de PR listos para revisar | 10-30 min |
-| Semanal | Demo jugable de la semana (en `/dev`, en local); revisar el tablero; decidir lo pendiente; preparar los encargos de la semana siguiente; anotar horas | 1 h |
-| Por hito | Comprobar criterios; ronda con principiantes; retrospectiva (qué funcionó, qué no); replanificar | 1-2 días |
+| Semanal | Demo jugable de la semana (en `/dev`, en local); revisar el tablero; decidir lo pendiente; preparar los encargos de la semana siguiente; anotar los paquetes terminados (sin registro de horas [usuario FP10]) | 1 h |
+| Por hito | Comprobar criterios; tu sesión de juego del hito [usuario FP9]; retrospectiva (qué funcionó, qué no); replanificar | 1-2 días |
 | Trimestral | Actualizar Rust y dependencias mayores en su rama | 1-2 días |
 
 ### 8.8 La escalera de contribución, peldaño a peldaño
@@ -1755,8 +1784,8 @@ tareas.
 
 ## 9. Registro de riesgos
 
-**[Superado:** el registro vigente es el del plan 7.10 (R01 a R62), que añade los riesgos de U04 y
-U05 (R51 a R62). Aquí se conserva el original con los ajustes del canon.**]**
+**[Superado:** el registro vigente es el del plan 7.10 (R01 a R63), que añade los riesgos de U04 y
+U05 (R51 a R62) y, con FP9, cierra R25 y abre R63. Aquí se conserva el original con los ajustes del canon.**]**
 
 Probabilidad (P) e impacto (I): **Alta**, **Media**, **Baja**. Los riesgos R1 a R15 de la
 arquitectura (§7.1) se integran aquí con la referencia «arq. Rn». Se revisa en cada cierre de hito.
@@ -1768,7 +1797,7 @@ arquitectura (§7.1) se integran aquí con la referencia «arq. Rn». Se revisa 
 | R03 | **Contenido que enseña algo falso** (arq. R2) | Media | Alto | `--verificar` con `rustc` real; triple coherencia; instantáneas de mensajes; G1 bloqueante | CI y revisor de contenido | Cualquier defecto G1 de contenido |
 | R04 | **El comprobador de juguete se equivoca** en un caso no previsto (arq. R3) | Media | Alto | Solo guiones escritos a mano y contrastados con `rustc`; modela NLL; `proptest` | Agente de núcleo | Un guion que pasa el comprobador y falla en `rustc` |
 | R05 | **La ambición visual retrasa lo pedagógico** (arq. R4) | Alta | Alto | Arte provisional en H1a; un único momento audaz; 3D prerenderizado; «aprender va antes que adornar» | Usuario | Un hito que se retrasa por arte |
-| R06 | **Agotamiento o pérdida de motivación** del único desarrollador | Alta | Alto | Hitos jugables cortos (H1a a las 7 semanas); dedicación realista (U02); celebrar cada hito; sin semanas de 40 h; palancas de §1.5 | Usuario | Tres semanas seguidas por debajo de las horas previstas; el registro de impresiones se vuelve negativo |
+| R06 | **Agotamiento o pérdida de motivación** del único desarrollador | Alta | Alto | Hitos jugables cortos (H1a a las 7 semanas); dedicación realista (U02); celebrar cada hito; sin semanas de 40 h; palancas de §1.5 | Usuario | Tres semanas seguidas sin terminar ningún paquete ni avanzar un criterio del hito [usuario FP10]; las notas de impresiones se vuelven negativas |
 | R07 | **El usuario es el cuello de botella** de la revisión | Alta | Alto | Límite de 5 PR esperando; revisión por lotes; agente revisor previo; listas de §8.4 | Usuario | Más de 5 PR esperando una semana |
 | R08 | **Errores de los agentes** (API inventadas, versiones antiguas, código que compila pero enseña mal) | Media | Alto | Verificar versiones; revisor cruzado; CI; regla «parar y preguntar» | Agentes y CI | Un PR con una dependencia o API que no existe |
 | R09 | **Dos lenguajes** para un principiante (arq. R1) | Alta | Medio | Frontera estrecha (`despachar`); la interfaz no contiene reglas; escalera con 6 peldaños antes de TypeScript | Agente de núcleo | El usuario no entiende un PR de la frontera |
@@ -1780,22 +1809,22 @@ arquitectura (§7.1) se integran aquí con la referencia «arq. Rn». Se revisa 
 | R15 | **Instalador grande** (arq. R9) | Media | Bajo | Presupuesto de **60 MB** (K71): recursos ≤ 32 MB y programa ≤ 25 MB; wasmi si el programa se pasa; bajar la tasa del audio si los recursos se pasan | Agente de escritorio | Más de 60 MB |
 | R16 | **Pérdida de partidas**: navegador (arq. R10) o migraciones mal hechas | Media | Alto | `storage.persist()`; exportar en un clic; archivos de referencia de todas las versiones; copia antes de migrar | Agente de núcleo | Una migración sin archivo de referencia |
 | R17 | **La CSP rompe el arranque** (arq. R11) | Media | Bajo | Modo *hash*; E2E-15 de §5.4 | Agente de web | Errores de CSP en la consola |
-| R18 | **SmartScreen asusta** a jugadores y probadores (arq. R12) | Alta | Bajo (medio en los pilotos de escritorio) | Página P33 con capturas y SHA-256; acompañar la instalación en los pilotos; SignPath tras la 1.0 | Usuario | Probadores que no instalan |
+| R18 | **SmartScreen asusta** a quien juega en escritorio (arq. R12) | Alta | Bajo | Página P33 con capturas y SHA-256; probar la instalación en Windows Sandbox como la vería alguien nuevo; SignPath tras la 1.0. Sin probadores externos [usuario FP9] | Usuario | Un *issue* de alguien que no consigue instalar, o pocas sesiones `escritorio` en los datos de uso tras publicar el instalador |
 | R19 | **La migración del dominio** deja el juego sin servicio (arq. R13); con U05 ocurre en H1 | Baja | Bajo | Paso a paso del plan 6.11.5, con su vuelta atrás; hora tranquila | Usuario | — |
 | R20 | **Rendimiento en móviles modestos** (arq. R14) | Media | Medio | Presupuestos en la CI; sprites en lugar de 3D; animar solo `transform` y `opacity`; móvil de referencia | Agente de interfaz | Lighthouse por debajo del presupuesto |
 | R21 | **Sin licencia** (arq. R15) | Segura hoy | Bajo (alto para contribuciones y SignPath) | U01, decidida el 16-12-2026 (FP5 añade los archivos) | Usuario | — |
 | R22 | **Arte de personajes**: falta capacidad para ilustrar 7 personajes con calidad | Alta | Medio | Estilo de siluetas planas («retrato de rotulista»); 3 expresiones en el MVP; encargo (U08) | Usuario y agente de arte | El usuario no aprueba los bustos tras dos iteraciones |
 | R23 | **Música por capas cara** (dirección §10.1) | Media | Medio | Una capa en el MVP; capas solo en El Puerto como prueba; decisión de encargo en H2 (U09) | Usuario | — |
 | R24 | **Regresión visual inestable** (falsos positivos) | Media | Medio | S11; imagen oficial de Playwright; fuentes propias; tolerancias por tipo | Agente de QA | Más de 1 falso positivo por semana |
-| R25 | **Pocos probadores** principiantes o abandono antes de medir la retención | Media | Medio | Reclutar desde la Fase P; sesiones a distancia; gratificación (U13); grupo de repuesto | Usuario | Menos de 3 personas confirmadas un mes antes de la ronda |
+| R25 | ~~**Pocos probadores** principiantes o abandono antes de medir la retención~~ | Cerrado [usuario FP9] | Cerrado | No hay probadores externos. El riesgo que lo sustituye, que el usuario deje de ser un principiante «puro», es el R63 del plan 7.10: sesiones sobre paradas que aún no ha estudiado (ronda 0) con partida nueva; enunciados que no ha visto; el diario manda sobre la impresión; tras publicar, los datos de uso (R61) | Usuario | Ninguna |
 | R26 | **Los mensajes de `rustc` cambian** entre versiones (temario §10) | Media | Medio | Toolchain fijada; revisión trimestral con instantáneas | Agente de CI y usuario | Diferencias de instantáneas sin revisar |
 | R27 | **Oracle recupera la VM** por inactividad | Media | Bajo | §7.8: aceptar, guiones de reinstalación, entrar en la consola de vez en cuando | Usuario | Correo de Oracle |
 | R28 | **Cuota de Git LFS** | Baja | Medio | CI sin LFS; maestros de render fuera del repositorio; presupuesto de 5 GiB | Agente de arte | Más de 5 GiB usados |
 | R29 | **Enlaces al Libro en español** no comprobables automáticamente | Media | Bajo | Revisión manual en cada hito; exclusión en `lychee` | Agente de QA | Un enlace roto reportado |
 | R30 | **Minijuegos de arrastrar** poco accesibles | Media | Medio | Alternativa completa de teclado obligatoria; E2E-17 de §5.4 | Agente de visualizaciones | axe o NVDA fallan en un minijuego |
 | R31 | **Las fuentes superan su presupuesto** (Recursive variable con 5 ejes) | Media | Bajo | S11; instancias estáticas o ejes recortados | Agente de interfaz | Más de 150 KB |
-| R32 | **Sin datos reales** para calibrar la dificultad | Media | Medio | Diario de sesión exportable en los pilotos; ronda 0 continua; con U04 = (b), los datos de uso de quien elige compartirlos, que no representan a todos (plan 6.11.6, R61) | Agente de QA | Retos sin datos de ninguna ronda |
-| R33 | **El Archivo Municipal (70 retos) desequilibra el ritmo** (D4 cerrada por el canon, K21) | Media | Bajo | Dos salas con sus cajas cada una (K10); descanso narrativo entre salas | Agente de contenido | Abandono en el Archivo en la ronda 2 |
+| R32 | **Sin datos reales** para calibrar la dificultad | Media | Medio | Diario de sesión exportable en las sesiones del usuario [usuario FP9]; ronda 0 continua; con U04 = (b), los datos de uso de quien elige compartirlos, que no representan a todos (plan 6.11.6, R61) | Agente de QA | Retos sin datos de la ronda 0 ni de los datos de uso |
+| R33 | **El Archivo Municipal (70 retos) desequilibra el ritmo** (D4 cerrada por el canon, K21) | Media | Bajo | Dos salas con sus cajas cada una (K10); descanso narrativo entre salas | Agente de contenido | Abandono en el Archivo en tu sesión de H2 o, tras publicar la `v0.2.0`, cajas del Archivo sin abrir en los datos de uso (H09) [usuario FP9] |
 | R34 | **Pérdida de la clave de firma de actualizaciones** de Tauri | Baja | Alto | Copia fuera de línea (§7.9) | Usuario | — |
 | R35 | **Cerrado** (K78): la sección de mecánicas, economía y rangos ya existe (`sistemas-de-juego.md`) | — | — | Los números viven en TOML para cambiarlos sin código | — | — |
 
@@ -1822,7 +1851,7 @@ recomendación en silencio: se para lo que dependa de ella.
 | — | D4 | Número de distritos (C02) | (a) 15, con el Archivo Municipal en dos salas; (b) 16, con «La Joyería» (*slices*) como distrito propio y 16 pestillos (hay que rehacer el plano y la puerta ART-T01) | **(a)**: conserva los 15 pestillos y el plano de la dirección | Plano, puerta, contenido del Archivo | **Cerrada por el canon: (a)** (K21, K10; f.2) |
 | — | D5 | Pistas (C05) | (a) la propuesta anterior de esta hoja de ruta (la tercera pista no era la chuleta); (b) las del temario anterior (con «linterna»); (c) las de la dirección: estetoscopio, rayos X y chuleta, más el silenciador | El canon eligió **(c)**, con el refuerzo de Reme (K02, K07); la recomendación anterior, (a), queda descartada | Interfaz de pistas y contenido | **Cerrada por el canon: (c)** (K02; f.2) |
 | **U03** | D6 | Alcance del MVP | (a) prólogo + Casilleros + Mercado; (b) prólogo + distritos 1 a 6 (llegaría 5-7 meses más tarde; hoy es la alfa); (c) solo el prólogo | **(a)** | Planificación de H1 | **Decidida: (a)**, el 16-12-2026 (K29) |
-| **U04** | D7 | Telemetría o datos de uso (C12) | (a) ninguna; diario de sesión exportable para los pilotos; (b) datos de uso opcionales con un Worker y una base D1 (exige política de privacidad, consentimiento y mantenimiento) | Se recomendaba **(a)** | Ajustes, privacidad, pilotos | **Decidida: (b)**, el 16-12-2026. Diseño en plan 6.11.6 y 4.11.8; abre FP15, S12 y la regla «U04 no retrasa el MVP» (plan 7.4.4). En pantalla, «datos de uso», nunca «anónimos» (K110) |
+| **U04** | D7 | Telemetría o datos de uso (C12) | (a) ninguna; diario de sesión exportable para las pruebas; (b) datos de uso opcionales con un Worker y una base D1 (exige política de privacidad, consentimiento y mantenimiento) | Se recomendaba **(a)** | Ajustes, privacidad, pruebas | **Decidida: (b)**, el 16-12-2026. Diseño en plan 6.11.6 y 4.11.8; abre FP15, S12 y la regla «U04 no retrasa el MVP» (plan 7.4.4). En pantalla, «datos de uso», nunca «anónimos» (K110) |
 | **U05** | D8 | Dónde se publica el MVP | (a) `revientacajas-beta.joseardiles.online`; (b) una URL de `*.workers.dev`; (c) el dominio principal ya en H1, moviendo antes el clásico | Se recomendaba **(a)** | WE02, WE04, WE05 | **Decidida: (c)**, el 16-12-2026. Paso a paso en plan 6.11.5; el subdominio `revientacajas-beta` no se crea nunca |
 | **U07** | D9 | 1.0 completa o «1.0 esencial» (§1.5) | Completa; esencial | Planificar completa; activar la esencial si la desviación supera el 30 % | Alcance de la beta | Al cerrar H2 (K89; antes, al cerrar la `v0.4`) |
 | **U08** | D10 | Quién hace los personajes | (a) agentes en SVG con el estilo «retrato de rotulista» y retoque del usuario en Inkscape; (b) el usuario los dibuja (Inkscape o Krita); (c) encargo a un ilustrador | **(a)** para el MVP; reevaluar en la `v0.3` | A206 | 15-02-2027 (K90) |
@@ -1830,7 +1859,7 @@ recomendación en silencio: se para lo que dependa de ella.
 | **U10** | D12 | IA generativa de imágenes, música o voces en los recursos finales | (a) no; solo para bocetos y referencias internas; (b) sí, con revisión | **(a)**: licencias poco claras, coherencia de estilo y algunas bibliotecas (Sonniss) prohíben usar sus sonidos para entrenar IA. Los SVG y guiones `bpy` escritos por agentes sí se permiten: son código revisable | Arte y audio | 15-02-2027 (K90) |
 | **U11** | D13 | Firma de código | (a) sin firma hasta la 1.0 y solicitar SignPath después; (b) Azure Artifact Signing si es elegible; (c) certificado OV | **(a)** | ES06, §11 | Cierre de H4 |
 | **U12** | D14 | Encargos con `examples/` (T14, C11) | (A) WASM sin red, cambiando `rand` por un módulo `azar` en la copia del jugador (K82); (B) `cargo run` nativo en una copia; (C) posponer a 1.1 | **(A)** si S10 lo avala; si no, **(C)** | TA04 | Tras S10 |
-| **U13** | D15 | Gratificación a los probadores | (a) simbólica; (b) ninguna | **(a)** | Reclutamiento | 15-02-2027 (K90) |
+| **U13** | D15 | Gratificación a los probadores | (a) simbólica; (b) ninguna | **(a)** | Reclutamiento | **Sin objeto** [usuario FP9]: no hay probadores externos (antes, 15-02-2027, K90) |
 | **U14** | D16 | Etapa nueva de `examples/` para *lifetimes* (C22) | Sí (archivo nuevo, ruta del README cambiada); no | **No en la v1** | — | Antes de la `v0.5` |
 | — | D17 | Rachas (C19) | Racha visible con comodín (temario); solo dato en el Expediente; ninguna | El canon eligió **sin rachas**: solo noches trabajadas, un total que nunca baja (K36) | AP13 | **Cerrada por el canon** (K36; f.2) |
 | **U06** | D18 | Forma de fusionar los PR | *Squash*; *merge* | ***Squash*** (historial legible para aprender) | FP6 | **Decidida: *squash***, el 16-12-2026 |
@@ -1859,21 +1888,21 @@ el canon e.8 y el plan 6.11.6 y 7.11.**]**
 | Fuentes Besley, Archivo, Recursive, Atkinson Hyperlegible Next | Licencia OFL | Sí | [de dirección] |
 | Sonidos de Kenney | CC0 | En parte (el resto, grabación propia) | [de dirección] |
 | Microsoft Store (registro) | Gratis para particulares desde 2025 y para empresas desde mayo de 2026 | Si algún día se usa | [verificado] |
-| SignPath Foundation | Firma de código gratuita para proyectos de código abierto que cumplan requisitos (licencia OSI, compilación en CI, MFA, política de firma publicada, roles); el certificado sale a nombre de SignPath Foundation | Probablemente, tras la 1.0 | [verificado; sus términos aparecían como borrador en noviembre de 2026 según un proyecto que los leyó; no está claro si una sola persona puede ocupar todos los roles] |
+| SignPath Foundation | Firma de código gratuita para proyectos de código abierto que cumplan requisitos (licencia OSI, compilación en CI, MFA, política de firma publicada, roles); el certificado sale a nombre de SignPath Foundation. La autenticación en dos pasos no se usa en GitHub [usuario FP6]: si se elige SignPath en U11, habría que activarla entonces | Probablemente, tras la 1.0 | [verificado; sus términos aparecían como borrador en noviembre de 2026 según un proyecto que los leyó; no está claro si una sola persona puede ocupar todos los roles] |
 
 ### 11.2 Lo que podría costar dinero, y cuándo
 
 | Concepto | Cuándo | Importe | Estado | Recomendación |
 |---|---|---|---|---|
 | Dominio `joseardiles.online` | Ya existe; renovación anual | Lo paga ya el usuario. Si está en Cloudflare Registrar, `.online` renueva a 27,70 USD al año (precio de coste); con otro registrador puede variar | [verificado en listados de diciembre de 2026] | Este proyecto no añade coste: los subdominios son gratis |
-| Firma de código para Windows | Tras la 1.0, o antes si SmartScreen frena a los probadores | SignPath: 0. Azure Artifact Signing, plan Basic: 9,99 USD al mes con 5.000 firmas; para particulares solo en EE. UU. y Canadá (organizaciones también en la UE y el Reino Unido); se cobra desde que se crea la cuenta, aunque no se consiga el certificado. Certificado OV: ≈ 300-500 USD al año. EV: ≈ 300-900 USD al año | [verificado a través de terceros; no la página de precios de Microsoft] | SignPath (U11) |
+| Firma de código para Windows | Tras la 1.0, o antes si SmartScreen frena a quien juega en escritorio | SignPath: 0. Azure Artifact Signing, plan Basic: 9,99 USD al mes con 5.000 firmas; para particulares solo en EE. UU. y Canadá (organizaciones también en la UE y el Reino Unido); se cobra desde que se crea la cuenta, aunque no se consiga el certificado. Certificado OV: ≈ 300-500 USD al año. EV: ≈ 300-900 USD al año | [verificado a través de terceros; no la página de precios de Microsoft] | SignPath (U11) |
 | Música por encargo | Decisión en H2 (U09) | Pedir 2 o 3 presupuestos (18 arreglos del motivo con 4 capas) | [sin verificar] | Opcional |
 | Ilustración de personajes por encargo | Decisión en la `v0.3` (U08) | Pedir presupuestos (7 personajes con hasta 6 expresiones) | [sin verificar] | Opcional |
 | Objetos para grabar foley | H1 | 20-60 €: un candado de combinación, un sello de goma, una campanilla de recepción | [estimación] | Recomendado: es lo que hará que el juego suene distinto |
 | Micrófono | H1 | 0 € (el móvil, grabando en un armario con ropa) a ≈ 100 € | [estimación] | Empezar con el móvil |
 | Móvil de referencia de gama media-baja | H1 | 0 € prestado; ≈ 100-150 € comprado | [estimación] | Pedirlo prestado |
-| Gratificación a probadores | Cada ronda (U13) | ≈ 10-20 € por persona y sesión; 4 rondas de 3-5 personas ≈ 120-400 € | [estimación] | Simbólica |
-| Sesión con una persona usuaria de lector de pantalla | Antes de la 1.0 | Gratificación similar o donación a su asociación | [estimación] | Recomendado |
+| ~~Gratificación a probadores~~ | ~~Cada ronda (U13)~~ | 0 €: no hay probadores [usuario FP9]; U13 queda sin objeto | — | Ninguna |
+| ~~Sesión con una persona usuaria de lector de pantalla~~ | ~~Antes de la 1.0~~ | 0 €: **no se hace [usuario FP9]**; sería un probador externo y la cubren las auditorías manuales (plan 7.6.6), que hace el usuario | — | Ninguna |
 | Git LFS por encima de la cuota | Solo si se superan 10 GiB | ≈ 0,07 USD por GiB al mes de almacenamiento y ≈ 0,0875 USD por GiB descargado | [verificado a través de terceros] | Evitarlo (§7.7) |
 | Programa de desarrolladores de Apple | Solo para publicar en macOS con firma (expansión) | De pago anual | [sin verificar el precio en esta sesión] | No en la v1 |
 | Sincronización en la nube (Workers + D1) | Solo si se decide en la expansión | Probablemente dentro del nivel gratuito | [sin verificar los límites de D1] | No en la v1 |
@@ -1884,7 +1913,7 @@ el canon e.8 y el plan 6.11.6 y 7.11.**]**
 | Escenario | Qué incluye | Total aproximado [estimación] |
 |---|---|---|
 | **Cero** | Todo en niveles gratuitos; grabación con el móvil y objetos de casa; sin gratificaciones | **0 €** (más el dominio, que ya se paga) |
-| **Recomendado** | Objetos de foley, gratificación simbólica a los probadores, móvil prestado | **≈ 150-450 €** repartidos en dos años |
+| **Recomendado** | Objetos de foley y móvil prestado; sin gratificaciones, porque no hay probadores [usuario FP9] | **≈ 20-60 €** (antes ≈ 150-450 €, con la gratificación) |
 | Con encargos | Lo anterior + música o ilustración por encargo | + lo que digan los presupuestos |
 | Firma | SignPath: 0 €; Artifact Signing (si fuera elegible): ≈ 120 USD al año | Tras la 1.0 |
 
