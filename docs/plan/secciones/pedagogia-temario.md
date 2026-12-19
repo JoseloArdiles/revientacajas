@@ -505,19 +505,20 @@ Cada capítulo tiene: escenario, Rust Book, etapa de `examples/`, prerrequisitos
 | E0284 | `type annotations needed` + `` help: consider giving `intento` an explicit type `` | `"42".parse().unwrap()` sin tipo. |
 | (lint) | `this operation will panic at runtime` + `index out of bounds: the length is 3 but the index is 3` | Índice constante fuera de rango. |
 | Pánico | `index out of bounds: the len is 3 but the index is 3` | Índice calculado fuera de rango. |
-| Pánico | `attempt to add with overflow` | `250u8 + 10` en depuración. |
+| (lint) | `this arithmetic operation will overflow` | `let total = cerrojos + 10;` con `let cerrojos: u8 = 250;`: el Escribano hace la cuenta sin ejecutar y no compila, tampoco con `-O` (`arithmetic_overflow`). |
+| Pánico | `attempt to add with overflow` | R02.9: `cerrojos += 10` sobre `let mut cerrojos: u8 = 250;`, en depuración (con `-O` imprime `4`). |
 
 **Explicación visual: «Las básculas del mercado»**
 
 1. Cada tipo es un **molde de casillero**. Un `u8` es una cajita de 8 compartimentos de bit con una regla debajo: `0..=255`; un `i8` muestra `-128..=127`. Tamaños reales: `u8` 1 byte, `i32` 4, `char` 4, `bool` 1.
-2. Desbordamiento: una **báscula** de tres ruedas marca `250`. Se suma `10`. En **modo depuración** la báscula se bloquea y llega la inspectora con la linterna a la línea (pánico `attempt to add with overflow`). En **modo `--release`** las ruedas dan la vuelta y marcan `004` (verificado: `rustc -O` imprime `4`).
+2. Desbordamiento: una **báscula** de tres ruedas marca `250`. Se suma `10`. En **modo depuración** la báscula se bloquea y llega la inspectora con la linterna a la línea (pánico `attempt to add with overflow`). En **modo `--release`** las ruedas dan la vuelta y marcan `004` (verificado: `rustc -O` imprime `4`). Un recuadro aparte recuerda el otro caso: si el Escribano puede hacer la cuenta sin ejecutar (`let total = cerrojos + 10;` con `cerrojos` sin `mut`, o `250u8 + 10` escrito tal cual), no compila.
 3. `char` frente a texto: una **ficha suelta** (`'G'`) frente a un tramo de **cinta de teletipo** (`"G"`), aunque el tramo tenga una sola letra.
 4. Tupla: un molde con compartimentos de formas distintas etiquetados `.0`, `.1`, `.2`.
 5. Array: una fila de casilleros numerados **desde 0**. Pedir el `[3]` de un array de 3 dibuja un hueco con contorno punteado donde no hay casillero. Si el `3` está escrito tal cual, lo rechaza el Escribano (al compilar); si se calcula, llega la inspectora (al ejecutar).
 
 **Jefe J02: «El tasador»**
 
-- **Web:** clasificar 8 objetos del botín por tipo (elegir el tipo) y predecir qué pasa con `250u8 + 10` en depuración y en `--release`.
+- **Web:** clasificar 8 objetos del botín por tipo (elegir el tipo) y predecir qué pasa con `cerrojos += 10` sobre `let mut cerrojos: u8 = 250;` (el programa de R02.9) en depuración y en `--release`: se detiene con `attempt to add with overflow` y, optimizado, imprime `4`. No se usa `250u8 + 10` escrito tal cual, porque no compila (canon K114).
 - **Escritorio:** como en la web, `J02` es de montaje [canon K98]; uno de sus pasos es arreglar un programa con tres errores de tipos que llegan en dos oleadas (primero E0277 y E0308; al arreglarlos aparece el literal fuera de rango). Se valida que compile e imprima `666 256 T`. Detalle curioso que el Jefe comenta: `12.0 * 55.5` se imprime como `666`, sin decimales, porque el valor es exacto.
 - **Recompensa:** lupa de tasador (trofeo de la trastienda), pestillo 2 e insignia «Ojo de tasador».
 
@@ -1510,7 +1511,7 @@ Reglas:
 - **Ninguna pista da la solución ni elimina opciones** [canon K31, K32]. Quien quiere ver la solución usa «No lo sé todavía»: abre la explicación completa sin encender piloto y deja el 60 % del botín de la rueda. (Este documento proponía un «remate» plegado al pie de la chuleta; el canon lo suprime.)
 - **Nunca se bloquean por falta de dinero**: el coste sale del botín de esa rueda, nunca del monedero, así que nadie fía ni presta [canon K08]. «Aquí no se fía, colega» queda para el mercado de cosméticos del Tuerto.
 - Tras 3 minutos sin responder, el estetoscopio es gratis una vez por rueda. El juego **ofrece** la primera pista (en Oficial, tras 2 fallos o 3 minutos) pero nunca la abre sin pedirla.
-- Tras 2 fallos seguidos en la misma llave llega, gratis, el **refuerzo de Reme** ([§6.6](#66-adaptación-cuando-alguien-falla-mucho-y-cuando-va-sobrado)).
+- Tras 2 fallos seguidos en la misma llave («No lo sé todavía» cuenta como uno de ellos [usuario rev. 1.4, K131]) llega, gratis, el **refuerzo de Reme** ([§6.6](#66-adaptación-cuando-alguien-falla-mucho-y-cuando-va-sobrado)).
 - La explicación completa se muestra **siempre** al final, se use o no alguna pista.
 - Cada pista está escrita a mano para cada reto (no hay pistas genéricas), salvo en retos generados por plantilla, donde la pista se genera con la misma plantilla.
 
@@ -1521,7 +1522,7 @@ Reglas:
 - **Presentación:** una pregunta y 3 o 4 opciones. Puede incluir un fragmento de código. Teclas 1 a 4. Con 3 opciones, la pregunta del porqué es obligatoria (canon d.4). Selector opcional de seguridad, visible desde la parada 1: «Lo sé», «Creo que sí» o «Lo dudo» [canon K17].
 - **Validación:** clave única. Variante «varias correctas» con casillas, que se puntúa solo si se marcan todas y ninguna más.
 - **Pistas:** estetoscopio = concepto y pregunta guía; rayos X = resalta las líneas que deciden y abre la lámina ahí; chuleta = un caso parecido resuelto, cuya respuesta es otra opción. Ninguna elimina opciones [canon K31].
-- **Feedback al acertar:** una frase de refuerzo con el porqué («Sí: `u32` no admite negativos, y el saldo puede serlo»).
+- **Feedback al acertar:** una frase que confirma el porqué (campo `al_acertar` del motor; no confundir con el refuerzo de Reme) («Sí: `u32` no admite negativos, y el saldo puede serlo»).
 - **Feedback al fallar:** explicación + texto específico del distractor elegido.
 - **Escritura de distractores:** cada distractor representa **una concepción errónea documentada** (las tablas de §3). Se prohíben opciones absurdas o «todas las anteriores».
 
@@ -2315,7 +2316,9 @@ Banco 5 0
 
 **Pistas.** 1) ¿Por qué número empieza a contar Rust? 2) `codigo[0]` es `4`. 3) `codigo[1]` es el segundo.
 
-#### R02.6 · Predecir qué pasa · «La taquilla que no existe» (N3 · C02.8, C00.8)
+<a id="r026--predecir-qué-pasa--la-taquilla-que-no-existe-n3--c028-c008"></a>
+
+#### R02.6 · Predecir qué pasa · «El casillero que no existe» (N3 · C02.8, C00.8)
 
 **Enunciado.** ¿Qué ocurre con cada programa: no compila, compila y entra en pánico al ejecutar, o funciona?
 
@@ -7050,7 +7053,7 @@ El algoritmo canónico es el de **sistemas, apéndice A**: Leitner de 6 cajas co
 
 ### 6.3 Implementación de referencia (verificada)
 
-**La implementación canónica es la de sistemas, apéndice A** (Leitner con los tres ajustes, 19 pruebas verificadas con `rustc` 1.100) [canon K35]: es la que se porta al núcleo. El código de abajo es la versión sin ajustes; se conserva porque es la base de aquella (sus pruebas siguen pasando con la de sistemas) y como ejemplo de lectura. Su función `oxido_medio_o_fuerte` es solo un resumen: los tres grados de óxido están en sistemas.
+**La implementación canónica es la de sistemas, apéndice A** (Leitner con los tres ajustes, 20 pruebas verificadas con `rustc` 1.100) [canon K35]: es la que se porta al núcleo. El código de abajo es la versión sin ajustes; se conserva porque es la base de aquella (sus pruebas siguen pasando con la de sistemas) y como ejemplo de lectura. Su función `oxido_medio_o_fuerte` es solo un resumen: los tres grados de óxido están en sistemas.
 
 <!-- rustc: test-ok DOM -->
 ```rust
@@ -7267,7 +7270,7 @@ En las paradas 9, 13 y 14 las tres cajas tienen 4 ruedas y no hay caja blindada;
 
 | Señal | Respuesta del juego | Mensaje (ejemplo) |
 |-------|---------------------|-------------------|
-| 2 fallos seguidos en el mismo concepto | **Refuerzo de Reme:** lámina del concepto con el código del reto, un ejemplo resuelto y un reto de completar, sin alarma. | «Reme se sienta a tu lado: "A mí también me costó. Vamos a verlo en la lámina".» |
+| 2 fallos seguidos en el mismo concepto («No lo sé todavía» cuenta como fallo, K131) | **Refuerzo de Reme:** lámina del concepto con el código del reto, un ejemplo resuelto y un reto de completar, sin alarma. | «Reme se sienta a tu lado: "A mí también me costó. Vamos a verlo en la lámina".» |
 | Tercer piloto en una caja (alarma general) | Reme ofrece **«Bajar una marcha»**: terminar la caja sin alarmas y con ruedas más guiadas (botín al 50 %); se sugiere una pausa (canon b.5). | «Vamos a bajar una marcha. Ruedas más guiadas y seguimos.» |
 | Precisión < 50 % en los últimos 10 retos del capítulo | Se ofrece volver al plan del Jefe y se activa el **modo práctica** (sin alarma ni botín) hasta 3 aciertos seguidos. | «Este capítulo es duro para todo el mundo. ¿Repasamos el plan?» |
 | El mismo distractor elegido 2 o más veces en retos distintos | **Concepción errónea detectada:** se programa un par de contraste específico y se anota en el Cuaderno como «idea a revisar». | «Ojo: dos veces has supuesto que un `String` se copia al asignarlo.» |
@@ -7624,7 +7627,7 @@ Los cuatro «Sí» se comprobaron con rustc 1.100 sobre una **copia** del proyec
 - **Entorno:** rustc 1.100.0 (0ef1bc386 2026-11-09) y cargo 1.100.0, edition 2024, Windows 11, en una carpeta temporal fuera del repositorio.
 - **Método:** cada bloque `rust` del documento lleva una marca invisible (`<!-- rustc: ... -->`). Un script (apéndice C) extrae los bloques, los compila uno a uno como `src/main.rs` de un *crate* llamado `golpe`, los ejecuta si compilan y comprueba: que compila o no; los códigos de error esperados; que entra en pánico cuando debe; que las pruebas pasan o fallan; que la salida coincide **exactamente** con el bloque «salida»; y que cada línea de los mensajes de error citados (los de las fichas del Escribano) aparece en la salida real de rustc.
 - **Resultado:** **166 bloques Rust compilados y comprobados, 0 fallos.** Coinciden con lo que produce rustc 1.100: 72 salidas exactas, 64 mensajes de error o avisos (línea a línea) y 10 pánicos. Las 8 plantillas con huecos (marca `skip`) se verifican a través de su versión rellena. El documento contiene 123 retos de ejemplo (entre 6 y 10 por capítulo), 16 jefes y 3 programas de referencia (sistema de dominio y proyecto final), y cita 30 códigos de error distintos.
-- **Verificado aparte:** el error de `mod tienda;` (dos archivos reales), el mensaje de `cargo build` para `rand` sin declarar, el comportamiento de `250u8 + 10` con `rustc -O` (imprime `4`), el orden variable del `HashMap` (tres ejecuciones, tres órdenes), la ejecución de «El chivato» con argumentos y variable de entorno, y los sabotajes del taller sobre una copia de las etapas 01 y 07.
+- **Verificado aparte:** el error de `mod tienda;` (dos archivos reales), el mensaje de `cargo build` para `rand` sin declarar, el comportamiento de R02.9 (`cerrojos += 10` sobre un `u8` que vale 250) con `rustc -O` (imprime `4`), y que `250u8 + 10` escrito tal cual no compila ni con `-O` (`arithmetic_overflow`, comprobado con rustc 1.100 el 18-12-2026), el orden variable del `HashMap` (tres ejecuciones, tres órdenes), la ejecución de «El chivato» con argumentos y variable de entorno, y los sabotajes del taller sobre una copia de las etapas 01 y 07.
 
 ### 9.2 Marcas de verificación
 

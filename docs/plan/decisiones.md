@@ -47,6 +47,19 @@ la recomendada.
 | FP13, regla 3 | El silenciador se gasta al probar la combinación, acierte o falle; con «No lo sé todavía» no se gasta | 18-12-2026 |
 | FP13, regla 4 | Una parada convalidada se ve con el disco sin rellenar, sus cajas reales y un sello propio | 18-12-2026 |
 
+## Revisión 1.4 (18-12-2026)
+
+Opciones y motivos en el apartado C de [`propuestas-fase-p.md`](propuestas-fase-p.md). En las cinco
+elegí la opción A, la recomendada.
+
+| Id | Mi decisión | Fecha |
+|---|---|---|
+| K129 | Las seis insignias que piden acertar sin pistas en un momento concreto se quedan; ninguna exige jugar sin pistas en toda la partida | 18-12-2026 |
+| K130 | Un fallo (o «No lo sé todavía») no baja las llaves secundarias del reto, pero adelanta su repaso a mañana | 18-12-2026 |
+| K131 | «No lo sé todavía» cuenta como uno de los dos fallos seguidos que traen el refuerzo de Reme | 18-12-2026 |
+| K132 | El *crate* se explica como «el Ayuntamiento entero», el edificio, como en la lámina L13 | 18-12-2026 |
+| K133 | R02.6 pasa a llamarse «El casillero que no existe»; «taquilla» queda para la estación y la consigna | 18-12-2026 |
+
 ## Grupo 2 y 3: más adelante
 
 Pendientes, cada una con su fecha en el apartado 7.12.3 del plan (U07 a U19).

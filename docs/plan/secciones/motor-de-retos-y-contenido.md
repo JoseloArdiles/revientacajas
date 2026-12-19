@@ -126,7 +126,7 @@ reto (`R05.1`) del temario **no cambian**: siguen el capítulo del temario, no e
 | 13 | `13-torre-del-reloj` | La Torre del Reloj | 14 | 10.3 | `C14`, `R14`, `J14` |
 | 14 | `14-la-maqueta` | La Maqueta | 15 | 11 | `C15`, `R15`, `J15` |
 | 15 | `15-la-conservera` | La Conservera del Muelle | 16 | 13 | `C16`, `R16`, `J16` |
-| ★ | `16-banco-central` (con `parada = "banco"`; el nombre de la carpeta está pendiente, ver §10) | Banco Central de Herrumbre | Proyecto final | 12 y todo | `PF1` a `PF6` |
+| ★ | `banco-central` (sin número, como `parada = "banco"`; K92 y K115) | Banco Central de Herrumbre | Proyecto final | 12 y todo | `PF1` a `PF6` |
 
 **Consecuencia para el Archivo Municipal:** tiene dos salas (la sala «Ventanillas de consulta»,
 `p06a`, con los préstamos; y la «Sala de recortes», `p06b`, con los *slices*; K10), cada una con sus
@@ -157,7 +157,7 @@ contenido/
 │  │  │  ├─ G05-mover-string.toml
 │  │  │  └─ ...
 │  │  ├─ plantillas/            # retos con parámetros (1.18)
-│  │  │  └─ P05.1-cuantas-letras.toml
+│  │  │  └─ PL05.1-cuantas-letras.toml
 │  │  └─ caja-distrito/         # antes `boveda/` (K73)
 │  │     └─ J05-el-contrabando-del-muelle.toml
 │  └─ ...
@@ -189,13 +189,13 @@ Reglas del árbol:
 
 | Entidad | Formato (expresión regular) | Ejemplo | Regla de estabilidad |
 |---|---|---|---|
-| Distrito | `^\d{2}-[a-z0-9-]+$` | `05-el-puerto` | Estable desde que se publica. La partida guarda progreso por distrito. El número es el de la parada (0 a 15); el Banco Central no lleva número de parada (`parada = "banco"`, 1.4, K92) |
+| Distrito | `^(\d{2}-[a-z0-9-]+\|banco-central)$` | `05-el-puerto`, `banco-central` | Estable desde que se publica. La partida guarda progreso por distrito. El número es el de la parada (0 a 15); el Banco Central no lleva número de parada ni en la carpeta ni en el contenido (`banco-central`, `parada = "banco"`, 1.4, K92 y K115): el 16 queda libre para Los Muelles de la Grúa (`16-...`, temporada 2) |
 | Concepto | `^C\d{2}\.\d{1,2}$` | `C05.4` | Del temario. Nunca se reutiliza un número retirado. |
 | Reto | `^R\d{2}\.\d{1,3}[a-z]?$` | `R05.1`, `R06.1b` | **Inmutable.** La partida guarda intentos y cajas de Leitner por `id`. Si un reto cambia de significado, se retira y se crea otro con un número nuevo. |
 | Caja del distrito | `^J\d{2}m?$` | `J05` (escribir), `J05m` (su montaje web) | Inmutable. |
 | Fase del proyecto final | `^PF[1-6]$` | `PF3` | Inmutable. |
 | Guion | `^G\d{2}-[a-z0-9-]+$` | `G05-mover-string` | Estable; un reto lo cita por `id`. |
-| Plantilla | `^P\d{2}\.\d{1,3}$` | `P05.1` | Sus variantes se llaman `P05.1~1`, `P05.1~2`... (1.18). |
+| Plantilla | `^PL\d{2}\.\d{1,3}$` | `PL05.1` | Sus variantes se llaman `PL05.1~1`, `PL05.1~2`... (1.18). |
 | Malentendido | `^[a-z0-9]+(-[a-z0-9]+)*$` | `mover-borra-datos` | Estable; el cuaderno del jugador los cita. |
 | Insignia (`logro` en el código) | `^[a-z0-9]+(_[a-z0-9]+)*$` | `lector_de_letra_pequena` | Estable; la partida los guarda. Formato de `sistemas-de-juego.md` §6.11 |
 | Término del glosario | igual que malentendido | `mover` | Estable. |
@@ -525,7 +525,7 @@ del tipo (1.12).
 | `tipo` | `Enum` (14 tipos, tabla 1.12) | sí | Debe existir la tabla con ese nombre y ninguna otra de tipo |
 | `titulo` | `TextoCorto` 3-48 | sí | Título de frase; sin punto final |
 | `nivel` | `Enum`: `N1`, `N2`, `N3`, `J` | sí | Temario §3.3 |
-| `conceptos` | lista de `Ref<concepto>`, 1 a 3 | sí | El primero es el **principal** (el que actualiza Leitner, temario §6.1) |
+| `conceptos` | lista de `Ref<concepto>`, 1 a 3 | sí | El primero es el **principal**, el de la ranura; los demás son **secundarios**. Un acierto sube todas las llaves del reto con las mismas reglas [usuario FP13, regla 1; sistemas §4.7]. Un fallo o «No lo sé todavía» no baja las secundarias, pero adelanta su repaso a mañana [usuario rev. 1.4, canon K130] |
 | `plataformas` | lista de `Enum`: `web`, `escritorio` | no (ambas) | `encargo` solo `escritorio`; `escribir` solo `escritorio`, salvo los retos «escribir con red» de las paradas 0 a 4 (`[escribir] red = true`), que van en las dos (K81) |
 | `estado` | `Enum`: `borrador`, `revisado`, `publicado`, `retirado` | sí | El empaquetado de la web solo incluye `publicado` (y `revisado` en la versión de pruebas) |
 | `revision` | entero ≥ 1 | no (1) | Se sube cuando cambia algo que afecta a la respuesta; el núcleo descarta el historial de intentos de ese reto, no el del concepto |
@@ -597,8 +597,9 @@ pista elimine opciones (K31).
   y `feedback` (`TextoEnLinea` ≤ 280): el bloque 3 del panel, «por qué tentaba tu opción». El
   `feedback` empieza reconociendo la lógica de quien eligió eso («Tiene sentido: con números
   funcionaría así») y termina con la regla.
-- Las opciones correctas pueden llevar `refuerzo` (`TextoEnLinea` ≤ 160): la frase del porqué al
-  acertar (temario T01).
+- Las opciones correctas pueden llevar `al_acertar` (`TextoEnLinea` ≤ 160): la frase del porqué al
+  acertar (temario T01). Antes se llamaba `refuerzo`; cambió para no confundirlo con el refuerzo de
+  Reme (canon K121).
 - Las respuestas válidas pero no ideales llevan `nota` (`TextoEnLinea` ≤ 200): cuentan como
   acierto y la nota explica qué sería mejor.
 
@@ -653,7 +654,7 @@ parecidas (6.4).
 | `[[opcion_multiple.opciones]]` | 3 o 4 tablas | sí | Textos distintos entre sí; ≤ 90 caracteres; aviso si la correcta es la más larga y supera en un 40 % la media de las demás |
 | `.texto` | `TextoEnLinea` | sí | Prohibido «todas las anteriores», «ninguna de las anteriores» |
 | `.correcta` | booleano | no | Exactamente una `true` (o al menos una si `varias`) |
-| `.refuerzo` | `TextoEnLinea` ≤ 160 | si correcta | |
+| `.al_acertar` | `TextoEnLinea` ≤ 160 | si correcta | |
 | `.malentendido` + `.feedback` | `Ref` + `TextoEnLinea` | si incorrecta | |
 
 Qué comprueba CI: que `codigo` hace lo que dice `[verificacion]`. Las opciones son afirmaciones en
@@ -710,7 +711,7 @@ varias = false
 [[opcion_multiple.opciones]]
 texto = "Una vez, al cerrar la `}` de la línea 5"
 correcta = true
-refuerzo = "Eso es: una llave, un dueño, una sola liberación."
+al_acertar = "Eso es: una llave, un dueño, una sola liberación."
 
 [[opcion_multiple.opciones]]
 texto = "Dos veces: una por `botin` y otra por `maleta`"
@@ -2016,18 +2017,18 @@ plantilla es un reto con `{{parametro}}` en sus textos y en su código, y una ta
 
 | Campo | Tipo | Obligatorio | Validación |
 |---|---|---|---|
-| Cabecera de reto | — | sí | Como un reto normal, con `id = "P05.1"` |
+| Cabecera de reto | — | sí | Como un reto normal, con `id = "PL05.1"` |
 | `[parametros]` | tabla nombre → lista de valores | sí | Listas de la misma longitud (una variante por posición) o `combinar = true` para el producto cartesiano (máximo 24 variantes) |
 | `salida_de` | `Enum`: `ejecucion` | si `predecir_salida` | La salida esperada de cada variante **la calcula CI ejecutándola**, no el autor |
 
 Solo se permiten plantillas de `predecir_salida` (modo `escribir`), `hueco`, `elegir_tipo` y
 `compila`, porque en ellas los distractores no dependen de los valores. CI genera cada variante
-(`P05.1~1`, `P05.1~2`...), la verifica como un reto normal y guarda su instantánea; una persona
-revisa la lista de variantes generadas una vez (la muestra `cargo xtask plantilla ver P05.1`).
+(`PL05.1~1`, `PL05.1~2`...), la verifica como un reto normal y guarda su instantánea; una persona
+revisa la lista de variantes generadas una vez (la muestra `cargo xtask plantilla ver PL05.1`).
 
 ```toml
-# contenido/distritos/10-gran-hotel-continental/plantillas/P11.1-cuantos-bytes.toml
-id = "P11.1"
+# contenido/distritos/10-gran-hotel-continental/plantillas/PL11.1-cuantos-bytes.toml
+id = "PL11.1"
 tipo = "predecir_salida"
 titulo = "¿Cuántos bytes ocupa?"
 nivel = "N2"
@@ -2568,7 +2569,11 @@ rustc --edition 2024 --crate-name golpe --crate-type bin
 ```
 
 - Sin `-O`: los desbordamientos entran en pánico como con `cargo run` en modo depuración, que es
-  lo que el temario enseña (con `-O`, `250u8 + 10` imprime `4`, temario §9.1).
+  lo que el temario enseña (con `-O`, R02.9, `cerrojos += 10` sobre un `mut`, imprime `4`, temario
+  §9.1). Con valores que el compilador conoce, `250u8 + 10` no compila ni con `-O`: lo rechaza el
+  aviso que deniega `arithmetic_overflow` (canon K114). Por eso el valor de un pánico por
+  desbordamiento viene de un parámetro, de la entrada o de una variable `mut` con asignación
+  compuesta (plan 2.2.8).
 - `--test` en los retos de La Maqueta (`pruebas_pasan`, `pruebas_fallan`).
 - Entorno vacío salvo `PATH`, `RUSTUP_HOME`, `CARGO_HOME` y `RUSTUP_TOOLCHAIN=1.100.0`; nunca
   `RUSTC_BOOTSTRAP` (desbloquearía funciones inestables).
@@ -2875,9 +2880,9 @@ una sonda que la imprima (4.8). Si no la hay, la chapa de la llave dice «capaci
 (NLL): un pase vive desde que se crea hasta su **último uso**, no hasta la `}` (dirección
 creativa §6.1, regla 6; arquitectura §4.8). Lo hace en dos pasadas:
 
-1. **Vidas.** Antes de aplicar nada, recorre el guion entero y calcula, para cada pase guardado
-   en una variable, el último paso en el que se usa esa variable. Un pase temporal (el `&mut`
-   implícito de `botines.push(...)`) vive solo en su paso.
+1. **Tiempos de vida** (*lifetimes*, canon b.6). Antes de aplicar nada, recorre el guion entero y
+   calcula, para cada pase guardado en una variable, el último paso en el que se usa esa variable.
+   Un pase temporal (el `&mut` implícito de `botines.push(...)`) vive solo en su paso.
 2. **Aplicación.** Recorre los pasos en orden y, antes de cada operación, mira qué pases están
    vivos (creados antes y con último uso en este paso o después).
 
@@ -2979,7 +2984,7 @@ desliza de un casillero a otro.
   | **Revisión** | El programa no compila | Sello «Así lo lee el Escribano» en la esquina; **no hay terminal** (el programa nunca llega a existir); el paso del error abre la ficha del Escribano |
 
 - **Pasos después del error:** un guion de un programa que no compila puede tener pasos detrás
-  del error (hacen falta para calcular las vidas: el pase de E0597 se usa en la línea 7). Se
+  del error (hacen falta para calcular los tiempos de vida: el pase de E0597 se usa en la línea 7). Se
   dibujan en gris con el rótulo «Lo que vendría después» y la narración en condicional.
 - **Hipótesis:** un paso puede llevar `hipotesis = "..."` para dibujar en discontinuo y rotulado
   algo que **no** ocurre pero explica el error («si el estante se mudara...»). Nunca se dibuja
@@ -4117,7 +4122,7 @@ dicen qué hacer.
 | `cargo xtask reto jugar R05.52` | Juega el reto en la terminal con el mismo `nucleo::evaluar` del juego: sirve para probar los textos de `feedback` sin abrir el navegador |
 | `cargo xtask reto vista R05.52` | Abre `/dev/reto/R05.52` en el navegador (arranca Vite si no está) |
 | `cargo xtask guion tabla G06-estante` | Imprime la tabla de pasos (como las de 4.10) con lo que dicen el comprobador y `rustc` |
-| `cargo xtask plantilla ver P11.1` | Lista las variantes generadas con su salida real |
+| `cargo xtask plantilla ver PL11.1` | Lista las variantes generadas con su salida real |
 | `cargo xtask fichas faltan` | Mensajes, etiquetas y `help:` sin traducir |
 | `cargo xtask cobertura` | Informe de cobertura (7.5) |
 | `cargo xtask estadisticas --partidas <carpeta>` | Estadísticas de dificultad a partir de partidas de prueba (7.4) |
@@ -4406,8 +4411,8 @@ otras secciones.
 | Escenas de la fase 3 (cinta transportadora, apartado y telegrama, organigrama) | Dirección creativa y este motor | Mismo contrato que `memoria`; operaciones por diseñar |
 | URL de cada sección del Libro en español | Comprobación manual | La web bloquea peticiones automáticas (temario §8.3) |
 | Licencia del contenido | Usuario (arquitectura §7.1, RT15) | **Decidida** (U01 = a, 16-12-2026): CC BY-SA 4.0 para el contenido didáctico de `contenido/`, con los fragmentos de código de los retos bajo la licencia del código (MIT o Apache-2.0); la aplica la tarea FP5 |
-| Nombre de la carpeta del Banco Central | Canon (K92, c.5) | El Banco ya no es la parada 16 (`parada = "banco"`), pero su carpeta sigue siendo `16-banco-central` y el `id` de distrito exige dos cifras (1.2). Falta decidir el nombre y la expresión regular |
-| Prefijo `P` de las plantillas | Canon a.3 (K91) | `P05.1` o `P08.17` se confunden con los identificadores de pantalla (`P05`, `P08.17`); el canon no fija un prefijo para las plantillas |
+| Nombre de la carpeta del Banco Central | Canon (K92, c.5) | **Cerrado** (canon K115): la carpeta es `banco-central`, sin número, y la expresión regular del `id` de distrito la admite como única excepción a las dos cifras (1.2) |
+| Prefijo `P` de las plantillas | Canon a.3 (K91) | **Cerrado** (canon K116): las plantillas llevan el prefijo `PL` (`PL05.1`, variantes `PL05.1~1`), que no choca con las pantallas (`P05`, `P08.17`) |
 
 ---
 

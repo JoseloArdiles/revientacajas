@@ -1850,7 +1850,7 @@ fondos conservan `F00`. La lista de producción completa, con tamaños y pesos, 
 | ART-P08 | Ferro | Render 3D → sprites | Andar de lado (8 fotogramas), señalar (4), celebrar (6) | MVP |
 | ART-T01 | Puerta de la cámara del Banco Central | 3D render | Noche y día; 15 pestillos en capas | MVP |
 | ART-T02 | Caja fuerte (frontal) | 3D render | Noche y día; apertura de 24 fotogramas | MVP |
-| ART-T03 | Hucha y cámara de banco (frontales) | 3D render | Noche y día; apertura | 1.0 |
+| ART-T03 | Hucha y cámara de banco (frontales) | 3D render | Noche y día; apertura | MVP (la hucha); 1.0 (la cámara de banco) (canon K127) |
 | ART-T04 | Cerradura de cristal en corte (ruedas, cerca, pestillo) | 3D render por capas | | MVP |
 | ART-T05 | Fondos del plan del Jefe (19, con los ids `F00` a `F15`, `F06a`, `F06b`, `Fbanco` y `Fepi`; arte §2.9) | 3D render | Noche y día; dos capas de paralaje | MVP: F00, F01 y F02; F05 y el resto de las paradas 3 a 6, en la alfa; los demás, 1.0 (canon K77) |
 | ART-T06 | Ciudad de Herrumbre (vista Ciudad) | 3D render axonométrico | Noche y día; máscaras de ventanas | 1.0 |
@@ -2052,7 +2052,7 @@ convención para que el jugador reconozca los términos cuando lea el Libro o bu
 | *closure* | navaja con bolsillo | *closure* | Función sin nombre que se lleva cosas de su entorno. |
 | *iterator* | cinta transportadora | iterador | Recorrer elementos de uno en uno, encadenando pasos. |
 | *panic* | la inspectora y su linterna | pánico | El programa se detiene al ejecutar por un fallo. |
-| *crate* | el expediente del Ayuntamiento | *crate* | Un paquete de código de Rust. |
+| *crate* | el Ayuntamiento entero (el edificio; dentro, el organigrama de departamentos) | *crate* | Un paquete de código de Rust: un programa (con puerta a la calle, `main`) o una biblioteca. [usuario rev. 1.4, canon K132] |
 | *compiler error* | ficha del Escribano | error del compilador | Rust se niega a crear el programa y explica por qué. |
 | *warning* | nota al margen | aviso | Rust crea el programa, pero te señala algo mejorable. |
 

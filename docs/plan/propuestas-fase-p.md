@@ -4,6 +4,9 @@
 > [`decisiones.md`](decisiones.md)) y ya están aplicadas al canon 1.3, al plan maestro 1.3 y a las
 > secciones. Este documento queda como registro de las opciones y sus motivos.
 >
+> El apartado C, al final, prepara las cinco decisiones pequeñas de la revisión 1.4 (K129 a K133):
+> también respondidas el 18-12-2026, con la opción A en las cinco, y aplicadas.
+>
 > Documento de trabajo del 18-12-2026. Prepara las seis decisiones que piden las tareas **FP12** y
 > **FP13** de la Fase P (plan maestro, apartado 7.3) para que puedas elegir sin leerte el plan
 > entero. No cambia nada por sí mismo: cuando decidas, el agente de documentación lleva tu
@@ -409,3 +412,237 @@ nada.
   Son trabajo de FP3 en cualquier caso.
 - Este documento no toca ningún otro archivo. Cuando respondas, hace falta una *pull request* que
   cambie a la vez el canon, su registro (e.7) y las secciones afectadas (canon a.4).
+
+---
+
+## C) Revisión 1.4: decisiones pequeñas (18-12-2026)
+
+> **Respondido y aplicado el 18-12-2026:** elegiste la opción A, la recomendada, en las cinco
+> (anotadas en [`decisiones.md`](decisiones.md)). Ya están aplicadas al canon 1.4 (e.10, marca
+> [usuario rev. 1.4]), al plan maestro 1.4 y a las secciones. Lo que sigue queda como registro de
+> las opciones y sus motivos.
+>
+> **Cómo se preparó.** Al ajustar las secciones al canon 1.3 salieron contradicciones.
+> Las que tenían una sola respuesta razonable ya están arregladas en la revisión 1.4 (canon e.10,
+> K114 a K128). Estas cinco eran de diseño y solo las podías decidir tú; el canon las tuvo
+> anotadas como abiertas (K129 a K133) hasta tu respuesta. Ninguna mueve las fechas.
+
+### Resumen de la revisión 1.4
+
+| Decisión | Qué se decide | Recomendación | Tu respuesta |
+|---|---|---|---|
+| **K129** | Si una insignia puede pedir acertar sin pistas, cuando el canon dice que ninguna lo exige | **A.** Cambiar la frase del canon, no las insignias: ninguna exige jugar **siempre** sin pistas | **A** (18-12-2026) |
+| **K130** | Si un fallo baja también las llaves secundarias de un reto | **A.** No las baja, pero las trae al repaso de mañana | **A** (18-12-2026) |
+| **K131** | Si «No lo sé todavía» cuenta como un fallo para que llegue el refuerzo de Reme | **A.** Sí cuenta, como ya hace el código de sistemas | **A** (18-12-2026) |
+| **K132** | La imagen que explica qué es un *crate* | **A.** «El Ayuntamiento entero», como ya dice la lámina L13 | **A** (18-12-2026) |
+| **K133** | La palabra «taquilla», que hoy nombra tres cosas | **A.** Cambiar solo el título de R02.6: «El casillero que no existe» | **A** (18-12-2026) |
+
+**Lo que se arregló sin preguntarte** (por si quieres revisarlo; detalle en el canon, e.10): el
+reto `J02` pedía predecir `250u8 + 10`, que en realidad no compila, y ahora usa un programa que sí
+lo hace (lo he comprobado con `rustc` 1.100); el llavero decía «unos 6 minutos» donde la fórmula da
+4; varios códigos significaban dos cosas y tienen ya prefijo propio (`banco-central`, `PL05.1`,
+`CA1`, `CE1`, `E2E-01`, `SJ1`, `DS1`, `PJ0`); T13 «con red» sale ya en la tabla de tipos; el campo
+`refuerzo` pasa a `al_acertar` y «vidas» a «tiempos de vida»; la portada y la primera pantalla no
+chocaban, pero el texto no lo decía; «Primer clac» dibuja la taquilla; «vitrina esmaltada» y la
+linterna de la mochila tienen su excepción; la hucha entra en el MVP; y el formato de los retos ya
+dice que un acierto sube las llaves secundarias.
+
+---
+
+### K129. ¿Puede una insignia pedir acertar sin pistas?
+
+**Qué hay que decidir.** El canon promete que **ninguna insignia exige jugar sin pistas** (canon
+d.11) [verificado]. Pero seis insignias del catálogo sí lo piden en un momento concreto, y dos de
+ellas están en el MVP. Hay que cambiar la promesa o cambiar las insignias.
+
+**Lo que verías al jugar.** Abres la primera hucha de los Casilleros. En una rueda dudas y usas el
+estetoscopio. Al terminar, miras el estuche: «Manos limpias. Abre una caja sin pedir ninguna
+pista.» sigue sin conseguir. Has hecho justo lo que el juego te anima a hacer (pedir ayuda cuando
+dudas) y te has quedado sin una insignia de plata.
+
+**Lo que ya dice el plan** [verificado]:
+
+- Las seis: `manos_limpias` (abrir una caja sin pistas, plata, **MVP**), `todavia` (tras «No lo sé
+  todavía», acertar la variante sin pistas, hierro, **MVP**), `amigo_del_escribano`, `sin_chuleta`,
+  `ni_una_sola_alarma` y `nada_en_el_apartado` (sistemas §6).
+- Las pistas ya se pagan con botín y nunca quitan oficio: «una rueda alineada da el mismo oficio
+  con o sin pistas» (sistemas §3.9). El botín ya premia acertar sin ayuda.
+- La frase de d.11 quiere evitar que una insignia obligue a jugar de una manera durante todo el
+  juego (igual que «sin días seguidos» o «sin una dificultad»). El plan maestro (3.10.1) y sistemas
+  (§6.1) ya lo escriben así: ninguna exige jugar sin pistas «en toda la partida». Solo el canon
+  (d.11) y el resumen del plan (1.14.8) lo dicen sin matiz.
+
+**Opciones.**
+
+| Opción | Ventajas | Costes | Qué cambia en el plan |
+|---|---|---|---|
+| **A. Cambiar la frase del canon, no las insignias (Recomendada)** | Premiar que un día abras una caja sin ayuda es un reconocimiento normal y no obliga a nada: ninguna de las seis pide jugar **siempre** sin pistas. El catálogo no cambia | Quien usa mucho las pistas puede tardar más en llenar el estuche. Hay que cuidar los textos para que pedir pista nunca suene mal | Canon d.11 y plan 1.14.8: «Ninguna insignia exige jugar sin pistas en toda la partida; seis premian un momento concreto sin ellas» [propuesta], como ya dicen plan 3.10.1 y sistemas §6.1 |
+| B. Cambiar las seis insignias para que no pidan «sin pistas» | La promesa de d.11 se cumple tal cual: pedir pista nunca cuesta nada más que botín | Hay que reinventar seis condiciones, y algunos nombres pierden sentido («Manos limpias», «Sin chuleta»). Varias se parecerían a otras que ya existen | Sistemas §6 (seis filas), plan 1.14.8 y 3.10, textos y dibujos de las seis |
+| C. Permitir siempre la primera pista: ninguna insignia prohíbe el estetoscopio | La pista más ligera (solo dice qué concepto está en juego) nunca cuesta una insignia. Encaja con el canon d.8, donde el estetoscopio tampoco baja la llave | Hay que cambiar las seis condiciones (de «0 pistas» a «como mucho el estetoscopio») y la promesa de d.11 sigue sin cumplirse del todo | Canon d.11 y sistemas §6 (seis condiciones) |
+
+**Recomendación: A (Recomendada).** La frase del canon es la que está mal escrita: lo que quería
+decir es que ninguna insignia te obliga a jugar de una forma todo el tiempo. Las seis insignias
+premian algo bueno (resolver sin ayuda alguna vez) y no castigan a nadie.
+
+**Archivos y apartados que habrá que tocar** (con la opción A):
+
+- `docs/plan/canon.md`: d.11 (línea «Lo que ninguna insignia exige») y K129 en e.10 (cerrarlo).
+- `docs/PLAN_MAESTRO.md`: 1.14.8 (última frase). 3.10.1 ya lo dice bien.
+- `docs/plan/secciones/sistemas-de-juego.md` §6.1: ya lo dice bien; no hay que tocarlo.
+
+---
+
+### K130. ¿Un fallo baja también las llaves secundarias?
+
+**Qué hay que decidir.** Cada reto tiene una llave **principal** (la de su hueco en la caja) y puede
+tener hasta dos **secundarias**. El 18-12-2026 decidiste que **un acierto sube también las
+secundarias** (FP13, regla 1, precisión c) [verificado]. Nadie ha dicho qué hace un **fallo**.
+
+**Lo que verías al jugar.** En el Mercado (parada 2) fallas R02.6, «La taquilla que no existe». Su
+llave principal es C02.8 (las posiciones de un *array*) y la secundaria, C00.8 (los tipos de
+error), una llave del prólogo que ya tenías tallada con 3 dientes. ¿Pierde C00.8 sus dientes por un
+fallo que seguramente era de *arrays*?
+
+**Lo que ya dice el plan** [verificado]:
+
+- Un fallo devuelve la llave principal a la caja de Leitner 1, o a la 2 si estaba en la 4 o la 5
+  (canon d.8). Una caja de Leitner es un escalón del repaso: cuanto más alta, más tarda en volver.
+- La práctica libre ya tiene una regla parecida: «un fallo no cambia la caja, pero adelanta el
+  repaso a mañana» (canon d.8).
+- El código de referencia de sistemas (apéndice A) registra un resultado para una llave y no dice
+  nada de las secundarias.
+
+**Opciones.**
+
+| Opción | Ventajas | Costes | Qué cambia en el plan |
+|---|---|---|---|
+| **A. No las baja, pero las trae al repaso de mañana (Recomendada)** | Un fallo casi siempre es del concepto principal, así que no se castiga a la secundaria; pero si de verdad no la sabías, el repaso de mañana lo comprueba. Reutiliza una regla que ya existe (la de la práctica) | El repaso de mañana puede traer una o dos llaves más. Si hay demasiadas, esperan sin perder nada (canon d.8, «Lo que sobra») | Canon d.8 (fila «Llaves secundarias»): «Un fallo no las baja de caja; adelanta su repaso a mañana» [propuesta]; sistemas §4.7 y apéndice A (una prueba más) |
+| B. Las baja igual que a la principal | Simétrico con el acierto y fácil de explicar | Un solo fallo puede tirar dos o tres llaves, también llaves viejas de otras paradas; el llavero se vería peor de lo que sabes de verdad | Canon d.8; sistemas §4.7 y apéndice A |
+| C. No les hace nada | Lo más sencillo de programar | Si la culpa era de la secundaria, nadie se entera hasta su repaso normal, que puede tardar semanas. Las secundarias suben con los aciertos y nunca bajan: el llavero podría inflarse | Canon d.8; sistemas §4.7 |
+
+**Recomendación: A (Recomendada).** Ni castiga una llave por un error que seguramente no era suyo
+ni deja pasar uno que sí lo era: el repaso de mañana lo aclara en un minuto.
+
+**Archivos y apartados que habrá que tocar** (con la opción A):
+
+- `docs/plan/canon.md`: d.8 (fila «Llaves secundarias del reto») y K130 en e.10.
+- `docs/plan/secciones/sistemas-de-juego.md`: §4.7 (párrafo «Llaves secundarias») y apéndice A
+  (código y una prueba nueva).
+- `docs/plan/secciones/motor-de-retos-y-contenido.md` §1.7 (campo `conceptos`).
+- `docs/PLAN_MAESTRO.md`: 2.6 (precisión c de la regla 1), 3.7.2 (la talla: cajas de Leitner) y
+  6.6.6 (campo `conceptos`).
+
+---
+
+### K131. ¿«No lo sé todavía» cuenta para el refuerzo de Reme?
+
+**Qué hay que decidir.** Tras **dos fallos seguidos** en el mismo concepto, Reme ofrece gratis su
+**refuerzo**: una lámina con el código del reto, un ejemplo resuelto y un reto de completar sin
+alarma (canon b.5) [verificado]. La decisión K86 dice que pulsar «No lo sé todavía» es **mejor que
+un fallo** para la llave, pero no dice si cuenta como uno de esos dos fallos.
+
+**Lo que verías al jugar.** En El Puerto pulsas «No lo sé todavía» en una rueda de `clone()`, lees
+la explicación y, dos ruedas después, fallas la variante. ¿Aparece Reme con su refuerzo, o tienes
+que fallar otra vez?
+
+**Lo que ya dice el plan** [verificado]:
+
+- El código de referencia de sistemas (apéndice A) ya lo cuenta: «Sigue contando para ofrecer el
+  refuerzo de Reme (es ayuda, no castigo)».
+- En dificultad Aprendiz el refuerzo llega tras **un** fallo; en Maestro se ofrece y no se lanza
+  solo (sistemas §4.5).
+- «No lo sé todavía» ya abre la explicación completa, sin encender piloto (canon b.5).
+
+**Opciones.**
+
+| Opción | Ventajas | Costes | Qué cambia en el plan |
+|---|---|---|---|
+| **A. Sí cuenta, como ya hace el código (Recomendada)** | Quien dice «no lo sé» y luego falla es justo quien más necesita el refuerzo. El refuerzo es una ayuda, no un castigo, así que contar el «No lo sé» no empeora nada | La frase «tras dos fallos seguidos» deja de ser exacta y hay que escribir «tras dos fallos o "No lo sé" seguidos». En Aprendiz, un solo «No lo sé» ya trae a Reme justo después de la explicación | Canon b.5 y d.5 (fila «Refuerzo de Reme»): una frase [propuesta]; sistemas §3.9 y §4.6; plan 3.4.5 |
+| B. No cuenta: solo los fallos | La regla de b.5 se queda tal cual | Quien pulsa «No lo sé» varias veces se queda sin la ayuda más completa del juego, y el código del apéndice A hay que cambiarlo | Sistemas apéndice A (código y prueba); canon K86 (una nota) |
+| C. Cuenta, pero si los dos son «No lo sé» Reme solo **ofrece** el refuerzo, con un botón, sin lanzarlo | Respeta que ya has visto dos explicaciones seguidas y no te interrumpe | Dos comportamientos distintos que explicar y probar | Canon b.5 y d.5; sistemas §3.9, §4.6 y apéndice A |
+
+**Recomendación: A (Recomendada).** Es lo que ya hace el código y es coherente con K86: decir «no lo
+sé» es honrado y merece la misma ayuda que un fallo, nunca menos.
+
+**Archivos y apartados que habrá que tocar** (con la opción A):
+
+- `docs/plan/canon.md`: b.5 y d.5 (fila «Refuerzo de Reme»), K86 (una nota) y K131 en e.10.
+- `docs/plan/secciones/sistemas-de-juego.md`: §3.9 (reglas de las pistas) y §4.6 (tabla del ajuste
+  automático).
+- `docs/plan/secciones/pedagogia-temario.md` §6.6.
+- `docs/PLAN_MAESTRO.md`: 2.4.2, 3.4.4 y 3.4.5, y el glosario.
+
+---
+
+### K132. La imagen del *crate*
+
+**Qué hay que decidir.** Un ***crate*** es un paquete de código de Rust: un programa o una
+biblioteca. La dirección creativa lo explica con «**el expediente del Ayuntamiento**» (dirección
+§9.3) [verificado]. Pero «Expediente» ya es el nombre de una pantalla del juego: la de tus
+estadísticas (P19). Hay que elegir otra imagen.
+
+**Lo que verías al jugar.** En la parada 9, Reme te dice: «Un *crate* es el expediente del
+Ayuntamiento». Un minuto antes has abierto tu Expediente para ver cuántas llaves tienes pulidas.
+¿Tu Expediente es un *crate*?
+
+**Lo que ya dice el plan** [verificado]:
+
+- La lámina L13 del plan maestro (2.7.10) ya dice otra cosa: «El *crate* es el Ayuntamiento; los
+  módulos, departamentos», con la ventanilla «Atención al público» para `pub`.
+- La tabla de metáforas del canon (b.6) no tiene fila para el *crate*; el temario lo llama solo
+  «*crate* (paquete de código)».
+- En el prólogo, «`main` es la puerta» (canon c.1).
+
+**Opciones.**
+
+| Opción | Ventajas | Costes | Qué cambia en el plan |
+|---|---|---|---|
+| **A. «El Ayuntamiento entero», el edificio (Recomendada)** | Es lo que ya dice la lámina L13. Encaja con todo lo demás: dentro del edificio, el organigrama ordena los departamentos (módulos) y la ventanilla «Atención al público» es `pub`. Un programa es un edificio con puerta a la calle (`main`); una biblioteca, uno sin puerta a la calle, que solo atiende en ventanilla | «Edificio» es menos concreto que un papel | Dirección §9.3 (una fila) y canon b.6 (una fila nueva: «El Ayuntamiento entero», *crate*, «un paquete de código: un programa o una biblioteca») [propuesta] |
+| B. Sin imagen propia: «*crate* (paquete de código)», como el temario | Nada que pueda chocar y una cosa menos que recordar | Es la única palabra de la parada 9 sin imagen | Dirección §9.3 (quitar la fila o dejarla sin metáfora) |
+| C. «El legajo del Ayuntamiento» (otra palabra de papeles) | Sigue siendo un papel y no choca con ninguna pantalla | Palabra poco conocida para quien empieza; un papel no tiene departamentos ni ventanillas, así que encaja peor con el organigrama | Dirección §9.3 y canon b.6 |
+
+**Recomendación: A (Recomendada).** El plan ya usa esa imagen en la lámina de la parada 9; solo
+hay que quitar la frase que choca y apuntarla en el canon.
+
+**Archivos y apartados que habrá que tocar** (con la opción A):
+
+- `docs/plan/canon.md`: b.6 (fila nueva) y K132 en e.10.
+- `docs/plan/secciones/direccion-creativa.md` §9.3 (fila *crate*).
+- `docs/plan/secciones/pedagogia-temario.md`, glosario del capítulo 10, si se quiere citar la
+  imagen.
+
+---
+
+### K133. La palabra «taquilla», con tres sentidos
+
+**Qué hay que decidir.** «Taquilla» nombra hoy tres cosas [verificado]: **la taquilla de la
+estación**, la caja 1 del prólogo (K103); **una taquilla de la consigna**, la imagen del montículo
+(*heap*) en El Puerto (canon b.6: «La consigna (con taquillas)», «Encargar una taquilla gemela»);
+y, en el título de la rueda **R02.6 «La taquilla que no existe»**, un hueco de un *array*. Los dos
+primeros encajan (en una estación hay consigna con taquillas), pero el tercero no.
+
+**Lo que verías al jugar.** En el Mercado, R02.6 se llama «La taquilla que no existe» y trata de
+pedir la posición 3 de un *array* de 3. Tres paradas después, en El Puerto, Reme te explica que las
+taquillas están en la consigna, el montículo. Es fácil pensar que los *arrays* viven en el
+montículo, y no es así: un *array* de tamaño fijo vive en la pila.
+
+**Lo que ya dice el plan** [verificado]: la lámina L02 del Mercado dibuja el *array* como «una fila
+de casilleros numerados desde 0» (plan 2.7.2; temario §3.6). Solo el título de R02.6 dice
+«taquilla».
+
+**Opciones.**
+
+| Opción | Ventajas | Costes | Qué cambia en el plan |
+|---|---|---|---|
+| **A. Cambiar solo el título: R02.6 «El casillero que no existe» (Recomendada)** | Un solo cambio de texto. El *array* se queda con los casilleros, como en su lámina, y «taquilla» queda para la estación y la consigna, que sí casan | La taquilla de la estación sigue compartiendo palabra con el montículo. Se aprovecha: en El Puerto, Reme puede decir «¿Te acuerdas de la taquilla de la estación? La consigna está llena de ellas» | Temario §3.6 (título de R02.6) y plan 2.7.2 (rueda de ejemplo) |
+| B. Cambiar también el nombre de la taquilla de la estación | «Taquilla» significaría una sola cosa | Toca lo que decidiste hoy en K103: la placa «Caja 1 de 4: La taquilla de la estación», la frase de «Primer clac», el modo clásico (canon b.7) y la maqueta | Canon b.7, d.2 y K103; plan 1.9, 1.14.8, 3.10.5 y 4.6.1; sistemas §5.7 y §6.5; maquetas |
+| C. Dejarlo como está | Cero trabajo | El riesgo de la idea equivocada sobre dónde vive un *array* | Nada |
+
+**Recomendación: A (Recomendada).** Arregla la única mezcla que puede enseñar algo falso y no toca
+nada de lo que ya decidiste.
+
+**Archivos y apartados que habrá que tocar** (con la opción A):
+
+- `docs/plan/secciones/pedagogia-temario.md` §3.6 (título de R02.6).
+- `docs/PLAN_MAESTRO.md` 2.7.2 (rueda de ejemplo R02.6).
+- `docs/plan/canon.md`: K133 en e.10 (cerrarlo).

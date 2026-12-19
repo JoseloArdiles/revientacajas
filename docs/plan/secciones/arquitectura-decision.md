@@ -83,50 +83,50 @@ visuales, un buen juego»). Suman 100.
 
 | # | Criterio | Peso | Por qué pesa eso |
 |---|---|---|---|
-| C1 | Riqueza de UI, animación y sensación de juego | **12** | Es lo primero que pide el usuario: menús, barras, logros, detalles. |
-| C2 | Visualizaciones didácticas (propiedad, préstamos, pila y montón, tiempos de vida) | **12** | Es el corazón pedagógico: «explicaciones visuales». |
-| C3 | Editor de código | **8** | Imprescindible para «rellena el hueco», «arregla el error» y el reto final, pero el 80-90 % de los retos no necesita un editor completo. |
-| C4 | Web + escritorio | **10** | La web da alcance; el escritorio es el único sitio donde se compila código real. |
-| C5 | Velocidad para llegar a un MVP bonito | **14** | Un solo desarrollador que está aprendiendo, con ayuda de IA. Ver algo bonito pronto es lo que mantiene vivo el proyecto. |
-| C6 | Mantenibilidad (2-3 años, por un principiante con ayuda) | **10** | Rotura de APIs, dependencias, facilidad para encontrar ayuda. |
-| C7 | Valor pedagógico de la arquitectura | **10** | Mide solo lo que *cambia* entre opciones: que el propio código del juego sea un ejemplo de Rust legible. El valor pedagógico del *contenido* (tipos de reto, explicaciones, CI con `rustc`) es igual en las tres y no puntúa aquí. |
-| C8 | Accesibilidad | **10** | Público principiante; contraste AA, teclado, lector de pantalla, movimiento reducido. |
-| C9 | Rendimiento y tamaño | **6** | Importa en móvil y en la primera visita, pero ninguna opción es inviable. |
-| C10 | Riesgo técnico (10 = riesgo mínimo) | **8** | Probabilidad de quedarse atascado o de tener que rehacer. |
+| CA1 | Riqueza de UI, animación y sensación de juego | **12** | Es lo primero que pide el usuario: menús, barras, logros, detalles. |
+| CA2 | Visualizaciones didácticas (propiedad, préstamos, pila y montón, tiempos de vida) | **12** | Es el corazón pedagógico: «explicaciones visuales». |
+| CA3 | Editor de código | **8** | Imprescindible para «rellena el hueco», «arregla el error» y el reto final, pero el 80-90 % de los retos no necesita un editor completo. |
+| CA4 | Web + escritorio | **10** | La web da alcance; el escritorio es el único sitio donde se compila código real. |
+| CA5 | Velocidad para llegar a un MVP bonito | **14** | Un solo desarrollador que está aprendiendo, con ayuda de IA. Ver algo bonito pronto es lo que mantiene vivo el proyecto. |
+| CA6 | Mantenibilidad (2-3 años, por un principiante con ayuda) | **10** | Rotura de APIs, dependencias, facilidad para encontrar ayuda. |
+| CA7 | Valor pedagógico de la arquitectura | **10** | Mide solo lo que *cambia* entre opciones: que el propio código del juego sea un ejemplo de Rust legible. El valor pedagógico del *contenido* (tipos de reto, explicaciones, CI con `rustc`) es igual en las tres y no puntúa aquí. |
+| CA8 | Accesibilidad | **10** | Público principiante; contraste AA, teclado, lector de pantalla, movimiento reducido. |
+| CA9 | Rendimiento y tamaño | **6** | Importa en móvil y en la primera visita, pero ninguna opción es inviable. |
+| CA10 | Riesgo técnico (10 = riesgo mínimo) | **8** | Probabilidad de quedarse atascado o de tener que rehacer. |
 
-Una aclaración sobre C7: el brief dice que el objetivo es **un videojuego que enseñe Rust**, «no un
-juego que solo esté hecho en Rust». Por eso C7 pesa lo mismo que la accesibilidad y no el doble.
+Una aclaración sobre CA7: el brief dice que el objetivo es **un videojuego que enseñe Rust**, «no un
+juego que solo esté hecho en Rust». Por eso CA7 pesa lo mismo que la accesibilidad y no el doble.
 El análisis de sensibilidad (1.4) muestra qué pasaría si pesara el doble.
 
 ### 1.2 Puntuación por celda (escala 1-10, con justificación)
 
 | Criterio (peso) | A. Leptos + Tauri | B. Bevy | C. Svelte + núcleo Rust + Tauri |
 |---|---|---|---|
-| **C1** UI y animación (12) | **8.** HTML, CSS, SVG y Web Animations desde Rust: cubre todo lo que pide el diseño. Pierde frente a C en ecosistema (no hay biblioteca de componentes accesibles ni utilidades de transición tan maduras) y obliga a escribir más a mano. | **7.** La mejor sensación de «videojuego» (luz, cámara, 3D), pero menús, formularios, listas y texto largo cuestan mucho más y quedan menos pulidos; dos sistemas de UI (`bevy_ui` + egui) con aspecto distinto. Las partículas GPU (`bevy_hanabi`) no funcionan en WebGL2 según su propio README. | **9.** DOM + CSS + transiciones de Svelte (`crossfade`, `flip`, `tween`, `spring`) + bits-ui + Threlte para el 3D puntual. Lo más maduro que existe para interfaces animadas. No es 10 porque los efectos de motor (post-procesado, partículas masivas) cuestan más que en Bevy. |
-| **C2** Visualizaciones didácticas (12) | **9.** SVG nítido, temas por variables CSS, y un modelo `Escena`/`Operacion` en Rust con comprobador de préstamos de juguete y disposición probada con instantáneas. La mejor ingeniería de las tres para que el diagrama no mienta. | **8.** Escenas animadas e interactivas nativas; los minijuegos (repartir llaves, estirar turnos) son su mejor idea. Pero el texto vive en un lienzo (no se amplía ni se lee con lector de pantalla en la web) y todo eso también se puede hacer con SVG y eventos de puntero. | **9.** SVG + Svelte, narración accesible y vista de tabla. Su modelo de datos (una foto completa por paso en TOML) es más frágil que el de A; con el motor de A dentro del núcleo (como se decide aquí) queda igual de sólido. |
-| **C3** Editor de código (8) | **7.** CodeMirror 6 por interoperabilidad (`wasm-bindgen` + ESM empaquetado con esbuild): funciona, pero es una isla de JavaScript con API manual y depende de un patrón que la guía oficial no cubre. | **4.** `egui_code_editor` fijado en la 0.4.2 porque `bevy_egui` 0.43 exige egui 0.36 mientras egui va por la 0.38.1 [verificado]. Riesgo real con AltGr y teclas muertas del teclado español; sin accesibilidad en la web; teclado móvil «áspero». Su plan B es... CodeMirror superpuesto. | **9.** CodeMirror 6 nativo: huecos editables, diagnósticos, tema con variables CSS, móvil, accesible; el teclado español lo resuelve el propio navegador. |
-| **C4** Web + escritorio (10) | **9.** El mismo `.wasm` corre en el navegador y en WebView2; Tauri 2 es maduro (instalador, actualizador, capacidades). | **6.** Mismo código en ambos y escritorio nativo directo, pero la web pesa 5-9 MB comprimidos [de la propuesta, sin medir], exige GPU y WebGL2, y obliga a esquivar el límite de 25 MiB por archivo de Cloudflare [verificado]. | **9.** La misma compilación de la web dentro de Tauri. La propuesta se restaba un punto porque la web no compila código real, pero eso es igual en las tres opciones (es una decisión de seguridad del brief), así que el comité lo normaliza. |
-| **C5** Velocidad hasta un MVP bonito (14) | **5.** Recompilación incremental de 4-15 s [estimación] por cada cambio en un componente, sin recarga en caliente real (el *hot-patch* con `dx` es una prueba de concepto que reinicia el estado). Componentes hechos desde cero. Mucho material de Leptos en internet es de la 0.6/0.7 y ya no vale. | **3.** Toda la UI se programa a mano en Rust, sin inspector del navegador; hay que escribir un renderizador de Markdown; compilaciones web de 20-60 s por cambio [de la propuesta]. | **8.** Vite recarga un componente en menos de un segundo sin perder el estado; componentes accesibles ya hechos; la lógica se prueba en nativo en segundos. Resta: dos cadenas de herramientas y la frontera WASM. |
-| **C6** Mantenibilidad (10) | **7.** Un solo lenguaje y tipos de punta a punta. Resta: Leptos antes de la 1.0 con la 0.9 en RC [verificado]; la guía de Tauri para Leptos dice estar al día solo para Leptos 0.6 [verificado]; pocas personas mantienen el núcleo del framework. | **5.** Bevy rompe API en cada versión (tres versiones en 2026); cadena de versiones en bloque `bevy → bevy_egui → egui → egui_code_editor`; crates de terceros que se quedan atrás. | **7.** Piezas muy usadas y fáciles de buscar. Resta: dos ecosistemas que actualizar; SvelteKit 3 acaba de mover su configuración y no admite TypeScript 7.0 [verificado]; la herramienta de WASM de Rust está en transición (sin `wasm-pack`). |
-| **C7** Valor pedagógico de la arquitectura (10) | **9.** Todo el juego es Rust y se puede enseñar («Ver cómo está hecho» en cada pantalla). No es 10: el código de Leptos (closures `move`, genéricos, macros) no es legible para un principiante hasta el final del temario; el Rust didáctico de verdad está en los crates puros, que existen igual en C. | **8.** Todo es Rust, pero el ECS (`Query<(&A, &mut B), With<C>>`) está lejos del Rust Book. | **6.** El núcleo, el motor didáctico, el taller y las herramientas son Rust «de libro», legibles desde el juego («Ver cómo está hecho», K11). La interfaz que se ve es TypeScript. |
-| **C8** Accesibilidad (10) | **9.** DOM semántico, `<dialog>` nativo, regiones `aria-live`, axe en CI. | **3.** En la web el lienzo es una caja negra: AccessKit no tiene adaptador web oficial en diciembre de 2026 [verificado]; solo hay proyectos de terceros. La capa espejo que propone cubre los retos de elegir, no el mapa, los minijuegos ni el editor. | **9.** DOM semántico, el compilador de Svelte avisa de errores de accesibilidad, bits-ui con roles correctos, axe en CI. |
-| **C9** Rendimiento y tamaño (6) | **7.** WASM de 300-400 KB comprimido [estimación]; Trunk no permite dividir el WASM de Leptos [de la propuesta]. | **4.** 5-9 MB comprimidos [estimación], GPU obligatoria, batería. | **8.** Primera pantalla útil por debajo de 450 KB [estimación], división de código por ruta automática, 3D y editor bajo demanda. |
-| **C10** Riesgo técnico (8) | **6.** Framework antes de la 1.0, integración con Tauri sin guía actualizada, editor por interoperabilidad. | **4.** Varios riesgos altos a la vez: editor, teclado español, accesibilidad web, tamaño, API cambiante, posible retirada de WebGL2. | **7.** Piezas estables y muy usadas. Resta (la propuesta se daba un 8): dos ecosistemas para un principiante en solitario, SvelteKit 3 recién salido (octubre de 2026) y herramientas WASM de Rust en transición. |
+| **CA1** UI y animación (12) | **8.** HTML, CSS, SVG y Web Animations desde Rust: cubre todo lo que pide el diseño. Pierde frente a C en ecosistema (no hay biblioteca de componentes accesibles ni utilidades de transición tan maduras) y obliga a escribir más a mano. | **7.** La mejor sensación de «videojuego» (luz, cámara, 3D), pero menús, formularios, listas y texto largo cuestan mucho más y quedan menos pulidos; dos sistemas de UI (`bevy_ui` + egui) con aspecto distinto. Las partículas GPU (`bevy_hanabi`) no funcionan en WebGL2 según su propio README. | **9.** DOM + CSS + transiciones de Svelte (`crossfade`, `flip`, `tween`, `spring`) + bits-ui + Threlte para el 3D puntual. Lo más maduro que existe para interfaces animadas. No es 10 porque los efectos de motor (post-procesado, partículas masivas) cuestan más que en Bevy. |
+| **CA2** Visualizaciones didácticas (12) | **9.** SVG nítido, temas por variables CSS, y un modelo `Escena`/`Operacion` en Rust con comprobador de préstamos de juguete y disposición probada con instantáneas. La mejor ingeniería de las tres para que el diagrama no mienta. | **8.** Escenas animadas e interactivas nativas; los minijuegos (repartir llaves, estirar turnos) son su mejor idea. Pero el texto vive en un lienzo (no se amplía ni se lee con lector de pantalla en la web) y todo eso también se puede hacer con SVG y eventos de puntero. | **9.** SVG + Svelte, narración accesible y vista de tabla. Su modelo de datos (una foto completa por paso en TOML) es más frágil que el de A; con el motor de A dentro del núcleo (como se decide aquí) queda igual de sólido. |
+| **CA3** Editor de código (8) | **7.** CodeMirror 6 por interoperabilidad (`wasm-bindgen` + ESM empaquetado con esbuild): funciona, pero es una isla de JavaScript con API manual y depende de un patrón que la guía oficial no cubre. | **4.** `egui_code_editor` fijado en la 0.4.2 porque `bevy_egui` 0.43 exige egui 0.36 mientras egui va por la 0.38.1 [verificado]. Riesgo real con AltGr y teclas muertas del teclado español; sin accesibilidad en la web; teclado móvil «áspero». Su plan B es... CodeMirror superpuesto. | **9.** CodeMirror 6 nativo: huecos editables, diagnósticos, tema con variables CSS, móvil, accesible; el teclado español lo resuelve el propio navegador. |
+| **CA4** Web + escritorio (10) | **9.** El mismo `.wasm` corre en el navegador y en WebView2; Tauri 2 es maduro (instalador, actualizador, capacidades). | **6.** Mismo código en ambos y escritorio nativo directo, pero la web pesa 5-9 MB comprimidos [de la propuesta, sin medir], exige GPU y WebGL2, y obliga a esquivar el límite de 25 MiB por archivo de Cloudflare [verificado]. | **9.** La misma compilación de la web dentro de Tauri. La propuesta se restaba un punto porque la web no compila código real, pero eso es igual en las tres opciones (es una decisión de seguridad del brief), así que el comité lo normaliza. |
+| **CA5** Velocidad hasta un MVP bonito (14) | **5.** Recompilación incremental de 4-15 s [estimación] por cada cambio en un componente, sin recarga en caliente real (el *hot-patch* con `dx` es una prueba de concepto que reinicia el estado). Componentes hechos desde cero. Mucho material de Leptos en internet es de la 0.6/0.7 y ya no vale. | **3.** Toda la UI se programa a mano en Rust, sin inspector del navegador; hay que escribir un renderizador de Markdown; compilaciones web de 20-60 s por cambio [de la propuesta]. | **8.** Vite recarga un componente en menos de un segundo sin perder el estado; componentes accesibles ya hechos; la lógica se prueba en nativo en segundos. Resta: dos cadenas de herramientas y la frontera WASM. |
+| **CA6** Mantenibilidad (10) | **7.** Un solo lenguaje y tipos de punta a punta. Resta: Leptos antes de la 1.0 con la 0.9 en RC [verificado]; la guía de Tauri para Leptos dice estar al día solo para Leptos 0.6 [verificado]; pocas personas mantienen el núcleo del framework. | **5.** Bevy rompe API en cada versión (tres versiones en 2026); cadena de versiones en bloque `bevy → bevy_egui → egui → egui_code_editor`; crates de terceros que se quedan atrás. | **7.** Piezas muy usadas y fáciles de buscar. Resta: dos ecosistemas que actualizar; SvelteKit 3 acaba de mover su configuración y no admite TypeScript 7.0 [verificado]; la herramienta de WASM de Rust está en transición (sin `wasm-pack`). |
+| **CA7** Valor pedagógico de la arquitectura (10) | **9.** Todo el juego es Rust y se puede enseñar («Ver cómo está hecho» en cada pantalla). No es 10: el código de Leptos (closures `move`, genéricos, macros) no es legible para un principiante hasta el final del temario; el Rust didáctico de verdad está en los crates puros, que existen igual en C. | **8.** Todo es Rust, pero el ECS (`Query<(&A, &mut B), With<C>>`) está lejos del Rust Book. | **6.** El núcleo, el motor didáctico, el taller y las herramientas son Rust «de libro», legibles desde el juego («Ver cómo está hecho», K11). La interfaz que se ve es TypeScript. |
+| **CA8** Accesibilidad (10) | **9.** DOM semántico, `<dialog>` nativo, regiones `aria-live`, axe en CI. | **3.** En la web el lienzo es una caja negra: AccessKit no tiene adaptador web oficial en diciembre de 2026 [verificado]; solo hay proyectos de terceros. La capa espejo que propone cubre los retos de elegir, no el mapa, los minijuegos ni el editor. | **9.** DOM semántico, el compilador de Svelte avisa de errores de accesibilidad, bits-ui con roles correctos, axe en CI. |
+| **CA9** Rendimiento y tamaño (6) | **7.** WASM de 300-400 KB comprimido [estimación]; Trunk no permite dividir el WASM de Leptos [de la propuesta]. | **4.** 5-9 MB comprimidos [estimación], GPU obligatoria, batería. | **8.** Primera pantalla útil por debajo de 450 KB [estimación], división de código por ruta automática, 3D y editor bajo demanda. |
+| **CA10** Riesgo técnico (8) | **6.** Framework antes de la 1.0, integración con Tauri sin guía actualizada, editor por interoperabilidad. | **4.** Varios riesgos altos a la vez: editor, teclado español, accesibilidad web, tamaño, API cambiante, posible retirada de WebGL2. | **7.** Piezas estables y muy usadas. Resta (la propuesta se daba un 8): dos ecosistemas para un principiante en solitario, SvelteKit 3 recién salido (octubre de 2026) y herramientas WASM de Rust en transición. |
 
 ### 1.3 Totales ponderados
 
 | Criterio | Peso | A | B | C |
 |---|---|---|---|---|
-| C1 UI y animación | 12 | 0,96 | 0,84 | 1,08 |
-| C2 Visualizaciones didácticas | 12 | 1,08 | 0,96 | 1,08 |
-| C3 Editor | 8 | 0,56 | 0,32 | 0,72 |
-| C4 Web + escritorio | 10 | 0,90 | 0,60 | 0,90 |
-| C5 Velocidad hasta un MVP | 14 | 0,70 | 0,42 | 1,12 |
-| C6 Mantenibilidad | 10 | 0,70 | 0,50 | 0,70 |
-| C7 Valor pedagógico | 10 | 0,90 | 0,80 | 0,60 |
-| C8 Accesibilidad | 10 | 0,90 | 0,30 | 0,90 |
-| C9 Rendimiento y tamaño | 6 | 0,42 | 0,24 | 0,48 |
-| C10 Riesgo (10 = bajo) | 8 | 0,48 | 0,32 | 0,56 |
+| CA1 UI y animación | 12 | 0,96 | 0,84 | 1,08 |
+| CA2 Visualizaciones didácticas | 12 | 1,08 | 0,96 | 1,08 |
+| CA3 Editor | 8 | 0,56 | 0,32 | 0,72 |
+| CA4 Web + escritorio | 10 | 0,90 | 0,60 | 0,90 |
+| CA5 Velocidad hasta un MVP | 14 | 0,70 | 0,42 | 1,12 |
+| CA6 Mantenibilidad | 10 | 0,70 | 0,50 | 0,70 |
+| CA7 Valor pedagógico | 10 | 0,90 | 0,80 | 0,60 |
+| CA8 Accesibilidad | 10 | 0,90 | 0,30 | 0,90 |
+| CA9 Rendimiento y tamaño | 6 | 0,42 | 0,24 | 0,48 |
+| CA10 Riesgo (10 = bajo) | 8 | 0,48 | 0,32 | 0,56 |
 | **Total ponderado** | **100** | **7,60** | **5,30** | **8,14** |
 | Media simple del comité | | 7,6 | 5,2 | 8,1 |
 | Media de la autoevaluación de cada propuesta | | 7,8 | 6,3 | 8,1 |
@@ -152,19 +152,19 @@ notas no cambian):
 | Escenario | Cambios de peso | A | B | C | Ganadora |
 |---|---|---|---|---|---|
 | Base | — | 7,60 | 5,30 | **8,14** | C |
-| «Todo en Rust» | C7 de 10 a 20; C5 de 14 a 7; C9 de 6 a 3 | **7,94** | 5,77 | **7,94** | Empate A-C |
-| «Sensación de videojuego» | C1 de 12 a 24; C2 de 12 a 14; C3 de 8 a 4; C8 de 10 a 4; C9 de 6 a 2 | 7,64 | 5,80 | **8,18** | C |
-| «MVP rápido» | C5 de 14 a 24; C6 de 10 a 5; C7 de 10 a 5 | 7,30 | 4,95 | **8,29** | C |
+| «Todo en Rust» | CA7 de 10 a 20; CA5 de 14 a 7; CA9 de 6 a 3 | **7,94** | 5,77 | **7,94** | Empate A-C |
+| «Sensación de videojuego» | CA1 de 12 a 24; CA2 de 12 a 14; CA3 de 8 a 4; CA8 de 10 a 4; CA9 de 6 a 2 | 7,64 | 5,80 | **8,18** | C |
+| «MVP rápido» | CA5 de 14 a 24; CA6 de 10 a 5; CA7 de 10 a 5 | 7,30 | 4,95 | **8,29** | C |
 
 Lecturas:
 
 - **A solo empata con C si «que todo sea Rust» pesa el doble y la velocidad la mitad.** El brief
   dice lo contrario («no un juego que solo esté hecho en Rust»). Aun así, el empate justifica
   mantener A como plan B y llevar a Rust todo lo que no sea dibujar (sección 2).
-- **B no gana en ningún escenario.** Incluso dándole un 10 en C1 en el escenario «sensación de
+- **B no gana en ningún escenario.** Incluso dándole un 10 en CA1 en el escenario «sensación de
   videojuego», llegaría a 6,52, por debajo de C.
-- La opción elegida, **C+** (C con el motor didáctico de A dentro del núcleo), sube C7 a 7 y baja
-  ligeramente C5 a 7,5 por el trabajo extra en Rust: total estimado **8,17**.
+- La opción elegida, **C+** (C con el motor didáctico de A dentro del núcleo), sube CA7 a 7 y baja
+  ligeramente CA5 a 7,5 por el trabajo extra en Rust: total estimado **8,17**.
 
 ---
 
@@ -598,7 +598,7 @@ sequenceDiagram
 Principios del flujo:
 
 1. **Una sola puerta de entrada al estado del juego:** `despachar(Accion, ahora)`. `ahora` es la
-   hora local que pasa TypeScript, porque el núcleo no lee el reloj (sistemas D12 y §10.5, K76). Es
+   hora local que pasa TypeScript, porque el núcleo no lee el reloj (sistemas DS12 y §10.5, K76). Es
    el patrón de
    «acciones y eventos»: fácil de probar (una lista de acciones produce una lista de eventos) y de
    depurar (se puede registrar y reproducir una partida).
@@ -621,7 +621,7 @@ Principios del flujo:
 | Borradores del taller | TS | IndexedDB o archivo por reto | Sí |
 
 La partida se escribe en Rust con versión y migraciones. El esquema canónico es el de sistemas
-§10.2 (sistemas D12, K76); este extracto solo muestra la forma:
+§10.2 (sistemas DS12, K76); este extracto solo muestra la forma:
 
 ```rust
 // crates/nucleo/src/partida.rs (extracto; el esquema completo está en sistemas §10.2)

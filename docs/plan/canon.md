@@ -1,10 +1,21 @@
 # Canon de Revientacajas: la fuente única de verdad
 
 > Documento del plan maestro de **Revientacajas: el golpe del siglo**, el videojuego para aprender
-> Rust jugando. Lo redacta la edición jefe del plan el 16 de diciembre de 2026. Versión 1.3 del canon:
+> Rust jugando. Lo redacta la edición jefe del plan el 16 de diciembre de 2026. Versión 1.4 del canon:
 > la versión 1, la revisión 1.1 del mismo día (K81 a K107, apartado e.7), la revisión 1.2, que
-> aplica tus decisiones del 16-12-2026 (K108 a K113, apartado e.8), y la revisión 1.3, que aplica
-> tus decisiones del 18-12-2026 sobre FP12 y FP13 (apartado e.9).
+> aplica tus decisiones del 16-12-2026 (K108 a K113, apartado e.8), la revisión 1.3, que aplica
+> tus decisiones del 18-12-2026 sobre FP12 y FP13 (apartado e.9), y la revisión 1.4, del mismo día,
+> que corrige contradicciones del propio canon y entre documentos (K114 a K133, apartado e.10).
+>
+> **Cambios de la versión 1.4.** Quince arreglos sin decisión tuya (K114 a K128): el ejemplo de
+> desbordamiento de `J02`, que no compilaba; los minutos del llavero (K95); prefijos nuevos para que
+> ningún código signifique dos cosas (`banco-central`, `PL05.1`, `CA1`, `CE1`, `E2E-01`, `SJ1`, `DS1`
+> y `PJ0`, en a.3); T13 «con red» en la web; dos nombres internos (`al_acertar` y «tiempos de vida»);
+> los presupuestos de la portada (d.17); el icono de `primer_clac`; dos excepciones de b.10
+> («vitrina esmaltada» y la linterna de la mochila); la hucha en el MVP; y las llaves secundarias en
+> el formato de los retos (d.8). Los otros cinco (K129 a K133) los decidiste el mismo día, los cinco
+> con la opción recomendada [usuario rev. 1.4] (opciones en [`propuestas-fase-p.md`](propuestas-fase-p.md),
+> apartado C): d.8, d.11, b.1, b.5, d.5 y b.6. Detalle en e.10.
 >
 > **Cambios de la versión 1.3.** K97 y K103 quedan cerrados [usuario FP12]: el MVP lleva 73 retos
 > (17 + 28 + 28), el banco pasa a 557 retos y las piezas evaluables a 580 (c.2 y d.1), y la
@@ -103,10 +114,17 @@ signifique dos cosas:
 | Riesgos | Del registro general `R01` (siempre con dos cifras); de diseño `RD1`; técnicos `RT1` |
 | Gravedad de los defectos | `G1` a `G4` |
 | Rondas con principiantes | `R0` a `R4` (una cifra; los riesgos llevan siempre dos) |
+| Recorridos de extremo a extremo (Playwright) | `E2E-01` a `E2E-24`, siempre con dos cifras (antes `R1` a `R24`) (K118) |
+| Plantillas de retos | `PL05.1`, con sus variantes `PL05.1~1` (antes `P05.1`, que chocaba con las pantallas) (K116) |
+| Criterios | De la decisión de arquitectura, `CA1` a `CA10`; comunes a cada entrega de la hoja de ruta, `CE1` a `CE8` (antes `C1`, que chocaba con los conceptos `C10`) (K117) |
+| Listas propias de sistemas | Resumen de decisiones `SJ1` a `SJ15` (antes `S1`, como los *spikes*); desviaciones `DS1` a `DS16` (antes `D1`); fases de prueba `PJ0` a `PJ3` y `PJA` (antes `P0`, como las pantallas) (K119) |
 | *Spikes* y fases del Banco | `S1` a `S12`; `PF1` a `PF6` |
 | Hechos de los datos de uso [usuario U04] | `H01` a `H17`, siempre con dos cifras y, en la prosa, con su nombre (`H04 rueda`); los hitos llevan una cifra o una letra (`H-P`, `H0`, `H1a`, `H1`) (K113) |
 
-Las secciones de detalle conservan los prefijos antiguos hasta la tarea FP3.
+Las secciones de detalle conservan los prefijos antiguos hasta la tarea FP3, salvo los de la revisión
+1.4 (K115 a K119), que ya están aplicados. Las listas «D» de otras secciones (UX D4, motor D3,
+maquetas D13) se citan siempre con el nombre de la sección delante. La carpeta del Banco Central es
+`banco-central`, sin número (K115).
 
 ### a.4 Cómo se mantiene
 
@@ -157,7 +175,7 @@ el jugador; algunos términos se permiten dentro del código del juego y se dice
 | **El jugador** (alias; por defecto, «Gato») | Recién llegado a Herrumbre, aprendiz de la banda. Elige alias (1 a 20 caracteres), trato (neutro, femenino o masculino), silueta (3) y pañuelo. Dirección §2.6; UX P03; sistemas §9.6. | Quien aprende | «Usuario» en textos del juego (dirección §9.5) |
 | **El Jefe** (Aurelio Ferrán) | Organiza el golpe del siglo y da los planes de cada distrito. Al final se revela que es Aurelio Ferrán, el cerrajero que construyó todas las cajas. Su base es la trastienda de la **Relojería La Puntual**. Dirección §2.6. | Explica el concepto de cada distrito y cita el Libro | Desvelar su nombre real antes del giro |
 | **El Tuerto** (Tobías Lupiáñez) | Vende en el mercado negro. Su **carrito** ofrece las pistas dentro de una rueda; su **mercado** vende cosméticos; su **máquina** es el modo clásico. Dirección §2.6; sistemas §3.9, §3.10 y §5.7. | La escalera de pistas | Que «fíe» o apunte deudas (K08) |
-| **Reme** (Remedios Albiol, «la Telegrafista») | Compañera de banda y mentora durante los retos: explica en llano, normaliza el error, propone «Bajar una marcha» y da el **refuerzo** tras dos fallos seguidos. Dirección §2.6; temario §6.6. | Explicaciones en llano | «Refuerzo del Tuerto» (K07) |
+| **Reme** (Remedios Albiol, «la Telegrafista») | Compañera de banda y mentora durante los retos: explica en llano, normaliza el error, propone «Bajar una marcha» y da el **refuerzo** tras dos fallos seguidos (también cuenta «No lo sé todavía», K131). Dirección §2.6; temario §6.6. | Explicaciones en llano | «Refuerzo del Tuerto» (K07) |
 | **Ferro** | Cangrejo de cuerda de latón que construyó Reme; guiño a Ferris, la mascota de Rust. Es el puntero de los consejos: camina de lado y señala. No habla: hace clic-clic. Dirección §2.6. | Ninguno (guía de interfaz) | «Ferris» como nombre del personaje |
 | **El Palanca** (Rómulo Bravo) | Rival. Su código es el antiejemplo: `unwrap()` en todo, clona sin pensar. Da pie a «Arregla el desastre del Palanca». Dirección §2.6. | Depurar código ajeno | Presentarlo como malvado |
 | **La inspectora Montero** (Asunción Montero) | Llega cuando el programa entra en **pánico al ejecutar**. Su firma es el **cono de linterna** sobre la línea del pánico. Dirección §2.6. | *Panic*, errores en tiempo de ejecución; en la expansión, `RefCell` | Usar la linterna como pista (K02) |
@@ -188,11 +206,11 @@ Los lugares concretos de cada parada están en la tabla c.3.
 | Término canónico | Qué es | Rust asociado | Prohibido o a evitar |
 |---|---|---|---|
 | **El plan del Jefe** | Mini-lección de 5 a 8 minutos al empezar un distrito, con micro-preguntas y 2 preguntas «sin chuleta» al final. UX P07; temario §1.2. | *Briefing* (solo en la documentación) | «Briefing» en la interfaz (K14) |
-| **Caja** | Grupo de **4 a 6 ruedas** que se abren seguidas. Tipos: **hucha**, **caja fuerte**, **caja blindada** (opcional) y **caja del distrito**. Sistemas S1; tabla d.2. | Lo que el temario llamaba «golpe» | «Golpe» para un grupo de retos; «nivel» (K20, K23) |
+| **Caja** | Grupo de **4 a 6 ruedas** que se abren seguidas. Tipos: **hucha**, **caja fuerte**, **caja blindada** (opcional) y **caja del distrito**. Sistemas SJ1; tabla d.2. | Lo que el temario llamaba «golpe» | «Golpe» para un grupo de retos; «nivel» (K20, K23) |
 | **Hucha** | Primera caja de cada distrito: 4 ruedas, las más guiadas. Sistemas §1.3. | Ninguno | Ninguno |
 | **Caja fuerte** | Cajas 2 y 3 de cada distrito: 4 o 5 ruedas. Sistemas §1.2. | Ninguno | Ninguno |
 | **Caja blindada** | Caja **opcional** de 6 ruedas, más difícil y con más botín. 12 distritos la tienen. [canon] (antes «cámara opcional» en sistemas §1.3) | Ninguno | «Cámara», «cámara opcional» (K09) |
-| **Caja del distrito** | La última caja de cada distrito (`J00` a `J16`). En la web se **monta**; en escritorio, con el taller preparado, se **escribe código real** desde `J03`; `J00` a `J02` son siempre de montaje (K98). Al abrirla se retira el pestillo. Sistemas S1; motor §0.1. | Jefe del capítulo del temario | «Bóveda», «jefe» en la interfaz; en el código, `caja_distrito` en vez de `boveda` (K73) |
+| **Caja del distrito** | La última caja de cada distrito (`J00` a `J16`). En la web se **monta**; en escritorio, con el taller preparado, se **escribe código real** desde `J03`; `J00` a `J02` son siempre de montaje (K98). Al abrirla se retira el pestillo. Sistemas SJ1; motor §0.1. | Jefe del capítulo del temario | «Bóveda», «jefe» en la interfaz; en el código, `caja_distrito` en vez de `boveda` (K73) |
 | **Rueda** | Un reto, tal como lo ve el jugador. Al acertar, su muesca se alinea. «Rueda 3 de 5». UX §1.2. | Un reto | «Cerradura» como unidad que se cuenta; «pregunta» |
 | **Ranura** | Hueco de una caja con su concepto, su nivel y al menos 2 variantes. Solo existe en el contenido. Sistemas §3.1. | Ninguno | Ninguno |
 | **Variante** | Un reto completo del banco (un archivo TOML). Tras un fallo, la rueda vuelve con **otra** variante. Sistemas §3.1; motor §0.1. | Ninguno | «La misma pregunta» |
@@ -241,7 +259,7 @@ Los lugares concretos de cada parada están en la tabla c.3.
 | **Rayos X** (pista 2) | Dónde mirar: resalta las líneas decisivas y abre la lámina justo antes de la línea conflictiva. | Ninguno | Llamar «rayos X» a «Ver cómo está hecho» (K11) |
 | **Chuleta** (pista 3) | Un ejemplo **parecido, no igual**, resuelto y comentado. | Ejemplo resuelto | «Remate», «deja dos opciones» (K31, K32) |
 | **Silenciador** | Consumible del mercado (30 monedas, hasta 3 en el bolsillo). Se pone **antes** de probar: si esa combinación falla, no se enciende piloto. La rueda vuelve igual con otra variante. **Se gasta al probar la combinación, acierte o falle**; con «No lo sé todavía» no se gasta y sigue puesto [usuario FP13]. Sistemas §3.10. | Ninguno | «Otro intento», «segundo intento» (K30) |
-| **Refuerzo de Reme** | Gratis, tras 2 fallos seguidos en el mismo concepto: lámina con el código del reto, ejemplo resuelto y un reto de completar sin alarma. [canon] Temario §6.6. | Ninguno | «Refuerzo del Tuerto» (K07) |
+| **Refuerzo de Reme** | Gratis, tras 2 fallos seguidos en el mismo concepto; «No lo sé todavía» cuenta como uno de ellos [usuario rev. 1.4, K131]: lámina con el código del reto, ejemplo resuelto y un reto de completar sin alarma. [canon] Temario §6.6. | Ninguno | «Refuerzo del Tuerto» (K07) |
 | **Bajar una marcha** | Tras la alarma general, Reme ofrece terminar la caja sin alarmas y con ruedas más guiadas (botín al 50 %). Sistemas §3.3. | Ninguno | Ninguno |
 | **«No lo sé todavía»** | Botón siempre visible: abre la explicación completa sin encender piloto. Sistemas §3.5. | Ninguno | «Me rindo», «Saltar» |
 | **«Casi»** | En retos de dos pasos, primer paso bien y segundo mal: sin piloto; para el dominio cuenta como fallo. Sistemas §3.5. | Ninguno | «Acierto con una pista» (K34) |
@@ -288,6 +306,7 @@ paréntesis.
 | Formulario y ficha | *struct* | `struct`, `impl` | Un tipo que agrupa campos con nombre. | Ninguno |
 | Selector rotativo | *enum* | `enum`, `Option` | Un tipo que es una opción entre varias. | Ninguno |
 | Rampas clasificadoras | `match` | *pattern matching* | Elegir qué hacer según la forma del valor. | Ninguno |
+| El Ayuntamiento entero (el edificio) | *crate* | `crate` | Un paquete de código: un programa (edificio con puerta a la calle, `main`) o una biblioteca (solo atiende en ventanilla). [usuario rev. 1.4, K132] | Ninguno |
 | Organigrama y ventanilla «Atención al público» | módulo, `pub` | `mod`, `pub`, `use` | Organizar el código y decidir qué se ve desde fuera. | Ninguno |
 | Estante extensible, cinta de teletipo, guardarropa | colecciones | `Vec`, `String`, `HashMap` | Listas que crecen, texto en UTF-8, pares clave y valor. | Ninguno |
 | Apartado de correos y telegrama | `Option`, `Result`, `?` | `Option`, `Result` | Puede no haber valor; puede fallar con un motivo. | Sobre, telegrama |
@@ -318,7 +337,7 @@ Los identificadores son los de UX (§3), más cuatro pantallas que UX no tenía
 (P33 a P36) y dos que añade la decisión U04 (P37 y P38) [usuario U04]. La hoja de ruta
 (§3.0.2) usaba otra numeración: la columna de la derecha dice a qué corresponde cada uno de sus
 identificadores, que **dejan de usarse** (K26). Las rutas mezclan las de UX §2.2 y las nuevas de
-sistemas D15 (K27). `[id]` es el número de parada (0 a 15).
+sistemas DS15 (K27). `[id]` es el número de parada (0 a 15).
 
 | Id | Nombre canónico (placa) | Ruta | Título de la ventana | Antes en la hoja de ruta |
 |---|---|---|---|---|
@@ -433,7 +452,7 @@ Continuar, Más información, Reintentar, Skip, Submit y Abrir a secas.
 | Prohibido | Usar | Excepción |
 |---|---|---|
 | Perito, informe del Perito | El Escribano, ficha del Escribano | Ninguna |
-| Linterna (como pista) | Rayos X | La linterna de la inspectora Montero |
+| Linterna (como pista) | Rayos X | La linterna de la inspectora Montero; la linterna como objeto de ambiente en el código de los retos (una herramienta de la mochila, `struct Linterna`), nunca como pista (K126) |
 | Ganzúa (como pista o como seguridad) | Chuleta; «Lo sé / Creo que sí / Lo dudo» | Rango «Ganzúa fina»; Bar La Ganzúa; textos de ambiente |
 | Con polvo, polvo | Óxido (leve, medio, fuerte), oxidada | Ninguna |
 | El Almacén (metáfora de memoria) | La consigna (montículo) y el mostrador con bandejas (pila) | El almacén abandonado de La Maqueta (lugar) |
@@ -447,7 +466,7 @@ Continuar, Más información, Reintentar, Skip, Submit y Abrir a secas.
 | Cámara opcional | Caja blindada | La cámara del Banco Central |
 | Ala, ala de consulta, ala de mapas, ala de recortes, sala de lectura | Sala «Ventanillas de consulta», «Sala de recortes» | Ninguna |
 | Briefing | El plan del Jefe | Documentación interna |
-| Logros (en la interfaz), vitrina | Insignias, estuche | `logros.toml` y tipos del código |
+| Logros (en la interfaz), vitrina | Insignias, estuche; para los trofeos, la estantería de la trastienda | `logros.toml` y tipos del código; el estilo de render «vitrina esmaltada» y los nombres de archivo (`vitrina-esmaltada-*.png`), nunca en la interfaz (K125) |
 | Racha, días seguidos | Noches trabajadas (total que nunca baja) | Ninguna |
 | Modo Leyenda | Dificultad Maestro | «Leyenda del hampa» (rango 11) |
 | Refuerzo del Tuerto | Refuerzo de Reme | Ninguna |
@@ -494,7 +513,8 @@ identificadores de concepto (`C05.4`) y de reto (`R05.1`) **siguen el capítulo 
 número de parada** (motor §0.2). La única parada con dos capítulos es la 6: tiene dos salas y **un
 solo pestillo** (K21). En el contenido y en el núcleo, el Banco Central (★) no lleva número de
 parada: es `parada = "banco"` y la variante `Parada::Banco`, porque el 16 es de Los Muelles de la
-Grúa (c.5) **[canon K92]**.
+Grúa (c.5) **[canon K92]**. Su carpeta tampoco lleva número: `contenido/distritos/banco-central`
+**[canon K115]**.
 
 | Parada | Distrito (y sala) | Cap. del temario | Libro | Conceptos | Qué se aprende | Metáfora que manda | Caja del distrito (jefe) |
 |---|---|---|---|---|---|---|---|
@@ -753,7 +773,7 @@ rueda (la cuarta parte)» (K33).
 | Efecto en el oficio | Ninguno: una rueda alineada da el mismo oficio con o sin pistas | Sistemas §3.9 |
 | Contrarreloj y práctica | Sin pistas en el contrarreloj; gratis en la práctica | Sistemas §3.9 |
 | Silenciador | **30 monedas**, como mucho **3** en el bolsillo, se pone antes de probar; si falla: sin piloto, la rueda vuelve con otra variante, el factor baja igual y para el dominio es un fallo normal; solo protege la prima y la bolsa. **Se gasta al probar la combinación, acierte o falle. Con «No lo sé todavía» no se gasta y sigue puesto.** Un «casi» es probar: lo gasta, aunque el «casi» no enciende piloto. Solo se ofrece en ruedas que pueden encender piloto (retos cerrados T01 a T12 en cajas con alarmas, d.3); no se ofrece en Aprendiz. Texto bajo el botón: «Silenciador puesto: si esta combinación falla, no se enciende piloto. Se gasta al probar.» [usuario FP13] | Sistemas §3.10 (K30); regla 3 de FP13 |
-| Refuerzo de Reme | Gratis tras 2 fallos seguidos en un concepto (Aprendiz: tras 1; Maestro: se ofrece, no se lanza) | Temario §6.6; sistemas §4.5 (K07) |
+| Refuerzo de Reme | Gratis tras 2 fallos seguidos en un concepto; «No lo sé todavía» cuenta como un fallo para esto [usuario rev. 1.4, K131] (Aprendiz: tras 1; Maestro: se ofrece, no se lanza) | Temario §6.6; sistemas §4.5 (K07) |
 
 ### d.6 Economía del botín
 
@@ -834,7 +854,7 @@ hay rango por distrito ni por capítulo** (K38): su papel lo cumple el **pestill
 ### d.8 Dominio, repaso espaciado y óxido (algoritmo canónico)
 
 El algoritmo canónico es el **Leitner de 6 cajas con los tres ajustes de sistemas** (sistemas §4.7,
-§4.8 y apéndice A, con 19 pruebas verificadas con `rustc` 1.100). Sustituye a la versión sin
+§4.8 y apéndice A, con 20 pruebas verificadas con `rustc` 1.100). Sustituye a la versión sin
 ajustes del temario §6.3 (K35). Leitner es un método de repaso: cada concepto vive en una «caja»
 numerada y cuanto más alta es la caja, más se tarda en volver a preguntarlo.
 
@@ -856,6 +876,7 @@ numerada y cuanto más alta es la caja, más se tarda en volver a preguntarlo.
 | Con rayos X o chuleta | −1 (mínimo 1) |
 | Fallo, «casi» | A la caja 1; **a la 2 si estaba en la 4 o la 5** (ajuste 3, caída amortiguada); vuelve el mismo día |
 | «No lo sé todavía» | No sube; **desde la caja 3, baja una**; en la 1 o la 2 se queda; repaso mañana. Con una probabilidad de acierto limpio menor que 1/3, adivinar nunca deja una caja esperada mayor (cajas 2 a 5) (K86) |
+| Llaves secundarias del reto | Un acierto las sube con las mismas reglas que la principal [usuario FP13, regla 1] (sistemas §4.7; motor §1.7, campo `conceptos`, K128). Un fallo o «No lo sé todavía» no las baja de caja, pero adelanta su repaso a mañana, como en la práctica [usuario rev. 1.4, K130] |
 | Práctica de una llave no vencida | No cambia la caja; un fallo adelanta el repaso a mañana |
 | Contrarreloj | No cambia la caja; un fallo adelanta el repaso a mañana |
 | No jugar | **Nunca baja de caja**: solo aparece el óxido |
@@ -959,7 +980,9 @@ la maqueta (maquetas §7.1).
 - **Total que ve el jugador** con el contrarreloj apagado: **116 en escritorio** y **109 en la
   web** [cálculo]. La portada de la maqueta («9 de 33») pasa a «9 de 116».
 - **Lo que ninguna insignia exige:** velocidad (salvo las 2 del contrarreloj), días seguidos, una
-  dificultad ni jugar sin pistas.
+  dificultad ni jugar sin pistas en toda la partida. Seis premian un momento concreto sin pistas
+  (`manos_limpias` y `todavia`, del MVP; `amigo_del_escribano`, `sin_chuleta`, `ni_una_sola_alarma`
+  y `nada_en_el_apartado`) y se quedan como están [usuario rev. 1.4, K129].
 - **Recompensas:** solo cosméticas (títulos, trofeos, esmaltes, portadas del Cuaderno, anillas del
   llavero). Ninguna da monedas ni oficio.
 - **Secretas:** «Insignia secreta: sigue jugando»; tras el final, una pista de una línea.
@@ -1191,7 +1214,7 @@ pueden apagar o reasignar (criterio 2.1.4 de las WCAG; UX D13). Cambios respecto
 
 | Recurso | Presupuesto | Fuente |
 |---|---|---|
-| **Primera pantalla jugable** (la primera rueda del prólogo, lista para responder) | **≤ 490 KB** y ≤ 4 s en un móvil medio con 4G, repartidos así: interfaz ≤ 100 KB, WASM del núcleo ≤ 200 KB (perfil `wasm`), fuentes ≤ 90 KB (Archivo y Besley; Recursive y Atkinson, diferidas), arte ≤ 60 KB y contenido ≤ 40 KB (K99) | Sustituye a 120 + 250 + 150 + 80 KB, que sumaban más que el total |
+| **Primera pantalla jugable** (la primera rueda del prólogo, lista para responder) | **≤ 490 KB** y ≤ 4 s en un móvil medio con 4G, repartidos así: interfaz ≤ 100 KB, WASM del núcleo ≤ 200 KB (perfil `wasm`), fuentes ≤ 90 KB (Archivo y Besley; Recursive y Atkinson, diferidas), arte ≤ 60 KB y contenido ≤ 40 KB (K99). El arte cuenta la portada a 1x, que es la que pide el móvil de referencia; los ≤ 110 KB de ART-T01 son su archivo a 2x, para pantallas anchas y densas, y no entran en esta cuenta (K123) | Sustituye a 120 + 250 + 150 + 80 KB, que sumaban más que el total |
 | Arte por parada / audio por parada | ≤ 300 KB / ≤ 1,2 MB (diferido, solo con sonido) | Arte §6.1 |
 | Por tipo de caja | ≤ 25 + 60 KB de capas y ≤ 500 KB de apertura a 2x | Arte §6.1 |
 | Cámara final | ≤ 1,4 MB | Arte §6.1 |
@@ -1201,7 +1224,7 @@ pueden apagar o reasignar (criterio 2.1.4 de las WCAG; UX D13). Cambios respecto
 | **Instalador de Windows** | **≤ 60 MB** [canon]: recursos ≤ 32 MB (arte ≈ 6 MB en los dos modos y audio Opus ≈ 21 MB) y programa ≤ 25 MB (Tauri, wasmtime, interfaz y núcleo). Si el programa pasa de 25 MB, se prueba wasmi; si los recursos pasan de 32 MB, se baja la tasa del audio de escritorio. Nunca descarga obligatoria tras instalar (K71) | Sustituye a los 35 MB de arquitectura §4.11 |
 | Arranque de la aplicación de escritorio | ≤ 3 s en el equipo de referencia | Hoja de ruta B5 |
 | Taller: código / compilación / ejecución | ≤ 16 KB / `rustc` directo a `wasm32-wasip1`, 20 s de reloj, 1 GB, ≤ 8 procesos / ≈ 2-5 s por prueba, 64 MB de memoria, 64 KB de salida (se calibran en el spike S2) | Arquitectura §5.1 (K43) |
-| Partida guardada | ≤ 300 KB tras un año [estimación] | Sistemas S15 |
+| Partida guardada | ≤ 300 KB tras un año [estimación] | Sistemas SJ15 |
 | Módulo de datos de uso [usuario U04] | ≤ 8 KB brotli, cargado solo tras consentir y fuera de la primera pantalla (no cuenta en los 490 KB) [propuesta] | Plan 6.11.6 y 6.12.1 |
 | Lote de datos de uso [usuario U04] | ≤ 100 hechos y ≤ 48 KB por lote; una sesión, hasta 300 lotes y `n` ≤ 10 000; cola por partida, hasta 2000 hechos o 14 días; copia de lo enviado en el equipo y hechos en el servidor, 180 días [propuesta] | Plan 6.11.6 |
 | Memoria de imágenes | ≤ 150 MiB en el pico de la apertura; ≤ 60 MiB fuera | Arte §6.4 |
@@ -1239,7 +1262,7 @@ una `v0.1.1`), el MVP se queda con las fechas de U05 sola.
 ### d.19 Las constantes en código
 
 Este módulo resume en Rust las constantes que más se repiten. La referencia completa, con el
-estado de cada llave y sus 19 pruebas, es sistemas apéndice A. Se compiló y probó con
+estado de cada llave y sus 20 pruebas, es sistemas apéndice A. Se compiló y probó con
 `rustc 1.100.0`, edición 2024 (`rustc --edition 2024 --test`: 3 pruebas, 0 fallos).
 
 ```rust
@@ -1381,11 +1404,11 @@ rutas (K27), las insignias (K47), el instalador (K71) y la progresión (K35 a K3
 | K05 | Metáfora de la memoria | «El Almacén» (temario anterior y su apéndice A, `explicacion.texto`; hoja de ruta C07) frente a consigna y mostrador con bandejas (dirección §6.2) | **Consigna** (montículo) y **mostrador con bandejas** (pila). «Almacén» solo como lugar (La Maqueta) | Dirección manda en metáforas | Temario apéndice A («en el almacén») |
 | K06 | Llave que pide repaso | «Con polvo» (temario §1.1, §1.5, §6.2, §6.6, §7.2 y su código `con_polvo`) frente a óxido (dirección, sistemas) | **Óxido leve, medio o fuerte** (d.8). «Con polvo» equivale a óxido medio o fuerte | Metáfora del llavero; además separa talla y óxido | Temario §1.1, §1.5, §6.2, §6.3 (función `con_polvo`), §6.6, §7.2 |
 | K07 | Quién da el refuerzo tras 2 fallos | Reme (temario §6.6 y §10) frente al Tuerto (sistemas §3.3, §3.9, §4.5, §4.6 e insignia `se_ve_mejor_asi`; UX P09 y evento `RefuerzoTuerto`) frente a «la chuleta» (hoja de ruta C05 y H2) | **Refuerzo de Reme** [canon] | Reme es la mentora durante los retos (dirección §2.6); un regalo del Tuerto choca con su carácter («Aquí no se fía») | Sistemas §3.3, §3.9, §4.5, §4.6 y §6.5 (icono de `se_ve_mejor_asi`: «Lápiz de Reme sobre una lámina»); UX P09 y §9 (evento `RefuerzoReme`); hoja de ruta H2 |
-| K08 | Pistas sin dinero | Reme presta (temario §4.2) frente a «el Tuerto te lo apunta» con deuda (UX D2, P21, evento `DeudaTuerto`) frente a comisión sobre la rueda (sistemas §3.9, D5) | **Comisión sobre el botín de la rueda.** No hay deuda ni préstamo. «Aquí no se fía, colega» solo en el mercado de cosméticos | Nada didáctico puede quedar bloqueado por dinero y no hace falta ninguna deuda | Temario §4.2; UX D2, P21 y §9 (quitar `DeudaTuerto`); dirección §2.7 («Cuarenta monedas») |
+| K08 | Pistas sin dinero | Reme presta (temario §4.2) frente a «el Tuerto te lo apunta» con deuda (UX D2, P21, evento `DeudaTuerto`) frente a comisión sobre la rueda (sistemas §3.9, DS5) | **Comisión sobre el botín de la rueda.** No hay deuda ni préstamo. «Aquí no se fía, colega» solo en el mercado de cosméticos | Nada didáctico puede quedar bloqueado por dinero y no hace falta ninguna deuda | Temario §4.2; UX D2, P21 y §9 (quitar `DeudaTuerto`); dirección §2.7 («Cuarenta monedas») |
 | K09 | «Cámara» con dos significados | Cámara opcional de un distrito (sistemas §1.2, §1.3, §3.11; motor §0.1 y §8.1) frente a la cámara del Banco Central (dirección, sistemas §4.3) | La caja opcional se llama **caja blindada** [canon]; «cámara» queda para el Banco | Un nombre por cosa (UX U10) | Sistemas §1.2, §1.3, §3.11 tablas A y D, §6; motor §0.1 y §8.1 |
 | K10 | Las dos partes del Archivo Municipal | «Ala de consulta» y «ala de mapas» (sistemas §1.2; motor §0.2) frente a «Ventanillas de consulta» y «Sala de recortes» (hoja de ruta C02) frente a `p06a` y `p06b` «sala de lectura» (arte §1.2 y F06b) | **Sala «Ventanillas de consulta»** (`p06a`, cap. 6) y **«Sala de recortes»** (`p06b`, cap. 7) | «Recorte» nombra el concepto (*slice*: un trozo de algo mayor) y existe en un archivo (recortes de prensa); `p06a/p06b` ya es el identificador del arte | Sistemas §1.2, §4.3, §6.4; motor §0.2 y campo `ala` del esquema (pasa a `sala`); arte F06b; hoja de ruta §3.0.1 |
 | K11 | «Rayos X» con dos sentidos | Pista del Tuerto frente a «Ver cómo está hecho (rayos X)» (arquitectura §2.4 y §4.1) | Rayos X solo es la pista; el modo de código se llama **«Ver cómo está hecho»** | Hoja de ruta C23 y UX D12 | Arquitectura §2.4, §4.1 y §4.12 |
-| K12 | Pañuelos al empezar | Color libre (dirección §2.6) frente a 6 colores (UX P03) frente a 4 lisos (sistemas D16) | **4 lisos gratis**: Latón (por defecto), Granate, Azul telégrafo y Cardenillo [canon: colores]; los demás, por rango o en el mercado | La economía del catálogo está hecha con 4 (sistemas §3.11 tabla F) | UX P03 (quitar Marfil y Herrumbre del primer arranque); sistemas §9.6 («Liso verde» pasa a «Latón») |
+| K12 | Pañuelos al empezar | Color libre (dirección §2.6) frente a 6 colores (UX P03) frente a 4 lisos (sistemas DS16) | **4 lisos gratis**: Latón (por defecto), Granate, Azul telégrafo y Cardenillo [canon: colores]; los demás, por rango o en el mercado | La economía del catálogo está hecha con 4 (sistemas §3.11 tabla F) | UX P03 (quitar Marfil y Herrumbre del primer arranque); sistemas §9.6 («Liso verde» pasa a «Latón») |
 | K13 | Longitud del alias | 20 (UX P03) frente a 24 (sistemas §9.6) | **1 a 20 caracteres** | Cabe en las placas y casilleros que diseña UX | Sistemas §9.6 |
 | K14 | Nombre de la mini-lección | «Briefing del Jefe» (dirección §4.3.3; hoja de ruta P05; maqueta del plano) frente a «El plan del Jefe» (UX D10) | **El plan del Jefe** | Lenguaje llano para quien empieza | Dirección §4.3.3; sistemas (texto); maqueta `plano.html` («Leer el briefing otra vez») |
 | K15 | Pantallas de consulta | `/expediente` con logros y repaso y `/archivo` (arquitectura §4.1); «La ficha del ladrón» (temario §7.2); Códex | **Expediente** (Resumen y Diario) y **Cuaderno**; Llavero, Insignias y Repaso con ruta propia | UX §1.2 y §2.2 | Arquitectura §4.1; temario §7.2 |
@@ -1401,11 +1424,11 @@ rutas (K27), las insignias (K47), el instalador (K71) y la progresión (K35 a K3
 |---|---|---|---|---|---|
 | K21 | Distritos frente a capítulos | Prólogo + 15 distritos + Banco (dirección §2.2) frente a 17 capítulos 0-16 (temario §0 D1); hoja de ruta D4 dejaba la opción de 16 distritos | **Paradas 0 a 15 + ★, 15 pestillos.** La parada 6 tiene dos salas (`p06a`, `p06b`) y un pestillo. Tabla c.1 | Conserva el plano, la puerta T01 y los 15 pestillos; el temario no pierde contenido | Hoja de ruta D4 (cerrar), R33 |
 | K22 | Capítulos del Libro de las paradas 0 y 3 | Parada 0 = Libro 1 y 2; parada 3 = 3.3 y 3.4 (dirección §2.2) frente a parada 0 = 1 y 3.4; parada 3 = 3.3 (temario §3.1, motor §0.2) | **Temario**: los comentarios (3.4) van en la parada 0; el juego del cap. 2 se juega en la 0 y se programa en la 4 | Manda el temario en el corte pedagógico (temario §0, nota de coordinación) | Dirección §2.2; sistemas §1.2 |
-| K23 | Ruedas por caja | 4 a 6 (sistemas S1; motor D1) frente a 6 a 10 (UX U2; «Rueda 3 de 8» en UX §1.2, §2.2, P06, P08, P14, P23 y wireframes móviles) | **4 a 6** | Sesiones cortas para principiantes; la economía y los tiempos están calculados con 4 a 6; la maqueta usa 4 | UX U2, §1.2, §2.2 (títulos), P06, P08, P14, P23, §3.33 y C03 (ejemplos «de 8» pasan a «de 5»); temario §1.2 («6 a 10 cerraduras») |
-| K24 | Contador de cajas | «Caja 2 de 3», sin contar la caja del distrito (sistemas §1.3, D7) frente a «2 de 4 cajas» (dirección §4.3.2; maquetas §3.4 y §4.2) | **«Caja 2 de 4»**: cuenta la caja del distrito; la caja blindada aparte | La caja del distrito es obligatoria para el pestillo: el denominador tiene que decir cuánto falta de verdad | Sistemas §1.3 y D7 |
+| K23 | Ruedas por caja | 4 a 6 (sistemas SJ1; motor D1) frente a 6 a 10 (UX U2; «Rueda 3 de 8» en UX §1.2, §2.2, P06, P08, P14, P23 y wireframes móviles) | **4 a 6** | Sesiones cortas para principiantes; la economía y los tiempos están calculados con 4 a 6; la maqueta usa 4 | UX U2, §1.2, §2.2 (títulos), P06, P08, P14, P23, §3.33 y C03 (ejemplos «de 8» pasan a «de 5»); temario §1.2 («6 a 10 cerraduras») |
+| K24 | Contador de cajas | «Caja 2 de 3», sin contar la caja del distrito (sistemas §1.3, DS7) frente a «2 de 4 cajas» (dirección §4.3.2; maquetas §3.4 y §4.2) | **«Caja 2 de 4»**: cuenta la caja del distrito; la caja blindada aparte | La caja del distrito es obligatoria para el pestillo: el denominador tiene que decir cuánto falta de verdad | Sistemas §1.3 y DS7 |
 | K25 | Número de retos | 555 en la tabla del temario frente a «≈ 575» en su texto (temario §3.1 y §10) frente a «unas 600 variantes» (sistemas §1.2) | **555 retos + 17 cajas del distrito + 6 fases = 578 piezas** (con K97, 557 y 580: d.1) | Es lo que suman las tablas; las ruedas intercaladas explican por qué 555 alcanzan para 298 ranuras | Temario §3.1 (nota) y §10; hoja de ruta §0; sistemas §1.2 |
 | K26 | Catálogo e identificadores de pantallas | 22 pantallas con su propia numeración (hoja de ruta §0 y §3.0.2) frente a 32 (UX §3) | **Los identificadores de UX** y cuatro nuevas (P33 a P36), más P08.17 a P08.19. Tabla b.8 | UX manda en pantallas | Hoja de ruta §0, §3.0.2, §3.2, §3.3, §3.4 y criterios A4 y A9 (renumerar) |
-| K27 | Rutas | `/ciudad`, `/nivel/[id]`, `/archivo` (arquitectura §4.1); `/plano`, `/distrito/[id]`, `/llavero` (UX D7, §2.2); `/expediente/llavero`, `/mercado`, `/trastienda`, `/golpe-del-dia`, `/practica/[concepto]`, `/contrarreloj`, `/clasico` (sistemas §4.7, D15); `/expediente/llavero`, `/escritorio`, `/final` (hoja de ruta §3.0.2) | **Tabla b.8**: UX §2.2 más las rutas de modos de sistemas, `/escritorio` de la hoja de ruta y `/banco` para el final | En la web las rutas se ven y se comparten: deben decir lo mismo que la pantalla | Arquitectura §4.1; hoja de ruta §3.0.2 y §12.6; sistemas §4.7 y D15 |
+| K27 | Rutas | `/ciudad`, `/nivel/[id]`, `/archivo` (arquitectura §4.1); `/plano`, `/distrito/[id]`, `/llavero` (UX D7, §2.2); `/expediente/llavero`, `/mercado`, `/trastienda`, `/golpe-del-dia`, `/practica/[concepto]`, `/contrarreloj`, `/clasico` (sistemas §4.7, DS15); `/expediente/llavero`, `/escritorio`, `/final` (hoja de ruta §3.0.2) | **Tabla b.8**: UX §2.2 más las rutas de modos de sistemas, `/escritorio` de la hoja de ruta y `/banco` para el final | En la web las rutas se ven y se comparten: deben decir lo mismo que la pantalla | Arquitectura §4.1; hoja de ruta §3.0.2 y §12.6; sistemas §4.7 y DS15 |
 | K28 | Láminas y guiones | 20 láminas (hoja de ruta) frente a 69 guiones (motor) | **Las dos cifras valen**: una lámina es un tema visual; un guion, su uso con un programa concreto | No es contradicción, sino dos unidades | Ninguno (se aclara aquí) |
 | K29 | Ámbito del MVP | Paradas 0-2 (hoja de ruta D6 y §12.4) frente a 0-6 (temario §10; sistemas §13; motor §8.4) | **Paradas 0 a 2**, la opción (a) de U03, que decidiste el 16-12-2026 [usuario U03]. Las paradas 0-6 son la **alfa** (H2) | Es una decisión de calendario, no de diseño | Sistemas §13 (fila «MVP (paradas 0 a 6)» pasa a «Alfa»); motor §8.4 |
 
@@ -1414,22 +1437,22 @@ rutas (K27), las insignias (K47), el instalador (K71) y la progresión (K35 a K3
 | # | Conflicto | Opciones (dónde) | Decisión | Motivo | Ajustar en |
 |---|---|---|---|---|---|
 | K30 | Qué hace el silenciador y cuánto cuesta | Segundo intento al −50 % que cuenta como acierto con 2 pistas (temario §4.2); 20 monedas y «Volver a intentarlo» sin revelar la respuesta (UX P21 y P09); «un intento extra sin alarma» (dirección §2.6 y §9.4); 30 monedas, absorbe el piloto y la rueda vuelve con otra variante (sistemas §3.10) | **Sistemas**: 30 monedas, hasta 3, se pone antes de probar, evita el piloto, la rueda vuelve con otra variante, fallo normal para el dominio | Un segundo intento con la misma pregunta permite adivinar por descarte (sistemas §3.7) | Temario §4.2 y §6.3 (comentario de `ConPistas`); UX P09 (fila «Fallo con silenciador») y P21; dirección §2.6 y §9.4 |
-| K31 | ¿Las pistas eliminan opciones? | Rayos X tacha un distractor y la chuleta deja dos (temario §4.2 y T01, T07, T12; UX P21; motor 9.4) frente a «ninguna pista elimina opciones» (sistemas §3.7 medida 7, D3) | **Ninguna pista elimina opciones** | Eliminar opciones convierte la pista en una ayuda para adivinar | Temario §4.2 y §4.3 (línea «Pistas» de cada tipo, que pasa a la tabla de sistemas §3.9); UX P21; motor 9.4 |
+| K31 | ¿Las pistas eliminan opciones? | Rayos X tacha un distractor y la chuleta deja dos (temario §4.2 y T01, T07, T12; UX P21; motor 9.4) frente a «ninguna pista elimina opciones» (sistemas §3.7 medida 7, DS3) | **Ninguna pista elimina opciones** | Eliminar opciones convierte la pista en una ayuda para adivinar | Temario §4.2 y §4.3 (línea «Pistas» de cada tipo, que pasa a la tabla de sistemas §3.9); UX P21; motor 9.4 |
 | K32 | El remate de la chuleta | Remate plegado; desplegarlo es rendirse (temario §4.2, apéndice A) | **No hay remate.** Quien quiere ver la solución usa «No lo sé todavía» | Ya existe una salida honesta sin piloto; dos salidas iguales confunden | Temario §4.2 y apéndice A (`remate`); motor §1.9 |
 | K33 | Precio de las pistas | Porcentaje del botín de la rueda (temario, sistemas) frente a monedas fijas (dirección §2.7; UX P21: 10, 20 y 30) | **Porcentaje de la rueda** según la dificultad (d.5), **mostrado también en monedas** | Nunca bloquea; la interfaz enseña la cifra concreta | UX P21 y §9; dirección §2.7 |
 | K34 | El «casi» de «¿Compila?» | Acierto con una pista (temario T03; maquetas D2) frente a fallo sin piloto al 60 % (sistemas §3.5) | **Sistemas** | Lo que se evalúa es el porqué; contar como acierto el primer paso premia una apuesta al 50 % | Temario T03; maquetas §11 D2 |
-| K35 | Algoritmo de repaso | Leitner de 6 cajas sin ajustes (temario §6.2 y §6.3) frente a Leitner con 3 ajustes (sistemas §4.7, D2 y apéndice A) | **Sistemas apéndice A** (d.8) | Espaciado real, aprendizaje honesto y «sin perder progreso»; las pruebas del temario siguen pasando | Temario §6.2 y §6.3 (remitir al apéndice A de sistemas); hoja de ruta H2 («se porta la implementación del temario» pasa a «la de sistemas») |
-| K36 | Rachas | Racha flexible con comodín (temario §1.1, §6.4, §10) frente a «noches seguidas» como dato (hoja de ruta C19, D17, §12.14; ajuste «Mostrar la racha» de UX §7.1) frente a sin rachas (sistemas D1; dirección §1.3) | **Sin rachas.** Solo «noches trabajadas», un total que nunca baja | Anti-pilar de la dirección: nada de rachas que culpabilizan. Un dato de días seguidos sigue siendo una racha | Temario §1.1, §6.4 y §10; hoja de ruta C19, D17 (cerrar) y §12.14; UX §7.1 |
-| K37 | Modo para expertos | Modo «Leyenda»: sin pistas, botín doble (temario §1.1; UX §7.1) | **Dificultad Maestro**: pistas más caras, botín ×1,5 | No se quita nunca la ayuda didáctica; ×2 desequilibra la economía (sistemas D4) | Temario §1.1; UX §7.1 |
+| K35 | Algoritmo de repaso | Leitner de 6 cajas sin ajustes (temario §6.2 y §6.3) frente a Leitner con 3 ajustes (sistemas §4.7, DS2 y apéndice A) | **Sistemas apéndice A** (d.8) | Espaciado real, aprendizaje honesto y «sin perder progreso»; las pruebas del temario siguen pasando | Temario §6.2 y §6.3 (remitir al apéndice A de sistemas); hoja de ruta H2 («se porta la implementación del temario» pasa a «la de sistemas») |
+| K36 | Rachas | Racha flexible con comodín (temario §1.1, §6.4, §10) frente a «noches seguidas» como dato (hoja de ruta C19, D17, §12.14; ajuste «Mostrar la racha» de UX §7.1) frente a sin rachas (sistemas DS1; dirección §1.3) | **Sin rachas.** Solo «noches trabajadas», un total que nunca baja | Anti-pilar de la dirección: nada de rachas que culpabilizan. Un dato de días seguidos sigue siendo una racha | Temario §1.1, §6.4 y §10; hoja de ruta C19, D17 (cerrar) y §12.14; UX §7.1 |
+| K37 | Modo para expertos | Modo «Leyenda»: sin pistas, botín doble (temario §1.1; UX §7.1) | **Dificultad Maestro**: pistas más caras, botín ×1,5 | No se quita nunca la ayuda didáctica; ×2 desequilibra la economía (sistemas DS4) | Temario §1.1; UX §7.1 |
 | K38 | Rango por distrito | Bronce, plata y oro por capítulo (temario §7.1); aprendiz, oficial y maestro (UX P06); metales de las insignias (hoja de ruta C20) | **No hay rango por distrito.** Su papel lo cumple el **pestillo dorado** (todas las llaves del distrito pulidas alguna vez). La rúbrica del Banco Central usa **latón, plata y pan de oro** [canon] | Menos escalas que aprender; los metales ya significan algo | Temario §7.1 y §7.5; UX P06; hoja de ruta C20, §3.5 (v0.6) y NR13; sistemas `trabajo_de_orfebre` («oro» pasa a «pan de oro») |
 | K39 | Rangos globales | Propuesta de 4 rangos (UX §9) frente a 12 (sistemas §4.2) | **Los 12 de sistemas** (d.7) | Sistemas manda en progresión | UX §9 |
 | K40 | Prueba de acceso y prueba de salida | 6-8 retos con ≥ 85 % y «prueba de salida» de 8 retos (temario §7.1) frente a 8 retos con 7 aciertos (sistemas §4.4) | **Sistemas.** No hay prueba de salida: la caja del distrito es la evaluación final del distrito | Una sola regla, sin exámenes repetidos | Temario §7.1 |
 | K41 | Respuesta desconocida en un hueco | Fallo para el repaso (temario T04) frente a intento neutro y el siguiente acierto cuenta como `ConPistas(3)` (motor 9.8) | **Motor 9.8** | Una respuesta que la web no puede compilar puede ser válida; contarla como fallo castiga a quien sabe más | Temario T04 y T06 |
 | K42 | Validación del taller | `cargo test` con 60 s y 10 s (temario T13) frente a `rustc` directo hacia `wasm32-wasip1` y wasmtime (arquitectura §5.1) | **Arquitectura.** Límites de d.17, calibrados en S2. Los mensajes dicen el límite real (el «10 segundos» de dirección §9.4 se actualiza) | La seguridad la decide la arquitectura | Temario T13; dirección §9.4 (error «El código tarda demasiado»); hoja de ruta B4 |
 | K43 | Fase 6 del proyecto final | Tu programa como subproceso nativo (temario §7.5) frente a módulo WASM con entrada y salida por tuberías (hoja de ruta C10) | **Módulo WASM con tuberías**; la fase 5 recibe solo una carpeta temporal y una variable de entorno fijada por el arnés | Sandbox del taller; se confirma en el spike S10 | Temario §7.5 |
-| K44 | Insignia «Sin óxido» | Todas las llaves sin óxido 7 días (dirección §9.4) frente a un instante sin óxido con ≥ 30 llaves (sistemas D13) | **Sistemas** | Siete días seguidos es una racha encubierta | Dirección §9.4 |
-| K45 | Repaso con alarmas | «Calor policial» y «alarma silenciosa» (temario §3.13) | **El repaso nunca tiene alarmas**; esa recompensa es un trofeo | Recordar con poca presión rinde más (sistemas D6) | Temario §3.13 |
-| K46 | Salir a mitad de una caja | «Esta caja empezará de nuevo» (dirección §9.4) frente a se conservan las ruedas (sistemas D8; UX D4) | **Se conserva todo**: «Esta caja te esperará como la dejaste». Sin confirmación por defecto | Salir no debe costar nada; se guarda tras cada rueda | Dirección §9.4 |
+| K44 | Insignia «Sin óxido» | Todas las llaves sin óxido 7 días (dirección §9.4) frente a un instante sin óxido con ≥ 30 llaves (sistemas DS13) | **Sistemas** | Siete días seguidos es una racha encubierta | Dirección §9.4 |
+| K45 | Repaso con alarmas | «Calor policial» y «alarma silenciosa» (temario §3.13) | **El repaso nunca tiene alarmas**; esa recompensa es un trofeo | Recordar con poca presión rinde más (sistemas DS6) | Temario §3.13 |
+| K46 | Salir a mitad de una caja | «Esta caja empezará de nuevo» (dirección §9.4) frente a se conservan las ruedas (sistemas DS8; UX D4) | **Se conserva todo**: «Esta caja te esperará como la dejaste». Sin confirmación por defecto | Salir no debe costar nada; se guarda tras cada rueda | Dirección §9.4 |
 
 ### e.4 Progreso, insignias y partidas
 
@@ -1442,7 +1465,7 @@ rutas (K27), las insignias (K47), el instalador (K71) y la progresión (K35 a K3
 | K51 | Atributo del modo de color | `data-tema` (arquitectura §4.7; UX §7.1; maquetas §2.2 y D1) frente a `data-modo` (dirección §4.10; hoja de ruta C14, A8 y §12.7); además `aspecto.tema` para los esmaltes alternativos (sistemas §9.1) | **`data-tema="noche|dia"`** para el modo de color; los esmaltes alternativos usan **`data-esmalte`** y la clave `aspecto.esmalte` [canon] | Arquitectura manda en el mecanismo y las maquetas ya lo implementan; así «tema» no significa dos cosas | Dirección §4.10 (CSS); hoja de ruta C14, A8 y §12.7; sistemas §9.1 y el JSON de ejemplo |
 | K52 | Valores de `data-movimiento` | `completo|reducido|ninguno` (arquitectura §4.7; UX §7.1; sistemas §9.3; maquetas §2.2) frente a `completas|reducidas|minimas` (hoja de ruta C14 y §12.7) | **`completo|reducido|ninguno`**; en pantalla se rotulan **Completas, Reducidas, Mínimas** | Cuatro secciones y las maquetas coinciden (maquetas D9) | Hoja de ruta C14 y §12.7 |
 | K53 | Tamaño del texto | 90 a 150 % (dirección §4.2.1; maqueta de ajustes); 0,875 a 2,0 (arquitectura §4.7); 90 a 200 % de 10 en 10 (sistemas §9.2); 90 a 200 % en 7 pasos (UX D6) | **90, 100, 110, 125, 150, 175 y 200 %**; `--escala-texto` de 0,9 a 2,0 | WCAG 1.4.4 pide 200 %; siete pasos se manejan mejor con un regulador | Dirección §4.2.1; arquitectura §4.7; sistemas §9.2; `ajustes.html`; maquetas §2.2 |
-| K54 | Opciones del modo de color | «Automático, Noche, Día» (dirección §4.3.6; maqueta de ajustes) frente a «Como el sistema, Noche, Día» (UX D11) frente a «Como el sistema, Según la hora, Noche, Día» (sistemas D14) | **Como el sistema, Según la hora, Noche, Día** | «Automático» puede entenderse como «según la hora»; el usuario pidió modo noche y día, y el horario lo cubre | Dirección §4.3.6; UX §7.1 y P03; `ajustes.html` |
+| K54 | Opciones del modo de color | «Automático, Noche, Día» (dirección §4.3.6; maqueta de ajustes) frente a «Como el sistema, Noche, Día» (UX D11) frente a «Como el sistema, Según la hora, Noche, Día» (sistemas DS14) | **Como el sistema, Según la hora, Noche, Día** | «Automático» puede entenderse como «según la hora»; el usuario pidió modo noche y día, y el horario lo cubre | Dirección §4.3.6; UX §7.1 y P03; `ajustes.html` |
 | K55 | Verbos de los botones | «Guardar y volver al plano» (dirección §9.1 y §9.4; sistemas §2.2) frente a «Volver al plano» (UX D5); «Siguiente caja» para el siguiente reto (dirección §9.4) y «Siguiente cerradura» (temario §1.3) frente a «Siguiente rueda» (UX); «Ver por qué» (dirección §9.4; sistemas §3.4) frente a «Ver la lámina paso a paso» (UX §1.2; maquetas §5.3); «Comprobar respuesta» (temario §1.5) frente a «Probar combinación»; «Girar la manivela» en la lámina (dirección §6.4; `lamina-ownership.html`) frente a «Paso adelante» (UX D1); «Montar el silenciador» (sistemas) frente a «Poner el silenciador» (UX); «Escuchar la cerradura» (sistemas) frente a «Usar el estetoscopio» (UX, temario) | **Tabla b.9** | Un verbo por acción y el botón dice lo que hace (dirección §9.2, regla 4) | Dirección §6.4, §9.1, §9.4; temario §1.3 y §1.5; sistemas §2.2, §3.4, §3.9, §3.10; `lamina-ownership.html` (botón «Girar la manivela» y ayuda de teclado); `reto-compila.html` («Volver a intentarlo» tras fallar pasa a «Siguiente rueda»); `portada.html` |
 | K56 | Confirmación al salir | Ver K46 | Sin confirmación por defecto; con una combinación elegida y sin probar, se pregunta (UX P27-2) | Salir no pierde nada | Dirección §9.4 |
 | K57 | Atajos | `A` repite la animación (temario §1.7; sistemas §9.10) frente a `L` (UX D13); `M` silencia (UX §2.5) frente a `M` abre el mensaje original (sistemas §9.10) | **`L`** para la lámina; **`M`** silencia; **`O`** abre el mensaje original [canon] | Una tecla, una acción en todo el juego | Temario §1.7; sistemas §9.10 |
@@ -1469,7 +1492,7 @@ rutas (K27), las insignias (K47), el instalador (K71) y la progresión (K35 a K3
 | K73 | «Bóveda» en el código | `boveda`, `/nivel/[id]/boveda`, `BovedaAbierta` (arquitectura §4.1 y §4.3); «bóveda» en el texto del motor | **`caja_distrito`** y `CajaDistritoAbierta` en el código; «caja del distrito» en los documentos [canon] | Aún no hay código: el cambio no cuesta nada y quien aprende lee el mismo nombre en la pantalla y en el código | Arquitectura §4.1 y §4.3; motor §0.1, §1.14, §8.1 y §8.3; UX §1.2 |
 | K74 | Formato del contenido | `contenido/niveles/05-propiedad/nivel.toml` (arquitectura §3.4 y §4.6); formato TOML del temario (apéndice A) | **`contenido/distritos/05-el-puerto/distrito.toml`** con cajas, ranuras y variantes, y el esquema del motor (motor §1 y 9.1, 9.2) | Motor manda en el formato | Arquitectura §3.4 y §4.6; temario apéndice A (remitir al motor) |
 | K75 | Arte: dial, apertura, audio, color y día | Dial de 36 posiciones en sprites, apertura de 48 fotogramas en hojas, MP3, subtítulos en `aria-live`, día con contorno de plano técnico (arquitectura §4.10); vista «Standard» (dirección §7.2); nombres `herrumbre_...` (dirección §7.3) | **Desviaciones 1 a 9 de arte §10**: dial SVG sobre una capa sin dial, 24 fotogramas sueltos, Opus en WebM con AAC de respaldo, subtítulos como banda visual, día con la misma escena y luz de taller, AgX, nombres con *hash*, fondos de 1280 × 720 | Están medidas en este equipo (arte §12) | Arquitectura §4.10; dirección §7.2 y §7.3 |
-| K76 | Guardado | `logros: BTreeSet`, caja de repaso por reto, `despachar(accion)` (arquitectura §4.3 y §4.4); una sola clave `partida` (arquitectura §4.5) | **Sistemas D12 y UX D8**: `logros: BTreeMap` con fecha y lugar, dominio por concepto, `despachar(accion, ahora)`, varias partidas | Las insignias muestran fecha y lugar; el núcleo no debe leer el reloj | Arquitectura §4.3, §4.4 y §4.5 |
+| K76 | Guardado | `logros: BTreeSet`, caja de repaso por reto, `despachar(accion)` (arquitectura §4.3 y §4.4); una sola clave `partida` (arquitectura §4.5) | **Sistemas DS12 y UX D8**: `logros: BTreeMap` con fecha y lugar, dominio por concepto, `despachar(accion, ahora)`, varias partidas | Las insignias muestran fecha y lugar; el núcleo no debe leer el reloj | Arquitectura §4.3, §4.4 y §4.5 |
 | K77 | Fondos y personajes del MVP | F00, F01 y F05 (dirección §7.5; arte §2.9) frente a F00, F01 y F02, con Montero y el Palanca en el MVP (hoja de ruta §12.5) | **F00, F01 y F02**, porque el MVP son las paradas 0 a 2 [usuario U03, decidida el 16-12-2026]; Montero y el Palanca con 2 expresiones | Lo que se construye en H1 manda | Arte §2.9 (F02 pasa a MVP; F05 a la alfa) y §2.6 (P05 y P06 al MVP) |
 | K78 | Secciones que «no existen» | La hoja de ruta remite a una «sección de mecánicas» o «de progreso» pendiente (C20, §3.3 H1, R35, NR06, §8.8 puente B); arte remite a la «sección de progreso» (§2.7, §11.4); dirección, a la «sección de mecánicas» (§1.3, §2.6, §10.2) | **Ya existen**: `sistemas-de-juego.md` cubre mecánicas, economía, rangos, progreso e insignias | Se escribieron antes de que llegara sistemas | Hoja de ruta C20, §3.3, R35 (cerrar), NR06 y §8.8; arte §2.7 y §11.4; dirección §1.3, §2.6 y §10.2 |
 | K79 | Telemetría y cuentas | «En la cuenta si existe» y telemetría opcional (temario §6.1, §7.3 y §10) frente a sin cuentas ni analítica (arquitectura; hoja de ruta C12) | **Sin cuentas en la v1.** U04 decidida **(b)** el 16-12-2026 [usuario U04]: datos de uso anónimos opcionales, apagados por defecto, sin identificadores persistentes y sin texto libre, enviados a un Worker aparte con una base D1; la partida sigue guardándose solo en el equipo y los datos de uso nunca la restauran ni la sincronizan (plan 6.11.6) | Es una decisión de privacidad del usuario | Temario §6.1 («o en la cuenta si existe»); plan 3.13.1 y 6.11.6 |
@@ -1486,7 +1509,7 @@ conflicto.
 | `secciones/pedagogia-temario.md` | «Con polvo» por óxido (K06). «1 a 3 ganzúas» por palabras (K17). Modo Leyenda (K37). «Golpe» y «cerradura» como unidad (K20, K23). Copia de §1.3 y §1.5: «Probar combinación», «Siguiente rueda», «Ver la lámina paso a paso» (K55). §1.7: atajo `L` (K57). §4.2 y §4.3: pistas sin eliminar opciones, sin remate, silenciador, sin préstamo de Reme (K30-K33, K08). T03: «casi» (K34). T04: respuesta desconocida (K41). T13: taller (K42). §6.2-§6.4: Leitner de sistemas y sin racha (K35, K36). §6.6: refuerzo de Reme, se mantiene. §7.1: sin rango por capítulo ni prueba de salida (K38, K40). §7.5: fase 6 en WASM, rúbrica y diploma (K43, K38, K80). §3.1 y §10: 557 retos (K25 y K97). §3.13: sin calor policial (K45). §6.1: sin cuentas (K79). Apéndice A: formato del motor, sin «almacén» ni `remate` (K05, K32, K74) |
 | `secciones/sistemas-de-juego.md` | «Cámara opcional» por «caja blindada» (K09). «Ala» por «sala» y sus nombres (K10). «Caja 2 de 3» por «Caja 2 de 4» (K24). Refuerzo de Reme (K07). «Escuchar la cerradura» como nombre de nivel pasa a «Estetoscopio»; «Montar» pasa a «Poner» (K55). «Guardar y volver al plano» (K55). §4.7 y §7.2: ruta `/llavero` y 148 conceptos (K67, d.1). §6: `carpeta_de_laminas`, icono de `se_ve_mejor_asi`, «pan de oro» en `trabajo_de_orfebre` (K18, K07, K38). §9: estructura de Ajustes, `aspecto.esmalte`, tamaño en 7 pasos, alias 20, partidas 6, pañuelo Latón (K51, K53, K65, K13, K70, K12). §9.10: atajos `L` y `O` (K57). §13: insignias por hito y «alfa» en vez de «MVP (paradas 0 a 6)» (K29, K47) |
 | `secciones/ux-pantallas-y-componentes.md` | U2 y todos los «de 8» por 4-6 (K23). D2, P21 y §9: sin deuda; precios en % y monedas; silenciador de sistemas; sin eliminar opciones; P21 renombrada (K08, K30, K31, K33, K68). P09: refuerzo de Reme y fila del silenciador (K07, K30). P06: sin rango del distrito; «Practicar sin alarma» con el efecto de sistemas §5.3 (K38). P18: estuche (K16). §1.2: columnas «Equivale a» sin «Perito» (K01). §7.1 y P22: secciones de Ajustes, sin Modo leyenda ni racha, subtítulos Sí, daltonismo, mensaje original, Atkinson Next, modo de color con «Según la hora» (K36, K37, K50, K54, K61, K62, K64, K65). P03: 4 pañuelos (K12). §9: rangos de sistemas (K39); eventos sin `DeudaTuerto` y con `RefuerzoReme`. Añadir fichas de P33 a P36 y P08.17 a P08.19 (b.8) |
-| `secciones/arquitectura-decision.md` | §2.4, §4.1 y §4.12: «Ver cómo está hecho» sin apodo (K11). §4.1: rutas de b.8 y `caja_distrito` (K27, K73). §4.3-§4.5: guardado de sistemas D12 y varias partidas (K76). §4.7: paleta, tipografías, `--escala-texto` 0,9-2,0, tokens `--mem-*` (K49, K50, K53, K72). §4.10: arte (K75) y apertura de 2,6 s (K59). §4.11 y R9: instalador de 60 MB (K71). §3.4 y §4.6: carpeta `distritos/` (K74) |
+| `secciones/arquitectura-decision.md` | §2.4, §4.1 y §4.12: «Ver cómo está hecho» sin apodo (K11). §4.1: rutas de b.8 y `caja_distrito` (K27, K73). §4.3-§4.5: guardado de sistemas DS12 y varias partidas (K76). §4.7: paleta, tipografías, `--escala-texto` 0,9-2,0, tokens `--mem-*` (K49, K50, K53, K72). §4.10: arte (K75) y apertura de 2,6 s (K59). §4.11 y R9: instalador de 60 MB (K71). §3.4 y §4.6: carpeta `distritos/` (K74) |
 | `secciones/motor-de-retos-y-contenido.md` | §0.1 y §8: «bóveda» por «caja del distrito» y «cámara» por «caja blindada» (K73, K09). §0.2 y §1.4: campo `sala` en vez de `ala` (K10). 9.4: la chuleta no descarta opciones (K31). §1.9: sin `remate` (K32). §1.12: tipo `leer_ficha` (K19). §8.1: 118 insignias (K47). 9.3: el temario ya usa «Escribano» (K01) |
 | `secciones/arte-y-audio-produccion.md` | §1.2 y §11.1-§11.2: nombres resueltos (K01-K04). IC24 y IC25 sin alternativas (K02). P04 sin «o el Perito» (K01). U14: tallas y óxidos (K66). I01 y §2.7: 12 en el MVP y 118 en la 1.0 (K47). §2.9: F02 al MVP, F05 a la alfa; F06b «Sala de recortes» (K77, K10). §2.6: Palanca y Montero en el MVP (K77). §6.5, AR9, §10.10 y §11.3: 60 MB (K71) |
 | `secciones/hoja-de-ruta.md` | §0: pantallas (32 + 4), insignias (12 / 40 / 118), 580 piezas (K25, K26, K47 y K97). §2.1: cerrar C01-C05, C14, C19, C20 y C23 según el canon; C02 con salas (K10). §3.0.1: nombres de sala. §3.0.2: identificadores y rutas de UX (K26, K27). §3.2-§3.5: pistas sin ganzúa, refuerzo de Reme, seguridad en palabras, insignias con ids de sistemas (K02, K07, K17, K47). B4 y B5: límites del taller y 60 MB (K42, K71). §9: R15 a 60 MB; cerrar R35 (K71, K78). §10: cerrar D3, D4, D5 y D17 (apartado f.2). §12: puntos 6, 7, 9 y 14 según K27, K51, K52, K02 y K36 |
@@ -1527,7 +1550,7 @@ quedaron **abiertos** (K97 y K103) hasta la tarea FP12 de la Fase P: los cerrast
 | K97 | **Cerrado el 18-12-2026.** Variantes por ranura en el MVP | Regla de 2 variantes (d.1) frente a 15 + 24 + 24 retos (c.2) | **73 retos en el MVP (17 + 28 + 28)**, sin excepciones: 2 retos nuevos en el prólogo y 8 que se adelantan de H2 a H1; el banco pasa a 557 retos y las piezas a 580 [usuario FP12] | Con una sola variante, la rueda fallada vuelve con la misma pregunta y se acierta descartando; la CI y el criterio A2 ya no se contradicen | c.2; d.1; plan 7.4.3 y 7.4.4 |
 | K98 | ¿Las primeras cajas del distrito se escriben en escritorio? | «Escribir desde cero» `J00` (temario) frente a taller desde la parada 3 (d.10) | `J00` a `J02` siempre de montaje; desde `J03`, escritura en escritorio solo con el taller preparado | Nadie debe instalar Rust en el prólogo | b.3; d.2; motor §1.3 |
 | K99 | Presupuesto de la primera pantalla | Partes que suman más que el total (d.17); memoria total menor que sus partes | Primera pantalla = primera rueda del prólogo, ≤ 490 KB repartidos; memoria total ≤ 250 MB | Las cifras tienen que sumar | d.17; arquitectura §4.11 |
-| K100 | El MVP no prueba el juego | Sin mercado ni trastienda; A11 sin «ganas de volver»; SUS 75 frente a 68 | Mercado mínimo y vitrina mínima en H1; «ganas de volver» como criterio; SUS 68 en R1 y 75 desde R3; 21 efectos | «Un buen juego» también se mide | Hoja de ruta §3.3; sistemas §11 |
+| K100 | El MVP no prueba el juego | Sin mercado ni trastienda; A11 sin «ganas de volver»; SUS 75 frente a 68 | Mercado mínimo y estantería mínima de trofeos en H1 (antes «vitrina», K125); «ganas de volver» como criterio; SUS 68 en R1 y 75 desde R3; 21 efectos | «Un buen juego» también se mide | Hoja de ruta §3.3; sistemas §11 |
 | K101 | Confirmaciones contradictorias | «No se puede deshacer» frente a 30 días; tres textos para salir sin probar | P27-1 promete los 30 días; «No se puede deshacer» solo al vaciar las borradas; P27-2 es el único texto de salida (la pausa avisa en línea) | Prometer cosas distintas rompe la confianza | UX P27; dirección §9 |
 | K102 | Títulos e insignias en masculino genérico | «Amigo del Escribano», «Estabas seguro»... | Forma neutra para todo lo que nombra a quien juega; renombres de plan 3.10.4 | El trato por defecto es neutro | Sistemas §6; UX P03 |
 | K103 | **Cerrado el 18-12-2026.** ¿La taquilla cuenta en el prólogo? | Maqueta «3 de 3» frente a taquilla, dos huchas y `J00` | **Cuenta: es la caja 1 de las 4 del prólogo** [usuario FP12]; la placa dice «Caja 1 de 4: La taquilla de la estación» (d.2) [usuario FP13]; `primer_clac` se gana en la taquilla, con la frase «Todos empezamos por la taquilla de la estación» | Una sola regla de contador en todo el juego (K24), sin casos especiales en el núcleo | c.2; d.2; UX P05 y P08; plan 1.10, 1.14.8 y 3.10.5; maqueta del plano |
@@ -1603,6 +1626,50 @@ del reto. Objetivo de C00.7: «Señala dónde falta un `;` en una ficha real».
 **Aviso que queda** [sin verificar]: si `J01` o `J02` usan un reto del banco, como `J00` usa R00.6,
 esa parada necesitaría 29 retos. Se confirma al repartir los retos (plan maestro CO10 y R49).
 
+### e.10 Revisión 1.4 (18-12-2026)
+
+Al ajustar las secciones al canon 1.3 aparecieron contradicciones en el propio canon y entre
+documentos. Esta revisión arregla las que tienen una sola respuesta razonable (K114 a K128, más lo
+que faltaba de K95). Las cinco que pedían una decisión tuya (K129 a K133) las tomaste el mismo
+18-12-2026, todas con la opción A, la recomendada [usuario rev. 1.4]. Ninguna cambia una decisión
+anterior ni las fechas.
+
+**Arreglos.** Cada fila dice dónde se aplicó.
+
+| # | Conflicto | Opciones (dónde) | Decisión | Motivo | Ajustar en |
+|---|---|---|---|---|---|
+| K95 | **Aplicado del todo.** El llavero de escritorio aún decía «3 piden repaso: unos 6 minutos» | Plan 4.9.1 frente a la fórmula de d.12 | «unos 4 minutos» (3 ruedas × 70 s, redondeado hacia arriba) | Los textos de muestra salen de la fórmula | Plan 4.9.1 (hecho) |
+| K114 | `J02` pedía predecir `250u8 + 10` en depuración y en `--release` | Temario §3.6 (`J02`, tabla de errores y lámina L02), sistemas §5.4 (rareza del Escribano), motor §3.3 y hoja de ruta §3.3 frente al plan 2.2.8 y 6.8.3 | Se usa el programa de R02.9: `let mut cerrojos: u8 = 250;` y `cerrojos += 10;`. En depuración se detiene con `attempt to add with overflow`; con `-O` imprime `4`. `250u8 + 10` escrito tal cual no compila, ni con `-O`, por el aviso que deniega `arithmetic_overflow` | Con los dos valores escritos, el Escribano hace la cuenta y no deja compilar: la pregunta no tenía la respuesta que esperaba el reto [verificado con `rustc` 1.100 el 18-12-2026] | Temario §3.6 y §9.1; sistemas §5.4; motor §3.3; hoja de ruta §3.3 (hecho) |
+| K115 | La carpeta del Banco Central | `16-banco-central` (motor §0.2) frente a `parada = "banco"` (K92) y la expresión regular de dos cifras (motor §1.2) | Carpeta **`banco-central`**, sin número; la expresión del `id` de distrito pasa a `^(\d{2}-[a-z0-9-]+\|banco-central)$` | El 16 es de la temporada 2 (c.5): la carpeta no puede ocuparlo | c.1; motor §0.2, §1.2 y §10; plan 6.6.2 (hecho) |
+| K116 | Prefijo de las plantillas | `P05.1`, `P08.17` (motor §1.2 y §1.18; plan 6.6.1 y 6.6.2) frente a las pantallas `P05` y `P08.17` | **`PL05.1`**, con variantes `PL05.1~1` | Un código, un significado (K91) | a.3; motor §1.2, §1.18 y §8; plan 6.6.1 y 6.6.2 (hecho) |
+| K117 | Criterios numerados con `C` | Criterios de la arquitectura `C1` a `C10` (arquitectura §1.1; plan 6.2.1 a 6.2.3) y comunes a cada entrega `C1` a `C8` (hoja de ruta §3.5; plan 7.4.6) frente a los conceptos `C10` | **`CA1` a `CA10`** (arquitectura) y **`CE1` a `CE8`** (entregas) | Ídem | a.3; arquitectura §1.1 a §1.3; hoja de ruta §3.5; plan 6.2, 7.4.6, 7.12 y «Lo que tienes que decidir ya» (hecho) |
+| K118 | Recorridos de extremo a extremo | `R1` a `R24` (plan 7.6.4; hoja de ruta §5.4) frente a las rondas `R0` a `R4` y los riesgos `R10` a `R24` | **`E2E-01` a `E2E-24`**, siempre con dos cifras | «Recorrido R15» y «riesgo R15» eran cosas distintas en la misma tabla | a.3; hoja de ruta (nota de cabecera, §5.4 y §9); plan 6.11.6, 7.4.4, 7.6.4, 7.6.5, 7.7.5, 7.10 y registro de cambios (hecho) |
+| K119 | Listas internas de sistemas sin prefijo propio | Resumen `S1` a `S15` (choca con los *spikes*), desviaciones `D1` a `D16` y fases de prueba `P0` a `P3` y `PA` (sistemas §0, §11.3 y §12) | **`SJ1` a `SJ15`**, **`DS1` a `DS16`** y **`PJ0` a `PJ3`** y **`PJA`**; las citas «sistemas D15» del canon pasan a «sistemas DS15» | Ídem | a.3, b.3, b.8, d.17 y el registro e.1 a e.6; sistemas §0, §11.3 y §12; arquitectura §4.2 y §4.3; plan 6.5.2 y glosario (hecho) |
+| K120 | T13 en la web | Plan 6.6.7: «Web: No» frente a K81 y al resto del plan (2.4, 4.6, 6.6.6) | **Sí, solo «con red», en las paradas 0 a 4** | K81 ya lo decidía; la tabla se quedó atrás | Plan 6.6.7 (hecho) |
+| K121 | El campo `refuerzo` del formato de los retos | Motor §1.10 y plan 6.6.6: frase al acertar, frente al **refuerzo de Reme** (b.5) | El campo pasa a **`al_acertar`** | Es solo un nombre interno: no debe sonar a la ayuda de Reme | Motor §1.10 y su ejemplo de T01; plan 6.6.6 y 6.6.8; temario T01 (hecho) |
+| K122 | «Vidas» para los tiempos de vida | Motor §4.4 y §4.7; plan 6.9.4 y 2 (R14.4) frente a b.6 (*lifetime*, tiempo de vida) y b.10 («Vidas» prohibido) | **«Tiempos de vida»** (*lifetimes*) | Un nombre por cosa; «vidas» es un término prohibido del juego | Motor §4.4 y §4.7; plan 2 (R14.4), 6.9.4 (hecho) |
+| K123 | Arte de la primera pantalla frente a la portada | ≤ 60 KB de arte (d.17, K99) frente a ART-T01 ≤ 110 KB (arte §2.8) | **No chocan**: los 60 KB se miden en el móvil de referencia, que con `srcset` pide la portada a 1x; los 110 KB son el archivo a 2x. Queda medir la 1x en el *spike* de arte | Cifras de cosas distintas; el texto no lo decía | d.17; arte §6.1 y §11; plan 5.12, 5.14.1 y 6.12.1 (hecho) |
+| K124 | El icono de `primer_clac` | «Hucha abierta» (sistemas §6.5) frente a K103 (se gana en la taquilla) | **La taquilla de la estación, con la puerta abierta** | El dibujo tiene que contar lo que pasó | Sistemas §6.5 (hecho) |
+| K125 | «Vitrina» | Prohibida en b.10, frente al estilo de render «vitrina esmaltada», sus archivos y la «vitrina mínima» de trofeos (K100) | Excepción en b.10 para el estilo de render y los nombres de archivo, **nunca en la interfaz**; los trofeos van en la **estantería** de la trastienda (b.4) | La palabra se queda donde no la ve quien juega | b.10, K100; plan, sistemas §13 y hoja de ruta §3.3 (hecho) |
+| K126 | La linterna en el código de los retos | b.10 solo permite la de Montero, frente a la linterna de la mochila de varios retos (`struct Linterna`, `"linterna"`) | Excepción en b.10: **objeto de ambiente en el código de los retos; nunca como pista** | Es atrezo, no una ayuda | b.10 (hecho) |
+| K127 | La hucha (ART-T03) | Prioridad 1.0 (arte §2.8 y §8; dirección §7.5; plan 5.12.3; paquete A304 en H2) frente al prólogo del MVP, que ya tiene huchas, y al plan 5.12, que ya la ponía en el MVP | **La hucha en el MVP** (con la apertura corta de la caja fuerte); la caja del distrito en la alfa; la cámara de banco en la 1.0. A304 pasa a H1-H2 | Lo que se juega en H1 tiene que tener su dibujo | Arte §2.8 y §8; dirección §7.5; hoja de ruta §3.3, §3.4 y §4; plan 5.12.3, 7.4.4, 7.4.5 y 7.5.1 (hecho) |
+| K128 | Las llaves secundarias en el formato de los retos | Motor §1.7 y plan 6.6.6: «el primero es el principal, el que actualiza Leitner» frente a FP13, regla 1 (un acierto sube también las secundarias) | El campo `conceptos` lo dice como FP13; d.8 gana una fila | Tu decisión manda | d.8; motor §1.7; plan 6.6.6 (hecho) |
+
+**Revisado y sin cambios.** Sistemas §10.5 ya usa `EmpezarCaja` y `PonerSilenciador` (b.9, K55) y no
+cita `EmpezarNivel`, `VerAnimacion` ni `MontarSilenciador`: no hacía falta tocarlo.
+
+**Decididas el 18-12-2026** [usuario rev. 1.4]. Las cinco, con la opción A, la recomendada. Las
+opciones y sus motivos están en [`propuestas-fase-p.md`](propuestas-fase-p.md), apartado C; la
+respuesta, en [`decisiones.md`](decisiones.md).
+
+| # | Conflicto | Dónde chocaba | Decisión | Ajustar en |
+|---|---|---|---|---|
+| K129 | Insignias que piden jugar sin pistas | d.11 decía que ninguna lo exige, pero seis lo hacen (`manos_limpias` y `todavia` están en el MVP) | **Las seis se quedan.** Ninguna insignia exige jugar sin pistas **en toda la partida**; seis premian un momento concreto sin ellas | d.11; plan 1.14.8 (hecho; plan 3.10.1 y sistemas §6.1 ya lo decían) |
+| K130 | ¿Un fallo baja también las llaves secundarias? | FP13, regla 1, solo hablaba del acierto | **No las baja de caja, pero adelanta su repaso a mañana**, como en la práctica; lo mismo con «No lo sé todavía» | d.8; sistemas §4.7 y apéndice A (`registrar_secundaria`, 20 pruebas [verificado con `rustc` 1.100]); motor §1.7; plan 2.6, 3.7.2 y 6.6.6 (hecho) |
+| K131 | ¿«No lo sé todavía» cuenta para el refuerzo de Reme? | K86 no lo decía; sistemas apéndice A ya lo contaba | **Sí, cuenta** como uno de los dos fallos seguidos | b.1, b.5 y d.5; sistemas §3.9 y §4.6; temario §6.6; plan 2.4.2, 3.4.5 y glosario (hecho) |
+| K132 | La metáfora del *crate* | «El expediente del Ayuntamiento» (dirección §9.3) frente a la pantalla «Expediente» (P19) | **«El Ayuntamiento entero»**, el edificio, como la lámina L13 (plan 2.7.10): un programa es un edificio con puerta a la calle (`main`); una biblioteca solo atiende en ventanilla | b.6; dirección §9.3; plan, glosario (hecho) |
+| K133 | La palabra «taquilla» con tres sentidos | La taquilla de la estación (caja 1 del prólogo), la de la consigna (montículo, b.6) y R02.6 «La taquilla que no existe» (un hueco de un *array*) | **R02.6 pasa a «El casillero que no existe»**, como los casilleros de la lámina L02; «taquilla» queda para la estación y la consigna | Temario §3.6; plan 2.7.2, con el ancla antigua conservada (hecho) |
+
 ---
 
 ## f) Decisiones que debe tomar el usuario
@@ -1671,5 +1738,7 @@ dependa de ella; la columna derecha indica qué se vería afectado.
    S7, el 25-01-2027, sin bloquear el cierre de la Fase P.
 2. **El 15 de febrero de 2027:** U08, U09, U10, U13 y U16 (K90). **Al empezar H1 (marzo de 2027):**
    U15.
-3. **Más adelante:** U12 tras el spike S10; U17 al empezar H2; U07 al cerrar H2 (K89); U18 en la
+3. **Hecho el 18-12-2026:** las cinco decisiones pequeñas de la revisión 1.4 (K129 a K133), con la
+   opción recomendada [usuario rev. 1.4] (e.10).
+4. **Más adelante:** U12 tras el spike S10; U17 al empezar H2; U07 al cerrar H2 (K89); U18 en la
    v0.6; U14 antes de la v0.5; U11 al cerrar H4; U19 después de la 1.0.

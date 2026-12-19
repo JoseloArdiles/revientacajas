@@ -14,7 +14,8 @@
 > **Identificadores** (canon a.3, K91): las decisiones del usuario pasan de `Dn` a `U01`-`U19`
 > (equivalencias en §10); las tareas de la Fase P, de `Pn` a `FPn`; la gravedad de los defectos, de
 > `P1`-`P4` a `G1`-`G4`; las pantallas usan los identificadores y las rutas del canon (b.8, K26 y
-> K27); los recorridos de extremo a extremo conservan `R1` a `R18` porque son los del plan 7.6.4.
+> K27); los recorridos de extremo a extremo pasan de `R1`-`R18` a `E2E-01`-`E2E-18`, como en el plan
+> 7.6.4, para no confundirlos con las rondas `R0`-`R4` ni con los riesgos `R01` (K118).
 
 > Anexo de detalle del plan maestro. En caso de conflicto mandan docs/PLAN_MAESTRO.md y docs/plan/canon.md.
 
@@ -531,11 +532,11 @@ la cadena «contenido, CI, JSON, interfaz» **escala**. **Periodo:** del 29-03-2
 | Tipos de reto | T01, T02, T03, T04 (fichas en N1, teclado en N2), T05, T06 (solo «elegir el arreglo»), T07, T11, T12 |
 | Láminas | L00, L01, L02, todas con manivela, vista de tabla, narración en `aria-live` y versión de movimiento reducido |
 | Motor `memoria` | `Declarar`, `Modificar`, `Usar`, `Sombrear`, `CerrarAmbito`; comprobador para E0384; disposición con instantáneas `insta` |
-| Sistemas | Economía y alarma (de `sistemas-de-juego.md`, que ya existe, K78); pistas de 3 niveles + silenciador; mercado mínimo y vitrina mínima (K100); botín; ruedas; pestillos (los 15 son de los distritos 1 a 15: Casilleros y Mercado retiran 2; el prólogo no tiene pestillo y entrega el carné de la banda); apertura completa en cada caja de distrito; guardado web con **formato de partida versión 1**; exportar e importar; `navigator.storage.persist()` y aviso en modo privado; director de eventos con los 3 niveles de movimiento; feedback por distractor; **diario de sesión** exportable para los pilotos (§5.8). El núcleo **registra ya los aciertos por concepto** (caja de Leitner, tipos, días) aunque el llavero no se vea hasta H2: así el historial existe desde el primer día y no hace falta reconstruirlo |
+| Sistemas | Economía y alarma (de `sistemas-de-juego.md`, que ya existe, K78); pistas de 3 niveles + silenciador; mercado mínimo y estantería mínima de trofeos (K100); botín; ruedas; pestillos (los 15 son de los distritos 1 a 15: Casilleros y Mercado retiran 2; el prólogo no tiene pestillo y entrega el carné de la banda); apertura completa en cada caja de distrito; guardado web con **formato de partida versión 1**; exportar e importar; `navigator.storage.persist()` y aviso en modo privado; director de eventos con los 3 niveles de movimiento; feedback por distractor; **diario de sesión** exportable para los pilotos (§5.8). El núcleo **registra ya los aciertos por concepto** (caja de Leitner, tipos, días) aunque el llavero no se vea hasta H2: así el historial existe desde el primer día y no hace falta reconstruirlo |
 | Insignias (12, canon d.11; nombres y condiciones de sistemas §6, K47 y K48) | `primer_clac`, `ya_eres_de_la_banda`, `un_informe_no_una_nota`, `lacre_y_bisagra`, `ojo_de_tasador`, `primera_vuelta_de_manivela`, `esta_vez_si`, `todavia`, `manos_limpias`, `escribano_o_inspectora`, `de_dia_y_de_noche` y `despues_del_timbre` (10 de 12 premian aprender). La lista provisional anterior de esta hoja de ruta queda sustituida |
 | Personajes | Ver §3.0.6, columna H1 |
 | Arte 2D | ART-A01 logo; ART-A02 icono de la aplicación; ART-U01 a ART-U12 (kit de interfaz completo); ART-D01 bandeja y casilleros; ART-D05 sellos (Movido, Conforme, Simplificado); 45 iconos; 12 insignias; plano de la Línea 1 en SVG con un `<a>` real por parada; fileteado de portada y estuche |
-| Arte 3D | Biblioteca de materiales y montajes de luz noche y día; ART-T01 puerta de la cámara con 15 pestillos en capas; ART-T02 caja fuerte frontal + apertura de 24 fotogramas (noche y día); ART-T04 cerradura de cristal en corte; ART-T05 fondos del plan del Jefe de las paradas **0, 1 y 2**; ART-T09 Ferro (si llega) |
+| Arte 3D | Biblioteca de materiales y montajes de luz noche y día; ART-T01 puerta de la cámara con 15 pestillos en capas; ART-T02 caja fuerte frontal + apertura de 24 fotogramas (noche y día); ART-T03 la hucha (frontal; abre con la apertura corta de la caja fuerte, K127); ART-T04 cerradura de cristal en corte; ART-T05 fondos del plan del Jefe de las paradas **0, 1 y 2**; ART-T09 Ferro (si llega) |
 | Audio | 21 efectos (K100): los 19 de la dirección §8.3 (`ui_tecla`, `ui_interruptor`, `ui_regulador`, `dial_trinquete`, `rueda_alineada`, `cerca_cae`, `pestillo`, `puerta_abre`, `luz_dentro`, `sello_conforme`, `escribano_lee`, `escribano_rechaza`, `nota_margen`, `alarma_suave`, `linterna`, `estetoscopio`, `monedas`, `insignia`, `ficha_papel`) más `alarma_general` y `modo_luz` (plan 7.4.4), al menos 3 grabados por el usuario (dial de un candado real, sello de goma, campanilla); 4 ambientes (portada, estación, casilleros, mercado); 4 piezas de música de una capa **[decisión U09]**; motor de audio completo (buses de música, ambiente y efectos + general, subtítulos de sonido, mono, modo calma, silencio al perder el foco, la música baja 8 dB al leer) |
 | Plataformas | Web: últimas versiones de Chromium, Firefox y WebKit; móvil de gama media. Escritorio: compila en desarrollo, sin instalador público |
 | Publicación | `revientacajas.joseardiles.online`, el dominio principal, con el modo clásico ya mudado a `revientacajas-terminal.joseardiles.online` (WE05) [usuario U05; antes, «URL de vista previa»]. La opción de compartir datos de uso entra si se cumplen A17 y A18 y la política está revisada (DO07); si no, se publica con la bandera apagada y llega en una `v0.1.1` (regla «U04 no retrasa el MVP», plan 7.4.4) |
@@ -566,8 +567,9 @@ versión en español; informe de la ronda 1; vídeo de la apertura en noche y d�
 de arte; informe de velocidad.
 
 **Riesgos del hito:** el arte de personajes (R22); el desbordamiento del Mercado se comporta
-distinto en depuración y en publicación (el temario verificó que `250u8 + 10` con `rustc -O`
-imprime `4`): la explicación tiene que decirlo y cada reto debe fijar el modo; reclutar a los
+distinto en depuración y en publicación (R02.9, `cerrojos += 10` sobre un `mut`, imprime `4` con
+`rustc -O`; con valores que el compilador conoce, como `250u8 + 10`, ni siquiera compila, canon
+K114): la explicación tiene que decirlo y cada reto debe fijar el modo; reclutar a los
 probadores (R25); querer meter más distritos (la regla: lo que no cabe pasa a H2).
 
 ### 3.4 H2. Alfa «El Puerto» (`v0.2.0`)
@@ -592,7 +594,7 @@ Libro: es la **alfa** (K29; el MVP son las paradas 0 a 2). **Periodo:** del 31-0
 | Insignias | **40** en la alfa (canon d.11), con los identificadores y nombres de sistemas §6 (K47, K48); la lista concreta, en el plan 3.10.4. Las propuestas anteriores de esta hoja de ruta quedan sustituidas |
 | Personajes | Montero y el Palanca con 4 expresiones; Ferro celebrando si no llegó en H1 |
 | Arte 2D | ART-D02 consigna, ART-D03 llave patentada, ART-D04 pases, **ART-D06 cintas de tiempo** (adelantada de la 1.0 porque el Archivo enseña la referencia colgante), insignias, iconos restantes |
-| Arte 3D | ART-T03 hucha y cámara de banco con sus aperturas; ART-T05 fondos de las paradas 3 a 6; arranque del kit modular de ciudad (ART-T08) |
+| Arte 3D | ART-T03 caja del distrito y cámara de banco con sus aperturas (la hucha llega en H1, K127); ART-T05 fondos de las paradas 3 a 6; arranque del kit modular de ciudad (ART-T08) |
 | Audio | Ambientes y música de las paradas 3 a 6; **sistema de música por capas probado en El Puerto** (4 pistas sincronizadas) **[U09]**; efectos `alarma_general`, `tranvia`, `llave_oxidada` |
 | Accesibilidad | Auditoría manual completa con NVDA del Puerto y del Archivo (láminas y minijuegos con teclado) |
 
@@ -638,14 +640,14 @@ web y del escritorio. Al cerrar la `v0.6`, el juego está **completo en funcione
 
 | # | Criterio | Cómo se comprueba |
 |---|---|---|
-| C1 | Cada distrito nuevo cumple la definición de terminado de distrito | Lista de §6.3 marcada en el PR de cierre |
-| C2 | Las partidas de todas las versiones anteriores migran | Pruebas con los archivos de referencia `partida-vN.json` de cada versión publicada |
-| C3 | Accesible | axe con 0 violaciones; NVDA en las láminas y el minijuego nuevos |
-| C4 | Presupuestos | §5.9 en verde |
-| C5 | Regresión visual | Referencias aprobadas de las láminas y pantallas nuevas |
-| C6 | El autor como primer probador | El usuario juega la entrega y responde al menos la mitad de los retos **como principiante**, antes de leer las soluciones; anota lo que no entendió |
-| C7 | Nada falso | Ningún defecto G1 abierto (G1 = enseña algo falso o bloquea el avance); G2 ≤ 3 |
-| C8 | Replanificación | Velocidad medida y calendario revisado |
+| CE1 | Cada distrito nuevo cumple la definición de terminado de distrito | Lista de §6.3 marcada en el PR de cierre |
+| CE2 | Las partidas de todas las versiones anteriores migran | Pruebas con los archivos de referencia `partida-vN.json` de cada versión publicada |
+| CE3 | Accesible | axe con 0 violaciones; NVDA en las láminas y el minijuego nuevos |
+| CE4 | Presupuestos | §5.9 en verde |
+| CE5 | Regresión visual | Referencias aprobadas de las láminas y pantallas nuevas |
+| CE6 | El autor como primer probador | El usuario juega la entrega y responde al menos la mitad de los retos **como principiante**, antes de leer las soluciones; anota lo que no entendió |
+| CE7 | Nada falso | Ningún defecto G1 abierto (G1 = enseña algo falso o bloquea el avance); G2 ≤ 3 |
+| CE8 | Replanificación | Velocidad medida y calendario revisado |
 
 **Criterios propios de la `v0.6`:**
 
@@ -836,7 +838,7 @@ la revisión 0,5-1 JP.
 | A301 | Biblioteca de materiales, montajes de luz y `render_lote.py` | 3-5 | S6 | H0 |
 | A302 | ART-T01 puerta de la cámara con 15 pestillos | 3-5 | A301 | H1 |
 | A303 | ART-T02 caja fuerte y su apertura | 3-5 | A301 | H0-H1 |
-| A304 | ART-T03 hucha y cámara de banco | 3-5 | A301 | H2 |
+| A304 | ART-T03: la hucha (H1, la pide el prólogo), la caja del distrito y la cámara de banco (K127) | 3-5 | A301 | H1-H2 |
 | A305 | ART-T04 cerradura de cristal en corte | 2-4 | A301 | H1 |
 | A306 | ART-T09 Ferro: modelo y sprites | 3-5 | A301 | H1-H2 |
 | A307 | ART-T05: 16 fondos del plan del Jefe en noche y día, con capas | 16-30 | A308 | H1-v0.6 |
@@ -1124,24 +1126,24 @@ texto al 200 % (ajuste del juego), `locale: 'es-ES'`.
 
 | Recorrido | Qué comprueba | Desde |
 |---|---|---|
-| R1 Primer arranque | Alias, aviso de guardado, portada | H1a |
-| R2 Prólogo con aciertos | De principio a fin | H1a |
-| R3 Prólogo fallando cada reto una vez | La explicación aparece siempre | H1a |
-| R4 Pistas | En orden; no se puede saltar a la chuleta; con la bolsa vacía la pista sigue disponible y se cobra de la rueda (K08) | H1 |
-| R5 Guardado | Recargar en puntos aleatorios conserva el estado | H1a |
-| R6 Exportar e importar | Entre dos navegadores distintos | H1 |
-| R7 Partida dañada | Lleva a P28 con «Importar una copia» | H1 |
-| R8 Tema | Sin destello; el cambio de modo en Ajustes se ve en vivo | H1 |
-| R9 Solo teclado | Recorrido completo; el foco siempre visible (se comprueba el estilo calculado) | H1 |
-| R10 Movimiento reducido | Ninguna animación de desplazamiento (`document.getAnimations()`) | H1 |
-| R11 Lámina paso a paso | Manivela adelante y atrás, vista de tabla, narración | H1 |
-| R12 La apertura | Se salta con una tecla y deja el estado final correcto | H1 |
-| R13 Sin conexión | Tras la primera visita, con la red cortada | H2 |
-| R14 Enlaces profundos | Abrir una cerradura concreta por URL | H1 |
-| R15 Consola limpia | Ningún error de CSP ni excepción en todas las rutas | H1 |
-| R16 Repaso | Con el reloj simulado (`page.clock`), los conceptos vuelven a los 1, 3 y 7 días | H2 |
-| R17 Minijuegos con teclado | M1 a M4 completos sin ratón | H2 |
-| R18 Escritorio | Arrancar, cargar partida, compilar «hola» en el taller (S9) | H2 |
+| E2E-01 Primer arranque | Alias, aviso de guardado, portada | H1a |
+| E2E-02 Prólogo con aciertos | De principio a fin | H1a |
+| E2E-03 Prólogo fallando cada reto una vez | La explicación aparece siempre | H1a |
+| E2E-04 Pistas | En orden; no se puede saltar a la chuleta; con la bolsa vacía la pista sigue disponible y se cobra de la rueda (K08) | H1 |
+| E2E-05 Guardado | Recargar en puntos aleatorios conserva el estado | H1a |
+| E2E-06 Exportar e importar | Entre dos navegadores distintos | H1 |
+| E2E-07 Partida dañada | Lleva a P28 con «Importar una copia» | H1 |
+| E2E-08 Tema | Sin destello; el cambio de modo en Ajustes se ve en vivo | H1 |
+| E2E-09 Solo teclado | Recorrido completo; el foco siempre visible (se comprueba el estilo calculado) | H1 |
+| E2E-10 Movimiento reducido | Ninguna animación de desplazamiento (`document.getAnimations()`) | H1 |
+| E2E-11 Lámina paso a paso | Manivela adelante y atrás, vista de tabla, narración | H1 |
+| E2E-12 La apertura | Se salta con una tecla y deja el estado final correcto | H1 |
+| E2E-13 Sin conexión | Tras la primera visita, con la red cortada | H2 |
+| E2E-14 Enlaces profundos | Abrir una cerradura concreta por URL | H1 |
+| E2E-15 Consola limpia | Ningún error de CSP ni excepción en todas las rutas | H1 |
+| E2E-16 Repaso | Con el reloj simulado (`page.clock`), los conceptos vuelven a los 1, 3 y 7 días | H2 |
+| E2E-17 Minijuegos con teclado | M1 a M4 completos sin ratón | H2 |
+| E2E-18 Escritorio | Arrancar, cargar partida, compilar «hola» en el taller (S9) | H2 |
 
 **Datos de prueba:** una ruta de desarrollo carga una partida en un estado concreto (solo existe en
 compilaciones de desarrollo). **Pruebas intermitentes:** un reintento en la CI; una prueba que
@@ -1777,7 +1779,7 @@ arquitectura (§7.1) se integran aquí con la referencia «arq. Rn». Se revisa 
 | R14 | **Seguridad del taller** (arq. R8) | Baja | Medio | WASM sin capacidades; pruebas en `taller-windows`; sin contenido de terceros en la v1 | Agente de taller | Una prueba de aislamiento falla |
 | R15 | **Instalador grande** (arq. R9) | Media | Bajo | Presupuesto de **60 MB** (K71): recursos ≤ 32 MB y programa ≤ 25 MB; wasmi si el programa se pasa; bajar la tasa del audio si los recursos se pasan | Agente de escritorio | Más de 60 MB |
 | R16 | **Pérdida de partidas**: navegador (arq. R10) o migraciones mal hechas | Media | Alto | `storage.persist()`; exportar en un clic; archivos de referencia de todas las versiones; copia antes de migrar | Agente de núcleo | Una migración sin archivo de referencia |
-| R17 | **La CSP rompe el arranque** (arq. R11) | Media | Bajo | Modo *hash*; R15 de §5.4 | Agente de web | Errores de CSP en la consola |
+| R17 | **La CSP rompe el arranque** (arq. R11) | Media | Bajo | Modo *hash*; E2E-15 de §5.4 | Agente de web | Errores de CSP en la consola |
 | R18 | **SmartScreen asusta** a jugadores y probadores (arq. R12) | Alta | Bajo (medio en los pilotos de escritorio) | Página P33 con capturas y SHA-256; acompañar la instalación en los pilotos; SignPath tras la 1.0 | Usuario | Probadores que no instalan |
 | R19 | **La migración del dominio** deja el juego sin servicio (arq. R13); con U05 ocurre en H1 | Baja | Bajo | Paso a paso del plan 6.11.5, con su vuelta atrás; hora tranquila | Usuario | — |
 | R20 | **Rendimiento en móviles modestos** (arq. R14) | Media | Medio | Presupuestos en la CI; sprites en lugar de 3D; animar solo `transform` y `opacity`; móvil de referencia | Agente de interfaz | Lighthouse por debajo del presupuesto |
@@ -1790,7 +1792,7 @@ arquitectura (§7.1) se integran aquí con la referencia «arq. Rn». Se revisa 
 | R27 | **Oracle recupera la VM** por inactividad | Media | Bajo | §7.8: aceptar, guiones de reinstalación, entrar en la consola de vez en cuando | Usuario | Correo de Oracle |
 | R28 | **Cuota de Git LFS** | Baja | Medio | CI sin LFS; maestros de render fuera del repositorio; presupuesto de 5 GiB | Agente de arte | Más de 5 GiB usados |
 | R29 | **Enlaces al Libro en español** no comprobables automáticamente | Media | Bajo | Revisión manual en cada hito; exclusión en `lychee` | Agente de QA | Un enlace roto reportado |
-| R30 | **Minijuegos de arrastrar** poco accesibles | Media | Medio | Alternativa completa de teclado obligatoria; R17 de §5.4 | Agente de visualizaciones | axe o NVDA fallan en un minijuego |
+| R30 | **Minijuegos de arrastrar** poco accesibles | Media | Medio | Alternativa completa de teclado obligatoria; E2E-17 de §5.4 | Agente de visualizaciones | axe o NVDA fallan en un minijuego |
 | R31 | **Las fuentes superan su presupuesto** (Recursive variable con 5 ejes) | Media | Bajo | S11; instancias estáticas o ejes recortados | Agente de interfaz | Más de 150 KB |
 | R32 | **Sin datos reales** para calibrar la dificultad | Media | Medio | Diario de sesión exportable en los pilotos; ronda 0 continua; con U04 = (b), los datos de uso de quien elige compartirlos, que no representan a todos (plan 6.11.6, R61) | Agente de QA | Retos sin datos de ninguna ronda |
 | R33 | **El Archivo Municipal (70 retos) desequilibra el ritmo** (D4 cerrada por el canon, K21) | Media | Bajo | Dos salas con sus cajas cada una (K10); descanso narrativo entre salas | Agente de contenido | Abandono en el Archivo en la ronda 2 |

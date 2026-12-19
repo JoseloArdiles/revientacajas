@@ -332,7 +332,7 @@ jugadores (canon K112).
 |---|---|---|---|---|---|---|---|---|
 | ART-T01 | Puerta de la cámara del Banco Central, 15 pestillos en capas | 3D capas (Cycles) | Portada, cámara final | 2 renders | MVP | 1440×900 (portada, a sangre) | AVIF 10 bits + WebP; pestillos como capas sueltas con alfa | ≤ 110 KB (2x) + ≤ 25 KB pestillos |
 | ART-T02 | **Caja fuerte** frontal sin dial (capa de interfaz) | 3D render (EEVEE) | Retos, apertura | 2 renders | MVP | 480×600 | AVIF + WebP con alfa | ≤ 25 KB (2x) [medido: 19 KB] |
-| ART-T03 | Hucha, caja de distrito y cámara de banco (frontales sin dial) | 3D render | Retos | 2 renders | 1.0 | 360×450 (hucha), 480×600, 560×700 | AVIF + WebP con alfa | ≤ 30 KB cada una |
+| ART-T03 | Hucha, caja de distrito y cámara de banco (frontales sin dial) | 3D render | Retos | 2 renders | MVP (la hucha, que ya sale en el prólogo); alfa (caja de distrito); 1.0 (cámara de banco) (canon K127) | 360×450 (hucha), 480×600, 560×700 | AVIF + WebP con alfa | ≤ 30 KB cada una |
 | ART-T04 | Cerradura de cristal en corte: fondo, cerca, pestillos (ruedas en SVG) | 3D capas | Reto (ruedas), apertura (cerca y pestillos) | 2 renders | MVP | 360×360 | AVIF + WebP con alfa por capa | ≤ 60 KB el juego de capas |
 | ART-T05 | Fondos del plan del Jefe (ids `F`) | ver §2.9 | | | | | | |
 | ART-T06 | Ciudad de Herrumbre en axonometría + capa de ventanas encendidas + polígonos de ventanas por parada | 3D render (Cycles) + JSON | Vista «Ciudad» del plano | 2 renders | 1.0 | 1600×1000 | AVIF 10 bits; polígonos en `ventanas.json` (proyectados por script) | ≤ 250 KB (2x) + ≤ 15 KB JSON |
@@ -1402,7 +1402,7 @@ ffmpeg -i tic_dial.wav -c:a aac -b:a 64k tic_dial.m4a
 | Bloque | Cuándo se carga | Presupuesto | Dueño |
 |---|---|---|---|
 | Interfaz, WASM del núcleo, fuentes (solo Archivo y Besley), contenido | Al abrir | ≤ 100 + 200 + 90 + 40 KB | Canon d.17 (K99); arquitectura §4.11 |
-| **Arte de la primera pantalla jugable** (la primera rueda del prólogo): portada ART-T01, logo, sprite de iconos, dial y la taquilla de la estación | Al abrir | **≤ 60 KB**; con el resto, ≤ 490 KB en total (canon K99). La portada a 2x (≤ 110 KB, §2.8) no cabe: ver §11 | Esta sección |
+| **Arte de la primera pantalla jugable** (la primera rueda del prólogo): portada ART-T01, logo, sprite de iconos, dial y la taquilla de la estación | Al abrir | **≤ 60 KB**; con el resto, ≤ 490 KB en total (canon K99). Cuenta la portada a 1x, que es la que pide el móvil de referencia con `srcset` y `sizes`; la de 2x (≤ 110 KB, §2.8) solo la piden las pantallas anchas y densas y no entra en esta cuenta (canon K123). Falta medir la 1x: ver §11 | Esta sección |
 | Sprite de audio de interfaz + sonda | Tras el primer gesto | ≤ 60 KB | |
 | Música de la portada (base + armonía) | Tras el primer gesto, en segundo plano | ≤ 560 KB | |
 | Por tipo de caja: capa frontal + cerradura de cristal (ART-T04) | Al entrar en la primera caja de ese tipo | ≤ 25 + 60 KB | |
@@ -1600,11 +1600,11 @@ Estimaciones para una persona que aprende mientras produce, con la ayuda de los 
 |---|---|---|---|---|
 | **S6 (spike de arte, arquitectura §7.2)** | Biblioteca de materiales y luces como módulo `herrumbre`; ART-T02 con receta; ART-S01; anclajes; `convertir`; reproductor de la apertura en Svelte | Blender + Python | 3 días | La apertura en el navegador, noche y día, dentro del presupuesto |
 | MVP 1: identidad e interfaz | ART-A01–ART-A04, ART-U01–ART-U13, ART-U15–ART-U17, iconos MVP (≈ 55), ART-D01, ART-D05, ART-D16–ART-D17, ART-I01 (12 dibujos) | Inkscape + `generar_svg.py` | 2–3 semanas | Rebanada vertical vestida |
-| MVP 2: 3D imprescindible | ART-T01, ART-T02, ART-T04, ART-T09/ART-P08, F00, F01, F02 (canon K77) | Blender | 2–3 semanas | Portada, caja y tres lugares |
+| MVP 2: 3D imprescindible | ART-T01, ART-T02, ART-T03 (solo la hucha, con la apertura corta de la caja fuerte; K127), ART-T04, ART-T09/ART-P08, F00, F01, F02 (canon K77) | Blender | 2–3 semanas | Portada, caja y tres lugares |
 | MVP 3: personajes | ART-P01–ART-P04, ART-P07 (bustos y expresiones); ART-P05 y ART-P06 con 2 expresiones (canon K77) | Inkscape (± Krita) | 3–4 semanas | El plan del Jefe con retrato |
 | MVP 4: sonido | SFX01–SFX24 (grabación + candidatos), AMB-portada, AMB-p00, AMB-p01, AMB-p02, una pista por lugar del MVP | Grabadora, Audacity, ffmpeg | 2 semanas | Juego con sonido y subtítulos |
-| Alfa (H2, paradas 0 a 6) | ART-U14 (llavero), ART-D02–ART-D04, ART-D06 (cintas), ART-D09, ART-I01 (hasta 40 dibujos), F03–F06b, ambientes de p03 a p06 | Inkscape + Blender | — | Alfa «El Puerto» |
-| 1.0 | ART-T03, ART-T06, ART-T11, ART-T12, ART-I01 (hasta 118 dibujos; canon K47), ART-I02, F07–F15, Fbanco, Fepi, ART-S02–ART-S04, ART-P05–ART-P06 (6 expresiones), ART-D06 (hilos), ART-D07, ART-D08, ART-D10–ART-D15, ART-U18, ART-A05, resto de iconos, ambientes, capas de música | Todas | 4–6 meses | Versión 1.0 |
+| Alfa (H2, paradas 0 a 6) | ART-T03 (caja de distrito), ART-U14 (llavero), ART-D02–ART-D04, ART-D06 (cintas), ART-D09, ART-I01 (hasta 40 dibujos), F03–F06b, ambientes de p03 a p06 | Inkscape + Blender | — | Alfa «El Puerto» |
+| 1.0 | ART-T03 (cámara de banco), ART-T06, ART-T11, ART-T12, ART-I01 (hasta 118 dibujos; canon K47), ART-I02, F07–F15, Fbanco, Fepi, ART-S02–ART-S04, ART-P05–ART-P06 (6 expresiones), ART-D06 (hilos), ART-D07, ART-D08, ART-D10–ART-D15, ART-U18, ART-A05, resto de iconos, ambientes, capas de música | Todas | 4–6 meses | Versión 1.0 |
 | Exp. | ART-T10 (taller en tiempo real), lugares p16–p18 de la expansión | Blender + Threlte | — | — |
 
 ```mermaid
@@ -1691,8 +1691,9 @@ creativa, que se ajustan a ellas.
 12. **Arte de la primera pantalla jugable**: el canon le da ≤ 60 KB dentro de los 490 KB (K99), con
     la portada, el logo, los iconos, el dial y la taquilla de la estación. La portada ART-T01 a 2x
     tiene un presupuesto propio de ≤ 110 KB (§2.8; el héroe de prueba, de 1600×1000, midió 34 KB a 2x
-    y 14 KB a 1x en AVIF): hay que decidir
-    si la primera carga usa la portada a 1x o un recorte, y medirlo en el *spike* de arte.
+    y 14 KB a 1x en AVIF). No chocan: los 60 KB se miden en el móvil de referencia (criterio A6 del
+    plan), que pide la portada a 1x; la de 2x es para pantallas anchas y densas (canon K123). Queda
+    medir la portada a 1x en el *spike* de arte y, si no cabe junto al resto, usar un recorte.
 
 ---
 

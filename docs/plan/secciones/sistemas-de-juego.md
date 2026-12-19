@@ -44,23 +44,26 @@
 
 ## 0. Resumen de decisiones
 
+Las filas llevan el prefijo `SJ` (antes `S1` a `S15`) para no confundirlas con los *spikes* `S1` a
+`S12` (canon K119).
+
 | # | Tema | Decisión |
 |---|---|---|
-| S1 | Unidad de juego | Una **rueda** es un reto. Una **caja** tiene de 4 a 6 ruedas. Un **distrito** tiene 3 cajas obligatorias, 1 **caja blindada** opcional (en 12 distritos) y la **caja del distrito** (el jefe del temario). Retirar el pestillo del distrito exige abrir la caja del distrito. |
-| S2 | Fallar | Siempre sale la explicación (ficha del Escribano o linterna de Montero, más la lámina). La rueda **vuelve con otra combinación** (una variante del mismo concepto, nunca la misma pregunta) después de 2 ruedas. Se pierde botín, **nunca** progreso, llaves talladas, rango ni pestillos. |
-| S3 | Alarmas | 3 pilotos por caja. Cada fallo enciende uno. Afectan solo al botín: bajan la prima de la caja y, al tercero, salta la **alarma general** y la mitad de la bolsa de esa caja se cae al suelo. Nada se reinicia. |
-| S4 | Anti-adivinanza | El botín de la rueda baja al 40 % tras un fallo y al 60 % tras «No lo sé todavía» (sin piloto). Con 4 opciones, adivinar rinde menos que admitir que no se sabe; con algo de conocimiento (p ≥ 0,34) compensa responder. «¿Compila?» siempre tiene segundo paso y hay una **pregunta del porqué** en 1 de cada 3 ruedas. Esperanzas comprobadas con pruebas en Rust **[verificado]**. |
-| S5 | Pistas | Las **pistas** del Tuerto son 3, siempre en orden: **Estetoscopio** (concepto), **Rayos X** (dónde mirar y lámina en ese punto) y **Chuleta** (ejemplo resuelto parecido). No se pagan con monedas: el Tuerto **se lleva una parte del botín de esa rueda** (25 %, 50 %, 75 % en dificultad Oficial). Por eso nunca pueden quedar bloqueadas por falta de dinero. |
-| S6 | Tres medidas | **Botín** (monedas: precisión, se gasta en cosméticos), **Oficio** (experiencia: esfuerzo por aprender, nunca baja, da el rango) y **Dominio** (el llavero: memoria real por concepto). Ninguna se compra con otra. |
-| S7 | Economía | Fuentes: ruedas, primas de caja, caja del distrito, repaso, golpe del día. Sumideros: mercado de cosméticos del Tuerto, silenciador y **obras de Herrumbre** (mejoras visuales de la ciudad). Nada didáctico cuesta dinero. Unas 10 900 monedas al acabar la historia frente a un catálogo de 22 090 **[estimación]**. |
-| S8 | Rango | 12 rangos por oficio, del «Billete de ida» a la «Llave maestra de Herrumbre» (este último, con el reto final). Nombres neutros por defecto y formas en femenino o masculino si el jugador lo elige. Después, estrellas de oficio sin límite. |
-| S9 | Dominio | Leitner de 6 cajas por concepto del temario, con tres ajustes: subida limitada a una por día desde la caja 2, acertar la variante tras un fallo no sube y **caída amortiguada** (un fallo desde la caja 4 o 5 deja la llave en la 2, no en la 1). «No lo sé todavía» es mejor que un fallo: no sube y, desde la caja 3, baja una (K86). Código de referencia con 19 pruebas **[verificado]**. |
-| S10 | Llavero | Una llave por concepto en 16 aros (uno por parada). Talla: **en bruto**, **tallada** (1 a 3 dientes), **pulida** (dominada), **consolidada** (caja 5). Óxido aparte: **leve, medio o fuerte** según el retraso del repaso. El óxido es solo un recordatorio: nunca baja la caja ni quita nada. |
-| S11 | Modos | Historia, Repaso («El trabajito de la noche»), Práctica libre (la mesa de trabajo), Golpe del día (sin rachas), Contrarreloj («La ronda del sereno», apagado por defecto), Taller (escritorio) y Modo clásico (la máquina del Tuerto y el juego de terminal original). |
-| S12 | Logros | 118 insignias en 7 categorías; el 78 % premia aprender (leer la ficha, usar la manivela, arreglar tras fallar, repasar, leer el Libro, dominar). Ninguna exige velocidad (salvo 2 del contrarreloj, que no cuentan si el modo está apagado), días seguidos ni un modo de dificultad. |
-| S13 | Dificultad | **Aprendiz**, **Oficial** (por defecto) y **Maestro**, cambiables en cualquier momento sin perder nada. Además, un **ajuste automático** transparente que elige variantes más guiadas o más exigentes para mantener el acierto al primer intento entre el 70 % y el 85 %. |
-| S14 | Ajustes | Las entradas de §9 (en la versión anterior, 85 en 9 grupos), más los atajos, ordenadas en las **10 secciones del canon** (d.14, K65): Aspecto, Lectura, Movimiento, Sonido, Juego, Tu perfil, Accesibilidad, Tus datos, Taller (solo escritorio) e Información. Cada una con valores, valor por defecto y lugar de guardado: los que cambian reglas viven en la partida (Rust); los de presentación, en `localStorage` (TypeScript), por partida (K94). |
-| S15 | Guardado | `Partida` versionada (`version: 1`) con migraciones puras `Value -> Value`, copia antes de migrar, tamaño acotado (≤ 300 KB tras un año **[estimación]**) y motor de logros declarativo (`logros.toml` + 9 tipos de condición) alimentado por **hechos** que emite el núcleo. |
+| SJ1 | Unidad de juego | Una **rueda** es un reto. Una **caja** tiene de 4 a 6 ruedas. Un **distrito** tiene 3 cajas obligatorias, 1 **caja blindada** opcional (en 12 distritos) y la **caja del distrito** (el jefe del temario). Retirar el pestillo del distrito exige abrir la caja del distrito. |
+| SJ2 | Fallar | Siempre sale la explicación (ficha del Escribano o linterna de Montero, más la lámina). La rueda **vuelve con otra combinación** (una variante del mismo concepto, nunca la misma pregunta) después de 2 ruedas. Se pierde botín, **nunca** progreso, llaves talladas, rango ni pestillos. |
+| SJ3 | Alarmas | 3 pilotos por caja. Cada fallo enciende uno. Afectan solo al botín: bajan la prima de la caja y, al tercero, salta la **alarma general** y la mitad de la bolsa de esa caja se cae al suelo. Nada se reinicia. |
+| SJ4 | Anti-adivinanza | El botín de la rueda baja al 40 % tras un fallo y al 60 % tras «No lo sé todavía» (sin piloto). Con 4 opciones, adivinar rinde menos que admitir que no se sabe; con algo de conocimiento (p ≥ 0,34) compensa responder. «¿Compila?» siempre tiene segundo paso y hay una **pregunta del porqué** en 1 de cada 3 ruedas. Esperanzas comprobadas con pruebas en Rust **[verificado]**. |
+| SJ5 | Pistas | Las **pistas** del Tuerto son 3, siempre en orden: **Estetoscopio** (concepto), **Rayos X** (dónde mirar y lámina en ese punto) y **Chuleta** (ejemplo resuelto parecido). No se pagan con monedas: el Tuerto **se lleva una parte del botín de esa rueda** (25 %, 50 %, 75 % en dificultad Oficial). Por eso nunca pueden quedar bloqueadas por falta de dinero. |
+| SJ6 | Tres medidas | **Botín** (monedas: precisión, se gasta en cosméticos), **Oficio** (experiencia: esfuerzo por aprender, nunca baja, da el rango) y **Dominio** (el llavero: memoria real por concepto). Ninguna se compra con otra. |
+| SJ7 | Economía | Fuentes: ruedas, primas de caja, caja del distrito, repaso, golpe del día. Sumideros: mercado de cosméticos del Tuerto, silenciador y **obras de Herrumbre** (mejoras visuales de la ciudad). Nada didáctico cuesta dinero. Unas 10 900 monedas al acabar la historia frente a un catálogo de 22 090 **[estimación]**. |
+| SJ8 | Rango | 12 rangos por oficio, del «Billete de ida» a la «Llave maestra de Herrumbre» (este último, con el reto final). Nombres neutros por defecto y formas en femenino o masculino si el jugador lo elige. Después, estrellas de oficio sin límite. |
+| SJ9 | Dominio | Leitner de 6 cajas por concepto del temario, con tres ajustes: subida limitada a una por día desde la caja 2, acertar la variante tras un fallo no sube y **caída amortiguada** (un fallo desde la caja 4 o 5 deja la llave en la 2, no en la 1). «No lo sé todavía» es mejor que un fallo: no sube y, desde la caja 3, baja una (K86). Código de referencia con 20 pruebas **[verificado]**. |
+| SJ10 | Llavero | Una llave por concepto en 16 aros (uno por parada). Talla: **en bruto**, **tallada** (1 a 3 dientes), **pulida** (dominada), **consolidada** (caja 5). Óxido aparte: **leve, medio o fuerte** según el retraso del repaso. El óxido es solo un recordatorio: nunca baja la caja ni quita nada. |
+| SJ11 | Modos | Historia, Repaso («El trabajito de la noche»), Práctica libre (la mesa de trabajo), Golpe del día (sin rachas), Contrarreloj («La ronda del sereno», apagado por defecto), Taller (escritorio) y Modo clásico (la máquina del Tuerto y el juego de terminal original). |
+| SJ12 | Logros | 118 insignias en 7 categorías; el 78 % premia aprender (leer la ficha, usar la manivela, arreglar tras fallar, repasar, leer el Libro, dominar). Ninguna exige velocidad (salvo 2 del contrarreloj, que no cuentan si el modo está apagado), días seguidos ni un modo de dificultad. |
+| SJ13 | Dificultad | **Aprendiz**, **Oficial** (por defecto) y **Maestro**, cambiables en cualquier momento sin perder nada. Además, un **ajuste automático** transparente que elige variantes más guiadas o más exigentes para mantener el acierto al primer intento entre el 70 % y el 85 %. |
+| SJ14 | Ajustes | Las entradas de §9 (en la versión anterior, 85 en 9 grupos), más los atajos, ordenadas en las **10 secciones del canon** (d.14, K65): Aspecto, Lectura, Movimiento, Sonido, Juego, Tu perfil, Accesibilidad, Tus datos, Taller (solo escritorio) e Información. Cada una con valores, valor por defecto y lugar de guardado: los que cambian reglas viven en la partida (Rust); los de presentación, en `localStorage` (TypeScript), por partida (K94). |
+| SJ15 | Guardado | `Partida` versionada (`version: 1`) con migraciones puras `Value -> Value`, copia antes de migrar, tamaño acotado (≤ 300 KB tras un año **[estimación]**) y motor de logros declarativo (`logros.toml` + 9 tipos de condición) alimentado por **hechos** que emite el núcleo. |
 
 ---
 
@@ -89,7 +92,7 @@ usan.
 | Jefe del capítulo (`Jxx`) | **Caja del distrito** | Con la apertura completa (único momento orquestado). |
 | «El trabajito de la noche» | Nombre del **modo Repaso** | Se conserva tal cual: encaja con el mundo. |
 | «Noche libre» | Pantalla de repaso sin llaves pendientes | Se conserva. |
-| Modo «Leyenda» (sin pistas, botín doble) | Dificultad **Maestro** (pistas más caras, botín ×1,5) | Ver §4.5 y la desviación D4 en §12. |
+| Modo «Leyenda» (sin pistas, botín doble) | Dificultad **Maestro** (pistas más caras, botín ×1,5) | Ver §4.5 y la desviación DS4 en §12. |
 | «El Almacén» como herramienta del taller | **Las láminas del Cuaderno** (antes «archivo de láminas», K18) | El motor de láminas no interpreta código arbitrario (`arquitectura-decision.md`, §4.8): solo reproduce guiones escritos y verificados. |
 | «Calor policial» (cap. 9) | No se adopta | El repaso no tiene alarmas desde el principio (§5.2). La recompensa de esa caja del distrito pasa a ser un trofeo. |
 | Racha flexible del repaso diario | **No hay rachas** | Anti-pilar de la dirección creativa: «nada de rachas que culpabilizan». Se cuenta el total de noches trabajadas, que nunca baja. Desviación D1. |
@@ -165,7 +168,7 @@ flowchart LR
 - **Contador visible (K24):** «Caja 2 de 4». El denominador **cuenta la caja del distrito**, porque
   hace falta para retirar el pestillo; la caja blindada va aparte, «Caja blindada: sin abrir». En
   el Archivo Municipal se cuenta por sala («Ventanillas de consulta: caja 2 de 4»). La versión
-  anterior de esta sección proponía «Caja 2 de 3» (desviación D7, retirada).
+  anterior de esta sección proponía «Caja 2 de 3» (desviación DS7, retirada).
 
 ---
 
@@ -498,7 +501,7 @@ métrica de calibración (§7.1) es honesta.
 | 4 | «¿Compila?» siempre en **dos pasos** (sí o no, y luego motivo o salida); el «casi» sin piloto | Las preguntas binarias, donde adivinar rinde un 50 % |
 | 5 | **Pregunta del porqué** (§3.8) | Acertar por intuición sin entender |
 | 6 | Las alarmas bajan la prima de la caja y la alarma general tira la mitad de la bolsa | Fallar «gratis» varias veces |
-| 7 | Las pistas **no eliminan opciones** (desviación D3 respecto al temario) | Usar pistas para reducir el azar en vez de para entender |
+| 7 | Las pistas **no eliminan opciones** (desviación DS3 respecto al temario) | Usar pistas para reducir el azar en vez de para entender |
 | 8 | Opción múltiple con **4 opciones**; con 3, la pregunta del porqué es obligatoria | El empate de esperanza con 3 opciones |
 | 9 | Distractores escritos como **concepciones erróneas reales** (temario, §4.3, T01) | Opciones absurdas que se descartan solas |
 | 10 | El dominio exige caja 4, **2 tipos de reto y 2 días** (temario, §6.2), y aciertos con dudas, con pistas o tras un fallo no suben | Pulir una llave por suerte: hacen falta 4 aciertos limpios espaciados; adivinándolos, (1/4)⁴ ≈ 0,4 % |
@@ -613,7 +616,8 @@ jugador según la pista más profunda usada:
 - **Estetoscopio gratis tras 3 minutos** sin responder en una rueda (una vez por rueda; temario §6.6):
   «¿Te ayudo a escuchar la cerradura? Esta vez no cuesta nada.», con el botón «Usar el
   estetoscopio gratis».
-- **Refuerzo de Reme** (gratis, K07): tras 2 fallos seguidos en el mismo concepto, lámina con el
+- **Refuerzo de Reme** (gratis, K07): tras 2 fallos seguidos en el mismo concepto («No lo sé
+  todavía» cuenta como uno de ellos [usuario rev. 1.4, K131]), lámina con el
   código del reto, ejemplo resuelto y un reto de completar sin alarma. Lo da Reme, la mentora, no
   el Tuerto, que no regala nada.
 - **Pistas automáticas** (ajuste §9.5): el juego **ofrece** la primera pista tras 2 fallos o 3
@@ -1006,7 +1010,7 @@ temario (§6.5): acierto al primer intento entre el **70 % y el 85 %**.
 
 | Señal | Respuesta | Mensaje |
 |---|---|---|
-| 2 fallos seguidos en el mismo concepto | Refuerzo de Reme (gratis, sin alarma; K07) | «Reme se acerca: "Mira, esto se ve mejor así".» |
+| 2 fallos seguidos en el mismo concepto («No lo sé todavía» cuenta como fallo, K131) | Refuerzo de Reme (gratis, sin alarma; K07) | «Reme se acerca: "Mira, esto se ve mejor así".» |
 | 3 fallos seguidos en la sesión | La siguiente variante es N1 del concepto más débil; se sugiere una pausa | «Vamos a bajar una marcha. Una rueda más guiada y seguimos.» |
 | Acierto al primer intento < 60 % en las 10 últimas ruedas del distrito | Variantes un nivel más guiadas y lámina visible hasta la línea anterior; se ofrece releer el plan del Jefe | «Este distrito es duro para todo el mundo. ¿Repasamos el plan?» |
 | Mismo distractor elegido 2 veces en retos distintos | Concepción errónea detectada: par de contraste programado y nota en el Cuaderno | «Ojo: dos veces has supuesto que un `String` se copia al asignarlo.» |
@@ -1054,7 +1058,7 @@ Jefe ha preparado ruedas más guiadas para la próxima caja») y el expediente m
 
 **Base:** el Leitner de 6 cajas del temario (§6.2), por concepto `Cxx.y`, con sus intervalos
 (0, 1, 3, 7, 16 y 35 días) y su definición de dominio: **caja ≥ 4, aciertos limpios en ≥ 2 tipos
-de reto y en ≥ 2 días distintos**. Tres ajustes (desviación D2, §12), todos en el código
+de reto y en ≥ 2 días distintos**. Tres ajustes (desviación DS2, §12), todos en el código
 verificado del apéndice A:
 
 | # | Ajuste | Regla | Por qué |
@@ -1081,7 +1085,10 @@ verificado del apéndice A:
 ranura (§3.1), y puede tener conceptos secundarios. **Un acierto sube también las llaves
 secundarias del reto**, con las mismas transiciones y ajustes que la principal. Así una llave que
 no es principal de ninguna ranura también se talla: en el prólogo hay 9 llaves y 8 ranuras, y
-C00.2 sube como secundaria de C00.3 (temario §2.1).
+C00.2 sube como secundaria de C00.3 (temario §2.1). **Un fallo o «No lo sé todavía» no baja las
+secundarias de caja, pero adelanta su repaso a mañana**, como en la práctica [usuario rev. 1.4,
+K130]: el fallo casi siempre es del concepto principal, y si no lo era, el repaso lo comprueba
+(apéndice A, `registrar_secundaria`).
 
 **Del estado interno al llavero:**
 
@@ -1234,7 +1241,7 @@ parada) y se juegan ruedas sueltas de ese concepto hasta pulsar «Dejar la mesa�
 - **Composición** (semilla = fecha de juego + identificador de la partida, reproducible):
   2 ruedas de llaves vencidas (o, si no hay, de las talladas más antiguas), 2 de la parada en
   curso y 1 **«rareza del Escribano»**: un comportamiento que sorprende, de las paradas ya abiertas
-  (por ejemplo, `"año".len()` vale 4; `250u8 + 10` en `--release`; el orden de un `HashMap`).
+  (por ejemplo, `"año".len()` vale 4; `cerrojos += 10` sobre un `u8` que vale 250, en `--release`; el orden de un `HashMap`).
 - **Reglas:** pilotos sí, alarma general no (la bolsa nunca se cae). Botín 12 por rueda y 30 al
   terminar. Oficio 40 al terminar.
 - **Sello:** cada golpe del día terminado pega un sello en el álbum del Cuaderno. 40 diseños
@@ -1443,7 +1450,7 @@ contadores y hechos de §10.6.
 
 | Id | Nombre | Descripción | Condición exacta | Metal | Rareza | Oculta | Icono | Recompensa |
 |---|---|---|---|---|---|---|---|---|
-| `primer_clac` | Primer clac | Abre tu primera caja. | `cajas_abiertas >= 1`. Se gana en la taquilla de la estación, que cuenta como caja 1 del prólogo; frase: «Todos empezamos por la taquilla de la estación» [usuario FP12, K103] | Hierro | Común | No | Hucha abierta | T «Primer clac» |
+| `primer_clac` | Primer clac | Abre tu primera caja. | `cajas_abiertas >= 1`. Se gana en la taquilla de la estación, que cuenta como caja 1 del prólogo; frase: «Todos empezamos por la taquilla de la estación» [usuario FP12, K103] | Hierro | Común | No | La taquilla de la estación, con la puerta abierta (K124) | T «Primer clac» |
 | `cien_ruedas` | Cien ruedas | Alinea 100 ruedas. | `ruedas_alineadas >= 100` | Hierro | Común | No | Rueda grabada con un 100 | T «Cien ruedas» |
 | `quinientas_ruedas` | Quinientas ruedas | Alinea 500 ruedas. | `ruedas_alineadas >= 500` | Latón | Rara | No | Rueda grabada con un 500 | T «Quinientas ruedas» |
 | `despues_del_timbre` | Después del timbre | Abre una caja en la que sonó la alarma general. | `CajaAbierta { alarma_general: true }` | Hierro | Común | No | Timbre con un lazo | T «Después del timbre» |
@@ -1869,7 +1876,7 @@ Accesibilidad: son el mismo control, no una copia, con las claves `acceso.contra
 
 | Clave | Nombre en pantalla | Valores | Por defecto | Dónde | Notas |
 |---|---|---|---|---|---|
-| `lectura.tamano` | Tamaño del texto | **90, 100, 110, 125, 150, 175 y 200 %** (7 pasos, K53) | 100 % | LS | Hasta 200 % por el criterio 1.4.4 de las WCAG (desviación D9); `--escala-texto` de 0,9 a 2,0 |
+| `lectura.tamano` | Tamaño del texto | **90, 100, 110, 125, 150, 175 y 200 %** (7 pasos, K53) | 100 % | LS | Hasta 200 % por el criterio 1.4.4 de las WCAG (desviación DS9); `--escala-texto` de 0,9 a 2,0 |
 | `lectura.tamano_codigo` | Tamaño del código | Como el texto, un paso más, un paso menos | Como el texto | LS | |
 | `lectura.fuente` | Fuente | Archivo, Atkinson Hyperlegible Next | Archivo | LS | |
 | `lectura.interlineado` | Espaciado del texto | Normal, Amplio | Normal | LS | Amplio cumple el criterio 1.4.12 (interlineado 1,5 o más, espacio entre párrafos 2×) |
@@ -2070,7 +2077,7 @@ defecto y no falla.
    pura `Value -> Value` con prueba. Nunca se borra una migración.
 4. **El núcleo no tiene reloj:** cada `despachar` recibe la hora local en minutos (`ahora`) desde
    TypeScript. Así todo es reproducible y probable con `cargo test` (extensión de la frontera,
-   desviación D12).
+   desviación DS12).
 5. **Acotada:** ≤ 300 KB tras un año de juego diario **[estimación]** (§10.8).
 6. **Identificadores de contenido estables.** Si un reto, concepto o logro cambia de nombre, se
    declara en `contenido/renombres.toml` y se traduce al cargar. Lo que ya no existe se guarda en
@@ -2645,15 +2652,18 @@ y 4.11.8, que mandan sobre esta sección.
 ### 11.3 Plan de pruebas de juego
 
 Las rondas vigentes son las del plan maestro (7.6.8): ronda de papel en H0 y rondas R0 a R4. Esta
-tabla queda como propuesta de la sección; sus grupos mayores son deseables, no obligatorios.
+tabla queda como propuesta de la sección; sus grupos mayores son deseables, no obligatorios. Sus
+fases llevan el prefijo `PJ` (prueba de juego) para no confundirlas con las pantallas (`P01`) ni
+con las rondas (canon K119): `PJ0` es la ronda de papel y `PJ1`, `PJ2` y `PJ3` equivalen, más o
+menos, a las rondas R1, R2 y R3.
 
 | Fase | Cuándo | Con qué | Quién | Qué se mide |
 |---|---|---|---|---|
-| P0 Papel | Antes de programar la caja | Cartas impresas: una caja de 5 ruedas, pilotos de cartón, pistas en sobres, «No lo sé todavía» | 5 personas sin experiencia | Si entienden alarmas, bolsa y pistas sin explicación; si adivinan; copy |
-| P1 Rebanada vertical | Fase 1 de la arquitectura (paradas 1 y 2) | Juego real en la web | 5 personas sin experiencia, 45 min, pensando en voz alta | Tareas: abrir una caja, fallar y entender por qué, usar la manivela, pedir una pista, cambiar a modo día. SUS; «¿qué has aprendido?» explicado con sus palabras |
-| P2 Alfa | Paradas 0 a 6 (la alfa, H2; el MVP son las paradas 0 a 2, K29) | Web y escritorio, en casa, 2 semanas | 8 a 10 personas sin experiencia | Pre y post test de 20 ítems y retención a 2 semanas (temario §7.4); diario de sesión; diario breve tras cada sesión; entrevistas a los 7 y 14 días |
-| P3 Beta | Todo el juego | Versión completa | 10 a 15 personas, incluidas algunas con algo de experiencia | Economía, insignias, repaso a 30 días, contrarreloj, taller |
-| PA Accesibilidad | En P1 y P3 | Juego real | 2 personas con NVDA, 1 con baja visión, 1 con daltonismo, 1 solo con teclado | Tareas completas, tiempo, bloqueos |
+| PJ0 Papel | Antes de programar la caja | Cartas impresas: una caja de 5 ruedas, pilotos de cartón, pistas en sobres, «No lo sé todavía» | 5 personas sin experiencia | Si entienden alarmas, bolsa y pistas sin explicación; si adivinan; copy |
+| PJ1 Rebanada vertical | Fase 1 de la arquitectura (paradas 1 y 2) | Juego real en la web | 5 personas sin experiencia, 45 min, pensando en voz alta | Tareas: abrir una caja, fallar y entender por qué, usar la manivela, pedir una pista, cambiar a modo día. SUS; «¿qué has aprendido?» explicado con sus palabras |
+| PJ2 Alfa | Paradas 0 a 6 (la alfa, H2; el MVP son las paradas 0 a 2, K29) | Web y escritorio, en casa, 2 semanas | 8 a 10 personas sin experiencia | Pre y post test de 20 ítems y retención a 2 semanas (temario §7.4); diario de sesión; diario breve tras cada sesión; entrevistas a los 7 y 14 días |
+| PJ3 Beta | Todo el juego | Versión completa | 10 a 15 personas, incluidas algunas con algo de experiencia | Economía, insignias, repaso a 30 días, contrarreloj, taller |
+| PJA Accesibilidad | En PJ1 y PJ3 | Juego real | 2 personas con NVDA, 1 con baja visión, 1 con daltonismo, 1 solo con teclado | Tareas completas, tiempo, bloqueos |
 
 **Guion de observación por sesión** (la persona que observa marca, no pregunta):
 
@@ -2688,29 +2698,33 @@ te ha costado? Explícame con tus palabras qué aprendiste aquí.
 
 ## 12. Desviaciones propuestas
 
-**Estado tras el canon 1.2.** El canon aceptó D1 (K36), D2 (K35), D3 (K31), D4 (K37), D5 (K08),
-D8 (K46), D9 en 7 pasos (K53), D12 (K76), D13 (K44), D14 (d.14), D15 con las rutas de b.8 (K27) y
-D16 con 4 lisos (K12). **D7 queda retirada:** el contador es «Caja 2 de 4», con la caja del distrito
-(K24). D11 se aplica con dos salas (K10).
+Las desviaciones llevan el prefijo `DS` (desviación de sistemas; antes `D1` a `D16`) para no
+confundirlas con las desviaciones de otras secciones (UX D4, motor D3) ni con otros identificadores
+(canon K119).
+
+**Estado tras el canon 1.2.** El canon aceptó DS1 (K36), DS2 (K35), DS3 (K31), DS4 (K37), DS5 (K08),
+DS8 (K46), DS9 en 7 pasos (K53), DS12 (K76), DS13 (K44), DS14 (d.14), DS15 con las rutas de b.8 (K27) y
+DS16 con 4 lisos (K12). **DS7 queda retirada:** el contador es «Caja 2 de 4», con la caja del distrito
+(K24). DS11 se aplica con dos salas (K10).
 
 | Id | Respecto a | Qué decía | Qué propone esta sección | Por qué |
 |---|---|---|---|---|
-| D1 | Temario §6.4 | Racha flexible con un comodín por semana | Sin rachas: «noches trabajadas» acumuladas que nunca bajan | Anti-pilar de la dirección creativa y del brief («sin rachas que culpabilicen») |
-| D2 | Temario §6.2-6.3 | Leitner: cada acierto limpio sube; un fallo devuelve a la caja 1 | Tres ajustes: una subida al día desde la caja 2; acierto tras fallo no sube; caída amortiguada a la caja 2 desde 4-5 | Espaciado real, aprendizaje honesto y «sin perder progreso»; el ajuste 3 se apoya en la estabilidad tras olvido de FSRS. Las pruebas del temario siguen pasando con el código nuevo |
-| D3 | Temario §4.2-4.3 | Linterna elimina un distractor; ganzúa deja dos opciones o da parte de la salida | Rayos X señala y abre la lámina; Chuleta es un ejemplo paralelo; ninguna pista elimina opciones | Eliminar opciones convierte la pista en una ayuda para adivinar |
-| D4 | Temario §1.1 | Modo «Leyenda»: sin pistas, botín doble | Dificultad Maestro: pistas más caras, botín ×1,5 | No se quita nunca la ayuda didáctica; ×2 desequilibra la economía |
-| D5 | Dirección creativa §2.7 | El Tuerto cobra «Cuarenta monedas» por el estetoscopio y «Aquí no se fía» si no llega | La pista se cobra con una parte del botín de la rueda; «Aquí no se fía» solo en el mercado de cosméticos | Nada didáctico puede quedar bloqueado por dinero |
-| D6 | Temario §3.13 (recompensa del cap. 9) | «Alarma silenciosa»: los fallos del repaso dejan de subir el «calor policial» | El repaso nunca tiene alarmas; esa recompensa pasa a ser un trofeo | Recordar con poca presión; no existe «calor policial» |
-| D7 | Dirección creativa §4.3.2 | «4 de 4 cajas», «caja 2 de 4» | (Retirada por K24.) Proponía 3 cajas obligatorias + caja blindada: «Caja 2 de 3» y la caja blindada aparte | Curva del temario (la cuarta caja de práctica es opcional) |
-| D8 | Dirección creativa §9.4 | «¿Volver al plano? Esta caja empezará de nuevo» | La caja espera como se dejó; el texto pasa a «Esta caja te esperará como la dejaste» y la confirmación viene apagada | Salir no debe costar nada |
-| D9 | Dirección creativa §4.2.1 | Tamaño del texto de 90 % a 150 % | De 90 % a 200 % | Criterio 1.4.4 de las WCAG (redimensionar texto hasta 200 %) |
-| D10 | Temario (nombres) | Perito, linterna, ganzúa, «con polvo», seguridad en ganzúas | Escribano, Rayos X, Chuleta, óxido, «Lo sé / Creo que sí / Lo dudo» | Nombres del mundo; la linterna es de Montero |
-| D11 | Dirección creativa §2.2 y temario §3.1 | Archivo Municipal = Libro 4.2 y 4.3; temario con capítulos 6 y 7 separados | El Archivo con dos salas y un pestillo (K10) | Cuadra las dos secciones sin cambiar el contenido |
-| D12 | Arquitectura §4.3-4.4 | `logros: BTreeSet`, caja de repaso por reto, `despachar(accion)` | `logros: BTreeMap` con fecha y lugar; dominio por concepto; `despachar(accion, ahora)` y acciones y eventos nuevos (§10.5) | Las insignias muestran fecha y lugar; el temario mide por concepto; el núcleo no debe leer el reloj |
-| D13 | Dirección creativa §9.4 | «Sin óxido: todas las llaves sin óxido durante 7 días» | Un instante sin óxido con 30 llaves talladas o más | Mantener algo 7 días seguidos es una racha encubierta |
-| D14 | Dirección creativa §4.3.6 | Modo de color: Automático, Noche, Día | Añade «Según la hora» | Lo pide el brief (día y noche automáticos por horario) |
-| D15 | Arquitectura §4.1 y §4.5 | Rutas y un único `partida.json` | Rutas `/mercado`, `/trastienda`, `/repaso`, `/golpe-del-dia`, `/practica/[concepto]`, `/contrarreloj`, `/clasico` (hoy en la tabla b.8 del canon); partidas en `partidas/<id>/partida.json` (hasta 6, K70) | Modos y partidas nuevos |
-| D16 | Dirección creativa §2.6 | El pañuelo «con el color que elijas» | 4 lisos a elegir gratis al empezar, más estampados como recompensa o en el mercado | Se respeta la elección libre y se añade colección |
+| DS1 | Temario §6.4 | Racha flexible con un comodín por semana | Sin rachas: «noches trabajadas» acumuladas que nunca bajan | Anti-pilar de la dirección creativa y del brief («sin rachas que culpabilicen») |
+| DS2 | Temario §6.2-6.3 | Leitner: cada acierto limpio sube; un fallo devuelve a la caja 1 | Tres ajustes: una subida al día desde la caja 2; acierto tras fallo no sube; caída amortiguada a la caja 2 desde 4-5 | Espaciado real, aprendizaje honesto y «sin perder progreso»; el ajuste 3 se apoya en la estabilidad tras olvido de FSRS. Las pruebas del temario siguen pasando con el código nuevo |
+| DS3 | Temario §4.2-4.3 | Linterna elimina un distractor; ganzúa deja dos opciones o da parte de la salida | Rayos X señala y abre la lámina; Chuleta es un ejemplo paralelo; ninguna pista elimina opciones | Eliminar opciones convierte la pista en una ayuda para adivinar |
+| DS4 | Temario §1.1 | Modo «Leyenda»: sin pistas, botín doble | Dificultad Maestro: pistas más caras, botín ×1,5 | No se quita nunca la ayuda didáctica; ×2 desequilibra la economía |
+| DS5 | Dirección creativa §2.7 | El Tuerto cobra «Cuarenta monedas» por el estetoscopio y «Aquí no se fía» si no llega | La pista se cobra con una parte del botín de la rueda; «Aquí no se fía» solo en el mercado de cosméticos | Nada didáctico puede quedar bloqueado por dinero |
+| DS6 | Temario §3.13 (recompensa del cap. 9) | «Alarma silenciosa»: los fallos del repaso dejan de subir el «calor policial» | El repaso nunca tiene alarmas; esa recompensa pasa a ser un trofeo | Recordar con poca presión; no existe «calor policial» |
+| DS7 | Dirección creativa §4.3.2 | «4 de 4 cajas», «caja 2 de 4» | (Retirada por K24.) Proponía 3 cajas obligatorias + caja blindada: «Caja 2 de 3» y la caja blindada aparte | Curva del temario (la cuarta caja de práctica es opcional) |
+| DS8 | Dirección creativa §9.4 | «¿Volver al plano? Esta caja empezará de nuevo» | La caja espera como se dejó; el texto pasa a «Esta caja te esperará como la dejaste» y la confirmación viene apagada | Salir no debe costar nada |
+| DS9 | Dirección creativa §4.2.1 | Tamaño del texto de 90 % a 150 % | De 90 % a 200 % | Criterio 1.4.4 de las WCAG (redimensionar texto hasta 200 %) |
+| DS10 | Temario (nombres) | Perito, linterna, ganzúa, «con polvo», seguridad en ganzúas | Escribano, Rayos X, Chuleta, óxido, «Lo sé / Creo que sí / Lo dudo» | Nombres del mundo; la linterna es de Montero |
+| DS11 | Dirección creativa §2.2 y temario §3.1 | Archivo Municipal = Libro 4.2 y 4.3; temario con capítulos 6 y 7 separados | El Archivo con dos salas y un pestillo (K10) | Cuadra las dos secciones sin cambiar el contenido |
+| DS12 | Arquitectura §4.3-4.4 | `logros: BTreeSet`, caja de repaso por reto, `despachar(accion)` | `logros: BTreeMap` con fecha y lugar; dominio por concepto; `despachar(accion, ahora)` y acciones y eventos nuevos (§10.5) | Las insignias muestran fecha y lugar; el temario mide por concepto; el núcleo no debe leer el reloj |
+| DS13 | Dirección creativa §9.4 | «Sin óxido: todas las llaves sin óxido durante 7 días» | Un instante sin óxido con 30 llaves talladas o más | Mantener algo 7 días seguidos es una racha encubierta |
+| DS14 | Dirección creativa §4.3.6 | Modo de color: Automático, Noche, Día | Añade «Según la hora» | Lo pide el brief (día y noche automáticos por horario) |
+| DS15 | Arquitectura §4.1 y §4.5 | Rutas y un único `partida.json` | Rutas `/mercado`, `/trastienda`, `/repaso`, `/golpe-del-dia`, `/practica/[concepto]`, `/contrarreloj`, `/clasico` (hoy en la tabla b.8 del canon); partidas en `partidas/<id>/partida.json` (hasta 6, K70) | Modos y partidas nuevos |
+| DS16 | Dirección creativa §2.6 | El pañuelo «con el color que elijas» | 4 lisos a elegir gratis al empezar, más estampados como recompensa o en el mercado | Se respeta la elección libre y se añade colección |
 
 ---
 
@@ -2721,7 +2735,7 @@ D16 con 4 lisos (K12). **D7 queda retirada:** el contador es «Caja 2 de 4», co
 - Repartir los retos en **ranuras** por caja (§1.2) con al menos 2 variantes por ranura y, si se
   puede, de tipos distintos.
 - Escribir las **3 razones del porqué** (`porques`) en los retos de elegir.
-- Reescribir las pistas con los nombres nuevos y **chuletas paralelas** (D3).
+- Reescribir las pistas con los nombres nuevos y **chuletas paralelas** (DS3).
 - Etiquetas de reto: `none-sin-unwrap`, `desastre-palanca`, `rareza` (golpe del día),
   `clasificar-compilar-ejecutar`.
 - 8 retos de **prueba de acceso** por parada y 5 de **examen de acceso**.
@@ -2747,7 +2761,7 @@ D16 con 4 lisos (K12). **D7 queda retirada:** el contador es «Caja 2 de 4», co
 - Módulos de `nucleo`: `seleccion`, `adaptacion`, `economia`, `dominio` (apéndice A), `logros`,
   `migraciones`, `hechos`.
 - La extensión de la frontera (§10.5) y el parámetro `ahora`.
-- Partidas (hasta 6, K70) y las rutas de la tabla b.8 del canon (D15, K27).
+- Partidas (hasta 6, K70) y las rutas de la tabla b.8 del canon (DS15, K27).
 - Plugin de notificaciones de Tauri para el recordatorio opcional **[sin verificar versión]**.
 - Reparto de la carga del repaso (§4.8, punto 4) con sus pruebas.
 
@@ -2765,7 +2779,7 @@ fases y su alcance vigentes son los hitos del plan maestro, capítulo 7, y del c
 
 | Fase | Sistemas |
 |---|---|
-| Rebanada vertical (H1a, prólogo, y H1, MVP: paradas 0 a 2) | Rueda, caja, pilotos, alarma general, «No lo sé todavía», pregunta del porqué, 3 pistas, explicación siempre, bolsa y monedero, llavero (talla y óxido), repaso básico, oficio y 4 rangos, mercado mínimo y vitrina mínima (K100), 3 insignias en H1a y 12 en H1 (d.11), ajustes esenciales (modo de color, tamaño, fuente, animaciones, volúmenes, subtítulos, contraste alto, atajos), exportar e importar |
+| Rebanada vertical (H1a, prólogo, y H1, MVP: paradas 0 a 2) | Rueda, caja, pilotos, alarma general, «No lo sé todavía», pregunta del porqué, 3 pistas, explicación siempre, bolsa y monedero, llavero (talla y óxido), repaso básico, oficio y 4 rangos, mercado mínimo y estantería mínima de trofeos (K100), 3 insignias en H1a y 12 en H1 (d.11), ajustes esenciales (modo de color, tamaño, fuente, animaciones, volúmenes, subtítulos, contraste alto, atajos), exportar e importar |
 | Alfa (H2, paradas 0 a 6; K29) | Todo lo anterior + ajuste automático, refuerzo de Reme, detección de tanteo, prueba de acceso, mercado (pañuelos, esmaltes, placas, silenciador), expediente completo, diario, 40 insignias |
 | 1.0 | Golpe del día y sellos, obras, esmaltes de la interfaz, práctica libre, láminas del Cuaderno, taller completo, modo clásico, 118 insignias, contrarreloj (U18), hasta 6 partidas |
 
@@ -2777,7 +2791,7 @@ fases y su alcance vigentes son los hitos del plan maestro, capítulo 7, y del c
 
 | Dato | Cómo | Resultado |
 |---|---|---|
-| Código de dominio, óxido, botín, rango y día de juego (apéndice A) | `rustc --edition 2024 --test` con rustc 1.100.0 (2026-11-09), en una carpeta temporal fuera del repositorio | **19 pruebas, 0 fallos, sin avisos** |
+| Código de dominio, óxido, botín, rango y día de juego (apéndice A) | `rustc --edition 2024 --test` con rustc 1.100.0 (2026-11-09), en una carpeta temporal fuera del repositorio | **20 pruebas, 0 fallos, sin avisos** |
 | Que las pruebas del temario (camino al dominio, fallo, dudas y pistas, repaso por fragilidad) siguen valiendo con los tres ajustes | Mismas secuencias en las pruebas del apéndice A | Pasan |
 | Esperanzas de botín de §3.7 (55, 60, 64, 56,7, 52,2, 70) | Pruebas `adivinar_entre_cuatro_no_compensa`, `saber_algo_si_compensa`, `compila_en_dos_pasos_no_compensa_adivinar`, `la_pregunta_del_porque_abarata_adivinar`, `una_pregunta_binaria_suelta_si_compensaria_adivinar` | Pasan |
 | Contraste de los esmaltes de la interfaz Azul telégrafo, Gris acero y el descartado Cardenillo | Script de Python con la fórmula de las WCAG 2.x | Tablas de §8.3 |
@@ -2789,7 +2803,7 @@ fases y su alcance vigentes son los hitos del plan maestro, capítulo 7, y del c
 
 ### 14.2 Sin verificar o estimado
 
-- Todas las cifras de tiempo, rareza, economía y oficio (**[estimación]**): se calibran en P1-P3.
+- Todas las cifras de tiempo, rareza, economía y oficio (**[estimación]**): se calibran en las rondas R1 a R3 (plan 7.6.8; aquí, `PJ1` a `PJ3`).
 - Umbrales de detección de tanteo (4 de 6, 35 % de la lectura estimada).
 - Plugin de notificaciones de Tauri 2 y su versión.
 - Paleta para tritanopía.
@@ -2811,10 +2825,11 @@ fases y su alcance vigentes son los hitos del plan maestro, capítulo 7, y del c
 ## Apéndice A. Código de referencia verificado
 
 Compilado y probado con `rustc 1.100.0 (0ef1bc386 2026-11-09)`, edición 2024:
-`rustc --edition 2024 --test sistemas.rs && ./sistemas` → `test result: ok. 19 passed; 0 failed`.
+`rustc --edition 2024 --test sistemas.rs && ./sistemas` → `test result: ok. 20 passed; 0 failed`.
 Vuelto a compilar y probar el 18-12-2026 (tarea FP3) tras aplicar K86 («No lo sé todavía» no baja
-la llave a la caja 1: desde la 3 baja una y vuelve mañana) y K19 (`LeerFicha`): 19 pruebas, 0
-fallos, sin avisos **[verificado]**.
+la llave a la caja 1: desde la 3 baja una y vuelve mañana) y K19 (`LeerFicha`), y otra vez el mismo
+día tras añadir las llaves secundarias (`registrar_secundaria`, K130 [usuario rev. 1.4]): 20
+pruebas, 0 fallos, sin avisos **[verificado]**.
 Destino: `crates/nucleo/src/dominio.rs` y `crates/nucleo/src/economia.rs` (se separará en dos
 módulos en la implementación). Usa solo lo que enseña el propio temario, así que al terminar la
 Conservera se puede leer como «El cuaderno del Jefe».
@@ -2992,6 +3007,17 @@ impl EstadoConcepto {
         } else {
             hoy + INTERVALOS[self.caja]
         };
+    }
+
+    /// Llave secundaria del reto: un acierto la sube con las mismas reglas que la principal
+    /// [usuario FP13]; un fallo o «No lo sé todavía» no la baja de caja, pero adelanta su
+    /// repaso a mañana, como en la práctica [usuario rev. 1.4, K130].
+    pub fn registrar_secundaria(&mut self, r: Resultado, tipo: TipoReto, hoy: u32, origen: Origen) {
+        if r == Resultado::Fallo || r == Resultado::NoLoSe {
+            self.adelantar(hoy);
+        } else {
+            self.registrar(r, tipo, hoy, origen);
+        }
     }
 
     fn adelantar(&mut self, hoy: u32) {
@@ -3228,6 +3254,17 @@ mod pruebas {
         assert_eq!(c.caja, 2);
         c.registrar(Fallo, Traza, 1, Practica);
         assert_eq!((c.caja, c.proximo_repaso), (2, 2));
+    }
+
+    #[test]
+    fn un_fallo_no_baja_la_secundaria_pero_la_trae_manana() {
+        let mut c = EstadoConcepto::nuevo("C00.8");
+        c.registrar_secundaria(Limpio, Compila, 0, Historia);
+        c.registrar_secundaria(Limpio, Compila, 0, Historia);
+        c.registrar_secundaria(Limpio, PredecirSalida, 1, Repaso);
+        assert_eq!((c.caja, c.proximo_repaso), (3, 8));
+        c.registrar_secundaria(Fallo, PredecirSalida, 2, Historia);
+        assert_eq!((c.caja, c.proximo_repaso), (3, 3));
     }
 
     #[test]
