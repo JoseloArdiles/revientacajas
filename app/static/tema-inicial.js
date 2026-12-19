@@ -1,0 +1,127 @@
+/*
+ * tema-inicial.js: pone el modo de color y los ajustes de aspecto ANTES de que se pinte nada.
+ * Plan maestro 6.5.8, 3.12.13 y 4.14.2; canon K51, K52, K53, K54 y K105.
+ *
+ * Por qué existe: la interfaz (Svelte) tarda unos cientos de milisegundos en arrancar. Si esperase
+ * a ella para leer los ajustes, quien juega de día con el sistema en oscuro vería un instante de
+ * noche y luego un salto a día: el «destello». Este archivo va en el <head> de app.html, antes que
+ * nada, y el navegador lo ejecuta (es síncrono) antes de pintar el primer fotograma.
+ *
+ * Por qué es un archivo aparte y no un <script> en línea: así la política de seguridad de
+ * contenidos (CSP) no tiene que permitir scripts en línea.
+ *
+ * Qué hace: lee de localStorage («rc.ajustes.v1») el bloque de la partida activa, o el bloque
+ * «equipo» si no hay ninguna (3.12.13); resuelve «Como el sistema» y «Según la hora», y pone en
+ * <html> los atributos que usa tokens.css: data-tema, data-esmalte, data-movimiento,
+ * data-contraste, data-daltonismo y la variable --escala-texto. Si la clave no existe o está
+ * dañada, usa los valores por defecto y no falla.
+ *
+ * La interfaz reutiliza estas mismas funciones (window.rcTema) para aplicar los cambios: así solo
+ * hay un sitio que decide qué atributo corresponde a cada ajuste.
+ */
+(function () {
+	'use strict';
+
+	var CLAVE = 'rc.ajustes.v1';
+	// Los 7 pasos del tamaño del texto (canon K53): del 90 % al 200 %.
+	var ESCALAS = [0.9, 1, 1.1, 1.25, 1.5, 1.75, 2];
+	var raiz = document.documentElement;
+
+	// El bloque de ajustes que manda ahora: el de la partida activa o, si no hay, el del equipo.
+	function leer() {
+		try {
+			var todo = JSON.parse(localStorage.getItem(CLAVE) || 'null');
+			if (!todo || typeof todo !== 'object') return {};
+			var partida = todo.activa && todo.partidas ? todo.partidas[todo.activa] : null;
+			return (partida && typeof partida === 'object' ? partida : todo.equipo) || {};
+		} catch (e) {
+			// JSON roto o localStorage bloqueado (modo privado estricto): valores por defecto.
+			return {};
+		}
+	}
+
+	// «08:00» -> minutos desde medianoche. Si no se entiende, el valor por defecto.
+	function minutos(texto, defecto) {
+		var partes = /^(\d{1,2}):(\d{2})$/.exec(texto || '');
+		return partes ? Number(partes[1]) * 60 + Number(partes[2]) : defecto;
+	}
+
+	// Lo que pide el sistema operativo, tal como lo ve el navegador.
+	function sistema() {
+		return {
+			oscuro: matchMedia('(prefers-color-scheme: dark)').matches,
+			quieto: matchMedia('(prefers-reduced-motion: reduce)').matches,
+			contraste: matchMedia('(prefers-contrast: more)').matches
+		};
+	}
+
+	// Función pura: de los ajustes guardados, lo que pide el sistema y la hora (en minutos), saca
+	// los valores que se ponen en <html>. Las pruebas la llaman con casos inventados.
+	function resolver(bloque, sis, ahora) {
+		var aspecto = bloque.aspecto || {};
+		var lectura = bloque.lectura || {};
+		var movimiento = bloque.movimiento || {};
+		var acceso = bloque.acceso || {};
+
+		var tema;
+		if (aspecto.modo_color === 'noche' || aspecto.modo_color === 'dia') {
+			tema = aspecto.modo_color;
+		} else if (aspecto.modo_color === 'hora') {
+			// Día de 8:00 a 20:00 si no se han cambiado las horas (canon d.14).
+			var dia = minutos(aspecto.dia_desde, 8 * 60);
+			var noche = minutos(aspecto.noche_desde, 20 * 60);
+			tema = ahora >= dia && ahora < noche ? 'dia' : 'noche';
+		} else {
+			tema = sis.oscuro ? 'noche' : 'dia'; // «Como el sistema», el valor por defecto
+		}
+
+		var anim = movimiento.animaciones;
+		var mov =
+			anim === 'completo' || anim === 'reducido' || anim === 'ninguno'
+				? anim
+				: sis.quieto
+					? 'reducido'
+					: 'completo';
+
+		var contraste =
+			acceso.contraste === 'si' || (acceso.contraste !== 'no' && sis.contraste) ? 'alto' : 'normal';
+
+		var esmalte =
+			aspecto.esmalte === 'azul-telegrafo' || aspecto.esmalte === 'gris-acero'
+				? aspecto.esmalte
+				: 'serie';
+
+		var daltonismo = acceso.daltonismo === 'rojo-verde' ? 'rojo-verde' : 'no';
+
+		// Solo valen los 7 pasos; cualquier otro número va al paso más cercano.
+		var pedido = Number(lectura.tamano) || 1;
+		var escala = ESCALAS.reduce(function (mejor, paso) {
+			return Math.abs(paso - pedido) < Math.abs(mejor - pedido) ? paso : mejor;
+		}, 1);
+
+		return {
+			tema: tema,
+			esmalte: esmalte,
+			movimiento: mov,
+			contraste: contraste,
+			daltonismo: daltonismo,
+			escala: escala
+		};
+	}
+
+	// Pone los atributos en <html>. Sin argumento, lee lo guardado.
+	function aplicar(bloque) {
+		var ahora = new Date();
+		var r = resolver(bloque || leer(), sistema(), ahora.getHours() * 60 + ahora.getMinutes());
+		raiz.dataset.tema = r.tema;
+		raiz.dataset.esmalte = r.esmalte;
+		raiz.dataset.movimiento = r.movimiento;
+		raiz.dataset.contraste = r.contraste;
+		raiz.dataset.daltonismo = r.daltonismo;
+		raiz.style.setProperty('--escala-texto', String(r.escala));
+		return r;
+	}
+
+	aplicar();
+	window.rcTema = { CLAVE: CLAVE, ESCALAS: ESCALAS, leer: leer, resolver: resolver, aplicar: aplicar };
+})();

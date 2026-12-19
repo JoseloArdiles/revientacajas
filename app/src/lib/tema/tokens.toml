@@ -1,0 +1,571 @@
+# Tokens del tema «Esmalte y pan de oro»: la fuente única de los colores y medidas del juego.
+#
+# Plan maestro 6.5.8 y canon d.13. De aquí sale `tokens.css` con `cargo xtask tokens`, que además
+# mide cada pareja de `[[contraste]]` con la fórmula de las WCAG 2.x y falla si alguna no llega a su
+# mínimo. La CI ejecuta `cargo xtask tokens --comprobar`: falla también si `tokens.css` no es
+# exactamente lo que sale de este archivo.
+#
+# Cómo se escribe un token:
+#   { nombre = "esmalte", dia = "#D8E4DC", noche = "#16332C" }  -> light-dark(#D8E4DC, #16332C)
+#   { nombre = "placa", valor = "#E2BC5E" }                     -> igual con cualquier luz
+#   { nombre = "mem-dueno", valor = "var(--texto)" }            -> sigue a otro token
+# Los colores van siempre como #RRGGBB, igual que en el canon, para poder medirlos y buscarlos.
+# `nota` sale como comentario en el CSS.
+
+# =================================================================================================
+# Grupos de :root (el orden de aquí es el orden del CSS)
+# =================================================================================================
+
+[[grupo]]
+titulo = "Color base (canon d.13): verde botella y latón de noche, celadón y tinta verde de día"
+tokens = [
+  { nombre = "esmalte", dia = "#D8E4DC", noche = "#16332C", nota = "fondo general" },
+  { nombre = "esmalte-alto", dia = "#EEF4EF", noche = "#1F433A", nota = "paneles y superficies elevadas" },
+  { nombre = "pizarra", dia = "#F6F9F4", noche = "#0F2621", nota = "ventanilla de código y láminas" },
+  { nombre = "texto", dia = "#13281F", noche = "#F1E8CF", nota = "tinta verde y marfil" },
+  { nombre = "texto-tenue", dia = "#3D584D", noche = "#BCC2AC" },
+  { nombre = "laton", dia = "#7A5A10", noche = "#E2BC5E", nota = "acento interactivo: botón principal, foco, progreso" },
+  { nombre = "sobre-laton", dia = "#FFFBF0", noche = "#16332C", nota = "texto del botón principal" },
+  { nombre = "placa", valor = "#E2BC5E", nota = "el latón de las placas es latón con cualquier luz" },
+  { nombre = "sobre-placa", dia = "#13281F", noche = "#16332C" },
+  { nombre = "granate", dia = "#8B2A36", noche = "#7A1F2B", nota = "alarma y sellos; de noche es una superficie" },
+  { nombre = "granate-texto", dia = "#8B2A36", noche = "#EC979E", nota = "el granate cuando es texto (maqueta)" },
+  { nombre = "sobre-granate", dia = "#FFFBF0", noche = "#F1E8CF", nota = "texto sobre una superficie granate" },
+  { nombre = "borde", dia = "#5F7368", noche = "#8C9C72", nota = "bordes de los campos (3:1 o más)" },
+  { nombre = "linea-actual", dia = "#E8EFD9", noche = "#1F3E34", nota = "línea de código en ejecución" },
+]
+
+[[grupo]]
+titulo = "Semánticos (canon d.13): siempre con su icono de forma y su palabra, nunca solo el color"
+tokens = [
+  { nombre = "exito", dia = "#1B6E41", noche = "#86E0A8" },
+  { nombre = "exito-fondo", dia = "#D2EDDB", noche = "#1D4C3B" },
+  { nombre = "error", dia = "#A8231B", noche = "#FF9A8F" },
+  { nombre = "error-fondo", dia = "#F7DAD6", noche = "#4B2329" },
+  { nombre = "aviso", dia = "#8A4B00", noche = "#F6A957" },
+  { nombre = "aviso-fondo", dia = "#F6E4C6", noche = "#4A3519" },
+  { nombre = "info", dia = "#1D5A94", noche = "#8CC8FF" },
+  { nombre = "info-fondo", dia = "#D7E6F4", noche = "#1C3A52" },
+]
+
+[[grupo]]
+titulo = "Estados de la memoria (canon d.13, K72): el mismo color significa lo mismo en todo el juego"
+tokens = [
+  { nombre = "mem-dueno", valor = "var(--texto)" },
+  { nombre = "mem-compartido", dia = "#1D5A94", noche = "#8CC8FF", nota = "préstamo &" },
+  { nombre = "mem-mutable", dia = "#A4470F", noche = "#F4975A", nota = "préstamo &mut" },
+  { nombre = "mem-movido", dia = "#6F8078", noche = "#7E918A" },
+]
+
+[[grupo]]
+titulo = "Código sobrio (canon K87): todo en --texto; solo los comentarios llevan el gris de lápiz"
+tokens = [
+  { nombre = "codigo-comentario", dia = "#4A4A40", noche = "#C4C8C8" },
+]
+
+[[grupo]]
+titulo = "Decorativos (canon d.13): nunca texto ni información"
+tokens = [
+  { nombre = "pan-de-oro", valor = "#C9A23F" },
+  { nombre = "herrumbre", valor = "#B4532A", nota = "óxido, rastro del Palanca" },
+  { nombre = "cardenillo", valor = "#5E9C8A" },
+  { nombre = "luz-sodio", valor = "#F6C66B", nota = "apertura, pestillos retirados" },
+]
+
+[[grupo]]
+titulo = "Materiales de los objetos (canon d.13): conservan su color con cualquier luz"
+tokens = [
+  { nombre = "terciopelo", dia = "#1E463B", noche = "#12302A", nota = "forro del estuche" },
+  { nombre = "terciopelo-hueco", dia = "#6E9184", noche = "#5E7F73", nota = "silueta de la insignia que falta" },
+  { nombre = "hierro", dia = "#5D6A64", noche = "#7D8A84", nota = "pestillo echado" },
+  { nombre = "marfil-esfera", valor = "#F1E8CF", nota = "esfera del dial" },
+  { nombre = "tinta-esfera", valor = "#16332C", nota = "marcas y números del dial" },
+  { nombre = "baquelita", valor = "#2B231E", nota = "interruptores" },
+]
+
+[[grupo]]
+titulo = "Relieve (dirección §4.5): sombras teñidas de esmalte, nunca gris común"
+tokens = [
+  { nombre = "luz-canto", dia = "rgb(255 255 255 / 0.7)", noche = "rgb(255 255 240 / 0.1)" },
+  { nombre = "luz-canto-suave", dia = "rgb(255 255 255 / 0.6)", noche = "rgb(255 255 240 / 0.06)" },
+  { nombre = "sombra-chapa", dia = "rgb(19 40 31 / 0.18)", noche = "rgb(4 16 13 / 0.55)" },
+  { nombre = "sombra-caida", dia = "rgb(19 40 31 / 0.22)", noche = "rgb(4 16 13 / 0.6)" },
+  { nombre = "sombra-hueco", dia = "rgb(19 40 31 / 0.16)", noche = "rgb(4 16 13 / 0.55)" },
+  { nombre = "sombra-puerta", dia = "rgb(19 40 31 / 0.28)", noche = "rgb(4 16 13 / 0.7)" },
+  { nombre = "relieve-1", valor = "inset 0 1px 0 var(--luz-canto), 0 2px 0 var(--sombra-chapa), 0 8px 16px -8px var(--sombra-caida)" },
+  { nombre = "grabado", valor = "inset 0 2px 3px var(--sombra-hueco), inset 0 -1px 0 var(--luz-canto-suave)" },
+  { nombre = "puerta", valor = "inset 0 1px 0 var(--luz-canto-suave), 0 24px 48px -24px var(--sombra-puerta)" },
+]
+
+[[grupo]]
+titulo = "Tipografía (canon d.13, K50). Las fuentes llegan en S11; mientras, las de respaldo"
+tokens = [
+  { nombre = "fuente-titulos", valor = "'Besley', Georgia, serif" },
+  { nombre = "fuente-texto", valor = "'Archivo', system-ui, sans-serif" },
+  { nombre = "fuente-codigo", valor = "'Recursive', ui-monospace, 'Cascadia Mono', monospace" },
+  { nombre = "escala-texto", valor = "1", nota = "de 0,9 a 2,0 en 7 pasos (K53); la pone tema-inicial.js" },
+]
+
+[[grupo]]
+titulo = "Forma y espacio (canon d.13)"
+tokens = [
+  { nombre = "radio-puerta", valor = "20px" },
+  { nombre = "radio-ventanilla", valor = "12px" },
+  { nombre = "radio-boton", valor = "8px" },
+  { nombre = "radio-campo", valor = "6px" },
+  { nombre = "radio-ficha", valor = "4px" },
+  { nombre = "esp-1", valor = "4px" },
+  { nombre = "esp-2", valor = "8px" },
+  { nombre = "esp-3", valor = "12px" },
+  { nombre = "esp-4", valor = "16px" },
+  { nombre = "esp-5", valor = "24px" },
+  { nombre = "esp-6", valor = "32px" },
+  { nombre = "esp-7", valor = "48px" },
+  { nombre = "esp-8", valor = "64px" },
+  { nombre = "esp-9", valor = "96px" },
+  { nombre = "zona-pulsable", valor = "44px", nota = "objetivo táctil mínimo (d.16)" },
+]
+
+[[grupo]]
+titulo = "Foco (canon d.16): anillo de latón de 3 px con 2 px de separación, nunca animado"
+tokens = [
+  { nombre = "foco-anillo", valor = "3px solid var(--laton)" },
+  { nombre = "foco-separacion", valor = "2px" },
+]
+
+[[grupo]]
+titulo = "Movimiento (canon d.13)"
+tokens = [
+  { nombre = "dur-instante", valor = "80ms" },
+  { nombre = "dur-rapida", valor = "120ms" },
+  { nombre = "dur-base", valor = "200ms" },
+  { nombre = "dur-media", valor = "320ms" },
+  { nombre = "dur-lenta", valor = "480ms" },
+  { nombre = "dur-escena", valor = "2600ms", nota = "apertura completa (K59)" },
+  { nombre = "dur-salto-dial", valor = "150ms", nota = "un diente del trinquete" },
+  { nombre = "dur-tema", valor = "400ms", nota = "fundido al cambiar de modo, como una lámpara" },
+  { nombre = "curva-salida", valor = "cubic-bezier(0.2, 0.8, 0.2, 1)" },
+  { nombre = "curva-entrada", valor = "cubic-bezier(0.4, 0, 1, 1)" },
+  { nombre = "curva-mecanica", valor = "cubic-bezier(0.5, 0, 0.1, 1)" },
+]
+
+# =================================================================================================
+# Variantes: bloques aparte que sustituyen algunos tokens (canon K105). El orden importa: con los
+# mismos selectores de igual peso, gana el último. Por eso el contraste alto va después de los
+# esmaltes: si alguien tiene los dos, manda el contraste.
+# =================================================================================================
+
+[[variante]]
+nombre = "azul-telegrafo"
+selector = ":root[data-esmalte='azul-telegrafo']"
+nota = "Esmalte «Azul telégrafo» (mercado del Tuerto): solo cambia la noche; de día se queda el de serie"
+tokens = [
+  { nombre = "esmalte", dia = "#D8E4DC", noche = "#172C3D" },
+  { nombre = "esmalte-alto", dia = "#EEF4EF", noche = "#203A50" },
+  { nombre = "pizarra", dia = "#F6F9F4", noche = "#0F2130" },
+]
+
+[[variante]]
+nombre = "gris-acero"
+selector = ":root[data-esmalte='gris-acero']"
+nota = "Esmalte «Gris acero» (mercado del Tuerto): solo cambia el día; de noche se queda el de serie"
+tokens = [
+  { nombre = "esmalte", dia = "#DCE2E4", noche = "#16332C" },
+  { nombre = "esmalte-alto", dia = "#F0F3F4", noche = "#1F433A" },
+  { nombre = "pizarra", dia = "#F7F9FA", noche = "#0F2621" },
+]
+
+[[variante]]
+nombre = "daltonismo-rojo-verde"
+selector = ":root[data-daltonismo='rojo-verde']"
+nota = "Colores para daltonismo rojo y verde (K64, K88): ningún semántico coincide con un --mem-*"
+tokens = [
+  { nombre = "exito", valor = "var(--texto)" },
+  { nombre = "error", dia = "#A4470F", noche = "#F4975A" },
+  { nombre = "aviso", dia = "#6E5A00", noche = "#F2D35B" },
+  { nombre = "info", valor = "var(--texto)" },
+]
+
+[[variante]]
+nombre = "contraste-alto"
+selector = ":root[data-contraste='alto']"
+nota = "Contraste alto (canon d.13): sin superficies intermedias, bordes del color del texto y relieve plano de 2 px"
+tokens = [
+  { nombre = "esmalte", dia = "#FFFFFF", noche = "#0C221C" },
+  { nombre = "esmalte-alto", valor = "var(--esmalte)" },
+  { nombre = "pizarra", valor = "var(--esmalte)" },
+  { nombre = "texto", dia = "#06140F", noche = "#FFFFFF" },
+  { nombre = "texto-tenue", valor = "var(--texto)" },
+  { nombre = "laton", dia = "#5A3E00", noche = "#FFD866" },
+  { nombre = "sobre-laton", dia = "#FFFFFF", noche = "#0C221C" },
+  { nombre = "borde", valor = "var(--texto)" },
+  { nombre = "linea-actual", dia = "#FFF2C2", noche = "#2A3B1A" },
+  { nombre = "relieve-1", valor = "0 0 0 2px var(--texto)" },
+  { nombre = "grabado", valor = "inset 0 0 0 2px var(--texto)" },
+  { nombre = "puerta", valor = "0 0 0 2px var(--texto)" },
+]
+
+[[variante]]
+nombre = "movimiento-reducido"
+selector = ":root[data-movimiento='reducido']"
+nota = "Animaciones «Reducidas» (K52): fundidos cortos, nada se desplaza"
+tokens = [
+  { nombre = "dur-media", valor = "120ms" },
+  { nombre = "dur-lenta", valor = "120ms" },
+  { nombre = "dur-escena", valor = "var(--dur-base)" },
+  { nombre = "dur-salto-dial", valor = "0ms" },
+  { nombre = "dur-tema", valor = "120ms" },
+]
+
+[[variante]]
+nombre = "movimiento-ninguno"
+selector = ":root[data-movimiento='ninguno']"
+nota = "Animaciones «Mínimas» (K52): los cambios ocurren sin animación; el halo de las láminas se queda (K60)"
+tokens = [
+  { nombre = "dur-instante", valor = "0ms" },
+  { nombre = "dur-rapida", valor = "0ms" },
+  { nombre = "dur-base", valor = "0ms" },
+  { nombre = "dur-media", valor = "0ms" },
+  { nombre = "dur-lenta", valor = "0ms" },
+  { nombre = "dur-escena", valor = "0ms" },
+  { nombre = "dur-salto-dial", valor = "0ms" },
+  { nombre = "dur-tema", valor = "0ms" },
+]
+
+# =================================================================================================
+# Contrastes que se comprueban (WCAG 2.x). `tipo`: "texto" pide 4,5:1; "texto-grande" e
+# "interfaz" (bordes, iconos, anillo de foco), 3:1. `minimo` pide más (el texto principal, 7:1 por
+# d.16). `canon` copia la cifra de d.13: si deja de coincidir con la medida, la orden falla.
+# =================================================================================================
+
+# --- Texto sobre las tres superficies -----------------------------------------------------------
+[[contraste]]
+texto = "texto"
+fondo = "esmalte"
+tipo = "texto"
+minimo = 7.0
+canon = { noche = 11.13, dia = 11.88 }
+
+[[contraste]]
+texto = "texto"
+fondo = "esmalte-alto"
+tipo = "texto"
+minimo = 7.0
+
+[[contraste]]
+texto = "texto"
+fondo = "pizarra"
+tipo = "texto"
+minimo = 7.0
+canon = { noche = 13.02, dia = 14.64 }
+nota = "plan 5.3.6: el código"
+
+[[contraste]]
+texto = "texto-tenue"
+fondo = "esmalte"
+tipo = "texto"
+canon = { noche = 7.42, dia = 5.94 }
+
+[[contraste]]
+texto = "texto-tenue"
+fondo = "esmalte-alto"
+tipo = "texto"
+
+[[contraste]]
+texto = "texto-tenue"
+fondo = "pizarra"
+tipo = "texto"
+nota = "números de línea del código"
+
+# --- Latón: enlaces, botón principal y anillo de foco ----------------------------------------------
+[[contraste]]
+texto = "laton"
+fondo = "esmalte"
+tipo = "texto"
+canon = { noche = 7.51, dia = 4.87 }
+
+[[contraste]]
+texto = "laton"
+fondo = "esmalte-alto"
+tipo = "texto"
+
+[[contraste]]
+texto = "laton"
+fondo = "pizarra"
+tipo = "interfaz"
+nota = "anillo de foco y zonas editables del editor"
+
+[[contraste]]
+texto = "sobre-laton"
+fondo = "laton"
+tipo = "texto"
+canon = { noche = 7.51, dia = 6.16 }
+
+[[contraste]]
+texto = "sobre-placa"
+fondo = "placa"
+tipo = "texto"
+canon = { noche = 7.51, dia = 8.58 }
+
+# --- Granate ------------------------------------------------------------------------------------
+[[contraste]]
+texto = "sobre-granate"
+fondo = "granate"
+tipo = "texto"
+canon = { noche = 8.35 }
+
+[[contraste]]
+texto = "granate-texto"
+fondo = "esmalte"
+tipo = "texto"
+canon = { dia = 6.47 }
+
+# --- Bordes de los campos -----------------------------------------------------------------------
+[[contraste]]
+texto = "borde"
+fondo = "esmalte"
+tipo = "interfaz"
+canon = { noche = 4.61, dia = 3.88 }
+
+[[contraste]]
+texto = "borde"
+fondo = "esmalte-alto"
+tipo = "interfaz"
+
+[[contraste]]
+texto = "borde"
+fondo = "pizarra"
+tipo = "interfaz"
+
+# --- Código -------------------------------------------------------------------------------------
+[[contraste]]
+texto = "texto"
+fondo = "linea-actual"
+tipo = "texto"
+minimo = 7.0
+canon = { noche = 9.56, dia = 13.16 }
+
+[[contraste]]
+texto = "codigo-comentario"
+fondo = "pizarra"
+tipo = "texto"
+canon = { noche = 9.43, dia = 8.43 }
+
+[[contraste]]
+texto = "codigo-comentario"
+fondo = "linea-actual"
+tipo = "texto"
+
+# --- Semánticos: sobre el esmalte (como los mide el canon) y sobre su fondo propio --------------------
+[[contraste]]
+texto = "exito"
+fondo = "esmalte"
+tipo = "texto"
+canon = { noche = 8.58, dia = 4.79 }
+
+[[contraste]]
+texto = "exito"
+fondo = "exito-fondo"
+tipo = "texto"
+
+[[contraste]]
+texto = "error"
+fondo = "esmalte"
+tipo = "texto"
+canon = { noche = 6.65, dia = 5.49 }
+
+[[contraste]]
+texto = "error"
+fondo = "error-fondo"
+tipo = "texto"
+
+[[contraste]]
+texto = "aviso"
+fondo = "esmalte"
+tipo = "texto"
+canon = { noche = 6.95, dia = 5.20 }
+
+[[contraste]]
+texto = "aviso"
+fondo = "aviso-fondo"
+tipo = "texto"
+
+[[contraste]]
+texto = "info"
+fondo = "esmalte"
+tipo = "texto"
+canon = { noche = 7.66, dia = 5.46 }
+
+[[contraste]]
+texto = "info"
+fondo = "info-fondo"
+tipo = "texto"
+
+[[contraste]]
+texto = "texto"
+fondo = "exito-fondo"
+tipo = "texto"
+
+[[contraste]]
+texto = "texto"
+fondo = "error-fondo"
+tipo = "texto"
+
+[[contraste]]
+texto = "texto"
+fondo = "aviso-fondo"
+tipo = "texto"
+
+[[contraste]]
+texto = "texto"
+fondo = "info-fondo"
+tipo = "texto"
+
+# --- Memoria en las láminas (sobre pizarra; son trazos, no texto) -----------------------------------
+[[contraste]]
+texto = "mem-compartido"
+fondo = "pizarra"
+tipo = "interfaz"
+
+[[contraste]]
+texto = "mem-mutable"
+fondo = "pizarra"
+tipo = "interfaz"
+
+[[contraste]]
+texto = "mem-movido"
+fondo = "pizarra"
+tipo = "interfaz"
+canon = { dia = 3.93 }
+
+# --- Esmalte «Azul telégrafo» (noche) --------------------------------------------------------------
+[[contraste]]
+texto = "texto"
+fondo = "esmalte"
+tipo = "texto"
+minimo = 7.0
+variante = "azul-telegrafo"
+
+[[contraste]]
+texto = "texto-tenue"
+fondo = "esmalte-alto"
+tipo = "texto"
+variante = "azul-telegrafo"
+
+[[contraste]]
+texto = "laton"
+fondo = "esmalte-alto"
+tipo = "texto"
+variante = "azul-telegrafo"
+
+[[contraste]]
+texto = "borde"
+fondo = "esmalte-alto"
+tipo = "interfaz"
+variante = "azul-telegrafo"
+
+[[contraste]]
+texto = "codigo-comentario"
+fondo = "pizarra"
+tipo = "texto"
+variante = "azul-telegrafo"
+
+# --- Esmalte «Gris acero» (día) --------------------------------------------------------------------
+[[contraste]]
+texto = "texto"
+fondo = "esmalte"
+tipo = "texto"
+minimo = 7.0
+variante = "gris-acero"
+
+[[contraste]]
+texto = "texto-tenue"
+fondo = "esmalte"
+tipo = "texto"
+variante = "gris-acero"
+
+[[contraste]]
+texto = "laton"
+fondo = "esmalte"
+tipo = "texto"
+variante = "gris-acero"
+
+[[contraste]]
+texto = "borde"
+fondo = "esmalte"
+tipo = "interfaz"
+variante = "gris-acero"
+
+[[contraste]]
+texto = "codigo-comentario"
+fondo = "pizarra"
+tipo = "texto"
+variante = "gris-acero"
+
+# --- Daltonismo rojo y verde ------------------------------------------------------------------------
+[[contraste]]
+texto = "error"
+fondo = "error-fondo"
+tipo = "texto"
+variante = "daltonismo-rojo-verde"
+
+[[contraste]]
+texto = "aviso"
+fondo = "aviso-fondo"
+tipo = "texto"
+variante = "daltonismo-rojo-verde"
+
+[[contraste]]
+texto = "exito"
+fondo = "exito-fondo"
+tipo = "texto"
+variante = "daltonismo-rojo-verde"
+
+# --- Contraste alto ---------------------------------------------------------------------------------
+[[contraste]]
+texto = "texto"
+fondo = "esmalte"
+tipo = "texto"
+minimo = 7.0
+variante = "contraste-alto"
+canon = { noche = 16.65, dia = 18.84 }
+
+[[contraste]]
+texto = "laton"
+fondo = "esmalte"
+tipo = "texto"
+minimo = 7.0
+variante = "contraste-alto"
+canon = { noche = 12.10, dia = 9.89 }
+
+[[contraste]]
+texto = "sobre-laton"
+fondo = "laton"
+tipo = "texto"
+minimo = 7.0
+variante = "contraste-alto"
+
+[[contraste]]
+texto = "texto"
+fondo = "linea-actual"
+tipo = "texto"
+minimo = 7.0
+variante = "contraste-alto"
+
+[[contraste]]
+texto = "codigo-comentario"
+fondo = "pizarra"
+tipo = "texto"
+variante = "contraste-alto"
+
+[[contraste]]
+texto = "error"
+fondo = "esmalte"
+tipo = "texto"
+variante = "contraste-alto"
+
+[[contraste]]
+texto = "exito"
+fondo = "esmalte"
+tipo = "texto"
+variante = "contraste-alto"

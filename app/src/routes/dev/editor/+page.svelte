@@ -14,7 +14,7 @@
 	import { rellenar } from '#lib/codigo/marcadores.ts';
 	import { esEscritorio } from '#lib/plataforma.ts';
 	import muestra from './rustc-e0425.json';
-	import './tokens-provisionales.css';
+	import { ajustes, type ModoColor } from '#lib/estado/ajustes.svelte.ts';
 
 	// 1. Zona editable y diagnóstico. El programa sin marcadores es exactamente el que se pasó por
 	// rustc 1.100.0 para obtener `rustc-e0425.json`: la línea 4 tiene «¿», «á» y «ñ» antes del error.
@@ -161,9 +161,9 @@
 		}))
 	);
 
-	function tema(valor: 'noche' | 'dia' | 'sistema') {
-		if (valor === 'sistema') delete document.documentElement.dataset.tema;
-		else document.documentElement.dataset.tema = valor;
+	// Los tokens y el modo de color son ya los del juego (spike S8): se cambia el ajuste de verdad.
+	function tema(valor: ModoColor) {
+		ajustes.cambiar('modoColor', valor);
 	}
 </script>
 

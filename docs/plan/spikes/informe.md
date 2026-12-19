@@ -11,7 +11,160 @@ arquitectura con estos datos.
 | S2. Taller en un Windows limpio | **Superado** en Windows Sandbox (PR #2 fusionada) | 19-12-2026 |
 | S4. Editor | **Superado** en las pruebas automáticas (Chromium, Firefox, WebKit y WebView2) y en la prueba manual con teclado latinoamericano en Chromium. Quedan Firefox y la app de escritorio con teclado físico. PR #4 fusionada con la CI en verde | 19-12-2026 |
 | S5. Contenido | **Superado** en el equipo de desarrollo: Taplo marca los errores y la verificación caza los 3 retos mal etiquetados en 2 s. Falta verlo en VS Code y que la CI pase en GitHub | 19-12-2026 |
+| S8. Tema y accesibilidad | **Superado** en las pruebas automáticas (Chromium, Firefox y WebKit): sin destello, axe sin violaciones en noche y día, texto al 200 % sin cortes a 1280 y 390 px, foco visible y 54 parejas de contraste comprobadas por `cargo xtask tokens`. Ningún color del canon tuvo que cambiar. Falta que el usuario revise los dos modos en su pantalla ([guía](s8-revision.md)) | 19-12-2026 |
 | S3 y S6 a S12 | Sin empezar | |
+
+---
+
+## S8. Tema y accesibilidad
+
+**Rama:** `h0/s8-tema`. **Dónde se midió:** en el equipo de desarrollo (Windows 11 Pro, Node 24,
+rustc 1.100.0), con Playwright 1.66.0 en Chromium, Firefox y WebKit y `@axe-core/playwright` 4.14.1.
+La guía para tu revisión está en [`s8-revision.md`](s8-revision.md).
+
+### Qué se ha construido
+
+| Pieza | Dónde | Qué hace |
+|---|---|---|
+| Fuente de los tokens | `app/src/lib/tema/tokens.toml` | Los tokens de d.13 en grupos (color base, semánticos, memoria, código, decorativos, materiales, relieve, tipografía, forma, foco y movimiento), cada color con su valor de día y de noche. Seis variantes: Azul telégrafo, Gris acero, daltonismo rojo y verde, contraste alto, movimiento reducido y mínimo. Y 54 parejas de texto y fondo con su mínimo y, cuando el canon la da, su cifra |
+| `cargo xtask tokens` | `xtask/src/tokens.rs` y `orden_tokens.rs` | Valida el TOML (nombres repetidos, colores mal escritos, `var(--x)` que no existe, variantes que cambian un token inexistente), mide cada pareja en noche y día con la fórmula de las WCAG 2.x y falla si una no llega a su mínimo (4,5:1 texto, 3:1 texto grande e interfaz, 7:1 si se pide) o si la cifra del canon no coincide con la medida. Si todo cumple, escribe `tokens.css`. Con `--comprobar` no escribe: falla si el CSS no está al día. Imprime la tabla de medidas en Markdown |
+| `tokens.css` | `app/src/lib/tema/tokens.css` (generado) | Un solo mecanismo (K105): `light-dark(día, noche)` por token, `color-scheme: light dark` sin atributo y `data-tema` que solo fuerza `color-scheme`. Las variantes son bloques aparte. Al final, la lista de contrastes comprobados |
+| Base del tema | `app/src/lib/tema/base.css` | Escala del texto en la raíz (`font-size: calc(100% * var(--escala-texto))`), fondo y texto, `:focus-visible` con el anillo de latón de 3 px y 2 px de separación, botones, teclas de opción, campos, el fundido de 400 ms al cambiar de modo y «Mínimas» sin animaciones |
+| Arranque sin destello | `app/static/tema-inicial.js`, `app/src/app.html` | Síncrono y externo, en el `<head>` antes que nada. Lee de `rc.ajustes.v1` la partida activa o el bloque `equipo` (3.12.13), resuelve «Como el sistema» y «Según la hora» y pone `data-tema`, `data-esmalte`, `data-movimiento`, `data-contraste`, `data-daltonismo` y `--escala-texto`. Con la clave dañada usa los valores por defecto. Deja sus funciones en `window.rcTema` para que la interfaz aplique los cambios con la misma lógica |
+| Estado de los ajustes | `app/src/lib/estado/ajustes.svelte.ts` | Runas `$state` con modo de color (4 valores), horas de «Según la hora», esmalte, tamaño del texto (7 pasos), animaciones (Como el sistema, Completas, Reducidas, Mínimas) y contraste alto (Como el sistema, Sí, No). Guarda al momento en el bloque que manda sin tocar las demás claves, sigue al sistema en vivo, mira la hora cada minuto y se entera de los cambios de otras pestañas |
+| Pantallas | `routes/ajustes/[seccion]` (Aspecto, Lectura, Movimiento), `routes/dev/tema`, `lib/tema/ConmutadorTema.svelte` | Ajustes con etiqueta y ayuda por fila, vista previa, «Restablecer esta sección» con «Deshacer» y el aviso de «No podemos guardar tus ajustes…». El muestrario `/dev/tema` enseña cada pieza y todos los colores como se ven ahora |
+| Pantallas ya existentes | `/`, `/taller`, `/dev/editor` | Pasadas a los tokens: ningún color escrito a mano. Se borró `tokens-provisionales.css` de S4 |
+| Pruebas | `xtask/tests/tokens.rs` (15) y `app/test/e2e/tema.spec.ts` (39 por navegador) | Ver abajo |
+| CI | `.github/workflows/ci.yml` | En «Web», el paso `cargo xtask tokens --comprobar` (con la tabla en el resumen del trabajo). Las pruebas nuevas van en el mismo `npm run e2e` |
+
+### Criterios medidos
+
+| Criterio (tabla 6.13) | Resultado | ¿Cumple? |
+|---|---|---|
+| Sin destello de tema al recargar | Con el sistema en oscuro y «Día» guardado, y al revés, en `/` y en `/ajustes/aspecto`: `data-tema` ya está puesto cuando aparece el `<body>`, y el primer fotograma (el primer `requestAnimationFrame`, que el navegador no da mientras falte una hoja de estilos del `<head>`) y los 39 siguientes tienen el fondo del modo guardado, al abrir y al recargar. Comprobado que la prueba falla si se quita el guion de `app.html` | Sí, en los 3 navegadores |
+| Texto al 200 % sin cortes | En `/`, las tres secciones de Ajustes y `/dev/tema`, a 1280 y a 390 px de ancho: la raíz mide 32 px y el texto base 36; ni la página desborda de lado ni hay elementos con `overflow` oculto que recorten texto, puntos suspensivos o piezas que se salgan (solo la ventanilla de código puede desplazarse). Firefox encontró dos casos a 390 px que Chromium no veía (un título de una palabra y un regulador), ya corregidos | Sí, en los 3 navegadores |
+| Axe sin violaciones en noche y día | 5 pantallas × 2 modos con las reglas WCAG 2.0, 2.1 y 2.2 A y AA y las buenas prácticas: 0 violaciones. Además, `/dev/tema` con contraste alto en noche y día | Sí, en los 3 navegadores |
+| Foco visible en todo | Recorrido con Tab de `/`, `/ajustes/aspecto`, `/ajustes/movimiento` y `/dev/tema` en los dos modos: cada pieza enfocada tiene un contorno sólido de 3 px (en las teclas de opción, la tecla entera). En WebKit, que con Tab solo visita campos de formulario, como Safari, cada pieza se enfoca desde el guion después de pulsar una tecla | Sí |
+| Contrastes de `tokens.toml` comprobados en CI | 54 parejas × 2 modos, todas por encima de su mínimo; las 33 cifras del canon coinciden con la medida. `cargo xtask tokens --comprobar` en el trabajo «Web» | Sí |
+| El usuario revisa los dos modos en su pantalla | Guía en [`s8-revision.md`](s8-revision.md) | Te toca |
+
+### Contrastes medidos
+
+Fórmula de las WCAG 2.x, redondeada a dos decimales. **Ningún color del canon falló**, así que no
+hubo que proponer alternativas. Las parejas más justas son el bronce de los enlaces de día (4,87:1
+sobre el celadón y 4,86:1 sobre el gris acero), el error naranja de daltonismo de día sobre su fondo
+(4,58:1) y el borde de noche sobre el esmalte alto (3,70:1, para un mínimo de 3).
+
+| Pareja | Variante | Noche | Día | Mínimo |
+|---|---|---|---|---|
+| `texto` sobre `esmalte` | de serie | 11,13 | 11,88 | 7 |
+| `texto` sobre `esmalte-alto` | de serie | 8,94 | 13,93 | 7 |
+| `texto` sobre `pizarra` | de serie | 13,02 | 14,64 | 7 |
+| `texto-tenue` sobre `esmalte` | de serie | 7,42 | 5,94 | 4,5 |
+| `texto-tenue` sobre `esmalte-alto` | de serie | 5,96 | 6,97 | 4,5 |
+| `texto-tenue` sobre `pizarra` | de serie | 8,68 | 7,32 | 4,5 |
+| `laton` sobre `esmalte` | de serie | 7,51 | 4,87 | 4,5 |
+| `laton` sobre `esmalte-alto` | de serie | 6,03 | 5,71 | 4,5 |
+| `laton` sobre `pizarra` (foco, zonas editables) | de serie | 8,78 | 6,00 | 3 |
+| `sobre-laton` sobre `laton` | de serie | 7,51 | 6,16 | 4,5 |
+| `sobre-placa` sobre `placa` | de serie | 7,51 | 8,58 | 4,5 |
+| `sobre-granate` sobre `granate` | de serie | 8,35 | 8,18 | 4,5 |
+| `granate-texto` sobre `esmalte` | de serie | 6,14 | 6,47 | 4,5 |
+| `borde` sobre `esmalte` | de serie | 4,61 | 3,88 | 3 |
+| `borde` sobre `esmalte-alto` | de serie | 3,70 | 4,55 | 3 |
+| `borde` sobre `pizarra` | de serie | 5,39 | 4,78 | 3 |
+| `texto` sobre `linea-actual` | de serie | 9,56 | 13,16 | 7 |
+| `codigo-comentario` sobre `pizarra` | de serie | 9,43 | 8,43 | 4,5 |
+| `codigo-comentario` sobre `linea-actual` | de serie | 6,92 | 7,58 | 4,5 |
+| `exito` sobre `esmalte` / sobre `exito-fondo` | de serie | 8,58 / 6,16 | 4,79 / 5,03 | 4,5 |
+| `error` sobre `esmalte` / sobre `error-fondo` | de serie | 6,65 / 6,54 | 5,49 / 5,46 | 4,5 |
+| `aviso` sobre `esmalte` / sobre `aviso-fondo` | de serie | 6,95 / 5,91 | 5,20 / 5,45 | 4,5 |
+| `info` sobre `esmalte` / sobre `info-fondo` | de serie | 7,66 / 6,65 | 5,46 / 5,61 | 4,5 |
+| `texto` sobre `exito-fondo`, `error-fondo`, `aviso-fondo`, `info-fondo` | de serie | 8,00; 10,93; 9,47; 9,67 | 12,49; 11,81; 12,46; 12,22 | 4,5 |
+| `mem-compartido`, `mem-mutable`, `mem-movido` sobre `pizarra` | de serie | 8,96; 7,14; 4,78 | 6,72; 5,67; 3,93 | 3 |
+| `texto` sobre `esmalte` | azul telégrafo | 11,74 | 11,88 | 7 |
+| `texto-tenue`, `laton` sobre `esmalte-alto` | azul telégrafo | 6,42; 6,50 | 6,97; 5,71 | 4,5 |
+| `borde` sobre `esmalte-alto` | azul telégrafo | 3,99 | 4,55 | 3 |
+| `codigo-comentario` sobre `pizarra` | azul telégrafo | 9,72 | 8,43 | 4,5 |
+| `texto` sobre `esmalte` | gris acero | 11,13 | 11,87 | 7 |
+| `texto-tenue`, `laton` sobre `esmalte` | gris acero | 7,42; 7,51 | 5,94; 4,86 | 4,5 |
+| `borde` sobre `esmalte` | gris acero | 4,61 | 3,88 | 3 |
+| `codigo-comentario` sobre `pizarra` | gris acero | 9,43 | 8,48 | 4,5 |
+| `error`, `aviso`, `exito` sobre su fondo | daltonismo rojo y verde | 5,99; 7,85; 8,00 | 4,58; 5,39; 12,49 | 4,5 |
+| `texto` sobre `esmalte` | contraste alto | 16,65 | 18,84 | 7 |
+| `laton` sobre `esmalte` y `sobre-laton` sobre `laton` | contraste alto | 12,10 | 9,89 | 7 |
+| `texto` sobre `linea-actual` | contraste alto | 12,08 | 16,80 | 7 |
+| `codigo-comentario` sobre `pizarra` | contraste alto | 9,87 | 8,96 | 4,5 |
+| `error`, `exito` sobre `esmalte` | contraste alto | 8,14; 10,50 | 7,19; 6,26 | 4,5 |
+
+`cargo xtask tokens` imprime la tabla completa, fila a fila, con los hex de cada pareja.
+
+### Lo que el plan tiene que ajustar
+
+1. **La columna «Contraste» de d.13 mezcla dos medidas en el granate.** De noche, 8,35:1 es el
+   marfil **sobre** el granate (una superficie); de día, 6,47:1 es el granate **como texto** sobre el
+   celadón. El granate de noche como texto sobre el esmalte no se lee (es oscuro sobre oscuro), y por
+   eso la maqueta ya usaba `--granate-texto` (`#EC979E` de noche, 6,14:1) y un texto claro sobre el
+   botón granate. El canon debería recoger los dos tokens: **`granate-texto`** y **`sobre-granate`**
+   (`#FFFBF0` de día, 8,18:1; marfil de noche, 8,35:1). Están en `tokens.toml`.
+2. **Los semánticos se miden sobre el esmalte, pero se usan sobre su fondo.** Las cifras de d.13 son
+   sobre `esmalte`; sobre su propio fondo también cumplen (tabla de arriba), y ahora las dos se
+   comprueban. El error naranja de daltonismo de día queda en 4,58:1 sobre su fondo: es el margen más
+   pequeño de todo el tema.
+3. **`tokens.css` solo lleva variables.** El extracto de 6.5.8 pone la regla `:focus-visible` dentro
+   de `tokens.css`; aquí va en `base.css`, porque `tokens.css` es entero generado. Se añadieron los
+   tokens `--foco-anillo` y `--foco-separacion`, `--zona-pulsable` (44 px) y `--dur-tema` (400 ms; 120
+   con Reducidas, 0 con Mínimas).
+4. **`tema-inicial.js` no son «unas 15 líneas»**, sino unas 60 de código: resuelve seis atributos,
+   «Según la hora» con las horas guardadas y la partida activa, y deja sus funciones en
+   `window.rcTema` para que la interfaz no repita la lógica. Sigue siendo síncrono, externo y sin
+   dependencias.
+5. **`--escala-texto` solo se aplica en la raíz.** El tema escala el `font-size` de `<html>` y todo
+   lo que está en `rem` crece con él. Los componentes de S4 multiplicaban además por
+   `--escala-texto`, con lo que al 200 % el código salía al 400 %. Corregido con un cambio mínimo en
+   `lib/codigo/` (`tema.ts`, `CodigoLeible.svelte`, `EditorRust.svelte`). El plan (CMP-15 y 5.4.3)
+   debería decir que nadie más multiplica por la escala.
+6. **Leer un color desde JavaScript.** 6.5.8 dice que la escena 3D y los lienzos leen los tokens
+   con `getComputedStyle(document.documentElement)`. No funciona tal cual: la variable devuelve el
+   texto `light-dark(#D8E4DC, #16332C)` sin resolver, en los tres navegadores. Hay que leer el color
+   ya resuelto de un elemento que lo use (por ejemplo, el `background-color` de una muestra), como
+   hace `/dev/tema`. Y las duraciones: el minificador de Vite reescribe `400ms` como `.4s`, así que
+   quien las lea tiene que entender las dos unidades (`milisegundos()` en `ajustes.svelte.ts`).
+7. **El destello solo se puede comprobar en una compilación.** Con `vite dev` el CSS llega por
+   JavaScript y siempre hay un destello; con `vite build` SvelteKit enlaza el CSS del `+layout` raíz
+   en el `<head>` y el navegador no pinta hasta tenerlo. Por eso `tokens.css` y `base.css` se importan
+   en `routes/+layout.svelte` y no en otro sitio. La prueba A8 de 22707 debería decirlo.
+8. **Lo que no hace este *spike*:** las distancias CIEDE2000 del gris de lápiz y de los semánticos de
+   daltonismo (5.3.6 y 4.14.4) que 6.5.8 también pide a `cargo xtask tokens`; las fuentes (S11), con
+   las que habrá que volver a pasar la prueba del 200 %; «Fuente» y «Lectura fácil» (`data-fuente`);
+   el ajuste de daltonismo en pantalla (los tokens y el atributo sí están); las horas de «Según la
+   hora» solo en punto; el aviso de «Deshacer» sin los 10 s ni «Avisos recientes», y el contraste de
+   Windows (`forced-colors`), que hay que probar a mano.
+9. **`@axe-core/playwright` no estaba en `app/package.json`.** Se añadió la 4.14.1 exacta de 6.3.2.
+10. **Partir palabras.** Con el texto al 200 % en 390 px, una palabra larga no cabe. El cuerpo usa
+    `overflow-wrap: break-word` y `hyphens: auto` (`lang="es"`), y los títulos `overflow-wrap:
+    anywhere`, que también cuenta dentro de las filas flexibles. 5.4.3 habla de pasar a una columna
+    con `data-texto-grande`; con `flex-wrap` y estas reglas no ha hecho falta.
+
+### Cómo probarlo en tu equipo
+
+```powershell
+cargo xtask tokens --comprobar
+```
+
+```powershell
+cargo test -p xtask --test tokens
+```
+
+```powershell
+cargo xtask wasm --desarrollo
+cd app
+npm ci
+npm run check
+npx playwright test test/e2e/tema.spec.ts
+```
+
+Para mirarlo tú, sigue [`s8-revision.md`](s8-revision.md).
 
 ---
 

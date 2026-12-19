@@ -8,6 +8,8 @@
 //! - `cargo xtask contenido [--verificar]`: valida `contenido/` y lo compila a JSON; con
 //!   `--verificar`, contrasta cada reto con el `rustc` real (plan 6.8). Ver `xtask::contenido`.
 //! - `cargo xtask esquema`: genera el esquema JSON de los retos en `contenido/esquema/`.
+//! - `cargo xtask tokens [--comprobar]`: genera `app/src/lib/tema/tokens.css` desde `tokens.toml` y
+//!   comprueba los contrastes declarados (plan 6.5.8). Ver `xtask::tokens`.
 
 use std::env;
 use std::fs;
@@ -17,6 +19,7 @@ use std::process::{Command, ExitCode};
 use std::time::Instant;
 
 mod orden_contenido;
+mod orden_tokens;
 
 /// Presupuesto del WASM de la web comprimido con brotli (plan 6.12.1, criterio de S1).
 const PRESUPUESTO_BROTLI: u64 = 200 * 1024;
@@ -32,6 +35,7 @@ fn main() -> ExitCode {
         Some("medir") => orden_medir(),
         Some("contenido") => orden_contenido::ejecutar(&argumentos[1..], &raiz()),
         Some("esquema") => orden_contenido::esquema(&raiz()),
+        Some("tokens") => orden_tokens::ejecutar(&argumentos[1..], &raiz()),
         _ => {
             eprintln!("Uso: cargo xtask wasm [--desarrollo] [--superficie-completa]");
             eprintln!("     cargo xtask medir");
@@ -39,6 +43,7 @@ fn main() -> ExitCode {
                 "     cargo xtask contenido [--verificar] [--aceptar] [--hilos N] [--raiz CARPETA] [--sin-instantaneas]"
             );
             eprintln!("     cargo xtask esquema");
+            eprintln!("     cargo xtask tokens [--comprobar]");
             return ExitCode::from(2);
         }
     };

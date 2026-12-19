@@ -17,6 +17,7 @@
     "medir-editor": "node scripts/medir-editor.mjs"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@codemirror/autocomplete": "6.20.4",
     "@codemirror/commands": "6.11.2",
     "@codemirror/lang-rust": "6.0.2",
