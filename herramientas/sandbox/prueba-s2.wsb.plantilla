@@ -1,0 +1,30 @@
+<!--
+  Prueba del spike S2 en Windows Sandbox (plan maestro 6.13). Copia este archivo como
+  prueba-s2.wsb, cambia RUTA por una carpeta tuya FUERA de AppData (por ejemplo C:\Users\tu\sandbox-s2)
+  y pon en RUTA\entrada: prueba-s2.ps1, el instalador de la app (target\release\bundle\nsis\*setup.exe)
+  y prueba_sandbox.exe compilado con CRT estático:
+    $env:RUSTFLAGS="-C target-feature=+crt-static"
+    cargo build --release -p taller --example prueba_sandbox --target x86_64-pc-windows-msvc
+  Después, doble clic en prueba-s2.wsb. Los resultados quedan en RUTA\resultados.
+  vGPU va desactivado: con él, en este equipo la sesión se cortaba con el error 0x80072746.
+-->
+<Configuration>
+  <vGPU>Disable</vGPU>
+  <Networking>Enable</Networking>
+  <MemoryInMB>4096</MemoryInMB>
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>RUTA\entrada</HostFolder>
+      <SandboxFolder>C:\Users\WDAGUtilityAccount\Desktop\entrada</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>RUTA\resultados</HostFolder>
+      <SandboxFolder>C:\Users\WDAGUtilityAccount\Desktop\resultados</SandboxFolder>
+      <ReadOnly>false</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+  <LogonCommand>
+    <Command>powershell.exe -ExecutionPolicy Bypass -File C:\Users\WDAGUtilityAccount\Desktop\entrada\prueba-s2.ps1</Command>
+  </LogonCommand>
+</Configuration>
