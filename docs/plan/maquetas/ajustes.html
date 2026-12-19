@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajustes</title>
+<script src="estilos/tema.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Besley:ital,wght@0,400..900;1,400..900&family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&family=Atkinson+Hyperlegible+Next:wght@200..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos/herrumbre.css">
+<style>
+  .pantalla { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--esp-5); padding: var(--esp-5) var(--esp-7) var(--esp-8); align-items: start; }
+  .indice { grid-column: 1 / 4; position: sticky; top: var(--esp-4); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--esp-4); min-width: 0; }
+  .indice ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+  .indice a {
+    display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 12px; border-radius: var(--radio-boton);
+    color: var(--texto); text-decoration: none; font-weight: 600;
+  }
+  .indice a .icono { color: var(--laton); }
+  .indice a:hover { background: color-mix(in srgb, var(--esmalte-alto) 70%, transparent); }
+  .indice a[aria-current="true"] { background: var(--esmalte-alto); box-shadow: var(--relieve-1), inset 0 0 0 2px var(--laton); }
+  .indice .guardado { font-size: .875rem; color: var(--texto-tenue); padding-left: 12px; display: flex; gap: 8px; align-items: center; }
+  .indice .guardado .icono { width: 18px; height: 18px; color: var(--exito); }
+
+  .contenido { grid-column: 4 / 13; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--esp-6); max-width: 960px; min-width: 0; }
+  .seccion { border-radius: var(--radio-puerta); background: var(--esmalte-alto); box-shadow: var(--puerta); padding: var(--esp-5) var(--esp-6) var(--esp-4); scroll-margin-top: var(--esp-4); }
+  .seccion > h2 { font-family: var(--fuente-titulos); font-weight: 700; font-size: 1.75rem; line-height: 1.2; display: flex; align-items: center; gap: 12px; }
+  .seccion > h2 .icono { width: 26px; height: 26px; color: var(--laton); }
+  .seccion > p.intro { color: var(--texto-tenue); font-size: 1rem; margin-top: 4px; max-width: 64ch; }
+  .fila { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, auto); gap: var(--esp-3) var(--esp-6); align-items: center; padding: var(--esp-4) 0; }
+  .fila + .fila { box-shadow: 0 -1px 0 color-mix(in srgb, var(--borde) 30%, transparent); }
+  .fila__texto { display: grid; gap: 2px; }
+  .fila__texto .etiqueta { font-weight: 600; font-size: 1.125rem; line-height: 1.4; }
+  .fila__texto .ayuda { font-size: 1rem; color: var(--texto-tenue); line-height: 1.5; max-width: 56ch; }
+  .fila__control { justify-self: end; display: flex; align-items: center; gap: var(--esp-3); flex-wrap: wrap; justify-content: flex-end; }
+  .fila__control .valor { min-width: 4.5ch; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .regulador-caja { display: grid; grid-template-columns: 240px auto; gap: 14px; align-items: center; }
+  .marcas { display: flex; justify-content: space-between; font-size: .875rem; color: var(--texto-tenue); padding: 0 6px; margin-top: -6px; font-variant-numeric: tabular-nums; }
+  .campo {
+    min-height: 44px; padding: 8px 14px; border-radius: var(--radio-campo); border: 0; width: 240px;
+    background: var(--pizarra); box-shadow: var(--grabado), inset 0 0 0 1px var(--borde); font-size: 1.125rem;
+  }
+  .campo:focus-visible { outline: 3px solid var(--laton); outline-offset: 2px; }
+
+  .muestra { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--esp-3); padding: var(--esp-4); border-radius: var(--radio-ventanilla); background: var(--pizarra); box-shadow: var(--grabado); margin-top: var(--esp-2); }
+  .muestra .codigo { font-size: 1rem; overflow-x: auto; }
+  .muestra .codigo .l { grid-template-columns: 52px 1fr; }
+  .estados { display: flex; gap: var(--esp-4); flex-wrap: wrap; font-size: 1rem; }
+  .estados span { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 8px; border-radius: var(--radio-ficha); }
+  .estados .icono { width: 20px; height: 20px; }
+  .e-ok { color: var(--exito); background: var(--exito-fondo); }
+  .e-mal { color: var(--error); background: var(--error-fondo); }
+  .e-aviso { color: var(--aviso); background: var(--aviso-fondo); }
+  .e-ok b, .e-mal b, .e-aviso b { color: var(--texto); font-weight: 600; }
+  .muestra-texto { font-size: 1.125rem; line-height: 1.6; max-width: 56ch; padding: var(--esp-3) var(--esp-4); border-radius: var(--radio-ventanilla); background: var(--pizarra); box-shadow: var(--grabado); margin: var(--esp-2) 0 var(--esp-2); }
+  .descripcion-mov { font-size: 1rem; color: var(--texto-tenue); margin-top: 6px; max-width: 56ch; }
+  .prueba-mov { display: flex; align-items: center; gap: var(--esp-4); }
+  .prueba-mov svg { width: 120px; height: 120px; }
+  .aviso-sistema { display: flex; gap: 8px; align-items: flex-start; font-size: 1rem; color: var(--texto); padding: var(--esp-2) var(--esp-3); border-radius: var(--radio-campo); background: var(--info-fondo); margin-top: var(--esp-2); }
+  .aviso-sistema .icono { color: var(--info); flex: none; margin-top: 2px; width: 20px; height: 20px; }
+  .datos-acciones { display: flex; flex-wrap: wrap; gap: var(--esp-3); }
+  .zona-peligro { margin-top: var(--esp-2); padding: var(--esp-4); border-radius: var(--radio-ventanilla); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--granate-texto) 60%, transparent); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--esp-4); align-items: center; }
+  .zona-peligro h3 { font-size: 1.125rem; font-weight: 700; }
+  .zona-peligro p { font-size: 1rem; color: var(--texto-tenue); max-width: 56ch; }
+
+  dialog { border: 0; padding: 0; border-radius: var(--radio-ficha); background: var(--esmalte-alto); color: var(--texto); box-shadow: var(--ficha); max-width: min(560px, 92vw); }
+  dialog::backdrop { background: rgb(4 16 13 / .6); }
+  .dialogo { padding: var(--esp-6); display: grid; gap: var(--esp-4); }
+  .dialogo h2 { font-family: var(--fuente-titulos); font-size: 1.5rem; font-weight: 700; line-height: 1.25; }
+  .dialogo .acciones { display: flex; flex-wrap: wrap; gap: var(--esp-3); }
+
+  @media (max-width: 1100px) {
+    .pantalla { grid-template-columns: minmax(0, 1fr); padding: var(--esp-4) var(--esp-4) var(--esp-7); }
+    .indice { grid-column: 1; position: static; }
+    .indice ol { display: flex; flex-wrap: wrap; gap: 6px; }
+    .contenido { grid-column: 1; }
+  }
+  @media (max-width: 767px) {
+    .enlace-icono .etiqueta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .enlace-icono { min-width: 44px; justify-content: center; }
+    .indice ol { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+    .indice a { white-space: nowrap; }
+    .seccion { padding: var(--esp-4); }
+    .fila { grid-template-columns: minmax(0, 1fr); }
+    .fila__control { justify-self: start; justify-content: flex-start; }
+    .regulador-caja { grid-template-columns: minmax(0, 1fr) auto; width: 100%; }
+    .fila__control:has(.regulador-caja) { width: 100%; }
+    .zona-peligro { grid-template-columns: minmax(0, 1fr); }
+    .campo { width: 100%; }
+    .fila__control:has(.campo) { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<a class="saltar" href="#aspecto">Saltar a los ajustes</a>
+<header class="cabecera">
+  <div class="placa"><h1>Ajustes</h1><p>Se aplican y se guardan al momento</p></div>
+  <div class="cabecera__herramientas">
+    <a class="enlace-icono" href="portada.html"><svg class="icono" aria-hidden="true"><use href="#i-casa"/></svg><span class="etiqueta">Volver a la portada</span></a>
+    <div class="conmutador-tema" role="radiogroup" aria-label="Modo de color" data-conmutador-tema>
+      <label><input type="radio" name="tema-rapido" value="noche"><svg class="icono" aria-hidden="true"><use href="#i-luna"/></svg>Noche</label>
+      <label><input type="radio" name="tema-rapido" value="dia"><svg class="icono" aria-hidden="true"><use href="#i-sol"/></svg>Día</label>
+    </div>
+  </div>
+</header>
+
+<div class="pantalla">
+  <nav class="indice" aria-label="Secciones de ajustes">
+    <ol>
+      <li><a href="#aspecto" aria-current="true"><svg class="icono" aria-hidden="true"><use href="#i-automatico"/></svg>Aspecto</a></li>
+      <li><a href="#lectura"><svg class="icono" aria-hidden="true"><use href="#i-texto"/></svg>Lectura</a></li>
+      <li><a href="#movimiento"><svg class="icono" aria-hidden="true"><use href="#i-ondas"/></svg>Movimiento</a></li>
+      <li><a href="#sonido"><svg class="icono" aria-hidden="true"><use href="#i-altavoz"/></svg>Sonido</a></li>
+      <li><a href="#juego"><svg class="icono" aria-hidden="true"><use href="#i-dial"/></svg>Juego</a></li>
+      <li><a href="#datos"><svg class="icono" aria-hidden="true"><use href="#i-archivo"/></svg>Tus datos</a></li>
+    </ol>
+    <p class="guardado" role="status" id="guardado"><svg class="icono" aria-hidden="true"><use href="#i-exito"/></svg><span>Todo guardado en este navegador.</span></p>
+  </nav>
+
+  <main class="contenido">
+    <!-- ================= Aspecto ================= -->
+    <section class="seccion" id="aspecto" aria-labelledby="h-aspecto">
+      <h2 id="h-aspecto"><svg class="icono" aria-hidden="true"><use href="#i-automatico"/></svg>Aspecto</h2>
+      <p class="intro">La misma caja con otra luz: de noche, esmalte verde bajo la farola; de día, esmalte de oficina.</p>
+      <div class="fila">
+        <div class="fila__texto"><span class="etiqueta" id="l-tema">Modo de color</span><span class="ayuda" id="ayuda-tema">Automático sigue a tu sistema.</span></div>
+        <div class="fila__control">
+          <div class="teclas" role="radiogroup" aria-labelledby="l-tema" aria-describedby="ayuda-tema">
+            <label><input type="radio" name="tema" value="sistema"><span class="bola" aria-hidden="true"></span>Automático</label>
+            <label><input type="radio" name="tema" value="noche"><span class="bola" aria-hidden="true"></span>Noche</label>
+            <label><input type="radio" name="tema" value="dia"><span class="bola" aria-hidden="true"></span>Día</label>
+          </div>
+        </div>
+      </div>
+      <div class="fila">
+        <div class="fila__texto"><span class="etiqueta" id="l-contraste">Contraste alto</span><span class="ayuda" id="a-contraste">Quita texturas y superficies intermedias, y engrosa los bordes.</span></div>
+        <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="false" aria-labelledby="l-contraste" aria-describedby="a-contraste" data-ajuste="contraste" data-si="alto" data-no="normal"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Apagado</span></button></div>
+      </div>
+      <div class="fila">
+        <div class="fila__texto"><span class="etiqueta" id="l-dalt">Colores para daltonismo</span><span class="ayuda" id="a-dalt">Cambia verde y rojo por azul y naranja. Los iconos y las formas ya distinguen cada estado.</span></div>
+        <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="false" aria-labelledby="l-dalt" aria-describedby="a-dalt" data-ajuste="daltonismo" data-si="true" data-no="false"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Apagado</span></button></div>
+      </div>
+      <div class="muestra" aria-label="Vista previa del aspecto">
+<pre class="codigo"><span class="l actual"><span class="n">6</span><span>    <span class="m">println!</span>(<span class="s">"{}"</span>, botin.len()); <span class="co">// 8 bytes</span></span></span></pre>
+        <p class="estados"><span class="e-ok"><svg class="icono" aria-hidden="true"><use href="#i-exito"/></svg><b>Conforme</b></span><span class="e-mal"><svg class="icono" aria-hidden="true"><use href="#i-error"/></svg><b>No compila</b></span><span class="e-aviso"><svg class="icono" aria-hidden="true"><use href="#i-aviso"/></svg><b>Nota al margen</b></span></p>
+      </div>
+    </section>
+
+    <!-- ================= Lectura ================= -->
+    <section class="seccion" id="lectura" aria-labelledby="h-lectura">
+      <h2 id="h-lectura"><svg class="icono" aria-hidden="true"><use href="#i-texto"/></svg>Lectura</h2>
+      <div class="fila">
+        <div class="fila__texto"><label class="etiqueta" for="escala">Tamaño del texto</label><span class="ayuda">Cambia todo el texto del juego, también el código. El zoom del navegador sigue funcionando.</span></div>
+        <div class="fila__control">
+          <div>
+            <div class="regulador-caja"><input class="regulador" type="range" id="escala" min="90" max="150" step="10" value="100" aria-valuetext="100 %"><span class="valor" id="v-escala">100 %</span></div>
+            <div class="marcas" aria-hidden="true" style="width:240px"><span>90</span><span>100</span><span>110</span><span>120</span><span>130</span><span>140</span><span>150</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="fila">
+        <div class="fila__texto"><span class="etiqueta" id="l-fuente">Letra de lectura</span><span class="ayuda" id="a-fuente">Lectura fácil usa Atkinson Hyperlegible, pensada para distinguir letras parecidas.</span></div>
+        <div class="fila__control">
+          <div class="teclas" role="radiogroup" aria-labelledby="l-fuente" aria-describedby="a-fuente">
+            <label><input type="radio" name="fuente" value="archivo"><span class="bola" aria-hidden="true"></span><span style="font-family: Archivo">Archivo</span></label>
+            <label><input type="radio" name="fuente" value="lectura-facil"><span class="bola" aria-hidden="true"></span><span style="font-family: 'Atkinson Hyperlegible Next'">Lectura fácil</span></label>
+          </div>
+        </div>
+      </div>
+      <p class="muestra-texto" aria-hidden="true">Mover es entregar la llave: después de <code>let maleta = botin;</code>, la taquilla es de <code>maleta</code>. Il1 O0 rn m.</p>
+      <div class="fila">
+        <div class="fila__texto"><span class="etiqueta" id="l-ingles">Mostrar los términos en inglés</span><span class="ayuda" id="a-ingles">Así: préstamo (<i>borrow</i>). Ayuda a buscar en internet y a leer el Libro.</span></div>
+        <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="true" aria-labelledby="l-ingles" aria-describedby="a-ingles" data-ajuste="ingles" data-si="true" data-no="false"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Encendido</span></button></div>
+      </div>
+      <div class="fila">
+        <div class="fila__texto"><span class="etiqueta" id="l-rustc">Abrir el mensaje original de rustc</span><span class="ayuda" id="a-rustc">La ficha del Escribano mostrará el mensaje en inglés ya desplegado, con sus notas.</span></div>
+        <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="false" aria-labelledby="l-rustc" aria-describedby="a-rustc" data-ajuste="rustc" data-si="true" data-no="false"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Apagado</span></button></div>
+      </div>
+    </section>
+
+    <!-- ================= Movimiento ================= -->
+    <section class="seccion" id="movimiento" aria-labelledby="h-mov">
+      <h2 id="h-mov"><svg class="icono" aria-hidden="true"><use href="#i-ondas"/></svg>Movimiento</h2>
+      <div class="fila">
+        <div class="fila__texto">
+          <span class="etiqueta" id="l-mov">Animaciones</span>
+          <span class="ayuda" id="d-mov"></span>
+          <p class="aviso-sistema" id="aviso-mov" hidden><svg class="icono" aria-hidden="true"><use href="#i-info"/></svg><span>Tu sistema pide menos movimiento, así que empezamos en «Reducidas».</span></p>
+        </div>
+        <div class="fila__control">
+          <div class="teclas" role="radiogroup" aria-labelledby="l-mov" aria-describedby="d-mov">
+            <label><input type="radio" name="movimiento" value="completo"><span class="bola" aria-hidden="true"></span>Completas</label>
+            <label><input type="radio" name="movimiento" value="reducido"><span class="bola" aria-hidden="true"></span>Reducidas</label>
+            <label><input type="radio" name="movimiento" value="ninguno"><span class="bola" aria-hidden="true"></span>Mínimas</label>
+          </div>
+        </div>
+      </div>
+      <div class="fila">
+        <div class="fila__texto"><span class="etiqueta">Pruébalo con el dial</span><span class="ayuda">Así se moverá al elegir una respuesta.</span></div>
+        <div class="fila__control prueba-mov">
+          <svg class="dial" id="dial-prueba" aria-hidden="true"></svg>
+          <button class="boton boton--secundario" type="button" id="probar-mov">Girar el dial</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Sonido ================= -->
+    <section class="seccion" id="sonido" aria-labelledby="h-sonido">
+      <h2 id="h-sonido"><svg class="icono" aria-hidden="true"><use href="#i-altavoz"/></svg>Sonido</h2>
+      <p class="intro">Ningún dato llega solo por sonido: todo lo que suena tiene su piloto, su ficha o su texto.</p>
+      <div class="fila"><div class="fila__texto"><label class="etiqueta" for="vol-general">Volumen general</label></div>
+        <div class="fila__control"><div class="regulador-caja"><input class="regulador volumen" type="range" id="vol-general" min="0" max="100" step="5" value="80"><span class="valor">80 %</span></div></div></div>
+      <div class="fila"><div class="fila__texto"><label class="etiqueta" for="vol-musica">Música</label><span class="ayuda">Jazz de salón por capas: crece al alinear ruedas.</span></div>
+        <div class="fila__control"><div class="regulador-caja"><input class="regulador volumen" type="range" id="vol-musica" min="0" max="100" step="5" value="45"><span class="valor">45 %</span></div></div></div>
+      <div class="fila"><div class="fila__texto"><label class="etiqueta" for="vol-ambiente">Ambiente</label><span class="ayuda">Lluvia, tranvías y el puerto.</span></div>
+        <div class="fila__control"><div class="regulador-caja"><input class="regulador volumen" type="range" id="vol-ambiente" min="0" max="100" step="5" value="60"><span class="valor">60 %</span></div></div></div>
+      <div class="fila"><div class="fila__texto"><label class="etiqueta" for="vol-efectos">Efectos</label><span class="ayuda">El dial, las ruedas, los pestillos y el sello.</span></div>
+        <div class="fila__control"><div class="regulador-caja"><input class="regulador volumen" type="range" id="vol-efectos" min="0" max="100" step="5" value="75"><span class="valor">75 %</span></div></div></div>
+      <div class="fila">
+        <div class="fila__texto"><span class="etiqueta" id="l-subs">Subtítulos de sonido</span><span class="ayuda" id="a-subs">Una banda discreta abajo a la izquierda: «clic del dial», «campana de alarma».</span></div>
+        <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="true" aria-labelledby="l-subs" aria-describedby="a-subs" data-ajuste="subtitulos" data-si="true" data-no="false"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Encendido</span></button></div>
+      </div>
+      <div class="fila">
+        <div class="fila__texto"><span class="etiqueta" id="l-calma">Modo calma</span><span class="ayuda" id="a-calma">Sin alarmas sonoras ni música de tensión. La alarma pasa a ser una campanilla suave.</span></div>
+        <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="false" aria-labelledby="l-calma" aria-describedby="a-calma" data-ajuste="calma" data-si="true" data-no="false"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Apagado</span></button></div>
+      </div>
+      <div class="fila">
+        <div class="fila__texto"><span class="etiqueta" id="l-mono">Audio en mono</span><span class="ayuda" id="a-mono">Para oír todo por un solo auricular o un solo oído.</span></div>
+        <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="false" aria-labelledby="l-mono" aria-describedby="a-mono" data-ajuste="mono" data-si="true" data-no="false"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Apagado</span></button></div>
+      </div>
+      <div class="fila">
+        <div class="fila__texto"><span class="etiqueta" id="l-foco">Silenciar al cambiar de ventana</span><span class="ayuda" id="a-foco">El juego se calla cuando miras otra cosa.</span></div>
+        <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="true" aria-labelledby="l-foco" aria-describedby="a-foco" data-ajuste="silenciar" data-si="true" data-no="false"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Encendido</span></button></div>
+      </div>
+    </section>
+
+    <!-- ================= Juego ================= -->
+    <section class="seccion" id="juego" aria-labelledby="h-juego">
+      <h2 id="h-juego"><svg class="icono" aria-hidden="true"><use href="#i-dial"/></svg>Juego</h2>
+      <p class="intro">Nada de esto borra lo que has aprendido ni cambia lo que enseña cada caja.</p>
+      <div class="fila">
+        <div class="fila__texto"><label class="etiqueta" for="alias">Tu alias en Herrumbre</label><span class="ayuda" id="a-alias">Así te llaman los personajes. Entre 2 y 20 letras.</span></div>
+        <div class="fila__control"><input class="campo" id="alias" type="text" value="Gato" maxlength="20" autocomplete="nickname" aria-describedby="a-alias"></div>
+      </div>
+      <div class="fila">
+        <div class="fila__texto"><span class="etiqueta" id="l-seg">Marcar mi seguridad antes de probar</span><span class="ayuda" id="a-seg">Eliges de 1 a 3 ganzúas lo seguro que estás. Si fallas estando seguro, el juego te lo señala: eso se recuerda muy bien.</span></div>
+        <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="false" aria-labelledby="l-seg" aria-describedby="a-seg" data-ajuste="seguridad" data-si="true" data-no="false"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Apagado</span></button></div>
+      </div>
+      <div class="fila">
+        <div class="fila__texto"><span class="etiqueta" id="l-alarma">Alarma general en la caja del distrito</span><span class="ayuda" id="a-alarma">En las cajas normales la alarma siempre es suave. Apagado, también lo es en la caja del distrito.</span></div>
+        <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="true" aria-labelledby="l-alarma" aria-describedby="a-alarma" data-ajuste="alarma" data-si="true" data-no="false"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Encendido</span></button></div>
+      </div>
+      <div class="fila">
+        <div class="fila__texto"><span class="etiqueta" id="l-reloj">Contrarreloj en el repaso</span><span class="ayuda" id="a-reloj">Solo para llaves pulidas (conceptos dominados). Nunca en las cajas nuevas.</span></div>
+        <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="false" aria-labelledby="l-reloj" aria-describedby="a-reloj" data-ajuste="contrarreloj" data-si="true" data-no="false"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Apagado</span></button></div>
+      </div>
+      <div class="fila">
+        <div class="fila__texto"><span class="etiqueta" id="l-oxido">Avisarme de las llaves oxidadas</span><span class="ayuda" id="a-oxido">Un aviso al abrir el juego, nunca fuera de él.</span></div>
+        <div class="fila__control"><button class="interruptor" type="button" role="switch" aria-checked="true" aria-labelledby="l-oxido" aria-describedby="a-oxido" data-ajuste="oxido" data-si="true" data-no="false"><span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span><span class="interruptor__estado">Encendido</span></button></div>
+      </div>
+    </section>
+
+    <!-- ================= Tus datos ================= -->
+    <section class="seccion" id="datos" aria-labelledby="h-datos">
+      <h2 id="h-datos"><svg class="icono" aria-hidden="true"><use href="#i-archivo"/></svg>Tus datos</h2>
+      <p class="intro">Tu partida se guarda solo en este navegador. Nadie más la ve: no hay cuentas ni servidor. Última copia: hoy a las 22:40.</p>
+      <div class="fila">
+        <div class="fila__texto"><span class="etiqueta">Copia de tu partida</span><span class="ayuda">Un archivo <code>.json</code> con tu progreso, tus insignias y tu llavero. Sirve para cambiar de equipo o para la versión de escritorio.</span></div>
+        <div class="fila__control datos-acciones">
+          <button class="boton boton--secundario" type="button"><svg class="icono" aria-hidden="true"><use href="#i-exportar"/></svg>Exportar progreso</button>
+          <button class="boton boton--secundario" type="button"><svg class="icono" aria-hidden="true"><use href="#i-importar"/></svg>Importar progreso</button>
+        </div>
+      </div>
+      <div class="zona-peligro">
+        <div><h3>Empezar una partida nueva</h3><p>Para empezar de cero hay que borrar tu progreso. Si quieres volver a esta partida, exporta antes una copia.</p></div>
+        <button class="boton boton--peligro" type="button" id="abrir-borrar"><svg class="icono" aria-hidden="true"><use href="#i-papelera"/></svg>Borrar mi progreso</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlg-borrar" aria-labelledby="dlg-titulo" aria-describedby="dlg-texto">
+  <form method="dialog" class="dialogo">
+    <h2 id="dlg-titulo">¿Borrar todo tu progreso?</h2>
+    <p id="dlg-texto">Perderás 4 distritos, 9 insignias y tu llavero. No se puede deshacer.</p>
+    <div class="acciones">
+      <button class="boton boton--peligro" value="borrar">Borrar mi progreso</button>
+      <button class="boton boton--principal" value="mantener" autofocus>Mantener mi progreso</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const H = Herrumbre;
+  const aviso = document.getElementById("guardado").querySelector("span");
+  let t;
+  function guardar(cambios) {
+    const a = H.guardarAjustes(cambios);
+    H.aplicar(a);
+    aviso.textContent = "Cambio guardado.";
+    clearTimeout(t); t = setTimeout(() => (aviso.textContent = "Todo guardado en este navegador."), 2500);
+    pintar();
+    return a;
+  }
+
+  // ---- Grupos de opción
+  function enlazarRadios(nombre, clave, alCambiar) {
+    document.querySelectorAll(`input[name="${nombre}"]`).forEach((r) => r.addEventListener("change", () => {
+      if (nombre === "tema") document.documentElement.classList.add("cambiando-tema");
+      guardar({ [clave]: r.value });
+      if (alCambiar) alCambiar(r.value);
+      setTimeout(() => document.documentElement.classList.remove("cambiando-tema"), 450);
+      document.querySelectorAll('[data-conmutador-tema] input').forEach((i) => (i.checked = i.value === document.documentElement.dataset.tema));
+    }));
+  }
+  enlazarRadios("tema", "tema");
+  enlazarRadios("fuente", "fuente");
+  enlazarRadios("movimiento", "movimiento");
+
+  // ---- Interruptores de baquelita
+  document.querySelectorAll(".interruptor[data-ajuste]").forEach((b) => b.addEventListener("click", () => {
+    const on = b.getAttribute("aria-checked") !== "true";
+    b.setAttribute("aria-checked", String(on));
+    b.querySelector(".interruptor__estado").textContent = on ? "Encendido" : "Apagado";
+    const v = on ? b.dataset.si : b.dataset.no;
+    guardar({ [b.dataset.ajuste]: v === "true" ? true : v === "false" ? false : v });
+  }));
+
+  // ---- Reguladores: el valor siempre en texto al lado
+  function relleno(r) { r.style.setProperty("--relleno", ((r.value - r.min) / (r.max - r.min) * 100) + "%"); }
+  const escala = document.getElementById("escala");
+  escala.addEventListener("input", () => {
+    relleno(escala);
+    const v = `${escala.value} %`;
+    document.getElementById("v-escala").textContent = v;
+    escala.setAttribute("aria-valuetext", v);
+    guardar({ escala: escala.value / 100 });
+  });
+  document.querySelectorAll(".regulador.volumen").forEach((r) => {
+    relleno(r);
+    r.setAttribute("aria-valuetext", `${r.value} %`);
+    r.addEventListener("input", () => {
+      relleno(r); r.nextElementSibling.textContent = `${r.value} %`; r.setAttribute("aria-valuetext", `${r.value} %`);
+      guardar({ ["volumen-" + r.id.replace("vol-", "")]: Number(r.value) });
+    });
+  });
+
+  // ---- Vista previa del movimiento
+  const dial = H.dial(document.getElementById("dial-prueba"), { id: "prueba", inicial: -45 });
+  let pos = 0;
+  document.getElementById("probar-mov").addEventListener("click", () => {
+    pos = (pos + 1) % 4;
+    dial.girarA([-45, 45, 135, -135][pos], 1);
+  });
+  const TEXTO_MOV = {
+    completo: "El dial gira en saltos, la llave viaja por la lámina y la apertura dura unos 2,6 segundos.",
+    reducido: "Fundidos cortos. El dial salta a su sitio y nada se desplaza por la pantalla.",
+    ninguno: "Cambios directos, sin fundidos. Lo que cambió en la lámina se sigue marcando con un halo fijo.",
+  };
+
+  // ---- Pintar el estado guardado
+  function pintar() {
+    const a = H.leerAjustes();
+    const tema = H.params.get("tema") || a.tema || "sistema";
+    document.querySelectorAll('input[name="tema"]').forEach((r) => (r.checked = r.value === tema));
+    const oscuro = matchMedia("(prefers-color-scheme: dark)").matches;
+    document.getElementById("ayuda-tema").textContent = tema === "sistema"
+      ? `Automático sigue a tu sistema. Ahora mismo te pide ${oscuro ? "noche" : "día"}.`
+      : "Automático sigue a tu sistema.";
+    const fuente = a.fuente || "archivo";
+    document.querySelectorAll('input[name="fuente"]').forEach((r) => (r.checked = r.value === fuente));
+    const mov = document.documentElement.dataset.movimiento;
+    document.querySelectorAll('input[name="movimiento"]').forEach((r) => (r.checked = r.value === mov));
+    document.getElementById("d-mov").textContent = TEXTO_MOV[mov];
+    document.getElementById("aviso-mov").hidden = !(matchMedia("(prefers-reduced-motion: reduce)").matches && !a.movimiento);
+    escala.value = Math.round((a.escala || 1) * 100); relleno(escala);
+    document.getElementById("v-escala").textContent = `${escala.value} %`;
+    document.querySelectorAll(".interruptor[data-ajuste]").forEach((b) => {
+      const k = b.dataset.ajuste;
+      if (!(k in a)) return;
+      const on = String(a[k]) === b.dataset.si;
+      b.setAttribute("aria-checked", String(on));
+      b.querySelector(".interruptor__estado").textContent = on ? "Encendido" : "Apagado";
+    });
+  }
+  pintar();
+  document.addEventListener("herrumbre:tema", () => setTimeout(pintar, 0));
+
+  // ---- Índice: marca la sección visible
+  const enlaces = [...document.querySelectorAll(".indice a")];
+  const obs = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => {
+      if (!e.isIntersecting) return;
+      enlaces.forEach((l) => l.setAttribute("aria-current", String(l.getAttribute("href") === "#" + e.target.id)));
+    });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  document.querySelectorAll(".seccion").forEach((s) => obs.observe(s));
+
+  // ---- Borrar: confirmación con el verbo exacto
+  const dlg = document.getElementById("dlg-borrar");
+  document.getElementById("abrir-borrar").addEventListener("click", () => dlg.showModal());
+  dlg.addEventListener("close", () => {
+    aviso.textContent = dlg.returnValue === "borrar" ? "Maqueta: aquí se borraría el progreso." : "Tu progreso sigue intacto.";
+  });
+});
+</script>
+</body>
+</html>

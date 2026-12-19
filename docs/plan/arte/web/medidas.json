@@ -1,0 +1,124 @@
+{
+  "caja-fuerte_frontal-sin-dial_dia_960x1200@2x": {
+    "tam": "960x1200",
+    "avif": 19092,
+    "webp": 26678,
+    "png": 515449
+  },
+  "caja-fuerte_frontal-sin-dial_dia_960x1200@1x": {
+    "tam": "480x600",
+    "avif": 9345,
+    "webp": 12854,
+    "png": 135950
+  },
+  "caja-fuerte_frontal-sin-dial_noche_960x1200@2x": {
+    "tam": "960x1200",
+    "avif": 19861,
+    "webp": 26686,
+    "png": 392999
+  },
+  "caja-fuerte_frontal-sin-dial_noche_960x1200@1x": {
+    "tam": "480x600",
+    "avif": 9468,
+    "webp": 12098,
+    "png": 111018
+  },
+  "caja-fuerte_heroe_dia_1600x1000@2x": {
+    "tam": "1600x1000",
+    "avif": 31672,
+    "webp": 48478,
+    "png": 803062
+  },
+  "caja-fuerte_heroe_dia_1600x1000@1x": {
+    "tam": "800x500",
+    "avif": 12751,
+    "webp": 18858,
+    "png": 224320
+  },
+  "caja-fuerte_heroe_noche_1600x1000@2x": {
+    "tam": "1600x1000",
+    "avif": 34536,
+    "webp": 53504,
+    "png": 793022
+  },
+  "caja-fuerte_heroe_noche_1600x1000@1x": {
+    "tam": "800x500",
+    "avif": 13985,
+    "webp": 19916,
+    "png": 233247
+  },
+  "apertura": {
+    "imagen por fotograma AVIF 2x": {
+      "tam": "960x1200 x 24",
+      "bytes": 504536
+    },
+    "imagen por fotograma WebP 2x": {
+      "tam": "960x1200 x 24",
+      "bytes": 764228
+    },
+    "hoja de sprites WebP 2x": {
+      "tam": "5760x4800 (27.6 Mpx, 105 MiB decodificada)",
+      "bytes": 727242
+    },
+    "hoja de sprites AVIF 2x": {
+      "tam": "5760x4800",
+      "bytes": 458535
+    },
+    "WebP animada 2x": {
+      "tam": "960x1200",
+      "bytes": 639490
+    },
+    "AVIF animada 2x": {
+      "tam": "960x1200",
+      "bytes": 161158
+    },
+    "WebM VP9 con alfa 2x": {
+      "tam": "960x1200",
+      "bytes": 191038
+    },
+    "MP4 AV1 sin alfa (sobre esmalte) 2x": {
+      "tam": "960x1200",
+      "bytes": 134170
+    },
+    "MP4 H.264 sin alfa (sobre esmalte) 2x": {
+      "tam": "960x1200",
+      "bytes": 165833
+    },
+    "imagen por fotograma AVIF 1x": {
+      "tam": "480x600 x 24",
+      "bytes": 231707
+    },
+    "imagen por fotograma WebP 1x": {
+      "tam": "480x600 x 24",
+      "bytes": 343936
+    },
+    "hoja de sprites WebP 1x": {
+      "tam": "2880x2400 (6.9 Mpx, 26 MiB decodificada)",
+      "bytes": 310450
+    },
+    "hoja de sprites AVIF 1x": {
+      "tam": "2880x2400",
+      "bytes": 208215
+    },
+    "WebP animada 1x": {
+      "tam": "480x600",
+      "bytes": 267986
+    },
+    "AVIF animada 1x": {
+      "tam": "480x600",
+      "bytes": 74896
+    },
+    "WebM VP9 con alfa 1x": {
+      "tam": "480x600",
+      "bytes": 80683
+    },
+    "MP4 AV1 sin alfa (sobre esmalte) 1x": {
+      "tam": "480x600",
+      "bytes": 56426
+    },
+    "MP4 H.264 sin alfa (sobre esmalte) 1x": {
+      "tam": "480x600",
+      "bytes": 65195
+    }
+  }
+}

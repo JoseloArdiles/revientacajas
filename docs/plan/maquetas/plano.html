@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano de Herrumbre: Línea 1</title>
+<script src="estilos/tema.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Besley:ital,wght@0,400..900;1,400..900&family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&family=Atkinson+Hyperlegible+Next:wght@200..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos/herrumbre.css">
+<style>
+  .pantalla { padding: 0 var(--esp-7) var(--esp-6); }
+  .cabecera { padding-inline: var(--esp-7); }
+  .cabecera__izq { display: flex; align-items: center; gap: var(--esp-5); flex-wrap: wrap; }
+  .hud-monedas { display: inline-flex; align-items: center; gap: 8px; color: var(--laton); }
+
+  .cuerpo { display: grid; grid-template-columns: minmax(0, 8fr) minmax(340px, 4fr); gap: var(--esp-5); margin-top: var(--esp-5); align-items: start; }
+  :root[data-texto-grande] .cuerpo { grid-template-columns: minmax(0, 1fr); }
+
+  /* ---- Pestillos de la cámara: progreso global ---- */
+  .camara { display: flex; align-items: center; gap: var(--esp-5); flex-wrap: wrap; padding: var(--esp-3) var(--esp-5); border-radius: var(--radio-ventanilla); background: var(--pizarra); box-shadow: var(--grabado); }
+  .camara h2 { font-family: var(--fuente-titulos); font-weight: 600; font-size: 1.25rem; line-height: 1.3; }
+  .camara p { font-size: 1rem; color: var(--texto-tenue); }
+  .camara p strong { color: var(--texto); }
+  .pestillos { display: flex; gap: 6px; margin-left: auto; }
+  .pestillo { display: grid; justify-items: center; gap: 2px; width: 30px; }
+  .pestillo svg { width: 22px; height: 46px; }
+  .pestillo span { font-size: .875rem; font-weight: 600; color: var(--texto-tenue); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .pestillo.retirado span { color: var(--laton); }
+  .cerradero { fill: light-dark(#2B3F37, #061411); }
+
+  /* ---- El mapa de la línea ---- */
+  .mapa { position: relative; padding: var(--esp-5) var(--esp-5) var(--esp-4); border-radius: var(--radio-puerta); background: var(--esmalte-alto); box-shadow: var(--puerta); }
+  .mapa__lienzo { position: relative; aspect-ratio: 880 / 540; }
+  .mapa__lienzo > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .via-hecha { fill: none; stroke: var(--laton); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+  .via-pendiente { fill: none; stroke: var(--borde); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .mapa__leyenda { display: flex; flex-wrap: wrap; gap: var(--esp-2) var(--esp-5); margin-top: var(--esp-3); font-size: .875rem; color: var(--texto-tenue); }
+  .mapa__leyenda li { display: inline-flex; align-items: center; gap: 8px; }
+  .mapa__leyenda svg { width: 28px; height: 28px; }
+  .mapa__titulo { display: flex; align-items: baseline; justify-content: space-between; gap: var(--esp-4); margin-bottom: var(--esp-2); }
+  .mapa__titulo h2 { font-family: var(--fuente-titulos); font-weight: 600; font-size: 1.25rem; }
+  .mapa__titulo p { font-size: .875rem; color: var(--texto-tenue); }
+
+  .paradas { list-style: none; margin: 0; padding: 0; }
+  .paradas li { position: absolute; left: calc(var(--x) / 880 * 100%); top: calc(var(--y) / 540 * 100%); width: 0; }
+  .parada {
+    position: absolute; left: 0; top: 0; transform: translate(-50%, -27px);
+    width: 140px; display: grid; justify-items: center; gap: 4px; padding: 0 0 6px;
+    background: none; border: 0; cursor: pointer; text-align: center; color: var(--texto); border-radius: 10px;
+  }
+  .parada:focus-visible { outline-offset: 0; }
+  .parada .disco { width: 54px; height: 54px; }
+  .parada .nombre { font-weight: 600; font-size: 1rem; line-height: 1.25; font-variation-settings: "wdth" 90; text-wrap: balance; }
+  .parada .estado { font-size: .875rem; line-height: 1.3; color: var(--texto-tenue); font-variation-settings: "wdth" 90; }
+  .parada[aria-pressed="true"] .nombre { text-decoration: underline; text-decoration-color: var(--laton); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .parada.en-curso .estado { color: var(--texto); font-weight: 600; }
+  .parada.bloqueado .nombre { color: var(--texto-tenue); font-weight: 500; }
+  .parada .aqui {
+    position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
+    padding: 1px 10px 2px; border-radius: var(--radio-ficha); white-space: nowrap;
+    background: var(--laton); color: var(--sobre-laton); font-size: .875rem; font-weight: 700;
+  }
+  .parada .aqui::after { content: ""; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border: 5px solid transparent; border-bottom: 0; border-top-color: var(--laton); }
+  .parada:hover .disco { filter: brightness(1.08); }
+
+  /* ---- Ficha de la parada elegida ---- */
+  .ficha-parada { border-radius: var(--radio-puerta); background: var(--esmalte-alto); box-shadow: var(--puerta); overflow: hidden; }
+  .ficha-parada__render {
+    position: relative; height: 150px; background: var(--pizarra) center 40% / cover no-repeat;
+    background-image: light-dark(url("recursos/caja-fuerte-dia.webp"), url("recursos/caja-fuerte-noche.webp"));
+  }
+  :root[data-tema="dia"] .ficha-parada__render { background-image: url("recursos/caja-fuerte-dia.webp"); }
+  :root[data-tema="noche"] .ficha-parada__render { background-image: url("recursos/caja-fuerte-noche.webp"); }
+  .ficha-parada__render.apagado { filter: grayscale(.85) brightness(.75); }
+  .ficha-parada__render .numero {
+    position: absolute; left: var(--esp-4); top: var(--esp-4);
+  }
+  .ficha-parada__cuerpo { padding: var(--esp-4) var(--esp-5) var(--esp-5); display: grid; gap: var(--esp-3); }
+  .ficha-parada h2 { font-family: var(--fuente-titulos); font-weight: 700; font-size: 1.875rem; line-height: 1.15; }
+  .ficha-parada .libro { font-size: 1rem; }
+  .ficha-parada .resumen { font-size: 1.0625rem; line-height: 1.55; max-width: 40ch; }
+  .ficha-parada h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+  .cajas, .llaves { list-style: none; padding: 0; display: grid; gap: 4px; font-size: 1rem; }
+  .cajas li, .llaves li { display: flex; align-items: center; gap: 10px; }
+  .cajas .icono, .llaves .icono { width: 20px; height: 20px; color: var(--texto-tenue); }
+  .cajas li.abierta .icono { color: var(--exito); }
+  .cajas li.actual { font-weight: 600; }
+  .cajas li.actual .icono { color: var(--laton); }
+  .llaves .estado-llave { color: var(--texto-tenue); }
+  .llaves li.oxidada .estado-llave { color: var(--aviso); font-weight: 600; }
+  .llaves li.oxidada .icono { color: var(--aviso); }
+  .llaves li.tallada .icono { color: var(--laton); }
+  .dos-col { display: grid; grid-template-columns: 1fr; gap: var(--esp-3); }
+  .cajas { grid-template-columns: 1fr 1fr; column-gap: var(--esp-4); }
+  .cajas li { align-items: flex-start; line-height: 1.3; }
+  .cajas li .icono { margin-top: 1px; }
+  .cajas .est { display: block; color: var(--texto-tenue); font-weight: 500; }
+  .cajas li.actual .est { color: var(--texto); font-weight: 600; }
+  .llaves { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .acciones { display: flex; flex-wrap: wrap; gap: var(--esp-3); align-items: center; }
+  .aviso-bloqueo { display: flex; gap: 10px; align-items: flex-start; padding: var(--esp-3) var(--esp-4); border-radius: var(--radio-campo); background: var(--pizarra); box-shadow: var(--grabado); font-size: 1rem; }
+  .aviso-bloqueo .icono { color: var(--texto-tenue); margin-top: 2px; }
+
+  .vista-ciudad { display: none; padding: var(--esp-7); text-align: center; color: var(--texto-tenue); }
+  .mapa[data-vista="ciudad"] .vista-ciudad { display: block; }
+  .mapa[data-vista="ciudad"] .vista-plano { display: none; }
+
+  @media (max-width: 1100px) {
+    .cuerpo { grid-template-columns: minmax(0, 1fr); }
+    .pestillos { margin-left: 0; }
+  }
+  @media (max-width: 767px) {
+    .pantalla { padding: 0 var(--esp-4) var(--esp-6); }
+    .cabecera { padding-inline: var(--esp-4); }
+    .cuerpo { display: flex; flex-direction: column; }
+    .ficha-parada { order: -1; }
+    .camara { padding: var(--esp-3); gap: var(--esp-3); }
+    .pestillos { gap: 1px; width: 100%; justify-content: space-between; }
+    .pestillo { width: 21px; }
+    .pestillo svg { width: 16px; height: 36px; }
+    .mapa { padding: var(--esp-4); }
+    .mapa__lienzo { aspect-ratio: auto; }
+    .mapa__lienzo > svg { display: none; }
+    .paradas { position: relative; display: grid; gap: 2px; }
+    .paradas::before { content: ""; position: absolute; left: 26px; top: 24px; bottom: 24px; width: 6px; border-radius: 3px; background: linear-gradient(var(--laton) 0 var(--hecho, 30%), var(--borde) var(--hecho, 30%)); }
+    .paradas li { position: relative; left: auto; top: auto; width: auto; }
+    .parada { position: relative; transform: none; width: 100%; grid-template-columns: 58px 1fr; justify-items: start; text-align: left; column-gap: 12px; row-gap: 0; padding: 6px 0; }
+    .parada .disco { grid-row: 1 / 3; }
+    .parada .nombre { align-self: end; }
+    .parada .estado { align-self: start; }
+    .parada .aqui { position: static; transform: none; grid-column: 2; justify-self: start; order: 3; margin-top: 4px; }
+    .parada .aqui::after { display: none; }
+    .dos-col { grid-template-columns: 1fr; }
+    .ficha-parada__render { height: 160px; }
+  }
+</style>
+</head>
+<body>
+<a class="saltar" href="#ficha-parada">Saltar a la parada elegida</a>
+<header class="cabecera">
+  <div class="cabecera__izq">
+    <div class="placa"><h1>Plano de Herrumbre</h1><p>Línea 1 del tranvía</p></div>
+    <div class="teclas" role="radiogroup" aria-label="Vista del plano">
+      <label><input type="radio" name="vista" value="plano" checked><span class="bola" aria-hidden="true"></span>Plano</label>
+      <label><input type="radio" name="vista" value="ciudad"><span class="bola" aria-hidden="true"></span>Ciudad</label>
+    </div>
+  </div>
+  <div class="cabecera__herramientas">
+    <span class="hud-monedas t-hud"><svg class="icono icono--20" aria-hidden="true"><use href="#i-moneda"/></svg><span id="monedas">340</span> monedas</span>
+    <a class="enlace-icono" href="#"><svg class="icono" aria-hidden="true"><use href="#i-cuaderno"/></svg><span class="etiqueta">Cuaderno</span></a>
+    <a class="enlace-icono" href="ajustes.html"><svg class="icono" aria-hidden="true"><use href="#i-engranaje"/></svg><span class="etiqueta">Ajustes</span></a>
+    <a class="enlace-icono" href="portada.html"><svg class="icono" aria-hidden="true"><use href="#i-casa"/></svg><span class="etiqueta">Portada</span></a>
+    <div class="conmutador-tema" role="radiogroup" aria-label="Modo de color" data-conmutador-tema>
+      <label><input type="radio" name="tema" value="noche"><svg class="icono" aria-hidden="true"><use href="#i-luna"/></svg>Noche</label>
+      <label><input type="radio" name="tema" value="dia"><svg class="icono" aria-hidden="true"><use href="#i-sol"/></svg>Día</label>
+    </div>
+  </div>
+</header>
+
+<main class="pantalla">
+  <section class="camara" aria-labelledby="camara-titulo" style="margin-top: var(--esp-5)">
+    <div>
+      <h2 id="camara-titulo">Cámara del Banco Central</h2>
+      <p><strong id="pestillos-texto">4 de 15 pestillos retirados.</strong> Cada distrito terminado retira el suyo.</p>
+    </div>
+    <ol class="pestillos" role="list" id="pestillos" aria-label="Pestillos, uno por distrito"></ol>
+  </section>
+
+  <div class="cuerpo">
+    <section class="mapa" id="mapa" data-vista="plano" aria-labelledby="mapa-titulo">
+      <div class="mapa__titulo">
+        <h2 id="mapa-titulo">Paradas de la Línea 1</h2>
+        <p>Elige una parada para ver qué se aprende en ella.</p>
+      </div>
+      <div class="vista-plano">
+        <div class="mapa__lienzo">
+          <svg viewBox="0 0 880 540" aria-hidden="true" id="vias"></svg>
+          <ol class="paradas" id="paradas" role="list"></ol>
+        </div>
+        <ul class="mapa__leyenda" role="list" aria-label="Leyenda">
+          <li><svg viewBox="-30 -30 60 60" data-leyenda="completado"></svg>Completada</li>
+          <li><svg viewBox="-30 -30 60 60" data-leyenda="en-curso"></svg>En curso</li>
+          <li><svg viewBox="-30 -30 60 60" data-leyenda="disponible"></svg>Disponible, sin empezar</li>
+          <li><svg viewBox="-30 -30 60 60" data-leyenda="bloqueado"></svg>Todavía cerrada</li>
+          <li>Cada muesca del anillo es una caja del distrito</li>
+        </ul>
+      </div>
+      <div class="vista-ciudad" role="status">
+        <p class="t-subtitulo" style="color: var(--texto)">La vista Ciudad llega con la versión 1.0.</p>
+        <p>Será un render de Herrumbre, de día o de noche, con las ventanas de cada distrito encendidas según tu progreso. Mientras tanto, el plano tiene la misma información.</p>
+      </div>
+    </section>
+
+    <section class="ficha-parada" id="ficha-parada" aria-live="polite" aria-labelledby="fp-nombre">
+      <div class="ficha-parada__render" id="fp-render" role="img" aria-label="Render de la caja fuerte del distrito">
+        <div class="numero placa"><p id="fp-numero" style="font-weight:700">Parada 5</p></div>
+      </div>
+      <div class="ficha-parada__cuerpo">
+        <div>
+          <h2 id="fp-nombre">El Puerto</h2>
+          <p class="libro"><a id="fp-libro" href="https://book.rustlang-es.org/ch04-01-what-is-ownership.html">Libro, capítulo 4.1</a></p>
+        </div>
+        <p class="resumen" id="fp-resumen"></p>
+        <div id="fp-bloqueo"></div>
+        <div class="dos-col" id="fp-listas">
+          <div><h3>Cajas</h3><ul class="cajas" id="fp-cajas"></ul></div>
+          <div><h3>Llaves del distrito</h3><ul class="llaves" id="fp-llaves"></ul></div>
+        </div>
+        <div class="acciones" id="fp-acciones"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // ---- Datos de la Línea 1 (direccion-creativa.md §2.2). Las cajas por distrito las fija el temario.
+  const LIBRO = "https://book.rustlang-es.org/";
+  const P = [
+    { n: 0,  nombre: "Estación del Norte", cap: "1 y 2", url: "ch01-00-getting-started.html", resumen: "Qué es un programa: fn main, println! y cargo. Abres tu primera hucha.", cajas: 3 },
+    { n: 1,  nombre: "Barrio de los Casilleros", cap: "3.1", url: "ch03-01-variables-and-mutability.html", resumen: "Variables con let, mut, constantes y shadowing.", cajas: 4 },
+    { n: 2,  nombre: "Mercado de Pesos y Medidas", cap: "3.2", url: "ch03-02-data-types.html", resumen: "Tipos: enteros, decimales, bool, char, tuplas y arrays.", cajas: 4 },
+    { n: 3,  nombre: "Calle de los Oficios", cap: "3.3 y 3.4", url: "ch03-03-how-functions-work.html", resumen: "Funciones, parámetros, valores de retorno y expresiones.", cajas: 4 },
+    { n: 4,  nombre: "Cocheras del Tranvía", cap: "3.5", url: "ch03-05-control-flow.html", resumen: "if, loop, while, for y break con valor.", cajas: 4 },
+    { n: 5,  nombre: "El Puerto", cap: "4.1", url: "ch04-01-what-is-ownership.html", resumen: "Ownership: quién tiene la llave de cada valor. Mover, copiar, clonar y liberar.", cajas: 4,
+      llaves: [["Mover", "tallada"], ["Copiar", "tallada"], ["Clonar", "en bruto"], ["Liberar", "oxidada"]] },
+    { n: 6,  nombre: "El Archivo Municipal", cap: "4.2 y 4.3", url: "ch04-02-references-and-borrowing.html", resumen: "Referencias y préstamos: pases de visita y de obra. Slices y &str.", cajas: 4 },
+    { n: 7,  nombre: "La Jefatura", cap: "5", url: "ch05-00-structs.html", resumen: "struct, métodos e impl: el formulario y la ficha.", cajas: 4 },
+    { n: 8,  nombre: "Casino Oriente", cap: "6", url: "ch06-00-enums.html", resumen: "enum, Option y match exhaustivo.", cajas: 4 },
+    { n: 9,  nombre: "El Ayuntamiento", cap: "7", url: "ch07-00-managing-growing-projects-with-packages-crates-and-modules.html", resumen: "Paquetes, crates, módulos, pub y use.", cajas: 4 },
+    { n: 10, nombre: "Gran Hotel Continental", cap: "8", url: "ch08-00-common-collections.html", resumen: "Colecciones: Vec, String en UTF-8 y HashMap.", cajas: 4,
+      llaves: [["Vec", "tallada"], ["String y UTF-8", "tallada"], ["HashMap", "en bruto"], ["Mover a una colección", "en bruto"]] },
+    { n: 11, nombre: "Correos y Telégrafos", cap: "9", url: "ch09-00-error-handling.html", resumen: "Errores: panic!, Result, unwrap, expect y el operador ?.", cajas: 4 },
+    { n: 12, nombre: "Barrio de los Gremios", cap: "10.1 y 10.2", url: "ch10-00-generics.html", resumen: "Genéricos y traits: el molde ajustable y la insignia de gremio.", cajas: 4 },
+    { n: 13, nombre: "La Torre del Reloj", cap: "10.3", url: "ch10-03-lifetime-syntax.html", resumen: "Lifetimes: cintas de tiempo e hilos de latón.", cajas: 4 },
+    { n: 14, nombre: "La Maqueta", cap: "11", url: "ch11-00-testing.html", resumen: "Pruebas: #[test], assert! y cargo test.", cajas: 4 },
+    { n: 15, nombre: "La Conservera del Muelle", cap: "13", url: "ch13-00-functional-features.html", resumen: "Closures e iteradores: la navaja y la cinta transportadora.", cajas: 4 },
+    { n: 16, nombre: "Banco Central", estrella: true, cap: "12 y todo lo anterior", url: "ch12-00-an-io-project.html", resumen: "El golpe del siglo: un reto que junta todo lo aprendido.", cajas: 1 },
+  ];
+  // Prerrequisitos (adaptados del grafo del temario: tras Casino Oriente se abren a la vez el Ayuntamiento y el Gran Hotel)
+  const REQ = { 1: [0], 2: [1], 3: [2], 4: [3], 5: [4], 6: [5], 7: [6], 8: [7], 9: [8], 10: [8], 11: [10], 12: [11], 13: [12], 14: [11], 15: [13, 14], 16: [9, 15] };
+
+  // Partidas de ejemplo: ?partida=puerto (por defecto) o ?partida=hotel
+  const PARTIDAS = {
+    puerto: { hechas: [0, 1, 2, 3, 4], enCurso: { n: 5, abiertas: 1, rueda: "1 de 4" }, monedas: 340 },
+    hotel:  { hechas: [0, 1, 2, 3, 4, 5, 6, 7, 8], enCurso: { n: 10, abiertas: 2, rueda: "3 de 4" }, monedas: 1260 },
+  };
+  const partida = PARTIDAS[Herrumbre.params.get("partida")] || PARTIDAS.puerto;
+  const hecha = (n) => partida.hechas.includes(n);
+  function estadoDe(p) {
+    if (hecha(p.n)) return "completado";
+    if (partida.enCurso.n === p.n) return "en-curso";
+    return (REQ[p.n] || []).every(hecha) ? "disponible" : "bloqueado";
+  }
+  const nombreCorto = (n) => P[n].nombre;
+  function esLaSiguiente(p) {
+    // Cerrada, pero le falta un solo distrito y ese distrito está en curso o disponible
+    const faltan = (REQ[p.n] || []).filter((r) => !hecha(r));
+    return faltan.length === 1 && ["en-curso", "disponible"].includes(estadoDe(P[faltan[0]]));
+  }
+  function textoMapa(p, e) {
+    if (e === "bloqueado" && !esLaSiguiente(p) && !p.estrella) return `<span class="solo-lector">Todavía cerrada</span>`;
+    return textoEstado(p, e);
+  }
+  function textoEstado(p, e) {
+    if (e === "completado") return `${p.cajas} de ${p.cajas} cajas`;
+    if (e === "en-curso") return `${partida.enCurso.abiertas} de ${p.cajas} cajas`;
+    if (e === "disponible") return "Sin empezar";
+    const faltan = (REQ[p.n] || []).filter((r) => !hecha(r));
+    if (p.estrella) return "Se abre con los 15 pestillos";
+    return `Se abre al terminar ${faltan.map(nombreCorto).join(" y ")}`;
+  }
+
+  // ---- Geometría: tres filas en zigzag, como el esquema de línea encima de las puertas del tranvía
+  const COL = [70, 218, 366, 514, 662, 810];
+  const FILA = [62, 240, 418];
+  function punto(i) {
+    if (i < 6) return [COL[i], FILA[0]];
+    if (i < 12) return [COL[11 - i], FILA[1]];
+    return [COL[i - 12], FILA[2]];
+  }
+  function trazado(desde, hasta) {
+    let d = "";
+    for (let i = desde; i <= hasta; i++) {
+      const [x, y] = punto(i);
+      if (i === desde) { d += `M ${x} ${y}`; continue; }
+      const [px, py] = punto(i - 1);
+      if (py !== y) {
+        const r = (y - py) / 2;
+        const lado = px > 440 ? 1 : 0;
+        d += lado ? ` A ${r} ${r} 0 0 1 ${x} ${y}` : ` A ${r} ${r} 0 0 0 ${x} ${y}`;
+      } else d += ` L ${x} ${y}`;
+    }
+    return d;
+  }
+
+  // ---- Discos: anillo con una muesca por caja; forma distinta por estado (nunca solo color)
+  function disco(estado, cajas, abiertas, numero, estrella) {
+    const R = 24, segs = Math.max(cajas, 1), hueco = segs > 1 ? 14 : 0;
+    let anillo = "";
+    for (let s = 0; s < segs; s++) {
+      const a0 = -90 + s * 360 / segs + hueco / 2, a1 = -90 + (s + 1) * 360 / segs - hueco / 2;
+      const p0 = [R * Math.cos(a0 * Math.PI / 180), R * Math.sin(a0 * Math.PI / 180)];
+      const p1 = [R * Math.cos(a1 * Math.PI / 180), R * Math.sin(a1 * Math.PI / 180)];
+      const grande = (a1 - a0) > 180 ? 1 : 0;
+      const llena = estado === "completado" || (estado === "en-curso" && s < abiertas);
+      const clase = estado === "bloqueado" ? "seg-cerrado" : llena ? "seg-lleno" : "seg-vacio";
+      const d = segs === 1 ? `M 0 ${-R} A ${R} ${R} 0 1 1 -0.01 ${-R}` : `M ${p0[0].toFixed(2)} ${p0[1].toFixed(2)} A ${R} ${R} 0 ${grande} 1 ${p1[0].toFixed(2)} ${p1[1].toFixed(2)}`;
+      anillo += `<path class="${clase}" d="${d}"/>`;
+    }
+    const centro = {
+      "completado": `<circle r="17" class="c-completado"/>`,
+      "en-curso": `<circle r="18" class="c-en-curso"/>`,
+      "disponible": `<circle r="17" class="c-disponible"/>`,
+      "bloqueado": `<circle r="17" class="c-bloqueado"/>`,
+    }[estado];
+    const texto = estrella
+      ? `<path class="t-${estado}" d="M0 -9 L2.6 -3 9 -2.8 4 1.4 5.6 7.8 0 4.2 -5.6 7.8 -4 1.4 -9 -2.8 -2.6 -3 Z"/>`
+      : `<text class="t-${estado}" y="1">${numero}</text>`;
+    return `<svg class="disco" viewBox="-30 -30 60 60" aria-hidden="true">${anillo}${centro}${texto}</svg>`;
+  }
+  const estiloDiscos = document.createElement("style");
+  estiloDiscos.textContent = `
+    .disco path { fill: none; stroke-width: 5; stroke-linecap: butt; }
+    .seg-lleno { stroke: var(--laton); }
+    .seg-vacio { stroke: var(--borde); stroke-width: 3 !important; }
+    .seg-cerrado { stroke: var(--borde); stroke-width: 2 !important; stroke-dasharray: 3 3; }
+    .c-completado { fill: var(--esmalte-alto); stroke: var(--laton); stroke-width: 1.5; }
+    .c-en-curso { fill: var(--laton); }
+    .c-disponible { fill: var(--esmalte-alto); stroke: var(--texto); stroke-width: 2; }
+    .c-bloqueado { fill: var(--esmalte); stroke: var(--borde); stroke-width: 1.5; stroke-dasharray: 3 3; }
+    .disco text { font-family: var(--fuente-titulos); font-weight: 700; font-size: 17px; text-anchor: middle; dominant-baseline: central; }
+    .t-completado { fill: var(--texto); } .t-en-curso { fill: var(--sobre-laton); }
+    .t-disponible { fill: var(--texto); } .t-bloqueado { fill: var(--texto-tenue); }
+    path.t-completado, path.t-disponible { fill: var(--texto); } path.t-en-curso { fill: var(--sobre-laton); } path.t-bloqueado { fill: none; stroke: var(--texto-tenue); stroke-width: 1.5; }
+  `;
+  document.head.appendChild(estiloDiscos);
+
+  // ---- Vías
+  let seguidas = -1;
+  while (hecha(seguidas + 1)) seguidas++;
+  const hastaDonde = partida.enCurso.n === seguidas + 1 ? partida.enCurso.n : seguidas;
+  document.getElementById("vias").innerHTML =
+    `<path class="via-pendiente" d="${trazado(0, 16)}"/><path class="via-hecha" d="${trazado(0, hastaDonde)}"/>`;
+
+  // ---- Paradas
+  const lista = document.getElementById("paradas");
+  P.forEach((p, i) => {
+    const e = estadoDe(p);
+    const [x, y] = punto(i);
+    const abiertas = e === "en-curso" ? partida.enCurso.abiertas : 0;
+    const li = document.createElement("li");
+    li.style.setProperty("--x", x); li.style.setProperty("--y", y);
+    li.innerHTML = `<button class="parada ${e}" type="button" aria-pressed="false" aria-controls="ficha-parada" data-i="${i}">
+        ${e === "en-curso" ? `<span class="aqui">Estás aquí</span>` : ""}
+        ${disco(e, p.cajas, abiertas, p.n, p.estrella)}
+        <span class="nombre"><span class="solo-lector">${p.estrella ? "Final" : "Parada " + p.n}: </span>${p.nombre}</span>
+        <span class="estado">${textoMapa(p, e)}</span>
+      </button>`;
+    lista.appendChild(li);
+  });
+  lista.style.setProperty("--hecho", ((hastaDonde + .5) / 17 * 100).toFixed(1) + "%");
+  document.querySelectorAll("[data-leyenda]").forEach((s) => {
+    s.outerHTML = disco(s.dataset.leyenda, 4, 2, "", false).replace('class="disco"', 'class="disco" width="28" height="28"');
+  });
+
+  // ---- Pestillos (1 a 15)
+  const pest = document.getElementById("pestillos");
+  let retirados = 0;
+  for (let n = 1; n <= 15; n++) {
+    const r = hecha(n); if (r) retirados++;
+    pest.insertAdjacentHTML("beforeend", `<li class="pestillo ${r ? "retirado" : ""}">
+      <svg viewBox="0 0 22 46" aria-hidden="true">
+        <rect class="cerradero" x="1" y="1" width="20" height="16" rx="2"/>
+        ${r ? `<rect x="3" y="3" width="16" height="12" rx="1.5" fill="#F6C66B" opacity=".85"/>
+               <rect x="4" y="22" width="14" height="22" rx="3" fill="var(--laton)"/>`
+            : `<rect x="4" y="4" width="14" height="40" rx="3" fill="var(--hierro)"/>
+               <rect x="4" y="4" width="14" height="3" rx="1.5" fill="rgb(255 255 255 / .2)"/>`}
+      </svg>
+      <span>${n}</span><span class="solo-lector">${P[n].nombre}: ${r ? "retirado" : "echado"}</span></li>`);
+  }
+  document.getElementById("pestillos-texto").textContent = `${retirados} de 15 pestillos retirados.`;
+  document.getElementById("monedas").textContent = partida.monedas;
+
+  // ---- Ficha de la parada elegida
+  const NOMBRES_CAJA = (p) => p.cajas === 1 ? ["La cámara de los 15 pestillos"] : p.cajas === 3 ? ["Hucha 1", "Hucha 2", "La consigna de la estación"] : ["Hucha 1", "Caja fuerte 2", "Caja fuerte 3", "Caja del distrito"];
+  const LLAVES_GENERICAS = [["Concepto 1", "en bruto"], ["Concepto 2", "en bruto"], ["Concepto 3", "en bruto"]];
+  function mostrar(i) {
+    const p = P[i], e = estadoDe(p);
+    lista.querySelectorAll(".parada").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.i) === i)));
+    document.getElementById("fp-numero").textContent = p.estrella ? "Final" : `Parada ${p.n}`;
+    document.getElementById("fp-nombre").textContent = p.nombre;
+    const libro = document.getElementById("fp-libro");
+    libro.href = LIBRO + p.url; libro.textContent = `Libro, capítulo ${p.cap}`;
+    document.getElementById("fp-resumen").textContent = p.resumen;
+    document.getElementById("fp-render").classList.toggle("apagado", e === "bloqueado");
+    const bloqueo = document.getElementById("fp-bloqueo");
+    bloqueo.innerHTML = e === "bloqueado"
+      ? `<p class="aviso-bloqueo"><svg class="icono" aria-hidden="true"><use href="#i-candado"/></svg><span>${textoEstado(p, e)}. Mientras tanto puedes repasar las paradas terminadas.</span></p>` : "";
+    const cajas = NOMBRES_CAJA(p).map((nom, k) => {
+      let est, ic, cls = "";
+      if (e === "completado" || (e === "en-curso" && k < partida.enCurso.abiertas)) { est = "Abierta"; ic = "abierto"; cls = "abierta"; }
+      else if (e === "en-curso" && k === partida.enCurso.abiertas) { est = `Ruedas ${partida.enCurso.rueda}`; ic = "dial"; cls = "actual"; }
+      else { est = "Cerrada"; ic = "candado"; }
+      return `<li class="${cls}"><svg class="icono" aria-hidden="true"><use href="#i-${ic}"/></svg><span>${nom}<span class="est">${est}</span></span></li>`;
+    }).join("");
+    document.getElementById("fp-cajas").innerHTML = cajas;
+    const llaves = (e === "bloqueado" || e === "disponible") ? [] : (p.llaves || (e === "completado" ? [["Todas las del distrito", "tallada"]] : LLAVES_GENERICAS));
+    document.getElementById("fp-llaves").innerHTML = llaves.length
+      ? llaves.map(([c, est]) => `<li class="${est.replace(" ", "-")}"><svg class="icono" aria-hidden="true"><use href="#i-llave"/></svg><span>${c}: <span class="estado-llave">${est}</span></span></li>`).join("")
+      : `<li class="tenue">Las llaves aparecen al aprender cada concepto.</li>`;
+    const acc = document.getElementById("fp-acciones");
+    acc.innerHTML = {
+      "en-curso": `<a class="boton boton--principal" href="reto-compila.html">Seguir en ${p.nombre}</a><a class="boton boton--texto" href="#">Leer el briefing otra vez</a>`,
+      "disponible": `<a class="boton boton--principal" href="#">Empezar ${p.nombre}</a>`,
+      "completado": `<a class="boton boton--secundario" href="#">Repetir una caja</a><a class="boton boton--texto" href="logros.html">Ver su insignia</a>`,
+      "bloqueado": "",
+    }[e];
+  }
+  lista.addEventListener("click", (ev) => {
+    const b = ev.target.closest(".parada"); if (b) mostrar(Number(b.dataset.i));
+  });
+  // Flechas: recorrer las paradas en el orden de la línea
+  lista.addEventListener("keydown", (ev) => {
+    const b = ev.target.closest(".parada"); if (!b) return;
+    const i = Number(b.dataset.i);
+    const sig = ev.key === "ArrowRight" || ev.key === "ArrowDown" ? i + 1 : ev.key === "ArrowLeft" || ev.key === "ArrowUp" ? i - 1 : null;
+    if (sig === null || sig < 0 || sig > 16) return;
+    ev.preventDefault();
+    lista.querySelectorAll(".parada")[sig].focus();
+  });
+  mostrar(Number(Herrumbre.params.get("sel") ?? partida.enCurso.n));
+
+  // ---- Vista Plano / Ciudad
+  document.querySelectorAll('input[name="vista"]').forEach((r) => r.addEventListener("change", () => {
+    document.getElementById("mapa").dataset.vista = r.value;
+  }));
+});
+</script>
+</body>
+</html>

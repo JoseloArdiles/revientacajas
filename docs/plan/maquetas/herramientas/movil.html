@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Arnés de captura móvil (390 px)</title>
+<style>html, body { margin: 0; background: #000; } iframe { display: block; border: 0; width: 390px; }</style>
+</head>
+<body>
+<!-- Edge sin interfaz no deja ventanas de menos de ~490 px de ancho: la maqueta se carga
+     en un marco de 390 px exactos y capturar.py recorta la imagen a ese ancho. -->
+<script>
+  const q = new URLSearchParams(location.search);
+  const src = q.get("src"); q.delete("src");
+  const alto = q.get("h") || "844"; q.delete("h");
+  const marco = document.createElement("iframe");
+  marco.style.height = alto + "px";
+  marco.src = "../" + src + (q.toString() ? "?" + q.toString() : "");
+  marco.title = "Maqueta a 390 px";
+  document.body.appendChild(marco);
+</script>
+</body>
+</html>

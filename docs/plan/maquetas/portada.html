@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revientacajas: portada</title>
+<script src="estilos/tema.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Besley:ital,wght@0,400..900;1,400..900&family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&family=Atkinson+Hyperlegible+Next:wght@200..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos/herrumbre.css">
+<style>
+  body {
+    background-image:
+      radial-gradient(1100px 760px at 92% -12%, light-dark(rgb(255 255 255 / .55), rgb(246 198 107 / .11)), transparent 62%),
+      var(--grano);
+  }
+  .portada {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(440px, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr auto;
+    column-gap: var(--esp-6);
+    padding: var(--esp-5) var(--esp-7) var(--esp-5);
+  }
+  .barra { grid-column: 1 / -1; display: flex; justify-content: flex-end; }
+
+  /* ---- Logo de rotulista ---- */
+  .lado { grid-column: 1; grid-row: 2; align-self: center; display: flex; flex-direction: column; gap: var(--esp-6); max-width: 560px; min-width: 0; }
+  .logo { display: flex; flex-direction: column; gap: 2px; }
+  .logo h1 {
+    font-family: var(--fuente-titulos); font-weight: 800; font-size: clamp(2.5rem, 4.4vw, 4.25rem); line-height: 1; letter-spacing: -.01em;
+    width: max-content; max-width: 100%; padding-right: 6px;
+    background: linear-gradient(180deg, light-dark(#A07A2A, #FBE6A6) 0%, light-dark(#7A5A10, #E2BC5E) 48%, light-dark(#5E440C, #C9A23F) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(3px 3px 0 light-dark(rgb(19 40 31 / .85), #081A16));
+    padding-bottom: 6px;
+  }
+  :root[data-contraste="alto"] .logo h1 { background: none; color: var(--laton); filter: none; }
+  .logo .lema-corto { font-family: var(--fuente-titulos); font-style: italic; font-weight: 500; font-size: 1.75rem; line-height: 1.2; color: var(--texto); padding-left: 4px; }
+  .filete { width: 300px; height: 22px; margin-top: var(--esp-3); color: var(--pan-de-oro); }
+
+  /* ---- Menú: lista sobria; quien señala es el dial ---- */
+  .menu ul { list-style: none; padding: 0; display: grid; gap: 6px; }
+  .menu a {
+    display: grid; gap: 0; padding: 10px 18px 11px; border-radius: var(--radio-boton);
+    color: var(--texto); text-decoration: none; min-height: 56px; align-content: center;
+    box-shadow: inset 0 0 0 2px transparent;
+    transition: background-color var(--dur-rapida) var(--curva-salida), box-shadow var(--dur-rapida) var(--curva-salida);
+  }
+  .menu .titulo { font-weight: 600; font-size: 1.3125rem; line-height: 1.3; }
+  .menu .detalle { font-size: 1rem; line-height: 1.4; color: var(--texto-tenue); }
+  .menu a.apuntada { background: var(--esmalte-alto); box-shadow: var(--relieve-1), inset 0 0 0 2px var(--laton); }
+  .menu a.principal { background: var(--cepillado), var(--laton); color: var(--sobre-laton); box-shadow: var(--relieve-1); }
+  .menu a.principal .detalle { color: var(--sobre-laton); opacity: .86; font-weight: 500; }
+  .menu a.principal .titulo { font-size: 1.5rem; font-family: var(--fuente-titulos); font-weight: 700; }
+  .menu a.principal.apuntada { box-shadow: var(--relieve-1), 0 0 0 3px var(--esmalte), 0 0 0 5px var(--laton); }
+  .menu li.aparte { margin-top: var(--esp-4); }
+  .menu li.aparte a .titulo { font-size: 1.125rem; font-weight: 600; }
+
+  /* ---- La puerta ---- */
+  .escena { grid-column: 2; grid-row: 2 / 4; display: grid; place-items: center; align-content: center; gap: var(--esp-3); position: relative; }
+  .puerta { width: min(100%, calc(100vh - 150px), 760px); aspect-ratio: 1; overflow: visible; }
+  .pie-puerta { display: flex; align-items: center; gap: var(--esp-3); font-size: 1rem; color: var(--texto-tenue); }
+  .pie-puerta strong { color: var(--texto); font-weight: 600; }
+
+  .pie { grid-column: 1; grid-row: 3; display: flex; gap: var(--esp-5); align-items: center; font-size: 1rem; color: var(--texto-tenue); padding-top: var(--esp-4); }
+  .pie a { color: var(--texto-tenue); }
+
+  /* Materiales de la puerta */
+  .marco { fill: light-dark(#C3D3C9, #0F2924); }
+  .remache { fill: light-dark(#E9F0EB, #2A4E44); stroke: light-dark(rgb(19 40 31 / .35), #081A16); stroke-width: 1; }
+  .hueco { fill: light-dark(#2B3F37, #061411); }
+  .marco-borde { fill: none; stroke: light-dark(rgb(19 40 31 / .25), #04100D); stroke-width: 2; }
+  .pestillo--echado { fill: var(--hierro); stroke: light-dark(#3F4A45, #0A1A16); stroke-width: 1.5; }
+  .junta { fill: none; stroke: light-dark(rgb(19 40 31 / .45), #04100D); stroke-width: 5; }
+  .canto { fill: none; stroke: light-dark(rgb(255 255 255 / .9), rgb(255 255 240 / .10)); stroke-width: 2; }
+  .filete-oro { fill: none; stroke: var(--pan-de-oro); }
+  .sello-fab text { font-family: var(--fuente-titulos); fill: #16332C; text-anchor: middle; }
+  .placa-fab-cuerpo { stroke: #6B4E14; stroke-width: 1.2; }
+  :root[data-contraste="alto"] .puerta .grano-puerta { display: none; }
+
+  @media (max-width: 1100px) {
+    .portada { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto; padding: var(--esp-4); row-gap: var(--esp-5); }
+    .lado { grid-row: 2; max-width: none; gap: var(--esp-5); }
+    .escena { grid-column: 1; grid-row: 3; }
+    .pie { grid-row: 4; }
+    .puerta { width: min(86vw, 520px); }
+    .menu { order: 2; }
+  }
+  @media (max-width: 767px) {
+    .logo h1 { font-size: 2.75rem; }
+    .pie-puerta { flex-wrap: wrap; justify-content: center; text-align: center; gap: 2px 8px; }
+    .logo .lema-corto { font-size: 1.375rem; }
+    .lado { display: contents; }
+    .logo { grid-row: 2; }
+    .escena { grid-row: 3; }
+    .menu { grid-row: 4; }
+    .pie { grid-row: 5; flex-wrap: wrap; }
+    .puerta { width: min(84vw, 340px); }
+    .filete { width: 220px; }
+  }
+</style>
+</head>
+<body>
+<a class="saltar" href="#menu">Saltar al menú</a>
+<div class="portada">
+  <div class="barra">
+    <div class="conmutador-tema" role="radiogroup" aria-label="Modo de color" data-conmutador-tema>
+      <label><input type="radio" name="tema" value="noche"><svg class="icono" aria-hidden="true"><use href="#i-luna"/></svg>Noche</label>
+      <label><input type="radio" name="tema" value="dia"><svg class="icono" aria-hidden="true"><use href="#i-sol"/></svg>Día</label>
+    </div>
+  </div>
+
+  <div class="lado">
+    <header class="logo">
+      <h1>Revientacajas</h1>
+      <p class="lema-corto">el golpe del siglo</p>
+      <svg class="filete" viewBox="0 0 300 22" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-linecap="round">
+          <path d="M4 11 H122" stroke-width="2.5"/><path d="M14 15.5 H118" stroke-width="1" opacity=".7"/>
+          <path d="M178 11 H296" stroke-width="2.5"/><path d="M182 15.5 H286" stroke-width="1" opacity=".7"/>
+          <path d="M122 11 C 132 11, 132 3, 140 3 C 146 3, 147 9, 142 10" stroke-width="2"/>
+          <path d="M178 11 C 168 11, 168 3, 160 3 C 154 3, 153 9, 158 10" stroke-width="2"/>
+          <path d="M150 4 L157 11 L150 18 L143 11 Z" stroke-width="2" fill="currentColor"/>
+        </g>
+      </svg>
+    </header>
+
+    <nav class="menu" id="menu" aria-label="Menú principal">
+      <ul>
+        <li><a class="principal" href="reto-compila.html"><span class="titulo">Seguir el golpe</span><span class="detalle">El Puerto, caja fuerte 2 de 4</span></a></li>
+        <li><a href="plano.html"><span class="titulo">Plano de Herrumbre</span><span class="detalle">Vas por la parada 5 de la Línea 1</span></a></li>
+        <li><a href="lamina-ownership.html"><span class="titulo">Repasar llaves</span><span class="detalle">3 llaves se están oxidando: unos 6 minutos</span></a></li>
+        <li><a href="logros.html"><span class="titulo">Insignias</span><span class="detalle">9 de 33 en el estuche</span></a></li>
+        <li><a href="ajustes.html"><span class="titulo">Ajustes</span></a></li>
+        <li class="aparte"><a href="ajustes.html#datos"><span class="titulo">Empezar una partida nueva</span></a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="escena">
+    <svg class="puerta" viewBox="-400 -400 800 800" role="img" aria-labelledby="puerta-titulo">
+      <title id="puerta-titulo">Puerta de la cámara del Banco Central, con 4 de sus 15 pestillos retirados. El dial apunta a la opción del menú elegida.</title>
+      <defs>
+        <radialGradient id="cara-puerta" cx=".62" cy=".16" r="1">
+          <stop offset="0" class="c0"/><stop offset=".45" class="c1"/><stop offset="1" class="c2"/>
+        </radialGradient>
+        <radialGradient id="luz-hueco" cx=".5" cy=".5" r=".6">
+          <stop offset="0" stop-color="#FFE3A3"/><stop offset="1" stop-color="#F6C66B" stop-opacity=".2"/>
+        </radialGradient>
+        <linearGradient id="laton-placa" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#F4DB94"/><stop offset=".5" stop-color="#E2BC5E"/><stop offset="1" stop-color="#B98E35"/>
+        </linearGradient>
+        <filter id="grano-filtro" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/>
+          <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 .95  0 0 0 .06 0"/>
+          <feComposite in2="SourceGraphic" operator="in"/>
+        </filter>
+      </defs>
+      <style>
+        /* El esmalte de la puerta es el mismo material de día y de noche: cambia la luz (§7.3). */
+        #cara-puerta .c0 { stop-color: light-dark(#6E9C8C, #2E5B4E); }
+        #cara-puerta .c1 { stop-color: light-dark(#3F6E60, #1F433A); }
+        #cara-puerta .c2 { stop-color: light-dark(#244539, #112B25); }
+      </style>
+      <!-- marco de acero esmaltado -->
+      <circle class="marco" r="396"/>
+      <circle class="marco-borde" r="396"/>
+      <g id="remaches"></g>
+      <g id="pestillos"></g>
+      <!-- la puerta -->
+      <circle class="junta" r="320"/>
+      <circle r="317" fill="url(#cara-puerta)"/>
+      <circle class="grano-puerta" r="317" fill="#fff" filter="url(#grano-filtro)" opacity=".9"/>
+      <circle class="canto" r="315"/>
+      <!-- filete de pan de oro: solo en portada, estuche y apertura (§4.7) -->
+      <circle class="filete-oro" r="292" stroke-width="3"/>
+      <circle class="filete-oro" r="283" stroke-width="1.2" opacity=".75"/>
+      <g fill="var(--pan-de-oro)">
+        <path d="M0 -301 L9 -292 L0 -283 L-9 -292 Z"/>
+        <path d="M0 301 L9 292 L0 283 L-9 292 Z"/>
+        <path d="M-301 0 L-292 9 L-283 0 L-292 -9 Z"/>
+        <path d="M301 0 L292 9 L283 0 L292 -9 Z"/>
+      </g>
+      <!-- placa del fabricante: la única mayúscula espaciada de la pantalla -->
+      <g class="sello-fab" transform="translate(0 -226)">
+        <path class="placa-fab-cuerpo" d="M-124 -30 H124 L132 -22 V22 L124 30 H-124 L-132 22 V-22 Z" fill="url(#laton-placa)"/>
+        <circle cx="-118" cy="0" r="3.5" fill="#8A6A22"/><circle cx="118" cy="0" r="3.5" fill="#8A6A22"/>
+        <text y="-2" font-size="19" font-weight="700" letter-spacing="2.6">FERRÁN Y CÍA.</text>
+        <text y="19" font-size="15" font-style="italic" font-weight="500">Herrumbre, cajas con reglas</text>
+      </g>
+      <!-- bocallave -->
+      <g transform="translate(0 240)">
+        <path d="M-22 -30 H22 Q28 -30 28 -24 V24 Q28 30 22 30 H-22 Q-28 30 -28 24 V-24 Q-28 -30 -22 -30 Z" fill="url(#laton-placa)" stroke="#6B4E14" stroke-width="1.2"/>
+        <circle cy="-6" r="7" fill="#1A120A"/><path d="M-4 -2 H4 L6 16 H-6 Z" fill="#1A120A"/>
+      </g>
+      <!-- el dial: el héroe -->
+      <svg id="dial-portada" class="dial" x="-182" y="-182" width="364" height="364" aria-hidden="true"></svg>
+    </svg>
+    <p class="pie-puerta"><strong>4 de 15 pestillos retirados.</strong> Cada distrito que terminas retira uno.</p>
+  </div>
+
+  <footer class="pie">
+    <a href="index.html">Todas las maquetas</a>
+    <a href="#">Créditos y licencias</a>
+  </footer>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const NS = "http://www.w3.org/2000/svg";
+  const { polar } = Herrumbre;
+
+  // Remaches del marco
+  const remaches = document.getElementById("remaches");
+  for (let i = 0; i < 48; i++) {
+    const [x, y] = polar(380, i * 7.5 + 3.75);
+    remaches.insertAdjacentHTML("beforeend", `<circle class="remache" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"/>`);
+  }
+
+  // 15 pestillos: los retirados dejan el hueco del marco abierto y sale luz de sodio
+  const retirados = 4;
+  const pestillos = document.getElementById("pestillos");
+  for (let i = 0; i < 15; i++) {
+    const ang = i * 24;
+    const retirado = i < retirados;
+    const g = `<g transform="rotate(${ang})" class="${retirado ? "pestillo--retirado" : ""}">
+      <rect class="hueco" x="-17" y="-372" width="34" height="58" rx="3"/>
+      ${retirado
+        ? `<rect x="-14" y="-369" width="28" height="52" rx="2" fill="url(#luz-hueco)" opacity="${document.documentElement.dataset.tema === "dia" ? .8 : .9}" class="luz"/>
+           <rect x="-12" y="-326" width="24" height="10" rx="2" fill="#E2BC5E" stroke="#6B4E14"/>`
+        : `<rect class="pestillo--echado" x="-14" y="-368" width="28" height="60" rx="4"/>
+           <rect x="-14" y="-368" width="28" height="5" rx="2" fill="rgb(255 255 255 / .18)"/>`}
+    </g>`;
+    pestillos.insertAdjacentHTML("beforeend", g);
+  }
+  document.addEventListener("herrumbre:tema", (e) => {
+    pestillos.querySelectorAll(".luz").forEach((r) => r.setAttribute("opacity", e.detail === "dia" ? .8 : .9));
+  });
+
+  // El dial apunta a la opción del menú que tiene el foco o el puntero
+  const svgDial = document.getElementById("dial-portada");
+  const dial = Herrumbre.dial(svgDial, { id: "portada", inicial: -60 });
+  const enlaces = [...document.querySelectorAll(".menu a")];
+  let indiceActual = 0;
+
+  function anguloHacia(el) {
+    const c = svgDial.getBoundingClientRect();
+    const cx = c.left + c.width / 2, cy = c.top + c.height / 2;
+    const r = el.getBoundingClientRect();
+    const ey = r.top + r.height / 2;
+    // El enlace puede estar a la izquierda (escritorio) o debajo (móvil): se apunta a su punto más cercano.
+    const tx = (cx >= r.left && cx <= r.right) ? cx : (cx > r.right ? r.right : r.left);
+    return Math.atan2(tx - cx, -(ey - cy)) * 180 / Math.PI;
+  }
+  function apuntar(i, conSaltos = true) {
+    enlaces.forEach((a, n) => a.classList.toggle("apuntada", n === i));
+    dial.girarA(anguloHacia(enlaces[i]), conSaltos ? Math.max(1, Math.abs(i - indiceActual)) : 1);
+    indiceActual = i;
+  }
+  enlaces.forEach((a, i) => {
+    a.addEventListener("focus", () => apuntar(i));
+    a.addEventListener("pointerenter", () => apuntar(i));
+  });
+  document.querySelector(".menu").addEventListener("pointerleave", () => {
+    const enFoco = enlaces.indexOf(document.activeElement);
+    apuntar(enFoco >= 0 ? enFoco : 0);
+  });
+  // Flechas arriba y abajo recorren el menú, como en un mando
+  document.querySelector(".menu").addEventListener("keydown", (e) => {
+    const i = enlaces.indexOf(document.activeElement);
+    if (i < 0) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); enlaces[(i + 1) % enlaces.length].focus(); }
+    if (e.key === "ArrowUp") { e.preventDefault(); enlaces[(i - 1 + enlaces.length) % enlaces.length].focus(); }
+  });
+  const inicial = Number(Herrumbre.params.get("apunta") || 0);
+  requestAnimationFrame(() => apuntar(inicial, false));
+  addEventListener("resize", () => apuntar(indiceActual, false));
+});
+</script>
+</body>
+</html>

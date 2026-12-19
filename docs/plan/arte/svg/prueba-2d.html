@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Prueba 2D sobre capa 3D: dial SVG y iconos</title>
+<style>
+  :root { --fuente-titulos: Besley, Georgia, serif; --fuente-texto: Archivo, "Segoe UI", system-ui, sans-serif; }
+  [data-modo="noche"] {
+    --esmalte: #16332C; --esmalte-alto: #1F433A; --texto: #F1E8CF; --texto-tenue: #BCC2AC; --laton: #E2BC5E;
+    --sombra-color: 4 16 13; --dial-sombra: rgb(4 16 13 / .55); --dial-luz: #FFE9A8; --dial-laton-sombra: #6E5216;
+  }
+  [data-modo="dia"] {
+    --esmalte: #D8E4DC; --esmalte-alto: #EEF4EF; --texto: #13281F; --texto-tenue: #3D584D; --laton: #7A5A10;
+    --sombra-color: 19 40 31; --dial-sombra: rgb(19 40 31 / .28); --dial-luz: #FFF6D6; --dial-laton-sombra: #8A6A1E;
+  }
+  /* Tokens de MATERIAL (iguales en los dos modos) y TINTE DE LA LUZ de la escena (cambia por modo):
+     el dial está dentro del render, así que recibe la misma luz que el latón de la puerta. */
+  .dial { --dial-laton: #E2BC5E; --dial-esfera: #F1E8CF; --dial-tinta: #13281F; --dial-granate: #7A1F2B; }
+  [data-modo="noche"] .dial { --dial-laton: #D9A24A; --dial-esfera: #EFE0BF; --dial-luz: #FFE1A0; --dial-laton-sombra: #6E4A12; }
+  .dial .dial-esfera { fill: var(--dial-esfera); }
+  .dial .dial-tinta { fill: var(--dial-tinta); }
+  .dial .dial-trazo { stroke: var(--dial-tinta); }
+  .dial .dial-granate { fill: var(--dial-granate); }
+  .dial .dial-sombra { fill: var(--dial-sombra); fill-opacity: 1; }
+  .dial .dial-luz { stop-color: var(--dial-luz); }
+  .dial .dial-laton { stop-color: var(--dial-laton); }
+  .dial .dial-laton-sombra { stop-color: var(--dial-laton-sombra); }
+  .dial #esfera { transform-origin: 100px 100px; transform: rotate(var(--dial-angulo, 0deg)); }
+  body { margin: 0; display: flex; font-family: var(--fuente-texto); }
+  .tema { flex: 1; background: var(--esmalte); color: var(--texto); padding: 24px 32px; }
+  h2 { font-family: var(--fuente-titulos); font-weight: 700; font-size: 24px; margin: 0 0 16px; }
+  .puerta { display: flex; gap: 24px; align-items: flex-start; }
+  .escena { position: relative; width: 480px; height: 600px; flex: none; }
+  .escena img { display: block; }
+  .dial-capa { position: absolute; left: 196.92px; top: 172.62px; width: 133.37px; height: 133.37px; }
+  .dial-capa svg { width: 100%; height: 100%; overflow: visible; }
+  .dial #esfera { transition: transform 150ms steps(3, end); }
+  @media (prefers-reduced-motion: reduce) { .dial #esfera { transition: none; } }
+  .lateral { width: 260px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 24px; }
+  legend { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+  label { display: block; padding: 10px 12px; margin-bottom: 8px; border-radius: 8px; font-size: 16px;
+           border: 2px solid transparent; }
+  label:has(input:checked) { background: var(--esmalte-alto); border-color: var(--laton); }
+  input { accent-color: var(--laton); }
+  .iconos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+  .iconos li { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--texto-tenue); }
+  .iconos svg { color: var(--texto); flex: none; }
+</style>
+</head>
+<body>
+
+  <section class="tema" data-modo="noche" aria-label="Noche: esmalte de noche">
+    <h2>Noche: esmalte de noche</h2>
+    <div class="puerta">
+      <div class="escena">
+        <picture>
+          <source type="image/avif" srcset="../web/fijas/caja-fuerte_frontal-sin-dial_noche_1x.avif 1x, ../web/fijas/caja-fuerte_frontal-sin-dial_noche_2x.avif 2x">
+          <img src="../web/fijas/caja-fuerte_frontal-sin-dial_noche_1x.webp" width="480" height="600" alt="">
+        </picture>
+        <div class="dial-capa" style="--dial-angulo: -36deg"><svg viewBox="0 0 200 200" class="dial" aria-hidden="true" focusable="false">
+  <!-- Dial de Ferrán y Cía. Decorativo: la respuesta real es el grupo de opciones (role="radiogroup").
+       Convención: colores LITERALES de los tokens (Inkscape y los rasterizadores los entienden)
+       + una clase por material; la hoja de estilos del juego los sustituye por variables CSS.
+       El giro lo aplica el componente con CSS sobre #esfera (variable dial-angulo).
+       Ojo: un comentario XML no puede contener dos guiones seguidos. -->
+  <defs>
+    <radialGradient id="dial-laton-noche" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#FFF3C4" class="dial-luz"/>
+      <stop offset=".45" stop-color="#E2BC5E" class="dial-laton"/>
+      <stop offset="1" stop-color="#8A6A1E" class="dial-laton-sombra"/>
+    </radialGradient>
+    <radialGradient id="dial-pomo-noche" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#FFF3C4" class="dial-luz"/>
+      <stop offset=".5" stop-color="#E2BC5E" class="dial-laton"/>
+      <stop offset="1" stop-color="#8A6A1E" class="dial-laton-sombra"/>
+    </radialGradient>
+  </defs>
+  <g id="sombra"><circle cx="102" cy="104" r="96" fill="#04100D" fill-opacity=".45" class="dial-sombra"/></g>
+  <g id="anillo-fijo">
+    <circle cx="100" cy="100" r="95" fill="url(#dial-laton-noche)" stroke="#13281F" stroke-width="1.5" class="dial-trazo"/>
+    <circle cx="100" cy="100" r="81" fill="none" stroke="#13281F" stroke-opacity=".55" stroke-width="1" class="dial-trazo"/>
+    <path id="indice" d="M94 6.5h12L100 16.5z" fill="#7A1F2B" stroke="#13281F" stroke-width=".75" class="dial-granate dial-trazo"/>
+  </g>
+  <g id="esfera">
+    <circle cx="100" cy="100" r="78" fill="#F1E8CF" stroke="#13281F" stroke-width="1.25" class="dial-esfera dial-trazo"/>
+    <g id="marcas" stroke="#13281F" stroke-linecap="butt" fill="none" class="dial-trazo">
+      <path stroke-width="1.6" d="M100 38.5L100 27.5M63.85 50.25L57.39 41.35M41.51 81L31.05 77.6M41.51 119L31.05 122.4M63.85 149.75L57.39 158.65M100 161.5L100 172.5M136.15 149.75L142.61 158.65M158.49 119L168.95 122.4M158.49 81L168.95 77.6M136.15 50.25L142.61 41.35"/>
+      <path stroke-width="1.25" d="M79.91 38.18L77.6 31.05M47.41 61.79L41.35 57.39M35 100L27.5 100M47.41 138.21L41.35 142.61M79.91 161.82L77.6 168.95M120.09 161.82L122.4 168.95M152.59 138.21L158.65 142.61M165 100L172.5 100M152.59 61.79L158.65 57.39M120.09 38.18L122.4 31.05"/>
+      <path stroke-width="1" d="M95.73 32.13L95.45 27.64M91.48 32.54L90.91 28.07M87.26 33.2L86.41 28.78M83.09 34.14L81.97 29.78M74.97 36.78L73.31 32.59M71.05 38.47L69.13 34.4M67.24 40.41L65.07 36.47M63.56 42.59L61.15 38.79M56.66 47.61L53.79 44.14M53.45 50.43L50.37 47.15M50.43 53.45L47.15 50.37M47.61 56.66L44.14 53.79M42.59 63.56L38.79 61.15M40.41 67.24L36.47 65.07M38.47 71.05L34.4 69.13M36.78 74.97L32.59 73.31M34.14 83.09L29.78 81.97M33.2 87.26L28.78 86.41M32.54 91.48L28.07 90.91M32.13 95.73L27.64 95.45M32.13 104.27L27.64 104.55M32.54 108.52L28.07 109.09M33.2 112.74L28.78 113.59M34.14 116.91L29.78 118.03M36.78 125.03L32.59 126.69M38.47 128.95L34.4 130.87M40.41 132.76L36.47 134.93M42.59 136.44L38.79 138.85M47.61 143.34L44.14 146.21M50.43 146.55L47.15 149.63M53.45 149.57L50.37 152.85M56.66 152.39L53.79 155.86M63.56 157.41L61.15 161.21M67.24 159.59L65.07 163.53M71.05 161.53L69.13 165.6M74.97 163.22L73.31 167.41M83.09 165.86L81.97 170.22M87.26 166.8L86.41 171.22M91.48 167.46L90.91 171.93M95.73 167.87L95.45 172.36M104.27 167.87L104.55 172.36M108.52 167.46L109.09 171.93M112.74 166.8L113.59 171.22M116.91 165.86L118.03 170.22M125.03 163.22L126.69 167.41M128.95 161.53L130.87 165.6M132.76 159.59L134.93 163.53M136.44 157.41L138.85 161.21M143.34 152.39L146.21 155.86M146.55 149.57L149.63 152.85M149.57 146.55L152.85 149.63M152.39 143.34L155.86 146.21M157.41 136.44L161.21 138.85M159.59 132.76L163.53 134.93M161.53 128.95L165.6 130.87M163.22 125.03L167.41 126.69M165.86 116.91L170.22 118.03M166.8 112.74L171.22 113.59M167.46 108.52L171.93 109.09M167.87 104.27L172.36 104.55M167.87 95.73L172.36 95.45M167.46 91.48L171.93 90.91M166.8 87.26L171.22 86.41M165.86 83.09L170.22 81.97M163.22 74.97L167.41 73.31M161.53 71.05L165.6 69.13M159.59 67.24L163.53 65.07M157.41 63.56L161.21 61.15M152.39 56.66L155.86 53.79M149.57 53.45L152.85 50.37M146.55 50.43L149.63 47.15M143.34 47.61L146.21 44.14M136.44 42.59L138.85 38.79M132.76 40.41L134.93 36.47M128.95 38.47L130.87 34.4M125.03 36.78L126.69 32.59M116.91 34.14L118.03 29.78M112.74 33.2L113.59 28.78M108.52 32.54L109.09 28.07M104.27 32.13L104.55 27.64"/>
+    </g>
+    <g id="numeros" fill="#13281F" class="dial-tinta" font-family="Besley, Georgia, serif"
+       font-size="11" font-weight="700" text-anchor="middle" dominant-baseline="central">
+      <text x="100" y="48" transform="rotate(0 100 48)">0</text>
+      <text x="69.44" y="57.93" transform="rotate(-36 69.44 57.93)">10</text>
+      <text x="50.55" y="83.93" transform="rotate(-72 50.55 83.93)">20</text>
+      <text x="50.55" y="116.07" transform="rotate(-108 50.55 116.07)">30</text>
+      <text x="69.44" y="142.07" transform="rotate(-144 69.44 142.07)">40</text>
+      <text x="100" y="152" transform="rotate(-180 100 152)">50</text>
+      <text x="130.56" y="142.07" transform="rotate(-216 130.56 142.07)">60</text>
+      <text x="149.45" y="116.07" transform="rotate(-252 149.45 116.07)">70</text>
+      <text x="149.45" y="83.93" transform="rotate(-288 149.45 83.93)">80</text>
+      <text x="130.56" y="57.93" transform="rotate(-324 130.56 57.93)">90</text>
+    </g>
+    <g id="pomo">
+      <circle cx="100" cy="100" r="33" fill="url(#dial-pomo-noche)" stroke="#13281F" stroke-width="1.25" class="dial-trazo"/>
+      <circle cx="100" cy="100" r="30.5" fill="none" stroke="#13281F" stroke-opacity=".5"
+              stroke-width="2.5" stroke-dasharray="1 2.2" class="dial-trazo"/>
+      <circle cx="100" cy="100" r="22" fill="url(#dial-pomo-noche)" stroke="#13281F" stroke-opacity=".6" stroke-width="1" class="dial-trazo"/>
+    </g>
+  </g>
+</svg>
+</div>
+      </div>
+      <div class="lateral">
+        <fieldset>
+          <legend>¿Compila este código?</legend>
+          <label><input type="radio" name="r-noche"> Sí, imprime «oro»</label>
+          <label><input type="radio" name="r-noche" checked> No: botin ya entregó la llave</label>
+          <label><input type="radio" name="r-noche"> No: falta mut</label>
+        </fieldset>
+        <ul class="iconos"><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="12" r="4.25"/><path d="M5.25 11h3.5M5.25 13h3.5" stroke-width="1"/><path d="M11.25 12H21.5M17.5 12v3.25M20.5 12v4.5"/></svg><span>llave patentada</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12c2.6-4.2 5.8-6.25 9.5-6.25s6.9 2.05 9.5 6.25c-2.6 4.2-5.8 6.25-9.5 6.25S5.1 16.2 2.5 12z"/><circle cx="12" cy="12" r="2.75"/></svg><span>pase visita</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true"><path d="M14.75 3.75a4.75 4.75 0 0 0-4.5 6.25L3.6 16.65a1.9 1.9 0 0 0 0 2.7l1.05 1.05a1.9 1.9 0 0 0 2.7 0L14 13.75a4.75 4.75 0 0 0 6.25-4.5l-2.9 2.9-2.85-.6-.6-2.85z"/></svg><span>pase obra</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.25h15M12 4.25v4.5"/><path d="M12 8.75a3.75 3.75 0 1 1-3.75 3.75"/><path d="M6 19.75h12" stroke-dasharray="2 2"/></svg><span>gancho vacio</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.75"/><circle cx="12" cy="12" r="3.25"/><path d="M12 3.25v2.5M20.75 12h-2.5M12 20.75v-2.5M3.25 12h2.5"/></svg><span>dial</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M12 9.5V4.75M14.17 13.25l4.1 2.37M9.83 13.25l-4.1 2.37"/><circle cx="12" cy="3.5" r="1.5"/><circle cx="19.35" cy="16.25" r="1.5"/><circle cx="4.65" cy="16.25" r="1.5"/></svg><span>manivela</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true"><path d="M19.75 14.75A8.25 8.25 0 0 1 9.25 4.25a8.25 8.25 0 1 0 10.5 10.5z"/></svg><span>luna</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.75v2.5M12 18.75v2.5M2.75 12h2.5M18.75 12h2.5M5.46 5.46l1.77 1.77M16.77 16.77l1.77 1.77M5.46 18.54l1.77-1.77M16.77 7.23l1.77-1.77"/></svg><span>sol</span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="tema" data-modo="dia" aria-label="Día: esmalte de oficina">
+    <h2>Día: esmalte de oficina</h2>
+    <div class="puerta">
+      <div class="escena">
+        <picture>
+          <source type="image/avif" srcset="../web/fijas/caja-fuerte_frontal-sin-dial_dia_1x.avif 1x, ../web/fijas/caja-fuerte_frontal-sin-dial_dia_2x.avif 2x">
+          <img src="../web/fijas/caja-fuerte_frontal-sin-dial_dia_1x.webp" width="480" height="600" alt="">
+        </picture>
+        <div class="dial-capa" style="--dial-angulo: -36deg"><svg viewBox="0 0 200 200" class="dial" aria-hidden="true" focusable="false">
+  <!-- Dial de Ferrán y Cía. Decorativo: la respuesta real es el grupo de opciones (role="radiogroup").
+       Convención: colores LITERALES de los tokens (Inkscape y los rasterizadores los entienden)
+       + una clase por material; la hoja de estilos del juego los sustituye por variables CSS.
+       El giro lo aplica el componente con CSS sobre #esfera (variable dial-angulo).
+       Ojo: un comentario XML no puede contener dos guiones seguidos. -->
+  <defs>
+    <radialGradient id="dial-laton-dia" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#FFF3C4" class="dial-luz"/>
+      <stop offset=".45" stop-color="#E2BC5E" class="dial-laton"/>
+      <stop offset="1" stop-color="#8A6A1E" class="dial-laton-sombra"/>
+    </radialGradient>
+    <radialGradient id="dial-pomo-dia" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#FFF3C4" class="dial-luz"/>
+      <stop offset=".5" stop-color="#E2BC5E" class="dial-laton"/>
+      <stop offset="1" stop-color="#8A6A1E" class="dial-laton-sombra"/>
+    </radialGradient>
+  </defs>
+  <g id="sombra"><circle cx="102" cy="104" r="96" fill="#04100D" fill-opacity=".45" class="dial-sombra"/></g>
+  <g id="anillo-fijo">
+    <circle cx="100" cy="100" r="95" fill="url(#dial-laton-dia)" stroke="#13281F" stroke-width="1.5" class="dial-trazo"/>
+    <circle cx="100" cy="100" r="81" fill="none" stroke="#13281F" stroke-opacity=".55" stroke-width="1" class="dial-trazo"/>
+    <path id="indice" d="M94 6.5h12L100 16.5z" fill="#7A1F2B" stroke="#13281F" stroke-width=".75" class="dial-granate dial-trazo"/>
+  </g>
+  <g id="esfera">
+    <circle cx="100" cy="100" r="78" fill="#F1E8CF" stroke="#13281F" stroke-width="1.25" class="dial-esfera dial-trazo"/>
+    <g id="marcas" stroke="#13281F" stroke-linecap="butt" fill="none" class="dial-trazo">
+      <path stroke-width="1.6" d="M100 38.5L100 27.5M63.85 50.25L57.39 41.35M41.51 81L31.05 77.6M41.51 119L31.05 122.4M63.85 149.75L57.39 158.65M100 161.5L100 172.5M136.15 149.75L142.61 158.65M158.49 119L168.95 122.4M158.49 81L168.95 77.6M136.15 50.25L142.61 41.35"/>
+      <path stroke-width="1.25" d="M79.91 38.18L77.6 31.05M47.41 61.79L41.35 57.39M35 100L27.5 100M47.41 138.21L41.35 142.61M79.91 161.82L77.6 168.95M120.09 161.82L122.4 168.95M152.59 138.21L158.65 142.61M165 100L172.5 100M152.59 61.79L158.65 57.39M120.09 38.18L122.4 31.05"/>
+      <path stroke-width="1" d="M95.73 32.13L95.45 27.64M91.48 32.54L90.91 28.07M87.26 33.2L86.41 28.78M83.09 34.14L81.97 29.78M74.97 36.78L73.31 32.59M71.05 38.47L69.13 34.4M67.24 40.41L65.07 36.47M63.56 42.59L61.15 38.79M56.66 47.61L53.79 44.14M53.45 50.43L50.37 47.15M50.43 53.45L47.15 50.37M47.61 56.66L44.14 53.79M42.59 63.56L38.79 61.15M40.41 67.24L36.47 65.07M38.47 71.05L34.4 69.13M36.78 74.97L32.59 73.31M34.14 83.09L29.78 81.97M33.2 87.26L28.78 86.41M32.54 91.48L28.07 90.91M32.13 95.73L27.64 95.45M32.13 104.27L27.64 104.55M32.54 108.52L28.07 109.09M33.2 112.74L28.78 113.59M34.14 116.91L29.78 118.03M36.78 125.03L32.59 126.69M38.47 128.95L34.4 130.87M40.41 132.76L36.47 134.93M42.59 136.44L38.79 138.85M47.61 143.34L44.14 146.21M50.43 146.55L47.15 149.63M53.45 149.57L50.37 152.85M56.66 152.39L53.79 155.86M63.56 157.41L61.15 161.21M67.24 159.59L65.07 163.53M71.05 161.53L69.13 165.6M74.97 163.22L73.31 167.41M83.09 165.86L81.97 170.22M87.26 166.8L86.41 171.22M91.48 167.46L90.91 171.93M95.73 167.87L95.45 172.36M104.27 167.87L104.55 172.36M108.52 167.46L109.09 171.93M112.74 166.8L113.59 171.22M116.91 165.86L118.03 170.22M125.03 163.22L126.69 167.41M128.95 161.53L130.87 165.6M132.76 159.59L134.93 163.53M136.44 157.41L138.85 161.21M143.34 152.39L146.21 155.86M146.55 149.57L149.63 152.85M149.57 146.55L152.85 149.63M152.39 143.34L155.86 146.21M157.41 136.44L161.21 138.85M159.59 132.76L163.53 134.93M161.53 128.95L165.6 130.87M163.22 125.03L167.41 126.69M165.86 116.91L170.22 118.03M166.8 112.74L171.22 113.59M167.46 108.52L171.93 109.09M167.87 104.27L172.36 104.55M167.87 95.73L172.36 95.45M167.46 91.48L171.93 90.91M166.8 87.26L171.22 86.41M165.86 83.09L170.22 81.97M163.22 74.97L167.41 73.31M161.53 71.05L165.6 69.13M159.59 67.24L163.53 65.07M157.41 63.56L161.21 61.15M152.39 56.66L155.86 53.79M149.57 53.45L152.85 50.37M146.55 50.43L149.63 47.15M143.34 47.61L146.21 44.14M136.44 42.59L138.85 38.79M132.76 40.41L134.93 36.47M128.95 38.47L130.87 34.4M125.03 36.78L126.69 32.59M116.91 34.14L118.03 29.78M112.74 33.2L113.59 28.78M108.52 32.54L109.09 28.07M104.27 32.13L104.55 27.64"/>
+    </g>
+    <g id="numeros" fill="#13281F" class="dial-tinta" font-family="Besley, Georgia, serif"
+       font-size="11" font-weight="700" text-anchor="middle" dominant-baseline="central">
+      <text x="100" y="48" transform="rotate(0 100 48)">0</text>
+      <text x="69.44" y="57.93" transform="rotate(-36 69.44 57.93)">10</text>
+      <text x="50.55" y="83.93" transform="rotate(-72 50.55 83.93)">20</text>
+      <text x="50.55" y="116.07" transform="rotate(-108 50.55 116.07)">30</text>
+      <text x="69.44" y="142.07" transform="rotate(-144 69.44 142.07)">40</text>
+      <text x="100" y="152" transform="rotate(-180 100 152)">50</text>
+      <text x="130.56" y="142.07" transform="rotate(-216 130.56 142.07)">60</text>
+      <text x="149.45" y="116.07" transform="rotate(-252 149.45 116.07)">70</text>
+      <text x="149.45" y="83.93" transform="rotate(-288 149.45 83.93)">80</text>
+      <text x="130.56" y="57.93" transform="rotate(-324 130.56 57.93)">90</text>
+    </g>
+    <g id="pomo">
+      <circle cx="100" cy="100" r="33" fill="url(#dial-pomo-dia)" stroke="#13281F" stroke-width="1.25" class="dial-trazo"/>
+      <circle cx="100" cy="100" r="30.5" fill="none" stroke="#13281F" stroke-opacity=".5"
+              stroke-width="2.5" stroke-dasharray="1 2.2" class="dial-trazo"/>
+      <circle cx="100" cy="100" r="22" fill="url(#dial-pomo-dia)" stroke="#13281F" stroke-opacity=".6" stroke-width="1" class="dial-trazo"/>
+    </g>
+  </g>
+</svg>
+</div>
+      </div>
+      <div class="lateral">
+        <fieldset>
+          <legend>¿Compila este código?</legend>
+          <label><input type="radio" name="r-dia"> Sí, imprime «oro»</label>
+          <label><input type="radio" name="r-dia" checked> No: botin ya entregó la llave</label>
+          <label><input type="radio" name="r-dia"> No: falta mut</label>
+        </fieldset>
+        <ul class="iconos"><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="12" r="4.25"/><path d="M5.25 11h3.5M5.25 13h3.5" stroke-width="1"/><path d="M11.25 12H21.5M17.5 12v3.25M20.5 12v4.5"/></svg><span>llave patentada</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12c2.6-4.2 5.8-6.25 9.5-6.25s6.9 2.05 9.5 6.25c-2.6 4.2-5.8 6.25-9.5 6.25S5.1 16.2 2.5 12z"/><circle cx="12" cy="12" r="2.75"/></svg><span>pase visita</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true"><path d="M14.75 3.75a4.75 4.75 0 0 0-4.5 6.25L3.6 16.65a1.9 1.9 0 0 0 0 2.7l1.05 1.05a1.9 1.9 0 0 0 2.7 0L14 13.75a4.75 4.75 0 0 0 6.25-4.5l-2.9 2.9-2.85-.6-.6-2.85z"/></svg><span>pase obra</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.25h15M12 4.25v4.5"/><path d="M12 8.75a3.75 3.75 0 1 1-3.75 3.75"/><path d="M6 19.75h12" stroke-dasharray="2 2"/></svg><span>gancho vacio</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.75"/><circle cx="12" cy="12" r="3.25"/><path d="M12 3.25v2.5M20.75 12h-2.5M12 20.75v-2.5M3.25 12h2.5"/></svg><span>dial</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M12 9.5V4.75M14.17 13.25l4.1 2.37M9.83 13.25l-4.1 2.37"/><circle cx="12" cy="3.5" r="1.5"/><circle cx="19.35" cy="16.25" r="1.5"/><circle cx="4.65" cy="16.25" r="1.5"/></svg><span>manivela</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true"><path d="M19.75 14.75A8.25 8.25 0 0 1 9.25 4.25a8.25 8.25 0 1 0 10.5 10.5z"/></svg><span>luna</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.75v2.5M12 18.75v2.5M2.75 12h2.5M18.75 12h2.5M5.46 5.46l1.77 1.77M16.77 16.77l1.77 1.77M5.46 18.54l1.77-1.77M16.77 7.23l1.77-1.77"/></svg><span>sol</span></li></ul>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,445 @@
+/* =============================================================================
+   Herrumbre: hoja común de las maquetas de alta fidelidad
+   «Esmalte y pan de oro» (direccion-creativa.md §4). Tokens copiados tal cual.
+
+   Cómo se resuelve el tema:
+   - Cada token de color se escribe una sola vez con light-dark(día, noche).
+   - <html data-tema="noche|dia"> fija color-scheme; sin atributo manda
+     prefers-color-scheme del sistema (modo «Automático»).
+   - tema.js pone el atributo antes de pintar (query ?tema=, ajustes guardados
+     en localStorage «rc.ajustes.v1» o el sistema).
+   Atributos de accesibilidad (los mismos nombres que arquitectura-decision.md §4.7):
+   data-movimiento="completo|reducido|ninguno", data-contraste="normal|alto",
+   data-daltonismo="si", data-fuente="lectura-facil" y la variable --escala-texto.
+   ============================================================================= */
+
+:root {
+  color-scheme: light dark;
+  --escala-texto: 1;
+
+  /* ---- Color base (§4.1.1 noche, §4.1.2 día) ---------------------------- */
+  --esmalte:        light-dark(#D8E4DC, #16332C);
+  --esmalte-alto:   light-dark(#EEF4EF, #1F433A);
+  --pizarra:        light-dark(#F6F9F4, #0F2621);
+  --texto:          light-dark(#13281F, #F1E8CF);   /* tinta / marfil */
+  --texto-tenue:    light-dark(#3D584D, #BCC2AC);
+  --laton:          light-dark(#7A5A10, #E2BC5E);   /* acento interactivo */
+  --sobre-laton:    light-dark(#FFFBF0, #16332C);
+  --placa:          #E2BC5E;                         /* el latón es latón con cualquier luz */
+  --sobre-placa:    light-dark(#13281F, #16332C);
+  --granate:        light-dark(#8B2A36, #7A1F2B);
+  --granate-texto:  light-dark(#8B2A36, #EC979E);
+  --borde:          light-dark(#5F7368, #8C9C72);
+  --linea-actual:   light-dark(#E8EFD9, #1F3E34);
+
+  /* ---- Semánticos (§4.1.3): siempre con icono de forma y palabra ---------- */
+  --exito:          light-dark(#1B6E41, #86E0A8);
+  --exito-fondo:    light-dark(#D2EDDB, #1D4C3B);
+  --error:          light-dark(#A8231B, #FF9A8F);
+  --error-fondo:    light-dark(#F7DAD6, #4B2329);
+  --aviso:          light-dark(#8A4B00, #F6A957);
+  --aviso-fondo:    light-dark(#F6E4C6, #4A3519);
+  --info:           light-dark(#1D5A94, #8CC8FF);
+  --info-fondo:     light-dark(#D7E6F4, #1C3A52);
+
+  /* ---- Estados de la memoria en las láminas (§4.1.5) ---------------------- */
+  --mem-dueno:      light-dark(#13281F, #F1E8CF);
+  --mem-compartido: light-dark(#1D5A94, #8CC8FF);
+  --mem-mutable:    light-dark(#A4470F, #F4975A);
+  --mem-movido:     light-dark(#6F8078, #7E918A);
+
+  /* ---- Sintaxis (§4.1.6), siempre sobre --pizarra -------------------------- */
+  --s-clave:   light-dark(#9A2F3C, #F0A6A0);
+  --s-tipo:    light-dark(#1D5A94, #8CC8FF);
+  --s-cadena:  light-dark(#3F6B12, #B9DC8A);
+  --s-numero:  light-dark(#8A4B00, #F6A957);
+  --s-macro:   light-dark(#7A5A10, #E2BC5E);
+  --s-vida:    light-dark(#6B3FA0, #C9A8F0);
+  --s-coment:  light-dark(#55706A, #9DB3A8);
+
+  /* ---- Decorativos (§4.1.7): nunca texto ni información ------------------- */
+  --pan-de-oro: #C9A23F;
+  --herrumbre:  #B4532A;
+  --cardenillo: #5E9C8A;
+  --luz-sodio:  #F6C66B;
+
+  /* ---- Materiales añadidos por las maquetas (contraste en herramientas/contraste.py) */
+  --terciopelo:       light-dark(#1E463B, #12302A);  /* forro del estuche de insignias */
+  --terciopelo-hueco: light-dark(#6E9184, #5E7F73);  /* silueta de la insignia que falta */
+  --hierro:           light-dark(#5D6A64, #7D8A84);  /* pestillo echado */
+  --marfil-esfera:    #F1E8CF;                       /* esfera del dial: igual de día y de noche */
+  --tinta-esfera:     #16332C;
+  --baquelita:        #2B231E;
+
+  /* ---- Relieve (§4.5): sombras teñidas de esmalte, nunca gris difuso ------- */
+  --luz-canto:  light-dark(rgb(255 255 255 / .70), rgb(255 255 240 / .10));
+  --luz-canto-suave: light-dark(rgb(255 255 255 / .60), rgb(255 255 240 / .06));
+  --sombra-chapa: light-dark(rgb(19 40 31 / .18), rgb(4 16 13 / .55));
+  --sombra-caida: light-dark(rgb(19 40 31 / .22), rgb(4 16 13 / .60));
+  --sombra-hueco: light-dark(rgb(19 40 31 / .16), rgb(4 16 13 / .55));
+  --sombra-puerta: light-dark(rgb(19 40 31 / .28), rgb(4 16 13 / .70));
+  --relieve-1: inset 0 1px 0 var(--luz-canto), 0 2px 0 var(--sombra-chapa), 0 8px 16px -8px var(--sombra-caida);
+  --grabado:   inset 0 2px 3px var(--sombra-hueco), inset 0 -1px 0 var(--luz-canto-suave);
+  --puerta:    inset 0 1px 0 var(--luz-canto-suave), 0 24px 48px -24px var(--sombra-puerta);
+  --ficha:     0 2px 0 var(--sombra-chapa), 0 18px 36px -18px var(--sombra-puerta);
+
+  /* ---- Tipografía (§4.2) --------------------------------------------------- */
+  --fuente-titulos: "Besley", Georgia, serif;
+  --fuente-texto:   "Archivo", system-ui, sans-serif;
+  --fuente-codigo:  "Recursive", ui-monospace, "Cascadia Mono", monospace;
+
+  /* ---- Radios por material (§4.4) ----------------------------------------- */
+  --radio-puerta: 20px; --radio-ventanilla: 12px; --radio-boton: 8px;
+  --radio-campo: 6px;   --radio-ficha: 4px;
+
+  /* ---- Espacio (§4.3) ------------------------------------------------------ */
+  --esp-1: 4px; --esp-2: 8px; --esp-3: 12px; --esp-4: 16px; --esp-5: 24px;
+  --esp-6: 32px; --esp-7: 48px; --esp-8: 64px; --esp-9: 96px;
+
+  /* ---- Movimiento (§5.4) --------------------------------------------------- */
+  --dur-instante: 80ms; --dur-rapida: 120ms; --dur-base: 200ms;
+  --dur-media: 320ms;   --dur-lenta: 480ms;  --dur-escena: 2600ms;
+  --dur-salto-dial: 150ms;
+  --curva-salida: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --curva-entrada: cubic-bezier(0.4, 0, 1, 1);
+  --curva-mecanica: cubic-bezier(0.5, 0, 0.1, 1);
+
+  /* ---- Texturas (§4.8): micrograno de esmalte al 3 % ------------------------ */
+  --grano: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 .94  0 0 0 .05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  --cepillado: repeating-linear-gradient(90deg, rgb(255 255 255 / .06) 0 1px, transparent 1px 3px, rgb(0 0 0 / .035) 3px 4px);
+  --laton-pulido: linear-gradient(180deg, #F4DB94 0%, #E2BC5E 46%, #CDA348 72%, #B98E35 100%);
+  --laton-bisel: conic-gradient(from 200deg, #B98E35, #F4DB94 18%, #D8B254 35%, #A98030 52%, #F0D488 70%, #C9A23F 86%, #B98E35);
+}
+
+:root[data-tema="noche"] { color-scheme: dark; }
+:root[data-tema="dia"]   { color-scheme: light; }
+
+/* ---- Colores para daltonismo (§4.1.8) ------------------------------------- */
+:root[data-daltonismo="si"] {
+  --exito: light-dark(#1D5A94, #8CC8FF);
+  --error: light-dark(#A4470F, #F4975A);
+  --aviso: light-dark(#6E5A00, #F2D35B);
+  --info:  var(--texto);
+}
+
+/* ---- Contraste alto (§4.1.8): sin texturas, bordes de 2 px, sin superficies intermedias */
+:root[data-contraste="alto"] {
+  --esmalte: light-dark(#FFFFFF, #0C221C);
+  --esmalte-alto: var(--esmalte);
+  --pizarra: var(--esmalte);
+  --texto: light-dark(#06140F, #FFFFFF);
+  --texto-tenue: var(--texto);
+  --laton: light-dark(#5A3E00, #FFD866);
+  --sobre-laton: light-dark(#FFFFFF, #0C221C);
+  --borde: var(--texto);
+  --linea-actual: light-dark(#FFF2C2, #2A3B1A);
+  --grano: none; --cepillado: none;
+  --relieve-1: 0 0 0 2px var(--texto);
+  --grabado: inset 0 0 0 2px var(--texto);
+  --puerta: 0 0 0 2px var(--texto);
+  --ficha: 0 0 0 2px var(--texto);
+}
+
+/* ---- Lectura fácil (§4.2) -------------------------------------------------- */
+:root[data-fuente="lectura-facil"] { --fuente-texto: "Atkinson Hyperlegible Next", "Archivo", system-ui, sans-serif; }
+
+/* ---- Movimiento reducido (§5.5) --------------------------------------------- */
+:root[data-movimiento="reducido"] { --dur-media: 120ms; --dur-lenta: 120ms; --dur-salto-dial: 0ms; }
+:root[data-movimiento="ninguno"]  { --dur-instante: 0ms; --dur-rapida: 0ms; --dur-base: 0ms; --dur-media: 0ms; --dur-lenta: 0ms; --dur-salto-dial: 0ms; }
+
+/* =============================================================================
+   Base
+   ============================================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: calc(100% * var(--escala-texto)); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--esmalte);
+  background-image: var(--grano);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+  font-size: 1.125rem;          /* t-cuerpo 18 */
+  line-height: 1.5556;          /* 28 */
+  font-variation-settings: "wdth" 100;
+  text-rendering: optimizeLegibility;
+}
+:root.cambiando-tema body, :root.cambiando-tema body * {
+  transition: background-color 400ms linear, color 400ms linear, border-color 400ms linear,
+              fill 400ms linear, stroke 400ms linear !important;
+}
+:root[data-movimiento="ninguno"].cambiando-tema body * { transition: none !important; }
+
+h1, h2, h3, h4, p, ul, ol, figure, fieldset, dl, dd { margin: 0; }
+[hidden] { display: none !important; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+img, svg { display: block; max-width: 100%; }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--laton); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 3px solid var(--laton); outline-offset: 2px; }
+:focus:not(:focus-visible) { outline: none; }
+
+.solo-lector {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.saltar {
+  position: absolute; left: var(--esp-4); top: -100px; z-index: 50;
+  background: var(--laton); color: var(--sobre-laton); padding: var(--esp-2) var(--esp-4);
+  border-radius: var(--radio-boton); font-weight: 600; text-decoration: none;
+}
+.saltar:focus { top: var(--esp-4); }
+
+code, .codigo-en-linea {
+  font-family: var(--fuente-codigo);
+  font-variation-settings: "MONO" 1, "CASL" 0;
+  font-feature-settings: "liga" 0, "dlig" 0;
+  font-size: .94em;
+  font-weight: 450;
+}
+
+/* ---- Escala tipográfica (§4.2.1) ------------------------------------------ */
+.t-placa    { font-family: var(--fuente-titulos); font-weight: 800; font-size: 4.5rem;  line-height: 1.0556; }
+.t-titulo-1 { font-family: var(--fuente-titulos); font-weight: 700; font-size: 3rem;    line-height: 1.0833; }
+.t-titulo-2 { font-family: var(--fuente-titulos); font-weight: 700; font-size: 2.25rem; line-height: 1.1667; }
+.t-titulo-3 { font-family: var(--fuente-titulos); font-weight: 600; font-size: 1.5rem;  line-height: 1.25; }
+.t-subtitulo{ font-weight: 600; font-size: 1.3125rem; line-height: 1.3333; }
+.t-cuerpo   { font-size: 1.125rem; line-height: 1.5556; }
+.t-cuerpo-s { font-size: 1rem; line-height: 1.5; }
+.t-hud      { font-weight: 600; font-size: 1rem; line-height: 1.25; font-variation-settings: "wdth" 75; font-variant-numeric: tabular-nums; }
+.t-nota     { font-weight: 500; font-size: .875rem; line-height: 1.4286; }
+.t-lapiz    { font-family: var(--fuente-codigo); font-variation-settings: "MONO" 0, "CASL" 1; font-weight: 500; font-size: 1rem; line-height: 1.375; }
+.tenue      { color: var(--texto-tenue); }
+.cifras     { font-variant-numeric: tabular-nums; }
+
+/* =============================================================================
+   Componentes firmados (§4.9)
+   ============================================================================= */
+
+/* ---- Placa de latón atornillada: es un encabezado real ---------------------- */
+.placa {
+  position: relative; isolation: isolate;
+  display: inline-flex; flex-direction: column; justify-content: center;
+  padding: 10px 44px 12px;
+  color: var(--sobre-placa);
+  filter: drop-shadow(0 2px 0 var(--sombra-chapa)) drop-shadow(0 8px 10px var(--sombra-hueco));
+}
+.placa::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(circle at 18px 50%, #FFF3C8 0 1.5px, #8A6A22 2.5px 4px, transparent 4.5px),
+    radial-gradient(circle at calc(100% - 18px) 50%, #FFF3C8 0 1.5px, #8A6A22 2.5px 4px, transparent 4.5px),
+    var(--cepillado), var(--laton-pulido);
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), inset 0 -2px 0 rgb(90 64 10 / .35);
+}
+.placa > :is(h1, h2) { font-family: var(--fuente-titulos); font-weight: 700; font-size: 1.5rem; line-height: 1.25; }
+.placa > p { font-size: 1rem; line-height: 1.25; font-weight: 500; font-variation-settings: "wdth" 88; }
+:root[data-contraste="alto"] .placa::before { background: var(--placa); }
+
+/* ---- Botones: tecla de latón, esmalte y texto ------------------------------- */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 44px; padding: 9px 20px;
+  border: 0; border-radius: var(--radio-boton);
+  font-family: var(--fuente-texto); font-weight: 600; font-size: 1.125rem; line-height: 1.4;
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  box-shadow: var(--relieve-1);
+  transition: filter var(--dur-rapida) var(--curva-salida), transform var(--dur-instante) linear, box-shadow var(--dur-instante) linear;
+}
+.boton:hover { filter: brightness(1.06); }
+.boton:active { transform: translateY(1px); box-shadow: inset 0 1px 0 var(--luz-canto), 0 1px 0 var(--sombra-chapa); }
+.boton[disabled], .boton[aria-disabled="true"] { cursor: not-allowed; filter: saturate(.3); opacity: .7; }
+.boton svg { width: 20px; height: 20px; flex: none; }
+.boton--principal { background: var(--cepillado), var(--laton); color: var(--sobre-laton); }
+.boton--secundario { background: var(--esmalte-alto); color: var(--texto); box-shadow: var(--relieve-1), inset 0 0 0 1px color-mix(in srgb, var(--borde) 55%, transparent); }
+.boton--texto { background: none; box-shadow: none; color: var(--laton); padding-inline: 6px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.boton--texto:hover { text-decoration-thickness: 2px; filter: none; }
+.boton--peligro { background: var(--granate); color: light-dark(#FFFBF0, #F1E8CF); }
+.boton--compacto { min-height: 44px; padding: 6px 14px; font-size: 1rem; }
+
+/* ---- Iconos grabados en latón (§4.6) ---------------------------------------- */
+.icono { width: 24px; height: 24px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: butt; stroke-linejoin: round; }
+.icono--20 { width: 20px; height: 20px; }
+
+/* ---- Conmutador de tema (en todas las maquetas) ----------------------------- */
+.conmutador-tema {
+  display: inline-flex; padding: 3px; gap: 2px;
+  border-radius: 10px; background: var(--pizarra); box-shadow: var(--grabado);
+}
+.conmutador-tema label {
+  position: relative; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px; min-width: 44px; padding: 4px 12px; border-radius: 8px;
+  font-size: 1rem; font-weight: 600; color: var(--texto-tenue); cursor: pointer;
+}
+.conmutador-tema input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.conmutador-tema label:has(input:checked) { background: var(--esmalte-alto); color: var(--texto); box-shadow: var(--relieve-1), inset 0 0 0 2px var(--laton); }
+.conmutador-tema label:has(input:focus-visible) { outline: 3px solid var(--laton); outline-offset: 2px; }
+.conmutador-tema .icono { width: 20px; height: 20px; }
+
+/* ---- Pilotos (§4.9): forma distinta por estado ----------------------------- */
+.piloto { display: inline-block; width: 16px; height: 16px; flex: none; vertical-align: middle; }
+.piloto--apagado { border-radius: 50%; box-shadow: inset 0 0 0 2px var(--borde); }
+.piloto--rojo { background: var(--error); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+.piloto--verde { background: var(--exito); border-radius: 50%; }
+.piloto--ambar { background: var(--aviso); clip-path: polygon(50% 4%, 100% 96%, 0 96%); }
+:root:not([data-contraste="alto"]) .piloto--rojo { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--error) 70%, transparent)); }
+.piloto.late { animation: latido 300ms var(--curva-salida) 2; }
+@keyframes latido { 50% { transform: scale(1.25); filter: brightness(1.35); } }
+:root:is([data-movimiento="reducido"], [data-movimiento="ninguno"]) .piloto.late { animation: none; }
+
+/* ---- Interruptor de baquelita: role="switch" -------------------------------- */
+.interruptor {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 44px;
+  background: none; border: 0; padding: 0 4px; cursor: pointer; color: var(--texto);
+  font-size: 1rem; font-weight: 600;
+}
+.interruptor__placa {
+  position: relative; width: 60px; height: 32px; flex: none; border-radius: 7px;
+  background: radial-gradient(120% 90% at 30% 20%, #4A3D34, var(--baquelita) 60%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .14), 0 2px 0 var(--sombra-chapa), 0 0 0 2px var(--borde);
+}
+.interruptor__palanca {
+  position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFFFFF, #CFC6B0 55%, #8F8775);
+  box-shadow: 0 2px 2px rgb(0 0 0 / .45);
+  transition: transform var(--dur-rapida) var(--curva-salida), background var(--dur-rapida) linear;
+}
+.interruptor[aria-checked="true"] .interruptor__palanca {
+  transform: translateX(28px);
+  background: radial-gradient(circle at 35% 30%, #FFF3C8, #E2BC5E 55%, #9A7425);
+}
+.interruptor__estado { min-width: 6.5em; text-align: left; font-weight: 500; color: var(--texto-tenue); }
+.interruptor[aria-checked="true"] .interruptor__estado { color: var(--texto); font-weight: 600; }
+:root[data-contraste="alto"] .interruptor__placa { background: var(--esmalte); box-shadow: 0 0 0 2px var(--texto); }
+:root[data-contraste="alto"] .interruptor[aria-checked="true"] .interruptor__palanca { background: var(--laton); }
+
+/* ---- Regulador: deslizador con mando moleteado ------------------------------ */
+.regulador { --relleno: 50%; appearance: none; -webkit-appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; margin: 0; }
+.regulador::-webkit-slider-runnable-track {
+  height: 10px; border-radius: 5px;
+  background: linear-gradient(to right, var(--laton) 0 var(--relleno), var(--pizarra) var(--relleno));
+  box-shadow: var(--grabado), 0 0 0 1px color-mix(in srgb, var(--borde) 70%, transparent);
+}
+.regulador::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 30px; height: 30px; margin-top: -10px; border-radius: 50%;
+  background: radial-gradient(circle, #F4DB94 0 5px, #B98E35 5.5px 6.5px, transparent 7px),
+              repeating-conic-gradient(#B98E35 0 7deg, #F0D488 7deg 14deg);
+  box-shadow: 0 2px 0 var(--sombra-chapa), 0 4px 8px -2px var(--sombra-caida), 0 0 0 2px light-dark(#5A3E00, #16332C);
+}
+.regulador::-moz-range-track { height: 10px; border-radius: 5px; background: var(--pizarra); box-shadow: var(--grabado); }
+.regulador::-moz-range-progress { height: 10px; border-radius: 5px; background: var(--laton); }
+.regulador::-moz-range-thumb {
+  width: 30px; height: 30px; border-radius: 50%; border: 2px solid light-dark(#5A3E00, #16332C);
+  background: repeating-conic-gradient(#B98E35 0 7deg, #F0D488 7deg 14deg);
+}
+.regulador:focus-visible { outline: none; }
+.regulador:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--laton); outline-offset: 3px; }
+.regulador:focus-visible::-moz-range-thumb { outline: 3px solid var(--laton); outline-offset: 3px; }
+
+/* ---- Teclas de opción (grupo de botones de opción) -------------------------- */
+.teclas { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 4px; border-radius: 10px; background: var(--pizarra); box-shadow: var(--grabado); }
+.teclas label {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 6px 16px 6px 12px; border-radius: 8px; cursor: pointer;
+  font-weight: 600; font-size: 1rem; color: var(--texto-tenue);
+}
+.teclas input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.teclas .bola { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--borde); flex: none; }
+.teclas label:has(input:checked) { color: var(--texto); background: var(--esmalte-alto); box-shadow: var(--relieve-1), inset 0 0 0 2px var(--laton); }
+.teclas label:has(input:checked) .bola { box-shadow: inset 0 0 0 2px var(--laton); background: radial-gradient(var(--laton) 0 4px, transparent 4.5px); }
+.teclas label:has(input:focus-visible) { outline: 3px solid var(--laton); outline-offset: 2px; }
+.teclas label:hover:not(:has(input:checked)) { color: var(--texto); }
+
+/* ---- Ventanilla de código (§4.9) ------------------------------------------- */
+.ventanilla {
+  position: relative; background: var(--pizarra); border-radius: var(--radio-ventanilla);
+  box-shadow: var(--grabado); padding: var(--esp-4) 0; overflow: auto;
+}
+.codigo {
+  margin: 0; font-family: var(--fuente-codigo); font-variation-settings: "MONO" 1, "CASL" 0;
+  font-feature-settings: "liga" 0, "dlig" 0; font-weight: 420;
+  font-size: 1.125rem; line-height: 1.5556; tab-size: 4; counter-reset: linea;
+}
+.codigo .l { position: relative; display: grid; grid-template-columns: 64px 1fr; min-height: 1.5556em; padding-right: var(--esp-5); white-space: pre; }
+.codigo .l > .n { color: var(--texto-tenue); text-align: right; padding-right: 20px; font-size: .889em; user-select: none; font-variant-numeric: tabular-nums; }
+.codigo .l.actual { background: var(--linea-actual); }
+.codigo .l.actual > .n { color: var(--laton); font-weight: 700; }
+.codigo .l.actual > .n::before {
+  content: ""; position: absolute; left: 8px; top: 50%; width: 0; height: 0; margin-top: -6px;
+  border-left: 10px solid var(--laton); border-top: 6px solid transparent; border-bottom: 6px solid transparent;
+}
+.k { color: var(--s-clave); font-weight: 600; }
+.ty { color: var(--s-tipo); }
+.s { color: var(--s-cadena); }
+.nu { color: var(--s-numero); }
+.m { color: var(--s-macro); }
+.lt { color: var(--s-vida); }
+.co { color: var(--s-coment); font-variation-settings: "MONO" 1, "CASL" 1; }
+.err { text-decoration: underline wavy var(--error); text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+
+/* ---- Ficha de papel (§4.5 nivel 3) ------------------------------------------ */
+.ficha {
+  position: relative; background-color: var(--esmalte-alto); background-image: var(--grano);
+  border-radius: var(--radio-ficha); box-shadow: var(--ficha);
+}
+
+/* ---- Sello de goma (Movido, Conforme, No compila, Simplificado) ------------- */
+.sello {
+  display: inline-block; padding: 2px 10px 3px; transform: rotate(-3deg);
+  font-family: var(--fuente-titulos); font-weight: 700; font-size: 1.125rem; line-height: 1.3;
+  color: var(--granate-texto); border: 3px double var(--granate-texto); border-radius: 4px;
+}
+.sello--conforme { color: var(--exito); border-color: var(--exito); }
+
+/* ---- Cabecera común de pantalla -------------------------------------------- */
+.cabecera {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--esp-5);
+  flex-wrap: wrap; padding: var(--esp-5) var(--esp-7) 0;
+}
+.cabecera__herramientas { display: flex; align-items: center; gap: var(--esp-4); flex-wrap: wrap; justify-content: flex-end; }
+.enlace-icono {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px;
+  color: var(--texto); text-decoration: none; font-weight: 600; font-size: 1rem; border-radius: 8px;
+}
+.enlace-icono:hover { color: var(--laton); }
+.enlace-icono .icono { color: var(--laton); }
+
+/* ---- Movimiento: lo que nunca se anima -------------------------------------- */
+:root[data-movimiento="ninguno"] *, :root[data-movimiento="ninguno"] *::before, :root[data-movimiento="ninguno"] *::after {
+  animation-duration: 0ms !important; transition-duration: 0ms !important;
+}
+
+@media (max-width: 767px) {
+  body { font-size: 1.0625rem; }
+  .enlace-icono .etiqueta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .enlace-icono { min-width: 44px; justify-content: center; }
+  .cabecera__herramientas { gap: var(--esp-2); justify-content: flex-start; }
+  .cabecera { padding: var(--esp-4) var(--esp-4) 0; }
+  .t-placa { font-size: 3rem; }
+  .t-titulo-1 { font-size: 2.25rem; }
+  .t-titulo-2 { font-size: 1.75rem; }
+  .codigo { font-size: 1rem; }
+  .codigo .l { grid-template-columns: 44px 1fr; padding-right: var(--esp-4); }
+  .codigo .l > .n { padding-right: 14px; }
+  .codigo .l.actual > .n::before { left: 2px; }
+}
+
+/* ---- El dial (§4.9): esfera de marfil, bisel y mando de latón ---------------- */
+.dial { overflow: visible; }
+.dial__giratorio { transform-box: view-box; transform-origin: 0 0; }
+.dial__marcas line { stroke-linecap: butt; }
+.dial__numeros text {
+  font-family: var(--fuente-titulos); font-weight: 700; font-size: 13px;
+  fill: var(--tinta-esfera); text-anchor: middle; dominant-baseline: central;
+}
+.dial__sombra { fill: var(--sombra-puerta); filter: blur(6px); }
+.dial__posicion circle { fill: rgb(255 248 220 / .35); stroke: #6B4E14; stroke-width: 1.5; }
+.dial__posicion text { font-family: var(--fuente-texto); font-weight: 700; font-size: 14px; fill: #2A1F08; text-anchor: middle; }
+.dial__posicion.activa circle { fill: var(--tinta-esfera); stroke: var(--tinta-esfera); }
+.dial__posicion.activa text { fill: #F4DB94; }
+.dial__sector { font-family: var(--fuente-texto); font-weight: 600; font-size: 15px; fill: var(--texto-tenue); text-anchor: middle; }
+.dial__sector-linea { fill: none; stroke: var(--borde); stroke-width: 2; stroke-linecap: round; }
+:root[data-contraste="alto"] .dial__sombra { display: none; }

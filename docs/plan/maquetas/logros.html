@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insignias: el estuche</title>
+<script src="estilos/tema.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Besley:ital,wght@0,400..900;1,400..900&family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&family=Atkinson+Hyperlegible+Next:wght@200..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos/herrumbre.css">
+<style>
+  .cabecera__izq { display: flex; align-items: center; gap: var(--esp-5); flex-wrap: wrap; }
+  .pantalla { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--esp-5); padding: var(--esp-5) var(--esp-7) var(--esp-6); align-items: start; }
+
+  /* ---- Resumen con barras por metal (el metal es la rareza) ---- */
+  .resumen { grid-column: 1 / 13; display: grid; grid-template-columns: auto 1fr; gap: var(--esp-6); align-items: center; }
+  .resumen .total { display: grid; gap: 4px; }
+  .resumen .total strong { font-family: var(--fuente-titulos); font-weight: 700; font-size: 2.25rem; line-height: 1; }
+  .resumen .total span { font-size: 1rem; color: var(--texto-tenue); }
+  .metales { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--esp-5); list-style: none; padding: 0; margin: 0; }
+  .metal { display: grid; grid-template-columns: 26px 1fr; column-gap: 10px; row-gap: 4px; align-items: center; }
+  .metal .ficha-metal { width: 22px; height: 22px; border-radius: 50%; grid-row: 1 / 3; align-self: start; margin-top: 2px; box-shadow: inset 0 -2px 0 rgb(0 0 0 / .25), 0 0 0 1px rgb(0 0 0 / .25); }
+  .metal .nombre { font-weight: 600; font-size: 1rem; display: flex; justify-content: space-between; gap: 8px; }
+  .metal .nombre span { color: var(--texto-tenue); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .regleta { height: 10px; border-radius: 5px; background: var(--pizarra); box-shadow: var(--grabado); overflow: hidden; position: relative; }
+  .regleta i { position: absolute; inset: 0 auto 0 0; width: var(--p); background: var(--cepillado), var(--laton); border-radius: 5px; }
+  .emblema { stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: butt; stroke-linejoin: round; }
+  .m-hierro { background: radial-gradient(circle at 35% 30%, #C5CDC8, #6F7B76 70%); }
+  .m-laton { background: radial-gradient(circle at 35% 30%, #FBE6A6, #C9A23F 70%); }
+  .m-plata { background: radial-gradient(circle at 35% 30%, #FFFFFF, #AEB7B2 70%); }
+  .m-oro { background: radial-gradient(circle at 35% 30%, #FFF0B8, #C9A23F 55%, #8A6418); }
+
+  /* ---- El estuche: terciopelo verde, igual de día y de noche ---- */
+  .estuche-caja { grid-column: 1 / 9; }
+  .filtro { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-4); flex-wrap: wrap; margin-bottom: var(--esp-3); }
+  .filtro h2 { font-family: var(--fuente-titulos); font-weight: 600; font-size: 1.25rem; }
+  .estuche {
+    --laton: #E2BC5E; --sobre-laton: #16332C; --tx: #F1E8CF; --tx-tenue: #BCC2AC;
+    position: relative; border-radius: var(--radio-puerta); padding: 10px;
+    background: linear-gradient(180deg, light-dark(#EEF4EF, #2A5045), light-dark(#C9D8CF, #173A31));
+    box-shadow: var(--puerta);
+  }
+  .estuche__terciopelo {
+    position: relative; border-radius: 14px; padding: var(--esp-5) var(--esp-5) var(--esp-4);
+    background:
+      radial-gradient(120% 80% at 30% 0%, rgb(255 255 255 / .07), transparent 60%),
+      var(--grano), var(--terciopelo);
+    box-shadow: inset 0 3px 8px rgb(0 0 0 / .55), inset 0 -1px 0 rgb(255 255 255 / .06);
+    color: var(--tx);
+  }
+  .estuche__terciopelo::before { /* filete de pan de oro: uno de los tres sitios con ornamento (§4.7) */
+    content: ""; position: absolute; inset: 8px; border-radius: 10px; pointer-events: none;
+    border: 1.5px solid rgb(201 162 63 / .75); box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 4px rgb(201 162 63 / .35);
+  }
+  :root[data-contraste="alto"] .estuche__terciopelo { background: #0C221C; }
+  .grupo-insignias + .grupo-insignias { margin-top: var(--esp-5); }
+  .grupo-insignias h3 { display: flex; align-items: baseline; gap: var(--esp-3); font-family: var(--fuente-titulos); font-weight: 600; font-size: 1.125rem; color: var(--tx); margin: 0 0 var(--esp-3) var(--esp-2); }
+  .grupo-insignias h3 span { font-family: var(--fuente-texto); font-weight: 500; font-size: .875rem; color: var(--tx-tenue); }
+  .rejilla { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: var(--esp-2) var(--esp-2); }
+  .celda {
+    display: grid; justify-items: center; align-content: start; gap: 6px; width: 100%; min-height: 136px;
+    padding: 6px 4px 8px; border: 0; border-radius: 10px; background: none; cursor: pointer; color: var(--tx); text-align: center;
+  }
+  .celda:hover { background: rgb(255 255 255 / .05); }
+  .celda[aria-pressed="true"] { background: rgb(226 188 94 / .12); box-shadow: inset 0 0 0 2px #E2BC5E; }
+  .celda svg { width: 68px; height: 68px; overflow: visible; }
+  .celda .nombre { font-size: .875rem; font-weight: 600; line-height: 1.25; font-variation-settings: "wdth" 88; text-wrap: balance; }
+  .celda.falta .nombre { color: var(--tx-tenue); font-weight: 500; }
+  .celda .mini { width: 72px; height: 6px; border-radius: 3px; background: rgb(0 0 0 / .35); overflow: hidden; }
+  .celda .mini i { display: block; height: 100%; width: var(--p); background: #E2BC5E; }
+  .celda .cuenta { font-size: .875rem; color: var(--tx-tenue); font-variant-numeric: tabular-nums; line-height: 1; }
+  .oculta-por-filtro { display: none; }
+  .estuche__pie { margin-top: var(--esp-4); font-size: .875rem; color: var(--tx-tenue); padding-left: var(--esp-2); }
+
+  /* ---- Ficha de la insignia elegida ---- */
+  .detalle { grid-column: 9 / 13; position: sticky; top: var(--esp-4); }
+  .detalle .ficha { padding: var(--esp-5); display: grid; gap: var(--esp-4); }
+  .detalle__insignia { display: grid; place-items: center; padding: var(--esp-4); border-radius: var(--radio-ventanilla);
+    background: radial-gradient(90% 90% at 50% 30%, rgb(255 255 255 / .06), transparent), var(--terciopelo); box-shadow: inset 0 3px 8px rgb(0 0 0 / .5); }
+  .detalle__insignia svg { width: 148px; height: 148px; overflow: visible; }
+  .detalle h2 { font-family: var(--fuente-titulos); font-weight: 600; font-size: 1.5rem; line-height: 1.25; }
+  .detalle .clase { font-size: 1rem; color: var(--texto-tenue); }
+  .detalle dl { display: grid; gap: var(--esp-3); }
+  .detalle dt { font-size: .875rem; font-weight: 700; color: var(--texto-tenue); }
+  .detalle dd { font-size: 1.0625rem; line-height: 1.5; }
+  .detalle .ambiente { font-family: var(--fuente-titulos); font-style: italic; font-size: 1.125rem; line-height: 1.5; }
+  .estado-insignia { display: flex; gap: 10px; align-items: flex-start; }
+  .estado-insignia .icono { flex: none; margin-top: 2px; }
+  .estado-insignia.conseguida .icono { color: var(--exito); }
+  .progreso-detalle { display: grid; gap: 6px; }
+  .progreso-detalle .regleta { height: 12px; }
+  .escala { display: flex; gap: 6px; list-style: none; padding: 0; margin: 4px 0 0; flex-wrap: wrap; }
+  .escala li { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 99px; font-size: .875rem; color: var(--texto-tenue); }
+  .escala li .ficha-metal { width: 16px; height: 16px; border-radius: 50%; }
+  .escala li.esta { color: var(--texto); font-weight: 700; box-shadow: inset 0 0 0 2px var(--laton); }
+
+  @media (max-width: 1100px) {
+    .pantalla { grid-template-columns: minmax(0, 1fr); padding: var(--esp-4); }
+    .resumen, .estuche-caja, .detalle { grid-column: 1; }
+    .detalle { position: static; }
+    .resumen { grid-template-columns: minmax(0, 1fr); gap: var(--esp-4); }
+    .metales { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--esp-3) var(--esp-5); }
+  }
+  @media (max-width: 767px) {
+    .enlace-icono .etiqueta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .enlace-icono { min-width: 44px; justify-content: center; }
+    .estuche__terciopelo { padding: var(--esp-4) var(--esp-3) var(--esp-3); }
+    .rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .metales { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<a class="saltar" href="#estuche">Saltar al estuche</a>
+<header class="cabecera">
+  <div class="cabecera__izq">
+    <div class="placa"><h1>Insignias</h1><p>El estuche de la banda</p></div>
+  </div>
+  <div class="cabecera__herramientas">
+    <a class="enlace-icono" href="plano.html"><svg class="icono" aria-hidden="true"><use href="#i-plano"/></svg><span class="etiqueta">Plano</span></a>
+    <a class="enlace-icono" href="ajustes.html"><svg class="icono" aria-hidden="true"><use href="#i-engranaje"/></svg><span class="etiqueta">Ajustes</span></a>
+    <a class="enlace-icono" href="portada.html"><svg class="icono" aria-hidden="true"><use href="#i-casa"/></svg><span class="etiqueta">Portada</span></a>
+    <div class="conmutador-tema" role="radiogroup" aria-label="Modo de color" data-conmutador-tema>
+      <label><input type="radio" name="tema" value="noche"><svg class="icono" aria-hidden="true"><use href="#i-luna"/></svg>Noche</label>
+      <label><input type="radio" name="tema" value="dia"><svg class="icono" aria-hidden="true"><use href="#i-sol"/></svg>Día</label>
+    </div>
+  </div>
+</header>
+
+<main class="pantalla">
+  <section class="resumen" aria-label="Resumen">
+    <p class="total"><strong id="total">9 de 33</strong><span>insignias en el estuche</span></p>
+    <ul class="metales" id="metales" aria-label="Por metal. El metal dice lo difícil que es conseguirla."></ul>
+  </section>
+
+  <section class="estuche-caja" aria-labelledby="estuche-titulo">
+    <div class="filtro">
+      <h2 id="estuche-titulo">El estuche</h2>
+      <div class="teclas" role="radiogroup" aria-label="Qué insignias ver">
+        <label><input type="radio" name="filtro" value="todas" checked><span class="bola" aria-hidden="true"></span>Todas</label>
+        <label><input type="radio" name="filtro" value="si"><span class="bola" aria-hidden="true"></span>Conseguidas</label>
+        <label><input type="radio" name="filtro" value="no"><span class="bola" aria-hidden="true"></span>Por conseguir</label>
+      </div>
+    </div>
+    <div class="estuche" id="estuche">
+      <div class="estuche__terciopelo" id="terciopelo"></div>
+    </div>
+  </section>
+
+  <aside class="detalle" aria-live="polite" aria-labelledby="d-nombre">
+    <article class="ficha" id="detalle"></article>
+  </aside>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // ---- Metales = rareza (direccion-creativa §4.9): hierro común, latón de distrito, plata de maestría, pan de oro secreta o final
+  const METAL = {
+    hierro: { nombre: "Hierro", rareza: "común", aro: ["#D3DAD6", "#8A958F", "#4E5A55"], clase: "m-hierro" },
+    laton:  { nombre: "Latón", rareza: "de distrito", aro: ["#FBE6A6", "#D9B253", "#8A6418"], clase: "m-laton" },
+    plata:  { nombre: "Plata", rareza: "de maestría", aro: ["#FFFFFF", "#C6CEC9", "#7F8984"], clase: "m-plata" },
+    oro:    { nombre: "Pan de oro", rareza: "la más rara", aro: ["#FFF0B8", "#D4AC48", "#7A560F"], clase: "m-oro" },
+  };
+  const D = (n, nombre, cond, emblema, extra = {}) => Object.assign({ grupo: "golpe", forma: "escudo", metal: "laton", esmalte: "#1F5A4A", nombre, cond, emblema, parada: n }, extra);
+  const O = (nombre, metal, cond, emblema, extra = {}) => Object.assign({ grupo: "oficio", forma: "circulo", metal, esmalte: metal === "plata" ? "#1D4A78" : "#7A1F2B", nombre, cond, emblema }, extra);
+  const INSIGNIAS = [
+    D(0, "Carné de la banda", "Termina la Estación del Norte.", "casa", { ok: "2 de diciembre", donde: "Estación del Norte", ambiente: "Ya tienes sitio en la mesa." }),
+    D(1, "Lacre y bisagra", "Termina el Barrio de los Casilleros.", "candado", { ok: "4 de diciembre", donde: "Barrio de los Casilleros", ambiente: "Sabes qué se puede cambiar y qué no." }),
+    D(2, "Fiel contraste", "Termina el Mercado de Pesos y Medidas.", "moneda", { ok: "6 de diciembre", donde: "Mercado de Pesos y Medidas", ambiente: "Cada cosa en su molde." }),
+    D(3, "Oficio aprendido", "Termina la Calle de los Oficios.", "lapiz", { ok: "8 de diciembre", donde: "Calle de los Oficios", ambiente: "Entra un encargo, sale un trabajo." }),
+    D(4, "Cambio de aguja", "Termina las Cocheras del Tranvía.", "tranvia", { ok: "11 de diciembre", donde: "Cocheras del Tranvía", ambiente: "Sabes cuándo parar la vuelta." }),
+    D(5, "Una llave, un dueño", "Termina El Puerto.", "llave", { prog: [1, 4], unidad: "cajas", ambiente: "Ya sabes quién tiene cada llave." }),
+    D(6, "Pase de visita", "Termina El Archivo Municipal.", "ojo", { ambiente: "Mirar sin tocar también es un oficio." }),
+    D(7, "Ficha en regla", "Termina La Jefatura.", "archivo"),
+    D(8, "Todas las rampas", "Termina Casino Oriente.", "dial"),
+    D(9, "Atención al público", "Termina El Ayuntamiento.", "casa"),
+    D(10, "Huésped de honor", "Termina el Gran Hotel Continental.", "campana"),
+    D(11, "Acuse de recibo", "Termina Correos y Telégrafos.", "importar"),
+    D(12, "Insignia de gremio", "Termina el Barrio de los Gremios.", "insignia"),
+    D(13, "A su hora", "Termina La Torre del Reloj.", "reloj"),
+    D(14, "Ensayo general", "Termina La Maqueta.", "exito"),
+    D(15, "Cinta en marcha", "Termina La Conservera del Muelle.", "ondas"),
+    D(16, "El golpe del siglo", "Abre la cámara del Banco Central.", "abierto", { metal: "oro", esmalte: "#0F2621" }),
+    O("Primer clac", "hierro", "Abre tu primera caja.", "abierto", { ok: "2 de diciembre", donde: "Estación del Norte", ambiente: "Todos empezamos por una hucha." }),
+    O("Manos limpias", "plata", "Abre una caja sin pedir ninguna pista.", "exito", { ok: "9 de diciembre", donde: "Calle de los Oficios", ambiente: "Ni estetoscopio ni chuleta." }),
+    O("Noche sin alarmas", "plata", "Termina un distrito sin que salte ninguna alarma.", "campana", { ok: "11 de diciembre", donde: "Cocheras del Tranvía", ambiente: "Ni un ruido." }),
+    O("A la tercera va la vencida", "hierro", "Abre una caja después de que salten dos alarmas en ella.", "reloj", { ok: "5 de diciembre", donde: "Mercado de Pesos y Medidas", ambiente: "Fallar dos veces también es practicar." }),
+    O("Lector de letra pequeña", "laton", "Lee 10 mensajes originales de rustc completos.", "lupa", { prog: [6, 10], unidad: "mensajes", ambiente: "El Escribano te saluda con la cabeza." }),
+    O("Amigo del Escribano", "plata", "Arregla 10 errores siguiendo el help: de rustc, sin pedir pistas.", "lapiz", { prog: [3, 10], unidad: "errores", ambiente: "Conforme. Doy fe." }),
+    O("Volver a mirar", "laton", "Usa la lámina paso a paso en 10 retos distintos.", "ojo", { prog: [4, 10], unidad: "retos", ambiente: "Ver el mecanismo es medio camino." }),
+    O("Desastre arreglado", "laton", "Arregla 5 desastres del Palanca.", "gancho", { prog: [2, 5], unidad: "desastres", ambiente: "El Palanca no te lo agradece. Todavía." }),
+    O("Sin óxido", "plata", "Ten todas las llaves de tu llavero sin óxido durante 7 días.", "llavero", { prog: [3, 7], unidad: "días", ambiente: "Brillan como el primer día." }),
+    O("Nada en el apartado", "hierro", "Maneja un None sin usar unwrap() en 5 retos.", "archivo", { prog: [0, 5], unidad: "retos", ambiente: "La inspectora no tuvo que venir." }),
+    O("Doble comprobación", "plata", "Escribe 10 pruebas que pasen en La Maqueta.", "exito", { prog: [0, 10], unidad: "pruebas", ambiente: "Montero toma nota." }),
+    O("La siguiente caja", "oro", "Escribe y compila tu propia cerradura en el reto final. Solo en la versión de escritorio.", "candado", { ambiente: "Herrumbre tiene maestro cerrajero nuevo." }),
+    { grupo: "secretas", forma: "rombo", metal: "oro", esmalte: "#0F2621", nombre: "Leer el plano", secreta: true },
+    { grupo: "secretas", forma: "rombo", metal: "oro", esmalte: "#0F2621", nombre: "Secreta 2", secreta: true },
+    { grupo: "secretas", forma: "rombo", metal: "oro", esmalte: "#0F2621", nombre: "Secreta 3", secreta: true },
+    { grupo: "secretas", forma: "rombo", metal: "oro", esmalte: "#0F2621", nombre: "Secreta 4", secreta: true },
+  ];
+  INSIGNIAS.forEach((x, i) => { x.id = i; x.tiene = Boolean(x.ok); });
+
+  // ---- Dibujo de una insignia esmaltada (cloisonné) o de su hueco en el terciopelo
+  const FORMAS = {
+    escudo: "M0 -30 C 12 -30, 22 -26, 28 -22 C 28 2, 22 20, 0 32 C -22 20, -28 2, -28 -22 C -22 -26, -12 -30, 0 -30 Z",
+    circulo: "M0 -30 A 30 30 0 1 1 -0.01 -30 Z",
+    rombo: "M0 -33 L 13 -13 L 33 0 L 13 13 L 0 33 L -13 13 L -33 0 L -13 -13 Z",
+  };
+  let uid = 0;
+  function insignia(x, grande = false) {
+    const f = FORMAS[x.forma], m = METAL[x.metal], id = "g" + (uid++);
+    if (!x.tiene) {
+      return `<svg viewBox="-40 -40 80 80" aria-hidden="true">
+        <path d="${f}" fill="rgb(0 0 0 / .28)" stroke="var(--terciopelo-hueco)" stroke-width="2" transform="scale(1.05)"/>
+        <path d="${f}" fill="none" stroke="rgb(0 0 0 / .45)" stroke-width="3" transform="translate(0 1.5) scale(.98)" opacity=".6"/>
+        ${x.secreta ? `<text y="9" text-anchor="middle" font-family="Besley, serif" font-weight="700" font-size="26" fill="#BCC2AC">?</text>`
+                    : `<use class="emblema" href="#i-${x.emblema}" x="-13" y="-13" width="26" height="26" style="color: rgb(188 194 172 / .55)"/>`}
+      </svg>`;
+    }
+    return `<svg viewBox="-40 -40 80 80" aria-hidden="true">
+      <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${m.aro[0]}"/><stop offset=".5" stop-color="${m.aro[1]}"/><stop offset="1" stop-color="${m.aro[2]}"/></linearGradient></defs>
+      <path d="${f}" fill="rgb(0 0 0 / .45)" transform="translate(1.5 3.5) scale(1.06)"/>
+      <path d="${f}" fill="url(#${id})" transform="scale(1.06)"/>
+      <path d="${f}" fill="${x.esmalte}" transform="scale(.84)"/>
+      <path d="${f}" fill="none" stroke="url(#${id})" stroke-width="1.6" transform="scale(.66)"/>
+      <use class="emblema" href="#i-${x.emblema}" x="-13" y="-14" width="26" height="26" style="color: ${m.aro[0]}"/>
+      <path d="M -18 -18 Q -6 -26 8 -24" stroke="rgb(255 255 255 / .45)" stroke-width="2.5" fill="none" stroke-linecap="round" transform="scale(.9)"/>
+    </svg>`;
+  }
+
+  // ---- Resumen por metal
+  const metales = document.getElementById("metales");
+  for (const [clave, m] of Object.entries(METAL)) {
+    const de = INSIGNIAS.filter((x) => x.metal === clave), si = de.filter((x) => x.tiene).length;
+    metales.insertAdjacentHTML("beforeend", `<li class="metal"><span class="ficha-metal ${m.clase}" aria-hidden="true"></span>
+      <span class="nombre">${m.nombre}, ${m.rareza} <span>${si} de ${de.length}</span></span>
+      <span class="regleta" aria-hidden="true"><i style="--p:${(si / de.length * 100).toFixed(1)}%"></i></span></li>`);
+  }
+  const total = INSIGNIAS.filter((x) => x.tiene).length;
+  document.getElementById("total").textContent = `${total} de ${INSIGNIAS.length}`;
+
+  // ---- El estuche
+  const GRUPOS = [["golpe", "Del golpe", "una por distrito"], ["oficio", "De oficio", "por cómo trabajas, no por correr"], ["secretas", "Secretas", "solo se ve que existen"]];
+  const terciopelo = document.getElementById("terciopelo");
+  terciopelo.innerHTML = GRUPOS.map(([g, titulo, nota]) => {
+    const de = INSIGNIAS.filter((x) => x.grupo === g);
+    return `<section class="grupo-insignias" aria-labelledby="gr-${g}">
+      <h3 id="gr-${g}">${titulo} <span>${de.filter((x) => x.tiene).length} de ${de.length}, ${nota}</span></h3>
+      <ul class="rejilla" role="list">${de.map((x) => `<li data-tiene="${x.tiene ? "si" : "no"}">
+        <button class="celda ${x.tiene ? "" : "falta"}" type="button" aria-pressed="false" data-id="${x.id}" aria-controls="detalle">
+          ${insignia(x)}
+          <span class="nombre">${x.secreta ? "Insignia secreta" : x.nombre}</span>
+          ${x.prog ? `<span class="mini" aria-hidden="true"><i style="--p:${x.prog[0] / x.prog[1] * 100}%"></i></span><span class="cuenta">${x.prog[0]} de ${x.prog[1]}</span>` : ""}
+          <span class="solo-lector">${x.tiene ? "Conseguida." : x.secreta ? "Sin conseguir." : "Sin conseguir."}</span>
+        </button></li>`).join("")}</ul></section>`;
+  }).join("") + `<p class="estuche__pie">Las insignias que faltan dicen cómo se consiguen. Las secretas, no.</p>`;
+
+  // ---- Ficha de la insignia elegida
+  function mostrar(id) {
+    const x = INSIGNIAS[id], m = METAL[x.metal];
+    document.querySelectorAll(".celda").forEach((c) => c.setAttribute("aria-pressed", String(Number(c.dataset.id) === id)));
+    const escala = Object.entries(METAL).map(([k, mm]) => `<li class="${k === x.metal ? "esta" : ""}"><span class="ficha-metal ${mm.clase}" aria-hidden="true"></span>${mm.nombre}</li>`).join("");
+    let estado;
+    if (x.secreta) estado = `<p class="estado-insignia"><svg class="icono" aria-hidden="true"><use href="#i-candado"/></svg><span>Insignia secreta: sigue jugando.</span></p>`;
+    else if (x.tiene) estado = `<p class="estado-insignia conseguida"><svg class="icono" aria-hidden="true"><use href="#i-exito"/></svg><span>Conseguida el ${x.ok}, en ${x.donde}.</span></p>`;
+    else if (x.prog) {
+      const [a, b] = x.prog;
+      estado = `<div class="progreso-detalle"><p class="estado-insignia"><svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg><span>Llevas ${a} de ${b} ${x.unidad}. ${a === 0 ? "Todavía no has empezado." : `Te faltan ${b - a}.`}</span></p>
+        <span class="regleta" role="progressbar" aria-valuemin="0" aria-valuemax="${b}" aria-valuenow="${a}" aria-label="Progreso de ${x.nombre}"><i style="--p:${a / b * 100}%"></i></span></div>`;
+    } else estado = `<p class="estado-insignia"><svg class="icono" aria-hidden="true"><use href="#i-candado"/></svg><span>Todavía no la tienes.</span></p>`;
+    document.getElementById("detalle").innerHTML = `
+      <div class="detalle__insignia">${insignia(x, true)}</div>
+      <div><h2 id="d-nombre">${x.secreta ? "Insignia secreta" : x.nombre}</h2>
+        <p class="clase">${m.nombre}, ${m.rareza}. ${x.grupo === "golpe" ? "Del golpe" : x.grupo === "oficio" ? "De oficio" : "Secreta"}.</p></div>
+      <dl>
+        ${x.secreta ? "" : `<div><dt>Cómo se consigue</dt><dd>${x.cond}</dd></div>`}
+        <div><dt>Estado</dt><dd>${estado}</dd></div>
+        ${x.tiene && x.ambiente ? `<div><dt>Lo que se dice en Herrumbre</dt><dd class="ambiente">«${x.ambiente}»</dd></div>` : ""}
+        <div><dt>Rareza</dt><dd><ul class="escala" aria-label="Escala de metales, de más común a más rara">${escala}</ul></dd></div>
+      </dl>`;
+  }
+  terciopelo.addEventListener("click", (e) => { const c = e.target.closest(".celda"); if (c) mostrar(Number(c.dataset.id)); });
+  const SEL = { manos: 18, lector: 21, puerto: 5, secreta: 29, siglo: 16 };
+  mostrar(SEL[Herrumbre.params.get("sel")] ?? 18);
+
+  // ---- Filtro
+  document.querySelectorAll('input[name="filtro"]').forEach((r) => r.addEventListener("change", () => {
+    document.querySelectorAll(".rejilla li").forEach((li) => {
+      li.classList.toggle("oculta-por-filtro", r.value !== "todas" && li.dataset.tiene !== r.value);
+    });
+  }));
+});
+</script>
+</body>
+</html>

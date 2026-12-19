@@ -1,0 +1,38 @@
+# Mis decisiones
+
+Respuestas a las decisiones del usuario (U01 a U19) del apartado 7.12 de
+[`PLAN_MAESTRO.md`](../PLAN_MAESTRO.md#712-decisiones-que-debes-tomar) y de la tabla f.1 de
+[`canon.md`](canon.md#f-decisiones-que-debe-tomar-el-usuario). Lo que no aparece aquí sigue
+pendiente.
+
+## Grupo 1: antes del 8 de enero de 2027
+
+| Id | Mi decisión | Fecha | Por qué (opcional) |
+|---|---|---|---|
+| U01 | (a) Código «MIT o Apache-2.0» y contenido didáctico CC BY-SA 4.0, con los fragmentos de código de los retos bajo la licencia del código | 16-12-2026 | |
+| U06 | *Squash* | 16-12-2026 | |
+| U02 | 20 h por semana | 16-12-2026 | |
+| U03 | (a) Paradas 0 a 2: prólogo, Casilleros y Mercado | 16-12-2026 | |
+| U04 | (b) Datos anónimos opcionales, con un Worker y una base de datos | 16-12-2026 | |
+| U05 | (c) El dominio principal (`revientacajas.joseardiles.online`) ya en H1 | 16-12-2026 | |
+| Canon f.2 | Sin cambios: acepto las diez decisiones que el canon ya tomó (7.12.4) | 16-12-2026 | |
+
+## Notas
+
+- U01, U02, U03 y U06 coinciden con la recomendación del plan: el calendario de referencia
+  (20 h por semana) y el alcance del MVP no cambian.
+- U04 y U05 eligen una opción distinta de la recomendada. La versión 1.2 del plan ya las incorpora:
+  los datos de uso, en el apartado 6.11.6 (pantallas en 4.11.8); el cambio de dominio, en el 6.11.5.
+
+## Tareas de la Fase P que salen de U04 y U05
+
+| Tarea | Pregunta | Mi respuesta | Fecha |
+|---|---|---|---|
+| FP15 | Dirección de contacto para la privacidad | Mi correo personal. La dirección exacta se escribe en la política de privacidad (P37) al redactarla en DO07, y entonces queda pública | 18-12-2026 |
+| FP15 | Quién revisa la política de privacidad antes del 30-04-2027 (autoridad peruana o especialista) | La autoridad peruana (consulta enviada como tarde el 15-03-2027). La parte de la UE queda abierta (riesgo R59) | 18-12-2026 |
+| FP15 | Edad mínima para compartir datos de uso | 16 años, con la casilla «Tengo 16 años o más» sin marcar | 18-12-2026 |
+| FP14 | ¿Usas Cloudflare Access para las versiones internas? (pide registrar un método de pago en Zero Trust, sin cobro) | No. Las versiones internas se prueban solo en local, en mi equipo; la ronda R1 también. `workers.dev` solo para pruebas técnicas sin personas | 18-12-2026 |
+
+## Grupo 2 y 3: más adelante
+
+Pendientes, cada una con su fecha en el apartado 7.12.3 del plan (U07 a U19).

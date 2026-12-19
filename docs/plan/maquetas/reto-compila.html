@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Puerto, caja fuerte 2 de 4: ¿compila?</title>
+<script src="estilos/tema.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Besley:ital,wght@0,400..900;1,400..900&family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&family=Atkinson+Hyperlegible+Next:wght@200..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos/herrumbre.css">
+<style>
+  .hud { display: flex; align-items: center; gap: var(--esp-4); flex-wrap: wrap; justify-content: flex-end; }
+  .hud-monedas { display: inline-flex; align-items: center; gap: 8px; color: var(--laton); }
+  .alarmas { display: inline-flex; align-items: center; gap: 8px; font-size: 1rem; }
+  .alarmas .pilotos { display: inline-flex; gap: 5px; }
+
+  .reto {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--esp-5); row-gap: var(--esp-5);
+    padding: var(--esp-4) var(--esp-7) var(--esp-6); align-items: start;
+  }
+  .izq { display: contents; }
+  .zona-codigo, .zona-lamina, .zona-cerradura, .zona-ficha { min-width: 0; }
+  :root[data-texto-grande] .reto { grid-template-columns: minmax(0, 1fr); }
+  :root[data-texto-grande] .reto[data-estado] :is(.izq, .zona-codigo, .zona-lamina, .zona-cerradura, .zona-ficha) { grid-column: 1; grid-row: auto; position: static; }
+  :root[data-texto-grande] .cerradura .pregunta { grid-column: 1 / 8; }
+  .zona-codigo { grid-column: 1 / 8; grid-row: 1; display: flex; flex-direction: column; align-self: stretch; }
+  .zona-codigo .ventanilla { flex: 1; }
+  .zona-lamina { grid-column: 8 / 13; grid-row: 1; align-self: stretch; }
+  .zona-cerradura { grid-column: 1 / 13; grid-row: 2; }
+  .zona-ficha { display: none; }
+  .reto:not([data-estado="pregunta"]) .izq {
+    display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: var(--esp-5); align-content: start; grid-column: 1 / 6; grid-row: 1;
+    position: sticky; top: var(--esp-4);
+  }
+  .reto:not([data-estado="pregunta"]) .zona-codigo, .reto:not([data-estado="pregunta"]) .zona-cerradura { grid-column: auto; grid-row: auto; }
+  .reto:not([data-estado="pregunta"]) .zona-lamina { display: none; }
+  .reto:not([data-estado="pregunta"]) .zona-ficha { display: block; grid-column: 6 / 13; grid-row: 1; }
+
+  .rotulo-zona { display: flex; align-items: baseline; justify-content: space-between; gap: var(--esp-3); margin-bottom: var(--esp-2); }
+  .rotulo-zona h2 { font-family: var(--fuente-titulos); font-weight: 600; font-size: 1.25rem; line-height: 1.3; }
+  .rotulo-zona p { font-size: .875rem; color: var(--texto-tenue); }
+
+  /* Código: marcas en el margen después de fallar */
+  .marca { position: absolute; left: 6px; top: 50%; width: 20px; height: 20px; margin-top: -10px; }
+  .marca .icono { width: 20px; height: 20px; }
+  .reto[data-estado="pregunta"] .marca, .reto[data-estado="pregunta"] .nota-margen { display: none; }
+  .nota-margen { position: absolute; right: var(--esp-4); top: 0; font-family: var(--fuente-codigo); font-variation-settings: "MONO" 0, "CASL" 1; font-weight: 500; font-size: 1rem; color: var(--laton); white-space: nowrap; }
+  .l.error-linea { background: color-mix(in srgb, var(--error-fondo) 70%, transparent); }
+  .mov { text-decoration: underline dotted var(--laton); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .reto[data-estado="pregunta"] .mov { text-decoration: none; }
+  .reto[data-estado="pregunta"] .err { text-decoration: none; }
+  .reto[data-estado="pregunta"] .l.error-linea { background: none; }
+  .reto:not([data-estado="pregunta"]) .codigo { font-size: 1rem; }
+
+  /* Lámina previa: solo el estado inicial, sin revelar la respuesta */
+  .lamina { height: calc(100% - 36px); background: var(--pizarra); border-radius: var(--radio-ventanilla); box-shadow: var(--grabado); padding: var(--esp-4) var(--esp-5); display: grid; align-content: space-between; gap: var(--esp-3); }
+  .lamina svg text { font-family: var(--fuente-texto); }
+  .lamina .lapiz { font-family: var(--fuente-codigo); font-variation-settings: "MONO" 0, "CASL" 1; font-weight: 500; font-size: 1rem; line-height: 1.4; color: var(--texto-tenue); }
+  .candado-lamina { display: flex; gap: 10px; align-items: flex-start; font-size: 1rem; padding-top: var(--esp-3); border-top: 1px dashed color-mix(in srgb, var(--borde) 70%, transparent); }
+  .candado-lamina .icono { color: var(--laton); flex: none; margin-top: 2px; }
+
+  /* La cerradura: opciones, dial y ruedas */
+  .cerradura { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--esp-5); align-items: center; }
+  .cerradura .pregunta { grid-column: 1 / 8; }
+  .cerradura .dial-caja { grid-column: 8 / 11; }
+  .cerradura .lado-ruedas { grid-column: 11 / 13; }
+  .reto:not([data-estado="pregunta"]) .cerradura { grid-template-columns: minmax(0, 1fr) 190px; row-gap: var(--esp-4); align-items: start; }
+  .reto:not([data-estado="pregunta"]) .cerradura .pregunta { grid-column: 1; grid-row: 1; }
+  .pregunta legend { font-weight: 600; font-size: 1.3125rem; line-height: 1.33; padding: 0; margin-bottom: var(--esp-2); }
+  .pregunta fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .grupo { display: grid; gap: 4px; margin-bottom: var(--esp-3); }
+  .grupo h3 { font-size: 1rem; font-weight: 700; color: var(--texto-tenue); margin: 0 0 2px 2px; }
+  .opcion {
+    position: relative; display: grid; grid-template-columns: 30px 1fr; align-items: center; column-gap: 12px; row-gap: 0;
+    min-height: 46px; padding: 5px 14px 5px 10px; border-radius: var(--radio-campo); cursor: pointer;
+    box-shadow: inset 0 0 0 1px transparent;
+  }
+  .opcion input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .opcion .num {
+    display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    font-weight: 700; font-size: 1rem; color: var(--texto); box-shadow: inset 0 0 0 2px var(--borde);
+  }
+  .opcion:hover { background: color-mix(in srgb, var(--esmalte-alto) 70%, transparent); }
+  .opcion:has(input:checked) { background: var(--esmalte-alto); box-shadow: inset 0 0 0 2px var(--laton); }
+  .opcion:has(input:checked) .num { background: var(--laton); color: var(--sobre-laton); box-shadow: none; }
+  .opcion:has(input:focus-visible) { outline: 3px solid var(--laton); outline-offset: 2px; }
+  .opcion .veredicto { display: none; grid-column: 2; align-items: center; gap: 6px; font-size: .875rem; font-weight: 700; }
+  .reto:not([data-estado="pregunta"]) .opcion:not(.tuya):not(.buena) { display: none; }
+  .reto:not([data-estado="pregunta"]) .grupo:not(:has(.tuya, .buena)) { display: none; }
+  .reto:not([data-estado="pregunta"]) .pregunta legend { font-size: 1.125rem; }
+  .opcion .veredicto .icono { width: 20px; height: 20px; }
+  .reto:not([data-estado="pregunta"]) .opcion { cursor: default; }
+  .reto:not([data-estado="pregunta"]) .opcion.tuya .veredicto.v-tuya,
+  .reto:not([data-estado="pregunta"]) .opcion.buena .veredicto.v-buena { display: inline-flex; }
+  .v-tuya { color: var(--error); } .v-buena { color: var(--exito); }
+  .reto[data-estado="acierto"] .v-tuya { display: none !important; }
+  .reto:not([data-estado="pregunta"]) .opcion.buena { box-shadow: inset 0 0 0 2px var(--exito); }
+  .reto[data-estado="fallo"] .opcion.tuya { box-shadow: inset 0 0 0 2px var(--error); background: var(--esmalte-alto); }
+  .reto[data-estado="fallo"] .opcion.tuya .num { background: var(--error); color: var(--esmalte); }
+
+  .dial-caja { display: grid; justify-items: center; gap: var(--esp-2); }
+  .dial-caja svg { width: 290px; height: 290px; }
+  .reto:not([data-estado="pregunta"]) .dial-caja svg { width: 190px; height: 190px; }
+  .reto:not([data-estado="pregunta"]) .dial-caja { grid-row: 1; grid-column: 2; align-self: start; }
+  .reto:not([data-estado="pregunta"]) .dial__sector, .reto:not([data-estado="pregunta"]) .dial__sector-linea { display: none; }
+  .dial-caja .eco { font-size: 1rem; color: var(--texto-tenue); text-align: center; min-height: 1.5em; }
+
+  .lado-ruedas { display: grid; gap: var(--esp-4); align-content: center; }
+  .reto:not([data-estado="pregunta"]) .lado-ruedas { grid-column: 1 / -1; grid-template-columns: 210px 1fr; align-items: center; }
+  .ruedas { display: grid; gap: 6px; }
+  .ruedas svg { width: 100%; max-width: 236px; height: auto; }
+  .ruedas p { font-size: 1rem; }
+  .botones { display: flex; flex-wrap: wrap; gap: var(--esp-3); margin-top: var(--esp-2); }
+  .atajos { font-size: .875rem; color: var(--texto-tenue); }
+  .atajos kbd { font-family: var(--fuente-codigo); font-variation-settings: "MONO" 1; font-size: .875rem; padding: 0 6px; border-radius: 4px; background: var(--pizarra); box-shadow: var(--grabado); color: var(--texto); }
+  .reto:not([data-estado="pregunta"]) .solo-pregunta { display: none; }
+  .reto[data-estado="pregunta"] .solo-respuesta { display: none; }
+  .reto[data-estado="fallo"] .solo-acierto, .reto[data-estado="acierto"] .solo-fallo { display: none; }
+
+  /* La ficha del Escribano */
+  .ficha-escribano { padding: var(--esp-5) var(--esp-6) var(--esp-6); display: grid; gap: var(--esp-5); }
+  .ficha-escribano__cabeza { display: grid; grid-template-columns: 72px 1fr auto; gap: var(--esp-4); align-items: start; }
+  .ficha-escribano__cabeza svg.escribano { width: 72px; height: 72px; }
+  .ficha-escribano h2 { font-family: var(--fuente-titulos); font-weight: 600; font-size: 1.5rem; line-height: 1.25; display: flex; gap: 10px; align-items: flex-start; }
+  .ficha-escribano h2 .icono { width: 26px; height: 26px; flex: none; margin-top: 3px; }
+  .ficha-escribano .articulo { font-size: 1rem; color: var(--texto-tenue); margin-top: 2px; }
+  .ficha-escribano .sello { margin-top: 6px; }
+  .ficha-escribano:focus { outline: none; }
+  .interruptor__estado { min-width: 0; }
+  .cita { font-family: var(--fuente-titulos); font-style: italic; font-weight: 500; font-size: 1.125rem; line-height: 1.55; max-width: 64ch; }
+  .cita footer { font-family: var(--fuente-texto); font-style: normal; font-size: .875rem; color: var(--texto-tenue); margin-top: 4px; }
+  .tu-respuesta { padding: var(--esp-3) var(--esp-4); border-radius: var(--radio-campo); background: var(--pizarra); box-shadow: var(--grabado); }
+  .tu-respuesta h3, .ficha-escribano h3 { font-size: 1.125rem; font-weight: 700; line-height: 1.4; }
+  .tu-respuesta p { max-width: 64ch; }
+
+  .original__cabeza { display: flex; justify-content: space-between; align-items: center; gap: var(--esp-4); flex-wrap: wrap; margin-bottom: var(--esp-2); }
+  .original__cabeza p { font-size: 1rem; color: var(--texto-tenue); max-width: 44ch; }
+  .rustc {
+    margin: 0; padding: var(--esp-4) var(--esp-4) var(--esp-4) var(--esp-4); border-radius: var(--radio-ventanilla);
+    background: var(--pizarra); box-shadow: var(--grabado);
+    font-family: var(--fuente-codigo); font-variation-settings: "MONO" 1, "CASL" 0; font-feature-settings: "liga" 0, "dlig" 0;
+    font-size: .9375rem; line-height: 1.45; font-weight: 420;
+  }
+  .rustc .r { display: block; white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch; border-radius: 3px; }
+  .rustc .r.ilumina { background: var(--linea-actual); }
+  .rustc .e { color: var(--error); font-weight: 700; }
+  .rustc .h { color: var(--exito); font-weight: 700; }
+  .rustc .nn { color: var(--info); font-weight: 700; }
+  .rustc .az { color: var(--s-tipo); }
+  .rustc .mas { color: var(--exito); }
+  .rustc .nota {
+    display: grid; grid-template-columns: 26px 1fr; gap: 8px; margin: 2px 0 10px 2ch; padding: 4px 8px 5px 6px;
+    font-family: var(--fuente-codigo); font-variation-settings: "MONO" 0, "CASL" 1; font-weight: 500; font-size: 1rem; line-height: 1.4;
+    color: var(--laton); border-left: 2px solid var(--laton); white-space: normal; cursor: default; border-radius: 0 4px 4px 0;
+  }
+  .rustc .nota:hover, .rustc .nota:focus-visible { background: var(--linea-actual); }
+  .rustc .nota .nn-nota { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--laton); color: var(--sobre-laton); font-family: var(--fuente-texto); font-size: .875rem; font-weight: 700; }
+  .rustc[data-notas="no"] .nota { display: none; }
+  .arreglos { display: grid; gap: var(--esp-3); padding-left: 0; list-style: none; counter-reset: arreglo; }
+  .arreglos li { display: grid; grid-template-columns: 32px 1fr; gap: 12px; counter-increment: arreglo; }
+  .arreglos li::before { content: counter(arreglo); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--laton); font-weight: 700; color: var(--laton); }
+  .arreglos .coste { display: block; font-size: 1rem; color: var(--texto-tenue); }
+  .enlaces-ficha { display: flex; flex-wrap: wrap; gap: var(--esp-2) var(--esp-5); font-size: 1rem; }
+
+  .zona-ficha .ficha { animation: llega-ficha var(--dur-base) var(--curva-salida); }
+  @keyframes llega-ficha { from { opacity: 0; transform: translateY(12px); } }
+  :root[data-movimiento="reducido"] .zona-ficha .ficha { animation: aparece var(--dur-rapida) linear; }
+  @keyframes aparece { from { opacity: 0; } }
+
+  @media (max-width: 1180px) {
+    .reto { grid-template-columns: minmax(0, 1fr); padding: var(--esp-4); }
+    .zona-codigo, .zona-lamina, .zona-cerradura, .reto[data-estado] .izq,
+    .reto[data-estado] .zona-codigo, .reto[data-estado] .zona-cerradura, .reto[data-estado] .zona-ficha { grid-column: 1; grid-row: auto; }
+    .reto[data-estado] .izq { position: static; }
+    .cerradura { grid-template-columns: minmax(0, 1fr) auto; }
+    .cerradura .pregunta { grid-column: 1; }
+    .cerradura .dial-caja { grid-column: 2; }
+    .cerradura .lado-ruedas { grid-column: 1 / -1; grid-template-columns: auto 1fr; align-items: center; }
+  }
+  @media (max-width: 767px) {
+    .enlace-icono .etiqueta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .enlace-icono { min-width: 44px; justify-content: center; }
+    .cabecera { gap: var(--esp-3); }
+    .hud { gap: var(--esp-2); justify-content: flex-start; }
+    .cerradura, .reto:not([data-estado="pregunta"]) .cerradura { grid-template-columns: minmax(0, 1fr); row-gap: var(--esp-4); }
+    .cerradura .dial-caja, .reto:not([data-estado="pregunta"]) .cerradura .dial-caja { grid-row: auto; grid-column: 1; }
+    .dial-caja svg { width: 250px; height: 250px; }
+    .cerradura .lado-ruedas, .reto:not([data-estado="pregunta"]) .cerradura .lado-ruedas { grid-column: 1; grid-template-columns: 1fr; }
+    .zona-lamina { display: none; }
+    .ficha-escribano { padding: var(--esp-4); }
+    .ficha-escribano__cabeza { grid-template-columns: 56px 1fr; }
+    .ficha-escribano__cabeza svg.escribano { width: 56px; height: 56px; }
+    .ficha-escribano .sello { grid-column: 2; justify-self: start; }
+    .nota-margen { position: static; display: block; grid-column: 2; padding-left: 0; }
+    .rustc { font-size: .875rem; padding: var(--esp-3); }
+    .rustc .nota { margin-left: 0; }
+    .boton { white-space: normal; text-align: center; }
+    .dial-caja .eco { max-width: 32ch; }
+  }
+</style>
+</head>
+<body>
+<a class="saltar" href="#pregunta">Saltar a la pregunta</a>
+<header class="cabecera">
+  <div class="placa"><h1>El Puerto</h1><p>Caja fuerte 2 de 4</p></div>
+  <div class="hud">
+    <span class="hud-monedas t-hud"><svg class="icono icono--20" aria-hidden="true"><use href="#i-moneda"/></svg>340 monedas</span>
+    <span class="alarmas" id="alarmas"><span class="pilotos" aria-hidden="true"><span class="piloto piloto--apagado"></span><span class="piloto piloto--apagado"></span><span class="piloto piloto--apagado"></span></span><span id="alarmas-texto">Alarmas: 0 de 3</span></span>
+    <a class="enlace-icono" href="#"><svg class="icono" aria-hidden="true"><use href="#i-cuaderno"/></svg><span class="etiqueta">Cuaderno</span></a>
+    <a class="enlace-icono" href="ajustes.html"><svg class="icono" aria-hidden="true"><use href="#i-engranaje"/></svg><span class="etiqueta">Ajustes</span></a>
+    <a class="enlace-icono" href="plano.html"><svg class="icono" aria-hidden="true"><use href="#i-plano"/></svg><span class="etiqueta">Guardar y volver al plano</span></a>
+    <div class="conmutador-tema" role="radiogroup" aria-label="Modo de color" data-conmutador-tema>
+      <label><input type="radio" name="tema" value="noche"><svg class="icono" aria-hidden="true"><use href="#i-luna"/></svg>Noche</label>
+      <label><input type="radio" name="tema" value="dia"><svg class="icono" aria-hidden="true"><use href="#i-sol"/></svg>Día</label>
+    </div>
+  </div>
+</header>
+
+<main class="reto" id="reto" data-estado="pregunta">
+  <div class="izq">
+  <!-- ===================== Ventanilla de código ===================== -->
+  <section class="zona-codigo" aria-labelledby="codigo-titulo">
+    <div class="rotulo-zona">
+      <h2 id="codigo-titulo">La cerradura</h2>
+      <p>src/main.rs</p>
+    </div>
+    <div class="ventanilla">
+<pre class="codigo" aria-describedby="codigo-ayuda"><span class="l"><span class="n">1</span><span><span class="k">fn</span> guardar(_maletin: <span class="ty">String</span>) {}</span></span><span class="l"><span class="n">2</span><span> </span></span><span class="l"><span class="n">3</span><span><span class="k">fn</span> main() {</span></span><span class="l"><span class="marca" aria-hidden="true"><svg class="icono" style="color: var(--laton)"><use href="#i-llave"/></svg></span><span class="n">4</span><span>    <span class="k">let</span> <span class="mov">botin</span> = <span class="ty">String</span>::from(<span class="s">"lingotes"</span>);</span></span><span class="l"><span class="marca" aria-hidden="true"><svg class="icono" style="color: var(--laton)"><use href="#i-gancho"/></svg></span><span class="n">5</span><span>    guardar(<span class="mov">botin</span>);</span><span class="nota-margen">entregas la llave</span></span><span class="l error-linea"><span class="marca" aria-hidden="true"><svg class="icono" style="color: var(--error)"><use href="#i-error"/></svg></span><span class="n">6</span><span>    <span class="m">println!</span>(<span class="s">"{</span><span class="err">botin</span><span class="s">}"</span>);</span><span class="nota-margen">la usas sin llave</span></span><span class="l"><span class="n">7</span><span>}</span></span></pre>
+    </div>
+    <p id="codigo-ayuda" class="solo-lector">Después de responder, la línea 4 crea la llave de botin, la línea 5 la entrega a guardar y la línea 6 intenta usar botin sin llave.</p>
+  </section>
+
+  <!-- ===================== La cerradura: opciones, dial y ruedas ===================== -->
+  <section class="zona-cerradura" aria-labelledby="pregunta-titulo">
+    <form class="cerradura" id="form" novalidate>
+      <div class="pregunta" id="pregunta">
+        <fieldset>
+          <legend id="pregunta-titulo">¿Compila este código?</legend>
+          <div class="grupo" role="group" aria-labelledby="g-si">
+            <h3 id="g-si">Sí, compila</h3>
+            <label class="opcion" data-pos="0"><input type="radio" name="r" value="0"><span class="num">1</span><span>y la línea 6 imprime <code>lingotes</code></span><span class="veredicto v-tuya"><svg class="icono" aria-hidden="true"><use href="#i-error"/></svg>Tu respuesta</span></label>
+            <label class="opcion" data-pos="1"><input type="radio" name="r" value="1"><span class="num">2</span><span>pero la línea 6 imprime una línea vacía</span><span class="veredicto v-tuya"><svg class="icono" aria-hidden="true"><use href="#i-error"/></svg>Tu respuesta</span></label>
+          </div>
+          <div class="grupo" role="group" aria-labelledby="g-no">
+            <h3 id="g-no">No compila</h3>
+            <label class="opcion buena" data-pos="2"><input type="radio" name="r" value="2"><span class="num">3</span><span><code>botin</code> ya le dio su llave a <code>guardar</code></span><span class="veredicto v-tuya"><svg class="icono" aria-hidden="true"><use href="#i-error"/></svg>Tu respuesta</span><span class="veredicto v-buena"><svg class="icono" aria-hidden="true"><use href="#i-exito"/></svg>La respuesta</span></label>
+            <label class="opcion" data-pos="3"><input type="radio" name="r" value="3"><span class="num">4</span><span>hay que escribir <code>let mut botin</code></span><span class="veredicto v-tuya"><svg class="icono" aria-hidden="true"><use href="#i-error"/></svg>Tu respuesta</span></label>
+          </div>
+        </fieldset>
+        <div class="botones solo-pregunta">
+          <button class="boton boton--principal" type="submit" id="probar">Probar combinación</button>
+          <button class="boton boton--secundario" type="button"><svg class="icono" aria-hidden="true"><use href="#i-estetoscopio"/></svg>Pedir pista al Tuerto</button>
+        </div>
+        <p class="solo-pregunta" id="aviso-vacio" role="alert" style="font-size:1rem;color:var(--aviso);margin-top:8px" hidden>Elige una opción con el dial o con las teclas 1 a 4 antes de probar.</p>
+      </div>
+
+      <div class="dial-caja">
+        <svg class="dial" id="dial" aria-hidden="true"></svg>
+        <p class="eco" id="eco" aria-live="polite">Elige una opción y el dial la señalará.</p>
+      </div>
+
+      <div class="lado-ruedas">
+        <div class="ruedas">
+          <svg viewBox="0 0 236 84" id="ruedas" aria-hidden="true"></svg>
+          <p id="ruedas-texto">Ruedas alineadas: 1 de 4</p>
+        </div>
+        <p class="atajos solo-pregunta">Teclado: <kbd>1</kbd> a <kbd>4</kbd> eligen, <kbd>Intro</kbd> prueba, <kbd>P</kbd> pide pista.</p>
+        <div class="botones solo-respuesta">
+          <a class="boton boton--principal solo-fallo" href="lamina-ownership.html?paso=2">Ver la lámina paso a paso</a>
+          <a class="boton boton--secundario solo-fallo" href="reto-compila.html">Volver a intentarlo</a>
+          <a class="boton boton--principal solo-acierto" href="#">Siguiente rueda</a>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  </div>
+
+  <!-- ===================== Lámina previa (antes de responder) ===================== -->
+  <section class="zona-lamina" aria-labelledby="lamina-titulo">
+    <div class="rotulo-zona">
+      <h2 id="lamina-titulo">Lámina de Ferrán</h2>
+      <p>Estado después de la línea 4</p>
+    </div>
+    <div class="lamina">
+      <svg viewBox="0 0 520 186" role="img" aria-labelledby="lamina-desc">
+        <desc id="lamina-desc">Después de la línea 4: en la bandeja de main, el casillero botin tiene la llave patentada de la taquilla 08 de la consigna, que guarda el texto lingotes. Ocupa 8 bytes y caben 8.</desc>
+        <text x="0" y="15" font-size="14" fill="var(--texto-tenue)">mostrador (pila)</text>
+        <rect x="1" y="26" width="236" height="150" rx="8" fill="none" stroke="var(--borde)" stroke-width="1.5"/>
+        <text x="16" y="50" font-size="14" fill="var(--texto-tenue)">bandeja de main</text>
+        <rect x="16" y="62" width="206" height="92" rx="4" fill="var(--esmalte-alto)" stroke="var(--mem-dueno)" stroke-width="3"/>
+        <text x="30" y="88" font-size="17" fill="var(--texto)" font-family="Recursive, monospace" style="font-variation-settings:'MONO' 1">botin</text>
+        <text x="96" y="88" font-size="14" fill="var(--texto-tenue)">String</text>
+        <g transform="translate(36 118)" stroke="var(--laton)" stroke-width="2.6" fill="none">
+          <circle r="7.5"/><path d="M7.5 0 H32 M24 0 v7 M30 0 v5.5"/>
+        </g>
+        <text x="80" y="115" font-size="14" fill="var(--texto)">taquilla 08</text>
+        <text x="80" y="135" font-size="14" fill="var(--texto-tenue)">ocupado 8, caben 8</text>
+        <path d="M222 108 C 262 108, 268 88, 318 88" fill="none" stroke="var(--mem-dueno)" stroke-width="2"/>
+        <path d="M318 88 l-10 -5 v10 z" fill="var(--mem-dueno)"/>
+        <text x="262" y="15" font-size="14" fill="var(--texto-tenue)">consigna (montículo)</text>
+        <g font-size="14">
+          <rect x="262" y="58" width="48" height="60" rx="3" fill="none" stroke="var(--borde)" stroke-width="1.5"/>
+          <rect x="320" y="58" width="128" height="60" rx="3" fill="var(--esmalte-alto)" stroke="var(--mem-dueno)" stroke-width="3"/>
+          <rect x="458" y="58" width="48" height="60" rx="3" fill="none" stroke="var(--borde)" stroke-width="1.5"/>
+          <text x="272" y="48" fill="var(--texto-tenue)">07</text><text x="330" y="48" fill="var(--texto-tenue)">08</text><text x="468" y="48" fill="var(--texto-tenue)">09</text>
+          <text x="336" y="94" font-size="16" fill="var(--texto)" font-family="Recursive, monospace" style="font-variation-settings:'MONO' 1">lingotes</text>
+        </g>
+        <text x="262" y="148" font-size="14" fill="var(--texto-tenue)">Los números de taquilla</text>
+        <text x="262" y="168" font-size="14" fill="var(--texto-tenue)">son de ejemplo.</text>
+      </svg>
+      <p class="lapiz">¿Qué le pasa a esta llave en la línea 5? Piénsalo antes de girar el dial.</p>
+      <p class="candado-lamina"><svg class="icono" aria-hidden="true"><use href="#i-candado"/></svg><span>Los pasos 5 y 6 de la lámina se abren al responder. Si te atascas, el Tuerto vende rayos X.</span></p>
+    </div>
+  </section>
+
+  <!-- ===================== Ficha del Escribano ===================== -->
+  <section class="zona-ficha" aria-labelledby="ficha-titulo">
+    <article class="ficha ficha-escribano" role="region" aria-labelledby="ficha-titulo" tabindex="-1" id="ficha">
+      <div class="ficha-escribano__cabeza">
+        <svg class="escribano" viewBox="0 0 64 64" role="img" aria-label="El Escribano, autómata de latón con cara de porcelana">
+          <defs>
+            <linearGradient id="esc-laton" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4DB94"/><stop offset=".5" stop-color="#E2BC5E"/><stop offset="1" stop-color="#9C7428"/></linearGradient>
+            <clipPath id="esc-ventanuco"><circle cx="32" cy="32" r="26"/></clipPath>
+          </defs>
+          <circle cx="32" cy="32" r="31" fill="url(#esc-laton)"/>
+          <circle cx="32" cy="32" r="26.5" fill="#0F2621"/>
+          <g clip-path="url(#esc-ventanuco)">
+            <path d="M10 64 C12 49 21 44 32 44 C43 44 52 49 54 64 Z" fill="#B98E35"/>
+            <path d="M24 44 h16 l-2 6 h-12 Z" fill="#E2BC5E"/>
+            <path d="M21 25 C20 12 44 12 43 25 C41 20 23 20 21 25 Z" fill="#7A5A10"/>
+            <ellipse cx="32" cy="29" rx="9.5" ry="12" fill="#F1E8CF"/>
+            <circle cx="28.2" cy="28" r="1.9" fill="#16332C"/><circle cx="35.8" cy="28" r="1.9" fill="#16332C"/>
+            <circle cx="28.7" cy="27.4" r=".6" fill="#fff"/><circle cx="36.3" cy="27.4" r=".6" fill="#fff"/>
+            <path d="M30 35.2 h4" stroke="#8B2A36" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M44 60 L55 38" stroke="#E2BC5E" stroke-width="1.6"/>
+            <path d="M55 38 C59 32 61 27 59 22 C55.5 26.5 53 31 52 38.5 Z" fill="#F1E8CF"/>
+          </g>
+        </svg>
+        <div>
+          <h2 id="ficha-titulo"><svg class="icono solo-fallo" aria-hidden="true" style="color: var(--error)"><use href="#i-error"/></svg><svg class="icono solo-acierto" aria-hidden="true" style="color: var(--exito)"><use href="#i-exito"/></svg>
+            <span class="solo-fallo">Esta vez no</span><span class="solo-acierto">Bien visto</span></h2>
+          <p class="articulo">Artículo E0382: usar un valor después de moverlo</p>
+        </div>
+        <span class="sello solo-fallo" aria-hidden="true">No compila</span>
+        <span class="sello sello--conforme solo-acierto" aria-hidden="true">Conforme</span>
+      </div>
+
+      <blockquote class="cita">
+        <p class="solo-fallo">«Con su permiso: no compila. Usted entregó <code>botin</code> en la línea 5 y pretende leerlo en la línea 6. La llave ya no está en su poder.»</p>
+        <p class="solo-acierto">«Conforme: no compila, tal como usted dijo. <code>botin</code> entregó su llave en la línea 5. Doy fe.»</p>
+        <footer>El Escribano</footer>
+      </blockquote>
+
+      <div class="tu-respuesta solo-fallo">
+        <h3>Elegiste «Compila y la línea 6 imprime <code>lingotes</code>»</h3>
+        <p>Tiene sentido: con un número (<code>i32</code>) pasaría eso, porque los números se fotocopian. Un <code>String</code> no se fotocopia: en la línea 5, <code>guardar(botin)</code> le entrega la llave a <code>guardar</code>, y <code>botin</code> se queda con el gancho vacío.</p>
+      </div>
+
+      <section aria-labelledby="arreglos-titulo">
+        <h3 id="arreglos-titulo">Cómo arreglarlo</h3>
+        <ol class="arreglos" style="margin-top: var(--esp-3)">
+          <li><span><b>Presta en vez de entregar.</b> Cambia el parámetro a <code>&amp;str</code> y llama a <code>guardar(&amp;botin)</code>.<span class="coste">No cuesta nada: <code>guardar</code> solo mira la taquilla.</span></span></li>
+          <li><span><b>Encarga un duplicado.</b> Llama a <code>guardar(botin.clone())</code>, como propone el <code>help:</code>.<span class="coste">Funciona, pero abre otra taquilla con una copia de los datos.</span></span></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="original-titulo">
+        <div class="original__cabeza">
+          <div>
+            <h3 id="original-titulo">El mensaje real de <code>rustc</code>, parte por parte</h3>
+            <p>Así lo verás en tu terminal. Las notas a lápiz lo traducen.</p>
+          </div>
+          <button class="interruptor" type="button" role="switch" aria-checked="true" id="notas">
+            <span class="interruptor__placa" aria-hidden="true"><span class="interruptor__palanca"></span></span>
+            <span>Notas en español: <span class="interruptor__estado" id="notas-estado">sí</span></span>
+          </button>
+        </div>
+<pre class="rustc" id="rustc" data-notas="si"><span class="r" data-parte="1"><span class="e">error[E0382]</span><b>: borrow of moved value: `botin`</b></span><span class="nota" data-parte="1" tabindex="0"><span class="nn-nota">1</span><span>Qué pasó: se presta un valor que ya se entregó. E0382 es el número de artículo.</span></span><span class="r" data-parte="2"> <span class="az">--&gt;</span> src/main.rs:6:16</span><span class="nota" data-parte="2" tabindex="0"><span class="nn-nota">2</span><span>Dónde: archivo src/main.rs, línea 6, columna 16.</span></span><span class="r"><span class="az">  |</span></span><span class="r" data-parte="3"><span class="az">4 |</span>     let botin = String::from("lingotes");</span><span class="r" data-parte="3"><span class="az">  |</span>         <span class="az">----- move occurs because `botin` has type `String`, which does not implement the `Copy` trait</span></span><span class="nota" data-parte="3" tabindex="0"><span class="nn-nota">3</span><span>Por qué: un String no se fotocopia (no es Copy), así que pasarlo entrega la llave.</span></span><span class="r" data-parte="4"><span class="az">5 |</span>     guardar(botin);</span><span class="r" data-parte="4"><span class="az">  |</span>             <span class="az">----- value moved here</span></span><span class="nota" data-parte="4" tabindex="0"><span class="nn-nota">4</span><span>Aquí entregaste la llave. Los guiones marcan lo relacionado.</span></span><span class="r" data-parte="5"><span class="az">6 |</span>     println!("{botin}");</span><span class="r" data-parte="5"><span class="az">  |</span>                <span class="e">^^^^^ value borrowed here after move</span></span><span class="nota" data-parte="5" tabindex="0"><span class="nn-nota">5</span><span>El choque: aquí miras la taquilla sin llave. Los ^^^ marcan el problema.</span></span><span class="r"><span class="az">  |</span></span><span class="r" data-parte="6"><span class="nn">note</span><b>: consider changing this parameter type in function `guardar` to borrow instead if owning the value isn't necessary</b></span><span class="r" data-parte="6"> <span class="az">--&gt;</span> src/main.rs:1:22</span><span class="r" data-parte="6"><span class="az">  |</span></span><span class="r" data-parte="6"><span class="az">1 |</span> fn guardar(_maletin: String) {}</span><span class="r" data-parte="6"><span class="az">  |    -------           </span><span class="e">^^^^^^ this parameter takes ownership of the value</span></span><span class="r" data-parte="6"><span class="az">  |    |</span></span><span class="r" data-parte="6"><span class="az">  |    in this function</span></span><span class="nota" data-parte="6" tabindex="0"><span class="nn-nota">6</span><span>Nota: el taller guardar se queda la llave. Si solo necesita mirar, que pida un pase de visita (&amp;str).</span></span><span class="r" data-parte="7"><span class="h">help</span><b>: consider cloning the value if the performance cost is acceptable</b></span><span class="r" data-parte="7"><span class="az">  |</span></span><span class="r" data-parte="7"><span class="az">5 |</span>     guardar(botin<span class="mas">.clone()</span>);</span><span class="r" data-parte="7"><span class="az">  |</span>                  <span class="mas">++++++++</span></span><span class="nota" data-parte="7" tabindex="0"><span class="nn-nota">7</span><span>Ayuda: encarga un duplicado con .clone(), si te vale el coste. Los +++ es lo que se añade.</span></span></pre>
+      </section>
+
+      <p class="enlaces-ficha">
+        <a href="https://book.rustlang-es.org/ch04-01-what-is-ownership.html">Leer en el Libro: 4.1 ¿Qué es el ownership?</a>
+        <a href="https://doc.rust-lang.org/error_codes/E0382.html">Explicación larga de E0382 (en inglés)</a>
+      </p>
+    </article>
+  </section>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const reto = document.getElementById("reto");
+  const form = document.getElementById("form");
+  const radios = [...form.querySelectorAll('input[name="r"]')];
+  const eco = document.getElementById("eco");
+  const CORRECTA = 2;
+  const ANGULOS = [-67.5, -22.5, 22.5, 67.5];
+
+  // ---- Dial con dos sectores: «compila» a la izquierda y «no compila» a la derecha
+  const dial = Herrumbre.dial(document.getElementById("dial"), {
+    id: "reto", inicial: 180,
+    posiciones: ANGULOS.map((a, i) => ({ angulo: a, rotulo: String(i + 1) })),
+    sectores: [{ desde: -88, hasta: -2, texto: "compila" }, { desde: 2, hasta: 88, texto: "no compila" }],
+  });
+  let elegida = null;
+  function elegir(i, desdeTeclado) {
+    const salto = elegida === null ? 1 : Math.abs(i - elegida);
+    elegida = i;
+    radios[i].checked = true;
+    if (desdeTeclado) radios[i].focus();
+    dial.girarA(ANGULOS[i], salto);
+    dial.marcarPosicion(i);
+    eco.textContent = `El dial apunta a la ${i + 1}: ${i < 2 ? "compila" : "no compila"}.`;
+    document.getElementById("aviso-vacio").hidden = true;
+  }
+  radios.forEach((r, i) => r.addEventListener("change", () => elegir(i)));
+
+  // ---- Ruedas de la cerradura: una por reto de la caja
+  function dibujarRuedas(alineadas, actual) {
+    let s = `<rect x="6" y="4" width="224" height="8" rx="3" fill="var(--hierro)"/>`;
+    for (let i = 0; i < 4; i++) {
+      const cx = 32 + i * 57, cy = 44, r = 22;
+      const ok = i < alineadas;
+      const ang = ok ? 0 : [0, 135, 220, 300][i];
+      const esActual = i === actual;
+      s += `<g>
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--esmalte-alto)" stroke="${ok ? "var(--laton)" : esActual ? "var(--texto)" : "var(--borde)"}" stroke-width="${ok || esActual ? 3 : 2}" ${esActual && !ok ? 'stroke-dasharray="5 3"' : ""}/>
+        <circle cx="${cx}" cy="${cy}" r="5" fill="${ok ? "var(--laton)" : "var(--borde)"}"/>
+        <g transform="rotate(${ang} ${cx} ${cy})"><rect x="${cx - 5}" y="${cy - r - 2}" width="10" height="10" rx="1.5" fill="${ok ? "var(--laton)" : "var(--pizarra)"}" stroke="${ok ? "var(--laton)" : "var(--borde)"}" stroke-width="1.5"/></g>
+        <text x="${cx}" y="82" text-anchor="middle" font-size="14" font-weight="${esActual ? 700 : 500}" fill="${esActual ? "var(--texto)" : "var(--texto-tenue)"}" font-family="Archivo, sans-serif">${esActual ? "ahora" : i + 1}</text>
+      </g>`;
+    }
+    document.getElementById("ruedas").innerHTML = s;
+    document.getElementById("ruedas-texto").textContent = `Ruedas alineadas: ${alineadas} de 4`;
+  }
+  dibujarRuedas(1, 1);
+
+  // ---- Probar combinación
+  function resolver(i) {
+    const acierto = i === CORRECTA;
+    reto.dataset.estado = acierto ? "acierto" : "fallo";
+    form.querySelectorAll(".opcion").forEach((o, k) => o.classList.toggle("tuya", k === i));
+    radios.forEach((r) => (r.disabled = true));
+    if (acierto) {
+      dibujarRuedas(2, 2);
+      eco.textContent = "Rueda alineada: el dial está en la 3.";
+    } else {
+      const pilotos = document.querySelectorAll("#alarmas .piloto");
+      pilotos[0].className = "piloto piloto--rojo late";
+      document.getElementById("alarmas-texto").textContent = "Alarmas: 1 de 3";
+      eco.textContent = "Ha saltado la alarma. La alarma resta botín, no progreso.";
+    }
+    const ficha = document.getElementById("ficha");
+    requestAnimationFrame(() => ficha.focus({ preventScroll: true }));
+  }
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (elegida === null) { document.getElementById("aviso-vacio").hidden = false; return; }
+    resolver(elegida);
+  });
+
+  // ---- Atajos: 1 a 4 eligen, Intro prueba, P pide pista
+  document.addEventListener("keydown", (e) => {
+    if (reto.dataset.estado !== "pregunta" || e.target.closest("input[type=text], textarea")) return;
+    if (["1", "2", "3", "4"].includes(e.key)) elegir(Number(e.key) - 1, true);
+    if (e.key.toLowerCase() === "p" && !e.ctrlKey && !e.metaKey) document.querySelector(".boton--secundario").focus();
+  });
+
+  // ---- Notas del mensaje de rustc: encender y apagar, e iluminar cada parte
+  const notas = document.getElementById("notas");
+  const rustc = document.getElementById("rustc");
+  notas.addEventListener("click", () => {
+    const on = notas.getAttribute("aria-checked") !== "true";
+    notas.setAttribute("aria-checked", String(on));
+    document.getElementById("notas-estado").textContent = on ? "sí" : "no";
+    rustc.dataset.notas = on ? "si" : "no";
+  });
+  rustc.querySelectorAll(".nota").forEach((n) => {
+    const parte = n.dataset.parte;
+    const on = (v) => rustc.querySelectorAll(`.r[data-parte="${parte}"]`).forEach((r) => r.classList.toggle("ilumina", v));
+    n.addEventListener("mouseenter", () => on(true)); n.addEventListener("mouseleave", () => on(false));
+    n.addEventListener("focus", () => on(true)); n.addEventListener("blur", () => on(false));
+  });
+
+  // ---- Estado inicial para revisar las maquetas: ?estado=fallo | acierto
+  const estado = Herrumbre.params.get("estado");
+  if (estado === "fallo") { elegir(0); resolver(0); }
+  if (estado === "acierto") { elegir(2); resolver(2); }
+  if (!estado && Herrumbre.params.has("elige")) elegir(Number(Herrumbre.params.get("elige")));
+});
+</script>
+</body>
+</html>

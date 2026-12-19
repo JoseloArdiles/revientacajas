@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Banco de decodificación de la apertura</title></head>
+<body><pre id="r">midiendo…</pre>
+<script type="module">
+// Mide cuánto tarda el navegador en descargar (disco local) y decodificar los 24 fotogramas
+// de la apertura con createImageBitmap, en AVIF y WebP, a 1x y 2x.
+const salida = document.getElementById("r");
+const lineas = [];
+async function medir(escala, ext) {
+  const urls = Array.from({ length: 24 }, (_, i) =>
+    `../web/apertura/${escala}/caja-fuerte_apertura_noche_${String(i + 1).padStart(2, "0")}.${ext}`);
+  const t0 = performance.now();
+  const blobs = await Promise.all(urls.map((u) => fetch(u).then((r) => r.blob())));
+  const t1 = performance.now();
+  const tiempos = [];
+  const mapas = [];
+  for (const b of blobs) {
+    const a = performance.now();
+    mapas.push(await createImageBitmap(b));
+    tiempos.push(performance.now() - a);
+  }
+  const t2 = performance.now();
+  const bytes = blobs.reduce((s, b) => s + b.size, 0);
+  const pix = mapas[0].width * mapas[0].height;
+  mapas.forEach((m) => m.close());
+  tiempos.sort((x, y) => x - y);
+  lineas.push(`${escala} ${ext}: ${mapas.length} fotogramas ${Math.round(bytes / 1024)} KB | carga ${Math.round(t1 - t0)} ms | ` +
+    `decodificación total ${Math.round(t2 - t1)} ms, mediana ${tiempos[12].toFixed(1)} ms, peor ${tiempos[23].toFixed(1)} ms | ` +
+    `memoria decodificada ~${Math.round(pix * 4 * 24 / 2 ** 20)} MiB`);
+}
+try {
+  for (const e of ["1x", "2x"]) for (const x of ["avif", "webp"]) await medir(e, x);
+  lineas.push(navigator.userAgent);
+} catch (err) { lineas.push("error: " + err); }
+salida.textContent = lineas.join("\n");
+await fetch("/resultado", { method: "POST", body: lineas.join("\n") });
+document.title = "listo";
+</script></body></html>

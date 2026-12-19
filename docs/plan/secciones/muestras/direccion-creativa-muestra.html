@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muestra de la dirección «Esmalte y pan de oro»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Besley:wght@400..900&family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&display=swap" rel="stylesheet">
+<style>
+  /* Muestra de tokens. No es código del juego: sirve para revisar la dirección. */
+  [data-modo="noche"] {
+    --esmalte: #16332C; --esmalte-alto: #1F433A; --pizarra: #0F2621;
+    --texto: #F1E8CF; --texto-tenue: #BCC2AC; --laton: #E2BC5E; --sobre-laton: #16332C;
+    --granate: #7A1F2B; --borde: #8C9C72; --linea-actual: #1F3E34;
+    --exito: #86E0A8; --error: #FF9A8F; --error-fondo: #4B2329; --aviso: #F6A957; --info: #8CC8FF;
+    --mem-dueno: #F1E8CF; --mem-compartido: #8CC8FF; --mem-mutable: #F4975A; --mem-movido: #7E918A;
+    --s-clave: #F0A6A0; --s-tipo: #8CC8FF; --s-cadena: #B9DC8A; --s-numero: #F6A957;
+    --s-macro: #E2BC5E; --s-coment: #9DB3A8;
+    --sombra: 4 16 13; --luz: 255 255 240; --luz-a: .10;
+    --placa: #E2BC5E; --sobre-placa: #16332C;
+  }
+  [data-modo="dia"] {
+    --esmalte: #D8E4DC; --esmalte-alto: #EEF4EF; --pizarra: #F6F9F4;
+    --texto: #13281F; --texto-tenue: #3D584D; --laton: #7A5A10; --sobre-laton: #FFFBF0;
+    --granate: #8B2A36; --borde: #5F7368; --linea-actual: #E8EFD9;
+    --exito: #1B6E41; --error: #A8231B; --error-fondo: #F7DAD6; --aviso: #8A4B00; --info: #1D5A94;
+    --mem-dueno: #13281F; --mem-compartido: #1D5A94; --mem-mutable: #A4470F; --mem-movido: #6F8078;
+    --s-clave: #9A2F3C; --s-tipo: #1D5A94; --s-cadena: #3F6B12; --s-numero: #8A4B00;
+    --s-macro: #7A5A10; --s-coment: #55706A;
+    --sombra: 19 40 31; --luz: 255 255 255; --luz-a: .70;
+    --placa: #E2BC5E; --sobre-placa: #13281F;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #2a2f2c; font-family: "Archivo", system-ui, sans-serif; }
+  .pantalla {
+    background: var(--esmalte); color: var(--texto);
+    padding: 32px 40px 40px; font-size: 18px; line-height: 28px;
+    background-image: radial-gradient(rgb(var(--luz) / .025) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+  .cabecera { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  .placa {
+    position: relative; background: linear-gradient(180deg, color-mix(in srgb, var(--placa) 88%, white) 0%, var(--placa) 55%, color-mix(in srgb, var(--placa) 85%, black) 100%);
+    color: var(--sobre-placa);
+    filter: drop-shadow(0 2px 0 rgb(var(--sombra) / .35)); padding: 10px 40px 12px;
+    clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+  }
+  .placa::before, .placa::after {
+    content: ""; position: absolute; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgb(255 255 255 / .6), rgb(0 0 0 / .35));
+  }
+  .placa::before { left: 14px; } .placa::after { right: 14px; }
+  .placa h1 { margin: 0; font-family: "Besley", serif; font-weight: 700; font-size: 24px; line-height: 30px; }
+  .placa p { margin: 0; font-size: 16px; line-height: 20px; font-variation-settings: "wdth" 88; }
+  .hud { display: flex; gap: 24px; align-items: center; font-variation-settings: "wdth" 75; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 16px; }
+  .hud .monedas { color: var(--laton); }
+  .pilotos { display: flex; gap: 6px; align-items: center; }
+  .piloto { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--borde); }
+  .piloto.encendido { background: var(--error); border-color: var(--error); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); border-radius: 0; }
+  .rejilla { display: grid; grid-template-columns: 7fr 5fr; gap: 24px; }
+  .ventanilla, .lamina {
+    background: var(--pizarra); border-radius: 12px; padding: 16px 0;
+    box-shadow: inset 0 2px 3px rgb(var(--sombra) / .45), inset 0 -1px 0 rgb(var(--luz) / .06);
+  }
+  .ventanilla pre { margin: 0; font-family: "Recursive", monospace; font-variation-settings: "MONO" 1, "CASL" 0; font-feature-settings: "liga" 0, "dlig" 0; font-size: 18px; line-height: 28px; }
+  .linea { display: grid; grid-template-columns: 56px 1fr; padding-right: 16px; }
+  .linea .n { color: var(--texto-tenue); text-align: right; padding-right: 16px; font-size: 16px; }
+  .linea.actual { background: var(--linea-actual); }
+  .linea.actual .n { color: var(--laton); font-weight: 700; }
+  .k { color: var(--s-clave); font-weight: 600; } .t { color: var(--s-tipo); } .c { color: var(--s-cadena); }
+  .m { color: var(--s-macro); } .co { color: var(--s-coment); font-variation-settings: "MONO" 1, "CASL" 1; }
+  .err { text-decoration: underline wavy var(--error); text-underline-offset: 5px; }
+  .lamina { padding: 12px 16px; }
+  .lamina h2, .pregunta h2 { font-family: "Besley", serif; font-weight: 600; font-size: 21px; line-height: 28px; margin: 0 0 8px; }
+  .lapiz { font-family: "Recursive", sans-serif; font-variation-settings: "MONO" 0, "CASL" 1; font-weight: 500; font-size: 16px; line-height: 22px; color: var(--texto-tenue); }
+  .abajo { display: grid; grid-template-columns: 7fr 5fr; gap: 24px; margin-top: 24px; align-items: start; }
+  .opciones { display: grid; gap: 8px; margin: 8px 0 20px; }
+  .opcion { display: flex; gap: 12px; align-items: center; padding: 8px 12px; border-radius: 6px; border: 1px solid transparent; }
+  .opcion .bola { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--borde); flex: none; }
+  .opcion.elegida { border: 2px solid var(--laton); padding: 7px 11px; background: var(--esmalte-alto); }
+  .opcion.elegida .bola { border-color: var(--laton); background: radial-gradient(var(--laton) 45%, transparent 50%); }
+  code { font-family: "Recursive", monospace; font-variation-settings: "MONO" 1; font-size: .95em; }
+  .botones { display: flex; gap: 12px; flex-wrap: wrap; }
+  .boton {
+    font: inherit; font-weight: 600; font-size: 18px; padding: 10px 20px; border-radius: 8px; border: 0; cursor: pointer;
+    box-shadow: inset 0 1px 0 rgb(var(--luz) / var(--luz-a)), 0 2px 0 rgb(var(--sombra) / .55), 0 8px 16px -8px rgb(var(--sombra) / .6);
+  }
+  .boton.principal { background: var(--laton); color: var(--sobre-laton); }
+  .boton.secundario { background: var(--esmalte-alto); color: var(--texto); }
+  .boton:focus-visible { outline: 3px solid var(--laton); outline-offset: 2px; }
+  .dialcaja { display: flex; gap: 24px; align-items: center; }
+  .ruedas { font-size: 16px; color: var(--texto-tenue); }
+  .ficha {
+    margin-top: 24px; background: var(--esmalte-alto); border-left: 4px solid var(--error); border-radius: 4px; padding: 16px 20px;
+    box-shadow: 0 2px 0 rgb(var(--sombra) / .4), 0 16px 32px -16px rgb(var(--sombra) / .6); max-width: 760px;
+  }
+  .ficha .tit { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+  .ficha h3 { margin: 0; font-family: "Besley", serif; font-weight: 600; font-size: 21px; line-height: 28px; }
+  .ficha .art { color: var(--texto-tenue); font-size: 14px; }
+  .ficha .x { color: var(--error); font-weight: 700; }
+  .ficha p { margin: 8px 0 0; max-width: 64ch; }
+  .rotulo { font-family: "Besley", serif; font-weight: 800; font-size: 14px; color: var(--texto-tenue); margin: 0 0 12px; }
+</style>
+</head>
+<body>
+
+<!-- Se repite la misma pantalla en los dos modos -->
+<template id="plantilla">
+  <section class="pantalla">
+    <p class="rotulo"></p>
+    <div class="cabecera">
+      <div class="placa"><h1>El Puerto</h1><p>Caja fuerte 2 de 4</p></div>
+      <div class="hud">
+        <span class="monedas">340 monedas</span>
+        <span class="pilotos" aria-label="Alarmas: 1 de 3"><span class="piloto encendido"></span><span class="piloto"></span><span class="piloto"></span></span>
+        <span>Cuaderno</span><span>Ajustes</span>
+      </div>
+    </div>
+
+    <div class="rejilla">
+      <div class="ventanilla">
+<pre><div class="linea"><span class="n">1</span><span><span class="k">fn</span> main() {</span></div><div class="linea"><span class="n">2</span><span>    <span class="k">let</span> botin = <span class="t">String</span>::from(<span class="c">"oro"</span>);</span></div><div class="linea"><span class="n">3</span><span>    <span class="k">let</span> maleta = botin;  <span class="co">// la llave cambia de mano</span></span></div><div class="linea actual"><span class="n">▶ 4</span><span>    <span class="m">println!</span>(<span class="c">"{</span><span class="err">botin</span><span class="c">}"</span>);</span></div><div class="linea"><span class="n">5</span><span>}</span></div></pre>
+      </div>
+
+      <div class="lamina">
+        <h2>Lámina de Ferrán</h2>
+        <svg viewBox="0 0 420 190" width="100%" role="img" aria-label="Paso 3: la llave de la taquilla 08 pasa de botin a maleta. botin queda con el gancho vacío.">
+          <defs>
+            <pattern class="rayado" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="var(--mem-movido)" stroke-width="2"/>
+            </pattern>
+          </defs>
+          <text x="0" y="14" fill="var(--texto-tenue)" font-size="14" font-family="Archivo">mostrador (pila)</text>
+          <rect x="0" y="24" width="190" height="150" rx="6" fill="none" stroke="var(--borde)" stroke-width="1.5"/>
+          <!-- botin: movido -->
+          <rect x="12" y="38" width="166" height="52" rx="4" fill="url(#RAYADO)" stroke="var(--mem-movido)" stroke-width="1.5"/>
+          <text x="22" y="60" fill="var(--texto)" font-size="16" font-family="Recursive" style="font-variation-settings:'MONO' 1">botin</text>
+          <text x="22" y="80" fill="var(--texto-tenue)" font-size="14" font-family="Archivo">gancho vacío: movido</text>
+          <!-- maleta: dueño -->
+          <rect x="12" y="104" width="166" height="56" rx="4" fill="none" stroke="var(--mem-dueno)" stroke-width="3"/>
+          <text x="22" y="126" fill="var(--texto)" font-size="16" font-family="Recursive" style="font-variation-settings:'MONO' 1">maleta</text>
+          <text x="22" y="148" fill="var(--texto-tenue)" font-size="14" font-family="Archivo">llave: taquilla 08</text>
+          <!-- llave -->
+          <g transform="translate(140 122)" stroke="var(--laton)" stroke-width="2.5" fill="none">
+            <circle cx="0" cy="0" r="7"/><line x1="7" y1="0" x2="26" y2="0"/><line x1="20" y1="0" x2="20" y2="6"/><line x1="25" y1="0" x2="25" y2="5"/>
+          </g>
+          <path d="M170 132 C 230 132, 240 96, 268 96" fill="none" stroke="var(--mem-dueno)" stroke-width="2" marker-end="url(#flecha)"/>
+          <text x="232" y="14" fill="var(--texto-tenue)" font-size="14" font-family="Archivo">consigna (montículo)</text>
+          <g font-family="Recursive" font-size="16" fill="var(--texto)" style="font-variation-settings:'MONO' 1">
+            <rect x="272" y="70" width="44" height="52" fill="none" stroke="var(--borde)"/>
+            <rect x="316" y="70" width="44" height="52" fill="none" stroke="var(--mem-dueno)" stroke-width="3"/>
+            <rect x="360" y="70" width="44" height="52" fill="none" stroke="var(--borde)"/>
+            <text x="280" y="62" fill="var(--texto-tenue)" font-size="13">07</text>
+            <text x="324" y="62" fill="var(--texto-tenue)" font-size="13">08</text>
+            <text x="368" y="62" fill="var(--texto-tenue)" font-size="13">09</text>
+            <text x="320" y="101">oro</text>
+          </g>
+        </svg>
+        <p class="lapiz">La taquilla 08 no se toca: solo cambia quién tiene la llave.</p>
+      </div>
+    </div>
+
+    <div class="abajo">
+      <div class="pregunta">
+        <h2>¿Compila este código?</h2>
+        <div class="opciones" role="radiogroup">
+          <div class="opcion"><span class="bola"></span>Sí, imprime «oro»</div>
+          <div class="opcion elegida"><span class="bola"></span>No: <code>botin</code> ya entregó su llave</div>
+          <div class="opcion"><span class="bola"></span>No: falta <code>mut</code></div>
+        </div>
+        <div class="botones">
+          <button class="boton principal">Probar combinación</button>
+          <button class="boton secundario">Pedir pista al Tuerto</button>
+        </div>
+      </div>
+      <div class="dialcaja">
+        <svg viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="Dial apuntando a la segunda opción">
+          <circle cx="70" cy="70" r="66" fill="var(--esmalte-alto)" stroke="var(--laton)" stroke-width="4"/>
+          <circle cx="70" cy="70" r="50" fill="var(--pizarra)" stroke="var(--borde)" stroke-width="1.5"/>
+          <g stroke="var(--texto-tenue)" stroke-width="2">
+            <line x1="70" y1="8" x2="70" y2="18"/><line x1="132" y1="70" x2="122" y2="70"/><line x1="70" y1="132" x2="70" y2="122"/><line x1="8" y1="70" x2="18" y2="70"/>
+          </g>
+          <g transform="rotate(90 70 70)">
+            <line x1="70" y1="70" x2="70" y2="28" stroke="var(--laton)" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <circle cx="70" cy="70" r="10" fill="var(--laton)"/>
+        </svg>
+        <div class="ruedas">
+          <svg viewBox="0 0 150 34" width="150" height="34" aria-hidden="true">
+            <g stroke-width="2.5" fill="none">
+              <circle cx="17" cy="17" r="13" stroke="var(--laton)"/><rect x="14" y="2" width="6" height="7" fill="var(--laton)"/>
+              <circle cx="55" cy="17" r="13" stroke="var(--laton)"/><rect x="52" y="2" width="6" height="7" fill="var(--laton)"/>
+              <circle cx="93" cy="17" r="13" stroke="var(--borde)"/>
+              <circle cx="131" cy="17" r="13" stroke="var(--borde)"/>
+            </g>
+          </svg>
+          <div>Ruedas alineadas: 2 de 4</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ficha" role="status">
+      <div class="tit"><h3><span class="x">✕</span> No compila: usas <code>botin</code> después de entregar su llave</h3><span class="art">Artículo E0382</span></div>
+      <p>En la línea 3 la llave pasó a <code>maleta</code>. Para seguir usando <code>botin</code>, préstalo con <code>&amp;botin</code> o encarga un duplicado con <code>botin.clone()</code>.</p>
+    </div>
+  </section>
+</template>
+
+<div id="noche" data-modo="noche"></div>
+<div id="dia" data-modo="dia"></div>
+
+<script>
+  // Copia la plantilla en los dos modos y da a cada uno su propio patrón de rayado.
+  const svgNS = "http://www.w3.org/2000/svg";
+  for (const [id, rotulo] of [["noche", "Modo noche: esmalte de noche"], ["dia", "Modo día: esmalte de oficina"]]) {
+    const copia = document.getElementById("plantilla").content.cloneNode(true);
+    copia.querySelector(".rotulo").textContent = rotulo;
+    const patron = copia.querySelector("pattern.rayado");
+    patron.id = "rayado-" + id;
+    copia.querySelector('rect[fill="url(#RAYADO)"]').setAttribute("fill", "url(#rayado-" + id + ")");
+    const defs = copia.querySelector("defs");
+    const marcador = document.createElementNS(svgNS, "marker");
+    marcador.setAttribute("id", "flecha-" + id);
+    marcador.setAttribute("viewBox", "0 0 10 10"); marcador.setAttribute("refX", "8"); marcador.setAttribute("refY", "5");
+    marcador.setAttribute("markerWidth", "7"); marcador.setAttribute("markerHeight", "7"); marcador.setAttribute("orient", "auto");
+    const punta = document.createElementNS(svgNS, "path");
+    punta.setAttribute("d", "M0 0 L10 5 L0 10 z"); punta.setAttribute("fill", "var(--mem-dueno)");
+    marcador.appendChild(punta); defs.appendChild(marcador);
+    copia.querySelector('path[marker-end]').setAttribute("marker-end", "url(#flecha-" + id + ")");
+    document.getElementById(id).appendChild(copia);
+  }
+</script>
+</body>
+</html>

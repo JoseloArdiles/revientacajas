@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquetas de Revientacajas</title>
+<script src="estilos/tema.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Besley:ital,wght@0,400..900;1,400..900&family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&family=Atkinson+Hyperlegible+Next:wght@200..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos/herrumbre.css">
+<style>
+  .doc { max-width: 1180px; margin: 0 auto; padding: var(--esp-5) var(--esp-7) var(--esp-8); }
+  .intro { display: grid; gap: var(--esp-3); margin: var(--esp-6) 0 var(--esp-7); max-width: 66ch; }
+  .intro p { color: var(--texto-tenue); }
+  .intro strong { color: var(--texto); }
+  .recorrido { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--esp-7); counter-reset: paso; }
+  .recorrido > li { display: grid; grid-template-columns: 56px minmax(0, 5fr) minmax(0, 6fr); gap: var(--esp-5); align-items: start; counter-increment: paso; }
+  .recorrido > li::before {
+    content: counter(paso); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+    font-family: var(--fuente-titulos); font-weight: 700; font-size: 1.375rem; color: var(--sobre-laton); background: var(--laton);
+  }
+  .recorrido h2 { font-family: var(--fuente-titulos); font-weight: 700; font-size: 1.75rem; line-height: 1.2; }
+  .recorrido h2 a { color: var(--texto); text-decoration: none; }
+  .recorrido h2 a:hover { text-decoration: underline; text-decoration-color: var(--laton); }
+  .recorrido .que { margin-top: var(--esp-2); max-width: 52ch; }
+  .recorrido .variantes { margin-top: var(--esp-3); display: flex; flex-wrap: wrap; gap: var(--esp-2) var(--esp-4); font-size: 1rem; }
+  .miniatura { display: block; border-radius: var(--radio-ventanilla); overflow: hidden; background: var(--pizarra); box-shadow: var(--grabado); padding: 6px; }
+  .miniatura img { border-radius: 8px; width: 100%; height: auto; aspect-ratio: 1440 / 900; object-fit: cover; object-position: top; }
+  :root[data-tema="noche"] .solo-dia, :root[data-tema="dia"] .solo-noche { display: none; }
+  .pie { margin-top: var(--esp-8); color: var(--texto-tenue); font-size: 1rem; display: grid; gap: var(--esp-2); max-width: 70ch; }
+  @media (max-width: 900px) {
+    .doc { padding: var(--esp-4); }
+    .recorrido > li { grid-template-columns: 48px minmax(0, 1fr); }
+    .miniatura { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<header class="cabecera" style="padding-inline: 0; max-width: 1180px; margin: 0 auto; padding: var(--esp-5) var(--esp-7) 0">
+  <div class="placa"><h1>Maquetas de Revientacajas</h1><p>Alta fidelidad, «Esmalte y pan de oro»</p></div>
+  <div class="conmutador-tema" role="radiogroup" aria-label="Modo de color" data-conmutador-tema>
+    <label><input type="radio" name="tema" value="noche"><svg class="icono" aria-hidden="true"><use href="#i-luna"/></svg>Noche</label>
+    <label><input type="radio" name="tema" value="dia"><svg class="icono" aria-hidden="true"><use href="#i-sol"/></svg>Día</label>
+  </div>
+</header>
+<main class="doc">
+  <section class="intro">
+    <p><strong>Seis pantallas en el orden en que las recorre quien juega.</strong> Son HTML y CSS con un poco de JavaScript, sin frameworks. Usan los tokens de la dirección creativa tal cual y cambian de noche a día con el conmutador de arriba, que empieza siguiendo a tu sistema.</p>
+    <p>El documento que las explica es <code>docs/plan/secciones/maquetas.md</code>. Las capturas están en <code>capturas/</code> y se rehacen con <code>python herramientas/capturar.py</code>.</p>
+  </section>
+
+  <ol class="recorrido" role="list">
+    <li>
+      <div><h2><a href="portada.html">Portada</a></h2>
+        <p class="que">La puerta de la cámara con sus 15 pestillos. El dial gira para señalar la opción del menú que tiene el foco.</p>
+        <p class="variantes"><a href="portada.html?apunta=3">Con el dial en «Insignias»</a></p></div>
+      <a class="miniatura" href="portada.html" aria-hidden="true" tabindex="-1"><img class="solo-noche" src="capturas/portada-noche.png" alt=""><img class="solo-dia" src="capturas/portada-dia.png" alt=""></a>
+    </li>
+    <li>
+      <div><h2><a href="plano.html">Plano de la Línea 1</a></h2>
+        <p class="que">Las 17 paradas del tranvía (prólogo, 15 distritos y el Banco Central), sus estados y la barra de pestillos.</p>
+        <p class="variantes"><a href="plano.html?partida=hotel">Partida más avanzada: con una parada disponible</a></p></div>
+      <a class="miniatura" href="plano.html" aria-hidden="true" tabindex="-1"><img class="solo-noche" src="capturas/plano-noche.png" alt=""><img class="solo-dia" src="capturas/plano-dia.png" alt=""></a>
+    </li>
+    <li>
+      <div><h2><a href="reto-compila.html">Reto «¿compila?»</a></h2>
+        <p class="que">El dial con dos sectores, las ruedas de la caja y, al fallar, la ficha del Escribano con el error E0382 real anotado parte por parte.</p>
+        <p class="variantes"><a href="reto-compila.html?estado=fallo">Después de fallar</a><a href="reto-compila.html?estado=acierto">Después de acertar</a></p></div>
+      <a class="miniatura" href="reto-compila.html?estado=fallo" aria-hidden="true" tabindex="-1"><img class="solo-noche" src="capturas/reto-fallo-noche.png" alt=""><img class="solo-dia" src="capturas/reto-fallo-dia.png" alt=""></a>
+    </li>
+    <li>
+      <div><h2><a href="lamina-ownership.html">Lámina: entregar la llave</a></h2>
+        <p class="que">Un <code>String</code> que se mueve a una función, paso a paso con la manivela: taquilla, llave patentada y bandejas.</p>
+        <p class="variantes"><a href="lamina-ownership.html?paso=2">Paso 3: la llave cambia de mano</a><a href="lamina-ownership.html?paso=4">Paso 5: la taquilla se vacía</a><a href="lamina-ownership.html?mov=reducido">Con movimiento reducido</a></p></div>
+      <a class="miniatura" href="lamina-ownership.html?paso=2" aria-hidden="true" tabindex="-1"><img class="solo-noche" src="capturas/lamina-noche.png" alt=""><img class="solo-dia" src="capturas/lamina-dia.png" alt=""></a>
+    </li>
+    <li>
+      <div><h2><a href="logros.html">Insignias</a></h2>
+        <p class="que">El estuche de terciopelo: insignias esmaltadas, huecos con silueta, secretas y barras de progreso por metal.</p>
+        <p class="variantes"><a href="logros.html?sel=lector">Una insignia a medias</a><a href="logros.html?sel=secreta">Una secreta</a></p></div>
+      <a class="miniatura" href="logros.html" aria-hidden="true" tabindex="-1"><img class="solo-noche" src="capturas/logros-noche.png" alt=""><img class="solo-dia" src="capturas/logros-dia.png" alt=""></a>
+    </li>
+    <li>
+      <div><h2><a href="ajustes.html">Ajustes</a></h2>
+        <p class="que">Aspecto, lectura, movimiento, sonido, juego y tus datos, con controles reales que se aplican al momento.</p>
+        <p class="variantes"><a href="ajustes.html#datos">Tus datos y borrar el progreso</a></p></div>
+      <a class="miniatura" href="ajustes.html" aria-hidden="true" tabindex="-1"><img class="solo-noche" src="capturas/ajustes-noche.png" alt=""><img class="solo-dia" src="capturas/ajustes-dia.png" alt=""></a>
+    </li>
+  </ol>
+
+  <section class="pie">
+    <p>Parámetros útiles para revisar: <code>?tema=noche</code> o <code>?tema=dia</code> fuerzan el modo sin guardarlo; <code>?mov=reducido</code> o <code>?mov=ninguno</code> fuerzan el movimiento.</p>
+    <p>Recursos: los renders de la caja fuerte salen de <code>secciones/muestras/</code> (Blender 5.2, EEVEE). La puerta de la cámara, el dial, las insignias y las láminas son SVG.</p>
+  </section>
+</main>
+</body>
+</html>
