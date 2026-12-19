@@ -22,8 +22,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Instalar Rust (versión de rust-toolchain.toml)
-        run: rustup toolchain install
+      - name: Instalar Rust (versión de rust-toolchain.toml) y rustfmt
+        # rustfmt: la validación del contenido comprueba el formato del código de los retos.
+        run: |
+          rustup toolchain install
+          rustup component add rustfmt
       - uses: Swatinem/rust-cache@v2
       - name: El juego de terminal sigue compilando con cargo build en la raíz
         run: cargo build --locked
