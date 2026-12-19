@@ -65,3 +65,27 @@ ingress:
 - El servicio `ttyd` que trae Ubuntu (que ofrece un inicio de sesión del sistema) está desactivado y bloqueado (`systemctl mask ttyd`).
 - El juego corre con el usuario `juego`, sin shell, con el sistema de archivos en solo lectura y límites de memoria y procesos.
 - Las credenciales del túnel (`/etc/cloudflared/*.json` y `/root/.cloudflared/cert.pem`) están solo en el servidor. Nunca las subas a GitHub.
+
+## Foto de partida del dominio (18-12-2026)
+
+Estado antes de mudar el modo de terminal a `revientacajas-terminal` y publicar la web en
+`revientacajas.joseardiles.online` (tarea FP14 del plan; plan maestro 6.11.5, fase 0). Se tomó solo
+leyendo, sin cambiar nada. La copia completa, con los registros DNS y el `config.yml`, está fuera del
+repositorio, en tu carpeta privada `Documentos\revientacajas-privado\`.
+
+- **Servidor:** Ubuntu 24.04.5, `cloudflared` 2026.12.0, ttyd 1.7.4. El túnel tiene una sola regla:
+  `revientacajas.joseardiles.online` → `http://localhost:7681`, y el resto → 404.
+- **DNS:** `revientacajas` es el registro del túnel, con proxy. Hay 6 registros en total.
+- **Zona (plan Free):**
+  - SSL Full, TLS 1.3 activado y TLS mínimo 1.0.
+  - **Always Use HTTPS apagado** y **HSTS apagado**.
+  - Bot Fight Mode, Rocket Loader y Always Online apagados.
+  - **Email Address Obfuscation encendido**.
+  - **La inyección automática de Web Analytics está encendida**.
+- **`workers.dev`:** la cuenta todavía no tiene subdominio. Se crea solo la primera vez que se abre
+  «Workers & Pages».
+- **Menos tráfico:** de 11 a 23 UTC (6:00 a 18:00 en Lima), según solo 3 días de datos y casi todos
+  de pruebas propias. Hay que repetir la medida antes del cambio de dominio.
+
+Antes de publicar la web hay que apagar Email Address Obfuscation y la inyección de Web Analytics
+para ese nombre (plan 6.11.5 y 6.11.6).
