@@ -1,0 +1,49 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.54"
+tipo = "senalar"
+titulo = "¿Dónde entrega la llave?"
+nivel = "N1"
+conceptos = ["C05.5", "C05.7"]
+estado = "borrador"
+enunciado = "Este programa compila. Piensa como el Escribano y sigue la llave de `carga`:"
+codigo = '''
+fn guardar(bulto: String) {
+    println!("Guardado: {bulto}");
+}
+
+fn main() {
+    let carga = String::from("cacao");
+    let copia = carga.clone();
+    guardar(carga);
+    println!("Queda la copia: {copia}");
+}
+'''
+libro = "4.1"
+explicacion = """
+En la línea 8, `guardar(carga)` **entrega la llave** al parámetro `bulto`: desde ahí `carga` ya no
+se puede usar. La línea 7 no entrega nada: `clone()` encarga una taquilla gemela con su propia
+llave, y por eso `copia` sigue sirviendo en la línea 9.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué pasa con la llave cuando una función pide un `String` y le pasas la variable tal cual?" },
+    { herramienta = "rayos_x", texto = "Compara las líneas 7 y 8: ¿en cuál se queda `carga` sin llave?", lineas = [7, 8] },
+    { herramienta = "chuleta", texto = "Parecido: si `medir` pide un `String`, en `medir(texto)` la llave de `texto` pasa al parámetro en esa misma línea." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Guardado: cacao
+Queda la copia: cacao
+'''
+
+[senalar]
+pregunta = "Toca la línea en la que `carga` entrega su llave."
+lineas = [8]
+
+[porque]
+razones = [
+    { texto = "Pasar un `String` a una función entrega la llave a su parámetro", correcta = true },
+    { texto = "`clone()` entrega la llave y se queda una copia", malentendido = "clonar-mueve" },
+    { texto = "La llave se entrega al imprimir con `println!`", malentendido = "imprimir-consume" },
+]

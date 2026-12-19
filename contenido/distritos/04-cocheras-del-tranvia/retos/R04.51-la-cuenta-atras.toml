@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.51"
+tipo = "ordenar"
+titulo = "La cuenta atrás de la Línea 1"
+nivel = "N2"
+conceptos = ["C04.5", "C01.4"]
+estado = "borrador"
+enunciado = "Ordena las líneas para que el tranvía anuncie 3, 2 y 1, y después el final de línea. Sobran dos:"
+codigo = '''
+fn main() {
+    let linea = "Línea 1";
+    let mut paradas = 3;
+    while paradas > 0 {
+        println!("{linea}: quedan {paradas}");
+        paradas -= 1;
+    }
+    println!("{linea}: fin");
+}
+'''
+libro = "3.5"
+explicacion = """
+El `while` repite mientras la condición sea verdad. Dentro, primero se anuncia y después se
+descuenta: al revés, diría 2, 1 y 0. Las dos primeras líneas no dependen una de otra.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué tiene que existir antes de que el bucle pregunte por `paradas`?" },
+    { herramienta = "rayos_x", texto = "Dentro del bucle hay dos líneas: ¿se anuncia antes o después de descontar?", lineas = [5, 6] },
+    { herramienta = "chuleta", texto = "Un contador parecido: `let mut vuelta = 1;`, después `while vuelta <= 2 {`, se imprime y por último `vuelta += 1;`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Línea 1: quedan 3
+Línea 1: quedan 2
+Línea 1: quedan 1
+Línea 1: fin
+'''
+
+[ordenar]
+fijas = [1, 9]
+libres = [[2, 3]]
+
+[[ordenar.trampas]]
+texto = "let paradas = 3;"
+sustituye = 3
+malentendido = "cambiar-sin-mut"
+feedback = "`paradas` cambia en cada vuelta, así que su casillero necesita tapa: `let mut`."
+resultado = "no_compila"
+errores = [{ codigo = "E0384", linea = 6 }]
+
+[[ordenar.trampas]]
+texto = "while paradas >= 0 {"
+sustituye = 4
+malentendido = "condicion-incluye-el-limite"
+feedback = "Con `>=` el bucle también entra cuando quedan 0 y el tranvía anunciaría «quedan 0»."
+resultado = "compila"
+salida = '''
+Línea 1: quedan 3
+Línea 1: quedan 2
+Línea 1: quedan 1
+Línea 1: quedan 0
+Línea 1: fin
+'''

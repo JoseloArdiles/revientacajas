@@ -1,0 +1,28 @@
+# Configuración de Taplo: la usan la extensión Even Better TOML de VS Code y la CLI `taplo`.
+# Asocia cada TOML del contenido con su esquema JSON, que genera `cargo xtask esquema` (plan 6.6.9).
+# Así VS Code autocompleta los campos de un reto y marca en rojo los mal escritos mientras escribes.
+#
+# En Windows, Taplo 0.10 no aplica estas reglas: compara los patrones (que quedan como `C:\...`) con
+# la ruta de la URL del archivo (`/C:/...`). Por eso cada TOML del contenido empieza además por la
+# directiva `#:schema <ruta al esquema>`, que funciona en todos los sistemas y que
+# `cargo xtask contenido` exige. En Linux y macOS estas reglas deberían bastar (no se ha probado).
+
+[[rule]]
+name = "retos"
+include = [
+    "contenido/distritos/*/retos/*.toml",
+    "xtask/tests/mal-etiquetados/distritos/*/retos/*.toml",
+]
+
+[rule.schema]
+path = "contenido/esquema/reto.schema.json"
+
+[[rule]]
+name = "distritos"
+include = [
+    "contenido/distritos/*/distrito.toml",
+    "xtask/tests/mal-etiquetados/distritos/*/distrito.toml",
+]
+
+[rule.schema]
+path = "contenido/esquema/distrito.schema.json"

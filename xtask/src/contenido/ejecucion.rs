@@ -1,0 +1,383 @@
+//! Compilar y ejecutar un programa de un reto con el `rustc` real (plan 6.8.3).
+//!
+//! - **En el taller** (`wasm32-wasip1` + wasmtime, con el código del crate `taller`): es lo que verá
+//!   el jugador de escritorio, con los mismos límites. De aquí salen los diagnósticos y la salida.
+//! - **En nativo**, tres veces: es lo que verá el jugador en su terminal con `cargo run`. Sirve para
+//!   comprobar que la salida no cambia entre ejecuciones (un `HashMap` recorrido en orden) y que el
+//!   taller imprime lo mismo que la terminal. En el taller el azar está fijado, así que repetir allí
+//!   no demostraría nada.
+
+use std::io::{Read, Write};
+use std::path::{Path, PathBuf};
+use std::process::{Command, Stdio};
+use std::time::{Duration, Instant};
+
+use serde::{Deserialize, Serialize};
+use taller::ejecutar::Ejecutor;
+use taller::{Diagnostico, FinPrograma, Rustc};
+
+/// Topes de la ejecución nativa (6.8.3): 5 s y 64 KB de salida.
+const TIEMPO_NATIVO: Duration = Duration::from_secs(5);
+const SALIDA_MAXIMA: usize = 64 * 1024;
+/// Cuántas veces se ejecuta en nativo para comprobar que es determinista.
+pub const EJECUCIONES_NATIVAS: usize = 3;
+
+/// Lo necesario para compilar y ejecutar: el `rustc` fijado, wasmtime y `rustfmt`.
+pub struct Entorno {
+    pub rustc: Rustc,
+    pub ejecutor: Ejecutor,
+    pub rustfmt: Option<PathBuf>,
+}
+
+/// Un diagnóstico de `rustc` listo para guardar: sin rutas de este equipo.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Diag {
+    pub nivel: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub codigo: Option<String>,
+    pub mensaje: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub linea: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub columna: Option<u32>,
+    /// El mensaje tal cual lo imprime `rustc` en la terminal.
+    pub texto: String,
+}
+
+impl Diag {
+    /// El código para comparar con lo declarado: el de `rustc`, o `sintaxis` si no tiene.
+    pub fn codigo_o_sintaxis(&self) -> String {
+        self.codigo
+            .clone()
+            .unwrap_or_else(|| "sintaxis".to_string())
+    }
+
+    pub fn es_error(&self) -> bool {
+        self.nivel == "error"
+    }
+
+    pub fn es_aviso(&self) -> bool {
+        self.nivel == "warning"
+    }
+}
+
+/// Lo que pasó de verdad con un programa.
+#[derive(Debug, Clone)]
+pub struct Hecho {
+    pub compila: bool,
+    pub diagnosticos: Vec<Diag>,
+    /// La ejecución en el taller, si compiló y hacía falta ejecutarlo.
+    pub taller: Option<Corrida>,
+    /// Las ejecuciones nativas, si hacían falta.
+    pub nativo: Vec<Corrida>,
+    /// Si no se pudo ni intentar (no arranca `rustc`, falla el enlazador nativo...).
+    pub fallo: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Corrida {
+    pub salida: String,
+    pub fin: FinPrograma,
+}
+
+/// Qué hay que hacer con un programa.
+#[derive(Debug, Clone, Copy)]
+pub struct Encargo {
+    pub ejecutar: bool,
+    pub nativo: bool,
+}
+
+/// Compila el programa en el taller y, si hace falta, lo ejecuta allí y en nativo.
+pub fn compilar_y_ejecutar(
+    entorno: &Entorno,
+    codigo: &str,
+    entrada: &str,
+    argumentos: &[String],
+    encargo: Encargo,
+) -> Hecho {
+    let compilado = match taller::compilar::compilar(&entorno.rustc, codigo) {
+        Ok(compilado) => compilado,
+        Err(error) => return Hecho::fallido(error),
+    };
+    let diagnosticos: Vec<Diag> = compilado.diagnosticos.iter().map(normalizar).collect();
+    let mut hecho = Hecho {
+        compila: compilado.compila,
+        diagnosticos,
+        taller: None,
+        nativo: Vec::new(),
+        fallo: None,
+    };
+    if !compilado.compila || !encargo.ejecutar {
+        return hecho;
+    }
+    let modulo = match entorno.ejecutor.cargar(&compilado.wasm) {
+        Ok(modulo) => modulo,
+        Err(error) => {
+            hecho.fallo = Some(error);
+            return hecho;
+        }
+    };
+    let ejecucion = entorno
+        .ejecutor
+        .ejecutar_programa(&modulo, entrada, argumentos);
+    let termino = matches!(
+        ejecucion.fin,
+        FinPrograma::Termina | FinPrograma::Codigo { .. } | FinPrograma::Panico { .. }
+    );
+    hecho.taller = Some(Corrida {
+        salida: ejecucion.salida,
+        fin: ejecucion.fin,
+    });
+    // Si en el taller no terminó (bucle sin fin, pila...), en nativo tampoco: no se espera 5 s.
+    if encargo.nativo && termino {
+        match ejecutar_nativo(&entorno.rustc, codigo, entrada, argumentos) {
+            Ok(corridas) => hecho.nativo = corridas,
+            Err(error) => hecho.fallo = Some(error),
+        }
+    }
+    hecho
+}
+
+impl Hecho {
+    fn fallido(error: String) -> Hecho {
+        Hecho {
+            compila: false,
+            diagnosticos: Vec::new(),
+            taller: None,
+            nativo: Vec::new(),
+            fallo: Some(error),
+        }
+    }
+}
+
+/// Quita del texto de `rustc` lo que depende del equipo: las rutas de la biblioteca estándar
+/// (`/rustc/<hash>/library/...` o la carpeta de `rust-src`) y las barras de Windows (6.8.5).
+pub fn normalizar(d: &Diagnostico) -> Diag {
+    Diag {
+        nivel: d.nivel.clone(),
+        codigo: d.codigo.clone(),
+        mensaje: d.mensaje.clone(),
+        linea: d.linea,
+        columna: d.columna,
+        texto: normalizar_texto(&d.texto),
+    }
+}
+
+pub fn normalizar_texto(texto: &str) -> String {
+    let biblioteca = regex::Regex::new(
+        r"(?:/rustc/[0-9a-f]+/|[A-Za-z]:[\\/][^ \n]*?[\\/]rustlib[\\/]src[\\/]rust[\\/]|/[^ \n]*?/rustlib/src/rust/)library[\\/]([^ \n:]*)",
+    )
+    .expect("patrón válido");
+    let texto = biblioteca.replace_all(texto, |c: &regex::Captures| {
+        format!("<biblioteca estándar de Rust>/{}", c[1].replace('\\', "/"))
+    });
+    texto.trim_end().to_string()
+}
+
+/// Compila en nativo (`rustc` para este equipo) y ejecuta tres veces con 5 s de tope.
+fn ejecutar_nativo(
+    rustc: &Rustc,
+    codigo: &str,
+    entrada: &str,
+    argumentos: &[String],
+) -> Result<Vec<Corrida>, String> {
+    let carpeta = tempfile::Builder::new()
+        .prefix("revientacajas-contenido-")
+        .tempdir()
+        .map_err(|e| format!("no se pudo crear la carpeta temporal: {e}"))?;
+    std::fs::create_dir(carpeta.path().join("src")).map_err(|e| e.to_string())?;
+    std::fs::write(carpeta.path().join("src/main.rs"), codigo).map_err(|e| e.to_string())?;
+    let ejecutable = carpeta
+        .path()
+        .join(format!("golpe{}", std::env::consts::EXE_SUFFIX));
+    let salida = Command::new(&rustc.ruta)
+        .current_dir(carpeta.path())
+        .args([
+            "--edition",
+            "2024",
+            "--crate-name",
+            "golpe",
+            "--crate-type",
+            "bin",
+            "--error-format=json",
+            "--color",
+            "never",
+            "-C",
+            "debug-assertions=on",
+            "-C",
+            "overflow-checks=on",
+            "src/main.rs",
+            "-o",
+        ])
+        .arg(&ejecutable)
+        .env_remove("RUSTC_BOOTSTRAP")
+        .output()
+        .map_err(|e| format!("no se pudo lanzar rustc en nativo: {e}"))?;
+    if !salida.status.success() {
+        return Err(format!(
+            "compila en el taller (wasm32-wasip1) pero no en nativo. ¿Falta el enlazador (Visual Studio Build Tools en Windows, cc en Linux)? {}",
+            String::from_utf8_lossy(&salida.stderr)
+                .lines()
+                .filter_map(|l| serde_json::from_str::<serde_json::Value>(l).ok())
+                .filter_map(|v| v.get("message").and_then(|m| m.as_str()).map(String::from))
+                .collect::<Vec<_>>()
+                .join(" / ")
+        ));
+    }
+    (0..EJECUCIONES_NATIVAS)
+        .map(|_| una_ejecucion(&ejecutable, carpeta.path(), entrada, argumentos))
+        .collect()
+}
+
+fn una_ejecucion(
+    ejecutable: &Path,
+    carpeta: &Path,
+    entrada: &str,
+    argumentos: &[String],
+) -> Result<Corrida, String> {
+    let mut hijo = Command::new(ejecutable)
+        .current_dir(carpeta)
+        .args(argumentos)
+        .env_remove("RUST_BACKTRACE")
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .map_err(|e| format!("no se pudo ejecutar el programa nativo: {e}"))?;
+    if let Some(mut stdin) = hijo.stdin.take() {
+        let _ = stdin.write_all(entrada.as_bytes());
+    }
+    let leer_hasta = |mut tuberia: Box<dyn Read + Send>| {
+        std::thread::spawn(move || {
+            let mut datos = Vec::new();
+            let mut trozo = [0u8; 8192];
+            // Se sigue leyendo aunque se pase del tope, sin guardar, para que el programa no se
+            // quede bloqueado escribiendo en una tubería llena.
+            while let Ok(n) = tuberia.read(&mut trozo) {
+                if n == 0 {
+                    break;
+                }
+                if datos.len() <= SALIDA_MAXIMA {
+                    datos.extend_from_slice(&trozo[..n]);
+                }
+            }
+            datos
+        })
+    };
+    let lector_salida = leer_hasta(Box::new(hijo.stdout.take().expect("stdout con tubería")));
+    let lector_errores = leer_hasta(Box::new(hijo.stderr.take().expect("stderr con tubería")));
+    let inicio = Instant::now();
+    let estado = loop {
+        if let Some(estado) = hijo.try_wait().map_err(|e| e.to_string())? {
+            break Some(estado);
+        }
+        if inicio.elapsed() > TIEMPO_NATIVO {
+            let _ = hijo.kill();
+            let _ = hijo.wait();
+            break None;
+        }
+        std::thread::sleep(Duration::from_millis(5));
+    };
+    let salida = lector_salida.join().unwrap_or_default();
+    let errores = String::from_utf8_lossy(&lector_errores.join().unwrap_or_default()).into_owned();
+    let llena = salida.len() > SALIDA_MAXIMA;
+    let salida = String::from_utf8_lossy(&salida[..salida.len().min(SALIDA_MAXIMA)]).into_owned();
+    let fin = match estado {
+        None => FinPrograma::SinTiempo,
+        Some(_) if llena => FinPrograma::SalidaDemasiadoLarga,
+        Some(estado) if estado.success() => FinPrograma::Termina,
+        Some(estado) => {
+            if errores.contains("has overflowed its stack") {
+                FinPrograma::PilaAgotada
+            } else if errores.contains("memory allocation of") {
+                FinPrograma::SinMemoria
+            } else if let Some((mensaje, linea)) = panico_nativo(&errores) {
+                FinPrograma::Panico { mensaje, linea }
+            } else {
+                FinPrograma::Codigo {
+                    codigo: estado.code().unwrap_or(-1),
+                }
+            }
+        }
+    };
+    Ok(Corrida { salida, fin })
+}
+
+/// `thread 'main' (16456) panicked at src/main.rs:5:18:\nmensaje` → (mensaje, línea). El número
+/// del hilo cambia en cada ejecución y no se guarda (6.7.2).
+pub fn panico_nativo(errores: &str) -> Option<(String, Option<u32>)> {
+    let inicio = errores.find("panicked at ")?;
+    let tras = &errores[inicio + "panicked at ".len()..];
+    let (lugar, resto) = tras.split_once('\n').unwrap_or((tras, ""));
+    let linea = lugar
+        .trim_end_matches(':')
+        .rsplit(':')
+        .nth(1)
+        .and_then(|l| l.parse().ok());
+    let mensaje = resto
+        .lines()
+        .take_while(|l| !l.starts_with("note: run with `RUST_BACKTRACE"))
+        .collect::<Vec<_>>()
+        .join("\n");
+    Some((mensaje.trim().to_string(), linea))
+}
+
+/// Pasa el código por `rustfmt` con `max_width = 72` y edición 2024 (6.6.3). Devuelve el código
+/// formateado; si coincide con el original, el formato es correcto.
+pub fn formatear(rustfmt: &Path, codigo: &str) -> Result<String, String> {
+    let mut hijo = Command::new(rustfmt)
+        .args([
+            "--edition",
+            "2024",
+            "--config",
+            "max_width=72",
+            "--emit",
+            "stdout",
+        ])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .map_err(|e| format!("no se pudo lanzar rustfmt: {e}"))?;
+    hijo.stdin
+        .take()
+        .expect("stdin con tubería")
+        .write_all(codigo.as_bytes())
+        .map_err(|e| e.to_string())?;
+    let salida = hijo.wait_with_output().map_err(|e| e.to_string())?;
+    if !salida.status.success() {
+        return Err(String::from_utf8_lossy(&salida.stderr).trim().to_string());
+    }
+    Ok(String::from_utf8_lossy(&salida.stdout).into_owned())
+}
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+
+    #[test]
+    fn normaliza_las_rutas_de_la_biblioteca() {
+        let texto = "note: required by a bound\n  --> /rustc/0ef1bc386/library/core/src/str/mod.rs:2776:4\n  --> C:\\Users\\x\\.rustup\\toolchains\\1.100.0\\lib\\rustlib\\src\\rust\\library\\core\\src\\str\\mod.rs:1:1";
+        let limpio = normalizar_texto(texto);
+        assert!(
+            limpio.contains("--> <biblioteca estándar de Rust>/core/src/str/mod.rs:2776:4"),
+            "{limpio}"
+        );
+        assert!(
+            limpio.contains("--> <biblioteca estándar de Rust>/core/src/str/mod.rs:1:1"),
+            "{limpio}"
+        );
+    }
+
+    #[test]
+    fn lee_un_panico_nativo_sin_el_numero_de_hilo() {
+        let errores = "thread 'main' (16456) panicked at src/main.rs:5:18:\nindex out of bounds: the len is 3 but the index is 3\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n";
+        assert_eq!(
+            panico_nativo(errores),
+            Some((
+                "index out of bounds: the len is 3 but the index is 3".to_string(),
+                Some(5)
+            ))
+        );
+    }
+}

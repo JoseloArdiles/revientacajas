@@ -1,0 +1,7 @@
+#:schema ../../esquema/distrito.schema.json
+# Versión mínima del spike S5: solo los campos que necesita la validación de los retos.
+# Las cajas, las ranuras, el plan del Jefe y el pestillo llegan con XT02 (plan 6.6.4).
+id = "04-cocheras-del-tranvia"
+parada = 4
+nombre = "Cocheras del Tranvía"
+capitulos_temario = [4]

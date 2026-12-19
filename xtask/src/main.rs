@@ -5,6 +5,9 @@
 //!   enseña cuánto pesa.
 //! - `cargo xtask medir`: compila el WASM de publicación con y sin la superficie completa y
 //!   compara su peso comprimido con el presupuesto (200 KB con brotli).
+//! - `cargo xtask contenido [--verificar]`: valida `contenido/` y lo compila a JSON; con
+//!   `--verificar`, contrasta cada reto con el `rustc` real (plan 6.8). Ver `xtask::contenido`.
+//! - `cargo xtask esquema`: genera el esquema JSON de los retos en `contenido/esquema/`.
 
 use std::env;
 use std::fs;
@@ -12,6 +15,8 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 use std::time::Instant;
+
+mod orden_contenido;
 
 /// Presupuesto del WASM de la web comprimido con brotli (plan 6.12.1, criterio de S1).
 const PRESUPUESTO_BROTLI: u64 = 200 * 1024;
@@ -25,9 +30,15 @@ fn main() -> ExitCode {
             orden_wasm(desarrollo, completa).map(|_| ())
         }
         Some("medir") => orden_medir(),
+        Some("contenido") => orden_contenido::ejecutar(&argumentos[1..], &raiz()),
+        Some("esquema") => orden_contenido::esquema(&raiz()),
         _ => {
             eprintln!("Uso: cargo xtask wasm [--desarrollo] [--superficie-completa]");
             eprintln!("     cargo xtask medir");
+            eprintln!(
+                "     cargo xtask contenido [--verificar] [--aceptar] [--hilos N] [--raiz CARPETA] [--sin-instantaneas]"
+            );
+            eprintln!("     cargo xtask esquema");
             return ExitCode::from(2);
         }
     };

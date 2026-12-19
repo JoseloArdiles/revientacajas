@@ -3,3 +3,5 @@ node_modules/
 build/
 # Lo genera `cargo xtask wasm` desde Rust: no se edita a mano ni se versiona.
 src/lib/nucleo/generado/
+# Lo genera `cargo xtask contenido` desde contenido/: no se edita a mano ni se versiona.
+static/contenido/

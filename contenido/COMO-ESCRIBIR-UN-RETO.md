@@ -1,0 +1,215 @@
+# Cómo escribir tu primer reto
+
+Esta guía es el peldaño 1: escribir **un** reto «¿Compila?» o «¿Qué imprime?» de principio a fin,
+validarlo y verificarlo con el `rustc` de verdad. Lo que manda es el plan maestro (6.6 a 6.8);
+aquí está lo justo para empezar.
+
+## Tu reto ya tiene sitio
+
+- **Identificador reservado:** `R05.60`. Nadie más lo usa.
+- **Distrito:** El Puerto, parada 5. Los conceptos de este capítulo van de `C05.1` a `C05.9`:
+  pila y montículo, `String` frente a `"..."`, las tres reglas de la propiedad, mover al asignar,
+  mover al pasar a una función, tipos `Copy`, `.clone()`, liberación al final del ámbito y
+  devolver la propiedad (la lista completa está en `docs/plan/secciones/pedagogia-temario.md`).
+- **Archivo:** `contenido/distritos/05-el-puerto/retos/R05.60-un-nombre-sin-tildes.toml`. El nombre
+  empieza por el identificador, sigue un guion y un nombre corto en minúsculas, sin tildes ni eñes.
+
+Antes de empezar, en VS Code instala la extensión **Even Better TOML**. La primera línea de cada
+reto, `#:schema ../../../esquema/reto.schema.json`, le dice qué esquema usar. Con ella, al escribir
+te propone los campos y subraya los que están mal escritos. Si cambias algo de los tipos en
+`xtask/src/contenido/fuente.rs`, vuelve a generar el esquema con `cargo xtask esquema`.
+
+## Paso a paso
+
+### 1. La idea, antes que el código
+
+Elige **un** concepto del distrito y **una** idea equivocada que tenga cualquiera al empezar
+(«mover un `String` lo copia», «imprimir gasta el valor»...). El reto existe para que esa idea
+salga a la luz. Mira cómo lo hacen `R05.53` («¿Compila?») y `R05.55` («¿Qué imprime?»), pero no los
+copies: el tuyo tiene que preguntar otra cosa.
+
+### 2. El programa
+
+Escribe un programa completo, con su `fn main()`, de **15 líneas como mucho** (capítulos 3 a 7).
+Reglas que comprueba la validación:
+
+- Nombres de variables sin tildes ni eñes (`botin`, `anadir`). Los textos entre comillas sí las
+  llevan.
+- Sin tabuladores: cuatro espacios.
+- Como mucho 72 columnas por línea; a partir de 60 te avisa, porque en la ventanilla del juego
+  caben 60.
+- El formato de `rustfmt`. Si tienes dudas, pásalo por `rustfmt --edition 2024 --config max_width=72`.
+
+### 3. La cabecera
+
+Copia esta forma y rellena cada campo. La primera línea se queda tal cual; los demás comentarios
+`#` puedes borrarlos:
+
+```toml
+#:schema ../../../esquema/reto.schema.json
+id = "R05.60"
+tipo = "compila"                 # o "predecir_salida" para «¿Qué imprime?»
+titulo = "..."                   # de 3 a 48 caracteres, sin punto final
+nivel = "N2"                     # N1 reconocer, N2 aplicar, N3 analizar
+conceptos = ["C05.4"]            # de 1 a 3; el primero es el principal
+estado = "borrador"              # pasa a "revisado" cuando alguien lo haya jugado
+enunciado = "¿Compila este programa?"   # termina en «?» o en «:»
+codigo = '''
+fn main() {
+    // aquí tu programa
+}
+'''
+libro = "4.1"                    # sección del Libro
+explicacion = """
+El porqué, en dos o tres frases. Se enseña siempre, aciertes o falles.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Qué concepto está en juego y una pregunta guía." },
+    { herramienta = "rayos_x", texto = "Dónde mirar.", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "Un ejemplo parecido, no igual, ya resuelto." },
+]
+```
+
+Las tres pistas van **siempre** en ese orden y **nunca** dan la respuesta: la validación busca la
+respuesta dentro del estetoscopio y de los rayos X y falla si la encuentra.
+
+### 4. Lo que dirá `rustc`: `[verificacion]`
+
+Es la afirmación central del reto. Escribe lo que **crees** que pasará; si te equivocas, la
+verificación te dirá exactamente qué dice `rustc`.
+
+Si no compila:
+
+```toml
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 4 }]   # el código y la línea de la marca ^^^ principal
+```
+
+Si compila:
+
+```toml
+[verificacion]
+resultado = "compila"
+salida = '''
+lo que imprime, línea a línea
+'''
+```
+
+Los errores se declaran **exactos**: ni falta ni sobra ninguno. Los avisos también: si `rustc` da
+un aviso (`unused_variables`, por ejemplo), o arreglas el código o lo declaras con
+`avisos = ["unused_variables"]` y lo explicas.
+
+### 5. La tabla del tipo
+
+Para «¿Compila?» (`tipo = "compila"`), si el programa **no** compila: 3 o 4 motivos en lenguaje
+llano, uno con `correcto = true` y los demás con su `malentendido` y su `feedback`. Y siempre 2 o 3
+salidas, lo que se ofrece a quien contesta «Compila»:
+
+```toml
+[compila]
+
+[[compila.motivos]]
+texto = "El motivo bueno, en llano"
+correcto = true
+
+[[compila.motivos]]
+texto = "Un motivo que tienta"
+malentendido = "nombre-del-malentendido"      # minúsculas y guiones
+feedback = "Empieza reconociendo la lógica («Tiene sentido: ...») y termina con la regla."
+
+[[compila.salidas]]
+salida = '''
+lo que imprimiría si compilara
+'''
+malentendido = "otro-malentendido"
+feedback = "..."
+```
+
+Si compila, una de las salidas lleva `correcta = true` y es la real.
+
+Para «¿Qué imprime?» (`tipo = "predecir_salida"`): en N1 se elige entre candidatas y en N2 y N3
+se escribe. En modo `elegir` van 2 o 3 candidatas equivocadas y, como es un reto de elegir,
+también la pregunta del porqué:
+
+```toml
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+una salida equivocada
+'''
+malentendido = "..."
+feedback = "..."
+
+[porque]
+razones = [
+    { texto = "La razón buena, en una frase", correcta = true },
+    { texto = "Una razón que delata un malentendido", malentendido = "..." },
+    { texto = "Otra", malentendido = "..." },
+]
+```
+
+En modo `escribir` no hay candidatas ni `[porque]`; puedes añadir `[[predecir_salida.conocidas]]`
+con salidas equivocadas típicas y su `feedback`.
+
+### 6. Validar y verificar
+
+Desde la raíz del repositorio, en PowerShell:
+
+```powershell
+cargo xtask contenido
+```
+
+Es la comprobación rápida, sin `rustc`, en menos de 2 segundos: campos, longitudes, código, pistas
+y palabras prohibidas. Cuando no dé errores:
+
+```powershell
+cargo xtask contenido --verificar
+```
+
+Compila tu programa con el `rustc` 1.100.0 del proyecto, lo ejecuta en el taller y tres veces en
+tu terminal, y comprueba cada cosa que afirma el reto. Al final guarda lo que dijo `rustc` en
+`contenido/instantaneas/05-el-puerto/R05.60.snap`. La primera vez es nueva, así que la orden
+termina pidiéndote que la revises:
+
+```powershell
+cargo insta review
+```
+
+Te enseña la instantánea y la aceptas con `a`. Si no tienes la herramienta, se instala una vez con
+`cargo install cargo-insta --version 1.49.0 --locked`. También puedes aceptarlas todas de golpe con
+`cargo xtask contenido --verificar --aceptar`. La instantánea se sube al repositorio junto con el
+reto.
+
+## Cómo leer los errores
+
+Cada línea dice **qué tan grave es**, **el archivo**, **el campo** y **qué hacer**:
+
+```text
+error: contenido/distritos/05-el-puerto/retos/R05.60-...toml: [verificacion]: rustc da E0382 en la línea 4, pero declaras la línea 5 (la línea es la de la marca ^^^ principal)
+```
+
+- **`error`** impide seguir; **`aviso`** es una nota que conviene mirar, pero no bloquea.
+- Los errores de **lectura** dicen la línea del TOML: «línea 12 («explicasion = ...»): el campo
+  «explicasion» no existe aquí. ¿Querías decir «explicacion»?». Casi siempre es una letra.
+- Los errores de **validación** dicen el campo: «`[[pistas]] 2 (rayos_x)`: la línea 9 no existe: el
+  código tiene 5 líneas».
+- Los errores de **verificación** comparan lo que declaras con lo que pasa de verdad: «la salida
+  real es «ron añejo⏎ron», pero declaras ...». El símbolo ⏎ separa las líneas de la salida.
+  Aquí manda `rustc`: corrige el TOML, no discutas con él.
+- Si una palabra no se usa en el juego (por ejemplo «informe» o «golpe» para un grupo de retos),
+  el mensaje te da la que sí se usa. La lista está en `contenido/terminos-prohibidos.toml`.
+
+Para ver cómo son estos mensajes sin romper nada, hay tres retos mal etiquetados a propósito:
+
+```powershell
+cargo xtask contenido --verificar --raiz xtask/tests/mal-etiquetados --sin-instantaneas
+```
+
+## Cuando esté listo
+
+1. `cargo xtask contenido --verificar` termina con «0 errores».
+2. Juégalo tú mismo en voz alta: ¿se entiende la pregunta? ¿Tienta cada opción equivocada?
+3. Deja `estado = "borrador"` hasta que lo haya jugado otra persona; entonces, `revisado`.

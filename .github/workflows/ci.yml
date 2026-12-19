@@ -37,6 +37,28 @@ jobs:
         run: cargo build --locked -p nucleo --features superficie-completa
       - name: Pruebas del taller (prefiltro, compilar y ejecutar en wasmtime)
         run: cargo test --locked -p taller
+      - name: Pruebas de xtask (validación del contenido y los 3 retos mal etiquetados)
+        run: cargo test --locked -p xtask
+
+  contenido:
+    name: Contenido (retos verificados con rustc)
+    needs: rust
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Rust (versión de rust-toolchain.toml) y rustfmt
+        run: |
+          rustup toolchain install
+          rustup component add rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - name: El esquema JSON está al día (cargo xtask esquema)
+        run: |
+          cargo xtask esquema
+          git diff --exit-code contenido/esquema
+      - name: Validar, verificar con rustc 1.100.0 y comparar las instantáneas
+        run: cargo xtask contenido --verificar --hilos 4
+      - name: Ninguna instantánea sin revisar
+        run: git diff --exit-code contenido/instantaneas
 
   taller-windows:
     name: Taller en Windows (Job Object y criterios de S2)

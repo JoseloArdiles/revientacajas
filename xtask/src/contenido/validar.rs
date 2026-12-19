@@ -1,0 +1,1817 @@
+//! Fases 2 a 4 (6.8.2), sin `rustc`: campos, referencias entre retos, longitudes, código, pistas,
+//! `[porque]` y términos prohibidos. Lo que el esquema JSON no puede expresar se comprueba aquí.
+
+use std::collections::{BTreeMap, BTreeSet, HashMap};
+
+use regex::Regex;
+
+use super::Problemas;
+use super::codigo::{self, Marcador};
+use super::fuente::*;
+use super::leer::{Contenido, RetoLeido};
+use super::salida::{en_una_linea, misma_salida};
+use super::textos::{self, TerminoProhibido};
+
+/// Máximo parecido entre la chuleta y el reto (6.6.6): «parecido, no igual».
+pub const PARECIDO_MAXIMO_CHULETA: f64 = 0.8;
+
+/// Valida todo el contenido leído.
+pub fn validar(contenido: &Contenido, terminos: &[TerminoProhibido], problemas: &mut Problemas) {
+    let mut vistos: HashMap<&str, &str> = HashMap::new();
+    for distrito in &contenido.distritos {
+        validar_distrito(distrito, problemas);
+        for reto in &distrito.retos {
+            if let Some(anterior) = vistos.insert(&reto.fuente.id, &reto.ruta) {
+                problemas.error(
+                    &reto.ruta,
+                    "id",
+                    format!(
+                        "el identificador {} ya lo usa {anterior}: cada reto tiene el suyo",
+                        reto.fuente.id
+                    ),
+                );
+            }
+            validar_reto(reto, &distrito.fuente, terminos, problemas);
+        }
+    }
+    // Referencias entre retos.
+    for reto in contenido.retos() {
+        if let Some(ficha) = &reto.fuente.leer_ficha {
+            match contenido.buscar(&ficha.de) {
+                None => problemas.error(
+                    &reto.ruta,
+                    "[leer_ficha].de",
+                    format!("el reto {} no existe", ficha.de),
+                ),
+                Some(otro) if otro.fuente.id == reto.fuente.id => problemas.error(
+                    &reto.ruta,
+                    "[leer_ficha].de",
+                    "un reto no puede leer su propia ficha",
+                ),
+                Some(otro) => {
+                    let no_compila = otro
+                        .fuente
+                        .verificacion
+                        .as_ref()
+                        .is_some_and(|v| v.resultado == Resultado::NoCompila);
+                    if !no_compila {
+                        problemas.error(
+                            &reto.ruta,
+                            "[leer_ficha].de",
+                            format!(
+                                "{} tiene que ser un reto que no compila: su ficha es la que se lee",
+                                ficha.de
+                            ),
+                        );
+                    }
+                }
+            }
+        }
+    }
+}
+
+fn validar_distrito(distrito: &super::leer::Distrito, problemas: &mut Problemas) {
+    let f = &distrito.fuente;
+    let ruta = &distrito.ruta;
+    if f.id != distrito.carpeta {
+        problemas.error(
+            ruta,
+            "id",
+            format!(
+                "dice «{}», pero la carpeta se llama «{}»: tienen que ser iguales",
+                f.id, distrito.carpeta
+            ),
+        );
+    }
+    if !coincide(PATRON_DISTRITO, &f.id) {
+        problemas.error(
+            ruta,
+            "id",
+            "formato «05-el-puerto»: dos cifras, guion y minúsculas sin tildes",
+        );
+    }
+    if let Some(numero) = f.id.get(..2).and_then(|n| n.parse::<u32>().ok())
+        && numero != f.parada
+    {
+        problemas.error(
+            ruta,
+            "parada",
+            format!("es {}, pero la carpeta empieza por {numero:02}", f.parada),
+        );
+    }
+    if f.parada > 15 {
+        problemas.error(ruta, "parada", "las paradas van de 0 a 15");
+    }
+    if f.capitulos_temario.is_empty() {
+        problemas.error(ruta, "capitulos_temario", "falta al menos un capítulo");
+    }
+}
+
+/// Valida un reto suelto. Público para las pruebas.
+pub fn validar_reto(
+    reto: &RetoLeido,
+    distrito: &DistritoFuente,
+    terminos: &[TerminoProhibido],
+    problemas: &mut Problemas,
+) {
+    let f = &reto.fuente;
+    let ruta = reto.ruta.as_str();
+
+    // --- Identificador, archivo y capítulo ---
+    if !coincide(PATRON_RETO, &f.id) {
+        problemas.error(
+            ruta,
+            "id",
+            format!(
+                "«{}» no tiene el formato de un reto: R, dos cifras del capítulo, punto y número (R05.51)",
+                f.id
+            ),
+        );
+    }
+    let esperado = format!("{}-", f.id);
+    let slug = reto
+        .archivo
+        .strip_prefix(&esperado)
+        .and_then(|r| r.strip_suffix(".toml"));
+    match slug {
+        Some(slug) if coincide(PATRON_SLUG, slug) => {}
+        _ => problemas.error(
+            ruta,
+            "",
+            format!(
+                "el nombre del archivo tiene que ser «{}-un-nombre-sin-tildes.toml»",
+                f.id
+            ),
+        ),
+    }
+    let capitulo = f.id.get(1..3).and_then(|c| c.parse::<u32>().ok());
+    if let Some(capitulo) = capitulo
+        && !distrito.capitulos_temario.contains(&capitulo)
+    {
+        problemas.error(
+            ruta,
+            "id",
+            format!(
+                "{} es del capítulo {capitulo} del temario, pero {} cubre {:?}: muévelo a su distrito o cambia el número",
+                f.id, distrito.id, distrito.capitulos_temario
+            ),
+        );
+    }
+    let capitulo = capitulo.unwrap_or(0);
+
+    // --- Cabecera ---
+    textos::corto(&f.titulo, 48, ruta, "titulo", problemas);
+    if f.titulo.chars().count() < 3 {
+        problemas.error(ruta, "titulo", "es demasiado corto (mínimo 3 caracteres)");
+    }
+    if f.titulo.ends_with('.') {
+        problemas.error(ruta, "titulo", "sin punto final: es un título");
+    }
+    if f.conceptos.is_empty() || f.conceptos.len() > 3 {
+        problemas.error(
+            ruta,
+            "conceptos",
+            "de 1 a 3 llaves; la primera es la principal",
+        );
+    }
+    let mut conceptos_vistos = BTreeSet::new();
+    for concepto in &f.conceptos {
+        if !coincide(PATRON_CONCEPTO, concepto) {
+            problemas.error(
+                ruta,
+                "conceptos",
+                format!("«{concepto}» no es una llave: formato C05.4"),
+            );
+        }
+        if !conceptos_vistos.insert(concepto) {
+            problemas.error(ruta, "conceptos", format!("«{concepto}» está repetida"));
+        }
+    }
+    if let Some(plataformas) = &f.plataformas {
+        let solo_escritorio = plataformas == &[Plataforma::Escritorio];
+        let red = f.escribir.as_ref().is_some_and(|e| e.red);
+        if f.tipo == TipoReto::Encargo && !solo_escritorio {
+            problemas.error(ruta, "plataformas", "un encargo es solo de escritorio");
+        }
+        if f.tipo == TipoReto::Escribir && !red && !solo_escritorio {
+            problemas.error(
+                ruta,
+                "plataformas",
+                "escribir es solo de escritorio, salvo «con red» (`[escribir] red = true`)",
+            );
+        }
+        if plataformas.is_empty() {
+            problemas.error(ruta, "plataformas", "si se escribe, no puede estar vacía");
+        }
+    } else if matches!(f.tipo, TipoReto::Encargo) {
+        problemas.error(
+            ruta,
+            "plataformas",
+            "un encargo necesita `plataformas = [\"escritorio\"]`",
+        );
+    }
+    if f.revision == 0 {
+        problemas.error(ruta, "revision", "empieza en 1");
+    }
+    for etiqueta in &f.etiquetas {
+        if !coincide(PATRON_SLUG, etiqueta) {
+            problemas.error(
+                ruta,
+                "etiquetas",
+                format!("«{etiqueta}»: minúsculas y guiones, sin tildes (option-sin-unwrap)"),
+            );
+        }
+    }
+    textos::en_linea(&f.enunciado, 280, ruta, "enunciado", problemas);
+    if !(f.enunciado.trim_end().ends_with('?') || f.enunciado.trim_end().ends_with(':')) {
+        problemas.error(
+            ruta,
+            "enunciado",
+            "tiene que terminar en «?» o en «:»: es la pregunta del reto",
+        );
+    }
+    if !coincide(PATRON_LIBRO, &f.libro) {
+        problemas.error(
+            ruta,
+            "libro",
+            format!("«{}» no es una sección del Libro: formato 4.1", f.libro),
+        );
+    }
+    textos::largo(&f.explicacion, 900, ruta, "explicacion", problemas);
+    if let Some(guion) = &f.guion
+        && !coincide(PATRON_GUION, guion)
+    {
+        problemas.error(
+            ruta,
+            "guion",
+            format!("«{guion}» no es un guion: formato G05-mover-string"),
+        );
+    }
+    if !f.archivo.is_empty() {
+        problemas.aviso(
+            ruta,
+            "[[archivo]]",
+            "los archivos adicionales todavía no los compila la verificación (llega con XT02)",
+        );
+    }
+
+    // --- La tabla del tipo, y ninguna otra ---
+    let presentes = tablas_presentes(f);
+    if !presentes.contains(&f.tipo) {
+        problemas.error(
+            ruta,
+            "tipo",
+            format!(
+                "el reto es de tipo «{0}» y falta su tabla [{0}]",
+                f.tipo.nombre()
+            ),
+        );
+    }
+    for otra in presentes.iter().filter(|t| **t != f.tipo) {
+        problemas.error(
+            ruta,
+            format!("[{}]", otra.nombre()),
+            format!(
+                "sobra esta tabla: el reto es de tipo «{}». Cada reto lleva solo la tabla de su tipo",
+                f.tipo.nombre()
+            ),
+        );
+    }
+
+    // --- Código ---
+    let marcadores = match &f.codigo {
+        Some(codigo) => match codigo::marcadores(codigo) {
+            Ok(lista) => lista,
+            Err(mensaje) => {
+                problemas.error(ruta, "codigo", mensaje);
+                Vec::new()
+            }
+        },
+        None => Vec::new(),
+    };
+    match (f.tipo.pide_codigo(), &f.codigo) {
+        (Some(true), None) => {
+            problemas.error(
+                ruta,
+                "codigo",
+                format!(
+                    "falta: un reto de tipo «{}» lleva su programa",
+                    f.tipo.nombre()
+                ),
+            );
+        }
+        (Some(false), Some(_)) => {
+            problemas.error(
+                ruta,
+                "codigo",
+                format!(
+                    "sobra: un reto de tipo «{}» no lleva código en la cabecera",
+                    f.tipo.nombre()
+                ),
+            );
+        }
+        _ => {}
+    }
+    let usa_marcadores = matches!(
+        f.tipo,
+        TipoReto::Hueco | TipoReto::Arreglar | TipoReto::CompletarMatch
+    );
+    if !usa_marcadores && !marcadores.is_empty() {
+        problemas.error(
+            ruta,
+            "codigo",
+            format!(
+                "los marcadores @@...@@ solo se usan en hueco, arreglar y completar_match; este reto es de tipo «{}»",
+                f.tipo.nombre()
+            ),
+        );
+    }
+    let canonico = match codigo_canonico(f) {
+        Ok(canonico) => canonico,
+        Err(mensaje) => {
+            problemas.error(ruta, "codigo", mensaje);
+            None
+        }
+    };
+    let es_caja = f.nivel == Nivel::J;
+    let maximo = codigo::lineas_maximas(capitulo, es_caja);
+    if let Some(canonico) = &canonico {
+        codigo::revisar(canonico, maximo, ruta, "codigo", problemas);
+    }
+    let lineas: Vec<&str> = canonico.as_deref().unwrap_or("").lines().collect();
+    let linea_valida = |n: u32| -> Result<(), String> {
+        if lineas.is_empty() {
+            return Err("el reto no tiene código".into());
+        }
+        match lineas.get((n as usize).wrapping_sub(1)) {
+            None => Err(format!(
+                "la línea {n} no existe: el código tiene {} líneas",
+                lineas.len()
+            )),
+            Some(l) if l.trim().is_empty() => Err(format!("la línea {n} está vacía")),
+            Some(_) => Ok(()),
+        }
+    };
+
+    // --- [verificacion] ---
+    match (f.tipo.pide_verificacion(), &f.verificacion) {
+        (Some(true), None) => problemas.error(
+            ruta,
+            "[verificacion]",
+            "falta: dice lo que contestará rustc (resultado, errores, salida...)",
+        ),
+        (Some(false), Some(_)) => problemas.error(
+            ruta,
+            "[verificacion]",
+            format!(
+                "sobra: un reto de tipo «{}» no la lleva (se genera o se hereda)",
+                f.tipo.nombre()
+            ),
+        ),
+        _ => {}
+    }
+    if let Some(v) = &f.verificacion {
+        validar_verificacion(v, f.tipo, &linea_valida, ruta, problemas);
+    }
+
+    // --- [[pistas]] ---
+    validar_pistas(
+        f,
+        canonico.as_deref(),
+        capitulo,
+        &linea_valida,
+        ruta,
+        problemas,
+    );
+
+    // --- [porque] ---
+    let de_elegir = f.tipo.es_de_elegir()
+        || f.predecir_salida
+            .as_ref()
+            .is_some_and(|p| p.modo == ModoSalida::Elegir);
+    match (&f.porque, de_elegir) {
+        (None, true) => problemas.error(
+            ruta,
+            "[porque]",
+            "falta: los retos de elegir llevan la pregunta del porqué (tres razones, una correcta)",
+        ),
+        (Some(_), false) => problemas.error(
+            ruta,
+            "[porque]",
+            format!(
+                "sobra: la pregunta del porqué solo sale en los retos de elegir; en «{}» nunca se hace",
+                f.tipo.nombre()
+            ),
+        ),
+        (Some(porque), true) => validar_porque(porque, ruta, problemas),
+        (None, false) => {}
+    }
+
+    // --- Lo propio de cada tipo ---
+    let v = f.verificacion.as_ref();
+    if let Some(t) = &f.opcion_multiple {
+        validar_opcion_multiple(t, ruta, problemas);
+    }
+    if let Some(t) = &f.predecir_salida {
+        validar_predecir(t, f.nivel, v, ruta, problemas);
+    }
+    if let Some(t) = &f.compila {
+        validar_compila(t, v, ruta, problemas);
+    }
+    if let Some(t) = &f.hueco {
+        validar_hueco(t, &marcadores, ruta, problemas);
+    }
+    if let Some(t) = &f.ordenar {
+        validar_ordenar(t, &lineas, &linea_valida, ruta, problemas);
+    }
+    if let Some(t) = &f.arreglar {
+        validar_arreglar(t, &marcadores, ruta, problemas);
+    }
+    if let Some(t) = &f.elegir_tipo {
+        validar_elegir_tipo(t, f, ruta, problemas);
+    }
+    if let Some(t) = &f.encontrar_bug {
+        validar_bug(t, v, &lineas, &linea_valida, ruta, problemas);
+    }
+    if let Some(t) = &f.completar_match {
+        validar_match(t, &marcadores, ruta, problemas);
+    }
+    if let Some(t) = &f.senalar {
+        if t.lineas.is_empty() == t.de_guion.is_none() {
+            problemas.error(
+                ruta,
+                "[senalar]",
+                "lleva `de_guion` o `lineas`, una de las dos",
+            );
+        }
+        if t.de_guion.is_some() && f.guion.is_none() {
+            problemas.error(
+                ruta,
+                "[senalar].de_guion",
+                "necesita `guion` en la cabecera",
+            );
+        }
+        if !t.lineas.is_empty() && f.verificacion.is_none() {
+            problemas.error(
+                ruta,
+                "[verificacion]",
+                "con líneas declaradas, el código se verifica: falta [verificacion]",
+            );
+        }
+        if t.de_guion.is_some() && f.verificacion.is_none() {
+            problemas.aviso(
+                ruta,
+                "[senalar].de_guion",
+                "la respuesta sale del guion, que todavía no se verifica (no hay motor de guiones)",
+            );
+        }
+        for linea in &t.lineas {
+            if let Err(e) = linea_valida(*linea) {
+                problemas.error(ruta, "[senalar].lineas", e);
+            }
+        }
+        textos::en_linea(&t.pregunta, 160, ruta, "[senalar].pregunta", problemas);
+    }
+    if let Some(t) = &f.leer_ficha {
+        for (n, pregunta) in t.preguntas.iter().enumerate() {
+            let con_etiqueta = pregunta.tipo == TipoPregunta::LineaDeEtiqueta;
+            if con_etiqueta != pregunta.etiqueta.is_some() {
+                problemas.error(
+                    ruta,
+                    format!("[leer_ficha].preguntas[{n}]"),
+                    "`etiqueta` va solo, y siempre, en las preguntas `linea_de_etiqueta`",
+                );
+            }
+        }
+    }
+    if matches!(
+        f.tipo,
+        TipoReto::Traza | TipoReto::Escribir | TipoReto::Encargo | TipoReto::Montaje
+    ) {
+        problemas.aviso(
+            ruta,
+            "tipo",
+            format!(
+                "los retos de tipo «{}» todavía no se verifican con rustc (llega con XT02 y S10)",
+                f.tipo.nombre()
+            ),
+        );
+    }
+
+    // --- Términos prohibidos en todo lo que se ve ---
+    for (campo, texto) in textos_visibles(f) {
+        textos::revisar_terminos(texto, &reto.texto, terminos, ruta, &campo, problemas);
+    }
+}
+
+/// El programa con los marcadores resueltos con la respuesta canónica (o el contenido inicial,
+/// en `arreglar`). Es el que se compila para `[verificacion]` y el que miden las reglas del código.
+pub fn codigo_canonico(f: &RetoFuente) -> Result<Option<String>, String> {
+    let Some(codigo) = &f.codigo else {
+        return Ok(None);
+    };
+    let mut valores = BTreeMap::new();
+    if let Some(hueco) = &f.hueco {
+        if hueco.enlazados {
+            if let Some(solucion) = hueco.soluciones.first() {
+                for (h, valor) in hueco.huecos.iter().zip(&solucion.valores) {
+                    valores.insert(h.id.clone(), valor.clone());
+                }
+            }
+        } else {
+            for h in &hueco.huecos {
+                if let Some(primera) = h.aceptadas.first() {
+                    valores.insert(h.id.clone(), primera.texto.clone());
+                }
+            }
+        }
+    }
+    if let Some(m) = &f.completar_match {
+        for brazo in &m.brazos {
+            if let Some(primera) = brazo.aceptadas.first() {
+                valores.insert(brazo.id.clone(), primera.clone());
+            }
+        }
+    }
+    codigo::sustituir(codigo, &valores).map(Some)
+}
+
+fn tablas_presentes(f: &RetoFuente) -> Vec<TipoReto> {
+    let mut lista = Vec::new();
+    let mut si = |presente: bool, tipo: TipoReto| {
+        if presente {
+            lista.push(tipo);
+        }
+    };
+    si(f.opcion_multiple.is_some(), TipoReto::OpcionMultiple);
+    si(f.predecir_salida.is_some(), TipoReto::PredecirSalida);
+    si(f.compila.is_some(), TipoReto::Compila);
+    si(f.hueco.is_some(), TipoReto::Hueco);
+    si(f.ordenar.is_some(), TipoReto::Ordenar);
+    si(f.arreglar.is_some(), TipoReto::Arreglar);
+    si(f.elegir_tipo.is_some(), TipoReto::ElegirTipo);
+    si(f.encontrar_bug.is_some(), TipoReto::EncontrarBug);
+    si(f.completar_match.is_some(), TipoReto::CompletarMatch);
+    si(f.traza.is_some(), TipoReto::Traza);
+    si(f.leer_ficha.is_some(), TipoReto::LeerFicha);
+    si(f.senalar.is_some(), TipoReto::Senalar);
+    si(f.escribir.is_some(), TipoReto::Escribir);
+    si(f.encargo.is_some(), TipoReto::Encargo);
+    si(f.montaje.is_some(), TipoReto::Montaje);
+    lista
+}
+
+fn validar_verificacion(
+    v: &Verificacion,
+    tipo: TipoReto,
+    linea_valida: &dyn Fn(u32) -> Result<(), String>,
+    ruta: &str,
+    problemas: &mut Problemas,
+) {
+    let campo = "[verificacion]";
+    validar_declarado(&v.declarado(), linea_valida, ruta, campo, problemas);
+    if matches!(
+        v.resultado,
+        Resultado::PruebasPasan | Resultado::PruebasFallan
+    ) && tipo != TipoReto::Escribir
+    {
+        problemas.error(
+            ruta,
+            "[verificacion].resultado",
+            "`pruebas_pasan` y `pruebas_fallan` son solo de los retos de escribir",
+        );
+    }
+    if v.resultado == Resultado::Compila && v.salida.is_none() {
+        problemas.error(
+            ruta,
+            "[verificacion].salida",
+            "falta: si compila, se declara lo que imprime (aunque sea nada: salida = '''\n''')",
+        );
+    }
+    if !v.rustfmt && v.motivo_formato.is_none() {
+        problemas.error(
+            ruta,
+            "[verificacion].motivo_formato",
+            "con `rustfmt = false` hay que decir por qué",
+        );
+    }
+    for aviso in &v.avisos {
+        if !coincide(PATRON_CODIGO_ERROR, aviso) || aviso.starts_with('E') {
+            problemas.error(
+                ruta,
+                "[verificacion].avisos",
+                format!("«{aviso}» no es un nombre de aviso: unused_variables, unused_mut..."),
+            );
+        }
+    }
+}
+
+/// Coherencia de lo que se declara de un programa (en `[verificacion]` o en una respuesta
+/// incorrecta): errores solo si no compila, pánico solo si entra en pánico...
+fn validar_declarado(
+    d: &Declarado,
+    linea_valida: &dyn Fn(u32) -> Result<(), String>,
+    ruta: &str,
+    campo: &str,
+    problemas: &mut Problemas,
+) {
+    let Some(resultado) = d.resultado else {
+        if !d.errores.is_empty() || d.salida.is_some() || d.panico.is_some() {
+            problemas.error(
+                ruta,
+                campo,
+                "declara errores, salida o pánico sin `resultado`: añade `resultado = \"...\"`",
+            );
+        }
+        return;
+    };
+    match resultado {
+        Resultado::NoCompila if d.errores.is_empty() => problemas.error(
+            ruta,
+            format!("{campo}.errores"),
+            "si no compila, se declara el conjunto exacto de errores: errores = [{ codigo = \"E0382\", linea = 5 }]",
+        ),
+        Resultado::NoCompila => {}
+        _ if !d.errores.is_empty() => problemas.error(
+            ruta,
+            format!("{campo}.errores"),
+            format!("sobra: el resultado es «{}», no hay errores", resultado.nombre()),
+        ),
+        _ => {}
+    }
+    match (resultado, &d.panico) {
+        (Resultado::Panico, None) => problemas.error(
+            ruta,
+            format!("{campo}.panico"),
+            "falta: panico = { linea = 5, mensaje = \"...\" }",
+        ),
+        (r, Some(_)) if r != Resultado::Panico => problemas.error(
+            ruta,
+            format!("{campo}.panico"),
+            "sobra: solo con `resultado = \"panico\"`",
+        ),
+        _ => {}
+    }
+    if resultado == Resultado::NoCompila && d.salida.is_some() {
+        problemas.error(
+            ruta,
+            format!("{campo}.salida"),
+            "sobra: si no compila, no imprime nada",
+        );
+    }
+    let mut vistos = BTreeSet::new();
+    for error in &d.errores {
+        if !coincide(PATRON_CODIGO_ERROR, &error.codigo) {
+            problemas.error(
+                ruta,
+                format!("{campo}.errores"),
+                format!(
+                    "«{}» no es un código: E0382, el nombre de un lint que deniega o sintaxis",
+                    error.codigo
+                ),
+            );
+        }
+        if let Err(e) = linea_valida(error.linea) {
+            problemas.error(ruta, format!("{campo}.errores"), e);
+        }
+        if !vistos.insert((&error.codigo, error.linea)) {
+            problemas.error(
+                ruta,
+                format!("{campo}.errores"),
+                format!("{} en la línea {} está repetido", error.codigo, error.linea),
+            );
+        }
+    }
+    if let Some(panico) = &d.panico
+        && let Err(e) = linea_valida(panico.linea)
+    {
+        problemas.error(ruta, format!("{campo}.panico.linea"), e);
+    }
+}
+
+fn validar_pistas(
+    f: &RetoFuente,
+    canonico: Option<&str>,
+    capitulo: u32,
+    linea_valida: &dyn Fn(u32) -> Result<(), String>,
+    ruta: &str,
+    problemas: &mut Problemas,
+) {
+    const ORDEN: [Herramienta; 3] = [
+        Herramienta::Estetoscopio,
+        Herramienta::RayosX,
+        Herramienta::Chuleta,
+    ];
+    if f.pistas.len() != 3 {
+        problemas.error(
+            ruta,
+            "[[pistas]]",
+            format!(
+                "hay {}: son exactamente 3, estetoscopio, rayos_x y chuleta",
+                f.pistas.len()
+            ),
+        );
+    }
+    let respuestas = respuestas_canonicas(f);
+    for (n, (pista, esperada)) in f.pistas.iter().zip(ORDEN).enumerate() {
+        let campo = format!("[[pistas]] {} ({})", n + 1, pista.herramienta.nombre());
+        if pista.herramienta != esperada {
+            problemas.error(
+                ruta,
+                &campo,
+                format!(
+                    "la pista {} tiene que ser «{}»: el orden es estetoscopio, rayos_x y chuleta",
+                    n + 1,
+                    esperada.nombre()
+                ),
+            );
+        }
+        textos::en_linea(&pista.texto, 200, ruta, &campo, problemas);
+        if pista.herramienta != Herramienta::RayosX {
+            if !pista.lineas.is_empty() {
+                problemas.error(ruta, &campo, "`lineas` solo va en la pista de rayos_x");
+            }
+            if pista.paso_guion.is_some() {
+                problemas.error(ruta, &campo, "`paso_guion` solo va en la pista de rayos_x");
+            }
+        }
+        if pista.paso_guion.is_some() && f.guion.is_none() {
+            problemas.error(
+                ruta,
+                &campo,
+                "`paso_guion` necesita un `guion` en la cabecera",
+            );
+        }
+        for linea in &pista.lineas {
+            if let Err(e) = linea_valida(*linea) {
+                problemas.error(ruta, format!("{campo}.lineas"), e);
+            }
+        }
+        if pista.herramienta != Herramienta::Chuleta
+            && (pista.codigo.is_some() || pista.salida.is_some())
+        {
+            problemas.error(ruta, &campo, "`codigo` y `salida` solo van en la chuleta");
+        }
+        if pista.herramienta != Herramienta::Chuleta {
+            for respuesta in &respuestas {
+                if pista.texto.contains(respuesta.as_str()) {
+                    problemas.error(
+                        ruta,
+                        &campo,
+                        format!(
+                            "contiene la respuesta («{respuesta}»): una pista enseña a mirar, no da la solución (canon d.5)"
+                        ),
+                    );
+                }
+            }
+        }
+        if let Some(codigo_chuleta) = &pista.codigo {
+            if pista.salida.is_none() {
+                problemas.error(
+                    ruta,
+                    &campo,
+                    "con `codigo`, la chuleta declara su `salida`: también se compila y se ejecuta",
+                );
+            }
+            codigo::revisar(
+                codigo_chuleta,
+                codigo::lineas_maximas(capitulo, f.nivel == Nivel::J),
+                ruta,
+                &format!("{campo}.codigo"),
+                problemas,
+            );
+            if let Some(canonico) = canonico {
+                let parecido = codigo::parecido(codigo_chuleta, canonico);
+                if parecido > PARECIDO_MAXIMO_CHULETA {
+                    problemas.error(
+                        ruta,
+                        &campo,
+                        format!(
+                            "el código de la chuleta se parece un {:.0} % al del reto (máximo {:.0} %): tiene que ser un caso parecido, no el mismo",
+                            parecido * 100.0,
+                            PARECIDO_MAXIMO_CHULETA * 100.0
+                        ),
+                    );
+                }
+            }
+        } else if pista.salida.is_some() {
+            problemas.error(ruta, &campo, "`salida` sin `codigo`: ¿de qué programa es?");
+        }
+    }
+}
+
+/// Lo que no puede aparecer en el estetoscopio ni en los rayos X: la respuesta tal cual.
+fn respuestas_canonicas(f: &RetoFuente) -> Vec<String> {
+    let mut lista = Vec::new();
+    if let Some(t) = &f.opcion_multiple {
+        lista.extend(
+            t.opciones
+                .iter()
+                .filter(|o| o.correcta)
+                .map(|o| o.texto.clone()),
+        );
+    }
+    if f.tipo == TipoReto::PredecirSalida
+        && let Some(salida) = f.verificacion.as_ref().and_then(|v| v.salida.as_ref())
+    {
+        lista.push(salida.trim().to_string());
+    }
+    if let Some(t) = &f.hueco {
+        for h in &t.huecos {
+            lista.extend(h.aceptadas.iter().map(|a| a.texto.trim().to_string()));
+        }
+    }
+    if let Some(t) = &f.completar_match {
+        for b in &t.brazos {
+            lista.extend(b.aceptadas.iter().cloned());
+        }
+    }
+    if let Some(t) = &f.arreglar {
+        for a in t.arreglos.iter().filter(|a| a.recomendado) {
+            lista.extend(a.zonas.values().cloned());
+        }
+    }
+    if let Some(t) = &f.encontrar_bug {
+        lista.extend(t.arreglos.iter().map(|a| a.texto.trim().to_string()));
+    }
+    // Las respuestas muy cortas (`&`, `5`) aparecen por casualidad en cualquier frase.
+    lista.retain(|r| r.chars().count() >= 4);
+    lista
+}
+
+fn validar_porque(porque: &Porque, ruta: &str, problemas: &mut Problemas) {
+    let campo = "[porque].razones";
+    if porque.razones.len() != 3 {
+        problemas.error(
+            ruta,
+            campo,
+            format!(
+                "hay {}: son exactamente 3, la buena y dos malentendidos",
+                porque.razones.len()
+            ),
+        );
+    }
+    let correctas = porque.razones.iter().filter(|r| r.correcta).count();
+    if correctas != 1 {
+        problemas.error(
+            ruta,
+            campo,
+            format!("hay {correctas} con `correcta = true`: tiene que haber exactamente una"),
+        );
+    }
+    let mut vistos = BTreeSet::new();
+    for (n, razon) in porque.razones.iter().enumerate() {
+        let campo_n = format!("{campo}[{n}]");
+        textos::en_linea(&razon.texto, 120, ruta, &campo_n, problemas);
+        if !vistos.insert(razon.texto.trim()) {
+            problemas.error(ruta, &campo_n, "este texto está repetido");
+        }
+        match (razon.correcta, &razon.malentendido) {
+            (true, Some(_)) => {
+                problemas.error(ruta, &campo_n, "la razón correcta no lleva `malentendido`")
+            }
+            (false, None) => problemas.error(
+                ruta,
+                &campo_n,
+                "las razones incorrectas llevan el `malentendido` que delatan",
+            ),
+            _ => {}
+        }
+    }
+    equilibrio(
+        porque
+            .razones
+            .iter()
+            .map(|r| (r.texto.as_str(), r.correcta)),
+        ruta,
+        campo,
+        problemas,
+    );
+}
+
+/// Aviso si la buena es la más larga y supera en un 40 % la media de las demás: se acertaría por
+/// la longitud (motor §1.12, T01).
+fn equilibrio<'a>(
+    opciones: impl Iterator<Item = (&'a str, bool)>,
+    ruta: &str,
+    campo: &str,
+    problemas: &mut Problemas,
+) {
+    let opciones: Vec<(usize, bool)> = opciones.map(|(t, c)| (t.chars().count(), c)).collect();
+    let otras: Vec<usize> = opciones.iter().filter(|o| !o.1).map(|o| o.0).collect();
+    let Some(&(larga, _)) = opciones.iter().find(|o| o.1) else {
+        return;
+    };
+    if otras.is_empty() {
+        return;
+    }
+    let media = otras.iter().sum::<usize>() as f64 / otras.len() as f64;
+    if otras.iter().all(|&o| o < larga) && larga as f64 > media * 1.4 {
+        problemas.aviso(
+            ruta,
+            campo,
+            format!(
+                "la correcta es la más larga ({larga} caracteres frente a {media:.0} de media): se acertaría por la longitud"
+            ),
+        );
+    }
+}
+
+fn validar_opcion_multiple(t: &OpcionMultiple, ruta: &str, problemas: &mut Problemas) {
+    let campo = "[[opcion_multiple.opciones]]";
+    if !(3..=4).contains(&t.opciones.len()) {
+        problemas.error(ruta, campo, "son 3 o 4 opciones");
+    }
+    let correctas = t.opciones.iter().filter(|o| o.correcta).count();
+    if !t.varias && correctas != 1 {
+        problemas.error(
+            ruta,
+            campo,
+            format!("hay {correctas} correctas: con `varias = false` es exactamente una"),
+        );
+    }
+    if t.varias && correctas == 0 {
+        problemas.error(ruta, campo, "no hay ninguna `correcta = true`");
+    }
+    let mut vistos = BTreeSet::new();
+    for (n, o) in t.opciones.iter().enumerate() {
+        let campo_n = format!("{campo} {}", n + 1);
+        textos::en_linea(&o.texto, 90, ruta, &campo_n, problemas);
+        if !vistos.insert(o.texto.trim()) {
+            problemas.error(ruta, &campo_n, "el texto está repetido");
+        }
+        let minusculas = o.texto.to_lowercase();
+        if minusculas.contains("todas las anteriores")
+            || minusculas.contains("ninguna de las anteriores")
+        {
+            problemas.error(
+                ruta,
+                &campo_n,
+                "«todas/ninguna de las anteriores» no vale: cada opción es un malentendido real",
+            );
+        }
+        respuesta(
+            o.correcta,
+            &o.al_acertar,
+            &o.malentendido,
+            &o.feedback,
+            ruta,
+            &campo_n,
+            problemas,
+        );
+    }
+    equilibrio(
+        t.opciones.iter().map(|o| (o.texto.as_str(), o.correcta)),
+        ruta,
+        campo,
+        problemas,
+    );
+}
+
+/// Las correctas llevan `al_acertar` y las incorrectas `malentendido` y `feedback` (6.6.6).
+fn respuesta(
+    correcta: bool,
+    al_acertar: &Option<String>,
+    malentendido: &Option<String>,
+    feedback: &Option<String>,
+    ruta: &str,
+    campo: &str,
+    problemas: &mut Problemas,
+) {
+    if correcta {
+        match al_acertar {
+            Some(texto) => {
+                textos::en_linea(texto, 160, ruta, &format!("{campo}.al_acertar"), problemas)
+            }
+            None => problemas.error(
+                ruta,
+                campo,
+                "la correcta lleva `al_acertar`: la frase del porqué al acertar",
+            ),
+        }
+        if malentendido.is_some() || feedback.is_some() {
+            problemas.error(
+                ruta,
+                campo,
+                "la correcta no lleva `malentendido` ni `feedback`",
+            );
+        }
+    } else {
+        if al_acertar.is_some() {
+            problemas.error(ruta, campo, "`al_acertar` va solo en la correcta");
+        }
+        if malentendido.is_none() {
+            problemas.error(
+                ruta,
+                campo,
+                "falta `malentendido`: qué idea equivocada lleva a elegirla",
+            );
+        }
+        match feedback {
+            Some(texto) => feedback_valido(texto, ruta, &format!("{campo}.feedback"), problemas),
+            None => problemas.error(ruta, campo, "falta `feedback`: «por qué tentaba tu opción»"),
+        }
+    }
+}
+
+fn feedback_valido(texto: &str, ruta: &str, campo: &str, problemas: &mut Problemas) {
+    textos::en_linea(texto, 280, ruta, campo, problemas);
+}
+
+fn validar_predecir(
+    t: &PredecirSalida,
+    nivel: Nivel,
+    v: Option<&Verificacion>,
+    ruta: &str,
+    problemas: &mut Problemas,
+) {
+    let real = v.and_then(|v| v.salida.as_deref());
+    if let Some(v) = v
+        && !matches!(v.resultado, Resultado::Compila | Resultado::Panico)
+    {
+        problemas.error(
+            ruta,
+            "[verificacion].resultado",
+            "para predecir la salida, el programa tiene que compilar",
+        );
+    }
+    match (t.modo, nivel) {
+        (ModoSalida::Elegir, Nivel::N2 | Nivel::N3) => problemas.aviso(
+            ruta,
+            "[predecir_salida].modo",
+            "en N2 y N3 se escribe la salida (`modo = \"escribir\"`)",
+        ),
+        (ModoSalida::Escribir, Nivel::N1) => problemas.aviso(
+            ruta,
+            "[predecir_salida].modo",
+            "en N1 se elige entre candidatas (`modo = \"elegir\"`)",
+        ),
+        _ => {}
+    }
+    if t.modo == ModoSalida::Elegir && !(2..=3).contains(&t.candidatas.len()) {
+        problemas.error(
+            ruta,
+            "[[predecir_salida.candidatas]]",
+            "en modo elegir van 2 o 3 candidatas equivocadas",
+        );
+    }
+    if t.modo == ModoSalida::Escribir && !t.candidatas.is_empty() {
+        problemas.error(
+            ruta,
+            "[[predecir_salida.candidatas]]",
+            "las candidatas son del modo elegir",
+        );
+    }
+    let mut vistas: Vec<&str> = Vec::new();
+    for (lista, nombre) in [(&t.candidatas, "candidatas"), (&t.conocidas, "conocidas")] {
+        for (n, c) in lista.iter().enumerate() {
+            let campo = format!("[[predecir_salida.{nombre}]] {}", n + 1);
+            if let Some(real) = real
+                && misma_salida(&c.salida, real)
+            {
+                problemas.error(
+                    ruta,
+                    &campo,
+                    format!(
+                        "es la salida real ({}): aquí van solo salidas equivocadas",
+                        en_una_linea(real)
+                    ),
+                );
+            }
+            if vistas.iter().any(|o| misma_salida(o, &c.salida)) {
+                problemas.error(ruta, &campo, "esta salida está repetida");
+            }
+            vistas.push(&c.salida);
+            feedback_valido(&c.feedback, ruta, &format!("{campo}.feedback"), problemas);
+        }
+    }
+}
+
+fn validar_compila(t: &Compila, v: Option<&Verificacion>, ruta: &str, problemas: &mut Problemas) {
+    let Some(v) = v else { return };
+    let compila = v.resultado == Resultado::Compila;
+    if v.resultado == Resultado::NoCompila {
+        if !(3..=4).contains(&t.motivos.len()) {
+            problemas.error(
+                ruta,
+                "[[compila.motivos]]",
+                "si no compila, van 3 o 4 motivos en lenguaje llano",
+            );
+        }
+        let correctos = t.motivos.iter().filter(|m| m.correcto).count();
+        if correctos != 1 {
+            problemas.error(
+                ruta,
+                "[[compila.motivos]]",
+                format!("hay {correctos} con `correcto = true`: tiene que haber uno"),
+            );
+        }
+    } else if !t.motivos.is_empty() {
+        problemas.error(
+            ruta,
+            "[[compila.motivos]]",
+            "sobran: los motivos son para cuando no compila",
+        );
+    }
+    for (n, m) in t.motivos.iter().enumerate() {
+        let campo = format!("[[compila.motivos]] {}", n + 1);
+        textos::en_linea(&m.texto, 90, ruta, &campo, problemas);
+        if m.correcto {
+            if m.malentendido.is_some() || m.feedback.is_some() {
+                problemas.error(
+                    ruta,
+                    &campo,
+                    "el correcto no lleva `malentendido` ni `feedback`",
+                );
+            }
+        } else {
+            respuesta(
+                false,
+                &None,
+                &m.malentendido,
+                &m.feedback,
+                ruta,
+                &campo,
+                problemas,
+            );
+        }
+    }
+    if !(2..=3).contains(&t.salidas.len()) {
+        problemas.error(
+            ruta,
+            "[[compila.salidas]]",
+            "van 2 o 3 salidas: lo que se ofrece a quien dice «Compila»",
+        );
+    }
+    let correctas = t.salidas.iter().filter(|s| s.correcta).count();
+    if compila && correctas != 1 {
+        problemas.error(
+            ruta,
+            "[[compila.salidas]]",
+            "si compila, una salida lleva `correcta = true` y es la real",
+        );
+    }
+    if !compila && correctas != 0 {
+        problemas.error(
+            ruta,
+            "[[compila.salidas]]",
+            "si no compila, ninguna salida es correcta",
+        );
+    }
+    for (n, s) in t.salidas.iter().enumerate() {
+        let campo = format!("[[compila.salidas]] {}", n + 1);
+        if s.correcta {
+            if let Some(real) = &v.salida
+                && !misma_salida(&s.salida, real)
+            {
+                problemas.error(
+                    ruta,
+                    &campo,
+                    format!(
+                        "es la correcta, pero no coincide con [verificacion].salida ({})",
+                        en_una_linea(real)
+                    ),
+                );
+            }
+        } else {
+            if let Some(real) = &v.salida
+                && misma_salida(&s.salida, real)
+            {
+                problemas.error(ruta, &campo, "es la salida real: márcala `correcta = true`");
+            }
+            respuesta(
+                false,
+                &None,
+                &s.malentendido,
+                &s.feedback,
+                ruta,
+                &campo,
+                problemas,
+            );
+        }
+    }
+}
+
+fn ids_de(marcadores: &[Marcador]) -> Vec<&str> {
+    marcadores.iter().map(|m| m.id.as_str()).collect()
+}
+
+fn validar_hueco(t: &Hueco, marcadores: &[Marcador], ruta: &str, problemas: &mut Problemas) {
+    let ids: Vec<&str> = t.huecos.iter().map(|h| h.id.as_str()).collect();
+    if ids != ids_de(marcadores) {
+        problemas.error(
+            ruta,
+            "[[hueco.huecos]]",
+            format!(
+                "los huecos declarados ({}) no son los marcadores del código ({}), en el mismo orden",
+                ids.join(", "),
+                ids_de(marcadores).join(", ")
+            ),
+        );
+    }
+    if let Some(zona) = marcadores.iter().find(|m| m.inicial.is_some()) {
+        problemas.error(
+            ruta,
+            "codigo",
+            format!(
+                "el hueco «{}» tiene texto inicial (@@id:texto@@): en un hueco se escribe @@{}@@",
+                zona.id, zona.id
+            ),
+        );
+    }
+    for h in &t.huecos {
+        let campo = format!("[[hueco.huecos]] {}", h.id);
+        if !t.enlazados && h.aceptadas.is_empty() {
+            problemas.error(
+                ruta,
+                &campo,
+                "falta al menos una aceptada: la primera es la canónica",
+            );
+        }
+        let mut vistos = BTreeSet::new();
+        for a in &h.aceptadas {
+            if !vistos.insert(a.texto.trim()) {
+                problemas.error(ruta, &campo, format!("«{}» está repetida", a.texto));
+            }
+        }
+        for (n, i) in h.incorrectas.iter().enumerate() {
+            let campo_i = format!("{campo}.incorrectas {}", n + 1);
+            if h.aceptadas.iter().any(|a| a.texto.trim() == i.texto.trim()) {
+                problemas.error(
+                    ruta,
+                    &campo_i,
+                    format!("«{}» también está entre las aceptadas", i.texto),
+                );
+            }
+            feedback_valido(&i.feedback, ruta, &campo_i, problemas);
+        }
+    }
+    if t.enlazados {
+        if t.soluciones.is_empty() {
+            problemas.error(
+                ruta,
+                "[[hueco.soluciones]]",
+                "con `enlazados = true` hace falta al menos una solución",
+            );
+        }
+        for (n, s) in t.soluciones.iter().enumerate() {
+            if s.valores.len() != t.huecos.len() {
+                problemas.error(
+                    ruta,
+                    format!("[[hueco.soluciones]] {}", n + 1),
+                    format!(
+                        "lleva {} valores y hay {} huecos",
+                        s.valores.len(),
+                        t.huecos.len()
+                    ),
+                );
+            }
+        }
+    }
+    if t.modo == ModoHueco::Fichas {
+        if t.fichas.is_empty() {
+            problemas.error(
+                ruta,
+                "[hueco].fichas",
+                "en modo fichas, se listan las fichas",
+            );
+        }
+        for h in &t.huecos {
+            for a in &h.aceptadas {
+                if !t.fichas.contains(&a.texto) {
+                    problemas.error(
+                        ruta,
+                        "[hueco].fichas",
+                        format!("falta la aceptada «{}» entre las fichas", a.texto),
+                    );
+                }
+            }
+        }
+    }
+}
+
+fn validar_ordenar(
+    t: &Ordenar,
+    lineas: &[&str],
+    linea_valida: &dyn Fn(u32) -> Result<(), String>,
+    ruta: &str,
+    problemas: &mut Problemas,
+) {
+    for f in &t.fijas {
+        if let Err(e) = linea_valida(*f) {
+            problemas.error(ruta, "[ordenar].fijas", e);
+        }
+    }
+    let mut usadas = BTreeSet::new();
+    for grupo in &t.libres {
+        if grupo.len() < 2 {
+            problemas.error(
+                ruta,
+                "[ordenar].libres",
+                "un grupo libre tiene al menos 2 líneas",
+            );
+        }
+        for (i, linea) in grupo.iter().enumerate() {
+            if let Err(e) = linea_valida(*linea) {
+                problemas.error(ruta, "[ordenar].libres", e);
+            }
+            if t.fijas.contains(linea) {
+                problemas.error(
+                    ruta,
+                    "[ordenar].libres",
+                    format!("la línea {linea} es fija: no puede estar en un grupo libre"),
+                );
+            }
+            if !usadas.insert(*linea) {
+                problemas.error(
+                    ruta,
+                    "[ordenar].libres",
+                    format!("la línea {linea} está en dos grupos"),
+                );
+            }
+            if i > 0 && *linea != grupo[i - 1] + 1 {
+                problemas.error(
+                    ruta,
+                    "[ordenar].libres",
+                    "las líneas de un grupo libre son consecutivas: [2, 3]",
+                );
+            }
+        }
+    }
+    for (n, trampa) in t.trampas.iter().enumerate() {
+        let campo = format!("[[ordenar.trampas]] {}", n + 1);
+        if let Err(e) = linea_valida(trampa.sustituye) {
+            problemas.error(ruta, &campo, e);
+        } else if lineas[trampa.sustituye as usize - 1].trim() == trampa.texto.trim() {
+            problemas.error(
+                ruta,
+                &campo,
+                "es igual que la línea que sustituye: no es una trampa",
+            );
+        }
+        if t.fijas.contains(&trampa.sustituye) {
+            problemas.error(
+                ruta,
+                &campo,
+                "sustituye a una línea fija, que el jugador no mueve",
+            );
+        }
+        feedback_valido(&trampa.feedback, ruta, &campo, problemas);
+    }
+    let moviles = lineas
+        .iter()
+        .enumerate()
+        .filter(|(i, l)| !l.trim().is_empty() && !t.fijas.contains(&(*i as u32 + 1)))
+        .count();
+    if t.exhaustivo && moviles > 6 {
+        problemas.error(
+            ruta,
+            "[ordenar].exhaustivo",
+            format!(
+                "hay {moviles} fichas móviles: con más de 6 no se prueban todas las permutaciones"
+            ),
+        );
+    }
+}
+
+fn validar_arreglar(t: &Arreglar, marcadores: &[Marcador], ruta: &str, problemas: &mut Problemas) {
+    if marcadores.is_empty() {
+        problemas.error(
+            ruta,
+            "codigo",
+            "un reto de arreglar marca sus zonas editables: @@id:texto inicial@@",
+        );
+    }
+    if let Some(hueco) = marcadores.iter().find(|m| m.inicial.is_none()) {
+        problemas.error(
+            ruta,
+            "codigo",
+            format!(
+                "la zona «{}» no tiene texto inicial: en arreglar se escribe @@{}:texto@@",
+                hueco.id, hueco.id
+            ),
+        );
+    }
+    let ids: BTreeSet<&str> = ids_de(marcadores).into_iter().collect();
+    let revisar_zonas =
+        |zonas: &BTreeMap<String, String>, campo: &str, problemas: &mut Problemas| {
+            for clave in zonas.keys() {
+                if !ids.contains(clave.as_str()) {
+                    problemas.error(
+                        ruta,
+                        campo,
+                        format!(
+                            "la zona «{clave}» no existe en el código (hay: {})",
+                            ids.iter().copied().collect::<Vec<_>>().join(", ")
+                        ),
+                    );
+                }
+            }
+            for prohibida in &t.prohibido {
+                if zonas
+                    .values()
+                    .any(|v| codigo::fichas_significativas(v).contains(prohibida))
+                {
+                    problemas.error(
+                        ruta,
+                        campo,
+                        format!("usa «{prohibida}», que está en `prohibido`"),
+                    );
+                }
+            }
+        };
+    if t.modo == ModoArreglar::Editar && t.arreglos.is_empty() {
+        problemas.error(
+            ruta,
+            "[[arreglar.arreglos]]",
+            "falta al menos un arreglo aceptado",
+        );
+    }
+    if t.arreglos.iter().filter(|a| a.recomendado).count() > 1 {
+        problemas.error(
+            ruta,
+            "[[arreglar.arreglos]]",
+            "como mucho uno lleva `recomendado = true`",
+        );
+    }
+    for (n, a) in t.arreglos.iter().enumerate() {
+        let campo = format!("[[arreglar.arreglos]] {}", n + 1);
+        revisar_zonas(&a.zonas, &campo, problemas);
+    }
+    for (n, a) in t.incorrectos.iter().enumerate() {
+        let campo = format!("[[arreglar.incorrectos]] {}", n + 1);
+        for clave in a.zonas.keys() {
+            if !ids.contains(clave.as_str()) {
+                problemas.error(
+                    ruta,
+                    &campo,
+                    format!("la zona «{clave}» no existe en el código"),
+                );
+            }
+        }
+        feedback_valido(&a.feedback, ruta, &campo, problemas);
+    }
+    if t.modo == ModoArreglar::Elegir {
+        if !(3..=4).contains(&t.propuestas.len()) {
+            problemas.error(
+                ruta,
+                "[[arreglar.propuestas]]",
+                "en modo elegir van 3 o 4 propuestas",
+            );
+        }
+        if !t.propuestas.iter().any(|p| p.correcta) {
+            problemas.error(
+                ruta,
+                "[[arreglar.propuestas]]",
+                "al menos una lleva `correcta = true`",
+            );
+        }
+        for (n, p) in t.propuestas.iter().enumerate() {
+            let campo = format!("[[arreglar.propuestas]] {}", n + 1);
+            revisar_zonas(&p.zonas, &campo, problemas);
+            if !p.correcta {
+                respuesta(
+                    false,
+                    &None,
+                    &p.malentendido,
+                    &p.feedback,
+                    ruta,
+                    &campo,
+                    problemas,
+                );
+            }
+        }
+    }
+}
+
+fn validar_elegir_tipo(t: &ElegirTipo, f: &RetoFuente, ruta: &str, problemas: &mut Problemas) {
+    if t.modo == ModoElegirTipo::Firma {
+        problemas.aviso(
+            ruta,
+            "[elegir_tipo].modo",
+            "el modo firma todavía no se verifica",
+        );
+        return;
+    }
+    if f.codigo.is_some() {
+        problemas.error(
+            ruta,
+            "codigo",
+            "en modo tabla el código lo genera el juego: sobra `codigo`",
+        );
+    }
+    let opciones: BTreeSet<&str> = t.opciones.iter().map(String::as_str).collect();
+    if opciones.len() != t.opciones.len() {
+        problemas.error(ruta, "[elegir_tipo].opciones", "hay tipos repetidos");
+    }
+    if !(3..=8).contains(&t.opciones.len()) {
+        problemas.error(ruta, "[elegir_tipo].opciones", "de 3 a 8 tipos");
+    }
+    if !(3..=6).contains(&t.filas.len()) {
+        problemas.error(ruta, "[[elegir_tipo.filas]]", "de 3 a 6 filas");
+    }
+    let variable = Regex::new(r"^[a-z][a-z0-9_]*$").expect("patrón válido");
+    let mut variables = BTreeSet::new();
+    for (n, fila) in t.filas.iter().enumerate() {
+        let campo = format!("[[elegir_tipo.filas]] {} ({})", n + 1, fila.variable);
+        textos::corto(&fila.dato, 60, ruta, &format!("{campo}.dato"), problemas);
+        if !variable.is_match(&fila.variable) {
+            problemas.error(
+                ruta,
+                &campo,
+                "la variable va en snake_case, sin tildes: saldo_final",
+            );
+        }
+        if !variables.insert(fila.variable.as_str()) {
+            problemas.error(ruta, &campo, "esta variable ya está en otra fila");
+        }
+        let mut clasificados = BTreeSet::new();
+        let todos = std::iter::once(fila.mejor.as_str())
+            .chain(fila.validos.iter().map(String::as_str))
+            .chain(fila.desaconsejados.iter().map(|d| d.tipo.as_str()));
+        for tipo in todos {
+            if !opciones.contains(tipo) {
+                problemas.error(ruta, &campo, format!("«{tipo}» no está en `opciones`"));
+            }
+            if !clasificados.insert(tipo) {
+                problemas.error(ruta, &campo, format!("«{tipo}» está clasificado dos veces"));
+            }
+        }
+        if !fila.validos.is_empty() && fila.nota_validos.is_none() {
+            problemas.error(
+                ruta,
+                &campo,
+                "con `validos`, falta `nota_validos`: qué sería mejor",
+            );
+        }
+        textos::en_linea(
+            &fila.feedback_general,
+            280,
+            ruta,
+            &format!("{campo}.feedback_general"),
+            problemas,
+        );
+        for d in &fila.desaconsejados {
+            feedback_valido(&d.feedback, ruta, &campo, problemas);
+        }
+    }
+}
+
+fn validar_bug(
+    t: &EncontrarBug,
+    v: Option<&Verificacion>,
+    lineas: &[&str],
+    linea_valida: &dyn Fn(u32) -> Result<(), String>,
+    ruta: &str,
+    problemas: &mut Problemas,
+) {
+    if let Some(real) = v.and_then(|v| v.salida.as_deref())
+        && misma_salida(real, &t.salida_esperada)
+    {
+        problemas.error(
+            ruta,
+            "[encontrar_bug].salida_esperada",
+            "es igual que la salida real: entonces no hay bug",
+        );
+    }
+    for l in &t.lineas_culpables {
+        if let Err(e) = linea_valida(*l) {
+            problemas.error(ruta, "[encontrar_bug].lineas_culpables", e);
+        }
+    }
+    for (n, a) in t.arreglos.iter().enumerate() {
+        let campo = format!("[[encontrar_bug.arreglos]] {}", n + 1);
+        if !t.lineas_culpables.contains(&a.linea) {
+            problemas.error(
+                ruta,
+                &campo,
+                format!(
+                    "arregla la línea {}, que no está en `lineas_culpables`",
+                    a.linea
+                ),
+            );
+        } else if lineas
+            .get(a.linea as usize - 1)
+            .is_some_and(|l| *l == a.texto)
+        {
+            problemas.error(ruta, &campo, "es igual que la línea original");
+        }
+    }
+    for (n, a) in t.arreglos_incorrectos.iter().enumerate() {
+        let campo = format!("[[encontrar_bug.arreglos_incorrectos]] {}", n + 1);
+        if let Err(e) = linea_valida(a.linea) {
+            problemas.error(ruta, &campo, e);
+        }
+        feedback_valido(&a.feedback, ruta, &campo, problemas);
+    }
+    for (n, l) in t.lineas_tentadoras.iter().enumerate() {
+        let campo = format!("[[encontrar_bug.lineas_tentadoras]] {}", n + 1);
+        if let Err(e) = linea_valida(l.linea) {
+            problemas.error(ruta, &campo, e);
+        }
+        if t.lineas_culpables.contains(&l.linea) {
+            problemas.error(
+                ruta,
+                &campo,
+                "es una línea culpable: no puede ser también tentadora",
+            );
+        }
+        feedback_valido(&l.feedback, ruta, &campo, problemas);
+    }
+}
+
+fn validar_match(
+    t: &CompletarMatch,
+    marcadores: &[Marcador],
+    ruta: &str,
+    problemas: &mut Problemas,
+) {
+    let ids: Vec<&str> = t.brazos.iter().map(|b| b.id.as_str()).collect();
+    if ids != ids_de(marcadores) {
+        problemas.error(
+            ruta,
+            "[completar_match].brazos",
+            format!(
+                "los brazos ({}) no son los marcadores del código ({})",
+                ids.join(", "),
+                ids_de(marcadores).join(", ")
+            ),
+        );
+    }
+    let paleta: BTreeSet<&str> = t.paleta.iter().map(String::as_str).collect();
+    if paleta.len() != t.paleta.len() {
+        problemas.error(ruta, "[completar_match].paleta", "hay fichas repetidas");
+    }
+    for b in &t.brazos {
+        for a in &b.aceptadas {
+            if !paleta.contains(a.as_str()) {
+                problemas.error(
+                    ruta,
+                    "[completar_match].brazos",
+                    format!("«{a}» no está en la paleta"),
+                );
+            }
+        }
+    }
+    for f in &t.fichas {
+        if !paleta.contains(f.texto.as_str()) {
+            problemas.error(
+                ruta,
+                "[[completar_match.fichas]]",
+                format!("«{}» no está en la paleta", f.texto),
+            );
+        }
+        feedback_valido(&f.feedback, ruta, "[[completar_match.fichas]]", problemas);
+    }
+    let combinaciones = t.paleta.len().pow(t.brazos.len() as u32);
+    if combinaciones > 216 {
+        problemas.error(
+            ruta,
+            "[completar_match]",
+            format!("{combinaciones} combinaciones (máximo 216): menos fichas o menos brazos"),
+        );
+    }
+}
+
+/// Todos los textos que ve quien juega, con el nombre de su campo. El código y las salidas no
+/// cuentan: el canon permite, por ejemplo, `struct Linterna` en un programa.
+pub fn textos_visibles(f: &RetoFuente) -> Vec<(String, &str)> {
+    let mut lista: Vec<(String, &str)> = vec![
+        ("titulo".into(), f.titulo.as_str()),
+        ("enunciado".into(), f.enunciado.as_str()),
+        ("explicacion".into(), f.explicacion.as_str()),
+    ];
+    for (n, p) in f.pistas.iter().enumerate() {
+        lista.push((format!("[[pistas]] {}", n + 1), &p.texto));
+    }
+    if let Some(p) = &f.porque {
+        for (n, r) in p.razones.iter().enumerate() {
+            lista.push((format!("[porque].razones[{n}]"), &r.texto));
+        }
+    }
+    let mut extra: Vec<(String, Option<&str>)> = Vec::new();
+    if let Some(t) = &f.opcion_multiple {
+        for (n, o) in t.opciones.iter().enumerate() {
+            extra.push((
+                format!("[[opcion_multiple.opciones]] {}", n + 1),
+                Some(&o.texto),
+            ));
+            extra.push((
+                format!("[[opcion_multiple.opciones]] {}.al_acertar", n + 1),
+                o.al_acertar.as_deref(),
+            ));
+            extra.push((
+                format!("[[opcion_multiple.opciones]] {}.feedback", n + 1),
+                o.feedback.as_deref(),
+            ));
+        }
+    }
+    if let Some(t) = &f.predecir_salida {
+        for c in t.candidatas.iter().chain(&t.conocidas) {
+            extra.push(("[predecir_salida] feedback".into(), Some(&c.feedback)));
+        }
+    }
+    if let Some(t) = &f.compila {
+        for m in &t.motivos {
+            extra.push(("[[compila.motivos]]".into(), Some(&m.texto)));
+            extra.push(("[[compila.motivos]].feedback".into(), m.feedback.as_deref()));
+        }
+        for s in &t.salidas {
+            extra.push(("[[compila.salidas]].feedback".into(), s.feedback.as_deref()));
+        }
+    }
+    if let Some(t) = &f.hueco {
+        for h in &t.huecos {
+            for a in &h.aceptadas {
+                extra.push(("[[hueco.huecos]].aceptadas.nota".into(), a.nota.as_deref()));
+            }
+            for i in &h.incorrectas {
+                extra.push((
+                    "[[hueco.huecos]].incorrectas.feedback".into(),
+                    Some(&i.feedback),
+                ));
+            }
+        }
+    }
+    if let Some(t) = &f.ordenar {
+        for tr in &t.trampas {
+            extra.push(("[[ordenar.trampas]].feedback".into(), Some(&tr.feedback)));
+        }
+    }
+    if let Some(t) = &f.arreglar {
+        for a in &t.arreglos {
+            extra.push(("[[arreglar.arreglos]].nota".into(), a.nota.as_deref()));
+        }
+        for a in &t.incorrectos {
+            extra.push((
+                "[[arreglar.incorrectos]].feedback".into(),
+                Some(&a.feedback),
+            ));
+        }
+        for p in &t.propuestas {
+            extra.push((
+                "[[arreglar.propuestas]].feedback".into(),
+                p.feedback.as_deref(),
+            ));
+        }
+    }
+    if let Some(t) = &f.elegir_tipo {
+        for fila in &t.filas {
+            extra.push(("[[elegir_tipo.filas]].dato".into(), Some(&fila.dato)));
+            extra.push((
+                "[[elegir_tipo.filas]].nota_validos".into(),
+                fila.nota_validos.as_deref(),
+            ));
+            extra.push((
+                "[[elegir_tipo.filas]].feedback_general".into(),
+                Some(&fila.feedback_general),
+            ));
+            for d in &fila.desaconsejados {
+                extra.push((
+                    "[[elegir_tipo.filas]].desaconsejados".into(),
+                    Some(&d.feedback),
+                ));
+            }
+        }
+    }
+    if let Some(t) = &f.encontrar_bug {
+        for a in &t.arreglos {
+            extra.push(("[[encontrar_bug.arreglos]].nota".into(), a.nota.as_deref()));
+        }
+        for a in &t.arreglos_incorrectos {
+            extra.push((
+                "[[encontrar_bug.arreglos_incorrectos]].feedback".into(),
+                Some(&a.feedback),
+            ));
+        }
+        for l in &t.lineas_tentadoras {
+            extra.push((
+                "[[encontrar_bug.lineas_tentadoras]].feedback".into(),
+                Some(&l.feedback),
+            ));
+        }
+    }
+    if let Some(t) = &f.completar_match {
+        for ficha in &t.fichas {
+            extra.push((
+                "[[completar_match.fichas]].feedback".into(),
+                Some(&ficha.feedback),
+            ));
+        }
+        for nota in t.notas.values() {
+            extra.push(("[completar_match].notas".into(), Some(nota)));
+        }
+    }
+    if let Some(t) = &f.senalar {
+        extra.push(("[senalar].pregunta".into(), Some(&t.pregunta)));
+    }
+    if let Some(t) = &f.montaje {
+        extra.push(("[montaje].invitacion".into(), Some(&t.invitacion)));
+    }
+    lista.extend(extra.into_iter().filter_map(|(c, t)| t.map(|t| (c, t))));
+    lista
+}
+
+fn coincide(patron: &str, texto: &str) -> bool {
+    Regex::new(patron).expect("patrón válido").is_match(texto)
+}

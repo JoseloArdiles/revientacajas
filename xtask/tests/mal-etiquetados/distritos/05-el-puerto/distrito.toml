@@ -1,0 +1,6 @@
+#:schema ../../../../../contenido/esquema/distrito.schema.json
+# Distrito de pruebas: los retos de esta carpeta están mal etiquetados a propósito.
+id = "05-el-puerto"
+parada = 5
+nombre = "El Puerto"
+capitulos_temario = [5]

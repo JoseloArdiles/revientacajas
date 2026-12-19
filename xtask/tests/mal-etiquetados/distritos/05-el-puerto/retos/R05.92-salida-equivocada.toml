@@ -1,0 +1,35 @@
+#:schema ../../../../../../contenido/esquema/reto.schema.json
+# MAL ETIQUETADO A PROPÓSITO: la segunda línea que imprime es «ron», no «ron añejo».
+id = "R05.92"
+tipo = "predecir_salida"
+titulo = "La taquilla gemela (salida equivocada)"
+nivel = "N2"
+conceptos = ["C05.7"]
+estado = "borrador"
+enunciado = "Escribe exactamente lo que aparece en la pantalla:"
+codigo = '''
+fn main() {
+    let mut original = String::from("ron");
+    let gemela = original.clone();
+    original.push_str(" añejo");
+    println!("{original}");
+    println!("{gemela}");
+}
+'''
+libro = "4.1"
+explicacion = "`clone()` encarga una taquilla gemela: lo que se añade a una no llega a la otra."
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas taquillas hay tras la línea 3?" },
+    { herramienta = "rayos_x", texto = "La línea 4 cambia una sola variable.", lineas = [4] },
+    { herramienta = "chuleta", texto = "Tras clonar, cada variable tiene su propia taquilla." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+ron añejo
+ron añejo
+'''
+
+[predecir_salida]
+modo = "escribir"

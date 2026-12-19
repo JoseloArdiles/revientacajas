@@ -1,0 +1,44 @@
+#:schema ../../../../../../contenido/esquema/reto.schema.json
+# MAL ETIQUETADO A PROPÓSITO: declara que compila, pero rustc lo rechaza con E0382.
+id = "R05.93"
+tipo = "compila"
+titulo = "El plano entregado (compila falso)"
+nivel = "N2"
+conceptos = ["C05.4"]
+estado = "borrador"
+enunciado = "¿Compila este programa?"
+codigo = '''
+fn main() {
+    let plano = String::from("muelle 3");
+    let copia = plano;
+    println!("{plano} y {copia}");
+}
+'''
+libro = "4.1"
+explicacion = "Quien escribió esto creyó que `let copia = plano;` fotocopia el texto."
+pistas = [
+    { herramienta = "estetoscopio", texto = "Esto va de **mover**." },
+    { herramienta = "rayos_x", texto = "Sigue a `plano` desde la línea 3.", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "Con números sí compila: los enteros se fotocopian." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+muelle 3 y muelle 3
+'''
+
+[compila]
+
+[[compila.salidas]]
+salida = '''
+muelle 3 y muelle 3
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+ y muelle 3
+'''
+malentendido = "mover-vacia-el-original"
+feedback = "Mover no deja un texto vacío: deja la variable sin llave."

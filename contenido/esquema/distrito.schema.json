@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "description": "`distrito.toml`: los metadatos de un distrito. En S5 solo se leen los campos que necesita la\nvalidación de los retos; las cajas, las ranuras y el plan del Jefe llegan con XT02.",
+  "properties": {
+    "capitulos_temario": {
+      "description": "Los capítulos del temario que cubre. Los retos `R05.x` necesitan el capítulo 5.",
+      "items": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "id": {
+      "description": "Igual que el nombre de la carpeta: `05-el-puerto`.",
+      "pattern": "^(\\d{2}-[a-z0-9]+(-[a-z0-9]+)*|banco-central)$",
+      "type": "string"
+    },
+    "nombre": {
+      "description": "El nombre del canon (c.1): «El Puerto».",
+      "type": "string"
+    },
+    "parada": {
+      "description": "La parada de la Línea 1, de 0 a 15 (el Banco Central llegará como `\"banco\"`).",
+      "format": "uint32",
+      "maximum": 15,
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "parada",
+    "nombre",
+    "capitulos_temario"
+  ],
+  "title": "Distrito de Revientacajas",
+  "type": "object"
+}
