@@ -1,0 +1,28 @@
+// servicios/datos/pruebas/wrangler.pruebas.jsonc
+//
+// SOLO para las pruebas en local (`node pruebas/lanzar.mjs`): el Worker de datos con D1 local de
+// Miniflare, sin rutas, sin compilación (lanzar.mjs compila antes) y envuelto en `espia.mjs`, que
+// anota qué cabeceras lee el Worker y qué consultas hace a D1. Nunca se despliega: no tiene nombre de
+// ninguna zona y su `database_id` no existe.
+{
+  "$schema": "../../../deploy/cloudflare/node_modules/wrangler/config-schema.json",
+  "name": "revientacajas-datos-pruebas",
+  "main": "espia.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "DATOS",
+      "database_name": "revientacajas-datos-local",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "../migraciones"
+    }
+  ],
+  "triggers": { "crons": ["17 3 * * *"] },
+  "observability": { "enabled": false, "logs": { "enabled": false, "invocation_logs": false } },
+  "vars": {
+    "RECOGIDA": "abierta",
+    "ORIGENES": "http://localhost:8799,https://revientacajas-ensayo.joseardiles.online"
+  }
+}

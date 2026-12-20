@@ -1,0 +1,18 @@
+[package]
+name = "servicio-datos"
+version = "0.0.1"
+description = "El Worker de datos de uso: recibe lotes, los valida con datos-uso y los guarda en D1 (plan 6.11.6)."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+datos-uso = { path = "../../crates/datos-uso" }
+serde.workspace = true
+serde_json.workspace = true
+# workers-rs, fijado (S12). Pide wasm-bindgen ^0.2.130: comparte la versión exacta de nucleo-web.
+worker = { version = "=0.9.0", default-features = false, features = ["d1"] }

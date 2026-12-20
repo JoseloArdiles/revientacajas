@@ -1,0 +1,4 @@
+# Lo genera worker-build (node compilar.mjs): no se versiona.
+build/
+# Estado local de wrangler dev (pruebas/lanzar.mjs).
+.wrangler/
