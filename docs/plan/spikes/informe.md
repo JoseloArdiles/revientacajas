@@ -17,19 +17,20 @@ arquitectura con estos datos.
 | S10. Taller ampliado | **Superado** en el equipo de desarrollo y en Windows Sandbox sin Build Tools (9 de 9 criterios): arnés propio de `#[test]` con los tres casos de `should_panic`, carpeta de solo lectura, `win.ini` con «Operation not permitted», tu cerradura por tuberías, etapa 05 con `azar`, varios archivos y biblioteca más binario. Programa del instalador: 21,6 MB (unos 23,7 MB cuando la app use el arnés propio) | 19-12-2026 |
 | S6. Arte y apertura | **Superado** en las pruebas automáticas: capa frontal de 19,3 KB, apertura de 458 KB a 2x, los 24 fotogramas listos en 78 a 307 ms (Chromium y Firefox) y sin fotogramas saltados, axe sin violaciones de noche y de día. Biblioteca de materiales y luces, receta, anclajes, conversión y reproductor. Falta que apruebes el aspecto ([guía](s6-revision.md)), Safari de verdad y un móvil | 19-12-2026 |
 | S11. Regresión visual y tipografía | **Superado** en el equipo, dentro de la imagen oficial de Playwright con Docker: la misma captura 10 veces seguidas da 0 píxeles de diferencia (130 de 130 con tolerancia 0, y 100 de 100 en una réplica limpia del trabajo nuevo de la CI); Archivo y Besley pesan 82,8 KB de 90 y Recursive 39,0 KB de 40, con ejes recortados (el plan B); el cero lleva barra siempre. Las capturas han cazado un fallo de la lámina de S3. Falta que apruebes la tipografía ([guía](s11-revision.md)) y ver el trabajo nuevo en la CI | 19-12-2026 |
-| S7. Despliegue | **Medido en local; la parte desplegada está pendiente.** Con `wrangler dev` y la configuración real, en Chromium, Firefox y WebKit: enlace profundo, cero violaciones de CSP y cero errores en la consola, **cero peticiones a otros orígenes** (de 183 a 290 por recorrido), sin conexión tras la primera visita (58 archivos precargados), Opus en WebM elegido y reproducido en Chromium y Firefox, AVIF de 10 bits en Chromium y Firefox. Lighthouse de accesibilidad 100; LCP de 3,6 s con el 4G simulado de Lighthouse (en local). Faltan la URL de versión en Cloudflare (crear, subir, encender, probar, apagar) y Safari de verdad ([guía](s7-prueba-safari.md)) | 19-12-2026 |
+| S7. Despliegue | **Superado en Cloudflare**, salvo Safari. En la URL de versión, en Chromium, Firefox y WebKit: enlace profundo, cero violaciones de CSP, **cero peticiones a otros orígenes** (de 181 a 256 por recorrido), sin conexión tras la primera visita (58 archivos precargados), Opus en WebM elegido y reproducido. Núcleo listo a los 1,7 s con el 4G rápido y a los 4,9 s con el lento (CPU ×4, 298 KB). Cloudflare pone `X-Robots-Tag: noindex`; apagada, la URL da 404. Lighthouse de accesibilidad 100 (en local). Falta Safari de verdad ([guía](s7-prueba-safari.md)) | 20-12-2026 |
 | S12 | Sin empezar | |
 
 ---
 
 ## S7. Despliegue
 
-**Rama:** `h0/s7-despliegue`. **Dónde se midió:** en el equipo de desarrollo (Windows 11 Pro), con
-Node 24.22.1, Playwright 1.66.0 (Chromium 1259, Firefox y WebKit de Playwright), `wrangler` 4.173.1
-(`wrangler dev`, sin *token* ni cuenta) y Lighthouse 13.9.1 con el Chromium de Playwright. **Nada
-se ha desplegado**: todo lo de esta sección es **en local**, contra `wrangler dev` con
-`deploy/cloudflare/wrangler.jsonc` y el `_headers` de verdad. La fase desplegada (la URL de versión
-en Cloudflare y Safari en un iPhone o un Mac) está pendiente y tiene sus pasos al final.
+**Rama:** `h0/s7-despliegue` (fase local, PR #11) y `h0/s7-desplegada` (los resultados en
+Cloudflare). **Dónde se midió:** en el equipo de desarrollo (Windows 11 Pro), con Node 24.22.1,
+Playwright 1.66.0 (Chromium 1259, Firefox y WebKit de Playwright), `wrangler` 4.173.1 y Lighthouse
+13.9.1 con el Chromium de Playwright. Primero **en local**, contra `wrangler dev` con
+`deploy/cloudflare/wrangler.jsonc` y el `_headers` de verdad; después, el 20-12-2026, **contra una
+URL de versión de Cloudflare**, encendida para la prueba y apagada al terminar (ver «Resultados en
+Cloudflare»). Falta Safari en un iPhone o un Mac.
 
 ### Qué se ha construido
 
@@ -67,17 +68,17 @@ cachés y despliega; mientras dure el estado «antes» se para si `wrangler.json
 
 ### Criterios medidos
 
-| Criterio (tabla 6.13) | Resultado en local | ¿Cumple? |
+| Criterio (tabla 6.13) | Resultado (en local y en Cloudflare) | ¿Cumple? |
 |---|---|---|
-| Un enlace profundo funciona | `/ajustes/aspecto` responde 200 y pinta Ajustes; `/plano` responde 200 y la web enseña su 404. En los 3 motores | Sí, en local |
-| Cero errores de CSP | Recorrido por `/` (respondiendo una rueda con el WASM), `/ajustes/aspecto`, `/dev/apertura` (girando la manivela), `/dev/editor` (CodeMirror), `/dev/lamina` y `/dev/despliegue`: **0** eventos `securitypolicyviolation` y **0** errores en la consola, en los 3 motores. La cabecera lleva los mismos *hashes* que la `<meta>` | Sí, en local |
-| Cero peticiones a otros orígenes | En ese recorrido, **0** de 290 (Chromium), 0 de 183 (Firefox) y 0 de 218 (WebKit), contando las del *service worker* | Sí, en local |
-| Funciona sin conexión tras la primera visita | 58 archivos en la caché de la versión. Con `context.setOffline(true)`: la portada recarga, el WASM responde una rueda, `/ajustes/aspecto` escrito a mano sale y `/dev/despliegue` dice «controla esta página». En los 3 motores | Sí, en local |
-| Opus en WebM suena, con AAC de respaldo en WebKit | Chromium y Firefox: `canPlayType` «probably» para los dos, eligen **Opus en WebM** y suena hasta el final. El WebKit de Playwright para Windows dice «probably» para los dos y no carga ninguno: no tiene reproductor de audio | Chromium y Firefox, sí; **Safari, pendiente** |
-| AVIF de 10 bits en Safari | Se descodifica en Chromium y Firefox (1600 × 1000). El WebKit de Playwright para Windows no trae AVIF (como en S6) | **Pendiente de Safari** |
-| Lighthouse de accesibilidad ≥ 95 | **100** en `/` y en `/ajustes/aspecto` (Lighthouse 13.9.1, móvil por defecto, contra `wrangler dev`) | Sí, en local |
-| Carga ≤ 4 s en 4G simulado | Lighthouse móvil (4G lento simulado, CPU ×4): **LCP 3,6 s**, FCP 0,9 s, TBT 20 ms, rendimiento 90 en `/`. Playwright por CDP, hasta que el núcleo está listo (la marca `nucleo-listo`) y con la CPU ×4: **1,55 s** con el 4G rápido de las DevTools y **5,3 s** con su 4G lento aplicado (562,5 ms de latencia por petición). 296 KB transferidos (brotli de `wrangler dev`). Ver «Lo que el plan tiene que ajustar», 8 | Sí con el 4G de Lighthouse y el rápido; no con el lento aplicado. **En local**: falta medirlo contra Cloudflare |
-| Una URL de versión con alias abre la web encendida y deja de responder apagada | En local solo se comprueba la comprobación: `wrangler dev` sí sirve la web y un puerto cerrado no | **Pendiente de la fase desplegada** |
+| Un enlace profundo funciona | `/ajustes/aspecto` responde 200 y pinta Ajustes; `/plano` responde 200 y la web enseña su 404. En los 3 motores, en local y en Cloudflare | Sí |
+| Cero errores de CSP | Recorrido por `/` (respondiendo una rueda con el WASM), `/ajustes/aspecto`, `/dev/apertura` (girando la manivela), `/dev/editor` (CodeMirror), `/dev/lamina` y `/dev/despliegue`: **0** eventos `securitypolicyviolation` y **0** errores en la consola, en los 3 motores, en local y en Cloudflare. La cabecera lleva los mismos *hashes* que la `<meta>` | Sí |
+| Cero peticiones a otros orígenes | En ese recorrido, contando las del *service worker*: en Cloudflare, **0** de 256 (Chromium), 0 de 181 (Firefox) y 0 de 218 (WebKit); en local, 0 de 290, 183 y 218 | Sí |
+| Funciona sin conexión tras la primera visita | 58 archivos en la caché de la versión. Con `context.setOffline(true)`: la portada recarga, el WASM responde una rueda, `/ajustes/aspecto` escrito a mano sale y `/dev/despliegue` dice «controla esta página». En los 3 motores, en local y en Cloudflare | Sí |
+| Opus en WebM suena, con AAC de respaldo en WebKit | Chromium y Firefox: `canPlayType` «probably» para los dos, eligen **Opus en WebM** y suena hasta el final, en local y en Cloudflare. El WebKit de Playwright para Windows dice «probably» para los dos y no carga ninguno: no tiene reproductor de audio | Chromium y Firefox, sí; **Safari, pendiente** |
+| AVIF de 10 bits en Safari | Se descodifica en Chromium y Firefox (1600 × 1000), en local y en Cloudflare. El WebKit de Playwright para Windows no trae AVIF (como en S6) | **Pendiente de Safari** |
+| Lighthouse de accesibilidad ≥ 95 | **100** en `/` y en `/ajustes/aspecto` (Lighthouse 13.9.1, móvil por defecto, contra `wrangler dev`). No se repitió en Cloudflare: es la misma compilación | Sí, en local |
+| Carga ≤ 4 s en 4G simulado | **En Cloudflare**, Playwright por CDP hasta que el núcleo está listo (la marca `nucleo-listo`), con la CPU ×4: **1,67 s** con el 4G rápido de las DevTools y **4,86 s** con su 4G lento aplicado (562,5 ms de latencia por petición); 298 KB transferidos. En local: 1,55 s y 5,3 s; Lighthouse móvil, **LCP 3,6 s**, FCP 0,9 s, TBT 20 ms, rendimiento 90 en `/`. Ver «Lo que el plan tiene que ajustar», 8 | Sí con el 4G de Lighthouse (en local) y el rápido (en Cloudflare); no con el lento aplicado |
+| Una URL de versión con alias abre la web encendida y deja de responder apagada | Encendida, `https://s7-<sufijo>-revientacajas.revientacajas.workers.dev/` sirve la web (200) y pasa todas las pruebas de arriba. Apagada con `accion=apagar`, responde **HTTP 404** (una página de Cloudflare de 19 984 bytes) y la prueba «la URL apagada ya no sirve la web» pasa contra esa dirección. La dirección principal `revientacajas.revientacajas.workers.dev` dio 404 todo el rato | Sí |
 | Safari: la partida tras 7 días, con y sin `persist()`, y en la pantalla de inicio | [Guía](s7-prueba-safari.md) y la página `/dev/despliegue` | **Pendiente** (te toca, si tienes iPhone o Mac) |
 
 Además: `npm run e2e:despliegue -- --repeat-each=3` pasa 57 de 57 (24 saltadas a propósito: lo que
@@ -91,12 +92,30 @@ publicación), las 6 pruebas de humo de S9 pasan; no registra el *service worker
 --dry-run`, `versions upload --dry-run` y `triggers deploy --dry-run` leen la configuración sin
 errores; el último dice «No targets to deploy»: no hay rutas que tocar.
 
-### Lo que queda para la fase desplegada
+### Resultados en Cloudflare
 
-Desde `main`, después de fusionar (con la etiqueta `seguridad-revisada`: la PR toca `deploy/**` y
-`.github/workflows/*`). Cada trabajo con *token* espera tu aprobación en el entorno `vista-previa`:
+El 19 y el 20-12-2026, desde `main` (60e7b8b), con cada trabajo con *token* aprobado a mano en el
+entorno `vista-previa`:
 
-1. **Crear el Worker sin dirección** (una vez):
+| Paso | Ejecución | Resultado |
+|---|---|---|
+| `crear` (compilación de publicación) | 50552597568 | El Worker `revientacajas` existe, sin rutas ni dominios, con `workers_dev` apagado. `revientacajas.joseardiles.online` sigue sirviendo el juego de terminal (200, `ttyd - Terminal`) |
+| `subir` (`alias=s7`, compilación `desarrollo`) | 50553729724 | Versión `f2ff95e4` con el alias `s7-<sufijo>`; el sufijo no sale en el registro |
+| `encender` | 50553943783 | Bien, pero **la cuenta no tenía subdominio `workers.dev`** y la URL de versión no tenía dónde vivir. Ver «Lo que el plan tiene que ajustar», 17 |
+| Subdominio de la cuenta | En el panel | Cloudflare lo crea al abrir *Workers & Pages* por primera vez, **con el nombre del correo**; se cambió a `revientacajas.workers.dev`. El certificado tardó unos 3 minutos |
+| Pruebas | `npm run e2e:despliegue` con `REVIENTACAJAS_URL_BASE` | **19 pasan, 0 fallan**, 8 saltadas a propósito (lo que solo se mide en Chromium y la URL apagada). Cabeceras: la CSP sellada, `nosniff` y **`X-Robots-Tag: noindex`, que pone Cloudflare** (`_headers` no la lleva) |
+| `apagar` | 50572698435 | La URL de versión responde 404; la prueba de la URL apagada pasa contra ella |
+
+Al terminar, el Worker sigue con `enabled: false` (sin `workers.dev`) y `previews_enabled: false`,
+sin rutas ni dominios. El *token* de `vista-previa` (solo *Workers Scripts: Edit* de la cuenta) bastó
+para `deploy`, `versions upload` y `triggers deploy`.
+
+### Cómo repetir la fase desplegada
+
+Desde `main`. Cada trabajo con *token* espera tu aprobación en el entorno `vista-previa`. La cuenta
+necesita un subdominio `workers.dev` (ya lo tiene: `revientacajas`).
+
+1. **Crear el Worker sin dirección** (una vez; ya está hecho):
    `gh workflow run web-vista-previa.yml --ref main -f accion=crear -f compilacion=publicacion`.
    Apruebas `crear`. Comprueba en el panel que `revientacajas` existe sin rutas ni dominios y con
    `workers.dev` y las URL de versión apagadas.
@@ -104,10 +123,11 @@ Desde `main`, después de fusionar (con la etiqueta `seguridad-revisada`: la PR 
    `gh workflow run web-vista-previa.yml --ref main -f accion=subir -f alias=s7 -f compilacion=desarrollo`.
    Apruebas `subir`. (Para Safari, también `-f alias=s7-safari` y `-f alias=s7-persist`.)
 3. **Encender:** `gh workflow run web-vista-previa.yml --ref main -f accion=encender`. Apruebas
-   `interruptor`. Copia del panel la dirección completa (*Deployments*, la versión con el alias).
+   `interruptor`. La dirección es `https://<alias>-revientacajas.revientacajas.workers.dev`, con el
+   alias completo (`s7-<sufijo>`) que se ve en el panel (*Deployments*, la versión). Tarda unos segundos.
 4. **Probar** desde `app/` (PowerShell), con `cargo xtask wasm` y `npm ci` hechos y los navegadores
    de Playwright instalados:
-   `$env:REVIENTACAJAS_URL_BASE = "https://s7-<sufijo>-revientacajas.<cuenta>.workers.dev"; npm run e2e:despliegue`.
+   `$env:REVIENTACAJAS_URL_BASE = "https://s7-<sufijo>-revientacajas.revientacajas.workers.dev"; npm run e2e:despliegue`.
    Apunta las anotaciones (peticiones, 4G, `x-robots-tag`). Si quieres, Lighthouse (comando en
    «Cómo probarlo»). Y el día 0 de la guía de Safari.
 5. **Apagar:** `gh workflow run web-vista-previa.yml --ref main -f accion=apagar`. Apruebas.
@@ -151,8 +171,8 @@ repositorio, revertir el *commit* de la PR.
 6. **Cómo se encienden y se apagan las URL de versión** (6.11.1 lo dejaba [sin verificar]):
    `wrangler versions upload` no cambia el ajuste; `wrangler triggers deploy` sí, con `preview_urls`
    explícito, y con esta configuración no toca nada más (en el *dry run*: «No targets»). Wrangler
-   4.173.1 lo marca como experimental. Que el *token* de solo *Workers Scripts: Edit* baste para ese
-   ajuste y para `versions upload` está [sin verificar] hasta la fase desplegada. Al encender se
+   4.173.1 lo marca como experimental. El *token* de solo *Workers Scripts: Edit* basta para ese
+   ajuste y para `versions upload` (comprobado en la fase desplegada). Al encender se
    encienden **todos** los alias guardados (hasta 1000), no solo el de la prueba: más razón para el
    sufijo enmascarado.
 7. **El primer despliegue.** Si `versions upload` puede crear el Worker está [sin verificar]; para no
@@ -163,8 +183,9 @@ repositorio, revertir el *commit* de la PR.
 8. **«4G» necesita definición.** Con el 4G simulado de Lighthouse (móvil, el de serie) el LCP de
    `/` es 3,6 s; midiendo hasta que el núcleo está listo con el 4G lento aplicado por las DevTools
    (562,5 ms por petición) salen 5,3 s, y con el 4G rápido, 1,55 s. Propuesta: el criterio es el LCP
-   de Lighthouse móvil y la marca `nucleo-listo` con el 4G rápido y la CPU ×4. Todo es en local, sin
-   la latencia real de Cloudflare: falta medirlo desplegado.
+   de Lighthouse móvil y la marca `nucleo-listo` con el 4G rápido y la CPU ×4. En Cloudflare salen
+   1,67 s con el rápido y 4,86 s con el lento: casi igual que en local, así que el límite lo pone la
+   red simulada, no el servidor.
 9. **La prueba de Safari no cabe en «1 día»:** necesita 7 días de uso de Safari entre dos visitas, y
    cada variante (sin `persist()`, con `persist()`) es un origen distinto, así que son dos alias. Las
    URL de versión se encienden dos veces (día 0 y día 8).
@@ -190,6 +211,15 @@ repositorio, revertir el *commit* de la PR.
     el error se vea. Las pruebas de audio de la CI (también las de H1 en adelante) necesitan esa
     salida nula; y el juego debe tratar «no hay salida de sonido» como un caso normal (sin sonido,
     sin error a la vista).
+17. **Las URL de versión necesitan un subdominio `workers.dev` en la cuenta**, aunque el Worker
+    tenga `workers_dev: false`. Esta cuenta no lo tenía: `encender` salió bien y la dirección no
+    existía. Cloudflare lo crea al abrir *Workers & Pages* en el panel por primera vez y le pone **el
+    nombre del correo**, que luego sale en todas las direcciones de prueba. Se cambió a
+    `revientacajas` (*Workers & Pages > Account details > Subdomain*). El plan (6.11.1) tiene que
+    contarlo como paso previo y fijar el nombre. Cambiar el subdominio rompe al momento las
+    direcciones del anterior; el certificado del nuevo tarda unos minutos.
+18. **Cloudflare pone `X-Robots-Tag: noindex` en las URL de versión** (regla 4 de 6.11.5): no hace
+    falta ponerlo en `_headers`. La prueba lo apunta; si un día no viniera, habría que añadirlo.
 
 ### Cómo probarlo en tu equipo
 
