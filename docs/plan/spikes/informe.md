@@ -92,10 +92,21 @@ Lo haces tú, con tu aprobación en cada paso que use el *token*. Nada de esto s
    ese nombre**: ni `revientacajas.joseardiles.online` ni otro.
 4. **La regla del WAF** (la única del plan Free): más de 20 peticiones a `/datos/` en 10 s desde una
    IP, bloqueo de 10 s, para `http.host eq "revientacajas-ensayo.joseardiles.online"`.
-5. **Los despliegues, uno a uno con tu aprobación**: falta el flujo (`datos.yml` de CI07, en el
-   entorno `datos`); no se ha creado en esta fase. Tiene que ejecutar wrangler **desde
-   `deploy/cloudflare/datos`** (ajuste 4), pasar antes `comprobar-datos.sh`, aplicar las
-   migraciones (`wrangler d1 migrations apply DATOS --remote`) y desplegar (`wrangler deploy`).
+5. **Los despliegues, uno a uno con tu aprobación**, con `.github/workflows/datos.yml` (CI07,
+   entorno `datos`; añadido después de la fase local, con `actionlint` 1.7.12 y `zizmor` 1.33.1 sin
+   avisos). Solo a mano y desde `main`, sin cachés y con wrangler ejecutado **desde
+   `deploy/cloudflare/datos`** (ajuste 4). Tres acciones:
+   - `compilar` (sin secretos): compila el Worker y hace `wrangler deploy --dry-run`.
+   - `migrar`: `comprobar-datos.sh` y `wrangler d1 migrations apply DATOS --remote`. Va antes del
+     primer despliegue.
+   - `desplegar`: `comprobar-datos.sh`, compila y `wrangler deploy`. La entrada `recogida`
+     (`abierta` o `cerrada`) es el interruptor general. El resumen recuerda mirar en el panel que la
+     ruta sigue en modo de fallo cerrado.
+
+   Borrar el Worker, la base y el registro DNS al terminar se hace en el panel: el flujo no borra
+   nada. Comandos:
+   `gh workflow run datos.yml --ref main -f accion=migrar` y, después,
+   `gh workflow run datos.yml --ref main -f accion=desplegar -f recogida=abierta`.
 6. **En el panel, después de desplegar**: la ruta en **modo de fallo cerrado**; Web Analytics,
    *Browser Insights* y Zaraz apagados; y, tras unos lotes, que **no hay registros de invocación**.
 7. **Qué medir allí**: la **CPU** por petición de un lote de 100 hechos (métricas del Worker, mediana
