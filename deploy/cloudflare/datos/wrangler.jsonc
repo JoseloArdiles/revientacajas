@@ -35,9 +35,10 @@
     {
       "binding": "DATOS",
       "database_name": "revientacajas-datos-s12",
-      // MARCADOR: la base de usar y tirar de S12 todavía no existe. La crea el usuario en el panel
-      // (jurisdicción `eu`) y pega aquí su id. `comprobar-datos.sh` impide desplegar con el marcador.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // La base de usar y tirar de S12, creada en el panel el 20-12-2026 con jurisdicción `eu` (el
+      // plan Free lo permite). Se borra al terminar el spike; WE06 pondrá aquí la definitiva.
+      // `comprobar-datos.sh` impide desplegar con el marcador de ceros.
+      "database_id": "4e3d69e4-fbbf-46a5-836e-7799253d2800",
       "migrations_dir": "../../../servicios/datos/migraciones"
     }
   ],

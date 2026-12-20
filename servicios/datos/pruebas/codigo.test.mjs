@@ -2,7 +2,7 @@
 //
 // Pruebas sobre el código y la configuración, sin el Worker en marcha (regla 1 y 2 del Worker,
 // 6.11.6): solo `cabeceras.rs` lee cabeceras, nadie toca el objeto `cf` ni escribe registros, y la
-// configuración de despliegue no se puede usar con el marcador de la base.
+// configuración de despliegue pasa su comprobación con la base real y no con el marcador.
 
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -45,8 +45,17 @@ test('nadie toca el objeto cf ni escribe registros', () => {
   }
 });
 
-test('la configuración de despliegue no pasa con el marcador de la base', () => {
-  const r = spawnSync(bash, [join(raiz, 'deploy/cloudflare/datos/comprobar-datos.sh')], { encoding: 'utf8' });
+test('la configuración de despliegue pasa con la base real y no pasa con el marcador', () => {
+  const real = spawnSync(bash, [join(raiz, 'deploy/cloudflare/datos/comprobar-datos.sh')], { encoding: 'utf8' });
+  assert.equal(real.status, 0, real.stdout + real.stderr);
+
+  const copia = join(raiz, 'target/s12/wrangler-marcador.jsonc');
+  mkdirSync(dirname(copia), { recursive: true });
+  const config = readFileSync(join(raiz, 'deploy/cloudflare/datos/wrangler.jsonc'), 'utf8');
+  const conMarcador = config.replace(/"database_id": "[0-9a-f-]{36}"/, '"database_id": "00000000-0000-0000-0000-000000000000"');
+  assert.notEqual(conMarcador, config);
+  writeFileSync(copia, conMarcador);
+  const r = spawnSync(bash, [join(raiz, 'deploy/cloudflare/datos/comprobar-datos.sh'), copia.replaceAll('\\', '/')], { encoding: 'utf8' });
   assert.equal(r.status, 1, r.stdout + r.stderr);
   const fallos = r.stdout.split('\n').filter((l) => l.startsWith('FALLA'));
   assert.equal(fallos.length, 1, `solo debe fallar el marcador:\n${r.stdout}`);
@@ -54,8 +63,7 @@ test('la configuración de despliegue no pasa con el marcador de la base', () =>
 });
 
 test('la comprobación caza otro nombre de joseardiles.online, registros encendidos y el espía', () => {
-  const config = readFileSync(join(raiz, 'deploy/cloudflare/datos/wrangler.jsonc'), 'utf8')
-    .replace('00000000-0000-0000-0000-000000000000', '0123abcd-0000-4000-8000-000000000000');
+  const config = readFileSync(join(raiz, 'deploy/cloudflare/datos/wrangler.jsonc'), 'utf8');
   const copia = join(raiz, 'target/s12/wrangler-comprobar.jsonc');
   mkdirSync(dirname(copia), { recursive: true });
   const comprobar = (texto) => {
