@@ -271,3 +271,84 @@ jobs:
           name: regresion-visual
           path: app/test-results/visual/
           retention-days: 7
+
+  datos:
+    name: Datos de uso (datos-uso y el Worker con D1 local)
+    # Spike S12 (plan 6.11.6 y 7.6.2): la prueba de propiedades de datos-uso (10 000 lotes) y el
+    # Worker de datos compilado a wasm32-unknown-unknown, probado contra `wrangler dev` con D1 local
+    # (sin cuenta de Cloudflare ni secretos). Solo hace el trabajo si la PR o el push tocan los datos
+    # de uso; si no, termina en verde sin compilar nada.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: ¿Cambia algo de los datos de uso?
+        id: cambios
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            echo "datos=si" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only "$BASE" HEAD | grep -Eq '^(crates/datos-uso/|servicios/datos/|deploy/cloudflare/(datos/|package)|Cargo\.(toml|lock)$|rust-toolchain\.toml$|\.github/workflows/ci\.yml$)'; then
+            echo "datos=si" >> "$GITHUB_OUTPUT"
+          else
+            echo "datos=no" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Instalar Rust (versión de rust-toolchain.toml), rustfmt y clippy
+        if: steps.cambios.outputs.datos == 'si'
+        run: |
+          rustup toolchain install
+          rustup component add rustfmt clippy
+      - uses: Swatinem/rust-cache@v2
+        if: steps.cambios.outputs.datos == 'si'
+      - name: Formato y clippy de datos-uso y del Worker (este, a wasm32)
+        if: steps.cambios.outputs.datos == 'si'
+        run: |
+          cargo fmt -p datos-uso -p servicio-datos --check
+          cargo clippy --locked -p datos-uso --all-targets -- -D warnings
+          cargo clippy --locked -p servicio-datos --target wasm32-unknown-unknown -- -D warnings
+      - name: "datos-uso: tipos sin texto libre y prueba de propiedades con 10 000 lotes"
+        if: steps.cambios.outputs.datos == 'si'
+        run: cargo test --locked -p datos-uso
+      - name: "El SQL del Worker (en nativo: sentencias, parámetros y días)"
+        if: steps.cambios.outputs.datos == 'si'
+        run: cargo test --locked -p servicio-datos
+      - name: Instalar wasm-bindgen-cli 0.2.130 (la misma versión que nucleo-web y worker)
+        if: steps.cambios.outputs.datos == 'si'
+        uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@0.2.130
+      - name: worker-build 0.9.0 (fijado; compila el Worker sin descargar nada más)
+        if: steps.cambios.outputs.datos == 'si'
+        # worker-build enlaza con OpenSSL (su cliente HTTP): en Linux necesita pkg-config y libssl-dev.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pkg-config libssl-dev
+          cargo install --locked worker-build@0.9.0
+      - uses: actions/setup-node@v4
+        if: steps.cambios.outputs.datos == 'si'
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: deploy/cloudflare/package-lock.json
+      - name: Wrangler fijado (deploy/cloudflare/package-lock.json), sin token
+        if: steps.cambios.outputs.datos == 'si'
+        run: npm ci --ignore-scripts
+        working-directory: deploy/cloudflare
+      - name: "Worker con D1 local: lote, límites, borrado en dos pasos, retención y cabeceras"
+        if: steps.cambios.outputs.datos == 'si'
+        run: node servicios/datos/pruebas/lanzar.mjs
+        env:
+          WRANGLER_SEND_METRICS: "false"
+      - name: Mediciones (consultas, filas, bytes por fila y tamaño del Worker)
+        if: steps.cambios.outputs.datos == 'si'
+        run: |
+          {
+            echo '### Datos de uso: mediciones con D1 local'
+            echo '```json'
+            cat target/s12/medidas.json
+            echo '```'
+            echo "Worker: $(stat -c %s servicios/datos/build/index_bg.wasm) bytes de WASM, $(gzip -9 -c servicios/datos/build/index_bg.wasm | wc -c) con gzip"
+          } >> "$GITHUB_STEP_SUMMARY"

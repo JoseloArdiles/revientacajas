@@ -1,0 +1,55 @@
+// deploy/cloudflare/datos/wrangler.jsonc
+//
+// El Worker de datos de uso `revientacajas-datos` (plan maestro 6.11.6, «El Worker de datos»), en
+// Rust: el código está en servicios/datos y lo compila worker-build 0.9.0 con servicios/datos/compilar.mjs,
+// que usa wasm-bindgen 0.2.130 y el esbuild del wrangler fijado, sin descargar nada.
+//
+// Estado del spike S12: la ruta es SOLO `revientacajas-ensayo.joseardiles.online/datos/*`, el único
+// nombre de pruebas permitido (regla 2 de «Las versiones internas», 6.11.5), que se crea y se borra
+// dentro del spike. El nombre principal del juego NO va aquí hasta WE06.
+//
+// Este archivo es sensible (6.11.4): una PR que lo cambie necesita la etiqueta
+// `seguridad-revisada`. Antes de desplegar, `comprobar-datos.sh` falla si el `database_id` sigue
+// siendo el marcador, si la ruta no es la del ensayo o si los registros no están apagados.
+//
+// En local, sin token: ver servicios/datos/pruebas/lanzar.mjs (`wrangler dev --local` con D1 local).
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "revientacajas-datos",
+  // Las rutas son relativas a este archivo; worker-build deja build/ en la carpeta del crate.
+  "main": "../../../servicios/datos/build/index.js",
+  "compatibility_date": "2026-12-01",
+  "build": {
+    // worker-build fijado (cargo install worker-build@0.9.0 --locked), nunca instalado al vuelo.
+    "command": "node compilar.mjs",
+    "cwd": "../../../servicios/datos",
+    "watch_dir": ["../../../servicios/datos/src", "../../../crates/datos-uso/src"]
+  },
+  // Nunca en *.workers.dev ni en URL de versión: sería otro origen.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "revientacajas-ensayo.joseardiles.online/datos/*", "zone_name": "joseardiles.online" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DATOS",
+      "database_name": "revientacajas-datos-s12",
+      // MARCADOR: la base de usar y tirar de S12 todavía no existe. La crea el usuario en el panel
+      // (jurisdicción `eu`) y pega aquí su id. `comprobar-datos.sh` impide desplegar con el marcador.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "../../../servicios/datos/migraciones"
+    }
+  ],
+  // Retención diaria a las 03:17 UTC.
+  "triggers": { "crons": ["17 3 * * *"] },
+  // Sin registros: ni Workers Logs ni registros de invocación (regla 2 del Worker). Que esto los
+  // apague del todo está [sin verificar]: lo comprueba S12 en el panel.
+  "observability": { "enabled": false, "logs": { "enabled": false, "invocation_logs": false } },
+  "vars": {
+    // «cerrada» = interruptor general: 410 a todo lote (borrar sigue funcionando).
+    "RECOGIDA": "abierta",
+    // Orígenes del navegador que pueden enviar (sin CORS: los demás, 403). El escritorio no manda Origin.
+    "ORIGENES": "https://revientacajas-ensayo.joseardiles.online"
+  }
+}

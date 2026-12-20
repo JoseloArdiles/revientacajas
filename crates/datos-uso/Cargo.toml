@@ -1,0 +1,21 @@
+[package]
+name = "datos-uso"
+version = "0.0.1"
+description = "La forma de los datos de uso: el lote, los hechos y su validación, sin texto libre (plan 6.11.6)."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+# Rust puro, como `nucleo`: sin entrada ni salida y sin saber que existe la web. Lo usan el Worker de
+# datos (`servicios/datos`), el escritorio antes de enviar y, más adelante, la interfaz con los
+# tipos de TypeScript que generará `tsify` (feature `ts`, NR16; el spike S12 no la necesita).
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+# 10 000 lotes al azar (A17, punto 4). Sin las features de serie: ni `fork` ni `timeout`.
+proptest = { version = "=1.12.0", default-features = false, features = ["std"] }
+# Solo en las pruebas: comprueba las formas escritas a mano contra las expresiones regulares de 6.6.2.
+regex = "1.13.2"

@@ -14,7 +14,7 @@ rand = "0.9"
 # ---------------------------------------------------------------------------------------------
 [workspace]
 resolver = "3"
-members = ["crates/*", "xtask", "escritorio"]
+members = ["crates/*", "xtask", "escritorio", "servicios/datos"]
 default-members = ["."]
 
 [workspace.package]
