@@ -18,7 +18,7 @@ arquitectura con estos datos.
 | S6. Arte y apertura | **Superado** en las pruebas automáticas: capa frontal de 19,3 KB, apertura de 458 KB a 2x, los 24 fotogramas listos en 78 a 307 ms (Chromium y Firefox) y sin fotogramas saltados, axe sin violaciones de noche y de día. Biblioteca de materiales y luces, receta, anclajes, conversión y reproductor. Falta que apruebes el aspecto ([guía](s6-revision.md)), Safari de verdad y un móvil | 19-12-2026 |
 | S11. Regresión visual y tipografía | **Superado** en el equipo, dentro de la imagen oficial de Playwright con Docker: la misma captura 10 veces seguidas da 0 píxeles de diferencia (130 de 130 con tolerancia 0, y 100 de 100 en una réplica limpia del trabajo nuevo de la CI); Archivo y Besley pesan 82,8 KB de 90 y Recursive 39,0 KB de 40, con ejes recortados (el plan B); el cero lleva barra siempre. Las capturas han cazado un fallo de la lámina de S3. Falta que apruebes la tipografía ([guía](s11-revision.md)) y ver el trabajo nuevo en la CI | 19-12-2026 |
 | S7. Despliegue | **Superado en Cloudflare**, salvo Safari. En la URL de versión, en Chromium, Firefox y WebKit: enlace profundo, cero violaciones de CSP, **cero peticiones a otros orígenes** (de 181 a 256 por recorrido), sin conexión tras la primera visita (58 archivos precargados), Opus en WebM elegido y reproducido. Núcleo listo a los 1,7 s con el 4G rápido y a los 4,9 s con el lento (CPU ×4, 298 KB). Cloudflare pone `X-Robots-Tag: noindex`; apagada, la URL da 404. Lighthouse de accesibilidad 100 (en local). Falta Safari de verdad ([guía](s7-prueba-safari.md)) | 20-12-2026 |
-| S12. Datos de uso | **Medido en local; la parte desplegada está pendiente.** El Worker en Rust (`workers-rs` 0.9.0) comparte `Cargo.lock` con `nucleo-web` con la misma `wasm-bindgen` 0.2.130 y entra en el *workspace*; un lote de 100 hechos se valida con `datos-uso` y se guarda con 2 llamadas a D1 y 6 sentencias (101 filas escritas, 329 bytes por fila en la D1 local); validar cuesta 0,4 ms en WebAssembly; el Worker pesa 144 KB con gzip. Borrado en dos pasos, retención y cabeceras probados con D1 local (15 de 15) y la prueba de propiedades con 10 000 lotes, en verde. Falta lo de Cloudflare: CPU real, registros, ruta cerrada, D1 en la UE | 20-12-2026 |
+| S12. Datos de uso | **Superado en Cloudflare.** El Worker en Rust (`workers-rs` 0.9.0) comparte `Cargo.lock` con `nucleo-web` con la misma `wasm-bindgen` 0.2.130. Desplegado en la ruta del ensayo con D1 en la UE (el plan gratuito lo deja): un lote de 100 hechos gasta **3,8 ms de CPU de mediana** (una sola petición, probablemente en frío, 19,6 ms), 2 llamadas a D1, ≈ 340 bytes por fila; arranque de 12 ms; **0 registros de invocación**; la ruta viene en modo cerrado; la regla del WAF bloquea la petición 21. Borrado en dos pasos y errores como en local. Se apagó Web Analytics (RUM) en `joseardiles.online`. Falta borrar lo del ensayo | 20-12-2026 |
 
 ---
 
@@ -28,8 +28,10 @@ arquitectura con estos datos.
 Pro), con Rust 1.100.0, Node 24.22.1, `wrangler` 4.173.1 (el fijado de S7) y D1 local de Miniflare
 dentro de `wrangler dev`, **sin cuenta de Cloudflare**; además, una réplica del trabajo nuevo de la
 CI en un contenedor Linux limpio (`mcr.microsoft.com/playwright:v1.66.0-noble`, con rustup, `gcc`,
-`npm ci` y las mismas órdenes). Nada se ha desplegado: ni base D1 real, ni ruta, ni DNS, ni WAF, ni
-*token*. Lo que solo se puede medir en Cloudflare está en «Lo que queda para la fase desplegada».
+`npm ci` y las mismas órdenes). Después, el 20-12-2026, **en Cloudflare**: el Worker desplegado con
+`datos.yml` en `revientacajas-ensayo.joseardiles.online/datos/*`, con una base D1 de usar y tirar en
+la UE, probado desde el equipo de desarrollo (sale por el centro de datos de Río, `GIG`). Ver
+«Resultados en Cloudflare».
 
 ### Qué se ha construido
 
@@ -54,19 +56,19 @@ CI en un contenedor Linux limpio (`mcr.microsoft.com/playwright:v1.66.0-noble`, 
 | El Worker comparte `Cargo.lock` con `nucleo-web` sin forzar otra versión de `wasm-bindgen` | `worker` 0.9.0 (publicado el 11-11-2026) pide `wasm-bindgen ^0.2.130`, `js-sys` y `web-sys ^0.3.107`: las mismas que ya fijaba `nucleo-web` (`=0.2.130`). El `Cargo.lock` tiene **una sola** versión de `wasm-bindgen` (0.2.130), y `cargo tree` la da para los dos. `servicios/datos` es miembro del *workspace*; no hace falta sacarlo | **Sí** |
 | `build.cwd` y `main` de `deploy/cloudflare/datos/wrangler.jsonc` compilan desde `servicios/datos` | `wrangler deploy --dry-run` (no despliega ni usa *token*) compila y empaqueta: 565 KiB, **149 KiB con gzip**. `wrangler dev` con esa misma configuración arranca y responde. **Pero solo ejecutado desde `deploy/cloudflare/datos`**: wrangler 4.173.1 resuelve `build.cwd` desde la carpeta en la que se ejecuta, no desde el archivo (`main` sí es relativo al archivo); desde la raíz falla con un engañoso `spawn cmd.exe ENOENT` (ajuste 4) | **Sí**, desde su carpeta |
 | Validar e insertar 100 hechos en ≤ 8 consultas | **2 llamadas a D1** (una lectura y un `batch`) con **6 sentencias**: la lectura, la sesión, 3 inserciones de hechos (49, 49 y 1) y el cupo. Ninguna pasa de 100 parámetros (2, 8, 100, 100, 4 y 3) | **Sí** |
-| Validar e insertar 100 hechos en ≤ 10 ms de CPU | `wrangler dev` no da la CPU de un Worker. Medido aparte, con el lote de 100 hechos (24 574 bytes), leer, validar y preparar la columna `datos`: **0,37-0,39 ms** de mediana en WebAssembly sobre V8 (Node 24, `wasm32-wasip1`, perfil `wasm`), 0,46-0,50 ms el p95 y **3,3-3,6 ms la primera vez** (código frío); en nativo, 0,18 ms. La CPU real (con D1 y la frontera con JavaScript) | Validación, sí; **la CPU del Worker, pendiente de la fase desplegada** |
-| El panel no muestra registros de invocación | En la configuración, apagados; el código no escribe registros (lo comprueba `codigo.test.mjs`). El pegamento que genera `worker-build` sí tiene dos `console.log`/`console.error`, solo tras un pánico (ajuste 11) | **Pendiente de la fase desplegada** |
-| La ruta en modo de fallo cerrado no cae en la web | Se pone en el panel | **Pendiente de la fase desplegada** |
-| D1 creada con jurisdicción `eu` en el plan gratuito | | **Pendiente de la fase desplegada** |
-| Web Analytics, *Browser Insights* y Zaraz apagados | | **Pendiente de la fase desplegada** |
-| Filas escritas y leídas reales, bytes por fila y `meta.size_after` | **En D1 local**: un lote de 100 hechos escribe **101 filas** (99 hechos, la sesión y el cupo; el `inicio` va en la fila de la sesión) y lee 0; el mismo lote reenviado escribe 2 (sesión y cupo) y ningún hecho repetido. **329 bytes por fila en disco** (20 sesiones de 100 hechos: 1980 filas, `size_after` de 217 088 a 868 352) y 261 de texto (el JSON de `datos`, 208 de media y 427 como mucho). `meta.size_after` llega a `workers-rs` (`D1ResultMeta`) y el Worker lo usa para el tope de 400 MB. Borrar 2 sesiones: el primer paso lee 5 filas; en total, 208 leídas y 200 escritas. Las cifras de Cloudflare | En local, **sí**; en Cloudflare, **pendiente** |
-| `wrangler d1 execute --remote` con un *token* de solo lectura | | **Pendiente de la fase desplegada** |
+| Validar e insertar 100 hechos en ≤ 10 ms de CPU | `wrangler dev` no da la CPU de un Worker. Medido aparte, con el lote de 100 hechos (24 574 bytes), leer, validar y preparar la columna `datos`: **0,37-0,39 ms** de mediana en WebAssembly sobre V8 (Node 24, `wasm32-wasip1`, perfil `wasm`), 0,46-0,50 ms el p95 y **3,3-3,6 ms la primera vez** (código frío); en nativo, 0,18 ms. **En Cloudflare** (métricas del Worker, 33 lotes de 40 a 100 hechos): **3,8 ms de mediana**, 4,2 ms el p75 y una sola petición por encima de 10 ms, **19,6 ms**, probablemente la primera en frío (tardó 1,2 s de ida y vuelta); sin ella, como mucho 8,9 ms. Ningún error | **Sí** en la mediana; el arranque en frío pasa de 10 ms (ajuste 18) |
+| El panel no muestra registros de invocación | En la configuración, apagados; el código no escribe registros (lo comprueba `codigo.test.mjs`). El pegamento que genera `worker-build` sí tiene dos `console.log`/`console.error`, solo tras un pánico (ajuste 11). **En Cloudflare**: Workers Logs no tiene **ningún evento** del Worker tras más de 60 peticiones; la configuración del Worker no tiene `observability`, `logpush` ni *tail consumers* | **Sí** |
+| La ruta en modo de fallo cerrado no cae en la web | La ruta que crea `wrangler deploy` **ya viene en modo cerrado** (`request_limit_fail_open: false`; en el panel, «Fail closed (block)»), así que no hubo que cambiarla. Ese modo solo decide qué pasa al agotar las 100 000 peticiones diarias del plan gratuito (ajuste 16). No se pudo agotar el límite para verlo | **Sí** (por defecto) |
+| D1 creada con jurisdicción `eu` en el plan gratuito | En el panel, «Specify jurisdiction: The European Union»; la API la devuelve con `jurisdiction: "eu"` y `migrations apply --remote` funciona con el `database_id` (sin poner la jurisdicción en `wrangler.jsonc`) | **Sí** |
+| Web Analytics, *Browser Insights* y Zaraz apagados | **Estaban encendidos**: Web Analytics (RUM) con instalación automática en `joseardiles.online`, en el modo «Enable, excluding visitor data in the EU», y también en `joseloardiles.online`. Se **apagó en `joseardiles.online`** («Disable»; el ajuste `rum` de la zona queda en `off`) y la página del juego de terminal ya no lleva `beacon.min.js`. Zaraz no tiene ninguna herramienta y no inyecta nada (ajuste 17) | **Sí**, tras apagarlo |
+| Filas escritas y leídas reales, bytes por fila y `meta.size_after` | **En D1 local**: un lote de 100 hechos escribe **101 filas** (99 hechos, la sesión y el cupo; el `inicio` va en la fila de la sesión) y lee 0; el mismo lote reenviado escribe 2 (sesión y cupo) y ningún hecho repetido. **329 bytes por fila en disco** (20 sesiones de 100 hechos: 1980 filas, `size_after` de 217 088 a 868 352) y 261 de texto (el JSON de `datos`, 208 de media y 427 como mucho). `meta.size_after` llega a `workers-rs` (`D1ResultMeta`) y el Worker lo usa para el tope de 400 MB. Borrar 2 sesiones: el primer paso lee 5 filas; en total, 208 leídas y 200 escritas. **En Cloudflare**, tras 33 lotes (31 sesiones): **3109 hechos**, ninguno repetido por el reintento; la base ocupa **1 073 152 bytes**, ≈ 340 por fila (329 en local); 269 bytes de texto por hecho | **Sí** |
+| `wrangler d1 execute --remote` con un *token* de solo lectura | No se probó: haría falta otro *token* (solo lectura de D1). Las consultas de comprobación se hicieron desde el panel | **Sin comprobar** |
 
 Lo demás que pide el plan para S12 y RT21:
 
 | Qué | Resultado |
 |---|---|
-| Tamaño del Worker (6.15, punto 16) | Perfil `wasm` sin `wasm-opt`: **538 KB de WASM, 144 KB con gzip** (113 KB con brotli); con el JavaScript, 565 KiB y 149 KiB con gzip según wrangler. Con `--release` serían 739 KB y 191 KB. Cabe de sobra en el plan gratuito (3 MB comprimido y 64 MiB sin comprimir, según la documentación de Cloudflare [sin verificar en esta revisión]). El **arranque** solo lo da Cloudflare al subir la versión: pendiente |
+| Tamaño del Worker (6.15, punto 16) | Perfil `wasm` sin `wasm-opt`: **538 KB de WASM, 144 KB con gzip** (113 KB con brotli); con el JavaScript, 565 KiB y 149 KiB con gzip según wrangler. Con `--release` serían 739 KB y 191 KB. Cabe de sobra en el plan gratuito (3 MB comprimido y 64 MiB sin comprimir, según la documentación de Cloudflare [sin verificar en esta revisión]). El **arranque**, en Cloudflare: **12 ms** (lo dice `wrangler deploy`) |
 | Cabeceras que el Worker lee (regla 1) | Con `CF-Connecting-IP`, `X-Forwarded-For`, `User-Agent`, `Accept-Language`, `Referer`, `Cookie` y `CF-IPCountry` en la petición, el espía ve **solo** `get("origin")`, `get("content-type")` y `get("content-length")`, ninguna lectura del objeto `cf` y ningún recorrido de las cabeceras; ninguno de esos valores aparece en la base. Lo comprueban todas las peticiones de las pruebas, no solo esa |
 | Borrado en dos pasos | Deja **0 filas** de las sesiones borradas (hechos y sesión) y no toca las demás; una sesión desconocida o repetida no cuenta |
 | Retención | El Cron (`/__scheduled` de `wrangler dev --test-scheduled`) borra la sesión de hace 181 días y sus hechos, deja la de hace 179 y lo de hoy, y borra el cupo de hace 8 días |
@@ -77,9 +79,26 @@ Lo demás que pide el plan para S12 y RT21:
 Lo que ya había sigue en pie: `cargo test -p nucleo -p datos-uso` y
 `cargo build -p nucleo-web --target wasm32-unknown-unknown` pasan sin cambios.
 
-### Lo que queda para la fase desplegada
+### Resultados en Cloudflare
 
-Cada paso que use el *token* espera tu aprobación. Los pasos 1 a 4 se hicieron el 20-12-2026:
+El 20-12-2026, desde `main`, con cada trabajo con *token* aprobado a mano en el entorno `datos`:
+
+| Paso | Ejecución | Resultado |
+|---|---|---|
+| `migrar` | 50582089788 | `0001_inicio.sql` aplicada a la base de la UE |
+| `desplegar` (recogida abierta) | 50582193620 | Versión `0983b237`. **149,08 KiB con gzip** (566,25 KiB sin comprimir), **arranque de 12 ms**, ruta `revientacajas-ensayo.joseardiles.online/datos/*` y el Cron `17 3 * * *` registrado. Compilar el Worker en el ejecutor tarda ≈ 2,5 min |
+| Lotes | Desde el equipo, con `Origin` del ensayo, cada 0,7 s | El lote de 100 hechos, su reintento, un segundo lote de 40 y 30 sesiones de 100: todos **202**. Ida y vuelta ≈ 500 ms (la primera, 1,2 s): el Worker corre en Río y D1 está en la UE (*wall time* de 382 ms de mediana) |
+| Errores | | `400 esquema`, `415 tipo`, `403 origen`, `405 metodo` y `404 ruta`, todos en JSON. Fuera de `/datos/` responde el túnel (404) |
+| Borrado | | `{"borradas":2}` y 0 filas de esas sesiones; quedan 2911 hechos y 29 sesiones |
+| Regla del WAF | 30 peticiones seguidas | Las 20 primeras llegan al Worker; de la 21 a la 30, **429**. A los 11 s vuelve a pasar |
+| Panel | | Ruta en «Fail closed», sin registros, Web Analytics apagado en la zona (ver la tabla de criterios) |
+
+Al terminar, el juego de terminal (`revientacajas.joseardiles.online`) sigue respondiendo 200.
+**Queda borrar lo del ensayo** (paso 8 de abajo).
+
+### La fase desplegada, paso a paso
+
+Cada paso que use el *token* espera tu aprobación. Los pasos 1 a 7 se hicieron el 20-12-2026:
 
 1. **El *token* del entorno `datos`** (el entorno de GitHub ya existe, FP6): en Cloudflare, un
    *token* con *Workers Scripts: Edit* y *D1: Edit* en la cuenta y *Workers Routes: Edit* en la zona
@@ -125,7 +144,7 @@ Cada paso que use el *token* espera tu aprobación. Los pasos 1 a 4 se hicieron 
    error de cuota de D1, si se puede provocar; y si `wrangler d1 execute --remote` funciona con un
    *token* de solo lectura. Las pruebas de `worker.test.mjs` sirven contra la dirección del ensayo
    quitando el espía [propuesta].
-8. **Al terminar, borrar**: el registro DNS de `revientacajas-ensayo` (y su certificado), la ruta,
+8. **Al terminar, borrar** (pendiente): el registro DNS de `revientacajas-ensayo` (y su certificado), la ruta,
    la base `revientacajas-datos-s12` y el Worker `revientacajas-datos` (o dejarlo sin ruta). La
    regla del WAF y el *token* pueden quedarse para WE06.
 
@@ -167,7 +186,9 @@ Cada paso que use el *token* espera tu aprobación. Los pasos 1 a 4 se hicieron 
    `abierta`, el Worker responde `410`.
 10. **El tamaño por fila cuadra con el cálculo:** 329 bytes por fila en disco en D1 local (el plan
     estimaba unos 300). Con 80 hechos por sesión, ≈ 26 KB por sesión y **≈ 104 sesiones con datos
-    al día sostenidas** en 500 MB y 180 días (el plan decía ≈ 100) [en Cloudflare, pendiente].
+    al día sostenidas** en 500 MB y 180 días (el plan decía ≈ 100). En Cloudflare salen ≈ 340 bytes
+    por fila (1 073 152 bytes con 3141 filas, contando la base vacía): ≈ 28 KB por sesión y **≈ 100
+    sesiones al día**, lo que decía el plan.
 11. **El pegamento de `worker-build` escribe en la consola tras un pánico** (`Reinitializing Wasm
     application` y `Critical`). No es código del proyecto y solo pasa si el Worker entra en pánico;
     que con los registros apagados no se guarde está [sin verificar]. La regla 2 debería decir
@@ -186,6 +207,21 @@ Cada paso que use el *token* espera tu aprobación. Los pasos 1 a 4 se hicieron 
     24 574 bytes: el doble de margen. Con todos los campos opcionales llenos, 100 ruedas pueden
     pasar de 48 KiB (la prueba de propiedades lo encuentra y `validar` las rechaza): el cliente
     tiene que partir el lote por bytes, no solo por número de hechos.
+16. **El «modo de fallo» de una ruta solo cuenta al agotar el límite diario** del plan gratuito
+    (100 000 peticiones de Workers): el panel lo llama *Request limit failure mode*. No protege de un
+    Worker que falla. La ruta que crea `wrangler deploy` ya viene en «Fail closed»; un despliegue
+    nuevo la conserva [sin verificar: solo hubo uno]. 6.11.6 tiene que decirlo así.
+17. **Web Analytics estaba encendido en la cuenta** (RUM con instalación automática en las dos
+    zonas, sin que nadie lo pidiera en este proyecto), y mete `beacon.min.js` en el HTML. El plan
+    tiene que contar con apagarlo en `joseardiles.online` (hecho en S12) y comprobarlo antes del día
+    del cambio; en `joseloardiles.online` sigue encendido.
+18. **El arranque en frío pasa de 10 ms de CPU** (19,6 ms una vez) aunque la mediana se queda en
+    3,8 ms. Cloudflare no cortó esa petición. El presupuesto de 10 ms vale para el caso normal; el
+    plan debería decir que se mide la mediana y el p99 sin el arranque, y vigilar los `1102`
+    (límite de CPU) en las métricas.
+19. **La latencia la pone D1 en la UE, no el Worker**: ≈ 380 ms de *wall time* desde Río frente a
+    3,8 ms de CPU. Para quien juega no importa (el envío es en segundo plano), pero el cliente no debe
+    esperar la respuesta para seguir.
 
 ### Cómo probarlo en tu equipo
 
