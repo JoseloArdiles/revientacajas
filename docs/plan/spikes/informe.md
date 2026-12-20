@@ -18,7 +18,7 @@ arquitectura con estos datos.
 | S6. Arte y apertura | **Superado** en las pruebas automáticas: capa frontal de 19,3 KB, apertura de 458 KB a 2x, los 24 fotogramas listos en 78 a 307 ms (Chromium y Firefox) y sin fotogramas saltados, axe sin violaciones de noche y de día. Biblioteca de materiales y luces, receta, anclajes, conversión y reproductor. Falta que apruebes el aspecto ([guía](s6-revision.md)), Safari de verdad y un móvil | 19-12-2026 |
 | S11. Regresión visual y tipografía | **Superado** en el equipo, dentro de la imagen oficial de Playwright con Docker: la misma captura 10 veces seguidas da 0 píxeles de diferencia (130 de 130 con tolerancia 0, y 100 de 100 en una réplica limpia del trabajo nuevo de la CI); Archivo y Besley pesan 82,8 KB de 90 y Recursive 39,0 KB de 40, con ejes recortados (el plan B); el cero lleva barra siempre. Las capturas han cazado un fallo de la lámina de S3. Falta que apruebes la tipografía ([guía](s11-revision.md)) y ver el trabajo nuevo en la CI | 19-12-2026 |
 | S7. Despliegue | **Superado en Cloudflare**, salvo Safari. En la URL de versión, en Chromium, Firefox y WebKit: enlace profundo, cero violaciones de CSP, **cero peticiones a otros orígenes** (de 181 a 256 por recorrido), sin conexión tras la primera visita (58 archivos precargados), Opus en WebM elegido y reproducido. Núcleo listo a los 1,7 s con el 4G rápido y a los 4,9 s con el lento (CPU ×4, 298 KB). Cloudflare pone `X-Robots-Tag: noindex`; apagada, la URL da 404. Lighthouse de accesibilidad 100 (en local). Falta Safari de verdad ([guía](s7-prueba-safari.md)) | 20-12-2026 |
-| S12. Datos de uso | **Superado en Cloudflare.** El Worker en Rust (`workers-rs` 0.9.0) comparte `Cargo.lock` con `nucleo-web` con la misma `wasm-bindgen` 0.2.130. Desplegado en la ruta del ensayo con D1 en la UE (el plan gratuito lo deja): un lote de 100 hechos gasta **3,8 ms de CPU de mediana** (una sola petición, probablemente en frío, 19,6 ms), 2 llamadas a D1, ≈ 340 bytes por fila; arranque de 12 ms; **0 registros de invocación**; la ruta viene en modo cerrado; la regla del WAF bloquea la petición 21. Borrado en dos pasos y errores como en local. Se apagó Web Analytics (RUM) en `joseardiles.online`. Falta borrar lo del ensayo | 20-12-2026 |
+| S12. Datos de uso | **Superado en Cloudflare.** El Worker en Rust (`workers-rs` 0.9.0) comparte `Cargo.lock` con `nucleo-web` con la misma `wasm-bindgen` 0.2.130. Desplegado en la ruta del ensayo con D1 en la UE (el plan gratuito lo deja): un lote de 100 hechos gasta **3,8 ms de CPU de mediana** (una sola petición, probablemente en frío, 19,6 ms), 2 llamadas a D1, ≈ 340 bytes por fila; arranque de 12 ms; **0 registros de invocación**; la ruta viene en modo cerrado; la regla del WAF bloquea la petición 21. Borrado en dos pasos y errores como en local. Se apagó Web Analytics (RUM) en `joseardiles.online`. Lo del ensayo (Worker, base y DNS) ya está borrado | 20-12-2026 |
 
 ---
 
@@ -94,11 +94,11 @@ El 20-12-2026, desde `main`, con cada trabajo con *token* aprobado a mano en el 
 | Panel | | Ruta en «Fail closed», sin registros, Web Analytics apagado en la zona (ver la tabla de criterios) |
 
 Al terminar, el juego de terminal (`revientacajas.joseardiles.online`) sigue respondiendo 200.
-**Queda borrar lo del ensayo** (paso 8 de abajo).
+Después **se borró lo del ensayo** (paso 8 de abajo).
 
 ### La fase desplegada, paso a paso
 
-Cada paso que use el *token* espera tu aprobación. Los pasos 1 a 7 se hicieron el 20-12-2026:
+Cada paso que use el *token* espera tu aprobación. Los ocho pasos se hicieron el 20-12-2026:
 
 1. **El *token* del entorno `datos`** (el entorno de GitHub ya existe, FP6): en Cloudflare, un
    *token* con *Workers Scripts: Edit* y *D1: Edit* en la cuenta y *Workers Routes: Edit* en la zona
@@ -144,9 +144,14 @@ Cada paso que use el *token* espera tu aprobación. Los pasos 1 a 7 se hicieron 
    error de cuota de D1, si se puede provocar; y si `wrangler d1 execute --remote` funciona con un
    *token* de solo lectura. Las pruebas de `worker.test.mjs` sirven contra la dirección del ensayo
    quitando el espía [propuesta].
-8. **Al terminar, borrar** (pendiente): el registro DNS de `revientacajas-ensayo` (y su certificado), la ruta,
+8. **Al terminar, borrar**: el registro DNS de `revientacajas-ensayo` (y su certificado), la ruta,
    la base `revientacajas-datos-s12` y el Worker `revientacajas-datos` (o dejarlo sin ruta). La
-   regla del WAF y el *token* pueden quedarse para WE06.
+   regla del WAF y el *token* pueden quedarse para WE06. **Hecho**, en el panel: el Worker (con él se
+   fueron su ruta y su Cron; la zona no tiene rutas de Workers), la base (la cuenta no tiene ninguna
+   D1) y el registro DNS (la zona vuelve a sus 6 registros; el nombre ya no resuelve). **No había
+   certificado que borrar**: el ensayo usó el universal de la zona (`joseardiles.online` y
+   `*.joseardiles.online`), no uno avanzado. Se quedan la regla del WAF (no hace nada sin ese nombre),
+   el *token* del entorno `datos` y Web Analytics apagado. El juego de terminal sigue respondiendo 200.
 
 ### Lo que el plan tiene que ajustar
 
