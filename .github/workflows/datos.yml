@@ -1,0 +1,189 @@
+# El Worker de datos de uso `revientacajas-datos` y su base D1 (plan maestro 6.11.4 y 6.11.6;
+# spike S12, CI07).
+#
+# Solo a mano y siempre desde main. Los trabajos con el token van en el entorno `datos`, que pide tu
+# aprobación antes de cada uno y es el único con el permiso de D1. Nunca en pull_request ni desde un
+# fork, y sin entradas de texto libre: no hay nada de fuera que llegue a una orden.
+#
+# Acciones (entrada `accion`):
+# - compilar:  sin secretos. Compila el Worker y hace `wrangler deploy --dry-run` (tamaño, enlaces y
+#   configuración). No toca Cloudflare.
+# - migrar:    aplica las migraciones pendientes de servicios/datos/migraciones a la base remota
+#   (`wrangler d1 migrations apply DATOS --remote`). Antes de la primera vez que se despliega.
+# - desplegar: compila y despliega el Worker con su ruta, la del ensayo en S12
+#   (`revientacajas-ensayo.joseardiles.online/datos/*`). La entrada `recogida` es el interruptor
+#   general: «cerrada» despliega con `RECOGIDA=cerrada` (410 a todo lote; borrar sigue funcionando).
+#
+# Antes de usar el token, cada trabajo pasa deploy/cloudflare/datos/comprobar-datos.sh: falla si el
+# `database_id` sigue siendo el marcador, si la ruta no es solo la del ensayo, si workers.dev o las URL
+# de versión están encendidos o si los registros no están apagados. Wrangler se ejecuta SIEMPRE desde
+# deploy/cloudflare/datos, porque resuelve `build.cwd` desde la carpeta en la que se ejecuta (S12,
+# ajuste 4).
+#
+# Lo que este flujo no hace (en el panel, a mano):
+# - El modo de fallo de la ruta: después de cada despliegue, comprobar que `/datos/*` sigue en modo
+#   **cerrado** (no se puede poner en wrangler.jsonc; 6.11.6).
+# - Crear o borrar la base, el registro DNS del ensayo y la regla del WAF, ni borrar el Worker al
+#   terminar el spike.
+#
+# Sin cachés (ni la de Rust ni la de npm): `zizmor` las marca como envenenamiento de caché en un flujo
+# que despliega. La compilación de los trabajos con token es la de main; el token solo llega al paso
+# de wrangler.
+name: datos
+
+on:
+  workflow_dispatch:
+    inputs:
+      accion:
+        description: "compilar (sin secretos), migrar (aplicar las migraciones de D1) o desplegar el Worker"
+        type: choice
+        options: [compilar, migrar, desplegar]
+        default: compilar
+      recogida:
+        description: "Para «desplegar»: abierta (recibe lotes) o cerrada (interruptor general: 410 a todo lote)"
+        type: choice
+        options: [abierta, cerrada]
+        default: abierta
+
+permissions: {}
+
+concurrency:
+  group: datos
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  # Wrangler no manda estadísticas de uso a Cloudflare.
+  WRANGLER_SEND_METRICS: "false"
+
+jobs:
+  entradas:
+    name: Comprobar las entradas
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Lanzado desde main
+        env:
+          REF: ${{ github.ref }}
+        run: |
+          [[ "$REF" == "refs/heads/main" ]] || { echo "Este flujo se lanza solo desde main (es $REF)"; exit 1; }
+
+  compilar:
+    name: Compilar el Worker y comprobarlo sin desplegar
+    needs: entradas
+    if: inputs.accion == 'compilar'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Instalar Rust (versión de rust-toolchain.toml)
+        run: rustup toolchain install
+      - name: Instalar wasm-bindgen-cli 0.2.130 (la misma versión que nucleo-web y worker)
+        uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
+        with:
+          tool: wasm-bindgen@0.2.130
+      - name: worker-build 0.9.0 (fijado)
+        # worker-build enlaza con OpenSSL: en Linux necesita pkg-config y libssl-dev.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pkg-config libssl-dev
+          cargo install --locked worker-build@0.9.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Wrangler fijado (deploy/cloudflare/package-lock.json)
+        run: npm ci --ignore-scripts
+        working-directory: deploy/cloudflare
+      - name: wrangler deploy --dry-run (compila con build.command y no sube nada)
+        working-directory: deploy/cloudflare/datos
+        run: node ../node_modules/wrangler/bin/wrangler.js deploy --config wrangler.jsonc --dry-run
+      - name: ¿Se podría desplegar? (informativo; falla mientras la base sea el marcador)
+        run: bash deploy/cloudflare/datos/comprobar-datos.sh || echo "comprobar-datos.sh todavía no deja desplegar."
+
+  migrar:
+    name: Aplicar las migraciones de D1
+    needs: entradas
+    if: inputs.accion == 'migrar'
+    runs-on: ubuntu-latest
+    environment: datos
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Wrangler fijado (deploy/cloudflare/package-lock.json)
+        run: npm ci --ignore-scripts
+        working-directory: deploy/cloudflare
+      - name: "wrangler.jsonc de datos: base real, solo la ruta del ensayo, sin direcciones ni registros"
+        run: bash deploy/cloudflare/datos/comprobar-datos.sh
+      - name: Migraciones pendientes y aplicarlas
+        working-directory: deploy/cloudflare/datos
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          node ../node_modules/wrangler/bin/wrangler.js d1 migrations list DATOS --remote --config wrangler.jsonc
+          node ../node_modules/wrangler/bin/wrangler.js d1 migrations apply DATOS --remote --config wrangler.jsonc
+
+  desplegar:
+    name: Desplegar el Worker de datos (recogida ${{ inputs.recogida }})
+    needs: entradas
+    if: inputs.accion == 'desplegar'
+    runs-on: ubuntu-latest
+    environment: datos
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Wrangler fijado (deploy/cloudflare/package-lock.json)
+        run: npm ci --ignore-scripts
+        working-directory: deploy/cloudflare
+      - name: "wrangler.jsonc de datos: base real, solo la ruta del ensayo, sin direcciones ni registros"
+        run: bash deploy/cloudflare/datos/comprobar-datos.sh
+      - name: Instalar Rust (versión de rust-toolchain.toml)
+        run: rustup toolchain install
+      - name: Instalar wasm-bindgen-cli 0.2.130 (la misma versión que nucleo-web y worker)
+        uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
+        with:
+          tool: wasm-bindgen@0.2.130
+      - name: worker-build 0.9.0 (fijado)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pkg-config libssl-dev
+          cargo install --locked worker-build@0.9.0
+      - name: Desplegar
+        working-directory: deploy/cloudflare/datos
+        env:
+          RECOGIDA: ${{ inputs.recogida }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          # La salida de wrangler se queda en el registro: trae el tamaño y el tiempo de arranque
+          # (lo que mide S12) y la ruta, que no es secreta.
+          node ../node_modules/wrangler/bin/wrangler.js deploy --config wrangler.jsonc \
+            --var "RECOGIDA:$RECOGIDA" \
+            --message "datos (recogida $RECOGIDA, main $GITHUB_SHA)"
+      - name: Recordatorio en el resumen
+        env:
+          RECOGIDA: ${{ inputs.recogida }}
+        run: |
+          {
+            echo "### Worker de datos desplegado (recogida $RECOGIDA)"
+            echo ""
+            echo "Ahora, en el panel de Cloudflare: la ruta \`/datos/*\` tiene que seguir en modo de fallo **cerrado** (6.11.6)."
+          } >> "$GITHUB_STEP_SUMMARY"
