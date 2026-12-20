@@ -79,19 +79,28 @@ Lo que ya había sigue en pie: `cargo test -p nucleo -p datos-uso` y
 
 ### Lo que queda para la fase desplegada
 
-Lo haces tú, con tu aprobación en cada paso que use el *token*. Nada de esto se ha hecho.
+Cada paso que use el *token* espera tu aprobación. Los pasos 1 a 4 se hicieron el 20-12-2026:
 
 1. **El *token* del entorno `datos`** (el entorno de GitHub ya existe, FP6): en Cloudflare, un
    *token* con *Workers Scripts: Edit* y *D1: Edit* en la cuenta y *Workers Routes: Edit* en la zona
-   `joseardiles.online`; en GitHub, sus secretos en el entorno `datos`.
+   `joseardiles.online`; en GitHub, sus secretos en el entorno `datos`. **Hecho**: «revientacajas
+   datos (GitHub)», sin caducidad, con esos tres permisos; `CLOUDFLARE_API_TOKEN` y
+   `CLOUDFLARE_ACCOUNT_ID` en el entorno `datos`.
 2. **La base de usar y tirar** `revientacajas-datos-s12`, en el panel (*Storage & Databases > D1*),
-   con **jurisdicción `eu`**. Anota si el plan gratuito lo deja; si no, ubicación `weur`. Su id va a
-   `database_id` en una PR (y `comprobar-datos.sh` deja de fallar).
+   con **jurisdicción `eu`**. **Hecho: el plan gratuito sí deja crearla con jurisdicción `eu`**
+   (el panel ofrece «The European Union», «The United States» y «FedRAMP»; la API la devuelve con
+   `jurisdiction: "eu"`). Su id está en `database_id` y `comprobar-datos.sh` ya pasa.
 3. **El nombre `revientacajas-ensayo.joseardiles.online`**: el registro DNS con *proxy* que necesita
-   una ruta (y el certificado, si hace falta), según la regla 2 de «Las versiones internas». **Solo
-   ese nombre**: ni `revientacajas.joseardiles.online` ni otro.
+   una ruta, según la regla 2 de «Las versiones internas». **Solo ese nombre**: ni
+   `revientacajas.joseardiles.online` ni otro. **Hecho**: un CNAME con *proxy* al túnel de la VM,
+   igual que el del juego de terminal (lo que hace `cloudflared tunnel route dns` en la fase 2 del
+   cambio de dominio). Sin regla en el *ingress*, el túnel responde **404**; el juego de terminal
+   sigue respondiendo 200.
 4. **La regla del WAF** (la única del plan Free): más de 20 peticiones a `/datos/` en 10 s desde una
-   IP, bloqueo de 10 s, para `http.host eq "revientacajas-ensayo.joseardiles.online"`.
+   IP, bloqueo de 10 s. **Hecho**: «revientacajas datos: ráfagas a /datos/», con
+   `(http.host eq "revientacajas-ensayo.joseardiles.online" and starts_with(http.request.uri.path, "/datos/"))`.
+   En el plan Free la característica no se elige: cuenta por IP **y por centro de datos**
+   (`ip.src` y `cf.colo.id`), y el periodo y el bloqueo solo pueden ser 10 s.
 5. **Los despliegues, uno a uno con tu aprobación**, con `.github/workflows/datos.yml` (CI07,
    entorno `datos`; añadido después de la fase local, con `actionlint` 1.7.12 y `zizmor` 1.33.1 sin
    avisos). Solo a mano y desde `main`, sin cachés y con wrangler ejecutado **desde
