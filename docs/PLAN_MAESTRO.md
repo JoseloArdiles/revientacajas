@@ -5,7 +5,7 @@
 | Juego | **Revientacajas: el golpe del siglo**, un videojuego para aprender Rust desde cero, jugando |
 | Versión del plan | **1.5** (revisión del 18 de diciembre de 2026, que aplica tus decisiones sobre las tareas FP6, FP9 y FP10 de la Fase P y cierra la Fase P; la 1.4, del mismo día, corrigió contradicciones del canon y entre documentos; la 1.3, también del 18-12-2026, aplicó FP12 y FP13, y la 1.2, del 16-12-2026, U01 a U06; ver el [registro de cambios](#registro-de-cambios-del-plan)) |
 | Fecha | 16 de diciembre de 2026 (revisiones 1.3, 1.4 y 1.5: 18 de diciembre de 2026) |
-| Estado | **Plan aprobado, con tus seis primeras decisiones tomadas**: el diseño está cerrado y U01 a U06 están decididas desde el 16-12-2026, con el plan ya ajustado a ellas. El 18-12-2026 tomaste también las seis de las tareas FP12 y FP13 de la Fase P (K97, K103 y cuatro reglas del prólogo y de la cerradura), todas con la opción recomendada [usuario FP12] [usuario FP13]. La revisión 1.4, del mismo día, preparó cinco decisiones pequeñas (K129 a K133), que también tomaste ese día con la opción recomendada [usuario rev. 1.4] ([`plan/propuestas-fase-p.md`](plan/propuestas-fase-p.md), apartado C). Ese mismo día revisaste el plan y aprobaste el canon, y decidiste no hacer tres tareas: sin autenticación en dos pasos en GitHub [usuario FP6], sin probadores externos, porque las pruebas como principiante las haces tú [usuario FP9], y sin registro de horas [usuario FP10] (revisión 1.5). **La Fase P está cerrada desde el 18-12-2026**, salvo el `git push` y ejecutar `herramientas/configurar-github.ps1`, que haces tú ([7.3](#73-fase-p-preparación-del-16-12-2026-al-8-01-2027)). Quedan 12 decisiones pendientes (U07 a U19, sin U13, que queda sin objeto [usuario FP9]), ninguna antes del 8 de enero de 2027: las primeras, U12 hacia el 5-02-2027 y U08, U09, U10 y U16 antes del 15-02-2027; la última, U19, después de la 1.0 ([7.12.3](#7123-lista-consolidada-por-urgencia)) |
+| Estado | **Plan aprobado, con tus seis primeras decisiones tomadas**: el diseño está cerrado y U01 a U06 están decididas desde el 16-12-2026, con el plan ya ajustado a ellas. El 18-12-2026 tomaste también las seis de las tareas FP12 y FP13 de la Fase P (K97, K103 y cuatro reglas del prólogo y de la cerradura), todas con la opción recomendada [usuario FP12] [usuario FP13]. La revisión 1.4, del mismo día, preparó cinco decisiones pequeñas (K129 a K133), que también tomaste ese día con la opción recomendada [usuario rev. 1.4] ([`plan/propuestas-fase-p.md`](plan/propuestas-fase-p.md), apartado C). Ese mismo día revisaste el plan y aprobaste el canon, y decidiste no hacer tres tareas: sin autenticación en dos pasos en GitHub [usuario FP6], sin probadores externos, porque las pruebas como principiante las haces tú [usuario FP9], y sin registro de horas [usuario FP10] (revisión 1.5). **La Fase P está cerrada desde el 18-12-2026**, salvo el `git push` y ejecutar `herramientas/configurar-github.ps1`, que haces tú ([7.3](#73-fase-p-preparación-del-16-12-2026-al-8-01-2027)). **H0 está cerrada desde el 20-12-2026**: los doce *spikes* se superaron y la ADR-001 queda confirmada ([informe](plan/spikes/informe.md#cierre-de-h0)); ese día decidiste también U12, la opción (A) [usuario U12]. Quedan 11 decisiones pendientes (U07 a U19, sin U12 ni U13, que queda sin objeto [usuario FP9]): las primeras, U08, U09, U10 y U16 antes del 15-02-2027; la última, U19, después de la 1.0 ([7.12.3](#7123-lista-consolidada-por-urgencia)) |
 | Canon aplicado | Versión 1.5 del canon ([`plan/canon.md`](plan/canon.md)), aprobada por ti el 18-12-2026: 133 conflictos registrados (K01 a K133; K108 a K113 salen de tus decisiones). K97 y K103 los cerraste el 18-12-2026 [usuario FP12]; la revisión 1.4 cierra K114 a K128 y tus respuestas del mismo día, K129 a K133 [usuario rev. 1.4]: no queda ninguno abierto. La revisión 1.5 aplica FP6, FP9 y FP10 sin conflictos nuevos (canon e.11) |
 | Primera versión jugable (MVP) | Paradas 0 a 2 [usuario U03], publicada en `revientacajas.joseardiles.online` [usuario U05]. Objetivo: 28 de mayo de 2027. Lo probable: entre mediados de junio y mediados de julio de 2027 (P50 y P80, ver [Calendario estimado](#calendario-estimado)); el retraso lo ponen sobre todo los datos de uso [usuario U04] |
 | Versión 1.0 | Con 20 horas por semana de tu tiempo [usuario U02], el 15 de diciembre de 2028 es la fecha razonable de la «1.0 esencial»; la 1.0 completa llega en 2029 (P50 hacia finales de mayo, P80 hacia principios de noviembre) |
@@ -463,7 +463,7 @@ adelante, cada una con su fecha ([7.12.3](#7123-lista-consolidada-por-urgencia))
 
 | Cuándo | Decisiones | Qué bloquean |
 |---|---|---|
-| Hacia el 5-02-2027, en cuanto el *spike* S10 dé resultados | **U12** Encargos del taller con las etapas de `examples/` | El paquete TA04 |
+| Decidida el 20-12-2026, tras el *spike* S10 | **U12** Encargos del taller con las etapas de `examples/`: **(A)**, a WASM sin red con el módulo `azar` [usuario U12] | El paquete TA04 |
 | Antes del 15-02-2027 | **U08** Quién dibuja los personajes, **U09** Música, **U10** IA generativa en los recursos finales y **U16** Voces o murmullos de los personajes. (U13, la gratificación a quienes prueben el juego, queda sin objeto: no hay probadores [usuario FP9]) | El arte y el audio del MVP, que empiezan el 15-02-2027 |
 | Antes del 29-03-2027, al empezar H1 | **U15** Ser el «probador cero» de cada distrito | La ronda 0 y el criterio CE6. Sin probadores externos [usuario FP9], es además la defensa principal de tus sesiones de prueba (R63) |
 
@@ -22476,7 +22476,7 @@ para soltar) y sin depender de arrastrar.
 | T11 | Leer la ficha del Escribano (`leer_ficha`, K19) | Sí | Sí | H1a |
 | T12 | Señalar en el código | Sí | Sí | H1a |
 | T13 | Escribir código real | «Con red», paradas 0 a 4 (H1) | Sí | H1 (con red) y H2 (taller) |
-| T14 | Encargo del taller con las etapas de `examples/` | No | Sí | H2 si el *spike* S10 lo avala; si no, 1.1 [usuario U12] |
+| T14 | Encargo del taller con las etapas de `examples/` | No | Sí | H2 (U12 decidida (A) el 20-12-2026: S10 lo avaló) [usuario U12] |
 
 **f) Personajes por hito (arte 2D).** Con el MVP de paradas 0 a 2, la inspectora Montero y el
 Palanca entran ya en H1 (K77): los pánicos y la báscula del Mercado los necesitan.
@@ -24647,7 +24647,7 @@ opciones y el porqué de cada recomendación, para que se vea de dónde viene ca
 
 | Orden | Id | Decisión | Opciones | Recomendación y por qué | Qué bloquea y cuándo |
 |---|---|---|---|---|---|
-| 7 | **U12** | Encargos del taller con las etapas de `examples/` (tipo T14) | (A) Compilarlas a WASM sin red, cambiando `rand` por el módulo `azar` de la plantilla (6.10.5: compilar `rand` exige Build Tools). (B) `cargo run` nativo en una copia. (C) Posponerlos a la 1.1 | **(A)** si el *spike* S10 lo avala; si no, **(C)** | Paquete TA04. En cuanto S10 dé resultados (hacia el 5-02-2027) |
+| 7 | **U12** | Encargos del taller con las etapas de `examples/` (tipo T14) | (A) Compilarlas a WASM sin red, cambiando `rand` por el módulo `azar` de la plantilla (6.10.5: compilar `rand` exige Build Tools). (B) `cargo run` nativo en una copia. (C) Posponerlos a la 1.1 | **Decidida (A)** el 20-12-2026: el *spike* S10 lo avaló [usuario U12] | Paquete TA04, en H2 |
 | 8 | **U08** | Quién dibuja los personajes | (a) Agentes en SVG con el estilo «retrato de rotulista» y tus retoques en Inkscape. (b) Tú (Inkscape o Krita). (c) Encargo a un ilustrador | **(a)** para el MVP; reevaluar en la v0.3 | Arte del MVP (A206). Antes del 15-02-2027 |
 | 9 | **U09** | Música | (a) Piezas sencillas de una capa (CC0, CC BY o propias) en el MVP y decidir un encargo en H2. (b) Encargo desde el principio. (c) Solo ambiente | **(a)**. Incluye decidir quién toca el bandoneón si hay grabación propia | Audio del MVP (AU04). Antes del 15-02-2027; el encargo, en H2 |
 | 10 | **U10** | IA generativa de imágenes, música o voces en los recursos finales | (a) No; solo para bocetos internos. (b) Sí, con revisión | **(a)**: licencias poco claras, estilo incoherente, y bibliotecas como Sonniss lo prohíben. Los SVG y guiones de Blender escritos por agentes sí se permiten: son código revisable | Todo el arte y el audio. Antes del 15-02-2027 |
@@ -24706,7 +24706,7 @@ canon corresponde cada una, para no confundirse al leerla:
 | D11 música | U09 | Pendiente |
 | D12 IA generativa | U10 | Pendiente |
 | D13 firma | U11 | Pendiente |
-| D14 encargos con `examples/` | U12 | Pendiente |
+| D14 encargos con `examples/` | U12 | Decidida (A) el 20-12-2026 [usuario U12] |
 | D15 gratificación | U13 | Sin objeto desde el 18-12-2026: no hay probadores [usuario FP9] |
 | D16 etapa de *lifetimes* | U14 | Pendiente |
 | D17 racha visible | Cerrada (K36): sin rachas | Aceptada; reabrible |

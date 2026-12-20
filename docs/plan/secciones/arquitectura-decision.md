@@ -171,8 +171,11 @@ Lecturas:
 ## 2. ADR-001: decisión final
 
 **Título:** Interfaz web en Svelte 5 + núcleo y motor didáctico en Rust (WASM) + escritorio con Tauri 2 y taller local aislado.
-**Estado:** aceptada, condicionada a los spikes S1-S8 (sección 7).
-**Fecha:** 16-12-2026.
+**Estado:** **confirmada** el 20-12-2026 al cerrar H0: los doce *spikes* (S1 a S12) se superaron y
+ninguno pide cambiar la decisión; lo que sí cambia en el plan está en el
+[informe de *spikes*](../spikes/informe.md#cierre-de-h0). Antes: aceptada, condicionada a los spikes
+S1-S8 (sección 7).
+**Fecha:** 16-12-2026 (confirmada el 20-12-2026).
 
 ### 2.1 Contexto
 

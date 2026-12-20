@@ -20,6 +20,73 @@ arquitectura con estos datos.
 | S7. Despliegue | **Superado en Cloudflare**, salvo Safari. En la URL de versión, en Chromium, Firefox y WebKit: enlace profundo, cero violaciones de CSP, **cero peticiones a otros orígenes** (de 181 a 256 por recorrido), sin conexión tras la primera visita (58 archivos precargados), Opus en WebM elegido y reproducido. Núcleo listo a los 1,7 s con el 4G rápido y a los 4,9 s con el lento (CPU ×4, 298 KB). Cloudflare pone `X-Robots-Tag: noindex`; apagada, la URL da 404. Lighthouse de accesibilidad 100 (en local). Falta Safari de verdad ([guía](s7-prueba-safari.md)) | 20-12-2026 |
 | S12. Datos de uso | **Superado en Cloudflare.** El Worker en Rust (`workers-rs` 0.9.0) comparte `Cargo.lock` con `nucleo-web` con la misma `wasm-bindgen` 0.2.130. Desplegado en la ruta del ensayo con D1 en la UE (el plan gratuito lo deja): un lote de 100 hechos gasta **3,8 ms de CPU de mediana** (una sola petición, probablemente en frío, 19,6 ms), 2 llamadas a D1, ≈ 340 bytes por fila; arranque de 12 ms; **0 registros de invocación**; la ruta viene en modo cerrado; la regla del WAF bloquea la petición 21. Borrado en dos pasos y errores como en local. Se apagó Web Analytics (RUM) en `joseardiles.online`. Lo del ensayo (Worker, base y DNS) ya está borrado | 20-12-2026 |
 
+## Cierre de H0
+
+**H0 está cerrada desde el 20-12-2026.** Los doce *spikes* se superaron: ninguno de S1 a S8 falló,
+así que la regla de decisión no reabre la arquitectura, y la
+[ADR-001](../secciones/arquitectura-decision.md#2-adr-001-decisión-final) pasa de «aceptada,
+condicionada a los *spikes*» a **confirmada**. Lo que sí cambia son los detalles: los
+146 ajustes al plan que fueron saliendo (abajo).
+
+### Criterios de aceptación de H0 (7.4.2)
+
+| Criterio | Estado |
+|---|---|
+| 1. Un informe con cada criterio medido como número | Este documento |
+| 2. La regla de decisión de la arquitectura | No falló ningún *spike*: no se reabre |
+| 3. La ADR-001, confirmada o sustituida | Confirmada el 20-12-2026 |
+| 4. El esqueleto de S1 en `main`; el resto del código de los *spikes* en ramas `spike/*`, sin fusionar sin reescribirlo con pruebas | **Se hizo de otra forma**: cada *spike* entró en `main` por su PR, con sus pruebas y su trabajo de CI obligatorio (8 comprobaciones requeridas), en vez de quedarse en ramas aparte. El plan tiene que recogerlo: el código de los *spikes* ya es la base de H1, y lo que no valga se reescribe en su paquete |
+| 5. La CI comprueba que `src/` y `examples/` no cambian respecto a `clasico-v0.1.0` | Añadido al trabajo «Rust (juego de terminal, etapas y núcleo)»: `git diff --exit-code clasico-v0.1.0 -- src examples`. Hoy no hay ningún cambio |
+
+**Entregables:** este informe; el esqueleto en `main`; las versiones fijadas (`rust-toolchain.toml`,
+los `package-lock.json` de `app/` y `deploy/cloudflare/`, `Cargo.lock`); la ADR actualizada; y las
+capturas de la caja fuerte de noche y de día, en `/dev/apertura` con la compilación de pruebas
+(Chromium, 1280 × 900):
+
+| Noche | Día |
+|---|---|
+| ![La caja fuerte de noche](capturas/caja-fuerte-noche.png) | ![La caja fuerte de día](capturas/caja-fuerte-dia.png) |
+
+**Calendario:** el plan ponía H0 del 11-01-2027 al 5-02-2027; se hizo entre el 19 y el 20-12-2026,
+con agentes en paralelo. El resto del calendario no se mueve solo por eso: lo recalibra el cierre de
+H1 (U02).
+
+**Decisión U12** (encargos del taller con las etapas de `examples/`): **(A)**, compilarlas a
+WebAssembly sin red con el módulo `azar` en lugar de `rand`, como avaló S10 [usuario U12]. Va en
+el paquete TA04, en H2.
+
+### Ajustes al plan
+
+Cada *spike* tiene su apartado «Lo que el plan tiene que ajustar». En total son **146**. Se
+aplican al plan maestro en una tarea aparte, antes de empezar H1a, sin cambiar las decisiones:
+
+| *Spike* | Ajustes |
+|---|---|
+| [S1. Esqueleto de punta a punta](#s1-esqueleto-de-punta-a-punta) | 6 |
+| [S2. Taller en un Windows limpio](#s2-taller-en-un-windows-limpio) | 9 |
+| [S3. Motor didáctico](#s3-motor-didáctico) | 13 |
+| [S4. Editor](#s4-editor) | 13 |
+| [S5. Contenido](#s5-contenido) | 12 |
+| [S6. Arte y apertura](#s6-arte-y-apertura) | 13 |
+| [S7. Despliegue](#s7-despliegue) | 18 |
+| [S8. Tema y accesibilidad](#s8-tema-y-accesibilidad) | 10 |
+| [S9. Pruebas del escritorio de extremo a extremo](#s9-pruebas-del-escritorio-de-extremo-a-extremo) | 11 |
+| [S10. Taller ampliado](#s10-taller-ampliado) | 10 |
+| [S11. Regresión visual y tipografía](#s11-regresión-visual-y-tipografía) | 12 |
+| [S12. Datos de uso](#s12-datos-de-uso) | 19 |
+
+### Lo que te toca a ti (sin fecha)
+
+- NVDA con las láminas ([guía](s3-prueba-nvda.md)).
+- El editor con teclado físico en Firefox y en la app de escritorio ([guía](s4-prueba-manual.md)).
+- Ver la validación del contenido en VS Code (S5).
+- Revisar los dos modos en tu pantalla ([guía](s8-revision.md)), aprobar la caja fuerte
+  ([guía](s6-revision.md)) y la tipografía ([guía](s11-revision.md)).
+- El aviso de U17 con la app instalada (S9).
+- Safari en un iPhone o un Mac, si tienes ([guía](s7-prueba-safari.md)).
+
+Ninguna bloquea H1a.
+
 ---
 
 ## S12. Datos de uso

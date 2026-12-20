@@ -22,6 +22,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: El juego de terminal y las etapas no cambian (src/ y examples/ iguales que en clasico-v0.1.0)
+        # Criterio 5 de H0 (plan maestro 7.4.2). Solo hace falta el árbol de la etiqueta, no su historia.
+        run: |
+          git fetch --no-tags --depth=1 origin refs/tags/clasico-v0.1.0:refs/tags/clasico-v0.1.0
+          git diff --exit-code --stat clasico-v0.1.0 -- src examples
       - name: Instalar Rust (versión de rust-toolchain.toml) y rustfmt
         # rustfmt: la validación del contenido comprueba el formato del código de los retos.
         run: |

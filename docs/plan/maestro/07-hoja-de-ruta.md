@@ -388,7 +388,7 @@ para soltar) y sin depender de arrastrar.
 | T11 | Leer la ficha del Escribano (`leer_ficha`, K19) | Sí | Sí | H1a |
 | T12 | Señalar en el código | Sí | Sí | H1a |
 | T13 | Escribir código real | No | Sí | H2 |
-| T14 | Encargo del taller con las etapas de `examples/` | No | Sí | H2 si el *spike* S10 lo avala; si no, 1.1 [usuario U12] |
+| T14 | Encargo del taller con las etapas de `examples/` | No | Sí | H2 (U12 decidida (A) el 20-12-2026: S10 lo avaló) [usuario U12] |
 
 **f) Personajes por hito (arte 2D).** Con el MVP de paradas 0 a 2, la inspectora Montero y el
 Palanca entran ya en H1 (K77): los pánicos y la báscula del Mercado los necesitan.
@@ -2254,7 +2254,7 @@ empieza con supuestos que quizá haya que rehacer.
 
 | Orden | Id | Decisión | Opciones | Recomendación y por qué | Qué bloquea y cuándo |
 |---|---|---|---|---|---|
-| 7 | **U12** | Encargos del taller con las etapas de `examples/` (tipo T14) | (A) Compilarlas a WASM sin red, con `rand` dentro del instalador. (B) `cargo run` nativo en una copia. (C) Posponerlos a la 1.1 | **(A)** si el *spike* S10 lo avala; si no, **(C)** | Paquete TA04. En cuanto S10 dé resultados (hacia el 5-02-2027) |
+| 7 | **U12** | Encargos del taller con las etapas de `examples/` (tipo T14) | (A) Compilarlas a WASM sin red, con `rand` dentro del instalador. (B) `cargo run` nativo en una copia. (C) Posponerlos a la 1.1 | **Decidida (A)** el 20-12-2026: el *spike* S10 lo avaló [usuario U12] | Paquete TA04, en H2 |
 | 8 | **U08** | Quién dibuja los personajes | (a) Agentes en SVG con el estilo «retrato de rotulista» y tus retoques en Inkscape. (b) Tú (Inkscape o Krita). (c) Encargo a un ilustrador | **(a)** para el MVP; reevaluar en la v0.3 | Arte del MVP (A206). Antes del 15-02-2027 |
 | 9 | **U09** | Música | (a) Piezas sencillas de una capa (CC0, CC BY o propias) en el MVP y decidir un encargo en H2. (b) Encargo desde el principio. (c) Solo ambiente | **(a)**. Incluye decidir quién toca el bandoneón si hay grabación propia | Audio del MVP (AU04). Antes del 15-02-2027; el encargo, en H2 |
 | 10 | **U10** | IA generativa de imágenes, música o voces en los recursos finales | (a) No; solo para bocetos internos. (b) Sí, con revisión | **(a)**: licencias poco claras, estilo incoherente, y bibliotecas como Sonniss lo prohíben. Los SVG y guiones de Blender escritos por agentes sí se permiten: son código revisable | Todo el arte y el audio. Antes del 15-02-2027 |
@@ -2312,7 +2312,7 @@ canon corresponde cada una, para no confundirse al leerla:
 | D11 música | U09 | Pendiente |
 | D12 IA generativa | U10 | Pendiente |
 | D13 firma | U11 | Pendiente |
-| D14 encargos con `examples/` | U12 | Pendiente |
+| D14 encargos con `examples/` | U12 | Decidida (A) el 20-12-2026 [usuario U12] |
 | D15 gratificación | U13 | Pendiente |
 | D16 etapa de *lifetimes* | U14 | Pendiente |
 | D17 racha visible | Cerrada (K36): sin rachas | Reabrible |
