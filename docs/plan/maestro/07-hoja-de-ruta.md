@@ -964,7 +964,7 @@ interfaz solo pinta lo que el núcleo decide.
 | NR01 | *Workspace*, `rust-toolchain.toml`, alias de `xtask`, reglas de dependencias comprobadas con `cargo tree` | 1-2 | FP4 | H0 |
 | NR02 | Tipos de contenido **compilados**, `Catalogo`, carga del JSON por distrito. Los tipos fuente (`RetoFuente`) viven en `xtask`, para que el WASM no cargue con `toml` ni `schemars` [S5]. El índice entra en el constructor de `Motor` y cada distrito, con `cargar_distrito` (6.5.2) | 3-5 | NR01, XT02 | H0-H1a |
 | NR03 | `Partida`, `Accion`, `Evento`, `despachar(accion, ahora)` (el núcleo no lee el reloj, K76), `VistaPartida`, semilla determinista | 3-5 | NR01 | H0-H1a |
-| NR04 | Evaluación de T01 a T05, T07, T11 y T12; comparación de respuestas con el analizador léxico de `rustc` (`ra-ap-rustc_lexer`); diferencias de salida con `similar` | 5-8 | NR02, NR03 | H1a-H1 |
+| NR04 | Evaluación de T01 a T05, T07, T11 y T12; comparación de respuestas con el analizador léxico de `rustc` (`ra-ap-rustc_lexer`); diferencias de salida (sin `similar`, 6.7.2) | 5-8 | NR02, NR03 | H1a-H1 |
 | NR05 | Evaluación de T06 con zonas editables, T08, T09 y T10 | 4-7 | NR04 | H2-v0.3 |
 | NR06 | Economía, alarma, botín, pistas y silenciador (reglas de la sección de sistemas, que ya existe: K78) | 3-5 | NR03 | H1a-H1 |
 | NR07 | Motor de insignias: condiciones de `logros.toml` como `enum` y `match`, con fecha y lugar | 2-4 | NR03 | H1a-H1 |

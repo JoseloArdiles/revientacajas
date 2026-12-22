@@ -1,7 +1,12 @@
 //! Un prólogo de mentira, con la forma del de verdad (canon c.2 y d.2): la taquilla, dos huchas de
-//! 4 ruedas con 2 variantes cada una y `J00`, con 3 pasos. En total, 19 retos inventados.
+//! 4 ruedas con 2 variantes cada una y `J00`, con 3 pasos. En total, 19 retos inventados, que pasan
+//! por todos los tipos que se corrigen.
+
+// Cada archivo de pruebas compila este módulo entero y usa solo una parte.
+#![allow(dead_code)]
 
 use nucleo::contenido::*;
+use nucleo::evaluar::soluciones;
 use nucleo::*;
 
 pub const TAQUILLA: &str = "00-estacion-del-norte/taquilla";
@@ -46,47 +51,301 @@ impl Fabrica {
         self.cajas.last_mut().unwrap()
     }
 
+    /// Un reto de cada tipo que se corrige, por turno.
     fn reto(&mut self) -> RetoId {
-        let numero = self.retos.len() + 1;
-        let id = RetoId(format!("R00.{numero}"));
-        // Uno de cada tres compila: para acertar hay que mirar el reto.
-        let dictamen = match numero % 3 {
-            0 => Dictamen::Compila {
-                salida: String::new(),
+        let numero = self.retos.len();
+        let mut uno = uno_de_cada();
+        let mut reto = uno.swap_remove(numero % uno.len());
+        reto.id = RetoId(format!("R00.{}", numero + 1));
+        reto.explicacion = format!("{SECRETO}: la explicación de {}", reto.id.0);
+        self.retos.push(reto.clone());
+        reto.id
+    }
+}
+
+/// Lo que no se puede ver antes de responder lleva esta marca: así las pruebas lo encuentran si se
+/// escapa.
+pub const SECRETO: &str = "SECRETO";
+
+pub const PROGRAMA: &str = "fn main() {
+    let a = 1;
+    let b = 2;
+    println!(\"{a} {b}\");
+}
+";
+
+pub fn reto(cuerpo: Cuerpo, dictamen: Dictamen) -> Reto {
+    Reto {
+        id: RetoId("R00.1".into()),
+        titulo: "Un reto inventado".into(),
+        nivel: Nivel::N1,
+        conceptos: vec![ConceptoId("C00.1".into())],
+        plataformas: vec![Plataforma::Web, Plataforma::Escritorio],
+        revision: 1,
+        personaje: Personaje::Jefe,
+        etiquetas: Vec::new(),
+        enunciado: "¿Qué hace este programa?".into(),
+        codigo: Some(CodigoMarcado {
+            texto: PROGRAMA.into(),
+            marcas: Vec::new(),
+        }),
+        archivos: Vec::new(),
+        dictamen: Some(dictamen),
+        avisos: Vec::new(),
+        pistas: Vec::new(),
+        porque: Vec::new(),
+        explicacion: format!("{SECRETO}: la explicación"),
+        libro: "1.2".into(),
+        guion: Some("L00".into()),
+        cuerpo,
+    }
+}
+
+pub fn buena<T>(valor: T) -> Conocida<T> {
+    Conocida {
+        valor,
+        correcta: true,
+        comentario: None,
+        malentendido: None,
+        dictamen: None,
+    }
+}
+
+pub fn con_nota<T>(valor: T, nota: &str) -> Conocida<T> {
+    Conocida {
+        comentario: Some(format!("{SECRETO}: {nota}")),
+        ..buena(valor)
+    }
+}
+
+pub fn mala<T>(valor: T, malentendido: &str) -> Conocida<T> {
+    Conocida {
+        valor,
+        correcta: false,
+        comentario: Some(format!("{SECRETO}: por qué tentaba")),
+        malentendido: Some(malentendido.into()),
+        dictamen: None,
+    }
+}
+
+pub fn salida(texto: &str, panico: bool) -> Salida {
+    Salida {
+        texto: texto.into(),
+        panico,
+    }
+}
+
+pub fn compila(texto: &str) -> Dictamen {
+    Dictamen::Compila {
+        salida: texto.into(),
+    }
+}
+
+pub fn no_compila(lineas: &[u32]) -> Dictamen {
+    Dictamen::NoCompila {
+        errores: lineas
+            .iter()
+            .map(|linea| ErrorRustc {
+                codigo: "E0384".into(),
+                linea: *linea,
+                texto: "error[E0384]: cannot assign twice".into(),
+            })
+            .collect(),
+    }
+}
+
+/// Un reto de rellenar los `▯` del programa.
+pub fn de_huecos(
+    programa: &str,
+    modo: ModoRespuesta,
+    fichas: &[&str],
+    huecos: Vec<Vec<Conocida>>,
+    combinaciones: Vec<Conocida<Vec<String>>>,
+) -> Reto {
+    let cuerpo = Cuerpo::Hueco {
+        modo,
+        fichas: fichas.iter().map(ToString::to_string).collect(),
+        huecos: huecos
+            .into_iter()
+            .map(|respuestas| Hueco {
+                ancho: 8,
+                respuestas,
+            })
+            .collect(),
+        combinaciones,
+    };
+    let mut codigo = CodigoMarcado {
+        texto: String::new(),
+        marcas: Vec::new(),
+    };
+    for (n, trozo) in programa.split('▯').enumerate() {
+        if n > 0 {
+            codigo.marcas.push(Marca {
+                id: format!("h{n}"),
+                desde: codigo.texto.len(),
+                hasta: codigo.texto.len(),
+            });
+        }
+        codigo.texto.push_str(trozo);
+    }
+    Reto {
+        codigo: Some(codigo),
+        ..reto(cuerpo, compila("1 2\n"))
+    }
+}
+
+/// Un reto de cada tipo que se corrige.
+pub fn uno_de_cada() -> Vec<Reto> {
+    let opciones = || {
+        vec![
+            con_nota("Un entero".to_string(), "cabe de sobra"),
+            mala("Un texto".into(), "confunde-texto"),
+            mala("Un decimal".into(), "confunde-decimal"),
+        ]
+    };
+    let dos_buenas = || {
+        let mut opciones = opciones();
+        opciones.push(buena("Un número".into()));
+        opciones
+    };
+    let salidas = || vec![mala(salida("2 1\n", false), "al-reves")];
+    let compila_o_no = |bien: bool| Cuerpo::Compila {
+        pide_linea: !bien,
+        motivos: vec![
+            Conocida {
+                correcta: !bien,
+                ..mala("Falta un `mut`".to_string(), "sin-mut")
             },
-            _ => Dictamen::NoCompila {
-                errores: Vec::new(),
+            mala("Sobra un `let`".into(), "sin-let"),
+        ],
+        salidas: vec![
+            Conocida {
+                correcta: bien,
+                ..mala(salida("1 2\n", false), "si-compila")
             },
-        };
-        self.retos.push(Reto {
-            id: id.clone(),
-            titulo: format!("Reto {numero}"),
-            nivel: Nivel::N1,
-            conceptos: vec![ConceptoId("C00.1".into())],
-            plataformas: vec![Plataforma::Web, Plataforma::Escritorio],
-            revision: 1,
-            personaje: Personaje::Jefe,
-            etiquetas: Vec::new(),
-            enunciado: "¿Compila este programa?".into(),
-            codigo: Some(CodigoMarcado {
-                texto: "fn main() {}\n".into(),
-                marcas: Vec::new(),
-            }),
-            archivos: Vec::new(),
-            dictamen: Some(dictamen),
-            avisos: Vec::new(),
-            pistas: Vec::new(),
-            porque: Vec::new(),
-            explicacion: format!("Explicación del reto {numero}"),
-            libro: "1.2".into(),
-            guion: None,
-            cuerpo: Cuerpo::Compila {
-                pide_linea: false,
-                motivos: Vec::new(),
-                salidas: Vec::new(),
+            mala(salida("2 1\n", false), "al-reves"),
+        ],
+    };
+    let programa = PROGRAMA.replace("= 2", "= ▯");
+    let respuestas = || {
+        vec![vec![
+            buena("2".to_string()),
+            mala("mal".into(), "un-nombre"),
+        ]]
+    };
+    let elegir_ficha = de_huecos(
+        &programa,
+        ModoRespuesta::Elegir,
+        &["2", "mal"],
+        respuestas(),
+        Vec::new(),
+    );
+    // Los dos primeros son las variantes de la primera rueda del prólogo.
+    let mut retos = vec![de_huecos(
+        &programa,
+        ModoRespuesta::Escribir,
+        &[],
+        respuestas(),
+        Vec::new(),
+    )];
+    let los_demas = [
+        (compila_o_no(false), no_compila(&[3])),
+        (
+            Cuerpo::OpcionMultiple {
+                varias: false,
+                orden_fijo: false,
+                opciones: opciones(),
             },
-        });
-        id
+            compila("1 2\n"),
+        ),
+        (compila_o_no(true), compila("1 2\n")),
+        (
+            Cuerpo::PredecirSalida {
+                modo: ModoRespuesta::Elegir,
+                salidas: salidas(),
+                mostrar_espacios: false,
+            },
+            compila("1 2\n"),
+        ),
+        (
+            Cuerpo::PredecirSalida {
+                modo: ModoRespuesta::Escribir,
+                salidas: salidas(),
+                mostrar_espacios: false,
+            },
+            compila("1 2\n"),
+        ),
+        (
+            Cuerpo::OpcionMultiple {
+                varias: true,
+                orden_fijo: true,
+                opciones: dos_buenas(),
+            },
+            compila("1 2\n"),
+        ),
+        (
+            Cuerpo::Ordenar {
+                fijas: vec![1, 5],
+                libres: vec![vec![2, 3]],
+                trampas: vec![mala(
+                    Linea {
+                        linea: 4,
+                        texto: "println!(\"{c}\");".into(),
+                    },
+                    "otro-nombre",
+                )],
+            },
+            compila("1 2\n"),
+        ),
+        (
+            Cuerpo::ElegirTipo {
+                firma: false,
+                opciones: ["u8", "u64", "char"].map(String::from).to_vec(),
+                filas: vec![fila("edad"), fila("piso")],
+            },
+            compila(""),
+        ),
+        (
+            Cuerpo::LeerFicha {
+                de: RetoId("R01.1".into()),
+                codigo: PROGRAMA.into(),
+                errores: vec![ErrorRustc {
+                    codigo: "E0384".into(),
+                    linea: 3,
+                    texto: "error[E0384]: cannot assign twice".into(),
+                }],
+                preguntas: vec![PreguntaFicha {
+                    tipo: TipoPregunta::Codigo,
+                    etiqueta: None,
+                    opciones: vec![mala("E0382".into(), "otro"), buena("E0384".into())],
+                }],
+            },
+            no_compila(&[3]),
+        ),
+        (
+            Cuerpo::Senalar {
+                pregunta: "Toca la línea que crea `b`".into(),
+                lineas: vec![3],
+            },
+            compila("1 2\n"),
+        ),
+    ];
+    retos.extend(los_demas.map(|(cuerpo, dictamen)| reto(cuerpo, dictamen)));
+    retos.push(elegir_ficha);
+    retos
+}
+
+/// Una fila en la que `u8` es lo mejor, `u64` vale y `char` no compila.
+pub fn fila(variable: &str) -> FilaTipos {
+    FilaTipos {
+        dato: format!("El dato {variable}"),
+        variable: variable.into(),
+        valor: "65".into(),
+        tipos: vec![
+            buena("u8".to_string()),
+            con_nota("u64".into(), "`u8` basta"),
+        ],
+        explicacion: format!("{SECRETO}: nunca pasa de 255"),
     }
 }
 
@@ -174,20 +433,72 @@ pub fn reto_en_juego(vista: &VistaPartida) -> Option<RetoId> {
     }
 }
 
+/// El orden en que se ven las opciones de la rueda que toca. Solo está en la partida guardada.
+pub fn baraja(partida: &Partida) -> Baraja {
+    let json: serde_json::Value = serde_json::from_str(&partida.exportar()).unwrap();
+    let caja = json["caja_en_juego"].as_str().expect("hay una caja");
+    let ruedas = &json["cajas"][caja]["ruedas"];
+    let actual = ruedas["cola"][0].as_u64().expect("queda alguna rueda");
+    serde_json::from_value(ruedas["ruedas"][actual as usize]["baraja"].clone()).unwrap()
+}
+
 /// Contesta al reto que hay puesto, bien o mal según se pida.
-pub fn contestar(catalogo: &Catalogo, vista: &VistaPartida, bien: bool) -> Accion {
-    let reto = reto_en_juego(vista).expect("hay un reto en juego");
-    let correcta = catalogo.reto(&reto).unwrap().respuesta_correcta();
-    let respuesta = match (correcta, bien) {
-        (Some(Respuesta::Compila), true) | (Some(Respuesta::NoCompila), false) => {
-            Respuesta::Compila
-        }
-        _ => Respuesta::NoCompila,
-    };
+pub fn contestar(catalogo: &Catalogo, partida: &Partida, bien: bool) -> Accion {
+    let id = reto_en_juego(&partida.vista(catalogo)).expect("hay un reto en juego");
+    let reto = catalogo.reto(&id).unwrap();
+    let correcta = soluciones(reto, baraja(partida)).unwrap().remove(0);
     Accion::Responder {
-        reto,
-        respuesta,
+        reto: id,
+        respuesta: match bien {
+            true => correcta.respuesta,
+            false => estropear(reto, correcta.respuesta),
+        },
         tiempo_ms: 1000,
+    }
+}
+
+/// Convierte la respuesta correcta en un fallo de los que encienden un piloto.
+pub fn estropear(reto: &Reto, correcta: Respuesta) -> Respuesta {
+    let otro = |indice: u8| u8::from(indice == 0);
+    match correcta {
+        Respuesta::Opcion { indice } => Respuesta::Opcion {
+            indice: otro(indice),
+        },
+        Respuesta::Opciones { indices } => Respuesta::Opciones {
+            indices: indices[1..].to_vec(),
+        },
+        Respuesta::Texto { panico, .. } => Respuesta::Texto {
+            texto: "otra cosa".into(),
+            panico,
+        },
+        Respuesta::Compila { .. } => Respuesta::NoCompila {
+            motivo: 0,
+            linea: matches!(
+                reto.cuerpo,
+                Cuerpo::Compila {
+                    pide_linea: true,
+                    ..
+                }
+            )
+            .then_some(1),
+        },
+        Respuesta::NoCompila { .. } => Respuesta::Compila { salida: 0 },
+        Respuesta::Huecos { .. } => Respuesta::Huecos {
+            valores: vec!["mal".into()],
+        },
+        Respuesta::Orden { mut lineas } => {
+            lineas.reverse();
+            Respuesta::Orden { lineas }
+        }
+        Respuesta::Tipos { mut por_fila } => {
+            por_fila[0] = "char".into();
+            Respuesta::Tipos { por_fila }
+        }
+        Respuesta::Preguntas { mut por_pregunta } => {
+            por_pregunta[0] = otro(por_pregunta[0]);
+            Respuesta::Preguntas { por_pregunta }
+        }
+        Respuesta::Lineas { .. } => Respuesta::Lineas { lineas: vec![1] },
     }
 }
 

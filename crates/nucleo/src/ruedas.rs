@@ -5,6 +5,7 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::baraja::Baraja;
 use crate::contenido::{Caja, RetoId};
 
 /// Pilotos de alarma por caja. Con los tres encendidos, los fallos siguientes no suman más
@@ -18,6 +19,9 @@ const RUEDAS_POR_DELANTE: usize = 2;
 pub(crate) struct EstadoRueda {
     /// La pregunta que tiene puesta ahora.
     pub variante: RetoId,
+    /// El orden en que se ven sus opciones.
+    #[serde(default)]
+    pub baraja: Baraja,
     /// Las que ya han salido, de la más antigua a la más reciente. La última es `variante`.
     pub vistas: Vec<RetoId>,
     pub alineada: bool,
@@ -25,19 +29,21 @@ pub(crate) struct EstadoRueda {
 }
 
 impl EstadoRueda {
-    fn nueva(variante: RetoId) -> EstadoRueda {
+    fn nueva((variante, baraja): (RetoId, Baraja)) -> EstadoRueda {
         EstadoRueda {
             vistas: vec![variante.clone()],
             variante,
+            baraja,
             alineada: false,
             intentos: 0,
         }
     }
 
-    pub fn poner_variante(&mut self, variante: RetoId) {
+    pub fn poner_variante(&mut self, variante: RetoId, baraja: Baraja) {
         self.vistas.retain(|v| *v != variante);
         self.vistas.push(variante.clone());
         self.variante = variante;
+        self.baraja = baraja;
     }
 }
 
@@ -51,7 +57,7 @@ pub(crate) struct Ruedas {
 }
 
 impl Ruedas {
-    pub fn nuevas(variantes: Vec<RetoId>) -> Ruedas {
+    pub fn nuevas(variantes: Vec<(RetoId, Baraja)>) -> Ruedas {
         Ruedas {
             // El catálogo no admite más de 10 ruedas: el número siempre cabe en un `u8`.
             cola: (0..variantes.len() as u8).collect(),
@@ -131,7 +137,11 @@ mod pruebas {
     use super::*;
 
     fn cuatro() -> Ruedas {
-        Ruedas::nuevas((1..=4).map(|n| RetoId(format!("R00.{n}"))).collect())
+        Ruedas::nuevas(
+            (1..=4)
+                .map(|n| (RetoId(format!("R00.{n}")), Baraja::default()))
+                .collect(),
+        )
     }
 
     #[test]

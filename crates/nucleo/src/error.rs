@@ -10,6 +10,9 @@ pub enum ErrorNucleo {
     ContenidoInvalido(String),
     /// Se respondió a un reto que no es el que está en juego.
     RetoEquivocado { esperado: String, recibido: String },
+    /// La respuesta no tiene la forma que pide el reto. No es una respuesta mala: con la interfaz
+    /// bien hecha, no pasa.
+    RespuestaNoEncaja(String),
     /// No hay ningún reto en juego.
     SinReto,
     /// El contenido no tiene esa caja en esa parada.
@@ -39,6 +42,9 @@ impl fmt::Display for ErrorNucleo {
                     f,
                     "Se esperaba una respuesta para {esperado} y llegó una para {recibido}"
                 )
+            }
+            ErrorNucleo::RespuestaNoEncaja(motivo) => {
+                write!(f, "Esa respuesta no encaja con el reto: {motivo}")
             }
             ErrorNucleo::SinReto => write!(f, "No hay ningún reto en juego"),
             ErrorNucleo::CajaDesconocida(caja) => write!(f, "No hay ninguna caja «{caja}»"),

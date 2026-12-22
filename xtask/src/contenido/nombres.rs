@@ -19,6 +19,11 @@ pub fn incorrecta(hueco: &str, i: &IncorrectaHueco) -> String {
     format!("incorrecta {hueco}={}", i.texto)
 }
 
+/// Una ficha en cada hueco, cuando se elige entre ellas.
+pub fn fichas(valores: &BTreeMap<String, String>) -> String {
+    format!("fichas {}", zonas(valores))
+}
+
 /// `n` empieza en 0, y el nombre, en 1.
 pub fn solucion(n: usize) -> String {
     format!("solucion {}", n + 1)

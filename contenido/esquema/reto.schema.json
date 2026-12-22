@@ -872,23 +872,27 @@
       "properties": {
         "motivos": {
           "default": [],
-          "description": "Si no compila: 3 o 4 motivos en lenguaje llano, uno `correcto`.",
+          "description": "Lo que se ofrece a quien dice «No compila»: 3 o 4 motivos en lenguaje llano. Uno es `correcto`\nsi no compila; si compila, ninguno.",
           "items": {
             "$ref": "#/definitions/Motivo"
           },
+          "maxItems": 4,
+          "minItems": 3,
           "type": "array"
         },
         "pide_linea": {
           "default": false,
-          "description": "En N3: el jugador toca además la línea de la marca `^^^`.",
+          "description": "En N3: el jugador toca además la línea de la marca `^^^`. Ponlo también en los que compilan:\nsi no, la pregunta delataría la respuesta.",
           "type": "boolean"
         },
         "salidas": {
           "default": [],
-          "description": "Lo que se ofrece a quien dice «Compila»: 2 o 3 salidas.",
+          "description": "Lo que se ofrece a quien dice «Compila»: 2 o 3 salidas. Una es `correcta` si compila; si no\ncompila, ninguna.",
           "items": {
             "$ref": "#/definitions/SalidaOfrecida"
           },
+          "maxItems": 3,
+          "minItems": 2,
           "type": "array"
         }
       },
@@ -1973,6 +1977,11 @@
           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
           "type": "string"
         },
+        "panico": {
+          "default": false,
+          "description": "`true`: después de imprimir eso, el programa se detiene con un error.",
+          "type": "boolean"
+        },
         "salida": {
           "type": "string"
         }
@@ -1998,6 +2007,11 @@
         "malentendido": {
           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
           "type": "string"
+        },
+        "panico": {
+          "default": false,
+          "description": "`true`: después de imprimir eso, el programa se detiene con un error.",
+          "type": "boolean"
         },
         "salida": {
           "type": "string"

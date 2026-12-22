@@ -61,8 +61,8 @@ fn abrir(partida: &mut Partida, catalogo: &Catalogo, caja: &str) -> Vec<Evento> 
         parada: caja.parada,
         caja: caja.id.clone(),
     };
-    let vista = partida.despachar(catalogo, empezar, 600).unwrap().vista;
-    let accion = contestar(catalogo, &vista, true);
+    partida.despachar(catalogo, empezar, 600).unwrap();
+    let accion = contestar(catalogo, partida, true);
     partida.despachar(catalogo, accion, 600).unwrap().eventos
 }
 
@@ -178,7 +178,7 @@ fn una_partida_a_medias_se_carga_solo_con_el_indice() {
     };
     assert_eq!((rueda, reto), (Some(1), None));
     // Contestar sin el reto delante no se puede, y dice qué falta.
-    let accion = contestar(&entero, &guardada.vista(&entero), true);
+    let accion = contestar(&entero, &guardada, true);
     let error = partida
         .despachar(&catalogo, accion.clone(), 600)
         .unwrap_err();
@@ -193,9 +193,9 @@ fn una_partida_a_medias_se_carga_solo_con_el_indice() {
 fn los_tipos_de_reto_que_faltan_por_corregir_lo_dicen() {
     let (mut catalogo, mut archivo) = prologo_por_partes();
     for reto in &mut archivo.retos {
-        reto.cuerpo = Cuerpo::Senalar {
-            pregunta: "Toca la línea".into(),
-            lineas: vec![1],
+        reto.cuerpo = Cuerpo::Encargo {
+            etapa: "01".into(),
+            texto: None,
         };
     }
     catalogo.cargar(archivo).unwrap();

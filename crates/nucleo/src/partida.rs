@@ -11,21 +11,23 @@
 //! obliga a migrar las partidas ya guardadas.
 
 use std::collections::{BTreeMap, BTreeSet};
+use std::mem::discriminant;
 
 use serde::{Deserialize, Serialize};
 
 use crate::acciones::{Accion, AjusteDeJuego, Evento, Resultado};
 use crate::azar::Azar;
+use crate::baraja::Baraja;
 use crate::clasico::{self, Situacion, leer_combinacion};
-use crate::contenido::{Caja, CajaId, Catalogo, ClaseCaja, Parada, Respuesta, RetoId};
+use crate::contenido::{Caja, CajaId, Catalogo, ClaseCaja, Parada, RetoId};
 use crate::error::ErrorNucleo;
-use crate::evaluar::{Veredicto, evaluar};
-use crate::fichas::separar_en_fichas;
+use crate::evaluar::{Respuesta, Veredicto, evaluar, sin_responder};
 use crate::perfil::{Dificultad, Perfil};
 use crate::ruedas::Ruedas;
 use crate::seleccion::{HistorialReto, elegir_variante};
+use crate::vista::VistaRueda;
 use crate::vista::{AccesoCaja, CajaEnJuego, Contador, VistaCaja, VistaCerradura, VistaPartida};
-use crate::vista::{VistaReto, VistaRueda};
+use crate::vista_reto::VistaReto;
 
 /// La versión del formato en que se guarda la partida.
 pub const VERSION_PARTIDA: u32 = 1;
@@ -216,13 +218,17 @@ impl Partida {
         let variantes = caja
             .ranuras
             .iter()
-            .map(|ranura| elegir_variante(ranura, &[], &self.retos, hoy, &mut self.azar))
+            .map(|ranura| {
+                let azar = &mut self.azar;
+                let variante = elegir_variante(ranura, &[], &self.retos, |_| false, hoy, azar);
+                (variante, Baraja::nueva(azar))
+            })
             .collect();
         EstadoCaja::Ruedas(Ruedas::nuevas(variantes))
     }
 
-    /// Responder y «No lo sé todavía» comparten todo menos quién decide si se ha acertado. El primer
-    /// evento es siempre la explicación, se acierte o no: es la promesa del juego (plan 6.7.1).
+    /// Responder y «No lo sé todavía» comparten todo menos la corrección. El primer evento es siempre
+    /// la explicación, se acierte o no: es la promesa del juego (plan 6.7.1).
     fn contestar(
         &mut self,
         catalogo: &Catalogo,
@@ -238,7 +244,8 @@ impl Partida {
         };
         let numero = ruedas.actual().ok_or(ErrorNucleo::SinReto)?;
         let indice = usize::from(numero);
-        let en_juego = &ruedas.ruedas[indice].variante;
+        let rueda = &ruedas.ruedas[indice];
+        let en_juego = &rueda.variante;
         if *en_juego != reto {
             return Err(ErrorNucleo::RetoEquivocado {
                 esperado: en_juego.0.clone(),
@@ -249,18 +256,11 @@ impl Partida {
         let contenido = catalogo
             .reto(&reto)
             .ok_or_else(|| ErrorNucleo::ContenidoInvalido(format!("falta el reto {}", reto.0)))?;
-        // De momento solo se corrige «¿Compila?»: los demás tipos llegan con NR04.
-        let respuesta_correcta = contenido
-            .respuesta_correcta()
-            .ok_or(ErrorNucleo::NoDisponible("corregir este tipo de reto"))?;
-
-        let (acierto, enciende_piloto) = match contestacion {
-            Contestacion::Respuesta(respuesta) => match evaluar(respuesta_correcta, respuesta) {
-                Veredicto::Abierta => (true, false),
-                Veredicto::Alarma => (false, true),
-            },
-            Contestacion::NoLoSe => (false, false),
+        let explicacion = match contestacion {
+            Contestacion::Respuesta(respuesta) => evaluar(contenido, rueda.baraja, &respuesta)?,
+            Contestacion::NoLoSe => sin_responder(contenido, rueda.baraja)?,
         };
+        let veredicto = explicacion.veredicto;
 
         let hoy = self.reloj.dia_actual;
         let historial = self.retos.entry(reto.clone()).or_insert(HistorialReto {
@@ -272,11 +272,9 @@ impl Partida {
 
         let mut eventos = vec![Evento::ExplicacionLista {
             reto,
-            correcta: acierto,
-            respuesta_correcta,
-            explicacion: contenido.explicacion.clone(),
+            explicacion: Box::new(explicacion),
         }];
-        if acierto {
+        if matches!(veredicto, Veredicto::Abierta | Veredicto::AbiertaConNota) {
             ruedas.alinear();
             eventos.push(Evento::RuedaAlineada {
                 rueda: numero + 1,
@@ -287,7 +285,7 @@ impl Partida {
                 eventos.push(self.anotar_apertura(caja));
             }
         } else {
-            if enciende_piloto && ruedas.encender_piloto() {
+            if veredicto == Veredicto::Alarma && ruedas.encender_piloto() {
                 eventos.push(Evento::PilotoEncendido {
                     pilotos: ruedas.pilotos,
                 });
@@ -299,15 +297,25 @@ impl Partida {
                     vuelve_tras: anterior + 1,
                 });
             }
-            let rueda = &mut ruedas.ruedas[indice];
-            let siguiente = elegir_variante(
-                &caja.ranuras[indice],
-                &rueda.vistas,
-                &self.retos,
-                hoy,
-                &mut self.azar,
-            );
-            rueda.poner_variante(siguiente);
+            // Una respuesta desconocida no es un fallo: vuelve la misma pregunta, ahora que ya se han
+            // visto las respuestas que valen (canon K41).
+            if veredicto != Veredicto::Desconocida {
+                let rueda = &mut ruedas.ruedas[indice];
+                let otro_tipo = |v: &RetoId| {
+                    catalogo
+                        .reto(v)
+                        .is_some_and(|r| discriminant(&r.cuerpo) != discriminant(&contenido.cuerpo))
+                };
+                let siguiente = elegir_variante(
+                    &caja.ranuras[indice],
+                    &rueda.vistas,
+                    &self.retos,
+                    otro_tipo,
+                    hoy,
+                    &mut self.azar,
+                );
+                rueda.poner_variante(siguiente, Baraja::nueva(&mut self.azar));
+            }
         }
         Ok(eventos)
     }
@@ -524,18 +532,10 @@ fn vista_cerradura(catalogo: &Catalogo, estado: &EstadoCaja) -> VistaCerradura {
     match estado {
         EstadoCaja::Ruedas(ruedas) => {
             let actual = ruedas.actual();
-            let reto = actual
-                .and_then(|n| catalogo.reto(&ruedas.ruedas[usize::from(n)].variante))
-                .map(|reto| VistaReto {
-                    id: reto.id.clone(),
-                    titulo: reto.titulo.clone(),
-                    enunciado: reto.enunciado.clone(),
-                    fichas: reto
-                        .codigo
-                        .as_ref()
-                        .map(|c| separar_en_fichas(&c.texto))
-                        .unwrap_or_default(),
-                });
+            let reto = actual.and_then(|n| {
+                let rueda = &ruedas.ruedas[usize::from(n)];
+                Some(VistaReto::de(catalogo.reto(&rueda.variante)?, rueda.baraja))
+            });
             VistaCerradura::Ruedas {
                 ruedas: (0..ruedas.total())
                     .map(|n| vista_rueda(ruedas, n))

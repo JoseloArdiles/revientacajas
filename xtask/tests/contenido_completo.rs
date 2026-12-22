@@ -221,6 +221,66 @@ fn el_json_llega_entero_al_nucleo() {
     assert!(!archivos[1].texto.contains("nadie-lo-cita"));
 }
 
+/// Lo que se corregirá en el juego se corrige antes aquí: ficha a ficha, `vueltas*2` es `vueltas * 2`,
+/// y ponerla entre las incorrectas daría por buena una respuesta que el reto explica como mala.
+#[test]
+fn una_incorrecta_igual_que_una_aceptada_se_caza_al_generar() {
+    let validado = Mini::completo()
+        .cambia(&reto("R03.32"), "\"vueltas + 2\"", "\"vueltas*2\"")
+        .validado();
+    assert_eq!(
+        validado.problemas.errores(),
+        0,
+        "{:#?}",
+        validado.mensajes()
+    );
+    // Lo que dijo rustc, lo justo para que el reto cuente como verificado.
+    let instantaneas = validado.carpeta.path().join("contenido/instantaneas");
+    let guardar = |reto: &str, trabajos: &[(&str, &str)]| {
+        let trabajos: Vec<_> = trabajos
+            .iter()
+            .map(|(nombre, salida)| {
+                serde_json::json!({
+                    "nombre": nombre, "compila": true, "salida": salida,
+                    "fin": { "tipo": "termina" }, "ejecuciones_nativas_iguales": 3
+                })
+            })
+            .collect();
+        let datos = serde_json::json!({ "reto": reto, "rustc": "rustc", "trabajos": trabajos });
+        let carpeta = instantaneas.join("03-calle-de-prueba");
+        fs::create_dir_all(&carpeta).unwrap();
+        let texto = format!("---\nsource: prueba\n---\n{datos:#}\n");
+        fs::write(carpeta.join(format!("{reto}.snap")), texto).unwrap();
+    };
+    guardar(
+        "R03.32",
+        &[
+            ("original", "8"),
+            ("aceptada cuenta=2 * vueltas", "8"),
+            ("incorrecta cuenta=vueltas*2", "6"),
+        ],
+    );
+    let mut problemas = Problemas::default();
+    json::generar(
+        &validado.contenido,
+        &instantaneas,
+        Perfil::Publicacion,
+        &mut problemas,
+    )
+    .unwrap();
+    let errores: Vec<String> = problemas
+        .lista
+        .iter()
+        .map(|p| p.to_string())
+        .filter(|m| m.starts_with("error"))
+        .collect();
+    assert_eq!(errores.len(), 1, "{:#?}", problemas.lista);
+    assert!(
+        errores[0].contains("«vueltas*2»") && errores[0].contains("igual que una aceptada"),
+        "{errores:#?}"
+    );
+}
+
 /// La versión publicada no trae nada que esté a medias (7.8.1); la de desarrollo, sí.
 #[test]
 fn lo_que_esta_a_medias_no_se_publica() {
@@ -276,10 +336,11 @@ fn un_distrito_que_pesa_de_mas_es_un_error() {
     assert!(lista[0].contains("(máximo 40.0 KB)"), "{lista:#?}");
 }
 
-/// Los programas inventados también dicen la verdad, y `[[archivo]]` compila con `rustc`: un módulo
-/// en otro archivo y una biblioteca con nombre propio.
+/// Los programas inventados también dicen la verdad. Y con `rustc` delante: `[[archivo]]` compila (un
+/// módulo en otro archivo y una biblioteca con nombre propio) y las fichas de un hueco se prueban
+/// todas.
 #[test]
-fn los_archivos_extra_se_verifican_con_rustc() {
+fn lo_que_solo_se_ve_con_rustc() {
     let repo = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
         .unwrap();
@@ -330,6 +391,25 @@ fn los_archivos_extra_se_verifican_con_rustc() {
     let lista = revisar(con_archivos().cambia(&reto("R03.51"), "    7\n", "    \"siete\"\n"));
     assert_eq!(lista.len(), 1, "{lista:#?}");
     assert!(lista[0].contains("src/caja.rs"), "{lista:#?}");
+
+    // Al elegir entre fichas se prueban todas las combinaciones: aquí hay una que funciona y no está
+    // entre las aceptadas, y el juego la habría dado por mala.
+    let con_fichas = |fichas: &str| {
+        Mini::completo().cambia(
+            &reto("R03.32"),
+            "modo = \"escribir\"",
+            &format!("modo = \"fichas\"\nfichas = [{fichas}]"),
+        )
+    };
+    let justas = r#""vueltas * 2", "2 * vueltas", "vueltas + 2""#;
+    let lista = revisar(con_fichas(justas));
+    assert!(lista.is_empty(), "{lista:#?}");
+    let lista = revisar(con_fichas(&format!("{justas}, \"vueltas + vueltas\"")));
+    assert_eq!(lista.len(), 1, "{lista:#?}");
+    assert!(
+        lista[0].contains("«vueltas + vueltas»") && lista[0].contains("ponlas entre las aceptadas"),
+        "{lista:#?}"
+    );
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -927,6 +1007,21 @@ salida = '''
 '''
 
 [compila]
+
+[[compila.motivos]]
+texto = "`vueltas` se gasta en la línea 3"
+malentendido = "imprimir-gasta"
+feedback = "`println!` solo mira: no gasta nada."
+
+[[compila.motivos]]
+texto = "No puede haber dos `println!` iguales"
+malentendido = "imprimir-gasta"
+feedback = "Se puede repetir una línea las veces que haga falta."
+
+[[compila.motivos]]
+texto = "Falta un `mut`"
+malentendido = "imprimir-gasta"
+feedback = "Solo hace falta para cambiar `vueltas`, y aquí solo se mira."
 
 [[compila.salidas]]
 salida = '''

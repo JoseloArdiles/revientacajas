@@ -612,6 +612,9 @@ pub enum ModoSalida {
 #[serde(deny_unknown_fields)]
 pub struct SalidaConocida {
     pub salida: String,
+    /// `true`: después de imprimir eso, el programa se detiene con un error.
+    #[serde(default)]
+    pub panico: bool,
     #[schemars(regex(pattern = PATRON_SLUG))]
     pub malentendido: String,
     pub feedback: String,
@@ -621,14 +624,19 @@ pub struct SalidaConocida {
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Compila {
-    /// En N3: el jugador toca además la línea de la marca `^^^`.
+    /// En N3: el jugador toca además la línea de la marca `^^^`. Ponlo también en los que compilan:
+    /// si no, la pregunta delataría la respuesta.
     #[serde(default)]
     pub pide_linea: bool,
-    /// Si no compila: 3 o 4 motivos en lenguaje llano, uno `correcto`.
+    /// Lo que se ofrece a quien dice «No compila»: 3 o 4 motivos en lenguaje llano. Uno es `correcto`
+    /// si no compila; si compila, ninguno.
     #[serde(default)]
+    #[schemars(length(min = 3, max = 4))]
     pub motivos: Vec<Motivo>,
-    /// Lo que se ofrece a quien dice «Compila»: 2 o 3 salidas.
+    /// Lo que se ofrece a quien dice «Compila»: 2 o 3 salidas. Una es `correcta` si compila; si no
+    /// compila, ninguna.
     #[serde(default)]
+    #[schemars(length(min = 2, max = 3))]
     pub salidas: Vec<SalidaOfrecida>,
 }
 
@@ -649,6 +657,9 @@ pub struct Motivo {
 #[serde(deny_unknown_fields)]
 pub struct SalidaOfrecida {
     pub salida: String,
+    /// `true`: después de imprimir eso, el programa se detiene con un error.
+    #[serde(default)]
+    pub panico: bool,
     /// Solo si el programa compila: la salida real.
     #[serde(default)]
     pub correcta: bool,
@@ -678,6 +689,23 @@ pub struct Hueco {
     pub soluciones: Vec<Solucion>,
     #[serde(default)]
     pub combinaciones_incorrectas: Vec<CombinacionIncorrecta>,
+}
+
+impl Hueco {
+    /// ¿Dice el reto que esta respuesta vale? `valores` lleva un texto por hueco.
+    pub fn acepta(&self, valores: &BTreeMap<String, String>) -> bool {
+        let en = |id: &str| valores.get(id).map(String::as_str);
+        if self.enlazados {
+            self.soluciones.iter().any(|s| {
+                let mut pares = self.huecos.iter().zip(&s.valores);
+                pares.all(|(h, valor)| en(&h.id) == Some(valor))
+            })
+        } else {
+            self.huecos
+                .iter()
+                .all(|h| h.aceptadas.iter().any(|a| en(&h.id) == Some(&a.texto)))
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]

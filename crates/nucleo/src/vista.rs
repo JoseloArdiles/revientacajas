@@ -6,9 +6,9 @@
 use serde::{Deserialize, Serialize};
 
 use crate::clasico::{Intento, Situacion};
-use crate::contenido::{CajaId, ClaseCaja, Parada, RetoId};
-use crate::fichas::Ficha;
+use crate::contenido::{CajaId, ClaseCaja, Parada};
 use crate::perfil::{Dificultad, Perfil};
+use crate::vista_reto::VistaReto;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
@@ -104,14 +104,4 @@ pub enum VistaRueda {
         vuelve_tras: u8,
     },
     Alineada,
-}
-
-/// Un reto tal como lo ve quien juega: sin la respuesta.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
-pub struct VistaReto {
-    pub id: RetoId,
-    pub titulo: String,
-    pub enunciado: String,
-    pub fichas: Vec<Ficha>,
 }

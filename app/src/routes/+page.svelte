@@ -1,6 +1,6 @@
 <script lang="ts">
-	// Portada provisional: la caja de ejemplo del núcleo, con dos retos «¿Compila?». Las pantallas del
-	// prólogo (P01, P08...) la sustituirán en H1a.
+	// Portada provisional: la caja de ejemplo del núcleo, con dos retos «¿Compila?» (los dos pasos de
+	// T03). Las pantallas del prólogo (P01, P08...) la sustituirán en H1a.
 	import { onMount } from 'svelte';
 	import {
 		cargarMotor,
@@ -8,14 +8,20 @@
 		type Evento,
 		type Motor,
 		type Respuesta,
+		type Salida,
+		type Veredicto,
 		type VistaPartida
 	} from '#lib/nucleo/motor.ts';
 	import { avisarListo, esEscritorio } from '#lib/plataforma.ts';
 
+	type Lado = 'Compila' | 'NoCompila';
+
 	let motor: Motor | undefined;
 	let version = $state('');
 	let vista = $state<VistaPartida | undefined>();
-	let elegida = $state<Respuesta | undefined>();
+	// Primero «Compila» o «No compila»; después, qué opción del segundo paso.
+	let lado = $state<Lado | undefined>();
+	let segundo = $state<number | undefined>();
 	let eventos = $state<Evento[]>([]);
 	let error = $state('');
 
@@ -24,8 +30,27 @@
 		const actual = vista?.en_juego?.cerradura;
 		return actual?.tipo === 'Ruedas' ? actual : undefined;
 	});
+	const cuerpo = $derived.by(() => {
+		const actual = cerradura?.reto?.cuerpo;
+		return actual?.tipo === 'Compila' ? actual : undefined;
+	});
+	const segundoPaso = $derived.by(() => {
+		if (!cuerpo || !lado) return undefined;
+		return lado === 'Compila'
+			? { pregunta: '¿Qué imprime?', opciones: cuerpo.salidas.map(leerSalida) }
+			: { pregunta: '¿Por qué no compila?', opciones: cuerpo.motivos };
+	});
+	const elegida = $derived.by((): Respuesta | undefined => {
+		if (!lado || segundo === undefined) return undefined;
+		return lado === 'Compila'
+			? { tipo: 'Compila', salida: segundo }
+			: { tipo: 'NoCompila', motivo: segundo, linea: undefined };
+	});
 	const explicacion = $derived(
-		eventos.find((e) => e.tipo === 'ExplicacionLista')
+		eventos.find((e) => e.tipo === 'ExplicacionLista')?.explicacion
+	);
+	const comentarios = $derived(
+		explicacion?.partes.flatMap((p) => (p.comentario ? [p.comentario] : [])) ?? []
 	);
 
 	onMount(async () => {
@@ -46,8 +71,7 @@
 		const primera = motor?.vista().cajas[0];
 		if (!motor || !primera) return;
 		const { id: caja, parada } = primera;
-		eventos = [];
-		elegida = undefined;
+		olvidarRespuesta();
 		vista = motor.despachar({ tipo: 'EmpezarCaja', parada, caja }, minutosAhora()).vista;
 	}
 
@@ -70,14 +94,41 @@
 
 	function siguienteRueda() {
 		if (!motor) return;
-		eventos = [];
-		elegida = undefined;
+		olvidarRespuesta();
 		vista = motor.vista();
 	}
 
-	const nombreRespuesta: Record<Respuesta, string> = {
-		Compila: 'Compila',
-		NoCompila: 'No compila'
+	function olvidarRespuesta() {
+		eventos = [];
+		lado = undefined;
+		segundo = undefined;
+	}
+
+	function leerSalida({ texto, panico }: Salida): string {
+		return panico ? `${texto.trimEnd()}\ny se detiene con un error` : texto.trimEnd();
+	}
+
+	/** Una respuesta de «¿Compila?» en palabras: el lado y lo elegido en el segundo paso. */
+	function leerRespuesta(respuesta: Respuesta): { lado: Lado; detalle: string } | undefined {
+		const salida = respuesta.tipo === 'Compila' ? cuerpo?.salidas[respuesta.salida] : undefined;
+		if (salida) return { lado: 'Compila', detalle: leerSalida(salida) };
+		const motivo = respuesta.tipo === 'NoCompila' ? cuerpo?.motivos[respuesta.motivo] : undefined;
+		return motivo ? { lado: 'NoCompila', detalle: motivo } : undefined;
+	}
+
+	const nombreLado: Record<Lado, string> = { Compila: 'Compila', NoCompila: 'No compila' };
+	const titulares: Record<Veredicto, string> = {
+		Abierta: '¡Clac! Rueda alineada',
+		AbiertaConNota: '¡Clac! Rueda alineada',
+		Casi: 'Casi',
+		Alarma: 'Esta vez no',
+		Desconocida: 'No tengo esa respuesta en mis planos',
+		NoLoSe: 'Vamos a mirarlo'
+	};
+	/** Lo que se dice al acertar solo el primer paso. */
+	const casi: Record<Lado, string> = {
+		Compila: 'Has visto que compila, pero no imprime eso.',
+		NoCompila: 'Has visto que no compila, pero el motivo es otro.'
 	};
 </script>
 
@@ -122,12 +173,22 @@
 						>{/each}</code
 				></pre>
 
-			{#if explicacion?.tipo === 'ExplicacionLista'}
+			{#if explicacion}
 				<div class="veredicto" role="status">
-					<p class="titular">{explicacion.correcta ? '¡Clac! Rueda alineada' : 'Esta vez no'}</p>
-					<p>
-						La respuesta era: <strong>{nombreRespuesta[explicacion.respuesta_correcta]}</strong>.
-					</p>
+					<p class="titular">{titulares[explicacion.veredicto]}</p>
+					{#if explicacion.veredicto === 'Casi' && lado}
+						<p>{casi[lado]}</p>
+					{/if}
+					{#each comentarios as comentario, i (i)}
+						<p>{comentario}</p>
+					{/each}
+					{#each explicacion.soluciones as solucion, i (i)}
+						{@const buena = leerRespuesta(solucion.respuesta)}
+						{#if buena}
+							<p>La respuesta era: <strong>{nombreLado[buena.lado]}</strong>.</p>
+							<p class="detalle">{buena.detalle}</p>
+						{/if}
+					{/each}
 					<p>{explicacion.explicacion}</p>
 					<button type="button" class="boton boton--principal" onclick={siguienteRueda}
 						>Siguiente rueda</button
@@ -138,11 +199,28 @@
 					<legend>Tu combinación</legend>
 					{#each ['Compila', 'NoCompila'] as const as opcion (opcion)}
 						<label>
-							<input type="radio" name="respuesta" value={opcion} bind:group={elegida} />
-							{nombreRespuesta[opcion]}
+							<input
+								type="radio"
+								name="lado"
+								value={opcion}
+								bind:group={lado}
+								onchange={() => (segundo = undefined)}
+							/>
+							{nombreLado[opcion]}
 						</label>
 					{/each}
 				</fieldset>
+				{#if segundoPaso}
+					<fieldset class="segundo-paso">
+						<legend>{segundoPaso.pregunta}</legend>
+						{#each segundoPaso.opciones as opcion, i (i)}
+							<label>
+								<input type="radio" name="segundo-paso" value={i} bind:group={segundo} />
+								<span class="detalle">{opcion}</span>
+							</label>
+						{/each}
+					</fieldset>
+				{/if}
 				<div class="acciones">
 					<button
 						type="button"
@@ -219,6 +297,14 @@
 		width: 20px;
 		height: 20px;
 		accent-color: var(--laton);
+	}
+	.segundo-paso {
+		flex-direction: column;
+		margin-top: 1rem;
+	}
+	/* Las salidas ocupan varias líneas y sus saltos cuentan. */
+	.detalle {
+		white-space: pre-wrap;
 	}
 	.acciones {
 		display: flex;

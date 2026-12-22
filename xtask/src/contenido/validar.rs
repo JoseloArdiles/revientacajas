@@ -7,6 +7,8 @@ use std::path::Path;
 
 use regex::Regex;
 
+use nucleo::contenido::Salida;
+
 use super::codigo::{self, Marcador};
 use super::distrito::DistritoFuente;
 use super::fuente::*;
@@ -1030,7 +1032,7 @@ fn validar_predecir(
     ruta: &str,
     problemas: &mut Problemas,
 ) {
-    let real = v.and_then(|v| v.salida.as_deref());
+    let real = v.and_then(salida_declarada);
     if let Some(v) = v
         && !matches!(v.resultado, Resultado::Compila | Resultado::Panico)
     {
@@ -1067,55 +1069,79 @@ fn validar_predecir(
             "las candidatas son del modo elegir",
         );
     }
-    let mut vistas: Vec<&str> = Vec::new();
+    let mut vistas: Vec<Salida> = Vec::new();
     for (lista, nombre) in [(&t.candidatas, "candidatas"), (&t.conocidas, "conocidas")] {
         for (n, c) in lista.iter().enumerate() {
             let campo = format!("[[predecir_salida.{nombre}]] {}", n + 1);
-            if let Some(real) = real
-                && misma_salida(&c.salida, real)
+            let salida = salida(&c.salida, c.panico);
+            if let Some(real) = &real
+                && salida.es_como(real)
             {
                 problemas.error(
                     ruta,
                     &campo,
                     format!(
                         "es la salida real ({}): aquí van solo salidas equivocadas",
-                        en_una_linea(real)
+                        decir_salida(real)
                     ),
                 );
             }
-            if vistas.iter().any(|o| misma_salida(o, &c.salida)) {
+            if vistas.iter().any(|otra| salida.es_como(otra)) {
                 problemas.error(ruta, &campo, "esta salida está repetida");
             }
-            vistas.push(&c.salida);
+            vistas.push(salida);
             feedback_valido(&c.feedback, ruta, &format!("{campo}.feedback"), problemas);
         }
     }
 }
 
+/// Lo que se ve al ejecutar el programa, según el reto. `None` si no compila o no lo dice.
+fn salida_declarada(v: &Verificacion) -> Option<Salida> {
+    let panico = v.resultado == Resultado::Panico;
+    (v.resultado == Resultado::Compila || panico)
+        .then_some(v.salida.as_deref())
+        .flatten()
+        .map(|texto| salida(texto, panico))
+}
+
+fn salida(texto: &str, panico: bool) -> Salida {
+    Salida {
+        texto: texto.to_string(),
+        panico,
+    }
+}
+
+fn decir_salida(salida: &Salida) -> String {
+    match salida.panico {
+        true => format!("{} y se detiene con un error", en_una_linea(&salida.texto)),
+        false => en_una_linea(&salida.texto),
+    }
+}
+
+/// Los dos lados se ofrecen siempre, compile o no: si faltara uno, delataría la respuesta.
 fn validar_compila(t: &Compila, v: Option<&Verificacion>, ruta: &str, problemas: &mut Problemas) {
     let Some(v) = v else { return };
-    let compila = v.resultado == Resultado::Compila;
-    if v.resultado == Resultado::NoCompila {
-        if !(3..=4).contains(&t.motivos.len()) {
-            problemas.error(
-                ruta,
-                "[[compila.motivos]]",
-                "si no compila, van 3 o 4 motivos en lenguaje llano",
-            );
-        }
-        let correctos = t.motivos.iter().filter(|m| m.correcto).count();
-        if correctos != 1 {
-            problemas.error(
-                ruta,
-                "[[compila.motivos]]",
-                format!("hay {correctos} con `correcto = true`: tiene que haber uno"),
-            );
-        }
-    } else if !t.motivos.is_empty() {
+    let compila = v.resultado != Resultado::NoCompila;
+    if !(3..=4).contains(&t.motivos.len()) {
         problemas.error(
             ruta,
             "[[compila.motivos]]",
-            "sobran: los motivos son para cuando no compila",
+            "van 3 o 4 motivos en lenguaje llano: lo que se ofrece a quien dice «No compila»",
+        );
+    }
+    let correctos = t.motivos.iter().filter(|m| m.correcto).count();
+    if !compila && correctos != 1 {
+        problemas.error(
+            ruta,
+            "[[compila.motivos]]",
+            format!("hay {correctos} con `correcto = true`: tiene que haber uno"),
+        );
+    }
+    if compila && correctos != 0 {
+        problemas.error(
+            ruta,
+            "[[compila.motivos]]",
+            "si compila, ningún motivo es correcto",
         );
     }
     for (n, m) in t.motivos.iter().enumerate() {
@@ -1163,25 +1189,25 @@ fn validar_compila(t: &Compila, v: Option<&Verificacion>, ruta: &str, problemas:
             "si no compila, ninguna salida es correcta",
         );
     }
+    let real = salida_declarada(v);
     for (n, s) in t.salidas.iter().enumerate() {
         let campo = format!("[[compila.salidas]] {}", n + 1);
+        let es_la_real = real
+            .as_ref()
+            .map(|real| salida(&s.salida, s.panico).es_como(real));
         if s.correcta {
-            if let Some(real) = &v.salida
-                && !misma_salida(&s.salida, real)
-            {
+            if let (Some(false), Some(real)) = (es_la_real, &real) {
                 problemas.error(
                     ruta,
                     &campo,
                     format!(
-                        "es la correcta, pero no coincide con [verificacion].salida ({})",
-                        en_una_linea(real)
+                        "es la correcta, pero no coincide con lo que dice [verificacion] ({})",
+                        decir_salida(real)
                     ),
                 );
             }
         } else {
-            if let Some(real) = &v.salida
-                && misma_salida(&s.salida, real)
-            {
+            if es_la_real == Some(true) {
                 problemas.error(ruta, &campo, "es la salida real: márcala `correcta = true`");
             }
             respuesta(
@@ -1200,6 +1226,9 @@ fn validar_compila(t: &Compila, v: Option<&Verificacion>, ruta: &str, problemas:
 fn ids_de(marcadores: &[Marcador]) -> Vec<&str> {
     marcadores.iter().map(|m| m.id.as_str()).collect()
 }
+
+/// Con 6 fichas y 3 huecos. Más tardarían demasiado en compilarse.
+const MAXIMO_COMBINACIONES: usize = 216;
 
 fn validar_hueco(t: &Hueco, marcadores: &[Marcador], ruta: &str, problemas: &mut Problemas) {
     let ids: Vec<&str> = t.huecos.iter().map(|h| h.id.as_str()).collect();
@@ -1274,6 +1303,16 @@ fn validar_hueco(t: &Hueco, marcadores: &[Marcador], ruta: &str, problemas: &mut
         }
     }
     if t.modo == ModoHueco::Fichas {
+        let combinaciones = t.fichas.len().saturating_pow(t.huecos.len() as u32);
+        if combinaciones > MAXIMO_COMBINACIONES {
+            problemas.error(
+                ruta,
+                "[hueco].fichas",
+                format!(
+                    "son {combinaciones} combinaciones y se compilan todas (máximo {MAXIMO_COMBINACIONES}): quita fichas o huecos"
+                ),
+            );
+        }
         if t.fichas.is_empty() {
             problemas.error(
                 ruta,
@@ -1347,11 +1386,11 @@ fn validar_ordenar(
         let campo = format!("[[ordenar.trampas]] {}", n + 1);
         if let Err(e) = linea_valida(trampa.sustituye) {
             problemas.error(ruta, &campo, e);
-        } else if lineas[trampa.sustituye as usize - 1].trim() == trampa.texto.trim() {
+        } else if let Some(igual) = lineas.iter().position(|l| l.trim() == trampa.texto.trim()) {
             problemas.error(
                 ruta,
                 &campo,
-                "es igual que la línea que sustituye: no es una trampa",
+                format!("es igual que la línea {}: no es una trampa", igual + 1),
             );
         }
         if t.fijas.contains(&trampa.sustituye) {

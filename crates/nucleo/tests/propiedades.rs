@@ -18,6 +18,8 @@ enum Intencion {
     Contestar {
         bien: bool,
     },
+    /// Una respuesta con cualquier forma, encaje o no con el reto.
+    Inventar(Respuesta),
     NoLoSe,
     /// Contestar a un reto cualquiera, que casi nunca será el que está puesto.
     ContestarAOtro(u8),
@@ -26,10 +28,34 @@ enum Intencion {
     CambiarAlias(String),
 }
 
+fn respuesta() -> impl Strategy<Value = Respuesta> {
+    // Casi siempre índices que existen, y de vez en cuando uno que no.
+    let indice = || prop_oneof![9 => 0..4u8, 1 => any::<u8>()];
+    let indices = move || prop::collection::vec(indice(), 0..5);
+    let linea = || prop_oneof![9 => 0..7u32, 1 => any::<u32>()];
+    let codigo = || prop_oneof!["2", "mal", "[ -~]{0,8}", "\\PC{0,8}"];
+    let tipo = prop_oneof!["u8", "u64", "char", "[a-z]{0,3}"];
+    prop_oneof![
+        indice().prop_map(|indice| Respuesta::Opcion { indice }),
+        indices().prop_map(|indices| Respuesta::Opciones { indices }),
+        (prop_oneof!["1 2", "\\PC{0,20}"], any::<bool>())
+            .prop_map(|(texto, panico)| Respuesta::Texto { texto, panico }),
+        indice().prop_map(|salida| Respuesta::Compila { salida }),
+        (indice(), prop::option::of(linea()))
+            .prop_map(|(motivo, linea)| Respuesta::NoCompila { motivo, linea }),
+        prop::collection::vec(codigo(), 0..3).prop_map(|valores| Respuesta::Huecos { valores }),
+        indices().prop_map(|lineas| Respuesta::Orden { lineas }),
+        prop::collection::vec(tipo, 0..4).prop_map(|por_fila| Respuesta::Tipos { por_fila }),
+        indices().prop_map(|por_pregunta| Respuesta::Preguntas { por_pregunta }),
+        prop::collection::vec(linea(), 0..3).prop_map(|lineas| Respuesta::Lineas { lineas }),
+    ]
+}
+
 fn intencion() -> impl Strategy<Value = Intencion> {
     prop_oneof![
         3 => (0..CAJAS.len()).prop_map(Intencion::Empezar),
         8 => any::<bool>().prop_map(|bien| Intencion::Contestar { bien }),
+        8 => respuesta().prop_map(Intencion::Inventar),
         2 => Just(Intencion::NoLoSe),
         1 => (0..25u8).prop_map(Intencion::ContestarAOtro),
         2 => Just(Intencion::AbrirTaquilla),
@@ -60,19 +86,23 @@ fn intenciones() -> impl Strategy<Value = Vec<Intencion>> {
 fn traducir(intencion: &Intencion, catalogo: &Catalogo, partida: &Partida) -> Accion {
     let vista = partida.vista(catalogo);
     let puesto = reto_en_juego(&vista);
-    let responder = |reto| Accion::Responder {
+    let responder = |reto, respuesta| Accion::Responder {
         reto,
-        respuesta: Respuesta::Compila,
+        respuesta,
         tiempo_ms: 0,
     };
+    let cualquiera = Respuesta::Opcion { indice: 0 };
     match intencion {
         Intencion::Empezar(caja) => empezar(CAJAS[*caja]),
-        Intencion::Contestar { bien } if puesto.is_some() => contestar(catalogo, &vista, *bien),
-        Intencion::Contestar { .. } => responder(RetoId("R00.1".into())),
+        Intencion::Contestar { bien } if puesto.is_some() => contestar(catalogo, partida, *bien),
+        Intencion::Contestar { .. } => responder(RetoId("R00.1".into()), cualquiera),
+        Intencion::Inventar(respuesta) => {
+            responder(puesto.unwrap_or(RetoId("R00.1".into())), respuesta.clone())
+        }
         Intencion::NoLoSe => Accion::NoLoSe {
             reto: puesto.unwrap_or(RetoId("R00.1".into())),
         },
-        Intencion::ContestarAOtro(numero) => responder(RetoId(format!("R00.{numero}"))),
+        Intencion::ContestarAOtro(numero) => responder(RetoId(format!("R00.{numero}")), cualquiera),
         Intencion::AbrirTaquilla if partida.exportar().contains("\"combinacion\":[") => {
             probar(&combinacion_secreta(partida))
         }
@@ -122,15 +152,24 @@ proptest! {
             match (contestado, resultado) {
                 (Some(reto), Ok(resultado)) => {
                     prop_assert_eq!(explicaciones(&resultado.eventos), 1);
-                    let Evento::ExplicacionLista { reto: explicado, explicacion, .. } =
+                    let Evento::ExplicacionLista { reto: explicado, explicacion } =
                         &resultado.eventos[0]
                     else {
                         return Err(TestCaseError::fail("la explicación no es lo primero"));
                     };
                     prop_assert_eq!(explicado, &reto);
-                    prop_assert_eq!(explicacion, &catalogo.reto(&reto).unwrap().explicacion);
+                    let reto = catalogo.reto(&reto).unwrap();
+                    prop_assert_eq!(&explicacion.explicacion, &reto.explicacion);
+                    prop_assert!(!explicacion.soluciones.is_empty());
                 }
-                // Una respuesta solo se rechaza si no era para el reto que está puesto.
+                // Una respuesta solo se rechaza si no era para el reto que está puesto o si no tiene
+                // la forma que pide.
+                (Some(_), Err(ErrorNucleo::RespuestaNoEncaja(_))) => {
+                    prop_assert!(matches!(
+                        intencion,
+                        Intencion::Inventar(_) | Intencion::ContestarAOtro(_)
+                    ));
+                }
                 (Some(reto), Err(_)) => prop_assert_ne!(Some(reto), puesto),
                 (None, Ok(resultado)) => prop_assert_eq!(explicaciones(&resultado.eventos), 0),
                 (None, Err(_)) => {}
@@ -197,8 +236,8 @@ proptest! {
             let _ = partida.despachar(&catalogo, accion, 0);
             let vista = partida.vista(&catalogo);
             let json = serde_json::to_string(&vista).unwrap();
-            prop_assert!(!json.contains("respuesta") && !json.contains("NoCompila"));
-            prop_assert!(!json.contains("Explicación"));
+            prop_assert!(!json.contains(SECRETO) && !json.contains("malentendido"));
+            prop_assert!(!json.contains("correcta") && !json.contains("dictamen"));
             if let Some(en_juego) = &vista.en_juego
                 && let VistaCerradura::Taquilla { situacion, combinacion, .. } = &en_juego.cerradura
             {

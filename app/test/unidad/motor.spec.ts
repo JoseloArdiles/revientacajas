@@ -3,7 +3,12 @@
 // se prueban en Rust.
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { initSync, Motor } from '../../src/lib/nucleo/generado/nucleo.js';
+import {
+	initSync,
+	Motor,
+	type Respuesta,
+	type VistaCuerpo
+} from '../../src/lib/nucleo/generado/nucleo.js';
 
 const wasm = new URL('../../src/lib/nucleo/generado/nucleo_bg.wasm', import.meta.url);
 // La mayor semilla posible: no cabe en un número normal de JavaScript, por eso es un `bigint`.
@@ -47,6 +52,34 @@ test('la taquilla se juega, se guarda y se recupera igual', () => {
 	const recuperado = new Motor(indice, motor.exportar(), 0n);
 	expect(recuperado.vista()).toEqual(motor.vista());
 	expect(recuperado.exportar()).toBe(motor.exportar());
+});
+
+// Las respuestas cruzan la frontera como objetos con `tipo`, y los índices son los de la vista.
+test('se responde con lo que ofrece la vista, y lo que no encaja se dice en español', () => {
+	const motor = new Motor(undefined, undefined, SEMILLA);
+	const [ejemplo] = motor.vista().cajas;
+	const { vista } = motor.despachar(
+		{ tipo: 'EmpezarCaja', parada: ejemplo!.parada, caja: ejemplo!.id },
+		600
+	);
+	const cerradura = vista.en_juego?.cerradura;
+	const reto = cerradura?.tipo === 'Ruedas' ? cerradura.reto : undefined;
+	expect(reto?.cuerpo).toMatchObject({ tipo: 'Compila', pide_linea: false });
+	const { motivos } = reto!.cuerpo as Extract<VistaCuerpo, { tipo: 'Compila' }>;
+
+	const responder = (respuesta: Respuesta) =>
+		motor.despachar({ tipo: 'Responder', reto: reto!.id, respuesta, tiempo_ms: 0 }, 600);
+	const antes = motor.exportar();
+	expect(() => responder({ tipo: 'NoCompila', motivo: 9, linea: undefined })).toThrow(/respuesta/);
+	expect(() => responder({ tipo: 'Huecos', valores: ['mut'] })).toThrow(/respuesta/);
+	expect(motor.exportar()).toBe(antes);
+
+	const motivo = motivos.findIndex((m) => m.startsWith('Hay dos pases de obra'));
+	const { eventos } = responder({ tipo: 'NoCompila', motivo, linea: undefined });
+	expect(eventos[0]).toMatchObject({
+		tipo: 'ExplicacionLista',
+		explicacion: { veredicto: 'Abierta', soluciones: [{ respuesta: { motivo } }] }
+	});
 });
 
 test('una partida de una versión más nueva no se abre, y lo dice', () => {

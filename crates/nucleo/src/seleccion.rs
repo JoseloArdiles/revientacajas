@@ -21,13 +21,16 @@ pub(crate) struct HistorialReto {
 /// reciente; la última es la que se acaba de fallar.
 ///
 /// El orden de preferencia: nunca la misma pregunta dos veces seguidas (salvo que no haya otra),
-/// mejor una sin ver en esta caja, si no la vista hace más tiempo, y mejor una no respondida en 14
-/// días. Lo que quede empatado lo decide la semilla. Preferir otro **tipo** de reto llega con los
-/// demás tipos (NR04), y los malentendidos y el ajuste automático, con NR08.
+/// mejor una sin ver en esta caja, si no la vista hace más tiempo, mejor una de otro tipo y mejor una
+/// no respondida en 14 días. Lo que quede empatado lo decide la semilla. Los malentendidos y el ajuste
+/// automático llegan con NR08.
+///
+/// `otro_tipo` dice si una variante se responde de otra manera que la que se acaba de fallar.
 pub(crate) fn elegir_variante(
     ranura: &Ranura,
     vistas: &[RetoId],
     historial: &BTreeMap<RetoId, HistorialReto>,
+    otro_tipo: impl Fn(&RetoId) -> bool,
     hoy: u32,
     azar: &mut Azar,
 ) -> RetoId {
@@ -37,6 +40,7 @@ pub(crate) fn elegir_variante(
     // Si todas las que quedan ya han salido, la primera de `vistas` es la menos reciente.
     let menos_reciente = vistas.iter().find(|v| candidatas.contains(v));
     preferir(&mut candidatas, |v| Some(*v) == menos_reciente);
+    preferir(&mut candidatas, |v| otro_tipo(v));
     preferir(&mut candidatas, |v| {
         historial
             .get(*v)
@@ -85,7 +89,9 @@ mod pruebas {
         let mut salen: Vec<String> = (0..60)
             .map(|semilla| {
                 let mut azar = Azar::desde_semilla(semilla);
-                elegir_variante(&ranura, &ids(vistas), &historial, hoy, &mut azar).0
+                // «c» es de otro tipo que las demás, pero solo importa si se ha fallado alguna.
+                let otro_tipo = |v: &RetoId| !vistas.is_empty() && v.0 == "c";
+                elegir_variante(&ranura, &ids(vistas), &historial, otro_tipo, hoy, &mut azar).0
             })
             .collect();
         salen.sort();
@@ -99,9 +105,10 @@ mod pruebas {
     }
 
     #[test]
-    fn tras_un_fallo_sale_otra_sin_ver() {
-        assert_eq!(posibles(&["a"], &[], 0), ["b", "c"]);
-        assert_eq!(posibles(&["a", "b"], &[], 0), ["c"]);
+    fn tras_un_fallo_sale_otra_sin_ver_y_mejor_de_otro_tipo() {
+        assert_eq!(posibles(&["a"], &[], 0), ["c"]);
+        assert_eq!(posibles(&["a", "c"], &[], 0), ["b"]);
+        assert_eq!(posibles(&["c"], &[], 0), ["a", "b"]);
     }
 
     #[test]
@@ -121,7 +128,8 @@ mod pruebas {
     fn con_una_sola_variante_se_repite() {
         let ranura = ranura(&["a"]);
         let mut azar = Azar::desde_semilla(0);
-        let elegida = elegir_variante(&ranura, &ids(&["a"]), &BTreeMap::new(), 0, &mut azar);
+        let vistas = ids(&["a"]);
+        let elegida = elegir_variante(&ranura, &vistas, &BTreeMap::new(), |_| false, 0, &mut azar);
         assert_eq!(elegida.0, "a");
     }
 }

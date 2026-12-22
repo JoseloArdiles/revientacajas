@@ -12,12 +12,13 @@
 //! - [`Partida`]: todo lo que se guarda. Solo la cambia [`Partida::despachar`].
 //! - [`Accion`] y [`Evento`]: lo que entra y lo que sale por esa puerta.
 //! - [`VistaPartida`]: lo que la interfaz pinta, sin soluciones.
+//! - [`evaluar`]: si una respuesta está bien, y qué se cuenta de ella.
 //! - [`Catalogo`]: el contenido, las cajas y sus retos. Va aparte: no se guarda con la partida. Se
 //!   crea con el índice y recibe los distritos según se entra en ellos.
 //! - [`clasico`]: la caja del juego de terminal, para la taquilla de la estación.
 //!
 //! ```
-//! use nucleo::{Accion, Catalogo, Evento, Parada, Partida, Respuesta, VistaCerradura};
+//! use nucleo::{Accion, Catalogo, Evento, Parada, Partida, Respuesta, Veredicto, VistaCerradura};
 //!
 //! let catalogo = Catalogo::de_ejemplo();
 //! let mut partida = Partida::nueva(2027); // la semilla: con la misma, la misma partida
@@ -30,36 +31,45 @@
 //!     panic!("la caja de ejemplo tiene ruedas");
 //! };
 //!
-//! let reto = reto.unwrap().id;
-//! let respuesta = Accion::Responder { reto, respuesta: Respuesta::NoCompila, tiempo_ms: 4000 };
-//! let resultado = partida.despachar(&catalogo, respuesta, ahora).unwrap();
-//! assert!(matches!(resultado.eventos[0], Evento::ExplicacionLista { correcta: true, .. }));
+//! // No compila. El motivo es uno de los que se ofrecen: el 0, el primero que se ve.
+//! let respuesta = Respuesta::NoCompila { motivo: 0, linea: None };
+//! let responder = Accion::Responder { reto: reto.unwrap().id, respuesta, tiempo_ms: 4000 };
+//! let resultado = partida.despachar(&catalogo, responder, ahora).unwrap();
+//! let Evento::ExplicacionLista { explicacion, .. } = &resultado.eventos[0] else {
+//!     panic!("la explicación llega siempre");
+//! };
+//! assert!(matches!(explicacion.veredicto, Veredicto::Abierta | Veredicto::Casi));
 //! ```
 
 mod acciones;
 mod azar;
+mod baraja;
 pub mod clasico;
 pub mod contenido;
 mod error;
-mod evaluar;
+pub mod evaluar;
 mod fichas;
 mod partida;
 mod perfil;
 mod ruedas;
 mod seleccion;
 mod vista;
+mod vista_reto;
 
 pub use acciones::{Accion, AjusteDeJuego, Evento, Resultado};
 pub use azar::Azar;
+pub use baraja::Baraja;
 pub use contenido::{Caja, CajaId, Catalogo, ClaseCaja, ConceptoId, Parada};
-pub use contenido::{Respuesta, Reto, RetoId};
+pub use contenido::{Reto, RetoId};
 pub use error::ErrorNucleo;
+pub use evaluar::{Explicacion, Respuesta, Veredicto};
 pub use fichas::{ClaseFicha, Ficha, separar_en_fichas};
 pub use partida::{Partida, VERSION_PARTIDA};
 pub use perfil::{Dificultad, Panuelo, Perfil, Silueta, Trato};
 pub use ruedas::PILOTOS_POR_CAJA;
+pub use vista::VistaRueda;
 pub use vista::{AccesoCaja, CajaEnJuego, Contador, VistaCaja, VistaCerradura, VistaPartida};
-pub use vista::{VistaReto, VistaRueda};
+pub use vista_reto::{VistaCuerpo, VistaFija, VistaFila, VistaHueco, VistaPregunta, VistaReto};
 
 #[cfg(feature = "superficie-completa")]
 pub use acciones::completa;

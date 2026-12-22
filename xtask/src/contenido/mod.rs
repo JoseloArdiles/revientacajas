@@ -3,8 +3,9 @@
 //! Dos velocidades (6.8.1):
 //!
 //! - **Rápida**, sin `rustc`: leer el TOML ([`leer`]), comprobar campos, longitudes, código, textos
-//!   y referencias ([`validar`]), convertir cada reto en el tipo que lee el núcleo ([`compilar`]) y
-//!   escribir el JSON que viaja a la web ([`json`]). Tarda menos de 2 s.
+//!   y referencias ([`validar`]), convertir cada reto en el tipo que lee el núcleo ([`compilar`]),
+//!   corregirlo con él ([`correccion`]) y escribir el JSON que viaja a la web ([`json`]). Tarda menos
+//!   de 2 s.
 //! - **Completa**, con el `rustc` real ([`verificar`]): compila y ejecuta cada programa y contrasta
 //!   lo que afirma cada reto con lo que pasa de verdad. Guarda lo que dijo `rustc` en
 //!   `contenido/instantaneas/` con `insta` ([`instantaneas`]).
@@ -15,9 +16,11 @@
 pub mod catalogos;
 pub mod codigo;
 pub mod compilar;
+pub mod correccion;
 pub mod distrito;
 pub mod ejecucion;
 pub mod esquema;
+pub mod ficha;
 pub mod fuente;
 pub mod instantaneas;
 pub mod json;

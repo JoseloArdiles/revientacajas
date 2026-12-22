@@ -15,6 +15,7 @@
 //! - `cargo xtask fuentes`: comprueba que las fuentes `woff2` de `app/static/fuentes/` caben en su
 //!   presupuesto (plan 6.12.1, spike S11). Ver `orden_fuentes`.
 
+use std::collections::BTreeSet;
 use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -122,6 +123,8 @@ fn orden_wasm(desarrollo: bool, completa: bool) -> Result<Medida, String> {
         "wasm-bindgen (instálalo con: cargo install wasm-bindgen-cli --version 0.2.130 --locked)",
     )?;
 
+    comprobar_tipos(&salida.join("nucleo.d.ts"))?;
+
     let final_wasm = salida.join("nucleo_bg.wasm");
     let ruta = final_wasm
         .strip_prefix(&raiz)
@@ -187,6 +190,28 @@ fn orden_medir() -> Result<(), String> {
         ));
     }
     Ok(())
+}
+
+/// Dos tipos de Rust con el mismo nombre, cada uno en su módulo, chocan al pasar a TypeScript, que
+/// solo tiene un sitio para todos. Allí no se ve: con `skipLibCheck` nadie revisa los `.d.ts`.
+fn comprobar_tipos(archivo: &Path) -> Result<(), String> {
+    let texto = fs::read_to_string(archivo)
+        .map_err(|e| format!("no se pudo leer {}: {e}", archivo.display()))?;
+    let mut vistos = BTreeSet::new();
+    let repetido = texto
+        .lines()
+        .filter_map(|l| {
+            l.strip_prefix("export type ")
+                .or_else(|| l.strip_prefix("export interface "))
+        })
+        .filter_map(|l| l.split([' ', '<', '=']).next())
+        .find(|nombre| !vistos.insert(*nombre));
+    match repetido {
+        Some(nombre) => Err(format!(
+            "hay dos tipos que se llaman «{nombre}» en TypeScript: cambia el nombre de uno en Rust"
+        )),
+        None => Ok(()),
+    }
 }
 
 fn medir(archivo: &Path) -> Result<Medida, String> {

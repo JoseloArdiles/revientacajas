@@ -6,7 +6,7 @@ use serde::de::DeserializeOwned;
 
 use super::indice::*;
 use super::reto::{CodigoMarcado, Conocida, Cuerpo, Dictamen, ErrorRustc, Nivel, Personaje};
-use super::reto::{Plataforma, Reto, RetoId};
+use super::reto::{Plataforma, Reto, RetoId, Salida};
 use crate::error::ErrorNucleo;
 
 /// Las ruedas que caben en una caja: el componente que las dibuja admite 10 (canon d.2).
@@ -148,34 +148,32 @@ impl Catalogo {
     /// `rustc`. Lo usa la portada provisional hasta que llegue el contenido del prólogo (CO02).
     pub fn de_ejemplo() -> Catalogo {
         let concepto = || ConceptoId("C06.3".into());
-        let reto = |id: &str, titulo: &str, codigo: &str, dictamen, explicacion: &str| Reto {
-            id: RetoId(id.into()),
-            titulo: titulo.into(),
-            nivel: Nivel::N1,
-            conceptos: vec![concepto()],
-            plataformas: vec![Plataforma::Web, Plataforma::Escritorio],
-            revision: 1,
-            personaje: Personaje::Jefe,
-            etiquetas: Vec::new(),
-            enunciado: "¿Compila este programa?".into(),
-            codigo: Some(CodigoMarcado {
-                texto: codigo.into(),
-                marcas: Vec::new(),
-            }),
-            archivos: Vec::new(),
-            dictamen: Some(dictamen),
-            avisos: Vec::new(),
-            pistas: Vec::new(),
-            porque: Vec::new(),
-            explicacion: explicacion.into(),
-            libro: "4.2".into(),
-            guion: None,
-            cuerpo: Cuerpo::Compila {
-                pide_linea: false,
-                motivos: Vec::new(),
-                salidas: Vec::<Conocida>::new(),
-            },
-        };
+        let mal = |comentario: &str| Some(comentario.to_string());
+        let reto =
+            |id: &str, titulo: &str, codigo: &str, dictamen, pasos, explicacion: &str| Reto {
+                id: RetoId(id.into()),
+                titulo: titulo.into(),
+                nivel: Nivel::N1,
+                conceptos: vec![concepto()],
+                plataformas: vec![Plataforma::Web, Plataforma::Escritorio],
+                revision: 1,
+                personaje: Personaje::Jefe,
+                etiquetas: Vec::new(),
+                enunciado: "¿Compila este programa?".into(),
+                codigo: Some(CodigoMarcado {
+                    texto: codigo.into(),
+                    marcas: Vec::new(),
+                }),
+                archivos: Vec::new(),
+                dictamen: Some(dictamen),
+                avisos: Vec::new(),
+                pistas: Vec::new(),
+                porque: Vec::new(),
+                explicacion: explicacion.into(),
+                libro: "4.2".into(),
+                guion: None,
+                cuerpo: segundo_paso(pasos),
+            };
         let retos = vec![
             reto(
                 "R06.51",
@@ -188,6 +186,36 @@ impl Catalogo {
                         texto: String::new(),
                     }],
                 },
+                [
+                    [
+                        (
+                            "Hay dos pases de obra (`&mut`) a la vez sobre el mismo plano",
+                            None,
+                        ),
+                        (
+                            "`push_str` no se puede usar a través de una referencia",
+                            mal("Sí se puede: con `&mut` se cambia el contenido."),
+                        ),
+                        (
+                            "`plano` tendría que dejar de ser `mut`",
+                            mal("Al revés: sin `mut` no se podría pedir ningún pase de obra."),
+                        ),
+                    ],
+                    [
+                        (
+                            "planta baja, torre norte, torre sur\n",
+                            mal("Sería así si `pase_a` hubiera terminado antes de crear `pase_b`."),
+                        ),
+                        (
+                            "planta baja, torre sur\n",
+                            mal("Un pase de obra no trabaja sobre una copia: cambia el original."),
+                        ),
+                        (
+                            "planta baja\n",
+                            mal("Lo que se cambia con un pase de obra se queda cambiado."),
+                        ),
+                    ],
+                ],
                 "Un pase de obra (`&mut`) deja cambiar el contenido, y solo puede haber uno vivo a la vez. `pase_b` nace en la línea 4, cuando `pase_a` todavía se usa en la 5. El Escribano lo para con E0499.",
             ),
             reto(
@@ -197,6 +225,35 @@ impl Catalogo {
                 Dictamen::Compila {
                     salida: "planta baja y planta baja\nplanta baja, zona este\n".into(),
                 },
+                [
+                    [
+                        (
+                            "No puede haber dos pases de visita (`&`) a la vez",
+                            mal("Puede haber todos los que hagan falta: solo miran."),
+                        ),
+                        (
+                            "`plano` cambia mientras `vistazo_a` y `vistazo_b` siguen vivos",
+                            mal("Ya no lo están: se usan por última vez en la línea 5."),
+                        ),
+                        (
+                            "Faltaría escribir `&mut plano` antes de `push_str`",
+                            mal("`push_str` lo pide solo, porque `plano` es `mut`."),
+                        ),
+                    ],
+                    [
+                        ("planta baja y planta baja\nplanta baja, zona este\n", None),
+                        (
+                            "planta baja y planta baja\nplanta baja\n",
+                            mal("`push_str` cambia el plano de verdad, no una copia."),
+                        ),
+                        (
+                            "planta baja, zona este y planta baja, zona este\nplanta baja, zona este\n",
+                            mal(
+                                "Los vistazos se imprimen antes de que `push_str` cambie el plano.",
+                            ),
+                        ),
+                    ],
+                ],
                 "Puede haber muchos pases de visita (`&`) a la vez. Los dos se usan por última vez en la línea 5, así que en la 6 ya no queda ninguno vivo y `push_str` puede pedir uno de obra.",
             ),
         ];
@@ -251,6 +308,37 @@ impl Catalogo {
             .cargar(archivo)
             .expect("el distrito de ejemplo es correcto");
         catalogo
+    }
+}
+
+/// Lo que se ofrece en los dos retos de ejemplo: los motivos y las salidas. La que no lleva
+/// comentario es la correcta.
+fn segundo_paso([motivos, salidas]: [[(&str, Option<String>); 3]; 2]) -> Cuerpo {
+    fn conocida<T>(valor: T, comentario: Option<String>) -> Conocida<T> {
+        Conocida {
+            valor,
+            correcta: comentario.is_none(),
+            comentario,
+            malentendido: None,
+            dictamen: None,
+        }
+    }
+    Cuerpo::Compila {
+        pide_linea: false,
+        motivos: motivos
+            .into_iter()
+            .map(|(texto, comentario)| conocida(texto.to_string(), comentario))
+            .collect(),
+        salidas: salidas
+            .into_iter()
+            .map(|(texto, comentario)| {
+                let salida = Salida {
+                    texto: texto.into(),
+                    panico: false,
+                };
+                conocida(salida, comentario)
+            })
+            .collect(),
     }
 }
 

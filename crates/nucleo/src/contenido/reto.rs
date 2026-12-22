@@ -11,6 +11,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::indice::ConceptoId;
+use crate::evaluar::misma_salida;
 
 /// El identificador de un reto, por ejemplo `"R06.51"`. Los de las cajas del distrito son `"J05"`
 /// (el de escribir) y `"J05m"` (el montaje).
@@ -18,14 +19,6 @@ use super::indice::ConceptoId;
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(transparent)]
 pub struct RetoId(pub String);
-
-/// Las dos respuestas de un reto «¿Compila?» (tipo T03).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
-pub enum Respuesta {
-    Compila,
-    NoCompila,
-}
 
 /// Un reto: un programa corto y una pregunta sobre él. Lo que cambia de un tipo a otro está en
 /// `cuerpo`.
@@ -71,21 +64,6 @@ pub struct Reto {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub guion: Option<String>,
     pub cuerpo: Cuerpo,
-}
-
-impl Reto {
-    /// La respuesta correcta de un reto «¿Compila?». Nunca sale hacia la interfaz antes de
-    /// responder. `None` si el reto es de otro tipo.
-    pub fn respuesta_correcta(&self) -> Option<Respuesta> {
-        match (&self.cuerpo, &self.dictamen) {
-            (Cuerpo::Compila { .. }, Some(Dictamen::NoCompila { .. })) => {
-                Some(Respuesta::NoCompila)
-            }
-            // Un programa que entra en pánico también compila.
-            (Cuerpo::Compila { .. }, Some(_)) => Some(Respuesta::Compila),
-            _ => None,
-        }
-    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -188,7 +166,11 @@ pub struct ArchivoExtra {
 
 /// Lo que pasó de verdad al compilar y ejecutar un programa. Lo calcula `cargo xtask contenido
 /// --verificar` con el `rustc` real, no quien escribe el reto.
+///
+/// Llega a la interfaz en la explicación, después de responder: antes delataría la respuesta.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+#[serde(tag = "tipo")]
 pub enum Dictamen {
     Compila {
         salida: String,
@@ -209,6 +191,7 @@ pub enum Dictamen {
 
 /// Un error del compilador.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct ErrorRustc {
     /// `"E0382"`, el nombre de un *lint* o `"sintaxis"`.
     pub codigo: String,
@@ -218,6 +201,23 @@ pub struct ErrorRustc {
     /// por parte, llega con XT03.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub texto: String,
+}
+
+/// Lo que se ve al ejecutar un programa que compila: lo que imprime y cómo acaba.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub struct Salida {
+    pub texto: String,
+    /// Después de imprimir eso, entra en pánico: «se detiene con un error».
+    #[serde(default, skip_serializing_if = "es_falso")]
+    pub panico: bool,
+}
+
+impl Salida {
+    /// ¿Se ve lo mismo? El texto se compara con las reglas de [`misma_salida`].
+    pub fn es_como(&self, otra: &Salida) -> bool {
+        self.panico == otra.panico && misma_salida(&self.texto, &otra.texto)
+    }
 }
 
 /// Una respuesta que el contenido ya conoce, con lo que hay que decir de ella.
@@ -284,9 +284,9 @@ pub enum Cuerpo {
     },
     /// T02. ¿Qué imprime? La correcta es la salida del `dictamen` del reto.
     PredecirSalida {
-        modo: Modo,
+        modo: ModoRespuesta,
         /// Salidas equivocadas: las que se ofrecen al elegir o las que se reconocen al escribir.
-        salidas: Vec<Conocida>,
+        salidas: Vec<Conocida<Salida>>,
         /// Se ven los espacios, porque cuentan.
         mostrar_espacios: bool,
     },
@@ -294,14 +294,14 @@ pub enum Cuerpo {
     Compila {
         /// Hay que tocar además la línea del error.
         pide_linea: bool,
-        /// Lo que se ofrece a quien dice «No compila».
+        /// Lo que se ofrece a quien dice «No compila». Si compila, son todos equivocados.
         motivos: Vec<Conocida>,
-        /// Lo que se ofrece a quien dice «Compila».
-        salidas: Vec<Conocida>,
+        /// Lo que se ofrece a quien dice «Compila». Si no compila, son todas equivocadas.
+        salidas: Vec<Conocida<Salida>>,
     },
     /// T04. Rellenar el hueco.
     Hueco {
-        modo: Modo,
+        modo: ModoRespuesta,
         /// Al elegir: las fichas que se ofrecen.
         fichas: Vec<String>,
         /// Uno por marca del código, en el mismo orden.
@@ -320,7 +320,7 @@ pub enum Cuerpo {
     },
     /// T06. Arreglar el error.
     Arreglar {
-        modo: Modo,
+        modo: ModoRespuesta,
         salida_esperada: String,
         /// En el escritorio se puede cambiar todo el programa, no solo las zonas.
         edicion_libre_escritorio: bool,
@@ -342,12 +342,12 @@ pub enum Cuerpo {
         /// Las culpables y las que tientan.
         lineas: Vec<Conocida<u32>>,
         /// Cómo se da el arreglo.
-        modo: Modo,
+        modo: ModoRespuesta,
         arreglos: Vec<Conocida<Linea>>,
     },
     /// T09. Completar el `match`: un patrón de la paleta en cada brazo.
     CompletarMatch {
-        modo: Modo,
+        modo: ModoRespuesta,
         paleta: Vec<String>,
         /// Lo que se dice de cada ficha: las notas de las buenas y por qué tientan las malas.
         fichas: Vec<Conocida>,
@@ -400,9 +400,33 @@ pub enum Cuerpo {
     },
 }
 
+impl Cuerpo {
+    /// ¿Sabe ya el núcleo corregir este tipo? Los demás llegan con sus paquetes (plan 7.5).
+    pub fn se_corrige(&self) -> bool {
+        match self {
+            Cuerpo::OpcionMultiple { .. }
+            | Cuerpo::PredecirSalida { .. }
+            | Cuerpo::Compila { .. }
+            | Cuerpo::Hueco { .. }
+            | Cuerpo::Ordenar { .. }
+            | Cuerpo::ElegirTipo { .. }
+            | Cuerpo::LeerFicha { .. }
+            | Cuerpo::Senalar { .. } => true,
+            Cuerpo::Arreglar { .. }
+            | Cuerpo::EncontrarBug { .. }
+            | Cuerpo::CompletarMatch { .. }
+            | Cuerpo::Traza { .. }
+            | Cuerpo::Escribir { .. }
+            | Cuerpo::Encargo { .. }
+            | Cuerpo::Montaje { .. } => false,
+        }
+    }
+}
+
 /// Cómo se responde: eligiendo entre lo que se ofrece o escribiendo.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-pub enum Modo {
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub enum ModoRespuesta {
     Elegir,
     Escribir,
 }
@@ -450,13 +474,21 @@ pub struct PreguntaFicha {
     /// El texto de la etiqueta por la que se pregunta.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub etiqueta: Option<String>,
+    /// Lo que se ofrece, en el orden en que se enseña. Sale del mensaje de `rustc`.
+    pub opciones: Vec<Conocida>,
 }
 
+/// Lo que se pregunta de una ficha del Escribano.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub enum TipoPregunta {
+    /// Qué código de error es.
     Codigo,
+    /// En qué línea está la marca `^^^`.
     LineaPrincipal,
+    /// En qué línea está una etiqueta (`value moved here`).
     LineaDeEtiqueta,
+    /// Qué propone el `help:`.
     QueProponeHelp,
 }
 

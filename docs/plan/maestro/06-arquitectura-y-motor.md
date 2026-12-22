@@ -231,7 +231,6 @@ una propuesta y pendiente de confirmar al instalar.
 | `serde`, `serde_json` | 1.0.230, 1.0.157 | Todos | Partidas y contenido compilado | P |
 | `thiserror` | 2.0.21 | `nucleo` | Errores con mensajes en español | P |
 | `ra-ap-rustc_lexer` | **=0.190.0** (exacta: no promete estabilidad) | `nucleo` | El *lexer* real de `rustc` para comparar respuestas por fichas. Se importa con otro nombre: `rustc_lexer = { package = "ra-ap-rustc_lexer", version = "=0.190.0" }`. Ya existe la 0.191.0; se sigue en la fijada [verificado en S1] | V |
-| `similar` | 3.3.0 | `nucleo` | Diferencias entre la salida esperada y la escrita | P |
 | `wasm-bindgen` y `wasm-bindgen-cli` | **=0.2.130** (tienen que coincidir) | `nucleo-web` | Exportar el núcleo a JavaScript | V |
 | `tsify` | 0.5.8 (reserva: `ts-rs` 12.0.1) | `nucleo-web` | Tipos TypeScript generados desde Rust. En la frontera se usa `Ts<T>` y no `into_wasm_abi` ni `from_wasm_abi`, desaconsejados en la 0.5.8: si la conversión falla, pierden memoria del WASM; con `Ts<T>` el error llega como un `Result` normal [verificado en S1] | V |
 | `serde-wasm-bindgen` | 0.6.5 | `nucleo-web` | Pasar datos sin JSON intermedio | V |
@@ -639,6 +638,11 @@ pub enum Evento {
     RangoNuevo { rango: u8 },
 }
 ```
+
+Lo que se responde y lo que se recibe son otros dos tipos con nombre, `Respuesta` y `Explicacion`, y
+lo que se pinta es `VistaReto`, que lleva todo lo necesario para responder y **nada** que diga cuál es
+la respuesta (6.7.6) [NR04]. Los nombres de los tipos no se pueden repetir entre módulos de Rust: en
+TypeScript van todos al mismo archivo y uno taparía al otro. `cargo xtask wasm` lo comprueba.
 
 Los nombres siguen el canon: `CajaDistritoAbierta` y no `BovedaAbierta` (K73); `PonerSilenciador`
 y no «montar» (K55); el refuerzo es de Reme (K07). La taquilla tiene su propia acción,
@@ -1533,10 +1537,17 @@ malentendido = "sombreado-modifica-original"
 feedback = "Tiene sentido si `let botin = ...` cambiara el casillero de fuera. Pero `let` siempre crea uno nuevo, que desaparece en la `}`."
 ```
 
+Si un programa imprime algo y después se detiene con un error, su salida lleva `panico = true`: dos
+programas pueden imprimir lo mismo y acabar de distinta manera, y eso también se pregunta [NR04].
+
 #### T03. ¿Compila?
 
-«Ser el Escribano». Siempre en dos pasos: «Compila» o «No compila» y, después, el motivo (si no
-compila) o la salida (si compila). En N3 se toca además la línea de la marca `^^^`.
+«Ser el Escribano». Siempre en dos pasos: «Compila» o «No compila» y, después, el motivo (si se dice
+que no compila) o la salida (si se dice que compila). En N3 se toca además la línea de la marca `^^^`.
+
+El archivo trae siempre los dos lados, compile o no: 3 o 4 motivos y 2 o 3 salidas. Si faltara uno, el
+segundo paso vacío ya diría la respuesta. En un programa que compila, ninguno de los motivos es
+`correcto` y todos llevan su `feedback` [NR04].
 
 ```toml
 # contenido/distritos/06-archivo-municipal/retos/R06.51-dos-pases-de-obra.toml
@@ -2106,6 +2117,11 @@ preguntas = [
 ]
 ```
 
+Las opciones no se escriben: salen de la ficha real [NR04]. En la pregunta de la línea, las equivocadas
+son las otras líneas que la ficha nombra, y su comentario es lo que dice de cada una («En la 7, la ficha
+dice «value moved here»»); en la del código, códigos parecidos; en la del `help:`, sus propias `note:` y
+propuestas de otras fichas.
+
 #### T12. Señalar
 
 Tocar en el código el punto exacto donde pasa algo. Lo preferente es que la respuesta salga **de un
@@ -2466,9 +2482,11 @@ y [guía de autoría](plan/secciones/motor-de-retos-y-contenido.md#6-guía-de-au
 ### 6.7.1 Principios
 
 1. **El núcleo decide.** Toda corrección vive en `nucleo::evaluar`, en Rust compilado a WASM. La
-   interfaz envía una `Respuesta` y recibe una `Evaluacion`; nunca compara nada por su cuenta.
+   interfaz envía una `Respuesta` y recibe una `Explicacion`; nunca compara nada por su cuenta.
 2. **Lo precalculado manda.** Si la respuesta, una vez normalizada, está en la tabla que la CI
-   calculó con `rustc`, el veredicto y la ficha del Escribano salen de esa tabla.
+   calculó con `rustc`, el veredicto y la ficha del Escribano salen de esa tabla. Y al revés: al
+   generar el contenido, `cargo xtask contenido` pasa cada solución y cada respuesta conocida por esta
+   misma corrección, así que un reto que el juego corregiría mal no llega a salir [NR04].
 3. **Desconocido no es incorrecto.** Si la respuesta no está en ninguna lista, la web lo dice con
    honradez (no puede compilar) y el escritorio la compila de verdad.
 4. **La explicación llega siempre**, con acierto o con fallo.
@@ -2549,17 +2567,18 @@ pub fn normalizar_salida(texto: &str) -> Vec<String> {
     lineas
 }
 
-/// ¿Coinciden? Y, para pintar las diferencias, qué líneas coinciden una a una.
-pub fn comparar_salidas(esperada: &str, escrita: &str) -> (bool, Vec<bool>) {
-    let (e, j) = (normalizar_salida(esperada), normalizar_salida(escrita));
-    let marcas: Vec<bool> = (0..e.len().max(j.len())).map(|i| e.get(i) == j.get(i)).collect();
-    (e == j, marcas)
+/// ¿Son la misma salida tras normalizar?
+pub fn misma_salida(a: &str, b: &str) -> bool {
+    normalizar_salida(a) == normalizar_salida(b)
 }
 ```
 
 **Diferencias en el panel.** Al fallar, el panel pone la salida real y la escrita una al lado de la
-otra. El núcleo devuelve la comparación línea a línea y, dentro de cada línea distinta, la
-diferencia por caracteres (con `similar`). La interfaz solo pinta: línea distinta con fondo de error
+otra. El núcleo (`comparar_salidas`) devuelve la comparación línea a línea y, dentro de cada línea
+distinta, la diferencia por caracteres. Las líneas iguales van juntas aunque antes falte o sobre
+alguna: olvidar la primera no marca todas las demás como malas. No hace falta el *crate* `similar`: lo
+hacen unas 60 líneas propias, que también sirven para ver qué líneas de T05 están en su sitio, y así el
+WASM no engorda [NR04]. La interfaz solo pinta: línea distinta con fondo de error
 suave, icono ✕ y la parte distinta subrayada; línea que falta o sobra con «(falta esta línea)» o
 «(sobra esta línea)». Nunca solo color.
 
@@ -2582,10 +2601,15 @@ de `rustc` (`ra-ap-rustc_lexer` =0.190.0).
 4. **Regla de las fichas pegadas.** El *lexer* de `rustc` emite los signos de uno en uno: no tiene
    fichas para `->`, `::`, `..` ni `==` [verificado: las 43 variantes de `TokenKind`]. Es el
    analizador quien junta dos signos cuando van **pegados**. Por eso se marca si un signo va pegado
-   al anterior; sin esa marca, `- >` contaría como `->`, y `- >` no compila [verificado].
+   al anterior **y forma otro con él**; sin esa marca, `- >` contaría como `->`, y `- >` no compila
+   [verificado]. Si no forman ninguno, el espacio da igual: `(&x)` y `( & x )` son lo mismo [NR04].
 5. Dos respuestas son iguales si sus listas de `(clase, texto, pegada)` son iguales.
 6. Si el *lexer* devuelve una ficha desconocida o unas comillas sin cerrar, la respuesta se trata
-   como desconocida y se dice por qué: «Hay unas comillas sin cerrar».
+   como desconocida y se dice por qué: «Hay unas comillas sin cerrar», o que en Rust las comillas son
+   rectas, porque muchos móviles las escriben curvas.
+7. **Al elegir entre fichas no hay respuestas desconocidas.** La CI compila todas las combinaciones
+   (como mucho, 216) y, si alguna funciona y no está entre las aceptadas, no deja pasar el reto. Por eso
+   lo que no está en la lista es un fallo, y no una duda [NR04].
 
 | Canónica | Escrita | ¿Igual? | Por qué |
 |---|---|---|---|
@@ -2598,9 +2622,10 @@ de `rustc` (`ra-ap-rustc_lexer` =0.190.0).
 | `1000` | `1_000` | **No** | Mismo número, otra ficha: si valen las dos, se listan las dos |
 | `Ficha::Verde(cantidad)` | `Ficha::Verde(c)` | **No** | No se renombran variables; el reto se diseña para que el nombre venga dado |
 
-En la CI, la misma función normaliza las aceptadas y las incorrectas conocidas: en el JSON viajan ya
-como listas de fichas y el núcleo solo compara listas. Que el *crate* del *lexer* quepa en el
-presupuesto de 250 KB del WASM se mide en S1.
+En el JSON, las aceptadas y las incorrectas conocidas viajan como se escribieron, porque también se
+enseñan, y las fichas se calculan al comparar: son pocas y muy cortas [NR04]. La CI usa la misma función
+para rechazar una incorrecta que sea igual, ficha a ficha, que una aceptada. El *crate* del *lexer* cabe
+en el presupuesto del WASM [medido en S1].
 
 ### 6.7.4 Ordenar líneas con varias soluciones válidas
 
@@ -2610,12 +2635,10 @@ presupuesto de 250 KB del WASM se mide en S1.
    compara el texto, así dos `}` son intercambiables); dentro de un grupo libre, el conjunto tiene
    que coincidir en cualquier orden.
 
-La función de referencia, `orden_valido(correcto, libres, propuesto)`, ordena dentro de cada grupo
-libre las fichas propuestas y las correctas y las compara; fuera de los grupos compara posición a
-posición. Está compilada y probada con dos `let` intercambiables [verificado]; el código está en
-el anexo del motor (§2.4). Las fichas bien colocadas llevan ✓;
-las demás, ✕ y, si el núcleo la conoce, la dependencia rota («Esta línea usa `paradas`, que todavía
-no existe»). La CI garantiza que **todos** los órdenes que el núcleo aceptará compilan y dan la
+Está en `evaluar/ordenar.rs`, y no se comparan ni la sangría, que se pone sola, ni las líneas vacías.
+Las fichas bien colocadas llevan ✓; las demás, ✕ y, si el núcleo la conoce, la dependencia rota
+(«Esta línea usa `paradas`, que todavía no existe»). «Bien colocada» se mide respecto a las demás, no
+por su número de línea: si falta la primera, las otras no pasan a estar mal [NR04]. La CI garantiza que **todos** los órdenes que el núcleo aceptará compilan y dan la
 salida esperada, y que no hay órdenes válidos sin declarar (6.8.4).
 
 ### 6.7.5 Errores esperados: código, línea y avisos
@@ -2641,33 +2664,50 @@ llano y, en N3, toca la línea.
 | Tipo | Lo que envía la interfaz | Acierto | Acierto con nota | Fallo |
 |---|---|---|---|---|
 | `opcion_multiple` | `Opcion { indice }` u `Opciones { indices }` | La correcta (o exactamente las correctas) | Ninguno | Cualquier otra: feedback de esa opción |
-| `predecir_salida` | `Texto { texto }` u `Opcion { indice }` | Igual a la real tras 6.7.2 | Ninguno | Feedback de la conocida si coincide; si no, diferencias línea a línea |
-| `compila` | `Compila { compila, motivo, linea, salida }` | Paso 1 y paso 2 bien (y la línea si se pide) | Ninguno | Paso 1 mal: fallo. Paso 1 bien y paso 2 mal: **«casi»** (K34) |
+| `predecir_salida` | `Texto { texto, panico }` u `Opcion { indice }` | Igual a la real tras 6.7.2 y acaba igual | Ninguno | Feedback de la conocida si coincide, y diferencias línea a línea |
+| `compila` | `Compila { salida }` o `NoCompila { motivo, linea }` | Paso 1 y paso 2 bien (y la línea si se pide: vale la de cualquiera de los errores) | Ninguno | Paso 1 mal: fallo. Paso 1 bien y paso 2 mal: **«casi»** (K34) |
 | `hueco` | `Huecos { valores }` | Cada valor en las aceptadas de su hueco (o la tupla en `soluciones`) | Aceptada con `nota` | Incorrecta conocida, combinación de la tabla o desconocida |
-| `ordenar` | `Orden { fichas }` | 6.7.4 | Ninguno | Trampa, ficha mal colocada, faltan o sobran |
+| `ordenar` | `Orden { lineas }` | 6.7.4 | Ninguno | Trampa, ficha mal colocada, faltan o sobran |
 | `arreglar` | `Zonas { valores }` u `Opcion { indice }` | Arreglo aceptado y sin fichas prohibidas | Aceptado no recomendado | Incorrecto conocido o desconocido |
 | `elegir_tipo` | `Tipos { por_fila }` | Todas las filas con `mejor` | Alguna en `validos` | Alguna desaconsejada o imposible |
 | `encontrar_bug` | `Bug { linea, arreglo }` | Línea culpable y arreglo aceptado | Arreglo con `nota` | Línea tentadora (con su feedback), arreglo incorrecto o desconocido |
 | `completar_match` | `Brazos { patrones }` | Fila aceptada de la tabla | Aceptada con nota (`_` con matiz) | Cualquier otra fila, con su error real |
 | `traza` | `Casillas { valores }` | ≥ 90 % de casillas | Ninguno | Menos: se marcan las casillas mal |
-| `leer_ficha` | `Opciones { por_pregunta }` | Todas | Ninguno | Alguna mal |
+| `leer_ficha` | `Preguntas { por_pregunta }` | Todas | Ninguno | Alguna mal |
 | `senalar` | `Lineas { lineas }` | El conjunto exacto | Ninguno | Otro conjunto |
 | `escribir` | `RegistrarTaller { informe }` | Todas las pruebas pasan | Ninguno | Alguna falla o no compila (sin piloto) |
 
 ```rust
-// crates/nucleo/src/evaluar.rs (esquema)
-pub struct Evaluacion {
-    pub veredicto: Veredicto,                  // Abierta | AbiertaConNota | Casi | Alarma | Desconocida
-    pub nota: Option<TextoRico>,               // válida pero no la ideal
-    pub malentendidos: Vec<MalentendidoId>,    // los de la opción o ficha elegida
-    pub feedback: Option<TextoRico>,           // «por qué tentaba tu opción»
-    pub marcas: Vec<MarcaElemento>,            // por hueco, por línea, por fila, por casilla
-    pub diferencias: Option<DiferenciaSalida>, // predecir la salida
-    pub ficha: Option<FichaEscribano>,         // el error real de rustc, ya traducido
-    pub explicacion: TextoRico,                // siempre
-    pub para_dominio: Resultado,               // lo que mueve la llave (6.7.7)
+// crates/nucleo/src/evaluar/mod.rs [NR04]
+pub struct Explicacion {
+    pub veredicto: Veredicto,           // Abierta | AbiertaConNota | Casi | Alarma | Desconocida | NoLoSe
+    pub partes: Vec<Parte>,             // una por cada cosa enviada: opción, hueco, línea, fila...
+    pub conjunto: Option<Parte>,        // lo que se dice de la respuesta entera: «Faltan 2 líneas»
+    pub diferencias: Vec<LineaComparada>, // al fallar una salida, la real junto a la respondida
+    pub soluciones: Vec<Solucion>,      // las que valen; la primera es la mejor
+    pub dictamen: Option<Dictamen>,     // lo que pasa de verdad con el programa del reto
+    pub explicacion: String,            // siempre
+    pub guion: Option<String>,          // su lámina
+}
+pub struct Parte {
+    pub estado: Estado,                 // Bien | BienConNota | Desconocida | Mal
+    pub comentario: Option<String>,     // por qué está bien, qué sería mejor o por qué tentaba
+    pub malentendido: Option<String>,
+    pub dictamen: Option<Dictamen>,     // lo que pasa al compilar el programa con esto
 }
 ```
+
+El veredicto sale de la **peor** de las partes. Lo que mueve la llave (6.7.7) no está aquí: depende
+también de las pistas y de los intentos, y eso lo sabe la partida.
+
+**Las opciones se barajan, y la baraja se guarda** [NR04]. Los índices de una `Respuesta` son los puestos
+en que se **ven** las opciones. Cada rueda guarda el número con el que barajó las suyas, así que al
+recuperar una partida a medias salen en el mismo orden. No se barajan las de T01 con `orden_fijo`, los
+tipos de T07 ni las de T11.
+
+**Lo que no tiene sentido no cuenta.** Una respuesta de otro tipo, con un índice que no existe o con un
+hueco vacío no es un fallo de quien juega, sino de la interfaz: `despachar` devuelve un error y la
+partida se queda como estaba.
 
 ### 6.7.7 De la corrección al botín y a la llave
 
@@ -6284,7 +6324,7 @@ La CI falla si se superan (`cargo xtask presupuesto` y `size-limit`). Son los de
 | Recurso | Cuándo se carga | Presupuesto (brotli) |
 |---|---|---|
 | Interfaz inicial (Svelte, rutas, tema) | Al abrir | ≤ 100 KB |
-| `nucleo_web_bg.wasm` (incluye el *lexer* de `rustc` y `memoria`) | Durante la portada (precarga) | ≤ 200 KB (hoy, 154,2; 161,5 con la superficie completa [medido en NR02]. Eran 116,6 y 132,4 en S3: lo que crece es sobre todo leer el contenido y la partida guardada. Los nombres de las funciones, que solo sirven para depurar y pesaban más de 30 KB, ya no van en publicación) |
+| `nucleo_web_bg.wasm` (incluye el *lexer* de `rustc` y `memoria`) | Durante la portada (precarga) | ≤ 200 KB (hoy, 181,5; 188,4 con la superficie completa [medido en NR04]. Eran 154,2 y 161,5 en NR02 y 116,6 y 132,4 en S3: lo que crece es sobre todo leer y escribir datos, porque `serde` genera código aparte para cada tipo. **Queda poco margen**: antes de NR05 y NR06 hay que adelgazarlo (6.15, punto 21). Los nombres de las funciones, que solo sirven para depurar y pesaban más de 30 KB, ya no van en publicación) |
 | Fuentes al abrir: Archivo y Besley (subconjunto latino; `woff2`, que ya viene comprimido) | Al abrir | ≤ 90 KB (82,8 sin cursivas [medido en S11]) |
 | Fuentes diferidas: Recursive / Atkinson | Al mostrar el primer código / al activar la lectura fácil | ≤ 40 KB (39,0 recortada, 5.4.3 [medido en S11]) / ≤ 30 KB |
 | Fuente diferida: notas a lápiz (Recursive, `t-lapiz`) [usuario rev. 1.7] | Con la primera lámina que tenga notas | ≤ 25 KB [propuesta] (unos 22 [medido en S11]) |
@@ -6477,7 +6517,7 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
    para las pruebas del jugador, porque libtest ignora ahí las pruebas `should_panic` (6.10.4).
 3. **Cerrado** en S1 y S3: `ra-ap-rustc_lexer` cabe en los 200 KB del WASM; con el motor de láminas eran
    116,6 KB, con la partida y `despachar` fueron
-   160,1, y con el contenido por distritos son 154,2 (6.12.1).
+   160,1, con el contenido por distritos, 154,2, y con la corrección de respuestas, 181,5 (6.12.1).
 4. **Cerrado** en S5, salvo verlo en VS Code: Taplo, el motor de Even Better TOML, respeta las cláusulas
    `if`/`then` del esquema, y `insta` acepta una ruta propia de instantáneas.
 5. **Cerrado** en S5: la forma interna del campo `[porque]` de los retos de elegir (informe, S5). El
@@ -6545,3 +6585,13 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     `cloudflared` 2026.4.0 o posterior conecta en esa VM con `--edge-ip-version auto`; que «Always
     Use HTTPS» de la zona se aplique también a la ruta y al dominio personalizado del Worker; y que
     el certificado avanzado que crea el dominio personalizado no tenga coste en el plan gratuito.
+
+**Lo que deja abierto NR04:**
+
+21. **Adelgazar el WASM antes de NR05 y NR06.** Con la superficie completa pesa 188,4 de los 200 KB, y NR04
+    solo ha sumado 27. Lo que más ocupa es el código con el que `serde` lee cada tipo: unos 420 de los
+    956 KB sin comprimir [medido]. Dos caminos por probar: que los tipos del contenido compartan forma, y
+    leer el JSON de un distrito con menos tipos intermedios. Si no basta, hay que revisar el presupuesto.
+22. En T02 de nivel 2, después de marcar la casilla del pánico, el diseño pide elegir también su mensaje
+    (5.6). El núcleo ya corrige la casilla, pero el contenido todavía no tiene dónde poner los mensajes
+    equivocados. Va con la pantalla de T02 (AP08).

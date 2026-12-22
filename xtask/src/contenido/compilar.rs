@@ -13,13 +13,15 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 use nucleo::contenido as nc;
-use nucleo::contenido::{ArchivoExtra, Conocida, Cuerpo, Dictamen, ErrorRustc, Modo};
+use nucleo::contenido::{ArchivoExtra, Conocida, Cuerpo, Dictamen, ErrorRustc, ModoRespuesta};
 use nucleo::{ConceptoId, RetoId};
 use taller::FinPrograma;
 
 use super::Problemas;
 use super::codigo;
+use super::correccion;
 use super::ejecucion::Diag;
+use super::ficha;
 use super::fuente::{self, *};
 use super::instantaneas::{self, Instantanea, TrabajoGuardado};
 use super::leer::{Contenido, RetoLeido};
@@ -52,14 +54,7 @@ pub fn compilar(
         .collect();
     let cuerpo = compilar_cuerpo(contenido, f, &ids, &mut lo_que_dijo, instantaneas)?;
 
-    if f.tipo.se_verifica() && lo_que_dijo.falta {
-        problemas.aviso(
-            &reto.ruta,
-            "instantánea",
-            "falta lo que dice rustc de este reto, o ha cambiado: ejecuta `cargo xtask contenido --verificar`",
-        );
-    }
-    Ok(nc::Reto {
+    let compilado = nc::Reto {
         id: RetoId(f.id.clone()),
         titulo: f.titulo.clone(),
         nivel: nivel(f.nivel),
@@ -123,7 +118,18 @@ pub fn compilar(
         libro: f.libro.clone(),
         guion: f.guion.clone(),
         cuerpo,
-    })
+    };
+    if lo_que_dijo.falta && (f.tipo.se_verifica() || f.leer_ficha.is_some()) {
+        problemas.aviso(
+            &reto.ruta,
+            "instantánea",
+            "falta lo que dice rustc de este reto, o ha cambiado: ejecuta `cargo xtask contenido --verificar`",
+        );
+    } else {
+        // Con lo que dijo rustc delante, ya se puede corregir como en el juego.
+        correccion::comprobar(&compilado, &reto.ruta, problemas);
+    }
+    Ok(compilado)
 }
 
 pub fn nivel(nivel: Nivel) -> nc::Nivel {
@@ -175,6 +181,13 @@ fn incorrecta<T>(
     }
 }
 
+fn salida(texto: &str, panico: bool) -> nc::Salida {
+    nc::Salida {
+        texto: texto.to_string(),
+        panico,
+    }
+}
+
 fn compilar_cuerpo(
     contenido: &Contenido,
     f: &RetoFuente,
@@ -218,14 +231,17 @@ fn compilar_cuerpo(
     }
     if let Some(t) = &f.predecir_salida {
         let (modo, salidas) = match t.modo {
-            ModoSalida::Elegir => (Modo::Elegir, &t.candidatas),
-            ModoSalida::Escribir => (Modo::Escribir, &t.conocidas),
+            ModoSalida::Elegir => (ModoRespuesta::Elegir, &t.candidatas),
+            ModoSalida::Escribir => (ModoRespuesta::Escribir, &t.conocidas),
         };
         return Ok(Cuerpo::PredecirSalida {
             modo,
             salidas: salidas
                 .iter()
-                .map(|s| incorrecta(s.salida.clone(), &s.malentendido, &s.feedback, None))
+                .map(|s| {
+                    let salida = salida(&s.salida, s.panico);
+                    incorrecta(salida, &s.malentendido, &s.feedback, None)
+                })
                 .collect(),
             mostrar_espacios: t.mostrar_espacios,
         });
@@ -241,7 +257,10 @@ fn compilar_cuerpo(
             salidas: t
                 .salidas
                 .iter()
-                .map(|s| conocida(s.salida.clone(), s.correcta, &s.feedback, &s.malentendido))
+                .map(|s| {
+                    let salida = salida(&s.salida, s.panico);
+                    conocida(salida, s.correcta, &s.feedback, &s.malentendido)
+                })
                 .collect(),
         });
     }
@@ -273,7 +292,7 @@ fn compilar_cuerpo(
                     dictamen: lo_que_dijo.de(&nombres::propuesta(p), None),
                     ..conocida(en_orden(&p.zonas), p.correcta, &p.feedback, &p.malentendido)
                 });
-                (Modo::Elegir, propuestas.collect())
+                (ModoRespuesta::Elegir, propuestas.collect())
             }
             ModoArreglar::Editar => {
                 // El recomendado se enseña primero; los demás conservan su orden.
@@ -291,7 +310,7 @@ fn compilar_cuerpo(
                         lo_que_dijo.de(&nombres::arreglo_incorrecto(a), Some(&a.declarado()));
                     incorrecta(en_orden(&a.zonas), &a.malentendido, &a.feedback, dictamen)
                 }));
-                (Modo::Escribir, arreglos)
+                (ModoRespuesta::Escribir, arreglos)
             }
         };
         return Ok(Cuerpo::Arreglar {
@@ -344,8 +363,8 @@ fn compilar_cuerpo(
             salida_esperada: t.salida_esperada.clone(),
             lineas: culpables.chain(tentadoras).collect(),
             modo: match t.modo_arreglo {
-                ModoArregloBug::Elegir => Modo::Elegir,
-                ModoArregloBug::Escribir => Modo::Escribir,
+                ModoArregloBug::Elegir => ModoRespuesta::Elegir,
+                ModoArregloBug::Escribir => ModoRespuesta::Escribir,
             },
             arreglos,
         });
@@ -482,8 +501,8 @@ fn compilar_hueco(t: &Hueco, lo_que_dijo: &mut LoQueDijoRustc) -> Cuerpo {
     }
     Cuerpo::Hueco {
         modo: match t.modo {
-            ModoHueco::Fichas => Modo::Elegir,
-            ModoHueco::Escribir => Modo::Escribir,
+            ModoHueco::Fichas => ModoRespuesta::Elegir,
+            ModoHueco::Escribir => ModoRespuesta::Escribir,
         },
         fichas: t.fichas.clone(),
         huecos,
@@ -570,8 +589,8 @@ fn compilar_match(t: &CompletarMatch, ids: &[&str], lo_que_dijo: &mut LoQueDijoR
     });
     Cuerpo::CompletarMatch {
         modo: match t.modo {
-            ModoMatch::Paleta => Modo::Elegir,
-            ModoMatch::Escribir => Modo::Escribir,
+            ModoMatch::Paleta => ModoRespuesta::Elegir,
+            ModoMatch::Escribir => ModoRespuesta::Escribir,
         },
         paleta: t.paleta.clone(),
         fichas: notas.chain(malas).collect(),
@@ -597,23 +616,25 @@ fn compilar_ficha(
         _ => Vec::new(),
     };
     lo_que_dijo.falta |= del_otro.falta;
+    let codigo = codigo_canonico(&otro.fuente)?.unwrap_or_default();
+    let preguntas = t.preguntas.iter().map(|p| {
+        let tipo = match p.tipo {
+            TipoPregunta::Codigo => nc::TipoPregunta::Codigo,
+            TipoPregunta::LineaPrincipal => nc::TipoPregunta::LineaPrincipal,
+            TipoPregunta::LineaDeEtiqueta => nc::TipoPregunta::LineaDeEtiqueta,
+            TipoPregunta::QueProponeHelp => nc::TipoPregunta::QueProponeHelp,
+        };
+        nc::PreguntaFicha {
+            tipo,
+            etiqueta: p.etiqueta.clone(),
+            opciones: ficha::opciones(tipo, p.etiqueta.as_deref(), &errores, &codigo),
+        }
+    });
     Ok(Cuerpo::LeerFicha {
         de: RetoId(t.de.clone()),
-        codigo: codigo_canonico(&otro.fuente)?.unwrap_or_default(),
+        preguntas: preguntas.collect(),
+        codigo,
         errores,
-        preguntas: t
-            .preguntas
-            .iter()
-            .map(|p| nc::PreguntaFicha {
-                tipo: match p.tipo {
-                    TipoPregunta::Codigo => nc::TipoPregunta::Codigo,
-                    TipoPregunta::LineaPrincipal => nc::TipoPregunta::LineaPrincipal,
-                    TipoPregunta::LineaDeEtiqueta => nc::TipoPregunta::LineaDeEtiqueta,
-                    TipoPregunta::QueProponeHelp => nc::TipoPregunta::QueProponeHelp,
-                },
-                etiqueta: p.etiqueta.clone(),
-            })
-            .collect(),
     })
 }
 

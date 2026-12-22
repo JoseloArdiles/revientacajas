@@ -23,7 +23,7 @@ impl Juego {
     }
 
     fn contestar(&mut self, bien: bool) -> Vec<Evento> {
-        let accion = contestar(&self.catalogo, &self.vista(), bien);
+        let accion = contestar(&self.catalogo, &self.partida, bien);
         self.hacer(accion).eventos
     }
 
@@ -52,6 +52,13 @@ fn ruedas(vista: &VistaPartida) -> (Vec<VistaRueda>, Option<u8>, u8, u8) {
             ..
         } => (ruedas.clone(), *rueda, *alineadas, *pilotos),
         otra => panic!("no es una caja con ruedas: {otra:?}"),
+    }
+}
+
+fn veredicto(evento: &Evento) -> Veredicto {
+    match evento {
+        Evento::ExplicacionLista { explicacion, .. } => explicacion.veredicto,
+        otro => panic!("no es la explicación: {otro:?}"),
     }
 }
 
@@ -132,13 +139,7 @@ fn la_rueda_fallada_vuelve_tras_otras_dos_y_con_otra_pregunta() {
     let fallado = reto_en_juego(&juego.vista()).unwrap();
 
     let eventos = juego.contestar(false);
-    assert!(matches!(
-        eventos[0],
-        Evento::ExplicacionLista {
-            correcta: false,
-            ..
-        }
-    ));
+    assert_eq!(veredicto(&eventos[0]), Veredicto::Alarma);
     assert_eq!(
         eventos[1..],
         [
@@ -174,13 +175,7 @@ fn no_lo_se_explica_y_aplaza_sin_encender_piloto() {
     juego.hacer(empezar(HUCHA_1));
     let reto = reto_en_juego(&juego.vista()).unwrap();
     let eventos = juego.hacer(Accion::NoLoSe { reto }).eventos;
-    assert!(matches!(
-        eventos[0],
-        Evento::ExplicacionLista {
-            correcta: false,
-            ..
-        }
-    ));
+    assert_eq!(veredicto(&eventos[0]), Veredicto::NoLoSe);
     assert_eq!(
         eventos[1..],
         [Evento::RuedaEnEspera {
@@ -189,6 +184,93 @@ fn no_lo_se_explica_y_aplaza_sin_encender_piloto() {
         }]
     );
     assert_eq!(ruedas(&juego.vista()).3, 0);
+}
+
+/// Una hucha empezada con el reto que se pida en su primera rueda.
+fn con_reto(semilla: u64, sirve: impl Fn(&Reto) -> bool) -> Juego {
+    (semilla..semilla + 200)
+        .find_map(|semilla| {
+            let mut juego = Juego::nuevo(semilla);
+            juego.abrir_taquilla();
+            juego.hacer(empezar(HUCHA_1));
+            let id = reto_en_juego(&juego.vista())?;
+            sirve(juego.catalogo.reto(&id)?).then_some(juego)
+        })
+        .expect("ese reto sale con alguna semilla")
+}
+
+/// K41: en la web no hay compilador. Lo que no se conoce no es un fallo: no enciende piloto y vuelve
+/// la misma pregunta.
+#[test]
+fn una_respuesta_desconocida_no_es_un_fallo_y_vuelve_la_misma_pregunta() {
+    use nucleo::contenido::{Cuerpo, ModoRespuesta};
+    let mut juego = con_reto(0, |reto| {
+        matches!(
+            reto.cuerpo,
+            Cuerpo::Hueco {
+                modo: ModoRespuesta::Escribir,
+                ..
+            }
+        )
+    });
+    let reto = reto_en_juego(&juego.vista()).unwrap();
+    let respuesta = Respuesta::Huecos {
+        valores: vec!["1 + 1".into()],
+    };
+    let eventos = juego
+        .hacer(Accion::Responder {
+            reto: reto.clone(),
+            respuesta,
+            tiempo_ms: 1000,
+        })
+        .eventos;
+    assert_eq!(veredicto(&eventos[0]), Veredicto::Desconocida);
+    assert_eq!(
+        eventos[1..],
+        [Evento::RuedaEnEspera {
+            rueda: 1,
+            vuelve_tras: 3
+        }]
+    );
+    assert_eq!(ruedas(&juego.vista()).3, 0);
+    juego.contestar(true);
+    juego.contestar(true);
+    assert_eq!(reto_en_juego(&juego.vista()), Some(reto));
+}
+
+/// K34: «No compila» estaba bien y el motivo no. Ni abre ni enciende piloto, y vuelve otra pregunta.
+#[test]
+fn un_casi_no_enciende_piloto_y_vuelve_con_otra_pregunta() {
+    use nucleo::contenido::{Cuerpo, Dictamen};
+    let mut juego = con_reto(0, |reto| {
+        matches!(reto.cuerpo, Cuerpo::Compila { .. })
+            && matches!(reto.dictamen, Some(Dictamen::NoCompila { .. }))
+    });
+    let reto = reto_en_juego(&juego.vista()).unwrap();
+    let Accion::Responder {
+        respuesta: Respuesta::NoCompila { motivo, linea },
+        ..
+    } = contestar(&juego.catalogo, &juego.partida, true)
+    else {
+        panic!("la respuesta es que no compila");
+    };
+    let respuesta = Respuesta::NoCompila {
+        motivo: 1 - motivo,
+        linea,
+    };
+    let eventos = juego
+        .hacer(Accion::Responder {
+            reto: reto.clone(),
+            respuesta,
+            tiempo_ms: 1000,
+        })
+        .eventos;
+    assert_eq!(veredicto(&eventos[0]), Veredicto::Casi);
+    assert!(matches!(eventos[1..], [Evento::RuedaEnEspera { .. }]));
+    assert_eq!(ruedas(&juego.vista()).3, 0);
+    juego.contestar(true);
+    juego.contestar(true);
+    assert_ne!(reto_en_juego(&juego.vista()), Some(reto));
 }
 
 #[test]

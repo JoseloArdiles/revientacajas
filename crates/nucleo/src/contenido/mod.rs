@@ -23,5 +23,7 @@ pub use indice::{
     Caja, CajaId, ClaseCaja, Concepto, ConceptoId, Malentendido, Ranura, SeccionLibro,
 };
 pub use reto::{ArchivoExtra, CodigoMarcado, Marca, Nivel, Personaje, Pista, Plataforma};
-pub use reto::{Conocida, Cuerpo, Dictamen, Ejemplo, ErrorRustc, FilaTipos, Hueco, Linea, Modo};
-pub use reto::{PreguntaFicha, Prueba, Respuesta, Reto, RetoId, TipoPregunta, Vocabulario};
+pub use reto::{
+    Conocida, Cuerpo, Dictamen, Ejemplo, ErrorRustc, FilaTipos, Hueco, Linea, ModoRespuesta,
+};
+pub use reto::{PreguntaFicha, Prueba, Reto, RetoId, Salida, TipoPregunta, Vocabulario};

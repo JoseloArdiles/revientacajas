@@ -469,6 +469,35 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
         }
     }
 
+    // Al elegir entre fichas, la que no está entre las aceptadas está mal. Para poder decirlo hay que
+    // haber probado todas las combinaciones.
+    if let (Some(t), Some(codigo), Some(salida)) = (&f.hueco, &f.codigo, &salida_correcta)
+        && t.modo == ModoHueco::Fichas
+    {
+        for combinacion in combinaciones_de_fichas(t) {
+            let valores: Vec<&str> = combinacion.values().map(String::as_str).collect();
+            let Ok(programa) = codigo::sustituir(codigo, &combinacion) else {
+                continue;
+            };
+            let espera = if t.acepta(&combinacion) {
+                Espera::Correcta {
+                    salida: salida.clone(),
+                }
+            } else {
+                Espera::Incorrecta {
+                    salida_correcta: salida.clone(),
+                }
+            };
+            lista.push(nuevo(
+                nombres::fichas(&combinacion),
+                format!("[hueco].fichas «{}»", valores.join("», «")),
+                programa,
+                espera,
+                "esas fichas también funcionan: ponlas entre las aceptadas",
+            ));
+        }
+    }
+
     if let (Some(t), Some(codigo)) = (&f.ordenar, &canonico) {
         trabajos_ordenar(t, codigo, &salida_correcta, &nuevo, &incorrecta, &mut lista);
     }
@@ -646,6 +675,24 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
 
 /// Ordenar líneas (6.7.4 y 6.8.4): los órdenes libres tienen que funcionar; las trampas y los
 /// intercambios de líneas vecinas no declarados, fallar.
+/// Todas las maneras de poner una ficha en cada hueco (como mucho, 216).
+fn combinaciones_de_fichas(t: &Hueco) -> Vec<BTreeMap<String, String>> {
+    let mut lista = vec![BTreeMap::new()];
+    for hueco in &t.huecos {
+        lista = lista
+            .iter()
+            .flat_map(|puestas: &BTreeMap<String, String>| {
+                t.fichas.iter().map(|ficha| {
+                    let mut otra = puestas.clone();
+                    otra.insert(hueco.id.clone(), ficha.clone());
+                    otra
+                })
+            })
+            .collect();
+    }
+    lista
+}
+
 fn trabajos_ordenar(
     t: &Ordenar,
     codigo: &str,

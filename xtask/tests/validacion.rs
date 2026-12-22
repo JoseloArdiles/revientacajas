@@ -260,3 +260,74 @@ fn el_porque_sobra_en_un_reto_que_no_es_de_elegir() {
     let lista = mensajes(&con_porque);
     assert!(contiene(&lista, "[porque]: sobra"), "{lista:#?}");
 }
+
+/// Si faltaran los motivos cuando el programa compila, quien dijera «No compila» se quedaría sin
+/// segundo paso, y eso ya le diría la respuesta.
+#[test]
+fn compila_ofrece_siempre_los_dos_lados() {
+    let si_compila = BASE
+        .replace("resultado = \"no_compila\"", "resultado = \"compila\"")
+        .replace(
+            "errores = [{ codigo = \"E0382\", linea = 4 }]",
+            "salida = \"muelle 3 y muelle 3\"",
+        )
+        .replace(
+            "malentendido = \"mover-copia\"\nfeedback = \"Un `String` no se fotocopia.\"",
+            "correcta = true",
+        );
+    let lista = mensajes(&si_compila);
+    assert_eq!(lista.len(), 1, "{lista:#?}");
+    assert!(
+        contiene(&lista, "si compila, ningún motivo es correcto"),
+        "{lista:#?}"
+    );
+    let arreglado = si_compila.replace(
+        "correcto = true",
+        "malentendido = \"mover-borra-datos\"\nfeedback = \"No la entrega.\"",
+    );
+    assert!(
+        mensajes(&arreglado).is_empty(),
+        "{:#?}",
+        mensajes(&arreglado)
+    );
+    let (sin_motivos, salidas) = (
+        arreglado.split("[[compila.motivos]]").next().unwrap(),
+        arreglado.split_once("[[compila.salidas]]").unwrap().1,
+    );
+    let lista = mensajes(&format!("{sin_motivos}[[compila.salidas]]{salidas}"));
+    assert!(contiene(&lista, "van 3 o 4 motivos"), "{lista:#?}");
+}
+
+/// Dos programas pueden imprimir lo mismo y acabar de distinta manera.
+#[test]
+fn acabar_con_un_error_es_parte_de_la_salida() {
+    let predecir = |panico: &str| {
+        let principio = BASE.split("[verificacion]").next().unwrap();
+        format!(
+            r#"{principio}
+[verificacion]
+resultado = "panico"
+salida = "3"
+panico = {{ linea = 4, mensaje = "¡uy!" }}
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = "3"
+{panico}
+malentendido = "sigue-tras-el-error"
+feedback = "Se detiene en la línea 4."
+"#
+        )
+        .replace("tipo = \"compila\"", "tipo = \"predecir_salida\"")
+        .replace("¿Compila este programa?", "¿Qué imprime?")
+    };
+    let lista = mensajes(&predecir(""));
+    assert!(!contiene(&lista, "es la salida real"), "{lista:#?}");
+    let lista = mensajes(&predecir("panico = true"));
+    assert!(
+        contiene(&lista, "es la salida real («3» y se detiene con un error)"),
+        "{lista:#?}"
+    );
+}

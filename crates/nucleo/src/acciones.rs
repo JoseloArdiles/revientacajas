@@ -12,7 +12,8 @@ use serde::{Deserialize, Serialize};
 use crate::clasico::Intento;
 #[cfg(feature = "superficie-completa")]
 use crate::contenido::ConceptoId;
-use crate::contenido::{CajaId, Parada, Respuesta, RetoId};
+use crate::contenido::{CajaId, Parada, RetoId};
+use crate::evaluar::{Explicacion, Respuesta};
 use crate::perfil::{Dificultad, Perfil};
 use crate::vista::VistaPartida;
 
@@ -96,12 +97,11 @@ pub enum AjusteDeJuego {
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(tag = "tipo")]
 pub enum Evento {
-    /// Siempre llega, se acierte o no: la explicación del Escribano.
+    /// Siempre llega, se acierte o no: la corrección y la explicación del Escribano.
     ExplicacionLista {
         reto: RetoId,
-        correcta: bool,
-        respuesta_correcta: Respuesta,
-        explicacion: String,
+        /// En una caja (`Box`) porque pesa mucho más que los demás eventos. En JSON no se nota.
+        explicacion: Box<Explicacion>,
     },
     /// Una rueda quedó alineada (acierto). `rueda` dice cuál y `alineadas`, cuántas van: no
     /// coinciden si alguna está en espera.

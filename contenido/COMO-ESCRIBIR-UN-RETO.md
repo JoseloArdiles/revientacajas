@@ -102,9 +102,10 @@ un aviso (`unused_variables`, por ejemplo), o arreglas el código o lo declaras 
 
 ### 5. La tabla del tipo
 
-Para «¿Compila?» (`tipo = "compila"`), si el programa **no** compila: 3 o 4 motivos en lenguaje
-llano, uno con `correcto = true` y los demás con su `malentendido` y su `feedback`. Y siempre 2 o 3
-salidas, lo que se ofrece a quien contesta «Compila»:
+Para «¿Compila?» (`tipo = "compila"`) van siempre los dos lados, compile o no: 3 o 4 motivos en
+lenguaje llano, lo que se ofrece a quien contesta «No compila», y 2 o 3 salidas, lo que se ofrece a
+quien contesta «Compila». Si faltara un lado, el hueco delataría la respuesta. Aquí, con un programa
+que no compila:
 
 ```toml
 [compila]
@@ -126,7 +127,10 @@ malentendido = "otro-malentendido"
 feedback = "..."
 ```
 
-Si compila, una de las salidas lleva `correcta = true` y es la real.
+Si compila, al revés: una de las salidas lleva `correcta = true` y es la real, y ninguno de los
+motivos es `correcto`: todos llevan su `malentendido` y su `feedback`. Si un programa imprime algo y
+después se detiene con un error, su salida lleva además `panico = true`; vale también para las
+salidas de «¿Qué imprime?».
 
 **Cada malentendido tiene que existir** en `contenido/malentendidos.toml`. Busca primero si ya está el
 que necesitas: lo normal es que varios retos compartan el mismo. Si no está, añádelo al final:
@@ -169,6 +173,14 @@ razones = [
 
 En modo `escribir` no hay candidatas ni `[porque]`; puedes añadir `[[predecir_salida.conocidas]]`
 con salidas equivocadas típicas y su `feedback`.
+
+Para «rellenar el hueco» (`tipo = "hueco"`), las respuestas se comparan por fichas y no letra a
+letra: `n*3` y `n * 3` son la misma, y basta con listar una. En modo `fichas`, `--verificar` prueba
+todas las combinaciones, así que si una ficha que no está entre las aceptadas también funciona, te lo
+dice.
+
+Para «leer la ficha» (`tipo = "leer_ficha"`) solo se dice qué se pregunta: las opciones salen del
+mensaje real de `rustc`.
 
 ### 6. Validar y verificar
 
