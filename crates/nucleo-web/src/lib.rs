@@ -74,7 +74,7 @@ impl Motor {
 
     /// La única puerta para cambiar la partida. `ahora`: minutos locales desde una época fija.
     pub fn despachar(&mut self, accion: Ts<Accion>, ahora: u32) -> Result<Ts<Resultado>, JsError> {
-        let accion: Accion = accion.to_rust()?;
+        let accion: Accion = nucleo::json::leer(&en_texto(&accion.into())?)?;
         let resultado = self.partida.despachar(&self.catalogo, accion, ahora)?;
         Ok(resultado.into_ts()?)
     }
@@ -108,6 +108,14 @@ impl Motor {
             memoria::preparar(guion, ancho).map_err(|e| JsError::new(&format!("{id}: {e}")))?;
         Ok(resuelto.into_ts()?)
     }
+}
+
+/// Un valor de JavaScript en JSON. Lo que llega se lee con el lector del núcleo, el mismo que lee el
+/// contenido: así no hace falta otro solo para esto (plan 6.12.1).
+fn en_texto(valor: &JsValue) -> Result<String, JsError> {
+    js_sys::JSON::stringify(valor)
+        .map(String::from)
+        .map_err(|_| JsError::new("la acción no se puede pasar a JSON"))
 }
 
 /// La versión del núcleo, para comprobar desde la interfaz qué WASM se ha cargado.

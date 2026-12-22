@@ -70,12 +70,12 @@ test('se responde con lo que ofrece la vista, y lo que no encaja se dice en espa
 	const responder = (respuesta: Respuesta) =>
 		motor.despachar({ tipo: 'Responder', reto: reto!.id, respuesta, tiempo_ms: 0 }, 600);
 	const antes = motor.exportar();
-	expect(() => responder({ tipo: 'NoCompila', motivo: 9, linea: undefined })).toThrow(/respuesta/);
+	expect(() => responder({ tipo: 'NoCompila', motivo: 9, linea: null })).toThrow(/respuesta/);
 	expect(() => responder({ tipo: 'Huecos', valores: ['mut'] })).toThrow(/respuesta/);
 	expect(motor.exportar()).toBe(antes);
 
 	const motivo = motivos.findIndex((m) => m.startsWith('Hay dos pases de obra'));
-	const { eventos } = responder({ tipo: 'NoCompila', motivo, linea: undefined });
+	const { eventos } = responder({ tipo: 'NoCompila', motivo, linea: null });
 	expect(eventos[0]).toMatchObject({
 		tipo: 'ExplicacionLista',
 		explicacion: { veredicto: 'Abierta', soluciones: [{ respuesta: { motivo } }] }

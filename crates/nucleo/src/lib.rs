@@ -49,6 +49,7 @@ pub mod contenido;
 mod error;
 pub mod evaluar;
 mod fichas;
+pub mod json;
 mod partida;
 mod perfil;
 mod ruedas;

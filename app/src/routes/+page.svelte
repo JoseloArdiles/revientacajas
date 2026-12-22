@@ -44,7 +44,7 @@
 		if (!lado || segundo === undefined) return undefined;
 		return lado === 'Compila'
 			? { tipo: 'Compila', salida: segundo }
-			: { tipo: 'NoCompila', motivo: segundo, linea: undefined };
+			: { tipo: 'NoCompila', motivo: segundo, linea: null };
 	});
 	const explicacion = $derived(
 		eventos.find((e) => e.tipo === 'ExplicacionLista')?.explicacion

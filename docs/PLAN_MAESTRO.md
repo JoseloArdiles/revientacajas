@@ -15664,6 +15664,21 @@ CC BY 4.0 explícita y entrega de las pistas y proyectos.
 | Módulo de datos de uso [usuario U04] | ≤ 8 KB con brotli; solo se carga si la compilación lo trae y la partida comparte, nunca en la primera pantalla (no cuenta en los 490 KB) [propuesta] |
 | Lote de datos de uso [usuario U04] | ≤ 100 hechos y ≤ 48 KiB (49 152 bytes), para caber en el envío al cerrar la pestaña (6.11.6) [propuesta] |
 
+**Cómo se lee JSON sin engordar el WASM** [medido, 22-12-2026]. `serde_json::from_str::<T>` copia el lector
+entero dentro del código de cada tipo, y hay casi cien. `nucleo::json` lee en dos pasos: el texto pasa a un
+`Value`, que se compila una vez, y cada tipo coge de ahí sus campos con un lector mínimo.
+
+| Paso | Con la superficie completa |
+|---|---|
+| Al terminar NR04 | 188,4 KB |
+| La frontera va como texto JSON, sin `serde-wasm-bindgen` | 178,8 |
+| El lector propio, para el contenido, la partida y las acciones | 165,5 |
+| Los `enum` con etiqueta se leen sin copiar antes el objeto entero (`con_etiqueta!`) | 145,8 |
+| Sin números con decimales, que ningún dato usa | 145,7 |
+
+Dos consecuencias: los `enum` de la frontera se declaran dentro de `con_etiqueta!` y solo se leen con
+`nucleo::json::leer`; y un `Option` vacío llega a TypeScript como `null`, no como `undefined`.
+
 El canon sube el instalador de los 35 MB que fijaba la arquitectura a 60 MB porque la sección de
 arte midió unos 27 MB solo de recursos: así el juego funciona **sin conexión desde la instalación**,
 que es la razón de ser del escritorio y del taller local. Si el programa pasa de 25 MB, se prueba
@@ -16037,7 +16052,7 @@ una propuesta y pendiente de confirmar al instalar.
 | `ra-ap-rustc_lexer` | **=0.190.0** (exacta: no promete estabilidad) | `nucleo` | El *lexer* real de `rustc` para comparar respuestas por fichas. Se importa con otro nombre: `rustc_lexer = { package = "ra-ap-rustc_lexer", version = "=0.190.0" }`. Ya existe la 0.191.0; se sigue en la fijada [verificado en S1] | V |
 | `wasm-bindgen` y `wasm-bindgen-cli` | **=0.2.130** (tienen que coincidir) | `nucleo-web` | Exportar el núcleo a JavaScript | V |
 | `tsify` | 0.5.8 (reserva: `ts-rs` 12.0.1) | `nucleo-web` | Tipos TypeScript generados desde Rust. En la frontera se usa `Ts<T>` y no `into_wasm_abi` ni `from_wasm_abi`, desaconsejados en la 0.5.8: si la conversión falla, pierden memoria del WASM; con `Ts<T>` el error llega como un `Result` normal [verificado en S1] | V |
-| `serde-wasm-bindgen` | 0.6.5 | `nucleo-web` | Pasar datos sin JSON intermedio | V |
+| `js-sys` | 0.3.107 | `nucleo-web` | `JSON.stringify` de lo que llega. Lo que cruza la frontera va como texto JSON, y lo lee el mismo lector que el contenido (6.12.1). Sustituye a `serde-wasm-bindgen`, que era un segundo lector entero: 10 KB menos | V |
 | `console_error_panic_hook` | 0.1.7 | `nucleo-web` | Pánicos legibles en la consola | P |
 | `toml`, `pulldown-cmark`, `schemars` | 1.2.3, 0.13.6, 1.2.3 | `xtask` | Leer el contenido, el Markdown del plan del Jefe y generar el esquema JSON (del borrador 7, el que mejor entiende Taplo; `schemars` genera el 2020-12 si no se le dice nada) [verificado en S5] | V, P, V |
 | `syn` | 3.0.10 | `taller` (nativo) | Comprobaciones de estructura del código del jugador y arnés de sus `#[test]` (6.10.4). Sin las *features* por defecto y con `features = ["full", "parsing"]`, más `proc-macro2` 1.0.107 con `span-locations` para tener bytes, líneas y columnas. Después de leer cada código hay que llamar a `proc_macro2::extra::invalidate_current_thread_spans()`: si no, guarda una copia de cada uno mientras la app esté abierta [verificado en S10] | V |
@@ -22128,7 +22143,7 @@ La CI falla si se superan (`cargo xtask presupuesto` y `size-limit`). Son los de
 | Recurso | Cuándo se carga | Presupuesto (brotli) |
 |---|---|---|
 | Interfaz inicial (Svelte, rutas, tema) | Al abrir | ≤ 100 KB |
-| `nucleo_web_bg.wasm` (incluye el *lexer* de `rustc` y `memoria`) | Durante la portada (precarga) | ≤ 200 KB (hoy, 181,5; 188,4 con la superficie completa [medido en NR04]. Eran 154,2 y 161,5 en NR02 y 116,6 y 132,4 en S3: lo que crece es sobre todo leer y escribir datos, porque `serde` genera código aparte para cada tipo. **Queda poco margen**: antes de NR05 y NR06 hay que adelgazarlo (6.15, punto 21). Los nombres de las funciones, que solo sirven para depurar y pesaban más de 30 KB, ya no van en publicación) |
+| `nucleo_web_bg.wasm` (incluye el *lexer* de `rustc` y `memoria`) | Durante la portada (precarga) | ≤ 200 KB (hoy, 143,3; 145,7 con la superficie completa. Tras NR04 eran 181,5 y 188,4: lo que crece es sobre todo leer datos, porque `serde` genera código aparte para cada tipo. Se adelgazó con un lector de JSON propio, abajo. Los nombres de las funciones, que solo sirven para depurar y pesaban más de 30 KB, ya no van en publicación) |
 | Fuentes al abrir: Archivo y Besley (subconjunto latino; `woff2`, que ya viene comprimido) | Al abrir | ≤ 90 KB (82,8 sin cursivas [medido en S11]) |
 | Fuentes diferidas: Recursive / Atkinson | Al mostrar el primer código / al activar la lectura fácil | ≤ 40 KB (39,0 recortada, 5.4.3 [medido en S11]) / ≤ 30 KB |
 | Fuente diferida: notas a lápiz (Recursive, `t-lapiz`) [usuario rev. 1.7] | Con la primera lámina que tenga notas | ≤ 25 KB [propuesta] (unos 22 [medido en S11]) |
@@ -22390,12 +22405,10 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     Use HTTPS» de la zona se aplique también a la ruta y al dominio personalizado del Worker; y que
     el certificado avanzado que crea el dominio personalizado no tenga coste en el plan gratuito.
 
-**Lo que deja abierto NR04:**
+**Lo que dejó abierto NR04:**
 
-21. **Adelgazar el WASM antes de NR05 y NR06.** Con la superficie completa pesa 188,4 de los 200 KB, y NR04
-    solo ha sumado 27. Lo que más ocupa es el código con el que `serde` lee cada tipo: unos 420 de los
-    956 KB sin comprimir [medido]. Dos caminos por probar: que los tipos del contenido compartan forma, y
-    leer el JSON de un distrito con menos tipos intermedios. Si no basta, hay que revisar el presupuesto.
+21. **Cerrado**: el WASM se adelgazó antes de NR05 y NR06, de 188,4 a 145,7 KB con la superficie completa
+    (6.12.1).
 22. En T02 de nivel 2, después de marcar la casilla del pánico, el diseño pide elegir también su mensaje
     (5.6). El núcleo ya corrige la casilla, pero el contenido todavía no tiene dónde poner los mensajes
     equivocados. Va con la pantalla de T02 (AP08).

@@ -12,6 +12,7 @@ use serde::{Deserialize, Serialize};
 
 use super::indice::ConceptoId;
 use crate::evaluar::misma_salida;
+use crate::json::con_etiqueta;
 
 /// El identificador de un reto, por ejemplo `"R06.51"`. Los de las cajas del distrito son `"J05"`
 /// (el de escribir) y `"J05m"` (el montaje).
@@ -164,29 +165,30 @@ pub struct ArchivoExtra {
 // Lo que dijo rustc
 // ---------------------------------------------------------------------------------------------
 
-/// Lo que pasó de verdad al compilar y ejecutar un programa. Lo calcula `cargo xtask contenido
-/// --verificar` con el `rustc` real, no quien escribe el reto.
-///
-/// Llega a la interfaz en la explicación, después de responder: antes delataría la respuesta.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
-#[serde(tag = "tipo")]
-pub enum Dictamen {
-    Compila {
-        salida: String,
-    },
-    NoCompila {
-        errores: Vec<ErrorRustc>,
-    },
-    /// Compila, pero entra en pánico al ejecutarse.
-    Panico {
-        linea: u32,
-        mensaje: String,
-        /// Lo que llegó a imprimir antes.
-        salida: String,
-    },
-    /// Compila, pero no llega a terminar: un bucle sin fin, por ejemplo.
-    NoTermina,
+con_etiqueta! {
+    "Dictamen"
+    /// Lo que pasó de verdad al compilar y ejecutar un programa. Lo calcula `cargo xtask contenido
+    /// --verificar` con el `rustc` real, no quien escribe el reto.
+    ///
+    /// Llega a la interfaz en la explicación, después de responder: antes delataría la respuesta.
+    #[derive(Debug, Clone, PartialEq, Eq)]
+    pub enum Dictamen {
+        Compila {
+            salida: String,
+        },
+        NoCompila {
+            errores: Vec<ErrorRustc>,
+        },
+        /// Compila, pero entra en pánico al ejecutarse.
+        Panico {
+            linea: u32,
+            mensaje: String,
+            /// Lo que llegó a imprimir antes.
+            salida: String,
+        },
+        /// Compila, pero no llega a terminar: un bucle sin fin, por ejemplo.
+        NoTermina,
+    }
 }
 
 /// Un error del compilador.

@@ -16,6 +16,7 @@ use serde::{Deserialize, Serialize};
 use crate::baraja::Baraja;
 use crate::contenido::{Conocida, Cuerpo, Dictamen, ErrorRustc, ModoRespuesta, Reto, Salida};
 use crate::error::ErrorNucleo;
+use crate::json::con_etiqueta;
 
 mod hueco;
 pub(crate) mod ofrecer;
@@ -25,37 +26,38 @@ mod salida;
 
 pub use salida::{LineaComparada, Trozo, comparar_salidas, misma_salida, normalizar_salida};
 
-/// Lo que responde quien juega. Cada tipo de reto tiene su forma.
-///
-/// Los índices empiezan en 0 y siguen el orden **en que se ven** las opciones, que están barajadas.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
-#[serde(tag = "tipo")]
-pub enum Respuesta {
-    /// Una opción: opción múltiple (T01) o la salida del programa al elegir (T02).
-    Opcion { indice: u8 },
-    /// Todas las que valen: opción múltiple con varias correctas (T01).
-    Opciones { indices: Vec<u8> },
-    /// La salida del programa, escrita (T02).
-    Texto {
-        texto: String,
-        /// «Y se detiene con un error».
-        panico: bool,
-    },
-    /// «Compila» (T03) y esto es lo que pasa al ejecutarlo.
-    Compila { salida: u8 },
-    /// «No compila» (T03), por qué y, si se pide, en qué línea.
-    NoCompila { motivo: u8, linea: Option<u32> },
-    /// Lo que va en cada hueco (T04).
-    Huecos { valores: Vec<String> },
-    /// Las líneas elegidas, de arriba abajo (T05). Las fijas no se mandan.
-    Orden { lineas: Vec<u8> },
-    /// El tipo de cada fila (T07).
-    Tipos { por_fila: Vec<String> },
-    /// La opción elegida en cada pregunta sobre la ficha del Escribano (T11).
-    Preguntas { por_pregunta: Vec<u8> },
-    /// Las líneas señaladas, numeradas desde 1 (T12).
-    Lineas { lineas: Vec<u32> },
+con_etiqueta! {
+    "Respuesta"
+    /// Lo que responde quien juega. Cada tipo de reto tiene su forma.
+    ///
+    /// Los índices empiezan en 0 y siguen el orden **en que se ven** las opciones, que están barajadas.
+    #[derive(Debug, Clone, PartialEq, Eq)]
+    pub enum Respuesta {
+        /// Una opción: opción múltiple (T01) o la salida del programa al elegir (T02).
+        Opcion { indice: u8 },
+        /// Todas las que valen: opción múltiple con varias correctas (T01).
+        Opciones { indices: Vec<u8> },
+        /// La salida del programa, escrita (T02).
+        Texto {
+            texto: String,
+            /// «Y se detiene con un error».
+            panico: bool,
+        },
+        /// «Compila» (T03) y esto es lo que pasa al ejecutarlo.
+        Compila { salida: u8 },
+        /// «No compila» (T03), por qué y, si se pide, en qué línea.
+        NoCompila { motivo: u8, linea: Option<u32> },
+        /// Lo que va en cada hueco (T04).
+        Huecos { valores: Vec<String> },
+        /// Las líneas elegidas, de arriba abajo (T05). Las fijas no se mandan.
+        Orden { lineas: Vec<u8> },
+        /// El tipo de cada fila (T07).
+        Tipos { por_fila: Vec<String> },
+        /// La opción elegida en cada pregunta sobre la ficha del Escribano (T11).
+        Preguntas { por_pregunta: Vec<u8> },
+        /// Las líneas señaladas, numeradas desde 1 (T12).
+        Lineas { lineas: Vec<u32> },
+    }
 }
 
 /// Cómo ha ido.

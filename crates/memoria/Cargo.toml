@@ -21,7 +21,7 @@ serde.workspace = true
 # para comprobar que cada variable que nombra un paso aparece de verdad en su línea de código.
 rustc_lexer = { package = "ra-ap-rustc_lexer", version = "=0.190.0" }
 toml = { version = "1.2.3", optional = true }
-tsify = { version = "0.5.8", default-features = false, features = ["js"], optional = true }
+tsify = { version = "0.5.8", default-features = false, features = ["json"], optional = true }
 wasm-bindgen = { version = "=0.2.130", optional = true }
 
 [dev-dependencies]

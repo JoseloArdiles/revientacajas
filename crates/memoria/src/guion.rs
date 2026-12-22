@@ -43,7 +43,8 @@ pub struct LineaSinPaso {
 
 /// Lo que el autor declara que pasa al compilar el programa.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(tag = "tipo", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[cfg_attr(feature = "toml", serde(tag = "tipo"))]
 pub enum ResultadoDeclarado {
     /// Compila. `salida`: lo que imprime, si el autor la escribe.
     Compila {
@@ -140,7 +141,8 @@ impl Valor {
 /// `soltar_ficha`, y los argumentos de `entrar`) dan «operación desconocida» al leer el guion: el
 /// motor no improvisa (garantía 10 de 6.9.8).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+#[cfg_attr(feature = "toml", serde(tag = "op"))]
 pub enum Op {
     /// Pone una bandeja nueva encima del mostrador: empieza una función.
     Entrar { funcion: String },

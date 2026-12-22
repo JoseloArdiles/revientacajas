@@ -14,82 +14,85 @@ use crate::clasico::Intento;
 use crate::contenido::ConceptoId;
 use crate::contenido::{CajaId, Parada, RetoId};
 use crate::evaluar::{Explicacion, Respuesta};
+use crate::json::con_etiqueta;
 use crate::perfil::{Dificultad, Perfil};
 use crate::vista::VistaPartida;
 
-/// Lo que la interfaz le pide al núcleo.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
-#[serde(tag = "tipo")]
-pub enum Accion {
-    /// Ponerse delante de una caja. Si estaba a medias, sigue donde se dejó; si ya se abrió (o en la
-    /// taquilla saltó la alarma), empieza de nuevo.
-    EmpezarCaja { parada: Parada, caja: CajaId },
-    /// Quien juega probó una combinación en una rueda: su respuesta al reto.
-    Responder {
-        reto: RetoId,
-        respuesta: Respuesta,
-        tiempo_ms: u32,
-    },
-    /// Pulsó «No lo sé todavía».
-    NoLoSe { reto: RetoId },
-    /// Probó una combinación en la taquilla de la estación. Llega tal como se tecleó: leerla y
-    /// decir qué le falta es cosa del núcleo.
-    ProbarCombinacion { caja: CajaId, combinacion: String },
-    /// Alias, trato, silueta y pañuelo (P03 y Ajustes).
-    CambiarPerfil { perfil: Perfil },
-    /// Un ajuste que cambia las reglas. Los de presentación son de la interfaz (plan 6.5.5).
-    CambiarAjusteDeJuego { ajuste: AjusteDeJuego },
+con_etiqueta! {
+    "Accion"
+    /// Lo que la interfaz le pide al núcleo.
+    #[derive(Debug, Clone, PartialEq)]
+    pub enum Accion {
+        /// Ponerse delante de una caja. Si estaba a medias, sigue donde se dejó; si ya se abrió (o en la
+        /// taquilla saltó la alarma), empieza de nuevo.
+        EmpezarCaja { parada: Parada, caja: CajaId },
+        /// Quien juega probó una combinación en una rueda: su respuesta al reto.
+        Responder {
+            reto: RetoId,
+            respuesta: Respuesta,
+            tiempo_ms: u32,
+        },
+        /// Pulsó «No lo sé todavía».
+        NoLoSe { reto: RetoId },
+        /// Probó una combinación en la taquilla de la estación. Llega tal como se tecleó: leerla y
+        /// decir qué le falta es cosa del núcleo.
+        ProbarCombinacion { caja: CajaId, combinacion: String },
+        /// Alias, trato, silueta y pañuelo (P03 y Ajustes).
+        CambiarPerfil { perfil: Perfil },
+        /// Un ajuste que cambia las reglas. Los de presentación son de la interfaz (plan 6.5.5).
+        CambiarAjusteDeJuego { ajuste: AjusteDeJuego },
 
-    // El resto de la lista completa (sistemas §10.5). Solo entran con la *feature*
-    // `superficie-completa`, que sirve para medir cuánto pesará el WASM en H2 (plan 6.12.1).
-    #[cfg(feature = "superficie-completa")]
-    ResponderPorque { reto: RetoId, razon: u8 },
-    #[cfg(feature = "superficie-completa")]
-    PedirPista { reto: RetoId },
-    #[cfg(feature = "superficie-completa")]
-    PonerSilenciador { caja: CajaId },
-    #[cfg(feature = "superficie-completa")]
-    BajarMarcha { caja: CajaId, aceptar: bool },
-    #[cfg(feature = "superficie-completa")]
-    JugadaMinijuego {
-        reto: RetoId,
-        jugada: completa::Jugada,
-    },
-    #[cfg(feature = "superficie-completa")]
-    RegistrarTaller {
-        reto: RetoId,
-        informe: completa::InformeTaller,
-    },
-    #[cfg(feature = "superficie-completa")]
-    EmpezarRepaso { filtro: completa::FiltroRepaso },
-    #[cfg(feature = "superficie-completa")]
-    Comprar { cosmetico: completa::CosmeticoId },
-    #[cfg(feature = "superficie-completa")]
-    RegistrarLectura { lectura: completa::Lectura },
+        // El resto de la lista completa (sistemas §10.5). Solo entran con la *feature*
+        // `superficie-completa`, que sirve para medir cuánto pesará el WASM en H2 (plan 6.12.1).
+        #[cfg(feature = "superficie-completa")]
+        ResponderPorque { reto: RetoId, razon: u8 },
+        #[cfg(feature = "superficie-completa")]
+        PedirPista { reto: RetoId },
+        #[cfg(feature = "superficie-completa")]
+        PonerSilenciador { caja: CajaId },
+        #[cfg(feature = "superficie-completa")]
+        BajarMarcha { caja: CajaId, aceptar: bool },
+        #[cfg(feature = "superficie-completa")]
+        JugadaMinijuego {
+            reto: RetoId,
+            jugada: completa::Jugada,
+        },
+        #[cfg(feature = "superficie-completa")]
+        RegistrarTaller {
+            reto: RetoId,
+            informe: completa::InformeTaller,
+        },
+        #[cfg(feature = "superficie-completa")]
+        EmpezarRepaso { filtro: completa::FiltroRepaso },
+        #[cfg(feature = "superficie-completa")]
+        Comprar { cosmetico: completa::CosmeticoId },
+        #[cfg(feature = "superficie-completa")]
+        RegistrarLectura { lectura: completa::Lectura },
+    }
 }
 
-/// Los ajustes de juego que se pueden cambiar. De momento, el que se elige en P03.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
-#[serde(tag = "tipo")]
-pub enum AjusteDeJuego {
-    Dificultad {
-        valor: Dificultad,
-    },
+con_etiqueta! {
+    "AjusteDeJuego"
+    /// Los ajustes de juego que se pueden cambiar. De momento, el que se elige en P03.
+    #[derive(Debug, Clone, PartialEq)]
+    pub enum AjusteDeJuego {
+        Dificultad {
+            valor: Dificultad,
+        },
 
-    #[cfg(feature = "superficie-completa")]
-    PreguntarSeguridad {
-        activo: bool,
-    },
-    #[cfg(feature = "superficie-completa")]
-    ConsejosFerro {
-        activo: bool,
-    },
-    #[cfg(feature = "superficie-completa")]
-    AvisoRepaso {
-        activo: bool,
-    },
+        #[cfg(feature = "superficie-completa")]
+        PreguntarSeguridad {
+            activo: bool,
+        },
+        #[cfg(feature = "superficie-completa")]
+        ConsejosFerro {
+            activo: bool,
+        },
+        #[cfg(feature = "superficie-completa")]
+        AvisoRepaso {
+            activo: bool,
+        },
+    }
 }
 
 /// Lo que el núcleo cuenta que ha pasado, en orden. Las ruedas se numeran desde 1, como se leen.
@@ -169,6 +172,7 @@ pub mod completa {
     use serde::{Deserialize, Serialize};
 
     use crate::contenido::{ConceptoId, Parada};
+    use crate::json::con_etiqueta;
 
     macro_rules! id {
         ($($nombre:ident),*) => {$(
@@ -180,13 +184,14 @@ pub mod completa {
     }
     id!(LogroId, CosmeticoId);
 
-    #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-    #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
-    #[serde(tag = "tipo")]
-    pub enum Jugada {
-        Mover { pieza: u8, destino: u8 },
-        Soltar { pieza: u8 },
-        Elegir { opcion: u8 },
+    con_etiqueta! {
+        "Jugada"
+        #[derive(Debug, Clone, PartialEq)]
+        pub enum Jugada {
+            Mover { pieza: u8, destino: u8 },
+            Soltar { pieza: u8 },
+            Elegir { opcion: u8 },
+        }
     }
 
     #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -199,23 +204,25 @@ pub mod completa {
         pub salida: String,
     }
 
-    #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-    #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
-    #[serde(tag = "tipo")]
-    pub enum FiltroRepaso {
-        Todo,
-        Parada { parada: Parada },
-        Llave { concepto: ConceptoId },
+    con_etiqueta! {
+        "FiltroRepaso"
+        #[derive(Debug, Clone, PartialEq)]
+        pub enum FiltroRepaso {
+            Todo,
+            Parada { parada: Parada },
+            Llave { concepto: ConceptoId },
+        }
     }
 
-    #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-    #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
-    #[serde(tag = "tipo")]
-    pub enum Lectura {
-        FichaEscribano { codigo: String },
-        Lamina { guion: String, pasos: u8 },
-        Libro { capitulo: String },
-        PlanDelJefe { parada: Parada },
+    con_etiqueta! {
+        "Lectura"
+        #[derive(Debug, Clone, PartialEq)]
+        pub enum Lectura {
+            FichaEscribano { codigo: String },
+            Lamina { guion: String, pasos: u8 },
+            Libro { capitulo: String },
+            PlanDelJefe { parada: Parada },
+        }
     }
 
     #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

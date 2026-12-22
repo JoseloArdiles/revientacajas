@@ -474,12 +474,11 @@ impl Partida {
         }
         let danada = |detalle: String| ErrorNucleo::PartidaDanada(detalle);
         // Primero la versión: el resto de una partida más nueva puede tener otra forma.
-        let SoloVersion { version } =
-            serde_json::from_str(json).map_err(|e| danada(e.to_string()))?;
+        let SoloVersion { version } = crate::json::leer(json).map_err(|e| danada(e.to_string()))?;
         if version > VERSION_PARTIDA {
             return Err(ErrorNucleo::PartidaDeOtraVersion { version });
         }
-        let partida: Partida = serde_json::from_str(json).map_err(|e| danada(e.to_string()))?;
+        let partida: Partida = crate::json::leer(json).map_err(|e| danada(e.to_string()))?;
         if version != VERSION_PARTIDA {
             return Err(danada(format!("no existe la versión {version}")));
         }

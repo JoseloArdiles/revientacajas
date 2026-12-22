@@ -343,7 +343,7 @@ fn segundo_paso([motivos, salidas]: [[(&str, Option<String>); 3]; 2]) -> Cuerpo 
 }
 
 fn leer<T: DeserializeOwned>(json: &str) -> Result<T, ErrorNucleo> {
-    serde_json::from_str(json).map_err(|e| ErrorNucleo::ContenidoInvalido(e.to_string()))
+    crate::json::leer(json).map_err(|e| ErrorNucleo::ContenidoInvalido(e.to_string()))
 }
 
 fn comprobar_version(version: u32) -> Result<(), String> {
