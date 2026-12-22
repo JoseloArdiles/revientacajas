@@ -1,4 +1,6 @@
 # Comprobaciones automáticas de cada pull request y de cada cambio en main (plan maestro 6.11.4).
+# Las acciones van fijadas por SHA, con su versión en el comentario; Dependabot las actualiza
+# (.github/dependabot.yml). La comprobación de archivos sensibles está en sensibles.yml.
 name: CI
 
 on:
@@ -21,7 +23,9 @@ jobs:
     name: Rust (juego de terminal, etapas y núcleo)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: El juego de terminal y las etapas no cambian (src/ y examples/ iguales que en clasico-v0.1.0)
         # Criterio 5 de H0 (plan maestro 7.4.2). Solo hace falta el árbol de la etiqueta, no su historia.
         run: |
@@ -32,7 +36,7 @@ jobs:
         run: |
           rustup toolchain install
           rustup component add rustfmt
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: El juego de terminal sigue compilando con cargo build en la raíz
         run: cargo build --locked
       - name: Las 14 etapas siguen compilando
@@ -53,12 +57,14 @@ jobs:
     needs: rust
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Instalar Rust (versión de rust-toolchain.toml) y rustfmt
         run: |
           rustup toolchain install
           rustup component add rustfmt
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: El esquema JSON está al día (cargo xtask esquema)
         run: |
           cargo xtask esquema
@@ -72,12 +78,14 @@ jobs:
     name: Láminas (motor de memoria y triple coherencia con rustc)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Instalar Rust (versión de rust-toolchain.toml), rustfmt y clippy
         run: |
           rustup toolchain install
           rustup component add rustfmt clippy
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Formato de los crates de S3 (memoria, nucleo-web y taller)
         run: cargo fmt -p memoria -p nucleo-web -p taller --check
       - name: Clippy sin avisos en los crates de S3
@@ -89,10 +97,12 @@ jobs:
     name: Taller en Windows (Job Object y criterios de S2)
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Instalar Rust (versión de rust-toolchain.toml)
         run: rustup toolchain install
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Pruebas del taller
         run: cargo test --locked -p taller -- --nocapture
 
@@ -100,15 +110,17 @@ jobs:
     name: Web (WASM, tipos y SvelteKit)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Instalar Rust (versión de rust-toolchain.toml)
         run: rustup toolchain install
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Instalar wasm-bindgen-cli 0.2.130 (la misma versión que el crate)
-        uses: taiki-e/install-action@v2
+        uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
         with:
           tool: wasm-bindgen@0.2.130
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -159,7 +171,7 @@ jobs:
           WRANGLER_SEND_METRICS: "false"
       - name: Guardar las trazas de Playwright si algo falla
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-trazas
           path: app/test-results/
@@ -173,17 +185,19 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Instalar Rust (versión de rust-toolchain.toml, con wasm32-wasip1 para el taller) y rustfmt
         run: |
           rustup toolchain install
           rustup component add rustfmt
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Instalar wasm-bindgen-cli 0.2.130 (la misma versión que el crate)
-        uses: taiki-e/install-action@v2
+        uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
         with:
           tool: wasm-bindgen@0.2.130
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -223,7 +237,7 @@ jobs:
           REVIENTACAJAS_EFECTOS_DEL_SISTEMA: "1"
       - name: Guardar las trazas de Playwright si algo falla
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: escritorio-trazas
           path: app/test-results/escritorio/
@@ -245,7 +259,9 @@ jobs:
       REVIENTACAJAS_CONTENEDOR: "1"
       REVIENTACAJAS_VISUAL_EXACTO: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Compilador de C para los build scripts de Rust (la imagen no lo trae)
         run: |
           apt-get update
@@ -256,9 +272,9 @@ jobs:
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
       - name: Instalar Rust (versión de rust-toolchain.toml)
         run: rustup toolchain install
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Instalar wasm-bindgen-cli 0.2.130 (la misma versión que el crate)
-        uses: taiki-e/install-action@v2
+        uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
         with:
           tool: wasm-bindgen@0.2.130
       - name: WASM del núcleo (el de desarrollo basta para las capturas)
@@ -271,7 +287,7 @@ jobs:
         working-directory: app
       - name: Guardar las capturas y las diferencias si algo falla
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: regresion-visual
           path: app/test-results/visual/
@@ -286,9 +302,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: ¿Cambia algo de los datos de uso?
         id: cambios
         env:
@@ -306,7 +323,7 @@ jobs:
         run: |
           rustup toolchain install
           rustup component add rustfmt clippy
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         if: steps.cambios.outputs.datos == 'si'
       - name: Formato y clippy de datos-uso y del Worker (este, a wasm32)
         if: steps.cambios.outputs.datos == 'si'
@@ -322,7 +339,7 @@ jobs:
         run: cargo test --locked -p servicio-datos
       - name: Instalar wasm-bindgen-cli 0.2.130 (la misma versión que nucleo-web y worker)
         if: steps.cambios.outputs.datos == 'si'
-        uses: taiki-e/install-action@v2
+        uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
         with:
           tool: wasm-bindgen@0.2.130
       - name: worker-build 0.9.0 (fijado; compila el Worker sin descargar nada más)
@@ -332,7 +349,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends pkg-config libssl-dev
           cargo install --locked worker-build@0.9.0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.cambios.outputs.datos == 'si'
         with:
           node-version: 24
@@ -357,3 +374,15 @@ jobs:
             echo '```'
             echo "Worker: $(stat -c %s servicios/datos/build/index_bg.wasm) bytes de WASM, $(gzip -9 -c servicios/datos/build/index_bg.wasm | wc -c) con gzip"
           } >> "$GITHUB_STEP_SUMMARY"
+
+  flujos:
+    name: Flujos de la CI (zizmor)
+    # Analiza los propios flujos y dependabot.yml: permisos de más, inyecciones, acciones sin fijar.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: zizmor 1.33.1 (sin conexión a la API de GitHub y sin token)
+        run: pipx run zizmor==1.33.1 --offline .github

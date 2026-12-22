@@ -1,0 +1,73 @@
+# Actualizaciones de dependencias (plan maestro 6.11.4): una vez al mes, agrupadas por ecosistema, y
+# nunca una versión con menos de 7 días publicada. Las mayores llegan cada una en su PR.
+#
+# `ignore` deja fuera lo que no se puede subir solo: se sube a mano, con lo que va unido a ello.
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    labels: ["area/ci"]
+    groups:
+      cargo:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "rand" # juego de terminal congelado (en 0.x, la menor también rompe)
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "wasmtime*" # solo parches de la LTS 48; el salto a la 60, con fecha (6.3.1)
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "wasm-bindgen" # igual que wasm-bindgen-cli, fijada en la CI
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "worker" # va con worker-build, fijado en la CI
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "ra-ap-rustc_lexer" # va con la versión de Rust
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "tauri*" # crates y paquetes de npm, siempre con la misma menor
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+
+  - package-ecosystem: npm
+    directory: /app
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    labels: ["area/ci"]
+    groups:
+      npm-app:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "@playwright/test" # igual que la imagen de Playwright de la CI, y con capturas nuevas
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "@tauri-apps/*" # con los crates de tauri
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "@types/node" # la mayor de Node de la CI
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: npm
+    directory: /deploy/cloudflare
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    labels: ["area/ci"]
+    groups:
+      npm-despliegue:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    labels: ["area/ci"]
+    groups:
+      acciones:
+        patterns: ["*"]
+        update-types: [minor, patch]

@@ -47,7 +47,7 @@ fn es_numero_sesion(s: &str) -> bool {
             .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
 }
 
-/// Reto: `^R\d{2}\.\d{1,3}[a-z]?$` (`R05.1`, `R06.1b`).
+/// Reto: `^R[0-9]{2}\.[0-9]{1,3}[a-z]?$` (`R05.1`, `R06.1b`).
 fn es_reto(s: &str) -> bool {
     let Some(resto) = s.strip_prefix('R') else {
         return false;
@@ -61,7 +61,7 @@ fn es_reto(s: &str) -> bool {
     capitulo.len() == 2 && digitos(capitulo) && (1..=3).contains(&numero.len()) && digitos(numero)
 }
 
-/// Distrito: `^(\d{2}-[a-z0-9-]+|banco-central)$`.
+/// Distrito: `^([0-9]{2}-[a-z0-9-]+|banco-central)$`.
 fn es_distrito(s: &str) -> bool {
     if s == "banco-central" {
         return true;
@@ -76,7 +76,7 @@ fn es_distrito(s: &str) -> bool {
             .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || *c == b'-')
 }
 
-/// Caja: la del distrito (`^J\d{2}m?$`: `J05`, `J05m`) o `<distrito>/<caja>` (`05-el-puerto/aduana`).
+/// Caja: la del distrito (`^J[0-9]{2}m?$`: `J05`, `J05m`) o `<distrito>/<caja>` (`05-el-puerto/aduana`).
 fn es_caja(s: &str) -> bool {
     if let Some(resto) = s.strip_prefix('J') {
         let resto = resto.strip_suffix('m').unwrap_or(resto);
@@ -88,25 +88,25 @@ fn es_caja(s: &str) -> bool {
     }
 }
 
-/// Lámina: `^L\d{2}$` (`L05`). [propuesta: 6.6.2 no la define todavía].
+/// Lámina: `^L[0-9]{2}$` (`L05`). [propuesta: 6.6.2 no la define todavía].
 fn es_lamina(s: &str) -> bool {
     s.strip_prefix('L')
         .is_some_and(|n| n.len() == 2 && digitos(n))
 }
 
-/// Pantalla: `^P\d{2}$` (`P14`).
+/// Pantalla: `^P[0-9]{2}$` (`P14`).
 fn es_pantalla(s: &str) -> bool {
     s.strip_prefix('P')
         .is_some_and(|n| n.len() == 2 && digitos(n))
 }
 
-/// Pantalla de error del sistema: `^P28-\d{1,2}$` (`P28-5`).
+/// Pantalla de error del sistema: `^P28-[0-9]{1,2}$` (`P28-5`).
 fn es_error_sistema(s: &str) -> bool {
     s.strip_prefix("P28-")
         .is_some_and(|n| (1..=2).contains(&n.len()) && digitos(n))
 }
 
-/// Versión del juego: `^\d{1,3}\.\d{1,3}\.\d{1,3}(-pre\.\d{1,3})?$` (`0.1.0`, `0.1.0-pre.1`).
+/// Versión del juego: `^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}(-pre\.[0-9]{1,3})?$` (`0.1.0`, `0.1.0-pre.1`).
 fn es_version_juego(s: &str) -> bool {
     let (version, pre) = match s.split_once("-pre.") {
         Some((v, p)) => (v, Some(p)),

@@ -396,7 +396,7 @@ revientacajas/
 ├─ deploy/                    # VM y ttyd (lo actual), aviso-terminal.sh, aviso.txt, comprobar-dominios.sh [usuario U05]
 │  └─ cloudflare/             # wrangler.jsonc (la web, 6.11.1) y datos/wrangler.jsonc (datos de uso, 6.11.6)
 ├─ docs/plan/
-└─ .github/workflows/{ci.yml, escritorio-pr.yml, web.yml, web-vista-previa.yml, datos.yml, escritorio.yml}, dependabot.yml
+└─ .github/workflows/{ci.yml, escritorio-pr.yml, web.yml, web-vista-previa.yml, datos.yml, escritorio.yml, sensibles.yml} y .github/dependabot.yml
 ```
 
 Cambios respecto a la sección de arquitectura, por el canon: la carpeta del contenido es
@@ -4280,13 +4280,14 @@ entorno `produccion` de GitHub exige su aprobación. Los cambios se fusionan con
 
 | Archivo | Cuándo | Trabajos |
 |---|---|---|
-| `ci.yml` | Cada *push* a `main` y cada *pull request* | `rust` (formato y clippy **solo de los crates nuevos**; `cargo build`, `cargo test` y `cargo build --examples` del juego de terminal; pruebas de `nucleo` y `memoria`; el `git diff` contra `clasico-v0.1.0`); `contenido` (6.8.7); `web` (WASM, contenido, compilación, `svelte-check`, vitest, presupuesto, `npm audit signatures`, Playwright con axe en noche, día y movimiento reducido); `taller-windows` (6.10.8, más clippy del escritorio); `flujos` (`zizmor`, que analiza los propios flujos de la CI); `sensibles` (la comprobación de archivos sensibles, abajo); `datos` [usuario U04] (el Worker de datos compilado a `wasm32-unknown-unknown`, sus pruebas con D1 local y las nativas de su SQL, Playwright con la opción de datos de uso apagada y encendida, y la comparación de lo capturado con P38; 6.11.6). Al cerrar H0 faltan `flujos` y `sensibles`, y las acciones de `ci.yml` van todavía por versión (`@v4`) y no por SHA: CI05 |
+| `ci.yml` | Cada *push* a `main` y cada *pull request* | `rust` (formato y clippy **solo de los crates nuevos**; `cargo build`, `cargo test` y `cargo build --examples` del juego de terminal; pruebas de `nucleo` y `memoria`; el `git diff` contra `clasico-v0.1.0`); `contenido` (6.8.7); `web` (WASM, contenido, compilación, `svelte-check`, vitest, presupuesto, `npm audit signatures`, Playwright con axe en noche, día y movimiento reducido); `taller-windows` (6.10.8, más clippy del escritorio); `flujos` (`zizmor`, que analiza los propios flujos de la CI); `datos` [usuario U04] (el Worker de datos compilado a `wasm32-unknown-unknown`, sus pruebas con D1 local y las nativas de su SQL, Playwright con la opción de datos de uso apagada y encendida, y la comparación de lo capturado con P38; 6.11.6). |
+| `sensibles.yml` | Cada *pull request*, y al poner o quitar una etiqueta | La comprobación de archivos sensibles, abajo. Va aparte para que poner la etiqueta repita solo esto y no toda la CI |
 | `escritorio-pr.yml` | En las PR que tocan `escritorio/`, `crates/` o la frontera de `app/`, y una vez por semana | `cargo tauri build --debug --no-bundle` en Windows, para que un cambio del núcleo no rompa la app sin que nadie lo vea hasta el día de publicar. De momento lo hace, con las pruebas de humo por CDP (7.6.1), un trabajo de `ci.yml` en cada PR [verificado en S9] |
 | `web.yml` | A mano o con una etiqueta `web-v*` | Dos trabajos [usuario U05]: `compilar` (como `ci.yml`, sin secretos; sube `app/build` como artefacto) y `desplegar` (entorno `produccion`, con tu aprobación: descarga el artefacto y ejecuta `wrangler deploy`). Sin cachés de Rust ni de npm: en un flujo que publica, `zizmor` las marca como envenenamiento de caché, así que compila más despacio que la CI [verificado en S7]. Lleva la bandera de los datos de uso (`PUBLIC_DATOS_USO=si`) solo desde que el Worker de datos (WE06) está desplegado y la `v0.1.0` sale con la opción (regla de 7.4.4); hasta entonces, vacía. El destino real no se compila: lo decide la web al cargar, y solo es real en el dominio principal (6.11.6) [usuario U04] |
 | `web-vista-previa.yml` [usuario U05] | Solo a mano, siempre **desde `main`** (nunca en `pull_request` ni desde un *fork*) | Compila sin secretos (`publicacion` o `desarrollo`; para una PR, la cabeza de esa PR) y deja el artefacto para descargarlo y probarlo en local; solo para una prueba técnica sin personas, sube una URL de versión con alias (`pr-N`, `candidata`) con `wrangler versions upload --preview-alias`, en el entorno `vista-previa` y con tu aprobación [usuario FP14]; el trabajo con el *token* solo toma de la PR el artefacto `app/build` (6.11.5). La candidata es la misma compilación que se publicará: fuera del dominio principal la web usa el destino simulado y nada sale del equipo [usuario U04] |
 | `datos.yml` [usuario U04] | A mano, desde `main`, con aprobación | Despliega el Worker de datos (`deploy/cloudflare/datos/wrangler.jsonc`) y aplica las migraciones de D1 (`wrangler d1 migrations apply`) en el entorno `datos`, el único con el permiso de D1 (6.11.6). Ejecuta wrangler desde `deploy/cloudflare/datos`, porque `build.cwd` es relativo a la carpeta de ejecución [verificado en S12]. Después de cada despliegue, comprueba en el panel que la ruta `/datos/*` sigue en modo de fallo **cerrado** |
 | `escritorio.yml` | Con una etiqueta `v*` | Compila el instalador en `windows-latest` con `tauri-action` y crea la versión como borrador, con aprobación. Es la única compilación con la *feature* `datos-uso` [usuario U04]. Nunca lleva la *feature* `depuracion-remota`, y antes de empaquetar pasa `comprobar-puerto-publicacion.mjs` sobre el ejecutable (6.10.8) |
-| `dependabot.yml` | Mensual | Actualizaciones agrupadas por ecosistema (cargo, npm en `app/` y en `deploy/cloudflare`, que tiene su propio `package-lock.json`, y actions), con `cooldown` de 7 días (no propone una versión hasta que lleva una semana publicada); las acciones, por SHA; wasmtime, **solo parches dentro de la LTS 48** (el salto a la LTS 60 es una tarea con fecha, 6.3.1); las mayores (Tauri 3, TypeScript 7.1), en rama aparte |
+| `dependabot.yml` | Mensual | Actualizaciones agrupadas por ecosistema (cargo, npm en `app/` y en `deploy/cloudflare`, que tiene su propio `package-lock.json`, y actions), con `cooldown` de 7 días (no propone una versión hasta que lleva una semana publicada); las acciones, por SHA; wasmtime, **solo parches dentro de la LTS 48** (el salto a la LTS 60 es una tarea con fecha, 6.3.1); las mayores (Tauri 3, TypeScript 7.1), en rama aparte. Lo que va unido a otra cosa se sube a mano: `wasm-bindgen` (con su CLI), `worker` (con `worker-build`), `ra-ap-rustc_lexer` (con Rust), `@playwright/test` (con la imagen de la CI y sus capturas), Tauri (los *crates* y los paquetes de npm, a la misma menor) y `rand` (juego congelado) |
 
 ```yaml
 # .github/workflows/ci.yml (resumen; cada acción fijada por SHA, con su versión en el comentario)
@@ -4348,8 +4349,8 @@ jobs:
     steps:
       - uses: actions/checkout@<sha> # v7.0.1
         with: { persist-credentials: false }
-      - run: pipx run zizmor .github/workflows   # permisos, inyecciones, acciones sin fijar
-  # contenido: ver 6.8.7. sensibles: ver abajo. datos: ver 6.11.6
+      - run: pipx run zizmor==<versión> --offline .github   # permisos, inyecciones, acciones sin fijar
+  # contenido: ver 6.8.7. datos: ver 6.11.6. sensibles: en sensibles.yml, ver abajo
 ```
 
 **Formato y lint del juego de terminal.** `cargo fmt --check` da hoy diferencias en 16 archivos de
@@ -4371,13 +4372,16 @@ fija por SHA con su versión en un comentario (`actions/checkout@<sha> # v7.0.1`
 sus permisos mínimos y `checkout` lleva `persist-credentials: false`; `zizmor` analiza los flujos;
 `npm ci --ignore-scripts` es lo normal (con una lista corta de excepciones justificadas en
 `app/package.json`) y la CI ejecuta `npm audit signatures`. El trabajo `sensibles` falla si una PR
-cambia `escritorio/capabilities/*.json`, la CSP de `tauri.conf.json`, `.github/workflows/*`, los
-límites de `crates/taller`, `deploy/**` (incluidos `deploy/cloudflare/wrangler.jsonc` y
+cambia `escritorio/capabilities/*.json`, la CSP de `tauri.conf.json` (cuenta el archivo entero),
+`.github/workflows/*`, `.github/dependabot.yml`, los límites de `crates/taller` (cuentan todo su
+`src/` y su `Cargo.toml`), `deploy/**` (incluidos `deploy/cloudflare/wrangler.jsonc` y
 `deploy/cloudflare/datos/**`) [usuario U05], `crates/datos-uso/**`, `servicios/datos/**`,
 `xtask/src/datos*` (las órdenes que leen la base y deciden qué sale de ella) o
 `contenido/textos/privacidad.md` [usuario U04] sin la etiqueta `seguridad-revisada`, que **solo
 pones tú**, después de
-leer un resumen en llano que escribe el agente revisor.
+leer un resumen en llano que escribe el agente revisor. Dos límites: si después se suben más cambios,
+la etiqueta sigue puesta (hay que quitarla y volver a mirar); y una PR que cambie `sensibles.yml` se
+comprueba con su propia versión.
 
 **Entornos y secretos** (los crea el usuario en GitHub) [propuesta, usuarios U04 y U05]. Tres
 entornos, cada uno con su *token* de Cloudflare (`CLOUDFLARE_API_TOKEN`) y tu aprobación, y los tres

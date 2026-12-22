@@ -23,8 +23,8 @@ Abre <http://localhost:4174/dev/tema> en Chrome o Edge. Se usa la compilación d
 destello al recargar: no es el del juego. `/dev/tema` y los demás `/dev/...` solo existen en esta
 compilación y en la de desarrollo.
 
-Las fuentes del canon (Besley, Archivo, Recursive) todavía no se cargan: llegan en S11. Lo que ves
-usa las de respaldo (Georgia y la del sistema). Juzga los colores, no las letras.
+Las fuentes del canon (Besley, Archivo, Recursive) ya se cargan, desde S11. Aquí juzga los colores; las
+letras tienen su propia [guía](s11-revision.md).
 
 ## 1. Noche
 

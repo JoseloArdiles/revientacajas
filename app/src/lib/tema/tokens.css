@@ -72,7 +72,7 @@
 	--grabado: inset 0 2px 3px var(--sombra-hueco), inset 0 -1px 0 var(--luz-canto-suave);
 	--puerta: inset 0 1px 0 var(--luz-canto-suave), 0 24px 48px -24px var(--sombra-puerta);
 
-	/* Tipografía (canon d.13, K50). Las fuentes llegan en S11; mientras, las de respaldo */
+	/* Tipografía (canon d.13, K50). Las fuentes las sirve fuentes.css; detrás, las de respaldo */
 	--fuente-titulos: 'Besley', Georgia, serif;
 	--fuente-texto: 'Archivo', system-ui, sans-serif;
 	--fuente-codigo: 'Recursive', ui-monospace, 'Cascadia Mono', monospace;

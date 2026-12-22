@@ -134,6 +134,22 @@ fn el_reto_base_es_valido() {
     assert!(lista.is_empty(), "{lista:#?}");
 }
 
+/// `\d` admite cifras de cualquier alfabeto: por eso los patrones van con `[0-9]` (plan 6.6.2).
+#[test]
+fn los_identificadores_solo_admiten_cifras_del_0_al_9() {
+    use xtask::contenido::fuente::{PATRON_CONCEPTO, PATRON_DISTRITO, PATRON_GUION, PATRON_RETO};
+    for (patron, bueno, malo) in [
+        (PATRON_RETO, "R05.1", "R٠٥.1"),
+        (PATRON_CONCEPTO, "C05.4", "C٠٥.4"),
+        (PATRON_GUION, "G05-mover-string", "G٠٥-mover-string"),
+        (PATRON_DISTRITO, "05-el-puerto", "٠٥-el-puerto"),
+    ] {
+        let patron = regex::Regex::new(patron).unwrap();
+        assert!(patron.is_match(bueno), "{patron} rechaza {bueno}");
+        assert!(!patron.is_match(malo), "{patron} admite {malo}");
+    }
+}
+
 #[test]
 fn un_campo_mal_escrito_dice_cual_y_sugiere_el_bueno() {
     let lista = mensajes(&BASE.replace("explicacion =", "explicasion ="));

@@ -15,15 +15,16 @@ use std::collections::BTreeMap;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-/// Formatos de los identificadores (plan 6.6.2). Los usan el esquema y el validador.
-pub const PATRON_RETO: &str = r"^R\d{2}\.\d{1,3}[a-z]?$";
-pub const PATRON_CONCEPTO: &str = r"^C\d{2}\.\d{1,2}$";
-pub const PATRON_GUION: &str = r"^G\d{2}-[a-z0-9]+(-[a-z0-9]+)*$";
+/// Formatos de los identificadores (plan 6.6.2). Los usan el esquema y el validador. Van con `[0-9]`
+/// y no con `\d`, que en Rust y en JavaScript con la bandera `u` admite cifras de cualquier alfabeto.
+pub const PATRON_RETO: &str = r"^R[0-9]{2}\.[0-9]{1,3}[a-z]?$";
+pub const PATRON_CONCEPTO: &str = r"^C[0-9]{2}\.[0-9]{1,2}$";
+pub const PATRON_GUION: &str = r"^G[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$";
 pub const PATRON_SLUG: &str = r"^[a-z0-9]+(-[a-z0-9]+)*$";
-pub const PATRON_LIBRO: &str = r"^\d{1,2}(\.\d{1,2})?$";
-pub const PATRON_DISTRITO: &str = r"^(\d{2}-[a-z0-9]+(-[a-z0-9]+)*|banco-central)$";
+pub const PATRON_LIBRO: &str = r"^[0-9]{1,2}(\.[0-9]{1,2})?$";
+pub const PATRON_DISTRITO: &str = r"^([0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*|banco-central)$";
 /// `E0382`, el nombre de un *lint* (`arithmetic_overflow`, `unused_variables`) o `sintaxis`.
-pub const PATRON_CODIGO_ERROR: &str = r"^(E\d{4}|[a-z][a-z0-9_]*)$";
+pub const PATRON_CODIGO_ERROR: &str = r"^(E[0-9]{4}|[a-z][a-z0-9_]*)$";
 /// Identificador de un hueco, una zona o un brazo: `@@cuerpo@@`, `@@firma:String@@`.
 pub const PATRON_MARCADOR: &str = r"^[a-z][a-z0-9_]*$";
 

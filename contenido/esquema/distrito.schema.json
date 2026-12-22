@@ -15,7 +15,7 @@
     },
     "id": {
       "description": "Igual que el nombre de la carpeta: `05-el-puerto`.",
-      "pattern": "^(\\d{2}-[a-z0-9]+(-[a-z0-9]+)*|banco-central)$",
+      "pattern": "^([0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*|banco-central)$",
       "type": "string"
     },
     "nombre": {

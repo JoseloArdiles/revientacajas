@@ -98,7 +98,7 @@ tokens = [
 ]
 
 [[grupo]]
-titulo = "Tipografía (canon d.13, K50). Las fuentes llegan en S11; mientras, las de respaldo"
+titulo = "Tipografía (canon d.13, K50). Las fuentes las sirve fuentes.css; detrás, las de respaldo"
 tokens = [
   { nombre = "fuente-titulos", valor = "'Besley', Georgia, serif" },
   { nombre = "fuente-texto", valor = "'Archivo', system-ui, sans-serif" },

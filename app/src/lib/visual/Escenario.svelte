@@ -8,8 +8,10 @@
 	//
 	// **Movimiento** (canon d.13 y K60):
 	// - Completas: deslizar (320 ms) y fundir (200 ms).
-	// - `data-movimiento="reducido"`: sin deslizar; lo nuevo aparece con un fundido.
-	// - `prefers-reduced-motion: reduce` o `data-movimiento="ninguno"`: sin ninguna animación.
+	// - `data-movimiento="reducido"`: sin deslizar; lo nuevo aparece con un fundido de 120 ms.
+	// - `data-movimiento="ninguno"`: sin ninguna animación.
+	// - El nivel lo pone `tema-inicial.js`: con «Como el sistema», si el sistema pide menos
+	//   movimiento, empieza en Reducidas (canon d.14). Si el atributo falta, aquí se hace lo mismo.
 	// - El **halo** de lo que cambió es fijo y está en los tres niveles: no es movimiento, es la
 	//   información de qué cambió.
 	// - Si se avanza durante una animación, se salta al estado final (plan 6.9.7).
@@ -34,24 +36,30 @@
 	/** «completo», «reducido» o «ninguno», según el ajuste del juego o el del sistema. */
 	function nivelMovimiento(): 'completo' | 'reducido' | 'ninguno' {
 		const ajuste = document.documentElement.dataset.movimiento;
-		if (ajuste === 'reducido' || ajuste === 'ninguno') return ajuste;
-		return prefersReducedMotion.current ? 'ninguno' : 'completo';
+		if (ajuste === 'completo' || ajuste === 'reducido' || ajuste === 'ninguno') return ajuste;
+		return prefersReducedMotion.current ? 'reducido' : 'completo';
 	}
 
 	// Saltar al estado final si el paso cambia mientras todavía se desliza el anterior.
-	let saltar = $state(false);
+	// La primera vez es la apertura de la lámina, que no anima nada: no cuenta como cambio.
+	let alFinal = $state(false);
 	let ultimoCambio = -Infinity;
+	let pasoAnterior: number | undefined;
 	$effect.pre(() => {
-		void paso.numero;
-		const ahora = performance.now();
-		saltar = ahora - ultimoCambio < DURACION_DESLIZAR;
-		ultimoCambio = ahora;
+		const numero = paso.numero;
+		if (pasoAnterior !== undefined && numero !== pasoAnterior) {
+			const ahora = performance.now();
+			alFinal = ahora - ultimoCambio < DURACION_DESLIZAR;
+			ultimoCambio = ahora;
+		}
+		pasoAnterior = numero;
 	});
 
 	/** Parámetros del fundido de lo que aparece o desaparece. */
 	function fundido() {
 		const nivel = nivelMovimiento();
-		return { duration: saltar || nivel === 'ninguno' ? 0 : 200 };
+		if (alFinal || nivel === 'ninguno') return { duration: 0 };
+		return { duration: nivel === 'reducido' ? 120 : 200 };
 	}
 
 	function descripcionPieza(n: Nodo): string | undefined {
@@ -73,7 +81,7 @@
 
 <svg
 	class="escenario"
-	class:saltar
+	class:al-final={alFinal}
 	class:gris={paso.despues_del_error}
 	viewBox="0 0 {d.ancho} {d.alto}"
 	role="img"
@@ -197,9 +205,11 @@
 		opacity: 0.6;
 	}
 
-	/* Saltar al final, movimiento reducido y movimiento mínimo: sin deslizar. */
-	.saltar .nodo,
-	.saltar .conector {
+	/* Saltar al final, movimiento reducido y movimiento mínimo: sin deslizar. La clase no se llama
+	   `saltar` porque base.css ya usa ese nombre para el enlace «Saltar a…»: al coincidir, sacaba el
+	   dibujo de su sitio (x = 16, y = -100). */
+	.al-final .nodo,
+	.al-final .conector {
 		transition: none;
 	}
 	:global([data-movimiento='reducido']) .nodo,
@@ -209,8 +219,8 @@
 		transition: none;
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.nodo,
-		.conector {
+		:global(:root:not([data-movimiento])) .nodo,
+		:global(:root:not([data-movimiento])) .conector {
 			transition: none;
 		}
 	}

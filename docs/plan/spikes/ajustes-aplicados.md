@@ -168,9 +168,9 @@ secciones de detalle son las de [`secciones/`](../secciones/).
 | S7 | 8 | Qué es «4G» | 5.14.1, 6.12.1, 7.6.9 | — | Aplicado | Marcado como propuesta de S7 |
 | S7 | 9 | La prueba de Safari dura más de un día | 6.5.7, 6.13 | — | Aplicado | — |
 | S7 | 10 | `manifest.webmanifest` no existe todavía | 6.5.7 | — | Aplicado | Consta como tarea de la interfaz |
-| S7 | 11 | Dependabot para `deploy/cloudflare` | 6.11.4, 7.5.1 | — | Aplicado | En el plan. El archivo no existe todavía |
+| S7 | 11 | Dependabot para `deploy/cloudflare` | 6.11.4, 7.5.1 | — | Aplicado | En el plan y en `.github/dependabot.yml` |
 | S7 | 12 | `web.yml` no usa cachés | 6.11.4 | — | Aplicado | — |
-| S7 | 13 | `ci.yml` sin SHA y sin el trabajo `sensibles` | 6.11.4, 7.5.1 | — | Aplicado | En el plan. Falta hacerlo en el flujo |
+| S7 | 13 | `ci.yml` sin SHA y sin el trabajo `sensibles` | 6.11.4, 7.5.1 | — | Aplicado | En el plan, en `ci.yml` y en `sensibles.yml` |
 | S7 | 14 | Borrar las muestras de S7 de `static/` | — | — | No aplica | Es código, no plan. Va en los seguimientos |
 | S7 | 15 | El WebKit de Playwright no reproduce audio en Windows | 5.13.8, 7.6.4 | — | Aplicado | — |
 | S7 | 16 | Salida nula de PulseAudio en la CI | 5.13.7, 5.13.8, 7.6.4 | — | Aplicado | También: sin salida de sonido no hay error a la vista |
@@ -233,7 +233,7 @@ secciones de detalle son las de [`secciones/`](../secciones/).
 | S11 | 4 | `font-display: swap` y precarga | 5.4.2 | — | Aplicado | — |
 | S11 | 5 | Comprobar que cada familia está `loaded` | 7.6.5 | [hoja de ruta](../secciones/hoja-de-ruta.md) | Aplicado | — |
 | S11 | 6 | Fijar `Date` y no el reloj de Playwright | 7.6.5 | [hoja de ruta](../secciones/hoja-de-ruta.md) | Aplicado | — |
-| S11 | 7 | Fallo de `Escenario` antes de 320 ms | 7.5.1 | — | Aplicado | Como tarea del paquete. El arreglo es código de H1 |
+| S11 | 7 | Fallo de `Escenario` antes de 320 ms | 7.5.1 | — | Aplicado | Arreglado tras H0; la causa está en el informe de S11 |
 | S11 | 8 | Noche y día a la vez necesitan `iframe` | 5.3.11 | — | Aplicado | — |
 | S11 | 9 | Tolerancia 0 hasta la primera falsa alarma | 7.6.5, 7.10 | [hoja de ruta](../secciones/hoja-de-ruta.md) | Aplicado | — |
 | S11 | 10 | La CI compila Rust en el contenedor; falta la etiqueta | 7.5.1, 7.6.5 | — | Aplicado | — |
@@ -272,20 +272,16 @@ por eso su diferencia en Git es mucho mayor que los ajustes. Lo que decían ante
 
 ## Seguimientos que son código
 
-Salieron al aplicar los ajustes y no se han tocado, porque esta tarea era solo de documentos:
+Salieron al aplicar los ajustes, que eran solo de documentos. **Hechos después**, antes de H1a: el
+«ala norte» de `crates/memoria` (b.10), los ids con `[0-9]` (S12.2), el dibujo descolocado de la
+lámina (S11.7), la lámina en Reducidas (S3.9), los textos sobre las fuentes (S11.12), y las acciones
+por SHA, `flujos`, `sensibles` y Dependabot en la CI (S7.11 y S7.13).
 
-- `crates/memoria/tests/rustc.rs` (líneas 112 y 134) usa «ala norte», prohibido por b.10 del canon.
-- `xtask/src/contenido/fuente.rs` (líneas 19 a 24): las formas de los ids usan `\d`; pasarlas a `[0-9]`
-  (S12.2). `crates/datos-uso` ya lo hace.
-- `Escenario.svelte`: el fallo al saltar en los primeros 320 ms (S11.7).
-- La lámina de S3 con `prefers-reduced-motion`: tiene que empezar en Reducidas, con fundidos (S3.9).
+Quedan:
+
 - La secuencia propia de la apertura corta y el marfil del dial, en la receta de Blender; después,
   `Apertura.svelte` (S6.4 y S6.11).
 - El archivo de la fuente de las notas a lápiz, con la primera lámina que las use (S11.1).
 - El límite de T14 contando solo el código, en `crates/taller` (S10.5; TA04).
 - `app/static/audio/prueba/` y `app/static/dev/s7.webmanifest`: borrarlos cuando no hagan falta (S7.14).
-- `tokens.toml` (y el `tokens.css` que genera) y [`s8-revision.md`](s8-revision.md) dicen que las
-  fuentes llegan en S11, y ya están (S11.12).
-- `ci.yml`: fijar las acciones por SHA y añadir los trabajos `flujos` y `sensibles`; falta también
-  `dependabot.yml` (S7.11 y S7.13).
 - `medir-editor.mjs`: descontar los trozos que ya carga la entrada (S3.11).

@@ -7,7 +7,9 @@
 //   líneas relacionadas de rustc;
 // - la animación es por diferencias: la misma llave (el mismo `id`) se desliza de un casillero a
 //   otro con una transición de CSS;
-// - con `prefers-reduced-motion: reduce` no hay ninguna animación y el halo sigue ahí (K60).
+// - con `prefers-reduced-motion: reduce` empieza en Reducidas: nada se desliza, solo hay fundidos, y
+//   el halo sigue ahí (canon d.14 y K60); con Mínimas no hay ninguna animación;
+// - avanzar deprisa no saca el dibujo de su sitio.
 //
 // Lo que NVDA dice de verdad se prueba a mano: docs/plan/spikes/s3-prueba-nvda.md.
 
@@ -132,28 +134,83 @@ test('animación por diferencias: la misma llave se desliza a otro casillero', a
 	expect(await llave.getAttribute('style')).not.toBe(antes);
 });
 
-test('movimiento reducido: sin animación y con halo fijo', async ({ page }) => {
-	await page.emulateMedia({ reducedMotion: 'reduce' });
-	await abrir(page, 'G05-mover-string');
-	await adelante(page).click();
-	await adelante(page).click();
-	// Nada del dibujo se mueve (canon K52: con «Reducidas» solo caben fundidos cortos, como el del
-	// botón al pasar el ratón, que no cuenta: se miran solo las animaciones dentro de la lámina).
-	const enMarcha = await page.evaluate(
-		() =>
-			document.getAnimations().filter((a) => {
-				const objetivo = (a.effect as KeyframeEffect | null)?.target as Element | null;
-				return a.playState === 'running' && !!objetivo?.closest('svg.escenario');
-			}).length
-	);
-	expect(enMarcha).toBe(0);
+/** Qué propiedades del dibujo se están animando ahora mismo (`opacity`, `transform`, `d`...). */
+const animadas = (page: Page) =>
+	page.evaluate(() => {
+		const propias = ['offset', 'computedOffset', 'easing', 'composite'];
+		return document.getAnimations().flatMap((a) => {
+			const efecto = a.effect as KeyframeEffect | null;
+			// El botón de la manivela también tiene fundidos: solo cuenta lo de dentro del dibujo.
+			if (a.playState !== 'running' || !efecto?.target?.closest('svg.escenario')) return [];
+			return efecto.getKeyframes().flatMap((k) => Object.keys(k).filter((p) => !propias.includes(p)));
+		});
+	});
+
+/** Nada se desliza y el halo marca lo que cambió (botin, maleta y la llave), sin parpadear. */
+async function sinDeslizarYConHalo(page: Page) {
 	const transicion = await page
 		.locator('svg.escenario g.nodo.llave')
 		.evaluate((g) => getComputedStyle(g).transitionDuration);
 	expect(transicion.split(',').every((d) => parseFloat(d) === 0)).toBe(true);
-	// El halo marca lo que cambió en este paso (botin, maleta y la llave), y no parpadea.
 	const halos = page.locator('svg.escenario rect.halo');
 	await expect(halos).toHaveCount(3);
 	const opacidad = await halos.first().evaluate((r) => getComputedStyle(r).opacity);
 	expect(Number(opacidad)).toBeGreaterThan(0.5);
+}
+
+test('el sistema pide menos movimiento: empieza en Reducidas, con fundidos y sin deslizar', async ({
+	page
+}) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await abrir(page, 'G05-mover-string');
+	await expect(page.locator('html')).toHaveAttribute('data-movimiento', 'reducido');
+	// Se avanza y se mira en la misma tarea de la página: el fundido dura 120 ms.
+	const fundidos = await page.evaluate(async () => {
+		const boton = [...document.querySelectorAll('button')].find((b) =>
+			b.textContent?.includes('Paso adelante')
+		);
+		boton?.click();
+		await new Promise((listo) => requestAnimationFrame(listo));
+		return document
+			.getAnimations()
+			.filter((a) => (a.effect as KeyframeEffect | null)?.target?.closest('svg.escenario')).length;
+	});
+	expect(fundidos).toBeGreaterThan(0);
+	expect((await animadas(page)).filter((p) => p !== 'opacity')).toEqual([]);
+	await page.waitForTimeout(400);
+	await adelante(page).click();
+	expect((await animadas(page)).filter((p) => p !== 'opacity')).toEqual([]);
+	await sinDeslizarYConHalo(page);
+});
+
+test('Mínimas: ninguna animación y halo fijo', async ({ page }) => {
+	await page.goto('/dev/lamina?guion=G05-mover-string&movimiento=ninguno');
+	await expect(page.getByRole('heading', { level: 2 })).toContainText('Lámina:');
+	await adelante(page).click();
+	await adelante(page).click();
+	expect(await animadas(page)).toEqual([]);
+	await sinDeslizarYConHalo(page);
+});
+
+test('avanzar deprisa no saca el dibujo de su sitio', async ({ page }) => {
+	await abrir(page, 'G05-mover-string');
+	const dibujo = page.locator('svg.escenario');
+	const antes = await dibujo.boundingBox();
+	// Un paso y, a media animación, otro: el dibujo va directo al estado final. El reloj de la página
+	// se para mientras tanto, para que en un equipo lento también sea «a media animación». Una clase
+	// con el mismo nombre que otra de base.css mandaba el dibujo a la esquina de la página (S11).
+	await page.locator('section.lamina').evaluate(async (lamina) => {
+		const pulsar = async (key: string) => {
+			lamina.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+			await new Promise((listo) => requestAnimationFrame(listo));
+		};
+		const ahora = performance.now();
+		performance.now = () => ahora;
+		await pulsar('ArrowRight');
+		await pulsar('End');
+		delete (performance as { now?: unknown }).now;
+	});
+	await expect(dibujo).toHaveAttribute('data-paso', '5');
+	expect(await dibujo.boundingBox()).toEqual(antes);
+	await expect(dibujo).toHaveClass(/al-final/);
 });
