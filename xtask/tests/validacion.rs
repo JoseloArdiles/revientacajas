@@ -3,7 +3,8 @@
 
 use std::path::{Path, PathBuf};
 
-use xtask::contenido::fuente::{DistritoFuente, RetoFuente};
+use xtask::contenido::distrito::DistritoFuente;
+use xtask::contenido::fuente::RetoFuente;
 use xtask::contenido::leer::{RetoLeido, traducir_error};
 use xtask::contenido::{Problemas, esquema, leer, textos, validar};
 
@@ -23,21 +24,23 @@ fn el_contenido_del_repositorio_no_tiene_errores() {
     let repo = repo();
     let mut problemas = Problemas::default();
     let contenido = leer::leer(&repo.join("contenido"), &repo, &mut problemas);
-    validar::validar(&contenido, &terminos(), &mut problemas);
+    validar::validar(&contenido, &repo, &terminos(), &mut problemas);
     let errores: Vec<String> = problemas.lista.iter().map(|p| p.to_string()).collect();
     assert_eq!(problemas.errores(), 0, "{errores:#?}");
     assert!(contenido.retos().count() >= 10);
 }
 
 #[test]
-fn el_esquema_guardado_esta_al_dia() {
-    let guardado = std::fs::read_to_string(repo().join("contenido/esquema/reto.schema.json"))
-        .expect("existe contenido/esquema/reto.schema.json");
-    let generado = serde_json::to_string_pretty(&esquema::esquema_reto()).unwrap() + "\n";
-    assert!(
-        guardado.replace("\r\n", "\n") == generado,
-        "el esquema cambió: ejecuta `cargo xtask esquema`"
-    );
+fn los_esquemas_guardados_estan_al_dia() {
+    for (nombre, esquema) in esquema::todos() {
+        let ruta = repo().join("contenido/esquema").join(nombre);
+        let guardado = std::fs::read_to_string(&ruta)
+            .unwrap_or_else(|e| panic!("no se pudo leer {}: {e}", ruta.display()));
+        assert!(
+            guardado.replace("\r\n", "\n") == esquema::como_texto(&esquema).unwrap(),
+            "{nombre} cambió: ejecuta `cargo xtask esquema`"
+        );
+    }
 }
 
 /// Un reto «¿Compila?» correcto; cada prueba le cambia una cosa.
@@ -95,12 +98,16 @@ feedback = "Mover deja la variable sin llave."
 "#;
 
 fn distrito() -> DistritoFuente {
-    DistritoFuente {
-        id: "05-el-puerto".into(),
-        parada: 5,
-        nombre: "El Puerto".into(),
-        capitulos_temario: vec![5],
-    }
+    toml::from_str(
+        r#"
+        id = "05-el-puerto"
+        parada = 5
+        nombre = "El Puerto"
+        publicado = false
+        capitulos_temario = [5]
+        "#,
+    )
+    .unwrap()
 }
 
 /// Valida `texto` como si fuera `R05.99-prueba.toml` y devuelve los mensajes.
@@ -115,6 +122,8 @@ fn mensajes(texto: &str) -> Vec<String> {
     let reto = RetoLeido {
         ruta: "R05.99-prueba.toml".into(),
         archivo: "R05.99-prueba.toml".into(),
+        de_la_caja: false,
+        es_paso: false,
         distrito: "05-el-puerto".into(),
         texto: texto.into(),
         fuente,

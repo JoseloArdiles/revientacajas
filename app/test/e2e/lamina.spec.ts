@@ -13,13 +13,17 @@
 //
 // Lo que NVDA dice de verdad se prueba a mano: docs/plan/spikes/s3-prueba-nvda.md.
 
-import { readFileSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
 
 /** Las narraciones del guion, leídas del propio TOML: la prueba no copia los textos a mano. */
 function narraciones(id: string): string[] {
-	const ruta = new URL(`../../../crates/memoria/guiones/${id}.toml`, import.meta.url);
-	const texto = readFileSync(ruta, 'utf8');
+	const contenido = fileURLToPath(new URL('../../../contenido', import.meta.url));
+	const [ruta] = globSync(`distritos/*/guiones/${id}.toml`, { cwd: contenido });
+	if (!ruta) throw new Error(`No está el guion ${id} en contenido/distritos/*/guiones/`);
+	const texto = readFileSync(join(contenido, ruta), 'utf8');
 	return [...texto.matchAll(/^narracion = "(.*)"$/gm)].map((m) => (m[1] ?? '').replaceAll('`', ''));
 }
 

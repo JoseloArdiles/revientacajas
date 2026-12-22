@@ -55,16 +55,23 @@ fn preferir<T>(candidatas: &mut Vec<T>, cumple: impl Fn(&T) -> bool) {
 #[cfg(test)]
 mod pruebas {
     use super::*;
+    use crate::contenido::{ConceptoId, Nivel};
 
     fn ids(nombres: &[&str]) -> Vec<RetoId> {
         nombres.iter().map(|n| RetoId((*n).into())).collect()
     }
 
+    fn ranura(variantes: &[&str]) -> Ranura {
+        Ranura {
+            concepto: ConceptoId("C00.1".into()),
+            nivel: Nivel::N1,
+            variantes: ids(variantes),
+        }
+    }
+
     /// Las variantes que pueden salir de `{a, b, c}`, probando muchas semillas.
     fn posibles(vistas: &[&str], respondidas: &[(&str, u32)], hoy: u32) -> Vec<String> {
-        let ranura = Ranura {
-            variantes: ids(&["a", "b", "c"]),
-        };
+        let ranura = ranura(&["a", "b", "c"]);
         let historial = respondidas
             .iter()
             .map(|(id, dia)| {
@@ -112,9 +119,7 @@ mod pruebas {
 
     #[test]
     fn con_una_sola_variante_se_repite() {
-        let ranura = Ranura {
-            variantes: ids(&["a"]),
-        };
+        let ranura = ranura(&["a"]);
         let mut azar = Azar::desde_semilla(0);
         let elegida = elegir_variante(&ranura, &ids(&["a"]), &BTreeMap::new(), 0, &mut azar);
         assert_eq!(elegida.0, "a");

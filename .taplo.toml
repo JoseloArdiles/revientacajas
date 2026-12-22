@@ -11,6 +11,7 @@
 name = "retos"
 include = [
     "contenido/distritos/*/retos/*.toml",
+    "contenido/distritos/*/caja-distrito/*.toml",
     "xtask/tests/mal-etiquetados/distritos/*/retos/*.toml",
 ]
 
@@ -26,3 +27,24 @@ include = [
 
 [rule.schema]
 path = "contenido/esquema/distrito.schema.json"
+
+[[rule]]
+name = "conceptos"
+include = ["contenido/conceptos.toml", "xtask/tests/mal-etiquetados/conceptos.toml"]
+
+[rule.schema]
+path = "contenido/esquema/conceptos.schema.json"
+
+[[rule]]
+name = "malentendidos"
+include = ["contenido/malentendidos.toml", "xtask/tests/mal-etiquetados/malentendidos.toml"]
+
+[rule.schema]
+path = "contenido/esquema/malentendidos.schema.json"
+
+[[rule]]
+name = "libro"
+include = ["contenido/libro.toml", "xtask/tests/mal-etiquetados/libro.toml"]
+
+[rule.schema]
+path = "contenido/esquema/libro.schema.json"

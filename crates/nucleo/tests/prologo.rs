@@ -68,7 +68,10 @@ fn el_prologo_se_juega_entero_y_cada_caja_abre_la_siguiente() {
         .vista()
         .cajas
         .iter()
-        .map(|c| (c.numero, c.total))
+        .map(|c| {
+            let contador = c.contador.unwrap();
+            (contador.numero, contador.total)
+        })
         .collect();
     assert_eq!(placas, [(1, 4), (2, 4), (3, 4), (4, 4)]);
 
@@ -113,7 +116,9 @@ fn el_prologo_se_juega_entero_y_cada_caja_abre_la_siguiente() {
     // La caja del distrito tiene su propia apertura.
     assert_eq!(
         juego.contestar(true).last(),
-        Some(&Evento::CajaDistritoAbierta { parada: 0 })
+        Some(&Evento::CajaDistritoAbierta {
+            parada: Parada::Numero(0)
+        })
     );
     assert_eq!(juego.accesos(), [Abierta; 4]);
     assert!(juego.vista().en_juego.unwrap().abierta);
@@ -287,7 +292,7 @@ fn lo_que_no_se_puede_hacer_da_su_error() {
     );
     // La caja existe, pero no en esa parada.
     let otra_parada = Accion::EmpezarCaja {
-        parada: 5,
+        parada: Parada::Numero(5),
         caja: CajaId(TAQUILLA.into()),
     };
     assert_eq!(

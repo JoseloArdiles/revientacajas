@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "definitions": {
+    "SeccionFuente": {
+      "additionalProperties": false,
+      "description": "Una sección de «El lenguaje de programación Rust».",
+      "properties": {
+        "en": {
+          "description": "La página del original en inglés.",
+          "pattern": "^https://doc\\.rust-lang\\.org/",
+          "type": "string"
+        },
+        "es": {
+          "description": "La página de la traducción al español.",
+          "pattern": "^https://book\\.rustlang-es\\.org/",
+          "type": "string"
+        },
+        "id": {
+          "description": "`4.1`, o `4` para un capítulo entero.",
+          "pattern": "^[0-9]{1,2}(\\.[0-9]{1,2})?$",
+          "type": "string"
+        },
+        "titulo": {
+          "description": "El título en español.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "titulo",
+        "es",
+        "en"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "Las secciones del Libro, en `contenido/libro.toml`: sus direcciones se escriben en un solo sitio.",
+  "properties": {
+    "seccion": {
+      "default": [],
+      "items": {
+        "$ref": "#/definitions/SeccionFuente"
+      },
+      "type": "array"
+    }
+  },
+  "title": "El Libro de Rust en Revientacajas",
+  "type": "object"
+}

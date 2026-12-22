@@ -1,0 +1,800 @@
+//! Fase 3 (6.8.2): lo que un archivo cita de otro. Los retos, los distritos, los catálogos y los
+//! guiones se escriben por separado y se nombran con identificadores; aquí se comprueba que lo que se
+//! nombra existe y encaja.
+//!
+//! También se comprueban aquí los guiones por dentro (fase 5), con el propio motor de láminas.
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::Path;
+
+use memoria::guion::ResultadoDeclarado;
+use nucleo::Parada;
+use serde_json::Value;
+
+use super::Problemas;
+use super::catalogos::buscar_ciclo;
+use super::distrito::Aspecto;
+use super::fuente::*;
+use super::leer::{Contenido, Distrito, GuionLeido, RetoLeido};
+use super::validar::codigo_canonico;
+
+/// Las paradas cuyos retos N2 y N3 necesitan un guion propio (canon K96): propiedad, préstamos y
+/// tiempos de vida, donde lo que cuenta es seguir la llave línea a línea.
+const PARADAS_CON_GUION: [Parada; 3] = [Parada::Numero(5), Parada::Numero(6), Parada::Numero(13)];
+
+/// La primera caja del distrito con un reto de escribir: hasta `J02` solo hay montaje (canon K98).
+const PRIMER_J_DE_ESCRIBIR: u32 = 3;
+
+pub fn validar(contenido: &Contenido, repo: &Path, problemas: &mut Problemas) {
+    validar_catalogos(contenido, problemas);
+    validar_guiones(contenido, problemas);
+    for distrito in &contenido.distritos {
+        validar_distrito(contenido, distrito, repo, problemas);
+        for reto in &distrito.retos {
+            validar_reto(contenido, distrito, reto, repo, problemas);
+        }
+    }
+    validar_orden_de_los_distritos(contenido, problemas);
+    validar_ranuras(contenido, problemas);
+}
+
+/// El capítulo del temario de un identificador: `R05.51`, `C05.4`, `G05-mover-string` y `J05` son del
+/// 5.
+pub fn capitulo_de(id: &str) -> Option<u32> {
+    id.get(1..3)?.parse().ok()
+}
+
+fn validar_catalogos(contenido: &Contenido, problemas: &mut Problemas) {
+    let catalogos = &contenido.catalogos;
+    let ruta = &catalogos.conceptos.ruta;
+    for c in &catalogos.conceptos.fuente.concepto {
+        let campo = format!("[[concepto]] {}", c.id);
+        if catalogos.seccion(&c.libro).is_none() {
+            problemas.error(ruta, &campo, falta_seccion(&c.libro));
+        }
+        if let Some(guion) = &c.guion
+            && contenido.guion(guion).is_none()
+        {
+            problemas.error(ruta, &campo, format!("el guion {guion} no existe"));
+        }
+        // Los conceptos se pueden apuntar antes de que exista su distrito.
+        if let Some(distrito) = contenido.distritos.iter().find(|d| d.carpeta == c.distrito)
+            && let Some(capitulo) = capitulo_de(&c.id)
+            && !distrito.fuente.capitulos_temario.contains(&capitulo)
+        {
+            problemas.error(
+                ruta,
+                &campo,
+                format!("es del capítulo {capitulo}, que no se da en {}", c.distrito),
+            );
+        }
+    }
+    for m in &catalogos.malentendidos.fuente.malentendido {
+        for id in &m.contraste {
+            if contenido.buscar(id).is_none() {
+                problemas.error(
+                    &catalogos.malentendidos.ruta,
+                    format!("[[malentendido]] {}", m.id),
+                    format!("`contraste` cita el reto {id}, que no existe"),
+                );
+            }
+        }
+    }
+}
+
+fn falta_seccion(id: &str) -> String {
+    format!("la sección {id} del Libro no está en libro.toml")
+}
+
+// ---------------------------------------------------------------------------------------------
+// Los guiones
+// ---------------------------------------------------------------------------------------------
+
+fn validar_guiones(contenido: &Contenido, problemas: &mut Problemas) {
+    let mut vistos: BTreeMap<&str, &str> = BTreeMap::new();
+    for distrito in &contenido.distritos {
+        for leido in &distrito.guiones {
+            let id = leido.guion.id.as_str();
+            let ruta = leido.ruta.as_str();
+            if let Some(anterior) = vistos.insert(id, ruta) {
+                problemas.error(ruta, "id", format!("el guion {id} ya está en {anterior}"));
+            }
+            if leido.archivo != format!("{id}.toml") {
+                problemas.error(
+                    ruta,
+                    "",
+                    format!("el archivo se tiene que llamar «{id}.toml»"),
+                );
+            }
+            if let Some(capitulo) = capitulo_de(id)
+                && !distrito.fuente.capitulos_temario.contains(&capitulo)
+            {
+                problemas.error(
+                    ruta,
+                    "id",
+                    format!(
+                        "es del capítulo {capitulo}, que no se da en {}",
+                        distrito.carpeta
+                    ),
+                );
+            }
+            validar_guion(leido, problemas);
+        }
+    }
+}
+
+/// El guion por dentro: bien escrito, y con el resultado que saca el comprobador de juguete. Que
+/// `rustc` diga lo mismo lo miran las pruebas de `memoria`.
+fn validar_guion(leido: &GuionLeido, problemas: &mut Problemas) {
+    let ruta = leido.ruta.as_str();
+    let mal_escrito = memoria::validar(&leido.guion);
+    for problema in &mal_escrito {
+        problemas.error(ruta, "", problema);
+    }
+    if !mal_escrito.is_empty() {
+        return;
+    }
+    let resuelto = match memoria::resolver(&leido.guion) {
+        Ok(resuelto) => resuelto,
+        Err(error) => {
+            problemas.error(ruta, "", format!("no se puede dibujar: {error}"));
+            return;
+        }
+    };
+    let declarados: Vec<(&str, u16)> = match &leido.guion.resultado {
+        ResultadoDeclarado::Compila { .. } => Vec::new(),
+        ResultadoDeclarado::NoCompila { errores } => errores
+            .iter()
+            .map(|e| (e.codigo.as_str(), e.linea))
+            .collect(),
+    };
+    let hallados: Vec<(&str, u16)> = resuelto
+        .error
+        .iter()
+        .map(|e| (e.codigo.as_str(), e.linea))
+        .collect();
+    if declarados != hallados {
+        let describir = |errores: &[(&str, u16)]| match errores {
+            [] => "compila".to_string(),
+            _ => errores
+                .iter()
+                .map(|(codigo, linea)| format!("da {codigo} en la línea {linea}"))
+                .collect::<Vec<_>>()
+                .join(" y "),
+        };
+        problemas.error(
+            ruta,
+            "resultado",
+            format!(
+                "según el guion, el programa {}; según sus pasos, {}",
+                describir(&declarados),
+                describir(&hallados)
+            ),
+        );
+    }
+}
+
+/// Las líneas del guion en las que pasa algo: `mover` con `botin` da la línea en la que `botin`
+/// entrega su llave. Vacía si no pasa nunca.
+pub fn lineas_del_evento(guion: &memoria::Guion, evento: &EventoGuion) -> Vec<u32> {
+    let es_el_evento = |op: &memoria::Op| {
+        // El TOML del guion llama a cada operación y a cada campo igual que aquí: se compara con esa
+        // forma en vez de repetir la lista de operaciones.
+        let op = serde_json::to_value(op).unwrap_or_default();
+        op["op"] == evento.evento.as_str()
+            && ["de", "variable"]
+                .iter()
+                .any(|campo| op[campo] == evento.variable.as_str())
+    };
+    let lineas: BTreeSet<u32> = guion
+        .pasos
+        .iter()
+        .filter(|paso| paso.ops.iter().any(es_el_evento))
+        .map(|paso| u32::from(paso.linea))
+        .collect();
+    lineas.into_iter().collect()
+}
+
+// ---------------------------------------------------------------------------------------------
+// Los distritos
+// ---------------------------------------------------------------------------------------------
+
+fn validar_distrito(
+    contenido: &Contenido,
+    distrito: &Distrito,
+    repo: &Path,
+    problemas: &mut Problemas,
+) {
+    let f = &distrito.fuente;
+    let ruta = distrito.ruta.as_str();
+    let catalogos = &contenido.catalogos;
+
+    for seccion in &f.capitulos_libro {
+        if catalogos.seccion(seccion).is_none() {
+            problemas.error(ruta, "capitulos_libro", falta_seccion(seccion));
+        }
+    }
+    if let Some(etapa) = &f.etapa_relacionada {
+        validar_etapa(etapa, repo, ruta, "etapa_relacionada", problemas);
+    }
+
+    let suyos: BTreeSet<&str> = catalogos
+        .conceptos
+        .fuente
+        .concepto
+        .iter()
+        .filter(|c| c.distrito == f.id)
+        .map(|c| c.id.as_str())
+        .collect();
+    let citados: BTreeSet<&str> = f.conceptos.iter().map(String::as_str).collect();
+    let lista = |ids: Vec<&str>| ids.join(", ");
+    let sobran: Vec<&str> = citados.difference(&suyos).copied().collect();
+    if !sobran.is_empty() {
+        problemas.error(
+            ruta,
+            "conceptos",
+            format!("conceptos.toml no pone en este distrito {}", lista(sobran)),
+        );
+    }
+    let faltan: Vec<&str> = suyos.difference(&citados).copied().collect();
+    if !faltan.is_empty() || suyos.is_empty() {
+        let mensaje = if suyos.is_empty() {
+            "conceptos.toml no tiene ninguno de este distrito".into()
+        } else {
+            format!("faltan {}", lista(faltan))
+        };
+        f.falta(ruta, "conceptos", mensaje, problemas);
+    }
+
+    if let Some(caja) = &f.caja_del_distrito {
+        let cajas = CajaMontada {
+            campo: "[caja_del_distrito]".into(),
+            reto: caja.reto.as_deref(),
+            montaje: &caja.montaje,
+        };
+        validar_caja_montada(distrito, &cajas, problemas);
+    }
+    for caja in &f.cajas_de_sala {
+        let cajas = CajaMontada {
+            campo: format!("[[cajas_de_sala]] {}", caja.montaje),
+            reto: caja.reto.as_deref(),
+            montaje: &caja.montaje,
+        };
+        validar_caja_montada(distrito, &cajas, problemas);
+    }
+
+    let usados: BTreeSet<&str> = f
+        .caja_del_distrito
+        .iter()
+        .flat_map(|c| c.reto.iter().chain([&c.montaje]))
+        .chain(
+            f.cajas_de_sala
+                .iter()
+                .flat_map(|c| c.reto.iter().chain([&c.montaje])),
+        )
+        .map(String::as_str)
+        .collect();
+    for reto in distrito.retos.iter().filter(|r| r.de_la_caja) {
+        if !usados.contains(reto.fuente.id.as_str()) {
+            problemas.aviso(&reto.ruta, "id", "ninguna caja de distrito.toml lo usa");
+        }
+    }
+}
+
+/// La caja del distrito o la de una sala: un montaje y, desde `J03`, el reto de escribirla.
+struct CajaMontada<'a> {
+    campo: String,
+    reto: Option<&'a str>,
+    montaje: &'a str,
+}
+
+fn validar_caja_montada(distrito: &Distrito, caja: &CajaMontada, problemas: &mut Problemas) {
+    let ruta = distrito.ruta.as_str();
+    let buscar = |id: &str| {
+        distrito
+            .retos
+            .iter()
+            .find(|r| r.de_la_caja && r.fuente.id == id)
+    };
+    let Some(montaje) = buscar(caja.montaje) else {
+        problemas.error(
+            ruta,
+            &caja.campo,
+            format!("el montaje {} no está en caja-distrito/", caja.montaje),
+        );
+        return;
+    };
+    let Some(tabla) = &montaje.fuente.montaje else {
+        problemas.error(
+            ruta,
+            &caja.campo,
+            format!("{} tiene que ser de tipo «montaje»", caja.montaje),
+        );
+        return;
+    };
+    comprobar_publicado(distrito, montaje, &caja.campo, problemas);
+    if tabla.de.as_deref() != caja.reto {
+        problemas.error(
+            &montaje.ruta,
+            "[montaje].de",
+            format!(
+                "dice {} y distrito.toml dice {}: tienen que ser el mismo reto",
+                tabla.de.as_deref().unwrap_or("ninguno"),
+                caja.reto.unwrap_or("ninguno")
+            ),
+        );
+    }
+
+    let con_escribir = capitulo_de(caja.montaje).is_some_and(|c| c >= PRIMER_J_DE_ESCRIBIR);
+    match caja.reto {
+        None if con_escribir => distrito.fuente.falta(
+            ruta,
+            &caja.campo,
+            "falta `reto`: desde J03, la caja también se escribe entera en el taller",
+            problemas,
+        ),
+        Some(reto) if !con_escribir => problemas.error(
+            ruta,
+            &caja.campo,
+            format!("sobra `reto = \"{reto}\"`: hasta J02 la caja solo se monta"),
+        ),
+        _ => {}
+    }
+    let Some(id) = caja.reto else { return };
+    let Some(reto) = buscar(id) else {
+        problemas.error(
+            ruta,
+            &caja.campo,
+            format!("el reto {id} no está en caja-distrito/"),
+        );
+        return;
+    };
+    comprobar_publicado(distrito, reto, &caja.campo, problemas);
+    let Some(escribir) = &reto.fuente.escribir else {
+        problemas.error(
+            ruta,
+            &caja.campo,
+            format!("{id} tiene que ser de tipo «escribir»"),
+        );
+        return;
+    };
+    if let Some(solucion) = &escribir.solucion
+        && !tabla.programa.contains(solucion.trim())
+    {
+        problemas.error(
+            &montaje.ruta,
+            "[montaje].programa",
+            format!("tiene que llevar dentro la solución de {id}, letra por letra"),
+        );
+    }
+}
+
+fn validar_etapa(etapa: &str, repo: &Path, ruta: &str, campo: &str, problemas: &mut Problemas) {
+    if !repo.join("examples").join(format!("{etapa}.rs")).is_file() {
+        problemas.error(ruta, campo, format!("no existe examples/{etapa}.rs"));
+    }
+}
+
+fn validar_orden_de_los_distritos(contenido: &Contenido, problemas: &mut Problemas) {
+    let tras = |id: &str| -> Vec<String> {
+        contenido
+            .distritos
+            .iter()
+            .find(|d| d.carpeta == id)
+            .and_then(|d| d.fuente.desbloqueo.as_ref())
+            .map(|d| d.tras.clone())
+            .unwrap_or_default()
+    };
+    for distrito in &contenido.distritos {
+        for id in tras(&distrito.carpeta) {
+            if contenido.distritos.iter().all(|d| d.carpeta != id) {
+                problemas.error(
+                    &distrito.ruta,
+                    "desbloqueo",
+                    format!("va detrás de «{id}», que no existe"),
+                );
+            }
+        }
+    }
+    let todos = contenido.distritos.iter().map(|d| d.carpeta.as_str());
+    if let Some(ciclo) = buscar_ciclo(todos, tras)
+        && let Some(primero) = contenido
+            .distritos
+            .iter()
+            .find(|d| ciclo.contains(&d.carpeta))
+    {
+        problemas.error(
+            &primero.ruta,
+            "desbloqueo",
+            format!("se esperan en círculo: {}", ciclo.join(" → ")),
+        );
+    }
+}
+
+/// Cada ranura con sus variantes, y cada reto en una sola ranura de todo el juego (6.6.4). Los pasos
+/// de un montaje también son ruedas.
+fn validar_ranuras(contenido: &Contenido, problemas: &mut Problemas) {
+    let mut usados: BTreeMap<&str, String> = BTreeMap::new();
+    for distrito in &contenido.distritos {
+        let f = &distrito.fuente;
+        let ruta = distrito.ruta.as_str();
+        for caja in &f.cajas {
+            for (n, ranura) in caja.ranuras.iter().enumerate() {
+                let campo = format!("[[cajas]] {}, ranura {}", caja.id, n + 1);
+                if ranura.nivel == Nivel::J {
+                    problemas.error(ruta, &campo, "`nivel` es N1, N2 o N3");
+                }
+                if contenido.catalogos.concepto(&ranura.concepto).is_none() {
+                    problemas.error(ruta, &campo, falta_concepto(&ranura.concepto));
+                }
+                match ranura.variantes.len() {
+                    0 => problemas.error(ruta, &campo, "no tiene ninguna variante"),
+                    1 => f.falta(
+                        ruta,
+                        &campo,
+                        "tiene una sola variante: tras un fallo no hay otra con la que volver",
+                        problemas,
+                    ),
+                    _ => {}
+                }
+                let mut tipos = BTreeSet::new();
+                for id in &ranura.variantes {
+                    let Some(reto) = distrito.retos.iter().find(|r| &r.fuente.id == id) else {
+                        problemas.error(
+                            ruta,
+                            &campo,
+                            format!("el reto {id} no está en {}", distrito.carpeta),
+                        );
+                        continue;
+                    };
+                    tipos.insert(reto.fuente.tipo);
+                    validar_variante(
+                        distrito,
+                        reto,
+                        &ranura.concepto,
+                        ranura.nivel,
+                        &campo,
+                        problemas,
+                    );
+                    apuntar(
+                        &mut usados,
+                        id,
+                        format!("{}/{}", f.id, caja.id),
+                        ruta,
+                        &campo,
+                        problemas,
+                    );
+                }
+                if ranura.variantes.len() > 1 && tipos.len() == 1 {
+                    problemas.aviso(
+                        ruta,
+                        &campo,
+                        "todas sus variantes son del mismo tipo: es mejor que cambie",
+                    );
+                }
+            }
+            if caja.ranuras.is_empty() && caja.aspecto != Aspecto::Taquilla {
+                problemas.error(
+                    ruta,
+                    format!("[[cajas]] {}", caja.id),
+                    "no tiene ninguna ranura: apúntala cuando tenga la primera",
+                );
+            }
+        }
+        for montaje in distrito.retos.iter().filter(|r| r.fuente.montaje.is_some()) {
+            validar_pasos(distrito, montaje, &mut usados, problemas);
+        }
+    }
+}
+
+fn apuntar<'a>(
+    usados: &mut BTreeMap<&'a str, String>,
+    id: &'a str,
+    donde: String,
+    ruta: &str,
+    campo: &str,
+    problemas: &mut Problemas,
+) {
+    if let Some(anterior) = usados.get(id) {
+        problemas.error(
+            ruta,
+            campo,
+            format!("el reto {id} ya sale en {anterior}: cada reto va en una sola ranura"),
+        );
+    } else {
+        usados.insert(id, donde);
+    }
+}
+
+fn validar_variante(
+    distrito: &Distrito,
+    reto: &RetoLeido,
+    concepto: &str,
+    nivel: Nivel,
+    campo: &str,
+    problemas: &mut Problemas,
+) {
+    let f = &reto.fuente;
+    let ruta = distrito.ruta.as_str();
+    let principal = f.conceptos.first().map_or("ninguno", String::as_str);
+    if principal != concepto {
+        problemas.error(
+            ruta,
+            campo,
+            format!(
+                "es de {concepto} y el concepto principal de {} es {principal}",
+                f.id
+            ),
+        );
+    }
+    if f.nivel != nivel {
+        problemas.error(
+            ruta,
+            campo,
+            format!("es {nivel:?} y {} es {:?}", f.id, f.nivel),
+        );
+    }
+    comprobar_publicado(distrito, reto, campo, problemas);
+    if f.plataformas
+        .as_ref()
+        .is_some_and(|p| !p.contains(&Plataforma::Web))
+    {
+        problemas.error(
+            ruta,
+            campo,
+            format!(
+                "{} no se juega en la web, y las cajas se abren en las dos",
+                f.id
+            ),
+        );
+    }
+}
+
+/// Una caja no puede usar un reto retirado. Y si el distrito está publicado, tampoco uno a medias: la
+/// versión publicada solo trae los retos `publicado`.
+fn comprobar_publicado(
+    distrito: &Distrito,
+    reto: &RetoLeido,
+    campo: &str,
+    problemas: &mut Problemas,
+) {
+    let f = &reto.fuente;
+    let ruta = distrito.ruta.as_str();
+    if f.estado == Estado::Retirado {
+        problemas.error(ruta, campo, format!("{} está retirado", f.id));
+    } else if distrito.fuente.publicado && f.estado != Estado::Publicado {
+        problemas.error(
+            ruta,
+            campo,
+            format!("{} no está publicado, y el distrito sí", f.id),
+        );
+    }
+}
+
+/// Los pasos de un montaje: retos normales del mismo distrito cuyo programa, con la respuesta buena
+/// puesta, es el que se monta.
+fn validar_pasos<'a>(
+    distrito: &'a Distrito,
+    montaje: &'a RetoLeido,
+    usados: &mut BTreeMap<&'a str, String>,
+    problemas: &mut Problemas,
+) {
+    let Some(tabla) = &montaje.fuente.montaje else {
+        return;
+    };
+    let ruta = montaje.ruta.as_str();
+    let campo = "[montaje].pasos";
+    for id in &tabla.pasos {
+        let paso = distrito
+            .retos
+            .iter()
+            .find(|r| !r.de_la_caja && &r.fuente.id == id);
+        let Some(paso) = paso else {
+            problemas.error(
+                ruta,
+                campo,
+                format!("el reto {id} no está en los retos de {}", distrito.carpeta),
+            );
+            continue;
+        };
+        let f = &paso.fuente;
+        if !matches!(
+            f.tipo,
+            TipoReto::Ordenar
+                | TipoReto::Hueco
+                | TipoReto::PredecirSalida
+                | TipoReto::CompletarMatch
+        ) {
+            problemas.error(
+                ruta,
+                campo,
+                format!(
+                    "{id} es de tipo «{}»; un paso es de ordenar, hueco, predecir_salida o completar_match",
+                    f.tipo.nombre()
+                ),
+            );
+        }
+        // Si el código está mal, ya se ha dicho en el propio reto.
+        if let Ok(Some(codigo)) = codigo_canonico(f)
+            && codigo != tabla.programa
+        {
+            problemas.error(
+                ruta,
+                campo,
+                format!("{id}, resuelto, no tiene el mismo programa que el montaje"),
+            );
+        }
+        let principal = f.conceptos.first().map_or("", String::as_str);
+        validar_variante(distrito, paso, principal, f.nivel, campo, problemas);
+        apuntar(
+            usados,
+            id,
+            montaje.fuente.id.clone(),
+            ruta,
+            campo,
+            problemas,
+        );
+    }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Los retos
+// ---------------------------------------------------------------------------------------------
+
+fn falta_concepto(id: &str) -> String {
+    format!("el concepto {id} no está en conceptos.toml")
+}
+
+fn validar_reto(
+    contenido: &Contenido,
+    distrito: &Distrito,
+    reto: &RetoLeido,
+    repo: &Path,
+    problemas: &mut Problemas,
+) {
+    let f = &reto.fuente;
+    let ruta = reto.ruta.as_str();
+    let catalogos = &contenido.catalogos;
+    for id in &f.conceptos {
+        if catalogos.concepto(id).is_none() {
+            problemas.error(ruta, "conceptos", falta_concepto(id));
+        }
+    }
+    if catalogos.seccion(&f.libro).is_none() {
+        problemas.error(ruta, "libro", falta_seccion(&f.libro));
+    }
+    for (campo, id) in malentendidos_citados(f) {
+        if catalogos.malentendido(&id).is_none() {
+            problemas.error(
+                ruta,
+                campo,
+                format!("el malentendido «{id}» no está en malentendidos.toml"),
+            );
+        }
+    }
+    if let Some(encargo) = &f.encargo {
+        validar_etapa(&encargo.etapa, repo, ruta, "[encargo].etapa", problemas);
+    }
+    validar_guion_del_reto(contenido, distrito, reto, problemas);
+    if let Some(ficha) = &f.leer_ficha {
+        validar_ficha_leida(contenido, reto, ficha, problemas);
+    }
+}
+
+/// Todos los malentendidos que cita un reto, con el campo en el que están. Se buscan en su forma de
+/// JSON: así no hay que nombrar uno a uno los once sitios donde puede haberlos.
+pub fn malentendidos_citados(f: &RetoFuente) -> Vec<(String, String)> {
+    fn buscar(valor: &Value, campo: &str, lista: &mut Vec<(String, String)>) {
+        match valor {
+            Value::Object(tabla) => {
+                for (clave, valor) in tabla {
+                    match valor.as_str() {
+                        Some(id) if clave == "malentendido" => {
+                            lista.push((campo.to_string(), id.to_string()));
+                        }
+                        _ if campo.is_empty() => buscar(valor, clave, lista),
+                        _ => buscar(valor, &format!("{campo}.{clave}"), lista),
+                    }
+                }
+            }
+            Value::Array(elementos) => {
+                for (n, valor) in elementos.iter().enumerate() {
+                    buscar(valor, &format!("{campo} {}", n + 1), lista);
+                }
+            }
+            _ => {}
+        }
+    }
+    let mut lista = Vec::new();
+    buscar(&serde_json::to_value(f).unwrap_or_default(), "", &mut lista);
+    lista
+}
+
+fn validar_guion_del_reto(
+    contenido: &Contenido,
+    distrito: &Distrito,
+    reto: &RetoLeido,
+    problemas: &mut Problemas,
+) {
+    let f = &reto.fuente;
+    let ruta = reto.ruta.as_str();
+    let Some(id) = &f.guion else {
+        if matches!(f.nivel, Nivel::N2 | Nivel::N3)
+            && PARADAS_CON_GUION.contains(&distrito.fuente.parada)
+            && f.codigo.is_some()
+        {
+            let mensaje =
+                "falta: en las paradas 5, 6 y 13, los retos N2 y N3 llevan su propia lámina";
+            if f.estado == Estado::Borrador {
+                problemas.aviso(ruta, "guion", mensaje);
+            } else {
+                problemas.error(ruta, "guion", mensaje);
+            }
+        }
+        return;
+    };
+    let Some(guion) = contenido.guion(id) else {
+        problemas.error(ruta, "guion", format!("el guion {id} no existe"));
+        return;
+    };
+    if let Ok(Some(codigo)) = codigo_canonico(f)
+        && codigo != guion.codigo
+    {
+        problemas.error(
+            ruta,
+            "guion",
+            format!("el código de {id} tiene que ser igual que el del reto, letra por letra"),
+        );
+    }
+    for pista in &f.pistas {
+        if let Some(paso) = pista.paso_guion
+            && !(1..=guion.pasos.len()).contains(&(paso as usize))
+        {
+            problemas.error(
+                ruta,
+                "[[pistas]].paso_guion",
+                format!("{id} no tiene paso {paso}: tiene {}", guion.pasos.len()),
+            );
+        }
+    }
+    if let Some(evento) = f.senalar.as_ref().and_then(|s| s.de_guion.as_ref())
+        && lineas_del_evento(guion, evento).is_empty()
+    {
+        problemas.error(
+            ruta,
+            "[senalar].de_guion",
+            format!(
+                "en {id} no hay ningún «{}» de `{}`",
+                evento.evento, evento.variable
+            ),
+        );
+    }
+}
+
+fn validar_ficha_leida(
+    contenido: &Contenido,
+    reto: &RetoLeido,
+    ficha: &LeerFicha,
+    problemas: &mut Problemas,
+) {
+    let mensaje = match contenido.buscar(&ficha.de) {
+        None => format!("el reto {} no existe", ficha.de),
+        Some(otro) if otro.fuente.id == reto.fuente.id => {
+            "un reto no puede leer su propia ficha".into()
+        }
+        Some(otro)
+            if otro
+                .fuente
+                .verificacion
+                .as_ref()
+                .is_none_or(|v| v.resultado != Resultado::NoCompila) =>
+        {
+            format!(
+                "{} tiene que ser un reto que no compila: su ficha es la que se lee",
+                ficha.de
+            )
+        }
+        Some(_) => return,
+    };
+    problemas.error(&reto.ruta, "[leer_ficha].de", mensaje);
+}

@@ -16,10 +16,11 @@ use taller::{EstadoTaller, FinPrograma};
 
 use super::Problemas;
 use super::codigo;
-use super::ejecucion::{self, Corrida, Encargo, Entorno, Hecho};
+use super::ejecucion::{self, Corrida, Encargo, Entorno, Hecho, Programa};
 use super::fuente::*;
 use super::instantaneas;
 use super::leer::{Contenido, RetoLeido};
+use super::nombres;
 use super::salida::{en_una_linea, misma_salida, normalizar_salida};
 use super::validar::codigo_canonico;
 
@@ -48,7 +49,7 @@ pub struct Trabajo {
     pub nombre: String,
     /// Dónde está en el TOML, para el mensaje.
     pub campo: String,
-    pub codigo: String,
+    pub programa: Programa,
     pub entrada: String,
     pub argumentos: Vec<String>,
     pub espera: Espera,
@@ -175,13 +176,13 @@ pub fn verificar(contenido: &Contenido, entorno: &Entorno, opciones: &Opciones) 
 
     // 7 a 9. Compilar y ejecutar, sin repetir programas iguales.
     let mut unicos: Vec<(&Trabajo, Encargo)> = Vec::new();
-    let mut indice: HashMap<(String, String, Vec<String>), usize> = HashMap::new();
+    let mut indice: HashMap<(&Programa, &str, &[String]), usize> = HashMap::new();
     let mut de_trabajo: Vec<usize> = Vec::new();
     for trabajo in &todos {
         let clave = (
-            trabajo.codigo.clone(),
-            trabajo.entrada.clone(),
-            trabajo.argumentos.clone(),
+            &trabajo.programa,
+            trabajo.entrada.as_str(),
+            trabajo.argumentos.as_slice(),
         );
         let encargo = trabajo.encargo();
         let n = *indice.entry(clave).or_insert_with(|| {
@@ -223,7 +224,7 @@ pub fn verificar(contenido: &Contenido, entorno: &Entorno, opciones: &Opciones) 
             && let Some(posicion) = retos.iter().position(|r| r.fuente.id == ficha.de)
             && let Some(original) = por_reto[posicion]
                 .iter()
-                .position(|t| t.nombre == "original")
+                .position(|t| t.nombre == nombres::ORIGINAL)
         {
             comprobar_ficha(
                 reto,
@@ -273,7 +274,7 @@ fn ejecutar_en_paralelo(
                     };
                     let hecho = ejecucion::compilar_y_ejecutar(
                         entorno,
-                        &trabajo.codigo,
+                        &trabajo.programa,
                         &trabajo.entrada,
                         &trabajo.argumentos,
                         *encargo,
@@ -311,7 +312,7 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
             Trabajo {
                 nombre,
                 campo,
-                codigo,
+                programa: Programa::del_reto(f, codigo),
                 entrada: entrada.clone(),
                 argumentos: argumentos.clone(),
                 espera,
@@ -333,7 +334,7 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
 
     if let (Some(v), Some(codigo)) = (&f.verificacion, &canonico) {
         lista.push(nuevo(
-            "original".into(),
+            nombres::ORIGINAL.into(),
             "[verificacion]".into(),
             codigo.clone(),
             Espera::Declarado {
@@ -346,8 +347,8 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
     // La chuleta, si trae código, se compila y ejecuta como cualquier otro programa.
     for pista in &f.pistas {
         if let (Some(codigo), Some(salida)) = (&pista.codigo, &pista.salida) {
-            lista.push(nuevo(
-                "chuleta".into(),
+            let trabajo = nuevo(
+                nombres::CHULETA.into(),
                 "[[pistas]] chuleta".into(),
                 codigo.clone(),
                 Espera::Declarado {
@@ -360,7 +361,12 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
                     determinista: true,
                 },
                 "",
-            ));
+            );
+            // Es otro programa: no lleva los archivos del reto.
+            lista.push(Trabajo {
+                programa: Programa::suelto(codigo.clone()),
+                ..trabajo
+            });
         }
     }
 
@@ -393,7 +399,7 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
             for a in h.aceptadas.iter().skip(1) {
                 if let (Some(programa), Some(salida)) = (con(&h.id, &a.texto), &salida_correcta) {
                     lista.push(nuevo(
-                        format!("aceptada {}={}", h.id, a.texto),
+                        nombres::aceptada(&h.id, a),
                         format!("[[hueco.huecos]] {}.aceptadas «{}»", h.id, a.texto),
                         programa,
                         Espera::Correcta {
@@ -409,7 +415,7 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
                     incorrecta(i.declarado(), &salida_correcta),
                 ) {
                     lista.push(nuevo(
-                        format!("incorrecta {}={}", h.id, i.texto),
+                        nombres::incorrecta(&h.id, i),
                         format!("[[hueco.huecos]] {}.incorrectas «{}»", h.id, i.texto),
                         programa,
                         espera,
@@ -430,7 +436,7 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
                     (codigo::sustituir(codigo, &valores), &salida_correcta)
                 {
                     lista.push(nuevo(
-                        format!("solucion {}", n + 1),
+                        nombres::solucion(n),
                         format!("[[hueco.soluciones]] {}", n + 1),
                         programa,
                         Espera::Correcta {
@@ -452,7 +458,7 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
                     incorrecta(c.declarado(), &salida_correcta),
                 ) {
                     lista.push(nuevo(
-                        format!("combinacion incorrecta {}", n + 1),
+                        nombres::combinacion_incorrecta(n),
                         format!("[[hueco.combinaciones_incorrectas]] {}", n + 1),
                         programa,
                         espera,
@@ -471,7 +477,7 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
         for (n, a) in t.arreglos.iter().enumerate() {
             if let Ok(programa) = codigo::sustituir(codigo, &a.zonas) {
                 lista.push(nuevo(
-                    format!("arreglo {}", zonas(&a.zonas)),
+                    nombres::arreglo(a),
                     format!("[[arreglar.arreglos]] {}", n + 1),
                     programa,
                     Espera::Correcta {
@@ -488,7 +494,7 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
                 incorrecta(a.declarado(), &esperada),
             ) {
                 lista.push(nuevo(
-                    format!("incorrecto {}", zonas(&a.zonas)),
+                    nombres::arreglo_incorrecto(a),
                     format!("[[arreglar.incorrectos]] {}", n + 1),
                     programa,
                     espera,
@@ -508,7 +514,7 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
                     }
                 };
                 lista.push(nuevo(
-                    format!("propuesta {}", zonas(&p.zonas)),
+                    nombres::propuesta(p),
                     format!("[[arreglar.propuestas]] {}", n + 1),
                     programa,
                     espera,
@@ -528,7 +534,7 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
         };
         for (n, a) in t.arreglos.iter().enumerate() {
             lista.push(nuevo(
-                format!("arreglo linea {}: {}", a.linea, a.texto.trim()),
+                nombres::arreglo_de_linea(a),
                 format!("[[encontrar_bug.arreglos]] {}", n + 1),
                 con_linea(a.linea, &a.texto),
                 Espera::Correcta {
@@ -541,7 +547,7 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
         for (n, a) in t.arreglos_incorrectos.iter().enumerate() {
             if let Some(espera) = incorrecta(a.declarado(), &esperada) {
                 lista.push(nuevo(
-                    format!("arreglo incorrecto linea {}: {}", a.linea, a.texto.trim()),
+                    nombres::arreglo_de_linea_incorrecto(a),
                     format!("[[encontrar_bug.arreglos_incorrectos]] {}", n + 1),
                     con_linea(a.linea, &a.texto),
                     espera,
@@ -597,7 +603,7 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
                     }
                 };
                 lista.push(nuevo(
-                    format!("paleta {}", zonas(&valores)),
+                    nombres::paleta(&valores),
                     "[completar_match]".into(),
                     programa,
                     espera,
@@ -705,7 +711,7 @@ fn trabajos_ordenar(
         nuevas[indice] = format!("{sangria}{}", trampa.texto.trim());
         if let Some(espera) = incorrecta(trampa.declarado(), salida_correcta) {
             lista.push(nuevo(
-                format!("trampa {}", trampa.texto.trim()),
+                nombres::trampa(trampa),
                 format!("[[ordenar.trampas]] {}", n + 1),
                 nuevas.join("\n") + "\n",
                 espera,
@@ -782,14 +788,6 @@ fn describir_orden(orden: &[usize]) -> String {
     movidas.join(",")
 }
 
-fn zonas(valores: &BTreeMap<String, String>) -> String {
-    valores
-        .iter()
-        .map(|(k, v)| format!("{k}={v}"))
-        .collect::<Vec<_>>()
-        .join(", ")
-}
-
 // ---------------------------------------------------------------------------------------------
 // 10. Comparar con lo declarado
 // ---------------------------------------------------------------------------------------------
@@ -804,7 +802,19 @@ pub fn describir(hecho: &Hecho) -> String {
         return format!("no se pudo compilar ({fallo})");
     }
     if !hecho.compila {
-        return format!("no compila: {}", lista_errores(&errores_reales(hecho)));
+        let de_otro_archivo = hecho
+            .diagnosticos
+            .iter()
+            .filter(|d| d.es_error())
+            .find_map(|d| d.archivo.as_deref());
+        let donde = match de_otro_archivo {
+            Some(archivo) => format!(" (el error está en {archivo})"),
+            None => String::new(),
+        };
+        return format!(
+            "no compila: {}{donde}",
+            lista_errores(&errores_reales(hecho))
+        );
     }
     match &hecho.taller {
         None => "compila".into(),
@@ -880,11 +890,12 @@ fn comparar(reto: &RetoLeido, trabajo: &Trabajo, hecho: &Hecho, problemas: &mut 
             determinista,
         } => {
             for mensaje in comparar_declarado(declarado, *determinista, hecho) {
-                let prefijo = if trabajo.nombre == "original" || trabajo.nombre == "chuleta" {
-                    String::new()
-                } else {
-                    format!("«{}»: ", nombre_corto(&trabajo.nombre))
-                };
+                let prefijo =
+                    if [nombres::ORIGINAL, nombres::CHULETA].contains(&trabajo.nombre.as_str()) {
+                        String::new()
+                    } else {
+                        format!("«{}»: ", nombre_corto(&trabajo.nombre))
+                    };
                 problemas.error(ruta, campo, format!("{prefijo}{mensaje}"));
             }
         }
@@ -984,6 +995,19 @@ pub fn comparar_declarado(d: &Declarado, determinista: bool, hecho: &Hecho) -> V
         return mensajes;
     }
 
+    if resultado == Resultado::NoCompila
+        && let Some((archivo, d)) = hecho
+            .diagnosticos
+            .iter()
+            .filter(|d| d.es_error())
+            .find_map(|d| Some((d.archivo.as_ref()?, d)))
+    {
+        mensajes.push(format!(
+            "rustc da {} en {archivo}: el error de un reto tiene que estar en src/main.rs, que es lo que se ve",
+            d.codigo_o_sintaxis()
+        ));
+        return mensajes;
+    }
     if resultado == Resultado::NoCompila {
         let reales = errores_reales(hecho);
         let declarados: BTreeSet<(String, u32)> = d

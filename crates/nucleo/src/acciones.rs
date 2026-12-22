@@ -10,7 +10,9 @@
 use serde::{Deserialize, Serialize};
 
 use crate::clasico::Intento;
-use crate::contenido::{CajaId, Respuesta, RetoId};
+#[cfg(feature = "superficie-completa")]
+use crate::contenido::ConceptoId;
+use crate::contenido::{CajaId, Parada, Respuesta, RetoId};
 use crate::perfil::{Dificultad, Perfil};
 use crate::vista::VistaPartida;
 
@@ -21,7 +23,7 @@ use crate::vista::VistaPartida;
 pub enum Accion {
     /// Ponerse delante de una caja. Si estaba a medias, sigue donde se dejó; si ya se abrió (o en la
     /// taquilla saltó la alarma), empieza de nuevo.
-    EmpezarCaja { parada: u8, caja: CajaId },
+    EmpezarCaja { parada: Parada, caja: CajaId },
     /// Quien juega probó una combinación en una rueda: su respuesta al reto.
     Responder {
         reto: RetoId,
@@ -112,7 +114,7 @@ pub enum Evento {
     /// Se abrió una caja: la apertura corta.
     CajaAbierta { caja: CajaId },
     /// Se abrió la caja del distrito: la apertura completa.
-    CajaDistritoAbierta { parada: u8 },
+    CajaDistritoAbierta { parada: Parada },
     /// La taquilla contestó a una combinación, con una pista por cifra.
     CombinacionProbada { intento: Intento, quedan: u8 },
     /// Lo tecleado no es una combinación (faltan cifras, hay una repetida...). No gasta intento.
@@ -126,14 +128,14 @@ pub enum Evento {
     #[cfg(feature = "superficie-completa")]
     PreguntaPorque { reto: RetoId, razones: Vec<String> },
     #[cfg(feature = "superficie-completa")]
-    RefuerzoOfrecido { concepto: completa::ConceptoId },
+    RefuerzoOfrecido { concepto: ConceptoId },
     #[cfg(feature = "superficie-completa")]
     BolsaCobrada { monedas: u32, prima: u32 },
     #[cfg(feature = "superficie-completa")]
-    PestilloRetirado { parada: u8, dorado: bool },
+    PestilloRetirado { parada: Parada, dorado: bool },
     #[cfg(feature = "superficie-completa")]
     LlaveCambia {
-        concepto: completa::ConceptoId,
+        concepto: ConceptoId,
         talla: completa::Talla,
         oxido: completa::Oxido,
     },
@@ -166,6 +168,8 @@ pub struct Resultado {
 pub mod completa {
     use serde::{Deserialize, Serialize};
 
+    use crate::contenido::{ConceptoId, Parada};
+
     macro_rules! id {
         ($($nombre:ident),*) => {$(
             #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -174,7 +178,7 @@ pub mod completa {
             pub struct $nombre(pub String);
         )*};
     }
-    id!(ConceptoId, LogroId, CosmeticoId);
+    id!(LogroId, CosmeticoId);
 
     #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
     #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
@@ -200,7 +204,7 @@ pub mod completa {
     #[serde(tag = "tipo")]
     pub enum FiltroRepaso {
         Todo,
-        Parada { parada: u8 },
+        Parada { parada: Parada },
         Llave { concepto: ConceptoId },
     }
 
@@ -211,7 +215,7 @@ pub mod completa {
         FichaEscribano { codigo: String },
         Lamina { guion: String, pasos: u8 },
         Libro { capitulo: String },
-        PlanDelJefe { parada: u8 },
+        PlanDelJefe { parada: Parada },
     }
 
     #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

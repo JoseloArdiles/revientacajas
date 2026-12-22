@@ -1,11 +1,6 @@
 // Envoltura del núcleo (plan maestro 6.5.2): carga el WASM y expone el `Motor`.
 // Los tipos vienen de Rust, generados por `tsify` en `generado/nucleo.d.ts`.
-import iniciar, {
-	Motor,
-	guion_resuelto,
-	guiones_disponibles,
-	version_nucleo
-} from './generado/nucleo.js';
+import iniciar, { Motor, version_nucleo } from './generado/nucleo.js';
 import urlWasm from './generado/nucleo_bg.wasm?url';
 
 export type {
@@ -33,10 +28,27 @@ export { Motor };
 
 let cargado: Promise<void> | undefined;
 
-/** Carga el WASM una sola vez y devuelve un motor con una partida nueva. */
-export async function cargarMotor(): Promise<{ motor: Motor; version: string }> {
+/**
+ * Carga el WASM una sola vez y devuelve un motor con una partida nueva.
+ *
+ * `indice` es el texto de `indice.json` (ver `descargarContenido`). Sin él, el motor usa las cajas
+ * de ejemplo que lleva el propio núcleo.
+ */
+export async function cargarMotor(indice?: string): Promise<{ motor: Motor; version: string }> {
 	await cargarWasm();
-	return { motor: new Motor(undefined, undefined, semillaNueva()), version: version_nucleo() };
+	return { motor: new Motor(indice, undefined, semillaNueva()), version: version_nucleo() };
+}
+
+/**
+ * Descarga un archivo del contenido y devuelve su texto, tal como lo pide el motor: `indice.json`
+ * para crearlo y, antes de cada caja, el que diga `motor.por_cargar(caja)`, para `cargar_distrito`.
+ */
+export async function descargarContenido(ruta: string): Promise<string> {
+	const respuesta = await fetch(`/contenido/${ruta}`);
+	if (!respuesta.ok) {
+		throw new Error(`No se ha podido descargar /contenido/${ruta} (${respuesta.status})`);
+	}
+	return respuesta.text();
 }
 
 /** 64 bits al azar para una partida nueva. Todo el azar del juego sale de este número. */
@@ -49,21 +61,6 @@ function semillaNueva(): bigint {
 async function cargarWasm(): Promise<void> {
 	cargado ??= iniciar({ module_or_path: urlWasm }).then(() => undefined);
 	await cargado;
-}
-
-/**
- * Láminas (spike S3): «el guion `id` resuelto» por el motor de memoria para `ancho` unidades SVG
- * (480 en escritorio, 320 en móvil). Cada paso trae su escena, su disposición y su error.
- */
-export async function guionResuelto(id: string, ancho: number) {
-	await cargarWasm();
-	return guion_resuelto(id, ancho);
-}
-
-/** Los guiones que lleva el WASM. */
-export async function guionesDisponibles(): Promise<string[]> {
-	await cargarWasm();
-	return guiones_disponibles();
 }
 
 /** Época fija del juego: el núcleo no tiene reloj y recibe minutos locales desde aquí. */

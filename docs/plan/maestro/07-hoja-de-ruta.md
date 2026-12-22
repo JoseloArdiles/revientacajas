@@ -962,7 +962,7 @@ interfaz solo pinta lo que el núcleo decide.
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
 | NR01 | *Workspace*, `rust-toolchain.toml`, alias de `xtask`, reglas de dependencias comprobadas con `cargo tree` | 1-2 | FP4 | H0 |
-| NR02 | Tipos de contenido **compilados**, `Catalogo`, carga del JSON por distrito. Los tipos fuente (`RetoFuente`) viven en `xtask`, para que el WASM no cargue con `toml` ni `schemars`; falta el `Reto` con los marcadores resueltos en posiciones [S5] | 3-5 | NR01, XT02 | H0-H1a |
+| NR02 | Tipos de contenido **compilados**, `Catalogo`, carga del JSON por distrito. Los tipos fuente (`RetoFuente`) viven en `xtask`, para que el WASM no cargue con `toml` ni `schemars` [S5]. El índice entra en el constructor de `Motor` y cada distrito, con `cargar_distrito` (6.5.2) | 3-5 | NR01, XT02 | H0-H1a |
 | NR03 | `Partida`, `Accion`, `Evento`, `despachar(accion, ahora)` (el núcleo no lee el reloj, K76), `VistaPartida`, semilla determinista | 3-5 | NR01 | H0-H1a |
 | NR04 | Evaluación de T01 a T05, T07, T11 y T12; comparación de respuestas con el analizador léxico de `rustc` (`ra-ap-rustc_lexer`); diferencias de salida con `similar` | 5-8 | NR02, NR03 | H1a-H1 |
 | NR05 | Evaluación de T06 con zonas editables, T08, T09 y T10 | 4-7 | NR04 | H2-v0.3 |
@@ -1002,8 +1002,8 @@ interfaz solo pinta lo que el núcleo decide.
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
 | XT01 | `cargo xtask wasm` y `cargo xtask web` | 2-3 | NR12 | H0 |
-| XT02 | `cargo xtask contenido`: validación, referencias cruzadas, JSON por distrito con *hash*, esquema con `schemars`, `.taplo.toml`. La base viene de S5; faltan: las referencias a `conceptos.toml`, `malentendidos.toml`, `libro.toml` y los guiones; las cajas y ranuras de `distrito.toml`; `[[archivo]]`; el presupuesto con brotli; y los guiones de S3, que pasan a `contenido/distritos/*/guiones/` y se leen con `memoria::leer_toml`, se validan con `memoria::validar` y salen con el resto del JSON (el `build.rs` de `nucleo-web` desaparece) | 4-6 | NR02, S5 | H0-H1a |
-| XT03 | `--verificar` con `rustc`: compila o no, códigos, salida en el *sandbox* del taller, huecos, permutaciones de *parsons*, arreglos, triple coherencia (`memoria::verificar` y el taller), instantáneas de mensajes, caché por *hash*. Tras S5 faltan `traza`, `escribir`, `encargo`, `montaje` y las plantillas, las 200 permutaciones al azar de ordenar, la caché por SHA-256 y traducir las fichas del Escribano | 6-10 | XT02, TA01, ME01 | H1a-H2 |
+| XT02 | `cargo xtask contenido`: validación, referencias cruzadas, JSON por distrito con *hash*, esquema con `schemars`, `.taplo.toml`. La base viene de S5; en H1a se añadieron las referencias a `conceptos.toml`, `malentendidos.toml`, `libro.toml` y los guiones; las cajas y ranuras de `distrito.toml`; `[[archivo]]`; el presupuesto con brotli; `--publicacion`; y los guiones de S3, que ahora están en `contenido/distritos/*/guiones/` y salen con el resto del JSON (el `build.rs` de `nucleo-web` ya no existe). Las referencias a insignias, glosario y fichas del Escribano, y el formato del plan del Jefe, se comprueban cuando exista cada archivo | 4-6 | NR02, S5 | H0-H1a |
+| XT03 | `--verificar` con `rustc`: compila o no, códigos, salida en el *sandbox* del taller, huecos, permutaciones de *parsons*, arreglos, triple coherencia (`memoria::verificar` y el taller), instantáneas de mensajes, caché por *hash*. El programa terminado de un `montaje` ya se verifica (XT02). Faltan `traza`, `escribir`, `encargo` y las plantillas, las 200 permutaciones al azar de ordenar, la caché por SHA-256 y traducir las fichas del Escribano | 6-10 | XT02, TA01, ME01 | H1a-H2 |
 | XT04 | `cargo xtask arte`: Blender sin ventana, AVIF y WebP | 2-4 | A301 | H1 |
 | XT05 | `presupuesto`, `version` (un solo número para escritorio y app), extracción de `rayos-x` | 2-3 | XT01 | H1-v0.3 |
 | XT06 [canon] | Lint pedagógico y del canon (verbos de b.9, términos prohibidos de b.10); `cargo xtask diario analizar` para los diarios de sesión, con las métricas compartidas con `cargo xtask datos` (NR16) [usuario U04] | 2-4 | XT02 y el canon (hecho) | H1 |
@@ -2004,7 +2004,8 @@ agente trabaja en su propio `git worktree` (una carpeta por rama) para no pisar 
 
 **`main` siempre publicable.** Un distrito a medias se puede fusionar sin que lo vean los jugadores:
 su `distrito.toml` lleva `publicado = false` hasta que cumple su definición de terminado, y `xtask`
-excluye sus retos y cajas de la compilación de publicación (se ven en `/dev`); el índice conserva el
+excluye sus retos y cajas de la compilación de publicación (`cargo xtask contenido --publicacion`; sin
+esa opción salen, para verlos en `/dev`); el índice conserva el
 nombre y «qué se aprende» de cada parada para el plano y la ficha en el estado «Sin servicio
 todavía» (K109) [usuario U05]. Así no hacen falta ramas de versión
 ni de corrección urgente.

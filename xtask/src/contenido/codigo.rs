@@ -2,6 +2,7 @@
 
 use std::collections::BTreeMap;
 
+use nucleo::contenido::{CodigoMarcado, Marca};
 use nucleo::{ClaseFicha, separar_en_fichas};
 
 use super::Problemas;
@@ -83,6 +84,30 @@ pub fn sustituir(codigo: &str, valores: &BTreeMap<String, String>) -> Result<Str
     }
     salida.push_str(resto);
     Ok(salida)
+}
+
+/// Cambia los marcadores por posiciones: es la forma del código en el JSON (6.6.9). Un hueco vacío no
+/// ocupa nada y una zona deja su texto inicial.
+pub fn marcar(codigo: &str) -> Result<CodigoMarcado, String> {
+    marcadores(codigo)?;
+    let mut texto = String::with_capacity(codigo.len());
+    let mut marcas = Vec::new();
+    // Los marcadores están bien cerrados: al partir por `@@`, los trozos impares van dentro.
+    for (n, trozo) in codigo.split("@@").enumerate() {
+        if n % 2 == 0 {
+            texto.push_str(trozo);
+            continue;
+        }
+        let (id, inicial) = trozo.split_once(':').unwrap_or((trozo, ""));
+        let desde = texto.len();
+        texto.push_str(inicial);
+        marcas.push(Marca {
+            id: id.to_string(),
+            desde,
+            hasta: texto.len(),
+        });
+    }
+    Ok(CodigoMarcado { texto, marcas })
 }
 
 /// Líneas máximas por capítulo del temario (temario §1.6): 8 en los capítulos 0 a 2, 15 en los 3
@@ -291,6 +316,47 @@ mod pruebas {
     #[test]
     fn un_marcador_sin_cerrar_es_un_error() {
         assert!(marcadores("fn main() { @@hueco }\n").is_err());
+        assert!(marcar("fn main() { @@hueco }\n").is_err());
+    }
+
+    /// Las posiciones son bytes: la «ñ» ocupa dos.
+    #[test]
+    fn los_marcadores_se_convierten_en_posiciones() {
+        let marcado = marcar("ñ(@@a@@, @@b:&str@@)\n").unwrap();
+        assert_eq!(marcado.texto, "ñ(, &str)\n");
+        let posiciones: Vec<_> = marcado
+            .marcas
+            .iter()
+            .map(|m| (m.id.as_str(), m.desde, m.hasta))
+            .collect();
+        assert_eq!(posiciones, [("a", 3, 3), ("b", 5, 9)]);
+        assert_eq!(marcar("sin marcadores\n").unwrap().marcas, []);
+    }
+
+    /// Rellenar en `nucleo` y rellenar aquí dan el mismo programa: lo que se verificó con `rustc` es
+    /// lo que se juega.
+    #[test]
+    fn el_nucleo_rellena_los_huecos_igual() {
+        for (codigo, valores) in [
+            (
+                "fn f(x: @@firma:String@@) {\n    @@cuerpo@@\n}\n",
+                ["&str", "x.len()"],
+            ),
+            ("@@a@@@@b@@", ["ñandú", ""]),
+            ("let @@a:x@@ = «@@b@@»;", ["y", "ó"]),
+        ] {
+            let ids = marcadores(codigo).unwrap();
+            let por_id = ids
+                .iter()
+                .zip(valores)
+                .map(|(m, v)| (m.id.clone(), v.to_string()))
+                .collect();
+            assert_eq!(
+                marcar(codigo).unwrap().con(&valores),
+                sustituir(codigo, &por_id).unwrap(),
+                "{codigo}"
+            );
+        }
     }
 
     #[test]

@@ -26,7 +26,7 @@
 //!
 //! ```
 //! # #[cfg(feature = "toml")] {
-//! let texto = include_str!("../guiones/G05-mover-string.toml");
+//! let texto = include_str!("../../../contenido/distritos/05-el-puerto/guiones/G05-mover-string.toml");
 //! let guion = memoria::leer_toml(texto).unwrap();
 //! let resuelto = memoria::resolver(&guion).unwrap();
 //! let error = resuelto.error.unwrap();

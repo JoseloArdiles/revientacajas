@@ -12,7 +12,9 @@ use schemars::JsonSchema;
 use schemars::generate::SchemaSettings;
 use serde_json::{Map, Value, json};
 
-use super::fuente::{DistritoFuente, RetoFuente, TipoReto};
+use super::catalogos::{ConceptosFuente, LibroFuente, MalentendidosFuente};
+use super::distrito::DistritoFuente;
+use super::fuente::{RetoFuente, TipoReto};
 
 /// El esquema de un reto, ya con las cláusulas por tipo.
 pub fn esquema_reto() -> Value {
@@ -30,9 +32,23 @@ pub fn esquema_reto() -> Value {
     esquema
 }
 
-/// El esquema de `distrito.toml`.
-pub fn esquema_distrito() -> Value {
-    generar::<DistritoFuente>()
+/// Todos los esquemas, con el nombre de su archivo en `contenido/esquema/`.
+pub fn todos() -> [(&'static str, Value); 5] {
+    [
+        ("reto.schema.json", esquema_reto()),
+        ("distrito.schema.json", generar::<DistritoFuente>()),
+        ("conceptos.schema.json", generar::<ConceptosFuente>()),
+        (
+            "malentendidos.schema.json",
+            generar::<MalentendidosFuente>(),
+        ),
+        ("libro.schema.json", generar::<LibroFuente>()),
+    ]
+}
+
+/// El texto de un esquema tal como se guarda.
+pub fn como_texto(esquema: &Value) -> Result<String, String> {
+    Ok(serde_json::to_string_pretty(esquema).map_err(|e| e.to_string())? + "\n")
 }
 
 fn generar<T: JsonSchema>() -> Value {
@@ -113,18 +129,14 @@ fn quitar_null(valor: &mut Value) {
     }
 }
 
-/// Escribe `reto.schema.json` y `distrito.schema.json` en `carpeta`.
+/// Escribe todos los esquemas en `carpeta`.
 pub fn escribir(carpeta: &Path) -> Result<Vec<PathBuf>, String> {
     std::fs::create_dir_all(carpeta)
         .map_err(|e| format!("no se pudo crear {}: {e}", carpeta.display()))?;
     let mut escritos = Vec::new();
-    for (nombre, esquema) in [
-        ("reto.schema.json", esquema_reto()),
-        ("distrito.schema.json", esquema_distrito()),
-    ] {
+    for (nombre, esquema) in todos() {
         let ruta = carpeta.join(nombre);
-        let texto = serde_json::to_string_pretty(&esquema).map_err(|e| e.to_string())? + "\n";
-        std::fs::write(&ruta, texto)
+        std::fs::write(&ruta, como_texto(&esquema)?)
             .map_err(|e| format!("no se pudo escribir {}: {e}", ruta.display()))?;
         escritos.push(ruta);
     }
@@ -156,7 +168,8 @@ mod pruebas {
 
     #[test]
     fn sin_null_en_los_campos_opcionales() {
-        let texto = esquema_reto().to_string();
-        assert!(!texto.contains("\"null\""), "{texto}");
+        for (nombre, esquema) in todos() {
+            assert!(!esquema.to_string().contains("\"null\""), "{nombre}");
+        }
     }
 }

@@ -2524,9 +2524,7 @@ dependencies = [
  "console_error_panic_hook",
  "memoria",
  "nucleo",
- "serde",
  "serde-wasm-bindgen",
- "serde_json",
  "tsify",
  "wasm-bindgen",
 ]
@@ -5797,6 +5795,7 @@ version = "0.0.1"
 dependencies = [
  "brotli",
  "insta",
+ "memoria",
  "nucleo",
  "regex",
  "schemars 1.2.3",

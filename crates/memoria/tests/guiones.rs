@@ -1,5 +1,6 @@
-//! Los guiones de `guiones/`: que están bien escritos y las instantáneas de cada paso
-//! (plan 6.9.6: «cada paso de cada guion tiene una instantánea de su disposición a 480 y a 320»).
+//! Los guiones de `contenido/distritos/*/guiones/`: que están bien escritos y las instantáneas de
+//! cada paso (plan 6.9.6: «cada paso de cada guion tiene una instantánea de su disposición a 480 y a
+//! 320»).
 //!
 //! Las instantáneas son texto, para que un cambio se lea en la revisión como un *diff* normal.
 //! Si cambias el motor a propósito: `cargo insta review` (o `INSTA_UPDATE=always cargo test -p

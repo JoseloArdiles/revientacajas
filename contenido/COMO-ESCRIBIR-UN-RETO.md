@@ -128,6 +128,22 @@ feedback = "..."
 
 Si compila, una de las salidas lleva `correcta = true` y es la real.
 
+**Cada malentendido tiene que existir** en `contenido/malentendidos.toml`. Busca primero si ya está el
+que necesitas: lo normal es que varios retos compartan el mismo. Si no está, añádelo al final:
+
+```toml
+[[malentendido]]
+id = "mover-borra-datos"                 # minúsculas y guiones, sin tildes
+concepto = "C05.4"                       # la llave a la que afecta
+descripcion = "Cree que mover un `String` borra o copia las letras de la consigna."
+cuaderno = "Mover solo cambia quién tiene la llave: las letras no se tocan."
+```
+
+`descripcion` es para quien hace retos y empieza por «Cree que» o «Supone que». `cuaderno` es lo que
+lee quien juega: dice lo que pasa de verdad, sin reñir. Los conceptos y las secciones del Libro
+también tienen su lista, en `contenido/conceptos.toml` y `contenido/libro.toml`; los de El Puerto ya
+están.
+
 Para «¿Qué imprime?» (`tipo = "predecir_salida"`): en N1 se elige entre candidatas y en N2 y N3
 se escribe. En modo `elegir` van 2 o 3 candidatas equivocadas y, como es un reto de elegir,
 también la pregunta del porqué:
@@ -162,8 +178,9 @@ Desde la raíz del repositorio, en PowerShell:
 cargo xtask contenido
 ```
 
-Es la comprobación rápida, sin `rustc`, en menos de 2 segundos: campos, longitudes, código, pistas
-y palabras prohibidas. Cuando no dé errores:
+Es la comprobación rápida, sin `rustc`, en menos de 2 segundos: campos, longitudes, código, pistas,
+palabras prohibidas y que exista todo lo que cita el reto. Saldrán también avisos de lo que falta por
+hacer en los distritos (cajas, plan del Jefe, guiones): no son de tu reto. Cuando no dé errores:
 
 ```powershell
 cargo xtask contenido --verificar

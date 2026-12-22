@@ -1,0 +1,36 @@
+#:schema esquema/libro.schema.json
+# Las secciones de «El lenguaje de programación Rust» que citan los retos: sus direcciones se
+# escriben solo aquí (plan maestro 6.6.5).
+#
+# Pendiente de mirar a mano: que los títulos coinciden con los de la traducción al español. Las
+# páginas en inglés están comprobadas; la web en español no admite consultas automáticas.
+
+[[seccion]]
+id = "3.1"
+titulo = "Variables y mutabilidad"
+es = "https://book.rustlang-es.org/ch03-01-variables-and-mutability.html"
+en = "https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html"
+
+[[seccion]]
+id = "3.5"
+titulo = "Control de flujo"
+es = "https://book.rustlang-es.org/ch03-05-control-flow.html"
+en = "https://doc.rust-lang.org/book/ch03-05-control-flow.html"
+
+[[seccion]]
+id = "4.1"
+titulo = "¿Qué es el ownership?"
+es = "https://book.rustlang-es.org/ch04-01-what-is-ownership.html"
+en = "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+
+[[seccion]]
+id = "4.2"
+titulo = "Referencias y préstamos"
+es = "https://book.rustlang-es.org/ch04-02-references-and-borrowing.html"
+en = "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html"
+
+[[seccion]]
+id = "4.3"
+titulo = "El tipo slice"
+es = "https://book.rustlang-es.org/ch04-03-slices.html"
+en = "https://doc.rust-lang.org/book/ch04-03-slices.html"

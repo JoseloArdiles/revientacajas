@@ -1,0 +1,27 @@
+//! El contenido: las paradas, sus cajas y sus retos.
+//!
+//! Se escribe en TOML (`contenido/`) y `cargo xtask contenido` lo convierte en los JSON que lee el
+//! núcleo. Son de dos clases, para que la web no descargue el juego entero al abrirse:
+//!
+//! - **`indice.json`** ([`Indice`]): las paradas, las cajas con sus ranuras, los conceptos y las
+//!   secciones del Libro. Se descarga al arrancar. No lleva ningún reto, solo sus identificadores.
+//! - **Un archivo por distrito** ([`ArchivoDistrito`]): sus retos y sus guiones. Se descarga al
+//!   entrar en él. El Archivo Municipal lleva dos, uno por sala.
+//!
+//! [`Catalogo`] los reúne: se crea con el índice y va recibiendo distritos.
+//!
+//! Aquí están los tipos **compilados**. Los del TOML (`RetoFuente`...) viven en `xtask` y no llegan
+//! a la web (plan maestro 6.6.9).
+
+mod catalogo;
+mod indice;
+mod reto;
+
+pub use catalogo::Catalogo;
+pub use indice::{ArchivoDistrito, ArchivoIndice, Distrito, Indice, Parada, VERSION_CONTENIDO};
+pub use indice::{
+    Caja, CajaId, ClaseCaja, Concepto, ConceptoId, Malentendido, Ranura, SeccionLibro,
+};
+pub use reto::{ArchivoExtra, CodigoMarcado, Marca, Nivel, Personaje, Pista, Plataforma};
+pub use reto::{Conocida, Cuerpo, Dictamen, Ejemplo, ErrorRustc, FilaTipos, Hueco, Linea, Modo};
+pub use reto::{PreguntaFicha, Prueba, Respuesta, Reto, RetoId, TipoPregunta, Vocabulario};

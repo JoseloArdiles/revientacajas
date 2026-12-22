@@ -17,14 +17,14 @@ use serde::{Deserialize, Serialize};
 use crate::acciones::{Accion, AjusteDeJuego, Evento, Resultado};
 use crate::azar::Azar;
 use crate::clasico::{self, Situacion, leer_combinacion};
-use crate::contenido::{Caja, CajaId, Catalogo, ClaseCaja, Respuesta, RetoId};
+use crate::contenido::{Caja, CajaId, Catalogo, ClaseCaja, Parada, Respuesta, RetoId};
 use crate::error::ErrorNucleo;
 use crate::evaluar::{Veredicto, evaluar};
 use crate::fichas::separar_en_fichas;
 use crate::perfil::{Dificultad, Perfil};
 use crate::ruedas::Ruedas;
 use crate::seleccion::{HistorialReto, elegir_variante};
-use crate::vista::{AccesoCaja, CajaEnJuego, VistaCaja, VistaCerradura, VistaPartida};
+use crate::vista::{AccesoCaja, CajaEnJuego, Contador, VistaCaja, VistaCerradura, VistaPartida};
 use crate::vista::{VistaReto, VistaRueda};
 
 /// La versión del formato en que se guarda la partida.
@@ -71,7 +71,7 @@ struct Reloj {
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 struct Historia {
-    paradas: BTreeMap<u8, EstadoParada>,
+    paradas: BTreeMap<Parada, EstadoParada>,
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
@@ -188,7 +188,7 @@ impl Partida {
     fn empezar_caja(
         &mut self,
         catalogo: &Catalogo,
-        parada: u8,
+        parada: Parada,
         id: CajaId,
     ) -> Result<Vec<Evento>, ErrorNucleo> {
         let caja = catalogo
@@ -198,6 +198,7 @@ impl Partida {
         if self.bloqueada(catalogo, caja) {
             return Err(ErrorNucleo::CajaBloqueada(id.0));
         }
+        comprobar_cargada(catalogo, caja)?;
         if !self.cajas.get(&id).is_some_and(EstadoCaja::a_medias) {
             let estado = self.preparar(caja);
             self.cajas.insert(id.clone(), estado);
@@ -244,12 +245,17 @@ impl Partida {
                 recibido: reto.0,
             });
         }
+        comprobar_cargada(catalogo, caja)?;
         let contenido = catalogo
             .reto(&reto)
             .ok_or_else(|| ErrorNucleo::ContenidoInvalido(format!("falta el reto {}", reto.0)))?;
+        // De momento solo se corrige «¿Compila?»: los demás tipos llegan con NR04.
+        let respuesta_correcta = contenido
+            .respuesta_correcta()
+            .ok_or(ErrorNucleo::NoDisponible("corregir este tipo de reto"))?;
 
         let (acierto, enciende_piloto) = match contestacion {
-            Contestacion::Respuesta(respuesta) => match evaluar(contenido, respuesta) {
+            Contestacion::Respuesta(respuesta) => match evaluar(respuesta_correcta, respuesta) {
                 Veredicto::Abierta => (true, false),
                 Veredicto::Alarma => (false, true),
             },
@@ -267,7 +273,7 @@ impl Partida {
         let mut eventos = vec![Evento::ExplicacionLista {
             reto,
             correcta: acierto,
-            respuesta_correcta: contenido.respuesta,
+            respuesta_correcta,
             explicacion: contenido.explicacion.clone(),
         }];
         if acierto {
@@ -363,7 +369,7 @@ impl Partida {
             ClaseCaja::Distrito => Evento::CajaDistritoAbierta {
                 parada: caja.parada,
             },
-            ClaseCaja::Taquilla | ClaseCaja::Hucha => Evento::CajaAbierta {
+            _ => Evento::CajaAbierta {
                 caja: caja.id.clone(),
             },
         }
@@ -376,15 +382,26 @@ impl Partida {
             .is_some_and(|p| p.cajas_abiertas.contains(&caja.id))
     }
 
-    /// Cada caja abre la siguiente de su parada (canon d.2). Qué paradas están abiertas lo dirá el
-    /// contenido de cada distrito (`desbloqueo`, NR02): el prólogo siempre lo está.
+    /// Cada caja abre la siguiente de su parada (canon d.2), y cada parada, las que van detrás
+    /// (c.4). La blindada es opcional: no cierra el paso a nadie.
     fn bloqueada(&self, catalogo: &Catalogo, caja: &Caja) -> bool {
-        catalogo
+        let parada_cerrada = catalogo
+            .distrito(caja.parada)
+            .is_some_and(|d| d.tras.iter().any(|p| !self.terminada(catalogo, *p)));
+        let falta_una_anterior = catalogo
             .cajas()
             .iter()
-            .filter(|c| c.parada == caja.parada)
             .take_while(|c| c.id != caja.id)
-            .any(|anterior| !self.abierta_alguna_vez(anterior))
+            .filter(|c| c.parada == caja.parada && c.clase.es_obligatoria())
+            .any(|anterior| !self.abierta_alguna_vez(anterior));
+        parada_cerrada || falta_una_anterior
+    }
+
+    /// Una parada se termina al abrir su caja del distrito.
+    fn terminada(&self, catalogo: &Catalogo, parada: Parada) -> bool {
+        catalogo.cajas().iter().any(|c| {
+            c.parada == parada && c.clase == ClaseCaja::Distrito && self.abierta_alguna_vez(c)
+        })
     }
 
     /// Lo que la interfaz pinta, sin soluciones.
@@ -411,8 +428,6 @@ impl Partida {
     }
 
     fn vista_caja(&self, catalogo: &Catalogo, caja: &Caja) -> VistaCaja {
-        let de_su_parada = || catalogo.cajas().iter().filter(|c| c.parada == caja.parada);
-        let anteriores = de_su_parada().take_while(|c| c.id != caja.id).count();
         let acceso = if self.abierta_alguna_vez(caja) {
             AccesoCaja::Abierta
         } else if self.bloqueada(catalogo, caja) {
@@ -425,10 +440,10 @@ impl Partida {
         VistaCaja {
             id: caja.id.clone(),
             parada: caja.parada,
+            sala: caja.sala.clone(),
             nombre: caja.nombre.clone(),
             clase: caja.clase,
-            numero: anteriores as u8 + 1,
-            total: de_su_parada().count() as u8,
+            contador: contador(catalogo, caja),
             acceso,
         }
     }
@@ -482,6 +497,29 @@ impl Partida {
     }
 }
 
+/// Los retos de una caja se descargan con su distrito: sin ellos no se puede jugar.
+fn comprobar_cargada(catalogo: &Catalogo, caja: &Caja) -> Result<(), ErrorNucleo> {
+    match catalogo.por_cargar(caja) {
+        Some(archivo) => Err(ErrorNucleo::SinCargar {
+            archivo: archivo.to_string(),
+        }),
+        None => Ok(()),
+    }
+}
+
+/// «Caja 2 de 4»: cuenta las cajas obligatorias de su parada (o de su sala, en el Archivo).
+fn contador(catalogo: &Catalogo, caja: &Caja) -> Option<Contador> {
+    let mut contadas = catalogo
+        .cajas()
+        .iter()
+        .filter(|c| c.parada == caja.parada && c.sala == caja.sala && c.clase.es_obligatoria());
+    let numero = contadas.clone().position(|c| c.id == caja.id)? as u8 + 1;
+    Some(Contador {
+        numero,
+        total: contadas.by_ref().count() as u8,
+    })
+}
+
 fn vista_cerradura(catalogo: &Catalogo, estado: &EstadoCaja) -> VistaCerradura {
     match estado {
         EstadoCaja::Ruedas(ruedas) => {
@@ -492,7 +530,11 @@ fn vista_cerradura(catalogo: &Catalogo, estado: &EstadoCaja) -> VistaCerradura {
                     id: reto.id.clone(),
                     titulo: reto.titulo.clone(),
                     enunciado: reto.enunciado.clone(),
-                    fichas: separar_en_fichas(&reto.codigo),
+                    fichas: reto
+                        .codigo
+                        .as_ref()
+                        .map(|c| separar_en_fichas(&c.texto))
+                        .unwrap_or_default(),
                 });
             VistaCerradura::Ruedas {
                 ruedas: (0..ruedas.total())

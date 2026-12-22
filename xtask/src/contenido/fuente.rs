@@ -17,12 +17,21 @@ use serde::{Deserialize, Serialize};
 
 /// Formatos de los identificadores (plan 6.6.2). Los usan el esquema y el validador. Van con `[0-9]`
 /// y no con `\d`, que en Rust y en JavaScript con la bandera `u` admite cifras de cualquier alfabeto.
-pub const PATRON_RETO: &str = r"^R[0-9]{2}\.[0-9]{1,3}[a-z]?$";
+///
+/// Un reto es `R05.51` (va en `retos/`) o `J05` y `J05m`: el de escribir y el montaje de la caja del
+/// distrito (van en `caja-distrito/`).
+pub const PATRON_RETO: &str = r"^(R[0-9]{2}\.[0-9]{1,3}[a-z]?|J[0-9]{2}m?)$";
 pub const PATRON_CONCEPTO: &str = r"^C[0-9]{2}\.[0-9]{1,2}$";
 pub const PATRON_GUION: &str = r"^G[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$";
 pub const PATRON_SLUG: &str = r"^[a-z0-9]+(-[a-z0-9]+)*$";
 pub const PATRON_LIBRO: &str = r"^[0-9]{1,2}(\.[0-9]{1,2})?$";
 pub const PATRON_DISTRITO: &str = r"^([0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*|banco-central)$";
+/// Un archivo más del programa: `src/tienda.rs`.
+pub const PATRON_ARCHIVO: &str = r"^src/[a-z][a-z0-9_]*\.rs$";
+/// La insignia de terminar un distrito: `una_llave_un_dueno`.
+pub const PATRON_INSIGNIA: &str = r"^[a-z0-9]+(_[a-z0-9]+)*$";
+/// Una etapa del juego de terminal, un archivo de `examples/`: `etapa07_struct_caja`.
+pub const PATRON_ETAPA: &str = r"^etapa[0-9]{2}_[a-z0-9_]+$";
 /// `E0382`, el nombre de un *lint* (`arithmetic_overflow`, `unused_variables`) o `sintaxis`.
 pub const PATRON_CODIGO_ERROR: &str = r"^(E[0-9]{4}|[a-z][a-z0-9_]*)$";
 /// Identificador de un hueco, una zona o un brazo: `@@cuerpo@@`, `@@firma:String@@`.
@@ -46,8 +55,9 @@ fn uno() -> u32 {
 #[serde(deny_unknown_fields)]
 #[schemars(title = "Reto de Revientacajas")]
 pub struct RetoFuente {
-    /// Identificador inmutable: `R` + capítulo del temario + número (`R05.51`). Si el reto cambia
-    /// de significado, se retira y se crea otro con número nuevo.
+    /// Identificador inmutable: `R` + capítulo del temario + número (`R05.51`), o `J05` y `J05m` en
+    /// la caja del distrito. Si el reto cambia de significado, se retira y se crea otro con número
+    /// nuevo.
     #[schemars(regex(pattern = PATRON_RETO))]
     pub id: String,
     /// El tipo de reto. Exige la tabla con su mismo nombre (`tipo = "hueco"` → `[hueco]`) y
@@ -245,6 +255,14 @@ impl TipoReto {
         }
     }
 
+    /// ¿Comprueba ya `--verificar` lo que afirma? Los demás llegan con XT03.
+    pub fn se_verifica(self) -> bool {
+        !matches!(
+            self,
+            TipoReto::Traza | TipoReto::Escribir | TipoReto::Encargo
+        )
+    }
+
     /// ¿Es un reto «de elegir», con pregunta del porqué? (sistemas §3.8 y canon d.4). Para
     /// `predecir_salida`, solo en modo `elegir`.
     pub fn es_de_elegir(self) -> bool {
@@ -293,10 +311,17 @@ pub enum Personaje {
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct ArchivoExtra {
-    /// Ruta dentro del proyecto: `src/tienda.rs`.
+    /// Ruta dentro del proyecto: `src/tienda.rs`. Con `src/lib.rs`, el programa se parte en una
+    /// biblioteca y un binario, como hace Cargo.
+    #[schemars(regex(pattern = PATRON_ARCHIVO))]
     pub ruta: String,
     /// El contenido del archivo, entre `'''`.
     pub contenido: String,
+    /// Solo en `src/lib.rs`: el nombre con el que se usa (`banco` para `use banco::Caja;`). Si no se
+    /// escribe, `golpe`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schemars(regex(pattern = PATRON_MARCADOR))]
+    pub biblioteca: Option<String>,
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1031,7 +1056,9 @@ pub struct Senalar {
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct EventoGuion {
+    /// El nombre de la operación del guion: `mover`, `prestar`, `clonar`, `copiar`, `usar`...
     pub evento: String,
+    /// La variable a la que le pasa. En `mover`, `clonar`, `copiar` y `prestar`, la de origen.
     pub variable: String,
 }
 
@@ -1114,33 +1141,15 @@ pub enum ValidacionEncargo {
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Montaje {
+    /// El reto de escribir que se monta aquí: `J06`. No lo llevan `J00`, `J01` ni `J02`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schemars(regex(pattern = PATRON_RETO))]
     pub de: Option<String>,
+    /// El programa entero, entre `'''`.
     pub programa: String,
-    #[schemars(length(min = 3, max = 6))]
+    /// De 3 a 6 retos, en orden. Cada uno, resuelto, tiene como `codigo` este mismo programa.
+    #[schemars(length(min = 3, max = 6), inner(regex(pattern = PATRON_RETO)))]
     pub pasos: Vec<String>,
+    /// La frase que invita a escribirlo de verdad en el taller.
     pub invitacion: String,
-}
-
-// ---------------------------------------------------------------------------------------------
-// distrito.toml (6.6.4), versión mínima del spike
-// ---------------------------------------------------------------------------------------------
-
-/// `distrito.toml`: los metadatos de un distrito. En S5 solo se leen los campos que necesita la
-/// validación de los retos; las cajas, las ranuras y el plan del Jefe llegan con XT02.
-#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
-#[serde(deny_unknown_fields)]
-#[schemars(title = "Distrito de Revientacajas")]
-pub struct DistritoFuente {
-    /// Igual que el nombre de la carpeta: `05-el-puerto`.
-    #[schemars(regex(pattern = PATRON_DISTRITO))]
-    pub id: String,
-    /// La parada de la Línea 1, de 0 a 15 (el Banco Central llegará como `"banco"`).
-    #[schemars(range(max = 15))]
-    pub parada: u32,
-    /// El nombre del canon (c.1): «El Puerto».
-    pub nombre: String,
-    /// Los capítulos del temario que cubre. Los retos `R05.x` necesitan el capítulo 5.
-    #[schemars(length(min = 1))]
-    pub capitulos_temario: Vec<u32>,
 }

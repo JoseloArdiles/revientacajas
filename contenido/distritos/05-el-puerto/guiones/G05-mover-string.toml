@@ -1,7 +1,4 @@
 # Guion G05-mover-string (plan maestro 6.9.11). Mover un String: no compila, E0382.
-#
-# Lugar provisional: cuando S5 esté en main, los guiones irán a contenido/distritos/*/guiones/ y
-# `cargo xtask contenido` los leerá con `memoria::leer_toml` (ver el informe de S3).
 id = "G05-mover-string"
 titulo = "Mover un String"
 escena = "memoria"

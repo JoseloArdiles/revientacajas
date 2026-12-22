@@ -1,7 +1,18 @@
 #:schema ../../esquema/distrito.schema.json
-# Versión mínima del spike S5: solo los campos que necesita la validación de los retos.
-# Las cajas, las ranuras, el plan del Jefe y el pestillo llegan con XT02 (plan 6.6.4).
+# Parada 5 de la Línea 1 (canon c.1).
+#
+# A medio hacer: `publicado = false`. Lo que falta (las cajas, la caja del distrito y el plan del
+# Jefe) sale como aviso en `cargo xtask contenido` y será un error al publicarlo.
 id = "05-el-puerto"
 parada = 5
 nombre = "El Puerto"
+publicado = false
+capitulos_libro = ["4.1"]
 capitulos_temario = [5]
+conceptos = [
+    "C05.1", "C05.2", "C05.3", "C05.4", "C05.5", "C05.6", "C05.7", "C05.8", "C05.9",
+]
+etapa_relacionada = "etapa07_struct_caja"
+desbloqueo = { tras = ["04-cocheras-del-tranvia"] }
+pestillo = "Una llave, un dueño"
+insignia = "una_llave_un_dueno"

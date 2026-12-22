@@ -3,4 +3,6 @@
 id = "05-el-puerto"
 parada = 5
 nombre = "El Puerto"
+publicado = false
 capitulos_temario = [5]
+conceptos = ["C05.4", "C05.7"]

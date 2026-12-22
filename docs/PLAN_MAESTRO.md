@@ -16100,12 +16100,12 @@ conexión).
 
 | Orden | Qué hace |
 |---|---|
-| `cargo xtask wasm` | `cargo build -p nucleo-web --target wasm32-unknown-unknown --profile wasm` (6.4.2), después `wasm-bindgen --target web` y `wasm-opt -Oz` (solo en publicación); deja el resultado en `app/src/lib/nucleo/generado/`. `wasm-opt` todavía no está instalado: sin él el WASM ya cabe de sobra [medido en S1], y su ahorro se medirá cuando entre en la compilación de publicación |
-| `cargo xtask contenido [--verificar]` | Valida y compila `contenido/` a JSON; con `--verificar`, contrasta cada programa con `rustc` (6.8) |
-| `cargo xtask esquema` | Genera el esquema JSON del contenido para que VS Code valide y autocomplete |
+| `cargo xtask wasm` | `cargo build -p nucleo-web --target wasm32-unknown-unknown --profile wasm` (6.4.2), después `wasm-bindgen --target web` y `wasm-opt -Oz` (solo en publicación); deja el resultado en `app/src/lib/nucleo/generado/`. `wasm-opt` todavía no está instalado: sin él el WASM ya cabe de sobra [medido en S1], y su ahorro se medirá cuando entre en la compilación de publicación. Después escribe el JSON del contenido, igual que `cargo xtask contenido`: sin él, la interfaz no se puede compilar ni probar |
+| `cargo xtask contenido [--verificar] [--publicacion]` | Valida y compila `contenido/` a JSON; con `--verificar`, contrasta cada programa con `rustc` (6.8). Por defecto salen también los borradores, que hacen falta en `/dev` y en las pruebas; con `--publicacion`, solo lo publicado (7.8.1) |
+| `cargo xtask esquema` | Genera los esquemas JSON del contenido (retos, distritos y catálogos) para que VS Code valide y autocomplete |
 | `cargo xtask tokens` | Genera `tokens.css` desde `tokens.toml` y comprueba los contrastes declarados (6.5.8) [propuesta de este capítulo] |
 | `cargo xtask arte` | Lanza Blender sin ventana y empaqueta las imágenes |
-| `cargo xtask web` | Todo lo anterior más `npm run build`; es el `beforeBuildCommand` de Tauri. Con `--perfil publicacion` o `--perfil desarrollo` (con `/dev`), para las URL de versión (6.11.5) [propuesta, usuario U05]. El perfil `desarrollo` es un `--mode` de Vite distinto de `production`: las rutas `/dev/...` responden 404 cuando `import.meta.env.MODE` es `production` (las pruebas compilan con `vite build --mode pruebas`) [verificado en S4] |
+| `cargo xtask web` | Todo lo anterior más `npm run build`; es el `beforeBuildCommand` de Tauri. Con `--perfil publicacion` (que genera el contenido con `--publicacion`) o `--perfil desarrollo` (con `/dev`), para las URL de versión (6.11.5) [propuesta, usuario U05]. El perfil `desarrollo` es un `--mode` de Vite distinto de `production`: las rutas `/dev/...` responden 404 cuando `import.meta.env.MODE` es `production` (las pruebas compilan con `vite build --mode pruebas`) [verificado en S4] |
 | `cargo xtask presupuesto` | Falla si algún archivo supera su presupuesto de tamaño (6.12) |
 | `cargo xtask datos informe`, `exportar` y `retencion` | Datos de uso [usuario U04]: informe semanal o de hito solo con agregados, exportación fuera del repositorio y comprobación de la retención; las lanzas tú con tu sesión de `wrangler` (6.11.6) |
 | `bacon` o `watchexec` | Recompila el WASM al guardar un `.rs` durante el desarrollo |
@@ -16365,31 +16365,33 @@ fija) desde TypeScript. Así el día de juego, el óxido y el repaso son reprodu
 ```rust
 // crates/nucleo-web/src/lib.rs (esquema)
 #[wasm_bindgen]
-pub struct Motor { partida: nucleo::Partida, catalogo: nucleo::Catalogo }
+pub struct Motor { partida: nucleo::Partida, catalogo: nucleo::Catalogo, guiones: Vec<memoria::Guion> }
 
 #[wasm_bindgen]
 impl Motor {
-    /// Partida nueva o cargada. El catálogo entra aquí porque una partida guardada se comprueba
-    /// contra él. La semilla llega de `crypto.getRandomValues` y solo cuenta para las nuevas.
+    /// Partida nueva o cargada. El índice (distritos, cajas, conceptos y Libro, sin retos) entra aquí
+    /// porque una partida guardada se comprueba contra él. La semilla llega de
+    /// `crypto.getRandomValues` y solo cuenta para las nuevas.
     #[wasm_bindgen(constructor)]
     pub fn new(
-        catalogo: Option<String>,      // sin él, el de ejemplo, hasta que llegue el del prólogo
+        indice: Option<String>,        // `indice.json`; sin él, el contenido de ejemplo
         guardada: Option<String>,
         semilla: u64,
     ) -> Result<Motor, JsError>;
 
-    // Con el contenido por distritos (NR02):
-    /// Índice: distritos, cajas, conceptos, insignias, glosario, Libro (sin retos).
-    pub fn cargar_indice(&mut self, json: &str) -> Result<(), JsError>;
-    /// Retos, guiones y fichas de un distrito (se descarga al entrar en él).
+    /// Retos, malentendidos y guiones de un distrito (se descarga al entrar en él).
     pub fn cargar_distrito(&mut self, json: &str) -> Result<(), JsError>;
+    /// El archivo que falta por cargar para jugar esa caja, si falta alguno.
+    pub fn por_cargar(&self, caja: String) -> Option<String>;
 
     /// La única puerta para cambiar la partida.
     pub fn despachar(&mut self, accion: Accion, ahora: u32) -> Result<Resultado, JsError>;
     /// Lo que la interfaz pinta, sin soluciones.
     pub fn vista(&self) -> VistaPartida;
-    /// Un guion ya resuelto: cada paso con su escena, su disposición y su error si lo hay.
-    pub fn guion(&self, id: &str, ancho: f32) -> Result<VistaGuion, JsError>;
+    /// Los guiones cargados, y uno ya resuelto: cada paso con su escena, su disposición y su error
+    /// si lo hay.
+    pub fn guiones(&self) -> Vec<String>;
+    pub fn guion(&self, id: &str, ancho: i32) -> Result<GuionResuelto, JsError>;
 
     pub fn exportar(&self) -> String;
     pub fn validar_importacion(json: &str) -> Result<ResumenPartida, JsError>;
@@ -16401,7 +16403,7 @@ impl Motor {
 #[derive(Serialize, Deserialize, Tsify)]
 #[serde(tag = "tipo")]
 pub enum Accion {
-    EmpezarCaja { parada: u8, caja: CajaId },
+    EmpezarCaja { parada: Parada, caja: CajaId },              // de 0 a 15, o `"banco"` (K92)
     Responder { reto: RetoId, respuesta: Respuesta, seguridad: Option<Seguridad>, tiempo_ms: u32 },
     NoLoSe { reto: RetoId },
     ProbarCombinacion { caja: CajaId, combinacion: String },    // la taquilla de la estación
@@ -16411,7 +16413,7 @@ pub enum Accion {
     BajarMarcha { caja: CajaId, aceptar: bool },
     JugadaMinijuego { reto: RetoId, jugada: Jugada },
     RegistrarTaller { reto: RetoId, informe: InformeTaller },   // solo escritorio
-    EmpezarRepaso { filtro: FiltroRepaso },    // Todo | Parada(u8) | Llave(ConceptoId)
+    EmpezarRepaso { filtro: FiltroRepaso },    // Todo | Parada(Parada) | Llave(ConceptoId)
     Comprar { cosmetico: CosmeticoId },
     CambiarPerfil { perfil: Perfil },
     CambiarAjusteDeJuego { ajuste: AjusteDeJuego },
@@ -16430,11 +16432,11 @@ pub enum Evento {
     RefuerzoOfrecido { concepto: ConceptoId },                    // el refuerzo de Reme
     BolsaCobrada { monedas: u32, prima: u32 },
     CajaAbierta { caja: CajaId },                                 // apertura corta
-    CajaDistritoAbierta { parada: u8, botin_total: u32 },         // la apertura completa; el botín, con NR06
+    CajaDistritoAbierta { parada: Parada, botin_total: u32 },     // la apertura completa; el botín, con NR06
     CombinacionProbada { intento: Intento, quedan: u8 },          // la taquilla: una pista por cifra
     CombinacionRechazada { motivo: String },                      // faltan cifras...: no gasta intento
     AlarmaClasica { combinacion: Vec<u8> },                       // se acabaron los intentos de la taquilla
-    PestilloRetirado { parada: u8, dorado: bool },
+    PestilloRetirado { parada: Parada, dorado: bool },
     LlaveCambia { concepto: ConceptoId, talla: Talla, oxido: Oxido },
     LogroDesbloqueado { logro: LogroId },                         // «insignia» en la interfaz
     OficioSube { puntos: u32, motivo: MotivoOficio },
@@ -16449,6 +16451,14 @@ sus campos **con nombre**: con la etiqueta `tipo`, una variante como `CambiarAju
 mezclaría en el mismo objeto dos campos `tipo`. En TypeScript, una envoltura de unas decenas de
 líneas carga el WASM en *streaming* y expone `motor`. Si alguien cambia un campo en Rust y olvida
 la interfaz, `svelte-check` falla en CI.
+
+**El contenido llega en dos tiempos** [NR02]. No hay un `cargar_indice` aparte: con él existiría un
+motor sin índice, y `Partida::cargar` no podría comprobar una partida guardada. La interfaz descarga
+`indice.json`, crea el `Motor` con él y pinta el plano; antes de `EmpezarCaja` pregunta
+`por_cargar(caja)` y, si falta un archivo, lo descarga y lo pasa a `cargar_distrito`. Si se le
+olvida, el núcleo no se rompe: devuelve un error que dice qué archivo falta, y la partida se queda
+como estaba. Los guiones viajan sin resolver y los resuelve `guion(id, ancho)` al pedirlos, porque la
+disposición depende del ancho de la lámina.
 
 ### 6.5.3 El recorrido de una respuesta
 
@@ -16936,11 +16946,12 @@ es la línea 1, igual que en `rustc`.
 | Campo | Obligatorio | Validación |
 |---|---|---|
 | `id`, `parada`, `nombre` | Sí | `id` igual al nombre de la carpeta; `nombre` el del canon (c.1). `parada` es un número de 0 a 15 para las paradas y el texto `"banco"` para el Banco Central, que en el núcleo es la variante `Parada::Banco` (no un número): el 16 queda para Los Muelles de la Grúa de la temporada 2 (canon c.5), y los eventos y condiciones que guardan la parada (`PestilloRetirado { parada }`) no pueden chocar **[canon K92]** |
+| `publicado` | Sí | `true` o `false` (7.8.1). Con `false`, los campos obligatorios que falten son avisos, para poder escribir el distrito poco a poco; con `true`, son errores, y sus cajas solo pueden usar retos `publicado` |
 | `capitulos_libro`, `capitulos_temario`, `conceptos` | Sí | Están todos los conceptos de esos capítulos, sin faltar ninguno |
 | `etapa_relacionada` | No | Existe `examples/<etapa>.rs` |
 | `plan` | Sí | Existe y pasa la validación de 6.6.5 |
 | `desbloqueo = { tras = [...] }` | Sí | Sin ciclos; refleja las dos ramas del canon (c.4) |
-| `pestillo` | Sí, salvo el Banco | Texto grabado en el pestillo que retira (≤ 28 caracteres) |
+| `pestillo` | Sí, en las paradas 1 a 15 | Texto grabado en el pestillo que retira (≤ 28 caracteres). Ni el prólogo ni el Banco Central retiran ninguno: son 15 (canon b.2 y K21) |
 | `insignia` | Sí | El identificador de la insignia de terminar el distrito |
 | `[[cajas]]` | Sí | 3 de clase `obligatoria` (3 por sala en el Archivo) y como mucho 1 `blindada` |
 | `[caja_del_distrito]` | Sí | `montaje` de tipo `montaje` siempre; `reto` de tipo `escribir` desde `J03` y **opcional** en `J00` a `J02`, que son siempre de montaje **[canon K98]**. Los dos, sobre el mismo programa |
@@ -16949,8 +16960,10 @@ es la línea 1, igual que en `rustc`.
 Cada caja lleva `id` (aparece en la ruta), `nombre` (título de frase, no «Caja 1»: en la placa y en
 el título de la ventana va detrás del tipo y su contador, «Caja fuerte 2 de 4: La aduana del
 muelle», y en el resumen P14), `aspecto`
-(`hucha`, `caja_fuerte` o `caja_blindada`: fija el arte de la cerradura), `clase`, `sala` (solo en
-el Archivo: `p06a` o `p06b`), `intercaladas` (0 a 2) y `ranuras` (4 a 6; la blindada, 6). Cada
+(`taquilla`, `hucha`, `caja_fuerte` o `caja_blindada`: fija el arte de la cerradura), `clase`, `sala`
+(solo en el Archivo: `p06a` o `p06b`), `intercaladas` (0 a 2, desde la parada 6) y `ranuras` (4 a 6; la
+blindada, 6). `taquilla` es la de la estación, solo en el prólogo: el juego clásico, que cuenta como
+una de sus 3 cajas obligatorias (K103) y no lleva ranuras [propuesta]. Cada
 ranura: `concepto`, `nivel` y `variantes` (al menos 2). La validación comprueba que cada variante
 tiene ese concepto como principal y ese nivel, que un reto aparece en una sola ranura de todo el
 juego, que no todas las variantes de una ranura son del mismo tipo (aviso) y que el reparto de
@@ -16962,6 +16975,7 @@ niveles se parece a la curva del canon (d.2: hucha N1 60 % y N2 40 %; caja fuert
 id = "05-el-puerto"
 parada = 5
 nombre = "El Puerto"
+publicado = false                          # `true` cuando cumple la definición de terminado (7.7)
 capitulos_libro = ["4.1"]
 capitulos_temario = [5]
 conceptos = ["C05.1", "C05.2", "C05.3", "C05.4", "C05.5", "C05.6", "C05.7", "C05.8", "C05.9"]
@@ -17017,6 +17031,7 @@ libro = "4.1"
 llave = "Entregar la llave"
 glosario = ["mover", "ownership"]
 prerrequisitos = ["C05.3"]
+guion = "G05-mover-string"              # la lámina canónica, para los retos sin la suya (K96)
 
 # malentendidos.toml: cada opción incorrecta de cada reto apunta a uno
 [[malentendido]]
@@ -17099,7 +17114,7 @@ y en otro **cómo se pregunta**.
 | `etiquetas` | No | Para insignias y estadísticas |
 | `enunciado` | Sí | ≤ 280 caracteres; termina en `?` o en `:` |
 | `codigo` | Según el tipo | Programa completo (`src/main.rs`); marcadores solo en los tipos que los usan |
-| `[[archivo]]` | No | Archivos adicionales del programa, con `ruta = "src/tienda.rs"` y `contenido = '''...'''` **[canon K82]**. La CI escribe todos los archivos en la carpeta temporal junto a `src/main.rs` (así sale el `help:` real de E0432, que solo aparece si `tienda.rs` existe) y el taller acepta varios archivos del jugador. Si hay un `src/lib.rs`, la CI y el taller lo compilan primero como biblioteca (`rustc --crate-type lib`) y después el binario con `--extern`. La biblioteca se llama `golpe`, como el binario [verificado en S10]; un reto que quiera otro nombre (`use banco::...`) tiene que declararlo, y para eso falta un campo que se añade en NR02 y XT02 [propuesta] |
+| `[[archivo]]` | No | Archivos adicionales del programa, con `ruta = "src/tienda.rs"` y `contenido = '''...'''` **[canon K82]**. La CI escribe todos los archivos en la carpeta temporal junto a `src/main.rs` (así sale el `help:` real de E0432, que solo aparece si `tienda.rs` existe) y el taller acepta varios archivos del jugador. Si hay un `src/lib.rs`, la CI y el taller lo compilan primero como biblioteca (`rustc --crate-type lib`) y después el binario con `--extern`. La biblioteca se llama `golpe`, como el binario [verificado en S10]; un reto que quiera otro nombre (`use banco::...`) lo dice con `biblioteca = "banco"` en ese `[[archivo]]` [verificado en XT02]. La ruta es siempre `src/<nombre>.rs`, sin subcarpetas. El error que declara un reto tiene que estar en `src/main.rs`, que es lo que se ve |
 | `guion` | No, salvo en los N2 y N3 de las paradas 5, 6 y 13, donde la CI lo exige | El guion usa este mismo código, byte a byte. **Sin `guion`**, la lámina usa el guion canónico del concepto principal (campo `guion` de `conceptos.toml`, uno por llave), sin sincronía de líneas y con el sello «Simplificado»; los rayos X solo resaltan líneas **[canon K96]** |
 | `libro` | Sí | Sección del Libro; ningún texto lleva una URL escrita a mano |
 | `explicacion` | Sí | ≤ 900 caracteres; se muestra **siempre**; explica el porqué |
@@ -18215,7 +18230,7 @@ las mismas reglas.
 | Representación | Dónde | Para qué |
 |---|---|---|
 | Fuente (`RetoFuente`) | `xtask` (nativo) | Leer el TOML tal cual; rechaza campos desconocidos. Vive solo aquí, para que el WASM no cargue con `toml` ni con `schemars` [verificado en S5] |
-| Compilado (`Reto`) | `nucleo`, también en WASM | Lo que viaja en el JSON: el tipo como `enum` con datos, marcadores resueltos en posiciones, resultados precalculados, fichas traducidas |
+| Compilado (`Reto`) | `nucleo`, también en WASM | Lo que viaja en el JSON: el tipo como `enum` con datos, marcadores resueltos en posiciones (en bytes, dentro del código ya sin marcadores), resultados precalculados, fichas traducidas |
 | Vista (`VistaReto`) | Frontera con TypeScript | Lo que pinta la interfaz: enunciado, código con huecos, opciones barajadas con la semilla. **Sin** aceptadas ni tabla de resultados |
 
 Las pruebas ocultas de `escribir` **no viajan** en el JSON de la web; en escritorio van en un
@@ -18228,7 +18243,7 @@ porque en TOML no existen [verificado en S5].
 app/static/contenido/
 ├─ indice.json                         # distritos, cajas, conceptos, insignias, glosario, Libro (sin retos)
 └─ distritos/
-   ├─ 05-el-puerto.3f9a1c.json         # retos + guiones ya resueltos + fichas del Escribano
+   ├─ 05-el-puerto.3f9a1c.json         # retos + malentendidos que citan + guiones + fichas del Escribano
    ├─ 06-archivo-municipal-p06a.….json # el Archivo se parte por salas para no pasar de 40 KB
    └─ ...
 ```
@@ -18236,8 +18251,14 @@ app/static/contenido/
 | Archivo | Tamaño estimado (brotli) | Presupuesto del canon (d.17) |
 |---|---|---|
 | `indice.json` | 14-18 KB [estimación] | ≤ 20 KB |
-| Distrito medio (35 retos, 4 guiones resueltos) | 25-35 KB [estimación] | ≤ 40 KB |
+| Distrito medio (35 retos, 4 guiones) | 25-35 KB [estimación] | ≤ 40 KB |
 | Archivo Municipal entero (70 retos, 12 guiones) | 50-60 KB [estimación] | Se pasa: un archivo por sala |
+
+La estimación aguanta la primera medida: 8 retos de El Puerto y su guion pesan 5,6 KB, y el índice con
+34 conceptos, 1,8 [medido en XT02]. Pasarse del presupuesto es un error de `cargo xtask contenido`.
+Los guiones van **sin resolver**, como operaciones: resueltos dependerían del ancho de la lámina, así
+que los resuelve el WASM (6.5.2). Las insignias, el glosario y las fichas entran en estos archivos
+cuando exista su catálogo.
 
 [Detalle: esquema formal del contenido](plan/secciones/motor-de-retos-y-contenido.md#1-esquema-formal-del-contenido)
 y [guía de autoría](plan/secciones/motor-de-retos-y-contenido.md#6-guía-de-autoría-de-retos)
@@ -18550,7 +18571,8 @@ contenido` [verificado en S5].
 Cada trabajo se compila en una carpeta temporal propia, con el código en `src/main.rs` y, si el
 reto los declara, los archivos de `[[archivo]]` junto a él (6.6.6), para que los mensajes digan
 `--> src/main.rs:5:16` como en un proyecto de Cargo. Si hay un `src/lib.rs`, se compila primero como
-biblioteca (`--crate-type lib`) y después el binario con `--extern`. El *crate* se llama `golpe`.
+biblioteca (`--crate-type lib`) y después el binario con `--extern`. El *crate* se llama `golpe`, y la
+biblioteca también, salvo que el reto le ponga otro nombre con `biblioteca` (6.6.6).
 
 ```text
 rustc --edition 2024 --crate-name golpe --crate-type bin
@@ -22066,7 +22088,7 @@ La CI falla si se superan (`cargo xtask presupuesto` y `size-limit`). Son los de
 | Recurso | Cuándo se carga | Presupuesto (brotli) |
 |---|---|---|
 | Interfaz inicial (Svelte, rutas, tema) | Al abrir | ≤ 100 KB |
-| `nucleo_web_bg.wasm` (incluye el *lexer* de `rustc` y `memoria`) | Durante la portada (precarga) | ≤ 200 KB (hoy, 160,1; 171,8 con la superficie completa [medido en NR03]. Eran 116,6 y 132,4 en S3: lo que crece es sobre todo leer el catálogo y la partida guardada. Unos 31 KB son los nombres de las funciones, que solo sirven para depurar) |
+| `nucleo_web_bg.wasm` (incluye el *lexer* de `rustc` y `memoria`) | Durante la portada (precarga) | ≤ 200 KB (hoy, 154,2; 161,5 con la superficie completa [medido en NR02]. Eran 116,6 y 132,4 en S3: lo que crece es sobre todo leer el contenido y la partida guardada. Los nombres de las funciones, que solo sirven para depurar y pesaban más de 30 KB, ya no van en publicación) |
 | Fuentes al abrir: Archivo y Besley (subconjunto latino; `woff2`, que ya viene comprimido) | Al abrir | ≤ 90 KB (82,8 sin cursivas [medido en S11]) |
 | Fuentes diferidas: Recursive / Atkinson | Al mostrar el primer código / al activar la lectura fácil | ≤ 40 KB (39,0 recortada, 5.4.3 [medido en S11]) / ≤ 30 KB |
 | Fuente diferida: notas a lápiz (Recursive, `t-lapiz`) [usuario rev. 1.7] | Con la primera lámina que tenga notas | ≤ 25 KB [propuesta] (unos 22 [medido en S11]) |
@@ -22258,7 +22280,8 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
    WASM. Ya no hace falta que libtest funcione en `wasm32-wasip1`: el taller usa su propio arnés
    para las pruebas del jugador, porque libtest ignora ahí las pruebas `should_panic` (6.10.4).
 3. **Cerrado** en S1 y S3: `ra-ap-rustc_lexer` cabe en los 200 KB del WASM; con el motor de láminas eran
-   116,6 KB, y con la partida y `despachar` son 160,1 (6.12.1).
+   116,6 KB, con la partida y `despachar` fueron
+   160,1, y con el contenido por distritos son 154,2 (6.12.1).
 4. **Cerrado** en S5, salvo verlo en VS Code: Taplo, el motor de Even Better TOML, respeta las cláusulas
    `if`/`then` del esquema, y `insta` acepta una ruta propia de instantáneas.
 5. **Cerrado** en S5: la forma interna del campo `[porque]` de los retos de elegir (informe, S5). El
@@ -23293,7 +23316,7 @@ interfaz solo pinta lo que el núcleo decide.
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
 | NR01 | *Workspace*, `rust-toolchain.toml`, alias de `xtask`, reglas de dependencias comprobadas con `cargo tree` | 1-2 | FP4 | H0 |
-| NR02 | Tipos de contenido **compilados**, `Catalogo`, carga del JSON por distrito. Los tipos fuente (`RetoFuente`) viven en `xtask`, para que el WASM no cargue con `toml` ni `schemars`; falta el `Reto` con los marcadores resueltos en posiciones [S5] | 3-5 | NR01, XT02 | H0-H1a |
+| NR02 | Tipos de contenido **compilados**, `Catalogo`, carga del JSON por distrito. Los tipos fuente (`RetoFuente`) viven en `xtask`, para que el WASM no cargue con `toml` ni `schemars` [S5]. El índice entra en el constructor de `Motor` y cada distrito, con `cargar_distrito` (6.5.2) | 3-5 | NR01, XT02 | H0-H1a |
 | NR03 | `Partida`, `Accion`, `Evento`, `despachar(accion, ahora)` (el núcleo no lee el reloj, K76), `VistaPartida`, semilla determinista | 3-5 | NR01 | H0-H1a |
 | NR04 | Evaluación de T01 a T05, T07, T11 y T12; comparación de respuestas con el analizador léxico de `rustc` (`ra-ap-rustc_lexer`); diferencias de salida con `similar` | 5-8 | NR02, NR03 | H1a-H1 |
 | NR05 | Evaluación de T06 con zonas editables, T08, T09 y T10 | 4-7 | NR04 | H2-v0.3 |
@@ -23333,8 +23356,8 @@ interfaz solo pinta lo que el núcleo decide.
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
 | XT01 | `cargo xtask wasm` y `cargo xtask web` | 2-3 | NR12 | H0 |
-| XT02 | `cargo xtask contenido`: validación, referencias cruzadas, JSON por distrito con *hash*, esquema con `schemars`, `.taplo.toml`. La base viene de S5; faltan: las referencias a `conceptos.toml`, `malentendidos.toml`, `libro.toml` y los guiones; las cajas y ranuras de `distrito.toml`; `[[archivo]]`; el presupuesto con brotli; y los guiones de S3, que pasan a `contenido/distritos/*/guiones/` y se leen con `memoria::leer_toml`, se validan con `memoria::validar` y salen con el resto del JSON (el `build.rs` de `nucleo-web` desaparece) | 4-6 | NR02, S5 | H0-H1a |
-| XT03 | `--verificar` con `rustc`: compila o no, códigos, salida en el *sandbox* del taller, huecos, permutaciones de *parsons*, arreglos, triple coherencia (`memoria::verificar` y el taller), instantáneas de mensajes, caché por *hash*. Tras S5 faltan `traza`, `escribir`, `encargo`, `montaje` y las plantillas, las 200 permutaciones al azar de ordenar, la caché por SHA-256 y traducir las fichas del Escribano | 6-10 | XT02, TA01, ME01 | H1a-H2 |
+| XT02 | `cargo xtask contenido`: validación, referencias cruzadas, JSON por distrito con *hash*, esquema con `schemars`, `.taplo.toml`. La base viene de S5; en H1a se añadieron las referencias a `conceptos.toml`, `malentendidos.toml`, `libro.toml` y los guiones; las cajas y ranuras de `distrito.toml`; `[[archivo]]`; el presupuesto con brotli; `--publicacion`; y los guiones de S3, que ahora están en `contenido/distritos/*/guiones/` y salen con el resto del JSON (el `build.rs` de `nucleo-web` ya no existe). Las referencias a insignias, glosario y fichas del Escribano, y el formato del plan del Jefe, se comprueban cuando exista cada archivo | 4-6 | NR02, S5 | H0-H1a |
+| XT03 | `--verificar` con `rustc`: compila o no, códigos, salida en el *sandbox* del taller, huecos, permutaciones de *parsons*, arreglos, triple coherencia (`memoria::verificar` y el taller), instantáneas de mensajes, caché por *hash*. El programa terminado de un `montaje` ya se verifica (XT02). Faltan `traza`, `escribir`, `encargo` y las plantillas, las 200 permutaciones al azar de ordenar, la caché por SHA-256 y traducir las fichas del Escribano | 6-10 | XT02, TA01, ME01 | H1a-H2 |
 | XT04 | `cargo xtask arte`: Blender sin ventana, AVIF y WebP | 2-4 | A301 | H1 |
 | XT05 | `presupuesto`, `version` (un solo número para escritorio y app), extracción de `rayos-x` | 2-3 | XT01 | H1-v0.3 |
 | XT06 [canon] | Lint pedagógico y del canon (verbos de b.9, términos prohibidos de b.10); `cargo xtask diario analizar` para los diarios de sesión, con las métricas compartidas con `cargo xtask datos` (NR16) [usuario U04] | 2-4 | XT02 y el canon (hecho) | H1 |
@@ -24335,7 +24358,8 @@ agente trabaja en su propio `git worktree` (una carpeta por rama) para no pisar 
 
 **`main` siempre publicable.** Un distrito a medias se puede fusionar sin que lo vean los jugadores:
 su `distrito.toml` lleva `publicado = false` hasta que cumple su definición de terminado, y `xtask`
-excluye sus retos y cajas de la compilación de publicación (se ven en `/dev`); el índice conserva el
+excluye sus retos y cajas de la compilación de publicación (`cargo xtask contenido --publicacion`; sin
+esa opción salen, para verlos en `/dev`); el índice conserva el
 nombre y «qué se aprende» de cada parada para el plano y la ficha en el estado «Sin servicio
 todavía» (K109) [usuario U05]. Así no hacen falta ramas de versión
 ni de corrección urgente.

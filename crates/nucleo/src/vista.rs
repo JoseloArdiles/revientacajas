@@ -6,7 +6,7 @@
 use serde::{Deserialize, Serialize};
 
 use crate::clasico::{Intento, Situacion};
-use crate::contenido::{CajaId, ClaseCaja, RetoId};
+use crate::contenido::{CajaId, ClaseCaja, Parada, RetoId};
 use crate::fichas::Ficha;
 use crate::perfil::{Dificultad, Perfil};
 
@@ -26,19 +26,29 @@ pub struct VistaPartida {
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct VistaCaja {
     pub id: CajaId,
-    pub parada: u8,
+    pub parada: Parada,
+    /// La sala, en el Archivo Municipal: `"p06a"`.
+    pub sala: Option<String>,
     pub nombre: String,
     pub clase: ClaseCaja,
-    /// «Caja `numero` de `total`» de su parada. La taquilla es la 1 de 4 (canon K103).
+    /// «Caja 2 de 4». La caja blindada no lleva: es opcional y va aparte (canon K24).
+    pub contador: Option<Contador>,
+    pub acceso: AccesoCaja,
+}
+
+/// «Caja `numero` de `total`» de su parada; en el Archivo Municipal, de su sala. La taquilla es la 1
+/// de 4 (canon K103).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub struct Contador {
     pub numero: u8,
     pub total: u8,
-    pub acceso: AccesoCaja,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub enum AccesoCaja {
-    /// Falta abrir alguna caja anterior de su parada.
+    /// Falta abrir alguna caja anterior o terminar otra parada.
     Bloqueada,
     Disponible,
     /// Se empezó y todavía no se ha abierto nunca.
@@ -64,8 +74,9 @@ pub enum VistaCerradura {
     /// Una caja con ruedas: cada una es un reto.
     Ruedas {
         ruedas: Vec<VistaRueda>,
-        /// La rueda que toca, desde 1, y su reto. No hay ninguna si la caja está abierta.
+        /// La rueda que toca, desde 1. No hay ninguna si la caja está abierta.
         rueda: Option<u8>,
+        /// Su reto. Si hay rueda y no hay reto, falta cargar su distrito.
         reto: Option<VistaReto>,
         alineadas: u8,
         pilotos: u8,
