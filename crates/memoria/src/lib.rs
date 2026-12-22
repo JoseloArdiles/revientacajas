@@ -19,6 +19,7 @@
 //! - [`disponer()`]: las coordenadas de cada pieza para un ancho dado.
 //! - [`validar()`] y [`verificar()`]: que el guion está bien escrito y que dice lo mismo que el
 //!   comprobador y que `rustc` (la triple coherencia).
+//! - [`tabla()`]: la tabla de una traza, línea a línea.
 //! - [`preparar()`]: todo junto, lo que pide la web.
 //!
 //! Es Rust puro: no sabe de colores ni de Svelte, y no compila nada. Quien llama a `rustc` es el
@@ -41,6 +42,7 @@ pub mod escena;
 pub mod guion;
 pub mod lamina;
 pub mod resolver;
+pub mod traza;
 pub mod validar;
 pub mod verificar;
 pub mod vidas;
@@ -53,5 +55,6 @@ pub use guion::leer_toml;
 pub use guion::{Guion, Op, Paso, TipoPase, Valor};
 pub use lamina::{GuionResuelto, PasoGuion, preparar};
 pub use resolver::{ErrorGuion, PasoResuelto, Resuelto, resolver};
+pub use traza::{Pregunta, tabla};
 pub use validar::validar;
 pub use verificar::{ErrorCompilador, Veredicto, verificar};

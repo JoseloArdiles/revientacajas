@@ -58,6 +58,8 @@
 			const cargado = await cargarMotor();
 			motor = cargado.motor;
 			version = cargado.version;
+			// Abrir el juego también es una acción: el núcleo no tiene reloj y así sabe qué día es.
+			motor.despachar({ tipo: 'Entrar' }, minutosAhora());
 			empezarCaja();
 			// Marca para medir el arranque (criterios del spike S1).
 			performance.mark('nucleo-listo');
@@ -82,7 +84,13 @@
 			const resultado =
 				accion === 'probar' && elegida
 					? motor.despachar(
-							{ tipo: 'Responder', reto: reto.id, respuesta: elegida, tiempo_ms: 0 },
+							{
+								tipo: 'Responder',
+								reto: reto.id,
+								respuesta: elegida,
+								seguridad: null,
+								tiempo_ms: 0
+							},
 							minutosAhora()
 						)
 					: motor.despachar({ tipo: 'NoLoSe', reto: reto.id }, minutosAhora());
@@ -164,7 +172,7 @@
 		<section aria-labelledby="titulo-reto">
 			<p class="contador">
 				Rueda {cerradura.rueda} de {cerradura.ruedas.length} · alineadas: {cerradura.alineadas} · pilotos:
-				{cerradura.pilotos}
+				{cerradura.pilotos ?? 0}
 			</p>
 			<h2 id="titulo-reto">{cerradura.reto.titulo}</h2>
 			<p>{cerradura.reto.enunciado}</p>

@@ -2338,7 +2338,7 @@
     },
     "etiquetas": {
       "default": [],
-      "description": "Para insignias y estadísticas, en minúsculas y con guiones: `option-sin-unwrap`.",
+      "description": "En minúsculas y con guiones. El juego mira cuatro: `none-sin-unwrap`, `desastre-palanca` y\n`prueba-propia` cuentan para sus insignias, y `rareza` lo mete en los golpes del día.",
       "items": {
         "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
         "type": "string"

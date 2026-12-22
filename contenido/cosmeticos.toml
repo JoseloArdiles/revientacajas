@@ -1,0 +1,704 @@
+#:schema esquema/cosmeticos.schema.json
+# Todo lo que cambia el aspecto y nada más: ni la dificultad, ni la información, ni lo que se lee
+# (plan maestro 3.11). Cada pieza se consigue de una sola manera:
+#
+#   de_serie = true   se tiene desde el principio
+#   precio = 450      se compra en el mercado del Tuerto; con `desde`, a partir de esa parada
+#   rango = 11        se regala al llegar a ese rango
+#   nada de lo anterior: la da una insignia (campo `recompensas` de logros.toml)
+#
+# Precios del canon: 22 090 monedas en total. `cargo xtask contenido` suma lo que hay a la venta.
+
+# -------------------------------------------------------------------------------------------------
+# Esmaltes del dial (12): el color del anillo
+# -------------------------------------------------------------------------------------------------
+
+[[cosmetico]]
+id = "esmalte_verde_botella"
+nombre = "Verde botella"
+categoria = "esmalte_dial"
+de_serie = true
+
+[[cosmetico]]
+id = "esmalte_granate"
+nombre = "Granate"
+categoria = "esmalte_dial"
+precio = 250
+
+[[cosmetico]]
+id = "esmalte_azul_telegrafo"
+nombre = "Azul telégrafo"
+categoria = "esmalte_dial"
+precio = 300
+
+[[cosmetico]]
+id = "esmalte_cardenillo"
+nombre = "Cardenillo"
+categoria = "esmalte_dial"
+precio = 400
+
+[[cosmetico]]
+id = "esmalte_celadon"
+nombre = "Celadón"
+categoria = "esmalte_dial"
+precio = 400
+
+[[cosmetico]]
+id = "esmalte_cobalto"
+nombre = "Cobalto"
+categoria = "esmalte_dial"
+precio = 450
+
+[[cosmetico]]
+id = "esmalte_burdeos"
+nombre = "Burdeos"
+categoria = "esmalte_dial"
+precio = 450
+
+[[cosmetico]]
+id = "esmalte_ambar_de_sodio"
+nombre = "Ámbar de sodio"
+categoria = "esmalte_dial"
+precio = 650
+
+[[cosmetico]]
+id = "esmalte_lacre"
+nombre = "Lacre"
+categoria = "esmalte_dial"
+
+[[cosmetico]]
+id = "esmalte_herrumbre_noble"
+nombre = "Herrumbre noble"
+categoria = "esmalte_dial"
+
+[[cosmetico]]
+id = "esmalte_pan_de_oro"
+nombre = "Pan de oro"
+categoria = "esmalte_dial"
+
+[[cosmetico]]
+id = "esmalte_nacar"
+nombre = "Nácar"
+categoria = "esmalte_dial"
+rango = 11
+
+# -------------------------------------------------------------------------------------------------
+# Placas de nombre (10): donde van el alias y el rango
+# -------------------------------------------------------------------------------------------------
+
+[[cosmetico]]
+id = "placa_de_laton"
+nombre = "Latón de la casa"
+categoria = "placa"
+de_serie = true
+
+[[cosmetico]]
+id = "placa_cerrajeria_del_norte"
+nombre = "Cerrajería del Norte"
+categoria = "placa"
+precio = 250
+
+[[cosmetico]]
+id = "placa_pesos_y_medidas"
+nombre = "Oficina de Pesos y Medidas"
+categoria = "placa"
+precio = 300
+desde = 2
+
+[[cosmetico]]
+id = "placa_cocheras_municipales"
+nombre = "Cocheras Municipales"
+categoria = "placa"
+precio = 350
+desde = 4
+
+[[cosmetico]]
+id = "placa_fundiciones_del_puerto"
+nombre = "Fundiciones del Puerto"
+categoria = "placa"
+precio = 450
+desde = 5
+
+[[cosmetico]]
+id = "placa_gran_hotel"
+nombre = "Gran Hotel Continental"
+categoria = "placa"
+precio = 500
+desde = 10
+
+[[cosmetico]]
+id = "placa_la_puntual"
+nombre = "Relojería La Puntual"
+categoria = "placa"
+precio = 700
+desde = 13
+
+[[cosmetico]]
+id = "placa_aprendiz"
+nombre = "Aprendiz de Ferrán y Cía."
+categoria = "placa"
+rango = 5
+
+[[cosmetico]]
+id = "placa_oficial"
+nombre = "Oficial de Ferrán y Cía."
+categoria = "placa"
+rango = 10
+
+[[cosmetico]]
+id = "placa_maestria"
+nombre = "Maestría de Ferrán y Cía."
+categoria = "placa"
+rango = 12
+
+# -------------------------------------------------------------------------------------------------
+# Marcos de retrato (8)
+# -------------------------------------------------------------------------------------------------
+
+[[cosmetico]]
+id = "marco_madera_de_tranvia"
+nombre = "Madera de tranvía"
+categoria = "marco"
+precio = 200
+
+[[cosmetico]]
+id = "marco_hierro_remachado"
+nombre = "Hierro remachado"
+categoria = "marco"
+precio = 300
+
+[[cosmetico]]
+id = "marco_esmalte_de_estacion"
+nombre = "Esmalte de estación"
+categoria = "marco"
+precio = 400
+
+[[cosmetico]]
+id = "marco_escaparate"
+nombre = "Escaparate"
+categoria = "marco"
+precio = 500
+
+[[cosmetico]]
+id = "marco_filete_dorado"
+nombre = "Filete dorado"
+categoria = "marco"
+precio = 600
+
+[[cosmetico]]
+id = "marco_carton_de_feria"
+nombre = "Cartón de feria"
+categoria = "marco"
+rango = 3
+
+[[cosmetico]]
+id = "marco_laton_cepillado"
+nombre = "Latón cepillado"
+categoria = "marco"
+rango = 6
+
+[[cosmetico]]
+id = "marco_guante_blanco"
+nombre = "Guante blanco"
+categoria = "marco"
+rango = 8
+
+# -------------------------------------------------------------------------------------------------
+# Pañuelos (13): los cuatro lisos se eligen al empezar
+# -------------------------------------------------------------------------------------------------
+
+[[cosmetico]]
+id = "panuelo_laton"
+nombre = "Latón"
+categoria = "panuelo"
+de_serie = true
+
+[[cosmetico]]
+id = "panuelo_granate"
+nombre = "Granate"
+categoria = "panuelo"
+de_serie = true
+
+[[cosmetico]]
+id = "panuelo_azul_telegrafo"
+nombre = "Azul telégrafo"
+categoria = "panuelo"
+de_serie = true
+
+[[cosmetico]]
+id = "panuelo_cardenillo"
+nombre = "Cardenillo"
+categoria = "panuelo"
+de_serie = true
+
+[[cosmetico]]
+id = "panuelo_rojo_tranvia"
+nombre = "Rojo tranvía"
+categoria = "panuelo"
+rango = 2
+
+[[cosmetico]]
+id = "panuelo_tranvias"
+nombre = "Estampado de tranvías"
+categoria = "panuelo"
+precio = 80
+
+[[cosmetico]]
+id = "panuelo_fileteado"
+nombre = "Fileteado"
+categoria = "panuelo"
+precio = 80
+
+[[cosmetico]]
+id = "panuelo_lunares"
+nombre = "Lunares"
+categoria = "panuelo"
+precio = 80
+
+[[cosmetico]]
+id = "panuelo_rayas_de_marinero"
+nombre = "Rayas de marinero"
+categoria = "panuelo"
+precio = 80
+
+[[cosmetico]]
+id = "panuelo_cuadros_de_taller"
+nombre = "Cuadros de taller"
+categoria = "panuelo"
+precio = 80
+
+[[cosmetico]]
+id = "panuelo_engranajes"
+nombre = "Engranajes"
+categoria = "panuelo"
+precio = 80
+
+[[cosmetico]]
+id = "panuelo_billetes"
+nombre = "Billetes de tren"
+categoria = "panuelo"
+precio = 80
+
+[[cosmetico]]
+id = "panuelo_matasellos"
+nombre = "Matasellos"
+categoria = "panuelo"
+precio = 80
+
+# -------------------------------------------------------------------------------------------------
+# Sonidos del dial (5): el tic al elegir; todos duran y suenan igual de fuerte
+# -------------------------------------------------------------------------------------------------
+
+[[cosmetico]]
+id = "sonido_trinquete"
+nombre = "Trinquete de latón"
+categoria = "sonido_dial"
+de_serie = true
+
+[[cosmetico]]
+id = "sonido_cuerda_de_reloj"
+nombre = "Cuerda de reloj"
+categoria = "sonido_dial"
+precio = 350
+
+[[cosmetico]]
+id = "sonido_candado"
+nombre = "Candado de taquilla"
+categoria = "sonido_dial"
+precio = 400
+
+[[cosmetico]]
+id = "sonido_abaco"
+nombre = "Ábaco del Mercado"
+categoria = "sonido_dial"
+precio = 500
+
+[[cosmetico]]
+id = "sonido_telegrafo"
+nombre = "Tecla de telégrafo"
+categoria = "sonido_dial"
+precio = 600
+
+# -------------------------------------------------------------------------------------------------
+# Accesorios de Ferro (8): se pueden llevar varios; ninguno tapa lo que Ferro señala
+# -------------------------------------------------------------------------------------------------
+
+[[cosmetico]]
+id = "ferro_bufanda"
+nombre = "Bufanda"
+categoria = "ferro"
+precio = 150
+
+[[cosmetico]]
+id = "ferro_farolillo"
+nombre = "Farolillo"
+categoria = "ferro"
+precio = 250
+
+[[cosmetico]]
+id = "ferro_pajarita"
+nombre = "Pajarita"
+categoria = "ferro"
+precio = 300
+
+[[cosmetico]]
+id = "ferro_maletin"
+nombre = "Maletín de herramientas"
+categoria = "ferro"
+precio = 400
+
+[[cosmetico]]
+id = "ferro_gorrito_de_lana"
+nombre = "Gorrito de lana"
+categoria = "ferro"
+rango = 4
+
+[[cosmetico]]
+id = "ferro_auriculares"
+nombre = "Auriculares de telegrafista"
+categoria = "ferro"
+rango = 7
+
+[[cosmetico]]
+id = "ferro_monoculo"
+nombre = "Monóculo"
+categoria = "ferro"
+rango = 9
+
+[[cosmetico]]
+id = "ferro_llave_de_laton"
+nombre = "Llave de latón"
+categoria = "ferro"
+rango = 12
+
+# -------------------------------------------------------------------------------------------------
+# Terciopelos del estuche de insignias (4)
+# -------------------------------------------------------------------------------------------------
+
+[[cosmetico]]
+id = "terciopelo_verde"
+nombre = "Verde de estuche"
+categoria = "terciopelo"
+de_serie = true
+
+[[cosmetico]]
+id = "terciopelo_granate"
+nombre = "Granate"
+categoria = "terciopelo"
+precio = 400
+
+[[cosmetico]]
+id = "terciopelo_azul_noche"
+nombre = "Azul noche"
+categoria = "terciopelo"
+precio = 400
+
+[[cosmetico]]
+id = "terciopelo_ciruela"
+nombre = "Ciruela"
+categoria = "terciopelo"
+precio = 400
+
+# -------------------------------------------------------------------------------------------------
+# Esmaltes de la interfaz (2): cambian las superficies, nunca los colores con significado
+# -------------------------------------------------------------------------------------------------
+
+[[cosmetico]]
+id = "interfaz_azul_telegrafo"
+nombre = "Azul telégrafo"
+categoria = "esmalte_interfaz"
+precio = 1200
+
+[[cosmetico]]
+id = "interfaz_gris_acero"
+nombre = "Gris acero"
+categoria = "esmalte_interfaz"
+precio = 1200
+
+# -------------------------------------------------------------------------------------------------
+# Obras de Herrumbre (17): se pagan una vez y se quedan en la ciudad
+# -------------------------------------------------------------------------------------------------
+
+[[cosmetico]]
+id = "obra_marquesina_de_la_estacion"
+nombre = "Marquesina nueva en la Estación del Norte"
+categoria = "obra"
+precio = 200
+desde = 0
+
+[[cosmetico]]
+id = "obra_buzones"
+nombre = "Buzones nuevos en el Barrio de los Casilleros"
+categoria = "obra"
+precio = 250
+desde = 1
+
+[[cosmetico]]
+id = "obra_toldos"
+nombre = "Toldos del Mercado"
+categoria = "obra"
+precio = 300
+desde = 2
+
+[[cosmetico]]
+id = "obra_rotulos"
+nombre = "Rótulos de la Calle de los Oficios"
+categoria = "obra"
+precio = 300
+desde = 3
+
+[[cosmetico]]
+id = "obra_tranvia"
+nombre = "Tranvía repintado"
+categoria = "obra"
+precio = 400
+desde = 4
+
+[[cosmetico]]
+id = "obra_faro"
+nombre = "Faro del muelle"
+categoria = "obra"
+precio = 450
+desde = 5
+
+[[cosmetico]]
+id = "obra_lamparas"
+nombre = "Lámparas de lectura del Archivo Municipal"
+categoria = "obra"
+precio = 400
+desde = 6
+
+[[cosmetico]]
+id = "obra_reloj_de_la_jefatura"
+nombre = "Reloj de la Jefatura"
+categoria = "obra"
+precio = 400
+desde = 7
+
+[[cosmetico]]
+id = "obra_letrero"
+nombre = "Letrero del Casino Oriente"
+categoria = "obra"
+precio = 450
+desde = 8
+
+[[cosmetico]]
+id = "obra_escalinata"
+nombre = "Escalinata del Ayuntamiento"
+categoria = "obra"
+precio = 450
+desde = 9
+
+[[cosmetico]]
+id = "obra_marquesina_del_hotel"
+nombre = "Marquesina del Gran Hotel"
+categoria = "obra"
+precio = 500
+desde = 10
+
+[[cosmetico]]
+id = "obra_tubos_neumaticos"
+nombre = "Tubos neumáticos de Correos"
+categoria = "obra"
+precio = 450
+desde = 11
+
+[[cosmetico]]
+id = "obra_estandartes"
+nombre = "Estandartes de los Gremios"
+categoria = "obra"
+precio = 450
+desde = 12
+
+[[cosmetico]]
+id = "obra_esfera"
+nombre = "Esfera de la Torre del Reloj"
+categoria = "obra"
+precio = 600
+desde = 13
+
+[[cosmetico]]
+id = "obra_maqueta"
+nombre = "La Maqueta restaurada"
+categoria = "obra"
+precio = 400
+desde = 14
+
+[[cosmetico]]
+id = "obra_chimenea"
+nombre = "Chimenea de la Conservera"
+categoria = "obra"
+precio = 450
+desde = 15
+
+[[cosmetico]]
+id = "obra_vidriera"
+nombre = "Vidriera del vestíbulo del Banco Central"
+categoria = "obra"
+precio = 1000
+desde = "banco"
+
+# -------------------------------------------------------------------------------------------------
+# Portadas del Cuaderno (7): las dan las insignias de aprendizaje
+# -------------------------------------------------------------------------------------------------
+
+[[cosmetico]]
+id = "portada_hule_verde"
+nombre = "Hule verde"
+categoria = "portada"
+de_serie = true
+
+[[cosmetico]]
+id = "portada_papel_de_oficio"
+nombre = "Papel de oficio"
+categoria = "portada"
+
+[[cosmetico]]
+id = "portada_diccionario"
+nombre = "Diccionario"
+categoria = "portada"
+
+[[cosmetico]]
+id = "portada_papel_de_calco"
+nombre = "Papel de calco"
+categoria = "portada"
+
+[[cosmetico]]
+id = "portada_lapiz_de_ferran"
+nombre = "Lápiz de Ferrán"
+categoria = "portada"
+
+[[cosmetico]]
+id = "portada_piel_de_archivo"
+# lint: permitir codex-archivo
+nombre = "Piel de archivo"
+categoria = "portada"
+
+[[cosmetico]]
+id = "portada_marmoleado"
+nombre = "Marmoleado"
+categoria = "portada"
+
+# -------------------------------------------------------------------------------------------------
+# Anillas del llavero (6): las dan las insignias de maestría
+# -------------------------------------------------------------------------------------------------
+
+[[cosmetico]]
+id = "anilla_de_hierro"
+nombre = "Anilla de hierro"
+categoria = "anilla"
+de_serie = true
+
+[[cosmetico]]
+id = "anilla_de_laton"
+nombre = "Anilla de latón"
+categoria = "anilla"
+
+[[cosmetico]]
+id = "anilla_cadena_de_reloj"
+nombre = "Cadena de reloj"
+categoria = "anilla"
+
+[[cosmetico]]
+id = "anilla_de_plata"
+nombre = "Anilla de plata"
+categoria = "anilla"
+
+[[cosmetico]]
+id = "anilla_de_pan_de_oro"
+nombre = "Anilla de pan de oro"
+categoria = "anilla"
+
+[[cosmetico]]
+id = "anilla_de_la_torre"
+nombre = "Anilla de la Torre"
+categoria = "anilla"
+
+# -------------------------------------------------------------------------------------------------
+# Trofeos de la trastienda (17): uno por distrito y el del Banco
+# -------------------------------------------------------------------------------------------------
+
+[[cosmetico]]
+id = "trofeo_carne_de_la_banda"
+nombre = "Carné de la banda"
+categoria = "trofeo"
+
+[[cosmetico]]
+id = "trofeo_lacre_de_apartados"
+nombre = "Lacre de apartados"
+categoria = "trofeo"
+
+[[cosmetico]]
+id = "trofeo_lupa_de_tasador"
+nombre = "Lupa de tasador"
+categoria = "trofeo"
+
+[[cosmetico]]
+id = "trofeo_banco_de_trabajo"
+nombre = "Banco de trabajo en miniatura"
+categoria = "trofeo"
+
+[[cosmetico]]
+id = "trofeo_billete_de_tranvia"
+nombre = "Billete de tranvía perforado"
+categoria = "trofeo"
+
+[[cosmetico]]
+id = "trofeo_llave_patentada"
+nombre = "Llave patentada"
+categoria = "trofeo"
+
+[[cosmetico]]
+id = "trofeo_pase_de_visita"
+nombre = "Pase de visita enmarcado"
+categoria = "trofeo"
+
+[[cosmetico]]
+id = "trofeo_ficha_de_la_jefatura"
+nombre = "Tu ficha de la Jefatura"
+categoria = "trofeo"
+
+[[cosmetico]]
+id = "trofeo_ficha_del_casino"
+nombre = "Ficha del Casino Oriente"
+categoria = "trofeo"
+
+[[cosmetico]]
+id = "trofeo_sello_del_ayuntamiento"
+nombre = "Sello de goma del Ayuntamiento"
+categoria = "trofeo"
+
+[[cosmetico]]
+id = "trofeo_resguardo_numero_8"
+nombre = "Resguardo número 8"
+categoria = "trofeo"
+
+[[cosmetico]]
+id = "trofeo_telegrama_enmarcado"
+nombre = "Telegrama enmarcado"
+categoria = "trofeo"
+
+[[cosmetico]]
+id = "trofeo_insignia_del_gremio"
+nombre = "Insignia del gremio"
+categoria = "trofeo"
+
+[[cosmetico]]
+id = "trofeo_engranaje_de_la_torre"
+nombre = "Engranaje de la torre"
+categoria = "trofeo"
+
+[[cosmetico]]
+id = "trofeo_maqueta_del_banco"
+nombre = "Maqueta del Banco"
+categoria = "trofeo"
+
+[[cosmetico]]
+id = "trofeo_lata_de_la_conservera"
+nombre = "Lata «La Ruta de Escape»"
+categoria = "trofeo"
+
+[[cosmetico]]
+id = "trofeo_cerradura_a_medio_hacer"
+nombre = "Cerradura a medio hacer"
+categoria = "trofeo"

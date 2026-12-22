@@ -1,15 +1,17 @@
 //! Un reto tal como lo ve quien juega: con todo lo que hace falta para responder y **sin** nada que
 //! diga cuál es la respuesta.
 
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 
 use crate::baraja::Baraja;
-use crate::contenido::{CodigoMarcado, Cuerpo, ErrorRustc, ModoRespuesta, Reto, RetoId, Salida};
-use crate::contenido::{Conocida, Linea, TipoPregunta};
-use crate::evaluar::{ofrecer, ordenar, salida_real};
+use crate::contenido::{
+    CodigoMarcado, Cuerpo, Dictamen, ErrorRustc, ModoRespuesta, Reto, RetoId, Salida,
+};
+use crate::contenido::{Conocida, Linea, TipoPregunta, Vocabulario};
+use crate::evaluar::{ofrecer, ordenar, salida_real, traza};
 use crate::fichas::{ClaseFicha, Ficha, separar_en_fichas};
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct VistaReto {
     pub id: RetoId,
@@ -22,7 +24,7 @@ pub struct VistaReto {
 
 /// Lo propio de cada tipo. Con cada uno se responde con su forma de `Respuesta`, y los índices son
 /// los puestos en estas listas.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(tag = "tipo")]
 pub enum VistaCuerpo {
@@ -69,11 +71,56 @@ pub enum VistaCuerpo {
     },
     /// Se responde con `Lineas`.
     Senalar { pregunta: String, varias: bool },
-    /// Un tipo que el núcleo todavía no sabe corregir.
+    /// Se responde con `Opcion` al elegir y con `Zonas` al escribir.
+    Arreglar {
+        modo: ModoRespuesta,
+        /// Los trozos del programa que cambian. Lo demás no se toca.
+        zonas: Vec<VistaZona>,
+        /// Solo al elegir: lo que cada arreglo pone en cada zona.
+        arreglos: Vec<Vec<String>>,
+        /// Lo que tiene que imprimir ya arreglado.
+        salida_esperada: String,
+        /// Lo que no vale usar: `clone`.
+        prohibido: Vec<String>,
+        /// La ficha del Escribano, que aquí es el enunciado.
+        errores: Vec<ErrorRustc>,
+        /// En el escritorio se puede cambiar el programa entero.
+        edicion_libre: bool,
+    },
+    /// Se responde con `Bug`: primero se toca la línea y después se arregla.
+    EncontrarBug {
+        modo: ModoRespuesta,
+        salida_esperada: String,
+        /// Lo que hace de verdad.
+        salida: Salida,
+        /// Solo al elegir: la línea entera, ya arreglada.
+        arreglos: Vec<String>,
+    },
+    /// Se responde con `Brazos`.
+    CompletarMatch {
+        modo: ModoRespuesta,
+        /// Solo al elegir.
+        paleta: Vec<String>,
+        brazos: Vec<VistaHueco>,
+    },
+    /// Se responde con `Casillas`: una fila por línea y una casilla por columna.
+    Traza {
+        columnas: Vec<String>,
+        lineas: Vec<u32>,
+        /// Lo que se puede poner. Vacío: se escribe cuánto vale cada variable.
+        estados: Vec<String>,
+    },
+    /// Escribir un programa «con red». Se responde con `Programa`.
+    Escribir {
+        plantilla: Option<String>,
+        /// Los nombres que el programa tiene que usar.
+        nombres: Vec<String>,
+    },
+    /// Un tipo que no se corrige aquí: lo hace el taller.
     Pendiente,
 }
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct VistaHueco {
     /// Cuántas letras caben en su caja.
@@ -82,8 +129,18 @@ pub struct VistaHueco {
     pub antes_de: u32,
 }
 
+/// Un trozo del programa que se puede cambiar: las fichas de `desde` a `hasta`, sin contar esta.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub struct VistaZona {
+    pub desde: u32,
+    pub hasta: u32,
+    /// Lo que hay ahora.
+    pub texto: String,
+}
+
 /// Una línea que ya está en su sitio.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct VistaFija {
     /// Cuántas de las que se colocan van antes.
@@ -91,7 +148,7 @@ pub struct VistaFija {
     pub fichas: Vec<Ficha>,
 }
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct VistaFila {
     /// «Edad del Jefe».
@@ -101,7 +158,7 @@ pub struct VistaFila {
     pub valor: String,
 }
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct VistaPregunta {
     pub pregunta: TipoPregunta,
@@ -124,18 +181,50 @@ impl VistaReto {
                 huecos,
                 ..
             } => {
-                let (programa, puestos) = partir_por_los_huecos(reto.codigo.as_ref());
+                let (programa, zonas) = partir_por_las_marcas(reto.codigo.as_ref());
                 let cuerpo = VistaCuerpo::Hueco {
                     modo: *modo,
                     fichas: baraja.barajar(fichas.clone()),
-                    huecos: huecos
-                        .iter()
-                        .zip(puestos)
-                        .map(|(hueco, antes_de)| VistaHueco {
-                            ancho: hueco.ancho,
-                            antes_de,
-                        })
-                        .collect(),
+                    huecos: vista_huecos(huecos.iter().map(|h| h.ancho), &zonas),
+                };
+                (programa, cuerpo)
+            }
+            Cuerpo::CompletarMatch { modo, paleta, .. } => {
+                let (programa, zonas) = partir_por_las_marcas(reto.codigo.as_ref());
+                // Todos los brazos, igual de anchos: si no, se sabría cuál va en cada uno.
+                let ancho = paleta.iter().map(|p| p.chars().count()).max().unwrap_or(0) as u32;
+                let cuerpo = VistaCuerpo::CompletarMatch {
+                    modo: *modo,
+                    paleta: match modo {
+                        ModoRespuesta::Elegir => baraja.barajar(paleta.clone()),
+                        ModoRespuesta::Escribir => Vec::new(),
+                    },
+                    brazos: vista_huecos(std::iter::repeat(ancho), &zonas),
+                };
+                (programa, cuerpo)
+            }
+            Cuerpo::Arreglar {
+                modo,
+                salida_esperada,
+                edicion_libre_escritorio,
+                prohibido,
+                arreglos,
+            } => {
+                let (programa, zonas) = partir_por_las_marcas(reto.codigo.as_ref());
+                let cuerpo = VistaCuerpo::Arreglar {
+                    modo: *modo,
+                    zonas,
+                    arreglos: match modo {
+                        ModoRespuesta::Elegir => ofrecer::barajadas(baraja, arreglos).valores(),
+                        ModoRespuesta::Escribir => Vec::new(),
+                    },
+                    salida_esperada: salida_esperada.clone(),
+                    prohibido: prohibido.clone(),
+                    errores: match &reto.dictamen {
+                        Some(Dictamen::NoCompila { errores }) => errores.clone(),
+                        _ => Vec::new(),
+                    },
+                    edicion_libre: *edicion_libre_escritorio,
                 };
                 (programa, cuerpo)
             }
@@ -232,8 +321,59 @@ fn vista_cuerpo(reto: &Reto, baraja: Baraja) -> VistaCuerpo {
             pregunta: pregunta.clone(),
             varias: lineas.len() > 1,
         },
+        Cuerpo::EncontrarBug {
+            salida_esperada,
+            modo,
+            arreglos,
+            ..
+        } => VistaCuerpo::EncontrarBug {
+            modo: *modo,
+            salida_esperada: salida_esperada.clone(),
+            salida: salida_real(reto).unwrap_or_else(|_| Salida {
+                texto: String::new(),
+                panico: false,
+            }),
+            arreglos: match modo {
+                ModoRespuesta::Elegir => {
+                    let lineas = ofrecer::barajadas(baraja, arreglos).valores();
+                    lineas.into_iter().map(|l| l.texto).collect()
+                }
+                ModoRespuesta::Escribir => Vec::new(),
+            },
+        },
+        Cuerpo::Traza {
+            columnas,
+            vocabulario,
+            filas,
+        } => VistaCuerpo::Traza {
+            columnas: columnas.clone(),
+            lineas: filas.iter().map(|f| f.linea).collect(),
+            estados: match vocabulario {
+                Vocabulario::Propiedad => traza::ESTADOS.map(String::from).to_vec(),
+                Vocabulario::Valores => Vec::new(),
+            },
+        },
+        Cuerpo::Escribir {
+            con_red: true,
+            plantilla,
+            nombres,
+            ..
+        } => VistaCuerpo::Escribir {
+            plantilla: plantilla.clone(),
+            nombres: nombres.clone(),
+        },
         _ => VistaCuerpo::Pendiente,
     }
+}
+
+fn vista_huecos(anchos: impl IntoIterator<Item = u32>, zonas: &[VistaZona]) -> Vec<VistaHueco> {
+    let huecos = anchos.into_iter().zip(zonas);
+    huecos
+        .map(|(ancho, zona)| VistaHueco {
+            ancho,
+            antes_de: zona.desde,
+        })
+        .collect()
 }
 
 fn vista_ordenar<'a>(
@@ -258,31 +398,44 @@ fn vista_ordenar<'a>(
     }
 }
 
-/// El programa en fichas, cortado donde van los huecos, y delante de qué ficha va cada uno.
+/// El programa en fichas, cortado donde empiezan y donde acaban sus marcas, y qué fichas son de cada
+/// una. Un hueco no tiene ninguna: empieza y acaba delante de la misma.
 ///
-/// Un hueco puede caer en medio de una ficha: en `"Hola, @@nombre@@"` parte el texto en dos.
-fn partir_por_los_huecos(codigo: Option<&CodigoMarcado>) -> (Vec<Ficha>, Vec<u32>) {
+/// Una marca puede caer en medio de una ficha: en `"Hola, @@nombre@@"` parte el texto en dos.
+fn partir_por_las_marcas(codigo: Option<&CodigoMarcado>) -> (Vec<Ficha>, Vec<VistaZona>) {
     let Some(codigo) = codigo else {
         return (Vec::new(), Vec::new());
     };
     let mut fichas = Vec::new();
-    let mut puestos = Vec::new();
-    let mut huecos = codigo.marcas.iter().map(|m| m.desde).peekable();
+    // Dónde hay que cortar, en orden, y delante de qué ficha ha caído cada corte.
+    let cortes = codigo.marcas.iter().flat_map(|m| [m.desde, m.hasta]);
+    let mut cortes = cortes.peekable();
+    let mut puestos: Vec<u32> = Vec::new();
     let mut inicio = 0;
     for ficha in separar_en_fichas(&codigo.texto) {
         let fin = inicio + ficha.texto.len();
-        while let Some(hueco) = huecos.next_if(|h| *h < fin) {
-            if hueco > inicio {
-                fichas.push(trozo(&codigo.texto[inicio..hueco], ficha.clase));
-                inicio = hueco;
+        while let Some(corte) = cortes.next_if(|c| *c < fin) {
+            if corte > inicio {
+                fichas.push(trozo(&codigo.texto[inicio..corte], ficha.clase));
+                inicio = corte;
             }
             puestos.push(fichas.len() as u32);
         }
         fichas.push(trozo(&codigo.texto[inicio..fin], ficha.clase));
         inicio = fin;
     }
-    puestos.extend(huecos.map(|_| fichas.len() as u32));
-    (fichas, puestos)
+    puestos.extend(cortes.map(|_| fichas.len() as u32));
+    let (parejas, _) = puestos.as_chunks();
+    let zonas = parejas
+        .iter()
+        .zip(codigo.iniciales())
+        .map(|(&[desde, hasta], texto)| VistaZona {
+            desde,
+            hasta,
+            texto: texto.to_string(),
+        })
+        .collect();
+    (fichas, zonas)
 }
 
 fn trozo(texto: &str, clase: ClaseFicha) -> Ficha {
@@ -312,10 +465,10 @@ mod pruebas {
             });
             quitados += hueco.len();
         }
-        let (fichas, puestos) = partir_por_los_huecos(Some(&codigo));
+        let (fichas, zonas) = partir_por_las_marcas(Some(&codigo));
         let mut dibujo = Vec::new();
         for n in 0..=fichas.len() {
-            dibujo.extend(puestos.iter().filter(|p| **p == n as u32).map(|_| "▯"));
+            dibujo.extend(zonas.iter().filter(|z| z.desde == n as u32).map(|_| "▯"));
             dibujo.extend(fichas.get(n).map(|f| f.texto.as_str()));
         }
         dibujo.join("|")
@@ -330,5 +483,30 @@ mod pruebas {
         assert_eq!(dibujar("\"Hola, ▯!\""), "\"Hola, |▯|!\"");
         assert_eq!(dibujar("▯"), "▯");
         assert_eq!(dibujar("sin"), "sin");
+    }
+
+    #[test]
+    fn las_zonas_dicen_que_fichas_son_suyas() {
+        let marca = |desde, hasta| Marca {
+            id: "z".into(),
+            desde,
+            hasta,
+        };
+        // `&mut` son tres fichas, una zona puede ser media ficha y otra puede estar vacía.
+        let codigo = CodigoMarcado {
+            texto: "ver(&mut a, \"hola\")".into(),
+            marcas: vec![marca(4, 8), marca(13, 15), marca(18, 18)],
+        };
+        let (fichas, zonas) = partir_por_las_marcas(Some(&codigo));
+        let textos: Vec<&str> = zonas.iter().map(|z| z.texto.as_str()).collect();
+        assert_eq!(textos, ["&mut", "ho", ""]);
+        for zona in &zonas {
+            let suyas = &fichas[zona.desde as usize..zona.hasta as usize];
+            let junto: String = suyas.iter().map(|f| f.texto.as_str()).collect();
+            assert_eq!(junto, zona.texto);
+        }
+        let entero: String = fichas.iter().map(|f| f.texto.as_str()).collect();
+        assert_eq!(entero, codigo.texto);
+        assert_eq!(fichas[zonas[2].desde as usize].texto, ")");
     }
 }

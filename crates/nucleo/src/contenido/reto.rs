@@ -8,22 +8,22 @@
 //! - lo que solo sirve para comprobar el reto (la solución de «escribir», sus pruebas ocultas, los
 //!   impostores) no está: quien abra el JSON no puede encontrarlo.
 
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 
 use super::indice::ConceptoId;
 use crate::evaluar::misma_salida;
-use crate::json::con_etiqueta;
 
 /// El identificador de un reto, por ejemplo `"R06.51"`. Los de las cajas del distrito son `"J05"`
 /// (el de escribir) y `"J05m"` (el montaje).
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(transparent)]
 pub struct RetoId(pub String);
+json::envoltura!(RetoId);
 
 /// Un reto: un programa corto y una pregunta sobre él. Lo que cambia de un tipo a otro está en
 /// `cuerpo`.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Reto {
     pub id: RetoId,
     pub titulo: String,
@@ -36,38 +36,45 @@ pub struct Reto {
     pub revision: u32,
     /// Quién plantea el reto.
     pub personaje: Personaje,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(skip_serializing_if = "Vec::is_empty")]
     pub etiquetas: Vec<String>,
     /// La pregunta, en Markdown en línea.
     pub enunciado: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub codigo: Option<CodigoMarcado>,
     /// Los demás archivos del programa, si tiene más de uno.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(skip_serializing_if = "Vec::is_empty")]
     pub archivos: Vec<ArchivoExtra>,
     /// Lo que pasa de verdad con `codigo`, con la respuesta canónica en sus huecos.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub dictamen: Option<Dictamen>,
     /// Los avisos que da el compilador (nombres de *lint*: `unused_variables`).
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(skip_serializing_if = "Vec::is_empty")]
     pub avisos: Vec<String>,
     /// La escalera del Tuerto: estetoscopio, rayos X y chuleta, en ese orden.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(skip_serializing_if = "Vec::is_empty")]
     pub pistas: Vec<Pista>,
     /// Las tres razones de la pregunta del porqué, en los retos de elegir.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(skip_serializing_if = "Vec::is_empty")]
     pub porque: Vec<Conocida>,
     /// Lo que explica el Escribano después de responder, se acierte o no. En Markdown.
     pub explicacion: String,
     /// La sección del Libro: `"4.1"`. Su título y su dirección están en el índice.
     pub libro: String,
     /// El guion de su lámina: `"G05-mover-string"`.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub guion: Option<String>,
     pub cuerpo: Cuerpo,
 }
+json::campos! {
+    Reto {
+        id, titulo, nivel, conceptos, plataformas, revision, personaje, enunciado, codigo, dictamen,
+        explicacion, libro, guion, cuerpo; etiquetas, archivos, avisos, pistas, porque
+    }
+}
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub enum Nivel {
     /// Reconocer.
     N1,
@@ -78,20 +85,127 @@ pub enum Nivel {
     /// La caja del distrito.
     J,
 }
+json::nombres! { Nivel { N1, N2, N3, J } }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 pub enum Plataforma {
     Web,
     Escritorio,
 }
+json::nombres! { Plataforma { Web, Escritorio } }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub enum Personaje {
     Jefe,
     Reme,
     Tuerto,
     Palanca,
     Montero,
+}
+json::nombres! { Personaje { Jefe, Reme, Tuerto, Palanca, Montero } }
+
+/// Cómo se responde un reto. Es lo que se mira para pulir una llave: hacen falta aciertos limpios en
+/// dos tipos distintos (canon d.8).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+#[serde(rename_all = "snake_case")]
+pub enum TipoReto {
+    OpcionMultiple,
+    PredecirSalida,
+    Compila,
+    RellenarHueco,
+    OrdenarLineas,
+    ArreglarError,
+    ElegirTipo,
+    EncontrarBug,
+    CompletarMatch,
+    Traza,
+    LeerFicha,
+    Senalar,
+    EscribirCodigo,
+}
+json::nombres! {
+    TipoReto {
+        OpcionMultiple, PredecirSalida, Compila, RellenarHueco, OrdenarLineas, ArreglarError,
+        ElegirTipo, EncontrarBug, CompletarMatch, Traza, LeerFicha, Senalar, EscribirCodigo
+    }
+}
+
+/// Lo que se lee en un segundo, multiplicado por 10.
+const PALABRAS_EN_10_SEGUNDOS: usize = 33;
+const MS_POR_LINEA_DE_CODIGO: usize = 3_000;
+
+impl Reto {
+    /// Los retos en los que se elige entre lo que se ofrece: son los que se podrían acertar por suerte.
+    pub fn es_de_elegir(&self) -> bool {
+        match &self.cuerpo {
+            Cuerpo::PredecirSalida { modo, .. } | Cuerpo::Arreglar { modo, .. } => {
+                *modo == ModoRespuesta::Elegir
+            }
+            Cuerpo::OpcionMultiple { .. }
+            | Cuerpo::Compila { .. }
+            | Cuerpo::ElegirTipo { .. }
+            | Cuerpo::LeerFicha { .. }
+            | Cuerpo::Senalar { .. } => true,
+            _ => false,
+        }
+    }
+
+    /// Opción múltiple con 3 opciones: acertar por suerte es demasiado fácil (canon d.4).
+    pub fn tiene_tres_opciones(&self) -> bool {
+        matches!(&self.cuerpo, Cuerpo::OpcionMultiple { opciones, .. } if opciones.len() == 3)
+    }
+
+    /// Lo que se tarda en leer el reto, en milisegundos: 3,3 palabras por segundo y 3 segundos por
+    /// línea de código (sistemas §3.7).
+    pub(crate) fn lectura_ms(&self) -> u32 {
+        let palabras = self.enunciado.split_whitespace().count();
+        let lineas = self.codigo.as_ref().map_or(0, |c| {
+            c.texto.lines().filter(|l| !l.trim().is_empty()).count()
+        });
+        (palabras * 10_000 / PALABRAS_EN_10_SEGUNDOS + lineas * MS_POR_LINEA_DE_CODIGO) as u32
+    }
+
+    /// ¿Alguna de sus respuestas incorrectas delata esa idea equivocada?
+    pub(crate) fn delata(&self, malentendido: &str) -> bool {
+        fn en<T>(lista: &[Conocida<T>], id: &str) -> bool {
+            lista.iter().any(|c| c.malentendido.as_deref() == Some(id))
+        }
+        let id = malentendido;
+        en(&self.porque, id)
+            || match &self.cuerpo {
+                Cuerpo::OpcionMultiple { opciones, .. } => en(opciones, id),
+                Cuerpo::PredecirSalida { salidas, .. } => en(salidas, id),
+                Cuerpo::Compila {
+                    motivos, salidas, ..
+                } => en(motivos, id) || en(salidas, id),
+                Cuerpo::Hueco {
+                    huecos,
+                    combinaciones,
+                    ..
+                } => huecos.iter().any(|h| en(&h.respuestas, id)) || en(combinaciones, id),
+                Cuerpo::Ordenar { trampas, .. } => en(trampas, id),
+                Cuerpo::Arreglar { arreglos, .. } => en(arreglos, id),
+                Cuerpo::ElegirTipo { filas, .. } => filas.iter().any(|f| en(&f.tipos, id)),
+                Cuerpo::EncontrarBug {
+                    lineas, arreglos, ..
+                } => en(lineas, id) || en(arreglos, id),
+                Cuerpo::CompletarMatch {
+                    fichas,
+                    combinaciones,
+                    ..
+                } => en(fichas, id) || en(combinaciones, id),
+                Cuerpo::LeerFicha { preguntas, .. } => {
+                    preguntas.iter().any(|p| en(&p.opciones, id))
+                }
+                Cuerpo::Traza { .. }
+                | Cuerpo::Senalar { .. }
+                | Cuerpo::Escribir { .. }
+                | Cuerpo::Encargo { .. }
+                | Cuerpo::Montaje { .. } => false,
+            }
+    }
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -105,23 +219,25 @@ pub enum Personaje {
 /// texto:     let copia = ;                      let botin: String = ...
 /// marcas:                ^ desde = hasta                   ^^^^^^ desde..hasta
 /// ```
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct CodigoMarcado {
     /// El programa sin marcadores: un hueco no ocupa nada y una zona lleva su texto inicial.
     pub texto: String,
     /// En el orden en que aparecen.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(skip_serializing_if = "Vec::is_empty")]
     pub marcas: Vec<Marca>,
 }
+json::campos! { CodigoMarcado { texto; marcas } }
 
 /// Dónde está un hueco o una zona. `desde` y `hasta` son posiciones en bytes de `texto`, como las
 /// que usa `&texto[desde..hasta]`.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Marca {
     pub id: String,
     pub desde: usize,
     pub hasta: usize,
 }
+json::campos! { Marca { id, desde, hasta } }
 
 impl CodigoMarcado {
     /// ¿Caben todas las marcas en el texto, en orden y sin partir ninguna letra? Si no, cortar el
@@ -133,6 +249,11 @@ impl CodigoMarcado {
             anterior = m.hasta;
             bien
         })
+    }
+
+    /// Lo que hay al principio en cada marca: nada en un hueco y el texto inicial en una zona.
+    pub fn iniciales(&self) -> impl Iterator<Item = &str> {
+        self.marcas.iter().map(|m| &self.texto[m.desde..m.hasta])
     }
 
     /// El programa con `valores` puestos en las marcas, uno por marca y en orden.
@@ -150,49 +271,54 @@ impl CodigoMarcado {
 }
 
 /// Un archivo más del programa, junto a `src/main.rs`.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct ArchivoExtra {
     /// `"src/tienda.rs"`.
     pub ruta: String,
     pub codigo: String,
     /// Solo en `src/lib.rs`: cómo se llama la biblioteca al usarla (`use banco::...`). Sin nombre, se
     /// llama como el binario.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub biblioteca: Option<String>,
 }
+json::campos! { ArchivoExtra { ruta, codigo, biblioteca } }
 
 // ---------------------------------------------------------------------------------------------
 // Lo que dijo rustc
 // ---------------------------------------------------------------------------------------------
 
-con_etiqueta! {
-    "Dictamen"
-    /// Lo que pasó de verdad al compilar y ejecutar un programa. Lo calcula `cargo xtask contenido
-    /// --verificar` con el `rustc` real, no quien escribe el reto.
-    ///
-    /// Llega a la interfaz en la explicación, después de responder: antes delataría la respuesta.
-    #[derive(Debug, Clone, PartialEq, Eq)]
-    pub enum Dictamen {
-        Compila {
-            salida: String,
-        },
-        NoCompila {
-            errores: Vec<ErrorRustc>,
-        },
-        /// Compila, pero entra en pánico al ejecutarse.
-        Panico {
-            linea: u32,
-            mensaje: String,
-            /// Lo que llegó a imprimir antes.
-            salida: String,
-        },
-        /// Compila, pero no llega a terminar: un bucle sin fin, por ejemplo.
-        NoTermina,
+/// Lo que pasó de verdad al compilar y ejecutar un programa. Lo calcula `cargo xtask contenido
+/// --verificar` con el `rustc` real, no quien escribe el reto.
+///
+/// Llega a la interfaz en la explicación, después de responder: antes delataría la respuesta.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+#[serde(tag = "tipo")]
+pub enum Dictamen {
+    Compila {
+        salida: String,
+    },
+    NoCompila {
+        errores: Vec<ErrorRustc>,
+    },
+    /// Compila, pero entra en pánico al ejecutarse.
+    Panico {
+        linea: u32,
+        mensaje: String,
+        /// Lo que llegó a imprimir antes.
+        salida: String,
+    },
+    /// Compila, pero no llega a terminar: un bucle sin fin, por ejemplo.
+    NoTermina,
+}
+json::variantes! {
+    Dictamen {
+        Compila { salida }, NoCompila { errores }, Panico { linea, mensaje, salida }, NoTermina,
     }
 }
 
 /// Un error del compilador.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct ErrorRustc {
     /// `"E0382"`, el nombre de un *lint* o `"sintaxis"`.
@@ -201,19 +327,21 @@ pub struct ErrorRustc {
     pub linea: u32,
     /// El mensaje completo, tal como sale en la terminal. La ficha del Escribano, traducida parte
     /// por parte, llega con XT03.
-    #[serde(default, skip_serializing_if = "String::is_empty")]
+    #[serde(skip_serializing_if = "String::is_empty")]
     pub texto: String,
 }
+json::campos! { ErrorRustc { codigo, linea; texto } }
 
 /// Lo que se ve al ejecutar un programa que compila: lo que imprime y cómo acaba.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Salida {
     pub texto: String,
     /// Después de imprimir eso, entra en pánico: «se detiene con un error».
-    #[serde(default, skip_serializing_if = "es_falso")]
+    #[serde(skip_serializing_if = "es_falso")]
     pub panico: bool,
 }
+json::campos! { Salida { texto; panico } }
 
 impl Salida {
     /// ¿Se ve lo mismo? El texto se compara con las reglas de [`misma_salida`].
@@ -225,21 +353,22 @@ impl Salida {
 /// Una respuesta que el contenido ya conoce, con lo que hay que decir de ella.
 ///
 /// `T` es la forma de la respuesta: un texto, un número de línea, un texto por hueco...
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Conocida<T = String> {
     pub valor: T,
-    #[serde(default, skip_serializing_if = "es_falso")]
+    #[serde(skip_serializing_if = "es_falso")]
     pub correcta: bool,
     /// En una correcta, una nota («vale, pero sería mejor...»). En una incorrecta, por qué tentaba.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub comentario: Option<String>,
     /// En una incorrecta, el malentendido que delata.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub malentendido: Option<String>,
     /// Lo que pasa al compilar el programa con esta respuesta, si se comprobó aparte.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub dictamen: Option<Dictamen>,
 }
+json::campos! { Conocida<T> { valor, comentario, malentendido, dictamen; correcta } }
 
 fn es_falso(valor: &bool) -> bool {
     !*valor
@@ -250,32 +379,35 @@ fn es_falso(valor: &bool) -> bool {
 // ---------------------------------------------------------------------------------------------
 
 /// Un peldaño de la escalera del Tuerto. Cuál es lo dice su puesto en la lista.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Pista {
     pub texto: String,
     /// Las líneas que se resaltan (rayos X).
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(skip_serializing_if = "Vec::is_empty")]
     pub lineas: Vec<u32>,
     /// El paso de la lámina que se abre (rayos X, si el reto tiene guion).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub paso_guion: Option<u32>,
     /// Un programa parecido (chuleta).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub ejemplo: Option<Ejemplo>,
 }
+json::campos! { Pista { texto, paso_guion, ejemplo; lineas } }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Ejemplo {
     pub codigo: String,
     pub salida: String,
 }
+json::campos! { Ejemplo { codigo, salida } }
 
 // ---------------------------------------------------------------------------------------------
 // Lo propio de cada tipo
 // ---------------------------------------------------------------------------------------------
 
 /// Lo que cambia de un tipo de reto a otro: los 14 del temario y el montaje (plan 6.6.7).
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub enum Cuerpo {
     /// T01. Las opciones se barajan, salvo que tengan un orden natural.
     OpcionMultiple {
@@ -353,14 +485,16 @@ pub enum Cuerpo {
         paleta: Vec<String>,
         /// Lo que se dice de cada ficha: las notas de las buenas y por qué tientan las malas.
         fichas: Vec<Conocida>,
-        /// Todas las combinaciones, con el puesto en la paleta de la ficha de cada brazo.
+        /// Todas las combinaciones, con el puesto en la paleta de la ficha de cada brazo. La primera es
+        /// la canónica.
         combinaciones: Vec<Conocida<Vec<u8>>>,
     },
-    /// T10. Rellenar la tabla de la traza. La respuesta la calcula el motor de memoria.
+    /// T10. Rellenar la tabla de la traza. La calcula el motor de memoria a partir del guion.
     Traza {
+        /// Las variables.
         columnas: Vec<String>,
-        lineas: Vec<u32>,
         vocabulario: Vocabulario,
+        filas: Vec<FilaTraza>,
     },
     /// T11. Leer la ficha del Escribano de otro reto.
     LeerFicha {
@@ -401,9 +535,45 @@ pub enum Cuerpo {
         invitacion: String,
     },
 }
+json::variantes! {
+    Cuerpo {
+        OpcionMultiple { varias, orden_fijo, opciones },
+        PredecirSalida { modo, salidas, mostrar_espacios },
+        Compila { pide_linea, motivos, salidas }, Hueco { modo, fichas, huecos, combinaciones },
+        Ordenar { fijas, libres, trampas },
+        Arreglar { modo, salida_esperada, edicion_libre_escritorio, prohibido, arreglos },
+        ElegirTipo { firma, opciones, filas },
+        EncontrarBug { salida_esperada, lineas, modo, arreglos },
+        CompletarMatch { modo, paleta, fichas, combinaciones },
+        Traza { columnas, vocabulario, filas }, LeerFicha { de, codigo, errores, preguntas },
+        Senalar { pregunta, lineas },
+        Escribir { programa, con_red, firmas, plantilla, pruebas, aceptados, nombres, montaje },
+        Encargo { etapa, texto }, Montaje { de, programa, pasos, invitacion },
+    }
+}
 
 impl Cuerpo {
-    /// ¿Sabe ya el núcleo corregir este tipo? Los demás llegan con sus paquetes (plan 7.5).
+    pub fn tipo(&self) -> TipoReto {
+        match self {
+            Cuerpo::OpcionMultiple { .. } => TipoReto::OpcionMultiple,
+            Cuerpo::PredecirSalida { .. } => TipoReto::PredecirSalida,
+            Cuerpo::Compila { .. } => TipoReto::Compila,
+            Cuerpo::Hueco { .. } => TipoReto::RellenarHueco,
+            Cuerpo::Ordenar { .. } => TipoReto::OrdenarLineas,
+            Cuerpo::Arreglar { .. } => TipoReto::ArreglarError,
+            Cuerpo::ElegirTipo { .. } => TipoReto::ElegirTipo,
+            Cuerpo::EncontrarBug { .. } => TipoReto::EncontrarBug,
+            Cuerpo::CompletarMatch { .. } => TipoReto::CompletarMatch,
+            Cuerpo::Traza { .. } => TipoReto::Traza,
+            Cuerpo::LeerFicha { .. } => TipoReto::LeerFicha,
+            Cuerpo::Senalar { .. } => TipoReto::Senalar,
+            Cuerpo::Escribir { .. } | Cuerpo::Encargo { .. } | Cuerpo::Montaje { .. } => {
+                TipoReto::EscribirCodigo
+            }
+        }
+    }
+
+    /// ¿Sabe corregirlo el núcleo solo, sin compilar nada?
     pub fn se_corrige(&self) -> bool {
         match self {
             Cuerpo::OpcionMultiple { .. }
@@ -412,45 +582,48 @@ impl Cuerpo {
             | Cuerpo::Hueco { .. }
             | Cuerpo::Ordenar { .. }
             | Cuerpo::ElegirTipo { .. }
-            | Cuerpo::LeerFicha { .. }
-            | Cuerpo::Senalar { .. } => true,
-            Cuerpo::Arreglar { .. }
+            | Cuerpo::Arreglar { .. }
             | Cuerpo::EncontrarBug { .. }
             | Cuerpo::CompletarMatch { .. }
             | Cuerpo::Traza { .. }
-            | Cuerpo::Escribir { .. }
-            | Cuerpo::Encargo { .. }
-            | Cuerpo::Montaje { .. } => false,
+            | Cuerpo::LeerFicha { .. }
+            | Cuerpo::Senalar { .. } => true,
+            // Sin red lo corrige el taller, que compila de verdad.
+            Cuerpo::Escribir { con_red, .. } => *con_red,
+            Cuerpo::Encargo { .. } | Cuerpo::Montaje { .. } => false,
         }
     }
 }
 
 /// Cómo se responde: eligiendo entre lo que se ofrece o escribiendo.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub enum ModoRespuesta {
     Elegir,
     Escribir,
 }
+json::nombres! { ModoRespuesta { Elegir, Escribir } }
 
 /// Un hueco del código.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Hueco {
     /// Cuántas letras caben en su caja.
     pub ancho: u32,
     /// Las aceptadas y las incorrectas conocidas. La primera aceptada es la canónica.
     pub respuestas: Vec<Conocida>,
 }
+json::campos! { Hueco { ancho, respuestas } }
 
 /// Una línea entera del programa, cambiada.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Linea {
     pub linea: u32,
     pub texto: String,
 }
+json::campos! { Linea { linea, texto } }
 
 /// Un dato al que hay que ponerle tipo.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct FilaTipos {
     /// Lo que se lee: «Edad del Jefe».
     pub dato: String,
@@ -463,25 +636,40 @@ pub struct FilaTipos {
     /// Lo que se explica si se falla.
     pub explicacion: String,
 }
+json::campos! { FilaTipos { dato, variable, valor, tipos, explicacion } }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+/// Qué se pone en las casillas de una traza.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 pub enum Vocabulario {
+    /// El estado de cada variable: dueño, movido...
     Propiedad,
+    /// Cuánto vale.
     Valores,
 }
+json::nombres! { Vocabulario { Propiedad, Valores } }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+/// Cómo está cada variable después de una línea.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct FilaTraza {
+    pub linea: u32,
+    /// Uno por columna.
+    pub valores: Vec<String>,
+}
+json::campos! { FilaTraza { linea, valores } }
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct PreguntaFicha {
     pub tipo: TipoPregunta,
     /// El texto de la etiqueta por la que se pregunta.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub etiqueta: Option<String>,
     /// Lo que se ofrece, en el orden en que se enseña. Sale del mensaje de `rustc`.
     pub opciones: Vec<Conocida>,
 }
+json::campos! { PreguntaFicha { tipo, etiqueta, opciones } }
 
 /// Lo que se pregunta de una ficha del Escribano.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub enum TipoPregunta {
     /// Qué código de error es.
@@ -493,13 +681,15 @@ pub enum TipoPregunta {
     /// Qué propone el `help:`.
     QueProponeHelp,
 }
+json::nombres! { TipoPregunta { Codigo, LineaPrincipal, LineaDeEtiqueta, QueProponeHelp } }
 
 /// Una prueba visible de un reto de escribir.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Prueba {
     pub nombre: String,
     pub codigo: String,
 }
+json::campos! { Prueba { nombre, codigo } }
 
 #[cfg(test)]
 mod pruebas {

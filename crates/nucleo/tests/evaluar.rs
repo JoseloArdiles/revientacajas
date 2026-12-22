@@ -99,9 +99,11 @@ fn las_opciones_se_barajan() {
     for reto in uno_de_cada() {
         let barajado = match &reto.cuerpo {
             Cuerpo::OpcionMultiple { orden_fijo, .. } => !orden_fijo,
-            Cuerpo::PredecirSalida { modo, .. } | Cuerpo::Hueco { modo, .. } => {
-                *modo == ModoRespuesta::Elegir
-            }
+            Cuerpo::PredecirSalida { modo, .. }
+            | Cuerpo::Hueco { modo, .. }
+            | Cuerpo::Arreglar { modo, .. }
+            | Cuerpo::EncontrarBug { modo, .. }
+            | Cuerpo::CompletarMatch { modo, .. } => *modo == ModoRespuesta::Elegir,
             Cuerpo::Compila { .. } | Cuerpo::Ordenar { .. } => true,
             _ => false,
         };
@@ -150,6 +152,33 @@ fn una_respuesta_que_no_encaja_es_un_error() {
         Respuesta::Lineas { lineas: vec![3, 3] },
         Respuesta::Lineas { lineas: vec![0] },
         Respuesta::Lineas { lineas: vec![6] },
+        Respuesta::Zonas { valores: vec![] },
+        // Lo mismo que había, aunque cambien los espacios: no se ha arreglado nada.
+        Respuesta::Zonas {
+            valores: textos(&["a", " 2 "]),
+        },
+        Respuesta::Bug {
+            linea: 0,
+            arreglo: "let b = 3;".into(),
+        },
+        Respuesta::Bug {
+            linea: 3,
+            arreglo: "let b = 2;".into(),
+        },
+        Respuesta::Brazos { patrones: vec![] },
+        Respuesta::Brazos {
+            patrones: textos(&[" "]),
+        },
+        Respuesta::Casillas { valores: vec![] },
+        Respuesta::Casillas {
+            valores: vec![textos(&["1"]); 3],
+        },
+        Respuesta::Casillas {
+            valores: vec![textos(&["1", " "]); 3],
+        },
+        Respuesta::Programa {
+            texto: "fn main() {}".into(),
+        },
     ];
     for reto in &retos {
         for respuesta in &todas {
@@ -857,6 +886,382 @@ fn senalar_pide_justo_las_lineas_que_son() {
     assert_eq!(comentarios(&falta), ["Falta 1 línea."]);
     let sobra = tocar(&dos, &[1, 2, 3]);
     assert_eq!(estados(&sobra), [Mal, Bien, Bien]);
+}
+
+// ---------------------------------------------------------------------------------------------
+// T06: arreglar el error
+// ---------------------------------------------------------------------------------------------
+
+/// El ejemplo del plan: `guardar` se queda con `botin` y después hace falta.
+fn sin_perder_el_botin(modo: ModoRespuesta) -> Reto {
+    let zonas = |firma: &str, llamada: &str| textos(&[firma, llamada]);
+    let mut mal = mala(zonas("&String", "botin"), "basta-con-la-firma");
+    mal.dictamen = Some(no_compila(&[7]));
+    de_zonas(
+        "fn guardar(maletin: ‹String›) {}\nfn main() {\n    guardar(‹botin›);\n}\n",
+        modo,
+        &["unsafe", "to_owned"],
+        vec![
+            con_nota(zonas("&str", "&botin"), "la firma más útil"),
+            con_nota(zonas("String", "botin.clone()"), "gasta otra taquilla"),
+            buena(zonas("&String", "&botin")),
+            mal,
+        ],
+    )
+}
+
+#[test]
+fn hay_varios_arreglos_y_solo_uno_es_el_recomendado() {
+    use Estado::*;
+    let reto = sin_perder_el_botin(ModoRespuesta::Escribir);
+    let arreglar = |firma: &str, llamada: &str| {
+        let valores = textos(&[firma, llamada]);
+        corregir(&reto, Respuesta::Zonas { valores })
+    };
+    // La nota del recomendado no le quita nada.
+    let mejor = arreglar("& str", "&botin");
+    assert_eq!(mejor.veredicto, Veredicto::Abierta);
+    assert_eq!(comentarios(&mejor), ["SECRETO: la firma más útil"]);
+    assert_eq!(
+        arreglar("String", "botin.clone()").veredicto,
+        Veredicto::AbiertaConNota
+    );
+    assert_eq!(arreglar("&String", "&botin").veredicto, Veredicto::Abierta);
+
+    let mal = arreglar("&String", "botin");
+    assert_eq!(mal.veredicto, Veredicto::Alarma);
+    assert_eq!(estados(&mal), [Mal, Mal]);
+    let conjunto = mal.conjunto.unwrap();
+    assert_eq!(conjunto.dictamen, Some(no_compila(&[7])));
+    assert_eq!(conjunto.malentendido.unwrap(), "basta-con-la-firma");
+
+    // Puede que valga: aquí no se sabe.
+    let raro = arreglar("impl AsRef<str>", "&botin");
+    assert_eq!(raro.veredicto, Veredicto::Desconocida);
+    assert_eq!(comentarios(&raro), [""; 0]);
+    let sin_cerrar = arreglar("&str", "\"botin");
+    assert_eq!(comentarios(&sin_cerrar), ["Hay unas comillas sin cerrar."]);
+
+    // Lo que el reto prohíbe está mal, aunque compile. Dentro de un texto no cuenta.
+    let prohibido = arreglar("String", "botin.to_owned()");
+    assert_eq!(prohibido.veredicto, Veredicto::Alarma);
+    assert_eq!(
+        comentarios(&prohibido),
+        ["En este reto no vale usar `to_owned`."]
+    );
+    let en_un_texto = arreglar("&str", "\"unsafe\"");
+    assert_eq!(en_un_texto.veredicto, Veredicto::Desconocida);
+
+    let valen: Vec<Respuesta> = mejor.soluciones.into_iter().map(|s| s.respuesta).collect();
+    assert_eq!(valen.len(), 3);
+    assert_eq!(
+        valen[0],
+        Respuesta::Zonas {
+            valores: textos(&["&str", "&botin"])
+        }
+    );
+}
+
+#[test]
+fn al_elegir_un_arreglo_se_ven_todos_y_al_escribir_ninguno() {
+    let reto = sin_perder_el_botin(ModoRespuesta::Elegir);
+    assert!(reto.es_de_elegir());
+    let VistaCuerpo::Arreglar {
+        arreglos,
+        zonas,
+        errores,
+        ..
+    } = vista(&reto)
+    else {
+        panic!("es de arreglar");
+    };
+    assert_eq!((arreglos.len(), errores[0].linea), (4, 3));
+    let iniciales: Vec<&str> = zonas.iter().map(|z| z.texto.as_str()).collect();
+    assert_eq!(iniciales, ["String", "botin"]);
+    for (arreglo, veredicto) in [
+        (["&str", "&botin"], Veredicto::Abierta),
+        (["&String", "botin"], Veredicto::Alarma),
+    ] {
+        let indice = puesto(&arreglos, &textos(&arreglo));
+        assert_eq!(
+            corregir(&reto, Respuesta::Opcion { indice }).veredicto,
+            veredicto
+        );
+    }
+    // Las otras dos que valen también se cuentan.
+    assert_eq!(soluciones(&reto, BARAJA).unwrap().len(), 3);
+
+    let escrito = sin_perder_el_botin(ModoRespuesta::Escribir);
+    assert!(!escrito.es_de_elegir());
+    let json = serde_json::to_string(&VistaReto::de(&escrito, BARAJA)).unwrap();
+    assert!(json.contains("botin") && !json.contains("&botin"), "{json}");
+}
+
+// ---------------------------------------------------------------------------------------------
+// T08: encontrar el fallo
+// ---------------------------------------------------------------------------------------------
+
+#[test]
+fn el_fallo_se_senala_y_se_arregla() {
+    use Estado::*;
+    let reto = de_bug(ModoRespuesta::Escribir);
+    let arreglar = |linea, arreglo: &str| {
+        let arreglo = arreglo.into();
+        corregir(&reto, Respuesta::Bug { linea, arreglo })
+    };
+    assert_eq!(arreglar(3, "let b=3;").veredicto, Veredicto::Abierta);
+
+    let mal = arreglar(3, "let b = 4;");
+    assert_eq!(estados(&mal), [Bien, Mal]);
+    assert_eq!(mal.partes[1].malentendido.as_deref(), Some("cuenta-mal"));
+
+    // La línea que tienta tiene su explicación; las demás solo están mal.
+    let tentadora = arreglar(4, "println!(\"1 3\");");
+    assert_eq!(tentadora.veredicto, Veredicto::Alarma);
+    assert_eq!(estados(&tentadora), [Mal, Desconocida]);
+    assert_eq!(
+        tentadora.partes[0].malentendido.as_deref(),
+        Some("imprime-mal")
+    );
+    assert_eq!(comentarios(&arreglar(2, "let b = 3;")), [""; 0]);
+
+    let otro = arreglar(3, "let b = 1 + 2;");
+    assert_eq!(otro.veredicto, Veredicto::Desconocida);
+
+    // Lo que pasa y lo que tenía que pasar se ven antes de responder. Los arreglos, solo al elegir.
+    for (modo, cuantos) in [(ModoRespuesta::Escribir, 0), (ModoRespuesta::Elegir, 2)] {
+        let VistaCuerpo::EncontrarBug {
+            salida_esperada,
+            salida,
+            arreglos,
+            ..
+        } = vista(&de_bug(modo))
+        else {
+            panic!("es de encontrar el fallo");
+        };
+        assert_eq!(
+            (salida.texto.as_str(), &*salida_esperada),
+            ("1 2\n", "1 3\n")
+        );
+        assert_eq!(arreglos.len(), cuantos);
+    }
+    let ajeno = Respuesta::Bug {
+        linea: 3,
+        arreglo: "let b = 9;".into(),
+    };
+    assert!(evaluar(&de_bug(ModoRespuesta::Elegir), BARAJA, &ajeno).is_err());
+}
+
+// ---------------------------------------------------------------------------------------------
+// T09: completar el `match`
+// ---------------------------------------------------------------------------------------------
+
+/// Dos brazos. En el último vale la variante, y también `_`, con su nota.
+fn las_rampas(modo: ModoRespuesta) -> Reto {
+    de_match(
+        "match ficha {\n    ▯ => 2,\n    ▯ => 1,\n}\n",
+        modo,
+        &["Roja", "Negra", "_"],
+        vec![
+            con_nota("_".into(), "si llega otra ficha, no avisa"),
+            mala("_".into(), "se-lo-traga-todo"),
+        ],
+        |puestos| puestos[0] == 0 && puestos[1] != 0,
+    )
+}
+
+#[test]
+fn cada_brazo_del_match_se_corrige_aparte() {
+    use Estado::*;
+    let reto = las_rampas(ModoRespuesta::Elegir);
+    let completar = |patrones: [&str; 2]| {
+        let patrones = textos(&patrones);
+        corregir(&reto, Respuesta::Brazos { patrones })
+    };
+    let bien = completar(["Roja", "Negra"]);
+    assert_eq!(bien.veredicto, Veredicto::Abierta);
+    assert_eq!(bien.conjunto, None);
+
+    // La misma ficha: en el último brazo vale, con su nota, y en el primero no.
+    let con_resto = completar(["Roja", "_"]);
+    assert_eq!(con_resto.veredicto, Veredicto::AbiertaConNota);
+    assert_eq!(
+        comentarios(&con_resto),
+        ["SECRETO: si llega otra ficha, no avisa"]
+    );
+    let al_reves = completar(["_", "Negra"]);
+    assert_eq!(estados(&al_reves), [Mal, Bien]);
+    assert_eq!(
+        al_reves.partes[0].malentendido.as_deref(),
+        Some("se-lo-traga-todo")
+    );
+    // Con el error de verdad de esa combinación.
+    let conjunto = al_reves.conjunto.unwrap();
+    assert_eq!(conjunto.dictamen, Some(no_compila(&[4])));
+
+    let VistaCuerpo::CompletarMatch { brazos, paleta, .. } = vista(&reto) else {
+        panic!("es de completar el match");
+    };
+    assert_eq!((brazos.len(), paleta.len()), (2, 3));
+    // Igual de anchos: si no, se adivinaría cuál va en cada uno.
+    assert_eq!((brazos[0].ancho, brazos[1].ancho), (5, 5));
+}
+
+#[test]
+fn un_patron_escrito_puede_no_conocerse() {
+    use Estado::*;
+    let reto = las_rampas(ModoRespuesta::Escribir);
+    let VistaCuerpo::CompletarMatch { paleta, .. } = vista(&reto) else {
+        panic!("es de completar el match");
+    };
+    assert!(paleta.is_empty());
+    let completar = |patrones: [&str; 2]| {
+        let patrones = textos(&patrones);
+        corregir(&reto, Respuesta::Brazos { patrones })
+    };
+    assert_eq!(
+        completar(["Roja", "Negra | Verde"]).veredicto,
+        Veredicto::Desconocida
+    );
+    // Pero si el otro brazo está mal, está mal.
+    let a_medias = completar(["Negra", "Negra | Verde"]);
+    assert_eq!(estados(&a_medias), [Mal, Desconocida]);
+    assert_eq!(a_medias.veredicto, Veredicto::Alarma);
+}
+
+// ---------------------------------------------------------------------------------------------
+// T10: la traza
+// ---------------------------------------------------------------------------------------------
+
+#[test]
+fn la_traza_se_supera_con_nueve_de_cada_diez_casillas() {
+    use Estado::*;
+    // Cinco filas de dos: diez casillas.
+    let mut reto = de_traza(
+        Vocabulario::Valores,
+        [["60", "—"], ["60", "40"], ["20", "40"]],
+    );
+    let Cuerpo::Traza { filas, .. } = &mut reto.cuerpo else {
+        panic!("es de traza");
+    };
+    filas.extend(filas[1..].to_vec());
+    let bien: Vec<Vec<String>> = filas.iter().map(|f| f.valores.clone()).collect();
+    let rellenar = |fallos: usize| {
+        let mut valores = bien.clone();
+        for casilla in valores.iter_mut().flatten().take(fallos) {
+            *casilla = "7".into();
+        }
+        corregir(&reto, Respuesta::Casillas { valores })
+    };
+    for (fallos, veredicto, cuenta) in [
+        (0, Veredicto::Abierta, "10 de 10 casillas bien."),
+        (1, Veredicto::Abierta, "9 de 10 casillas bien."),
+        (2, Veredicto::Alarma, "8 de 10 casillas bien."),
+    ] {
+        let explicacion = rellenar(fallos);
+        assert_eq!(explicacion.veredicto, veredicto, "{fallos} fallos");
+        assert_eq!(comentarios(&explicacion), [cuenta]);
+        let mal = estados(&explicacion);
+        assert_eq!(mal.iter().filter(|e| **e == Mal).count(), fallos);
+    }
+}
+
+#[test]
+fn en_la_traza_cuenta_el_valor_y_no_como_se_escribe() {
+    let reto = de_traza(
+        Vocabulario::Valores,
+        [["\"oro\"", "—"], ["[1, 2]", "—"], ["movido", "'G'"]],
+    );
+    let rellenar = |valores: [[&str; 2]; 3]| {
+        let valores = valores.map(|fila| textos(&fila)).to_vec();
+        corregir(&reto, Respuesta::Casillas { valores }).veredicto
+    };
+    assert_eq!(
+        rellenar([["oro", "-"], ["[1,2]", " – "], ["movido", "'G'"]]),
+        Veredicto::Abierta
+    );
+    assert_eq!(
+        rellenar([["Oro", "-"], ["[1,3]", "-"], ["movido", "'G'"]]),
+        Veredicto::Alarma
+    );
+
+    // Con la propiedad se elige de una lista: otra palabra no es un fallo, es que no encaja.
+    let reto = de_traza(Vocabulario::Propiedad, [["dueño", "—"]; 3]);
+    let VistaCuerpo::Traza {
+        estados, lineas, ..
+    } = vista(&reto)
+    else {
+        panic!("es de traza");
+    };
+    assert_eq!((estados.len(), lineas), (6, vec![2, 3, 4]));
+    let valores = vec![textos(&["dueña", "—"]); 3];
+    let error = evaluar(&reto, BARAJA, &Respuesta::Casillas { valores }).unwrap_err();
+    assert!(matches!(error, ErrorNucleo::RespuestaNoEncaja(_)));
+}
+
+// ---------------------------------------------------------------------------------------------
+// T13: escribir con red
+// ---------------------------------------------------------------------------------------------
+
+fn con_red() -> Reto {
+    let programa = |linea: &str| {
+        format!("fn main() {{\n    let mut intentos = 3;\n    let gasto = 1;\n    {linea}\n}}\n")
+    };
+    let cuerpo = Cuerpo::Escribir {
+        programa: true,
+        con_red: true,
+        firmas: Vec::new(),
+        plantilla: Some("fn main() {\n}\n".into()),
+        pruebas: Vec::new(),
+        aceptados: vec![
+            programa("intentos -= gasto; println!(\"{intentos}\");"),
+            programa("intentos = intentos - gasto; println!(\"{intentos}\");"),
+        ],
+        nombres: vec!["intentos".into()],
+        montaje: None,
+    };
+    reto(cuerpo, compila("2\n"))
+}
+
+#[test]
+fn con_red_vale_cualquiera_de_los_programas_conocidos() {
+    let reto = con_red();
+    let escribir = |texto: &str| {
+        let texto = texto.into();
+        corregir(&reto, Respuesta::Programa { texto })
+    };
+    let bien = escribir(
+        "fn main() { let mut intentos = 3; let uno = 1; intentos -= uno; println!(\"{intentos}\"); }",
+    );
+    assert_eq!(bien.veredicto, Veredicto::Abierta);
+    for solucion in soluciones(&reto, BARAJA).unwrap() {
+        let otra = corregir(&reto, solucion.respuesta);
+        assert_eq!(otra.veredicto, Veredicto::Abierta);
+    }
+
+    // Quizá funcione: no es un fallo.
+    let otro = escribir("fn main() { let intentos = 3 - 1; println!(\"{intentos}\"); }");
+    assert_eq!(otro.veredicto, Veredicto::Desconocida);
+    assert_eq!(comentarios(&otro), [""; 0]);
+    let sin_nombre = escribir("fn main() { println!(\"2\"); }");
+    assert_eq!(sin_nombre.veredicto, Veredicto::Desconocida);
+    assert!(comentarios(&sin_nombre)[0].contains("`intentos`"));
+
+    // La plantilla sin tocar no es una respuesta. Y sin red, esto es cosa del taller.
+    let vacio = Respuesta::Programa {
+        texto: "fn main() {\n}".into(),
+    };
+    assert!(evaluar(&reto, BARAJA, &vacio).is_err());
+    let mut sin_red = con_red();
+    let Cuerpo::Escribir { con_red, .. } = &mut sin_red.cuerpo else {
+        panic!("es de escribir");
+    };
+    *con_red = false;
+    assert_eq!(vista(&sin_red), VistaCuerpo::Pendiente);
+    assert!(matches!(
+        evaluar(&sin_red, BARAJA, &vacio).unwrap_err(),
+        ErrorNucleo::NoDisponible(_)
+    ));
 }
 
 // ---------------------------------------------------------------------------------------------

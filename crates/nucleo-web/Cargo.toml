@@ -14,11 +14,14 @@ crate-type = ["cdylib", "rlib"]
 superficie-completa = ["nucleo/superficie-completa"]
 
 [dependencies]
+json = { path = "../json" }
 nucleo = { path = "../nucleo", features = ["ts"] }
 # El motor de las láminas, sin el lector de TOML: aquí los guiones llegan en JSON, con su distrito.
 memoria = { path = "../memoria", default-features = false, features = ["ts"] }
 # wasm-bindgen y wasm-bindgen-cli tienen que ser exactamente la misma versión (plan 6.3.1).
 wasm-bindgen = "=0.2.130"
+# Para los tipos propios de la fachada; `nucleo` ya lo trae.
+serde.workspace = true
 tsify = { version = "0.5.8", default-features = false, features = ["json"] }
 js-sys = "0.3.107"
 console_error_panic_hook = "0.1.7"

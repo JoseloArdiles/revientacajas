@@ -3,7 +3,7 @@
 //! Estas reglas las usan el núcleo, para corregir, y `cargo xtask contenido`, para comprobar los
 //! retos: así «la misma salida» significa lo mismo en los dos sitios.
 
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 
 use super::parejas::parejas;
 
@@ -65,7 +65,7 @@ pub fn misma_salida(a: &str, b: &str) -> bool {
 }
 
 /// Una línea de la salida real junto a la escrita.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct LineaComparada {
     /// `None`: esta línea sobra, el programa no la imprime.
@@ -75,7 +75,7 @@ pub struct LineaComparada {
 }
 
 /// Un trozo de una línea. Seguidos, dan la línea entera.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Trozo {
     pub texto: String,

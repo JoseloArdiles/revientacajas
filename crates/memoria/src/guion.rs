@@ -32,6 +32,11 @@ pub struct Guion {
     #[serde(rename = "paso")]
     pub pasos: Vec<Paso>,
 }
+json::campos! {
+    Guion {
+        id, titulo, escena, codigo, resultado, simplificado, pasos = "paso"; lineas_sin_paso
+    }
+}
 
 /// Una línea de código sin paso, y por qué.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -40,11 +45,11 @@ pub struct LineaSinPaso {
     pub linea: u16,
     pub motivo: String,
 }
+json::campos! { LineaSinPaso { linea, motivo } }
 
 /// Lo que el autor declara que pasa al compilar el programa.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case", deny_unknown_fields)]
-#[cfg_attr(feature = "toml", serde(tag = "tipo"))]
+#[serde(tag = "tipo", rename_all = "snake_case", deny_unknown_fields)]
 pub enum ResultadoDeclarado {
     /// Compila. `salida`: lo que imprime, si el autor la escribe.
     Compila {
@@ -54,6 +59,7 @@ pub enum ResultadoDeclarado {
     /// No compila, con estos errores (código y línea principal).
     NoCompila { errores: Vec<ErrorDeclarado> },
 }
+json::variantes! { ResultadoDeclarado { Compila { salida }, NoCompila { errores } } }
 
 /// Un error tal como lo declara el autor: el código y la línea de la marca `^^^`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -62,6 +68,7 @@ pub struct ErrorDeclarado {
     pub codigo: String,
     pub linea: u16,
 }
+json::campos! { ErrorDeclarado { codigo, linea } }
 
 /// Un paso de la manivela: una línea del código y lo que pasa en ella.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -76,6 +83,7 @@ pub struct Paso {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hipotesis: Option<String>,
 }
+json::campos! { Paso { linea, ops, narracion, hipotesis } }
 
 /// Un pase de visita (`&`) o de obra (`&mut`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -87,6 +95,7 @@ pub enum TipoPase {
     /// `&mut`: mirar y cambiar. Solo uno, y sin pases de visita vivos.
     Obra,
 }
+json::nombres! { TipoPase { Visita, Obra } }
 
 /// Un valor inicial (6.9.3): `{ entero = 5 }`, `{ texto = "oro" }`...
 ///
@@ -105,6 +114,7 @@ pub enum Valor {
     /// Un `Vec<i32>`: un estante en una taquilla de la consigna.
     Lista(Vec<i64>),
 }
+json::variantes! { Valor { Entero(_), Booleano(_), Caracter(_), Literal(_), Texto(_), Lista(_) } }
 
 impl Valor {
     /// El tipo de Rust que tiene el valor si el guion no dice otro.
@@ -141,8 +151,7 @@ impl Valor {
 /// `soltar_ficha`, y los argumentos de `entrar`) dan «operación desconocida» al leer el guion: el
 /// motor no improvisa (garantía 10 de 6.9.8).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case", deny_unknown_fields)]
-#[cfg_attr(feature = "toml", serde(tag = "op"))]
+#[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Op {
     /// Pone una bandeja nueva encima del mostrador: empieza una función.
     Entrar { funcion: String },
@@ -198,6 +207,14 @@ pub enum Op {
     },
     /// Añade una línea a la terminal de la lámina (solo en guiones que compilan).
     Imprimir { texto: String },
+}
+json::variantes! {
+    Op {
+        Entrar { funcion }, AbrirAmbito, CerrarAmbito, Declarar { variable, tipo, valor; mutable },
+        Asignar { variable, valor }, Mover { de, a; mutable }, Copiar { de, a }, Clonar { de, a },
+        Prestar { de, a, tipo, elemento, motivo }, Usar { variable },
+        Modificar { variable, nuevo, capacidad }, Imprimir { texto },
+    }
 }
 
 fn es_falso(valor: &bool) -> bool {

@@ -13,6 +13,7 @@ use serde_json::Value;
 
 use super::Problemas;
 use super::catalogos::buscar_ciclo;
+use super::compilar::tabla_de_la_traza;
 use super::distrito::Aspecto;
 use super::fuente::*;
 use super::leer::{Contenido, Distrito, GuionLeido, RetoLeido};
@@ -719,7 +720,13 @@ fn validar_guion_del_reto(
     let f = &reto.fuente;
     let ruta = reto.ruta.as_str();
     let Some(id) = &f.guion else {
-        if matches!(f.nivel, Nivel::N2 | Nivel::N3)
+        if f.traza.is_some() {
+            problemas.error(
+                ruta,
+                "guion",
+                "falta: la respuesta de una traza se calcula a partir de su guion",
+            );
+        } else if matches!(f.nivel, Nivel::N2 | Nivel::N3)
             && PARADAS_CON_GUION.contains(&distrito.fuente.parada)
             && f.codigo.is_some()
         {
@@ -756,6 +763,11 @@ fn validar_guion_del_reto(
                 format!("{id} no tiene paso {paso}: tiene {}", guion.pasos.len()),
             );
         }
+    }
+    if let Some(traza) = &f.traza
+        && let Err(motivo) = tabla_de_la_traza(guion, traza)
+    {
+        problemas.error(ruta, "[traza]", format!("con {id}, {motivo}"));
     }
     if let Some(evento) = f.senalar.as_ref().and_then(|s| s.de_guion.as_ref())
         && lineas_del_evento(guion, evento).is_empty()

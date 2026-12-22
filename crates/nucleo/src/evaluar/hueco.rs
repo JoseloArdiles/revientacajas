@@ -3,7 +3,7 @@
 use super::{Correccion, Estado, Parte, Respuesta, Solucion, misma_cantidad, no_encaja};
 use crate::contenido::{Conocida, Hueco, ModoRespuesta};
 use crate::error::ErrorNucleo;
-use crate::fichas::{legible, mismo_codigo};
+use crate::fichas::{mismo_codigo, mismos_codigos};
 
 pub(super) fn corregir(
     modo: ModoRespuesta,
@@ -21,10 +21,9 @@ pub(super) fn corregir(
     }
 
     // Los huecos que se juzgan juntos: lo que cuenta es la combinación entera.
-    let combinacion = combinaciones.iter().find(|c| {
-        c.valor.len() == valores.len()
-            && c.valor.iter().zip(valores).all(|(a, b)| mismo_codigo(a, b))
-    });
+    let combinacion = combinaciones
+        .iter()
+        .find(|c| mismos_codigos(&c.valor, valores));
     if let Some(combinacion) = combinacion {
         let conjunto = Parte::con_nota(combinacion);
         let cada_uno = Parte::nueva(Estado::segun(combinacion.correcta), None);
@@ -53,10 +52,7 @@ pub(super) fn corregir(
 fn sin_conocer(modo: ModoRespuesta, valor: &str) -> Parte {
     match modo {
         ModoRespuesta::Elegir => Parte::nueva(Estado::Mal, None),
-        ModoRespuesta::Escribir => Parte::nueva(
-            Estado::Desconocida,
-            legible(valor).err().map(|motivo| motivo.to_string()),
-        ),
+        ModoRespuesta::Escribir => super::arreglos::sin_conocer([valor]),
     }
 }
 

@@ -6,10 +6,10 @@
 use std::fmt;
 
 use rustc_lexer::{FrontmatterAllowed, LiteralKind, TokenKind, tokenize};
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 
 /// Qué es cada trozo de código, con las clases que usa la interfaz para pintarlo.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub enum ClaseFicha {
     PalabraClave,
@@ -21,14 +21,20 @@ pub enum ClaseFicha {
     Simbolo,
     Espacio,
 }
+json::nombres! {
+    ClaseFicha {
+        PalabraClave, Nombre, Macro, Texto, Numero, Comentario, Simbolo, Espacio
+    }
+}
 
 /// Un trozo de código con su clase.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Ficha {
     pub texto: String,
     pub clase: ClaseFicha,
 }
+json::campos! { Ficha { texto, clase } }
 
 const PALABRAS_CLAVE: &[&str] = &[
     "as", "break", "const", "continue", "crate", "else", "enum", "false", "fn", "for", "if",
@@ -132,6 +138,80 @@ pub(crate) fn mismo_codigo(a: &str, b: &str) -> bool {
         (Ok(a), Ok(b)) => a == b,
         _ => a.trim() == b.trim(),
     }
+}
+
+/// Lo mismo con dos listas de trozos: uno a uno y en el mismo orden.
+pub(crate) fn mismos_codigos(a: &[impl AsRef<str>], b: &[impl AsRef<str>]) -> bool {
+    a.len() == b.len()
+        && a.iter()
+            .zip(b)
+            .all(|(a, b)| mismo_codigo(a.as_ref(), b.as_ref()))
+}
+
+/// ¿Está esa ficha en el código? `clone` está en `botin.clone()` y no en `"clone"`.
+pub(crate) fn lleva_ficha(codigo: &str, ficha: &str) -> bool {
+    piezas(codigo).is_ok_and(|lista| lista.iter().any(|p| p.texto == ficha))
+}
+
+/// Las fichas de un programa, con los nombres que él mismo pone cambiados por un número: dos programas
+/// que solo se diferencian en cómo llaman a sus variables y funciones dan lo mismo.
+///
+/// Los `obligatorios` no se cambian, y `main` tampoco.
+pub(crate) fn por_su_papel(
+    codigo: &str,
+    obligatorios: &[String],
+) -> Result<Vec<String>, FichaRara> {
+    let lista = piezas(codigo)?;
+    let mut suyos: Vec<&str> = Vec::new();
+    // Entre `let` y su `=`, o entre `for` y su `in`, todo nombre es nuevo.
+    let mut en_patron = false;
+    for (n, pieza) in lista.iter().enumerate() {
+        let texto = |puesto: usize| lista.get(puesto).map_or("", |p| p.texto);
+        let (antes, despues) = (texto(n.wrapping_sub(1)), texto(n + 1));
+        match pieza.texto {
+            "let" | "for" => en_patron = true,
+            "=" | ":" | ";" | "in" => en_patron = false,
+            _ => {}
+        }
+        let parametro = despues == ":"
+            && lista.get(n + 2).is_some_and(|p| !p.pegada)
+            && matches!(antes, "(" | "," | "mut");
+        let nuevo = en_patron || antes == "fn" || parametro;
+        if nuevo
+            && es_nombre(pieza.texto)
+            && pieza.texto != "main"
+            && !suyos.contains(&pieza.texto)
+            && !obligatorios.iter().any(|o| o == pieza.texto)
+        {
+            suyos.push(pieza.texto);
+        }
+    }
+    let cambiar = |pieza: &Pieza<'_>| {
+        if let Some(numero) = suyos.iter().position(|s| *s == pieza.texto) {
+            return format!("§{numero}");
+        }
+        let mut texto = pieza.texto.to_string();
+        if texto.starts_with('"') {
+            // `"{total}"` y `"{total:>5}"` también usan la variable.
+            for (numero, suyo) in suyos.iter().enumerate() {
+                for fin in ["}", ":"] {
+                    texto = texto.replace(&format!("{{{suyo}{fin}"), &format!("{{§{numero}{fin}"));
+                }
+            }
+        }
+        // Que dos signos vayan pegados también cuenta, como en `mismo_codigo`.
+        if pieza.pegada {
+            texto.insert(0, '~');
+        }
+        texto
+    };
+    Ok(lista.iter().map(cambiar).collect())
+}
+
+fn es_nombre(texto: &str) -> bool {
+    texto.starts_with(|c: char| c.is_alphabetic() || c == '_')
+        && texto != "_"
+        && !PALABRAS_CLAVE.contains(&texto)
 }
 
 /// ¿Se puede leer como código de Rust?
@@ -293,6 +373,45 @@ mod pruebas {
         assert_eq!(legible("return n * 3;"), Ok(()));
         assert!(mismo_codigo("\"hola", " \"hola"));
         assert!(!mismo_codigo("\"hola", "\"hola\""));
+    }
+
+    #[test]
+    fn los_programas_se_comparan_por_el_papel_de_cada_nombre() {
+        let programa = "fn main() {\n    let mut intentos = 3;\n    let gasto = 1;\n    intentos -= gasto;\n    println!(\"{intentos} {gasto:>2}\");\n}";
+        let igual = |otro: &str| {
+            let obligatorios = ["intentos".to_string()];
+            por_su_papel(programa, &obligatorios) == por_su_papel(otro, &obligatorios)
+        };
+        assert!(igual(&programa.replace("gasto", "uno")));
+        assert!(igual(&programa.replace('\n', " ")));
+        // El nombre que pide el enunciado no se puede cambiar.
+        assert!(!igual(&programa.replace("intentos", "vidas")));
+        // Cada nombre hace un solo papel.
+        assert!(!igual(&programa.replace("-= gasto", "-= intentos")));
+        assert!(!igual(&programa.replace("{gasto", "{intentos")));
+        assert!(!igual(&programa.replace("-=", "- =")));
+        assert!(!igual(&programa.replace("= 3", "= 4")));
+
+        // Con funciones, parámetros, bucles y parejas.
+        let programa = "fn doble(n: u32) -> u32 { n * 2 } fn main() { let (a, b) = (1, 2); for i in a..b { println!(\"{}\", doble(i)); } }";
+        let otro = "fn dos_veces(x: u32) -> u32 { x * 2 } fn main() { let (uno, dos) = (1, 2); for vuelta in uno..dos { println!(\"{}\", dos_veces(vuelta)); } }";
+        assert_eq!(por_su_papel(programa, &[]), por_su_papel(otro, &[]));
+        let cruzado = otro.replace("uno..dos", "dos..uno");
+        assert_ne!(por_su_papel(programa, &[]), por_su_papel(&cruzado, &[]));
+        // Los tipos y los métodos no los pone quien escribe.
+        let largo = "fn main() { let t: String = String::from(\"a\"); println!(\"{}\", t.len()); }";
+        assert_ne!(
+            por_su_papel(largo, &[]),
+            por_su_papel(&largo.replace("len", "capacity"), &[])
+        );
+        assert!(por_su_papel("fn main() { \"a }", &[]).is_err());
+    }
+
+    #[test]
+    fn una_ficha_prohibida_no_se_confunde_con_un_texto() {
+        assert!(lleva_ficha("botin.clone()", "clone"));
+        assert!(!lleva_ficha("\"clone\"", "clone"));
+        assert!(!lleva_ficha("botin.cloned()", "clone"));
     }
 
     #[test]

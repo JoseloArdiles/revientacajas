@@ -23,6 +23,10 @@ pub enum ErrorNucleo {
     SinCargar { archivo: String },
     /// Se probó una combinación en una caja que no es la que está en juego.
     CajaEquivocada(String),
+    /// No llega el dinero. «Aquí no se fía, colega».
+    FaltanMonedas { faltan: u32 },
+    /// Ahora mismo no se puede: el texto dice por qué.
+    NoPermitido(&'static str),
     /// La partida guardada no se entiende o no encaja con el contenido.
     PartidaDanada(String),
     /// La partida la guardó una versión posterior del juego. Nunca se sobrescribe.
@@ -57,6 +61,9 @@ impl fmt::Display for ErrorNucleo {
             ErrorNucleo::CajaEquivocada(caja) => {
                 write!(f, "La caja «{caja}» no es la que está en juego")
             }
+            ErrorNucleo::FaltanMonedas { faltan: 1 } => write!(f, "Te falta 1 moneda."),
+            ErrorNucleo::FaltanMonedas { faltan } => write!(f, "Te faltan {faltan} monedas."),
+            ErrorNucleo::NoPermitido(motivo) => f.write_str(motivo),
             ErrorNucleo::PartidaDanada(detalle) => {
                 write!(f, "La partida guardada no se ha podido leer: {detalle}")
             }

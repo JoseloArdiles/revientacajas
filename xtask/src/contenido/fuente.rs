@@ -83,7 +83,8 @@ pub struct RetoFuente {
     /// Quién plantea el reto. `palanca` marca un «desastre del Palanca». Por defecto, `jefe`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub personaje: Option<Personaje>,
-    /// Para insignias y estadísticas, en minúsculas y con guiones: `option-sin-unwrap`.
+    /// En minúsculas y con guiones. El juego mira cuatro: `none-sin-unwrap`, `desastre-palanca` y
+    /// `prueba-propia` cuentan para sus insignias, y `rareza` lo mete en los golpes del día.
     #[serde(default)]
     #[schemars(inner(regex(pattern = PATRON_SLUG)))]
     pub etiquetas: Vec<String>,

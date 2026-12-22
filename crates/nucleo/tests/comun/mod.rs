@@ -1,6 +1,6 @@
 //! Un prólogo de mentira, con la forma del de verdad (canon c.2 y d.2): la taquilla, dos huchas de
-//! 4 ruedas con 2 variantes cada una y `J00`, con 3 pasos. En total, 19 retos inventados, que pasan
-//! por todos los tipos que se corrigen.
+//! 4 ruedas con 2 variantes cada una y `J00`, con 3 pasos. En total, 19 retos inventados, casi uno de
+//! cada tipo de los que se corrigen.
 
 // Cada archivo de pruebas compila este módulo entero y usa solo una parte.
 #![allow(dead_code)]
@@ -8,6 +8,8 @@
 use nucleo::contenido::*;
 use nucleo::evaluar::soluciones;
 use nucleo::*;
+
+pub mod ciudad;
 
 pub const TAQUILLA: &str = "00-estacion-del-norte/taquilla";
 pub const HUCHA_1: &str = "00-estacion-del-norte/hucha-1";
@@ -152,6 +154,112 @@ pub fn no_compila(lineas: &[u32]) -> Dictamen {
             })
             .collect(),
     }
+}
+
+/// Un reto de arreglar lo que va entre `‹` y `›`.
+pub fn de_zonas(
+    programa: &str,
+    modo: ModoRespuesta,
+    prohibido: &[&str],
+    arreglos: Vec<Conocida<Vec<String>>>,
+) -> Reto {
+    let mut codigo = CodigoMarcado {
+        texto: String::new(),
+        marcas: Vec::new(),
+    };
+    for (n, trozo) in programa.split(['‹', '›']).enumerate() {
+        let desde = codigo.texto.len();
+        codigo.texto.push_str(trozo);
+        // Los trozos impares son los de dentro.
+        if n % 2 == 1 {
+            codigo.marcas.push(Marca {
+                id: format!("z{n}"),
+                desde,
+                hasta: codigo.texto.len(),
+            });
+        }
+    }
+    let cuerpo = Cuerpo::Arreglar {
+        modo,
+        salida_esperada: "1 2\n".into(),
+        edicion_libre_escritorio: true,
+        prohibido: prohibido.iter().map(ToString::to_string).collect(),
+        arreglos,
+    };
+    Reto {
+        codigo: Some(codigo),
+        ..reto(cuerpo, no_compila(&[3]))
+    }
+}
+
+/// Un `match` con un hueco en cada `▯`. Las combinaciones son todas las de la paleta.
+pub fn de_match(
+    programa: &str,
+    modo: ModoRespuesta,
+    paleta: &[&str],
+    fichas: Vec<Conocida>,
+    vale: impl Fn(&[u8]) -> bool,
+) -> Reto {
+    let brazos = programa.matches('▯').count() as u32;
+    let total = (paleta.len() as u32).pow(brazos);
+    let mut combinaciones: Vec<Conocida<Vec<u8>>> = (0..total)
+        .map(|n| {
+            let puesto = |brazo| (n / (paleta.len() as u32).pow(brazo) % paleta.len() as u32) as u8;
+            let puestos: Vec<u8> = (0..brazos).map(puesto).collect();
+            match vale(&puestos) {
+                true => buena(puestos),
+                false => Conocida {
+                    correcta: false,
+                    dictamen: Some(no_compila(&[4])),
+                    ..buena(puestos)
+                },
+            }
+        })
+        .collect();
+    combinaciones.sort_by_key(|c| !c.correcta);
+    let huecos = de_huecos(programa, modo, &[], Vec::new(), Vec::new());
+    Reto {
+        cuerpo: Cuerpo::CompletarMatch {
+            modo,
+            paleta: paleta.iter().map(ToString::to_string).collect(),
+            fichas,
+            combinaciones,
+        },
+        ..huecos
+    }
+}
+
+/// Una traza de dos variables en tres líneas.
+pub fn de_traza(vocabulario: Vocabulario, valores: [[&str; 2]; 3]) -> Reto {
+    let filas = (2..).zip(valores).map(|(linea, valores)| FilaTraza {
+        linea,
+        valores: valores.map(String::from).to_vec(),
+    });
+    reto(
+        Cuerpo::Traza {
+            columnas: vec!["a".into(), "b".into()],
+            vocabulario,
+            filas: filas.collect(),
+        },
+        compila("1 2\n"),
+    )
+}
+
+/// Un reto de encontrar el fallo: la línea 3 dice 2 y tenía que decir 3.
+pub fn de_bug(modo: ModoRespuesta) -> Reto {
+    let linea = |texto: &str| Linea {
+        linea: 3,
+        texto: format!("    let b = {texto};"),
+    };
+    reto(
+        Cuerpo::EncontrarBug {
+            salida_esperada: "1 3\n".into(),
+            lineas: vec![buena(3), mala(4, "imprime-mal")],
+            modo,
+            arreglos: vec![buena(linea("3")), mala(linea("4"), "cuenta-mal")],
+        },
+        compila("1 2\n"),
+    )
 }
 
 /// Un reto de rellenar los `▯` del programa.
@@ -332,6 +440,39 @@ pub fn uno_de_cada() -> Vec<Reto> {
     ];
     retos.extend(los_demas.map(|(cuerpo, dictamen)| reto(cuerpo, dictamen)));
     retos.push(elegir_ficha);
+    let arreglar = |modo| {
+        let zonas = |a: &str, b: &str| vec![a.to_string(), b.to_string()];
+        let arreglos = vec![
+            con_nota(zonas("mut a", "3"), "el mejor"),
+            mala(zonas("a", "mal"), "otra-cosa"),
+        ];
+        de_zonas(
+            &PROGRAMA.replace("let a", "let ‹a›").replace("= 2", "= ‹2›"),
+            modo,
+            &["clone"],
+            arreglos,
+        )
+    };
+    let completar = |modo| {
+        de_match(
+            &PROGRAMA.replace("= 2", "= match a { ▯ => 1, _ => 2 }"),
+            modo,
+            &["mal", "1", "_"],
+            vec![mala("mal".into(), "un-nombre")],
+            |puestos| puestos == [1],
+        )
+    };
+    let estados = [["dueño", "—"], ["dueño", "pase de visita"], ["movido", "—"]];
+    retos.extend([
+        arreglar(ModoRespuesta::Elegir),
+        arreglar(ModoRespuesta::Escribir),
+        de_bug(ModoRespuesta::Elegir),
+        de_bug(ModoRespuesta::Escribir),
+        completar(ModoRespuesta::Elegir),
+        completar(ModoRespuesta::Escribir),
+        de_traza(Vocabulario::Propiedad, estados),
+        de_traza(Vocabulario::Valores, [["1", "—"], ["1", "2"], ["1", "2"]]),
+    ]);
     retos
 }
 
@@ -374,6 +515,9 @@ pub fn solo_indice(distritos: Vec<Distrito>, cajas: Vec<Caja>) -> Catalogo {
         cajas,
         conceptos: Vec::new(),
         libro: Vec::new(),
+        rarezas: Vec::new(),
+        coleccion: None,
+        renombres: Renombres::default(),
     })
     .unwrap()
 }
@@ -433,13 +577,47 @@ pub fn reto_en_juego(vista: &VistaPartida) -> Option<RetoId> {
     }
 }
 
+/// Los eventos de la cerradura, sin los del dinero, las llaves y el oficio: esos tienen sus pruebas en
+/// `reglas.rs`.
+pub fn de_la_cerradura(eventos: Vec<Evento>) -> Vec<Evento> {
+    use Evento::*;
+    eventos
+        .into_iter()
+        .filter(|e| {
+            !matches!(
+                e,
+                BotinALaBolsa { .. }
+                    | BotinCobrado { .. }
+                    | LlaveCambia { .. }
+                    | OficioSube { .. }
+                    | RangoNuevo { .. }
+                    | RefuerzoOfrecido { .. }
+                    | AjusteCerraduras { .. }
+            )
+        })
+        .collect()
+}
+
+/// La partida guardada, para mirar o cambiar lo que desde fuera no se ve.
+pub fn guardada(partida: &Partida) -> serde_json::Value {
+    serde_json::from_str(&partida.exportar()).unwrap()
+}
+
 /// El orden en que se ven las opciones de la rueda que toca. Solo está en la partida guardada.
 pub fn baraja(partida: &Partida) -> Baraja {
-    let json: serde_json::Value = serde_json::from_str(&partida.exportar()).unwrap();
-    let caja = json["caja_en_juego"].as_str().expect("hay una caja");
-    let ruedas = &json["cajas"][caja]["ruedas"];
+    let json = guardada(partida);
+    let ruedas = match json["en_juego"]["caja"].as_str() {
+        Some(caja) => &json["cajas"][caja]["ruedas"],
+        None => {
+            let ronda = json["en_juego"]["ronda"]
+                .as_str()
+                .expect("hay algo en juego");
+            &json["rondas"][ronda]["ruedas"]
+        }
+    };
     let actual = ruedas["cola"][0].as_u64().expect("queda alguna rueda");
-    serde_json::from_value(ruedas["ruedas"][actual as usize]["baraja"].clone()).unwrap()
+    let baraja = &ruedas["ruedas"][actual as usize]["baraja"];
+    json::leer(&baraja.to_string()).unwrap()
 }
 
 /// Contesta al reto que hay puesto, bien o mal según se pida.
@@ -453,7 +631,8 @@ pub fn contestar(catalogo: &Catalogo, partida: &Partida, bien: bool) -> Accion {
             true => correcta.respuesta,
             false => estropear(reto, correcta.respuesta),
         },
-        tiempo_ms: 1000,
+        seguridad: None,
+        tiempo_ms: 60_000,
     }
 }
 
@@ -499,13 +678,31 @@ pub fn estropear(reto: &Reto, correcta: Respuesta) -> Respuesta {
             Respuesta::Preguntas { por_pregunta }
         }
         Respuesta::Lineas { .. } => Respuesta::Lineas { lineas: vec![1] },
+        Respuesta::Zonas { .. } => Respuesta::Zonas {
+            valores: vec!["a".into(), "mal".into()],
+        },
+        // El arreglo es bueno, pero se señala otra línea.
+        Respuesta::Bug { arreglo, .. } => Respuesta::Bug { linea: 1, arreglo },
+        Respuesta::Brazos { .. } => Respuesta::Brazos {
+            patrones: vec!["mal".into()],
+        },
+        Respuesta::Casillas { mut valores } => {
+            for casilla in valores.iter_mut().flatten() {
+                *casilla = match casilla.as_str() {
+                    "—" => "dueño".into(),
+                    _ => "—".into(),
+                };
+            }
+            Respuesta::Casillas { valores }
+        }
+        // Un programa que no se conoce no es un fallo, así que ningún reto de estos lo usa.
+        Respuesta::Programa { .. } => panic!("«con red» no hay respuestas malas"),
     }
 }
 
 /// La combinación secreta. Solo está en la partida guardada, nunca en la vista.
 pub fn combinacion_secreta(partida: &Partida) -> String {
-    let json: serde_json::Value = serde_json::from_str(&partida.exportar()).unwrap();
-    json["cajas"][TAQUILLA]["taquilla"]["combinacion"]
+    guardada(partida)["cajas"][TAQUILLA]["taquilla"]["combinacion"]
         .as_array()
         .expect("la taquilla está empezada")
         .iter()

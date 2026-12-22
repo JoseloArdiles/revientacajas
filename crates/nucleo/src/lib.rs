@@ -32,8 +32,12 @@
 //! };
 //!
 //! // No compila. El motivo es uno de los que se ofrecen: el 0, el primero que se ve.
-//! let respuesta = Respuesta::NoCompila { motivo: 0, linea: None };
-//! let responder = Accion::Responder { reto: reto.unwrap().id, respuesta, tiempo_ms: 4000 };
+//! let responder = Accion::Responder {
+//!     reto: reto.unwrap().id,
+//!     respuesta: Respuesta::NoCompila { motivo: 0, linea: None },
+//!     seguridad: None,
+//!     tiempo_ms: 4000,
+//! };
 //! let resultado = partida.despachar(&catalogo, responder, ahora).unwrap();
 //! let Evento::ExplicacionLista { explicacion, .. } = &resultado.eventos[0] else {
 //!     panic!("la explicación llega siempre");
@@ -42,14 +46,20 @@
 //! ```
 
 mod acciones;
+mod adaptacion;
+mod ajustes;
 mod azar;
 mod baraja;
 pub mod clasico;
 pub mod contenido;
+mod dominio;
+mod economia;
 mod error;
 pub mod evaluar;
 mod fichas;
-pub mod json;
+mod mapa;
+mod maquina;
+mod oficio;
 mod partida;
 mod perfil;
 mod ruedas;
@@ -57,20 +67,27 @@ mod seleccion;
 mod vista;
 mod vista_reto;
 
-pub use acciones::{Accion, AjusteDeJuego, Evento, Resultado};
+pub use acciones::{Accion, Asunto, Evento, Exploracion, FiltroRepaso, InformeTaller, Lectura};
+pub use acciones::{Resultado, Seguridad};
+pub use adaptacion::Zona;
+pub use ajustes::TiempoContrarreloj;
+pub use ajustes::{AjustesDeJuego, LaminaEnReto, OfertaDePista, OfrecerPista, Porques};
 pub use azar::Azar;
 pub use baraja::Baraja;
 pub use contenido::{Caja, CajaId, Catalogo, ClaseCaja, ConceptoId, Parada};
+pub use contenido::{CosmeticoId, LogroId};
 pub use contenido::{Reto, RetoId};
+pub use dominio::{Apunte, Desenlace, Oxido, Talla};
 pub use error::ErrorNucleo;
-pub use evaluar::{Explicacion, Respuesta, Veredicto};
+pub use evaluar::{Explicacion, Respuesta, RespuestaPorque, Veredicto};
 pub use fichas::{ClaseFicha, Ficha, separar_en_fichas};
-pub use partida::{Partida, VERSION_PARTIDA};
+pub use mapa::{Conjunto, Mapa};
+pub use maquina::{Golpe, JugadaMaquina, VistaCajaClasica, VistaMaquina};
+pub use oficio::MotivoOficio;
+pub use partida::{Cargada, Partida, VERSION_PARTIDA};
 pub use perfil::{Dificultad, Panuelo, Perfil, Silueta, Trato};
-pub use ruedas::PILOTOS_POR_CAJA;
-pub use vista::VistaRueda;
-pub use vista::{AccesoCaja, CajaEnJuego, Contador, VistaCaja, VistaCerradura, VistaPartida};
-pub use vista_reto::{VistaCuerpo, VistaFija, VistaFila, VistaHueco, VistaPregunta, VistaReto};
-
-#[cfg(feature = "superficie-completa")]
-pub use acciones::completa;
+pub use ruedas::{Cobro, Marcha, PILOTOS_POR_CAJA};
+pub use vista::*;
+pub use vista_reto::{
+    VistaCuerpo, VistaFija, VistaFila, VistaHueco, VistaPregunta, VistaReto, VistaZona,
+};

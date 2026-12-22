@@ -2589,6 +2589,24 @@ CC BY 4.0 explícita y entrega de las pistas y proyectos.
 | Módulo de datos de uso [usuario U04] | ≤ 8 KB con brotli; solo se carga si la compilación lo trae y la partida comparte, nunca en la primera pantalla (no cuenta en los 490 KB) [propuesta] |
 | Lote de datos de uso [usuario U04] | ≤ 100 hechos y ≤ 48 KiB (49 152 bytes), para caber en el envío al cerrar la pestaña (6.11.6) [propuesta] |
 
+**Cómo se lee JSON sin engordar el WASM** [medido, 22-12-2026]. `serde` genera el código de un lector entero
+por cada tipo, y hay más de cien: era lo que más pesaba. El paquete `crates/json` lee en dos pasos: el texto
+pasa a un `Valor`, que se compila una vez, y cada tipo coge de ahí sus campos. Lo escriben unas macros
+(`campos!`, `variantes!`, `nombres!` y `envoltura!`) a partir de la lista de campos; si falta uno, no
+compila. Sus pruebas leen con él y con `serde` miles de JSON al azar, buenos y rotos, y comparan.
+
+| Paso | Con la superficie completa |
+|---|---|
+| Al terminar NR04 | 188,4 KB |
+| La frontera va como texto JSON, sin `serde-wasm-bindgen` | 178,8 |
+| Un lector propio sobre `serde`, para el contenido, la partida y las acciones | 165,5 |
+| Los `enum` con etiqueta se leen sin copiar antes el objeto entero | 145,8 |
+| Con las reglas del juego y todos los tipos de reto | 189,3 |
+| `crates/json`, sin `serde` para leer | 160,0 |
+
+Tres consecuencias: `serde` solo **escribe** (y lee los TOML en `xtask`); un tipo nuevo que se lea en la web
+lleva debajo su macro; y un `Option` vacío llega a TypeScript como `null`, no como `undefined`.
+
 El canon sube el instalador de los 35 MB que fijaba la arquitectura a 60 MB porque la sección de
 arte midió unos 27 MB solo de recursos: así el juego funciona **sin conexión desde la instalación**,
 que es la razón de ser del escritorio y del taller local. Si el programa pasa de 25 MB, se prueba

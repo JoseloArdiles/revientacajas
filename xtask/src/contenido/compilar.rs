@@ -373,13 +373,23 @@ fn compilar_cuerpo(
         return Ok(compilar_match(t, ids, lo_que_dijo));
     }
     if let Some(t) = &f.traza {
+        let id = f.guion.as_deref().unwrap_or_default();
+        let guion = contenido
+            .guion(id)
+            .ok_or_else(|| format!("no existe el guion «{id}»"))?;
+        let filas = t.lineas.iter().zip(tabla_de_la_traza(guion, t)?);
         return Ok(Cuerpo::Traza {
             columnas: t.columnas.clone(),
-            lineas: t.lineas.clone(),
             vocabulario: match t.vocabulario {
                 fuente::Vocabulario::Propiedad => nc::Vocabulario::Propiedad,
                 fuente::Vocabulario::Valores => nc::Vocabulario::Valores,
             },
+            filas: filas
+                .map(|(linea, valores)| nc::FilaTraza {
+                    linea: *linea,
+                    valores,
+                })
+                .collect(),
         });
     }
     if let Some(t) = &f.leer_ficha {
@@ -552,6 +562,12 @@ fn compilar_match(t: &CompletarMatch, ids: &[&str], lo_que_dijo: &mut LoQueDijoR
             })
             .collect();
     }
+    // La canónica va la primera; las demás, en el orden de la paleta.
+    let es_canonica = |combinacion: &[u8]| {
+        let mut fichas = brazos.iter().zip(combinacion);
+        fichas.all(|(b, p)| b.aceptadas.first() == Some(&t.paleta[usize::from(*p)]))
+    };
+    puestos.sort_by_key(|c| !es_canonica(c));
     let combinaciones = puestos
         .into_iter()
         .map(|combinacion| {
@@ -562,11 +578,10 @@ fn compilar_match(t: &CompletarMatch, ids: &[&str], lo_que_dijo: &mut LoQueDijoR
                     .zip(combinacion.iter().map(|p| &t.paleta[*p as usize]))
             };
             let correcta = fichas().all(|(b, ficha)| b.aceptadas.contains(ficha));
-            let canonica = fichas().all(|(b, ficha)| b.aceptadas.first() == Some(ficha));
             let zonas = fichas()
                 .map(|(b, ficha)| (b.id.clone(), ficha.clone()))
                 .collect();
-            let dictamen = (!canonica)
+            let dictamen = (!es_canonica(&combinacion))
                 .then(|| lo_que_dijo.de(&nombres::paleta(&zonas), None))
                 .flatten();
             Conocida {
@@ -596,6 +611,16 @@ fn compilar_match(t: &CompletarMatch, ids: &[&str], lo_que_dijo: &mut LoQueDijoR
         fichas: notas.chain(malas).collect(),
         combinaciones,
     }
+}
+
+/// La respuesta de una traza no la escribe nadie: sale del guion resuelto.
+pub fn tabla_de_la_traza(guion: &memoria::Guion, t: &Traza) -> Result<Vec<Vec<String>>, String> {
+    let resuelto = memoria::resolver(guion).map_err(|e| e.to_string())?;
+    let pregunta = match t.vocabulario {
+        fuente::Vocabulario::Propiedad => memoria::Pregunta::Propiedad,
+        fuente::Vocabulario::Valores => memoria::Pregunta::Valor,
+    };
+    memoria::tabla(&resuelto, pregunta, &t.columnas, &t.lineas)
 }
 
 /// La ficha que se lee es de otro reto, que puede estar en otro distrito: su programa y sus errores

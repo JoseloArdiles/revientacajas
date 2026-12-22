@@ -7,154 +7,484 @@
 //! Los nombres siguen el canon: `PonerSilenciador` y no «montar» (K55), `CajaDistritoAbierta` y no
 //! «bóveda» (K73), el refuerzo es de Reme (K07).
 
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 
+use crate::adaptacion::Zona;
+use crate::ajustes::AjustesDeJuego;
 use crate::clasico::Intento;
-#[cfg(feature = "superficie-completa")]
-use crate::contenido::ConceptoId;
-use crate::contenido::{CajaId, Parada, RetoId};
+use crate::contenido::{CajaId, ConceptoId, CosmeticoId, Ejemplo, LogroId, Parada, RetoId};
+use crate::dominio::{Oxido, Talla};
 use crate::evaluar::{Explicacion, Respuesta};
-use crate::json::con_etiqueta;
-use crate::perfil::{Dificultad, Perfil};
-use crate::vista::VistaPartida;
+use crate::maquina::JugadaMaquina;
+use crate::oficio::MotivoOficio;
+use crate::perfil::Perfil;
+use crate::vista::{VistaPartida, VistaPista};
 
-con_etiqueta! {
-    "Accion"
-    /// Lo que la interfaz le pide al núcleo.
-    #[derive(Debug, Clone, PartialEq)]
-    pub enum Accion {
-        /// Ponerse delante de una caja. Si estaba a medias, sigue donde se dejó; si ya se abrió (o en la
-        /// taquilla saltó la alarma), empieza de nuevo.
-        EmpezarCaja { parada: Parada, caja: CajaId },
-        /// Quien juega probó una combinación en una rueda: su respuesta al reto.
-        Responder {
-            reto: RetoId,
-            respuesta: Respuesta,
-            tiempo_ms: u32,
-        },
-        /// Pulsó «No lo sé todavía».
-        NoLoSe { reto: RetoId },
-        /// Probó una combinación en la taquilla de la estación. Llega tal como se tecleó: leerla y
-        /// decir qué le falta es cosa del núcleo.
-        ProbarCombinacion { caja: CajaId, combinacion: String },
-        /// Alias, trato, silueta y pañuelo (P03 y Ajustes).
-        CambiarPerfil { perfil: Perfil },
-        /// Un ajuste que cambia las reglas. Los de presentación son de la interfaz (plan 6.5.5).
-        CambiarAjusteDeJuego { ajuste: AjusteDeJuego },
-
-        // El resto de la lista completa (sistemas §10.5). Solo entran con la *feature*
-        // `superficie-completa`, que sirve para medir cuánto pesará el WASM en H2 (plan 6.12.1).
-        #[cfg(feature = "superficie-completa")]
-        ResponderPorque { reto: RetoId, razon: u8 },
-        #[cfg(feature = "superficie-completa")]
-        PedirPista { reto: RetoId },
-        #[cfg(feature = "superficie-completa")]
-        PonerSilenciador { caja: CajaId },
-        #[cfg(feature = "superficie-completa")]
-        BajarMarcha { caja: CajaId, aceptar: bool },
-        #[cfg(feature = "superficie-completa")]
-        JugadaMinijuego {
-            reto: RetoId,
-            jugada: completa::Jugada,
-        },
-        #[cfg(feature = "superficie-completa")]
-        RegistrarTaller {
-            reto: RetoId,
-            informe: completa::InformeTaller,
-        },
-        #[cfg(feature = "superficie-completa")]
-        EmpezarRepaso { filtro: completa::FiltroRepaso },
-        #[cfg(feature = "superficie-completa")]
-        Comprar { cosmetico: completa::CosmeticoId },
-        #[cfg(feature = "superficie-completa")]
-        RegistrarLectura { lectura: completa::Lectura },
+/// Lo que la interfaz le pide al núcleo.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+#[serde(tag = "tipo")]
+pub enum Accion {
+    /// Abrir el juego o volver a él. Solo pasa el tiempo: así la portada ya cuenta lo que toca hoy.
+    Entrar,
+    /// Ponerse delante de una caja. Si estaba a medias, sigue donde se dejó; si ya se abrió (o en la
+    /// taquilla saltó la alarma), empieza de nuevo.
+    EmpezarCaja {
+        parada: Parada,
+        caja: CajaId,
+    },
+    /// Empezar una ronda: el repaso, el golpe del día, la práctica... Si ya estaba empezada hoy,
+    /// sigue donde se dejó.
+    EmpezarRonda {
+        asunto: Asunto,
+    },
+    /// «Dejar la mesa»: termina la práctica, o aparta lo que haya delante para seguir después.
+    Dejar,
+    /// Quien juega probó una combinación en una rueda: su respuesta al reto.
+    Responder {
+        reto: RetoId,
+        respuesta: Respuesta,
+        /// Lo que marcó en «¿Lo sabes?», si marcó algo.
+        #[serde(default)] // En TypeScript se puede omitir.
+        seguridad: Option<Seguridad>,
+        tiempo_ms: u32,
+    },
+    /// Pulsó «No lo sé todavía».
+    NoLoSe {
+        reto: RetoId,
+    },
+    /// La razón elegida en la pregunta del porqué, contando desde 0 y en el orden en que se ve.
+    ResponderPorque {
+        reto: RetoId,
+        razon: u8,
+    },
+    /// La pista siguiente: siempre van en orden, no se puede saltar a la chuleta.
+    PedirPista {
+        reto: RetoId,
+    },
+    ComprarSilenciador,
+    PonerSilenciador {
+        caja: CajaId,
+    },
+    /// La respuesta a «Bajar una marcha», que se ofrece cuando salta la alarma general.
+    BajarMarcha {
+        caja: CajaId,
+        aceptar: bool,
+    },
+    /// Se ha visto entero el refuerzo de Reme.
+    TerminarRefuerzo {
+        concepto: ConceptoId,
+    },
+    /// Probó una combinación en la taquilla de la estación. Llega tal como se tecleó: leerla y
+    /// decir qué le falta es cosa del núcleo.
+    ProbarCombinacion {
+        caja: CajaId,
+        combinacion: String,
+    },
+    /// Una jugada en la máquina del Tuerto, el juego de la terminal.
+    Maquina {
+        jugada: JugadaMaquina,
+    },
+    /// Alias, trato, silueta y pañuelo (P03 y Ajustes).
+    CambiarPerfil {
+        perfil: Perfil,
+    },
+    /// Los ajustes que cambian las reglas, todos. Los de presentación son de la interfaz (6.5.5).
+    CambiarAjustesDeJuego {
+        ajustes: AjustesDeJuego,
+    },
+    Comprar {
+        cosmetico: CosmeticoId,
+    },
+    /// «Devolver al Tuerto», mientras no se haga otra cosa que mirar el mercado.
+    Devolver {
+        cosmetico: CosmeticoId,
+    },
+    Equipar {
+        cosmetico: CosmeticoId,
+    },
+    Quitar {
+        cosmetico: CosmeticoId,
+    },
+    /// El título que se lleva bajo el alias: el de una insignia conseguida, o ninguno.
+    PonerTitulo {
+        titulo: Option<LogroId>,
+    },
+    /// Se han mirado las insignias nuevas: dejan de anunciarse.
+    VerInsignias,
+    RegistrarLectura {
+        lectura: Lectura,
+    },
+    RegistrarExploracion {
+        exploracion: Exploracion,
+    },
+    /// Lo que ha pasado en el taller. Solo lo manda la app de escritorio, que tiene el compilador.
+    RegistrarTaller {
+        informe: InformeTaller,
+    },
+}
+json::variantes! {
+    Accion {
+        Entrar, EmpezarCaja { parada, caja }, EmpezarRonda { asunto }, Dejar,
+        Responder { reto, respuesta, seguridad, tiempo_ms }, NoLoSe { reto },
+        ResponderPorque { reto, razon }, PedirPista { reto }, ComprarSilenciador,
+        PonerSilenciador { caja }, BajarMarcha { caja, aceptar }, TerminarRefuerzo { concepto },
+        ProbarCombinacion { caja, combinacion }, Maquina { jugada }, CambiarPerfil { perfil },
+        CambiarAjustesDeJuego { ajustes }, Comprar { cosmetico }, Devolver { cosmetico },
+        Equipar { cosmetico }, Quitar { cosmetico }, PonerTitulo { titulo }, VerInsignias,
+        RegistrarLectura { lectura }, RegistrarExploracion { exploracion },
+        RegistrarTaller { informe },
     }
 }
 
-con_etiqueta! {
-    "AjusteDeJuego"
-    /// Los ajustes de juego que se pueden cambiar. De momento, el que se elige en P03.
-    #[derive(Debug, Clone, PartialEq)]
-    pub enum AjusteDeJuego {
-        Dificultad {
-            valor: Dificultad,
-        },
+/// Las cajas que no están en la historia (canon d.2 y d.10).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+#[serde(tag = "tipo")]
+pub enum Asunto {
+    /// «El trabajito de la noche»: las llaves que tocan hoy.
+    Repaso {
+        filtro: FiltroRepaso,
+    },
+    /// Después de más de una semana sin jugar: 5 ruedas con las llaves más oxidadas.
+    PuestaAlDia,
+    GolpeDelDia,
+    /// «La mesa de trabajo»: ruedas sueltas de una llave, sin fin.
+    Practica {
+        concepto: ConceptoId,
+    },
+    /// «La ronda del sereno».
+    Contrarreloj,
+    /// La revisión del Jefe: 2 ruedas por cada llave floja de la parada.
+    Revision {
+        parada: Parada,
+    },
+    /// 8 ruedas. Con 7, la parada queda convalidada.
+    PruebaDeAcceso {
+        parada: Parada,
+    },
+    /// 5 ruedas difíciles. Con 4, se va directo a la caja del distrito.
+    ExamenDeAcceso {
+        parada: Parada,
+    },
+}
+json::variantes! {
+    Asunto {
+        Repaso { filtro }, PuestaAlDia, GolpeDelDia, Practica { concepto }, Contrarreloj,
+        Revision { parada }, PruebaDeAcceso { parada }, ExamenDeAcceso { parada },
+    }
+}
 
-        #[cfg(feature = "superficie-completa")]
-        PreguntarSeguridad {
-            activo: bool,
-        },
-        #[cfg(feature = "superficie-completa")]
-        ConsejosFerro {
-            activo: bool,
-        },
-        #[cfg(feature = "superficie-completa")]
-        AvisoRepaso {
-            activo: bool,
-        },
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+#[serde(tag = "tipo")]
+pub enum FiltroRepaso {
+    Todo,
+    Parada { parada: Parada },
+    Llave { concepto: ConceptoId },
+}
+json::variantes! { FiltroRepaso { Todo, Parada { parada }, Llave { concepto } } }
+
+/// Lo que se marca antes de responder. No toca el botín: así no hay motivo para mentir.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+#[serde(rename_all = "snake_case")]
+pub enum Seguridad {
+    LoSe,
+    CreoQueSi,
+    LoDudo,
+}
+json::nombres! { Seguridad { LoSe, CreoQueSi, LoDudo } }
+
+/// Algo que se ha leído de verdad. Cuándo cuenta como leído lo decide la interfaz (sistemas §10.5).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+#[serde(tag = "tipo")]
+pub enum Lectura {
+    /// La ficha del Escribano, entera.
+    Ficha {
+        reto: RetoId,
+    },
+    /// El mensaje original de `rustc`.
+    MensajeOriginal {
+        codigo: String,
+    },
+    Lamina {
+        guion: String,
+        /// Se han visitado todos los pasos.
+        entera: bool,
+        /// Las veces que se ha pulsado «Paso atrás».
+        pasos_atras: u16,
+        desde_cuaderno: bool,
+    },
+    Libro {
+        seccion: String,
+    },
+    Glosario {
+        termino: String,
+    },
+    /// El apunte de una llave en el Cuaderno.
+    Cuaderno {
+        concepto: ConceptoId,
+    },
+    /// Por qué no era una opción que no se eligió.
+    Distractor {
+        reto: RetoId,
+    },
+    OtrosArreglos {
+        reto: RetoId,
+    },
+    /// La explicación larga de un código en el índice oficial.
+    ExplicacionLarga {
+        codigo: String,
+    },
+    /// Una nota a lápiz del Escribano.
+    Aviso {
+        codigo: String,
+    },
+    PlanDelJefe {
+        parada: Parada,
+    },
+    CuadernoDelJefe,
+    /// Una función del núcleo, con «Ver cómo está hecho».
+    FuncionNucleo {
+        funcion: String,
+    },
+}
+json::variantes! {
+    Lectura {
+        Ficha { reto }, MensajeOriginal { codigo },
+        Lamina { guion, entera, pasos_atras, desde_cuaderno }, Libro { seccion },
+        Glosario { termino }, Cuaderno { concepto }, Distractor { reto }, OtrosArreglos { reto },
+        ExplicacionLarga { codigo }, Aviso { codigo }, PlanDelJefe { parada }, CuadernoDelJefe,
+        FuncionNucleo { funcion },
+    }
+}
+
+/// Lo que se ha visto o tocado por curiosidad.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+#[serde(tag = "tipo")]
+pub enum Exploracion {
+    VistaCiudad,
+    Playground {
+        reto: RetoId,
+    },
+    CreditosCompletos,
+    /// Un toque a Ferro. Cuentan los seguidos.
+    ToqueFerro,
+    /// El dial de la portada, tres veces al cero.
+    DialAlCero,
+    /// «Mirar de cerca» una de las 6 pistas del giro.
+    PistaDelGiro {
+        numero: u8,
+    },
+    Escena {
+        escena: String,
+    },
+    /// El modo de color con el que se está jugando.
+    ModoDeColor {
+        noche: bool,
+    },
+    /// Las dos preguntas finales del plan del Jefe, bien.
+    PlanSinChuleta {
+        parada: Parada,
+    },
+}
+json::variantes! {
+    Exploracion {
+        VistaCiudad, Playground { reto }, CreditosCompletos, ToqueFerro, DialAlCero,
+        PistaDelGiro { numero }, Escena { escena }, ModoDeColor { noche },
+        PlanSinChuleta { parada },
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+#[serde(tag = "tipo")]
+pub enum InformeTaller {
+    /// Hay `rustc` y está instalado el destino `wasm32-wasip1`.
+    Preparado { rustc: String },
+    /// Un reto de escribir, después de pasar sus pruebas.
+    Escrito {
+        reto: RetoId,
+        superado: bool,
+        /// Cuántas veces se compiló hasta conseguirlo.
+        compilaciones: u16,
+        pruebas_propias: u8,
+        /// En La Maqueta: si las pruebas propias han descubierto a todos los impostores.
+        #[serde(default)] // En TypeScript se puede omitir.
+        impostores: Option<bool>,
+    },
+    /// Una etapa de `examples/` ejecutada desde el taller.
+    Etapa { etapa: String },
+    /// Un encargo de una etapa, comprobado.
+    Encargo { etapa: String, encargo: String },
+    /// La rúbrica del Banco Central.
+    Rubrica { todo_pan_de_oro: bool },
+}
+json::variantes! {
+    InformeTaller {
+        Preparado { rustc }, Escrito { reto, superado, compilaciones, pruebas_propias, impostores },
+        Etapa { etapa }, Encargo { etapa, encargo }, Rubrica { todo_pan_de_oro },
     }
 }
 
 /// Lo que el núcleo cuenta que ha pasado, en orden. Las ruedas se numeran desde 1, como se leen.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(tag = "tipo")]
 pub enum Evento {
-    /// Siempre llega, se acierte o no: la corrección y la explicación del Escribano.
+    /// Siempre llega, se acierte o no: la corrección y la explicación del Escribano. Si antes hay que
+    /// decir por qué, llega después de decirlo.
     ExplicacionLista {
         reto: RetoId,
         /// En una caja (`Box`) porque pesa mucho más que los demás eventos. En JSON no se nota.
         explicacion: Box<Explicacion>,
     },
+    /// «Conforme. Dígame por qué.» La respuesta estaba bien; la rueda encaja al contestar.
+    PreguntaPorque {
+        reto: RetoId,
+        razones: Vec<String>,
+    },
     /// Una rueda quedó alineada (acierto). `rueda` dice cuál y `alineadas`, cuántas van: no
     /// coinciden si alguna está en espera.
-    RuedaAlineada { rueda: u8, alineadas: u8, total: u8 },
+    RuedaAlineada {
+        rueda: u8,
+        alineadas: u8,
+        total: u8,
+    },
     /// Se encendió un piloto de alarma (fallo). Con los tres encendidos ya no llega: no hay más.
-    PilotoEncendido { pilotos: u8 },
+    PilotoEncendido {
+        pilotos: u8,
+    },
+    /// El silenciador se ha gastado. Si la respuesta era mala, no se ha encendido el piloto.
+    SilenciadorGastado {
+        quedan: u8,
+    },
+    /// El tercer piloto: se cae la mitad de la bolsa, una sola vez, y Reme propone bajar una marcha.
+    AlarmaGeneral {
+        bolsa_perdida: u32,
+    },
     /// La rueda vuelve después, con otra variante si la hay. No llega cuando no queda ninguna otra
     /// por delante: entonces vuelve en ese momento.
-    RuedaEnEspera { rueda: u8, vuelve_tras: u8 },
-    /// Se abrió una caja: la apertura corta.
-    CajaAbierta { caja: CajaId },
-    /// Se abrió la caja del distrito: la apertura completa.
-    CajaDistritoAbierta { parada: Parada },
-    /// La taquilla contestó a una combinación, con una pista por cifra.
-    CombinacionProbada { intento: Intento, quedan: u8 },
-    /// Lo tecleado no es una combinación (faltan cifras, hay una repetida...). No gasta intento.
-    CombinacionRechazada { motivo: String },
-    /// Se acabaron los intentos de la taquilla. No se pierde nada: se enseña la combinación y
-    /// `EmpezarCaja` pone otra.
-    AlarmaClasica { combinacion: Vec<u8> },
-
-    #[cfg(feature = "superficie-completa")]
-    AlarmaGeneral { bolsa_perdida: u32 },
-    #[cfg(feature = "superficie-completa")]
-    PreguntaPorque { reto: RetoId, razones: Vec<String> },
-    #[cfg(feature = "superficie-completa")]
-    RefuerzoOfrecido { concepto: ConceptoId },
-    #[cfg(feature = "superficie-completa")]
-    BolsaCobrada { monedas: u32, prima: u32 },
-    #[cfg(feature = "superficie-completa")]
-    PestilloRetirado { parada: Parada, dorado: bool },
-    #[cfg(feature = "superficie-completa")]
+    RuedaEnEspera {
+        rueda: u8,
+        vuelve_tras: u8,
+    },
+    /// Botín para la bolsa de la caja, que se cobra al abrirla.
+    BotinALaBolsa {
+        monedas: u32,
+    },
+    /// Dinero que entra en el monedero.
+    BotinCobrado {
+        monedas: u32,
+        prima: u32,
+    },
+    PistaAbierta {
+        pista: VistaPista,
+        gratis: bool,
+    },
+    /// «Para un momento.» Parece que se está probando al azar: las tres ruedas siguientes empiezan con
+    /// «Primero, tu corazonada».
+    TanteoDetectado,
+    /// Tres fallos seguidos: la pregunta que vuelve es de las sencillas. «Vamos a bajar una marcha.»
+    RuedaMasGuiada,
+    /// Dos tropiezos seguidos con la misma llave: Reme la explica otra vez, gratis.
+    RefuerzoOfrecido {
+        concepto: ConceptoId,
+        guion: Option<String>,
+        ejemplo: Option<Ejemplo>,
+        /// En Maestro se ofrece y ya está; en las demás, se abre solo.
+        se_abre: bool,
+    },
+    /// Una idea equivocada que se repite: queda anotada en el Cuaderno.
+    IdeaAnotada {
+        malentendido: String,
+        texto: String,
+    },
+    IdeaCorregida {
+        malentendido: String,
+    },
     LlaveCambia {
         concepto: ConceptoId,
-        talla: completa::Talla,
-        oxido: completa::Oxido,
+        talla: Talla,
+        dientes: u8,
+        oxido: Oxido,
     },
-    #[cfg(feature = "superficie-completa")]
-    LogroDesbloqueado { logro: completa::LogroId },
-    #[cfg(feature = "superficie-completa")]
+    /// El ajuste automático ha cambiado cómo se eligen las preguntas de una parada.
+    AjusteCerraduras {
+        parada: Parada,
+        zona: Zona,
+    },
+    /// Se abrió una caja: la apertura corta.
+    CajaAbierta {
+        caja: CajaId,
+    },
+    /// Se abrió la caja del distrito: la apertura completa.
+    CajaDistritoAbierta {
+        parada: Parada,
+    },
+    PestilloRetirado {
+        parada: Parada,
+        dorado: bool,
+    },
+    /// Un pestillo ya retirado pasa a dorado: todas las llaves del distrito se han pulido.
+    PestilloDorado {
+        parada: Parada,
+    },
+    ParadaAbierta {
+        parada: Parada,
+    },
+    /// Se abrió la cámara del Banco Central.
+    CamaraAbierta,
+    FinalSuperado,
+    /// Se acabó una ronda. Lo demás está en su resumen, en la vista.
+    RondaTerminada {
+        aciertos: u8,
+        total: u8,
+    },
+    /// Una prueba de acceso o un examen aprobado.
+    AccesoAprobado {
+        parada: Parada,
+    },
+    /// El sello de hoy, del 1 al 40.
+    SelloPegado {
+        sello: u8,
+    },
+    /// La taquilla (o la máquina del Tuerto) contestó a una combinación, con una pista por cifra.
+    CombinacionProbada {
+        intento: Intento,
+        quedan: u8,
+    },
+    /// Lo tecleado no es una combinación (faltan cifras, hay una repetida...). No gasta intento.
+    CombinacionRechazada {
+        motivo: String,
+    },
+    /// Se acabaron los intentos. No se pierde nada: se enseña la combinación y se empieza otra.
+    AlarmaClasica {
+        combinacion: Vec<u8>,
+    },
+    /// Se acabó la noche en la máquina del Tuerto, con uno de los 4 rangos de la terminal.
+    NocheClasicaTerminada {
+        monedas: u32,
+        rango: u8,
+        detenido: bool,
+    },
     OficioSube {
         puntos: u32,
-        motivo: completa::MotivoOficio,
+        motivo: MotivoOficio,
     },
-    #[cfg(feature = "superficie-completa")]
-    RangoNuevo { rango: u8 },
+    RangoNuevo {
+        rango: u8,
+    },
+    InsigniaConseguida {
+        logro: LogroId,
+    },
 }
 
 /// Lo que devuelve `despachar`.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Resultado {
     /// Lo que pasó, en orden.
@@ -163,93 +493,4 @@ pub struct Resultado {
     pub vista: VistaPartida,
     /// ¿Cambió algo que haya que guardar?
     pub guardar: bool,
-}
-
-/// Tipos de apoyo de la superficie completa. Son provisionales: solo dan al WASM un tamaño
-/// parecido al que tendrá con todas las acciones y eventos.
-#[cfg(feature = "superficie-completa")]
-pub mod completa {
-    use serde::{Deserialize, Serialize};
-
-    use crate::contenido::{ConceptoId, Parada};
-    use crate::json::con_etiqueta;
-
-    macro_rules! id {
-        ($($nombre:ident),*) => {$(
-            #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-            #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
-            #[serde(transparent)]
-            pub struct $nombre(pub String);
-        )*};
-    }
-    id!(LogroId, CosmeticoId);
-
-    con_etiqueta! {
-        "Jugada"
-        #[derive(Debug, Clone, PartialEq)]
-        pub enum Jugada {
-            Mover { pieza: u8, destino: u8 },
-            Soltar { pieza: u8 },
-            Elegir { opcion: u8 },
-        }
-    }
-
-    #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-    #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
-    pub struct InformeTaller {
-        pub compila: bool,
-        pub pruebas_bien: u16,
-        pub pruebas_mal: u16,
-        pub errores: Vec<String>,
-        pub salida: String,
-    }
-
-    con_etiqueta! {
-        "FiltroRepaso"
-        #[derive(Debug, Clone, PartialEq)]
-        pub enum FiltroRepaso {
-            Todo,
-            Parada { parada: Parada },
-            Llave { concepto: ConceptoId },
-        }
-    }
-
-    con_etiqueta! {
-        "Lectura"
-        #[derive(Debug, Clone, PartialEq)]
-        pub enum Lectura {
-            FichaEscribano { codigo: String },
-            Lamina { guion: String, pasos: u8 },
-            Libro { capitulo: String },
-            PlanDelJefe { parada: Parada },
-        }
-    }
-
-    #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-    #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
-    pub enum Talla {
-        EnBruto,
-        Desbastada,
-        Tallada,
-        Pulida,
-    }
-
-    #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-    #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
-    pub enum Oxido {
-        Ninguno,
-        Leve,
-        Medio,
-        Fuerte,
-    }
-
-    #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-    #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
-    pub enum MotivoOficio {
-        Rueda,
-        Caja,
-        Repaso,
-        Lamina,
-        Taller,
-    }
 }

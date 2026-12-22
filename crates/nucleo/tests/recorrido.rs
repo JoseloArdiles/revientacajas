@@ -88,10 +88,14 @@ fn una_parada_se_abre_al_terminar_la_anterior_y_la_blindada_no_cierra_el_paso() 
     abrir(&mut partida, &catalogo, "a");
     assert_eq!(acceso(&partida, "b"), Bloqueada);
     let eventos = abrir(&mut partida, &catalogo, "J02");
-    assert_eq!(
-        eventos.last(),
-        Some(&Evento::CajaDistritoAbierta { parada: DOS })
-    );
+    // El pestillo sale en cuanto se abre su caja, y con él se abre la parada siguiente.
+    assert!(eventos.contains(&Evento::CajaDistritoAbierta { parada: DOS }));
+    let retirado = Evento::PestilloRetirado {
+        parada: DOS,
+        dorado: false,
+    };
+    assert!(eventos.contains(&retirado));
+    assert!(eventos.contains(&Evento::ParadaAbierta { parada: SEIS }));
     assert_eq!(acceso(&partida, "b"), Disponible);
     assert_eq!(acceso(&partida, "extra"), Bloqueada);
 
@@ -99,18 +103,19 @@ fn una_parada_se_abre_al_terminar_la_anterior_y_la_blindada_no_cierra_el_paso() 
     abrir(&mut partida, &catalogo, "b");
     assert_eq!(acceso(&partida, "extra"), Disponible);
     let eventos = abrir(&mut partida, &catalogo, "J06");
-    assert!(matches!(eventos.last(), Some(Evento::CajaAbierta { .. })));
+    assert!(
+        eventos
+            .iter()
+            .any(|e| matches!(e, Evento::CajaAbierta { .. }))
+    );
     abrir(&mut partida, &catalogo, "c");
     let eventos = abrir(&mut partida, &catalogo, "J07");
-    assert_eq!(
-        eventos.last(),
-        Some(&Evento::CajaDistritoAbierta { parada: SEIS })
-    );
+    assert!(eventos.contains(&Evento::CajaDistritoAbierta { parada: SEIS }));
     assert_eq!(acceso(&partida, "extra"), Disponible);
 
     // La partida guardada recuerda las dos paradas.
     let cargada = Partida::cargar(&partida.exportar(), &catalogo).unwrap();
-    assert_eq!(cargada, partida);
+    assert_eq!(cargada.partida, partida);
 }
 
 #[test]
@@ -171,7 +176,9 @@ fn una_partida_a_medias_se_carga_solo_con_el_indice() {
         .unwrap();
     guardada.despachar(&entero, empezar(HUCHA_1), 600).unwrap();
 
-    let mut partida = Partida::cargar(&guardada.exportar(), &catalogo).unwrap();
+    let mut partida = Partida::cargar(&guardada.exportar(), &catalogo)
+        .unwrap()
+        .partida;
     let vista = partida.vista(&catalogo);
     let VistaCerradura::Ruedas { rueda, reto, .. } = vista.en_juego.unwrap().cerradura else {
         panic!("la hucha tiene ruedas");

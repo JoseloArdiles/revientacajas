@@ -1,16 +1,17 @@
 //! El orden en que se ofrecen las opciones de un reto (plan maestro 3.3.1: «opciones barajadas
 //! siempre»).
 
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 
 use crate::azar::Azar;
 
 /// Cómo están barajadas las opciones de una rueda. Es un número al azar que se guarda con la rueda:
 /// con él, la vista y la corrección ponen las opciones en el mismo orden sin tener que guardarlo, y al
 /// volver a abrir la partida siguen donde estaban.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize)]
 #[serde(transparent)]
 pub struct Baraja(pub u64);
+json::envoltura!(Baraja);
 
 impl Baraja {
     pub(crate) fn nueva(azar: &mut Azar) -> Baraja {

@@ -1,16 +1,14 @@
 //! El catálogo: el índice comprobado y los distritos que se han ido cargando.
 
-use std::collections::{BTreeMap, BTreeSet};
+use crate::mapa::{Conjunto, Mapa};
 
-use serde::de::DeserializeOwned;
+use json::Leer;
 
+use super::coleccion::Coleccionables;
 use super::indice::*;
 use super::reto::{CodigoMarcado, Conocida, Cuerpo, Dictamen, ErrorRustc, Nivel, Personaje};
 use super::reto::{Plataforma, Reto, RetoId, Salida};
 use crate::error::ErrorNucleo;
-
-/// Las ruedas que caben en una caja: el componente que las dibuja admite 10 (canon d.2).
-const MAX_RUEDAS: usize = 10;
 
 /// Todo el contenido que el núcleo conoce.
 ///
@@ -20,20 +18,25 @@ const MAX_RUEDAS: usize = 10;
 #[derive(Debug, Clone)]
 pub struct Catalogo {
     indice: Indice,
-    retos: BTreeMap<RetoId, Reto>,
-    malentendidos: BTreeMap<String, Malentendido>,
+    retos: Mapa<RetoId, Reto>,
+    malentendidos: Mapa<String, Malentendido>,
     /// Las rutas de los archivos ya cargados.
-    cargados: BTreeSet<String>,
+    cargados: Conjunto<String>,
+    coleccion: Coleccionables,
 }
 
 impl Catalogo {
+    /// Las ruedas que caben en una caja: el componente que las dibuja admite 10 (canon d.2).
+    pub(crate) const MAX_RUEDAS: usize = 10;
+
     pub fn nuevo(indice: Indice) -> Result<Catalogo, ErrorNucleo> {
         comprobar_indice(&indice).map_err(ErrorNucleo::ContenidoInvalido)?;
         Ok(Catalogo {
             indice,
-            retos: BTreeMap::new(),
-            malentendidos: BTreeMap::new(),
-            cargados: BTreeSet::new(),
+            retos: Mapa::new(),
+            malentendidos: Mapa::new(),
+            cargados: Conjunto::new(),
+            coleccion: Coleccionables::default(),
         })
     }
 
@@ -43,7 +46,7 @@ impl Catalogo {
     }
 
     /// Lee el JSON de un distrito y lo añade. Devuelve sus guiones: el núcleo no los usa.
-    pub fn cargar_json<G: DeserializeOwned>(&mut self, json: &str) -> Result<Vec<G>, ErrorNucleo> {
+    pub fn cargar_json<G: Leer>(&mut self, json: &str) -> Result<Vec<G>, ErrorNucleo> {
         self.cargar(leer(json)?)
     }
 
@@ -78,7 +81,7 @@ impl Catalogo {
             .ok_or_else(|| format!("el índice no espera esa sala de {}", distrito.id))?
             .ruta;
 
-        let mut ids = BTreeSet::new();
+        let mut ids = Conjunto::new();
         for reto in &archivo.retos {
             let id = &reto.id;
             let ya_estaba = !self.cargados.contains(ruta) && self.retos.contains_key(id);
@@ -142,6 +145,86 @@ impl Catalogo {
 
     pub fn malentendido(&self, id: &str) -> Option<&Malentendido> {
         self.malentendidos.get(id)
+    }
+
+    /// Lee `coleccion.json`: las insignias y los cosméticos.
+    pub fn cargar_coleccion(&mut self, json: &str) -> Result<(), ErrorNucleo> {
+        let coleccion: Coleccionables = leer(json)?;
+        comprobar_version(coleccion.version).map_err(ErrorNucleo::ContenidoInvalido)?;
+        self.coleccion = coleccion;
+        Ok(())
+    }
+
+    pub fn coleccion(&self) -> &Coleccionables {
+        &self.coleccion
+    }
+
+    pub fn concepto(&self, id: &ConceptoId) -> Option<&Concepto> {
+        self.indice.conceptos.iter().find(|c| c.id == *id)
+    }
+
+    /// Las ranuras en las que se practica una llave, en todo el juego y con su caja. Las cajas del
+    /// distrito no están: sus pasos no se entienden sueltos.
+    pub(crate) fn ranuras_de(&self, llave: &ConceptoId) -> impl Iterator<Item = (&Caja, &Ranura)> {
+        self.cajas()
+            .iter()
+            .filter(|c| !matches!(c.clase, ClaseCaja::Sala | ClaseCaja::Distrito))
+            .flat_map(|caja| caja.ranuras.iter().map(move |ranura| (caja, ranura)))
+            .filter(move |(_, ranura)| ranura.concepto == *llave)
+    }
+
+    /// ¿Hay ruedas sueltas de esa llave? Algunas solo salen como secundarias.
+    pub(crate) fn se_practica(&self, llave: &ConceptoId) -> bool {
+        self.ranuras_de(llave).next().is_some()
+    }
+
+    /// Los retos con los que se repasa una llave: los de la primera parada que la practica. Así, lo
+    /// que sale no depende de qué otros distritos estén cargados.
+    pub(crate) fn retos_de(&self, llave: &ConceptoId) -> Result<Vec<&Reto>, ErrorNucleo> {
+        let primera = self.ranuras_de(llave).next().map(|(caja, _)| caja.parada);
+        let mut retos = Vec::new();
+        for (caja, ranura) in self
+            .ranuras_de(llave)
+            .filter(|(caja, _)| Some(caja.parada) == primera)
+        {
+            if let Some(archivo) = self.por_cargar(caja) {
+                return Err(ErrorNucleo::SinCargar {
+                    archivo: archivo.to_string(),
+                });
+            }
+            let suyos = ranura.variantes.iter().filter_map(|id| self.reto(id));
+            retos.extend(suyos.filter(|reto| reto.cuerpo.se_corrige()));
+        }
+        Ok(retos)
+    }
+
+    /// La parada en la que se aprende una llave.
+    pub(crate) fn parada_de(&self, llave: &ConceptoId) -> Option<Parada> {
+        match self.concepto(llave) {
+            Some(concepto) => Some(concepto.parada),
+            None => self.ranuras_de(llave).next().map(|(caja, _)| caja.parada),
+        }
+    }
+
+    /// Las llaves que se aprenden en una parada, en el orden del contenido.
+    pub(crate) fn llaves_de(&self, parada: Parada) -> Vec<&ConceptoId> {
+        let mut llaves: Vec<&ConceptoId> = self
+            .indice
+            .conceptos
+            .iter()
+            .filter(|c| c.parada == parada)
+            .map(|c| &c.id)
+            .collect();
+        for caja in self.cajas().iter().filter(|c| c.parada == parada) {
+            for ranura in &caja.ranuras {
+                if !llaves.contains(&&ranura.concepto)
+                    && self.parada_de(&ranura.concepto) == Some(parada)
+                {
+                    llaves.push(&ranura.concepto);
+                }
+            }
+        }
+        llaves
     }
 
     /// El catálogo de ejemplo del *spike* S1: una caja con dos retos «¿Compila?» ya verificados con
@@ -294,6 +377,9 @@ impl Catalogo {
             }],
             conceptos: Vec::new(),
             libro: Vec::new(),
+            rarezas: Vec::new(),
+            coleccion: None,
+            renombres: Renombres::default(),
         };
         let mut catalogo = Catalogo::nuevo(indice).expect("el índice de ejemplo es correcto");
         let archivo = ArchivoDistrito::<()> {
@@ -342,8 +428,8 @@ fn segundo_paso([motivos, salidas]: [[(&str, Option<String>); 3]; 2]) -> Cuerpo 
     }
 }
 
-fn leer<T: DeserializeOwned>(json: &str) -> Result<T, ErrorNucleo> {
-    crate::json::leer(json).map_err(|e| ErrorNucleo::ContenidoInvalido(e.to_string()))
+fn leer<T: Leer>(json: &str) -> Result<T, ErrorNucleo> {
+    json::leer(json).map_err(|e| ErrorNucleo::ContenidoInvalido(e.to_string()))
 }
 
 fn comprobar_version(version: u32) -> Result<(), String> {
@@ -358,8 +444,8 @@ fn comprobar_version(version: u32) -> Result<(), String> {
 /// Lo que el resto del núcleo da por hecho del índice. Si algo falla, dice qué y dónde.
 fn comprobar_indice(indice: &Indice) -> Result<(), String> {
     comprobar_version(indice.version)?;
-    let mut paradas = BTreeSet::new();
-    let mut ids_distritos = BTreeSet::new();
+    let mut paradas = Conjunto::new();
+    let mut ids_distritos = Conjunto::new();
     for distrito in &indice.distritos {
         if !paradas.insert(distrito.parada) || !ids_distritos.insert(&distrito.id) {
             return Err(format!("el distrito {} está repetido", distrito.id));
@@ -376,8 +462,8 @@ fn comprobar_indice(indice: &Indice) -> Result<(), String> {
         ));
     }
 
-    let mut ids_cajas = BTreeSet::new();
-    let mut usados = BTreeSet::new();
+    let mut ids_cajas = Conjunto::new();
+    let mut usados = Conjunto::new();
     for caja in &indice.cajas {
         let id = &caja.id.0;
         if !ids_cajas.insert(id) {
@@ -393,9 +479,10 @@ fn comprobar_indice(indice: &Indice) -> Result<(), String> {
             }
             continue;
         }
-        if !(1..=MAX_RUEDAS).contains(&ruedas) {
+        if !(1..=Catalogo::MAX_RUEDAS).contains(&ruedas) {
             return Err(format!(
-                "la caja {id} tiene {ruedas} ranuras y tiene que tener de 1 a {MAX_RUEDAS}"
+                "la caja {id} tiene {ruedas} ranuras y tiene que tener de 1 a {}",
+                Catalogo::MAX_RUEDAS
             ));
         }
         if !distrito.archivos.iter().any(|a| a.sala == caja.sala) {
@@ -425,7 +512,7 @@ mod pruebas {
             version: VERSION_CONTENIDO,
             distrito: "00-ejemplo".into(),
             sala: None,
-            retos: ejemplo.retos.into_values().collect(),
+            retos: ejemplo.retos.into_iter().map(|(_, r)| r).collect(),
             malentendidos: Vec::new(),
             guiones: vec!["un guion".to_string()],
         };
@@ -448,7 +535,11 @@ mod pruebas {
         let (catalogo, guiones) = por_json(&indice, &archivo).unwrap();
         assert_eq!(catalogo.indice, indice);
         assert_eq!(
-            catalogo.retos.into_values().collect::<Vec<_>>(),
+            catalogo
+                .retos
+                .into_iter()
+                .map(|(_, r)| r)
+                .collect::<Vec<_>>(),
             archivo.retos
         );
         assert_eq!(guiones, ["un guion"]);

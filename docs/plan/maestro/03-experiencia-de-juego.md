@@ -1700,7 +1700,7 @@ número de la alfa son canon; la lista concreta de la alfa y el resto de entrega
 | `cada_error_una_leccion` | Cada error, una lección | Alinea 25 ruedas que habías fallado, después de leer su ficha. | `ruedas_tras_fallo_con_ficha >= 25` | Latón | Poco común | No | Po «Lápiz de Ferrán» | Alfa |
 | `estabas_seguro` | Lo dabas por hecho | Falla marcando «Lo sé», lee la explicación y acierta la variante. | `hipercorrecciones >= 1` | Hierro | Común | No | T «Apuntado» | Alfa |
 | `todavia` | Todavía | Pulsa «No lo sé todavía», lee la explicación y acierta la variante sin pistas. | `no_lo_se_y_luego_bien >= 1` | Hierro | Común | No | T «Todavía» | MVP |
-| `honradez_de_oficio` | Honradez de oficio | Haz lo mismo 10 veces. | `no_lo_se_y_luego_bien >= 10` | Latón | Poco común | No | T «Honradez de oficio» | Alfa |
+| `honradez_de_oficio` | Honradez de oficio | Pulsa «No lo sé todavía», lee la explicación y acierta la variante sin pistas 10 veces. | `no_lo_se_y_luego_bien >= 10` | Latón | Poco común | No | T «Honradez de oficio» | Alfa |
 | `explicamelo_como_a_ferro` | Explícamelo como a Ferro | Acierta 10 preguntas del porqué. | `porques_acertados >= 10` | Hierro | Común | No | T «Buena explicación» | Alfa |
 | `raton_de_biblioteca` | Ratón de biblioteca | Abre el Libro desde 10 secciones distintas. | `len(libro_secciones) >= 10` | Hierro | Poco común | No | Po «Piel de archivo» | Alfa |
 | `el_libro_entero` | El Libro entero | Abre todas las secciones del Libro que enlaza el juego. | `libro_secciones` contiene la lista `secciones_enlazadas` | Plata | Rara | No | T «Del Libro» | v0.6 |
@@ -1801,7 +1801,7 @@ plano» y «Vuelta al cero». La descripción solo se ve al conseguirlas.
 |---|---|---|---|---|---|---|---|---|
 | `leer_el_plano` | Leer el plano | Encuentra las 6 pistas del giro antes del final. | Las 6 pistas del giro vistas («Mirar de cerca») antes de `FinalSuperado` | Pan de oro | Muy rara | Sí | T «Lo sabía» | v0.6 |
 | `me_debes_un_cafe` | Me debes un café | Después del final, visita la Jefatura de noche. | `EscenaSecreta("cafe_montero")` | Pan de oro | Rara | Sí | T «Del café de Montero» | v0.6 |
-| `vuelta_al_cero` | Vuelta al cero | En la portada, lleva el dial al cero tres veces seguidas: tres pulsaciones seguidas en la marca 0 de la esfera, con puntero o con el dedo, o la tecla `0` tres veces. | Hecho `DialCeroTriple` (revela el logo ASCII original) | Pan de oro | Rara | Sí | T «Vuelta al cero» | v0.6 |
+| `vuelta_al_cero` | Vuelta al cero | En la portada, lleva el dial al cero tres veces seguidas. (Son tres pulsaciones seguidas en la marca 0 de la esfera, con puntero o con el dedo, o la tecla `0` tres veces.) | Hecho `DialCeroTriple` (revela el logo ASCII original) | Pan de oro | Rara | Sí | T «Vuelta al cero» | v0.6 |
 | `un_cangrejo_conocido` | Un cangrejo conocido | Encuentra al primo de Ferro en La Conservera. | `EscenaSecreta("primo_de_ferro")` (guiño a Ferris, la mascota de Rust) | Pan de oro | Rara | Sí | T «Familia de Ferro» | v0.5 |
 | `herrumbre` | Herrumbre | Pregunta a Reme por el nombre de la ciudad. | `EscenaSecreta("nombre_ciudad")` | Pan de oro | Poco común | Sí | T «Rust, en castellano» | v0.3 |
 | `el_palanca_ensaya` | El Palanca ensaya | En La Maqueta, ayuda al Palanca a escribir su primera prueba. | `EscenaSecreta("palanca_prueba")` (escena opcional con un reto de completar una prueba) | Pan de oro | Rara | Sí | T «Profe del Palanca» | v0.5 |
@@ -1854,7 +1854,7 @@ Cada insignia conseguida enseña una frase de Herrumbre en su ficha. Ejemplos:
 | Desastre arreglado | Latón | El Palanca no te lo agradece. Todavía. |
 | Noche sin alarmas | Plata | Ni un ruido. |
 | Leer el plano | Pan de oro | Lo sabías. |
-| La siguiente caja | Pan de oro | Herrumbre tiene maestro cerrajero nuevo. |
+| La siguiente caja | Pan de oro | Herrumbre vuelve a tener quien haga cerraduras. |
 
 ### 3.10.6 Cómo se escriben en el contenido
 

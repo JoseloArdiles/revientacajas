@@ -11,57 +11,77 @@
 //!
 //! La explicación llega siempre, se acierte o no.
 
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 
 use crate::baraja::Baraja;
 use crate::contenido::{Conocida, Cuerpo, Dictamen, ErrorRustc, ModoRespuesta, Reto, Salida};
 use crate::error::ErrorNucleo;
-use crate::json::con_etiqueta;
 
+mod arreglos;
+mod brazos;
 mod hueco;
 pub(crate) mod ofrecer;
 pub(crate) mod ordenar;
 mod parejas;
+mod programa;
 mod salida;
+pub(crate) mod traza;
 
 pub use salida::{LineaComparada, Trozo, comparar_salidas, misma_salida, normalizar_salida};
 
-con_etiqueta! {
-    "Respuesta"
-    /// Lo que responde quien juega. Cada tipo de reto tiene su forma.
-    ///
-    /// Los índices empiezan en 0 y siguen el orden **en que se ven** las opciones, que están barajadas.
-    #[derive(Debug, Clone, PartialEq, Eq)]
-    pub enum Respuesta {
-        /// Una opción: opción múltiple (T01) o la salida del programa al elegir (T02).
-        Opcion { indice: u8 },
-        /// Todas las que valen: opción múltiple con varias correctas (T01).
-        Opciones { indices: Vec<u8> },
-        /// La salida del programa, escrita (T02).
-        Texto {
-            texto: String,
-            /// «Y se detiene con un error».
-            panico: bool,
-        },
-        /// «Compila» (T03) y esto es lo que pasa al ejecutarlo.
-        Compila { salida: u8 },
-        /// «No compila» (T03), por qué y, si se pide, en qué línea.
-        NoCompila { motivo: u8, linea: Option<u32> },
-        /// Lo que va en cada hueco (T04).
-        Huecos { valores: Vec<String> },
-        /// Las líneas elegidas, de arriba abajo (T05). Las fijas no se mandan.
-        Orden { lineas: Vec<u8> },
-        /// El tipo de cada fila (T07).
-        Tipos { por_fila: Vec<String> },
-        /// La opción elegida en cada pregunta sobre la ficha del Escribano (T11).
-        Preguntas { por_pregunta: Vec<u8> },
-        /// Las líneas señaladas, numeradas desde 1 (T12).
-        Lineas { lineas: Vec<u32> },
+/// Lo que responde quien juega. Cada tipo de reto tiene su forma.
+///
+/// Los índices empiezan en 0 y siguen el orden **en que se ven** las opciones, que están barajadas.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+#[serde(tag = "tipo")]
+pub enum Respuesta {
+    /// Una opción: opción múltiple (T01) o la salida del programa al elegir (T02).
+    Opcion { indice: u8 },
+    /// Todas las que valen: opción múltiple con varias correctas (T01).
+    Opciones { indices: Vec<u8> },
+    /// La salida del programa, escrita (T02).
+    Texto {
+        texto: String,
+        /// «Y se detiene con un error».
+        panico: bool,
+    },
+    /// «Compila» (T03) y esto es lo que pasa al ejecutarlo.
+    Compila { salida: u8 },
+    /// «No compila» (T03), por qué y, si se pide, en qué línea.
+    NoCompila { motivo: u8, linea: Option<u32> },
+    /// Lo que va en cada hueco (T04).
+    Huecos { valores: Vec<String> },
+    /// Las líneas elegidas, de arriba abajo (T05). Las fijas no se mandan.
+    Orden { lineas: Vec<u8> },
+    /// El tipo de cada fila (T07).
+    Tipos { por_fila: Vec<String> },
+    /// La opción elegida en cada pregunta sobre la ficha del Escribano (T11).
+    Preguntas { por_pregunta: Vec<u8> },
+    /// Las líneas señaladas, numeradas desde 1 (T12).
+    Lineas { lineas: Vec<u32> },
+    /// Lo que queda en cada zona del programa (T06). Al elegir entre arreglos se manda `Opcion`.
+    Zonas { valores: Vec<String> },
+    /// La línea culpable y la línea entera, ya arreglada (T08).
+    Bug { linea: u32, arreglo: String },
+    /// El patrón de cada brazo (T09).
+    Brazos { patrones: Vec<String> },
+    /// La tabla de la traza, fila a fila (T10).
+    Casillas { valores: Vec<Vec<String>> },
+    /// Un programa entero, escrito «con red» (T13).
+    Programa { texto: String },
+}
+json::variantes! {
+    Respuesta {
+        Opcion { indice }, Opciones { indices }, Texto { texto, panico }, Compila { salida },
+        NoCompila { motivo, linea }, Huecos { valores }, Orden { lineas }, Tipos { por_fila },
+        Preguntas { por_pregunta }, Lineas { lineas }, Zonas { valores }, Bug { linea, arreglo },
+        Brazos { patrones }, Casillas { valores }, Programa { texto },
     }
 }
 
 /// Cómo ha ido.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub enum Veredicto {
     /// Bien.
@@ -80,7 +100,7 @@ pub enum Veredicto {
 }
 
 /// Todo lo que se cuenta después de responder.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Explicacion {
     pub veredicto: Veredicto,
@@ -99,10 +119,22 @@ pub struct Explicacion {
     pub explicacion: String,
     /// El guion de su lámina.
     pub guion: Option<String>,
+    /// La corrección de la pregunta del porqué, si la hubo.
+    pub porque: Option<RespuestaPorque>,
+}
+
+/// Lo que se cuenta de la razón elegida.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub struct RespuestaPorque {
+    /// Si no lo está, la rueda «encaja con dudas».
+    pub bien: bool,
+    pub comentario: Option<String>,
+    pub razon_buena: String,
 }
 
 /// La corrección de una de las cosas enviadas.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Parte {
     pub estado: Estado,
@@ -115,7 +147,7 @@ pub struct Parte {
 }
 
 /// De mejor a peor: el veredicto sale de la peor de las partes.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub enum Estado {
     Bien,
@@ -126,7 +158,7 @@ pub enum Estado {
 }
 
 /// Una respuesta que vale, lista para enseñarla.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Solucion {
     pub respuesta: Respuesta,
@@ -204,7 +236,11 @@ pub fn evaluar(
         conjunto,
         diferencias,
     } = corregir(reto, baraja, respuesta)?;
-    let peor = partes.iter().chain(&conjunto).map(|p| p.estado).max();
+    let peor = match &reto.cuerpo {
+        // Una casilla mal no estropea la tabla: lo que cuenta es cuántas hay bien.
+        Cuerpo::Traza { .. } => conjunto.as_ref().map(|p| p.estado),
+        _ => partes.iter().chain(&conjunto).map(|p| p.estado).max(),
+    };
     let veredicto = match peor {
         None | Some(Estado::Bien) => Veredicto::Abierta,
         Some(Estado::BienConNota) => Veredicto::AbiertaConNota,
@@ -234,6 +270,7 @@ pub fn sin_responder(reto: &Reto, baraja: Baraja) -> Result<Explicacion, ErrorNu
         dictamen: reto.dictamen.clone(),
         explicacion: reto.explicacion.clone(),
         guion: reto.guion.clone(),
+        porque: None,
     })
 }
 
@@ -434,6 +471,67 @@ fn corregir(reto: &Reto, baraja: Baraja, respuesta: &Respuesta) -> Result<Correc
                 ..Correccion::default()
             })
         }
+        // T06
+        (
+            Cuerpo::Arreglar {
+                modo: ModoRespuesta::Elegir,
+                arreglos,
+                ..
+            },
+            Respuesta::Opcion { indice },
+        ) => {
+            let ofrecidos = ofrecer::barajadas(baraja, arreglos);
+            Ok(vec![Parte::de(ofrecidos.elegida(*indice)?)].into())
+        }
+        (
+            Cuerpo::Arreglar {
+                modo: ModoRespuesta::Escribir,
+                prohibido,
+                arreglos,
+                ..
+            },
+            Respuesta::Zonas { valores },
+        ) => arreglos::zonas(reto, prohibido, arreglos, valores),
+        // T08
+        (
+            Cuerpo::EncontrarBug {
+                modo,
+                lineas,
+                arreglos,
+                ..
+            },
+            Respuesta::Bug { linea, arreglo },
+        ) => arreglos::bug(reto, *modo, lineas, arreglos, *linea, arreglo),
+        // T09
+        (
+            Cuerpo::CompletarMatch {
+                modo,
+                paleta,
+                fichas,
+                combinaciones,
+            },
+            Respuesta::Brazos { patrones },
+        ) => brazos::corregir(*modo, paleta, fichas, combinaciones, patrones),
+        // T10
+        (
+            Cuerpo::Traza {
+                columnas,
+                vocabulario,
+                filas,
+            },
+            Respuesta::Casillas { valores },
+        ) => traza::corregir(columnas.len(), *vocabulario, filas, valores),
+        // T13, solo «con red»
+        (
+            Cuerpo::Escribir {
+                con_red: true,
+                plantilla,
+                aceptados,
+                nombres,
+                ..
+            },
+            Respuesta::Programa { texto },
+        ) => programa::corregir(plantilla.as_deref(), aceptados, nombres, texto),
         (cuerpo, _) if !cuerpo.se_corrige() => Err(SIN_CORREGIR),
         _ => Err(no_encaja("se esperaba otra clase de respuesta")),
     }
@@ -504,7 +602,7 @@ pub fn soluciones(reto: &Reto, baraja: Baraja) -> Result<Vec<Solucion>, ErrorNuc
             huecos,
             combinaciones,
             ..
-        } => hueco::soluciones(huecos, combinaciones).ok_or_else(|| sin_correcta(reto))?,
+        } => alguna(reto, hueco::soluciones(huecos, combinaciones))?,
         Cuerpo::Ordenar {
             fijas,
             libres,
@@ -545,8 +643,57 @@ pub fn soluciones(reto: &Reto, baraja: Baraja) -> Result<Vec<Solucion>, ErrorNuc
             },
             &None,
         ),
+        Cuerpo::Arreglar {
+            modo: ModoRespuesta::Elegir,
+            arreglos,
+            ..
+        } => {
+            let ofrecidos = ofrecer::barajadas(baraja, arreglos);
+            let lista = ofrecidos.correctas().map(|(indice, arreglo)| Solucion {
+                respuesta: Respuesta::Opcion { indice },
+                comentario: arreglo.comentario.clone(),
+            });
+            alguna(reto, Some(lista.collect()))?
+        }
+        Cuerpo::Arreglar { arreglos, .. } => alguna(
+            reto,
+            arreglos::soluciones(arreglos, |zonas| Respuesta::Zonas {
+                valores: zonas.clone(),
+            }),
+        )?,
+        Cuerpo::EncontrarBug { arreglos, .. } => alguna(
+            reto,
+            arreglos::soluciones(arreglos, |linea| Respuesta::Bug {
+                linea: linea.linea,
+                arreglo: linea.texto.clone(),
+            }),
+        )?,
+        Cuerpo::CompletarMatch {
+            paleta,
+            fichas,
+            combinaciones,
+            ..
+        } => alguna(reto, brazos::soluciones(paleta, fichas, combinaciones))?,
+        Cuerpo::Traza { filas, .. } => una(
+            Respuesta::Casillas {
+                valores: filas.iter().map(|f| f.valores.clone()).collect(),
+            },
+            &None,
+        ),
+        Cuerpo::Escribir {
+            con_red: true,
+            aceptados,
+            ..
+        } => alguna(reto, programa::soluciones(aceptados))?,
         _ => return Err(SIN_CORREGIR),
     })
+}
+
+/// Un reto sin ninguna solución es un error del contenido.
+fn alguna(reto: &Reto, lista: Option<Vec<Solucion>>) -> Result<Vec<Solucion>, ErrorNucleo> {
+    lista
+        .filter(|l| !l.is_empty())
+        .ok_or_else(|| sin_correcta(reto))
 }
 
 // ---------------------------------------------------------------------------------------------

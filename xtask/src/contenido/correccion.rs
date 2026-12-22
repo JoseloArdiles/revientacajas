@@ -49,18 +49,56 @@ pub fn comprobar(reto: &Reto, ruta: &str, problemas: &mut Problemas) {
             true,
         );
     }
-    if let (
-        Cuerpo::Hueco {
-            huecos,
-            combinaciones,
-            ..
-        },
-        Respuesta::Huecos { valores: canonica },
-    ) = (&reto.cuerpo, &soluciones[0].respuesta)
-    {
-        for (que, valores, abre) in respuestas_conocidas(huecos, combinaciones, canonica) {
-            probar(&que, Respuesta::Huecos { valores }, abre);
+    // Y cada respuesta conocida, buena o mala.
+    match (&reto.cuerpo, &soluciones[0].respuesta) {
+        (
+            Cuerpo::Hueco {
+                huecos,
+                combinaciones,
+                ..
+            },
+            Respuesta::Huecos { valores: canonica },
+        ) => {
+            for (que, valores, abre) in respuestas_conocidas(huecos, combinaciones, canonica) {
+                probar(&que, Respuesta::Huecos { valores }, abre);
+            }
         }
+        (Cuerpo::Arreglar { arreglos, .. }, Respuesta::Zonas { .. }) => {
+            for a in arreglos {
+                let valores = a.valor.clone();
+                let que = format!("[arreglar]: «{}»", valores.join("», «"));
+                probar(&que, Respuesta::Zonas { valores }, a.correcta);
+            }
+        }
+        (Cuerpo::EncontrarBug { arreglos, .. }, _) => {
+            for a in arreglos {
+                let respuesta = Respuesta::Bug {
+                    linea: a.valor.linea,
+                    arreglo: a.valor.texto.clone(),
+                };
+                let que = format!("[encontrar_bug]: «{}»", a.valor.texto.trim());
+                probar(&que, respuesta, a.correcta);
+            }
+        }
+        (
+            Cuerpo::CompletarMatch {
+                paleta,
+                combinaciones,
+                ..
+            },
+            _,
+        ) => {
+            for c in combinaciones {
+                let patrones: Vec<String> = c
+                    .valor
+                    .iter()
+                    .map(|p| paleta[usize::from(*p)].clone())
+                    .collect();
+                let que = format!("[completar_match]: «{}»", patrones.join("», «"));
+                probar(&que, Respuesta::Brazos { patrones }, c.correcta);
+            }
+        }
+        _ => {}
     }
 }
 

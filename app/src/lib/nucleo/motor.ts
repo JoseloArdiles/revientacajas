@@ -1,46 +1,86 @@
 // Envoltura del núcleo (plan maestro 6.5.2): carga el WASM y expone el `Motor`.
 // Los tipos vienen de Rust, generados por `tsify` en `generado/nucleo.d.ts`.
 import iniciar, { Motor, version_nucleo } from './generado/nucleo.js';
+import type { Accion, Resultado } from './generado/nucleo.js';
 import urlWasm from './generado/nucleo_bg.wasm?url';
 
 export type {
 	Accion,
+	AjustesDeJuego,
+	Asunto,
 	CajaEnJuego,
 	ClaseFicha,
 	Conector,
 	Disposicion,
 	ErrorPrestamo,
 	Evento,
+	Exploracion,
 	Explicacion,
 	Ficha,
 	GuionResuelto,
+	JugadaMaquina,
+	Lectura,
 	Nodo,
 	PasoGuion,
+	Perfil,
 	Pieza,
 	Respuesta,
 	Resultado,
 	Salida,
+	Seguridad,
 	Veredicto,
 	VistaCaja,
 	VistaCerradura,
 	VistaCuerpo,
+	VistaEstuche,
+	VistaExpediente,
+	VistaInsignia,
+	VistaLlave,
+	VistaLlavero,
+	VistaMaquina,
 	VistaPartida,
 	VistaReto,
-	VistaRueda
+	VistaRueda,
+	VistaTrastienda
 } from './generado/nucleo.js';
 export { Motor };
 
 let cargado: Promise<void> | undefined;
 
 /**
- * Carga el WASM una sola vez y devuelve un motor con una partida nueva.
+ * Carga el WASM una sola vez y devuelve un motor con la partida `guardada` (el texto que dio
+ * `motor.exportar()`) o, si no hay, con una nueva.
  *
  * `indice` es el texto de `indice.json` (ver `descargarContenido`). Sin él, el motor usa las cajas
  * de ejemplo que lleva el propio núcleo.
  */
-export async function cargarMotor(indice?: string): Promise<{ motor: Motor; version: string }> {
+export async function cargarMotor(
+	indice?: string,
+	guardada?: string
+): Promise<{ motor: Motor; version: string }> {
 	await cargarWasm();
-	return { motor: new Motor(indice, undefined, semillaNueva()), version: version_nucleo() };
+	return { motor: new Motor(indice, guardada, semillaNueva()), version: version_nucleo() };
+}
+
+/**
+ * Manda una acción al núcleo. Si le faltan distritos, los descarga antes: el repaso y el golpe del día
+ * mezclan ruedas de varios.
+ */
+export async function jugar(motor: Motor, accion: Accion): Promise<Resultado> {
+	for (;;) {
+		const falta = motor.falta_para(accion, minutosAhora());
+		if (!falta) return motor.despachar(accion, minutosAhora());
+		motor.cargar_distrito(await descargarContenido(falta));
+	}
+}
+
+/**
+ * Descarga las insignias y los cosméticos, si no están. No hacen falta para jugar: se piden cuando ya
+ * se ve la portada.
+ */
+export async function cargarColeccion(motor: Motor): Promise<void> {
+	const ruta = motor.coleccion_por_cargar();
+	if (ruta) motor.cargar_coleccion(await descargarContenido(ruta));
 }
 
 /**

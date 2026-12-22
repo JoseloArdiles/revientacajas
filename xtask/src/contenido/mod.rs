@@ -15,6 +15,7 @@
 
 pub mod catalogos;
 pub mod codigo;
+pub mod coleccion;
 pub mod compilar;
 pub mod correccion;
 pub mod distrito;

@@ -151,17 +151,17 @@ fn error(
     culpable: &Casillero,
     piezas: Vec<Id>,
 ) -> Option<ErrorPrestamo> {
-    let mut relacionadas: Vec<u16> = relacionadas
-        .iter()
-        .copied()
-        .filter(|&l| l != linea)
-        .collect();
-    relacionadas.sort_unstable();
-    relacionadas.dedup();
+    // En orden y sin repetir. Con `sort`, estas tres líneas pesarían 2 KB en el WASM.
+    let mut en_orden: Vec<u16> = Vec::new();
+    for &otra in relacionadas.iter().filter(|&&l| l != linea) {
+        if let Err(sitio) = en_orden.binary_search(&otra) {
+            en_orden.insert(sitio, otra);
+        }
+    }
     Some(ErrorPrestamo {
         codigo: codigo.into(),
         linea,
-        relacionadas,
+        relacionadas: en_orden,
         mensaje,
         culpable: Some(culpable.id.clone()),
         piezas_relacionadas: piezas,

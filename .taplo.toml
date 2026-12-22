@@ -48,3 +48,24 @@ include = ["contenido/libro.toml", "xtask/tests/mal-etiquetados/libro.toml"]
 
 [rule.schema]
 path = "contenido/esquema/libro.schema.json"
+
+[[rule]]
+name = "logros"
+include = ["contenido/logros.toml"]
+
+[rule.schema]
+path = "contenido/esquema/logros.schema.json"
+
+[[rule]]
+name = "cosmeticos"
+include = ["contenido/cosmeticos.toml"]
+
+[rule.schema]
+path = "contenido/esquema/cosmeticos.schema.json"
+
+[[rule]]
+name = "renombres"
+include = ["contenido/renombres.toml"]
+
+[rule.schema]
+path = "contenido/esquema/renombres.schema.json"

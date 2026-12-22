@@ -6,6 +6,7 @@ import { expect, test } from '@playwright/test';
 import {
 	initSync,
 	Motor,
+	type Nivel,
 	type Respuesta,
 	type VistaCuerpo
 } from '../../src/lib/nucleo/generado/nucleo.js';
@@ -30,6 +31,14 @@ const indice = JSON.stringify({
 	]
 });
 const caja = '00-estacion-del-norte/taquilla';
+
+/** Lo que se mira aquí de un reto compilado. */
+interface Reto {
+	id: string;
+	nivel: Nivel;
+	conceptos: string[];
+	cuerpo: object;
+}
 
 test.beforeAll(() => {
 	initSync({ module: readFileSync(wasm) });
@@ -105,6 +114,69 @@ test('el contenido del juego se carga distrito a distrito', () => {
 	}
 	expect(motor.guiones()).toEqual(['G05-mover-string', 'G06-dos-pases-de-obra']);
 	expect(motor.guion('G05-mover-string', 320).id).toBe('G05-mover-string');
+});
+
+// Los distritos se descargan cuando hacen falta: el motor dice cuál, y con él la caja ya se puede jugar.
+test('dice qué falta por descargar antes de una acción', () => {
+	const contenido = new URL('../../static/contenido/', import.meta.url);
+	const texto = (ruta: string) => readFileSync(new URL(ruta, contenido), 'utf8');
+	const real = JSON.parse(texto('indice.json')) as {
+		cajas: object[];
+		distritos: { parada: number; tras?: number[]; archivos: { ruta: string }[] }[];
+	};
+	const puerto = real.distritos.find((d) => d.parada === 5)!;
+	const [archivo] = puerto.archivos;
+	const reto = (JSON.parse(texto(archivo!.ruta)) as { retos: Reto[] }).retos.find(
+		(r) => 'Compila' in r.cuerpo
+	)!;
+	// Una hucha con ese reto, en una parada abierta desde el principio.
+	delete puerto.tras;
+	const hucha = '05-el-puerto/hucha-de-prueba';
+	real.cajas.push({
+		id: hucha,
+		parada: 5,
+		nombre: 'La hucha de la prueba',
+		clase: 'Hucha',
+		ranuras: [{ concepto: reto.conceptos[0], nivel: reto.nivel, variantes: [reto.id] }]
+	});
+
+	const motor = new Motor(JSON.stringify(real), undefined, SEMILLA);
+	const empezar = { tipo: 'EmpezarCaja', parada: 5, caja: hucha } as const;
+	expect(motor.falta_para(empezar, 600)).toBe(archivo!.ruta);
+	motor.cargar_distrito(texto(archivo!.ruta));
+	expect(motor.falta_para(empezar, 600)).toBeUndefined();
+	const { vista } = motor.despachar(empezar, 600);
+	expect(vista.en_juego?.cerradura).toMatchObject({ tipo: 'Ruedas', reto: { id: reto.id } });
+});
+
+test('las insignias y los cosméticos llegan aparte, y cada pantalla pide lo suyo', () => {
+	const contenido = new URL('../../static/contenido/', import.meta.url);
+	const texto = (ruta: string) => readFileSync(new URL(ruta, contenido), 'utf8');
+	const motor = new Motor(texto('indice.json'), undefined, SEMILLA);
+	expect(motor.estuche()).toEqual([]);
+	const ruta = motor.coleccion_por_cargar();
+	expect(ruta).toMatch(/^coleccion\.\w+\.json$/);
+	motor.cargar_coleccion(texto(ruta!));
+	expect(motor.coleccion_por_cargar()).toBeUndefined();
+	expect(() => motor.cargar_coleccion('{"version":1')).toThrow(/contenido/);
+
+	motor.despachar({ tipo: 'Entrar' }, 600);
+	expect(motor.estuche().length).toBeGreaterThan(100);
+	const trastienda = motor.trastienda();
+	expect(trastienda.monedas).toBe(motor.vista().monedas);
+	const deSerie = trastienda.cosmeticos.filter((c) => c.cosmetico.de_serie);
+	expect(deSerie.length).toBeGreaterThan(0);
+	expect(deSerie.every((c) => c.tuyo)).toBe(true);
+	expect(motor.llavero().every((llave) => llave.talla === 'en_bruto')).toBe(true);
+	expect(motor.expediente()).toMatchObject({ llaves_talladas: 0, ruedas_jugadas: 0 });
+
+	// Los ajustes viajan enteros en los dos sentidos.
+	const { ajustes } = motor.vista();
+	motor.despachar(
+		{ tipo: 'CambiarAjustesDeJuego', ajustes: { ...ajustes, limite_repaso: 5 } },
+		600
+	);
+	expect(motor.vista().ajustes).toEqual({ ...ajustes, limite_repaso: 5 });
 });
 
 test('un contenido estropeado o de otra versión se dice en español', () => {

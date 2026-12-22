@@ -1,6 +1,8 @@
 //! Fase 13 (6.6.9 y 6.8.2): el JSON que viaja a la web, en `app/static/contenido/`.
 //!
 //! - `indice.json`: distritos, cajas, conceptos y secciones del Libro. Se descarga al abrir el juego.
+//! - `coleccion.<huella>.json`: las insignias y los cosméticos. Se descarga después: para jugar no hace
+//!   falta.
 //! - `distritos/<distrito>.<huella>.json`: sus retos, los malentendidos que citan y los guiones de
 //!   sus láminas. El Archivo Municipal se parte por salas. La huella cambia con el contenido, así que
 //!   el navegador nunca usa una copia vieja.
@@ -31,6 +33,12 @@ use crate::peso::{con_brotli, kb};
 /// Presupuestos del canon (d.17), comprimido con brotli.
 const MAXIMO_INDICE: u64 = 20 * 1024;
 const MAXIMO_DISTRITO: u64 = 40 * 1024;
+/// Las insignias y los cosméticos. No está en el canon: hoy son 8 KB, y faltan casi todos los textos de
+/// ambiente.
+const MAXIMO_COLECCION: u64 = 16 * 1024;
+
+/// La etiqueta de los retos con un comportamiento que sorprende: uno sale en cada golpe del día.
+const ETIQUETA_RAREZA: &str = "rareza";
 
 /// Qué contenido sale (7.8.1).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -92,6 +100,9 @@ pub fn generar(
                 en: s.en.clone(),
             })
             .collect(),
+        rarezas: Vec::new(),
+        coleccion: None,
+        renombres: contenido.coleccion.renombres(),
     };
     let mut de_distritos = Vec::new();
     for distrito in &contenido.distritos {
@@ -147,6 +158,7 @@ pub fn generar(
         }
         if publicado {
             indice.cajas.extend(cajas(distrito));
+            indice.rarezas.extend(rarezas(distrito, perfil));
         }
         indice.distritos.push(Distrito {
             id: f.id.clone(),
@@ -165,6 +177,25 @@ pub fn generar(
         });
     }
 
+    let mut sueltos = Vec::new();
+    if !contenido.coleccion.vacia() {
+        let (texto, brotli) = a_json(&contenido.coleccion.compilar())?;
+        if brotli > MAXIMO_COLECCION {
+            problemas.error(
+                &contenido.coleccion.logros.ruta,
+                "",
+                pesa_de_mas("coleccion", brotli, MAXIMO_COLECCION),
+            );
+        }
+        let ruta = format!("coleccion.{}.json", huella(&texto));
+        indice.coleccion = Some(ruta.clone());
+        sueltos.push(ArchivoJson {
+            ruta,
+            texto,
+            brotli,
+        });
+    }
+
     let (texto, brotli) = a_json(&indice)?;
     if brotli > MAXIMO_INDICE {
         problemas.error(
@@ -178,6 +209,7 @@ pub fn generar(
         texto,
         brotli,
     }];
+    todos.extend(sueltos);
     todos.extend(de_distritos);
     comprobar(&todos)?;
     Ok(todos)
@@ -188,12 +220,12 @@ pub fn escribir(archivos: &[ArchivoJson], destino: &Path) -> Result<(), String> 
     let carpeta = destino.join("distritos");
     std::fs::create_dir_all(&carpeta)
         .map_err(|e| format!("no se pudo crear {}: {e}", carpeta.display()))?;
-    for entrada in std::fs::read_dir(&carpeta)
-        .map_err(|e| e.to_string())?
-        .flatten()
-    {
-        if entrada.path().extension().is_some_and(|e| e == "json") {
-            let _ = std::fs::remove_file(entrada.path());
+    for carpeta in [destino, &carpeta] {
+        let entradas = std::fs::read_dir(carpeta).map_err(|e| e.to_string())?;
+        for entrada in entradas.flatten() {
+            if entrada.path().extension().is_some_and(|e| e == "json") {
+                let _ = std::fs::remove_file(entrada.path());
+            }
         }
     }
     for archivo in archivos {
@@ -205,12 +237,16 @@ pub fn escribir(archivos: &[ArchivoJson], destino: &Path) -> Result<(), String> 
 
 /// Lo lee todo como lo leerá la web.
 fn comprobar(archivos: &[ArchivoJson]) -> Result<(), String> {
-    let (indice, distritos) = archivos.split_first().ok_or("no hay índice")?;
+    let (indice, demas) = archivos.split_first().ok_or("no hay índice")?;
     let mut catalogo = Catalogo::desde_json(&indice.texto).map_err(|e| e.to_string())?;
-    for archivo in distritos {
-        catalogo
-            .cargar_json::<Guion>(&archivo.texto)
-            .map_err(|e| format!("{}: {e}", archivo.ruta))?;
+    let coleccion = catalogo.indice().coleccion.clone();
+    for archivo in demas {
+        let leido = if coleccion.as_ref() == Some(&archivo.ruta) {
+            catalogo.cargar_coleccion(&archivo.texto)
+        } else {
+            catalogo.cargar_json::<Guion>(&archivo.texto).map(drop)
+        };
+        leido.map_err(|e| format!("{}: {e}", archivo.ruta))?;
     }
     Ok(())
 }
@@ -291,6 +327,16 @@ fn retos_de(distrito: &leer::Distrito, sala: Option<Sala>, perfil: Perfil) -> Ve
         .collect()
 }
 
+/// Los retos de un distrito con la etiqueta de las rarezas.
+fn rarezas(distrito: &leer::Distrito, perfil: Perfil) -> impl Iterator<Item = RetoId> {
+    distrito
+        .retos
+        .iter()
+        .filter(move |r| perfil.trae_reto(r))
+        .filter(|r| r.fuente.etiquetas.iter().any(|e| e == ETIQUETA_RAREZA))
+        .map(|r| RetoId(r.fuente.id.clone()))
+}
+
 /// Los malentendidos que citan esos retos, en el orden del catálogo.
 fn malentendidos(contenido: &Contenido, retos: &[&RetoLeido]) -> Vec<Malentendido> {
     let citados: BTreeSet<String> = retos
@@ -368,6 +414,12 @@ fn conceptos(contenido: &Contenido) -> Vec<Concepto> {
 // ---------------------------------------------------------------------------------------------
 // Las cajas
 // ---------------------------------------------------------------------------------------------
+
+/// Los identificadores de todas las cajas, también los de los distritos que aún no se publican.
+pub(super) fn ids_de_cajas(contenido: &Contenido) -> Vec<String> {
+    let todas = contenido.distritos.iter().flat_map(cajas);
+    todas.map(|caja| caja.id.0).collect()
+}
 
 /// Las cajas de un distrito en el orden en que se juegan. En el Archivo Municipal: las de la primera
 /// sala y la que la cierra, y después las de la segunda y la del distrito.

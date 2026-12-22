@@ -24,7 +24,7 @@ impl Juego {
 
     fn contestar(&mut self, bien: bool) -> Vec<Evento> {
         let accion = contestar(&self.catalogo, &self.partida, bien);
-        self.hacer(accion).eventos
+        de_la_cerradura(self.hacer(accion).eventos)
     }
 
     fn vista(&self) -> VistaPartida {
@@ -50,7 +50,12 @@ fn ruedas(vista: &VistaPartida) -> (Vec<VistaRueda>, Option<u8>, u8, u8) {
             alineadas,
             pilotos,
             ..
-        } => (ruedas.clone(), *rueda, *alineadas, *pilotos),
+        } => (
+            ruedas.clone(),
+            *rueda,
+            *alineadas,
+            pilotos.expect("la historia tiene alarmas"),
+        ),
         otra => panic!("no es una caja con ruedas: {otra:?}"),
     }
 }
@@ -85,7 +90,7 @@ fn el_prologo_se_juega_entero_y_cada_caja_abre_la_siguiente() {
     juego.hacer(empezar(TAQUILLA));
     assert_eq!(juego.accesos()[0], AMedias);
     let secreta = combinacion_secreta(&juego.partida);
-    let eventos = juego.hacer(probar(&secreta)).eventos;
+    let eventos = de_la_cerradura(juego.hacer(probar(&secreta)).eventos);
     assert!(matches!(eventos[0], Evento::CombinacionProbada { .. }));
     assert_eq!(
         eventos[1..],
@@ -174,7 +179,7 @@ fn no_lo_se_explica_y_aplaza_sin_encender_piloto() {
     juego.abrir_taquilla();
     juego.hacer(empezar(HUCHA_1));
     let reto = reto_en_juego(&juego.vista()).unwrap();
-    let eventos = juego.hacer(Accion::NoLoSe { reto }).eventos;
+    let eventos = de_la_cerradura(juego.hacer(Accion::NoLoSe { reto }).eventos);
     assert_eq!(veredicto(&eventos[0]), Veredicto::NoLoSe);
     assert_eq!(
         eventos[1..],
@@ -184,6 +189,15 @@ fn no_lo_se_explica_y_aplaza_sin_encender_piloto() {
         }]
     );
     assert_eq!(ruedas(&juego.vista()).3, 0);
+}
+
+fn responder(reto: &RetoId, respuesta: Respuesta) -> Accion {
+    Accion::Responder {
+        reto: reto.clone(),
+        respuesta,
+        seguridad: None,
+        tiempo_ms: 60_000,
+    }
 }
 
 /// Una hucha empezada con el reto que se pida en su primera rueda.
@@ -217,13 +231,7 @@ fn una_respuesta_desconocida_no_es_un_fallo_y_vuelve_la_misma_pregunta() {
     let respuesta = Respuesta::Huecos {
         valores: vec!["1 + 1".into()],
     };
-    let eventos = juego
-        .hacer(Accion::Responder {
-            reto: reto.clone(),
-            respuesta,
-            tiempo_ms: 1000,
-        })
-        .eventos;
+    let eventos = de_la_cerradura(juego.hacer(responder(&reto, respuesta)).eventos);
     assert_eq!(veredicto(&eventos[0]), Veredicto::Desconocida);
     assert_eq!(
         eventos[1..],
@@ -258,13 +266,7 @@ fn un_casi_no_enciende_piloto_y_vuelve_con_otra_pregunta() {
         motivo: 1 - motivo,
         linea,
     };
-    let eventos = juego
-        .hacer(Accion::Responder {
-            reto: reto.clone(),
-            respuesta,
-            tiempo_ms: 1000,
-        })
-        .eventos;
+    let eventos = de_la_cerradura(juego.hacer(responder(&reto, respuesta)).eventos);
     assert_eq!(veredicto(&eventos[0]), Veredicto::Casi);
     assert!(matches!(eventos[1..], [Evento::RuedaEnEspera { .. }]));
     assert_eq!(ruedas(&juego.vista()).3, 0);
@@ -344,7 +346,7 @@ fn se_puede_dejar_una_caja_a_medias_y_repetir_una_abierta() {
     // Repetir la taquilla y volver: la hucha sigue donde estaba.
     let repetida = juego.hacer(empezar(TAQUILLA)).vista.en_juego.unwrap();
     assert!(!repetida.abierta);
-    assert_eq!(repetida.caja.acceso, AccesoCaja::Abierta);
+    assert_eq!(repetida.caja.unwrap().acceso, AccesoCaja::Abierta);
     assert_eq!(juego.hacer(empezar(HUCHA_1)).vista, a_medias);
     // Pulsar otra vez en la caja que ya se tiene delante no cambia nada que guardar.
     assert!(!juego.hacer(empezar(HUCHA_1)).guardar);
@@ -414,16 +416,20 @@ fn el_perfil_y_la_dificultad_se_cambian_y_se_guardan() {
             panuelo: Panuelo::PanueloCardenillo,
         },
     });
-    juego.hacer(Accion::CambiarAjusteDeJuego {
-        ajuste: AjusteDeJuego::Dificultad {
-            valor: Dificultad::Aprendiz,
+    juego.hacer(Accion::CambiarAjustesDeJuego {
+        ajustes: AjustesDeJuego {
+            dificultad: Dificultad::Aprendiz,
+            limite_repaso: 99,
+            ..AjustesDeJuego::default()
         },
     });
     let cargada = Partida::cargar(&juego.partida.exportar(), &juego.catalogo).unwrap();
-    let vista = cargada.vista(&juego.catalogo);
+    let vista = cargada.partida.vista(&juego.catalogo);
     assert_eq!(vista.perfil.alias, "Reme");
     assert_eq!(vista.perfil.trato, Trato::Femenino);
-    assert_eq!(vista.dificultad, Dificultad::Aprendiz);
+    assert_eq!(vista.ajustes.dificultad, Dificultad::Aprendiz);
+    // Un número fuera de sus límites se arregla solo.
+    assert_eq!(vista.ajustes.limite_repaso, 15);
 }
 
 #[test]
@@ -437,8 +443,9 @@ fn el_dia_empieza_a_las_cuatro_y_nunca_retrocede() {
             .partida
             .despachar(&juego.catalogo, accion, ahora)
             .unwrap();
-        let json: serde_json::Value = serde_json::from_str(&juego.partida.exportar()).unwrap();
-        json["reloj"]["dia_actual"].as_u64().unwrap()
+        guardada(&juego.partida)["reloj"]["dia_actual"]
+            .as_u64()
+            .unwrap()
     };
     const DIA: u32 = 24 * 60;
     assert_eq!(dia_tras(3 * DIA + 90), 2); // la 1:30 cuenta como la noche anterior
@@ -451,13 +458,13 @@ fn una_partida_danada_o_de_otra_version_no_se_carga() {
     let mut juego = Juego::nuevo(11);
     juego.abrir_taquilla();
     juego.hacer(empezar(HUCHA_1));
-    let buena: serde_json::Value = serde_json::from_str(&juego.partida.exportar()).unwrap();
+    let buena = guardada(&juego.partida);
     let cargar = |estropear: &dyn Fn(&mut serde_json::Value)| {
         let mut json = buena.clone();
         estropear(&mut json);
         Partida::cargar(&json.to_string(), &juego.catalogo)
     };
-    assert_eq!(cargar(&|_| {}).unwrap(), juego.partida);
+    assert_eq!(cargar(&|_| {}).unwrap().partida, juego.partida);
 
     // De una versión más nueva: ni se intenta leer el resto.
     let nueva = Partida::cargar(r#"{"version":2,"lo_que_sea":true}"#, &juego.catalogo);
@@ -466,12 +473,12 @@ fn una_partida_danada_o_de_otra_version_no_se_carga() {
     let danadas: [&dyn Fn(&mut serde_json::Value); 8] = [
         &|j| j["version"] = 0.into(),
         &|j| j["perfil"] = "nadie".into(),
-        &|j| j["caja_en_juego"] = "J00".into(),
-        &|j| j["cajas"]["no-existe"] = j["cajas"][HUCHA_1].clone(),
-        &|j| j["cajas"][TAQUILLA] = j["cajas"][HUCHA_1].clone(),
-        &|j| j["cajas"][TAQUILLA]["combinacion"] = serde_json::json!([1, 2]),
-        &|j| j["cajas"][HUCHA_1]["cola"] = serde_json::json!([0, 1, 2, 9]),
-        &|j| j["cajas"][HUCHA_1]["pilotos"] = 4.into(),
+        &|j| j["en_juego"]["caja"] = "J00".into(),
+        &|j| j["economia"]["monedas"] = (-5).into(),
+        &|j| j["cajas"][TAQUILLA]["taquilla"]["combinacion"] = serde_json::json!([1, 2]),
+        &|j| j["cajas"][HUCHA_1]["ruedas"]["cola"] = serde_json::json!([0, 1, 2, 9]),
+        &|j| j["cajas"][HUCHA_1]["ruedas"]["pilotos"] = 4.into(),
+        &|j| j["rng"] = "azar".into(),
     ];
     for (caso, estropear) in danadas.into_iter().enumerate() {
         assert!(
@@ -479,4 +486,24 @@ fn una_partida_danada_o_de_otra_version_no_se_carga() {
             "el caso {caso} se ha cargado"
         );
     }
+}
+
+/// Entre una versión y otra puede desaparecer una caja o cambiar por dentro: se aparta esa, y lo demás
+/// sigue donde estaba.
+#[test]
+fn una_caja_que_ya_no_encaja_se_aparta_y_el_resto_sigue() {
+    let mut juego = Juego::nuevo(12);
+    juego.abrir_taquilla();
+    juego.hacer(empezar(HUCHA_1));
+    let mut json = guardada(&juego.partida);
+    // Lo que se guardó de una pregunta que ya no existe.
+    let rueda = &mut json["cajas"][HUCHA_1]["ruedas"]["ruedas"][2];
+    rueda["variante"] = "R00.999".into();
+    rueda["vistas"] = serde_json::json!(["R00.999"]);
+    let cargada = Partida::cargar(&json.to_string(), &juego.catalogo).unwrap();
+    assert_eq!(cargada.apartadas, [CajaId(HUCHA_1.into())]);
+    let vista = cargada.partida.vista(&juego.catalogo);
+    assert_eq!(vista.en_juego, None);
+    assert_eq!(vista.cajas[0].acceso, AccesoCaja::Abierta);
+    assert_eq!(vista.cajas[1].acceso, AccesoCaja::Disponible);
 }

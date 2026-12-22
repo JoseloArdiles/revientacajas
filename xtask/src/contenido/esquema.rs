@@ -13,6 +13,7 @@ use schemars::generate::SchemaSettings;
 use serde_json::{Map, Value, json};
 
 use super::catalogos::{ConceptosFuente, LibroFuente, MalentendidosFuente};
+use super::coleccion::{CosmeticosFuente, LogrosFuente, RenombresFuente};
 use super::distrito::DistritoFuente;
 use super::fuente::{RetoFuente, TipoReto};
 
@@ -33,7 +34,7 @@ pub fn esquema_reto() -> Value {
 }
 
 /// Todos los esquemas, con el nombre de su archivo en `contenido/esquema/`.
-pub fn todos() -> [(&'static str, Value); 5] {
+pub fn todos() -> [(&'static str, Value); 8] {
     [
         ("reto.schema.json", esquema_reto()),
         ("distrito.schema.json", generar::<DistritoFuente>()),
@@ -43,6 +44,9 @@ pub fn todos() -> [(&'static str, Value); 5] {
             generar::<MalentendidosFuente>(),
         ),
         ("libro.schema.json", generar::<LibroFuente>()),
+        ("logros.schema.json", generar::<LogrosFuente>()),
+        ("cosmeticos.schema.json", generar::<CosmeticosFuente>()),
+        ("renombres.schema.json", generar::<RenombresFuente>()),
     ]
 }
 

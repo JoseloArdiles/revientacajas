@@ -28,3 +28,7 @@ memoria = { path = "../crates/memoria" }
 taller = { path = "../crates/taller" }
 # Carpeta temporal para compilar en nativo (la misma versión que usa el taller).
 tempfile = "3.27.0"
+
+[dev-dependencies]
+# Leer en las pruebas el JSON que se escribe, como lo hace la web.
+json = { path = "../crates/json" }

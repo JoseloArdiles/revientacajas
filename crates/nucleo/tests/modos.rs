@@ -1,0 +1,784 @@
+//! Lo que hay fuera de la historia: el repaso, el golpe del día, la práctica y las pruebas de acceso
+//! (canon d.10), las insignias, el mercado, el taller y la partida guardada.
+
+mod comun;
+
+use comun::ciudad::*;
+use comun::*;
+use nucleo::contenido::*;
+use nucleo::*;
+
+const REPASO: Asunto = Asunto::Repaso {
+    filtro: FiltroRepaso::Todo,
+};
+
+fn empezar_ronda(asunto: Asunto) -> Accion {
+    Accion::EmpezarRonda { asunto }
+}
+
+fn no_se_puede(ciudad: &mut Ciudad, asunto: Asunto) -> bool {
+    let error = ciudad.error(empezar_ronda(asunto));
+    matches!(error, ErrorNucleo::NoPermitido(_))
+}
+
+/// La parada 1 terminada y varias llaves que piden repaso.
+fn con_llaves(semilla: u64) -> Ciudad {
+    let mut ciudad = Ciudad::nueva(semilla);
+    ciudad.terminar(&[1, 2]);
+    ciudad.poner_llave("C01.1", 3, -1, false);
+    ciudad.poner_llave("C01.2", 1, -2, false);
+    ciudad.poner_llave("C02.1", 2, -4, false);
+    ciudad.poner_llave("C02.2", 4, 9, true);
+    ciudad.hacer(Accion::Entrar);
+    ciudad
+}
+
+// ---------------------------------------------------------------------------------------------
+// El repaso
+// ---------------------------------------------------------------------------------------------
+
+#[test]
+fn el_trabajito_de_la_noche_repasa_lo_que_toca_y_paga_una_vez_al_dia() {
+    let mut ciudad = con_llaves(1);
+    ciudad.ajustar(|a| a.repaso_nuevas = false);
+    let hoy = ciudad.vista().hoy;
+    assert_eq!((hoy.llaves_por_repasar, hoy.llaves_del_repaso), (3, 3));
+    assert_eq!(hoy.minutos_del_repaso, 4);
+
+    ciudad.ronda(REPASO);
+    let cerradura = ciudad.cerradura();
+    assert_eq!((cerradura.pilotos, cerradura.silenciador), (None, None));
+    // Primero la de la caja más baja; las de una misma parada, separadas.
+    assert_eq!(cerradura.llaves, ["C01.2", "C02.1", "C01.1"].map(llave));
+    let eventos = ciudad.contestar(true);
+    assert!(hay!(
+        eventos,
+        Evento::BotinCobrado {
+            monedas: 8,
+            prima: 0
+        }
+    ));
+    // Fallar no enciende nada: la rueda vuelve y ya está.
+    assert!(!hay!(
+        ciudad.contestar(false),
+        Evento::PilotoEncendido { .. }
+    ));
+    let eventos = ciudad.acertar_todo();
+    let terminada = Evento::RondaTerminada {
+        aciertos: 2,
+        total: 3,
+    };
+    assert!(eventos.contains(&terminada));
+    let premio = Evento::OficioSube {
+        puntos: 30,
+        motivo: MotivoOficio::TrabajitoDeLaNoche,
+    };
+    assert!(eventos.contains(&premio));
+    // 8, 8 y 3 (el 40 %), y 20 al terminar.
+    assert_eq!(ciudad.vista().monedas, 60 + 8 + 8 + 3 + 20);
+    // La fallada se queda para hoy mismo; las otras dos, no.
+    assert_eq!(ciudad.vista().hoy.llaves_por_repasar, 0);
+    assert!(no_se_puede(&mut ciudad, REPASO));
+}
+
+#[test]
+fn el_repaso_se_filtra_y_nunca_pasa_del_limite() {
+    let mut ciudad = con_llaves(2);
+    ciudad.ronda(Asunto::Repaso {
+        filtro: FiltroRepaso::Parada { parada: DOS },
+    });
+    assert_eq!(ciudad.cerradura().llaves, [llave("C02.1")]);
+    ciudad.ronda(Asunto::Repaso {
+        filtro: FiltroRepaso::Llave {
+            concepto: llave("C01.1"),
+        },
+    });
+    assert_eq!(ciudad.cerradura().llaves, [llave("C01.1")]);
+    // Con sitio de sobra se añaden dos de la parada en curso, si ya se han visto.
+    ciudad.poner_llave("C06.1", 1, 3, false);
+    ciudad.ronda(REPASO);
+    assert_eq!(ciudad.cerradura().llaves.len(), 4);
+    assert!(ciudad.cerradura().llaves.contains(&llave("C06.1")));
+}
+
+#[test]
+fn repasar_puede_pedir_varios_distritos() {
+    let (indice, archivos) = ciudad_por_partes(|_| {});
+    let mut sin_cargar = Catalogo::nuevo(indice).unwrap();
+    let mut partida = con_llaves(3).partida;
+    let ahora = 100 * 24 * 60 + 600;
+    let mut pedidos = Vec::new();
+    while let Some(archivo) = partida.falta_para(&sin_cargar, empezar_ronda(REPASO), ahora) {
+        let suyo = archivos.iter().find(|a| a.distrito == archivo).unwrap();
+        sin_cargar.cargar(suyo.clone()).unwrap();
+        pedidos.push(archivo);
+    }
+    pedidos.sort();
+    assert_eq!(pedidos, ["01-descampado", "02-metro"]);
+    partida
+        .despachar(&sin_cargar, empezar_ronda(REPASO), ahora)
+        .unwrap();
+}
+
+#[test]
+fn tras_mas_de_una_semana_sin_jugar_hay_una_puesta_al_dia() {
+    let mut ciudad = con_llaves(4);
+    ciudad.hacer(Accion::Dejar);
+    assert!(no_se_puede(&mut ciudad, Asunto::PuestaAlDia));
+    ciudad.pasar_dias(9);
+    // Abrir el juego y cerrarlo no cuenta como jugar.
+    ciudad.hacer(Accion::Entrar);
+    ciudad.pasar_dias(1);
+    ciudad.hacer(Accion::Entrar);
+    assert_eq!(ciudad.vista().hoy.ausencia, Some(10));
+    ciudad.ronda(Asunto::PuestaAlDia);
+    // La más oxidada va primero.
+    assert_eq!(ciudad.cerradura().llaves[0], llave("C02.1"));
+    ciudad.acertar_todo();
+    assert_eq!(ciudad.vista().hoy.ausencia, None);
+    // Y nada se ha perdido por no venir: solo tenían óxido.
+    assert!(no_se_puede(&mut ciudad, Asunto::PuestaAlDia));
+}
+
+// ---------------------------------------------------------------------------------------------
+// El golpe del día
+// ---------------------------------------------------------------------------------------------
+
+#[test]
+fn el_golpe_del_dia_se_abre_con_la_parada_1_y_es_uno_al_dia() {
+    let mut ciudad = Ciudad::nueva(5);
+    assert_eq!(ciudad.vista().hoy.golpe_del_dia, EstadoGolpe::Cerrado);
+    assert!(no_se_puede(&mut ciudad, Asunto::GolpeDelDia));
+
+    let mut ciudad = con_llaves(5);
+    ciudad.poner_llave("C06.1", 1, 1, false);
+    ciudad.poner_llave("C06.2", 1, 1, false);
+    assert_eq!(ciudad.vista().hoy.golpe_del_dia, EstadoGolpe::Disponible);
+    ciudad.ronda(Asunto::GolpeDelDia);
+    assert_eq!(ciudad.cerradura().ruedas.len(), 5);
+    // Tiene pilotos, pero ninguna bolsa que se caiga.
+    for n in 1..=3 {
+        let eventos = ciudad.contestar(false);
+        assert!(eventos.contains(&Evento::PilotoEncendido { pilotos: n }));
+        assert!(!hay!(eventos, Evento::AlarmaGeneral { .. }));
+    }
+    let eventos = ciudad.acertar_todo();
+    assert!(hay!(eventos, Evento::SelloPegado { .. }));
+    assert!(hay!(eventos, Evento::BotinCobrado { monedas: 30, .. }));
+    assert_eq!(ciudad.vista().hoy.golpe_del_dia, EstadoGolpe::Hecho);
+    assert!(no_se_puede(&mut ciudad, Asunto::GolpeDelDia));
+    ciudad.pasar_dias(1);
+    ciudad.hacer(Accion::Entrar);
+    assert_eq!(ciudad.vista().hoy.golpe_del_dia, EstadoGolpe::Disponible);
+}
+
+/// El mismo día y la misma partida dan el mismo golpe, se haya jugado antes a lo que se haya jugado.
+#[test]
+fn el_golpe_del_dia_sale_de_la_fecha() {
+    let golpe = |antes: bool, dias: u32| {
+        let mut ciudad = con_llaves(6);
+        ciudad.pasar_dias(dias);
+        if antes {
+            // Gasta azar sin tocar ninguna llave.
+            ciudad.empezar("06/hucha");
+        }
+        ciudad.ronda(Asunto::GolpeDelDia);
+        guardada(&ciudad.partida)["rondas"]["golpe_del_dia"]["ruedas"].clone()
+    };
+    assert_eq!(golpe(false, 0), golpe(true, 0));
+    assert_ne!(golpe(false, 0), golpe(false, 1));
+}
+
+#[test]
+fn la_rareza_del_escribano_remata_el_golpe() {
+    let (mut indice, archivos) = ciudad_por_partes(|_| {});
+    let rareza = indice.cajas[1].ranuras[3].variantes[2].clone();
+    indice.rarezas = vec![rareza.clone()];
+    let mut catalogo = Catalogo::nuevo(indice).unwrap();
+    for archivo in archivos {
+        catalogo.cargar(archivo).unwrap();
+    }
+    let mut ciudad = con_llaves(7);
+    ciudad.catalogo = catalogo;
+    ciudad.ronda(Asunto::GolpeDelDia);
+    let json = guardada(&ciudad.partida);
+    let ruedas = json["rondas"]["golpe_del_dia"]["ruedas"]["ruedas"]
+        .as_array()
+        .unwrap();
+    assert_eq!(ruedas.last().unwrap()["variante"], rareza.0);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Practicar, y contra el reloj
+// ---------------------------------------------------------------------------------------------
+
+#[test]
+fn la_mesa_de_trabajo_no_tiene_fin_ni_botin_ni_engana_al_calendario() {
+    let mut ciudad = con_llaves(8);
+    let practica = |id| Asunto::Practica {
+        concepto: llave(id),
+    };
+    assert!(no_se_puede(&mut ciudad, practica("C06.1")));
+    ciudad.ronda(practica("C02.2"));
+    let antes = ciudad.guardado_de("C02.2");
+    let monedas = ciudad.vista().monedas;
+    let mut preguntas = Vec::new();
+    for _ in 0..6 {
+        preguntas.push(ciudad.reto().id.clone());
+        assert!(!hay!(ciudad.contestar(true), Evento::BotinCobrado { .. }));
+    }
+    // Seis seguidas y ninguna repetida.
+    preguntas.sort();
+    preguntas.dedup();
+    assert_eq!(preguntas.len(), 6);
+    let ahora = ciudad.guardado_de("C02.2");
+    assert_eq!(ahora["caja"], antes["caja"]);
+    assert_eq!(ahora["proximo_repaso"], antes["proximo_repaso"]);
+    // Las pistas son gratis.
+    assert_eq!(
+        ciudad.cerradura().tuerto.unwrap().siguiente.unwrap().coste,
+        0
+    );
+    ciudad.contestar(false);
+    let eventos = ciudad.hacer(Accion::Dejar);
+    assert_eq!(
+        eventos,
+        [Evento::RondaTerminada {
+            aciertos: 6,
+            total: 6
+        }]
+    );
+    assert_eq!(ciudad.vista().en_juego, None);
+    assert_eq!(ciudad.vista().monedas, monedas);
+}
+
+#[test]
+fn la_ronda_del_sereno_esta_apagada_y_pide_diez_llaves_pulidas() {
+    let mut ciudad = con_llaves(9);
+    assert_eq!(ciudad.vista().hoy.contrarreloj, None);
+    assert!(no_se_puede(&mut ciudad, Asunto::Contrarreloj));
+    ciudad.ajustar(|a| {
+        a.contrarreloj = true;
+        a.contrarreloj_tiempo = TiempoContrarreloj::Justo;
+    });
+    let faltan = |ciudad: &Ciudad| ciudad.vista().hoy.contrarreloj.unwrap().llaves_que_faltan;
+    assert_eq!(faltan(&ciudad), 9);
+    assert!(no_se_puede(&mut ciudad, Asunto::Contrarreloj));
+
+    for id in ["C01.1", "C01.2", "C02.1", "C02.2", "C06.1", "C06.2"] {
+        ciudad.poner_llave(id, 4, 5, true);
+    }
+    // En esta ciudad no hay diez llaves: las que faltan son de otra parte.
+    for n in 0..4 {
+        ciudad.poner_llave(&format!("C20.{n}"), 4, 5, true);
+    }
+    assert_eq!(faltan(&ciudad), 0);
+    ciudad.ronda(Asunto::Contrarreloj);
+    let cerradura = ciudad.cerradura();
+    assert_eq!(cerradura.ruedas.len(), 10);
+    assert!(cerradura.tuerto.is_none() && !cerradura.turno.seguridad);
+    // 30 segundos las de opción múltiple y 45 las de predecir la salida.
+    assert!([30_000, 45_000].contains(&cerradura.tiempo_ms.unwrap()));
+
+    // Una bien, una tarde y una mal: cada rueda sale una sola vez.
+    let accion = ciudad.responder(true, None, 10_000);
+    ciudad.hacer(accion);
+    let accion = ciudad.responder(true, None, 50_000);
+    assert!(!hay!(ciudad.hacer(accion), Evento::RuedaAlineada { .. }));
+    let accion = ciudad.responder(false, None, 10_000);
+    ciudad.hacer(accion);
+    assert_eq!(ciudad.cerradura().ruedas[2], VistaRueda::Fallada);
+    loop {
+        let accion = ciudad.responder(true, None, 10_000);
+        let eventos = ciudad.hacer(accion);
+        if hay!(
+            eventos,
+            Evento::RondaTerminada {
+                aciertos: 8,
+                total: 10
+            }
+        ) {
+            break;
+        }
+    }
+    let marcas = ciudad.vista().hoy.contrarreloj.unwrap().marcas;
+    assert_eq!((marcas.len(), marcas[0].aciertos), (1, 8));
+    // Ni dinero, ni oficio, ni cambios en las cajas.
+    assert_eq!(ciudad.vista().monedas, 60);
+    assert_eq!(ciudad.guardado_de("C01.1")["caja"], 4);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Pruebas de acceso, exámenes y la revisión del Jefe
+// ---------------------------------------------------------------------------------------------
+
+/// Juega una ronda entera fallando `fallos` ruedas.
+fn examinarse(ciudad: &mut Ciudad, asunto: Asunto, fallos: usize) -> Vec<Evento> {
+    ciudad.ronda(asunto);
+    let ruedas = ciudad.cerradura().ruedas.len();
+    let mut todos = Vec::new();
+    for n in 0..ruedas {
+        todos.extend(ciudad.contestar(n >= fallos));
+    }
+    assert!(ciudad.vista().en_juego.unwrap().abierta);
+    todos
+}
+
+#[test]
+fn la_prueba_de_acceso_convalida_la_parada_y_se_intenta_una_vez_al_dia() {
+    let prueba = || Asunto::PruebaDeAcceso { parada: UNO };
+    let mut ciudad = Ciudad::nueva(10);
+    assert!(ciudad.parada(UNO).prueba_de_acceso);
+    assert!(!ciudad.parada(DOS).prueba_de_acceso);
+    let eventos = examinarse(&mut ciudad, prueba(), 2);
+    assert!(!hay!(eventos, Evento::AccesoAprobado { .. }));
+    // No cuesta nada: ni las llaves se enteran.
+    assert_eq!(ciudad.guardado_de("C01.1"), serde_json::Value::Null);
+    assert!(no_se_puede(&mut ciudad, prueba()));
+
+    ciudad.pasar_dias(1);
+    let eventos = examinarse(&mut ciudad, prueba(), 1);
+    assert!(eventos.contains(&Evento::AccesoAprobado { parada: UNO }));
+    assert!(eventos.contains(&Evento::ParadaAbierta { parada: DOS }));
+    assert_eq!(ciudad.parada(UNO).estado, EstadoParada::Convalidada);
+    assert_eq!(ciudad.guardado_de("C01.1")["caja"], 2);
+    // Se puede ir directo a la caja del distrito, que es la que retira el pestillo.
+    assert!(ciudad.abrir("01/J").contains(&Evento::PestilloRetirado {
+        parada: UNO,
+        dorado: false
+    }));
+}
+
+#[test]
+fn quien_va_sobrado_puede_ir_directo_a_la_caja_del_distrito() {
+    let examen = || Asunto::ExamenDeAcceso { parada: UNO };
+    let mut ciudad = Ciudad::nueva(11);
+    ciudad.abrir("01/hucha");
+    assert!(no_se_puede(&mut ciudad, examen()));
+    ciudad.abrir("01/fuerte");
+    assert!(ciudad.parada(UNO).examen_de_acceso);
+    let eventos = examinarse(&mut ciudad, examen(), 1);
+    assert!(eventos.contains(&Evento::AccesoAprobado { parada: UNO }));
+    ciudad.empezar("01/J");
+    // La que se ha saltado sigue ahí para quien la quiera.
+    ciudad.empezar("01/otra");
+
+    // Con algún fallo de más, no se ofrece.
+    let mut ciudad = Ciudad::nueva(11);
+    ciudad.empezar("01/hucha");
+    ciudad.contestar(false);
+    ciudad.acertar_todo();
+    ciudad.abrir("01/fuerte");
+    assert!(!ciudad.parada(UNO).examen_de_acceso);
+}
+
+#[test]
+fn el_jefe_propone_repasar_las_llaves_flojas_antes_de_la_caja_del_distrito() {
+    let mut ciudad = Ciudad::nueva(12);
+    for caja in ["01/hucha", "01/fuerte", "01/otra"] {
+        ciudad.abrir(caja);
+    }
+    assert!(!ciudad.parada(UNO).revision_del_jefe);
+    ciudad.poner_llave("C01.2", 1, 1, false);
+    assert!(ciudad.parada(UNO).revision_del_jefe);
+    ciudad.ronda(Asunto::Revision { parada: UNO });
+    let cerradura = ciudad.cerradura();
+    assert_eq!(cerradura.llaves, [llave("C01.2"), llave("C01.2")]);
+    assert_eq!(cerradura.pilotos, None);
+    let monedas = ciudad.vista().monedas;
+    ciudad.acertar_todo();
+    assert_eq!(ciudad.vista().monedas, monedas);
+    // Es una propuesta: la caja del distrito nunca ha estado cerrada.
+    ciudad.empezar("01/J");
+}
+
+// ---------------------------------------------------------------------------------------------
+// Insignias y mercado
+// ---------------------------------------------------------------------------------------------
+
+const COLECCION: &str = r#"{
+    "version": 1,
+    "logros": [
+        {"id": "primer_clac", "nombre": "Primer clac", "descripcion": "Alinea una rueda",
+         "ambiente": "Clac.", "categoria": "distritos", "metal": "hierro", "titulo": "Quien empieza",
+         "recompensas": ["trofeo_clac"], "condiciones": [{"de": "ruedas_alineadas", "al_menos": 1}]},
+        {"id": "diez_ruedas", "nombre": "Diez", "descripcion": "Alinea diez", "categoria": "habitos",
+         "metal": "laton", "condiciones": [{"de": "ruedas_alineadas", "al_menos": 10}]},
+        {"id": "secreta", "nombre": "Shh", "descripcion": "Toca a Ferro 3 veces",
+         "categoria": "secretos", "metal": "hierro", "oculto": true,
+         "condiciones": [{"de": "toques_ferro_seguidos", "al_menos": 3}]},
+        {"id": "del_reloj", "nombre": "Reloj", "descripcion": "Haz una ronda", "del_contrarreloj": true,
+         "categoria": "habitos", "metal": "hierro",
+         "condiciones": [{"de": "rondas_del_sereno", "al_menos": 1}]},
+        {"id": "todas", "nombre": "Todas", "descripcion": "Consigue las demás",
+         "categoria": "coleccionismo", "metal": "pan_de_oro",
+         "condiciones": [{"de": "logros_que_faltan", "como_mucho": 0}]}
+    ],
+    "cosmeticos": [
+        {"id": "verde", "nombre": "Verde botella", "categoria": "esmalte_dial", "de_serie": true},
+        {"id": "granate", "nombre": "Granate", "categoria": "esmalte_dial", "precio": 50},
+        {"id": "cobalto", "nombre": "Cobalto", "categoria": "esmalte_dial", "precio": 10, "desde": 2},
+        {"id": "gorro", "nombre": "Gorro", "categoria": "ferro", "rango": 4},
+        {"id": "gafas", "nombre": "Gafas", "categoria": "ferro", "precio": 5},
+        {"id": "farolas", "nombre": "Farolas", "categoria": "obra", "precio": 8},
+        {"id": "panuelo_laton", "nombre": "Latón", "categoria": "panuelo", "de_serie": true},
+        {"id": "panuelo_granate", "nombre": "Granate", "categoria": "panuelo", "de_serie": true},
+        {"id": "panuelo_lunares", "nombre": "Lunares", "categoria": "panuelo", "precio": 5},
+        {"id": "trofeo_clac", "nombre": "La primera", "categoria": "trofeo"}
+    ]
+}"#;
+
+fn conseguidas(eventos: &[Evento]) -> Vec<&str> {
+    let ids = eventos.iter().filter_map(|e| match e {
+        Evento::InsigniaConseguida { logro } => Some(logro.0.as_str()),
+        _ => None,
+    });
+    ids.collect()
+}
+
+#[test]
+fn las_insignias_llegan_solas_tambien_las_que_se_ganaron_antes_de_cargarlas() {
+    let mut ciudad = Ciudad::nueva(13);
+    ciudad.empezar("01/hucha");
+    assert!(conseguidas(&ciudad.contestar(true)).is_empty());
+    ciudad.catalogo.cargar_coleccion(COLECCION).unwrap();
+    assert_eq!(conseguidas(&ciudad.contestar(true)), ["primer_clac"]);
+    assert_eq!(
+        ciudad.vista().insignias_nuevas,
+        [LogroId("primer_clac".into())]
+    );
+    ciudad.hacer(Accion::VerInsignias);
+    assert!(ciudad.vista().insignias_nuevas.is_empty());
+
+    let insignias = ciudad.partida.insignias(&ciudad.catalogo);
+    // La del contrarreloj no está: está apagado.
+    let ids: Vec<&str> = insignias.iter().map(|i| i.id.0.as_str()).collect();
+    assert_eq!(ids, ["primer_clac", "diez_ruedas", "secreta", "todas"]);
+    let texto = insignias[0].texto.as_ref().unwrap();
+    assert_eq!(texto.ambiente.as_deref(), Some("Clac."));
+    let progreso = Cuenta {
+        cuantas: 2,
+        total: 10,
+    };
+    assert_eq!(insignias[1].progreso, Some(progreso));
+    assert_eq!(insignias[2].texto, None);
+
+    // Los toques a Ferro cuentan si son seguidos.
+    let tocar = || Accion::RegistrarExploracion {
+        exploracion: Exploracion::ToqueFerro,
+    };
+    ciudad.hacer(tocar());
+    ciudad.hacer(tocar());
+    ciudad.contestar(true);
+    assert!(conseguidas(&ciudad.hacer(tocar())).is_empty());
+    ciudad.hacer(tocar());
+    assert_eq!(conseguidas(&ciudad.hacer(tocar())), ["secreta"]);
+
+    // La última depende de las demás y llega con ellas.
+    ciudad.acertar_todo();
+    ciudad.empezar("01/fuerte");
+    let mut ultimas = Vec::new();
+    while !ciudad.vista().en_juego.unwrap().abierta {
+        let eventos = ciudad.contestar(true);
+        ultimas.extend(conseguidas(&eventos).into_iter().map(str::to_string));
+    }
+    assert!(ultimas.is_empty(), "van 8 ruedas");
+    ciudad.empezar("01/otra");
+    ciudad.contestar(true);
+    assert_eq!(
+        conseguidas(&ciudad.contestar(true)),
+        ["diez_ruedas", "todas"]
+    );
+}
+
+#[test]
+fn el_mercado_vende_devuelve_y_no_fia() {
+    let mut ciudad = Ciudad::nueva(14);
+    ciudad.catalogo.cargar_coleccion(COLECCION).unwrap();
+    let id = |id: &str| CosmeticoId(id.into());
+    let comprar = |cual: &str| Accion::Comprar {
+        cosmetico: id(cual),
+    };
+    let como_esta = |ciudad: &Ciudad, cual: &str| {
+        let trastienda = ciudad.partida.trastienda(&ciudad.catalogo);
+        let suyo = trastienda.cosmeticos.into_iter();
+        let suyo = suyo
+            .into_iter()
+            .find(|c| c.cosmetico.id == id(cual))
+            .unwrap();
+        (suyo.tuyo, suyo.puesto, suyo.a_la_venta)
+    };
+    assert_eq!(como_esta(&ciudad, "verde"), (true, true, false));
+    // El cobalto llega con la parada 2, y el gorro lo regala el rango 4.
+    assert_eq!(como_esta(&ciudad, "cobalto"), (false, false, false));
+    assert!(matches!(
+        ciudad.error(comprar("cobalto")),
+        ErrorNucleo::NoPermitido(_)
+    ));
+    assert_eq!(como_esta(&ciudad, "gorro"), (false, false, false));
+
+    ciudad.hacer(comprar("granate"));
+    ciudad.hacer(Accion::Equipar {
+        cosmetico: id("granate"),
+    });
+    assert_eq!(como_esta(&ciudad, "granate"), (true, true, false));
+    assert_eq!(como_esta(&ciudad, "verde"), (true, false, false));
+    ciudad.hacer(comprar("gafas"));
+    assert_eq!(
+        ciudad.error(comprar("farolas")),
+        ErrorNucleo::FaltanMonedas { faltan: 3 }
+    );
+}
+
+#[test]
+fn lo_recien_comprado_se_devuelve_por_todo_su_precio() {
+    let mut ciudad = Ciudad::nueva(15);
+    ciudad.catalogo.cargar_coleccion(COLECCION).unwrap();
+    let granate = || CosmeticoId("granate".into());
+    let devolver = || Accion::Devolver {
+        cosmetico: granate(),
+    };
+    let comprar = || Accion::Comprar {
+        cosmetico: granate(),
+    };
+    ciudad.hacer(comprar());
+    ciudad.hacer(Accion::Equipar {
+        cosmetico: granate(),
+    });
+    ciudad.hacer(devolver());
+    assert_eq!(ciudad.vista().monedas, 60);
+    assert!(matches!(
+        ciudad.error(devolver()),
+        ErrorNucleo::NoPermitido(_)
+    ));
+    // Al salir del mercado, ya no.
+    ciudad.hacer(comprar());
+    ciudad.empezar("01/hucha");
+    assert!(matches!(
+        ciudad.error(devolver()),
+        ErrorNucleo::NoPermitido(_)
+    ));
+    assert_eq!(ciudad.vista().monedas, 10);
+}
+
+#[test]
+fn el_titulo_y_los_regalos_salen_de_las_insignias_y_del_rango() {
+    let mut ciudad = Ciudad::nueva(16);
+    ciudad.catalogo.cargar_coleccion(COLECCION).unwrap();
+    let titulo = || Accion::PonerTitulo {
+        titulo: Some(LogroId("primer_clac".into())),
+    };
+    assert!(matches!(
+        ciudad.error(titulo()),
+        ErrorNucleo::NoPermitido(_)
+    ));
+    ciudad.empezar("01/hucha");
+    ciudad.contestar(true);
+    ciudad.hacer(titulo());
+    ciudad.retocar(|j| j["oficio"]["puntos"] = 1000.into());
+    let trastienda = ciudad.partida.trastienda(&ciudad.catalogo);
+    assert_eq!(trastienda.titulo, Some(LogroId("primer_clac".into())));
+    let tuyos = trastienda.cosmeticos.iter().filter(|c| c.tuyo);
+    let tuyos: Vec<&str> = tuyos.map(|c| c.cosmetico.id.0.as_str()).collect();
+    let de_serie = ["panuelo_laton", "panuelo_granate"];
+    assert_eq!(
+        tuyos,
+        [&["verde", "gorro"][..], &de_serie, &["trofeo_clac"]].concat()
+    );
+}
+
+/// Los pañuelos lisos son cuatro y todos de serie: cuál se lleva lo dice el perfil.
+#[test]
+fn el_panuelo_se_elige_en_el_perfil_o_en_la_trastienda() {
+    let mut ciudad = Ciudad::nueva(16);
+    ciudad.catalogo.cargar_coleccion(COLECCION).unwrap();
+    let puesto = |ciudad: &Ciudad| {
+        let trastienda = ciudad.partida.trastienda(&ciudad.catalogo);
+        let mut puestos = trastienda
+            .cosmeticos
+            .into_iter()
+            .filter(|c| c.puesto && c.cosmetico.categoria == CategoriaCosmetico::Panuelo);
+        let solo = puestos.next().unwrap().cosmetico.id.0;
+        assert!(puestos.next().is_none());
+        solo
+    };
+    let equipar = |id: &str| Accion::Equipar {
+        cosmetico: CosmeticoId(id.into()),
+    };
+    assert_eq!(puesto(&ciudad), "panuelo_laton");
+    ciudad.hacer(equipar("panuelo_granate"));
+    assert_eq!(puesto(&ciudad), "panuelo_granate");
+    ciudad.hacer(Accion::Comprar {
+        cosmetico: CosmeticoId("panuelo_lunares".into()),
+    });
+    ciudad.hacer(equipar("panuelo_lunares"));
+    assert_eq!(puesto(&ciudad), "panuelo_lunares");
+    ciudad.hacer(Accion::CambiarPerfil {
+        perfil: Perfil::default(),
+    });
+    assert_eq!(puesto(&ciudad), "panuelo_laton");
+}
+
+// ---------------------------------------------------------------------------------------------
+// El taller
+// ---------------------------------------------------------------------------------------------
+
+#[test]
+fn escribir_la_caja_del_distrito_la_abre_con_su_botin_entero() {
+    let mut ciudad = Ciudad::nueva(17);
+    let escrita = |superado| Accion::RegistrarTaller {
+        informe: InformeTaller::Escrito {
+            reto: RetoId("01/escribir".into()),
+            superado,
+            compilaciones: 4,
+            pruebas_propias: 7,
+            impostores: None,
+        },
+    };
+    // Tampoco escribiéndola se salta lo de antes.
+    assert!(matches!(
+        ciudad.error(escrita(true)),
+        ErrorNucleo::CajaBloqueada(_)
+    ));
+    for caja in ["01/hucha", "01/fuerte", "01/otra"] {
+        ciudad.abrir(caja);
+    }
+    let antes = ciudad.vista();
+    assert!(ciudad.hacer(escrita(false)).is_empty());
+    let eventos = ciudad.hacer(escrita(true));
+    assert!(eventos.contains(&Evento::CajaDistritoAbierta { parada: UNO }));
+    assert!(eventos.contains(&Evento::ParadaAbierta { parada: DOS }));
+    // 150 y 10 por cada prueba propia, hasta 5.
+    assert_eq!(ciudad.vista().monedas - antes.monedas, 200);
+    // El taller da 30 y 10 por las pruebas; la caja, 60; el pestillo, 100.
+    assert!(ciudad.vista().oficio.puntos - antes.oficio.puntos >= 200);
+    // Volver a escribirla está muy bien, pero ya se cobró.
+    let monedas = ciudad.vista().monedas;
+    ciudad.hacer(escrita(true));
+    assert_eq!(ciudad.vista().monedas, monedas);
+}
+
+#[test]
+fn un_encargo_se_cobra_una_vez() {
+    let mut ciudad = Ciudad::nueva(18);
+    let encargo = |cual: &str| Accion::RegistrarTaller {
+        informe: InformeTaller::Encargo {
+            etapa: "07".into(),
+            encargo: cual.into(),
+        },
+    };
+    ciudad.hacer(encargo("a"));
+    ciudad.hacer(encargo("a"));
+    ciudad.hacer(encargo("b"));
+    assert_eq!(ciudad.vista().monedas, 60 + 2 * 25);
+    assert_eq!(ciudad.vista().oficio.puntos, 40);
+}
+
+// ---------------------------------------------------------------------------------------------
+// La máquina del Tuerto y la partida guardada
+// ---------------------------------------------------------------------------------------------
+
+#[test]
+fn la_maquina_del_tuerto_tiene_su_propio_monedero() {
+    let mut ciudad = Ciudad::nueva(19);
+    let jugar = |jugada| Accion::Maquina { jugada };
+    ciudad.hacer(jugar(JugadaMaquina::NocheNueva));
+    ciudad.hacer(jugar(JugadaMaquina::ComprarSilenciador));
+    let maquina = ciudad.partida.trastienda(&ciudad.catalogo).maquina;
+    assert_eq!(maquina.monedas, 30);
+    assert_eq!(
+        (ciudad.vista().monedas, ciudad.vista().silenciadores),
+        (60, 0)
+    );
+}
+
+/// Juega un buen rato de todo, para guardar una partida con de todo.
+fn partida_vivida() -> Ciudad {
+    let mut ciudad = recien_llegada();
+    ciudad.catalogo.cargar_coleccion(COLECCION).unwrap();
+    for caja in ["01/hucha", "01/fuerte", "01/otra", "01/J"] {
+        ciudad.empezar(caja);
+        ciudad.contestar(false);
+        ciudad.acertar_todo();
+    }
+    ciudad.pasar_dias(4);
+    ciudad.ronda(REPASO);
+    ciudad.contestar(true);
+    ciudad.ronda(Asunto::GolpeDelDia);
+    ciudad.acertar_todo();
+    ciudad.hacer(Accion::Maquina {
+        jugada: JugadaMaquina::NocheNueva,
+    });
+    ciudad.hacer(Accion::Comprar {
+        cosmetico: CosmeticoId("granate".into()),
+    });
+    ciudad.empezar("02/hucha");
+    ciudad.contestar(false);
+    ciudad
+}
+
+fn recien_llegada() -> Ciudad {
+    let mut ciudad = Ciudad::nueva(2026);
+    ciudad.hacer(Accion::Entrar);
+    ciudad
+}
+
+/// Lo que se ha guardado con cada versión del juego tiene que poder leerse siempre. Esta partida la
+/// escribió la versión 1. Si alguna vez falla, **no se regenera**: hay que escribir la conversión en
+/// `partida/guardado.rs` (plan maestro 6.8).
+#[test]
+fn las_partidas_guardadas_por_versiones_anteriores_se_siguen_leyendo() {
+    let ciudad = partida_vivida();
+    let ruta = concat!(env!("CARGO_MANIFEST_DIR"), "/pruebas/partidas/v1.json");
+    let guardada = std::fs::read_to_string(ruta).expect("falta pruebas/partidas/v1.json");
+    let cargada = Partida::cargar(&guardada, &ciudad.catalogo).unwrap();
+    assert!(cargada.apartadas.is_empty());
+    let vista = cargada.partida.vista(&ciudad.catalogo);
+    assert_eq!(vista.paradas[0].estado, EstadoParada::Terminada);
+    assert!(vista.en_juego.is_some_and(|e| !e.abierta));
+    assert!(vista.monedas > 200);
+    let expediente = cargada.partida.expediente(&ciudad.catalogo);
+    assert_eq!(
+        (expediente.golpes_del_dia, expediente.noches_trabajadas),
+        (1, 2)
+    );
+}
+
+/// Escribe la partida de ejemplo de la versión actual. Solo se usa al estrenar versión:
+/// `cargo test -p nucleo --test modos -- --ignored escribir_la_partida`.
+#[test]
+#[ignore = "escribe un archivo: solo al estrenar versión de la partida"]
+fn escribir_la_partida_de_esta_version() {
+    let ruta = format!(
+        "{}/pruebas/partidas/v{VERSION_PARTIDA}.json",
+        env!("CARGO_MANIFEST_DIR")
+    );
+    std::fs::write(ruta, partida_vivida().partida.exportar() + "\n").unwrap();
+}
+
+#[test]
+fn guardar_y_cargar_no_cambia_nada() {
+    let ciudad = partida_vivida();
+    let cargada = Partida::cargar(&ciudad.partida.exportar(), &ciudad.catalogo).unwrap();
+    assert_eq!(cargada.partida, ciudad.partida);
+    assert!(!cargada.migrada);
+}
+
+/// Una llave o un reto que cambian de nombre en el contenido se cambian también en lo guardado.
+#[test]
+fn los_nombres_antiguos_se_cambian_al_cargar() {
+    let ciudad = partida_vivida();
+    let vieja = ciudad
+        .partida
+        .exportar()
+        .replace("\"C01.1\"", "\"C01.viejo\"");
+    let (mut indice, archivos) = ciudad_por_partes(|_| {});
+    indice.renombres.conceptos = Mapa::from([(llave("C01.viejo"), llave("C01.1"))]);
+    let mut catalogo = Catalogo::nuevo(indice).unwrap();
+    for archivo in archivos {
+        catalogo.cargar(archivo).unwrap();
+    }
+    let cargada = Partida::cargar(&vieja, &catalogo).unwrap();
+    assert!(cargada.migrada);
+    assert_eq!(cargada.partida, ciudad.partida);
+}

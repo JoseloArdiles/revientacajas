@@ -13,6 +13,7 @@ use serde::de::DeserializeOwned;
 
 use super::Problemas;
 use super::catalogos::{Catalogos, Leido};
+use super::coleccion::Coleccion;
 use super::distrito::DistritoFuente;
 use super::fuente::RetoFuente;
 
@@ -22,6 +23,7 @@ pub struct Contenido {
     /// La carpeta del contenido (`contenido/` o una de pruebas).
     pub raiz: PathBuf,
     pub catalogos: Catalogos,
+    pub coleccion: Coleccion,
     pub distritos: Vec<Distrito>,
 }
 
@@ -93,6 +95,11 @@ pub fn leer(raiz: &Path, repo: &Path, problemas: &mut Problemas) -> Contenido {
             conceptos: leer_catalogo(raiz, repo, "conceptos", problemas),
             malentendidos: leer_catalogo(raiz, repo, "malentendidos", problemas),
             libro: leer_catalogo(raiz, repo, "libro", problemas),
+        },
+        coleccion: Coleccion {
+            logros: leer_opcional(raiz, repo, "logros", problemas),
+            cosmeticos: leer_opcional(raiz, repo, "cosmeticos", problemas),
+            renombres: leer_opcional(raiz, repo, "renombres", problemas),
         },
         distritos: Vec::new(),
     };
@@ -176,6 +183,20 @@ fn leer_catalogo<T: DeserializeOwned + Default>(
         ruta,
         texto,
         fuente,
+    }
+}
+
+/// Como [`leer_catalogo`], para lo que no hace falta para jugar: si no está, queda vacío.
+fn leer_opcional<T: DeserializeOwned + Default>(
+    raiz: &Path,
+    repo: &Path,
+    nombre: &str,
+    problemas: &mut Problemas,
+) -> Leido<T> {
+    if raiz.join(format!("{nombre}.toml")).is_file() {
+        leer_catalogo(raiz, repo, nombre, problemas)
+    } else {
+        Leido::default()
     }
 }
 

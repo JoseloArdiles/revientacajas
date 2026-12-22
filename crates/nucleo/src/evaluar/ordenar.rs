@@ -6,6 +6,7 @@ use crate::baraja::Baraja;
 use crate::contenido::{Conocida, Linea, Reto};
 use crate::error::ErrorNucleo;
 use crate::fichas::nombres;
+use crate::mapa::ordenar;
 
 /// Las líneas del programa, en su orden. No cuentan ni la sangría, que se pone sola, ni las líneas
 /// vacías.
@@ -102,7 +103,7 @@ impl<'a> Lineas<'a> {
             .filter(|(_, (_, linea))| matches!(linea, Ofrecida::Buena { .. }))
             .map(|(indice, (puesto, _))| (puesto, indice))
             .collect();
-        buenas.sort();
+        ordenar(&mut buenas);
         buenas.into_iter().map(|(_, indice)| indice).collect()
     }
 

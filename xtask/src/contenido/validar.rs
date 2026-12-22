@@ -15,7 +15,7 @@ use super::fuente::*;
 use super::leer::{Contenido, RetoLeido};
 use super::salida::{en_una_linea, misma_salida};
 use super::textos::{self, TerminoProhibido};
-use super::{Problemas, catalogos, distrito, referencias};
+use super::{Problemas, catalogos, coleccion, distrito, referencias};
 
 /// Máximo parecido entre la chuleta y el reto (6.6.6): «parecido, no igual».
 pub const PARECIDO_MAXIMO_CHULETA: f64 = 0.8;
@@ -46,6 +46,7 @@ pub fn validar(
             validar_reto(reto, &distrito.fuente, terminos, problemas);
         }
     }
+    coleccion::validar(contenido, terminos, problemas);
     referencias::validar(contenido, repo, problemas);
 }
 
@@ -429,6 +430,19 @@ pub fn validar_reto(
     if let Some(t) = &f.montaje {
         validar_montaje(t, ruta, problemas);
     }
+    if let Some(t) = &f.traza {
+        let repetidas: BTreeSet<&String> = t.columnas.iter().collect();
+        if t.columnas.is_empty() || t.lineas.is_empty() || repetidas.len() != t.columnas.len() {
+            problemas.error(
+                ruta,
+                "[traza]",
+                "hace falta al menos una línea y una variable, sin repetir ninguna variable",
+            );
+        }
+    }
+    if let Some(t) = f.escribir.as_ref().filter(|t| t.red) {
+        validar_con_red(t, ruta, problemas);
+    }
     if !f.tipo.se_verifica() {
         problemas.aviso(
             ruta,
@@ -567,6 +581,54 @@ fn validar_montaje(t: &Montaje, ruta: &str, problemas: &mut Problemas) {
     }
     textos::en_linea(&t.invitacion, 200, ruta, "[montaje].invitacion", problemas);
 }
+
+/// «Escribir con red» (plan 2.4.3): se compara con programas enteros, así que tienen que estar.
+fn validar_con_red(t: &Escribir, ruta: &str, problemas: &mut Problemas) {
+    let mut error = |campo: &str, mensaje: String| {
+        problemas.error(ruta, campo, mensaje);
+    };
+    if t.forma != FormaEscribir::Programa {
+        error(
+            "[escribir].forma",
+            "con red se escribe un programa entero: forma = \"programa\"".into(),
+        );
+    }
+    if t.aceptados.is_empty() {
+        error(
+            "[escribir].aceptados",
+            "falta: con red, solo valen los programas de esta lista".into(),
+        );
+    }
+    for (n, programa) in t.aceptados.iter().enumerate() {
+        let campo = format!("[escribir].aceptados[{n}]");
+        let fichas = codigo::fichas_significativas(programa);
+        if !fichas.iter().any(|f| f == "main") {
+            error(
+                &campo,
+                "es un programa entero, con su `fn main() { ... }`".into(),
+            );
+        }
+        // Los nombres también pueden estar solo dentro de un texto: `"{total}"`.
+        if let Some(nombre) = t.nombres.iter().find(|n| !programa.contains(n.as_str())) {
+            error(
+                &campo,
+                format!("no usa `{nombre}`, que es un nombre obligatorio"),
+            );
+        }
+        // Sin contar la primera línea y la última: las de `main`.
+        let cuerpo = programa.lines().filter(|l| !l.trim().is_empty()).count();
+        let cuerpo = cuerpo.saturating_sub(2);
+        if cuerpo > MAXIMO_CON_RED {
+            error(
+                &campo,
+                format!("hay que teclear {cuerpo} líneas: como mucho, {MAXIMO_CON_RED}"),
+            );
+        }
+    }
+}
+
+/// Las líneas de `main` que se teclean «con red».
+const MAXIMO_CON_RED: usize = 8;
 
 fn validar_verificacion(
     v: &Verificacion,

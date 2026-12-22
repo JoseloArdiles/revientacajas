@@ -8,12 +8,13 @@
 //! estado es un solo número, que se guarda con la partida. No sirve para criptografía; para barajar
 //! cifras y elegir variantes, sobra.
 
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 
 /// El generador. Se guarda con la partida como un número: el estado de este momento.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(transparent)]
 pub struct Azar(u64);
+json::envoltura!(Azar);
 
 impl Azar {
     pub fn desde_semilla(semilla: u64) -> Azar {

@@ -2184,6 +2184,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "json"
+version = "0.0.1"
+dependencies = [
+ "proptest",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "json-patch"
 version = "5.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2392,6 +2401,7 @@ name = "memoria"
 version = "0.0.1"
 dependencies = [
  "insta",
+ "json",
  "ra-ap-rustc_lexer",
  "serde",
  "serde_json",
@@ -2521,6 +2531,7 @@ dependencies = [
 name = "nucleo"
 version = "0.0.1"
 dependencies = [
+ "json",
  "proptest",
  "ra-ap-rustc_lexer",
  "rand 0.9.5",
@@ -2536,8 +2547,10 @@ version = "0.0.1"
 dependencies = [
  "console_error_panic_hook",
  "js-sys",
+ "json",
  "memoria",
  "nucleo",
+ "serde",
  "tsify",
  "wasm-bindgen",
 ]
@@ -5809,6 +5822,7 @@ version = "0.0.1"
 dependencies = [
  "brotli",
  "insta",
+ "json",
  "memoria",
  "nucleo",
  "regex",

@@ -14,16 +14,20 @@
 //! a la web (plan maestro 6.6.9).
 
 mod catalogo;
+mod coleccion;
 mod indice;
 mod reto;
 
 pub use catalogo::Catalogo;
+pub use coleccion::{CategoriaCosmetico, CategoriaLogro, Coleccionables, Condicion, Cosmetico};
+pub use coleccion::{CosmeticoId, Logro, LogroId, Medida, Metal};
 pub use indice::{ArchivoDistrito, ArchivoIndice, Distrito, Indice, Parada, VERSION_CONTENIDO};
 pub use indice::{
-    Caja, CajaId, ClaseCaja, Concepto, ConceptoId, Malentendido, Ranura, SeccionLibro,
+    Caja, CajaId, ClaseCaja, Concepto, ConceptoId, Malentendido, Ranura, Renombres, SeccionLibro,
 };
 pub use reto::{ArchivoExtra, CodigoMarcado, Marca, Nivel, Personaje, Pista, Plataforma};
 pub use reto::{
-    Conocida, Cuerpo, Dictamen, Ejemplo, ErrorRustc, FilaTipos, Hueco, Linea, ModoRespuesta,
+    Conocida, Cuerpo, Dictamen, Ejemplo, ErrorRustc, FilaTipos, FilaTraza, Hueco, Linea,
+    ModoRespuesta,
 };
-pub use reto::{PreguntaFicha, Prueba, Reto, RetoId, Salida, TipoPregunta, Vocabulario};
+pub use reto::{PreguntaFicha, Prueba, Reto, RetoId, Salida, TipoPregunta, TipoReto, Vocabulario};

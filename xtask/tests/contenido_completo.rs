@@ -10,11 +10,12 @@ use std::fs;
 
 use memoria::Guion;
 use nucleo::contenido::{Cuerpo, Indice};
-use nucleo::{CajaId, Catalogo, Parada, RetoId};
+use nucleo::evaluar::{evaluar, soluciones};
+use nucleo::{Baraja, CajaId, Catalogo, Parada, Respuesta, RetoId, Veredicto};
 use tempfile::TempDir;
 use xtask::contenido::json::{self, ArchivoJson, Perfil};
 use xtask::contenido::leer::{self, Contenido};
-use xtask::contenido::{Problemas, validar, verificar};
+use xtask::contenido::{Problemas, compilar, correccion, validar, verificar};
 
 const DISTRITO: &str = "contenido/distritos/03-calle-de-prueba/distrito.toml";
 const RETOS: &str = "contenido/distritos/03-calle-de-prueba/retos";
@@ -221,6 +222,44 @@ fn el_json_llega_entero_al_nucleo() {
     assert!(!archivos[1].texto.contains("nadie-lo-cita"));
 }
 
+/// Las insignias y los cosméticos van en su archivo, y el índice dice cuál es.
+#[test]
+fn la_coleccion_las_rarezas_y_los_renombres_llegan_al_nucleo() {
+    let logros = "#:schema esquema/logros.schema.json\n[[logro]]\nid = \"primer_clac\"\n\
+                  nombre = \"Primer clac\"\ndescripcion = \"Abre tu primera caja.\"\n\
+                  categoria = \"perseverancia\"\nmetal = \"hierro\"\n\
+                  condiciones = [{ de = \"cajas_abiertas\", al_menos = 1 }]\n";
+    let renombres = "#:schema esquema/renombres.schema.json\n[cajas]\n\
+                     \"03-calle-de-prueba/vieja\" = \"03-calle-de-prueba/segunda\"\n";
+    let insignia = "insignia = \"";
+    let distrito = distrito();
+    let insignia = distrito.lines().find(|l| l.starts_with(insignia)).unwrap();
+    let archivos = Mini::completo()
+        .cambia(DISTRITO, insignia, "insignia = \"primer_clac\"")
+        .cambia(
+            &reto("R03.41"),
+            "id = \"R03.41\"",
+            "id = \"R03.41\"\netiquetas = [\"rareza\"]",
+        )
+        .con("contenido/logros.toml", logros)
+        .con("contenido/renombres.toml", renombres)
+        .validado()
+        .json(Perfil::Publicacion);
+    assert_eq!(archivos.len(), 3);
+    let mut catalogo = Catalogo::desde_json(&archivos[0].texto).unwrap();
+    let indice = catalogo.indice();
+    assert_eq!(indice.coleccion.as_ref(), Some(&archivos[1].ruta));
+    assert_eq!(indice.rarezas, [RetoId("R03.41".into())]);
+    assert_eq!(indice.renombres.cajas.len(), 1);
+    catalogo.cargar_coleccion(&archivos[1].texto).unwrap();
+    assert_eq!(catalogo.coleccion().logros[0].nombre, "Primer clac");
+
+    // Con logros.toml, la insignia de cada distrito tiene que estar en él.
+    Mini::completo()
+        .con("contenido/logros.toml", logros)
+        .dice("insignia", "no está en logros.toml");
+}
+
 /// Lo que se corregirá en el juego se corrige antes aquí: ficha a ficha, `vueltas*2` es `vueltas * 2`,
 /// y ponerla entre las incorrectas daría por buena una respuesta que el reto explica como mala.
 #[test]
@@ -281,6 +320,117 @@ fn una_incorrecta_igual_que_una_aceptada_se_caza_al_generar() {
     );
 }
 
+/// Un reto de cada tipo que cambia el programa o lo sigue, escrito en su TOML. Se compila, se corrige con
+/// el núcleo y cada respuesta conocida sale como dice el reto.
+#[test]
+fn arreglar_completar_trazar_y_escribir_llegan_listos_para_corregir() {
+    let retos = [
+        ("R03.51", "arreglar", ARREGLAR),
+        ("R03.52", "encontrar_bug", ENCONTRAR_BUG),
+        ("R03.53", "completar_match", COMPLETAR_MATCH),
+        ("R03.54", "traza", TRAZA),
+        ("R03.55", "escribir", ESCRIBIR_CON_RED),
+    ];
+    let mut mini = Mini::completo().con(&GUION.replace("mover", "clonar"), GUION_CLONAR);
+    for (id, tipo, texto) in retos {
+        let cabecera = cabecera(id, tipo, "N3", "¿Qué falta aquí?");
+        let texto = format!("{cabecera}{texto}");
+        mini.pon(&reto(id), &texto.replace(", lineas = [3]", ""));
+    }
+    let validado = mini.validado();
+    assert_eq!(
+        validado.problemas.errores(),
+        0,
+        "{:#?}",
+        validado.mensajes()
+    );
+    let mut problemas = Problemas::default();
+    let nada = validado.carpeta.path().join("sin-instantaneas");
+    let compilado = |id: &str| {
+        let leido = validado.contenido.buscar(id).unwrap();
+        compilar::compilar(&validado.contenido, leido, &nada, &mut Problemas::default()).unwrap()
+    };
+    for (id, ..) in retos {
+        correccion::comprobar(&compilado(id), id, &mut problemas);
+    }
+    assert!(problemas.lista.is_empty(), "{:#?}", problemas.lista);
+
+    let veredicto = |id: &str, respuesta: Respuesta| {
+        let explicacion = evaluar(&compilado(id), Baraja::default(), &respuesta).unwrap();
+        explicacion.veredicto
+    };
+    let textos =
+        |lista: &[&str]| -> Vec<String> { lista.iter().map(ToString::to_string).collect() };
+    let zonas = |valores: &[&str]| Respuesta::Zonas {
+        valores: textos(valores),
+    };
+    // El recomendado va el primero aunque se escriba el segundo.
+    assert_eq!(
+        veredicto("R03.51", zonas(&["&str", "&botin"])),
+        Veredicto::Abierta
+    );
+    assert_eq!(
+        veredicto("R03.51", zonas(&["String", "botin.clone()"])),
+        Veredicto::AbiertaConNota
+    );
+    // La canónica es la primera de cada brazo, aunque no sea la primera de la paleta.
+    let brazos = &soluciones(&compilado("R03.53"), Baraja::default()).unwrap()[0];
+    let patrones = textos(&["1", "_"]);
+    assert_eq!(brazos.respuesta, Respuesta::Brazos { patrones });
+    // La tabla no la ha escrito nadie: sale del guion.
+    let tabla = &soluciones(&compilado("R03.54"), Baraja::default()).unwrap()[0];
+    let valores = [["dueño", "—"], ["dueño", "dueño"], ["liberado", "liberado"]];
+    let valores = valores.map(|fila| textos(&fila)).to_vec();
+    assert_eq!(tabla.respuesta, Respuesta::Casillas { valores });
+
+    // Y lo que no puede ser se dice al validar.
+    let traza = reto("R03.54");
+    let con = |id: &str, tipo: &str, texto: &str| {
+        let cabecera = cabecera(id, tipo, "N3", "¿Qué falta aquí?");
+        let texto = format!("{cabecera}{texto}").replace(", lineas = [3]", "");
+        Mini::completo()
+            .con(&GUION.replace("mover", "clonar"), GUION_CLONAR)
+            .con(&reto(id), &texto)
+    };
+    for (de, a, mensaje) in [
+        (
+            "guion = \"G03-clonar\"",
+            "",
+            "se calcula a partir de su guion",
+        ),
+        ("[2, 3, 5]", "[3, 2]", "no pasa por la línea 2"),
+        ("\"copia\"]", "\"maleta\"]", "`maleta` no aparece"),
+        ("\"copia\"]", "\"botin\"]", "sin repetir ninguna variable"),
+    ] {
+        con("R03.54", "traza", TRAZA)
+            .cambia(&traza, de, a)
+            .dice(&traza, mensaje);
+    }
+    let con_red = reto("R03.55");
+    for (de, a, mensaje) in [
+        (
+            "forma = \"programa\"",
+            "forma = \"funciones\"",
+            "un programa entero",
+        ),
+        (
+            "nombres = [\"total\"]",
+            "nombres = [\"cuenta\"]",
+            "no usa `cuenta`",
+        ),
+        (
+            "    let total = 8;\n",
+            &"    let total = 8;\n".repeat(8),
+            "hay que teclear 9 líneas",
+        ),
+        ("fn main", "fn otra", "con su `fn main() { ... }`"),
+    ] {
+        con("R03.55", "escribir", ESCRIBIR_CON_RED)
+            .cambia(&con_red, de, a)
+            .dice(&con_red, mensaje);
+    }
+}
+
 /// La versión publicada no trae nada que esté a medias (7.8.1); la de desarrollo, sí.
 #[test]
 fn lo_que_esta_a_medias_no_se_publica() {
@@ -289,7 +439,7 @@ fn lo_que_esta_a_medias_no_se_publica() {
         .validado();
     let archivos = a_medias.json(Perfil::Publicacion);
     assert_eq!(archivos.len(), 1, "solo el índice");
-    let indice: Indice = serde_json::from_str(&archivos[0].texto).unwrap();
+    let indice: Indice = ::json::leer(&archivos[0].texto).unwrap();
     assert!(indice.cajas.is_empty());
     let distrito = &indice.distritos[0];
     assert_eq!(distrito.nombre, "Calle de Prueba");
@@ -1237,6 +1387,171 @@ razones = [
     { texto = "Imprimirlo se queda con él", malentendido = "imprimir-gasta" },
     { texto = "Se hace el doble de grande", malentendido = "doblar-es-sumar" },
 ]
+"#;
+
+const ARREGLAR: &str = r#"codigo = '''
+fn guardar(maletin: @@firma:String@@) {
+    println!("{maletin}");
+}
+
+fn main() {
+    let botin = String::from("oro");
+    guardar(@@llamada:botin@@);
+    println!("{botin}");
+}
+'''
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 8 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = "oro\noro\n"
+prohibido = ["unsafe"]
+
+[[arreglar.arreglos]]
+zonas = { firma = "String", llamada = "botin.clone()" }
+nota = "Gasta otra taquilla."
+
+[[arreglar.arreglos]]
+zonas = { firma = "&str", llamada = "&botin" }
+recomendado = true
+nota = "La firma más útil."
+
+[[arreglar.incorrectos]]
+zonas = { firma = "&String", llamada = "botin" }
+malentendido = "imprimir-gasta"
+feedback = "La llamada sigue entregando la llave."
+"#;
+
+const ENCONTRAR_BUG: &str = r#"codigo = '''
+fn main() {
+    let vueltas = 4;
+    println!("{}", vueltas + 2);
+}
+'''
+
+[verificacion]
+resultado = "compila"
+salida = "6"
+
+[encontrar_bug]
+salida_esperada = "8"
+lineas_culpables = [3]
+modo_arreglo = "escribir"
+arreglos = [{ linea = 3, texto = "    println!(\"{}\", vueltas * 2);" }]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 3
+texto = "    println!(\"{}\", vueltas * 3);"
+malentendido = "doblar-es-sumar"
+feedback = "Eso hace el triple."
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 2
+malentendido = "doblar-es-sumar"
+feedback = "El 4 está bien: falla la cuenta."
+"#;
+
+const COMPLETAR_MATCH: &str = r#"codigo = '''
+fn main() {
+    let doble = match 1 {
+        @@uno@@ => 2,
+        @@resto@@ => 0,
+    };
+    println!("{doble}");
+}
+'''
+
+[verificacion]
+resultado = "compila"
+salida = "2"
+
+[completar_match]
+modo = "paleta"
+paleta = ["_", "1", "2"]
+brazos = [
+    { id = "uno", aceptadas = ["1"] },
+    { id = "resto", aceptadas = ["_"] },
+]
+
+[[completar_match.fichas]]
+texto = "2"
+malentendido = "doblar-es-sumar"
+feedback = "Ese es el resultado, no lo que llega."
+"#;
+
+const TRAZA: &str = r#"guion = "G03-clonar"
+codigo = '''
+fn main() {
+    let botin = String::from("oro");
+    let copia = botin.clone();
+    println!("{botin} y {copia}");
+}
+'''
+
+[traza]
+columnas = ["botin", "copia"]
+lineas = [2, 3, 5]
+vocabulario = "propiedad"
+"#;
+
+const ESCRIBIR_CON_RED: &str = r#"
+[verificacion]
+resultado = "compila"
+salida = "8"
+
+[escribir]
+forma = "programa"
+red = true
+nombres = ["total"]
+aceptados = [
+'''
+fn main() {
+    let total = 8;
+    println!("{total}");
+}
+''',
+]
+"#;
+
+const GUION_CLONAR: &str = r#"id = "G03-clonar"
+titulo = "Clonar un String"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let botin = String::from("oro");
+    let copia = botin.clone();
+    println!("{botin} y {copia}");
+}
+'''
+resultado = { tipo = "compila", salida = "oro y oro" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "botin", tipo = "String", valor = { texto = "oro" } }]
+narracion = "`botin` tiene la llave."
+
+[[paso]]
+linea = 3
+ops = [{ op = "clonar", de = "botin", a = "copia" }]
+narracion = "`copia` tiene la suya."
+
+[[paso]]
+linea = 4
+ops = [{ op = "usar", variable = "botin" }, { op = "usar", variable = "copia" }, { op = "imprimir", texto = "oro y oro" }]
+narracion = "Las dos se leen."
+
+[[paso]]
+linea = 5
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se vacían las dos taquillas."
 "#;
 
 const GUION_MOVER: &str = r#"id = "G03-mover"
