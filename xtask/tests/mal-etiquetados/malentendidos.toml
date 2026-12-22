@@ -1,0 +1,26 @@
+#:schema ../../../contenido/esquema/malentendidos.schema.json
+# De prueba: solo lo que citan los tres retos de esta carpeta.
+
+[[malentendido]]
+id = "mover-copia"
+concepto = "C05.4"
+descripcion = "Cree que al mover un `String` las dos variables se quedan con él."
+cuaderno = "Tras `let b = a;` solo `b` tiene la llave: `a` ya no se puede usar."
+
+[[malentendido]]
+id = "mover-vacia-el-original"
+concepto = "C05.4"
+descripcion = "Cree que la variable de la que se mueve sigue valiendo, pero vacía."
+cuaderno = "La variable que entregó la llave no queda vacía: Rust no te deja volver a usarla."
+
+[[malentendido]]
+id = "mut-para-mover"
+concepto = "C05.4"
+descripcion = "Cree que hace falta `mut` para mover un valor o para usarlo después."
+cuaderno = "`mut` sirve para cambiar un valor. Para entregar la llave no hace falta."
+
+[[malentendido]]
+id = "imprimir-consume"
+concepto = "C05.4"
+descripcion = "Cree que `println!` se queda con el valor que imprime."
+cuaderno = "`println!` solo mira: después de imprimir, la llave sigue en su sitio."

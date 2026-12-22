@@ -1,0 +1,8 @@
+#:schema ../../../contenido/esquema/libro.schema.json
+# De prueba: solo lo que citan los tres retos de esta carpeta.
+
+[[seccion]]
+id = "4.1"
+titulo = "¿Qué es el ownership?"
+es = "https://book.rustlang-es.org/ch04-01-what-is-ownership.html"
+en = "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"

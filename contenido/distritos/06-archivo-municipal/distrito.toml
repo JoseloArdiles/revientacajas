@@ -1,0 +1,18 @@
+#:schema ../../esquema/distrito.schema.json
+# Parada 6 de la Línea 1 (canon c.1): dos salas y un solo pestillo.
+#
+# A medio hacer: `publicado = false`. Lo que falta (las cajas, la caja del distrito y el plan del
+# Jefe) sale como aviso en `cargo xtask contenido` y será un error al publicarlo.
+# Existe ya porque su guion G06 lo usan la lámina de prueba y sus pruebas.
+id = "06-archivo-municipal"
+parada = 6
+nombre = "El Archivo Municipal"
+publicado = false
+capitulos_libro = ["4.2", "4.3"]
+capitulos_temario = [6, 7]
+conceptos = [
+    "C06.1", "C06.2", "C06.3", "C06.4", "C06.5", "C06.6", "C06.7",
+    "C07.1", "C07.2", "C07.3", "C07.4", "C07.5", "C07.6", "C07.7",
+]
+desbloqueo = { tras = ["05-el-puerto"] }
+insignia = "pase_de_visita"

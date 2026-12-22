@@ -4,7 +4,7 @@
 //! guion, el comprobador de juguete y `rustc` digan lo mismo: el código del error, la línea
 //! principal y **las mismas líneas relacionadas**.
 //!
-//! Además de los guiones de `guiones/`, aquí están los programas del prototipo del plan
+//! Además de los guiones de `contenido/`, aquí están los programas del prototipo del plan
 //! (apéndice A del motor de retos), ahora comprobados contra `rustc` en cada ejecución en vez de
 //! una sola vez a mano.
 

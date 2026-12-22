@@ -1,0 +1,287 @@
+#:schema esquema/conceptos.schema.json
+# Las llaves del llavero: un [[concepto]] por cada concepto del temario (plan maestro 2.6 y 6.6.5).
+#
+# El `nombre` sale del temario, abreviado cuando pasa de 80 caracteres. El nombre de la `llave` está
+# en borrador, salvo el de C05.4, que viene en el plan: se revisa al redactar cada distrito.
+#
+# De los 148 conceptos del temario, aquí están los de las paradas 4, 5 y 6, más los que citan sus
+# retos. Los demás se apuntan al redactar su distrito.
+
+# 01-barrio-de-los-casilleros
+
+[[concepto]]
+id = "C01.4"
+nombre = "Inmutable por defecto; `mut` para poder cambiar"
+distrito = "01-barrio-de-los-casilleros"
+libro = "3.1"
+llave = "Tapa abierta o lacrada"
+
+# 04-cocheras-del-tranvia
+
+[[concepto]]
+id = "C04.1"
+nombre = "`if`, `else if`, `else`; la condición debe ser `bool`"
+distrito = "04-cocheras-del-tranvia"
+libro = "3.5"
+llave = "La aguja de desvío"
+
+[[concepto]]
+id = "C04.2"
+nombre = "Comparaciones (`==`, `<`, `>=`...) y lógica (`&&`, `||`, `!`)"
+distrito = "04-cocheras-del-tranvia"
+libro = "3.5"
+llave = "Dos señales a la vez"
+prerrequisitos = ["C04.1"]
+
+[[concepto]]
+id = "C04.3"
+nombre = "`if` como expresión"
+distrito = "04-cocheras-del-tranvia"
+libro = "3.5"
+llave = "El desvío que devuelve"
+prerrequisitos = ["C04.1"]
+
+[[concepto]]
+id = "C04.4"
+nombre = "`loop` y `break` (con valor)"
+distrito = "04-cocheras-del-tranvia"
+libro = "3.5"
+llave = "La vía circular"
+prerrequisitos = ["C04.1"]
+
+[[concepto]]
+id = "C04.5"
+nombre = "`while`"
+distrito = "04-cocheras-del-tranvia"
+libro = "3.5"
+llave = "Vueltas con condición"
+prerrequisitos = ["C04.2"]
+
+[[concepto]]
+id = "C04.6"
+nombre = "`for` con rangos `a..b` (sin `b`), `a..=b` (con `b`) y `.rev()`"
+distrito = "04-cocheras-del-tranvia"
+libro = "3.5"
+llave = "De parada en parada"
+prerrequisitos = ["C04.5"]
+
+[[concepto]]
+id = "C04.7"
+nombre = "`for` sobre arrays"
+distrito = "04-cocheras-del-tranvia"
+libro = "3.5"
+llave = "Vagón por vagón"
+prerrequisitos = ["C04.6"]
+
+[[concepto]]
+id = "C04.8"
+nombre = "`continue`"
+distrito = "04-cocheras-del-tranvia"
+libro = "3.5"
+llave = "Parada sin servicio"
+prerrequisitos = ["C04.4"]
+
+[[concepto]]
+id = "C04.9"
+nombre = "Etiquetas de bucle (`'pasillos:`)"
+distrito = "04-cocheras-del-tranvia"
+libro = "3.5"
+llave = "El nombre de la vía"
+prerrequisitos = ["C04.4"]
+
+[[concepto]]
+id = "C04.10"
+nombre = "Integración: el juego de adivinar"
+distrito = "04-cocheras-del-tranvia"
+libro = "3.5"
+llave = "Adivinar el número"
+prerrequisitos = ["C04.2", "C04.4"]
+
+# 05-el-puerto
+
+[[concepto]]
+id = "C05.1"
+nombre = "Pila (el mostrador) y montículo (la consigna), a nivel intuitivo"
+distrito = "05-el-puerto"
+libro = "4.1"
+llave = "Mostrador y consigna"
+
+[[concepto]]
+id = "C05.2"
+nombre = '`String` (puede crecer) frente a un literal `"..."` (fijo)'
+distrito = "05-el-puerto"
+libro = "4.1"
+llave = "La taquilla que crece"
+prerrequisitos = ["C05.1"]
+
+[[concepto]]
+id = "C05.3"
+nombre = "Las tres reglas de la propiedad"
+distrito = "05-el-puerto"
+libro = "4.1"
+llave = "Una llave, un dueño"
+prerrequisitos = ["C05.1"]
+
+[[concepto]]
+id = "C05.4"
+nombre = "Mover al asignar (`let b = a;`)"
+distrito = "05-el-puerto"
+libro = "4.1"
+llave = "Entregar la llave"
+prerrequisitos = ["C05.3"]
+guion = "G05-mover-string"
+
+[[concepto]]
+id = "C05.5"
+nombre = "Mover al pasar a una función y al devolver"
+distrito = "05-el-puerto"
+libro = "4.1"
+llave = "La llave en la ventanilla"
+prerrequisitos = ["C05.4"]
+
+[[concepto]]
+id = "C05.6"
+nombre = "Tipos `Copy` (enteros, `bool`, `char`, tuplas de ellos): se copian solos"
+distrito = "05-el-puerto"
+libro = "4.1"
+llave = "Copias de bolsillo"
+prerrequisitos = ["C05.4"]
+
+[[concepto]]
+id = "C05.7"
+nombre = "`.clone()`: copia completa, explícita y con coste"
+distrito = "05-el-puerto"
+libro = "4.1"
+llave = "La taquilla gemela"
+prerrequisitos = ["C05.4"]
+
+[[concepto]]
+id = "C05.8"
+nombre = "Liberación (*drop*) al final del ámbito, en orden inverso"
+distrito = "05-el-puerto"
+libro = "4.1"
+llave = "La hora del cierre"
+prerrequisitos = ["C05.3"]
+
+[[concepto]]
+id = "C05.9"
+nombre = "Devolver la propiedad (también con tuplas)"
+distrito = "05-el-puerto"
+libro = "4.1"
+llave = "Llave de ida y vuelta"
+prerrequisitos = ["C05.5"]
+
+# 06-archivo-municipal
+
+[[concepto]]
+id = "C06.1"
+nombre = "Referencia `&`: préstamo de lectura (pase de visita)"
+distrito = "06-archivo-municipal"
+libro = "4.2"
+llave = "Pase de visita"
+prerrequisitos = ["C05.5"]
+
+[[concepto]]
+id = "C06.2"
+nombre = "`&mut`: préstamo de escritura; la variable debe ser `mut`"
+distrito = "06-archivo-municipal"
+libro = "4.2"
+llave = "Pase de obra"
+prerrequisitos = ["C06.1", "C01.4"]
+
+[[concepto]]
+id = "C06.3"
+nombre = "Regla: muchos `&` **o** un `&mut`, nunca a la vez"
+distrito = "06-archivo-municipal"
+libro = "4.2"
+llave = "Visitas u obra"
+prerrequisitos = ["C06.2"]
+guion = "G06-dos-pases-de-obra"
+
+[[concepto]]
+id = "C06.4"
+nombre = "Un préstamo dura hasta su último uso (*non-lexical lifetimes*)"
+distrito = "06-archivo-municipal"
+libro = "4.2"
+llave = "El último sello"
+prerrequisitos = ["C06.3"]
+
+[[concepto]]
+id = "C06.5"
+nombre = "Desreferenciar con `*`"
+distrito = "06-archivo-municipal"
+libro = "4.2"
+llave = "Seguir la flecha"
+prerrequisitos = ["C06.2"]
+
+[[concepto]]
+id = "C06.6"
+nombre = "No existen referencias colgantes a algo local"
+distrito = "06-archivo-municipal"
+libro = "4.2"
+llave = "Pase a ninguna parte"
+prerrequisitos = ["C06.1", "C05.8"]
+
+[[concepto]]
+id = "C06.7"
+nombre = "Diseñar firmas: `T`, `&T` o `&mut T`"
+distrito = "06-archivo-municipal"
+libro = "4.2"
+llave = "Llave, visita u obra"
+prerrequisitos = ["C06.2"]
+
+[[concepto]]
+id = "C07.1"
+nombre = "Rangos de *slice*: `[a..b]`, `[..b]`, `[a..]`, `[..]`"
+distrito = "06-archivo-municipal"
+libro = "4.3"
+llave = "El marco del recorte"
+prerrequisitos = ["C04.6", "C06.1"]
+
+[[concepto]]
+id = "C07.2"
+nombre = "`&str` como trozo de un `String`; los literales son `&str`"
+distrito = "06-archivo-municipal"
+libro = "4.3"
+llave = "Un recorte del texto"
+prerrequisitos = ["C07.1", "C05.2"]
+
+[[concepto]]
+id = "C07.3"
+nombre = "Parámetros `&str`: aceptan `&String` y literales"
+distrito = "06-archivo-municipal"
+libro = "4.3"
+llave = "Ventanilla para todo"
+prerrequisitos = ["C07.2"]
+
+[[concepto]]
+id = "C07.4"
+nombre = "UTF-8: los índices son **bytes**; `á`, `é`, `ñ`, `Ñ` ocupan 2"
+distrito = "06-archivo-municipal"
+libro = "4.3"
+llave = "La eñe ocupa dos"
+prerrequisitos = ["C07.2"]
+
+[[concepto]]
+id = "C07.5"
+nombre = "Un `String` no se indexa con `[i]`"
+distrito = "06-archivo-municipal"
+libro = "4.3"
+llave = "Letra sin número"
+prerrequisitos = ["C07.4"]
+
+[[concepto]]
+id = "C07.6"
+nombre = "*Slices* de arrays y vectores: `&[T]`"
+distrito = "06-archivo-municipal"
+libro = "4.3"
+llave = "Un tramo de la fila"
+prerrequisitos = ["C07.1"]
+
+[[concepto]]
+id = "C07.7"
+nombre = "Un *slice* es un préstamo"
+distrito = "06-archivo-municipal"
+libro = "4.3"
+llave = "El recorte también es pase"
+prerrequisitos = ["C07.1", "C06.3"]

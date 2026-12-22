@@ -1,0 +1,129 @@
+#:schema esquema/malentendidos.schema.json
+# Las ideas equivocadas que descubren los retos (plan maestro 6.6.5): cada opción incorrecta de un
+# reto apunta a una.
+#
+# - `descripcion`: para quien hace retos. Describe la idea, no a la persona: «Cree que...».
+# - `cuaderno`: la frase que lee quien juega. Dice lo que pasa de verdad, sin reñir.
+#
+# Textos en borrador, salvo `mover-borra-datos`, que viene en el plan: se revisan al redactar cada
+# distrito.
+
+[[malentendido]]
+id = "condicion-incluye-el-limite"
+concepto = "C04.5"
+descripcion = "Cree que `>=` deja de cumplirse al llegar al límite, igual que `>`."
+cuaderno = "`>=` también se cumple cuando los dos números son iguales: esa vuelta cuenta."
+
+[[malentendido]]
+id = "cambiar-sin-mut"
+concepto = "C01.4"
+descripcion = "Cree que una variable se puede cambiar sin haberla creado con `mut`."
+cuaderno = "Sin `mut`, el casillero queda lacrado: la variable no se puede cambiar."
+
+[[malentendido]]
+id = "la-suma-esta-mal"
+concepto = "C04.7"
+descripcion = "Cree que el fallo de un total está siempre en la línea que suma."
+cuaderno = "Si un total no cuadra, mira también qué vueltas da el bucle."
+
+[[malentendido]]
+id = "posiciones-desde-uno"
+concepto = "C04.6"
+descripcion = "Cree que la primera posición de un array es la 1."
+cuaderno = "Las posiciones empiezan en 0: la última es la longitud menos uno."
+
+[[malentendido]]
+id = "string-y-str-iguales"
+concepto = "C05.2"
+descripcion = "Cree que `String` y `&str` son el mismo tipo con distinto nombre."
+cuaderno = "Un `String` tiene taquilla propia y crece; un `&str` solo mira un texto."
+
+[[malentendido]]
+id = "str-es-texto-corto"
+concepto = "C05.2"
+descripcion = "Cree que `&str` es para textos cortos y `String` para textos largos."
+cuaderno = "La diferencia entre `String` y `&str` no es el tamaño: es quién tiene la llave."
+
+[[malentendido]]
+id = "push-str-no-cambia"
+concepto = "C05.2"
+descripcion = "Cree que `push_str` crea otro `String` y deja el original como estaba."
+cuaderno = "`push_str` añade letras a la misma taquilla: por eso pide `mut`."
+
+[[malentendido]]
+id = "mover-borra-datos"
+concepto = "C05.4"
+descripcion = "Cree que mover un `String` borra o copia las letras de la consigna."
+cuaderno = "Mover solo cambia quién tiene la llave: las letras no se tocan."
+
+[[malentendido]]
+id = "mover-copia"
+concepto = "C05.4"
+descripcion = "Cree que al mover un `String` las dos variables se quedan con él."
+cuaderno = "Tras `let b = a;` solo `b` tiene la llave: `a` ya no se puede usar."
+
+[[malentendido]]
+id = "mover-vacia-el-original"
+concepto = "C05.4"
+descripcion = "Cree que la variable de la que se mueve sigue valiendo, pero vacía."
+cuaderno = "La variable que entregó la llave no queda vacía: Rust no te deja volver a usarla."
+
+[[malentendido]]
+id = "asignar-copia-string"
+concepto = "C05.4"
+descripcion = "Cree que `let b = a;` copia un `String`, igual que copia un número."
+cuaderno = "Un número se copia al asignarlo; un `String` entrega su llave."
+
+[[malentendido]]
+id = "mut-para-mover"
+concepto = "C05.4"
+descripcion = "Cree que hace falta `mut` para mover un valor o para usarlo después."
+cuaderno = "`mut` sirve para cambiar un valor. Para entregar la llave no hace falta."
+
+[[malentendido]]
+id = "basta-con-la-firma"
+concepto = "C05.5"
+descripcion = "Cree que basta con cambiar la firma, sin tocar el cuerpo ni las llamadas."
+cuaderno = "Si cambias la firma de una función, revisa también su cuerpo y quien la llama."
+
+[[malentendido]]
+id = "imprimir-consume"
+concepto = "C05.5"
+descripcion = "Cree que `println!` se queda con el valor que imprime."
+cuaderno = "`println!` solo mira: después de imprimir, la llave sigue en su sitio."
+
+[[malentendido]]
+id = "copy-es-un-metodo"
+concepto = "C05.6"
+descripcion = "Cree que un `String` se copia llamando a un método `.copy()`."
+cuaderno = "`Copy` no se llama: los tipos sencillos se copian solos. Un `String` se copia con `.clone()`."
+
+[[malentendido]]
+id = "clonar-comparte"
+concepto = "C05.7"
+descripcion = "Cree que el original y su clon miran las mismas letras."
+cuaderno = "`.clone()` encarga una taquilla gemela: cambiar una no toca la otra."
+
+[[malentendido]]
+id = "clonar-mueve"
+concepto = "C05.7"
+descripcion = "Cree que `.clone()` se lleva la llave del original."
+cuaderno = "`.clone()` deja la llave donde estaba y encarga otra taquilla con la suya."
+
+[[malentendido]]
+id = "doble-liberacion"
+concepto = "C05.8"
+descripcion = "Cree que un valor movido se libera dos veces, una por cada variable."
+cuaderno = "Cada taquilla se vacía una sola vez: la vacía quien tiene la llave al final."
+
+[[malentendido]]
+id = "liberacion-diferida"
+concepto = "C05.8"
+descripcion = "Cree que la memoria espera al final del programa para liberarse."
+cuaderno = "La taquilla se vacía al cerrar la `}` del ámbito de su dueña, sin esperar más."
+
+[[malentendido]]
+id = "orden-de-liberacion-inventado"
+concepto = "C05.8"
+descripcion = "Cree que las variables se liberan por orden alfabético o al azar."
+cuaderno = "Al cerrar la `}`, las taquillas se vacían en orden inverso: primero la última."

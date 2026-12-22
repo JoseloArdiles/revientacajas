@@ -4,7 +4,7 @@
 //! De momento solo sabe corregir «¿Compila?» con dos respuestas. Aquí llegan con NR04 los demás
 //! tipos y los veredictos que les hacen falta: válida con nota, «casi» y desconocida (6.7.6).
 
-use crate::contenido::{Respuesta, Reto};
+use crate::contenido::Respuesta;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Veredicto {
@@ -14,8 +14,8 @@ pub(crate) enum Veredicto {
     Alarma,
 }
 
-pub(crate) fn evaluar(reto: &Reto, respuesta: Respuesta) -> Veredicto {
-    if respuesta == reto.respuesta {
+pub(crate) fn evaluar(correcta: Respuesta, respuesta: Respuesta) -> Veredicto {
+    if respuesta == correcta {
         Veredicto::Abierta
     } else {
         Veredicto::Alarma

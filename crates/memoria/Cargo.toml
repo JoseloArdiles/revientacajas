@@ -8,8 +8,8 @@ license.workspace = true
 publish = false
 
 [features]
-# `toml`: leer guiones escritos en TOML. Lo usan las pruebas y el `build.rs` de `nucleo-web`, que
-# convierte los guiones a JSON antes de compilar. El WASM no lo lleva: la web recibe JSON.
+# `toml`: leer guiones escritos en TOML. Lo usan las pruebas y `cargo xtask contenido`, que los
+# convierte a JSON. El WASM no lo lleva: la web recibe JSON.
 default = ["toml"]
 toml = ["dep:toml"]
 # Solo la activa `nucleo-web`: añade a los tipos de la frontera la generación de TypeScript.

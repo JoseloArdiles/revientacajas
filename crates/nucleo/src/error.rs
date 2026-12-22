@@ -16,13 +16,15 @@ pub enum ErrorNucleo {
     CajaDesconocida(String),
     /// Todavía no se puede jugar: falta abrir alguna caja anterior.
     CajaBloqueada(String),
+    /// La caja existe, pero los retos de su distrito no están cargados: falta descargar `archivo`.
+    SinCargar { archivo: String },
     /// Se probó una combinación en una caja que no es la que está en juego.
     CajaEquivocada(String),
     /// La partida guardada no se entiende o no encaja con el contenido.
     PartidaDanada(String),
     /// La partida la guardó una versión posterior del juego. Nunca se sobrescribe.
     PartidaDeOtraVersion { version: u32 },
-    /// La acción existe en el diseño, pero el núcleo todavía no la sabe hacer.
+    /// Existe en el diseño, pero el núcleo todavía no lo sabe hacer.
     NoDisponible(&'static str),
 }
 
@@ -43,6 +45,9 @@ impl fmt::Display for ErrorNucleo {
             ErrorNucleo::CajaBloqueada(caja) => {
                 write!(f, "La caja «{caja}» se abre después de las anteriores")
             }
+            ErrorNucleo::SinCargar { archivo } => {
+                write!(f, "Falta descargar los retos de esta caja ({archivo})")
+            }
             ErrorNucleo::CajaEquivocada(caja) => {
                 write!(f, "La caja «{caja}» no es la que está en juego")
             }
@@ -53,8 +58,8 @@ impl fmt::Display for ErrorNucleo {
                 f,
                 "Esta partida es de una versión más nueva del juego. Actualiza el juego para abrirla."
             ),
-            ErrorNucleo::NoDisponible(accion) => {
-                write!(f, "La acción «{accion}» todavía no está hecha en el núcleo")
+            ErrorNucleo::NoDisponible(que) => {
+                write!(f, "Todavía no está hecho en el núcleo: {que}")
             }
         }
     }

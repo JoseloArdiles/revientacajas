@@ -1,0 +1,506 @@
+//! El reto **compilado**: lo que viaja en el JSON de cada distrito.
+//!
+//! Tres diferencias con el TOML que escribe quien hace retos:
+//!
+//! - los marcadores `@@id@@` ya no están en el código: son posiciones ([`CodigoMarcado`]);
+//! - cada respuesta conocida, buena o mala, lleva puesto lo que dijo `rustc` de ella
+//!   ([`Conocida::dictamen`]), porque en la web no hay compilador;
+//! - lo que solo sirve para comprobar el reto (la solución de «escribir», sus pruebas ocultas, los
+//!   impostores) no está: quien abra el JSON no puede encontrarlo.
+
+use serde::{Deserialize, Serialize};
+
+use super::indice::ConceptoId;
+
+/// El identificador de un reto, por ejemplo `"R06.51"`. Los de las cajas del distrito son `"J05"`
+/// (el de escribir) y `"J05m"` (el montaje).
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+#[serde(transparent)]
+pub struct RetoId(pub String);
+
+/// Las dos respuestas de un reto «¿Compila?» (tipo T03).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub enum Respuesta {
+    Compila,
+    NoCompila,
+}
+
+/// Un reto: un programa corto y una pregunta sobre él. Lo que cambia de un tipo a otro está en
+/// `cuerpo`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Reto {
+    pub id: RetoId,
+    pub titulo: String,
+    pub nivel: Nivel,
+    /// De 1 a 3 llaves. La primera es la principal.
+    pub conceptos: Vec<ConceptoId>,
+    /// Dónde se puede jugar.
+    pub plataformas: Vec<Plataforma>,
+    /// Sube cuando cambia algo que afecta a la respuesta.
+    pub revision: u32,
+    /// Quién plantea el reto.
+    pub personaje: Personaje,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub etiquetas: Vec<String>,
+    /// La pregunta, en Markdown en línea.
+    pub enunciado: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub codigo: Option<CodigoMarcado>,
+    /// Los demás archivos del programa, si tiene más de uno.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub archivos: Vec<ArchivoExtra>,
+    /// Lo que pasa de verdad con `codigo`, con la respuesta canónica en sus huecos.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub dictamen: Option<Dictamen>,
+    /// Los avisos que da el compilador (nombres de *lint*: `unused_variables`).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub avisos: Vec<String>,
+    /// La escalera del Tuerto: estetoscopio, rayos X y chuleta, en ese orden.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub pistas: Vec<Pista>,
+    /// Las tres razones de la pregunta del porqué, en los retos de elegir.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub porque: Vec<Conocida>,
+    /// Lo que explica el Escribano después de responder, se acierte o no. En Markdown.
+    pub explicacion: String,
+    /// La sección del Libro: `"4.1"`. Su título y su dirección están en el índice.
+    pub libro: String,
+    /// El guion de su lámina: `"G05-mover-string"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub guion: Option<String>,
+    pub cuerpo: Cuerpo,
+}
+
+impl Reto {
+    /// La respuesta correcta de un reto «¿Compila?». Nunca sale hacia la interfaz antes de
+    /// responder. `None` si el reto es de otro tipo.
+    pub fn respuesta_correcta(&self) -> Option<Respuesta> {
+        match (&self.cuerpo, &self.dictamen) {
+            (Cuerpo::Compila { .. }, Some(Dictamen::NoCompila { .. })) => {
+                Some(Respuesta::NoCompila)
+            }
+            // Un programa que entra en pánico también compila.
+            (Cuerpo::Compila { .. }, Some(_)) => Some(Respuesta::Compila),
+            _ => None,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Nivel {
+    /// Reconocer.
+    N1,
+    /// Aplicar.
+    N2,
+    /// Analizar.
+    N3,
+    /// La caja del distrito.
+    J,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Plataforma {
+    Web,
+    Escritorio,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Personaje {
+    Jefe,
+    Reme,
+    Tuerto,
+    Palanca,
+    Montero,
+}
+
+// ---------------------------------------------------------------------------------------------
+// El código y sus marcas
+// ---------------------------------------------------------------------------------------------
+
+/// Un programa con sus huecos y zonas editables, que en el TOML son marcadores:
+///
+/// ```text
+/// TOML:      let copia = @@cuerpo@@;            let botin: @@tipo:String@@ = ...
+/// texto:     let copia = ;                      let botin: String = ...
+/// marcas:                ^ desde = hasta                   ^^^^^^ desde..hasta
+/// ```
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CodigoMarcado {
+    /// El programa sin marcadores: un hueco no ocupa nada y una zona lleva su texto inicial.
+    pub texto: String,
+    /// En el orden en que aparecen.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub marcas: Vec<Marca>,
+}
+
+/// Dónde está un hueco o una zona. `desde` y `hasta` son posiciones en bytes de `texto`, como las
+/// que usa `&texto[desde..hasta]`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Marca {
+    pub id: String,
+    pub desde: usize,
+    pub hasta: usize,
+}
+
+impl CodigoMarcado {
+    /// ¿Caben todas las marcas en el texto, en orden y sin partir ninguna letra? Si no, cortar el
+    /// texto por ellas sería un pánico. Lo comprueba el catálogo al cargar.
+    pub(super) fn es_valido(&self) -> bool {
+        let mut anterior = 0;
+        self.marcas.iter().all(|m| {
+            let bien = anterior <= m.desde && self.texto.get(m.desde..m.hasta).is_some();
+            anterior = m.hasta;
+            bien
+        })
+    }
+
+    /// El programa con `valores` puestos en las marcas, uno por marca y en orden.
+    pub fn con<T: AsRef<str>>(&self, valores: &[T]) -> String {
+        let mut programa = String::with_capacity(self.texto.len());
+        let mut desde = 0;
+        for (marca, valor) in self.marcas.iter().zip(valores) {
+            programa.push_str(&self.texto[desde..marca.desde]);
+            programa.push_str(valor.as_ref());
+            desde = marca.hasta;
+        }
+        programa.push_str(&self.texto[desde..]);
+        programa
+    }
+}
+
+/// Un archivo más del programa, junto a `src/main.rs`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ArchivoExtra {
+    /// `"src/tienda.rs"`.
+    pub ruta: String,
+    pub codigo: String,
+    /// Solo en `src/lib.rs`: cómo se llama la biblioteca al usarla (`use banco::...`). Sin nombre, se
+    /// llama como el binario.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub biblioteca: Option<String>,
+}
+
+// ---------------------------------------------------------------------------------------------
+// Lo que dijo rustc
+// ---------------------------------------------------------------------------------------------
+
+/// Lo que pasó de verdad al compilar y ejecutar un programa. Lo calcula `cargo xtask contenido
+/// --verificar` con el `rustc` real, no quien escribe el reto.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Dictamen {
+    Compila {
+        salida: String,
+    },
+    NoCompila {
+        errores: Vec<ErrorRustc>,
+    },
+    /// Compila, pero entra en pánico al ejecutarse.
+    Panico {
+        linea: u32,
+        mensaje: String,
+        /// Lo que llegó a imprimir antes.
+        salida: String,
+    },
+    /// Compila, pero no llega a terminar: un bucle sin fin, por ejemplo.
+    NoTermina,
+}
+
+/// Un error del compilador.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ErrorRustc {
+    /// `"E0382"`, el nombre de un *lint* o `"sintaxis"`.
+    pub codigo: String,
+    /// La línea de la marca `^^^` principal.
+    pub linea: u32,
+    /// El mensaje completo, tal como sale en la terminal. La ficha del Escribano, traducida parte
+    /// por parte, llega con XT03.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub texto: String,
+}
+
+/// Una respuesta que el contenido ya conoce, con lo que hay que decir de ella.
+///
+/// `T` es la forma de la respuesta: un texto, un número de línea, un texto por hueco...
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Conocida<T = String> {
+    pub valor: T,
+    #[serde(default, skip_serializing_if = "es_falso")]
+    pub correcta: bool,
+    /// En una correcta, una nota («vale, pero sería mejor...»). En una incorrecta, por qué tentaba.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub comentario: Option<String>,
+    /// En una incorrecta, el malentendido que delata.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub malentendido: Option<String>,
+    /// Lo que pasa al compilar el programa con esta respuesta, si se comprobó aparte.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub dictamen: Option<Dictamen>,
+}
+
+fn es_falso(valor: &bool) -> bool {
+    !*valor
+}
+
+// ---------------------------------------------------------------------------------------------
+// Las pistas
+// ---------------------------------------------------------------------------------------------
+
+/// Un peldaño de la escalera del Tuerto. Cuál es lo dice su puesto en la lista.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Pista {
+    pub texto: String,
+    /// Las líneas que se resaltan (rayos X).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub lineas: Vec<u32>,
+    /// El paso de la lámina que se abre (rayos X, si el reto tiene guion).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub paso_guion: Option<u32>,
+    /// Un programa parecido (chuleta).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ejemplo: Option<Ejemplo>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Ejemplo {
+    pub codigo: String,
+    pub salida: String,
+}
+
+// ---------------------------------------------------------------------------------------------
+// Lo propio de cada tipo
+// ---------------------------------------------------------------------------------------------
+
+/// Lo que cambia de un tipo de reto a otro: los 14 del temario y el montaje (plan 6.6.7).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Cuerpo {
+    /// T01. Las opciones se barajan, salvo que tengan un orden natural.
+    OpcionMultiple {
+        /// Hay que marcar todas las correctas y ninguna más.
+        varias: bool,
+        orden_fijo: bool,
+        opciones: Vec<Conocida>,
+    },
+    /// T02. ¿Qué imprime? La correcta es la salida del `dictamen` del reto.
+    PredecirSalida {
+        modo: Modo,
+        /// Salidas equivocadas: las que se ofrecen al elegir o las que se reconocen al escribir.
+        salidas: Vec<Conocida>,
+        /// Se ven los espacios, porque cuentan.
+        mostrar_espacios: bool,
+    },
+    /// T03. ¿Compila? La respuesta sale del `dictamen` del reto.
+    Compila {
+        /// Hay que tocar además la línea del error.
+        pide_linea: bool,
+        /// Lo que se ofrece a quien dice «No compila».
+        motivos: Vec<Conocida>,
+        /// Lo que se ofrece a quien dice «Compila».
+        salidas: Vec<Conocida>,
+    },
+    /// T04. Rellenar el hueco.
+    Hueco {
+        modo: Modo,
+        /// Al elegir: las fichas que se ofrecen.
+        fichas: Vec<String>,
+        /// Uno por marca del código, en el mismo orden.
+        huecos: Vec<Hueco>,
+        /// Si los huecos se corrigen juntos, las respuestas conocidas, con un texto por hueco.
+        combinaciones: Vec<Conocida<Vec<String>>>,
+    },
+    /// T05. Ordenar las líneas del `codigo`.
+    Ordenar {
+        /// Las que ya están en su sitio.
+        fijas: Vec<u32>,
+        /// Grupos de líneas seguidas cuyo orden entre sí da igual.
+        libres: Vec<Vec<u32>>,
+        /// Líneas que sobran. Su `linea` es la del código a la que se parecen.
+        trampas: Vec<Conocida<Linea>>,
+    },
+    /// T06. Arreglar el error.
+    Arreglar {
+        modo: Modo,
+        salida_esperada: String,
+        /// En el escritorio se puede cambiar todo el programa, no solo las zonas.
+        edicion_libre_escritorio: bool,
+        /// Fichas que un arreglo no puede llevar: `"clone"`.
+        prohibido: Vec<String>,
+        /// Un texto por marca del código. El recomendado, si lo hay, es el primero.
+        arreglos: Vec<Conocida<Vec<String>>>,
+    },
+    /// T07. Elegir el tipo de cada dato.
+    ElegirTipo {
+        /// Con el programa delante (capítulos avanzados) en vez de una tabla.
+        firma: bool,
+        opciones: Vec<String>,
+        filas: Vec<FilaTipos>,
+    },
+    /// T08. Encontrar el fallo: primero la línea y después el arreglo.
+    EncontrarBug {
+        salida_esperada: String,
+        /// Las culpables y las que tientan.
+        lineas: Vec<Conocida<u32>>,
+        /// Cómo se da el arreglo.
+        modo: Modo,
+        arreglos: Vec<Conocida<Linea>>,
+    },
+    /// T09. Completar el `match`: un patrón de la paleta en cada brazo.
+    CompletarMatch {
+        modo: Modo,
+        paleta: Vec<String>,
+        /// Lo que se dice de cada ficha: las notas de las buenas y por qué tientan las malas.
+        fichas: Vec<Conocida>,
+        /// Todas las combinaciones, con el puesto en la paleta de la ficha de cada brazo.
+        combinaciones: Vec<Conocida<Vec<u8>>>,
+    },
+    /// T10. Rellenar la tabla de la traza. La respuesta la calcula el motor de memoria.
+    Traza {
+        columnas: Vec<String>,
+        lineas: Vec<u32>,
+        vocabulario: Vocabulario,
+    },
+    /// T11. Leer la ficha del Escribano de otro reto.
+    LeerFicha {
+        de: RetoId,
+        /// El programa del otro reto y los errores que da: puede ser de otro distrito.
+        codigo: String,
+        errores: Vec<ErrorRustc>,
+        preguntas: Vec<PreguntaFicha>,
+    },
+    /// T12. Tocar la línea en la que pasa algo.
+    Senalar { pregunta: String, lineas: Vec<u32> },
+    /// T13. Escribir código de verdad.
+    Escribir {
+        /// Un programa entero, con su `main`, o solo las funciones de `firmas`.
+        programa: bool,
+        /// Se puede jugar en la web: se corrige con `aceptados`.
+        con_red: bool,
+        firmas: Vec<String>,
+        plantilla: Option<String>,
+        /// Solo las pruebas visibles. De las ocultas no llega ni el nombre.
+        pruebas: Vec<Prueba>,
+        aceptados: Vec<String>,
+        /// Nombres que el programa tiene que usar.
+        nombres: Vec<String>,
+        montaje: Option<RetoId>,
+    },
+    /// T14. Un encargo del taller, solo en el escritorio.
+    Encargo {
+        etapa: String,
+        texto: Option<String>,
+    },
+    /// La caja del distrito: varios retos seguidos sobre el mismo programa.
+    Montaje {
+        /// El reto de escribir cuyo programa se monta aquí.
+        de: Option<RetoId>,
+        programa: String,
+        pasos: Vec<RetoId>,
+        invitacion: String,
+    },
+}
+
+/// Cómo se responde: eligiendo entre lo que se ofrece o escribiendo.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Modo {
+    Elegir,
+    Escribir,
+}
+
+/// Un hueco del código.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Hueco {
+    /// Cuántas letras caben en su caja.
+    pub ancho: u32,
+    /// Las aceptadas y las incorrectas conocidas. La primera aceptada es la canónica.
+    pub respuestas: Vec<Conocida>,
+}
+
+/// Una línea entera del programa, cambiada.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Linea {
+    pub linea: u32,
+    pub texto: String,
+}
+
+/// Un dato al que hay que ponerle tipo.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FilaTipos {
+    /// Lo que se lee: «Edad del Jefe».
+    pub dato: String,
+    pub variable: String,
+    /// Un literal de Rust: `65`, `'G'`.
+    pub valor: String,
+    /// El mejor, los demás que valen y los desaconsejados. El mejor es el primero. Un tipo que se
+    /// ofrece y no está aquí está mal, sin una explicación propia.
+    pub tipos: Vec<Conocida>,
+    /// Lo que se explica si se falla.
+    pub explicacion: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Vocabulario {
+    Propiedad,
+    Valores,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PreguntaFicha {
+    pub tipo: TipoPregunta,
+    /// El texto de la etiqueta por la que se pregunta.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub etiqueta: Option<String>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum TipoPregunta {
+    Codigo,
+    LineaPrincipal,
+    LineaDeEtiqueta,
+    QueProponeHelp,
+}
+
+/// Una prueba visible de un reto de escribir.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Prueba {
+    pub nombre: String,
+    pub codigo: String,
+}
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+
+    fn marca(desde: usize, hasta: usize) -> Marca {
+        Marca {
+            id: "hueco".into(),
+            desde,
+            hasta,
+        }
+    }
+
+    fn codigo(texto: &str, marcas: Vec<Marca>) -> CodigoMarcado {
+        CodigoMarcado {
+            texto: texto.into(),
+            marcas,
+        }
+    }
+
+    #[test]
+    fn los_valores_se_ponen_en_su_marca() {
+        // Un hueco vacío delante de `;` y una zona que dice `año`.
+        let codigo = codigo("let x = ; // año", vec![marca(8, 8), marca(13, 17)]);
+        assert!(codigo.es_valido());
+        assert_eq!(codigo.con(&["5", "mes"]), "let x = 5; // mes");
+        // Sin valores, el texto tal cual.
+        assert_eq!(codigo.con::<&str>(&[]), codigo.texto);
+    }
+
+    #[test]
+    fn una_marca_que_no_cabe_no_es_valida() {
+        assert!(!codigo("año", vec![marca(2, 3)]).es_valido()); // parte la ñ
+        assert!(!codigo("abc", vec![marca(1, 9)]).es_valido()); // se sale
+        assert!(!codigo("abc", vec![marca(2, 1)]).es_valido()); // al revés
+        assert!(!codigo("abc", vec![marca(1, 3), marca(2, 3)]).es_valido()); // se pisan
+    }
+}

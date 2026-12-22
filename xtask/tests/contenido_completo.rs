@@ -1,0 +1,1232 @@
+//! Un contenido inventado pero completo: un distrito publicado, con sus tres cajas, su caja del
+//! distrito, su plan del Jefe, un guion y los catálogos. Cada prueba le cambia una cosa y mira qué
+//! dice `cargo xtask contenido`.
+//!
+//! El contenido de verdad todavía está a medias, así que aquí es donde se comprueba que un distrito
+//! terminado pasa entero y llega bien hasta el núcleo.
+
+use std::collections::BTreeMap;
+use std::fs;
+
+use memoria::Guion;
+use nucleo::contenido::{Cuerpo, Indice};
+use nucleo::{CajaId, Catalogo, Parada, RetoId};
+use tempfile::TempDir;
+use xtask::contenido::json::{self, ArchivoJson, Perfil};
+use xtask::contenido::leer::{self, Contenido};
+use xtask::contenido::{Problemas, validar, verificar};
+
+const DISTRITO: &str = "contenido/distritos/03-calle-de-prueba/distrito.toml";
+const RETOS: &str = "contenido/distritos/03-calle-de-prueba/retos";
+const CAJA: &str = "contenido/distritos/03-calle-de-prueba/caja-distrito";
+const GUION: &str = "contenido/distritos/03-calle-de-prueba/guiones/G03-mover.toml";
+
+/// El programa de la caja del distrito; sus pasos lo piden por trozos.
+const PROGRAMA: &str = r#"fn abrir(vueltas: u32) -> u32 {
+    vueltas * 2
+}
+
+fn main() {
+    let total = abrir(4);
+    println!("{total}");
+}
+"#;
+
+/// Los archivos de un contenido, por su ruta desde la raíz de un repositorio de mentira.
+struct Mini(BTreeMap<String, String>);
+
+impl Mini {
+    fn completo() -> Mini {
+        let mut mini = Mini(BTreeMap::new());
+        mini.pon("examples/etapa03_prueba.rs", "fn main() {}\n");
+        mini.pon("contenido/conceptos.toml", CONCEPTOS);
+        mini.pon("contenido/malentendidos.toml", MALENTENDIDOS);
+        mini.pon("contenido/libro.toml", LIBRO);
+        mini.pon(DISTRITO, &distrito());
+        mini.pon(
+            &DISTRITO.replace("distrito.toml", "plan.md"),
+            "El plan del Jefe.\n",
+        );
+        for n in 1..=24 {
+            // La primera variante de cada ranura es de un tipo y la segunda, de otro.
+            let texto = if n % 2 == 1 {
+                de_predecir(n)
+            } else {
+                de_compila(n)
+            };
+            mini.pon(&reto(&format!("R03.{n}")), &texto);
+        }
+        for (id, texto) in [("R03.31", ORDENAR), ("R03.32", HUECO), ("R03.33", PREDECIR)] {
+            mini.pon(&reto(id), &con_programa(id, texto));
+        }
+        mini.pon(&reto("R03.41"), &SENALAR.replace("PORQUE", PORQUE));
+        mini.pon(GUION, GUION_MOVER);
+        mini.pon(&format!("{CAJA}/J03-prueba.toml"), ESCRIBIR);
+        mini.pon(
+            &format!("{CAJA}/J03m-prueba.toml"),
+            &con_programa("J03m", MONTAJE),
+        );
+        mini
+    }
+
+    fn pon(&mut self, ruta: &str, texto: &str) {
+        self.0.insert(ruta.into(), texto.into());
+    }
+
+    /// Cambia un trozo de un archivo. Falla si no está: así ninguna prueba deja de probar sin avisar.
+    fn cambia(mut self, ruta: &str, de: &str, a: &str) -> Mini {
+        let texto = self
+            .0
+            .get_mut(ruta)
+            .unwrap_or_else(|| panic!("no hay {ruta}"));
+        assert!(texto.contains(de), "«{de}» no está en {ruta}");
+        *texto = texto.replacen(de, a, 1);
+        self
+    }
+
+    fn sin(mut self, ruta: &str) -> Mini {
+        self.0
+            .remove(ruta)
+            .unwrap_or_else(|| panic!("no hay {ruta}"));
+        self
+    }
+
+    fn con(mut self, ruta: &str, texto: &str) -> Mini {
+        self.pon(ruta, texto);
+        self
+    }
+
+    /// Lo escribe en una carpeta temporal, lo lee y lo valida.
+    fn validado(&self) -> Validado {
+        let carpeta = tempfile::tempdir().unwrap();
+        for (ruta, texto) in &self.0 {
+            let ruta = carpeta.path().join(ruta);
+            fs::create_dir_all(ruta.parent().unwrap()).unwrap();
+            fs::write(ruta, texto).unwrap();
+        }
+        let repo = carpeta.path();
+        let mut problemas = Problemas::default();
+        let contenido = leer::leer(&repo.join("contenido"), repo, &mut problemas);
+        validar::validar(&contenido, repo, &[], &mut problemas);
+        Validado {
+            carpeta,
+            contenido,
+            problemas,
+        }
+    }
+
+    /// Falla si no hay un problema que contenga los dos trozos, y enseña los que hay.
+    fn dice(self, donde: &str, mensaje: &str) {
+        let lista = self.validado().mensajes();
+        assert!(
+            lista
+                .iter()
+                .any(|m| m.contains(donde) && m.contains(mensaje)),
+            "falta «{donde}» … «{mensaje}» en {lista:#?}"
+        );
+    }
+}
+
+struct Validado {
+    /// Se borra al soltarla.
+    carpeta: TempDir,
+    contenido: Contenido,
+    problemas: Problemas,
+}
+
+impl Validado {
+    fn mensajes(&self) -> Vec<String> {
+        self.problemas.lista.iter().map(|p| p.to_string()).collect()
+    }
+
+    fn json(&self, perfil: Perfil) -> Vec<ArchivoJson> {
+        assert_eq!(self.problemas.errores(), 0, "{:#?}", self.mensajes());
+        let mut problemas = Problemas::default();
+        let instantaneas = self.carpeta.path().join("contenido/instantaneas");
+        let archivos =
+            json::generar(&self.contenido, &instantaneas, perfil, &mut problemas).unwrap();
+        assert_eq!(problemas.errores(), 0, "{:#?}", problemas.lista);
+        archivos
+    }
+}
+
+fn reto(id: &str) -> String {
+    format!("{RETOS}/{id}-prueba.toml")
+}
+
+/// Los pasos y el montaje llevan el programa entero, con lo que cada uno le cambie.
+fn con_programa(id: &str, texto: &str) -> String {
+    let programa = match id {
+        "R03.32" => PROGRAMA.replace("vueltas * 2", "@@cuenta@@"),
+        _ => PROGRAMA.to_string(),
+    };
+    texto.replace("PROGRAMA", &programa)
+}
+
+// ---------------------------------------------------------------------------------------------
+// Lo que está bien
+// ---------------------------------------------------------------------------------------------
+
+#[test]
+fn un_distrito_terminado_pasa_entero() {
+    let lista = Mini::completo().validado().mensajes();
+    // Quedan dos avisos, y los dos se esperan.
+    assert_eq!(lista.len(), 2, "{lista:#?}");
+    assert!(lista[0].contains("sin guion canónico: C03.2"), "{lista:#?}");
+    assert!(
+        lista[1].contains("«escribir» todavía no se verifican"),
+        "{lista:#?}"
+    );
+}
+
+#[test]
+fn el_json_llega_entero_al_nucleo() {
+    let archivos = Mini::completo().validado().json(Perfil::Publicacion);
+    assert_eq!(archivos.len(), 2, "el índice y un distrito");
+    let mut catalogo = Catalogo::desde_json(&archivos[0].texto).unwrap();
+
+    let distrito = catalogo.distrito(Parada::Numero(3)).unwrap();
+    assert!(distrito.publicado);
+    assert_eq!(distrito.pestillo.as_deref(), Some("El de prueba"));
+    assert_eq!(distrito.archivos[0].ruta, archivos[1].ruta);
+    // Tres cajas y la del distrito, con el nombre del montaje.
+    let nombres: Vec<&str> = catalogo.cajas().iter().map(|c| c.nombre.as_str()).collect();
+    assert_eq!(
+        nombres,
+        ["La primera", "La segunda", "La tercera", "La doble vuelta"]
+    );
+
+    // Los retos y los guiones solo están cuando se descarga el distrito.
+    let id = RetoId("R03.32".into());
+    assert!(catalogo.reto(&id).is_none());
+    let caja = catalogo
+        .caja(&CajaId("03-calle-de-prueba/segunda".into()))
+        .cloned();
+    let caja = caja.expect("la caja está en el índice");
+    assert_eq!(catalogo.por_cargar(&caja), Some(archivos[1].ruta.as_str()));
+    let guiones: Vec<Guion> = catalogo.cargar_json(&archivos[1].texto).unwrap();
+    assert_eq!(guiones.len(), 1);
+    assert_eq!(guiones[0].id, "G03-mover");
+    assert_eq!(catalogo.por_cargar(&caja), None);
+
+    // Los marcadores ya son posiciones: el código no lleva ninguno.
+    let compilado = catalogo.reto(&id).unwrap();
+    let codigo = compilado.codigo.as_ref().unwrap();
+    assert!(!codigo.texto.contains("@@"), "{}", codigo.texto);
+    assert_eq!(codigo.marcas.len(), 1);
+    assert!(matches!(compilado.cuerpo, Cuerpo::Hueco { .. }));
+    // De los malentendidos viajan solo los que se citan, y nunca la descripción para quien hace retos.
+    assert!(catalogo.malentendido("doblar-es-sumar").is_some());
+    assert!(!archivos[1].texto.contains("Cree que"));
+    assert!(!archivos[1].texto.contains("nadie-lo-cita"));
+}
+
+/// La versión publicada no trae nada que esté a medias (7.8.1); la de desarrollo, sí.
+#[test]
+fn lo_que_esta_a_medias_no_se_publica() {
+    let a_medias = Mini::completo()
+        .cambia(DISTRITO, "publicado = true", "publicado = false")
+        .validado();
+    let archivos = a_medias.json(Perfil::Publicacion);
+    assert_eq!(archivos.len(), 1, "solo el índice");
+    let indice: Indice = serde_json::from_str(&archivos[0].texto).unwrap();
+    assert!(indice.cajas.is_empty());
+    let distrito = &indice.distritos[0];
+    assert_eq!(distrito.nombre, "Calle de Prueba");
+    assert!(!distrito.publicado && distrito.archivos.is_empty());
+    assert_eq!(a_medias.json(Perfil::Desarrollo).len(), 2);
+
+    // Un reto en borrador que no usa ninguna caja puede convivir con un distrito publicado.
+    let con_borrador = Mini::completo()
+        .cambia(&reto("R03.41"), "\"publicado\"", "\"borrador\"")
+        .validado();
+    let esta = |perfil| con_borrador.json(perfil)[1].texto.contains("R03.41");
+    assert!(esta(Perfil::Desarrollo) && !esta(Perfil::Publicacion));
+}
+
+#[test]
+fn un_distrito_que_pesa_de_mas_es_un_error() {
+    // Texto que brotli no puede encoger: números que no se repiten.
+    let mut semilla = 1_u64;
+    let mut relleno = String::new();
+    for _ in 0..12_000 {
+        semilla = semilla
+            .wrapping_mul(6_364_136_223_846_793_005)
+            .wrapping_add(1);
+        relleno.push_str(&format!("{:x} ", semilla >> 32));
+    }
+    let validado = Mini::completo().validado();
+    let mut contenido = validado.contenido;
+    contenido.distritos[0].retos[0].fuente.explicacion = relleno;
+    let mut problemas = Problemas::default();
+    json::generar(
+        &contenido,
+        validado.carpeta.path(),
+        Perfil::Publicacion,
+        &mut problemas,
+    )
+    .unwrap();
+    let lista: Vec<String> = problemas
+        .lista
+        .iter()
+        .map(|p| p.to_string())
+        .filter(|m| m.starts_with("error"))
+        .collect();
+    assert_eq!(lista.len(), 1, "{lista:#?}");
+    assert!(lista[0].contains("(máximo 40.0 KB)"), "{lista:#?}");
+}
+
+/// Los programas inventados también dicen la verdad, y `[[archivo]]` compila con `rustc`: un módulo
+/// en otro archivo y una biblioteca con nombre propio.
+#[test]
+fn los_archivos_extra_se_verifican_con_rustc() {
+    let repo = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .unwrap();
+    let entorno = match verificar::preparar(repo) {
+        Ok(entorno) => entorno,
+        Err(motivo) => {
+            eprintln!("Sin rustc para verificar ({motivo}): se salta esta prueba");
+            return;
+        }
+    };
+    let revisar = |mini: Mini| -> Vec<String> {
+        let mut validado = mini.validado();
+        assert_eq!(
+            validado.problemas.errores(),
+            0,
+            "{:#?}",
+            validado.mensajes()
+        );
+        // Con unos pocos basta: cada programa cuesta décimas de segundo.
+        validado.contenido.distritos[0].retos.retain(|r| {
+            [
+                "R03.1", "R03.31", "R03.32", "R03.41", "R03.51", "R03.52", "J03m",
+            ]
+            .contains(&r.fuente.id.as_str())
+        });
+        let opciones = verificar::Opciones {
+            hilos: 4,
+            repo: validado.carpeta.path().to_path_buf(),
+            instantaneas: None,
+        };
+        let resumen = verificar::verificar(&validado.contenido, &entorno, &opciones);
+        resumen
+            .problemas
+            .lista
+            .iter()
+            .map(|p| p.to_string())
+            .collect()
+    };
+    let con_archivos = || {
+        Mini::completo()
+            .con(&reto("R03.51"), &con_archivo("R03.51", MODULO))
+            .con(&reto("R03.52"), &con_archivo("R03.52", BIBLIOTECA))
+    };
+    let lista = revisar(con_archivos());
+    assert!(lista.is_empty(), "{lista:#?}");
+
+    // Un error en el archivo de al lado se dice como lo que es, y no como «la línea 2» del reto.
+    let lista = revisar(con_archivos().cambia(&reto("R03.51"), "    7\n", "    \"siete\"\n"));
+    assert_eq!(lista.len(), 1, "{lista:#?}");
+    assert!(lista[0].contains("src/caja.rs"), "{lista:#?}");
+}
+
+// ---------------------------------------------------------------------------------------------
+// Los distritos, sus cajas y sus ranuras
+// ---------------------------------------------------------------------------------------------
+
+/// Lo que falta es un aviso mientras el distrito está a medias y un error al publicarlo.
+#[test]
+fn lo_que_falta_solo_es_un_error_al_publicar() {
+    for (linea, mensaje) in [
+        (
+            "pestillo = \"El de prueba\"\n",
+            "falta el texto del pestillo",
+        ),
+        ("insignia = \"de_prueba\"\n", "falta la insignia"),
+        ("plan = \"plan.md\"\n", "falta el plan del Jefe"),
+        (
+            "desbloqueo = { tras = [] }\n",
+            "falta decir qué distritos van antes",
+        ),
+        (
+            "capitulos_libro = [\"3.3\"]\n",
+            "faltan las secciones del Libro",
+        ),
+        (
+            "conceptos = [\"C03.1\", \"C03.2\"]\n",
+            "faltan C03.1, C03.2",
+        ),
+        ("reto = \"J03\"\n", "falta `reto`"),
+    ] {
+        let sin_linea = || Mini::completo().cambia(DISTRITO, linea, "");
+        sin_linea().dice("error: ", mensaje);
+        sin_linea()
+            .cambia(DISTRITO, "publicado = true", "publicado = false")
+            .dice("aviso: ", mensaje);
+    }
+}
+
+#[test]
+fn las_cajas_de_un_distrito() {
+    for (de, a, mensaje) in [
+        (
+            "parada = 3",
+            "parada = 4",
+            "por el nombre de la carpeta sería 3",
+        ),
+        (
+            "id = \"segunda\"",
+            "id = \"primera\"",
+            "hay dos cajas con este `id`",
+        ),
+        (
+            "intercaladas = 0",
+            "intercaladas = 1",
+            "empiezan en la parada 6",
+        ),
+        (
+            "clase = \"obligatoria\"",
+            "clase = \"blindada\"",
+            "van siempre juntas",
+        ),
+        (
+            "aspecto = \"hucha\"",
+            "aspecto = \"taquilla\"",
+            "la taquilla solo está en el prólogo",
+        ),
+        (
+            "clase = \"obligatoria\"",
+            "clase = \"obligatoria\"\nsala = \"p06a\"",
+            "dice la suya",
+        ),
+        (
+            "\"etapa03_prueba\"",
+            "\"etapa99_nada\"",
+            "no existe examples/etapa99_nada.rs",
+        ),
+        (
+            "tras = []",
+            "tras = [\"02-no-esta\"]",
+            "va detrás de «02-no-esta», que no existe",
+        ),
+        (
+            "tras = []",
+            "tras = [\"03-calle-de-prueba\"]",
+            "se esperan en círculo",
+        ),
+        (
+            "[\"3.3\"]",
+            "[\"9.9\"]",
+            "la sección 9.9 del Libro no está en libro.toml",
+        ),
+        (
+            "\"C03.2\"]",
+            "\"C03.9\"]",
+            "conceptos.toml no pone en este distrito C03.9",
+        ),
+        (
+            "plan.md",
+            "../plan.md",
+            "no existe «../plan.md» en esta carpeta",
+        ),
+    ] {
+        Mini::completo()
+            .cambia(DISTRITO, de, a)
+            .dice("error: ", mensaje);
+    }
+    let sin_primera = distrito().replacen(&caja("primera", "La primera", "hucha", 1), "", 1);
+    Mini::completo()
+        .con(DISTRITO, &sin_primera)
+        .dice("[[cajas]]", "hay 2 cajas obligatorias y tiene que haber 3");
+}
+
+#[test]
+fn las_ranuras_de_una_caja() {
+    let ranura = "variantes = [\"R03.1\", \"R03.2\"]";
+    for (a, mensaje) in [
+        ("variantes = []", "no tiene ninguna variante"),
+        ("variantes = [\"R03.1\"]", "tiene una sola variante"),
+        (
+            "variantes = [\"R03.1\", \"R03.99\"]",
+            "el reto R03.99 no está en 03-calle-de-prueba",
+        ),
+        (
+            "variantes = [\"R03.1\", \"R03.3\"]",
+            "el reto R03.3 ya sale en",
+        ),
+        (
+            "variantes = [\"R03.1\", \"R03.12\"]",
+            "es N1 y R03.12 es N2",
+        ),
+        (
+            "variantes = [\"R03.1\", \"R03.31\"]",
+            "el reto R03.31 ya sale en",
+        ),
+    ] {
+        Mini::completo()
+            .cambia(DISTRITO, ranura, a)
+            .dice("error: ", mensaje);
+    }
+    Mini::completo()
+        .cambia(DISTRITO, "concepto = \"C03.1\"", "concepto = \"C03.2\"")
+        .dice(
+            "ranura 1",
+            "es de C03.2 y el concepto principal de R03.1 es C03.1",
+        );
+    for (a, mensaje) in [
+        ("\"borrador\"", "R03.1 no está publicado, y el distrito sí"),
+        ("\"retirado\"", "R03.1 está retirado"),
+        (
+            "\"publicado\"\nplataformas = [\"escritorio\"]",
+            "R03.1 no se juega en la web",
+        ),
+    ] {
+        Mini::completo()
+            .cambia(&reto("R03.1"), "\"publicado\"", a)
+            .dice("ranura 1", mensaje);
+    }
+}
+
+#[test]
+fn la_caja_del_distrito() {
+    let montaje = format!("{CAJA}/J03m-prueba.toml");
+    let escribir = format!("{CAJA}/J03-prueba.toml");
+    for (ruta, de, a, mensaje) in [
+        (
+            DISTRITO,
+            "\"J03m\"",
+            "\"J03x\"",
+            "el montaje J03x no está en caja-distrito/",
+        ),
+        (
+            DISTRITO,
+            "reto = \"J03\"",
+            "reto = \"J04\"",
+            "el reto J04 no está en caja-distrito/",
+        ),
+        (
+            &montaje,
+            "de = \"J03\"\n",
+            "",
+            "dice ninguno y distrito.toml dice J03",
+        ),
+        (&montaje, "vueltas * 2", "2 * vueltas", "letra por letra"),
+        (
+            &montaje,
+            "println!(\"{total}\")",
+            "println!(\"Van {total}\")",
+            "no tiene el mismo programa que el montaje",
+        ),
+        (
+            &montaje,
+            "\"R03.33\"]",
+            "\"R03.99\"]",
+            "el reto R03.99 no está en los retos de",
+        ),
+        (
+            &montaje,
+            "\"R03.33\"]",
+            "\"R03.2\"]",
+            "R03.2 es de tipo «compila»",
+        ),
+        (
+            &montaje,
+            "\"R03.33\"]",
+            "\"R03.1\"]",
+            "R03.1 ya sale en 03-calle-de-prueba/primera",
+        ),
+        (&montaje, ", \"R03.33\"]", "]", "hay 2 y son de 3 a 6"),
+        (&escribir, "nivel = \"J\"", "nivel = \"N3\"", "nivel"),
+    ] {
+        Mini::completo()
+            .cambia(ruta, de, a)
+            .dice("error: ", mensaje);
+    }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Los catálogos y los guiones
+// ---------------------------------------------------------------------------------------------
+
+#[test]
+fn los_catalogos() {
+    let conceptos = "contenido/conceptos.toml";
+    let malentendidos = "contenido/malentendidos.toml";
+    let libro = "contenido/libro.toml";
+    for (ruta, de, a, mensaje) in [
+        (
+            conceptos,
+            "id = \"C03.2\"",
+            "id = \"C03.1\"",
+            "está repetido",
+        ),
+        (
+            conceptos,
+            "[\"C03.1\"]",
+            "[\"C03.7\"]",
+            "el prerrequisito C03.7 no existe",
+        ),
+        (
+            conceptos,
+            "[\"C03.1\"]",
+            "[\"C03.2\"]",
+            "se piden en círculo: C03.2 → C03.2",
+        ),
+        (
+            conceptos,
+            "libro = \"3.3\"",
+            "libro = \"8.8\"",
+            "la sección 8.8 del Libro",
+        ),
+        (
+            conceptos,
+            "\"G03-mover\"",
+            "\"G03-no-esta\"",
+            "el guion G03-no-esta no existe",
+        ),
+        (
+            conceptos,
+            "llave = \"La ventanilla\"",
+            "llave = \"Una llave con un nombre larguísimo\"",
+            "llave",
+        ),
+        (
+            malentendidos,
+            "descripcion = \"Cree que",
+            "descripcion = \"No sabe que",
+            "empieza por «Cree que»",
+        ),
+        (
+            malentendidos,
+            "concepto = \"C03.1\"",
+            "concepto = \"C09.9\"",
+            "el concepto C09.9 no está",
+        ),
+        (
+            malentendidos,
+            "[\"R03.1\", \"R03.3\"]",
+            "[\"R03.1\"]",
+            "lleva dos retos",
+        ),
+        (
+            malentendidos,
+            "[\"R03.1\", \"R03.3\"]",
+            "[\"R03.1\", \"R03.99\"]",
+            "cita el reto R03.99",
+        ),
+        (
+            libro,
+            "https://book.rustlang-es.org/",
+            "https://ejemplo.test/",
+            "tiene que empezar por",
+        ),
+        (
+            libro,
+            "#:schema esquema/libro.schema.json",
+            "# sin esquema",
+            "la primera línea tiene que ser",
+        ),
+    ] {
+        Mini::completo().cambia(ruta, de, a).dice(ruta, mensaje);
+    }
+    Mini::completo()
+        .sin(malentendidos)
+        .dice(malentendidos, "falta este catálogo");
+}
+
+#[test]
+fn lo_que_cita_un_reto() {
+    for (id, de, a, mensaje) in [
+        (
+            "R03.1",
+            "[\"C03.1\"]",
+            "[\"C03.1\", \"C01.1\"]",
+            "el concepto C01.1 no está",
+        ),
+        (
+            "R03.1",
+            "libro = \"3.3\"",
+            "libro = \"7.7\"",
+            "la sección 7.7 del Libro",
+        ),
+        (
+            "R03.1",
+            "\"doblar-es-sumar\"",
+            "\"no-esta\"",
+            "el malentendido «no-esta»",
+        ),
+        (
+            "R03.41",
+            "\"G03-mover\"",
+            "\"G03-otro\"",
+            "el guion G03-otro no existe",
+        ),
+        (
+            "R03.41",
+            "String::from(\"oro\")",
+            "String::from(\"plata\")",
+            "letra por letra",
+        ),
+        (
+            "R03.41",
+            "variable = \"botin\"",
+            "variable = \"maleta\"",
+            "no hay ningún «mover» de `maleta`",
+        ),
+        (
+            "R03.41",
+            "lineas = [3]",
+            "lineas = [3], paso_guion = 40",
+            "no tiene paso 40",
+        ),
+    ] {
+        Mini::completo()
+            .cambia(&reto(id), de, a)
+            .dice("error: ", mensaje);
+    }
+}
+
+#[test]
+fn los_guiones() {
+    for (de, a, mensaje) in [
+        (
+            "id = \"G03-mover\"",
+            "id = \"G03-otro\"",
+            "el archivo se tiene que llamar «G03-otro.toml»",
+        ),
+        (
+            "id = \"G03-mover\"",
+            "id = \"G04-mover\"",
+            "es del capítulo 4",
+        ),
+        (
+            "linea = 5 }] }",
+            "linea = 4 }] }",
+            "según sus pasos, da E0382 en la línea 5",
+        ),
+        ("op = \"mover\"", "op = \"volar\"", "volar"),
+    ] {
+        Mini::completo().cambia(GUION, de, a).dice(GUION, mensaje);
+    }
+}
+
+#[test]
+fn los_archivos_extra() {
+    let con = |de: &str, a: &str| {
+        Mini::completo()
+            .con(&reto("R03.52"), &con_archivo("R03.52", BIBLIOTECA))
+            .cambia(&reto("R03.52"), de, a)
+    };
+    con("src/lib.rs", "src/main.rs").dice("[[archivo]]", "`src/main.rs` es el `codigo`");
+    con("src/lib.rs", "../lib.rs").dice("[[archivo]]", "la ruta es `src/<nombre>.rs`");
+    con("src/lib.rs", "src/otro.rs").dice("[[archivo]]", "`biblioteca` va solo en `src/lib.rs`");
+    con("\"herrumbre\"", "\"Mal Nombre\"").dice("[[archivo]]", "no vale como nombre de biblioteca");
+
+    // El nombre de la biblioteca llega hasta el núcleo: el taller lo necesita para compilar.
+    let archivos = con("herrumbre", "herrumbre")
+        .validado()
+        .json(Perfil::Publicacion);
+    let mut catalogo = Catalogo::desde_json(&archivos[0].texto).unwrap();
+    catalogo.cargar_json::<Guion>(&archivos[1].texto).unwrap();
+    let compilado = catalogo.reto(&RetoId("R03.52".into())).unwrap();
+    assert_eq!(compilado.archivos[0].ruta, "src/lib.rs");
+    assert_eq!(
+        compilado.archivos[0].biblioteca.as_deref(),
+        Some("herrumbre")
+    );
+}
+
+// ---------------------------------------------------------------------------------------------
+// El contenido inventado
+// ---------------------------------------------------------------------------------------------
+
+const CONCEPTOS: &str = r#"#:schema esquema/conceptos.schema.json
+[[concepto]]
+id = "C03.1"
+nombre = "Llamar a una función"
+distrito = "03-calle-de-prueba"
+libro = "3.3"
+llave = "La ventanilla"
+guion = "G03-mover"
+
+[[concepto]]
+id = "C03.2"
+nombre = "Devolver un valor"
+distrito = "03-calle-de-prueba"
+libro = "3.3"
+llave = "El mostrador de salida"
+prerrequisitos = ["C03.1"]
+"#;
+
+const MALENTENDIDOS: &str = r#"#:schema esquema/malentendidos.schema.json
+[[malentendido]]
+id = "doblar-es-sumar"
+concepto = "C03.1"
+descripcion = "Cree que `* 2` suma dos."
+cuaderno = "`* 2` hace el doble: no suma dos."
+contraste = ["R03.1", "R03.3"]
+
+[[malentendido]]
+id = "imprimir-gasta"
+concepto = "C03.1"
+descripcion = "Cree que `println!` se queda con lo que imprime."
+cuaderno = "`println!` solo mira."
+
+[[malentendido]]
+id = "nadie-lo-cita"
+concepto = "C03.2"
+descripcion = "Cree que alguien lo cita."
+cuaderno = "Ningún reto lo cita."
+"#;
+
+const LIBRO: &str = r#"#:schema esquema/libro.schema.json
+[[seccion]]
+id = "3.3"
+titulo = "Funciones"
+es = "https://book.rustlang-es.org/ch03-03-how-functions-work.html"
+en = "https://doc.rust-lang.org/book/ch03-03-how-functions-work.html"
+"#;
+
+fn distrito() -> String {
+    let cabecera = r#"#:schema ../../esquema/distrito.schema.json
+id = "03-calle-de-prueba"
+parada = 3
+nombre = "Calle de Prueba"
+publicado = true
+capitulos_libro = ["3.3"]
+capitulos_temario = [3]
+conceptos = ["C03.1", "C03.2"]
+etapa_relacionada = "etapa03_prueba"
+plan = "plan.md"
+desbloqueo = { tras = [] }
+pestillo = "El de prueba"
+insignia = "de_prueba"
+"#;
+    let cajas = [
+        caja("primera", "La primera", "hucha", 1),
+        caja("segunda", "La segunda", "caja_fuerte", 9),
+        caja("tercera", "La tercera", "caja_fuerte", 17),
+    ];
+    let final_ = "\n[caja_del_distrito]\nreto = \"J03\"\nmontaje = \"J03m\"\n";
+    format!("{cabecera}{}{final_}", cajas.concat())
+}
+
+/// Una caja de cuatro ranuras y dos variantes, que empieza en el reto `R03.<primero>`.
+fn caja(id: &str, nombre: &str, aspecto: &str, primero: u32) -> String {
+    let ranuras: String = (primero..primero + 8)
+        .step_by(2)
+        .map(|n| {
+            format!(
+                "    {{ concepto = \"C03.1\", nivel = \"{}\", variantes = [\"R03.{n}\", \"R03.{}\"] }},\n",
+                nivel_de(n),
+                n + 1
+            )
+        })
+        .collect();
+    format!(
+        "\n[[cajas]]\nid = \"{id}\"\nnombre = \"{nombre}\"\naspecto = \"{aspecto}\"\nclase = \"obligatoria\"\nintercaladas = 0\nranuras = [\n{ranuras}]\n"
+    )
+}
+
+/// El reparto del canon (d.2): cada caja, más difícil que la anterior.
+fn nivel_de(n: u32) -> &'static str {
+    match n {
+        1..=4 | 9..=10 => "N1",
+        5..=8 | 11..=14 | 17..=20 => "N2",
+        _ => "N3",
+    }
+}
+
+fn cabecera(id: &str, tipo: &str, nivel: &str, pregunta: &str) -> String {
+    format!(
+        r#"#:schema ../../../esquema/reto.schema.json
+id = "{id}"
+tipo = "{tipo}"
+titulo = "Un reto de prueba"
+nivel = "{nivel}"
+conceptos = ["C03.1"]
+estado = "publicado"
+enunciado = "{pregunta}"
+libro = "3.3"
+explicacion = "Es una prueba."
+pistas = [
+    {{ herramienta = "estetoscopio", texto = "Lee despacio." }},
+    {{ herramienta = "rayos_x", texto = "Mira aquí.", lineas = [3] }},
+    {{ herramienta = "chuleta", texto = "Un caso parecido." }},
+]
+"#
+    )
+}
+
+fn de_predecir(n: u32) -> String {
+    let cabecera = cabecera(
+        &format!("R03.{n}"),
+        "predecir_salida",
+        nivel_de(n),
+        "¿Qué aparece en la pantalla?",
+    );
+    // En N1 se elige entre varias salidas; después, se escribe.
+    let (modo, lista, porque) = match nivel_de(n) {
+        "N1" => ("elegir", "candidatas", PORQUE),
+        _ => ("escribir", "conocidas", ""),
+    };
+    format!(
+        r#"{cabecera}codigo = '''
+fn main() {{
+    let vueltas = {n};
+    println!("{{}}", vueltas * 2);
+}}
+'''
+
+[verificacion]
+resultado = "compila"
+salida = "{}"
+
+[predecir_salida]
+modo = "{modo}"
+
+[[predecir_salida.{lista}]]
+salida = "{}"
+malentendido = "doblar-es-sumar"
+feedback = "Es el doble, no dos más."
+
+[[predecir_salida.{lista}]]
+salida = "vueltas"
+malentendido = "imprimir-gasta"
+feedback = "Se imprime el valor, no el nombre."
+
+{porque}"#,
+        n * 2,
+        n + 2
+    )
+}
+
+fn de_compila(n: u32) -> String {
+    let cabecera = cabecera(
+        &format!("R03.{n}"),
+        "compila",
+        nivel_de(n),
+        "¿Compila este programa?",
+    );
+    format!(
+        r#"{cabecera}codigo = '''
+fn main() {{
+    let vueltas = {n};
+    println!("{{vueltas}}");
+    println!("{{vueltas}}");
+}}
+'''
+
+[verificacion]
+resultado = "compila"
+salida = '''
+{n}
+{n}
+'''
+
+[compila]
+
+[[compila.salidas]]
+salida = '''
+{n}
+{n}
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = "{n}"
+malentendido = "imprimir-gasta"
+feedback = "`println!` solo mira: se puede imprimir dos veces."
+"#
+    )
+}
+
+const ORDENAR: &str = r#"#:schema ../../../esquema/reto.schema.json
+id = "R03.31"
+tipo = "ordenar"
+titulo = "Primero, el orden"
+nivel = "N1"
+conceptos = ["C03.2"]
+estado = "publicado"
+enunciado = "¿En qué orden van estas líneas?"
+libro = "3.3"
+explicacion = "La función devuelve lo último que calcula."
+codigo = '''
+PROGRAMA'''
+pistas = [
+    { herramienta = "estetoscopio", texto = "Lee despacio." },
+    { herramienta = "rayos_x", texto = "Mira aquí.", lineas = [6] },
+    { herramienta = "chuleta", texto = "Un caso parecido." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = "8"
+
+[ordenar]
+fijas = [1, 3, 5, 8]
+"#;
+
+const HUECO: &str = r#"#:schema ../../../esquema/reto.schema.json
+id = "R03.32"
+tipo = "hueco"
+titulo = "La cuenta que falta"
+nivel = "N2"
+conceptos = ["C03.2"]
+estado = "publicado"
+enunciado = "¿Qué falta para que devuelva el doble?"
+libro = "3.3"
+explicacion = "La función devuelve lo último que calcula."
+codigo = '''
+PROGRAMA'''
+pistas = [
+    { herramienta = "estetoscopio", texto = "Lee despacio." },
+    { herramienta = "rayos_x", texto = "Mira aquí.", lineas = [2] },
+    { herramienta = "chuleta", texto = "Un caso parecido." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = "8"
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "cuenta"
+aceptadas = [{ texto = "vueltas * 2" }, { texto = "2 * vueltas" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "vueltas + 2"
+malentendido = "doblar-es-sumar"
+feedback = "Eso suma dos: da 6."
+resultado = "compila"
+salida = "6"
+"#;
+
+const PREDECIR: &str = r#"#:schema ../../../esquema/reto.schema.json
+id = "R03.33"
+tipo = "predecir_salida"
+titulo = "La prueba final"
+nivel = "N2"
+conceptos = ["C03.1"]
+estado = "publicado"
+enunciado = "Escribe lo que aparece en la pantalla:"
+libro = "3.3"
+explicacion = "Cuatro vueltas, dos veces."
+codigo = '''
+PROGRAMA'''
+pistas = [
+    { herramienta = "estetoscopio", texto = "Lee despacio." },
+    { herramienta = "rayos_x", texto = "Mira aquí.", lineas = [6] },
+    { herramienta = "chuleta", texto = "Un caso parecido." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = "8"
+
+[predecir_salida]
+modo = "escribir"
+"#;
+
+const MONTAJE: &str = r#"#:schema ../../../esquema/reto.schema.json
+id = "J03m"
+tipo = "montaje"
+titulo = "La doble vuelta"
+nivel = "J"
+conceptos = ["C03.1", "C03.2"]
+estado = "publicado"
+enunciado = "Monta el programa pieza a pieza:"
+libro = "3.3"
+explicacion = "Una función y quien la llama."
+pistas = [
+    { herramienta = "estetoscopio", texto = "Lee despacio." },
+    { herramienta = "rayos_x", texto = "Mira aquí." },
+    { herramienta = "chuleta", texto = "Un caso parecido." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = "8"
+
+[montaje]
+de = "J03"
+programa = '''
+PROGRAMA'''
+pasos = ["R03.31", "R03.32", "R03.33"]
+invitacion = "En el taller puedes escribirla entera."
+"#;
+
+const ESCRIBIR: &str = r#"#:schema ../../../esquema/reto.schema.json
+id = "J03"
+tipo = "escribir"
+titulo = "La doble vuelta"
+nivel = "J"
+conceptos = ["C03.1", "C03.2"]
+estado = "publicado"
+enunciado = "Escribe la función `abrir`:"
+libro = "3.3"
+explicacion = "Una función y quien la llama."
+pistas = [
+    { herramienta = "estetoscopio", texto = "Lee despacio." },
+    { herramienta = "rayos_x", texto = "Mira aquí." },
+    { herramienta = "chuleta", texto = "Un caso parecido." },
+]
+
+[verificacion]
+resultado = "pruebas_pasan"
+
+[escribir]
+forma = "funciones"
+firmas = ["fn abrir(vueltas: u32) -> u32"]
+plantilla = '''
+fn abrir(vueltas: u32) -> u32 {
+    todo!()
+}
+'''
+solucion = '''
+fn abrir(vueltas: u32) -> u32 {
+    vueltas * 2
+}
+'''
+montaje = "J03m"
+
+[[escribir.pruebas]]
+nombre = "hace_el_doble"
+visible = true
+codigo = "assert_eq!(abrir(4), 8);"
+"#;
+
+const SENALAR: &str = r#"#:schema ../../../esquema/reto.schema.json
+id = "R03.41"
+tipo = "senalar"
+titulo = "Señala la línea"
+nivel = "N2"
+conceptos = ["C03.1"]
+estado = "publicado"
+enunciado = "¿En qué línea entrega `botin` su llave?"
+libro = "3.3"
+explicacion = "Al asignarlo a `maleta`."
+guion = "G03-mover"
+codigo = '''
+fn main() {
+    let botin = String::from("oro");
+    let maleta = botin;
+    println!("{maleta}");
+    println!("{botin}");
+}
+'''
+pistas = [
+    { herramienta = "estetoscopio", texto = "Lee despacio." },
+    { herramienta = "rayos_x", texto = "Mira aquí.", lineas = [3] },
+    { herramienta = "chuleta", texto = "Un caso parecido." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 5 }]
+
+[senalar]
+pregunta = "La línea en la que `botin` entrega su llave"
+de_guion = { evento = "mover", variable = "botin" }
+
+PORQUE"#;
+
+/// La pregunta del porqué, que llevan los retos de elegir.
+const PORQUE: &str = r#"[porque]
+razones = [
+    { texto = "Es lo que hace esa línea", correcta = true },
+    { texto = "Imprimirlo se queda con él", malentendido = "imprimir-gasta" },
+    { texto = "Se hace el doble de grande", malentendido = "doblar-es-sumar" },
+]
+"#;
+
+const GUION_MOVER: &str = r#"id = "G03-mover"
+titulo = "Mover un String"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let botin = String::from("oro");
+    let maleta = botin;
+    println!("{maleta}");
+    println!("{botin}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0382", linea = 5 }] }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "botin", tipo = "String", valor = { texto = "oro" } }]
+narracion = "`botin` tiene la llave."
+
+[[paso]]
+linea = 3
+ops = [{ op = "mover", de = "botin", a = "maleta" }]
+narracion = "`botin` entrega la llave a `maleta`."
+
+[[paso]]
+linea = 4
+ops = [{ op = "usar", variable = "maleta" }]
+narracion = "`maleta` se puede leer."
+
+[[paso]]
+linea = 5
+ops = [{ op = "usar", variable = "botin" }]
+narracion = "`botin` ya no tiene la llave."
+"#;
+
+/// Un reto de predecir cuyo programa usa otro archivo.
+fn con_archivo(id: &str, (codigo, archivo): (&str, &str)) -> String {
+    let cabecera = cabecera(
+        id,
+        "predecir_salida",
+        "N2",
+        "Escribe lo que aparece en la pantalla:",
+    );
+    format!(
+        "{cabecera}codigo = '''\n{codigo}'''\n\n{archivo}\n[verificacion]\nresultado = \"compila\"\nsalida = \"7\"\n\n[predecir_salida]\nmodo = \"escribir\"\n"
+    )
+}
+
+const MODULO: (&str, &str) = (
+    r#"mod caja;
+
+fn main() {
+    println!("{}", caja::combinacion());
+}
+"#,
+    r#"[[archivo]]
+ruta = "src/caja.rs"
+contenido = '''
+pub fn combinacion() -> u32 {
+    7
+}
+'''
+"#,
+);
+
+const BIBLIOTECA: (&str, &str) = (
+    r#"use herrumbre::combinacion;
+
+fn main() {
+    println!("{}", combinacion());
+}
+"#,
+    r#"[[archivo]]
+ruta = "src/lib.rs"
+biblioteca = "herrumbre"
+contenido = '''
+pub fn combinacion() -> u32 {
+    7
+}
+'''
+"#,
+);

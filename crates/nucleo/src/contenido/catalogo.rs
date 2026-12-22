@@ -1,0 +1,473 @@
+//! El catálogo: el índice comprobado y los distritos que se han ido cargando.
+
+use std::collections::{BTreeMap, BTreeSet};
+
+use serde::de::DeserializeOwned;
+
+use super::indice::*;
+use super::reto::{CodigoMarcado, Conocida, Cuerpo, Dictamen, ErrorRustc, Nivel, Personaje};
+use super::reto::{Plataforma, Reto, RetoId};
+use crate::error::ErrorNucleo;
+
+/// Las ruedas que caben en una caja: el componente que las dibuja admite 10 (canon d.2).
+const MAX_RUEDAS: usize = 10;
+
+/// Todo el contenido que el núcleo conoce.
+///
+/// Se crea con el índice y va recibiendo distritos con [`cargar`](Catalogo::cargar). Sus campos son
+/// privados porque un catálogo siempre está comprobado: el resto del núcleo da por hecho que cada
+/// caja tiene sus ruedas y que cada variante de un distrito cargado existe.
+#[derive(Debug, Clone)]
+pub struct Catalogo {
+    indice: Indice,
+    retos: BTreeMap<RetoId, Reto>,
+    malentendidos: BTreeMap<String, Malentendido>,
+    /// Las rutas de los archivos ya cargados.
+    cargados: BTreeSet<String>,
+}
+
+impl Catalogo {
+    pub fn nuevo(indice: Indice) -> Result<Catalogo, ErrorNucleo> {
+        comprobar_indice(&indice).map_err(ErrorNucleo::ContenidoInvalido)?;
+        Ok(Catalogo {
+            indice,
+            retos: BTreeMap::new(),
+            malentendidos: BTreeMap::new(),
+            cargados: BTreeSet::new(),
+        })
+    }
+
+    /// Lee `indice.json`.
+    pub fn desde_json(json: &str) -> Result<Catalogo, ErrorNucleo> {
+        Catalogo::nuevo(leer(json)?)
+    }
+
+    /// Lee el JSON de un distrito y lo añade. Devuelve sus guiones: el núcleo no los usa.
+    pub fn cargar_json<G: DeserializeOwned>(&mut self, json: &str) -> Result<Vec<G>, ErrorNucleo> {
+        self.cargar(leer(json)?)
+    }
+
+    /// Añade los retos de un distrito. O entra el archivo entero o no cambia nada. Cargar dos veces
+    /// el mismo no es un error: los retos ya estaban.
+    pub fn cargar<G>(&mut self, archivo: ArchivoDistrito<G>) -> Result<Vec<G>, ErrorNucleo> {
+        let ruta = self
+            .comprobar_archivo(&archivo)
+            .map_err(ErrorNucleo::ContenidoInvalido)?;
+        if self.cargados.insert(ruta) {
+            self.retos
+                .extend(archivo.retos.into_iter().map(|r| (r.id.clone(), r)));
+            self.malentendidos
+                .extend(archivo.malentendidos.into_iter().map(|m| (m.id.clone(), m)));
+        }
+        Ok(archivo.guiones)
+    }
+
+    /// Comprueba un archivo de distrito y dice cuál del índice es.
+    fn comprobar_archivo<G>(&self, archivo: &ArchivoDistrito<G>) -> Result<String, String> {
+        comprobar_version(archivo.version)?;
+        let distrito = self
+            .indice
+            .distritos
+            .iter()
+            .find(|d| d.id == archivo.distrito)
+            .ok_or_else(|| format!("el distrito {} no está en el índice", archivo.distrito))?;
+        let ruta = &distrito
+            .archivos
+            .iter()
+            .find(|a| a.sala == archivo.sala)
+            .ok_or_else(|| format!("el índice no espera esa sala de {}", distrito.id))?
+            .ruta;
+
+        let mut ids = BTreeSet::new();
+        for reto in &archivo.retos {
+            let id = &reto.id;
+            let ya_estaba = !self.cargados.contains(ruta) && self.retos.contains_key(id);
+            if !ids.insert(id) || ya_estaba {
+                return Err(format!("el reto {} está repetido", id.0));
+            }
+            if reto.codigo.as_ref().is_some_and(|c| !c.es_valido()) {
+                return Err(format!("el reto {} tiene una marca fuera del código", id.0));
+            }
+        }
+        // Lo que usan sus cajas tiene que venir aquí: si no, una rueda se quedaría sin pregunta.
+        let suyas = |c: &&Caja| c.parada == distrito.parada && c.sala == archivo.sala;
+        for caja in self.indice.cajas.iter().filter(suyas) {
+            let de_ranuras = caja.ranuras.iter().flat_map(|r| &r.variantes);
+            if let Some(falta) = de_ranuras
+                .chain(&caja.montaje)
+                .chain(&caja.reto)
+                .find(|id| !ids.contains(id))
+            {
+                return Err(format!(
+                    "la caja {} usa el reto {}, que no existe",
+                    caja.id.0, falta.0
+                ));
+            }
+        }
+        Ok(ruta.clone())
+    }
+
+    /// El archivo que hay que cargar antes de jugar una caja, si falta. La taquilla no necesita
+    /// ninguno.
+    pub fn por_cargar(&self, caja: &Caja) -> Option<&str> {
+        if caja.ranuras.is_empty() {
+            return None;
+        }
+        let distrito = self.distrito(caja.parada)?;
+        let archivo = distrito.archivos.iter().find(|a| a.sala == caja.sala)?;
+        (!self.cargados.contains(&archivo.ruta)).then_some(&archivo.ruta)
+    }
+
+    pub fn indice(&self) -> &Indice {
+        &self.indice
+    }
+
+    /// Las cajas de todas las paradas, en el orden en que se juegan.
+    pub fn cajas(&self) -> &[Caja] {
+        &self.indice.cajas
+    }
+
+    pub fn caja(&self, id: &CajaId) -> Option<&Caja> {
+        self.indice.cajas.iter().find(|c| &c.id == id)
+    }
+
+    pub fn distrito(&self, parada: Parada) -> Option<&Distrito> {
+        self.indice.distritos.iter().find(|d| d.parada == parada)
+    }
+
+    /// Un reto, si su distrito está cargado.
+    pub fn reto(&self, id: &RetoId) -> Option<&Reto> {
+        self.retos.get(id)
+    }
+
+    pub fn malentendido(&self, id: &str) -> Option<&Malentendido> {
+        self.malentendidos.get(id)
+    }
+
+    /// El catálogo de ejemplo del *spike* S1: una caja con dos retos «¿Compila?» ya verificados con
+    /// `rustc`. Lo usa la portada provisional hasta que llegue el contenido del prólogo (CO02).
+    pub fn de_ejemplo() -> Catalogo {
+        let concepto = || ConceptoId("C06.3".into());
+        let reto = |id: &str, titulo: &str, codigo: &str, dictamen, explicacion: &str| Reto {
+            id: RetoId(id.into()),
+            titulo: titulo.into(),
+            nivel: Nivel::N1,
+            conceptos: vec![concepto()],
+            plataformas: vec![Plataforma::Web, Plataforma::Escritorio],
+            revision: 1,
+            personaje: Personaje::Jefe,
+            etiquetas: Vec::new(),
+            enunciado: "¿Compila este programa?".into(),
+            codigo: Some(CodigoMarcado {
+                texto: codigo.into(),
+                marcas: Vec::new(),
+            }),
+            archivos: Vec::new(),
+            dictamen: Some(dictamen),
+            avisos: Vec::new(),
+            pistas: Vec::new(),
+            porque: Vec::new(),
+            explicacion: explicacion.into(),
+            libro: "4.2".into(),
+            guion: None,
+            cuerpo: Cuerpo::Compila {
+                pide_linea: false,
+                motivos: Vec::new(),
+                salidas: Vec::<Conocida>::new(),
+            },
+        };
+        let retos = vec![
+            reto(
+                "R06.51",
+                "Dos pases de obra sobre el mismo plano",
+                "fn main() {\n    let mut plano = String::from(\"planta baja\");\n    let pase_a = &mut plano;\n    let pase_b = &mut plano;\n    pase_a.push_str(\", torre norte\");\n    pase_b.push_str(\", torre sur\");\n    println!(\"{plano}\");\n}\n",
+                Dictamen::NoCompila {
+                    errores: vec![ErrorRustc {
+                        codigo: "E0499".into(),
+                        linea: 4,
+                        texto: String::new(),
+                    }],
+                },
+                "Un pase de obra (`&mut`) deja cambiar el contenido, y solo puede haber uno vivo a la vez. `pase_b` nace en la línea 4, cuando `pase_a` todavía se usa en la 5. El Escribano lo para con E0499.",
+            ),
+            reto(
+                "G06.1",
+                "Muchos pases de visita a la vez",
+                "fn main() {\n    let mut plano = String::from(\"planta baja\");\n    let vistazo_a = &plano;\n    let vistazo_b = &plano;\n    println!(\"{vistazo_a} y {vistazo_b}\");\n    plano.push_str(\", zona este\");\n    println!(\"{plano}\");\n}\n",
+                Dictamen::Compila {
+                    salida: "planta baja y planta baja\nplanta baja, zona este\n".into(),
+                },
+                "Puede haber muchos pases de visita (`&`) a la vez. Los dos se usan por última vez en la línea 5, así que en la 6 ya no queda ninguno vivo y `push_str` puede pedir uno de obra.",
+            ),
+        ];
+        let ranuras = retos
+            .iter()
+            .map(|reto| Ranura {
+                concepto: concepto(),
+                nivel: reto.nivel,
+                variantes: vec![reto.id.clone()],
+            })
+            .collect();
+        let parada = Parada::Numero(0);
+        let indice = Indice {
+            version: VERSION_CONTENIDO,
+            distritos: vec![Distrito {
+                id: "00-ejemplo".into(),
+                parada,
+                nombre: "El distrito de ejemplo".into(),
+                publicado: true,
+                pestillo: None,
+                insignia: None,
+                tras: Vec::new(),
+                archivos: vec![ArchivoIndice {
+                    ruta: "ejemplo".into(),
+                    sala: None,
+                }],
+            }],
+            cajas: vec![Caja {
+                id: CajaId("00-ejemplo/hucha".into()),
+                parada,
+                sala: None,
+                nombre: "La hucha de ejemplo".into(),
+                clase: ClaseCaja::Hucha,
+                ranuras,
+                intercaladas: 0,
+                montaje: None,
+                reto: None,
+            }],
+            conceptos: Vec::new(),
+            libro: Vec::new(),
+        };
+        let mut catalogo = Catalogo::nuevo(indice).expect("el índice de ejemplo es correcto");
+        let archivo = ArchivoDistrito::<()> {
+            version: VERSION_CONTENIDO,
+            distrito: "00-ejemplo".into(),
+            sala: None,
+            retos,
+            malentendidos: Vec::new(),
+            guiones: Vec::new(),
+        };
+        catalogo
+            .cargar(archivo)
+            .expect("el distrito de ejemplo es correcto");
+        catalogo
+    }
+}
+
+fn leer<T: DeserializeOwned>(json: &str) -> Result<T, ErrorNucleo> {
+    serde_json::from_str(json).map_err(|e| ErrorNucleo::ContenidoInvalido(e.to_string()))
+}
+
+fn comprobar_version(version: u32) -> Result<(), String> {
+    match version {
+        VERSION_CONTENIDO => Ok(()),
+        _ => Err(format!(
+            "es de la versión {version} y este núcleo lee la {VERSION_CONTENIDO}"
+        )),
+    }
+}
+
+/// Lo que el resto del núcleo da por hecho del índice. Si algo falla, dice qué y dónde.
+fn comprobar_indice(indice: &Indice) -> Result<(), String> {
+    comprobar_version(indice.version)?;
+    let mut paradas = BTreeSet::new();
+    let mut ids_distritos = BTreeSet::new();
+    for distrito in &indice.distritos {
+        if !paradas.insert(distrito.parada) || !ids_distritos.insert(&distrito.id) {
+            return Err(format!("el distrito {} está repetido", distrito.id));
+        }
+    }
+    if let Some(distrito) = indice
+        .distritos
+        .iter()
+        .find(|d| d.tras.iter().any(|p| !paradas.contains(p)))
+    {
+        return Err(format!(
+            "{} va detrás de una parada que no existe",
+            distrito.id
+        ));
+    }
+
+    let mut ids_cajas = BTreeSet::new();
+    let mut usados = BTreeSet::new();
+    for caja in &indice.cajas {
+        let id = &caja.id.0;
+        if !ids_cajas.insert(id) {
+            return Err(format!("la caja {id} está repetida"));
+        }
+        let Some(distrito) = indice.distritos.iter().find(|d| d.parada == caja.parada) else {
+            return Err(format!("la caja {id} está en una parada que no existe"));
+        };
+        let ruedas = caja.ranuras.len();
+        if caja.clase == ClaseCaja::Taquilla {
+            if ruedas > 0 {
+                return Err(format!("la caja {id} es una taquilla y no lleva ranuras"));
+            }
+            continue;
+        }
+        if !(1..=MAX_RUEDAS).contains(&ruedas) {
+            return Err(format!(
+                "la caja {id} tiene {ruedas} ranuras y tiene que tener de 1 a {MAX_RUEDAS}"
+            ));
+        }
+        if !distrito.archivos.iter().any(|a| a.sala == caja.sala) {
+            return Err(format!("no hay ningún archivo con los retos de {id}"));
+        }
+        for ranura in &caja.ranuras {
+            if ranura.variantes.is_empty() {
+                return Err(format!("la caja {id} tiene una ranura sin variantes"));
+            }
+            // Un reto aparece en una sola ranura de todo el juego (plan 6.6.4).
+            if let Some(reto) = ranura.variantes.iter().find(|r| !usados.insert(*r)) {
+                return Err(format!("el reto {} está en dos ranuras", reto.0));
+            }
+        }
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+
+    /// El índice y el distrito del catálogo de ejemplo, por separado.
+    fn piezas() -> (Indice, ArchivoDistrito<String>) {
+        let ejemplo = Catalogo::de_ejemplo();
+        let archivo = ArchivoDistrito {
+            version: VERSION_CONTENIDO,
+            distrito: "00-ejemplo".into(),
+            sala: None,
+            retos: ejemplo.retos.into_values().collect(),
+            malentendidos: Vec::new(),
+            guiones: vec!["un guion".to_string()],
+        };
+        (ejemplo.indice, archivo)
+    }
+
+    /// Los mete por el JSON, que es por donde llegan de verdad.
+    fn por_json(
+        indice: &Indice,
+        archivo: &ArchivoDistrito<String>,
+    ) -> Result<(Catalogo, Vec<String>), ErrorNucleo> {
+        let mut catalogo = Catalogo::desde_json(&serde_json::to_string(indice).unwrap())?;
+        let guiones = catalogo.cargar_json(&serde_json::to_string(archivo).unwrap())?;
+        Ok((catalogo, guiones))
+    }
+
+    #[test]
+    fn el_contenido_va_y_vuelve_en_json() {
+        let (indice, archivo) = piezas();
+        let (catalogo, guiones) = por_json(&indice, &archivo).unwrap();
+        assert_eq!(catalogo.indice, indice);
+        assert_eq!(
+            catalogo.retos.into_values().collect::<Vec<_>>(),
+            archivo.retos
+        );
+        assert_eq!(guiones, ["un guion"]);
+    }
+
+    #[test]
+    fn el_catalogo_dice_que_archivo_falta() {
+        let (indice, archivo) = piezas();
+        let mut catalogo = Catalogo::nuevo(indice).unwrap();
+        let caja = catalogo.cajas()[0].clone();
+        assert_eq!(catalogo.por_cargar(&caja), Some("ejemplo"));
+        assert!(catalogo.reto(&archivo.retos[0].id).is_none());
+
+        catalogo.cargar(archivo.clone()).unwrap();
+        assert_eq!(catalogo.por_cargar(&caja), None);
+        assert!(catalogo.reto(&archivo.retos[0].id).is_some());
+        // Otra vez el mismo: no pasa nada.
+        catalogo.cargar(archivo).unwrap();
+        assert_eq!(catalogo.retos.len(), 2);
+    }
+
+    #[test]
+    fn un_distrito_mal_hecho_no_cambia_el_catalogo() {
+        let (indice, mut archivo) = piezas();
+        archivo.retos.pop();
+        let mut catalogo = Catalogo::nuevo(indice).unwrap();
+        catalogo.cargar(archivo).unwrap_err();
+        assert!(catalogo.retos.is_empty() && catalogo.cargados.is_empty());
+    }
+
+    /// Las piezas de ejemplo con un cambio que las estropea: devuelve la queja.
+    fn queja(estropear: impl Fn(&mut Indice, &mut ArchivoDistrito<String>)) -> String {
+        let (mut indice, mut archivo) = piezas();
+        estropear(&mut indice, &mut archivo);
+        por_json(&indice, &archivo).unwrap_err().to_string()
+    }
+
+    #[test]
+    fn un_contenido_mal_hecho_no_entra() {
+        let otra_parada = Parada::Numero(9);
+        let casos = [
+            (queja(|i, _| i.version = 9), "versión 9"),
+            (queja(|_, a| a.version = 9), "versión 9"),
+            (
+                queja(|i, _| i.distritos.push(i.distritos[0].clone())),
+                "está repetido",
+            ),
+            (
+                queja(|i, _| i.distritos[0].tras.push(otra_parada)),
+                "detrás de una parada que no existe",
+            ),
+            (
+                queja(|i, _| i.cajas[0].parada = otra_parada),
+                "en una parada que no existe",
+            ),
+            (
+                queja(|i, _| i.cajas.push(i.cajas[0].clone())),
+                "está repetida",
+            ),
+            (queja(|i, _| i.cajas[0].ranuras.clear()), "tiene 0 ranuras"),
+            (
+                queja(|i, _| i.cajas[0].ranuras[0].variantes.clear()),
+                "sin variantes",
+            ),
+            (
+                queja(|i, _| i.cajas[0].ranuras[1] = i.cajas[0].ranuras[0].clone()),
+                "en dos ranuras",
+            ),
+            (
+                queja(|i, _| i.cajas[0].clase = ClaseCaja::Taquilla),
+                "no lleva ranuras",
+            ),
+            (
+                queja(|i, _| i.distritos[0].archivos.clear()),
+                "no hay ningún archivo",
+            ),
+            (
+                queja(|_, a| a.distrito = "07-otro".into()),
+                "no está en el índice",
+            ),
+            (
+                queja(|_, a| a.sala = Some("p06a".into())),
+                "no espera esa sala",
+            ),
+            (queja(|_, a| drop(a.retos.pop())), "que no existe"),
+            (
+                queja(|_, a| a.retos.push(a.retos[0].clone())),
+                "está repetido",
+            ),
+            (
+                queja(|_, a| {
+                    a.retos[0]
+                        .codigo
+                        .as_mut()
+                        .unwrap()
+                        .marcas
+                        .push(super::super::Marca {
+                            id: "hueco".into(),
+                            desde: 9_999,
+                            hasta: 9_999,
+                        })
+                }),
+                "una marca fuera del código",
+            ),
+        ];
+        for (mensaje, parte) in casos {
+            assert!(mensaje.contains(parte), "«{mensaje}» no dice «{parte}»");
+        }
+    }
+}

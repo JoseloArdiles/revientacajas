@@ -1,25 +1,35 @@
-//! Fases 2 a 4 (6.8.2), sin `rustc`: campos, referencias entre retos, longitudes, código, pistas,
-//! `[porque]` y términos prohibidos. Lo que el esquema JSON no puede expresar se comprueba aquí.
+//! Fases 2 a 5 (6.8.2), sin `rustc`: campos, longitudes, código, pistas, `[porque]` y términos
+//! prohibidos de cada reto. Lo que el esquema JSON no puede expresar se comprueba aquí; lo que un
+//! archivo cita de otro, en [`super::referencias`].
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::path::Path;
 
 use regex::Regex;
 
-use super::Problemas;
 use super::codigo::{self, Marcador};
+use super::distrito::DistritoFuente;
 use super::fuente::*;
 use super::leer::{Contenido, RetoLeido};
 use super::salida::{en_una_linea, misma_salida};
 use super::textos::{self, TerminoProhibido};
+use super::{Problemas, catalogos, distrito, referencias};
 
 /// Máximo parecido entre la chuleta y el reto (6.6.6): «parecido, no igual».
 pub const PARECIDO_MAXIMO_CHULETA: f64 = 0.8;
 
-/// Valida todo el contenido leído.
-pub fn validar(contenido: &Contenido, terminos: &[TerminoProhibido], problemas: &mut Problemas) {
+/// Valida todo el contenido leído. `repo` es la raíz del repositorio: ahí están las etapas del juego
+/// de terminal que citan los distritos y los encargos.
+pub fn validar(
+    contenido: &Contenido,
+    repo: &Path,
+    terminos: &[TerminoProhibido],
+    problemas: &mut Problemas,
+) {
+    catalogos::validar(&contenido.catalogos, terminos, problemas);
     let mut vistos: HashMap<&str, &str> = HashMap::new();
     for distrito in &contenido.distritos {
-        validar_distrito(distrito, problemas);
+        distrito::validar(distrito, terminos, problemas);
         for reto in &distrito.retos {
             if let Some(anterior) = vistos.insert(&reto.fuente.id, &reto.ruta) {
                 problemas.error(
@@ -34,77 +44,7 @@ pub fn validar(contenido: &Contenido, terminos: &[TerminoProhibido], problemas: 
             validar_reto(reto, &distrito.fuente, terminos, problemas);
         }
     }
-    // Referencias entre retos.
-    for reto in contenido.retos() {
-        if let Some(ficha) = &reto.fuente.leer_ficha {
-            match contenido.buscar(&ficha.de) {
-                None => problemas.error(
-                    &reto.ruta,
-                    "[leer_ficha].de",
-                    format!("el reto {} no existe", ficha.de),
-                ),
-                Some(otro) if otro.fuente.id == reto.fuente.id => problemas.error(
-                    &reto.ruta,
-                    "[leer_ficha].de",
-                    "un reto no puede leer su propia ficha",
-                ),
-                Some(otro) => {
-                    let no_compila = otro
-                        .fuente
-                        .verificacion
-                        .as_ref()
-                        .is_some_and(|v| v.resultado == Resultado::NoCompila);
-                    if !no_compila {
-                        problemas.error(
-                            &reto.ruta,
-                            "[leer_ficha].de",
-                            format!(
-                                "{} tiene que ser un reto que no compila: su ficha es la que se lee",
-                                ficha.de
-                            ),
-                        );
-                    }
-                }
-            }
-        }
-    }
-}
-
-fn validar_distrito(distrito: &super::leer::Distrito, problemas: &mut Problemas) {
-    let f = &distrito.fuente;
-    let ruta = &distrito.ruta;
-    if f.id != distrito.carpeta {
-        problemas.error(
-            ruta,
-            "id",
-            format!(
-                "dice «{}», pero la carpeta se llama «{}»: tienen que ser iguales",
-                f.id, distrito.carpeta
-            ),
-        );
-    }
-    if !coincide(PATRON_DISTRITO, &f.id) {
-        problemas.error(
-            ruta,
-            "id",
-            "formato «05-el-puerto»: dos cifras, guion y minúsculas sin tildes",
-        );
-    }
-    if let Some(numero) = f.id.get(..2).and_then(|n| n.parse::<u32>().ok())
-        && numero != f.parada
-    {
-        problemas.error(
-            ruta,
-            "parada",
-            format!("es {}, pero la carpeta empieza por {numero:02}", f.parada),
-        );
-    }
-    if f.parada > 15 {
-        problemas.error(ruta, "parada", "las paradas van de 0 a 15");
-    }
-    if f.capitulos_temario.is_empty() {
-        problemas.error(ruta, "capitulos_temario", "falta al menos un capítulo");
-    }
+    referencias::validar(contenido, repo, problemas);
 }
 
 /// Valida un reto suelto. Público para las pruebas.
@@ -123,9 +63,22 @@ pub fn validar_reto(
             ruta,
             "id",
             format!(
-                "«{}» no tiene el formato de un reto: R, dos cifras del capítulo, punto y número (R05.51)",
+                "«{}» no tiene el formato de un reto: R, dos cifras del capítulo, punto y número (R05.51), o J05 y J05m en la caja del distrito",
                 f.id
             ),
+        );
+    } else if f.id.starts_with('J') != reto.de_la_caja {
+        problemas.error(
+            ruta,
+            "id",
+            "los retos R van en retos/ y los J, en caja-distrito/: muévelo o cámbiale el identificador",
+        );
+    }
+    if (f.nivel == Nivel::J) != reto.de_la_caja {
+        problemas.error(
+            ruta,
+            "nivel",
+            "`J` es solo, y siempre, el nivel de los retos de caja-distrito/",
         );
     }
     let esperado = format!("{}-", f.id);
@@ -247,13 +200,7 @@ pub fn validar_reto(
             format!("«{guion}» no es un guion: formato G05-mover-string"),
         );
     }
-    if !f.archivo.is_empty() {
-        problemas.aviso(
-            ruta,
-            "[[archivo]]",
-            "los archivos adicionales todavía no los compila la verificación (llega con XT02)",
-        );
-    }
+    validar_archivos(f, ruta, problemas);
 
     // --- La tabla del tipo, y ninguna otra ---
     let presentes = tablas_presentes(f);
@@ -333,7 +280,7 @@ pub fn validar_reto(
             None
         }
     };
-    let es_caja = f.nivel == Nivel::J;
+    let es_caja = f.nivel == Nivel::J || reto.es_paso;
     let maximo = codigo::lineas_maximas(capitulo, es_caja);
     if let Some(canonico) = &canonico {
         codigo::revisar(canonico, maximo, ruta, "codigo", problemas);
@@ -458,13 +405,6 @@ pub fn validar_reto(
                 "con líneas declaradas, el código se verifica: falta [verificacion]",
             );
         }
-        if t.de_guion.is_some() && f.verificacion.is_none() {
-            problemas.aviso(
-                ruta,
-                "[senalar].de_guion",
-                "la respuesta sale del guion, que todavía no se verifica (no hay motor de guiones)",
-            );
-        }
         for linea in &t.lineas {
             if let Err(e) = linea_valida(*linea) {
                 problemas.error(ruta, "[senalar].lineas", e);
@@ -484,15 +424,15 @@ pub fn validar_reto(
             }
         }
     }
-    if matches!(
-        f.tipo,
-        TipoReto::Traza | TipoReto::Escribir | TipoReto::Encargo | TipoReto::Montaje
-    ) {
+    if let Some(t) = &f.montaje {
+        validar_montaje(t, ruta, problemas);
+    }
+    if !f.tipo.se_verifica() {
         problemas.aviso(
             ruta,
             "tipo",
             format!(
-                "los retos de tipo «{}» todavía no se verifican con rustc (llega con XT02 y S10)",
+                "los retos de tipo «{}» todavía no se verifican con rustc (llega con XT03)",
                 f.tipo.nombre()
             ),
         );
@@ -506,7 +446,11 @@ pub fn validar_reto(
 
 /// El programa con los marcadores resueltos con la respuesta canónica (o el contenido inicial,
 /// en `arreglar`). Es el que se compila para `[verificacion]` y el que miden las reglas del código.
+/// El de un montaje es el programa que se monta.
 pub fn codigo_canonico(f: &RetoFuente) -> Result<Option<String>, String> {
+    if let Some(montaje) = &f.montaje {
+        return Ok(Some(montaje.programa.clone()));
+    }
     let Some(codigo) = &f.codigo else {
         return Ok(None);
     };
@@ -559,6 +503,67 @@ fn tablas_presentes(f: &RetoFuente) -> Vec<TipoReto> {
     si(f.encargo.is_some(), TipoReto::Encargo);
     si(f.montaje.is_some(), TipoReto::Montaje);
     lista
+}
+
+/// Los archivos que acompañan a `src/main.rs` (6.6.6).
+fn validar_archivos(f: &RetoFuente, ruta: &str, problemas: &mut Problemas) {
+    let mut rutas = BTreeSet::new();
+    for archivo in &f.archivo {
+        let campo = format!("[[archivo]] {}", archivo.ruta);
+        if !coincide(PATRON_ARCHIVO, &archivo.ruta) || archivo.ruta == "src/main.rs" {
+            problemas.error(
+                ruta,
+                &campo,
+                "la ruta es `src/<nombre>.rs`, en minúsculas y sin subcarpetas; `src/main.rs` es el `codigo`",
+            );
+        }
+        if !rutas.insert(&archivo.ruta) {
+            problemas.error(ruta, &campo, "hay dos archivos con la misma ruta");
+        }
+        match &archivo.biblioteca {
+            Some(_) if archivo.ruta != "src/lib.rs" => {
+                problemas.error(ruta, &campo, "`biblioteca` va solo en `src/lib.rs`");
+            }
+            Some(nombre) if !coincide(PATRON_MARCADOR, nombre) => problemas.error(
+                ruta,
+                &campo,
+                format!("«{nombre}» no vale como nombre de biblioteca: minúsculas, cifras y «_»"),
+            ),
+            _ => {}
+        }
+        codigo::revisar(
+            &archivo.contenido,
+            codigo::lineas_maximas(0, true),
+            ruta,
+            &campo,
+            problemas,
+        );
+    }
+    if !f.archivo.is_empty() && f.codigo.is_none() {
+        problemas.error(
+            ruta,
+            "[[archivo]]",
+            "acompañan a un `codigo`, y este reto no lo tiene",
+        );
+    }
+}
+
+fn validar_montaje(t: &Montaje, ruta: &str, problemas: &mut Problemas) {
+    if !(3..=6).contains(&t.pasos.len()) {
+        problemas.error(
+            ruta,
+            "[montaje].pasos",
+            format!("hay {} y son de 3 a 6", t.pasos.len()),
+        );
+    }
+    if t.programa.contains("@@") {
+        problemas.error(
+            ruta,
+            "[montaje].programa",
+            "es el programa terminado: los marcadores @@...@@ van en los pasos",
+        );
+    }
+    textos::en_linea(&t.invitacion, 200, ruta, "[montaje].invitacion", problemas);
 }
 
 fn validar_verificacion(
@@ -1812,6 +1817,6 @@ pub fn textos_visibles(f: &RetoFuente) -> Vec<(String, &str)> {
     lista
 }
 
-fn coincide(patron: &str, texto: &str) -> bool {
+pub(super) fn coincide(patron: &str, texto: &str) -> bool {
     Regex::new(patron).expect("patrón válido").is_match(texto)
 }

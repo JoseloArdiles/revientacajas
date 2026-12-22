@@ -1,128 +1,460 @@
 //! Fase 13 (6.6.9 y 6.8.2): el JSON que viaja a la web, en `app/static/contenido/`.
 //!
-//! Un `indice.json` y un archivo por distrito con un *hash* en el nombre (así el navegador no usa
-//! una copia vieja). Lo genera `cargo xtask contenido` y no se versiona.
+//! - `indice.json`: distritos, cajas, conceptos y secciones del Libro. Se descarga al abrir el juego.
+//! - `distritos/<distrito>.<huella>.json`: sus retos, los malentendidos que citan y los guiones de
+//!   sus láminas. El Archivo Municipal se parte por salas. La huella cambia con el contenido, así que
+//!   el navegador nunca usa una copia vieja.
 //!
-//! En S5 cada reto viaja con la forma de la fuente (sin campos vacíos) y con sus resultados
-//! precalculados, sacados de las instantáneas de `--verificar`: lo que dijo `rustc` de cada
-//! aceptada, incorrecta, orden o combinación. El tipo compilado `Reto` del núcleo, con los
-//! marcadores resueltos en posiciones y las fichas traducidas, es la tarea NR02.
+//! Las formas son las de `nucleo::contenido`, y antes de darlo por bueno se carga todo en un
+//! `Catalogo`: lo que se escribe es lo que el núcleo sabe leer. No se versiona: lo genera
+//! `cargo xtask contenido`.
 
+use std::collections::BTreeSet;
 use std::path::Path;
 
-use serde_json::{Value, json};
+use memoria::Guion;
+use nucleo::contenido::{
+    ArchivoDistrito, ArchivoIndice, Concepto, Distrito, Indice, Malentendido, Ranura, SeccionLibro,
+    VERSION_CONTENIDO,
+};
+use nucleo::{Caja, CajaId, Catalogo, ClaseCaja, ConceptoId, Parada, RetoId};
+use serde::Serialize;
 
+use super::Problemas;
+use super::compilar::{self, nivel};
+use super::distrito::{Aspecto, Sala, parada_de, salas};
 use super::fuente::Estado;
-use super::instantaneas;
-use super::leer::Contenido;
+use super::leer::{self, Contenido, RetoLeido};
+use super::referencias::{capitulo_de, malentendidos_citados};
+use crate::peso::{con_brotli, kb};
 
-/// Lo escrito: (ruta, bytes) por archivo.
+/// Presupuestos del canon (d.17), comprimido con brotli.
+const MAXIMO_INDICE: u64 = 20 * 1024;
+const MAXIMO_DISTRITO: u64 = 40 * 1024;
+
+/// Qué contenido sale (7.8.1).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Perfil {
+    /// Todo menos los retos retirados, para probar lo que está a medias.
+    Desarrollo,
+    /// Lo que ve quien juega: de los distritos publicados, los retos publicados; de los demás, solo su
+    /// nombre y sus conceptos.
+    Publicacion,
+}
+
+impl Perfil {
+    fn trae_distrito(self, distrito: &leer::Distrito) -> bool {
+        self == Perfil::Desarrollo || distrito.fuente.publicado
+    }
+
+    fn trae_reto(self, reto: &RetoLeido) -> bool {
+        match self {
+            Perfil::Desarrollo => reto.fuente.estado != Estado::Retirado,
+            Perfil::Publicacion => reto.fuente.estado == Estado::Publicado,
+        }
+    }
+}
+
+/// Un JSON listo para escribir.
+#[derive(Debug)]
+pub struct ArchivoJson {
+    /// Desde la carpeta del contenido: `indice.json` o `distritos/05-el-puerto.3f9a1c.json`.
+    pub ruta: String,
+    pub texto: String,
+    /// Bytes comprimido con brotli.
+    pub brotli: u64,
+}
+
+/// Convierte el contenido en sus JSON; el índice es el primero. Lo que pesa de más se apunta en
+/// `problemas`. Falla si el núcleo no puede leer el resultado, que no debería pasar con un contenido
+/// validado.
 pub fn generar(
     contenido: &Contenido,
     instantaneas: &Path,
-    destino: &Path,
-) -> Result<Vec<(String, usize)>, String> {
-    let carpeta = destino.join("distritos");
-    if carpeta.is_dir() {
-        // Se borran los JSON de antes: llevan otro hash en el nombre y no se usarían más.
-        for entrada in std::fs::read_dir(&carpeta)
-            .map_err(|e| e.to_string())?
-            .flatten()
-        {
-            if entrada.path().extension().is_some_and(|e| e == "json") {
-                let _ = std::fs::remove_file(entrada.path());
-            }
-        }
-    }
-    std::fs::create_dir_all(&carpeta)
-        .map_err(|e| format!("no se pudo crear {}: {e}", carpeta.display()))?;
-
-    let mut escritos = Vec::new();
-    let mut indice = Vec::new();
-    for distrito in &contenido.distritos {
-        let mut retos = Vec::new();
-        for reto in &distrito.retos {
-            if reto.fuente.estado == Estado::Retirado {
-                continue;
-            }
-            let mut valor = serde_json::to_value(&reto.fuente).map_err(|e| e.to_string())?;
-            limpiar(&mut valor);
-            if let Some(guardada) =
-                instantaneas::leer(&instantaneas.join(&distrito.carpeta), &reto.fuente.id)
-            {
-                valor["precalculado"] = precalculado(&guardada);
-            }
-            retos.push(valor);
-        }
-        let cuerpo = json!({
-            "distrito": {
-                "id": distrito.fuente.id,
-                "parada": distrito.fuente.parada,
-                "nombre": distrito.fuente.nombre,
-            },
-            "retos": retos,
-        });
-        let texto = serde_json::to_string(&cuerpo).map_err(|e| e.to_string())?;
-        let nombre = format!("{}.{}.json", distrito.carpeta, huella(&texto));
-        std::fs::write(carpeta.join(&nombre), &texto).map_err(|e| e.to_string())?;
-        escritos.push((format!("distritos/{nombre}"), texto.len()));
-        indice.push(json!({
-            "id": distrito.fuente.id,
-            "parada": distrito.fuente.parada,
-            "nombre": distrito.fuente.nombre,
-            "archivo": format!("distritos/{nombre}"),
-            "retos": cuerpo["retos"].as_array().map(Vec::len).unwrap_or(0),
-        }));
-    }
-    let texto = serde_json::to_string(&json!({ "version": 1, "distritos": indice }))
-        .map_err(|e| e.to_string())?;
-    std::fs::write(destino.join("indice.json"), &texto).map_err(|e| e.to_string())?;
-    escritos.insert(0, ("indice.json".into(), texto.len()));
-    Ok(escritos)
-}
-
-/// La tabla que consulta el núcleo en la web: qué dijo `rustc` de cada programa del reto.
-fn precalculado(guardada: &instantaneas::Instantanea) -> Value {
-    Value::Array(
-        guardada
-            .trabajos
+    perfil: Perfil,
+    problemas: &mut Problemas,
+) -> Result<Vec<ArchivoJson>, String> {
+    let mut indice = Indice {
+        version: VERSION_CONTENIDO,
+        distritos: Vec::new(),
+        cajas: Vec::new(),
+        conceptos: conceptos(contenido),
+        libro: contenido
+            .catalogos
+            .libro
+            .fuente
+            .seccion
             .iter()
-            .map(|t| {
-                let errores: Vec<Value> = t
-                    .diagnosticos
-                    .iter()
-                    .filter(|d| d.es_error())
-                    .map(|d| json!({ "codigo": d.codigo_o_sintaxis(), "linea": d.linea }))
-                    .collect();
-                let mut fila = json!({ "nombre": t.nombre, "compila": t.compila });
-                if !errores.is_empty() {
-                    fila["errores"] = Value::Array(errores);
-                }
-                if let Some(salida) = &t.salida {
-                    fila["salida"] = json!(salida);
-                }
-                if let Some(fin) = &t.fin {
-                    fila["fin"] = serde_json::to_value(fin).unwrap_or(Value::Null);
-                }
-                fila
+            .map(|s| SeccionLibro {
+                id: s.id.clone(),
+                titulo: s.titulo.clone(),
+                es: s.es.clone(),
+                en: s.en.clone(),
             })
             .collect(),
+    };
+    let mut de_distritos = Vec::new();
+    for distrito in &contenido.distritos {
+        let f = &distrito.fuente;
+        let publicado = perfil.trae_distrito(distrito);
+        let mut archivos = Vec::new();
+        for sala in salas(f).into_iter().filter(|_| publicado) {
+            let suyos = retos_de(distrito, sala, perfil);
+            let mut retos = Vec::new();
+            for &reto in &suyos {
+                let compilado = compilar::compilar(contenido, reto, instantaneas, problemas)
+                    .map_err(|e| format!("{}: {e}", reto.ruta))?;
+                retos.push(compilado);
+            }
+            let archivo = ArchivoDistrito {
+                version: VERSION_CONTENIDO,
+                distrito: f.id.clone(),
+                sala: sala.map(|s| s.nombre().to_string()),
+                retos,
+                malentendidos: malentendidos(contenido, &suyos),
+                guiones: guiones(contenido, distrito, sala, &suyos),
+            };
+            let nombre = match sala {
+                None => f.id.clone(),
+                Some(sala) => format!("{}-{}", f.id, sala.nombre()),
+            };
+            let json = a_json(&archivo)?;
+            let archivo = ArchivoJson {
+                ruta: format!("distritos/{nombre}.{}.json", huella(&json.0)),
+                texto: json.0,
+                brotli: json.1,
+            };
+            if archivo.brotli > MAXIMO_DISTRITO {
+                let consejo = if f.parada == Parada::Numero(6) && sala.is_none() {
+                    "pártelo por salas"
+                } else {
+                    "quita retos o acorta sus textos"
+                };
+                problemas.error(
+                    &distrito.ruta,
+                    "",
+                    format!(
+                        "{}: {consejo}",
+                        pesa_de_mas(&nombre, archivo.brotli, MAXIMO_DISTRITO)
+                    ),
+                );
+            }
+            archivos.push(ArchivoIndice {
+                ruta: archivo.ruta.clone(),
+                sala: sala.map(|s| s.nombre().to_string()),
+            });
+            de_distritos.push(archivo);
+        }
+        if publicado {
+            indice.cajas.extend(cajas(distrito));
+        }
+        indice.distritos.push(Distrito {
+            id: f.id.clone(),
+            parada: f.parada,
+            nombre: f.nombre.clone(),
+            publicado,
+            pestillo: f.pestillo.clone(),
+            insignia: f.insignia.clone(),
+            tras: f
+                .desbloqueo
+                .iter()
+                .flat_map(|d| &d.tras)
+                .filter_map(|id| parada_de(id))
+                .collect(),
+            archivos,
+        });
+    }
+
+    let (texto, brotli) = a_json(&indice)?;
+    if brotli > MAXIMO_INDICE {
+        problemas.error(
+            &contenido.catalogos.conceptos.ruta,
+            "",
+            pesa_de_mas("indice", brotli, MAXIMO_INDICE),
+        );
+    }
+    let mut todos = vec![ArchivoJson {
+        ruta: "indice.json".into(),
+        texto,
+        brotli,
+    }];
+    todos.extend(de_distritos);
+    comprobar(&todos)?;
+    Ok(todos)
+}
+
+/// Escribe los JSON en `destino` y borra los de antes: llevan otra huella y ya no los pide nadie.
+pub fn escribir(archivos: &[ArchivoJson], destino: &Path) -> Result<(), String> {
+    let carpeta = destino.join("distritos");
+    std::fs::create_dir_all(&carpeta)
+        .map_err(|e| format!("no se pudo crear {}: {e}", carpeta.display()))?;
+    for entrada in std::fs::read_dir(&carpeta)
+        .map_err(|e| e.to_string())?
+        .flatten()
+    {
+        if entrada.path().extension().is_some_and(|e| e == "json") {
+            let _ = std::fs::remove_file(entrada.path());
+        }
+    }
+    for archivo in archivos {
+        std::fs::write(destino.join(&archivo.ruta), &archivo.texto)
+            .map_err(|e| format!("no se pudo escribir {}: {e}", archivo.ruta))?;
+    }
+    Ok(())
+}
+
+/// Lo lee todo como lo leerá la web.
+fn comprobar(archivos: &[ArchivoJson]) -> Result<(), String> {
+    let (indice, distritos) = archivos.split_first().ok_or("no hay índice")?;
+    let mut catalogo = Catalogo::desde_json(&indice.texto).map_err(|e| e.to_string())?;
+    for archivo in distritos {
+        catalogo
+            .cargar_json::<Guion>(&archivo.texto)
+            .map_err(|e| format!("{}: {e}", archivo.ruta))?;
+    }
+    Ok(())
+}
+
+fn a_json(valor: &impl Serialize) -> Result<(String, u64), String> {
+    let texto = serde_json::to_string(valor).map_err(|e| e.to_string())?;
+    let brotli = con_brotli(texto.as_bytes())?;
+    Ok((texto, brotli))
+}
+
+fn pesa_de_mas(nombre: &str, brotli: u64, maximo: u64) -> String {
+    format!(
+        "{nombre}.json pesa {} con brotli (máximo {})",
+        kb(brotli),
+        kb(maximo)
     )
 }
 
-/// Quita lo vacío (`null`, `[]`, `{}`): cada byte cuenta en el presupuesto de 40 KB por distrito.
-fn limpiar(valor: &mut Value) {
-    match valor {
-        Value::Object(objeto) => {
-            objeto.values_mut().for_each(limpiar);
-            objeto.retain(|_, v| {
-                !(v.is_null()
-                    || v.as_array().is_some_and(Vec::is_empty)
-                    || v.as_object().is_some_and(|o| o.is_empty()))
-            });
+// ---------------------------------------------------------------------------------------------
+// Qué va en cada archivo
+// ---------------------------------------------------------------------------------------------
+
+/// La sala de un reto del Archivo Municipal: la de la caja que lo usa o, si no lo usa ninguna, la de
+/// su capítulo (el 6 en la primera y el 7 en la segunda).
+fn sala_de(distrito: &leer::Distrito, id: &str) -> Sala {
+    let f = &distrito.fuente;
+    let en_ranuras = f.cajas.iter().find_map(|caja| {
+        caja.ranuras
+            .iter()
+            .any(|r| r.variantes.iter().any(|v| v == id))
+            .then_some(caja.sala)
+            .flatten()
+    });
+    let montajes = f
+        .cajas_de_sala
+        .iter()
+        .map(|c| (c.sala, &c.reto, &c.montaje))
+        .chain(
+            f.caja_del_distrito
+                .iter()
+                .map(|c| (Sala::P06b, &c.reto, &c.montaje)),
+        );
+    let en_montajes = || {
+        montajes.into_iter().find_map(|(sala, reto, montaje)| {
+            let suyo = montaje == id
+                || reto.as_deref() == Some(id)
+                || pasos_de(distrito, montaje).iter().any(|p| p == id);
+            suyo.then_some(sala)
+        })
+    };
+    en_ranuras
+        .or_else(en_montajes)
+        .unwrap_or_else(|| sala_del_capitulo(id))
+}
+
+fn sala_del_capitulo(id: &str) -> Sala {
+    match capitulo_de(id) {
+        Some(7) => Sala::P06b,
+        _ => Sala::P06a,
+    }
+}
+
+fn pasos_de<'a>(distrito: &'a leer::Distrito, montaje: &str) -> &'a [String] {
+    distrito
+        .retos
+        .iter()
+        .find(|r| r.fuente.id == montaje)
+        .and_then(|r| r.fuente.montaje.as_ref())
+        .map_or(&[], |m| m.pasos.as_slice())
+}
+
+fn retos_de(distrito: &leer::Distrito, sala: Option<Sala>, perfil: Perfil) -> Vec<&RetoLeido> {
+    distrito
+        .retos
+        .iter()
+        .filter(|r| perfil.trae_reto(r))
+        .filter(|r| sala.is_none_or(|s| s == sala_de(distrito, &r.fuente.id)))
+        .collect()
+}
+
+/// Los malentendidos que citan esos retos, en el orden del catálogo.
+fn malentendidos(contenido: &Contenido, retos: &[&RetoLeido]) -> Vec<Malentendido> {
+    let citados: BTreeSet<String> = retos
+        .iter()
+        .flat_map(|r| malentendidos_citados(&r.fuente))
+        .map(|(_, id)| id)
+        .collect();
+    contenido
+        .catalogos
+        .malentendidos
+        .fuente
+        .malentendido
+        .iter()
+        .filter(|m| citados.contains(&m.id))
+        .map(|m| Malentendido {
+            id: m.id.clone(),
+            concepto: ConceptoId(m.concepto.clone()),
+            cuaderno: m.cuaderno.clone(),
+            contraste: m.contraste.iter().cloned().map(RetoId).collect(),
+        })
+        .collect()
+}
+
+/// Los guiones del distrito (o de la sala) y los que piden sus retos, que pueden ser de otro: el suyo
+/// o, si no tienen, el de su concepto principal.
+fn guiones(
+    contenido: &Contenido,
+    distrito: &leer::Distrito,
+    sala: Option<Sala>,
+    retos: &[&RetoLeido],
+) -> Vec<Guion> {
+    let pedidos: BTreeSet<&str> = retos
+        .iter()
+        .filter_map(|r| {
+            let del_concepto = || {
+                let concepto = contenido.catalogos.concepto(r.fuente.conceptos.first()?)?;
+                concepto.guion.as_deref()
+            };
+            r.fuente.guion.as_deref().or_else(del_concepto)
+        })
+        .collect();
+    let propio = |id: &str| {
+        distrito.guiones.iter().any(|g| g.guion.id == id)
+            && sala.is_none_or(|s| s == sala_del_capitulo(id))
+    };
+    contenido
+        .guiones()
+        .map(|g| &g.guion)
+        .filter(|g| pedidos.contains(g.id.as_str()) || propio(&g.id))
+        .cloned()
+        .collect()
+}
+
+fn conceptos(contenido: &Contenido) -> Vec<Concepto> {
+    contenido
+        .catalogos
+        .conceptos
+        .fuente
+        .concepto
+        .iter()
+        .filter_map(|c| {
+            Some(Concepto {
+                id: ConceptoId(c.id.clone()),
+                nombre: c.nombre.clone(),
+                llave: c.llave.clone(),
+                parada: parada_de(&c.distrito)?,
+                libro: c.libro.clone(),
+                prerrequisitos: c.prerrequisitos.iter().cloned().map(ConceptoId).collect(),
+                guion: c.guion.clone(),
+            })
+        })
+        .collect()
+}
+
+// ---------------------------------------------------------------------------------------------
+// Las cajas
+// ---------------------------------------------------------------------------------------------
+
+/// Las cajas de un distrito en el orden en que se juegan. En el Archivo Municipal: las de la primera
+/// sala y la que la cierra, y después las de la segunda y la del distrito.
+fn cajas(distrito: &leer::Distrito) -> Vec<Caja> {
+    let f = &distrito.fuente;
+    let mut lista = Vec::new();
+    for sala in salas(f) {
+        lista.extend(f.cajas.iter().filter(|c| c.sala == sala).map(|c| {
+            Caja {
+                id: CajaId(format!("{}/{}", f.id, c.id)),
+                parada: f.parada,
+                sala: sala.map(|s| s.nombre().to_string()),
+                nombre: c.nombre.clone(),
+                clase: match c.aspecto {
+                    Aspecto::Taquilla => ClaseCaja::Taquilla,
+                    Aspecto::Hucha => ClaseCaja::Hucha,
+                    Aspecto::CajaFuerte => ClaseCaja::CajaFuerte,
+                    Aspecto::CajaBlindada => ClaseCaja::CajaBlindada,
+                },
+                ranuras: c
+                    .ranuras
+                    .iter()
+                    .map(|r| Ranura {
+                        concepto: ConceptoId(r.concepto.clone()),
+                        nivel: nivel(r.nivel),
+                        variantes: r.variantes.iter().cloned().map(RetoId).collect(),
+                    })
+                    .collect(),
+                intercaladas: c.intercaladas,
+                montaje: None,
+                reto: None,
+            }
+        }));
+        for c in f.cajas_de_sala.iter().filter(|c| Some(c.sala) == sala) {
+            lista.push(caja_montada(
+                distrito,
+                sala,
+                ClaseCaja::Sala,
+                &c.reto,
+                &c.montaje,
+            ));
         }
-        Value::Array(lista) => lista.iter_mut().for_each(limpiar),
-        _ => {}
+    }
+    if let Some(c) = &f.caja_del_distrito {
+        let sala = f.con_salas().then_some(Sala::P06b);
+        lista.push(caja_montada(
+            distrito,
+            sala,
+            ClaseCaja::Distrito,
+            &c.reto,
+            &c.montaje,
+        ));
+    }
+    lista
+}
+
+/// La caja del distrito o la de una sala: sus ruedas son los pasos del montaje, y su nombre, el
+/// título del montaje. Su identificador es el del reto de escribirla: `J05`.
+fn caja_montada(
+    distrito: &leer::Distrito,
+    sala: Option<Sala>,
+    clase: ClaseCaja,
+    reto: &Option<String>,
+    montaje: &str,
+) -> Caja {
+    let buscar = |id: &str| distrito.retos.iter().find(|r| r.fuente.id == id);
+    let ranuras = pasos_de(distrito, montaje)
+        .iter()
+        .filter_map(|id| {
+            let paso = &buscar(id)?.fuente;
+            Some(Ranura {
+                concepto: ConceptoId(paso.conceptos.first()?.clone()),
+                nivel: nivel(paso.nivel),
+                variantes: vec![RetoId(id.clone())],
+            })
+        })
+        .collect();
+    Caja {
+        id: CajaId(montaje.trim_end_matches('m').to_string()),
+        parada: distrito.fuente.parada,
+        sala: sala.map(|s| s.nombre().to_string()),
+        nombre: buscar(montaje).map_or_else(String::new, |r| r.fuente.titulo.clone()),
+        clase,
+        ranuras,
+        intercaladas: 0,
+        montaje: Some(RetoId(montaje.to_string())),
+        reto: reto.clone().map(RetoId),
     }
 }
 
@@ -142,15 +474,16 @@ mod pruebas {
     use super::*;
 
     #[test]
-    fn limpia_lo_vacio() {
-        let mut v = json!({ "a": null, "b": [], "c": { "d": [] }, "e": 1 });
-        limpiar(&mut v);
-        assert_eq!(v, json!({ "e": 1 }));
-    }
-
-    #[test]
     fn la_huella_cambia_con_el_contenido() {
         assert_ne!(huella("a"), huella("b"));
         assert_eq!(huella("a").len(), 6);
+    }
+
+    #[test]
+    fn el_mensaje_dice_cuanto_pesa_y_cuanto_puede_pesar() {
+        assert_eq!(
+            pesa_de_mas("06-archivo-municipal", 58 * 1024, MAXIMO_DISTRITO),
+            "06-archivo-municipal.json pesa 58.0 KB con brotli (máximo 40.0 KB)"
+        );
     }
 }

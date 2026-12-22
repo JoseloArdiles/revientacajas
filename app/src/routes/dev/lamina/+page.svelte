@@ -7,12 +7,19 @@
 	// - `?movimiento=completo`, `reducido` o `ninguno`: el nivel de movimiento (`data-movimiento`);
 	//   sin él, el que ha puesto `tema-inicial.js` (Reducidas si el sistema pide menos movimiento);
 	// - `?tema=dia` o `noche`.
+	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import Lamina from '#lib/visual/Lamina.svelte';
 	import { anchoDeLamina } from '#lib/visual/lamina.ts';
-	import { guionResuelto, guionesDisponibles, type GuionResuelto } from '#lib/nucleo/motor.ts';
+	import {
+		cargarMotor,
+		descargarContenido,
+		type GuionResuelto,
+		type Motor
+	} from '#lib/nucleo/motor.ts';
 	import './tokens-lamina.css';
 
+	let motor = $state.raw<Motor>();
 	let ids = $state<string[]>([]);
 	let guion = $state<GuionResuelto | null>(null);
 	let error = $state('');
@@ -28,21 +35,38 @@
 	);
 	let tema = $state(page.url.searchParams.get('tema') ?? 'noche');
 
-	$effect(() => {
-		guionesDisponibles().then(
-			(lista) => (ids = lista),
-			(e) => (error = String(e))
-		);
+	onMount(async () => {
+		try {
+			const conGuiones = await motorConTodo();
+			ids = conGuiones.guiones();
+			motor = conGuiones;
+		} catch (e) {
+			error = String(e);
+		}
 	});
 
+	/** Un motor con todos los distritos. El juego carga solo el que hace falta; aquí se prueban todos. */
+	async function motorConTodo(): Promise<Motor> {
+		const indice = await descargarContenido('indice.json');
+		const { distritos } = JSON.parse(indice) as {
+			distritos: { archivos?: { ruta: string }[] }[];
+		};
+		const rutas = distritos.flatMap((d) => d.archivos ?? []).map((a) => a.ruta);
+		const [{ motor }, ...archivos] = await Promise.all([
+			cargarMotor(indice),
+			...rutas.map(descargarContenido)
+		]);
+		for (const archivo of archivos) motor.cargar_distrito(archivo);
+		return motor;
+	}
+
 	$effect(() => {
-		if (!elegido || anchoPx === 0) return;
-		const id = elegido;
-		const a = ancho;
-		guionResuelto(id, a).then(
-			(g) => (guion = g),
-			(e) => (error = String(e))
-		);
+		if (!motor || !elegido || anchoPx === 0) return;
+		try {
+			guion = motor.guion(elegido, ancho);
+		} catch (e) {
+			error = String(e);
+		}
 	});
 
 	$effect(() => {

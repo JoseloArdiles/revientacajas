@@ -1,13 +1,15 @@
 //! Órdenes propias del proyecto (plan maestro 6.3.3). Se lanzan con `cargo xtask <orden>`.
 //!
 //! - `cargo xtask wasm [--desarrollo] [--superficie-completa]`: compila `nucleo-web` a WebAssembly,
-//!   genera la envoltura JavaScript y los tipos TypeScript en `app/src/lib/nucleo/generado/` y
-//!   enseña cuánto pesa.
+//!   genera la envoltura JavaScript y los tipos TypeScript en `app/src/lib/nucleo/generado/`, enseña
+//!   cuánto pesa y escribe el JSON del contenido, que la interfaz también necesita para compilarse y
+//!   probarse.
 //! - `cargo xtask medir`: compila el WASM de publicación con y sin la superficie completa y
-//!   compara su peso comprimido con el presupuesto (200 KB con brotli).
-//! - `cargo xtask contenido [--verificar]`: valida `contenido/` y lo compila a JSON; con
-//!   `--verificar`, contrasta cada reto con el `rustc` real (plan 6.8). Ver `xtask::contenido`.
-//! - `cargo xtask esquema`: genera el esquema JSON de los retos en `contenido/esquema/`.
+//!   compara su peso comprimido con el presupuesto (200 KB con brotli). También escribe el JSON.
+//! - `cargo xtask contenido [--verificar] [--publicacion]`: valida `contenido/` y lo compila a JSON;
+//!   con `--verificar`, contrasta cada reto con el `rustc` real (plan 6.8), y con `--publicacion`,
+//!   deja fuera lo que está a medias (plan 7.8.1). Ver `xtask::contenido`.
+//! - `cargo xtask esquema`: genera los esquemas JSON del contenido en `contenido/esquema/`.
 //! - `cargo xtask tokens [--comprobar]`: genera `app/src/lib/tema/tokens.css` desde `tokens.toml` y
 //!   comprueba los contrastes declarados (plan 6.5.8). Ver `xtask::tokens`.
 //! - `cargo xtask fuentes`: comprueba que las fuentes `woff2` de `app/static/fuentes/` caben en su
@@ -15,10 +17,11 @@
 
 use std::env;
 use std::fs;
-use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 use std::time::Instant;
+
+use xtask::peso::{con_brotli, kb};
 
 mod orden_contenido;
 mod orden_fuentes;
@@ -33,9 +36,9 @@ fn main() -> ExitCode {
         Some("wasm") => {
             let desarrollo = argumentos.iter().any(|a| a == "--desarrollo");
             let completa = argumentos.iter().any(|a| a == "--superficie-completa");
-            orden_wasm(desarrollo, completa).map(|_| ())
+            orden_wasm(desarrollo, completa).and_then(|_| orden_contenido::solo_json(&raiz()))
         }
-        Some("medir") => orden_medir(),
+        Some("medir") => orden_medir().and_then(|()| orden_contenido::solo_json(&raiz())),
         Some("contenido") => orden_contenido::ejecutar(&argumentos[1..], &raiz()),
         Some("esquema") => orden_contenido::esquema(&raiz()),
         Some("tokens") => orden_tokens::ejecutar(&argumentos[1..], &raiz()),
@@ -44,7 +47,7 @@ fn main() -> ExitCode {
             eprintln!("Uso: cargo xtask wasm [--desarrollo] [--superficie-completa]");
             eprintln!("     cargo xtask medir");
             eprintln!(
-                "     cargo xtask contenido [--verificar] [--aceptar] [--hilos N] [--raiz CARPETA] [--sin-instantaneas]"
+                "     cargo xtask contenido [--verificar] [--publicacion] [--aceptar] [--hilos N] [--raiz CARPETA] [--sin-instantaneas]"
             );
             eprintln!("     cargo xtask esquema");
             eprintln!("     cargo xtask tokens [--comprobar]");
@@ -110,7 +113,9 @@ fn orden_wasm(desarrollo: bool, completa: bool) -> Result<Medida, String> {
         .args(["--target", "web", "--out-name", "nucleo", "--out-dir"])
         .arg(&salida);
     if !desarrollo {
-        bindgen.arg("--remove-producers-section");
+        // Los nombres de las funciones son casi la mitad del archivo y solo sirven para leer mejor la
+        // pila de un pánico. En desarrollo se quedan.
+        bindgen.args(["--remove-producers-section", "--remove-name-section"]);
     }
     ejecutar(
         &mut bindgen,
@@ -187,15 +192,9 @@ fn orden_medir() -> Result<(), String> {
 fn medir(archivo: &Path) -> Result<Medida, String> {
     let datos =
         fs::read(archivo).map_err(|e| format!("no se pudo leer {}: {e}", archivo.display()))?;
-    let mut comprimido = Vec::new();
-    {
-        // Calidad 11 y ventana 22: lo que usa Cloudflare para los archivos estáticos.
-        let mut escritor = brotli::CompressorWriter::new(&mut comprimido, 4096, 11, 22);
-        escritor.write_all(&datos).map_err(|e| e.to_string())?;
-    }
     Ok(Medida {
         bytes: datos.len() as u64,
-        brotli: comprimido.len() as u64,
+        brotli: con_brotli(&datos)?,
     })
 }
 
@@ -208,8 +207,4 @@ fn ejecutar(orden: &mut Command, que: &str) -> Result<(), String> {
     } else {
         Err(format!("falló {que}"))
     }
-}
-
-fn kb(bytes: u64) -> String {
-    format!("{:.1} KB", bytes as f64 / 1024.0)
 }

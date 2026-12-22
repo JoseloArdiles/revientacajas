@@ -1,0 +1,16 @@
+#:schema ../../../contenido/esquema/conceptos.schema.json
+# De prueba: solo lo que citan los tres retos de esta carpeta.
+
+[[concepto]]
+id = "C05.4"
+nombre = "Mover al asignar (`let b = a;`)"
+distrito = "05-el-puerto"
+libro = "4.1"
+llave = "Entregar la llave"
+
+[[concepto]]
+id = "C05.7"
+nombre = "`.clone()`: copia completa, explícita y con coste"
+distrito = "05-el-puerto"
+libro = "4.1"
+llave = "La taquilla gemela"

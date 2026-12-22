@@ -4,7 +4,10 @@
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 
+use xtask::contenido::json::Perfil;
+use xtask::contenido::leer::Contenido;
 use xtask::contenido::{Problemas, esquema, json, leer, textos, validar, verificar};
+use xtask::peso::kb;
 
 struct Argumentos {
     verificar: bool,
@@ -12,6 +15,7 @@ struct Argumentos {
     instantaneas: bool,
     hilos: usize,
     raiz: Option<PathBuf>,
+    perfil: Perfil,
 }
 
 fn leer_argumentos(argumentos: &[String]) -> Result<Argumentos, String> {
@@ -23,12 +27,14 @@ fn leer_argumentos(argumentos: &[String]) -> Result<Argumentos, String> {
             .map(|n| n.get())
             .unwrap_or(4),
         raiz: None,
+        perfil: Perfil::Desarrollo,
     };
     let mut resto = argumentos.iter();
     while let Some(argumento) = resto.next() {
         match argumento.as_str() {
             "--verificar" => leidos.verificar = true,
             "--aceptar" => leidos.aceptar = true,
+            "--publicacion" => leidos.perfil = Perfil::Publicacion,
             "--sin-instantaneas" => leidos.instantaneas = false,
             "--hilos" | "--jobs" => {
                 leidos.hilos = resto
@@ -51,11 +57,10 @@ fn leer_argumentos(argumentos: &[String]) -> Result<Argumentos, String> {
 /// `cargo xtask contenido [--verificar]`.
 pub fn ejecutar(argumentos: &[String], repo: &Path) -> Result<(), String> {
     let opciones = leer_argumentos(argumentos)?;
-    let raiz_por_defecto = repo.join("contenido");
     let raiz = match &opciones.raiz {
         Some(r) if r.is_absolute() => r.clone(),
         Some(r) => std::env::current_dir().map_err(|e| e.to_string())?.join(r),
-        None => raiz_por_defecto.clone(),
+        None => repo.join("contenido"),
     };
     let es_el_contenido = opciones.raiz.is_none();
 
@@ -69,12 +74,8 @@ pub fn ejecutar(argumentos: &[String], repo: &Path) -> Result<(), String> {
         }
     }
 
-    // Fases 1 a 4: sin rustc.
     let inicio = Instant::now();
-    let mut problemas = Problemas::default();
-    let terminos = textos::cargar_terminos(&raiz_por_defecto.join("terminos-prohibidos.toml"))?;
-    let contenido = leer::leer(&raiz, repo, &mut problemas);
-    validar::validar(&contenido, &terminos, &mut problemas);
+    let (contenido, mut problemas) = leer_y_validar(&raiz, repo)?;
     let retos = contenido.retos().count();
     println!(
         "Contenido: {} distritos y {retos} retos leídos y validados en {:.2} s.",
@@ -118,16 +119,57 @@ pub fn ejecutar(argumentos: &[String], repo: &Path) -> Result<(), String> {
     }
 
     if es_el_contenido && problemas.errores() == 0 {
-        let destino = repo.join("app/static/contenido");
-        let escritos = json::generar(&contenido, &raiz.join("instantaneas"), &destino)?;
-        let total: usize = escritos.iter().map(|(_, b)| b).sum();
-        println!(
-            "JSON en app/static/contenido/: {} archivos, {:.1} KB sin comprimir.",
-            escritos.len(),
-            total as f64 / 1024.0
-        );
+        generar_json(&contenido, opciones.perfil, repo, &mut problemas)?;
     }
     terminar(&problemas, &cambiadas, "")
+}
+
+/// Las fases sin `rustc`. Los términos prohibidos son siempre los del juego, también al leer otra
+/// carpeta con `--raiz`.
+fn leer_y_validar(raiz: &Path, repo: &Path) -> Result<(Contenido, Problemas), String> {
+    let terminos = textos::cargar_terminos(&repo.join("contenido/terminos-prohibidos.toml"))?;
+    let mut problemas = Problemas::default();
+    let contenido = leer::leer(raiz, repo, &mut problemas);
+    validar::validar(&contenido, repo, &terminos, &mut problemas);
+    Ok((contenido, problemas))
+}
+
+/// Escribe el JSON de la web si cabe en su presupuesto.
+fn generar_json(
+    contenido: &Contenido,
+    perfil: Perfil,
+    repo: &Path,
+    problemas: &mut Problemas,
+) -> Result<(), String> {
+    let archivos = json::generar(
+        contenido,
+        &contenido.raiz.join("instantaneas"),
+        perfil,
+        problemas,
+    )?;
+    for archivo in &archivos {
+        println!("  {}: {} con brotli", archivo.ruta, kb(archivo.brotli));
+    }
+    if problemas.errores() == 0 {
+        json::escribir(&archivos, &repo.join("app/static/contenido"))?;
+        println!("JSON del contenido en app/static/contenido/.");
+    }
+    Ok(())
+}
+
+/// Lo que necesita la web además del WASM: valida deprisa, sin `rustc`, y escribe el JSON. Los avisos
+/// se callan, que para verlos está `cargo xtask contenido`.
+pub fn solo_json(repo: &Path) -> Result<(), String> {
+    let (contenido, mut problemas) = leer_y_validar(&repo.join("contenido"), repo)?;
+    if problemas.errores() == 0 {
+        generar_json(&contenido, Perfil::Desarrollo, repo, &mut problemas)?;
+    }
+    match problemas.errores() {
+        0 => Ok(()),
+        errores => Err(format!(
+            "el contenido tiene {errores} errores: míralos con `cargo xtask contenido`"
+        )),
+    }
 }
 
 fn terminar(problemas: &Problemas, cambiadas: &[String], consejo: &str) -> Result<(), String> {

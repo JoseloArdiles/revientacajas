@@ -13,8 +13,11 @@ use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
+use taller::compilar::{Archivo, Opciones, compilar_archivos};
 use taller::ejecutar::Ejecutor;
 use taller::{Diagnostico, FinPrograma, Rustc};
+
+use super::fuente::RetoFuente;
 
 /// Topes de la ejecución nativa (6.8.3): 5 s y 64 KB de salida.
 const TIEMPO_NATIVO: Duration = Duration::from_secs(5);
@@ -36,6 +39,9 @@ pub struct Diag {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub codigo: Option<String>,
     pub mensaje: String,
+    /// Si no es de `src/main.rs`, el archivo al que se refiere `linea`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub archivo: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub linea: Option<u32>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -87,15 +93,64 @@ pub struct Encargo {
     pub nativo: bool,
 }
 
+/// Un programa entero: `src/main.rs` y los archivos que lo acompañan, si los tiene (`[[archivo]]`).
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct Programa {
+    /// Pares de ruta y código.
+    archivos: Vec<(String, String)>,
+    /// El nombre de la biblioteca de `src/lib.rs`.
+    biblioteca: String,
+}
+
+/// Cómo se llaman el binario y, si el reto no dice otra cosa, la biblioteca.
+const NOMBRE: &str = "golpe";
+
+impl Programa {
+    /// Un `src/main.rs` y nada más.
+    pub fn suelto(codigo: String) -> Programa {
+        Programa {
+            archivos: vec![("src/main.rs".into(), codigo)],
+            biblioteca: NOMBRE.into(),
+        }
+    }
+
+    /// `codigo` con los archivos que acompañan al reto.
+    pub fn del_reto(f: &RetoFuente, codigo: String) -> Programa {
+        let mut programa = Programa::suelto(codigo);
+        for archivo in &f.archivo {
+            programa
+                .archivos
+                .push((archivo.ruta.clone(), archivo.contenido.clone()));
+            if let Some(nombre) = &archivo.biblioteca {
+                programa.biblioteca = nombre.clone();
+            }
+        }
+        programa
+    }
+
+    fn tiene_biblioteca(&self) -> bool {
+        self.archivos.iter().any(|(ruta, _)| ruta == "src/lib.rs")
+    }
+}
+
 /// Compila el programa en el taller y, si hace falta, lo ejecuta allí y en nativo.
 pub fn compilar_y_ejecutar(
     entorno: &Entorno,
-    codigo: &str,
+    programa: &Programa,
     entrada: &str,
     argumentos: &[String],
     encargo: Encargo,
 ) -> Hecho {
-    let compilado = match taller::compilar::compilar(&entorno.rustc, codigo) {
+    let archivos: Vec<Archivo> = programa
+        .archivos
+        .iter()
+        .map(|(ruta, codigo)| Archivo::new(ruta, codigo))
+        .collect();
+    let opciones = Opciones {
+        biblioteca: Some(programa.biblioteca.clone()),
+        ..Opciones::default()
+    };
+    let compilado = match compilar_archivos(&entorno.rustc, &archivos, &opciones) {
         Ok(compilado) => compilado,
         Err(error) => return Hecho::fallido(error),
     };
@@ -130,7 +185,7 @@ pub fn compilar_y_ejecutar(
     });
     // Si en el taller no terminó (bucle sin fin, pila...), en nativo tampoco: no se espera 5 s.
     if encargo.nativo && termino {
-        match ejecutar_nativo(&entorno.rustc, codigo, entrada, argumentos) {
+        match ejecutar_nativo(&entorno.rustc, programa, entrada, argumentos) {
             Ok(corridas) => hecho.nativo = corridas,
             Err(error) => hecho.fallo = Some(error),
         }
@@ -157,6 +212,7 @@ pub fn normalizar(d: &Diagnostico) -> Diag {
         nivel: d.nivel.clone(),
         codigo: d.codigo.clone(),
         mensaje: d.mensaje.clone(),
+        archivo: d.archivo.clone().filter(|a| a != "src/main.rs"),
         linea: d.linea,
         columna: d.columna,
         texto: normalizar_texto(&d.texto),
@@ -177,7 +233,7 @@ pub fn normalizar_texto(texto: &str) -> String {
 /// Compila en nativo (`rustc` para este equipo) y ejecuta tres veces con 5 s de tope.
 fn ejecutar_nativo(
     rustc: &Rustc,
-    codigo: &str,
+    programa: &Programa,
     entrada: &str,
     argumentos: &[String],
 ) -> Result<Vec<Corrida>, String> {
@@ -186,19 +242,61 @@ fn ejecutar_nativo(
         .tempdir()
         .map_err(|e| format!("no se pudo crear la carpeta temporal: {e}"))?;
     std::fs::create_dir(carpeta.path().join("src")).map_err(|e| e.to_string())?;
-    std::fs::write(carpeta.path().join("src/main.rs"), codigo).map_err(|e| e.to_string())?;
-    let ejecutable = carpeta
-        .path()
-        .join(format!("golpe{}", std::env::consts::EXE_SUFFIX));
+    for (ruta, codigo) in &programa.archivos {
+        std::fs::write(carpeta.path().join(ruta), codigo).map_err(|e| e.to_string())?;
+    }
+
+    // Primero la biblioteca, si la hay, y después el binario, que la usa: como Cargo.
+    let mut externo = Vec::new();
+    if programa.tiene_biblioteca() {
+        let nombre = &programa.biblioteca;
+        let rlib = format!("lib{nombre}.rlib");
+        compilar_nativo(
+            rustc,
+            carpeta.path(),
+            &[
+                "--crate-type",
+                "lib",
+                "--crate-name",
+                nombre,
+                "src/lib.rs",
+                "-o",
+                &rlib,
+            ],
+        )?;
+        externo = vec!["--extern".to_string(), format!("{nombre}={rlib}")];
+    }
+    let ejecutable = format!("{NOMBRE}{}", std::env::consts::EXE_SUFFIX);
+    let mut argumentos_rustc = vec![
+        "--crate-type",
+        "bin",
+        "--crate-name",
+        NOMBRE,
+        "src/main.rs",
+        "-o",
+        &ejecutable,
+    ];
+    argumentos_rustc.extend(externo.iter().map(String::as_str));
+    compilar_nativo(rustc, carpeta.path(), &argumentos_rustc)?;
+    (0..EJECUCIONES_NATIVAS)
+        .map(|_| {
+            una_ejecucion(
+                &carpeta.path().join(&ejecutable),
+                carpeta.path(),
+                entrada,
+                argumentos,
+            )
+        })
+        .collect()
+}
+
+/// Una llamada a `rustc` con las opciones fijas de 6.8.3 y las que se le pasan.
+fn compilar_nativo(rustc: &Rustc, carpeta: &Path, argumentos: &[&str]) -> Result<(), String> {
     let salida = Command::new(&rustc.ruta)
-        .current_dir(carpeta.path())
+        .current_dir(carpeta)
         .args([
             "--edition",
             "2024",
-            "--crate-name",
-            "golpe",
-            "--crate-type",
-            "bin",
             "--error-format=json",
             "--color",
             "never",
@@ -206,27 +304,23 @@ fn ejecutar_nativo(
             "debug-assertions=on",
             "-C",
             "overflow-checks=on",
-            "src/main.rs",
-            "-o",
         ])
-        .arg(&ejecutable)
+        .args(argumentos)
         .env_remove("RUSTC_BOOTSTRAP")
         .output()
         .map_err(|e| format!("no se pudo lanzar rustc en nativo: {e}"))?;
-    if !salida.status.success() {
-        return Err(format!(
-            "compila en el taller (wasm32-wasip1) pero no en nativo. ¿Falta el enlazador (Visual Studio Build Tools en Windows, cc en Linux)? {}",
-            String::from_utf8_lossy(&salida.stderr)
-                .lines()
-                .filter_map(|l| serde_json::from_str::<serde_json::Value>(l).ok())
-                .filter_map(|v| v.get("message").and_then(|m| m.as_str()).map(String::from))
-                .collect::<Vec<_>>()
-                .join(" / ")
-        ));
+    if salida.status.success() {
+        return Ok(());
     }
-    (0..EJECUCIONES_NATIVAS)
-        .map(|_| una_ejecucion(&ejecutable, carpeta.path(), entrada, argumentos))
-        .collect()
+    Err(format!(
+        "compila en el taller (wasm32-wasip1) pero no en nativo. ¿Falta el enlazador (Visual Studio Build Tools en Windows, cc en Linux)? {}",
+        String::from_utf8_lossy(&salida.stderr)
+            .lines()
+            .filter_map(|l| serde_json::from_str::<serde_json::Value>(l).ok())
+            .filter_map(|v| v.get("message").and_then(|m| m.as_str()).map(String::from))
+            .collect::<Vec<_>>()
+            .join(" / ")
+    ))
 }
 
 fn una_ejecucion(

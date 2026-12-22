@@ -24,7 +24,7 @@ fn la_verificacion_caza_los_tres_retos_mal_etiquetados() {
         .expect("la lista del canon se lee");
     let mut problemas = Problemas::default();
     let contenido = leer::leer(&raiz, &repo, &mut problemas);
-    validar::validar(&contenido, &terminos, &mut problemas);
+    validar::validar(&contenido, &repo, &terminos, &mut problemas);
     // La validación rápida no ve nada raro: los campos están bien escritos. Solo rustc sabe que
     // lo que afirman es falso.
     assert_eq!(problemas.errores(), 0, "{:#?}", problemas.lista);

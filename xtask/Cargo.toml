@@ -20,8 +20,10 @@ schemars = "1.2.3"
 insta = "1.49.0"
 # Términos prohibidos del canon (contenido/terminos-prohibidos.toml usa la sintaxis de `regex`).
 regex = "1.13.2"
-# Las fichas del analizador léxico real de rustc (nombres con tilde, parecido de la chuleta).
+# Los tipos compilados del contenido y las fichas del analizador léxico real de rustc.
 nucleo = { path = "../crates/nucleo" }
+# Leer y validar los guiones de las láminas, que viajan en el JSON de su distrito (plan 6.9).
+memoria = { path = "../crates/memoria" }
 # El taller compila con el rustc real hacia wasm32-wasip1 y ejecuta en wasmtime con límites.
 taller = { path = "../crates/taller" }
 # Carpeta temporal para compilar en nativo (la misma versión que usa el taller).
