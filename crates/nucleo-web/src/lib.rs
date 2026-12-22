@@ -13,37 +13,54 @@ use nucleo::{Accion, Catalogo, Partida, Resultado, VistaPartida};
 use tsify::{Ts, Tsify};
 use wasm_bindgen::prelude::*;
 
-/// El motor del juego tal como lo ve JavaScript.
+/// El motor del juego tal como lo ve JavaScript: la partida y el contenido con el que se juega.
 #[wasm_bindgen]
 pub struct Motor {
     partida: Partida,
+    catalogo: Catalogo,
 }
 
 #[wasm_bindgen]
 impl Motor {
-    /// Partida nueva. Sin `catalogo` (JSON), usa el catálogo de ejemplo del esqueleto.
+    /// Abre la partida `guardada` (el texto que dio `exportar`) o, si no hay, una nueva.
+    ///
+    /// `semilla` sale de `crypto.getRandomValues` y solo cuenta para las nuevas: una guardada sigue
+    /// con la suya. Sin `catalogo` (JSON), usa el de ejemplo.
     #[wasm_bindgen(constructor)]
-    pub fn new(catalogo: Option<String>) -> Result<Motor, JsError> {
+    pub fn new(
+        catalogo: Option<String>,
+        guardada: Option<String>,
+        semilla: u64,
+    ) -> Result<Motor, JsError> {
         console_error_panic_hook::set_once();
         let catalogo = match catalogo {
             Some(json) => Catalogo::desde_json(&json)?,
             None => Catalogo::de_ejemplo(),
         };
-        Ok(Motor {
-            partida: Partida::nueva(catalogo),
-        })
+        let partida = match guardada {
+            Some(json) => Partida::cargar(&json, &catalogo)?,
+            None => Partida::nueva(semilla),
+        };
+        Ok(Motor { partida, catalogo })
     }
 
     /// La única puerta para cambiar la partida. `ahora`: minutos locales desde una época fija.
     pub fn despachar(&mut self, accion: Ts<Accion>, ahora: u32) -> Result<Ts<Resultado>, JsError> {
         let accion: Accion = accion.to_rust()?;
-        let resultado = self.partida.despachar(accion, ahora)?;
+        let resultado = self.partida.despachar(&self.catalogo, accion, ahora)?;
         Ok(resultado.into_ts()?)
     }
 
     /// Lo que la interfaz pinta, sin soluciones.
     pub fn vista(&self) -> Result<Ts<VistaPartida>, JsError> {
-        Ok(self.partida.vista().into_ts()?)
+        Ok(self.partida.vista(&self.catalogo).into_ts()?)
+    }
+
+    /// La partida, para guardarla. Es un texto opaco: se guarda y se devuelve **tal cual**. Pasarlo
+    /// por `JSON.parse` y `JSON.stringify` estropearía el estado del azar, que no cabe en un número
+    /// de JavaScript.
+    pub fn exportar(&self) -> String {
+        self.partida.exportar()
     }
 }
 

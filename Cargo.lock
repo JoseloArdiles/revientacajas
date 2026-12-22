@@ -2508,7 +2508,9 @@ dependencies = [
 name = "nucleo"
 version = "0.0.1"
 dependencies = [
+ "proptest",
  "ra-ap-rustc_lexer",
+ "rand 0.9.5",
  "serde",
  "serde_json",
  "tsify",

@@ -20,3 +20,10 @@ serde_json.workspace = true
 rustc_lexer = { package = "ra-ap-rustc_lexer", version = "=0.190.0" }
 tsify = { version = "0.5.8", default-features = false, features = ["js"], optional = true }
 wasm-bindgen = { version = "=0.2.130", optional = true }
+
+[dev-dependencies]
+# Secuencias de acciones al azar (plan 7.6.2). Sin las features de serie: ni `fork` ni `timeout`.
+proptest = { version = "=1.12.0", default-features = false, features = ["std"] }
+# Solo para `tests/clasico_terminal.rs`, que compila el `src/caja.rs` del juego de terminal, y ese
+# usa `rand`. El núcleo tiene su propio generador (`azar.rs`): no lo uses fuera de las pruebas.
+rand = "0.9"
