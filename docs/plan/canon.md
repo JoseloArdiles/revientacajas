@@ -1,13 +1,19 @@
 # Canon de Revientacajas: la fuente única de verdad
 
 > Documento del plan maestro de **Revientacajas: el golpe del siglo**, el videojuego para aprender
-> Rust jugando. Lo redacta la edición jefe del plan el 16 de diciembre de 2026. Versión 1.5 del canon:
+> Rust jugando. Lo redacta la edición jefe del plan el 16 de diciembre de 2026. Versión 1.6 del canon:
 > la versión 1, la revisión 1.1 del mismo día (K81 a K107, apartado e.7), la revisión 1.2, que
 > aplica tus decisiones del 16-12-2026 (K108 a K113, apartado e.8), la revisión 1.3, que aplica
 > tus decisiones del 18-12-2026 sobre FP12 y FP13 (apartado e.9), la revisión 1.4, del mismo día,
-> que corrige contradicciones del propio canon y entre documentos (K114 a K133, apartado e.10), y la
+> que corrige contradicciones del propio canon y entre documentos (K114 a K133, apartado e.10), la
 > revisión 1.5, también del 18-12-2026, que aplica tus decisiones sobre FP6, FP9 y FP10 (apartado
-> e.11). **Aprobado por ti el 18-12-2026**, al revisar el plan [usuario].
+> e.11), y la revisión 1.6, del 21-12-2026, que aplica tus respuestas a lo que dejaron los *spikes* de
+> H0 (apartado e.12). **Aprobado por ti el 18-12-2026**, al revisar el plan [usuario].
+>
+> **Cambios de la versión 1.6.** Sin conflictos nuevos [usuario rev. 1.7]: los tokens `granate-texto` y
+> `sobre-granate` (d.13); el nivel de animación si el sistema pide menos movimiento (d.14); las columnas
+> de los retos, con 60 sin aviso y 72 como máximo, y cómo se cuenta el código de los encargos T14
+> (d.17); y la forma del `id` de distrito con `[0-9]` (K115). Detalle en e.12.
 >
 > **Cambios de la versión 1.5.** Sin conflictos nuevos: aplica tres tareas de la Fase P que
 > decidiste no hacer [usuario FP6] [usuario FP9] [usuario FP10]. Sin probadores externos, las rondas
@@ -1037,7 +1043,9 @@ arquitectura («sodio de noche, cianotipo de día»: `#141A2E`, `#F4A940`, `#DCE
 | `laton` (acento interactivo) | `#E2BC5E` | 7,51:1 | `#7A5A10` bronce | 4,87:1 (solo 16 px o negrita) | Botón principal, foco, progreso |
 | `sobre-laton` | `#16332C` | 7,51:1 | `#FFFBF0` | 6,16:1 | Texto del botón principal |
 | `placa` y `sobre-placa` | `#E2BC5E` con `#16332C` | 7,51:1 | `#E2BC5E` con `#13281F` | 8,58:1 | Placas de latón (iguales con cualquier luz) |
-| `granate` | `#7A1F2B` (texto marfil encima: 8,35:1) | Superficie | `#8B2A36` | 6,47:1 | Alarma y sellos |
+| `granate` | `#7A1F2B` | Superficie | `#8B2A36` | Superficie | Alarma y sellos |
+| `granate-texto` | `#EC979E` | 6,14:1 | `#8B2A36` | 6,47:1 | Avisos de alarma en texto. El `granate` de noche no se lee como texto (e.12) |
+| `sobre-granate` | `#F1E8CF` | 8,35:1 | `#FFFBF0` | 8,18:1 | Texto sobre `granate`: botón de alarma y sellos (e.12) |
 | `borde` | `#8C9C72` | 4,61:1 | `#5F7368` | 3,88:1 | Bordes de campos (≥ 3:1) |
 | `linea-actual` | `#1F3E34` | Fondo | `#E8EFD9` | Fondo | Línea de código en ejecución |
 | Éxito | `#86E0A8` (fondo `#1D4C3B`) | 8,58:1 | `#1B6E41` (fondo `#D2EDDB`) | 4,79:1 | Círculo con ✓, sello «Conforme» |
@@ -1134,7 +1142,7 @@ copias; UX §7.1).
 | Lectura | Líneas largas de código | Ajustar en pantallas estrechas, Ajustar siempre, No ajustar nunca | Ajustar en pantallas estrechas |
 | Lectura | Mostrar términos en inglés | Sí, No | Sí |
 | Lectura | Cómo aparece el texto / Avance de los diálogos / Duración de los avisos | Entero, Letra a letra rápido, Letra a letra pausado / Manual, Automático / Normal, Larga, Hasta que los cierre | Entero / Manual / Normal |
-| Movimiento | Animaciones | Como el sistema, Completas, Reducidas, Mínimas | Como el sistema |
+| Movimiento | Animaciones | Como el sistema (Reducidas si el sistema pide menos movimiento; si no, Completas), Completas, Reducidas, Mínimas | Como el sistema |
 | Movimiento | La apertura | Completa en las cajas del distrito, Siempre corta, Solo el resultado | Completa en las cajas del distrito |
 | Movimiento | Láminas / Velocidad de las láminas | Paso a paso, Avanzan solas / 0,5× a 2× | Paso a paso / 1× |
 | Movimiento | Profundidad en los fondos / Ferro camina / Pilotos que laten | Sí, No | Sí (No con Reducidas en fondos y pilotos) |
@@ -1233,14 +1241,14 @@ pueden apagar o reasignar (criterio 2.1.4 de las WCAG; UX D13). Cambios respecto
 | Web completa visitada en un modo | ≈ 29 MB (≈ 21 MB de audio) | Arte §6.1 |
 | **Instalador de Windows** | **≤ 60 MB** [canon]: recursos ≤ 32 MB (arte ≈ 6 MB en los dos modos y audio Opus ≈ 21 MB) y programa ≤ 25 MB (Tauri, wasmtime, interfaz y núcleo). Si el programa pasa de 25 MB, se prueba wasmi; si los recursos pasan de 32 MB, se baja la tasa del audio de escritorio. Nunca descarga obligatoria tras instalar (K71) | Sustituye a los 35 MB de arquitectura §4.11 |
 | Arranque de la aplicación de escritorio | ≤ 3 s en el equipo de referencia | Hoja de ruta B5 |
-| Taller: código / compilación / ejecución | ≤ 16 KB / `rustc` directo a `wasm32-wasip1`, 20 s de reloj, 1 GB, ≤ 8 procesos / ≈ 2-5 s por prueba, 64 MB de memoria, 64 KB de salida (se calibran en el spike S2) | Arquitectura §5.1 (K43) |
+| Taller: código / compilación / ejecución | ≤ 16 KB y 400 líneas (en los encargos T14 no cuentan los comentarios, las líneas vacías ni el módulo `azar`, e.12) / `rustc` directo a `wasm32-wasip1`, 20 s de reloj, 1 GB, ≤ 8 procesos / ≈ 2-5 s por prueba, 64 MB de memoria, 64 KB de salida (se calibran en el spike S2) | Arquitectura §5.1 (K43) |
 | Partida guardada | ≤ 300 KB tras un año [estimación] | Sistemas SJ15 |
 | Módulo de datos de uso [usuario U04] | ≤ 8 KB brotli, cargado solo tras consentir y fuera de la primera pantalla (no cuenta en los 490 KB) [propuesta] | Plan 6.11.6 y 6.12.1 |
 | Lote de datos de uso [usuario U04] | ≤ 100 hechos y ≤ 48 KB por lote; una sesión, hasta 300 lotes y `n` ≤ 10 000; cola por partida, hasta 2000 hechos o 14 días; copia de lo enviado en el equipo y hechos en el servidor, 180 días [propuesta] | Plan 6.11.6 |
 | Memoria de imágenes | ≤ 150 MiB en el pico de la apertura; ≤ 60 MiB fuera | Arte §6.4 |
 | Memoria total de la pestaña | ≤ 250 MB tras 1 h de juego, contando el pico de imágenes y el audio de un lugar (K99) | Sustituye a los 150 MB de la hoja de ruta, menores que la suma de sus partes |
 | Rutas de error en los mensajes | `src/main.rs`, *crate* `golpe` | Motor §9.10 |
-| Líneas de código de un reto | Aviso a partir de 60 columnas, error a partir de 72 | Motor §9.6 |
+| Líneas de código de un reto | Hasta 60 columnas, sin aviso; de 61 a 72, aviso; a partir de 73, error (e.12) | Motor §9.6 |
 
 ### d.18 Hitos (resumen de la hoja de ruta)
 
@@ -1657,7 +1665,7 @@ anterior ni las fechas.
 |---|---|---|---|---|---|
 | K95 | **Aplicado del todo.** El llavero de escritorio aún decía «3 piden repaso: unos 6 minutos» | Plan 4.9.1 frente a la fórmula de d.12 | «unos 4 minutos» (3 ruedas × 70 s, redondeado hacia arriba) | Los textos de muestra salen de la fórmula | Plan 4.9.1 (hecho) |
 | K114 | `J02` pedía predecir `250u8 + 10` en depuración y en `--release` | Temario §3.6 (`J02`, tabla de errores y lámina L02), sistemas §5.4 (rareza del Escribano), motor §3.3 y hoja de ruta §3.3 frente al plan 2.2.8 y 6.8.3 | Se usa el programa de R02.9: `let mut cerrojos: u8 = 250;` y `cerrojos += 10;`. En depuración se detiene con `attempt to add with overflow`; con `-O` imprime `4`. `250u8 + 10` escrito tal cual no compila, ni con `-O`, por el aviso que deniega `arithmetic_overflow` | Con los dos valores escritos, el Escribano hace la cuenta y no deja compilar: la pregunta no tenía la respuesta que esperaba el reto [verificado con `rustc` 1.100 el 18-12-2026] | Temario §3.6 y §9.1; sistemas §5.4; motor §3.3; hoja de ruta §3.3 (hecho) |
-| K115 | La carpeta del Banco Central | `16-banco-central` (motor §0.2) frente a `parada = "banco"` (K92) y la expresión regular de dos cifras (motor §1.2) | Carpeta **`banco-central`**, sin número; la expresión del `id` de distrito pasa a `^(\d{2}-[a-z0-9-]+\|banco-central)$` | El 16 es de la temporada 2 (c.5): la carpeta no puede ocuparlo | c.1; motor §0.2, §1.2 y §10; plan 6.6.2 (hecho) |
+| K115 | La carpeta del Banco Central | `16-banco-central` (motor §0.2) frente a `parada = "banco"` (K92) y la expresión regular de dos cifras (motor §1.2) | Carpeta **`banco-central`**, sin número; la expresión del `id` de distrito pasa a `^([0-9]{2}-[a-z0-9-]+\|banco-central)$` (con `[0-9]` y no `\d` desde la 1.6, e.12) | El 16 es de la temporada 2 (c.5): la carpeta no puede ocuparlo | c.1; motor §0.2, §1.2 y §10; plan 6.6.2 (hecho) |
 | K116 | Prefijo de las plantillas | `P05.1`, `P08.17` (motor §1.2 y §1.18; plan 6.6.1 y 6.6.2) frente a las pantallas `P05` y `P08.17` | **`PL05.1`**, con variantes `PL05.1~1` | Un código, un significado (K91) | a.3; motor §1.2, §1.18 y §8; plan 6.6.1 y 6.6.2 (hecho) |
 | K117 | Criterios numerados con `C` | Criterios de la arquitectura `C1` a `C10` (arquitectura §1.1; plan 6.2.1 a 6.2.3) y comunes a cada entrega `C1` a `C8` (hoja de ruta §3.5; plan 7.4.6) frente a los conceptos `C10` | **`CA1` a `CA10`** (arquitectura) y **`CE1` a `CE8`** (entregas) | Ídem | a.3; arquitectura §1.1 a §1.3; hoja de ruta §3.5; plan 6.2, 7.4.6, 7.12 y «Lo que tienes que decidir ya» (hecho) |
 | K118 | Recorridos de extremo a extremo | `R1` a `R24` (plan 7.6.4; hoja de ruta §5.4) frente a las rondas `R0` a `R4` y los riesgos `R10` a `R24` | **`E2E-01` a `E2E-24`**, siempre con dos cifras | «Recorrido R15» y «riesgo R15» eran cosas distintas en la misma tabla | a.3; hoja de ruta (nota de cabecera, §5.4 y §9); plan 6.11.6, 7.4.4, 7.6.4, 7.6.5, 7.7.5, 7.10 y registro de cambios (hecho) |
@@ -1708,6 +1716,25 @@ cifra de d.1 a d.17 ni ninguna fecha objetivo de d.18.
 **Sin cambios:** la ronda del sereno, la ronda contrarreloj y el botón «Empezar una ronda» (b.7 y
 b.9), que no tienen que ver con las pruebas; y las filas de e.1 a e.10, que cuentan lo que se decidió
 entonces.
+
+### e.12 Revisión 1.6 (21-12-2026): lo que dejaron los *spikes* de H0
+
+Al aplicar al plan los 146 ajustes de H0 quedaron nueve preguntas y cuatro propuestas para este canon
+([`spikes/ajustes-aplicados.md`](spikes/ajustes-aplicados.md)). Las respondiste el 21-12-2026 (anotado en
+[`decisiones.md`](decisiones.md), «Revisión 1.7»). **No abre conflictos nuevos** (el registro sigue en
+K133) y no mueve ninguna fecha de d.18. Esto es lo que cambia aquí:
+
+| Tema | Lo que elegiste | Qué cambia en el canon | Plan maestro |
+|---|---|---|---|
+| Colores del granate (S8) | Añadir los dos tokens [usuario rev. 1.7] | d.13: `granate-texto` y `sobre-granate`. La fila de `granate` mezclaba el contraste como superficie y como texto | 5.3.3 |
+| Movimiento reducido del sistema (S3) | Reducidas [usuario rev. 1.7] | d.14: «Como el sistema» dice en qué nivel empieza | 5.7.5 |
+| Columnas de los retos (S5) | Como el validador [usuario rev. 1.7] | d.17: 60 sin aviso y 72 como máximo, igual que `rustfmt`. Antes, aviso «a partir de 60» y error «a partir de 72» | 6.6.3 y 6.8.2 |
+| Etapas 09 a 14 en los encargos T14 (S10) | Contar solo el código [usuario rev. 1.7] | d.17: en T14, los 16 KB y las 400 líneas no cuentan los comentarios, las líneas vacías ni el módulo `azar`. Los demás retos siguen igual | 6.10.5 |
+| Forma del `id` de distrito (S12) | `[0-9]` en lugar de `\d` [usuario rev. 1.7] | K115: `\d` admite cifras de otros alfabetos en Rust y en JavaScript con la bandera `u` | 6.6.2 |
+
+Las demás respuestas (apertura corta, tono del dial, notas a lápiz, cursivas y atraco de la fase 6) no
+tocan este canon: están en el plan maestro, 7.13. Siguen pendientes la luz de día de la caja, que
+decides al verla en pantalla, y U17, al empezar H2.
 
 ---
 

@@ -202,7 +202,7 @@ accesibilidad ni la regla «la explicación siempre aparece».
 | Fondos del plan del Jefe en 3D | 16 fondos × noche y día con paralaje | 16 fondos sin paralaje, reutilizando el kit modular | 8-15 JP |
 | Vista Ciudad (render axonométrico) | Sí | Pospuesta a 1.1 (la vista Plano ya es completa y accesible) | 6-12 JP |
 | Expresiones de personajes | 6 por personaje | 3 (neutral, contento, preocupado) | 8-15 JP |
-| Encargos del taller con `examples/` (T14) | Sí, si el spike S10 lo avala | Pospuestos a 1.1 | 3-6 JP |
+| Encargos del taller con `examples/` (T14) | Sí: S10 lo avaló [usuario U12] | Pospuestos a 1.1 | 3-6 JP |
 | **Total** | | | **≈ 90-170 JP (≈ 25-30 % del tiempo del usuario)** |
 
 ### 1.6 Reglas de calendario
@@ -479,7 +479,9 @@ en el plan 6.13; la tabla vigente de *spikes* es la del plan 7.4.2.
    ADR-002 con el cambio.
 4. El esqueleto de S1 (workspace, CI base, `nucleo`, `nucleo-web`, `app/`, `escritorio/`) entra
    en `main` como base del proyecto. El resto del código de los spikes vive en ramas `spike/*` y
-   **no** se fusiona sin reescribirlo con pruebas.
+   **no** se fusiona sin reescribirlo con pruebas. **Desviación, al cerrar H0 (20-12-2026):** el código
+   de cada spike entró en `main` por su PR, con sus pruebas y su trabajo de CI obligatorio, y ya es la
+   base de H1; lo que no valga se reescribe en su paquete (plan maestro, 7.4.2).
 5. La CI comprueba que `src/` y `examples/` no han cambiado respecto a la etiqueta
    `clasico-v0.1.0` (`git diff --exit-code clasico-v0.1.0 -- src examples`).
 
@@ -780,7 +782,7 @@ primero en que se necesita; «continuo» significa que crece con cada distrito.
 | ID | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
 | XT01 | `cargo xtask wasm` y `cargo xtask web` | 2-3 | NR12 | H0 |
-| XT02 | `cargo xtask contenido`: validación, referencias cruzadas, JSON por distrito con *hash*, esquema con `schemars`, `.taplo.toml` | 4-6 | NR02, S5 | H0-H1a |
+| XT02 | `cargo xtask contenido`: validación, referencias cruzadas, JSON por distrito con *hash*, esquema con `schemars`, `.taplo.toml` (lo que falta tras S5, en el plan maestro, 7.5.1) | 4-6 | NR02, S5 | H0-H1a |
 | XT03 | `--verificar` con `rustc`: compila o no, códigos, salida en el sandbox del taller, huecos, permutaciones de *parsons*, arreglos, triple coherencia, instantáneas de mensajes, caché por *hash* | 6-10 | XT02, TA01, ME01 | H1a-H2 |
 | XT04 | `cargo xtask arte`: Blender sin ventana, hojas de sprites, AVIF y WebP | 2-4 | A301 | H1 |
 | XT05 | `presupuesto`, `version` (un solo número para escritorio y app), extracción de `rayos-x` | 2-3 | XT01 | H1-v0.3 |
@@ -1075,12 +1077,12 @@ enseñar**, quien juega: tus sesiones y, tras publicar, los datos de uso [usuari
 | Contenido | `cargo xtask contenido --verificar` | §5.7 | En cada *push* y PR | ≤ 10 min con 557 retos, gracias a la caché por *hash* [estimación] |
 | Tipos y accesibilidad estática | `svelte-check` | Tipos generados desde Rust; avisos de accesibilidad del compilador de Svelte (tratados como errores) | En cada *push* | < 1 min |
 | Componentes | `vitest` 5.1.2 [verificado] + `@testing-library/svelte` | §5.3 | En cada *push* | < 1 min |
-| Extremo a extremo | `@playwright/test` 1.66.0 [verificado] | §5.4 | Cada PR: Chromium; en `main` y antes de cada versión: Chromium, Firefox y WebKit | < 10 min por motor |
+| Extremo a extremo | `@playwright/test` 1.66.0 [verificado] | §5.4 | De momento, los tres motores en cada PR (tardan menos de un minuto [medido en S4]); cuando crezca, cada PR: Chromium; en `main` y antes de cada versión: Chromium, Firefox y WebKit | < 10 min por motor |
 | Regresión visual | `toHaveScreenshot` de Playwright en la imagen oficial de su misma versión | §5.5 | Cada PR que toca `app/` o guiones | < 5 min |
 | Accesibilidad automática | `@axe-core/playwright` 4.14.1 [verificado] | §5.6 | Dentro de las pruebas de extremo a extremo | — |
 | Rendimiento y tamaño | `cargo xtask presupuesto`; `@lhci/cli` 0.17.0 [verificado] | §5.9 | Cada PR | < 3 min |
 | Taller en Windows | `cargo test -p taller` en `windows-latest` | Límites, aislamiento, prefiltro | En cada *push* | < 10 min |
-| Escritorio de extremo a extremo | La opción que gane en S9 | Arranque, partida, taller | Con cada etiqueta `v*` y una vez por semana | < 10 min |
+| Escritorio de extremo a extremo | Playwright por CDP, con la *feature* `depuracion-remota` [verificado en S9] | Arranque, partida, taller | Con cada etiqueta `v*` y una vez por semana | < 10 min |
 | Accesibilidad manual | NVDA, Narrador, teclado, zoom, colores forzados | §5.6 | En cada hito | 1-3 días |
 | Pruebas como principiante (tus sesiones de juego [usuario FP9]) | Protocolo de §5.8 | ¿Enseña? ¿Se entiende? ¿Apetece volver? | En cada hito | 1-2 semanas |
 
@@ -1190,8 +1192,10 @@ Dos capas, porque cada una ve cosas distintas:
 | Componentes de la galería (`/dev/galeria`) | Todos sus estados; noche y día | 0,001 |
 
 **Para que sea determinista (S11):** imagen oficial de Playwright de la misma versión; fuentes
-propias en el repositorio; `animations: 'disabled'`; cursor de texto oculto; semilla y fecha fijas
-(`page.clock`); esperar a `document.fonts.ready`.
+propias en el repositorio; `animations: 'disabled'`; cursor de texto oculto; semilla y fecha fijas con un
+guion propio que cambia `Date` y `Math.random` (`page.clock` también para `performance.now()`, y las
+transiciones de Svelte no terminan); esperar a `document.fonts.ready` y a que cada familia que se usa
+esté `loaded`. Con eso, la CI corre con tolerancia 0 [medido en S11].
 
 **Cómo se actualizan las referencias:** solo en un PR con la etiqueta `actualizar-capturas`; la CI
 sube las imágenes de diferencias como artefacto; **el usuario las aprueba** (es el director de
@@ -1473,7 +1477,7 @@ o vuelve a su carril.
 |---|---|---|
 | `main` | La única rama de integración. Siempre verde y jugable | Protegida (FP6): solo por PR, con la CI obligatoria y la aprobación del usuario; historial lineal (fusión con *squash*, **[usuario U06]**) |
 | `<área>/<descripción-corta>` | Trabajo normal: `nucleo/evaluar-compila`, `contenido/casilleros-caja-2`, `app/dial`, `arte/apertura-caja-fuerte`, `taller/should-panic`, `ci/regresion-visual` | Minúsculas, sin tildes; vida ≤ 1 semana; un PR es un cambio revisable (≈ 400 líneas de código o ≤ 10 retos) |
-| `spike/s<n>-<tema>` | Prototipos de la Fase 0 | No se fusionan; se reescribe lo aprovechable con pruebas |
+| `h0/s<n>-<tema>` (aquí se llamaban `spike/s<n>-<tema>`) | Prototipos de la Fase 0 | Se fusionaron en `main` por PR, con pruebas y CI (plan maestro, 7.4.2 y 7.8.1) |
 | `actualizacion/<pieza>-<versión>` | Actualizaciones mayores: Tauri 3, TypeScript 7.1, wasmtime 52, Rust trimestral | Rama aparte, como pide la arquitectura |
 | `peldano/<n>-<tema>` | Las contribuciones del propio usuario (§8.8) | Las revisa el agente mentor |
 
@@ -1588,11 +1592,11 @@ sola. Las Releases antiguas no se borran (el actualizador y las partidas de refe
 
 | Tipo | Dónde | Cómo |
 |---|---|---|
-| Fuentes de arte (`.blend`, `.svg` maestros, `.kra`, grabaciones `.wav`) | `arte/` | **Git LFS**. Cuota gratuita: 10 GiB de almacenamiento y 10 GiB de descarga al mes [verificado en fuentes de 2026]. Presupuesto interno ≤ 5 GiB para dejar margen |
+| Fuentes de arte (`.blend`, `.svg` maestros, `.kra`, grabaciones `.wav`) | `arte/` | **Git normal de momento** (los `.blend` pesan 105 y 323 KB [medido en S6]); **Git LFS** si uno pasa de unos 5 MB, y para los WAV. Cuota gratuita: 10 GiB de almacenamiento y 10 GiB de descarga al mes [verificado en fuentes de 2026]. Presupuesto interno ≤ 5 GiB para dejar margen |
 | Maestros PNG de 16 bits de los renders | Fuera del repositorio (copia local y copia de seguridad) | Se regeneran desde los `.blend` |
 | Recursos optimizados (WebP, AVIF, `woff2`, MP3) | `app/static/` | Git normal: son pequeños y tienen presupuesto |
 | CI | `actions/checkout` sin LFS | La CI nunca gasta la cuota de descarga; `cargo xtask arte` solo corre en local |
-| `.gitattributes` | Hoy: `* text=auto eol=lf` [verificado] | Añadir los patrones de LFS de `arte/` y marcar binarios |
+| `.gitattributes` | Hoy: `* text=auto eol=lf` [verificado] | Marcar binarios; los patrones de LFS de `arte/`, solo cuando haga falta |
 
 Cuidado: los objetos de LFS **siguen contando** aunque se borren del repositorio [según fuentes de
 terceros]; se revisa el tamaño antes de añadir archivos grandes.

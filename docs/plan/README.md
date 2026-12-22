@@ -7,8 +7,8 @@ primero no está en esta carpeta, sino un nivel más arriba:
 del plan, los anexos, el glosario y el registro de cambios. Todo lo demás de esta carpeta es su
 material de apoyo.
 
-Versión del plan: 1.5, del 18 de diciembre de 2026, con el canon 1.5. Estado: plan aprobado y
-**Fase P cerrada el 18-12-2026**, salvo el `git push` y ejecutar
+Versión del plan: 1.7, del 21 de diciembre de 2026, con el canon 1.6. Estado: plan aprobado, **H0
+cerrada el 20-12-2026** y **Fase P cerrada el 18-12-2026**, salvo el `git push` y ejecutar
 `herramientas/configurar-github.ps1`, que haces tú. Las seis decisiones de la Fase P (U01 a U06)
 están tomadas y aplicadas, y las diez que ya había tomado el canon quedan aceptadas sin cambios. Los
 conflictos K97 y K103 y las cuatro reglas de FP13 se cerraron el 18-12-2026. La revisión 1.4, del
@@ -18,7 +18,10 @@ la opción recomendada. La revisión 1.5, también del 18-12-2026, recoge tu rev
 aprobado) y las tres tareas que decidiste no hacer: sin autenticación en dos pasos en GitHub (FP6),
 sin probadores externos, porque las pruebas como principiante son sesiones de juego tuyas y, tras
 publicar, los datos de uso (FP9), y sin registro de horas, porque el avance se mide por hitos
-terminados (FP10). Las demás decisiones (U07 a U19) siguen pendientes, cada una con su fecha
+terminados (FP10). La revisión 1.6, del 21-12-2026, aplica los 146 ajustes que dejaron los *spikes*
+de H0 ([`spikes/ajustes-aplicados.md`](spikes/ajustes-aplicados.md)), y la 1.7, del mismo día, tus respuestas
+a lo que dejaron abierto. U12 se decidió el 20-12-2026,
+tras el *spike* S10. Las demás decisiones (U07 a U19) siguen pendientes, cada una con su fecha
 (apartado 7.12.3 del plan maestro), salvo U13, la gratificación a probadores, que queda sin objeto.
 
 ## Por dónde empezar
@@ -57,11 +60,10 @@ terminados (FP10). Las demás decisiones (U07 a U19) siguen pendientes, cada una
 
 ### `maestro/`: los capítulos del plan maestro
 
-Los siete capítulos tal como los escribió la edición, antes del ensamblado. La versión de referencia
-es la de [`PLAN_MAESTRO.md`](../PLAN_MAESTRO.md), que además incluye las correcciones de coherencia
-hechas al ensamblar (su registro de cambios las enumera). Estos capítulos tampoco incluyen las
-revisiones 1.1 y 1.2: describen todavía las recomendaciones (a) de U04 y U05 (sin datos de uso y el
-MVP en una dirección de vista previa), que no elegiste. Para eso manda el plan maestro.
+Los siete capítulos, copiados tal cual de [`PLAN_MAESTRO.md`](../PLAN_MAESTRO.md) en la versión 1.7.
+Hasta la 1.6 eran los de la edición, sin las revisiones 1.1 a 1.5; esa versión sigue en el historial
+de Git. El documento de referencia es el plan maestro: si cambias uno de sus capítulos, vuelve a
+copiarlo aquí.
 
 | Archivo | Capítulo |
 |---|---|
@@ -92,6 +94,16 @@ Escritas en paralelo por especialistas el 16 de diciembre de 2026, antes del can
 | [`arquitectura-propuesta-bevy.md`](secciones/arquitectura-propuesta-bevy.md) | Propuesta descartada: motor Bevy |
 | [`arquitectura-propuesta-hibrido.md`](secciones/arquitectura-propuesta-hibrido.md) | Propuesta híbrida, base de la elegida |
 | [`muestras/`](secciones/muestras/direccion-creativa-muestra.html) | Muestra navegable de la identidad (`direccion-creativa-muestra.html`), la primera prueba de render «vitrina esmaltada» en noche y día y su guion de Blender |
+
+### `spikes/`: las pruebas técnicas de H0
+
+| Archivo | Qué es |
+|---|---|
+| [`informe.md`](spikes/informe.md) | Los doce *spikes*: qué se construyó, cada criterio medido y el cierre de H0 |
+| [`ajustes-aplicados.md`](spikes/ajustes-aplicados.md) | Los 146 ajustes al plan, uno a uno, con su apartado y su estado; tus respuestas y los seguimientos de código |
+| `s3-prueba-nvda.md`, `s4-prueba-manual.md`, `s6-revision.md`, `s7-prueba-safari.md`, `s8-revision.md`, `s9-humo-manual.md`, `s11-revision.md` | Las guías de lo que se comprueba a mano |
+| `s2-sandbox-informe.txt`, `s10-sandbox-informe.txt` | Los resultados en Windows Sandbox |
+| [`capturas/`](spikes/capturas/) | Las capturas de las pruebas |
 
 ### `maquetas/`: maquetas navegables en HTML
 

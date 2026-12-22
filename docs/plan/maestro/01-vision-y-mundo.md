@@ -11,9 +11,9 @@ avisa. Marcas que verás:
 
 | Marca | Qué quiere decir |
 |---|---|
-| [estimación] | Cifra de partida. Se recalibra con las pruebas de juego con principiantes. |
+| [estimación] | Cifra de partida. Se recalibra con tus sesiones de prueba como principiante y, tras publicar, con los datos de uso (7.6.8). |
 | [propuesta] | La añade este capítulo para cerrar un hueco. Conviene confirmarla. |
-| [U03], [U16]... | Depende de una decisión pendiente del usuario (canon, apartado f). |
+| [U03], [U16]... | Depende de una decisión del usuario (canon, apartado f). U01 a U06 están tomadas desde el 16-12-2026 y el texto ya las aplica (se marcan [usuario U03], [usuario U04]...); las demás siguen pendientes. |
 | [muestra] | Texto de ejemplo escrito para este plan. Fija el tono, no el texto definitivo. |
 
 ---
@@ -41,12 +41,12 @@ Rust.
 | Para quién | Personas hispanohablantes que nunca han programado (apartado 1.2) |
 | Qué enseña | Rust desde cero hasta un nivel intermedio: capítulos 1 a 13 del Libro de Rust y el proyecto del capítulo 12 |
 | Cuánto dura | Unas **31 horas** de historia, más unos 10 minutos de repaso al día si quieres [estimación] |
-| Dónde se juega | **Web** (cualquier navegador moderno, también en el móvil; no compila código) y **escritorio** para Windows (instalador de 60 MB como mucho, funciona sin conexión y tiene un **taller** para escribir y compilar código real) |
+| Dónde se juega | **Web** (en `revientacajas.joseardiles.online` desde el MVP [usuario U05]; cualquier navegador moderno, también en el móvil; no compila código) y **escritorio** para Windows (instalador de 60 MB como mucho, funciona sin conexión y tiene un **taller** para escribir y compilar código real) |
 | Idioma | Español. Los mensajes originales del compilador se muestran en inglés, como los verás en tu ordenador, siempre con traducción al lado |
-| Cuentas y datos | Sin cuentas ni registro. La partida se guarda en tu equipo. Hasta 6 partidas por equipo |
-| Contenido | 16 paradas y el Banco Central; **555 retos** en el banco, **17 cajas del distrito** y **6 fases** del proyecto final (578 piezas evaluables); **148 llaves** (conceptos); **20 láminas** explicativas con 69 guiones; **118 insignias** (los logros del juego) |
+| Cuentas y datos | Sin cuentas ni registro. La partida se guarda solo en tu equipo. Hasta 6 partidas por equipo. Los datos de uso (sin tu nombre) solo se comparten si tú lo eliges: vienen apagados, nunca llevan lo que escribes y puedes ver y borrar lo enviado [usuario U04] |
+| Contenido | 16 paradas y el Banco Central; **557 retos** en el banco, **17 cajas del distrito** y **6 fases** del proyecto final (580 piezas evaluables); **148 llaves** (conceptos); **20 láminas** explicativas con 69 guiones; **118 insignias** (los logros del juego) |
 | Dificultad | Tres: Aprendiz, Oficial (por defecto) y Maestro. Se cambian cuando quieras sin perder nada |
-| Estado | Plan cerrado en diciembre de 2026. Primera versión jugable (MVP) prevista para mayo de 2027 con las paradas 0 a 2 [U03] |
+| Estado | Plan cerrado en diciembre de 2026. Primera versión jugable (MVP), con las paradas 0 a 2 [usuario U03], publicada en `revientacajas.joseardiles.online` [usuario U05]: fecha objetivo, 28 de mayo de 2027; lo probable, entre mediados de junio y mediados de julio de 2027 (P50 y P80) |
 
 ### 1.1.2 Palabras técnicas de este capítulo
 
@@ -84,14 +84,14 @@ es la única mayúscula espaciada que se permite en todo el juego.
 
 Las capturas son de la maqueta HTML (`plan/maquetas/portada.html`), hecha antes del canon. Tres
 textos cambian según el canon (apartado e.6): «Repasar llaves» pasa a **«Repasar ahora»**, con la
-línea «3 llaves piden repaso. Unos 6 minutos.»; «9 de 33 en el estuche» pasa a **«9 de 116»** (el
+línea «3 llaves piden repaso. Unos 4 minutos.»; «9 de 33 en el estuche» pasa a **«9 de 116»** (el
 catálogo tiene 118 insignias; el contrarreloj, apagado por defecto, aparta 2); y «Empezar una
 partida nueva» pasa a **«Cambiar de partida»**, que lleva a la pantalla «¿Quién juega?».
 
 ### 1.1.4 De dónde viene: el Revientacajas de terminal
 
 El proyecto ya existe en una forma sencilla: un juego de **terminal** (la ventana de texto donde se
-escriben órdenes) hecho en Rust, publicado en <https://revientacajas.joseardiles.online>. Eres un
+escriben órdenes) hecho en Rust y publicado hoy en <https://revientacajas.joseardiles.online>. Eres un
 ladrón que debe abrir cinco cajas fuertes adivinando un código de dígitos distintos. La cerradura
 responde con tres símbolos: `#` (dígito correcto en su sitio), `~` (el dígito está, pero en otro
 sitio) y `.` (ese dígito no está). Con el botín compras estetoscopios y silenciadores en el mercado
@@ -99,7 +99,11 @@ negro. El repositorio lo acompaña con **14 etapas** en `examples/`, cada una un
 que añade unos pocos conceptos.
 
 El juego nuevo **no sustituye** al de terminal (que no se toca): lo convierte en el corazón de su
-historia.
+historia. El de terminal sigue en línea, pero cambia de dirección [usuario U05]: en la semana del 22
+al 26-03-2027 (cierre de H1a) pasa a responder también en
+<https://revientacajas-terminal.joseardiles.online>, con un aviso dentro de la terminal, y desde que
+se publica el MVP vive solo allí, porque la dirección principal pasa al juego nuevo. La web lo enlaza
+con «Jugar al modo clásico (terminal)» (apartado 6.11.5).
 
 | Pieza del juego de terminal | Qué es en el juego nuevo |
 |---|---|
@@ -129,7 +133,8 @@ enteras. Quiere ver que avanza y quiere que lo que aprende le sirva fuera del ju
 
 Esa persona existe: es quien encarga este juego. Por eso el plan propone que el propio usuario sea
 el **probador cero**: juega cada distrito antes de estudiarlo y sus dudas se resuelven antes de
-publicar [U15].
+publicar [U15]. Y como no hay probadores externos, también es quien juega las sesiones de prueba de
+cada hito (7.6.8) [usuario FP9]; después de publicar, los datos de uso dicen cómo juegan los demás.
 
 ### 1.2.2 Otros perfiles y cómo los atiende el juego
 
@@ -260,7 +265,9 @@ y [canon, registro de conflictos](plan/canon.md#e-registro-de-conflictos-resuelt
 - **No vende nada ni sortea nada.** No hay compras dentro del juego. El botín se gana jugando y solo
   compra cosméticos y silenciadores. Nada didáctico cuesta dinero del juego, y nada sale al azar:
   ni sobres ni cajas sorpresa.
-- **No espía.** Sin cuentas ni analítica en la versión 1; la partida vive en tu equipo [U04].
+- **No espía.** Sin cuentas en la versión 1 y la partida vive en tu equipo. Los datos de uso, sin tu
+  nombre, solo salen si tú lo eliges: vienen apagados, nunca llevan lo que escribes y puedes ver y borrar lo
+  enviado [usuario U04].
 - **No glorifica la violencia.** Sin armas ni víctimas: robos de guante blanco y comedia negra
   amable.
 - **No es la terminal antigua con otra piel.** El ASCII del juego original se conserva como
@@ -274,6 +281,7 @@ y [canon, registro de conflictos](plan/canon.md#e-registro-de-conflictos-resuelt
 | Pistas que se pagan con dinero que no tienes | El Tuerto se lleva una parte del botín de **esa** rueda; nunca hay deuda |
 | Perder lo aprendido por no jugar | Las llaves se oxidan (un aviso), pero nunca bajan de talla por no jugar |
 | Ranking contra otras personas | Marca personal y expediente propio |
+| Analítica que se enciende sola o que se premia | Datos de uso opcionales y apagados por defecto, sin premio por compartirlos; lo enviado se ve, se descarga y se borra en «Lo que se ha enviado» [usuario U04] |
 | Notificaciones para que vuelvas | Un aviso tranquilo dentro del juego; en escritorio, un recordatorio opcional y apagado [U17] |
 | Metáforas bonitas pero falsas | Láminas verificadas con el código real y el sello «Simplificado» cuando toca |
 
@@ -298,23 +306,14 @@ jugar.
 
 ### 1.6.2 Principios del aprendizaje convertidos en mecánicas
 
-Cada mecánica sale de un principio que la investigación sobre el aprendizaje respalda. La tabla dice
-qué principio, qué mecánica lo pone en práctica y dónde se ve.
-
-| Principio | Qué dice (resumen) | Mecánica concreta | Dónde se ve |
-|---|---|---|---|
-| **Aprendizaje activo** | Se aprende más haciendo y prediciendo que leyendo. | Nunca más de unos 90 segundos de lectura seguida. El plan del Jefe intercala una micro-pregunta cada 2 o 3 pantallas. Jugar consiste en responder. | El plan del Jefe, la cerradura |
-| **Práctica de recuperación** | Recordar algo sin mirarlo fortalece la memoria más que releerlo. | Todos los retos piden **predecir antes de ver**. El plan del Jefe termina con 2 preguntas «sin chuleta». El Cuaderno se oculta en el repaso. | Final del plan, el trabajito de la noche |
-| **Repetición espaciada** | Repasar con intervalos crecientes retiene mucho más que repasar todo seguido. | Cada concepto es una **llave** con su calendario de repaso (método de Leitner, apartado 1.6.7). Las llaves que tocan se **oxidan** a la vista. | Llavero, plano, portada |
-| **Práctica intercalada** | Mezclar tipos de problema enseña a elegir la estrategia correcta. | Desde la parada 6, 1 o 2 ruedas de cada caja (un 30 %) son de llaves de paradas anteriores, con su etiqueta de origen («Del Puerto»). | Cajas desde el Archivo Municipal |
-| **Carga cognitiva** | La memoria de trabajo es limitada: hay que quitar lo que no ayuda. | Un solo concepto nuevo por reto. Límite de líneas por reto (8 en las primeras paradas, 35 en las últimas). Nombres del mundo del juego. El error se ancla en la línea del código. Las láminas avanzan cuando tú lo pides. | Todos los retos |
-| **Del ejemplo resuelto a escribir** | Para quien empieza, estudiar ejemplos resueltos rinde más que resolver desde cero; la ayuda se retira poco a poco. | Cada concepto sigue la secuencia: ejemplo resuelto del Jefe, el mismo patrón con huecos, arreglar o escribir. Si aciertas el primer «completar», te saltas los ejemplos siguientes. | El plan del Jefe y las primeras ruedas de cada caja |
-| **Explicación inmediata** | Explicar el porqué es mucho más útil que decir «bien» o «mal». | Tras cada respuesta: veredicto, explicación, por qué tentaba **tu** opción, lámina y, en escritorio, enlace al taller. | Panel de resultado |
-| **Errores del compilador como maestros** | Leer mensajes de error es una habilidad que se entrena. | La ficha del Escribano muestra el mensaje real de `rustc` anotado: qué pasó, dónde, por qué y cómo se arregla. Hay retos de «leer la ficha» y de «arreglar el error». | Ficha del Escribano |
-| **Mentalidad de crecimiento** | Atribuir el resultado al esfuerzo y a la estrategia, no al talento, sostiene la persistencia. | Lenguaje «todavía» («No lo sé todavía»). Insignias por estrategia (leer el `help:`, recorrer una lámina, acertar una rueda que fallaste), no por velocidad. Nada bloquea el avance para siempre. | Textos, insignias |
-| **Metacognición y calibración** | Saber lo que uno sabe mejora el estudio. Un error cometido con mucha seguridad, una vez corregido, se recuerda especialmente bien. | Antes de probar, puedes marcar tu seguridad: «Lo sé», «Creo que sí» o «Lo dudo». Si fallas con «Lo sé», el juego lo señala: «Lo tenías claro y no era así. Apúntalo: esto se recuerda muy bien después.» | Selector de seguridad en cada rueda |
-| **Autonomía** | Elegir y ver el propio progreso sostiene la motivación. | Ramas en el plano (tras Casino Oriente y tras Correos), dificultad ajustable, modos opcionales, todas las barras de progreso a la vista. | Plano, ajustes, expediente |
-| **Transferencia** | Lo aprendido debe funcionar fuera del juego. | Taller con editor y compilador reales; las 14 etapas de `examples/`; cajas del distrito que se compilan de verdad en escritorio; un proyecto final que se juega dentro del juego. | Taller, Banco Central |
+Cada mecánica sale de un principio que la investigación sobre el aprendizaje respalda: aprendizaje
+activo, práctica de recuperación, repetición espaciada, práctica intercalada, control de la carga
+cognitiva, del ejemplo resuelto a escribir, explicación inmediata, errores del compilador como
+maestros, separar compilar de ejecutar, mentalidad de crecimiento, metacognición, acierto honesto,
+autonomía y transferencia. La tabla completa, con lo que dice cada principio, la mecánica concreta
+en que se convierte y dónde se ve, está en el capítulo 2, apartado
+[2.2.1](#221-tabla-de-principios). La regla que la resume vale para todo el plan: **si una mecánica
+no sale de esa tabla, no entra en el juego**.
 
 ### 1.6.3 Una rueda de principio a fin
 
@@ -391,7 +390,7 @@ Un juego que enseña algo falso hace más daño que no enseñar. Tres reglas lo 
 | Regla | Cómo se cumple |
 |---|---|
 | Cada respuesta está comprobada con el compilador real | Las respuestas de los retos web (si compila, qué imprime, qué error da) se **precalculan y verifican** con `rustc` en la integración continua (las comprobaciones automáticas que se ejecutan con cada cambio). Si un reto dice algo que `rustc` no hace, no se publica. Versión de referencia: `rustc` 1.100, edición 2024 |
-| Los mensajes de error son los reales | La ficha del Escribano reproduce el mensaje de `rustc` palabra por palabra, en inglés, y lo traduce al lado. Aprendes a leer el error que verás en tu ordenador |
+| Los mensajes de error son los reales | La ficha del Escribano reproduce el mensaje de `rustc` palabra por palabra, en inglés, y lo traduce al lado (solo se normalizan las rutas internas de la biblioteca estándar y se omiten las dos líneas finales de resumen, 6.8.5 y 6.8.6). Aprendes a leer el error que verás en tu ordenador |
 | Las metáforas no mienten | Cada lámina dibuja lo que pasa de verdad en la memoria. Si una metáfora deja algo fuera, lleva el sello «Simplificado» y dice qué |
 
 En la web no se compila código de nadie: compilar código ajeno en un servidor sería un riesgo de
@@ -427,6 +426,7 @@ y al final se escribe.
 | Completar | Rellena un hueco, ordena líneas, elige el tipo | Ruedas de nivel N2 (aplicar) |
 | Arreglar | Corrige un error de compilación, encuentra el fallo, arregla el desastre del Palanca | Ruedas de nivel N3 (analizar) |
 | Montar | Une piezas de código para resolver un problema completo | La caja del distrito en la web |
+| Escribir con red | Teclea entero el cuerpo de `main` (hasta 8 líneas) a partir de un enunciado; el juego lo compara con programas que la CI ya compiló, y si no lo reconoce lo puedes probar en el Playground oficial | Paradas 0 a 4 en la web y en escritorio; el último paso de cada caja del distrito de esas paradas |
 | Escribir | Escribe código desde cero, lo compila y pasa pruebas ocultas | La caja del distrito y el taller en escritorio |
 | Construir | Un programa completo en seis fases | El Banco Central |
 
@@ -436,14 +436,10 @@ Aprender algo una tarde no basta: hay que recordarlo semanas después. Cada conc
 del llavero, y cada llave vive en una «caja de Leitner» (un escalón interno de repaso; el jugador no
 ve ese nombre). Cuanto más alta la caja, más se tarda en volver a preguntar.
 
-| Caja de Leitner | Próximo repaso | Cómo se ve la llave |
-|---|---|---|
-| 0 | Nunca practicada | En bruto |
-| 1 | 1 día (el mismo día tras un fallo) | Tallada, 1 diente |
-| 2 | 3 días | Tallada, 2 dientes |
-| 3 | 7 días | Tallada, 3 dientes |
-| 4 | 16 días | **Pulida**, si se ha acertado en 2 tipos de reto distintos y en 2 días distintos |
-| 5 | 35 días | **Consolidada** |
+Los intervalos crecen así: 1, 3, 7, 16 y 35 días. Una llave está **pulida** cuando llega a la caja 4
+habiéndose acertado en 2 tipos de reto distintos y en 2 días distintos, y **consolidada** en la caja
+5. La tabla completa de las cajas, el aspecto de cada llave y las reglas de subida y bajada están en
+el capítulo 3, apartado [3.7.2](#372-la-talla-cajas-de-leitner).
 
 Cuando un repaso se retrasa, la llave muestra **óxido** (leve, medio o fuerte): es un recordatorio,
 no un castigo. **No jugar nunca baja una llave de caja.** El trabajito de la noche reúne cada día las
@@ -453,11 +449,11 @@ llaves que tocan (8 por defecto, de 8 a 12 minutos) y no tiene alarmas.
 
 | Qué se comprueba | Cómo |
 |---|---|
-| Que cada distrito enseña lo que promete | Cada capítulo del temario tiene **objetivos medibles** con su evidencia (por ejemplo, «arregla 3 de 3 errores E0384»). Las pruebas de juego con principiantes miden la ganancia con un test antes y otro después |
-| Que la dificultad es la adecuada | El ajuste automático mantiene el acierto al primer intento entre el **70 % y el 85 %**; si baja, salen variantes más guiadas |
-| Que se recuerda | Una ronda de pruebas mide la retención a 2 semanas |
-| Que se entiende y apetece volver | Rondas de 3 a 5 personas sin experiencia en cada hito, con «pensar en voz alta», cuestionario de usabilidad y tres preguntas: qué fue lo más claro, qué lo más confuso, ¿volverías mañana? |
-| Todo eso sin espiar | Sin analítica. Quien quiera puede exportar un diario de su sesión y entregarlo [U04] |
+| Que cada distrito enseña lo que promete | Cada capítulo del temario tiene **objetivos medibles** con su evidencia (por ejemplo, «arregla 3 de 3 errores E0384»). Tus sesiones de prueba, como principiante, miden la ganancia con un test antes y otro después (7.6.8) [usuario FP9] |
+| Que la dificultad es la adecuada | El ajuste automático mantiene el acierto al primer intento entre el **70 % y el 85 %**; si baja, salen variantes más guiadas. Cada reto se calibra con tu ronda 0, tus sesiones de prueba y, desde la publicación, los datos de uso de quien decide compartirlos; ninguno se toca solo por esos datos (2.10.3) [usuario U04] |
+| Que se recuerda | Una sesión de prueba tuya mide la retención a 2 semanas; desde H2, los datos de uso miden el acierto en el repaso tras 7 días o más |
+| Que se entiende y apetece volver | Una sesión de prueba tuya en cada hito, en tu equipo y con el diario de sesión, con «pensar en voz alta», cuestionario de usabilidad y tres preguntas: qué fue lo más claro, qué lo más confuso, ¿volverías mañana? Después de publicar, los datos de uso dicen si quien llega de nuevo termina las cajas y vuelve (7.6.8) [usuario FP9] |
+| Todo eso sin espiar | Sin cuentas ni analítica de terceros. Quien quiera comparte datos de uso sin su nombre (apagados por defecto); el diario de sesión no sale de tu equipo [usuario U04] |
 
 Más detalle: [pedagogía, §1 Principios](plan/secciones/pedagogia-temario.md#1-principios-pedagógicos-y-cómo-se-convierten-en-mecánicas),
 [pedagogía, §1.4 La ficha del Escribano](plan/secciones/pedagogia-temario.md#14-la-ficha-del-escribano-por-dentro),
@@ -502,8 +498,8 @@ unos 0,8 segundos en las cajas normales y 2,6 en la caja del distrito. Se salta 
 |---|---|---|---|---|
 | Rueda | De 40 segundos a 3 minutos | Qué responder, si pedir pista, si admitir que no lo sabe | Una explicación siempre; botín; oficio | El clic de la rueda o la ficha del Escribano |
 | Caja | De 6 a 12 minutos | Seguir o parar; poner un silenciador | Llaves talladas; prima de la caja | La apertura corta y el resumen |
-| Distrito | De 1 a 2,5 horas | Orden de las cajas, caja blindada opcional, prueba de acceso | Pestillo, insignia, trofeo | La apertura completa |
-| Día | De 5 a 45 minutos | Repasar, golpe del día, seguir la historia | Llaves desoxidadas, un sello | «Noche libre» o el resumen del repaso |
+| Distrito | De 1 a 2,5 horas | Caja blindada sí o no, prueba de acceso | Pestillo, insignia, trofeo | La apertura completa |
+| Día | De 5 a 15 minutos de repaso o golpe del día; hasta 45 con historia | Repasar, golpe del día, seguir la historia | Llaves desoxidadas, un sello | «Noche libre» o el resumen del repaso |
 | Meta | Semanas | Qué distrito, qué cosmético, qué modo | Rango, llavero pulido, la ciudad iluminada | El Banco Central y, después, las noches libres |
 
 El detalle de cada bucle está en el capítulo 3 (experiencia de juego).
@@ -511,7 +507,7 @@ El detalle de cada bucle está en el capítulo 3 (experiencia de juego).
 ### 1.7.2 Una noche de juego, contada
 
 Son las diez de la noche. Abres el juego. La portada dice «Seguir el golpe: El Puerto, caja fuerte 2
-de 4» y, debajo, un aviso tranquilo: «3 llaves piden repaso. Unos 6 minutos.» Pulsas «Repasar
+de 4» y, debajo, un aviso tranquilo: «3 llaves piden repaso. Unos 4 minutos.» Pulsas «Repasar
 ahora». Tres ruedas sin alarmas: dos de variables, una de funciones. Tus llaves pierden el óxido.
 
 En el plano, la parada 5 tiene el anillo de latón: estás aquí. Pulsas «Seguir en El Puerto». La caja
@@ -522,7 +518,7 @@ pasar de una mano a otra, y el gancho vacío. Esa rueda vuelve dos ruedas despu�
 esta vez sí.
 
 Última rueda. Clac. Pulsas «Girar la manivela» y la puerta se abre con un sonido de bisagra pesada.
-El resumen dice: 5 ruedas, 1 alarma, 67 monedas, tres llaves talladas, «Lo que te costó: mover un
+El resumen dice: 5 ruedas, 1 alarma, 72 monedas, tres llaves talladas, «Lo que te costó: mover un
 `String`. Lo repasarás mañana con otro código.» Han pasado 25 minutos. Pulsas «Volver al plano».
 Todo queda guardado.
 
@@ -654,11 +650,11 @@ principal y el ambiente de fondo del lugar.
 
 | Parada | Distrito | Libro | Qué se aprende | Metáfora que manda | Escenario | Música y ambiente |
 |---|---|---|---|---|---|---|
-| 0 | **Estación del Norte** (prólogo) | 1 y 3.4; el juego del capítulo 2 se **juega** sin código | Qué es un programa, `fn main`, `println!`, comentarios, compilar frente a ejecutar, leer un error | El programa es una receta que el Escribano lee de arriba abajo; `main` es la puerta | Andén y consigna de la estación | Piano solo; lluvia en la marquesina, silbato lejano, vapor |
+| 0 | **Estación del Norte** (prólogo) | 1 y 3.4; el juego del capítulo 2 del Libro se **juega** sin código | Qué es un programa, `fn main`, `println!`, comentarios, compilar frente a ejecutar, leer un error | El programa es una receta que el Escribano lee de arriba abajo; `main` es la puerta | Andén y consigna de la estación | Piano solo; lluvia en la marquesina, silbato lejano, vapor |
 | 1 | **Barrio de los Casilleros** | 3.1 | `let`, `mut`, constantes, *shadowing* (sombreado) | Casillero con etiqueta: lacrado (inmutable) o con tapa abierta (`mut`); sombrear es poner la misma etiqueta en un casillero nuevo | Oficina de apartados del barrio | Contrabajo en pizzicato y escobillas; gotas en los canalones, una radio lejana |
 | 2 | **Mercado de Pesos y Medidas** | 3.2 | Enteros, flotantes, `bool`, `char`, tuplas, *arrays*, desbordamiento | El molde de tamaño fijo; la báscula que no marca más | Mercado de abastos con básculas | Organillo callejero en 3/4; toldos al viento, básculas |
 | 3 | **Calle de los Oficios** | 3.3 | Funciones, parámetros, retorno, expresiones y sentencias | El taller: ventanilla de entrada (parámetros) y mostrador de salida (retorno); lo último sin `;` es lo que se entrega | Talleres de relojero, sastre y cerrajero | Marimba y percusión de taller; relojes de pared, lima sobre metal, máquina de coser |
-| 4 | **Cocheras del Tranvía** | 3.5; el juego del capítulo 2, ahora **programado** | `if`, `loop`, `while`, `for`, rangos, `break` con valor | Aguja de desvío (`if`), vía circular (`loop`), palanca de freno (`break`), parada a parada (`for`) | Depósito de tranvías con agujas y vía circular | Swing rítmico con clarinete; cables zumbando, campanas, ruedas en curva |
+| 4 | **Cocheras del Tranvía** | 3.5; el juego del capítulo 2 del Libro, ahora **programado** | `if`, `loop`, `while`, `for`, rangos, `break` con valor | Aguja de desvío (`if`), vía circular (`loop`), palanca de freno (`break`), parada a parada (`for`) | Depósito de tranvías con agujas y vía circular | Swing rítmico con clarinete; cables zumbando, campanas, ruedas en curva |
 | 5 | **El Puerto** | 4.1 | *Ownership*, pila y montículo, mover, `Copy`, `clone`, liberar, `String` | La llave patentada y la taquilla de la consigna | La consigna del muelle | Bandoneón lento y metales graves; olas, gaviotas, sirena de niebla, cadenas |
 | 6 | **El Archivo Municipal**, sala «Ventanillas de consulta» | 4.2 | Referencias, `&` y `&mut`, reglas de préstamo, referencias colgantes | Pase de visita (muchos a la vez) y pase de obra (uno solo, puerta cerrada) | Ventanillas y ficheros | Cuarteto de cuerda en pizzicato; silencio de biblioteca, pasos, hojas, reloj |
 | 6 | **El Archivo Municipal**, «Sala de recortes» | 4.3 (y 8.2) | *Slices*, `&str`, texto en UTF-8 | La ventanilla que enmarca un tramo: un recorte | Mesas de recortes de prensa, tijeras y teletipo | La misma que la otra sala |
@@ -705,7 +701,8 @@ alineadas y la orquesta completa solo en la apertura. Cuando lees, la música se
 
 Las cajas se abren en orden fijo: cada una abre la siguiente. El contador cuenta la caja del distrito,
 porque hace falta para retirar el pestillo («Caja 2 de 4»); la caja blindada va aparte («Caja
-blindada: sin abrir»). La caja del distrito se **monta** con piezas en la web y se **escribe** con
+blindada: sin abrir»). En el prólogo, la taquilla de la estación cuenta como caja 1 de 4 (K103)
+[usuario FP12]. La caja del distrito se **monta** con piezas en la web y se **escribe** con
 código real en escritorio.
 
 ### 1.9.3 Las paradas, una a una
@@ -773,8 +770,8 @@ bytes en UTF-8; un `HashMap` es un guardarropa con resguardos.
 
 **Parada 11. Correos y Telégrafos.** Interceptáis un telegrama con el horario de la cámara, en la sala
 de telégrafos donde trabajó Reme. `Option` es el apartado: hay carta o no. `Result` es el telegrama:
-llegó bien o trae el motivo del fallo. El Palanca hace `unwrap()` sobre un apartado vacío y salta la
-alarma general: «¿Y yo qué sabía que el telegrama venía vacío?» Al terminar se abren el Barrio de los
+llegó bien o trae el motivo del fallo. El Palanca hace `unwrap()` sobre un apartado vacío y llega la
+inspectora con su linterna: «¿Y yo qué sabía que el telegrama venía vacío?» Al terminar se abren el Barrio de los
 Gremios y La Maqueta.
 
 **Parada 12. Barrio de los Gremios.** El gremio de cerrajeros te reconoce. Un *trait* es una insignia
@@ -847,8 +844,9 @@ de cada caja y de cada llave, y ofrece «Seguir en El Puerto» o «Leer el plan 
 
 Las capturas son de la maqueta `plan/maquetas/plano.html`, anterior al canon. Cambia el enlace «Leer
 el briefing otra vez», que pasa a **«Leer el plan del Jefe»**. La maqueta muestra «3 de 3 cajas» en
-la parada 0; con la estructura del canon (taquilla, dos huchas y `J00`) el contador del prólogo debe
-revisarse (apartado 1.15).
+la parada 0, y ya no vale: la taquilla de la estación cuenta como caja 1 (K103) [usuario FP12], así
+que el prólogo tiene 4 cajas (taquilla, dos huchas y `J00`) y su anillo, 4 muescas, como las demás
+paradas. La maqueta se corrige en la tarea FP3 (apartado 1.15).
 
 ### 1.10.1 La geografía de la ciudad
 
@@ -914,7 +912,8 @@ enlaces al Libro, los ajustes y el modo clásico. El Banco exige los 15 pestillo
 | En curso | Anillo de latón | «Estás aquí» |
 | Disponible, sin empezar | Contorno con anillo vacío | «Empieza aquí» o, en las ramas, «Disponible. Puedes elegir el orden» |
 | Cerrada | Solo contorno; su ficha se puede leer | «Se abre al terminar El Puerto» |
-| Convalidada | Como terminada, con un sello [propuesta] | «Convalidada con la prueba de acceso» [propuesta] |
+| Sin servicio todavía [usuario U05] | Contorno, como «Cerrada», y una tablilla colgada con una raya: la forma, no el color, lo distingue. Su ficha se puede leer, sin botón para empezar. Solo en las versiones que no publican todas las paradas (en la `v0.1`, de la 3 a la 15) | «Sin servicio todavía. El tranvía llegará hasta aquí en una próxima versión.» Solo la primera lo dice en pantalla; las demás, solo al lector de pantalla («Parada 3, Calle de los Oficios: sin servicio todavía.»). El Banco Central conserva «Se abre con los 15 pestillos» |
+| Convalidada [usuario FP13] | Disco sin rellenar, con el anillo de sus cajas reales (0 de 4 al convalidar) y un sello propio junto al disco: sello redondo con ✓, que se distingue por la forma y no solo por el color. No parece terminada: el pestillo sigue echado hasta abrir la caja del distrito, y al abrirla pasa a «Terminada» | «Convalidada. El pestillo pide su caja del distrito.» Nombre accesible: «Parada 5, El Puerto: convalidada con la prueba de acceso, 0 de 4 cajas.» |
 | Con llaves que piden repaso | Icono de mancha de óxido (forma propia, no solo color) | «2 llaves oxidadas» |
 
 | Pestillo | Qué significa |
@@ -991,7 +990,7 @@ distinguir un error al compilar de uno al ejecutar.
 | 0.5 | «Cuando el Escribano dice no» | Error al compilar (el Escribano) frente a error al ejecutar (la inspectora) | Clasificar situaciones; primera ficha del Escribano |
 | 0.6 | «Una caja con nombre» | Avance: `let botin = 10;` y `{botin}` dentro de `println!` | Predecir qué imprime |
 | 0.7 | «Leer antes de escribir» | Leer código en cinco pasos | Mover un marcador línea a línea y decir qué hace cada una |
-| `J00` | «La prueba de la banda» | Todo el prólogo | Web: predecir la salida exacta y ordenar líneas con dos trampas. Escritorio: escribir el cartel que se muestra |
+| `J00` | «La prueba de la banda» | Todo el prólogo | Web y escritorio: predecir la salida exacta, ordenar líneas con dos trampas y teclear sin fichas las líneas clave del cartel |
 
 El primer programa que se lee:
 
@@ -1264,7 +1263,7 @@ los reales.
 ### 1.13.2 El plan del Jefe: El Puerto
 
 > **El Jefe:** En el puerto, cada taquilla tiene una sola llave. Una. Ni copias ni duplicados de
-> feria.
+> feria. Lo que sí puedes es encargar otra taquilla igual, con su propia llave. Cuesta.
 >
 > **El Jefe:** Si le das la llave a otro, la taquilla ya no es tuya. Puedes acordarte del número,
 > pero no abrirla.
@@ -1337,8 +1336,9 @@ fn main() {
 > **El Escribano:** Con su permiso: no compila. Artículo E0382. Usted entregó `botin` en la línea 3 y
 > pretende leerlo en la línea 4. La llave ya no está en su poder.
 >
-> **El Escribano:** Sugerencia del fabricante: encargue un duplicado con `botin.clone()`, o deje de
-> usar `botin` después de entregarlo.
+> **El Escribano:** Sugerencia del fabricante: encargue una taquilla gemela con `botin.clone()`
+> (otra taquilla con las mismas letras y su propia llave), o deje de usar `botin` después de
+> entregarlo.
 
 El mensaje original, tal como lo imprime `rustc` 1.100 y tal como aparece en la ficha:
 
@@ -1515,6 +1515,11 @@ esa persona entienda qué pasa, qué puede hacer y por qué, sin sentirse juzgad
 Lo que se evita en neutro: «¿Estás listo?», «Bienvenido», «Eres el mejor». Casi siempre hay una forma
 que no necesita género.
 
+**Regla:** todo texto que nombre a quien juega, **títulos e insignias incluidos**, tiene forma
+neutra, y variantes en femenino y masculino cuando hacen falta. El trato cambia la concordancia de
+esos textos, nunca el alias, que lo escribe la persona. Lo comprueba el lint de voz del criterio
+A14 (7.4.4).
+
 ### 1.14.4 Metáforas y términos
 
 La tabla une el vocabulario de las láminas con el término real. Cada estado de la memoria tiene una
@@ -1524,8 +1529,8 @@ La tabla une el vocabulario de las láminas con el término real. Cada estado de
 |---|---|---|---|---|
 | La llave patentada | *ownership* (propiedad), dueño | *ownership* | Cada valor tiene un único dueño. | Contorno sólido; llave con chapa |
 | Entregar la llave | mover | *move* | Pasar la propiedad a otra variable o función. | Gancho vacío y sello «Movido» |
-| Fotocopia | copiar | `Copy` | Los tipos pequeños, como los números, se duplican al asignarlos. | Dos hojas desplazadas |
-| Encargar un duplicado | clonar | `clone()` | Una copia explícita, con su coste. | Llave con reloj |
+| Fotocopia | copiar | `Copy` | Tipos que Rust duplica al asignarlos porque copiarlos tal cual es seguro: números, `bool`, `char`, pases de visita y tuplas o arrays de ellos. No depende del tamaño. | Dos hojas desplazadas |
+| Encargar una taquilla gemela | clonar | `clone()` | Una copia explícita del contenido, en otra taquilla con su propia llave; tiene su coste. | Dos taquillas y un relojito |
 | Pase de visita | préstamo, referencia | `&` | Usar un valor sin quedártelo; muchos a la vez. | Contorno discontinuo; ojo |
 | Pase de obra | préstamo mutable | `&mut` | Usar y modificar sin quedártelo; uno solo y sin pases de visita. | Contorno doble; llave inglesa |
 | El Escribano revisando pases | comprobador de préstamos | *borrow checker* | La parte del compilador que vigila los préstamos. | |
@@ -1574,7 +1579,9 @@ La tabla une el vocabulario de las láminas con el término real. Cada estado de
 | Ver el original del error | Ver el mensaje original de `rustc` | Ver error |
 | Compilar en el taller | Compilar y probar | Ejecutar, Run |
 | Preparar el taller | Preparar el taller | Instalar |
-| Datos | Exportar progreso / Importar progreso / Borrar mi progreso / Mantener mi progreso | Restablecer, Cancelar junto a Borrar |
+| Datos | Exportar progreso / Importar progreso / Borrar mi progreso / Mantener mi progreso / Exportar diario de sesión (K111) | Restablecer, Cancelar junto a Borrar, Exportar registro de prueba |
+| Datos de uso [usuario U04] | Compartir datos de uso / Ahora no (los dos con el mismo peso en la pregunta) / Descargar lo enviado / Borrar lo enviado / Borrar también lo enviado (aviso al apagar y casilla de P27-1 y P27-10) / Mantener lo enviado / Volver a intentarlo (P28-15) | Aceptar, Aceptar todo, Rechazar, Enviar, OK |
+| Ir al juego de terminal original [usuario U05] | Jugar al modo clásico (terminal) | Abrir la terminal, Terminal a secas |
 | Volver desde pantallas sin barra superior | Volver al plano / Volver a la portada / Volver a Ajustes | Atrás, Salir |
 
 **Verbos prohibidos en cualquier botón:** Enviar, Aceptar, OK, Continuar, Más información,
@@ -1591,19 +1598,20 @@ Reintentar, Skip, Submit y Abrir a secas. Ningún botón lleva flechas tipográf
 | El código tarda demasiado (escritorio) | **Tu programa ha pasado del límite de {segundos} segundos y lo hemos parado.** Suele pasar con un `loop` que nunca llega a `break`. Revisa la condición de salida de tus bucles. (El número es el límite real del taller, que se fija en las pruebas técnicas.) |
 | Hueco vacío | Escribe algo en el hueco antes de probar. Si no sabes por dónde empezar, pide pista al Tuerto o pulsa «No lo sé todavía». |
 | La vista Ciudad no carga | La vista Ciudad no se ha podido cargar. Puedes seguir con el plano. |
+| No se pudo borrar lo enviado (P28-15) [usuario U04] | **No se ha podido borrar lo enviado.** Hace falta conexión con el servidor. Lo intentaremos solo la próxima vez que abras el juego; mientras tanto, no se envía nada nuevo de esas sesiones. [Volver a intentarlo] [Volver a Ajustes] |
 
 ### 1.14.7 El resultado de una rueda
 
 | Situación | Texto [las marcadas son muestra] |
 |---|---|
-| Fallo | **Esta vez no.** La línea 4 usa `botin`, pero en la línea 3 entregaste su llave a `maleta`. Desde ese momento, `botin` no puede abrir la taquilla. Para seguir usándolo, encarga un duplicado (`botin.clone()`). *Esta rueda volverá después de la rueda 4 con otro código.* |
+| Fallo | **Esta vez no.** La línea 4 usa `botin`, pero en la línea 3 entregaste su llave a `maleta`. Desde ese momento, `botin` no puede abrir la taquilla. Para seguir usándolo, encarga una taquilla gemela con `botin.clone()`: otra taquilla con las mismas letras y su propia llave. *Esta rueda volverá después de la rueda 4 con otro código.* |
 | Fallo al predecir la salida | **Esta vez no.** Este código sí compila, pero la última línea imprime `5`, no `6`: la línea 4 crea una variable nueva con el mismo nombre dentro del bloque y, al cerrar la llave `}`, vuelve a verse la de fuera. |
 | Acierto | **La rueda encaja.** Y una explicación breve, siempre, con «Ver la lámina paso a paso» a un clic |
 | Acierto con pistas | La rueda encaja. Los rayos X te ayudaron; la próxima vez prueba sin ellos. |
 | Acierto con el porqué fallado | La rueda encaja, pero el porqué era otro. Te llevas la mitad del botín y esta llave volverá pronto. [muestra] |
 | «Casi» | **Casi.** Acertaste que no compila, pero el motivo es otro. Sin piloto: mira por qué. [muestra] |
 | «No lo sé todavía» | Aquí tienes la explicación completa. Esta rueda volverá más tarde con otro código. [muestra] |
-| Fallo con «Lo sé» marcado | Lo tenías claro y no era así. Apúntalo: esto se recuerda muy bien después. |
+| Fallo con «Lo sé» marcado | Marcaste «Lo sé» y no era así. Apúntalo: esto se recuerda muy bien después. |
 | Alarma general | **Alarma general.** Se ha caído la mitad de la bolsa, una sola vez. Lo aprendido sigue en su sitio. Y Reme ofrece «Bajar una marcha». [muestra] |
 
 El código del segundo ejemplo:
@@ -1627,20 +1635,21 @@ Las insignias son los logros del juego. Se clavan en el **estuche** con fecha y 
 El Puerto el 16 de diciembre»). El aviso es breve y nunca llega a mitad de una rueda: «Insignia
 conseguida: Manos limpias». Las bloqueadas muestran su condición tal cual, sin sorpresas; las secretas
 solo dicen «Insignia secreta: sigue jugando». Ninguna exige velocidad (salvo las dos del contrarreloj),
-días seguidos, una dificultad concreta ni jugar sin pistas.
+días seguidos, una dificultad concreta ni jugar sin pistas en toda la partida; seis, como «Manos
+limpias», premian un momento concreto sin pistas [usuario rev. 1.4, K129].
 
 | Id | Insignia | Metal | Condición (se muestra tal cual) | Texto de ambiente |
 |---|---|---|---|---|
-| `primer_clac` | Primer clac | Hierro | Abre tu primera caja. | Todos empezamos por una hucha. |
+| `primer_clac` | Primer clac | Hierro | Abre tu primera caja. | Todos empezamos por la taquilla de la estación. |
 | `ya_eres_de_la_banda` | Ya eres de la banda | Latón | Termina la Estación del Norte. | El carné aún huele a tinta. [muestra] |
-| `un_informe_no_una_nota` | Un informe, no una nota | Hierro | Lee entera tu primera ficha del Escribano. | Una ficha del Escribano es un informe, no una nota. |
+| `un_informe_no_una_nota` | Una ficha, no una nota | Hierro | Lee entera tu primera ficha del Escribano. | La ficha del Escribano explica; no pone nota. |
 | `esta_vez_si` | Esta vez sí | Hierro | Alinea una rueda que habías fallado, después de leer su ficha. | La segunda vez, la rueda sonó distinta. [muestra] |
 | `todavia` | Todavía | Hierro | Pulsa «No lo sé todavía», lee la explicación y acierta la variante sin pistas. | «Todavía» era la palabra exacta. [muestra] |
 | `manos_limpias` | Manos limpias | Plata | Abre una caja sin pedir ninguna pista. | Ni estetoscopio ni chuleta. |
 | `despues_del_timbre` | Después del timbre | Hierro | Abre una caja en la que sonó la alarma general. | Sonó el timbre. Seguiste. [muestra] |
 | `escribano_o_inspectora` | ¿Escribano o inspectora? | Hierro | Clasifica bien 10 situaciones entre «no compila» y «se detiene al ejecutar». | Pluma o linterna: ya sabes a quién esperar. [muestra] |
 | `de_dia_y_de_noche` | De día y de noche | Hierro | Abre una caja con el modo noche y otra con el modo día. | La ciudad cambia de luz; las reglas, no. [muestra] |
-| `lector_de_letra_pequena` | Lector de letra pequeña | Latón | Lee 10 mensajes originales de `rustc` completos. | El Escribano te saluda con la cabeza. |
+| `lector_de_letra_pequena` | Letra pequeña | Latón | Lee 10 mensajes originales de `rustc` completos. | El Escribano te saluda con la cabeza. |
 | `una_llave_un_dueno` | Una llave, un dueño | Latón | Termina El Puerto. | Ya sabes quién tiene cada llave. |
 | `pase_de_visita` | Pase de visita | Latón | Termina el Archivo Municipal. | Mirar sin tocar también es un oficio. |
 | `desastre_arreglado` | Desastre arreglado | Latón | Arregla 5 desastres del Palanca. | El Palanca no te lo agradece. Todavía. |
@@ -1687,7 +1696,7 @@ plan» (el plan se puede releer siempre desde la ficha del distrito).
 | 1 | Usar el estetoscopio | El concepto en juego y una pregunta guía, con enlace al plan del Jefe | «Escucha: esta cerradura va de **préstamos**. Mira qué pases hay vivos en la línea 4.» |
 | 2 | Mirar con rayos X | Resalta las líneas decisivas y abre la lámina parada justo antes de la línea conflictiva | La lámina se abre en el paso anterior a la línea 6, con las líneas 4 y 6 resaltadas |
 | 3 | Ver la chuleta | Un ejemplo **parecido, no igual**, resuelto y comentado | «Un caso parecido resuelto: aquí `primero` se usa **antes** del `push`, y compila.» |
-| Aparte | Poner el silenciador | Si la combinación falla, no se enciende el piloto; la rueda vuelve igual, con otro código | «Con esto puesto, si fallas, no suena nada. Pero la rueda vuelve, ¿eh? Con otro código.» [muestra] |
+| Aparte | Poner el silenciador | Si la combinación falla, no se enciende el piloto; la rueda vuelve igual, con otro código. Se gasta al probar, acierte o falle [usuario FP13] | «Con esto puesto, si fallas, no suena nada. Pero la rueda vuelve, ¿eh? Con otro código.» [muestra] |
 
 Lo que se queda quien juega del botín de la rueda, según la pista más profunda que usó:
 
@@ -1709,12 +1718,18 @@ gratis»).
 | Llavero, al empezar | Tus llaves están todavía en bruto. Cada concepto que practiques irá tallando la suya. [muestra] |
 | Repaso, sin llaves pendientes | **Noche libre.** Todas tus llaves brillan. Vuelve mañana o sigue el golpe. |
 | Repaso, con más llaves de las que caben | Hoy, 8 llaves. Las otras 6 esperan sin prisa. |
-| Aviso en la portada | 3 llaves piden repaso. Unos 6 minutos. [Repasar ahora] |
+| Aviso en la portada | 3 llaves piden repaso. Unos 4 minutos. [Repasar ahora] |
 | Aviso de una llave | Tu llave de «Préstamos» tiene óxido. Un repaso de 2 minutos la deja como nueva. [Repasar esta llave] |
 | Insignia | Insignia conseguida: Manos limpias |
 | Pausa sugerida (una vez, a los 60 minutos) | Buen momento para descansar: todo queda guardado. |
-| Salir de una caja | Sin confirmación: se sale y la caja te espera como la dejaste. Solo si hay una combinación elegida y sin probar: **¿Volver al plano?** Tienes una combinación sin probar. La caja te esperará como la dejaste. [Volver al plano] [Seguir en la caja] |
-| Borrar progreso | **¿Borrar esta partida?** Pasará a «Partidas borradas» y podrás recuperarla durante 30 días. Después se borrará para siempre. [Borrar mi progreso] [Mantener mi progreso] [muestra] |
+| Salir de una caja | Sin confirmación: se sale y la caja te espera como la dejaste. Solo si hay una combinación elegida y sin probar, el diálogo P27-2 (4.11.5): **¿Salir sin probar tu combinación?** Tu combinación no se guardará. Las ruedas que ya alineaste se quedan como están. [Salir sin probar] [Seguir en la caja]. Única excepción: desde la pausa (P23) no se confirma; se avisa en línea |
+| Borrar progreso | El diálogo P27-1 (4.11.5): **¿Borrar esta partida?** Pasará a «Partidas borradas» y podrás recuperarla durante 30 días. Después se borrará para siempre. [Borrar mi progreso] [Mantener mi progreso]. «No se puede deshacer» queda solo para vaciar las partidas borradas. Si la partida compartió datos de uso, la casilla «Borrar también lo enviado», marcada (4.11.8) [usuario U04] |
+| Datos de uso, tras «Compartir datos de uso» [usuario U04] | Datos de uso: compartiendo. Puedes apagarlo en Ajustes, Tus datos. |
+| Datos de uso, tras «Ahora no» | No se comparte nada. Si cambias de idea, está en Ajustes, Tus datos. |
+| Apagar los datos de uso | Sin confirmación (se puede volver a encender). Aviso: «Ya no se comparte nada. Lo pendiente de enviar se ha borrado.» [Borrar también lo enviado], que lleva a P27-11 |
+| Borrar lo enviado | El diálogo P27-11 (4.11.5): **¿Borrar lo enviado desde esta partida?** Se borrarán para siempre del servidor las 12 sesiones enviadas desde aquí en los últimos 180 días. Lo que ya se sumó con lo de otras personas no se puede separar. Seguirás compartiendo a partir de ahora, salvo que lo apagues. [Borrar lo enviado] [Mantener lo enviado]. El foco empieza en «Mantener lo enviado». Al terminar, el aviso «Borradas 12 sesiones del servidor.» |
+| Lo que se ha enviado, vacío | Todavía no se ha enviado nada desde esta partida. |
+| Lo que esta versión todavía no trae [usuario U05] | En el plano: «Sin servicio todavía. El tranvía llegará hasta aquí en una próxima versión.» Al terminar la última parada publicada (P15): «Aquí termina la primera noche. La Línea 1 sigue hasta la Calle de los Oficios, pero el tranvía todavía no llega: llegará en una próxima versión.» [Volver al plano]. En la portada, con todo lo publicado terminado: «Has terminado la primera noche. El tranvía seguirá en una próxima versión.» Nunca una fecha |
 | Restablecer ajustes | Sección restablecida. [Deshacer] |
 
 ### 1.14.12 Palabras que no usamos
@@ -1740,6 +1755,10 @@ gratis»).
 | Cerradura (para un reto que se cuenta) | Rueda |
 | Automático (modo de color) | Como el sistema |
 | Tooltip | Etiqueta de equipaje |
+| Telemetría, analítica, rastreo, *tracking* | Datos de uso (se admiten en la documentación técnica y en P37, al decir lo que no se recoge: «analítica de terceros») [usuario U04] |
+| Anónimos (para los datos de uso) | Datos de uso; «sin tu nombre»: llevan un número de sesión al azar (K110) [usuario U04] |
+| Beta, alfa (para nombrar en pantalla una versión publicada) | Versión temprana y su número: «Versión temprana 0.1» [usuario U05] |
+| Próximamente, muy pronto (con fecha) | En una próxima versión, sin fecha |
 
 La lista completa, con sus excepciones, es la que comprueba la integración continua (canon, b.10).
 
@@ -1747,7 +1766,8 @@ La lista completa, con sus excepciones, es la que comprueba la integración cont
 
 - Signos de apertura siempre: ¿...? y ¡...!
 - Títulos en minúscula de frase: «Plano de Herrumbre», no «Plano De Herrumbre».
-- Comillas angulares « » para citas y diálogos; dentro de ellas, comillas inglesas “ ”.
+- Comillas angulares « » para citas y diálogos; dentro de ellas, comillas inglesas “ ”. Las comillas
+  rectas (`"`) solo aparecen dentro del código; el lint de voz (A14) las rechaza en los textos.
 - Números de cuatro cifras sin separador (1200 monedas); de cinco o más, con espacio fino (12 500
   monedas).
 - Decimales con coma en la prosa (3,5 segundos) y con punto en el código (`3.5`). Se avisa una vez: «En
@@ -1787,15 +1807,16 @@ y [sistemas, §6 Insignias](plan/secciones/sistemas-de-juego.md#6-catálogo-de-l
 |---|---|---|---|
 | 1 | Voces de los personajes | Decidir si la versión 1 tiene voces, murmullos o solo efectos. Las firmas sonoras del Jefe, Reme y el Palanca marcadas [propuesta] se confirman o se cambian con esa decisión | [U16] |
 | 2 | Quién dibuja a los personajes | Elegir entre agentes en SVG con retoques del usuario, el propio usuario o un ilustrador | [U08] |
-| 3 | Personajes y fondos de la primera versión | Con el MVP de las paradas 0 a 2, entran los fondos de la Estación, los Casilleros y el Mercado, y el Palanca y Montero con 2 expresiones | [U03] |
+| 3 | Personajes y fondos de la primera versión | Decidido el MVP de las paradas 0 a 2 [usuario U03]: entran los fondos de la Estación, los Casilleros y el Mercado, y el Palanca y Montero con 2 expresiones. Falta producirlos con quien los dibuje | [U08] y arte de H1 |
 | 4 | Temporada 2 | Planificar los distritos 16 a 18 después de la versión 1.0 | [U19] |
-| 5 | Maquetas anteriores al canon | Aplicar los cambios de la portada («Repasar ahora», «9 de 116», «Cambiar de partida») y del plano («Leer el plan del Jefe») | Fase P, tarea P3 |
-| 6 | Contador del prólogo | La maqueta del plano dice «3 de 3 cajas» en la parada 0; el prólogo tiene la taquilla, dos huchas y `J00`. Confirmar si la taquilla cuenta en el anillo y en «Caja 2 de 4» | Sistemas y UX |
+| 5 | Maquetas anteriores al canon | Aplicar los cambios de la portada («Repasar ahora», «9 de 116», «Cambiar de partida») y del plano («Leer el plan del Jefe») | Fase P, tarea FP3 |
+| 6 | Contador del prólogo | **Decidido el 18-12-2026** [usuario FP12] [usuario FP13]: la taquilla cuenta como caja 1 (K103), el prólogo tiene 4 cajas y la placa dice «Caja 1 de 4: La taquilla de la estación», «Hucha 2 de 4», «Hucha 3 de 4» y «Caja del distrito 4 de 4: La prueba de la banda» (canon d.2). Falta corregir la maqueta del plano («3 de 3 cajas» pasa a 4 cajas) | Fase P, tarea FP3 |
 | 7 | «Mirar de cerca» | Las seis pistas del giro necesitan una ficha de UX: cómo se señalan, cómo se registran y dónde se ve el reloj «F. y Cía.» (pista 3, sin lugar fijo) | UX |
 | 8 | Vista Ciudad | El render axonométrico de Herrumbre todavía no existe; hasta entonces, solo la vista Plano | Arte |
 | 9 | Tono del jugador en los diálogos | Decidir cuántas elecciones hay por escena y si alguna cambia frases posteriores (siempre sin efecto en la dificultad ni en el contenido) | Dirección creativa |
 | 10 | Textos de ambiente de las insignias | Escribir los de las 118; los marcados [muestra] en este capítulo son una propuesta | Sistemas y dirección creativa |
-| 11 | Ejemplos desactualizados en la dirección creativa | Su §9.4 conserva textos anteriores al canon («Guardar y volver al plano», «Siguiente caja» para el siguiente reto, «Ver por qué», la insignia «Sin óxido» de 7 días, la confirmación de salida que reiniciaba la caja). Este capítulo ya usa la versión del canon | Fase P, tarea P3 |
-| 12 | El usted del Escribano | Comprobar en las pruebas con principiantes que no confunde; si confunde, pasar a un tuteo formal | Pruebas de juego |
-| 13 | Estado «Convalidada» en el plano | Diseñar cómo se ve una parada convalidada con la prueba de acceso (aquí, [propuesta]: como terminada, con un sello) | UX |
+| 11 | Ejemplos desactualizados en la dirección creativa | Su §9.4 conserva textos anteriores al canon («Guardar y volver al plano», «Siguiente caja» para el siguiente reto, «Ver por qué», la insignia «Sin óxido» de 7 días, la confirmación de salida que reiniciaba la caja). Este capítulo ya usa la versión del canon | Fase P, tarea FP3 |
+| 12 | El usted del Escribano | Comprobar en tus sesiones de prueba que no confunde; si confunde, pasar a un tuteo formal | Tus sesiones de prueba [usuario FP9] |
+| 13 | Estado «Convalidada» en el plano | **Decidido el 18-12-2026** [usuario FP13]: disco sin rellenar, sus cajas reales y un sello propio (1.10.3). Falta llevarlo a las fichas de UX P05 y P06, al plano de la dirección creativa, al icono del sello en arte y a la maqueta del plano | Fase P, tarea FP3; arte |
 | 14 | Pantalla «Antes de subir al tren» | Actualizar su ficha de UX con los cuatro valores del modo de color y los cuatro pañuelos gratis, como se describe en el apartado 1.12.3 | UX |
+| 15 | Textos nuevos de la versión 1.2 | Comprobar en tu sesión de H1 que la pregunta de los datos de uso se entiende (criterio A18) y que «Versión temprana 0.1» y «Sin servicio todavía» no hacen creer que el juego está roto o terminado (riesgo R51); tras publicar, con los comentarios y los *issues* | Tus sesiones de prueba [usuario U04] [usuario U05] [usuario FP9] |

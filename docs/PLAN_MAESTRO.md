@@ -3,10 +3,10 @@
 | Dato | Valor |
 |---|---|
 | Juego | **Revientacajas: el golpe del siglo**, un videojuego para aprender Rust desde cero, jugando |
-| Versión del plan | **1.5** (revisión del 18 de diciembre de 2026, que aplica tus decisiones sobre las tareas FP6, FP9 y FP10 de la Fase P y cierra la Fase P; la 1.4, del mismo día, corrigió contradicciones del canon y entre documentos; la 1.3, también del 18-12-2026, aplicó FP12 y FP13, y la 1.2, del 16-12-2026, U01 a U06; ver el [registro de cambios](#registro-de-cambios-del-plan)) |
-| Fecha | 16 de diciembre de 2026 (revisiones 1.3, 1.4 y 1.5: 18 de diciembre de 2026) |
+| Versión del plan | **1.7** (revisión del 21 de diciembre de 2026, que aplica tus respuestas a las preguntas que dejaron los *spikes* de H0; la 1.6, del mismo día, aplicó los ajustes que salieron de ellos; la 1.5, del 18 de diciembre, aplicó tus decisiones sobre las tareas FP6, FP9 y FP10 de la Fase P y cerró la Fase P; la 1.4, del mismo día, corrigió contradicciones del canon y entre documentos; la 1.3, también del 18-12-2026, aplicó FP12 y FP13, y la 1.2, del 16-12-2026, U01 a U06; ver el [registro de cambios](#registro-de-cambios-del-plan)) |
+| Fecha | 16 de diciembre de 2026 (revisiones 1.3, 1.4 y 1.5: 18 de diciembre de 2026; revisiones 1.6 y 1.7: 21 de diciembre de 2026) |
 | Estado | **Plan aprobado, con tus seis primeras decisiones tomadas**: el diseño está cerrado y U01 a U06 están decididas desde el 16-12-2026, con el plan ya ajustado a ellas. El 18-12-2026 tomaste también las seis de las tareas FP12 y FP13 de la Fase P (K97, K103 y cuatro reglas del prólogo y de la cerradura), todas con la opción recomendada [usuario FP12] [usuario FP13]. La revisión 1.4, del mismo día, preparó cinco decisiones pequeñas (K129 a K133), que también tomaste ese día con la opción recomendada [usuario rev. 1.4] ([`plan/propuestas-fase-p.md`](plan/propuestas-fase-p.md), apartado C). Ese mismo día revisaste el plan y aprobaste el canon, y decidiste no hacer tres tareas: sin autenticación en dos pasos en GitHub [usuario FP6], sin probadores externos, porque las pruebas como principiante las haces tú [usuario FP9], y sin registro de horas [usuario FP10] (revisión 1.5). **La Fase P está cerrada desde el 18-12-2026**, salvo el `git push` y ejecutar `herramientas/configurar-github.ps1`, que haces tú ([7.3](#73-fase-p-preparación-del-16-12-2026-al-8-01-2027)). **H0 está cerrada desde el 20-12-2026**: los doce *spikes* se superaron y la ADR-001 queda confirmada ([informe](plan/spikes/informe.md#cierre-de-h0)); ese día decidiste también U12, la opción (A) [usuario U12]. Quedan 11 decisiones pendientes (U07 a U19, sin U12 ni U13, que queda sin objeto [usuario FP9]): las primeras, U08, U09, U10 y U16 antes del 15-02-2027; la última, U19, después de la 1.0 ([7.12.3](#7123-lista-consolidada-por-urgencia)) |
-| Canon aplicado | Versión 1.5 del canon ([`plan/canon.md`](plan/canon.md)), aprobada por ti el 18-12-2026: 133 conflictos registrados (K01 a K133; K108 a K113 salen de tus decisiones). K97 y K103 los cerraste el 18-12-2026 [usuario FP12]; la revisión 1.4 cierra K114 a K128 y tus respuestas del mismo día, K129 a K133 [usuario rev. 1.4]: no queda ninguno abierto. La revisión 1.5 aplica FP6, FP9 y FP10 sin conflictos nuevos (canon e.11) |
+| Canon aplicado | Versión 1.6 del canon ([`plan/canon.md`](plan/canon.md)), aprobada por ti el 18-12-2026: 133 conflictos registrados (K01 a K133; K108 a K113 salen de tus decisiones). K97 y K103 los cerraste el 18-12-2026 [usuario FP12]; la revisión 1.4 cierra K114 a K128 y tus respuestas del mismo día, K129 a K133 [usuario rev. 1.4]: no queda ninguno abierto. La revisión 1.5 aplica FP6, FP9 y FP10 sin conflictos nuevos (canon e.11), y la 1.6, tus respuestas del 21-12-2026 [usuario rev. 1.7] (canon e.12) |
 | Primera versión jugable (MVP) | Paradas 0 a 2 [usuario U03], publicada en `revientacajas.joseardiles.online` [usuario U05]. Objetivo: 28 de mayo de 2027. Lo probable: entre mediados de junio y mediados de julio de 2027 (P50 y P80, ver [Calendario estimado](#calendario-estimado)); el retraso lo ponen sobre todo los datos de uso [usuario U04] |
 | Versión 1.0 | Con 20 horas por semana de tu tiempo [usuario U02], el 15 de diciembre de 2028 es la fecha razonable de la «1.0 esencial»; la 1.0 completa llega en 2029 (P50 hacia finales de mayo, P80 hacia principios de noviembre) |
 
@@ -458,7 +458,7 @@ la gratificación (U13) queda sin objeto y el riesgo nuevo es que dejes de ser u
 salvo el `git push` y ejecutar `herramientas/configurar-github.ps1`, que haces tú. Detalle en
 [Cambios de la versión 1.5](#cambios-de-la-versión-15-fp6-fp9-fp10-y-cierre-de-la-fase-p).
 
-**Lo que viene después.** Las otras doce decisiones pendientes (U07 a U19, sin U13) llegan más
+**Lo que viene después.** Las otras once decisiones pendientes (U07 a U19, sin U12 ni U13) llegan más
 adelante, cada una con su fecha ([7.12.3](#7123-lista-consolidada-por-urgencia)). Las próximas:
 
 | Cuándo | Decisiones | Qué bloquean |
@@ -629,6 +629,8 @@ tiempo, no se aplica la recomendación en silencio: se para lo que depende de el
   - [Cambios de la versión 1.3: FP12 y FP13](#cambios-de-la-versión-13-fp12-y-fp13)
   - [Cambios de la versión 1.4: revisión del canon](#cambios-de-la-versión-14-revisión-del-canon)
   - [Cambios de la versión 1.5: FP6, FP9, FP10 y cierre de la Fase P](#cambios-de-la-versión-15-fp6-fp9-fp10-y-cierre-de-la-fase-p)
+  - [Cambios de la versión 1.6: los ajustes de H0](#cambios-de-la-versión-16-los-ajustes-de-h0)
+  - [Cambios de la versión 1.7: tus respuestas a los *spikes*](#cambios-de-la-versión-17-tus-respuestas-a-los-spikes)
   - [Próximas revisiones previstas](#próximas-revisiones-previstas)
 
 ---
@@ -2838,8 +2840,8 @@ cambiar»). Palabras prohibidas en cualquier texto: «simplemente», «es fácil
 - **Nada de trampas tipográficas.** Los distractores son errores de concepto plausibles, no erratas
   escondidas.
 - **El código sigue `rustfmt`** salvo que el reto trate del formato (y entonces lo declara).
-- **Se lee sin desplazarse** en 1366 × 768 con la letra por defecto. El validador avisa a partir de
-  60 columnas y da error a partir de 72.
+- **Se lee sin desplazarse** en 1366 × 768 con la letra por defecto. El validador admite
+  60 columnas sin aviso, avisa de 61 a 72 y da error desde 73.
 - **Lo que ves es lo que compila.** El código visible es siempre el programa completo que verifica
   la CI: sin líneas ocultas (motor D3). Si un reto necesita más líneas que su máximo, se recorta el
   programa, no se esconde nada.
@@ -3235,7 +3237,7 @@ para la llave como cualquier T13.
   ordenador («Abrir en mi editor»).
 - **Validación:** el taller compila con el `rustc` del jugador directo a `wasm32-wasip1` y ejecuta
   cada prueba oculta en un *sandbox* con wasmtime (20 s de compilación, 64 MB de memoria por prueba,
-  sin red; los límites finales se calibran en el *spike* S2) **[canon K42]**. Primero se ven los
+  sin red; límites comprobados en un Windows limpio [medido en S2]) **[canon K42]**. Primero se ven los
   errores con la ficha del Escribano; después, los ensayos de la parada 14 con nombres en español.
   Cada reto trae **impostores**: soluciones erróneas que alguna prueba oculta tiene que cazar.
 - **Feedback al acertar:** «Cómo lo hizo el Jefe»: su solución junto a la tuya, con alternativas.
@@ -3252,7 +3254,8 @@ para la llave como cualquier T13.
   comprobar solo se marca a mano («Lo he hecho») y no cuenta para el llavero.
 - **Ejemplo** (R01.52): en la etapa 01, quitar el `mut` de `let mut dinero` y compilar hasta que el
   Escribano dé el artículo E0384 (verificado en el temario: produce 3 errores E0384).
-- **Pendiente:** cómo se compilan las etapas con `rand` sin red es la decisión [usuario U12].
+- **Etapas con `rand`** (05 a 14): se compilan sin red con el módulo `azar` de la plantilla (6.10.5)
+  [usuario U12] [verificado en S10].
 
 ### 2.4.4 El montaje web de la caja del distrito
 
@@ -6182,7 +6185,7 @@ del siglo no se abre: se escribe.»
 | `PF3` | La entrada | `leer_combinacion` con su *enum* de errores (la caja `J12`) | 11 | Pruebas ocultas |
 | `PF4` | La caja | `struct Caja` con historial e intentos, y `probar(&mut self, ...) -> Result<Vec<Pista>, ErrorCaja>` | 7 y 11 | Pruebas ocultas |
 | `PF5` | El chivato | Programa que busca palabras en la radio de la policía: argumentos, lectura de archivo, variable de entorno `IGNORAR_MAYUSCULAS`, errores por la salida de error y código de salida | Libro 12, paradas 9, 11, 13 y 15 | Pruebas de integración que ejecutan el programa |
-| `PF6` | El gran golpe | **Tu cerradura dentro del juego:** el juego ejecuta tu programa como módulo WASM con entrada y salida por tuberías (una línea por intento, `<secreto> <intento>`; respuesta, las pistas o `ERROR <motivo>`) y juega el atraco con ella. Si responde distinto que la cerradura del Jefe, salta la alarma y se enseña el caso **[canon K43]** | Todo | Partida completa sin discrepancias; se confirma en el *spike* S10 |
+| `PF6` | El gran golpe | **Tu cerradura dentro del juego:** el juego ejecuta tu programa como módulo WASM con entrada y salida por tuberías (una línea por intento, `<secreto> <intento>`; respuesta, las pistas o `ERROR <motivo>`) y juega el atraco con ella. Si responde distinto que la cerradura del Jefe, salta la alarma y se enseña el caso **[canon K43]** | Todo | Partida completa sin discrepancias. Como cada línea trae el secreto, no hay estado que guardar: basta **una ejecución por atraco, con todos los turnos de una vez** [verificado en S10] (6.10.8) [usuario rev. 1.7] |
 
 **En la web**, el «golpe guiado» recorre cada fase con ordenar líneas, huecos y predicciones, y el
 atraco final se juega con la cerradura de referencia. Abrir la cámara en la web también da el rango
@@ -6221,11 +6224,12 @@ fn cada_pista_tiene_su_simbolo() {
 }
 ```
 
-**Un momento pedagógico de la fase 5** [sin verificar, spike S10]. En el taller, tu programa corre
+**Un momento pedagógico de la fase 5** [verificado en S10]. En el taller, tu programa corre
 aislado como `wasm32-wasip1` dentro de wasmtime, y ahí el error de un archivo que no existe lo
-traduce WASI: el texto sale **en inglés** y con otro código del sistema (se espera algo como
-`No such file or directory (os error 44)`; el texto exacto se fija en S10). Ejecutado fuera del
-juego, con `cargo run` en Windows, el mismo programa da el mensaje del sistema en español
+traduce WASI: el texto sale **en inglés** y con otro código del sistema, exactamente
+`No such file or directory (os error 44)`. Intentar salir de la carpeta del reto da otro error,
+`Operation not permitted (os error 63)`: no es que el archivo no exista, es que no te dejan. Ejecutado
+fuera del juego, con `cargo run` en Windows, el mismo programa da el mensaje del sistema en español
 (`El sistema no puede encontrar el archivo especificado. (os error 2)`, verificado en el temario).
 La diferencia es la lección: el mensaje de un error de archivo lo pone el sistema donde corre el
 programa, no Rust; los de la biblioteca estándar (como `ParseIntError`) salen siempre en inglés.
@@ -6238,7 +6242,7 @@ programa, no Rust; los de la biblioteca estándar (como `ParseIntError`) salen s
 | Pruebas propias | 4 o más | 8 o más, con casos límite (vacío, repetidos, tildes) | Además descubren las chapuzas del Palanca |
 | Errores | Sin pánicos con lo que escribe el jugador | Mensajes claros en español | `Display` propio para los errores |
 | Legibilidad | Compila sin avisos de `rustc` | Nombres claros, funciones de menos de 30 líneas (el taller las mide con `syn`) | Y comentarios de documentación (`///`) en todo lo público, sin avisos de `missing_docs` |
-| Diseño | Todo en `main.rs` | Módulos en archivos separados (`mod pistas;` con `pistas.rs`), que el taller compila juntos | Biblioteca (`lib.rs`) más binario: el taller compila primero la biblioteca (`rustc --crate-type lib`) y después el binario con `--extern` [spike S10] |
+| Diseño | Todo en `main.rs` | Módulos en archivos separados (`mod pistas;` con `pistas.rs`), que el taller compila juntos | Biblioteca (`lib.rs`) más binario: el taller compila primero la biblioteca (`rustc --crate-type lib`) y después el binario con `--extern` [verificado en S10] |
 
 Todo lo de la rúbrica lo puede medir el taller tal como está diseñado (6.10.5): `rustc` directo,
 varios archivos y dos invocaciones para la biblioteca. No usa `cargo clippy`, que necesita Cargo;
@@ -6532,8 +6536,8 @@ necesitar nada más (las etapas con `rand` usan el módulo `azar` de la plantill
 | Pruebas | Etapas 11 a 14 | Pasan las pruebas de la etapa | Por implementar |
 | Manual | Retos abiertos («mejora el juego») | Casilla «Lo he hecho»; no cuenta para el llavero | No aplica |
 
-Las etapas 05 en adelante usan la *crate* `rand`; cómo compilarlas sin red dentro del instalador es
-la decisión [usuario U12].
+Las etapas 05 en adelante usan la *crate* `rand`; en el taller se compilan sin red con el módulo `azar`
+en su lugar (6.10.5) [usuario U12] [verificado en S10].
 
 **Recorrido recomendado tras cada parada:** 1) el encargo del taller; 2) los ejercicios de Rustlings
 equivalentes; 3) la lectura del capítulo del Libro.
@@ -6630,7 +6634,7 @@ ejecución. Los datos que se citan como «verificado en el temario» proceden de
 | 7 | Las páginas del Libro en español no se pudieron abrir una a una (la web bloquea las peticiones automáticas) y no está probado el parámetro `edition=2024` del Playground | Comprobarlas en un navegador antes de enlazarlas | §2.11.3, `libro.toml` |
 | 8 | Cada reto de elegir necesita sus tres razones para la pregunta del porqué (campo `[porque]`, 6.6.6) | Escribirlas; de los ejemplos de este capítulo solo R05.1 las trae | Contenido |
 | 9 | La insignia `se_ve_mejor_asi` de sistemas aún habla del «refuerzo del Tuerto» | Cambiarla a «refuerzo de Reme» (K07) | Sistemas §6 |
-| 10 | Límites del taller y fase 6 del Banco en WASM | Calibrar en los *spikes* S2 y S10 | T13, `PF5` y `PF6` |
+| 10 | Límites del taller y fase 6 del Banco en WASM | **Hecho** en los *spikes* S2 y S10 (6.10.5 y 6.10.8) | T13, `PF5` y `PF6` |
 | 11 | Decisiones del usuario que tocan la pedagogía | Ya decididas el 16-12-2026: U03, el MVP con las paradas 0 a 2 [usuario U03], y U04, datos de uso anónimos opcionales que se suman a tus sesiones de prueba para calibrar los retos (2.10.3) [usuario U04]. El 18-12-2026, FP9: no hay probadores externos y el piloto son tus sesiones (2.10.4), así que U13 (gratificación) queda sin objeto [usuario FP9]. Siguen pendientes U12 (encargos con `rand`), U15 (probador cero), U14 (etapa de *lifetimes*), U17 (recordatorio de repaso), U18 (contrarreloj) y U19 (temporada 2) | Calendario del contenido y de tus sesiones |
 
 ---
@@ -9092,7 +9096,7 @@ daltonismo y solo teclado la cubren las auditorías manuales de 7.6.6, que haces
 | 6 | Las 118 insignias llegan como tarde en la v0.6, cada una en la entrega en que su sistema existe (3.10.2): el golpe del día y el modo clásico en la v0.3, las obras en la v0.5 (7.4.1 g), y el taller completo, la carpeta de láminas y el contrarreloj en la v0.6. Si algún sistema se retrasa, sus insignias se retrasan con él | Hoja de ruta | Al planificar cada entrega |
 | 7 | Paleta de daltonismo azul y amarillo (tritanopía) con su verificación de contraste | Dirección creativa | Antes de la 1.0 |
 | 8 | Reparto de la carga del repaso: implementarlo y probarlo | Núcleo | H2 |
-| 9 | Recordatorio de repaso en escritorio [U17] y plugin de notificaciones de Tauri, sin verificar | Usuario y arquitectura | Inicio de H2 |
+| 9 | Recordatorio de repaso en escritorio [U17]. El plugin de notificaciones de Tauri funciona, pero en escritorio no programa avisos: solo avisa con la app abierta [verificado en S9]. La pregunta, en 7.12.3 | Usuario y arquitectura | Inicio de H2 |
 | 10 | Contrarreloj en la 1.0 [U18] y voces y murmullos [U16]. **Datos de uso anónimos: decidido (b) el 16-12-2026 [usuario U04]**, opcionales y apagados por defecto; diseño en 6.11.6, pantallas en 4.11.8 y ajuste en 3.12.11 | Usuario | Según canon f.3 (U04, hecho) |
 | 11 | Corregir en la sección de pantallas: llavero de 3 dientes y consolidada (P16 y CMP-07), sin racha en el repaso y el expediente (P17 y P19), rango por oficio (CMP-06), sin deuda con el Tuerto (CMP-05), selector de modo de color con cuatro valores (CMP-19). Los identificadores entre paréntesis son componentes de 4.12 | Pantallas | Fase P |
 | 12 | Fichas de pantalla de P33 a P36 (mercado, trastienda, máquina del Tuerto, versión de escritorio) y P08.17 a P08.19 (ronda del sereno, mesa de trabajo, golpe del día) | Pantallas | Fase P |
@@ -10600,7 +10604,7 @@ al 175 % o más, o en móvil, las filas se convierten en bloques apilados.
 | No compila | Ficha del Escribano con el error real, enlazada a la línea; **sin piloto** (compilar y fallar es el oficio) | «No compila: artículo E0308. Esperaba un `u32` y la función devuelve `()`.» |
 | Compila, pruebas fallan | Panel del ensayo: lista de pruebas con nombre en español, ✓ o ✕, y el caso que falla | «2 de 4 pruebas pasan. Falla “bolsa vacía”: esperaba 0 y devolvió 10.» |
 | Todo pasa | Rueda alineada y «Cómo lo hizo el Jefe» al lado | «Conforme. Doy fe.» |
-| Límites del arnés | El mensaje dice el límite real (20 s de compilación; el tiempo, la memoria y la salida de la ejecución se calibran en el spike S2) | «Tu programa llevaba demasiado tiempo ejecutándose y lo hemos parado. Suele pasar con un `loop` que nunca llega a `break`.» |
+| Límites del arnés | El mensaje dice el límite real (20 s de compilación; 1,8 s de reloj por prueba, 64 MB y 64 KB de salida al ejecutar [medido en S2]) | «Tu programa llevaba demasiado tiempo ejecutándose y lo hemos parado. Suele pasar con un `loop` que nunca llega a `break`.» |
 | Taller sin preparar | La zona A muestra el código y la B, «Preparar el taller» | Ver 4.10.5 |
 
 El número de compilaciones se cuenta en silencio para el expediente; no penaliza. En la web y en
@@ -11228,6 +11232,10 @@ cuando todas las ruedas están alineadas.
 | Completa | Caja del distrito y cámara del Banco Central | La puerta crece hasta ocupar la pantalla y sigue la secuencia completa | **2,6 s** [canon K59] |
 | Solo el resultado | Si se elige en Ajustes, Movimiento, «La apertura» | Sin animación | Al instante |
 
+La versión corta tendrá una **secuencia propia**, hecha a la medida de esos 800 ms [usuario rev. 1.7]. Hasta que
+esté, usa los fotogramas 1 a 5 de la completa, que apenas entreabren la puerta (unos 6,6°) [medido en
+S6] (5.7.4).
+
 **Guion de la apertura completa.**
 
 ```
@@ -11246,7 +11254,8 @@ cuando todas las ruedas están alineadas.
 
 La puerta y la luz son **3D pre-renderizado** (24 fotogramas sueltos por tipo de caja, de noche y de
 día); el dial y las ruedas son **SVG** encima, para que giren nítidos y respondan al instante. De
-noche la luz es de sodio; de día, el mismo fundido con la luz de una ventana, más neutra.
+noche la luz es de sodio (2200 K y 55 W); de día, el mismo fundido con la luz de una ventana, más
+neutra: 3400 K y 45 W en S6. La apruebas o la cambias cuando la veas en pantalla (7.13).
 
 **Interacciones.**
 
@@ -12049,7 +12058,7 @@ foco va al título del error y se anuncia como alerta.
 | P28-7 | Archivo de importación inválido | **Este archivo no es una partida de Revientacajas.** Elige un archivo .json exportado desde el juego. | [Elegir otro archivo] [No importar] |
 | P28-8 | Partida de una versión más nueva | **Esta partida es de una versión más nueva del juego.** Actualiza el juego y vuelve a importarla. | [Buscar actualización] (escritorio) [No importar] |
 | P28-9 | Taller: compilación demasiado larga | **La compilación ha tardado más de 20 segundos y la hemos parado.** Puede que el equipo esté ocupado. Cierra otros programas y vuelve a compilar. | [Compilar y probar] |
-| P28-10 | Taller: programa que no termina | **Tu programa llevaba demasiado tiempo ejecutándose y lo hemos parado.** Suele pasar con un `loop` que nunca llega a `break`. Revisa la condición de salida de tus bucles. (El mensaje dice los segundos reales del límite, que fija el spike S2.) | El editor sigue disponible |
+| P28-10 | Taller: programa que no termina | **Tu programa llevaba demasiado tiempo ejecutándose y lo hemos parado.** Suele pasar con un `loop` que nunca llega a `break`. Revisa la condición de salida de tus bucles. (El mensaje dice los segundos reales del límite: 1,8 de reloj [medido en S2].) | El editor sigue disponible |
 | P28-11 | Taller: memoria o salida excesiva | **Tu programa ha usado más de 64 MB de memoria y lo hemos parado.** / **Tu programa ha escrito más de 64 KB; mostramos el principio.** | El editor sigue disponible |
 | P28-12 | Actualización (escritorio) | Aviso: «Hay una versión nueva: 1.3.0. Se instalará al cerrar el juego.» Fallo: **No se ha podido descargar la actualización.** Seguirás con la versión 1.2.0; lo intentaremos la próxima vez. | [Instalar al cerrar] [Ahora no] |
 | P28-14 | No hay partida en este navegador (por ejemplo, Safari la borró tras 7 días sin abrir el juego) | **No encontramos tu partida en este navegador.** Puede que el navegador haya borrado sus datos: Safari lo hace con las webs que no abres en 7 días, salvo que añadas el juego a tu pantalla de inicio. Si guardaste una copia, impórtala. | [Importar una copia] [Empezar de cero] |
@@ -12534,18 +12543,20 @@ opción segura en las confirmaciones; al cerrar, vuelve al botón que lo abrió.
 | Aspecto | Especificación |
 |---|---|
 | Anatomía | Marco de cristal (`--c-cristal`, radio 12, grabado); **margen** con los números de línea (Archivo 14 px, cifras tabulares) y marcas: ▶ línea actual en latón, ✕ error, ! nota al margen, linterna para pánicos, ↪ continuación de línea ajustada; **líneas** en Recursive (monoespaciada) a 18/28 px; comentarios con el eje informal de Recursive, que parece lápiz; botón «Copiar código». |
-| Resaltado | La misma gramática de Rust que el editor (Lezer), con los colores de sintaxis de la dirección creativa; las palabras clave, además, en peso 600 (no solo color). |
+| Resaltado | La misma gramática de Rust que el editor (Lezer) y las mismas clases y hoja de estilos (`tagHighlighter` y `codigo.css`, 6.5.8), con los colores de sintaxis de la dirección creativa; las palabras clave, además, en peso 600 (no solo color). |
 | Marcas | Línea actual: fondo `--c-linea-actual` y flecha de latón. Líneas señaladas por los rayos X: barra de latón de 3 px en el margen. Error: subrayado ondulado y ✕. Pánico: el cono quieto de la linterna. |
-| Variantes | Lectura; con huecos; con líneas seleccionables; con zonas editables (contorno discontinuo de latón). |
+| Variantes | Lectura; con huecos; con líneas seleccionables; con zonas editables (contorno discontinuo de latón: marca lo que se puede tocar, y no choca con K87, que habla de los colores del código; 5.3.6). |
 | Ajuste de línea | Escritorio: sin ajuste (el ancho se calcula para 60 caracteres); si una línea no cabe, la ventanilla se desplaza de lado y es enfocable. Móvil o texto grande: ajuste con **sangría colgante** y la marca ↪; el número de línea no cambia. |
-| Tipografía | Sin ligaduras (`=>` y `!=` se ven como se teclean); tabulación de 4. |
-| Accesibilidad | El código es texto real. Propuesta: cada línea es un elemento de una lista ordenada, para que el lector anuncie «elemento 4 de 5» (equivale al número de línea) [sin verificar con NVDA y Narrador: spike S8; alternativa: `<pre>` con un botón «Ir a la línea»]. `translate="no"` y `spellcheck="false"`. Región con nombre: «Código del reto, 5 líneas». |
+| Tipografía | Sin ligaduras (`=>` y `!=` se ven como se teclean); tabulación de 4. El tamaño va en `rem`: `--escala-texto` se aplica **solo en la raíz** y ningún componente vuelve a multiplicar por ella (al 200 %, el código salía al 400 %) [medido en S8]. |
+| Accesibilidad | El código es texto real. Propuesta: cada línea es un elemento de una lista ordenada, para que el lector anuncie «elemento 4 de 5» (equivale al número de línea) [sin verificar con NVDA y Narrador: es una prueba a mano pendiente; alternativa: `<pre>` con un botón «Ir a la línea»]. `translate="no"` y `spellcheck="false"`. Región con nombre: «Código del reto, 5 líneas». |
 
 **CMP-16 Editor de código.** CodeMirror 6, cargado solo cuando hace falta (≤ 160 KB). Gramática de
 Rust, números de línea, línea activa, cierre de paréntesis, historial y los diagnósticos de `rustc`
 convertidos por línea y columna (nunca por posición en bytes, por las tildes). **Autocompletado
-desactivado por defecto**: quien aprende tiene que escribir. `Tab` indenta y **`Escape` seguido de
-`Tab` saca el foco del editor**; el texto de ayuda bajo el editor lo dice siempre. `Ctrl` + `Intro`
+desactivado por defecto**: quien aprende tiene que escribir. `Tab` indenta con 4 espacios, como
+`rustfmt` (hay que fijar `indentUnit`, porque CodeMirror trae 2), y **`Escape` seguido de
+`Tab` saca el foco del editor**: con `setTabFocusMode`, ese modo dura hasta la siguiente tecla o hasta
+perder el foco, y no los 2 s de serie [verificado en S4]. El texto de ayuda bajo el editor lo dice siempre. `Ctrl` + `Intro`
 compila y prueba. Bajo el editor, la **barra de teclas de Rust** (`{ }`, `[ ]`, `&`, `&mut`, `::`,
 `->`, `=>`, `;`, `" "`, `|`), útil con el teclado español y en pantallas táctiles. Línea de estado:
 «Línea 4, columna 9». Al compilar, un anuncio educado con el resumen («2 errores y 1 nota al margen.
@@ -12632,8 +12643,8 @@ el juego pone también un atributo de texto grande para las pantallas densas.
 
 ### 4.13.2 La regla de los 60 caracteres
 
-Las líneas de código de los retos tienen como mucho 60 columnas (la CI avisa a partir de 60 y da
-error a partir de 72). La ventanilla reserva ese ancho a la escala de texto elegida; la lámina se
+Las líneas de código de los retos se diseñan para 60 columnas (la CI avisa desde 61 y da error desde
+73). La ventanilla reserva ese ancho a la escala de texto elegida; la lámina se
 queda con el resto si le llegan **360 px**; si no, baja.
 
 | Código a | 60 caracteres | Margen y relleno | Ventanilla A |
@@ -13041,7 +13052,9 @@ y [autocrítica de las maquetas](plan/secciones/maquetas.md#9-autocrítica-qué-
 | Versión temprana en abierto [usuario U05] | Maquetar la placa de P01, el estado «Sin servicio todavía» de P05 y P06 (la tablilla), la variante de P15 y el apartado «Esta versión» de P24, de noche y de día | UX y arte, en H1 (AP25) |
 
 **Comprobaciones técnicas pendientes [sin verificar]** (spikes, sobre todo S8 de accesibilidad):
-código como lista ordenada con NVDA y Narrador; firma exacta de la salida del editor en CodeMirror;
+código como lista ordenada con NVDA y Narrador (la prueba a mano sigue pendiente, 7.6.6); la firma de la
+salida del editor en CodeMirror ya está confirmada: `setTabFocusMode(to?: boolean | number)`
+[verificado en S4];
 `calc()` con `ch` en *container queries* (hay alternativa con `ResizeObserver`); voces en español de
 la síntesis de voz dentro de WebView2; fiabilidad de detectar el uso del teclado; zoom de la ventana
 en Tauri y su incidencia conocida al recargar; condiciones de uso del logotipo de Lectura Fácil;
@@ -13334,13 +13347,14 @@ Contraste sobre `esmalte` / `esmalte-alto` / `pizarra`:
 | `texto` | `#F1E8CF` marfil | 11,13 / 8,94 / 13,02 | `#13281F` tinta verde | 11,88 / 13,93 / 14,64 | Texto principal. AAA |
 | `texto-tenue` | `#BCC2AC` | 7,42 / 5,96 / 8,68 | `#3D584D` | 5,94 / 6,97 / 7,32 | Texto secundario. AA |
 | `laton` | `#E2BC5E` latón pulido | 7,51 / 6,03 / 8,78 | `#7A5A10` bronce envejecido | 4,87 / 5,71 / 6,00 | Acento interactivo: botón principal, foco, progreso, enlaces. AA en los dos modos (4,5:1 o más). Regla de diseño: de día, el bronce no se usa en el texto `t-nota` de 14 px |
-| Texto granate | `#EC979E` (granate claro) | 6,14 / 4,94 / 7,19 | `#8B2A36` | 6,47 / 7,58 / 7,97 | Avisos de alarma en texto. AA |
+| `granate-texto` | `#EC979E` (granate claro) | 6,14 / 4,94 / 7,19 | `#8B2A36` | 6,47 / 7,58 / 7,97 | Avisos de alarma en texto. AA. El `granate` del canon (`#7A1F2B` de noche) es una superficie: como texto sobre el esmalte no se lee [medido en S8] |
 | `borde` | `#8C9C72` | 4,61 / 3,70 / 5,39 | `#5F7368` | 3,88 / 4,55 / 4,78 | Bordes de campos y paneles (no es texto: basta 3:1) |
 
 | Pareja fija | Noche | Día |
 |---|---|---|
 | `sobre-laton` (texto del botón principal) | `#16332C` sobre latón: 7,51:1 | `#FFFBF0` sobre bronce: 6,16:1 |
 | `placa` y `sobre-placa` (placas de latón) | `#E2BC5E` con `#16332C`: 7,51:1 | `#E2BC5E` con `#13281F`: 8,58:1 |
+| `granate` y `sobre-granate` (botón de alarma y sellos) | `#7A1F2B` con `#F1E8CF`: 8,35:1 | `#8B2A36` con `#FFFBF0`: 8,18:1 [medido en S8] |
 | Texto sobre `linea-actual` | Marfil 9,56:1; tenue 6,37:1 | Tinta 13,16:1 |
 | Anillo de foco de latón | 6,03 a 8,78:1 según la superficie | 4,87 a 6,00:1 |
 
@@ -13363,6 +13377,10 @@ triángulo con !. **Información**: cuadrado redondeado con i.
 | Información | `#8CC8FF` (7,66) | `#1C3A52` (6,65 / 9,67) | `#1D5A94` (5,46) | `#D7E6F4` (5,61) | Telegrama |
 
 De día, la tinta sobre cualquiera de los fondos suaves da entre 11,81 y 12,49:1.
+
+Los semánticos se usan casi siempre sobre su propio fondo suave, no sobre el esmalte: `cargo xtask
+tokens` comprueba **las dos medidas**. El margen más pequeño de todo el tema es el error naranja de
+daltonismo de día (5.3.9), con 4,58:1 sobre su fondo [medido en S8].
 
 ### 5.3.5 Estados de la memoria en las láminas
 
@@ -13392,7 +13410,9 @@ error; el latón, para lo que se pulsa. Una primera versión pintaba los tipos e
 pase de visita: en `fn guardar(maletin: String)`, justo el caso en que el valor se **mueve**,
 `String` salía del color de «prestado». Por eso el resaltado es sobrio: todo usa `texto` y las
 categorías se distinguen por peso, cursiva y fuente. El único color propio de la sintaxis es el gris
-de lápiz de los comentarios. Siempre sobre `pizarra`. Contraste y distancias calculados con el
+de lápiz de los comentarios. K87 vale para **las fichas del código**, no para los marcos: el contorno
+discontinuo de latón de las zonas editables (CMP-15) marca lo que se puede tocar, que es justo lo que
+significa el latón. Siempre sobre `pizarra`. Contraste y distancias calculados con el
 script de 4.15.7 [cálculo]:
 
 | Elemento | Noche | Contraste | Día | Contraste | Estilo |
@@ -13488,13 +13508,17 @@ que cambia y lo que no, y las variantes de contraste y daltonismo) está en el c
 
 - El modo de color va en el atributo **`data-tema="noche"`** o **`data-tema="dia"`** de `<html>`; los
   esmaltes alternativos, en **`data-esmalte`** con la clave `aspecto.esmalte` (canon K51). Un script
-  externo muy pequeño lo pone **antes de pintar** la primera pantalla, leyendo los ajustes guardados
-  (`rc.ajustes.v1`), así nunca hay un destello del modo equivocado.
+  externo muy pequeño (`tema-inicial.js`, unas 60 líneas, 6.5.8) lo pone **antes de pintar** la primera
+  pantalla, leyendo los ajustes guardados (`rc.ajustes.v1`), así nunca hay un destello del modo
+  equivocado [medido en S8].
 - El ajuste **Modo de color** tiene cuatro valores (K54): **Como el sistema** (por defecto), **Según
   la hora** (el día empieza a las 8:00 y la noche a las 20:00, ajustables), **Noche** y **Día**.
 - Cada color se escribe **una sola vez** con la función CSS `light-dark(día, noche)` (Baseline desde
   mayo de 2024 [verificado]), como ya hacen las maquetas: así «Como el sistema» funciona incluso antes
-  de que cargue el JavaScript y no hay dos bloques de valores que mantener.
+  de que cargue el JavaScript y no hay dos bloques de valores que mantener. Tiene un límite: los tokens
+  se resuelven en `:root`, donde se declaran, así que un panel con `color-scheme: dark` dentro de una
+  página de día **sigue con los colores de día**. Una maqueta o un muestrario que quiera los dos modos
+  a la vez necesita un `iframe` o capturas; el muestrario usa el conmutador [verificado en S11].
 - Los tokens nacen en un único archivo `tokens.toml` que genera el CSS del juego y lo leen también
   los guiones de Blender: un cambio de hex llega a la interfaz y a los materiales 3D a la vez.
 - Al cambiar de modo, los colores se funden en **400 ms**, como una lámpara que se enciende despacio
@@ -13555,15 +13579,21 @@ Stencil y Atkinson Hyperlegible Mono) quedan anuladas (K50).
 ### 5.4.2 Reglas
 
 - **Ligaduras de código desactivadas.** Quien empieza tiene que ver `=>` y `!=` tal como los teclea.
-- **Cero distinguible.** Recursive permite un cero con punto o barra; el nombre exacto de la
-  característica está pendiente de confirmar con su herramienta de configuración. Si no se pudiera
-  activar, una prueba de legibilidad comprobará que `0` y `O` se distinguen a 16 px.
+- **Cero distinguible: con barra.** En Recursive, la característica `zero` da el cero con barra
+  (`zero.slash`) y `ss10`, con punto (`zero.dotted`) [verificado en S11]. No se activa desde el CSS:
+  `font-variant-numeric` no se suma, y el `tabular-nums` de los números lo quitaría justo donde hace
+  falta. Por eso el guion que recorta la fuente deja `zero.slash` como glifo del `0`; cambiarlo por el
+  punto es una línea de ese guion.
 - **Cifras tabulares** (todas del mismo ancho) en el HUD y en las cuentas del botín, para que los
   números no bailen al cambiar.
 - **Sin mayúsculas espaciadas** en la interfaz. La única excepción es la placa del fabricante de cada
   caja, «FERRÁN Y CÍA.», que es parte del mundo.
 - **Cursiva** solo para términos en inglés la primera vez que aparecen (*ownership*, *borrowing*) y
-  para acotaciones de escena.
+  para acotaciones de escena. Hoy no se sirve ninguna cursiva de verdad: el navegador inclina la
+  redonda. La de Archivo (unos 35 KB) y la de Besley (unos 40 KB, para el logo secundario) no caben en
+  los 90 KB de la primera pantalla [medido en S11], y no se cargan: basta la inclinada [usuario rev. 1.7].
+- **Carga de las fuentes** [verificado en S11]. `font-display: swap` en las tres, y precarga de Archivo
+  y Besley en `app.html`. Al abrir sin caché se ve un instante la fuente de respaldo.
 - **Comillas angulares** «» para citas y diálogos, como ya hace el juego de terminal.
 - **Licencias.** Se incluye el `OFL.txt` de cada familia junto a los archivos. Antes de recortar una
   fuente a un subconjunto se revisa si su licencia reserva el nombre.
@@ -13589,8 +13619,18 @@ el ajuste **Tamaño del texto** los multiplica en siete pasos: **90, 100, 110, 1
 | `t-codigo-s` | 16 / 24 | Igual | Código dentro de láminas y fichas |
 | `t-lapiz` | 16 / 22 | Recursive `MONO 0`, `CASL 1`, peso 500 | Anotaciones a mano en las láminas |
 
-**Medida (largo de línea).** El código se diseña para **60 caracteres** a 18 px (los retos avisan a
-partir de 60 columnas y fallan en la validación a partir de 72). Las explicaciones, como mucho **64
+**La fuente del código va recortada** [medido en S11]. Recursive solo cabe en sus 40 KB (39,0) con
+`MONO 1` fijo, peso de 420 a 600, un juego de caracteres propio del código y sin cursiva de verdad: las
+cadenas y los *lifetimes* salen inclinados por el navegador. Con la cursiva de verdad serían unos 52 KB.
+Las **notas a lápiz** (`t-lapiz`) quedan fuera de ese archivo: van en otro de unos 22 KB [medido en S11],
+que se carga con la primera lámina que las use [usuario rev. 1.7] (6.12.1).
+
+**Quién aplica la escala** [medido en S8]. `--escala-texto` cambia el `font-size` de `<html>` y todo lo
+que está en `rem` crece con él. Nadie más multiplica por ella: hacerlo en un componente duplica el
+aumento (al 200 %, el código salía al 400 %).
+
+**Medida (largo de línea).** El código se diseña para **60 caracteres** a 18 px (los retos avisan
+desde 61 columnas y fallan en la validación desde 73). Las explicaciones, como mucho **64
 caracteres** por línea con el ajuste «Ancho de los párrafos: Estrecho» (80 con «Amplio»); la
 interfaz general, 72. Todo alineado a la izquierda y nunca justificado: los huecos irregulares
 dificultan la lectura en pantalla.
@@ -13598,6 +13638,11 @@ dificultan la lectura en pantalla.
 **Texto grande.** Con el 125 % o más (los pasos de 4.13.5), las pantallas densas pasan a una sola columna (las maquetas lo
 hacen con el atributo `data-texto-grande`; en Svelte se hará con *container queries*). Con el texto
 al 200 % y la ventana a 320 px de ancho no se pierde nada (WCAG 1.4.4 y 1.4.10).
+
+**Palabras largas** [medido en S8]. Al 200 % y con 390 px de ancho, una palabra larga no cabe. El cuerpo
+usa `overflow-wrap: break-word` y `hyphens: auto` (con `lang="es"`); los títulos, `overflow-wrap:
+anywhere`, que también cuenta dentro de las filas flexibles. En las pantallas de prueba, estas reglas y
+`flex-wrap` han bastado, sin `data-texto-grande`.
 
 ![Lámina de la maqueta con el texto al 150 %: la pantalla pasa a una columna](plan/maquetas/capturas/lamina-texto-150-dia.png)
 
@@ -13999,8 +14044,8 @@ fotogramas de noche, con transparencia salvo donde se dice):
 
 | Variante | Peso a 2x (960 × 1200) | Peso a 1x (480 × 600) | Transparencia en Safari | Control (saltar, sincronizar, ir al final) | Memoria al reproducir |
 |---|---|---|---|---|---|
-| **Imagen por fotograma, AVIF** | **493 KB** | **226 KB** | Sí | Total | 4,4 MiB por fotograma decodificado a 2x |
-| Imagen por fotograma, WebP | 746 KB | 336 KB | Sí | Total | Igual |
+| **Imagen por fotograma, AVIF** | **493 KB** (la definitiva, 458 de noche y 456 de día, 5.10.10) | **226 KB** | Sí | Total | 4,4 MiB por fotograma decodificado a 2x |
+| Imagen por fotograma, WebP | 746 KB (la definitiva, 775 y 874) | 336 KB (344 y 351) | Sí | Total | Igual |
 | Hoja de sprites AVIF (6 × 4) | 448 KB | 203 KB | Sí | Total | **105 MiB** decodificada a 2x (27,6 megapíxeles) |
 | Hoja de sprites WebP | 710 KB | 303 KB | Sí | Total | Igual |
 | AVIF animada | 157 KB | 73 KB | Sí | **Ninguno**: no se puede pausar ni saber en qué fotograma va | Baja |
@@ -14013,16 +14058,25 @@ fotogramas de noche, con transparencia salvo donde se dice):
 la acepta, K75). Funciona igual en todos los motores de navegador y en la aplicación de escritorio,
 conserva la transparencia y da control total: «Saltar la animación» pinta el fotograma 24 al
 momento, «Reducidas» lo pinta con un fundido de 200 ms, «Mínimas» lo pinta sin más y la versión
-corta usa los fotogramas 1 a 5. Se sincroniza con el sonido de la bisagra usando el reloj del audio.
-El coste (493 KB a 2x) se paga una vez por tipo de caja y modo, con caché de un año, y se descarga
-mientras el jugador resuelve la caja. Decodificar los 24 fotogramas a 2x tardó 156 ms en el equipo
-del proyecto (Edge 159); en un móvil medio hay que suponer de 3 a 5 veces más [sin verificar en
-móvil].
+corta tendrá una **secuencia propia** [usuario rev. 1.7]: los fotogramas 1 a 5 de la completa no sirven,
+porque con la curva exacta la puerta sale muy despacio y en el 5 solo ha girado unos 6,6° (52° en el 9)
+[medido en S6]. Cabe en los 800 ms del canon (d.13) y se renderiza con la misma receta, cámara y luces
+(5.10.9). Cuántos fotogramas lleva y cuánto pesa se miden al hacerla (A303), y ese peso entra entonces
+en 6.12.1; mientras tanto se usan los fotogramas 1 a 5. Se sincroniza con el sonido de la bisagra usando el reloj del audio.
+El coste (458 KB de noche y 456 de día, a 2x) se paga una vez por tipo de caja y modo, con caché de un
+año, y se descarga mientras el jugador resuelve la caja. Tener listos los 24 fotogramas a 2x tarda de 78
+a 307 ms en Chromium y Firefox, en el equipo del proyecto [medido en S6]; en un móvil medio hay que
+suponer de 3 a 5 veces más [sin verificar en móvil].
+
+**El respaldo WebP hace falta** (el WebKit de Playwright para Windows no lee AVIF), pero a 2x pesa 775 y
+874 KB. Por eso el presupuesto de ≤ 500 KB **se mide en AVIF** [medido en S6].
 
 En el código, un módulo `app/src/lib/caja/apertura.ts` prepara los fotogramas al entrar en la
-caja (los descarga en orden, con prioridad baja, y los decodifica con `createImageBitmap`) y los
-pinta en el lienzo según el reloj del audio, liberando cada imagen al terminar. La carpeta se llama
-`caja/` y no `boveda/`: el canon quita «bóveda» también del código (K73).
+caja: los pide **todos a la vez**, con prioridad baja, y decodifica cada uno al llegar con
+`createImageBitmap` (uno detrás de otro se sumarían las esperas de la red). Cuando los tiene, pinta el
+01 una vez en el lienzo oculto, para calentarlo. Después los pinta según el reloj del audio y libera
+cada imagen al terminar. La luz de sodio va en su propia capa (`will-change: opacity`) [medido en S6].
+La carpeta se llama `caja/` y no `boveda/`: el canon quita «bóveda» también del código (K73).
 
 **Reglas de reproducción.**
 
@@ -14045,7 +14099,7 @@ dónde cae el dial.
 ### 5.7.5 Movimiento reducido
 
 El ajuste **Animaciones** tiene cuatro valores: Como el sistema (por defecto: si el sistema pide
-menos movimiento, empieza en Reducidas), Completas, Reducidas y Mínimas. En el código, el atributo
+menos movimiento, empieza en Reducidas [usuario rev. 1.7]), Completas, Reducidas y Mínimas. En el código, el atributo
 `data-movimiento` vale `completo`, `reducido` o `ninguno`, y en pantalla se rotulan Completas,
 Reducidas y Mínimas (K52).
 
@@ -14733,7 +14787,7 @@ Python de unas 800 líneas en Blender 5.2.3 LTS (compilado el 22 de octubre de 2
 
 ```mermaid
 flowchart LR
-  subgraph FUENTES["arte/ (Git LFS para binarios)"]
+  subgraph FUENTES["arte/ (en Git normal; LFS solo si hace falta)"]
     B[".blend por recurso<br/>+ biblioteca de materiales"]
     R["recetas/*.toml<br/>qué renderizar"]
     PY["scripts/herrumbre/*.py<br/>materiales, luces, cámaras"]
@@ -14754,6 +14808,13 @@ flowchart LR
 Los renders **se hacen en el equipo del usuario** (portátil con una RTX 4060), no en la CI: los
 servidores gratuitos de GitHub no tienen tarjeta gráfica y EEVEE la necesita. Se versiona la fuente
 (`.blend`, guiones y recetas) y la salida para la web, que es pequeña; los maestros se regeneran.
+
+**Git LFS no hace falta todavía:** los dos `.blend` pesan 105 y 323 KB [medido en S6]. Se activa cuando
+un `.blend` pase de unos 5 MB (7.8.7).
+
+**Un render no se repite al byte:** cada vuelta cambia las 199 huellas de la salida, unos 4,4 MB nuevos
+en Git [medido en S6]. Por eso `cargo xtask arte render` salta lo que no ha cambiado y `convertir` no
+vuelve a escribir lo que viene de un maestro sin cambios (5.10.9).
 
 ### 5.10.2 Los renders reales: la caja fuerte de noche y de día
 
@@ -14818,6 +14879,11 @@ el CSS, con la biblioteca `tomllib` que ya trae el Python de Blender.
 Nombres de objetos en minúscula, sin tildes y con guion bajo (`dial_esfera`, `pivote_bisagra`); todo
 objeto que se anima tiene su vacío con el prefijo `pivote_`.
 
+**La biblioteca enlazada, dos avisos** [verificado en S6]. Al guardar una caja, Blender no conserva lo
+enlazado que nadie usa (el mundo y el fondo del otro modo): el guion lo vuelve a enlazar al renderizar.
+Y lo enlazado no se puede modificar: los montajes de luz se encienden y se apagan excluyendo su
+colección de la capa de vista (`LayerCollection.exclude`), no con `hide_render`.
+
 ### 5.10.4 Biblioteca de materiales
 
 Valores de la prueba (sombreador Principled BSDF; el color se escribe en sRGB y el guion lo convierte
@@ -14829,10 +14895,10 @@ a lineal):
 | `esmalte_interior` | `#0C1F1A` | 0 | 0,60 | 0,2 | Interior de la caja |
 | `laton_cepillado` | `#E2BC5E` (token `placa`) | 1 | 0,30 | | Placas, anillo del dial, bisagras |
 | `laton_pulido` | `#E2BC5E` | 1 | 0,14 | | Pomo, remates, pestillos |
-| `pan_de_oro` | `#C9A23F` | 1 | 0,24 | | Filetes (curvas con tubo de 1,3 a 3,2 mm) |
-| `marfil_esfera` | `#F1E8CF` | 0 | 0,38 | 0,6 | Esfera del dial |
-| `tinta` | `#13281F` | 0 | 0,55 | | Marcas, números, letras grabadas |
-| `granate_esmalte` | `#7A1F2B` | 0 | 0,30 | 1,0 | Índice del dial, sellos |
+| `pan_de_oro` | `#C9A23F` (token `pan-de-oro`) | 1 | 0,24 | | Filetes (curvas con tubo de 1,3 a 3,2 mm) |
+| `marfil_esfera` | `#F1E8CF` (token `marfil-esfera`) | 0 | 0,38 | 0,6 | Esfera del dial |
+| `tinta` | `#16332C` (token `tinta-esfera`) | 0 | 0,55 | | Marcas, números, letras grabadas. El contorno es otra tinta: `#13281F`, el `texto` de día (5.10.7) [S6] |
+| `granate_esmalte` | `#7A1F2B` (token `granate` de noche) | 0 | 0,30 | 1,0 | Índice del dial, sellos |
 | `nogal` | Rampa de `#21140D` a `#34211A` sobre una textura de ondas | 0 | 0,42 | 0,35 | Con poca distorsión parece una cebra [medido] |
 | `fondo_curvo` | Noche `#143830`, día `#7FA493` | 0 | 0,55 / 0,80 | | Calibrado midiendo (5.10.8) |
 | `suelo` | Noche `#173A31`, día `#6F9483` | 0 | 0,22 / 0,70 | | De noche refleja: «esmalte mojado» |
@@ -14853,7 +14919,7 @@ Pendientes para la biblioteca: `cristal` (cerradura en corte), `hierro_oxidado` 
 | Día | `ventana_taller` | Área | 6500 K | 2200 W | Cielo nublado desde la ventana del taller |
 | | `rebote_nogal` | Área | 3600 K | 320 W | Rebote cálido de la madera |
 | | `cenital_suave` | Área | 6500 K | 500 W | Relleno desde arriba |
-| Apertura | `luz_dentro` | Área dentro de la caja | 2200 K | De 0 a 55 W | «Sale luz de sodio» al abrir |
+| Apertura | `luz_dentro` | Área dentro de la caja | Noche, 2200 K; día, 3400 K | De 0 a 55 W de noche y a 45 W de día | «Sale luz de sodio» al abrir; de día, una luz más neutra. Los valores de día son los de S6 y están pendientes de tu aprobación (7.13) |
 
 El mundo usa el HDRI `studio.exr` que trae Blender (CC0, de Poly Haven), teñido de verde de noche y
 de celadón de día, solo para reflejos.
@@ -14910,8 +14976,13 @@ trazo queda entre 0,75 y 1 px: suficiente; más fino desaparece.
 | Zona de control | Noche | Día |
 |---|---|---|
 | Fondo, esquina superior izquierda | Entre `#0F2621` y `#16332C` | Entre `#C9D8D0` y `#D8E4DC` |
-| Esmalte, cara lateral en sombra | Hacia `#2A5349` | Hacia `#1C3121` |
+| Esmalte, cara lateral en sombra (solo en el héroe: en la vista frontal no se ve) | Hacia `#2A5349` | Hacia `#1C3121` |
+| Esmalte, panel de la puerta de la vista frontal (`[445, 415, 470, 425]`, dentro del hueco del dial) | `#3F5739` | `#3A6C5E` |
 | Esfera del dial (marfil) | Al menos el 85 % de la luminancia de `#F1E8CF` | Al menos el 90 % |
+
+La fila del panel lleva los colores **medidos** en el render de S6: no es un objetivo de diseño, sino un
+vigía de que el aspecto no cambie sin querer. Con los objetivos de la cara lateral, el panel fallaba con
+ΔE00 9,3 y 19,6 aunque la caja estuviera bien [medido en S6].
 
 - **Sin bandas en los degradados de noche:** los maestros salen en PNG de 16 bits y los renders
   opacos se convierten a **AVIF de 10 bits**, que conserva 131 niveles en el degradado del fondo
@@ -14945,15 +15016,15 @@ motor = "eevee"                 # nunca se mezclan motores dentro de una receta
 vista = "agx"
 
 [[salida]]
-nombre = "comun_caja-fuerte_frontal"
+nombre = "comun_caja-fuerte-frontal"   # <ámbito>_<recurso>[-<variante>], 5.10.10
 camara = "cam_frontal"
 modos = ["noche", "dia"]
 resolucion_2x = [960, 1200]
 muestras = 64
-transparente = true
+transparente = true                    # la colección `escenario` se excluye sola
 ocultar = ["caja/puerta/dial"]
 anclajes = ["dial"]
-control_color = [{ zona = [445, 415, 470, 425], noche = "#2A5349", dia = "#1C3121", tolerancia_de = 6 }]
+control_color = [{ zona = [445, 415, 470, 425], noche = "#3F5739", dia = "#3A6C5E", tolerancia_de = 6 }]
 ```
 
 La receta de la apertura añade una línea
@@ -14962,7 +15033,7 @@ La receta de la apertura añade una línea
 | Orden | Qué hace |
 |---|---|
 | `cargo xtask arte render` | Lanza Blender por receta y **salta lo que no ha cambiado** (guarda una huella del `.blend`, la receta, los guiones y la versión de Blender) |
-| `cargo xtask arte convertir` | Maestros a AVIF y WebP en 1x y 2x, nombres con huella, `manifiesto.json` |
+| `cargo xtask arte convertir` | Maestros a AVIF y WebP en 1x y 2x, nombres con huella, `manifiesto.json`. **No vuelve a escribir** lo que viene de un maestro sin cambios (5.10.1) [S6] |
 | `cargo xtask arte svg` | Optimiza y comprueba los SVG (5.11) |
 | `cargo xtask arte audio` | Normaliza, codifica y arma los paquetes de efectos (5.13) |
 | `cargo xtask arte comprobar` | Nombres, parejas AVIF y WebP, dimensiones, créditos y presupuesto |
@@ -14993,7 +15064,7 @@ Se renderiza siempre a 2x y el 1x se obtiene reduciendo (filtro Lanczos).
 | Caso | Herramienta y ajustes |
 |---|---|
 | Opaco (portada, fondos, ciudad) | ffmpeg con libaom: AVIF de 10 bits, `-crf 30` |
-| Con transparencia (capas, apertura) | Pillow 13: AVIF de calidad 62 (fijos) o 55 (secuencias) |
+| Con transparencia (capas, apertura) | Pillow 13: AVIF de calidad 62 (fijos) o 55 (secuencias), con `speed = 4`: a la misma calidad pesa un 13 % menos que con 6, a cambio de unos 40 s más por modo [medido en S6] |
 | Respaldo | Pillow: WebP de calidad 82, transparencia al 90 |
 | Iconos de la aplicación | Inkscape por línea de órdenes, de 0,7 a 0,9 s por exportación |
 
@@ -15007,6 +15078,9 @@ Se renderiza siempre a 2x y el 1x se obtiene reduciendo (filtro Lanczos).
 | Héroe noche 2x, AVIF de 10 bits | 1600 × 1000 | 19,5 KB | | |
 
 Un AVIF pesa unas 25 veces menos que el PNG y, a calidad 62, no se distingue de él a tamaño real.
+
+La apertura con la curva exacta pesa **458 KB de noche y 456 de día** a 2x. Con `speed = 6` no cabía en
+los 500 KB: 506 y 523 [medido en S6].
 
 ### 5.10.11 Iteraciones y lecciones
 
@@ -15031,8 +15105,9 @@ Un AVIF pesa unas 25 veces menos que el PNG y, a calidad 62, no se distingue de 
    `use_temperature`; `Material.use_nodes` y `World.use_nodes` avisan de que desaparecen en Blender
    6.0 y no se usan en los guiones nuevos.
 3. **Los detalles pequeños, fuera del contorno**, o se convierten en manchas.
-4. **La fuente de las placas** se guarda en `arte/fuentes/` (Besley no estaba instalada y la prueba
-   usó Georgia).
+4. **La fuente de las placas** es Besley (no estaba instalada y la prueba usó Georgia). El TTF de origen
+   no se versiona: el guion de fuentes lo descarga, comprobando su SHA-256, a `target/fuentes/origen/`
+   [S11]; quien haga los renders lo copia de ahí a `arte/fuentes/`, del mismo *commit* de la fuente.
 5. La **versión de Blender se fija** en las recetas y en el manifiesto: una actualización a 5.3 o
    6.0 puede cambiar el aspecto (riesgo AR5).
 
@@ -15238,7 +15313,8 @@ Georgia, así que la tipografía real solo se revisa con las fuentes autoalojada
 
 | Id | Recurso | Fotogramas | Prioridad | Peso objetivo (2x, un modo) |
 |---|---|---|---|---|
-| ART-S01 | Apertura de la caja fuerte (completa; la corta usa los fotogramas 1 a 5) | 24 a 30 fps | MVP | ≤ 500 KB (medido: 493 KB) |
+| ART-S01 | Apertura de la caja fuerte (completa) | 24 a 30 fps | MVP | ≤ 500 KB en AVIF (458 de noche y 456 de día [medido en S6]) |
+| ART-S01b | Apertura corta de la caja fuerte: secuencia propia (5.7.4) [usuario rev. 1.7] | Por fijar al hacerla | MVP | Por medir; aparte de los 500 KB de ART-S01 |
 | ART-S05 | Ferro: andar, señalar, celebrar | 18 | MVP | ≤ 40 KB |
 | ART-S02 | Apertura de la hucha | 16 | 1.0 (en el MVP la hucha usa su render ART-T03 con la apertura corta de la caja fuerte) | ≤ 220 KB |
 | ART-S03 | Apertura de la cámara de banco | 24 | 1.0 | ≤ 650 KB |
@@ -15496,6 +15572,8 @@ de oído: no hay un estándar único para juegos web.
 - **Sin agudos penetrantes:** nada de pitidos continuos por encima de 4 kHz en las alarmas.
 - **Bajar la música al leer** (Sí, −8 dB) y **Música que crece con las ruedas** (Sí) se pueden apagar.
 - Tecla `M`: silenciar o devolver el sonido en cualquier pantalla.
+- **Sin salida de sonido** (un equipo sin altavoces ni auriculares) es un caso normal: el juego sigue
+  en silencio y no enseña ningún error [S7].
 
 ### 5.13.8 Formatos
 
@@ -15512,6 +15590,11 @@ de oído: no hay un estándar único para juegos web.
   funcionan; por eso el formato se elige con **una sonda real**: el juego intenta decodificar 20 ms
   de silencio en WebM tras el primer gesto y, si falla, usa AAC [verificado en informes de terceros;
   sin probar en un Mac]. En escritorio (WebView2, basado en Chromium) Opus funciona siempre.
+- **Dónde se puede probar** [medido en S7]. El WebKit de Playwright para Windows no reproduce audio
+  aunque `canPlayType` diga «probably»: el audio de WebKit solo se mide en Safari de verdad. Y Firefox
+  sin ninguna salida de sonido da un error y, con varios `<source>`, se queda «sonando» sin avisar: la
+  página elige la fuente con `canPlayType` y la pone en `src`, para que el error se vea (la CI, en
+  7.6.4).
 - **¿Por qué AAC y no MP3 de respaldo?** A igual tasa suena mejor y lo decodifica todo lo que
   decodifica MP3 (el canon acepta esta desviación frente a la arquitectura, K75).
 - **Paquetes de efectos (*sprites* de audio):** todos los efectos van juntos en un archivo con 100 ms
@@ -15567,10 +15650,10 @@ CC BY 4.0 explícita y entrega de las pistas y proyectos.
 
 | Recurso | Presupuesto |
 |---|---|
-| **Primera pantalla jugable** (la primera rueda del prólogo, lista para responder) **[canon K99]** | **≤ 490 KB y ≤ 4 s** en un móvil medio con 4G (el «4G simulado» de Lighthouse: unos 1,6 Mbit/s y el procesador frenado 4 veces) |
+| **Primera pantalla jugable** (la primera rueda del prólogo, lista para responder) **[canon K99]** | **≤ 490 KB y ≤ 4 s** en un móvil medio con 4G (el «4G simulado» de Lighthouse: unos 1,6 Mbit/s y el procesador frenado 4 veces). Se mide con el LCP de Lighthouse móvil, 3,6 s en S7, y con la marca `nucleo-listo` con el 4G rápido de las DevTools y la CPU ×4, 1,55 s en local y 1,67 en Cloudflare (7.6.9) [medido en S7] |
 | Reparto de esos 490 KB (comprimidos con brotli; las fuentes `woff2` ya vienen comprimidas) | Interfaz ≤ 100 KB, núcleo en WebAssembly ≤ 200 KB, fuentes ≤ 90 KB (solo Archivo y Besley al abrir; Recursive al mostrar el primer código y Atkinson al activar la lectura fácil), arte ≤ 60 KB (portada a 1x, logo, iconos, dial y la taquilla de la estación) y contenido ≤ 40 KB (`indice.json` y el JSON del prólogo). Las partes suman el total |
 | Arte por parada / audio por parada | ≤ 300 KB / ≤ 1,2 MB (diferido y solo con sonido) |
-| Por tipo de caja | ≤ 25 KB de capa frontal + 60 KB de cerradura de cristal, y ≤ 500 KB de apertura a 2x |
+| Por tipo de caja | ≤ 25 KB de capa frontal + 60 KB de cerradura de cristal, y ≤ 500 KB de apertura a 2x, medidos en AVIF (5.7.4) |
 | Cámara final | ≤ 1,4 MB |
 | Web completa visitada en un modo | ≈ 29 MB, de los que ≈ 21 MB son audio |
 | **Instalador de Windows** | **≤ 60 MB**: recursos ≤ 32 MB (arte ≈ 6 MB en los dos modos y audio Opus ≈ 21 MB) y programa ≤ 25 MB. Nunca una descarga obligatoria tras instalar (K71) |
@@ -15578,7 +15661,7 @@ CC BY 4.0 explícita y entrega de las pistas y proyectos.
 | Memoria de audio | ≤ 40 MB por lugar |
 | Memoria total de la pestaña | ≤ 250 MB tras 1 h de juego, contando el pico de la apertura y el audio (canon d.17) |
 | Módulo de datos de uso [usuario U04] | ≤ 8 KB con brotli; solo se carga si la compilación lo trae y la partida comparte, nunca en la primera pantalla (no cuenta en los 490 KB) [propuesta] |
-| Lote de datos de uso [usuario U04] | ≤ 100 hechos y ≤ 48 KB, para caber en el envío al cerrar la pestaña (6.11.6) [propuesta] |
+| Lote de datos de uso [usuario U04] | ≤ 100 hechos y ≤ 48 KiB (49 152 bytes), para caber en el envío al cerrar la pestaña (6.11.6) [propuesta] |
 
 El canon sube el instalador de los 35 MB que fijaba la arquitectura a 60 MB porque la sección de
 arte midió unos 27 MB solo de recursos: así el juego funciona **sin conexión desde la instalación**,
@@ -15625,7 +15708,7 @@ sequenceDiagram
 |---|---|---|
 | Memoria de imágenes | ≤ 150 MiB en el pico de la apertura a 2x | Liberar cada fotograma al terminar; 1x en equipos con poca memoria |
 | Memoria de audio | ≤ 40 MB por lugar | Capas mono, bucles de ≤ 40 s, música simple en equipos modestos |
-| Decodificar la apertura | Terminada antes de 1300 ms tras «Girar la manivela» | Empieza al entrar en la caja; 156 ms medidos a 2x en escritorio |
+| Decodificar la apertura | Terminada antes de 1300 ms tras «Girar la manivela» | Empieza al entrar en la caja; de 78 a 307 ms a 2x en escritorio [medido en S6] |
 | Animación | 60 fotogramas por segundo en un portátil modesto | Solo se animan `transform` y `opacity`; el lienzo de la apertura no se escala con CSS |
 | Desenfoque del plan del Jefe | Sin `filter: blur()` sobre imágenes grandes | Desenfoque horneado en el render |
 
@@ -15636,7 +15719,7 @@ sequenceDiagram
 | Patrón | Límite por archivo | Límite por grupo |
 |---|---|---|
 | Renders fijos comunes a 2x | 120 KB | |
-| Fotogramas de una apertura a 2x | 30 KB | 520 KB por caja y modo |
+| Fotogramas de una apertura a 2x, en AVIF | 30 KB | 520 KB por caja y modo |
 | Arte de una parada | 80 KB | 300 KB por parada y modo |
 | SVG | 20 KB comprimido | `iconos.svg` ≤ 15 KB |
 | Efectos de sonido | 60 KB | |
@@ -15662,7 +15745,7 @@ y [presupuestos canónicos](plan/canon.md#d17-presupuestos-técnicos)
 | AR5 | Los renders cambian al actualizar Blender | Media | Medio | Versión fijada en recetas y manifiesto; comparación de zonas de control de color |
 | AR6 | Un sonido de Freesound cambia de licencia o desaparece | Baja | Medio | Fecha de consulta en `CREDITOS.toml`, copia local del maestro, preferir grabación propia |
 | AR7 | El dial SVG no casa con el render | Media | Bajo | Anclajes calculados por guion, tinte de luz por modo, prueba visual con capturas en la CI |
-| AR8 | Cuotas de Git LFS | Media | Medio | Maestros fuera del repositorio; solo `.blend` y WAV fuente en LFS [sin verificar las cuotas actuales] |
+| AR8 | Cuotas de Git LFS | Baja | Medio | Maestros fuera del repositorio. Hoy no se usa LFS: los `.blend` pesan 105 y 323 KB [medido en S6]. Se activa si un `.blend` pasa de unos 5 MB, y con los WAV fuente (cuotas en 7.8.7) |
 | AR9 | El instalador supera su presupuesto | Media | Bajo | Presupuesto de 60 MB con dos subpresupuestos (K71); bajar la tasa del audio de escritorio antes que obligar a descargar |
 | AR10 | Bandas en los degradados de noche | Media | Bajo | AVIF de 10 bits desde maestros de 16 bits |
 
@@ -15689,22 +15772,29 @@ y U05 ya están tomadas (16-12-2026); las demás siguen pendientes:
 **Trabajo pendiente:**
 
 1. **Probar en Safari real** (Mac o iPhone): Opus en WebM, AVIF de 10 bits, AVIF con transparencia y
-   la memoria de la apertura a 2x (spike S7).
-2. **Medir en un móvil medio** la decodificación de la apertura y la memoria de las capas de música.
-3. **Fuentes autoalojadas** en `woff2` con subconjunto latino, y copiar los TTF a `arte/fuentes/`
-   para que los renders usen Besley en las placas y el dial.
-4. **Cero distinguible de Recursive:** confirmar el nombre de la característica.
-5. **Curva exacta de la apertura** (`cubic-bezier(0.5, 0, 0.1, 1)`) en el guion de Blender, y probar
-   una cámara de 85 a 135 mm solo para la apertura, recalculando el anclaje del dial.
-6. **Tinte de luz del dial** por modo, ajustado con las mediciones del render.
+   la memoria de la apertura a 2x. S7 lo dejó preparado y sigue pendiente (guía en
+   [`s7-prueba-safari.md`](plan/spikes/s7-prueba-safari.md)): el WebKit de Playwright para Windows no
+   lee AVIF ni reproduce audio.
+2. **Medir en un móvil medio** la decodificación de la apertura y la memoria de las capas de música. La
+   CPU frenada del navegador no sirve de aproximación [medido en S6]: hace falta el móvil.
+3. **Fuentes autoalojadas** en `woff2` con subconjunto latino: **hecho en S11**. Falta copiar los TTF a
+   `arte/fuentes/` para que los renders usen Besley en las placas y el dial (5.10.11).
+4. **Cero distinguible de Recursive:** **hecho en S11**, cero con barra (5.4.2).
+5. **Curva exacta de la apertura** (`cubic-bezier(0.5, 0, 0.1, 1)`) en el guion de Blender: **hecha en
+   S6**. Queda probar una cámara de 85 a 135 mm solo para la apertura, recalculando el anclaje del dial.
+6. **Tinte de luz del dial** por modo. En S6 el dial SVG y el del fotograma 01 casan al píxel en
+   posición y tamaño, pero no en tono: la esfera del render sale casi blanca, sus números son más finos
+   y el pomo 3D es más oscuro [medido en S6]. Se baja la exposición del marfil en Blender y se
+   repiten los renders; `--dial-esfera` no cambia [usuario rev. 1.7] (A303).
 7. **Paleta «Azul y amarillo»** para daltonismo (tritanopía): diseñarla y verificarla antes de
    ofrecerla.
 8. **Icono «Según la hora»** (cuarto valor del modo de color) y comprobar que el resto de iconos usa
    los nombres del canon.
 9. **Rehacer `logros.html`** con los 118 nombres de sistemas, sin «la más rara», y **los botones de
    las maquetas** que el canon cambia («Paso adelante» en la lámina, «Siguiente rueda» tras fallar).
-10. **Accesibilidad real:** pasar `axe` y probar con NVDA y Narrador (spike S8).
-11. **Verificar** las cuotas de Git LFS, la lista de instrumentos de VSCO 2 CE, las licencias de
+10. **Accesibilidad real:** `axe` da 0 violaciones en los *spikes* [medido en S8]. Falta probar a mano
+    con NVDA y Narrador.
+11. **Verificar** la lista de instrumentos de VSCO 2 CE, las licencias de
     Surge XT, LMMS y Audacity, y leer completa la licencia de Sonniss antes de usarla.
 12. **Pantallas sin maquetar** con peso visual propio: la apertura animada, el plan del Jefe, el
     llavero, la vista Ciudad y la cámara final.
@@ -15793,7 +15883,7 @@ su propio `rustc` y se ejecuta aislado en **wasmtime**.
 | Web | Archivos estáticos en Cloudflare Workers, en `revientacajas.joseardiles.online` desde el MVP (H1) [usuario U05]. **No compila código de nadie.** Los datos de uso que alguien decide compartir van a un Worker aparte que solo recibe JSON con tipos cerrados [usuario U04] (6.11.6). |
 | VM de Oracle | Sirve solo el modo clásico de terminal, en `revientacajas-terminal.joseardiles.online` desde el cierre de H1a; hasta el día de publicar la `v0.1.0` lo sirve también el dominio principal (6.11.5) [usuario U05]. Nunca compila código. |
 | Escritorio | Instalador NSIS de Tauri (por usuario, sin administrador) en GitHub Releases, con actualizaciones firmadas. **Hasta 60 MB** [canon, K71]. |
-| Plan B | Si el spike S1 demuestra que la frontera Rust-TypeScript es inmanejable, se reescribe solo `app/` con Leptos; los crates y el contenido no cambian. |
+| Plan B | Reescribir solo `app/` con Leptos si la frontera Rust-TypeScript fuera inmanejable; los crates y el contenido no cambian. No hace falta: S1 superó la frontera [verificado en S1]. |
 
 ```mermaid
 flowchart LR
@@ -15943,23 +16033,24 @@ una propuesta y pendiente de confirmar al instalar.
 | Rust | **1.100.0** con `wasm32-unknown-unknown` y `wasm32-wasip1` | Todo | Fijado en `rust-toolchain.toml` para que los errores esperados de los retos no cambien sin querer | V |
 | `serde`, `serde_json` | 1.0.230, 1.0.157 | Todos | Partidas y contenido compilado | P |
 | `thiserror` | 2.0.21 | `nucleo` | Errores con mensajes en español | P |
-| `ra-ap-rustc_lexer` | **=0.190.0** (exacta: no promete estabilidad) | `nucleo` | El *lexer* real de `rustc` para comparar respuestas por fichas | V |
+| `ra-ap-rustc_lexer` | **=0.190.0** (exacta: no promete estabilidad) | `nucleo` | El *lexer* real de `rustc` para comparar respuestas por fichas. Se importa con otro nombre: `rustc_lexer = { package = "ra-ap-rustc_lexer", version = "=0.190.0" }`. Ya existe la 0.191.0; se sigue en la fijada [verificado en S1] | V |
 | `similar` | 3.3.0 | `nucleo` | Diferencias entre la salida esperada y la escrita | P |
 | `wasm-bindgen` y `wasm-bindgen-cli` | **=0.2.130** (tienen que coincidir) | `nucleo-web` | Exportar el núcleo a JavaScript | V |
-| `tsify` | 0.5.8 (reserva: `ts-rs` 12.0.1) | `nucleo-web` | Tipos TypeScript generados desde Rust | V |
+| `tsify` | 0.5.8 (reserva: `ts-rs` 12.0.1) | `nucleo-web` | Tipos TypeScript generados desde Rust. En la frontera se usa `Ts<T>` y no `into_wasm_abi` ni `from_wasm_abi`, desaconsejados en la 0.5.8: si la conversión falla, pierden memoria del WASM; con `Ts<T>` el error llega como un `Result` normal [verificado en S1] | V |
 | `serde-wasm-bindgen` | 0.6.5 | `nucleo-web` | Pasar datos sin JSON intermedio | V |
 | `console_error_panic_hook` | 0.1.7 | `nucleo-web` | Pánicos legibles en la consola | P |
-| `toml`, `pulldown-cmark`, `schemars` | 1.2.3, 0.13.6, 1.2.3 | `xtask` | Leer el contenido, el Markdown del plan del Jefe y generar el esquema JSON | P, P, V |
-| `syn` | 3.0.10 | `taller` (nativo) | Comprobaciones de estructura del código del jugador | V |
-| `tauri` | **2.13.1** (la 3.0 está en alfa desde septiembre de 2026; `3.0.0-alpha.7`, 13-12-2026). Punto de decisión al empezar H2, antes de ES02 a ES04: «Tauri 2.x o 3.0 estable», para no migrar dos veces | `escritorio` | Aplicación de escritorio | V |
+| `toml`, `pulldown-cmark`, `schemars` | 1.2.3, 0.13.6, 1.2.3 | `xtask` | Leer el contenido, el Markdown del plan del Jefe y generar el esquema JSON (del borrador 7, el que mejor entiende Taplo; `schemars` genera el 2020-12 si no se le dice nada) [verificado en S5] | V, P, V |
+| `syn` | 3.0.10 | `taller` (nativo) | Comprobaciones de estructura del código del jugador y arnés de sus `#[test]` (6.10.4). Sin las *features* por defecto y con `features = ["full", "parsing"]`, más `proc-macro2` 1.0.107 con `span-locations` para tener bytes, líneas y columnas. Después de leer cada código hay que llamar a `proc_macro2::extra::invalidate_current_thread_spans()`: si no, guarda una copia de cada uno mientras la app esté abierta [verificado en S10] | V |
+| `tauri` | **2.13.1** (la 3.0 está en alfa desde septiembre de 2026; `3.0.0-alpha.7`, 13-12-2026). Punto de decisión al empezar H2, antes de ES02 a ES04: «Tauri 2.x o 3.0 estable», para no migrar dos veces | `escritorio` | Aplicación de escritorio. Su compañera de compilación, `tauri-build`, va por la **2.8.1** [verificado en S1] | V |
 | `tauri-plugin-updater`, `-dialog`, `-window-state`, `-single-instance` | 2.14.1, 2.9.0, 2.5.1, 2.5.5 | `escritorio` | Actualizaciones firmadas, exportar e importar, recordar la ventana, evitar dos copias pisándose la partida | P |
-| `tauri-plugin-opener` | 2.x, la que corresponda a Tauri 2.13 [sin verificar la versión exacta] | `escritorio` | Abrir enlaces externos en el navegador del sistema (el Libro, el Playground, GitHub, rustup.rs), con un permiso limitado a esas direcciones (6.10.3) | P |
-| `wasmtime`, `wasmtime-wasi` | **`~48.0`** (hoy 48.0.11), la versión con soporte largo (LTS) | `taller` | Ejecutar aislado el programa del jugador. wasmtime saca una versión mayor cada mes y solo da parches a las dos últimas, salvo las LTS (una de cada 12, con 24 meses de soporte): con la 51, el *sandbox* se quedaría sin parches hacia febrero de 2027. Tarea con fecha: saltar a la siguiente LTS, la 60, prevista hacia agosto de 2027. Dependabot solo propone parches dentro de la LTS. S2 confirma que los nombres de la API (contexto WASI p1, combustible, época, `MemoryOutputPipe`, `StoreLimits`) son los de la 48 | V |
+| `tauri-plugin-opener` | 2.7.3 (pide `tauri ^2.12`) [verificado en S9] | `escritorio` | Abrir enlaces externos en el navegador del sistema (el Libro, el Playground, GitHub, rustup.rs), con un permiso limitado a esas direcciones (6.10.3) | V |
+| `tauri-plugin-notification` | 2.8.1 [verificado en S9] | `escritorio` (solo si U17 lo pide) | El recordatorio de repaso. En escritorio no programa avisos: ignora `schedule` (U17, 7.12.3). Este *plugin* y el anterior tienen ya una 3.0 en alfa, como Tauri | V |
+| `wasmtime`, `wasmtime-wasi` | **`~48.0`** (hoy 48.0.11), la versión con soporte largo (LTS) | `taller` | Ejecutar aislado el programa del jugador. wasmtime saca una versión mayor cada mes y solo da parches a las dos últimas, salvo las LTS (una de cada 12, con 24 meses de soporte): con la 51, el *sandbox* se quedaría sin parches hacia febrero de 2027. Tarea con fecha: saltar a la siguiente LTS, la 60, prevista hacia agosto de 2027. Dependabot solo propone parches dentro de la LTS. Los nombres de la API de la 48 están en 6.10.5 [verificado en S2]. `wasmtime-wasi` va con la *feature* `p1`, que arrastra `component-model` y `async` de wasmtime; aun así el programa cabe | V |
 | `wasmi`, `wasmi_wasi` | 2.0.6 | `taller` (reserva) | Intérprete más ligero si el programa del instalador pasa de 25 MB | V |
-| `win32job` | 2.1.0 | `taller` | Job Object de Windows: memoria, número de procesos, matar al cerrar | V |
-| `tempfile`, `regex` | 3.27.0, a fijar | `taller` | Carpeta temporal por compilación; traducción en vivo de las fichas del Escribano | P |
-| `insta`, `proptest`, `wasm-bindgen-test` | 1.49.0, 1.12.0, 0.3.80 | Pruebas | Instantáneas, propiedades del comprobador de préstamos, pruebas de la fachada | P |
-| `worker` (`workers-rs`), `worker-build` | A fijar en S12 [sin verificar] | `servicios/datos` | El Worker de datos de uso en Rust, con enlace a D1 [usuario U04] (6.11.6) | P |
+| `windows-sys` | 0.61.2 | `taller` (solo Windows) | Job Object de Windows: memoria total, número de procesos, matar al cerrar. Son unas 40 líneas de `unsafe` revisadas en `compilar.rs`. Sustituye a `win32job` 2.1, que no permite limitar la memoria del trabajo ni el número de procesos [verificado en S2] | V |
+| `tempfile`, `regex` | 3.27.0, 1.13.2 | `taller`, `xtask` | Carpeta temporal por compilación; traducción en vivo de las fichas del Escribano y formas de los identificadores (6.6.2) [verificado en S5] | V |
+| `insta`, `proptest`, `wasm-bindgen-test` | 1.49.0, 1.12.0, 0.3.80 | Pruebas y `xtask` | Instantáneas (también las del contenido, 6.8.6), propiedades del comprobador de préstamos, pruebas de la fachada. La herramienta `cargo-insta` 1.49.0 se instala aparte [verificado en S5] | V, V, P |
+| `worker` (`workers-rs`), `worker-build` | **=0.9.0**, 0.9 [verificado en S12] | `servicios/datos` | El Worker de datos de uso en Rust, con enlace a D1 (*feature* `d1`) [usuario U04] (6.11.6) | V |
 
 **Descartados a propósito:** `wasm-pack` (lo sustituye `cargo xtask wasm`); `rand` en el núcleo
 (la semilla llega desde JavaScript con `crypto.getRandomValues` y el núcleo usa un generador
@@ -15976,16 +16067,22 @@ del español basta, 6.7.2).
 | `vite` | 8.4.4 | Servidor de desarrollo y compilación | V |
 | `typescript` | **6.0.3 fijado** (Kit 3.5.3 acepta `^6.0.0` o `^7.1.0`; la última es la 7.0.2) | Tipos | V |
 | `svelte-check` | 4.8.1 | Tipos y accesibilidad en CI | P |
-| `codemirror`, `@codemirror/view`, `@codemirror/state` | 6.0.2, 6.44.3, 6.7.6 | Editor | V |
+| `@codemirror/view`, `@codemirror/state`, `@codemirror/commands`, `@codemirror/language` | 6.44.3, 6.7.6, 6.11.2, 6.13.1 | Editor. Sin el paquete `codemirror`: su `basicSetup` arrastra búsqueda, plegado y autocompletado que no se usan [verificado en S4] | V |
 | `@codemirror/lang-rust`, `@lezer/rust`, `@lezer/highlight` | 6.0.2, 1.0.3, 1.2.5 | Gramática de Rust y resaltado estático con la misma gramática | V, P, P |
 | `@codemirror/lint`, `@codemirror/autocomplete` | 6.9.8, 6.20.4 | Diagnósticos y cierre de paréntesis | P |
 | `bits-ui` | 2.24.1 | Diálogos, pestañas, deslizadores e interruptores accesibles sin estilo impuesto | V |
 | `idb-keyval` | 6.3.0 | Partidas en IndexedDB | P |
-| `@tauri-apps/api`, `@tauri-apps/cli` | 2.13.0, 2.13.1 | Puente y herramienta de Tauri | P, V |
+| `@tauri-apps/api`, `@tauri-apps/cli`, `@tauri-apps/plugin-opener` | 2.13.0, 2.13.1, 2.7.3 | Puente y herramienta de Tauri; abrir enlaces externos [verificado en S9] | V |
 | `three`, `@threlte/core`, `@threlte/extras` | 0.187.0, 8.7.0, 9.25.1 | **Solo fase 2**: la puerta 3D en tiempo real | V |
 | `vitest`, `@testing-library/svelte` | 5.1.2, 5.4.2 | Pruebas de componentes | P |
 | `@playwright/test`, `@axe-core/playwright` | 1.66.0, 4.14.1 | Recorridos de extremo a extremo y accesibilidad | V |
+| `@types/node` | 24.19.5 | Tipos para la configuración de Playwright [verificado en S4] | V |
 | `size-limit`, `wrangler` | 14.3.0, 4.173.1 | Presupuesto de tamaño; despliegue en Cloudflare | P, V |
+
+**SvelteKit 3 cambia dos cosas** [verificado en S1]: `src/lib` se importa con `#lib/...` (*subpath
+imports* de Node: `"imports": { "#lib/*": "./src/lib/*" }` en `app/package.json`) y ya no con
+`$lib`, y la configuración va dentro de `sveltekit({...})` en `vite.config.ts`, sin
+`svelte.config.js`.
 
 **Descartados:** GSAP (licencia propia de Webflow, no libre [verificado]; si un *spike* demostrara
 que hace falta una línea de tiempo, se usaría Motion 15.0.3, MIT); Paraglide (el juego es solo en
@@ -16002,12 +16099,12 @@ conexión).
 
 | Orden | Qué hace |
 |---|---|
-| `cargo xtask wasm` | `cargo build -p nucleo-web --target wasm32-unknown-unknown --profile wasm` (6.4.2), después `wasm-bindgen --target web` y `wasm-opt -Oz` (solo en publicación); deja el resultado en `app/src/lib/nucleo/generado/` |
+| `cargo xtask wasm` | `cargo build -p nucleo-web --target wasm32-unknown-unknown --profile wasm` (6.4.2), después `wasm-bindgen --target web` y `wasm-opt -Oz` (solo en publicación); deja el resultado en `app/src/lib/nucleo/generado/`. `wasm-opt` todavía no está instalado: sin él el WASM ya cabe de sobra [medido en S1], y su ahorro se medirá cuando entre en la compilación de publicación |
 | `cargo xtask contenido [--verificar]` | Valida y compila `contenido/` a JSON; con `--verificar`, contrasta cada programa con `rustc` (6.8) |
 | `cargo xtask esquema` | Genera el esquema JSON del contenido para que VS Code valide y autocomplete |
 | `cargo xtask tokens` | Genera `tokens.css` desde `tokens.toml` y comprueba los contrastes declarados (6.5.8) [propuesta de este capítulo] |
 | `cargo xtask arte` | Lanza Blender sin ventana y empaqueta las imágenes |
-| `cargo xtask web` | Todo lo anterior más `npm run build`; es el `beforeBuildCommand` de Tauri. Con `--perfil publicacion` o `--perfil desarrollo` (con `/dev`), para las URL de versión (6.11.5) [propuesta, usuario U05] |
+| `cargo xtask web` | Todo lo anterior más `npm run build`; es el `beforeBuildCommand` de Tauri. Con `--perfil publicacion` o `--perfil desarrollo` (con `/dev`), para las URL de versión (6.11.5) [propuesta, usuario U05]. El perfil `desarrollo` es un `--mode` de Vite distinto de `production`: las rutas `/dev/...` responden 404 cuando `import.meta.env.MODE` es `production` (las pruebas compilan con `vite build --mode pruebas`) [verificado en S4] |
 | `cargo xtask presupuesto` | Falla si algún archivo supera su presupuesto de tamaño (6.12) |
 | `cargo xtask datos informe`, `exportar` y `retencion` | Datos de uso [usuario U04]: informe semanal o de hito solo con agregados, exportación fuera del repositorio y comprobación de la retención; las lanzas tú con tu sesión de `wrangler` (6.11.6) |
 | `bacon` o `watchexec` | Recompila el WASM al guardar un `.rs` durante el desarrollo |
@@ -16017,8 +16114,9 @@ la toolchain activa; la instala `rustup toolchain install` sin argumentos, que l
 `rust-toolchain.toml`:
 
 ```powershell
-rustup toolchain install          # lee rust-toolchain.toml: instala 1.100.0, sus componentes y sus targets
+rustup toolchain install          # lee rust-toolchain.toml: instala 1.100.0 y sus targets
 rustup show                       # solo comprueba qué toolchain está activa
+rustup component add rustfmt clippy
 cargo install wasm-bindgen-cli --version 0.2.130 --locked
 cargo install tauri-cli --version "^2.13" --locked
 npm ci --ignore-scripts --prefix app
@@ -16043,9 +16141,9 @@ conserva lo que el README promete hoy a un principiante: abrir PowerShell en la 
 revientacajas/
 ├─ Cargo.toml                 # [package] revientacajas (juego de terminal, igual que hoy) + [workspace]
 ├─ Cargo.lock
-├─ rust-toolchain.toml        # 1.100.0 + wasm32-unknown-unknown + wasm32-wasip1 + rustfmt, clippy
+├─ rust-toolchain.toml        # 1.100.0 + wasm32-unknown-unknown + wasm32-wasip1 (rustfmt y clippy, aparte: 6.4.2)
 ├─ .cargo/config.toml         # alias: xtask = "run -p xtask --"
-├─ .taplo.toml                # asocia cada TOML del contenido con su esquema
+├─ .taplo.toml                # asocia cada TOML con su esquema en Linux y macOS (en Windows no: 6.6.1)
 ├─ .gitattributes             # eol=lf en contenido/** (un autor en Windows no mete \r\n)
 ├─ README.md                  # el día de publicar la v0.1.0: «Juega» y «Modo clásico» [usuario U05]
 ├─ CONTRIBUIR.md              # escalera de contribución (6.5.11)
@@ -16097,7 +16195,7 @@ revientacajas/
 ├─ escritorio/                # Tauri 2 (no src-tauri/: ya hay un src/ en la raíz y confundiría)
 │  ├─ tauri.conf.json, capabilities/predeterminada.json, icons/
 │  └─ src/{main.rs, comandos.rs, guardado.rs}
-├─ arte/                      # FUENTES de arte (.blend, .svg en Git LFS) + scripts bpy
+├─ arte/                      # FUENTES de arte (.blend y .svg; Git LFS solo si hace falta, 5.10.1) + scripts bpy
 ├─ deploy/                    # VM y ttyd (lo actual), aviso-terminal.sh, aviso.txt, comprobar-dominios.sh [usuario U05]
 │  └─ cloudflare/             # wrangler.jsonc (la web, 6.11.1) y datos/wrangler.jsonc (datos de uso, 6.11.6)
 ├─ docs/plan/
@@ -16117,7 +16215,7 @@ le añade, en la fase de implementación:
 ```toml
 [workspace]
 resolver = "3"
-members = ["crates/*", "xtask", "escritorio", "servicios/datos"]   # servicios/datos: según S12 (6.11.6)
+members = ["crates/*", "xtask", "escritorio", "servicios/datos"]   # servicios/datos: confirmado en S12 (6.11.6)
 # `cargo run` y `cargo test` en la raíz siguen actuando SOLO sobre el juego de terminal,
 # como dice el README. Para todo lo demás: `cargo test --workspace` o `-p nombre`.
 default-members = ["."]
@@ -16134,11 +16232,10 @@ toolchain fijada, las dependencias compartidas (`serde`, `serde_json`) y `opt-le
 dependencias en desarrollo, para que Tauri y wasmtime vayan fluidos.
 
 **El Worker de datos de uso** [usuario U04]. `crates/datos-uso` entra con `crates/*`.
-`servicios/datos` es miembro del *workspace* si el *spike* S12 confirma que `workers-rs` comparte
-`Cargo.lock` con `nucleo-web` sin forzar otra versión de `wasm-bindgen`; si no, sale del *workspace*
-con su propio `Cargo.lock`. En los dos casos queda fuera de `clippy` y `cargo test` nativos
-(`--exclude`) y se compila a `wasm32-unknown-unknown` en su propio trabajo de la CI (`datos`,
-6.11.4).
+`servicios/datos` es miembro del *workspace*: `workers-rs` comparte `Cargo.lock` con `nucleo-web` sin
+forzar otra versión de `wasm-bindgen` [verificado en S12]. También compila en nativo, así que su SQL
+tiene pruebas con `cargo test`; las lanza su propio trabajo de la CI (`datos`, 6.11.4), junto con la
+compilación a `wasm32-unknown-unknown`, y el trabajo `rust` no lo toca.
 
 **Por qué no `rust-version = "1.85"`.** Con `resolver = "3"`, Cargo elige versiones de las
 dependencias compatibles con el `rust-version` declarado. Probado con un *workspace* de prueba
@@ -16151,7 +16248,8 @@ versión exacta para verificar el contenido se fija con `RUSTUP_TOOLCHAIN=1.100.
 CI (6.8.3).
 
 **`rust-toolchain.toml`** declara solo `channel = "1.100.0"` y los dos *targets* WASM; `rustfmt` y
-`clippy` los instala quien desarrolla. Así quien clona el repositorio para hacer `cargo run` del
+`clippy` los instala quien desarrolla, y en la CI los añade cada trabajo que los usa con
+`rustup component add` (el de contenido necesita `rustfmt`, 6.8.7) [verificado en S5]. Así quien clona el repositorio para hacer `cargo run` del
 clásico descarga lo mínimo; el README dice cuánto pesa esa primera descarga.
 
 ### 6.4.3 Convivencia con el juego de terminal y con `examples/`
@@ -16457,15 +16555,16 @@ abrirla.» Los identificadores de contenido que cambian se declaran en `contenid
 | Partidas borradas | Se recuperan durante 30 días | Igual |
 | Ajustes de presentación | `localStorage` | `localStorage` de WebView2 (persistente) |
 | *Service worker* | Sí, desde H2 (AP19): juego sin conexión tras la primera visita. En H1 no hay, así que una vuelta atrás del cambio de dominio no deja a nadie atrapado con una versión vieja (6.11.5) [usuario U05]. Nunca intercepta `/datos/` | No (los archivos van en el instalador) |
-| Instalar en la pantalla de inicio | `manifest.webmanifest` con iconos, para añadir la web a la pantalla de inicio del móvil | No aplica |
+| Instalar en la pantalla de inicio | `manifest.webmanifest` con nombre, iconos y colores, para añadir la web a la pantalla de inicio del móvil. **Todavía no existe:** es una tarea de la interfaz (AP14); la prueba de S7 usa uno propio, solo en `/dev/despliegue` | No aplica |
 | Datos de uso [usuario U04] | Solo si la partida comparte: `datos-uso/cola/<id>` y `datos-uso/enviados/<id>` en IndexedDB (6.11.6) | Igual, en el IndexedDB de WebView2; el envío lo hace el *backend* (desde H2) |
 
 **Safari borra lo que no se abre en 7 días.** En iOS y macOS, Safari borra todo el almacenamiento que
 escribe un script (IndexedDB, `localStorage` y el registro del *service worker*) de un sitio con el
 que la persona no interactúa durante 7 días de uso del navegador; las web apps añadidas a la
 pantalla de inicio llevan su propia cuenta y no se ven afectadas. No hay documentación de que
-`navigator.storage.persist()` libre de ese borrado [sin verificar: lo prueba el *spike* S7 en un
-Safari real, con y sin `persist()` concedido]. Por eso: la web publica `manifest.webmanifest`; en
+`navigator.storage.persist()` libre de ese borrado [sin verificar: S7 dejó la prueba preparada, con y
+sin `persist()` concedido, y queda pendiente porque pide un Safari real y 7 días de uso entre dos
+visitas]. Por eso: la web publica `manifest.webmanifest`; en
 Safari fuera de la pantalla de inicio, «Antes de subir al tren» (P03) y Ajustes, sección Tus datos,
 muestran un aviso propio («En iPhone, añade el juego a tu pantalla de inicio o guarda una copia:
 Safari borra los datos de las webs que no abres en 7 días»); el juego recuerda exportar cada pocos
@@ -16508,13 +16607,19 @@ daltonismo y los esmaltes son bloques aparte que vuelven a usar `light-dark()`. 
 genera todo desde `tokens.toml`: un par día y noche por token, y cada variante como un conjunto de
 sustituciones.
 
-**Sin destello al cargar:** un archivo externo de unas 15 líneas, `static/tema-inicial.js`, se
+**Sin destello al cargar:** un archivo externo de unas 60 líneas de código [medido en S8],
+síncrono y sin dependencias, `static/tema-inicial.js`, se
 carga en el `<head>` antes que nada, lee de `rc.ajustes.v1` el campo `activa` (la partida activa,
 3.12.13) y el bloque de esa partida, resuelve «Como el
 sistema» con `matchMedia` y «Según la hora» con las horas de Ajustes (8:00 y 20:00 por defecto), y
-pone los atributos. Es externo, no en línea, para que la política de seguridad de contenidos (CSP)
+pone los seis atributos. Deja sus funciones en `window.rcTema` para que la interfaz no repita la
+lógica. Es externo, no en línea, para que la política de seguridad de contenidos (CSP)
 no tenga que permitir scripts en línea. Con «Según la hora», la interfaz vuelve a mirar la hora cada
-minuto. El cambio de modo es un fundido de 400 ms, como una lámpara.
+minuto. El cambio de modo es un fundido de 400 ms, como una lámpara (`--dur-tema`; 120 ms con
+«Reducidas» y 0 con «Mínimas»). `tokens.css` y `base.css` se importan en `routes/+layout.svelte` y no
+en otro sitio: así SvelteKit enlaza el CSS en el `<head>` y el navegador no pinta hasta tenerlo. Por
+eso el destello solo se puede comprobar en una compilación: con `vite dev` el CSS llega por JavaScript
+y siempre hay uno [verificado en S8].
 
 **Una sola fuente para los tokens** [propuesta de este capítulo]: `app/src/lib/tema/tokens.toml`
 declara cada token con su valor de noche y de día y la lista de pares que deben contrastar (texto
@@ -16525,7 +16630,12 @@ Machado y colaboradores): que los colores de sintaxis solo sean `texto` o el gri
 gris de lápiz quede a 18 o más de cada `--mem-*`, de cada semántico y de `--laton` en visión normal
 y a 15 o más de los `--mem-*` en las tres simuladas (5.3.6), y que en el modo de daltonismo ningún
 semántico coincida con un `--mem-*` (4.14.4). La
-dirección creativa pedía esta fuente única y dejaba su forma a la técnica.
+dirección creativa pedía esta fuente única y dejaba su forma a la técnica. S8 dejó hechos la
+generación y los contrastes (también los semánticos sobre su propio fondo, 5.3.4); **quedan para
+AP02**: las distancias CIEDE2000, «Fuente» y «Lectura fácil» (`data-fuente`), el ajuste de daltonismo
+en pantalla (los tokens y el atributo ya están), las horas de «Según la hora» que no sean en punto,
+los 10 s del aviso de «Deshacer», «Avisos recientes» y probar a mano el contraste de Windows
+(`forced-colors`).
 
 ```css
 /* app/src/lib/tema/tokens.css (generado por `cargo xtask tokens`; extracto con los valores del canon, d.13) */
@@ -16537,6 +16647,8 @@ dirección creativa pedía esta fuente única y dejaba su forma a la técnica.
   --texto-tenue: light-dark(#3D584D, #BCC2AC);
   --laton: light-dark(#7A5A10, #E2BC5E);      --sobre-laton: light-dark(#FFFBF0, #16332C);
   --granate: light-dark(#8B2A36, #7A1F2B);    --borde: light-dark(#5F7368, #8C9C72);
+  --granate-texto: light-dark(#8B2A36, #EC979E);   /* el granate como texto: 6,47:1 de día y 6,14:1 de noche */
+  --sobre-granate: light-dark(#FFFBF0, #F1E8CF);   /* texto sobre granate: 8,18:1 de día y 8,35:1 de noche */
   --linea-actual: light-dark(#E8EFD9, #1F3E34);
   --codigo-comentario: light-dark(#4A4A40, #C4C8C8);   /* el gris de lápiz de 5.3.6 */
   --mem-dueno: var(--texto);
@@ -16570,12 +16682,19 @@ dirección creativa pedía esta fuente única y dejaba su forma a la técnica.
   --fuente-codigo: "Recursive", ui-monospace, monospace;
   --dur-instante: 80ms; --dur-rapida: 120ms; --dur-base: 200ms;
   --dur-media: 320ms;   --dur-lenta: 480ms;  --dur-escena: 2600ms;
+  --dur-tema: 400ms;    --zona-pulsable: 44px;
+  --foco-anillo: 3px solid var(--laton);  --foco-separacion: 2px;
   --curva-mecanica: cubic-bezier(0.5, 0, 0.1, 1);
 }
-:root[data-movimiento="reducido"] { --dur-media: var(--dur-base); --dur-escena: var(--dur-base); }
-:root[data-movimiento="ninguno"]  { --dur-media: 0ms; --dur-escena: 0ms; }
-:focus-visible { outline: 3px solid var(--laton); outline-offset: 2px; }  /* nunca animado */
+:root[data-movimiento="reducido"] { --dur-media: var(--dur-base); --dur-escena: var(--dur-base); --dur-tema: 120ms; }
+:root[data-movimiento="ninguno"]  { --dur-media: 0ms; --dur-escena: 0ms; --dur-tema: 0ms; }
 ```
+
+`tokens.css` es entero generado y **solo lleva variables**. Las reglas van en `base.css`, escrito a
+mano: la del foco (`:focus-visible { outline: var(--foco-anillo); outline-offset:
+var(--foco-separacion); }`, nunca animada) y la que aplica `--escala-texto` **solo en la raíz**, al
+`font-size` de `<html>`. Todo lo que está en `rem` crece con ella y ningún componente vuelve a
+multiplicar por la escala: hacerlo dejaba el código al 400 % con el texto al 200 % [verificado en S8].
 
 **Quién consume los tokens:**
 
@@ -16583,9 +16702,9 @@ dirección creativa pedía esta fuente única y dejaba su forma a la técnica.
 |---|---|
 | Componentes Svelte y CSS | `var(--...)` directamente |
 | SVG de las láminas | `fill="var(--esmalte-alto)"`, `stroke="var(--mem-compartido)"`: cambiar de modo no redibuja nada |
-| CodeMirror | `EditorView.theme` y `HighlightStyle` con `var(--...)` |
+| CodeMirror | `EditorView.theme` con `var(--...)` y, para el resaltado, `tagHighlighter` en lugar de `HighlightStyle` (que inventa sus propios nombres de clase): el editor y `CodigoLeible` usan las mismas clases y el mismo `codigo.css` [verificado en S4] |
 | Resaltado estático | Clases de Lezer asignadas a las mismas variables |
-| Escena 3D (fase 2) y lienzos | `getComputedStyle(document.documentElement)` al cambiar de modo |
+| Escena 3D (fase 2) y lienzos | El color **ya resuelto** de un elemento que lo use (por ejemplo, el `background-color` de una muestra), al cambiar de modo. Leer la variable con `getComputedStyle(document.documentElement)` no vale: devuelve el texto `light-dark(...)` sin resolver, en los tres navegadores. Quien lea duraciones debe entender `ms` y `s`: el minificador de Vite escribe `.4s` por `400ms` [verificado en S8] |
 | Imágenes con versión de noche y de día | `background-image: var(--render-caja)`: respeta el modo elegido a mano, cosa que `<picture media>` no haría |
 
 ![Portada en modo noche](plan/maquetas/capturas/portada-noche.png)
@@ -16608,12 +16727,20 @@ La mayoría de los retos no necesita un editor completo, así que hay cuatro mod
 
 Detalles que importan a un hispanohablante principiante:
 
-- **Teclado español.** `{ } [ ] | # \ ~` van con AltGr y las tildes con teclas muertas. En un
-  editor del DOM lo resuelve el navegador; se prueba igualmente en S4 con teclados de España y
-  Latinoamérica. Barra opcional de teclas de Rust (`{ }`, `&`, `&mut`, `::`, `->`, `=>`).
-- **Columnas de los errores.** `rustc` cuenta columnas en caracteres y CodeMirror en unidades
-  UTF-16; para el español coinciden. Por eso se prohíben en el código de los retos los caracteres
+- **Teclado español.** `{ } [ ] | # \ ~` van con AltGr y las tildes con teclas muertas. El navegador
+  no lo resuelve todo: en Windows, AltGr llega como Ctrl + Alt, y el `defaultKeymap` de CodeMirror
+  trae `Mod-Alt-\`, así que AltGr + º reindentaba y la `\` no se escribía nunca.
+  `sinChoquesConAltGr` quita todos los atajos con Ctrl (o Mod), Alt y un solo carácter; **cualquier
+  mapa de teclas que se añada pasa por ahí** (el de plegado, por ejemplo, choca con AltGr + `` ` `` y
+  AltGr + `+`) [verificado en S4]. Barra opcional de teclas de Rust (`{ }`, `&`, `&mut`, `::`, `->`, `=>`).
+- **Columnas de los errores.** `rustc` cuenta columnas en caracteres (puntos de código Unicode
+  [verificado en S4]) y CodeMirror en unidades UTF-16; para el español coinciden, y la conversión
+  trata igualmente los emoji por si llegan desde el taller. Por eso se prohíben en el código de los retos los caracteres
   fuera del plano básico de Unicode (los emoji). Nunca se usa `byte_start`.
+- **Sangría y marcas.** CodeMirror usa 2 espacios por defecto: se fija `indentUnit` a 4, como
+  `rustfmt`. El subrayado y las marcas de `@codemirror/lint` son imágenes SVG en `data:` con el color
+  escrito dentro: se cambian por `text-decoration` y por ✕ y ! en texto, que aceptan variables,
+  respetan los colores forzados y no necesitan `img-src data:` en la CSP [verificado en S4].
 - **Lo que se ve y lo que se evalúa.** Lo que se *ve* usa Lezer; lo que se *evalúa* usa el *lexer*
   real de `rustc`, dentro del núcleo (6.7.3).
 - **Errores en dos idiomas.** El mensaje original en inglés (hay que aprender a leerlo) y su
@@ -16647,7 +16774,7 @@ canon frente a la arquitectura (dial de 36 imágenes, 48 fotogramas en hojas, MP
 ![Render de la caja fuerte, modo noche](plan/arte/renders/caja-fuerte_heroe_noche_1600x1000.png)
 
 *Render real de la caja fuerte en Blender (modo noche). La capa frontal sin dial pesa 19 KB en AVIF
-a 2x y la apertura completa de 24 fotogramas, unos 493 KB a 2x (medidas del spike de arte).*
+a 2x y la apertura completa de 24 fotogramas, 458 KB a 2x [medido en S6].*
 
 ![Hoja de contactos de la apertura](plan/arte/pruebas/apertura_hoja_contactos.jpg)
 
@@ -16658,7 +16785,7 @@ peldaños:
 
 | Peldaño | Qué toca | Qué necesita saber | Dónde lo aprende en el juego |
 |---|---|---|---|
-| 1 | Un reto nuevo en TOML | Nada de programación: VS Code valida el esquema y la CI le dice si una respuesta es falsa | Spike S5: escribe uno él mismo |
+| 1 | Un reto nuevo en TOML | Nada de programación: VS Code valida el esquema (por la línea `#:schema` del principio, 6.6.1) y la CI le dice si una respuesta es falsa | Spike S5: escribe uno él mismo |
 | 2 | Un plan del Jefe o una explicación | Markdown | Antes de empezar |
 | 3 | Una condición de insignia nueva | `enum` con datos y `match` | Casino Oriente (parada 8) |
 | 4 | Un tipo de reto nuevo en `nucleo::evaluar` | `struct`, `impl`, `Result`, pruebas | Correos y La Maqueta (11 y 14) |
@@ -16725,7 +16852,7 @@ contenido/
 ├─ libro.toml                       # sección del Libro → URL en español y en inglés
 ├─ logros.toml                      # las 118 insignias (formato de sistemas §6.11)
 ├─ errores-rustc.toml               # fichas del Escribano (unas 47)
-├─ instantaneas/05-el-puerto/R05.51.json   # GENERADO y versionado (6.8.6)
+├─ instantaneas/05-el-puerto/R05.51.snap   # GENERADO y versionado (6.8.6)
 └─ esquema/reto.schema.json ...            # GENERADO
 ```
 
@@ -16733,19 +16860,28 @@ Reglas: el nombre de cada archivo empieza por su `id` seguido de un *slug* sin t
 puede cambiar; el `id`, no); UTF-8 sin BOM y finales de línea LF; `instantaneas/` se versiona a
 propósito, porque su *diff* es exactamente lo que hay que revisar al cambiar de versión de Rust.
 
+**Cada TOML empieza por la directiva de Taplo** con su esquema, por ejemplo
+`#:schema ../../../esquema/reto.schema.json` en un reto. Es obligatoria: la validación la exige y dice
+qué línea poner. Las reglas de `.taplo.toml` no funcionan en Windows (Taplo 0.10 compara `C:\...` con
+`/C:/...` y nunca coinciden); el archivo se queda para Linux y macOS, donde no se ha probado
+[verificado en S5].
+
 ### 6.6.2 Identificadores
 
 | Entidad | Formato | Ejemplo | Estabilidad |
 |---|---|---|---|
-| Distrito | `^(\d{2}-[a-z0-9-]+\|banco-central)$` | `05-el-puerto`, `banco-central` | Estable desde que se publica: la partida guarda progreso por distrito. El Banco Central no lleva número, ni en la carpeta ni en `parada` (K92, K115) |
-| Concepto (llave) | `^C\d{2}\.\d{1,2}$` | `C05.4` | Del temario; nunca se reutiliza un número retirado |
-| Reto | `^R\d{2}\.\d{1,3}[a-z]?$` | `R05.1`, `R06.1b` | **Inmutable.** Si un reto cambia de significado, se retira y se crea otro con número nuevo |
-| Caja del distrito | `^J\d{2}m?$` | `J05` (escribir), `J05m` (su montaje web) | Inmutable |
+| Distrito | `^([0-9]{2}-[a-z0-9-]+\|banco-central)$` | `05-el-puerto`, `banco-central` | Estable desde que se publica: la partida guarda progreso por distrito. El Banco Central no lleva número, ni en la carpeta ni en `parada` (K92, K115) |
+| Concepto (llave) | `^C[0-9]{2}\.[0-9]{1,2}$` | `C05.4` | Del temario; nunca se reutiliza un número retirado |
+| Reto | `^R[0-9]{2}\.[0-9]{1,3}[a-z]?$` | `R05.1`, `R06.1b` | **Inmutable.** Si un reto cambia de significado, se retira y se crea otro con número nuevo |
+| Caja del distrito | `^J[0-9]{2}m?$` | `J05` (escribir), `J05m` (su montaje web) | Inmutable |
 | Fase del Banco Central | `^PF[1-6]$` | `PF3` | Inmutable |
-| Guion | `^G\d{2}-[a-z0-9-]+$` | `G05-mover-string` | Estable |
-| Plantilla | `^PL\d{2}\.\d{1,3}$` | `PL11.1`; variantes `PL11.1~1`, `PL11.1~2` | Estable |
+| Guion | `^G[0-9]{2}-[a-z0-9-]+$` | `G05-mover-string` | Estable |
+| Plantilla | `^PL[0-9]{2}\.[0-9]{1,3}$` | `PL11.1`; variantes `PL11.1~1`, `PL11.1~2` | Estable |
 | Malentendido, término | `^[a-z0-9]+(-[a-z0-9]+)*$` | `mover-borra-datos` | Estable: el Cuaderno los cita |
 | Insignia (logro) | `^[a-z0-9]+(_[a-z0-9]+)*$` | `una_llave_un_dueno` | Estable: la partida las guarda |
+
+Las formas se escriben con `[0-9]` y no con `\d`: en Rust (`regex`) y en JavaScript con la bandera
+`u`, `\d` admite cifras de cualquier alfabeto, y `R٠٥.1` pasaría por un reto [verificado en S12].
 
 Los identificadores de concepto y de reto **siguen el capítulo del temario, no el número de
 parada**: el capítulo 9 es la parada 8, así que el Casino tiene retos `R09.x`. Los ejemplos de este
@@ -16767,7 +16903,7 @@ es la línea 1, igual que en `rustc`.
 
 | Regla del código | Valor | Por qué |
 |---|---|---|
-| Columnas por línea | Aviso desde 60; error desde 72 (canon d.17) | Ventanilla de 60 caracteres; las firmas de las cajas del distrito llegan a 64 |
+| Columnas por línea | Hasta 60, sin aviso; de 61 a 72, aviso; desde 73, error, como `rustfmt` con `max_width = 72` (canon d.17) [usuario rev. 1.7] | Ventanilla de 60 caracteres; las firmas de las cajas del distrito llegan a 64 |
 | Líneas | 8, 15, 25 o 35 según el capítulo; 60 en las cajas del distrito | Carga cognitiva del temario |
 | Identificadores | ASCII y `snake_case`, sin tildes ni eñes | Lo que un principiante encontrará en cualquier proyecto |
 | Tabuladores y emoji | Prohibidos | Columnas exactas en CodeMirror |
@@ -16943,13 +17079,13 @@ y en otro **cómo se pregunta**.
 | `etiquetas` | No | Para insignias y estadísticas |
 | `enunciado` | Sí | ≤ 280 caracteres; termina en `?` o en `:` |
 | `codigo` | Según el tipo | Programa completo (`src/main.rs`); marcadores solo en los tipos que los usan |
-| `[[archivo]]` | No | Archivos adicionales del programa, con `ruta = "src/tienda.rs"` y `contenido = '''...'''` **[canon K82]**. La CI escribe todos los archivos en la carpeta temporal junto a `src/main.rs` (así sale el `help:` real de E0432, que solo aparece si `tienda.rs` existe) y el taller acepta varios archivos del jugador. Si hay un `src/lib.rs`, la CI y el taller lo compilan primero como biblioteca (`rustc --crate-type lib`) y después el binario con `--extern` |
+| `[[archivo]]` | No | Archivos adicionales del programa, con `ruta = "src/tienda.rs"` y `contenido = '''...'''` **[canon K82]**. La CI escribe todos los archivos en la carpeta temporal junto a `src/main.rs` (así sale el `help:` real de E0432, que solo aparece si `tienda.rs` existe) y el taller acepta varios archivos del jugador. Si hay un `src/lib.rs`, la CI y el taller lo compilan primero como biblioteca (`rustc --crate-type lib`) y después el binario con `--extern`. La biblioteca se llama `golpe`, como el binario [verificado en S10]; un reto que quiera otro nombre (`use banco::...`) tiene que declararlo, y para eso falta un campo que se añade en NR02 y XT02 [propuesta] |
 | `guion` | No, salvo en los N2 y N3 de las paradas 5, 6 y 13, donde la CI lo exige | El guion usa este mismo código, byte a byte. **Sin `guion`**, la lámina usa el guion canónico del concepto principal (campo `guion` de `conceptos.toml`, uno por llave), sin sincronía de líneas y con el sello «Simplificado»; los rayos X solo resaltan líneas **[canon K96]** |
 | `libro` | Sí | Sección del Libro; ningún texto lleva una URL escrita a mano |
 | `explicacion` | Sí | ≤ 900 caracteres; se muestra **siempre**; explica el porqué |
 | `[verificacion]` | Sí, salvo los tipos que la heredan (6.6.8) | Lo que dirá `rustc` |
 | `[[pistas]]` | Sí, exactamente 3 | Estetoscopio, rayos X y chuleta, en ese orden |
-| `[porque]` | En los retos de elegir | Razones de la pregunta del porqué. El campo se llama `[porque]` en todo el plan (no `porques` ni `razones`); su forma interna se fija en S5 |
+| `[porque]` | En los retos de elegir | Razones de la pregunta del porqué. El campo se llama `[porque]` en todo el plan (no `porques` ni `razones`); su forma interna quedó fijada en S5: exactamente 3 `razones`, una con `correcta = true` y las otras dos con `malentendido` (6.6.8) |
 
 **`[verificacion]`: lo que dirá `rustc`.** Es la afirmación central del reto; la CI la comprueba
 compilando y ejecutando el programa.
@@ -17185,8 +17321,8 @@ fn main() {
     let mut plano = String::from("planta baja");
     let pase_a = &mut plano;
     let pase_b = &mut plano;
-    pase_a.push_str(", ala norte");
-    pase_b.push_str(", ala sur");
+    pase_a.push_str(", patio norte");
+    pase_b.push_str(", patio sur");
     println!("{plano}");
 }
 '''
@@ -17224,14 +17360,14 @@ feedback = "El permiso de obra ya está en `&mut`. `pase_a` no necesita `mut` po
 
 [[compila.salidas]]            # lo que se ofrece a quien dice «Compila»: aquí todas son incorrectas
 salida = '''
-planta baja, ala norte, ala sur
+planta baja, patio norte, patio sur
 '''
 malentendido = "obras-seguidas-no-chocan"
 feedback = "Las dos escrituras van una detrás de otra, pero cuenta cuándo **nace** cada pase y cuándo se usa por última vez: se solapan."
 
 [[compila.salidas]]
 salida = '''
-planta baja, ala sur
+planta baja, patio sur
 '''
 malentendido = "segundo-pase-pisa"
 feedback = "El segundo pase no borra lo del primero. Y de todas formas el Escribano no deja llegar a ejecutar: no compila."
@@ -17444,7 +17580,9 @@ errores = [{ codigo = "E0308", linea = 7 }]
 #### T07. Elegir el tipo
 
 Decidir qué molde necesita cada dato. El código **lo genera el juego**: una línea
-`let variable: [tipo] = valor;` por fila. Por eso no lleva `codigo` ni `[verificacion]`.
+`let variable: [tipo] = valor;` por fila. Por eso no lleva `codigo` ni `[verificacion]`. Para usar la
+variable genera `println!("{variable}")`; las tuplas y los *arrays* no tienen `Display`, así que para
+ellos tiene que generar `{variable:?}` [verificado en S5].
 
 ```toml
 # contenido/distritos/02-mercado-de-pesos-y-medidas/retos/R02.51-el-tasador.toml
@@ -17908,8 +18046,9 @@ demostrar que las pruebas ocultas no son decorativas.
 #### T14. Encargo del taller (solo escritorio)
 
 Trabajar sobre una copia de una etapa de `examples/`. La validación puede ser `sabotaje` (provocar
-un error concreto), `salida_contiene`, `pruebas` o `manual`. Su alcance depende del spike S10 y de
-la decisión U12.
+un error concreto), `salida_contiene`, `pruebas` o `manual`. Se compilan a WASM sin red, con el
+módulo `azar` en lugar de `rand` [usuario U12] [verificado en S10]; en estos encargos, el límite de tamaño
+cuenta solo el código (6.10.5).
 
 ```toml
 # contenido/distritos/01-barrio-de-los-casilleros/retos/R01.52-rompe-la-cerradura.toml
@@ -18055,14 +18194,15 @@ las mismas reglas.
 
 | Representación | Dónde | Para qué |
 |---|---|---|
-| Fuente (`RetoFuente`) | `xtask` (nativo) | Leer el TOML tal cual; rechaza campos desconocidos |
+| Fuente (`RetoFuente`) | `xtask` (nativo) | Leer el TOML tal cual; rechaza campos desconocidos. Vive solo aquí, para que el WASM no cargue con `toml` ni con `schemars` [verificado en S5] |
 | Compilado (`Reto`) | `nucleo`, también en WASM | Lo que viaja en el JSON: el tipo como `enum` con datos, marcadores resueltos en posiciones, resultados precalculados, fichas traducidas |
 | Vista (`VistaReto`) | Frontera con TypeScript | Lo que pinta la interfaz: enunciado, código con huecos, opciones barajadas con la semilla. **Sin** aceptadas ni tabla de resultados |
 
 Las pruebas ocultas de `escribir` **no viajan** en el JSON de la web; en escritorio van en un
 archivo del instalador que solo lee el *backend*. El esquema JSON lo genera `cargo xtask esquema`
-con `schemars`, con una cláusula `if`/`then` por tipo para que VS Code marque una tabla que falta
-[spike S5].
+con `schemars`, con una cláusula `if`/`then` por tipo para que VS Code marque una tabla que falta. El
+esquema es del borrador 7, el que mejor entiende Taplo, y sin los `null` de los campos opcionales,
+porque en TOML no existen [verificado en S5].
 
 ```text
 app/static/contenido/
@@ -18369,7 +18509,7 @@ flowchart LR
 | 2. Esquema | Campos obligatorios, tipos, valores permitidos, ningún campo desconocido, una sola tabla de tipo | `R03.51: el campo «aceptada» no existe. ¿Querías decir «aceptadas»?` |
 | 3. Referencias | Conceptos, malentendidos, guiones, insignias, Libro, etapas, distritos; cada reto en una sola ranura; 3 cajas obligatorias de 4 a 6 ruedas; al menos 2 variantes por ranura; sin ciclos de desbloqueo | `R06.51: el malentendido «mut-en-la-variable-del-pase» no está en malentendidos.toml` |
 | 4. Estilo y código | Longitudes, columnas, líneas por capítulo, identificadores ASCII, marcadores, tres pistas en orden, pistas sin la respuesta, chuleta distinta del reto, plan del Jefe con `:::regla` y `:::escribano`, **términos prohibidos del canon** (b.10) en `contenido/` y en los textos de `app/` | `R04.52: línea 4 del código: 74 columnas (máximo 72)` |
-| 5. Guiones | Cada guion pasa el comprobador de juguete; los pasos cubren todas las líneas con código salvo las justificadas | `G06-estante: el paso de la línea 4 da E0502 pero el guion declara que compila` |
+| 5. Guiones | Cada guion pasa el comprobador de juguete; los pasos cubren todas las líneas con código salvo las justificadas, y ninguna línea sin paso nombra una variable que guarde un pase (6.9.8) | `G06-estante: el paso de la línea 4 da E0502 pero el guion declara que compila` |
 | 6. Trabajos | Expande cada reto en las compilaciones necesarias (6.8.4) | Ninguno |
 | 7. Caché | Clave: SHA-256 de código, opciones de `rustc`, versión y objetivo | Ninguno |
 | 8. Compilar | `rustc` en nativo con las opciones fijas (6.8.3) | Ninguno |
@@ -18381,6 +18521,9 @@ flowchart LR
 
 Todos los mensajes de la CI están en español y dicen el archivo, la línea, qué se esperaba y qué
 se encontró. Son el primer profesor de quien escribe retos: un principiante tiene que entenderlos.
+Los que enseña VS Code no: los da Taplo, en inglés y genéricos («False schema does not allow {…}»
+vuelca la tabla entera). El mensaje en español con archivo, campo y arreglo solo sale de `cargo xtask
+contenido` [verificado en S5].
 
 ### 6.8.3 Cómo se compila y ejecuta cada programa
 
@@ -18414,7 +18557,10 @@ rustc --edition 2024 --crate-name golpe --crate-type bin
 - Entorno vacío salvo `PATH`, `RUSTUP_HOME`, `CARGO_HOME` y `RUSTUP_TOOLCHAIN=1.100.0`; nunca
   `RUSTC_BOOTSTRAP` (desbloquearía funciones inestables). Tope de 30 s por compilación.
 - **Ejecución en nativo:** tres veces, 5 s de tope cada una, salida cortada a 64 KB; se exige la
-  misma salida las tres veces.
+  misma salida las tres veces. Necesita el enlazador del sistema (Build Tools en Windows, `cc` en
+  Linux), así que solo se compila en nativo lo que tiene que imprimir algo (14 de 57 programas en S5).
+  Los diagnósticos salen de la compilación a `wasm32-wasip1`, que es lo que verá el jugador en el
+  taller [verificado en S5].
 - **Ejecución en WASM:** se compila además con `--target wasm32-wasip1` y se ejecuta con **el mismo
   código del taller**, con sus límites, sin archivos ni red y con el azar y los relojes de WASI
   fijados. Si la salida difiere de la nativa, el reto falla: «Este programa no imprime lo mismo en
@@ -18462,17 +18608,20 @@ Tres trampas que la CI tiene en cuenta:
 | Hilos | `std::thread::spawn` | El validador lo rechaza | Fuera del temario de la 1.0 |
 | Identificador de hilo en los pánicos | `thread 'main' (16456) panicked at` | Se normaliza | Ninguna |
 | Versión del jugador | Mensajes con otra redacción | La web muestra siempre la instantánea de 1.100; el taller juzga por pruebas | La ficha dice «Mensaje de rustc 1.100.0; en tu versión puede cambiar alguna palabra» |
-| Rutas de la biblioteca estándar en las notas | `--> /rustc/0ef1bc386.../library/core\src\str\mod.rs:2776:4` en E0284, E0283, E0277, E0530 o el E0382 de un `for` [verificado]; el texto cambia entre Windows y Linux (barras invertidas) y si está instalado `rust-src` (entonces `rustc` imprime además un fragmento del código de la biblioteca) | Normaliza la ruta a `<biblioteca estándar de Rust>`, convierte `\` en `/` y trabaja sin `rust-src` en la CI y en `xtask` (o quita siempre esas líneas de fragmento). Así las instantáneas regeneradas en Windows coinciden con las de la CI en Ubuntu | En la ficha, esas notas van plegadas |
+| Rutas de la biblioteca estándar en las notas | `--> /rustc/0ef1bc386.../library/core\src\str\mod.rs:2776:4` en E0284, E0283, E0277, E0530 o el E0382 de un `for` [verificado]; el texto cambia entre Windows y Linux (barras invertidas, también en los módulos del reto: `--> src\banda.rs:6:27` [verificado en S10]) y si está instalado `rust-src` (entonces `rustc` imprime además un fragmento del código de la biblioteca) | Normaliza la ruta a `<biblioteca estándar de Rust>`, convierte `\` en `/` y trabaja sin `rust-src` en la CI y en `xtask` (o quita siempre esas líneas de fragmento). Así las instantáneas regeneradas en Windows coinciden con las de la CI en Ubuntu | En la ficha, esas notas van plegadas |
 | Desbordamiento de pila | Una recursión sin fin (`fn f(n: u64) -> u64 { f(n + 1) }`): en nativo, `has overflowed its stack` [verificado]; en `wasm32-wasip1`, una trampa de wasmtime sin mensaje de pánico | Las dos se normalizan al mismo resultado, «pila agotada» | Ninguna |
 
 ### 6.8.6 Instantáneas y fichas del Escribano
 
-Por cada reto se guarda en `contenido/instantaneas/<distrito>/<id>.json` lo que pasó de verdad: los
-diagnósticos estructurados (código, línea y columna principal con su etiqueta, líneas relacionadas,
-hijos `help:` y `note:`), el texto tal cual lo imprime `rustc` y, para los que compilan, la salida
-nativa, la de WASM y cuántas ejecuciones coincidieron. Son archivos generados pero **versionados**,
-gestionados con `insta`: `cargo insta review` sirve para aceptarlos uno a uno [spike S5]. Por
-ejemplo, la de R05.52 guarda que el original no compila con E0382 en la línea 8, columna 31
+Por cada reto se guarda en `contenido/instantaneas/<distrito>/<id>.snap` lo que pasó de verdad: los
+diagnósticos estructurados (código, línea y columna principal con su etiqueta), el texto tal cual lo
+imprime `rustc` (en él van las líneas relacionadas y los hijos `help:` y `note:`, todavía sin
+estructurar) y, para los que compilan, la salida nativa, la de WASM y cuántas ejecuciones
+coincidieron. Son archivos generados pero **versionados**, gestionados con `insta`, que los guarda con
+una cabecera YAML: `cargo insta review`, lanzado desde la raíz del repositorio, sirve para aceptarlos
+uno a uno, y `--aceptar` o `INSTA_UPDATE=always`, para aceptarlos todos. Como no se ejecuta dentro de
+un `#[test]`, `xtask` compara primero por su cuenta y solo llama a `insta` si algo cambia [verificado
+en S5]. Por ejemplo, la de R05.52 guarda que el original no compila con E0382 en la línea 8, columna 31
 («value borrowed here after move»), con las líneas 6 y 7 como relacionadas, y que cada arreglo
 imprime lo mismo en nativo, en WASM y en las tres ejecuciones.
 
@@ -18495,6 +18644,9 @@ apuntan a la biblioteca estándar van plegadas (6.8.5). Los avisos que acompaña
    la CI falla. Un mensaje sin traducir solo puede aparecer en el taller (código del propio
    jugador); ahí se enseña el original con una guía general de lectura.
 5. **Avisos.** Usan la misma ficha en versión «nota al margen».
+6. **Un error propio del teclado español.** La tecla de la tilde seguida de espacio da `´` (U+00B4),
+   que no es `'`: `rustc` responde «unknown start of token: \u{b4}» y sugiere la comilla [verificado en
+   S4]. Tiene su ficha traducida en `errores-rustc.toml`.
 
 ![Ficha del Escribano en la maqueta del reto, modo noche](plan/maquetas/capturas/reto-fallo-noche.png)
 
@@ -18521,6 +18673,7 @@ intentarlo» pasa a «Siguiente rueda» (K55).*
         with:
           persist-credentials: false
       - run: rustup toolchain install         # lee rust-toolchain.toml: 1.100.0 + wasm32-wasip1
+      - run: rustup component add rustfmt     # rust-toolchain.toml no pide componentes (6.4.2) [verificado en S5]
       - uses: Swatinem/rust-cache@<sha> # v2.9.3
       - uses: actions/cache@<sha> # v6.1.0
         with:
@@ -18528,7 +18681,7 @@ intentarlo» pasa a «Siguiente rueda» (K55).*
           key: contenido-${{ hashFiles('rust-toolchain.toml') }}-${{ github.sha }}
           restore-keys: contenido-${{ hashFiles('rust-toolchain.toml') }}-
       - run: cargo xtask contenido --verificar --jobs 4
-      - run: git diff --exit-code contenido/instantaneas   # instantáneas sin revisar = fallo
+      - run: git diff --exit-code contenido/instantaneas   # red de seguridad: con CI=true la orden anterior ya falla
 ```
 
 ### 6.8.8 Cuando cambia la versión de Rust
@@ -18602,7 +18755,7 @@ la arquitectura más cuidada.
  contenido/.../guiones/*.toml        crates/memoria (Rust puro)                  app/lib/visual (Svelte)
  ┌──────────────────────┐    ┌───────────────────────────────────────┐    ┌──────────────────────────┐
  │ pasos de operaciones │──▶│ aplicar(escena, op) -> Result<        │──▶│ Escenario.svelte dibuja   │
- │ + narración          │    │   Escena, ErrorPrestamo>              │    │ la Disposicion en SVG con │
+ │ + narración          │    │   Escena, Fallo>                      │    │ la Disposicion en SVG con │
  └──────────────────────┘    │ comprobador de préstamos de juguete   │    │ la piel de Herrumbre y    │
                              │ disponer(escena, ancho) -> Disposicion│    │ anima la DIFERENCIA entre │
                              └───────────────────────────────────────┘    │ dos pasos                 │
@@ -18614,6 +18767,11 @@ la arquitectura más cuidada.
 | Guion | Dice **qué pasa** en cada línea con operaciones (declarar, mover, prestar...) y la narración | No dice dónde está nada ni cómo se ve; no guarda fotos del estado |
 | Motor (`memoria`) | Aplica cada operación sobre la escena con el comprobador de préstamos de juguete y calcula dónde va cada pieza | No dibuja; no sabe de colores ni de Svelte |
 | Piel (Svelte) | Dibuja la disposición en SVG con la metáfora de Herrumbre y anima lo que cambió | No decide nada: no sabe qué es un préstamo ilegal |
+
+`aplicar` devuelve la escena o un **`Fallo`**, que es una de dos cosas: el error de préstamo **junto
+con la escena** (la lámina necesita dibujar el choque, con los dos pases a la vez, y los pasos de «Lo
+que vendría después») o un error de quien escribió el guion (variable sin declarar, `mover` un tipo
+`Copy`...) [verificado en S3].
 
 Los guiones son **operaciones, no fotos**: el guion dice qué pasa y el estado se calcula en Rust.
 Así un guion no puede contradecirse a sí mismo, que era el punto débil de la propuesta C.
@@ -18644,7 +18802,8 @@ pub struct Escena {
 }
 pub struct Casillero {
     pub id: Id, pub nombre: String, pub tipo: String, pub mutable: bool,
-    pub estado: EstadoCasillero,    // SinValor | Vivo | Movido { linea } | Tapado (sombreado)
+    pub estado: EstadoCasillero,    // SinValor | Vivo | Movido { linea }
+    pub tapado: bool,               // sombreado; campo aparte: un casillero tapado puede estar también movido
     pub contenido: Contenido,       // Valor(Copia) | Llave(Id) | Pase(Id) | Nada
 }
 pub struct Taquilla {
@@ -18673,12 +18832,12 @@ peldaño 5 de la escalera de contribución.
 | `abrir_ambito` | Ninguno | Abre un bloque `{` dentro de la bandeja | Ninguno |
 | `cerrar_ambito` | Ninguno | Cierra el bloque más interno: vacía, **en orden inverso**, las taquillas de los casilleros que aún tienen llave | E0597 |
 | `declarar` | `variable`, `tipo`, `mutable`, `valor` (sin él, `let x;`) | Casillero nuevo; si ya hay uno con ese nombre, el viejo queda tapado | Ninguno |
-| `asignar` | `variable`, `valor` | Cambia el valor o da el primero | E0384, E0506 |
-| `mover` | `de`, `a` | La llave pasa de `de` a `a`; `de` queda con el gancho vacío y el sello «Movido» | E0382, E0505; error de validación si el tipo es `Copy` |
+| `asignar` | `variable`, `valor` | Cambia el valor o da el primero. No cuenta como uso (6.9.4) | E0384, E0506 |
+| `mover` | `de`, `a`, `mutable` (para `let mut a = b;`) | La llave pasa de `de` a `a`; `de` queda con el gancho vacío y el sello «Movido» | E0382, E0505; error de validación si el tipo es `Copy` |
 | `copiar` | `de`, `a` | Fotocopia: los dos valen | E0382; error de validación si el tipo no es `Copy` |
 | `clonar` | `de`, `a` | Taquilla nueva con el mismo contenido y llave nueva; relojito «esto cuesta» | E0382, E0502 |
 | `prestar` | `de`, `a` (sin él, pase temporal), `tipo` (`visita` u `obra`), `elemento`, `motivo` | Crea un pase cuya cinta va desde esta línea hasta su último uso | E0382, E0596, E0499, E0502 |
-| `usar` | `variable` | Mira el valor o usa el pase que guarda | E0382, E0381, E0502 |
+| `usar` | `variable` | Mira el valor o usa el pase que guarda. No crea un pase temporal: contaría para el comprobador y lo separaría del prototipo verificado [verificado en S3] | E0382, E0381, E0502 |
 | `modificar` | `variable`, `nuevo`, `capacidad` | Cambia el contenido a través del dueño `mut` o de un pase de obra | E0596, E0502, E0499 |
 | `empujar` | `vec`, `valor`, `capacidad` | Añade al estante; si estaba lleno, **puede** mudarse a otra taquilla | Los de prestar (obra) |
 | `imprimir` | `texto` | Añade una línea a la terminal de la lámina | Error de validación en modo revisión |
@@ -18701,7 +18860,9 @@ enseñar algo falso desde 2018. Trabaja en dos pasadas:
 
 1. **Tiempos de vida** (*lifetimes*). Antes de aplicar nada, recorre el guion entero y calcula,
    para cada pase guardado en una variable, el último paso en que se usa esa variable. Un pase
-   temporal (el `&mut` implícito de `botines.push(...)`) vive solo en su paso.
+   temporal (el `&mut` implícito de `botines.push(...)`) vive solo en su paso. **Asignar no es usar**:
+   sobrescribir una variable no lee el valor viejo, así que no alarga la vida de su pase, y el
+   sombreado la corta [verificado en S3].
 2. **Aplicación.** Recorre los pasos en orden y, antes de cada operación, mira qué pases están vivos.
 
 Que los tiempos de vida se calculen para todo el programa **no significa que se dibujen enteras desde el
@@ -18760,6 +18921,9 @@ primeras, verificadas con el prototipo; E0106, verificada con `rustc`; E0381, si
 | Usar un `let x;` antes de darle valor | E0381 | El uso | La declaración |
 | Devolver una referencia sin decir de quién la toma | E0106 | El `&` de la firma | Los parámetros prestados, si los hay |
 
+**E0597 se detecta en un sitio y se marca en otro:** el comprobador lo encuentra en el paso de la `}`,
+pero su línea principal es la del préstamo, como en `rustc` (6.9.7) [verificado en S3].
+
 La CI compara también el **conjunto de líneas relacionadas**, que son las que la lámina ilumina en
 el paso del error: si la lámina iluminara una línea que `rustc` no menciona, enseñaría un motivo
 inventado.
@@ -18802,12 +18966,16 @@ referencia, 480 (la columna de la lámina en escritorio).
 | Bandejas | Se apilan desde abajo: la de la función actual queda arriba |
 | Ámbitos interiores | Recuadro discontinuo dentro de la bandeja, rotulado «bloque de la línea 3» |
 | Casilleros | Alto 48, en orden de declaración; uno movido o tapado **no se quita** hasta que se cierra su bloque (así nada salta de sitio) |
-| Taquillas | Rejilla de 3 por fila, en orden de creación, numeradas desde 08; una vaciada queda como contorno punteado |
-| Texto | Una casilla por carácter; las letras de 2 bytes ocupan casilla doble (cinta de teletipo) |
+| Taquillas | Hasta 3 por fila **si caben**, en orden de creación, numeradas desde 08; una vaciada queda como contorno punteado. A 480, la consigna mide 213 unidades: un tercio son 4 letras [medido en S3] |
+| Texto | Una casilla por carácter, de 16 unidades por byte; las letras de 2 bytes ocupan casilla doble (cinta de teletipo). Un texto largo sigue en la fila siguiente de la cinta |
 | Estante (`Vec`) | Una casilla por elemento y huecos libres hasta la capacidad |
 | Llave y pase | Curva desde la llave o el icono del pase hasta lo que abre o mira; un pase temporal flota junto al dueño con su motivo |
 | Cintas de tiempo | No van en la lámina sino en el margen del código, alineadas con las líneas |
 | Conflicto | ✕ sobre el nodo culpable y realce de los nodos de las líneas relacionadas |
+
+**Nada baja ni sube entre pasos.** En móvil, con las zonas una encima de otra, la consigna bajaría cada
+vez que creciera el mostrador. Por eso `preparar` reserva para el mostrador el alto mayor de todos los
+pasos (`disponer_con`), y el alto del dibujo es también el mayor de todos [verificado en S3].
 
 Cada casillero, llave, pase y taquilla conserva su `id` en todos los pasos: si la llave pasa de
 `botin` a `maleta`, cambian sus coordenadas, no su `id`, y Svelte la desliza de un sitio a otro.
@@ -18834,6 +19002,8 @@ Cada paso de cada guion tiene una instantánea de su disposición a 480 y a 320 
   responder no puede citar líneas posteriores.
 - **Pasos después del error:** se dibujan en gris con el rótulo «Lo que vendría después» y la
   narración en condicional (hacen falta para calcular los tiempos de vida).
+- **E0597, la excepción:** la flecha está en la `}`, que es donde se detecta, y la línea marcada como
+  principal es la del préstamo, unas líneas más arriba [verificado en S3].
 - **Hipótesis:** un paso puede dibujar en discontinuo, y rotulado, algo que **no** ocurre pero
   explica el error («si el estante se mudara...»). Nunca como si fuera un hecho.
 - **Manivela** (canon b.9 y d.15): «Al principio», «Paso atrás», «Paso adelante», «Hasta el final»,
@@ -18867,7 +19037,7 @@ Cada paso de cada guion tiene una instantánea de su disposición a 480 y a 320 
 | 2 | Lo que imprime la terminal de la lámina es lo que imprime el programa | Las `imprimir` del guion, juntas, deben ser la salida real (nativa y en WASM) |
 | 3 | El orden de liberación es el real | **Sonda**: un programa gemelo con un tipo que imprime al vaciarse; la CI exige el mismo orden que la lámina |
 | 4 | Las capacidades dibujadas son las reales | Solo con una sonda que las imprima |
-| 5 | Ninguna línea con código se salta sin motivo | Cada línea con código tiene un paso o está en `lineas_sin_paso` con su motivo |
+| 5 | Ninguna línea con código se salta sin motivo | Cada línea con código tiene un paso o está en `lineas_sin_paso`, una lista de `{ linea, motivo }`. Una línea sin paso **no puede nombrar una variable que guarde un pase**: saltarla acortaría la vida del pase, y la lámina daría por válido algo que `rustc` rechaza (lo cazaría la triple coherencia, pero tarde) [verificado en S3] |
 | 6 | Mover y copiar no se confunden | `mover` sobre un tipo `Copy` o `copiar` sobre uno que no lo es son errores de validación |
 | 7 | Compilar y ejecutar no se mezclan | Un guion que no compila no puede tener `imprimir` ni `panico` |
 | 8 | Lo hipotético se ve hipotético | Hipótesis y pasos posteriores al error, en discontinuo o en gris y rotulados |
@@ -18905,7 +19075,7 @@ Cada estado tiene color, **forma** e icono, así la lámina se entiende en escal
 ```svelte
 <!-- app/src/lib/visual/Escenario.svelte (esquema) -->
 <script lang="ts">
-  import type { PasoGuion } from '$lib/nucleo/generado/tipos';
+  import type { PasoGuion } from '#lib/nucleo/generado/tipos';
   import Definiciones from './Definiciones.svelte';
   import Pieza from './piel/herrumbre/Pieza.svelte';
   import Conector from './piel/herrumbre/Conector.svelte';
@@ -18944,6 +19114,11 @@ Cada estado tiene color, **forma** e icono, así la lámina se entiende en escal
 **Accesibilidad:** `role="img"` con título y descripción; narración en `aria-live="polite"`; línea
 actual con `aria-current="step"`; la vista de tabla da la misma información en una `<table>` con
 columnas «Línea», «En la bandeja», «En la consigna», «Pases vivos» y «Qué pasó»; teclado completo.
+
+**Lo que S3 no hizo y queda para VI01 y ME:** las cintas de tiempo en el margen del código (los datos ya
+salen en `cintas`), «Reproducir» y «Pausar», la vista de tabla, el enlace código-lámina en los dos
+sentidos, Ferro, las sondas de liberación y de capacidad, y las operaciones `volver`, `empujar`,
+`declarar_funcion`, `panico` y `soltar_ficha`.
 
 ### 6.9.10 Minijuegos sobre el mismo motor
 
@@ -19031,7 +19206,7 @@ narracion = "`botin` quiere mirar, pero su gancho está vacío. El Escribano lo 
 | 1 | 1 | Vacía | Nada | La bandeja |
 | 2 | 2 | `botin: String`, dueño, llave hacia 08 | 08: «lingotes», 8 de 8 | `botin`, la llave, 08 |
 | 3 | 3 | `botin`: gancho vacío, sello «Movido». `maleta`, dueño, llave hacia 08 | Sin cambios | La llave, que se desliza de `botin` a `maleta` |
-| 4 | 4 | Igual; pase de visita temporal de `maleta` | Igual | `maleta` |
+| 4 | 4 | Igual; `maleta` mira su taquilla (`usar` no crea un pase temporal; dibujarlo pediría uno «decorativo» que el comprobador no mire) | Igual | `maleta` |
 | 5 | 5 | ✕ sobre `botin` | Igual | `botin`; líneas 2 y 3 iluminadas como relacionadas; se abre la ficha E0382 |
 
 Modo revisión (no compila): sin terminal. La CI comprueba E0382 en la línea 5 con relacionadas
@@ -19220,7 +19395,7 @@ repartir los retos (CO10), y el reparto de guiones por parada se lleva a 7.4.1 c
 
 | Guion | Programa | Resultado real [verificado] | Lo que enseña la lámina |
 |---|---|---|---|
-| `G06-visitas` | Dos pases de visita a la vez y, cuando terminan, un `push_str` | Compila: «planta baja y planta baja» y «planta baja, ala norte»; la sonda imprime capacidades 11 y 22 | Muchos pases de visita conviven; el de obra llega cuando ya no queda ninguno vivo. Es la mitad «compila» del par de contraste con G06-estante |
+| `G06-visitas` | Dos pases de visita a la vez y, cuando terminan, un `push_str` | Compila: «planta baja y planta baja» y «planta baja, patio sur»; la sonda imprime capacidades 11 y 22 | Muchos pases de visita conviven; el de obra llega cuando ya no queda ninguno vivo. Es la mitad «compila» del par de contraste con G06-estante |
 | `G14-pase-colgante` | Un pase a una variable de un bloque interior, usado fuera | E0597 en 5:16, con relacionadas 4, 6 y 7 | La cinta de `pase` **sobresale** de la de `llave` entre las líneas 6 y 7: rayado rojo en el margen del código |
 | `G06-firma-sin-dueno` | `fn crear_llave() -> &String` | E0106 en 1:21 | Un solo paso: el Escribano para en la firma y no lee los cuerpos; la hipótesis explica por qué el arreglo es devolver el `String` entero |
 
@@ -19248,7 +19423,9 @@ La guía explica qué contestar cuando `rustup-init.exe` pregunta si instalar Vi
 Community (varios GB y permisos de administrador), porque un principiante elegiría la primera
 opción: **solo para el taller**, la opción 3 (no instalarlo), porque los *targets* WASM enlazan con
 `rust-lld`; **también para las 14 etapas y el clásico con `cargo run`**, instalar las Build Tools,
-con el aviso del tamaño y de los permisos. Si se instala `rustup` con el juego abierto, «Preparar el
+con el aviso del tamaño y de los permisos. Con `rustup-init -y` no hay pregunta: sin Visual Studio
+avisa con «installing msvc toolchain without its prerequisites» y sigue, así que esta parte de la guía
+es para quien lo instala a mano [verificado en S2]. Si se instala `rustup` con el juego abierto, «Preparar el
 taller» lo encuentra sin reiniciar el juego (6.10.3). El resto del juego funciona sin Rust instalado.
 
 ### 6.10.2 El recorrido de un reto de código real
@@ -19305,12 +19482,25 @@ traducción al español, `https://play.rust-lang.org/*`, `https://github.com/<re
 el *backend* bloquea con `on_navigation` cualquier navegación de la ventana fuera del origen de la
 app: un `<a href>` nunca saca la ventana del juego a una página remota.
 
+Tres cosas que S9 dejó fijadas [verificado en S9]:
+
+- **La ventana se crea en el código.** `on_navigation` no se puede poner desde `tauri.conf.json`: la
+  ventana lleva `"create": false` y se crea en `setup` con `WebviewWindowBuilder::from_config`. Lleva
+  también `on_new_window`, que lo deniega todo (`Deny`).
+- **Nunca `opener:default`**, que permite cualquier `http`, `https`, `mailto` y `tel` y enseñar archivos
+  en el Explorador. Solo `opener:allow-open-url` con su lista. El *plugin* compara el texto tal cual con
+  un patrón, así que la interfaz manda la dirección normalizada (`new URL(href).href`):
+  `https://rustup.rs`, sin la barra final, no encajaría.
+- **La publicación borra `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS`** en la primera línea de `main`: con
+  esa variable, cualquiera abriría el puerto de depuración de la app (6.10.8).
+
 | Comando | Qué hace |
 |---|---|
-| `estado_taller` | Busca Rust **sin depender del PATH heredado** (un programa de Windows se queda con el PATH que tenía al arrancar): primero en `%CARGO_HOME%\bin` o `%USERPROFILE%\.cargo\bin`, después en el PATH de usuario leído del registro (`HKCU\Environment`). Resuelve la ruta real con `rustup which rustc` (o `rustc --print sysroot`) y desde ahí llama a ese `rustc.exe` directamente, sin el proxy de `rustup`. Comprueba `rustc --version` (exige 1.85 o posterior por la edición 2024) y el objetivo con `--print target-libdir --target wasm32-wasip1` |
+| `estado_taller` | Busca Rust **sin depender del PATH heredado** (un programa de Windows se queda con el PATH que tenía al arrancar): primero en `%CARGO_HOME%\bin` o `%USERPROFILE%\.cargo\bin`, después en el PATH de usuario leído del registro (`HKCU\Environment`). Resuelve la ruta real con `rustup which rustc` (o `rustc --print sysroot`) y desde ahí llama a ese `rustc.exe` directamente, sin el proxy de `rustup`. Comprueba `rustc --version` (exige 1.85 o posterior por la edición 2024) y el objetivo con `--print target-libdir --target wasm32-wasip1`. `rustup which rustc` depende de la carpeta de trabajo: desde el repositorio elige la 1.100.0 de `rust-toolchain.toml`; desde el menú Inicio, la versión por defecto del jugador, que es lo correcto [verificado en S9] |
 | `preparar_taller` | Solo tras pulsar «Preparar el taller» y confirmar: `rustup target add wasm32-wasip1` con su salida en vivo |
 | `comprobar_codigo` | `rustc --emit=metadata`: tipos y préstamos sin generar código, para avisar mientras se escribe. Usa **el mismo prefiltro, el mismo entorno, la misma carpeta temporal (con `--out-dir` dentro de ella) y el mismo Job Object** que `probar_reto`, porque las macros se expanden igual. Solo puede haber un `rustc` vivo por ventana: el nuevo cierra al anterior |
-| `probar_reto` | El recorrido del diagrama |
+| `probar_reto` | El recorrido del diagrama. Falta que acepte los archivos de `[[archivo]]` y que el tipo TypeScript de `Diagnostico` lleve `archivo` (ES03) |
+| `probar_pruebas_propias`, `probar_programa`, `jugar_atraco` | Por añadir en ES03 [detectado en S10]: las pruebas `#[test]` del jugador (La Maqueta, `PF2` y `J15`); un programa completo con sus capacidades y sus archivos (`PF5`); y la fase 6 del Banco (`PF6`) |
 | `guardar_partida`, `cargar_partida`, `exportar_partida`, `importar_partida` | Persistencia (6.5.7) |
 | `datos_uso_enviar` [usuario U04] | Solo en la compilación de publicación con la *feature* `datos-uso` y si la partida comparte (desde H2, ES07): valida el lote con `datos-uso` y lo envía con un `POST` a una dirección fija en el código, que la interfaz no puede elegir. La CSP de la ventana no cambia (6.11.6) |
 
@@ -19391,14 +19581,22 @@ prueba ejecuta el módulo con su entrada y sus argumentos y compara la salida co
 libtest de Rust 1.100.0 (`library/test/src/lib.rs`, regla `ignore_because_no_process_support`),
 cualquier objetivo `target_family = "wasm"` que no sea emscripten marca como **ignoradas** las
 pruebas con `should_panic`, así que una prueba correcta del jugador saldría «ignorada» y no cazaría
-ninguna chapuza. En su lugar, el taller lee con `syn` las funciones `#[test]` y su
+ninguna chapuza [verificado en S10]. En su lugar, el taller lee con `syn` las funciones `#[test]` y su
 `should_panic(expected = "...")`, genera un `main` que elige la prueba por número (igual que el arnés
 de `J06`) y ejecuta cada prueba en su propia instancia. Una prueba `should_panic` pasa si la
 instancia acaba en trampa y la salida de error trae un mensaje de pánico que contiene `expected`; si
 no lo contiene, el taller enseña la traducción de `panic did not contain expected string`. El arnés
 distingue tres casos: pánico esperado, pánico con otro mensaje y ausencia de pánico. Para el jefe
 de los impostores (`J15`), las pruebas del jugador deben pasar con la implementación buena y
-fallar con cada impostor [spike S10].
+fallar con cada impostor.
+
+**Cómo se hace sin mover ninguna línea** [verificado en S10]: los atributos `#[test]` y
+`#[should_panic]` se borran con espacios; antes de la llave de cierre de cada módulo se ponen funciones
+puente hacia sus pruebas; el `main` del jugador pasa a llamarse `_ain`, y se compila con `--cfg test`
+(no con `--test`, que trae libtest). Límites de esta versión: no busca pruebas en archivos aparte (`mod
+tests;`) ni dentro de funciones, y una prueba que llame a `main()` no compila. Al comparar textos con
+libtest, cuidado: desde hace poco añade **dónde** está la prueba que no entró en pánico (`test did not
+panic as expected at src\lib.rs:10:8`).
 
 ### 6.10.5 Compilación, ejecución y límites
 
@@ -19409,59 +19607,93 @@ rustc --edition 2024 --crate-name golpe --crate-type bin
       src/main.rs -o golpe.wasm
 ```
 
-Los argumentos los pone el *backend*, nunca la interfaz. Límites del canon (d.17), que se calibran
-en S2:
+Los argumentos los pone el *backend*, nunca la interfaz. Límites del canon (d.17), calibrados en S2:
 
-| Fase | Medida | Valor inicial |
+| Fase | Medida | Valor |
 |---|---|---|
-| Antes de compilar | Tamaño máximo del código | 16 KB y 400 líneas en total; hasta 6 archivos si el reto los admite |
+| Antes de compilar | Tamaño máximo del código | 16 KB y 400 líneas en total (en T14, solo el código: abajo); hasta 6 archivos si el reto los admite |
 | | Prefiltro (6.10.8) | Mensaje claro, sin compilar |
-| Compilación | `rustc` directo, sin Cargo (sin dependencias ni `build.rs`), llamado por su ruta real (6.10.3); con varios archivos si el reto los declara (`[[archivo]]`) y con biblioteca y binario en dos invocaciones si hay `src/lib.rs` | Ninguno |
-| | Entorno vacío salvo `PATH`, `RUSTUP_HOME`, `CARGO_HOME`, `RUSTUP_TOOLCHAIN` y `RUSTUP_AUTO_INSTALL=0` (para que `rustup` nunca intente instalar una versión en mitad de una compilación con tope de 20 s; el nombre exacto de la variable se confirma en S2); trabajo en la carpeta temporal | Ninguno |
+| Compilación | `rustc` directo, sin Cargo (sin dependencias ni `build.rs`), llamado por su ruta real (6.10.3); con varios archivos si el reto los declara (`[[archivo]]`) y con biblioteca (que se llama `golpe`, como el binario) y binario en dos invocaciones si hay `src/lib.rs` | El tope de 20 s cuenta para las dos invocaciones juntas [verificado en S10] |
+| | Entorno vacío salvo `PATH`, `RUSTUP_HOME`, `CARGO_HOME`, `RUSTUP_TOOLCHAIN` y `RUSTUP_AUTO_INSTALL=0` (para que `rustup` nunca intente instalar una versión en mitad de una compilación con tope de 20 s; nombre de la variable [verificado en S2]); trabajo en la carpeta temporal | Ninguno |
 | | Job Object de Windows: memoria, procesos activos, matar al cerrar | 1 GB; **≤ 8 procesos**; 20 s de reloj |
 | Ejecución | wasmtime sin carpetas abiertas, sin red, sin variables de entorno | Ninguno |
-| | Combustible e interrupción por época | ≈ 2 a 5 s por prueba (2000 ms por defecto) |
+| | Combustible e interrupción por época | ≈ 2 a 5 s por prueba (2000 ms por defecto; el bucle infinito se corta a los 1,82 s [medido en S2]) |
 | | Memoria lineal | 64 MB |
 | | Salida estándar y de error a tuberías en memoria con tope | 64 KB |
 | | Azar y relojes de WASI fijados | Un `HashMap` se recorre siempre igual; una prueba no falla «a veces» |
 
 **Cómo se ejecuta cada prueba** (`crates/taller/src/ejecutar.rs`): el `Engine` de wasmtime se crea
-una vez con combustible e interrupción por época activados (un hilo avanza la época cada 100 ms);
+una vez con combustible e interrupción por época activados (un hilo avanza la época cada 20 ms);
 el `Module` se compila una vez; por cada prueba se crea un `Store` nuevo con un contexto WASI que
 solo tiene entrada y salidas en tuberías de memoria (`MemoryInputPipe`, `MemoryOutputPipe` de 64 KB)
 y el número de prueba como argumento, sin variables de entorno, sin carpetas abiertas y sin red, y
-con `StoreLimits` de 64 MB y una sola instancia. Los nombres de esas piezas están comprobados en la
-documentación de wasmtime-wasi 51.0.1; S2 confirma que son los mismos en la LTS 48, que es la que
-se usa (6.3.1), y los de combustible y época.
+con `StoreLimits` de 64 MB y una sola instancia.
+
+**Los nombres en la LTS 48** [verificado en S2], que es la que se usa (6.3.1):
+
+| Pieza | Nombre |
+|---|---|
+| Combustible | `Config::consume_fuel` y `Store::set_fuel` |
+| Época | `Config::epoch_interruption`, `Store::set_epoch_deadline`, `Store::epoch_deadline_callback` y `Engine::increment_epoch` |
+| Tuberías | `wasmtime_wasi::p2::pipe::{MemoryInputPipe, MemoryOutputPipe}` |
+| Límites | `StoreLimitsBuilder` |
+| Contexto WASI p1 | `WasiCtxBuilder::build_p1` y `wasmtime_wasi::p1::add_to_linker_sync` |
+| Cómo acabó la instancia | `Trap::{StackOverflow, Interrupt, OutOfFuel}` e `I32Exit` |
+
+**El tiempo se mira en el reloj, no contando épocas** [medido en S2]. Contando 20 épocas de 100 ms, el
+corte llegaba a los 2,13 s, y con 19, a los 1,88 s en el equipo de desarrollo pero a los 2,02 s en la
+CI: en un equipo cargado, el hilo que avanza la época se despierta tarde. Por eso, en cada aviso, un
+`epoch_deadline_callback` compara el tiempo real con 1,8 s y decide si interrumpe o sigue
+(`UpdateDeadline::Interrupt` o `Continue(1)`).
+
+**La falta de memoria se reconoce por el mensaje de Rust** («memory allocation of N bytes failed»), no
+por el tipo de error de wasmtime [verificado en S2].
 
 **Por qué así:**
 
 - **`wasm32-wasip1` y no un `.exe`:** aislamiento real (el programa no puede tocar archivos ni red
   aunque lo intente) y no hace falta el enlazador de MSVC, porque los *targets* WASM enlazan con
-  `rust-lld`, que viene con `rustup` [verificado: está en la *toolchain* del usuario]. Que compile
-  en un Windows **sin** Build Tools se prueba en S2, porque el equipo de desarrollo sí las tiene.
+  `rust-lld`, que viene con `rustup` [verificado: está en la *toolchain* del usuario]. Compila
+  también en un Windows **sin** Build Tools [verificado en S2, en Windows Sandbox].
 - **Hasta 8 procesos, no 1:** `rustc` lanza el enlazador como proceso hijo; con un límite de un
-  proceso fallarían todas las compilaciones.
+  proceso fallarían todas las compilaciones. `rustc` entra en el Job Object justo después de lanzarlo,
+  cuando todavía no ha lanzado el enlazador; para cerrarlo del todo habría que crearlo suspendido
+  (pendiente, TA01).
 - **La versión de Rust del jugador puede no ser la 1.100.** El taller juzga por **pruebas** (pasa o
   no pasa), no por el texto de los mensajes, así que es robusto. Si es anterior a la 1.85, pide
   `rustup update`.
 - **wasmtime o wasmi:** se empieza con wasmtime 48, la versión con soporte largo (el *sandbox* es su
-  producto principal y está muy auditado; 6.3.1 explica por qué la LTS). Si S2 mide que el **programa** del instalador pasa de 25 MB, se cambia a wasmi 2.0.6,
-  un intérprete pequeño también con combustible (K71).
+  producto principal y está muy auditado; 6.3.1 explica por qué la LTS). Si el **programa** del instalador pasa de 25 MB, se cambia a wasmi 2.0.6,
+  un intérprete pequeño también con combustible (K71). Hoy cabe con poco margen: unos 23,7 MB, de los
+  que `syn` con `full` pone unos 2,1 [medido en S10]. Antes de cambiar de intérprete, buscar las
+  `#[test]` con las fichas de `rustc_lexer`, que ya es dependencia, ahorraría esos 2 MB.
 - **Salida demasiado larga:** cuando el programa escribe más de la capacidad de la tubería, la
-  escritura da error y el `println!` del jugador entra en pánico [verificado en el código fuente de
-  wasmtime-wasi 51.0.1; se vuelve a comprobar en la 48 en S2]. El taller lo distingue mirando si la
-  salida llegó al tope y lo cuenta como «salida demasiado larga», no como un fallo de su código.
+  escritura falla y la instancia termina con error, **sin** ningún `panic!` [verificado en S2 con
+  wasmtime-wasi 48]. El taller lo distingue mirando si la salida llegó al tope de 64 KB y lo cuenta
+  como «salida demasiado larga», no como un fallo de su código.
+- **Ejecutables auxiliares:** cualquiera que se reparta enlaza el CRT estático (`-C
+  target-feature=+crt-static`), porque un Windows limpio no trae `VCRUNTIME140.dll`. La app de Tauri ya
+  lo hace [verificado en S2].
+- **Barras en los mensajes:** en Windows, `rustc` dice `--> src\banda.rs:6:27` en los módulos. El campo
+  `archivo` va normalizado, y el Escribano normaliza también el texto [verificado en S10].
 - **Las etapas con `rand` (encargos T14).** Con «`rustc` directo, sin Cargo» no hay forma de enlazar
   `rand`, y con Cargo tampoco sin Build Tools: el árbol real del clásico es `rand 0.9.5`, con
   `rand_chacha`, `ppv-lite86`, `zerocopy 0.8.66`, `rand_core` y `getrandom 0.3.4`, y `zerocopy` y
   `getrandom` tienen `build.rs`, que se compila para el propio Windows y necesita el enlazador de
   MSVC; además harían falta las fuentes sin red, y una biblioteca precompilada no sirve porque el
   Rust del jugador puede no ser la 1.100. Por eso **la copia de la etapa que recibe el jugador
-  cambia `rand` por un módulo `azar` de unas 20 líneas incluido en la plantilla**: un generador
-  *xorshift* con las mismas llamadas que usa la etapa, que toma la semilla del número de prueba.
+  cambia `rand` por un módulo `azar` de unas 55 líneas [medido en S10] incluido en la plantilla**: un
+  generador *xorshift* con las mismas llamadas que usa la etapa, que toma la semilla del número de
+  prueba. Trae las dos formas de rango (`a..=b` y `0..n`) y los *traits* `Rng` y `seq::SliceRandom`,
+  para que las líneas `use` sigan iguales; dentro de un módulo (etapa 09) se escribe `crate::azar::`.
   Una nota del reto explica por qué. Así T14 compila sin red ni Build Tools y da resultados
-  deterministas en las pruebas **[canon K82]**.
+  deterministas en las pruebas **[canon K82]**. Las diez etapas con `rand` (05 a 14) compilan así, en
+  0,3 s cada una [medido en S10].
+- **En los encargos T14, el límite cuenta solo el código** [usuario rev. 1.7]. Con sus comentarios, las etapas
+  09 a 14 ocupan de 17 a 21 KB y de 510 a 626 líneas [medido en S10], y el canon (d.17) fija 16 KB y 400
+  líneas. Sin contar los comentarios de línea, las líneas vacías ni el módulo `azar`, entran las seis: la
+  mayor, la 14, queda en 363 líneas y unos 12 KB [medido el 21-12-2026]. Los demás retos cuentan todo, como
+  hasta ahora. El archivo entero necesita además un tope técnico, que fija TA04 [propuesta].
 
 ### 6.10.6 Lo que ve el jugador
 
@@ -19539,6 +19771,7 @@ de desconocidos en un servidor.** El código real solo se compila en el equipo d
 | Equipo del jugador | Código que intenta leer archivos al compilar o al ejecutarse | Baja (es su propio código) | Prefiltro, `rustc` con entorno vacío y ejecución WASM sin carpetas ni red. Aunque se colara algo, solo se vería en su propia pantalla |
 | Equipo del jugador | Contenido malicioso en un arnés | Muy baja | El contenido viene dentro del instalador firmado; **no hay distritos de la comunidad en la 1.0** |
 | Equipo del jugador | Que la interfaz lance procesos o salga de la app | Baja | Sin *plugins* `shell` ni `fs`; solo los comandos de 6.10.3; argumentos fijados por el *backend*; CSP estricta (6.11.1); nunca se cargan URL remotas en la ventana: `on_navigation` bloquea cualquier navegación fuera del origen de la app y los enlaces externos se abren en el navegador del sistema con `tauri-plugin-opener`, limitado a las direcciones de 6.10.3 |
+| Equipo del jugador | Otro programa local que maneje la ventana y sus comandos por el puerto de depuración de WebView2 | Baja | WebView2 lee `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` del entorno y la pone por encima de los argumentos de la app: sin tocar nada, la publicación abría el puerto [medido en S9]. La app la borra en la primera línea de `main` (solo en publicación) y `comprobar-puerto-publicacion.mjs` lo comprueba sobre el ejecutable que se empaqueta (6.11.4). Quedan sin tocar `WEBVIEW2_BROWSER_EXECUTABLE_FOLDER`, `WEBVIEW2_USER_DATA_FOLDER` y las políticas del registro [sin verificar si alguna abre algo parecido]: quien puede cambiarlas ya controla la cuenta del jugador |
 | Actualizaciones | Instalador falsificado | Baja | `tauri-plugin-updater` con firma propia (clave privada como secreto de GitHub) y SHA-256 publicado en cada versión |
 | Partida | Pérdida o corrupción | Media | Validación en Rust, escritura atómica, copias rotativas, exportación |
 | Privacidad | Datos personales | Baja | Sin cuentas (K79) y la partida solo en el equipo. Los datos de uso [usuario U04] vienen apagados y solo salen tras pulsar «Compartir datos de uso», desde los 16 años: sin texto libre y sin identificadores persistentes; el proyecto no guarda la IP (Cloudflare la ve al llevar la conexión y su regla contra abusos la enseña en el panel si bloquea una petición); son seudónimos (un número de sesión al azar) y se tratan como datos personales; la persona ve, descarga y borra lo enviado (6.11.6, 4.11.8). Fuera de eso, sin red salvo descargar el juego y, si lo permites, buscar actualizaciones; el único envío a terceros es el botón explícito del Playground (Cloudflare, que aloja la web y los datos de uso, actúa como encargado). El comprobador de actualizaciones conecta con GitHub: Ajustes, sección Información, ofrece «Buscar actualizaciones al abrir: Sí / No» (por defecto No; siempre queda «Buscar ahora»). La CSP (6.11.1) impide técnicamente las peticiones a otros orígenes; los datos de uso van al mismo origen (`/datos/`) |
@@ -19557,7 +19790,7 @@ esté a medio escribir; `syn` solo se usa para comprobaciones de estructura (¿h
 | **Cualquier atributo que no esté en la lista blanca**: `derive`, `allow`, `warn`, `deny`, `test`, `cfg(test)`, `should_panic`, `ignore`, `must_use`, `inline` y `doc` sin `include`. `cfg_attr` incluido | Una lista negra (`#[path]`, `#[link]`, `#[no_mangle]`...) no cubre los atributos que genera `cfg_attr(...)` ni atributos estables que leen archivos, como `debugger_visualizer`, y cada versión de Rust puede añadir más. Hoy no hay un agujero práctico (la edición 2024 exige `unsafe(...)` en `no_mangle`, `export_name` y `link_section`), pero la lista blanca no depende de eso |
 | `mod nombre;` sin cuerpo, **salvo** que `nombre.rs` sea uno de los archivos del jugador que admite el reto (`[[archivo]]`, como en `J10`) | Buscaría un archivo en disco fuera de la carpeta del reto |
 | Atributos internos `#![...]` salvo `#![allow(...)]` | `no_std`, `recursion_limit`, `crate_type`... |
-| Más de 16 KB o de 400 líneas | Límite del canon |
+| Más de 16 KB o de 400 líneas (en T14, contando solo el código, 6.10.5) | Límite del canon |
 
 **Capacidades del proyecto final.** La fase 5 del Banco Central («El chivato») lee un archivo y una
 variable de entorno. Es la única excepción y se declara en el reto:
@@ -19572,9 +19805,11 @@ entorno = { IGNORAR_MAYUSCULAS = "1" }
 ```
 
 El taller crea una carpeta temporal **nueva** con solo esos archivos (copiados del contenido del
-juego, nunca del disco del jugador), la abre en WASI **de solo lectura** y pasa solo esas variables.
-La fase 6 («el juego juega con tu cerradura») es un módulo WASM con entrada y salida por tuberías,
-sin procesos externos (K43) [spike S10].
+juego, nunca del disco del jugador), la abre en WASI **de solo lectura** (`preopened_dir(carpeta, ".",
+FsPerms::ReadOnly)` en wasmtime-wasi 48), pasa solo esas variables y la borra al terminar [verificado
+en S10]. La fase 6 («el juego juega con tu cerradura») es un módulo WASM con entrada y salida por
+tuberías, sin procesos externos (K43): como el protocolo no guarda estado, basta **una instancia por
+atraco**, con todos los turnos de una vez [verificado en S10] [usuario rev. 1.7] (2.8).
 
 **Pruebas del trabajo `taller-windows` de la CI:**
 
@@ -19656,8 +19891,23 @@ S7 hasta el día de publicar):
 necesitan HTTPS (CSP, *service worker*, Safari en un móvil real) encienden las URL de versión, suben
 una compilación `desarrollo` con un alias difícil de adivinar, se hacen sin participantes y las
 apagan al terminar (regla 4 de «Las versiones internas antes del MVP», 6.11.5). Sin Cloudflare
-Access, ya no hace falta desplegar antes una página vacía. Cómo se encienden y se apagan (ajuste del
-panel o un despliegue con `preview_urls: true`) está [sin verificar]: lo comprueba S7.
+Access, ya no hace falta desplegar antes una página vacía.
+
+**Cómo se encienden y se apagan** [verificado en S7]:
+
+- `wrangler versions upload` no cambia el ajuste. Lo cambia `wrangler triggers deploy` con
+  `preview_urls` explícito, y con esta configuración no toca nada más. Wrangler 4.173.1 lo marca como
+  experimental. Basta el *token* de solo **Workers Scripts: Edit**.
+- Al encender se encienden **todos** los alias guardados (hasta 1000), no solo el de la prueba: una
+  razón más para el sufijo difícil de adivinar.
+- **Paso previo: el subdominio `workers.dev` de la cuenta.** Las URL de versión lo necesitan aunque el
+  Worker tenga `workers_dev: false`. Cloudflare lo crea al abrir *Workers & Pages* por primera vez y le
+  pone el nombre del correo, que saldría en todas las direcciones de prueba; se cambió a
+  `revientacajas` (*Workers & Pages > Account details > Subdomain*). Cambiarlo otra vez rompe al momento
+  las direcciones anteriores, y el certificado del nuevo tarda unos minutos.
+- **El primer despliegue** lo hizo `web-vista-previa.yml`, en el entorno `vista-previa`, con un
+  `wrangler deploy` de la compilación de publicación. Así no depende de si `versions upload` puede
+  crear el Worker, que sigue [sin verificar].
 
 Día del cambio (PR (a) de la fase 3 de 6.11.5):
 
@@ -19687,7 +19937,7 @@ una vuelta atrás) nadie se queda con la página vieja. Por eso `_headers` no fi
 ```text
 # app/static/_headers
 /*
-  Content-Security-Policy: default-src 'self'; connect-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' <hashes>; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
@@ -19702,6 +19952,9 @@ una vuelta atrás) nadie se queda con la página vieja. Por eso `_headers` no fi
 /arte/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
+/arte/:carpeta/manifiesto.json
+  ! Cache-Control
+  Cache-Control: no-cache
 /audio/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
@@ -19709,20 +19962,33 @@ una vuelta atrás) nadie se queda con la página vieja. Por eso `_headers` no fi
 
 El `! Cache-Control` quita la cabecera antes de volver a ponerla: en Workers, si dos reglas aplican
 la misma cabecera, los valores se unen con una coma y el navegador recibe directivas
-contradictorias [verificado en la documentación de Cloudflare].
+contradictorias [verificado en la documentación de Cloudflare]. Los `manifiesto.json` no llevan
+*hash*: con la regla de `/arte/*` se quedarían un año en la caché, así que tienen la suya con
+`no-cache` [verificado en S7]. Lo mismo vale para los manifiestos de cada parada y del audio.
+
+**Un archivo que no existe responde 200, no 404.** El respaldo de la SPA devuelve `index.html` para
+cualquier ruta que falte (una imagen, un JSON), también en peticiones que no son navegaciones
+[verificado en S7 con `wrangler dev`; en Cloudflare, sin verificar]. Por eso el *service worker* no
+guarda HTML con el nombre de otro archivo y la web mira el `content-type` antes de leer un JSON.
 
 **CSP de scripts.** SvelteKit arranca con un script en línea, así que la parte de scripts la genera
 SvelteKit con *hashes* en una etiqueta `<meta>`
 (`csp: { mode: "hash", directives: { "script-src": ["self", "wasm-unsafe-eval"], "style-src":
 ["self", "unsafe-inline"] } }`); la cabecera añade lo que una `<meta>` no puede expresar
-(`frame-ancestors`) y cierra todo lo demás: `default-src 'self'` y `connect-src 'self'` impiden
+(`frame-ancestors`) y cierra todo lo demás. **El navegador aplica la cabecera y la `<meta>` a la vez**:
+sin `script-src` en la cabecera, `default-src 'self'` bloquearía el script de arranque de SvelteKit,
+WebAssembly y los estilos en línea. Por eso la cabecera repite `script-src` y `style-src`, con los
+mismos *hashes*. Como cambian en cada compilación, los pone `scripts/sellar-cabeceras.mjs` dentro de
+`npm run build`; una compilación sin sellar no arranca, y `comprobar-artefacto.sh` la para antes de
+subirla [verificado en S7]. Con esas dos piezas, `default-src 'self'` y `connect-src 'self'` impiden
 técnicamente que una dependencia o un contenido inyectado haga peticiones a terceros. Así la
 promesa de privacidad [usuario U04] («ningún otro origen; solo el mismo origen, y `/datos/` solo si
 compartes datos de uso», 6.11.6) la garantiza la CSP y no solo la disciplina. Los datos de uso no la
 cambian: `/datos/` es del mismo origen, `connect-src 'self'` sigue igual y este `_headers` tampoco
 cambia (las respuestas de `/datos/` llevan las cabeceras que pone el Worker de datos).
-`'wasm-unsafe-eval'` es lo mínimo que necesita WebAssembly; los estilos en línea se aceptan porque
-CodeMirror y las transiciones los inyectan (riesgo bajo frente a scripts). Cero errores de CSP en la
+`'wasm-unsafe-eval'` es lo mínimo que necesita WebAssembly, en la web y en Tauri [verificado en S1]; los estilos en línea se aceptan porque
+CodeMirror y las transiciones los inyectan (riesgo bajo frente a scripts). El editor ya no necesita
+`img-src data:` (6.5.9) [verificado en S4]. Cero errores de CSP en la
 consola y **cero peticiones a otros orígenes** durante el recorrido de Playwright son criterios de
 S7; con la opción de datos de uso apagada, además, cero peticiones a `/datos/` (A17). El escritorio
 lleva la misma política en `tauri.conf.json`, con `ipc:` y `http://ipc.localhost` añadidos a
@@ -19730,7 +19996,19 @@ lleva la misma política en `tauri.conf.json`, con `ipc:` y `http://ipc.localhos
 
 **Service worker** (el de SvelteKit, sin Workbox). Llega en H2 (AP19), con una versión que se retira
 sola (se da de baja y borra sus cachés) por si hiciera falta volver atrás o un *service worker*
-saliera roto [propuesta, usuario U05]:
+saliera roto [propuesta, usuario U05]. Cómo quedó en S7 [verificado en S7]:
+
+- **El código ya está dentro, apagado.** Lo enciende la bandera `VITE_SERVICE_WORKER=si` (hoy, solo en
+  la compilación `desarrollo`). La de publicación va sin ella y, al cargar, da de baja cualquier
+  *service worker* del origen: la «versión que se retira sola» vive en la página, no en el *service
+  worker*, y funciona porque las páginas van siempre red primero. AP19 solo tiene que poner la bandera
+  en `web.yml`.
+- **SvelteKit 3 lo cambió de sitio:** `src/service-worker/index.ts`, con su propio `tsconfig.json`
+  (`$app/tsconfig/service-worker`), y los módulos son `$app/manifest` (`immutable`, `assets`), `$app/env`
+  (`version`) y `$app/service-worker` (`self`), no `$service-worker`. `svelte-check` no lo mira: `npm
+  run check` añade `tsc -p src/service-worker`.
+
+Qué hace con cada recurso:
 
 | Recurso | Estrategia |
 |---|---|
@@ -19787,12 +20065,13 @@ Tuerto (`/clasico`) reproduce el clásico con `nucleo::clasico` y enlaza a la te
 |---|---|
 | Formato | Instalador **NSIS** (`Revientacajas_x.y.z_x64-setup.exe`) «solo para este usuario», sin permisos de administrador. MSI no en la 1.0 |
 | WebView2 | `downloadBootstrapper`: Windows 10 y 11 ya lo traen; no añade peso |
-| Tamaño | **≤ 60 MB** [canon, K71]: recursos ≤ 32 MB (arte de los dos modos ≈ 6 MB, solo 2x, y audio Opus ≈ 21 MB) y programa ≤ 25 MB (Tauri, wasmtime, interfaz y núcleo). Si el programa se pasa, wasmi; si los recursos se pasan, se baja la tasa del audio. **Nunca hay descargas obligatorias tras instalar**: el escritorio juega sin conexión desde el primer minuto |
+| Tamaño | **≤ 60 MB** [canon, K71]: recursos ≤ 32 MB (arte de los dos modos ≈ 6 MB, solo 2x, y audio Opus ≈ 21 MB) y programa ≤ 25 MB (Tauri, wasmtime, interfaz y núcleo). Hoy, sin los recursos: ejecutable de 22,9 MB e instalador de unos 5,2 MB [medido en S9], y unos 23,7 MB con `syn` [medido en S10]; queda poco margen. Si el programa se pasa, wasmi; si los recursos se pasan, se baja la tasa del audio. **Nunca hay descargas obligatorias tras instalar**: el escritorio juega sin conexión desde el primer minuto |
 | Dónde | **GitHub Releases**, creadas como **borrador**: el usuario decide cuándo publicar. La web enlaza a la última: «Descargar para Windows (necesario para el taller)» |
 | Actualizaciones | `tauri-plugin-updater` con `latest.json` firmado. La clave privada va como secreto `TAURI_SIGNING_PRIVATE_KEY`, nunca en el repositorio |
 | Firma de código | Sin firma hasta la 1.0 [usuario U11]: SmartScreen avisará de «editor desconocido». La página de descarga lo explica con capturas y publica el SHA-256 |
 | Configuración | `identifier: "online.joseardiles.revientacajas"`, `frontendDist: "../app/build"`, `devUrl: "http://localhost:5173"`, `beforeBuildCommand: "cargo xtask web"`, la CSP de la web (6.11.1) con `ipc:` y `http://ipc.localhost` en `connect-src`, sin `withGlobalTauri` |
-| Arranque | ≤ 3 s en el equipo de referencia |
+| Nombre del ejecutable | Hoy se instala como `escritorio.exe` [verificado en S9]. Se fija `mainBinaryName` antes de la primera versión publicada (ES04): cambiarlo después obliga al instalador a limpiar el antiguo |
+| Arranque | ≤ 3 s en el equipo de referencia; el núcleo está listo unos 400 ms después de lanzar el proceso [medido en S9] |
 | Otras plataformas | macOS y Linux fuera de la 1.0: Tauri lo permite, pero falta probar el equivalente del Job Object |
 
 ### 6.11.4 CI/CD con GitHub Actions
@@ -19804,13 +20083,13 @@ entorno `produccion` de GitHub exige su aprobación. Los cambios se fusionan con
 
 | Archivo | Cuándo | Trabajos |
 |---|---|---|
-| `ci.yml` | Cada *push* a `main` y cada *pull request* | `rust` (formato y clippy **solo de los crates nuevos**; `cargo build`, `cargo test` y `cargo build --examples` del juego de terminal; pruebas de `nucleo` y `memoria`; el `git diff` contra `clasico-v0.1.0`); `contenido` (6.8.7); `web` (WASM, contenido, compilación, `svelte-check`, vitest, presupuesto, `npm audit signatures`, Playwright con axe en noche, día y movimiento reducido); `taller-windows` (6.10.8, más clippy del escritorio); `flujos` (`zizmor`, que analiza los propios flujos de la CI); `sensibles` (la comprobación de archivos sensibles, abajo); `datos` [usuario U04] (el Worker de datos compilado a `wasm32-unknown-unknown`, sus pruebas con D1 local, Playwright con la opción de datos de uso apagada y encendida, y la comparación de lo capturado con P38; 6.11.6) |
-| `escritorio-pr.yml` | En las PR que tocan `escritorio/`, `crates/` o la frontera de `app/`, y una vez por semana | `cargo tauri build --debug --no-bundle` en Windows, para que un cambio del núcleo no rompa la app sin que nadie lo vea hasta el día de publicar |
-| `web.yml` | A mano o con una etiqueta `web-v*` | Dos trabajos [usuario U05]: `compilar` (como `ci.yml`, sin secretos; sube `app/build` como artefacto) y `desplegar` (entorno `produccion`, con tu aprobación: descarga el artefacto y ejecuta `wrangler deploy`). Lleva la bandera de los datos de uso (`PUBLIC_DATOS_USO=si`) solo desde que el Worker de datos (WE06) está desplegado y la `v0.1.0` sale con la opción (regla de 7.4.4); hasta entonces, vacía. El destino real no se compila: lo decide la web al cargar, y solo es real en el dominio principal (6.11.6) [usuario U04] |
+| `ci.yml` | Cada *push* a `main` y cada *pull request* | `rust` (formato y clippy **solo de los crates nuevos**; `cargo build`, `cargo test` y `cargo build --examples` del juego de terminal; pruebas de `nucleo` y `memoria`; el `git diff` contra `clasico-v0.1.0`); `contenido` (6.8.7); `web` (WASM, contenido, compilación, `svelte-check`, vitest, presupuesto, `npm audit signatures`, Playwright con axe en noche, día y movimiento reducido); `taller-windows` (6.10.8, más clippy del escritorio); `flujos` (`zizmor`, que analiza los propios flujos de la CI); `sensibles` (la comprobación de archivos sensibles, abajo); `datos` [usuario U04] (el Worker de datos compilado a `wasm32-unknown-unknown`, sus pruebas con D1 local y las nativas de su SQL, Playwright con la opción de datos de uso apagada y encendida, y la comparación de lo capturado con P38; 6.11.6). Al cerrar H0 faltan `flujos` y `sensibles`, y las acciones de `ci.yml` van todavía por versión (`@v4`) y no por SHA: CI05 |
+| `escritorio-pr.yml` | En las PR que tocan `escritorio/`, `crates/` o la frontera de `app/`, y una vez por semana | `cargo tauri build --debug --no-bundle` en Windows, para que un cambio del núcleo no rompa la app sin que nadie lo vea hasta el día de publicar. De momento lo hace, con las pruebas de humo por CDP (7.6.1), un trabajo de `ci.yml` en cada PR [verificado en S9] |
+| `web.yml` | A mano o con una etiqueta `web-v*` | Dos trabajos [usuario U05]: `compilar` (como `ci.yml`, sin secretos; sube `app/build` como artefacto) y `desplegar` (entorno `produccion`, con tu aprobación: descarga el artefacto y ejecuta `wrangler deploy`). Sin cachés de Rust ni de npm: en un flujo que publica, `zizmor` las marca como envenenamiento de caché, así que compila más despacio que la CI [verificado en S7]. Lleva la bandera de los datos de uso (`PUBLIC_DATOS_USO=si`) solo desde que el Worker de datos (WE06) está desplegado y la `v0.1.0` sale con la opción (regla de 7.4.4); hasta entonces, vacía. El destino real no se compila: lo decide la web al cargar, y solo es real en el dominio principal (6.11.6) [usuario U04] |
 | `web-vista-previa.yml` [usuario U05] | Solo a mano, siempre **desde `main`** (nunca en `pull_request` ni desde un *fork*) | Compila sin secretos (`publicacion` o `desarrollo`; para una PR, la cabeza de esa PR) y deja el artefacto para descargarlo y probarlo en local; solo para una prueba técnica sin personas, sube una URL de versión con alias (`pr-N`, `candidata`) con `wrangler versions upload --preview-alias`, en el entorno `vista-previa` y con tu aprobación [usuario FP14]; el trabajo con el *token* solo toma de la PR el artefacto `app/build` (6.11.5). La candidata es la misma compilación que se publicará: fuera del dominio principal la web usa el destino simulado y nada sale del equipo [usuario U04] |
-| `datos.yml` [usuario U04] | A mano, desde `main`, con aprobación | Despliega el Worker de datos (`deploy/cloudflare/datos/wrangler.jsonc`) y aplica las migraciones de D1 (`wrangler d1 migrations apply`) en el entorno `datos`, el único con el permiso de D1 (6.11.6). Después de cada despliegue, comprueba en el panel que la ruta `/datos/*` sigue en modo de fallo **cerrado** |
-| `escritorio.yml` | Con una etiqueta `v*` | Compila el instalador en `windows-latest` con `tauri-action` y crea la versión como borrador, con aprobación. Es la única compilación con la *feature* `datos-uso` [usuario U04] |
-| `dependabot.yml` | Mensual | Actualizaciones agrupadas por ecosistema (cargo, npm, actions), con `cooldown` de 7 días (no propone una versión hasta que lleva una semana publicada); las acciones, por SHA; wasmtime, **solo parches dentro de la LTS 48** (el salto a la LTS 60 es una tarea con fecha, 6.3.1); las mayores (Tauri 3, TypeScript 7.1), en rama aparte |
+| `datos.yml` [usuario U04] | A mano, desde `main`, con aprobación | Despliega el Worker de datos (`deploy/cloudflare/datos/wrangler.jsonc`) y aplica las migraciones de D1 (`wrangler d1 migrations apply`) en el entorno `datos`, el único con el permiso de D1 (6.11.6). Ejecuta wrangler desde `deploy/cloudflare/datos`, porque `build.cwd` es relativo a la carpeta de ejecución [verificado en S12]. Después de cada despliegue, comprueba en el panel que la ruta `/datos/*` sigue en modo de fallo **cerrado** |
+| `escritorio.yml` | Con una etiqueta `v*` | Compila el instalador en `windows-latest` con `tauri-action` y crea la versión como borrador, con aprobación. Es la única compilación con la *feature* `datos-uso` [usuario U04]. Nunca lleva la *feature* `depuracion-remota`, y antes de empaquetar pasa `comprobar-puerto-publicacion.mjs` sobre el ejecutable (6.10.8) |
+| `dependabot.yml` | Mensual | Actualizaciones agrupadas por ecosistema (cargo, npm en `app/` y en `deploy/cloudflare`, que tiene su propio `package-lock.json`, y actions), con `cooldown` de 7 días (no propone una versión hasta que lleva una semana publicada); las acciones, por SHA; wasmtime, **solo parches dentro de la LTS 48** (el salto a la LTS 60 es una tarea con fecha, 6.3.1); las mayores (Tauri 3, TypeScript 7.1), en rama aparte |
 
 ```yaml
 # .github/workflows/ci.yml (resumen; cada acción fijada por SHA, con su versión en el comentario)
@@ -19832,7 +20111,7 @@ jobs:
       - uses: Swatinem/rust-cache@<sha> # v2.9.3
       # formato y lint SOLO de los crates nuevos: src/ y examples/ están congelados
       - run: cargo fmt --check -p nucleo -p memoria -p nucleo-web -p taller -p xtask -p revientacajas-escritorio -p datos-uso
-      # el Worker de datos (paquete de servicios/datos) se comprueba en el trabajo `datos` (6.11.6)
+      # el Worker de datos (paquete servicio-datos) se comprueba en el trabajo `datos`, también en nativo (6.11.6)
       - run: cargo clippy --workspace --exclude revientacajas --exclude revientacajas-escritorio --exclude revientacajas-datos --all-targets -- -D warnings
       - run: cargo build                      # el juego de terminal compila
       - run: cargo test                       # el juego de terminal, como dice el README
@@ -20033,14 +20312,18 @@ Con eso: `ssh revientacajas-vm "sudo bash /opt/revientacajas/deploy/actualizar.s
 3. *Analytics & Logs > Traffic* de los últimos 30 días: anota las horas de menos tráfico (para la
    limpieza de la fase 4).
 4. *Workers & Pages*: anota el subdominio de `workers.dev` de la cuenta (`<cuenta>` en este
-   apartado).
+   apartado). Es `revientacajas`: Cloudflare lo crea con el nombre del correo y se cambió en S7 (6.11.1)
+   [verificado en S7].
 5. **Access: no se usa.** Respondido el 18-12-2026 [usuario FP14]: no registras ningún método de
    pago en Zero Trust. Las versiones internas se prueban solo en local y tus sesiones de prueba se
    juegan en tu equipo (reglas de «Las versiones internas antes del MVP», al final de este apartado).
 6. **Funciones de la zona que tocan al HTML** [usuario U05]. Al pasar de `workers.dev` a
    `joseardiles.online`, el juego queda bajo los ajustes de la zona. Anota el estado de **Bot Fight
    Mode** (*Security > Bots*), **Email Address Obfuscation** (*Scrape Shield*), **Rocket Loader**,
-   **Always Online** y la inyección automática de **Web Analytics** (*Browser Insights*). Con Bot
+   **Always Online** y la inyección automática de **Web Analytics** (*Browser Insights*). Esta última
+   **estaba encendida** en las dos zonas de la cuenta sin que nadie la pidiera, y mete `beacon.min.js`
+   en el HTML: se apagó en `joseardiles.online` y en `joseloardiles.online` sigue encendida [verificado
+   en S12]. Con Bot
    Fight Mode activo, las *JavaScript detections* se encienden solas y no se pueden apagar: meten
    un `<script>` en cada página HTML, cargan `/cdn-cgi/challenge-platform/…` y ponen la *cookie*
    `cf_clearance` [verificado en la documentación de JavaScript detections]. Email Address
@@ -20239,7 +20522,7 @@ unos días antes y probado con `curl` (mientras el nombre sigue sirviendo el jue
 llama a `/datos/`) y P37 Privacidad publicada (DO07, FP15; 6.11.6). **En la zona** (tú, panel):
 **Bot Fight Mode apagado** (en el plan gratuito es un ajuste de toda la zona) y una *Configuration
 Rule* para `revientacajas.joseardiles.online` que apague Email Address Obfuscation y Rocket Loader
-(fase 0, paso 6); si quedara activa alguna *cookie* de seguridad de Cloudflare estrictamente
+(fase 0, paso 6), y comprobar que **Web Analytics sigue apagado** en la zona [S12]; si quedara activa alguna *cookie* de seguridad de Cloudflare estrictamente
 necesaria, P37 la nombra. Otra forma de frenar la ofuscación es servir el HTML con `Cache-Control:
 no-transform` [verificado: la ofuscación no se aplica con esa cabecera], pero cómo se combina en
 `_headers` con la cabecera de caché por defecto está [sin verificar]. **No hace falta hora
@@ -20550,7 +20833,7 @@ pago en Zero Trust) y las versiones internas se prueban **solo en local, en tu e
 | El trabajo de cada día, H1a «La consigna» (`v0.1.0-pre.1`), una PR que quieras jugar, la demo de la semana (7.9.7) | Tu equipo: el servidor de desarrollo (`http://localhost:5173`) o `wrangler dev` con la compilación ya hecha | `desarrollo` (con `/dev`) o `publicacion` | Nadie: se compila en tu equipo |
 | Candidata de cada versión pública (`v0.1.0`, `v0.1.1`...), también la de tu sesión de H1 | Tu equipo, con `wrangler dev` y el artefacto de la CI | `publicacion`, del mismo *commit* que llevará la etiqueta | `web-vista-previa.yml` la compila; la descargas con `gh run download` y rechazas la subida [propuesta] |
 | Pruebas técnicas sin personas que necesitan HTTPS: S7 (CSP, *service worker*, Safari en un móvil real) y, si alguna prueba lo exige, la candidata | `https://<alias>-<sufijo>-revientacajas.<cuenta>.workers.dev`, solo mientras dura la prueba | `desarrollo` (la candidata, `publicacion`) | `web-vista-previa.yml`, con tu aprobación |
-| El Worker `revientacajas` (de S7 al día del cambio) | Ninguna dirección pública (`workers_dev: false`); solo responde en el ensayo de la fase 2, por su ruta en `revientacajas-ensayo` | `publicacion` | `web.yml`, con tu aprobación |
+| El Worker `revientacajas` (de S7 al día del cambio) | Ninguna dirección pública (`workers_dev: false`); solo responde en el ensayo de la fase 2, por su ruta en `revientacajas-ensayo` | `publicacion` | El primer despliegue, `web-vista-previa.yml` (acción `crear`, entorno `vista-previa`) [verificado en S7]; los siguientes, `web.yml`. Siempre con tu aprobación |
 
 **Reglas:**
 
@@ -20573,8 +20856,9 @@ pago en Zero Trust) y las versiones internas se prueban **solo en local, en tu e
    de GitHub Actions también, así que el alias (una entrada del flujo) lo puede leer cualquiera. Por
    eso los alias llevan un sufijo difícil de adivinar, que se genera dentro del trabajo y se
    enmascara con `::add-mask::`; la salida de `wrangler` (la URL completa) no se imprime (ya no se
-   imprime en `web-vista-previa.yml`); y S7 comprueba si las URL de versión llevan
-   `X-Robots-Tag: noindex` [sin verificar]. La dirección completa la ves en el panel de Cloudflare.
+   imprime en `web-vista-previa.yml`). Cloudflare pone `X-Robots-Tag: noindex` en las URL de versión:
+   no hace falta en `_headers`, y la prueba avisa si un día no viniera [verificado en S7]. Apagadas,
+   responden 404 [verificado en S7]. La dirección completa la ves en el panel de Cloudflare.
 5. **La candidata se comprueba en local con el mismo artefacto** [propuesta]. `web-vista-previa.yml`
    la compila del *commit* que llevará la etiqueta; la descargas y la sirves con `wrangler dev`. Si
    una prueba técnica de la candidata exige HTTPS, va a una URL de versión sin participantes, que se
@@ -20730,8 +21014,10 @@ y se borran solas al cumplir 180 días. La política lo dice así.
 | `contenido` | versión o *hash* corto del índice | Versión del contenido | Cada reto lleva además su `revision` |
 | `hechos` | lista de 1 a 100 | Los hechos | Ninguno: es la carga |
 
-Límites del lote: **≤ 100 hechos y ≤ 48 KB**, para caber en el envío al cerrar la pestaña («El
-cliente», más abajo).
+Límites del lote: **≤ 100 hechos y ≤ 48 KiB** (49 152 bytes), para caber en el envío al cerrar la
+pestaña («El cliente», más abajo). Un lote de 100 hechos de ejemplo ocupa 24 574 bytes, la mitad; pero
+100 ruedas con todos los campos opcionales llenos pueden pasarse, así que el cliente parte el lote
+**por bytes**, no solo por número de hechos [medido en S12].
 
 **Campos comunes de cada hecho.**
 
@@ -20748,7 +21034,8 @@ reto son `T01` a `T14` y `montaje`. Los hechos se numeran `H01` a `H17` (dos cif
 riesgos `R01`; los hitos llevan una: `H1`) **[canon K113]**. Al final de cada título va el hito desde el que se
 envía.
 
-**H01 `inicio`**: al empezar la sesión (va en el primer lote). Desde H1.
+**H01 `inicio`**: al empezar la sesión (va en el primer lote). Desde H1. En la base se guarda solo en la
+fila de la sesión, no en `hecho` [S12].
 
 | Campo | Tipo | Por qué hace falta |
 |---|---|---|
@@ -20793,7 +21080,7 @@ desde H2). Es el hecho principal: el que calibra los retos.
 | Campo | Tipo | Por qué |
 |---|---|---|
 | `reto`, `revision` | id de reto y entero | La unidad de calibración; `revision` separa versiones de un reto (6.6.6) |
-| `tipo`, `nivel` | `T01`…`T14`, `montaje`; `N1`, `N2`, `N3`, `J` | Medianas por tipo y nivel (2.10.3) sin cruzar con el contenido |
+| `tipo_reto`, `nivel` | `T01`…`T14`, `montaje`; `N1`, `N2`, `N3`, `J` | Medianas por tipo y nivel (2.10.3) sin cruzar con el contenido. Se llama `tipo_reto` porque `tipo` ya es el nombre del hecho, y en JSON no pueden convivir [verificado en S12] |
 | `caja`, `posicion`, `total` | id de caja; rueda n de m | Curva dentro de la caja (canon d.2) |
 | `intercalada` | sí o no | Desde la parada 6 (3.3.1) |
 | `vez` | 1 a 9 (tope) | Cuántas veces ha visto esta partida este reto: el «primer intento» es `vez = 1` |
@@ -21003,16 +21290,14 @@ del dominio propio, que actúa como origen [verificado en la documentación de C
 | El mismo Worker con `run_worker_first: ["/datos/*"]` | Un solo despliegue | El Worker del juego pasa a tener código; un error en él toca el despliegue del juego; al superar la cuota gratuita, esas rutas devuelven 429 [verificado en la documentación de archivos estáticos] |
 | Un Worker en `*.workers.dev` o en otro subdominio | Separado del todo | Otro origen: hay que abrir `connect-src` en la CSP y añadir CORS; rompe la promesa de 6.11.1 |
 
-**Ruta en modo «falla cerrada».** Si una ruta falla en modo abierto, la petición sigue al origen
-[verificado en la página de límites]; aquí el origen es la web, que devolvería `index.html`. La ruta
-se configura en modo **cerrado** y, además, el cliente solo da un lote por recibido si la respuesta
-es el JSON esperado («El cliente», más abajo). El modo se cambia **en el panel, ruta a ruta**
-(*Workers Routes* de la zona, ruta `revientacajas.joseardiles.online/datos/*`, modo de fallo:
-cerrado); no se puede poner en `wrangler.jsonc` y la documentación no dice cuál es el valor por
-defecto [sin verificar en esta revisión; lo comprueba S12]. Que un despliegue de `datos.yml` que
-vuelva a crear la ruta conserve el modo está [sin verificar]: por eso se comprueba en el panel
-después de cada despliegue (S12 y `datos.yml`). El riesgo es bajo, porque el cliente descarta todo
-lo que no sea `202` con su JSON.
+**Ruta en modo «falla cerrada».** El modo de fallo de una ruta (en el panel, *Request limit failure
+mode*) solo cuenta **al agotar el límite diario** del plan gratuito, 100 000 peticiones de Workers: en
+modo abierto, la petición seguiría al origen, que aquí es la web y devolvería `index.html`. **No protege
+de un Worker que falla.** Para eso está el cliente, que solo da un lote por recibido si la respuesta es
+el JSON esperado («El cliente», más abajo). La ruta que crea `wrangler deploy` ya viene en modo cerrado
+(«Fail closed») [verificado en S12]. Que un despliegue nuevo lo conserve está [sin verificar: solo hubo
+uno]: por eso se comprueba en el panel (*Workers Routes* de la zona) después de cada despliegue. No se
+puede poner en `wrangler.jsonc`.
 
 **La ruta `/datos/` queda reservada:** ninguna pantalla puede usarla (canon b.8). El *service
 worker* la ignora.
@@ -21071,7 +21356,7 @@ CREATE TABLE sesion (
   contenido      TEXT    NOT NULL,
   inicio         TEXT,                 -- JSON del hecho «inicio»
   lotes          INTEGER NOT NULL DEFAULT 0
-);
+) WITHOUT ROWID;                       -- sin esto, D1 cuenta 2 filas escritas por sesión, y no 1 [medido en S12]
 
 CREATE TABLE hecho (
   dia    TEXT    NOT NULL,             -- el de su sesión: el borrado por fecha recorre solo lo viejo
@@ -21099,10 +21384,15 @@ CREATE TABLE hecho (
   cada sesión («El Worker de datos», más abajo); y el informe de hito se hace sobre la exportación
   local, a una hora sin juego, porque una exportación en curso bloquea las demás peticiones a la
   base [verificado en la documentación de importar y exportar de D1].
+- **La tabla `sesion` sí se recorre entera** en el borrado diario, porque su clave es `id` y no `dia`:
+  con 50 sesiones al día son ≈ 9000 filas leídas por día. Es poco; si creciera, un índice por `dia`
+  costaría una escritura más por sesión [S12].
 - **Reintentos sin duplicados:** `INSERT OR IGNORE` sobre la clave `(dia, sesion, n)`.
-- **Inserciones en bloque:** 7 parámetros por hecho y un máximo de 100 por consulta [verificado]
-  dan 14 hechos por consulta; un lote de 100 hechos son 8 consultas, dentro de las 50 por invocación
-  del plan gratuito [verificado; cálculo].
+- **Inserciones en bloque:** el día y la sesión van una vez por sentencia, y `n`, `t` y `tipo`, escritos
+  en ella (sus tipos solo admiten cifras o un nombre de una lista cerrada): quedan 2 parámetros por
+  hecho y **49 hechos por sentencia**, con el máximo de 100 parámetros. Un lote de 100 hechos son 3
+  sentencias de hechos (99 filas: el `inicio` va en la sesión) y 6 en total, en **2 llamadas** a D1,
+  lejos de las 50 por invocación del plan gratuito [medido en S12].
 - **Consultas sobre `datos`** con `json_extract` o `->>` [verificado: D1 admite las funciones JSON
   de SQLite]; si una consulta se repite mucho, una columna generada con índice.
 - **H2:** tabla `total_mensual` (mes, reto, revisión, tipo, nivel, recuentos por resultado, por
@@ -21113,19 +21403,19 @@ CREATE TABLE hecho (
 Lenguaje [propuesta]: **Rust**, con el *crate* `worker` (`workers-rs`) y `worker-build`, que
 Cloudflare documenta y que tiene enlace a D1 [verificado en la documentación de Rust para Workers].
 Motivo: valida con **los mismos tipos** del *crate* `datos-uso` que usa el cliente y mantiene el
-proyecto en Rust, como el resto de las reglas. Plan B si el *spike* S12 falla: Worker en TypeScript
-con un validador generado desde el esquema JSON de `datos-uso` (`schemars`, que el proyecto ya usa
-para el contenido).
+proyecto en Rust, como el resto de las reglas. **S12 lo confirmó** y se queda en Rust. El plan B, un
+Worker en TypeScript con un validador generado desde el esquema JSON de `datos-uso` (`schemars`, que
+el proyecto ya usa para el contenido), no hace falta.
 
 ```jsonc
 // deploy/cloudflare/datos/wrangler.jsonc [propuesta]
 {
   "name": "revientacajas-datos",
-  // las rutas son relativas a este archivo; worker-build genera build/ en la carpeta del crate
-  "main": "../../../servicios/datos/build/worker/shim.mjs",
+  // main y migrations_dir son relativos a este archivo; build.cwd, a la carpeta desde la que se ejecuta wrangler
+  "main": "../../../servicios/datos/build/index.js",
   "compatibility_date": "2027-01-15",
-  "build": { "command": "worker-build --release",   // versión fijada en la CI, sin instalar al vuelo
-             "cwd": "../../../servicios/datos" },   // [sin verificar: lo comprueba S12]
+  "build": { "command": "node compilar.mjs",        // llama a worker-build 0.9.0 sin descargar nada
+             "cwd": "../../../servicios/datos" },   // wrangler se ejecuta desde deploy/cloudflare/datos [verificado en S12]
   "workers_dev": false,                             // nunca en *.workers.dev: otro origen
   "routes": [{ "pattern": "revientacajas.joseardiles.online/datos/*", "zone_name": "joseardiles.online" }],
   "d1_databases": [{ "binding": "DATOS", "database_name": "revientacajas-datos",
@@ -21136,9 +21426,14 @@ para el contenido).
 }
 ```
 
+**Compilar el Worker** [verificado en S12]. `worker-build` 0.9 deja `build/index.js` y, si no se le dan,
+**descarga** `wasm-bindgen`, `esbuild` y `wasm-opt` al compilar. Por eso la orden es
+`servicios/datos/compilar.mjs`, que le pasa las versiones fijadas y no usa `wasm-opt`. Con el perfil
+`wasm` del *workspace*, el WASM pesa 538 KB, un 27 % menos que con `--release` (739 KB).
+
 | Ruta | Qué hace | Respuestas |
 |---|---|---|
-| `POST /datos/v1/lotes` | Valida el lote, crea la sesión si no existe, comprueba los límites, inserta los hechos en una sola transacción | `202 {"recibidos": n}`; `400 {"error": "esquema"}` (el cliente lo descarta: es un fallo del juego); `413` (> 48 KB); `415` (no es `application/json`); `410 {"recogida": "cerrada"}`; `503 {"error": "cupo"}` con `Retry-After` si D1 devuelve el error de cuota |
+| `POST /datos/v1/lotes` | Valida el lote, crea la sesión si no existe, comprueba los límites, inserta los hechos en una sola transacción | `202 {"recibidos": n}`; `400 {"error": "esquema"}` (el cliente lo descarta: es un fallo del juego); `400 {"error": "limite"}` (sesión de más de 300 lotes; el cliente lo descarta igual); `403 {"error": "origen"}` (otro `Origin`); `411` (sin `Content-Length`); `413` (> 48 KiB); `415` (no es `application/json`); `410 {"recogida": "cerrada"}`; `503 {"error": "cupo"}` con `Retry-After` si D1 devuelve el error de cuota, que se reconoce por su texto (`exceeded`, `limit`, `quota`) [sin verificar: en local no se puede provocar]; `503 {"error": "base"}` con `Retry-After: 60` en cualquier otro error de D1 [S12] |
 | `POST /datos/v1/borrar` | Recibe **hasta 100** números de sesión (el cliente manda varias peticiones si tiene más) y borra sus hechos y su fila de sesión en dos pasos: `SELECT id, dia FROM sesion WHERE id IN (…)`, que solo lee esas filas, y un `batch` con un `DELETE FROM hecho WHERE dia = ? AND sesion = ?` por sesión y el `DELETE FROM sesion` (un `batch` cuenta como una sola consulta y admite 100 parámetros por sentencia [verificado en los límites de D1]) | `200 {"borradas": n}` |
 | Cualquier otra | Nada | `404` o `405` |
 
@@ -21146,18 +21441,22 @@ para el contenido).
 
 1. **No lee** `CF-Connecting-IP`, `User-Agent`, `Accept-Language`, `Referer`, *cookies* ni el
    objeto `cf` (país, ciudad, red). Solo `Content-Type`, `Content-Length` y `Origin`. Lo comprueba
-   una prueba y la revisión de la PR.
-2. **No escribe registros**: registros de invocación apagados (`invocation_logs = false`) y sin
+   una prueba y la revisión de la PR. `workers-rs` toca la propiedad `cf` al convertir la petición, pero
+   ninguno de sus campos: la prueba exige que no se lea ninguno [verificado en S12].
+2. **Sin registros propios**: registros de invocación apagados (`invocation_logs = false`) y sin
    `console_log!` de peticiones. Los registros de invocación de Cloudflare incluyen las cabeceras y
    pueden conservar la IP en `cf-connecting-ip` [verificado en la documentación de Workers Logs].
-   Que `enabled = false` los apague del todo está [sin verificar]: lo comprueba S12 en el panel.
+   `enabled = false` los apaga del todo: ningún evento tras más de 60 peticiones [verificado en S12]. El
+   código que genera `worker-build` escribe dos líneas en la consola si el Worker entra en pánico; que
+   con los registros apagados no se guarden está [sin verificar].
 3. **No ejecuta ni compila nada** de lo que recibe: solo JSON con tipos cerrados.
 4. **Sin CORS**: no responde a peticiones de otros orígenes del navegador; un `Origin` distinto del
    juego se rechaza (el escritorio no manda `Origin`, «El escritorio», más abajo).
 5. **Límites por sesión** [propuesta]: hasta 300 lotes y `n` hasta 10 000; un lote fuera de límite
-   se rechaza.
-6. **Interruptor general:** con `RECOGIDA = "cerrada"` responde `410` a todo envío (borrar sigue
-   funcionando). Se cambia con un despliegue aprobado por ti, en minutos.
+   se rechaza con `400`.
+6. **Interruptor general, que falla cerrado:** con `RECOGIDA = "cerrada"` responde `410` a todo envío
+   (borrar sigue funcionando); también sin la variable o con cualquier valor que no sea `abierta`
+   [verificado en S12]. Se cambia con un despliegue aprobado por ti, en minutos.
 7. **Cron diario:** borra los hechos y las sesiones con `dia` de hace más de 180 días. Desde H2, el
    día 1 de cada mes suma el mes anterior en `total_mensual` antes de que caduque.
 8. **Cabeceras de respuesta:** `Cache-Control: no-store`, `Content-Type: application/json`,
@@ -21165,7 +21464,7 @@ para el contenido).
 9. **Tope diario de la cuenta** [propuesta]: como mucho **20 000 filas y 500 sesiones nuevas al
    día**, con un contador por día en una tabla `cupo` de D1 (una escritura más por lote); por encima,
    `503 {"error": "cupo"}`. Y si la base pasa de 400 MB (lo dice el `meta.size_after` de cada
-   respuesta de D1 [sin verificar en `workers-rs`: lo mide S12]), `503` a todo lote nuevo. Así un
+   respuesta de D1, que `workers-rs` entrega [verificado en S12]), `503` a todo lote nuevo. Así un
    envío masivo de basura no gasta la cuota de escritura del día ni llena los 500 MB en semanas.
 
 **Tipos compartidos: el *crate* `datos-uso`.** Un *crate* nuevo y puro, `crates/datos-uso` (sin
@@ -21214,7 +21513,7 @@ pub enum Hecho {
 
 impl Lote {
     /// Rechaza campos desconocidos, ids mal formados, números fuera de rango,
-    /// más de 100 hechos o un tamaño de más de 48 KB.
+    /// más de 100 hechos o un tamaño de más de 48 KiB.
     pub fn validar(&self) -> Result<(), ErrorLote>;
 }
 ```
@@ -21237,8 +21536,12 @@ Rust]. Los ids que usa salen siempre del catálogo cargado, nunca de lo que tecl
 2. **Prueba de propiedades** (`proptest`) en `datos-uso`: 10 000 lotes válidos al azar se
    serializan y ninguna cadena queda fuera de su forma; uno con un campo inventado se rechaza.
 3. **Prueba de extremo a extremo** (A17): con un alias y unas respuestas tecleadas que contienen una
-   marca única (`zz-marca-unica`), se juega el recorrido con la opción encendida y la marca no
-   aparece en ningún cuerpo enviado.
+   marca única **con mayúsculas y un espacio** (`ZZ marca única`), se juega el recorrido con la opción
+   encendida y la marca no aparece en ningún cuerpo enviado. Una marca como `zz-marca-unica` no sirve:
+   tiene forma de id de malentendido y pasaría la validación en ese campo [verificado en S12]. Lo mismo
+   haría cualquier palabra en minúsculas, así que lo que protege ese campo es que su valor sale del
+   catálogo cargado; que `datos-uso` lleve además la lista cerrada de malentendidos queda para NR16
+   [propuesta].
 
 **El cliente: cola, lotes y envío.**
 
@@ -21247,9 +21550,9 @@ Rust]. Los ids que usa salen siempre del catálogo cargado, nunca de lo que tecl
 | Dónde | `app/src/lib/datos-uso/` (proyección, cola, envío, P38), importado **solo** si la bandera está encendida y la partida comparte. ≤ 8 KB brotli, fuera de la primera pantalla |
 | Cola | IndexedDB, `datos-uso/cola/<partida>`. Tope: 2000 hechos o 14 días; lo más viejo se descarta |
 | Cuándo se envía | Al terminar cada caja (P14) y cada distrito; cada 5 minutos si hay 20 hechos o más; al ocultar la pestaña (`visibilitychange`) con `fetch(…, { keepalive: true })`; y al abrir el juego si quedó algo pendiente |
-| Ritmo | Como mucho un lote por minuto, salvo al ocultar la pestaña |
-| Tamaño | ≤ 100 hechos y ≤ 48 KB por lote (el envío con `keepalive` admite 64 KiB en vuelo [sin verificar en esta revisión]) |
-| Reintentos | Tras 1, 5 y 30 minutos; después, en la sesión siguiente. Con `410` se para, se borra la cola, Tus datos dice que la recogida está cerrada y la partida lo anota (vuelve a intentarlo una vez con la siguiente versión del juego); es la única forma de saberlo, porque antes de consentir no se consulta al servidor (4.11.8). Con `400` se descarta ese lote y P38 lo dice |
+| Ritmo | Como mucho un lote por minuto, salvo al ocultar la pestaña. Siempre en segundo plano: el juego nunca espera la respuesta, que tarda ≈ 380 ms desde Río, casi todo por la distancia a D1 en la UE (el Worker gasta 3,8 ms de CPU) [medido en S12] |
+| Tamaño | ≤ 100 hechos y ≤ 48 KiB por lote; se parte por bytes, no solo por número de hechos (el envío con `keepalive` admite 64 KiB en vuelo [sin verificar en esta revisión]) |
+| Reintentos | Tras 1, 5 y 30 minutos; después, en la sesión siguiente. Con `410` se para, se borra la cola, Tus datos dice que la recogida está cerrada y la partida lo anota (vuelve a intentarlo una vez con la siguiente versión del juego); es la única forma de saberlo, porque antes de consentir no se consulta al servidor (4.11.8). Con `400` (también el de `limite`) se descarta ese lote y P38 lo dice |
 | Destino | Lo decide la web **al cargar**, según el origen: en `https://revientacajas.joseardiles.online`, `/datos/v1/lotes`; en cualquier otro (URL de versión de `workers.dev`, `localhost`), el destino **simulado** («Banderas», más abajo). El escritorio usa la dirección fija de su *backend* |
 | Recibo | Un lote solo sale de la cola con `202` y el JSON `{"recibidos": n}` correcto: un `200` con HTML (la web por error) no cuenta |
 | Copia de lo enviado | Cada lote recibido se copia tal cual en `datos-uso/enviados/<partida>` (180 días) para P38 |
@@ -21262,7 +21565,7 @@ análisis:
 
 | Medida | Qué cubre | Estado |
 |---|---|---|
-| Tipos cerrados, ids con forma, números con tope, ≤ 48 KB | Basura y lotes enormes | [propuesta] |
+| Tipos cerrados, ids con forma, números con tope, ≤ 48 KiB | Basura y lotes enormes | [propuesta] |
 | Sin CORS y `Origin` del juego | Que otra web use el navegador de sus visitantes para enviar | [propuesta] |
 | Límites por sesión (300 lotes, `n` ≤ 10 000) | Una sesión que no para | [propuesta] |
 | **Una regla de limitación de tasa del WAF**: más de 20 peticiones a `/datos/` en 10 s desde una misma IP, bloqueo 10 s | Ráfagas. El plan Free trae **1 regla**, contando por IP, con periodo y bloqueo de 10 s [verificado en la documentación del WAF]. La IP la usa Cloudflare, nunca el Worker. 20 deja margen para un aula detrás de una sola IP | [propuesta] |
@@ -21279,9 +21582,11 @@ análisis:
 - **Comprobación de Playwright** (criterio S7 y A12): con la opción apagada, **cero** peticiones a
   `/datos/` y cero a otros orígenes; con la opción encendida, solo `POST /datos/v1/lotes` (y
   `/borrar` al borrar).
-- **En el panel de Cloudflare** [propuesta, lo comprueba S12]: Web Analytics, *Browser Insights* y
-  Zaraz **apagados** para el dominio (inyectarían un *script* que la CSP bloquearía y serían
-  analítica de terceros) [sin verificar: que vengan apagados por defecto]. Además, **Bot Fight
+- **En el panel de Cloudflare:** Web Analytics, *Browser Insights* y Zaraz **apagados** para el dominio
+  (inyectarían un *script* que la CSP bloquearía y serían analítica de terceros). **No vienen apagados:**
+  Web Analytics estaba encendido con instalación automática y se apagó en `joseardiles.online`; Zaraz no
+  tenía ninguna herramienta [verificado en S12]. Se vuelve a mirar antes del día del cambio (fase 3 de
+  6.11.5). Además, **Bot Fight
   Mode apagado** en la zona y Email Address Obfuscation y Rocket Loader apagados para el nombre del
   juego: las dos primeras meten *scripts* en el HTML y la primera, la *cookie* `cf_clearance`
   [verificado en la documentación de Cloudflare]. FP14 anota su estado y la fase 3 de 6.11.5 los
@@ -21348,16 +21653,16 @@ análisis:
 |---|---|---|
 | Peticiones a Workers: 100 000 al día | 3 a 5 lotes | ≈ 20 000-33 000 |
 | Filas escritas en D1: 100 000 al día | ≈ 90 (80 hechos, la sesión, la cuenta de lotes y el contador `cupo`) | **≈ 1 100** (el tope diario del Worker lo deja en 500 sesiones o 20 000 filas) |
-| Almacenamiento: 500 MB por base, con 180 días | ≈ 25 KB (≈ 300 B por fila: el JSON de `datos`, ≈ 250 B por hecho según el volumen estimado, más `dia`, `sesion` de 32 caracteres, `n`, `t`, `tipo`, `reto` y lo que ocupa SQLite) [cálculo; lo mide S12] | **≈ 100 sostenidas** |
+| Almacenamiento: 500 MB por base, con 180 días | ≈ 28 KB (≈ 340 B por fila en Cloudflare, contando la base vacía, y 329 en D1 local: el JSON de `datos`, 208 B de media, más `dia`, `sesion` de 32 caracteres, `n`, `t`, `tipo`, `reto` y lo que ocupa SQLite) [medido en S12] | **≈ 100 sostenidas** |
 | Filas leídas: 5 millones al día | El informe semanal con `WHERE dia >= ?`: ≈ 30 000 filas por consulta, ≈ 360 000 las 12; un borrado de 100 sesiones, ≈ 8 500 (solo sus filas) | Sobra **si toda consulta filtra por `dia`**; sin ese filtro, el informe semanal solo ya pasaría de 8 millones (esquema de la base) |
-| CPU: 10 ms por invocación | Validar 48 KB en Rust compilado a WASM [estimación: < 5 ms; lo mide S12] | No limita |
+| CPU: 10 ms por invocación | 3,8 ms de mediana para lotes de 40 a 100 hechos [medido en S12]. El arranque en frío se pasa: 19,6 ms una vez, y Cloudflare no cortó la petición. Se vigilan la mediana y el p99 sin el arranque, y los errores `1102` (límite de CPU) en las métricas | No limita |
 
 **Lo que limita es el almacenamiento**: por encima de unas **100 sesiones con datos al día
 sostenidas**, los 180 días no caben en 500 MB. Demanda esperada en 2027: **5 a 50 sesiones con datos
 al día** [estimación; la proporción de gente que acepta una analítica opcional varía mucho: sin
 verificar]. Margen: de 2 a 20 veces. Se puede ganar espacio con claves cortas en el JSON de `datos`
-(`r` en lugar de `resultado`) o con columnas tipadas para los campos de `rueda` [propuesta; lo
-decide S12 con filas reales]. Qué hacer si se acerca, en orden: acortar la retención a 90
+(`r` en lugar de `resultado`) o con columnas tipadas para los campos de `rueda` [propuesta]; con las
+filas reales de S12 no hace falta todavía. Qué hacer si se acerca, en orden: acortar la retención a 90
 días; muestrear (solo una de cada dos sesiones envía `rueda` y `explicacion`); repartir por
 semestres en varias bases (10 bases y 5 GB por cuenta); y solo si tú lo decides, el plan de pago
 («Coste», más abajo).
@@ -21496,9 +21801,8 @@ número. La política lo explica con estas mismas palabras.
   de suscripción de autoservicio [verificado en una copia del acuerdo y en el blog de Cloudflare];
   que ese acuerdo cubra también las cuentas del plan gratuito está [sin verificar].
 - **Ubicación:** la base D1 se crea con **jurisdicción `eu`**, que fija dónde se ejecuta y guarda
-  los datos (solo se puede elegir al crearla) [verificado en la documentación de D1]; que esté
-  disponible en el plan gratuito está [sin verificar: lo comprueba S12; si no, sugerencia de
-  ubicación `weur`, que no garantiza nada].
+  los datos (solo se puede elegir al crearla) [verificado en la documentación de D1], y está
+  disponible en el plan gratuito [verificado en S12].
 - **Perú:** enviar datos a Cloudflare es un **flujo transfronterizo** (reglamento, arts. 18 a 21):
   el receptor debe estar en un país con nivel adecuado o el emisor debe dar garantías (cláusulas
   modelo), y el flujo **debe comunicarse** a la Dirección General de Transparencia, Acceso a la
@@ -21622,7 +21926,7 @@ capas: el resumen (capa 1), los apartados (capa 2) y las tablas de detalle (capa
   `wrangler login` solo para la orden y `wrangler logout` al terminar (`cargo xtask datos` lo hace
   solo), o un *token* de solo lectura de D1 en una variable de esa terminal que no se guarda en
   disco [sin verificar: que `wrangler d1 execute --remote` funcione con un permiso de solo lectura;
-  lo comprueba S12]. Mejor aún, los agentes trabajan con un usuario de Windows aparte.
+  S12 no lo probó y queda para XT07]. Mejor aún, los agentes trabajan con un usuario de Windows aparte.
 - **Los agentes** escriben consultas y código, y leen **solo los informes agregados**. Nunca leen la
   base ni sus exportaciones, ni tienen el *token* (regla 10 de 7.9.6). Como el código de `cargo
   xtask datos` decide qué sale de la base y con qué n mínimo, `xtask/src/datos*` está en la lista de
@@ -21738,34 +22042,55 @@ La CI falla si se superan (`cargo xtask presupuesto` y `size-limit`). Son los de
 | Recurso | Cuándo se carga | Presupuesto (brotli) |
 |---|---|---|
 | Interfaz inicial (Svelte, rutas, tema) | Al abrir | ≤ 100 KB |
-| `nucleo_web_bg.wasm` (incluye el *lexer* de `rustc` y `memoria`) | Durante la portada (precarga) | ≤ 200 KB |
-| Fuentes al abrir: Archivo y Besley (subconjunto latino; `woff2`, que ya viene comprimido) | Al abrir | ≤ 90 KB |
-| Fuentes diferidas: Recursive / Atkinson | Al mostrar el primer código / al activar la lectura fácil | ≤ 40 KB / ≤ 30 KB |
+| `nucleo_web_bg.wasm` (incluye el *lexer* de `rustc` y `memoria`) | Durante la portada (precarga) | ≤ 200 KB (hoy, 116,6; 132,4 con la superficie completa [medido en S3]) |
+| Fuentes al abrir: Archivo y Besley (subconjunto latino; `woff2`, que ya viene comprimido) | Al abrir | ≤ 90 KB (82,8 sin cursivas [medido en S11]) |
+| Fuentes diferidas: Recursive / Atkinson | Al mostrar el primer código / al activar la lectura fácil | ≤ 40 KB (39,0 recortada, 5.4.3 [medido en S11]) / ≤ 30 KB |
+| Fuente diferida: notas a lápiz (Recursive, `t-lapiz`) [usuario rev. 1.7] | Con la primera lámina que tenga notas | ≤ 25 KB [propuesta] (unos 22 [medido en S11]) |
 | Arte de la primera pantalla (portada a 1x, logotipo, iconos, dial, taquilla de la estación) | Al abrir | ≤ 60 KB |
 | Contenido de la primera rueda: `indice.json` y el JSON del prólogo | Al abrir | ≤ 40 KB |
 | **Primera pantalla jugable**: la primera rueda del prólogo, lista para responder (canon d.17) | | **≤ 490 KB (la suma de las cinco filas de arriba) y ≤ 4 s en un móvil medio con 4G** |
 | `indice.json` / JSON de un distrito | Al abrir / al entrar en la parada | ≤ 20 KB / ≤ 40 KB |
 | Arte de una parada / audio de una parada | Al entrar / después, solo con sonido | ≤ 300 KB / ≤ 1,2 MB |
 | Por tipo de caja: capa frontal + cerradura / apertura a 2x | En la primera caja de ese tipo | ≤ 25 + 60 KB / ≤ 500 KB |
-| CodeMirror | Primer reto con edición | ≤ 160 KB |
+| CodeMirror | Primer reto con edición | ≤ 160 KB (142,6 según `medir-editor.mjs`, que desde S3 cuenta también el *runtime* de Svelte; lo propio del editor sigue en 80,2 [medido en S3]) |
 | Módulo de datos de uso (`app/src/lib/datos-uso/`) [usuario U04] | Solo tras consentir, fuera de la primera pantalla | ≤ 8 KB [propuesta] |
-| Lote de datos de uso (sin comprimir) | Al enviarse | ≤ 100 hechos y ≤ 48 KB [propuesta] |
+| Lote de datos de uso (sin comprimir) | Al enviarse | ≤ 100 hechos y ≤ 48 KiB [propuesta] |
 | Cámara final | Al entrar en el Banco | ≤ 1,4 MB |
 | three.js, Threlte y `.glb` (fase 2) | Primera caja del distrito en 3D | ≤ 250 KB + ≤ 1,5 MB |
 | Web completa visitada en un modo | A lo largo del juego | ≈ 29 MB (≈ 21 MB de audio) |
 | Instalador de Windows | | ≤ 60 MB |
-| Arranque del escritorio | | ≤ 3 s |
+| Arranque del escritorio | | ≤ 3 s (el núcleo está listo a los ~400 ms [medido en S9]) |
 | Partida guardada | | ≤ 300 KB tras un año |
 
 **Cómo se protege el presupuesto del WASM.** `lto` no se puede fijar para un solo paquete, así que el
 núcleo web se compila con un perfil propio en el `Cargo.toml` raíz: `[profile.wasm]` con
-`inherits = "release"`, `lto = true`, `codegen-units = 1` y `opt-level = "z"`. El *spike* S1 mide
+`inherits = "release"`, `lto = true`, `codegen-units = 1` y `opt-level = "z"`. El *spike* S1 midió
 además un WASM con **la superficie completa** (todos los tipos de `Accion`, `Evento` y `Partida`, el
 *lexer* y `serde` para todos ellos), porque el final lleva 14 evaluadores, `memoria` y el
 comprobador de préstamos: aprobar S1 con un solo reto no garantiza el presupuesto en H2. La CI
 mide el tamaño en cada PR y avisa al llegar al 80 % de cada presupuesto. Si los datos medidos dicen
 que 490 KB no caben, la alternativa es subir el total a 650 KB y el tiempo a 5 s, con la medida en
 la mano.
+
+**Lo que ya se sabe del peso** [medido en H0]:
+
+- **Los guiones en JSON cuestan 20 KB** de los 46 que añade `memoria` al WASM: los `enum` con
+  `#[serde(tag = "op")]` generan mucho código. Si aprieta en H2, `xtask contenido` puede entregar las
+  operaciones en una forma plana o las escenas ya resueltas (S3).
+- **`CodigoLeible` con Lezer pesa 39,4 KB**, el 40 % de los 100 de la interfaz. Para la portada hay dos
+  caminos: pintar el código con las fichas del *lexer* de `rustc`, que ya están en el WASM (no
+  distinguen tipos ni macros sin reglas propias), o aceptar ese peso. Se decide en AP10 con la portada
+  real (S4).
+- **`medir-editor.mjs`** debería descontar los trozos que la entrada ya carga (S3; CI05).
+- **Las cursivas de Archivo y de Besley no se cargan** (unos 35 y 40 KB [medido en S11]): el navegador
+  inclina la redonda [usuario rev. 1.7] (5.4.2).
+
+**Qué es «4G»** [propuesta de S7]. «4G» son dos cosas distintas según quién lo simule, así que el
+criterio de los 4 s se mide así: el **LCP** de Lighthouse móvil con sus ajustes de serie, y la marca
+`nucleo-listo` con el **4G rápido** de las DevTools y la CPU frenada 4 veces. En Cloudflare, `nucleo-listo`
+llega a los 1,67 s con el 4G rápido y a los 4,86 s con el lento (562,5 ms por petición); en local, el
+LCP es de 3,6 s [medido en S7]. Son casi los mismos tiempos en local, 1,55 y 5,3 s: el límite lo pone la
+red simulada, no el servidor.
 
 ### 6.12.2 Carga perezosa
 
@@ -21787,7 +22112,7 @@ la mano.
 |---|---|---|
 | Memoria de imágenes descodificadas | ≤ 150 MiB en el pico de la apertura; ≤ 60 MiB fuera | `ImageBitmap.close()` al terminar; versión 1x en equipos con poca memoria |
 | Memoria de audio | ≤ 40 MB por lugar | Capas en mono; bucles de ≤ 40 s; música simple si `deviceMemory ≤ 2` |
-| Descodificación de la apertura | Terminada antes de 1300 ms tras «Girar la manivela» | Empieza al entrar en la caja (medido: 156 ms a 2x en escritorio) |
+| Descodificación de la apertura | Terminada antes de 1300 ms tras «Girar la manivela» | Empieza al entrar en la caja. Los 24 fotogramas se piden a la vez y cada uno se descodifica al llegar: de 78 a 307 ms a 2x en Chromium y Firefox, contando la descarga en local [medido en S6]. Al tenerlos, el 01 se pinta una vez en el lienzo oculto para calentarlo (5.7.4) |
 | Animación | 60 fps en un portátil modesto | Solo se animan `transform` y `opacity`; nada de `filter: blur()` sobre imágenes grandes (el desenfoque va horneado en el render) |
 | Láminas | 60 fps al avanzar un paso (S3) | Los pasos llegan ya calculados; ir hacia atrás es elegir el paso anterior, no deshacer |
 | Núcleo | Respuesta de `despachar` imperceptible | Crates puros probados en nativo; el JSON del distrito se carga una vez |
@@ -21809,17 +22134,23 @@ las decisiones del canon (instalador de
 | Spike | Qué se construye | Criterio de éxito | Si falla | Días | El usuario |
 |---|---|---|---|---|---|
 | **S1. Esqueleto de punta a punta** | *Workspace* con el paquete raíz intacto; `nucleo` con un reto «¿Compila?»; `nucleo-web` con `tsify`; página Svelte que lo pinta, responde y muestra el veredicto; la misma compilación dentro de Tauri | `cargo run` en la raíz sigue lanzando el juego de terminal y `cargo run --example etapa01_hola` sigue funcionando; cambiar un campo en Rust hace fallar `svelte-check`; recarga de un componente < 1 s; un cambio en Rust visible en la interfaz ≤ 10 s; WASM ≤ 200 KB brotli con el *lexer* de `rustc` dentro, compilado con el perfil `wasm` (6.4.2); **además, un WASM con la superficie completa** (todos los tipos de `Accion`, `Evento` y `Partida`, el *lexer* y `serde`) medido y anotado, para vigilar el presupuesto de H2 (6.12.1); Tauri arranca | Probar `ts-rs`; si sigue mal, plan B: `app/` en Leptos con los mismos crates | 2-3 | Comprueba los tiempos en su equipo |
-| **S2. Taller en un Windows limpio** | `crates/taller` y su comando de Tauri, probados en **Windows Sandbox** (viene con Windows 11 Pro) con solo `rustup` y `wasm32-wasip1`, **sin** Build Tools | Compila y ejecuta un «hola»; un bucle infinito se corta en ≤ 2 s; una salida de 10 MB se recorta a 64 KB; un `panic!` en la prueba 3 no oculta la 4 y su mensaje llega entero; una recursión sin fin da «pila agotada»; `include_str!("C:/Windows/win.ini")` se rechaza con mensaje claro; una bomba de memoria se detiene; **instalador ≤ 60 MB con el programa ≤ 25 MB** (K71); confirmados los nombres de la API de wasmtime 48 LTS (contexto WASI p1, combustible, época, `MemoryOutputPipe`, `StoreLimits`). **El recorrido completo de un principiante:** instalar `rustup` con el juego abierto, pulsar «Preparar el taller» y compilar sin reiniciar el juego (Rust encontrado sin el PATH heredado, 6.10.3); confirmado el nombre de la variable que impide a `rustup` instalar en mitad de una compilación (`RUSTUP_AUTO_INSTALL=0`) | Sin Build Tools no enlaza: «Preparar el taller» guía su instalación. Programa grande: wasmi | 2-3 | **Activa y usa Windows Sandbox** |
+| **S2. Taller en un Windows limpio** | `crates/taller` y su comando de Tauri, probados en **Windows Sandbox** (viene con Windows 11 Pro; en este equipo, la plantilla `.wsb` necesita `<vGPU>Disable</vGPU>` o la sesión se corta con el error 0x80072746 [verificado en S2], y sus comentarios no pueden llevar `--` [verificado en S10]) con solo `rustup` y `wasm32-wasip1`, **sin** Build Tools | Compila y ejecuta un «hola»; un bucle infinito se corta en ≤ 2 s; una salida de 10 MB se recorta a 64 KB; un `panic!` en la prueba 3 no oculta la 4 y su mensaje llega entero; una recursión sin fin da «pila agotada»; `include_str!("C:/Windows/win.ini")` se rechaza con mensaje claro; una bomba de memoria se detiene; **instalador ≤ 60 MB con el programa ≤ 25 MB** (K71); confirmados los nombres de la API de wasmtime 48 LTS (contexto WASI p1, combustible, época, `MemoryOutputPipe`, `StoreLimits`). **El recorrido completo de un principiante:** instalar `rustup` con el juego abierto, pulsar «Preparar el taller» y compilar sin reiniciar el juego (Rust encontrado sin el PATH heredado, 6.10.3); confirmado el nombre de la variable que impide a `rustup` instalar en mitad de una compilación (`RUSTUP_AUTO_INSTALL=0`) | Sin Build Tools no enlaza: «Preparar el taller» guía su instalación. Programa grande: wasmi | 2-3 | **Activa y usa Windows Sandbox** |
 | **S3. Motor didáctico** | `memoria` con `aplicar`, NLL y `disponer`; guiones G05-mover-string y uno de `&mut` doble; `Escenario.svelte` | Instantáneas estables; el comprobador da E0382 y E0499 donde `rustc` los da, con las mismas líneas relacionadas; la CI detecta un guion falso puesto a propósito; 60 fps en un portátil modesto; versión con movimiento reducido y halo fijo; NVDA lee la narración de cada paso | Si la animación por diferencias no basta: Motion (MIT) | 3-4 | Escucha la narración con NVDA |
 | **S4. Editor** | `EditorRust` diferido con tema por variables, diagnósticos y zonas editables; `CodigoLeible` con huecos | AltGr y teclas muertas (teclados de España y Latinoamérica) en Chromium, Firefox, WebKit y WebView2; diagnóstico bien colocado en una línea con tildes; CodeMirror ≤ 160 KB brotli | Barra de teclas de Rust como red de seguridad | 2 | Prueba con su teclado español |
 | **S5. Contenido** | 10 retos de todos los tipos en TOML, esquema con `schemars` y `.taplo.toml`, `xtask contenido --verificar`, forma del campo `[porque]` | VS Code autocompleta y marca un campo mal escrito (incluida la cláusula `if`/`then` por tipo); la verificación detecta 3 retos mal etiquetados a propósito (código de error equivocado, salida equivocada, «compila» falso); `insta` con ruta propia de instantáneas; tarda ≤ 2 min | Ajustar el formato **antes** de escribir el temario | 2 | Escribe un reto él mismo (peldaño 1) |
-| **S6. Arte** | Un `.blend` de caja fuerte; script `bpy` que renderiza la capa frontal sin dial y la apertura en **24 fotogramas sueltos**, en noche y día (AgX); dial en SVG; opcional `.glb` con Threlte | Capa frontal ≤ 25 KB y apertura ≤ 500 KB a 2x; arte de una parada ≤ 300 KB; apertura fluida y descodificada antes de 1300 ms; (opcional) Threlte ≥ 50 fps en gráfica integrada con ≤ 250 KB de JavaScript diferido. Ya medido en parte: capa de 19 KB y apertura de 493 KB | Sin Threlte: la fase 2 se queda con imágenes | 2-3 | Aprueba el aspecto en pantalla, noche y día |
-| **S7. Despliegue** | Worker con `_headers`, CSP y *service worker*, desplegado con `workers_dev` y `preview_urls` en `false`; para las pruebas que necesitan HTTPS (CSP, *service worker*, Safari en un móvil real), una **URL de versión** con alias y sufijo difícil de adivinar y una compilación `desarrollo`, sin participantes, que se enciende para la prueba y se apaga al terminar. Sin Cloudflare Access [usuario FP14] (6.11.1 y 6.11.5) | Un enlace profundo funciona; una URL de versión con alias abre la web mientras está encendida y deja de responder al apagarla; cero errores de CSP; **cero peticiones a otros orígenes** durante el recorrido de Playwright (6.11.1); Lighthouse de accesibilidad ≥ 95; carga ≤ 4 s en 4G simulado; funciona sin conexión tras la primera visita; Opus en WebM suena, con AAC de respaldo en WebKit; AVIF de 10 bits en Safari; en un Safari real, qué pasa con la partida tras 7 días sin abrir la web, con y sin `navigator.storage.persist()` concedido, y que la web añadida a la pantalla de inicio la conserva (6.5.7) | Ajustar CSP o caché; si Safari borra la partida, el aviso de 6.5.7 se queda y se insiste en exportar | 1 | **Crea los tokens de Cloudflare** de los entornos `vista-previa` (Workers Scripts: Edit) y `produccion` (además, Workers Routes: Edit en la zona `joseardiles.online`), con las ramas limitadas a `main` y las etiquetas (6.11.4), y crea los secretos; enciende y apaga las URL de versión de la prueba |
+| **S6. Arte** | Un `.blend` de caja fuerte; script `bpy` que renderiza la capa frontal sin dial y la apertura en **24 fotogramas sueltos**, en noche y día (AgX); dial en SVG; opcional `.glb` con Threlte | Capa frontal ≤ 25 KB y apertura ≤ 500 KB a 2x; arte de una parada ≤ 300 KB; apertura fluida y descodificada antes de 1300 ms; (opcional) Threlte ≥ 50 fps en gráfica integrada con ≤ 250 KB de JavaScript diferido. Medido: capa de 19,3 KB, apertura de 458 KB (noche) y 456 (día), fotogramas listos en 78 a 307 ms [medido en S6]. Threlte no se probó, así que **la fase 2 se queda con imágenes**. El móvil medio no se puede aproximar con la CPU frenada: queda como pendiente (5.16) | Sin Threlte: la fase 2 se queda con imágenes | 2-3 | Aprueba el aspecto en pantalla, noche y día |
+| **S7. Despliegue** | Worker con `_headers`, CSP y *service worker*, desplegado con `workers_dev` y `preview_urls` en `false`; para las pruebas que necesitan HTTPS (CSP, *service worker*, Safari en un móvil real), una **URL de versión** con alias y sufijo difícil de adivinar y una compilación `desarrollo`, sin participantes, que se enciende para la prueba y se apaga al terminar. Sin Cloudflare Access [usuario FP14] (6.11.1 y 6.11.5) | Un enlace profundo funciona; una URL de versión con alias abre la web mientras está encendida y deja de responder al apagarla; cero errores de CSP; **cero peticiones a otros orígenes** durante el recorrido de Playwright (6.11.1); Lighthouse de accesibilidad ≥ 95; carga ≤ 4 s en 4G simulado; funciona sin conexión tras la primera visita; Opus en WebM suena, con AAC de respaldo en WebKit; AVIF de 10 bits en Safari; en un Safari real, qué pasa con la partida tras 7 días sin abrir la web, con y sin `navigator.storage.persist()` concedido, y que la web añadida a la pantalla de inicio la conserva (6.5.7) | Ajustar CSP o caché; si Safari borra la partida, el aviso de 6.5.7 se queda y se insiste en exportar | 1, y aparte la prueba de Safari: 7 días de uso entre dos visitas, con dos alias (sin y con `persist()`, porque cada variante es un origen) y las URL de versión encendidas el día 0 y el día 8 [S7] | **Crea los tokens de Cloudflare** de los entornos `vista-previa` (Workers Scripts: Edit) y `produccion` (además, Workers Routes: Edit en la zona `joseardiles.online`), con las ramas limitadas a `main` y las etiquetas (6.11.4), y crea los secretos; enciende y apaga las URL de versión de la prueba |
 | **S8. Tema y accesibilidad** | Tokens del canon (d.13), `tema-inicial.js`, ajustes de modo, esmalte, texto, movimiento y contraste | Sin destello de tema al recargar; texto al 200 % sin cortes; axe sin violaciones en noche y día; foco visible en todo; contrastes de `tokens.toml` comprobados en CI | Corregir tokens con la dirección creativa | 1-2 | Revisa los dos modos en su pantalla |
 | **S9. Pruebas del escritorio de extremo a extremo** | Tres pruebas de humo sobre la aplicación Tauri real: arranca, carga una partida, abre el taller y compila «hola» (Playwright por CDP con el puerto de depuración solo en depuración, o `tauri-driver`); y la verificación del *plugin* de notificaciones para U17 | Las 3 pruebas pasan 5 veces seguidas en `windows-latest`; la compilación de publicación **no** abre el puerto de depuración; al pulsar un enlace del Libro se abre el navegador del sistema y la ventana del juego no cambia de dirección (`tauri-plugin-opener` y `on_navigation`, 6.10.3) | Humo manual con lista de comprobación | 1-2 | Ninguno |
 | **S10. Taller ampliado** | (a) El arnés propio de pruebas del jugador, sin libtest: lee con `syn` las funciones `#[test]` y su `should_panic(expected)`, genera un `main` que elige la prueba por número y ejecuta cada una en su instancia (6.10.4); (b) carpeta de solo lectura con un archivo y una variable fijada (fase 5); (c) «tu cerradura» como módulo WASM con tuberías (fase 6); (d) la etapa 05 con el módulo `azar` en lugar de `rand` (6.10.5); (e) un programa de varios archivos y una biblioteca más binario con dos invocaciones de `rustc`; (f) el mensaje real de un archivo que no existe dentro del *sandbox* (2.8) | Todo funciona en Windows Sandbox sin Build Tools; **el arnés propio distingue pánico esperado, pánico con otro mensaje y ausencia de pánico**; abrir `C:\Windows\win.ini` desde el programa da error de permiso; la etapa 05 con el módulo `azar` compila y se juega; el texto exacto del error de archivo queda anotado; el programa del instalador sigue ≤ 25 MB | Los encargos T14 se posponen (U12, opción C); fases 5 y 6 en montaje | 2-3 | Usa Windows Sandbox |
 | **S11. Regresión visual y tipografía** | Capturas de Playwright de una lámina y dos pantallas, en la imagen oficial de Playwright, con las fuentes propias en `woff2` | La misma captura 10 veces seguidas da 0 píxeles de diferencia; fuentes de la carga inicial (Archivo y Besley) ≤ 90 KB y Recursive ≤ 40 KB, en `woff2` (6.12.1); `0` y `O` distinguibles a 16 px en Recursive | Instancias estáticas de Recursive; tolerancia de píxeles | 1-2 | Aprueba la tipografía en pantalla |
 | **S12. Datos de uso de punta a punta** [usuario U04] | Un Worker en Rust (`workers-rs`) con D1 en la ruta `/datos/*` de `revientacajas-ensayo.joseardiles.online`, el único nombre de pruebas permitido, que se crea y se borra (registro DNS y certificado avanzado) dentro del *spike* (regla 2 de «Las versiones internas», 6.11.5); un lote de 100 hechos de ejemplo validado con `datos-uso`; el Cron de retención; borrado por sesión en dos pasos | El Worker comparte `Cargo.lock` con `nucleo-web` sin forzar otra versión de `wasm-bindgen` (o se decide sacarlo del *workspace*); `build.cwd` y `main` de `deploy/cloudflare/datos/wrangler.jsonc` compilan desde `servicios/datos`; validar e insertar 100 hechos en ≤ 10 ms de CPU y ≤ 8 consultas; el panel no muestra registros de invocación; la ruta en modo de fallo cerrado (puesto en el panel) no cae en la web; D1 creada con jurisdicción `eu` en el plan gratuito (o se anota que no se puede); Web Analytics, *Browser Insights* y Zaraz apagados; filas escritas y leídas reales, bytes por fila y `meta.size_after` anotados para recalcular las cuotas; si `wrangler d1 execute --remote` funciona con un *token* de solo lectura (6.11.6) | Worker en TypeScript con validador generado del esquema JSON; ubicación `weur` | 1-2 | Crea el entorno `datos` con su *token* (el de `produccion` más el permiso de D1), la base D1 y la regla del WAF en el panel; aprueba |
+
+**Resultado** [medido en H0]: los doce *spikes* se superaron el 19 y el 20-12-2026 y ninguno de S1 a S8
+falló, así que la arquitectura no se reabre. Los números de cada criterio y lo que queda por probar a
+mano (NVDA, Safari, un móvil medio, el teclado físico en Firefox) están en el
+[informe](plan/spikes/informe.md); qué cambió aquí por cada uno, en
+[`ajustes-aplicados.md`](plan/spikes/ajustes-aplicados.md).
 
 **Regla de decisión** (la misma que el criterio 2 de H0 en 7.4.2): si fallan **S1** o **S2** sin
 arreglo razonable, o dos cualesquiera de **S3 a S8**, se reabre la decisión de arquitectura con los
@@ -21892,24 +22223,24 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 | Id | Qué falta decidir | Qué bloquea aquí |
 |---|---|---|
 | U11 | Firma del instalador | Configuración de `escritorio.yml` y página de descarga (al cerrar H4) |
-| U12 | Encargos del taller con las etapas de `examples/` | Tipo T14 completo; depende de S10 |
-| U17 | Recordatorio de repaso en escritorio | *Plugin* de notificaciones de Tauri; se verifica en S9 |
+| U12 | Encargos del taller con las etapas de `examples/`: **(A)**, según el [cierre de H0](plan/spikes/informe.md#cierre-de-h0). Entran las 14 etapas: en T14, el límite de 16 KB y 400 líneas cuenta solo el código [usuario rev. 1.7] | Tipo T14 completo (TA04) |
+| U17 | Recordatorio de repaso en escritorio | El *plugin* funciona, pero en escritorio no programa avisos [verificado en S9]: cambia la pregunta (7.12.3) |
 
 **Pendientes técnicos que se cierran en los spikes:**
 
-1. Nombres exactos de la API de wasmtime 48 LTS para combustible, época y código de salida de un
-   proceso WASI (S2).
-2. Que el mensaje de pánico llegue entero a la salida de error antes de la trampa en WASM (S2 y
-   S10). Ya no hace falta que libtest funcione en `wasm32-wasip1`: el taller usa su propio arnés
+1. **Cerrado** en S2: nombres exactos de la API de wasmtime 48 LTS para combustible, época y código de
+   salida de un proceso WASI (tabla de 6.10.5).
+2. **Cerrado** en S2 y S10: el mensaje de pánico llega entero a la salida de error antes de la trampa en
+   WASM. Ya no hace falta que libtest funcione en `wasm32-wasip1`: el taller usa su propio arnés
    para las pruebas del jugador, porque libtest ignora ahí las pruebas `should_panic` (6.10.4).
-3. Que `ra-ap-rustc_lexer` quepa en el presupuesto de 200 KB del WASM, y cuánto pesa la superficie
-   completa (S1).
-4. Que Even Better TOML respete las cláusulas `if`/`then` del esquema y que `insta` acepte una ruta
-   propia de instantáneas (S5).
-5. La forma interna del campo `[porque]` de los retos de elegir (S5). El nombre ya está fijado:
-   `[porque]`, no `porques` ni `razones` (6.6.6).
-6. Que `taller` compile en Linux con el Job Object detrás de `cfg(windows)`, para ejecutar en WASM
-   dentro de la CI.
+3. **Cerrado** en S1 y S3: `ra-ap-rustc_lexer` cabe en los 200 KB del WASM; con el motor de láminas son
+   116,6 KB, y 132,4 con la superficie completa (6.12.1).
+4. **Cerrado** en S5, salvo verlo en VS Code: Taplo, el motor de Even Better TOML, respeta las cláusulas
+   `if`/`then` del esquema, y `insta` acepta una ruta propia de instantáneas.
+5. **Cerrado** en S5: la forma interna del campo `[porque]` de los retos de elegir (informe, S5). El
+   nombre ya estaba fijado: `[porque]`, no `porques` ni `razones` (6.6.6).
+6. **Cerrado** en S5: `taller` compila en Linux con el Job Object detrás de `cfg(windows)`, y la CI
+   ejecuta en WASM con él.
 
 **Propuestas de este capítulo que deben confirmarse:**
 
@@ -21920,7 +22251,7 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
    `caja-distrito/` en vez de `boveda/` y `app/src/lib/apertura/`; y los valores de `aspecto`
    (`hucha`, `caja_fuerte`, `caja_blindada`) frente a los nombres del arte (T02 y T03).
 10. Nombres de acciones y eventos de la frontera ajustados al canon (`EmpezarCaja`,
-    `PonerSilenciador`, `CajaDistritoAbierta`, `RuedaAlineada`), que se fijan en S1.
+    `PonerSilenciador`, `CajaDistritoAbierta`, `RuedaAlineada`), fijados en S1.
 
 **Trabajo que queda fuera de la 1.0 o depende de otros capítulos:**
 
@@ -21936,12 +22267,12 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 
 **Lo que dejan por verificar los diseños de U04 y U05** (6.11.5 y 6.11.6):
 
-16. En S12 [usuario U04]: que `observability.enabled = false` apague del todo los registros de
-    Workers; que la jurisdicción `eu` de D1 esté disponible en el plan gratuito; que `workers-rs`
-    conviva con la versión de `wasm-bindgen` de `nucleo-web` en un solo `Cargo.lock`; el tamaño del
-    Worker en Rust y su arranque frente a los límites vigentes (la página consultada da 64 MiB sin
-    comprimir y 1 s para el arranque); y que Web Analytics, *Browser Insights* y Zaraz vengan
-    apagados por defecto en el dominio.
+16. **Cerrado** en S12 [usuario U04]: `observability.enabled = false` apaga del todo los registros de
+    Workers; la jurisdicción `eu` de D1 está disponible en el plan gratuito; `workers-rs` convive con la
+    versión de `wasm-bindgen` de `nucleo-web` en un solo `Cargo.lock`; el Worker pesa 149 KiB con gzip y
+    arranca en 12 ms, lejos de los límites (la página consultada da 64 MiB sin comprimir y 1 s para el
+    arranque). Lo que no se cumplía: Web Analytics **no** venía apagado en el dominio, y se apagó
+    (6.11.6).
 17. Sin *spike* propio [usuario U04]: que el Worker del juego siga sirviendo archivos estáticos si
     la cuenta agota sus 100 000 peticiones diarias de Workers; el límite de 64 KiB de `fetch` con
     `keepalive`; que el cliente HTTP del actualizador de Tauri se pueda reutilizar sin añadir peso
@@ -21953,9 +22284,10 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     «Tengo 16 años o más» es un esfuerzo razonable; si hace falta un oficial de datos personales; si
     hace falta un representante en la UE (RGPD, art. 27) y cuánto cuesta; los plazos de notificación
     de incidentes; la edad en Colombia y México; el coste de una consulta con un especialista; y el
-    reenvío de correo gratuito de Cloudflare para la dirección de privacidad. En S12, además: si
-    `wrangler d1 execute --remote` funciona con un *token* de solo lectura; `build.cwd` del Worker
-    de datos; el modo de fallo de la ruta tras un despliegue; y `meta.size_after`.
+    reenvío de correo gratuito de Cloudflare para la dirección de privacidad. De lo que miraba S12
+    siguen abiertos dos puntos: si `wrangler d1 execute --remote` funciona con un *token* de solo lectura
+    (no se probó) y si un segundo despliegue conserva el modo de fallo cerrado de la ruta (solo hubo
+    uno). `build.cwd` y `meta.size_after` están comprobados (6.11.6).
 19. En el ensayo del cambio de dominio (fase 2 de 6.11.5) [usuario U05]: cuántos segundos tarda una
     ruta nueva en servir la web y cuántos dura el hueco del dominio personalizado con el panel; que
     un Worker solo de archivos estáticos sirva bien por una ruta de zona, enlaces profundos
@@ -21963,11 +22295,9 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     sin errores de TLS; y cómo trata `wrangler deploy` una ruta o un dominio añadidos en el panel
     que no están en `wrangler.jsonc`, y si sin terminal interactiva intenta sobrescribir registros
     DNS.
-20. Fuera del ensayo [usuario U05]: cómo se encienden y se apagan las URL de versión para una
-    prueba técnica (ajuste del panel o despliegue con `"preview_urls": true`) y que, apagadas,
-    dejen de responder (se comprueba en S7 y WE02) [usuario FP14]; si las URL de versión de
-    `workers.dev` llevan `X-Robots-Tag: noindex` (importa porque son públicas mientras están
-    encendidas); los nombres exactos de las pantallas de reglas de redirección en el panel de 2027; si las partidas abiertas del modo clásico
+20. Fuera del ensayo [usuario U05]. **Cerrado** en S7: cómo se encienden y se apagan las URL de versión
+    (`wrangler triggers deploy` con `preview_urls` explícito, 6.11.1), que apagadas responden 404
+    [usuario FP14] y que llevan `X-Robots-Tag: noindex`. **Siguen abiertos:** los nombres exactos de las pantallas de reglas de redirección en el panel de 2027; si las partidas abiertas del modo clásico
     siguen conectadas tras activar la ruta hasta que se recarga la página; si la VM trae `dig` y si
     `cloudflared` 2026.4.0 o posterior conecta en esa VM con `--edge-ip-version auto`; que «Always
     Use HTTPS» de la zona se aplique también a la ruta y al dominio personalizado del Worker; y que
@@ -22247,7 +22577,7 @@ ahorraría casi nada. El ahorro de cada palanca cuenta **solo el trabajo pendien
 | Fondos de los planes del Jefe en 3D | 19 fondos en noche y día con paralaje (capas que se desplazan a distinta velocidad) | Los mismos fondos sin paralaje, reutilizando el kit modular | 5-10 JP (quedan unos 12) |
 | Vista Ciudad (render axonométrico) | Sí | Pasa a la 1.1 (la vista Plano ya es completa y accesible) | 6-12 JP |
 | Expresiones de los personajes | 6 por personaje | 3 (neutral, contento, preocupado) | 8-15 JP |
-| Encargos del taller con las etapas de `examples/` (T14) | Sí, si el *spike* S10 lo avala | Pasan a la 1.1 | 0-6 JP (nada si ya se hicieron en H2) |
+| Encargos del taller con las etapas de `examples/` (T14) | Sí: S10 lo avaló [usuario U12] | Pasan a la 1.1 | 0-6 JP (nada si ya se hicieron en H2) |
 | **Modos y cosméticos** [nuevo] | Golpe del día con sus 40 sellos, ronda del sereno, obras de Herrumbre y catálogo completo del mercado | Pasan a la 1.1 el golpe del día, la ronda del sereno (U18 ya lo prevé) y las obras; el mercado (ya en H2) no se toca | 12-25 JP |
 | **Total** | | | **≈ 90-175 JP** (unas 550 de tus horas en el punto medio: la esencial queda en ≈ 1.650 h, o ≈ 1.735 h con los datos de uso y el dominio principal en H1) [cálculo] |
 
@@ -22313,7 +22643,7 @@ canon; el calendario de H0 no se adelanta, porque empieza el 11-01-2027 por las 
 | FP5 | Añadir la licencia que elegiste [usuario U01]: código «MIT o Apache-2.0» y contenido didáctico CC BY-SA 4.0, con los fragmentos de código de los retos bajo la licencia del código | Tú y un agente. **Hecho el 18-12-2026**: `LICENSE-MIT`, `LICENSE-APACHE` y `contenido/LICENSE` (que también cubre `docs/` y el arte propio [propuesta]), sección «Licencia» del README y `license` en `Cargo.toml` | `LICENSE-MIT`, `LICENSE-APACHE` y `contenido/LICENSE` (CC BY-SA 4.0, con la nota de que los fragmentos de código de los retos van bajo la licencia del código). El repositorio es **público** y hoy **no declara licencia** [verificado con `gh repo view`] |
 | FP6 | Configurar GitHub: proteger `main` (CI obligatoria antes de fusionar), fusión con *squash* [usuario U06], entornos `vista-previa`, `produccion` y `datos` contigo como aprobador y con «Deployment branches and tags: Selected» (solo `main` y las etiquetas `web-v*` y `v*`, 6.11.4), alertas de Dependabot | Tú. **Hecho el 18-12-2026** con `gh`: solo *squash* (título y cuerpo de la PR) y borrar la rama al fusionar; `main` protegida (PR obligatoria, historial lineal, sin *force push* ni borrado, conversaciones resueltas); entornos `vista-previa`, `produccion` y `datos` contigo como aprobador y solo `main`, `web-v*` y `v*`; alertas de Dependabot. Lo único que queda va con H0: añadir la CI obligatoria a la protección cuando exista el primer flujo de CI y aplicar entonces la protección también a los administradores. **Sin autenticación en dos pasos** [usuario FP6]: decidiste no activarla; lo que protege el repositorio es la protección de `main` y los entornos con tu aprobación (7.8.9) | Lista de comprobación marcada |
 | FP7 | Crear etiquetas de *issues* (`area/*`, `peldaño-1` a `peldaño-7`, `puente`, `buena-primera-tarea`, `bloqueante`, `enseña-algo-falso`, `piloto-R0` para tu ronda 0 y `sesion-propia` para los hallazgos de tus sesiones de juego [usuario FP9]...) y los *milestones* (grupos de tareas) H0 a H5 | Un agente prepara un guion con `gh`; tú lo ejecutas. **Guion listo el 18-12-2026**: [`herramientas/configurar-github.ps1`](../herramientas/configurar-github.ps1) (34 etiquetas y los hitos H0 a H5; sin `piloto-R1` a `piloto-R4`, que ya no hacen falta [usuario FP9]); falta que lo ejecutes. El guion no borra nada: las etiquetas `piloto-R1` a `piloto-R4` que ya están en GitHub (lo estaban el 18-12-2026, con los hitos [verificado con `gh label list`]) se quitan a mano, si quieres, con `gh label delete piloto-R1` y las otras tres | Etiquetas visibles en el repositorio |
-| FP8 | Activar **Windows Sandbox** (Windows 11 Pro lo incluye) para el *spike* S2 | Tú. **Hecho el 18-12-2026**: Windows Sandbox activado; falta reiniciar el equipo | `WindowsSandbox.exe` abre (después de reiniciar) |
+| FP8 | Activar **Windows Sandbox** (Windows 11 Pro lo incluye) para el *spike* S2 | Tú. **Hecho el 18-12-2026** y usado en S2 y S10. En este equipo hace falta `<vGPU>Disable</vGPU>` en la plantilla `.wsb`: sin eso, la sesión se corta con el error 0x80072746 [verificado en S2] | `WindowsSandbox.exe` abre |
 | FP9 | ~~Empezar a reclutar probadores: 3 a 5 personas sin experiencia en programación para la ronda 1 (mayo de 2027)~~ | **No se hace** [usuario FP9], 18-12-2026 | No hay probadores externos: las rondas con principiantes pasan a ser sesiones de juego tuyas, en tu equipo y con el diario de sesión, y tras publicar los datos de uso dicen cómo juegan los demás (7.6.8). U13 queda sin objeto (7.12.3) |
 | FP10 | ~~Empezar el registro de horas (fecha, hito, paquete, horas)~~ | **No se hace** [usuario FP10], 18-12-2026 | Sin registro de horas: el avance se mide por hitos terminados y fechas (7.2.1 y 7.2.6) |
 | FP11 [nuevo] | Redactar en la sección de UX las fichas de las pantallas que añadió el canon: P33 a P36 y P08.17 a P08.19 (boceto, estados, atajos y textos), como pide el canon b.8 | Agente de UX y tu revisión. **Hecho el 18-12-2026 y revisado por ti el mismo día** [usuario] | Fichas en `ux-pantallas-y-componentes.md` |
@@ -22542,6 +22872,13 @@ queda sustituida por el catálogo de sistemas (K47 y K48).
 
 ### 7.4.2 H0. Fase 0: *spikes* (del 11-01-2027 al 5-02-2027)
 
+**Cerrada el 20-12-2026.** Los doce *spikes* se superaron, la ADR-001 queda confirmada y los resultados
+están en el [informe](plan/spikes/informe.md). Se hizo entre el 19 y el 20-12-2026, con agentes en
+paralelo; el resto del calendario no se mueve solo por eso (lo recalibra A15). El criterio 4 se cumplió
+de otra forma, explicada en su punto. Los 146 ajustes que salieron están en este plan, con su estado
+uno a uno en [`ajustes-aplicados.md`](plan/spikes/ajustes-aplicados.md). Lo que sigue es el plan de H0
+tal como se escribió antes de hacerla.
+
 **Objetivo:** comprobar con prototipos medibles las suposiciones de la arquitectura antes de
 construir nada definitivo. **Esfuerzo:** 20 a 30 JP (sobre todo de agentes) y 40 a 70 horas tuyas,
 más 1-2 de S12 [usuario U04] y 0,5-1 de WE02 [usuario U05].
@@ -22599,15 +22936,19 @@ medio (pendientes 7 y 8 de la sección de arte). Así se ve la secuencia ya rend
    ADR-002 con el cambio.
 4. El esqueleto de S1 (*workspace*, CI base, `nucleo`, `nucleo-web`, `app/`, `escritorio/`) entra
    en `main`. El resto del código de los *spikes* vive en ramas `spike/*` y **no** se fusiona sin
-   reescribirlo con pruebas.
+   reescribirlo con pruebas. **Desviación, al cerrar H0 (20-12-2026):** se hizo de otra forma. El
+   código de cada *spike* **entró en `main`** por su propia PR, con sus pruebas y con su trabajo de CI
+   obligatorio (8 comprobaciones requeridas), en vez de quedarse en ramas `spike/*`. Ese código **ya es
+   la base de H1**: cada paquete (7.5.1) parte de él, y lo que no valga se reescribe en su paquete, con
+   pruebas. Lo que perseguía el criterio, que no entrara en `main` nada sin probar, se cumple.
 5. La CI comprueba que `src/` y `examples/` no cambian respecto a la etiqueta `clasico-v0.1.0`
    (`git diff --exit-code clasico-v0.1.0 -- src examples`).
 
 **Entregables:** informe; esqueleto en `main`; versiones fijadas (`rust-toolchain.toml`,
 `package-lock.json`); ADR actualizada; capturas de la caja fuerte en noche y día.
 
-**Riesgos del hito:** que los *spikes* se conviertan en producto (caja de tiempo estricta y código
-en ramas aparte); que Windows Sandbox no esté disponible (cuenta de usuario nueva en otra máquina o
+**Riesgos del hito:** que los *spikes* se conviertan en producto (caja de tiempo estricta y, como el
+código entró en `main` según el criterio 4, revisarlo en el paquete de H1 que lo toma); que Windows Sandbox no esté disponible (cuenta de usuario nueva en otra máquina o
 máquina virtual); deriva de versiones respecto a lo verificado el 16-12-2026 (todo fijado y
 Dependabot mensual desde H1).
 
@@ -22704,7 +23045,7 @@ todavía», placa «Versión temprana 0.1») y nada se anuncia fuera hasta que t
 | A5 | Accesibilidad manual | Lista de 7.6.6 completa para este alcance: NVDA con Firefox en el prólogo sin bloqueos; zoom al 200 % sin pérdida; colores forzados de Windows utilizables |
 | A6 | Rendimiento | Primera pantalla jugable (la primera rueda del prólogo, lista para responder, canon d.17) ≤ 490 KB brotli y ≤ 4 s en 4G simulado (mediana de 3 ejecuciones de Lighthouse CI), con el reparto de 6.12.1: interfaz ≤ 100 KB, WASM ≤ 200 KB, fuentes ≤ 90 KB, arte ≤ 60 KB y contenido ≤ 40 KB; apertura con ≤ 5 % de fotogramas por encima de 20 ms en el portátil de referencia |
 | A7 | Guardado fiable | Recargar en 10 puntos aleatorios conserva el estado; exportar en Chromium e importar en Firefox da la misma partida; una partida dañada lleva a P28 con «Importar una copia» |
-| A8 | Sin destello de tema | Una prueba carga con `rc.ajustes.v1` en «Día» y comprueba que `data-tema` está puesto antes del primer pintado. Otra crea dos partidas con modos distintos, cambia de una a otra y recarga: no aparece ningún fotograma con el modo de la otra partida (3.12.13) |
+| A8 | Sin destello de tema | **Siempre contra una compilación** (`vite build`), nunca contra `vite dev`: ahí el CSS llega por JavaScript y siempre hay un destello [verificado en S8]. Una prueba carga con `rc.ajustes.v1` en «Día» y comprueba que `data-tema` está puesto antes del primer pintado. Otra crea dos partidas con modos distintos, cambia de una a otra y recarga: no aparece ningún fotograma con el modo de la otra partida (3.12.13) |
 | A9 | Regresión visual | Referencias aprobadas de L00 a L02 (cada paso) y de las pantallas del hito en 390, 1024 y 1440 px, en noche y día |
 | A10 | El clásico sigue intacto | `cargo run`, `cargo build --examples` y el `git diff` contra `clasico-v0.1.0` en la CI |
 | A11 | Tu sesión de H1 como principiante (7.6.8) [usuario FP9] | **Cierra H1**, medido solo contigo: en una sesión de 90 minutos con unos 70 de juego, en tu equipo, con la `candidata`, una partida nueva y el diario de sesión, terminas el prólogo y la primera caja de los Casilleros sin ayuda de fuera del juego; **ganas de volver**: respondes que sí a «¿Volverías mañana?» y el diario muestra que vuelves a jugar en las 48 horas siguientes; ninguna lámina que anotes como confusa llega a publicarse sin rediseñar; tu SUS ≥ 68 [estimación del umbral], que orienta pero no basta solo; todos los defectos G1 y G2 corregidos antes de publicar. Tus notas anotan además las emociones positivas en cada caja y la respuesta a «¿Qué momento te gustó más?». **Tras publicar** (informe de calibración a las 6 semanas; no bloquea H1, lleva a una `v0.1.x` si falla): al menos el 60 % de las cajas del prólogo y de la primera de los Casilleros que se empiezan terminan abiertas (H03 y H09) y al menos un tercio de las sesiones son de partidas que vuelven (`ausencia` de H01) [estimación del umbral] |
@@ -22713,7 +23054,7 @@ todavía», placa «Versión temprana 0.1») y nada se anuncia fuera hasta que t
 | A14 | Textos | El lint del canon en verde (verbos de b.9, términos de b.10) y revisión con la guía de voz de la dirección creativa |
 | A15 | Recalibración | La fecha real de cierre de H1 y los paquetes terminados con sus JP estimadas, anotados, sin registro de horas [usuario FP10]; previsión de H2 y de la 1.0 actualizada (P50 y P80, 7.2.4) con la velocidad por semana de calendario (7.2.1) y con el margen que dejan las sesiones sin probadores [usuario FP9], con una propuesta sobre el alcance añadido por el canon (R48) y la cifra real de JP por semana que permiten los límites de tu suscripción de IA (R50). A15 todavía no tiene datos de uso: la publicación cierra H1; el primer informe de calibración con datos de uso llega a las 6 semanas de publicar (6.11.6) [usuario U04] |
 | A16 | Escribir, no solo reconocer | En tu sesión de H1 [usuario FP9], escribes **sin ayuda** (ni el plan, ni soluciones, ni IA), en el Playground oficial, el cartel de `J00` y un programa con `let mut` y `+=` que compila e imprime lo que pide un enunciado que no habías visto (lo prepara un agente, CO09). Reconocer código no basta: el principio de transferencia (2.2.1) pide producirlo. **Tras publicar** (informe de calibración; no bloquea H1): acierto al primer intento ≥ 50 % en las ruedas de «escribir con red» y en los huecos tecleados de las paradas 1 y 2 (H04) [estimación del umbral] |
-| A17 | Datos de uso: nada sin permiso y nada de más [usuario U04] | (1) Playwright: `primera-noche.spec.ts` con la opción por defecto y con «Ahora no» hace **cero** peticiones a `/datos/`; con «Compartir datos de uso», solo `POST /datos/v1/lotes`, y cada cuerpo pasa `Lote::validar`. (2) Los cuerpos capturados coinciden byte a byte con «Ver el texto tal cual» de P38 y con «Descargar lo enviado». (3) Con un alias y respuestas tecleadas que contienen una marca única, la marca no aparece en ningún cuerpo. (4) Prueba de propiedades de `datos-uso` (10 000 casos) en verde. (5) «Borrar lo enviado», y «Borrar mi progreso» con la casilla «Borrar también lo enviado» marcada, dejan 0 filas de esas sesiones en la D1 local; sin conexión, la partida no se vacía del todo hasta que el borrado funcione. (6) Apagar vacía la cola al momento. (7) La compilación por defecto no contiene `/datos/v1/`. (8) El Worker no lee cabeceras fuera de su lista (prueba) y no tiene registros de invocación (panel, anotado en S12). (9) **Enlazabilidad:** con 20 partidas simuladas de varias sesiones cada una, ninguna consulta une dos sesiones de una misma partida por coincidencia exacta de campos (los de H01 y los tramos incluidos). (10) Antes de consentir no hay ninguna petición a `/datos/`, tampoco para saber si la recogida está abierta |
+| A17 | Datos de uso: nada sin permiso y nada de más [usuario U04] | (1) Playwright: `primera-noche.spec.ts` con la opción por defecto y con «Ahora no» hace **cero** peticiones a `/datos/`; con «Compartir datos de uso», solo `POST /datos/v1/lotes`, y cada cuerpo pasa `Lote::validar`. (2) Los cuerpos capturados coinciden byte a byte con «Ver el texto tal cual» de P38 y con «Descargar lo enviado». (3) Con un alias y respuestas tecleadas que contienen una marca única **con mayúsculas y un espacio** (`ZZ marca única`), la marca no aparece en ningún cuerpo; en minúsculas y con guiones pasaría por un id de malentendido [verificado en S12]. (4) Prueba de propiedades de `datos-uso` (10 000 casos) en verde. (5) «Borrar lo enviado», y «Borrar mi progreso» con la casilla «Borrar también lo enviado» marcada, dejan 0 filas de esas sesiones en la D1 local; sin conexión, la partida no se vacía del todo hasta que el borrado funcione. (6) Apagar vacía la cola al momento. (7) La compilación por defecto no contiene `/datos/v1/`. (8) El Worker no lee cabeceras fuera de su lista ni ningún campo de `cf` (prueba) y no tiene registros de invocación (panel) [verificado en S12]. (9) **Enlazabilidad:** con 20 partidas simuladas de varias sesiones cada una, ninguna consulta une dos sesiones de una misma partida por coincidencia exacta de campos (los de H01 y los tramos incluidos). (10) Antes de consentir no hay ninguna petición a `/datos/`, tampoco para saber si la recogida está abierta |
 | A18 | Datos de uso: consentimiento informado y legal [usuario U04] | (1) P37 publicada con los apartados de su esquema (6.11.6) y revisada en DO07 por la autoridad peruana [usuario FP15], antes del 30-04-2027. (2) La pregunta, el ajuste, P37 y P38 pasan el lint de A14, axe con 0 violaciones y la lista manual de 7.6.6 (teclado, NVDA, 200 %, lectura fácil); ninguno dice «anónimos»; la casilla «Tengo 16 años o más» empieza sin marcar y sin ella «Compartir datos de uso» no enciende nada. (3) En tu sesión de H1, sin releer P37 ni 6.11.6, explicas por escrito, con tus palabras, qué se comparte y cómo se apaga, y la explicación coincide con P37 [usuario FP9]; como diseñaste la pregunta, esto orienta y no basta solo: cuentan también (2) y la revisión de DO07, y tras publicar cada consulta al contacto de privacidad que muestre que no se entendió se anota en el registro de incidentes y lleva a reescribir el texto. (4) El Cron borra en la D1 local (`wrangler dev`), con la fecha simulada, las filas de más de 180 días. (5) Con el interruptor general cerrado, el primer envío después de consentir recibe `410`, el juego deja de enviar, borra la cola y lo dice en Tus datos |
 
 **Regla «U04 no retrasa el MVP»** [propuesta, usuario U04]. El día de publicar la `v0.1.0`
@@ -22928,7 +23269,7 @@ interfaz solo pinta lo que el núcleo decide.
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
 | NR01 | *Workspace*, `rust-toolchain.toml`, alias de `xtask`, reglas de dependencias comprobadas con `cargo tree` | 1-2 | FP4 | H0 |
-| NR02 | Tipos de contenido, `Catalogo`, carga del JSON por distrito | 3-5 | NR01, XT02 | H0-H1a |
+| NR02 | Tipos de contenido **compilados**, `Catalogo`, carga del JSON por distrito. Los tipos fuente (`RetoFuente`) viven en `xtask`, para que el WASM no cargue con `toml` ni `schemars`; falta el `Reto` con los marcadores resueltos en posiciones [S5] | 3-5 | NR01, XT02 | H0-H1a |
 | NR03 | `Partida`, `Accion`, `Evento`, `despachar(accion, ahora)` (el núcleo no lee el reloj, K76), `VistaPartida`, semilla determinista | 3-5 | NR01 | H0-H1a |
 | NR04 | Evaluación de T01 a T05, T07, T11 y T12; comparación de respuestas con el analizador léxico de `rustc` (`ra-ap-rustc_lexer`); diferencias de salida con `similar` | 5-8 | NR02, NR03 | H1a-H1 |
 | NR05 | Evaluación de T06 con zonas editables, T08, T09 y T10 | 4-7 | NR04 | H2-v0.3 |
@@ -22948,7 +23289,7 @@ interfaz solo pinta lo que el núcleo decide.
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| ME01 | `Escena`, operaciones básicas, `disponer`, instantáneas `insta`, `Sombrear` | 3-5 | NR01, S3 | H0-H1 |
+| ME01 | `Escena`, operaciones básicas, `disponer`, instantáneas `insta`, `Sombrear`. Lo básico viene de S3; faltan las sondas de liberación y capacidad y las operaciones `volver`, `empujar`, `declarar_funcion`, `panico` y `soltar_ficha` | 3-5 | NR01, S3 | H0-H1 |
 | ME02 | Comprobador de préstamos completo con `Vida`; pruebas de propiedades (`proptest`) | 8-14 | ME01 | H2 |
 | ME03 | Disposición de compuestos (`String`, `Vec` con mudanza, *slices*, `struct`, `enum`, `HashMap`, `Option` y `Result`, iteradores) y operaciones nuevas | 6-10 | ME02 | H2-v0.5 |
 | ME04 | Jugadas de minijuego traducidas a operaciones (M1 a M4) | 3-5 | ME02 | H2-v0.5 |
@@ -22957,19 +23298,19 @@ interfaz solo pinta lo que el núcleo decide.
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| TA01 | `rustc` hacia `wasm32-wasip1`, ejecución en wasmtime, *Job Object* de Windows (límites del proceso), prefiltro con `syn`, límites de canon d.17 | 5-8 | NR01, S2 | H0-H2 |
-| TA02 | Arnés de pruebas ocultas, una instancia por prueba, y arnés propio para las pruebas `#[test]` del jugador (sin libtest, 6.10.4). Criterio: el arnés distingue pánico esperado, pánico con otro mensaje y ausencia de pánico | 3-5 | TA01, S10 | H2 |
-| TA03 | Diagnósticos mientras se escribe (`--emit=metadata`) con línea y columna | 2-3 | TA01 | H2 |
-| TA04 | Etapas de `examples/` (T14) según U12, con el módulo `azar` en lugar de `rand` (6.10.5) | 3-6 | TA01, S10, U12 | H2 o 1.1 |
-| TA05 | Proyecto final: *preopen*, entorno controlado, «tu cerradura» por tuberías | 3-5 | TA02, S10 | v0.6 |
+| TA01 | `rustc` hacia `wasm32-wasip1`, ejecución en wasmtime, *Job Object* de Windows (límites del proceso), prefiltro con `syn`, límites de canon d.17. La base viene de S2; faltan el texto de «firma cambiada», los tipos TypeScript generados desde Rust (hoy, copiados en `app/src/lib/taller.ts`) y crear `rustc` suspendido para meterlo en el *Job Object* sin hueco | 5-8 | NR01, S2 | H0-H2 |
+| TA02 | Arnés de pruebas ocultas, una instancia por prueba, y arnés propio para las pruebas `#[test]` del jugador (sin libtest, 6.10.4). Criterio: el arnés distingue pánico esperado, pánico con otro mensaje y ausencia de pánico [cumplido en S10]; varios archivos (`[[archivo]]`) en `probar_reto` | 3-5 | TA01, S10 | H2 |
+| TA03 | Diagnósticos mientras se escribe (`comprobar_codigo`, `--emit=metadata`) con línea y columna, conectados al editor del taller | 2-3 | TA01 | H2 |
+| TA04 | Etapas de `examples/` (T14) según U12, con el módulo `azar` en lugar de `rand` y el límite de tamaño contando solo el código (6.10.5) | 3-6 | TA01, S10, U12 | H2 o 1.1 |
+| TA05 | Proyecto final: *preopen*, entorno controlado, «tu cerradura» por tuberías. El motor viene de S10; faltan los comandos de Tauri `probar_programa` y `jugar_atraco` (6.10.3) | 3-5 | TA02, S10 | v0.6 |
 
 **Herramientas (XT):** `xtask`, las órdenes propias del proyecto.
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
 | XT01 | `cargo xtask wasm` y `cargo xtask web` | 2-3 | NR12 | H0 |
-| XT02 | `cargo xtask contenido`: validación, referencias cruzadas, JSON por distrito con *hash*, esquema con `schemars`, `.taplo.toml` | 4-6 | NR02, S5 | H0-H1a |
-| XT03 | `--verificar` con `rustc`: compila o no, códigos, salida en el *sandbox* del taller, huecos, permutaciones de *parsons*, arreglos, triple coherencia, instantáneas de mensajes, caché por *hash* | 6-10 | XT02, TA01, ME01 | H1a-H2 |
+| XT02 | `cargo xtask contenido`: validación, referencias cruzadas, JSON por distrito con *hash*, esquema con `schemars`, `.taplo.toml`. La base viene de S5; faltan: las referencias a `conceptos.toml`, `malentendidos.toml`, `libro.toml` y los guiones; las cajas y ranuras de `distrito.toml`; `[[archivo]]`; el presupuesto con brotli; y los guiones de S3, que pasan a `contenido/distritos/*/guiones/` y se leen con `memoria::leer_toml`, se validan con `memoria::validar` y salen con el resto del JSON (el `build.rs` de `nucleo-web` desaparece) | 4-6 | NR02, S5 | H0-H1a |
+| XT03 | `--verificar` con `rustc`: compila o no, códigos, salida en el *sandbox* del taller, huecos, permutaciones de *parsons*, arreglos, triple coherencia (`memoria::verificar` y el taller), instantáneas de mensajes, caché por *hash*. Tras S5 faltan `traza`, `escribir`, `encargo`, `montaje` y las plantillas, las 200 permutaciones al azar de ordenar, la caché por SHA-256 y traducir las fichas del Escribano | 6-10 | XT02, TA01, ME01 | H1a-H2 |
 | XT04 | `cargo xtask arte`: Blender sin ventana, AVIF y WebP | 2-4 | A301 | H1 |
 | XT05 | `presupuesto`, `version` (un solo número para escritorio y app), extracción de `rayos-x` | 2-3 | XT01 | H1-v0.3 |
 | XT06 [canon] | Lint pedagógico y del canon (verbos de b.9, términos prohibidos de b.10); `cargo xtask diario analizar` para los diarios de sesión, con las métricas compartidas con `cargo xtask datos` (NR16) [usuario U04] | 2-4 | XT02 y el canon (hecho) | H1 |
@@ -22988,7 +23329,7 @@ interfaz solo pinta lo que el núcleo decide.
 | AP07 | Planes del Jefe: árbol tipado, bloques `:::visual`, enlaces `[[glosario]]`, preguntas finales | 3-5 | XT02, VI01 | H1a |
 | AP08 | Cerradura: marco, resultado, ficha del Escribano, parte de la inspectora, carrito del Tuerto, diario de sesión (fuente también de los datos de uso, AP26) [usuario U04] | 5-8 | AP03, NR04 | H1a-H1 |
 | AP09 | Interfaces de T01 a T05, T07, T11 y T12 | 8-12 | AP08, AP10 | H1a-H1 |
-| AP10 | `CodigoLeible` (resaltado con Lezer) con huecos y `EditorRust` (CodeMirror bajo demanda) | 7-11 | AP02, S4 | H0-H2 |
+| AP10 | `CodigoLeible` (resaltado con Lezer) con huecos y `EditorRust` (CodeMirror bajo demanda). La base viene de S4; faltan el panel de diagnósticos accesible con su anuncio al compilar (CMP-16) y las fichas táctiles de los huecos en móvil. Aquí se decide, con la portada real, si `CodigoLeible` paga los 39,4 KB de Lezer en la primera pantalla o pinta con las fichas del *lexer* de `rustc` (6.12.1) [medido en S4] | 7-11 | AP02, S4 | H0-H2 |
 | AP11 | Interfaces de T06 editable, T08, T09, T10 y T13 | 6-10 | AP09, AP10, TA03 | H2-v0.3 |
 | AP12 | La apertura (corta y completa) con imágenes, CSS 3D y movimiento reducido | 4-6 | AP04, A303, AU02 | H1a-H1 |
 | AP13 | Expediente, estuche de insignias, llavero, Cuaderno | 6-10 | NR07, NR08 | H1-v0.3 |
@@ -22997,7 +23338,7 @@ interfaz solo pinta lo que el núcleo decide.
 | AP16 | Taller, «Preparar el taller» y página de la versión de escritorio | 3-5 | TA01, ES03 | H2 |
 | AP17 | Vista Ciudad (render y máscaras de ventanas encendidas) | 3-5 | A308 | v0.5 |
 | AP18 | `/dev/galeria` y `/dev/reto/[id]` | 2-4 | AP03 | H0 y continuo |
-| AP19 [usuario U05] | *Service worker* y caché por versión, **con una versión que se retira sola** (se da de baja y borra sus cachés) por si hiciera falta volver atrás o un *service worker* saliera roto [propuesta]; no intercepta `/datos/` [usuario U04] | 2-3 (sin cambio) | WE01 | H2 |
+| AP19 [usuario U05] | *Service worker* y caché por versión, **con una versión que se retira sola** (se da de baja y borra sus cachés) por si hiciera falta volver atrás o un *service worker* saliera roto; no intercepta `/datos/` [usuario U04]. **El código ya está desde S7**, apagado: solo hay que poner la bandera `VITE_SERVICE_WORKER=si` en `web.yml` (6.5.7) [verificado en S7] | 2-3 (sin cambio) | WE01 | H2 |
 | AP20 | `textos.ts`, plurales y revisión de textos | 2-4 | Ninguna | Continuo |
 | AP21 | El golpe del siglo: giro, epílogo y créditos finales (P30) | 2-4 | CO07 | v0.6 |
 | AP22 [nuevo] | Pantallas de apoyo: ¿Quién juega? (P02), resúmenes de caja y de distrito (P14, P15), pausa (P23), confirmaciones (P27), estados vacíos (P29), atajos (P31), avisos (P32) | 4-7 | AP03 | H1-H2 |
@@ -23010,7 +23351,7 @@ interfaz solo pinta lo que el núcleo decide.
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| VI01 | `Escenario.svelte`: dibujo de la disposición, transiciones, manivela, velocidad, vista de tabla, narración | 5-8 | ME01, S3 | H0-H1 |
+| VI01 | `Escenario.svelte`: dibujo de la disposición, transiciones, manivela, velocidad, vista de tabla, narración. La base viene de S3; faltan las cintas de tiempo en el margen del código, «Reproducir» y «Pausar», la vista de tabla, el enlace código-lámina en los dos sentidos y Ferro. **Fallo por arreglar** [medido en S11]: si se avanza en los primeros 320 ms tras abrir la lámina, el dibujo se queda fuera de su recuadro; al arreglarlo, quitar la espera de 400 ms de la prueba visual. Con el movimiento reducido del sistema, la lámina tiene que empezar en Reducidas, con fundidos; la de S3 no anima nada (5.7.5) [usuario rev. 1.7] | 5-8 | ME01, S3 | H0-H1 |
 | VI02 | Láminas L00 a L02 | 4-6 | VI01, A204 | H1a-H1 |
 | VI03 | Láminas L03 a L10 | 10-16 | ME02, ME03 | H2 |
 | VI04 | Láminas L11 a L19 | 12-20 | ME03 | v0.3-v0.5 |
@@ -23063,7 +23404,7 @@ ritmo de producción es **una caja por semana**:
 | A210 [nuevo] | Cosméticos y trofeos (sistemas §13): 17 trofeos, 40 sellos, 12 esmaltes, 10 placas, 8 marcos, 13 pañuelos, 6 anillas del llavero y 7 portadas del Cuaderno; llaves en 4 tallas × 3 óxidos | 10-18 | A202 | H2-v0.6 |
 | A301 | Biblioteca de materiales, montajes de luz y guion de render por lotes | 3-5 | S6 | H0 |
 | A302 | ART-T01 puerta de la cámara con 15 pestillos | 3-5 | A301 | H1 |
-| A303 | ART-T02 caja fuerte y su apertura | 3-5 | A301 | H0-H1 |
+| A303 | ART-T02 caja fuerte y su apertura. Tras S6 faltan la secuencia propia de la versión corta (ART-S01b, 5.7.4) y bajar la exposición del marfil del dial (5.9.3) [usuario rev. 1.7] | 3-5 | A301 | H0-H1 |
 | A304 | ART-T03: la hucha (H1, la pide el prólogo), la caja del distrito y la cámara de banco (K127) | 3-5 | A301 | H1-H2 |
 | A305 | ART-T04 cerradura de cristal en corte | 2-4 | A301 | H1 |
 | A306 | ART-T09 Ferro: modelo y fotogramas | 3-5 | A301 | H1-H2 |
@@ -23090,10 +23431,10 @@ ritmo de producción es **una caja por semana**:
 | AC02 | Auditoría manual de cada hito (6 hitos) | 12-18 | Ninguna | H1-H4 |
 | AC03 | Lectura fácil, colores para daltonismo, audio mono | 2-3 | AP02, AU01 | H1 |
 | ES01 | Esqueleto Tauri | 1-2 | AP01, S1 | H0 |
-| ES02 | Comandos de partida: guardar, cargar, exportar, importar; escritura atómica; 3 copias | 2-4 | NR09 | H2 |
-| ES03 | Comandos del taller, permisos de Tauri, CSP | 2-3 | TA01 | H2 |
-| ES04 | Instalador NSIS (≤ 60 MB), actualizaciones firmadas, una sola instancia, estado de ventana, iconos | 3-5 | ES02 | H2 |
-| ES05 | Pruebas de extremo a extremo del escritorio | 2-4 | ES04, S9 | H0-H2 |
+| ES02 | Comandos de partida: guardar, cargar, exportar, importar; escritura atómica; 3 copias. Con ellos, la prueba de S9 pasa a cargar una partida de verdad (E2E-18) | 2-4 | NR09 | H2 |
+| ES03 | Comandos del taller (faltan `probar_pruebas_propias`, `probar_programa` y `jugar_atraco`, y el campo `archivo` en el tipo TypeScript de `Diagnostico`, 6.10.3), permisos de Tauri, CSP | 2-3 | TA01 | H2 |
+| ES04 | Instalador NSIS (≤ 60 MB), actualizaciones firmadas, una sola instancia, estado de ventana, iconos; fijar `mainBinaryName` antes de la primera versión (hoy se instala `escritorio.exe`) y pasar `comprobar-puerto-publicacion.mjs` [S9] | 3-5 | ES02 | H2 |
+| ES05 | Pruebas de extremo a extremo del escritorio, con Playwright por CDP (7.6.1) [S9] | 2-4 | ES04, S9 | H0-H2 |
 | ES06 | Página de descarga, guía de SmartScreen, SHA-256 | 1-2 | ES04 | H2 |
 | ES07 [nuevo, usuario U04] | Escritorio: comando `datos_uso_enviar` con dirección fija y validación; capacidad declarada; sin tocar la CSP de la ventana; prueba de que el taller no produce hechos con código ni mensajes de `rustc` | 1-2 | ES03, NR16 | H2 |
 | WE01 | Configuración del Worker, `_headers`, CSP con *hashes* | 1-2 | AP01, S7 | H0 |
@@ -23105,9 +23446,9 @@ ritmo de producción es **una caja por semana**:
 | WE07 [nuevo, usuario U04] | Totales mensuales (Cron) y consultas de H2 (repaso, taller); revisión de cuotas | 1-2 | WE06 | H2 (antes del 24-11-2027) |
 | CI01 | Flujo base: formato y `clippy` solo de los crates nuevos; `cargo build`, `cargo test` y ejemplos del clásico; `git diff` contra `clasico-v0.1.0` con `fetch-depth: 0` (6.11.4) | 1-2 | NR01 | H0 |
 | CI02 | Trabajos de contenido, web y taller en Windows | 2-3 | XT03 | H1a |
-| CI03 | Matriz de Playwright, axe y regresión visual en contenedor | 2-4 | AP18, S11 | H0-H1 |
+| CI03 | Matriz de Playwright, axe y regresión visual en contenedor. La visual compila Rust dentro del contenedor: si tarda demasiado, el trabajo «Web» le pasa el WASM como artefacto; falta la etiqueta `actualizar-capturas` (7.6.5) [S11] | 2-4 | AP18, S11 | H0-H1 |
 | CI04 | Flujos de publicación web y escritorio, entornos y secretos | 1-2 | WE01, ES04 | H1-H2 |
-| CI05 | Dependabot (con `cooldown` de 7 días), presupuestos, Lighthouse CI, `cargo-deny`; acciones fijadas por SHA, `zizmor`, permisos mínimos, `npm ci --ignore-scripts`, `npm audit signatures` y la comprobación de archivos sensibles con la etiqueta `seguridad-revisada` (6.11.4); la lista de sensibles incluye `deploy/**` y `deploy/cloudflare/wrangler.jsonc` [usuario U05] | 1-2 | CI01 | H1 |
+| CI05 | Dependabot (con `cooldown` de 7 días), presupuestos, Lighthouse CI, `cargo-deny`; acciones fijadas por SHA, `zizmor`, permisos mínimos, `npm ci --ignore-scripts`, `npm audit signatures` y la comprobación de archivos sensibles con la etiqueta `seguridad-revisada` (6.11.4); la lista de sensibles incluye `deploy/**` y `deploy/cloudflare/wrangler.jsonc` [usuario U05]. Dependabot lleva también una entrada de npm para `deploy/cloudflare`, que tiene su propio `package-lock.json`; `ci.yml` pasa sus acciones de `@v4` a SHA y falta el trabajo `sensibles` [S7]; `medir-editor.mjs` descuenta los trozos que la entrada ya carga [S3] | 1-2 | CI01 | H1 |
 | CI06 | Notas de versión con `git-cliff` | 1 | Ninguna | H1 |
 | CI07 [nuevo, usuario U04] | Trabajo `datos` de la CI (Worker a `wasm32-unknown-unknown`, pruebas con D1 local, Playwright con la opción apagada y encendida, comparación de lo capturado con P38); flujo `datos.yml` de despliegue y migraciones con aprobación, en el entorno `datos`; ampliar la lista de `sensibles` (también `xtask/src/datos*`) | 1-2 | CI04, WE06 | H1 |
 | QA01 | Plan de pruebas y archivos de referencia (partidas, retos) | 2-3 | Ninguna | H0 |
@@ -23338,13 +23679,13 @@ enseñar**, las personas que juegan.
 | Contenido | `cargo xtask contenido --verificar` | 7.6.7 | En cada *push* y PR | 6-9 min sin caché con los 557 retos; < 1 min en una PR típica |
 | Tipos y accesibilidad estática | `svelte-check` | Tipos generados desde Rust; avisos de accesibilidad de Svelte tratados como errores | En cada *push* | < 1 min |
 | Componentes | `vitest` 5.1.2 y Testing Library | 7.6.3 | En cada *push* | < 1 min |
-| Extremo a extremo | `@playwright/test` 1.66.0 | 7.6.4 | Cada PR en Chromium; en `main` y antes de cada versión, también Firefox y WebKit | < 10 min por navegador |
+| Extremo a extremo | `@playwright/test` 1.66.0 | 7.6.4 | **De momento, los tres navegadores en cada PR:** tardan menos de un minuto [medido en S4]. Cuando crezca la batería, cada PR en Chromium, y en `main` y antes de cada versión, también Firefox y WebKit. En local, 3 procesos: con 8 a la vez, Firefox no llega a abrir la página | < 10 min por navegador |
 | Regresión visual | Capturas de Playwright en su imagen oficial de la misma versión | 7.6.5 | Cada PR que toca `app/` o guiones | < 5 min |
 | Accesibilidad automática | `@axe-core/playwright` 4.14.1 | 7.6.6 | Dentro de las pruebas de extremo a extremo | Incluido |
 | Rendimiento y tamaño | `cargo xtask presupuesto`; Lighthouse CI 0.17.0 | 7.6.9 | Cada PR | < 3 min |
 | Taller en Windows | `cargo test -p taller` en `windows-latest` | Límites, aislamiento, prefiltro | En cada *push* | < 10 min |
 | Datos de uso [nuevo, usuario U04] | `cargo test` de `datos-uso` (propiedades con 10 000 lotes) y del Worker compilado a `wasm32-unknown-unknown` con D1 local (`wrangler dev`); Playwright con la opción apagada y encendida | Validación, límites, borrado, retención, cabeceras que el Worker no lee; que la compilación por defecto no contiene `/datos/` | Trabajo `datos` en cada *push* que toca `crates/datos-uso`, `servicios/datos` o `app/src/lib/datos-uso` | < 5 min [estimación] |
-| Escritorio de extremo a extremo | La opción que gane en S9 | Arranque, partida, taller | Con cada etiqueta `v*` y una vez por semana | < 10 min |
+| Escritorio de extremo a extremo | **Playwright por CDP** contra la app real, con la *feature* `depuracion-remota` en el perfil de publicación (nunca en la que se publica, 6.10.8) [verificado en S9] | Arranque, partida, taller | Con cada etiqueta `v*` y una vez por semana. Hoy corre además en cada PR: 16,5 min en `windows-latest` [medido en S9]. Propuesta: una sola ronda en las PR y las 5 en la semanal | < 10 min |
 | Accesibilidad manual | NVDA, Narrador, teclado, zoom, colores forzados | 7.6.6 | En cada hito | 1-3 días |
 | Tus sesiones de prueba como principiante [usuario FP9] | Protocolo de 7.6.8, con el diario de sesión; tras publicar, también los datos de uso | ¿Enseña? ¿Se entiende? ¿Apetece volver? | En cada hito | 1-2 semanas |
 
@@ -23388,8 +23729,9 @@ fuera de la carpeta del reto; tiempo máximo de compilación (20 s, canon d.17).
 **`datos-uso`** [usuario U04]: prueba de propiedades (`proptest`) con 10 000 lotes válidos al azar,
 que se serializan sin que ninguna cadena quede fuera de su forma; un lote con un campo inventado se
 rechaza. `Lote::validar` rechaza campos desconocidos, ids mal formados, números fuera de rango, más
-de 100 hechos o más de 48 KB. El Worker tiene además una prueba que falla si lee una cabecera fuera
-de su lista (`Content-Type`, `Content-Length` y `Origin`).
+de 100 hechos o más de 48 KiB. El Worker tiene además una prueba que falla si lee una cabecera fuera
+de su lista (`Content-Type`, `Content-Length` y `Origin`). `servicio-datos` compila también en nativo y
+su SQL se prueba con `cargo test`, en el trabajo `datos` [verificado en S12].
 
 **`xtask`:** un directorio de contenido **roto a propósito** (identificadores repetidos, guion que
 contradice a `rustc`, salida equivocada, código de error equivocado, opción sin malentendido, línea
@@ -23434,7 +23776,7 @@ Playwright; variantes con modo noche y día, movimiento reducido, colores forzad
 | E2E-05 Guardado | Recargar en puntos aleatorios conserva el estado | H1a |
 | E2E-06 Exportar e importar | Entre dos navegadores distintos | H1 |
 | E2E-07 Partida dañada | Lleva a P28 con «Importar una copia» | H1 |
-| E2E-08 Tema | Sin destello; el cambio de modo en Ajustes se ve al momento | H1 |
+| E2E-08 Tema | Sin destello (siempre contra una compilación, no contra `vite dev`; A8); el cambio de modo en Ajustes se ve al momento | H1 |
 | E2E-09 Solo teclado | Recorrido completo; el foco siempre visible (se comprueba el estilo calculado) | H1 |
 | E2E-10 Movimiento reducido | Ninguna animación de desplazamiento | H1 |
 | E2E-11 Lámina paso a paso | Manivela adelante y atrás, vista de tabla, narración | H1 |
@@ -23444,13 +23786,18 @@ Playwright; variantes con modo noche y día, movimiento reducido, colores forzad
 | E2E-15 Consola limpia | Ningún error de CSP ni excepción en todas las rutas | H1 |
 | E2E-16 Repaso | Con el reloj simulado, las llaves vuelven a los 1, 3 y 7 días; no jugar nunca baja la caja de Leitner | H2 |
 | E2E-17 Minijuegos con teclado | M1 a M4 completos sin ratón | H2 |
-| E2E-18 Escritorio | Arrancar, cargar partida, compilar «hola» en el taller (S9) | H2 |
+| E2E-18 Escritorio | Arrancar, cargar partida, compilar «hola» en el taller (S9). Hoy arranca y compila; cuando existan `guardar_partida` y `cargar_partida` (ES02), pasa a jugar una rueda, cerrar la app, volver a abrirla y seguir en la rueda 2, con una carpeta de datos temporal para no tocar la del equipo | H2 |
 | E2E-19 Atajos [nuevo] | Los atajos del canon d.15; los de una tecla se pueden apagar y reasignar y no actúan dentro de campos de texto | H1 |
 | E2E-20 Verbos de los botones [nuevo] | Recorre las pantallas y falla si un botón dice un verbo prohibido (Enviar, Aceptar, OK, Continuar, Reintentar...) | H1 |
 | E2E-21 Partidas [nuevo] | Hasta 6 partidas; borrar una y recuperarla dentro de 30 días | H2 |
 | E2E-22 Modos [nuevo] | Golpe del día con la misma semilla para la misma fecha y partida; mesa de trabajo sin alarmas ni botín | v0.3 |
 | E2E-23 Datos de uso [nuevo, usuario U04] | Con la opción por defecto y con «Ahora no», cero peticiones a `/datos/`; sin la casilla «Tengo 16 años o más», «Compartir datos de uso» no enciende nada; con la casilla y «Compartir datos de uso», solo `POST /datos/v1/lotes`, con cuerpos que pasan `Lote::validar` e iguales a «Ver el texto tal cual» de P38; con una marca única en el alias y en lo tecleado, la marca no sale; «Borrar mi progreso» con «Borrar también lo enviado» deja 0 filas en la D1 local (A17) | H1 |
 | E2E-24 Humo de producción [nuevo, usuario U05] | Contra el dominio principal tras cada despliegue: portada con su placa «Versión temprana 0.N», primera rueda del prólogo, enlace profundo `/plano`, ningún error de CSP, ninguna petición a otros orígenes y `/dev/galeria` en la página 404 (A12). Si la versión lleva los datos de uso [usuario U04], una pasada con «Compartir datos de uso» (el único envío real que se prueba antes de que juegue nadie) que termina con «Borrar lo enviado» y comprueba con `curl` que `/datos/v1/borrar` ya no encuentra nada. Antes del cambio de dominio, la misma prueba contra `revientacajas-ensayo` (6.11.5, fase 2) | H1 |
+
+**Pruebas de sonido** [medido en S7]. Los ejecutores de Linux de GitHub no tienen tarjeta de sonido, y
+sin ninguna salida Firefox no reproduce nada: la CI crea antes una **salida nula de PulseAudio**, y la
+necesita cualquier prueba con audio. El WebKit de Playwright para Windows no reproduce audio: ese caso
+solo se mide en Safari.
 
 **Datos de prueba:** una ruta de desarrollo carga una partida en un estado concreto (solo existe en
 compilaciones de desarrollo). **Pruebas intermitentes:** un reintento en la CI; la que falla de
@@ -23472,11 +23819,21 @@ Dos capas, porque cada una ve cosas distintas:
 
 **Para que sea determinista (S11):** imagen oficial de Playwright de la misma versión; fuentes
 propias en el repositorio; animaciones desactivadas; cursor de texto oculto; semilla y fecha fijas;
-esperar a que carguen las fuentes.
+esperar a que carguen las fuentes. Tres detalles [medido en S11]:
+
+- **Las fuentes.** `document.fonts.ready` no basta: una fuente que aún no se ha usado no está
+  «cargando». La prueba comprueba además que cada familia que usa la página está `loaded`.
+- **La fecha.** No sirve el reloj de Playwright (`page.clock.setFixedTime`): también para
+  `performance.now()`, y las transiciones de Svelte no terminan nunca. Un guion propio fija `Date` y
+  `Math.random` antes de cargar la página.
+- **La tolerancia.** Así, 130 de 130 comparaciones salen idénticas, y la CI corre con **tolerancia 0**.
+  Las de la tabla quedan para ejecutarlo sin `--exacto`. Se mantiene 0 hasta la primera falsa alarma
+  (R24) [propuesta].
 
 **Cómo se actualizan las referencias:** solo en una PR con la etiqueta `actualizar-capturas`; la CI
 sube las imágenes de diferencias; **tú las apruebas**, porque eres el director de arte. Nunca se
-actualizan referencias en una PR que no explique el cambio visual. Las capturas de WebView2
+actualizan referencias en una PR que no explique el cambio visual. La regla de la etiqueta todavía no
+está en la CI: hoy se actualizan a mano con `--update-snapshots` (CI03) [S11]. Las capturas de WebView2
 (escritorio) no tienen referencias automáticas: se revisan a mano en cada hito.
 
 Las variantes que se capturan son las mismas que ya prueban las maquetas. Dos ejemplos: la ficha
@@ -23564,7 +23921,7 @@ flowchart LR
 |---|---|---|
 | Estructura | Esquema; identificadores únicos y **estables** (uno retirado nunca se reutiliza); referencias cruzadas (guiones, insignias, etapas de `examples/`, conceptos `Cxx.y`); de 1 a 3 conceptos por reto; nivel N1, N2, N3 o caja del distrito; cada reto en una sola ranura; 3 cajas obligatorias de 4 a 6 ruedas y caja blindada de 6; **al menos 2 variantes por ranura** | `xtask contenido` |
 | Verdad | Con `rustc` 1.100.0: compila o no; códigos y línea exactos; salida exacta ejecutada en el *sandbox* del taller e igual en nativo y en WASM; pánicos esperados; cada respuesta aceptada de un hueco compila y da la salida; cada incorrecta conocida falla o da otra salida; cada orden aceptado de un *parsons* compila; cada arreglo aceptado compila y pasa sus pruebas; **triple coherencia** de cada guion; instantáneas de los mensajes de `rustc` | `xtask contenido --verificar` |
-| Pedagogía | Cada opción incorrecta con su malentendido y texto propio; 3 pistas escritas para ese reto y en orden; la pista no contiene la respuesta; explicación presente; líneas de código: aviso desde 60 columnas y error desde 72 (canon d.17); líneas por reto dentro del límite del temario; identificadores de código sin tildes ni eñes; código con `rustfmt`; reparto N1, N2 y N3 de cada caja a ±10 puntos del canon d.2 | Lint pedagógico (XT06) |
+| Pedagogía | Cada opción incorrecta con su malentendido y texto propio; 3 pistas escritas para ese reto y en orden; la pista no contiene la respuesta; explicación presente; líneas de código: aviso desde 61 columnas y error desde 73 (canon d.17); líneas por reto dentro del límite del temario; identificadores de código sin tildes ni eñes; código con `rustfmt`; reparto N1, N2 y N3 de cada caja a ±10 puntos del canon d.2 | Lint pedagógico (XT06) |
 | Canon y voz | Ningún término prohibido del canon b.10 fuera de sus excepciones; ningún verbo prohibido en botones (b.9); comillas angulares en los diálogos; aviso si una frase pasa de 25 palabras; «usted» solo en boca del Escribano | Lint del canon (XT06) |
 | Traducción | Cada mensaje, etiqueta y `help:` de `rustc` que llega al jugador tiene traducción; si falta una, la CI falla | `xtask contenido --verificar` |
 | Enlaces | Enlaces externos vivos (con `lychee` 0.24.2), salvo `book.rustlang-es.org`, que bloquea las peticiones automáticas y se revisa a mano en cada hito | `lychee` |
@@ -23757,16 +24114,16 @@ siguiente sesión. Todo cambio de contenido vuelve a pasar la verificación de l
 | WASM del núcleo | ≤ 200 KB brotli (perfil `wasm`, 6.12.1) |
 | Fuentes de la carga inicial (Archivo y Besley) | ≤ 90 KB |
 | Índice del contenido y JSON de un distrito | ≤ 20 KB y ≤ 40 KB |
-| Primera pantalla jugable (la primera rueda del prólogo, lista para responder) | ≤ 490 KB y ≤ 4 s en un móvil medio con 4G |
+| Primera pantalla jugable (la primera rueda del prólogo, lista para responder) | ≤ 490 KB y ≤ 4 s en un móvil medio con 4G (qué es «4G» y cómo se mide, en 6.12.1) |
 | Arte de la primera pantalla | ≤ 60 KB |
 | Arte por parada y audio por parada | ≤ 300 KB y ≤ 1,2 MB (diferido, solo con sonido) |
-| Por tipo de caja | ≤ 25 + 60 KB de capas y ≤ 500 KB de apertura a 2x |
+| Por tipo de caja | ≤ 25 + 60 KB de capas y ≤ 500 KB de apertura a 2x, medidos en AVIF |
 | Cámara final | ≤ 1,4 MB |
 | CodeMirror (editor) | ≤ 160 KB, bajo demanda |
 | Memoria de imágenes | ≤ 150 MiB en el pico de la apertura; ≤ 60 MiB fuera |
 | Instalador de Windows | **≤ 60 MB**: recursos ≤ 32 MB y programa ≤ 25 MB; nunca descargas obligatorias tras instalar (K71) |
 | Módulo de datos de uso | ≤ 8 KB brotli, cargado solo tras consentir y fuera de la primera pantalla [propuesta, usuario U04] |
-| Lote de datos de uso | ≤ 100 hechos y ≤ 48 KB [propuesta, usuario U04] |
+| Lote de datos de uso | ≤ 100 hechos y ≤ 48 KiB (49 152 bytes) [propuesta, usuario U04] |
 
 **Ejecución** [estimación; se calibran en H0 y H1]:
 
@@ -23781,8 +24138,8 @@ siguiente sesión. Todo cambio de contenido vuelve a pasar la verificación de l
 | Láminas | 60 fps en el portátil modesto | Panel de rendimiento |
 | La apertura | ≤ 5 % de fotogramas por encima de 20 ms | Ídem |
 | Memoria de la pestaña tras 1 h de juego | ≤ 250 MB, contando el pico de imágenes de la apertura (≤ 150 MiB) y el audio de un lugar (≤ 40 MB) | Herramientas del navegador |
-| Arranque del escritorio | ≤ 3 s | Cronómetro en el equipo de referencia |
-| «Hola» en el taller (compilar y ejecutar) | ≤ 5 s | Prueba en `windows-latest` (se calibra en S2) |
+| Arranque del escritorio | ≤ 3 s | Cronómetro en el equipo de referencia (el núcleo está listo a los ~400 ms [medido en S9]) |
+| «Hola» en el taller (compilar y ejecutar) | ≤ 5 s | Prueba en `windows-latest` (145 ms en el equipo del proyecto y 1,6 s la primera vez en Windows Sandbox [medido en S2]) |
 | Memoria del escritorio | ≤ 300 MB | Administrador de tareas |
 
 **Dispositivos de referencia:** tu equipo de desarrollo; un **portátil modesto** (4 núcleos,
@@ -23815,7 +24172,7 @@ vuelve a su carril.
       identificador estable (sigue el capítulo del temario: `R05.1`) y de 1 a 3 conceptos `Cxx.y`
       (el primero es el principal).
 - [ ] Un solo concepto nuevo; dentro del límite de líneas del temario para su capítulo; aviso desde
-      60 columnas y nunca más de 72; código con `rustfmt`; identificadores sin tildes ni eñes.
+      61 columnas y nunca más de 72; código con `rustfmt`; identificadores sin tildes ni eñes.
 - [ ] `cargo xtask contenido --verificar` en verde: lo que el reto afirma (compila, no compila con
       tal código en tal línea, imprime tal salida, entra en pánico) es lo que hace `rustc` 1.100.
 - [ ] Cada opción incorrecta representa un malentendido documentado, con texto propio que explica
@@ -23945,7 +24302,7 @@ vuelve a su carril.
 |---|---|---|
 | `main` | La única rama de integración. Siempre verde y jugable | Protegida: solo por PR, con la CI obligatoria y tu aprobación; historial lineal (fusión con *squash* [usuario U06]) |
 | `<área>/<descripción-corta>` | Trabajo normal: `nucleo/evaluar-compila`, `contenido/casilleros-caja-2`, `app/dial`, `arte/apertura-caja-fuerte`, `taller/should-panic`, `ci/regresion-visual` | Minúsculas, sin tildes; vida de una semana como mucho; una PR es un cambio que se puede revisar (unas 400 líneas de código o hasta 10 retos) |
-| `spike/s<n>-<tema>` | Prototipos de la Fase 0 | No se fusionan; lo aprovechable se reescribe con pruebas |
+| `h0/s<n>-<tema>` (el plan decía `spike/s<n>-<tema>`) | Prototipos de la Fase 0 | Se fusionaron en `main` por PR, con sus pruebas y su trabajo de CI, y son la base de H1 (criterio 4 de H0, 7.4.2). Un prototipo futuro que no traiga pruebas no se fusiona: lo aprovechable se reescribe con ellas |
 | `actualizacion/<pieza>-<versión>` | Actualizaciones grandes: Tauri, TypeScript, wasmtime, Rust trimestral | Rama aparte, como pide la arquitectura |
 | `peldano/<n>-<tema>` | Tus propias contribuciones (7.9.8) | Las revisa el agente mentor |
 
@@ -24064,11 +24421,11 @@ principal [usuario U05]: por eso la `candidata` se juega antes de etiquetar.
 
 | Tipo | Dónde | Cómo |
 |---|---|---|
-| Fuentes de arte (`.blend`, SVG maestros, `.kra`, grabaciones `.wav`) | `arte/` | **Git LFS** (almacén aparte para archivos grandes). Cuota gratuita: 10 GiB de almacenamiento y 10 GiB de descarga al mes [verificado en fuentes de 2026]. Presupuesto interno ≤ 5 GiB |
+| Fuentes de arte (`.blend`, SVG maestros, `.kra`, grabaciones `.wav`) | `arte/` | **Git normal de momento**: los dos `.blend` pesan 105 y 323 KB [medido en S6]. Cuando un `.blend` pase de unos 5 MB, y para los WAV, **Git LFS** (almacén aparte para archivos grandes). Cuota gratuita: 10 GiB de almacenamiento y 10 GiB de descarga al mes [verificado en fuentes de 2026]. Presupuesto interno ≤ 5 GiB |
 | Maestros PNG de 16 bits de los renders | Fuera del repositorio (copia local y copia de seguridad) | Se regeneran desde los `.blend` |
 | Recursos optimizados (WebP, AVIF, `woff2`, Opus, AAC) | `app/static/` | Git normal: son pequeños y tienen presupuesto |
 | CI | Descarga del código sin LFS | La CI nunca gasta la cuota de descarga; `cargo xtask arte` solo corre en local |
-| `.gitattributes` | Hoy: `* text=auto eol=lf` [verificado] | Añadir los patrones de LFS de `arte/` y marcar los binarios |
+| `.gitattributes` | Hoy: `* text=auto eol=lf` [verificado] | Marcar los binarios; los patrones de LFS de `arte/`, solo cuando haga falta |
 
 Cuidado: los objetos de LFS **siguen contando** aunque se borren del repositorio [según fuentes de
 terceros]; se revisa el tamaño antes de añadir archivos grandes.
@@ -24461,11 +24818,11 @@ porque no hay probadores [usuario FP9]); R63 es nuevo en la versión 1.5.
 | R21 | **Sin licencia** (arq. R15) | Segura hasta que FP5 añada la licencia | Bajo (alto para contribuciones y SignPath) | U01 decidida (a) el 16-12-2026 [usuario U01]: FP5 añade `LICENSE-MIT`, `LICENSE-APACHE` y `contenido/LICENSE`; con eso se cierra | Tú | El repositorio sigue sin licencia al cerrar la Fase P |
 | R22 | **Arte de personajes**: falta capacidad para ilustrar 7 personajes con calidad | Alta | Medio | Siluetas planas («retrato de rotulista»); 3 expresiones en el MVP; encargo si hace falta (U08) | Tú y agente de arte | No apruebas los bustos tras dos rondas de cambios |
 | R23 | **Música por capas cara** | Media | Medio | Una capa en el MVP; capas solo en El Puerto como prueba; decisión de encargo en H2 (U09) | Tú | Ninguna previsible |
-| R24 | **Regresión visual inestable** (falsas alarmas) | Media | Medio | S11; imagen oficial de Playwright; fuentes propias; tolerancias por tipo | Agente de pruebas | Más de una falsa alarma por semana |
+| R24 | **Regresión visual inestable** (falsas alarmas) | Media | Medio | S11 lo dejó en 130 de 130 idénticas con tolerancia 0 [medido en S11]; imagen oficial de Playwright; fuentes propias; tolerancias por tipo si aparece la primera falsa alarma | Agente de pruebas | Más de una falsa alarma por semana |
 | R25 | ~~**Pocos probadores** principiantes o abandono antes de medir la retención~~ | Cerrado | Cerrado | No hay probadores externos [usuario FP9]: las pruebas son tus sesiones (7.6.8). El riesgo que queda es otro: R63 | Ninguno | Ninguna |
 | R26 | **Los mensajes de `rustc` cambian** entre versiones | Media | Medio | Versión fijada; revisión trimestral con instantáneas y clases A a F | Agente de CI y tú | Diferencias de instantáneas sin revisar |
 | R27 | **Oracle recupera la VM** por inactividad. Desde H1 sirve solo el modo clásico, con menos tráfico todavía [usuario U05] | Media | Bajo | 7.8.8: aceptar, guiones de reinstalación, entrar en la consola de vez en cuando. La IP efímera se conserva al parar y arrancar [verificado en Oracle] y solo cambia si se recrea la VM: el túnel no depende de ella (conexión saliente), solo el SSH (atajo de 6.11.5). Si la VM no vuelve en una semana, una PR quita los enlaces al modo clásico en línea | Tú | Correo de Oracle; `comprobar-dominios.sh` falla en el modo clásico |
-| R28 | **Cuota de Git LFS** (arte AR8) | Baja | Medio | CI sin LFS; maestros de render fuera del repositorio; presupuesto de 5 GiB | Agente de arte | Más de 5 GiB usados |
+| R28 | **Cuota de Git LFS** (arte AR8) | Baja | Medio | Hoy no se usa LFS (7.8.7) [S6]; CI sin LFS; maestros de render fuera del repositorio; presupuesto de 5 GiB | Agente de arte | Más de 5 GiB usados |
 | R29 | **Enlaces al Libro en español** no comprobables automáticamente | Media | Bajo | Revisión manual en cada hito; exclusión en `lychee` | Agente de pruebas | Un enlace roto reportado |
 | R30 | **Minijuegos de arrastrar** poco accesibles | Media | Medio | Alternativa completa de teclado obligatoria; recorrido E2E-17 | Agente de visualizaciones | axe o NVDA fallan en un minijuego |
 | R31 | **Las fuentes superan su presupuesto** (Recursive variable con 5 ejes) | Media | Bajo | S11; instancias estáticas o ejes recortados | Agente de interfaz | Más de 150 KB |
@@ -24659,7 +25016,7 @@ opciones y el porqué de cada recomendación, para que se vea de dónde viene ca
 
 | Orden | Id | Decisión | Opciones | Recomendación y por qué | Cuándo |
 |---|---|---|---|---|---|
-| 14 | **U17** | Recordatorio de repaso en escritorio | (a) Opcional y apagado por defecto: uno al día como mucho, con texto neutro. (b) Ninguno | **(a)**, desde H2 (cuando existe el repaso) y solo si el plugin de notificaciones de Tauri se verifica en el *spike* S9 | Al empezar H2 (31-05-2027) |
+| 14 | **U17** | Recordatorio de repaso en escritorio | (a) Opcional y apagado por defecto: uno al día como mucho, con texto neutro. (b) Ninguno | **(a)**, desde H2 (cuando existe el repaso) y solo si el plugin de notificaciones de Tauri se verifica en el *spike* S9. **S9 lo verificó a medias:** el aviso sale, pero en escritorio el plugin ignora la programación, así que solo avisa **con la app abierta** a esa hora. Avisar con ella cerrada pediría una tarea programada de Windows o `ScheduledToastNotification` [sin verificar]. Si eliges (a), hay que decir cuál de las dos. En los dos casos lo lanza el *backend*, sin permisos `notification:*`; sin instalar, el aviso sale a nombre de PowerShell | Al empezar H2 (31-05-2027) |
 | 15 | **U07** | ¿1.0 completa o «1.0 esencial»? | Completa (557 retos, música por capas, vista Ciudad...) o esencial (unos 370 retos y menos adorno; lo demás, en la 1.1) | **Planificar la completa** y activar la esencial si al cerrar H2 la desviación supera el 30 %. Con la palanca nueva de modos y cosméticos (7.2.5). Con 20 h por semana, la esencial cabe hacia diciembre de 2028 y la completa llega en 2029 (7.2.4) | Al cerrar H2 (fecha objetivo 29-10-2027; P50 finales de enero de 2028). El informe de los datos de uso entra como una fuente más, junto a tu sesión de H2 [usuario U04] [usuario FP9] |
 | 16 | **U14** | Etapa nueva de `examples/` para *lifetimes* | Sí (archivo nuevo y cambio de la ruta del README) o no | **No en la v1**: no se tocan las 14 etapas | Antes de la v0.5 (1-05-2028) |
 | 17 | **U18** | ¿El contrarreloj (la ronda del sereno) entra en la 1.0? | (a) Sí, apagado por defecto. (b) Después de la 1.0 | **(a)** con la 1.0 completa: es una variante pequeña de la cerradura y da variedad a quien ya domina; con la «1.0 esencial», pasa a la 1.1 | En la v0.6 (31-07-2028) |
@@ -24790,20 +25147,34 @@ en la tarea FP12 el 18-12-2026, antes de que empiece H1a [usuario FP12]):
     `revientacajas-beta` y la mudanza en H2. Manda este plan (6.11.5 y 6.11.6); como el resto de
     los anexos, esas secciones no se editan.
 
-**Por verificar antes de usarlo:** que `#[should_panic]` funcione en `wasm32-wasip1` (S10); la media
-de referencia del SUS (68); Opus en WebM y AVIF de 10 bits en Safari (S7); la memoria de la apertura
-en un móvil medio; el plugin de notificaciones de Tauri (S9, para U17); el precio del programa de
+**Preguntas que dejaron los *spikes*** (H0, 20-12-2026). Las respondiste el 21-12-2026 [usuario rev. 1.7], menos dos
+que esperan a su momento:
+
+| Pregunta | Estado | Dónde |
+|---|---|---|
+| Movimiento reducido del sistema (S3) | Empieza en Reducidas | 5.7.5 y canon d.14; la lámina se corrige en VI01 |
+| La apertura corta (S6) | Una secuencia propia | 5.7.4 y 4.7.5; se hace en A303 |
+| La luz de día de la apertura (S6) | **Pendiente:** la decides al ver la caja en pantalla ([guía](plan/spikes/s6-revision.md)). Mientras tanto, 3400 K y 45 W | 5.10.5 |
+| El tono del dial frente al render (S6) | Se baja la exposición del marfil en Blender | 5.9.3 y 5.16; A303 |
+| Las notas a lápiz de las láminas (S11) | Un archivo aparte de unos 22 KB, con la primera lámina que las use | 5.4.3 y 6.12.1 |
+| Las cursivas de Archivo y Besley (S11) | No se cargan: basta la inclinada | 5.4.2 |
+| El tamaño de las etapas 09 a 14 en T14 (S10) | El límite cuenta solo el código | 6.10.5 y canon d.17; TA04 |
+| El atraco de la fase 6 (S10) | Todos los turnos de una vez | 2.8 y 6.10.8 |
+| El recordatorio de repaso (S9; U17) | **Pendiente:** la decides al empezar H2, cuando exista el repaso | 7.12.3 |
+
+**Por verificar antes de usarlo:** la media
+de referencia del SUS (68); Opus en WebM y AVIF de 10 bits en Safari (S7 lo dejó preparado); la memoria
+de la apertura en un móvil medio; el precio del programa de
 desarrolladores de Apple; que la Microsoft Store admita una app que lanza el `rustc` del jugador;
 las páginas oficiales de Tauri sobre WebDriver y de Oracle sobre los recursos gratuitos.
 
-**Por verificar de los datos de uso** (U04, 6.11.6; lo comprueban S12, ES07 o la revisión de DO07
-con la autoridad peruana [usuario FP15]): que
-`observability.enabled = false` apague del todo los registros de Workers; que la jurisdicción `eu`
-de D1 esté disponible en el plan gratuito; que `workers-rs` conviva con la versión de
-`wasm-bindgen` de `nucleo-web` en un solo `Cargo.lock`; el tamaño del Worker en Rust y su arranque
-frente a los límites vigentes; que el Worker del juego siga sirviendo archivos estáticos si la
-cuenta agota sus 100.000 peticiones diarias; que Web Analytics, *Browser Insights* y Zaraz vengan
-apagados en el dominio; que el DPA de Cloudflare cubra las cuentas del plan gratuito; el límite de
+**Por verificar de los datos de uso** (U04, 6.11.6; lo comprueban ES07 o la revisión de DO07
+con la autoridad peruana [usuario FP15]). S12 ya confirmó que `observability.enabled = false` apaga los
+registros, que la jurisdicción `eu` de D1 está en el plan gratuito, que `workers-rs` comparte
+`Cargo.lock` con `nucleo-web`, y el tamaño y el arranque del Worker [verificado en S12]. Queda: que el
+Worker del juego siga sirviendo archivos estáticos si la
+cuenta agota sus 100.000 peticiones diarias; que Web Analytics siga apagado en el dominio el día del
+cambio (estaba encendido, y se apagó en S12); que el DPA de Cloudflare cubra las cuentas del plan gratuito; el límite de
 64 KiB de `fetch` con `keepalive`; que el cliente HTTP del actualizador de Tauri se pueda reutilizar
 sin añadir peso; en Perú, si hay que inscribir el banco de datos y comunicar el flujo
 transfronterizo, qué dirección del responsable basta, si la casilla «Tengo 16 años o más» es un
@@ -24812,18 +25183,16 @@ México; si hace falta un representante en la UE y cuánto cuesta; el coste de u
 especialista; la proporción de personas que aceptan compartir datos (afecta a la capacidad y a
 R60); el reenvío de correo gratuito de Cloudflare para la dirección de privacidad; qué funciones de la zona (Bot Fight Mode, Email Address
 Obfuscation, Rocket Loader) se aplican a un Worker en ruta o dominio propio (ensayo de la fase 2);
-que `wrangler d1 execute --remote` acepte un *token* de solo lectura; el `build.cwd` del Worker de
-datos y si un despliegue conserva el modo de fallo cerrado de su ruta (S12).
+que `wrangler d1 execute --remote` acepte un *token* de solo lectura; y si un segundo despliegue
+conserva el modo de fallo cerrado de la ruta del Worker de datos (el primero lo creó cerrado
+[verificado en S12]).
 
 **Por verificar del cambio de dominio** (U05, 6.11.5; lo comprueban el ensayo, WE02 o
 `comprobar-dominios.sh`): cuántos segundos tarda una ruta nueva en servir la web y cuánto dura el
 hueco del dominio personalizado con el panel; que un Worker solo de archivos estáticos sirva bien
 por una ruta de zona, enlaces profundos incluidos; que el certificado universal cubra el nombre
 mientras llega el certificado avanzado; cómo trata `wrangler deploy` una ruta o un dominio añadidos
-en el panel, y si sin terminal interactiva intenta sobrescribir registros DNS; cómo se encienden
-y se apagan las URL de versión para una prueba técnica (ajuste del panel o despliegue con
-`"preview_urls": true`) y que, apagadas, dejen de responder (S7); si las URL de versión llevan
-`X-Robots-Tag: noindex` (importa porque son públicas mientras están encendidas); los nombres
+en el panel, y si sin terminal interactiva intenta sobrescribir registros DNS; los nombres
 exactos de las pantallas de reglas de redirección en el panel; si las partidas abiertas del modo
 clásico siguen conectadas tras activar la ruta hasta que se recarga la página; si la VM trae `dig` y
 si `cloudflared` 2026.4.0 o posterior conecta en ella con `--edge-ip-version auto`; que «Always Use
@@ -24833,7 +25202,8 @@ avanzado no tenga coste en el plan gratuito.
 **Decisiones tuyas:** U01 a U06 y las diez del canon (7.12.4), tomadas el 16-12-2026
 ([`decisiones.md`](plan/decisiones.md)). FP15 ya está respondida (18-12-2026) [usuario FP15]; quedan la consulta a
 la autoridad peruana (como tarde el 15-03-2027), con la política revisada antes del 30-04-2027, y FP14 antes de S7
-(25-01-2027); y U07 a U19, cada una en su fecha (7.12.3).
+(25-01-2027); y U07 a U19, cada una en su fecha (7.12.3), menos U12, decidida (A) el 20-12-2026
+[usuario U12], y U13, sin objeto. Las que abrieron los *spikes*, en la tabla de arriba.
 
 ---
 
@@ -24849,8 +25219,8 @@ tabla dice qué hay en cada archivo y cuándo conviene abrirlo. Las rutas son re
 | Archivo | Qué contiene | Cuándo consultarlo |
 |---|---|---|
 | [`plan/canon.md`](plan/canon.md) | La fuente única de verdad: orden de autoridad, glosario canónico (personajes, lugares, estructura, pantallas y rutas, verbos de los botones, términos prohibidos), tabla maestra de paradas y temario, cifras canónicas, registro de los 113 conflictos (K01 a K113, todos cerrados: K97 y K103, el 18-12-2026 en la Fase P) y las 19 decisiones del usuario, con U01 a U06 ya decididas | Siempre que dudes de un nombre, una cifra, el texto de un botón o una ruta. Manda sobre todo lo demás |
-| [`plan/maestro/`](plan/maestro/01-vision-y-mundo.md) | Los siete capítulos de este documento por separado (`01-vision-y-mundo.md` a `07-hoja-de-ruta.md`), tal como los escribió la edición antes del ensamblado | Para trabajar un capítulo suelto. Las correcciones de coherencia del ensamblado (registro de cambios) están solo en este documento, y los capítulos sueltos no incluyen las revisiones 1.1 y 1.2: describen todavía las recomendaciones (a) de U04 y U05, que no elegiste |
-| [`plan/decisiones.md`](plan/decisiones.md) | Tus respuestas a las decisiones del usuario: U01 a U06 y las diez del canon (f.2), decididas el 16-12-2026, con el formato del apartado [7.12.6](#7126-plantilla-para-docsplandecisionesmd) | Para saber qué decidiste y cuándo. Lo actualizas con cada decisión nueva (U07 a U19); ya lleva las respuestas de FP15 y las de FP12 y FP13 (18-12-2026) |
+| [`plan/maestro/`](plan/maestro/01-vision-y-mundo.md) | Los siete capítulos de este documento por separado (`01-vision-y-mundo.md` a `07-hoja-de-ruta.md`), con el mismo texto que aquí: desde la versión 1.6 son una copia literal de cada capítulo. Los enlaces son los de este documento (relativos a `docs/`) | Para trabajar un capítulo suelto. Se cambia primero este documento y después se vuelve a copiar el capítulo |
+| [`plan/decisiones.md`](plan/decisiones.md) | Tus respuestas a las decisiones del usuario: U01 a U06 y las diez del canon (f.2), decididas el 16-12-2026, con el formato del apartado [7.12.6](#7126-plantilla-para-docsplandecisionesmd) | Para saber qué decidiste y cuándo. Lo actualizas con cada decisión nueva (U07 a U19); ya lleva las respuestas de FP15 y las de FP12 y FP13 (18-12-2026), U12 y las de la revisión 1.7 (21-12-2026) |
 | [`plan/propuestas-fase-p.md`](plan/propuestas-fase-p.md) | Las opciones, cuentas y recomendaciones de las seis decisiones de FP12 y FP13 (K97, K103 y las reglas 1 a 4), que elegiste el 18-12-2026 | Para ver por qué se eligió cada opción y qué archivos tocaba |
 
 ## Secciones de detalle
@@ -24951,7 +25321,7 @@ su propia tabla de palabras.
 | Contraste | Cuánto se distingue un texto de su fondo. Se mide con un número: 4,5:1 es el mínimo para texto normal según las pautas WCAG. |
 | Datos de uso | Hechos del juego, sin tu nombre (qué rueda, si encajó, qué pista, cuánto tardó, qué ficha leyó), que solo salen del equipo si eliges «Compartir datos de uso». Vienen apagados, nunca llevan lo que escribes y puedes ver, descargar y borrar lo enviado. Llevan un número de sesión al azar: son seudónimos, y en pantalla nunca se llaman «anónimos» (plan 6.11.6, K110). |
 | Hecho | Una cosa que pasó en el juego y que se puede enviar: «la rueda R01.2 no encajó». En la interfaz se dice «hecho» (P38). |
-| Lote | Un paquete de hasta 100 hechos y 48 KB que se envía de una vez. |
+| Lote | Un paquete de hasta 100 hechos y 48 KiB (49 152 bytes) que se envía de una vez. |
 | Número de sesión | 128 bits al azar que ordenan los hechos de una sesión y permiten borrarlos. Cambia en cada sesión: no sirve para seguir a nadie de un día a otro. |
 | Worker | Programa pequeño que Cloudflare ejecuta en su red. La web del juego son archivos estáticos servidos por un Worker sin código propio; los datos de uso los recibe otro Worker aparte, en `/datos/*`. |
 | D1 | La base de datos de Cloudflare donde el Worker de datos guarda los hechos, 180 días como mucho. |
@@ -25228,6 +25598,8 @@ Continuar, Más información, Reintentar, Skip, Submit y Abrir a secas.
 | **1.3** | 18-12-2026 | Tus seis decisiones de las tareas FP12 y FP13 de la Fase P aplicadas, todas con la opción recomendada: K97 (73 retos en el MVP; banco de 557 retos y 580 piezas evaluables), K103 (la taquilla cuenta: 4 cajas en el prólogo) y las reglas 1 a 4 (llaves `C00`, placa del prólogo, silenciador que se gasta al probar y parada «Convalidada»). Canon 1.3 (e.9), con K97 y K103 cerrados. Las fechas no se mueven. Detalle en [Cambios de la versión 1.3](#cambios-de-la-versión-13-fp12-y-fp13) |
 | **1.4** | 18-12-2026 | Revisión del canon y de los documentos, sin decisiones nuevas tuyas: quince contradicciones arregladas (K114 a K128), entre ellas el ejemplo de desbordamiento de `J02`, que no compilaba, y prefijos nuevos para que ningún código signifique dos cosas; cinco decisiones pequeñas (K129 a K133, en `propuestas-fase-p.md`, apartado C), que tomaste el mismo día con la opción recomendada. Canon 1.4 (e.10). Las fechas no se mueven. Detalle en [Cambios de la versión 1.4](#cambios-de-la-versión-14-revisión-del-canon) |
 | **1.5** | 18-12-2026 | Tus decisiones sobre tres tareas de la Fase P: sin autenticación en dos pasos en GitHub (FP6), sin probadores externos (FP9: las rondas con principiantes pasan a ser sesiones de juego tuyas y, tras publicar, se contrastan con los datos de uso; U13 queda sin objeto; R25 cerrado y R63 nuevo) y sin registro de horas (FP10: el avance se mide por hitos terminados y fechas). FP8 hecho. Revisaste el plan y aprobaste el canon: la Fase P queda cerrada el 18-12-2026, salvo el `git push` y el guion de GitHub. Canon 1.5 (e.11), sin conflictos nuevos. Las fechas no se mueven. Detalle en [Cambios de la versión 1.5](#cambios-de-la-versión-15-fp6-fp9-fp10-y-cierre-de-la-fase-p) |
+| **1.6** | 21-12-2026 | Los 146 ajustes que salieron de los doce *spikes* de H0, cerrada el 20-12-2026 con la ADR-001 confirmada. Donde el plan decía «[sin verificar]» y un *spike* lo midió, va el dato con su origen. El criterio 4 de H0 recoge que el código de los *spikes* entró en `main`. U12, decidida (A). Los capítulos de `maestro/` vuelven a decir lo mismo que este documento. El canon no cambia (sigue en la 1.5). Las fechas no se mueven. Detalle en [Cambios de la versión 1.6](#cambios-de-la-versión-16-los-ajustes-de-h0) |
+| **1.7** | 21-12-2026 | Tus respuestas a las nueve preguntas que dejaron los *spikes* (siete decididas; la luz de día y U17 esperan) y a las propuestas para el canon, que pasa a la 1.6 (e.12), sin conflictos nuevos. Las fechas no se mueven. Detalle en [Cambios de la versión 1.7](#cambios-de-la-versión-17-tus-respuestas-a-los-spikes) |
 
 ## Correcciones de coherencia hechas al ensamblar la versión 1.0
 
@@ -25615,11 +25987,60 @@ hasta la recalibración de A15.
 **Sin cambios:** la ronda del sereno, la ronda contrarreloj y «Empezar una ronda», que son otra cosa;
 los registros de las versiones anteriores, que cuentan lo que se hizo entonces.
 
+## Cambios de la versión 1.6: los ajustes de H0
+
+H0 se cerró el 20-12-2026: los doce *spikes* se superaron y la ADR-001 pasó a «confirmada»
+([informe](plan/spikes/informe.md#cierre-de-h0)). Cada *spike* dejó una lista de lo que el plan tenía
+que ajustar, 146 puntos en total. Esta versión los aplica; el estado de cada uno, con su apartado y su
+motivo, está en [`ajustes-aplicados.md`](plan/spikes/ajustes-aplicados.md).
+
+**Marcas nuevas:** `[medido en Sn]` y `[verificado en Sn]` dicen de qué *spike* sale un dato; `[Sn]` a
+secas, que el punto viene de ese *spike*.
+
+**Lo más importante que cambia**
+
+| Tema | Antes | Ahora | Dónde |
+|---|---|---|---|
+| Criterio 4 de H0 | El código de los *spikes*, en ramas aparte | Entró en `main` por PR, con pruebas y CI obligatoria, y es la base de H1 | 7.4.2 y 7.8.1 |
+| Taller | `win32job` | `windows-sys`, con límites de memoria y de procesos; el tiempo se corta por el reloj real, a 1,8 s | 6.3.1 y 6.10.5 |
+| Seguridad del escritorio | No constaba | La app publicada borra la variable que abría el puerto de depuración de WebView2 | 6.10.3 y 6.10.8 |
+| CSP de la web | La cabecera rompía el arranque | `script-src` con los *hashes* de cada compilación, sellados en `npm run build` | 6.11.1 |
+| *Service worker* | Por escribir en H2 | Ya está, apagado; en H2 se enciende con una bandera | 6.5.7 y AP19 |
+| Datos de uso | Diseño sin medir | Medido en Cloudflare: 3,8 ms de CPU, 6 sentencias por lote, D1 en la UE en el plan gratuito | 6.11.6 |
+| Apertura de la caja | 493 KB | 458 KB de noche y 456 de día | 5.7.4 y 5.10.10 |
+| Regresión visual | Tolerancias del 0,1 y el 1 % | Tolerancia 0 hasta la primera falsa alarma | 7.6.5 |
+
+**No se aplicó** lo que chocaba con el canon o pedía decidir algo. Lo respondiste el mismo día: es la
+versión 1.7. **Ninguna decisión tuya cambia.**
+
+**Los capítulos de `maestro/`** no incluían las revisiones 1.1 a 1.5. Se han vuelto a copiar enteros
+desde este documento; lo que decían antes sigue en el historial de Git.
+
+## Cambios de la versión 1.7: tus respuestas a los *spikes*
+
+El 21-12-2026 respondiste a lo que H0 había dejado abierto (anotado en
+[`docs/plan/decisiones.md`](plan/decisiones.md), «Revisión 1.7»). En el texto se marca [usuario rev. 1.7].
+
+| Tema | Lo que elegiste | Dónde |
+|---|---|---|
+| Movimiento reducido del sistema | Empieza en Reducidas | 5.7.5 |
+| Apertura corta | Una secuencia propia, nueva en la lista de recursos (ART-S01b) | 5.7.4, 4.7.5 y A303 |
+| Tono del dial | Se corrige el marfil en Blender | 5.16 y A303 |
+| Notas a lápiz | Un archivo de fuente aparte, diferido | 5.4.3 y 6.12.1 |
+| Cursivas de Archivo y Besley | No se cargan | 5.4.2 |
+| Etapas 09 a 14 en T14 | El límite cuenta solo el código | 6.10.5 y TA04 |
+| Atraco de la fase 6 | Todos los turnos de una vez | 2.8 y 6.10.8 |
+| Columnas de los retos | 60 sin aviso y 72 como máximo, como el validador | 6.6.3, 2.2, 4.13.2 y 5.4.3 |
+| Correcciones del canon | `granate-texto`, `sobre-granate` y el `id` de distrito con `[0-9]` | Canon 1.6 (e.12); 6.6.2 |
+
+**Siguen pendientes:** la luz de día de la caja, hasta que la veas en pantalla, y U17, hasta empezar H2.
+**Trabajo que añade:** la secuencia corta y repetir los renders del dial (A303). Las JP de A303 no se han
+recalculado.
+
 ## Próximas revisiones previstas
 
 | Versión | Cuándo | Qué traerá |
 |---|---|---|
-| 1.6 | Al cerrar H0 (5-02-2027) | Los resultados medidos de los *spikes* S1 a S12 y lo que confirmen o reabran de la arquitectura y del diseño de los datos de uso; la decisión U12; las decisiones del canon que reabras, si reabres alguna |
 | 1.x | Al cerrar cada hito | Calendario recalibrado con la fecha real de cierre y los paquetes terminados, sin registro de horas [usuario FP10] (en A15, también el margen de QA04 [usuario FP9]); criterios de aceptación ajustados con lo aprendido en cada sesión de prueba tuya y, desde la publicación, con los datos de uso |
 
 Cada cambio de este plan se hace con una petición de cambio que toca a la vez este documento, el

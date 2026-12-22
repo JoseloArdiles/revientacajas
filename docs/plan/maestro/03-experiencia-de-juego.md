@@ -11,9 +11,10 @@ detalle. Marcas que verás:
 
 | Marca | Qué quiere decir |
 |---|---|
-| [estimación] | Cifra de partida. Se recalibra con las pruebas de juego con principiantes. |
+| [estimación] | Cifra de partida. Se recalibra con tus sesiones de prueba como principiante y, tras publicar, con los datos de uso (7.6.8). |
 | [propuesta] | La añade este capítulo para cerrar un hueco. Conviene confirmarla. |
-| [U03], [U18]... | Depende de una decisión pendiente del usuario (canon, apartado f). |
+| [U18], [U16]... | Depende de una decisión pendiente del usuario (canon, apartado f). |
+| [usuario U03], [usuario U04], [usuario U05] | Decisión que el usuario ya tomó el 16-12-2026 (7.12.3 y `plan/decisiones.md`). |
 
 Una idea atraviesa todo el capítulo: **fallar cuesta botín, nunca progreso**. Ninguna regla de las
 que siguen borra una rueda alineada, una llave, un rango, un pestillo o una insignia.
@@ -76,7 +77,7 @@ rango, oficio, pestillos e insignias.
 
 ---
 
-## 3.2 Los tres bucles de juego
+## 3.2 Los bucles de juego
 
 Un bucle de juego es lo que se repite: una acción, su resultado y las ganas de hacer la siguiente.
 Revientacajas tiene tres, encajados uno dentro de otro: la rueda (minutos), la caja y el distrito
@@ -167,7 +168,10 @@ flowchart LR
   analizar). Las cajas ya abiertas se repiten cuando se quiera, con un 25 % del botín.
 - **El contador cuenta la caja del distrito**, porque sin ella no hay pestillo: «Caja 2 de 4». La
   caja blindada va aparte: «Caja blindada: sin abrir». En el Archivo Municipal (parada 6), que tiene
-  dos salas, se cuenta por sala: «Ventanillas de consulta: caja 2 de 4».
+  dos salas, se cuenta por sala: «Ventanillas de consulta: caja 2 de 4». En el prólogo, la
+  taquilla de la estación es la caja 1: «Caja 1 de 4: La taquilla de la estación», «Hucha 2 de 4»,
+  «Hucha 3 de 4» y «Caja del distrito 4 de 4: La prueba de la banda» (K103) [usuario FP12]
+  [usuario FP13].
 - **La revisión del Jefe nunca bloquea.** Si alguna llave del distrito está floja (en la caja de
   Leitner 0 o 1, ver 3.7), el Jefe propone un ensayo de 2 ruedas por llave floja, sin alarmas ni
   botín. Al terminarlo, la caja del distrito se abre aciertes o no. Se puede saltar con «Ir a la
@@ -195,11 +199,12 @@ flowchart TD
   FR -. "tras 60 min de juego" .-> PA["Sugerencia de pausa, una vez:<br/>«Buen momento para descansar:<br/>todo queda guardado»"]
 ```
 
-**El resumen de la caja** (pantalla P14) nombra cada medida por separado:
+**El resumen de la caja** (pantalla P14) nombra cada medida por separado. El esquema es una muestra
+[muestra]: la composición y los textos definitivos están en la ficha de P14 (4.8.1).
 
 ```
 ╭─ Caja abierta ──────────────────────────────────────────────────────────────╮
-│  El Puerto. Caja fuerte, caja 2 de 4                                         │
+│  El Puerto. Caja fuerte 2 de 4                                               │
 │                                                                              │
 │  Ruedas        5 de 5, 4 al primer intento                                   │
 │  Alarmas       1 (rueda 3: mover un String)                                  │
@@ -229,6 +234,9 @@ suma 5 ruedas (50), abrir la caja (20) y leer entera una ficha (3).
 - **Se guarda tras cada rueda.** Cerrar la pestaña o apagar el equipo no pierde nada.
 - **Primera sesión:** alias, forma de nombrarte (neutra por defecto), dificultad con una frase de
   explicación cada una y vista previa del modo de color. Después, el prólogo. Menos de 2 minutos.
+  La pregunta de los datos de uso no llega aquí: sale una sola vez por partida, en el plano y
+  después del prólogo, con «Compartir datos de uso» y «Ahora no» igual de visibles (4.11.8)
+  [usuario U04].
 - **Sugerencia de pausa:** como mucho una por sesión; no bloquea y se puede apagar.
 
 ### 3.2.3 La meta: la ciudad, el llavero, las insignias y el Banco Central (semanas)
@@ -291,7 +299,7 @@ lámina que lo explica, abajo el dial con las opciones y las ruedas de la caja.
 
 - **Ranura.** En el contenido, cada caja declara sus ranuras: el concepto principal, el nivel (N1,
   N2 o N3) y al menos dos variantes. Una variante es un reto completo del banco. Hay 298 ranuras
-  (226 de cajas obligatorias y 72 de cajas blindadas) y 555 retos.
+  (226 de cajas obligatorias y 72 de cajas blindadas) y 557 retos.
 - **Rueda.** Lo que ve el jugador: una ranura con la variante elegida esta vez. La elige el núcleo
   con la **semilla** de la partida (un número que fija el azar): dos partidas con la misma semilla y
   las mismas respuestas ven lo mismo, así se puede reproducir un problema de diseño.
@@ -424,20 +432,23 @@ siempre la explicación, haya o no alarma.
 
 - **«No lo sé todavía»** está siempre visible junto a «Probar combinación» (tecla `N`). Abre la
   explicación completa **sin piloto**. La rueda vuelve después con otra variante que vale el 60 %
-  del botín. Para el llavero cuenta como un fallo, porque es información honesta: el concepto
-  vuelve pronto. Al pulsarlo, Reme dice: «Bien visto. Vamos a mirarlo juntos.» Nunca «Te has
-  rendido».
+  del botín. Para el llavero es **mejor que un fallo**: la llave no sube, baja como mucho un
+  escalón (solo desde la caja de Leitner 3) y vuelve mañana; un fallo la manda a la caja 1. Así
+  decir la verdad nunca sale peor que adivinar, tampoco en el llavero **[canon K86]**. Al pulsarlo,
+  Reme dice: «Mejor decirlo que adivinar. Vamos a mirarlo juntos.» Nunca «Te has rendido».
 - **«Casi»** sale en los retos de dos pasos («¿Compila?» y algunos de leer la ficha o señalar):
   primer paso bien y segundo mal. Sin piloto; se explica el motivo; la variante vuelve al 60 %. Para
   el llavero es un fallo, porque lo que se evalúa es el porqué. Texto: «Casi. Has visto que no
   compila, pero el motivo es otro: ...».
 - **La seguridad** es un selector opcional bajo las opciones: «Lo sé», «Creo que sí», «Lo dudo».
-  Aparece desde la parada 1 y se puede ocultar (si está oculto, cuenta como «Creo que sí»). Sirve
-  para que aprendas a saber lo que sabes, una habilidad que en pedagogía se llama metacognición.
+  Aparece desde la parada 1 y se puede ocultar. Si está oculto, en los retos de elegir de nivel N1 y
+  N2 la pregunta del porqué sale siempre y el acierto solo es limpio con el porqué bien; en los demás
+  retos cuenta como «Creo que sí» **[canon K86]**. Sirve para que aprendas a saber lo que sabes, una
+  habilidad que en pedagogía se llama metacognición.
 
 | Seguridad | Si aciertas | Si fallas | Botín |
 |---|---|---|---|
-| Lo sé | Acierto limpio | «Estabas seguro y no era así. Apúntalo: esto se recuerda muy bien después.» El concepto pasa al principio del próximo repaso | No cambia |
+| Lo sé | Acierto limpio | «Marcaste “Lo sé” y no era así. Apúntalo: esto se recuerda muy bien después.» El concepto pasa al principio del próximo repaso | No cambia |
 | Creo que sí | Acierto limpio | Fallo normal | No cambia |
 | Lo dudo | Acierto **con dudas** (la llave no sube) | Fallo normal, mensaje amable | No cambia |
 
@@ -460,7 +471,8 @@ opciones. Lo sostienen once medidas a la vez:
 | 7 | **Ninguna pista elimina opciones** | Usar pistas para reducir el azar en vez de para entender |
 | 8 | Opción múltiple con **4 opciones**; con 3, la pregunta del porqué es obligatoria | El empate de esperanza con 3 opciones |
 | 9 | Opciones incorrectas escritas como **malentendidos reales** | Opciones absurdas que se descartan solas |
-| 10 | Pulir una llave exige caja 4, **2 tipos de reto y 2 días distintos**; los aciertos con dudas, con pistas o tras un fallo no suben | Pulir una llave por suerte: adivinando cuatro aciertos limpios espaciados, (1/4)⁴, un 0,4 % |
+| 10 | Pulir una llave exige caja 4, **2 tipos de reto y 2 días distintos**; los aciertos con dudas, con pistas o tras un fallo no suben; en los retos de elegir N1 y N2, el acierto solo es limpio con la seguridad en «Lo sé» o «Creo que sí» y el porqué bien | Pulir una llave por suerte: adivinando cuatro aciertos limpios espaciados, (1/4)⁴, un 0,4 % |
+| 10 b | «No lo sé todavía» es **mejor que un fallo también para la llave**: no la sube, desde la caja 3 la baja una y la programa para mañana; un fallo la manda a la caja 1 **[canon K86]** | Que quien juega por el llavero gane adivinando en vez de decir que no lo sabe |
 | 11 | Detección de tanteo y «Primero, tu corazonada» (abajo) | Probar rápido sin leer cuando alguien está cansado o agobiado |
 
 **Botín esperado según la estrategia** (dificultad Oficial, rueda de valor 100, suponiendo a favor
@@ -480,6 +492,47 @@ sección de sistemas.
 **La regla que se deduce:** responder compensa cuando la probabilidad de acertar supera 1/3, porque
 100p + 40(1 − p) es mayor que 60 justo desde ahí. Con 4 opciones, el azar da 1/4: adivinar a
 ciegas pierde y saber un poco ya gana. Las primas y la alarma general amplían la diferencia.
+
+**Lo mismo vale para la llave.** El botín es cosmético; la llave es el progreso que importa. Por eso
+la regla de «No lo sé todavía» se eligió para que, con una probabilidad de acierto limpio menor que
+1/3, la caja de Leitner esperada tras adivinar nunca supere la caja tras «No lo sé» (en las cajas
+2 a 5; en las cajas 0 y 1 la llave no tiene nada que perder) [verificado con la prueba de abajo,
+`rustc 1.100.0`, edición 2024: 1 prueba, 0 fallos]:
+
+```rust
+//! La llave tampoco premia adivinar.
+
+/// Caja de Leitner tras un fallo (caída amortiguada del canon, d.8).
+pub fn caja_tras_fallo(caja: u8) -> u8 {
+    if caja >= 4 { 2 } else { 1 }
+}
+
+/// Caja tras «No lo sé todavía»: no sube y, desde la 3, baja una.
+pub fn caja_tras_no_lo_se(caja: u8) -> u8 {
+    if caja >= 3 { caja - 1 } else { caja.max(1) }
+}
+
+/// Caja esperada si se adivina con una probabilidad `p` de acierto limpio.
+pub fn caja_esperada_adivinando(caja: u8, p: f64) -> f64 {
+    p * f64::from((caja + 1).min(5)) + (1.0 - p) * f64::from(caja_tras_fallo(caja))
+}
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+
+    #[test]
+    fn decir_no_lo_se_no_sale_peor_que_adivinar() {
+        for caja in 2..=5 {
+            for p in [0.0, 0.1, 0.25, 0.3, 1.0 / 3.0] {
+                let adivinar = caja_esperada_adivinando(caja, p);
+                let honesto = f64::from(caja_tras_no_lo_se(caja));
+                assert!(adivinar <= honesto + 1e-9, "caja {caja}, p = {p}");
+            }
+        }
+    }
+}
+```
 
 La misma cuenta en Rust (compilada y probada con `rustc 1.100.0`, edición 2024: 3 pruebas, 0
 fallos). La función `fold` recorre la lista de tropiezos y va multiplicando el factor:
@@ -557,7 +610,7 @@ mod pruebas {
   enunciado entre 3,3 por segundo, más 3 segundos por línea de código. Se calcula al preparar el
   contenido y se guarda con cada reto.
 - **Respuesta, como mucho una vez por sesión.** Reme: «Para un momento. Probar al tuntún sale más
-  caro que decir "No lo sé todavía", y no te deja nada. ¿Te enseño la lámina?». Durante las 3
+  caro que decir “No lo sé todavía”, y no te deja nada. ¿Te enseño la lámina?». Durante las 3
   ruedas siguientes se activa **«Primero, tu corazonada»**: las opciones aparecen después de pulsar
   «Ya tengo una idea» (en «¿Compila?» se pide primero sí o no, sin ver motivos) y la pregunta del
   porqué sale siempre.
@@ -593,9 +646,9 @@ conceptos nuevos».
 | Caja fuerte | Cajas 2 y 3 | 5 (4 en las paradas 9, 13 y 14) | Caja 2: N1 20 %, N2 60 %, N3 20 %. Caja 3: N2 50 %, N3 50 % | 15 | Corta |
 | Caja blindada (opcional) | Una en 12 distritos | 6 | N2 30 %, N3 70 % | 20 | Corta |
 | Caja del distrito | Al final de cada distrito (`J00` a `J16`) | Web: montaje de 3 a 6 pasos. Escritorio: código real con pruebas ocultas | Síntesis del distrito | 150 en total (60 en `J00`) | **Completa** (2,6 s) |
-| Taquilla de la estación | Primera caja del prólogo | El juego clásico de adivinar un número, sin Rust | No aplica | 20 fijas | Corta |
+| Taquilla de la estación | Primera caja del prólogo (caja 1 de 4, K103) | El juego clásico de adivinar un número, sin Rust | No aplica | 20 fijas | Corta |
 
-Excepciones: la parada 0 tiene la taquilla, dos huchas de 4 y `J00`, sin caja blindada; las
+Excepciones: la parada 0 tiene la taquilla (que cuenta como caja 1), dos huchas de 4 y `J00`, sin caja blindada; las
 paradas 9, 13 y 14 tienen tres cajas de 4 ruedas y ninguna blindada; el Archivo Municipal (parada
 6) tiene tres cajas por sala, `J06` como caja de la sala «Ventanillas de consulta», `J07` como caja
 del distrito y una caja blindada mixta.
@@ -628,7 +681,7 @@ con una parte del botín de esa rueda. Así **nunca** quedan bloqueadas por falt
 | 1 | **Estetoscopio** | Usar el estetoscopio | El concepto en juego y una pregunta guía, con un enlace a la parte del plan del Jefe que lo explica | La respuesta |
 | 2 | **Rayos X** | Mirar con rayos X | Resalta las líneas decisivas y abre la lámina parada justo antes de la línea conflictiva | Eliminar opciones |
 | 3 | **Chuleta** | Ver la chuleta | Un ejemplo **parecido, no igual**, resuelto y comentado (en los retos de escribir código, en pseudocódigo en español) | El remate de este reto; eliminar opciones |
-| Aparte | **Silenciador** | Poner el silenciador | Si la combinación falla, no se enciende piloto | Un segundo intento con la misma pregunta |
+| Aparte | **Silenciador** | Poner el silenciador | Si la combinación falla, no se enciende piloto. Se gasta al probar, acierte o falle (3.4.6) | Un segundo intento con la misma pregunta |
 
 Las pistas van **siempre en orden**: no se puede saltar a la chuleta sin pasar por el
 estetoscopio y los rayos X. Quien quiere ver la solución tiene una salida honesta y gratuita: «No
@@ -636,8 +689,9 @@ lo sé todavía».
 
 ### 3.4.2 Qué da cada pista según el tipo de reto
 
-El temario tiene 14 tipos de reto: T01 a T12 en la web y en escritorio, T13 y T14 solo en
-escritorio, porque necesitan compilar código real.
+El temario tiene 14 tipos de reto: T01 a T12 en la web y en escritorio; T13 y T14 en escritorio,
+porque necesitan compilar código real, y T13 también en la web en su forma «con red» (paradas 0 a
+4).
 
 | Tipo | Estetoscopio | Rayos X | Chuleta |
 |---|---|---|---|
@@ -684,7 +738,8 @@ las 40 monedas de esta rueda (la cuarta parte).»
 
 ### 3.4.5 El refuerzo de Reme
 
-Tras **2 fallos seguidos en el mismo concepto**, Reme (la telegrafista, mentora de la banda)
+Tras **2 fallos seguidos en el mismo concepto** («No lo sé todavía» cuenta como uno de ellos: es
+ayuda, no castigo [usuario rev. 1.4, K131]), Reme (la telegrafista, mentora de la banda)
 ofrece un refuerzo **gratis**: una lámina con el código del propio reto, un ejemplo resuelto y un
 reto de completar sin alarma. En Aprendiz llega tras 1 fallo; en Maestro se ofrece pero no se
 lanza solo. Si terminas el refuerzo y aciertas la siguiente rueda de ese concepto, ganas la
@@ -697,11 +752,18 @@ insignia «Se ve mejor así».
 | Precio | 30 monedas, el mismo que en el juego de terminal original |
 | Bolsillo | Como mucho 3 |
 | Cuándo se usa | Se pone **antes** de probar la combinación |
-| Si la combinación falla | No se enciende piloto. La rueda vuelve igual con otra variante, su botín baja igual y para el llavero es un fallo normal |
+| Si la combinación falla | No se enciende piloto. La rueda vuelve igual con otra variante, su botín baja igual y para el llavero es un fallo normal. El silenciador se gasta |
+| Si la combinación acierta | **El silenciador se gasta igual**: se gasta al probar, salga como salga [usuario FP13]. Al acertar se celebra el acierto, no la pérdida |
+| Con «No lo sé todavía» | No es probar: no se gasta y sigue puesto para esa rueda [usuario FP13] |
+| Con un «casi» | Es probar: se gasta, aunque el «casi» no enciende piloto [usuario FP13] |
+| Dónde se ofrece | Solo en las ruedas que pueden encender piloto: retos cerrados (T01 a T12) en cajas con alarmas [usuario FP13] |
 | Qué protege | Solo la prima de la caja y la bolsa |
 | En Aprendiz | No se ofrece: las alarmas no cuestan nada |
 
 El silenciador no da un segundo intento con la misma pregunta: eso permitiría acertar por descarte.
+Se gasta al probar porque es una apuesta: se pone cuando se duda, por ejemplo con dos pilotos ya
+encendidos. Texto bajo el botón principal: «Silenciador puesto: si esta combinación falla, no se
+enciende piloto. Se gasta al probar.» [usuario FP13]
 
 ### 3.4.7 La voz del Tuerto
 
@@ -994,6 +1056,11 @@ flowchart LR
   Hotel; tras Correos, los Gremios y La Maqueta. La Torre exige los Gremios; la Conservera, la
   Torre y La Maqueta.
 - **Una parada se abre** al retirar el pestillo de la anterior o al **convalidarla**.
+- **Paradas sin publicar.** En una versión temprana (la `v0.1` trae las paradas 0 a 2
+  [usuario U03]), una parada cuyo distrito no viene en esa versión no se abre aunque se retire el
+  pestillo anterior: el plano la muestra «Sin servicio todavía» y su ficha se puede leer, pero no
+  empezar (4.5.1 y 4.5.2) [usuario U05]. El Banco Central conserva «Se abre con los 15 pestillos».
+  Cuando una versión posterior la publica, se abre si ya se cumplía su condición [propuesta].
 - **Prueba de acceso** (para quien ya sabe algo): al entrar en una parada sin haber empezado sus
   cajas, «¿Ya sabes de esto? Haz la prueba de acceso». 8 ruedas N2 y N3, sin pistas, sin alarmas y
   sin botín. Con 7 de 8, la parada queda convalidada: se abre la siguiente y los conceptos
@@ -1122,7 +1189,9 @@ bien.
 | Acierto limpio (historia, repaso, golpe del día o práctica de una llave que toca) | +1. De la 0 a la 2 se puede subir el mismo día; desde la 2, **como mucho una subida por día de juego** | Hoy más el intervalo de la nueva caja |
 | Con dudas, con estetoscopio, o la variante que vuelve tras un fallo | Se queda (mínimo 1) | Hoy más el intervalo |
 | Con rayos X o chuleta | Baja una (mínimo 1) | Hoy más el intervalo |
-| Fallo, «casi» o «No lo sé todavía» | A la 1; **a la 2 si estaba en la 4 o la 5** | Hoy: la variante vuelve en la misma caja |
+| Fallo o «casi» | A la 1; **a la 2 si estaba en la 4 o la 5** | Hoy: la variante vuelve en la misma caja |
+| «No lo sé todavía» | No sube; **desde la 3, baja una**; en la 1 o la 2 se queda **[canon K86]** | Mañana (la variante vuelve hoy, en la misma caja, sin efecto en la llave) |
+| Llave secundaria del reto [usuario FP13] [usuario rev. 1.4, K130] | Con un acierto, como la principal; con un fallo o «No lo sé todavía», no cambia | Con un acierto, como la principal; si no, mañana |
 | Práctica de una llave que aún no toca | No cambia; un fallo adelanta el repaso a mañana | Como estaba, o mañana |
 | Contrarreloj | No cambia; un fallo adelanta el repaso a mañana | Como estaba, o mañana |
 | No jugar | **Nunca baja**: solo aparece el óxido | Como estaba |
@@ -1284,7 +1353,9 @@ y [algoritmo canónico](plan/canon.md#d8-dominio-repaso-espaciado-y-óxido-algor
   editor con tu `rustc`, sin reto. En la web, la trastienda enseña el taller con un candado y el
   texto «El taller compila tu código en tu ordenador. Está en la versión de escritorio. Mientras
   tanto, cada reto tiene "Abrir en el Playground oficial".»
-- **Modo clásico.** Homenaje al juego de terminal original, que no se toca. La **taquilla de la
+- **Modo clásico.** Homenaje al juego de terminal original, que no se toca. Fuera del juego, ese
+  original se juega en línea en `revientacajas-terminal.joseardiles.online` desde el MVP, y la web
+  lo enlaza con «Jugar al modo clásico (terminal)» [usuario U05]. La **taquilla de la
   estación** es la primera caja del prólogo: el juego de adivinar del capítulo 2 del Libro con
   interfaz nueva. La **máquina del Tuerto** reproduce una noche con las reglas originales (5 cajas,
   60 monedas, estetoscopio a 40, silenciador a 30, 2 alarmas y te pillan) con su propio monedero,
@@ -1339,12 +1410,12 @@ tras un fallo.
 | Pulidas en esta parada (`dominio_parada`) | Dominio por distrito | dominadas / conceptos de la parada | Plano, llavero (por aro), expediente | Barra por parada en el expediente; en el plano, la lista «Llaves del distrito» |
 | Oficio (`oficio`) | Esfuerzo acumulado | (puntos − umbral del rango) / (umbral siguiente − umbral del rango) | Portada (placa de nombre), expediente, resumen | Barra en la placa del carné: «Oficio 3150. Faltan 850 para Oído de estetoscopio» |
 | Estrellas de oficio (`estrellas`) | Oficio tras el rango 12 | (puntos − 18 000) / 3000 | Placa de nombre | Estrellas de latón junto al rango |
-| Llaves que piden repaso (`repaso_hoy`) | Repaso pendiente hoy | llaves que tocan (hasta el límite) y minutos = ruedas × 70 s | Portada, plano, llavero | Una línea tranquila: «3 llaves piden repaso. Unos 6 minutos.» y el botón «Repasar ahora»; en el plano, «2 llaves piden repaso» por parada |
+| Llaves que piden repaso (`repaso_hoy`) | Repaso pendiente hoy | llaves que tocan (hasta el límite) y minutos = ruedas × 70 s redondeado hacia arriba al minuto, con una rueda por llave y sin contar las ruedas nuevas del repaso (canon d.12) | Portada, plano, llavero | Una línea tranquila: «3 llaves piden repaso. Unos 4 minutos.» y el botón «Repasar ahora»; en el plano, «2 llaves piden repaso» por parada |
 | Próximo repaso (`proximo_repaso`) | Cuándo vuelve una llave | fecha del próximo repaso | Ficha de la llave | Texto: «Repaso el jueves» |
 | Acierto al primer intento (`acierto_primer_intento`) | Precisión sin ayuda | acertadas al primer intento sin pistas / ruedas jugadas; por parada y global; últimos 30 días y total | Expediente | Barras por parada con la cifra y, si va flojo, una acción |
 | Pistas (`uso_pistas`) | Cuánta ayuda se usa | % de ruedas con alguna pista, y por nivel | Expediente | Frase: «Pistas: estetoscopio 18 %, rayos X 6 %, chuleta 2 %» |
 | Lo que recuerdas tras una semana (`retencion`) | Retención | aciertos en repasos de llaves en caja 3 o más / esos repasos; tendencia de 4 semanas | Expediente | Frase con tendencia: «81 % (sube desde el 72 % de hace un mes)»; si se dibuja, una línea de 4 puntos con su tabla |
-| ¿Sabes lo que sabes? (`calibracion`) | Calibración | % de acierto con «Lo sé» frente a «Lo dudo» (últimas 100) | Expediente; aviso si «Lo sé» baja del 80 % | Frase: «Con "Lo sé" aciertas el 91 %. Con "Lo dudo", el 58 %.» |
+| ¿Sabes lo que sabes? (`calibracion`) | Calibración | % de acierto con «Lo sé» frente a «Lo dudo» (últimas 100) | Expediente; aviso si «Lo sé» baja del 80 % | Frase: «Con “Lo sé” aciertas el 91 %. Con “Lo dudo”, el 58 %.» |
 | Ideas a revisar (`malentendidos`) | Malentendidos activos | malentendidos elegidos 2 veces o más sin corregir después | Cuaderno, expediente | Lista con enlace: «Un String se copia al asignarlo» y «Ver el reto de contraste» |
 | Lectura de errores (`lectura_errores`) | El oficio de leer a `rustc` | fichas leídas; mensajes originales; arreglos con `help:` sin pistas; en escritorio, mediana de compilaciones hasta compilar | Expediente | Cifras en renglones |
 | Código real (`codigo_real`) | Programar de verdad (escritorio) | cajas del distrito escritas; encargos validados; pruebas propias que pasan | Expediente (solo escritorio) | Cifras en renglones |
@@ -1356,7 +1427,7 @@ tras un fallo.
 | Ajuste de las cerraduras (`ajuste_cerraduras`) | Qué hace el ajuste automático | más guiadas, normales o más exigentes | Expediente; resumen al cambiar | Una línea de texto |
 | Colección (`coleccion`) | Cosméticos | poseídos / total, por categoría | Trastienda | «7 de 12 esmaltes» por pestaña |
 | Obras de la ciudad (`obras`) | Mejoras pagadas | pagadas / 17 | Vista Ciudad | «5 de 17 obras» y los cambios visibles en la ciudad |
-| Estado del taller | Si se puede compilar (escritorio) | `rustc` encontrado y destino instalado | Barra superior en escritorio | Piloto verde con ✓ «Taller listo»; rombo ámbar con ! «Compilando» |
+| Estado del taller | Si se puede compilar (escritorio) | `rustc` encontrado y destino instalado | Barra superior en escritorio | Piloto verde con ✓ «Taller listo»; piloto ámbar con reloj «Compilando» (un estado ocupado, no un aviso); triángulo ámbar con ! si falta algo; octógono rojo «Taller sin preparar» |
 | Farol del sereno | Tiempo que queda en una rueda del contrarreloj | tiempo restante / tiempo de la rueda | Ronda del sereno | Un farol que se apaga despacio, con el tiempo también en texto para el lector |
 
 ### 3.9.3 Así se ven en las maquetas
@@ -1366,7 +1437,7 @@ tras un fallo.
 *Portada de noche. A la izquierda, el menú con sus indicadores en una línea: dónde vas («El
 Puerto, caja fuerte 2 de 4»), llaves que piden repaso e insignias. A la derecha, la puerta de la
 cámara con sus pestillos y el texto «4 de 15 pestillos retirados». Con el canon, «Repasar llaves»
-pasa a «Repasar ahora» con «3 llaves piden repaso. Unos 6 minutos.», «9 de 33» pasa a «9 de 116»
+pasa a «Repasar ahora» con «3 llaves piden repaso. Unos 4 minutos.», «9 de 33» pasa a «9 de 116»
 y «Empezar una partida nueva» pasa a «Cambiar de partida».*
 
 ![Plano de la Línea 1 de día: anillos de parada y tira de pestillos (maqueta)](plan/maquetas/capturas/plano-dia.png)
@@ -1434,7 +1505,7 @@ grandes con iconos. Tiene cuatro pestañas: Resumen, Llavero, Insignias y Diario
 │  [ Resumen ]  [ Llavero ]  [ Insignias ]  [ Diario ]                                   │
 │                                                                                        │
 │  Gato                                        Ganzúa fina                               │
-│  «Amigo del Escribano»                       Oficio 3150   ▰▰▰▱▱▱▱▱▱▱  faltan 850      │
+│  «Con el favor del Escribano»                       Oficio 3150   ▰▰▰▱▱▱▱▱▱▱  faltan 850      │
 │                                                                                        │
 │  21 llaves pulidas de 58 abiertas (148 en todo el juego)                               │
 │  5 de 15 pestillos     23 golpes del día     31 noches trabajadas                      │
@@ -1485,12 +1556,20 @@ tras fallar, admitir que no se sabe, repasar, leer el Libro, dominar llaves.
 | Hierro | Primeros pasos y hábitos comunes | 43 |
 | Latón | Distritos y hábitos sostenidos | 45 |
 | Plata | Maestría | 20 |
-| Pan de oro | Secretas y las dos del final | 10 |
+| Pan de oro | Secretas (7), las dos del final y Trabajo de orfebre | 10 |
 
-- **La rareza que ve el jugador es el metal**, nunca un porcentaje de jugadores que la tienen: sin
-  servidor ni datos de uso no hay forma de saberlo, y un porcentaje inventado sería mentir. La
+El metal nunca se distingue solo por el color (el latón y el pan de oro son dorados parecidos): cada
+metal lleva además una **marca de forma en el aro** de la insignia, que se repite en el resumen por
+metal del estuche y en el aviso **[canon K104]**: hierro, aro liso; latón, un filete; plata, aro
+moleteado; pan de oro, doble filete con una estrella. Detalle visual en 5.6.4.
+
+- **La rareza que ve el jugador es el metal**, nunca un porcentaje de jugadores que la tienen: el
+  juego no te compara con otras personas (2.10.2) y los datos de uso, que solo comparte quien
+  quiere, no representan a todos [usuario U04]; un porcentaje sacado de ellos engañaría
+  **[canon K112]**. La
   columna «Rareza interna» del catálogo (común, poco común, rara, muy rara) es una estimación de
-  diseño para equilibrar el catálogo [estimación].
+  diseño para equilibrar el catálogo [estimación]; desde la publicación del MVP se revisa también
+  con los datos de uso de quien los comparte (6.11.6), sin enseñarla nunca en pantalla.
 - **Las visibles** muestran nombre, condición tal cual y progreso («7 de 10»). **Las secretas**
   muestran solo «Insignia secreta: sigue jugando»; después del final, cada una enseña una pista de
   una línea que no destripa nada.
@@ -1510,7 +1589,7 @@ tras fallar, admitir que no se sabe, repasar, leer el Libro, dominar llaves.
   llavero. Ninguna da monedas ni oficio.
 - **Arte:** cada insignia es un SVG esmaltado (estilo *cloisonné*: hilo de metal que separa campos
   de esmalte) con su dibujo central (3 KB como mucho); el marco y el metal los pone el componente.
-  El estuche tiene además una versión en render 3D de Blender (recurso T07) para la entrega del
+  El estuche tiene además una versión en render 3D de Blender (recurso ART-T07) para la entrega del
   Banco Central (v0.6).
 
 ### 3.10.2 Cuántas hay en cada entrega
@@ -1518,7 +1597,7 @@ tras fallar, admitir que no se sabe, repasar, leer el Libro, dominar llaves.
 | Momento | Insignias activas | Cuáles |
 |---|---|---|
 | H1a, prólogo interno | **3** | `primer_clac`, `ya_eres_de_la_banda`, `un_informe_no_una_nota` |
-| H1, MVP (paradas 0 a 2) [U03] | **12** | Las 3 anteriores, `lacre_y_bisagra`, `ojo_de_tasador`, `primera_vuelta_de_manivela`, `esta_vez_si`, `todavia`, `manos_limpias`, `escribano_o_inspectora`, `de_dia_y_de_noche` y `despues_del_timbre` (10 de 12 premian aprender) |
+| H1, MVP (paradas 0 a 2) [usuario U03] | **12** | Las 3 anteriores, `lacre_y_bisagra`, `ojo_de_tasador`, `primera_vuelta_de_manivela`, `esta_vez_si`, `todavia`, `manos_limpias`, `escribano_o_inspectora`, `de_dia_y_de_noche` y `despues_del_timbre` (10 de 12 premian aprender) |
 | H2, alfa (paradas 0 a 6) | **40** | Las 12 del MVP y 28 más alcanzables con el llavero, el repaso, el taller y las paradas 0 a 6. La lista concreta es [propuesta] de este capítulo (columna «Entra» del catálogo) |
 | v0.3 a v0.5 | Crecen con cada entrega | Se activan las que ya se pueden cumplir |
 | v0.6 y 1.0 | **118** | Todo el catálogo |
@@ -1529,22 +1608,27 @@ Reparto [propuesta] que resulta de la columna «Entra»:
 |---|---|---|
 | MVP | 12 | 12 |
 | Alfa | 28 | 40 |
-| v0.3 (paradas 7 a 9) | 32 | 72 |
-| v0.4 (paradas 10 a 12) | 5 | 77 |
-| v0.5 (paradas 13 a 15) | 14 | 91 |
-| v0.6 (Banco Central; también el golpe del día, las obras, el modo clásico, el taller completo y el contrarreloj) | 27 | 118 |
+| v0.3 (paradas 7 a 9; también el golpe del día y sus sellos, y el modo clásico) | 38 | 78 |
+| v0.4 (paradas 10 a 12) | 5 | 83 |
+| v0.5 (paradas 13 a 15; también las obras de Herrumbre) | 16 | 99 |
+| v0.6 (Banco Central, el taller completo, el contrarreloj y las que dependen del final o de catálogos completos) | 19 | 118 |
 
-| Categoría | Insignias | Premian aprender | Forma en el estuche |
-|---|---|---|---|
-| Aprendizaje: distritos | 18 | 18 | Escudo |
-| Aprendizaje: hábitos de quien aprende | 24 | 24 | Círculo |
-| Maestría | 22 | 22 | Círculo |
-| Perseverancia | 17 | 14 | Círculo |
-| Exploración | 12 | 5 | Círculo |
-| Curiosidad | 8 | 6 | Círculo |
-| Secretos | 7 | 2 | Rombo |
-| Coleccionismo | 10 | 1 | Círculo |
-| **Total** | **118** | **92 (78 %)** | |
+La regla de «Entra» se aplica tal cual, con una excepción a propósito: `vieja_escuela` y
+`como_en_los_viejos_tiempos` podrían activarse en la alfa, porque la máquina del Tuerto (P36) llega
+en H2, pero se activan en la v0.3 para no cambiar las 40 insignias de la alfa que fija el canon
+(d.11).
+
+| Categoría (en `logros.toml`) | Encabezado en el estuche | Insignias | Premian aprender | Forma en el estuche |
+|---|---|---|---|---|
+| Aprendizaje: distritos | Del golpe | 18 | 18 | Escudo |
+| Aprendizaje: hábitos de quien aprende | De oficio | 24 | 24 | Círculo |
+| Maestría | De maestría | 22 | 22 | Círculo |
+| Perseverancia | De aguante | 17 | 14 | Círculo |
+| Exploración | De calle | 12 | 5 | Círculo |
+| Curiosidad | De mirón | 8 | 6 | Círculo |
+| Secretos | Secretos | 7 | 2 | Rombo |
+| Coleccionismo | De colección | 10 | 1 | Círculo |
+| **Total** | | **118** | **92 (78 %)** | |
 
 ### 3.10.3 El estuche en las maquetas
 
@@ -1603,17 +1687,17 @@ número de la alfa son canon; la lista concreta de la alfa y el resto de entrega
 
 | Id | Nombre | Descripción | Condición | Metal | Rareza interna | Oculta | Recompensa | Entra |
 |---|---|---|---|---|---|---|---|---|
-| `un_informe_no_una_nota` | Un informe, no una nota | Lee entera tu primera ficha del Escribano. | `fichas_leidas >= 1` | Hierro | Común | No | T «Buen lector de fichas» | MVP (H1a) |
+| `un_informe_no_una_nota` | Una ficha, no una nota | Lee entera tu primera ficha del Escribano. | `fichas_leidas >= 1` | Hierro | Común | No | T «Buena lectura de fichas» | MVP (H1a) |
 | `con_su_permiso` | Con su permiso | Lee enteras 50 fichas del Escribano. | `fichas_leidas >= 50` | Latón | Poco común | No | Po «Papel de oficio» | v0.3 |
-| `lector_de_letra_pequena` | Lector de letra pequeña | Lee 10 mensajes originales de `rustc` completos. | `mensajes_originales_leidos >= 10` | Latón | Poco común | No | T «Lector de letra pequeña» | Alfa |
+| `lector_de_letra_pequena` | Letra pequeña | Lee 10 mensajes originales de `rustc` completos. | `mensajes_originales_leidos >= 10` | Latón | Poco común | No | T «Letra pequeña» | Alfa |
 | `traduccion_jurada` | Traducción jurada | Lee el mensaje original de 25 códigos de error distintos. | `len(codigos_originales) >= 25` | Plata | Rara | No | Po «Diccionario» | v0.3 |
-| `amigo_del_escribano` | Amigo del Escribano | Arregla 10 errores aplicando la sugerencia `help:`, sin pistas. | `arreglos_con_help_sin_pistas >= 10` | Latón | Poco común | No | T «Amigo del Escribano» | Alfa |
+| `amigo_del_escribano` | Con el favor del Escribano | Arregla 10 errores aplicando la sugerencia `help:`, sin pistas. | `arreglos_con_help_sin_pistas >= 10` | Latón | Poco común | No | T «Con el favor del Escribano» | Alfa |
 | `primera_vuelta_de_manivela` | Primera vuelta de manivela | Recorre una lámina entera con la manivela. | `len(guiones_completos) >= 1` | Hierro | Común | No | T «Mano en la manivela» | MVP |
-| `mecanico_de_laminas` | Mecánico de láminas | Recorre 30 láminas distintas enteras con la manivela. | `len(guiones_completos) >= 30` | Latón | Poco común | No | Po «Papel de calco» | v0.3 |
+| `mecanico_de_laminas` | Mecánico de láminas | Recorre enteros con la manivela 30 guiones de lámina distintos. | `len(guiones_completos) >= 30` | Latón | Poco común | No | Po «Papel de calco» | v0.3 |
 | `marcha_atras` | Marcha atrás | Usa «Paso atrás» 20 veces para volver a mirar un paso de una lámina. | `pasos_atras >= 20` | Hierro | Común | No | T «Sin prisa» | v0.3 |
 | `esta_vez_si` | Esta vez sí | Alinea una rueda que habías fallado, después de leer su ficha. | `ruedas_tras_fallo_con_ficha >= 1` | Hierro | Común | No | T «Esta vez sí» | MVP |
 | `cada_error_una_leccion` | Cada error, una lección | Alinea 25 ruedas que habías fallado, después de leer su ficha. | `ruedas_tras_fallo_con_ficha >= 25` | Latón | Poco común | No | Po «Lápiz de Ferrán» | Alfa |
-| `estabas_seguro` | Estabas seguro | Falla marcando «Lo sé», lee la explicación y acierta la variante. | `hipercorrecciones >= 1` | Hierro | Común | No | T «Apuntado» | Alfa |
+| `estabas_seguro` | Lo dabas por hecho | Falla marcando «Lo sé», lee la explicación y acierta la variante. | `hipercorrecciones >= 1` | Hierro | Común | No | T «Apuntado» | Alfa |
 | `todavia` | Todavía | Pulsa «No lo sé todavía», lee la explicación y acierta la variante sin pistas. | `no_lo_se_y_luego_bien >= 1` | Hierro | Común | No | T «Todavía» | MVP |
 | `honradez_de_oficio` | Honradez de oficio | Haz lo mismo 10 veces. | `no_lo_se_y_luego_bien >= 10` | Latón | Poco común | No | T «Honradez de oficio» | Alfa |
 | `explicamelo_como_a_ferro` | Explícamelo como a Ferro | Acierta 10 preguntas del porqué. | `porques_acertados >= 10` | Hierro | Común | No | T «Buena explicación» | Alfa |
@@ -1621,11 +1705,11 @@ número de la alfa son canon; la lista concreta de la alfa y el resto de entrega
 | `el_libro_entero` | El Libro entero | Abre todas las secciones del Libro que enlaza el juego. | `libro_secciones` contiene la lista `secciones_enlazadas` | Plata | Rara | No | T «Del Libro» | v0.6 |
 | `etiquetas_de_equipaje` | Etiquetas de equipaje | Abre 25 términos distintos del glosario. | `len(glosario_terminos) >= 25` | Hierro | Poco común | No | T «Con vocabulario» | v0.3 |
 | `escribano_o_inspectora` | ¿Escribano o inspectora? | Clasifica bien 10 situaciones entre «no compila» y «se detiene al ejecutar». | `clasificaciones_compilar_ejecutar_bien >= 10` | Hierro | Común | No | T «Ojo clínico» | MVP |
-| `procura_que_no_nos_veamos` | Procura que no nos veamos | Ve a la inspectora Montero explicar 5 pánicos distintos. | `len(panicos_vistos) >= 5` | Hierro | Poco común | No | T «Conocido de Montero» | v0.3 |
+| `procura_que_no_nos_veamos` | Procura que no nos veamos | Ve a la inspectora Montero explicar 5 pánicos distintos. | `len(panicos_vistos) >= 5` | Hierro | Poco común | No | T «Trato con Montero» | v0.3 |
 | `y_por_que_no_la_otra` | ¿Y por qué no la otra? | Abre la explicación de alguna opción que no elegiste en 15 ruedas. | `distractores_explorados >= 15` | Hierro | Poco común | No | T «Curiosidad de oficio» | v0.3 |
 | `hay_mas_de_un_camino` | Hay más de un camino | Tras arreglar un error, mira los otros arreglos válidos 5 veces. | `otros_arreglos_vistos >= 5` | Hierro | Poco común | No | T «Hay más de un camino» | v0.3 |
 | `ahora_si_lo_veo` | Ahora sí lo veo | Corrige una idea a revisar que el juego te había anotado en el Cuaderno. | `malentendidos_corregidos >= 1` | Latón | Poco común | No | T «Ahora sí lo veo» | Alfa |
-| `sin_chuleta` | Sin chuleta | Acierta sin pistas las dos preguntas finales del plan del Jefe en 5 distritos. | `len(briefings_sin_chuleta) >= 5` | Hierro | Poco común | No | T «Sin chuleta» | v0.3 |
+| `sin_chuleta` | Sin chuleta | Acierta sin pistas las dos preguntas finales del plan del Jefe en 5 distritos. | `len(planes_sin_chuleta) >= 5` | Hierro | Poco común | No | T «Sin chuleta» | v0.3 |
 | `cuaderno_al_dia` | Cuaderno al día | Relee en el Cuaderno el apunte de 10 conceptos. | `len(cuaderno_apuntes_leidos) >= 10` | Hierro | Poco común | No | T «Cuaderno al día» | v0.3 |
 
 #### Categoría: Maestría (22)
@@ -1671,8 +1755,8 @@ número de la alfa son canon; la lista concreta de la alfa y el resto de entrega
 | `lija_fina` | Lija fina | Desoxida 100 llaves. | `llaves_desoxidadas >= 100` | Latón | Rara | No | E «Herrumbre noble» | v0.4 |
 | `sin_oxido` | Sin óxido | Deja tu llavero sin ninguna llave oxidada, con al menos 30 llaves talladas. | Al terminar un repaso o al cambiar de día: 30 talladas o más y 0 oxidadas | Plata | Poco común | No | T «Sin óxido» | v0.3 |
 | `de_vuelta_en_herrumbre` | De vuelta en Herrumbre | Vuelve después de 14 días o más y termina la puesta al día. | `PuestaAlDiaTerminada { ausencia_dias >= 14 }` | Hierro | Poco común | No | T «De vuelta» | v0.3 |
-| `cliente_de_la_casa` | Cliente de la casa | Termina 10 golpes del día, los días que quieras. | `golpes_del_dia >= 10` | Hierro | Común | No | T «Cliente de la casa» | v0.6 |
-| `mesa_reservada` | Mesa reservada | Termina 50 golpes del día. | `golpes_del_dia >= 50` | Latón | Rara | No | T «Mesa reservada» | v0.6 |
+| `cliente_de_la_casa` | Cliente de la casa | Termina 10 golpes del día, los días que quieras. | `golpes_del_dia >= 10` | Hierro | Común | No | T «Cliente de la casa» | v0.3 |
+| `mesa_reservada` | Mesa reservada | Termina 50 golpes del día. | `golpes_del_dia >= 50` | Latón | Rara | No | T «Mesa reservada» | v0.3 |
 | `lo_duro_hecho` | Lo duro, hecho | Termina El Puerto, el Archivo Municipal y la Torre del Reloj. | Pestillos 5, 6 y 13 retirados | Latón | Rara | No | T «Lo duro, hecho» | v0.5 |
 | `con_soltura` | Con soltura | Aprueba una prueba de acceso o un examen de acceso. | `PruebaAccesoAprobada` o `ExamenAprobado` | Latón | Poco común | No | T «Con soltura» | Alfa |
 | `desastre_arreglado` | Desastre arreglado | Arregla 5 desastres del Palanca. | `desastres_palanca_arreglados >= 5` | Latón | Común | No | T «Arregladesastres» | v0.3 |
@@ -1683,13 +1767,13 @@ número de la alfa son canon; la lista concreta de la alfa y el resto de entrega
 |---|---|---|---|---|---|---|---|---|
 | `herrumbre_desde_arriba` | Herrumbre desde arriba | Abre la vista Ciudad del plano. | `Exploracion::VistaCiudad` | Hierro | Común | No | T «Del vecindario» | v0.5 |
 | `de_dia_y_de_noche` | De día y de noche | Abre una caja con el modo noche y otra con el modo día. | `modos_color_con_caja` contiene noche y día | Hierro | Común | No | T «De día y de noche» | MVP |
-| `fin_de_trayecto` | Fin de trayecto | Lee el plan del Jefe de las 16 paradas. | `len(briefings_vistos) == 16` | Latón | Rara | No | T «Fin de trayecto» | v0.5 |
+| `fin_de_trayecto` | Fin de trayecto | Lee el plan del Jefe de las 16 paradas. | `len(planes_vistos) == 16` | Latón | Rara | No | T «Fin de trayecto» | v0.5 |
 | `el_equipo` | El equipo | Prepara el taller: Rust encontrado y destino `wasm32-wasip1` instalado (escritorio). | Hecho `TallerPreparado` | Hierro | Poco común | No | T «Con equipo» | Alfa |
 | `del_juego_al_codigo` | Del juego al código | Ejecuta tu primera etapa de `examples/` desde el taller (escritorio). | Hecho `EtapaEjecutada` | Hierro | Poco común | No | T «Del juego al código» | v0.6 [U12] |
 | `la_ruta_completa` | La ruta completa | Valida al menos un encargo en cada una de las 14 etapas (escritorio). | `len(etapas_con_encargo) == 14` | Plata | Muy rara | No | T «La ruta completa» | v0.6 [U12] |
 | `fuera_de_casa` | Fuera de casa | Abre un reto en el Playground oficial de Rust. | `Exploracion::Playground` | Hierro | Poco común | No | T «Fuera de casa» | v0.3 |
-| `vieja_escuela` | Vieja escuela | Abre el modo clásico (la máquina del Tuerto). | `Exploracion::Clasico` | Hierro | Común | No | T «Vieja escuela» | v0.6 |
-| `como_en_los_viejos_tiempos` | Como en los viejos tiempos | Termina una noche en la máquina del Tuerto con el rango «Leyenda del hampa». | `NocheClasica { rango: 4 }` | Latón | Rara | No | T «Leyenda clásica» | v0.6 |
+| `vieja_escuela` | Vieja escuela | Abre el modo clásico (la máquina del Tuerto). | `Exploracion::Clasico` | Hierro | Común | No | T «Vieja escuela» | v0.3 (retraso a propósito, 3.10.2) |
+| `como_en_los_viejos_tiempos` | Como en los viejos tiempos | Termina una noche en la máquina del Tuerto con el rango «Leyenda del hampa». | `NocheClasica { rango: 4 }` | Latón | Rara | No | T «Leyenda clásica» | v0.3 (retraso a propósito, 3.10.2) |
 | `carpeta_de_laminas` | La carpeta de láminas | Vuelve a ver 10 láminas desde las Láminas del Cuaderno. | `len(laminas_cuaderno) >= 10` | Hierro | Poco común | No | T «De archivo» | v0.6 |
 | `la_ronda_del_sereno` | La ronda del sereno | Termina una ronda contrarreloj (solo con el modo activado). | `ContrarrelojTerminada` | Hierro | Poco común | No | T «De ronda» | v0.6 [U18] |
 | `sereno_de_oficio` | Sereno de oficio | Acierta 9 de 10 en una ronda con el tiempo ×1. | `ContrarrelojTerminada { aciertos >= 9, multiplicador: 100 }` | Latón | Rara | No | T «Sereno de oficio» | v0.6 [U18] |
@@ -1698,13 +1782,13 @@ número de la alfa son canon; la lista concreta de la alfa y el resto de entrega
 
 | Id | Nombre | Descripción | Condición | Metal | Rareza interna | Oculta | Recompensa | Entra |
 |---|---|---|---|---|---|---|---|---|
-| `las_tripas_del_escribano` | Las tripas del Escribano | Usa «Ver cómo está hecho» y abre la función que evaluó tu respuesta. | `len(funciones_nucleo_vistas) >= 1` | Hierro | Poco común | No | T «Mirón de engranajes» | v0.3 |
-| `lector_de_codigo_fuente` | Lector de código fuente | Abre 10 funciones distintas del núcleo con «Ver cómo está hecho». | `len(funciones_nucleo_vistas) >= 10` | Latón | Rara | No | T «Lector de código fuente» | v0.3 |
+| `las_tripas_del_escribano` | Las tripas del Escribano | Usa «Ver cómo está hecho» y abre la función que evaluó tu respuesta. | `len(funciones_nucleo_vistas) >= 1` | Hierro | Poco común | No | T «Ojo para los engranajes» | v0.3 |
+| `lector_de_codigo_fuente` | Código fuente a la vista | Abre 10 funciones distintas del núcleo con «Ver cómo está hecho». | `len(funciones_nucleo_vistas) >= 10` | Latón | Rara | No | T «Código fuente a la vista» | v0.3 |
 | `la_version_larga` | La versión larga | Abre la explicación larga de 5 códigos de error en el índice oficial. | `len(explicaciones_largas) >= 5` | Hierro | Poco común | No | T «La versión larga» | v0.3 |
 | `notas_al_margen` | Notas al margen | Lee 10 avisos del Escribano (sus notas a lápiz). | `avisos_leidos >= 10` | Hierro | Poco común | No | T «Notas al margen» | v0.3 |
 | `clic_clic` | Clic-clic | Toca a Ferro 5 veces seguidas. | `toques_ferro_seguidos >= 5` | Hierro | Común | No | T «Amistad de cuerda» | v0.3 |
 | `gente_de_oficio` | Gente de oficio | Lee los créditos hasta el final. | `Exploracion::CreditosCompletos` | Hierro | Poco común | No | T «Gente de oficio» | v0.6 |
-| `el_cuaderno_del_jefe` | El cuaderno del Jefe | Lee el código que decide tus repasos (se abre tras La Conservera). | `Lectura::CuadernoDelJefe` | Latón | Rara | No | T «Lector del cuaderno» | v0.5 |
+| `el_cuaderno_del_jefe` | El cuaderno del Jefe | Lee el código que decide tus repasos (se abre tras La Conservera). | `Lectura::CuadernoDelJefe` | Latón | Rara | No | T «El cuaderno del Jefe, leído» | v0.5 |
 | `diccionario_de_bolsillo` | Diccionario de bolsillo | Abre todas las entradas del glosario. | `glosario_terminos` contiene la lista `glosario` | Latón | Rara | No | T «Diccionario de bolsillo» | v0.6 |
 
 #### Categoría: Secretos (7)
@@ -1716,8 +1800,8 @@ plano» y «Vuelta al cero». La descripción solo se ve al conseguirlas.
 |---|---|---|---|---|---|---|---|---|
 | `leer_el_plano` | Leer el plano | Encuentra las 6 pistas del giro antes del final. | Las 6 pistas del giro vistas («Mirar de cerca») antes de `FinalSuperado` | Pan de oro | Muy rara | Sí | T «Lo sabía» | v0.6 |
 | `me_debes_un_cafe` | Me debes un café | Después del final, visita la Jefatura de noche. | `EscenaSecreta("cafe_montero")` | Pan de oro | Rara | Sí | T «Del café de Montero» | v0.6 |
-| `vuelta_al_cero` | Vuelta al cero | En la portada, lleva el dial al cero tres veces seguidas con el teclado. | Hecho `DialCeroTriple` (revela el logo ASCII original) | Pan de oro | Rara | Sí | T «Vuelta al cero» | v0.6 |
-| `un_cangrejo_conocido` | Un cangrejo conocido | Encuentra al primo de Ferro en La Conservera. | `EscenaSecreta("primo_de_ferro")` (guiño a Ferris, la mascota de Rust) | Pan de oro | Rara | Sí | T «Primo de Ferro» | v0.5 |
+| `vuelta_al_cero` | Vuelta al cero | En la portada, lleva el dial al cero tres veces seguidas: tres pulsaciones seguidas en la marca 0 de la esfera, con puntero o con el dedo, o la tecla `0` tres veces. | Hecho `DialCeroTriple` (revela el logo ASCII original) | Pan de oro | Rara | Sí | T «Vuelta al cero» | v0.6 |
+| `un_cangrejo_conocido` | Un cangrejo conocido | Encuentra al primo de Ferro en La Conservera. | `EscenaSecreta("primo_de_ferro")` (guiño a Ferris, la mascota de Rust) | Pan de oro | Rara | Sí | T «Familia de Ferro» | v0.5 |
 | `herrumbre` | Herrumbre | Pregunta a Reme por el nombre de la ciudad. | `EscenaSecreta("nombre_ciudad")` | Pan de oro | Poco común | Sí | T «Rust, en castellano» | v0.3 |
 | `el_palanca_ensaya` | El Palanca ensaya | En La Maqueta, ayuda al Palanca a escribir su primera prueba. | `EscenaSecreta("palanca_prueba")` (escena opcional con un reto de completar una prueba) | Pan de oro | Rara | Sí | T «Profe del Palanca» | v0.5 |
 | `la_ultima_pagina` | La última página | Lee la última página del Libro abierto en el taller de Ferrán. | `EscenaSecreta("ultima_pagina")` | Pan de oro | Rara | Sí | T «La última página» | v0.6 |
@@ -1729,13 +1813,13 @@ plano» y «Vuelta al cero». La descripción solo se ve al conseguirlas.
 | `esmalte_nuevo` | Esmalte nuevo | Ponle al dial un esmalte distinto del de serie. | Esmalte equipado distinto de `verde_botella` | Hierro | Común | No | La propia insignia | Alfa |
 | `carta_de_esmaltes` | Carta de esmaltes | Consigue 8 esmaltes del dial. | `len(esmaltes_poseidos) >= 8` | Latón | Rara | No | T «Carta de esmaltes» | v0.4 |
 | `placas_de_fabricante` | Placas de fabricante | Consigue todas las placas. | `len(placas_poseidas) == 10` | Latón | Muy rara | No | T «Coleccionismo de placas» | v0.6 |
-| `album_de_sellos` | Álbum de sellos | Reúne 10 sellos del golpe del día. | `len(sellos) >= 10` | Hierro | Común | No | La propia insignia | v0.6 |
-| `album_completo` | Álbum completo | Reúne los 40 sellos. | `len(sellos) >= 40` | Latón | Rara | No | T «Filatelia de Herrumbre» | v0.6 |
+| `album_de_sellos` | Álbum de sellos | Reúne 10 sellos del golpe del día. | `len(sellos) >= 10` | Hierro | Común | No | La propia insignia | v0.3 |
+| `album_completo` | Álbum completo | Reúne los 40 sellos. | `len(sellos) >= 40` | Latón | Rara | No | T «Filatelia de Herrumbre» | v0.3 |
 | `estuche_a_medias` | Estuche a medias | Consigue 30 insignias. | `len(logros) >= 30` | Latón | Poco común | No | T «Estuche a medias» | v0.3 |
 | `estuche_lleno` | Estuche lleno | Consigue todas las insignias que no son secretas (las de tu plataforma). | Todas las visibles de la plataforma | Plata | Muy rara | No | T «Estuche lleno» | v0.6 |
 | `cuaderno_lleno` | Cuaderno lleno | Talla todas las llaves: un apunte por concepto. | 148 llaves talladas | Latón | Rara | No | Po «Marmoleado» | v0.5 |
-| `vecino_de_herrumbre` | Vecino de Herrumbre | Paga 5 obras de la ciudad. | `len(obras) >= 5` | Hierro | Poco común | No | T «Del barrio» | v0.6 |
-| `todas_las_farolas` | Todas las farolas | Paga todas las obras de Herrumbre. | `len(obras) == 17` | Latón | Muy rara | No | T «Mecenazgo de Herrumbre» | v0.6 |
+| `vecino_de_herrumbre` | Vecino de Herrumbre | Paga 5 obras de la ciudad. | `len(obras) >= 5` | Hierro | Poco común | No | T «Del barrio» | v0.5 |
+| `todas_las_farolas` | Todas las farolas | Paga todas las obras de Herrumbre. | `len(obras) == 17` | Latón | Muy rara | No | T «Mecenazgo de Herrumbre» | v0.5 |
 
 **Recuento por metal y categoría** (comprobado con un script sobre las tablas en la sección de
 sistemas):
@@ -1758,9 +1842,9 @@ Cada insignia conseguida enseña una frase de Herrumbre en su ficha. Ejemplos:
 
 | Insignia | Metal | Texto de ambiente |
 |---|---|---|
-| Primer clac | Hierro | Todos empezamos por una hucha. |
+| Primer clac | Hierro | Todos empezamos por la taquilla de la estación. |
 | Manos limpias | Plata | Ni estetoscopio ni chuleta. |
-| Lector de letra pequeña | Latón | El Escribano te saluda con la cabeza. |
+| Letra pequeña | Latón | El Escribano te saluda con la cabeza. |
 | Una llave, un dueño | Latón | Ya sabes quién tiene cada llave. |
 | Pase de visita | Latón | Mirar sin tocar también es un oficio. |
 | Nada en el apartado | Hierro | La inspectora no tuvo que venir. |
@@ -1778,7 +1862,8 @@ mismo de `Cargo.toml`). El núcleo las evalúa con **9 tipos de condición**: co
 conjunto que contiene una lista, hecho con filtro, estado, todas, alguna, secuencia y
 personalizada. La validación automática del contenido comprueba que cada contador, hecho y
 recompensa existe y que ninguna insignia visible es imposible en su plataforma. El formato
-completo, con ejemplos, está en el anexo de sistemas (apartado 6.11).
+completo, con ejemplos, está en la sección de sistemas de juego
+([sistemas §6.11](plan/secciones/sistemas-de-juego.md#611-formato-en-contenidologrostoml)).
 
 [Detalle: catálogo de insignias con iconos](plan/secciones/sistemas-de-juego.md#6-catálogo-de-logros-insignias),
 [cifras canónicas](plan/canon.md#d11-insignias-número-categorías-metales-y-rareza)
@@ -1830,7 +1915,7 @@ pautas internacionales de accesibilidad web).
 | De serie, «Esmalte de noche» | Noche | `#16332C`, `#1F433A`, `#0F2621` | 11,13:1 | Verde botella |
 | De serie, «Esmalte de oficina» | Día | `#D8E4DC`, `#EEF4EF`, `#F6F9F4` | 11,88:1 | Celadón |
 | Azul telégrafo | Noche | `#172C3D`, `#203A50`, `#0F2130` | 9,64:1 | La información lleva siempre icono y palabra, porque su azul se parece al fondo |
-| Gris acero | Día | `#DCE2E4`, `#F0F3F4`, `#F7F9FA` | 11,87:1 | El latón de día, solo a 16 px o en negrita, como en el de serie |
+| Gris acero | Día | `#DCE2E4`, `#F0F3F4`, `#F7F9FA` | 11,87:1 | El bronce de día no se usa en `t-nota` de 14 px, como en el de serie |
 
 Se descartó un esmalte nocturno «Cardenillo»: tres colores de las láminas no pasaban el contraste.
 
@@ -1867,7 +1952,7 @@ Cada obra cambia algo visible en la vista Ciudad. Precio fijo; aparecen al llega
 │                                                                                    │
 │   ╭ retrato ╮   Pañuelo   ( ) Latón   (•) Estampado de tranvías   ( ) Fileteado     │
 │   │  ▒▒▒▒▒  │   Marco     ( ) Ninguno (•) Latón cepillado                           │
-│   │ ▒▒  ▒▒  │   Título    [ Amigo del Escribano ▾ ]                                 │
+│   │ ▒▒  ▒▒  │   Título    [ Con el favor del Escribano ▾ ]                          │
 │   ╰─────────╯   Placa     [ Aprendiz de Ferrán y Cía. ▾ ]                           │
 │                                                                                    │
 │   La mesa de trabajo (práctica libre)       [ Practicar una llave ]                 │
@@ -1925,9 +2010,10 @@ son en realidad dos opciones distintas:
 - **Lo que no cambia:** la esfera del dial y las placas de latón son iguales con cualquier luz,
   porque son objetos. Las ilustraciones tienen su versión de día (la misma escena con luz de
   taller) y la luz de sodio de la apertura solo existe de noche.
-- **Dónde se cambia:** en Ajustes, Aspecto, con texto; y con un selector compacto de iconos (luna,
-  sol) en la barra superior de la portada, el plano y la pausa. Cuando está en un modo automático,
-  la ayuda dice cuál está activo: «Ahora: noche, como tu sistema».
+- **Dónde se cambia:** en Ajustes, Aspecto, y en «Antes de subir al tren» (P03), con texto; y con
+  las cuatro teclas de baquelita del componente CMP-19 en la portada y en la pausa, que llevan
+  siempre la etiqueta del valor activo. Cuando está en un modo automático, la ayuda dice cuál está
+  activo: «Como el sistema: ahora noche».
 - **Por dentro:** el atributo `data-tema="noche"` o `data-tema="dia"` en la página activa un juego
   de colores u otro (los tokens de diseño: nombres de color como `--esmalte` o `--laton`). Los
   esmaltes que se compran en el mercado usan otro atributo, `data-esmalte`, para que «tema» no
@@ -1981,8 +2067,8 @@ distinguiendo por la forma del anillo y por su texto, no solo por el color.*
 | `lectura.ajuste_codigo` * | Líneas largas de código | Ajustar en pantallas estrechas, Ajustar siempre, No ajustar nunca | Ajustar en pantallas estrechas | L | «Si no se ajustan, la ventanilla se desplaza de lado.» |
 | `lectura.terminos_ingles` | Mostrar términos en inglés | Sí, No | Sí | L | «Muestra el término original: préstamo (*borrow*). Ayuda a buscar en internet.» |
 | `lectura.velocidad_texto` | Cómo aparece el texto | Entero, Letra a letra rápido, Letra a letra pausado | Entero | L | Solo en bocadillos y escenas; un clic muestra la frase entera. Nunca afecta a enunciados, opciones, fichas ni código |
-| `lectura.avance_dialogos` | Avance de los diálogos | Manual, Automático | Manual | L | «Automático: espera según la longitud de la frase; "Pausar" lo detiene.» |
-| `lectura.duracion_avisos` * | Duración de los avisos | Normal, Larga, Hasta que los cierre | Normal | L | «Todos los avisos quedan también en "Avisos recientes".» |
+| `lectura.avance_dialogos` | Avance de los diálogos | Manual, Automático | Manual | L | «Automático: espera según la longitud de la frase; “Pausar” lo detiene.» |
+| `lectura.duracion_avisos` * | Duración de los avisos | Normal, Larga, Hasta que los cierre | Normal | L | «Todos los avisos quedan también en “Avisos recientes”.» |
 | `lectura.subrayar_enlaces` | Subrayar los enlaces | Sí, No | Sí | L | |
 
 Las claves con asterisco son de ajustes que el canon incorporó desde la sección de pantallas; el
@@ -2050,7 +2136,7 @@ nombre de la clave es [propuesta].
 | Clave | Ajuste | Valores | Por defecto | Dónde | Ayuda o nota |
 |---|---|---|---|---|---|
 | `perfil.alias` | Alias | De 1 a 20 caracteres | «Gato» | P | Con tildes y eñes |
-| `perfil.trato` | Cómo te nombra el juego | Neutra, Femenino, Masculino | Neutra | P | Afecta a rangos y a pocas frases |
+| `perfil.trato` | Cómo te nombra el juego | Neutra, Femenino, Masculino | Neutra | P | Afecta a todos los textos que te nombran: rangos, títulos, insignias y frases (1.14.3). Nunca cambia el alias |
 | `perfil.silueta` | Silueta | 1, 2, 3 | 1 | P | Sin género marcado |
 | `perfil.panuelo` | Pañuelo | Los que tienes | Latón | P | 4 lisos gratis al empezar |
 | `perfil.titulo` | Título | Los conseguidos, o ninguno | Ninguno | P | |
@@ -2084,7 +2170,7 @@ usa el logotipo europeo de Lectura Fácil: solo describe el ajuste.
 | Fuente | Atkinson Hyperlegible Next en toda la interfaz, también en los títulos |
 | Espaciado y medida | Interlineado 1,7, párrafos con doble espacio y 56 caracteres por línea |
 | Sin cursivas | Los términos en inglés van en letra normal: «préstamo (en inglés, borrow)» |
-| Una instrucción visible | Bajo cada pregunta: «Elige una opción. Después pulsa "Probar combinación"» |
+| Una instrucción visible | Bajo cada pregunta: «Elige una opción. Después pulsa “Probar combinación”» |
 | Iconos siempre con palabra | También en el móvil y en la barra superior |
 | Menos ornamento | Sin texturas ni ilustraciones detrás del texto |
 | Leer en voz alta | Botón junto a cada bloque de texto, con las voces en español del sistema (si no hay voz en español, el botón no aparece) |
@@ -2107,58 +2193,85 @@ usa el logotipo europeo de Lectura Fácil: solo describe el ajuste.
 | Tus datos | Borrar mi progreso | Confirmación con lo que se pierde y enlace «Exportar una copia antes». Botones «Borrar mi progreso» y «Mantener mi progreso» (con el foco por defecto) |
 | Tus datos | Partidas borradas | Recuperar una partida borrada en los últimos 30 días |
 | Tus datos | Estado del guardado | Web: «Tu navegador puede borrar las partidas si se queda sin espacio. Guarda una copia de vez en cuando.» o «Este navegador guarda tus partidas de forma permanente.» |
-| Tus datos | Exportar registro de prueba | Para las pruebas con principiantes: un registro local de hechos sin texto libre, que la persona entrega si quiere |
-| Tus datos | Enviar datos de uso anónimos | Solo existe si el usuario elige esa opción [U04]; apagado por defecto |
+| Tus datos | Exportar diario de sesión | Para tus sesiones de prueba como principiante [usuario FP9]: guarda el diario de sesión, el registro local completo de la sesión (también lo tecleado, que los datos de uso nunca llevan) (7.6.8). No sale del equipo salvo que lo entregues **[canon K111]** |
+| Tus datos | Compartir datos de uso | El ajuste de los datos de uso (tabla siguiente) [usuario U04] **[canon K110]**. **No** por defecto |
+| Tus datos | Lo que se ha enviado | Abre P38 (`/ajustes/datos/enviados`): la copia que guarda este equipo de todo lo que ha enviado esta partida en los últimos 180 días, tal cual salió, con «Descargar lo enviado» y «Borrar lo enviado» [usuario U04] |
 | Taller | Estado del taller, Preparar el taller, Abrir en mi editor | Acciones (solo escritorio) |
 | Taller | Comprobar mientras escribo | Sí por defecto: «el Escribano mira tu código 1 segundo después de que dejes de teclear» |
 | Taller | Autocompletado en el editor | No por defecto: «Mientras aprendes, escribir cada palabra ayuda a recordarla.» |
 | Información | Versión | Juego, contenido, núcleo, `rustc` de referencia (1.100.0) y, en escritorio, el `rustc` detectado |
-| Información | Créditos, Licencias | Personas, fuentes, sonidos y bibliotecas; al final de los créditos, el logo ASCII del juego de terminal |
-| Información | Privacidad | «Sin cuentas, sin analítica. Tu partida se guarda en este dispositivo.» |
+| Información | Créditos, Licencias | Personas, fuentes, sonidos y bibliotecas, y la licencia del proyecto: código «MIT o Apache-2.0» y contenido didáctico CC BY-SA 4.0, con los fragmentos de código de los retos bajo la licencia del código [usuario U01]. Hasta la 1.0, Créditos empieza por el apartado «Esta versión» (`/creditos#esta-version`), con el enlace «Jugar al modo clásico (terminal)» [usuario U05]. Al final de los créditos, el logo ASCII del juego de terminal |
+| Información | Privacidad | «Sin cuentas. Tu partida se guarda solo en este equipo. Los datos de uso solo se comparten si tú lo eliges (ahora: No).» y [Leer la política de privacidad], que abre P37 (`/privacidad`). «Ahora» dice el valor actual del ajuste [usuario U04] **[canon K110]** |
 | Información | Buscar actualizaciones (escritorio), Informar de un problema, Cómo está hecho | Enlaces y acciones |
+
+**El ajuste de los datos de uso** [usuario U04] (diseño completo en 6.11.6; la pregunta, P37 y P38,
+en 4.11.8):
+
+| Clave | Ajuste | Valores | Por defecto | Dónde | Ayuda o nota |
+|---|---|---|---|---|---|
+| `datos.compartir_uso` | Compartir datos de uso | Sí, No | **No** | L (por partida) | «Qué ruedas aciertas o fallas, cuánto tardas y qué pistas pides, sin tu nombre. Nunca tu alias ni lo que escribes. Desde los 16 años.» Debajo, dos enlaces: «Ver lo que se ha enviado» (P38) y «Privacidad» (P37). Interruptor de baquelita (CMP-20) |
+
+- **Solo existe si la compilación lo trae.** Una bandera de compilación apagada por defecto deja
+  fuera la pregunta, el ajuste, P38 y el código que envía: los *forks* y las compilaciones de prueba
+  no llevan nada de esto (6.11.6).
+- **La pregunta** sale una sola vez por partida, en el plano y después del prólogo, con «Compartir
+  datos de uso» y «Ahora no» igual de visibles (4.11.8). Nada sale del equipo hasta pulsar
+  «Compartir datos de uso», y contestar «Ahora no» tampoco se envía.
+- **Encenderlo aquí** sin haber visto la pregunta abre la misma pregunta en un diálogo (CMP-11), con
+  los mismos textos y botones: solo «Compartir datos de uso» enciende el interruptor.
+- **Apagarlo** no pide confirmación, porque se puede volver a encender. Lo pendiente de enviar se
+  borra al momento, sin enviarse, con el aviso «Ya no se comparte nada. Lo pendiente de enviar se ha
+  borrado.» y la acción «Borrar también lo enviado» (P27-11).
+- **Borrar mi progreso** borra al momento lo pendiente de esa partida. Si la partida compartió
+  datos, P27-1 lleva la casilla «Borrar también lo enviado», marcada: si se deja, primero se borra
+  del servidor lo enviado y después la partida pasa a «Partidas borradas». Si no, la copia de lo
+  enviado se va con la partida y vaciarla (P27-10) vuelve a ofrecer la misma casilla (4.11.8).
+- **Si se cierra la recogida** en el servidor, el juego lo sabe por la respuesta al primer envío
+  (antes de consentir no pregunta nada al servidor): el interruptor desaparece, lo pendiente de enviar
+  se borra y Tus datos dice: «La recogida de datos de uso está cerrada. No se envía nada.» «Lo que se
+  ha enviado» sigue disponible para ver, descargar y borrar.
+- **Sin almacenamiento** (modo privado estricto), la opción no se ofrece: sin una copia en el equipo
+  no se podría enseñar lo enviado.
+- **Ningún premio por compartir:** ni monedas, ni insignias, ni cosméticos.
+- **El consentimiento se anota en el equipo**, en el bloque de la partida de `rc.ajustes.v1`, y
+  nunca en la exportación: `datos.compartir_uso` (`si` o `no`; por defecto, `no`), `datos.pregunta`
+  (`pendiente`, `respondida` o `descartada`, para que la pregunta salga una sola vez) y
+  `datos.consentimiento` (versión del texto aceptado, día y `edad: "16_o_mas_marcada"`, que solo se
+  escribe si la persona marcó la casilla «Tengo 16 años o más») [usuario FP15].
 
 **Ajustes que desaparecen** respecto a secciones y maquetas anteriores: «Modo leyenda» (pasa a la
 dificultad Maestro), «Mostrar la racha» (no hay rachas), «Alarma general en la caja del distrito»
 (pasa a Sonido como «Alarma de la caja del distrito»), «Contrarreloj en el repaso» (pasa a «Mostrar
-el contrarreloj»), «Enviar datos de uso anónimos» salvo que [U04] lo elija y «Voces y murmullos»
-salvo que [U16] elija voces.
+el contrarreloj») y «Voces y murmullos» salvo que [U16] elija voces. «Enviar datos de uso anónimos»
+no desaparece: pasa a llamarse «Compartir datos de uso», para que el ajuste y el botón de la
+pregunta digan lo mismo y no prometa un anonimato que un número de sesión no da [usuario U04]
+**[canon K110]**.
 
 ### 3.12.12 Atajos de teclado
 
-| Tecla | Dónde | Acción | Se puede cambiar |
-|---|---|---|---|
-| `Escape` | Todo | Cierra la capa superior; en la cerradura sin nada abierto, abre la pausa | No |
-| `?` o `F1` | Todo | Abre «Atajos de teclado» | No |
-| `1` a `6` | Cerradura | Elige esa opción y gira el dial | Sí |
-| `Intro` | Cerradura | Probar combinación | No |
-| `N` | Cerradura | No lo sé todavía | Sí |
-| `P` | Cerradura | Pedir pista al Tuerto | Sí |
-| `S` | Cerradura | Cambiar la seguridad | Sí |
-| `L` | Cerradura y resultado | Ver la lámina paso a paso | Sí |
-| `O` | Ficha del Escribano | Ver el mensaje original de `rustc` | Sí |
-| `C` | Pantallas de juego | Abrir el Cuaderno | Sí |
-| `V` | Plano | Cambiar entre vista Plano y vista Ciudad | Sí |
-| `T` | Lámina | Ver la lámina como tabla | Sí |
-| `M` | Todo | Silenciar o devolver el sonido | Sí |
-| `←` `→`, `Espacio`, `Inicio`, `Fin` | Lámina (foco en la manivela) | Paso atrás y adelante, reproducir o pausar, al principio, hasta el final | No |
-| `Espacio`, `Escape` o cualquier tecla | Apertura | Saltar la animación | No |
-| `Ctrl` + `Intro` | Editor del taller | Compilar y probar | No |
-| `Escape` y después `Tab` | Editor | Salir del editor | No |
+La tabla completa de atajos (qué tecla, en qué pantalla, qué hace y si se puede reasignar) está en el
+capítulo 4, apartado [4.2.6](#426-atajos-de-teclado), con los cambios que decidió el canon (K57): la
+lámina se abre con `L`, el mensaje original de `rustc` con `O` y la `M` queda para el sonido.
 
 Los atajos de una tecla solo funcionan fuera de campos de texto, del editor y de los reguladores, y
 se pueden apagar o reasignar, como pide el criterio 2.1.4 de las WCAG.
 
 ### 3.12.13 Cómo se guardan los ajustes de presentación
 
-Se guardan como un pequeño documento JSON (texto con pares de nombre y valor) en `rc.ajustes.v1`,
-con un número de versión y un bloque por partida con las seis secciones de presentación (las claves
-de las tablas anteriores). Un guion de arranque lee el aspecto, el tamaño del texto, las
-animaciones, el contraste, la fuente, el espaciado, la lectura fácil y el daltonismo de la partida
-activa, y los pone como atributos de la página antes de pintar nada. Si la clave no existe o está
+Los ajustes de presentación son **por partida** (3.13.3 y canon d.14) **[canon K94]**. Se guardan
+como un pequeño documento JSON (texto con pares de nombre y valor) en `rc.ajustes.v1`, con un número
+de versión, un bloque por partida con las seis secciones de presentación (las claves de las tablas
+anteriores), un bloque `equipo` con los que se usan antes de elegir partida (en P02, en P03 y la
+primera vez) y un campo `activa` con el identificador de la partida activa. Ese campo se actualiza
+en el mismo momento que la clave `partida-activa` de IndexedDB al cambiar de partida, porque
+IndexedDB es asíncrona y el guion de arranque tiene que leer de forma síncrona. El guion lee
+`activa` y, con ella, el aspecto, el tamaño del texto, las animaciones, el contraste, la fuente, el
+espaciado, la lectura fácil y el daltonismo de esa partida (o del bloque `equipo` si no hay
+ninguna), y los pone como atributos de la página antes de pintar nada. Si la clave no existe o está
 dañada, usa los valores por defecto y no falla. Si un día cambia el formato, se sube la versión y
-se migra; un ajuste desconocido se ignora. Exportar progreso no incluye estos ajustes, que son del
-equipo; se propone una casilla «Incluir mis ajustes de lectura» para quien cambia de equipo
-[propuesta].
+se migra; un ajuste desconocido se ignora. Exportar progreso no incluye estos ajustes ni las claves
+`datos.*` de los datos de uso, que viven en el mismo bloque de la partida (3.12.11) [usuario U04]; se
+propone una casilla «Incluir mis ajustes de lectura» para quien cambia de equipo [propuesta].
 
 [Detalle: catálogo de ajustes con claves](plan/secciones/sistemas-de-juego.md#9-catálogo-de-ajustes),
 [ajustes canónicos](plan/canon.md#d14-ajustes-canónicos),
@@ -2183,7 +2296,10 @@ y [la maqueta de Ajustes](plan/secciones/maquetas.md#8-ajustes-ajusteshtml)
 6. **Identificadores estables.** Si un reto, concepto o insignia cambia de nombre, se declara en
    `contenido/renombres.toml` y se traduce al cargar. Lo que ya no existe se guarda aparte por si
    vuelve.
-7. **Sin datos personales** salvo el alias que escribe el jugador. Sin cuentas en la v1.
+7. **Sin datos personales** salvo el alias que escribe el jugador. Sin cuentas en la v1
+   **[canon K79]**: la partida se guarda solo en el equipo. Los datos de uso, si se comparten, no son
+   una copia de la partida ni se usan para restaurarla ni para sincronizar nada, y nunca llevan el
+   alias (6.11.6) [usuario U04].
 
 ### 3.13.2 Dónde y cuándo se guarda
 
@@ -2195,6 +2311,7 @@ y [la maqueta de Ajustes](plan/secciones/maquetas.md#8-ajustes-ajusteshtml)
 | Protección | Se pide almacenamiento persistente; aviso en modo privado | Permanente; no se borra al desinstalar salvo que lo pidas |
 | Antes de migrar | Copia de la partida original | Copia `partida.v1.respaldo.json` |
 | Ajustes de presentación | Almacenamiento local del navegador | El mismo, dentro de la aplicación |
+| Datos de uso (solo si la partida los comparte) [usuario U04] | IndexedDB, aparte de la partida: lo pendiente de enviar (`datos-uso/cola/<partida>`, hasta 2000 hechos o 14 días) y la copia de lo enviado (`datos-uso/enviados/<partida>`, 180 días, para P38). No viajan con «Exportar progreso» | El mismo IndexedDB, dentro de la aplicación; desde la alfa (H2), el envío lo hace la propia aplicación (6.11.6) |
 
 **Comprobaciones al cargar:** versión conocida, como mucho 3 pilotos y 3 silenciadores, cajas de
 Leitner entre 0 y 5, rango coherente con el oficio, cada pestillo retirado con su caja del
@@ -2260,34 +2377,44 @@ corrección ni al avance. Por ejemplo, una ficha cuenta como leída si estuvo ab
 más y se vio su final; una lámina, si se visitaron todos sus pasos. El núcleo aplica los topes y no
 cuenta dos veces lo mismo en un día.
 
+Estos hechos internos no salen del equipo. Los **hechos de los datos de uso** (6.11.6) son otra
+cosa: una versión reducida de lo que pasa en la sesión, sin texto libre, que solo se calcula y se
+envía si la partida comparte datos de uso [usuario U04].
+
 [Detalle: modelo de guardado, esquema en Rust, ejemplo JSON y migraciones](plan/secciones/sistemas-de-juego.md#10-modelo-de-datos-del-guardado-y-eventos)
 
 ---
 
 ## 3.14 Riesgos de diseño y cómo se miden
 
-Sin analítica, las señales salen del registro de prueba que exportan quienes prueban el juego, de
-la observación y de entrevistas.
+Las señales salen del diario de sesión de tus sesiones de prueba, de tus notas y de tus respuestas
+tras cada distrito (no hay probadores externos [usuario FP9]) y, desde la publicación del MVP, de los
+datos de uso de quien decide compartirlos [usuario U04] (2.10.3 y 6.11.6). Dos límites de esta última
+fuente: cuenta **sesiones, no personas**, así que las señales «por persona» (RD12 y «Personas que
+usan “No lo sé todavía”») se aproximan por sesión o salen solo de tus sesiones; y solo comparte quien
+quiere, así que ninguna señal de los datos de uso decide sola (R61). Y un límite de la primera: con
+los meses dejas de ser un principiante «puro», y por eso tus sesiones se contrastan con los datos de
+uso en cuanto los hay (R63).
 
 | # | Riesgo | Señal | Umbral de alarma | Qué lo mitiga |
 |---|---|---|---|---|
-| R1 | Muro en El Puerto, el Archivo y la Torre (propiedad, préstamos, *lifetimes*) | Acierto al primer intento por parada; dónde se abandona | Menos del 60 % sostenido, o más del 25 % de abandonos ahí | Refuerzo de Reme, ajuste automático, bajar una marcha, Aprendiz, revisión del Jefe que nunca bloquea |
-| R2 | Las alarmas agobian | «¿Cuánto te han agobiado las alarmas?» (1 a 5); uso del modo calma; sesiones que acaban tras una alarma general | Media de 3,5 o más, o más del 10 % de sesiones | Alarmas solo de botín, «No lo sé todavía» sin piloto, modo calma, Aprendiz |
-| R3 | Demasiado texto | Tiempo en el plan del Jefe; fichas cerradas en menos de 3 s | Más del 40 % de fichas cerradas en menos de 3 s | Plan con preguntas cada 2 o 3 pantallas; fichas en capas |
-| R4 | Retos repetidos | Variantes vistas dos veces en 14 días | Más del 15 % | Al menos 2 variantes por ranura y plantillas |
-| R5 | El repaso se vive como deber | Repasos pendientes sin hacer; entrevistas | Quien deja el juego lo atribuye al repaso | Límite de 8, sin rachas, sin avisos fuera del juego, óxido sin pérdidas |
-| R6 | Tanteo | Sesiones con tanteo detectado | Más del 10 % | Las once medidas de 3.3.6 |
-| R7 | Saltarse las explicaciones | Fichas no leídas tras un fallo | Más del 40 % | «Ver la lámina paso a paso» como botón principal; la rueda vuelve con otra variante |
-| R8 | Granjas de botín u oficio | Botín por repetir cajas; días con el tope de lectura | Más del 20 % del botín por repetición | 25 % al repetir, topes, insignias sin monedas |
-| R9 | Llavero inflado | Fallos en el primer repaso tras pulir | Más del 30 % | Una subida al día, 2 tipos y 2 días, práctica fuera de fecha sin efecto |
-| R10 | Economía sin sentido | Monedas sin gastar; minuto de la primera compra | Más de 3000 sin gastar 10 días en más de la mitad; primera compra después de 90 min | Pañuelos baratos, obras visibles, catálogo que crece |
-| R11 | Las insignias presionan | Repetir cajas solo por una insignia | Aparece en más de 1 de cada 5 entrevistas | Nada diario, progreso visible, secretas con pista tras el final |
-| R12 | Vergüenza de pedir pistas | Acierto bajo con pocas pistas | Acierto bajo el 50 % y pistas bajo el 10 % en una misma persona | Oficio igual con pistas, ofrecer tras 2 fallos, «Cliente del Tuerto» |
-| R13 | La pregunta del porqué cansa | «Encaja con dudas»; valoración | 2 de 5 o menos | 1 de cada 3; ajuste «Solo en conceptos nuevos» |
-| R14 | Tres medidas que confunden | «¿Qué significa la barra de oficio?» | Más de 1 de cada 3 no sabe explicarlo | Etiquetas de equipaje y un resumen que nombra cada medida |
-| R15 | Inaccesible con lector de pantalla o solo teclado | Tareas completadas con NVDA y con teclado; revisión automática | Cualquier tarea imposible | Texto equivalente en ruedas, llaves y láminas; atajos reasignables |
-| R16 | Web y escritorio desequilibrados | Diferencia de avance | Quien juega en web siente que le falta el final | Mismo pestillo, botín y rango; invitación clara y sin culpa al escritorio |
-| R17 | Cifras mal estimadas | Datos de las pruebas | Desviación de más del 50 % | Todas las cifras viven en el contenido o en constantes y se recalibran |
+| RD1 | Muro en El Puerto, el Archivo y la Torre (propiedad, préstamos, *lifetimes*) | Acierto al primer intento por parada; dónde se abandona | Menos del 60 % sostenido, o más del 25 % de abandonos ahí | Refuerzo de Reme, ajuste automático, bajar una marcha, Aprendiz, revisión del Jefe que nunca bloquea |
+| RD2 | Las alarmas agobian | «¿Cuánto te han agobiado las alarmas?» (1 a 5); uso del modo calma; sesiones que acaban tras una alarma general | Media de 3,5 o más, o más del 10 % de sesiones | Alarmas solo de botín, «No lo sé todavía» sin piloto, modo calma, Aprendiz |
+| RD3 | Demasiado texto | Tiempo en el plan del Jefe; fichas cerradas en menos de 3 s | Más del 40 % de fichas cerradas en menos de 3 s | Plan con preguntas cada 2 o 3 pantallas; fichas en capas |
+| RD4 | Retos repetidos | Variantes vistas dos veces en 14 días | Más del 15 % | Al menos 2 variantes por ranura y plantillas |
+| RD5 | El repaso se vive como deber | Repasos pendientes sin hacer; entrevistas | Quien deja el juego lo atribuye al repaso | Límite de 8, sin rachas, sin avisos fuera del juego, óxido sin pérdidas |
+| RD6 | Tanteo | Sesiones con tanteo detectado | Más del 10 % | Las once medidas de 3.3.6 |
+| RD7 | Saltarse las explicaciones | Fichas no leídas tras un fallo | Más del 40 % | «Ver la lámina paso a paso» como botón principal; la rueda vuelve con otra variante |
+| RD8 | Granjas de botín u oficio | Botín por repetir cajas; días con el tope de lectura | Más del 20 % del botín por repetición | 25 % al repetir, topes, insignias sin monedas |
+| RD9 | Llavero inflado | Fallos en el primer repaso tras pulir | Más del 30 % | Una subida al día, 2 tipos y 2 días, práctica fuera de fecha sin efecto |
+| RD10 | Economía sin sentido | Monedas sin gastar; minuto de la primera compra | Más de 3000 sin gastar 10 días en más de la mitad; primera compra después de 90 min | Pañuelos baratos, obras visibles, catálogo que crece |
+| RD11 | Las insignias presionan | Repetir cajas solo por una insignia | Aparece en más de 1 de cada 5 entrevistas | Nada diario, progreso visible, secretas con pista tras el final |
+| RD12 | Vergüenza de pedir pistas | Acierto bajo con pocas pistas | Acierto bajo el 50 % y pistas bajo el 10 % en una misma persona | Oficio igual con pistas, ofrecer tras 2 fallos, «Cliente del Tuerto» |
+| RD13 | La pregunta del porqué cansa | «Encaja con dudas»; valoración | 2 de 5 o menos | 1 de cada 3; ajuste «Solo en conceptos nuevos» |
+| RD14 | Tres medidas que confunden | «¿Qué significa la barra de oficio?» | Más de 1 de cada 3 no sabe explicarlo | Etiquetas de equipaje y un resumen que nombra cada medida |
+| RD15 | Inaccesible con lector de pantalla o solo teclado | Tareas completadas con NVDA y con teclado; revisión automática | Cualquier tarea imposible | Texto equivalente en ruedas, llaves y láminas; atajos reasignables |
+| RD16 | Web y escritorio desequilibrados | Diferencia de avance | Quien juega en web siente que le falta el final | Mismo pestillo, botín y rango; invitación clara y sin culpa al escritorio |
+| RD17 | Cifras mal estimadas | Datos de las pruebas | Desviación de más del 50 % | Todas las cifras viven en el contenido o en constantes y se recalibran |
 
 **Criterios de éxito de los sistemas:**
 
@@ -2296,19 +2423,21 @@ la observación y de entrevistas.
 | Acierto al primer intento por parada | Entre el 70 % y el 85 % en al menos 12 de las 16 paradas |
 | Fichas leídas tras un fallo | 80 % o más |
 | Sesiones con tanteo detectado | Menos del 10 % |
-| Personas que usan «No lo sé todavía» antes del Puerto | 60 % o más |
-| Primera compra | Antes de 90 minutos de juego |
+| «No lo sé todavía» antes del Puerto | Lo usas en tus sesiones; tras publicar, el 60 % o más de las sesiones de las paradas 0 a 4 |
+| Primera compra | Antes de 90 minutos de juego (medible desde tu sesión de H1, con el mercado mínimo del MVP) |
+| Ganas de volver | En tu sesión de H1, dices que volverías y vuelves a jugar en 48 horas; tras publicar, al menos un tercio de las sesiones son de partidas que vuelven (7.4.4, A11) [usuario FP9] |
 | Sesión mediana | 20 minutos o más |
-| Nadie se siente castigado por el óxido | 0 menciones negativas en entrevistas |
-| Facilidad de uso de la primera versión jugable (cuestionario SUS) | 75 o más |
+| Nadie se siente castigado por el óxido | 0 menciones negativas en tus notas de sesión |
+| Facilidad de uso (cuestionario SUS) | 68 o más en tu sesión de H1; 75 o más desde la de la v0.6 (7.6.8) |
 | Prueba final de conocimientos | 70 % o más, con ganancia normalizada de 0,4 o más |
 | Retención a 2 semanas | 60 % o más |
 
-**Pruebas de juego previstas:** una en papel antes de programar la caja (5 personas sin
-experiencia, con pilotos de cartón y pistas en sobres); otra con la primera versión jugable (5
-personas, 45 minutos, pensando en voz alta); la alfa en casa durante 2 semanas (8 a 10 personas,
-con prueba de conocimientos antes y después); la beta completa (10 a 15 personas); y pruebas de
-accesibilidad con lector de pantalla, baja visión, daltonismo y solo teclado.
+**Pruebas de juego previstas:** las sesiones, su duración y sus umbrales tienen una sola fuente, el
+apartado 7.6.8: no hay probadores externos y las juegas tú, como principiante, con el MVP, la
+alfa, la v0.6 y la candidata, y después de publicar se contrastan con los datos de uso [usuario
+FP9]. Las dos pruebas propias de los sistemas que proponía este capítulo pedían otras personas y no
+se hacen: la de papel queda retirada y la accesibilidad con lector de pantalla, baja visión,
+daltonismo y solo teclado la cubren las auditorías manuales de 7.6.6, que haces tú.
 
 [Detalle: riesgos y plan de pruebas](plan/secciones/sistemas-de-juego.md#11-riesgos-de-diseño-y-pruebas-de-juego)
 
@@ -2318,16 +2447,16 @@ accesibilidad con lector de pantalla, baja visión, daltonismo y solo teclado.
 
 | # | Pendiente | Quién decide o hace | Cuándo |
 |---|---|---|---|
-| 1 | Alcance del MVP: este capítulo usa paradas 0 a 2 y sus 12 insignias [U03] | Usuario | Fase P |
+| 1 | **Decidido el 16-12-2026 [usuario U03]:** el MVP son las paradas 0 a 2 (prólogo, Casilleros y Mercado), con sus 12 insignias, como ya usaba este capítulo. Se publica en el dominio principal [usuario U05] | Usuario | Hecho |
 | 2 | Confirmar la lista concreta de las 40 insignias de la alfa y la columna «Entra» del catálogo, ambas [propuesta] | Diseño de sistemas | Antes de H2 |
-| 3 | El nombre visible «Un informe, no una nota» usa «informe», palabra que el canon retira (K19). Se propone «Una ficha, no una nota», con el mismo id | Canon | Fase P |
+| 3 | **Resuelto en la revisión 1.1 [canon K93]:** el nombre visible pasa a «Una ficha, no una nota», con el mismo id (`un_informe_no_una_nota`); la frase de Reme y el aviso del Escribano dejan de usar «informe» | Canon | Hecho |
 | 4 | Renombrar el conjunto `laminas_archivo` a `laminas_cuaderno` y el filtro `todo_oro` a `todo_pan_de_oro`, para que el código diga lo mismo que la pantalla (K18 y K38) | Núcleo | Al implementar insignias |
 | 5 | Claves nuevas de ajustes marcadas con asterisco (`lectura.facil`, `lectura.ajuste_codigo`, `lectura.duracion_avisos`, `juego.aviso_repaso`, `juego.consejos_ferro`, `acceso.zoom`, `acceso.consejos_lector`) y la clave `aspecto.esmalte` en vez de `aspecto.tema` | Sistemas y arquitectura | Fase P |
-| 6 | El canon pide las 118 insignias en la v0.6: el golpe del día, las obras, el modo clásico, la carpeta de láminas, el taller completo y el contrarreloj tienen que estar en esa versión (la sección de sistemas los dejaba para la 1.0). Si alguno se retrasa, sus insignias se retrasan con él | Hoja de ruta | Al planificar la v0.6 |
+| 6 | Las 118 insignias llegan como tarde en la v0.6, cada una en la entrega en que su sistema existe (3.10.2): el golpe del día y el modo clásico en la v0.3, las obras en la v0.5 (7.4.1 g), y el taller completo, la carpeta de láminas y el contrarreloj en la v0.6. Si algún sistema se retrasa, sus insignias se retrasan con él | Hoja de ruta | Al planificar cada entrega |
 | 7 | Paleta de daltonismo azul y amarillo (tritanopía) con su verificación de contraste | Dirección creativa | Antes de la 1.0 |
 | 8 | Reparto de la carga del repaso: implementarlo y probarlo | Núcleo | H2 |
-| 9 | Recordatorio de repaso en escritorio [U17] y plugin de notificaciones de Tauri, sin verificar | Usuario y arquitectura | Inicio de H2 |
-| 10 | Contrarreloj en la 1.0 [U18]; voces y murmullos [U16]; datos de uso anónimos [U04] | Usuario | Según canon f.3 |
-| 11 | Corregir en la sección de pantallas: llavero de 3 dientes y consolidada (P16 y C07), sin racha en el repaso y el expediente (P17 y P19), rango por oficio (C06), sin deuda con el Tuerto (C05), selector de modo de color con cuatro valores (C19) | Pantallas | Fase P |
+| 9 | Recordatorio de repaso en escritorio [U17]. El plugin de notificaciones de Tauri funciona, pero en escritorio no programa avisos: solo avisa con la app abierta [verificado en S9]. La pregunta, en 7.12.3 | Usuario y arquitectura | Inicio de H2 |
+| 10 | Contrarreloj en la 1.0 [U18] y voces y murmullos [U16]. **Datos de uso anónimos: decidido (b) el 16-12-2026 [usuario U04]**, opcionales y apagados por defecto; diseño en 6.11.6, pantallas en 4.11.8 y ajuste en 3.12.11 | Usuario | Según canon f.3 (U04, hecho) |
+| 11 | Corregir en la sección de pantallas: llavero de 3 dientes y consolidada (P16 y CMP-07), sin racha en el repaso y el expediente (P17 y P19), rango por oficio (CMP-06), sin deuda con el Tuerto (CMP-05), selector de modo de color con cuatro valores (CMP-19). Los identificadores entre paréntesis son componentes de 4.12 | Pantallas | Fase P |
 | 12 | Fichas de pantalla de P33 a P36 (mercado, trastienda, máquina del Tuerto, versión de escritorio) y P08.17 a P08.19 (ronda del sereno, mesa de trabajo, golpe del día) | Pantallas | Fase P |
-| 13 | Calibrar con pruebas de juego todas las cifras [estimación]: tiempos, economía, oficio, rareza interna y umbrales de tanteo | Pruebas de juego | P1 a P3 |
+| 13 | Calibrar con pruebas de juego todas las cifras [estimación]: tiempos, economía, oficio, rareza interna y umbrales de tanteo | Tus sesiones de prueba | Tus sesiones de H1, H2 y la v0.6 (7.6.8) [usuario FP9] y, desde la publicación del MVP, los informes de datos de uso (2.10.3) [usuario U04] |

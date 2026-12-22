@@ -840,10 +840,10 @@ comprobados en los archivos `METADATA.pb` del repositorio `google/fonts` [verifi
 **Reglas tipográficas.**
 
 - **Ligaduras de código desactivadas** (`font-feature-settings: "dlig" 0, "liga" 0` en el código). Un principiante tiene que ver `=>` y `!=` tal como los teclea.
-- **Cero distinguible.** Recursive ofrece un cero con punto configurable en sus variantes para código; el conjunto estilístico exacto hay que confirmarlo con la herramienta *Recursive Code Config* [sin verificar el nombre de la característica]. Si no se puede activar, se comprueba en pruebas de legibilidad que `0` y `O` se distinguen a 16 px.
+- **Cero distinguible: con barra.** `zero` da el cero con barra (`zero.slash`) y `ss10`, con punto (`zero.dotted`) [verificado en S11]. El guion que recorta la fuente deja `zero.slash` como glifo del `0`, porque desde el CSS lo quitaría el `tabular-nums` de los números.
 - **Cifras tabulares** en el HUD y en las cuentas del botín (`font-variant-numeric: tabular-nums`).
 - **Sin mayúsculas espaciadas** en la interfaz. La única excepción es la placa del fabricante de cada caja (diegética, una por pantalla).
-- **Cursiva** solo para términos en inglés la primera vez que aparecen (*ownership*, *borrowing*) y para acotaciones de escena.
+- **Cursiva** solo para términos en inglés la primera vez que aparecen (*ownership*, *borrowing*) y para acotaciones de escena. Hoy la inclina el navegador: las cursivas de Archivo y Besley (unos 35 y 40 KB) no caben en la primera pantalla [medido en S11] y no se cargan [usuario rev. 1.7].
 - **Comillas angulares** «» para citas y diálogos del mundo, como ya hace el juego actual.
 - **Licencias.** Se incluye el `OFL.txt` de cada familia junto a los archivos. Antes de distribuir versiones recortadas (*subset*) se revisa si el `OFL.txt` declara nombres de fuente reservados.
 
@@ -867,7 +867,7 @@ los multiplica en siete pasos: 90, 100, 110, 125, 150, 175 y 200 % (`--escala-te
 | `t-nota` | 14 / 20 | Archivo 500 | Pies de lámina, metadatos. **Mínimo absoluto: nunca menos de 14 px.** |
 | `t-codigo` | 18 / 28 | Recursive `MONO 1`, `CASL 0`, `wght` 420 | Código en los retos |
 | `t-codigo-s` | 16 / 24 | Igual | Código dentro de las láminas y de las fichas |
-| `t-lapiz` | 16 / 22 | Recursive `MONO 0`, `CASL 1`, `wght` 500 | Anotaciones a mano en las láminas |
+| `t-lapiz` | 16 / 22 | Recursive `MONO 0`, `CASL 1`, `wght` 500 | Anotaciones a mano en las láminas. No está en la fuente recortada que se sirve: va en otro archivo de unos 22 KB [medido en S11], con la primera lámina que las use [usuario rev. 1.7] |
 
 **Medida.** El plan del Jefe y las explicaciones: máximo **64 caracteres** por línea (80 con el
 ajuste «Ancho de los párrafos: Amplio»). Interfaz general: máximo 72. Código: 60 caracteres a

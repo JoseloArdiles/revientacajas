@@ -13,12 +13,10 @@ todas ellas. Cuando una sección decía otra cosa que el canon, aquí ya está c
 
 Marcas que se usan: **[medido]** (ejecutado o medido en el equipo del proyecto), **[verificado]**
 (comprobado en la fuente original), **[cálculo]** (cuenta hecha por esta edición),
-**[estimación]** (cifra de partida que se ajustará con pruebas) y **[usuario Uxx]** (depende de una
-decisión pendiente del usuario).
+**[estimación]** (cifra de partida que se ajustará con pruebas) y **[usuario Uxx]** (decisión del
+usuario: U01 a U06 ya están tomadas, el 16-12-2026; las demás siguen pendientes).
 
-### Palabras de este capítulo
-
-Quien aprende Rust desde cero no tiene por qué conocer el vocabulario del diseño gráfico. Estas son
+**Palabras de este capítulo.** Quien aprende Rust desde cero no tiene por qué conocer el vocabulario del diseño gráfico. Estas son
 las palabras que más salen.
 
 | Palabra | Qué quiere decir aquí |
@@ -72,7 +70,7 @@ en cada reto y el protagonista de la apertura. Todo lo demás es sobrio.
 | Explicaciones | **Láminas del Libro de Ferrán**: dibujo técnico en SVG generado por código, sincronizado con el código línea a línea | Tienen que ser exactas, accesibles y cambiar con el modo |
 | 2D y 3D | Interfaz, láminas, iconos y personajes en **2D**. Cajas, puertas, escenarios y Ferro en **3D de Blender**, renderizados a imagen. El dial siempre en SVG encima | El 3D da materiales creíbles; el 2D da nitidez, accesibilidad y temas |
 | Sonido | Ruidos mecánicos reales (dial, ruedas, pestillos), **jazz negro de salón con color hispano** y música por capas que crece al alinear ruedas. Subtítulos de sonido activados por defecto | El fallo suena a máquina de escribir que llega al final de la línea, no a castigo |
-| Peso | Primera pantalla jugable ≤ 500 KB; arte de la primera pantalla ≤ 80 KB; instalador de Windows ≤ 60 MB | El juego tiene que abrir rápido en un móvil medio y funcionar sin conexión en escritorio |
+| Peso | Primera pantalla jugable (la primera rueda del prólogo) ≤ 490 KB; arte de la primera pantalla ≤ 60 KB; instalador de Windows ≤ 60 MB | El juego tiene que abrir rápido en un móvil medio y funcionar sin conexión en escritorio |
 
 Tres reglas sostienen todo lo demás:
 
@@ -274,14 +272,15 @@ Contraste sobre `esmalte` / `esmalte-alto` / `pizarra`:
 |---|---|---|---|---|---|
 | `texto` | `#F1E8CF` marfil | 11,13 / 8,94 / 13,02 | `#13281F` tinta verde | 11,88 / 13,93 / 14,64 | Texto principal. AAA |
 | `texto-tenue` | `#BCC2AC` | 7,42 / 5,96 / 8,68 | `#3D584D` | 5,94 / 6,97 / 7,32 | Texto secundario. AA |
-| `laton` | `#E2BC5E` latón pulido | 7,51 / 6,03 / 8,78 | `#7A5A10` bronce envejecido | 4,87 / 5,71 / 6,00 | Acento interactivo: botón principal, foco, progreso, enlaces. AA; de día, sobre `esmalte`, solo a 16 px o más o en negrita |
-| Texto granate | `#EC979E` (granate claro) | 6,14 / 4,94 / 7,19 | `#8B2A36` | 6,47 / 7,58 / 7,97 | Avisos de alarma en texto. AA |
+| `laton` | `#E2BC5E` latón pulido | 7,51 / 6,03 / 8,78 | `#7A5A10` bronce envejecido | 4,87 / 5,71 / 6,00 | Acento interactivo: botón principal, foco, progreso, enlaces. AA en los dos modos (4,5:1 o más). Regla de diseño: de día, el bronce no se usa en el texto `t-nota` de 14 px |
+| `granate-texto` | `#EC979E` (granate claro) | 6,14 / 4,94 / 7,19 | `#8B2A36` | 6,47 / 7,58 / 7,97 | Avisos de alarma en texto. AA. El `granate` del canon (`#7A1F2B` de noche) es una superficie: como texto sobre el esmalte no se lee [medido en S8] |
 | `borde` | `#8C9C72` | 4,61 / 3,70 / 5,39 | `#5F7368` | 3,88 / 4,55 / 4,78 | Bordes de campos y paneles (no es texto: basta 3:1) |
 
 | Pareja fija | Noche | Día |
 |---|---|---|
 | `sobre-laton` (texto del botón principal) | `#16332C` sobre latón: 7,51:1 | `#FFFBF0` sobre bronce: 6,16:1 |
 | `placa` y `sobre-placa` (placas de latón) | `#E2BC5E` con `#16332C`: 7,51:1 | `#E2BC5E` con `#13281F`: 8,58:1 |
+| `granate` y `sobre-granate` (botón de alarma y sellos) | `#7A1F2B` con `#F1E8CF`: 8,35:1 | `#8B2A36` con `#FFFBF0`: 8,18:1 [medido en S8] |
 | Texto sobre `linea-actual` | Marfil 9,56:1; tenue 6,37:1 | Tinta 13,16:1 |
 | Anillo de foco de latón | 6,03 a 8,78:1 según la superficie | 4,87 a 6,00:1 |
 
@@ -305,6 +304,10 @@ triángulo con !. **Información**: cuadrado redondeado con i.
 
 De día, la tinta sobre cualquiera de los fondos suaves da entre 11,81 y 12,49:1.
 
+Los semánticos se usan casi siempre sobre su propio fondo suave, no sobre el esmalte: `cargo xtask
+tokens` comprueba **las dos medidas**. El margen más pequeño de todo el tema es el error naranja de
+daltonismo de día (5.3.9), con 4,58:1 sobre su fondo [medido en S8].
+
 ### 5.3.5 Estados de la memoria en las láminas
 
 Codifican quién tiene un valor y cómo. Se probaron con simulación de daltonismo (matrices de Machado
@@ -327,18 +330,33 @@ nombres `--mem-*` (los `--c-dueno` de la arquitectura quedan anulados, K72).
 
 ### 5.3.6 Colores del código
 
-Siempre sobre `pizarra`. Contraste verificado:
+**El código no usa los colores que significan algo en otra parte** **[canon K87]**. El azul y el
+naranja (y sus tonos cercanos) quedan solo para `&` y `&mut` (5.3.5); el rojo y el rosado, para el
+error; el latón, para lo que se pulsa. Una primera versión pintaba los tipos en el mismo azul que el
+pase de visita: en `fn guardar(maletin: String)`, justo el caso en que el valor se **mueve**,
+`String` salía del color de «prestado». Por eso el resaltado es sobrio: todo usa `texto` y las
+categorías se distinguen por peso, cursiva y fuente. El único color propio de la sintaxis es el gris
+de lápiz de los comentarios. K87 vale para **las fichas del código**, no para los marcos: el contorno
+discontinuo de latón de las zonas editables (CMP-15) marca lo que se puede tocar, que es justo lo que
+significa el latón. Siempre sobre `pizarra`. Contraste y distancias calculados con el
+script de 4.15.7 [cálculo]:
 
 | Elemento | Noche | Contraste | Día | Contraste | Estilo |
 |---|---|---|---|---|---|
-| Texto | `#F1E8CF` | 13,02 | `#13281F` | 14,64 | Recursive monoespaciada |
-| Palabra clave (`let`, `fn`, `mut`, `match`) | `#F0A6A0` | 8,08 | `#9A2F3C` | 6,95 | Peso 600 |
-| Tipo (`String`, `u32`, `Option`) | `#8CC8FF` | 8,96 | `#1D5A94` | 6,72 | |
-| Cadena (`"oro"`) | `#B9DC8A` | 10,36 | `#3F6B12` | 5,95 | |
-| Número (`250`) | `#F6A957` | 8,13 | `#8A4B00` | 6,41 | |
-| Macro (`println!`) | `#E2BC5E` | 8,78 | `#7A5A10` | 6,00 | |
-| *Lifetime* (`'a`) | `#C9A8F0` | 7,84 | `#6B3FA0` | 6,95 | |
-| Comentario | `#9DB3A8` | 7,16 | `#55706A` | 5,05 | Recursive **informal**: parece escrito a lápiz por Ferrán |
+| Texto | `texto` `#F1E8CF` | 13,02 | `texto` `#13281F` | 14,64 | Recursive monoespaciada, peso 400 |
+| Palabra clave (`let`, `fn`, `mut`, `match`) | `texto` | 13,02 | `texto` | 14,64 | Peso 600 |
+| Tipo (`String`, `u32`, `Option`) | `texto` | 13,02 | `texto` | 14,64 | Peso 500 |
+| Cadena (`"oro"`) | `texto` | 13,02 | `texto` | 14,64 | Cursiva |
+| Número (`250`) | `texto` | 13,02 | `texto` | 14,64 | Cifras tabulares |
+| Macro (`println!`) | `texto` | 13,02 | `texto` | 14,64 | Peso 500; el `!` siempre visible |
+| *Lifetime* (`'a`) | `texto` | 13,02 | `texto` | 14,64 | Cursiva con subrayado punteado (la cinta de tiempo de las láminas lo explica) |
+| Comentario | Gris de lápiz `#C4C8C8` | 9,43 | Gris de lápiz `#4A4A40` | 8,43 | Recursive **informal**: parece escrito a lápiz por Ferrán |
+
+Distancias del gris de lápiz [cálculo, CIEDE2000 y matrices de Machado y colaboradores]: de noche,
+18,7 o más frente a cada color reservado (`--mem-*`, semánticos y `--laton`) en visión normal y
+16,8 o más frente a los `--mem-*` en las tres visiones simuladas; de día, 20,2 y 18,2. Un gris
+legible de noche no llega a 20 frente al latón y al verde de éxito; lo compensa la fuente informal,
+que ningún otro elemento usa. `cargo xtask tokens` lo comprueba en cada cambio (6.5.8).
 | Línea en ejecución | Fondo `#1F3E34` | Marfil 9,56 | Fondo `#E8EFD9` | Tinta 13,16 | Flecha de latón en el margen |
 | Error | Subrayado ondulado `#FF9A8F` | | Subrayado ondulado `#A8231B` | | Además, marca ✕ en el margen |
 
@@ -380,13 +398,16 @@ Nunca para texto ni para dar información.
 | Día | `#FFFFFF` | `#06140F` (18,84:1) | `#5A3E00` (9,89:1) |
 
 **Colores para daltonismo** (ajuste con tres valores: No, Rojo y verde, Azul y amarillo; K64). Los
-iconos y formas ya hacen el trabajo, pero «Rojo y verde» cambia además los semánticos a pares de
-azul y naranja. Contraste sobre `esmalte` / `esmalte-alto` / `pizarra`:
+iconos y formas ya hacen el trabajo, pero «Rojo y verde» cambia además los semánticos. Ninguno
+puede coincidir con un `--mem-*` **[canon K88]**: el éxito pasa a marfil o tinta con el círculo ✓
+(en vez del azul del pase de visita) y el error naranja se usa **solo fuera de las láminas**; dentro
+de ellas, en este modo, el error se dibuja con el octógono en el color del texto, para no
+confundirse con el pase de obra. Contraste sobre `esmalte` / `esmalte-alto` / `pizarra`:
 
 | Rol | Noche | Día |
 |---|---|---|
-| Éxito | `#8CC8FF` (7,66 / 6,15 / 8,96) | `#1D5A94` (5,46 / 6,40 / 6,72) |
-| Error | `#F4975A` (6,10 / 4,90 / 7,14) | `#A4470F` (4,60 / 5,40 / 5,67) |
+| Éxito | Marfil `#F1E8CF` con el círculo ✓ (11,13 / 8,94 / 13,02) | Tinta `#13281F` con el círculo ✓ (11,88 / 13,93 / 14,64) |
+| Error (fuera de las láminas) | `#F4975A` (6,10 / 4,90 / 7,14) | `#A4470F` (4,60 / 5,40 / 5,67) |
 | Aviso | `#F2D35B` (9,23 / 7,41 / 10,80) | `#6E5A00` (5,14 / 6,02 / 6,33) |
 | Información | Marfil `#F1E8CF` | Tinta `#13281F` |
 
@@ -407,15 +428,23 @@ las tres superficies; el texto, el latón y los bordes siguen cumpliendo [cálcu
 
 ### 5.3.11 Cómo cambia el modo en el código
 
+El funcionamiento completo del modo en la interfaz (los cuatro valores, el arranque sin destello, lo
+que cambia y lo que no, y las variantes de contraste y daltonismo) está en el capítulo 4, apartado
+[4.14](#414-modo-noche-y-modo-día). Aquí se recoge lo que toca a los tokens y a los materiales.
+
 - El modo de color va en el atributo **`data-tema="noche"`** o **`data-tema="dia"`** de `<html>`; los
   esmaltes alternativos, en **`data-esmalte`** con la clave `aspecto.esmalte` (canon K51). Un script
-  externo muy pequeño lo pone **antes de pintar** la primera pantalla, leyendo los ajustes guardados
-  (`rc.ajustes.v1`), así nunca hay un destello del modo equivocado.
+  externo muy pequeño (`tema-inicial.js`, unas 60 líneas, 6.5.8) lo pone **antes de pintar** la primera
+  pantalla, leyendo los ajustes guardados (`rc.ajustes.v1`), así nunca hay un destello del modo
+  equivocado [medido en S8].
 - El ajuste **Modo de color** tiene cuatro valores (K54): **Como el sistema** (por defecto), **Según
   la hora** (el día empieza a las 8:00 y la noche a las 20:00, ajustables), **Noche** y **Día**.
 - Cada color se escribe **una sola vez** con la función CSS `light-dark(día, noche)` (Baseline desde
   mayo de 2024 [verificado]), como ya hacen las maquetas: así «Como el sistema» funciona incluso antes
-  de que cargue el JavaScript y no hay dos bloques de valores que mantener.
+  de que cargue el JavaScript y no hay dos bloques de valores que mantener. Tiene un límite: los tokens
+  se resuelven en `:root`, donde se declaran, así que un panel con `color-scheme: dark` dentro de una
+  página de día **sigue con los colores de día**. Una maqueta o un muestrario que quiera los dos modos
+  a la vez necesita un `iframe` o capturas; el muestrario usa el conmutador [verificado en S11].
 - Los tokens nacen en un único archivo `tokens.toml` que genera el CSS del juego y lo leen también
   los guiones de Blender: un cambio de hex llega a la interfaz y a los materiales 3D a la vez.
 - Al cambiar de modo, los colores se funden en **400 ms**, como una lámpara que se enciende despacio
@@ -476,15 +505,21 @@ Stencil y Atkinson Hyperlegible Mono) quedan anuladas (K50).
 ### 5.4.2 Reglas
 
 - **Ligaduras de código desactivadas.** Quien empieza tiene que ver `=>` y `!=` tal como los teclea.
-- **Cero distinguible.** Recursive permite un cero con punto o barra; el nombre exacto de la
-  característica está pendiente de confirmar con su herramienta de configuración. Si no se pudiera
-  activar, una prueba de legibilidad comprobará que `0` y `O` se distinguen a 16 px.
+- **Cero distinguible: con barra.** En Recursive, la característica `zero` da el cero con barra
+  (`zero.slash`) y `ss10`, con punto (`zero.dotted`) [verificado en S11]. No se activa desde el CSS:
+  `font-variant-numeric` no se suma, y el `tabular-nums` de los números lo quitaría justo donde hace
+  falta. Por eso el guion que recorta la fuente deja `zero.slash` como glifo del `0`; cambiarlo por el
+  punto es una línea de ese guion.
 - **Cifras tabulares** (todas del mismo ancho) en el HUD y en las cuentas del botín, para que los
   números no bailen al cambiar.
 - **Sin mayúsculas espaciadas** en la interfaz. La única excepción es la placa del fabricante de cada
   caja, «FERRÁN Y CÍA.», que es parte del mundo.
 - **Cursiva** solo para términos en inglés la primera vez que aparecen (*ownership*, *borrowing*) y
-  para acotaciones de escena.
+  para acotaciones de escena. Hoy no se sirve ninguna cursiva de verdad: el navegador inclina la
+  redonda. La de Archivo (unos 35 KB) y la de Besley (unos 40 KB, para el logo secundario) no caben en
+  los 90 KB de la primera pantalla [medido en S11], y no se cargan: basta la inclinada [usuario rev. 1.7].
+- **Carga de las fuentes** [verificado en S11]. `font-display: swap` en las tres, y precarga de Archivo
+  y Besley en `app.html`. Al abrir sin caché se ve un instante la fuente de respaldo.
 - **Comillas angulares** «» para citas y diálogos, como ya hace el juego de terminal.
 - **Licencias.** Se incluye el `OFL.txt` de cada familia junto a los archivos. Antes de recortar una
   fuente a un subconjunto se revisa si su licencia reserva el nombre.
@@ -510,15 +545,30 @@ el ajuste **Tamaño del texto** los multiplica en siete pasos: **90, 100, 110, 1
 | `t-codigo-s` | 16 / 24 | Igual | Código dentro de láminas y fichas |
 | `t-lapiz` | 16 / 22 | Recursive `MONO 0`, `CASL 1`, peso 500 | Anotaciones a mano en las láminas |
 
-**Medida (largo de línea).** El código se diseña para **60 caracteres** a 18 px (los retos avisan a
-partir de 60 columnas y fallan en la validación a partir de 72). Las explicaciones, como mucho **64
+**La fuente del código va recortada** [medido en S11]. Recursive solo cabe en sus 40 KB (39,0) con
+`MONO 1` fijo, peso de 420 a 600, un juego de caracteres propio del código y sin cursiva de verdad: las
+cadenas y los *lifetimes* salen inclinados por el navegador. Con la cursiva de verdad serían unos 52 KB.
+Las **notas a lápiz** (`t-lapiz`) quedan fuera de ese archivo: van en otro de unos 22 KB [medido en S11],
+que se carga con la primera lámina que las use [usuario rev. 1.7] (6.12.1).
+
+**Quién aplica la escala** [medido en S8]. `--escala-texto` cambia el `font-size` de `<html>` y todo lo
+que está en `rem` crece con él. Nadie más multiplica por ella: hacerlo en un componente duplica el
+aumento (al 200 %, el código salía al 400 %).
+
+**Medida (largo de línea).** El código se diseña para **60 caracteres** a 18 px (los retos avisan
+desde 61 columnas y fallan en la validación desde 73). Las explicaciones, como mucho **64
 caracteres** por línea con el ajuste «Ancho de los párrafos: Estrecho» (80 con «Amplio»); la
 interfaz general, 72. Todo alineado a la izquierda y nunca justificado: los huecos irregulares
 dificultan la lectura en pantalla.
 
-**Texto grande.** Con el 130 % o más, las pantallas densas pasan a una sola columna (las maquetas lo
+**Texto grande.** Con el 125 % o más (los pasos de 4.13.5), las pantallas densas pasan a una sola columna (las maquetas lo
 hacen con el atributo `data-texto-grande`; en Svelte se hará con *container queries*). Con el texto
 al 200 % y la ventana a 320 px de ancho no se pierde nada (WCAG 1.4.4 y 1.4.10).
+
+**Palabras largas** [medido en S8]. Al 200 % y con 390 px de ancho, una palabra larga no cabe. El cuerpo
+usa `overflow-wrap: break-word` y `hyphens: auto` (con `lang="es"`); los títulos, `overflow-wrap:
+anywhere`, que también cuenta dentro de las filas flexibles. En las pantallas de prueba, estas reglas y
+`flex-wrap` han bastado, sin `data-texto-grande`.
 
 ![Lámina de la maqueta con el texto al 150 %: la pantalla pasa a una columna](plan/maquetas/capturas/lamina-texto-150-dia.png)
 
@@ -675,7 +725,7 @@ todo el juego, con caché de un año). Agrupados por uso, con los nombres ya cor
 
 | Grupo | Iconos (identificador `IC` y archivo) | Prioridad |
 |---|---|---|
-| Memoria y láminas | IC01 `llave-patentada`, IC02 `pase-visita`, IC03 `pase-obra`, IC04 `gancho-vacio`, IC05 `taquilla`, IC06 `taquilla-abierta` (liberado), IC07 `fotocopia` (`Copy`), IC08 `duplicado` (llave con reloj: `clone()`), IC09 `sello`, IC10 `maletin`, IC11 `sobre` (`Option`), IC12 `telegrama` (`Result`) | MVP (IC11 e IC12 en la 1.0) |
+| Memoria y láminas | IC01 `llave-patentada`, IC02 `pase-visita`, IC03 `pase-obra`, IC04 `gancho-vacio`, IC05 `taquilla`, IC06 `taquilla-abierta` (liberado), IC07 `fotocopia` (`Copy`), IC08 `taquilla-gemela` (dos taquillas y un relojito, sin llave: `clone()`), IC09 `sello`, IC10 `maletin`, IC11 `sobre` (`Option`), IC12 `telegrama` (`Result`) | MVP (IC11 e IC12 en la 1.0) |
 | La cerradura | IC13 `dial`, IC14 `rueda`, IC15 `pestillo`, IC16 `manivela`, IC32 `campana` (alarma), IC33 `piloto`, IC34 `monedas` | MVP |
 | Manivela de la lámina | IC17 `paso-atras`, IC18 `paso-adelante`, IC19 `hasta-el-final`, IC20 `al-principio`, IC21 `reproducir` y `pausar`, IC22 `ver-como-tabla` | MVP (IC21 en la 1.0) |
 | Pistas del Tuerto | IC23 `estetoscopio` (pista 1), IC24 `rayos-x` (pista 2), IC25 `chuleta`, un papel doblado (pista 3), IC26 `silenciador` (si la combinación falla, no se enciende piloto) | MVP. El canon quita las alternativas «linterna» y «ganzúa» (K02): la linterna es solo de la inspectora |
@@ -762,20 +812,37 @@ El dial de arriba sale de `plan/arte/svg/interfaz/dial.svg`, generado por el gui
 Las insignias (en el código, `logro`) se clavan en un **estuche de terciopelo verde** con su fecha y
 su lugar. El catálogo canónico tiene **118** (sistemas §6): **12** activas en el MVP, **40** en la
 alfa y las 118 en la 1.0 (K47). Lo que el jugador ve es el **metal**, nunca un porcentaje de
-jugadores que la tienen: sin servidor ni telemetría no hay datos, y un porcentaje inventado sería
-mentir (maquetas D13).
+jugadores que la tienen: el juego no compara a nadie con otras personas, y los datos de uso, que
+solo comparte quien quiere [usuario U04], no representan a todos; un porcentaje sacado de ellos
+engañaría (maquetas D13) **[canon K112]**. Sirven, eso sí, para revisar por dentro la rareza
+estimada del catálogo (6.11.6), sin enseñarla nunca.
 
 | Metal | Para qué | Cuántas |
 |---|---|---|
 | Hierro | Primeros pasos y hábitos comunes | 43 |
 | Latón | Distritos y hábitos sostenidos | 45 |
 | Plata | Maestría | 20 |
-| Pan de oro | Secretas y las dos del final (`el_golpe_del_siglo` y `la_siguiente_caja`) | 10 |
+| Pan de oro | Secretas (7), las dos del final (`el_golpe_del_siglo` y `la_siguiente_caja`) y `trabajo_de_orfebre` | 10 |
+
+**El metal no va solo en el color** **[canon K104]**. El latón (`#E2BC5E`) y el pan de oro (`#C9A23F`)
+son dorados casi iguales, y la regla 2 de 5.1 dice que el color nunca va solo. Cada metal lleva una
+**marca en el aro**, que se repite en el resumen por metal del estuche, en el aviso y en la ficha:
+
+| Metal | Marca en el aro | Icono en el resumen |
+|---|---|---|
+| Hierro | Aro liso | Círculo liso |
+| Latón | Un filete | Círculo con un filete |
+| Plata | Aro moleteado (estrías finas) | Círculo moleteado |
+| Pan de oro | Doble filete con una estrella | Estrella con doble filete |
+
+En la ficha de una insignia, la rareza no se dibuja como una fila de pastillas con la elegida
+resaltada (parecía un grupo de botones de opción que no se podía pulsar): es una línea de texto con
+el icono del metal, por ejemplo «Plata: maestría».
 
 | Forma en el estuche | Categorías |
 |---|---|
-| Escudo | Aprendizaje: distritos (18) |
-| Círculo | Hábitos de quien aprende, maestría, perseverancia, exploración, curiosidad y coleccionismo |
+| Escudo | Aprendizaje: distritos (18), «Del golpe» en el estuche |
+| Círculo | Hábitos de quien aprende, maestría, perseverancia, exploración, curiosidad y coleccionismo («De oficio», «De maestría», «De aguante», «De calle», «De mirón» y «De colección» en el estuche, 3.10.2) |
 | Rombo | Secretas (7) |
 
 - **Conseguida:** aro de metal con su degradado, campo de esmalte (verde en las de distrito, granate o
@@ -885,7 +952,7 @@ CSS, que son ligeros y nítidos.
 ```
  0 ms ─────── 400 ─────── 700 ──────────────── 1300 ────────────────── 2100 ───── 2600
  │ dial SVG:     │ cerca (capa  │ pestillos (capas    │ fotogramas 01 a 24   │ monedas,
- │ 3 saltos      │ 3D T04, CSS  │ T04, CSS, 120 ms    │ (canvas) + luz de    │ insignia
+ │ 3 saltos      │ 3D ART-T04   │ ART-T04, CSS, 120 ms│ (canvas) + luz de    │ insignia
  │ de trinquete  │ 4 px)        │ cada uno)           │ sodio (CSS radial)   │ (CSS)
  └ el dial SVG se oculta justo cuando se pinta el fotograma 01, que ya trae el dial 3D
    en la misma posición (cero arriba)
@@ -903,8 +970,8 @@ fotogramas de noche, con transparencia salvo donde se dice):
 
 | Variante | Peso a 2x (960 × 1200) | Peso a 1x (480 × 600) | Transparencia en Safari | Control (saltar, sincronizar, ir al final) | Memoria al reproducir |
 |---|---|---|---|---|---|
-| **Imagen por fotograma, AVIF** | **493 KB** | **226 KB** | Sí | Total | 4,4 MiB por fotograma decodificado a 2x |
-| Imagen por fotograma, WebP | 746 KB | 336 KB | Sí | Total | Igual |
+| **Imagen por fotograma, AVIF** | **493 KB** (la definitiva, 458 de noche y 456 de día, 5.10.10) | **226 KB** | Sí | Total | 4,4 MiB por fotograma decodificado a 2x |
+| Imagen por fotograma, WebP | 746 KB (la definitiva, 775 y 874) | 336 KB (344 y 351) | Sí | Total | Igual |
 | Hoja de sprites AVIF (6 × 4) | 448 KB | 203 KB | Sí | Total | **105 MiB** decodificada a 2x (27,6 megapíxeles) |
 | Hoja de sprites WebP | 710 KB | 303 KB | Sí | Total | Igual |
 | AVIF animada | 157 KB | 73 KB | Sí | **Ninguno**: no se puede pausar ni saber en qué fotograma va | Baja |
@@ -917,16 +984,25 @@ fotogramas de noche, con transparencia salvo donde se dice):
 la acepta, K75). Funciona igual en todos los motores de navegador y en la aplicación de escritorio,
 conserva la transparencia y da control total: «Saltar la animación» pinta el fotograma 24 al
 momento, «Reducidas» lo pinta con un fundido de 200 ms, «Mínimas» lo pinta sin más y la versión
-corta usa los fotogramas 1 a 5. Se sincroniza con el sonido de la bisagra usando el reloj del audio.
-El coste (493 KB a 2x) se paga una vez por tipo de caja y modo, con caché de un año, y se descarga
-mientras el jugador resuelve la caja. Decodificar los 24 fotogramas a 2x tardó 156 ms en el equipo
-del proyecto (Edge 159); en un móvil medio hay que suponer de 3 a 5 veces más [sin verificar en
-móvil].
+corta tendrá una **secuencia propia** [usuario rev. 1.7]: los fotogramas 1 a 5 de la completa no sirven,
+porque con la curva exacta la puerta sale muy despacio y en el 5 solo ha girado unos 6,6° (52° en el 9)
+[medido en S6]. Cabe en los 800 ms del canon (d.13) y se renderiza con la misma receta, cámara y luces
+(5.10.9). Cuántos fotogramas lleva y cuánto pesa se miden al hacerla (A303), y ese peso entra entonces
+en 6.12.1; mientras tanto se usan los fotogramas 1 a 5. Se sincroniza con el sonido de la bisagra usando el reloj del audio.
+El coste (458 KB de noche y 456 de día, a 2x) se paga una vez por tipo de caja y modo, con caché de un
+año, y se descarga mientras el jugador resuelve la caja. Tener listos los 24 fotogramas a 2x tarda de 78
+a 307 ms en Chromium y Firefox, en el equipo del proyecto [medido en S6]; en un móvil medio hay que
+suponer de 3 a 5 veces más [sin verificar en móvil].
+
+**El respaldo WebP hace falta** (el WebKit de Playwright para Windows no lee AVIF), pero a 2x pesa 775 y
+874 KB. Por eso el presupuesto de ≤ 500 KB **se mide en AVIF** [medido en S6].
 
 En el código, un módulo `app/src/lib/caja/apertura.ts` prepara los fotogramas al entrar en la
-caja (los descarga en orden, con prioridad baja, y los decodifica con `createImageBitmap`) y los
-pinta en el lienzo según el reloj del audio, liberando cada imagen al terminar. La carpeta se llama
-`caja/` y no `boveda/`: el canon quita «bóveda» también del código (K73).
+caja: los pide **todos a la vez**, con prioridad baja, y decodifica cada uno al llegar con
+`createImageBitmap` (uno detrás de otro se sumarían las esperas de la red). Cuando los tiene, pinta el
+01 una vez en el lienzo oculto, para calentarlo. Después los pinta según el reloj del audio y libera
+cada imagen al terminar. La luz de sodio va en su propia capa (`will-change: opacity`) [medido en S6].
+La carpeta se llama `caja/` y no `boveda/`: el canon quita «bóveda» también del código (K73).
 
 **Reglas de reproducción.**
 
@@ -949,7 +1025,7 @@ dónde cae el dial.
 ### 5.7.5 Movimiento reducido
 
 El ajuste **Animaciones** tiene cuatro valores: Como el sistema (por defecto: si el sistema pide
-menos movimiento, empieza en Reducidas), Completas, Reducidas y Mínimas. En el código, el atributo
+menos movimiento, empieza en Reducidas [usuario rev. 1.7]), Completas, Reducidas y Mínimas. En el código, el atributo
 `data-movimiento` vale `completo`, `reducido` o `ninguno`, y en pantalla se rotulan Completas,
 Reducidas y Mínimas (K52).
 
@@ -965,7 +1041,7 @@ Reducidas y Mínimas (K52).
 | Monedas | Cuentan | Valor final directo | Valor final |
 | Fondos con profundidad (paralaje) | Activos | Desactivados | Desactivados |
 | Pilotos | Laten (2 o 3 latidos de 500 ms) | Fijos en rojo, con texto | Fijos en rojo, con texto |
-| Cambio de modo | Fundido de 400 ms | Fundido de 400 ms | Cambio directo |
+| Cambio de modo | Fundido de 400 ms | Fundido de 120 ms | Cambio directo |
 
 Además hay ajustes sueltos en Movimiento: **Profundidad en los fondos**, **Ferro camina** y
 **Pilotos que laten** (Sí por defecto; No con Reducidas en fondos y pilotos), y **Láminas: Paso a
@@ -1001,8 +1077,8 @@ guiones**; las dos cifras son correctas porque miden cosas distintas (K28).
 | Dónde | Cómo se ve la lámina |
 |---|---|
 | El plan del Jefe | Ilustra el concepto del distrito con un ejemplo mínimo |
-| Durante el reto | Según la dificultad: en **Aprendiz**, visible siempre hasta la línea anterior a la decisiva; en **Oficial**, visible en los retos N1 y abierta por los rayos X en N2 y N3; en **Maestro**, oculta. El ajuste «Ver el mecanismo mientras pienso» lo cambia. Nunca enseña el resultado de la línea clave: eso regalaría la respuesta |
-| Pista 2, rayos X | Resalta las líneas decisivas y abre la lámina parada justo antes de la línea conflictiva |
+| Durante el reto | Según la dificultad: en **Aprendiz**, visible siempre hasta la línea anterior a la decisiva; en **Oficial**, visible en los retos N1 y abierta por los rayos X en N2 y N3; en **Maestro**, oculta. El ajuste «Ver el mecanismo mientras pienso» lo cambia. Nunca enseña el resultado de la línea clave: eso regalaría la respuesta. **Antes de responder, las cintas de tiempo se dibujan solo hasta la línea actual, con el extremo abierto («¿hasta dónde llega?»), y la narración no menciona usos posteriores.** La cinta completa y la trama del solape aparecen solo después de responder (6.9.7) |
+| Pista 2, rayos X | Resalta las líneas decisivas y abre la lámina parada justo antes de la línea conflictiva, con las cintas abiertas: nunca enseña el solape, la cinta que sobresale ni el contenido de un `Err` |
 | Tras responder | Botón «Ver la lámina paso a paso» (tecla `L`); en la ficha del Escribano, la lámina del problema |
 | Refuerzo de Reme | Tras dos fallos seguidos en un concepto: lámina con el código del reto, un ejemplo resuelto y un reto de completar sin alarma |
 | Parte de la inspectora | En un pánico: cono de linterna sobre la línea y lámina del estado en ese momento |
@@ -1056,8 +1132,8 @@ entre paréntesis.
 | Dueño (*ownership*) | **La llave patentada**, que no se puede duplicar | Llave con una chapa: taquilla (dirección), ocupado (longitud) y capacidad | |
 | Mover | **Entregar la llave** | La llave viaja al casillero nuevo; el viejo queda con el gancho vacío y el sello «Movido» | No se copian ni se borran los datos de la consigna |
 | `Copy` | **Fotocopia** | Números, `bool` y `char` se fotocopian: los dos valen | Los pases de visita (`&T`) también son `Copy`; los de obra (`&mut T`), no |
-| `clone()` | **Encargar un duplicado** | Taquilla nueva, llave nueva y un relojito: «esto cuesta» | Para un tipo `Copy`, clonar es lo mismo que copiar |
-| *Drop* | **Vaciar la taquilla** | En la `}`, la bandeja se retira y las taquillas de sus llaves se vacían, en orden inverso | Una variable movida no vacía nada: por eso no hay doble liberación |
+| `clone()` | **Encargar una taquilla gemela** | Taquilla nueva con las mismas letras, su propia llave y un relojito: «esto cuesta» | No duplica la llave del original: nunca hay dos dueños de una taquilla. Para un tipo `Copy`, clonar es lo mismo que copiar |
+| *Drop* | **Vaciar la taquilla** | En la `}` que cierra el bloque del dueño, las taquillas de sus llaves se vacían, en orden inverso; si es la `}` de la función, a la vez se retira su bandeja | Una variable movida no vacía nada: por eso no hay doble liberación. Un bloque interior no retira ninguna bandeja |
 | `&` | **Pase de visita** | Pase azul con un ojo; mira por la ventanilla. Puede haber muchos | Mientras haya pases de visita en uso, nadie puede modificar ni mover el valor, ni el dueño |
 | `&mut` | **Pase de obra** | Pase naranja con llave inglesa; entra y cambia el contenido. Solo uno | Mientras está en uso, el dueño tampoco puede usar el valor |
 | Comprobador de préstamos | **El Escribano revisando pases** | Antes de abrir, comprueba que ningún pase choca con otro ni dura más que la llave | |
@@ -1073,7 +1149,7 @@ entre paréntesis.
 | `Option` | **El apartado de correos** | Con carta (`Some`) o con la tarjeta «vacío» (`None`) | `unwrap()` es abrirlo a lo bruto: si está vacío, alarma |
 | `Result` y `?` | **El telegrama** y el **tubo neumático** | `Ok(valor)` sigue; con `?`, un `Err` vuelve por el tubo a quien te llamó | `?` puede traducir el error con `From`: [Simplificado] |
 | `panic!` | **Alarma general** | La inspectora llega con la linterna a la línea del fallo | No lo detecta el Escribano: ocurre al ejecutar |
-| `Vec` | **Estante extensible** | Huecos seguidos; al llenarse, **se muda entero** a un estante más grande | Por eso no se puede guardar un pase a un elemento y añadir a la vez (E0502) |
+| `Vec` | **Estante extensible** | Huecos seguidos; al llenarse, **se muda entero** a un estante más grande | Por eso no se puede guardar un pase a un elemento y añadir a la vez (E0502). El Escribano no mira si queda sitio: con huecos libres da el mismo error |
 | `String` | **Cinta de teletipo** de bytes UTF-8 | Cada letra ocupa de 1 a 4 casillas; la `ñ`, 2 | Cortar por la mitad de la `ñ` hace saltar la alarma |
 | `HashMap` | **Guardarropa con resguardos** | Das un resguardo (clave) y te devuelven el abrigo (valor) | Las perchas no están en orden; `insert` se queda la llave del `String` |
 | *Trait* y genéricos | **Insignia de gremio** y **molde ajustable** | Quien lleva la insignia promete saber hacer ciertas cosas; el cerrajero talla una copia del molde por cada tipo | `dyn Trait` (contratar sin saber quién vendrá): [Simplificado] |
@@ -1141,7 +1217,7 @@ fn main() {
     let b = a;                      // fotocopia: a y b valen 5
     let s1 = String::from("oro");
     let s2 = s1;                    // la llave pasa a s2
-    let s3 = s2.clone();            // duplicado: taquilla y llave nuevas
+    let s3 = s2.clone();            // taquilla gemela: otra taquilla, su propia llave
     println!("{a} {b} {s2} {s3}");  // imprime: 5 5 oro oro
 }
 ```
@@ -1179,7 +1255,7 @@ fn main() {
 | 3 | 7 | Bandeja de `guardar` encima; **la llave viaja** de `botin` a `maletin`; `botin` rayado, gancho vacío y sello «Movido» | Esto es mover. La taquilla 08 no se toca | `botin`, `maletin` |
 | 4 | 2 | Pase de visita discontinuo con ojo hacia `maletin`; la salida imprime | `println!` pide un pase de visita (`&`) para leer | El pase |
 | 5 | 3 | Se retira la bandeja de `guardar`; **la taquilla 08 queda vaciada** (contorno punteado) | Se libera aquí, en esta `}`, decidido al compilar | Taquilla 08 |
-| 6 | 8 | Aviso junto a `botin`: «Si usaras botin aquí, el Escribano no compilaría (E0382)» | Por eso no se puede usar: la taquilla ya está vacía | `botin`, el aviso |
+| 6 | 8 | Aviso junto a `botin`: «Si usaras botin aquí, el Escribano no compilaría (E0382)» | No se puede usar porque `botin` entregó su llave en la línea 7. Aquí, además, la taquilla ya se vació al terminar `guardar`; pero aunque siguiera llena (como con `let maleta = botin;`), `botin` tampoco podría abrirla | `botin`, el aviso |
 | 7 | 9 | Mostrador vacío | `botin` no tenía llave: no vacía nada. Nunca se vacía dos veces la misma taquilla | Bandeja de `main` |
 
 | Paso 3, de noche: la llave ha viajado | Paso 5, de noche: la taquilla se vacía en la `}` |
@@ -1237,7 +1313,7 @@ ilumina su traducción):
 | `value moved here` | Aquí entregó la llave. |
 | `value borrowed here after move` | Y aquí intenta mirar la taquilla sin llave. |
 | `note: consider changing this parameter type ... to borrow` | El taller `guardar` se queda la llave. Si solo necesita mirar, que pida un pase de visita. |
-| `help: consider cloning the value` | Sugerencia: encargue un duplicado con `.clone()`, si el coste le parece aceptable. |
+| `help: consider cloning the value` | Sugerencia: encargue una taquilla gemela con `.clone()`, si el coste le parece aceptable. |
 
 #### Pases de visita y de obra, y el estante que se muda (L08, E0502)
 
@@ -1274,7 +1350,10 @@ error[E0502]: cannot borrow `botines` as mutable because it is also borrowed as 
 ```
 
 El Escribano lo para porque, si el estante se mudara, el pase de visita miraría un estante vacío. La
-mudanza se dibuja en discontinuo porque es una hipótesis. Arreglos: usar `primero` antes del `push`,
+mudanza se dibuja en discontinuo porque es una hipótesis. **El Escribano no mira si queda sitio**:
+no puede saber cuándo habrá mudanza, así que no deja pedir un pase de obra mientras un pase de
+visita siga en uso. Con `Vec::with_capacity(10)`, que deja huecos de sobra, el error es el mismo
+(E0502) [verificado con `rustc` 1.100]; hay una variante de contraste con ese caso. Arreglos: usar `primero` antes del `push`,
 o copiar el número con `let primero = botines[0];`.
 
 #### Cintas de tiempo y una referencia colgante (L10, E0597)
@@ -1407,7 +1486,7 @@ fn main() {
                 │ Some(carta) │                      │ None: vacío │
                 └─────────────┘                      └─────────────┘
   match: si hay carta, la lees; si está vacío, haces otra cosa.
-  unwrap(): abrir a lo bruto. En el 15, alarma general.
+  unwrap(): abrir a lo bruto. En el 15, llega la inspectora con su linterna.
 
   telegrama:  Ok(hora) ──▶ sigues con la hora
               Err(motivo) ──▶ con ?, vuelve por el tubo neumático a quien te lo encargó
@@ -1472,23 +1551,23 @@ Escribano: así se separan para siempre los errores al compilar de los fallos al
 | L00 | La máquina del Escribano: código, revisión, maletín, ejecución | 0 | Errores de sintaxis del prólogo | H1a |
 | L01 | El casillero: `let`, lacre, `mut`, *shadowing*, constantes | 1 | E0384 | H1 |
 | L02 | El molde: tipos y tamaños reales, tuplas, *arrays*, desbordamiento | 2 | Pánico de desbordamiento (con la linterna) | H1 |
-| L03 | El taller y las bandejas: llamadas, parámetros, retorno | 3 | Los del capítulo 3 | H2 |
-| L04 | Agujas y vías: `if`, `loop`, `while`, `for`, `break` con valor | 4 | Los del capítulo 4 | H2 |
+| L03 | El taller y las bandejas: llamadas, parámetros, retorno | 3 | Los del capítulo 3 del temario | H2 |
+| L04 | Agujas y vías: `if`, `loop`, `while`, `for`, `break` con valor | 4 | Los del capítulo 4 del temario | H2 |
 | L05 | Mostrador y consigna: pila, montículo y un `String` | 5 | | H2 |
 | L06 | Mover, copiar y clonar | 5 | | H2 |
 | L07 | Usar después de mover | 5 | E0382 | H2 |
 | L08 | Pases de visita y de obra; el estante que se muda | 6 | E0499, E0502, E0506 | H2 |
 | L09 | La ventanilla: *slices*, `&str` como rótulo y como recorte | 6 | E0502, pánico al cortar la `ñ` | H2 |
 | L10 | Cintas de tiempo y referencia colgante | 6 y 13 | E0597 | H2 (básica), v0.5 (con hilos de latón) |
-| L11 | Formulario y ficha: *structs* y métodos | 7 | Los del capítulo 8 | v0.3 |
+| L11 | Formulario y ficha: *structs* y métodos | 7 | Los del capítulo 8 del temario | v0.3 |
 | L12 | Selector rotativo y rampas: `enum`, `Option`, `match` | 8 | E0004 | v0.3 |
-| L13 | El organigrama: módulos, `pub`, `use` | 9 | Los del capítulo 10 | v0.3 |
+| L13 | El organigrama: módulos, `pub`, `use` | 9 | Los del capítulo 10 del temario | v0.3 |
 | L14 | Estante extensible, cinta de teletipo y guardarropa | 10 | E0502, pánico de UTF-8, E0382 tras `insert` | v0.4 |
 | L15 | Apartado, telegrama y el tubo de `?` | 11 | Pánico de `unwrap()` sobre `None` | v0.4 |
-| L16 | Insignias de gremio y molde ajustable | 12 | Los del capítulo 13 | v0.4 |
-| L17 | Hilos de latón: anotaciones `'a` | 13 | Los del capítulo 14 | v0.5 |
+| L16 | Insignias de gremio y molde ajustable | 12 | Los del capítulo 13 del temario | v0.4 |
+| L17 | Hilos de latón: anotaciones `'a` | 13 | Los del capítulo 14 del temario | v0.5 |
 | L18 | La maqueta: ensayos verdes y rojos | 14 | Fallos de `assert_eq!` | v0.5 |
-| L19 | Cinta transportadora y navaja con bolsillo | 15 | Los del capítulo 16 | v0.5 |
+| L19 | Cinta transportadora y navaja con bolsillo | 15 | Los del capítulo 16 del temario | v0.5 |
 
 | Id | Minijuego | Concepto | Lo que valida Rust | Parada |
 |---|---|---|---|---|
@@ -1516,8 +1595,8 @@ flowchart LR
   `{ op = "mover", de = "botin", a = "maleta" }` con la narración «La llave pasa a `maleta`. Las
   letras no se mueven ni se copian: solo cambia quién manda.».
 - El **motor** (Rust puro, también en WebAssembly) aplica cada operación con un comprobador de
-  préstamos de juguete que reproduce los errores E0382, E0384, E0596, E0499, E0502, E0505, E0506 y
-  E0597 de `rustc`, y calcula las coordenadas con una función determinista para 480 y 320 de ancho.
+  préstamos de juguete que reproduce los errores E0382, E0384, E0596, E0499, E0502, E0505, E0506,
+  E0515 y E0597 de `rustc` (y E0106 como error de firma, 6.9.5), y calcula las coordenadas con una función determinista para 480 y 320 de ancho.
 - La **piel** dibuja las piezas (`<use href="#llave">`) con los tokens `--mem-*`. Cada pieza conserva
   su identificador entre pasos, así que la misma llave se desliza de un casillero a otro. Cambiar de
   modo no redibuja nada: solo cambian las variables CSS.
@@ -1602,7 +1681,7 @@ hechas a mano, salían irregulares (por eso el dial definitivo es SVG encima del
 ┌──────────────── escena de la caja (480 × 600 px) ──────────────┐
 │ z0  <picture> capa frontal sin dial (AVIF o WebP, con alfa)    │
 │ z1  <svg class="dial"> centrado en (263,6; 239,3), 133 × 133   │ ← gira con --dial-angulo
-│ z2  ruedas y pestillos (capas T04 + SVG), solo en la apertura  │
+│ z2  ruedas y pestillos (capas ART-T04 + SVG), solo en la apertura  │
 │ z3  <canvas> de la apertura (oculto hasta el fotograma 01)     │
 │ z4  luz de sodio: degradado radial CSS en modo «screen»        │
 └────────────────────────────────────────────────────────────────┘
@@ -1634,7 +1713,7 @@ Python de unas 800 líneas en Blender 5.2.3 LTS (compilado el 22 de octubre de 2
 
 ```mermaid
 flowchart LR
-  subgraph FUENTES["arte/ (Git LFS para binarios)"]
+  subgraph FUENTES["arte/ (en Git normal; LFS solo si hace falta)"]
     B[".blend por recurso<br/>+ biblioteca de materiales"]
     R["recetas/*.toml<br/>qué renderizar"]
     PY["scripts/herrumbre/*.py<br/>materiales, luces, cámaras"]
@@ -1655,6 +1734,13 @@ flowchart LR
 Los renders **se hacen en el equipo del usuario** (portátil con una RTX 4060), no en la CI: los
 servidores gratuitos de GitHub no tienen tarjeta gráfica y EEVEE la necesita. Se versiona la fuente
 (`.blend`, guiones y recetas) y la salida para la web, que es pequeña; los maestros se regeneran.
+
+**Git LFS no hace falta todavía:** los dos `.blend` pesan 105 y 323 KB [medido en S6]. Se activa cuando
+un `.blend` pase de unos 5 MB (7.8.7).
+
+**Un render no se repite al byte:** cada vuelta cambia las 199 huellas de la salida, unos 4,4 MB nuevos
+en Git [medido en S6]. Por eso `cargo xtask arte render` salta lo que no ha cambiado y `convertir` no
+vuelve a escribir lo que viene de un maestro sin cambios (5.10.9).
 
 ### 5.10.2 Los renders reales: la caja fuerte de noche y de día
 
@@ -1719,6 +1805,11 @@ el CSS, con la biblioteca `tomllib` que ya trae el Python de Blender.
 Nombres de objetos en minúscula, sin tildes y con guion bajo (`dial_esfera`, `pivote_bisagra`); todo
 objeto que se anima tiene su vacío con el prefijo `pivote_`.
 
+**La biblioteca enlazada, dos avisos** [verificado en S6]. Al guardar una caja, Blender no conserva lo
+enlazado que nadie usa (el mundo y el fondo del otro modo): el guion lo vuelve a enlazar al renderizar.
+Y lo enlazado no se puede modificar: los montajes de luz se encienden y se apagan excluyendo su
+colección de la capa de vista (`LayerCollection.exclude`), no con `hide_render`.
+
 ### 5.10.4 Biblioteca de materiales
 
 Valores de la prueba (sombreador Principled BSDF; el color se escribe en sRGB y el guion lo convierte
@@ -1730,10 +1821,10 @@ a lineal):
 | `esmalte_interior` | `#0C1F1A` | 0 | 0,60 | 0,2 | Interior de la caja |
 | `laton_cepillado` | `#E2BC5E` (token `placa`) | 1 | 0,30 | | Placas, anillo del dial, bisagras |
 | `laton_pulido` | `#E2BC5E` | 1 | 0,14 | | Pomo, remates, pestillos |
-| `pan_de_oro` | `#C9A23F` | 1 | 0,24 | | Filetes (curvas con tubo de 1,3 a 3,2 mm) |
-| `marfil_esfera` | `#F1E8CF` | 0 | 0,38 | 0,6 | Esfera del dial |
-| `tinta` | `#13281F` | 0 | 0,55 | | Marcas, números, letras grabadas |
-| `granate_esmalte` | `#7A1F2B` | 0 | 0,30 | 1,0 | Índice del dial, sellos |
+| `pan_de_oro` | `#C9A23F` (token `pan-de-oro`) | 1 | 0,24 | | Filetes (curvas con tubo de 1,3 a 3,2 mm) |
+| `marfil_esfera` | `#F1E8CF` (token `marfil-esfera`) | 0 | 0,38 | 0,6 | Esfera del dial |
+| `tinta` | `#16332C` (token `tinta-esfera`) | 0 | 0,55 | | Marcas, números, letras grabadas. El contorno es otra tinta: `#13281F`, el `texto` de día (5.10.7) [S6] |
+| `granate_esmalte` | `#7A1F2B` (token `granate` de noche) | 0 | 0,30 | 1,0 | Índice del dial, sellos |
 | `nogal` | Rampa de `#21140D` a `#34211A` sobre una textura de ondas | 0 | 0,42 | 0,35 | Con poca distorsión parece una cebra [medido] |
 | `fondo_curvo` | Noche `#143830`, día `#7FA493` | 0 | 0,55 / 0,80 | | Calibrado midiendo (5.10.8) |
 | `suelo` | Noche `#173A31`, día `#6F9483` | 0 | 0,22 / 0,70 | | De noche refleja: «esmalte mojado» |
@@ -1754,7 +1845,7 @@ Pendientes para la biblioteca: `cristal` (cerradura en corte), `hierro_oxidado` 
 | Día | `ventana_taller` | Área | 6500 K | 2200 W | Cielo nublado desde la ventana del taller |
 | | `rebote_nogal` | Área | 3600 K | 320 W | Rebote cálido de la madera |
 | | `cenital_suave` | Área | 6500 K | 500 W | Relleno desde arriba |
-| Apertura | `luz_dentro` | Área dentro de la caja | 2200 K | De 0 a 55 W | «Sale luz de sodio» al abrir |
+| Apertura | `luz_dentro` | Área dentro de la caja | Noche, 2200 K; día, 3400 K | De 0 a 55 W de noche y a 45 W de día | «Sale luz de sodio» al abrir; de día, una luz más neutra. Los valores de día son los de S6 y están pendientes de tu aprobación (7.13) |
 
 El mundo usa el HDRI `studio.exr` que trae Blender (CC0, de Poly Haven), teñido de verde de noche y
 de celadón de día, solo para reflejos.
@@ -1811,8 +1902,13 @@ trazo queda entre 0,75 y 1 px: suficiente; más fino desaparece.
 | Zona de control | Noche | Día |
 |---|---|---|
 | Fondo, esquina superior izquierda | Entre `#0F2621` y `#16332C` | Entre `#C9D8D0` y `#D8E4DC` |
-| Esmalte, cara lateral en sombra | Hacia `#2A5349` | Hacia `#1C3121` |
+| Esmalte, cara lateral en sombra (solo en el héroe: en la vista frontal no se ve) | Hacia `#2A5349` | Hacia `#1C3121` |
+| Esmalte, panel de la puerta de la vista frontal (`[445, 415, 470, 425]`, dentro del hueco del dial) | `#3F5739` | `#3A6C5E` |
 | Esfera del dial (marfil) | Al menos el 85 % de la luminancia de `#F1E8CF` | Al menos el 90 % |
+
+La fila del panel lleva los colores **medidos** en el render de S6: no es un objetivo de diseño, sino un
+vigía de que el aspecto no cambie sin querer. Con los objetivos de la cara lateral, el panel fallaba con
+ΔE00 9,3 y 19,6 aunque la caja estuviera bien [medido en S6].
 
 - **Sin bandas en los degradados de noche:** los maestros salen en PNG de 16 bits y los renders
   opacos se convierten a **AVIF de 10 bits**, que conserva 131 niveles en el degradado del fondo
@@ -1846,15 +1942,15 @@ motor = "eevee"                 # nunca se mezclan motores dentro de una receta
 vista = "agx"
 
 [[salida]]
-nombre = "comun_caja-fuerte_frontal"
+nombre = "comun_caja-fuerte-frontal"   # <ámbito>_<recurso>[-<variante>], 5.10.10
 camara = "cam_frontal"
 modos = ["noche", "dia"]
 resolucion_2x = [960, 1200]
 muestras = 64
-transparente = true
+transparente = true                    # la colección `escenario` se excluye sola
 ocultar = ["caja/puerta/dial"]
 anclajes = ["dial"]
-control_color = [{ zona = [445, 415, 470, 425], noche = "#2A5349", dia = "#1C3121", tolerancia_de = 6 }]
+control_color = [{ zona = [445, 415, 470, 425], noche = "#3F5739", dia = "#3A6C5E", tolerancia_de = 6 }]
 ```
 
 La receta de la apertura añade una línea
@@ -1863,7 +1959,7 @@ La receta de la apertura añade una línea
 | Orden | Qué hace |
 |---|---|
 | `cargo xtask arte render` | Lanza Blender por receta y **salta lo que no ha cambiado** (guarda una huella del `.blend`, la receta, los guiones y la versión de Blender) |
-| `cargo xtask arte convertir` | Maestros a AVIF y WebP en 1x y 2x, nombres con huella, `manifiesto.json` |
+| `cargo xtask arte convertir` | Maestros a AVIF y WebP en 1x y 2x, nombres con huella, `manifiesto.json`. **No vuelve a escribir** lo que viene de un maestro sin cambios (5.10.1) [S6] |
 | `cargo xtask arte svg` | Optimiza y comprueba los SVG (5.11) |
 | `cargo xtask arte audio` | Normaliza, codifica y arma los paquetes de efectos (5.13) |
 | `cargo xtask arte comprobar` | Nombres, parejas AVIF y WebP, dimensiones, créditos y presupuesto |
@@ -1879,22 +1975,22 @@ permite guardar cada archivo en caché un año: si cambia, cambia el nombre.
 
 | Clase | Tamaño a 1x (px) | 2x | Notas |
 |---|---|---|---|
-| Portada (T01) | 1440 × 900 | 2880 × 1800 | La única imagen grande; se pide con prioridad alta |
-| Caja frontal (T02, T03) | 480 × 600 | 960 × 1200 | De 9 a 19 KB en AVIF [medido] |
-| Apertura (S01) | 480 × 600 | 960 × 1200 | 2x solo con pantalla densa y 4 GB de memoria o más |
-| Cerradura de cristal (T04) | 360 × 360 | 720 × 720 | Capas |
+| Portada (ART-T01) | 1440 × 900 | 2880 × 1800 | La única imagen grande; se pide con prioridad alta |
+| Caja frontal (ART-T02, ART-T03) | 480 × 600 | 960 × 1200 | De 9 a 19 KB en AVIF [medido] |
+| Apertura (ART-S01) | 480 × 600 | 960 × 1200 | 2x solo con pantalla densa y 4 GB de memoria o más |
+| Cerradura de cristal (ART-T04) | 360 × 360 | 720 × 720 | Capas |
 | Fondos del plan del Jefe (F) | 1280 × 720 | No | Van desenfocados |
-| Ciudad (T06) | 1600 × 1000 | 3200 × 2000 | 2x solo al ampliar |
-| Botín y recompensas (T12) | 160 × 160 | 320 × 320 | |
-| Ferro (S05) | 96 × 72 por fotograma | 192 × 144 | Hoja de 6 × 3 |
-| Imagen para redes (A03) | 1200 × 630 | No | JPEG: las redes no leen AVIF |
+| Ciudad (ART-T06) | 1600 × 1000 | 3200 × 2000 | 2x solo al ampliar |
+| Botín y recompensas (ART-T12) | 160 × 160 | 320 × 320 | |
+| Ferro (ART-S05) | 96 × 72 por fotograma | 192 × 144 | Hoja de 6 × 3 |
+| Imagen para redes (ART-A03) | 1200 × 630 | No | JPEG: las redes no leen AVIF |
 
 Se renderiza siempre a 2x y el 1x se obtiene reduciendo (filtro Lanczos).
 
 | Caso | Herramienta y ajustes |
 |---|---|
 | Opaco (portada, fondos, ciudad) | ffmpeg con libaom: AVIF de 10 bits, `-crf 30` |
-| Con transparencia (capas, apertura) | Pillow 13: AVIF de calidad 62 (fijos) o 55 (secuencias) |
+| Con transparencia (capas, apertura) | Pillow 13: AVIF de calidad 62 (fijos) o 55 (secuencias), con `speed = 4`: a la misma calidad pesa un 13 % menos que con 6, a cambio de unos 40 s más por modo [medido en S6] |
 | Respaldo | Pillow: WebP de calidad 82, transparencia al 90 |
 | Iconos de la aplicación | Inkscape por línea de órdenes, de 0,7 a 0,9 s por exportación |
 
@@ -1908,6 +2004,9 @@ Se renderiza siempre a 2x y el 1x se obtiene reduciendo (filtro Lanczos).
 | Héroe noche 2x, AVIF de 10 bits | 1600 × 1000 | 19,5 KB | | |
 
 Un AVIF pesa unas 25 veces menos que el PNG y, a calidad 62, no se distingue de él a tamaño real.
+
+La apertura con la curva exacta pesa **458 KB de noche y 456 de día** a 2x. Con `speed = 6` no cabía en
+los 500 KB: 506 y 523 [medido en S6].
 
 ### 5.10.11 Iteraciones y lecciones
 
@@ -1932,8 +2031,9 @@ Un AVIF pesa unas 25 veces menos que el PNG y, a calidad 62, no se distingue de 
    `use_temperature`; `Material.use_nodes` y `World.use_nodes` avisan de que desaparecen en Blender
    6.0 y no se usan en los guiones nuevos.
 3. **Los detalles pequeños, fuera del contorno**, o se convierten en manchas.
-4. **La fuente de las placas** se guarda en `arte/fuentes/` (Besley no estaba instalada y la prueba
-   usó Georgia).
+4. **La fuente de las placas** es Besley (no estaba instalada y la prueba usó Georgia). El TTF de origen
+   no se versiona: el guion de fuentes lo descarga, comprobando su SHA-256, a `target/fuentes/origen/`
+   [S11]; quien haga los renders lo copia de ahí a `arte/fuentes/`, del mismo *commit* de la fuente.
 5. La **versión de Blender se fija** en las recetas y en el manifiesto: una actualización a 5.3 o
    6.0 puede cambiar el aspecto (riesgo AR5).
 
@@ -2023,9 +2123,10 @@ Georgia, así que la tipografía real solo se revisa con las fuentes autoalojada
   (personajes), I (insignias), T (objetos y escenas 3D), F (fondos por parada), S (secuencias), X
   (texturas, en 5.5.4) y SFX, AMB y MUS (audio, en 5.13).
 - **Prioridad:** **MVP** = hito H1, la primera versión jugable («La primera noche»: paradas 0 a 2,
-  según la recomendación de la decisión **[usuario U03]**); **Alfa** = hito H2 (paradas 0 a 6);
-  **1.0**; **Exp.** = expansión posterior. Si el usuario elige otro MVP, cambian los fondos y
-  personajes de la primera columna (K77).
+  la opción que elegiste en la decisión **[usuario U03]** el 16-12-2026); **Alfa** = hito H2
+  (paradas 0 a 6); **1.0**; **Exp.** = expansión posterior. Con ese MVP, los fondos y personajes de
+  la primera columna quedan como están (K77). Cuando esta columna y el capítulo 7 no coinciden, **manda
+  el alcance de 7.4.4** (H1) y de 7.4.1 f (personajes por hito).
 - **Modo:** «tokens» = un solo archivo que cambia con el CSS; «2 renders» = un archivo por modo;
   «neutro» = igual en los dos.
 - **Peso objetivo:** transferido, por modo, normalmente a 2x en AVIF; los SVG, comprimidos con brotli.
@@ -2034,81 +2135,81 @@ Georgia, así que la tipografía real solo se revisa con las fuentes autoalojada
 
 | Id | Recurso | Técnica | Modo | Prioridad | Peso objetivo |
 |---|---|---|---|---|---|
-| A01 | Logo «Revientacajas» fileteado (horizontal, apilado, una tinta, reducido) | SVG | tokens | MVP | ≤ 12 KB |
-| A02 | Icono de la aplicación: dial con bocallave (de 16 a 1024 px, `.ico`, favicon) | SVG a PNG | neutro | MVP | ≤ 4 KB el SVG |
-| A03 | Imagen para redes (1200 × 630) | Render y logo, JPEG | noche | MVP | ≤ 120 KB |
-| A04 | Pantalla de carga: dial girando en trinquete | SVG y CSS | tokens | MVP | ≤ 3 KB |
-| A05 | Cinta con el lema «Las cajas no se fuerzan: se entienden» | SVG con texto real | tokens | 1.0 | ≤ 4 KB |
-| U01 | Placa de latón con tornillos y chaflán | SVG en 9 zonas | tokens | MVP | ≤ 2 KB |
-| U02 | Botones: latón, esmalte, texto y peligro (granate) | CSS y textura | tokens | MVP | |
-| U03 | Interruptor de baquelita | SVG | tokens | MVP | ≤ 1,5 KB |
-| U04 | Regulador (mando de radio) | SVG | tokens | MVP | ≤ 2 KB |
-| U05 | **Dial** (2 a 6 posiciones, 100 marcas, números reales) | SVG | tokens de material y tinte de luz | MVP | ≤ 4 KB |
-| U06 | Ruedas de combinación (3 a 10) | SVG generado | tokens | MVP | ≤ 2 KB |
-| U07 | Pilotos (forma propia por estado) | `<symbol>` | tokens | MVP | ≤ 1 KB |
-| U08 | Etiqueta de equipaje | CSS y SVG del ojal | tokens | MVP | ≤ 1 KB |
-| U09 | Ficha del Escribano | CSS y textura de papel | tokens | MVP | |
-| U10 | Ventanilla de código | CSS | tokens | MVP | |
-| U11 | Marco de lámina | CSS | tokens | MVP | |
-| U12 | Iconos (70, en 5.6.1) | Paquete `<symbol>` | `currentColor` | MVP | ≤ 15 KB en total |
-| U13 | Pestillos de la cámara (15, con el concepto grabado) | SVG generado | tokens | MVP | ≤ 4 KB |
-| U14 | Llavero: 4 tallas × 3 óxidos y la marca «estuvo pulida» (K66) | `<symbol>` | tokens | MVP | ≤ 3 KB |
-| U15 | Disco de parada con anillo de muescas | SVG generado | tokens | MVP | ≤ 1 KB |
-| U16 | Plano esquemático de la Línea 1 (con un enlace real por parada) | SVG | tokens | MVP | ≤ 18 KB |
-| U17 | Luz de sodio de la apertura | Degradado CSS | tokens | MVP | |
-| U18 | Ornamento fileteado (esquinas, volutas) | SVG | tokens | 1.0 | ≤ 6 KB |
+| ART-A01 | Logo «Revientacajas» fileteado (horizontal, apilado, una tinta, reducido) | SVG | tokens | MVP | ≤ 12 KB |
+| ART-A02 | Icono de la aplicación: dial con bocallave (de 16 a 1024 px, `.ico`, favicon) | SVG a PNG | neutro | MVP | ≤ 4 KB el SVG |
+| ART-A03 | Imagen para redes (1200 × 630) | Render y logo, JPEG | noche | MVP | ≤ 120 KB |
+| ART-A04 | Pantalla de carga: dial girando en trinquete | SVG y CSS | tokens | MVP | ≤ 3 KB |
+| ART-A05 | Cinta con el lema «Las cajas no se fuerzan: se entienden» | SVG con texto real | tokens | 1.0 | ≤ 4 KB |
+| ART-U01 | Placa de latón con tornillos y chaflán (también la placa pequeña «Versión temprana 0.1» de la portada [usuario U05]) | SVG en 9 zonas | tokens | MVP | ≤ 2 KB |
+| ART-U02 | Botones: latón, esmalte, texto y peligro (granate) | CSS y textura | tokens | MVP | |
+| ART-U03 | Interruptor de baquelita | SVG | tokens | MVP | ≤ 1,5 KB |
+| ART-U04 | Regulador (mando de radio) | SVG | tokens | MVP | ≤ 2 KB |
+| ART-U05 | **Dial** (2 a 6 posiciones, 100 marcas, números reales) | SVG | tokens de material y tinte de luz | MVP | ≤ 4 KB |
+| ART-U06 | Ruedas de combinación (3 a 10) | SVG generado | tokens | MVP | ≤ 2 KB |
+| ART-U07 | Pilotos (forma propia por estado) | `<symbol>` | tokens | MVP | ≤ 1 KB |
+| ART-U08 | Etiqueta de equipaje | CSS y SVG del ojal | tokens | MVP | ≤ 1 KB |
+| ART-U09 | Ficha del Escribano | CSS y textura de papel | tokens | MVP | |
+| ART-U10 | Ventanilla de código | CSS | tokens | MVP | |
+| ART-U11 | Marco de lámina | CSS | tokens | MVP | |
+| ART-U12 | Iconos (70, en 5.6.1) | Paquete `<symbol>` | `currentColor` | MVP | ≤ 15 KB en total |
+| ART-U13 | Pestillos de la cámara (15, con el concepto grabado) | SVG generado | tokens | MVP | ≤ 4 KB |
+| ART-U14 | Llavero: 4 tallas × 3 óxidos y la marca «estuvo pulida» (K66) | `<symbol>` | tokens | Alfa (el llavero llega en H2) | ≤ 3 KB |
+| ART-U15 | Disco de parada con anillo de muescas, en sus cinco estados (también «Sin servicio todavía»: contorno discontinuo y tablilla colgada con una raya [usuario U05]) | SVG generado | tokens | MVP | ≤ 1 KB |
+| ART-U16 | Plano esquemático de la Línea 1 (con un enlace real por parada) | SVG | tokens | MVP | ≤ 18 KB |
+| ART-U17 | Luz de sodio de la apertura | Degradado CSS | tokens | MVP | |
+| ART-U18 | Ornamento fileteado (esquinas, volutas) | SVG | tokens | 1.0 | ≤ 6 KB |
 
 **Piezas de láminas** (el resto de cada lámina lo dibuja el código; 5.8.8)
 
 | Id | Recurso | Paradas | Prioridad | Peso objetivo |
 |---|---|---|---|---|
-| D01 | Bandeja y casilleros por tipo (sellado, con tapa, tapado) | 1 a 5 | MVP | Código |
-| D02 | Consigna: taquilla ocupada, vacía, vaciándose | 5, 6, 10 | MVP | Código |
-| D03 | Llave patentada con chapa (dirección, ocupado, capacidad) | 5 en adelante | MVP | ≤ 1,5 KB |
-| D04 | Pase de visita y pase de obra | 6 en adelante | MVP | ≤ 2 KB |
-| D05 | Sellos «Movido», «Conforme», «Simplificado» (texto real) | Todas | MVP | ≤ 2 KB |
-| D16 | Máquina del Escribano (prólogo: hoja, máquina, pantalla) | 0 | MVP | ≤ 6 KB |
-| D17 | Cono de linterna de la inspectora | Pánicos | MVP | ≤ 1 KB |
-| D06 | Cintas de tiempo e hilos de latón | 6, 13 | Alfa (cintas) y 1.0 (hilos) | Código |
-| D07 | Selector rotativo y rampas clasificadoras | 8 | 1.0 | Código |
-| D08 | Apartado de correos y telegrama (`Some`, `None`, `Ok`, `Err`) | 8, 11 | 1.0 | ≤ 3 KB |
-| D09 | Cinta de teletipo UTF-8 | 6 (sala B), 10 | Alfa | Código |
-| D10 | Estante extensible con mudanza | 6, 10 | Alfa | Código |
-| D11 | Guardarropa con resguardos | 10 | 1.0 | Código |
-| D12 | Insignias de gremio y molde ajustable | 12 | 1.0 | ≤ 3 KB |
-| D13 | Cinta transportadora y navaja con bolsillo | 15 | 1.0 | Código |
-| D14 | Organigrama del Ayuntamiento | 9 | 1.0 | Código |
-| D15 | Maqueta de ensayos (verde y rojo) | 14 | 1.0 | ≤ 3 KB |
+| ART-D01 | Bandeja y casilleros por tipo (sellado, con tapa, tapado) | 1 a 5 | MVP | Código |
+| ART-D02 | Consigna: taquilla ocupada, vacía, vaciándose | 5, 6, 10 | Alfa | Código |
+| ART-D03 | Llave patentada con chapa (dirección, ocupado, capacidad) | 5 en adelante | Alfa | ≤ 1,5 KB |
+| ART-D04 | Pase de visita y pase de obra | 6 en adelante | Alfa | ≤ 2 KB |
+| ART-D05 | Sellos «Movido», «Conforme», «Simplificado» (texto real) | Todas | MVP | ≤ 2 KB |
+| ART-D16 | Máquina del Escribano (prólogo: hoja, máquina, pantalla) | 0 | MVP | ≤ 6 KB |
+| ART-D17 | Cono de linterna de la inspectora | Pánicos | MVP | ≤ 1 KB |
+| ART-D06 | Cintas de tiempo e hilos de latón | 6, 13 | Alfa (cintas) y 1.0 (hilos) | Código |
+| ART-D07 | Selector rotativo y rampas clasificadoras | 8 | 1.0 | Código |
+| ART-D08 | Apartado de correos y telegrama (`Some`, `None`, `Ok`, `Err`) | 8, 11 | 1.0 | ≤ 3 KB |
+| ART-D09 | Cinta de teletipo UTF-8 | 6 (sala B), 10 | Alfa | Código |
+| ART-D10 | Estante extensible con mudanza | 6, 10 | Alfa | Código |
+| ART-D11 | Guardarropa con resguardos | 10 | 1.0 | Código |
+| ART-D12 | Insignias de gremio y molde ajustable | 12 | 1.0 | ≤ 3 KB |
+| ART-D13 | Cinta transportadora y navaja con bolsillo | 15 | 1.0 | Código |
+| ART-D14 | Organigrama del Ayuntamiento | 9 | 1.0 | Código |
+| ART-D15 | Maqueta de ensayos (verde y rojo) | 14 | 1.0 | ≤ 3 KB |
 
 **Personajes e insignias** (aspecto y expresiones en 5.6.2)
 
 | Id | Recurso | Tamaño | Prioridad | Peso objetivo |
 |---|---|---|---|---|
-| P01 | El Jefe: busto × 6 y cuerpo entero | 200 × 240 y 360 × 720 | MVP | ≤ 14 KB por expresión |
-| P02 | Reme: busto × 6 | 200 × 240 | MVP | ≤ 14 KB |
-| P03 | El Tuerto y su carrito: busto × 6 | 200 × 240 | MVP | ≤ 16 KB |
-| P04 | El Escribano en su ventanuco: leyendo, aprobando, rechazando | 120 × 120 | MVP | ≤ 10 KB |
-| P05 | El Palanca | 200 × 240 | MVP (2 expresiones), 1.0 (6) | ≤ 14 KB |
-| P06 | La inspectora Montero y su cono de linterna | 200 × 240 | MVP (2 expresiones), 1.0 (6) | ≤ 14 KB |
-| P07 | Jugador: 3 siluetas, pañuelo como variable CSS | 200 × 240 | MVP | ≤ 8 KB |
-| P08 | Ferro: hoja de sprites (andar 8, señalar 4, celebrar 6) | 96 × 72 por fotograma | MVP | ≤ 40 KB por modo |
-| I01 | Insignia esmaltada: un dibujo central por insignia; marco y metal por componente | 64 × 64 (estuche), 96 × 96 (aviso) | MVP 12, Alfa 40, 1.0 118 | ≤ 3 KB cada una |
-| I02 | Estuche de terciopelo (fondo) | 1200 × 420, 2 renders | 1.0 | ≤ 60 KB |
+| ART-P01 | El Jefe: busto × 6 y cuerpo entero | 200 × 240 y 360 × 720 | MVP (3 expresiones y cuerpo entero), v0.3 (6) | ≤ 14 KB por expresión |
+| ART-P02 | Reme: busto × 6 | 200 × 240 | MVP (3 expresiones), v0.3 (6) | ≤ 14 KB |
+| ART-P03 | El Tuerto y su carrito: busto × 6 | 200 × 240 | MVP (3 expresiones y carrito), v0.3 (6) | ≤ 16 KB |
+| ART-P04 | El Escribano en su ventanuco: leyendo, aprobando, rechazando | 120 × 120 | MVP | ≤ 10 KB |
+| ART-P05 | El Palanca | 200 × 240 | MVP (2 expresiones), Alfa (4), v0.3 (6) | ≤ 14 KB |
+| ART-P06 | La inspectora Montero y su cono de linterna | 200 × 240 | MVP (2 expresiones), Alfa (4), v0.4 (6) | ≤ 14 KB |
+| ART-P07 | Jugador: 3 siluetas, pañuelo como variable CSS | 200 × 240 | MVP | ≤ 8 KB |
+| ART-P08 | Ferro: hoja de sprites (andar 8, señalar 4, celebrar 6) | 96 × 72 por fotograma | MVP | ≤ 40 KB por modo |
+| ART-I01 | Insignia esmaltada: un dibujo central por insignia; marco y metal por componente | 64 × 64 (estuche), 96 × 96 (aviso) | MVP 12, Alfa 40, 1.0 118 | ≤ 3 KB cada una |
+| ART-I02 | Estuche de terciopelo (fondo) | 1200 × 420, 2 renders | 1.0 | ≤ 60 KB |
 
 **Objetos y escenas 3D**
 
 | Id | Recurso | Motor | Modo | Prioridad | Peso objetivo |
 |---|---|---|---|---|---|
-| T01 | Puerta de la cámara del Banco Central, 15 pestillos en capas (portada y final) | Cycles | 2 renders | MVP | ≤ 110 KB + ≤ 25 KB de pestillos |
-| T02 | **Caja fuerte** frontal sin dial | EEVEE | 2 renders | MVP | ≤ 25 KB (medido: 19 KB) |
-| T04 | Cerradura de cristal en corte: fondo, cerca y pestillos (las ruedas en SVG) | EEVEE, capas | 2 renders | MVP | ≤ 60 KB el juego de capas |
-| T09 | Modelo de Ferro con esqueleto | `.blend` | | MVP | |
-| T03 | Hucha, caja del distrito y cámara de banco (frontales sin dial) | EEVEE | 2 renders | 1.0 | ≤ 30 KB cada una |
-| T06 | Ciudad en axonometría, capa de ventanas encendidas y polígonos por parada | Cycles y JSON | 2 renders | 1.0 | ≤ 250 KB + ≤ 15 KB |
-| T08 | Kit modular de ciudad (fachadas, farolas, tranvía, grúa) | `.blend` | | 1.0 | |
-| T11 | Interior de la cámara final: el taller de Ferrán (el giro) | Cycles | noche | 1.0 | ≤ 110 KB |
-| T12 | Objetos de botín y recompensa (lingotes, lupa de tasador, martillo de subastas, carné) | EEVEE | neutro | 1.0 | ≤ 8 KB cada uno |
-| T10 | Cerradura de cristal en tiempo real | glTF | tokens | Exp. | ≤ 1,5 MB |
+| ART-T01 | Puerta de la cámara del Banco Central, 15 pestillos en capas (portada y final) | Cycles | 2 renders | MVP | ≤ 110 KB a 2x + ≤ 25 KB de pestillos. La primera pantalla del móvil de referencia pide la 1x, que entra en los 60 KB de arte de 6.12.1 (K123) |
+| ART-T02 | **Caja fuerte** frontal sin dial | EEVEE | 2 renders | MVP | ≤ 25 KB (medido: 19 KB) |
+| ART-T04 | Cerradura de cristal en corte: fondo, cerca y pestillos (las ruedas en SVG) | EEVEE, capas | 2 renders | MVP | ≤ 60 KB el juego de capas |
+| ART-T09 | Modelo de Ferro con esqueleto | `.blend` | | MVP | |
+| ART-T03 | Hucha, caja del distrito y cámara de banco (frontales sin dial) | EEVEE | 2 renders | MVP (la hucha, que ya sale en el prólogo); Alfa (caja del distrito); 1.0 (cámara) | ≤ 30 KB cada una |
+| ART-T06 | Ciudad en axonometría, capa de ventanas encendidas y polígonos por parada | Cycles y JSON | 2 renders | 1.0 | ≤ 250 KB + ≤ 15 KB |
+| ART-T08 | Kit modular de ciudad (fachadas, farolas, tranvía, grúa) | `.blend` | | 1.0 | |
+| ART-T11 | Interior de la cámara final: el taller de Ferrán (el giro) | Cycles | noche | 1.0 | ≤ 110 KB |
+| ART-T12 | Objetos de botín y recompensa (lingotes, lupa de tasador, martillo de subastas, carné) | EEVEE | neutro | 1.0 | ≤ 8 KB cada uno |
+| ART-T10 | Cerradura de cristal en tiempo real | glTF | tokens | Exp. | ≤ 1,5 MB |
 
 **Fondos del plan del Jefe por parada** (1280 × 720, dos capas, ≤ 70 KB por modo cada uno)
 
@@ -2138,19 +2239,20 @@ Georgia, así que la tipografía real solo se revisa con las fuentes autoalojada
 
 | Id | Recurso | Fotogramas | Prioridad | Peso objetivo (2x, un modo) |
 |---|---|---|---|---|
-| S01 | Apertura de la caja fuerte (completa; la corta usa los fotogramas 1 a 5) | 24 a 30 fps | MVP | ≤ 500 KB (medido: 493 KB) |
-| S05 | Ferro: andar, señalar, celebrar | 18 | MVP | ≤ 40 KB |
-| S02 | Apertura de la hucha | 16 | 1.0 | ≤ 220 KB |
-| S03 | Apertura de la cámara de banco | 24 | 1.0 | ≤ 650 KB |
-| S04 | Cámara final: 15 pestillos y puerta redonda | 36 | 1.0 | ≤ 1,4 MB (una vez en el juego) |
-| S06 | Destello de la insignia | 8 | 1.0 | ≤ 12 KB |
+| ART-S01 | Apertura de la caja fuerte (completa) | 24 a 30 fps | MVP | ≤ 500 KB en AVIF (458 de noche y 456 de día [medido en S6]) |
+| ART-S01b | Apertura corta de la caja fuerte: secuencia propia (5.7.4) [usuario rev. 1.7] | Por fijar al hacerla | MVP | Por medir; aparte de los 500 KB de ART-S01 |
+| ART-S05 | Ferro: andar, señalar, celebrar | 18 | MVP | ≤ 40 KB |
+| ART-S02 | Apertura de la hucha | 16 | 1.0 (en el MVP la hucha usa su render ART-T03 con la apertura corta de la caja fuerte) | ≤ 220 KB |
+| ART-S03 | Apertura de la cámara de banco | 24 | 1.0 | ≤ 650 KB |
+| ART-S04 | Cámara final: 15 pestillos y puerta redonda | 36 | 1.0 | ≤ 1,4 MB (una vez en el juego) |
+| ART-S06 | Destello de la insignia | 8 | 1.0 | ≤ 12 KB |
 
 ### 5.12.2 Recuento y peso total
 
 | Bloque | Archivos publicados (aprox.) | Peso si se visita todo, en un modo |
 |---|---|---|
 | Identidad, interfaz, iconos, láminas, retratos e insignias (SVG) | ≈ 260 (con los 118 dibujos de insignias) | ≈ 0,8 MB [cálculo] |
-| Renders fijos (T, F, I02) | ≈ 70 × 2 formatos × 2 modos | ≈ 2,3 MB |
+| Renders fijos (T, F, ART-I02) | ≈ 70 × 2 formatos × 2 modos | ≈ 2,3 MB |
 | Secuencias (S) | ≈ 820 | ≈ 2,9 MB |
 | Audio | ≈ 120 (Opus y AAC) | ≈ 21 MB |
 | **Total** | **≈ 1600** | **≈ 27 MB**, sin la interfaz ni el núcleo |
@@ -2165,14 +2267,14 @@ Estimaciones para una persona que aprende mientras produce, con ayuda de los gui
 
 | Fase | Recursos | Herramienta | Esfuerzo | Resultado visible |
 |---|---|---|---|---|
-| Spike de arte (S6) | Biblioteca de materiales y luces, T02 con receta, S01, anclajes, conversión y el reproductor de la apertura en Svelte | Blender y Python | 3 días | La apertura en el navegador, noche y día, dentro del presupuesto |
-| MVP 1: identidad e interfaz | A01 a A04, U01 a U17, iconos del MVP (≈ 55), D01 a D05, D16 y D17 | Inkscape y `generar_svg.py` | 2 a 3 semanas | Rebanada vertical vestida |
-| MVP 2: 3D imprescindible | T01, T02, T04, T09 y P08, F00, F01, F02 | Blender | 2 a 3 semanas | Portada, caja y tres lugares |
-| MVP 3: personajes | P01 a P04 y P07; P05 y P06 con 2 expresiones; las 12 insignias | Inkscape (y Krita) | 3 a 4 semanas | El plan del Jefe con retrato |
-| MVP 4: sonido | SFX01 a SFX24, ambientes de portada y paradas 0 a 2, una pista de música por lugar | Grabadora, Audacity, ffmpeg | 2 semanas | Juego con sonido y subtítulos |
-| Alfa | F03 a F06b, D06, D09, D10, 40 insignias, ambientes y música de las paradas 3 a 6 | Todas | Con el hito H2 | El Puerto y el Archivo |
-| 1.0 | T03, T06, T11, T12, I02, F07 a Fepi, S02 a S04, D07, D08, D11 a D15, U18, A05, resto de iconos e insignias (118), capas de música | Todas | 4 a 6 meses | Versión 1.0 |
-| Exp. | T10 y los lugares de la temporada 2 | Blender | | |
+| Spike de arte (S6) | Biblioteca de materiales y luces, ART-T02 con receta, ART-S01, anclajes, conversión y el reproductor de la apertura en Svelte | Blender y Python | 3 días | La apertura en el navegador, noche y día, dentro del presupuesto |
+| MVP 1: identidad e interfaz | ART-A01 a ART-A04, ART-U01 a ART-U13 y ART-U15 a ART-U17, iconos del MVP (≈ 55), ART-D01, ART-D05, ART-D16 y ART-D17 (ART-U14 y ART-D02 a ART-D04 pasan a la alfa) | Inkscape y `generar_svg.py` | 2 a 3 semanas | Rebanada vertical vestida |
+| MVP 2: 3D imprescindible | ART-T01, ART-T02, ART-T03 (solo la hucha, K127), ART-T04, ART-T09 y ART-P08, F00, F01, F02 | Blender | 2 a 3 semanas | Portada, caja y tres lugares |
+| MVP 3: personajes | ART-P01 a ART-P04 y ART-P07; ART-P05 y ART-P06 con 2 expresiones; las 12 insignias | Inkscape (y Krita) | 3 a 4 semanas | El plan del Jefe con retrato |
+| MVP 4: sonido | Los 21 efectos de 7.4.4 (SFX01 a SFX19, SFX21 y SFX24; `ferro_pasos`, `tranvia` y `llave_oxidada` llegan en la alfa), ambientes de portada y paradas 0 a 2, una pista de música por lugar | Grabadora, Audacity, ffmpeg | 2 semanas | Juego con sonido y subtítulos |
+| Alfa | ART-T03 (caja del distrito), F03 a F06b, ART-D06, ART-D09, ART-D10, 40 insignias, ambientes y música de las paradas 3 a 6 | Todas | Con el hito H2 | El Puerto y el Archivo |
+| 1.0 | ART-T03 (cámara de banco), ART-T06, ART-T11, ART-T12, ART-I02, F07 a Fepi, ART-S02 a ART-S04, ART-D07, ART-D08, ART-D11 a ART-D15, ART-U18, ART-A05, resto de iconos e insignias (118), capas de música | Todas | 4 a 6 meses | Versión 1.0 |
+| Exp. | ART-T10 y los lugares de la temporada 2 | Blender | | |
 
 ```mermaid
 gantt
@@ -2182,8 +2284,8 @@ gantt
   section Spike
   S6 arte y apertura            :s6, 2027-01-11, 3d
   section MVP
-  Identidad e interfaz          :m1, after s6, 15d
-  3D imprescindible             :m2, after s6, 15d
+  Identidad e interfaz          :m1, 2027-02-15, 15d
+  3D imprescindible             :m2, 2027-02-15, 15d
   Personajes                    :m3, after m1, 25d
   Sonido MVP                    :m4, after m2, 12d
   section 1.0
@@ -2396,6 +2498,8 @@ de oído: no hay un estándar único para juegos web.
 - **Sin agudos penetrantes:** nada de pitidos continuos por encima de 4 kHz en las alarmas.
 - **Bajar la música al leer** (Sí, −8 dB) y **Música que crece con las ruedas** (Sí) se pueden apagar.
 - Tecla `M`: silenciar o devolver el sonido en cualquier pantalla.
+- **Sin salida de sonido** (un equipo sin altavoces ni auriculares) es un caso normal: el juego sigue
+  en silencio y no enseña ningún error [S7].
 
 ### 5.13.8 Formatos
 
@@ -2412,6 +2516,11 @@ de oído: no hay un estándar único para juegos web.
   funcionan; por eso el formato se elige con **una sonda real**: el juego intenta decodificar 20 ms
   de silencio en WebM tras el primer gesto y, si falla, usa AAC [verificado en informes de terceros;
   sin probar en un Mac]. En escritorio (WebView2, basado en Chromium) Opus funciona siempre.
+- **Dónde se puede probar** [medido en S7]. El WebKit de Playwright para Windows no reproduce audio
+  aunque `canPlayType` diga «probably»: el audio de WebKit solo se mide en Safari de verdad. Y Firefox
+  sin ninguna salida de sonido da un error y, con varios `<source>`, se queda «sonando» sin avisar: la
+  página elige la fuente con `canPlayType` y la pone en `src`, para que el error se vea (la CI, en
+  7.6.4).
 - **¿Por qué AAC y no MP3 de respaldo?** A igual tasa suena mejor y lo decodifica todo lo que
   decodifica MP3 (el canon acepta esta desviación frente a la arquitectura, K75).
 - **Paquetes de efectos (*sprites* de audio):** todos los efectos van juntos en un archivo con 100 ms
@@ -2428,7 +2537,7 @@ de oído: no hay un estándar único para juegos web.
 | Licencia | ¿Se acepta? | Condiciones |
 |---|---|---|
 | CC0 1.0 | Sí | Se registra igualmente (autor, enlace, fecha) |
-| CC BY 4.0 | Sí | Atribución en Créditos: «"título" de autor (enlace), con licencia CC BY 4.0», indicando si se modificó |
+| CC BY 4.0 | Sí | Atribución en Créditos: «“título” de autor (enlace), con licencia CC BY 4.0», indicando si se modificó |
 | SIL OFL 1.1 (fuentes) | Sí | `OFL.txt` junto a cada fuente |
 | Licencia de Sonniss #GameAudioGDC | Sí, con cuidado | Libre de derechos y uso comercial; sin revender sonidos sueltos ni usarlos para entrenar IA; versión 2.0 desde el 27 de agosto de 2026; guardar copia de la licencia vigente |
 | CC BY-NC 4.0, Sampling+ | **No** | No comerciales: cierran puertas |
@@ -2448,9 +2557,11 @@ en el registro**, y genera la pantalla «Créditos» (Música, Sonido, Imagen, T
 Herramientas, con un homenaje en ASCII al juego de terminal original al final) y el `CREDITS.md` del
 repositorio.
 
-**Licencia del arte propio:** depende de la decisión **[usuario U01]**. La recomendación es CC BY-SA
-4.0 para arte, música y sonidos propios (como el contenido didáctico) y la licencia del código para
-los guiones de `arte/scripts/`. Los encargos externos, con contrato de cesión de derechos o licencia
+**Licencia del arte propio** **[usuario U01]**: elegiste la opción (a) el 16-12-2026, código «MIT o
+Apache-2.0» y contenido didáctico CC BY-SA 4.0. El arte, la música y los sonidos propios van con
+CC BY-SA 4.0, como el contenido didáctico, y los guiones de `arte/scripts/` con la licencia del
+código [propuesta: que FP5 lo deje escrito junto a las demás licencias]. Los encargos externos,
+con contrato de cesión de derechos o licencia
 CC BY 4.0 explícita y entrega de las pistas y proyectos.
 
 [Detalle: dirección de audio](plan/secciones/direccion-creativa.md#8-dirección-de-audio),
@@ -2465,16 +2576,18 @@ CC BY 4.0 explícita y entrega de las pistas y proyectos.
 
 | Recurso | Presupuesto |
 |---|---|
-| Interfaz inicial / núcleo en WebAssembly / fuentes | ≤ 120 KB / ≤ 250 KB / ≤ 150 KB (comprimidos con brotli) |
-| Primera pantalla jugable | ≤ 500 KB y ≤ 4 s en un móvil medio con 4G |
-| Arte de la primera pantalla (portada, logo, iconos, dial) | ≤ 80 KB |
+| **Primera pantalla jugable** (la primera rueda del prólogo, lista para responder) **[canon K99]** | **≤ 490 KB y ≤ 4 s** en un móvil medio con 4G (el «4G simulado» de Lighthouse: unos 1,6 Mbit/s y el procesador frenado 4 veces). Se mide con el LCP de Lighthouse móvil, 3,6 s en S7, y con la marca `nucleo-listo` con el 4G rápido de las DevTools y la CPU ×4, 1,55 s en local y 1,67 en Cloudflare (7.6.9) [medido en S7] |
+| Reparto de esos 490 KB (comprimidos con brotli; las fuentes `woff2` ya vienen comprimidas) | Interfaz ≤ 100 KB, núcleo en WebAssembly ≤ 200 KB, fuentes ≤ 90 KB (solo Archivo y Besley al abrir; Recursive al mostrar el primer código y Atkinson al activar la lectura fácil), arte ≤ 60 KB (portada a 1x, logo, iconos, dial y la taquilla de la estación) y contenido ≤ 40 KB (`indice.json` y el JSON del prólogo). Las partes suman el total |
 | Arte por parada / audio por parada | ≤ 300 KB / ≤ 1,2 MB (diferido y solo con sonido) |
-| Por tipo de caja | ≤ 25 KB de capa frontal + 60 KB de cerradura de cristal, y ≤ 500 KB de apertura a 2x |
+| Por tipo de caja | ≤ 25 KB de capa frontal + 60 KB de cerradura de cristal, y ≤ 500 KB de apertura a 2x, medidos en AVIF (5.7.4) |
 | Cámara final | ≤ 1,4 MB |
 | Web completa visitada en un modo | ≈ 29 MB, de los que ≈ 21 MB son audio |
 | **Instalador de Windows** | **≤ 60 MB**: recursos ≤ 32 MB (arte ≈ 6 MB en los dos modos y audio Opus ≈ 21 MB) y programa ≤ 25 MB. Nunca una descarga obligatoria tras instalar (K71) |
 | Memoria de imágenes | ≤ 150 MiB en el pico de la apertura; ≤ 60 MiB fuera de ella |
 | Memoria de audio | ≤ 40 MB por lugar |
+| Memoria total de la pestaña | ≤ 250 MB tras 1 h de juego, contando el pico de la apertura y el audio (canon d.17) |
+| Módulo de datos de uso [usuario U04] | ≤ 8 KB con brotli; solo se carga si la compilación lo trae y la partida comparte, nunca en la primera pantalla (no cuenta en los 490 KB) [propuesta] |
+| Lote de datos de uso [usuario U04] | ≤ 100 hechos y ≤ 48 KiB (49 152 bytes), para caber en el envío al cerrar la pestaña (6.11.6) [propuesta] |
 
 El canon sube el instalador de los 35 MB que fijaba la arquitectura a 60 MB porque la sección de
 arte midió unos 27 MB solo de recursos: así el juego funciona **sin conexión desde la instalación**,
@@ -2509,7 +2622,8 @@ sequenceDiagram
   declarados (así la página no salta al cargar).
 - **Caché:** los nombres con huella se sirven con caché de un año e inmutable; los manifiestos, sin
   caché. El *service worker* (el programa del navegador que guarda archivos para jugar sin red)
-  precarga la interfaz y el arte de la primera pantalla y guarda los recursos según se piden. El
+  precarga la interfaz y el arte de la primera pantalla y guarda los recursos según se piden; nunca
+  intercepta `/datos/`, la ruta reservada de los datos de uso [usuario U04] (6.11.6). El
   ajuste «Guardar el juego en este equipo» descarga todo con el tamaño a la vista («Unos 29 MB») y
   una barra de progreso.
 - En escritorio todo va dentro del instalador, en los dos modos y solo a 2x.
@@ -2520,7 +2634,7 @@ sequenceDiagram
 |---|---|---|
 | Memoria de imágenes | ≤ 150 MiB en el pico de la apertura a 2x | Liberar cada fotograma al terminar; 1x en equipos con poca memoria |
 | Memoria de audio | ≤ 40 MB por lugar | Capas mono, bucles de ≤ 40 s, música simple en equipos modestos |
-| Decodificar la apertura | Terminada antes de 1300 ms tras «Girar la manivela» | Empieza al entrar en la caja; 156 ms medidos a 2x en escritorio |
+| Decodificar la apertura | Terminada antes de 1300 ms tras «Girar la manivela» | Empieza al entrar en la caja; de 78 a 307 ms a 2x en escritorio [medido en S6] |
 | Animación | 60 fotogramas por segundo en un portátil modesto | Solo se animan `transform` y `opacity`; el lienzo de la apertura no se escala con CSS |
 | Desenfoque del plan del Jefe | Sin `filter: blur()` sobre imágenes grandes | Desenfoque horneado en el render |
 
@@ -2531,7 +2645,7 @@ sequenceDiagram
 | Patrón | Límite por archivo | Límite por grupo |
 |---|---|---|
 | Renders fijos comunes a 2x | 120 KB | |
-| Fotogramas de una apertura a 2x | 30 KB | 520 KB por caja y modo |
+| Fotogramas de una apertura a 2x, en AVIF | 30 KB | 520 KB por caja y modo |
 | Arte de una parada | 80 KB | 300 KB por parada y modo |
 | SVG | 20 KB comprimido | `iconos.svg` ≤ 15 KB |
 | Efectos de sonido | 60 KB | |
@@ -2557,7 +2671,7 @@ y [presupuestos canónicos](plan/canon.md#d17-presupuestos-técnicos)
 | AR5 | Los renders cambian al actualizar Blender | Media | Medio | Versión fijada en recetas y manifiesto; comparación de zonas de control de color |
 | AR6 | Un sonido de Freesound cambia de licencia o desaparece | Baja | Medio | Fecha de consulta en `CREDITOS.toml`, copia local del maestro, preferir grabación propia |
 | AR7 | El dial SVG no casa con el render | Media | Bajo | Anclajes calculados por guion, tinte de luz por modo, prueba visual con capturas en la CI |
-| AR8 | Cuotas de Git LFS | Media | Medio | Maestros fuera del repositorio; solo `.blend` y WAV fuente en LFS [sin verificar las cuotas actuales] |
+| AR8 | Cuotas de Git LFS | Baja | Medio | Maestros fuera del repositorio. Hoy no se usa LFS: los `.blend` pesan 105 y 323 KB [medido en S6]. Se activa si un `.blend` pasa de unos 5 MB, y con los WAV fuente (cuotas en 7.8.7) |
 | AR9 | El instalador supera su presupuesto | Media | Bajo | Presupuesto de 60 MB con dos subpresupuestos (K71); bajar la tasa del audio de escritorio antes que obligar a descargar |
 | AR10 | Bandas en los degradados de noche | Media | Bajo | AVIF de 10 bits desde maestros de 16 bits |
 
@@ -2567,36 +2681,46 @@ y [presupuestos canónicos](plan/canon.md#d17-presupuestos-técnicos)
 
 ## 5.16 Pendientes de este capítulo
 
-**Decisiones del usuario que afectan a este capítulo** (ver el apartado f del canon):
+**Decisiones del usuario que afectan a este capítulo** (ver el apartado f del canon). U01, U03, U04
+y U05 ya están tomadas (16-12-2026); las demás siguen pendientes:
 
 | Id | Decisión | Qué cambia aquí |
 |---|---|---|
-| U03 | Alcance del MVP (recomendado: paradas 0 a 2) | Fondos, personajes e insignias de la columna MVP (5.12) |
+| U03 | Alcance del MVP: **decidida (a)**, paradas 0 a 2 [usuario U03] | Fondos, personajes e insignias de la columna MVP (5.12), que quedan como están |
+| U04 | Datos de uso: **decidida (b)**, anónimos y opcionales [usuario U04] | Presupuesto del módulo y del lote de datos de uso (5.14.1) |
+| U05 | Dónde se publica el MVP: **decidida (c)**, el dominio principal [usuario U05] | La placa «Versión temprana 0.1» (ART-U01) y el estado «Sin servicio todavía» del disco de parada (ART-U15), desde el MVP |
 | U08 | Quién dibuja los personajes | Calendario de la fase «MVP 3: personajes» |
 | U09 | Música del MVP y encargo | Una pista por lugar o capas desde el principio; quién toca el bandoneón |
 | U10 | IA generativa en los recursos finales (recomendado: no) | Política de licencias (5.13.9) |
 | U16 | Voces o murmullos (recomendado: sin voces) | Regulador «Voces y murmullos» y peso del audio |
-| U01 | Licencia del proyecto | Licencia del arte, la música y los sonidos propios |
+| U01 | Licencia del proyecto: **decidida (a)** [usuario U01] | El arte, la música y los sonidos propios, con CC BY-SA 4.0 como el contenido didáctico (5.13.9) |
 
 **Trabajo pendiente:**
 
 1. **Probar en Safari real** (Mac o iPhone): Opus en WebM, AVIF de 10 bits, AVIF con transparencia y
-   la memoria de la apertura a 2x (spike S7).
-2. **Medir en un móvil medio** la decodificación de la apertura y la memoria de las capas de música.
-3. **Fuentes autoalojadas** en `woff2` con subconjunto latino, y copiar los TTF a `arte/fuentes/`
-   para que los renders usen Besley en las placas y el dial.
-4. **Cero distinguible de Recursive:** confirmar el nombre de la característica.
-5. **Curva exacta de la apertura** (`cubic-bezier(0.5, 0, 0.1, 1)`) en el guion de Blender, y probar
-   una cámara de 85 a 135 mm solo para la apertura, recalculando el anclaje del dial.
-6. **Tinte de luz del dial** por modo, ajustado con las mediciones del render.
+   la memoria de la apertura a 2x. S7 lo dejó preparado y sigue pendiente (guía en
+   [`s7-prueba-safari.md`](plan/spikes/s7-prueba-safari.md)): el WebKit de Playwright para Windows no
+   lee AVIF ni reproduce audio.
+2. **Medir en un móvil medio** la decodificación de la apertura y la memoria de las capas de música. La
+   CPU frenada del navegador no sirve de aproximación [medido en S6]: hace falta el móvil.
+3. **Fuentes autoalojadas** en `woff2` con subconjunto latino: **hecho en S11**. Falta copiar los TTF a
+   `arte/fuentes/` para que los renders usen Besley en las placas y el dial (5.10.11).
+4. **Cero distinguible de Recursive:** **hecho en S11**, cero con barra (5.4.2).
+5. **Curva exacta de la apertura** (`cubic-bezier(0.5, 0, 0.1, 1)`) en el guion de Blender: **hecha en
+   S6**. Queda probar una cámara de 85 a 135 mm solo para la apertura, recalculando el anclaje del dial.
+6. **Tinte de luz del dial** por modo. En S6 el dial SVG y el del fotograma 01 casan al píxel en
+   posición y tamaño, pero no en tono: la esfera del render sale casi blanca, sus números son más finos
+   y el pomo 3D es más oscuro [medido en S6]. Se baja la exposición del marfil en Blender y se
+   repiten los renders; `--dial-esfera` no cambia [usuario rev. 1.7] (A303).
 7. **Paleta «Azul y amarillo»** para daltonismo (tritanopía): diseñarla y verificarla antes de
    ofrecerla.
 8. **Icono «Según la hora»** (cuarto valor del modo de color) y comprobar que el resto de iconos usa
    los nombres del canon.
 9. **Rehacer `logros.html`** con los 118 nombres de sistemas, sin «la más rara», y **los botones de
    las maquetas** que el canon cambia («Paso adelante» en la lámina, «Siguiente rueda» tras fallar).
-10. **Accesibilidad real:** pasar `axe` y probar con NVDA y Narrador (spike S8).
-11. **Verificar** las cuotas de Git LFS, la lista de instrumentos de VSCO 2 CE, las licencias de
+10. **Accesibilidad real:** `axe` da 0 violaciones en los *spikes* [medido en S8]. Falta probar a mano
+    con NVDA y Narrador.
+11. **Verificar** la lista de instrumentos de VSCO 2 CE, las licencias de
     Surge XT, LMMS y Audacity, y leer completa la licencia de Sonniss antes de usarla.
 12. **Pantallas sin maquetar** con peso visual propio: la apertura animada, el plan del Jefe, el
     llavero, la vista Ciudad y la cámara final.

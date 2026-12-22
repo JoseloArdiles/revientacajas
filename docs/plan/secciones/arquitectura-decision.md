@@ -303,7 +303,7 @@ Versiones fijadas el 16-12-2026. «V» = verificado por el comité con la API de
 | `tauri-plugin-single-instance` | 2.5.5 | escritorio | Evitar dos copias pisándose la partida | P |
 | `wasmtime`, `wasmtime-wasi` | **51.0.1** (la 52 está en RC: no se usa) | taller | Ejecutar el programa del jugador aislado | V |
 | `wasmi`, `wasmi_wasi` | 2.0.6 | taller (reserva) | Intérprete más ligero si el instalador se pasa de presupuesto | V |
-| `win32job` | 2.1.0 | taller | Job Object de Windows: memoria, número de procesos, matar al cerrar | V |
+| `windows-sys` (en lugar de `win32job`) | 0.61.2 | taller | Job Object de Windows: memoria, número de procesos, matar al cerrar. `win32job` 2.1 no permite limitar la memoria total ni el número de procesos [verificado en S2] | V |
 | `tempfile` | 3.27.0 | taller | Carpeta temporal por compilación | P |
 | `insta` | 1.49.0 | pruebas | Instantáneas de disposiciones y mensajes de `rustc` | P |
 | `proptest` | 1.12.0 | pruebas | Propiedades del comprobador de préstamos | P |
@@ -325,7 +325,7 @@ errores solo de sintaxis confundiría: «compila sintácticamente» no es «comp
 | `vite` | 8.4.4 | Servidor de desarrollo y compilación | V |
 | `typescript` | **6.0.3 fijado** (Kit 3.5.3 exige `^6.0.0` o `^7.1.0`; la última es la 7.0.2) | Tipos | V |
 | `svelte-check` | 4.8.1 | Tipos y accesibilidad en CI | P |
-| `codemirror`, `@codemirror/view`, `@codemirror/state` | 6.0.2, 6.44.3, 6.7.6 | Editor | V, V, P |
+| `@codemirror/view`, `@codemirror/state`, `@codemirror/commands`, `@codemirror/language` | 6.44.3, 6.7.6, 6.11.2, 6.13.1 | Editor. El paquete `codemirror` no hace falta: su `basicSetup` arrastra búsqueda, plegado y autocompletado [verificado en S4] | V |
 | `@codemirror/lang-rust` + `@lezer/rust` | 6.0.2 + 1.0.3 | Gramática de Rust | V, P |
 | `@codemirror/lint`, `@codemirror/autocomplete` | 6.9.8, 6.20.4 | Diagnósticos y cierre de paréntesis | P |
 | `@lezer/highlight` | 1.2.5 | Resaltar código estático con la misma gramática | P |
@@ -383,7 +383,7 @@ revientacajas/
 ├─ Cargo.lock
 ├─ rust-toolchain.toml        # 1.100.0 + wasm32-unknown-unknown + wasm32-wasip1 + rustfmt, clippy
 ├─ .cargo/config.toml         # alias: xtask = "run -p xtask --"
-├─ .taplo.toml                # asocia los TOML de contenido con su esquema
+├─ .taplo.toml                # asocia los TOML con su esquema en Linux y macOS; en Windows, la directiva #:schema de cada TOML [S5]
 ├─ README.md                  # se actualiza en la implementación: enlaza al juego nuevo y al clásico
 ├─ CONTRIBUIR.md              # escalera de contribución (4.12)
 ├─ LICENSE-MIT, LICENSE-APACHE, contenido/LICENSE (U01 decidida: MIT o Apache-2.0 y CC BY-SA 4.0)
@@ -437,7 +437,7 @@ revientacajas/
 │  ├─ icons/
 │  └─ src/{main.rs, comandos.rs, guardado.rs}
 │
-├─ arte/                      # FUENTES de arte (no se publican): .blend, .svg (Git LFS) + scripts bpy
+├─ arte/                      # FUENTES de arte (no se publican): .blend, .svg (Git LFS solo si hace falta [S6]) + scripts bpy
 ├─ deploy/
 │  ├─ (lo actual: VM, ttyd, scripts)   # se actualiza el hostname en la implementación
 │  └─ cloudflare/wrangler.jsonc
@@ -871,7 +871,7 @@ flowchart LR
   T["contenido/*.toml + *.md"] -->|"cargo xtask contenido"| J["app/static/contenido/indice.json<br/>distritos/05-el-puerto.HASH.json"]
   J -->|"fetch al arrancar"| I["motor.cargar_indice()"]
   J -->|"fetch al entrar al distrito"| N["motor.cargar_distrito()"]
-  T -->|"cargo xtask esquema"| S["contenido/esquema/*.schema.json"] -->|".taplo.toml"| V["VS Code valida y autocompleta"]
+  T -->|"cargo xtask esquema"| S["contenido/esquema/*.schema.json"] -->|"directiva #:schema"| V["VS Code valida y autocompleta"]
 ```
 
 - `indice.json` sin caché (`no-cache`); cada distrito con *hash* en el nombre y caché de un año.
@@ -883,7 +883,7 @@ flowchart LR
 
 | Orden | Cuándo | Qué comprueba | Tiempo |
 |---|---|---|---|
-| `cargo xtask contenido` | Al guardar (desarrollo) | Esquema, referencias cruzadas (ids, guiones, logros, etapas), cada opción incorrecta tiene `malentendido`, líneas de código: aviso a partir de 60 columnas y error a partir de 72 (canon d.17), cada guion pasa el comprobador de juguete, cada caja del distrito de tipo «escribir» tiene su «montaje» para la web | < 2 s [estimación] |
+| `cargo xtask contenido` | Al guardar (desarrollo) | Esquema, referencias cruzadas (ids, guiones, logros, etapas), cada opción incorrecta tiene `malentendido`, líneas de código: aviso a partir de 61 columnas y error a partir de 73 (canon d.17), cada guion pasa el comprobador de juguete, cada caja del distrito de tipo «escribir» tiene su «montaje» para la web | < 2 s [estimación] |
 | `cargo xtask contenido --verificar` | CI en cada *push* y *pull request* | Lo anterior + compila cada fragmento con `rustc` 1.100.0 (`--error-format=json`): lo que dice «compila» compila; lo que dice «no compila con E0382 en la línea 4» falla exactamente así; la salida de «¿qué imprime?» coincide al ejecutarlo en el mismo sandbox del taller; cada hueco rellenado con cada alternativa aceptada compila; cada arreglo aceptado compila; cada guion coincide con `rustc` **y** con el comprobador de juguete (triple coherencia); instantáneas `insta` de los mensajes de `rustc` | 1-3 min [estimación] |
 
 ### 4.7 Sistema de temas
@@ -927,9 +927,9 @@ necesite `'unsafe-inline'` en scripts.
 |---|---|
 | Componentes Svelte y CSS | `var(--...)` directamente |
 | SVG de las láminas | `fill="var(--pizarra)"`, `stroke="var(--mem-compartido)"`: cambiar de modo no redibuja nada |
-| CodeMirror | `EditorView.theme` y `HighlightStyle` con `var(--texto)`, pesos y cursivas (K87) |
+| CodeMirror | `EditorView.theme` y `tagHighlighter`, con las mismas clases y el mismo `codigo.css` que el código estático (K87) [S4] |
 | Resaltado estático | Clases de Lezer mapeadas a pesos, cursivas y al gris de lápiz de los comentarios (K87) |
-| Escena 3D (fase 2) y lienzos | `getComputedStyle(document.documentElement).getPropertyValue(...)` al cambiar de modo |
+| Escena 3D (fase 2) y lienzos | El color ya resuelto de un elemento que lo use (por ejemplo, el `background-color` de una muestra), al cambiar de modo: leer la variable de `<html>` devuelve el texto `light-dark(...)` sin resolver [medido en S8] |
 | Imágenes con versión de día y de noche | `background-image: var(--imagen-apertura)` (respeta el modo elegido a mano, cosa que `<picture media>` no haría) |
 
 **Paleta: «Esmalte y pan de oro»** (canon d.13; dirección §4.1). La paleta provisional que
@@ -986,7 +986,7 @@ Es la pieza que más enseña, así que tiene la arquitectura más cuidada. Tres 
  distritos/*/guiones/*.toml        crates/memoria (Rust puro)                 app/lib/visual (Svelte)
  ┌─────────────────────┐    ┌──────────────────────────────────────┐    ┌───────────────────────────┐
  │ pasos de operaciones │──▶│ aplicar(escena, op) -> Result<       │──▶│ Escenario.svelte: dibuja   │
- │ + narración          │    │   Escena, ErrorPrestamo>             │    │ la Disposicion en SVG con  │
+ │ + narración          │    │   Escena, Fallo>                     │    │ la Disposicion en SVG con  │
  └─────────────────────┘    │ comprobador de préstamos de juguete  │    │ la «piel» de la metáfora;  │
                             │ disponer(escena, ancho) -> Disposicion│    │ anima la DIFERENCIA entre  │
                             └──────────────────────────────────────┘    │ dos pasos                  │
@@ -1011,7 +1011,8 @@ pub enum Operacion {
 
 /// Aplica una operación. Si rompe una regla de Rust, devuelve el MISMO código
 /// que daría rustc (E0382, E0384, E0499, E0502, E0505, E0506, E0597).
-pub fn aplicar(escena: &Escena, op: &Operacion, vida: &Vida) -> Result<Escena, ErrorPrestamo>;
+/// `Fallo` trae el error y la escena con el choque dibujado, o un error del autor del guion (S3).
+pub fn aplicar(escena: &Escena, op: &Operacion, vida: &Vida) -> Result<Escena, Fallo>;
 
 /// Dónde va cada cosa (coordenadas SVG). Función pura: se prueba con `insta`.
 pub fn disponer(escena: &Escena, ancho: f32) -> Disposicion;
@@ -1199,15 +1200,15 @@ sequenceDiagram
 
 **Límites y medidas:**
 
-| Fase | Medida | Valor inicial (se calibra en S2) |
+| Fase | Medida | Valor (comprobado en S2) |
 |---|---|---|
 | Antes de compilar | Tamaño máximo del código | 16 KB |
 | | Prefiltro con `syn`: rechaza `include_str!`, `include_bytes!`, `env!`, `option_env!`, `#[path]`, `extern`, `#[link]`, `unsafe` (salvo en retos que lo enseñen) | Mensaje claro: «Este reto no permite leer archivos del ordenador mientras compila» |
 | Compilación | `rustc` directo, sin Cargo (sin dependencias ni `build.rs`) | — |
 | | Entorno vacío salvo `PATH`, `RUSTUP_HOME`, `CARGO_HOME`, `RUSTUP_TOOLCHAIN`; directorio de trabajo = carpeta temporal | — |
-| | Job Object (`win32job`): memoria del trabajo, **procesos activos ≤ 8**, matar al cerrar | 1 GB; 20 s de reloj |
+| | Job Object (`windows-sys`): memoria del trabajo, **procesos activos ≤ 8**, matar al cerrar | 1 GB; 20 s de reloj |
 | Ejecución | wasmtime sin carpetas abiertas (*preopens*), sin red, sin variables de entorno | — |
-| | Combustible + interrupción por época | ≈ 2-5 s por prueba |
+| | Combustible + interrupción por época | 1,8 s por prueba, contados con el reloj real y no por número de épocas [medido en S2] |
 | | `StoreLimits`: memoria lineal | 64 MB |
 | | Salida estándar y de error a tuberías en memoria con tope | 64 KB |
 | | Entrada estándar preparada por el reto | — |
@@ -1242,8 +1243,8 @@ Notas:
   `env!`...), no la ruta `std::env`.
 - **La fase PF5 del Banco Central (K43):** es la única que recibe algo del exterior: una carpeta
   temporal y una variable de entorno fijadas por el arnés. La PF6 ejecuta el programa como módulo
-  WASM con entrada y salida por tuberías. Se confirma en el *spike* S10 (los *spikes* S9 a S12 son
-  del plan maestro, 6.13).
+  WASM con entrada y salida por tuberías, una sola vez por atraco y con todos los turnos juntos
+  [verificado en S10] (los *spikes* S9 a S12 son del plan maestro, 6.13).
 
 ### 5.2 Web: qué se hace, qué no y por qué
 
@@ -1324,8 +1325,10 @@ scripts la genera SvelteKit con *hashes* (`csp: { mode: "hash", directives: { "s
 ["self", "wasm-unsafe-eval"], "style-src": ["self", "unsafe-inline"] } }`) en una etiqueta
 `<meta>`; la cabecera añade lo que una `<meta>` no puede expresar (`frame-ancestors`).
 `'wasm-unsafe-eval'` es lo mínimo que necesita WebAssembly. `style-src 'unsafe-inline'` se acepta
-porque CodeMirror y las transiciones inyectan estilos (riesgo bajo frente a scripts). **[spike
-S7: cero errores de CSP en la consola.]**
+porque CodeMirror y las transiciones inyectan estilos (riesgo bajo frente a scripts). S7 lo dejó en
+cero errores de CSP. Si la cabecera lleva `default-src`, tiene que repetir `script-src` con los *hashes*
+de cada compilación y `style-src`: el navegador aplica la cabecera y la `<meta>` a la vez [medido en S7]
+(plan maestro, 6.11.1).
 
 ### 6.2 Qué pasa con la VM de Oracle y el túnel
 

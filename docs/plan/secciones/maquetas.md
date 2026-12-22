@@ -792,7 +792,7 @@ son las correcciones, en el orden en que aparecieron.
 | Contraste alto y daltonismo | `?contraste=alto`, `?daltonismo=si` | Sin texturas, bordes de 2 px; semánticos azul y naranja [verificado en captura] |
 | Tipografías | Besley, Archivo, Recursive y Atkinson Hyperlegible Next cargan de Google Fonts en Edge 159 | Se ven en todas las capturas [verificado]. Queda resuelto el pendiente de §10.3 de la dirección creativa («la tipografía no se pudo revisar en pantalla»). |
 | `light-dark()` | MDN y Edge 159 | Baseline desde mayo de 2024 [verificado] |
-| Lector de pantalla real (NVDA, Narrador) y `axe` | | **[sin verificar]**: pendiente para el spike S8 de la arquitectura |
+| Lector de pantalla real (NVDA, Narrador) y `axe` | | `axe`, con 0 violaciones en las páginas de S8 [medido en S8]; en estas maquetas no se ha pasado. NVDA y Narrador, **[sin verificar]** |
 
 ---
 

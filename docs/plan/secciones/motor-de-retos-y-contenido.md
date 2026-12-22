@@ -230,7 +230,7 @@ código (un archivo Rust termina en salto de línea).
 
 | Regla | Valor | Qué hace el validador |
 |---|---|---|
-| Columnas por línea | Aviso a partir de 60; error a partir de 72 | Cuenta caracteres, no bytes |
+| Columnas por línea | Aviso a partir de 61; error a partir de 73 [usuario rev. 1.7] | Cuenta caracteres, no bytes |
 | Líneas | Según el capítulo (temario §1.6): 8, 15, 25, 35; cajas del distrito 60 | Error si se pasa |
 | Identificadores | ASCII, `snake_case` para variables y funciones (sin tildes ni eñes) | Error con la lista de identificadores culpables |
 | Tabuladores | Prohibidos | Error |
@@ -1938,7 +1938,7 @@ Aquí va el formato; las operaciones, el comprobador y el dibujo, en la
 | `resultado` | tabla `{ tipo, errores, salida }` | sí | `tipo` = `compila`, `no_compila` o `panico`; debe coincidir con `rustc` **y** con el comprobador (triple coherencia) |
 | `simplificado` | `TextoEnLinea` | no | Si existe, la lámina lleva el sello «Simplificado» con este texto |
 | `sonda` | `Codigo` | no | Programa gemelo que imprime el orden real de liberación (4.8) |
-| `lineas_sin_paso` | lista de `Linea` | no | Líneas con código que el guion salta a propósito; cada una con su motivo en `motivo_saltos` |
+| `lineas_sin_paso` | lista de `{ linea, motivo }` | no | Líneas con código que el guion salta a propósito, cada una con su motivo. Una línea sin paso no puede nombrar una variable que guarde un pase: saltarla acortaría su vida y escondería un choque [S3] |
 | `[[paso]]` | tablas | sí | `linea`, `ops` (lista de operaciones), `narracion` (`TextoEnLinea` ≤ 220); opcionales `ferro` (id de un nodo) e `hipotesis` (4.8) |
 
 ### 1.17 Fichas del Escribano (`errores-rustc.toml`)
@@ -2081,7 +2081,8 @@ que no necesita para pintar).
 | **Compilado** (`Reto`) | `nucleo` (también en WASM) | Lo que viaja en el JSON por distrito: el tipo como `enum` con datos, marcadores resueltos en posiciones, resultados precalculados, fichas traducidas |
 | **Vista** (`VistaReto`) | Frontera con TypeScript | Lo que pinta la interfaz: enunciado, código con huecos, opciones barajadas. **Sin** aceptadas y sin tabla de resultados |
 
-Esquema (no compilado; los nombres se fijan en el spike S5):
+Esquema (no compilado). En S5, `RetoFuente` quedó en `xtask` y en `nucleo` van solo los tipos
+compilados, para que el WASM no cargue con `toml` ni `schemars`:
 
 ```rust
 // crates/nucleo/src/contenido/reto.rs (esquema)
@@ -2138,7 +2139,9 @@ del contenido sí viaja con sus soluciones, como ya aceptó la arquitectura (§2
 **JSON Schema:** `cargo xtask esquema` lo genera con `schemars` desde `RetoFuente`. Como cada
 tipo es una tabla opcional, el esquema derivado no sabe que `tipo = "hueco"` exige `[hueco]`;
 `xtask` añade un `allOf` con una cláusula `if`/`then` por tipo para que VS Code lo marque al
-escribir. **[spike S5: comprobar que Even Better TOML respeta `if`/`then`]**
+escribir. El esquema tiene que ser del **borrador 7**, el que mejor entiende Taplo (`schemars` 1.x genera
+el 2020-12 si no se le dice otra cosa), y sin los `null` de los `Option`, que en TOML no existen
+[verificado en S5].
 
 ### 1.20 Lo que se genera: un JSON por distrito
 
@@ -2646,10 +2649,12 @@ añade una prueba que lo cace».
 
 ### 3.6 Instantáneas
 
-Por cada reto se guarda en `contenido/instantaneas/<distrito>/<id>.json` lo que pasó de verdad.
+Por cada reto se guarda en `contenido/instantaneas/<distrito>/<id>.snap` lo que pasó de verdad.
 Es un archivo generado pero **versionado**: su *diff* es lo que se revisa cuando algo cambia. Se
 gestionan con `insta` (arquitectura §3.1) usando una ruta de instantáneas propia, de modo que
-`cargo insta review` sirve para aceptarlas una a una **[spike S5]**.
+`cargo insta review`, lanzado desde la raíz del repositorio, sirve para aceptarlas una a una; todas, con
+`--aceptar` o `INSTA_UPDATE=always` [verificado en S5]. `insta` antepone una cabecera YAML, y S5 dejó
+fuera la `huella` y las notas `help:` estructuradas del ejemplo: van en el texto de `rustc`.
 
 Ejemplo (recortado; el diagnóstico y las líneas son los reales de R05.52 **[verificado]**):
 
@@ -2815,7 +2820,7 @@ pub struct Escena {
     pub terminal: Vec<String>,      // lo impreso hasta ahora (solo si el programa compila)
     pub modo: Modo,                 // Ejecucion | Revision (no compila: lo lee el Escribano)
     pub cambios: Vec<Cambio>,       // qué cambió en este paso (halo y narración automática)
-    pub conflicto: Option<ErrorPrestamo>,
+    pub conflicto: Option<ErrorPrestamo>, // `aplicar` devuelve un `Fallo` con el error y la escena (S3)
 }
 pub struct Bandeja { pub id: Id, pub funcion: String, pub ambitos: Vec<Ambito> }
 pub struct Ambito { pub id: Id, pub linea_apertura: u16, pub casilleros: Vec<Casillero> }
@@ -2955,7 +2960,7 @@ creativa §4.3: código en 7 columnas, lámina en 5).
 | Bandejas | Se apilan desde abajo: la de la función actual queda arriba, como en la dirección creativa (§6.2) |
 | Ámbitos interiores | Recuadro discontinuo dentro de la bandeja, rotulado «bloque de la línea 3» |
 | Casilleros | Alto 48; en orden de declaración; un casillero movido o tapado **no se quita** hasta que se cierra su bloque (así nada salta de sitio) |
-| Taquillas | Rejilla de 3 por fila en la consigna, en orden de creación, numeradas desde 08. Una taquilla vaciada se queda como contorno punteado hasta el final del guion |
+| Taquillas | Rejilla de hasta 3 por fila, si caben: a 480 de ancho, un tercio son 4 letras, y un texto largo sigue en la fila siguiente de la cinta. La consigna no se mueve entre pasos: se reserva el alto mayor de todos [S3]. En orden de creación, numeradas desde 08. Una taquilla vaciada se queda como contorno punteado hasta el final del guion |
 | Contenido de un texto | Una casilla por carácter; las letras de 2 bytes ocupan casilla doble (cinta de teletipo) |
 | Contenido de un estante | Una casilla por elemento y huecos libres hasta la capacidad |
 | Llave → taquilla | Curva de Bézier desde la llave del casillero hasta el borde de la taquilla |
@@ -3017,7 +3022,7 @@ desliza de un casillero a otro.
 | 2 | Lo que imprime la terminal de la lámina es lo que imprime el programa | Las `imprimir` del guion, juntas, deben ser la salida real (nativa y en WASM) |
 | 3 | El orden de liberación es el real | **Sonda**: un programa gemelo con un tipo que imprime al vaciarse. CI exige que el orden de sus líneas `vaciada: ...` sea el de los vaciados de la lámina. Ejemplo en 4.10 (G05-clonar) **[verificado]** |
 | 4 | Las capacidades dibujadas son las reales | Solo con sonda que las imprima (4.3) |
-| 5 | Ninguna línea con código se salta sin motivo | Cobertura: cada línea no vacía, que no sea solo `}` ni un comentario, tiene un paso o está en `lineas_sin_paso` con su motivo |
+| 5 | Ninguna línea con código se salta sin motivo | Cobertura: cada línea no vacía, que no sea solo `}` ni un comentario, tiene un paso o está en `lineas_sin_paso` con su motivo, y ninguna línea sin paso nombra una variable que guarde un pase [S3] |
 | 6 | Mover y copiar no se confunden | `mover` sobre un tipo `Copy` o `copiar` sobre uno que no lo es son errores de validación |
 | 7 | Compilar y ejecutar no se mezclan | Un guion `no_compila` no puede tener `imprimir` ni `panico`; se dibuja en modo revisión |
 | 8 | Lo hipotético se ve hipotético | `hipotesis` y pasos posteriores al error van en discontinuo o en gris, rotulados |
@@ -3062,7 +3067,7 @@ con transiciones CSS):
 ```svelte
 <!-- app/src/lib/visual/Escenario.svelte (esquema) -->
 <script lang="ts">
-  import type { PasoGuion } from '$lib/nucleo/generado/tipos';
+  import type { PasoGuion } from '#lib/nucleo/generado/tipos';
   import Definiciones from './Definiciones.svelte';
   import Pieza from './piel/herrumbre/Pieza.svelte';
   import Conector from './piel/herrumbre/Conector.svelte';
@@ -3570,8 +3575,13 @@ fn main() {
 }
 '''
 resultado = { tipo = "no_compila", errores = [{ codigo = "E0106", linea = 1 }] }
-lineas_sin_paso = [2, 3, 6, 7, 8]
-motivo_saltos = "El Escribano para en la firma: no llega a leer los cuerpos."
+lineas_sin_paso = [
+    { linea = 2, motivo = "El Escribano para en la firma: no llega a leer los cuerpos." },
+    { linea = 3, motivo = "Igual que la línea 2." },
+    { linea = 6, motivo = "Igual que la línea 2." },
+    { linea = 7, motivo = "Igual que la línea 2." },
+    { linea = 8, motivo = "Igual que la línea 2." },
+]
 
 [[paso]]
 linea = 1
@@ -3703,19 +3713,19 @@ taller no enseña esas líneas (el jugador no las ve). Enseña: «Las pruebas es
 `fn anadir_herramienta(mochila: &mut String, herramienta: &str)`. La tuya es distinta. El
 Escribano dice: expected `String`, found `&mut String`.» La firma sale del campo `firmas`.
 
-En `wasm32-wasip1` el mecanismo es el mismo; queda por confirmar en el spike S2 que el mensaje
-de pánico llega entero a la salida de error antes de la trampa **[spike S2]**.
+En `wasm32-wasip1` el mecanismo es el mismo, y el mensaje de pánico llega entero a la salida de error
+antes de la trampa [verificado en S2 y S10].
 
 **Retos de forma `programa`** (el jugador escribe `main`): no hay arnés. Cada prueba ejecuta el
 módulo con su `entrada` y sus `argumentos` y compara la salida con las reglas de 2.2; el fallo
 enseña las dos salidas una al lado de la otra.
 
-**Retos que piden escribir pruebas** (La Maqueta): el jugador escribe funciones `#[test]`. Se
-compila con `--test` y cada prueba se ejecuta en su propia instancia con `--exact nombre`, porque
-un pánico aborta toda la instancia en `wasm32-wasip1`. Para la caja del distrito `J15` (en el temario,
+**Retos que piden escribir pruebas** (La Maqueta): el jugador escribe funciones `#[test]`. No se usa
+libtest: el taller compila con `--cfg test` y un arnés propio, sin mover ninguna línea, y ejecuta cada
+prueba en su propia instancia, porque un pánico aborta toda la instancia en `wasm32-wasip1` [verificado
+en S10] (plan maestro, 6.10.4). Para la caja del distrito `J15` (en el temario,
 el jefe «Los impostores»; en el canon, «Las chapuzas del Palanca», c.1), el taller compila las pruebas del jugador contra la implementación buena (deben pasar) y
-contra cada impostor (alguna debe fallar) **[spike S2: libtest en `wasm32-wasip1` con
-`--exact`]**.
+contra cada impostor (alguna debe fallar).
 
 ### 5.4 Compilación y ejecución
 
@@ -3863,7 +3873,7 @@ falla aunque el código esté a medio escribir; `syn` se usa solo para comprobac
 | Atributos `#[path]`, `#[link]`, `#[link_name]`, `#[link_section]`, `#[export_name]`, `#[no_mangle]`, `#[global_allocator]` | Cargan archivos o tocan el enlazado | Ninguna |
 | `mod nombre;` sin cuerpo | Buscaría un archivo en disco | Se admite si `nombre.rs` es uno de los archivos del reto o del jugador (K82) |
 | Atributos internos `#![...]` | `recursion_limit`, `no_std`, `crate_type`... | `#![allow(...)]` |
-| Más de 16 KB o más de 400 líneas | Límite de la arquitectura | — |
+| Más de 16 KB o más de 400 líneas (en T14, contando solo el código [usuario rev. 1.7]) | Límite de la arquitectura | — |
 
 Todo lo demás lo para el *sandbox*: aunque algo se colara, `rustc` corre con el entorno vacío y
 la carpeta temporal como directorio de trabajo, y el programa corre en wasmtime sin carpetas, sin
@@ -3936,7 +3946,7 @@ a `contenido/AUTORIA.md` cuando se implemente.
 | Regla | Valor o ejemplo |
 |---|---|
 | Líneas por reto (temario §1.6) | Distritos 0 a 2: 8. Distritos 3 a 6: 15. Distritos 7 a 11: 25. Distritos 12 a 15: 35. Cajas del distrito: 60 |
-| Columnas | Aviso a partir de 60, error a partir de 72 (desviación 9.6) |
+| Columnas | Aviso a partir de 61, error a partir de 73 (desviación 9.6) |
 | Un solo concepto nuevo por reto | Si un reto de préstamos necesita un `struct`, el `struct` es mínimo y ya conocido |
 | Identificadores | En español, sin tildes ni eñes, `snake_case`: `botin`, `anadir_herramienta`, `cajon` |
 | Textos | Con tildes y eñes cuando el reto trata de texto (a partir del Archivo Municipal). **En las láminas de memoria anteriores a la Sala de recortes (*slices*), los `String` van sin tildes**, para que los bytes de la chapa coincidan con las letras que se ven |
@@ -4151,8 +4161,9 @@ R05.52 «Guardar sin perder el botín» (arreglar, N3, El Puerto)
 
 ### 7.2 VS Code
 
-- **Esquema:** `.taplo.toml` asocia `contenido/**/retos/*.toml` con `reto.schema.json`,
-  `guiones/*.toml` con `guion.schema.json`, y así cada tipo de archivo. Even Better TOML
+- **Esquema:** cada TOML empieza por su directiva, `#:schema ../../../esquema/reto.schema.json`, y la
+  validación la exige. Las reglas de `.taplo.toml` no funcionan en Windows (Taplo 0.10 no reconoce sus
+  rutas) y quedan para Linux y macOS, sin probar [verificado en S5]. Even Better TOML
   autocompleta los campos y subraya los que faltan o sobran (arquitectura §3.3).
 - **Fragmentos:** `.vscode/revientacajas.code-snippets` con un fragmento por tipo de reto
   (`reto-compila`, `reto-hueco`...) y por operación de guion (`op-prestar`...).
@@ -4392,7 +4403,7 @@ otras secciones.
 | 9.3 | Temario D6 y en todo el texto | El compilador es «el Perito» | **El Escribano** | Lo fija la dirección creativa (§2.6); el temario ya prevé la sustitución sin cambiar la mecánica (su nota de coordinación en §0) y su texto actual ya usa «Escribano». **Cerrada** (K01): «informe del Perito» pasa a «ficha del Escribano» y el tipo T11 a `leer_ficha` (K19) |
 | 9.4 | Temario §4.2 | Pistas: estetoscopio, linterna, ganzúa (+ silenciador) | Estetoscopio, **rayos X** y **chuleta** (+ silenciador): rayos X localiza como la linterna y abre la lámina; la chuleta da un caso parecido, no igual. **Ninguna pista descarta opciones** (K31) y la chuleta no tiene remate (K32) | Nombres de la dirección creativa (§2.6 y §9.4). El efecto en el dominio del temario (§6.2) se aplica por peldaño, no por nombre: acertar tras el primero (estetoscopio) mantiene la caja de Leitner; tras el segundo o el tercero, la baja una. **Aceptada** con los nombres del canon (K02); el silenciador es el de sistemas (K30) y la linterna queda solo para la inspectora Montero |
 | 9.5 | Arquitectura §4.8 y temario §3.3 | `&mut` con icono de lápiz | **Llave inglesa** y contorno doble; `&` con ojo y contorno discontinuo | Lo fija la dirección creativa (§4.1.5 y §6.2). **Aceptada** (K72) |
-| 9.6 | Arquitectura §4.6 | Líneas de código ≤ 60 columnas | Aviso a partir de 60, error a partir de 72 | Las cajas del distrito verificadas del temario tienen firmas de 64 columnas (`fn anadir_herramienta(mochila: &mut String, herramienta: &str) {`); en móvil, 60 tampoco caben, así que la ventanilla de código necesita desplazamiento horizontal o «Ajustar líneas» de todas formas. **Aceptada** (canon d.17) |
+| 9.6 | Arquitectura §4.6 | Líneas de código ≤ 60 columnas | Aviso a partir de 61, error a partir de 73 [usuario rev. 1.7] | Las cajas del distrito verificadas del temario tienen firmas de 64 columnas (`fn anadir_herramienta(mochila: &mut String, herramienta: &str) {`); en móvil, 60 tampoco caben, así que la ventanilla de código necesita desplazamiento horizontal o «Ajustar líneas» de todas formas. **Aceptada** (canon d.17) |
 | 9.7 | Arquitectura §4.8 | `Prestar { de, a, exclusivo: bool }` y 11 operaciones | En TOML `tipo = "visita"` u `"obra"`; 17 operaciones (4.3) | Se lee mejor con la metáfora; las operaciones nuevas las piden los guiones de 4.10 (E0597 necesita `let x;` y bloques; E0106 necesita firmas) |
 | 9.8 | Temario T04 | Respuesta de hueco desconocida = fallo para el repaso | **Intento neutro**: sin piloto ni botín perdido, y el siguiente acierto cuenta como `ConPistas(3)` | Una respuesta que la web no puede compilar puede ser válida: contarla como fallo castigaría a quien sabe más de lo previsto. Ver las respuestas válidas sí debe pesar, de ahí `ConPistas(3)`. **Aceptada** (K41) |
 | 9.9 | Arquitectura §4.6 | CI ejecuta la salida «en el mismo *sandbox* del taller» | Se ejecuta **en nativo y en WASM** y se exige que coincidan | Detecta los retos que dependen del ancho de puntero (3.5) |
