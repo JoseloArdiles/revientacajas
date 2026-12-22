@@ -10,6 +10,7 @@ import urlWasm from './generado/nucleo_bg.wasm?url';
 
 export type {
 	Accion,
+	CajaEnJuego,
 	ClaseFicha,
 	Conector,
 	Disposicion,
@@ -22,8 +23,11 @@ export type {
 	Pieza,
 	Respuesta,
 	Resultado,
+	VistaCaja,
+	VistaCerradura,
 	VistaPartida,
-	VistaReto
+	VistaReto,
+	VistaRueda
 } from './generado/nucleo.js';
 export { Motor };
 
@@ -32,7 +36,13 @@ let cargado: Promise<void> | undefined;
 /** Carga el WASM una sola vez y devuelve un motor con una partida nueva. */
 export async function cargarMotor(): Promise<{ motor: Motor; version: string }> {
 	await cargarWasm();
-	return { motor: new Motor(undefined), version: version_nucleo() };
+	return { motor: new Motor(undefined, undefined, semillaNueva()), version: version_nucleo() };
+}
+
+/** 64 bits al azar para una partida nueva. Todo el azar del juego sale de este número. */
+function semillaNueva(): bigint {
+	const [semilla = 0n] = crypto.getRandomValues(new BigUint64Array(1));
+	return semilla;
 }
 
 /** Carga el WASM una sola vez (sin crear partida). */

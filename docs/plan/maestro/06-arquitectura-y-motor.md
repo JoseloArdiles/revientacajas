@@ -565,10 +565,16 @@ pub struct Motor { partida: nucleo::Partida, catalogo: nucleo::Catalogo }
 
 #[wasm_bindgen]
 impl Motor {
-    /// Partida nueva o cargada. La semilla llega de `crypto.getRandomValues`.
+    /// Partida nueva o cargada. El catálogo entra aquí porque una partida guardada se comprueba
+    /// contra él. La semilla llega de `crypto.getRandomValues` y solo cuenta para las nuevas.
     #[wasm_bindgen(constructor)]
-    pub fn new(guardado: Option<String>, semilla: u64) -> Result<Motor, JsError>;
+    pub fn new(
+        catalogo: Option<String>,      // sin él, el de ejemplo, hasta que llegue el del prólogo
+        guardada: Option<String>,
+        semilla: u64,
+    ) -> Result<Motor, JsError>;
 
+    // Con el contenido por distritos (NR02):
     /// Índice: distritos, cajas, conceptos, insignias, glosario, Libro (sin retos).
     pub fn cargar_indice(&mut self, json: &str) -> Result<(), JsError>;
     /// Retos, guiones y fichas de un distrito (se descarga al entrar en él).
@@ -594,6 +600,7 @@ pub enum Accion {
     EmpezarCaja { parada: u8, caja: CajaId },
     Responder { reto: RetoId, respuesta: Respuesta, seguridad: Option<Seguridad>, tiempo_ms: u32 },
     NoLoSe { reto: RetoId },
+    ProbarCombinacion { caja: CajaId, combinacion: String },    // la taquilla de la estación
     ResponderPorque { reto: RetoId, razon: u8 },
     PedirPista { reto: RetoId },               // siempre la siguiente: estetoscopio, rayos X, chuleta
     PonerSilenciador { caja: CajaId },
@@ -602,23 +609,27 @@ pub enum Accion {
     RegistrarTaller { reto: RetoId, informe: InformeTaller },   // solo escritorio
     EmpezarRepaso { filtro: FiltroRepaso },    // Todo | Parada(u8) | Llave(ConceptoId)
     Comprar { cosmetico: CosmeticoId },
-    CambiarAjusteDeJuego(AjusteDeJuego),
-    RegistrarLectura(Lectura),                 // ficha leída, lámina recorrida, Libro abierto...
+    CambiarPerfil { perfil: Perfil },
+    CambiarAjusteDeJuego { ajuste: AjusteDeJuego },
+    RegistrarLectura { lectura: Lectura },     // ficha leída, lámina recorrida, Libro abierto...
 }
 
 #[derive(Serialize, Deserialize, Tsify)]
 #[serde(tag = "tipo")]
 pub enum Evento {
     ExplicacionLista { reto: RetoId, explicacion: Explicacion },  // SIEMPRE, aciertes o falles
-    RuedaAlineada { rueda: u8, total: u8 },
-    PilotoEncendido { pilotos: u8 },
+    RuedaAlineada { rueda: u8, alineadas: u8, total: u8 },        // cuál, cuántas van y de cuántas
+    PilotoEncendido { pilotos: u8 },                              // con los 3 encendidos, ya no llega
     AlarmaGeneral { bolsa_perdida: u32 },
-    RuedaEnEspera { rueda: u8, vuelve_tras: u8 },
+    RuedaEnEspera { rueda: u8, vuelve_tras: u8 },                 // no llega si vuelve en el momento
     PreguntaPorque { reto: RetoId, razones: Vec<String> },
     RefuerzoOfrecido { concepto: ConceptoId },                    // el refuerzo de Reme
     BolsaCobrada { monedas: u32, prima: u32 },
     CajaAbierta { caja: CajaId },                                 // apertura corta
-    CajaDistritoAbierta { parada: u8, botin_total: u32 },         // la apertura completa
+    CajaDistritoAbierta { parada: u8, botin_total: u32 },         // la apertura completa; el botín, con NR06
+    CombinacionProbada { intento: Intento, quedan: u8 },          // la taquilla: una pista por cifra
+    CombinacionRechazada { motivo: String },                      // faltan cifras...: no gasta intento
+    AlarmaClasica { combinacion: Vec<u8> },                       // se acabaron los intentos de la taquilla
     PestilloRetirado { parada: u8, dorado: bool },
     LlaveCambia { concepto: ConceptoId, talla: Talla, oxido: Oxido },
     LogroDesbloqueado { logro: LogroId },                         // «insignia» en la interfaz
@@ -628,7 +639,10 @@ pub enum Evento {
 ```
 
 Los nombres siguen el canon: `CajaDistritoAbierta` y no `BovedaAbierta` (K73); `PonerSilenciador`
-y no «montar» (K55); el refuerzo es de Reme (K07). En TypeScript, una envoltura de unas decenas de
+y no «montar» (K55); el refuerzo es de Reme (K07). La taquilla tiene su propia acción,
+`ProbarCombinacion`, porque ahí no hay reto que responder ni explicación que dar. Cada variante lleva
+sus campos **con nombre**: con la etiqueta `tipo`, una variante como `CambiarAjusteDeJuego(AjusteDeJuego)`
+mezclaría en el mismo objeto dos campos `tipo`. En TypeScript, una envoltura de unas decenas de
 líneas carga el WASM en *streaming* y expone `motor`. Si alguien cambia un campo en Rust y olvida
 la interfaz, `svelte-check` falla en CI.
 
@@ -707,27 +721,32 @@ pub const VERSION_PARTIDA: u32 = 1;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Partida {
-    pub version: u32,
-    pub id: String,                                   // "p-3f9a1c2e", sale de la semilla
-    pub perfil: Perfil,                               // alias, trato, silueta, pañuelo, título
-    pub juego: AjustesDeJuego,                        // lo que cambia reglas vive aquí, en Rust
-    pub reloj: Reloj,                                 // día de juego (empieza a las 4:00)
-    pub historia: Historia,                           // paradas, pestillos, escenas vistas
-    pub cajas: BTreeMap<CajaId, EstadoCaja>,          // ruedas, pilotos, bolsa: se guarda tras cada rueda
-    pub retos: BTreeMap<RetoId, HistorialReto>,       // para elegir variantes (no repetir en 14 días)
-    pub conceptos: BTreeMap<ConceptoId, EstadoConcepto>, // el Leitner canónico, por llave
-    pub malentendidos: BTreeMap<MalentendidoId, Malentendido>,
-    pub economia: Economia,
-    pub oficio: Oficio,
-    pub logros: BTreeMap<LogroId, LogroObtenido>,     // con fecha y lugar (K76)
-    pub contadores: Contadores,
-    pub coleccion: Coleccion,                         // cosméticos, sellos, obras de Herrumbre
-    pub diario: Vec<EntradaDiario>,
-    pub taller: Taller,
-    pub huerfanos: BTreeMap<String, serde_json::Value>, // contenido que ya no existe
-    pub rng: u64,                                     // estado del generador determinista
+    version: u32,
+    id: String,                                       // "p-3f9a1c2e", sale de la semilla
+    perfil: Perfil,                                   // alias, trato, silueta, pañuelo, título
+    juego: AjustesDeJuego,                            // lo que cambia reglas vive aquí, en Rust
+    reloj: Reloj,                                     // día de juego (empieza a las 4:00)
+    historia: Historia,                               // paradas, pestillos, escenas vistas
+    cajas: BTreeMap<CajaId, EstadoCaja>,              // ruedas, pilotos, bolsa: se guarda tras cada rueda
+    caja_en_juego: Option<CajaId>,                    // la que hay delante: al volver, se sigue en ella
+    retos: BTreeMap<RetoId, HistorialReto>,           // para elegir variantes (no repetir en 14 días)
+    conceptos: BTreeMap<ConceptoId, EstadoConcepto>,  // el Leitner canónico, por llave
+    malentendidos: BTreeMap<MalentendidoId, Malentendido>,
+    economia: Economia,
+    oficio: Oficio,
+    logros: BTreeMap<LogroId, LogroObtenido>,         // con fecha y lugar (K76)
+    contadores: Contadores,
+    coleccion: Coleccion,                             // cosméticos, sellos, obras de Herrumbre
+    diario: Vec<EntradaDiario>,
+    taller: Taller,
+    huerfanos: BTreeMap<String, serde_json::Value>,   // contenido que ya no existe
+    rng: u64,                                         // estado del generador determinista
 }
 ```
+
+Los campos son **privados**: así el compilador garantiza que solo `despachar` cambia la partida (6.5.3).
+Fuera de Rust, la partida es un **texto opaco**: se guarda y se devuelve tal cual, sin pasarla por
+`JSON.parse`. `rng` usa los 64 bits, y un número de JavaScript solo guarda enteros exactos hasta 2^53.
 
 **Migraciones.** Si cambia el formato, sube `version` y se añade una función pura
 `Value -> Value` con su prueba y con partidas reales de la versión anterior guardadas en
@@ -6243,7 +6262,7 @@ La CI falla si se superan (`cargo xtask presupuesto` y `size-limit`). Son los de
 | Recurso | Cuándo se carga | Presupuesto (brotli) |
 |---|---|---|
 | Interfaz inicial (Svelte, rutas, tema) | Al abrir | ≤ 100 KB |
-| `nucleo_web_bg.wasm` (incluye el *lexer* de `rustc` y `memoria`) | Durante la portada (precarga) | ≤ 200 KB (hoy, 116,6; 132,4 con la superficie completa [medido en S3]) |
+| `nucleo_web_bg.wasm` (incluye el *lexer* de `rustc` y `memoria`) | Durante la portada (precarga) | ≤ 200 KB (hoy, 160,1; 171,8 con la superficie completa [medido en NR03]. Eran 116,6 y 132,4 en S3: lo que crece es sobre todo leer el catálogo y la partida guardada. Unos 31 KB son los nombres de las funciones, que solo sirven para depurar) |
 | Fuentes al abrir: Archivo y Besley (subconjunto latino; `woff2`, que ya viene comprimido) | Al abrir | ≤ 90 KB (82,8 sin cursivas [medido en S11]) |
 | Fuentes diferidas: Recursive / Atkinson | Al mostrar el primer código / al activar la lectura fácil | ≤ 40 KB (39,0 recortada, 5.4.3 [medido en S11]) / ≤ 30 KB |
 | Fuente diferida: notas a lápiz (Recursive, `t-lapiz`) [usuario rev. 1.7] | Con la primera lámina que tenga notas | ≤ 25 KB [propuesta] (unos 22 [medido en S11]) |
@@ -6434,8 +6453,8 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 2. **Cerrado** en S2 y S10: el mensaje de pánico llega entero a la salida de error antes de la trampa en
    WASM. Ya no hace falta que libtest funcione en `wasm32-wasip1`: el taller usa su propio arnés
    para las pruebas del jugador, porque libtest ignora ahí las pruebas `should_panic` (6.10.4).
-3. **Cerrado** en S1 y S3: `ra-ap-rustc_lexer` cabe en los 200 KB del WASM; con el motor de láminas son
-   116,6 KB, y 132,4 con la superficie completa (6.12.1).
+3. **Cerrado** en S1 y S3: `ra-ap-rustc_lexer` cabe en los 200 KB del WASM; con el motor de láminas eran
+   116,6 KB, y con la partida y `despachar` son 160,1 (6.12.1).
 4. **Cerrado** en S5, salvo verlo en VS Code: Taplo, el motor de Even Better TOML, respeta las cláusulas
    `if`/`then` del esquema, y `insta` acepta una ruta propia de instantáneas.
 5. **Cerrado** en S5: la forma interna del campo `[porque]` de los retos de elegir (informe, S5). El

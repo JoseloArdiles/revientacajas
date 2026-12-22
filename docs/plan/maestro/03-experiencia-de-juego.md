@@ -1357,7 +1357,8 @@ y [algoritmo canónico](plan/canon.md#d8-dominio-repaso-espaciado-y-óxido-algor
   original se juega en línea en `revientacajas-terminal.joseardiles.online` desde el MVP, y la web
   lo enlaza con «Jugar al modo clásico (terminal)» [usuario U05]. La **taquilla de la
   estación** es la primera caja del prólogo: el juego de adivinar del capítulo 2 del Libro con
-  interfaz nueva. La **máquina del Tuerto** reproduce una noche con las reglas originales (5 cajas,
+  interfaz nueva. Tiene 3 cifras distintas y 6 intentos, como la hucha del terminal; si se acaban,
+  enseña la combinación y pone otra, sin que se pierda nada [propuesta]. La **máquina del Tuerto** reproduce una noche con las reglas originales (5 cajas,
   60 monedas, estetoscopio a 40, silenciador a 30, 2 alarmas y te pillan) con su propio monedero,
   que no pasa al juego. En el Banco Central escribirás la cerradura de esta máquina.
 - **Noches libres.** Tras el epílogo, la portada ofrece repaso, golpe del día, práctica,

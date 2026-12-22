@@ -1,5 +1,6 @@
 <script lang="ts">
-	// Esqueleto del spike S1: un reto «¿Compila?» pintado desde el núcleo en Rust.
+	// Portada provisional: la caja de ejemplo del núcleo, con dos retos «¿Compila?». Las pantallas del
+	// prólogo (P01, P08...) la sustituirán en H1a.
 	import { onMount } from 'svelte';
 	import {
 		cargarMotor,
@@ -18,6 +19,11 @@
 	let eventos = $state<Evento[]>([]);
 	let error = $state('');
 
+	// La portada solo sabe pintar cajas con ruedas; la taquilla tendrá su propia pantalla.
+	const cerradura = $derived.by(() => {
+		const actual = vista?.en_juego?.cerradura;
+		return actual?.tipo === 'Ruedas' ? actual : undefined;
+	});
 	const explicacion = $derived(
 		eventos.find((e) => e.tipo === 'ExplicacionLista')
 	);
@@ -27,7 +33,7 @@
 			const cargado = await cargarMotor();
 			motor = cargado.motor;
 			version = cargado.version;
-			vista = motor.vista();
+			empezarCaja();
 			// Marca para medir el arranque (criterios del spike S1).
 			performance.mark('nucleo-listo');
 			await avisarListo(version);
@@ -36,16 +42,26 @@
 		}
 	});
 
+	function empezarCaja() {
+		const primera = motor?.vista().cajas[0];
+		if (!motor || !primera) return;
+		const { id: caja, parada } = primera;
+		eventos = [];
+		elegida = undefined;
+		vista = motor.despachar({ tipo: 'EmpezarCaja', parada, caja }, minutosAhora()).vista;
+	}
+
 	function responder(accion: 'probar' | 'no-lo-se') {
-		if (!motor || !vista?.reto) return;
+		const reto = cerradura?.reto;
+		if (!motor || !reto) return;
 		try {
 			const resultado =
 				accion === 'probar' && elegida
 					? motor.despachar(
-							{ tipo: 'Responder', reto: vista.reto.id, respuesta: elegida, tiempo_ms: 0 },
+							{ tipo: 'Responder', reto: reto.id, respuesta: elegida, tiempo_ms: 0 },
 							minutosAhora()
 						)
-					: motor.despachar({ tipo: 'NoLoSe', reto: vista.reto.id }, minutosAhora());
+					: motor.despachar({ tipo: 'NoLoSe', reto: reto.id }, minutosAhora());
 			eventos = resultado.eventos;
 		} catch (e) {
 			error = String(e);
@@ -83,18 +99,26 @@
 
 	{#if error}
 		<p class="error" role="alert">{error}</p>
-	{:else if !vista?.reto}
+	{:else if !cerradura}
 		<p>Cargando el núcleo…</p>
+	{:else if !cerradura.reto}
+		<section aria-labelledby="titulo-abierta">
+			<h2 id="titulo-abierta">Caja abierta</h2>
+			<p>Has alineado las {cerradura.alineadas} ruedas.</p>
+			<button type="button" class="boton boton--principal" onclick={empezarCaja}
+				>Empezar otra vez</button
+			>
+		</section>
 	{:else}
 		<section aria-labelledby="titulo-reto">
 			<p class="contador">
-				Rueda {vista.rueda} de {vista.total_ruedas} · alineadas: {vista.ruedas_alineadas} · pilotos:
-				{vista.pilotos}
+				Rueda {cerradura.rueda} de {cerradura.ruedas.length} · alineadas: {cerradura.alineadas} · pilotos:
+				{cerradura.pilotos}
 			</p>
-			<h2 id="titulo-reto">{vista.reto.titulo}</h2>
-			<p>{vista.reto.enunciado}</p>
+			<h2 id="titulo-reto">{cerradura.reto.titulo}</h2>
+			<p>{cerradura.reto.enunciado}</p>
 			<pre class="codigo"><code
-					>{#each vista.reto.fichas as ficha, i (i)}<span class={ficha.clase}>{ficha.texto}</span
+					>{#each cerradura.reto.fichas as ficha, i (i)}<span class={ficha.clase}>{ficha.texto}</span
 						>{/each}</code
 				></pre>
 

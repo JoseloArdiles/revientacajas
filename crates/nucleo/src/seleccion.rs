@@ -1,0 +1,122 @@
+//! Qué variante de una ranura sale esta vez (plan maestro 3.3.1; sistemas §4.6).
+
+use std::collections::BTreeMap;
+
+use serde::{Deserialize, Serialize};
+
+use crate::azar::Azar;
+use crate::contenido::{Ranura, RetoId};
+
+/// Un reto respondido hace menos días que estos se evita, si hay otro.
+const DIAS_SIN_REPETIR: u32 = 14;
+
+/// Lo que se recuerda de un reto ya respondido.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub(crate) struct HistorialReto {
+    pub veces: u32,
+    pub ultimo_dia: u32,
+}
+
+/// Elige la variante. `vistas` son las que ya han salido en esta rueda, de la más antigua a la más
+/// reciente; la última es la que se acaba de fallar.
+///
+/// El orden de preferencia: nunca la misma pregunta dos veces seguidas (salvo que no haya otra),
+/// mejor una sin ver en esta caja, si no la vista hace más tiempo, y mejor una no respondida en 14
+/// días. Lo que quede empatado lo decide la semilla. Preferir otro **tipo** de reto llega con los
+/// demás tipos (NR04), y los malentendidos y el ajuste automático, con NR08.
+pub(crate) fn elegir_variante(
+    ranura: &Ranura,
+    vistas: &[RetoId],
+    historial: &BTreeMap<RetoId, HistorialReto>,
+    hoy: u32,
+    azar: &mut Azar,
+) -> RetoId {
+    let mut candidatas: Vec<&RetoId> = ranura.variantes.iter().collect();
+    preferir(&mut candidatas, |v| Some(*v) != vistas.last());
+    preferir(&mut candidatas, |v| !vistas.contains(v));
+    // Si todas las que quedan ya han salido, la primera de `vistas` es la menos reciente.
+    let menos_reciente = vistas.iter().find(|v| candidatas.contains(v));
+    preferir(&mut candidatas, |v| Some(*v) == menos_reciente);
+    preferir(&mut candidatas, |v| {
+        historial
+            .get(*v)
+            .is_none_or(|h| hoy.saturating_sub(h.ultimo_dia) >= DIAS_SIN_REPETIR)
+    });
+    (*azar.elegir(&candidatas)).clone()
+}
+
+/// Se queda con las que cumplen, pero solo si hay alguna: así nunca deja la lista vacía.
+fn preferir<T>(candidatas: &mut Vec<T>, cumple: impl Fn(&T) -> bool) {
+    if candidatas.iter().any(&cumple) {
+        candidatas.retain(cumple);
+    }
+}
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+
+    fn ids(nombres: &[&str]) -> Vec<RetoId> {
+        nombres.iter().map(|n| RetoId((*n).into())).collect()
+    }
+
+    /// Las variantes que pueden salir de `{a, b, c}`, probando muchas semillas.
+    fn posibles(vistas: &[&str], respondidas: &[(&str, u32)], hoy: u32) -> Vec<String> {
+        let ranura = Ranura {
+            variantes: ids(&["a", "b", "c"]),
+        };
+        let historial = respondidas
+            .iter()
+            .map(|(id, dia)| {
+                let datos = HistorialReto {
+                    veces: 1,
+                    ultimo_dia: *dia,
+                };
+                (RetoId((*id).into()), datos)
+            })
+            .collect();
+        let mut salen: Vec<String> = (0..60)
+            .map(|semilla| {
+                let mut azar = Azar::desde_semilla(semilla);
+                elegir_variante(&ranura, &ids(vistas), &historial, hoy, &mut azar).0
+            })
+            .collect();
+        salen.sort();
+        salen.dedup();
+        salen
+    }
+
+    #[test]
+    fn al_empezar_puede_salir_cualquiera() {
+        assert_eq!(posibles(&[], &[], 0), ["a", "b", "c"]);
+    }
+
+    #[test]
+    fn tras_un_fallo_sale_otra_sin_ver() {
+        assert_eq!(posibles(&["a"], &[], 0), ["b", "c"]);
+        assert_eq!(posibles(&["a", "b"], &[], 0), ["c"]);
+    }
+
+    #[test]
+    fn si_estan_todas_vistas_sale_la_menos_reciente() {
+        assert_eq!(posibles(&["b", "c", "a"], &[], 0), ["b"]);
+    }
+
+    #[test]
+    fn evita_las_respondidas_hace_menos_de_14_dias() {
+        assert_eq!(posibles(&[], &[("a", 10), ("b", 1)], 15), ["b", "c"]);
+        // Si todas son recientes, no se queda sin ninguna.
+        let todas = [("a", 10), ("b", 11), ("c", 12)];
+        assert_eq!(posibles(&[], &todas, 15), ["a", "b", "c"]);
+    }
+
+    #[test]
+    fn con_una_sola_variante_se_repite() {
+        let ranura = Ranura {
+            variantes: ids(&["a"]),
+        };
+        let mut azar = Azar::desde_semilla(0);
+        let elegida = elegir_variante(&ranura, &ids(&["a"]), &BTreeMap::new(), 0, &mut azar);
+        assert_eq!(elegida.0, "a");
+    }
+}
