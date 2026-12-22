@@ -1,0 +1,62 @@
+# Archivos sensibles de seguridad (plan maestro 6.11.4, «Cadena de suministro»).
+#
+# Falla si la PR cambia alguno sin la etiqueta `seguridad-revisada`, que solo pone el usuario después
+# de leer el resumen en llano del agente revisor. No juzga el cambio: comprueba que alguien lo miró.
+#
+# Va en su propio archivo para que poner o quitar la etiqueta repita solo esta comprobación, que
+# tarda segundos, y no toda la CI. No descarga el código de la PR: solo pide a la API de GitHub la
+# lista de archivos.
+#
+# Lo que no cubre: la etiqueta sigue puesta si después se suben más cambios (hay que quitarla y
+# volver a mirar), y una PR que cambie este mismo archivo se comprueba con su propia versión.
+name: Archivos sensibles
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+
+permissions: {}
+
+concurrency:
+  group: sensibles-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  sensibles:
+    name: Archivos sensibles (etiqueta seguridad-revisada)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read # la lista de archivos de la PR
+    steps:
+      - name: ¿Toca archivos sensibles sin la etiqueta?
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          CAMBIADOS: ${{ github.event.pull_request.changed_files }}
+          REVISADA: ${{ contains(github.event.pull_request.labels.*.name, 'seguridad-revisada') }}
+        run: |
+          # Los límites del taller están repartidos por su código: cuenta todo `src/`. De
+          # tauri.conf.json importa la CSP, pero cambia poco: cuenta el archivo entero.
+          sensibles='^(\.github/(workflows/|dependabot\.yml$)|escritorio/(capabilities/|tauri[^/]*\.conf\.json$)|crates/taller/(src/|Cargo\.toml$)|deploy/|crates/datos-uso/|servicios/datos/|xtask/src/([^/]*_)?datos|contenido/textos/privacidad\.md$)'
+
+          # Una línea por archivo; de los renombrados, también el nombre anterior.
+          gh api --paginate "repos/$REPO/pulls/$PR/files?per_page=100" \
+            --jq '.[] | [.filename, .previous_filename // empty] | @tsv' > archivos.tsv
+          # La API da 3000 archivos como mucho: si falta alguno, no se puede dar por bueno.
+          if [ "$(wc -l < archivos.tsv)" -lt "$CAMBIADOS" ]; then
+            echo "::error::La API no ha dado la lista completa de archivos ($CAMBIADOS cambiados)."
+            exit 1
+          fi
+
+          tocados="$(tr '\t' '\n' < archivos.tsv | sort -u | grep -E "$sensibles" || true)"
+          if [ -z "$tocados" ]; then
+            echo "La PR no toca archivos sensibles."
+          elif [ "$REVISADA" = "true" ]; then
+            printf 'Archivos sensibles, con la etiqueta seguridad-revisada:\n%s\n' "$tocados"
+          else
+            printf 'Archivos sensibles:\n%s\n' "$tocados"
+            echo "::error::La PR toca archivos sensibles y no tiene la etiqueta seguridad-revisada."
+            exit 1
+          fi

@@ -109,7 +109,7 @@ fn casos() -> Vec<(Guion, &'static str)> {
         (
             caso(
                 "G06-visitas",
-                "fn main() {\n    let mut plano = String::from(\"planta baja\");\n    let vistazo_a = &plano;\n    let vistazo_b = &plano;\n    println!(\"{vistazo_a} y {vistazo_b}\");\n    plano.push_str(\", ala norte\");\n    println!(\"{plano}\");\n}\n",
+                "fn main() {\n    let mut plano = String::from(\"planta baja\");\n    let vistazo_a = &plano;\n    let vistazo_b = &plano;\n    println!(\"{vistazo_a} y {vistazo_b}\");\n    plano.push_str(\", patio norte\");\n    println!(\"{plano}\");\n}\n",
                 r#"{ tipo = "compila" }"#,
                 &[
                     (1, ENTRAR),
@@ -131,7 +131,7 @@ fn casos() -> Vec<(Guion, &'static str)> {
                     ),
                     (
                         6,
-                        r#"{ op = "modificar", variable = "plano", nuevo = { texto = "planta baja, ala norte" } }"#,
+                        r#"{ op = "modificar", variable = "plano", nuevo = { texto = "planta baja, patio norte" } }"#,
                     ),
                     (7, r#"{ op = "usar", variable = "plano" }"#),
                     (8, r#"{ op = "cerrar_ambito" }"#),

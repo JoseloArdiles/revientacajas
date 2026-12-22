@@ -102,14 +102,9 @@ for (const { modo, nombre, esquema } of modos) {
 			test(`G05 en el último paso`, async ({ page }) => {
 				await page.goto(`/dev/lamina?guion=G05-mover-string&tema=${modo}&movimiento=ninguno`);
 				await expect(page.getByRole('heading', { level: 2 })).toContainText('Lámina:');
-				// El salto al final, cuando el paso 1 lleva más de 320 ms dibujado. Antes, `Escenario`
-				// lo toma por un avance durante el deslizamiento (`saltar`, plan 6.9.7) y, en el
-				// Chromium de la imagen, el dibujo sale ampliado y fuera de su recuadro, encima de la
-				// página. Es un fallo de la lámina (S3), no de la prueba: ver el informe de S11.
 				await expect(page.locator('svg.escenario[data-paso="1"]')).toBeVisible();
 				await esperarFuentes(page, ['Archivo', 'Besley', 'Recursive']);
 				await esperarQuieta(page);
-				await page.waitForTimeout(400);
 				await page.getByRole('button', { name: 'Hasta el final' }).click();
 				await expect(page.locator('li[aria-current="step"]')).toHaveAttribute('data-linea', '5');
 				await page.mouse.move(0, 0);

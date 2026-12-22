@@ -654,6 +654,9 @@ parejas). La inclinación de verdad (`slnt` −15 a 0) suma unos 12 KB.
    título, el código y la ficha, y así se queda. Pasó en 14 de 15 intentos y nunca esperando 500 ms.
    En Windows salió en una captura de página entera. La prueba espera 400 ms antes de saltar; hay
    que arreglarlo en `Escenario.svelte` (H1) y quitar esa espera.
+   **Arreglado tras H0, y la causa era otra:** no es del Chromium de la imagen. La clase `saltar` del
+   dibujo se llamaba igual que la del enlace «Saltar a…» de `base.css`, que coloca lo que la lleva en
+   (16, −100). Pasaba en cualquier navegador y también con dos pasos rápidos en cualquier momento.
 8. **No se pueden ver la noche y el día a la vez con `color-scheme`.** Un panel con
    `color-scheme: dark` dentro de una página de día sigue con los colores de día: el `light-dark()`
    de los tokens se resuelve en `:root`, donde se declaran. Las maquetas o muestrarios que quieran los

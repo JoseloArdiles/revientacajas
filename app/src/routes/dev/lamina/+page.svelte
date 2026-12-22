@@ -4,7 +4,8 @@
 	// Sirve para la prueba manual con NVDA (docs/plan/spikes/s3-prueba-nvda.md) y para las pruebas
 	// de Playwright (app/test/e2e/lamina.spec.ts). Parámetros de la dirección:
 	// - `?guion=G06-dos-pases-de-obra`: qué guion se abre (por defecto, el primero);
-	// - `?movimiento=reducido` o `ninguno`: el nivel de movimiento del juego (`data-movimiento`);
+	// - `?movimiento=completo`, `reducido` o `ninguno`: el nivel de movimiento (`data-movimiento`);
+	//   sin él, el que ha puesto `tema-inicial.js` (Reducidas si el sistema pide menos movimiento);
 	// - `?tema=dia` o `noche`.
 	import { page } from '$app/state';
 	import Lamina from '#lib/visual/Lamina.svelte';
@@ -20,7 +21,11 @@
 	const elegido = $derived(page.url.searchParams.get('guion') ?? ids[0] ?? '');
 	// Desde 900 px, la lámina ocupa media pantalla; por debajo, todo el ancho (ver `Lamina.svelte`).
 	const ancho = $derived(anchoDeLamina(anchoPx >= 900 ? anchoPx / 2 : anchoPx));
-	let movimiento = $state(page.url.searchParams.get('movimiento') ?? 'completo');
+	let movimiento = $state(
+		page.url.searchParams.get('movimiento') ??
+			document.documentElement.dataset.movimiento ??
+			'completo'
+	);
 	let tema = $state(page.url.searchParams.get('tema') ?? 'noche');
 
 	$effect(() => {
@@ -42,8 +47,7 @@
 
 	$effect(() => {
 		const raiz = document.documentElement;
-		if (movimiento === 'completo') delete raiz.dataset.movimiento;
-		else raiz.dataset.movimiento = movimiento;
+		raiz.dataset.movimiento = movimiento;
 		raiz.dataset.tema = tema;
 	});
 </script>
