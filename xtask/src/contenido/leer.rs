@@ -8,6 +8,7 @@ use std::collections::BTreeSet;
 use std::fs;
 use std::path::{Path, PathBuf};
 
+use memoria::{Guion, Minijuego};
 use regex::Regex;
 use serde::de::DeserializeOwned;
 
@@ -40,15 +41,18 @@ pub struct Distrito {
     pub fuente: DistritoFuente,
     /// Los de `retos/` y los de `caja-distrito/`.
     pub retos: Vec<RetoLeido>,
-    pub guiones: Vec<GuionLeido>,
+    pub guiones: Vec<LaminaLeida<Guion>>,
+    pub minijuegos: Vec<LaminaLeida<Minijuego>>,
 }
 
-/// El guion de una lámina, con la ruta para los mensajes.
+/// Un guion o un minijuego, con lo que hace falta para los mensajes.
 #[derive(Debug, Clone)]
-pub struct GuionLeido {
+pub struct LaminaLeida<T> {
     pub ruta: String,
     pub archivo: String,
-    pub guion: memoria::Guion,
+    /// El texto del TOML tal cual (para buscar comentarios `# lint: permitir`).
+    pub texto: String,
+    pub lamina: T,
 }
 
 /// Un reto leído: su archivo, su texto tal cual y lo que significa.
@@ -77,16 +81,16 @@ impl Contenido {
         self.retos().find(|r| r.fuente.id == id)
     }
 
-    pub fn guiones(&self) -> impl Iterator<Item = &GuionLeido> {
+    pub fn guiones(&self) -> impl Iterator<Item = &LaminaLeida<Guion>> {
         self.distritos.iter().flat_map(|d| d.guiones.iter())
     }
 
-    pub fn guion(&self, id: &str) -> Option<&memoria::Guion> {
-        self.guiones().map(|g| &g.guion).find(|g| g.id == id)
+    pub fn guion(&self, id: &str) -> Option<&Guion> {
+        self.guiones().map(|g| &g.lamina).find(|g| g.id == id)
     }
 }
 
-/// Lee los catálogos, y de cada distrito su `distrito.toml`, sus retos y sus guiones. Los archivos
+/// Lee los catálogos, y de cada distrito su `distrito.toml`, sus retos y sus láminas. Los archivos
 /// que no se pueden leer se apuntan en `problemas` y se saltan; el resto sigue.
 pub fn leer(raiz: &Path, repo: &Path, problemas: &mut Problemas) -> Contenido {
     let mut contenido = Contenido {
@@ -151,7 +155,18 @@ pub fn leer(raiz: &Path, repo: &Path, problemas: &mut Problemas) -> Contenido {
             texto,
             fuente,
             retos,
-            guiones: leer_guiones(&carpeta, repo, problemas),
+            guiones: leer_laminas(
+                &carpeta.join("guiones"),
+                memoria::leer_toml,
+                repo,
+                problemas,
+            ),
+            minijuegos: leer_laminas(
+                &carpeta.join("minijuegos"),
+                memoria::leer_minijuego,
+                repo,
+                problemas,
+            ),
             disco: carpeta,
         });
     }
@@ -236,25 +251,30 @@ fn marcar_pasos(retos: &mut [RetoLeido]) {
     }
 }
 
-/// Los guiones los lee y los valida su propio motor, el *crate* `memoria`: aquí no se repite su
-/// formato. Por eso tampoco tienen esquema ni llevan la directiva `#:schema`.
-fn leer_guiones(distrito: &Path, repo: &Path, problemas: &mut Problemas) -> Vec<GuionLeido> {
-    let mut guiones = Vec::new();
-    for archivo in archivos_toml(&distrito.join("guiones"), repo, problemas) {
+/// Los guiones o los minijuegos de una carpeta. Los lee su propio motor, el *crate* `memoria`.
+fn leer_laminas<T>(
+    carpeta: &Path,
+    leer: fn(&str) -> Result<T, String>,
+    repo: &Path,
+    problemas: &mut Problemas,
+) -> Vec<LaminaLeida<T>> {
+    let mut laminas = Vec::new();
+    for archivo in archivos_toml(carpeta, repo, problemas) {
         let ruta = mostrar(&archivo, repo);
         let Some(texto) = leer_texto(&archivo, repo, problemas) else {
             continue;
         };
-        match memoria::leer_toml(&texto) {
-            Ok(guion) => guiones.push(GuionLeido {
+        match leer(&texto) {
+            Ok(lamina) => laminas.push(LaminaLeida {
                 ruta,
                 archivo: nombre_de(&archivo),
-                guion,
+                texto,
+                lamina,
             }),
             Err(error) => problemas.error(&ruta, "", error),
         }
     }
-    guiones
+    laminas
 }
 
 /// Los `.toml` de una carpeta, por orden de nombre. Si no existe, ninguno.

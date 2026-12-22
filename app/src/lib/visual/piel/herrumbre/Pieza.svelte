@@ -8,13 +8,17 @@
 	// - pase de visita (`&`): contorno discontinuo y ojo;
 	// - pase de obra (`&mut`): contorno doble y llave inglesa;
 	// - movido: trama rayada, sello «Movido» y gancho vacío;
-	// - taquilla vaciada: solo contorno punteado.
-	import type { Nodo } from '#lib/nucleo/motor.ts';
+	// - taquilla vaciada: solo contorno punteado;
+	// - lo que falta (una puerta, un gremio): tarjeta punteada; lo que sale mal, con una ✕.
+	import type { Nodo } from '#lib/nucleo/laminas.ts';
 
 	let { nodo, prefijo }: { nodo: Nodo; prefijo: string } = $props();
 	const p = $derived(nodo.pieza);
 	const w = $derived(nodo.ancho);
 	const h = $derived(nodo.alto);
+	const UNIDADES = { bytes: 'bytes', huecos: 'huecos', perchas: 'perchas' } as const;
+	/** El alto del renglón del nombre: debajo, si es un formulario, van sus campos. */
+	const RENGLON = 48;
 </script>
 
 {#if p.clase === 'zona'}
@@ -45,6 +49,16 @@
 		{#if p.valor !== undefined}
 			<text class="valor" x={w - 12} y="30" text-anchor="end">{p.valor}</text>
 		{/if}
+		{#if p.compuesto}
+			<line class="separa" x1="0" x2={w} y1={RENGLON} y2={RENGLON} />
+		{/if}
+		{#if p.molde}
+			{@const m = p.molde}
+			<text class="tipo" x="12" y={h - 20}>
+				{m.bytes} {m.bytes === 1 ? 'byte' : 'bytes'}{m.tope ? ` · de ${m.tope[0]} a ${m.tope[1]}` : ''}
+			</text>
+			{#if m.bits}<text class="tipo bits" x="12" y={h - 6}>{m.bits}</text>{/if}
+		{/if}
 		{#if sinValor}
 			<text class="tipo" x={w - 12} y="30" text-anchor="end">sin valor</text>
 		{/if}
@@ -63,11 +77,21 @@
 			</g>
 		{/if}
 	</g>
+{:else if p.clase === 'campo'}
+	<g class="campo" class:movido={p.movido}>
+		<rect width={w} height={h} rx="3" fill={p.movido ? `url(#${prefijo}-rayado)` : undefined} />
+		<text class="nombre-campo" x="8" y="18">{p.nombre}</text>
+		{#if p.movido}
+			<text class="entregado" x={w - 8} y="18" text-anchor="end">movido</text>
+		{:else if p.valor !== undefined}
+			<text class="letra" x={w - 8} y="18" text-anchor="end">{p.valor}</text>
+		{/if}
+	</g>
 {:else if p.clase === 'taquilla'}
 	{@const vaciada = p.estado.estado === 'vaciada'}
 	<g class="taquilla" class:vaciada>
 		<rect class="cuerpo" width={w} height={h} rx="3" />
-		<text class="numero" x="6" y="15">{String(p.numero).padStart(2, '0')}</text>
+		<text class="numero" x="6" y="15">{p.numero === 0 ? '?' : String(p.numero).padStart(2, '0')}</text>
 		{#each p.celdas as c, i (i)}
 			<rect class="celda" x={c.x} y={c.y} width={c.ancho} height="22" />
 			<text class="letra" x={c.x + c.ancho / 2} y={c.y + 16} text-anchor="middle">{c.texto}</text>
@@ -76,10 +100,11 @@
 			{#if vaciada}
 				vaciada
 			{:else if p.capacidad !== undefined}
-				{p.ocupado} de {p.capacidad} {p.estante ? 'huecos' : 'bytes'}
+				{p.ocupado} de {p.capacidad} {UNIDADES[p.unidad]}
 			{:else}
-				{p.ocupado} {p.estante ? 'huecos' : 'bytes'} · capacidad: suficiente
+				{p.ocupado} {UNIDADES[p.unidad]} · capacidad: suficiente
 			{/if}
+			{#if p.ocultos > 0}· y {p.ocultos} más{/if}
 		</text>
 	</g>
 {:else if p.clase === 'llave'}
@@ -100,6 +125,29 @@
 			width={w - 10}
 			height={h - 10}
 		/>
+		{#if p.hilo}<text class="hilo" x={w / 2} y="-3" text-anchor="middle">{p.hilo}</text>{/if}
+	</g>
+{:else if p.clase === 'ventanilla'}
+	<rect class="ventanilla {p.tipo}" x="-2" y="-2" width={w + 4} height={h + 4} rx="4" />
+{:else if p.clase === 'rotulo'}
+	<g class="rotulo-esmaltado">
+		<rect width={w} height={h} rx="3" />
+		<text class="letra" x="8" y={h / 2 + 5}>{p.texto}</text>
+	</g>
+{:else if p.clase === 'tarjeta'}
+	<g class="tarjeta {p.estado}">
+		<rect width={w} height={h} rx="5" />
+		{#each p.titulo as renglon, i (i)}
+			<text class="letra" x="8" y={18 + 18 * i}>{renglon}</text>
+		{/each}
+		{#each p.detalle as renglon, i (i)}
+			<text class="pie" x="8" y={17 + 18 * p.titulo.length + 15 * i}>{renglon}</text>
+		{/each}
+		{#if p.estado === 'mal'}
+			<path class="aspa" d="M{w - 16} 7 l9 9 m0 -9 l-9 9" />
+		{:else if p.estado === 'bien'}
+			<path class="visto" d="M{w - 17} 11 l4 5 l7 -9" />
+		{/if}
 	</g>
 {/if}
 
@@ -160,6 +208,26 @@
 	.tipo {
 		font-family: var(--fuente-codigo);
 		font-size: 12px;
+	}
+	.separa {
+		stroke: color-mix(in srgb, var(--borde) 60%, transparent);
+	}
+	.bits {
+		letter-spacing: 3px;
+	}
+	.campo rect {
+		fill: var(--pizarra);
+		stroke: color-mix(in srgb, var(--borde) 60%, transparent);
+	}
+	.campo.movido rect {
+		stroke: var(--mem-movido);
+	}
+	.nombre-campo {
+		font-family: var(--fuente-codigo);
+	}
+	.entregado {
+		font-weight: 700;
+		fill: var(--granate-texto);
 	}
 	.gancho {
 		fill: none;
@@ -245,6 +313,58 @@
 	}
 	.pase.obra use {
 		stroke: var(--mem-mutable);
+	}
+	.hilo {
+		font-family: var(--fuente-codigo);
+		font-weight: 700;
+		fill: var(--laton);
+	}
+	.ventanilla {
+		fill: none;
+		stroke-width: 2.5;
+	}
+	.ventanilla.visita {
+		stroke: var(--mem-compartido);
+		stroke-dasharray: 5 3;
+	}
+	.ventanilla.obra {
+		stroke: var(--mem-mutable);
+	}
+	.rotulo-esmaltado rect {
+		fill: var(--esmalte-alto);
+		stroke: var(--mem-compartido);
+		stroke-width: 1.5;
+	}
+	.tarjeta rect {
+		fill: var(--esmalte-alto);
+		stroke: var(--borde);
+		stroke-width: 1.5;
+	}
+	.tarjeta.activa rect {
+		stroke: var(--laton);
+		stroke-width: 3;
+	}
+	.tarjeta.falta rect {
+		fill: none;
+		stroke: var(--error);
+		stroke-width: 2;
+		stroke-dasharray: 5 4;
+	}
+	.tarjeta.mal rect {
+		stroke: var(--error);
+		stroke-width: 2.5;
+	}
+	.aspa,
+	.visto {
+		fill: none;
+		stroke-width: 2.5;
+		stroke-linecap: round;
+	}
+	.aspa {
+		stroke: var(--error);
+	}
+	.visto {
+		stroke: var(--mem-dueno);
 	}
 	.pase.caducado {
 		opacity: 0.4;

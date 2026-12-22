@@ -25,6 +25,7 @@ pub mod ficha;
 pub mod fuente;
 pub mod instantaneas;
 pub mod json;
+pub mod laminas;
 pub mod leer;
 pub mod nombres;
 pub mod referencias;

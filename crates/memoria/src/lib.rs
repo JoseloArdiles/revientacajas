@@ -21,9 +21,10 @@
 //!   comprobador y que `rustc` (la triple coherencia).
 //! - [`tabla()`]: la tabla de una traza, línea a línea.
 //! - [`preparar()`]: todo junto, lo que pide la web.
+//! - [`minijuegos`]: los cuatro minijuegos, que juzga el mismo comprobador.
 //!
 //! Es Rust puro: no sabe de colores ni de Svelte, y no compila nada. Quien llama a `rustc` es el
-//! taller (en las pruebas y, más adelante, en `cargo xtask contenido`).
+//! taller (en las pruebas y en `cargo xtask contenido --verificar`).
 //!
 //! ```
 //! # #[cfg(feature = "toml")] {
@@ -37,11 +38,15 @@
 //! ```
 
 pub mod aplicar;
+pub mod codigo;
 pub mod disponer;
 pub mod escena;
 pub mod guion;
 pub mod lamina;
+pub mod minijuegos;
+pub mod patrones;
 pub mod resolver;
+mod tipos;
 pub mod traza;
 pub mod validar;
 pub mod verificar;
@@ -53,8 +58,13 @@ pub use escena::{ErrorPrestamo, Escena, Modo};
 #[cfg(feature = "toml")]
 pub use guion::leer_toml;
 pub use guion::{Guion, Op, Paso, TipoPase, Valor};
-pub use lamina::{GuionResuelto, PasoGuion, preparar};
+pub use lamina::{GuionResuelto, Laminas, PasoGuion, preparar};
+#[cfg(feature = "toml")]
+pub use minijuegos::leer_minijuego;
+pub use minijuegos::{
+    FichaMinijuego, Jugada, Minijuego, VistaMinijuego, muestra, validar_minijuego,
+};
 pub use resolver::{ErrorGuion, PasoResuelto, Resuelto, resolver};
 pub use traza::{Pregunta, tabla};
 pub use validar::validar;
-pub use verificar::{ErrorCompilador, Veredicto, verificar};
+pub use verificar::{Ejecucion, ErrorCompilador, Fin, Realidad, Veredicto, verificar};

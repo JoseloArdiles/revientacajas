@@ -11,15 +11,11 @@
 	import { page } from '$app/state';
 	import Lamina from '#lib/visual/Lamina.svelte';
 	import { anchoDeLamina } from '#lib/visual/lamina.ts';
-	import {
-		cargarMotor,
-		descargarContenido,
-		type GuionResuelto,
-		type Motor
-	} from '#lib/nucleo/motor.ts';
+	import { abrirLaminas, type GuionResuelto, type MotorLaminas } from '#lib/nucleo/laminas.ts';
+	import { cargarDistrito, cargarMotor, descargarContenido } from '#lib/nucleo/motor.ts';
 	import './tokens-lamina.css';
 
-	let motor = $state.raw<Motor>();
+	let motor = $state.raw<MotorLaminas>();
 	let ids = $state<string[]>([]);
 	let guion = $state<GuionResuelto | null>(null);
 	let error = $state('');
@@ -37,7 +33,7 @@
 
 	onMount(async () => {
 		try {
-			const conGuiones = await motorConTodo();
+			const conGuiones = await laminasDeTodo();
 			ids = conGuiones.guiones();
 			motor = conGuiones;
 		} catch (e) {
@@ -45,19 +41,16 @@
 		}
 	});
 
-	/** Un motor con todos los distritos. El juego carga solo el que hace falta; aquí se prueban todos. */
-	async function motorConTodo(): Promise<Motor> {
+	/** Las de todos los distritos. El juego carga solo el que hace falta; aquí se prueban todos. */
+	async function laminasDeTodo(): Promise<MotorLaminas> {
 		const indice = await descargarContenido('indice.json');
 		const { distritos } = JSON.parse(indice) as {
 			distritos: { archivos?: { ruta: string }[] }[];
 		};
 		const rutas = distritos.flatMap((d) => d.archivos ?? []).map((a) => a.ruta);
-		const [{ motor }, ...archivos] = await Promise.all([
-			cargarMotor(indice),
-			...rutas.map(descargarContenido)
-		]);
-		for (const archivo of archivos) motor.cargar_distrito(archivo);
-		return motor;
+		const { motor } = await cargarMotor(indice);
+		await Promise.all(rutas.map((ruta) => cargarDistrito(motor, ruta)));
+		return abrirLaminas();
 	}
 
 	$effect(() => {

@@ -14,7 +14,7 @@
 	// - La línea actual del código lleva `aria-current="step"`.
 	// - Teclado: `←` y `→` cambian de paso; `Inicio` y `Fin` van al primero y al último.
 	import CodigoLeible from '#lib/codigo/CodigoLeible.svelte';
-	import type { GuionResuelto, PasoGuion } from '#lib/nucleo/motor.ts';
+	import type { GuionResuelto, PasoGuion } from '#lib/nucleo/laminas.ts';
 	import Escenario from './Escenario.svelte';
 	import Manivela from './Manivela.svelte';
 

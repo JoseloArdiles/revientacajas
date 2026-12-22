@@ -2577,7 +2577,7 @@ CC BY 4.0 explícita y entrega de las pistas y proyectos.
 | Recurso | Presupuesto |
 |---|---|
 | **Primera pantalla jugable** (la primera rueda del prólogo, lista para responder) **[canon K99]** | **≤ 490 KB y ≤ 4 s** en un móvil medio con 4G (el «4G simulado» de Lighthouse: unos 1,6 Mbit/s y el procesador frenado 4 veces). Se mide con el LCP de Lighthouse móvil, 3,6 s en S7, y con la marca `nucleo-listo` con el 4G rápido de las DevTools y la CPU ×4, 1,55 s en local y 1,67 en Cloudflare (7.6.9) [medido en S7] |
-| Reparto de esos 490 KB (comprimidos con brotli; las fuentes `woff2` ya vienen comprimidas) | Interfaz ≤ 100 KB, núcleo en WebAssembly ≤ 200 KB, fuentes ≤ 90 KB (solo Archivo y Besley al abrir; Recursive al mostrar el primer código y Atkinson al activar la lectura fácil), arte ≤ 60 KB (portada a 1x, logo, iconos, dial y la taquilla de la estación) y contenido ≤ 40 KB (`indice.json` y el JSON del prólogo). Las partes suman el total |
+| Reparto de esos 490 KB (comprimidos con brotli; las fuentes `woff2` ya vienen comprimidas) | Interfaz ≤ 100 KB, núcleo en WebAssembly ≤ 200 KB (el motor de las láminas va en otro archivo, que se descarga con la primera: 6.12.1), fuentes ≤ 90 KB (solo Archivo y Besley al abrir; Recursive al mostrar el primer código y Atkinson al activar la lectura fácil), arte ≤ 60 KB (portada a 1x, logo, iconos, dial y la taquilla de la estación) y contenido ≤ 40 KB (`indice.json` y el JSON del prólogo). Las partes suman el total |
 | Arte por parada / audio por parada | ≤ 300 KB / ≤ 1,2 MB (diferido y solo con sonido) |
 | Por tipo de caja | ≤ 25 KB de capa frontal + 60 KB de cerradura de cristal, y ≤ 500 KB de apertura a 2x, medidos en AVIF (5.7.4) |
 | Cámara final | ≤ 1,4 MB |

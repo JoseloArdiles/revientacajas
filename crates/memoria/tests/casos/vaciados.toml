@@ -1,0 +1,322 @@
+# En qué orden se vacían las taquillas: lo dice la sonda de cada caso.
+#
+# Cada caso es un programa pequeño con su guion. `tests/rustc.rs` exige que el comprobador de juguete
+# y el `rustc` de verdad digan lo mismo: el código del error, su línea y las relacionadas.
+# `espera` guarda esa respuesta, para poder probar el comprobador en un equipo sin taller.
+
+
+[[caso]]
+nombre = "los-parametros-despues-de-las-locales"
+espera = "compila"
+salida = "abc\n"
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn guardar(a: Taquilla, b: Taquilla) {
+    let c = Taquilla("c");
+    println!("{}{}{}", a.0, b.0, c.0);
+}
+fn main() {
+    let x = Taquilla("x");
+    guardar(x, Taquilla("b"));
+}
+'''
+codigo = '''
+fn guardar(a: String, b: String) {
+    let c = String::from("c");
+    println!("{a}{b}{c}");
+}
+fn main() {
+    let x = String::from("a");
+    guardar(x, String::from("b"));
+}
+'''
+pasos = [
+  [5, [{ op = "entrar", funcion = "main" }]],
+  [6, [{ op = "declarar", variable = "x", valor = { texto = "a" } }]],
+  [7, [{ op = "entrar", funcion = "guardar", argumentos = [{ parametro = "a", valor = { mover = "x" } }, { parametro = "b", valor = { texto = "b" } }], firma = 1 }]],
+  [2, [{ op = "declarar", variable = "c", valor = { texto = "c" } }]],
+  [3, [
+    { op = "usar", variable = "a" },
+    { op = "usar", variable = "b" },
+    { op = "usar", variable = "c" },
+    { op = "imprimir", texto = "abc" },
+  ]],
+  [4, [{ op = "cerrar_ambito" }]],
+  [8, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "los-elementos-en-su-orden"
+espera = "compila"
+salida = "a c f\n"
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn main() {
+    let par = (Taquilla("par.0"), Taquilla("par.1"));
+    let v = vec![Taquilla("v[0]"), Taquilla("v[1]")];
+    let f = [Taquilla("f[0]"), Taquilla("f[1]")];
+    println!("{} {} {}", par.0.0, v[0].0, f[1].0);
+}
+'''
+codigo = '''
+fn main() {
+    let par = (String::from("a"), String::from("b"));
+    let v = vec![String::from("c"), String::from("d")];
+    let f = [String::from("e"), String::from("f")];
+    println!("{} {} {}", par.0, v[0], f[1]);
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "par", valor = { tupla = [{ texto = "a" }, { texto = "b" }] } }]],
+  [3, [{ op = "declarar", variable = "v", valor = { estante = [{ texto = "c" }, { texto = "d" }] } }]],
+  [4, [{ op = "declarar", variable = "f", valor = { fila = [{ texto = "e" }, { texto = "f" }] } }]],
+  [5, [
+    { op = "usar", variable = "par.0" },
+    { op = "usar", variable = "v[0]" },
+    { op = "usar", variable = "f[1]" },
+    { op = "imprimir", texto = "a c f" },
+  ]],
+  [6, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "lo-viejo-se-vacia-despues-de-crear-lo-nuevo"
+espera = "compila"
+salida = "oro\nplata\nplata\n"
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn main() {
+    let mut caja = Taquilla("caja");
+    println!("{}", caja.0);
+    caja = Taquilla("caja");
+    println!("{}", caja.0);
+    caja = Taquilla("caja");
+    println!("{}", caja.0);
+}
+'''
+codigo = '''
+fn main() {
+    let mut caja = String::from("oro");
+    println!("{caja}");
+    caja = String::from("plata");
+    println!("{caja}");
+    caja = caja.clone();
+    println!("{caja}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "caja", mutable = true, valor = { texto = "oro" } }]],
+  [3, [{ op = "usar", variable = "caja" }, { op = "imprimir", texto = "oro" }]],
+  [4, [{ op = "asignar", variable = "caja", valor = { texto = "plata" } }]],
+  [5, [{ op = "usar", variable = "caja" }, { op = "imprimir", texto = "plata" }]],
+  [6, [{ op = "asignar", variable = "caja", valor = { clonar = "caja" } }]],
+  [7, [{ op = "usar", variable = "caja" }, { op = "imprimir", texto = "plata" }]],
+  [8, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "cada-vuelta-vacia-lo-suyo"
+espera = "compila"
+salida = "a\nb\nfin\n"
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn main() {
+    let v = vec![Taquilla("v[0]"), Taquilla("v[1]")];
+    for x in v {
+        println!("{}", x.0);
+    }
+    println!("fin");
+}
+'''
+codigo = '''
+fn main() {
+    let v = vec![String::from("a"), String::from("b")];
+    for x in v {
+        println!("{x}");
+    }
+    println!("fin");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "v", valor = { estante = [{ texto = "a" }, { texto = "b" }] } }]],
+  [3, [{ op = "recorrer", de = "v", a = "x", elemento = 0 }]],
+  [4, [{ op = "usar", variable = "x" }, { op = "imprimir", texto = "a" }]],
+  [3, [{ op = "recorrer", de = "v", a = "x", elemento = 1 }]],
+  [4, [{ op = "usar", variable = "x" }, { op = "imprimir", texto = "b" }]],
+  [3, [{ op = "recorrer", de = "v", a = "x" }]],
+  [6, [{ op = "imprimir", texto = "fin" }]],
+  [7, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "un-bloque-dentro-de-otro"
+espera = "compila"
+salida = "ba\nd\n"
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn main() {
+    let a = Taquilla("a");
+    {
+        let b = Taquilla("b");
+        let c = a;
+        println!("{}{}", b.0, c.0);
+    }
+    let d = Taquilla("d");
+    println!("{}", d.0);
+}
+'''
+codigo = '''
+fn main() {
+    let a = String::from("a");
+    {
+        let b = String::from("b");
+        let c = a;
+        println!("{b}{c}");
+    }
+    let d = String::from("d");
+    println!("{d}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "a", valor = { texto = "a" } }]],
+  [3, [{ op = "abrir_ambito" }]],
+  [4, [{ op = "declarar", variable = "b", valor = { texto = "b" } }]],
+  [5, [{ op = "mover", de = "a", a = "c" }]],
+  [6, [{ op = "usar", variable = "b" }, { op = "usar", variable = "c" }, { op = "imprimir", texto = "ba" }]],
+  [7, [{ op = "cerrar_ambito" }]],
+  [8, [{ op = "declarar", variable = "d", valor = { texto = "d" } }]],
+  [9, [{ op = "usar", variable = "d" }, { op = "imprimir", texto = "d" }]],
+  [10, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "lo-que-devuelve-no-se-vacia"
+espera = "compila"
+salida = "xy\ny\n"
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn elegir(a: Taquilla, b: Taquilla) -> Taquilla {
+    println!("{}{}", a.0, b.0);
+    b
+}
+fn main() {
+    let ganadora = elegir(Taquilla("a"), Taquilla("b"));
+    println!("{}", ganadora.0);
+}
+'''
+codigo = '''
+fn elegir(a: String, b: String) -> String {
+    println!("{a}{b}");
+    b
+}
+fn main() {
+    let ganadora = elegir(String::from("x"), String::from("y"));
+    println!("{ganadora}");
+}
+'''
+pasos = [
+  [5, [{ op = "entrar", funcion = "main" }]],
+  [6, [{ op = "entrar", funcion = "elegir", argumentos = [{ parametro = "a", valor = { texto = "x" } }, { parametro = "b", valor = { texto = "y" } }], firma = 1 }]],
+  [2, [{ op = "usar", variable = "a" }, { op = "usar", variable = "b" }, { op = "imprimir", texto = "xy" }]],
+  [3, [{ op = "volver", valor = { mover = "b" }, a = "ganadora" }]],
+  [7, [{ op = "usar", variable = "ganadora" }, { op = "imprimir", texto = "y" }]],
+  [8, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "los-campos-en-su-orden"
+espera = "compila"
+salida = "Reme\nfin\n"
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+struct Caja {
+    dueno: Taquilla,
+    nota: Option<Taquilla>,
+}
+fn main() {
+    let nota = Taquilla("nota");
+    let caja = Caja { nota: Some(nota), dueno: Taquilla("caja.dueno") };
+    println!("{} {}", caja.dueno.0, caja.nota.is_some());
+    drop(caja);
+    println!("fin");
+}
+'''
+codigo = '''
+struct Caja {
+    dueno: String,
+    nota: Option<String>,
+}
+fn main() {
+    let nota = String::from("cuidado");
+    let caja = Caja { nota: Some(nota), dueno: String::from("Reme") };
+    println!("{}", caja.dueno);
+    drop(caja);
+    println!("fin");
+}
+'''
+pasos = [
+  [1, [{ op = "declarar_formulario", nombre = "Caja", campos = ["dueno: String", "nota: Option<String>"] }]],
+  [5, [{ op = "entrar", funcion = "main" }]],
+  [6, [{ op = "declarar", variable = "nota", valor = { texto = "cuidado" } }]],
+  [7, [{ op = "declarar", variable = "caja", valor = { formulario = { tipo = "Caja", campos = [["dueno", { texto = "Reme" }], ["nota", { variante = { tipo = "Option<String>", nombre = "Some", datos = [{ mover = "nota" }] } }]] } } }]],
+  [8, [{ op = "usar", variable = "caja.dueno" }, { op = "imprimir", texto = "Reme" }]],
+  [9, [
+    { op = "entrar", funcion = "drop", argumentos = [{ parametro = "_x", valor = { mover = "caja" } }] },
+    { op = "cerrar_ambito" },
+  ]],
+  [10, [{ op = "imprimir", texto = "fin" }]],
+  [11, [{ op = "cerrar_ambito" }]],
+]

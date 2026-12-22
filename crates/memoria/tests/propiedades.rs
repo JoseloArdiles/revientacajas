@@ -4,25 +4,12 @@
 //! misma semilla): no añade dependencias y, si algo falla, el guion que falla sale entero en el
 //! mensaje. Pasar a `proptest` más adelante da además la reducción automática del caso.
 
+mod comun;
+
+use comun::{Azar, casos, guiones};
 use memoria::escena::{Contenido, EstadoCasillero, EstadoTaquilla};
 use memoria::guion::{Guion, Op, Paso, ResultadoDeclarado, TipoPase, Valor};
 use memoria::{Resuelto, resolver};
-
-/// Generador congruencial lineal: pseudoazar suficiente y siempre igual.
-struct Azar(u64);
-
-impl Azar {
-    fn siguiente(&mut self) -> u64 {
-        self.0 = self
-            .0
-            .wrapping_mul(6_364_136_223_846_793_005)
-            .wrapping_add(1_442_695_040_888_963_407);
-        self.0 >> 33
-    }
-    fn hasta(&mut self, n: u64) -> u64 {
-        self.siguiente() % n
-    }
-}
 
 const NOMBRES: [&str; 6] = ["botin", "maleta", "plano", "pase", "vistazo", "copia"];
 
@@ -43,9 +30,12 @@ fn guion_al_azar(azar: &mut Azar) -> Guion {
         linea: 1,
         ops: vec![Op::Entrar {
             funcion: "main".into(),
+            argumentos: Vec::new(),
+            firma: None,
         }],
         narracion: "Empieza.".into(),
         hipotesis: None,
+        supuesta: None,
     }];
     let n = 4 + azar.hasta(10);
     for i in 0..n {
@@ -58,6 +48,7 @@ fn guion_al_azar(azar: &mut Azar) -> Guion {
                     tipo: None,
                     mutable: azar.hasta(2) == 0,
                     valor: Some(Valor::Texto("oro".into())),
+                    capacidad: None,
                 }
             }
             2 => {
@@ -85,6 +76,7 @@ fn guion_al_azar(azar: &mut Azar) -> Guion {
                         TipoPase::Obra
                     },
                     elemento: None,
+                    tramo: None,
                     motivo: None,
                 }
             }
@@ -103,7 +95,11 @@ fn guion_al_azar(azar: &mut Azar) -> Guion {
                 let de = existente(azar, &bloques);
                 let a = nuevo(azar);
                 bloques.last_mut().unwrap().push(a.clone());
-                Op::Clonar { de, a }
+                Op::Clonar {
+                    de,
+                    a,
+                    mutable: false,
+                }
             }
         };
         pasos.push(Paso {
@@ -111,6 +107,7 @@ fn guion_al_azar(azar: &mut Azar) -> Guion {
             ops: vec![op],
             narracion: "Paso.".into(),
             hipotesis: None,
+            supuesta: None,
         });
     }
     Guion {
@@ -119,6 +116,7 @@ fn guion_al_azar(azar: &mut Azar) -> Guion {
         escena: "memoria".into(),
         codigo: String::new(),
         resultado: ResultadoDeclarado::Compila { salida: None },
+        sonda: None,
         simplificado: None,
         lineas_sin_paso: Vec::new(),
         pasos,
@@ -127,7 +125,7 @@ fn guion_al_azar(azar: &mut Azar) -> Guion {
 
 /// Comprueba las propiedades en cada paso **antes** del primer error (después, la lámina dibuja
 /// «lo que vendría después» sin comprobar nada).
-fn comprobar(guion: &Guion, r: &Resuelto) -> Result<(), String> {
+fn comprobar(guion: &Guion, r: &Resuelto, solo_variables: bool) -> Result<(), String> {
     let mut anterior: Option<&memoria::Escena> = None;
     for paso in &r.pasos {
         if paso.error.is_some() || paso.despues_del_error {
@@ -135,8 +133,9 @@ fn comprobar(guion: &Guion, r: &Resuelto) -> Result<(), String> {
         }
         let e = &paso.escena;
         let k = paso.numero - 1;
-        // 1. Nunca hay dos pases de obra vivos sobre el mismo casillero.
-        for c in e.casilleros() {
+        // 1. Nunca hay dos pases de obra vivos sobre el mismo casillero. Con campos separados y con
+        // pases que salen de otros sí que puede haberlos: eso ya se compara con `rustc`.
+        for c in e.casilleros().filter(|_| solo_variables) {
             let obras = e
                 .pases_vivos_sobre(c, k)
                 .iter()
@@ -198,8 +197,11 @@ fn comprobar(guion: &Guion, r: &Resuelto) -> Result<(), String> {
                 ));
             }
         }
-        // 4. Al cerrar un bloque, las taquillas se vacían en orden inverso al de declaración.
-        if let (Some(antes), [Op::CerrarAmbito]) = (anterior, guion.pasos[k].ops.as_slice()) {
+        // 4. Al cerrar un bloque, las taquillas se vacían en orden inverso al de declaración. (Las que
+        // cuelgan de un campo o de otra taquilla las comprueban la sonda y `rustc`.)
+        if solo_variables
+            && let (Some(antes), [Op::CerrarAmbito]) = (anterior, guion.pasos[k].ops.as_slice())
+        {
             let bloque = antes.bandejas.last().and_then(|b| b.ambitos.last());
             let esperado: Vec<&str> = bloque
                 .map(|a| {
@@ -234,7 +236,7 @@ fn comprobar(guion: &Guion, r: &Resuelto) -> Result<(), String> {
 
 #[test]
 fn propiedades_del_comprobador_con_guiones_al_azar() {
-    let mut azar = Azar(42);
+    let mut azar = Azar::nuevo(42);
     let mut resueltos = 0;
     for intento in 0..2000 {
         let guion = guion_al_azar(&mut azar);
@@ -244,7 +246,7 @@ fn propiedades_del_comprobador_con_guiones_al_azar() {
         resueltos += 1;
         // 5. Determinista: el mismo guion da siempre lo mismo.
         assert_eq!(resolver(&guion).unwrap(), r, "intento {intento}");
-        if let Err(problema) = comprobar(&guion, &r) {
+        if let Err(problema) = comprobar(&guion, &r, true) {
             panic!("intento {intento}: {problema}\n{guion:#?}");
         }
     }
@@ -253,4 +255,21 @@ fn propiedades_del_comprobador_con_guiones_al_azar() {
         "solo {resueltos} guiones al azar se pudieron resolver"
     );
     println!("{resueltos} guiones al azar resueltos y comprobados");
+}
+
+/// Las mismas propiedades, en los programas escritos a mano: ahí están todas las operaciones, que
+/// el generador de arriba no usa (préstamos de partes, `Vec`, funciones, *closures*…).
+#[test]
+fn propiedades_del_comprobador_con_los_guiones_escritos() {
+    let mut vistos = 0;
+    let del_juego = guiones().into_iter().map(|(_, g)| g);
+    for guion in del_juego.chain(casos().into_iter().map(|(g, _)| g)) {
+        let r = resolver(&guion).unwrap_or_else(|e| panic!("{}: {e}", guion.id));
+        assert_eq!(resolver(&guion).unwrap(), r, "{}", guion.id);
+        if let Err(problema) = comprobar(&guion, &r, false) {
+            panic!("{}: {problema}", guion.id);
+        }
+        vistos += 1;
+    }
+    assert!(vistos > 130, "solo hay {vistos} guiones escritos");
 }

@@ -1,6 +1,6 @@
 // Ayudas puras de la lámina (spike S3). No deciden nada sobre la memoria: eso lo hace el motor en
 // Rust (`crates/memoria`). Aquí solo se traduce lo que llega a texto y a caminos SVG.
-import type { Conector, PasoGuion } from '#lib/nucleo/motor.ts';
+import type { Conector, PasoGuion } from '#lib/nucleo/laminas.ts';
 
 /** El camino SVG de un conector: una curva de Bézier cúbica con los puntos que calculó Rust. */
 export function rutaConector(c: Conector): string {

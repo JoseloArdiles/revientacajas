@@ -48,6 +48,9 @@ pub struct Diag {
     pub columna: Option<u32>,
     /// El mensaje tal cual lo imprime `rustc` en la terminal.
     pub texto: String,
+    /// Las líneas de las marcas `---`, para compararlas con las de las láminas. No se guardan.
+    #[serde(skip)]
+    pub relacionadas: Vec<u32>,
 }
 
 impl Diag {
@@ -216,6 +219,7 @@ pub fn normalizar(d: &Diagnostico) -> Diag {
         linea: d.linea,
         columna: d.columna,
         texto: normalizar_texto(&d.texto),
+        relacionadas: d.relacionadas.clone(),
     }
 }
 

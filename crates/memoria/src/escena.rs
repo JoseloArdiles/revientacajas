@@ -1,4 +1,4 @@
-//! La escena de memoria: cómo está todo **después** de una línea (plan 6.9.2).
+//! La escena: cómo está todo **después** de una línea (plan 6.9.2).
 //!
 //! Vocabulario del canon (b.6): el **mostrador** con **bandejas** es la pila; la **consigna** con
 //! **taquillas** es el montículo; cada variable es un **casillero**; quien tiene la **llave** de
@@ -6,14 +6,45 @@
 //!
 //! Cada pieza lleva un `id` que no cambia en toda la lámina. Si la llave pasa de `botin` a
 //! `maleta`, cambia de casillero pero no de `id`: así la piel la puede deslizar de un sitio a otro.
+//!
+//! Lo que no es memoria (las rampas de un `match`, la cinta de un iterador, el organigrama de los
+//! módulos...) son tarjetas puestas en un **tablero** ([`Tablero`]), encima del mostrador.
 
 use serde::{Deserialize, Serialize};
 
 use crate::guion::TipoPase;
+use crate::tipos;
+use crate::vidas::Uso;
 
-/// Identificador estable de una pieza: `b1` (bandeja), `a1` (ámbito), `c1` (casillero), `t1`
-/// (taquilla), `l1` (llave), `p1` (pase).
+/// Identificador estable de una pieza: `b1` (bandeja), `a1` (ámbito), `c1` (casillero), `f1` (campo),
+/// `t1` (taquilla), `l1` (llave), `p1` (pase), `r1` (rótulo), `j1` (tarjeta).
 pub type Id = String;
+
+/// Qué dibuja el guion: su campo `escena`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Clase {
+    Memoria,
+    /// La memoria, con el molde de cada casillero: cuánto ocupa y hasta dónde llega.
+    Molde,
+    /// Una de las que ponen un tablero.
+    Tablero(ClaseTablero),
+}
+
+impl Clase {
+    pub fn de(escena: &str) -> Option<Clase> {
+        Some(match escena {
+            "memoria" => Clase::Memoria,
+            "molde" => Clase::Molde,
+            "rampas" => Clase::Tablero(ClaseTablero::Rampas),
+            "cinta" => Clase::Tablero(ClaseTablero::Cinta),
+            "organigrama" => Clase::Tablero(ClaseTablero::Organigrama),
+            "insignias" => Clase::Tablero(ClaseTablero::Insignias),
+            "ensayos" => Clase::Tablero(ClaseTablero::Ensayos),
+            "maquina" => Clase::Tablero(ClaseTablero::Maquina),
+            _ => return None,
+        })
+    }
+}
 
 /// La memoria del programa en un paso.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -23,8 +54,20 @@ pub struct Escena {
     pub bandejas: Vec<Bandeja>,
     /// La consigna. Las taquillas nunca se reordenan; una vaciada se queda como contorno.
     pub taquillas: Vec<Taquilla>,
+    /// Los literales de texto: rótulos pintados, que duran lo que el programa.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub rotulos: Vec<Rotulo>,
     /// Los pases que existen en este paso (vivos o ya caducados).
     pub pases: Vec<Pase>,
+    /// Las rampas, la cinta, el organigrama..., en las escenas que lo tienen.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tablero: Option<Tablero>,
+    /// Algo que se cuenta solo en este paso: por qué vía sigue el programa, qué vuelta es...
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub aviso: Option<Aviso>,
+    /// La taquilla de la hipótesis del paso. No existe: se dibuja en discontinuo.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub supuesta: Option<FormaTaquilla>,
     /// Lo impreso hasta ahora. Solo en modo ejecución: un programa que no compila no imprime.
     pub terminal: Vec<String>,
     pub modo: Modo,
@@ -32,8 +75,59 @@ pub struct Escena {
     pub cambios: Vec<Cambio>,
     /// El error del Escribano, si este es el paso donde para.
     pub conflicto: Option<ErrorPrestamo>,
+    /// La inspectora ya ha llegado: el programa se paró aquí y no sigue.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub linterna: Option<Linterna>,
     /// Contador para dar nombres nuevos a las piezas. No se dibuja.
     pub contador: u32,
+
+    /// Cuántas cosas han pasado: ordena los usos, también dentro de una misma línea.
+    #[serde(skip)]
+    pub(crate) reloj: u32,
+    /// Cada uso de cada pase. Se apuntan en la primera pasada ([`crate::vidas`]).
+    #[serde(skip)]
+    pub(crate) apuntes: Vec<(Id, Uso)>,
+    /// Cada intento de usar algo ya entregado: de qué entrega y qué parte. También de la primera
+    /// pasada.
+    #[serde(skip)]
+    pub(crate) intentos: Vec<(Id, Vec<String>)>,
+    /// Los campos que vuelven a tener valor aunque su dueño ya se entregó: usarlos ya no es un error.
+    #[serde(skip)]
+    pub(crate) rellenos: Vec<(Id, Vec<String>)>,
+    /// Lo que cuentan las definiciones del programa.
+    #[serde(skip)]
+    pub(crate) definiciones: Definiciones,
+}
+
+/// Los `struct`, `enum` y `trait` que se han declarado.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub(crate) struct Definiciones {
+    /// Los tipos con `#[derive(Clone, Copy)]`.
+    pub copiables: Vec<String>,
+    /// Cada `struct` con sus campos: `Caja` y `["dueno: String", ...]`.
+    pub formularios: Vec<(String, Vec<String>)>,
+    /// Cada `enum` con sus variantes: `Ficha` y `["Roja(u8)", ...]`.
+    pub selectores: Vec<(String, Vec<String>)>,
+    /// Las puertas del `match` abierto, con su patrón y su tarjeta.
+    pub puertas: Vec<(String, Id)>,
+    /// Las estaciones de la cinta, y si ya hay alguien que recoge.
+    pub estaciones: Vec<Id>,
+    pub en_marcha: bool,
+    /// Cada despacho del organigrama: su ruta y si es público.
+    pub despachos: Vec<Despacho>,
+    /// Cada insignia, con los métodos que exige y la línea en la que los pide.
+    pub insignias: Vec<(String, Vec<(String, u16)>)>,
+    /// Quién lleva cada insignia.
+    pub otorgadas: Vec<(String, String)>,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct Despacho {
+    pub ruta: String,
+    pub modulo: bool,
+    pub campo: bool,
+    pub publico: bool,
+    pub tarjeta: Id,
 }
 
 /// Ejecución (el programa compila) o revisión (no compila: «Así lo lee el Escribano»).
@@ -53,6 +147,9 @@ pub struct Bandeja {
     pub funcion: String,
     /// El cuerpo de la función es el primer ámbito; cada `{` interior añade otro.
     pub ambitos: Vec<Ambito>,
+    /// La línea desde la que la llamaron.
+    #[serde(skip)]
+    pub(crate) llamada: u16,
 }
 
 /// Un bloque `{ ... }` dentro de una bandeja.
@@ -63,6 +160,9 @@ pub struct Ambito {
     pub linea_apertura: u16,
     /// En orden de declaración. Un casillero movido o tapado no se quita hasta cerrar el bloque.
     pub casilleros: Vec<Casillero>,
+    /// Lo abrió un `for`: es una vuelta, y la siguiente lo cierra.
+    #[serde(skip)]
+    pub(crate) vuelta: bool,
 }
 
 /// Una variable: un casillero con etiqueta.
@@ -83,6 +183,12 @@ pub struct Casillero {
     pub linea_declaracion: u16,
     /// Línea en la que recibió su primer valor (para E0384).
     pub linea_valor: Option<u16>,
+    /// Es un parámetro: llegó con la llamada.
+    #[serde(skip)]
+    pub(crate) parametro: bool,
+    /// Una navaja de un solo uso que ya se usó.
+    #[serde(skip)]
+    pub(crate) gastado: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -98,7 +204,7 @@ pub enum EstadoCasillero {
     },
 }
 
-/// Lo que hay dentro de un casillero.
+/// Lo que hay dentro de un casillero, de un campo o de un hueco.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(tag = "tipo", rename_all = "snake_case")]
@@ -111,6 +217,48 @@ pub enum Contenido {
     Llave { llave: Id, taquilla: Id },
     /// Un pase guardado en esta variable.
     Pase { pase: Id },
+    /// Un `&'static str`: mira un rótulo pintado, que no es de nadie.
+    Rotulo { rotulo: Id },
+    /// Varias piezas juntas: un `struct`, una variante, una tupla...
+    Compuesto {
+        clase: ClaseCompuesto,
+        /// `Caja`, `Some`, `Ok`... Vacío en las tuplas y los *arrays*.
+        titulo: String,
+        campos: Vec<CampoCompuesto>,
+    },
+}
+
+/// Con qué objeto de Herrumbre se dibuja cada compuesto (plan 5.8.3).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+#[serde(rename_all = "snake_case")]
+pub enum ClaseCompuesto {
+    /// Un `struct`: el formulario relleno.
+    Formulario,
+    Tupla,
+    /// Un *array*.
+    Fila,
+    /// Una variante de un `enum`: el selector rotativo.
+    Selector,
+    /// `Option`: el apartado de correos.
+    Apartado,
+    /// `Result`: el telegrama.
+    Telegrama,
+    /// Una *closure*: la navaja, con lo que lleva en el bolsillo.
+    Navaja,
+}
+
+/// Una de las piezas de un compuesto.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub struct CampoCompuesto {
+    pub id: Id,
+    /// El nombre del campo, o su puesto: `0`, `1`...
+    pub nombre: String,
+    pub tipo: String,
+    pub contenido: Contenido,
+    /// La línea en la que entregó lo suyo, si ya no lo tiene.
+    pub movido: Option<u16>,
 }
 
 /// Una taquilla de la consigna (montículo).
@@ -121,11 +269,15 @@ pub struct Taquilla {
     /// Número de ejemplo: se numeran desde el 08 (plan 6.9.2).
     pub numero: u16,
     pub forma: FormaTaquilla,
-    /// Bytes (texto) o elementos (estante) ocupados.
+    /// Bytes (texto), elementos (estante) o parejas (guardarropa).
     pub ocupado: usize,
     /// `None`: «capacidad: suficiente», porque nadie la ha comprobado con una sonda (6.9.3).
     pub capacidad: Option<usize>,
     pub estado: EstadoTaquilla,
+    /// Quién la encargó: `botin`, `ficha.dueno`, `botines[0]`. Es el nombre que imprime la sonda, y
+    /// no cambia aunque la llave pase a otra variable.
+    #[serde(skip)]
+    pub(crate) encargo: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -135,7 +287,17 @@ pub enum FormaTaquilla {
     /// Un `String`: una cinta de teletipo con sus bytes en UTF-8.
     Texto { texto: String },
     /// Un `Vec`: un estante con un hueco por elemento.
-    Estante { elementos: Vec<String> },
+    Estante { elementos: Vec<Contenido> },
+    /// Un `HashMap`: un guardarropa con resguardos. Sus perchas no guardan ningún orden.
+    Guardarropa { perchas: Vec<Percha> },
+}
+
+/// Un resguardo y su abrigo: la clave y el valor.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub struct Percha {
+    pub clave: Contenido,
+    pub valor: Contenido,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -147,6 +309,14 @@ pub enum EstadoTaquilla {
     Vaciada {
         linea: u16,
     },
+}
+
+/// Un literal de texto, pintado en la pared del programa.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub struct Rotulo {
+    pub id: Id,
+    pub texto: String,
 }
 
 /// Un préstamo: un pase de visita (`&`) o de obra (`&mut`).
@@ -162,12 +332,66 @@ pub struct Pase {
     /// La cinta de tiempo (NLL): desde la línea en que nace hasta la de su último uso.
     pub desde: u16,
     pub ultimo_uso: u16,
-    /// Índice del paso con el último uso. Es lo que mira el comprobador.
+    /// Índice del paso con el último uso.
     pub paso_final: usize,
     /// `false` cuando ya pasó su último uso: el pase caducó y no bloquea a nadie.
     pub vivo: bool,
     /// Para qué es un pase temporal («push necesita un pase de obra»).
     pub motivo: Option<String>,
+    /// El hilo de latón que lo ata a otros: `'a` (plan 5.8.3).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hilo: Option<String>,
+
+    /// Los préstamos que mantiene en pie mientras se use: el suyo y, si salió de otro pase (una
+    /// fotocopia, un re-préstamo, lo que devuelve una función), también los de aquel.
+    #[serde(skip)]
+    pub(crate) deudas: Vec<Deuda>,
+    /// Cada vez que se usa después de nacer, en orden.
+    #[serde(skip)]
+    pub(crate) usos: Vec<Uso>,
+    /// La línea en la que se declaró la colección en la que se metió, si se metió en una.
+    #[serde(skip)]
+    pub(crate) coleccion: Option<u16>,
+    /// Nació detrás de un error, de algo que ya no estaba: no lleva a ninguna parte.
+    #[serde(skip)]
+    pub(crate) roto: bool,
+}
+
+/// Un `&` o un `&mut` del programa: qué sitio dejó prestado, y dónde.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct Deuda {
+    /// El puesto en el que se pidió: los de `&` anteriores tienen un número más bajo.
+    pub orden: u32,
+    /// Cuántas veces ha pasado de un pase a otro: 0 en el que nació con ella.
+    pub saltos: u16,
+    pub lugar: Lugar,
+    pub linea: u16,
+    pub tipo: TipoPase,
+}
+
+/// Un sitio del programa: una variable y el camino hasta uno de sus campos. `*` es «lo que mira el
+/// pase que hay aquí»: `ficha.dueno` con `ficha: &mut Ficha` es `["*", "dueno"]`.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub(crate) struct Lugar {
+    pub casillero: Id,
+    pub camino: Vec<String>,
+}
+
+impl Lugar {
+    /// ¿Se pisan? Lo hacen si uno está dentro del otro: `caja` y `caja.a`, sí; `caja.a` y `caja.b`, no.
+    pub fn se_pisa_con(&self, otro: &Lugar) -> bool {
+        self.casillero == otro.casillero
+            && self
+                .camino
+                .iter()
+                .zip(&otro.camino)
+                .all(|(uno, otro)| uno == otro)
+    }
+
+    /// ¿Pasa por un pase? Entonces lo prestado no es de esta variable, sino de quien se lo dio.
+    pub fn ajeno(&self) -> bool {
+        self.camino.iter().any(|parte| parte == "*")
+    }
 }
 
 /// Lo que mira un pase.
@@ -177,8 +401,131 @@ pub struct Pase {
 pub enum Destino {
     /// Un casillero entero (`&plano`).
     Casillero { casillero: Id },
-    /// Un hueco de un estante (`&botines[0]`).
-    Elemento { taquilla: Id, indice: usize },
+    /// Un campo (`&ficha.dueno`).
+    Campo { casillero: Id, campo: String },
+    /// Un hueco de un estante o una percha (`&botines[0]`). `campo`, si mira solo uno de los suyos.
+    Elemento {
+        taquilla: Id,
+        indice: usize,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        campo: Option<String>,
+    },
+    /// Un trozo de un texto (en bytes) o de un estante (en huecos): `&palabra[0..3]`.
+    Tramo {
+        taquilla: Id,
+        desde: usize,
+        hasta: usize,
+    },
+    /// Un rótulo, entero o solo un trozo.
+    Rotulo { rotulo: Id },
+}
+
+/// Una escena que no es memoria: tarjetas en filas.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub struct Tablero {
+    pub clase: ClaseTablero,
+    pub tarjetas: Vec<Tarjeta>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+#[serde(rename_all = "snake_case")]
+pub enum ClaseTablero {
+    /// `match`: las rampas clasificadoras.
+    Rampas,
+    /// Iteradores: la cinta transportadora.
+    Cinta,
+    /// Módulos: el organigrama del Ayuntamiento.
+    Organigrama,
+    /// *Traits* y genéricos: las insignias de gremio.
+    Insignias,
+    /// Pruebas: los ensayos en la maqueta.
+    Ensayos,
+    /// Del código a la ejecución: la máquina del Escribano.
+    Maquina,
+}
+
+/// Una pieza de un tablero.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub struct Tarjeta {
+    pub id: Id,
+    pub clase: ClaseTarjeta,
+    pub titulo: String,
+    pub detalle: String,
+    pub estado: EstadoTarjeta,
+    /// Las de la misma fila van una al lado de otra.
+    pub fila: u16,
+    /// Cuánto se mete hacia dentro: en el organigrama, lo hondo que está.
+    pub sangria: u16,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+#[serde(rename_all = "snake_case")]
+pub enum ClaseTarjeta {
+    /// Un `enum` o un `struct`, con lo que puede llevar.
+    Molde,
+    /// La ficha que cae por las rampas.
+    Ficha,
+    Rampa,
+    /// De dónde salen las piezas de la cinta, y quién las recoge.
+    Extremo,
+    Estacion,
+    /// Una pieza en una estación, con el valor que lleva al salir de ella.
+    Lata,
+    Despacho,
+    Insignia,
+    /// Alguien que lleva insignias.
+    Gremial,
+    /// Una copia del molde ajustable para un tipo.
+    Copia,
+    Ensayo,
+    Etapa,
+    /// Un aviso del paso: la aguja de un `if`, la vuelta de un bucle, el tubo de `?`.
+    Aviso,
+    /// Lo que alumbra la inspectora.
+    Linterna,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+#[serde(rename_all = "snake_case")]
+pub enum EstadoTarjeta {
+    Quieta,
+    /// Lo que está pasando ahora.
+    Activa,
+    /// Salió bien, o ya se pasó por aquí.
+    Bien,
+    /// Salió mal: una prueba roja, una puerta cerrada.
+    Mal,
+    /// Tendría que haber algo y no lo hay: se dibuja punteada.
+    Falta,
+}
+
+/// Lo que se cuenta solo en este paso.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+#[serde(tag = "tipo", rename_all = "snake_case")]
+pub enum Aviso {
+    /// La aguja de un `if` o de un `while`.
+    Decision { condicion: String, resultado: bool },
+    /// Una vuelta de un bucle, contando desde 1.
+    Vuelta { numero: u32 },
+    /// Un `Err` o un `None` vuelve con `?` a quien llamó.
+    Tubo { texto: String },
+}
+
+/// La linterna de la inspectora: el programa entró en pánico aquí.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub struct Linterna {
+    pub linea: u16,
+    /// El mensaje, tal como lo escribe el programa.
+    pub mensaje: String,
+    /// Lo que alumbra, si es algo de la memoria.
+    pub sobre: Option<Destino>,
 }
 
 /// Un cambio de este paso: la pieza que lleva halo y la frase que lo cuenta.
@@ -208,18 +555,130 @@ pub struct ErrorPrestamo {
     pub piezas_relacionadas: Vec<Id>,
 }
 
+impl Casillero {
+    /// `let x;`, a la espera de su primer valor.
+    pub(crate) fn sin_valor(&self) -> bool {
+        self.estado == EstadoCasillero::SinValor
+    }
+}
+
+impl Contenido {
+    /// Lo que hay al final de un camino de campos. `None` si no existe.
+    pub(crate) fn campo(&self, camino: &[&str]) -> Option<&Contenido> {
+        let Some((primero, resto)) = camino.split_first() else {
+            return Some(self);
+        };
+        match self {
+            Contenido::Compuesto { campos, .. } => campos
+                .iter()
+                .find(|c| c.nombre == *primero)
+                .and_then(|c| c.contenido.campo(resto)),
+            _ => None,
+        }
+    }
+
+    /// Cambia lo que hay al final del camino y devuelve lo que había. `movido`: la línea en la que
+    /// el campo entrega lo suyo, si es eso lo que pasa.
+    fn poner(
+        &mut self,
+        camino: &[&str],
+        nuevo: Contenido,
+        movido: Option<u16>,
+    ) -> Option<Contenido> {
+        let Some((primero, resto)) = camino.split_first() else {
+            return Some(std::mem::replace(self, nuevo));
+        };
+        let Contenido::Compuesto { campos, .. } = self else {
+            return None;
+        };
+        let campo = campos.iter_mut().find(|c| c.nombre == *primero)?;
+        if resto.is_empty() {
+            campo.movido = movido;
+        }
+        campo.contenido.poner(resto, nuevo, movido)
+    }
+
+    /// Los pases que guarda, también dentro de sus campos.
+    pub fn pases(&self) -> Vec<&Id> {
+        match self {
+            Contenido::Pase { pase } => vec![pase],
+            Contenido::Compuesto { campos, .. } => {
+                campos.iter().flat_map(|c| c.contenido.pases()).collect()
+            }
+            _ => Vec::new(),
+        }
+    }
+
+    /// Las taquillas de las que tiene la llave, también dentro de sus campos.
+    pub fn taquillas(&self) -> Vec<&Id> {
+        match self {
+            Contenido::Llave { taquilla, .. } => vec![taquilla],
+            Contenido::Compuesto { campos, .. } => campos
+                .iter()
+                .flat_map(|c| c.contenido.taquillas())
+                .collect(),
+            _ => Vec::new(),
+        }
+    }
+}
+
+impl FormaTaquilla {
+    /// Lo que guarda dentro, en el orden en que se vacía.
+    pub(crate) fn dentro(&self) -> Vec<&Contenido> {
+        match self {
+            FormaTaquilla::Texto { .. } => Vec::new(),
+            FormaTaquilla::Estante { elementos } => elementos.iter().collect(),
+            FormaTaquilla::Guardarropa { perchas } => {
+                perchas.iter().flat_map(|p| [&p.clave, &p.valor]).collect()
+            }
+        }
+    }
+
+    /// El hueco `indice`; en un guardarropa, el abrigo de esa percha.
+    fn hueco(&self, indice: usize) -> Option<&Contenido> {
+        match self {
+            FormaTaquilla::Texto { .. } => None,
+            FormaTaquilla::Estante { elementos } => elementos.get(indice),
+            FormaTaquilla::Guardarropa { perchas } => perchas.get(indice).map(|p| &p.valor),
+        }
+    }
+
+    pub(crate) fn ocupado(&self) -> usize {
+        match self {
+            FormaTaquilla::Texto { texto } => texto.len(),
+            FormaTaquilla::Estante { elementos } => elementos.len(),
+            FormaTaquilla::Guardarropa { perchas } => perchas.len(),
+        }
+    }
+}
+
+/// `dueno.nombre` en trozos. Un campo vacío es el sitio entero.
+pub(crate) fn partes(campo: &str) -> Vec<&str> {
+    campo.split('.').filter(|p| !p.is_empty()).collect()
+}
+
 impl Escena {
     /// La escena vacía, antes del primer paso.
     pub fn nueva(modo: Modo) -> Escena {
         Escena {
             bandejas: Vec::new(),
             taquillas: Vec::new(),
+            rotulos: Vec::new(),
             pases: Vec::new(),
+            tablero: None,
+            aviso: None,
+            supuesta: None,
             terminal: Vec::new(),
             modo,
             cambios: Vec::new(),
             conflicto: None,
+            linterna: None,
             contador: 0,
+            reloj: 0,
+            apuntes: Vec::new(),
+            intentos: Vec::new(),
+            rellenos: Vec::new(),
+            definiciones: Definiciones::default(),
         }
     }
 
@@ -281,22 +740,93 @@ impl Escena {
         }
     }
 
-    /// ¿Toca el pase `pase` al casillero `casillero`? Sí si lo mira entero o si mira un hueco de
-    /// la taquilla de la que tiene la llave (`&botines[0]` presta `botines`).
-    pub fn pase_toca(&self, pase: &Pase, casillero: &Casillero) -> bool {
-        match &pase.sobre {
-            Destino::Casillero { casillero: id } => *id == casillero.id,
-            Destino::Elemento { taquilla, .. } => {
-                matches!(&casillero.contenido, Contenido::Llave { taquilla: t, .. } if t == taquilla)
+    /// Lo que hay en el sitio que mira un pase. `None`: es un trozo, o ya no existe.
+    pub fn contenido(&self, sitio: &Destino) -> Option<&Contenido> {
+        match sitio {
+            Destino::Casillero { casillero } => self.casillero(casillero).map(|c| &c.contenido),
+            Destino::Campo { casillero, campo } => {
+                self.casillero(casillero)?.contenido.campo(&partes(campo))
             }
+            Destino::Elemento {
+                taquilla,
+                indice,
+                campo,
+            } => self
+                .taquilla(taquilla)?
+                .forma
+                .hueco(*indice)?
+                .campo(&partes(campo.as_deref().unwrap_or_default())),
+            Destino::Tramo { .. } | Destino::Rotulo { .. } => None,
         }
     }
 
-    /// Los pases vivos en el paso `paso` que tocan a `casillero`, en orden de creación.
+    /// Cambia lo que hay en un sitio y devuelve lo que había. `None`: ahí no se puede poner nada.
+    pub(crate) fn poner(
+        &mut self,
+        sitio: &Destino,
+        nuevo: Contenido,
+        movido: Option<u16>,
+    ) -> Option<Contenido> {
+        let (raiz, campo) = match sitio {
+            Destino::Casillero { casillero } => (&mut self.casillero_mut(casillero)?.contenido, ""),
+            Destino::Campo { casillero, campo } => (
+                &mut self.casillero_mut(casillero)?.contenido,
+                campo.as_str(),
+            ),
+            Destino::Elemento {
+                taquilla,
+                indice,
+                campo,
+            } => {
+                let hueco = match &mut self.taquilla_mut(taquilla)?.forma {
+                    FormaTaquilla::Texto { .. } => return None,
+                    FormaTaquilla::Estante { elementos } => elementos.get_mut(*indice)?,
+                    FormaTaquilla::Guardarropa { perchas } => &mut perchas.get_mut(*indice)?.valor,
+                };
+                (hueco, campo.as_deref().unwrap_or_default())
+            }
+            Destino::Tramo { .. } | Destino::Rotulo { .. } => return None,
+        };
+        raiz.poner(&partes(campo), nuevo, movido)
+    }
+
+    /// El casillero que responde de lo que mira un pase: el suyo o el dueño de la taquilla.
+    pub fn dueno_de(&self, sitio: &Destino) -> Option<&Casillero> {
+        match sitio {
+            Destino::Casillero { casillero } | Destino::Campo { casillero, .. } => {
+                self.casillero(casillero)
+            }
+            Destino::Elemento { taquilla, .. } | Destino::Tramo { taquilla, .. } => self
+                .casilleros()
+                .find(|c| self.contiene(&c.contenido, taquilla)),
+            Destino::Rotulo { .. } => None,
+        }
+    }
+
+    /// ¿Está la llave de `taquilla` en `contenido`, o en una taquilla de las que abre?
+    fn contiene(&self, contenido: &Contenido, taquilla: &str) -> bool {
+        contenido.taquillas().into_iter().any(|t| {
+            t == taquilla
+                || self.taquilla(t).is_some_and(|t| {
+                    t.forma
+                        .dentro()
+                        .into_iter()
+                        .any(|c| self.contiene(c, taquilla))
+                })
+        })
+    }
+
+    /// Los pases que existen sobre `casillero` o algo suyo y se van a usar después de este paso o en
+    /// él, en orden de creación. Es lo que se dibuja: el comprobador mira cada uso.
     pub fn pases_vivos_sobre(&self, casillero: &Casillero, paso: usize) -> Vec<&Pase> {
         self.pases
             .iter()
-            .filter(|p| p.vivo && p.paso_final >= paso && self.pase_toca(p, casillero))
+            .filter(|p| p.vivo && p.paso_final >= paso)
+            .filter(|p| {
+                p.deudas
+                    .iter()
+                    .any(|d| d.lugar.casillero == casillero.id && !d.lugar.ajeno())
+            })
             .collect()
     }
 
@@ -304,49 +834,135 @@ impl Escena {
     pub(crate) fn siguiente_numero_de_taquilla(&self) -> u16 {
         8 + self.taquillas.len() as u16
     }
-}
 
-/// ¿Es `Copy` este tipo? Los números, `bool`, `char` y los pases de visita (`&T`) se fotocopian;
-/// los `String`, los `Vec` y los pases de obra (`&mut T`), no.
-///
-/// Las tuplas y los *arrays* de tipos `Copy` también lo son, pero los guiones de S3 no los usan:
-/// aquí cuentan como no `Copy`, y si un guion lo necesita, la CI lo para al comparar con `rustc`.
-pub fn es_copia(tipo: &str) -> bool {
-    let tipo = tipo.trim();
-    if let Some(resto) = tipo.strip_prefix('&') {
-        return !resto.trim_start().starts_with("mut ");
+    /// ¿Es `Copy` ese tipo, contando los que el programa declara con `#[derive(Copy)]`?
+    pub(crate) fn es_copia(&self, tipo: &str) -> bool {
+        tipos::es_copia(tipo, &self.definiciones.copiables)
     }
-    matches!(
-        tipo,
-        "i8" | "i16"
-            | "i32"
-            | "i64"
-            | "i128"
-            | "isize"
-            | "u8"
-            | "u16"
-            | "u32"
-            | "u64"
-            | "u128"
-            | "usize"
-            | "f32"
-            | "f64"
-            | "bool"
-            | "char"
-    )
+
+    /// Si el programa no compila, la máquina del Escribano se para donde estaba.
+    pub(crate) fn parar_la_maquina(&mut self) {
+        let Some(tablero) = &mut self.tablero else {
+            return;
+        };
+        if tablero.clase == ClaseTablero::Maquina {
+            for t in &mut tablero.tarjetas {
+                if t.estado == EstadoTarjeta::Activa {
+                    t.estado = EstadoTarjeta::Mal;
+                }
+            }
+        }
+    }
+
+    /// Cómo se escribe un valor: `5`, `"oro"`, `[100, 250]`, `Some("carta")`, `&plano`...
+    pub fn escrito(&self, contenido: &Contenido) -> String {
+        let juntos = |partes: Vec<String>| partes.join(", ");
+        match contenido {
+            Contenido::Nada => "—".into(),
+            Contenido::Valor { texto } => texto.clone(),
+            Contenido::Rotulo { rotulo } => match self.rotulos.iter().find(|r| r.id == *rotulo) {
+                Some(r) => format!("\"{}\"", r.texto),
+                None => String::new(),
+            },
+            Contenido::Llave { taquilla, .. } => self
+                .taquilla(taquilla)
+                .map(|t| self.forma_escrita(&t.forma))
+                .unwrap_or_default(),
+            Contenido::Pase { pase } => self.pase(pase).map_or_else(String::new, |p| {
+                let signo = match p.tipo {
+                    TipoPase::Visita => "&",
+                    TipoPase::Obra => "&mut ",
+                };
+                format!("{signo}{}", self.mirado(&p.sobre))
+            }),
+            Contenido::Compuesto {
+                clase,
+                titulo,
+                campos,
+            } => {
+                let valores = || {
+                    campos.iter().map(|c| match c.movido {
+                        Some(_) => "—".into(),
+                        None => self.escrito(&c.contenido),
+                    })
+                };
+                match clase {
+                    ClaseCompuesto::Tupla if campos.len() == 1 => {
+                        format!("({},)", juntos(valores().collect()))
+                    }
+                    ClaseCompuesto::Tupla => format!("({})", juntos(valores().collect())),
+                    ClaseCompuesto::Fila => format!("[{}]", juntos(valores().collect())),
+                    _ if campos.is_empty() => titulo.clone(),
+                    ClaseCompuesto::Formulario | ClaseCompuesto::Navaja => {
+                        let campos = campos
+                            .iter()
+                            .zip(valores())
+                            .map(|(c, valor)| format!("{}: {valor}", c.nombre));
+                        format!("{titulo} {{ {} }}", juntos(campos.collect()))
+                    }
+                    _ => format!("{titulo}({})", juntos(valores().collect())),
+                }
+            }
+        }
+    }
+
+    pub(crate) fn forma_escrita(&self, forma: &FormaTaquilla) -> String {
+        match forma {
+            FormaTaquilla::Texto { texto } => format!("\"{texto}\""),
+            FormaTaquilla::Estante { elementos } => {
+                let elementos: Vec<String> = elementos.iter().map(|c| self.escrito(c)).collect();
+                format!("[{}]", elementos.join(", "))
+            }
+            FormaTaquilla::Guardarropa { perchas } => {
+                let parejas: Vec<String> = perchas
+                    .iter()
+                    .map(|p| format!("{}: {}", self.escrito(&p.clave), self.escrito(&p.valor)))
+                    .collect();
+                format!("{{{}}}", parejas.join(", "))
+            }
+        }
+    }
+
+    /// Lo que deja mirar un pase, tal como se escribe en el programa: `plano` o `botines[0]`.
+    pub fn mirado(&self, sitio: &Destino) -> String {
+        let dueno = |sitio| {
+            self.dueno_de(sitio)
+                .map_or_else(|| "?".to_string(), |c| c.nombre.clone())
+        };
+        match sitio {
+            Destino::Casillero { .. } => dueno(sitio),
+            Destino::Campo { campo, .. } => format!("{}.{campo}", dueno(sitio)),
+            Destino::Elemento { indice, campo, .. } => {
+                let campo = campo.as_ref().map(|c| format!(".{c}")).unwrap_or_default();
+                format!("{}[{indice}]{campo}", dueno(sitio))
+            }
+            Destino::Tramo { desde, hasta, .. } => format!("{}[{desde}..{hasta}]", dueno(sitio)),
+            Destino::Rotulo { rotulo } => self.escrito(&Contenido::Rotulo {
+                rotulo: rotulo.clone(),
+            }),
+        }
+    }
 }
 
 #[cfg(test)]
 mod pruebas {
-    use super::es_copia;
+    use super::*;
+
+    fn lugar(casillero: &str, camino: &[&str]) -> Lugar {
+        Lugar {
+            casillero: casillero.into(),
+            camino: camino.iter().map(ToString::to_string).collect(),
+        }
+    }
 
     #[test]
-    fn que_tipos_son_copy() {
-        assert!(es_copia("i32"));
-        assert!(es_copia("&String"));
-        assert!(es_copia("&str"));
-        assert!(!es_copia("&mut String"));
-        assert!(!es_copia("String"));
-        assert!(!es_copia("Vec<i32>"));
+    fn dos_campos_distintos_no_se_pisan() {
+        let caja = lugar("c1", &[]);
+        let (a, b) = (lugar("c1", &["a"]), lugar("c1", &["b"]));
+        assert!(caja.se_pisa_con(&a) && a.se_pisa_con(&caja));
+        assert!(a.se_pisa_con(&a));
+        assert!(!a.se_pisa_con(&b));
+        assert!(!a.se_pisa_con(&lugar("c2", &["a"])));
+        assert!(!a.ajeno() && lugar("c1", &["*", "a"]).ajeno());
     }
 }

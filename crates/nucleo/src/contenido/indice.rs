@@ -270,10 +270,10 @@ json::campos! { Malentendido { id, concepto, cuaderno; contraste } }
 
 /// Uno de los archivos de `distritos/`: los retos de un distrito, o de una de sus salas.
 ///
-/// `G` es el tipo de los guiones de las láminas. Va como parámetro porque viven en otro *crate*,
-/// `memoria`: `xtask` los escribe, `nucleo-web` los lee y el núcleo solo los deja pasar.
+/// `L` es lo de las láminas: los guiones y los minijuegos. Va como parámetro porque viven en otro
+/// *crate*, `memoria`: `xtask` los escribe, `laminas-web` los lee y el núcleo solo los deja pasar.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-pub struct ArchivoDistrito<G> {
+pub struct ArchivoDistrito<L> {
     pub version: u32,
     /// El `id` del distrito.
     pub distrito: String,
@@ -282,9 +282,9 @@ pub struct ArchivoDistrito<G> {
     pub retos: Vec<Reto>,
     /// Los malentendidos que citan esos retos.
     pub malentendidos: Vec<Malentendido>,
-    pub guiones: Vec<G>,
+    pub laminas: L,
 }
-json::campos! { ArchivoDistrito<G> { version, distrito, sala, retos, malentendidos, guiones } }
+json::campos! { ArchivoDistrito<L> { version, distrito, sala, retos, malentendidos, laminas } }
 
 #[cfg(test)]
 mod pruebas {

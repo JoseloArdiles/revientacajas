@@ -3,8 +3,8 @@
 //! - `indice.json`: distritos, cajas, conceptos y secciones del Libro. Se descarga al abrir el juego.
 //! - `coleccion.<huella>.json`: las insignias y los cosméticos. Se descarga después: para jugar no hace
 //!   falta.
-//! - `distritos/<distrito>.<huella>.json`: sus retos, los malentendidos que citan y los guiones de
-//!   sus láminas. El Archivo Municipal se parte por salas. La huella cambia con el contenido, así que
+//! - `distritos/<distrito>.<huella>.json`: sus retos, los malentendidos que citan, los guiones de sus
+//!   láminas y sus minijuegos. El Archivo Municipal se parte por salas. La huella cambia con el contenido, así que
 //!   el navegador nunca usa una copia vieja.
 //!
 //! Las formas son las de `nucleo::contenido`, y antes de darlo por bueno se carga todo en un
@@ -14,7 +14,7 @@
 use std::collections::BTreeSet;
 use std::path::Path;
 
-use memoria::Guion;
+use memoria::{Guion, Laminas, Minijuego};
 use nucleo::contenido::{
     ArchivoDistrito, ArchivoIndice, Concepto, Distrito, Indice, Malentendido, Ranura, SeccionLibro,
     VERSION_CONTENIDO,
@@ -123,7 +123,10 @@ pub fn generar(
                 sala: sala.map(|s| s.nombre().to_string()),
                 retos,
                 malentendidos: malentendidos(contenido, &suyos),
-                guiones: guiones(contenido, distrito, sala, &suyos),
+                laminas: Laminas {
+                    guiones: guiones(contenido, distrito, sala, &suyos),
+                    minijuegos: minijuegos(distrito, sala),
+                },
             };
             let nombre = match sala {
                 None => f.id.clone(),
@@ -244,7 +247,7 @@ fn comprobar(archivos: &[ArchivoJson]) -> Result<(), String> {
         let leido = if coleccion.as_ref() == Some(&archivo.ruta) {
             catalogo.cargar_coleccion(&archivo.texto)
         } else {
-            catalogo.cargar_json::<Guion>(&archivo.texto).map(drop)
+            catalogo.cargar_json::<Laminas>(&archivo.texto).map(drop)
         };
         leido.map_err(|e| format!("{}: {e}", archivo.ruta))?;
     }
@@ -379,15 +382,22 @@ fn guiones(
         })
         .collect();
     let propio = |id: &str| {
-        distrito.guiones.iter().any(|g| g.guion.id == id)
+        distrito.guiones.iter().any(|g| g.lamina.id == id)
             && sala.is_none_or(|s| s == sala_del_capitulo(id))
     };
     contenido
         .guiones()
-        .map(|g| &g.guion)
+        .map(|g| &g.lamina)
         .filter(|g| pedidos.contains(g.id.as_str()) || propio(&g.id))
         .cloned()
         .collect()
+}
+
+/// Los minijuegos van con la entrada del distrito: en el Archivo, con la primera sala.
+fn minijuegos(distrito: &leer::Distrito, sala: Option<Sala>) -> Vec<Minijuego> {
+    let entrada = sala.is_none_or(|s| s == Sala::P06a);
+    let suyos = distrito.minijuegos.iter().filter(|_| entrada);
+    suyos.map(|m| m.lamina.clone()).collect()
 }
 
 fn conceptos(contenido: &Contenido) -> Vec<Concepto> {

@@ -6,12 +6,12 @@
 //!
 //! La interfaz usa una sola clase, `Motor`. El contenido le llega en dos tiempos: `indice.json` en el
 //! constructor y cada distrito, cuando se entra en él, con `cargar_distrito`. La partida solo cambia
-//! por `despachar(accion, ahora)`, y las láminas salen de `guion(id, ancho)`.
+//! por `despachar(accion, ahora)`. Las láminas van en otro WASM, el de `laminas-web`: aquí no hacen
+//! falta.
 //!
 //! Lo que se pinta en todas partes viene en `vista()`. Las pantallas grandes tienen la suya y se pide
 //! al abrirlas: `llavero()`, `expediente()`, `estuche()` y `trastienda()`.
 
-use memoria::{Guion, GuionResuelto};
 use nucleo::{Accion, CajaId, Cargada, Catalogo, Partida, Resultado, VistaPartida};
 use nucleo::{VistaExpediente, VistaInsignia, VistaLlave, VistaTrastienda};
 use serde::Serialize;
@@ -31,8 +31,6 @@ pub struct VistaEstuche(Vec<VistaInsignia>);
 pub struct Motor {
     partida: Partida,
     catalogo: Catalogo,
-    /// Los guiones de los distritos cargados. El núcleo no sabe de láminas: los guarda la fachada.
-    guiones: Vec<Guion>,
     migrada: bool,
     apartadas: Vec<CajaId>,
 }
@@ -73,7 +71,6 @@ impl Motor {
         Ok(Motor {
             partida,
             catalogo,
-            guiones: Vec::new(),
             migrada,
             apartadas,
         })
@@ -92,15 +89,12 @@ impl Motor {
         self.apartadas.iter().map(|id| id.0.clone()).collect()
     }
 
-    /// Añade los retos y los guiones de un distrito: el texto de uno de los archivos del índice.
-    /// Cargar dos veces el mismo no hace nada.
+    /// Añade los retos de un distrito: el texto de uno de los archivos del índice. Cargar dos veces el
+    /// mismo no hace nada.
+    ///
+    /// Las láminas que trae las lee aparte su propio motor, el de `laminas-web`.
     pub fn cargar_distrito(&mut self, json: &str) -> Result<(), JsError> {
-        for guion in self.catalogo.cargar_json::<Guion>(json)? {
-            if self.guiones.iter().all(|g| g.id != guion.id) {
-                self.guiones.push(guion);
-            }
-        }
-        Ok(())
+        Ok(self.catalogo.cargar_json(json)?)
     }
 
     /// El archivo que hay que descargar y pasar a `cargar_distrito` antes de empezar una caja, con la
@@ -168,24 +162,6 @@ impl Motor {
     /// de JavaScript.
     pub fn exportar(&self) -> String {
         self.partida.exportar()
-    }
-
-    /// Los identificadores de los guiones cargados: `["G05-mover-string", ...]`.
-    pub fn guiones(&self) -> Vec<String> {
-        self.guiones.iter().map(|g| g.id.clone()).collect()
-    }
-
-    /// Un guion resuelto para una lámina de `ancho` unidades (480 en escritorio, 320 en móvil): cada
-    /// paso con su escena, su disposición y su error si lo hay (plan 6.9.9).
-    pub fn guion(&self, id: &str, ancho: i32) -> Result<Ts<GuionResuelto>, JsError> {
-        let guion = self
-            .guiones
-            .iter()
-            .find(|g| g.id == id)
-            .ok_or_else(|| JsError::new(&format!("no está cargado el guion «{id}»")))?;
-        let resuelto =
-            memoria::preparar(guion, ancho).map_err(|e| JsError::new(&format!("{id}: {e}")))?;
-        Ok(resuelto.into_ts()?)
     }
 }
 

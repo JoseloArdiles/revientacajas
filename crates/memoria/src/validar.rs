@@ -5,9 +5,9 @@
 //! Lo que el programa **hace** (si compila, qué error da) lo comprueba [`crate::verificar`]
 //! contra el comprobador de juguete y contra `rustc`.
 
-use rustc_lexer::{FrontmatterAllowed, LiteralKind, TokenKind, tokenize};
-
-use crate::guion::{Guion, Op, ResultadoDeclarado};
+use crate::codigo;
+use crate::escena::Clase;
+use crate::guion::{Etapa, Guion, Op, ResultadoDeclarado, Valor};
 
 /// Largo máximo del título (6.6 y formato de guion).
 pub const MAXIMO_TITULO: usize = 48;
@@ -29,9 +29,9 @@ pub fn validar(guion: &Guion) -> Vec<String> {
             "titulo: {largo} caracteres; tiene que tener entre 1 y {MAXIMO_TITULO}"
         ));
     }
-    if guion.escena != "memoria" {
+    if Clase::de(&guion.escena).is_none() {
         problemas.push(format!(
-            "escena «{}»: de momento solo existe «memoria»",
+            "escena «{}»: tiene que ser memoria, molde, rampas, cinta, organigrama, insignias, ensayos o maquina",
             guion.escena
         ));
     }
@@ -41,6 +41,14 @@ pub fn validar(guion: &Guion) -> Vec<String> {
 
     let lineas: Vec<&str> = guion.codigo.lines().collect();
     let variables = variables_por_linea(&guion.codigo);
+    let alcance = codigo::lineas(&guion.codigo);
+    let navajas: Vec<&str> = guion
+        .pasos
+        .iter()
+        .flat_map(|p| &p.ops)
+        .filter(|op| lleva_navaja(op))
+        .filter_map(|op| op.variables().first().copied())
+        .collect();
     let no_compila = matches!(guion.resultado, ResultadoDeclarado::NoCompila { .. });
     if let ResultadoDeclarado::NoCompila { errores } = &guion.resultado
         && errores.is_empty()
@@ -48,6 +56,8 @@ pub fn validar(guion: &Guion) -> Vec<String> {
         problemas.push("resultado: «no_compila» sin ningún error declarado".into());
     }
 
+    // Las líneas en las que se declaran los parámetros de cada función a la que se entra.
+    let mut firmas = Vec::new();
     for (i, paso) in guion.pasos.iter().enumerate() {
         let n = i + 1;
         let linea = paso.linea as usize;
@@ -68,15 +78,39 @@ pub fn validar(guion: &Guion) -> Vec<String> {
             problemas.push(format!("paso {n}: no tiene ninguna operación"));
         }
         for op in &paso.ops {
-            if no_compila && matches!(op, Op::Imprimir { .. }) {
+            if no_compila && let Some(que) = solo_al_ejecutar(op) {
                 problemas.push(format!(
-                    "paso {n}: `imprimir` en un guion que no compila: un programa que no compila no imprime nada (garantía 7)"
+                    "paso {n}: {que} en un guion que no compila: ese programa no llega a ejecutarse (garantía 7)"
                 ));
             }
-            // Cada variable que nombra el paso tiene que estar escrita en su línea de código.
-            // Así un paso no puede contar algo de una variable que esa línea ni menciona.
+            if !no_compila && let Op::Rechazar { .. } = op {
+                problemas.push(format!("paso {n}: `rechazar` en un guion que compila"));
+            }
+            if let Op::Entrar {
+                firma: Some(firma), ..
+            } = op
+            {
+                firmas.push(*firma);
+                if usize::from(*firma) > lineas.len() || *firma == 0 {
+                    problemas.push(format!(
+                        "paso {n}: la firma, en la línea {firma}, no existe"
+                    ));
+                }
+            }
+            // Cada variable que nombra el paso tiene que estar escrita en su línea de código (o en
+            // las que siguen, si la sentencia no cabe en una). Así un paso no puede contar algo de
+            // una variable que esa línea ni menciona.
+            let es_navaja = lleva_navaja(op);
+            let hasta = if es_navaja {
+                alcance[linea - 1].cuerpo
+            } else {
+                alcance[linea - 1].sentencia
+            };
+            let escritas = &variables[linea - 1..usize::from(hasta)];
             for v in op.variables() {
-                if !variables[linea - 1].iter().any(|x| x == v) {
+                // El cuerpo de una navaja nombra lo que lleva (`contar.n`), pero no a ella.
+                let de_la_navaja = !matches!(op, Op::Llamar { .. }) && navajas.contains(&v);
+                if !de_la_navaja && !escritas.iter().flatten().any(|x| x == v) {
                     problemas.push(format!(
                         "paso {n}: la línea {linea} no menciona `{v}` («{}»)",
                         lineas[linea - 1].trim()
@@ -86,28 +120,52 @@ pub fn validar(guion: &Guion) -> Vec<String> {
         }
     }
 
-    // Cobertura (garantía 5): cada línea con código tiene un paso o un motivo para saltarla.
-    for (i, texto) in lineas.iter().enumerate() {
-        let linea = (i + 1) as u16;
-        let con_paso = guion.pasos.iter().any(|p| p.linea == linea);
-        let saltada = guion.lineas_sin_paso.iter().find(|s| s.linea == linea);
-        match (tiene_codigo(texto), con_paso, saltada) {
-            (true, false, None) => problemas.push(format!(
-                "la línea {linea} tiene código y ningún paso: añade un paso o ponla en lineas_sin_paso con su motivo"
+    // Cobertura (garantía 5): cada línea con código tiene un paso o un motivo para saltarla. Un paso
+    // cubre su sentencia entera, y entrar en una función, la firma.
+    let mut cubiertas = vec![false; lineas.len()];
+    for inicio in guion.pasos.iter().map(|p| p.linea).chain(firmas) {
+        if let Some(l) = usize::from(inicio)
+            .checked_sub(1)
+            .and_then(|n| alcance.get(n))
+        {
+            cubiertas[usize::from(inicio) - 1..usize::from(l.sentencia)].fill(true);
+        }
+    }
+    for (i, linea) in alcance.iter().enumerate() {
+        let n = (i + 1) as u16;
+        let con_paso = guion.pasos.iter().any(|p| p.linea == n);
+        let saltada = guion.lineas_sin_paso.iter().find(|s| s.linea == n);
+        match (linea.con_codigo, saltada) {
+            (true, None) if !cubiertas.get(i).copied().unwrap_or(true) => problemas.push(format!(
+                "la línea {n} tiene código y ningún paso: añade un paso o ponla en lineas_sin_paso con su motivo"
             )),
-            (_, true, Some(_)) => problemas.push(format!(
-                "la línea {linea} está en lineas_sin_paso pero tiene un paso"
+            (_, Some(_)) if con_paso => problemas.push(format!(
+                "la línea {n} está en lineas_sin_paso pero tiene un paso"
             )),
-            (false, _, Some(_)) => problemas.push(format!(
-                "la línea {linea} está en lineas_sin_paso pero no tiene código"
+            (false, Some(_)) => problemas.push(format!(
+                "la línea {n} está en lineas_sin_paso pero no tiene código"
             )),
-            (_, _, Some(s)) if s.motivo.trim().is_empty() => problemas.push(format!(
-                "la línea {linea} está en lineas_sin_paso sin motivo"
+            (_, Some(s)) if s.motivo.trim().is_empty() => problemas.push(format!(
+                "la línea {n} está en lineas_sin_paso sin motivo"
             )),
             _ => {}
         }
     }
     problemas
+}
+
+/// Las operaciones que cuentan algo que solo pasa con el programa en marcha.
+fn solo_al_ejecutar(op: &Op) -> Option<&'static str> {
+    Some(match op {
+        Op::Imprimir { .. } => "`imprimir`",
+        Op::Panico { .. } => "`panico`",
+        Op::Ensayo { .. } => "`ensayo`",
+        Op::Etapa {
+            etapa: Etapa::Maletin | Etapa::Ejecucion,
+            ..
+        } => "una `etapa` posterior a la revisión",
+        _ => return None,
+    })
 }
 
 /// `G05-mover-string`: G, dos cifras, guion y palabras en minúsculas separadas por guiones.
@@ -126,65 +184,26 @@ fn id_valido(id: &str) -> bool {
     })
 }
 
-/// ¿Tiene código esta línea? No cuentan las vacías, las que solo cierran o abren un bloque
-/// (`}`, `{`) ni los comentarios.
-fn tiene_codigo(linea: &str) -> bool {
-    let t = linea.trim();
-    !(t.is_empty() || t == "}" || t == "{" || t == "};" || t.starts_with("//"))
+/// ¿Declara una *closure*?
+fn lleva_navaja(op: &Op) -> bool {
+    matches!(
+        op,
+        Op::Declarar {
+            valor: Some(Valor::Navaja(_)),
+            ..
+        }
+    )
 }
 
-/// Los nombres que aparecen en cada línea del código: identificadores y, dentro de las cadenas de
-/// `println!`, los `{nombre}` de los argumentos en línea. Usa el analizador léxico real de `rustc`.
+/// Los nombres que aparecen en cada línea del código.
 pub fn variables_por_linea(codigo: &str) -> Vec<Vec<String>> {
     let mut lineas = vec![Vec::new(); codigo.lines().count().max(1)];
-    let mut linea = 0usize;
-    let mut inicio = 0usize;
-    for token in tokenize(codigo, FrontmatterAllowed::No) {
-        let fin = inicio + token.len as usize;
-        let texto = &codigo[inicio..fin];
-        let destino = linea.min(lineas.len() - 1);
-        match token.kind {
-            TokenKind::Ident | TokenKind::RawIdent => {
-                lineas[destino].push(texto.trim_start_matches("r#").to_string());
-            }
-            TokenKind::Literal {
-                kind: LiteralKind::Str { .. } | LiteralKind::RawStr { .. },
-                ..
-            } => lineas[destino].extend(argumentos_en_linea(texto)),
-            _ => {}
+    for nombre in codigo::nombres(codigo) {
+        if let Some(linea) = lineas.get_mut(usize::from(nombre.linea) - 1) {
+            linea.push(nombre.texto);
         }
-        linea += texto.matches('\n').count();
-        inicio = fin;
     }
     lineas
-}
-
-/// `"{maleta} y {copia:?}"` → `maleta`, `copia`. Las llaves dobles `{{` no cuentan.
-fn argumentos_en_linea(cadena: &str) -> Vec<String> {
-    let mut nombres = Vec::new();
-    let mut letras = cadena.chars().peekable();
-    while let Some(c) = letras.next() {
-        if c != '{' {
-            continue;
-        }
-        if letras.peek() == Some(&'{') {
-            letras.next();
-            continue;
-        }
-        let mut nombre = String::new();
-        while let Some(&c) = letras.peek() {
-            if c.is_alphanumeric() || c == '_' {
-                nombre.push(c);
-                letras.next();
-            } else {
-                break;
-            }
-        }
-        if !nombre.is_empty() && !nombre.starts_with(|c: char| c.is_ascii_digit()) {
-            nombres.push(nombre);
-        }
-    }
-    nombres
 }
 
 #[cfg(test)]

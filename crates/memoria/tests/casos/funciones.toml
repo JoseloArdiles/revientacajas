@@ -1,0 +1,358 @@
+# Pases que entran y salen de funciones: E0106, E0515 y los hilos `'a`.
+#
+# Cada caso es un programa pequeño con su guion. `tests/rustc.rs` exige que el comprobador de juguete
+# y el `rustc` de verdad digan lo mismo: el código del error, su línea y las relacionadas.
+# `espera` guarda esa respuesta, para poder probar el comprobador en un equipo sin taller.
+
+
+[[caso]]
+nombre = "lo-que-devuelve-mantiene-el-pase"
+espera = "E0502 en la línea 7 (relacionadas: 6 y 8)"
+codigo = '''
+fn primera(s: &String) -> &str {
+    &s[0..3]
+}
+fn main() {
+    let mut texto = String::from("oro y plata");
+    let palabra = primera(&texto);
+    texto.clear();
+    println!("{palabra}");
+}
+'''
+pasos = [
+  [4, [{ op = "entrar", funcion = "main" }]],
+  [5, [{ op = "declarar", variable = "texto", mutable = true, valor = { texto = "oro y plata" } }]],
+  [6, [{ op = "entrar", funcion = "primera", argumentos = [{ parametro = "s", valor = { pase = { de = "texto", tipo = "visita" } } }], firma = 1 }]],
+  [2, [{ op = "volver", valor = { pase = { de = "s", tipo = "visita", tramo = [0, 3] } }, a = "palabra" }]],
+  [7, [{ op = "modificar", variable = "texto", nuevo = { texto = "" } }]],
+  [8, [{ op = "usar", variable = "palabra" }]],
+]
+
+[[caso]]
+nombre = "si-ya-no-se-usa-no-pasa-nada"
+espera = "compila"
+salida = "oro\n[]\n"
+codigo = '''
+fn primera(s: &String) -> &str {
+    &s[0..3]
+}
+fn main() {
+    let mut texto = String::from("oro y plata");
+    let palabra = primera(&texto);
+    println!("{palabra}");
+    texto.clear();
+    println!("[{texto}]");
+}
+'''
+pasos = [
+  [4, [{ op = "entrar", funcion = "main" }]],
+  [5, [{ op = "declarar", variable = "texto", mutable = true, valor = { texto = "oro y plata" } }]],
+  [6, [{ op = "entrar", funcion = "primera", argumentos = [{ parametro = "s", valor = { pase = { de = "texto", tipo = "visita" } } }], firma = 1 }]],
+  [2, [{ op = "volver", valor = { pase = { de = "s", tipo = "visita", tramo = [0, 3] } }, a = "palabra" }]],
+  [7, [{ op = "usar", variable = "palabra" }, { op = "imprimir", texto = "oro" }]],
+  [8, [{ op = "modificar", variable = "texto", nuevo = { texto = "" } }]],
+  [9, [{ op = "usar", variable = "texto" }, { op = "imprimir", texto = "[]" }]],
+  [10, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "devolver-un-pase-de-lo-suyo"
+espera = "E0515 en la línea 3 (sin relacionadas)"
+codigo = '''
+fn crear() -> &'static String {
+    let llave = String::from("x");
+    &llave
+}
+fn main() {
+    crear();
+}
+'''
+pasos = [
+  [5, [{ op = "entrar", funcion = "main" }]],
+  [6, [{ op = "entrar", funcion = "crear", firma = 1 }]],
+  [2, [{ op = "declarar", variable = "llave", valor = { texto = "x" } }]],
+  [3, [{ op = "volver", valor = { pase = { de = "llave", tipo = "visita" } } }]],
+]
+
+[[caso]]
+nombre = "devolver-un-pase-guardado"
+espera = "E0515 en la línea 4 (relacionadas: 3)"
+codigo = '''
+fn crear<'a>() -> &'a String {
+    let llave = String::from("x");
+    let pase = &llave;
+    pase
+}
+fn main() {
+    crear();
+}
+'''
+pasos = [
+  [6, [{ op = "entrar", funcion = "main" }]],
+  [7, [{ op = "entrar", funcion = "crear", firma = 1 }]],
+  [2, [{ op = "declarar", variable = "llave", valor = { texto = "x" } }]],
+  [3, [{ op = "prestar", de = "llave", a = "pase", tipo = "visita" }]],
+  [4, [{ op = "volver", valor = { copiar = "pase" } }]],
+]
+
+[[caso]]
+nombre = "devolver-un-pase-de-un-parametro"
+espera = "E0515 en la línea 2 (sin relacionadas)"
+codigo = '''
+fn crear<'a>(llave: String) -> &'a str {
+    llave.as_str()
+}
+fn main() {
+    crear(String::from("x"));
+}
+'''
+pasos = [
+  [4, [{ op = "entrar", funcion = "main" }]],
+  [5, [{ op = "entrar", funcion = "crear", argumentos = [{ parametro = "llave", valor = { texto = "x" } }], firma = 1 }]],
+  [2, [{ op = "volver", valor = { pase = { de = "llave", tipo = "visita" } } }]],
+]
+
+[[caso]]
+nombre = "devolver-un-trozo-de-lo-suyo"
+espera = "E0515 en la línea 3 (sin relacionadas)"
+codigo = '''
+fn crear<'a>() -> &'a str {
+    let llave = String::from("xyz");
+    &llave[0..2]
+}
+fn main() {
+    crear();
+}
+'''
+pasos = [
+  [5, [{ op = "entrar", funcion = "main" }]],
+  [6, [{ op = "entrar", funcion = "crear", firma = 1 }]],
+  [2, [{ op = "declarar", variable = "llave", valor = { texto = "xyz" } }]],
+  [3, [{ op = "volver", valor = { pase = { de = "llave", tipo = "visita", tramo = [0, 2] } } }]],
+]
+
+[[caso]]
+nombre = "devolver-un-cartel-de-lo-suyo"
+espera = "E0515 en la línea 6 (sin relacionadas)"
+codigo = '''
+struct Cartel<'a> {
+    texto: &'a str,
+}
+fn crear<'a>() -> Cartel<'a> {
+    let llave = String::from("xyz");
+    Cartel { texto: &llave }
+}
+fn main() {
+    crear();
+}
+'''
+pasos = [
+  [8, [{ op = "entrar", funcion = "main" }]],
+  [9, [{ op = "entrar", funcion = "crear", firma = 4 }]],
+  [5, [{ op = "declarar", variable = "llave", valor = { texto = "xyz" } }]],
+  [6, [{ op = "volver", valor = { formulario = { tipo = "Cartel<'a>", campos = [["texto", { pase = { de = "llave", tipo = "visita" } }]] } } }]],
+]
+
+[[caso]]
+nombre = "devolver-lo-que-se-recibio"
+espera = "compila"
+salida = "x\n"
+codigo = '''
+fn f(a: &String) -> &String {
+    let p = &*a;
+    p
+}
+fn main() {
+    let s = String::from("x");
+    let r = f(&s);
+    println!("{r}");
+}
+'''
+pasos = [
+  [5, [{ op = "entrar", funcion = "main" }]],
+  [6, [{ op = "declarar", variable = "s", valor = { texto = "x" } }]],
+  [7, [{ op = "entrar", funcion = "f", argumentos = [{ parametro = "a", valor = { pase = { de = "s", tipo = "visita" } } }], firma = 1 }]],
+  [2, [{ op = "prestar", de = "*a", a = "p", tipo = "visita" }]],
+  [3, [{ op = "volver", valor = { copiar = "p" }, a = "r" }]],
+  [8, [{ op = "usar", variable = "r" }, { op = "imprimir", texto = "x" }]],
+  [9, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "el-hilo-ata-los-dos"
+espera = "E0597 en la línea 9 (relacionadas: 8, 10 y 11)"
+codigo = '''
+fn mas_largo<'a>(a: &'a str, b: &'a str) -> &'a str {
+    if a.len() > b.len() { a } else { b }
+}
+fn main() {
+    let largo = String::from("larguisimo");
+    let resultado;
+    {
+        let corto = String::from("yo");
+        resultado = mas_largo(&largo, &corto);
+    }
+    println!("{resultado}");
+}
+'''
+pasos = [
+  [4, [{ op = "entrar", funcion = "main" }]],
+  [5, [{ op = "declarar", variable = "largo", valor = { texto = "larguisimo" } }]],
+  [6, [{ op = "declarar", variable = "resultado", tipo = "&str" }]],
+  [7, [{ op = "abrir_ambito" }]],
+  [8, [{ op = "declarar", variable = "corto", valor = { texto = "yo" } }]],
+  [9, [{ op = "entrar", funcion = "mas_largo", argumentos = [{ parametro = "a", valor = { pase = { de = "largo", tipo = "visita" } } }, { parametro = "b", valor = { pase = { de = "corto", tipo = "visita" } } }], firma = 1 }]],
+  [2, [{ op = "volver", valor = { copiar = "a" }, a = "resultado", hilos = ["a", "b"] }]],
+  [10, [{ op = "cerrar_ambito" }]],
+  [11, [{ op = "usar", variable = "resultado" }]],
+]
+
+[[caso]]
+nombre = "el-hilo-ata-tambien-al-que-no-salio"
+espera = "E0502 en la línea 8 (relacionadas: 7 y 9)"
+codigo = '''
+fn elegir<'a>(a: &'a String, b: &'a String) -> &'a String {
+    if a.len() > 1 { a } else { b }
+}
+fn main() {
+    let mut x = String::from("x");
+    let y = String::from("y");
+    let r = elegir(&x, &y);
+    x.push('z');
+    println!("{r}");
+}
+'''
+pasos = [
+  [4, [{ op = "entrar", funcion = "main" }]],
+  [5, [{ op = "declarar", variable = "x", mutable = true, valor = { texto = "x" } }]],
+  [6, [{ op = "declarar", variable = "y", valor = { texto = "y" } }]],
+  [7, [{ op = "entrar", funcion = "elegir", argumentos = [{ parametro = "a", valor = { pase = { de = "x", tipo = "visita" } } }, { parametro = "b", valor = { pase = { de = "y", tipo = "visita" } } }], firma = 1 }]],
+  [2, [{ op = "volver", valor = { copiar = "b" }, a = "r", hilos = ["a", "b"] }]],
+  [8, [{ op = "modificar", variable = "x", nuevo = { texto = "xz" } }]],
+  [9, [{ op = "usar", variable = "r" }]],
+]
+
+[[caso]]
+nombre = "con-dos-hilos-el-otro-queda-libre"
+espera = "compila"
+salida = "x yz\n"
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn main() {
+    let _x = Taquilla("x");
+    let _y = Taquilla("y");
+}
+'''
+codigo = '''
+fn elegir<'a, 'b>(a: &'a String, _b: &'b String) -> &'a String {
+    a
+}
+fn main() {
+    let x = String::from("x");
+    let mut y = String::from("y");
+    let r = elegir(&x, &y);
+    y.push('z');
+    println!("{r} {y}");
+}
+'''
+pasos = [
+  [4, [{ op = "entrar", funcion = "main" }]],
+  [5, [{ op = "declarar", variable = "x", valor = { texto = "x" } }]],
+  [6, [{ op = "declarar", variable = "y", mutable = true, valor = { texto = "y" } }]],
+  [7, [{ op = "entrar", funcion = "elegir", argumentos = [{ parametro = "a", valor = { pase = { de = "x", tipo = "visita" } } }, { parametro = "_b", valor = { pase = { de = "y", tipo = "visita" } } }], firma = 1 }]],
+  [2, [{ op = "volver", valor = { copiar = "a" }, a = "r" }]],
+  [8, [{ op = "modificar", variable = "y", nuevo = { texto = "yz" } }]],
+  [9, [
+    { op = "usar", variable = "r" },
+    { op = "usar", variable = "y" },
+    { op = "imprimir", texto = "x yz" },
+  ]],
+  [10, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "de-quien-es-el-pase"
+espera = "E0106 en la línea 1 (sin relacionadas)"
+codigo = '''
+fn elegir(a: &String, b: &String) -> &String {
+    a
+}
+fn main() {}
+'''
+pasos = [
+  [1, [{ op = "declarar_funcion", nombre = "elegir", parametros = ["a: &String", "b: &String"], retorno = "&String" }]],
+]
+
+[[caso]]
+nombre = "con-self-se-sabe"
+espera = "compila"
+codigo = '''
+struct C {
+    n: String,
+}
+impl C {
+    fn nombre(&self, _otro: &str) -> &str {
+        &self.n
+    }
+}
+fn main() {}
+'''
+pasos = [
+  [5, [{ op = "declarar_funcion", nombre = "nombre", parametros = ["&self", "_otro: &str"], retorno = "&str" }]],
+]
+
+[[caso]]
+nombre = "con-un-solo-pase-se-sabe"
+espera = "compila"
+codigo = '''
+fn igual(a: &str, _n: i32) -> &str {
+    a
+}
+fn main() {}
+'''
+pasos = [
+  [1, [{ op = "declarar_funcion", nombre = "igual", parametros = ["a: &str", "_n: i32"], retorno = "&str" }]],
+]
+
+[[caso]]
+nombre = "un-campo-que-no-dice-cuanto-dura"
+espera = "E0106 en la línea 3 (sin relacionadas)"
+codigo = '''
+struct Cartel {
+    alto: i32,
+    texto: &str,
+}
+fn main() {}
+'''
+pasos = [
+  [1, [{ op = "declarar_formulario", nombre = "Cartel", campos = ["alto: i32", "texto: &str"] }]],
+]
+
+[[caso]]
+nombre = "el-tubo-de-la-interrogacion"
+espera = "compila"
+salida = "None\n"
+codigo = '''
+fn capas(texto: &str) -> Option<u32> {
+    let letra = texto.chars().next()?;
+    letra.to_digit(10)
+}
+fn main() {
+    let ninguna = capas("");
+    println!("{ninguna:?}");
+}
+'''
+pasos = [
+  [5, [{ op = "entrar", funcion = "main" }]],
+  [6, [{ op = "entrar", funcion = "capas", argumentos = [{ parametro = "texto", valor = { literal = "" } }], firma = 1 }]],
+  [2, [{ op = "volver", valor = { variante = { tipo = "Option<u32>", nombre = "None" } }, a = "ninguna", tubo = true }]],
+  [7, [{ op = "usar", variable = "ninguna" }, { op = "imprimir", texto = "None" }]],
+  [8, [{ op = "cerrar_ambito" }]],
+]

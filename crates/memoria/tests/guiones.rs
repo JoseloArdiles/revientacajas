@@ -130,6 +130,7 @@ fn describir_escena(e: &Escena, texto: &mut String) {
                     Contenido::Valor { texto } => format!("valor {texto}"),
                     Contenido::Llave { llave, taquilla } => format!("llave {llave} de {taquilla}"),
                     Contenido::Pase { pase } => format!("pase {pase}"),
+                    otro => e.escrito(otro),
                 };
                 writeln!(
                     texto,
@@ -151,7 +152,16 @@ fn describir_escena(e: &Escena, texto: &mut String) {
         };
         let contenido = match &t.forma {
             FormaTaquilla::Texto { texto } => format!("«{texto}»"),
-            FormaTaquilla::Estante { elementos } => format!("[{}]", elementos.join(", ")),
+            FormaTaquilla::Estante { elementos } => {
+                let elementos: Vec<String> = elementos.iter().map(|c| e.escrito(c)).collect();
+                format!("[{}]", elementos.join(", "))
+            }
+            FormaTaquilla::Guardarropa { perchas } => {
+                let perchas = perchas
+                    .iter()
+                    .map(|p| format!("{}: {}", e.escrito(&p.clave), e.escrito(&p.valor)));
+                format!("{{{}}}", perchas.collect::<Vec<_>>().join(", "))
+            }
         };
         writeln!(
             texto,
@@ -207,11 +217,18 @@ fn describir_disposicion(d: &Disposicion, texto: &mut String) {
             Pieza::Pase { tipo, vivo, .. } => {
                 format!("pase {tipo:?}{}", if *vivo { "" } else { " caducado" })
             }
+            Pieza::Campo { nombre, valor, .. } => format!("campo {nombre} {valor:?}"),
+            Pieza::Ventanilla { tipo } => format!("ventanilla {tipo:?}"),
+            Pieza::Rotulo { texto } => format!("rótulo «{texto}»"),
+            Pieza::Tarjeta {
+                tarjeta, titulo, ..
+            } => format!("tarjeta {tarjeta:?} «{}»", titulo.join(" ")),
         };
         let marca = match n.marca {
             Marca::Ninguna => "",
             Marca::Culpable => " ✕",
             Marca::Relacionada => " realce",
+            Marca::Alumbrada => " linterna",
         };
         writeln!(
             texto,

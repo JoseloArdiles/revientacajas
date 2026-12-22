@@ -1,15 +1,16 @@
 //! Resolver un guion entero: la escena de cada paso, con el comprobador de juguete (plan 6.9.4).
 //!
-//! Dos pasadas: primero los tiempos de vida de los pases ([`crate::vidas`]) y después, paso a paso,
-//! [`aplicar`] cada operación. El primer error del Escribano se guarda; los pasos siguientes se
-//! siguen calculando, sin comprobar nada, para dibujar «Lo que vendría después» (6.9.7).
+//! Dos pasadas: la primera averigua hasta dónde vive cada pase ([`crate::vidas`]) y la segunda aplica
+//! cada operación comprobándolo todo ([`aplicar()`]). El primer error del Escribano se guarda; los
+//! pasos siguientes se siguen calculando, sin comprobar nada, para dibujar «Lo que vendría después»
+//! (6.9.7).
 
 use serde::{Deserialize, Serialize};
 
-use crate::aplicar::{Contexto, Fallo, aplicar};
-use crate::escena::{ErrorPrestamo, Escena, Id, Modo};
-use crate::guion::{Guion, ResultadoDeclarado, TipoPase};
-use crate::vidas;
+use crate::aplicar::{Contexto, Fallo, aplicar, suponer};
+use crate::escena::{Clase, ErrorPrestamo, Escena, Id, Modo, Tablero};
+use crate::guion::{Guion, Paso, ResultadoDeclarado, TipoPase};
+use crate::vidas::{self, Vidas};
 
 /// Un guion ya resuelto: cada paso con su escena.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -50,6 +51,9 @@ pub struct Cinta {
     pub tipo: TipoPase,
     pub desde: u16,
     pub hasta: u16,
+    /// E0597: la línea en la que desaparece lo que mira. Desde ahí, la cinta va en rojo.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sobresale: Option<u16>,
 }
 
 /// Un guion que el motor no puede resolver: está mal escrito.
@@ -77,75 +81,138 @@ pub fn resolver(guion: &Guion) -> Result<Resuelto, ErrorGuion> {
         ResultadoDeclarado::Compila { .. } => Modo::Ejecucion,
         ResultadoDeclarado::NoCompila { .. } => Modo::Revision,
     };
-    let vidas = vidas::calcular(&guion.pasos);
     let mut escena = Escena::nueva(modo);
-    let mut primer_error: Option<ErrorPrestamo> = None;
-    let mut pasos = Vec::with_capacity(guion.pasos.len());
-    let mut cintas = Vec::new();
-
+    match Clase::de(&guion.escena) {
+        Some(Clase::Tablero(clase)) => {
+            escena.tablero = Some(Tablero {
+                clase,
+                tarjetas: Vec::new(),
+            });
+        }
+        Some(_) => {}
+        None => {
+            return Err(ErrorGuion {
+                paso: None,
+                mensaje: format!("no existe la escena «{}»", guion.escena),
+            });
+        }
+    }
+    let mut primera = Pasada::nueva(escena.clone(), None);
     for (k, paso) in guion.pasos.iter().enumerate() {
-        escena.cambios.clear();
-        escena.conflicto = None;
-        caducar_pases(&mut escena, k);
-        let despues_del_error = primer_error.is_some();
+        primera.dar(k, paso)?;
+    }
+    let vidas = vidas::calcular(primera.escena.apuntes);
+
+    let mut segunda = Pasada::nueva(escena, Some(&vidas));
+    let mut pasos = Vec::with_capacity(guion.pasos.len());
+    for (k, paso) in guion.pasos.iter().enumerate() {
+        pasos.push(segunda.dar(k, paso)?);
+    }
+    Ok(Resuelto {
+        pasos,
+        error: segunda.error,
+        cintas: segunda.cintas,
+    })
+}
+
+/// Una de las dos vueltas al guion.
+struct Pasada<'a> {
+    escena: Escena,
+    /// `None` en la primera, que no comprueba nada.
+    vidas: Option<&'a Vidas>,
+    error: Option<ErrorPrestamo>,
+    cintas: Vec<Cinta>,
+}
+
+impl<'a> Pasada<'a> {
+    fn nueva(escena: Escena, vidas: Option<&'a Vidas>) -> Pasada<'a> {
+        Pasada {
+            escena,
+            vidas,
+            error: None,
+            cintas: Vec::new(),
+        }
+    }
+
+    /// Da el paso `k` (desde 0).
+    fn dar(&mut self, k: usize, paso: &Paso) -> Result<PasoResuelto, ErrorGuion> {
+        let mal_escrito = |mensaje: String| ErrorGuion {
+            paso: Some(k + 1),
+            mensaje: format!("línea {}: {mensaje}", paso.linea),
+        };
+        self.escena.cambios.clear();
+        self.escena.conflicto = None;
+        self.escena.aviso = None;
+        self.escena.supuesta = None;
+        caducar_pases(&mut self.escena, k);
+        let despues_del_error = self.error.is_some();
         let mut error_del_paso = None;
 
-        for (j, op) in paso.ops.iter().enumerate() {
+        for op in &paso.ops {
             let ctx = Contexto {
                 paso: k,
                 linea: paso.linea,
-                fin_del_pase: vidas[k][j],
-                sin_comprobar: primer_error.is_some(),
+                vidas: self.vidas.map(Vec::as_slice),
+                sin_comprobar: self.error.is_some() || self.vidas.is_none(),
             };
-            let antes = escena.pases.len();
-            escena = match aplicar(&escena, op, &ctx) {
+            self.escena = match aplicar(&self.escena, op, &ctx) {
                 Ok(nueva) => nueva,
                 Err(fallo) => match *fallo {
                     Fallo::Prestamo { error, escena } => {
-                        primer_error = Some(error.clone());
+                        self.error = Some(error.clone());
                         error_del_paso = Some(error);
                         *escena
                     }
-                    Fallo::Guion(mensaje) => {
-                        return Err(ErrorGuion {
-                            paso: Some(k + 1),
-                            mensaje: format!("línea {}: {mensaje}", paso.linea),
-                        });
-                    }
+                    Fallo::Guion(mensaje) => return Err(mal_escrito(mensaje)),
                 },
             };
-            // Las cintas de los pases que acaba de crear esta operación.
-            for p in &escena.pases[antes.min(escena.pases.len())..] {
-                cintas.push(Cinta {
-                    pase: p.id.clone(),
-                    variable: p
-                        .titular
-                        .as_deref()
-                        .and_then(|t| escena.casillero(t))
-                        .map(|c| c.nombre.clone()),
-                    tipo: p.tipo,
-                    desde: p.desde,
-                    hasta: p.ultimo_uso,
-                });
+            self.apuntar_cintas();
+        }
+        self.escena.conflicto.clone_from(&error_del_paso);
+        if let Some(error) = error_del_paso.iter().find(|e| e.codigo == "E0597") {
+            for c in &mut self.cintas {
+                if error.piezas_relacionadas.contains(&c.pase) {
+                    c.sobresale = Some(paso.linea);
+                }
             }
         }
-        escena.conflicto = error_del_paso.clone();
-        pasos.push(PasoResuelto {
+        if let Some(valor) = &paso.supuesta {
+            self.escena.supuesta = Some(suponer(&self.escena, valor).map_err(mal_escrito)?);
+        }
+        Ok(PasoResuelto {
             numero: k + 1,
             linea: paso.linea,
             narracion: paso.narracion.clone(),
             hipotesis: paso.hipotesis.clone(),
-            texto_equivalente: texto_equivalente(&escena, paso.linea, despues_del_error),
-            escena: escena.clone(),
+            texto_equivalente: texto_equivalente(&self.escena, paso.linea, despues_del_error),
+            escena: self.escena.clone(),
             error: error_del_paso,
             despues_del_error,
-        });
+        })
     }
-    Ok(Resuelto {
-        pasos,
-        error: primer_error,
-        cintas,
-    })
+
+    /// Las cintas de los pases que acaban de nacer. El que devuelve una función empieza otra: para
+    /// quien la llamó, nace en la línea de la llamada.
+    fn apuntar_cintas(&mut self) {
+        for p in &self.escena.pases {
+            let ultima = self.cintas.iter().rev().find(|c| c.pase == p.id);
+            if ultima.is_some_and(|c| c.desde == p.desde) {
+                continue;
+            }
+            self.cintas.push(Cinta {
+                pase: p.id.clone(),
+                variable: p
+                    .titular
+                    .as_deref()
+                    .and_then(|t| self.escena.casillero(t))
+                    .map(|c| c.nombre.clone()),
+                tipo: p.tipo,
+                desde: p.desde,
+                hasta: p.ultimo_uso,
+                sobresale: None,
+            });
+        }
+    }
 }
 
 /// Al empezar el paso `k`, los pases cuyo último uso ya pasó caducan: dejan de bloquear. Los

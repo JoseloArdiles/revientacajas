@@ -16,12 +16,16 @@ pub struct Guion {
     pub id: String,
     /// Como mucho 48 caracteres.
     pub titulo: String,
-    /// De momento solo existe la escena `memoria` (las de `molde` y `rampas` llegarán después).
+    /// Qué se dibuja: `memoria`, `molde` o uno de los tableros (ver [`crate::escena::Clase`]).
     pub escena: String,
     /// El programa, tal cual lo compila `rustc`.
     pub codigo: String,
     /// Lo que el autor dice que pasa al compilar. La CI lo compara con el comprobador y con `rustc`.
     pub resultado: ResultadoDeclarado,
+    /// Un programa gemelo que imprime lo que la lámina no puede inventarse: el orden en que se vacían
+    /// las taquillas (`vaciada: botin`) y las capacidades (`11 22`). Lo ejecuta la CI (6.9.8).
+    #[serde(default, skip_serializing)]
+    pub sonda: Option<String>,
     /// Si el guion deja algo fuera, qué deja fuera. La lámina lleva entonces el sello «Simplificado».
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub simplificado: Option<String>,
@@ -34,7 +38,7 @@ pub struct Guion {
 }
 json::campos! {
     Guion {
-        id, titulo, escena, codigo, resultado, simplificado, pasos = "paso"; lineas_sin_paso
+        id, titulo, escena, codigo, resultado, sonda, simplificado, pasos = "paso"; lineas_sin_paso
     }
 }
 
@@ -82,8 +86,11 @@ pub struct Paso {
     /// rotulado como hipótesis, nunca como un hecho.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hipotesis: Option<String>,
+    /// La taquilla que habría en esa hipótesis: «¿estante nuevo? [100][250][400]». En discontinuo.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub supuesta: Option<Valor>,
 }
-json::campos! { Paso { linea, ops, narracion, hipotesis } }
+json::campos! { Paso { linea, ops, narracion, hipotesis, supuesta } }
 
 /// Un pase de visita (`&`) o de obra (`&mut`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -97,14 +104,32 @@ pub enum TipoPase {
 }
 json::nombres! { TipoPase { Visita, Obra } }
 
-/// Un valor inicial (6.9.3): `{ entero = 5 }`, `{ texto = "oro" }`...
+/// Un préstamo escrito como valor: `{ pase = { de = "novela", tipo = "visita" } }`.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Prestamo {
+    pub de: String,
+    pub tipo: TipoPase,
+    /// Índice del hueco, si el pase mira un solo elemento (`&botines[0]`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub elemento: Option<usize>,
+    /// Desde y hasta (sin incluirlo), si mira un trozo: `&palabra[0..3]`. En un texto, son bytes.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tramo: Option<(usize, usize)>,
+}
+json::campos! { Prestamo { de, tipo, elemento, tramo } }
+
+/// Un valor (6.9.3): `{ entero = 5 }`, `{ texto = "oro" }`...
 ///
 /// En Rust es un `enum` normal; `serde` lo escribe como una tabla con una sola clave, que es justo
-/// la forma `{ texto = "oro" }` del guion.
+/// la forma `{ texto = "oro" }` del guion. Los compuestos llevan valores dentro, y los cuatro
+/// últimos salen de una variable: así `Some(botin)` se escribe `datos = [{ mover = "botin" }]`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
 pub enum Valor {
     Entero(i64),
+    /// Un número con decimales, tal como se escribe: `{ decimal = "2.5" }`.
+    Decimal(String),
     Booleano(bool),
     Caracter(char),
     /// Un `&'static str`: un rótulo pintado, fuera de la consigna.
@@ -113,52 +138,226 @@ pub enum Valor {
     Texto(String),
     /// Un `Vec<i32>`: un estante en una taquilla de la consigna.
     Lista(Vec<i64>),
+    /// Un `Vec` de cualquier otra cosa.
+    Estante(Vec<Valor>),
+    /// Un `HashMap`: parejas de resguardo y abrigo.
+    Guardarropa(Vec<(Valor, Valor)>),
+    /// `(1, "dos")`
+    Tupla(Vec<Valor>),
+    /// Un *array*: `[1, 2, 3]`, en la propia bandeja.
+    Fila(Vec<Valor>),
+    /// Un `struct`, con sus campos en el orden en que se declaran.
+    Formulario {
+        tipo: String,
+        campos: Vec<(String, Valor)>,
+    },
+    /// Una variante de un `enum`; también `Some`, `None`, `Ok` y `Err`.
+    Variante {
+        tipo: String,
+        nombre: String,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        datos: Vec<Valor>,
+    },
+    /// Una *closure*: lo que lleva en el bolsillo.
+    Navaja(Vec<(String, Valor)>),
+    /// Entrega lo que guarda una variable.
+    Mover(String),
+    /// Una fotocopia de una variable de tipo `Copy`.
+    Copiar(String),
+    /// `variable.clone()`
+    Clonar(String),
+    /// `&variable` o `&mut variable`
+    Pase(Prestamo),
 }
-json::variantes! { Valor { Entero(_), Booleano(_), Caracter(_), Literal(_), Texto(_), Lista(_) } }
+json::variantes! {
+    Valor {
+        Entero(_), Decimal(_), Booleano(_), Caracter(_), Literal(_), Texto(_), Lista(_), Estante(_),
+        Guardarropa(_), Tupla(_), Fila(_), Formulario { tipo, campos },
+        Variante { tipo, nombre; datos }, Navaja(_), Mover(_), Copiar(_), Clonar(_), Pase(_),
+    }
+}
 
 impl Valor {
-    /// El tipo de Rust que tiene el valor si el guion no dice otro.
-    pub fn tipo_por_defecto(&self) -> &'static str {
-        match self {
-            Valor::Entero(_) => "i32",
-            Valor::Booleano(_) => "bool",
-            Valor::Caracter(_) => "char",
-            Valor::Literal(_) => "&str",
-            Valor::Texto(_) => "String",
-            Valor::Lista(_) => "Vec<i32>",
-        }
-    }
-
-    /// Cómo se escribe el valor dentro de un casillero o de una narración.
-    pub fn como_texto(&self) -> String {
+    /// Cómo se escribe en Rust: `String::from("oro")`, `vec![100, 250]`, `Some(3)`...
+    pub fn codigo(&self) -> String {
+        let juntos = |valores: &[Valor]| {
+            let escritos: Vec<String> = valores.iter().map(Valor::codigo).collect();
+            escritos.join(", ")
+        };
+        let con_nombre = |campos: &[(String, Valor)]| {
+            let escritos = campos.iter().map(|(n, v)| format!("{n}: {}", v.codigo()));
+            escritos.collect::<Vec<_>>().join(", ")
+        };
         match self {
             Valor::Entero(n) => n.to_string(),
-            Valor::Booleano(b) => b.to_string(),
-            Valor::Caracter(c) => format!("'{c}'"),
-            Valor::Literal(t) | Valor::Texto(t) => format!("\"{t}\""),
-            Valor::Lista(l) => {
-                let numeros: Vec<String> = l.iter().map(|n| n.to_string()).collect();
-                format!("[{}]", numeros.join(", "))
+            Valor::Decimal(n) => n.clone(),
+            Valor::Booleano(si) => si.to_string(),
+            Valor::Caracter(letra) => format!("{letra:?}"),
+            Valor::Literal(texto) => format!("{texto:?}"),
+            Valor::Texto(texto) if texto.is_empty() => "String::new()".into(),
+            Valor::Texto(texto) => format!("String::from({texto:?})"),
+            Valor::Lista(numeros) => format!("vec!{numeros:?}"),
+            Valor::Estante(valores) => format!("vec![{}]", juntos(valores)),
+            Valor::Guardarropa(parejas) => {
+                let parejas = parejas
+                    .iter()
+                    .map(|(c, v)| format!("({}, {})", c.codigo(), v.codigo()));
+                format!(
+                    "HashMap::from([{}])",
+                    parejas.collect::<Vec<_>>().join(", ")
+                )
+            }
+            Valor::Tupla(valores) if valores.len() == 1 => format!("({},)", juntos(valores)),
+            Valor::Tupla(valores) => format!("({})", juntos(valores)),
+            Valor::Fila(valores) => format!("[{}]", juntos(valores)),
+            Valor::Formulario { tipo, campos } => format!("{tipo} {{ {} }}", con_nombre(campos)),
+            Valor::Variante {
+                tipo,
+                nombre,
+                datos,
+            } => {
+                let tipo = tipo.split('<').next().unwrap_or(tipo);
+                let ruta = match tipo {
+                    "Option" | "Result" => nombre.clone(),
+                    _ => format!("{tipo}::{nombre}"),
+                };
+                match datos.as_slice() {
+                    [] => ruta,
+                    datos => format!("{ruta}({})", juntos(datos)),
+                }
+            }
+            Valor::Navaja(_) => "|| ()".into(),
+            Valor::Mover(variable) | Valor::Copiar(variable) => variable.clone(),
+            Valor::Clonar(variable) => format!("{variable}.clone()"),
+            Valor::Pase(prestamo) => {
+                let signo = match prestamo.tipo {
+                    TipoPase::Visita => "&",
+                    TipoPase::Obra => "&mut ",
+                };
+                let hueco = match (prestamo.elemento, prestamo.tramo) {
+                    (Some(n), _) => format!("[{n}]"),
+                    (_, Some((desde, hasta))) => format!("[{desde}..{hasta}]"),
+                    _ => String::new(),
+                };
+                format!("{signo}{}{hueco}", prestamo.de)
             }
         }
     }
+
+    /// Las variables de las que sale el valor.
+    fn variables<'a>(&'a self, nombres: &mut Vec<&'a str>) {
+        match self {
+            Valor::Mover(v) | Valor::Copiar(v) | Valor::Clonar(v) => nombres.push(v),
+            Valor::Pase(p) => nombres.push(&p.de),
+            Valor::Estante(valores) | Valor::Tupla(valores) | Valor::Fila(valores) => {
+                valores.iter().for_each(|v| v.variables(nombres));
+            }
+            Valor::Variante { datos, .. } => datos.iter().for_each(|v| v.variables(nombres)),
+            Valor::Formulario { campos, .. } | Valor::Navaja(campos) => {
+                campos.iter().for_each(|(_, v)| v.variables(nombres));
+            }
+            Valor::Guardarropa(parejas) => {
+                for (clave, valor) in parejas {
+                    clave.variables(nombres);
+                    valor.variables(nombres);
+                }
+            }
+            _ => {}
+        }
+    }
 }
+
+/// Lo que se le da a una función al llamarla.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Argumento {
+    /// Cómo se llama dentro de la función.
+    pub parametro: String,
+    /// Hace falta si no se deduce del valor.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tipo: Option<String>,
+    #[serde(default, skip_serializing_if = "es_falso")]
+    pub mutable: bool,
+    /// `{ mover = "botin" }`, `{ entero = 3 }`...
+    pub valor: Valor,
+}
+json::campos! { Argumento { parametro, tipo, valor; mutable } }
+
+/// Un método que pide una insignia, y la línea en la que lo pide.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Exigencia {
+    pub metodo: String,
+    pub linea: u16,
+}
+json::campos! { Exigencia { metodo, linea } }
+
+/// Qué es cada despacho del organigrama.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ClaseDespacho {
+    Modulo,
+    Funcion,
+    Tipo,
+    Campo,
+}
+json::nombres! { ClaseDespacho { Modulo, Funcion, Tipo, Campo } }
+
+/// Las cuatro paradas de la máquina del Escribano.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Etapa {
+    Codigo,
+    Revision,
+    Maletin,
+    Ejecucion,
+}
+json::nombres! { Etapa { Codigo, Revision, Maletin, Ejecucion } }
 
 /// Las operaciones del guion (6.9.3). Cada una es una tabla en línea con `op` y sus campos.
 ///
-/// Este *spike* implementa las que necesitan los guiones de S3 y las pruebas del prototipo del
-/// comprobador. Las que faltan (`volver`, `empujar`, `declarar_funcion`, `panico` y
-/// `soltar_ficha`, y los argumentos de `entrar`) dan «operación desconocida» al leer el guion: el
-/// motor no improvisa (garantía 10 de 6.9.8).
+/// Donde se nombra una variable vale también un sitio de dentro: un campo (`ficha.dueno`), un hueco
+/// (`botines[0]`) o lo que mira un pase (`*pase`).
+///
+/// Un guion no puede hacer nada que no esté aquí: el motor no improvisa (garantía 10 de 6.9.8).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Op {
+    // -- Funciones y bloques ------------------------------------------------------------------
     /// Pone una bandeja nueva encima del mostrador: empieza una función.
-    Entrar { funcion: String },
+    Entrar {
+        funcion: String,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        argumentos: Vec<Argumento>,
+        /// La línea de la firma, si no es la del paso: ahí es donde se declaran los parámetros.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        firma: Option<u16>,
+    },
+    /// Termina la función: se retira su bandeja, y lo que devuelve pasa a la de abajo.
+    Volver {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        valor: Option<Valor>,
+        /// La variable que lo recibe.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        a: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        tipo: Option<String>,
+        #[serde(default, skip_serializing_if = "es_falso")]
+        mutable: bool,
+        /// Los parámetros atados al resultado con el mismo `'a`: lo que miran tiene que durar tanto
+        /// como el resultado, aunque esta vez vuelva solo uno.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        hilos: Vec<String>,
+        /// Vuelve por el tubo de `?`: un `Err` o un `None` que se devuelve a quien llamó.
+        #[serde(default, skip_serializing_if = "es_falso")]
+        tubo: bool,
+    },
     /// Abre un bloque `{` dentro de la bandeja de arriba.
     AbrirAmbito,
     /// Cierra el bloque más interno y vacía, en orden inverso, las taquillas de sus dueños.
     CerrarAmbito,
+
+    // -- Variables ----------------------------------------------------------------------------
     /// `let variable: tipo = valor;` (sin `valor`, `let variable;`).
     Declarar {
         variable: String,
@@ -168,6 +367,9 @@ pub enum Op {
         mutable: bool,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         valor: Option<Valor>,
+        /// Si se pide sitio de antemano: `Vec::with_capacity(10)`. Necesita sonda.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        capacidad: Option<usize>,
     },
     /// `variable = valor;`
     Asignar { variable: String, valor: Valor },
@@ -179,9 +381,19 @@ pub enum Op {
         mutable: bool,
     },
     /// `let a = de;` con un tipo `Copy`: una fotocopia.
-    Copiar { de: String, a: String },
+    Copiar {
+        de: String,
+        a: String,
+        #[serde(default, skip_serializing_if = "es_falso")]
+        mutable: bool,
+    },
     /// `let a = de.clone();`: una taquilla gemela con su propia llave.
-    Clonar { de: String, a: String },
+    Clonar {
+        de: String,
+        a: String,
+        #[serde(default, skip_serializing_if = "es_falso")]
+        mutable: bool,
+    },
     /// `let a = &de;` o `let a = &mut de;`. Sin `a`, un pase temporal (el `&mut` de un `push`).
     Prestar {
         de: String,
@@ -191,6 +403,9 @@ pub enum Op {
         /// Índice del hueco del estante, si el pase mira un solo elemento (`&botines[0]`).
         #[serde(default, skip_serializing_if = "Option::is_none")]
         elemento: Option<usize>,
+        /// Desde y hasta, si mira un trozo (`&palabra[0..3]`): la ventanilla.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        tramo: Option<(usize, usize)>,
         /// Para qué es el pase temporal: «push necesita un pase de obra».
         #[serde(default, skip_serializing_if = "Option::is_none")]
         motivo: Option<String>,
@@ -205,15 +420,205 @@ pub enum Op {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         capacidad: Option<usize>,
     },
+
+    // -- Colecciones y navajas ----------------------------------------------------------------
+    /// `vec.push(valor)`
+    Empujar {
+        vec: String,
+        valor: Valor,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        capacidad: Option<usize>,
+    },
+    /// `mapa.insert(clave, valor)`
+    Insertar {
+        mapa: String,
+        clave: Valor,
+        valor: Valor,
+    },
+    /// Saca un elemento: `pop` (el último, si no se dice cuál) y `remove`, con su hueco o su clave.
+    Sacar {
+        de: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        elemento: Option<usize>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        clave: Option<Valor>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        a: Option<String>,
+        /// Si empieza por `Option<`, lo que sale va dentro de un `Some`.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        tipo: Option<String>,
+        #[serde(default, skip_serializing_if = "es_falso")]
+        mutable: bool,
+    },
+    /// Una vuelta de `for a in de`. Sin `elemento`, ya no quedan y el bucle termina.
+    Recorrer {
+        de: String,
+        a: String,
+        /// `visita` en `&de`, `obra` en `&mut de`. Sin él, el `for` se queda la colección.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        tipo: Option<TipoPase>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        elemento: Option<usize>,
+    },
+    /// Llama a una *closure*. Con `una_vez`, entrega lo que lleva y no se puede volver a llamar.
+    Llamar {
+        variable: String,
+        #[serde(default, skip_serializing_if = "es_falso")]
+        una_vez: bool,
+    },
+
+    // -- Lo que se ve en la calle -------------------------------------------------------------
     /// Añade una línea a la terminal de la lámina (solo en guiones que compilan).
     Imprimir { texto: String },
+    /// Por qué vía sigue el programa: la condición de un `if` o de un `while`.
+    Decidir { condicion: String, resultado: bool },
+    /// Otra vuelta de un bucle.
+    Vuelta { numero: u32 },
+    /// Llega la inspectora: el programa se para aquí.
+    Panico {
+        mensaje: String,
+        /// Lo que alumbra la linterna.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        variable: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        elemento: Option<usize>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        tramo: Option<(usize, usize)>,
+    },
+    /// El Escribano para aquí por algo que no es de propiedad ni de préstamos: un tipo que no
+    /// encaja, un `;` que falta... El motor no lo calcula: lo declara el guion y lo confirma `rustc`.
+    Rechazar {
+        codigo: String,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        relacionadas: Vec<u16>,
+        mensaje: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        variable: Option<String>,
+    },
+
+    // -- Firmas y formularios -----------------------------------------------------------------
+    /// `fn nombre(parametros) -> retorno`: comprueba que se sabe de quién es el pase que devuelve.
+    /// Cada parámetro, `"a: &String"` o solo su tipo.
+    DeclararFuncion {
+        nombre: String,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        parametros: Vec<String>,
+        #[serde(default, skip_serializing_if = "String::is_empty")]
+        retorno: String,
+    },
+    /// `struct nombre { campos }`, cada campo como `"dueno: String"`.
+    DeclararFormulario {
+        nombre: String,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        campos: Vec<String>,
+        /// Con `#[derive(Clone, Copy)]`: se fotocopia.
+        #[serde(default, skip_serializing_if = "es_falso")]
+        copia: bool,
+    },
+    /// `enum nombre { variantes }`, cada una como `"Roja(u8)"`.
+    DeclararSelector {
+        nombre: String,
+        variantes: Vec<String>,
+        #[serde(default, skip_serializing_if = "es_falso")]
+        copia: bool,
+    },
+
+    // -- Escena `rampas` ----------------------------------------------------------------------
+    /// `match sobre { puertas }`, cada puerta con su patrón: `"Ficha::Roja(_)"`, `"_"`...
+    Rampas {
+        sobre: String,
+        /// El `enum`: `Ficha`, `Option`, `Result` o `bool`.
+        selector: String,
+        puertas: Vec<String>,
+    },
+    /// Una ficha cae por la primera rampa que encaja.
+    SoltarFicha {
+        valor: String,
+        /// Cuál es (desde 1), si depende de una condición `if` que el motor no sabe calcular.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        puerta: Option<usize>,
+    },
+
+    // -- Escena `cinta` -----------------------------------------------------------------------
+    /// Monta la cinta transportadora: de dónde salen las piezas y las estaciones por las que pasan.
+    Cinta { de: String, estaciones: Vec<String> },
+    /// Alguien recoge al final (`sum`, `collect`, un `for`): solo entonces se mueve.
+    Arrancar { con: String },
+    /// Una pieza recorre la cinta. `pasos`: cómo sale de cada estación; si faltan, se cayó ahí.
+    Pasar { pieza: String, pasos: Vec<String> },
+    /// Lo que se lleva quien recoge.
+    Recoger { resultado: String },
+
+    // -- Escena `organigrama` -----------------------------------------------------------------
+    /// Un despacho: un módulo, una función, un tipo o un campo. `ruta`: `banda::plan`.
+    Despacho {
+        ruta: String,
+        clase: ClaseDespacho,
+        #[serde(default, skip_serializing_if = "es_falso")]
+        publico: bool,
+    },
+    /// Pedir algo por su ruta, desde un módulo (vacío: la raíz).
+    Visitar {
+        ruta: String,
+        #[serde(default, skip_serializing_if = "String::is_empty")]
+        desde: String,
+    },
+
+    // -- Escena `insignias` -------------------------------------------------------------------
+    /// `trait nombre`: lo que promete saber hacer quien la lleva.
+    Insignia {
+        nombre: String,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        exige: Vec<Exigencia>,
+        /// Los métodos que ya vienen hechos.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        regala: Vec<String>,
+    },
+    /// `impl insignia for a`
+    Otorgar {
+        insignia: String,
+        a: String,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        metodos: Vec<String>,
+    },
+    /// Una función genérica pide la insignia a un tipo y, si la lleva, talla su copia del molde.
+    Tallar {
+        funcion: String,
+        tipo: String,
+        insignias: Vec<String>,
+    },
+
+    // -- Escenas `ensayos` y `maquina` --------------------------------------------------------
+    /// Una prueba (`#[test]`): verde o roja.
+    Ensayo {
+        nombre: String,
+        pasa: bool,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        mensaje: Option<String>,
+    },
+    /// La máquina del Escribano llega a una de sus cuatro paradas.
+    Etapa { etapa: Etapa, texto: String },
 }
 json::variantes! {
     Op {
-        Entrar { funcion }, AbrirAmbito, CerrarAmbito, Declarar { variable, tipo, valor; mutable },
-        Asignar { variable, valor }, Mover { de, a; mutable }, Copiar { de, a }, Clonar { de, a },
-        Prestar { de, a, tipo, elemento, motivo }, Usar { variable },
-        Modificar { variable, nuevo, capacidad }, Imprimir { texto },
+        Entrar { funcion, firma; argumentos }, Volver { valor, a, tipo; mutable, hilos, tubo },
+        AbrirAmbito, CerrarAmbito, Declarar { variable, tipo, valor, capacidad; mutable },
+        Asignar { variable, valor }, Mover { de, a; mutable }, Copiar { de, a; mutable },
+        Clonar { de, a; mutable }, Prestar { de, a, tipo, elemento, tramo, motivo },
+        Usar { variable }, Modificar { variable, nuevo, capacidad },
+        Empujar { vec, valor, capacidad }, Insertar { mapa, clave, valor },
+        Sacar { de, elemento, clave, a, tipo; mutable }, Recorrer { de, a, tipo, elemento },
+        Llamar { variable; una_vez }, Imprimir { texto }, Decidir { condicion, resultado },
+        Vuelta { numero }, Panico { mensaje, variable, elemento, tramo },
+        Rechazar { codigo, mensaje, variable; relacionadas },
+        DeclararFuncion { nombre; parametros, retorno },
+        DeclararFormulario { nombre; campos, copia }, DeclararSelector { nombre, variantes; copia },
+        Rampas { sobre, selector, puertas }, SoltarFicha { valor, puerta },
+        Cinta { de, estaciones }, Arrancar { con }, Pasar { pieza, pasos }, Recoger { resultado },
+        Despacho { ruta, clase; publico }, Visitar { ruta; desde },
+        Insignia { nombre; exige, regala }, Otorgar { insignia, a; metodos },
+        Tallar { funcion, tipo, insignias }, Ensayo { nombre, pasa, mensaje },
+        Etapa { etapa, texto },
     }
 }
 
@@ -222,49 +627,86 @@ fn es_falso(valor: &bool) -> bool {
 }
 
 impl Op {
-    /// Las variables que nombra la operación, para comprobar que aparecen en la línea de código.
+    /// La capacidad que escribe, si la escribe.
+    pub(crate) fn capacidad(&self) -> Option<usize> {
+        match self {
+            Op::Declarar { capacidad, .. }
+            | Op::Modificar { capacidad, .. }
+            | Op::Empujar { capacidad, .. } => *capacidad,
+            _ => None,
+        }
+    }
+
+    /// Los nombres que la operación da por escritos en su línea de código.
+    ///
+    /// De `ficha.dueno` salen `ficha` y `dueno`. Los parámetros de `entrar` y quien recibe lo que
+    /// devuelve `volver` no están: se escriben en otra línea, la de la firma y la de la llamada.
     pub fn variables(&self) -> Vec<&str> {
+        let mut sitios: Vec<&str> = Vec::new();
         match self {
-            Op::Entrar { funcion } => vec![funcion],
-            Op::AbrirAmbito | Op::CerrarAmbito | Op::Imprimir { .. } => vec![],
-            Op::Declarar { variable, .. }
-            | Op::Asignar { variable, .. }
-            | Op::Usar { variable }
-            | Op::Modificar { variable, .. } => vec![variable],
-            Op::Mover { de, a, .. } | Op::Copiar { de, a } | Op::Clonar { de, a } => vec![de, a],
-            Op::Prestar { de, a, .. } => {
-                let mut v = vec![de.as_str()];
-                if let Some(a) = a {
-                    v.push(a);
+            Op::Entrar {
+                funcion,
+                argumentos,
+                ..
+            } => {
+                sitios.push(funcion);
+                for argumento in argumentos {
+                    argumento.valor.variables(&mut sitios);
                 }
-                v
             }
+            Op::Volver {
+                valor: Some(valor), ..
+            } => valor.variables(&mut sitios),
+            Op::Declarar {
+                variable, valor, ..
+            } => {
+                sitios.push(variable);
+                if let Some(valor) = valor {
+                    valor.variables(&mut sitios);
+                }
+            }
+            Op::Asignar { variable, valor } => {
+                sitios.push(variable);
+                valor.variables(&mut sitios);
+            }
+            Op::Usar { variable }
+            | Op::Modificar { variable, .. }
+            | Op::Llamar { variable, .. }
+            | Op::Rechazar {
+                variable: Some(variable),
+                ..
+            } => sitios.push(variable),
+            Op::Mover { de, a, .. } | Op::Copiar { de, a, .. } | Op::Clonar { de, a, .. } => {
+                sitios.extend([de.as_str(), a]);
+            }
+            Op::Prestar { de, a, .. } | Op::Sacar { de, a, .. } => {
+                sitios.push(de);
+                sitios.extend(a.as_deref());
+            }
+            Op::Recorrer { de, a, .. } => sitios.extend([de.as_str(), a]),
+            Op::Empujar { vec, valor, .. } => {
+                sitios.push(vec);
+                valor.variables(&mut sitios);
+            }
+            Op::Insertar { mapa, clave, valor } => {
+                sitios.push(mapa);
+                clave.variables(&mut sitios);
+                valor.variables(&mut sitios);
+            }
+            Op::DeclararFuncion { nombre, .. }
+            | Op::DeclararFormulario { nombre, .. }
+            | Op::DeclararSelector { nombre, .. } => sitios.push(nombre),
+            _ => {}
         }
+        sitios.into_iter().flat_map(nombres_de).collect()
     }
+}
 
-    /// ¿Lee esta operación la variable `nombre`? Es lo que alarga la vida de un pase (NLL).
-    pub fn usa(&self, nombre: &str) -> bool {
-        match self {
-            Op::Usar { variable } | Op::Modificar { variable, .. } => variable == nombre,
-            Op::Mover { de, .. }
-            | Op::Copiar { de, .. }
-            | Op::Clonar { de, .. }
-            | Op::Prestar { de, .. } => de == nombre,
-            // Dar otro valor a una variable no usa el valor viejo: no alarga su pase.
-            _ => false,
-        }
-    }
-
-    /// ¿Crea esta operación una variable nueva llamada `nombre`? Desde ahí, ese nombre es otra
-    /// variable (sombreado) y sus usos ya no cuentan para el pase viejo.
-    pub fn declara(&self, nombre: &str) -> bool {
-        match self {
-            Op::Declarar { variable, .. } => variable == nombre,
-            Op::Mover { a, .. } | Op::Copiar { a, .. } | Op::Clonar { a, .. } => a == nombre,
-            Op::Prestar { a: Some(a), .. } => a == nombre,
-            _ => false,
-        }
-    }
+/// Los nombres de un sitio: `*ficha.dueno` → `ficha` y `dueno`; `par.0[2]` → `par`.
+fn nombres_de(sitio: &str) -> impl Iterator<Item = &str> {
+    sitio
+        .split(['.', '[', ']', '*'])
+        .filter(|parte| !parte.is_empty() && !parte.starts_with(|c: char| c.is_ascii_digit()))
 }
 
 /// Lee un guion escrito en TOML. Los errores de formato salen con su línea y columna.
@@ -301,6 +743,7 @@ narracion = "Empieza."
                 tipo: None,
                 mutable: false,
                 valor: Some(Valor::Entero(5)),
+                capacidad: None,
             }
         );
     }

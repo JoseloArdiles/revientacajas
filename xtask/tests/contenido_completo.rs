@@ -7,20 +7,22 @@
 
 use std::collections::BTreeMap;
 use std::fs;
+use std::path::Path;
 
-use memoria::Guion;
+use memoria::Laminas;
 use nucleo::contenido::{Cuerpo, Indice};
 use nucleo::evaluar::{evaluar, soluciones};
 use nucleo::{Baraja, CajaId, Catalogo, Parada, Respuesta, RetoId, Veredicto};
 use tempfile::TempDir;
 use xtask::contenido::json::{self, ArchivoJson, Perfil};
 use xtask::contenido::leer::{self, Contenido};
-use xtask::contenido::{Problemas, compilar, correccion, validar, verificar};
+use xtask::contenido::{Problemas, compilar, correccion, laminas, textos, validar, verificar};
 
 const DISTRITO: &str = "contenido/distritos/03-calle-de-prueba/distrito.toml";
 const RETOS: &str = "contenido/distritos/03-calle-de-prueba/retos";
 const CAJA: &str = "contenido/distritos/03-calle-de-prueba/caja-distrito";
 const GUION: &str = "contenido/distritos/03-calle-de-prueba/guiones/G03-mover.toml";
+const MINIJUEGO: &str = "contenido/distritos/03-calle-de-prueba/minijuegos/M1-prueba.toml";
 
 /// El programa de la caja del distrito; sus pasos lo piden por trozos.
 const PROGRAMA: &str = r#"fn abrir(vueltas: u32) -> u32 {
@@ -205,9 +207,10 @@ fn el_json_llega_entero_al_nucleo() {
         .cloned();
     let caja = caja.expect("la caja está en el índice");
     assert_eq!(catalogo.por_cargar(&caja), Some(archivos[1].ruta.as_str()));
-    let guiones: Vec<Guion> = catalogo.cargar_json(&archivos[1].texto).unwrap();
-    assert_eq!(guiones.len(), 1);
-    assert_eq!(guiones[0].id, "G03-mover");
+    let laminas: Laminas = catalogo.cargar_json(&archivos[1].texto).unwrap();
+    assert_eq!(laminas.guiones.len(), 1);
+    assert_eq!(laminas.guiones[0].id, "G03-mover");
+    assert_eq!(laminas.minijuegos.len(), 0);
     assert_eq!(catalogo.por_cargar(&caja), None);
 
     // Los marcadores ya son posiciones: el código no lleva ninguno.
@@ -491,9 +494,7 @@ fn un_distrito_que_pesa_de_mas_es_un_error() {
 /// todas.
 #[test]
 fn lo_que_solo_se_ve_con_rustc() {
-    let repo = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-        .parent()
-        .unwrap();
+    let repo = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
     let entorno = match verificar::preparar(repo) {
         Ok(entorno) => entorno,
         Err(motivo) => {
@@ -943,6 +944,87 @@ fn los_guiones() {
 }
 
 #[test]
+fn los_textos_de_las_laminas() {
+    let repo = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+    let terminos = textos::cargar_terminos(&repo.join("contenido/terminos-prohibidos.toml"));
+    let terminos = terminos.unwrap();
+    let mini = Mini::completo()
+        .cambia(GUION, "`maleta` se puede leer.", "El perito lee `maleta`.")
+        .con(MINIJUEGO, &FURGON.replace("al mostrador", "al perito"));
+    let validado = mini.validado();
+    let mut problemas = Problemas::default();
+    laminas::validar(&validado.contenido, &terminos, &mut problemas);
+    let lista: Vec<String> = problemas.lista.iter().map(|p| p.to_string()).collect();
+    assert_eq!(lista.len(), 2, "{lista:#?}");
+    assert!(lista[0].contains("[[paso]] 4.narracion"), "{lista:#?}");
+    assert!(lista[1].contains("enunciado"), "{lista:#?}");
+}
+
+#[test]
+fn los_minijuegos() {
+    let con = |de: &str, a: &str| {
+        Mini::completo()
+            .con(MINIJUEGO, FURGON)
+            .cambia(MINIJUEGO, de, a)
+    };
+    con("id = \"M1-prueba\"", "id = \"M1-otro\"")
+        .dice(MINIJUEGO, "el archivo se tiene que llamar «M1-otro.toml»");
+    con("dentro = true", "dentro = false")
+        .dice(MINIJUEGO, "algo para el mostrador y algo para la consigna");
+    con("tipo = \"furgon\"", "tipo = \"camion\"").dice(MINIJUEGO, "camion");
+
+    // Y llega entero al JSON de su distrito.
+    let archivos = con("furgon", "furgon").validado().json(Perfil::Publicacion);
+    let mut catalogo = Catalogo::desde_json(&archivos[0].texto).unwrap();
+    let laminas: Laminas = catalogo.cargar_json(&archivos[1].texto).unwrap();
+    assert_eq!(
+        laminas.minijuegos,
+        [memoria::leer_minijuego(FURGON).unwrap()]
+    );
+}
+
+/// `--verificar` compila también las láminas: un dibujo que no dice la verdad no pasa.
+#[test]
+fn las_laminas_se_contrastan_con_rustc() {
+    let repo = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+    let entorno = match verificar::preparar(repo) {
+        Ok(entorno) => entorno,
+        Err(motivo) => {
+            assert!(std::env::var_os("CI").is_none(), "{motivo}");
+            eprintln!("Sin rustc para verificar ({motivo}): se salta esta prueba");
+            return;
+        }
+    };
+    let clonar = GUION.replace("mover", "clonar");
+    let revisar = |mini: Mini| -> Vec<String> {
+        let validado = mini.validado();
+        let mut problemas = Problemas::default();
+        let hechas = laminas::verificar(&validado.contenido, &entorno, 3, &mut problemas);
+        assert_eq!((hechas.guiones, hechas.minijuegos), (2, 1));
+        problemas.lista.iter().map(|p| p.to_string()).collect()
+    };
+    let bueno = || {
+        Mini::completo()
+            .con(&clonar, GUION_CLONAR)
+            .con(MINIJUEGO, FURGON)
+    };
+    assert_eq!(revisar(bueno()), Vec::<String>::new());
+
+    // El dibujo cuadra consigo mismo, pero el programa hace otra cosa.
+    let miente = bueno()
+        .cambia(
+            &clonar,
+            "println!(\"{botin} y {copia}\")",
+            "println!(\"{botin} o {copia}\")",
+        )
+        .cambia(MINIJUEGO, "tipo = \"i32\"", "tipo = \"bool\"");
+    let lista = revisar(miente);
+    assert_eq!(lista.len(), 2, "{lista:#?}");
+    assert!(lista[0].contains("oro o oro"), "{lista:#?}");
+    assert!(lista[1].contains("una jugada no coincide"), "{lista:#?}");
+}
+
+#[test]
 fn los_archivos_extra() {
     let con = |de: &str, a: &str| {
         Mini::completo()
@@ -959,7 +1041,7 @@ fn los_archivos_extra() {
         .validado()
         .json(Perfil::Publicacion);
     let mut catalogo = Catalogo::desde_json(&archivos[0].texto).unwrap();
-    catalogo.cargar_json::<Guion>(&archivos[1].texto).unwrap();
+    catalogo.cargar_json::<Laminas>(&archivos[1].texto).unwrap();
     let compilado = catalogo.reto(&RetoId("R03.52".into())).unwrap();
     assert_eq!(compilado.archivos[0].ruta, "src/lib.rs");
     assert_eq!(
@@ -1516,6 +1598,19 @@ fn main() {
 ]
 "#;
 
+const FURGON: &str = r#"id = "M1-prueba"
+titulo = "La carga"
+enunciado = "Lo que ocupa siempre lo mismo va al mostrador."
+explicacion = "La llave viaja; las letras, no."
+
+[juego]
+tipo = "furgon"
+cargas = [
+    { texto = "el número", variable = "cajas", tipo = "i32", valor = { entero = 12 } },
+    { texto = "las letras", variable = "mote", tipo = "String", valor = { texto = "Tuerto" }, dentro = true },
+]
+"#;
+
 const GUION_CLONAR: &str = r#"id = "G03-clonar"
 titulo = "Clonar un String"
 escena = "memoria"
@@ -1524,6 +1619,18 @@ fn main() {
     let botin = String::from("oro");
     let copia = botin.clone();
     println!("{botin} y {copia}");
+}
+'''
+sonda = '''
+struct Testigo(&'static str);
+impl Drop for Testigo {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+fn main() {
+    let _botin = Testigo("botin");
+    let _copia = Testigo("copia");
 }
 '''
 resultado = { tipo = "compila", salida = "oro y oro" }

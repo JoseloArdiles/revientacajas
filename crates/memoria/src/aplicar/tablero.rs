@@ -1,0 +1,806 @@
+//! Lo que no es memoria: firmas, formularios y los tableros (las rampas de un `match`, la cinta de
+//! un iterador, el organigrama de los módulos, las insignias, los ensayos y la máquina).
+//!
+//! También aquí manda el compilador: E0004 (un `match` al que le falta una puerta), E0046 y E0277
+//! (insignias), E0106 (un pase devuelto sin decir de quién sale) y E0603 y E0616 (lo privado) los
+//! calcula el motor con las mismas reglas que `rustc`.
+
+use super::{Hecho, Mesa};
+use crate::escena::{ClaseTablero, ClaseTarjeta, Despacho, EstadoTarjeta, Id, Tablero, Tarjeta};
+use crate::guion::{ClaseDespacho, Etapa, Exigencia, Op};
+use crate::patrones::{Patron, Selectores, encaja, faltan};
+use crate::tipos;
+
+impl Mesa<'_> {
+    pub(super) fn en_el_tablero(&mut self, op: &Op) -> Hecho {
+        match op {
+            Op::DeclararFuncion {
+                nombre,
+                parametros,
+                retorno,
+            } => {
+                self.declarar_funcion(nombre, parametros, retorno);
+                Ok(())
+            }
+            Op::DeclararFormulario {
+                nombre,
+                campos,
+                copia,
+            } => {
+                self.declarar_formulario(nombre, campos, *copia);
+                Ok(())
+            }
+            Op::DeclararSelector {
+                nombre,
+                variantes,
+                copia,
+            } => {
+                self.declarar_selector(nombre, variantes, *copia);
+                Ok(())
+            }
+            Op::Rampas {
+                sobre,
+                selector,
+                puertas,
+            } => self.rampas(sobre, selector, puertas),
+            Op::SoltarFicha { valor, puerta } => self.soltar_ficha(valor, *puerta),
+            Op::Cinta { de, estaciones } => self.cinta(de, estaciones),
+            Op::Arrancar { con } => self.arrancar(con),
+            Op::Pasar { pieza, pasos } => self.pasar(pieza, pasos),
+            Op::Recoger { resultado } => self.recoger(resultado),
+            Op::Despacho {
+                ruta,
+                clase,
+                publico,
+            } => self.despacho(ruta, *clase, *publico),
+            Op::Visitar { ruta, desde } => self.visitar(ruta, desde),
+            Op::Insignia {
+                nombre,
+                exige,
+                regala,
+            } => self.insignia(nombre, exige, regala),
+            Op::Otorgar {
+                insignia,
+                a,
+                metodos,
+            } => self.otorgar(insignia, a, metodos),
+            Op::Tallar {
+                funcion,
+                tipo,
+                insignias,
+            } => self.tallar(funcion, tipo, insignias),
+            Op::Ensayo {
+                nombre,
+                pasa,
+                mensaje,
+            } => self.ensayo(nombre, *pasa, mensaje.as_deref()),
+            Op::Etapa { etapa, texto } => self.etapa(*etapa, texto),
+            // Las demás son de la memoria: las aplica `hacer`.
+            _ => Ok(()),
+        }
+    }
+
+    // -----------------------------------------------------------------------------------------
+    // Tarjetas
+    // -----------------------------------------------------------------------------------------
+
+    /// El tablero, si es el que toca.
+    fn tablero(&mut self, clase: ClaseTablero, op: &str) -> Hecho<&mut Tablero> {
+        match &mut self.e.tablero {
+            Some(tablero) if tablero.clase == clase => Ok(tablero),
+            _ => Err(format!("la operación `{op}` no es de esta escena")),
+        }
+    }
+
+    /// Pone una tarjeta en el tablero, si lo hay. Lo cuenta con `frase`.
+    fn tarjeta(&mut self, tarjeta: Tarjeta, frase: String) -> Id {
+        let id = self.e.nuevo_id('j');
+        self.cambio(&id, frase);
+        if let Some(tablero) = &mut self.e.tablero {
+            tablero.tarjetas.push(Tarjeta {
+                id: id.clone(),
+                ..tarjeta
+            });
+        }
+        id
+    }
+
+    /// La fila que viene después de la última.
+    fn fila_nueva(&self) -> u16 {
+        let tarjetas = self.e.tablero.iter().flat_map(|t| &t.tarjetas);
+        tarjetas.map(|t| t.fila + 1).max().unwrap_or(0)
+    }
+
+    fn poner_estado(&mut self, id: &str, estado: EstadoTarjeta) {
+        let tarjetas = self.e.tablero.iter_mut().flat_map(|t| &mut t.tarjetas);
+        if let Some(t) = tarjetas.into_iter().find(|t| t.id == id) {
+            t.estado = estado;
+        }
+    }
+
+    /// Lo que estaba pasando ya pasó.
+    fn calmar(&mut self) {
+        for t in self.e.tablero.iter_mut().flat_map(|t| &mut t.tarjetas) {
+            if t.estado == EstadoTarjeta::Activa {
+                t.estado = EstadoTarjeta::Quieta;
+            }
+        }
+    }
+
+    // -----------------------------------------------------------------------------------------
+    // Firmas y formularios
+    // -----------------------------------------------------------------------------------------
+
+    /// E0106: el tipo que devuelve lleva un pase y la firma no dice de cuál de los que recibe sale.
+    fn declarar_funcion(&mut self, nombre: &str, parametros: &[String], retorno: &str) {
+        let tipo_de = |p: &str| p.split_once(':').map_or(p, |(_, t)| t).trim().to_string();
+        let tipos: Vec<String> = parametros.iter().map(|p| tipo_de(p)).collect();
+        let prestados: usize = tipos.iter().map(|t| pases_sin_nombre(t)).sum();
+        let con_self = parametros.iter().any(|p| {
+            let p = p.trim();
+            p.starts_with('&') && p.ends_with("self")
+        });
+        let flecha = if retorno.is_empty() {
+            String::new()
+        } else {
+            format!(" -> {retorno}")
+        };
+        self.cambio(
+            "",
+            format!(
+                "Se declara `fn {nombre}({}){flecha}`.",
+                parametros.join(", ")
+            ),
+        );
+        if pases_sin_nombre(retorno) > 0 && !con_self && prestados != 1 {
+            let motivo = if prestados == 0 {
+                "no recibe ningún pase del que pueda salir".to_string()
+            } else {
+                format!("recibe {prestados} y la firma no dice de cuál sale")
+            };
+            self.falla(
+                "E0106",
+                &[],
+                format!("`{nombre}` devuelve un pase, pero {motivo}."),
+                "",
+                Vec::new(),
+            );
+        }
+    }
+
+    fn declarar_formulario(&mut self, nombre: &str, campos: &[String], copia: bool) {
+        let limpio = nombre.split('<').next().unwrap_or(nombre).to_string();
+        if copia {
+            self.e.definiciones.copiables.push(limpio.clone());
+        }
+        self.e
+            .definiciones
+            .formularios
+            .push((limpio, campos.to_vec()));
+        let detalle = campos.join(", ");
+        let frase = format!("Se declara el formulario `{nombre}`: {detalle}.");
+        self.molde(nombre, detalle, frase);
+        // E0106: un campo que guarda un pase tiene que decir cuánto dura. `rustfmt` pone cada campo
+        // en su línea, detrás de la del nombre.
+        for (n, campo) in campos.iter().enumerate() {
+            let tipo = campo.split_once(':').map_or("", |(_, t)| t);
+            if pases_sin_nombre(tipo) > 0 {
+                self.falla_en(
+                    self.ctx.linea + n as u16 + 1,
+                    "E0106",
+                    &[],
+                    format!("`{nombre}` guarda un pase en `{campo}` y no dice cuánto dura."),
+                    "",
+                    Vec::new(),
+                );
+            }
+        }
+    }
+
+    fn declarar_selector(&mut self, nombre: &str, variantes: &[String], copia: bool) {
+        if copia {
+            self.e.definiciones.copiables.push(nombre.into());
+        }
+        self.e
+            .definiciones
+            .selectores
+            .push((nombre.into(), variantes.to_vec()));
+        let detalle = variantes.join(" · ");
+        let frase = format!("Se declara el selector `{nombre}`, con estas posiciones: {detalle}.");
+        self.molde(nombre, detalle, frase);
+    }
+
+    fn molde(&mut self, nombre: &str, detalle: String, frase: String) {
+        let fila = self.fila_nueva();
+        self.tarjeta(
+            Tarjeta {
+                id: Id::new(),
+                clase: ClaseTarjeta::Molde,
+                titulo: nombre.into(),
+                detalle,
+                estado: EstadoTarjeta::Quieta,
+                fila,
+                sangria: 0,
+            },
+            frase,
+        );
+    }
+
+    // -----------------------------------------------------------------------------------------
+    // Rampas
+    // -----------------------------------------------------------------------------------------
+
+    fn rampas(&mut self, sobre: &str, selector: &str, puertas: &[String]) -> Hecho {
+        let tablero = self.tablero(ClaseTablero::Rampas, "rampas")?;
+        // Un `match` nuevo quita las rampas del anterior.
+        tablero.tarjetas.retain(|t| t.clase == ClaseTarjeta::Molde);
+        let fila = self.fila_nueva();
+        self.cambio(
+            "",
+            format!(
+                "`match {sobre}` pone {} rampas, de arriba abajo.",
+                puertas.len()
+            ),
+        );
+        let mut patrones = Vec::new();
+        let mut colocadas = Vec::new();
+        for (n, puerta) in puertas.iter().enumerate() {
+            patrones.push(Patron::leer(puerta)?);
+            let tarjeta = Tarjeta {
+                id: Id::new(),
+                clase: ClaseTarjeta::Rampa,
+                titulo: puerta.clone(),
+                detalle: format!("rampa {}", n + 1),
+                estado: EstadoTarjeta::Quieta,
+                fila: fila + n as u16,
+                sangria: 0,
+            };
+            let id = self.tarjeta(tarjeta, String::new());
+            colocadas.push((puerta.clone(), id));
+        }
+        self.e.definiciones.puertas = colocadas;
+        let selectores: Selectores = &self.e.definiciones.selectores;
+        let faltan = faltan(&patrones, selector, selectores);
+        if faltan.is_empty() {
+            return Ok(());
+        }
+        let mut piezas = Vec::new();
+        for (n, falta) in faltan.iter().enumerate() {
+            let tarjeta = Tarjeta {
+                id: Id::new(),
+                clase: ClaseTarjeta::Rampa,
+                titulo: falta.clone(),
+                detalle: "sin rampa".into(),
+                estado: EstadoTarjeta::Falta,
+                fila: fila + (puertas.len() + n) as u16,
+                sangria: 0,
+            };
+            piezas.push(self.tarjeta(tarjeta, String::new()));
+        }
+        self.falla(
+            "E0004",
+            &[],
+            format!(
+                "este `match` no tiene rampa para {}: una ficha así no sabría por dónde bajar.",
+                en_lista(&faltan)
+            ),
+            "",
+            piezas,
+        );
+        Ok(())
+    }
+
+    fn soltar_ficha(&mut self, valor: &str, puerta: Option<usize>) -> Hecho {
+        self.tablero(ClaseTablero::Rampas, "soltar_ficha")?
+            .tarjetas
+            .retain(|t| t.clase != ClaseTarjeta::Ficha);
+        self.calmar();
+        let puertas = self.e.definiciones.puertas.clone();
+        let ficha = Patron::leer(valor)?;
+        let mut elegida = None;
+        for (n, (escrita, id)) in puertas.iter().enumerate() {
+            let patron = Patron::leer(escrita)?;
+            if !encaja(&patron, &ficha) {
+                continue;
+            }
+            match puerta {
+                // Con `if`, el motor no sabe si se cumple: lo dice el guion.
+                Some(p) if p != n + 1 => {
+                    if !patron.condicion {
+                        return Err(format!(
+                            "`{valor}` se queda en la rampa {} (`{escrita}`): no llega a la {p}",
+                            n + 1
+                        ));
+                    }
+                    continue;
+                }
+                None if patron.condicion => {
+                    return Err(format!(
+                        "la rampa {} (`{escrita}`) tiene una condición: di con `puerta` por cuál baja `{valor}`",
+                        n + 1
+                    ));
+                }
+                _ => {}
+            }
+            elegida = Some((n, escrita.clone(), id.clone()));
+            break;
+        }
+        let Some((n, escrita, id)) = elegida else {
+            return Err(format!("`{valor}` no encaja en ninguna rampa"));
+        };
+        self.poner_estado(&id, EstadoTarjeta::Activa);
+        let tarjetas = self.e.tablero.iter().flat_map(|t| &t.tarjetas);
+        let fila = tarjetas
+            .into_iter()
+            .find(|t| t.id == id)
+            .map_or(0, |t| t.fila);
+        self.cambio(&id, String::new());
+        self.tarjeta(
+            Tarjeta {
+                id: Id::new(),
+                clase: ClaseTarjeta::Ficha,
+                titulo: valor.into(),
+                detalle: String::new(),
+                estado: EstadoTarjeta::Activa,
+                fila,
+                sangria: 0,
+            },
+            format!(
+                "`{valor}` baja por la rampa {}, `{escrita}`: es la primera en la que encaja.",
+                n + 1
+            ),
+        );
+        Ok(())
+    }
+
+    // -----------------------------------------------------------------------------------------
+    // La cinta
+    // -----------------------------------------------------------------------------------------
+
+    fn cinta(&mut self, de: &str, estaciones: &[String]) -> Hecho {
+        self.tablero(ClaseTablero::Cinta, "cinta")?.tarjetas.clear();
+        let parada = |clase, titulo: &str, detalle: &str| Tarjeta {
+            id: Id::new(),
+            clase,
+            titulo: titulo.into(),
+            detalle: detalle.into(),
+            estado: EstadoTarjeta::Quieta,
+            fila: 0,
+            sangria: 0,
+        };
+        let frase = format!(
+            "Se monta una cinta que saldrá de `{de}`. Está parada: nadie recoge todavía al final."
+        );
+        self.tarjeta(parada(ClaseTarjeta::Extremo, de, "de aquí salen"), frase);
+        let mut ids = Vec::new();
+        for estacion in estaciones {
+            ids.push(self.tarjeta(
+                parada(ClaseTarjeta::Estacion, estacion, "estación"),
+                String::new(),
+            ));
+        }
+        self.e.definiciones.estaciones = ids;
+        self.e.definiciones.en_marcha = false;
+        Ok(())
+    }
+
+    fn arrancar(&mut self, con: &str) -> Hecho {
+        self.tablero(ClaseTablero::Cinta, "arrancar")?;
+        self.e.definiciones.en_marcha = true;
+        self.tarjeta(
+            Tarjeta {
+                id: Id::new(),
+                clase: ClaseTarjeta::Extremo,
+                titulo: con.into(),
+                detalle: "aquí se recogen".into(),
+                estado: EstadoTarjeta::Activa,
+                fila: 0,
+                sangria: 0,
+            },
+            format!("`{con}` recoge al final: ahora sí se mueve la cinta."),
+        );
+        Ok(())
+    }
+
+    fn pasar(&mut self, pieza: &str, pasos: &[String]) -> Hecho {
+        self.tablero(ClaseTablero::Cinta, "pasar")?;
+        if !self.e.definiciones.en_marcha {
+            return Err(
+                "`pasar` con la cinta parada: hasta que alguien recoge (`arrancar`) no se mueve nada"
+                    .into(),
+            );
+        }
+        let estaciones = self.e.definiciones.estaciones.len();
+        if pasos.len() > estaciones {
+            return Err(format!(
+                "`pasar`: {} pasos y solo hay {estaciones} estaciones",
+                pasos.len()
+            ));
+        }
+        self.calmar();
+        let se_cae = pasos.len() < estaciones;
+        let fin = if se_cae {
+            format!("se queda en la estación {}", pasos.len() + 1)
+        } else {
+            format!("llega al final como {}", pasos.last().map_or(pieza, |p| p))
+        };
+        let fila = self.fila_nueva();
+        let mut frase = format!("{pieza} entra en la cinta y {fin}.");
+        let total = pasos.len() + 1;
+        for (n, texto) in [pieza]
+            .into_iter()
+            .chain(pasos.iter().map(String::as_str))
+            .enumerate()
+        {
+            let ultima = n + 1 == total;
+            self.tarjeta(
+                Tarjeta {
+                    id: Id::new(),
+                    clase: ClaseTarjeta::Lata,
+                    titulo: texto.into(),
+                    detalle: String::new(),
+                    estado: match (ultima, se_cae) {
+                        (true, true) => EstadoTarjeta::Mal,
+                        (true, false) => EstadoTarjeta::Bien,
+                        _ => EstadoTarjeta::Quieta,
+                    },
+                    fila,
+                    sangria: 0,
+                },
+                std::mem::take(&mut frase),
+            );
+        }
+        Ok(())
+    }
+
+    fn recoger(&mut self, resultado: &str) -> Hecho {
+        self.tablero(ClaseTablero::Cinta, "recoger")?;
+        if !self.e.definiciones.en_marcha {
+            return Err("`recoger` con la cinta parada: falta `arrancar` antes".into());
+        }
+        self.calmar();
+        let fila = self.fila_nueva();
+        self.tarjeta(
+            Tarjeta {
+                id: Id::new(),
+                clase: ClaseTarjeta::Extremo,
+                titulo: resultado.into(),
+                detalle: "resultado".into(),
+                estado: EstadoTarjeta::Activa,
+                fila,
+                sangria: 0,
+            },
+            format!("La cinta se para. Al final queda {resultado}."),
+        );
+        Ok(())
+    }
+
+    // -----------------------------------------------------------------------------------------
+    // El organigrama
+    // -----------------------------------------------------------------------------------------
+
+    fn despacho(&mut self, ruta: &str, clase: ClaseDespacho, publico: bool) -> Hecho {
+        self.tablero(ClaseTablero::Organigrama, "despacho")?;
+        let hondo = ruta.matches("::").count() as u16;
+        if let Some((padre, _)) = ruta.rsplit_once("::")
+            && !self
+                .e
+                .definiciones
+                .despachos
+                .iter()
+                .any(|d| d.ruta == padre)
+        {
+            return Err(format!("`{ruta}`: falta antes el despacho de `{padre}`"));
+        }
+        let que = match clase {
+            ClaseDespacho::Modulo => "módulo",
+            ClaseDespacho::Funcion => "función",
+            ClaseDespacho::Tipo => "tipo",
+            ClaseDespacho::Campo => "campo",
+        };
+        let puerta = if publico {
+            "puerta abierta (`pub`)"
+        } else {
+            "puerta cerrada"
+        };
+        let fila = self.fila_nueva();
+        let tarjeta = self.tarjeta(
+            Tarjeta {
+                id: Id::new(),
+                clase: ClaseTarjeta::Despacho,
+                titulo: ruta.rsplit("::").next().unwrap_or(ruta).into(),
+                detalle: format!("{que} · {puerta}"),
+                estado: EstadoTarjeta::Quieta,
+                fila,
+                sangria: hondo,
+            },
+            format!("`{ruta}` ({que}) tiene la {puerta}."),
+        );
+        self.e.definiciones.despachos.push(Despacho {
+            ruta: ruta.into(),
+            modulo: clase == ClaseDespacho::Modulo,
+            campo: clase == ClaseDespacho::Campo,
+            publico,
+            tarjeta,
+        });
+        Ok(())
+    }
+
+    /// E0603 y E0616: lo privado solo se ve desde su propio despacho y los de dentro.
+    fn visitar(&mut self, ruta: &str, desde: &str) -> Hecho {
+        self.tablero(ClaseTablero::Organigrama, "visitar")?;
+        self.calmar();
+        let mut final_ = None;
+        let mut hasta = 0;
+        while hasta < ruta.len() {
+            hasta = ruta[hasta..].find("::").map_or(ruta.len(), |n| hasta + n);
+            let tramo = &ruta[..hasta];
+            let despachos = &self.e.definiciones.despachos;
+            let Some(d) = despachos.iter().find(|d| d.ruta == tramo).cloned() else {
+                return Err(format!(
+                    "no hay ningún despacho `{tramo}`: falta un `despacho` antes"
+                ));
+            };
+            // Lo privado se ve en todo el módulo en el que está, aunque esté dentro de un tipo.
+            let padre = tramo
+                .rmatch_indices("::")
+                .map(|(n, _)| &tramo[..n])
+                .find(|p| despachos.iter().any(|d| d.modulo && d.ruta == *p))
+                .unwrap_or("");
+            let dentro = padre.is_empty()
+                || desde == padre
+                || desde
+                    .strip_prefix(padre)
+                    .is_some_and(|r| r.starts_with("::"));
+            if !d.publico && !dentro {
+                self.poner_estado(&d.tarjeta, EstadoTarjeta::Mal);
+                self.cambio(&d.tarjeta, format!("`{tramo}` tiene la puerta cerrada."));
+                let quien = if desde.is_empty() {
+                    "fuera".into()
+                } else {
+                    format!("`{desde}`")
+                };
+                self.falla(
+                    if d.campo { "E0616" } else { "E0603" },
+                    &[],
+                    format!("`{tramo}` es privado: desde {quien} no se puede pasar."),
+                    &d.tarjeta,
+                    Vec::new(),
+                );
+                return Ok(());
+            }
+            final_ = Some(d.tarjeta);
+            hasta += 2;
+        }
+        if let Some(id) = final_ {
+            self.poner_estado(&id, EstadoTarjeta::Activa);
+            self.cambio(
+                &id,
+                format!("Se llega a `{ruta}`: todas las puertas del camino se abren."),
+            );
+        }
+        Ok(())
+    }
+
+    // -----------------------------------------------------------------------------------------
+    // Las insignias
+    // -----------------------------------------------------------------------------------------
+
+    fn insignia(&mut self, nombre: &str, exige: &[Exigencia], regala: &[String]) -> Hecho {
+        self.tablero(ClaseTablero::Insignias, "insignia")?;
+        let exigidos: Vec<String> = exige.iter().map(|e| e.metodo.clone()).collect();
+        let mut detalle = format!("exige {}", en_lista(&exigidos));
+        if exige.is_empty() {
+            detalle = "no exige nada".into();
+        }
+        if !regala.is_empty() {
+            detalle.push_str(&format!("; regala {}", en_lista(regala)));
+        }
+        let fila = self.fila_nueva();
+        let frase = format!("La insignia `{nombre}` {detalle}.");
+        self.tarjeta(
+            Tarjeta {
+                id: Id::new(),
+                clase: ClaseTarjeta::Insignia,
+                titulo: nombre.into(),
+                detalle,
+                estado: EstadoTarjeta::Quieta,
+                fila,
+                sangria: 0,
+            },
+            frase,
+        );
+        let exige = exige.iter().map(|e| (e.metodo.clone(), e.linea)).collect();
+        self.e.definiciones.insignias.push((nombre.into(), exige));
+        Ok(())
+    }
+
+    /// E0046: a la insignia le falta algún método de los que exige.
+    fn otorgar(&mut self, insignia: &str, a: &str, metodos: &[String]) -> Hecho {
+        self.tablero(ClaseTablero::Insignias, "otorgar")?;
+        let exigidos = self.e.definiciones.insignias.iter();
+        let exigidos = exigidos
+            .filter(|(n, _)| n == insignia)
+            .flat_map(|(_, e)| e.clone());
+        let mut faltan = Vec::new();
+        let mut lineas = Vec::new();
+        for (metodo, linea) in exigidos {
+            if !metodos.contains(&metodo) {
+                faltan.push(metodo);
+                lineas.push(linea);
+            }
+        }
+        let bien = faltan.is_empty();
+        let fila = self.fila_nueva();
+        let id = self.tarjeta(
+            Tarjeta {
+                id: Id::new(),
+                clase: ClaseTarjeta::Gremial,
+                titulo: a.into(),
+                detalle: format!("lleva la insignia {insignia}"),
+                estado: if bien {
+                    EstadoTarjeta::Bien
+                } else {
+                    EstadoTarjeta::Mal
+                },
+                fila,
+                sangria: 0,
+            },
+            if bien {
+                format!("`{a}` se pone la insignia `{insignia}`: sabe hacer todo lo que exige.")
+            } else {
+                format!("`{a}` quiere la insignia `{insignia}`, pero le falta algo.")
+            },
+        );
+        self.e
+            .definiciones
+            .otorgadas
+            .push((insignia.into(), a.into()));
+        if !bien {
+            self.falla(
+                "E0046",
+                &lineas,
+                format!(
+                    "para llevar la insignia `{insignia}`, a `{a}` le falta {}.",
+                    en_lista(&faltan)
+                ),
+                &id,
+                Vec::new(),
+            );
+        }
+        Ok(())
+    }
+
+    /// E0277: el molde pide una insignia que el tipo no lleva.
+    fn tallar(&mut self, funcion: &str, tipo: &str, insignias: &[String]) -> Hecho {
+        self.tablero(ClaseTablero::Insignias, "tallar")?;
+        let otorgadas = &self.e.definiciones.otorgadas;
+        let falta = insignias.iter().find(|i| {
+            !otorgadas
+                .iter()
+                .any(|(insignia, a)| insignia == *i && a == tipo)
+                && !tipos::lleva(tipo, i)
+        });
+        let falta = falta.cloned();
+        let fila = self.fila_nueva();
+        let id = self.tarjeta(
+            Tarjeta {
+                id: Id::new(),
+                clase: ClaseTarjeta::Copia,
+                titulo: format!("{funcion}::<{tipo}>"),
+                detalle: format!("copia del molde para {tipo}"),
+                estado: match falta {
+                    Some(_) => EstadoTarjeta::Mal,
+                    None => EstadoTarjeta::Bien,
+                },
+                fila,
+                sangria: 0,
+            },
+            match falta {
+                Some(_) => format!("`{funcion}` no se puede tallar para `{tipo}`."),
+                None => format!(
+                    "Se talla una copia de `{funcion}` para `{tipo}`: lleva las insignias que pide el molde."
+                ),
+            },
+        );
+        if let Some(falta) = falta {
+            self.falla(
+                "E0277",
+                &[],
+                format!("`{funcion}` pide la insignia `{falta}` y `{tipo}` no la lleva."),
+                &id,
+                Vec::new(),
+            );
+        }
+        Ok(())
+    }
+
+    // -----------------------------------------------------------------------------------------
+    // Los ensayos y la máquina
+    // -----------------------------------------------------------------------------------------
+
+    fn ensayo(&mut self, nombre: &str, pasa: bool, mensaje: Option<&str>) -> Hecho {
+        self.tablero(ClaseTablero::Ensayos, "ensayo")?;
+        self.solo_si_compila("ensayo")?;
+        if pasa && mensaje.is_some() {
+            return Err(format!("`{nombre}` pasa: no hay ningún mensaje de error"));
+        }
+        let fila = self.fila_nueva();
+        let como = match (pasa, mensaje) {
+            (true, _) => "sale bien".into(),
+            (false, Some(m)) => format!("sale mal: {m}"),
+            (false, None) => "sale mal".to_string(),
+        };
+        self.tarjeta(
+            Tarjeta {
+                id: Id::new(),
+                clase: ClaseTarjeta::Ensayo,
+                titulo: nombre.into(),
+                detalle: mensaje.unwrap_or(if pasa { "bien" } else { "mal" }).into(),
+                estado: if pasa {
+                    EstadoTarjeta::Bien
+                } else {
+                    EstadoTarjeta::Mal
+                },
+                fila,
+                sangria: 0,
+            },
+            format!("El ensayo `{nombre}` {como}."),
+        );
+        Ok(())
+    }
+
+    fn etapa(&mut self, etapa: Etapa, texto: &str) -> Hecho {
+        self.tablero(ClaseTablero::Maquina, "etapa")?;
+        let (orden, titulo) = match etapa {
+            Etapa::Codigo => (0, "Código"),
+            Etapa::Revision => (1, "Revisión"),
+            Etapa::Maletin => (2, "Maletín"),
+            Etapa::Ejecucion => (3, "Ejecución"),
+        };
+        // Del código no sale ningún ejecutable si no pasa la revisión.
+        if orden >= 2 {
+            self.solo_si_compila(if orden == 2 {
+                "etapa maletin"
+            } else {
+                "etapa ejecucion"
+            })?;
+        }
+        for t in self.e.tablero.iter_mut().flat_map(|t| &mut t.tarjetas) {
+            if t.estado == EstadoTarjeta::Activa {
+                t.estado = EstadoTarjeta::Bien;
+            }
+        }
+        self.tarjeta(
+            Tarjeta {
+                id: Id::new(),
+                clase: ClaseTarjeta::Etapa,
+                titulo: titulo.into(),
+                detalle: texto.into(),
+                estado: EstadoTarjeta::Activa,
+                fila: orden,
+                sangria: 0,
+            },
+            format!("{titulo}: {texto}"),
+        );
+        Ok(())
+    }
+}
+
+/// Cuántos `&` de un tipo no llevan su `'a`: `&str` uno, `&'a str` ninguno.
+fn pases_sin_nombre(tipo: &str) -> usize {
+    tipo.split('&')
+        .skip(1)
+        .filter(|resto| !resto.trim_start().starts_with('\''))
+        .count()
+}
+
+/// «`a`», «`a` y `b`», «`a`, `b` y `c`».
+fn en_lista(cosas: &[String]) -> String {
+    let entre_comillas: Vec<String> = cosas.iter().map(|c| format!("`{c}`")).collect();
+    match entre_comillas.split_last() {
+        None => String::new(),
+        Some((ultima, [])) => ultima.clone(),
+        Some((ultima, resto)) => format!("{} y {ultima}", resto.join(", ")),
+    }
+}

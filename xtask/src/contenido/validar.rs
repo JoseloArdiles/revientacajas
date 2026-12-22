@@ -15,7 +15,7 @@ use super::fuente::*;
 use super::leer::{Contenido, RetoLeido};
 use super::salida::{en_una_linea, misma_salida};
 use super::textos::{self, TerminoProhibido};
-use super::{Problemas, catalogos, coleccion, distrito, referencias};
+use super::{Problemas, catalogos, coleccion, distrito, laminas, referencias};
 
 /// Máximo parecido entre la chuleta y el reto (6.6.6): «parecido, no igual».
 pub const PARECIDO_MAXIMO_CHULETA: f64 = 0.8;
@@ -47,6 +47,7 @@ pub fn validar(
         }
     }
     coleccion::validar(contenido, terminos, problemas);
+    laminas::validar(contenido, terminos, problemas);
     referencias::validar(contenido, repo, problemas);
 }
 

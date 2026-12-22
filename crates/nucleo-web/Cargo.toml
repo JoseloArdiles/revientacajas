@@ -1,7 +1,7 @@
 [package]
 name = "nucleo-web"
 version = "0.0.1"
-description = "Fachada del núcleo para la web: lo ÚNICO que sabe que existe JavaScript (plan 6.5.2)."
+description = "Fachada del núcleo para la web: junto con `laminas-web`, lo único que sabe que existe JavaScript (plan 6.5.2)."
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
@@ -16,8 +16,6 @@ superficie-completa = ["nucleo/superficie-completa"]
 [dependencies]
 json = { path = "../json" }
 nucleo = { path = "../nucleo", features = ["ts"] }
-# El motor de las láminas, sin el lector de TOML: aquí los guiones llegan en JSON, con su distrito.
-memoria = { path = "../memoria", default-features = false, features = ["ts"] }
 # wasm-bindgen y wasm-bindgen-cli tienen que ser exactamente la misma versión (plan 6.3.1).
 wasm-bindgen = "=0.2.130"
 # Para los tipos propios de la fachada; `nucleo` ya lo trae.

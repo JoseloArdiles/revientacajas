@@ -1,11 +1,11 @@
 //! Órdenes propias del proyecto (plan maestro 6.3.3). Se lanzan con `cargo xtask <orden>`.
 //!
-//! - `cargo xtask wasm [--desarrollo] [--superficie-completa]`: compila `nucleo-web` a WebAssembly,
-//!   genera la envoltura JavaScript y los tipos TypeScript en `app/src/lib/nucleo/generado/`, enseña
-//!   cuánto pesa y escribe el JSON del contenido, que la interfaz también necesita para compilarse y
+//! - `cargo xtask wasm [--desarrollo] [--superficie-completa]`: compila `nucleo-web` y `laminas-web`
+//!   a WebAssembly, genera su envoltura JavaScript y sus tipos TypeScript en
+//!   `app/src/lib/nucleo/generado/`, enseña cuánto pesan y escribe el JSON del contenido, que la interfaz también necesita para compilarse y
 //!   probarse.
-//! - `cargo xtask medir`: compila el WASM de publicación con y sin la superficie completa y
-//!   compara su peso comprimido con el presupuesto (200 KB con brotli). También escribe el JSON.
+//! - `cargo xtask medir`: compila los WASM de publicación (el núcleo, también con la superficie
+//!   completa) y compara su peso comprimido con su presupuesto. También escribe el JSON.
 //! - `cargo xtask contenido [--verificar] [--publicacion]`: valida `contenido/` y lo compila a JSON;
 //!   con `--verificar`, contrasta cada reto con el `rustc` real (plan 6.8), y con `--publicacion`,
 //!   deja fuera lo que está a medias (plan 7.8.1). Ver `xtask::contenido`.
@@ -27,9 +27,6 @@ use xtask::peso::{con_brotli, kb};
 mod orden_contenido;
 mod orden_fuentes;
 mod orden_tokens;
-
-/// Presupuesto del WASM de la web comprimido con brotli (plan 6.12.1, criterio de S1).
-const PRESUPUESTO_BROTLI: u64 = 200 * 1024;
 
 fn main() -> ExitCode {
     let argumentos: Vec<String> = env::args().skip(1).collect();
@@ -78,18 +75,52 @@ struct Medida {
     brotli: u64,
 }
 
-/// Compila el WASM, ejecuta wasm-bindgen y devuelve lo que pesa el `.wasm` final.
-fn orden_wasm(desarrollo: bool, completa: bool) -> Result<Medida, String> {
+/// Uno de los dos WASM de la web.
+struct Modulo {
+    paquete: &'static str,
+    /// Cómo se llaman sus archivos en `app/src/lib/nucleo/generado/`.
+    nombre: &'static str,
+    /// Lo que puede pesar con brotli (plan 6.12.1).
+    presupuesto: u64,
+}
+
+/// Lo que hace falta para jugar: se descarga durante la portada.
+const NUCLEO: Modulo = Modulo {
+    paquete: "nucleo-web",
+    nombre: "nucleo",
+    presupuesto: 200 * 1024,
+};
+
+/// El motor de las láminas y de los minijuegos: se descarga con la primera lámina.
+const LAMINAS: Modulo = Modulo {
+    paquete: "laminas-web",
+    nombre: "laminas",
+    presupuesto: 120 * 1024,
+};
+
+/// Compila los dos WASM, genera su JavaScript y sus tipos, y dice lo que pesan.
+fn orden_wasm(desarrollo: bool, completa: bool) -> Result<[Medida; 2], String> {
+    Ok([
+        compilar_wasm(&NUCLEO, desarrollo, completa)?,
+        compilar_wasm(&LAMINAS, desarrollo, false)?,
+    ])
+}
+
+/// Compila uno, ejecuta wasm-bindgen y devuelve lo que pesa el `.wasm` final.
+fn compilar_wasm(modulo: &Modulo, desarrollo: bool, completa: bool) -> Result<Medida, String> {
     let raiz = raiz();
     let perfil = if desarrollo { "dev" } else { "wasm" };
     let carpeta_perfil = if desarrollo { "debug" } else { "wasm" };
     let inicio = Instant::now();
+    let Modulo {
+        paquete, nombre, ..
+    } = modulo;
 
     let mut cargo = Command::new(env::var("CARGO").unwrap_or_else(|_| "cargo".into()));
     cargo.current_dir(&raiz).args([
         "build",
         "--package",
-        "nucleo-web",
+        paquete,
         "--target",
         "wasm32-unknown-unknown",
         "--profile",
@@ -98,12 +129,12 @@ fn orden_wasm(desarrollo: bool, completa: bool) -> Result<Medida, String> {
     if completa {
         cargo.args(["--features", "superficie-completa"]);
     }
-    ejecutar(&mut cargo, "cargo build de nucleo-web")?;
+    ejecutar(&mut cargo, &format!("cargo build de {paquete}"))?;
 
     let wasm = raiz
         .join("target/wasm32-unknown-unknown")
         .join(carpeta_perfil)
-        .join("nucleo_web.wasm");
+        .join(format!("{}.wasm", paquete.replace('-', "_")));
     let salida = raiz.join("app/src/lib/nucleo/generado");
     fs::create_dir_all(&salida)
         .map_err(|e| format!("no se pudo crear {}: {e}", salida.display()))?;
@@ -111,7 +142,7 @@ fn orden_wasm(desarrollo: bool, completa: bool) -> Result<Medida, String> {
     bindgen
         .current_dir(&raiz)
         .arg(&wasm)
-        .args(["--target", "web", "--out-name", "nucleo", "--out-dir"])
+        .args(["--target", "web", "--out-name", nombre, "--out-dir"])
         .arg(&salida);
     if !desarrollo {
         // Los nombres de las funciones son casi la mitad del archivo y solo sirven para leer mejor la
@@ -123,14 +154,15 @@ fn orden_wasm(desarrollo: bool, completa: bool) -> Result<Medida, String> {
         "wasm-bindgen (instálalo con: cargo install wasm-bindgen-cli --version 0.2.130 --locked)",
     )?;
 
-    comprobar_tipos(&salida.join("nucleo.d.ts"))?;
+    comprobar_tipos(&salida.join(format!("{nombre}.d.ts")))?;
 
-    let final_wasm = salida.join("nucleo_bg.wasm");
+    let final_wasm = salida.join(format!("{nombre}_bg.wasm"));
     let ruta = final_wasm
         .strip_prefix(&raiz)
         .unwrap_or(&final_wasm)
         .display()
-        .to_string();
+        .to_string()
+        .replace('\\', "/");
     let segundos = inicio.elapsed().as_secs_f32();
     if desarrollo {
         // En desarrollo no se comprime: brotli al máximo tarda unos segundos y solo importa el
@@ -156,40 +188,41 @@ fn orden_wasm(desarrollo: bool, completa: bool) -> Result<Medida, String> {
     Ok(medida)
 }
 
-/// Mide el WASM de publicación con y sin la superficie completa. Deja generado el normal.
+/// Mide los WASM de publicación, y el núcleo también con la superficie completa. Deja generados los
+/// normales.
 fn orden_medir() -> Result<(), String> {
-    let completa = orden_wasm(false, true)?;
-    let normal = orden_wasm(false, false)?;
+    let completa = compilar_wasm(&NUCLEO, false, true)?;
+    let [nucleo, laminas] = orden_wasm(false, false)?;
     println!();
     println!("| WASM de publicación | Sin comprimir | Brotli | Presupuesto |");
     println!("|---|---|---|---|");
-    println!(
-        "| Esqueleto S1 (con el lexer de rustc) | {} | {} | {} |",
-        kb(normal.bytes),
-        kb(normal.brotli),
-        if normal.brotli <= PRESUPUESTO_BROTLI {
-            "dentro"
-        } else {
-            "SUPERADO"
+    let mut pesados = Vec::new();
+    for (nombre, medida, modulo) in [
+        ("Núcleo", &nucleo, &NUCLEO),
+        ("Núcleo, con la superficie completa", &completa, &NUCLEO),
+        ("Láminas y minijuegos (diferido)", &laminas, &LAMINAS),
+    ] {
+        let dentro = medida.brotli <= modulo.presupuesto;
+        println!(
+            "| {nombre} | {} | {} | {} de {} |",
+            kb(medida.bytes),
+            kb(medida.brotli),
+            if dentro { "dentro" } else { "SUPERADO" },
+            kb(modulo.presupuesto),
+        );
+        // La superficie completa es solo una vigilancia: no se publica.
+        if !dentro && !std::ptr::eq(medida, &completa) {
+            pesados.push(format!(
+                "{} pasa de {} con brotli",
+                modulo.paquete,
+                kb(modulo.presupuesto)
+            ));
         }
-    );
-    println!(
-        "| Superficie completa (acciones y eventos) | {} | {} | {} |",
-        kb(completa.bytes),
-        kb(completa.brotli),
-        if completa.brotli <= PRESUPUESTO_BROTLI {
-            "dentro"
-        } else {
-            "SUPERADO"
-        }
-    );
-    if normal.brotli > PRESUPUESTO_BROTLI {
-        return Err(format!(
-            "el WASM pasa de {} con brotli",
-            kb(PRESUPUESTO_BROTLI)
-        ));
     }
-    Ok(())
+    match pesados.as_slice() {
+        [] => Ok(()),
+        _ => Err(pesados.join("; ")),
+    }
 }
 
 /// Dos tipos de Rust con el mismo nombre, cada uno en su módulo, chocan al pasar a TypeScript, que

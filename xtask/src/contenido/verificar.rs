@@ -19,6 +19,7 @@ use super::codigo;
 use super::ejecucion::{self, Corrida, Encargo, Entorno, Hecho, Programa};
 use super::fuente::*;
 use super::instantaneas;
+use super::laminas::{self, Verificadas};
 use super::leer::{Contenido, RetoLeido};
 use super::nombres;
 use super::salida::{en_una_linea, misma_salida, normalizar_salida};
@@ -106,6 +107,7 @@ pub struct Resumen {
     pub compilaciones: usize,
     /// Programas que además se compilaron y ejecutaron en nativo (3 veces cada uno).
     pub compilaciones_nativas: usize,
+    pub laminas: Verificadas,
     pub segundos: f64,
     pub instantaneas_nuevas_o_cambiadas: Vec<String>,
     pub rustc: String,
@@ -156,7 +158,7 @@ fn version_fijada(repo: &Path) -> Result<String, String> {
         .ok_or_else(|| "rust-toolchain.toml no dice `channel`".into())
 }
 
-/// Verifica todos los retos del contenido.
+/// Verifica todos los retos y todas las láminas del contenido.
 pub fn verificar(contenido: &Contenido, entorno: &Entorno, opciones: &Opciones) -> Resumen {
     let inicio = Instant::now();
     let mut resumen = Resumen {
@@ -196,7 +198,15 @@ pub fn verificar(contenido: &Contenido, entorno: &Entorno, opciones: &Opciones) 
         de_trabajo.push(n);
     }
     resumen.compilaciones = unicos.len();
-    let hechos = ejecutar_en_paralelo(entorno, &unicos, opciones.hilos);
+    let hechos = en_paralelo(&unicos, opciones.hilos, |(trabajo, encargo)| {
+        ejecucion::compilar_y_ejecutar(
+            entorno,
+            &trabajo.programa,
+            &trabajo.entrada,
+            &trabajo.argumentos,
+            *encargo,
+        )
+    });
     resumen.compilaciones_nativas = hechos.iter().filter(|h| !h.nativo.is_empty()).count();
 
     // 10. Comparar.
@@ -253,33 +263,31 @@ pub fn verificar(contenido: &Contenido, entorno: &Entorno, opciones: &Opciones) 
             }
         }
     }
+    // Las láminas: que dibujan lo que pasa de verdad.
+    resumen.laminas =
+        laminas::verificar(contenido, entorno, opciones.hilos, &mut resumen.problemas);
     resumen.segundos = inicio.elapsed().as_secs_f64();
     resumen
 }
 
-fn ejecutar_en_paralelo(
-    entorno: &Entorno,
-    unicos: &[(&Trabajo, Encargo)],
+/// Hace `trabajo` con cada cosa, repartidas entre varios hilos. Los resultados salen en su orden.
+pub(super) fn en_paralelo<T: Sync, R: Send>(
+    cosas: &[T],
     hilos: usize,
-) -> Vec<Hecho> {
+    trabajo: impl Fn(&T) -> R + Sync,
+) -> Vec<R> {
     let siguiente = AtomicUsize::new(0);
-    let resultados: Vec<Mutex<Option<Hecho>>> = unicos.iter().map(|_| Mutex::new(None)).collect();
+    let resultados: Vec<Mutex<Option<R>>> = cosas.iter().map(|_| Mutex::new(None)).collect();
     std::thread::scope(|ambito| {
         for _ in 0..hilos.max(1) {
             ambito.spawn(|| {
                 loop {
                     let n = siguiente.fetch_add(1, Ordering::Relaxed);
-                    let Some((trabajo, encargo)) = unicos.get(n) else {
+                    let Some(cosa) = cosas.get(n) else {
                         break;
                     };
-                    let hecho = ejecucion::compilar_y_ejecutar(
-                        entorno,
-                        &trabajo.programa,
-                        &trabajo.entrada,
-                        &trabajo.argumentos,
-                        *encargo,
-                    );
-                    *resultados[n].lock().expect("sin hilos envenenados") = Some(hecho);
+                    let resultado = trabajo(cosa);
+                    *resultados[n].lock().expect("sin hilos envenenados") = Some(resultado);
                 }
             });
         }

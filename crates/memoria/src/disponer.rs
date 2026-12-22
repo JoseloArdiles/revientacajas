@@ -12,8 +12,11 @@
 //!   declaración; uno movido o tapado no se quita hasta que se cierra su bloque, así nada salta.
 //! - **Taquillas.** En orden de creación, hasta 3 por fila si caben. Un texto ocupa una casilla por
 //!   byte (la `ñ`, dos: cinta de teletipo); si no cabe en una fila, sigue en la siguiente.
-//! - **Llaves y pases.** Un icono en el casillero que los guarda; un pase temporal flota junto al
+//! - **Compuestos.** Un `struct` o una tupla con llaves dentro abre una fila por campo.
+//! - **Llaves y pases.** Un icono en el sitio que los guarda; un pase temporal flota junto al
 //!   casillero del dueño. Cada uno con su conector (una curva de Bézier) hasta lo que abre o mira.
+//! - **Tablero.** Las rampas, la cinta, el organigrama... van encima de todo, en filas de tarjetas.
+//! - **Rótulos.** Los literales de texto, debajo de todo, solo si los hay.
 //!
 //! Cada pieza conserva su `id`: si la llave pasa de `botin` a `maleta`, cambian sus coordenadas
 //! pero no su `id`, y la piel la desliza de un sitio a otro.
@@ -21,10 +24,11 @@
 use serde::{Deserialize, Serialize};
 
 use crate::escena::{
-    Casillero, Contenido, Destino, Escena, EstadoCasillero, EstadoTaquilla, FormaTaquilla, Id,
-    Pase, Taquilla,
+    Aviso, Casillero, ClaseCompuesto, ClaseTablero, ClaseTarjeta, Contenido, Destino, Escena,
+    EstadoCasillero, EstadoTaquilla, EstadoTarjeta, FormaTaquilla, Id, Pase, Tablero,
 };
 use crate::guion::TipoPase;
+use crate::tipos::{self, Molde};
 
 /// Ancho de referencia: la columna de la lámina en escritorio.
 pub const ANCHO_REFERENCIA: i32 = 480;
@@ -48,6 +52,16 @@ const PIE_TAQUILLA: i32 = 20;
 const RELLENO_TAQUILLA: i32 = 6;
 const ANCHO_MINIMO_TAQUILLA: i32 = 76;
 const TAQUILLAS_POR_FILA: usize = 3;
+/// Una fila de un formulario, dentro de su casillero.
+const ALTO_CAMPO: i32 = 26;
+const ICONO_CAMPO: i32 = 20;
+/// Las básculas y los compartimentos de la escena `molde`.
+const ALTO_MOLDE: i32 = 36;
+/// De un estante con mucho sitio libre solo se dibujan unos cuantos huecos.
+const MAXIMO_DE_HUECOS_LIBRES: usize = 8;
+/// Lo que ocupa una letra de código a 16 y a 13 píxeles, redondeado hacia arriba.
+const LETRA_GRANDE: i32 = 10;
+const LETRA: i32 = 8;
 
 /// Todo lo que la piel necesita para dibujar un paso.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -87,6 +101,8 @@ pub enum Marca {
     Culpable,
     /// Realce: tiene que ver con las líneas relacionadas del error.
     Relacionada,
+    /// La linterna de la inspectora: aquí entró en pánico el programa.
+    Alumbrada,
 }
 
 /// Qué pieza es, con lo que la piel necesita para dibujarla.
@@ -111,17 +127,33 @@ pub enum Pieza {
         mutable: bool,
         estado: EstadoCasillero,
         tapado: bool,
-        /// El valor si vive en la bandeja (`5`), o `None` si es una llave o un pase.
+        /// El valor si vive en la bandeja (`5`, `Some(3)`), o `None` si es una llave, un pase o un
+        /// formulario con sus filas.
         valor: Option<String>,
+        /// Un formulario, una tupla, un selector...
+        compuesto: Option<ClaseCompuesto>,
+        /// Cuánto ocupa y hasta dónde llega: solo en la escena `molde`.
+        molde: Option<Molde>,
+    },
+    /// Una fila de un formulario.
+    Campo {
+        nombre: String,
+        valor: Option<String>,
+        movido: bool,
+        /// Un formulario dentro de otro se mete hacia dentro.
+        sangria: u16,
     },
     Taquilla {
+        /// 0: la de una hipótesis, que no llega a existir.
         numero: u16,
         estado: EstadoTaquilla,
-        estante: bool,
+        unidad: Unidad,
         ocupado: usize,
         /// `None`: «capacidad: suficiente».
         capacidad: Option<usize>,
         celdas: Vec<Celda>,
+        /// Los huecos libres que no caben en el dibujo.
+        ocultos: usize,
     },
     Llave {
         /// El número de la taquilla que abre, para la descripción.
@@ -132,7 +164,33 @@ pub enum Pieza {
         vivo: bool,
         temporal: bool,
         motivo: Option<String>,
+        hilo: Option<String>,
     },
+    /// El trozo de una taquilla que deja ver un pase: `&palabra[0..3]`.
+    Ventanilla {
+        tipo: TipoPase,
+    },
+    /// Un literal de texto.
+    Rotulo {
+        texto: String,
+    },
+    /// Una pieza de un tablero, un aviso o la linterna. El texto ya viene partido en renglones.
+    Tarjeta {
+        tarjeta: ClaseTarjeta,
+        estado: EstadoTarjeta,
+        titulo: Vec<String>,
+        detalle: Vec<String>,
+    },
+}
+
+/// En qué se mide lo que hay en una taquilla.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+#[serde(rename_all = "snake_case")]
+pub enum Unidad {
+    Bytes,
+    Huecos,
+    Perchas,
 }
 
 /// Una casilla de una taquilla, con coordenadas relativas a la taquilla.
@@ -165,6 +223,8 @@ pub enum ClaseConector {
     Llave,
     Visita,
     Obra,
+    /// De un `&'static str` a su rótulo.
+    Rotulo,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -183,96 +243,119 @@ struct Caja {
     alto: i32,
 }
 
-/// Calcula dónde va cada pieza de `escena` en una lámina de `ancho` unidades.
-pub fn disponer(escena: &Escena, ancho: i32) -> Disposicion {
-    disponer_con(escena, ancho, 0)
+impl Caja {
+    fn de(n: &Nodo) -> Caja {
+        Caja {
+            x: n.x,
+            y: n.y,
+            ancho: n.ancho,
+            alto: n.alto,
+        }
+    }
+
+    /// Un icono cuadrado pegado al borde derecho y centrado en un renglón de `alto` unidades.
+    fn icono(self, lado: i32, margen: i32, alto: i32) -> Caja {
+        Caja {
+            x: self.x + self.ancho - lado - margen,
+            y: self.y + (alto - lado) / 2,
+            ancho: lado,
+            alto: lado,
+        }
+    }
 }
 
-/// Como [`disponer`], con el mostrador de `alto_mostrador` unidades como mínimo. Al preparar una
-/// lámina entera se usa el alto mayor de todos los pasos: así, en móvil, la consigna (que va
-/// debajo) no baja cada vez que el mostrador crece, y nada salta de sitio.
-pub fn disponer_con(escena: &Escena, ancho: i32, alto_mostrador: i32) -> Disposicion {
+/// Lo que ocupa cada zona. Al preparar una lámina entera se reserva el alto mayor de todos los
+/// pasos: así nada salta de sitio al girar la manivela.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct Reserva {
+    /// Con las básculas de la escena `molde`.
+    pub molde: bool,
+    /// `true`: ningún paso tiene memoria que enseñar (una lámina que es solo un tablero).
+    pub sin_memoria: bool,
+    pub alto_franja: i32,
+    pub alto_tablero: i32,
+    pub alto_mostrador: i32,
+    pub alto_consigna: i32,
+}
+
+impl Reserva {
+    /// La que vale para los dos.
+    pub fn juntar(self, otra: Reserva) -> Reserva {
+        Reserva {
+            molde: self.molde || otra.molde,
+            sin_memoria: self.sin_memoria && otra.sin_memoria,
+            alto_franja: self.alto_franja.max(otra.alto_franja),
+            alto_tablero: self.alto_tablero.max(otra.alto_tablero),
+            alto_mostrador: self.alto_mostrador.max(otra.alto_mostrador),
+            alto_consigna: self.alto_consigna.max(otra.alto_consigna),
+        }
+    }
+}
+
+/// Calcula dónde va cada pieza de `escena` en una lámina de `ancho` unidades.
+pub fn disponer(escena: &Escena, ancho: i32) -> Disposicion {
+    disponer_con(escena, ancho, Reserva::default()).0
+}
+
+/// Como [`disponer`], con el sitio reservado para cada zona. Devuelve también el que usa esta escena.
+pub fn disponer_con(escena: &Escena, ancho: i32, reserva: Reserva) -> (Disposicion, Reserva) {
     let ancho = ancho.max(240);
     let lado_a_lado = ancho >= ANCHO_MINIMO_LADO_A_LADO;
     let util = ancho - 2 * MARGEN;
-    let (ancho_mostrador, x_consigna, ancho_consigna) = if lado_a_lado {
-        let m = util * 46 / 100;
-        let c = util * 46 / 100;
-        (m, MARGEN + util - c, c)
-    } else {
-        (util, MARGEN, util)
+    let mut usa = Reserva {
+        molde: reserva.molde,
+        sin_memoria: escena.bandejas.is_empty() && escena.taquillas.is_empty(),
+        ..Reserva::default()
     };
-
-    let mut d = Disposicion {
-        ancho,
-        alto: 0,
+    let mut plano = Plano {
+        escena,
+        molde: reserva.molde,
         lado_a_lado,
         nodos: Vec::new(),
+        enchufes: Vec::new(),
         conectores: Vec::new(),
     };
-
-    // 1. El mostrador. Las zonas se meten al principio cuando se sabe su alto.
-    let mostrador = Caja {
+    let entera = |y| Caja {
         x: MARGEN,
-        y: MARGEN,
-        ancho: ancho_mostrador,
+        y,
+        ancho: util,
         alto: 0,
     };
-    let mut piezas = Vec::new();
-    let fondo_mostrador =
-        colocar_mostrador(escena, mostrador, &mut piezas).max(MARGEN + alto_mostrador);
 
-    // 2. La consigna: a la derecha o debajo.
-    let y_consigna = if lado_a_lado {
-        MARGEN
-    } else {
-        fondo_mostrador + 2 * HUECO
+    // 1. Encima de todo, los avisos del paso y el tablero.
+    let mut y = MARGEN;
+    usa.alto_franja = plano.colocar_avisos(entera(y));
+    let franja = usa.alto_franja.max(reserva.alto_franja);
+    if franja > 0 {
+        y += franja + HUECO;
+    }
+    if let Some(tablero) = &escena.tablero {
+        usa.alto_tablero = plano.colocar_tablero(tablero, entera(y), reserva.alto_tablero);
+        y += usa.alto_tablero.max(reserva.alto_tablero) + HUECO;
+    }
+
+    // 2. La memoria, salvo que la lámina sea solo el tablero.
+    let mut fondo = y - HUECO;
+    if !(reserva.sin_memoria && usa.sin_memoria && escena.tablero.is_some()) {
+        fondo = plano.colocar_memoria(y, util, reserva, &mut usa);
+    }
+
+    // 3. Los rótulos, debajo.
+    if !escena.rotulos.is_empty() {
+        fondo = plano.colocar_rotulos(entera(fondo + 2 * HUECO));
+    }
+
+    // 4. Llaves y pases, encima de lo demás, y sus conectores.
+    plano.colocar_iconos();
+    plano.marcar();
+    let disposicion = Disposicion {
+        ancho,
+        alto: fondo + MARGEN,
+        lado_a_lado,
+        nodos: plano.nodos,
+        conectores: plano.conectores,
     };
-    let consigna = Caja {
-        x: x_consigna,
-        y: y_consigna,
-        ancho: ancho_consigna,
-        alto: 0,
-    };
-    let fondo_consigna = colocar_consigna(escena, consigna, &mut piezas);
-
-    // 3. Las zonas, con el alto que ha quedado. Lado a lado, las dos igual de altas.
-    let (alto_mostrador, alto_consigna) = if lado_a_lado {
-        let alto = fondo_mostrador.max(fondo_consigna) - MARGEN;
-        (alto, alto)
-    } else {
-        (fondo_mostrador - MARGEN, fondo_consigna - y_consigna)
-    };
-    d.nodos.push(nodo(
-        "zona-mostrador",
-        Caja {
-            alto: alto_mostrador,
-            ..mostrador
-        },
-        Pieza::Zona {
-            titulo: "Mostrador (pila)".into(),
-            vacia: escena.bandejas.is_empty(),
-        },
-    ));
-    d.nodos.push(nodo(
-        "zona-consigna",
-        Caja {
-            alto: alto_consigna,
-            ..consigna
-        },
-        Pieza::Zona {
-            titulo: "Consigna (montículo)".into(),
-            vacia: escena.taquillas.is_empty(),
-        },
-    ));
-    d.nodos.extend(piezas);
-
-    // 4. Llaves y pases, encima de todo, y sus conectores.
-    colocar_llaves_y_pases(escena, &mut d);
-
-    d.alto = fondo_mostrador.max(fondo_consigna) + MARGEN;
-    marcar(escena, &mut d);
-    d
+    (disposicion, usa)
 }
 
 fn nodo(id: &str, caja: Caja, pieza: Pieza) -> Nodo {
@@ -288,254 +371,878 @@ fn nodo(id: &str, caja: Caja, pieza: Pieza) -> Nodo {
     }
 }
 
-/// Coloca bandejas, ámbitos y casilleros. Devuelve la `y` donde acaba el mostrador.
-fn colocar_mostrador(escena: &Escena, zona: Caja, nodos: &mut Vec<Nodo>) -> i32 {
-    let mut y = zona.y + TITULO_ZONA;
-    // La bandeja de la función actual (la última) va arriba.
-    for bandeja in escena.bandejas.iter().rev() {
-        let y_bandeja = y;
-        let indice_bandeja = nodos.len();
-        nodos.push(nodo(
-            &bandeja.id,
-            Caja {
-                alto: 0,
-                y: y_bandeja,
+/// Una llave, un pase o un `&'static str`, y la caja en la que va su icono.
+struct Enchufe {
+    contenido: Contenido,
+    icono: Caja,
+}
+
+/// La disposición mientras se hace.
+struct Plano<'a> {
+    escena: &'a Escena,
+    molde: bool,
+    lado_a_lado: bool,
+    nodos: Vec<Nodo>,
+    enchufes: Vec<Enchufe>,
+    conectores: Vec<Conector>,
+}
+
+impl Plano<'_> {
+    // -----------------------------------------------------------------------------------------
+    // Avisos y tablero
+    // -----------------------------------------------------------------------------------------
+
+    /// La franja de arriba. Devuelve su alto, 0 si no hay nada que avisar.
+    fn colocar_avisos(&mut self, zona: Caja) -> i32 {
+        let mut alto = 0;
+        if let Some(aviso) = &self.escena.aviso {
+            let (titulo, estado) = match aviso {
+                Aviso::Decision {
+                    condicion,
+                    resultado,
+                } => {
+                    let (respuesta, estado) = if *resultado {
+                        ("sí", EstadoTarjeta::Bien)
+                    } else {
+                        ("no", EstadoTarjeta::Mal)
+                    };
+                    (format!("¿{condicion}? {respuesta}"), estado)
+                }
+                Aviso::Vuelta { numero } => (format!("vuelta {numero}"), EstadoTarjeta::Activa),
+                Aviso::Tubo { texto } => (
+                    format!("vuelve por el tubo: {texto}"),
+                    EstadoTarjeta::Activa,
+                ),
+            };
+            let caja = Caja {
+                y: zona.y + alto,
                 ..zona
-            },
-            Pieza::Bandeja {
-                funcion: bandeja.funcion.clone(),
-            },
-        ));
-        let mut x = zona.x + RELLENO_BANDEJA;
-        let mut ancho = zona.ancho - 2 * RELLENO_BANDEJA;
-        y += CABECERA_BANDEJA;
-        // Cada ámbito interior va dentro del anterior: se apuntan para cerrarlos al final.
-        let mut abiertos: Vec<usize> = Vec::new();
-        for (i, ambito) in bandeja.ambitos.iter().enumerate() {
-            if i > 0 {
-                abiertos.push(nodos.len());
-                nodos.push(nodo(
-                    &ambito.id,
-                    Caja {
-                        x,
-                        y,
-                        ancho,
-                        alto: 0,
-                    },
-                    Pieza::Ambito {
-                        linea: ambito.linea_apertura,
-                    },
-                ));
-                y += CABECERA_AMBITO;
-                x += SANGRIA_AMBITO;
-                ancho -= 2 * SANGRIA_AMBITO;
-            }
-            for c in &ambito.casilleros {
-                nodos.push(nodo(
-                    &c.id,
-                    Caja {
-                        x,
-                        y,
-                        ancho,
-                        alto: ALTO_CASILLERO,
-                    },
-                    pieza_casillero(c),
-                ));
-                y += ALTO_CASILLERO + HUECO;
-            }
+            };
+            alto += self.tarjeta("aviso", caja, ClaseTarjeta::Aviso, estado, &titulo, "") + HUECO;
         }
-        for indice in abiertos.into_iter().rev() {
-            y += RELLENO_BANDEJA / 2;
-            nodos[indice].alto = y - nodos[indice].y;
-            y += HUECO / 2;
+        if let Some(linterna) = &self.escena.linterna {
+            let caja = Caja {
+                y: zona.y + alto,
+                ..zona
+            };
+            let titulo = format!("Pánico en la línea {}", linterna.linea);
+            let clase = ClaseTarjeta::Linterna;
+            let estado = EstadoTarjeta::Mal;
+            alto += self.tarjeta("linterna", caja, clase, estado, &titulo, &linterna.mensaje);
+            alto += HUECO;
         }
-        y = y.max(y_bandeja + CABECERA_BANDEJA + ALTO_CASILLERO / 2);
-        y += RELLENO_BANDEJA - HUECO / 2;
-        nodos[indice_bandeja].alto = y - y_bandeja;
-        y += HUECO;
+        (alto - HUECO).max(0)
     }
-    // Un mostrador vacío conserva algo de alto, para que el título no quede solo.
-    y.max(zona.y + TITULO_ZONA + ALTO_CASILLERO)
-}
 
-fn pieza_casillero(c: &Casillero) -> Pieza {
-    Pieza::Casillero {
-        nombre: c.nombre.clone(),
-        tipo: c.tipo.clone(),
-        mutable: c.mutable,
-        estado: c.estado,
-        tapado: c.tapado,
-        valor: match &c.contenido {
-            Contenido::Valor { texto } => Some(texto.clone()),
-            _ => None,
-        },
-    }
-}
-
-/// Coloca las taquillas. Devuelve la `y` donde acaba la consigna.
-fn colocar_consigna(escena: &Escena, zona: Caja, nodos: &mut Vec<Nodo>) -> i32 {
-    let mut x = zona.x;
-    let mut y = zona.y + TITULO_ZONA;
-    let mut alto_fila = 0;
-    let mut en_fila = 0;
-    for t in &escena.taquillas {
-        let (ancho, alto, celdas) = medir_taquilla(t, zona.ancho);
-        let no_cabe = x + ancho > zona.x + zona.ancho;
-        if en_fila > 0 && (en_fila == TAQUILLAS_POR_FILA || no_cabe) {
-            x = zona.x;
-            y += alto_fila + HUECO;
-            alto_fila = 0;
-            en_fila = 0;
-        }
-        nodos.push(nodo(
-            &t.id,
-            Caja { x, y, ancho, alto },
-            Pieza::Taquilla {
-                numero: t.numero,
-                estado: t.estado,
-                estante: matches!(t.forma, FormaTaquilla::Estante { .. }),
-                ocupado: t.ocupado,
-                capacidad: t.capacidad,
-                celdas,
+    /// Una tarjeta tan alta como pida su texto. Devuelve el alto.
+    fn tarjeta(
+        &mut self,
+        id: &str,
+        caja: Caja,
+        clase: ClaseTarjeta,
+        estado: EstadoTarjeta,
+        titulo: &str,
+        detalle: &str,
+    ) -> i32 {
+        let titulo = envolver(titulo, (caja.ancho - 16) / LETRA);
+        let detalle = envolver(detalle, (caja.ancho - 16) / 7);
+        let alto = 12 + 18 * titulo.len() as i32 + 15 * detalle.len() as i32;
+        self.nodos.push(nodo(
+            id,
+            Caja { alto, ..caja },
+            Pieza::Tarjeta {
+                tarjeta: clase,
+                estado,
+                titulo,
+                detalle,
             },
         ));
-        x += ancho + HUECO;
-        alto_fila = alto_fila.max(alto);
-        en_fila += 1;
+        alto
     }
-    (y + alto_fila).max(zona.y + TITULO_ZONA + ALTO_CASILLERO)
-}
 
-/// El tamaño de una taquilla y sus casillas. Si el texto no cabe en una fila, sigue debajo.
-fn medir_taquilla(t: &Taquilla, ancho_zona: i32) -> (i32, i32, Vec<Celda>) {
-    let vaciada = matches!(t.estado, EstadoTaquilla::Vaciada { .. });
-    // (ancho de la casilla, texto)
-    let piezas: Vec<(i32, String)> = match &t.forma {
-        FormaTaquilla::Texto { texto } => texto
-            .chars()
-            .map(|c| (CELDA * c.len_utf8() as i32, c.to_string()))
-            .collect(),
-        FormaTaquilla::Estante { elementos } => {
-            let huecos = t.capacidad.unwrap_or(elementos.len()).max(elementos.len());
-            (0..huecos)
-                .map(|i| (CELDA_ESTANTE, elementos.get(i).cloned().unwrap_or_default()))
-                .collect()
-        }
-    };
-    let maximo = ancho_zona - 2 * RELLENO_TAQUILLA;
-    let mut celdas = Vec::with_capacity(piezas.len());
-    let (mut x, mut fila, mut ancho_usado) = (0, 0, 0);
-    for (ancho, texto) in piezas {
-        if x > 0 && x + ancho > maximo {
-            x = 0;
-            fila += 1;
-        }
-        celdas.push(Celda {
-            x: RELLENO_TAQUILLA + x,
-            y: CABECERA_TAQUILLA + fila * ALTO_CELDA,
-            ancho,
-            texto: if vaciada { String::new() } else { texto },
-        });
-        x += ancho;
-        ancho_usado = ancho_usado.max(x);
-    }
-    let filas = if celdas.is_empty() { 1 } else { fila + 1 };
-    let ancho = (ancho_usado + 2 * RELLENO_TAQUILLA)
-        .max(ANCHO_MINIMO_TAQUILLA)
-        .min(ancho_zona);
-    let alto = CABECERA_TAQUILLA + filas * ALTO_CELDA + PIE_TAQUILLA;
-    (ancho, alto, celdas)
-}
-
-/// Coloca los iconos de llaves y pases y los conectores hasta lo que abren o miran.
-fn colocar_llaves_y_pases(escena: &Escena, d: &mut Disposicion) {
-    let caja_de = |d: &Disposicion, id: &str| {
-        d.nodos.iter().find(|n| n.id == id).map(|n| Caja {
-            x: n.x,
-            y: n.y,
-            ancho: n.ancho,
-            alto: n.alto,
-        })
-    };
-    let mut nuevos = Vec::new();
-    let mut conectores = Vec::new();
-    let mut temporales_por_dueno: Vec<(Id, i32)> = Vec::new();
-
-    for c in escena.casilleros() {
-        let Some(caja) = caja_de(d, &c.id) else {
-            continue;
+    /// Las tarjetas, fila a fila. Todas las de una columna quedan alineadas: así, en la cinta, cada
+    /// pieza va debajo de su estación. Devuelve el alto de la zona.
+    fn colocar_tablero(&mut self, tablero: &Tablero, zona: Caja, reservado: i32) -> i32 {
+        let titulo = match tablero.clase {
+            ClaseTablero::Rampas => "Rampas (match)",
+            ClaseTablero::Cinta => "Cinta (iterador)",
+            ClaseTablero::Organigrama => "Organigrama (módulos)",
+            ClaseTablero::Insignias => "Insignias (traits)",
+            ClaseTablero::Ensayos => "Ensayos (pruebas)",
+            ClaseTablero::Maquina => "La máquina del Escribano",
         };
-        // El icono va a la derecha del casillero.
-        let icono = Caja {
-            x: caja.x + caja.ancho - ICONO - 8,
-            y: caja.y + (ALTO_CASILLERO - ICONO) / 2,
-            ancho: ICONO,
-            alto: ICONO,
-        };
-        match &c.contenido {
-            Contenido::Llave { llave, taquilla } => {
-                let Some(t) = escena.taquilla(taquilla) else {
-                    continue;
+        let sitio = self.nodos.len();
+        let filas = tablero
+            .tarjetas
+            .iter()
+            .map(|t| t.fila + 1)
+            .max()
+            .unwrap_or(0);
+        let en_fila = |fila| tablero.tarjetas.iter().filter(move |t| t.fila == fila);
+        let columnas = (0..filas)
+            .map(|f| en_fila(f).count())
+            .max()
+            .unwrap_or(1)
+            .max(1) as i32;
+        let dentro = zona.ancho - 2 * RELLENO_BANDEJA;
+        // Con muchas columnas, las que no caben siguen en el renglón de abajo.
+        let caben = ((dentro + HUECO) / (90 + HUECO)).max(1);
+        let columnas = columnas.min(caben);
+        let ancho = (dentro - (columnas - 1) * HUECO) / columnas;
+        let mut y = zona.y + TITULO_ZONA;
+        for fila in 0..filas {
+            let cuantas = en_fila(fila).count() as i32;
+            let mut alto_renglon = 0;
+            for (n, t) in en_fila(fila).enumerate() {
+                let columna = n as i32 % columnas;
+                if n > 0 && columna == 0 {
+                    y += alto_renglon + HUECO;
+                    alto_renglon = 0;
+                }
+                let sangria = i32::from(t.sangria) * 2 * SANGRIA_AMBITO;
+                // Una tarjeta sola ocupa la fila entera; la última de una fila de rampas, no.
+                let ancho = if cuantas == 1 && columnas <= 2 {
+                    dentro
+                } else {
+                    ancho
                 };
-                nuevos.push(nodo(llave, icono, Pieza::Llave { taquilla: t.numero }));
-                if let Some(destino) = caja_de(d, taquilla)
-                    && c.estado == EstadoCasillero::Vivo
-                {
-                    conectores.push(curva_hacia_taquilla(
-                        format!("k-{llave}"),
-                        ClaseConector::Llave,
-                        icono,
-                        destino,
-                        d.lado_a_lado,
+                let caja = Caja {
+                    x: zona.x + RELLENO_BANDEJA + columna * (ancho + HUECO) + sangria,
+                    y,
+                    ancho: (ancho - sangria).max(90),
+                    alto: 0,
+                };
+                let alto = self.tarjeta(&t.id, caja, t.clase, t.estado, &t.titulo, &t.detalle);
+                alto_renglon = alto_renglon.max(alto);
+            }
+            y += alto_renglon + HUECO;
+        }
+        let alto = (y - zona.y)
+            .max(TITULO_ZONA + ALTO_CASILLERO / 2)
+            .max(reservado);
+        self.nodos.insert(
+            sitio,
+            nodo(
+                "zona-tablero",
+                Caja { alto, ..zona },
+                Pieza::Zona {
+                    titulo: titulo.into(),
+                    vacia: tablero.tarjetas.is_empty(),
+                },
+            ),
+        );
+        alto
+    }
+
+    // -----------------------------------------------------------------------------------------
+    // Mostrador y consigna
+    // -----------------------------------------------------------------------------------------
+
+    /// Las dos zonas de la memoria. Devuelve la `y` donde acaban.
+    fn colocar_memoria(&mut self, y: i32, util: i32, reserva: Reserva, usa: &mut Reserva) -> i32 {
+        let (ancho_mostrador, x_consigna, ancho_consigna) = if self.lado_a_lado {
+            let m = util * 46 / 100;
+            let c = util * 46 / 100;
+            (m, MARGEN + util - c, c)
+        } else {
+            (util, MARGEN, util)
+        };
+        // Las zonas se meten al principio cuando se sabe su alto.
+        let sitio = self.nodos.len();
+        let mostrador = Caja {
+            x: MARGEN,
+            y,
+            ancho: ancho_mostrador,
+            alto: 0,
+        };
+        usa.alto_mostrador = self.colocar_mostrador(mostrador) - y;
+        let fondo_mostrador = y + usa.alto_mostrador.max(reserva.alto_mostrador);
+        // La consigna, a la derecha o debajo.
+        let consigna = Caja {
+            x: x_consigna,
+            y: if self.lado_a_lado {
+                y
+            } else {
+                fondo_mostrador + 2 * HUECO
+            },
+            ancho: ancho_consigna,
+            alto: 0,
+        };
+        usa.alto_consigna = self.colocar_consigna(consigna) - consigna.y;
+        let fondo_consigna = consigna.y + usa.alto_consigna.max(reserva.alto_consigna);
+        let fondo = fondo_mostrador.max(fondo_consigna);
+        // Lado a lado, las dos igual de altas. Una encima de otra, la consigna crece hacia abajo.
+        let (alto_mostrador, alto_consigna) = if self.lado_a_lado {
+            (fondo - y, fondo - y)
+        } else {
+            (fondo_mostrador - y, usa.alto_consigna)
+        };
+        let zonas = [
+            nodo(
+                "zona-mostrador",
+                Caja {
+                    alto: alto_mostrador,
+                    ..mostrador
+                },
+                Pieza::Zona {
+                    titulo: "Mostrador (pila)".into(),
+                    vacia: self.escena.bandejas.is_empty(),
+                },
+            ),
+            nodo(
+                "zona-consigna",
+                Caja {
+                    alto: alto_consigna,
+                    ..consigna
+                },
+                Pieza::Zona {
+                    titulo: "Consigna (montículo)".into(),
+                    vacia: self.escena.taquillas.is_empty(),
+                },
+            ),
+        ];
+        self.nodos.splice(sitio..sitio, zonas);
+        fondo
+    }
+
+    /// Coloca bandejas, ámbitos y casilleros. Devuelve la `y` donde acaba el mostrador.
+    fn colocar_mostrador(&mut self, zona: Caja) -> i32 {
+        let escena = self.escena;
+        let mut y = zona.y + TITULO_ZONA;
+        // La bandeja de la función actual (la última) va arriba.
+        for bandeja in escena.bandejas.iter().rev() {
+            let y_bandeja = y;
+            let indice_bandeja = self.nodos.len();
+            self.nodos.push(nodo(
+                &bandeja.id,
+                Caja {
+                    alto: 0,
+                    y: y_bandeja,
+                    ..zona
+                },
+                Pieza::Bandeja {
+                    funcion: bandeja.funcion.clone(),
+                },
+            ));
+            let mut x = zona.x + RELLENO_BANDEJA;
+            let mut ancho = zona.ancho - 2 * RELLENO_BANDEJA;
+            y += CABECERA_BANDEJA;
+            // Cada ámbito interior va dentro del anterior: se apuntan para cerrarlos al final.
+            let mut abiertos: Vec<usize> = Vec::new();
+            for (i, ambito) in bandeja.ambitos.iter().enumerate() {
+                if i > 0 {
+                    abiertos.push(self.nodos.len());
+                    self.nodos.push(nodo(
+                        &ambito.id,
+                        Caja {
+                            x,
+                            y,
+                            ancho,
+                            alto: 0,
+                        },
+                        Pieza::Ambito {
+                            linea: ambito.linea_apertura,
+                        },
                     ));
+                    y += CABECERA_AMBITO;
+                    x += SANGRIA_AMBITO;
+                    ancho -= 2 * SANGRIA_AMBITO;
+                }
+                for c in &ambito.casilleros {
+                    y += self.colocar_casillero(
+                        c,
+                        Caja {
+                            x,
+                            y,
+                            ancho,
+                            alto: 0,
+                        },
+                    ) + HUECO;
                 }
             }
-            Contenido::Pase { pase } => {
-                let Some(p) = escena.pase(pase) else {
-                    continue;
-                };
-                nuevos.push(nodo(&p.id, icono, pieza_pase(p)));
-                if p.vivo
-                    && let Some(con) = conector_de_pase(d, p, icono)
-                {
-                    conectores.push(con);
-                }
+            for indice in abiertos.into_iter().rev() {
+                y += RELLENO_BANDEJA / 2;
+                self.nodos[indice].alto = y - self.nodos[indice].y;
+                y += HUECO / 2;
             }
-            _ => {}
+            y = y.max(y_bandeja + CABECERA_BANDEJA + ALTO_CASILLERO / 2);
+            y += RELLENO_BANDEJA - HUECO / 2;
+            self.nodos[indice_bandeja].alto = y - y_bandeja;
+            y += HUECO;
+        }
+        // Un mostrador vacío conserva algo de alto, para que el título no quede solo.
+        y.max(zona.y + TITULO_ZONA + ALTO_CASILLERO)
+    }
+
+    /// Un casillero, con una fila por campo si guarda un formulario. Devuelve su alto.
+    fn colocar_casillero(&mut self, c: &Casillero, caja: Caja) -> i32 {
+        let sitio = self.nodos.len();
+        let mut alto = ALTO_CASILLERO;
+        let compuesto = match &c.contenido {
+            Contenido::Compuesto { clase, .. } => Some(*clase),
+            _ => None,
+        };
+        // El valor va a la derecha del nombre: tiene lo que quede de ancho.
+        let sobra = caja.ancho / LETRA_GRANDE - c.nombre.chars().count() as i32 - 3;
+        let mut valor = self.en_un_renglon(&c.contenido, sobra);
+        if let (None, Contenido::Compuesto { titulo, campos, .. }) = (&valor, &c.contenido) {
+            let zona = Caja {
+                y: caja.y + alto,
+                ..caja
+            };
+            alto += self.colocar_campos(campos, zona, 0) + 6;
+            valor = (!titulo.is_empty()).then(|| recortar(titulo, sobra));
+        } else if valor.is_none() {
+            self.enchufar(&c.contenido, caja.icono(ICONO, 8, ALTO_CASILLERO));
+        }
+        let mut molde = None;
+        if self.molde {
+            let campos: Vec<&str> = match &c.contenido {
+                Contenido::Compuesto {
+                    clase: ClaseCompuesto::Formulario,
+                    campos,
+                    ..
+                } => campos.iter().map(|c| c.tipo.as_str()).collect(),
+                _ => Vec::new(),
+            };
+            let texto = match &c.contenido {
+                Contenido::Valor { texto } => Some(texto.as_str()),
+                _ => None,
+            };
+            molde = tipos::molde(&c.tipo, &campos, texto);
+            if molde.is_some() {
+                alto += ALTO_MOLDE;
+            }
+        }
+        let pieza = Pieza::Casillero {
+            nombre: c.nombre.clone(),
+            tipo: c.tipo.clone(),
+            mutable: c.mutable,
+            estado: c.estado,
+            tapado: c.tapado,
+            valor,
+            compuesto,
+            molde,
+        };
+        self.nodos
+            .insert(sitio, nodo(&c.id, Caja { alto, ..caja }, pieza));
+        alto
+    }
+
+    /// Lo que se escribe tal cual, sin iconos: `5`, `Some(3)`, `"hola"`. `None`: no cabe o lleva
+    /// dentro llaves o pases, que hay que dibujar.
+    fn en_un_renglon(&self, contenido: &Contenido, letras: i32) -> Option<String> {
+        let texto = self.escena.escrito(contenido);
+        match contenido {
+            Contenido::Valor { .. } => Some(recortar(&texto, letras)),
+            Contenido::Compuesto { clase, .. } => {
+                let sencillo = contenido.pases().is_empty()
+                    && contenido.taquillas().is_empty()
+                    && *clase != ClaseCompuesto::Formulario
+                    && !tiene_rotulos(contenido)
+                    && texto.chars().count() as i32 <= letras;
+                sencillo.then_some(texto)
+            }
+            _ => None,
         }
     }
 
-    // Los pases temporales flotan junto al casillero del dueño, a la izquierda de su icono.
-    for p in escena.pases.iter().filter(|p| p.titular.is_none()) {
-        let Some(dueno) = dueno_de(escena, p) else {
-            continue;
-        };
-        let Some(caja) = caja_de(d, &dueno.id) else {
-            continue;
-        };
-        let cuantos = match temporales_por_dueno
-            .iter_mut()
-            .find(|(id, _)| *id == dueno.id)
-        {
-            Some((_, n)) => {
-                *n += 1;
-                *n
+    /// Las filas de un formulario. Devuelve lo que ocupan.
+    fn colocar_campos(
+        &mut self,
+        campos: &[crate::escena::CampoCompuesto],
+        zona: Caja,
+        sangria: u16,
+    ) -> i32 {
+        let mut alto = 0;
+        for c in campos {
+            let margen = 8 + i32::from(sangria) * 12;
+            let caja = Caja {
+                x: zona.x + margen,
+                y: zona.y + alto,
+                ancho: zona.ancho - margen - 8,
+                alto: ALTO_CAMPO,
+            };
+            let letras = caja.ancho / LETRA - c.nombre.chars().count() as i32 - 3;
+            let mut valor = self.en_un_renglon(&c.contenido, letras);
+            let sitio = self.nodos.len();
+            alto += ALTO_CAMPO;
+            if let (None, Contenido::Compuesto { titulo, campos, .. }) = (&valor, &c.contenido) {
+                let debajo = Caja {
+                    y: zona.y + alto,
+                    ..zona
+                };
+                alto += self.colocar_campos(campos, debajo, sangria + 1);
+                valor = (!titulo.is_empty()).then(|| recortar(titulo, letras));
+            } else if valor.is_none() {
+                self.enchufar(&c.contenido, caja.icono(ICONO_CAMPO, 4, ALTO_CAMPO));
             }
-            None => {
-                temporales_por_dueno.push((dueno.id.clone(), 1));
-                1
-            }
-        };
-        let icono = Caja {
-            x: caja.x + caja.ancho - 8 - (ICONO + 6) * (cuantos + 1) + 6,
-            y: caja.y + (ALTO_CASILLERO - ICONO) / 2,
-            ancho: ICONO,
-            alto: ICONO,
-        };
-        nuevos.push(nodo(&p.id, icono, pieza_pase(p)));
+            let pieza = Pieza::Campo {
+                nombre: c.nombre.clone(),
+                valor,
+                movido: c.movido.is_some(),
+                sangria,
+            };
+            self.nodos.insert(sitio, nodo(&c.id, caja, pieza));
+        }
+        alto
     }
-    d.nodos.extend(nuevos);
-    d.conectores = conectores;
+
+    fn enchufar(&mut self, contenido: &Contenido, icono: Caja) {
+        if let Contenido::Llave { .. } | Contenido::Pase { .. } | Contenido::Rotulo { .. } =
+            contenido
+        {
+            self.enchufes.push(Enchufe {
+                contenido: contenido.clone(),
+                icono,
+            });
+        }
+    }
+
+    /// Coloca las taquillas. Devuelve la `y` donde acaba la consigna.
+    fn colocar_consigna(&mut self, zona: Caja) -> i32 {
+        let escena = self.escena;
+        let mut x = zona.x;
+        let mut y = zona.y + TITULO_ZONA;
+        let mut alto_fila = 0;
+        let mut en_fila = 0;
+        let supuesta = escena.supuesta.as_ref().map(|forma| {
+            let ocupado = forma.ocupado();
+            ("supuesta", 0, forma, ocupado, None, EstadoTaquilla::Ocupada)
+        });
+        let taquillas = escena.taquillas.iter().map(|t| {
+            let id = t.id.as_str();
+            (id, t.numero, &t.forma, t.ocupado, t.capacidad, t.estado)
+        });
+        for (id, numero, forma, ocupado, capacidad, estado) in taquillas.chain(supuesta) {
+            let vaciada = matches!(estado, EstadoTaquilla::Vaciada { .. });
+            let medida = self.medir_taquilla(forma, capacidad, vaciada, zona.ancho);
+            let (ancho, alto) = (medida.ancho, medida.alto);
+            let no_cabe = x + ancho > zona.x + zona.ancho;
+            if en_fila > 0 && (en_fila == TAQUILLAS_POR_FILA || no_cabe) {
+                x = zona.x;
+                y += alto_fila + HUECO;
+                alto_fila = 0;
+                en_fila = 0;
+            }
+            for mut e in medida.enchufes {
+                e.icono.x += x;
+                e.icono.y += y;
+                self.enchufes.push(e);
+            }
+            self.nodos.push(nodo(
+                id,
+                Caja { x, y, ancho, alto },
+                Pieza::Taquilla {
+                    numero,
+                    estado,
+                    unidad: match forma {
+                        FormaTaquilla::Texto { .. } => Unidad::Bytes,
+                        FormaTaquilla::Estante { .. } => Unidad::Huecos,
+                        FormaTaquilla::Guardarropa { .. } => Unidad::Perchas,
+                    },
+                    ocupado,
+                    capacidad,
+                    celdas: medida.celdas,
+                    ocultos: medida.ocultos,
+                },
+            ));
+            x += ancho + HUECO;
+            alto_fila = alto_fila.max(alto);
+            en_fila += 1;
+        }
+        (y + alto_fila).max(zona.y + TITULO_ZONA + ALTO_CASILLERO)
+    }
+
+    /// El tamaño de una taquilla y sus casillas. Si lo de dentro no cabe en una fila, sigue debajo.
+    fn medir_taquilla(
+        &self,
+        forma: &FormaTaquilla,
+        capacidad: Option<usize>,
+        vaciada: bool,
+        ancho_zona: i32,
+    ) -> Medida {
+        let maximo = ancho_zona - 2 * RELLENO_TAQUILLA;
+        let mut ocultos = 0;
+        // Cada casilla: su ancho, lo que se lee y las llaves y pases que lleva dentro.
+        let mut piezas: Vec<(i32, String, Vec<Contenido>)> = Vec::new();
+        match forma {
+            FormaTaquilla::Texto { texto } => {
+                for c in texto.chars() {
+                    piezas.push((CELDA * c.len_utf8() as i32, c.to_string(), Vec::new()));
+                }
+            }
+            FormaTaquilla::Estante { elementos } => {
+                piezas.extend(elementos.iter().map(|c| self.casilla(c, maximo)));
+                let libres = capacidad.unwrap_or(0).saturating_sub(elementos.len());
+                ocultos = libres.saturating_sub(MAXIMO_DE_HUECOS_LIBRES);
+                let hueco = (CELDA_ESTANTE, String::new(), Vec::new());
+                piezas.resize(piezas.len() + libres - ocultos, hueco);
+            }
+            FormaTaquilla::Guardarropa { perchas } => {
+                // Cada pareja en su renglón: el resguardo y el abrigo, media fila cada uno.
+                for p in perchas {
+                    for lado in [&p.clave, &p.valor] {
+                        let (_, texto, dentro) = self.casilla(lado, maximo / 2);
+                        piezas.push((maximo / 2, texto, dentro));
+                    }
+                }
+            }
+        }
+        let mut medida = Medida {
+            ocultos,
+            ..Medida::default()
+        };
+        let (mut x, mut fila, mut ancho_usado) = (0, 0, 0);
+        for (ancho, texto, dentro) in piezas {
+            if x > 0 && x + ancho > maximo {
+                x = 0;
+                fila += 1;
+            }
+            let celda = Celda {
+                x: RELLENO_TAQUILLA + x,
+                y: CABECERA_TAQUILLA + fila * ALTO_CELDA,
+                ancho,
+                texto: if vaciada { String::new() } else { texto },
+            };
+            let hueco = Caja {
+                x: celda.x,
+                y: celda.y,
+                ancho,
+                alto: ALTO_CELDA,
+            };
+            for (n, contenido) in dentro.into_iter().enumerate() {
+                let margen = 2 + n as i32 * ALTO_CELDA;
+                medida.enchufes.push(Enchufe {
+                    contenido,
+                    icono: hueco.icono(ALTO_CELDA - 4, margen, ALTO_CELDA),
+                });
+            }
+            medida.celdas.push(celda);
+            x += ancho;
+            ancho_usado = ancho_usado.max(x);
+        }
+        let filas = if medida.celdas.is_empty() {
+            1
+        } else {
+            fila + 1
+        };
+        medida.ancho = (ancho_usado + 2 * RELLENO_TAQUILLA)
+            .max(ANCHO_MINIMO_TAQUILLA)
+            .min(ancho_zona);
+        medida.alto = CABECERA_TAQUILLA + filas * ALTO_CELDA + PIE_TAQUILLA;
+        medida
+    }
+
+    /// Una casilla de un estante.
+    fn casilla(&self, contenido: &Contenido, maximo: i32) -> (i32, String, Vec<Contenido>) {
+        let mut dentro = Vec::new();
+        iconos_de(contenido, &mut dentro);
+        let iconos = dentro.len() as i32 * ALTO_CELDA;
+        let texto = match contenido {
+            Contenido::Llave { .. } | Contenido::Pase { .. } => String::new(),
+            // Con llaves dentro, el formulario entero no cabe: basta su nombre.
+            Contenido::Compuesto { titulo, .. } if !dentro.is_empty() => titulo.clone(),
+            _ => self.escena.escrito(contenido),
+        };
+        let texto = recortar(&texto, (maximo - iconos - 8) / LETRA);
+        let ancho = (texto.chars().count() as i32 * LETRA + iconos + 8)
+            .max(CELDA_ESTANTE)
+            .min(maximo);
+        (ancho, texto, dentro)
+    }
+
+    /// Coloca los literales. Devuelve la `y` donde acaban.
+    fn colocar_rotulos(&mut self, zona: Caja) -> i32 {
+        let sitio = self.nodos.len();
+        let (mut x, mut y) = (zona.x + RELLENO_BANDEJA, zona.y + TITULO_ZONA);
+        let derecha = zona.x + zona.ancho - RELLENO_BANDEJA;
+        for r in &self.escena.rotulos {
+            let maximo = derecha - zona.x - RELLENO_BANDEJA;
+            let texto = recortar(&r.texto, (maximo - 16) / LETRA);
+            let ancho = (texto.chars().count() as i32 * LETRA + 16).max(CELDA_ESTANTE);
+            if x > zona.x + RELLENO_BANDEJA && x + ancho > derecha {
+                x = zona.x + RELLENO_BANDEJA;
+                y += ALTO_CAMPO + HUECO;
+            }
+            let caja = Caja {
+                x,
+                y,
+                ancho,
+                alto: ALTO_CAMPO,
+            };
+            self.nodos.push(nodo(&r.id, caja, Pieza::Rotulo { texto }));
+            x += ancho + HUECO;
+        }
+        let fondo = y + ALTO_CAMPO + HUECO;
+        let titulo = "Rótulos (literales, duran todo el programa)";
+        self.nodos.insert(
+            sitio,
+            nodo(
+                "zona-rotulos",
+                Caja {
+                    alto: fondo - zona.y,
+                    ..zona
+                },
+                Pieza::Zona {
+                    titulo: titulo.into(),
+                    vacia: false,
+                },
+            ),
+        );
+        fondo
+    }
+
+    // -----------------------------------------------------------------------------------------
+    // Llaves, pases y conectores
+    // -----------------------------------------------------------------------------------------
+
+    fn caja_de(&self, id: &str) -> Option<Caja> {
+        self.nodos.iter().find(|n| n.id == id).map(Caja::de)
+    }
+
+    /// Coloca los iconos de llaves y pases y los conectores hasta lo que abren o miran.
+    fn colocar_iconos(&mut self) {
+        let escena = self.escena;
+        self.colocar_ventanillas();
+        let mut nuevos = Vec::new();
+        for Enchufe { contenido, icono } in std::mem::take(&mut self.enchufes) {
+            match &contenido {
+                Contenido::Llave { llave, taquilla } => {
+                    let Some(t) = escena.taquilla(taquilla) else {
+                        continue;
+                    };
+                    nuevos.push(nodo(llave, icono, Pieza::Llave { taquilla: t.numero }));
+                    if let Some(destino) = self.caja_de(taquilla) {
+                        self.conectores.push(curva_hacia_taquilla(
+                            format!("k-{llave}"),
+                            icono,
+                            destino,
+                            self.lado_a_lado,
+                        ));
+                    }
+                }
+                Contenido::Pase { pase } => {
+                    let Some(p) = escena.pase(pase) else {
+                        continue;
+                    };
+                    nuevos.push(nodo(&p.id, icono, pieza_pase(p)));
+                    if p.vivo {
+                        self.conectores.extend(self.conector_de_pase(p, icono));
+                    }
+                }
+                Contenido::Rotulo { rotulo } => {
+                    if let Some(caja) = self.caja_de(rotulo) {
+                        let id = format!("k-{rotulo}-{}", self.conectores.len());
+                        let clase = ClaseConector::Rotulo;
+                        self.conectores
+                            .push(por_debajo(id, clase, icono, caja, -36));
+                    }
+                }
+                _ => {}
+            }
+        }
+
+        // Los pases temporales flotan junto al casillero del dueño, a la izquierda de su icono.
+        let mut temporales_por_dueno: Vec<(&str, i32)> = Vec::new();
+        for p in escena.pases.iter().filter(|p| p.titular.is_none()) {
+            let Some(dueno) = escena.dueno_de(&p.sobre) else {
+                continue;
+            };
+            let Some(caja) = self.caja_de(&dueno.id) else {
+                continue;
+            };
+            let cuantos = match temporales_por_dueno
+                .iter_mut()
+                .find(|(id, _)| *id == dueno.id)
+            {
+                Some((_, n)) => {
+                    *n += 1;
+                    *n
+                }
+                None => {
+                    temporales_por_dueno.push((&dueno.id, 1));
+                    1
+                }
+            };
+            let icono = Caja {
+                x: caja.x + caja.ancho - 8 - (ICONO + 6) * (cuantos + 1) + 6,
+                y: caja.y + (ALTO_CASILLERO - ICONO) / 2,
+                ancho: ICONO,
+                alto: ICONO,
+            };
+            nuevos.push(nodo(&p.id, icono, pieza_pase(p)));
+        }
+        self.nodos.extend(nuevos);
+    }
+
+    /// Un marco sobre las casillas que deja ver cada pase a un trozo. Si el trozo sigue en otra fila,
+    /// un marco por fila.
+    fn colocar_ventanillas(&mut self) {
+        let escena = self.escena;
+        for p in escena.pases.iter().filter(|p| p.vivo) {
+            let Destino::Tramo {
+                taquilla,
+                desde,
+                hasta,
+            } = &p.sobre
+            else {
+                continue;
+            };
+            let Some(n) = self.nodos.iter().find(|n| n.id == *taquilla) else {
+                continue;
+            };
+            let Pieza::Taquilla { celdas, unidad, .. } = &n.pieza else {
+                continue;
+            };
+            let mut filas: Vec<Caja> = Vec::new();
+            let mut puesto = 0;
+            for celda in celdas {
+                // En un texto se cuentan bytes: la `ñ` son dos.
+                let ocupa = match unidad {
+                    Unidad::Bytes => celda.texto.len().max(1),
+                    _ => 1,
+                };
+                if puesto >= *desde && puesto + ocupa <= *hasta {
+                    let y = n.y + celda.y;
+                    match filas.last_mut().filter(|f| f.y == y - 2) {
+                        Some(fila) => fila.ancho += celda.ancho,
+                        None => filas.push(Caja {
+                            x: n.x + celda.x - 2,
+                            y: y - 2,
+                            ancho: celda.ancho + 4,
+                            alto: ALTO_CELDA + 4,
+                        }),
+                    }
+                }
+                puesto += ocupa;
+            }
+            for (i, fila) in filas.into_iter().enumerate() {
+                let id = format!("v{i}-{}", p.id);
+                self.nodos
+                    .push(nodo(&id, fila, Pieza::Ventanilla { tipo: p.tipo }));
+            }
+        }
+    }
+
+    /// La pieza que mira un pase y si se llega a ella por la consigna.
+    fn mirada(&self, sobre: &Destino, pase: &str) -> Option<(Caja, bool)> {
+        let caja = match sobre {
+            Destino::Casillero { casillero } => {
+                let caja = self.caja_de(casillero)?;
+                (
+                    Caja {
+                        alto: ALTO_CASILLERO,
+                        ..caja
+                    },
+                    false,
+                )
+            }
+            Destino::Campo { casillero, campo } => {
+                let contenido = &self.escena.casillero(casillero)?.contenido;
+                // Si el formulario va en un renglón, no hay fila que señalar.
+                let fila = id_del_campo(contenido, campo).and_then(|id| self.caja_de(id));
+                let entero = self.caja_de(casillero).map(|c| Caja {
+                    alto: ALTO_CASILLERO,
+                    ..c
+                });
+                (fila.or(entero)?, false)
+            }
+            Destino::Elemento {
+                taquilla, indice, ..
+            } => {
+                let n = self.nodos.iter().find(|n| n.id == *taquilla)?;
+                let Pieza::Taquilla { celdas, unidad, .. } = &n.pieza else {
+                    return None;
+                };
+                // De un guardarropa se mira el abrigo, que va detrás de su resguardo.
+                let indice = match unidad {
+                    Unidad::Perchas => 2 * indice + 1,
+                    _ => *indice,
+                };
+                let celda = celdas.get(indice)?;
+                let caja = Caja {
+                    x: n.x + celda.x,
+                    y: n.y + celda.y,
+                    ancho: celda.ancho,
+                    alto: ALTO_CELDA,
+                };
+                (caja, true)
+            }
+            Destino::Tramo { .. } => (self.caja_de(&format!("v0-{pase}"))?, true),
+            Destino::Rotulo { rotulo } => (self.caja_de(rotulo)?, true),
+        };
+        Some(caja)
+    }
+
+    /// Curva del icono de un pase hasta lo que mira: el borde derecho de un casillero o una casilla.
+    fn conector_de_pase(&self, p: &Pase, icono: Caja) -> Option<Conector> {
+        let clase = match p.tipo {
+            TipoPase::Visita => ClaseConector::Visita,
+            TipoPase::Obra => ClaseConector::Obra,
+        };
+        let id = format!("k-{}", p.id);
+        let (caja, por_la_consigna) = self.mirada(&p.sobre, &p.id)?;
+        if por_la_consigna {
+            return Some(por_debajo(id, clase, icono, caja, 36));
+        }
+        let desde = Punto {
+            x: icono.x + icono.ancho,
+            y: icono.y + icono.alto / 2,
+        };
+        let hasta = Punto {
+            x: caja.x + caja.ancho,
+            y: caja.y + caja.alto / 2,
+        };
+        // Sale por la derecha del mostrador y vuelve, como un cordel.
+        let x = desde.x.max(hasta.x) + 28;
+        Some(Conector {
+            id,
+            clase,
+            desde,
+            control1: Punto { x, y: desde.y },
+            control2: Punto { x, y: hasta.y },
+            hasta,
+        })
+    }
+
+    /// Halo en lo que cambió, marcas del error y la linterna.
+    fn marcar(&mut self) {
+        let escena = self.escena;
+        let alumbrado = escena.linterna.as_ref().and_then(|l| match &l.sobre {
+            Some(
+                Destino::Casillero { casillero: id }
+                | Destino::Campo { casillero: id, .. }
+                | Destino::Elemento { taquilla: id, .. }
+                | Destino::Tramo { taquilla: id, .. }
+                | Destino::Rotulo { rotulo: id },
+            ) => Some(id),
+            None => None,
+        });
+        for n in &mut self.nodos {
+            n.halo = escena.cambios.iter().any(|c| c.id == n.id);
+            if alumbrado == Some(&n.id) {
+                n.marca = Marca::Alumbrada;
+            }
+            if let Some(error) = &escena.conflicto {
+                if error.culpable.as_deref() == Some(n.id.as_str()) {
+                    n.marca = Marca::Culpable;
+                } else if error.piezas_relacionadas.contains(&n.id) {
+                    n.marca = Marca::Relacionada;
+                }
+            }
+        }
+    }
+}
+
+/// Lo que ocupa una taquilla, con las cajas de dentro relativas a su esquina.
+#[derive(Default)]
+struct Medida {
+    ancho: i32,
+    alto: i32,
+    celdas: Vec<Celda>,
+    ocultos: usize,
+    enchufes: Vec<Enchufe>,
 }
 
 fn pieza_pase(p: &Pase) -> Pieza {
@@ -544,94 +1251,111 @@ fn pieza_pase(p: &Pase) -> Pieza {
         vivo: p.vivo,
         temporal: p.titular.is_none(),
         motivo: p.motivo.clone(),
+        hilo: p.hilo.clone(),
     }
 }
 
-/// El casillero dueño de lo que mira el pase.
-fn dueno_de<'a>(escena: &'a Escena, p: &Pase) -> Option<&'a Casillero> {
-    match &p.sobre {
-        Destino::Casillero { casillero } => escena.casillero(casillero),
-        Destino::Elemento { taquilla, .. } => escena.casilleros().find(
-            |c| matches!(&c.contenido, Contenido::Llave { taquilla: t, .. } if t == taquilla),
-        ),
-    }
-}
-
-/// Curva del icono de un pase hasta lo que mira: el borde derecho de un casillero o una casilla.
-fn conector_de_pase(d: &Disposicion, p: &Pase, icono: Caja) -> Option<Conector> {
-    let clase = match p.tipo {
-        TipoPase::Visita => ClaseConector::Visita,
-        TipoPase::Obra => ClaseConector::Obra,
+/// El `id` de la fila de un campo (`dueno.nombre`).
+fn id_del_campo<'a>(contenido: &'a Contenido, campo: &str) -> Option<&'a str> {
+    let Contenido::Compuesto { campos, .. } = contenido else {
+        return None;
     };
-    let id = format!("k-{}", p.id);
-    match &p.sobre {
-        Destino::Casillero { casillero } => {
-            let n = d.nodos.iter().find(|n| n.id == *casillero)?;
-            let desde = Punto {
-                x: icono.x + icono.ancho,
-                y: icono.y + icono.alto / 2,
-            };
-            let hasta = Punto {
-                x: n.x + n.ancho,
-                y: n.y + ALTO_CASILLERO / 2,
-            };
-            // Sale por la derecha del mostrador y vuelve, como un cordel.
-            let x = desde.x.max(hasta.x) + 28;
-            Some(Conector {
-                id,
-                clase,
-                desde,
-                control1: Punto { x, y: desde.y },
-                control2: Punto { x, y: hasta.y },
-                hasta,
-            })
+    let (primero, resto) = campo.split_once('.').unwrap_or((campo, ""));
+    let fila = campos.iter().find(|c| c.nombre == primero)?;
+    if resto.is_empty() {
+        Some(&fila.id)
+    } else {
+        id_del_campo(&fila.contenido, resto)
+    }
+}
+
+fn tiene_rotulos(contenido: &Contenido) -> bool {
+    match contenido {
+        Contenido::Rotulo { .. } => true,
+        Contenido::Compuesto { campos, .. } => campos.iter().any(|c| tiene_rotulos(&c.contenido)),
+        _ => false,
+    }
+}
+
+/// Las llaves y los pases que hay que dibujar en una casilla.
+fn iconos_de(contenido: &Contenido, iconos: &mut Vec<Contenido>) {
+    match contenido {
+        Contenido::Llave { .. } | Contenido::Pase { .. } => iconos.push(contenido.clone()),
+        Contenido::Compuesto { campos, .. } => {
+            campos.iter().for_each(|c| iconos_de(&c.contenido, iconos));
         }
-        Destino::Elemento { taquilla, indice } => {
-            let n = d.nodos.iter().find(|n| n.id == *taquilla)?;
-            let Pieza::Taquilla { celdas, .. } = &n.pieza else {
-                return None;
-            };
-            let celda = celdas.get(*indice)?;
-            let destino = Caja {
-                x: n.x + celda.x,
-                y: n.y + celda.y,
-                ancho: celda.ancho,
-                alto: ALTO_CELDA,
-            };
-            let desde = Punto {
-                x: icono.x + icono.ancho,
-                y: icono.y + icono.alto / 2,
-            };
-            let hasta = Punto {
-                x: destino.x + destino.ancho / 2,
-                y: destino.y + destino.alto,
-            };
-            Some(Conector {
-                id,
-                clase,
-                desde,
-                control1: Punto {
-                    x: desde.x + 40,
-                    y: desde.y,
-                },
-                control2: Punto {
-                    x: hasta.x,
-                    y: hasta.y + 36,
-                },
-                hasta,
-            })
+        _ => {}
+    }
+}
+
+/// Como mucho `letras` letras; si sobran, acaba en «…».
+fn recortar(texto: &str, letras: i32) -> String {
+    let letras = letras.max(1) as usize;
+    if texto.chars().count() <= letras {
+        return texto.into();
+    }
+    let mut corto: String = texto.chars().take(letras - 1).collect();
+    corto.push('…');
+    corto
+}
+
+/// Parte un texto en renglones de `letras` letras, sin cortar palabras salvo que no quepan.
+fn envolver(texto: &str, letras: i32) -> Vec<String> {
+    let letras = letras.max(4) as usize;
+    let mut renglones: Vec<String> = Vec::new();
+    for palabra in texto.split_whitespace() {
+        let palabra = recortar(palabra, letras as i32);
+        match renglones.last_mut() {
+            Some(r) if r.chars().count() + 1 + palabra.chars().count() <= letras => {
+                r.push(' ');
+                r.push_str(&palabra);
+            }
+            _ => renglones.push(palabra),
         }
+    }
+    renglones
+}
+
+/// Curva del icono de la izquierda a una casilla de la derecha, que llega por debajo (`caida`
+/// positiva) o por encima (negativa).
+fn por_debajo(
+    id: String,
+    clase: ClaseConector,
+    icono: Caja,
+    destino: Caja,
+    caida: i32,
+) -> Conector {
+    let desde = Punto {
+        x: icono.x + icono.ancho,
+        y: icono.y + icono.alto / 2,
+    };
+    let hasta = Punto {
+        x: destino.x + destino.ancho / 2,
+        y: if caida > 0 {
+            destino.y + destino.alto
+        } else {
+            destino.y
+        },
+    };
+    Conector {
+        id,
+        clase,
+        desde,
+        control1: Punto {
+            x: desde.x + 40,
+            y: desde.y,
+        },
+        control2: Punto {
+            x: hasta.x,
+            y: hasta.y + caida,
+        },
+        hasta,
     }
 }
 
 /// Curva de la llave hasta su taquilla: hacia la derecha o hacia abajo, según las zonas.
-fn curva_hacia_taquilla(
-    id: String,
-    clase: ClaseConector,
-    icono: Caja,
-    taquilla: Caja,
-    lado_a_lado: bool,
-) -> Conector {
+fn curva_hacia_taquilla(id: String, icono: Caja, taquilla: Caja, lado_a_lado: bool) -> Conector {
+    let clase = ClaseConector::Llave;
     if lado_a_lado {
         let desde = Punto {
             x: icono.x + icono.ancho,
@@ -678,20 +1402,6 @@ fn curva_hacia_taquilla(
                 y: hasta.y - 40,
             },
             hasta,
-        }
-    }
-}
-
-/// Halo en lo que cambió y marcas del error.
-fn marcar(escena: &Escena, d: &mut Disposicion) {
-    for n in &mut d.nodos {
-        n.halo = escena.cambios.iter().any(|c| c.id == n.id);
-        if let Some(error) = &escena.conflicto {
-            if error.culpable.as_deref() == Some(n.id.as_str()) {
-                n.marca = Marca::Culpable;
-            } else if error.piezas_relacionadas.contains(&n.id) {
-                n.marca = Marca::Relacionada;
-            }
         }
     }
 }

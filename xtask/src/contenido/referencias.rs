@@ -1,13 +1,10 @@
 //! Fase 3 (6.8.2): lo que un archivo cita de otro. Los retos, los distritos, los catálogos y los
 //! guiones se escriben por separado y se nombran con identificadores; aquí se comprueba que lo que se
 //! nombra existe y encaja.
-//!
-//! También se comprueban aquí los guiones por dentro (fase 5), con el propio motor de láminas.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
-use memoria::guion::ResultadoDeclarado;
 use nucleo::Parada;
 use serde_json::Value;
 
@@ -16,7 +13,7 @@ use super::catalogos::buscar_ciclo;
 use super::compilar::tabla_de_la_traza;
 use super::distrito::Aspecto;
 use super::fuente::*;
-use super::leer::{Contenido, Distrito, GuionLeido, RetoLeido};
+use super::leer::{Contenido, Distrito, RetoLeido};
 use super::validar::codigo_canonico;
 
 /// Las paradas cuyos retos N2 y N3 necesitan un guion propio (canon K96): propiedad, préstamos y
@@ -28,7 +25,6 @@ const PRIMER_J_DE_ESCRIBIR: u32 = 3;
 
 pub fn validar(contenido: &Contenido, repo: &Path, problemas: &mut Problemas) {
     validar_catalogos(contenido, problemas);
-    validar_guiones(contenido, problemas);
     for distrito in &contenido.distritos {
         validar_distrito(contenido, distrito, repo, problemas);
         for reto in &distrito.retos {
@@ -85,94 +81,6 @@ fn validar_catalogos(contenido: &Contenido, problemas: &mut Problemas) {
 
 fn falta_seccion(id: &str) -> String {
     format!("la sección {id} del Libro no está en libro.toml")
-}
-
-// ---------------------------------------------------------------------------------------------
-// Los guiones
-// ---------------------------------------------------------------------------------------------
-
-fn validar_guiones(contenido: &Contenido, problemas: &mut Problemas) {
-    let mut vistos: BTreeMap<&str, &str> = BTreeMap::new();
-    for distrito in &contenido.distritos {
-        for leido in &distrito.guiones {
-            let id = leido.guion.id.as_str();
-            let ruta = leido.ruta.as_str();
-            if let Some(anterior) = vistos.insert(id, ruta) {
-                problemas.error(ruta, "id", format!("el guion {id} ya está en {anterior}"));
-            }
-            if leido.archivo != format!("{id}.toml") {
-                problemas.error(
-                    ruta,
-                    "",
-                    format!("el archivo se tiene que llamar «{id}.toml»"),
-                );
-            }
-            if let Some(capitulo) = capitulo_de(id)
-                && !distrito.fuente.capitulos_temario.contains(&capitulo)
-            {
-                problemas.error(
-                    ruta,
-                    "id",
-                    format!(
-                        "es del capítulo {capitulo}, que no se da en {}",
-                        distrito.carpeta
-                    ),
-                );
-            }
-            validar_guion(leido, problemas);
-        }
-    }
-}
-
-/// El guion por dentro: bien escrito, y con el resultado que saca el comprobador de juguete. Que
-/// `rustc` diga lo mismo lo miran las pruebas de `memoria`.
-fn validar_guion(leido: &GuionLeido, problemas: &mut Problemas) {
-    let ruta = leido.ruta.as_str();
-    let mal_escrito = memoria::validar(&leido.guion);
-    for problema in &mal_escrito {
-        problemas.error(ruta, "", problema);
-    }
-    if !mal_escrito.is_empty() {
-        return;
-    }
-    let resuelto = match memoria::resolver(&leido.guion) {
-        Ok(resuelto) => resuelto,
-        Err(error) => {
-            problemas.error(ruta, "", format!("no se puede dibujar: {error}"));
-            return;
-        }
-    };
-    let declarados: Vec<(&str, u16)> = match &leido.guion.resultado {
-        ResultadoDeclarado::Compila { .. } => Vec::new(),
-        ResultadoDeclarado::NoCompila { errores } => errores
-            .iter()
-            .map(|e| (e.codigo.as_str(), e.linea))
-            .collect(),
-    };
-    let hallados: Vec<(&str, u16)> = resuelto
-        .error
-        .iter()
-        .map(|e| (e.codigo.as_str(), e.linea))
-        .collect();
-    if declarados != hallados {
-        let describir = |errores: &[(&str, u16)]| match errores {
-            [] => "compila".to_string(),
-            _ => errores
-                .iter()
-                .map(|(codigo, linea)| format!("da {codigo} en la línea {linea}"))
-                .collect::<Vec<_>>()
-                .join(" y "),
-        };
-        problemas.error(
-            ruta,
-            "resultado",
-            format!(
-                "según el guion, el programa {}; según sus pasos, {}",
-                describir(&declarados),
-                describir(&hallados)
-            ),
-        );
-    }
 }
 
 /// Las líneas del guion en las que pasa algo: `mover` con `botin` da la línea en la que `botin`

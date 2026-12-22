@@ -468,8 +468,11 @@ memoria, un **guion** que valida el *crate* `memoria`.
 | L18 | La maqueta: ensayos verdes y rojos | 14 | Resultados de pruebas | Fallos de `assert_eq!` | v0.5 |
 | L19 | Cinta transportadora y navaja con bolsillo | 15 | **`Capturar`** (nueva) | Los de la parada 15 | v0.5 |
 
-Las operaciones nuevas (`Sombrear`, `PrestarTramo`, `InsertarEnMapa`, `Capturar`) entran cada una
-con su prueba de instantáneas y sus propiedades (7.6.2). Son buenas tareas del peldaño 5 de la
+**Las 20 láminas tienen ya sus operaciones** [ME01-ME03]; faltan los guiones que no están y la piel de
+las escenas nuevas (VI). La columna lleva los nombres del plan original. Los de verdad están en 6.9.3:
+`Sombrear` es `declarar` con un nombre que ya existe; `LlamarFuncion`, `entrar`; `PrestarTramo`,
+`prestar` con `tramo`; `InsertarEnMapa`, `insertar`; y `Capturar`, el valor `navaja`. Una operación más
+entra con sus casos contra `rustc` y su instantánea (7.6.2): es una buena tarea del peldaño 5 de la
 escalera de contribución.
 
 **d) Minijuegos.** Todos con alternativa completa de teclado (seleccionar, mover con flechas, Intro
@@ -982,10 +985,10 @@ interfaz solo pinta lo que el núcleo decide.
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| ME01 | `Escena`, operaciones básicas, `disponer`, instantáneas `insta`, `Sombrear`. Lo básico viene de S3; faltan las sondas de liberación y capacidad y las operaciones `volver`, `empujar`, `declarar_funcion`, `panico` y `soltar_ficha` | 3-5 | NR01, S3 | H0-H1 |
-| ME02 | Comprobador de préstamos completo con `Vida`; pruebas de propiedades (`proptest`) | 8-14 | ME01 | H2 |
-| ME03 | Disposición de compuestos (`String`, `Vec` con mudanza, *slices*, `struct`, `enum`, `HashMap`, `Option` y `Result`, iteradores) y operaciones nuevas | 6-10 | ME02 | H2-v0.5 |
-| ME04 | Jugadas de minijuego traducidas a operaciones (M1 a M4) | 3-5 | ME02 | H2-v0.5 |
+| ME01 | `Escena`, operaciones básicas, `disponer`, instantáneas `insta`, `Sombrear`. **Hecho**, con las sondas de liberación y de capacidad y las operaciones que faltaban en S3 (6.9.3) | 3-5 | NR01, S3 | H0-H1 |
+| ME02 | Comprobador de préstamos completo con `Vida`; pruebas de propiedades. **Hecho**, contrastado con `rustc` en 136 programas escritos y en miles al azar, sin `proptest` (6.9.4). Las láminas van en su propio WASM (6.12.1) | 8-14 | ME01 | H2 |
+| ME03 | Disposición de compuestos (`String`, `Vec` con mudanza, *slices*, `struct`, `enum`, `HashMap`, `Option` y `Result`, iteradores) y operaciones nuevas. **Hecho**: las 38 operaciones y las ocho escenas (6.9.2). La piel dibuja todas las piezas de forma sencilla; su aspecto definitivo es de VI | 6-10 | ME02 | H2-v0.5 |
+| ME04 | Jugadas de minijuego traducidas a operaciones (M1 a M4). **Hecho** el motor (6.9.10); faltan los cuatro minijuegos escritos y su pantalla | 3-5 | ME02 | H2-v0.5 |
 
 **Taller (TA):** `crates/taller`, solo escritorio.
 
@@ -1805,6 +1808,7 @@ siguiente sesión. Todo cambio de contenido vuelve a pasar la verificación de l
 |---|---|
 | Interfaz inicial | ≤ 100 KB brotli |
 | WASM del núcleo | ≤ 200 KB brotli (perfil `wasm`, 6.12.1) |
+| WASM de las láminas, diferido | ≤ 120 KB brotli [propuesta] |
 | Fuentes de la carga inicial (Archivo y Besley) | ≤ 90 KB |
 | Índice del contenido y JSON de un distrito | ≤ 20 KB y ≤ 40 KB |
 | Primera pantalla jugable (la primera rueda del prólogo, lista para responder) | ≤ 490 KB y ≤ 4 s en un móvil medio con 4G (qué es «4G» y cómo se mide, en 6.12.1) |

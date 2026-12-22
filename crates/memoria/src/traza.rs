@@ -4,7 +4,7 @@
 //! Sale del guion ya resuelto, así que no puede decir otra cosa que la lámina. La calcula
 //! `cargo xtask contenido`; al juego le llega hecha.
 
-use crate::escena::{Casillero, Contenido, Destino, Escena, EstadoCasillero, FormaTaquilla};
+use crate::escena::{Casillero, Contenido, Escena, EstadoCasillero};
 use crate::guion::TipoPase;
 use crate::resolver::Resuelto;
 
@@ -105,43 +105,17 @@ fn estado(escena: &Escena, c: &Casillero) -> &'static str {
             Some(p) if p.tipo == TipoPase::Obra => OBRA,
             _ => VISITA,
         },
+        // Un literal es un `&'static str`: se mira, no se tiene.
+        (EstadoCasillero::Vivo, Contenido::Rotulo { .. }) => VISITA,
         (EstadoCasillero::Vivo, _) => DUENO,
     }
 }
 
 fn valor(escena: &Escena, c: &Casillero) -> String {
-    if let EstadoCasillero::Movido { .. } = c.estado {
-        return MOVIDO.into();
-    }
-    let texto = match &c.contenido {
-        Contenido::Nada => None,
-        Contenido::Valor { texto } => Some(texto.clone()),
-        Contenido::Llave { taquilla, .. } => escena.taquilla(taquilla).map(|t| match &t.forma {
-            FormaTaquilla::Texto { texto } => format!("\"{texto}\""),
-            FormaTaquilla::Estante { elementos } => format!("[{}]", elementos.join(", ")),
-        }),
-        Contenido::Pase { pase } => escena.pase(pase).map(|p| {
-            let signo = match p.tipo {
-                TipoPase::Visita => "&",
-                TipoPase::Obra => "&mut ",
-            };
-            format!("{signo}{}", mirado(escena, &p.sobre))
-        }),
-    };
-    texto.unwrap_or_else(|| NADA.into())
-}
-
-/// Lo que deja mirar un pase, tal como se escribe en el programa: `plano` o `botines[0]`.
-fn mirado(escena: &Escena, destino: &Destino) -> String {
-    let nombre = |c: Option<&Casillero>| c.map_or_else(|| "?".into(), |c| c.nombre.clone());
-    match destino {
-        Destino::Casillero { casillero } => nombre(escena.casillero(casillero)),
-        Destino::Elemento { taquilla, indice } => {
-            let dueno = escena.casilleros().find(
-                |c| matches!(&c.contenido, Contenido::Llave { taquilla: t, .. } if t == taquilla),
-            );
-            format!("{}[{indice}]", nombre(dueno))
-        }
+    match (c.estado, &c.contenido) {
+        (EstadoCasillero::Movido { .. }, _) => MOVIDO.into(),
+        (_, Contenido::Nada) => NADA.into(),
+        (_, contenido) => escena.escrito(contenido),
     }
 }
 
@@ -168,6 +142,7 @@ mod pruebas {
             ops,
             narracion: "Un paso.".into(),
             hipotesis: None,
+            supuesta: None,
         });
         resolver(&Guion {
             id: "G05-prueba".into(),
@@ -175,6 +150,7 @@ mod pruebas {
             escena: "memoria".into(),
             codigo: String::new(),
             resultado: ResultadoDeclarado::Compila { salida: None },
+            sonda: None,
             simplificado: None,
             lineas_sin_paso: Vec::new(),
             pasos: pasos.collect(),
@@ -185,6 +161,8 @@ mod pruebas {
     fn entrar(funcion: &str) -> Op {
         Op::Entrar {
             funcion: funcion.into(),
+            argumentos: Vec::new(),
+            firma: None,
         }
     }
 
@@ -194,6 +172,7 @@ mod pruebas {
             tipo: None,
             mutable: true,
             valor: Some(valor),
+            capacidad: None,
         }
     }
 
@@ -203,6 +182,7 @@ mod pruebas {
             a: Some(a.into()),
             tipo,
             elemento: None,
+            tramo: None,
             motivo: None,
         }
     }
@@ -229,7 +209,14 @@ mod pruebas {
         let clonado = guion(vec![
             (1, vec![entrar("main")]),
             (2, vec![declarar("botin", oro())]),
-            (3, vec![Op::Clonar { de: de(), a: a() }]),
+            (
+                3,
+                vec![Op::Clonar {
+                    de: de(),
+                    a: a(),
+                    mutable: false,
+                }],
+            ),
             (4, vec![Op::Usar { variable: de() }]),
             (5, vec![Op::CerrarAmbito]),
         ]);

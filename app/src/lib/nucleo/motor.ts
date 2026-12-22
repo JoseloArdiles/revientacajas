@@ -10,20 +10,13 @@ export type {
 	Asunto,
 	CajaEnJuego,
 	ClaseFicha,
-	Conector,
-	Disposicion,
-	ErrorPrestamo,
 	Evento,
 	Exploracion,
 	Explicacion,
 	Ficha,
-	GuionResuelto,
 	JugadaMaquina,
 	Lectura,
-	Nodo,
-	PasoGuion,
 	Perfil,
-	Pieza,
 	Respuesta,
 	Resultado,
 	Salida,
@@ -70,8 +63,21 @@ export async function jugar(motor: Motor, accion: Accion): Promise<Resultado> {
 	for (;;) {
 		const falta = motor.falta_para(accion, minutosAhora());
 		if (!falta) return motor.despachar(accion, minutosAhora());
-		motor.cargar_distrito(await descargarContenido(falta));
+		await cargarDistrito(motor, falta);
 	}
+}
+
+/**
+ * Los distritos descargados, por su ruta. El motor de las láminas lee de aquí los guiones (ver
+ * `laminas.ts`).
+ */
+export const distritosDescargados = new Map<string, string>();
+
+/** Descarga un distrito y se lo da al motor: el que diga `motor.por_cargar(caja)`. */
+export async function cargarDistrito(motor: Motor, ruta: string): Promise<void> {
+	const texto = await descargarContenido(ruta);
+	motor.cargar_distrito(texto);
+	distritosDescargados.set(ruta, texto);
 }
 
 /**
@@ -85,7 +91,7 @@ export async function cargarColeccion(motor: Motor): Promise<void> {
 
 /**
  * Descarga un archivo del contenido y devuelve su texto, tal como lo pide el motor: `indice.json`
- * para crearlo y, antes de cada caja, el que diga `motor.por_cargar(caja)`, para `cargar_distrito`.
+ * para crearlo. Los distritos se cargan con `cargarDistrito`.
  */
 export async function descargarContenido(ruta: string): Promise<string> {
 	const respuesta = await fetch(`/contenido/${ruta}`);

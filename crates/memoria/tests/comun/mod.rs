@@ -4,8 +4,12 @@
 
 use std::path::{Path, PathBuf};
 
-use memoria::{ErrorCompilador, Guion, Veredicto, leer_toml};
-use taller::{EstadoTaller, Rustc, buscar_rustc};
+use memoria::guion::{ErrorDeclarado, LineaSinPaso, ResultadoDeclarado};
+use memoria::{
+    Ejecucion, ErrorCompilador, Fin, Guion, Op, Paso, Realidad, Veredicto, leer_toml, validar,
+};
+use taller::ejecutar::Ejecutor;
+use taller::{EstadoTaller, FinPrograma, Rustc, buscar_rustc};
 
 /// Lee todos los guiones `.toml` de una carpeta, ordenados por nombre (para que todo sea
 /// determinista).
@@ -66,13 +70,175 @@ pub fn rustc() -> Option<Rustc> {
     }
 }
 
-/// Lo que dice `rustc` 1.100 del programa, compilado por el taller. Solo cuentan los errores
-/// (los avisos, como «unused variable», no cambian el resultado).
+/// Generador congruencial lineal: pseudoazar suficiente y siempre igual.
+pub struct Azar(u64);
+
+impl Azar {
+    pub fn nuevo(semilla: u64) -> Azar {
+        Azar(semilla)
+    }
+    fn siguiente(&mut self) -> u64 {
+        self.0 = self
+            .0
+            .wrapping_mul(6_364_136_223_846_793_005)
+            .wrapping_add(1_442_695_040_888_963_407);
+        self.0 >> 33
+    }
+    pub fn hasta(&mut self, n: u64) -> u64 {
+        self.siguiente() % n
+    }
+}
+
+/// Un programa pequeño con su guion, de los de `tests/casos/`.
+#[derive(serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Caso {
+    nombre: String,
+    /// Lo que dice `rustc`: «compila» o «E0499 en la línea 4 (relacionadas: 3 y 5)».
+    espera: String,
+    escena: Option<String>,
+    salida: Option<String>,
+    sonda: Option<String>,
+    codigo: String,
+    pasos: Vec<(u16, Vec<Op>)>,
+}
+
+/// Todos los casos, como guiones de los de verdad, con lo que se espera de cada uno.
+pub fn casos() -> Vec<(Guion, String)> {
+    #[derive(serde::Deserialize)]
+    struct Archivo {
+        caso: Vec<Caso>,
+    }
+    let carpeta = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/casos");
+    let mut rutas: Vec<PathBuf> = std::fs::read_dir(carpeta)
+        .expect("la carpeta de los casos")
+        .map(|e| e.expect("entrada de carpeta").path())
+        .collect();
+    rutas.sort();
+    let leer = |ruta: PathBuf| {
+        let texto = std::fs::read_to_string(&ruta).expect("casos legibles");
+        let archivo: Archivo =
+            toml::from_str(&texto).unwrap_or_else(|e| panic!("{}: {e}", ruta.display()));
+        archivo.caso
+    };
+    let casos: Vec<_> = rutas.into_iter().flat_map(leer).map(Caso::guion).collect();
+    assert!(casos.len() > 100, "faltan casos: solo hay {}", casos.len());
+    casos
+}
+
+impl Caso {
+    fn guion(self) -> (Guion, String) {
+        // «E0499 en la línea 4 (...)»: el código y la línea.
+        let palabras: Vec<&str> = self.espera.split(' ').collect();
+        let resultado = match palabras[..] {
+            ["compila"] => ResultadoDeclarado::Compila {
+                salida: self.salida,
+            },
+            [codigo, "en", "la", "línea", linea, ..] => ResultadoDeclarado::NoCompila {
+                errores: vec![ErrorDeclarado {
+                    codigo: codigo.into(),
+                    linea: linea.parse().expect("una línea"),
+                }],
+            },
+            _ => panic!("{}: no entiendo «{}»", self.nombre, self.espera),
+        };
+        let mut guion = Guion {
+            id: format!("G00-{}", self.nombre),
+            titulo: "Caso".into(),
+            escena: self.escena.unwrap_or_else(|| "memoria".into()),
+            codigo: self.codigo,
+            resultado,
+            sonda: self.sonda,
+            simplificado: None,
+            lineas_sin_paso: Vec::new(),
+            pasos: self
+                .pasos
+                .into_iter()
+                .map(|(linea, ops)| Paso {
+                    linea,
+                    ops,
+                    narracion: "Paso de prueba.".into(),
+                    hipotesis: None,
+                    supuesta: None,
+                })
+                .collect(),
+        };
+        // Las líneas que un caso no cuenta (`struct`, `fn main() {}`...) se saltan sin más.
+        for problema in validar(&guion) {
+            if let Some(linea) = problema
+                .strip_prefix("la línea ")
+                .and_then(|resto| resto.strip_suffix(" tiene código y ningún paso: añade un paso o ponla en lineas_sin_paso con su motivo"))
+            {
+                guion.lineas_sin_paso.push(LineaSinPaso {
+                    linea: linea.parse().expect("una línea"),
+                    motivo: "No hace falta para el caso.".into(),
+                });
+            }
+        }
+        (guion, self.espera)
+    }
+}
+
+/// Compila y ejecuta un guion con el taller: el programa, su sonda y sus ensayos.
+pub fn realidad(rustc: &Rustc, ejecutor: &Ejecutor, guion: &Guion) -> Realidad {
+    let (veredicto, programa) = compilar_y_ejecutar(rustc, ejecutor, &guion.codigo);
+    let sonda =
+        guion.sonda.as_ref().map(
+            |codigo| match compilar_y_ejecutar(rustc, ejecutor, codigo) {
+                (_, Some(ejecucion)) => Ok(ejecucion),
+                (veredicto, None) => Err(veredicto.describir()),
+            },
+        );
+    let ensayos = if guion.escena == "ensayos" {
+        let informe = taller::propias::probar(rustc, &guion.codigo);
+        let pruebas = informe.pruebas.iter();
+        pruebas.map(|(p, r)| (p.nombre.clone(), r.pasa())).collect()
+    } else {
+        Vec::new()
+    };
+    Realidad {
+        rustc: veredicto,
+        programa,
+        sonda,
+        ensayos,
+    }
+}
+
+fn compilar_y_ejecutar(
+    rustc: &Rustc,
+    ejecutor: &Ejecutor,
+    codigo: &str,
+) -> (Veredicto, Option<Ejecucion>) {
+    let compilado = taller::compilar::compilar(rustc, codigo).expect("el taller funciona");
+    if !compilado.compila {
+        return (lo_que_dice(&compilado), None);
+    }
+    let modulo = ejecutor.cargar(&compilado.wasm).expect("un WASM válido");
+    let ejecucion = ejecutor.ejecutar_programa(&modulo, "", &[]);
+    let fin = match ejecucion.fin {
+        FinPrograma::Termina => Fin::Bien,
+        FinPrograma::Panico { mensaje, linea } => Fin::Panico {
+            mensaje,
+            linea: linea.unwrap_or(0) as u16,
+        },
+        otro => Fin::Mal(format!("{otro:?}")),
+    };
+    let salida = ejecucion.salida;
+    (Veredicto::Compila, Some(Ejecucion { salida, fin }))
+}
+
+/// Lo que dice `rustc` 1.100 del programa, compilado por el taller.
 pub fn rustc_dice(rustc: &Rustc, codigo: &str) -> Veredicto {
     let compilado = taller::compilar::compilar(rustc, codigo).expect("el taller funciona");
     if compilado.compila {
-        return Veredicto::Compila;
+        Veredicto::Compila
+    } else {
+        lo_que_dice(&compilado)
     }
+}
+
+/// Solo cuentan los errores: los avisos, como «unused variable», no cambian el resultado.
+fn lo_que_dice(compilado: &taller::compilar::Compilado) -> Veredicto {
     let errores = compilado
         .diagnosticos
         .iter()

@@ -15652,7 +15652,7 @@ CC BY 4.0 explícita y entrega de las pistas y proyectos.
 | Recurso | Presupuesto |
 |---|---|
 | **Primera pantalla jugable** (la primera rueda del prólogo, lista para responder) **[canon K99]** | **≤ 490 KB y ≤ 4 s** en un móvil medio con 4G (el «4G simulado» de Lighthouse: unos 1,6 Mbit/s y el procesador frenado 4 veces). Se mide con el LCP de Lighthouse móvil, 3,6 s en S7, y con la marca `nucleo-listo` con el 4G rápido de las DevTools y la CPU ×4, 1,55 s en local y 1,67 en Cloudflare (7.6.9) [medido en S7] |
-| Reparto de esos 490 KB (comprimidos con brotli; las fuentes `woff2` ya vienen comprimidas) | Interfaz ≤ 100 KB, núcleo en WebAssembly ≤ 200 KB, fuentes ≤ 90 KB (solo Archivo y Besley al abrir; Recursive al mostrar el primer código y Atkinson al activar la lectura fácil), arte ≤ 60 KB (portada a 1x, logo, iconos, dial y la taquilla de la estación) y contenido ≤ 40 KB (`indice.json` y el JSON del prólogo). Las partes suman el total |
+| Reparto de esos 490 KB (comprimidos con brotli; las fuentes `woff2` ya vienen comprimidas) | Interfaz ≤ 100 KB, núcleo en WebAssembly ≤ 200 KB (el motor de las láminas va en otro archivo, que se descarga con la primera: 6.12.1), fuentes ≤ 90 KB (solo Archivo y Besley al abrir; Recursive al mostrar el primer código y Atkinson al activar la lectura fácil), arte ≤ 60 KB (portada a 1x, logo, iconos, dial y la taquilla de la estación) y contenido ≤ 40 KB (`indice.json` y el JSON del prólogo). Las partes suman el total |
 | Arte por parada / audio por parada | ≤ 300 KB / ≤ 1,2 MB (diferido y solo con sonido) |
 | Por tipo de caja | ≤ 25 KB de capa frontal + 60 KB de cerradura de cristal, y ≤ 500 KB de apertura a 2x, medidos en AVIF (5.7.4) |
 | Cámara final | ≤ 1,4 MB |
@@ -16117,7 +16117,7 @@ conexión).
 
 | Orden | Qué hace |
 |---|---|
-| `cargo xtask wasm` | `cargo build -p nucleo-web --target wasm32-unknown-unknown --profile wasm` (6.4.2), después `wasm-bindgen --target web` y `wasm-opt -Oz` (solo en publicación); deja el resultado en `app/src/lib/nucleo/generado/`. `wasm-opt` todavía no está instalado: sin él el WASM ya cabe de sobra [medido en S1], y su ahorro se medirá cuando entre en la compilación de publicación. Después escribe el JSON del contenido, igual que `cargo xtask contenido`: sin él, la interfaz no se puede compilar ni probar |
+| `cargo xtask wasm` | `cargo build -p nucleo-web -p laminas-web --target wasm32-unknown-unknown --profile wasm` (6.4.2), después `wasm-bindgen --target web` y `wasm-opt -Oz` (solo en publicación); deja el resultado en `app/src/lib/nucleo/generado/`. `wasm-opt` todavía no está instalado: sin él el WASM ya cabe de sobra [medido en S1], y su ahorro se medirá cuando entre en la compilación de publicación. Después escribe el JSON del contenido, igual que `cargo xtask contenido`: sin él, la interfaz no se puede compilar ni probar |
 | `cargo xtask contenido [--verificar] [--publicacion]` | Valida y compila `contenido/` a JSON; con `--verificar`, contrasta cada programa con `rustc` (6.8). Por defecto salen también los borradores, que hacen falta en `/dev` y en las pruebas; con `--publicacion`, solo lo publicado (7.8.1) |
 | `cargo xtask esquema` | Genera los esquemas JSON del contenido (retos, distritos y catálogos) para que VS Code valide y autocomplete |
 | `cargo xtask tokens` | Genera `tokens.css` desde `tokens.toml` y comprueba los contrastes declarados (6.5.8) [propuesta de este capítulo] |
@@ -16176,7 +16176,8 @@ revientacajas/
 │  │                          # pistas, repaso, tipos de contenido, clasico (pistas #, ~, .)
 │  ├─ memoria/                # motor didáctico: Escena, Operacion, comprobador de juguete, disponer
 │  ├─ json/                   # leer JSON ocupando poco en el WASM (5.14.1)
-│  ├─ nucleo-web/             # fachada wasm-bindgen + tsify: lo ÚNICO que sabe que existe JavaScript
+│  ├─ nucleo-web/             # fachada wasm-bindgen + tsify de las reglas del juego
+│  ├─ laminas-web/            # fachada de `memoria`, en su propio WASM diferido (6.12.1)
 │  ├─ taller/                 # escritorio y CI: rustc → wasm32-wasip1 → wasmtime + arnés
 │  └─ datos-uso/              # Rust puro: lotes y hechos sin texto libre, validar, métricas [usuario U04]
 ├─ xtask/                     # wasm, contenido, esquema, tokens, arte, web, presupuesto, datos
@@ -16309,6 +16310,9 @@ flowchart TB
   subgraph WEBC["nucleo-web (wasm-bindgen + tsify)"]
     MOT["Motor: despachar(Accion, ahora) → Resultado"]
   end
+  subgraph WEBL["laminas-web (wasm-bindgen + tsify), diferido"]
+    MOL["MotorLaminas: guion(id, ancho), jugar(id, jugada)"]
+  end
   subgraph APP["app/ (Svelte 5, TypeScript)"]
     RUT[rutas y pantallas]
     EST["estado: juego, ajustes"]
@@ -16327,7 +16331,8 @@ flowchart TB
   end
   CONT --> VAL --> GEN -->|"JSON estático"| APP
   NU --> MOT
-  ME --> MOT
+  ME --> MOL
+  MOL <-->|"tipos generados"| VIS
   NU --> TAL
   MOT <-->|"tipos generados"| EST
   RUT --> EST --> DIR --> VIS
@@ -16345,8 +16350,8 @@ flowchart TB
 
 - `nucleo` y `memoria` no dependen de `wasm-bindgen`, `web-sys`, `tauri` ni de entrada y salida. Se
   prueban con `cargo test` en segundos y no leen el reloj.
-- `nucleo-web` es la única que depende de `wasm-bindgen`. Es fina: unas 200 a 300 líneas
-  [estimación].
+- `nucleo-web` y `laminas-web` son las únicas que dependen de `wasm-bindgen`. Son finas y no se conocen
+  entre sí: una lleva la partida y la otra, las láminas, que no saben nada de la partida.
 - `taller` depende de `nucleo` (tipos de reto e informe) y de wasmtime; no de Tauri. Compila
   también en Linux, con el Job Object de Windows detrás de `cfg(windows)`, porque la CI ejecuta en
   WASM con su mismo código (6.8.3).
@@ -16383,7 +16388,7 @@ fija) desde TypeScript. Así el día de juego, el óxido y el repaso son reprodu
 ```rust
 // crates/nucleo-web/src/lib.rs (esquema)
 #[wasm_bindgen]
-pub struct Motor { partida: nucleo::Partida, catalogo: nucleo::Catalogo, guiones: Vec<memoria::Guion> }
+pub struct Motor { partida: nucleo::Partida, catalogo: nucleo::Catalogo }
 
 #[wasm_bindgen]
 impl Motor {
@@ -16397,7 +16402,7 @@ impl Motor {
         semilla: u64,
     ) -> Result<Motor, JsError>;
 
-    /// Retos, malentendidos y guiones de un distrito (se descarga al entrar en él).
+    /// Retos y malentendidos de un distrito (se descarga al entrar en él).
     pub fn cargar_distrito(&mut self, json: &str) -> Result<(), JsError>;
     /// El archivo que falta por cargar para jugar esa caja, si falta alguno.
     pub fn por_cargar(&self, caja: String) -> Option<String>;
@@ -16416,15 +16421,26 @@ impl Motor {
     pub fn expediente(&self) -> VistaExpediente;
     pub fn estuche(&self) -> VistaEstuche;
     pub fn trastienda(&self) -> VistaTrastienda;
-    /// Los guiones cargados, y uno ya resuelto: cada paso con su escena, su disposición y su error
-    /// si lo hay.
-    pub fn guiones(&self) -> Vec<String>;
-    pub fn guion(&self, id: &str, ancho: i32) -> Result<GuionResuelto, JsError>;
-
     pub fn exportar(&self) -> String;
     /// Al abrir una guardada: ¿era de otra versión?, ¿qué cajas a medias hay que empezar de nuevo?
     pub fn migrada(&self) -> bool;
     pub fn apartadas(&self) -> Vec<String>;
+}
+```
+
+```rust
+// crates/laminas-web/src/lib.rs (esquema): el otro WASM, el que se descarga con la primera lámina
+#[wasm_bindgen]
+impl MotorLaminas {
+    /// El mismo JSON de distrito que se le da a `Motor`: cada uno coge lo suyo.
+    pub fn cargar_distrito(&mut self, json: &str) -> Result<(), JsError>;
+    pub fn guiones(&self) -> Vec<String>;
+    /// Un guion ya resuelto: cada paso con su escena, su disposición y su error si lo hay.
+    pub fn guion(&self, id: &str, ancho: i32) -> Result<GuionResuelto, JsError>;
+    pub fn minijuegos(&self) -> Vec<String>;
+    pub fn minijuego(&self, id: &str) -> Result<FichaMinijuego, JsError>;
+    /// La jugada dice dónde está cada pieza (`null`: sin colocar). No se guarda nada.
+    pub fn jugar(&self, id: &str, jugada: Jugada) -> Result<VistaMinijuego, JsError>;
 }
 ```
 
@@ -16507,8 +16523,10 @@ motor sin índice, y `Partida::cargar` no podría comprobar una partida guardada
 `indice.json`, crea el `Motor` con él y pinta el plano; antes de `EmpezarCaja` pregunta
 `por_cargar(caja)` y, si falta un archivo, lo descarga y lo pasa a `cargar_distrito`. Si se le
 olvida, el núcleo no se rompe: devuelve un error que dice qué archivo falta, y la partida se queda
-como estaba. Los guiones viajan sin resolver y los resuelve `guion(id, ancho)` al pedirlos, porque la
-disposición depende del ancho de la lámina.
+como estaba. Los guiones y los minijuegos van en el mismo archivo, en `laminas`; viajan sin resolver y
+los resuelve `MotorLaminas.guion(id, ancho)` al pedirlos, porque la disposición depende del ancho de la
+lámina. En TypeScript, `abrirLaminas()` descarga ese WASM la primera vez y le da los distritos que el
+núcleo ya tenía, sin volver a pedirlos [ME02].
 
 ### 6.5.3 El recorrido de una respuesta
 
@@ -18333,7 +18351,7 @@ porque en TOML no existen [verificado en S5].
 app/static/contenido/
 ├─ indice.json                         # distritos, cajas, conceptos, insignias, glosario, Libro (sin retos)
 └─ distritos/
-   ├─ 05-el-puerto.3f9a1c.json         # retos + malentendidos que citan + guiones + fichas del Escribano
+   ├─ 05-el-puerto.3f9a1c.json         # retos + malentendidos que citan + láminas (guiones y minijuegos) + fichas del Escribano
    ├─ 06-archivo-municipal-p06a.….json # el Archivo se parte por salas para no pasar de 40 KB
    └─ ...
 ```
@@ -18680,13 +18698,13 @@ flowchart LR
 | 2. Esquema | Campos obligatorios, tipos, valores permitidos, ningún campo desconocido, una sola tabla de tipo | `R03.51: el campo «aceptada» no existe. ¿Querías decir «aceptadas»?` |
 | 3. Referencias | Conceptos, malentendidos, guiones, insignias, Libro, etapas, distritos; cada reto en una sola ranura; 3 cajas obligatorias de 4 a 6 ruedas; al menos 2 variantes por ranura; sin ciclos de desbloqueo | `R06.51: el malentendido «mut-en-la-variable-del-pase» no está en malentendidos.toml` |
 | 4. Estilo y código | Longitudes, columnas, líneas por capítulo, identificadores ASCII, marcadores, tres pistas en orden, pistas sin la respuesta, chuleta distinta del reto, plan del Jefe con `:::regla` y `:::escribano`, **términos prohibidos del canon** (b.10) en `contenido/` y en los textos de `app/` | `R04.52: línea 4 del código: 74 columnas (máximo 72)` |
-| 5. Guiones | Cada guion pasa el comprobador de juguete; los pasos cubren todas las líneas con código salvo las justificadas, y ninguna línea sin paso nombra una variable que guarde un pase (6.9.8) | `G06-estante: el paso de la línea 4 da E0502 pero el guion declara que compila` |
+| 5. Guiones | Cada guion pasa el comprobador de juguete; los pasos cubren todas las líneas con código salvo las justificadas, y ninguna línea sin paso nombra una variable que guarde un pase (6.9.8). En los minijuegos, que se pueda ganar y que no empiecen ganados (6.9.10) | `G06-estante: el paso de la línea 4 da E0502 pero el guion declara que compila` |
 | 6. Trabajos | Expande cada reto en las compilaciones necesarias (6.8.4) | Ninguno |
 | 7. Caché | Clave: SHA-256 de código, opciones de `rustc`, versión y objetivo | Ninguno |
 | 8. Compilar | `rustc` en nativo con las opciones fijas (6.8.3) | Ninguno |
 | 9. Ejecutar | Tres veces en nativo y una en `wasm32-wasip1` con el *sandbox* del taller | `R11.4: la salida cambia entre ejecuciones (¿un HashMap recorrido en orden?)` |
 | 10. Comparar | Resultado, errores, avisos, salida, pánico; aceptadas equivalentes; incorrectas de verdad incorrectas; órdenes; paleta; impostores cazados | `R03.51: la incorrecta «n * 3;» da E0308 en la línea 1, pero declaras la línea 2` |
-| 11. Coherencia | Guion = comprobador = `rustc` (código, línea principal y relacionadas); salida simulada = real; sonda = orden de liberación | `G05-mover-string: rustc marca como relacionadas las líneas 2 y 3; el comprobador, solo la 3` |
+| 11. Coherencia | Guion = comprobador = `rustc` (código, línea principal y relacionadas); salida simulada = real; sonda = orden de liberación; ensayos verdes y rojos. En los minijuegos, una jugada de cada clase | `G05-mover-string: rustc marca como relacionadas las líneas 2 y 3; el comprobador, solo la 3` |
 | 12. Instantáneas | Se regeneran y se comparan con las del repositorio; cada mensaje, etiqueta y `help:` tiene traducción | `Falta traducir la etiqueta «value used here after partial move» (E0382, en R08.5)` |
 | 13. Generar | JSON por distrito con *hash*, índice, esquema; presupuesto de tamaño | `06-archivo-municipal.json pesa 58 KB con brotli (máximo 40 KB): pártelo por salas` |
 
@@ -18952,13 +18970,19 @@ Así un guion no puede contradecirse a sí mismo, que era el punto débil de la 
 
 | `escena` | Paradas | Qué representa | Vocabulario visual (canon b.6) |
 |---|---|---|---|
-| `memoria` | 3, 5, 6, 7, 10, 13 | Pila, montículo, dueños, préstamos, liberación | Mostrador con bandejas (pila), consigna con taquillas (montículo), casilleros con etiqueta, llave patentada, pases de visita y de obra, cintas de tiempo |
+| `memoria` | 3, 5, 6, 7, 10, 11, 13, 15 | Pila, montículo, dueños, préstamos, liberación | Mostrador con bandejas (pila), consigna con taquillas (montículo), casilleros con etiqueta, llave patentada, pases de visita y de obra, cintas de tiempo |
 | `molde` | 1, 2 | Tipos, tamaños, mutabilidad, desbordamiento | Casillero con su molde, lacre o tapa, báscula que no marca más |
 | `rampas` | 8 | `enum` y `match` | Selector rotativo, rampas clasificadoras, cajón de restos `_` |
+| `cinta` | 15 | Iteradores perezosos | Cinta transportadora con sus estaciones y quien recoge al final |
+| `organigrama` | 9 | Módulos, `pub`, `use` | Despachos del Ayuntamiento con su ventanilla abierta o cerrada |
+| `insignias` | 12 | *Traits* y genéricos | Insignias de gremio y moldes tallados para cada tipo |
+| `ensayos` | 14 | `#[test]` | Maqueta con ensayos verdes y rojos |
+| `maquina` | 0 | Del código al ejecutable | Las cuatro paradas de la máquina del Escribano |
 
-El organigrama del Ayuntamiento, el apartado y el telegrama de Correos y la cinta transportadora
-de la Conservera se añaden como escenas nuevas en la fase 3, con el mismo contrato: guion de
-operaciones, motor en Rust, piel en Svelte.
+**Las ocho escenas ya tienen motor** [ME01, ME03]. Las seis últimas ponen un **tablero** encima del
+mostrador (`Escena.tablero`), así que un mismo guion puede enseñar a la vez la memoria y las rampas. El
+apartado de `Option` y el telegrama de `Result` no son escenas: son la pieza `tarjeta` de una variante
+de `enum`, y salen en cualquiera.
 
 ```rust
 // crates/memoria/src/escena.rs (esquema)
@@ -18971,16 +18995,20 @@ pub struct Escena {
     pub modo: Modo,                 // Ejecucion | Revision (no compila: lo lee el Escribano)
     pub cambios: Vec<Cambio>,       // qué cambió en este paso (halo y narración automática)
     pub conflicto: Option<ErrorPrestamo>,
+    pub tablero: Option<Tablero>,   // rampas, cinta, organigrama, insignias, ensayos o máquina
+    pub aviso: Option<Aviso>,       // solo en este paso: por qué vía sigue el `if`, qué vuelta es
+    pub linterna: Option<Linterna>, // el pánico: dónde alumbra la inspectora
 }
 pub struct Casillero {
     pub id: Id, pub nombre: String, pub tipo: String, pub mutable: bool,
     pub estado: EstadoCasillero,    // SinValor | Vivo | Movido { linea }
     pub tapado: bool,               // sombreado; campo aparte: un casillero tapado puede estar también movido
-    pub contenido: Contenido,       // Valor(Copia) | Llave(Id) | Pase(Id) | Nada
+    pub contenido: Contenido,       // Valor(Copia) | Llave(Id) | Pase(Id) | Nada, o un compuesto con
+                                    // sus campos dentro: struct, enum, tupla, array, closure
 }
 pub struct Taquilla {
     pub id: Id, pub numero: u16,    // de ejemplo: se numeran desde 08 y se avisa una vez
-    pub forma: FormaTaquilla,       // Texto { bytes } | Estante { elementos }
+    pub forma: FormaTaquilla,       // Texto { texto } | Estante { elementos } | Guardarropa { perchas }
     pub ocupado: usize, pub capacidad: usize,
     pub estado: EstadoTaquilla,     // Ocupada | Vaciada { linea }
 }
@@ -18989,18 +19017,20 @@ pub struct Pase {
     pub sobre: Destino,             // Casillero(Id) | Elemento { taquilla, indice }
     pub titular: Option<Id>,        // casillero que lo guarda; None = pase temporal de un método
     pub desde: u16, pub ultimo_uso: u16, // la cinta de tiempo (NLL)
+    pub hilo: Option<String>,       // el hilo de latón que lo ata a otros: `'a`
 }
 ```
 
 ### 6.9.3 Operaciones
 
-Cada operación es una tabla en línea con `op` y sus campos. Hay 17; cada operación nueva es el
-peldaño 5 de la escalera de contribución.
+Cada operación es una tabla en línea con `op` y sus campos. Hay 38 [ME01-ME03]: las 17 de la primera
+tabla, que son las del plan original, y 21 más que piden las láminas L08 a L19. Cada operación nueva es
+el peldaño 5 de la escalera de contribución.
 
 | `op` | Campos | Efecto en la escena | Errores que puede dar |
 |---|---|---|---|
-| `entrar` | `funcion`, `argumentos` (`{ parametro, de, modo }`) | Pone una bandeja encima; cada argumento se mueve, copia o presta a su parámetro | Los de mover y prestar |
-| `volver` | `valor`, `a` (opcionales) | Retira la bandeja de arriba, liberando lo suyo, y entrega el valor abajo | E0515 (devolver un pase a algo de la bandeja que se retira; verificado: ``cannot return reference to local variable``) y, antes, E0106 por `declarar_funcion` si la firma no dice de quién es el pase |
+| `entrar` | `funcion`, `argumentos` (`{ parametro, valor }`, y `tipo` si no se deduce), `firma` (su línea, si no es la del paso) | Pone una bandeja encima; cada argumento se mueve, copia o presta a su parámetro | Los de mover y prestar |
+| `volver` | `valor`, `a`, `hilos` (los parámetros atados al resultado con el mismo `'a`), `tubo` (vuelve por `?`), todos opcionales | Retira la bandeja de arriba, liberando lo suyo, y entrega el valor abajo | E0515 (devolver un pase a algo de la bandeja que se retira; verificado: ``cannot return reference to local variable``) y, antes, E0106 por `declarar_funcion` si la firma no dice de quién es el pase |
 | `abrir_ambito` | Ninguno | Abre un bloque `{` dentro de la bandeja | Ninguno |
 | `cerrar_ambito` | Ninguno | Cierra el bloque más interno: vacía, **en orden inverso**, las taquillas de los casilleros que aún tienen llave | E0597 |
 | `declarar` | `variable`, `tipo`, `mutable`, `valor` (sin él, `let x;`) | Casillero nuevo; si ya hay uno con ese nombre, el viejo queda tapado | Ninguno |
@@ -19008,16 +19038,40 @@ peldaño 5 de la escalera de contribución.
 | `mover` | `de`, `a`, `mutable` (para `let mut a = b;`) | La llave pasa de `de` a `a`; `de` queda con el gancho vacío y el sello «Movido» | E0382, E0505; error de validación si el tipo es `Copy` |
 | `copiar` | `de`, `a` | Fotocopia: los dos valen | E0382; error de validación si el tipo no es `Copy` |
 | `clonar` | `de`, `a` | Taquilla nueva con el mismo contenido y llave nueva; relojito «esto cuesta» | E0382, E0502 |
-| `prestar` | `de`, `a` (sin él, pase temporal), `tipo` (`visita` u `obra`), `elemento`, `motivo` | Crea un pase cuya cinta va desde esta línea hasta su último uso | E0382, E0596, E0499, E0502 |
+| `prestar` | `de`, `a` (sin él, pase temporal), `tipo` (`visita` u `obra`), `elemento` o `tramo` (`&palabra[0..3]`), `motivo` | Crea un pase cuya cinta va desde esta línea hasta su último uso | E0382, E0596, E0499, E0502 |
 | `usar` | `variable` | Mira el valor o usa el pase que guarda. No crea un pase temporal: contaría para el comprobador y lo separaría del prototipo verificado [verificado en S3] | E0382, E0381, E0502 |
 | `modificar` | `variable`, `nuevo`, `capacidad` | Cambia el contenido a través del dueño `mut` o de un pase de obra | E0596, E0502, E0499 |
 | `empujar` | `vec`, `valor`, `capacidad` | Añade al estante; si estaba lleno, **puede** mudarse a otra taquilla | Los de prestar (obra) |
 | `imprimir` | `texto` | Añade una línea a la terminal de la lámina | Error de validación en modo revisión |
 | `declarar_funcion` | `nombre`, `parametros`, `retorno` | Comprueba las reglas de elisión de *lifetimes* | E0106 |
-| `panico` | `mensaje` | Llega la inspectora con la linterna a esta línea | Ninguno (es de ejecución) |
-| `soltar_ficha` | `valor` | Escena `rampas`: la ficha cae por la primera rampa que encaja | E0004 si no hay rampa |
+| `panico` | `mensaje`, y lo que alumbra (`variable`, `elemento`, `tramo`) | Llega la inspectora con la linterna a esta línea | Ninguno (es de ejecución) |
+| `soltar_ficha` | `valor`, `puerta` (solo si depende de un `if`) | Escena `rampas`: la ficha cae por la primera rampa que encaja | Ninguno: E0004 lo da `rampas`, antes de que caiga nada |
 
-**Valores iniciales:** `{ entero = 5 }`, `{ booleano = true }`, `{ caracter = "G" }`,
+Las otras 21:
+
+| `op` | Para qué | Errores que puede dar |
+|---|---|---|
+| `insertar`, `sacar` | `mapa.insert(clave, valor)`; `pop` y `remove`, por hueco o por clave | Los de prestar (obra); E0382 de lo que se guardó |
+| `recorrer` | Una vuelta de `for x in &v`, `&mut v` o `v`; sin `elemento`, el bucle termina | Los de prestar o mover |
+| `llamar` | Llamar a una *closure*; con `una_vez`, entrega lo que lleva | E0382, E0596 |
+| `decidir`, `vuelta` | Por qué vía sigue un `if`, y qué vuelta del bucle es | Ninguno |
+| `rechazar` | El Escribano para por algo que no es de préstamos (E0308, E0425, un `;`...) | El que declara el guion: el motor no lo calcula, y lo confirma `rustc` |
+| `declarar_formulario`, `declarar_selector` | Un `struct` y un `enum`, con `copia` si llevan `#[derive(Clone, Copy)]` | E0106, si guarda un pase sin `'a` |
+| `rampas` | `match` con sus puertas | E0004, con las variantes que faltan |
+| `cinta`, `arrancar`, `pasar`, `recoger` | Un iterador: se monta, alguien recoge, pasa cada pieza | Ninguno; sin `arrancar`, no se mueve nada |
+| `despacho`, `visitar` | Módulos, funciones, tipos y campos, y pedirlos por su ruta | E0603, E0616 |
+| `insignia`, `otorgar`, `tallar` | `trait`, `impl … for …` y usar un genérico con un tipo | E0046, E0277 |
+| `ensayo` | Una prueba, verde o roja | Ninguno; `rustc` ejecuta la prueba de verdad |
+| `etapa` | Una de las cuatro paradas de la máquina del Escribano | Ninguno |
+
+**Valores.** Los mismos en todas partes: al declarar, al asignar, en un argumento, dentro de otro valor
+y en lo que devuelve `volver`. Los que salen de una variable dicen cómo: `{ mover = "botin" }`,
+`{ copiar = "n" }`, `{ clonar = "botin" }` y `{ pase = { de = "botin", tipo = "visita" } }`; por eso
+`entrar` no necesita un `modo` aparte. Los compuestos llevan valores dentro: `formulario` (un `struct`),
+`variante` (un `enum`, `Some`, `Err`...), `tupla`, `fila` (un *array*), `estante` (un `Vec` de cualquier
+cosa), `guardarropa` (un `HashMap`) y `navaja` (lo que captura una *closure*). Un sitio puede ser un
+campo, `ficha.dueno`, o lo que mira un pase, `*ficha`. Los sencillos: `{ entero = 5 }`,
+`{ decimal = "2.5" }`, `{ booleano = true }`, `{ caracter = "G" }`,
 `{ literal = "Línea 1" }` (un `&'static str`, rótulo fuera de la consigna), `{ texto = "oro" }` (un
 `String` en la consigna) y `{ lista = [100, 250] }` (un `Vec` en la consigna). Con `String::from` o
 `vec!`, la capacidad es igual a la longitud en `rustc 1.100` [verificado con una sonda], pero no es
@@ -19076,14 +19130,15 @@ pub fn ultimo_uso(usos: &[Vec<&str>], variable: &str, desde: usize) -> usize {
 }
 ```
 
-**Reglas y lo que responden**, comparadas con `rustc 1.100` en los mismos programas (las ocho
-primeras, verificadas con el prototipo; E0106, verificada con `rustc`; E0381, sin verificar):
+**Reglas y lo que responden**, comparadas con `rustc 1.100` en los mismos programas [verificado en
+ME02 con 136 programas escritos a mano y miles al azar]:
 
 | Situación | Código | Línea principal | Líneas relacionadas |
 |---|---|---|---|
 | Usar o mover algo cuya llave se entregó | E0382 | El uso | Donde se movió; donde se declaró («no es `Copy`») |
 | Dar valor dos veces a un casillero sin `mut` | E0384 | La segunda asignación | La primera |
-| Pedir un pase de obra de un casillero sin `mut` | E0596 | El préstamo | Ninguna |
+| Pedir un pase de obra de un casillero sin `mut` | E0596 | El préstamo. Si se piden en dos o más líneas, un solo error, en la **declaración** | Ninguna; o, si son varias, todas esas líneas |
+| Cambiar algo a través de un pase de visita, o un campo de algo sin `mut` | E0594 | La asignación | Ninguna |
 | Pase de obra con otro pase de obra vivo | E0499 | El segundo préstamo | El primero; su último uso |
 | Pase de obra con uno de visita vivo, o al revés | E0502 | El préstamo nuevo | El que estaba vivo; su último uso |
 | Mover algo que tiene un pase vivo | E0505 | El movimiento | La declaración; el préstamo; su último uso |
@@ -19096,6 +19151,21 @@ primeras, verificadas con el prototipo; E0106, verificada con `rustc`; E0381, si
 **E0597 se detecta en un sitio y se marca en otro:** el comprobador lo encuentra en el paso de la `}`,
 pero su línea principal es la del préstamo, como en `rustc` (6.9.7) [verificado en S3].
 
+**Los detalles que solo se ven preguntando a `rustc`** [ME02]. «Su último uso» de la tabla es, en
+realidad, el **primer uso posterior** al choque. Además:
+
+- **E0382: un solo aviso por entrega.** Si después se usan varias partes de lo entregado, señala el
+  último de los usos de otra parte. Darle valor a un campo de algo entregado (`v.a = …`) ya es el error,
+  pero desde ahí ese campo vuelve a contar como bueno.
+- **Si chocan varios pases a la vez**, elige el que se pidió antes; y entre los que lo mantienen en pie
+  (copias, re-préstamos), el más cercano al original.
+- **Asignar a una variable prestada y sin `mut`** da solo E0506, sin E0384, si hay que vaciar su valor
+  viejo.
+- **E0597 con un `Vec`:** si el pase se guardó con `push`, también señala la declaración del `Vec`; con
+  `insert` en un `HashMap`, no.
+- **Al cerrar un bloque o una función** se vacían las variables en orden inverso, después los parámetros
+  en orden inverso, y dentro de cada una sus campos y elementos en su orden.
+
 La CI compara también el **conjunto de líneas relacionadas**, que son las que la lámina ilumina en
 el paso del error: si la lámina iluminara una línea que `rustc` no menciona, enseñaría un motivo
 inventado.
@@ -19104,17 +19174,26 @@ inventado.
 
 | Caso | Por qué el juguete se equivocaría |
 |---|---|
-| Préstamos en dos fases | `rustc` acepta `botines.push(botines.len())` aunque parezca un `&mut` con un `&` vivo [verificado] |
-| Préstamos de campos separados | Prestar `caja.a` y `caja.b` a la vez es legal |
-| Re-préstamos (`&mut *p`) y préstamos que pasan por funciones | Exigen seguir *lifetimes* entre firmas |
+| Préstamos en dos fases | `rustc` acepta `botines.push(botines.len())` aunque parezca un `&mut` con un `&` vivo [verificado]. Se escribe al revés, `usar` y después `empujar`, y sale bien |
 | Bucles y ramas | Un guion es **una** ejecución; el comprobador real mira todos los caminos. Un bucle se escribe como pasos repetidos con la misma línea, y solo si `rustc` da el mismo resultado |
 | Tipos con `Drop` propio que guardan referencias | Alargan la vida del préstamo hasta la `}` |
-| *Closures* | Escena propia en la fase 3 |
+| Programas con varios errores | Un guion declara uno, y `rustc` tiene que dar solo ese |
+| Entregar un `&mut` a otra variable y usar la vieja en la línea siguiente a un `push` | `rustc` señala como entrega la línea del `push`, y no la del `let`. Es una rareza de su mensaje: 1 de cada 12 000 programas al azar |
 
-**Propiedades vigiladas con `proptest`** (guiones aleatorios de operaciones válidas): nunca hay dos
-pases de obra vivos sobre el mismo casillero; un pase que no se vuelve a usar no bloquea al dueño;
-cada taquilla tiene como mucho una llave; al cerrar un bloque, las taquillas se vacían en orden
-inverso; una taquilla vaciada no tiene pases vivos; `aplicar` es determinista.
+Los **campos separados** (`caja.a` y `caja.b` a la vez), los **re-préstamos** (`&mut *p`), los préstamos
+que **pasan por funciones** y las ***closures*** ya se modelan [ME02]: cada pase lleva la lista de los
+préstamos que mantiene en pie, y las funciones dicen cuáles devuelven con los `hilos` de `volver`.
+
+**Cómo se vigila** [ME02]. En vez de `proptest`, un generador propio y determinista, sin dependencias:
+
+- **Propiedades** (`tests/propiedades.rs`), con 2000 guiones al azar y con los 136 escritos: cada
+  taquilla tiene como mucho una llave, una vaciada no tiene pases vivos, lo movido no guarda nada, se
+  vacía en orden inverso y resolver dos veces da lo mismo. Con variables sueltas, además, nunca hay dos
+  pases de obra vivos sobre el mismo casillero.
+- **Contra `rustc`** (`tests/azar.rs`): programas al azar que respetan los tipos pero no la propiedad.
+  Si el programa tiene un error, los dos tienen que dar el mismo, con las mismas líneas. `AZAR=5000`
+  prueba más y `SEMILLA=7`, otros.
+- **Un caso por regla** (`tests/casos/*.toml`): 136 programas, cada uno con lo que dice `rustc`.
 
 ### 6.9.5 Elisión de *lifetimes*: el caso E0106
 
@@ -19140,9 +19219,12 @@ referencia, 480 (la columna de la lámina en escritorio).
 | Casilleros | Alto 48, en orden de declaración; uno movido o tapado **no se quita** hasta que se cierra su bloque (así nada salta de sitio) |
 | Taquillas | Hasta 3 por fila **si caben**, en orden de creación, numeradas desde 08; una vaciada queda como contorno punteado. A 480, la consigna mide 213 unidades: un tercio son 4 letras [medido en S3] |
 | Texto | Una casilla por carácter, de 16 unidades por byte; las letras de 2 bytes ocupan casilla doble (cinta de teletipo). Un texto largo sigue en la fila siguiente de la cinta |
-| Estante (`Vec`) | Una casilla por elemento y huecos libres hasta la capacidad |
+| Estante (`Vec`) | Una casilla por elemento y huecos libres hasta la capacidad; con más de 8 libres, se dibujan 8 y se dice cuántos faltan |
 | Llave y pase | Curva desde la llave o el icono del pase hasta lo que abre o mira; un pase temporal flota junto al dueño con su motivo |
 | Cintas de tiempo | No van en la lámina sino en el margen del código, alineadas con las líneas |
+| Compuestos (`struct`, tupla, *closure*) | Si guardan alguna llave o algún pase, un casillero más alto con una fila por campo; si no, una sola línea [ME03] |
+| Guardarropa (`HashMap`) | Una percha por pareja, con su resguardo y su abrigo |
+| Tableros | Encima de todo lo demás, en filas de tarjetas |
 | Conflicto | ✕ sobre el nodo culpable y realce de los nodos de las líneas relacionadas |
 
 **Nada baja ni sube entre pasos.** En móvil, con las zonas una encima de otra, la consigna bajaría cada
@@ -19207,14 +19289,14 @@ Cada paso de cada guion tiene una instantánea de su disposición a 480 y a 320 
 |---|---|---|
 | 1 | El resultado declarado es el de verdad | **Triple coherencia** en CI: guion = comprobador = `rustc` (código, línea principal y relacionadas) |
 | 2 | Lo que imprime la terminal de la lámina es lo que imprime el programa | Las `imprimir` del guion, juntas, deben ser la salida real (nativa y en WASM) |
-| 3 | El orden de liberación es el real | **Sonda**: un programa gemelo con un tipo que imprime al vaciarse; la CI exige el mismo orden que la lámina |
-| 4 | Las capacidades dibujadas son las reales | Solo con una sonda que las imprima |
-| 5 | Ninguna línea con código se salta sin motivo | Cada línea con código tiene un paso o está en `lineas_sin_paso`, una lista de `{ linea, motivo }`. Una línea sin paso **no puede nombrar una variable que guarde un pase**: saltarla acortaría la vida del pase, y la lámina daría por válido algo que `rustc` rechaza (lo cazaría la triple coherencia, pero tarde) [verificado en S3] |
+| 3 | El orden de liberación es el real | **Sonda**: un programa gemelo con un tipo que imprime al vaciarse; la CI exige el mismo orden que la lámina. Es **obligatoria** si en un mismo paso se vacían dos o más taquillas [ME01] |
+| 4 | Las capacidades dibujadas son las reales | Solo con una sonda que las imprima; sin ella, `--verificar` lo da por malo [ME01] |
+| 5 | Ninguna línea con código se salta sin motivo | Cada línea con código tiene un paso o está en `lineas_sin_paso`, una lista de `{ linea, motivo }`. Una línea sin paso **no puede nombrar una variable que guarde un pase**: saltarla acortaría la vida del pase, y la lámina daría por válido algo que `rustc` rechaza (lo cazaría la triple coherencia, pero tarde) [verificado en S3]. Una sentencia de varias líneas la cubre el paso de cualquiera de ellas, y la firma de una función, su `entrar` [ME01] |
 | 6 | Mover y copiar no se confunden | `mover` sobre un tipo `Copy` o `copiar` sobre uno que no lo es son errores de validación |
 | 7 | Compilar y ejecutar no se mezclan | Un guion que no compila no puede tener `imprimir` ni `panico` |
 | 8 | Lo hipotético se ve hipotético | Hipótesis y pasos posteriores al error, en discontinuo o en gris y rotulados |
 | 9 | Lo simplificado se declara | Si el guion omite algo, `simplificado` es obligatorio y la lámina lleva el sello «Simplificado» |
-| 10 | El motor no improvisa | Solo existen las 17 operaciones; un caso que no modela no se puede escribir |
+| 10 | El motor no improvisa | Solo existen las 38 operaciones; un caso que no modela no se puede escribir. La única que no calcula nada es `rechazar`, y `rustc` tiene que dar justo ese error |
 | 11 | Un cambio visual no pasa desapercibido | Instantáneas de la disposición |
 | 12 | Contraste externo | Antes de publicar los guiones de las paradas 5, 6 y 13, una persona compara su lectura con Aquascope |
 
@@ -19287,10 +19369,10 @@ Cada estado tiene color, **forma** e icono, así la lámina se entiende en escal
 actual con `aria-current="step"`; la vista de tabla da la misma información en una `<table>` con
 columnas «Línea», «En la bandeja», «En la consigna», «Pases vivos» y «Qué pasó»; teclado completo.
 
-**Lo que S3 no hizo y queda para VI01 y ME:** las cintas de tiempo en el margen del código (los datos ya
-salen en `cintas`), «Reproducir» y «Pausar», la vista de tabla, el enlace código-lámina en los dos
-sentidos, Ferro, las sondas de liberación y de capacidad, y las operaciones `volver`, `empujar`,
-`declarar_funcion`, `panico` y `soltar_ficha`.
+**Lo que queda para VI01**, todo de pantalla: las cintas de tiempo en el margen del código, «Reproducir»
+y «Pausar», la vista de tabla, el enlace código-lámina en los dos sentidos y Ferro. Los datos ya salen
+del motor: `cintas` (con su dueño), `enlaces` (qué letras de cada línea son cada pieza) y `tabla` (las
+columnas de la tabla accesible) [ME01-ME03].
 
 ### 6.9.10 Minijuegos sobre el mismo motor
 
@@ -19304,6 +19386,22 @@ dependen de arrastrar.
 | M2 El reparto de llaves | 6 | `&` y `&mut` | Coloca pases en una línea de tiempo; si se solapan un `&mut` y otro préstamo vivo, salta E0499 o E0502 en el punto exacto |
 | M3 Las puertas del `match` | 8 | `enum` y `match` exhaustivo | Si queda una variante sin puerta, el vigilante no deja pasar (E0004) |
 | M4 El turno de guardia | 13 | *Lifetimes* | Estira o encoge préstamos; si uno sobrevive al dueño, E0597 |
+
+**Cómo están hechos** [ME04]. Un minijuego es un TOML en `contenido/distritos/*/minijuegos/`: qué piezas
+hay y dónde pueden ir. El motor no guarda nada: `minijuego(id)` da el tablero y la jugada inicial, y
+`jugar(id, jugada)` recibe **dónde está cada pieza** y devuelve la vista entera: las piezas con sus
+sitios válidos, el código que sale de esa jugada, el error del Escribano si lo hay, qué falta, y la frase
+que se anuncia. Coger, mover y soltar es cosa de la interfaz; deshacer es volver a pedir la jugada
+anterior.
+
+- Cada jugada se convierte en un **programa de Rust** y en un guion, y decide el mismo comprobador que
+  en las láminas. `cargo xtask contenido --verificar` compila con `rustc` una jugada de cada clase
+  (la que gana y una por cada error), y las pruebas del *crate*, muchas al azar.
+- Al validar se prueban **todas** las jugadas (hasta 10 000): tiene que haber alguna que gane, y la
+  inicial no puede ser una de ellas.
+- **No dan nada ni guardan nada**: el plan no dice qué recompensa tienen ni si cuentan para el dominio.
+  Si se decide, es una acción nueva del núcleo.
+- Faltan los cuatro de verdad. Los de `crates/memoria/tests/minijuegos/` sirven de modelo.
 
 ### 6.9.11 Tres guiones completos
 
@@ -19519,7 +19617,7 @@ narracion = "`primero` recibe un pase de visita al hueco 0. Su cinta empieza aqu
 [[paso]]
 linea = 4
 ops = [{ op = "prestar", de = "botines", tipo = "obra", motivo = "push necesita un pase de obra" }]
-narracion = "`push` necesita un pase de obra, pero el pase de visita de `primero` sigue vivo. Artículo E0502. El Escribano no mira si queda sitio: no puede saber cuándo habrá mudanza, así que no deja pedir un pase de obra mientras un pase de visita siga en uso."
+narracion = "`push` necesita un pase de obra, pero el pase de visita de `primero` sigue vivo. Artículo E0502. No mira si queda sitio: mientras alguien visite, no hay obras."
 hipotesis = "Si no quedara sitio, `push` podría tener que mudar el estante a otra taquilla más grande, y el pase de `primero` miraría un estante vacío. Por eso existe la regla, aunque hoy quedara sitio."
 
 [[paso]]
@@ -22218,7 +22316,8 @@ La CI falla si se superan (`cargo xtask presupuesto` y `size-limit`). Son los de
 | Recurso | Cuándo se carga | Presupuesto (brotli) |
 |---|---|---|
 | Interfaz inicial (Svelte, rutas, tema) | Al abrir | ≤ 100 KB |
-| `nucleo_web_bg.wasm` (incluye el *lexer* de `rustc` y `memoria`) | Durante la portada (precarga) | ≤ 200 KB (hoy, 160,0, con las reglas del juego y la corrección de todos los tipos de reto. Leer JSON era lo que más pesaba, y se adelgazó con un lector propio, 5.14.1. Los nombres de las funciones, que solo sirven para depurar y pesaban más de 30 KB, ya no van en publicación) |
+| `nucleo_bg.wasm`: las reglas del juego (incluye el *lexer* de `rustc`) | Durante la portada (precarga) | ≤ 200 KB (hoy, 140,3, con la corrección de todos los tipos de reto. Leer JSON era lo que más pesaba, y se adelgazó con un lector propio, 5.14.1. Los nombres de las funciones, que solo sirven para depurar y pesaban más de 30 KB, ya no van en publicación) |
+| `laminas_bg.wasm`: el motor de las láminas y los minijuegos (`memoria`) | Con la primera lámina o el primer minijuego | ≤ 120 KB [propuesta] (hoy, 115,5, ya con todas las operaciones). Juntos en un solo archivo eran 217,6: por eso se separaron [ME02] |
 | Fuentes al abrir: Archivo y Besley (subconjunto latino; `woff2`, que ya viene comprimido) | Al abrir | ≤ 90 KB (82,8 sin cursivas [medido en S11]) |
 | Fuentes diferidas: Recursive / Atkinson | Al mostrar el primer código / al activar la lectura fácil | ≤ 40 KB (39,0 recortada, 5.4.3 [medido en S11]) / ≤ 30 KB |
 | Fuente diferida: notas a lápiz (Recursive, `t-lapiz`) [usuario rev. 1.7] | Con la primera lámina que tenga notas | ≤ 25 KB [propuesta] (unos 22 [medido en S11]) |
@@ -22238,12 +22337,11 @@ La CI falla si se superan (`cargo xtask presupuesto` y `size-limit`). Son los de
 | Arranque del escritorio | | ≤ 3 s (el núcleo está listo a los ~400 ms [medido en S9]) |
 | Partida guardada | | ≤ 300 KB tras un año |
 
-**Cómo se protege el presupuesto del WASM.** `lto` no se puede fijar para un solo paquete, así que el
-núcleo web se compila con un perfil propio en el `Cargo.toml` raíz: `[profile.wasm]` con
+**Cómo se protege el presupuesto del WASM.** `lto` no se puede fijar para un solo paquete, así que los
+dos módulos se compilan con un perfil propio en el `Cargo.toml` raíz: `[profile.wasm]` con
 `inherits = "release"`, `lto = true`, `codegen-units = 1` y `opt-level = "z"`. El *spike* S1 midió
 además un WASM con **la superficie completa** (todos los tipos de `Accion`, `Evento` y `Partida`, el
-*lexer* y `serde` para todos ellos), porque el final lleva 14 evaluadores, `memoria` y el
-comprobador de préstamos: aprobar S1 con un solo reto no garantiza el presupuesto en H2. La CI
+*lexer* y `serde` para todos ellos), porque el final lleva 14 evaluadores: aprobar S1 con un solo reto no garantiza el presupuesto en H2. La CI
 mide el tamaño en cada PR y avisa al llegar al 80 % de cada presupuesto. Si los datos medidos dicen
 que 490 KB no caben, la alternativa es subir el total a 650 KB y el tiempo a 5 s, con la medida en
 la mano.
@@ -22960,8 +23058,11 @@ memoria, un **guion** que valida el *crate* `memoria`.
 | L18 | La maqueta: ensayos verdes y rojos | 14 | Resultados de pruebas | Fallos de `assert_eq!` | v0.5 |
 | L19 | Cinta transportadora y navaja con bolsillo | 15 | **`Capturar`** (nueva) | Los de la parada 15 | v0.5 |
 
-Las operaciones nuevas (`Sombrear`, `PrestarTramo`, `InsertarEnMapa`, `Capturar`) entran cada una
-con su prueba de instantáneas y sus propiedades (7.6.2). Son buenas tareas del peldaño 5 de la
+**Las 20 láminas tienen ya sus operaciones** [ME01-ME03]; faltan los guiones que no están y la piel de
+las escenas nuevas (VI). La columna lleva los nombres del plan original. Los de verdad están en 6.9.3:
+`Sombrear` es `declarar` con un nombre que ya existe; `LlamarFuncion`, `entrar`; `PrestarTramo`,
+`prestar` con `tramo`; `InsertarEnMapa`, `insertar`; y `Capturar`, el valor `navaja`. Una operación más
+entra con sus casos contra `rustc` y su instantánea (7.6.2): es una buena tarea del peldaño 5 de la
 escalera de contribución.
 
 **d) Minijuegos.** Todos con alternativa completa de teclado (seleccionar, mover con flechas, Intro
@@ -23474,10 +23575,10 @@ interfaz solo pinta lo que el núcleo decide.
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| ME01 | `Escena`, operaciones básicas, `disponer`, instantáneas `insta`, `Sombrear`. Lo básico viene de S3; faltan las sondas de liberación y capacidad y las operaciones `volver`, `empujar`, `declarar_funcion`, `panico` y `soltar_ficha` | 3-5 | NR01, S3 | H0-H1 |
-| ME02 | Comprobador de préstamos completo con `Vida`; pruebas de propiedades (`proptest`) | 8-14 | ME01 | H2 |
-| ME03 | Disposición de compuestos (`String`, `Vec` con mudanza, *slices*, `struct`, `enum`, `HashMap`, `Option` y `Result`, iteradores) y operaciones nuevas | 6-10 | ME02 | H2-v0.5 |
-| ME04 | Jugadas de minijuego traducidas a operaciones (M1 a M4) | 3-5 | ME02 | H2-v0.5 |
+| ME01 | `Escena`, operaciones básicas, `disponer`, instantáneas `insta`, `Sombrear`. **Hecho**, con las sondas de liberación y de capacidad y las operaciones que faltaban en S3 (6.9.3) | 3-5 | NR01, S3 | H0-H1 |
+| ME02 | Comprobador de préstamos completo con `Vida`; pruebas de propiedades. **Hecho**, contrastado con `rustc` en 136 programas escritos y en miles al azar, sin `proptest` (6.9.4). Las láminas van en su propio WASM (6.12.1) | 8-14 | ME01 | H2 |
+| ME03 | Disposición de compuestos (`String`, `Vec` con mudanza, *slices*, `struct`, `enum`, `HashMap`, `Option` y `Result`, iteradores) y operaciones nuevas. **Hecho**: las 38 operaciones y las ocho escenas (6.9.2). La piel dibuja todas las piezas de forma sencilla; su aspecto definitivo es de VI | 6-10 | ME02 | H2-v0.5 |
+| ME04 | Jugadas de minijuego traducidas a operaciones (M1 a M4). **Hecho** el motor (6.9.10); faltan los cuatro minijuegos escritos y su pantalla | 3-5 | ME02 | H2-v0.5 |
 
 **Taller (TA):** `crates/taller`, solo escritorio.
 
@@ -24297,6 +24398,7 @@ siguiente sesión. Todo cambio de contenido vuelve a pasar la verificación de l
 |---|---|
 | Interfaz inicial | ≤ 100 KB brotli |
 | WASM del núcleo | ≤ 200 KB brotli (perfil `wasm`, 6.12.1) |
+| WASM de las láminas, diferido | ≤ 120 KB brotli [propuesta] |
 | Fuentes de la carga inicial (Archivo y Besley) | ≤ 90 KB |
 | Índice del contenido y JSON de un distrito | ≤ 20 KB y ≤ 40 KB |
 | Primera pantalla jugable (la primera rueda del prólogo, lista para responder) | ≤ 490 KB y ≤ 4 s en un móvil medio con 4G (qué es «4G» y cómo se mide, en 6.12.1) |

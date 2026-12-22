@@ -2225,6 +2225,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "laminas-web"
+version = "0.0.1"
+dependencies = [
+ "console_error_panic_hook",
+ "js-sys",
+ "json",
+ "memoria",
+ "serde",
+ "tsify",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "leb128"
 version = "0.2.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2548,7 +2561,6 @@ dependencies = [
  "console_error_panic_hook",
  "js-sys",
  "json",
- "memoria",
  "nucleo",
  "serde",
  "tsify",

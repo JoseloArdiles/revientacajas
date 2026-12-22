@@ -10,8 +10,12 @@ import {
 	type Respuesta,
 	type VistaCuerpo
 } from '../../src/lib/nucleo/generado/nucleo.js';
+import {
+	initSync as iniciarLaminas,
+	MotorLaminas
+} from '../../src/lib/nucleo/generado/laminas.js';
 
-const wasm = new URL('../../src/lib/nucleo/generado/nucleo_bg.wasm', import.meta.url);
+const generado = new URL('../../src/lib/nucleo/generado/', import.meta.url);
 // La mayor semilla posible: no cabe en un número normal de JavaScript, por eso es un `bigint`.
 const SEMILLA = 2n ** 64n - 1n;
 
@@ -41,7 +45,8 @@ interface Reto {
 }
 
 test.beforeAll(() => {
-	initSync({ module: readFileSync(wasm) });
+	initSync({ module: readFileSync(new URL('nucleo_bg.wasm', generado)) });
+	iniciarLaminas({ module: readFileSync(new URL('laminas_bg.wasm', generado)) });
 });
 
 test('la taquilla se juega, se guarda y se recupera igual', () => {
@@ -103,17 +108,50 @@ test('el contenido del juego se carga distrito a distrito', () => {
 	const texto = (ruta: string) => readFileSync(new URL(ruta, contenido), 'utf8');
 	const real = texto('indice.json');
 	const motor = new Motor(real, undefined, SEMILLA);
-	expect(motor.guiones()).toEqual([]);
-	expect(() => motor.guion('G05-mover-string', 480)).toThrow(
+	const laminas = new MotorLaminas();
+	expect(() => laminas.guion('G05-mover-string', 480)).toThrow(
 		'no está cargado el guion «G05-mover-string»'
 	);
 
+	// Cada motor coge del mismo archivo lo suyo.
 	const { distritos } = JSON.parse(real) as { distritos: { archivos?: { ruta: string }[] }[] };
 	for (const { ruta } of distritos.flatMap((d) => d.archivos ?? [])) {
 		motor.cargar_distrito(texto(ruta));
+		laminas.cargar_distrito(texto(ruta));
 	}
-	expect(motor.guiones()).toEqual(['G05-mover-string', 'G06-dos-pases-de-obra']);
-	expect(motor.guion('G05-mover-string', 320).id).toBe('G05-mover-string');
+	expect(laminas.guiones()).toEqual(['G05-mover-string', 'G06-dos-pases-de-obra']);
+	expect(laminas.guion('G05-mover-string', 320).id).toBe('G05-mover-string');
+	expect(() => laminas.cargar_distrito('{"laminas":{}}')).toThrow(/guiones/);
+});
+
+// La jugada va y viene entera: las piezas sin colocar son `null` en los dos sentidos.
+test('un minijuego se abre y se resuelve', () => {
+	const pases = [
+		{ nombre: 'vistazo', sobre: 'plano', tipo: 'visita', largo: 2, fijo: 1 },
+		{ nombre: 'cambio', sobre: 'plano', tipo: 'obra', largo: 2 }
+	];
+	const minijuego = {
+		id: 'M2-prueba',
+		titulo: 'El reparto',
+		enunciado: 'Coloca los pases.',
+		explicacion: 'La obra, a solas.',
+		juego: { tipo: 'reparto', huecos: 4, duenos: ['plano'], pases }
+	};
+	const laminas = new MotorLaminas();
+	laminas.cargar_distrito(JSON.stringify({ laminas: { guiones: [], minijuegos: [minijuego] } }));
+	expect(laminas.minijuegos()).toEqual(['M2-prueba']);
+
+	const ficha = laminas.minijuego('M2-prueba');
+	expect(ficha.inicio).toEqual([1, null]);
+	expect(ficha.tablero).toEqual({ tipo: 'reparto', huecos: 4, duenos: ['plano'] });
+	expect(ficha.vista.piezas[1]).toMatchObject({ clase: 'obra', puesta: null, sitios: [1, 2, 3] });
+	expect(ficha.vista.pega).toBe('Queda una pieza sin colocar.');
+
+	const mal = laminas.jugar('M2-prueba', [1, 2]);
+	expect(mal).toMatchObject({ resuelto: false, error: { codigo: 'E0502' } });
+	const bien = laminas.jugar('M2-prueba', [1, 3]);
+	expect(bien).toMatchObject({ resuelto: true, explicacion: 'La obra, a solas.' });
+	expect(() => laminas.jugar('M2-prueba', [1, 9])).toThrow('ahí no cabe');
 });
 
 // Los distritos se descargan cuando hacen falta: el motor dice cuál, y con él la caja ya se puede jugar.

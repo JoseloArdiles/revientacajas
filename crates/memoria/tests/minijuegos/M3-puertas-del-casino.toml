@@ -1,0 +1,21 @@
+id = "M3-puertas-del-casino"
+titulo = "Las puertas del match"
+enunciado = "Elige las puertas y ponlas en orden: cada ficha tiene que caer por la suya."
+explicacion = "El vigilante exige una puerta para cada variante. Y las fichas prueban las puertas de arriba abajo."
+
+[juego]
+tipo = "puertas"
+selector = "Ficha"
+variantes = ["Roja(u8)", "Verde", "Negra"]
+puertas = [
+    { patron = "Ficha::Roja(7)", da = 100 },
+    { patron = "Ficha::Roja(_)", da = 10 },
+    { patron = "Ficha::Verde", da = 5 },
+    { patron = "_", da = 0 },
+]
+fichas = [
+    { valor = "Ficha::Roja(7)", da = 100 },
+    { valor = "Ficha::Roja(3)", da = 10 },
+    { valor = "Ficha::Verde", da = 5 },
+    { valor = "Ficha::Negra", da = 0 },
+]

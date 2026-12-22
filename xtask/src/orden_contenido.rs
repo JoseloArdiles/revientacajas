@@ -114,6 +114,10 @@ pub fn ejecutar(argumentos: &[String], repo: &Path) -> Result<(), String> {
             resumen.compilaciones_nativas,
             resumen.segundos
         );
+        println!(
+            "Láminas: {} guiones y {} minijuegos dibujan lo mismo que hace rustc, salvo lo que se diga abajo.",
+            resumen.laminas.guiones, resumen.laminas.minijuegos
+        );
         problemas.juntar(resumen.problemas);
         cambiadas = resumen.instantaneas_nuevas_o_cambiadas;
     }

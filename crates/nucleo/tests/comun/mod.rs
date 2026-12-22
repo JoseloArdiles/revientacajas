@@ -530,7 +530,7 @@ pub fn archivo(distrito: &str, sala: Option<&str>, retos: Vec<Reto>) -> ArchivoD
         sala: sala.map(Into::into),
         retos,
         malentendidos: Vec::new(),
-        guiones: Vec::new(),
+        laminas: (),
     }
 }
 

@@ -1,0 +1,582 @@
+# Estantes, guardarropas, bucles `for` y navajas (*closures*).
+#
+# Cada caso es un programa pequeño con su guion. `tests/rustc.rs` exige que el comprobador de juguete
+# y el `rustc` de verdad digan lo mismo: el código del error, su línea y las relacionadas.
+# `espera` guarda esa respuesta, para poder probar el comprobador en un equipo sin taller.
+
+
+[[caso]]
+nombre = "mirar-un-hueco-con-otro-en-obras"
+espera = "E0502 en la línea 4 (relacionadas: 3 y 5)"
+codigo = '''
+fn main() {
+    let mut v = vec![1, 2];
+    let p = &mut v[0];
+    println!("{}", v[1]);
+    *p = 3;
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "v", mutable = true, valor = { lista = [1, 2] } }]],
+  [3, [{ op = "prestar", de = "v", a = "p", tipo = "obra", elemento = 0 }]],
+  [4, [{ op = "usar", variable = "v[1]" }]],
+  [5, [{ op = "asignar", variable = "*p", valor = { entero = 3 } }]],
+]
+
+[[caso]]
+nombre = "dos-huecos-en-obras"
+espera = "E0499 en la línea 4 (relacionadas: 3 y 5)"
+codigo = '''
+fn main() {
+    let mut v = vec![1, 2];
+    let p = &mut v[0];
+    let q = &mut v[1];
+    *p = 3;
+    *q = 4;
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "v", mutable = true, valor = { lista = [1, 2] } }]],
+  [3, [{ op = "prestar", de = "v", a = "p", tipo = "obra", elemento = 0 }]],
+  [4, [{ op = "prestar", de = "v", a = "q", tipo = "obra", elemento = 1 }]],
+  [5, [{ op = "asignar", variable = "*p", valor = { entero = 3 } }]],
+  [6, [{ op = "asignar", variable = "*q", valor = { entero = 4 } }]],
+]
+
+[[caso]]
+nombre = "sacar-de-un-hueco-sin-pedirlo"
+espera = "E0507 en la línea 3 (sin relacionadas)"
+codigo = '''
+fn main() {
+    let v = vec![String::from("a")];
+    let a = v[0];
+    println!("{a}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "v", valor = { estante = [{ texto = "a" }] } }]],
+  [3, [{ op = "mover", de = "v[0]", a = "a" }]],
+  [4, [{ op = "usar", variable = "a" }]],
+]
+
+[[caso]]
+nombre = "empujar-se-queda-lo-que-recibe"
+espera = "E0382 en la línea 5 (relacionadas: 2 y 4)"
+codigo = '''
+fn main() {
+    let nombre = String::from("Reme");
+    let mut v = Vec::new();
+    v.push(nombre);
+    println!("{nombre} {}", v.len());
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "nombre", valor = { texto = "Reme" } }]],
+  [3, [{ op = "declarar", variable = "v", tipo = "Vec<String>", mutable = true, valor = { estante = [] } }]],
+  [4, [{ op = "empujar", vec = "v", valor = { mover = "nombre" } }]],
+  [5, [{ op = "usar", variable = "nombre" }, { op = "usar", variable = "v" }]],
+]
+
+[[caso]]
+nombre = "insertar-se-queda-lo-que-recibe"
+espera = "E0382 en la línea 6 (relacionadas: 3 y 5)"
+codigo = '''
+use std::collections::HashMap;
+fn main() {
+    let nombre = String::from("Reme");
+    let mut mapa = HashMap::new();
+    mapa.insert(nombre, 3);
+    println!("{nombre} {}", mapa.len());
+}
+'''
+pasos = [
+  [2, [{ op = "entrar", funcion = "main" }]],
+  [3, [{ op = "declarar", variable = "nombre", valor = { texto = "Reme" } }]],
+  [4, [{ op = "declarar", variable = "mapa", tipo = "HashMap<String, i32>", mutable = true, valor = { guardarropa = [] } }]],
+  [5, [{ op = "insertar", mapa = "mapa", clave = { mover = "nombre" }, valor = { entero = 3 } }]],
+  [6, [{ op = "usar", variable = "nombre" }, { op = "usar", variable = "mapa" }]],
+]
+
+[[caso]]
+nombre = "empujar-con-un-hueco-prestado"
+espera = "E0502 en la línea 4 (relacionadas: 3 y 5)"
+codigo = '''
+fn main() {
+    let mut botines = vec![100, 250];
+    let primero = &botines[0];
+    botines.push(400);
+    println!("{primero}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "botines", mutable = true, valor = { lista = [100, 250] } }]],
+  [3, [{ op = "prestar", de = "botines", a = "primero", tipo = "visita", elemento = 0 }]],
+  [4, [{ op = "empujar", vec = "botines", valor = { entero = 400 } }]],
+  [5, [{ op = "usar", variable = "primero" }]],
+]
+
+[[caso]]
+nombre = "sacar-con-un-hueco-prestado"
+espera = "E0502 en la línea 4 (relacionadas: 3 y 5)"
+codigo = '''
+fn main() {
+    let mut v = vec![1, 2];
+    let p = &v[0];
+    let u = v.pop();
+    println!("{p} {u:?}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "v", mutable = true, valor = { lista = [1, 2] } }]],
+  [3, [{ op = "prestar", de = "v", a = "p", tipo = "visita", elemento = 0 }]],
+  [4, [{ op = "sacar", de = "v", a = "u", tipo = "Option<i32>" }]],
+  [5, [{ op = "usar", variable = "p" }, { op = "usar", variable = "u" }]],
+]
+
+[[caso]]
+nombre = "un-pase-en-el-estante"
+espera = "E0597 en la línea 5 (relacionadas: 2, 4, 6 y 7)"
+codigo = '''
+fn main() {
+    let mut v = Vec::new();
+    {
+        let a = 5;
+        v.push(&a);
+    }
+    println!("{}", v.len());
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "v", tipo = "Vec<&i32>", mutable = true, valor = { estante = [] } }]],
+  [3, [{ op = "abrir_ambito" }]],
+  [4, [{ op = "declarar", variable = "a", valor = { entero = 5 } }]],
+  [5, [{ op = "empujar", vec = "v", valor = { pase = { de = "a", tipo = "visita" } } }]],
+  [6, [{ op = "cerrar_ambito" }]],
+  [7, [{ op = "usar", variable = "v" }]],
+]
+
+[[caso]]
+nombre = "un-pase-en-el-guardarropa"
+espera = "E0597 en la línea 6 (relacionadas: 5, 7 y 8)"
+codigo = '''
+use std::collections::HashMap;
+fn main() {
+    let mut v = HashMap::new();
+    {
+        let a = String::from("x");
+        v.insert(1, a.as_str());
+    }
+    println!("{}", v.len());
+}
+'''
+pasos = [
+  [2, [{ op = "entrar", funcion = "main" }]],
+  [3, [{ op = "declarar", variable = "v", tipo = "HashMap<i32, &str>", mutable = true, valor = { guardarropa = [] } }]],
+  [4, [{ op = "abrir_ambito" }]],
+  [5, [{ op = "declarar", variable = "a", valor = { texto = "x" } }]],
+  [6, [{ op = "insertar", mapa = "v", clave = { entero = 1 }, valor = { pase = { de = "a", tipo = "visita" } } }]],
+  [7, [{ op = "cerrar_ambito" }]],
+  [8, [{ op = "usar", variable = "v" }]],
+]
+
+[[caso]]
+nombre = "cambiar-lo-que-mira-el-estante"
+espera = "E0506 en la línea 5 (relacionadas: 4 y 6)"
+codigo = '''
+fn main() {
+    let mut a = 5;
+    let mut v = Vec::new();
+    v.push(&a);
+    a += 1;
+    println!("{}", v.len());
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "a", mutable = true, valor = { entero = 5 } }]],
+  [3, [{ op = "declarar", variable = "v", tipo = "Vec<&i32>", mutable = true, valor = { estante = [] } }]],
+  [4, [{ op = "empujar", vec = "v", valor = { pase = { de = "a", tipo = "visita" } } }]],
+  [5, [{ op = "asignar", variable = "a", valor = { entero = 6 } }]],
+  [6, [{ op = "usar", variable = "v" }]],
+]
+
+[[caso]]
+nombre = "mover-lo-que-mira-el-estante"
+espera = "E0505 en la línea 5 (relacionadas: 2, 4 y 6)"
+codigo = '''
+fn main() {
+    let a = String::from("x");
+    let mut v = Vec::new();
+    v.push(&a);
+    let b = a;
+    println!("{} {b}", v.len());
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "a", valor = { texto = "x" } }]],
+  [3, [{ op = "declarar", variable = "v", tipo = "Vec<&String>", mutable = true, valor = { estante = [] } }]],
+  [4, [{ op = "empujar", vec = "v", valor = { pase = { de = "a", tipo = "visita" } } }]],
+  [5, [{ op = "mover", de = "a", a = "b" }]],
+  [6, [{ op = "usar", variable = "v" }, { op = "usar", variable = "b" }]],
+]
+
+[[caso]]
+nombre = "empujar-mientras-se-recorre"
+espera = "E0502 en la línea 4 (relacionadas: 3)"
+codigo = '''
+fn main() {
+    let mut v = vec![1, 2];
+    for x in &v {
+        v.push(*x);
+    }
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "v", mutable = true, valor = { lista = [1, 2] } }]],
+  [3, [{ op = "recorrer", de = "v", a = "x", tipo = "visita", elemento = 0 }]],
+  [4, [{ op = "empujar", vec = "v", valor = { copiar = "*x" } }]],
+  [3, [{ op = "recorrer", de = "v", a = "x", tipo = "visita", elemento = 1 }]],
+  [3, [{ op = "recorrer", de = "v", a = "x", tipo = "visita" }]],
+]
+
+[[caso]]
+nombre = "el-for-se-queda-el-estante"
+espera = "E0382 en la línea 6 (relacionadas: 2 y 3)"
+codigo = '''
+fn main() {
+    let v = vec![1, 2];
+    for x in v {
+        println!("{x}");
+    }
+    println!("{}", v.len());
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "v", valor = { lista = [1, 2] } }]],
+  [3, [{ op = "recorrer", de = "v", a = "x", elemento = 0 }]],
+  [4, [{ op = "usar", variable = "x" }]],
+  [3, [{ op = "recorrer", de = "v", a = "x", elemento = 1 }]],
+  [4, [{ op = "usar", variable = "x" }]],
+  [3, [{ op = "recorrer", de = "v", a = "x" }]],
+  [6, [{ op = "usar", variable = "v" }]],
+]
+
+[[caso]]
+nombre = "recorrer-con-obra"
+espera = "compila"
+salida = "[10, 20]\n"
+codigo = '''
+fn main() {
+    let mut v = vec![1, 2];
+    for x in &mut v {
+        *x *= 10;
+    }
+    println!("{v:?}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "v", mutable = true, valor = { lista = [1, 2] } }]],
+  [3, [{ op = "recorrer", de = "v", a = "x", tipo = "obra", elemento = 0 }]],
+  [4, [{ op = "asignar", variable = "*x", valor = { entero = 10 } }]],
+  [3, [{ op = "recorrer", de = "v", a = "x", tipo = "obra", elemento = 1 }]],
+  [4, [{ op = "asignar", variable = "*x", valor = { entero = 20 } }]],
+  [5, [{ op = "cerrar_ambito" }]],
+  [3, [{ op = "recorrer", de = "v", a = "x", tipo = "obra" }]],
+  [6, [{ op = "usar", variable = "v" }, { op = "imprimir", texto = "[10, 20]" }]],
+  [7, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "un-hueco-que-cambia-solo"
+espera = "compila"
+salida = "ac0\n"
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn main() {
+    let mut v = vec![Taquilla("v[0]"), Taquilla("v[1]")];
+    v[1] = Taquilla("v[1]");
+    let ultimo = v.pop().unwrap();
+    let primero = v.remove(0);
+    println!("{} {}", ultimo.0, primero.0);
+}
+'''
+codigo = '''
+fn main() {
+    let mut v = vec![String::from("a"), String::from("b")];
+    v[1] = String::from("c");
+    let ultimo = v.pop().unwrap();
+    let primero = v.remove(0);
+    println!("{primero}{ultimo}{}", v.len());
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "v", mutable = true, valor = { estante = [{ texto = "a" }, { texto = "b" }] } }]],
+  [3, [{ op = "asignar", variable = "v[1]", valor = { texto = "c" } }]],
+  [4, [{ op = "sacar", de = "v", a = "ultimo" }]],
+  [5, [{ op = "sacar", de = "v", elemento = 0, a = "primero" }]],
+  [6, [
+    { op = "usar", variable = "primero" },
+    { op = "usar", variable = "ultimo" },
+    { op = "usar", variable = "v" },
+    { op = "imprimir", texto = "ac0" },
+  ]],
+  [7, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "el-guardarropa-cambia-el-abrigo"
+espera = "compila"
+salida = "Some(5) 0\n"
+codigo = '''
+use std::collections::HashMap;
+fn main() {
+    let mut mapa = HashMap::new();
+    mapa.insert("Reme", 3);
+    mapa.insert("Reme", 5);
+    let capas = mapa.remove("Reme");
+    println!("{capas:?} {}", mapa.len());
+}
+'''
+pasos = [
+  [2, [{ op = "entrar", funcion = "main" }]],
+  [3, [{ op = "declarar", variable = "mapa", tipo = "HashMap<&str, i32>", mutable = true, valor = { guardarropa = [] } }]],
+  [4, [{ op = "insertar", mapa = "mapa", clave = { literal = "Reme" }, valor = { entero = 3 } }]],
+  [5, [{ op = "insertar", mapa = "mapa", clave = { literal = "Reme" }, valor = { entero = 5 } }]],
+  [6, [{ op = "sacar", de = "mapa", clave = { literal = "Reme" }, a = "capas", tipo = "Option<i32>" }]],
+  [7, [
+    { op = "usar", variable = "capas" },
+    { op = "usar", variable = "mapa" },
+    { op = "imprimir", texto = "Some(5) 0" },
+  ]],
+  [8, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "cortar-y-vaciar"
+espera = "E0502 en la línea 4 (relacionadas: 3 y 5)"
+codigo = '''
+fn main() {
+    let mut palabra = String::from("orondo");
+    let tramo = &palabra[0..3];
+    palabra.clear();
+    println!("{tramo}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "palabra", mutable = true, valor = { texto = "orondo" } }]],
+  [3, [{ op = "prestar", de = "palabra", a = "tramo", tipo = "visita", tramo = [0, 3] }]],
+  [4, [{ op = "modificar", variable = "palabra", nuevo = { texto = "" } }]],
+  [5, [{ op = "usar", variable = "tramo" }]],
+]
+
+[[caso]]
+nombre = "el-hueco-que-no-existe"
+espera = "compila"
+codigo = '''
+fn main() {
+    let botines = vec![100, 250];
+    let n = 5;
+    println!("{}", botines[n]);
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "botines", valor = { lista = [100, 250] } }]],
+  [3, [{ op = "declarar", variable = "n", valor = { entero = 5 } }]],
+  [4, [
+    { op = "usar", variable = "n" },
+    { op = "panico", mensaje = "index out of bounds: the len is 2 but the index is 5", variable = "botines", elemento = 5 },
+  ]],
+]
+
+[[caso]]
+nombre = "la-navaja-se-lleva-el-estante"
+espera = "E0382 en la línea 5 (relacionadas: 2 y 3)"
+codigo = '''
+fn main() {
+    let v = vec![1, 2];
+    let f = move || println!("{}", v.len());
+    f();
+    println!("{}", v.len());
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "v", valor = { lista = [1, 2] } }]],
+  [3, [{ op = "declarar", variable = "f", valor = { navaja = [["v", { mover = "v" }]] } }]],
+  [4, [{ op = "llamar", variable = "f" }]],
+  [5, [{ op = "usar", variable = "v" }]],
+]
+
+[[caso]]
+nombre = "la-navaja-de-un-solo-uso"
+espera = "E0382 en la línea 5 (relacionadas: 4)"
+codigo = '''
+fn main() {
+    let nombre = String::from("Reme");
+    let entregar = || nombre;
+    let a = entregar();
+    let b = entregar();
+    println!("{a} {b}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "nombre", valor = { texto = "Reme" } }]],
+  [3, [{ op = "declarar", variable = "entregar", valor = { navaja = [["nombre", { mover = "nombre" }]] } }]],
+  [4, [
+    { op = "llamar", variable = "entregar", una_vez = true },
+    { op = "declarar", variable = "a", valor = { texto = "Reme" } },
+  ]],
+  [5, [
+    { op = "llamar", variable = "entregar", una_vez = true },
+    { op = "declarar", variable = "b", valor = { texto = "Reme" } },
+  ]],
+  [6, [{ op = "usar", variable = "a" }, { op = "usar", variable = "b" }]],
+]
+
+[[caso]]
+nombre = "la-navaja-que-cambia-algo-sin-mut"
+espera = "E0596 en la línea 4 (relacionadas: 3)"
+codigo = '''
+fn main() {
+    let mut n = 0;
+    let contar = || n += 1;
+    contar();
+    println!("{n}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "n", mutable = true, valor = { entero = 0 } }]],
+  [3, [{ op = "declarar", variable = "contar", valor = { navaja = [["n", { pase = { de = "n", tipo = "obra" } }]] } }]],
+  [4, [{ op = "llamar", variable = "contar" }]],
+  [5, [{ op = "usar", variable = "n" }]],
+]
+
+[[caso]]
+nombre = "mirar-lo-que-la-navaja-cambia"
+espera = "E0502 en la línea 4 (relacionadas: 3 y 5)"
+codigo = '''
+fn main() {
+    let mut n = 0;
+    let mut contar = || n += 1;
+    println!("{n}");
+    contar();
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "n", mutable = true, valor = { entero = 0 } }]],
+  [3, [{ op = "declarar", variable = "contar", mutable = true, valor = { navaja = [["n", { pase = { de = "n", tipo = "obra" } }]] } }]],
+  [4, [{ op = "usar", variable = "n" }]],
+  [5, [{ op = "llamar", variable = "contar" }]],
+]
+
+[[caso]]
+nombre = "otra-obra-con-la-navaja-abierta"
+espera = "E0499 en la línea 4 (relacionadas: 3 y 5)"
+codigo = '''
+fn main() {
+    let mut n = 0;
+    let mut contar = || n += 1;
+    let p = &mut n;
+    contar();
+    *p = 3;
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "n", mutable = true, valor = { entero = 0 } }]],
+  [3, [{ op = "declarar", variable = "contar", mutable = true, valor = { navaja = [["n", { pase = { de = "n", tipo = "obra" } }]] } }]],
+  [4, [{ op = "prestar", de = "n", a = "p", tipo = "obra" }]],
+  [5, [{ op = "llamar", variable = "contar" }]],
+  [6, [{ op = "asignar", variable = "*p", valor = { entero = 3 } }]],
+]
+
+[[caso]]
+nombre = "cambiar-lo-que-la-navaja-mira"
+espera = "E0506 en la línea 4 (relacionadas: 3 y 5)"
+codigo = '''
+fn main() {
+    let mut n = 0;
+    let mirar = || println!("{n}");
+    n = 4;
+    mirar();
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "n", mutable = true, valor = { entero = 0 } }]],
+  [3, [{ op = "declarar", variable = "mirar", valor = { navaja = [["n", { pase = { de = "n", tipo = "visita" } }]] } }]],
+  [4, [{ op = "asignar", variable = "n", valor = { entero = 4 } }]],
+  [5, [{ op = "llamar", variable = "mirar" }]],
+]
+
+[[caso]]
+nombre = "la-navaja-tambien-se-entrega"
+espera = "E0382 en la línea 5 (relacionadas: 3 y 4)"
+codigo = '''
+fn main() {
+    let v = vec![1];
+    let f = move || println!("{}", v.len());
+    let g = f;
+    f();
+    g();
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "v", valor = { lista = [1] } }]],
+  [3, [{ op = "declarar", variable = "f", valor = { navaja = [["v", { mover = "v" }]] } }]],
+  [4, [{ op = "mover", de = "f", a = "g" }]],
+  [5, [{ op = "llamar", variable = "f" }]],
+  [6, [{ op = "llamar", variable = "g" }]],
+]
+
+[[caso]]
+nombre = "la-navaja-bien-usada"
+espera = "compila"
+salida = "2\n"
+codigo = '''
+fn main() {
+    let mut n = 0;
+    let mut contar = || {
+        n += 1;
+    };
+    contar();
+    contar();
+    println!("{n}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "n", mutable = true, valor = { entero = 0 } }]],
+  [3, [{ op = "declarar", variable = "contar", mutable = true, valor = { navaja = [["n", { pase = { de = "n", tipo = "obra" } }]] } }]],
+  [6, [{ op = "llamar", variable = "contar" }]],
+  [4, [{ op = "asignar", variable = "*contar.n", valor = { entero = 1 } }]],
+  [7, [{ op = "llamar", variable = "contar" }]],
+  [4, [{ op = "asignar", variable = "*contar.n", valor = { entero = 2 } }]],
+  [8, [{ op = "usar", variable = "n" }, { op = "imprimir", texto = "2" }]],
+  [9, [{ op = "cerrar_ambito" }]],
+]

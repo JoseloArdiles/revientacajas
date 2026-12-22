@@ -17,7 +17,7 @@
 	// - Si se avanza durante una animación, se salta al estado final (plan 6.9.7).
 	import { fade } from 'svelte/transition';
 	import { prefersReducedMotion } from 'svelte/motion';
-	import type { Nodo, PasoGuion } from '#lib/nucleo/motor.ts';
+	import type { Nodo, PasoGuion } from '#lib/nucleo/laminas.ts';
 	import Definiciones from './Definiciones.svelte';
 	import Pieza from './piel/herrumbre/Pieza.svelte';
 	import { quitarComillas, rutaConector } from './lamina.ts';
@@ -68,11 +68,17 @@
 			case 'casillero':
 				return `${p.nombre}: ${p.tipo}`;
 			case 'taquilla':
-				return `Taquilla ${String(p.numero).padStart(2, '0')}`;
+				return p.numero === 0
+					? 'Taquilla que no llega a existir'
+					: `Taquilla ${String(p.numero).padStart(2, '0')}`;
 			case 'llave':
 				return `Llave de la taquilla ${String(p.taquilla).padStart(2, '0')}`;
 			case 'pase':
 				return `Pase ${p.tipo === 'obra' ? 'de obra (&mut)' : 'de visita (&)'}${p.vivo ? '' : ', caducado'}`;
+			case 'campo':
+				return `Campo ${p.nombre}`;
+			case 'rotulo':
+				return `Rótulo ${p.texto}`;
 			default:
 				return undefined;
 		}
@@ -107,6 +113,9 @@
 				<rect class="realce" x="-4" y="-4" width={n.ancho + 8} height={n.alto + 8} rx="7" />
 			{/if}
 			<Pieza nodo={n} {prefijo} />
+			{#if n.marca === 'alumbrada'}
+				<circle class="linterna" cx={n.ancho / 2} cy={n.alto / 2} r={Math.max(n.ancho, n.alto) / 2 + 10} />
+			{/if}
 			{#if n.marca === 'culpable'}
 				<g class="culpable" transform="translate({n.ancho - 14} -10)">
 					<path d="M-8 -16 L8 -16 L16 -8 L16 8 L8 16 L-8 16 L-16 8 L-16 -8 Z" />
@@ -175,6 +184,16 @@
 	.conector.obra {
 		stroke: var(--mem-mutable);
 		stroke-width: 2.5;
+	}
+	.conector.rotulo {
+		stroke: var(--mem-compartido);
+		stroke-width: 1.5;
+	}
+	/* La luz de la linterna: dónde entró en pánico el programa. */
+	.linterna {
+		fill: color-mix(in srgb, var(--laton) 15%, transparent);
+		stroke: var(--laton);
+		stroke-width: 2;
 	}
 	/* El halo es fijo: no parpadea ni se anima (canon K60). */
 	.halo {

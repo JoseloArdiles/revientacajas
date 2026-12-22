@@ -1,0 +1,16 @@
+id = "M2-plano-del-archivo"
+titulo = "El reparto de llaves"
+enunciado = "Coloca los pases para que el de obra no coincida con ningún otro."
+explicacion = "Dos visitas pueden mirar a la vez. Para cambiar el plano hay que estar a solas con él."
+
+[juego]
+tipo = "reparto"
+huecos = 6
+duenos = ["plano", "sello"]
+pases = [
+    { nombre = "vistazo", sobre = "plano", tipo = "visita", largo = 2, fijo = 1 },
+    { nombre = "repaso", sobre = "plano", tipo = "visita", largo = 2 },
+    { nombre = "cambio", sobre = "plano", tipo = "obra", largo = 2 },
+    { sobre = "plano", tipo = "obra", largo = 1 },
+    { nombre = "tinta", sobre = "sello", tipo = "obra", largo = 4 },
+]

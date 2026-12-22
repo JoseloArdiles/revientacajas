@@ -45,14 +45,14 @@ impl Catalogo {
         Catalogo::nuevo(leer(json)?)
     }
 
-    /// Lee el JSON de un distrito y lo añade. Devuelve sus guiones: el núcleo no los usa.
-    pub fn cargar_json<G: Leer>(&mut self, json: &str) -> Result<Vec<G>, ErrorNucleo> {
+    /// Lee el JSON de un distrito y lo añade. Devuelve sus láminas: el núcleo no las usa.
+    pub fn cargar_json<L: Leer>(&mut self, json: &str) -> Result<L, ErrorNucleo> {
         self.cargar(leer(json)?)
     }
 
     /// Añade los retos de un distrito. O entra el archivo entero o no cambia nada. Cargar dos veces
     /// el mismo no es un error: los retos ya estaban.
-    pub fn cargar<G>(&mut self, archivo: ArchivoDistrito<G>) -> Result<Vec<G>, ErrorNucleo> {
+    pub fn cargar<L>(&mut self, archivo: ArchivoDistrito<L>) -> Result<L, ErrorNucleo> {
         let ruta = self
             .comprobar_archivo(&archivo)
             .map_err(ErrorNucleo::ContenidoInvalido)?;
@@ -62,11 +62,11 @@ impl Catalogo {
             self.malentendidos
                 .extend(archivo.malentendidos.into_iter().map(|m| (m.id.clone(), m)));
         }
-        Ok(archivo.guiones)
+        Ok(archivo.laminas)
     }
 
     /// Comprueba un archivo de distrito y dice cuál del índice es.
-    fn comprobar_archivo<G>(&self, archivo: &ArchivoDistrito<G>) -> Result<String, String> {
+    fn comprobar_archivo<L>(&self, archivo: &ArchivoDistrito<L>) -> Result<String, String> {
         comprobar_version(archivo.version)?;
         let distrito = self
             .indice
@@ -388,7 +388,7 @@ impl Catalogo {
             sala: None,
             retos,
             malentendidos: Vec::new(),
-            guiones: Vec::new(),
+            laminas: (),
         };
         catalogo
             .cargar(archivo)
@@ -514,7 +514,7 @@ mod pruebas {
             sala: None,
             retos: ejemplo.retos.into_iter().map(|(_, r)| r).collect(),
             malentendidos: Vec::new(),
-            guiones: vec!["un guion".to_string()],
+            laminas: "un guion".to_string(),
         };
         (ejemplo.indice, archivo)
     }
@@ -523,16 +523,16 @@ mod pruebas {
     fn por_json(
         indice: &Indice,
         archivo: &ArchivoDistrito<String>,
-    ) -> Result<(Catalogo, Vec<String>), ErrorNucleo> {
+    ) -> Result<(Catalogo, String), ErrorNucleo> {
         let mut catalogo = Catalogo::desde_json(&serde_json::to_string(indice).unwrap())?;
-        let guiones = catalogo.cargar_json(&serde_json::to_string(archivo).unwrap())?;
-        Ok((catalogo, guiones))
+        let laminas = catalogo.cargar_json(&serde_json::to_string(archivo).unwrap())?;
+        Ok((catalogo, laminas))
     }
 
     #[test]
     fn el_contenido_va_y_vuelve_en_json() {
         let (indice, archivo) = piezas();
-        let (catalogo, guiones) = por_json(&indice, &archivo).unwrap();
+        let (catalogo, laminas) = por_json(&indice, &archivo).unwrap();
         assert_eq!(catalogo.indice, indice);
         assert_eq!(
             catalogo
@@ -542,7 +542,7 @@ mod pruebas {
                 .collect::<Vec<_>>(),
             archivo.retos
         );
-        assert_eq!(guiones, ["un guion"]);
+        assert_eq!(laminas, "un guion");
     }
 
     #[test]

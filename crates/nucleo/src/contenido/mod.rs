@@ -5,7 +5,7 @@
 //!
 //! - **`indice.json`** ([`Indice`]): las paradas, las cajas con sus ranuras, los conceptos y las
 //!   secciones del Libro. Se descarga al arrancar. No lleva ningún reto, solo sus identificadores.
-//! - **Un archivo por distrito** ([`ArchivoDistrito`]): sus retos y sus guiones. Se descarga al
+//! - **Un archivo por distrito** ([`ArchivoDistrito`]): sus retos y sus láminas. Se descarga al
 //!   entrar en él. El Archivo Municipal lleva dos, uno por sala.
 //!
 //! [`Catalogo`] los reúne: se crea con el índice y va recibiendo distritos.

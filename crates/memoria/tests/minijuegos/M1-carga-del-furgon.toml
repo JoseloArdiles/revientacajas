@@ -1,0 +1,21 @@
+id = "M1-carga-del-furgon"
+titulo = "La carga del furgón"
+enunciado = "Lo que ocupa siempre lo mismo va al mostrador. Lo que puede crecer, a la consigna."
+explicacion = "Una llave ocupa 24 bytes aunque abra una taquilla enorme. Por eso la llave viaja en el mostrador y las letras se quedan en la consigna."
+
+[juego]
+tipo = "furgon"
+cargas = [
+    { texto = "el número `cajas`", variable = "cajas", tipo = "i32", valor = { entero = 12 } },
+    { texto = "la llave de `mote`", variable = "mote", tipo = "String", valor = { texto = "Tuerto" } },
+    { texto = "las letras de `mote`", variable = "mote", tipo = "String", valor = { texto = "Tuerto" }, dentro = true },
+    { texto = "los botines de `estante`", variable = "estante", tipo = "Vec<i32>", valor = { lista = [
+        100,
+        250,
+    ] }, dentro = true },
+    { texto = "la fila `turnos`", variable = "turnos", tipo = "[u8; 3]", valor = { fila = [
+        { entero = 1 },
+        { entero = 2 },
+        { entero = 3 },
+    ] } },
+]
