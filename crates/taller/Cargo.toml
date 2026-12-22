@@ -26,4 +26,4 @@ wasmtime-wasi = { version = "~48.0", default-features = false, features = ["p1"]
 winreg = "0.56.0"
 # Job Object de Windows con límite de memoria y de procesos. win32job 2.1 no expone esos dos
 # límites, así que se usa la API de Windows directamente (ver compilar.rs).
-windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_System_JobObjects", "Win32_System_Threading"] }
+windows-sys = { version = "0.101.0", features = ["Win32_Foundation", "Win32_System_JobObjects", "Win32_System_Threading"] }
