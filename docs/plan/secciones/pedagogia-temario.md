@@ -1617,7 +1617,7 @@ Reglas:
 - **Escribir con red (paradas 0 a 4, web y escritorio)** [canon K81]: se teclea entero el cuerpo de `main` (hasta 8 líneas) a partir de un enunciado, sin fichas. El núcleo corta el código en fichas con el *lexer* y lo compara con un conjunto de programas aceptados que la CI compiló y ejecutó; si no está, es un intento neutro (como en T04) con el botón «Abrir en el Playground oficial». Las cajas del distrito `J00` a `J04` terminan con un paso así.
 
 - **Presentación:** enunciado, firma de la función (o esqueleto) y lista **visible** de casos de ejemplo; las pruebas que validan son **ocultas** (más casos que los visibles). Se edita en el editor del juego o en el editor externo de la persona.
-- **Validación:** el taller compila con el `rustc` del jugador directo a `wasm32-wasip1` y ejecuta cada prueba oculta en un *sandbox* con wasmtime, sin red; los límites son los de canon d.17 y se calibran en el *spike* S2 [canon K42]. Desde `J03` y solo con el taller preparado; `J00` a `J02` son siempre de montaje [canon K98]. Primero se muestran los errores de compilación con la ficha del Escribano; después, el panel del ensayo (§3.19) con nombres de prueba en español.
+- **Validación:** el taller compila con el `rustc` del jugador directo a `wasm32-wasip1` y ejecuta cada prueba oculta en un *sandbox* con wasmtime, sin red; los límites son los de canon d.17, comprobados en S2 [canon K42]. Desde `J03` y solo con el taller preparado; `J00` a `J02` son siempre de montaje [canon K98]. Primero se muestran los errores de compilación con la ficha del Escribano; después, el panel del ensayo (§3.19) con nombres de prueba en español.
 - **Pistas:** estetoscopio = concepto y enlace al plan del Jefe; rayos X = qué prueba falla y por qué, o el esqueleto con la estructura; chuleta = pseudocódigo en español.
 - **Feedback al acertar:** «Cómo lo hizo el Jefe»: la solución de referencia al lado de la propia, con comentarios sobre alternativas.
 - **Métrica extra:** número de compilaciones hasta el éxito (no penaliza: los errores de compilación y las pruebas que fallan no encienden pilotos; se usa para adaptar la dificultad y para el expediente).
@@ -3355,8 +3355,8 @@ fn main() {
     let mut plano = String::from("planta baja");
     let lapiz_a = &mut plano;
     let lapiz_b = &mut plano;
-    lapiz_a.push_str(", ala norte");
-    lapiz_b.push_str(", ala sur");
+    lapiz_a.push_str(", patio norte");
+    lapiz_b.push_str(", patio sur");
 }
 ```
 
@@ -3371,7 +3371,7 @@ error[E0499]: cannot borrow `plano` as mutable more than once at a time
   |                   ---------- first mutable borrow occurs here
 4 |     let lapiz_b = &mut plano;
   |                   ^^^^^^^^^^ second mutable borrow occurs here
-5 |     lapiz_a.push_str(", ala norte");
+5 |     lapiz_a.push_str(", patio norte");
   |     ------- first borrow later used here
 ```
 
@@ -7340,7 +7340,7 @@ Solo si quien juega pulsa **«Compartir datos de uso»**: apagado por defecto, u
 | 3 | La entrada | `leer_combinacion` con su *enum* de errores (caja del distrito `J12`). | 12 | Pruebas ocultas. |
 | 4 | La caja | `struct Caja` con historial, intentos y `probar(&mut self, ...) -> Result<Vec<Pista>, ErrorCaja>`. | 8, 12 | Pruebas ocultas. |
 | 5 | El chivato | Programa de línea de comandos que busca palabras en la radio de la policía: argumentos, lectura de archivo, variable de entorno `IGNORAR_MAYUSCULAS`, errores por `stderr` y código de salida. | 12 del libro, 10, 12, 14, 16 | Pruebas de integración que ejecutan el programa en el *sandbox* del taller: solo recibe una carpeta temporal y una variable de entorno fijada por el arnés [canon K43]. |
-| 6 | El gran golpe | **Tu cerradura dentro del juego:** el juego ejecuta tu programa como módulo WASM en el *sandbox* del taller, con la entrada y la salida por tuberías [canon K43; se confirma en el *spike* S10] (una línea por intento: `<secreto> <intento>`; respuesta: las pistas o `ERROR <motivo>`) y juega el atraco al Banco Central con ella. Si tu cerradura responde distinto que la del Jefe, salta la alarma y se muestra el caso. | Todo | Partida completa sin discrepancias; límites de tiempo por línea. |
+| 6 | El gran golpe | **Tu cerradura dentro del juego:** el juego ejecuta tu programa como módulo WASM en el *sandbox* del taller, con la entrada y la salida por tuberías [canon K43; verificado en S10, con todos los turnos en una sola ejecución] (una línea por intento: `<secreto> <intento>`; respuesta: las pistas o `ERROR <motivo>`) y juega el atraco al Banco Central con ella. Si tu cerradura responde distinto que la del Jefe, salta la alarma y se muestra el caso. | Todo | Partida completa sin discrepancias; límites de tiempo por línea. |
 
 **Versión web:** versión guiada con *parsons*, huecos y predicciones para cada fase, y el atraco final jugado con la cerradura de referencia. No hay diploma: el final da el **rango 12** e insignia «El golpe del siglo» (web y escritorio); escribir y compilar tu propia cerradura en escritorio da además «La siguiente caja» [canon K80].
 

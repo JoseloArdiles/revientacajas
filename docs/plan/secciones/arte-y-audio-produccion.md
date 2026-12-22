@@ -69,7 +69,7 @@ Material de prueba de esta sección, todo en `docs/plan/arte/`:
 | Gestión del color | **AgX con «Medium High Contrast»** en todos los renders. El color se calibra midiendo parches del render, no forzando la vista «Standard». | «Standard» satura el latón a naranja bajo la luz de sodio y quema el barniz [medido]. |
 | Contorno | **Line Art** de Grease Pencil (Blender 5.2) en tinta `#13281F`, sobre la colección `caja`; los detalles pequeños (remaches, marcas, letras) van en una colección sin contorno. | Prueba con y sin contorno [medido]. |
 | El dial | **SVG interactivo encima de una capa 3D «sin dial»**. Su posición sale de proyectar el centro del dial con la cámara ortográfica (el script exporta los anclajes). | Prueba 2D sobre 3D en Edge [medido]. |
-| La apertura | **24 fotogramas a 30 fps, una imagen por fotograma** (AVIF con respaldo WebP), decodificadas por adelantado con `createImageBitmap` y pintadas en un `<canvas>` al ritmo del reloj de audio. La versión corta reutiliza los fotogramas 1 a 5. | Comparativa medida de 9 variantes (§3.13). Decodificar 24 fotogramas de 960×1200 en AVIF: 156 ms en total en este equipo [medido]. |
+| La apertura | **24 fotogramas a 30 fps, una imagen por fotograma** (AVIF con respaldo WebP), decodificadas por adelantado con `createImageBitmap` y pintadas en un `<canvas>` al ritmo del reloj de audio. La versión corta tendrá una secuencia propia [usuario rev. 1.7]; hasta entonces reutiliza los fotogramas 1 a 5, que apenas entreabren la puerta (unos 6,6°) [medido en S6]. | Comparativa medida de 9 variantes (§3.13). Decodificar 24 fotogramas de 960×1200 en AVIF: 156 ms en total en este equipo [medido]. |
 | 2D | SVG con **colores literales de los tokens + una clase por material**; la hoja de estilos del juego cambia esos colores con variables CSS. Iconos con `currentColor`. Nada de `var()` en atributos de los SVG fuente y nada de `--` dentro de comentarios XML. | Inkscape pinta en negro los `var()` y rechaza el archivo con `--` en un comentario [medido]. |
 | Audio | **Opus en contenedor WebM** (`.webm`) con **AAC en `.m4a`** de respaldo, elegido con una sonda de decodificación real. Música por capas con Web Audio: bucles de 40 s como máximo, capas mono donde se pueda, cambios de capa en el siguiente compás. Subtítulos de sonido visuales. | Safari decodifica Opus en Ogg solo desde 18.4 y de forma irregular; en WebM es lo más fiable [verificado en fuentes de terceros]. |
 | Presupuesto | Arte de la primera pantalla jugable ≤ 60 KB, dentro de sus 490 KB (canon K99); por parada ≤ 300 KB de arte y ≤ 1,2 MB de audio (diferido); por tipo de caja ≤ 25 + 60 KB de capas y ≤ 500 KB de apertura a 2x. Juego completo ≈ 29 MB en un tema. Instalador de escritorio ≤ 60 MB, con ≤ 32 MB de recursos (canon K71). | §6; canon d.17. |
@@ -379,7 +379,7 @@ pasa a la alfa con el resto de las paradas 3 a 6 (canon K77 y c.2).
 
 | Id | Recurso | Fotogramas | Dónde | Día/noche | Prior. | Tamaño obj. | Formato final | Peso obj. (2x, un modo) |
 |---|---|---|---|---|---|---|---|---|
-| ART-S01 | Apertura de la caja fuerte | 24 a 30 fps; corta = 1 a 5 | Caja del distrito (completa) y cajas normales (corta) | 2 renders | MVP | 480×600 | Una imagen por fotograma, AVIF + WebP con alfa | ≤ 500 KB [medido: 493 KB AVIF] |
+| ART-S01 | Apertura de la caja fuerte | 24 a 30 fps; la corta, secuencia propia (ART-S01b del plan maestro, 5.12.1); mientras, 1 a 5 | Caja del distrito (completa) y cajas normales (corta) | 2 renders | MVP | 480×600 | Una imagen por fotograma, AVIF + WebP con alfa | ≤ 500 KB en AVIF [medido en S6: 458 KB de noche y 456 de día] |
 | ART-S02 | Apertura de la hucha | 16 | Cajas pequeñas | 2 renders | 1.0 | 360×450 | Igual | ≤ 220 KB |
 | ART-S03 | Apertura de la cámara de banco | 24 | Caja de distrito avanzada | 2 renders | 1.0 | 560×700 | Igual | ≤ 650 KB |
 | ART-S04 | Cámara final: 15 pestillos + puerta redonda | 36 | Banco Central | noche | 1.0 | 1440×900 (escena) | Igual | ≤ 1,4 MB (solo una vez en el juego) |
@@ -427,7 +427,7 @@ activado y nunca en la primera pantalla (§6).
 
 ```mermaid
 flowchart LR
-  subgraph FUENTES["arte/ (Git LFS para binarios)"]
+  subgraph FUENTES["arte/ (en Git normal; LFS solo si hace falta)"]
     B[".blend por recurso<br/>+ biblioteca de materiales"]
     R["recetas/*.toml<br/>qué renderizar"]
     PY["scripts/herrumbre/*.py<br/>materiales, luces, cámaras"]
@@ -454,7 +454,7 @@ salida para la web (pequeña). Los maestros se regeneran.
 ```text
 arte/
 ├─ CREDITOS.toml                     # §7
-├─ blender/                          # Git LFS
+├─ blender/                          # Git normal: los .blend pesan 105 y 323 KB [S6]; LFS si uno pasa de unos 5 MB
 │  ├─ biblioteca/
 │  │  ├─ materiales_herrumbre.blend  # esmalte, latón, pan de oro, marfil, tinta, granate, nogal, cristal, hierro oxidado
 │  │  ├─ luces_herrumbre.blend       # colecciones luz_noche, luz_dia, luz_apertura + mundo con HDRI
@@ -492,7 +492,7 @@ Probadas en `caja_fuerte_generada.blend`:
 | `caja/interior` | Baldas, lingotes, cajón, `luz_dentro` | Solo se ve al abrir |
 | `detalle_sin_contorno` | Remaches, marcas del dial, números, letras de la placa, bocallave | El Line Art los convertiría en manchas de tinta |
 | `escenario` | Peana de nogal, fondo curvo | Se oculta en las capas transparentes |
-| `luz_noche`, `luz_dia` | Montajes de luz | Se activa uno por guion (`hide_render`) |
+| `luz_noche`, `luz_dia` | Montajes de luz | Se activa uno por guion, excluyendo la colección del otro (`LayerCollection.exclude`): lo enlazado no se puede modificar con `hide_render` [verificado en S6] |
 | `camaras` | Una cámara por tipo de recurso | La receta elige la cámara |
 | `contorno` | Objeto Grease Pencil con el modificador Line Art | Se desactiva con `--sin-contorno` |
 
@@ -511,9 +511,9 @@ Valores de la prueba (Principled BSDF; color en sRGB, convertido a lineal en el 
 | `laton_cepillado` | `#E2BC5E` (token `laton` / `placa`) | 1 | 0,30 | — | Placas, anillo del dial, bisagras |
 | `laton_pulido` | `#E2BC5E` | 1 | 0,14 | — | Pomo, remates, pestillos |
 | `pan_de_oro` | `#C9A23F` (decorativo) | 1 | 0,24 | — | Filetes (curvas con tubo de 1,3–3,2 mm) |
-| `marfil_esfera` | `#F1E8CF` | 0 | 0,38 | 0,6 | Esfera del dial |
-| `tinta` | `#13281F` | 0 | 0,55 | — | Marcas, números, letras grabadas |
-| `granate_esmalte` | `#7A1F2B` | 0 | 0,30 | 1,0 | Índice del dial, sellos |
+| `marfil_esfera` | `#F1E8CF` (token `marfil-esfera`) | 0 | 0,38 | 0,6 | Esfera del dial |
+| `tinta` | `#16332C` (token `tinta-esfera`) | 0 | 0,55 | — | Marcas, números, letras grabadas. El contorno sí es `#13281F` [S6] |
+| `granate_esmalte` | `#7A1F2B` (token `granate` de noche) | 0 | 0,30 | 1,0 | Índice del dial, sellos |
 | `nogal` | rampa `#21140D` → `#34211A` sobre textura de onda (escala 4, distorsión 14, detalle 6) | 0 | 0,42 | 0,35 | Con distorsión baja parece una cebra [medido] |
 | `fondo_curvo` | noche `#143830`, día `#7FA493` | 0 | 0,55 / 0,80 | — | Calibrado midiendo (§3.8) |
 | `suelo` | noche `#173A31`, día `#6F9483` | 0 | 0,22 / 0,70 | — | De noche refleja: «esmalte mojado» |
@@ -539,7 +539,7 @@ Valores finales de la prueba (W = vatios de Blender; temperatura con `use_temper
 | | `rebote_nogal` | Área | 3600 K | 320 W | 3 m | 0,3 | Rebote cálido de la madera |
 | | `cenital_suave` | Área | 6500 K | 500 W | 4 m | 1,0 | Relleno desde arriba |
 | | Mundo | `studio.exr` × `#E6EFEA` | — | fuerza 0,55 | — | — | |
-| Apertura | `luz_dentro` | Área dentro de la caja | 2200 K | 0 → 55 W | 0,55 m | 1,0 | «Sale luz de sodio» al abrir |
+| Apertura | `luz_dentro` | Área dentro de la caja | Noche, 2200 K; día, 3400 K (S6; se decide al verla en pantalla) | Noche, 0 → 55 W; día, 0 → 45 W | 0,55 m | 1,0 | «Sale luz de sodio» al abrir |
 
 Exposición: héroe +0,25 de noche y −0,35 de día; frontal −0,2 y −0,45.
 
@@ -611,7 +611,8 @@ queda en 0,75–1 px: suficiente; más fino desaparece.
 | Zona | Noche | Día |
 |---|---|---|
 | Fondo, esquina superior izquierda | entre `#0F2621` y `#16332C` | entre `#C9D8D0` y `#D8E4DC` |
-| Esmalte, cara lateral en sombra | ≈ `#2A5349` | ≈ `#1C3121` |
+| Esmalte, cara lateral en sombra (solo en el héroe) | ≈ `#2A5349` | ≈ `#1C3121` |
+| Esmalte, panel de la puerta en la vista frontal (`[445, 415, 470, 425]`): color medido, como vigía [medido en S6] | `#3F5739` | `#3A6C5E` |
 | Esfera del dial (marfil) | ≥ 85 % de luminancia de `#F1E8CF` | ≥ 90 % |
 
 - **Profundidad de color**: los maestros salen en PNG de 16 bits. Si alguna vez se exporta a 8 bits
@@ -649,15 +650,15 @@ motor = "eevee"                 # nunca se mezclan motores dentro de una receta
 vista = "agx"
 
 [[salida]]
-nombre = "comun_caja-fuerte_frontal"
+nombre = "comun_caja-fuerte-frontal"
 camara = "cam_frontal"
 modos = ["noche", "dia"]
 resolucion_2x = [960, 1200]
 muestras = 64
-transparente = true
+transparente = true             # la colección `escenario` se excluye sola
 ocultar = ["caja/puerta/dial"]
 anclajes = ["dial"]
-control_color = [{ zona = [445, 415, 470, 425], noche = "#2A5349", dia = "#1C3121", tolerancia_de = 6 }]
+control_color = [{ zona = [445, 415, 470, 425], noche = "#3F5739", dia = "#3A6C5E", tolerancia_de = 6 }]
 
 [[salida]]
 nombre = "comun_caja-fuerte_apertura"
@@ -674,7 +675,7 @@ Integración con `cargo xtask arte` (arquitectura §3.3):
 | Orden | Qué hace |
 |---|---|
 | `cargo xtask arte render [--receta x] [--modo noche]` | Lanza Blender por receta. Guarda en `arte/.cache/renders.json` el *hash* de (`.blend` + receta + versión de los scripts + versión de Blender) y **salta lo que no ha cambiado** |
-| `cargo xtask arte convertir` | Maestros → AVIF/WebP 1x y 2x, nombres con *hash*, `manifiesto.json` |
+| `cargo xtask arte convertir` | Maestros → AVIF/WebP 1x y 2x, nombres con *hash*, `manifiesto.json`. No vuelve a escribir lo que viene de un maestro sin cambios: un render no se repite al byte, y cada vuelta metería unos 4,4 MB en Git [medido en S6] |
 | `cargo xtask arte svg` | SVGO + comprobaciones de los SVG (§4.9) |
 | `cargo xtask arte audio` | Normaliza, codifica y arma los *sprites* de audio (§5.8) |
 | `cargo xtask arte comprobar` | Nombres, pares AVIF/WebP, dimensiones, créditos, presupuesto |
@@ -723,7 +724,7 @@ renderizar dos veces y siempre idéntico en composición).
 | Caso | Herramienta y ajustes | Por qué |
 |---|---|---|
 | Opaco (portada, fondos, ciudad) | `ffmpeg -i maestro16.png -c:v libaom-av1 -still-picture 1 -pix_fmt yuv420p10le -crf 30 -cpu-used 4 salida.avif` | 10 bits: sin bandas (§3.8). [medido] |
-| Con alfa (capas, apertura) | Pillow con AVIF (probado con 13.0.0; versión mínima sin verificar): `im.save(..., "AVIF", quality=62, speed=4)` (fijos) o `quality=55, speed=6` (secuencias) | Pillow maneja el alfa sin pasos extra; en objetos las bandas no se notan |
+| Con alfa (capas, apertura) | Pillow con AVIF (probado con 13.0.0; versión mínima sin verificar): `im.save(..., "AVIF", quality=62, speed=4)` (fijos) o `quality=55, speed=4` (secuencias; con `speed=6` la apertura con la curva exacta pesaba 506 y 523 KB [medido en S6]) | Pillow maneja el alfa sin pasos extra; en objetos las bandas no se notan |
 | Respaldo | Pillow: `WEBP`, `quality=82, method=6, alpha_quality=90` | Compatible con todo lo que no lea AVIF |
 | Iconos de la aplicación | Inkscape: `inkscape icono.svg --export-type=png --export-width=512` | 0,7–0,9 s por exportación [medido] |
 | Directo desde Blender | Blender 5.2 escribe AVIF y WebP (`file_format = "AVIF"`) [medido en la API] | No se usa: menos control de calidad y escala; queda como atajo para pruebas |
@@ -788,10 +789,14 @@ WebP 1x 64 ms. En un móvil medio hay que suponer de 3 a 5 veces más [sin verif
 
 - Funciona igual en Chromium, Firefox, WebKit y WebView2, con alfa, sin dos codificaciones.
 - Da control total: «Saltar la animación» pinta el fotograma 24 al momento; «Reducidas» pinta el 24
-  con un fundido de 200 ms; «Mínimas» pinta el 24 sin más; la versión corta es 1 a 5.
+  con un fundido de 200 ms; «Mínimas» pinta el 24 sin más; la versión corta es 1 a 5 hasta
+  que esté su secuencia propia [usuario rev. 1.7].
 - Se sincroniza con el sonido de la bisagra usando el reloj del `AudioContext`.
-- El coste (493 KB a 2x) es **una vez por tipo de caja y modo**, con caché de un año, y se descarga
-  mientras el jugador resuelve la caja.
+- El coste (458 KB de noche y 456 de día, a 2x [medido en S6]) es **una vez por tipo de caja y modo**,
+  con caché de un año, y se descarga mientras el jugador resuelve la caja. Se mide en AVIF: el respaldo
+  WebP pesa 775 y 874 KB a 2x.
+- Los 24 se piden a la vez y cada uno se decodifica al llegar; el 01 se pinta una vez en el lienzo
+  oculto para calentarlo, y la luz de sodio va en su capa (`will-change: opacity`) [medido en S6].
 - **Plan B** si la memoria da problemas en móviles: servir 1x (226 KB, 26 MiB decodificada) o
   decodificar en anillo (6 fotogramas por delante, 26 MiB a 2x).
 - **Descartado**: la hoja de sprites a 2x (105 MiB y 27,6 Mpx), la AVIF animada (sin control) y el
@@ -1476,7 +1481,8 @@ El `! Cache-Control` es necesario: en Workers, si dos reglas aplican la misma ca
 quitar la cabecera antes de volver a ponerla [verificado en la documentación de Cloudflare]. Sin
 `_headers`, Workers sirve `public, max-age=0, must-revalidate` con ETag.
 
-**Service worker** (el de SvelteKit, `$service-worker`; sin Workbox):
+**Service worker** (el de SvelteKit 3, en `src/service-worker/index.ts`, con `$app/manifest`, `$app/env` y
+`$app/service-worker`; sin Workbox) [verificado en S7]. Apagado hasta H2 con `VITE_SERVICE_WORKER`:
 
 | Recurso | Estrategia | Caché |
 |---|---|---|
@@ -1496,7 +1502,7 @@ Pide `navigator.storage.persist()` (arquitectura R10).
 |---|---|---|
 | Memoria de imágenes decodificadas | ≤ 150 MiB en el pico de la apertura a 2x; ≤ 60 MiB fuera de ella | Liberar `ImageBitmap` con `close()`; 1x en equipos de poca memoria |
 | Memoria de audio decodificado | ≤ 40 MB por lugar | Capas mono; bucles de ≤ 40 s; música simple si `deviceMemory ≤ 2` |
-| Decodificación de la apertura | Terminada antes de 1300 ms tras «Girar la manivela» | Empieza al entrar en la caja; medido 156 ms a 2x en escritorio |
+| Decodificación de la apertura | Terminada antes de 1300 ms tras «Girar la manivela» | Empieza al entrar en la caja; de 78 a 307 ms a 2x en escritorio [medido en S6] |
 | Animación | 60 fps en un portátil modesto | Solo `transform` y `opacity` (arquitectura R14); el lienzo de la apertura no se escala con CSS |
 | Desenfoque de los fondos del plan del Jefe | Sin `filter: blur()` sobre imágenes grandes | Desenfoque horneado en el render |
 
@@ -1638,7 +1644,7 @@ gantt
 | AR5 | Los renders cambian de aspecto al actualizar Blender (5.2 → 5.3 o 6.0) | Media | Medio | Versión fijada en las recetas y en el manifiesto; `Material.use_nodes` ya avisa de su retirada en 6.0; comparativa de parches de color en `comprobar` |
 | AR6 | Un sonido de Freesound cambia de licencia o desaparece | Baja | Medio | Fecha de consulta en `CREDITOS.toml`; copia local del maestro en LFS; preferir grabación propia |
 | AR7 | El dial SVG no casa con el render (tinte, posición) | Media | Bajo | Anclajes calculados por script; tinte de luz por modo; prueba visual en CI con capturas de Playwright |
-| AR8 | Git LFS: cuotas de almacenamiento o ancho de banda | Media | Medio | Maestros fuera del repositorio (se regeneran); solo `.blend` y WAV fuente en LFS [sin verificar las cuotas actuales de GitHub] |
+| AR8 | Git LFS: cuotas de almacenamiento o ancho de banda | Baja | Medio | Maestros fuera del repositorio (se regeneran). Hoy no se usa LFS: los `.blend` pesan 105 y 323 KB [medido en S6]. Se activa si uno pasa de unos 5 MB, y con los WAV fuente |
 | AR9 | El instalador de escritorio supera su presupuesto | Baja | Bajo | El canon lo fija en ≤ 60 MB, con ≤ 32 MB de recursos (K71); hoy se estiman ≈ 27 MB. Si los recursos pasan de 32 MB, se baja la tasa del audio de escritorio (§6.5) |
 | AR10 | Banda en los degradados de noche | Media | Bajo | AVIF de 10 bits desde maestros de 16 bits; tramado si se exporta a 8 |
 
@@ -1680,14 +1686,15 @@ creativa, que se ajustan a ellas.
 6. **Música**: componer en casa (con VCSL y Salamander) o encargar; y quién toca el bandoneón.
    Decisión [usuario U09], prevista para el 15-02-2027 (canon K90).
 7. **Pruebas en Safari real** (Mac o iPhone): decodificación de Opus/WebM, AVIF de 10 bits y AVIF
-   con alfa, memoria de la apertura a 2x. Encaja en el spike S7.
+   con alfa, memoria de la apertura a 2x. S7 lo dejó preparado; sigue pendiente.
 8. **Medir en un móvil medio** la decodificación de la apertura y la memoria de las capas de música.
 9. **Fuentes autoalojadas** (Besley para la placa y los números del dial también en los renders):
-   copiar los TTF OFL a `arte/fuentes/` para que el script no dependa de las fuentes del sistema.
+   copiar los TTF OFL a `arte/fuentes/` para que el script no dependa de las fuentes del sistema. No se
+   versionan: el guion de fuentes los descarga, por SHA-256, a `target/fuentes/origen/` [S11].
 10. **Verificar** las cuotas actuales de Git LFS en GitHub, la lista de instrumentos de VSCO 2 CE y
     las licencias de Surge XT, LMMS y Audacity.
-11. **Curva de la apertura**: implementar `cubic-bezier(0.5, 0, 0.1, 1)` exacta en el script (la
-    prueba usa una aproximación) para que el movimiento 3D case con el de la interfaz.
+11. **Curva de la apertura**: `cubic-bezier(0.5, 0, 0.1, 1)` exacta en el script, para que el movimiento
+    3D case con el de la interfaz. **Hecha en S6.**
 12. **Arte de la primera pantalla jugable**: el canon le da ≤ 60 KB dentro de los 490 KB (K99), con
     la portada, el logo, los iconos, el dial y la taquilla de la estación. La portada ART-T01 a 2x
     tiene un presupuesto propio de ≤ 110 KB (§2.8; el héroe de prueba, de 1600×1000, midió 34 KB a 2x

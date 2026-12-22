@@ -16,7 +16,10 @@ Marcas que usa el capítulo:
 - **[canon]**: decisión que tomó el canon para cerrar un conflicto entre secciones.
 - **[ficha nueva]**: pantalla que el canon añadió (P33 a P36 y P08.17 a P08.19) y que la sección de
   UX no tenía; su ficha se redacta aquí por primera vez a partir de la sección de sistemas.
-- **[usuario Uxx]**: depende de una decisión pendiente del usuario (apartado f del canon).
+- **[usuario Uxx]**: decisión del usuario (apartado f del canon y 7.12). U01 a U06 ya están tomadas
+  (16-12-2026) y la marca dice dónde se aplican; las demás siguen pendientes.
+- **[propuesta]** y **[nuevo]**: lo añade este capítulo para cerrar un hueco (por ejemplo, las
+  pantallas de los datos de uso [usuario U04]); conviene confirmarlo.
 - **[sin verificar]**: hay que comprobarlo en los *spikes* (pruebas técnicas cortas) antes de
   construirlo.
 
@@ -90,11 +93,16 @@ resto del capítulo:
 | Estadísticas | **expediente** | (ninguno) |
 | Apuntes y glosario | **cuaderno** | «Abrir el cuaderno» |
 | Escribir y compilar código (escritorio) | **taller** | «Compilar y probar», «Preparar el taller» |
+| Datos que se comparten, solo si quieres [usuario U04] | **datos de uso**; cada cosa enviada es un **hecho** (P38) | «Compartir datos de uso», «Ahora no», «Borrar lo enviado» |
+| El juego de terminal original, en línea [usuario U05] | **modo clásico (terminal)**, en `revientacajas-terminal.joseardiles.online` | «Jugar al modo clásico (terminal)» |
 
 **Verbos prohibidos en cualquier botón:** Enviar, Aceptar, OK, Continuar, Más información,
-Reintentar, Skip, Submit y Abrir a secas. **Ningún botón lleva flechas tipográficas.** Los botones
-que vuelven atrás siempre dicen adónde: «Volver al plano», «Volver a la portada», «Volver a
-Ajustes».
+Reintentar, Skip, Submit y Abrir a secas; en la pregunta de los datos de uso, tampoco «Aceptar
+todo» ni «Rechazar» [usuario U04]. **Ningún botón lleva flechas tipográficas.** Los botones que
+vuelven atrás siempre dicen adónde: «Volver al plano», «Volver a la portada», «Volver a Ajustes».
+**Palabras que no salen en pantalla:** «telemetría», «analítica», «rastreo» ni *tracking* (se dice
+«datos de uso») [usuario U04]; «beta» ni «alfa» para nombrar una versión publicada (se dice
+«Versión temprana 0.1») ni «próximamente» con fecha [usuario U05].
 
 [Detalle: decisiones y vocabulario de UX](plan/secciones/ux-pantallas-y-componentes.md#0-resumen-de-decisiones-de-ux)
 y [verbos canónicos](plan/canon.md#b9-verbos-de-los-botones).
@@ -172,6 +180,8 @@ flowchart TD
     CRE["/creditos"]
     TAL["/taller (solo escritorio)"]
     ESC["/escritorio (solo web)"]
+    PRIV["/privacidad<br/>Privacidad"]
+    ENVI["/ajustes/datos/enviados<br/>Lo que se ha enviado"]
   end
   POR --> PAR
   POR --> BIE --> FDI
@@ -199,6 +209,9 @@ flowchart TD
   POR --> CRE
   POR -.-> TAL
   POR -.-> ESC
+  AJU --> ENVI
+  AJU --> PRIV
+  PLANO -.-> PRIV
 ```
 
 ### 4.2.3 Catálogo de pantallas y rutas
@@ -237,7 +250,7 @@ cambia y se anuncia al lector de pantalla.
 | P21 | El carrito del Tuerto (pistas) | Panel de P08 | 4.6.6 |
 | P22 | Ajustes | `/ajustes/[seccion]` | 4.11.1 |
 | P23 | Pausa | Diálogo | 4.4.5 |
-| P24 | Créditos | `/creditos` | 4.11.3 |
+| P24 | Créditos (con el apartado «Esta versión» hasta la 1.0 [usuario U05]) | `/creditos`, `/creditos#esta-version` | 4.11.3 |
 | P25 | Taller (solo escritorio), con «Preparar el taller» | `/taller`, `/taller/preparar`, `/taller/etapa/[n]` | 4.10.5 |
 | P26 | Exportar e importar progreso | Diálogo | 4.11.2 |
 | P27 | Diálogos de confirmación | Diálogo | 4.11.5 |
@@ -250,7 +263,13 @@ cambia y se anuncia al lector de pantalla.
 | P34 | El mercado del Tuerto (cosméticos) [ficha nueva] | `/mercado` | 4.10.2 |
 | P35 | La trastienda [ficha nueva] | `/trastienda` | 4.10.1 |
 | P36 | La máquina del Tuerto (modo clásico) [ficha nueva] | `/clasico` | 4.10.3 |
-| Desarrollo | Galería de componentes y retos de desarrollo | `/dev/galeria`, `/dev/reto/[id]` | 4.12.1 |
+| P37 | Privacidad [nuevo, usuario U04] | `/privacidad` | 4.11.8 |
+| P38 | Lo que se ha enviado [nuevo, usuario U04] | `/ajustes/datos/enviados` | 4.11.8 |
+| Desarrollo | Galería de componentes y retos de desarrollo (solo en la compilación de desarrollo; en el dominio principal llevan a P28-13) | `/dev/galeria`, `/dev/reto/[id]` | 4.12.1 |
+
+**Ruta reservada** [usuario U04]: `/datos/` es del Worker de los datos de uso (6.11.6). Ninguna
+pantalla puede usarla y el *service worker* no la intercepta. La pregunta de los datos de uso, su
+ajuste y P38 solo entran en la compilación si trae la opción (4.11.8).
 
 Rutas que **dejan de existir** [canon K27]: `/ciudad`, `/nivel/...`, `/archivo`,
 `/expediente/llavero` y `/final`. Si alguien abre una rueda bloqueada por un enlace directo, el juego
@@ -277,7 +296,8 @@ Escape cierra **solo la capa de arriba**. Nunca saca de una pantalla de golpe.
   botón que dice adónde vuelve («Volver al plano», «Volver a la portada») y el nombre de la pantalla
   en su placa.
 - **La ayuda, siempre en el mismo sitio** (WCAG 3.2.6): «Pedir pista al Tuerto» siempre abajo, junto
-  al botón principal de la cerradura; «Cuaderno» siempre arriba a la derecha; «Atajos de teclado»
+  al botón principal de la cerradura, desde la parada 1 (en el prólogo, el mismo botón dice «Pedir
+  pista al Jefe»: ver la presentación de la cerradura en 4.6.1); «Cuaderno» siempre arriba a la derecha; «Atajos de teclado»
   siempre en la pausa y con la tecla `?`.
 - **Botón atrás** del navegador, del ratón o de Android: equivale a cerrar la capa de arriba o a
   «Volver». En la cerradura, con una combinación elegida y sin probar, pregunta antes (P27-2).
@@ -339,16 +359,22 @@ flowchart TD
   D -->|"Subir al tren"| E["P04 Escena: llegada en el tren nocturno<br/>al andén de la Estación del Norte (saltable)"]
   E --> F["El plan del Jefe del prólogo<br/>con micro-preguntas"]
   F --> G["Primera caja: la taquilla de la estación<br/>(el juego clásico, sin Rust)<br/>Ferro señala el dial una sola vez"]
-  G --> H["Dos huchas de 4 ruedas<br/>y la caja del distrito J00"]
-  H --> I["Girar la manivela: primera apertura"]
+  G --> I["Primera apertura, corta: la taquilla<br/>es la caja 1 de 4 del prólogo (K103)"]
   I --> J["Insignia «Primer clac»<br/>En la web se pide al navegador<br/>que guarde la partida de forma permanente"]
-  J --> K["P05 Plano: Ferro señala la Línea 1<br/>«Empezar el Barrio de los Casilleros»"]
+  J --> H["Dos huchas de 4 ruedas (cajas 2 y 3)<br/>y la caja del distrito J00 (caja 4)"]
+  H --> H2["Girar la manivela: apertura completa de J00<br/>y el carné de la banda"]
+  H2 --> K["P05 Plano: Ferro señala la Línea 1<br/>«Empezar el Barrio de los Casilleros»"]
+  K --> L["P05: la pregunta de los datos de uso, una vez,<br/>con «Ahora no» igual de visible<br/>(solo si la compilación la trae)"]
 ```
 
 Reglas del primer contacto:
 
 - **Nada antes de jugar** salvo una pantalla opcional en la que todo ya está elegido. Ni registro, ni
   correo, ni condiciones.
+- **La pregunta de los datos de uso** [usuario U04] llega **después** del prólogo, en el plano y una
+  sola vez por partida, tras el consejo de Ferro y nunca a la vez. No es un diálogo: es un panel que
+  no bloquea, con «Compartir datos de uso» y «Ahora no» del mismo peso, y mientras no se contesta
+  no se envía nada (4.11.8). Así se mantiene «Nada antes de jugar».
 - La petición de **almacenamiento permanente** del navegador llega **después** de la primera caja,
   cuando ya hay algo que perder. Si el navegador la niega, no se insiste: queda una línea en
   Ajustes, Tus datos.
@@ -366,7 +392,7 @@ flowchart TD
   B -- "varias" --> D["P01 Portada con la última partida usada<br/>y «Cambiar de partida»"]
   D -->|"Cambiar de partida"| E["P02 ¿Quién juega?"] --> C
   C --> F{"¿Hay llaves que piden repaso?"}
-  F -- "sí" --> G["Bajo «Seguir el golpe»:<br/>«3 llaves piden repaso. Unos 6 minutos.»<br/>[Repasar ahora]"]
+  F -- "sí" --> G["Bajo «Seguir el golpe»:<br/>«3 llaves piden repaso. Unos 4 minutos.»<br/>[Repasar ahora]"]
   F -- "no" --> H["Sin línea extra"]
   C --> I{"¿Más de 7 días sin jugar?"}
   I -- "sí" --> J["Reme: «Qué bien verte por aquí.<br/>Quitemos un poco de óxido.»<br/>Puesta al día: 5 ruedas sin alarmas, opcional"]
@@ -414,7 +440,7 @@ flowchart TD
   Q -- "sí y acierta" --> OK
   Q -- "sí y falla" --> OKD["Encaja con dudas<br/>mitad de botín, sin piloto"]
   B -- "casi<br/>(primer paso bien)" --> CA["Sin piloto<br/>«Casi. Has visto que no compila,<br/>pero el motivo es otro»"]
-  B -- "No lo sé todavía" --> NS["Sin piloto<br/>«Bien visto. Vamos a mirarlo juntos.»"]
+  B -- "No lo sé todavía" --> NS["Sin piloto<br/>«Mejor decirlo que adivinar. Vamos a mirarlo juntos.»"]
   B -- "fallo" --> S{"¿Llevaba puesto<br/>el silenciador?"}
   S -- "sí" --> SI["Sin piloto<br/>«El silenciador ha evitado la alarma.»"]
   S -- "no" --> AL["Piloto rojo late 2 veces<br/>Alarmas: 2 de 3"]
@@ -448,7 +474,7 @@ oficio, pestillos e insignias. La bolsa solo se reduce con la alarma general, un
 
 ```mermaid
 flowchart TD
-  A["Aviso en la portada o el plano:<br/>«3 llaves piden repaso. Unos 6 minutos.»"] -->|"Repasar ahora"| R
+  A["Aviso en la portada o el plano:<br/>«3 llaves piden repaso. Unos 4 minutos.»"] -->|"Repasar ahora"| R
   B["P16 Llavero<br/>filtro: piden repaso"] -->|"Repasar ahora"| R
   B -->|"una llave"| C["Detalle de la llave"] -->|"Repasar esta llave"| R
   P["P06 Ficha de distrito"] -->|"Repasar aquí"| R
@@ -496,6 +522,9 @@ flowchart TD
 | Ver una insignia | Aviso «Insignia conseguida: Manos limpias» [Ver insignia], o Portada, Pausa o Resumen de la caja, y después Insignias | El detalle dice la condición, dónde y cuándo se consiguió y su texto de ambiente; las bloqueadas, qué falta, con enlace al distrito |
 | Exportar progreso | Ajustes, Tus datos, «Exportar progreso» | Web: descarga; escritorio: diálogo de guardar. Archivo `revientacajas-gato-2026-12-16.json` y aviso con su nombre |
 | Importar progreso | Ajustes, Tus datos, o ¿Quién juega?, «Importar progreso» | El núcleo valida el archivo, se ve un resumen (alias, distritos, insignias, llaves, fecha) y se elige «Importar como partida nueva» o «Sustituir la partida actual» (con confirmación) |
+| Compartir datos de uso o no [usuario U04] | La pregunta en P05 tras el prólogo, o Ajustes, Tus datos, «Compartir datos de uso» | Apagado por defecto. Encenderlo desde Ajustes sin haber visto la pregunta abre la misma pregunta en un diálogo; apagarlo no pide confirmación y borra al momento lo pendiente de enviar (4.11.8) |
+| Ver y descargar lo enviado [usuario U04] | Ajustes, Tus datos, «Ver lo que se ha enviado» (P38) | Cada sesión enviada, con sus hechos en frases y «Ver el texto tal cual»; «Descargar lo enviado» guarda los lotes tal cual salieron |
+| Borrar lo enviado [usuario U04] | P38, «Borrar lo enviado» | Confirmación P27-11; sin conexión, P28-15. Aviso al terminar: «Borradas 12 sesiones del servidor.» |
 
 ```mermaid
 flowchart LR
@@ -531,35 +560,34 @@ esta noche: llaves que piden repaso y golpe del día, si los hay. 3) La puerta c
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                                                              Modo de color  [◐] [◷] [☾] [☀]     │
+│                                Modo de color  [Como el sistema] [Según la hora] [Noche] [Día]    │
 │  Revientacajas        (logo de rotulista,         ╭──── puerta de la cámara (render 3D) ──────╮ │
 │  el golpe del siglo    pan de oro)                │  ▮ ▮ ▮ ▮          pestillos         ▯ ▯ ▯  │ │
 │  ──────◆──────                                    │ ▮          ╭ FERRÁN Y CÍA. ╮           ▯ │ │
-│  ╭──────────────────────────────────╮             │ ▮                ╭───────╮              ▯ │ │
+│  ╭─ Esta noche ─────────────────────╮             │ ▮                ╭───────╮              ▯ │ │
 │  │ Seguir el golpe                  │◀── aguja ───┼──────────────────┤ dial  │              ▯ │ │
 │  │ El Puerto, caja fuerte 2 de 4    │             │ ▯                ╰───────╯              ▯ │ │
-│  ╰──────────────────────────────────╯             │ ▯                bocallave              ▯ │ │
-│    Repasar ahora                                  │  ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯   │ │
-│    3 llaves piden repaso. Unos 6 minutos.         ╰───────────────────────────────────────────╯ │
-│    Empezar el golpe del día                         4 de 15 pestillos retirados.                 │
-│    5 ruedas, unos 8 minutos                         Cada distrito que terminas retira uno.       │
-│                                                                                                  │
+│  │ Repasar ahora                    │             │ ▯                bocallave              ▯ │ │
+│  │ 3 llaves piden repaso.           │             │  ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯ ▯   │ │
+│  │ Unos 4 minutos.                  │             ╰───────────────────────────────────────────╯ │
+│  │ Empezar el golpe del día         │               4 de 15 pestillos retirados.                 │
+│  │ 5 ruedas, unos 8 minutos         │               Cada distrito que terminas retira uno.       │
+│  ╰──────────────────────────────────╯                                                            │
+│    Tu banda                                                                                      │
 │    Plano de Herrumbre                                                                            │
 │    Vas por la parada 5 de la Línea 1                                                             │
-│    Llavero                                                                                       │
-│    Insignias                                                                                     │
-│    9 de 116 en el estuche                                                                        │
-│    Cuaderno                                                                                      │
 │    Expediente                                                                                    │
+│      Llavero         Insignias: 9 de 116 en el estuche                                           │
+│    Cuaderno                                                                                      │
 │    La trastienda                                                                                 │
 │    Taller                                                                                        │
-│    Ajustes                                                                                       │
 │                                                                                                  │
+│    Ajustes                                                                                       │
 │    Cambiar de partida (ahora juega Gato)                                                         │
 │    Salir del juego                                                Créditos y licencias           │
 └──────────────────────────────────────────────────────────────────────────────────────────────────┘
   ▮ pestillo retirado: el cerradero abierto deja salir luz de sodio   ▯ pestillo echado (hierro)
-  [◐] como el sistema   [◷] según la hora   [☾] noche   [☀] día (cada tecla con su nombre accesible)
+  Cada tecla del modo de color lleva su texto; la activa, además, hundida y con su nombre accesible
 ```
 
 Rejilla: 5 columnas para el menú y 7 para la puerta, con márgenes de 48 px. La puerta mide hasta
@@ -569,37 +597,32 @@ Rejilla: 5 columnas para el menú y 7 para la puerta, con márgenes de 48 px. La
 
 ```
 ┌──────────────────────────────────────┐
-│ Revientacajas          [◐][◷][☾][☀]  │
+│ Revientacajas                        │
 │ el golpe del siglo                   │
-│ ╭──────────────────────────────────╮ │
-│ │ ▮ ▮ ▮ ▮ ▯ ▯ ▯ ▯   puerta          │ │
-│ │          ╭───────╮               │ │
-│ │         (   ●     )  dial        │ │
-│ │          ╰───┼───╯  aguja abajo  │ │
-│ │ ▯ ▯ ▯ ▯ ▯ ▯ ▯                    │ │
-│ ╰──────────────────────────────────╯ │
-│ 4 de 15 pestillos retirados          │
+│ Modo de color: como el sistema ▾     │
+│ ▮▮▮▮▯▯▯▯▯▯▯▯▯▯▯ 4 de 15 pestillos    │
+│ Esta noche                           │
 │ ╭──────────────────────────────────╮ │
 │ │ Seguir el golpe                  │ │
 │ │ El Puerto, caja fuerte 2 de 4    │ │
 │ ╰──────────────────────────────────╯ │
 │ Repasar ahora                        │
-│ 3 llaves piden repaso. Unos 6 min.   │
+│ 3 llaves piden repaso. Unos 4 min.   │
 │ Empezar el golpe del día             │
+│ Tu banda                             │
 │ Plano de Herrumbre                   │
-│ Llavero                              │
-│ Insignias                            │
+│ Expediente (llavero e insignias)     │
 │ Cuaderno                             │
-│ Expediente                           │
 │ La trastienda                        │
+│                                      │
 │ Ajustes                              │
 │ Cambiar de partida (ahora juega Gato)│
 │ Créditos y licencias                 │
 └──────────────────────────────────────┘
 ```
 
-En móvil la aguja apunta hacia abajo, hacia el menú, y gira según el elemento con foco o el último
-tocado.
+En móvil el menú va antes que la puerta, que se reduce a una franja con la tira de pestillos; el
+dial no aparece en la portada móvil. El modo de color es un desplegable que enseña siempre el valor activo.
 
 ![Portada de noche: la puerta de la cámara con sus pestillos, el dial apuntando a «Seguir el golpe» y el menú a la izquierda](plan/maquetas/capturas/portada-noche.png)
 
@@ -611,12 +634,19 @@ tocado.
 
 Las capturas son de la maqueta, anterior al canon: donde dicen «Repasar llaves», «9 de 33» y
 «Empezar una partida nueva», el juego dirá **«Repasar ahora»**, **«9 de 116»** y **«Cambiar de
-partida»** (canon e.6). La maqueta tampoco tiene aún la tecla «Según la hora» del selector.
+partida»** (canon e.6). La maqueta tampoco tiene aún la tecla «Según la hora» del selector, y solo
+probó 5 entradas del menú: se rehace con el menú agrupado y se captura también a 390 px (4.17).
 
 **Interacciones.**
 
-- El menú es una lista normal de enlaces y botones (`nav` con `aria-label="Menú principal"`). Al
-  mover el foco o el puntero, **el dial gira** hasta apuntar a esa opción: calcula el ángulo desde su
+- El menú no es una lista plana: tiene **dos bloques con subtítulo en minúscula de frase** («Esta
+  noche»: Seguir el golpe, Repasar ahora y Empezar el golpe del día; «Tu banda»: Plano de Herrumbre,
+  Expediente, con Llavero e Insignias como accesos directos a sus pestañas de P19, Cuaderno, La
+  trastienda y Taller) y **un pie** (Ajustes, Cambiar de partida, Créditos y licencias y Salir del
+  juego). Cada bloque es una lista dentro de `nav` con `aria-label="Menú principal"`, con su
+  subtítulo como encabezado. **El dial sigue solo a los dos bloques**, como mucho 8 posiciones; el pie
+  no lo mueve. Al mover el foco o el puntero por los bloques, **el dial gira** hasta apuntar a esa
+  opción: calcula el ángulo desde su
   centro hasta el punto más cercano de la opción y gira a saltos de trinquete (un diente por marca de
   la esfera, 150 ms por posición), con un tic por salto si los efectos suenan. El dial es
   `aria-hidden`: para el lector de pantalla solo existe el menú.
@@ -628,7 +658,8 @@ partida»** (canon e.6). La maqueta tampoco tiene aún la tecla «Según la hora
 - No hay animación de fondo: la lluvia y la ciudad **se oyen**, no se ven moverse. Nada se mueve si
   la persona no hace nada.
 - Huevo de pascua: llevar el dial al cero tres veces enseña el logo ASCII del juego de terminal
-  (insignia secreta «Vuelta al cero»).
+  (insignia secreta «Vuelta al cero»). El gesto vale con puntero, con el dedo y con teclado: tres
+  pulsaciones seguidas en la marca 0 de la esfera, o la tecla `0` tres veces con el foco en el menú.
 
 **Estados.**
 
@@ -642,16 +673,24 @@ partida»** (canon e.6). La maqueta tampoco tiene aún la tecla «Según la hora
 | Partida dañada | P28-4 antes de pintar el menú. |
 | Navegador sin WebAssembly | P28-1. |
 | Web en ventana privada | Línea discreta bajo el menú: «Tu navegador puede borrar esta partida al cerrar la ventana. Guarda una copia desde Ajustes.» |
-| Versión web | «Taller» pasa a «Versión de escritorio», con la línea «Para escribir y compilar código de verdad» (lleva a P33). «Salir del juego» no aparece. |
+| Versión web | «Taller» pasa a «Versión de escritorio», con la línea «Para escribir y compilar código de verdad» (lleva a P33). «Salir del juego» no aparece. En el pie, junto a «Créditos y licencias», el enlace «Jugar al modo clásico (terminal)» y, debajo, la línea «Se abre en otra pestaña.»: lleva a `https://revientacajas-terminal.joseardiles.online`, sale del juego y no mueve el dial, como el resto del pie [usuario U05]. |
+| Versión temprana (hasta la 1.0) [usuario U05] | Placa pequeña de latón bajo «el golpe del siglo», en la disposición de escritorio y en la de móvil: «Versión temprana 0.1», con el número de la versión publicada. Lleva a Créditos, apartado «Esta versión» (`/creditos#esta-version`); nombre accesible: «Versión temprana 0.1: qué incluye». Nunca «beta» ni «alfa», que en el plan son nombres de hitos, y nunca una fecha [canon K108]. |
+| Todo lo publicado está terminado [usuario U05] | Bajo «Seguir el golpe» (que lleva al plano): «Has terminado la primera noche. El tranvía seguirá en una próxima versión.» |
 
 **Movimiento reducido.** Reducidas: el dial salta a la posición sin girar y el cambio de modo dura
 120 ms. Mínimas: igual, sin sonido de trinquete y con cambio de modo instantáneo.
 
-**Textos.** «Seguir el golpe», «Empezar el golpe», «Repasar ahora», «Empezar el golpe del día»,
-«Plano de Herrumbre», «Llavero», «Insignias», «Cuaderno», «Expediente», «La trastienda», «Taller»,
-«Ajustes», «Cambiar de partida (ahora juega Gato)», «Salir del juego», «Créditos y licencias»,
-«4 de 15 pestillos retirados». Nombres accesibles del selector: «Modo de color: como el sistema»,
-«Modo de color: según la hora», «Modo de color: noche», «Modo de color: día».
+**Textos.** Subtítulos «Esta noche» y «Tu banda». «Seguir el golpe», «Empezar el golpe», «Repasar
+ahora», «Empezar el golpe del día», «Plano de Herrumbre», «Expediente», «Llavero», «Insignias»,
+«Cuaderno», «La trastienda», «Taller», «Ajustes», «Cambiar de partida (ahora juega Gato)», «Salir del
+juego», «Créditos y licencias», «4 de 15 pestillos retirados». Hasta la 1.0, «Versión temprana 0.1» y
+«Has terminado la primera noche. El tranvía seguirá en una próxima versión.»; en la web, «Jugar al
+modo clásico (terminal)» y «Se abre en otra pestaña.» [usuario U05]. El selector de
+escritorio son cuatro
+teclas con texto: «Como el sistema», «Según la hora», «Noche» y «Día»; sus nombres accesibles:
+«Modo de color: como el sistema», «Modo de color: según la hora», «Modo de color: noche», «Modo de
+color: día». Con un valor automático, la tecla activa añade el modo de ahora: «Como el sistema:
+ahora noche».
 
 [Detalle: P01 en UX](plan/secciones/ux-pantallas-y-componentes.md#p01-portada-la-puerta-y-el-dial)
 y [maqueta de la portada](plan/secciones/maquetas.md#3-portada-portadahtml).
@@ -728,9 +767,12 @@ y cómo lee mejor, en una sola pantalla opcional en la que **todo ya está relle
 │                                           │  ( ) Cardenillo               │                        │
 │  ¿Cómo te hablamos?                       ╰──────────────────────────────╯                        │
 │  (•) Sin género: «Te esperan en el Puerto»                                                        │
-│  ( ) En femenino: «Bienvenida, Gata»                                                              │
+│  ( ) En femenino: «Bienvenida, Gato»                                                              │
 │  ( ) En masculino: «Bienvenido, Gato»                                                             │
 │                                                                                                  │
+│  ¿Has programado alguna vez?   ( ) Nunca   ( ) Un poco   ( ) Sí                                   │
+│  Solo sirve para recomendarte una dificultad; no cambia nada por su cuenta.                       │
+│                                                                                                   │
 │  ¿Cómo de exigentes quieres las cerraduras?   Puedes cambiarlo cuando quieras sin perder nada.    │
 │  ( ) Aprendiz: pistas más baratas y alarmas que avisan sin costar nada.                           │
 │  (•) Oficial: el equilibrio con el que está pensado el juego.                                     │
@@ -739,7 +781,8 @@ y cómo lee mejor, en una sola pantalla opcional en la que **todo ya está relle
 │  ¿Cómo lees mejor?                                                                                │
 │  Tamaño del texto   ( Aa 100 % )  ( Aa 125 % )  ( Aa 150 % )     Hay más tamaños en Ajustes.      │
 │  Modo de color      (•) Como el sistema  ( ) Según la hora  ( ) Noche  ( ) Día                    │
-│  Animaciones        (•) Completas   ( ) Reducidas   ( ) Mínimas                                   │
+│  Animaciones        (•) Como el sistema  ( ) Completas  ( ) Reducidas  ( ) Mínimas                │
+│                     Completas, como tu sistema                                                    │
 │  ▸ Consejos si usas lector de pantalla                                                            │
 │                                                                                                  │
 │  [ Subir al tren ]                         ¿Ya tienes una partida guardada? Importar progreso     │
@@ -753,13 +796,22 @@ tapar el campo cuando sale el teclado).
 **Interacciones.** Cada ajuste de lectura se aplica **al momento en esta misma pantalla**. El alias
 admite tildes y `ñ`; se recorta a 20 caracteres con aviso en vivo («Quedan 3 letras»); el campo
 lleva `autocomplete="nickname"`. El trato cambia la concordancia de todos los textos que se refieren
-a la persona. Los pañuelos llevan siempre su nombre escrito: el color nunca va solo. Hay **4
+a la persona (títulos e insignias incluidos, 1.14.3), nunca el alias. «¿Has programado alguna vez?»
+(Nunca, Un poco, Sí; sin respuesta por defecto) solo recomienda: con «Nunca», una línea propone
+Aprendiz («Si es tu primera vez, Aprendiz te deja equivocarte sin coste»); con «Sí», propone la
+prueba de acceso de cada distrito. No cambia la dificultad por su cuenta. Los pañuelos llevan siempre su nombre escrito: el color nunca va solo. Hay **4
 pañuelos lisos gratis** [canon K12]; los demás se ganan con rangos o en el mercado.
 
 **Estados.** Alias vacío al pulsar «Subir al tren»: se usa «Gato» sin error, y el Jefe lo dice en la
-escena («Te llamaré Gato hasta que me digas otra cosa»). Si el sistema pide menos movimiento,
-«Reducidas» aparece elegida con la línea «Hemos elegido Reducidas porque tu sistema pide menos
-movimiento».
+escena («Te llamaré Gato hasta que me digas otra cosa»). «Animaciones» empieza en «Como el sistema»,
+que es el valor por defecto (3.12.5), y la línea de debajo dice qué significa ahora: «Completas,
+como tu sistema» o, si el sistema pide menos movimiento, «Reducidas, como tu sistema».
+
+**Lo que P03 no pregunta** [usuario U04]. Aquí no se pregunta por los datos de uso: antes de jugar,
+la persona todavía no sabe qué es una rueda y el consentimiento no sería informado. La pregunta llega
+en el plano, después del prólogo (4.3.1 y 4.11.8). La respuesta a «¿Has programado alguna vez?» no
+sale nunca del equipo, tampoco con los datos de uso encendidos: solo sirve para recomendar una
+dificultad, como promete la pantalla.
 
 [Detalle: P03 en UX](plan/secciones/ux-pantallas-y-componentes.md#p03-antes-de-subir-al-tren-solo-la-primera-vez).
 
@@ -805,15 +857,17 @@ con `Escape` en la cerradura cuando no hay nada abierto.
 ```
 ╭─ Pausa ──────────────────────────────────────────────────╮
 │ El Puerto. Caja fuerte 2 de 4. Rueda 3 de 5              │
-│ Tu progreso se guarda solo después de cada rueda.        │
+│ Tu progreso se guarda automáticamente al terminar cada   │
+│ rueda.                                                   │
 │ Guardado hace 3 segundos.                                │
 │                                                          │
 │ [ Seguir en la caja ]                                    │
 │                                                          │
 │ Ajustes rápidos                                          │
-│ Modo de color      [◐] [◷] [☾] [☀]                       │
+│ Modo de color      [ Como el sistema: ahora noche ▾ ]    │
 │ Tamaño del texto   ├────●──────┤ 110 %                   │
-│ Animaciones        ( Completas )(•Reducidas )( Mínimas ) │
+│ Animaciones        ( Como el sistema )( Completas )      │
+│                    (•Reducidas )( Mínimas )              │
 │ Volumen general    ├──────●────┤ 80 %                    │
 │ Subtítulos de sonido  [x] Sí                             │
 │ Todos los ajustes                                        │
@@ -828,8 +882,9 @@ con `Escape` en la cerradura cuando no hay nada abierto.
 
 Diálogo modal (`<dialog>`); el foco va a «Seguir en la caja» y `Escape` equivale a ese botón. La
 música baja 8 dB mientras está abierta. «Volver al plano» **no pide confirmación** (no se pierde
-nada); si hay una combinación elegida sin probar, la propia pausa avisa: «Tu combinación sin probar
-no se guarda». No existe «Guardar y volver al plano» [canon K55]. En móvil ocupa el ancho completo
+nada); si hay una combinación elegida sin probar, la propia pausa avisa en línea: «Tu combinación
+sin probar no se guarda». Es la única excepción a la regla de 1.14.11: fuera de la pausa, salir con
+una combinación sin probar abre el diálogo P27-2. No existe «Guardar y volver al plano» [canon K55]. En móvil ocupa el ancho completo
 menos 16 px y, si no cabe, pasa a hoja inferior con el título y los botones siempre visibles.
 
 [Detalle: P23 en UX](plan/secciones/ux-pantallas-y-componentes.md#p23-pausa).
@@ -842,8 +897,8 @@ menos 16 px y, si no cabe, pasa a hoja inferior con el título y los botones sie
 
 **Objetivo.** Ver dónde estás en el temario, qué se abre después y qué llaves piden repaso.
 
-**Contenido.** 1) La Línea 1 con sus 17 paradas en orden (prólogo, 15 distritos y el Banco
-Central): es una secuencia real, así que la numeración se queda. 2) La parada actual. 3) La ficha
+**Contenido.** 1) La Línea 1 con sus 16 paradas (0 a 15: el prólogo y los 15 distritos) y el Banco
+Central, 17 discos en orden: es una secuencia real, así que la numeración se queda. 2) La parada actual. 3) La ficha
 del distrito elegido (P06). 4) Llaves que piden repaso, por parada. 5) La tira de pestillos.
 
 **Escritorio, vista Plano.** Es la composición de la maqueta: el esquema de línea que va encima de
@@ -870,16 +925,22 @@ las puertas de un tranvía, en tres filas en zigzag.
   La vía recorrida es de latón y de 8 px; la que falta, de 4 px en el color del borde.
 ```
 
-**Los cuatro estados de una parada** (forma, no solo color):
+**Los seis estados de una parada** (forma, no solo color):
 
 | Estado | Disco | Anillo (una muesca por caja obligatoria; discontinua para la blindada) | Texto bajo el nombre |
 |---|---|---|---|
 | Completada | Esmalte con filo de latón y número | Todas las muescas de latón | «4 de 4 cajas»; si el pestillo está dorado, «pestillo dorado» |
 | En curso | Relleno de latón, número oscuro, cartel «Estás aquí» | Muescas abiertas de latón, el resto vacías | «Caja 2 de 4», en negrita |
 | Disponible | Esmalte con contorno sólido de tinta | Muescas vacías | «Sin empezar» |
+| Convalidada [usuario FP13] | Sin rellenar, como «Disponible», y un **sello propio** junto al disco: sello redondo con ✓, que se distingue por la forma y no solo por el color | Sus cajas reales: muescas de latón solo en las cajas abiertas (0 de 4 al convalidar) | «Convalidada. El pestillo pide su caja del distrito.» Nombre accesible: «Parada 5, El Puerto: convalidada con la prueba de acceso, 0 de 4 cajas.» Al abrir la caja del distrito pasa a «Completada» |
 | Cerrada | Contorno discontinuo, sin relleno | Muescas discontinuas | Solo la siguiente dice qué la abre («Se abre al terminar El Puerto»); las demás lo dicen solo al lector de pantalla, para no llenar el plano de texto repetido |
+| Sin servicio todavía [usuario U05] | Contorno discontinuo, como «Cerrada», y una **tablilla colgada con una raya**: la forma, no el color, lo distingue | Como «Cerrada» | Para las paradas cuyo distrito no está publicado en esta compilación (`publicado = false`, 7.8.1). Como en «Cerrada», solo la primera lleva texto visible: «Sin servicio todavía. El tranvía llegará hasta aquí en una próxima versión.»; las demás lo dicen al lector de pantalla: «Parada 3, Calle de los Oficios: sin servicio todavía.» [canon K109] |
 
 El Banco Central lleva una estrella en lugar de número y el texto «Se abre con los 15 pestillos».
+Mientras una versión no publique todos los distritos, sus paradas están «Sin servicio todavía» en
+lugar de «Se abre al terminar…», que prometería algo falso al terminar la última parada publicada:
+en la `v0.1` (H1), las paradas 3 a 15 [usuario U05]. El Banco Central conserva «Se abre con los 15
+pestillos». En cuanto una versión publica un distrito, su parada pasa a los estados de siempre.
 Tras el Casino Oriente se abren a la vez El Ayuntamiento y el Gran Hotel; tras Correos, los Gremios
 y La Maqueta: las dos dicen «Disponible» y una nota explica «Puedes elegir el orden».
 
@@ -887,7 +948,7 @@ y La Maqueta: las dos dicen «Disponible» y una nota explica «Puedes elegir el
 
 ```
 ┌──────────────────────────────────────┐
-│ [ Volver ]  Plano de Herrumbre       │
+│ [ Volver a la portada ]  Plano       │
 │ (•Plano )( Ciudad )   Monedas 340    │
 │ ▮▮▮▮▯▯▯▯▯▯▯▯▯▯▯  4 de 15 pestillos   │
 │ ◉ 0 Estación del Norte     prólogo   │
@@ -939,12 +1000,19 @@ se ofrece, pero no es la vista predeterminada.
 
 - La línea es una lista ordenada (`<ol>`); cada parada es un botón con nombre completo: «Parada 5,
   El Puerto: caja 2 de 4, estás aquí, 1 llave pide repaso».
+- La parada 0 dice «prólogo» en lugar de «N de 4», con el anillo de 4 muescas como las demás,
+  porque la taquilla de la estación cuenta como caja 1 (K103). Su nombre accesible: «Parada 0,
+  Estación del Norte, prólogo: 4 de 4 cajas» [usuario FP13].
 - Al entrar, el foco va a la parada actual y la lista se desplaza hasta ella.
 - Flechas para recorrer las paradas en el orden de la línea, `Intro` abre la ficha, `Inicio` va a la
   parada 0 y `Fin` al Banco, `V` alterna Plano y Ciudad.
 - Ir de una parada a otra suena a campana de tranvía; no hay ningún tranvía cruzando la pantalla.
 
-**Estados.** Solo el prólogo hecho: la parada 1 con anillo de latón y «Empieza aquí». Vista Ciudad
+**Estados.** Solo el prólogo hecho: la parada 1 con anillo de latón y «Empieza aquí». Primera
+visita tras el prólogo, si la compilación trae los datos de uso [usuario U04]: justo después del
+título del plano, el panel «¿Quieres compartir datos de uso?» (4.11.8), después del consejo de
+Ferro, sin mover el foco (que sigue yendo a la parada actual) y sin bloquear «Empezar el Barrio de
+los Casilleros». Vista Ciudad
 que no carga: se queda la vista Plano con el aviso «La vista Ciudad no se ha podido cargar. Puedes
 seguir con el plano.». Juego terminado: las 15 paradas con su pestillo y el Banco con la puerta
 abierta. Movimiento reducido: cambiar de vista es un fundido de 120 ms (Reducidas) o inmediato
@@ -1023,8 +1091,10 @@ abajo.
 | Nuevo | «Empezar El Puerto» (lleva al plan del Jefe) | «¿Ya sabes de esto? Haz la prueba de acceso»: «8 ruedas sin pistas ni alarmas. Con 7 aciertos, la parada queda convalidada y se abre la siguiente. El pestillo sigue pidiendo su caja del distrito.» |
 | Empezado | «Seguir en El Puerto» | Si hay llaves que piden repaso, «Repasar aquí». Si se saltó el plan: «El plan está aquí cuando lo quieras leer». |
 | Antes de la caja del distrito, con llaves flojas | «Empezar la caja del distrito» | Oferta de la **revisión del Jefe**: «El Jefe quiere repasar 2 llaves flojas antes del golpe: 4 ruedas sin alarmas.» [Hacer la revisión del Jefe]. Nunca bloquea. |
+| Convalidado con la prueba de acceso [usuario FP13] | «Empezar la caja del distrito» | «Convalidada. El pestillo pide su caja del distrito.» El avance enseña las cajas abiertas de verdad (0 de 4 al convalidar) y el sello de la convalidación. Al abrir la caja del distrito, el distrito pasa a «Terminado». |
 | Terminado | «Repetir una caja» (despliega la lista; botín al 25 %) | «Pestillo 5 retirado.» Si no está dorado: «Para dorarlo, pule las 9 llaves del distrito. Llevas 7.» Enlace «Ver su insignia». |
 | Bloqueado | Ninguno | «Se abre al terminar El Archivo Municipal» y [Ir a El Archivo Municipal]. Se puede leer qué se aprende. |
+| Sin servicio todavía [usuario U05] | Ninguno | «Sin servicio todavía. El tranvía llegará hasta aquí en una próxima versión. Mientras tanto, puedes leer qué se aprende en esta parada.» [Volver al plano]. Se puede leer qué se aprende; no hay botón de empezar [canon K109]. |
 
 **No hay rango por distrito** [canon K38]: su papel lo cumple el **pestillo dorado** (todas las
 llaves del distrito pulidas alguna vez).
@@ -1036,8 +1106,10 @@ llaves del distrito pulidas alguna vez).
 - «Examen de acceso» solo aparece si se ha ganado (más del 90 % al primer intento sin pistas en las
   dos primeras cajas) y explica antes de empezar: «5 ruedas difíciles. Si abres 4, pasas directo a
   la caja del distrito. Si no, sigues donde estabas: no pierdes nada.»
-- «Abrir la etapa 07 en el taller» solo en escritorio; en la web se sustituye por la orden para
-  copiar `cargo run --example etapa07_struct_caja`, con el botón «Copiar orden».
+- «Abrir la etapa 07 en el taller» solo en escritorio (la compila a WASM, sin necesitar nada más);
+  en la web se sustituye por la orden para copiar `cargo run --example etapa07_struct_caja`, con el
+  botón «Copiar orden» y la nota «Necesitas Rust instalado; en Windows, también las Build Tools de
+  Visual Studio», enlazada a la guía de instalación (2.11.1).
 - «Leer en el Libro» abre la traducción del Libro en otra pestaña, y su nombre accesible lo dice.
 - `Escape` cierra el panel y devuelve el foco a la parada.
 
@@ -1111,8 +1183,9 @@ código de las páginas anteriores (así se practica el recuerdo).
 
 **Última página.** «La regla: una llave, un dueño.» «Lo que vigilará el Escribano esta noche: que
 nadie use una llave que ya entregó.» «Leer más en el Libro: 4.1 ¿Qué es el ownership?» «Para verlo
-en un programa completo: `cargo run --example etapa07_struct_caja`» con «Copiar orden». Botón
-principal: [Empezar la primera caja].
+en un programa completo»: en escritorio, [Abrir la etapa en el taller]; en la web, la orden
+`cargo run --example etapa07_struct_caja` con «Copiar orden» y la nota de instalación de 2.11.1.
+Botón principal: [Empezar la primera caja].
 
 **Interacciones.** Avance solo manual. Los términos del glosario son botones de texto con subrayado
 de puntos que abren su etiqueta de equipaje. «Saltar el plan» lleva a la primera caja. Con el plan
@@ -1173,7 +1246,8 @@ Rust real, y la respuesta es una **combinación** que el mecanismo deja ver.
 
 ```
 ┌──────────────────────────────────────┐
-│ ╭ El Puerto ╮ 340  ● ○ ○  Cuaderno ☰ │
+│ ╭ El Puerto ╮          Cuaderno   ☰  │
+│ Bolsa 30  Monedas 340  Alarmas 1 de 3│
 │ Caja fuerte 2 de 4. Rueda 3 de 5     │
 │ ◉ ◉ ◍ ○ ○   2 de 5 alineadas         │
 │ (•Código )( Lámina )                 │
@@ -1201,7 +1275,23 @@ Rust real, y la respuesta es una **combinación** que el mecanismo deja ver.
 ```
 
 En móvil, «Pausa» es un botón de icono (☰) con nombre accesible, y «Pedir pista» abrevia «Pedir pista
-al Tuerto»: el nombre accesible empieza por el texto visible (WCAG 2.5.3).
+al Tuerto»: el nombre accesible empieza por el texto visible (WCAG 2.5.3). La bolsa, las monedas y
+las alarmas van en una segunda fila bajo la placa, con su palabra y en cifras tabulares (el texto
+definitivo es «Alarmas: 1 de 3»; el esquema lo abrevia por falta de sitio, y los tres pilotos se
+dibujan a su lado si caben). Sus nombres accesibles son siempre completos: «Bolsa: 30 monedas», «Monedero: 340
+monedas», «Alarmas: 1 de 3».
+
+**Presentación de la cerradura** [nuevo]. Quien nunca ha programado no recibe todo a la vez: cada
+parte de la cerradura aparece cuando hace falta y se explica en ese momento.
+
+| Momento | Qué se ve | Qué se explica y quién lo explica |
+|---|---|---|
+| La taquilla de la estación (prólogo) | El dial, las ruedas y, desde el primer momento, la placa con el contador de siempre: «Caja 1 de 4: La taquilla de la estación» (K103) [usuario FP13]. El lector de pantalla dice: «Caja 1 de 4: la taquilla de la estación. Juego clásico, todavía sin Rust.» | El Jefe: cómo se gira el dial y qué es una rueda alineada |
+| Primera hucha del prólogo | La placa sigue contando: «Hucha 2 de 4», después «Hucha 3 de 4» y, al final, «Caja del distrito 4 de 4: La prueba de la banda». Además, el código, la pregunta, las opciones, «Probar combinación» y «No lo sé todavía»; la bolsa en el HUD | El Jefe presenta «No lo sé todavía». Los pilotos aparecen apagados y se explican en el primer fallo, con una línea de la inspectora en el andén |
+| Pistas en el prólogo | «Pedir pista al Jefe», con las mismas tres pistas y el mismo coste | El Jefe: «Te ayudo, pero me quedo una parte» |
+| Parada 1 | El carrito del Tuerto llega con su escena y el botón pasa a «Pedir pista al Tuerto»; aparece el selector de seguridad (canon) | El Tuerto y Reme, en la escena de llegada al barrio |
+| Silenciador | La primera vez que se tienen 30 monedas, fuera de Aprendiz, y solo en ruedas que pueden encender piloto | El Tuerto lo ofrece en el carrito, una vez, y avisa de que se gasta al probar |
+| Caja del distrito, láminas con manivela y monedero | Cuando aparecen por primera vez | Una línea de quien corresponda, nunca un tutorial aparte |
 
 ![La cerradura de noche, antes de responder: código, lámina previa, opciones agrupadas, dial de dos sectores y ruedas](plan/maquetas/capturas/reto-pregunta-noche.png)
 
@@ -1228,11 +1318,11 @@ botón «No lo sé todavía» ni el selector de seguridad.
 | Dial | Eco del grupo de opciones: gira a la elegida. Se puede pulsar en sus marcas. Para el lector de pantalla está oculto: el grupo de opciones ya es el control. |
 | Ruedas | Progreso de la caja (4.12.3), con el texto «Ruedas alineadas: 2 de 5» y, si alguna vuelve, «La rueda 3 vuelve después de la rueda 5». |
 | Seguridad | «Lo sé», «Creo que sí», «Lo dudo» [canon K17]. Opcional, visible desde la parada 1; si no se marca, cuenta como «Creo que sí». No toca el botín. Se oculta en Ajustes, Juego, «Preguntar mi seguridad», y con lectura fácil. |
-| Probar combinación | Siempre habilitado. Sin opción elegida: mensaje junto al grupo, «Elige una opción antes de probar. Si no sabes por dónde empezar, pide una pista o pulsa "No lo sé todavía".», y el foco va al grupo. |
+| Probar combinación | Siempre habilitado. Sin opción elegida: mensaje junto al grupo, «Elige una opción antes de probar. Si no sabes por dónde empezar, pide una pista o pulsa “No lo sé todavía”.», y el foco va al grupo. |
 | No lo sé todavía | Siempre visible (tecla `N`). Abre la explicación completa sin encender piloto; la rueda vuelve después con otra variante, al 60 % de su botín. |
 | Pedir pista al Tuerto | Abre el carrito (P21) sin tapar el código. |
 | Señales de pista usada | Junto a la placa, el icono de cada pista usada en esta rueda con su texto: «Usaste el estetoscopio». |
-| Silenciador puesto | Icono junto a la placa y una línea bajo el botón principal: «Silenciador puesto: si esta combinación falla, no se enciende el piloto». |
+| Silenciador puesto | Icono junto a la placa y una línea bajo el botón principal: «Silenciador puesto: si esta combinación falla, no se enciende piloto. Se gasta al probar.» [usuario FP13] |
 
 ### 4.6.3 Estados de la pantalla
 
@@ -1242,11 +1332,11 @@ botón «No lo sé todavía» ni el selector de seguridad.
 | Combinación elegida sin probar | El dial apunta a ella. Salir de la pantalla pregunta antes (P27-2). |
 | Comprobando | El núcleo responde en milisegundos: en la web no hay estado intermedio visible. En el taller hay compilación real (4.6.4, T13). |
 | Pregunta del porqué | Tras un acierto, antes de que la rueda encaje, el Escribano pide la razón en la zona B: «Conforme. Dígame por qué.», con tres razones (la buena y dos ideas erróneas). Si falla la razón, la rueda **encaja con dudas**: se alinea, da la mitad de botín, sin piloto, y se explica la razón buena en una frase. |
-| «Primero, tu corazonada» | Si el núcleo detecta tanteo (4 fallos en 6 respuestas muy rápidas), Reme lo dice una vez por sesión («Para un momento. Probar al tuntún sale más caro que decir "No lo sé todavía", y no te deja nada. ¿Te enseño la lámina?») y, durante 3 ruedas, las opciones aparecen tras pulsar «Ya tengo una idea». Nunca hay esperas forzadas ni cuentas atrás. |
+| «Primero, tu corazonada» | Si el núcleo detecta tanteo (4 fallos en 6 respuestas muy rápidas), Reme lo dice una vez por sesión («Para un momento. Probar al tuntún sale más caro que decir “No lo sé todavía”, y no te deja nada. ¿Te enseño la lámina?») y, durante 3 ruedas, las opciones aparecen tras pulsar «Ya tengo una idea». Nunca hay esperas forzadas ni cuentas atrás. |
 | Resultado | P09 en la zona B; la zona C queda en solo lectura con la opción elegida marcada (✓ o ✕ con texto). |
 | Rueda ya alineada (al volver atrás) | Solo lectura, con «Ya alineaste esta rueda» y el resultado plegado. |
 | Error del núcleo | P28-5 en la zona B: «No se ha podido comprobar tu combinación», con la causa y «Volver a intentarlo». La combinación no se pierde. |
-| Reto que no existe en esta plataforma | T13 y T14 en la web: se juega su variante de montaje, con la línea «En la web este reto se hace montando piezas. Para escribirlo de verdad, usa la versión de escritorio.» |
+| Reto que no existe en esta plataforma | T13 desde la parada 5 y T14 en la web (T13 «con red» sí existe en la web, en las paradas 0 a 4): se juega su variante de montaje, con la línea «En la web este reto se hace montando piezas. Para escribirlo de verdad, usa la versión de escritorio.» |
 | Sugerencia de pausa | A los 60 minutos de juego (ajustable), una sola vez y sin bloquear, en un aviso breve: «Buen momento para descansar: todo queda guardado.» |
 
 **Movimiento reducido.** El dial salta sin girar (Reducidas y Mínimas). La rueda alineada aparece
@@ -1259,8 +1349,8 @@ en rojo con su texto en lugar de latir.
 
 ### 4.6.4 Variantes por tipo de reto
 
-Hay **14 tipos de reto**: del T01 al T12 en la web y en escritorio, y T13 y T14 solo en escritorio
-(necesitan compilar). Todos comparten la anatomía de 4.6.1; cambia la zona C (cómo se responde) y, a
+Hay **14 tipos de reto**: del T01 al T12 en la web y en escritorio, y T13 y T14 en escritorio
+(necesitan compilar); T13 tiene además la forma web «escribir con red» en las paradas 0 a 4. Todos comparten la anatomía de 4.6.1; cambia la zona C (cómo se responde) y, a
 veces, la zona A.
 
 | Tipo | Nombre | Qué cambia en la pantalla | Cómo se responde sin ratón | Qué enseña el resultado |
@@ -1277,7 +1367,7 @@ veces, la zona A.
 | T10 | Traza | Tabla en rejilla con el estado de cada variable tras cada línea: dueña, movida, prestada (`&`), prestada para cambiar (`&mut`), liberada. En móvil, una línea cada vez | Flechas por las celdas, `Intro` abre el desplegable | Puntuación por casilla (acierto limpio con el 90 % o más) y la lámina avanzando fila a fila |
 | T11 | Leer la ficha del Escribano [canon K19] | En B, el mensaje real de `rustc` en inglés (`lang="en"`) con sus partes seleccionables; preguntas en secuencia («¿En qué línea está el problema?») | `1` a `3`, o `Tab` por las partes del mensaje | La lectura guiada de ese mensaje |
 | T12 | Señalar en el código | Los números de línea (o fragmentos con contorno discontinuo) se vuelven botones de opción, o casillas si son varias líneas; el dial muestra números de línea | Flechas sobre las líneas | La lámina salta **exactamente** a la línea elegida |
-| T13 | Escribir código (escritorio) | Editor real (CodeMirror), encargo y casos de ejemplo; resultado de compilar en B | Teclado completo; `Ctrl` + `Intro` compila; `Escape` y después `Tab` sale del editor | Ficha del Escribano o panel de pruebas; al pasar todas, «Cómo lo hizo el Jefe» |
+| T13 | Escribir código (escritorio; «con red» también en la web, paradas 0 a 4) | Editor real (CodeMirror), encargo y casos de ejemplo; resultado de compilar en B. Con red: el mismo editor, sin pruebas; en B, «Tu programa coincide con uno de los aceptados» o el intento neutro con «Abrir en el Playground oficial» | Teclado completo; `Ctrl` + `Intro` compila; `Escape` y después `Tab` sale del editor | Ficha del Escribano o panel de pruebas; al pasar todas, «Cómo lo hizo el Jefe» |
 | T14 | Encargo del taller (escritorio) | Una etapa de `examples/` en una copia de trabajo, con terminal integrada de solo lectura | Botones «Abrir en mi editor», «Ejecutar la etapa», «Pasar las pruebas», «Restaurar el original» | «Resultado del encargo: ✓ Has conseguido el error E0384. Sabotaje controlado.» |
 
 **T03, ¿compila?, en detalle.** Es el corazón del juego y siempre se responde en dos pasos (canon
@@ -1368,7 +1458,7 @@ hubiera usado la chuleta.
  C. Ordena las líneas para que el programa imprima 2. Sobran 2 líneas.
 ```
 
-Cada movimiento se anuncia: «"intentos -= 1;" movida a la posición 3 de 5». En móvil, la bandeja va
+Cada movimiento se anuncia: «“intentos -= 1;” movida a la posición 3 de 5». En móvil, la bandeja va
 arriba y el programa debajo; tocar una línea de la bandeja la añade al final, y cada línea del
 programa tiene «Subir» y «Bajar» (iconos de 44 px con nombre). La sangría se coloca sola.
 
@@ -1406,9 +1496,9 @@ al 175 % o más, o en móvil, las filas se convierten en bloques apilados.
 | Escribiendo | Notas al margen y subrayados de una comprobación rápida de `rustc`, 800 ms después de dejar de teclear | «Nota al margen: la variable `x` no se usa. No impide abrir.» |
 | Compilando | Piloto ámbar, bucle del mecanismo del Escribano y botón para parar | «El Escribano está leyendo tu código...» |
 | No compila | Ficha del Escribano con el error real, enlazada a la línea; **sin piloto** (compilar y fallar es el oficio) | «No compila: artículo E0308. Esperaba un `u32` y la función devuelve `()`.» |
-| Compila, pruebas fallan | Panel del ensayo: lista de pruebas con nombre en español, ✓ o ✕, y el caso que falla | «2 de 4 pruebas pasan. Falla "bolsa vacía": esperaba 0 y devolvió 10.» |
+| Compila, pruebas fallan | Panel del ensayo: lista de pruebas con nombre en español, ✓ o ✕, y el caso que falla | «2 de 4 pruebas pasan. Falla “bolsa vacía”: esperaba 0 y devolvió 10.» |
 | Todo pasa | Rueda alineada y «Cómo lo hizo el Jefe» al lado | «Conforme. Doy fe.» |
-| Límites del arnés | El mensaje dice el límite real (20 s de compilación; el tiempo, la memoria y la salida de la ejecución se calibran en el spike S2) | «Tu programa llevaba demasiado tiempo ejecutándose y lo hemos parado. Suele pasar con un `loop` que nunca llega a `break`.» |
+| Límites del arnés | El mensaje dice el límite real (20 s de compilación; 1,8 s de reloj por prueba, 64 MB y 64 KB de salida al ejecutar [medido en S2]) | «Tu programa llevaba demasiado tiempo ejecutándose y lo hemos parado. Suele pasar con un `loop` que nunca llega a `break`.» |
 | Taller sin preparar | La zona A muestra el código y la B, «Preparar el taller» | Ver 4.10.5 |
 
 El número de compilaciones se cuenta en silencio para el expediente; no penaliza. En la web y en
@@ -1573,7 +1663,8 @@ blindada de El Puerto, en dificultad Oficial (20 monedas por rueda):
 │                                                          │
 │ Silenciador (en el bolsillo: 1 de 3)                     │
 │   Si esta combinación falla, no se enciende el piloto.   │
-│   La rueda volverá igual, con otro código.               │
+│   La rueda volverá igual, con otro código. Se gasta al   │
+│   probar, aciertes o falles.                             │
 │   [ Poner el silenciador ]                               │
 │   [ Comprar un silenciador por 30 ]                      │
 │                                                          │
@@ -1604,7 +1695,9 @@ visible y oscurecido detrás.
 - **Silenciador** [canon K30]: 30 monedas, hasta 3 en el bolsillo, se pone **antes** de probar. Si
   esa combinación falla, no se enciende piloto, pero la rueda vuelve con otra variante como en un
   fallo normal, su botín baja igual y, para el dominio, es un fallo. Solo protege la prima de la caja
-  y la bolsa. En Aprendiz no se ofrece (allí las alarmas no cuestan nada).
+  y la bolsa. **Se gasta al probar la combinación, acierte o falle**; con «No lo sé todavía» no se
+  gasta y sigue puesto, y un «casi» sí lo gasta [usuario FP13]. Solo se ofrece en ruedas que pueden
+  encender piloto, y en Aprendiz no se ofrece (allí las alarmas no cuestan nada).
 - **Estetoscopio gratis** tras 3 minutos sin responder (una vez por rueda): aviso no modal dentro de
   la zona C, sin sonido insistente: «¿Te ayudo a escuchar la cerradura? Esta vez no cuesta nada.»
   [Usar el estetoscopio gratis] [Ahora no]. No es un temporizador: ignorarlo no cambia nada.
@@ -1734,15 +1827,15 @@ En las capturas, el botón secundario tras fallar dice «Volver a intentarlo»; 
 | Variante | Veredicto | Línea bajo el veredicto | Botón principal |
 |---|---|---|---|
 | Acierto limpio | La rueda encaja | «+15 monedas a la bolsa» | Siguiente rueda |
-| Acierto con pistas | La rueda encaja | «+11 monedas a la bolsa: el Tuerto se quedó la cuarta parte. La próxima vez, prueba sin el estetoscopio.» | Siguiente rueda |
+| Acierto con pistas | La rueda encaja | «+11 monedas a la bolsa. El Tuerto se quedó 4 de las 15 (la cuarta parte).» Sin consejos sobre pedir ayuda: el lint de voz (A14) rechaza los textos que juzgan el uso de pistas | Siguiente rueda |
 | Encaja con dudas (falló la razón) | La rueda encaja con dudas | «La razón era otra: ...» y «+7 monedas a la bolsa (la mitad)» | Siguiente rueda |
 | Acierto en la última rueda | La rueda encaja | «Todas las ruedas están alineadas.» | **Girar la manivela** |
 | Fallo | Esta vez no | «Ha saltado la alarma. Alarmas: 1 de 3.» | Ver la lámina paso a paso |
-| Fallo habiendo marcado «Lo sé» | Esta vez no | Añade: «Marcaste "Lo sé" y no era así. Apúntalo: esto se recuerda muy bien después.» | Ver la lámina paso a paso |
+| Fallo habiendo marcado «Lo sé» | Esta vez no | Añade: «Marcaste “Lo sé” y no era así. Apúntalo: esto se recuerda muy bien después.» | Ver la lámina paso a paso |
 | Tercer piloto: alarma general | Esta vez no | «Alarma general. La bolsa se queda en 15 monedas (tenía 30). No volverá a caerse en esta caja.» Después, Reme: «¿Bajamos una marcha? El resto de la caja sin alarmas y con ruedas más guiadas.» [Bajar una marcha] [Seguir así] | Ver la lámina paso a paso |
 | Fallo con silenciador | Esta vez no | «El silenciador ha evitado la alarma.» La explicación es la completa, como en cualquier fallo | Ver la lámina paso a paso |
 | Casi | Casi | «Casi. Has visto que no compila, pero el motivo es otro: ...» Sin piloto | Ver la lámina paso a paso |
-| No lo sé todavía | Vamos a mirarlo | «Bien visto. Vamos a mirarlo juntos.» Sin piloto | Ver la lámina paso a paso |
+| No lo sé todavía | Vamos a mirarlo | «Mejor decirlo que adivinar. Vamos a mirarlo juntos.» Sin piloto («Bien visto» queda solo para los aciertos del Escribano) | Ver la lámina paso a paso |
 | Pánico (compila y se detiene) | Se detuvo al ejecutar | Parte de la inspectora (P11) | Ver la lámina paso a paso |
 | Segundo fallo seguido en el mismo concepto | Esta vez no | Además, Reme: «Mira, esto se ve mejor así.» (lámina con el código del reto, ejemplo resuelto y reto de completar, sin alarma) | Ver el refuerzo de Reme |
 | Fallo en la última rueda de la caja | Esta vez no | «Esta rueda vuelve ahora, con otro código.» | Ver la lámina paso a paso; el secundario es «Volver a intentarlo» |
@@ -1816,7 +1909,7 @@ fn main() {
 │  Cómo arreglarlo                                                                     │
 │  1 Presta en vez de entregar: fn guardar(_maletin: &str) y guardar(&botin).          │
 │    No cuesta nada: guardar solo mira la taquilla.                                    │
-│  2 Encarga un duplicado: guardar(botin.clone()), como propone el help:.              │
+│  2 Encarga una taquilla gemela: guardar(botin.clone()), como propone el help:.       │
 │    Funciona, pero abre otra taquilla con una copia de los datos.                     │
 │                                                                                      │
 │  ▾ El mensaje real de rustc, parte por parte          Notas en español  [x] Sí       │
@@ -1842,7 +1935,7 @@ que es la habilidad que se entrena; por eso se quedan):
 | 4 | `value moved here` | Aquí entregaste la llave. Los guiones marcan lo relacionado. |
 | 5 | `value borrowed here after move` | El choque: aquí miras la taquilla sin llave. Los `^^^` marcan el problema. |
 | 6 | `note: consider changing this parameter type ...` | El taller `guardar` se queda la llave. Si solo necesita mirar, que pida un pase de visita (`&str`). |
-| 7 | `help: consider cloning the value ...` | Encarga un duplicado con `.clone()`, si te vale el coste. Los `+++` son lo que se añade. |
+| 7 | `help: consider cloning the value ...` | Encarga una taquilla gemela con `.clone()` (otra taquilla con su propia llave), si te vale el coste. Los `+++` son lo que se añade. |
 
 **Plegado o desplegado** [canon K61]: el mensaje original va **plegado por defecto**, salvo en las
 **10 primeras fichas del juego**, que salen desplegadas y anotadas. Después decide el ajuste «Mensaje
@@ -2033,6 +2126,10 @@ cuando todas las ruedas están alineadas.
 | Completa | Caja del distrito y cámara del Banco Central | La puerta crece hasta ocupar la pantalla y sigue la secuencia completa | **2,6 s** [canon K59] |
 | Solo el resultado | Si se elige en Ajustes, Movimiento, «La apertura» | Sin animación | Al instante |
 
+La versión corta tendrá una **secuencia propia**, hecha a la medida de esos 800 ms [usuario rev. 1.7]. Hasta que
+esté, usa los fotogramas 1 a 5 de la completa, que apenas entreabren la puerta (unos 6,6°) [medido en
+S6] (5.7.4).
+
 **Guion de la apertura completa.**
 
 ```
@@ -2051,7 +2148,8 @@ cuando todas las ruedas están alineadas.
 
 La puerta y la luz son **3D pre-renderizado** (24 fotogramas sueltos por tipo de caja, de noche y de
 día); el dial y las ruedas son **SVG** encima, para que giren nítidos y respondan al instante. De
-noche la luz es de sodio; de día, el mismo fundido con la luz de una ventana, más neutra.
+noche la luz es de sodio (2200 K y 55 W); de día, el mismo fundido con la luz de una ventana, más
+neutra: 3400 K y 45 W en S6. La apruebas o la cambias cuando la veas en pantalla (7.13).
 
 **Interacciones.**
 
@@ -2084,9 +2182,9 @@ cuenta atrás.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ╭ Caja abierta ─────────────╮                                                                     │
-│ │ El Puerto. Caja fuerte 2  │                                                                     │
-│ ╰───────────────────────────╯                                                                     │
+│ ╭ Caja abierta ────────────────────────────────────────╮                                          │
+│ │ El Puerto. Caja fuerte 2 de 4: La aduana del muelle  │                                          │
+│ ╰──────────────────────────────────────────────────────╯                                          │
 │  Botín de la caja: 68 monedas de 94 posibles                                                     │
 │  ├███████████████████████████████████████▒▒▒▒░░┤                                                  │
 │   ruedas 62 de 75   alarmas −9   pistas −4   prima +6 (una alarma: +10 %)                         │
@@ -2101,6 +2199,7 @@ cuenta atrás.
 │  Insignia nueva   (insignia de hierro) Esta vez sí: alinea una rueda que habías fallado,          │
 │                   después de leer su ficha.                                                      │
 │                                                                                                  │
+│  Lo que te costó: mover un String. Lo repasarás mañana con otro código.                          │
 │  (bocadillo) Reme: «La rueda que volvió es la que más se te va a quedar. Palabra de telegrafista.»│
 │                                                                                                  │
 │  [ Siguiente caja ]   [ Volver al plano ]        Repasar las ruedas de esta caja                  │
@@ -2111,6 +2210,11 @@ Las cifras del ejemplo siguen la economía del canon (d.6 y d.7) y se recalibrar
 juego: 5 ruedas de caja fuerte a 15 monedas (75), una fallada que volvió al 40 % (6), una con
 estetoscopio al 75 % (11), prima del 10 % por una alarma, y 10 de oficio por rueda más 20 por abrir
 la caja.
+
+**La placa** dice el tipo de caja con su contador y, detrás, el nombre propio de la caja del campo
+`nombre` de `distrito.toml` («Caja fuerte 2 de 4: La aduana del muelle»); el título de la ventana
+usa la misma forma **[canon K92]**. Esta es la composición definitiva del resumen: el esquema de 3.2.2
+es una muestra de qué medidas nombra.
 
 **Interacciones.** La barra de botín muestra la composición (ganado, perdido por alarmas, perdido por
 pistas, prima), no solo el total. «Repasar las ruedas de esta caja» despliega la lista de ruedas con
@@ -2142,7 +2246,7 @@ muestra el valor final y la insignia aparece sin destello.
 │  Se abre: El Archivo Municipal (parada 6). Pases de visita y pases de obra.                       │
 │                                                                                                  │
 │  Para practicar fuera del juego                                                                  │
-│  Etapa 07 del repositorio: cargo run --example etapa07_struct_caja        [ Copiar orden ]       │
+│  Etapa 07 del repositorio                              [ Abrir la etapa en el taller ]           │
 │  Rustlings: ejercicios 06_move_semantics (en inglés)                                              │
 │  Libro: 4.1 ¿Qué es el ownership?                                                                 │
 │                                                                                                  │
@@ -2150,13 +2254,24 @@ muestra el valor final y la insignia aparece sin destello.
 └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
+En la web, en lugar de «Abrir la etapa en el taller», aparece la orden `cargo run --example
+etapa07_struct_caja` con «Copiar orden» y la nota «Necesitas Rust instalado; en Windows, también las
+Build Tools de Visual Studio», enlazada a la guía de instalación (2.11.1).
+
 El pestillo se retira con su clic metálico durante la apertura completa; aquí ya aparece retirado.
 En el último distrito, el botón principal pasa a «Ir al Banco Central». No hay «rango del distrito»
 [canon K38]; el pestillo dorado ocupa su lugar. El nombre de la insignia del distrito sale del
 catálogo de sistemas (§6.2).
 
+**Última parada publicada** [usuario U05]. En el distrito que cierra lo publicado (el Mercado de
+Pesos y Medidas en la `v0.1`), la línea «Se abre: …» y el botón «Ir a …» se sustituyen por: «Aquí
+termina la primera noche. La Línea 1 sigue hasta la Calle de los Oficios, pero el tranvía todavía no
+llega: llegará en una próxima versión.» Botón principal: [Volver al plano]. Se conserva el bloque
+«Para practicar fuera del juego». Sin fechas (7.2.6) [canon K109].
+
 ### 4.8.3 Resumen del repaso
 
+Es el estado final de P17 (identificador **P17.1**, ruta `/repaso/resumen`; se añade al canon b.8).
 Al terminar el trabajito de la noche (P17), un resumen sin apertura:
 
 ```
@@ -2231,7 +2346,7 @@ solo del color. **El óxido nunca baja nada**: ni la talla, ni monedas, ni ofici
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
 │ ╭ Llavero ╮                                                           [ Volver a la portada ]     │
 │ ╰─────────╯                                                                                       │
-│  21 llaves pulidas de 148. 3 piden repaso: unos 6 minutos.                [ Repasar ahora ]       │
+│  21 llaves pulidas de 148. 3 piden repaso: unos 4 minutos.                [ Repasar ahora ]       │
 │  Mostrar (•Todas )( Piden repaso )( Por pulir )( En bruto )                Ver como tabla         │
 │  ╭─ aro 1: Barrio de los Casilleros. 7 pulidas de 9 ─────────────╮ ╭─ Copy y clone ────────────╮ │
 │  │ (llave) let           (llave) mut          (llave) const      │ │ Parada 5, El Puerto       │ │
@@ -2263,8 +2378,8 @@ pantalla completa; «Repasar ahora», fijo abajo, si hay llaves que piden repaso
 `T` o «Ver como tabla» muestra concepto, parada, talla, óxido, próximo repaso y aciertos limpios por
 tipo de reto. «Repasar esta llave» lanza el repaso filtrado a esa llave.
 
-**Estados.** Vacío al empezar: «Todavía no tienes llaves. Cada concepto que practiques te dará una.
-La primera llega en la Estación del Norte.» [Ir a la Estación del Norte]. Sin llaves pendientes: «Todas
+**Estados.** Al empezar, las 148 llaves están en bruto: «Tus llaves están todavía en bruto. Cada
+concepto que practiques irá tallando la suya.» [Ir a la Estación del Norte]. Sin llaves pendientes: «Todas
 tus llaves brillan», sin botón de repaso. Todas pulidas: «Llavero completo». Las llaves **no se
 balancean nunca**; al pulir una, un único destello del metal (solo con animaciones completas).
 
@@ -2296,22 +2411,23 @@ llaman **insignias** y viven en el **estuche**, nunca «logros» ni «vitrina» 
 se ven **116 en escritorio y 109 en la web** (7 son solo de escritorio). Cada insignia es de un
 **metal**, que dice su papel: **hierro** (primeros pasos y hábitos comunes), **latón** (distritos y
 hábitos sostenidos), **plata** (maestría) y **pan de oro** (secretas y las dos del final). **Nunca se
-muestra un porcentaje de jugadores** que la tienen: no hay servidor ni telemetría, y un dato
-inventado sería mentir [canon K47]. La forma depende de la categoría: escudo (distritos), círculo
+muestra un porcentaje de jugadores** que la tienen: el juego no te compara con otras personas, y los
+datos de uso, que solo comparte quien quiere [usuario U04], no representan a todos; un porcentaje
+sacado de ellos engañaría [canon K47, K112]. La forma depende de la categoría: escudo (distritos), círculo
 (hábitos, maestría, perseverancia, exploración, curiosidad y coleccionismo) y rombo (secretas).
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
 │ ╭ Insignias ╮  9 de 116 en el estuche        Mostrar (•Todas )( Conseguidas )( Por conseguir )    │
-│ ╰───────────╯  Hierro 5   Latón 3   Plata 1   Pan de oro 0               [ Volver a la portada ]  │
+│ ╰───────────╯  ○ Hierro 5  ◎ Latón 3  ✺ Plata 1  ✪ Pan de oro 0          [ Volver a la portada ]  │
 │  ╭─ estuche de terciopelo verde (filete de pan de oro) ─────────────────╮ ╭─ Manos limpias ─────╮ │
-│  │ Aprendizaje: los distritos                                           │ │ (insignia grande)   │ │
+│  │ Del golpe                                                            │ │ (insignia grande)   │ │
 │  │  (escudo)Ya eres  (escudo)Lacre   (hueco)Ojo de    (hueco) ...       │ │ Plata. Maestría.    │ │
 │  │  de la banda      y bisagra       tasador                            │ │ Abre una caja sin   │ │
 │  │  latón            latón           por conseguir                      │ │ pedir ninguna pista.│ │
-│  │ Hábitos de quien aprende                                             │ │ Conseguida en El    │ │
-│  │  (círculo)Esta    (círculo)Un     (hueco)Todavía   ...               │ │ Puerto, el 14 de    │ │
-│  │  vez sí, hierro   informe, no...  por conseguir                      │ │ diciembre de 2026.  │ │
+│  │ De oficio                                                            │ │ Conseguida en El    │ │
+│  │  (círculo)Esta    (círculo)Una    (hueco)Todavía   ...               │ │ Puerto, el 14 de    │ │
+│  │  vez sí, hierro   ficha, no...    por conseguir                      │ │ diciembre de 2026.  │ │
 │  │ Maestría   ...    Perseverancia   ...                                │ │ «Ni estetoscopio ni │ │
 │  │ Secretos                                                             │ │ chuleta.»           │ │
 │  │  (rombo ?) Insignia secreta: sigue jugando                           │ │                     │ │
@@ -2364,7 +2480,7 @@ y nombres de distrito que el canon sustituye por los de sistemas (§6). El juego
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
 │ ╭ Tu expediente ╮  (•Resumen )( Llavero )( Insignias )( Diario )            [ Volver a la portada ]│
 │ ╰───────────────╯                                                                                 │
-│  Gato. «Amigo del Escribano»               Rango: Ganzúa fina                                     │
+│  Gato. «Con el favor del Escribano»               Rango: Ganzúa fina                              │
 │                                            Oficio 3150  ├██████▒▒▒▒▒▒▒▒┤  faltan 850 para         │
 │                                                         Oído de estetoscopio                      │
 │  Llaves pulidas        21 de 58 abiertas (148 en todo el juego)   ├██████▒▒▒▒▒▒▒▒▒▒┤              │
@@ -2463,7 +2579,7 @@ ven los trofeos y se entra a los modos que no son la historia.
 │  ( Mi aspecto )( El dial )( El estuche )( El Cuaderno )( Trofeos )                                │
 │   ╭ retrato ╮   Pañuelo   (•) Latón  ( ) Estampado de tranvías  ( ) Fileteado                     │
 │   │  ▒▒▒▒▒  │   Marco     ( ) Ninguno   (•) Latón cepillado                                       │
-│   │ ▒▒  ▒▒  │   Título    [ Amigo del Escribano ▾ ]                                               │
+│   │ ▒▒  ▒▒  │   Título    [ Con el favor del Escribano ▾ ]                                        │
 │   ╰─────────╯   Placa     [ Aprendiz de Ferrán y Cía. ▾ ]                                         │
 │                 Vista previa: noche    Ver de día                                                │
 │                                                                                                  │
@@ -2559,7 +2675,9 @@ mercado y la trastienda, desde la parada 0.
 (+3 intentos), 2 alarmas y te pillan (la policía se queda la mitad de las monedas de la máquina).
 **Dentro de la máquina**, «estetoscopio» y «silenciador» conservan su sentido original (canon b.7).
 Monedero y expediente propios, con los 4 rangos del juego original; **no da botín** al juego
-principal. Al lado, «El clásico en la terminal»: en la web, un enlace a la versión de terminal; en
+principal. Al lado, «El clásico en la terminal»: en la web, el enlace «Jugar al modo clásico
+(terminal)», que abre `https://revientacajas-terminal.joseardiles.online` en otra pestaña [usuario
+U05]; en
 escritorio, un panel con la orden `cargo run` para la carpeta del repositorio y «Copiar orden».
 La primera caja del prólogo, la **taquilla de la estación**, usa esta misma interfaz.
 
@@ -2628,7 +2746,8 @@ editor de práctica sin reto. Por etapa: «Ejecutar la etapa», «Pasar las prue
 «Abrir en mi editor» y «Restaurar el original» (con confirmación). La terminal integrada es de solo
 lectura y anuncia solo el resumen al terminar («La etapa terminó sin errores» o «La etapa no
 compila: 1 error»), no cada línea. **Indicador en el HUD:** piloto verde circular «Taller listo»,
-rombo ámbar «Compilando» y octógono rojo «Taller sin preparar».
+piloto ámbar con reloj «Compilando» (un estado ocupado, no un aviso) y octógono rojo «Taller sin
+preparar».
 
 [Detalle: P25 en UX](plan/secciones/ux-pantallas-y-componentes.md#p25-taller-solo-escritorio).
 
@@ -2666,7 +2785,8 @@ datos, Taller (solo escritorio) e Información.
 └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Qué hay en cada sección** (valores por defecto en negrita; lista completa en el canon, d.14):
+**Qué hay en cada sección** (valores por defecto en negrita; el catálogo completo, con cada valor, su efecto y dónde se
+guarda, está en [3.12](#312-catálogo-completo-de-ajustes); la lista canónica, en el canon, d.14):
 
 | Sección | Ajustes |
 |---|---|
@@ -2677,12 +2797,21 @@ datos, Taller (solo escritorio) e Información.
 | Juego | Dificultad (Aprendiz, **Oficial**, Maestro); ajustar las cerraduras a mi ritmo (**Sí**); ofrecer pista (según la dificultad); preguntas del porqué (**Automáticas**, Siempre, Solo en conceptos nuevos); preguntar mi seguridad (**Sí**); ver el mecanismo mientras pienso (**según la dificultad**); mezclar ruedas de paradas anteriores (**Sí**); llaves por repaso (**8**, de 4 a 15) e incluir 2 ruedas nuevas (**Sí**); el día de juego empieza a las (**4:00**); avisar en la portada de las llaves que piden repaso (**Sí**); mostrar el contrarreloj (**No**) y su tiempo (**×1,5**); mostrar el código de error (**Sí**); mensaje original de `rustc` (**Plegado**, Desplegado, Al lado de la traducción); Ver cómo está hecho (**No**); consejos de Ferro (**Sí**); confirmar al salir de una caja (**No**); confirmar las compras (**Sí**); sugerir una pausa (**a los 60 minutos**); recordatorio de repaso en escritorio (**Desactivado**) [usuario U17] |
 | Tu perfil | Alias (1 a 20 caracteres, **Gato**); cómo te nombra el juego (**Neutra**, Femenino, Masculino); silueta (**1** de 3); pañuelo (**Latón**); título (**Ninguno**) |
 | Accesibilidad | Reúne los ajustes de otras secciones más usados para accesibilidad (son los mismos controles, no copias) y añade: foco más visible (**No**); tamaño de las zonas que se pulsan (**44 px**, 56 px); atajos de una tecla (**Activados**) y cambiar los atajos; zoom de la ventana con Ctrl en escritorio (**Sí**); anunciar la narración de las láminas (**Sí**); ver las láminas como tabla (**No**); barra de teclas de Rust y huecos con fichas en vez de escribir (**Automática**, en pantallas táctiles); consejos para lector de pantalla (**No**) |
-| Tus datos | Exportar progreso, importar progreso, copias automáticas, partidas (hasta 6), pedir al navegador que guarde, borrar mi progreso, partidas borradas (30 días) y estado del guardado |
+| Tus datos | Exportar progreso, importar progreso, copias automáticas, partidas (hasta 6), pedir al navegador que guarde, borrar mi progreso, partidas borradas (30 días), estado del guardado y exportar diario de sesión; si la compilación los trae, compartir datos de uso (**No**, por partida) y lo que se ha enviado (P38) [usuario U04] |
 | Taller | Estado del taller, Preparar el taller, comprobar mientras escribo (**Sí**), autocompletado en el editor (**No**: escribir cada palabra ayuda a recordarla) y abrir en mi editor |
-| Información | Versión, créditos, licencias, privacidad, buscar actualizaciones (escritorio), informar de un problema y «Cómo está hecho» |
+| Información | Versión, créditos (con «Esta versión» hasta la 1.0), licencias, privacidad (P37), buscar actualizaciones (escritorio), informar de un problema y «Cómo está hecho» |
 
 «Ver cómo está hecho» (desactivado por defecto) añade al resultado de cada rueda un enlace que enseña
 la **función real del núcleo en Rust que evaluó tu respuesta**, con enlace al archivo en GitHub.
+
+**Los datos de uso en Tus datos** [usuario U04]. «Compartir datos de uso» es un interruptor de
+baquelita (CMP-20), por partida y **apagado por defecto**, con la ayuda «Qué ruedas aciertas o
+fallas, cuánto tardas y qué pistas pides, sin tu nombre. Nunca tu alias ni lo que escribes. Desde
+los 16 años.» y, debajo, los enlaces «Ver lo que se ha enviado» (P38) y «Privacidad» (P37).
+Encenderlo sin haber visto la pregunta abre la misma pregunta en un diálogo; apagarlo no pide
+confirmación. En Información, Privacidad dice: «Sin cuentas. Tu partida se guarda solo en este
+equipo. Los datos de uso solo se comparten si tú lo eliges (ahora: No).» [Leer la política de
+privacidad] **[canon K110]**. El detalle, en 4.11.8.
 
 **Interacciones.**
 
@@ -2698,7 +2827,9 @@ la **función real del núcleo en Rust que evaluó tu respuesta**, con enlace al
 
 **Dónde se guarda.** Los ajustes de presentación son del equipo y se guardan en `localStorage`
 (clave `rc.ajustes.v1`); `tema-inicial.js` los lee antes de pintar nada. Los que cambian reglas de
-juego viven en la partida, en el núcleo de Rust. Sin almacenamiento local (modo privado estricto):
+juego viven en la partida, en el núcleo de Rust. El consentimiento de los datos de uso va en
+`rc.ajustes.v1`, en el bloque de la partida, y nunca en la exportación (4.11.8). Sin almacenamiento
+local (modo privado estricto):
 «No podemos guardar tus ajustes en este navegador. Se aplicarán hasta que cierres la pestaña.»
 
 **Móvil.** Lista de secciones y, al tocar, la sección a pantalla completa con «Volver a Ajustes»; la
@@ -2722,7 +2853,8 @@ volúmenes y algunos ajustes que el canon quita o mueve («Alarma general en la 
 guardar del sistema con el nombre propuesto `revientacajas-gato-2026-12-16.json`. Aviso: «Progreso
 exportado: revientacajas-gato-2026-12-16.json». Si falla: «No se ha podido exportar. Comprueba que
 hay espacio en la carpeta elegida y vuelve a intentarlo.» La exportación no incluye los ajustes de
-presentación (son del equipo).
+presentación (son del equipo) ni nada de los datos de uso: ni el consentimiento ni la copia de lo
+enviado (4.11.8) [usuario U04].
 
 **Importar.**
 
@@ -2746,11 +2878,27 @@ anterior. Errores: P28-7 y P28-8. El archivo lo valida siempre el núcleo de Rus
 
 ### 4.11.3 P24 Créditos
 
-Secciones con encabezados: quién lo ha hecho; personajes y mundo; arte 2D y 3D; música y sonido (con
-autor, licencia y enlace de cada recurso de terceros); fuentes (Besley, Archivo, Recursive y
-Atkinson Hyperlegible Next, con su licencia OFL); bibliotecas (Svelte, Tauri, CodeMirror, bits-ui,
-wasmtime...); el Libro de Rust en español; agradecimientos; y el modo clásico (enlace al juego de
-terminal). Al final, el dibujo ASCII del juego original como homenaje (oculto al lector de pantalla,
+**Esta versión** [usuario U05]. Hasta la 1.0, Créditos empieza con el apartado «Esta versión» (ancla
+`#esta-version`, a la que lleva la placa de la portada). Se genera al compilar, con el número de
+versión (XT05) y las paradas publicadas (índice del contenido). En la `v0.1`:
+
+> **Versión 0.1, «La primera noche».** Es una versión temprana: tiene el prólogo en la Estación del
+> Norte y las paradas 1 y 2, el Barrio de los Casilleros y el Mercado de Pesos y Medidas. Unas tres
+> horas de juego. Las demás paradas de la Línea 1 y el Banco Central llegarán en próximas versiones.
+> Tu partida se guarda solo en este equipo y sigue contigo cuando el juego se actualice. Si quieres una
+> copia, usa «Exportar progreso» en Ajustes.
+>
+> ¿Buscas el juego de terminal original? [ Jugar al modo clásico (terminal) ]
+
+Sin fechas, ni «beta» ni «alfa» [canon K108].
+
+Después, secciones con encabezados: quién lo ha hecho; personajes y mundo; arte 2D y 3D; música y
+sonido (con autor, licencia y enlace de cada recurso de terceros); fuentes (Besley, Archivo,
+Recursive y Atkinson Hyperlegible Next, con su licencia OFL); bibliotecas (Svelte, Tauri,
+CodeMirror, bits-ui, wasmtime...); el Libro de Rust en español; agradecimientos; y el modo clásico
+(el enlace «Jugar al modo clásico (terminal)», a `https://revientacajas-terminal.joseardiles.online`,
+en otra pestaña [usuario U05]). Al final, el dibujo ASCII del juego original como homenaje (oculto
+al lector de pantalla,
 con el texto alternativo «Dibujo en ASCII de la caja del juego original de terminal»). Se desplaza a
 mano; la opción «Desplazar solo» lleva «Pausar» siempre visible, está apagada por defecto y no existe
 con movimiento reducido.
@@ -2774,7 +2922,7 @@ distinguen solo por el color.
 
 | Id | Situación | Título | Cuerpo | Botones (destructivo, seguro) |
 |---|---|---|---|---|
-| P27-1 | Borrar todo el progreso | ¿Borrar todo tu progreso? | Perderás 5 distritos, 12 insignias y tu llavero. No se puede deshacer. Si quieres guardar una copia, exporta antes tu progreso. | [Borrar mi progreso] [Mantener mi progreso], y el enlace «Exportar progreso» |
+| P27-1 | Borrar mi progreso (la partida activa) | ¿Borrar esta partida? | Pasará a «Partidas borradas» y podrás recuperarla durante 30 días. Después se borrará para siempre. Si quieres guardar una copia, exporta antes tu progreso. Si la partida compartió datos de uso [usuario U04], además la casilla «Borrar también lo enviado» (marcada, con el mismo tamaño de letra que el cuerpo): «Se borrarán del servidor las 12 sesiones enviadas desde esta partida.» (4.11.8). P27-10 lleva la misma casilla para cada partida que compartió | [Borrar mi progreso] [Mantener mi progreso], y el enlace «Exportar progreso» |
 | P27-2 | Salir con una combinación elegida sin probar | ¿Salir sin probar tu combinación? | Tu combinación no se guardará. Las ruedas que ya alineaste se quedan como están. | [Salir sin probar] [Seguir en la caja] |
 | P27-3 | Sustituir la partida al importar | ¿Sustituir la partida de Gato? | La partida actual (3 distritos) se cambiará por la del archivo (5 distritos). En escritorio guardamos una copia de la actual. | [Sustituir mi partida] [Mantener mi partida] |
 | P27-4 | Borrar una partida | ¿Borrar la partida de Lince? | Se borrarán sus 2 distritos, sus insignias y su llavero de este equipo. Podrás recuperarla durante 30 días desde Ajustes, Tus datos. | [Borrar la partida de Lince] [Mantener la partida] |
@@ -2782,7 +2930,9 @@ distinguen solo por el color.
 | P27-6 | Abrir el Playground | Vas a salir del juego | Tu código se abrirá en play.rust-lang.org, el servicio del proyecto Rust, en otra pestaña. | [Abrir el Playground] [Quedarme aquí] |
 | P27-7 | Preparar el taller | ¿Preparar el taller? | Se ejecutará `rustup target add wasm32-wasip1`. Descarga unos megas y no cambia nada más de tu Rust. | [Preparar el taller] [Ahora no] |
 | P27-8 | Saltar la escena del giro (primera vez) | ¿Saltar el final de la historia? | Podrás verla después desde el cuaderno. | [Saltar la escena] [Seguir viéndola] |
+| P27-10 | Vaciar las partidas borradas | ¿Vaciar las partidas borradas? | Se borrarán para siempre las 2 partidas que esperan aquí. No se puede deshacer. | [Vaciar para siempre] [Mantenerlas 30 días] |
 | P27-9 | Comprar en el mercado (si está activado) | ¿Comprar el esmalte Cobalto? | Cuesta 450 monedas. Te quedarán 90. Mientras no salgas del mercado, puedes devolverlo. | [Comprar el esmalte] [Seguir mirando] |
+| P27-11 | Borrar lo enviado (datos de uso) [usuario U04] | ¿Borrar lo enviado desde esta partida? | Se borrarán para siempre del servidor las 12 sesiones enviadas desde aquí en los últimos 180 días. Lo que ya se sumó con lo de otras personas no se puede separar. Seguirás compartiendo a partir de ahora, salvo que lo apagues. | [Borrar lo enviado] [Mantener lo enviado] |
 
 ### 4.11.6 P28 Errores del sistema
 
@@ -2793,7 +2943,7 @@ foco va al título del error y se anuncia como alerta.
 
 | Id | Situación | Texto | Acciones |
 |---|---|---|---|
-| P28-1 | Navegador sin WebAssembly o muy antiguo | **Este navegador no puede abrir el juego.** Revientacajas necesita WebAssembly, que traen Edge, Chrome, Firefox y Safari actuales. Actualiza tu navegador o prueba con otro. | [Ver cómo actualizar] [Jugar al modo clásico (terminal)] |
+| P28-1 | Navegador sin WebAssembly o muy antiguo | **Este navegador no puede abrir el juego.** Revientacajas necesita WebAssembly, que traen Edge, Chrome, Firefox y Safari actuales. Actualiza tu navegador o prueba con otro. | [Ver cómo actualizar] [Jugar al modo clásico (terminal)], que abre `https://revientacajas-terminal.joseardiles.online` en otra pestaña [usuario U05] |
 | P28-2 | No se pudo cargar un distrito | **No se ha podido cargar El Puerto.** La conexión se cortó mientras descargaba sus cajas. Tu progreso está a salvo. | [Volver a intentarlo] [Volver al plano] |
 | P28-3 | Sin conexión en la primera visita | **Necesitas conexión la primera vez.** Después de la primera visita, el juego funciona sin internet. | [Volver a intentarlo] |
 | P28-4 | Partida dañada | **Tu partida guardada no se puede leer.** Puede que el archivo se cortara al guardar. Hemos recuperado la última copia buena, del jueves a las 22:40. (En la web, sin copia: «Si tienes una copia exportada, impórtala. Si no, puedes empezar de cero».) | [Seguir con la copia recuperada] [Importar progreso] [Empezar de cero] |
@@ -2802,10 +2952,12 @@ foco va al título del error y se anuncia como alerta.
 | P28-7 | Archivo de importación inválido | **Este archivo no es una partida de Revientacajas.** Elige un archivo .json exportado desde el juego. | [Elegir otro archivo] [No importar] |
 | P28-8 | Partida de una versión más nueva | **Esta partida es de una versión más nueva del juego.** Actualiza el juego y vuelve a importarla. | [Buscar actualización] (escritorio) [No importar] |
 | P28-9 | Taller: compilación demasiado larga | **La compilación ha tardado más de 20 segundos y la hemos parado.** Puede que el equipo esté ocupado. Cierra otros programas y vuelve a compilar. | [Compilar y probar] |
-| P28-10 | Taller: programa que no termina | **Tu programa llevaba demasiado tiempo ejecutándose y lo hemos parado.** Suele pasar con un `loop` que nunca llega a `break`. Revisa la condición de salida de tus bucles. (El mensaje dice los segundos reales del límite, que fija el spike S2.) | El editor sigue disponible |
+| P28-10 | Taller: programa que no termina | **Tu programa llevaba demasiado tiempo ejecutándose y lo hemos parado.** Suele pasar con un `loop` que nunca llega a `break`. Revisa la condición de salida de tus bucles. (El mensaje dice los segundos reales del límite: 1,8 de reloj [medido en S2].) | El editor sigue disponible |
 | P28-11 | Taller: memoria o salida excesiva | **Tu programa ha usado más de 64 MB de memoria y lo hemos parado.** / **Tu programa ha escrito más de 64 KB; mostramos el principio.** | El editor sigue disponible |
 | P28-12 | Actualización (escritorio) | Aviso: «Hay una versión nueva: 1.3.0. Se instalará al cerrar el juego.» Fallo: **No se ha podido descargar la actualización.** Seguirás con la versión 1.2.0; lo intentaremos la próxima vez. | [Instalar al cerrar] [Ahora no] |
+| P28-14 | No hay partida en este navegador (por ejemplo, Safari la borró tras 7 días sin abrir el juego) | **No encontramos tu partida en este navegador.** Puede que el navegador haya borrado sus datos: Safari lo hace con las webs que no abres en 7 días, salvo que añadas el juego a tu pantalla de inicio. Si guardaste una copia, impórtala. | [Importar una copia] [Empezar de cero] |
 | P28-13 | Ruta que no existe | **Esta página no existe en Herrumbre.** Puede que el enlace esté mal copiado. | [Ir al plano] [Ir a la portada] |
+| P28-15 | No se pudo borrar lo enviado (datos de uso) [usuario U04] | **No se ha podido borrar lo enviado.** Hace falta conexión con el servidor. Lo intentaremos solo la próxima vez que abras el juego; mientras tanto, no se envía nada nuevo de esas sesiones. | [Volver a intentarlo] [Volver a Ajustes] |
 
 ### 4.11.7 P29 Estados vacíos
 
@@ -2815,18 +2967,259 @@ que lleva al sitio.
 | Pantalla | Texto | Acción |
 |---|---|---|
 | Insignias | Aún no tienes insignias. La primera se gana al abrir tu primera caja en la Estación del Norte. | [Ir a la Estación del Norte] |
-| Llavero | Todavía no tienes llaves. Cada concepto que practiques te dará una. | [Ir a la Estación del Norte] |
+| Llavero | Tus llaves están todavía en bruto. Cada concepto que practiques irá tallando la suya. | [Ir a la Estación del Norte] |
 | Repaso sin pendientes | Todas tus llaves brillan. Vuelve mañana o sigue el golpe. | [Seguir el golpe] |
 | Cuaderno, apuntes | Tu cuaderno está en blanco. Cada concepto que aprendas se apuntará aquí solo, con su ejemplo. | [Seguir el golpe] |
-| Cuaderno, búsqueda | No hay nada con «prestamos» en tu cuaderno. Prueba con otra palabra o mira el glosario completo. | [Ver el glosario] |
+| Cuaderno, búsqueda | No hay nada con «paraguas» en tu cuaderno. Prueba con otra palabra o mira el glosario completo. (La búsqueda ignora tildes y mayúsculas: «prestamos» encuentra «Préstamos».) | [Ver el glosario] |
 | Cuaderno, sellos | Aquí se pegan los sellos del golpe del día. El primero llega al terminar el Barrio de los Casilleros. | (ninguna) |
 | Expediente | Tu expediente está en blanco. Se rellena solo mientras juegas. | [Seguir el golpe] |
 | Ideas a revisar | Ninguna por ahora. Cuando una idea se te resista dos veces, aparecerá aquí con un reto para aclararla. | (ninguna) |
 | Avisos recientes | No hay avisos recientes. | (ninguna) |
 | Taller, encargos | Aún no has hecho encargos del taller. El primero es cambiar el apodo en la etapa 01. | [Abrir la etapa 01] |
 | Partidas (pared con huecos) | Casillero vacío. | [Nueva partida] |
+| Lo que se ha enviado (P38) [usuario U04] | Todavía no se ha enviado nada desde esta partida. | (ninguna) |
 
 [Detalle: P24 a P32 en UX](plan/secciones/ux-pantallas-y-componentes.md#p26-exportar-e-importar-progreso).
+
+### 4.11.8 Datos de uso: la pregunta, P37 Privacidad y P38 Lo que se ha enviado
+
+Decidiste que el juego pueda enviar **datos de uso anónimos**, **opcionales y apagados por defecto**
+[usuario U04]. La decisión conserva ese nombre, pero lo que se guarda es **seudónimo** (cada sesión
+lleva un número al azar; 6.11.6), así que **ningún texto del juego dice «anónimos»**: se dice
+«datos de uso» y, donde ayuda, «sin tu nombre» **[canon K110]**. La partida **sigue guardándose
+solo en este equipo** y **sigue sin haber cuentas** en la v1 [canon K79]: lo único que sale, y
+solo con permiso, son **hechos** del juego (qué rueda, si encajó, qué pista, cuánto tardó, qué ficha leyó). Nunca sale lo que la persona escribe, ni su alias,
+ni su código, ni sus ajustes de accesibilidad. Qué hechos se envían, el Worker y la base de datos,
+la privacidad, la ley y el mantenimiento están en 6.11.6; este apartado recoge lo que se ve y se
+pulsa: la pregunta, el ajuste, P37, P38, P27-11, P28-15 y su accesibilidad. Todo es [propuesta]
+hasta que lo apruebes.
+
+Si la compilación no trae los datos de uso (la bandera apagada de los *forks*, la CI y las
+compilaciones de prueba), no hay pregunta, ni ajuste, ni P38, ni código que envíe nada (6.11.6). Y
+el día de publicar la `v0.1.0` (objetivo 28-05-2027), si no se cumplen A17 y A18 o la política no
+quedó revisada (DO07) antes del 30-04-2027, la web se publica con la bandera apagada y la opción
+llega en una `v0.1.1`: los datos de uso no retrasan el MVP (7.4.4).
+
+**La pregunta: dónde y cuándo.** En P05, el plano, **la primera vez que se abre después del
+prólogo** (cuando la Estación del Norte ya está terminada y Ferro señala la Línea 1). Reglas:
+
+1. **Una sola vez por partida** (cada partida puede ser de otra persona de la familia).
+2. **Nunca durante el prólogo** ni antes de jugar: se mantiene la regla de 4.3.1, «Nada antes de
+   jugar».
+3. **Después del consejo de Ferro**, nunca a la vez. Ferro **no** presenta la pregunta: es del
+   registro de interfaz (1.14.1), sin personajes que presionen.
+4. **No bloquea:** es un panel dentro de la página, no un diálogo modal; «Empezar el Barrio de los
+   Casilleros» sigue disponible. Si la persona juega sin contestar, el panel sigue en el plano hasta
+   que contesta o hasta que abre la primera caja de los Casilleros; entonces desaparece para siempre
+   y cuenta como «Ahora no». Nada se envía mientras no conteste.
+5. **Los dos botones con el mismo peso:** mismo componente (CMP-02, botón secundario), mismo
+   tamaño, uno al lado del otro (apilados en el móvil). El foco **no** se coloca en ninguno al
+   aparecer.
+6. **No aparece** si la compilación no trae la opción, si esta partida ya recibió el aviso de que la
+   recogida está cerrada o si el navegador no puede guardar datos (modo privado estricto): sin copia
+   local no se puede enseñar lo enviado en P38, así que no se ofrece.
+7. **Antes de consentir no se consulta al servidor**, ni siquiera para saber si la recogida está
+   abierta (principio 2). Por eso la pregunta **puede aparecer con la recogida cerrada**: el juego
+   lo sabe por el `410` que responde el Worker al primer envío después de consentir, y entonces
+   enseña «La recogida de datos de uso está cerrada. No se envía nada.» y borra la cola. P37 lo
+   dice. Nunca se añade un punto del Worker de datos (como un `GET /datos/estado`) que se consulte
+   antes del consentimiento [propuesta].
+
+Alternativas descartadas: preguntarlo en P03 «Antes de subir al tren» (antes de jugar, la persona
+no sabe qué es una rueda: el consentimiento no sería informado); en P15 al terminar el prólogo
+(compite con la celebración del carné de la banda); un diálogo modal (interrumpe y empuja a
+contestar deprisa).
+
+**El texto exacto de la pregunta.** Normal:
+
+> **¿Quieres compartir datos de uso?**
+>
+> Puedes ayudar a mejorar los retos compartiendo datos de uso: qué ruedas aciertas o fallas,
+> cuánto tardas, qué pistas pides y en qué caja paras. Van sin tu nombre, con un número de sesión
+> al azar.
+>
+> No se comparte tu alias, nada de lo que escribes ni tu código. Tu partida sigue guardada solo en
+> este equipo.
+>
+> Puedes cambiarlo cuando quieras en Ajustes, Tus datos, y ver allí todo lo que se haya enviado.
+>
+> Solo si tienes 16 años o más.
+>
+> [ ] Tengo 16 años o más
+>
+> Qué se comparte y por qué (privacidad)
+>
+> [ Compartir datos de uso ]   [ Ahora no ]
+
+Lectura fácil (3.12.10 y 4.15.6: frases de 20 palabras como mucho, una idea por frase, sin
+porcentajes):
+
+> **¿Quieres ayudarnos a mejorar el juego?**
+>
+> El juego puede enviarnos datos de cómo juegas.
+> Por ejemplo: qué ruedas aciertas y cuánto tardas.
+> No enviamos tu nombre ni tu alias. No enviamos lo que escribes.
+> Tu partida se queda en este equipo.
+> Tú decides. Puedes cambiarlo después en Ajustes.
+> Solo si tienes 16 años o más.
+>
+> [ ] Tengo 16 años o más
+>
+> Qué enviamos y por qué
+>
+> [ Compartir datos de uso ]   [ Ahora no ]
+
+«Qué se comparte y por qué (privacidad)» y «Qué enviamos y por qué» son enlaces a P37
+(`/privacidad`); «[ ] Tengo 16 años o más» es una casilla **sin marcar**; lo que va entre corchetes
+con texto son los dos botones. «Compartir datos de uso» **no se desactiva** (así conserva el mismo
+peso que «Ahora no»): si se pulsa sin la casilla marcada, no enciende nada, el foco va a la casilla
+y se anuncia «Para compartir, marca antes "Tengo 16 años o más".» [usuario FP15]. Después de contestar, un aviso breve
+(CMP-10) que queda en Avisos recientes:
+
+| Botón | Aviso |
+|---|---|
+| Compartir datos de uso | «Datos de uso: compartiendo. Puedes apagarlo en Ajustes, Tus datos.» |
+| Ahora no | «No se comparte nada. Si cambias de idea, está en Ajustes, Tus datos.» |
+
+**Por qué estos verbos.** «Enviar» y «Aceptar» están prohibidos en botones (canon b.9). «Compartir
+datos de uso» dice lo que hace; «Ahora no» es el texto que ya usa el plan para posponer (P27-7,
+P28-12) y no suena a castigo. La edad mínima va en el texto, justo encima de los botones, y se
+confirma con una casilla sin marcar: la opción es solo para quien tiene 16 años o más (la edad por
+defecto del RGPD, que cubre también a Perú y a España, donde basta con 14), y por debajo no se ofrece una vía con
+permiso de los padres, porque verificarlo obligaría a recoger datos de los padres (6.11.6). La
+casilla es el «esfuerzo razonable» que se puede hacer sin recoger ningún dato [propuesta; lo
+confirma la revisión de DO07]. Ningún premio por compartir: ni
+monedas, ni insignia, ni cosmético.
+
+**Registro local del consentimiento** (en `rc.ajustes.v1`, bloque de la partida, nunca en la
+exportación):
+
+| Clave | Valores | Para qué |
+|---|---|---|
+| `datos.compartir_uso` | `si`, `no` (por defecto `no`) | El ajuste |
+| `datos.pregunta` | `pendiente`, `respondida`, `descartada` | Que la pregunta salga una sola vez |
+| `datos.consentimiento` | `{ version, dia, edad: "16_o_mas_marcada" }` | Qué texto se aceptó, cuándo y que la casilla de la edad estaba marcada (prueba del consentimiento) |
+
+**El ajuste en Ajustes, Tus datos.** Sustituye a la antigua fila «Enviar datos de uso anónimos» de
+3.12.11 (cambia «Enviar» por «Compartir» para que el ajuste y el botón digan lo mismo, y quita
+«anónimos», que un número de sesión no garantiza) **[canon K110]**:
+
+| Clave | Ajuste | Valores | Por defecto | Dónde | Ayuda o nota |
+|---|---|---|---|---|---|
+| `datos.compartir_uso` | Compartir datos de uso | Sí, No | **No** | L (por partida) | «Qué ruedas aciertas o fallas, cuánto tardas y qué pistas pides, sin tu nombre. Nunca tu alias ni lo que escribes. Desde los 16 años.» Debajo, dos enlaces: «Ver lo que se ha enviado» (P38) y «Privacidad» (P37). Interruptor de baquelita (CMP-20) |
+
+En Información, Privacidad, el texto pasa a: «Sin cuentas. Tu partida se guarda solo en este
+equipo. Los datos de uso solo se comparten si tú lo eliges (ahora: No).» [Leer la política de
+privacidad]. Se dice «equipo», como en P01, P02 y P03: un nombre por cosa (regla 5 de 1.14.2)
+**[canon K110]**.
+
+**Encender, apagar y volver a preguntar.**
+
+| Acción | Qué pasa |
+|---|---|
+| Encender desde Ajustes sin haber visto la pregunta | Se abre **la misma pregunta** en un diálogo (CMP-11) con los mismos textos y botones. Solo «Compartir datos de uso» enciende el interruptor |
+| Apagar | Sin confirmación (se puede volver a encender). La cola pendiente se borra al momento, sin enviarse. Aviso: «Ya no se comparte nada. Lo pendiente de enviar se ha borrado.» con la acción «Borrar también lo enviado» (lleva a P27-11) |
+| Un cambio que amplía lo que se envía (6.11.6) | El envío se pausa; la pregunta reaparece una vez, en el mismo sitio del plano o al abrir Ajustes, con la línea «Ahora también se comparte: …». «Ahora no» apaga |
+| El servidor cierra la recogida | El juego lo sabe solo por el `410` del primer envío después de consentir (regla 7 de la pregunta). Entonces el interruptor desaparece y Tus datos dice: «La recogida de datos de uso está cerrada. No se envía nada.» La cola se borra y la partida anota el cierre; vuelve a intentarlo una vez con la siguiente versión del juego. P38 sigue disponible (lo enviado se puede ver, descargar y borrar) |
+| Borrar mi progreso (P27-1) | La cola de esa partida se borra al momento. Si la partida compartió datos, P27-1 lleva la casilla **«Borrar también lo enviado», marcada** y con el mismo peso visual que el resto del cuerpo. Si se deja marcada, el juego manda `POST /datos/v1/borrar` con los números de sesión **antes** de borrar la copia local; si no hay conexión o falla (P28-15), la partida pasa a «Partidas borradas» con su lista de números y el borrado se reintenta al abrir el juego: **no se vacía del todo** hasta que el servidor confirme el borrado o la persona elija «Mantener lo enviado». Si se desmarca, la copia de lo enviado se va con la partida a «Partidas borradas» y vaciarla (P27-10) vuelve a ofrecer la misma casilla; lo que quede en el servidor caduca a los 180 días |
+
+**P38 Lo que se ha enviado.** Ruta `/ajustes/datos/enviados`; título de la ventana «Lo que se ha
+enviado. Revientacajas». Objetivo: que la persona vea exactamente qué salió de su equipo, lo
+descargue y lo borre.
+
+```
+┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ ╭ Lo que se ha enviado ╮                                               [ Volver a Ajustes ]      │
+│ ╰──────────────────────╯                                                                          │
+│  Esta es la copia que guarda este equipo de todo lo que ha enviado esta partida en los últimos    │
+│  180 días, tal cual salió.                                                                        │
+│                                                                                                  │
+│  Compartir datos de uso: Sí.   Último envío: hoy, 21:40.   Pendiente de enviar: 12 hechos.        │
+│                                                                                                  │
+│  ╭ Sesiones enviadas ───────────────────────────────────────────────────────────────────────────╮ │
+│  │ Empezó              Duración   Hechos   Estado                                               │ │
+│  │ Hoy, 20:55          45 min     84       Enviada            ▸ Ver los hechos                  │ │
+│  │ Ayer, 22:10         30 min     51       Enviada            ▸ Ver los hechos                  │ │
+│  │ 12 de junio, 19:02  12 min     17       Borrada            ▸ Ver los hechos                  │ │
+│  ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ │
+│   ▾ Hoy, 20:55                                                                                    │
+│     Minuto  Qué pasó                                                                              │
+│     3       Rueda R01.2 (¿Compila?, N2): casi. Sin pistas. 48 segundos.                           │
+│     4       Ficha del Escribano leída tras la rueda R01.2.                                        │
+│     12      Caja fuerte 2 de 4: El casillero lacrado, abierta. 5 de 5 ruedas, 1 alarma.           │
+│     ▸ Ver el texto tal cual (como salió)                                                          │
+│                                                                                                  │
+│  Lo enviado se borra solo del servidor a los 180 días; sus copias de seguridad, 7 días después.   │
+│                                                                                                  │
+│  [ Descargar lo enviado ]   [ Borrar lo enviado ]                     Privacidad                  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+- **«Qué pasó»** traduce cada hecho a una frase con los nombres del canon, que el juego resuelve
+  **en el equipo** desde los ids. «Ver el texto tal cual» enseña el JSON exacto del lote.
+- La hora de inicio de cada sesión se muestra con la hora local del equipo, que **nunca** se envía.
+- **«Descargar lo enviado»**: archivo `revientacajas-datos-enviados-2027-06-14.json` con los lotes
+  tal cual salieron (web: descarga; escritorio: diálogo de guardar). Sirve de derecho de acceso y de
+  portabilidad.
+- **«Borrar lo enviado»** lleva a P27-11.
+- **Estados:** sin conexión, «Pendiente de enviar: 35 hechos. Se enviarán solos cuando haya
+  conexión.»; lote rechazado por el servidor (un fallo del juego), «1 lote rechazado por el
+  servidor: no se volverá a enviar.»; recogida cerrada (tabla anterior). Fuera del dominio principal
+  (las URL de versión de `workers.dev` y tu equipo, donde juegas la `candidata` en tus sesiones de
+  prueba [usuario FP14] [usuario FP9]), el destino es simulado: los lotes no salen del equipo y P38 los enseña marcados «Prueba: no se ha enviado»
+  (6.11.6).
+- **Móvil:** la tabla de sesiones pasa a lista de tarjetas con la misma información; los botones,
+  apilados.
+- **Vacío (P29):** «Todavía no se ha enviado nada desde esta partida.» Sin acción.
+
+**Borrar lo enviado: P27-11 y P28-15.** La confirmación P27-11 está en la tabla de 4.11.5 y el error
+P28-15, en la de 4.11.6. El foco de P27-11 empieza en «Mantener lo enviado» (regla de 4.11.5). No se
+usa «No se puede deshacer», reservado al vaciado de partidas borradas (K101); «para siempre» lo dice
+igual de claro. P28-15 se anuncia como alerta. Aviso al terminar: «Borradas 12 sesiones del
+servidor.»
+
+**P37 Privacidad.** Ruta `/privacidad`; título de la ventana «Privacidad. Revientacajas». Página
+estática que pinta `contenido/textos/privacidad.md` (con su número de versión); va dentro de la
+compilación, así que se lee sin conexión igual que el resto del juego, también en el escritorio. Se
+llega desde la pregunta, desde el ajuste, desde P38 y desde Información. Su contenido es el esquema
+de la política de 6.11.6, en tres capas: un resumen de cinco líneas, los apartados y las tablas de
+detalle. Tiene versión de lectura fácil (las capas 1 y 2 en frases cortas) y «Leer en voz alta»
+cuando la lectura fácil está activa. La política lleva el mismo número de versión que el
+consentimiento: si un cambio amplía lo que se envía, se vuelve a preguntar.
+
+**Accesibilidad (WCAG 2.2 AA) y lectura fácil.**
+
+| Criterio | Cómo se cumple |
+|---|---|
+| 1.3.1 Información y relaciones | La pregunta es una `section` con `aria-labelledby` en su título (`h2`); la tabla de P38 lleva `caption`, `th` con `scope` y las filas desplegables son botones con `aria-expanded` |
+| 1.4.3 y 1.4.11 Contraste | Los tokens del canon (d.13); los dos botones con el mismo contraste |
+| 1.4.10 Reflujo y 1.4.12 Espaciado | La pregunta y P38 caben a 320 px y al 200 %; la tabla pasa a tarjetas |
+| 2.1.1 Teclado | Todo con teclado; los atajos de una tecla no actúan dentro del panel |
+| 2.4.3 Orden del foco | La pregunta va justo después del título del plano en el orden de lectura; el foco **no** salta a ella ni a sus botones |
+| 2.4.6 Encabezados y etiquetas | Títulos que dicen el tema: «¿Quieres compartir datos de uso?», «Lo que se ha enviado» |
+| 2.4.11 Foco no tapado | Ni la hoja inferior del móvil ni los avisos tapan el elemento con foco |
+| 2.5.8 Tamaño del objetivo | 44 px (56 px con el ajuste), por encima del mínimo de 24 px |
+| 3.2.2 Al introducir datos | El interruptor solo cambia su estado; encenderlo abre el diálogo de la pregunta, que se anuncia |
+| 3.2.6 Ayuda coherente | El enlace «Privacidad» está siempre en el mismo sitio en la pregunta, el ajuste y P38 |
+| 3.3.2 Etiquetas o instrucciones | El interruptor tiene etiqueta visible y ayuda |
+| 4.1.2 Nombre, función y valor | Interruptor con `role="switch"` y `aria-checked` (CMP-20) |
+| 4.1.3 Mensajes de estado | Avisos con `role="status"`; P28-15 con `role="alert"` |
+| Carga cognitiva | Igual peso visual de «Compartir datos de uso» y «Ahora no»; sin cuenta atrás; sin colores de «recomendado»; versión de lectura fácil |
+
+**Palabras de los datos de uso** (canon b.9 y b.10):
+
+| Para | Se usa | No se usa |
+|---|---|---|
+| Lo que se comparte | «datos de uso» (en la interfaz); «hechos» en P38; «sin tu nombre» donde ayude | Telemetría, analítica, rastreo, *tracking* (se admiten en la documentación técnica y en P37, al decir lo que no se recoge: «analítica de terceros»); «anónimos», porque llevan un número de sesión [canon K110] |
+| Botones | Compartir datos de uso / Ahora no / Descargar lo enviado / Borrar lo enviado / Borrar también lo enviado / Mantener lo enviado / Volver a intentarlo | Aceptar, Aceptar todo, Rechazar, Enviar, OK |
+| Edad | «Solo si tienes 16 años o más» y la casilla «Tengo 16 años o más» | «Mayores de edad», «adultos» |
+
+Lo comprueban los criterios de H1 **A17** (nada sin permiso y nada de más: cero peticiones a
+`/datos/` sin consentimiento y lo enviado idéntico a lo que enseña P38) y **A18** (consentimiento
+informado: en tu sesión de H1, sin releer el diseño, explicas por escrito qué se comparte y cómo se
+apaga, además de la lectura fácil y la revisión de la política [usuario FP9]), en 7.4.4. Tu sesión de
+H1 juega la `candidata` en tu equipo [usuario FP14], fuera del dominio principal, así que el destino
+es simulado: allí no se envía nada.
 
 ---
 
@@ -2849,7 +3242,7 @@ el valor de los tokens.
 | `--c-cristal` | `#0F2621` (pizarra) | `#F6F9F4` | Ventanilla de código, lámina, terminal |
 | `--c-texto` | `#F1E8CF` (marfil), 11,13:1 | `#13281F` (tinta verde), 11,88:1 | Texto principal |
 | `--c-texto-tenue` | `#BCC2AC`, 7,42:1 | `#3D584D`, 5,94:1 | Texto secundario, números de línea |
-| `--c-accion` | `#E2BC5E` (latón), 7,51:1 | `#7A5A10` (bronce), 4,87:1, solo a 16 px o en negrita | Botón principal, enlaces, foco, progreso |
+| `--c-accion` | `#E2BC5E` (latón), 7,51:1 | `#7A5A10` (bronce), 4,87:1 (AA); de día no se usa en `t-nota` de 14 px | Botón principal, enlaces, foco, progreso |
 | `--c-sobre-accion` | `#16332C` | `#FFFBF0` | Texto sobre el botón principal |
 | `--c-placa`, `--c-sobre-placa` | `#E2BC5E` con `#16332C` | `#E2BC5E` con `#13281F` | Placas de latón (iguales con cualquier luz) |
 | `--c-peligro` | `#7A1F2B` (granate) | `#8B2A36` | Botón destructivo, con texto marfil |
@@ -2881,39 +3274,39 @@ el valor de los tokens.
 
 | Id | Componente | Qué es | Dónde |
 |---|---|---|---|
-| C01 | Dial | Selector de respuestas y héroe visual; eco de un grupo de botones de opción | Portada, cerradura, plan del Jefe |
-| C02 | Botones | Principal (latón), secundario (esmalte), texto, destructivo (granate), icono y tecla de baquelita | Todo |
-| C03 | Ruedas | Progreso de una caja | Cerradura |
-| C04 | Pestillos | Progreso global: los 15 de la cámara | Portada, plano, resumen del distrito, partidas, expediente |
-| C05 | Botín | Bolsa, monedas y barra de composición | HUD, resumen de la caja |
-| C06 | Rango | Carné de la banda con barra de oficio | Portada, expediente, resumen |
-| C07 | Llave y llavero | Talla y óxido de cada concepto | Llavero, repaso, ficha de distrito |
-| C08 | Pilotos | Lámparas de estado con forma propia | HUD, taller |
-| C09 | Insignia | Insignia esmaltada y su aviso | Estuche, avisos, resúmenes |
-| C10 | Avisos breves | Telegramas que no roban el foco | Arriba a la derecha |
-| C11 | Modales y diálogos | Puertas pequeñas | Confirmaciones, importar, pausa, atajos |
-| C12 | Pestañas | Separadores de archivador | Cuaderno, expediente, mercado, trastienda, plano |
-| C13 | Fichas de papel | Escribano, nota al margen, inspectora, chuleta | Zona B |
-| C14 | Etiqueta de equipaje | Ayuda emergente del glosario | Términos en cualquier texto |
-| C15 | Ventanilla de código | Bloque de código con resaltado y marcas | Cerradura, plan, lámina, cuaderno |
-| C16 | Editor de código | CodeMirror con zonas editables | Taller, arreglar el error |
-| C17 | Lámina | Panel de la explicación visual | Zona B, pantalla completa, plan, cuaderno |
-| C18 | Manivela | Controles paso a paso de la lámina | Con cada lámina |
-| C19 | Selector de modo de color | Cuatro teclas de baquelita | Portada, pausa, Ajustes, P03 |
-| C20 | Interruptor de baquelita | Sí o no | Ajustes |
-| C21 | Regulador | Deslizador con mando de radio | Ajustes, pausa, manivela |
-| C22 | Placa | Título de latón de cada pantalla | Todo |
-| C23 | Barra superior (HUD) | Dónde estás, botín, alarmas, Cuaderno y Pausa | Pantallas de juego |
-| C24 | Bocadillo y escena | Retrato, nombre y frase | Escenas, plan, resultado, carrito |
-| C25 | Ficha arrastrable | Pieza de papel que se coloca | Ordenar, huecos, minijuegos |
-| C26 | Selector de seguridad | «Lo sé», «Creo que sí», «Lo dudo» | Cerradura |
-| C27 | Ferro | Puntero de los consejos | Primera vez de cada cosa |
-| C28 | Subtítulos de sonido | Banda con lo que suena | Abajo a la izquierda |
-| C29 | Campo de texto y terminal | Entradas grabadas | Alias, predecir la salida, taller |
-| C30 | Enlaces | Latón y subrayado siempre | Todo |
-| C31 | Línea de tranvía | Lista de paradas | Plano |
-| C32 | Hoja inferior | Panel que sube desde abajo (móvil) | Fichas, carrito |
-| C33 | Huecos de carga | Siluetas grabadas sin brillo | Cargas de más de 300 ms |
+| CMP-01 | Dial | Selector de respuestas y héroe visual; eco de un grupo de botones de opción | Portada, cerradura, plan del Jefe |
+| CMP-02 | Botones | Principal (latón), secundario (esmalte), texto, destructivo (granate), icono y tecla de baquelita | Todo |
+| CMP-03 | Ruedas | Progreso de una caja | Cerradura |
+| CMP-04 | Pestillos | Progreso global: los 15 de la cámara | Portada, plano, resumen del distrito, partidas, expediente |
+| CMP-05 | Botín | Bolsa, monedas y barra de composición | HUD, resumen de la caja |
+| CMP-06 | Rango | Carné de la banda con barra de oficio | Portada, expediente, resumen |
+| CMP-07 | Llave y llavero | Talla y óxido de cada concepto | Llavero, repaso, ficha de distrito |
+| CMP-08 | Pilotos | Lámparas de estado con forma propia | HUD, taller |
+| CMP-09 | Insignia | Insignia esmaltada y su aviso | Estuche, avisos, resúmenes |
+| CMP-10 | Avisos breves | Telegramas que no roban el foco | Arriba a la derecha |
+| CMP-11 | Modales y diálogos | Puertas pequeñas | Confirmaciones, importar, pausa, atajos |
+| CMP-12 | Pestañas | Separadores de archivador | Cuaderno, expediente, mercado, trastienda, plano |
+| CMP-13 | Fichas de papel | Escribano, nota al margen, inspectora, chuleta | Zona B |
+| CMP-14 | Etiqueta de equipaje | Ayuda emergente del glosario | Términos en cualquier texto |
+| CMP-15 | Ventanilla de código | Bloque de código con resaltado y marcas | Cerradura, plan, lámina, cuaderno |
+| CMP-16 | Editor de código | CodeMirror con zonas editables | Taller, arreglar el error |
+| CMP-17 | Lámina | Panel de la explicación visual | Zona B, pantalla completa, plan, cuaderno |
+| CMP-18 | Manivela | Controles paso a paso de la lámina | Con cada lámina |
+| CMP-19 | Selector de modo de color | Cuatro teclas de baquelita | Portada, pausa, Ajustes, P03 |
+| CMP-20 | Interruptor de baquelita | Sí o no | Ajustes |
+| CMP-21 | Regulador | Deslizador con mando de radio | Ajustes, pausa, manivela |
+| CMP-22 | Placa | Título de latón de cada pantalla | Todo |
+| CMP-23 | Barra superior (HUD) | Dónde estás, botín, alarmas, Cuaderno y Pausa | Pantallas de juego |
+| CMP-24 | Bocadillo y escena | Retrato, nombre y frase | Escenas, plan, resultado, carrito |
+| CMP-25 | Ficha arrastrable | Pieza de papel que se coloca | Ordenar, huecos, minijuegos |
+| CMP-26 | Selector de seguridad | «Lo sé», «Creo que sí», «Lo dudo» | Cerradura |
+| CMP-27 | Ferro | Puntero de los consejos | Primera vez de cada cosa |
+| CMP-28 | Subtítulos de sonido | Banda con lo que suena | Abajo a la izquierda |
+| CMP-29 | Campo de texto y terminal | Entradas grabadas | Alias, predecir la salida, taller |
+| CMP-30 | Enlaces | Latón y subrayado siempre | Todo |
+| CMP-31 | Línea de tranvía | Lista de paradas | Plano |
+| CMP-32 | Hoja inferior | Panel que sube desde abajo (móvil) | Fichas, carrito |
+| CMP-33 | Huecos de carga | Siluetas grabadas sin brillo | Cargas de más de 300 ms |
 
 ### 4.12.3 Barras de progreso
 
@@ -2931,7 +3324,7 @@ un carné. **Todas las calcula el núcleo de Rust; la interfaz solo las pinta** 
 | **Avance del golpe** | Ruedas obligatorias alineadas alguna vez, de 226 | Barra en latón sobre raíl grabado | «Avance del golpe: 31 %» | Expediente |
 | **Llavero por aro** | Llaves pulidas de cada parada | Las llaves del aro, cada una con su talla | «7 pulidas de 9» | Llavero, plano, expediente |
 | **Oficio hacia el siguiente rango** | Puntos sobre el umbral del rango | Barra dentro del carné de la banda | «Oficio 3150. Faltan 850 para Oído de estetoscopio» | Portada, expediente, resumen |
-| **Llaves que piden repaso** | Vencidas, y minutos estimados (70 s por rueda) | Llaves con óxido | «3 llaves piden repaso. Unos 6 minutos.» | Portada, plano, llavero |
+| **Llaves que piden repaso** | Vencidas, y minutos estimados (70 s por rueda) | Llaves con óxido | «3 llaves piden repaso. Unos 4 minutos.» | Portada, plano, llavero |
 | **Progreso de una insignia** | Valor actual frente al objetivo | Barra pequeña bajo el hueco del estuche | «6 de 10» | Estuche |
 | **Métricas del expediente** | Acierto al primer intento, pistas, retención, calibración | Barras horizontales con el valor escrito al final | «El Puerto: 63 %»; con menos de 10 casos, «3 de 7» | Expediente |
 
@@ -2970,17 +3363,17 @@ celebra en el resumen de la caja, nunca en mitad de una rueda.
 
 | Componente | Anatomía | Estados | Movimiento |
 |---|---|---|---|
-| C03 Ruedas | Cristal con marco grabado, eje, de 3 a 10 discos de 28 px (20 en móvil), la **cerca** de latón sobre ellos y la muesca de cada disco | Por alinear (muesca girada a un ángulo distinto por rueda); **actual** (anillo de latón); **alineada** (muesca bajo la cerca y punto verde circular); **vuelve luego** (icono de reloj pequeño y muesca girada); en el repaso, llaves | Al acertar, la rueda gira hasta alinear la muesca (240 ms) con su clic. Con todas alineadas, la cerca cae 4 px y aparece «Girar la manivela» |
-| C04 Pestillos | Puerta: render 3D con una capa SVG encima para estados y zonas pulsables. Tira: 15 pestillos de 12 × 6 px con su número | **Echado** (hierro); **retirado** (corto, con el nombre del distrito y un ✓; sale luz de sodio); **retirado y dorado** (grabado en pan de oro); **en curso** (echado con contorno de latón) | Solo en la apertura (120 ms entre pestillos); en el resto, quieto |
-| C05 Botín | Contador: Archivo 600 estrecha, cifras tabulares, latón. Barra de composición: raíl con tres tramos (ganado en latón, perdido por alarmas rayado, perdido por pistas punteado) y la prima, cada tramo con su cifra escrita | Normal; contando | El contador sube en 600 ms; con movimiento reducido muestra el valor final. No se anuncia cada cambio |
+| CMP-03 Ruedas | Cristal con marco grabado, eje, de 3 a 10 discos de 28 px (20 en móvil), la **cerca** de latón sobre ellos y la muesca de cada disco | Por alinear (muesca girada a un ángulo distinto por rueda); **actual** (anillo de latón); **alineada** (muesca bajo la cerca y punto verde circular); **vuelve luego** (icono de reloj pequeño y muesca girada); en el repaso, llaves | Al acertar, la rueda gira hasta alinear la muesca (240 ms) con su clic. Con todas alineadas, la cerca cae 4 px y aparece «Girar la manivela» |
+| CMP-04 Pestillos | Puerta: render 3D con una capa SVG encima para estados y zonas pulsables. Tira: 15 pestillos de 12 × 6 px con su número | **Echado** (hierro); **retirado** (corto, con el nombre del distrito y un ✓; sale luz de sodio); **retirado y dorado** (grabado en pan de oro); **en curso** (echado con contorno de latón) | Solo en la apertura (120 ms entre pestillos); en el resto, quieto |
+| CMP-05 Botín | Contador: Archivo 600 estrecha, cifras tabulares, latón. Barra de composición: raíl con tres tramos (ganado en latón, perdido por alarmas rayado, perdido por pistas punteado) y la prima, cada tramo con su cifra escrita | Normal; contando | El contador sube en 600 ms; con movimiento reducido muestra el valor final. No se anuncia cada cambio |
 
 [Detalle: barras canónicas](plan/canon.md#d12-barras-de-progreso),
 [catálogo de métricas](plan/secciones/sistemas-de-juego.md#71-catálogo-de-métricas) y
-[componentes C03 a C08 en UX](plan/secciones/ux-pantallas-y-componentes.md#c03-ruedas-progreso-de-una-caja).
+[componentes CMP-03 a CMP-08 en UX](plan/secciones/ux-pantallas-y-componentes.md#c03-ruedas-progreso-de-una-caja).
 
 ### 4.12.4 Los componentes principales
 
-**C01 Dial.**
+**CMP-01 Dial.**
 
 | Aspecto | Especificación |
 |---|---|
@@ -2993,7 +3386,7 @@ celebra en el resumen de la caja, nunca en mitad de una rueda.
 | Accesibilidad | El SVG es `aria-hidden`; sus marcas pulsables no reciben el foco (el equivalente accesible es el grupo: excepción «equivalente» de WCAG 2.5.8). Grupo con `role="radiogroup"`, nombre tomado de la pregunta y foco itinerante. |
 | Movimiento | Gira a saltos de trinquete: un diente por marca (3,6°), 150 ms por posición recorrida, camino corto; un tic por posición (6 variaciones de sonido). A la derecha para el primer número de una combinación y a la izquierda para el segundo. La luz no gira: solo giran marcas, números y pomo. Con Reducidas y Mínimas, salta. |
 
-**C02 Botones.**
+**CMP-02 Botones.**
 
 | Variante | Aspecto | Ejemplos |
 |---|---|---|
@@ -3011,7 +3404,7 @@ activo que explica por qué no se puede; si hace falta, `aria-disabled` (sigue s
 el motivo al lado. Texto: verbo exacto, sin flechas, sin mayúsculas sostenidas, como mucho 4
 palabras salvo que el destino necesite más («Ir a El Archivo Municipal»). Se activa al soltar.
 
-**C09 y C10 Avisos breves y avisos de insignia (los «logros»).**
+**CMP-09 y CMP-10 Avisos breves y avisos de insignia (los «logros»).**
 
 ```
 ╭─ telegrama ───────────────────────────────────────────────╮
@@ -3030,7 +3423,7 @@ palabras salvo que el destino necesite más («Ir a El Archivo Municipal»). Se 
 | Accesibilidad | Región `role="status"` creada al cargar la página; no roba el foco. |
 | Movimiento | Fundido y 12 px desde arriba (200 ms); fundido de 120 ms con Reducidas; aparece sin más con Mínimas. |
 
-**C11 Modales y diálogos.** `<dialog>` nativo con `showModal()` (el foco queda dentro, el resto se
+**CMP-11 Modales y diálogos.** `<dialog>` nativo con `showModal()` (el foco queda dentro, el resto se
 vuelve inerte y `Escape` cierra) o el Dialog de bits-ui; las confirmaciones destructivas usan
 `role="alertdialog"`. Aspecto de **puerta pequeña**: superficie de esmalte, radio de 20 px, título
 `h2` en Besley 600 de 24 px, cuerpo de 64 caracteres por línea como mucho y botones abajo. Velo de
@@ -3039,29 +3432,31 @@ atajos), 880 px (pausa con ajustes); en móvil, el ancho completo menos 16 px o 
 abrir, el foco va al primer control útil, o al título si hay que leer antes de decidir, o a la
 opción segura en las confirmaciones; al cerrar, vuelve al botón que lo abrió.
 
-**C15 Ventanilla de código (el bloque de código).**
+**CMP-15 Ventanilla de código (el bloque de código).**
 
 | Aspecto | Especificación |
 |---|---|
 | Anatomía | Marco de cristal (`--c-cristal`, radio 12, grabado); **margen** con los números de línea (Archivo 14 px, cifras tabulares) y marcas: ▶ línea actual en latón, ✕ error, ! nota al margen, linterna para pánicos, ↪ continuación de línea ajustada; **líneas** en Recursive (monoespaciada) a 18/28 px; comentarios con el eje informal de Recursive, que parece lápiz; botón «Copiar código». |
-| Resaltado | La misma gramática de Rust que el editor (Lezer), con los colores de sintaxis de la dirección creativa; las palabras clave, además, en peso 600 (no solo color). |
+| Resaltado | La misma gramática de Rust que el editor (Lezer) y las mismas clases y hoja de estilos (`tagHighlighter` y `codigo.css`, 6.5.8), con los colores de sintaxis de la dirección creativa; las palabras clave, además, en peso 600 (no solo color). |
 | Marcas | Línea actual: fondo `--c-linea-actual` y flecha de latón. Líneas señaladas por los rayos X: barra de latón de 3 px en el margen. Error: subrayado ondulado y ✕. Pánico: el cono quieto de la linterna. |
-| Variantes | Lectura; con huecos; con líneas seleccionables; con zonas editables (contorno discontinuo de latón). |
+| Variantes | Lectura; con huecos; con líneas seleccionables; con zonas editables (contorno discontinuo de latón: marca lo que se puede tocar, y no choca con K87, que habla de los colores del código; 5.3.6). |
 | Ajuste de línea | Escritorio: sin ajuste (el ancho se calcula para 60 caracteres); si una línea no cabe, la ventanilla se desplaza de lado y es enfocable. Móvil o texto grande: ajuste con **sangría colgante** y la marca ↪; el número de línea no cambia. |
-| Tipografía | Sin ligaduras (`=>` y `!=` se ven como se teclean); tabulación de 4. |
-| Accesibilidad | El código es texto real. Propuesta: cada línea es un elemento de una lista ordenada, para que el lector anuncie «elemento 4 de 5» (equivale al número de línea) [sin verificar con NVDA y Narrador: spike S8; alternativa: `<pre>` con un botón «Ir a la línea»]. `translate="no"` y `spellcheck="false"`. Región con nombre: «Código del reto, 5 líneas». |
+| Tipografía | Sin ligaduras (`=>` y `!=` se ven como se teclean); tabulación de 4. El tamaño va en `rem`: `--escala-texto` se aplica **solo en la raíz** y ningún componente vuelve a multiplicar por ella (al 200 %, el código salía al 400 %) [medido en S8]. |
+| Accesibilidad | El código es texto real. Propuesta: cada línea es un elemento de una lista ordenada, para que el lector anuncie «elemento 4 de 5» (equivale al número de línea) [sin verificar con NVDA y Narrador: es una prueba a mano pendiente; alternativa: `<pre>` con un botón «Ir a la línea»]. `translate="no"` y `spellcheck="false"`. Región con nombre: «Código del reto, 5 líneas». |
 
-**C16 Editor de código.** CodeMirror 6, cargado solo cuando hace falta (≤ 160 KB). Gramática de
+**CMP-16 Editor de código.** CodeMirror 6, cargado solo cuando hace falta (≤ 160 KB). Gramática de
 Rust, números de línea, línea activa, cierre de paréntesis, historial y los diagnósticos de `rustc`
 convertidos por línea y columna (nunca por posición en bytes, por las tildes). **Autocompletado
-desactivado por defecto**: quien aprende tiene que escribir. `Tab` indenta y **`Escape` seguido de
-`Tab` saca el foco del editor**; el texto de ayuda bajo el editor lo dice siempre. `Ctrl` + `Intro`
+desactivado por defecto**: quien aprende tiene que escribir. `Tab` indenta con 4 espacios, como
+`rustfmt` (hay que fijar `indentUnit`, porque CodeMirror trae 2), y **`Escape` seguido de
+`Tab` saca el foco del editor**: con `setTabFocusMode`, ese modo dura hasta la siguiente tecla o hasta
+perder el foco, y no los 2 s de serie [verificado en S4]. El texto de ayuda bajo el editor lo dice siempre. `Ctrl` + `Intro`
 compila y prueba. Bajo el editor, la **barra de teclas de Rust** (`{ }`, `[ ]`, `&`, `&mut`, `::`,
 `->`, `=>`, `;`, `" "`, `|`), útil con el teclado español y en pantallas táctiles. Línea de estado:
 «Línea 4, columna 9». Al compilar, un anuncio educado con el resumen («2 errores y 1 nota al margen.
 El primero, en la línea 4.») y un panel de diagnósticos con enlace a cada línea.
 
-**C17 Lámina y C18 Manivela.** La lámina es un marco de cristal con título, un **escenario SVG que
+**CMP-17 Lámina y CMP-18 Manivela.** La lámina es un marco de cristal con título, un **escenario SVG que
 genera el núcleo** (mostrador con bandejas y casilleros, consigna con taquillas, llaves, pases,
 sellos, cintas de tiempo, rampas, cinta transportadora...), la narración del paso, el sello
 **Simplificado** con lo que deja fuera y los enlaces «Ver como tabla» y «Qué significa cada forma».
@@ -3074,7 +3469,7 @@ un regulador de velocidad de 0,5× a 2× y el indicador «Paso 2 de 4». Es un g
 cambiando de paso. En el primer paso, «Paso atrás» y «Al principio» explican «Ya estás en el primer
 paso». Los botones de la manivela no se animan: solo se hunden al pulsar.
 
-**C19 Selector de modo de color.** Cuatro teclas de baquelita en un grupo de botones de opción:
+**CMP-19 Selector de modo de color.** Cuatro teclas de baquelita en un grupo de botones de opción:
 **Como el sistema** (luna y sol), **Según la hora** (reloj), **Noche** (luna) y **Día** (sol). En la
 portada y la pausa va en versión compacta (solo iconos, cada uno con nombre accesible y etiqueta);
 en Ajustes y en P03, con texto. El cambio se aplica al momento con un **fundido de 400 ms** de las
@@ -3086,26 +3481,26 @@ sistema» o «Según la hora», la ayuda dice cuál está activo: «Ahora: noche
 
 | Componente | Lo esencial |
 |---|---|
-| C06 Rango | Carné de papel con silueta, pañuelo, alias, título, rango con su sello y la barra de oficio (4.12.3). |
-| C07 Llave | Cabeza con ojal, caña y **de 0 a 3 dientes**; contorno de 1,5 px en el color del texto (de día, el latón solo daría 1,39:1 sobre el celadón); pulida con brillo; consolidada con grabado; estrellita si estuvo pulida; óxido con mancha, textura y palabra. Tamaños de 48, 24 y 16 px. Nunca se balancea. |
-| C08 Pilotos | Apagado (círculo de contorno), verde (círculo con ✓), ámbar (rombo con !), rojo (octógono con ✕). 16 px en el HUD, 24 en la puerta. La alarma late **2 veces en un fallo y 3 en la alarma general, a 500 ms por latido** [canon K58]; con movimiento reducido queda fija. |
-| C12 Pestañas | Separadores de archivador: la elegida comparte superficie con su panel, con raya de latón de 3 px y peso 600 (no solo color). Activación automática en paneles ligeros y manual en los pesados (vista Ciudad, Código y Lámina en móvil). En móvil, si no caben, desplazamiento lateral **y** un botón «Más pestañas». |
-| C13 Fichas de papel | Escribano (banda de error o de éxito y sello del artículo), nota al margen (banda de aviso y letra a lápiz), parte de la inspectora (papel de libreta, banda gris azulada, linterna), chuleta (papel doblado). Radio 4, nivel de relieve más alto. |
-| C14 Etiqueta de equipaje | Cartón con un extremo cortado y un ojal con cordel que apunta al término (subrayado de puntos de latón). Al pasar el puntero o enfocar, solo la definición (`role="tooltip"`); al pulsar, un panel con la metáfora y «Abrir en el cuaderno». Se cierra con `Escape` sin mover el foco y no desaparece al pasar el puntero por encima (WCAG 1.4.13). |
-| C20 Interruptor | `role="switch"`, palanca de 52 × 32 px (zona de 52 × 44), con el estado escrito al lado («Sí» o «No»). |
-| C21 Regulador | Raíl grabado, mando de latón con forma de mando de radio (32 px, zona de 44), valor escrito al lado («125 %»); flechas, `Re Pág`, `Av Pág`, `Inicio` y `Fin`; `aria-valuetext` legible («125 por ciento»). |
-| C22 Placa | El `h1` de cada pantalla: latón con esquinas achaflanadas y dos tornillos, título en Besley 700 y línea secundaria en Archivo. La única mayúscula espaciada de todo el juego es la placa del fabricante, «FERRÁN Y CÍA.», que es decorativa. |
-| C23 HUD | `<header>` de 64 px (56 en móvil): placa, bolsa, monedas, pilotos, indicador del taller (escritorio), Cuaderno y Pausa, siempre en el mismo orden (WCAG 3.2.3). No es fijo en escritorio si la cerradura cabe sin desplazar; si la pantalla se desplaza, sí, con `scroll-padding-top`. |
-| C24 Bocadillo | Retrato (6 expresiones), nombre en Besley, texto de 18/28 px con 64 caracteres por línea como mucho, entre comillas angulares; banda izquierda con el color del personaje **y** su nombre escrito. |
-| C25 Ficha arrastrable | Papel con texto en Recursive y asa de agarre con nombre «Mover»; estados en la bandeja, cogida, colocada, correcta y «Sobra». Arrastrar nunca es la única forma. |
-| C26 Selector de seguridad | Tres teclas de baquelita: «Lo sé», «Creo que sí», «Lo dudo», con la etiqueta «Tu seguridad (opcional)» y la ayuda «Nos ayuda a saber qué repasar». |
-| C27 Ferro | El cangrejo de latón (64 px) con una etiqueta y «Entendido». No roba el foco ni tapa lo que señala. Con Completas camina de lado hasta el objetivo (600 ms) y levanta la pinza; con Reducidas aparece al lado; con Mínimas no aparece y el objetivo recibe un marco de latón fijo. |
-| C28 Subtítulos de sonido | Banda abajo a la izquierda con lo que suena entre corchetes («[la rueda encaja]», «[alarma]»), 16 px, como mucho 2 a la vez, 3 s cada uno. **Activados por defecto** [canon K62]. Ocultos al lector de pantalla (los eventos ya se anuncian con su texto). |
-| C29 Campo y terminal | Campo grabado, radio 6, etiqueta visible encima y ayuda debajo; el error, con ✕ y texto. La terminal del taller es una región `role="log"` que solo anuncia el resumen al terminar. |
-| C30 Enlaces | Latón **y** subrayado siempre. Los externos llevan el icono «sale fuera» y «(se abre en otra pestaña)» en su nombre. El texto dice el destino, nunca «aquí». |
-| C31 Línea de tranvía | Lista ordenada con la vía de latón (recorrido) y discontinua (por recorrer); discos de 32 px con anillo segmentado; filas de 56 px de alto. |
-| C32 Hoja inferior | Sube desde abajo, modal, con título, asa, «Cerrar» y contenido desplazable; se cierra también con el botón atrás o deslizando (nunca es la única forma). Alto máximo: 90 %. |
-| C33 Huecos de carga | Rectángulos grabados con la forma del contenido, **sin brillo animado**, solo si la carga pasa de 300 ms; con más de 2 s, «Cargando El Puerto...». |
+| CMP-06 Rango | Carné de papel con silueta, pañuelo, alias, título, rango con su sello y la barra de oficio (4.12.3). |
+| CMP-07 Llave | Cabeza con ojal, caña y **de 0 a 3 dientes**; contorno de 1,5 px en el color del texto (de día, el latón solo daría 1,39:1 sobre el celadón); pulida con brillo; consolidada con grabado; estrellita si estuvo pulida; óxido con mancha, textura y palabra. Tamaños de 48, 24 y 16 px. Nunca se balancea. |
+| CMP-08 Pilotos | Apagado (círculo de contorno), verde (círculo con ✓), ámbar de aviso (triángulo con !, la misma forma de aviso de 5.3.4), ámbar ocupado (círculo con reloj, por ejemplo «Compilando»), rojo (octógono con ✕). El rombo queda solo para las insignias secretas. 16 px en el HUD, 24 en la puerta. La alarma late **2 veces en un fallo y 3 en la alarma general, a 500 ms por latido** [canon K58]; con movimiento reducido queda fija. |
+| CMP-12 Pestañas | Separadores de archivador: la elegida comparte superficie con su panel, con raya de latón de 3 px y peso 600 (no solo color). Activación automática en paneles ligeros y manual en los pesados (vista Ciudad, Código y Lámina en móvil). En móvil, si no caben, desplazamiento lateral **y** un botón «Más pestañas». |
+| CMP-13 Fichas de papel | Escribano (banda de error o de éxito y sello del artículo), nota al margen (banda de aviso y letra a lápiz), parte de la inspectora (papel de libreta, banda gris azulada, linterna), chuleta (papel doblado). Radio 4, nivel de relieve más alto. |
+| CMP-14 Etiqueta de equipaje | Cartón con un extremo cortado y un ojal con cordel que apunta al término (subrayado de puntos de latón). Al pasar el puntero o enfocar, solo la definición (`role="tooltip"`); al pulsar, un panel con la metáfora y «Abrir en el cuaderno». Se cierra con `Escape` sin mover el foco y no desaparece al pasar el puntero por encima (WCAG 1.4.13). |
+| CMP-20 Interruptor | `role="switch"`, palanca de 52 × 32 px (zona de 52 × 44), con el estado escrito al lado («Sí» o «No»). |
+| CMP-21 Regulador | Raíl grabado, mando de latón con forma de mando de radio (32 px, zona de 44), valor escrito al lado («125 %»); flechas, `Re Pág`, `Av Pág`, `Inicio` y `Fin`; `aria-valuetext` legible («125 por ciento»). |
+| CMP-22 Placa | El `h1` de cada pantalla: latón con esquinas achaflanadas y dos tornillos, título en Besley 700 y línea secundaria en Archivo. La única mayúscula espaciada de todo el juego es la placa del fabricante, «FERRÁN Y CÍA.», que es decorativa. |
+| CMP-23 HUD | `<header>` de 64 px (56 en móvil): placa, bolsa, monedas, pilotos, indicador del taller (escritorio), Cuaderno y Pausa, siempre en el mismo orden (WCAG 3.2.3). No es fijo en escritorio si la cerradura cabe sin desplazar; si la pantalla se desplaza, sí, con `scroll-padding-top`. |
+| CMP-24 Bocadillo | Retrato (6 expresiones), nombre en Besley, texto de 18/28 px con 64 caracteres por línea como mucho, entre comillas angulares; banda izquierda con el color del personaje **y** su nombre escrito. |
+| CMP-25 Ficha arrastrable | Papel con texto en Recursive y asa de agarre con nombre «Mover»; estados en la bandeja, cogida, colocada, correcta y «Sobra». Arrastrar nunca es la única forma. |
+| CMP-26 Selector de seguridad | Tres teclas de baquelita: «Lo sé», «Creo que sí», «Lo dudo», con la etiqueta «Tu seguridad (opcional)» y la ayuda «Nos ayuda a saber qué repasar». |
+| CMP-27 Ferro | El cangrejo de latón (64 px) con una etiqueta y «Entendido». No roba el foco ni tapa lo que señala. Con Completas camina de lado hasta el objetivo (600 ms) y levanta la pinza; con Reducidas aparece al lado; con Mínimas no aparece y el objetivo recibe un marco de latón fijo. |
+| CMP-28 Subtítulos de sonido | Banda abajo a la izquierda con lo que suena entre corchetes («[la rueda encaja]», «[alarma]»), 16 px, como mucho 2 a la vez, 3 s cada uno. **Activados por defecto** [canon K62]. Ocultos al lector de pantalla (los eventos ya se anuncian con su texto). |
+| CMP-29 Campo y terminal | Campo grabado, radio 6, etiqueta visible encima y ayuda debajo; el error, con ✕ y texto. La terminal del taller es una región `role="log"` que solo anuncia el resumen al terminar. |
+| CMP-30 Enlaces | Latón **y** subrayado siempre. Los externos llevan el icono «sale fuera» y «(se abre en otra pestaña)» en su nombre. El texto dice el destino, nunca «aquí». |
+| CMP-31 Línea de tranvía | Lista ordenada con la vía de latón (recorrido) y discontinua (por recorrer); discos de 32 px con anillo segmentado; filas de 56 px de alto. |
+| CMP-32 Hoja inferior | Sube desde abajo, modal, con título, asa, «Cerrar» y contenido desplazable; se cierra también con el botón atrás o deslizando (nunca es la única forma). Alto máximo: 90 %. |
+| CMP-33 Huecos de carga | Rectángulos grabados con la forma del contenido, **sin brillo animado**, solo si la carga pasa de 300 ms; con más de 2 s, «Cargando El Puerto...». |
 
 [Detalle: biblioteca de componentes de UX](plan/secciones/ux-pantallas-y-componentes.md#4-biblioteca-de-componentes)
 y [componentes firmados de la dirección creativa](plan/secciones/direccion-creativa.md#49-componentes-firmados).
@@ -3142,8 +3537,8 @@ el juego pone también un atributo de texto grande para las pantallas densas.
 
 ### 4.13.2 La regla de los 60 caracteres
 
-Las líneas de código de los retos tienen como mucho 60 columnas (la CI avisa a partir de 60 y da
-error a partir de 72). La ventanilla reserva ese ancho a la escala de texto elegida; la lámina se
+Las líneas de código de los retos se diseñan para 60 columnas (la CI avisa desde 61 y da error desde
+73). La ventanilla reserva ese ancho a la escala de texto elegida; la lámina se
 queda con el resto si le llegan **360 px**; si no, baja.
 
 | Código a | 60 caracteres | Margen y relleno | Ventanilla A |
@@ -3304,7 +3699,7 @@ confunde con «según la hora» [canon K54].
 |---|---|---|
 | Fondo y paneles | Verde botella `#16332C` y `#1F433A` | Celadón `#D8E4DC` y `#EEF4EF` |
 | Texto | Marfil `#F1E8CF` (11,13:1) | Tinta verde `#13281F` (11,88:1) |
-| Acento interactivo | Latón `#E2BC5E` | Bronce `#7A5A10` (solo a 16 px o en negrita) |
+| Acento interactivo | Latón `#E2BC5E` | Bronce `#7A5A10` (4,87:1, AA; de día no se usa en el texto `t-nota` de 14 px) |
 | Ventanilla de código y láminas | Pizarra `#0F2621` | `#F6F9F4` |
 | **Objetos que no cambian** | La esfera del dial (marfil), las placas de latón, la puerta de la portada y el estuche de terciopelo se quedan igual: son objetos y conservan su material con cualquier luz | Igual |
 | Renders 3D | Versión de noche | La misma escena con luz de taller (no un plano técnico) |
@@ -3320,7 +3715,7 @@ confunde con «según la hora» [canon K54].
 | Variante | Noche | Día |
 |---|---|---|
 | **Contraste alto** | Fondo `#0C221C`, texto blanco (16,65:1), acento `#FFD866` (12,10:1) | Fondo blanco, texto `#06140F` (18,84:1), acento `#5A3E00` (9,89:1) |
-| **Colores para daltonismo** (rojo y verde) | Éxito azul `#8CC8FF`, error naranja `#F4975A`, aviso `#F2D35B` | Éxito `#1D5A94`, error `#A4470F`, aviso `#6E5A00` |
+| **Colores para daltonismo** (rojo y verde) | Éxito en marfil `#F1E8CF` con el círculo ✓; error naranja `#F4975A` con el octógono, solo fuera de las láminas; aviso `#F2D35B`; información en marfil | Éxito en tinta `#13281F` con el círculo ✓; error `#A4470F` con el octógono, solo fuera de las láminas; aviso `#6E5A00`; información en tinta |
 | **Esmalte de la interfaz** (mercado) | «Azul telégrafo»: `#172C3D`, `#203A50`, `#0F2130` | «Gris acero»: `#DCE2E4`, `#F0F3F4`, `#F7F9FA` |
 
 Con **contraste alto**: sin superficies intermedias (paneles con borde de 2 px), sin texturas ni
@@ -3329,22 +3724,22 @@ con borde completo, la esfera del dial blanca y la linterna como un recuadro. Co
 sistema de Windows** (`forced-colors`), se respetan los colores del sistema; como los relieves
 desaparecen en ese modo, todos los botones y paneles llevan además un borde transparente que el
 sistema pinta, y las láminas mantienen sus formas (sólido, discontinuo, doble, rayado, punteado). Con
-**colores para daltonismo**, cambian los semánticos de éxito, error y aviso; los estados de la
-memoria no cambian (ya están elegidos para daltonismo) y el óxido conserva su textura. «Azul y
+**colores para daltonismo**, cambian los semánticos de éxito, error, aviso e información; los estados
+de la memoria no cambian (ya están elegidos para daltonismo) y el óxido conserva su textura. Como el
+naranja del error coincidiría con el pase de obra (`--mem-mutable`), **dentro de las láminas no se
+usa color semántico en este modo**: el error se dibuja con el octógono en el color del texto, y el
+éxito ya no es azul, para no confundirse con el pase de visita (`--mem-compartido`) **[canon K88]**.
+El guion de 4.15.7 comprueba que ningún semántico del modo coincida con un `--mem-*`. «Azul y
 amarillo» llegará cuando su paleta esté diseñada y verificada [canon K64].
 
 ### 4.14.5 Dónde entran el 2D y el 3D en la interfaz
 
-| Parte | Técnica | Por qué |
-|---|---|---|
-| Paneles, botones, HUD, menús, ajustes, iconos, insignias, logo | **2D vectorial** (SVG y estilos) | Nítido a cualquier tamaño, cambia de modo por tokens, accesible y ligero |
-| Láminas | **2D SVG generado por el núcleo** a partir del estado de la memoria | Tienen que ser exactas, ir paso a paso, llevar texto real y cambiar de modo |
-| Retratos de personajes | **2D ilustrado** («retrato de rotulista», 6 expresiones) | Expresividad y coste |
-| Puerta de la portada, puerta de cada caja, pestillos | **Híbrido**: render 3D de Blender por capas, con **el dial y las ruedas en SVG encima** | El dial tiene que girar nítido y responder al instante |
-| La apertura | **3D pre-renderizado**: 24 fotogramas sueltos por tipo de caja, de noche y de día | El único momento cinematográfico; pesa poco y funciona en cualquier equipo |
-| Vista Ciudad | **3D pre-renderizado** axonométrico con máscaras de ventanas por distrito | Una sola escena da los dos modos y deja encender ventanas según el progreso |
-| Fondos del plan del Jefe | **3D pre-renderizado** a 1280 × 720, con el desenfoque ya hecho en el render | Se ven desenfocados al 30 %: más resolución sería peso tirado |
-| Ferro | **Modelo 3D renderizado a sprites** | Coherencia con el latón de los objetos |
+La regla es la del capítulo 5: **lo que enseña es 2D** (paneles, botones, HUD, menús, ajustes,
+iconos, insignias, logo, láminas y retratos: nítido, accesible y cambia de modo con los tokens) y
+**lo que emociona es 3D de Blender** renderizado a imagen (la puerta de la portada y la de cada caja,
+con el dial y las ruedas en SVG encima, la apertura de 24 fotogramas, la vista Ciudad, los fondos del
+plan del Jefe y Ferro). La tabla completa, pieza a pieza y con su porqué, está en
+[5.9.1](#591-qué-se-hace-con-cada-técnica).
 
 | Render frontal de la caja fuerte sin dial (base de la zona B) | La misma caja en su vista de héroe, de noche |
 |---|---|
@@ -3361,7 +3756,8 @@ amarillo» llegará cuando su paleta esté diseñada y verificada [canon K64].
 ### 4.15.1 Compromiso
 
 - **Objetivo:** WCAG 2.2 nivel AA en la web y en escritorio, más varios criterios AAA voluntarios.
-- **Alcance:** todo el juego, incluidas las láminas, los minijuegos, el editor y la apertura. Lo que
+- **Alcance:** todo el juego, incluidas las láminas, los minijuegos, el editor, la apertura, la
+  pregunta de los datos de uso, P37 y P38 (4.11.8) [usuario U04]. Lo que
   no puede ser accesible por naturaleza (la vista Ciudad como imagen) tiene una alternativa completa
   (la vista Plano).
 - **Quién lo vigila:** la CI pasa `axe` en cada cambio y hay una revisión manual por versión.
@@ -3378,7 +3774,7 @@ amarillo» llegará cuando su paleta esté diseñada y verificada [canon K64].
 | 1.3.5 Propósito de la entrada (AA) | Alias con `autocomplete="nickname"`; no se piden más datos personales. |
 | 1.4.1 Uso del color (A) | Forma, icono y palabra en pilotos, fichas, estados de memoria, llaves, enlaces y pestañas. |
 | 1.4.2 Control del audio (A) | El audio arranca tras el primer gesto; `M` silencia; volúmenes separados; silencio al cambiar de ventana. |
-| 1.4.3 y 1.4.6 Contraste (AA y AAA) | Texto principal por encima de 11:1 en los dos modos; el latón de día solo a 16 px o en negrita. Nunca texto directamente sobre un render: siempre sobre esmalte o papel. |
+| 1.4.3 y 1.4.6 Contraste (AA y AAA) | 1.4.3 (AA): todo el texto llega a 4,5:1 o más. 1.4.6 (AAA): solo el texto principal, por encima de 11:1 en los dos modos; el secundario y los acentos se quedan en AA (de día, el secundario `#3D584D` da 5,94:1 y el bronce 4,87:1). Regla de diseño: de día, el bronce no se usa en el texto `t-nota` de 14 px. Nunca texto directamente sobre un render: siempre sobre esmalte o papel. |
 | 1.4.4 Tamaño del texto (AA) | Ajuste de 90 a 200 % y zoom de la ventana en escritorio. |
 | 1.4.5 Imágenes de texto (AA) | Todo el texto es texto real, también en láminas y placas; solo el logo fileteado es imagen (con texto alternativo). |
 | 1.4.10 Reajuste (AA) | Funciona a 320 px de ancho. |
@@ -3470,7 +3866,7 @@ el ajuste.
 | Espaciado | Interlineado 1,7, párrafos con doble espacio, palabras a 0,16 em |
 | Medida | 56 caracteres por línea |
 | Sin cursivas | Los términos en inglés, en letra normal: «préstamo (en inglés, borrow)» |
-| Una instrucción visible | Bajo cada pregunta: «Elige una opción. Después pulsa "Probar combinación".» |
+| Una instrucción visible | Bajo cada pregunta: «Elige una opción. Después pulsa “Probar combinación”.» |
 | Iconos siempre con palabra | También en móvil y en el HUD |
 | Menos ornamento | Sin texturas ni fondos ilustrados detrás del texto |
 | Leer en voz alta | Botón junto a cada bloque de texto, con las voces en español del sistema [sin verificar en WebView2; si no hay voz en español, el botón no aparece] |
@@ -3494,7 +3890,12 @@ cobertura («Hay textos fáciles en 7 de los 16 distritos»).
 | Teclado | Cada versión | Manual | Prólogo y un distrito sin ratón |
 | Lectores de pantalla | Cada versión | La matriz de 4.15.4 | Un reto de cada tipo resuelto y una lámina recorrida |
 | Contraste del sistema | Cada versión | Temas de contraste de Windows | Bordes, foco, pilotos y láminas visibles |
-| Personas | Pruebas de juego | De 3 a 5 principiantes; si se puede, alguien con dislexia y alguien con baja visión | Ninguna tarea bloqueada; ninguna lámina marcada como confusa por más de una persona |
+| Personas | Tus sesiones de prueba (7.6.8) [usuario FP9] | Tú, como principiante; no hay probadores externos, así que la dislexia y la baja visión se prueban con los ajustes de lectura y de zoom en las auditorías manuales | Ninguna tarea bloqueada; ninguna lámina que anotes como confusa llega a publicarse sin rediseñar |
+
+Los recorridos de `axe` y las capturas de la regresión visual cubren también, de noche y de día, la
+pregunta de los datos de uso, el ajuste, P37 y P38 con la opción encendida [usuario U04] y los
+estados de la versión temprana (la placa de P01, «Sin servicio todavía» en P05 y P06, la variante
+de P15 y «Esta versión» en P24) [usuario U05]. Lo piden los criterios A4, A9 y A18 de H1 (7.4.4).
 
 [Detalle: accesibilidad en UX](plan/secciones/ux-pantallas-y-componentes.md#6-accesibilidad-wcag-22-aa-y-modo-de-lectura-fácil)
 y [compromisos canónicos](plan/canon.md#d16-accesibilidad).
@@ -3516,6 +3917,7 @@ y [compromisos canónicos](plan/canon.md#d16-accesibilidad).
 | Carga con brillo que recorre | Estados de carga | Huecos grabados quietos. |
 | Confeti o celebración genérica | Insignia conseguida, caja abierta | La celebración es mecánica y del mundo (la cerca cae, los pestillos se retiran, la insignia se clava) y ocurre en un solo sitio: la apertura. |
 | Animación repartida por todas partes | Plano, llavero, expediente | Todo eso es quieto: las llaves no se balancean, el tranvía no cruza la pantalla y la lluvia de la portada solo se oye. La audacia queda en el dial y en la apertura. |
+| Banner de consentimiento que empuja a aceptar | La pregunta de los datos de uso [usuario U04] | Un panel dentro del plano, después del prólogo, una vez por partida: «Compartir datos de uso» y «Ahora no» con el mismo componente y el mismo tamaño, sin colores de «recomendado», sin cuenta atrás, sin premio y apagado por defecto. Sin *cookies* ni banner en la portada (4.11.8). |
 
 [Detalle: revisión de UX](plan/secciones/ux-pantallas-y-componentes.md#8-revisión-contra-los-defaults-genéricos)
 y [autocrítica de las maquetas](plan/secciones/maquetas.md#9-autocrítica-qué-se-vio-en-las-capturas-y-qué-se-corrigió).
@@ -3529,7 +3931,7 @@ y [autocrítica de las maquetas](plan/secciones/maquetas.md#9-autocrítica-qué-
 | Pendiente | Qué falta | Quién lo cierra |
 |---|---|---|
 | Fichas nuevas | P33 a P36 y P08.17 a P08.19 tienen aquí su primera ficha; falta llevarlas a la sección de UX con sus estados completos y maquetar al menos el mercado y el golpe del día | UX, en la Fase P |
-| Maquetas desfasadas | Aplicar la lista e.6 del canon a `portada.html`, `plano.html`, `reto-compila.html`, `lamina-ownership.html`, `logros.html` y `ajustes.html`, y rehacer las capturas | Maquetas, en la Fase P |
+| Maquetas desfasadas | Aplicar la lista e.6 del canon a `portada.html`, `plano.html`, `reto-compila.html`, `lamina-ownership.html`, `logros.html` y `ajustes.html`, y rehacer las capturas. Rehacer `portada.html` con el menú agrupado completo (4.4.1) y capturarla también a 390 px. Rehacer las capturas de reto y de lámina con los colores de código nuevos (5.3.6) | Maquetas, en la Fase P |
 | Pantallas sin maquetar | La apertura, el plan del Jefe, el cuaderno, el llavero, el repaso, la vista Ciudad, el taller, los créditos y la portada sin partida | Maquetas y arte, en H1 y H2 |
 | T03 con más de dos motivos por lado | Confirmar la regla propuesta (dial de dos sectores hasta dos motivos por lado; forma secuencial si hay más) | Temario y motor |
 | Aviso de tiempo en la ronda del sereno | Confirmar el único aviso al lector de pantalla a los 10 segundos | UX, con pruebas de personas [usuario U18] |
@@ -3540,17 +3942,24 @@ y [autocrítica de las maquetas](plan/secciones/maquetas.md#9-autocrítica-qué-
 | Campo `facil` del contenido | Formato y cobertura mínima para la 1.0 | Temario y motor |
 | Eventos que la interfaz necesita | `RuedaVuelve`, `LlaveCambia`, `PistaUsada` y `RefuerzoReme` en la frontera del núcleo (sin `DeudaTuerto`) | Arquitectura |
 | Arte de interfaz | Dial SVG, puerta con 15 pestillos por capas y zonas pulsables, pared de casilleros, estuche, carné, versión de los renders para contraste alto y los 118 dibujos de insignia | Arte |
+| Datos de uso [usuario U04] | Maquetar la pregunta en el plano (escritorio y 390 px), el ajuste, P37 y P38 con sus estados (sin conexión, lote rechazado, recogida cerrada, prueba, vacío) y la versión de lectura fácil; preparar la prueba de comprensión de la pregunta para la ronda R1 (A18) | UX y maquetas, en H1 (AP26) |
+| Versión temprana en abierto [usuario U05] | Maquetar la placa de P01, el estado «Sin servicio todavía» de P05 y P06 (la tablilla), la variante de P15 y el apartado «Esta versión» de P24, de noche y de día | UX y arte, en H1 (AP25) |
 
 **Comprobaciones técnicas pendientes [sin verificar]** (spikes, sobre todo S8 de accesibilidad):
-código como lista ordenada con NVDA y Narrador; firma exacta de la salida del editor en CodeMirror;
+código como lista ordenada con NVDA y Narrador (la prueba a mano sigue pendiente, 7.6.6); la firma de la
+salida del editor en CodeMirror ya está confirmada: `setTabFocusMode(to?: boolean | number)`
+[verificado en S4];
 `calc()` con `ch` en *container queries* (hay alternativa con `ResizeObserver`); voces en español de
 la síntesis de voz dentro de WebView2; fiabilidad de detectar el uso del teclado; zoom de la ventana
 en Tauri y su incidencia conocida al recargar; condiciones de uso del logotipo de Lectura Fácil;
 nombres de los ajustes de puntuación en JAWS y Narrador; ahorro de datos en Safari; métrica real del
 ancho de carácter de Recursive.
 
-**Decisiones del usuario que tocan la interfaz:** U03 (alcance del MVP: qué pantallas y cuántas
-insignias hay en H1), U04 (sin telemetría: la pantalla de privacidad y los ajustes dependen de
-ello), U11 (firma del instalador: texto de P33 sobre SmartScreen), U16 (sin voces: no se muestra el
-regulador «Voces y murmullos»), U17 (recordatorio de repaso en escritorio) y U18 (la ronda del sereno
-en la 1.0).
+**Decisiones del usuario que tocan la interfaz.** Tomadas el 16-12-2026: U03 = (a) [usuario U03],
+paradas 0 a 2 (las pantallas y las 12 insignias de H1); U04 = (b) [usuario U04], datos de uso
+anónimos opcionales (la pregunta, el ajuste, P37 y P38, en 4.11.8); y U05 = (c) [usuario U05], el
+MVP en el dominio principal (la placa «Versión temprana 0.1», «Esta versión» en Créditos, «Sin
+servicio todavía» en P05 y P06, la variante de P15 y el enlace «Jugar al modo clásico (terminal)»,
+paquete AP25). Pendientes: U11 (firma del instalador: texto de P33 sobre SmartScreen), U16 (sin
+voces: no se muestra el regulador «Voces y murmullos»), U17 (recordatorio de repaso en escritorio) y
+U18 (la ronda del sereno en la 1.0).

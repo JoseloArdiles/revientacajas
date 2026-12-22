@@ -70,6 +70,27 @@ elegí la opción A, la recomendada.
 | Revisión del plan | Hecha: apruebo el canon y las secciones ajustadas (FP3, FP11) | 18-12-2026 |
 | FP8, Windows Sandbox | Activado el 18-12-2026 (falta reiniciar el equipo) | 18-12-2026 |
 
+## Tras los *spikes* de H0 (revisión 1.7, 21-12-2026)
+
+Preguntas y propuestas de [`spikes/ajustes-aplicados.md`](spikes/ajustes-aplicados.md). En el plan se
+citan como [usuario rev. 1.7]. En todas elegí la opción recomendada, menos en la apertura corta.
+
+| Tema | Mi decisión | Fecha |
+|---|---|---|
+| U12, encargos del taller con `examples/` | (A) A WebAssembly sin red, con el módulo `azar` en lugar de `rand` (tras S10) | 20-12-2026 |
+| Movimiento reducido del sistema (S3) | El juego empieza en Reducidas | 21-12-2026 |
+| Apertura corta (S6) | Una secuencia propia, en lugar de los fotogramas 1 a 9 | 21-12-2026 |
+| Luz de día de la caja (S6) | La decido al verla en pantalla | Pendiente |
+| Tono del dial (S6) | Se ajusta el marfil en Blender | 21-12-2026 |
+| Notas a lápiz (S11) | Un archivo de fuente aparte, con la primera lámina que las use | 21-12-2026 |
+| Cursivas de Archivo y Besley (S11) | Basta la inclinada del navegador | 21-12-2026 |
+| Etapas 09 a 14 en los encargos (S10) | El límite de tamaño cuenta solo el código | 21-12-2026 |
+| Atraco de la fase 6 (S10) | Todos los turnos de una vez | 21-12-2026 |
+| U17, recordatorio de repaso (S9) | Lo decido al empezar H2 | Pendiente |
+| Columnas de los retos (S5) | Como el validador: 60 sin aviso y 72 como máximo | 21-12-2026 |
+| Correcciones del canon (S8 y S12) | Las dos: los tokens `granate-texto` y `sobre-granate`, y el `id` de distrito con `[0-9]` | 21-12-2026 |
+
 ## Grupo 2 y 3: más adelante
 
-Pendientes, cada una con su fecha en el apartado 7.12.3 del plan (U07 a U19).
+Pendientes, cada una con su fecha en el apartado 7.12.3 del plan (U07 a U19, sin U12, que está arriba,
+ni U13, sin objeto).
