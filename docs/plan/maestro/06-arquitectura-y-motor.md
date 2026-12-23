@@ -300,8 +300,10 @@ conexión).
 | `cargo xtask contenido [--verificar] [--publicacion]` | Valida y compila `contenido/` a JSON; con `--verificar`, contrasta cada programa con `rustc` (6.8). Por defecto salen también los borradores, que hacen falta en `/dev` y en las pruebas; con `--publicacion`, solo lo publicado (7.8.1) |
 | `cargo xtask esquema` | Genera los esquemas JSON del contenido (retos, distritos y catálogos) para que VS Code valide y autocomplete |
 | `cargo xtask tokens` | Genera `tokens.css` desde `tokens.toml` y comprueba los contrastes declarados (6.5.8) [propuesta de este capítulo] |
-| `cargo xtask arte` | Lanza Blender sin ventana y empaqueta las imágenes |
-| `cargo xtask web` | Todo lo anterior más `npm run build`; es el `beforeBuildCommand` de Tauri. Con `--perfil publicacion` (que genera el contenido con `--publicacion`) o `--perfil desarrollo` (con `/dev`), para las URL de versión (6.11.5) [propuesta, usuario U05]. El perfil `desarrollo` es un `--mode` de Vite distinto de `production`: las rutas `/dev/...` responden 404 cuando `import.meta.env.MODE` es `production` (las pruebas compilan con `vite build --mode pruebas`) [verificado en S4] |
+| `cargo xtask arte render`, `convertir` y `comprobar` | Lanza Blender sin ventana y prepara las imágenes, solo si algo ha cambiado (con `--simular` dice qué haría y por qué); la última mira lo ya publicado, sin Blender (5.10.9) |
+| `cargo xtask sonidos [--comprobar]` | Genera lo que lee el motor de sonido desde `contenido/sonidos.toml` (5.13.3) |
+| `cargo xtask creditos [--comprobar] [--publicacion]` | Comprueba que cada archivo que se publica tiene dueño y una licencia aceptada, y genera `CREDITS.md` y los datos de la pantalla Créditos (5.13.9) |
+| `cargo xtask web [--perfil publicacion\|desarrollo] [--con-datos-de-uso]` | La web entera, y se para en lo primero que falla: licencias, WASM, contenido, interfaz y presupuesto; es el `beforeBuildCommand` de Tauri. De serie compila lo que se publica, solo con los distritos terminados; con `--perfil desarrollo`, también los borradores y las páginas `/dev`, para las URL de versión (6.11.5) [usuario U05]. El perfil `desarrollo` es un `--mode` de Vite distinto de `production`: las rutas `/dev/...` responden 404 cuando `import.meta.env.MODE` es `production` (las pruebas compilan con `vite build --mode pruebas`) [verificado en S4] |
 | `cargo xtask presupuesto [--con-datos-de-uso]` | Mide la web ya compilada (`app/build`) y falla si algo supera su presupuesto (6.12.1 y 5.14.4), si alguna página carga CodeMirror nada más abrirse o si los datos de uso están donde no deben (6.11.6). Avisa desde el 80 % |
 | `cargo xtask version [X.Y.Z]` | Dice la versión del juego o la cambia (7.8.4) |
 | `cargo xtask datos informe`, `exportar`, `retencion` y `purgar` | Datos de uso [usuario U04]: informe semanal o de hito solo con agregados, exportación fuera del repositorio, comprobación de la retención y borrado de un día de basura; las lanzas tú, y la sesión de `wrangler` dura lo que la orden (6.11.6) |
@@ -426,6 +428,13 @@ inherits = "release"
 lto = true                     # lto no se puede fijar para un solo paquete: por eso, un perfil propio
 codegen-units = 1
 opt-level = "z"                # optimizado por tamaño (presupuesto de 6.12.1)
+
+[profile.escritorio]           # la app que se publica: tauri build -- --profile escritorio
+inherits = "release"
+opt-level = "s"                # el programa, 21 MB en vez de 32; el taller va igual [medido, 23-12-2026]
+lto = "thin"
+codegen-units = 1
+strip = true
 ```
 
 Más `[workspace.package]` con edición 2024 y `rust-version = "1.100"`, la misma versión que la
@@ -748,15 +757,25 @@ se ven y se oyen, nunca **qué** pasó. Ejemplos:
 
 | Evento | Con «Completas» | Con «Mínimas» | Sonido | Anuncio (`aria-live`) |
 |---|---|---|---|---|
-| `RuedaAlineada` | La rueda gira hasta alinear la muesca (240 ms, curva mecánica) | Aparece alineada | Clic de rueda | «Rueda 3 alineada. Ruedas alineadas: 3 de 5.» |
+| `RuedaAlineada` | La rueda gira hasta alinear la muesca (240 ms, curva mecánica) | Aparece alineada | Clic de rueda | «La rueda encaja. +15 monedas a la bolsa.» |
 | `PilotoEncendido` | El piloto rojo late 2 veces (500 ms por latido, K58) | Se enciende fijo | Campanilla de máquina de escribir | «Alarmas: 1 de 3.» |
 | `AlarmaGeneral` | 3 latidos y la campana (o la versión elegida en Sonido) | Fijo | Timbre, campanilla suave o nada | «Alarma general. La bolsa pierde 20 monedas.» |
 | `CajaDistritoAbierta` | La apertura completa (2600 ms), se salta con cualquier tecla | Cambio directo al estado abierto | Secuencia de la apertura | «Caja del distrito abierta. Pestillo 5 retirado.» |
-| `InsigniaConseguida` | Escala de 0,9 a 1 y un único destello del metal | Aparece clavada | Pin y tres notas con sordina | «Insignia nueva: Ojo de tasador.» |
+| `InsigniaConseguida` | Escala de 0,9 a 1 y un único destello del metal | Aparece clavada | Pin y tres notas con sordina | «Insignia conseguida: Ojo de tasador.» |
 
 Los subtítulos de sonido no van en `aria-live`: son una **banda visual** con `aria-hidden`; el
 lector de pantalla recibe el texto propio de cada evento (arte, desviación 6, K75). Nada parpadea
-más de 2 veces por segundo.
+más de 2 veces por segundo. Los textos de los anuncios son los de 4.15.4.
+
+| Archivo de `lib/director/` | Qué hace |
+|---|---|
+| `puesta.ts` | Convierte los eventos del núcleo en pasos: qué se enseña, cuánto dura, qué suena y qué se anuncia. Si el núcleo añade un evento, no compila hasta decidir cómo se cuenta |
+| `director.ts` | La cola: un paso detrás de otro. Saltar una animación o cambiar de pestaña no pierde ningún paso ni ningún anuncio |
+| `anunciador.ts` | Las dos regiones que leen los lectores de pantalla (4.15.4) |
+
+Una pantalla llama a `director.encolar(puesta(...))` y pinta cada paso. Tras la última rueda, la cola espera a
+«Girar la manivela». Las frases con números o nombres están en `lib/textos.ts`. Falta comprobar que SvelteKit,
+que pone su propia región de anuncios al cambiar de página, no lea nada dos veces.
 
 ### 6.5.5 Estado: quién es dueño de qué
 
@@ -1189,7 +1208,8 @@ propósito, porque su *diff* es exactamente lo que hay que revisar al cambiar de
 `#:schema ../../../esquema/reto.schema.json` en un reto. Es obligatoria: la validación la exige y dice
 qué línea poner. Las reglas de `.taplo.toml` no funcionan en Windows (Taplo 0.10 compara `C:\...` con
 `/C:/...` y nunca coinciden); el archivo se queda para Linux y macOS, donde no se ha probado
-[verificado en S5].
+[verificado en S5]. `sonidos.toml` todavía no tiene esquema: lo comprueba `cargo xtask sonidos`, pero
+VS Code no ayuda a escribirlo.
 
 ### 6.6.2 Identificadores
 
@@ -4168,16 +4188,15 @@ por el tipo de error de wasmtime [verificado en S2].
   `rust-lld`, que viene con `rustup` [verificado: está en la *toolchain* del usuario]. Compila
   también en un Windows **sin** Build Tools [verificado en S2, en Windows Sandbox].
 - **Hasta 8 procesos, no 1:** `rustc` lanza el enlazador como proceso hijo; con un límite de un
-  proceso fallarían todas las compilaciones. `rustc` entra en el Job Object justo después de lanzarlo,
-  cuando todavía no ha lanzado el enlazador; para cerrarlo del todo habría que crearlo suspendido
-  (pendiente, TA01).
+  proceso fallarían todas las compilaciones. `rustc` se crea en pausa, entra en el Job Object y solo
+  entonces empieza a correr: no hay ningún momento en que esté fuera.
 - **La versión de Rust del jugador puede no ser la 1.100.** El taller juzga por **pruebas** (pasa o
   no pasa), no por el texto de los mensajes, así que es robusto. Si es anterior a la 1.85, pide
   `rustup update`.
 - **wasmtime o wasmi:** se empieza con wasmtime 48, la versión con soporte largo (el *sandbox* es su
   producto principal y está muy auditado; 6.3.1 explica por qué la LTS). Si el **programa** del instalador pasa de 25 MB, se cambia a wasmi 2.0.6,
-  un intérprete pequeño también con combustible (K71). Hoy cabe con poco margen: unos 23,7 MB, de los
-  que `syn` con `full` pone unos 2,1 [medido en S10]. Antes de cambiar de intérprete, buscar las
+  un intérprete pequeño también con combustible (K71). Hoy cabe: 21,0 MB con el perfil `escritorio`
+  (6.4.2) [medido, 23-12-2026], de los que `syn` con `full` ponía unos 2 [medido en S10, con el perfil de serie]. Antes de cambiar de intérprete, buscar las
   `#[test]` con las fichas de `rustc_lexer`, que ya es dependencia, ahorraría esos 2 MB.
 - **Salida demasiado larga:** cuando el programa escribe más de la capacidad de la tubería, la
   escritura falla y la instancia termina con error, **sin** ningún `panic!` [verificado en S2 con
@@ -4577,12 +4596,13 @@ Tuerto (`/clasico`) reproduce el clásico con `nucleo::clasico` y enlaza a la te
 |---|---|
 | Formato | Instalador **NSIS** (`Revientacajas_x.y.z_x64-setup.exe`) «solo para este usuario», sin permisos de administrador. MSI no en la 1.0 |
 | WebView2 | `downloadBootstrapper`: Windows 10 y 11 ya lo traen; no añade peso |
-| Tamaño | **≤ 60 MB** [canon, K71]: recursos ≤ 32 MB (arte de los dos modos ≈ 6 MB, solo 2x, y audio Opus ≈ 21 MB) y programa ≤ 25 MB (Tauri, wasmtime, interfaz y núcleo). Hoy, sin los recursos: ejecutable de 22,9 MB e instalador de unos 5,2 MB [medido en S9], y unos 23,7 MB con `syn` [medido en S10]; queda poco margen. Si el programa se pasa, wasmi; si los recursos se pasan, se baja la tasa del audio. **Nunca hay descargas obligatorias tras instalar**: el escritorio juega sin conexión desde el primer minuto |
+| Tamaño | **≤ 60 MB** [canon, K71]: recursos ≤ 32 MB (arte de los dos modos ≈ 6 MB, solo 2x, y audio Opus ≈ 21 MB) y programa ≤ 25 MB (Tauri, wasmtime, interfaz y núcleo). Hoy el programa ocupa **21,0 MB** y el instalador, con los 3,7 MB de arte que ya hay, 9,2 MB [medido, 23-12-2026]. Lo consigue el perfil `escritorio` (6.4.2): con el de serie serían 32. Lo vigila `app/scripts/medir-programa.mjs` en cada publicación. Si el programa se pasa, wasmi; si los recursos se pasan, se baja la tasa del audio. **Nunca hay descargas obligatorias tras instalar**: el escritorio juega sin conexión desde el primer minuto |
 | Dónde | **GitHub Releases**, creadas como **borrador**: el usuario decide cuándo publicar. La web enlaza a la última: «Descargar para Windows (necesario para el taller)» |
-| Actualizaciones | `tauri-plugin-updater` con `latest.json` firmado. La clave privada va como secreto `TAURI_SIGNING_PRIVATE_KEY`, nunca en el repositorio |
+| Actualizaciones | `tauri-plugin-updater` con `latest.json` firmado, solo con la *feature* `actualizaciones`. El juego mira GitHub cuando se pulsa «Buscar actualizaciones», descarga, comprueba la firma y **lanza el instalador al cerrarse**, con la partida ya guardada y sin volver a abrirse. La firma lleva dentro el número de versión: una versión vieja no puede anunciarse como nueva. La clave privada va como secreto `TAURI_SIGNING_PRIVATE_KEY`, nunca en el repositorio; cómo se crea, en `escritorio/ACTUALIZACIONES.md` |
 | Firma de código | Sin firma hasta la 1.0 [usuario U11]: SmartScreen avisará de «editor desconocido». La página de descarga lo explica con capturas y publica el SHA-256 |
 | Configuración | `identifier: "online.joseardiles.revientacajas"`, `frontendDist: "../app/build"`, `devUrl: "http://localhost:5173"`, `beforeBuildCommand: "cargo xtask web"`, la CSP de la web (6.11.1) con `ipc:` y `http://ipc.localhost` en `connect-src`, sin `withGlobalTauri` |
-| Nombre del ejecutable | Hoy se instala como `escritorio.exe` [verificado en S9]. Se fija `mainBinaryName` antes de la primera versión publicada (ES04): cambiarlo después obliga al instalador a limpiar el antiguo |
+| Nombre del ejecutable | `Revientacajas.exe` (`mainBinaryName`): cambiarlo después de publicar obligaría al instalador a limpiar el antiguo. El juego de terminal se llama igual, así que en Windows `cargo build --release` en la raíz pisa el de `target/release`, que es el de las pruebas. El que se publica queda aparte, en `target/escritorio/` |
+| Ventana | Se abre donde se cerró, con el mismo tamaño (`ventana.json`, en `%LOCALAPPDATA%`). Si ese sitio ya no se ve, porque se ha quitado un monitor, sale centrada |
 | Arranque | ≤ 3 s en el equipo de referencia; el núcleo está listo unos 400 ms después de lanzar el proceso [medido en S9] |
 | Otras plataformas | macOS y Linux fuera de la 1.0: Tauri lo permite, pero falta probar el equivalente del Job Object |
 
@@ -4595,13 +4615,13 @@ entorno `produccion` de GitHub exige su aprobación. Los cambios se fusionan con
 
 | Archivo | Cuándo | Trabajos |
 |---|---|---|
-| `ci.yml` | Cada *push* a `main` y cada *pull request* | `rust` (formato y clippy **solo de los crates nuevos**; `cargo build`, `cargo test` y `cargo build --examples` del juego de terminal; pruebas de `nucleo` y `memoria`; el `git diff` contra `clasico-v0.1.0`); `contenido` (6.8.7); `web` (WASM, contenido, compilación, `svelte-check`, vitest, presupuesto, `npm audit signatures`, Playwright con axe en noche, día y movimiento reducido); `taller-windows` (6.10.8, más clippy del escritorio); `flujos` (`zizmor`, que analiza los propios flujos de la CI); `datos` [usuario U04] (el Worker de datos compilado a `wasm32-unknown-unknown`, sus pruebas con D1 local y las nativas de su SQL, Playwright con la opción de datos de uso apagada y encendida, y la comparación de lo capturado con P38; 6.11.6). |
+| `ci.yml` | Cada *push* a `main` y cada *pull request* | `rust` (formato y clippy **solo de los crates nuevos**; `cargo build`, `cargo test` y `cargo build --examples` del juego de terminal; pruebas de `nucleo` y `memoria`; el `git diff` contra `clasico-v0.1.0`); `contenido` (6.8.7); `web` (WASM, contenido, compilación, `svelte-check`, vitest, presupuesto, `npm audit signatures`, Playwright con axe en noche, día y movimiento reducido); `taller-windows` (6.10.8, más clippy del escritorio); `dependencias` (licencias y avisos de seguridad con `cargo-deny`, 7.6.2); Lighthouse, dentro de `web` (7.6.9); `flujos` (`zizmor`, que analiza los propios flujos de la CI); `datos` [usuario U04] (el Worker de datos compilado a `wasm32-unknown-unknown`, sus pruebas con D1 local y las nativas de su SQL, Playwright con la opción de datos de uso apagada y encendida, y la comparación de lo capturado con P38; 6.11.6). |
 | `sensibles.yml` | Cada *pull request*, y al poner o quitar una etiqueta | La comprobación de archivos sensibles, abajo. Va aparte para que poner la etiqueta repita solo esto y no toda la CI |
 | `escritorio-pr.yml` | En las PR que tocan `escritorio/`, `crates/` o la frontera de `app/`, y una vez por semana | `cargo tauri build --debug --no-bundle` en Windows, para que un cambio del núcleo no rompa la app sin que nadie lo vea hasta el día de publicar. De momento lo hace, con las pruebas de humo por CDP (7.6.1), un trabajo de `ci.yml` en cada PR [verificado en S9] |
 | `web.yml` | A mano o con una etiqueta `web-v*` | Dos trabajos [usuario U05]: `compilar` (como `ci.yml`, sin secretos; sube `app/build` como artefacto) y `desplegar` (entorno `produccion`, con tu aprobación: descarga el artefacto y ejecuta `wrangler deploy`). Sin cachés de Rust ni de npm: en un flujo que publica, `zizmor` las marca como envenenamiento de caché, así que compila más despacio que la CI [verificado en S7]. Lleva la bandera de los datos de uso (`PUBLIC_DATOS_USO=si`) solo desde que el Worker de datos (WE06) está desplegado y la `v0.1.0` sale con la opción (regla de 7.4.4); hasta entonces, vacía. El destino real no se compila: lo decide la web al cargar, y solo es real en el dominio principal (6.11.6) [usuario U04] |
 | `web-vista-previa.yml` [usuario U05] | Solo a mano, siempre **desde `main`** (nunca en `pull_request` ni desde un *fork*) | Compila sin secretos (`publicacion` o `desarrollo`; para una PR, la cabeza de esa PR) y deja el artefacto para descargarlo y probarlo en local; solo para una prueba técnica sin personas, sube una URL de versión con alias (`pr-N`, `candidata`) con `wrangler versions upload --preview-alias`, en el entorno `vista-previa` y con tu aprobación [usuario FP14]; el trabajo con el *token* solo toma de la PR el artefacto `app/build` (6.11.5). La candidata es la misma compilación que se publicará: fuera del dominio principal la web usa el destino simulado y nada sale del equipo [usuario U04] |
 | `datos.yml` [usuario U04] | A mano, desde `main`, con aprobación | Despliega el Worker de datos (`deploy/cloudflare/datos/wrangler.jsonc`) y aplica las migraciones de D1 (`wrangler d1 migrations apply`) en el entorno `datos`, el único con el permiso de D1 (6.11.6). Ejecuta wrangler desde `deploy/cloudflare/datos`, porque `build.cwd` es relativo a la carpeta de ejecución [verificado en S12]. Después de cada despliegue, comprueba en el panel que la ruta `/datos/*` sigue en modo de fallo **cerrado** |
-| `escritorio.yml` | Con una etiqueta `v*` | Compila el instalador en `windows-latest` con `tauri-action` y crea la versión como borrador, con aprobación. Es la única compilación con la *feature* `datos-uso` [usuario U04]. Nunca lleva la *feature* `depuracion-remota`, y antes de empaquetar pasa `comprobar-puerto-publicacion.mjs` sobre el ejecutable (6.10.8) |
+| `escritorio.yml` | Con una etiqueta `v*` | Dos trabajos, como `web.yml`: `compilar`, en `windows-latest` y sin secretos, hace el instalador y las notas; `publicar`, con tu aprobación, lo firma y crea la versión como borrador. No usa `tauri-action`, que compila y firma en el mismo sitio: así la clave nunca está donde corre el código de cientos de paquetes. Falla antes de compilar si la etiqueta no es la versión del juego o falta la clave pública. Compila con el perfil `escritorio` (6.4.2) y falla si el programa o el instalador no caben (6.11.3). Es la única compilación con las *features* `datos-uso` [usuario U04] y `actualizaciones`. Nunca lleva la *feature* `depuracion-remota`, y antes de empaquetar pasa `comprobar-puerto-publicacion.mjs` sobre el ejecutable (6.10.8) |
 | `dependabot.yml` | Mensual | Actualizaciones agrupadas por ecosistema (cargo, npm en `app/` y en `deploy/cloudflare`, que tiene su propio `package-lock.json`, y actions), con `cooldown` de 7 días (no propone una versión hasta que lleva una semana publicada); las acciones, por SHA; wasmtime, **solo parches dentro de la LTS 48** (el salto a la LTS 60 es una tarea con fecha, 6.3.1); las mayores (Tauri 3, TypeScript 7.1), en rama aparte. Lo que va unido a otra cosa se sube a mano: `wasm-bindgen` (con su CLI), `worker` (con `worker-build`), `ra-ap-rustc_lexer` (con Rust), `@playwright/test` (con la imagen de la CI y sus capturas), Tauri (los *crates* y los paquetes de npm, a la misma menor) y `rand` (juego congelado) |
 
 ```yaml
@@ -4682,12 +4702,13 @@ crear la etiqueta `clasico-v0.1.0` (decisión explícita en la tarea FP4).
 **Cadena de suministro.** Quien aprueba cada PR todavía está aprendiendo a programar, así que hay
 cambios de seguridad que ninguna revisión humana puede juzgar. Por eso: cada acción de terceros se
 fija por SHA con su versión en un comentario (`actions/checkout@<sha> # v7.0.1`,
-`actions/cache@<sha> # v6.1.0`, `Swatinem/rust-cache@<sha> # v2.9.3`,
-`tauri-apps/tauri-action@<sha> # action-v1.0.0`) y Dependabot las actualiza; cada trabajo declara
+`actions/cache@<sha> # v6.1.0`, `Swatinem/rust-cache@<sha> # v2.9.3`) y Dependabot las actualiza; cada trabajo declara
 sus permisos mínimos y `checkout` lleva `persist-credentials: false`; `zizmor` analiza los flujos;
 `npm ci --ignore-scripts` es lo normal (con una lista corta de excepciones justificadas en
 `app/package.json`) y la CI ejecuta `npm audit signatures`. El trabajo `sensibles` falla si una PR
-cambia `escritorio/capabilities/*.json`, la CSP de `tauri.conf.json` (cuenta el archivo entero),
+cambia `escritorio/capabilities/*.json`, la CSP de `tauri.conf.json` (cuenta el archivo entero), lo que
+firma y comprueba las versiones nuevas (`escritorio/src/actualizaciones.rs` y
+`app/scripts/firmar-instalador.mjs`),
 `.github/workflows/*`, `.github/dependabot.yml`, los límites de `crates/taller` (cuentan todo su
 `src/` y su `Cargo.toml`), `deploy/**` (incluidos `deploy/cloudflare/wrangler.jsonc` y
 `deploy/cloudflare/datos/**`) [usuario U05], `crates/datos-uso/**`, `servicios/datos/**`,
@@ -4869,10 +4890,10 @@ esta VM; si falla, `--edge-ip-version 4`].
 #### Fase 1. El modo clásico, también en `revientacajas-terminal` (WE04; semana del 22-03-2027)
 
 **1.1 PR del agente** (antes, con la etiqueta `seguridad-revisada`, porque toca `deploy/`):
-`deploy/aviso-terminal.sh`, `deploy/aviso.txt` con el texto «antes», `revientacajas-web.service`
-apuntando al envoltorio, `instalar.sh` y `actualizar.sh` que instalan los dos archivos,
-`deploy/comprobar-dominios.sh` y el apartado nuevo de `deploy/README.md`. El contenido exacto está
-en «Archivos nuevos y cambios en `deploy/`», más abajo. La fusionas y haces *push*.
+`deploy/aviso-terminal.sh`, los textos de `deploy/avisos/`, `revientacajas-web.service` apuntando al
+envoltorio, `deploy/comprobar-dominios.sh` y el apartado nuevo de `deploy/README.md` (**escritos**, sin
+fusionar). Qué hace cada uno está en «Archivos nuevos y cambios en `deploy/`», más abajo. Fusionarlos no enseña
+ningún aviso: el día de la fase, otra PR copia `deploy/avisos/antes.txt` a `deploy/aviso.txt`.
 
 **1.2 Segundo nombre en el túnel (VM):**
 
@@ -4896,10 +4917,7 @@ systemctl is-active cloudflared
 # Crear el registro DNS del nombre nuevo (CNAME con proxy hacia el túnel)
 sudo cloudflared tunnel route dns revientacajas revientacajas-terminal.joseardiles.online
 
-# Instalar el aviso «antes» (reinicia el juego: otros segundos de corte en la terminal).
-# Primero el pull y después el guion: actualizar.sh hace su propio «git pull», y bash seguiría
-# leyendo la versión vieja del guion, que instala el servicio nuevo sin el envoltorio ni aviso.txt.
-sudo git -C /opt/revientacajas pull --ff-only
+# Poner el aviso «antes» (reinicia el juego: otros segundos de corte en la terminal)
 sudo bash /opt/revientacajas/deploy/actualizar.sh
 ```
 
@@ -4939,8 +4957,8 @@ partida empezada en `http://` no aparecería en `https://`, y el *service worker
 bash /opt/revientacajas/deploy/comprobar-dominios.sh antes
 curl -fsS https://revientacajas-terminal.joseardiles.online/token      # {"token": ""}
 curl -fsS https://revientacajas-terminal.joseardiles.online/ | grep -o '<title>[^<]*</title>'   # ttyd - Terminal
-# En la VM: el envoltorio existe y el juego arranca (/token lo responde ttyd aunque el juego no arranque)
-test -x /usr/local/bin/revientacajas-aviso && test -r /usr/local/share/revientacajas/aviso.txt && echo "Envoltorio y aviso instalados"
+# En la VM: el aviso está y el juego arranca (/token lo responde ttyd aunque el juego no arranque)
+systemctl cat revientacajas-web | grep -q aviso-terminal.sh && test -r /opt/revientacajas/deploy/aviso.txt && echo "Envoltorio y aviso puestos"
 sudo -u juego timeout 10 /usr/local/bin/revientacajas </dev/null 2>&1 | grep -q 'Bienvenido' && echo "El juego arranca"
 ```
 
@@ -4953,8 +4971,7 @@ Y en el navegador (tú): abre los dos nombres, lee el aviso, pulsa Intro y juega
 
 **1.5 Vuelta atrás:** `sudo cp -a /etc/cloudflared/config.yml.antes-de-WE04 /etc/cloudflared/config.yml`
 y `sudo systemctl restart cloudflared`; en el panel, borrar el registro `revientacajas-terminal`; una
-PR que quite `deploy/aviso.txt`, y después ejecutar `actualizar.sh` (con el `git pull` antes, como
-en 1.2). El dominio principal no se ha tocado.
+PR que quite `deploy/aviso.txt`, y después ejecutar `actualizar.sh`. El dominio principal no se ha tocado.
 
 **Corte:** ninguno en el dominio principal. Las partidas abiertas de la terminal se cortan unos
 segundos en cada reinicio (hecho 12); ttyd vuelve a conectar al recargar.
@@ -5139,68 +5156,17 @@ El criterio B7 de H2 pedía «corte ≤ 5 min, anotado». Pasa a H1 dentro de A1
 
 #### Archivos nuevos y cambios en `deploy/`
 
-**`deploy/aviso-terminal.sh`** (se instala como `/usr/local/bin/revientacajas-aviso`; `src/` no se
-toca):
+| Archivo | Qué hace |
+|---|---|
+| `aviso-terminal.sh` | Enseña `deploy/aviso.txt`, si existe, espera a que se pulse Intro y abre el juego. Sin la espera, el juego limpiaría la pantalla y nadie lo leería. `src/` no se toca |
+| `avisos/antes.txt` y `avisos/despues.txt` | Los dos textos: que el juego se muda, y que esto es ya el modo clásico. Sin fechas (regla 2 de 7.2.6). Para enseñar uno se copia a `deploy/aviso.txt`; para quitarlo, se borra |
+| `revientacajas-web.service` | Al final de `ExecStart`, `/bin/sh /opt/revientacajas/deploy/aviso-terminal.sh` en vez del binario. Mismo usuario `juego` y mismo aislamiento |
 
-```sh
-#!/bin/sh
-# Enseña el aviso del modo clásico, si existe, y abre el juego de terminal.
-# El juego (src/) no cambia: el aviso vive fuera, en deploy/aviso.txt.
-AVISO=/usr/local/share/revientacajas/aviso.txt
-if [ -r "$AVISO" ]; then
-    cat "$AVISO"
-    printf '\n  Pulsa Intro para empezar la noche. '
-    read -r _tecla || exit 0
-    printf '\n'
-fi
-exec /usr/local/bin/revientacajas
-```
-
-La espera de Intro hace falta porque el juego puede limpiar la pantalla al arrancar y el aviso
-desaparecería sin leerse. Si la persona cierra la pestaña, `read` termina y el proceso sale.
-
-**`deploy/aviso.txt`**, texto «antes» (desde WE04 hasta el cambio):
-
-```text
-  Aviso: el juego de terminal se muda
-
-  Este juego ya está también en
-      https://revientacajas-terminal.joseardiles.online
-  Guarda esa dirección: allí seguirá, igual que hoy.
-
-  Dentro de poco, revientacajas.joseardiles.online será la casa
-  del juego nuevo: Revientacajas, el golpe del siglo.
-```
-
-**`deploy/aviso.txt`**, texto «después» (desde el cambio; se quita uno o dos meses más tarde
-borrando el archivo):
-
-```text
-  Estás en el modo clásico: el Revientacajas de terminal original.
-
-  El juego nuevo, Revientacajas: el golpe del siglo, está en
-      https://revientacajas.joseardiles.online
-```
-
-Sin fechas en ninguno de los dos (regla 2 de 7.2.6).
-
-**`deploy/revientacajas-web.service`:** la última línea de `ExecStart` pasa de
-`/usr/local/bin/revientacajas` a `/usr/local/bin/revientacajas-aviso`. Nada más cambia (mismo
-usuario `juego`, mismo aislamiento; el envoltorio solo lee de `/usr/local/share`, que
-`ProtectSystem=strict` permite leer).
-
-**`deploy/actualizar.sh` y `deploy/instalar.sh`:** después de instalar el binario,
-
-```bash
-install -m 755 "$DIR_CODIGO/deploy/aviso-terminal.sh" /usr/local/bin/revientacajas-aviso
-if [ -f "$DIR_CODIGO/deploy/aviso.txt" ]; then
-    install -D -m 644 "$DIR_CODIGO/deploy/aviso.txt" /usr/local/share/revientacajas/aviso.txt
-else
-    rm -f /usr/local/share/revientacajas/aviso.txt
-fi
-```
-
-La comprobación final de `instalar.sh` sigue ejecutando el binario directamente, sin aviso.
+**Nada se copia a `/usr/local`** [corregido, 22-12-2026]. La primera versión de este plan instalaba el
+envoltorio y el aviso con `actualizar.sh`. Tenía una trampa: `actualizar.sh` se actualiza a sí mismo a mitad de
+camino, y la versión vieja habría instalado el servicio nuevo sin el envoltorio que necesita, con el juego caído
+hasta repetirlo. Al leerlos del repositorio, un `git pull` trae a la vez el servicio y lo que usa, e
+`instalar.sh` y `actualizar.sh` no cambian.
 
 **`deploy/comprobar-dominios.sh`** (lo usan las fases 1, 3 y 4 y cualquiera que quiera mirar):
 

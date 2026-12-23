@@ -994,7 +994,7 @@ interfaz solo pinta lo que el núcleo decide.
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| TA01 | `rustc` hacia `wasm32-wasip1`, ejecución en wasmtime, *Job Object* de Windows (límites del proceso), prefiltro con `syn`, límites de canon d.17. **Hecho**, con el texto de «firma cambiada» y los tipos TypeScript generados por `cargo xtask wasm` (`taller.d.ts`); falta crear `rustc` suspendido para meterlo en el *Job Object* sin hueco | 5-8 | NR01, S2 | H0-H2 |
+| TA01 | `rustc` hacia `wasm32-wasip1`, ejecución en wasmtime, *Job Object* de Windows (límites del proceso), prefiltro con `syn`, límites de canon d.17. **Hecho**, con el texto de «firma cambiada» y los tipos TypeScript generados por `cargo xtask wasm` (`taller.d.ts`); `rustc` nace en pausa y no corre hasta estar dentro del *Job Object* | 5-8 | NR01, S2 | H0-H2 |
 | TA02 | Arnés de pruebas ocultas, una instancia por prueba, y arnés propio para las pruebas `#[test]` del jugador (sin libtest, 6.10.4). Criterio: el arnés distingue pánico esperado, pánico con otro mensaje y ausencia de pánico [cumplido en S10]; varios archivos (`[[archivo]]`) en `probar_reto`. **Hecho** | 3-5 | TA01, S10 | H2 |
 | TA03 | Diagnósticos mientras se escribe (`comprobar_codigo`, `--emit=metadata`) con línea y columna. **Hecho** el motor; falta conectarlo al editor en la pantalla del taller | 2-3 | TA01 | H2 |
 | TA04 | Etapas de `examples/` (T14) según U12, con el módulo `azar` en lugar de `rand` y el límite de tamaño contando solo el código (6.10.5). **Hecho** el motor, con las 14 etapas y las cuatro validaciones. La 13 y la 14 no pueden guardar récords: el taller no deja escribir archivos | 3-6 | TA01, S10, U12 | H2 o 1.1 |
@@ -1004,10 +1004,10 @@ interfaz solo pinta lo que el núcleo decide.
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| XT01 | `cargo xtask wasm` (**hecho**) y `cargo xtask web`. El segundo hace falta el día que haya un distrito publicado: hoy `web.yml` y el instalador llevan también los borradores | 2-3 | NR12 | H0 |
+| XT01 | `cargo xtask wasm` y `cargo xtask web`. **Hecho**: `web.yml` y el instalador ya solo llevan los distritos terminados | 2-3 | NR12 | H0 |
 | XT02 | `cargo xtask contenido`: validación, referencias cruzadas, JSON por distrito con *hash*, esquema con `schemars`, `.taplo.toml`. La base viene de S5; en H1a se añadieron las referencias a `conceptos.toml`, `malentendidos.toml`, `libro.toml` y los guiones; las cajas y ranuras de `distrito.toml`; `[[archivo]]`; el presupuesto con brotli; `--publicacion`; y los guiones de S3, que ahora están en `contenido/distritos/*/guiones/` y salen con el resto del JSON (el `build.rs` de `nucleo-web` ya no existe). **Hecho**, también las referencias a insignias, glosario y fichas del Escribano, y el formato del plan del Jefe | 4-6 | NR02, S5 | H0-H1a |
 | XT03 | `--verificar` con `rustc`: compila o no, códigos, salida en el *sandbox* del taller, huecos, permutaciones de *parsons*, arreglos, triple coherencia (`memoria::verificar` y el taller), instantáneas de mensajes, caché por *hash*. El programa terminado de un `montaje` ya se verifica (XT02). **Hecho**, con todos los tipos de reto, las plantillas, las 200 permutaciones al azar de ordenar, la caché por SHA-256 y la traducción de las fichas del Escribano | 6-10 | XT02, TA01, ME01 | H1a-H2 |
-| XT04 | `cargo xtask arte`: Blender sin ventana, AVIF y WebP | 2-4 | A301 | H1 |
+| XT04 | `cargo xtask arte`: Blender sin ventana, AVIF y WebP. **Hecho** `render`, `convertir` y `comprobar`; `svg` y `audio`, cuando haya originales que preparar | 2-4 | A301 | H1 |
 | XT05 | `presupuesto`, `version` (un solo número para escritorio y app), extracción de `rayos-x`. **Hecho** | 2-3 | XT01 | H1-v0.3 |
 | XT06 [canon] | Lint pedagógico y del canon (verbos de b.9, términos prohibidos de b.10); `cargo xtask diario analizar` para los diarios de sesión, con las métricas compartidas con `cargo xtask datos` (NR16) [usuario U04]. **Hecho** | 2-4 | XT02 y el canon (hecho) | H1 |
 | XT07 [nuevo, usuario U04] | `cargo xtask datos` (`informe`, `exportar`, `retencion`, `purgar`) y las consultas guardadas (solo `SELECT`, siempre con `dia`), sin sesión persistente de `wrangler`; exportaciones sin la columna `sesion`; comprobación en la CI de que la compilación por defecto no contiene `/datos/v1/`. **Hecho**, probado con una base local; falta la remota | 1-2 | WE06, XT06 | H1 |
@@ -1112,7 +1112,7 @@ ritmo de producción es **una caja por semana**:
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| AU01 | Motor de audio: buses, subtítulos de sonido, mono, modo calma, silencio al perder el foco, bajar al leer | 3-5 | AP01 | H1a-H1 |
+| AU01 | Motor de audio: buses, subtítulos de sonido, mono, modo calma, silencio al perder el foco, bajar al leer. **Hecho** el motor, con su banco `/dev/sonido`; faltan los sonidos sueltos de los ambientes y conectarlo a Ajustes y a las pantallas | 3-5 | AP01 | H1a-H1 |
 | AU02 | Efectos: selección CC0, grabación propia, edición, variaciones | 5-9 | Ninguna | H1-H2 |
 | AU03 | Ambientes de 17 lugares (bucles de más de 60 s) | 6-10 | Ninguna | H1-v0.6 |
 | AU04 | Música del MVP (4 piezas de una capa) | 3-6 | U09 | H1 |
@@ -1129,23 +1129,23 @@ ritmo de producción es **una caja por semana**:
 | ES01 | Esqueleto Tauri | 1-2 | AP01, S1 | H0 |
 | ES02 | Comandos de partida: guardar, cargar, exportar, importar; escritura atómica; 3 copias. **Hecho**, también en la web (6.5.7) y probado con la app abierta (E2E-18) | 2-4 | NR09 | H2 |
 | ES03 | Comandos del taller (6.10.3), permisos de Tauri, CSP. **Hecho** | 2-3 | TA01 | H2 |
-| ES04 | Instalador NSIS (≤ 60 MB), actualizaciones firmadas, una sola instancia (**hecha**), estado de ventana, iconos; fijar `mainBinaryName` antes de la primera versión (hoy se instala `escritorio.exe`) y pasar `comprobar-puerto-publicacion.mjs` [S9] | 3-5 | ES02 | H2 |
+| ES04 | Instalador NSIS (≤ 60 MB), actualizaciones firmadas, una sola instancia, estado de ventana, iconos, `mainBinaryName` y `comprobar-puerto-publicacion.mjs` [S9]. **Hecho**; las actualizaciones están apagadas hasta que crees la clave de firma (`escritorio/ACTUALIZACIONES.md`), y falta la prueba en Windows Sandbox | 3-5 | ES02 | H2 |
 | ES05 | Pruebas de extremo a extremo del escritorio, con Playwright por CDP (7.6.1) [S9] | 2-4 | ES04, S9 | H0-H2 |
 | ES06 | Página de descarga, guía de SmartScreen, SHA-256 | 1-2 | ES04 | H2 |
 | ES07 [nuevo, usuario U04] | Escritorio: comandos `datos_uso_enviar` y `datos_uso_borrar`, **hechos**, con dirección fija y validación; capacidad declarada; sin tocar la CSP de la ventana; prueba de que el taller no produce hechos con código ni mensajes de `rustc` (falta: va con la pantalla del taller, que es la que apunta el hecho; hoy el hecho no tiene dónde llevar texto) | 1-2 | ES03, NR16 | H2 |
 | WE01 | Configuración del Worker, `_headers`, CSP con *hashes* | 1-2 | AP01, S7 | H0 |
 | WE02 [usuario U05] | URL de versión con alias (`pr-N`, `candidata`) y sufijo difícil de adivinar, solo para pruebas técnicas sin personas y apagadas fuera de ellas (`workers_dev` y `preview_urls` en `false`), sin Access [usuario FP14]; descarga de la candidata para jugarla en local; flujo `web-vista-previa.yml` que vive en `main` y no ejecuta nada de la PR en el trabajo con *token*; perfiles de compilación `publicacion` y `desarrollo`; entornos `vista-previa` y `produccion` limitados a `main` y a las etiquetas | 1-2 (era 1) | WE01, S7, FP14 | H0-H1a (era H1) |
 | WE03 [retirado, usuario U05] | ~~Migración del dominio en H2, con aviso en la vista previa e invitación a importar~~. Lo sustituyen WE04 y WE05; la mudanza de partidas ya no existe | 0 (era 1-2) | | |
-| WE04 [nuevo, usuario U05] | **Mudanza del modo clásico** a `revientacajas-terminal` (6.11.5, fases 1 y 2): segundo nombre en el túnel y su DNS; `deploy/aviso-terminal.sh`, `deploy/aviso.txt` («antes»), cambios en `revientacajas-web.service`, `instalar.sh` y `actualizar.sh`; `deploy/comprobar-dominios.sh`; redirección a HTTPS; **ensayo general** en `revientacajas-ensayo`, anotado | 1-2 | FP14, WE02, S7 | H1a (semana del 22-03-2027) |
+| WE04 [nuevo, usuario U05] | **Mudanza del modo clásico** a `revientacajas-terminal` (6.11.5, fases 1 y 2): segundo nombre en el túnel y su DNS; `deploy/aviso-terminal.sh`, los textos de `deploy/avisos/`, `revientacajas-web.service` y `deploy/comprobar-dominios.sh` (**escritos**; falta todo lo que se hace en la VM y en el panel); redirección a HTTPS; **ensayo general** en `revientacajas-ensayo`, anotado | 1-2 | FP14, WE02, S7 | H1a (semana del 22-03-2027) |
 | WE05 [nuevo, usuario U05] | **El cambio y la limpieza** (6.11.5, fases 3 y 4): PR de `wrangler.jsonc` con la ruta y `workers_dev: false`; `web.yml` en dos trabajos; aviso «después»; antes del cambio, Bot Fight Mode apagado en la zona y una *Configuration Rule* que apague Email Address Obfuscation y Rocket Loader para el nombre del juego; el día de publicar, el cambio; entre 7 y 14 días después, de ruta a dominio personalizado y fuera el nombre viejo del túnel; registro. No toca la ruta `/datos/*` del Worker de datos | 1-2 | WE04, CI04, AP25, DO02, criterios de H1; DO07 si la `v0.1.0` sale con los datos de uso encendidos | H1 (día de publicar) y las dos semanas siguientes |
 | WE06 [nuevo, usuario U04] | Worker de datos `revientacajas-datos` en `servicios/datos/` (Rust): ruta `/datos/*` en modo cerrado (puesto en el panel y comprobado tras cada despliegue), D1 con jurisdicción UE y migraciones, `POST /datos/v1/lotes` y `/datos/v1/borrar` (hasta 100 sesiones, en dos pasos), límites por sesión, tope diario de filas y sesiones nuevas, interruptor general, Cron de retención, sin registros; la regla del WAF, documentada para que la crees tú | 2-4 | S12, NR16, WE01 | H1 |
 | WE07 [nuevo, usuario U04] | Totales mensuales (Cron) y consultas de H2 (repaso, taller), **hechos**; revisión de cuotas | 1-2 | WE06 | H2 (antes del 24-11-2027) |
 | CI01 | Flujo base: formato y `clippy` solo de los crates nuevos; `cargo build`, `cargo test` y ejemplos del clásico; `git diff` contra `clasico-v0.1.0` con `fetch-depth: 0` (6.11.4) | 1-2 | NR01 | H0 |
 | CI02 | Trabajos de contenido, web y taller en Windows | 2-3 | XT03 | H1a |
 | CI03 | Matriz de Playwright, axe y regresión visual en contenedor. La visual compila Rust dentro del contenedor: si tarda demasiado, el trabajo «Web» le pasa el WASM como artefacto; falta la etiqueta `actualizar-capturas` (7.6.5) [S11] | 2-4 | AP18, S11 | H0-H1 |
-| CI04 | Flujos de publicación web y escritorio, entornos y secretos | 1-2 | WE01, ES04 | H1-H2 |
-| CI05 | Dependabot (con `cooldown` de 7 días), presupuestos, Lighthouse CI, `cargo-deny`; acciones fijadas por SHA, `zizmor`, permisos mínimos, `npm ci --ignore-scripts`, `npm audit signatures` y la comprobación de archivos sensibles con la etiqueta `seguridad-revisada` (6.11.4); la lista de sensibles incluye `deploy/**` y `deploy/cloudflare/wrangler.jsonc` [usuario U05]. Dependabot lleva también una entrada de npm para `deploy/cloudflare`, que tiene su propio `package-lock.json` [S7]. **Hecho tras H0:** Dependabot, las acciones por SHA, `zizmor`, los permisos mínimos y `sensibles`. También los presupuestos (`cargo xtask presupuesto`, que sustituye a `medir-editor.mjs`). Faltan Lighthouse CI y `cargo-deny` | 1-2 | CI01 | H1 |
-| CI06 | Notas de versión con `git-cliff` | 1 | Ninguna | H1 |
+| CI04 | Flujos de publicación web y escritorio, entornos y secretos. **Escritos** los dos flujos; el del escritorio espera la clave de firma (ES04) | 1-2 | WE01, ES04 | H1-H2 |
+| CI05 | Dependabot (con `cooldown` de 7 días), presupuestos, Lighthouse CI, `cargo-deny`; acciones fijadas por SHA, `zizmor`, permisos mínimos, `npm ci --ignore-scripts`, `npm audit signatures` y la comprobación de archivos sensibles con la etiqueta `seguridad-revisada` (6.11.4); la lista de sensibles incluye `deploy/**` y `deploy/cloudflare/wrangler.jsonc` [usuario U05]. Dependabot lleva también una entrada de npm para `deploy/cloudflare`, que tiene su propio `package-lock.json` [S7]. **Hecho tras H0:** Dependabot, las acciones por SHA, `zizmor`, los permisos mínimos y `sensibles`. También los presupuestos (`cargo xtask presupuesto`, que sustituye a `medir-editor.mjs`), Lighthouse CI (`herramientas/lighthouse/`) y `cargo-deny` (`deny.toml`) | 1-2 | CI01 | H1 |
+| CI06 | Notas de versión con `git-cliff` (`cliff.toml`, 7.8.2). **Hecho** | 1 | Ninguna | H1 |
 | CI07 [nuevo, usuario U04] | Trabajo `datos` de la CI (Worker a `wasm32-unknown-unknown`, pruebas con D1 local, Playwright con la opción apagada y encendida, comparación de lo capturado con P38); flujo `datos.yml` de despliegue y migraciones con aprobación, en el entorno `datos`; ampliar la lista de `sensibles` (también `xtask/src/datos*`). **Hecho**; la comparación con P38, cuando exista esa pantalla | 1-2 | CI04, WE06 | H1 |
 | QA01 | Plan de pruebas y archivos de referencia (partidas, retos) | 2-3 | Ninguna | H0 |
 | QA02 | Recorridos de extremo a extremo | 8-14 | AP* | H1-H4, continuo |
@@ -1440,7 +1440,7 @@ de más de 72 columnas, término prohibido del canon). La prueba pasa solo si la
 |---|---|---|---|
 | Cobertura de líneas en `nucleo` y `memoria` | `cargo-llvm-cov` 0.9.4 | ≥ 85 % | Solo si cae más de 5 puntos en una PR |
 | Cobertura en `taller` | Igual | ≥ 70 % | No |
-| Licencias de dependencias y avisos de seguridad | `cargo-deny` 0.22.3 | Solo licencias permitidas (MIT, Apache-2.0, BSD, ISC, Zlib, Unicode y las que apruebes); cero avisos sin revisar | Sí, desde H1 |
+| Licencias de dependencias y avisos de seguridad | `cargo-deny` 0.22.3 (`deny.toml`), en lo que se publica: Windows y web | Solo licencias permitidas (MIT, Apache-2.0, BSD, ISC, Zlib, Unicode y las que apruebes); cero avisos sin revisar. **Pendientes de tu visto bueno:** cinco piezas de dentro de Tauri con MPL-2.0, que solo obliga a publicar los cambios que se hagan en ellas, y no se hace ninguno | Sí |
 
 ### 7.6.3 Pruebas de componentes
 
@@ -1827,7 +1827,7 @@ siguiente sesión. Todo cambio de contenido vuelve a pasar la verificación de l
 | Medida | Presupuesto | Cómo se mide |
 |---|---|---|
 | Respuesta visible al pulsar | ≤ 100 ms | Prueba de extremo a extremo con marcas de tiempo |
-| INP (tiempo hasta la siguiente imagen tras una interacción, percentil 75) | ≤ 200 ms | Lighthouse CI y medición manual |
+| INP (tiempo hasta la siguiente imagen tras una interacción, percentil 75) | ≤ 200 ms | A mano: hace falta alguien tocando. En la CI, lo más parecido es el tiempo que la página no contesta al cargar (TBT de Lighthouse), también ≤ 200 ms |
 | CLS (cuánto se mueve el contenido mientras carga) | ≤ 0,1 | Lighthouse CI |
 | `despachar` | ≤ 5 ms (percentil 95) en el móvil de referencia | Prueba de rendimiento en navegador |
 | Disposición de una lámina | ≤ 20 ms | Ídem |
@@ -2048,7 +2048,8 @@ contenido. **Sin líneas de coautoría ni menciones a herramientas** en *commits
 preferencia). Los *commits* los haces tú, o un agente **solo cuando tú lo pides**; el *push* y los
 despliegues, siempre tú. `git-cliff` 2.14.2 agrupa el registro en tres apartados para las notas de
 versión: «Para jugar» (contenido, interfaz, láminas, arte, audio), «Por dentro» (*crates*, CI) y
-«Documentación».
+«Documentación». Lo decide el área que va delante de los dos puntos (`cliff.toml`); lo que no la lleva cae en
+«Por dentro». Los `RUPTURA:` salen destacados.
 
 ### 7.8.3 Peticiones de cambio (PR)
 

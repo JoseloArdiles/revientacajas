@@ -1960,9 +1960,9 @@ La receta de la apertura añade una línea
 |---|---|
 | `cargo xtask arte render` | Lanza Blender por receta y **salta lo que no ha cambiado** (guarda una huella del `.blend`, la receta, los guiones y la versión de Blender) |
 | `cargo xtask arte convertir` | Maestros a AVIF y WebP en 1x y 2x, nombres con huella, `manifiesto.json`. **No vuelve a escribir** lo que viene de un maestro sin cambios (5.10.1) [S6] |
-| `cargo xtask arte svg` | Optimiza y comprueba los SVG (5.11) |
-| `cargo xtask arte audio` | Normaliza, codifica y arma los paquetes de efectos (5.13) |
-| `cargo xtask arte comprobar` | Nombres, parejas AVIF y WebP, dimensiones, créditos y presupuesto |
+| `cargo xtask arte svg` (sin hacer) | Optimiza y comprueba los SVG (5.11) |
+| `cargo xtask arte audio` (sin hacer) | Normaliza, codifica y arma los paquetes de efectos (5.13) |
+| `cargo xtask arte comprobar` | Nombres, parejas AVIF y WebP y dimensiones, sin Blender ni Python: lo pasa la CI. Los créditos los mira `cargo xtask creditos`, y el peso, `cargo xtask presupuesto` |
 
 Un Blender por tarjeta gráfica: dos procesos en paralelo no aceleran EEVEE y pueden quedarse sin
 memoria.
@@ -2472,6 +2472,10 @@ Detalles que importan:
 | Efectos | Picos de −6 dBFS como mucho | −6 dBTP | |
 | Interfaz | Picos de −12 dBFS como mucho | −12 dBTP | Discretos |
 
+**Los volúmenes de Ajustes** siguen una curva, porque el oído no es lineal: 80 baja unos 4 dB, y 50, 12. El
+limitador de los navegadores sube el conjunto 1,7 dB, y el motor los resta. Cada bus lleva además una fuente
+muda: Chromium deja de calcular los que no suenan, y sus rampas de volumen se quedaban a medias [medido].
+
 Se miden con ffmpeg (`loudnorm` en dos pasadas y `volumedetect`). En la prueba, la lluvia sintética
 salió a −17,9 LUFS (hay que bajarla 6 dB para el bus de ambiente) y el tic del dial a −15 dBFS de
 pico [medido]. Un limitador final evita saturar si coinciden muchos efectos. Son valores para ajustar
@@ -2492,12 +2496,15 @@ de oído: no hay un estándar único para juegos web.
 - **Volúmenes separados** (por defecto): General 80, Música 60, Ambiente 50, Efectos 80 e Interfaz
   60 (K63).
 - **Audio en mono** para quien oye por un solo oído (No por defecto).
-- **Modo calma:** sin alarmas sonoras (se cambian por la campanilla suave) y sin música de tensión.
+- **Modo calma:** sin alarmas sonoras (se cambian por la campanilla suave) y sin música de tensión. Los dos
+  primeros pilotos no son una alarma: suena `escribano_rechaza`.
 - **Alarma de la caja del distrito:** Timbre (por defecto), Campanilla suave o Solo visual. En las
   cajas normales, siempre la campanilla suave.
 - **Sin agudos penetrantes:** nada de pitidos continuos por encima de 4 kHz en las alarmas.
 - **Bajar la música al leer** (Sí, −8 dB) y **Música que crece con las ruedas** (Sí) se pueden apagar.
-- Tecla `M`: silenciar o devolver el sonido en cualquier pantalla.
+- Tecla `M`: silenciar o devolver el sonido en cualquier pantalla. No se recuerda al volver a abrir el juego.
+- **Por decidir:** `escribano_rechaza` suena también cuando el código compila y la respuesta falla, y ahí su
+  subtítulo, «[ding: no compila]», confunde.
 - **Sin salida de sonido** (un equipo sin altavoces ni auriculares) es un caso normal: el juego sigue
   en silencio y no enseña ningún error [S7].
 
@@ -2546,16 +2553,19 @@ de oído: no hay un estándar único para juegos web.
 | «Lo encontré en internet» | **No** | Sin licencia escrita no entra |
 
 **Terceros ya identificados:** el HDRI `studio.exr` de Blender (Greg Zaal, Poly Haven, CC0
-[verificado]); los paquetes de Kenney (CC0); Freesound 678254 «Bank Vault Combination Lock Sound -
+por confirmar en su ficha); los paquetes de Kenney (CC0); Freesound 678254 «Bank Vault Combination Lock Sound -
 V6» de Pixeliota (CC0 [verificado]) y los candidatos CC0 de efectos y ambientes, que se confirman
-ficha a ficha; Sonniss; VCSL; Salamander Grand Piano; y las cuatro tipografías OFL.
+ficha a ficha; Sonniss; VCSL; Salamander Grand Piano; y las tipografías OFL (hoy, tres).
 
 **El registro `arte/CREDITOS.toml`** ([ejemplo real](plan/arte/CREDITOS.toml)) apunta cada recurso
 de terceros con título, autor, licencia, ficha de origen, fecha de consulta, cambios y dónde se usa;
 lo propio se declara aparte. La orden `cargo xtask creditos` **falla si un archivo publicado no está
 en el registro**, y genera la pantalla «Créditos» (Música, Sonido, Imagen, Tipografía y
 Herramientas, con un homenaje en ASCII al juego de terminal original al final) y el `CREDITS.md` del
-repositorio.
+repositorio. Con `--publicacion` falla también si algo tiene una tarea pendiente. Hoy quedan dos: volver a
+renderizar la caja fuerte con Besley, porque su dial lleva Georgia, que no se puede repartir, y confirmar en su
+ficha la licencia del HDRI. Hasta entonces no se puede publicar la web. No mira las imágenes que una página
+importa desde `app/src/`: hoy son dos, propias, de la prueba `/dev/despliegue`, y se irán con ella.
 
 **Licencia del arte propio** **[usuario U01]**: elegiste la opción (a) el 16-12-2026, código «MIT o
 Apache-2.0» y contenido didáctico CC BY-SA 4.0. El arte, la música y los sonidos propios van con
@@ -2576,7 +2586,7 @@ CC BY 4.0 explícita y entrega de las pistas y proyectos.
 
 | Recurso | Presupuesto |
 |---|---|
-| **Primera pantalla jugable** (la primera rueda del prólogo, lista para responder) **[canon K99]** | **≤ 490 KB y ≤ 4 s** en un móvil medio con 4G (el «4G simulado» de Lighthouse: unos 1,6 Mbit/s y el procesador frenado 4 veces). Se mide con el LCP de Lighthouse móvil, 3,6 s en S7, y con la marca `nucleo-listo` con el 4G rápido de las DevTools y la CPU ×4, 1,55 s en local y 1,67 en Cloudflare (7.6.9) [medido en S7] |
+| **Primera pantalla jugable** (la primera rueda del prólogo, lista para responder) **[canon K99]** | **≤ 490 KB y ≤ 4 s** en un móvil medio con 4G (el «4G simulado» de Lighthouse: unos 1,6 Mbit/s y el procesador frenado 4 veces). Se mide con el LCP de Lighthouse móvil, 3,6 s en S7 y 3,7 el 23-12-2026, y con la marca `nucleo-listo` con el 4G rápido de las DevTools y la CPU ×4, 1,55 s en local y 1,67 en Cloudflare (7.6.9) [medido en S7] |
 | Reparto de esos 490 KB (comprimidos con brotli; las fuentes `woff2` ya vienen comprimidas) | Interfaz ≤ 100 KB, núcleo en WebAssembly ≤ 200 KB (el motor de las láminas va en otro archivo, que se descarga con la primera: 6.12.1), fuentes ≤ 90 KB (solo Archivo y Besley al abrir; Recursive al mostrar el primer código y Atkinson al activar la lectura fácil), arte ≤ 60 KB (portada a 1x, logo, iconos, dial y la taquilla de la estación) y contenido ≤ 40 KB (`indice.json` y el JSON del prólogo). Las partes suman el total |
 | Arte por parada / audio por parada | ≤ 300 KB / ≤ 1,2 MB (diferido y solo con sonido) |
 | Por tipo de caja | ≤ 25 KB de capa frontal + 60 KB de cerradura de cristal, y ≤ 500 KB de apertura a 2x, medidos en AVIF (5.7.4) |
