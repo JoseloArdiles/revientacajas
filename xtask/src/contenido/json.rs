@@ -3,9 +3,9 @@
 //! - `indice.json`: distritos, cajas, conceptos y secciones del Libro. Se descarga al abrir el juego.
 //! - `coleccion.<huella>.json`: las insignias, los cosméticos y el glosario. Se descarga después: para
 //!   jugar no hace falta.
-//! - `distritos/<distrito>.<huella>.json`: su plan del Jefe, sus retos, los malentendidos que citan, los
-//!   guiones de sus láminas y sus minijuegos. El Archivo Municipal se parte por salas. La huella cambia
-//!   con el contenido, así que el navegador nunca usa una copia vieja.
+//! - `distritos/<distrito>.<huella>.json`: su plan del Jefe, sus escenas, sus retos, los malentendidos
+//!   que citan, los guiones de sus láminas y sus minijuegos. El Archivo Municipal se parte por salas. La
+//!   huella cambia con el contenido, así que el navegador nunca usa una copia vieja.
 //!
 //! Las formas son las de `nucleo::contenido`, y antes de darlo por bueno se carga todo en un
 //! `Catalogo`: lo que se escribe es lo que el núcleo sabe leer. No se versiona: lo genera
@@ -16,8 +16,8 @@ use std::path::Path;
 
 use memoria::{Guion, Laminas, Minijuego};
 use nucleo::contenido::{
-    ArchivoDistrito, ArchivoIndice, Concepto, Distrito, Indice, Malentendido, Ranura, SeccionLibro,
-    VERSION_CONTENIDO,
+    ArchivoDistrito, ArchivoIndice, Concepto, CuandoEscena, Distrito, Escena, Indice, Malentendido,
+    Ranura, SeccionLibro, VERSION_CONTENIDO,
 };
 use nucleo::{Caja, CajaId, Catalogo, ClaseCaja, ConceptoId, Parada, RetoId};
 use serde::Serialize;
@@ -25,6 +25,7 @@ use serde::Serialize;
 use super::Problemas;
 use super::compilar::{self, nivel};
 use super::distrito::{Aspecto, Sala, parada_de, salas};
+use super::escena::EscenaLeida;
 use super::escribano;
 use super::fuente::Estado;
 use super::leer::{self, Contenido, RetoLeido};
@@ -131,6 +132,7 @@ pub fn generar(
                 malentendidos: malentendidos(contenido, &suyos),
                 escribano: escribano::fichas(&contenido.escribano, &codigos),
                 plan: plan.map(|p| plan::compilar(p, f.etapa_relacionada.clone())),
+                escenas: escenas(distrito, sala),
                 laminas: Laminas {
                     guiones: guiones(contenido, distrito, sala, &suyos, plan),
                     minijuegos: minijuegos(distrito, sala),
@@ -404,6 +406,31 @@ fn guiones(
         .collect()
 }
 
+/// Las escenas de un distrito, o las de una de sus salas.
+fn escenas(distrito: &leer::Distrito, sala: Option<Sala>) -> Vec<Escena> {
+    let suyas = distrito.escenas.iter();
+    suyas
+        .filter(|e| sala.is_none_or(|s| s == sala_de_la_escena(distrito, &e.cuando)))
+        .map(EscenaLeida::compilar)
+        .collect()
+}
+
+/// En el Archivo Municipal, cada escena va con la sala en la que pasa: cuando le toca salir, esa ya se ha
+/// descargado.
+pub(super) fn sala_de_la_escena(distrito: &leer::Distrito, cuando: &CuandoEscena) -> Sala {
+    let en_la_segunda = match cuando.caja() {
+        Some(id) => cajas(distrito)
+            .iter()
+            .any(|c| c.id == *id && c.sala.as_deref() == Some(Sala::P06b.nombre())),
+        // La caja que termina el distrito es de la segunda.
+        None => *cuando == CuandoEscena::AlTerminar,
+    };
+    match en_la_segunda {
+        true => Sala::P06b,
+        false => Sala::P06a,
+    }
+}
+
 /// ¿Es lo primero que se descarga del distrito?
 fn es_la_entrada(sala: Option<Sala>) -> bool {
     sala.is_none_or(|s| s == Sala::P06a)
@@ -448,7 +475,7 @@ pub(super) fn ids_de_cajas(contenido: &Contenido) -> Vec<String> {
 
 /// Las cajas de un distrito en el orden en que se juegan. En el Archivo Municipal: las de la primera
 /// sala y la que la cierra, y después las de la segunda y la del distrito.
-fn cajas(distrito: &leer::Distrito) -> Vec<Caja> {
+pub(super) fn cajas(distrito: &leer::Distrito) -> Vec<Caja> {
     let f = &distrito.fuente;
     let mut lista = Vec::new();
     for sala in salas(f) {

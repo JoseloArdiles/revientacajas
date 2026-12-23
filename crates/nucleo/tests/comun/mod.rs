@@ -534,6 +534,7 @@ pub fn archivo(distrito: &str, sala: Option<&str>, retos: Vec<Reto>) -> ArchivoD
         malentendidos: Vec::new(),
         escribano: Vec::new(),
         plan: None,
+        escenas: Vec::new(),
         laminas: (),
     }
 }

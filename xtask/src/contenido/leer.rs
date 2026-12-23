@@ -17,6 +17,7 @@ use super::Problemas;
 use super::catalogos::{Catalogos, Leido};
 use super::coleccion::Coleccion;
 use super::distrito::DistritoFuente;
+use super::escena::{self, EscenaLeida};
 use super::fuente::RetoFuente;
 use super::plan::{self, PlanLeido};
 use super::plantillas::{self, Variante};
@@ -50,6 +51,8 @@ pub struct Distrito {
     pub minijuegos: Vec<LaminaLeida<Minijuego>>,
     /// El plan del Jefe, si `distrito.toml` dice cuál es.
     pub plan: Option<PlanLeido>,
+    /// Las de `escenas/`, por orden de su `id`.
+    pub escenas: Vec<EscenaLeida>,
 }
 
 /// Un guion o un minijuego, con lo que hace falta para los mensajes.
@@ -190,6 +193,7 @@ pub fn leer(raiz: &Path, repo: &Path, problemas: &mut Problemas) -> Contenido {
             });
         contenido.distritos.push(Distrito {
             plan,
+            escenas: leer_escenas(&carpeta.join("escenas"), &nombre, repo, problemas),
             carpeta: nombre,
             ruta: ruta_mostrar,
             texto,
@@ -263,7 +267,7 @@ fn leer_retos(
     problemas: &mut Problemas,
 ) -> Vec<RetoLeido> {
     let mut retos = Vec::new();
-    for archivo in archivos_toml(&distrito.join(carpeta), repo, problemas) {
+    for archivo in archivos(&distrito.join(carpeta), "toml", repo, problemas) {
         if let Some((texto, fuente)) = leer_toml::<RetoFuente>(&archivo, repo, problemas) {
             revisar_directiva(&archivo, repo, "reto.schema.json", problemas);
             retos.push(RetoLeido {
@@ -300,7 +304,7 @@ fn leer_laminas<T>(
     problemas: &mut Problemas,
 ) -> Vec<LaminaLeida<T>> {
     let mut laminas = Vec::new();
-    for archivo in archivos_toml(carpeta, repo, problemas) {
+    for archivo in archivos(carpeta, "toml", repo, problemas) {
         let ruta = mostrar(&archivo, repo);
         let Some(texto) = leer_texto(&archivo, repo, problemas) else {
             continue;
@@ -318,23 +322,45 @@ fn leer_laminas<T>(
     laminas
 }
 
-/// Los `.toml` de una carpeta, por orden de nombre. Si no existe, ninguno.
-fn archivos_toml(carpeta: &Path, repo: &Path, problemas: &mut Problemas) -> Vec<PathBuf> {
+/// Las escenas de un distrito. Cada una se llama como su archivo.
+fn leer_escenas(
+    carpeta: &Path,
+    distrito: &str,
+    repo: &Path,
+    problemas: &mut Problemas,
+) -> Vec<EscenaLeida> {
+    let archivos = archivos(carpeta, "md", repo, problemas).into_iter();
+    let escenas = archivos.filter_map(|archivo| {
+        let texto = leer_texto(&archivo, repo, problemas)?;
+        let nombre = nombre_de(&archivo);
+        let id = nombre.trim_end_matches(".md");
+        escena::leer(&texto, &mostrar(&archivo, repo), id, distrito, problemas)
+    });
+    escenas.collect()
+}
+
+/// Los archivos de una carpeta con esa extensión, por orden de nombre. Si no existe, ninguno.
+fn archivos(
+    carpeta: &Path,
+    extension: &str,
+    repo: &Path,
+    problemas: &mut Problemas,
+) -> Vec<PathBuf> {
     let Ok(entradas) = fs::read_dir(carpeta) else {
         return Vec::new();
     };
     let mut archivos: Vec<PathBuf> = entradas.filter_map(Result::ok).map(|e| e.path()).collect();
     archivos.sort();
     archivos.retain(|archivo| {
-        let es_toml = archivo.extension().is_some_and(|e| e == "toml");
-        if !es_toml {
+        let vale = archivo.extension().is_some_and(|e| e == extension);
+        if !vale {
             problemas.aviso(
                 &mostrar(archivo, repo),
                 "",
-                "aquí solo se leen archivos .toml: este se ignora",
+                format!("aquí solo se leen archivos .{extension}: este se ignora"),
             );
         }
-        es_toml
+        vale
     });
     archivos
 }

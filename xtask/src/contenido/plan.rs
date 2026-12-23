@@ -26,19 +26,19 @@
 //! Todo el código se comprueba con `rustc`: la etiqueta de cada bloque dice qué tiene que pasar.
 
 use std::collections::BTreeSet;
-use std::sync::LazyLock;
 
-use nucleo::contenido::{BloquePlan, ErrorRustc, PantallaPlan, Personaje, PlanDelJefe};
-use nucleo::{Parada, RetoId};
-use regex::Regex;
+use nucleo::RetoId;
+use nucleo::contenido::{BloquePlan, ErrorRustc, PantallaPlan, PlanDelJefe};
 use serde::Deserialize;
 
 use super::Problemas;
+use super::directivas::{
+    Lineas, avisar_del_usted, en_la_linea, palabras, personaje, pista, validar_preguntas,
+};
 use super::distrito::Sala;
 use super::ejecucion::{Encargo, Entorno, Programa, compilar_y_ejecutar};
 use super::fuente::*;
-use super::leer::{Contenido, Distrito, traducir_error};
-use super::referencias::comprobar_publicado;
+use super::leer::{Contenido, Distrito};
 use super::textos::{self, TerminoProhibido};
 use super::validar::coincide;
 use super::verificar::{comparar_declarado, en_paralelo, linea_sin_formato};
@@ -122,6 +122,14 @@ impl PlanLeido {
         sueltas.chain(del_final.map(|id| ("sin_chuleta".to_string(), id.as_str())))
     }
 
+    /// Las pistas del giro que esconde, con la línea de cada una.
+    pub fn pistas(&self) -> impl Iterator<Item = (usize, u8)> {
+        self.bloques().filter_map(|b| match b.bloque {
+            BloquePlan::Detalle { pista, .. } => Some((b.linea, pista)),
+            _ => None,
+        })
+    }
+
     /// Las láminas que enseña.
     pub fn guiones(&self) -> impl Iterator<Item = &str> {
         self.bloques().filter_map(|b| match &b.bloque {
@@ -140,40 +148,16 @@ impl PlanLeido {
     }
 }
 
-fn en_la_linea(linea: usize) -> String {
-    format!("línea {linea}")
-}
-
 // ---------------------------------------------------------------------------------------------
 // Leer
 // ---------------------------------------------------------------------------------------------
 
 /// Lee un plan. Lo que está mal escrito se apunta con su línea; sin cabecera no hay plan.
 pub fn leer(texto: &str, ruta: &str, problemas: &mut Problemas) -> Option<PlanLeido> {
-    let lineas: Vec<&str> = texto.lines().collect();
-    let fin = lineas.iter().skip(1).position(|l| l.trim_end() == "+++");
-    let (Some(&"+++"), Some(fin)) = (lineas.first(), fin) else {
-        problemas.error(
-            ruta,
-            en_la_linea(1),
-            "un plan empieza con su cabecera entre dos líneas «+++»: titulo, personaje, libro, minutos y sin_chuleta",
-        );
-        return None;
-    };
-    let escrita = lineas[1..=fin].join("\n");
-    let cabecera = match toml::from_str::<CabeceraPlan>(&escrita) {
-        Ok(cabecera) => cabecera,
-        Err(error) => {
-            let (linea, mensaje) = traducir_error(error.message(), error.span(), &escrita);
-            // La primera línea del archivo es «+++».
-            let donde = linea.map_or(1, |(numero, _)| numero + 1);
-            problemas.error(ruta, en_la_linea(donde), mensaje);
-            return None;
-        }
-    };
+    let sin_cabecera = "un plan empieza con su cabecera entre dos líneas «+++»: titulo, personaje, libro, minutos y sin_chuleta";
+    let (cabecera, lineas) = Lineas::con_cabecera(texto, ruta, sin_cabecera, problemas)?;
     let mut lector = Lector {
-        lineas: &lineas,
-        siguiente: fin + 2,
+        lineas,
         ruta,
         pantallas: Vec::new(),
         problemas,
@@ -189,9 +173,7 @@ pub fn leer(texto: &str, ruta: &str, problemas: &mut Problemas) -> Option<PlanLe
 }
 
 struct Lector<'a> {
-    lineas: &'a [&'a str],
-    /// La línea que toca, desde 0.
-    siguiente: usize,
+    lineas: Lineas<'a>,
     ruta: &'a str,
     pantallas: Vec<PantallaLeida>,
     problemas: &'a mut Problemas,
@@ -201,9 +183,7 @@ impl<'a> Lector<'a> {
     fn leer(&mut self) {
         let mut parrafo: Vec<&str> = Vec::new();
         let mut desde = 0;
-        while let Some(&linea) = self.lineas.get(self.siguiente) {
-            self.siguiente += 1;
-            let numero = self.siguiente;
+        while let Some((numero, linea)) = self.lineas.siguiente() {
             let es_bloque = linea.starts_with(":::") || linea.starts_with("```");
             if es_bloque {
                 self.poner_texto(&mut parrafo, desde);
@@ -249,18 +229,6 @@ impl<'a> Lector<'a> {
         }
     }
 
-    /// Las líneas hasta la que es exactamente `cierre`.
-    fn hasta(&mut self, cierre: &str, desde: usize) -> Option<String> {
-        let resto = self.lineas.get(self.siguiente..).unwrap_or_default();
-        let Some(cuantas) = resto.iter().position(|l| l.trim_end() == cierre) else {
-            self.siguiente = self.lineas.len();
-            self.error(desde, format!("empieza un bloque y falta su «{cierre}»"));
-            return None;
-        };
-        self.siguiente += cuantas + 1;
-        Some(resto[..cuantas].join("\n"))
-    }
-
     fn directiva(&mut self, directiva: &str, linea: usize) {
         let (nombre, resto) = directiva.split_once(' ').unwrap_or((directiva, ""));
         let resto = resto.trim();
@@ -272,29 +240,21 @@ impl<'a> Lector<'a> {
             "cuaderno" => Some(|texto| BloquePlan::Cuaderno { texto }),
             _ => None,
         };
-        if con_texto.is_some() || nombre == "dialogo" {
-            let Some(texto) = self.hasta(":::", linea) else {
+        if con_texto.is_some() || matches!(nombre, "dialogo" | "detalle") {
+            let Some(texto) = self.lineas.texto(linea, self.problemas) else {
                 return;
             };
-            let texto = texto.trim().to_string();
-            if texto.contains("```") || texto.contains(":::") {
-                self.error(linea, "dentro solo va texto: saca de aquí el otro bloque");
-            }
             let bloque = match con_texto {
-                Some(bloque) => bloque(texto),
-                None => match personaje(resto) {
-                    Some(quien) => BloquePlan::Dialogo { quien, texto },
-                    None => {
-                        return self.error(
-                            linea,
-                            format!(
-                                "«{resto}» no es un personaje: jefe, reme, tuerto, palanca, montero o escribano"
-                            ),
-                        );
-                    }
-                },
+                Some(bloque) => Ok(bloque(texto)),
+                None if nombre == "detalle" => {
+                    pista(resto).map(|pista| BloquePlan::Detalle { pista, texto })
+                }
+                None => personaje(resto).map(|quien| BloquePlan::Dialogo { quien, texto }),
             };
-            return self.poner(linea, bloque, None);
+            return match bloque {
+                Ok(bloque) => self.poner(linea, bloque, None),
+                Err(mensaje) => self.error(linea, mensaje),
+            };
         }
         if resto.is_empty() && !nombre.is_empty() {
             return self.error(linea, format!("a `:::{nombre}` le falta algo detrás"));
@@ -337,7 +297,7 @@ impl<'a> Lector<'a> {
                 return self.error(
                     linea,
                     format!(
-                        "no hay ninguna directiva «{otra}»: son pantalla, dialogo, visual, pregunta, regla, escribano, simplificado, cuaderno, libro y ferro"
+                        "no hay ninguna directiva «{otra}»: son pantalla, dialogo, visual, pregunta, regla, escribano, simplificado, cuaderno, detalle, libro y ferro"
                     ),
                 );
             }
@@ -346,7 +306,7 @@ impl<'a> Lector<'a> {
     }
 
     fn codigo(&mut self, etiqueta: &str, linea: usize) {
-        let Some(codigo) = self.hasta("```", linea) else {
+        let Some(codigo) = self.lineas.hasta("```", linea, self.problemas) else {
             return;
         };
         let codigo = codigo + "\n";
@@ -372,20 +332,16 @@ impl<'a> Lector<'a> {
             Some("compila") => declarado.avisos = Some(Vec::new()),
             Some("salida") => {
                 declarado.avisos = Some(Vec::new());
-                while self
-                    .lineas
-                    .get(self.siguiente)
-                    .is_some_and(|l| l.trim().is_empty())
-                {
-                    self.siguiente += 1;
+                while self.lineas.mirar().is_some_and(|l| l.trim().is_empty()) {
+                    self.lineas.siguiente();
                 }
-                if self.lineas.get(self.siguiente).map(|l| l.trim_end()) != Some("```text") {
+                if self.lineas.mirar().map(str::trim_end) != Some("```text") {
                     let mensaje =
                         "detrás de un `rust salida` va un bloque `text` con lo que imprime";
                     return self.error(linea, mensaje);
                 }
-                self.siguiente += 1;
-                let Some(texto) = self.hasta("```", self.siguiente) else {
+                let desde = self.lineas.siguiente().map_or(linea, |(numero, _)| numero);
+                let Some(texto) = self.lineas.hasta("```", desde, self.problemas) else {
                     return;
                 };
                 salida = Some(texto + "\n");
@@ -445,18 +401,6 @@ impl<'a> Lector<'a> {
     }
 }
 
-fn personaje(nombre: &str) -> Option<Personaje> {
-    Some(match nombre {
-        "jefe" => Personaje::Jefe,
-        "reme" => Personaje::Reme,
-        "tuerto" => Personaje::Tuerto,
-        "palanca" => Personaje::Palanca,
-        "montero" => Personaje::Montero,
-        "escribano" => Personaje::Escribano,
-        _ => return None,
-    })
-}
-
 // ---------------------------------------------------------------------------------------------
 // Comprobar
 // ---------------------------------------------------------------------------------------------
@@ -482,16 +426,10 @@ fn texto_de(bloque: &BloquePlan) -> Option<&str> {
         | BloquePlan::Regla { texto }
         | BloquePlan::Escribano { texto }
         | BloquePlan::Simplificado { texto }
-        | BloquePlan::Cuaderno { texto } => Some(texto),
+        | BloquePlan::Cuaderno { texto }
+        | BloquePlan::Detalle { texto, .. } => Some(texto),
         _ => None,
     }
-}
-
-fn palabras(texto: &str) -> usize {
-    texto
-        .split_whitespace()
-        .filter(|p| p.contains(char::is_alphanumeric))
-        .count()
 }
 
 pub fn validar(contenido: &Contenido, terminos: &[TerminoProhibido], problemas: &mut Problemas) {
@@ -505,8 +443,6 @@ pub fn validar(contenido: &Contenido, terminos: &[TerminoProhibido], problemas: 
 
 /// Lo que se puede saber mirando solo el plan.
 fn validar_forma(plan: &PlanLeido, terminos: &[TerminoProhibido], problemas: &mut Problemas) {
-    static DE_USTED: LazyLock<Regex> =
-        LazyLock::new(|| Regex::new(r"(?i)\busted(es)?\b").expect("vale"));
     let ruta = plan.ruta.as_str();
     let cabecera = &plan.cabecera;
     textos::corto(&cabecera.titulo, 48, ruta, "titulo", problemas);
@@ -601,17 +537,11 @@ fn validar_forma(plan: &PlanLeido, terminos: &[TerminoProhibido], problemas: &mu
             let mensaje = format!("tiene {suyas} palabras (máximo {maximo}): acórtalo");
             problemas.error(ruta, &donde, mensaje);
         }
-        let habla_el_escribano = matches!(
-            b.bloque,
-            BloquePlan::Dialogo {
-                quien: Personaje::Escribano,
-                ..
-            }
-        );
-        if !habla_el_escribano && DE_USTED.is_match(texto) {
-            let mensaje = "solo el Escribano habla de usted: los demás, y el texto, de tú";
-            problemas.aviso(ruta, &donde, mensaje);
-        }
+        let quien = match &b.bloque {
+            BloquePlan::Dialogo { quien, .. } => Some(*quien),
+            _ => None,
+        };
+        avisar_del_usted(quien, texto, ruta, &donde, problemas);
     }
     for (campo, texto) in textos_visibles(plan) {
         textos::revisar_terminos(texto, &plan.texto, terminos, ruta, &campo, problemas);
@@ -655,43 +585,9 @@ fn validar_citas(
         }
     }
 
-    let mut vistas = BTreeSet::new();
-    for (donde, id) in plan.preguntas() {
-        if !vistas.insert(id) {
-            problemas.error(ruta, &donde, format!("{id} ya se pregunta antes"));
-        }
-        let Some(reto) = distrito.retos.iter().find(|r| r.fuente.id == id) else {
-            let mensaje = format!("el reto {id} no está en {}", distrito.carpeta);
-            problemas.error(ruta, &donde, mensaje);
-            continue;
-        };
-        let f = &reto.fuente;
-        let mut error = |mensaje: String| problemas.error(ruta, &donde, mensaje);
-        if f.nivel != Nivel::N1 {
-            error(format!(
-                "{id} es {:?}: en el plan solo se preguntan retos N1",
-                f.nivel
-            ));
-        }
-        if matches!(f.tipo, TipoReto::Montaje | TipoReto::Escribir) {
-            error(format!(
-                "{id} es de tipo «{}» y no se responde de una vez",
-                f.tipo.nombre()
-            ));
-        }
-        let plataformas = f.plataformas.as_ref();
-        if plataformas.is_some_and(|p| !p.contains(&Plataforma::Web)) {
-            error(format!("{id} no se juega en la web, y el plan sí"));
-        }
-        // El plan del Archivo Municipal se descarga con la primera sala.
-        if distrito.fuente.parada == Parada::Numero(6)
-            && distrito.fuente.con_salas()
-            && super::json::sala_de(distrito, id) == Sala::P06b
-        {
-            error(format!("{id} es de la segunda sala, y el plan va antes"));
-        }
-        comprobar_publicado(distrito, reto, ruta, &donde, problemas);
-    }
+    // El plan del Archivo Municipal se descarga con la primera sala.
+    let sitio = ("el plan", Sala::P06a);
+    validar_preguntas(plan.preguntas(), distrito, sitio, ruta, problemas);
 }
 
 // ---------------------------------------------------------------------------------------------

@@ -19,7 +19,7 @@ use super::fuente::*;
 use super::leer::{Contenido, Distrito};
 use super::textos::{self, TerminoProhibido};
 use super::validar::{coincide, textos_visibles};
-use super::{laminas, plan};
+use super::{escena, laminas, plan};
 
 /// Los términos del glosario, en `contenido/glosario.toml`. Plan maestro 6.6.5.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, JsonSchema)]
@@ -194,6 +194,10 @@ fn textos_del_distrito(distrito: &Distrito) -> Vec<(&str, String, &str)> {
     if let Some(leido) = &distrito.plan {
         let suyos = plan::textos_visibles(leido).into_iter();
         lista.extend(suyos.map(|(campo, texto)| (leido.ruta.as_str(), campo, texto)));
+    }
+    for leida in &distrito.escenas {
+        let suyos = escena::textos_visibles(leida).into_iter();
+        lista.extend(suyos.map(|(campo, texto)| (leida.ruta.as_str(), campo, texto)));
     }
     lista
 }

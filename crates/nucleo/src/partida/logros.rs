@@ -122,6 +122,10 @@ impl Partida {
             }
             Medida::CamaraAbierta => u32::from(self.historia.camara_abierta),
             Medida::FinalEscrito => u32::from(self.historia.final_escrito),
+            // Después del final ya no se apunta ninguna (ver `escenas`).
+            Medida::PistasGiroAntesDelFinal => {
+                anotadas(Medida::PistasGiro).map_or(0, |l| cuantos(l.len()))
+            }
             Medida::SeccionesDelLibroSinAbrir => {
                 let secciones = catalogo.indice().libro.iter();
                 let sin_abrir = secciones.filter(|s| !anotada(Medida::LibroSecciones, &s.id));

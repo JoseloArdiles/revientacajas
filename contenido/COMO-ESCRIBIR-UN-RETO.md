@@ -269,3 +269,58 @@ cargo xtask contenido --verificar --raiz xtask/tests/mal-etiquetados --sin-insta
 2. Juégalo tú mismo en voz alta: ¿se entiende la pregunta? ¿Tienta cada opción equivocada? Se puede
    hacer en la terminal, sin abrir el juego, con `cargo xtask reto jugar R05.60`.
 3. Deja `estado = "borrador"` hasta que lo haya jugado otra persona; entonces, `revisado`.
+
+## Escribir una escena
+
+Las escenas cuentan la historia entre caja y caja: la llegada, el giro, las secretas... Cada una es un
+archivo de `contenido/distritos/<distrito>/escenas/`, y su nombre es su identificador: `llegada.md`. Va en
+minúsculas, con `_` y sin tildes, y no se repite en todo el juego.
+
+```text
++++
+titulo = "Llegas tarde"
+cuando = "al_llegar"
++++
+
+:::dialogo jefe serio
+«Llegas tarde. El tren de la noche nunca llega tarde, así que la culpa es tuya.»
+:::
+
+:::eleccion
+- prudente: Perdón por la hora.
+- chulesco: El tren tampoco es puntual.
+- curioso: ¿Y esa taquilla?
+:::
+
+:::dialogo jefe si=chulesco
+«Con esa boca llegarás lejos. O a comisaría.»
+:::
+
+:::acotacion
+El Jefe abre la consigna sin mirar el número.
+:::
+
+:::detalle 1
+Ni siquiera ha mirado el número: se lo sabe de memoria.
+:::
+```
+
+- **`cuando`** es `"al_llegar"`, `"al_terminar"`, `"secreta"`, `"giro"`, `"epilogo"`, o depende de una caja
+  del distrito, con el `id` que tiene en `distrito.toml`: `{ antes_de = "consigna" }` o `{ tras = "J05" }`.
+  Hay un solo `giro` y un solo `epilogo`.
+- **`:::dialogo`** dice quién habla (`jefe`, `reme`, `tuerto`, `palanca`, `montero` o `escribano`) y, si
+  quieres, con qué cara: `neutral`, `contento`, `preocupado`, `sorprendido`, `pensativo` o `serio`. Solo el
+  Escribano habla de usted.
+- **`:::eleccion`** es lo que contesta quien juega: una línea por tono, siempre los tres. Después, un
+  `:::dialogo` con `si=chulesco` solo sale si se ha elegido ese tono. El tono no cambia ninguna regla.
+- **`:::acotacion`** es lo que pasa mientras nadie habla, y **`:::detalle 1`**, lo que se ve al «Mirar de
+  cerca» una de las 6 pistas del giro. También se puede poner en un `plan.md`. Cada pista sale una vez en
+  todo el juego.
+- **`:::pregunta R14.1`** va sola en su línea, sin cierre, y pregunta un reto como los del plan del Jefe: N1,
+  del mismo distrito y de los que se responden en la web. No da botín, y aunque no encaje se sigue.
+
+Cada escena sale sola una vez, cuando toca, y se puede volver a ver desde el Cuaderno. Las `secreta` no salen
+solas: hay que encontrarlas. Ninguna impide abrir una caja, así que no cuentes en ellas nada que haga falta
+para jugar.
+
+Frases cortas: a partir de 40 palabras por bocadillo, avisa. Todo lo comprueba `cargo xtask contenido`.

@@ -103,7 +103,7 @@ pub enum Personaje {
     Tuerto,
     Palanca,
     Montero,
-    /// Solo habla en el plan del Jefe: de los retos se ocupa en sus fichas.
+    /// Solo habla en el plan del Jefe y en las escenas: de los retos se ocupa en sus fichas.
     Escribano,
 }
 json::nombres! { Personaje { Jefe, Reme, Tuerto, Palanca, Montero, Escribano } }

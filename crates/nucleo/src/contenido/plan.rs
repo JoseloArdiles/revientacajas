@@ -74,6 +74,8 @@ pub enum BloquePlan {
     Simplificado { texto: String },
     /// Una nota que se copia en el Cuaderno.
     Cuaderno { texto: String },
+    /// Lo que se ve al «Mirar de cerca» una de las 6 pistas del giro.
+    Detalle { pista: u8, texto: String },
     /// «Leer más en el Libro».
     Libro { seccion: String },
     /// Ferro señala un elemento de la pantalla.
@@ -83,18 +85,30 @@ json::variantes! {
     BloquePlan {
         Texto { texto }, Dialogo { quien, texto }, Codigo { codigo, salida; errores, panico },
         Lamina { guion, paso }, Pregunta { reto }, Regla { texto }, Escribano { texto },
-        Simplificado { texto }, Cuaderno { texto }, Libro { seccion }, Ferro { objetivo },
+        Simplificado { texto }, Cuaderno { texto }, Detalle { pista, texto }, Libro { seccion },
+        Ferro { objetivo },
     }
 }
 
 impl PlanDelJefe {
+    fn bloques(&self) -> impl Iterator<Item = &BloquePlan> {
+        self.pantallas.iter().flat_map(|p| &p.bloques)
+    }
+
     /// Los retos que pregunta, los del final también.
     pub fn preguntas(&self) -> impl Iterator<Item = &RetoId> {
-        let bloques = self.pantallas.iter().flat_map(|p| &p.bloques);
-        let sueltas = bloques.filter_map(|b| match b {
+        let sueltas = self.bloques().filter_map(|b| match b {
             BloquePlan::Pregunta { reto } => Some(reto),
             _ => None,
         });
         sueltas.chain(&self.sin_chuleta)
+    }
+
+    /// Las pistas del giro que se pueden «Mirar de cerca» en él.
+    pub fn pistas(&self) -> impl Iterator<Item = u8> {
+        self.bloques().filter_map(|b| match b {
+            BloquePlan::Detalle { pista, .. } => Some(*pista),
+            _ => None,
+        })
     }
 }

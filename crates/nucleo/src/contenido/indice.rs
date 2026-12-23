@@ -5,6 +5,7 @@ use crate::mapa::Mapa;
 use json::{Error, Leer, Valor};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
+use super::escena::Escena;
 use super::escribano::FichaError;
 use super::plan::PlanDelJefe;
 use super::reto::{Nivel, Reto, RetoId};
@@ -290,10 +291,15 @@ pub struct ArchivoDistrito<L> {
     /// La mini-lección del distrito. En el Archivo Municipal va con la primera sala.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub plan: Option<PlanDelJefe>,
+    /// Las escenas que pasan en él, por orden de su `id`.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub escenas: Vec<Escena>,
     pub laminas: L,
 }
 json::campos! {
-    ArchivoDistrito<L> { version, distrito, sala, retos, malentendidos, plan, laminas; escribano }
+    ArchivoDistrito<L> {
+        version, distrito, sala, retos, malentendidos, plan, laminas; escribano, escenas
+    }
 }
 
 #[cfg(test)]

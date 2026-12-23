@@ -135,6 +135,14 @@ impl Partida {
             revision_del_jefe: en_marcha
                 && falta_la_del_distrito()
                 && !self.flojas(catalogo, parada).is_empty(),
+            escena_pendiente: self
+                .escena_pendiente(catalogo, parada)
+                .map(|escena| escena.id.clone()),
+            escenas_vistas: catalogo
+                .escenas_de(parada)
+                .filter(|escena| self.escena_vista(&escena.id))
+                .map(|escena| escena.id.clone())
+                .collect(),
         }
     }
 

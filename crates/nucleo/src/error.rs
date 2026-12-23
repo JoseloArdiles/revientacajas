@@ -23,6 +23,8 @@ pub enum ErrorNucleo {
     SinCargar { archivo: String },
     /// Se probó una combinación en una caja que no es la que está en juego.
     CajaEquivocada(String),
+    /// No hay ninguna escena con ese nombre en los distritos cargados.
+    EscenaDesconocida(String),
     /// No llega el dinero. «Aquí no se fía, colega».
     FaltanMonedas { faltan: u32 },
     /// Ahora mismo no se puede: el texto dice por qué.
@@ -61,6 +63,10 @@ impl fmt::Display for ErrorNucleo {
             ErrorNucleo::CajaEquivocada(caja) => {
                 write!(f, "La caja «{caja}» no es la que está en juego")
             }
+            ErrorNucleo::EscenaDesconocida(escena) => write!(
+                f,
+                "No hay ninguna escena «{escena}» en los distritos cargados"
+            ),
             ErrorNucleo::FaltanMonedas { faltan: 1 } => write!(f, "Te falta 1 moneda."),
             ErrorNucleo::FaltanMonedas { faltan } => write!(f, "Te faltan {faltan} monedas."),
             ErrorNucleo::NoPermitido(motivo) => f.write_str(motivo),

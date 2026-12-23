@@ -11,6 +11,7 @@
 //!
 //! - `cerradura`: responder, decir por qué, pistas, silenciador y todo lo que pasa en una rueda;
 //! - `historia`: qué cajas se pueden empezar y qué pasa al abrir una;
+//! - `escenas`: qué escena toca, cuáles se han visto y qué pistas del giro se pueden mirar;
 //! - `rondas`: el repaso, el golpe del día, la práctica y las demás cajas fuera de la historia;
 //! - `cuentas`: contadores, diario y oficio;
 //! - `logros`: qué insignias tocan;
@@ -45,6 +46,7 @@ mod archivo;
 mod cerradura;
 mod coleccion;
 mod cuentas;
+mod escenas;
 mod guardado;
 mod historia;
 mod logros;
@@ -355,7 +357,7 @@ impl Partida {
                 nada
             }
             Accion::RegistrarLectura { lectura } => self.leer(lectura),
-            Accion::RegistrarExploracion { exploracion } => self.explorar(exploracion),
+            Accion::RegistrarExploracion { exploracion } => self.explorar(catalogo, exploracion),
             Accion::RegistrarTaller { informe } => self.del_taller(catalogo, informe),
         }
     }

@@ -13,6 +13,7 @@ use ::taller::ContenidoTaller;
 use ::taller::etapas::Validacion;
 use ::taller::retos::{Forma, QuePrueba};
 use memoria::Laminas;
+use nucleo::contenido::{BloqueEscena, CuandoEscena, Escena, Expresion, Tono};
 use nucleo::contenido::{BloquePlan, ClaseParte, Cuerpo, Dictamen, Indice, ParteFicha, Personaje};
 use nucleo::contenido::{PlanDelJefe, Valoracion};
 use nucleo::evaluar::{evaluar, soluciones};
@@ -24,13 +25,15 @@ use xtask::contenido::json::{self, ArchivoJson, Perfil};
 use xtask::contenido::jugar::{self, Mesa};
 use xtask::contenido::leer::{self, Contenido};
 use xtask::contenido::{
-    Problemas, autoria, compilar, correccion, laminas, plan, taller, textos, validar, verificar,
+    Problemas, autoria, compilar, correccion, escena, laminas, plan, taller, textos, validar,
+    verificar,
 };
 
 const DISTRITO: &str = "contenido/distritos/03-calle-de-prueba/distrito.toml";
 const RETOS: &str = "contenido/distritos/03-calle-de-prueba/retos";
 const CAJA: &str = "contenido/distritos/03-calle-de-prueba/caja-distrito";
 const PLAN: &str = "contenido/distritos/03-calle-de-prueba/plan.md";
+const LLEGADA: &str = "contenido/distritos/03-calle-de-prueba/escenas/llegada.md";
 const GLOSARIO: &str = "contenido/glosario.toml";
 const GUION: &str = "contenido/distritos/03-calle-de-prueba/guiones/G03-mover.toml";
 const MINIJUEGO: &str = "contenido/distritos/03-calle-de-prueba/minijuegos/M1-prueba.toml";
@@ -1363,6 +1366,18 @@ fn el_plan_del_jefe_llega_en_piezas() {
     ));
 }
 
+/// La pista 2 del giro está en un plan, no en una escena.
+#[test]
+fn el_plan_del_jefe_puede_esconder_una_pista_del_giro() {
+    assert_eq!(plan_de(Mini::completo()).pistas().count(), 0);
+    let plan = plan_de(Mini::completo().cambia(PLAN, ":::simplificado", ":::detalle 2"));
+    assert_eq!(plan.pistas().collect::<Vec<_>>(), [2]);
+    assert!(matches!(
+        &plan.pantallas[2].bloques[1],
+        BloquePlan::Detalle { pista: 2, texto } if texto.starts_with("Una función también")
+    ));
+}
+
 #[test]
 fn un_plan_mal_escrito() {
     let linea = |de: &str| {
@@ -1440,6 +1455,18 @@ fn un_plan_mal_escrito() {
             "le falta algo detrás",
         ),
         (
+            ":::simplificado",
+            ":::detalle",
+            linea(":::simplificado"),
+            "de 1 a 6",
+        ),
+        (
+            ":::simplificado",
+            ":::detalle 7",
+            linea(":::simplificado"),
+            "de 1 a 6",
+        ),
+        (
             "más.\n:::\n",
             "más.\n",
             linea(":::dialogo"),
@@ -1487,7 +1514,7 @@ fn un_plan_mal_escrito() {
             ":::pregunta R03.2",
             ":::pregunta R03.5",
             linea(":::pregunta"),
-            "solo se preguntan retos N1",
+            "en el plan solo se preguntan retos N1",
         ),
         (
             ":::pregunta R03.2",
@@ -1559,6 +1586,548 @@ fn el_codigo_del_plan_se_comprueba_con_rustc() {
         assert!(lista[0].contains(mensaje), "«{mensaje}» en {lista:#?}");
     }
 }
+
+// ---------------------------------------------------------------------------------------------
+// Las escenas de la historia
+// ---------------------------------------------------------------------------------------------
+
+/// El contenido completo, con la escena de ejemplo cambiada.
+fn con_escena(de: &str, a: &str) -> Mini {
+    Mini::completo().con(LLEGADA, ESCENA).cambia(LLEGADA, de, a)
+}
+
+/// El mismo distrito con otra escena, que se llama como diga `id`.
+fn con_otra(id: &str, texto: &str) -> Mini {
+    let otra = LLEGADA.replace("llegada", id);
+    Mini::completo().con(LLEGADA, ESCENA).con(&otra, texto)
+}
+
+fn cargado(mini: Mini) -> Catalogo {
+    let archivos = mini.validado().json(Perfil::Publicacion);
+    let mut catalogo = Catalogo::desde_json(&archivos[0].texto).unwrap();
+    for archivo in archivos.iter().filter(|a| a.ruta.starts_with("distritos/")) {
+        let _: Laminas = catalogo.cargar_json(&archivo.texto).unwrap();
+    }
+    catalogo
+}
+
+#[test]
+fn una_escena_llega_en_piezas() {
+    let mini = Mini::completo().con(LLEGADA, ESCENA);
+    // No avisa de nada que no avisara ya.
+    let lista = mini.validado().mensajes();
+    assert_eq!(lista.len(), 1, "{lista:#?}");
+
+    let catalogo = cargado(mini);
+    let escena = catalogo.escena("llegada").expect("va con el distrito");
+    assert_eq!(escena.titulo, "Llegas tarde");
+    assert_eq!(escena.cuando, CuandoEscena::AlLlegar);
+    assert!(!escena.se_confirma_al_saltar());
+    let [saludo, eleccion, replica, acotacion, detalle] = escena.bloques.as_slice() else {
+        panic!("{:#?}", escena.bloques);
+    };
+    assert!(matches!(
+        saludo,
+        BloqueEscena::Dialogo {
+            quien: Personaje::Jefe,
+            expresion: Some(Expresion::Serio),
+            si: None,
+            texto,
+        } if texto == "«Llegas tarde.\nEl tren, no.»"
+    ));
+    let BloqueEscena::Eleccion { respuestas } = eleccion else {
+        panic!("{eleccion:#?}");
+    };
+    let respuestas: Vec<_> = respuestas.iter().map(|r| (r.tono, &*r.texto)).collect();
+    assert_eq!(
+        respuestas,
+        [
+            (Tono::Prudente, "Perdón por la hora."),
+            (Tono::Chulesco, "El tren tampoco es puntual."),
+            (Tono::Curioso, "Una pregunta: ¿y esa taquilla?"),
+        ]
+    );
+    assert!(matches!(
+        replica,
+        BloqueEscena::Dialogo {
+            quien: Personaje::Escribano,
+            expresion: None,
+            si: Some(Tono::Chulesco),
+            texto,
+        } if texto == "«Modere usted ese tono.»"
+    ));
+    assert!(matches!(
+        acotacion,
+        BloqueEscena::Acotacion { texto } if texto == "El Jefe abre la consigna."
+    ));
+    assert!(matches!(detalle, BloqueEscena::Detalle { pista: 1, .. }));
+}
+
+/// «El Palanca ensaya» lleva una pregunta dentro, como las del plan del Jefe.
+#[test]
+fn una_escena_puede_preguntar_un_reto() {
+    let con_pregunta =
+        |lineas: &str| con_escena(":::acotacion", &format!("{lineas}\n\n:::acotacion"));
+    let mini = con_pregunta(":::pregunta R03.2");
+    let lista = mini.validado().mensajes();
+    assert_eq!(lista.len(), 1, "{lista:#?}");
+    let catalogo = cargado(mini);
+    let escena = catalogo.escena("llegada").unwrap();
+    let reto = RetoId("R03.2".into());
+    assert_eq!(escena.preguntas().collect::<Vec<_>>(), [&reto]);
+    assert!(catalogo.reto(&reto).is_some(), "viene en el mismo archivo");
+
+    for (lineas, mensaje) in [
+        (":::pregunta", "uno solo"),
+        (":::pregunta R03.1 R03.2", "uno solo"),
+        (":::pregunta R03.99", "el reto R03.99 no está"),
+        (
+            ":::pregunta R03.5",
+            "en la escena solo se preguntan retos N1",
+        ),
+        (
+            ":::pregunta R03.2\n:::pregunta R03.2",
+            "R03.2 ya se pregunta antes",
+        ),
+    ] {
+        con_pregunta(lineas).dice("llegada.md: línea 2", mensaje);
+    }
+}
+
+#[test]
+fn cuando_toca_cada_escena() {
+    let caja = |id: &str| CajaId(id.into());
+    for (escrito, cuando) in [
+        ("\"al_terminar\"", CuandoEscena::AlTerminar),
+        ("\"secreta\"", CuandoEscena::Secreta),
+        ("\"giro\"", CuandoEscena::Giro),
+        ("\"epilogo\"", CuandoEscena::Epilogo),
+        (
+            "{ antes_de = \"segunda\" }",
+            CuandoEscena::AntesDe {
+                caja: caja("03-calle-de-prueba/segunda"),
+            },
+        ),
+        (
+            "{ tras = \"J03\" }",
+            CuandoEscena::Tras { caja: caja("J03") },
+        ),
+    ] {
+        let catalogo = cargado(con_escena("\"al_llegar\"", escrito));
+        let escena: &Escena = catalogo.escena("llegada").unwrap();
+        assert_eq!(escena.cuando, cuando);
+        let es_el_giro = cuando == CuandoEscena::Giro;
+        assert_eq!(escena.se_confirma_al_saltar(), es_el_giro);
+    }
+}
+
+/// En el Archivo Municipal, que se descarga por salas, cada escena va con la suya.
+#[test]
+fn cada_escena_se_descarga_con_su_sala() {
+    let escena = |cuando: &str| {
+        ESCENA
+            .replace("\"al_llegar\"", cuando)
+            .replace("detalle 1", "acotacion")
+    };
+    let carpeta = |a: &str| format!("contenido/distritos/06-archivo-de-prueba/{a}");
+    let distrito = r#"#:schema ../../esquema/distrito.schema.json
+id = "06-archivo-de-prueba"
+parada = 6
+nombre = "Archivo de prueba"
+publicado = false
+capitulos_temario = [6]
+desbloqueo = { tras = ["03-calle-de-prueba"] }
+
+[[cajas]]
+id = "ventanilla"
+nombre = "La ventanilla"
+aspecto = "hucha"
+clase = "obligatoria"
+sala = "p06b"
+ranuras = [{ concepto = "C03.1", nivel = "N1", variantes = ["R06.1", "R06.2"] }]
+"#;
+    let de_la_sala = |n: u32| de_predecir(1).replace("R03.1", &format!("R06.{n}"));
+    let mini = Mini::completo()
+        .con(&carpeta("distrito.toml"), distrito)
+        .con(&carpeta("retos/R06.1-prueba.toml"), &de_la_sala(1))
+        .con(&carpeta("retos/R06.2-prueba.toml"), &de_la_sala(2))
+        .con(&carpeta("escenas/llegada.md"), &escena("\"al_llegar\""))
+        .con(&carpeta("escenas/salida.md"), &escena("\"al_terminar\""))
+        .con(
+            &carpeta("escenas/ventanilla.md"),
+            &escena("{ tras = \"ventanilla\" }"),
+        );
+    let archivos = mini.validado().json(Perfil::Desarrollo);
+    let de_la = |sala: &str| {
+        let suyo = archivos.iter().find(|a| a.ruta.contains(sala)).unwrap();
+        ["llegada", "salida", "ventanilla"]
+            .map(|id| suyo.texto.contains(&format!("\"id\":\"{id}\"")))
+    };
+    assert_eq!(de_la("p06a"), [true, false, false]);
+    assert_eq!(de_la("p06b"), [false, true, true]);
+
+    // Lo que pregunta tiene que llegar con ella: los retos de la ventanilla son de la segunda sala.
+    let con_pregunta = |cuando: &str| escena(cuando) + "\n:::pregunta R06.1\n";
+    let mini = mini.con(
+        &carpeta("escenas/salida.md"),
+        &con_pregunta("\"al_terminar\""),
+    );
+    let lista = mini.validado().mensajes();
+    assert!(!lista.iter().any(|m| m.contains("R06.1 se")), "{lista:#?}");
+    mini.con(
+        &carpeta("escenas/llegada.md"),
+        &con_pregunta("\"al_llegar\""),
+    )
+    .dice(
+        "escenas/llegada.md: línea",
+        "R06.1 se descarga con la sala p06b, y la escena, con la p06a",
+    );
+}
+
+#[test]
+fn una_escena_mal_escrita() {
+    let linea = |de: &str| {
+        let n = ESCENA.lines().position(|l| l.starts_with(de));
+        format!("escenas/llegada.md: línea {}: ", n.expect("está") + 1)
+    };
+    let largo = format!("«{}»", "palabra ".repeat(41));
+    for (de, a, donde, mensaje) in [
+        // La cabecera.
+        (
+            "+++\ntitulo",
+            "titulo",
+            "línea 1".into(),
+            "entre dos líneas «+++»",
+        ),
+        (
+            "titulo =",
+            "titul =",
+            linea("titulo"),
+            "¿Querías decir «titulo»?",
+        ),
+        (
+            "Llegas tarde\"",
+            &format!("{}\"", "x".repeat(49)),
+            "titulo".into(),
+            "máximo 48",
+        ),
+        (
+            "\"al_llegar\"",
+            "\"al_salir\"",
+            linea("cuando"),
+            "`cuando` es \"al_llegar\"",
+        ),
+        (
+            "\"al_llegar\"",
+            "{ durante = \"primera\" }",
+            linea("cuando"),
+            "{ tras = \"caja\" }",
+        ),
+        (
+            "\"al_llegar\"",
+            "{ tras = \"cuarta\" }",
+            linea("cuando"),
+            "la caja «cuarta» no está en 03-calle-de-prueba, que tiene primera, segunda, tercera, J03",
+        ),
+        // Las directivas.
+        (
+            ":::acotacion",
+            ":::acotasion",
+            linea(":::acotacion"),
+            "¿Querías decir «acotacion»?",
+        ),
+        (
+            ":::acotacion",
+            ":::pantalla",
+            linea(":::acotacion"),
+            "Hay: dialogo, eleccion, acotacion, detalle",
+        ),
+        (
+            ":::acotacion",
+            ":::acotacion lenta",
+            linea(":::acotacion"),
+            "sobra «lenta»",
+        ),
+        (
+            ":::acotacion",
+            "Suelto.\n\n:::acotacion",
+            linea(":::acotacion"),
+            "este texto está suelto",
+        ),
+        (
+            "El tren, no.»\n:::\n",
+            "El tren, no.»\n",
+            linea(":::dialogo jefe"),
+            "saca de aquí el otro bloque",
+        ),
+        // Quién habla, y cómo.
+        (
+            ":::dialogo jefe serio",
+            ":::dialogo",
+            linea(":::dialogo jefe"),
+            "falta quién habla",
+        ),
+        (
+            "dialogo jefe",
+            "dialogo aprendiz",
+            linea(":::dialogo jefe"),
+            "«aprendiz» no es un personaje",
+        ),
+        (
+            "dialogo jefe",
+            "dialogo aprendiz",
+            linea(":::dialogo jefe"),
+            "Quien juega solo habla en una `:::eleccion`",
+        ),
+        (
+            "jefe serio",
+            "jefe furioso",
+            linea(":::dialogo jefe"),
+            "«furioso» no es una expresión. Hay: neutral",
+        ),
+        (
+            "jefe serio",
+            "jefe serio contento",
+            linea(":::dialogo jefe"),
+            "sobra «contento»",
+        ),
+        (
+            "si=chulesco",
+            "si=chulo",
+            linea(":::dialogo escribano"),
+            "«chulo» no es un tono",
+        ),
+        (
+            "jefe serio",
+            "jefe si=curioso",
+            linea(":::dialogo jefe"),
+            "antes no hay ninguna",
+        ),
+        // La elección.
+        (
+            "- curioso: Una pregunta: ¿y esa taquilla?\n",
+            "",
+            linea(":::eleccion"),
+            "falta la respuesta de: curioso",
+        ),
+        (
+            "- curioso:",
+            "- prudente:",
+            linea("- curioso"),
+            "este tono está repetido",
+        ),
+        (
+            "- curioso:",
+            "- educado:",
+            linea("- curioso"),
+            "«educado» no es un tono",
+        ),
+        (
+            "- curioso:",
+            "curioso,",
+            linea("- curioso"),
+            "cada respuesta es una línea como",
+        ),
+        (
+            "taquilla?\n:::\n",
+            "taquilla?\n",
+            // Sin su cierre, el bloque de debajo sube una línea.
+            "línea 16: ".into(),
+            "que cierra la elección",
+        ),
+        ("Perdón por la hora.", "", linea("- prudente"), "está vacío"),
+        // Las pistas.
+        ("detalle 1", "detalle 7", linea(":::detalle"), "de 1 a 6"),
+        ("detalle 1", "detalle", linea(":::detalle"), "de 1 a 6"),
+        // Los textos.
+        (
+            "El Jefe abre",
+            "Mire usted: el Jefe abre",
+            linea(":::acotacion"),
+            "solo el Escribano habla de usted",
+        ),
+        (
+            "- curioso: Una",
+            "- curioso: ¿Usted? Una",
+            linea("- curioso"),
+            "solo el Escribano habla de usted",
+        ),
+        (
+            "El Jefe abre la consigna.",
+            &largo,
+            linea(":::acotacion"),
+            "tiene 41 palabras",
+        ),
+        (
+            "El Jefe abre",
+            "<b>El Jefe</b> abre",
+            linea(":::acotacion"),
+            "tiene HTML",
+        ),
+        (
+            "El Jefe abre",
+            "[[nada]] abre",
+            linea(":::acotacion"),
+            "que no está en glosario.toml",
+        ),
+    ] {
+        con_escena(de, a).dice(&donde, mensaje);
+    }
+    // Sin nada debajo de la cabecera.
+    let cabecera = ESCENA.split_inclusive("+++\n").take(2).collect::<String>();
+    Mini::completo()
+        .con(LLEGADA, &cabecera)
+        .dice("llegada.md: ", "está vacía");
+    // El nombre del archivo es su identificador.
+    con_otra("Otra-Escena", ESCENA).dice("Otra-Escena.md", "en minúsculas y con «_»");
+}
+
+/// Un nombre mal escrito da un error, no uno por cada línea de lo que hay debajo.
+#[test]
+fn una_directiva_que_no_existe_da_un_solo_error() {
+    for (de, a) in [
+        (":::acotacion", ":::nada"),
+        ("dialogo jefe", "dialogo nadie"),
+        ("- curioso:", "- nadie:"),
+    ] {
+        let validado = con_escena(de, a).validado();
+        assert_eq!(
+            validado.problemas.errores(),
+            1,
+            "{:#?}",
+            validado.mensajes()
+        );
+    }
+}
+
+#[test]
+fn lo_que_solo_puede_estar_una_vez_en_el_juego() {
+    con_otra("otra", ESCENA).dice(
+        "otra.md: línea",
+        "la pista 1 ya está en contenido/distritos/03-calle-de-prueba/escenas/llegada.md, línea",
+    );
+    // Los planes también cuentan.
+    con_escena("al_llegar", "secreta")
+        .cambia(PLAN, ":::simplificado", ":::detalle 1")
+        .dice(
+            "llegada.md: línea",
+            "la pista 1 ya está en contenido/distritos/03-calle-de-prueba/plan.md, línea",
+        );
+    for cual in ["giro", "epilogo"] {
+        let texto = ESCENA.replace("al_llegar", cual);
+        Mini::completo()
+            .con(LLEGADA, &texto)
+            .con(&LLEGADA.replace("llegada", "otra"), &texto)
+            .dice("otra.md: línea 3", &format!("solo hay un «{cual}»"));
+    }
+    // El identificador, también entre distritos.
+    let distrito = "#:schema ../../esquema/distrito.schema.json\nid = \"04-otra-calle\"\nparada = 4\n\
+                    nombre = \"Otra calle\"\npublicado = false\ncapitulos_temario = [4]\n";
+    Mini::completo()
+        .con(LLEGADA, ESCENA)
+        .con("contenido/distritos/04-otra-calle/distrito.toml", distrito)
+        .con(
+            "contenido/distritos/04-otra-calle/escenas/llegada.md",
+            ESCENA,
+        )
+        .dice(
+            "04-otra-calle/escenas/llegada.md",
+            "ya hay otra escena con este nombre, contenido/distritos/03-calle-de-prueba",
+        );
+}
+
+#[test]
+fn las_palabras_del_canon_tambien_se_miran_en_las_escenas() {
+    let repo = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+    let terminos =
+        textos::cargar_terminos(&repo.join("contenido/terminos-prohibidos.toml")).unwrap();
+    let errores = |a: &str| {
+        let validado = con_escena("El Jefe abre", a).validado();
+        let mut problemas = Problemas::default();
+        escena::validar(&validado.contenido, &terminos, &mut problemas);
+        problemas
+            .lista
+            .iter()
+            .map(|p| p.to_string())
+            .collect::<Vec<_>>()
+    };
+    let lista = errores("Con una ganzúa, abre");
+    assert!(
+        lista.iter().any(|m| m.contains("«ganzúa» no se usa")),
+        "{lista:#?}"
+    );
+    // Con permiso, sí. El comentario no se ve en el juego.
+    let permitida = "# lint: permitir ganzua\nCon una ganzúa, abre";
+    let lista = errores(permitida);
+    assert!(lista.is_empty(), "{lista:#?}");
+    let catalogo = cargado(con_escena("El Jefe abre", permitida));
+    let escena = catalogo.escena("llegada").unwrap();
+    assert!(matches!(
+        &escena.bloques[3],
+        BloqueEscena::Acotacion { texto } if texto == "Con una ganzúa, abre la consigna."
+    ));
+}
+
+/// Hay insignias por ver escenas que todavía no están escritas: se avisa y se sigue.
+#[test]
+fn una_insignia_pide_una_escena() {
+    let logros = "#:schema esquema/logros.schema.json\n[[logro]]\nid = \"de_prueba\"\n\
+                  nombre = \"De prueba\"\ndescripcion = \"Mira la escena.\"\n\
+                  categoria = \"secretos\"\nmetal = \"pan_de_oro\"\n\
+                  condiciones = [{ de = \"escenas_vistas\", con = \"llegada\", al_menos = 1 }]\n";
+    let avisos = |mini: Mini| {
+        let validado = mini.con("contenido/logros.toml", logros).validado();
+        let lista = validado.mensajes().into_iter();
+        lista
+            .filter(|m| m.contains("la escena llegada"))
+            .collect::<Vec<_>>()
+    };
+    let sin_escribir = avisos(Mini::completo());
+    assert_eq!(sin_escribir.len(), 1);
+    assert!(
+        sin_escribir[0].starts_with("aviso: contenido/logros.toml: [[logro]] de_prueba")
+            && sin_escribir[0].contains("todavía no está escrita"),
+        "{sin_escribir:#?}"
+    );
+    let con_escena = || Mini::completo().con(LLEGADA, ESCENA);
+    assert!(avisos(con_escena()).is_empty());
+    let sin_publicar = con_escena().cambia(DISTRITO, "publicado = true", "publicado = false");
+    let sin_publicar = avisos(sin_publicar);
+    assert!(
+        sin_publicar.len() == 1 && sin_publicar[0].contains("todavía no está publicado"),
+        "{sin_publicar:#?}"
+    );
+}
+
+/// Una escena con una pieza de cada clase.
+const ESCENA: &str = r#"+++
+titulo = "Llegas tarde"
+cuando = "al_llegar"
++++
+
+:::dialogo jefe serio
+«Llegas tarde.
+El tren, no.»
+:::
+
+:::eleccion
+- prudente: Perdón por la hora.
+- chulesco: El tren tampoco es puntual.
+- curioso: Una pregunta: ¿y esa taquilla?
+:::
+
+:::dialogo escribano si=chulesco
+«Modere usted ese tono.»
+:::
+
+:::acotacion
+El Jefe abre la consigna.
+:::
+
+:::detalle 1
+No ha mirado el número: se lo sabe.
+:::
+"#;
 
 #[test]
 fn el_glosario() {

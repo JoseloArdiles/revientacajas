@@ -12,7 +12,7 @@
 //! Lo que se pinta en todas partes viene en `vista()`. Las pantallas grandes tienen la suya y se pide
 //! al abrirlas: `llavero()`, `expediente()`, `estuche()` y `trastienda()`.
 
-use nucleo::contenido::{FichaError, PlanDelJefe, Termino};
+use nucleo::contenido::{Escena, FichaError, PlanDelJefe, Termino};
 use nucleo::evaluar::{Explicacion, evaluar, para_el_taller};
 use nucleo::{Accion, Baraja, CajaId, Cargada, Catalogo, Partida, Resultado, VistaPartida};
 use nucleo::{ParaElTaller, PartidaImportada, Respuesta, ResumenPartida, RetoId};
@@ -173,7 +173,15 @@ impl Motor {
         Ok(plan.map(|p| p.into_ts()).transpose()?)
     }
 
-    /// Una pregunta de las del plan del Jefe, fuera de una caja. `semilla` baraja las opciones: hay que dar
+    /// Una escena de la historia (`"llegada"`): la pendiente de una parada, o una de las ya vistas para el
+    /// Cuaderno. Al terminarla o saltarla se manda `RegistrarExploracion`. `undefined` si su distrito no está
+    /// cargado.
+    pub fn escena(&self, id: &str) -> Result<Option<Ts<Escena>>, JsError> {
+        let escena = self.catalogo.escena(id).cloned();
+        Ok(escena.map(|e| e.into_ts()).transpose()?)
+    }
+
+    /// Una pregunta de las del plan del Jefe o de una escena, fuera de una caja. `semilla` baraja las opciones: hay que dar
     /// la misma al corregirla.
     pub fn pregunta(&self, reto: String, semilla: u64) -> Result<Option<Ts<VistaReto>>, JsError> {
         let reto = self.catalogo.reto(&RetoId(reto));

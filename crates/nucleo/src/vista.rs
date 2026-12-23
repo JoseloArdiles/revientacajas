@@ -117,6 +117,12 @@ pub struct VistaParada {
     pub examen_de_acceso: bool,
     /// El Jefe propone repasar antes de la caja del distrito: hay llaves flojas.
     pub revision_del_jefe: bool,
+    /// La escena que sale ahora al estar en la parada, si toca alguna. Al registrarla como vista llega la
+    /// siguiente. No cierra el paso a ninguna caja, y solo se sabe con el distrito cargado.
+    pub escena_pendiente: Option<String>,
+    /// Las que ya se han visto, en el orden en que se cuentan, para volver a verlas desde el Cuaderno.
+    /// También, solo las del distrito cargado.
+    pub escenas_vistas: Vec<String>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]

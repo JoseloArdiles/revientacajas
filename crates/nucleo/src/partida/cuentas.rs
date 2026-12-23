@@ -6,7 +6,7 @@ use serde::Serialize;
 
 use super::Partida;
 use crate::acciones::{Evento, Exploracion, Lectura, Seguridad};
-use crate::contenido::{CajaId, LogroId, Medida, Parada};
+use crate::contenido::{CajaId, Catalogo, LogroId, Medida, Parada};
 use crate::error::ErrorNucleo;
 use crate::maquina::JugadaMaquina;
 use crate::oficio::MotivoOficio;
@@ -306,7 +306,11 @@ impl Partida {
         Ok(eventos)
     }
 
-    pub(super) fn explorar(&mut self, cosa: Exploracion) -> Result<Vec<Evento>, ErrorNucleo> {
+    pub(super) fn explorar(
+        &mut self,
+        catalogo: &Catalogo,
+        cosa: Exploracion,
+    ) -> Result<Vec<Evento>, ErrorNucleo> {
         use Medida as M;
         let cuentas = &mut self.cuentas;
         match cosa {
@@ -322,16 +326,8 @@ impl Partida {
                 }
                 return Ok(Vec::new());
             }
-            Exploracion::PistaDelGiro { numero } => {
-                if !(1..=6).contains(&numero) {
-                    return Err(ErrorNucleo::NoPermitido("Las pistas del giro son 6."));
-                }
-                // Después del final ya no se adivina nada.
-                if !self.historia.final_superado {
-                    cuentas.anotar(M::PistasGiro, numero.to_string());
-                }
-            }
-            Exploracion::Escena { escena } => cuentas.anotar(M::EscenasVistas, escena),
+            Exploracion::PistaDelGiro { numero } => self.mirar_pista(catalogo, numero)?,
+            Exploracion::Escena { escena } => self.ver_escena(catalogo, escena)?,
             Exploracion::ModoDeColor { noche } => {
                 self.sesion.modo_color = Some(if noche { "noche" } else { "dia" }.into());
             }

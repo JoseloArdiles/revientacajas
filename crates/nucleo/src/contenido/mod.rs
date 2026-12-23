@@ -5,8 +5,8 @@
 //!
 //! - **`indice.json`** ([`Indice`]): las paradas, las cajas con sus ranuras, los conceptos y las
 //!   secciones del Libro. Se descarga al arrancar. No lleva ningún reto, solo sus identificadores.
-//! - **Un archivo por distrito** ([`ArchivoDistrito`]): sus retos y sus láminas. Se descarga al
-//!   entrar en él. El Archivo Municipal lleva dos, uno por sala.
+//! - **Un archivo por distrito** ([`ArchivoDistrito`]): sus retos, sus escenas y sus láminas. Se
+//!   descarga al entrar en él. El Archivo Municipal lleva dos, uno por sala.
 //!
 //! [`Catalogo`] los reúne: se crea con el índice y va recibiendo distritos.
 //!
@@ -15,6 +15,7 @@
 
 mod catalogo;
 mod coleccion;
+mod escena;
 mod escribano;
 mod indice;
 mod plan;
@@ -23,6 +24,7 @@ mod reto;
 pub use catalogo::Catalogo;
 pub use coleccion::{CategoriaCosmetico, CategoriaLogro, Coleccionables, Condicion, Cosmetico};
 pub use coleccion::{CosmeticoId, Logro, LogroId, Medida, Metal, Termino};
+pub use escena::{BloqueEscena, CuandoEscena, Escena, Expresion, RespuestaEscena, Tono};
 pub use escribano::{ArregloFicha, ClaseParte, FichaError, ParteFicha, Valoracion};
 pub use indice::{ArchivoDistrito, ArchivoIndice, Distrito, Indice, Parada, VERSION_CONTENIDO};
 pub use indice::{

@@ -18,7 +18,7 @@ use super::Problemas;
 use super::catalogos::Leido;
 use super::fuente::PATRON_INSIGNIA;
 use super::glosario::{self, GlosarioFuente};
-use super::leer::Contenido;
+use super::leer::{Contenido, Distrito};
 use super::textos::{self, TerminoProhibido};
 use super::validar::coincide;
 
@@ -358,7 +358,29 @@ fn validar_condicion(
     };
     if !vale {
         error(format!("`con = \"{con}\"` no se puede medir"));
+    } else if c.de == Medida::EscenasVistas {
+        avisar_si_falta_la_escena(contenido, con, ruta, campo, problemas);
     }
+}
+
+/// Las insignias se apuntan antes que las escenas que piden: que falten no impide seguir.
+fn avisar_si_falta_la_escena(
+    contenido: &Contenido,
+    id: &str,
+    ruta: &str,
+    campo: &str,
+    problemas: &mut Problemas,
+) {
+    let es_de = |d: &&Distrito| d.escenas.iter().any(|e| e.id == id);
+    let mensaje = match contenido.distritos.iter().find(es_de) {
+        None => format!("la escena {id} todavía no está escrita (escenas/{id}.md de su distrito)"),
+        Some(distrito) if !distrito.fuente.publicado => format!(
+            "la escena {id} es de {}, que todavía no está publicado",
+            distrito.carpeta
+        ),
+        Some(_) => return,
+    };
+    problemas.aviso(ruta, campo, mensaje);
 }
 
 /// Las llaves de un capítulo del temario: `C06`.

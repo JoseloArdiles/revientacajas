@@ -5,6 +5,7 @@ use crate::mapa::{Conjunto, Mapa};
 use json::Leer;
 
 use super::coleccion::Coleccionables;
+use super::escena::Escena;
 use super::escribano::FichaError;
 use super::indice::*;
 use super::plan::PlanDelJefe;
@@ -26,6 +27,9 @@ pub struct Catalogo {
     escribano: Mapa<String, FichaError>,
     /// El plan del Jefe de cada distrito, por su `id`.
     planes: Mapa<String, PlanDelJefe>,
+    /// Las escenas, en el orden de la historia, con la parada en la que pasan. Son unas decenas: se
+    /// buscan de una en una.
+    escenas: Vec<(Parada, Escena)>,
     /// Las rutas de los archivos ya cargados.
     cargados: Conjunto<String>,
     coleccion: Coleccionables,
@@ -43,6 +47,7 @@ impl Catalogo {
             malentendidos: Mapa::new(),
             escribano: Mapa::new(),
             planes: Mapa::new(),
+            escenas: Vec::new(),
             cargados: Conjunto::new(),
             coleccion: Coleccionables::default(),
         })
@@ -61,7 +66,7 @@ impl Catalogo {
     /// Añade los retos de un distrito. O entra el archivo entero o no cambia nada. Cargar dos veces
     /// el mismo no es un error: los retos ya estaban.
     pub fn cargar<L>(&mut self, archivo: ArchivoDistrito<L>) -> Result<L, ErrorNucleo> {
-        let ruta = self
+        let (ruta, parada) = self
             .comprobar_archivo(&archivo)
             .map_err(ErrorNucleo::ContenidoInvalido)?;
         if self.cargados.insert(ruta) {
@@ -74,12 +79,28 @@ impl Catalogo {
                 .extend(archivo.escribano.into_iter().map(|f| (f.codigo.clone(), f)));
             self.planes
                 .extend(archivo.plan.map(|plan| (archivo.distrito, plan)));
+            for escena in archivo.escenas {
+                let suyo = self.orden_de(&escena);
+                let otras = self.escenas.iter();
+                let sitio = otras.filter(|(_, e)| self.orden_de(e) < suyo).count();
+                self.escenas.insert(sitio, (parada, escena));
+            }
         }
         Ok(archivo.laminas)
     }
 
-    /// Comprueba un archivo de distrito y dice cuál del índice es.
-    fn comprobar_archivo<L>(&self, archivo: &ArchivoDistrito<L>) -> Result<String, String> {
+    /// Lo que decide el orden de las escenas de una parada: su momento, su caja y, si empatan, su `id`.
+    fn orden_de<'a>(&self, escena: &'a Escena) -> (u8, Option<usize>, &'a str) {
+        let caja = escena.cuando.caja();
+        let caja = caja.and_then(|id| self.cajas().iter().position(|c| c.id == *id));
+        (escena.cuando.orden(), caja, &escena.id)
+    }
+
+    /// Comprueba un archivo de distrito y dice cuál del índice es y de qué parada.
+    fn comprobar_archivo<L>(
+        &self,
+        archivo: &ArchivoDistrito<L>,
+    ) -> Result<(String, Parada), String> {
         comprobar_version(archivo.version)?;
         let distrito = self
             .indice
@@ -94,10 +115,11 @@ impl Catalogo {
             .ok_or_else(|| format!("el índice no espera esa sala de {}", distrito.id))?
             .ruta;
 
+        let es_nuevo = !self.cargados.contains(ruta);
         let mut ids = Conjunto::new();
         for reto in &archivo.retos {
             let id = &reto.id;
-            let ya_estaba = !self.cargados.contains(ruta) && self.retos.contains_key(id);
+            let ya_estaba = es_nuevo && self.retos.contains_key(id);
             if !ids.insert(id) || ya_estaba {
                 return Err(format!("el reto {} está repetido", id.0));
             }
@@ -112,6 +134,28 @@ impl Catalogo {
                 "el plan de {} pregunta el reto {}, que no existe",
                 distrito.id, falta.0
             ));
+        }
+        let mut escenas = Conjunto::new();
+        for escena in &archivo.escenas {
+            let ya_estaba = es_nuevo && self.escena(&escena.id).is_some();
+            if !escenas.insert(&escena.id) || ya_estaba {
+                return Err(format!("la escena {} está repetida", escena.id));
+            }
+            if let Some(falta) = escena.preguntas().find(|id| !ids.contains(id)) {
+                return Err(format!(
+                    "la escena {} pregunta el reto {}, que no existe",
+                    escena.id, falta.0
+                ));
+            }
+            // Si su caja no fuera de aquí, no saldría nunca.
+            if let Some(caja) = escena.cuando.caja()
+                && self.caja(caja).map(|c| c.parada) != Some(distrito.parada)
+            {
+                return Err(format!(
+                    "la escena {} espera a la caja {}, que no está en {}",
+                    escena.id, caja.0, distrito.id
+                ));
+            }
         }
         // Lo que usan sus cajas tiene que venir aquí: si no, una rueda se quedaría sin pregunta.
         let suyas = |c: &&Caja| c.parada == distrito.parada && c.sala == archivo.sala;
@@ -128,7 +172,7 @@ impl Catalogo {
                 ));
             }
         }
-        Ok(ruta.clone())
+        Ok((ruta.clone(), distrito.parada))
     }
 
     /// El archivo que hay que cargar antes de jugar una caja, si falta. La taquilla no necesita
@@ -176,6 +220,24 @@ impl Catalogo {
     /// El plan del Jefe de un distrito (`"05-el-puerto"`), si está cargado y tiene.
     pub fn plan_del_jefe(&self, distrito: &str) -> Option<&PlanDelJefe> {
         self.planes.get(distrito)
+    }
+
+    /// Una escena, si su distrito está cargado.
+    pub fn escena(&self, id: &str) -> Option<&Escena> {
+        self.escena_y_parada(id).map(|(_, escena)| escena)
+    }
+
+    /// La misma, con la parada en la que pasa.
+    pub(crate) fn escena_y_parada(&self, id: &str) -> Option<(Parada, &Escena)> {
+        let mut todas = self.escenas.iter();
+        let (parada, escena) = todas.find(|(_, escena)| escena.id == id)?;
+        Some((*parada, escena))
+    }
+
+    /// Las escenas cargadas de una parada, en el orden en que se cuentan.
+    pub fn escenas_de(&self, parada: Parada) -> impl Iterator<Item = &Escena> {
+        let suyas = self.escenas.iter().filter(move |(p, _)| *p == parada);
+        suyas.map(|(_, escena)| escena)
     }
 
     /// Lee `coleccion.json`: las insignias, los cosméticos y el glosario.
@@ -422,6 +484,7 @@ impl Catalogo {
             malentendidos: Vec::new(),
             escribano: Vec::new(),
             plan: None,
+            escenas: Vec::new(),
             laminas: (),
         };
         catalogo
@@ -537,7 +600,23 @@ fn comprobar_indice(indice: &Indice) -> Result<(), String> {
 
 #[cfg(test)]
 mod pruebas {
+    use super::super::{BloqueEscena, CuandoEscena};
     use super::*;
+
+    fn hucha() -> CajaId {
+        CajaId("00-ejemplo/hucha".into())
+    }
+
+    fn escena(id: &str, cuando: CuandoEscena) -> Escena {
+        Escena {
+            id: id.into(),
+            titulo: "Una escena".into(),
+            cuando,
+            bloques: vec![BloqueEscena::Acotacion {
+                texto: "No pasa nada.".into(),
+            }],
+        }
+    }
 
     /// El índice y el distrito del catálogo de ejemplo, por separado.
     fn piezas() -> (Indice, ArchivoDistrito<String>) {
@@ -550,6 +629,10 @@ mod pruebas {
             malentendidos: Vec::new(),
             escribano: Vec::new(),
             plan: None,
+            escenas: vec![
+                escena("brindis", CuandoEscena::AlTerminar),
+                escena("aviso", CuandoEscena::AntesDe { caja: hucha() }),
+            ],
             laminas: "un guion".to_string(),
         };
         (ejemplo.indice, archivo)
@@ -595,6 +678,26 @@ mod pruebas {
         // Otra vez el mismo: no pasa nada.
         catalogo.cargar(archivo).unwrap();
         assert_eq!(catalogo.retos.len(), 2);
+    }
+
+    #[test]
+    fn las_escenas_se_buscan_por_su_id_y_por_su_parada() {
+        let (indice, archivo) = piezas();
+        let parada = indice.distritos[0].parada;
+        let vacio = Catalogo::nuevo(indice.clone()).unwrap();
+        assert!(vacio.escena("aviso").is_none());
+
+        let (mut catalogo, _) = por_json(&indice, &archivo).unwrap();
+        assert_eq!(catalogo.escena("aviso"), Some(&archivo.escenas[1]));
+        let ids = |parada| -> Vec<&str> {
+            let suyas = catalogo.escenas_de(parada);
+            suyas.map(|e| e.id.as_str()).collect()
+        };
+        assert_eq!(ids(parada), ["aviso", "brindis"], "como se cuentan");
+        assert!(ids(Parada::Banco).is_empty());
+        // Cargarlo otra vez no las repite.
+        catalogo.cargar(archivo).unwrap();
+        assert_eq!(catalogo.escenas_de(parada).count(), 2);
     }
 
     #[test]
@@ -664,6 +767,25 @@ mod pruebas {
             (
                 queja(|_, a| a.retos.push(a.retos[0].clone())),
                 "está repetido",
+            ),
+            (
+                queja(|_, a| a.escenas.push(a.escenas[0].clone())),
+                "la escena brindis está repetida",
+            ),
+            (
+                queja(|_, a| {
+                    a.escenas[0].cuando = CuandoEscena::Tras {
+                        caja: CajaId("J09".into()),
+                    }
+                }),
+                "espera a la caja J09, que no está en 00-ejemplo",
+            ),
+            (
+                queja(|_, a| {
+                    let reto = RetoId("R09.1".into());
+                    a.escenas[0].bloques.push(BloqueEscena::Pregunta { reto });
+                }),
+                "la escena brindis pregunta el reto R09.1, que no existe",
             ),
             (
                 queja(|_, a| {

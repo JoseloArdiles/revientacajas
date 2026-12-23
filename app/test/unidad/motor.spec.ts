@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { comoEstaHecho, enGitHub } from '../../src/lib/nucleo/como-esta-hecho.ts';
 import {
+	type Exploracion,
 	initSync,
 	Motor,
 	type Nivel,
@@ -123,6 +124,52 @@ test('el contenido del juego se carga distrito a distrito', () => {
 	expect(laminas.guiones()).toEqual(['G05-mover-string', 'G06-dos-pases-de-obra']);
 	expect(laminas.guion('G05-mover-string', 320).id).toBe('G05-mover-string');
 	expect(() => laminas.cargar_distrito('{"laminas":{}}')).toThrow(/guiones/);
+});
+
+// El motor dice qué escena toca, la interfaz la enseña y avisa al terminarla o al saltarla.
+test('una escena sale una vez, y luego se puede volver a ver', () => {
+	const conArchivo = JSON.parse(indice) as { distritos: object[] };
+	conArchivo.distritos = conArchivo.distritos.map((d) => ({ ...d, archivos: [{ ruta: 'norte' }] }));
+	const motor = new Motor(JSON.stringify(conArchivo), undefined, SEMILLA);
+	const estacion = () => motor.vista().paradas[0]!;
+	expect(estacion()).toMatchObject({ escena_pendiente: null, escenas_vistas: [] });
+	expect(motor.escena('llegada')).toBeUndefined();
+
+	const saludo = { tipo: 'Dialogo', quien: 'Jefe', expresion: 'Serio', texto: 'Llegas tarde.' };
+	const llegada = {
+		id: 'llegada',
+		titulo: 'Llegas tarde',
+		cuando: { tipo: 'AlLlegar' },
+		bloques: [saludo, { tipo: 'Detalle', pista: 1, texto: 'Ni ha mirado el número.' }]
+	};
+	const brindis = {
+		id: 'brindis',
+		titulo: 'La primera',
+		cuando: { tipo: 'Tras', caja },
+		bloques: [{ tipo: 'Acotacion', texto: 'Clac.' }]
+	};
+	const distrito = {
+		version: 1,
+		distrito: '00-estacion-del-norte',
+		retos: [],
+		malentendidos: [],
+		escenas: [brindis, llegada],
+		laminas: { guiones: [] }
+	};
+	motor.cargar_distrito(JSON.stringify(distrito));
+	expect(estacion().escena_pendiente).toBe('llegada');
+	expect(motor.escena('llegada')).toEqual(llegada);
+
+	const explorar = (exploracion: Exploracion) =>
+		motor.despachar({ tipo: 'RegistrarExploracion', exploracion }, 600);
+	expect(() => explorar({ tipo: 'Escena', escena: 'brindis' })).toThrow('todavía no toca');
+	expect(() => explorar({ tipo: 'Escena', escena: 'nada' })).toThrow('ninguna escena «nada»');
+	expect(() => explorar({ tipo: 'PistaDelGiro', numero: 2 })).toThrow('a la vista');
+	expect(explorar({ tipo: 'PistaDelGiro', numero: 1 }).guardar).toBe(true);
+	expect(explorar({ tipo: 'Escena', escena: 'llegada' }).guardar).toBe(true);
+	expect(estacion()).toMatchObject({ escena_pendiente: null, escenas_vistas: ['llegada'] });
+	const otraVez = explorar({ tipo: 'Escena', escena: 'llegada' });
+	expect(otraVez).toMatchObject({ eventos: [], guardar: false });
 });
 
 // La jugada va y viene entera: las piezas sin colocar son `null` en los dos sentidos.
