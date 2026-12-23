@@ -1,0 +1,12 @@
+#:schema ../../esquema/distrito.schema.json
+# Parada 13 de la Línea 1 (canon c.1).
+#
+# Solo está apuntada: en el plano sale «Sin servicio todavía», y así las insignias que piden todas las
+# llaves o todos los distritos saben que aún falta.
+id = "13-torre-del-reloj"
+parada = 13
+nombre = "La Torre del Reloj"
+publicado = false
+capitulos_temario = [14]
+desbloqueo = { tras = ["12-barrio-de-los-gremios"] }
+insignia = "hilo_de_laton"

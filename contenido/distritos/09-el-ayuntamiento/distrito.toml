@@ -1,0 +1,12 @@
+#:schema ../../esquema/distrito.schema.json
+# Parada 9 de la Línea 1 (canon c.1).
+#
+# Solo está apuntada: en el plano sale «Sin servicio todavía», y así las insignias que piden todas las
+# llaves o todos los distritos saben que aún falta.
+id = "09-el-ayuntamiento"
+parada = 9
+nombre = "El Ayuntamiento"
+publicado = false
+capitulos_temario = [10]
+desbloqueo = { tras = ["08-casino-oriente"] }
+insignia = "atencion_al_publico"

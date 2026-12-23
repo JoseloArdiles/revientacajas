@@ -1,0 +1,12 @@
+#:schema ../../esquema/distrito.schema.json
+# Parada 8 de la Línea 1 (canon c.1).
+#
+# Solo está apuntada: en el plano sale «Sin servicio todavía», y así las insignias que piden todas las
+# llaves o todos los distritos saben que aún falta.
+id = "08-casino-oriente"
+parada = 8
+nombre = "Casino Oriente"
+publicado = false
+capitulos_temario = [9]
+desbloqueo = { tras = ["07-la-jefatura"] }
+insignia = "todas_las_rampas"

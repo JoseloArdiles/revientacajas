@@ -1,7 +1,9 @@
 // Guarda la partida sola, según se juega (plan 6.5.7).
 //
-// El núcleo dice cuándo hay algo que guardar (`Resultado.guardar`). Aquí se decide cuándo se escribe:
-// como mucho una vez cada medio segundo, siempre de una en una, y lo pendiente antes de irse.
+// El núcleo dice cuándo hay algo que guardar (`Resultado.guardar`). Aquí se decide cuándo se escribe: al
+// momento, pero como mucho una vez cada medio segundo; siempre de una en una, y lo pendiente antes de irse.
+//
+// Lo de «al momento» importa: al cerrar la pestaña el navegador no espera a que se acabe de escribir.
 import type { Resultado } from '#lib/nucleo/motor.ts';
 import { alOcultarse } from '#lib/plataforma.ts';
 
@@ -25,6 +27,8 @@ export class Guardado {
 	readonly #guardar: (id: string, partida: string) => Promise<void>;
 	readonly #espera: number;
 	#reloj: ReturnType<typeof setTimeout> | undefined;
+	/** Cuándo se empezó a escribir la última vez. */
+	#ultima = -Infinity;
 	/** Lo que se está escribiendo ahora. */
 	#escribiendo: Promise<void> | undefined;
 	/** Ha cambiado algo desde lo último que se mandó escribir. */
@@ -46,7 +50,8 @@ export class Guardado {
 			this.#hayCambios = true;
 			this.#poner('pendiente');
 			// Sin reiniciar el reloj: jugando seguido, también se guarda cada medio segundo.
-			this.#reloj ??= setTimeout(() => void this.#escribir(), this.#espera);
+			const falta = Math.max(0, this.#ultima + this.#espera - performance.now());
+			this.#reloj ??= setTimeout(() => void this.#escribir(), falta);
 		}
 		return resultado;
 	}
@@ -79,6 +84,7 @@ export class Guardado {
 	async #vaciar(): Promise<void> {
 		while (this.#hayCambios) {
 			this.#hayCambios = false;
+			this.#ultima = performance.now();
 			try {
 				await this.#guardar(this.#motor.id, this.#motor.exportar());
 			} catch (e) {

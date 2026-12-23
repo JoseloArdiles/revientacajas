@@ -1,0 +1,12 @@
+#:schema ../../esquema/distrito.schema.json
+# Parada 3 de la Línea 1 (canon c.1).
+#
+# Solo está apuntada: en el plano sale «Sin servicio todavía», y así las insignias que piden todas las
+# llaves o todos los distritos saben que aún falta.
+id = "03-calle-de-los-oficios"
+parada = 3
+nombre = "Calle de los Oficios"
+publicado = false
+capitulos_temario = [3]
+desbloqueo = { tras = ["02-mercado-de-pesos-y-medidas"] }
+insignia = "lo_ultimo_sin_punto_y_coma"

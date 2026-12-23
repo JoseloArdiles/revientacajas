@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.14"
+tipo = "compila"
+titulo = "Dos avisos seguidos"
+nivel = "N2"
+conceptos = ["C00.7", "C00.3"]
+estado = "borrador"
+enunciado = "¿Compila este programa?"
+codigo = '''
+fn main() {
+    println!("Primera línea")
+    println!("Segunda línea");
+}
+'''
+libro = "1.2"
+explicacion = """
+El `;` separa una instrucción de la siguiente. Al final de la línea 2 no hay ninguno, así que el Escribano
+sigue leyendo la 3 como si las dos fueran una sola cosa, encuentra otro `println` y se detiene. Es un error
+de **sintaxis**, de escritura: por eso no lleva número de artículo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cómo sabe el Escribano dónde acaba una instrucción y empieza la siguiente?" },
+    { herramienta = "rayos_x", texto = "Compara el final de la línea 2 con el final de la 3.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Es como el punto de un telegrama: «Llego tarde. Esperad» no dice lo mismo que «Llego tarde esperad»." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 2 }]
+rustfmt = false
+motivo_formato = "El reto trata del punto y coma que falta."
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Falta un `;` al final de la línea 2"
+correcto = true
+
+[[compila.motivos]]
+texto = "No se puede usar `println!` dos veces seguidas"
+malentendido = "un-solo-println"
+feedback = "Se puede usar tantas veces como quieras. Lo que hace falta es separar una instrucción de la siguiente."
+
+[[compila.motivos]]
+texto = "El texto lleva una tilde, y Rust no las admite"
+malentendido = "simbolos-que-molestan"
+feedback = "Entre comillas caben tildes, eñes y lo que haga falta. En los nombres que tú inventas sí conviene evitarlas."
+
+[[compila.salidas]]
+salida = '''
+Primera línea
+Segunda línea
+'''
+malentendido = "el-ordenador-adivina"
+feedback = "Está claro lo que se quería hacer, pero el ordenador no lo supone: sin el `;`, para él las dos líneas son una instrucción mal escrita."
+
+[[compila.salidas]]
+salida = '''
+Primera línea
+'''
+malentendido = "compila-lo-que-puede"
+feedback = "Sería así si el programa se fuera ejecutando mientras se lee. El Escribano lo lee **entero** antes: si algo no encaja, no se ejecuta nada."

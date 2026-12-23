@@ -254,13 +254,13 @@
       "type": "array"
     },
     "capitulos_temario": {
-      "description": "Los capítulos del temario que cubre. Los retos `R05.x` necesitan el capítulo 5.",
+      "default": [],
+      "description": "Los capítulos del temario que cubre. Los retos `R05.x` necesitan el capítulo 5. El Banco Central\nno tiene: es el proyecto final.",
       "items": {
         "format": "uint32",
         "minimum": 0,
         "type": "integer"
       },
-      "minItems": 1,
       "type": "array"
     },
     "conceptos": {
@@ -324,8 +324,7 @@
     "id",
     "parada",
     "nombre",
-    "publicado",
-    "capitulos_temario"
+    "publicado"
   ],
   "title": "Distrito de Revientacajas",
   "type": "object"

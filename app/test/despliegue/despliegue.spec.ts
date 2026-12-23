@@ -19,7 +19,8 @@ import { expect, test, type BrowserContext, type Page, type TestInfo } from '@pl
 
 /** Un recorrido por las pantallas que hay hoy: lo que se espera ver en cada una. */
 const RECORRIDO = [
-	{ ruta: '/', lista: '#titulo-reto' },
+	{ ruta: '/', lista: 'a[href="/bienvenida"]' },
+	{ ruta: '/dev/reto/R00.1', lista: '#titulo-reto' },
 	{ ruta: '/ajustes/aspecto', lista: 'h2#titulo-seccion' },
 	{ ruta: '/dev/apertura', lista: 'h1' },
 	{ ruta: '/dev/editor', lista: '[data-editor="libre"] .cm-content' },
@@ -118,7 +119,7 @@ test('un enlace profundo devuelve la web con un 200 y la pantalla pedida', async
 	expect(respuesta?.status()).toBe(200);
 	await expect(page.locator('h2#titulo-seccion')).toBeVisible();
 	// Una ruta que la web no tiene: el respaldo devuelve la web y la web enseña su error.
-	const otra = await page.goto('/plano');
+	const otra = await page.goto('/no-existe');
 	expect(otra?.status()).toBe(200);
 	await expect(page.locator('h1')).toHaveText('404');
 });
@@ -139,10 +140,11 @@ test('recorrido sin errores de CSP y sin peticiones a otros orígenes', async ({
 	for (const { ruta, lista } of RECORRIDO) {
 		await page.goto(ruta);
 		await expect(page.locator(lista).first()).toBeVisible();
-		if (ruta === '/') {
-			// Responder la primera rueda: el núcleo (WASM) trabaja de verdad.
-			await page.getByRole('button', { name: 'No lo sé todavía' }).click();
-			await expect(page.getByRole('button', { name: 'Siguiente rueda' })).toBeVisible();
+		if (ruta === '/dev/reto/R00.1') {
+			// Contestar algo: el núcleo (WASM) trabaja de verdad.
+			await page.getByRole('radio').first().check();
+			await page.getByRole('button', { name: 'Probar combinación' }).click();
+			await expect(page.locator('#titulo-resultado')).toBeVisible();
 		}
 		if (ruta === '/dev/apertura') {
 			await page.getByRole('button', { name: 'Girar la manivela' }).click();
@@ -172,7 +174,7 @@ test('recorrido sin errores de CSP y sin peticiones a otros orígenes', async ({
 
 test('funciona sin conexión tras la primera visita', async ({ context, page }, info) => {
 	await page.goto('/');
-	await expect(page.locator('#titulo-reto')).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Empezar el golpe' })).toBeVisible();
 	// El service worker se registra tras el evento `load` y precarga la interfaz al instalarse.
 	await page.evaluate(async () => {
 		await navigator.serviceWorker.ready;
@@ -193,9 +195,8 @@ test('funciona sin conexión tras la primera visita', async ({ context, page }, 
 	try {
 		// Recargar la portada: el HTML, la interfaz y el WASM salen de la caché.
 		await page.reload();
-		await expect(page.locator('#titulo-reto')).toBeVisible();
-		await page.getByRole('button', { name: 'No lo sé todavía' }).click();
-		await expect(page.getByRole('button', { name: 'Siguiente rueda' })).toBeVisible();
+		await page.getByRole('link', { name: 'Empezar el golpe' }).click();
+		await expect(page.getByLabel('¿Cómo te llaman')).toBeVisible();
 		// Un enlace profundo escrito a mano, sin red: la SPA precargada.
 		await page.goto('/ajustes/aspecto');
 		await expect(page.locator('h2#titulo-seccion')).toBeVisible();
@@ -310,7 +311,7 @@ for (const [nombre, red] of Object.entries(REDES)) {
 		});
 		await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
 		await page.goto('/');
-		await expect(page.getByRole('button', { name: 'No lo sé todavía' })).toBeEnabled({ timeout: 30_000 });
+		await expect(page.getByRole('link', { name: 'Empezar el golpe' })).toBeVisible({ timeout: 30_000 });
 		// `nucleo-listo` la pone la portada en cuanto el núcleo está cargado (spike S1).
 		const ms = await page.evaluate(() => {
 			const marca = performance.getEntriesByName('nucleo-listo')[0];

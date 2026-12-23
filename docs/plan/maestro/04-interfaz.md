@@ -302,7 +302,7 @@ Escape cierra **solo la capa de arriba**. Nunca saca de una pantalla de golpe.
 - **Botón atrás** del navegador, del ratón o de Android: equivale a cerrar la capa de arriba o a
   «Volver». En la cerradura, con una combinación elegida y sin probar, pregunta antes (P27-2).
 - **Enlaces profundos:** toda pantalla tiene ruta propia y se puede abrir directamente.
-- **Guardado automático** tras cada resultado (agrupado en 500 ms). No hay botón de guardar; la pausa
+- **Guardado automático** tras cada resultado, en el momento (como mucho una escritura cada 500 ms). No hay botón de guardar; la pausa
   dice «Guardado hace 3 segundos».
 - **Salir de una caja no cuesta nada** [canon K46]: «Esta caja te esperará como la dejaste». Sin
   confirmación por defecto (se puede activar en Ajustes, Juego).

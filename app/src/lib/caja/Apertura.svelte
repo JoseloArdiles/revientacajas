@@ -26,7 +26,7 @@
 	// al final (K59). Con movimiento «Reducidas», fundido de 200 ms al estado abierto; con
 	// «Mínimas», el estado abierto sin más (5.7.5). El lienzo y el dial son decorativos
 	// (`aria-hidden`): lo que pasa se anuncia una sola vez en texto.
-	import { onDestroy, tick } from 'svelte';
+	import { onDestroy, tick, untrack } from 'svelte';
 	import {
 		cargarManifiesto,
 		elegirEscala,
@@ -49,6 +49,11 @@
 		/** Enseña el fotograma 01 (con el dial 3D) en lugar de la capa y el dial SVG, para compararlos. */
 		compararDial?: boolean;
 		base?: string;
+		/**
+		 * La manda otra pantalla: no enseña botones ni dice nada, y se abre al ponerla a `true`. Quien la
+		 * usa se ocupa de «Girar la manivela», de «Saltar la animación» y del anuncio.
+		 */
+		abriendo?: boolean;
 		alPreparar?: (m: MedidaPreparar) => void;
 		alReproducir?: (r: Reproduccion) => void;
 	}
@@ -61,6 +66,7 @@
 		formato = 'auto',
 		compararDial = false,
 		base = '/arte/caja-fuerte',
+		abriendo,
 		alPreparar,
 		alReproducir
 	}: Props = $props();
@@ -183,6 +189,11 @@
 		else lienzoVisible = false;
 	});
 
+	const mandada = $derived(abriendo !== undefined);
+	$effect(() => {
+		if (abriendo && estado === 'lista') untrack(girar);
+	});
+
 	function mostrarFotograma(i: number) {
 		if (!lienzo || !mapas[i]) return;
 		pintar(lienzo, mapas[i]);
@@ -241,7 +252,7 @@
 		// `click` y no `pointerdown`: si no, el botón que aparece debajo del puntero al terminar
 		// («Volver a cerrar») recibiría el clic de después.
 		setTimeout(() => {
-			if (estado === 'abriendo' && mia === vez) {
+			if (estado === 'abriendo' && mia === vez && !mandada) {
 				addEventListener('keydown', alSaltar, true);
 				addEventListener('click', alSaltar, true);
 			}
@@ -333,26 +344,28 @@
 		<div class="luz" class:encendida={luzEncendida} aria-hidden="true"></div>
 	</div>
 
-	<div class="mandos">
-		{#if estado === 'abriendo'}
-			<button bind:this={botonSaltar} type="button" class="boton boton--secundario" onclick={() => saltarAhora?.()}
-				>Saltar la animación</button
-			>
-		{:else if estado === 'abierta'}
-			<button bind:this={botonCerrar} type="button" class="boton boton--secundario" onclick={cerrar}
-				>Volver a cerrar</button
-			>
-		{:else}
-			<button
-				bind:this={botonGirar}
-				type="button"
-				class="boton boton--principal"
-				disabled={estado !== 'lista'}
-				onclick={girar}>Girar la manivela</button
-			>
-		{/if}
-	</div>
-	<p class="estado" role="status">{estado === 'error' ? `No se ha podido preparar la apertura: ${error}` : anuncio}</p>
+	{#if !mandada}
+		<div class="mandos">
+			{#if estado === 'abriendo'}
+				<button bind:this={botonSaltar} type="button" class="boton boton--secundario" onclick={() => saltarAhora?.()}
+					>Saltar la animación</button
+				>
+			{:else if estado === 'abierta'}
+				<button bind:this={botonCerrar} type="button" class="boton boton--secundario" onclick={cerrar}
+					>Volver a cerrar</button
+				>
+			{:else}
+				<button
+					bind:this={botonGirar}
+					type="button"
+					class="boton boton--principal"
+					disabled={estado !== 'lista'}
+					onclick={girar}>Girar la manivela</button
+				>
+			{/if}
+		</div>
+		<p class="estado" role="status">{estado === 'error' ? `No se ha podido preparar la apertura: ${error}` : anuncio}</p>
+	{/if}
 </div>
 
 <style>

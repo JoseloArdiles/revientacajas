@@ -19,13 +19,15 @@ const CLAVE = 'rc.ajustes.v1';
 /** El fondo (`--esmalte`) de cada modo, como lo devuelve `getComputedStyle`. */
 const FONDO = { noche: 'rgb(22, 51, 44)', dia: 'rgb(216, 228, 220)' } as const;
 
-/** Las pantallas que se revisan. `/` necesita el núcleo (WASM) y espera a que pinte el reto. */
+/** Las pantallas que se revisan. `/` y el reto necesitan el núcleo (WASM), y esperan a que se cargue. */
 const PANTALLAS = [
-	{ ruta: '/', lista: '#titulo-reto' },
+	{ ruta: '/', lista: 'main[data-listo] a[href="/bienvenida"]' },
 	{ ruta: '/ajustes/aspecto', lista: 'h2#titulo-seccion' },
 	{ ruta: '/ajustes/lectura', lista: 'h2#titulo-seccion' },
 	{ ruta: '/ajustes/movimiento', lista: 'h2#titulo-seccion' },
-	{ ruta: '/dev/tema', lista: 'h1' }
+	{ ruta: '/dev/tema', lista: 'h1' },
+	{ ruta: '/bienvenida', lista: 'form, main input' },
+	{ ruta: '/dev/reto/R00.9', lista: '#titulo-reto' }
 ] as const;
 
 type Bloque = Record<string, Record<string, unknown>>;

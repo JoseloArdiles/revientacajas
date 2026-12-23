@@ -1,0 +1,68 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.19"
+tipo = "hueco"
+titulo = "Firma tu ficha"
+nivel = "N2"
+conceptos = ["C00.4", "C00.5"]
+estado = "borrador"
+enunciado = "Ahora, de memoria: teclea la puerta del programa y la línea que imprime `*** REVIENTACAJAS ***`:"
+codigo = '''
+@@puerta@@
+    // Cartel de entrada a la banda
+    @@cartel@@
+    println!("Apodo: El Gato");
+    // println!("Edad: secreta");
+    println!("Especialidad: cajas fuertes");
+}
+'''
+libro = "1.2"
+explicacion = """
+Acabas de escribir tus dos primeras líneas de Rust. `fn main() {` abre la puerta del programa, y la `}` del
+final la cierra. `println!` va con su `!`, el texto entre comillas y un `;` al terminar.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La primera línea es la misma en todos los programas que has visto hoy." },
+    { herramienta = "rayos_x", texto = "La línea 4 tiene la misma forma que la que te falta: solo cambia el texto.", lineas = [4] },
+    { herramienta = "chuleta", texto = "Para imprimir `Hola` se escribe `println!(\"Hola\");`: la exclamación, los paréntesis, las comillas y el punto y coma." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+*** REVIENTACAJAS ***
+Apodo: El Gato
+Especialidad: cajas fuertes
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "puerta"
+ancho = 16
+aceptadas = [{ texto = "fn main() {" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "fn main()"
+malentendido = "llaves-sin-pareja"
+feedback = "Casi: falta la `{`. La `}` de la última línea cierra algo que hay que haber abierto."
+
+[[hueco.huecos.incorrectas]]
+texto = "main() {"
+malentendido = "fn-se-puede-quitar"
+feedback = "Falta `fn`, que le dice al Escribano que aquí empieza una función."
+
+[[hueco.huecos]]
+id = "cartel"
+ancho = 40
+aceptadas = [{ texto = 'println!("*** REVIENTACAJAS ***");' }]
+
+[[hueco.huecos.incorrectas]]
+texto = 'println("*** REVIENTACAJAS ***");'
+malentendido = "println-sin-exclamacion"
+feedback = "Falta el `!`: sin él, Rust busca una función `println` que no existe."
+
+[[hueco.huecos.incorrectas]]
+texto = 'println!("*** REVIENTACAJAS ***")'
+malentendido = "llaves-sin-pareja"
+feedback = "Falta el `;` del final, que separa esta instrucción de la siguiente."

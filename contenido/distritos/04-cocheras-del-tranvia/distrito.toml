@@ -3,7 +3,6 @@
 #
 # A medio hacer: `publicado = false`. Lo que falta (las cajas, la caja del distrito y el plan del
 # Jefe) sale como aviso en `cargo xtask contenido` y será un error al publicarlo.
-# Tampoco dice todavía qué va antes: su distrito anterior, la Calle de los Oficios, no está escrito.
 id = "04-cocheras-del-tranvia"
 parada = 4
 nombre = "Cocheras del Tranvía"
@@ -13,4 +12,5 @@ capitulos_temario = [4]
 conceptos = [
     "C04.1", "C04.2", "C04.3", "C04.4", "C04.5", "C04.6", "C04.7", "C04.8", "C04.9", "C04.10",
 ]
+desbloqueo = { tras = ["03-calle-de-los-oficios"] }
 insignia = "la_palanca_de_freno"

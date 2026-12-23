@@ -121,7 +121,11 @@ test('el contenido del juego se carga distrito a distrito', () => {
 		motor.cargar_distrito(texto(ruta));
 		laminas.cargar_distrito(texto(ruta));
 	}
-	expect(laminas.guiones()).toEqual(['G05-mover-string', 'G06-dos-pases-de-obra']);
+	expect(laminas.guiones()).toEqual([
+		'G00-el-escribano-lee-la-receta',
+		'G05-mover-string',
+		'G06-dos-pases-de-obra'
+	]);
 	expect(laminas.guion('G05-mover-string', 320).id).toBe('G05-mover-string');
 	expect(() => laminas.cargar_distrito('{"laminas":{}}')).toThrow(/guiones/);
 });

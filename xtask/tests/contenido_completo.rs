@@ -1100,6 +1100,37 @@ fn lo_que_esta_a_medias_no_se_publica() {
     assert!(esta(Perfil::Desarrollo) && !esta(Perfil::Publicacion));
 }
 
+/// Una parada que solo está apuntada (su nombre y su sitio en la línea) da un aviso, y no uno por cada
+/// cosa que le falta. Sale en el índice, para que el plano la pinte, pero no se puede entrar.
+#[test]
+fn una_parada_solo_apuntada() {
+    const OTRA: &str = "contenido/distritos/04-otra-calle/distrito.toml";
+    let distrito = "#:schema ../../esquema/distrito.schema.json\nid = \"04-otra-calle\"\nparada = 4\n\
+                    nombre = \"Otra calle\"\npublicado = false\ncapitulos_temario = [4]\n\
+                    desbloqueo = { tras = [\"03-calle-de-prueba\"] }\n";
+    let validado = Mini::completo().con(OTRA, distrito).validado();
+    let suyos: Vec<String> = validado
+        .mensajes()
+        .into_iter()
+        .filter(|m| m.contains("04-otra-calle"))
+        .collect();
+    assert_eq!(suyos.len(), 1, "{suyos:#?}");
+    assert!(suyos[0].contains("solo está apuntado"), "{suyos:#?}");
+    for perfil in [Perfil::Desarrollo, Perfil::Publicacion] {
+        let archivos = validado.json(perfil);
+        assert_eq!(archivos.len(), 2, "el índice y el distrito terminado");
+        let indice: Indice = ::json::leer(&archivos[0].texto).unwrap();
+        let otra = &indice.distritos[1];
+        assert_eq!(otra.nombre, "Otra calle");
+        assert!(!otra.publicado && otra.archivos.is_empty());
+    }
+
+    // Publicada sin nada dentro, ya no es una parada apuntada: es un error.
+    let publicada = distrito.replace("publicado = false", "publicado = true");
+    let publicada = Mini::completo().con(OTRA, &publicada).validado();
+    assert!(publicada.problemas.errores() > 0);
+}
+
 #[test]
 fn un_distrito_que_pesa_de_mas_es_un_error() {
     // Texto que brotli no puede encoger: números que no se repiten.
@@ -2675,6 +2706,11 @@ fn los_textos_de_las_laminas() {
     assert_eq!(lista.len(), 2, "{lista:#?}");
     assert!(lista[0].contains("[[paso]] 4.narracion"), "{lista:#?}");
     assert!(lista[1].contains("enunciado"), "{lista:#?}");
+
+    // Las láminas pintan el texto tal cual, con código pero sin negritas.
+    Mini::completo()
+        .cambia(GUION, "Empieza `main`.", "Empieza **main**.")
+        .dice("G03-mover.toml", "las láminas no tienen negritas");
 }
 
 #[test]

@@ -1,0 +1,111 @@
+<script lang="ts">
+	// La ficha del Escribano (P10, plan 4.7.2): un error del compilador, en llano. Primero qué dice y cómo se
+	// arregla; el mensaje original va al final, plegado, con sus notas a lápiz.
+	import { juego } from '#lib/estado/juego.svelte.ts';
+	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
+	import type { ErrorRustc, FichaError } from '#lib/nucleo/motor.ts';
+	import Texto from '#lib/texto/Texto.svelte';
+	import MensajeRustc from './MensajeRustc.svelte';
+
+	interface Props {
+		error: ErrorRustc;
+		/** No la tiene un código sin ficha, ni un error de escritura, que no lleva código. */
+		ficha?: FichaError;
+		/** Quien juega ya había dicho que no compilaba. */
+		acertado: boolean;
+		/** El mensaje original sale desplegado. */
+		desplegado: boolean;
+	}
+
+	let { error, ficha, acertado, desplegado }: Props = $props();
+
+	const cita = $derived.by(() => {
+		const regla = ficha?.articulo ?? 'así no sé leerlo.';
+		return acertado
+			? `Conforme: no compila, tal como usted dijo. ${regla}`
+			: `Con su permiso: no compila. ${regla}`;
+	});
+	const seccion = $derived(juego.indice?.libro.find((s) => s.id === ficha?.libro));
+	/** Los códigos tienen una explicación larga en la web de Rust; los errores de escritura, no. */
+	const codigo = $derived(/^E\d{4}$/.test(error.codigo) ? error.codigo : undefined);
+</script>
+
+<section
+	class="ficha"
+	aria-label={codigo ? `Ficha del Escribano: artículo ${codigo}` : 'Ficha del Escribano'}
+>
+	<Bocadillo quien="Escribano" texto={cita} pequeno />
+
+	{#if ficha && ficha.arreglos.length > 0}
+		<h3>Cómo se arregla</h3>
+		<ol>
+			{#each ficha.arreglos as arreglo, i (i)}
+				<li>
+					<Texto texto={arreglo.texto} />
+					<span class="coste">Coste: <Texto texto={arreglo.coste} /></span>
+				</li>
+			{/each}
+		</ol>
+	{/if}
+
+	<!-- El plan del Jefe solo dice qué error da su código: ahí no hay mensaje que enseñar. -->
+	{#if error.texto}
+		<details open={desplegado}>
+			<summary>El mensaje original de <code>rustc</code>, parte por parte</summary>
+			<MensajeRustc {error} />
+			<p class="tenue">Este mensaje es de rustc 1.100. En otra versión puede cambiar alguna palabra.</p>
+		</details>
+	{/if}
+
+	{#if seccion || codigo}
+		<p class="enlaces">
+			{#if seccion}
+				<a href={seccion.es} rel="external">Leer en el Libro: {seccion.id}. {seccion.titulo}</a>
+			{/if}
+			{#if codigo}
+				<a href="https://doc.rust-lang.org/error_codes/{codigo}.html" hreflang="en" rel="external"
+					>Explicación larga de {codigo} (en inglés)</a
+				>
+			{/if}
+		</p>
+	{/if}
+</section>
+
+<style>
+	h3 {
+		margin: var(--esp-4) 0 var(--esp-2);
+		font-size: 1.125rem;
+	}
+	ol {
+		display: grid;
+		gap: var(--esp-2);
+		margin: 0;
+		padding-left: 1.5rem;
+	}
+	.coste {
+		display: block;
+		color: var(--texto-tenue);
+		font-size: 1rem;
+	}
+	details {
+		margin-top: var(--esp-4);
+	}
+	summary {
+		min-height: var(--zona-pulsable);
+		padding: var(--esp-2) 0;
+		color: var(--laton);
+		font-weight: 600;
+		cursor: pointer;
+	}
+	.tenue {
+		margin: var(--esp-2) 0 0;
+		color: var(--texto-tenue);
+		font-size: 1rem;
+	}
+	.enlaces {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--esp-2) var(--esp-5);
+		margin: var(--esp-3) 0 0;
+	}
+</style>

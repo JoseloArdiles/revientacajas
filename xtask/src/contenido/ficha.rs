@@ -64,7 +64,10 @@ impl Mensaje {
                     linea_actual.and_then(|n| mensaje.lineas.get_mut(&n))
                 {
                     let etiqueta = resto.trim_start_matches([' ', '|', '-', '^', '_']).trim();
-                    if !etiqueta.is_empty() {
+                    // Una propuesta corta va en la propia marca: «^ help: add `;` here».
+                    if let Some(ayuda) = etiqueta.strip_prefix("help: ") {
+                        mensaje.ayudas.push(ayuda.to_string());
+                    } else if !etiqueta.is_empty() {
                         etiquetas.push(etiqueta.to_string());
                     }
                 }
@@ -278,6 +281,33 @@ help: consider cloning the value if the performance cost is acceptable
         assert!(buena.valor.starts_with("consider cloning the value"));
         let nota = lista.iter().find(|o| o.valor.contains("parameter type"));
         assert!(nota.unwrap().comentario.as_ref().unwrap().contains("note:"));
+    }
+
+    #[test]
+    fn la_propuesta_puede_ir_en_la_propia_marca() {
+        // El de R00.14, tal cual lo da rustc 1.100.
+        let texto = r#"error: expected `;`, found `println`
+ --> src/main.rs:2:30
+  |
+2 |     println!("Primera línea")
+  |                              ^ help: add `;` here
+3 |     println!("Segunda línea");
+  |     ------- unexpected token"#;
+        let errores = [ErrorRustc {
+            codigo: "sintaxis".into(),
+            linea: 2,
+            texto: texto.into(),
+            partes: Vec::new(),
+        }];
+        let lista = opciones(TipoPregunta::QueProponeHelp, None, &errores, PROGRAMA);
+        assert_eq!(lista.len(), 4);
+        let buena = lista.iter().find(|o| o.correcta).unwrap();
+        assert_eq!(buena.valor, "add `;` here");
+        // Y no es lo que dice la ficha de esa línea.
+        let lineas = opciones(TipoPregunta::LineaPrincipal, None, &errores, PROGRAMA);
+        let tercera = lineas.iter().find(|o| o.valor == "Línea 3").unwrap();
+        let dice = tercera.comentario.as_deref();
+        assert_eq!(dice, Some("En la 3, la ficha dice «unexpected token»."));
     }
 
     #[test]

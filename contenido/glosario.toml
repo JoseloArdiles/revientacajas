@@ -6,6 +6,51 @@
 # `cargo xtask contenido` avisa si se cita uno que no está aquí o si se cita antes de explicarlo.
 
 [[termino]]
+id = "compilar"
+termino = "compilar"
+original = "compile"
+metafora = "el Escribano lee la receta"
+definicion = "Revisar el código y traducirlo a un programa que el ordenador entiende."
+libro = "1.3"
+distrito = "00-estacion-del-norte"
+
+[[termino]]
+id = "ejecutar"
+termino = "ejecutar"
+original = "run"
+metafora = "poner la máquina en marcha"
+definicion = "Hacer que un programa ya compilado siga sus instrucciones."
+libro = "1.3"
+distrito = "00-estacion-del-norte"
+
+[[termino]]
+id = "comentario"
+termino = "comentario"
+original = "comment"
+metafora = "una nota para humanos"
+definicion = "Un texto detrás de `//` que el compilador se salta."
+libro = "3.4"
+distrito = "00-estacion-del-norte"
+
+[[termino]]
+id = "macro"
+termino = "macro"
+original = "macro"
+metafora = "una orden con su símbolo"
+definicion = "Una orden que se escribe con `!`, como `println!`. Por ahora basta con reconocerla."
+libro = "1.2"
+distrito = "00-estacion-del-norte"
+
+[[termino]]
+id = "panico"
+termino = "pánico"
+original = "panic"
+metafora = "llega la inspectora"
+definicion = "Un error que detiene un programa cuando ya está en marcha."
+libro = "1.2"
+distrito = "00-estacion-del-norte"
+
+[[termino]]
 id = "mover"
 termino = "mover"
 original = "move"

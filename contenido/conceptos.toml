@@ -4,8 +4,81 @@
 # El `nombre` sale del temario, abreviado cuando pasa de 80 caracteres. El nombre de la `llave` está
 # en borrador, salvo el de C05.4, que viene en el plan: se revisa al redactar cada distrito.
 #
-# De los 148 conceptos del temario, aquí están los de las paradas 4, 5 y 6, más los que citan sus
+# De los 148 conceptos del temario, aquí están los de las paradas 0, 4, 5 y 6, más los que citan sus
 # retos. Los demás se apuntan al redactar su distrito.
+
+# 00-estacion-del-norte
+
+[[concepto]]
+id = "C00.1"
+nombre = "Un programa es una lista de instrucciones en orden, al pie de la letra"
+distrito = "00-estacion-del-norte"
+libro = "1.2"
+llave = "El plan en orden"
+
+[[concepto]]
+id = "C00.2"
+nombre = "Código fuente (lo que escribes) frente a programa ejecutable"
+distrito = "00-estacion-del-norte"
+libro = "1.2"
+llave = "El plano y la máquina"
+prerrequisitos = ["C00.1"]
+
+[[concepto]]
+id = "C00.3"
+nombre = "Compilar (traducir y revisar) frente a ejecutar; `cargo run`"
+distrito = "00-estacion-del-norte"
+libro = "1.3"
+llave = "Revisar antes de abrir"
+prerrequisitos = ["C00.1"]
+
+[[concepto]]
+id = "C00.4"
+nombre = "`fn main`: la puerta por la que empieza todo programa"
+distrito = "00-estacion-del-norte"
+libro = "1.2"
+llave = "La puerta principal"
+prerrequisitos = ["C00.1"]
+
+[[concepto]]
+id = "C00.5"
+nombre = "`println!`: el `!`, las comillas y lo que sale en la pantalla"
+distrito = "00-estacion-del-norte"
+libro = "1.2"
+llave = "El cartel del andén"
+prerrequisitos = ["C00.1"]
+
+[[concepto]]
+id = "C00.6"
+nombre = "Comentarios `//`: notas para personas que el compilador ignora"
+distrito = "00-estacion-del-norte"
+libro = "3.4"
+llave = "Notas para humanos"
+prerrequisitos = ["C00.5"]
+
+[[concepto]]
+id = "C00.7"
+nombre = "La forma del código: llaves `{ }` y punto y coma `;`"
+distrito = "00-estacion-del-norte"
+libro = "1.2"
+llave = "Cada símbolo en su sitio"
+prerrequisitos = ["C00.4"]
+
+[[concepto]]
+id = "C00.8"
+nombre = "Error al compilar frente a error al ejecutar"
+distrito = "00-estacion-del-norte"
+libro = "1.2"
+llave = "Antes y después"
+prerrequisitos = ["C00.3"]
+
+[[concepto]]
+id = "C00.9"
+nombre = "Leer una ficha: la primera línea, `-->`, `^^^` y `help:`"
+distrito = "00-estacion-del-norte"
+libro = "1.2"
+llave = "Leer la ficha"
+prerrequisitos = ["C00.3"]
 
 # 01-barrio-de-los-casilleros
 

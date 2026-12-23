@@ -5,7 +5,15 @@
 //
 // Las frases salen sin el punto final, porque muchas son también etiquetas («Alarmas: 2 de 3»). Para decir
 // varias seguidas está `frases`, que lo pone.
-import type { Asunto, Perfil, Veredicto } from '#lib/nucleo/motor.ts';
+import type {
+	Asunto,
+	ClaseCaja,
+	Perfil,
+	Talla,
+	Veredicto,
+	VistaCaja,
+	VistaPregunta
+} from '#lib/nucleo/motor.ts';
 
 type Trato = Perfil['trato'];
 
@@ -94,6 +102,20 @@ export function pista(nivel: number): string {
 	return ['Estetoscopio', 'Rayos X', 'Chuleta'][nivel - 1] ?? 'Pista';
 }
 
+/** Lo que se pregunta sobre una ficha del Escribano. */
+export function preguntaDeFicha(tipo: VistaPregunta['pregunta'], etiqueta: string | null): string {
+	switch (tipo) {
+		case 'Codigo':
+			return '¿Qué número de artículo tiene este error?';
+		case 'LineaPrincipal':
+			return '¿En qué línea está el problema?';
+		case 'LineaDeEtiqueta':
+			return `¿Qué línea señala la nota \`${etiqueta ?? ''}\`?`;
+		case 'QueProponeHelp':
+			return '¿Qué propone la línea `help:`?';
+	}
+}
+
 /** «4 8 2». */
 export const combinacion = (cifras: readonly number[]): string => cifras.join(' ');
 
@@ -112,6 +134,10 @@ export function insigniasConseguidas(nombres: string[]): string {
 	const titulo = nombres.length > 1 ? 'Insignias conseguidas' : 'Insignia conseguida';
 	return nombres.length > 0 ? `${titulo}: ${lista(nombres)}` : titulo;
 }
+
+/** «Hucha 2 de 4» dentro de una frase: «hucha 2 de 4». */
+export const minuscula = (texto: string): string =>
+	texto.charAt(0).toLocaleLowerCase('es') + texto.slice(1);
 
 /** Lo que se dice al acabar una ronda, según cuál era. */
 export const RONDAS_TERMINADAS: Record<Asunto['tipo'], string> = {
@@ -160,3 +186,32 @@ export function rango(cual: number, trato: Trato = 'neutro'): string {
 /** Los 4 rangos de la máquina del Tuerto son los del juego de terminal, que también están entre los 12. */
 export const rangoClasico = (cual: number, trato: Trato = 'neutro'): string =>
 	rango([3, 4, 8, 11][cual - 1] ?? 0, trato);
+
+// --- Las cajas --------------------------------------------------------------------------------------
+
+const CLASES: Record<ClaseCaja, string> = {
+	Taquilla: 'Caja',
+	Hucha: 'Hucha',
+	CajaFuerte: 'Caja fuerte',
+	CajaBlindada: 'Caja blindada',
+	Sala: 'Sala',
+	Distrito: 'Caja del distrito'
+};
+
+/** «Caja fuerte 2 de 4»: la clase de caja, con cuál es de las de su parada. */
+export const cualCaja = ({ clase, contador }: Pick<VistaCaja, 'clase' | 'contador'>): string =>
+	contador ? `${CLASES[clase]} ${contador.numero} de ${contador.total}` : CLASES[clase];
+
+/** «Caja fuerte 2 de 4: La aduana del muelle» (canon K92). */
+export const nombreDeCaja = (caja: VistaCaja): string => `${cualCaja(caja)}: ${caja.nombre}`;
+
+const TALLAS: Record<Talla, string> = {
+	en_bruto: 'en bruto',
+	tallada: 'tallada',
+	pulida: 'pulida',
+	consolidada: 'consolidada'
+};
+
+/** «tallada, 2 de 3 dientes». Solo las talladas cuentan dientes. */
+export const comoEstaLaLlave = (talla: Talla, dientes: number): string =>
+	talla === 'tallada' ? `${TALLAS[talla]}, ${dientes} de 3 dientes` : TALLAS[talla];

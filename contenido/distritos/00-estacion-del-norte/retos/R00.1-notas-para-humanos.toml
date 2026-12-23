@@ -1,0 +1,85 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.1"
+tipo = "predecir_salida"
+titulo = "Notas para humanos"
+nivel = "N1"
+conceptos = ["C00.5", "C00.6"]
+estado = "borrador"
+enunciado = "El Jefe te enseña su primer plan escrito en Rust. ¿Qué aparece en la pantalla?"
+codigo = '''
+fn main() {
+    println!("Abro la puerta.");
+    // println!("Hago ruido.");
+    println!("Cojo el botín.");
+}
+'''
+libro = "3.4"
+explicacion = """
+Todo lo que va detrás de `//` es un [[comentario]]: una nota para personas que el Escribano se salta.
+`println!` muestra el texto que hay **entre** las comillas, sin las comillas.
+"""
+
+[[pistas]]
+herramienta = "estetoscopio"
+texto = "¿Qué hace el ordenador con lo que va detrás de `//`?"
+
+[[pistas]]
+herramienta = "rayos_x"
+texto = "Mira cómo empieza la línea 3. ¿Empieza igual que las otras dos?"
+lineas = [3]
+
+[[pistas]]
+herramienta = "chuleta"
+texto = "Un caso parecido, ya resuelto:"
+codigo = '''
+fn main() {
+    // Recordar: llevar paraguas
+    println!("Llueve en Herrumbre");
+}
+'''
+salida = '''
+Llueve en Herrumbre
+'''
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Abro la puerta.
+Cojo el botín.
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+Abro la puerta.
+Hago ruido.
+Cojo el botín.
+'''
+malentendido = "comentarios-se-ejecutan"
+feedback = "Tiene sentido: la línea 3 parece una instrucción como las demás. Pero las dos barras del principio la convierten en una nota, y las notas no se ejecutan."
+
+[[predecir_salida.candidatas]]
+salida = '''
+"Abro la puerta."
+"Cojo el botín."
+'''
+malentendido = "comillas-se-imprimen"
+feedback = "Las comillas están en el código, así que es natural esperarlas en la pantalla. Solo le dicen a Rust dónde empieza y dónde acaba el texto."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Abro la puerta.
+// println!("Hago ruido.");
+Cojo el botín.
+'''
+malentendido = "println-imprime-el-codigo"
+feedback = "El programa no enseña su propio código: solo aparece lo que se manda imprimir con `println!`."
+
+[porque]
+razones = [
+    { texto = "La línea 3 empieza por `//`: es una nota", correcta = true },
+    { texto = "La línea 3 se ejecutará cuando termine la 4", malentendido = "comentarios-se-ejecutan" },
+    { texto = "`println!` solo funciona una línea sí y otra no", malentendido = "un-solo-println" },
+]

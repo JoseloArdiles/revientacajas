@@ -1,0 +1,39 @@
+#:schema ../../../esquema/reto.schema.json
+id = "J00"
+tipo = "montaje"
+titulo = "La prueba de la banda"
+nivel = "J"
+conceptos = ["C00.5", "C00.4", "C00.1"]
+estado = "borrador"
+enunciado = "El Jefe te da tu ficha de ingreso. Predice lo que imprime, móntala y fírmala:"
+libro = "1.2"
+explicacion = """
+Un programa entero, de la puerta `main` a la última `}`. Lo has leído, lo has montado y has escrito sus dos
+líneas clave. Eso es saber leer un plan.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada paso trae sus pistas. La de la caja entera: ¿por dónde entra el ordenador?" },
+    { herramienta = "rayos_x", texto = "Las líneas 2 y 5 son notas para personas.", lineas = [2, 5] },
+    { herramienta = "chuleta", texto = "Lee antes de escribir: busca la puerta y baja de una en una." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+*** REVIENTACAJAS ***
+Apodo: El Gato
+Especialidad: cajas fuertes
+'''
+
+[montaje]
+programa = '''
+fn main() {
+    // Cartel de entrada a la banda
+    println!("*** REVIENTACAJAS ***");
+    println!("Apodo: El Gato");
+    // println!("Edad: secreta");
+    println!("Especialidad: cajas fuertes");
+}
+'''
+pasos = ["R00.6", "R00.18", "R00.19"]
+invitacion = "Este programa ya es tuyo. Si algún día instalas Rust, escríbelo y ejecútalo con `cargo run`."

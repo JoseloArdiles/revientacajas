@@ -321,7 +321,7 @@ impl Catalogo {
     }
 
     /// El catálogo de ejemplo del *spike* S1: una caja con dos retos «¿Compila?» ya verificados con
-    /// `rustc`. Lo usa la portada provisional hasta que llegue el contenido del prólogo (CO02).
+    /// `rustc`. Lo usan la página de pruebas `/dev/director` y el motor cuando arranca sin índice.
     pub fn de_ejemplo() -> Catalogo {
         let concepto = || ConceptoId("C06.3".into());
         let mal = |comentario: &str| Some(comentario.to_string());

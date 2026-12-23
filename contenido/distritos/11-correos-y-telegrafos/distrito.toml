@@ -1,0 +1,12 @@
+#:schema ../../esquema/distrito.schema.json
+# Parada 11 de la Línea 1 (canon c.1).
+#
+# Solo está apuntada: en el plano sale «Sin servicio todavía», y así las insignias que piden todas las
+# llaves o todos los distritos saben que aún falta.
+id = "11-correos-y-telegrafos"
+parada = 11
+nombre = "Correos y Telégrafos"
+publicado = false
+capitulos_temario = [12]
+desbloqueo = { tras = ["10-gran-hotel-continental"] }
+insignia = "telegrama_devuelto"

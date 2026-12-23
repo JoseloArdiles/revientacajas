@@ -1,0 +1,29 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R00.1. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/00-estacion-del-norte/retos/R00.1-notas-para-humanos.toml
+---
+{
+  "reto": "R00.1",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Abro la puerta.\nCojo el botín.\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "Llueve en Herrumbre\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

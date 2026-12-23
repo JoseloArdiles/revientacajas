@@ -1,0 +1,60 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.8"
+tipo = "opcion_multiple"
+titulo = "Una orden, dos trabajos"
+nivel = "N1"
+conceptos = ["C00.3", "C00.2"]
+estado = "borrador"
+enunciado = "Ya has escrito este programa y tecleas la orden `cargo run`. ¿Qué pasa?"
+codigo = '''
+fn main() {
+    println!("Buenas noches, Herrumbre");
+}
+'''
+libro = "1.3"
+explicacion = """
+`cargo run` hace dos cosas seguidas. Primero **compila**: el Escribano lee el código que has escrito, lo
+revisa y lo traduce a un programa que el ordenador entiende. Después lo **ejecuta**. Si en la revisión
+aparece un problema, no hay programa, y no se ejecuta nada.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Entiende el ordenador directamente el texto que escribes, o hace falta alguien en medio?" },
+    { herramienta = "rayos_x", texto = "Fíjate en el orden: ¿el Escribano revisa antes o después de que el programa se mueva?" },
+    { herramienta = "chuleta", texto = "La orden `cargo build` solo hace la primera mitad: deja el programa listo, pero no lo pone en marcha." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Buenas noches, Herrumbre
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "Se compila y, si todo está en regla, se ejecuta"
+correcta = true
+al_acertar = "Eso es: primero se revisa y se traduce; después se pone en marcha."
+
+[[opcion_multiple.opciones]]
+texto = "Se ejecuta el texto tal como lo has escrito"
+malentendido = "el-codigo-es-el-programa"
+feedback = "Lo parece, porque escribes y al momento sale algo. Pero en medio está el Escribano: traduce tu texto a un programa, y lo que se ejecuta es ese programa."
+
+[[opcion_multiple.opciones]]
+texto = "Se revisa el código, pero no se ejecuta nada"
+malentendido = "compilar-es-ejecutar"
+feedback = "Esa es la primera mitad, y existe una orden que solo hace eso. `cargo run` hace además la segunda: `run` significa «ejecutar»."
+
+[[opcion_multiple.opciones]]
+texto = "Se ejecuta y, si algo falla, se revisa"
+malentendido = "primero-se-ejecuta"
+feedback = "Es justo al revés, y es una suerte: el Escribano revisa **antes**, así que muchos fallos no llegan a pasar nunca."
+
+[porque]
+razones = [
+    { texto = "Hay que traducir el código antes de poder ejecutarlo", correcta = true },
+    { texto = "El ordenador entiende Rust directamente", malentendido = "el-codigo-es-el-programa" },
+    { texto = "Revisar solo hace falta cuando algo ha fallado", malentendido = "primero-se-ejecuta" },
+]

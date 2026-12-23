@@ -1,0 +1,58 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.6"
+tipo = "predecir_salida"
+titulo = "La ficha de ingreso"
+nivel = "N2"
+conceptos = ["C00.5", "C00.6", "C00.1"]
+estado = "borrador"
+enunciado = "El Jefe te da tu ficha de ingreso. Escribe exactamente lo que sale en la pantalla:"
+codigo = '''
+fn main() {
+    // Cartel de entrada a la banda
+    println!("*** REVIENTACAJAS ***");
+    println!("Apodo: El Gato");
+    // println!("Edad: secreta");
+    println!("Especialidad: cajas fuertes");
+}
+'''
+libro = "1.2"
+explicacion = """
+Son tres líneas, una por cada `println!` que no tiene `//` delante. Las líneas 2 y 5 son notas para personas:
+ni el cartel ni la edad salen en la pantalla.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Recuerda qué hace el ordenador con lo que va detrás de `//`." },
+    { herramienta = "rayos_x", texto = "Cuenta las líneas que tienen `println!` y no tienen `//` delante.", lineas = [2, 3, 4, 5, 6] },
+    { herramienta = "chuleta", texto = "De `println!(\"Hola\");` sale `Hola`: sin comillas, sin paréntesis y sin nada más." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+*** REVIENTACAJAS ***
+Apodo: El Gato
+Especialidad: cajas fuertes
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+*** REVIENTACAJAS ***
+Apodo: El Gato
+Edad: secreta
+Especialidad: cajas fuertes
+'''
+malentendido = "comentarios-se-ejecutan"
+feedback = "Casi todo está. Pero la línea 5 empieza por `//`: la edad es, de verdad, secreta."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Cartel de entrada a la banda
+*** REVIENTACAJAS ***
+Apodo: El Gato
+Especialidad: cajas fuertes
+'''
+malentendido = "comentarios-se-imprimen"
+feedback = "El cartel de la línea 2 es una nota para quien lee el código: empieza por `//` y no sale en la pantalla."

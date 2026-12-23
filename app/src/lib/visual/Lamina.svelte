@@ -29,6 +29,8 @@
 		return p;
 	});
 	const revision = $derived(guion.modo === 'revision');
+	/** Se mira la lámina entera, y no el paso: así el aviso no aparece y desaparece. */
+	const conTaquillas = $derived(guion.pasos.some((p) => p.escena.taquillas.length > 0));
 
 	function ir(n: number) {
 		indice = Math.max(0, Math.min(total - 1, n - 1));
@@ -107,7 +109,9 @@
 			<div class="lienzo">
 				<Escenario {paso} titulo="Lámina: {guion.titulo}" />
 			</div>
-			<p class="nota">Los números de taquilla son de ejemplo.</p>
+			{#if conTaquillas}
+				<p class="nota">Los números de taquilla son de ejemplo.</p>
+			{/if}
 			{#if paso.hipotesis}
 				<aside class="hipotesis">
 					<strong>Hipótesis, no pasa:</strong>

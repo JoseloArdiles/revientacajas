@@ -1,0 +1,47 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.11"
+tipo = "senalar"
+titulo = "Quién habla primero"
+nivel = "N2"
+conceptos = ["C00.4", "C00.1"]
+estado = "borrador"
+enunciado = "Este programa compila y tiene dos funciones. Busca la puerta y sigue el camino del ordenador:"
+codigo = '''
+fn avisar() {
+    println!("Viene el revisor");
+}
+
+fn main() {
+    println!("Todo tranquilo");
+    avisar();
+}
+'''
+libro = "1.2"
+explicacion = """
+El ordenador no empieza por la primera línea del código: empieza por `main`, esté donde esté. Dentro, lo
+primero es la línea 6: «Todo tranquilo». Después, `avisar();` lo manda a la función de arriba, y entonces
+sale «Viene el revisor».
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Por dónde entra el ordenador: por la primera línea o por una función con un nombre especial?" },
+    { herramienta = "rayos_x", texto = "Una de estas dos líneas es la puerta del programa. ¿Cuál?", lineas = [1, 5] },
+    { herramienta = "chuleta", texto = "Aunque la cocina salga antes en el plano de una casa, quien llega entra siempre por la puerta de la calle." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Todo tranquilo
+Viene el revisor
+'''
+
+[senalar]
+pregunta = "Toca la línea que imprime lo primero que aparece en la pantalla."
+lineas = [6]
+
+[porque]
+razones = [
+    { texto = "El programa empieza por `main`, esté donde esté", correcta = true },
+    { texto = "El programa empieza por la primera línea del código", malentendido = "empieza-por-arriba" },
+    { texto = "Las funciones se ejecutan por orden alfabético", malentendido = "el-orden-logico" },
+]

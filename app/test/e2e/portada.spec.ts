@@ -1,63 +1,61 @@
-// La portada provisional juega la caja de ejemplo del núcleo de principio a fin: que la interfaz y
-// el núcleo se entienden (acciones, eventos y vista). El prólogo de verdad tendrá `prologo.spec.ts`.
+// La portada (P01) y la bienvenida (P03): la primera visita, volver a entrar y llevarse la partida a otro
+// navegador (plan 7.6.4, E2E-01 y 06). El prólogo entero está en `prologo.spec.ts`.
 import { expect, test, type Page } from '@playwright/test';
 
-/** Los dos pasos de «¿Compila?»: el lado y, después, qué imprime o por qué no compila. */
-async function contestar(page: Page, lado: 'Compila' | 'No compila', segundo: string | RegExp) {
-	const probar = page.getByRole('button', { name: 'Probar combinación' });
-	await page.getByRole('radio', { name: lado, exact: true }).check();
-	await expect(probar).toBeDisabled();
-	await page.getByRole('radio', { name: segundo }).check();
-	await probar.click();
+/** Empieza una partida y sale en cuanto llega al plan del Jefe. */
+async function crearPartida(page: Page, alias: string) {
+	await page.goto('/');
+	await page.getByRole('link', { name: 'Empezar el golpe' }).click();
+	await page.getByLabel('¿Cómo te llaman').fill(alias);
+	await page.getByRole('button', { name: 'Subir al tren' }).click();
+	await page.getByRole('button', { name: 'Saltar la escena' }).click();
+	await expect(page.getByRole('heading', { level: 1, name: 'El plan del Jefe' })).toBeVisible();
 }
 
-test('una caja entera: fallar, «No lo sé todavía», casi, acertar, abrirla y empezar otra vez', async ({
-	page
-}) => {
+test('la primera visita no pide nada: se empieza con un botón', async ({ page }) => {
 	await page.goto('/');
-	const contador = page.locator('.contador');
-	const veredicto = page.getByRole('status');
-	const siguiente = page.getByRole('button', { name: 'Siguiente rueda' });
-	const pases = page.getByRole('heading', { name: 'Dos pases de obra sobre el mismo plano' });
-	const visitas = page.getByRole('heading', { name: 'Muchos pases de visita a la vez' });
+	await expect(page.getByText('Las partidas se guardan solo en este equipo.')).toBeVisible();
+	await expect(page.getByText('Seguir el golpe')).toBeHidden();
+	await expect(page.getByRole('button', { name: 'Exportar progreso' })).toBeHidden();
+	// El taller necesita el compilador: solo está en la app de escritorio.
+	await expect(page.getByRole('link', { name: 'Taller' })).toBeHidden();
 
-	await expect(contador).toHaveText('Rueda 1 de 2 · alineadas: 0 · pilotos: 0');
-	await expect(pases).toBeVisible();
-	await contestar(page, 'Compila', 'planta baja, torre norte, torre sur');
-	await expect(veredicto).toContainText('Esta vez no');
-	await expect(veredicto).toContainText('Sería así si `pase_a` hubiera terminado antes');
-	await expect(veredicto).toContainText('La respuesta era: No compila.');
-	await expect(veredicto).toContainText('Hay dos pases de obra (`&mut`) a la vez');
-	await siguiente.click();
+	await crearPartida(page, 'Rosa');
+	await page.goto('/');
+	await expect(page.getByRole('link', { name: 'Seguir el golpe' })).toContainText('Estación del Norte');
+	await expect(page.getByRole('link', { name: 'Empezar el golpe' })).toBeHidden();
+});
 
-	// La rueda fallada espera: ahora toca la otra.
-	await expect(contador).toHaveText('Rueda 2 de 2 · alineadas: 0 · pilotos: 1');
-	await expect(visitas).toBeVisible();
-	await page.getByRole('button', { name: 'No lo sé todavía' }).click();
-	await expect(veredicto).toContainText('Vamos a mirarlo');
-	await expect(veredicto).toContainText('Puede haber muchos pases de visita');
-	await siguiente.click();
+test('la partida se exporta y se importa en otro navegador', async ({ page, browser, baseURL }) => {
+	await crearPartida(page, 'Rosa');
+	await page.goto('/');
+	const bajada = page.waitForEvent('download');
+	await page.getByRole('button', { name: 'Exportar progreso' }).click();
+	const archivo = await (await bajada).path();
 
-	// «No lo sé todavía» no enciende ningún piloto, y vuelve la primera. Acertar solo el lado es un
-	// «casi»: tampoco lo enciende, pero la rueda sigue sin alinear.
-	await expect(contador).toHaveText('Rueda 1 de 2 · alineadas: 0 · pilotos: 1');
-	await contestar(page, 'No compila', '`plano` tendría que dejar de ser `mut`');
-	await expect(veredicto).toContainText('Casi');
-	await expect(veredicto).toContainText('Has visto que no compila, pero el motivo es otro.');
-	await siguiente.click();
+	const otro = await browser.newContext({ baseURL, locale: 'es-ES' });
+	const nueva = await otro.newPage();
+	await nueva.goto('/');
+	const elegir = nueva.waitForEvent('filechooser');
+	await nueva.getByRole('button', { name: 'Importar progreso' }).click();
+	await (await elegir).setFiles(archivo);
+	const dialogo = nueva.getByRole('dialog', { name: 'Importar progreso' });
+	await expect(dialogo).toContainText('Partida de Rosa');
+	await dialogo.getByRole('button', { name: 'Importar progreso' }).click();
+	await expect(dialogo).toBeHidden();
+	await expect(nueva.getByRole('link', { name: 'Seguir el golpe' })).toBeVisible();
+	await otro.close();
+});
 
-	await expect(contador).toHaveText('Rueda 2 de 2 · alineadas: 0 · pilotos: 1');
-	await contestar(page, 'Compila', /^planta baja y planta baja\s+planta baja, zona este$/);
-	await expect(veredicto).toContainText('¡Clac! Rueda alineada');
-	await siguiente.click();
-	await expect(contador).toHaveText('Rueda 1 de 2 · alineadas: 1 · pilotos: 1');
-	// Cambiar de lado borra lo elegido en el segundo paso.
-	await page.getByRole('radio', { name: 'Compila', exact: true }).check();
-	await page.getByRole('radio', { name: 'planta baja', exact: true }).check();
-	await contestar(page, 'No compila', 'Hay dos pases de obra');
-	await siguiente.click();
-
-	await expect(page.getByRole('heading', { name: 'Caja abierta' })).toBeVisible();
-	await page.getByRole('button', { name: 'Empezar otra vez' }).click();
-	await expect(contador).toHaveText('Rueda 1 de 2 · alineadas: 0 · pilotos: 0');
+test('un archivo que no es una partida se rechaza con palabras claras', async ({ page }) => {
+	await page.goto('/');
+	const elegir = page.waitForEvent('filechooser');
+	await page.getByRole('button', { name: 'Importar progreso' }).click();
+	await (await elegir).setFiles({
+		name: 'lista-de-la-compra.json',
+		mimeType: 'application/json',
+		buffer: Buffer.from('{"pan": 2}')
+	});
+	await expect(page.getByRole('alert')).toHaveText(/\S/);
+	await expect(page.getByRole('link', { name: 'Empezar el golpe' })).toBeVisible();
 });

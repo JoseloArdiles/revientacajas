@@ -1,0 +1,45 @@
+<script lang="ts">
+	// El marco de las pantallas que necesitan una partida abierta. Si se llega por un enlace o recargando la
+	// página, abre la última que se jugó; si no hay ninguna, lleva a la portada.
+	import { onMount, type Snippet } from 'svelte';
+	import { goto } from '$app/navigation';
+	import { juego } from '#lib/estado/juego.svelte.ts';
+	import Problema from '#lib/interfaz/Problema.svelte';
+
+	let { children }: { children: Snippet } = $props();
+
+	let error = $state('');
+
+	onMount(abrir);
+
+	async function abrir() {
+		error = '';
+		try {
+			if (!(await juego.seguir())) await goto('/', { replace: true });
+		} catch (e) {
+			error = e instanceof Error ? e.message : String(e);
+		}
+	}
+</script>
+
+{#if juego.abierta}
+	{@render children()}
+{:else if error}
+	<main>
+		<Problema titulo="No se ha podido abrir tu partida">
+			<p>{error}</p>
+			{#snippet botones()}
+				<button class="boton boton--principal" onclick={abrir}>Volver a intentarlo</button>
+				<a class="boton boton--secundario" href="/">Volver a la portada</a>
+			{/snippet}
+		</Problema>
+	</main>
+{:else}
+	<main><p role="status">Abriendo tu partida…</p></main>
+{/if}
+
+<style>
+	main {
+		padding: var(--esp-5);
+	}
+</style>

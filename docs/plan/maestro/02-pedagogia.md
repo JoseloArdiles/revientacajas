@@ -980,13 +980,19 @@ siendo 148) [usuario FP13]:
 
 - **a)** R00.2 pide leer la línea `help:` (C00.9), que se explica en la escena 0.5; por eso va en la
   **segunda hucha**, después de esa escena.
-- **b)** C00.8 no tiene todavía reto propio en el prólogo. El agente de temario elige entre un reto
-  con `panic!` explícito, solo para leerlo, o dejar C00.8 en «clasificar situaciones» (tarea
-  pendiente; lo mismo vale para el paso 5 de la lámina L00).
+- **b)** C00.8 se practica con dos retos que llevan un `panic!` escrito a la vista (R00.15 y R00.16).
+  Es solo para leerlo: nadie tiene que escribirlo, y el enunciado dice qué hace. El paso 5 de la lámina
+  L00 usa lo mismo [CO02].
 - **c)** Las dos huchas tienen 8 ranuras para 9 llaves: C00.2 es **concepto secundario** de C00.3, y
   un acierto sube también las llaves secundarias del reto. Un fallo, o «No lo sé todavía», no las baja
   de caja: adelanta su repaso a mañana [usuario rev. 1.4, K130].
 - **Objetivo de C00.7:** «Señala dónde falta un `;` en una ficha real».
+
+Y así quedó repartido al construirlo [CO02]: R00.2 tiene C00.9 como llave principal; R00.4 y R00.11
+van en la primera hucha, que es la que practica `main` (C00.4); R00.6 es de nivel 2. `J00` tiene
+tres ruedas, una por paso, y las dos últimas necesitan retos que solo existen para ella: R00.18 (ordenar la
+ficha de ingreso) y R00.19 (teclear el cartel). Por eso la carpeta del prólogo tiene 19 retos, y no 17:
+los 17 de K97 siguen siendo los mismos, y esos dos no ocupan ninguna ranura de las huchas.
 
 **Escenas del prólogo.**
 
@@ -999,6 +1005,11 @@ siendo 148) [usuario FP13]:
 | 0.5 | Cuando el Escribano dice no | Error al compilar frente a error al ejecutar; cómo es una ficha | R00.2 a R00.4; clasificar situaciones |
 | 0.6 | Una caja con nombre | Avance: `let botin = 10;` y `{botin}` dentro de `println!` | Predecir qué imprime `println!("Llevo {botin} monedas");` |
 | 0.7 | Leer antes de escribir | La estrategia de lectura en 5 pasos | «Modo dedo»: mueves un marcador línea a línea y dices qué pasa |
+
+En el primer prólogo jugable, dos de estas escenas se cuentan sin su juego propio: la 0.1 muestra las
+tarjetas y la trampa en el diálogo, y la 0.7 enseña los cinco pasos en una lista. Ordenar tarjetas en
+lenguaje natural y mover el marcador necesitan una pieza que ningún reto usa todavía; se deciden después
+de tu primera sesión de juego, si se echan en falta [CO02].
 
 **La estrategia de lectura** que se enseña aquí y se repite en todo el juego: 1) busca `fn main`,
 que es donde empieza todo; 2) lee **una línea cada vez**, de arriba abajo; 3) di (o piensa) qué hace

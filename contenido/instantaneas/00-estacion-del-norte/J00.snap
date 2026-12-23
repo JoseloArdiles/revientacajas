@@ -1,0 +1,20 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de J00. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/00-estacion-del-norte/caja-distrito/J00-la-prueba-de-la-banda.toml
+---
+{
+  "reto": "J00",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "*** REVIENTACAJAS ***\nApodo: El Gato\nEspecialidad: cajas fuertes\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

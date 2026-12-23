@@ -52,9 +52,11 @@ pub enum BloquePlan {
         salida: Option<String>,
         /// Por qué no compila, si no compila: el código del error y su línea.
         #[serde(skip_serializing_if = "Vec::is_empty")]
+        #[cfg_attr(feature = "ts", tsify(optional))]
         errores: Vec<ErrorRustc>,
         /// Compila, pero entra en pánico.
         #[serde(skip_serializing_if = "std::ops::Not::not")]
+        #[cfg_attr(feature = "ts", tsify(optional))]
         panico: bool,
     },
     /// Una lámina con su manivela.

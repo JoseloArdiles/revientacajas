@@ -16,44 +16,69 @@ export type {
 	Accion,
 	AjustesDeJuego,
 	Asunto,
+	BloqueEscena,
+	BloquePlan,
 	CajaEnJuego,
+	CambioDeUnaLlave,
 	ClaseCaja,
 	ClaseFicha,
+	ClaseParte,
+	ConceptoId,
+	Dictamen,
+	Ejemplo,
+	ErrorRustc,
+	Escena,
 	Evento,
-	Exploracion,
 	Explicacion,
+	Exploracion,
+	Expresion,
 	Ficha,
+	FichaError,
+	Intento,
 	JugadaMaquina,
 	Lectura,
+	LineaComparada,
 	MedidaRueda,
-	Parada,
 	ParaElTaller,
+	Parada,
+	Parte,
 	PartidaImportada,
 	Perfil,
+	Personaje,
+	Pista,
+	PlanDelJefe,
 	Respuesta,
 	Resultado,
 	ResumenPartida,
 	Salida,
 	Seguridad,
+	Talla,
 	Veredicto,
 	VistaCaja,
 	VistaCerradura,
 	VistaCuerpo,
 	VistaEstuche,
 	VistaExpediente,
+	VistaFija,
+	VistaHueco,
 	VistaInsignia,
 	VistaLlave,
 	VistaLlavero,
 	VistaMaquina,
+	VistaParada,
 	VistaPartida,
+	VistaPista,
+	VistaPregunta,
+	VistaResumen,
 	VistaReto,
 	VistaRueda,
-	VistaTrastienda
+	VistaTrastienda,
+	VistaTuerto
 } from './generado/nucleo.js';
 export { minutosAhora } from './reloj.ts';
 export { archivo_de_partida, examinar_partida, importar_partida, Motor, version_partida };
 
-let cargado: Promise<void> | undefined;
+let cargado: Promise<string> | undefined;
 
 /**
  * Carga el WASM una sola vez y devuelve un motor con la partida `guardada` (el texto que dio
@@ -66,8 +91,8 @@ export async function cargarMotor(
 	indice?: string,
 	guardada?: string
 ): Promise<{ motor: Motor; version: string }> {
-	await cargarWasm();
-	return { motor: new Motor(indice, guardada, semillaNueva()), version: version_nucleo() };
+	const version = await cargarWasm();
+	return { motor: new Motor(indice, guardada, semillaNueva()), version };
 }
 
 /**
@@ -126,8 +151,11 @@ export function semillaNueva(): bigint {
 	return semilla;
 }
 
-/** Carga el WASM una sola vez (sin crear partida). Hace falta antes de usar cualquier función suya. */
-export async function cargarWasm(): Promise<void> {
-	cargado ??= iniciar({ module_or_path: urlWasm }).then(() => undefined);
-	await cargado;
+/**
+ * Carga el WASM una sola vez (sin crear partida). Hace falta antes de usar cualquier función suya. Devuelve
+ * la versión del núcleo.
+ */
+export function cargarWasm(): Promise<string> {
+	cargado ??= iniciar({ module_or_path: urlWasm }).then(() => version_nucleo());
+	return cargado;
 }

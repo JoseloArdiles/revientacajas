@@ -1,0 +1,47 @@
+// El índice del contenido, visto desde la interfaz: los nombres que no salen en la vista del núcleo. Lo lee
+// también el motor, que es quien decide qué está abierto; aquí solo se buscan rótulos y enlaces.
+import { descargarContenido, type Parada } from './motor.ts';
+
+export interface SeccionDelLibro {
+	id: string;
+	titulo: string;
+	es: string;
+	en: string;
+}
+
+export interface ConceptoDelIndice {
+	id: string;
+	/** Con marcas: «`if`, `else if`, `else`». */
+	nombre: string;
+	/** El nombre de su llave: «La aguja de desvío». */
+	llave: string;
+	parada: Parada;
+	libro: string;
+}
+
+export interface DistritoDelIndice {
+	/** El de su carpeta: `05-el-puerto`. */
+	id: string;
+	parada: Parada;
+	nombre: string;
+}
+
+export interface Indice {
+	distritos: DistritoDelIndice[];
+	conceptos: ConceptoDelIndice[];
+	libro: SeccionDelLibro[];
+}
+
+let leido: Promise<Indice> | undefined;
+
+/** Se descarga una vez. Si falla, la siguiente vuelve a intentarlo. */
+export function leerIndice(): Promise<Indice> {
+	leido ??= descargarContenido('indice.json').then(
+		(texto) => JSON.parse(texto) as Indice,
+		(e) => {
+			leido = undefined;
+			throw e;
+		}
+	);
+	return leido;
+}

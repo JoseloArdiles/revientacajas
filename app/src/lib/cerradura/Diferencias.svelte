@@ -1,0 +1,81 @@
+<script lang="ts">
+	// Lo que imprime el programa y lo que se escribió, lado a lado y línea a línea (T02). Lo distinto va
+	// subrayado, y no solo de otro color.
+	import type { LineaComparada } from '#lib/nucleo/motor.ts';
+
+	interface Props {
+		diferencias: LineaComparada[];
+		/** Se eligió entre varias opciones: no se escribió nada. */
+		elegida?: boolean;
+	}
+
+	let { diferencias, elegida = false }: Props = $props();
+
+	const LADOS = $derived([
+		{ lado: 'real', titulo: 'Lo que imprime', falta: 'aquí no imprime nada' },
+		{
+			lado: 'escrita',
+			titulo: elegida ? 'Lo que elegiste' : 'Lo que escribiste',
+			falta: 'te falta esta línea'
+		}
+	] as const);
+</script>
+
+<div class="lados">
+	{#each LADOS as { lado, titulo, falta } (lado)}
+		<div>
+			<h4>{titulo}</h4>
+			<ol class="terminal" translate="no">
+				{#each diferencias as linea, i (i)}
+					{@const trozos = linea[lado]}
+					<li>
+						{#if trozos}
+							{#each trozos as { texto, distinto }, j (j)}{#if distinto}<mark>{texto}</mark
+									>{:else}{texto}{/if}{/each}
+						{:else}<em>({falta})</em>{/if}
+					</li>
+				{/each}
+			</ol>
+		</div>
+	{/each}
+</div>
+
+<style>
+	.lados {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+		gap: var(--esp-3);
+	}
+	h4 {
+		margin: 0 0 var(--esp-1);
+		font-family: var(--fuente-texto);
+		font-size: 1rem;
+	}
+	ol {
+		min-height: 2.75rem;
+		margin: 0;
+		padding: var(--esp-2) var(--esp-3);
+		list-style: none;
+		border-radius: var(--radio-campo);
+		background: var(--pizarra);
+		box-shadow: var(--grabado);
+		font-family: var(--fuente-codigo);
+		font-size: 1rem;
+		line-height: 1.5;
+	}
+	li {
+		min-height: 1.5em;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+	mark {
+		background: var(--error-fondo);
+		color: inherit;
+		text-decoration: underline wavy var(--error);
+		text-underline-offset: 4px;
+	}
+	em {
+		color: var(--texto-tenue);
+		font-family: var(--fuente-texto);
+	}
+</style>

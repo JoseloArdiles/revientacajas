@@ -9,6 +9,162 @@
 # distrito.
 
 [[malentendido]]
+id = "el-orden-logico"
+concepto = "C00.1"
+descripcion = "Cree que el ordenador sigue el orden lógico de las cosas y no el de las líneas."
+cuaderno = "Las instrucciones se siguen en el orden en que están escritas, de arriba abajo."
+
+[[malentendido]]
+id = "el-ordenador-adivina"
+concepto = "C00.1"
+descripcion = "Cree que el ordenador entiende lo que se quería decir y arregla lo que falta."
+cuaderno = "El ordenador sigue lo escrito al pie de la letra: si falta un símbolo, no lo pone."
+
+[[malentendido]]
+id = "el-codigo-es-el-programa"
+concepto = "C00.2"
+descripcion = "Cree que el ordenador ejecuta directamente el texto que se escribe."
+cuaderno = "El código se traduce a un programa, y lo que se ejecuta es ese programa."
+
+[[malentendido]]
+id = "compilar-es-ejecutar"
+concepto = "C00.3"
+descripcion = "Cree que compilar y ejecutar son la misma cosa, o que `cargo run` solo hace una."
+cuaderno = "Compilar es revisar y traducir; ejecutar es ponerlo en marcha. `cargo run` hace las dos."
+
+[[malentendido]]
+id = "primero-se-ejecuta"
+concepto = "C00.3"
+descripcion = "Cree que el programa se ejecuta primero y se revisa solo si falla."
+cuaderno = "El Escribano revisa siempre antes: si algo no encaja, no se ejecuta nada."
+
+[[malentendido]]
+id = "compila-lo-que-puede"
+concepto = "C00.3"
+descripcion = "Cree que se ejecuta la parte buena del programa hasta llegar al error."
+cuaderno = "El programa se lee entero antes de empezar: con un solo error, no se ejecuta nada."
+
+[[malentendido]]
+id = "el-compilador-juzga-el-texto"
+concepto = "C00.3"
+descripcion = "Cree que el compilador comprueba si lo que dice un texto es verdad."
+cuaderno = "El Escribano mira cómo está escrito el programa, no si lo que cuenta es cierto."
+
+[[malentendido]]
+id = "main-se-traduce"
+concepto = "C00.4"
+descripcion = "Cree que la función de entrada puede llamarse de cualquier forma, como `principal`."
+cuaderno = "La puerta de un programa se llama siempre `main`: ese nombre no se traduce."
+
+[[malentendido]]
+id = "empieza-por-arriba"
+concepto = "C00.4"
+descripcion = "Cree que el programa empieza por la primera línea del código."
+cuaderno = "El programa empieza por `main`, esté en la línea que esté."
+
+[[malentendido]]
+id = "fn-se-puede-quitar"
+concepto = "C00.4"
+descripcion = "Cree que una función se puede escribir sin `fn` delante."
+cuaderno = "Una función empieza siempre por `fn`: es como se le dice al Escribano que lo es."
+
+[[malentendido]]
+id = "nombres-en-ingles"
+concepto = "C00.4"
+descripcion = "Cree que en Rust todos los nombres tienen que ir en inglés."
+cuaderno = "Tus funciones pueden llamarse como quieras, también en español. Solo `main` es fijo."
+
+[[malentendido]]
+id = "comillas-se-imprimen"
+concepto = "C00.5"
+descripcion = "Cree que las comillas forman parte del texto que se imprime."
+cuaderno = "Las comillas dicen dónde empieza y acaba el texto: no salen en la pantalla."
+
+[[malentendido]]
+id = "println-imprime-el-codigo"
+concepto = "C00.5"
+descripcion = "Cree que el programa enseña en la pantalla sus propias líneas de código."
+cuaderno = "En la pantalla solo aparece lo que se manda imprimir, nunca el código."
+
+[[malentendido]]
+id = "println-sin-exclamacion"
+concepto = "C00.5"
+descripcion = "Cree que `println` y `println!` son lo mismo."
+cuaderno = "`println!` lleva siempre su `!`: sin él, Rust busca una función que no existe."
+
+[[malentendido]]
+id = "simbolos-que-molestan"
+concepto = "C00.5"
+descripcion = "Cree que las comas, las tildes o los espacios de un texto molestan al compilador."
+cuaderno = "Entre comillas cabe casi todo: tildes, comas, espacios y eñes."
+
+[[malentendido]]
+id = "texto-sin-comillas"
+concepto = "C00.5"
+descripcion = "Cree que un texto se puede escribir sin comillas."
+cuaderno = "Un texto va siempre entre comillas: así Rust sabe que no es código."
+
+[[malentendido]]
+id = "un-solo-println"
+concepto = "C00.5"
+descripcion = "Cree que `println!` no se puede usar varias veces seguidas."
+cuaderno = "`println!` se puede usar tantas veces como haga falta, una por línea."
+
+[[malentendido]]
+id = "comentarios-se-ejecutan"
+concepto = "C00.6"
+descripcion = "Cree que una instrucción detrás de `//` también se ejecuta."
+cuaderno = "Lo que va detrás de `//` es una nota: no se ejecuta, aunque parezca código."
+
+[[malentendido]]
+id = "comentarios-se-imprimen"
+concepto = "C00.6"
+descripcion = "Cree que los comentarios aparecen en la pantalla."
+cuaderno = "Los comentarios solo se ven en el código: nunca salen en la pantalla."
+
+[[malentendido]]
+id = "el-comentario-anula-la-linea"
+concepto = "C00.6"
+descripcion = "Cree que un comentario anula también lo que tiene delante en su línea."
+cuaderno = "Un comentario empieza en las `//`: lo que hay antes se ejecuta como siempre."
+
+[[malentendido]]
+id = "siempre-falta-un-punto-y-coma"
+concepto = "C00.7"
+descripcion = "Cree que cualquier error se debe a un `;` que falta."
+cuaderno = "El `;` separa instrucciones. Si está en su sitio, el problema es otro."
+
+[[malentendido]]
+id = "llaves-sin-pareja"
+concepto = "C00.7"
+descripcion = "Cree que se puede cerrar algo sin haberlo abierto, o acabar una instrucción sin `;`."
+cuaderno = "Cada `{` tiene su `}`, y cada instrucción, su `;`."
+
+[[malentendido]]
+id = "si-compila-no-falla"
+concepto = "C00.8"
+descripcion = "Cree que un programa que compila ya no puede fallar."
+cuaderno = "Compilar no es una garantía total: hay fallos que solo aparecen al ejecutar."
+
+[[malentendido]]
+id = "panic-es-otro-println"
+concepto = "C00.8"
+descripcion = "Cree que `panic!` imprime un mensaje y el programa sigue."
+cuaderno = "`panic!` detiene el programa en esa línea: lo que va detrás ya no pasa."
+
+[[malentendido]]
+id = "todo-lo-para-la-inspectora"
+concepto = "C00.8"
+descripcion = "Cree que los errores de escritura también aparecen al ejecutar."
+cuaderno = "Lo que está mal escrito lo para el Escribano antes de que haya programa."
+
+[[malentendido]]
+id = "terminar-es-fallar"
+concepto = "C00.8"
+descripcion = "Cree que cuando un programa se acaba es que algo ha ido mal."
+cuaderno = "Un programa que llega al final de `main` ha terminado bien."
+
+[[malentendido]]
 id = "condicion-incluye-el-limite"
 concepto = "C04.5"
 descripcion = "Cree que `>=` deja de cumplirse al llegar al límite, igual que `>`."

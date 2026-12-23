@@ -40,8 +40,9 @@ pub struct DistritoFuente {
     #[serde(default)]
     #[schemars(inner(regex(pattern = PATRON_LIBRO)))]
     pub capitulos_libro: Vec<String>,
-    /// Los capítulos del temario que cubre. Los retos `R05.x` necesitan el capítulo 5.
-    #[schemars(length(min = 1))]
+    /// Los capítulos del temario que cubre. Los retos `R05.x` necesitan el capítulo 5. El Banco Central
+    /// no tiene: es el proyecto final.
+    #[serde(default)]
     pub capitulos_temario: Vec<u32>,
     /// Todas las llaves de esos capítulos, sin faltar ninguna.
     #[serde(default)]
@@ -282,7 +283,7 @@ pub fn validar(distrito: &Distrito, terminos: &[TerminoProhibido], problemas: &m
     if matches!(f.parada, Parada::Numero(16..)) {
         problemas.error(ruta, "parada", "las paradas van de 0 a 15");
     }
-    if f.capitulos_temario.is_empty() {
+    if f.capitulos_temario.is_empty() && f.parada != Parada::Banco {
         problemas.error(ruta, "capitulos_temario", "falta al menos un capítulo");
     }
 
@@ -298,7 +299,7 @@ pub fn validar(distrito: &Distrito, terminos: &[TerminoProhibido], problemas: &m
                 "sobra: ni el prólogo ni el Banco Central retiran ninguno",
             );
         }
-    } else if con_pestillo {
+    } else if con_pestillo && !distrito.solo_apuntado() {
         f.falta(
             ruta,
             "pestillo",
@@ -307,6 +308,7 @@ pub fn validar(distrito: &Distrito, terminos: &[TerminoProhibido], problemas: &m
         );
     }
     match &f.insignia {
+        None if distrito.solo_apuntado() => {}
         None => f.falta(
             ruta,
             "insignia",
@@ -319,6 +321,19 @@ pub fn validar(distrito: &Distrito, terminos: &[TerminoProhibido], problemas: &m
             format!("«{i}»: minúsculas, cifras y «_», sin tildes (una_llave_un_dueno)"),
         ),
         Some(_) => {}
+    }
+    if distrito.solo_apuntado() {
+        // Un aviso basta: no hace falta uno por cada cosa que le falta.
+        problemas.aviso(ruta, "", "solo está apuntado: le falta todo lo demás");
+        textos::revisar_terminos(
+            &f.nombre,
+            &distrito.texto,
+            terminos,
+            ruta,
+            "nombre",
+            problemas,
+        );
+        return;
     }
     if f.capitulos_libro.is_empty() {
         f.falta(

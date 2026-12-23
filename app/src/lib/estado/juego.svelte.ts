@@ -1,0 +1,147 @@
+// La partida que se está jugando, para todas las pantallas: `juego.vista` es lo último que ha dicho el núcleo,
+// y `juego.jugar(accion)` es la única forma de cambiarla.
+//
+// Sigue abierta al pasar de una pantalla a otra. Si se recarga la página, o se llega por un enlace directo,
+// `juego.seguir()` abre la última que se jugó.
+import {
+	cargarColeccion,
+	cargarDistrito,
+	type Accion,
+	type Motor,
+	type Parada,
+	type Resultado,
+	type VistaPartida
+} from '#lib/nucleo/motor.ts';
+import { leerIndice, type Indice } from '#lib/nucleo/indice.ts';
+import { almacen } from '#lib/partidas/almacen.ts';
+import { abrirPartida, nuevaPartida, type PartidaAbierta } from '#lib/partidas/partida.ts';
+import { ajustes } from './ajustes.svelte.ts';
+
+class Juego {
+	abierta = $state.raw<PartidaAbierta | undefined>();
+	vista = $state.raw<VistaPartida | undefined>();
+	/** Los nombres de las llaves y los enlaces al Libro. */
+	indice = $state.raw<Indice | undefined>();
+	/** Ya están los nombres de las insignias y el glosario, que se descargan aparte. */
+	conColeccion = $state(false);
+
+	/** Cuándo se guardó por última vez, en milisegundos. `undefined`: aún no ha hecho falta. */
+	guardadaEl = $state<number | undefined>();
+	/** Por qué no se ha podido guardar, en español. Se vuelve a intentar solo. */
+	sinGuardar = $state<string | undefined>();
+
+	/** El rango que se ha ganado en esta caja. */
+	rangoNuevo = $state<number | undefined>();
+
+	/** Lo que se está abriendo: si dos pantallas lo piden a la vez, esperan a lo mismo. */
+	private abriendo: Promise<unknown> | undefined;
+
+	/** El motor de la partida abierta. Falla si no hay ninguna: las pantallas la abren al entrar. */
+	get motor(): Motor {
+		if (!this.abierta) throw new Error('No hay ninguna partida abierta.');
+		return this.abierta.motor;
+	}
+
+	/** Una partida nueva. No se guarda hasta que se hace algo con ella. */
+	async nueva(): Promise<void> {
+		await this.abrirCon(nuevaPartida);
+	}
+
+	async abrir(id: string): Promise<void> {
+		if (this.abierta?.motor.id === id) return;
+		await this.abrirCon(() => abrirPartida(id));
+	}
+
+	/** Abre la última que se jugó, si no hay ya una abierta. Devuelve `false` si no hay ninguna guardada. */
+	async seguir(): Promise<boolean> {
+		await this.abriendo?.catch(() => {});
+		if (this.abierta) return true;
+		const id = await ultimaPartida();
+		if (id === undefined) return false;
+		await this.abrir(id);
+		return true;
+	}
+
+	async jugar(accion: Accion): Promise<Resultado> {
+		if (!this.abierta) throw new Error('No hay ninguna partida abierta.');
+		const resultado = await this.abierta.jugar(accion);
+		// Lo cuenta el resumen de la caja en la que se ha ganado, y la siguiente empieza sin él.
+		if (accion.tipo === 'EmpezarCaja') this.rangoNuevo = undefined;
+		for (const e of resultado.eventos) if (e.tipo === 'RangoNuevo') this.rangoNuevo = e.rango;
+		this.vista = resultado.vista;
+		return resultado;
+	}
+
+	/**
+	 * Descarga el distrito de una parada, si no está: hace falta para sus escenas, su plan y sus cajas. Las que
+	 * no están en esta versión no tienen nada que cargar.
+	 */
+	async cargarParada(parada: Parada): Promise<void> {
+		// La taquilla no tiene retos y no pide nada: se pregunta por todas sus cajas.
+		const cajas = this.vista?.cajas.filter((c) => c.parada === parada) ?? [];
+		const rutas = new Set(cajas.flatMap((c) => this.motor.por_cargar(c.id) ?? []));
+		if (rutas.size === 0) return;
+		for (const ruta of rutas) await cargarDistrito(this.motor, ruta);
+		this.vista = this.motor.vista();
+	}
+
+	/** La escena que toca ahora en una parada. Solo se sabe con su distrito cargado. */
+	escenaPendiente(parada: Parada): string | undefined {
+		return this.vista?.paradas.find((p) => p.parada === parada)?.escena_pendiente ?? undefined;
+	}
+
+	/** Guarda y suelta la partida. */
+	async cerrar(): Promise<void> {
+		const abierta = this.abierta;
+		this.abierta = undefined;
+		this.vista = undefined;
+		this.conColeccion = false;
+		await abierta?.cerrar();
+	}
+
+	private async abrirCon(abrir: () => Promise<PartidaAbierta>): Promise<void> {
+		await this.abriendo?.catch(() => {});
+		const trabajo = (async () => {
+			await this.cerrar();
+			const [abierta, indice] = await Promise.all([abrir(), leerIndice()]);
+			this.indice = indice;
+			this.guardadaEl = undefined;
+			this.sinGuardar = undefined;
+			abierta.guardado.alCambiar = () => {
+				const { estado, problema } = abierta.guardado;
+				if (estado === 'guardado') this.guardadaEl = Date.now();
+				this.sinGuardar = estado === 'error' ? problema : undefined;
+			};
+			// Abrir el juego también es una acción: el núcleo no tiene reloj, y así sabe qué día es.
+			const { vista } = await abierta.jugar({ tipo: 'Entrar' });
+			// Las dos a la vez: con una partida abierta, las pantallas dan por hecho que ya hay vista.
+			this.vista = vista;
+			this.abierta = abierta;
+			cuandoHayaUnRato(async () => {
+				await cargarColeccion(abierta.motor);
+				if (this.abierta === abierta) this.conColeccion = true;
+			});
+		})();
+		this.abriendo = trabajo;
+		try {
+			await trabajo;
+		} finally {
+			if (this.abriendo === trabajo) this.abriendo = undefined;
+		}
+	}
+}
+
+/** La partida con la que se sigue: la última abierta o, si ya no está, la última que se jugó. */
+export async function ultimaPartida(): Promise<string | undefined> {
+	const lista = await (await almacen()).lista();
+	return (lista.find((p) => p.id === ajustes.activa) ?? lista[0])?.id;
+}
+
+function cuandoHayaUnRato(hacer: () => Promise<void>) {
+	const tarea = () => void hacer().catch((e) => console.error('No se ha podido cargar la colección:', e));
+	// Safari todavía no tiene `requestIdleCallback`.
+	if ('requestIdleCallback' in globalThis) requestIdleCallback(tarea, { timeout: 2000 });
+	else setTimeout(tarea, 300);
+}
+
+export const juego = new Juego();

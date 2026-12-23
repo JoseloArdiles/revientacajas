@@ -1,0 +1,32 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R00.4. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/00-estacion-del-norte/retos/R00.4-la-puerta-de-entrada.toml
+---
+{
+  "reto": "R00.4",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0601",
+          "mensaje": "`main` function not found in crate `golpe`",
+          "linea": 3,
+          "columna": 2,
+          "texto": "error[E0601]: `main` function not found in crate `golpe`\n --> src/main.rs:3:2\n  |\n3 | }\n  |  ^ consider adding a `main` function to `src/main.rs`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "consider adding a `main` function to `src/main.rs`",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -20,13 +20,13 @@ fn todos_los_ids_del_contenido_se_pueden_contar() {
         vistos += 1;
     };
     for reto in contenido.retos() {
-        let del_taller = reto.fuente.tipo.nombre() == "escribir";
-        let cumple = if del_taller {
-            IdRetoTaller::cumple
-        } else {
-            IdReto::cumple
-        };
-        comprobar("el reto", &reto.fuente.id, cumple);
+        let id = &reto.fuente.id;
+        match reto.fuente.tipo.nombre() {
+            "escribir" => comprobar("el reto del taller", id, IdRetoTaller::cumple),
+            // Un montaje no se contesta entero: él cuenta como caja, y sus pasos, como retos.
+            "montaje" => comprobar("el montaje", id, IdCaja::cumple),
+            _ => comprobar("el reto", id, IdReto::cumple),
+        }
     }
     for distrito in &contenido.distritos {
         for caja in &distrito.fuente.cajas {

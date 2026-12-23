@@ -331,10 +331,12 @@ pub struct ErrorRustc {
     pub linea: u32,
     /// El mensaje completo, tal como sale en la terminal.
     #[serde(skip_serializing_if = "String::is_empty")]
+    #[cfg_attr(feature = "ts", tsify(optional))]
     pub texto: String,
     /// El mismo mensaje trozo a trozo y traducido. Qué significa el error, en
     /// [`FichaError`](super::FichaError).
     #[serde(skip_serializing_if = "Vec::is_empty")]
+    #[cfg_attr(feature = "ts", tsify(optional))]
     pub partes: Vec<ParteFicha>,
 }
 json::campos! { ErrorRustc { codigo, linea; texto, partes } }
@@ -346,6 +348,7 @@ pub struct Salida {
     pub texto: String,
     /// Después de imprimir eso, entra en pánico: «se detiene con un error».
     #[serde(skip_serializing_if = "es_falso")]
+    #[cfg_attr(feature = "ts", tsify(optional))]
     pub panico: bool,
 }
 json::campos! { Salida { texto; panico } }

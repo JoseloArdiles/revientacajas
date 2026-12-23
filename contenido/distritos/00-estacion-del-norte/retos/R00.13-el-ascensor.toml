@@ -1,0 +1,82 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.13"
+tipo = "predecir_salida"
+titulo = "Las plantas del ascensor"
+nivel = "N1"
+conceptos = ["C00.6", "C00.5"]
+estado = "borrador"
+enunciado = "¿Qué aparece en la pantalla?"
+codigo = '''
+fn main() {
+    println!("Planta baja"); // aquí no hay caja
+    // println!("Entresuelo");
+    println!("Sótano");
+}
+'''
+libro = "3.4"
+explicacion = """
+Un [[comentario]] empieza en las `//` y llega hasta el final de la línea. En la línea 2 la instrucción va
+**antes** de las barras, así que se ejecuta. En la 3 va **detrás**, así que toda ella es una nota.
+"""
+
+[[pistas]]
+herramienta = "estetoscopio"
+texto = "¿Desde dónde hasta dónde llega un comentario?"
+
+[[pistas]]
+herramienta = "rayos_x"
+texto = "En las líneas 2 y 3, mira qué queda a la izquierda de las dos barras."
+lineas = [2, 3]
+
+[[pistas]]
+herramienta = "chuleta"
+texto = "Un caso parecido, ya resuelto:"
+codigo = '''
+fn main() {
+    println!("Café"); // sin azúcar
+}
+'''
+salida = '''
+Café
+'''
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Planta baja
+Sótano
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+Planta baja
+Entresuelo
+Sótano
+'''
+malentendido = "comentarios-se-ejecutan"
+feedback = "La línea 3 tiene un `println!` completo, y tienta. Pero está entera detrás de las barras: para el Escribano es una nota."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Planta baja // aquí no hay caja
+Sótano
+'''
+malentendido = "comentarios-se-imprimen"
+feedback = "La nota está en la misma línea, pero fuera de las comillas. `println!` solo imprime lo que va entre las suyas."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Sótano
+'''
+malentendido = "el-comentario-anula-la-linea"
+feedback = "El comentario no borra lo que tiene delante: empieza en las barras. Lo de la izquierda se ejecuta como siempre."
+
+[porque]
+razones = [
+    { texto = "La nota va de las `//` al final de su línea", correcta = true },
+    { texto = "Un comentario borra toda la línea en la que está", malentendido = "el-comentario-anula-la-linea" },
+    { texto = "Las notas se imprimen si van detrás de un `;`", malentendido = "comentarios-se-imprimen" },
+]

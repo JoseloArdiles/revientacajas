@@ -1,0 +1,12 @@
+#:schema ../../esquema/distrito.schema.json
+# Parada 10 de la Línea 1 (canon c.1).
+#
+# Solo está apuntada: en el plano sale «Sin servicio todavía», y así las insignias que piden todas las
+# llaves o todos los distritos saben que aún falta.
+id = "10-gran-hotel-continental"
+parada = 10
+nombre = "Gran Hotel Continental"
+publicado = false
+capitulos_temario = [11]
+desbloqueo = { tras = ["09-el-ayuntamiento"] }
+insignia = "resguardo_en_mano"

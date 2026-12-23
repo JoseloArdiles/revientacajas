@@ -55,6 +55,21 @@ pub struct Distrito {
     pub escenas: Vec<EscenaLeida>,
 }
 
+impl Distrito {
+    /// ¿Solo se sabe que existe? Así están las paradas que aún no se han empezado a escribir.
+    pub fn solo_apuntado(&self) -> bool {
+        let f = &self.fuente;
+        !f.publicado
+            && f.plan.is_none()
+            && f.cajas.is_empty()
+            && f.caja_del_distrito.is_none()
+            && self.retos.is_empty()
+            && self.guiones.is_empty()
+            && self.minijuegos.is_empty()
+            && self.escenas.is_empty()
+    }
+}
+
 /// Un guion o un minijuego, con lo que hace falta para los mensajes.
 #[derive(Debug, Clone)]
 pub struct LaminaLeida<T> {

@@ -1021,10 +1021,10 @@ interfaz solo pinta lo que el núcleo decide.
 | AP03 | Kit propio: botones, placa, interruptor de baquelita, regulador, pilotos, etiqueta de equipaje, diálogo, aviso | 6-10 | AP02, A202 | H1a-H1 |
 | AP04 | Dial, ruedas, pestillos, llavero | 5-8 | AP03 | H1a-H2 |
 | AP05 | Director: cola de eventos con animación, sonido y anuncio en los 3 niveles de movimiento | 3-5 | AP01, AU01 | H1a |
-| AP06 | Portada, «Antes de subir al tren», plano (vista Plano), ficha de distrito | 4-7 | AP03, AP04, A207 | H1a-H1 |
-| AP07 | Planes del Jefe: árbol tipado, bloques `:::visual`, enlaces `[[glosario]]`, preguntas finales | 3-5 | XT02, VI01 | H1a |
-| AP08 | Cerradura: marco, resultado, ficha del Escribano, parte de la inspectora, carrito del Tuerto, diario de sesión (fuente también de los datos de uso, AP26) [usuario U04] | 5-8 | AP03, NR04 | H1a-H1 |
-| AP09 | Interfaces de T01 a T05, T07, T11 y T12 | 8-12 | AP08, AP10 | H1a-H1 |
+| AP06 | Portada, «Antes de subir al tren», plano (vista Plano), ficha de distrito. **Hecho** con arte provisional. Las paradas sin contenido están apuntadas con su nombre y salen como «Sin servicio todavía»; en la dirección, las cajas van con el identificador corto | 4-7 | AP03, AP04, A207 | H1a-H1 |
+| AP07 | Planes del Jefe: árbol tipado, bloques `:::visual`, enlaces `[[glosario]]`, preguntas finales. **Hecho**, menos los enlaces al glosario, que esperan al Cuaderno (AP13) | 3-5 | XT02, VI01 | H1a |
+| AP08 | Cerradura: marco, resultado, ficha del Escribano, parte de la inspectora, carrito del Tuerto, diario de sesión (fuente también de los datos de uso, AP26) [usuario U04]. **Hecho** con arte provisional: la partida se guarda en el momento de cada jugada, y la taquilla se abre sola al acertar, sin manivela | 5-8 | AP03, NR04 | H1a-H1 |
+| AP09 | Interfaces de T01 a T05, T07, T11 y T12. **Hechas** las seis del prólogo: T01, T02, T03, T05, T11 y T12 | 8-12 | AP08, AP10 | H1a-H1 |
 | AP10 | `CodigoLeible` (resaltado con Lezer) con huecos y `EditorRust` (CodeMirror bajo demanda). La base viene de S4; faltan el panel de diagnósticos accesible con su anuncio al compilar (CMP-16) y las fichas táctiles de los huecos en móvil. Aquí se decide, con la portada real, si `CodigoLeible` paga los 39,4 KB de Lezer en la primera pantalla o pinta con las fichas del *lexer* de `rustc` (6.12.1) [medido en S4] | 7-11 | AP02, S4 | H0-H2 |
 | AP11 | Interfaces de T06 editable, T08, T09, T10 y T13 | 6-10 | AP09, AP10, TA03 | H2-v0.3 |
 | AP12 | La apertura (corta y completa) con imágenes, CSS 3D y movimiento reducido | 4-6 | AP04, A303, AU02 | H1a-H1 |
@@ -1059,7 +1059,7 @@ interfaz solo pinta lo que el núcleo decide.
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
 | CO01 | Guía de redacción de retos y plantillas (del temario, de la guía de autoría del motor y del canon) | 2-3 | FP3, S5 | H1a |
-| CO02 | Prólogo: escenas del andén, taquilla, 17 retos (K97 [usuario FP12]), `J00`, diálogos | 4-6 | CO01 | H1a |
+| CO02 | Prólogo: escenas del andén, taquilla, 17 retos (K97 [usuario FP12]), `J00`, diálogos. **Hecho**, sin publicar hasta que lo juegues (6.15, punto 23) | 4-6 | CO01 | H1a |
 | CO03 | **Un distrito:** plan del Jefe, de 25 a 70 retos con distractores y 3 pistas, de 2 a 12 guiones, caja del distrito (web y escritorio), diálogos, glosario y artículos nuevos. **× 15 distritos** (la parada 6 cuenta como uno con dos salas) | 8-14 por distrito; **120-210** en total | CO01 y las láminas del distrito | H1-v0.5 |
 | CO04 [canon] | `errores-rustc.toml`: las **47** fichas del Escribano con su traducción. Hay 4; `cargo xtask fichas faltan` dice qué falta para los retos que hay | 6-10 | CO01 | H1-v0.5 |
 | CO05 [canon] | Glosario: unos **120** términos | 3-5 | CO01 | Continuo |

@@ -1,0 +1,12 @@
+#:schema ../../esquema/distrito.schema.json
+# Parada 7 de la Línea 1 (canon c.1).
+#
+# Solo está apuntada: en el plano sale «Sin servicio todavía», y así las insignias que piden todas las
+# llaves o todos los distritos saben que aún falta.
+id = "07-la-jefatura"
+parada = 7
+nombre = "La Jefatura"
+publicado = false
+capitulos_temario = [8]
+desbloqueo = { tras = ["06-archivo-municipal"] }
+insignia = "ficha_bien_rellena"

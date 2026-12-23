@@ -115,6 +115,12 @@ pub(super) fn textos_del_guion(guion: &Guion) -> Vec<(String, &str)> {
 /// El guion por dentro: bien escrito, y con el resultado que saca el comprobador de juguete.
 fn validar_guion(leido: &LaminaLeida<Guion>, problemas: &mut Problemas) {
     let ruta = leido.ruta.as_str();
+    for (campo, texto) in textos_del_guion(&leido.lamina) {
+        if texto.contains("**") {
+            let mensaje = "las láminas no tienen negritas: `**` saldría tal cual";
+            problemas.error(ruta, campo, mensaje);
+        }
+    }
     let mal_escrito = memoria::validar(&leido.lamina);
     for problema in &mal_escrito {
         problemas.error(ruta, "", problema);

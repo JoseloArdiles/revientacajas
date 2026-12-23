@@ -29,6 +29,74 @@ patron = '`#\[(?:warn|deny)\((?P<l>[^)]+)\)\]`.* on by default'
 texto = "El Escribano revisa siempre esto. En su registro se llama `{l}`."
 
 # ---------------------------------------------------------------------------------------------
+# sintaxis: el código no está bien escrito. Es el primer filtro, y no lleva número
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "sintaxis"
+titulo = "El código no está bien escrito"
+articulo = "Error de escritura: no lleva número de artículo."
+libro = "1.2"
+
+[[error.mensajes]]
+patron = 'expected `;`, found `(?P<h>[^`]+)`'
+texto = "Se esperaba un `;` y aparece `{h}`."
+
+[[error.mensajes]]
+patron = 'expected identifier, found `(?P<h>[^`]+)`'
+texto = "Se esperaba un nombre y aparece `{h}`."
+
+[[error.mensajes]]
+patron = 'macro expansion ignores `(?P<h>[^`]+)` and any tokens following'
+texto = "Todo lo que va desde `{h}` se queda fuera."
+
+[[error.mensajes]]
+patron = 'missing `fn` for function definition'
+texto = "Falta `fn` para empezar una función."
+
+[[error.mensajes]]
+patron = 'unexpected closing delimiter: `(?P<h>[^`]+)`'
+texto = "Hay un `{h}` que no cierra nada."
+
+[[error.etiquetas]]
+patron = 'unexpected token'
+texto = "Aquí me he dado cuenta: esto ya no encaja."
+
+[[error.etiquetas]]
+patron = 'expected identifier'
+texto = "Aquí iba un nombre."
+
+[[error.etiquetas]]
+patron = 'unexpected closing delimiter'
+texto = "Esto cierra algo que nadie ha abierto."
+
+[[error.etiquetas]]
+patron = 'caused by the macro expansion here'
+texto = "Viene de esta orden."
+
+[[error.ayudas]]
+patron = 'the usage of `(?P<m>[^`]+)` is likely invalid in item context'
+texto = "`{m}` no puede ir suelto, fuera de una función."
+
+[[error.ayudas]]
+patron = 'add `;` here'
+texto = "Sugerencia: ponga aquí un `;`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'add `fn` here to parse `(?P<f>[^`]+)` as a function'
+texto = "Sugerencia: ponga `fn` delante de `{f}`."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Ve al sitio que señala la flecha `-->` y compara esa línea con otra parecida que funcione."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si la línea parece bien, mira el final de la anterior: muchas veces falta ahí un `;`, una comilla o una llave."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
 # E0308: un molde donde iba otro
 # ---------------------------------------------------------------------------------------------
 
@@ -183,6 +251,41 @@ texto = "Si es un valor nuevo, crea otra variable con `let`."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
+# E0423: se llama a algo que no es una función
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0423"
+titulo = "Llamas a una función que no existe con ese nombre"
+articulo = "Artículo E0423: lo que se llama aquí no es una función."
+libro = "1.2"
+
+[[error.mensajes]]
+patron = 'cannot find function `(?P<f>[^`]+)` in this scope'
+texto = "No encuentro ninguna función que se llame `{f}`."
+
+[[error.etiquetas]]
+patron = 'not found in this scope'
+texto = "Nadie se llama así por aquí."
+
+[[error.ayudas]]
+patron = 'a macro named `(?P<m>[^`]+)` exists in another namespace'
+texto = "Existe una macro con ese nombre: `{m}!`, con su exclamación."
+
+[[error.ayudas]]
+patron = 'use `!` to invoke the macro'
+texto = "Sugerencia: añada `!` para llamar a la macro."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Si querías la macro, ponle su `!`: `println!`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si querías una función tuya, revisa que el nombre esté escrito igual que donde la definiste."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
 # E0599: un método que no existe
 # ---------------------------------------------------------------------------------------------
 
@@ -206,4 +309,48 @@ coste = "Ninguno."
 
 [[error.arreglos]]
 texto = "Si el método es de un trait, tráelo con `use`."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0601: el programa no tiene puerta
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0601"
+titulo = "Al programa le falta su función `main`"
+articulo = "Artículo E0601: no hay función `main` por la que entrar."
+libro = "1.2"
+
+[[error.mensajes]]
+patron = '`main` function not found in crate `(?P<c>[^`]+)`'
+texto = "En el programa `{c}` no hay ninguna función `main`."
+
+[[error.etiquetas]]
+patron = 'consider adding a `main` function to `(?P<a>[^`]+)`'
+texto = "Añada una función `main` en `{a}`."
+
+[[error.arreglos]]
+texto = "Llama `main` a la función por la que empieza el programa."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si el programa ya tenía otras funciones, añade `fn main() { }` y llámalas desde ahí."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0765: un texto que no se cierra
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0765"
+titulo = "Un texto se ha quedado sin su comilla de cierre"
+articulo = "Artículo E0765: falta la comilla que cierra un texto."
+libro = "1.2"
+
+[[error.mensajes]]
+patron = 'unterminated double quote string'
+texto = "Este texto empieza y no termina."
+
+[[error.arreglos]]
+texto = "Pon la comilla que falta justo donde acaba el texto."
 coste = "Ninguno."

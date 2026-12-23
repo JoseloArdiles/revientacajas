@@ -1,0 +1,315 @@
+<script lang="ts">
+	// La mesa de trabajo de un reto (plan 4.6.1 y 4.13.3): la ventanilla de código, la respuesta y la puerta de
+	// la caja. Sirve igual dentro de una caja, en una escena o en el banco de pruebas.
+	//
+	// El sitio de cada cosa depende de cuánto código cabe, no del ancho de la ventana: con el texto más grande,
+	// el mismo monitor se comporta como una tableta. Por eso son `@container` y se miden en `rem`.
+	//
+	// En el documento van siempre en el mismo orden, que es el de lectura y el del tabulador: código, respuesta,
+	// mecanismo y resultado.
+	import { tick, type Snippet } from 'svelte';
+	import CodigoLeible, { type Marca } from '#lib/codigo/CodigoLeible.svelte';
+	import type { VistaPista, VistaReto } from '#lib/nucleo/motor.ts';
+	import Texto from '#lib/texto/Texto.svelte';
+	import Dial from './Dial.svelte';
+	import { conHuecos, idDeHueco } from './huecos.ts';
+	import { textoDe } from './orden.ts';
+	import Reto from './Reto.svelte';
+	import type { Borrador, Resuelto } from './tipos.ts';
+
+	interface Props {
+		reto: VistaReto;
+		borrador: Borrador;
+		resuelto?: Resuelto;
+		/** Las pistas abiertas. Los rayos X marcan líneas en el código. */
+		pistas?: VistaPista[];
+		/** Aún no se enseña con qué contestar: primero, la corazonada. */
+		corazonada?: boolean;
+		/** Entre el enunciado y las opciones: lo que ha dicho una pista. */
+		ayuda?: Snippet;
+		/** Debajo de las opciones: los botones. */
+		acciones?: Snippet;
+		/** Junto al dial: las ruedas de la caja. */
+		mecanismo?: Snippet;
+		resultado?: Snippet;
+	}
+
+	let {
+		reto,
+		borrador = $bindable(),
+		resuelto,
+		pistas = [],
+		corazonada = false,
+		ayuda,
+		acciones,
+		mecanismo,
+		resultado
+	}: Props = $props();
+
+	/** Con más líneas que estas, el código ocupa todo el alto y la respuesta pasa a su lado. */
+	const LINEAS_QUE_CABEN = 8;
+
+	let lineas = $state<number[]>([]);
+	/** Lo puesto en los huecos del código, si los tiene. */
+	let valores = $state.raw<Record<string, string>>({});
+	let huecoActivo = $state<string>();
+	let respuesta = $state<Reto>();
+	let enunciado = $state<HTMLElement>();
+	let zona = $state<HTMLElement>();
+
+	const conHueco = $derived(reto.cuerpo.tipo === 'Hueco' ? reto.cuerpo : undefined);
+	const codigo = $derived(
+		conHueco ? conHuecos(reto.fichas, conHueco.huecos) : textoDe(reto.fichas)
+	);
+	const huecos = $derived({
+		anchos: Object.fromEntries(conHueco?.huecos.map((h, i) => [idDeHueco(i), h.ancho]) ?? []),
+		conFichas: conHueco?.modo === 'Elegir',
+		resueltos:
+			resuelto &&
+			Object.fromEntries(
+				resuelto.explicacion.partes.map((p, i) => [idDeHueco(i), p.estado.startsWith('Bien')])
+			),
+		alEntrar: (id: string) => (huecoActivo = id)
+	});
+	const alto = $derived(codigo.split('\n').length > LINEAS_QUE_CABEN);
+
+	const seleccion = $derived(
+		borrador.pideLineas && !resuelto
+			? {
+					varias: borrador.pideLineas === 'varias',
+					elegidas: lineas,
+					alElegir: (nuevas: number[]) => (lineas = nuevas)
+				}
+			: undefined
+	);
+
+	const marcas = $derived.by((): Marca[] => {
+		if (!resuelto) {
+			const decisivas = new Set(pistas.flatMap((p) => p.lineas));
+			return [...decisivas].map((linea) => ({
+				linea,
+				clase: 'pista',
+				texto: 'línea que decide'
+			}));
+		}
+		return lasDelResultado(resuelto);
+	});
+
+	/** Una marca por línea: primero dónde está el problema, después lo que se señaló. */
+	function lasDelResultado({ explicacion }: Resuelto): Marca[] {
+		const { dictamen, soluciones } = explicacion;
+		const todas: Marca[] = [];
+		if (dictamen?.tipo === 'NoCompila') {
+			for (const { linea } of dictamen.errores) {
+				todas.push({ linea, clase: 'error', texto: 'aquí marca el error el Escribano' });
+			}
+		}
+		if (dictamen?.tipo === 'Panico') {
+			todas.push({ linea: dictamen.linea, clase: 'panico', texto: 'aquí se detuvo el programa' });
+		}
+		if (reto.cuerpo.tipo === 'Senalar') {
+			const buenas = soluciones.flatMap(({ respuesta: r }) => (r.tipo === 'Lineas' ? r.lineas : []));
+			for (const linea of buenas) todas.unshift({ linea, clase: 'buena', texto: 'la respuesta' });
+			for (const linea of lineas.filter((l) => !buenas.includes(l))) {
+				todas.unshift({ linea, clase: 'mala', texto: 'tu respuesta, que no era' });
+			}
+		} else if (lineas[0] !== undefined && !todas.some((m) => m.linea === lineas[0])) {
+			todas.push({ linea: lineas[0], clase: 'mala', texto: 'la línea que elegiste' });
+		}
+		return todas.filter((m, i) => todas.findIndex((otra) => otra.linea === m.linea) === i);
+	}
+
+	const resultadoDelDial = $derived.by(() => {
+		if (!resuelto?.respuesta) return undefined;
+		return resuelto.explicacion.veredicto.startsWith('Abierta') ? 'bien' : 'mal';
+	});
+
+	/** Con el teclado, al pasar de rueda se sigue por el enunciado. */
+	export function enfocarEnunciado() {
+		enunciado?.focus();
+	}
+
+	/** Falta algo por contestar: se va adonde hace falta. */
+	export async function enfocarLoQueFalta() {
+		await tick();
+		const vacio = [...(zona?.querySelectorAll<HTMLInputElement>('.codigo .hueco') ?? [])].find(
+			(hueco) => !hueco.value.trim()
+		);
+		const donde = borrador.pideLineas ? '.codigo [type="radio"], .codigo [type="checkbox"]' : '';
+		const campo =
+			vacio ||
+			(donde && zona?.querySelector<HTMLElement>(donde)) ||
+			zona?.querySelector<HTMLElement>('.respuesta :is(input, textarea, .mesa button)');
+		campo?.focus();
+	}
+</script>
+
+<div class="marco">
+	<div
+		bind:this={zona}
+		class={['mesa-de-trabajo', { alto, 'sin-codigo': !codigo, 'con-resultado': !!resultado }]}
+	>
+		{#if codigo}
+			<div class="codigo">
+				<CodigoLeible {codigo} {marcas} {seleccion} {huecos} bind:valores />
+			</div>
+		{/if}
+
+		<section class="respuesta" aria-labelledby="titulo-reto">
+			<h2 id="titulo-reto" bind:this={enunciado} tabindex="-1">{reto.titulo}</h2>
+			<div class="enunciado"><Texto texto={reto.enunciado} largo /></div>
+			{@render ayuda?.()}
+			{#if !corazonada}
+				<Reto
+					bind:this={respuesta}
+					cuerpo={reto.cuerpo}
+					{resuelto}
+					{lineas}
+					huecos={{
+						valores,
+						activo: huecoActivo,
+						poner: (id, texto) => (valores = { ...valores, [id]: texto })
+					}}
+					alCambiar={(nuevo) => (borrador = nuevo)}
+				/>
+			{/if}
+			{@render acciones?.()}
+		</section>
+
+		<div class="lado">
+			{#if borrador.dial || mecanismo}
+				<div class="mecanismo">
+					{#if borrador.dial}
+						<div class="dial">
+							<Dial
+								dial={borrador.dial}
+								resultado={resultadoDelDial}
+								alElegir={resuelto || corazonada ? undefined : (cual) => respuesta?.elegir(cual)}
+							/>
+						</div>
+					{/if}
+					{#if mecanismo}<div class="ruedas">{@render mecanismo()}</div>{/if}
+				</div>
+			{/if}
+			{#if resultado}<div class="resultado">{@render resultado()}</div>{/if}
+		</div>
+	</div>
+</div>
+
+<style>
+	.marco {
+		container-type: inline-size;
+	}
+	/* Móvil: una columna, todo seguido. */
+	.mesa-de-trabajo {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--esp-5);
+		align-items: start;
+	}
+	.lado {
+		display: contents;
+	}
+	h2 {
+		margin: 0;
+		font-size: 1.25rem;
+	}
+	.enunciado {
+		margin: var(--esp-2) 0 var(--esp-4);
+	}
+	.mecanismo {
+		display: flex;
+		align-items: center;
+		gap: var(--esp-5);
+	}
+	.dial {
+		flex: 0 1 11rem;
+		min-width: 8rem;
+	}
+	.ruedas {
+		flex: 1;
+		min-width: 0;
+	}
+
+	/* Tableta: el código arriba, a todo el ancho, y el dial al lado de la respuesta. */
+	@container (min-width: 44rem) {
+		.mesa-de-trabajo {
+			grid-template-columns: minmax(0, 1fr) 17rem;
+		}
+		.codigo,
+		.resultado,
+		.sin-codigo .respuesta,
+		.sin-codigo .mecanismo {
+			grid-column: 1 / -1;
+		}
+		.mecanismo {
+			flex-direction: column;
+			align-items: stretch;
+		}
+		.sin-codigo .mecanismo {
+			flex-direction: row;
+		}
+		.dial {
+			flex: none;
+		}
+	}
+
+	/* Escritorio: el código con sus 60 columnas y, a la derecha, la puerta de la caja. */
+	@container (min-width: 69rem) {
+		.mesa-de-trabajo {
+			grid-template-columns: minmax(0, 46rem) minmax(22.5rem, 40rem);
+			justify-content: center;
+		}
+		.codigo {
+			grid-column: 1;
+		}
+		.mesa-de-trabajo:not(.alto, .sin-codigo) {
+			grid-template-rows: auto 1fr;
+			.lado {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr);
+				grid-column: 2;
+				grid-row: 1 / span 2;
+				gap: var(--esp-5);
+			}
+			.dial {
+				width: min(100%, 20rem);
+				margin-inline: auto;
+			}
+		}
+		/* Con mucho código, la respuesta va a su lado y el dial se queda en pequeño encima. */
+		.alto {
+			grid-template-rows: auto auto 1fr;
+			.codigo {
+				grid-row: 1 / span 3;
+			}
+			.mecanismo {
+				grid-row: 1;
+			}
+			:is(.mecanismo, .respuesta, .resultado) {
+				grid-column: 2;
+			}
+		}
+		/* Con el resultado a la vista, lo que importa es leerlo: el mecanismo se encoge. */
+		.mesa-de-trabajo:is(.alto, .con-resultado) .mecanismo {
+			flex-direction: row;
+			align-items: center;
+		}
+		.mesa-de-trabajo:is(.alto, .con-resultado) .dial {
+			width: 9rem;
+			margin: 0;
+		}
+		/* Ordenar líneas no tiene código aparte: usa todo el ancho hasta que hay algo que explicar. */
+		.sin-codigo.con-resultado {
+			.respuesta {
+				grid-column: 1;
+			}
+			.lado {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr);
+				grid-column: 2;
+				gap: var(--esp-5);
+			}
+		}
+	}
+</style>

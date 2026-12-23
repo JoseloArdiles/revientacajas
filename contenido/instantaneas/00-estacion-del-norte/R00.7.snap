@@ -1,0 +1,25 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R00.7. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/00-estacion-del-norte/retos/R00.7-la-comilla-perdida.toml
+---
+{
+  "reto": "R00.7",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0765",
+          "mensaje": "unterminated double quote string",
+          "linea": 2,
+          "columna": 14,
+          "texto": "error[E0765]: unterminated double quote string\n --> src/main.rs:2:14\n  |\n2 |       println!(\"Abro la consigna);\n  |  ______________^\n3 | | }\n  | |__^"
+        }
+      ]
+    }
+  ]
+}

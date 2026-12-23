@@ -1,0 +1,57 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.15"
+tipo = "predecir_salida"
+titulo = "La cámara vacía"
+nivel = "N1"
+conceptos = ["C00.8", "C00.5"]
+estado = "borrador"
+enunciado = "Este programa compila. `panic!` detiene un programa que ya está en marcha. ¿Qué aparece en la pantalla?"
+codigo = '''
+fn main() {
+    println!("Entro en la cámara");
+    panic!("la caja está vacía");
+}
+'''
+libro = "1.2"
+explicacion = """
+El Escribano da su **Conforme**: el programa está bien escrito, así que empieza. La línea 2 imprime su frase,
+y en la 3 el programa se detiene de golpe. Eso es un [[panico|pánico]]: un error **al ejecutar**. Lo que ya
+estaba en la pantalla se queda, y llega la inspectora Montero con el mensaje.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿El fallo está en cómo está escrito el programa o pasa cuando ya está funcionando?" },
+    { herramienta = "rayos_x", texto = "Baja línea a línea. ¿Qué ha hecho ya el programa cuando llega a la 3?", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Si se va la luz a mitad de una canción, lo que ya ha sonado ha sonado." },
+]
+
+[verificacion]
+resultado = "panico"
+panico = { linea = 3, mensaje = "la caja está vacía" }
+salida = '''
+Entro en la cámara
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+Entro en la cámara
+la caja está vacía
+'''
+malentendido = "panic-es-otro-println"
+feedback = "Se escriben casi igual, y por eso se confunden. Pero `panic!` no imprime y sigue: detiene el programa, y su mensaje lo trae la inspectora."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Entro en la cámara
+'''
+malentendido = "si-compila-no-falla"
+feedback = "La frase es esa, pero el programa no termina bien: en la línea 3 se detiene con un error. Que compile no quiere decir que nada pueda fallar después."
+
+[porque]
+razones = [
+    { texto = "`panic!` detiene el programa cuando ya está en marcha", correcta = true },
+    { texto = "`panic!` es otra forma de imprimir una frase", malentendido = "panic-es-otro-println" },
+    { texto = "Si compila, el programa siempre llega hasta el final", malentendido = "si-compila-no-falla" },
+]

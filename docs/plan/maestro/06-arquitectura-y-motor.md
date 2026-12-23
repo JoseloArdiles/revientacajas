@@ -738,7 +738,7 @@ sequenceDiagram
   D->>D: PilotoEncendido → piloto que late + anuncio
   D->>D: ExplicacionLista → panel del resultado (siempre)
   D->>D: InsigniaConseguida → la insignia se clava + sonido + anuncio
-  E->>P: guardar(motor.exportar()), agrupando escrituras 500 ms
+  E->>P: guardar(motor.exportar()), una escritura cada 500 ms como mucho
 ```
 
 Tres principios:
@@ -6820,3 +6820,13 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 22. En T02 de nivel 2, después de marcar la casilla del pánico, el diseño pide elegir también su mensaje
     (5.6). El núcleo ya corrige la casilla, pero el contenido todavía no tiene dónde poner los mensajes
     equivocados. Va con la pantalla de T02 (AP08).
+
+**Lo que dejó abierto el prólogo jugable (CO02):**
+
+23. **Publicarlo.** Está marcado como `publicado = false`: se juega en el servidor de desarrollo, y la web
+    publicada todavía no lo ofrece. El estado `revisado` pide que alguien lo haya jugado, y eso es tu
+    primera sesión (7.4.1, criterio 1).
+24. **El sonido.** El motor está hecho (AU01), pero faltan los seis efectos, así que se juega en silencio.
+25. **Los términos del glosario** salen como texto corriente: el Cuaderno que los explica es AP13.
+26. **Pantallas que faltan alrededor:** el expediente (P02), el estuche, los ajustes completos (P15), el
+    Cuaderno (P24) y el repaso del día. El prólogo no las necesita para terminarse.

@@ -1,0 +1,257 @@
+<script lang="ts">
+	// Una escena de diálogo (P04, plan 4.4.4): frases cortas, se avanza a mano y siempre se puede saltar. Va por
+	// encima de la pantalla en la que se está, en un `<dialog>`: el foco no se sale de ella y Escape la salta.
+	//
+	// ARTE PROVISIONAL (H1a, «caja gris»): el fondo será el render de cada sitio.
+	import { onMount } from 'svelte';
+	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
+	import { PERSONAJES } from '#lib/interfaz/personajes.ts';
+	import { juego } from '#lib/estado/juego.svelte.ts';
+	import type { Escena } from '#lib/nucleo/motor.ts';
+	import Texto from '#lib/texto/Texto.svelte';
+	import { pasosDe, type Tono } from './escena.ts';
+
+	interface Props {
+		escena: Escena;
+		/** Vista o saltada: es lo mismo. */
+		alTerminar: () => void;
+	}
+
+	let { escena, alTerminar }: Props = $props();
+
+	const id = $props.id();
+	let dialogo: HTMLDialogElement;
+	let cual = $state(0);
+	let tono = $state<Tono>();
+	let falta = $state(false);
+	/** Los pasos en los que se ha mirado de cerca. */
+	let mirado = $state(false);
+
+	const pasos = $derived(pasosDe(escena, tono));
+	const paso = $derived(pasos[cual]);
+	const ultimo = $derived(cual >= pasos.length - 1);
+	const dichos = $derived(pasos.slice(0, cual));
+
+	onMount(() => dialogo.showModal());
+
+	function siguiente() {
+		if (paso?.bloque.tipo === 'Eleccion' && !tono) {
+			falta = true;
+			return;
+		}
+		falta = false;
+		mirado = false;
+		if (ultimo) alTerminar();
+		else cual += 1;
+	}
+
+	function mirar(pista: number) {
+		mirado = true;
+		void juego
+			.jugar({ tipo: 'RegistrarExploracion', exploracion: { tipo: 'PistaDelGiro', numero: pista } })
+			.catch(console.error);
+	}
+</script>
+
+<!-- Escape salta la escena, como el botón. -->
+<dialog
+	bind:this={dialogo}
+	aria-labelledby={id}
+	oncancel={(e) => {
+		e.preventDefault();
+		alTerminar();
+	}}
+>
+	<div class="escena">
+		<h2 {id} class="solo-lector">{escena.titulo}</h2>
+		<!-- Aquí va el fondo del sitio. -->
+		<div class="fondo" aria-hidden="true"></div>
+
+		<div class="papel">
+			<!-- La frase entera, de una vez: se lee sola al cambiar, y el foco se queda en «Siguiente». -->
+			<div class="frase" aria-live="polite" aria-atomic="true">
+				{#if paso?.bloque.tipo === 'Dialogo'}
+					<Bocadillo quien={paso.bloque.quien} texto={paso.bloque.texto} />
+				{:else if paso?.bloque.tipo === 'Acotacion'}
+					<p class="acotacion"><Texto texto={paso.bloque.texto} /></p>
+				{/if}
+				{#if mirado && paso?.detalle}
+					<p class="acotacion detalle"><Texto texto={paso.detalle.texto} /></p>
+				{/if}
+			</div>
+
+			{#if paso?.bloque.tipo === 'Eleccion'}
+				<fieldset>
+					<legend>¿Qué contestas?</legend>
+					{#each paso.bloque.respuestas as respuesta (respuesta.tono)}
+						<label>
+							<input type="radio" name="{id}-tono" value={respuesta.tono} bind:group={tono} />
+							<span class="bola" aria-hidden="true"></span>
+							<span><Texto texto={respuesta.texto} /></span>
+						</label>
+					{/each}
+					<p class="falta" role="alert">{falta && !tono ? 'Elige una respuesta para seguir.' : ''}</p>
+				</fieldset>
+			{/if}
+
+			<div class="mandos">
+				<!-- svelte-ignore a11y_autofocus -->
+				<button autofocus class="boton boton--principal" onclick={siguiente}>
+					{paso?.bloque.tipo === 'Eleccion' ? 'Contestar' : ultimo ? 'Terminar' : 'Siguiente'}
+				</button>
+				{#if paso?.detalle && !mirado}
+					{@const { pista } = paso.detalle}
+					<button class="boton boton--secundario" onclick={() => mirar(pista)}>Mirar de cerca</button>
+				{/if}
+				<button class="boton boton--texto" onclick={alTerminar}>Saltar la escena</button>
+				<span class="cuenta">{cual + 1} de {pasos.length}</span>
+			</div>
+
+			{#if dichos.length > 0}
+				<details>
+					<summary>Ver lo que se ha dicho</summary>
+					<ul>
+						{#each dichos as { bloque }, i (i)}
+							<li>
+								{#if bloque.tipo === 'Dialogo'}
+									<strong>{PERSONAJES[bloque.quien].nombre}:</strong>
+									<Texto texto={bloque.texto} />
+								{:else if bloque.tipo === 'Acotacion'}
+									<em><Texto texto={bloque.texto} /></em>
+								{:else}
+									<strong>{juego.vista?.perfil.alias ?? 'Tú'}:</strong>
+									<Texto texto={bloque.respuestas.find((r) => r.tono === tono)?.texto ?? ''} />
+								{/if}
+							</li>
+						{/each}
+					</ul>
+				</details>
+			{/if}
+		</div>
+	</div>
+</dialog>
+
+<style>
+	dialog {
+		width: 100vw;
+		max-width: none;
+		height: 100dvh;
+		max-height: none;
+		padding: 0;
+		border: 0;
+		background: var(--esmalte);
+		color: var(--texto);
+	}
+	.escena {
+		display: grid;
+		grid-template-rows: minmax(8rem, 1fr) auto;
+		min-height: 100%;
+	}
+	.fondo {
+		background:
+			radial-gradient(ellipse 30% 60% at 50% 0, var(--luz-sodio), transparent 70%),
+			linear-gradient(180deg, var(--pizarra), var(--esmalte));
+		opacity: 0.35;
+	}
+	.papel {
+		display: grid;
+		gap: var(--esp-4);
+		width: min(52rem, 100%);
+		min-height: 20rem;
+		align-content: start;
+		margin-inline: auto;
+		padding: var(--esp-5) var(--esp-5) var(--esp-6);
+	}
+	.acotacion {
+		margin: 0;
+		font-style: italic;
+	}
+	.detalle {
+		margin-top: var(--esp-3);
+		padding-left: var(--esp-4);
+		border-left: 3px solid var(--laton);
+	}
+	fieldset {
+		display: grid;
+		gap: var(--esp-2);
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+	legend {
+		margin-bottom: var(--esp-2);
+		padding: 0;
+		font-family: var(--fuente-titulos);
+		font-weight: 600;
+	}
+	label {
+		position: relative;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		gap: var(--esp-3);
+		min-height: 48px;
+		padding: var(--esp-2) var(--esp-4);
+		border-radius: var(--radio-campo);
+		background: var(--esmalte-alto);
+		cursor: pointer;
+	}
+	label input {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		opacity: 0;
+		cursor: inherit;
+	}
+	.bola {
+		width: 16px;
+		height: 16px;
+		border-radius: 50%;
+		box-shadow: inset 0 0 0 2px var(--borde);
+	}
+	label:has(input:checked) {
+		box-shadow: inset 0 0 0 2px var(--laton);
+	}
+	label:has(input:checked) .bola {
+		box-shadow: inset 0 0 0 2px var(--laton);
+		background: radial-gradient(var(--laton) 0 4px, transparent 4.5px);
+	}
+	label:has(input:focus-visible) {
+		outline: var(--foco-anillo);
+		outline-offset: var(--foco-separacion);
+	}
+	.falta {
+		margin: 0;
+		color: var(--error);
+		font-weight: 600;
+	}
+	.mandos {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--esp-2) var(--esp-3);
+	}
+	.cuenta {
+		margin-left: auto;
+		color: var(--texto-tenue);
+	}
+	summary {
+		min-height: var(--zona-pulsable);
+		align-content: center;
+		cursor: pointer;
+	}
+	ul {
+		display: grid;
+		gap: var(--esp-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	@media (max-width: 599px) {
+		.papel {
+			padding: var(--esp-4) var(--esp-3);
+		}
+	}
+</style>

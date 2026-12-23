@@ -1,0 +1,12 @@
+#:schema ../../esquema/distrito.schema.json
+# Parada 15 de la Línea 1 (canon c.1).
+#
+# Solo está apuntada: en el plano sale «Sin servicio todavía», y así las insignias que piden todas las
+# llaves o todos los distritos saben que aún falta.
+id = "15-la-conservera"
+parada = 15
+nombre = "La Conservera del Muelle"
+publicado = false
+capitulos_temario = [16]
+desbloqueo = { tras = ["14-la-maqueta"] }
+insignia = "la_cinta_arranca"

@@ -1,0 +1,62 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.16"
+tipo = "opcion_multiple"
+titulo = "¿El Escribano o la inspectora?"
+nivel = "N1"
+conceptos = ["C00.8", "C00.3"]
+estado = "borrador"
+enunciado = "Este programa compila, se detiene en la línea 3 y entonces llega la inspectora Montero. ¿En qué otro caso llegaría ella?"
+codigo = '''
+fn main() {
+    println!("Abro el cajón");
+    panic!("no queda nada dentro");
+}
+'''
+libro = "1.2"
+explicacion = """
+El Escribano avisa **antes** de ejecutar: si algo está mal escrito, el programa ni siquiera llega a existir.
+La inspectora llega **después**: el programa compiló, se puso en marcha y se detuvo a la mitad. Uno es un
+error al [[compilar]]; el otro, un error al [[ejecutar]].
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuál de los dos necesita que el programa ya esté funcionando?" },
+    { herramienta = "rayos_x", texto = "En cada opción, pregúntate si ha llegado a verse algo en la pantalla." },
+    { herramienta = "chuleta", texto = "Que falte una comilla se ve leyendo. Que la caja esté vacía solo se sabe al abrirla." },
+]
+
+[verificacion]
+resultado = "panico"
+panico = { linea = 3, mensaje = "no queda nada dentro" }
+salida = '''
+Abro el cajón
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "El programa imprime dos frases y se detiene de golpe"
+correcta = true
+al_acertar = "Eso es: ya estaba en marcha. Ella llega después."
+
+[[opcion_multiple.opciones]]
+texto = "Falta un `;` entre dos instrucciones"
+malentendido = "todo-lo-para-la-inspectora"
+feedback = "Eso se ve leyendo el código, sin ponerlo en marcha: lo para el Escribano. El programa no llega a existir."
+
+[[opcion_multiple.opciones]]
+texto = "La función `main` tiene otro nombre"
+malentendido = "todo-lo-para-la-inspectora"
+feedback = "Sin puerta de entrada no hay programa que ejecutar. Lo dice el Escribano, con su artículo E0601."
+
+[[opcion_multiple.opciones]]
+texto = "El programa imprime todas sus frases y termina"
+malentendido = "terminar-es-fallar"
+feedback = "Que un programa se acabe no es un fallo: ha hecho todo lo que tenía que hacer. La inspectora solo viene si se detiene a la mitad."
+
+[porque]
+razones = [
+    { texto = "Ese programa sí compiló: el fallo apareció al ejecutarlo", correcta = true },
+    { texto = "Los programas que imprimen algo siempre acaban fallando", malentendido = "terminar-es-fallar" },
+    { texto = "El Escribano estaba mirando a otro lado", malentendido = "todo-lo-para-la-inspectora" },
+]

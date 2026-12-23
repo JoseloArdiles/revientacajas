@@ -151,7 +151,7 @@ fn validar_distrito(
         );
     }
     let faltan: Vec<&str> = suyos.difference(&citados).copied().collect();
-    if !faltan.is_empty() || suyos.is_empty() {
+    if (!faltan.is_empty() || suyos.is_empty()) && !distrito.solo_apuntado() {
         let mensaje = if suyos.is_empty() {
             "conceptos.toml no tiene ninguno de este distrito".into()
         } else {

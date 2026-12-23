@@ -1,0 +1,55 @@
+// Los iconos «grabados en latón» (dirección creativa §4.6), los mismos de las maquetas: rejilla de 24 px y
+// trazo de 1,75 del color del texto. Son solo dibujo: lo que significan lo dice siempre una palabra al lado.
+//
+// Los cuatro de estado tienen forma propia, para que nada dependa solo del color: círculo con ✓ (éxito),
+// octógono con ✕ (error), triángulo con ! (aviso) y cuadrado con i (información).
+
+export const ICONOS = {
+	luna: '<path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z"/>',
+	sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.8M12 18.7v2.8M2.5 12h2.8M18.7 12h2.8M5.3 5.3l2 2M16.7 16.7l2 2M5.3 18.7l2-2M16.7 7.3l2-2"/>',
+	automatico: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor"/>',
+	engranaje: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+	cuaderno: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 3v18M12 8h4M12 11.5h4"/>',
+	plano: '<path d="M3 6.2 9 4l6 2.2L21 4v13.8L15 20l-6-2.2L3 20Z"/><path d="M9 4v13.8M15 6.2V20"/>',
+	llave: '<circle cx="7" cy="12" r="3.6"/><path d="M10.6 12H21M17.2 12v3.6M20 12v2.6"/>',
+	ojo: '<path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/>',
+	candado: '<rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5v-3a4 4 0 0 1 8 0v3M12 14.5v2.6"/>',
+	abierto: '<rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5v-3a4 4 0 0 1 7.6-1.8M12 14.5v2.6"/>',
+	exito: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8 5.4-5.8"/>',
+	error: '<path d="M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3Z"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/>',
+	aviso: '<path d="M12 3.5 21.5 20h-19Z"/><path d="M12 9.8v4.6M12 16.4v1.6"/>',
+	info: '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 10.8v6M12 7.2v1.6"/>',
+	manivela: '<circle cx="6.5" cy="17.5" r="2.6"/><path d="M8.4 15.6 16.6 7.4"/><path d="M16.6 7.4 19.8 4.2" stroke-width="3.4" stroke-linecap="round"/>',
+	atras: '<path d="M14.5 6 8.5 12l6 6"/>',
+	adelante: '<path d="M9.5 6l6 6-6 6"/>',
+	principio: '<path d="M16.5 6l-6 6 6 6M7.5 6v12"/>',
+	final: '<path d="M7.5 6l6 6-6 6M16.5 6v12"/>',
+	altavoz: '<path d="M4 9.5h4l5-4v13l-5-4H4Z"/><path d="M16.5 9a4.2 4.2 0 0 1 0 6M19 6.5a7.8 7.8 0 0 1 0 11"/>',
+	casa: '<path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
+	tranvia: '<rect x="5" y="6" width="14" height="11" rx="2"/><path d="M5 11.5h14M9 17l-2 3.5M15 17l2 3.5M12 3v3M9 3h6"/>',
+	libro: '<path d="M12 6.6C10 5 7 4.6 3.5 5v13c3.5-.4 6.5.1 8.5 1.6 2-1.5 5-2 8.5-1.6V5C17 4.6 14 5 12 6.6Z"/><path d="M12 6.6v13"/>',
+	estetoscopio: '<path d="M6 3v5a4 4 0 0 0 8 0V3M10 12v3a4 4 0 0 0 8 0v-2.2"/><circle cx="18" cy="10.6" r="2.1"/>',
+	exportar: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>',
+	importar: '<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 19.5h14"/>',
+	papelera: '<path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/>',
+	insignia: '<circle cx="12" cy="9" r="5.6"/><path d="M8.6 13.4 7 21l5-2.6 5 2.6-1.6-7.6"/>',
+	llavero: '<circle cx="8.5" cy="8.5" r="4.5"/><path d="M11.7 11.7l7 7M16.2 16.2l-1.9 1.9M18.7 18.7l-1.9 1.9"/>',
+	reloj: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+	campana: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15ZM10 20.5h4"/>',
+	ondas: '<path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/>',
+	contraste: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor"/>',
+	dial: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 3.5V6M20.5 12H18M12 20.5V18M3.5 12H6"/>',
+	archivo: '<rect x="3.5" y="4" width="17" height="5" rx="1"/><path d="M5 9v10.5h14V9M10 13h4"/>',
+	lapiz: '<path d="M4 20l1-4.6L15.6 4.8a2.1 2.1 0 0 1 3 3L8 18.4Z"/><path d="M13.6 6.8l3 3"/>',
+	lupa: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>',
+	texto: '<path d="M3.5 19 8 5h1.2l4.5 14M5.2 14h6.6M15 19v-6.2a2.6 2.6 0 0 1 5.2 0V19M15 15.6h5.2"/>',
+	moneda: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.4"/><path d="M12 9.6v4.8"/>',
+	gancho: '<path d="M12 3v6a3.5 3.5 0 1 1-3.5 3.5"/><circle cx="12" cy="3" r="1"/>',
+	pausa: '<circle cx="12" cy="12" r="8.5"/><path d="M9.8 8.5v7M14.2 8.5v7"/>',
+	subir: '<path d="M6 14.5 12 8.5l6 6"/>',
+	bajar: '<path d="M6 9.5l6 6 6-6"/>',
+	quitar: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+	linterna: '<path d="M9.5 9.5h5l1.5 3v7.5H8v-7.5ZM8 15h8M12 6.5v-3M7.5 7.3 5.6 5.2M16.5 7.3l1.9-2.1"/>'
+} as const;
+
+export type NombreIcono = keyof typeof ICONOS;

@@ -12,16 +12,12 @@ import { expect, invocar, ORIGEN, pedir, powershell, test } from './app.ts';
 
 const LIBRO = 'https://book.rustlang-es.org/';
 
-/** El título del reto de la portada: si se ve, el núcleo está cargado y ha pintado un reto. */
-const tituloDelReto = (pagina: Page) => pagina.getByRole('heading', { level: 2 });
+/** El botón de la portada sin partidas: si se ve, el núcleo está cargado. */
+const empezar = (pagina: Page) => pagina.getByRole('link', { name: 'Empezar el golpe' });
 
-test('arranca: la ventana carga, el núcleo está listo y se ve el primer reto', async ({ app }) => {
+test('arranca: la ventana carga, el núcleo está listo y se puede empezar', async ({ app }) => {
 	const { pagina } = app;
-	await expect(tituloDelReto(pagina)).toHaveText('Dos pases de obra sobre el mismo plano', {
-		timeout: 30_000
-	});
-	// La portada sabe que está en el escritorio (`__TAURI_INTERNALS__`) y muestra el núcleo.
-	await expect(pagina.locator('header .placa')).toContainText(/núcleo \d+\.\d+\.\d+ · escritorio/);
+	await expect(empezar(pagina)).toBeVisible({ timeout: 30_000 });
 	// La marca que pone la portada cuando el núcleo está listo...
 	expect(await pagina.evaluate(() => performance.getEntriesByName('nucleo-listo').length)).toBe(1);
 	// ... y el aviso que llega al backend por IPC (`nucleo_listo`), con lo que tardó.
@@ -29,29 +25,28 @@ test('arranca: la ventana carga, el núcleo está listo y se ve el primer reto',
 	console.log(app.salida().match(/nucleo_listo: .*/)?.[0]);
 });
 
-test('carga una partida: el estado inicial, responde un reto y pasa a la rueda siguiente', async ({
-	app
-}) => {
-	// La portada de los spikes empieza siempre de cero: la partida que se carga es la inicial del
-	// núcleo. Guardar y volver a abrir se prueba más abajo.
-	const { pagina } = app;
-	await expect(pagina.getByText(/Rueda 1 de 2 · alineadas: 0/)).toBeVisible({ timeout: 30_000 });
+test('empieza una partida, y al volver a abrir la app se puede seguir', async ({ app }) => {
+	await empezar(app.pagina).click({ timeout: 30_000 });
+	await app.pagina.getByLabel('¿Cómo te llaman').fill('Reme');
+	await app.pagina.getByRole('button', { name: 'Subir al tren' }).click();
+	// Lo que haya después depende de si el prólogo va en esta versión: con el contenido publicado, la escena.
+	await expect(app.pagina).toHaveURL(/\/distrito\/0/);
+	const alias = async () =>
+		(await pedir<EnLista[]>(app.pagina, 'lista_de_partidas')).map((p) => p.resumen?.perfil.alias);
+	await expect.poll(alias).toEqual(['Reme']);
 
-	await pagina.getByRole('radio', { name: 'No compila' }).check();
-	await pagina.getByRole('radio', { name: 'Hay dos pases de obra' }).check();
-	await pagina.getByRole('button', { name: 'Probar combinación' }).click();
-	const veredicto = pagina.getByRole('status');
-	await expect(veredicto).toContainText('¡Clac! Rueda alineada');
-	await expect(veredicto).toContainText('E0499');
-
-	await pagina.getByRole('button', { name: 'Siguiente rueda' }).click();
-	await expect(pagina.getByText(/Rueda 2 de 2 · alineadas: 1/)).toBeVisible();
-	await expect(tituloDelReto(pagina)).toHaveText('Muchos pases de visita a la vez');
+	await app.reabrir();
+	await expect(app.pagina.getByRole('link', { name: 'Seguir el golpe' })).toBeVisible({
+		timeout: 30_000
+	});
+	// El taller solo se ofrece aquí: la portada sabe que está en el escritorio (`__TAURI_INTERNALS__`).
+	await expect(app.pagina.getByRole('link', { name: 'Taller' })).toBeVisible();
 });
 
 test('abre el taller y compila «hola» con el rustc del equipo', async ({ app }) => {
 	const { pagina } = app;
-	await pagina.getByRole('link', { name: 'Ir al taller' }).click();
+	await expect(empezar(pagina)).toBeVisible({ timeout: 30_000 });
+	await pagina.evaluate(() => location.assign('/taller'));
 	await expect(pagina.getByRole('heading', { name: 'El taller' })).toBeVisible();
 	// La ruta cambia dentro de la app (SvelteKit), sin salir del origen.
 	expect(new URL(pagina.url()).origin).toBe(ORIGEN);
@@ -74,8 +69,8 @@ test('abre el taller y compila «hola» con el rustc del equipo', async ({ app }
 test('una partida sigue donde estaba aunque la app se corte de golpe, y se puede borrar y recuperar', async ({
 	app
 }) => {
-	// Se juega aquí, con el mismo núcleo que lleva la app, y con un índice que solo tiene la taquilla: el
-	// contenido todavía no trae ninguna caja, y las pantallas de las partidas aún no existen.
+	// Se juega aquí, con el mismo núcleo que lleva la app, y con un índice que solo tiene la taquilla: así no
+	// depende de qué distritos estén publicados.
 	const wasm = new URL('../../src/lib/nucleo/generado/nucleo_bg.wasm', import.meta.url);
 	initSync({ module: readFileSync(wasm) });
 	const caja = '00-estacion-del-norte/taquilla';
@@ -117,7 +112,7 @@ test('una partida sigue donde estaba aunque la app se corte de golpe, y se puede
 });
 
 test('una etapa del juego de terminal se cambia, se guarda y pasa sus pruebas', async ({ app }) => {
-	await expect(tituloDelReto(app.pagina)).toBeVisible({ timeout: 30_000 });
+	await expect(empezar(app.pagina)).toBeVisible({ timeout: 30_000 });
 	const etapas = await pedir<{ id: string; con_pruebas: boolean }[]>(app.pagina, 'etapas_del_taller');
 	const etapa = etapas.find((e) => e.con_pruebas)!.id;
 	const codigo = `// A medias.\n${await pedir<string>(app.pagina, 'copia_de_etapa', { etapa })}`;
@@ -125,7 +120,7 @@ test('una etapa del juego de terminal se cambia, se guarda y pasa sus pruebas', 
 	await pedir(app.pagina, 'guardar_trabajo', { trabajo: etapa, archivos });
 
 	await app.reabrir();
-	await expect(tituloDelReto(app.pagina)).toBeVisible({ timeout: 30_000 });
+	await expect(empezar(app.pagina)).toBeVisible({ timeout: 30_000 });
 	expect(await pedir(app.pagina, 'leer_trabajo', { trabajo: etapa })).toEqual(archivos);
 
 	type Informe = { propias: { resultado: { tipo: string } }[]; informe: object };
@@ -171,24 +166,24 @@ test('el enlace del Libro se pide a opener y la ventana del juego no cambia de d
 	app
 }) => {
 	const { pagina } = app;
-	await expect(tituloDelReto(pagina)).toBeVisible({ timeout: 30_000 });
+	await expect(empezar(pagina)).toBeVisible({ timeout: 30_000 });
 	const pedidas = await interceptarOpener(pagina);
 	const antes = pagina.url();
 
 	await pagina.getByRole('link', { name: 'El Libro' }).click();
 	await expect.poll(() => pedidas).toEqual([LIBRO]);
 
-	// Un rato después, la ventana sigue en la portada y con el reto a la vista.
+	// Un rato después, la ventana sigue en la portada.
 	await pagina.waitForTimeout(1_000);
 	expect(pagina.url()).toBe(antes);
-	await expect(tituloDelReto(pagina)).toBeVisible();
+	await expect(empezar(pagina)).toBeVisible();
 });
 
 test('on_navigation: la ventana no sale del origen de la app aunque se salte la interfaz', async ({
 	app
 }) => {
 	const { pagina } = app;
-	await expect(tituloDelReto(pagina)).toBeVisible({ timeout: 30_000 });
+	await expect(empezar(pagina)).toBeVisible({ timeout: 30_000 });
 	const antes = pagina.url();
 	const paginasAntes = pagina.context().pages().length;
 
@@ -203,14 +198,14 @@ test('on_navigation: la ventana no sale del origen de la app aunque se salte la 
 
 	expect(pagina.url()).toBe(antes);
 	expect(pagina.context().pages().length).toBe(paginasAntes);
-	await expect(tituloDelReto(pagina)).toBeVisible();
+	await expect(empezar(pagina)).toBeVisible();
 	await expect.poll(app.salida).toContain('navegación bloqueada: https://example.com/');
 	await expect.poll(app.salida).toContain('ventana nueva bloqueada: https://example.com/otra');
 });
 
 test('el permiso de opener solo deja abrir las direcciones de 6.10.3', async ({ app }) => {
 	const { pagina } = app;
-	await expect(tituloDelReto(pagina)).toBeVisible({ timeout: 30_000 });
+	await expect(empezar(pagina)).toBeVisible({ timeout: 30_000 });
 	// Ninguna de estas debe abrirse: el backend las rechaza antes de llamar al sistema.
 	for (const [url, con] of [
 		['https://example.com/', undefined],
@@ -246,7 +241,7 @@ test.describe('efectos en el sistema', () => {
 
 	test('el navegador del sistema abre el Libro', async ({ app }) => {
 		const { pagina } = app;
-		await expect(tituloDelReto(pagina)).toBeVisible({ timeout: 30_000 });
+		await expect(empezar(pagina)).toBeVisible({ timeout: 30_000 });
 		const antes = pagina.url();
 
 		// Sin interceptar: si el permiso o Windows (ShellExecute) fallan, la llamada se rechaza.
@@ -265,7 +260,7 @@ test.describe('efectos en el sistema', () => {
 
 	test('U17: el aviso de prueba llega a Windows', async ({ app }) => {
 		const { pagina } = app;
-		await expect(tituloDelReto(pagina)).toBeVisible({ timeout: 30_000 });
+		await expect(empezar(pagina)).toBeVisible({ timeout: 30_000 });
 		const resultado = await invocar(pagina, 'probar_recordatorio', {});
 		test.skip(/not found/i.test(resultado), 'compilada sin la feature recordatorio');
 		expect(resultado).toBe('bien');

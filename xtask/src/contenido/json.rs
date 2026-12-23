@@ -55,7 +55,7 @@ pub enum Perfil {
 
 impl Perfil {
     pub(super) fn trae_distrito(self, distrito: &leer::Distrito) -> bool {
-        self == Perfil::Desarrollo || distrito.fuente.publicado
+        distrito.fuente.publicado || (self == Perfil::Desarrollo && !distrito.solo_apuntado())
     }
 
     pub(super) fn trae_reto(self, reto: &RetoLeido) -> bool {
@@ -177,7 +177,8 @@ pub fn generar(
             id: f.id.clone(),
             parada: f.parada,
             nombre: f.nombre.clone(),
-            publicado,
+            // En desarrollo se cargan también los que están a medias, pero sin cajas no hay adónde ir.
+            publicado: f.publicado || (publicado && !cajas(distrito).is_empty()),
             pestillo: f.pestillo.clone(),
             insignia: f.insignia.clone(),
             tras: f

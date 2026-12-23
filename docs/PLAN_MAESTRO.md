@@ -3452,13 +3452,19 @@ siendo 148) [usuario FP13]:
 
 - **a)** R00.2 pide leer la línea `help:` (C00.9), que se explica en la escena 0.5; por eso va en la
   **segunda hucha**, después de esa escena.
-- **b)** C00.8 no tiene todavía reto propio en el prólogo. El agente de temario elige entre un reto
-  con `panic!` explícito, solo para leerlo, o dejar C00.8 en «clasificar situaciones» (tarea
-  pendiente; lo mismo vale para el paso 5 de la lámina L00).
+- **b)** C00.8 se practica con dos retos que llevan un `panic!` escrito a la vista (R00.15 y R00.16).
+  Es solo para leerlo: nadie tiene que escribirlo, y el enunciado dice qué hace. El paso 5 de la lámina
+  L00 usa lo mismo [CO02].
 - **c)** Las dos huchas tienen 8 ranuras para 9 llaves: C00.2 es **concepto secundario** de C00.3, y
   un acierto sube también las llaves secundarias del reto. Un fallo, o «No lo sé todavía», no las baja
   de caja: adelanta su repaso a mañana [usuario rev. 1.4, K130].
 - **Objetivo de C00.7:** «Señala dónde falta un `;` en una ficha real».
+
+Y así quedó repartido al construirlo [CO02]: R00.2 tiene C00.9 como llave principal; R00.4 y R00.11
+van en la primera hucha, que es la que practica `main` (C00.4); R00.6 es de nivel 2. `J00` tiene
+tres ruedas, una por paso, y las dos últimas necesitan retos que solo existen para ella: R00.18 (ordenar la
+ficha de ingreso) y R00.19 (teclear el cartel). Por eso la carpeta del prólogo tiene 19 retos, y no 17:
+los 17 de K97 siguen siendo los mismos, y esos dos no ocupan ninguna ranura de las huchas.
 
 **Escenas del prólogo.**
 
@@ -3471,6 +3477,11 @@ siendo 148) [usuario FP13]:
 | 0.5 | Cuando el Escribano dice no | Error al compilar frente a error al ejecutar; cómo es una ficha | R00.2 a R00.4; clasificar situaciones |
 | 0.6 | Una caja con nombre | Avance: `let botin = 10;` y `{botin}` dentro de `println!` | Predecir qué imprime `println!("Llevo {botin} monedas");` |
 | 0.7 | Leer antes de escribir | La estrategia de lectura en 5 pasos | «Modo dedo»: mueves un marcador línea a línea y dices qué pasa |
+
+En el primer prólogo jugable, dos de estas escenas se cuentan sin su juego propio: la 0.1 muestra las
+tarjetas y la trampa en el diálogo, y la 0.7 enseña los cinco pasos en una lista. Ordenar tarjetas en
+lenguaje natural y mover el marcador necesitan una pieza que ningún reto usa todavía; se deciden después
+de tu primera sesión de juego, si se echan en falta [CO02].
 
 **La estrategia de lectura** que se enseña aquí y se repite en todo el juego: 1) busca `fn main`,
 que es donde empieza todo; 2) lee **una línea cada vez**, de arriba abajo; 3) di (o piensa) qué hace
@@ -8964,7 +8975,7 @@ y [la maqueta de Ajustes](plan/secciones/maquetas.md#8-ajustes-ajusteshtml)
 | | Web | Escritorio (Tauri, la aplicación de Windows) |
 |---|---|---|
 | Partida | IndexedDB, la base de datos del navegador, con una entrada por partida | `%APPDATA%\online.joseardiles.revientacajas\partidas\<id>\partida.json` |
-| Cuándo | Tras cada rueda, agrupando escrituras cada 500 ms | Igual |
+| Cuándo | Tras cada rueda, en el momento; si hay varias jugadas seguidas, una escritura cada 500 ms como mucho | Igual |
 | Integridad | El núcleo la valida al cargar; si falla, se ofrece recuperar la última copia buena o importar una | Escritura segura (archivo temporal y cambio de nombre) y 3 copias rotativas |
 | Protección | Se pide almacenamiento persistente; aviso en modo privado | Permanente; no se borra al desinstalar salvo que lo pidas |
 | Antes de migrar | Copia de la partida original | Copia `partida.v1.respaldo.json` |
@@ -9425,7 +9436,7 @@ Escape cierra **solo la capa de arriba**. Nunca saca de una pantalla de golpe.
 - **Botón atrás** del navegador, del ratón o de Android: equivale a cerrar la capa de arriba o a
   «Volver». En la cerradura, con una combinación elegida y sin probar, pregunta antes (P27-2).
 - **Enlaces profundos:** toda pantalla tiene ruta propia y se puede abrir directamente.
-- **Guardado automático** tras cada resultado (agrupado en 500 ms). No hay botón de guardar; la pausa
+- **Guardado automático** tras cada resultado, en el momento (como mucho una escritura cada 500 ms). No hay botón de guardar; la pausa
   dice «Guardado hace 3 segundos».
 - **Salir de una caja no cuesta nada** [canon K46]: «Esta caja te esperará como la dejaste». Sin
   confirmación por defecto (se puede activar en Ajustes, Juego).
@@ -16589,7 +16600,7 @@ sequenceDiagram
   D->>D: PilotoEncendido → piloto que late + anuncio
   D->>D: ExplicacionLista → panel del resultado (siempre)
   D->>D: InsigniaConseguida → la insignia se clava + sonido + anuncio
-  E->>P: guardar(motor.exportar()), agrupando escrituras 500 ms
+  E->>P: guardar(motor.exportar()), una escritura cada 500 ms como mucho
 ```
 
 Tres principios:
@@ -22672,6 +22683,16 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     (5.6). El núcleo ya corrige la casilla, pero el contenido todavía no tiene dónde poner los mensajes
     equivocados. Va con la pantalla de T02 (AP08).
 
+**Lo que dejó abierto el prólogo jugable (CO02):**
+
+23. **Publicarlo.** Está marcado como `publicado = false`: se juega en el servidor de desarrollo, y la web
+    publicada todavía no lo ofrece. El estado `revisado` pide que alguien lo haya jugado, y eso es tu
+    primera sesión (7.4.1, criterio 1).
+24. **El sonido.** El motor está hecho (AU01), pero faltan los seis efectos, así que se juega en silencio.
+25. **Los términos del glosario** salen como texto corriente: el Cuaderno que los explica es AP13.
+26. **Pantallas que faltan alrededor:** el expediente (P02), el estuche, los ajustes completos (P15), el
+    Cuaderno (P24) y el repaso del día. El prólogo no las necesita para terminarse.
+
 ---
 
 # 7. Hoja de ruta, calidad, riesgos y decisiones
@@ -23697,10 +23718,10 @@ interfaz solo pinta lo que el núcleo decide.
 | AP03 | Kit propio: botones, placa, interruptor de baquelita, regulador, pilotos, etiqueta de equipaje, diálogo, aviso | 6-10 | AP02, A202 | H1a-H1 |
 | AP04 | Dial, ruedas, pestillos, llavero | 5-8 | AP03 | H1a-H2 |
 | AP05 | Director: cola de eventos con animación, sonido y anuncio en los 3 niveles de movimiento | 3-5 | AP01, AU01 | H1a |
-| AP06 | Portada, «Antes de subir al tren», plano (vista Plano), ficha de distrito | 4-7 | AP03, AP04, A207 | H1a-H1 |
-| AP07 | Planes del Jefe: árbol tipado, bloques `:::visual`, enlaces `[[glosario]]`, preguntas finales | 3-5 | XT02, VI01 | H1a |
-| AP08 | Cerradura: marco, resultado, ficha del Escribano, parte de la inspectora, carrito del Tuerto, diario de sesión (fuente también de los datos de uso, AP26) [usuario U04] | 5-8 | AP03, NR04 | H1a-H1 |
-| AP09 | Interfaces de T01 a T05, T07, T11 y T12 | 8-12 | AP08, AP10 | H1a-H1 |
+| AP06 | Portada, «Antes de subir al tren», plano (vista Plano), ficha de distrito. **Hecho** con arte provisional. Las paradas sin contenido están apuntadas con su nombre y salen como «Sin servicio todavía»; en la dirección, las cajas van con el identificador corto | 4-7 | AP03, AP04, A207 | H1a-H1 |
+| AP07 | Planes del Jefe: árbol tipado, bloques `:::visual`, enlaces `[[glosario]]`, preguntas finales. **Hecho**, menos los enlaces al glosario, que esperan al Cuaderno (AP13) | 3-5 | XT02, VI01 | H1a |
+| AP08 | Cerradura: marco, resultado, ficha del Escribano, parte de la inspectora, carrito del Tuerto, diario de sesión (fuente también de los datos de uso, AP26) [usuario U04]. **Hecho** con arte provisional: la partida se guarda en el momento de cada jugada, y la taquilla se abre sola al acertar, sin manivela | 5-8 | AP03, NR04 | H1a-H1 |
+| AP09 | Interfaces de T01 a T05, T07, T11 y T12. **Hechas** las seis del prólogo: T01, T02, T03, T05, T11 y T12 | 8-12 | AP08, AP10 | H1a-H1 |
 | AP10 | `CodigoLeible` (resaltado con Lezer) con huecos y `EditorRust` (CodeMirror bajo demanda). La base viene de S4; faltan el panel de diagnósticos accesible con su anuncio al compilar (CMP-16) y las fichas táctiles de los huecos en móvil. Aquí se decide, con la portada real, si `CodigoLeible` paga los 39,4 KB de Lezer en la primera pantalla o pinta con las fichas del *lexer* de `rustc` (6.12.1) [medido en S4] | 7-11 | AP02, S4 | H0-H2 |
 | AP11 | Interfaces de T06 editable, T08, T09, T10 y T13 | 6-10 | AP09, AP10, TA03 | H2-v0.3 |
 | AP12 | La apertura (corta y completa) con imágenes, CSS 3D y movimiento reducido | 4-6 | AP04, A303, AU02 | H1a-H1 |
@@ -23735,7 +23756,7 @@ interfaz solo pinta lo que el núcleo decide.
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
 | CO01 | Guía de redacción de retos y plantillas (del temario, de la guía de autoría del motor y del canon) | 2-3 | FP3, S5 | H1a |
-| CO02 | Prólogo: escenas del andén, taquilla, 17 retos (K97 [usuario FP12]), `J00`, diálogos | 4-6 | CO01 | H1a |
+| CO02 | Prólogo: escenas del andén, taquilla, 17 retos (K97 [usuario FP12]), `J00`, diálogos. **Hecho**, sin publicar hasta que lo juegues (6.15, punto 23) | 4-6 | CO01 | H1a |
 | CO03 | **Un distrito:** plan del Jefe, de 25 a 70 retos con distractores y 3 pistas, de 2 a 12 guiones, caja del distrito (web y escritorio), diálogos, glosario y artículos nuevos. **× 15 distritos** (la parada 6 cuenta como uno con dos salas) | 8-14 por distrito; **120-210** en total | CO01 y las láminas del distrito | H1-v0.5 |
 | CO04 [canon] | `errores-rustc.toml`: las **47** fichas del Escribano con su traducción. Hay 4; `cargo xtask fichas faltan` dice qué falta para los retos que hay | 6-10 | CO01 | H1-v0.5 |
 | CO05 [canon] | Glosario: unos **120** términos | 3-5 | CO01 | Continuo |

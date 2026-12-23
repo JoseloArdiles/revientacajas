@@ -151,6 +151,10 @@ pre {
 	transition: filter var(--dur-rapida) var(--curva-salida);
 }
 
+a.boton:not(.boton--texto) {
+	text-decoration: none;
+}
+
 .boton:hover {
 	filter: brightness(1.06);
 }

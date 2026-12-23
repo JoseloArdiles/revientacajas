@@ -1,0 +1,27 @@
+#:schema ../../esquema/distrito.schema.json
+# El Banco Central (canon c.1), al final de la Línea 1.
+#
+# Solo está apuntada: en el plano sale «Sin servicio todavía», y así las insignias que piden todas las
+# llaves o todos los distritos saben que aún falta.
+id = "banco-central"
+parada = "banco"
+nombre = "Banco Central de Herrumbre"
+publicado = false
+desbloqueo = { tras = [
+    "01-barrio-de-los-casilleros",
+    "02-mercado-de-pesos-y-medidas",
+    "03-calle-de-los-oficios",
+    "04-cocheras-del-tranvia",
+    "05-el-puerto",
+    "06-archivo-municipal",
+    "07-la-jefatura",
+    "08-casino-oriente",
+    "09-el-ayuntamiento",
+    "10-gran-hotel-continental",
+    "11-correos-y-telegrafos",
+    "12-barrio-de-los-gremios",
+    "13-torre-del-reloj",
+    "14-la-maqueta",
+    "15-la-conservera",
+] }
+insignia = "el_golpe_del_siglo"
