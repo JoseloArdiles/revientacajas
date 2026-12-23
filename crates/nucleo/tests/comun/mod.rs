@@ -633,6 +633,7 @@ pub fn contestar(catalogo: &Catalogo, partida: &Partida, bien: bool) -> Accion {
         },
         seguridad: None,
         tiempo_ms: 60_000,
+        compilada: None,
     }
 }
 

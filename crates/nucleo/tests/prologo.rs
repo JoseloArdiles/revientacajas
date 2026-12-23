@@ -197,6 +197,7 @@ fn responder(reto: &RetoId, respuesta: Respuesta) -> Accion {
         respuesta,
         seguridad: None,
         tiempo_ms: 60_000,
+        compilada: None,
     }
 }
 
@@ -244,6 +245,42 @@ fn una_respuesta_desconocida_no_es_un_fallo_y_vuelve_la_misma_pregunta() {
     juego.contestar(true);
     juego.contestar(true);
     assert_eq!(reto_en_juego(&juego.vista()), Some(reto));
+}
+
+/// En el escritorio decide el compilador (plan 2.4.5). De lo que el contenido ya conoce, no.
+#[test]
+fn una_respuesta_desconocida_vale_lo_que_diga_el_compilador() {
+    use nucleo::contenido::{Cuerpo, ModoRespuesta};
+    let probar = |valor: &str, compilada| {
+        let mut juego = con_reto(0, |reto| {
+            matches!(
+                reto.cuerpo,
+                Cuerpo::Hueco {
+                    modo: ModoRespuesta::Escribir,
+                    ..
+                }
+            )
+        });
+        let reto = reto_en_juego(&juego.vista()).unwrap();
+        let mut accion = responder(
+            &reto,
+            Respuesta::Huecos {
+                valores: vec![valor.into()],
+            },
+        );
+        let Accion::Responder {
+            compilada: dicho, ..
+        } = &mut accion
+        else {
+            unreachable!()
+        };
+        *dicho = compilada;
+        let eventos = de_la_cerradura(juego.hacer(accion).eventos);
+        (veredicto(&eventos[0]), ruedas(&juego.vista()).3)
+    };
+    assert_eq!(probar("1 + 1", None), (Veredicto::Desconocida, 0));
+    assert_eq!(probar("1 + 1", Some(true)), (Veredicto::AbiertaConNota, 0));
+    assert_eq!(probar("1 + 1", Some(false)), (Veredicto::Alarma, 1));
 }
 
 /// K34: «No compila» estaba bien y el motivo no. Ni abre ni enciende piloto, y vuelve otra pregunta.

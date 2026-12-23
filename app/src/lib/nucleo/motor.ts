@@ -1,6 +1,13 @@
 // Envoltura del núcleo (plan maestro 6.5.2): carga el WASM y expone el `Motor`.
 // Los tipos vienen de Rust, generados por `tsify` en `generado/nucleo.d.ts`.
-import iniciar, { Motor, version_nucleo } from './generado/nucleo.js';
+import iniciar, {
+	archivo_de_partida,
+	examinar_partida,
+	importar_partida,
+	Motor,
+	version_nucleo,
+	version_partida
+} from './generado/nucleo.js';
 import type { Accion, Resultado } from './generado/nucleo.js';
 import urlWasm from './generado/nucleo_bg.wasm?url';
 
@@ -16,9 +23,12 @@ export type {
 	Ficha,
 	JugadaMaquina,
 	Lectura,
+	ParaElTaller,
+	PartidaImportada,
 	Perfil,
 	Respuesta,
 	Resultado,
+	ResumenPartida,
 	Salida,
 	Seguridad,
 	Veredicto,
@@ -36,7 +46,7 @@ export type {
 	VistaRueda,
 	VistaTrastienda
 } from './generado/nucleo.js';
-export { Motor };
+export { archivo_de_partida, examinar_partida, importar_partida, Motor, version_partida };
 
 let cargado: Promise<void> | undefined;
 
@@ -102,13 +112,13 @@ export async function descargarContenido(ruta: string): Promise<string> {
 }
 
 /** 64 bits al azar para una partida nueva. Todo el azar del juego sale de este número. */
-function semillaNueva(): bigint {
+export function semillaNueva(): bigint {
 	const [semilla = 0n] = crypto.getRandomValues(new BigUint64Array(1));
 	return semilla;
 }
 
-/** Carga el WASM una sola vez (sin crear partida). */
-async function cargarWasm(): Promise<void> {
+/** Carga el WASM una sola vez (sin crear partida). Hace falta antes de usar cualquier función suya. */
+export async function cargarWasm(): Promise<void> {
 	cargado ??= iniciar({ module_or_path: urlWasm }).then(() => undefined);
 	await cargado;
 }

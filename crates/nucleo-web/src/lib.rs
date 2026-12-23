@@ -12,7 +12,9 @@
 //! Lo que se pinta en todas partes viene en `vista()`. Las pantallas grandes tienen la suya y se pide
 //! al abrirlas: `llavero()`, `expediente()`, `estuche()` y `trastienda()`.
 
+use nucleo::evaluar::para_el_taller;
 use nucleo::{Accion, CajaId, Cargada, Catalogo, Partida, Resultado, VistaPartida};
+use nucleo::{ParaElTaller, PartidaImportada, Respuesta, ResumenPartida, RetoId};
 use nucleo::{VistaExpediente, VistaInsignia, VistaLlave, VistaTrastienda};
 use serde::Serialize;
 use tsify::{Ts, Tsify};
@@ -76,6 +78,12 @@ impl Motor {
         })
     }
 
+    /// El identificador de la partida: con él se guarda.
+    #[wasm_bindgen(getter)]
+    pub fn id(&self) -> String {
+        self.partida.id().into()
+    }
+
     /// ¿Venía la partida de una versión anterior del juego? Entonces conviene guardarla ya, con una
     /// copia de la antigua al lado.
     #[wasm_bindgen(getter)]
@@ -132,6 +140,20 @@ impl Motor {
         Ok(resultado.into_ts()?)
     }
 
+    /// El programa que hay que compilar para saber si vale una respuesta que no está en ninguna lista.
+    /// Solo sirve en el escritorio: lo que diga el taller se manda en `Responder`, en `compilada`.
+    /// `undefined` si la respuesta ya se sabe corregir.
+    pub fn para_el_taller(
+        &self,
+        reto: String,
+        respuesta: Ts<Respuesta>,
+    ) -> Result<Option<Ts<ParaElTaller>>, JsError> {
+        let respuesta: Respuesta = json::leer(&en_texto(&respuesta.into())?)?;
+        let reto = self.catalogo.reto(&RetoId(reto));
+        let programa = reto.and_then(|reto| para_el_taller(reto, &respuesta));
+        Ok(programa.map(|p| p.into_ts()).transpose()?)
+    }
+
     /// Lo que la interfaz pinta, sin soluciones.
     pub fn vista(&self) -> Result<Ts<VistaPartida>, JsError> {
         Ok(self.partida.vista(&self.catalogo).into_ts()?)
@@ -165,6 +187,29 @@ impl Motor {
     }
 }
 
+/// De quién es una partida guardada y por dónde va, sin abrirla: para «¿Quién juega?». Falla si no se
+/// puede leer.
+#[wasm_bindgen]
+pub fn examinar_partida(guardada: &str) -> Result<Ts<ResumenPartida>, JsError> {
+    Ok(Partida::examinar(guardada)?.into_ts()?)
+}
+
+/// El archivo de «Exportar progreso», hecho con una partida guardada.
+#[wasm_bindgen]
+pub fn archivo_de_partida(guardada: &str) -> Result<String, JsError> {
+    Ok(Partida::archivo(guardada, env!("CARGO_PKG_VERSION"))?)
+}
+
+/// Lee un archivo de «Importar progreso». Con `semilla` entra como partida nueva; sin ella, conserva su
+/// identificador, para sustituir a la que ya había.
+#[wasm_bindgen]
+pub fn importar_partida(
+    archivo: &str,
+    semilla: Option<u64>,
+) -> Result<Ts<PartidaImportada>, JsError> {
+    Ok(Partida::importar(archivo, semilla)?.into_ts()?)
+}
+
 /// Un valor de JavaScript en JSON. Lo que llega se lee con el lector del núcleo, el mismo que lee el
 /// contenido: así no hace falta otro solo para esto (plan 6.12.1).
 fn en_texto(valor: &JsValue) -> Result<String, JsError> {
@@ -177,4 +222,10 @@ fn en_texto(valor: &JsValue) -> Result<String, JsError> {
 #[wasm_bindgen]
 pub fn version_nucleo() -> String {
     env!("CARGO_PKG_VERSION").to_string()
+}
+
+/// La versión de la forma en que se guardan las partidas.
+#[wasm_bindgen]
+pub fn version_partida() -> u32 {
+    nucleo::VERSION_PARTIDA
 }

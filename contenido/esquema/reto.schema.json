@@ -567,7 +567,11 @@
           "type": "string"
         },
         "contenido": {
-          "description": "El contenido del archivo, entre `'''`.",
+          "description": "El contenido del archivo, entre `'''`. En un reto de escribir, como lo hizo el Jefe.",
+          "type": "string"
+        },
+        "plantilla": {
+          "description": "Solo en los retos de escribir: con qué se empieza. Si no se escribe, el archivo ya viene hecho.",
           "type": "string"
         },
         "ruta": {
@@ -814,6 +818,28 @@
       ],
       "type": "object"
     },
+    "CapacidadesFuente": {
+      "additionalProperties": false,
+      "description": "Los archivos y las variables que ve un programa. Salen del reto, nunca del disco de quien juega.",
+      "properties": {
+        "archivos": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "description": "Nombre del archivo, sin carpetas, y su contenido.",
+          "type": "object"
+        },
+        "entorno": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
     "CombinacionIncorrecta": {
       "additionalProperties": false,
       "description": "Una combinación de huecos enlazados que no vale.",
@@ -1013,6 +1039,10 @@
       "additionalProperties": false,
       "description": "T14. Encargo del taller (solo escritorio).",
       "properties": {
+        "entrada": {
+          "description": "Con `salida_contiene`: lo que se teclea al comprobarlo. Si no se escribe, lo que haya tecleado\nquien juega.",
+          "type": "string"
+        },
         "errores_minimos": {
           "default": [],
           "items": {
@@ -1023,6 +1053,14 @@
         "etapa": {
           "description": "La etapa de `examples/`: `etapa01_hola`.",
           "type": "string"
+        },
+        "pruebas_nuevas": {
+          "default": 0,
+          "description": "Con `pruebas`: cuántas hay que escribir, además de las que trae la etapa.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
         },
         "texto": {
           "type": "string"
@@ -1128,6 +1166,15 @@
           },
           "type": "array"
         },
+        "archivos_libres": {
+          "default": false,
+          "description": "Se pueden añadir archivos propios (`mod pistas;`), como en el proyecto final.",
+          "type": "boolean"
+        },
+        "capacidades": {
+          "$ref": "#/definitions/CapacidadesFuente",
+          "description": "Lo que ve el programa en todas sus pruebas: archivos y variables de entorno."
+        },
         "firmas": {
           "default": [],
           "items": {
@@ -1136,15 +1183,11 @@
           "type": "array"
         },
         "forma": {
-          "allOf": [
-            {
-              "$ref": "#/definitions/FormaEscribir"
-            }
-          ],
-          "description": "`funciones` (el arnés trae `main`) o `programa`."
+          "$ref": "#/definitions/FormaEscribir"
         },
         "impostores": {
           "default": [],
+          "description": "Versiones con un fallo sutil. Con `funciones` y `programa`, las cazan las pruebas del reto; con\n`pruebas` y `cerradura`, las de quien juega.",
           "items": {
             "$ref": "#/definitions/Impostor"
           },
@@ -1170,6 +1213,14 @@
             "$ref": "#/definitions/PruebaEscribir"
           },
           "type": "array"
+        },
+        "pruebas_propias": {
+          "default": 0,
+          "description": "Cuántas pruebas `#[test]` tiene que escribir quien juega, como poco.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
         },
         "red": {
           "default": false,
@@ -1293,11 +1344,28 @@
       "type": "object"
     },
     "FormaEscribir": {
-      "enum": [
-        "funciones",
-        "programa"
-      ],
-      "type": "string"
+      "oneOf": [
+        {
+          "const": "funciones",
+          "description": "Funciones sueltas: el `main` lo pone el arnés, con las pruebas.",
+          "type": "string"
+        },
+        {
+          "const": "programa",
+          "description": "Un programa con su `main`: se juzga por lo que escribe y por cómo termina.",
+          "type": "string"
+        },
+        {
+          "const": "pruebas",
+          "description": "Solo las pruebas `#[test]`: el código ya está bien (`J15`).",
+          "type": "string"
+        },
+        {
+          "const": "cerradura",
+          "description": "La cerradura del Banco Central: contesta a cada intento que le manda el juego (`PF6`).",
+          "type": "string"
+        }
+      ]
     },
     "Herramienta": {
       "enum": [
@@ -1913,10 +1981,56 @@
     "PruebaEscribir": {
       "additionalProperties": false,
       "properties": {
+        "archivos": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "description": "Archivos de esta prueba, además de los de `[escribir.capacidades]`.",
+          "type": "object"
+        },
+        "argumentos": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "codigo": {
+          "description": "Con `funciones`: las llama y usa `comparar(obtenido, esperado)`.",
           "type": "string"
         },
+        "codigo_de_salida": {
+          "default": 0,
+          "format": "int32",
+          "type": "integer"
+        },
+        "entorno": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "description": "Variables de entorno de esta prueba, además de las de `[escribir.capacidades]`.",
+          "type": "object"
+        },
+        "entrada": {
+          "description": "Con `programa`: lo que se teclea.",
+          "type": "string"
+        },
+        "errores_contienen": {
+          "default": [],
+          "description": "Con `programa`: trozos que tienen que salir por la salida de error.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "nombre": {
+          "description": "Lo que se ve, también de las ocultas: «Una mochila vacía no tiene herramientas».",
+          "type": "string"
+        },
+        "salida": {
+          "description": "Con `programa`: lo que tiene que escribir. Sin ella, da igual.",
           "type": "string"
         },
         "visible": {
@@ -1925,8 +2039,7 @@
       },
       "required": [
         "nombre",
-        "visible",
-        "codigo"
+        "visible"
       ],
       "type": "object"
     },

@@ -976,7 +976,7 @@ interfaz solo pinta lo que el núcleo decide.
 | NR10 | Marcadores `// rayos-x:` y extracción para «Ver cómo está hecho» | 1-2 | XT05 | v0.3 |
 | NR11 [canon] | `nucleo::clasico` (las pistas `#`, `~` y `.` del juego de terminal) para la taquilla de la estación, la máquina del Tuerto y como referencia de «tu cerradura» | 1-2 | NR03 | **H1a** (la hoja de ruta lo ponía en la v0.6; canon c.2) |
 | NR12 | `nucleo-web`: fachada, tipos con `tsify`, pruebas con `wasm-bindgen-test` | 3-5 | NR03 | H0-H1 |
-| NR13 [canon] | Rúbrica del proyecto final en latón, plata y pan de oro (K38) | 1-2 | NR11, TA05 | v0.6 |
+| NR13 [canon] | Rúbrica del proyecto final en latón, plata y pan de oro (K38). **Hecho** (`nucleo/src/rubrica.rs`). «Nombres claros» y «mensajes claros» se miden con reglas aproximadas: sin una persona no se puede hacer mejor | 1-2 | NR11, TA05 | v0.6 |
 | NR14 [nuevo] | Reglas finas de la cerradura: «No lo sé todavía», «casi», pregunta del porqué, seguridad, bajar una marcha, detección de tanteo, revisión del Jefe, prueba y examen de acceso, puesta al día | 4-7 | NR06 | H1a-H2 |
 | NR15 [nuevo] | Modos y cosméticos: golpe del día (semilla = fecha + partida) y sellos, mesa de trabajo, ronda del sereno, mercado, obras de Herrumbre, trastienda, monedero propio de la máquina del Tuerto, hasta 6 partidas | 5-9 | NR06, NR08 | H2-v0.6 |
 | NR16 [nuevo, usuario U04] | *Crate* `datos-uso`: tipos del lote y de cada hecho sin texto libre (ids con forma, construidos desde el catálogo), `Lote::validar`, tipos TypeScript con `tsify`, métricas compartidas con `xtask diario analizar`, prueba de propiedades «ningún hecho lleva texto libre» | 2-4 | NR03, NR12 | H1 (repaso y taller en H2) |
@@ -994,11 +994,11 @@ interfaz solo pinta lo que el núcleo decide.
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| TA01 | `rustc` hacia `wasm32-wasip1`, ejecución en wasmtime, *Job Object* de Windows (límites del proceso), prefiltro con `syn`, límites de canon d.17. La base viene de S2; faltan el texto de «firma cambiada», los tipos TypeScript generados desde Rust (hoy, copiados en `app/src/lib/taller.ts`) y crear `rustc` suspendido para meterlo en el *Job Object* sin hueco | 5-8 | NR01, S2 | H0-H2 |
-| TA02 | Arnés de pruebas ocultas, una instancia por prueba, y arnés propio para las pruebas `#[test]` del jugador (sin libtest, 6.10.4). Criterio: el arnés distingue pánico esperado, pánico con otro mensaje y ausencia de pánico [cumplido en S10]; varios archivos (`[[archivo]]`) en `probar_reto` | 3-5 | TA01, S10 | H2 |
-| TA03 | Diagnósticos mientras se escribe (`comprobar_codigo`, `--emit=metadata`) con línea y columna, conectados al editor del taller | 2-3 | TA01 | H2 |
-| TA04 | Etapas de `examples/` (T14) según U12, con el módulo `azar` en lugar de `rand` y el límite de tamaño contando solo el código (6.10.5) | 3-6 | TA01, S10, U12 | H2 o 1.1 |
-| TA05 | Proyecto final: *preopen*, entorno controlado, «tu cerradura» por tuberías. El motor viene de S10; faltan los comandos de Tauri `probar_programa` y `jugar_atraco` (6.10.3) | 3-5 | TA02, S10 | v0.6 |
+| TA01 | `rustc` hacia `wasm32-wasip1`, ejecución en wasmtime, *Job Object* de Windows (límites del proceso), prefiltro con `syn`, límites de canon d.17. **Hecho**, con el texto de «firma cambiada» y los tipos TypeScript generados por `cargo xtask wasm` (`taller.d.ts`); falta crear `rustc` suspendido para meterlo en el *Job Object* sin hueco | 5-8 | NR01, S2 | H0-H2 |
+| TA02 | Arnés de pruebas ocultas, una instancia por prueba, y arnés propio para las pruebas `#[test]` del jugador (sin libtest, 6.10.4). Criterio: el arnés distingue pánico esperado, pánico con otro mensaje y ausencia de pánico [cumplido en S10]; varios archivos (`[[archivo]]`) en `probar_reto`. **Hecho** | 3-5 | TA01, S10 | H2 |
+| TA03 | Diagnósticos mientras se escribe (`comprobar_codigo`, `--emit=metadata`) con línea y columna. **Hecho** el motor; falta conectarlo al editor en la pantalla del taller | 2-3 | TA01 | H2 |
+| TA04 | Etapas de `examples/` (T14) según U12, con el módulo `azar` en lugar de `rand` y el límite de tamaño contando solo el código (6.10.5). **Hecho** el motor, con las 14 etapas y las cuatro validaciones. La 13 y la 14 no pueden guardar récords: el taller no deja escribir archivos | 3-6 | TA01, S10, U12 | H2 o 1.1 |
+| TA05 | Proyecto final: *preopen*, entorno controlado, «tu cerradura» por tuberías. **Hecho** el motor (6.10.3); faltan los retos `PF1` a `PF6` y su pantalla | 3-5 | TA02, S10 | v0.6 |
 
 **Herramientas (XT):** `xtask`, las órdenes propias del proyecto.
 
@@ -1127,12 +1127,12 @@ ritmo de producción es **una caja por semana**:
 | AC02 | Auditoría manual de cada hito (6 hitos) | 12-18 | Ninguna | H1-H4 |
 | AC03 | Lectura fácil, colores para daltonismo, audio mono | 2-3 | AP02, AU01 | H1 |
 | ES01 | Esqueleto Tauri | 1-2 | AP01, S1 | H0 |
-| ES02 | Comandos de partida: guardar, cargar, exportar, importar; escritura atómica; 3 copias. Con ellos, la prueba de S9 pasa a cargar una partida de verdad (E2E-18) | 2-4 | NR09 | H2 |
-| ES03 | Comandos del taller (faltan `probar_pruebas_propias`, `probar_programa` y `jugar_atraco`, y el campo `archivo` en el tipo TypeScript de `Diagnostico`, 6.10.3), permisos de Tauri, CSP | 2-3 | TA01 | H2 |
-| ES04 | Instalador NSIS (≤ 60 MB), actualizaciones firmadas, una sola instancia, estado de ventana, iconos; fijar `mainBinaryName` antes de la primera versión (hoy se instala `escritorio.exe`) y pasar `comprobar-puerto-publicacion.mjs` [S9] | 3-5 | ES02 | H2 |
+| ES02 | Comandos de partida: guardar, cargar, exportar, importar; escritura atómica; 3 copias. **Hecho**, también en la web (6.5.7). Falta que la prueba de S9 pase a cargar una partida de verdad (E2E-18) | 2-4 | NR09 | H2 |
+| ES03 | Comandos del taller (6.10.3), permisos de Tauri, CSP. **Hecho** | 2-3 | TA01 | H2 |
+| ES04 | Instalador NSIS (≤ 60 MB), actualizaciones firmadas, una sola instancia (**hecha**), estado de ventana, iconos; fijar `mainBinaryName` antes de la primera versión (hoy se instala `escritorio.exe`) y pasar `comprobar-puerto-publicacion.mjs` [S9] | 3-5 | ES02 | H2 |
 | ES05 | Pruebas de extremo a extremo del escritorio, con Playwright por CDP (7.6.1) [S9] | 2-4 | ES04, S9 | H0-H2 |
 | ES06 | Página de descarga, guía de SmartScreen, SHA-256 | 1-2 | ES04 | H2 |
-| ES07 [nuevo, usuario U04] | Escritorio: comando `datos_uso_enviar` con dirección fija y validación; capacidad declarada; sin tocar la CSP de la ventana; prueba de que el taller no produce hechos con código ni mensajes de `rustc` | 1-2 | ES03, NR16 | H2 |
+| ES07 [nuevo, usuario U04] | Escritorio: comandos `datos_uso_enviar` y `datos_uso_borrar`, **hechos**, con dirección fija y validación; capacidad declarada; sin tocar la CSP de la ventana; prueba de que el taller no produce hechos con código ni mensajes de `rustc` | 1-2 | ES03, NR16 | H2 |
 | WE01 | Configuración del Worker, `_headers`, CSP con *hashes* | 1-2 | AP01, S7 | H0 |
 | WE02 [usuario U05] | URL de versión con alias (`pr-N`, `candidata`) y sufijo difícil de adivinar, solo para pruebas técnicas sin personas y apagadas fuera de ellas (`workers_dev` y `preview_urls` en `false`), sin Access [usuario FP14]; descarga de la candidata para jugarla en local; flujo `web-vista-previa.yml` que vive en `main` y no ejecuta nada de la PR en el trabajo con *token*; perfiles de compilación `publicacion` y `desarrollo`; entornos `vista-previa` y `produccion` limitados a `main` y a las etiquetas | 1-2 (era 1) | WE01, S7, FP14 | H0-H1a (era H1) |
 | WE03 [retirado, usuario U05] | ~~Migración del dominio en H2, con aviso en la vista previa e invitación a importar~~. Lo sustituyen WE04 y WE05; la mudanza de partidas ya no existe | 0 (era 1-2) | | |
@@ -2096,7 +2096,7 @@ principal [usuario U05]: por eso la `candidata` se juega antes de etiquetar.
 |---|---|---|
 | Formato de partida | Campo `version` de la partida en `nucleo` | Empieza en **1** en H1. Cualquier cambio de campos sube 1 y añade una función de migración pura con su prueba y un archivo de referencia sacado de una partida real de esa versión. Las migraciones se encadenan y nunca se borran |
 | Partida más nueva que el juego | Al cargar | No se sobrescribe; mensaje: «Esta partida es de una versión más nueva del juego. Actualiza el juego para abrirla.» |
-| Copia antes de migrar | Escritorio | `partida.vN.bak.json` junto a las 3 copias rotativas |
+| Copia antes de migrar | Escritorio y web | `partida.vN.respaldo.json` junto a las 3 copias rotativas; en la web, dentro de la ficha de la partida (6.5.7) |
 | Archivo exportado | JSON | Incluye el tipo de archivo, la versión de la partida y la del juego, para diagnosticar |
 | Ajustes de presentación | `localStorage`, clave `rc.ajustes.v1`, por partida | Campos nuevos con valor por defecto; los desconocidos se ignoran. Solo un cambio incompatible pasa a `v2`, con migración |
 | Identificadores de contenido (retos, conceptos, insignias, guiones) | `contenido/` | **Inmutables una vez publicados.** Renombrar: `contenido/renombres.toml`. Retirar: `contenido/retirados.toml` (el progreso queda como historial y no cuenta) |

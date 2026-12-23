@@ -9,6 +9,9 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 
+use ::taller::ContenidoTaller;
+use ::taller::etapas::Validacion;
+use ::taller::retos::{Forma, QuePrueba};
 use memoria::Laminas;
 use nucleo::contenido::{Cuerpo, Indice};
 use nucleo::evaluar::{evaluar, soluciones};
@@ -16,7 +19,9 @@ use nucleo::{Baraja, CajaId, Catalogo, Parada, Respuesta, RetoId, Veredicto};
 use tempfile::TempDir;
 use xtask::contenido::json::{self, ArchivoJson, Perfil};
 use xtask::contenido::leer::{self, Contenido};
-use xtask::contenido::{Problemas, compilar, correccion, laminas, textos, validar, verificar};
+use xtask::contenido::{
+    Problemas, compilar, correccion, laminas, taller, textos, validar, verificar,
+};
 
 const DISTRITO: &str = "contenido/distritos/03-calle-de-prueba/distrito.toml";
 const RETOS: &str = "contenido/distritos/03-calle-de-prueba/retos";
@@ -431,6 +436,191 @@ fn arreglar_completar_trazar_y_escribir_llegan_listos_para_corregir() {
         con("R03.55", "escribir", ESCRIBIR_CON_RED)
             .cambia(&con_red, de, a)
             .dice(&con_red, mensaje);
+    }
+}
+
+/// Lo del taller va en su propio archivo: las pruebas ocultas y las soluciones no salen en la web.
+#[test]
+fn lo_del_taller_va_aparte() {
+    let mut mini = Mini::completo();
+    for (id, tipo, texto) in [
+        ("R03.56", "escribir", ESCRIBIR_PROGRAMA),
+        ("R03.57", "encargo", ENCARGO),
+        ("R03.58", "escribir", ESCRIBIR_CON_RED),
+    ] {
+        let cabecera = cabecera(id, tipo, "N3", "Escríbelo así:").replace(", lineas = [3]", "");
+        mini.pon(&reto(id), &format!("{cabecera}{texto}"));
+    }
+    let validado = mini.validado();
+    let archivos = validado.json(Perfil::Desarrollo);
+    let web: String = archivos.iter().map(|a| a.texto.as_str()).collect();
+    assert!(web.contains("Cuatro vueltas son ocho"));
+    for secreto in [
+        "Muchas vueltas",
+        "se queda corta",
+        "cuenta una de más",
+        "lines()",
+    ] {
+        assert!(!web.contains(secreto), "«{secreto}» ha llegado a la web");
+    }
+
+    let reunido = taller::reunir(&validado.contenido, Perfil::Desarrollo);
+    // El de «con red» lo juzga el núcleo: aquí no está.
+    let ids: Vec<&str> = reunido.retos.iter().map(|r| r.id.as_str()).collect();
+    assert_eq!(ids, ["R03.56", "J03"]);
+
+    let doble = reunido.reto("J03").unwrap();
+    assert_eq!(doble.forma, Forma::Funciones);
+    assert_eq!((doble.pruebas.len(), doble.chapuzas.len()), (4, 1));
+
+    let programa = reunido.reto("R03.56").unwrap();
+    assert_eq!(programa.archivos[1].ruta, "src/botin.rs");
+    assert!(programa.archivos[1].plantilla.contains("todo!()"));
+    assert!(programa.archivos[1].solucion.contains("lines()"));
+    assert!(programa.archivos_libres);
+    let vista = |n: usize| match &programa.pruebas[n].que {
+        QuePrueba::Programa(prueba) => prueba.clone(),
+        QuePrueba::Codigo(_) => panic!("es un programa"),
+    };
+    // Lo del reto vale para todas; lo de una prueba se suma, y en lo que coincide manda ella.
+    assert_eq!(vista(0).capacidades.archivos["botin.txt"], "oro\nplata\n");
+    assert_eq!(vista(1).capacidades.archivos["botin.txt"], "oro\n");
+    assert_eq!(vista(1).capacidades.entorno.len(), 2);
+    assert_eq!(vista(3).codigo_de_salida, 2);
+
+    let encargo = reunido.encargo("R03.57").unwrap();
+    assert_eq!(encargo.etapa, "etapa03_prueba");
+    assert_eq!(encargo.validacion, Validacion::SalidaContiene);
+    assert_eq!(encargo.entrada.as_deref(), Some("50\n"));
+
+    // El archivo que se escribe es el que lee el programa.
+    let repo = validado.carpeta.path();
+    taller::escribir(&reunido, repo).unwrap();
+    let escrito = fs::read_to_string(repo.join(taller::DESTINO)).unwrap();
+    assert_eq!(ContenidoTaller::leer(&escrito).unwrap(), reunido);
+
+    // Lo que está en borrador no viaja en la versión publicada.
+    let borrador = Mini::completo()
+        .cambia(DISTRITO, "publicado = true", "publicado = false")
+        .validado();
+    let publicado = taller::reunir(&borrador.contenido, Perfil::Publicacion);
+    assert!(publicado.retos.is_empty());
+}
+
+/// Lo que el taller no podría juzgar se dice al validar, sin compilar nada.
+#[test]
+fn un_reto_del_taller_mal_escrito() {
+    let j03 = format!("{CAJA}/J03-prueba.toml");
+    for (de, a, mensaje) in [
+        ("visible = false", "visible = true", "hay 1 ocultas"),
+        (
+            "nombre = \"Una vuelta son dos\"",
+            "nombre = \"Muchas vueltas\"",
+            "el mismo nombre",
+        ),
+        (
+            "codigo = \"comparar(abrir(4), 8);\"",
+            "",
+            "falta su `codigo`",
+        ),
+        ("comparar(abrir(4), 8);", "abrir(4);", "no comprueba nada"),
+        (
+            "codigo = \"comparar(abrir(4), 8);\"",
+            "codigo = \"comparar(abrir(4), 8);\"\nsalida = \"8\"",
+            "son de forma",
+        ),
+        (
+            "firmas = [\"fn abrir(vueltas: u32) -> u32\"]",
+            "",
+            "Lo que esperan las pruebas",
+        ),
+        (
+            "-> u32\"]",
+            "-> u64\"]",
+            "pide `fn abrir(vueltas: u32) -> u64`",
+        ),
+        ("    todo!()", "    vueltas * 2", "es igual que la solución"),
+        (
+            "    todo!()",
+            "    unsafe { todo!() }",
+            "el taller no la admite",
+        ),
+        (
+            "fn abrir(vueltas: u32) -> u32 { vueltas + 2 }",
+            "fn otra() {}",
+            "no cambia ninguna",
+        ),
+        (
+            "montaje = \"J03m\"",
+            "tiempo_por_prueba_ms = 60000",
+            "como mucho 5000 ms",
+        ),
+        (
+            "montaje = \"J03m\"",
+            "nombres = [\"total\"]",
+            "son solo de «con red»",
+        ),
+        (
+            "montaje = \"J03m\"",
+            "[escribir.capacidades]\nentorno = { A = \"b\" }",
+            "solo un programa",
+        ),
+    ] {
+        Mini::completo().cambia(&j03, de, a).dice(&j03, mensaje);
+    }
+
+    let con = |tipo: &str, texto: &str, de: &str, a: &str, mensaje: &str| {
+        let ruta = reto("R03.56");
+        let cabecera = cabecera("R03.56", tipo, "N3", "Escríbelo así:");
+        let texto = format!("{cabecera}{texto}").replace(", lineas = [3]", "");
+        Mini::completo()
+            .con(&ruta, &texto)
+            .cambia(&ruta, de, a)
+            .dice(&ruta, mensaje);
+    };
+    for (de, a, mensaje) in [
+        (
+            "salida = \"2\"",
+            "codigo = \"comparar(1, 1);\"",
+            "sin `codigo`",
+        ),
+        ("salida = \"2\"", "", "falta su `salida`"),
+        (
+            "fn main() {\n    match",
+            "fn otra() {\n    match",
+            "falta su `fn main() { ... }`",
+        ),
+        (
+            "forma = \"programa\"",
+            "forma = \"pruebas\"",
+            "las escribe quien juega",
+        ),
+    ] {
+        con("escribir", ESCRIBIR_PROGRAMA, de, a, mensaje);
+    }
+    for (de, a, mensaje) in [
+        (
+            "texto = \"¡Aviso!\"",
+            "",
+            "falta: lo pide validacion = \"salida_contiene\"",
+        ),
+        (
+            "texto = \"¡Aviso!\"",
+            "errores_minimos = [\"E0384\"]",
+            "sobra: es de validacion = \"sabotaje\"",
+        ),
+        (
+            "validacion = \"salida_contiene\"",
+            "validacion = \"sabotaje\"",
+            "[encargo].errores_minimos: falta",
+        ),
+        (
+            "entrada = ",
+            "pruebas_nuevas = 2\nentrada = ",
+            "sobra: es de validacion = \"pruebas\"",
+        ),
+    ] {
+        con("encargo", ENCARGO, de, a, mensaje);
     }
 }
 
@@ -1422,9 +1612,111 @@ fn abrir(vueltas: u32) -> u32 {
 montaje = "J03m"
 
 [[escribir.pruebas]]
-nombre = "hace_el_doble"
+nombre = "Cuatro vueltas son ocho"
 visible = true
-codigo = "assert_eq!(abrir(4), 8);"
+codigo = "comparar(abrir(4), 8);"
+
+[[escribir.pruebas]]
+nombre = "Una vuelta son dos"
+visible = true
+codigo = "comparar(abrir(1), 2);"
+
+[[escribir.pruebas]]
+nombre = "Sin vueltas no hay nada"
+visible = false
+codigo = "comparar(abrir(0), 0);"
+
+[[escribir.pruebas]]
+nombre = "Muchas vueltas"
+visible = false
+codigo = "comparar(abrir(1000), 2000);"
+
+[[escribir.impostores]]
+nombre = "se queda corta con muchas vueltas"
+codigo = "fn abrir(vueltas: u32) -> u32 { vueltas + 2 }"
+"#;
+
+/// Lo que cambia en un reto de escribir un programa entero, con otro archivo y con lo que ve.
+const ESCRIBIR_PROGRAMA: &str = r#"
+[verificacion]
+resultado = "pruebas_pasan"
+
+[[archivo]]
+ruta = "src/botin.rs"
+plantilla = '''
+pub fn contar(lista: &str) -> usize {
+    todo!()
+}
+'''
+contenido = '''
+pub fn contar(lista: &str) -> usize {
+    lista.lines().count()
+}
+'''
+
+[escribir]
+forma = "programa"
+archivos_libres = true
+pruebas_propias = 1
+tiempo_por_prueba_ms = 1500
+plantilla = '''
+mod botin;
+
+fn main() {
+    println!("{}", botin::contar(""));
+}
+'''
+solucion = '''
+mod botin;
+
+fn main() {
+    match std::fs::read_to_string("botin.txt") {
+        Ok(lista) => println!("{}", botin::contar(&lista)),
+        Err(_) => std::process::exit(2),
+    }
+}
+'''
+
+[escribir.capacidades]
+archivos = { "botin.txt" = "oro\nplata\n" }
+entorno = { "BANDA" = "Tuerto" }
+
+[[escribir.pruebas]]
+nombre = "Cuenta el botín"
+visible = true
+salida = "2"
+
+[[escribir.pruebas]]
+nombre = "Cuenta otro botín"
+visible = true
+archivos = { "botin.txt" = "oro\n" }
+entorno = { "NOCHE" = "1" }
+salida = "1"
+
+[[escribir.pruebas]]
+nombre = "Nada de nada"
+visible = false
+archivos = { "botin.txt" = "" }
+salida = "0"
+
+[[escribir.pruebas]]
+nombre = "Avisa si algo va mal"
+visible = false
+argumentos = ["--otra"]
+codigo_de_salida = 2
+
+[[escribir.impostores]]
+nombre = "cuenta una de más"
+codigo = "pub fn contar(lista: &str) -> usize { lista.lines().count() + 1 }"
+"#;
+
+const ENCARGO: &str = r#"plataformas = ["escritorio"]
+
+[encargo]
+etapa = "etapa03_prueba"
+validacion = "salida_contiene"
+texto = "¡Aviso!"
+entrada = "50\n"
 "#;
 
 const SENALAR: &str = r#"#:schema ../../../esquema/reto.schema.json

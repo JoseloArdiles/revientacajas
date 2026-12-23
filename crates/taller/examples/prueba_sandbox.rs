@@ -67,7 +67,7 @@ fn main() {
     escribir(format!("3. Estado sin reiniciar: {}", resumen(&estado)));
     if let EstadoTaller::FaltaObjetivo { rustc } = &estado {
         let inicio = Instant::now();
-        let resultado = taller::estado::preparar(rustc);
+        let resultado = taller::estado::preparar(rustc, |linea| println!("  {linea}"));
         escribir(format!(
             "4. Preparar el taller ({} s): {}",
             inicio.elapsed().as_secs(),

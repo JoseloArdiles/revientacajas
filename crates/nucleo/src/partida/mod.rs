@@ -4,7 +4,8 @@
 //!
 //! - cambiarla, con [`Partida::despachar`];
 //! - mirarla, con [`Partida::vista`] y las vistas de cada pantalla;
-//! - guardarla y recuperarla, con [`Partida::exportar`] y [`Partida::cargar`].
+//! - guardarla y recuperarla, con [`Partida::exportar`] y [`Partida::cargar`];
+//! - saber de quién es, y llevársela a otro equipo, con [`Partida::examinar`] y [`Partida::archivo`].
 //!
 //! Cada archivo de esta carpeta es una parte de las reglas:
 //!
@@ -15,6 +16,7 @@
 //! - `logros`: qué insignias tocan;
 //! - `coleccion`: el mercado y la trastienda;
 //! - `guardado`: leer una partida guardada, también las de versiones anteriores;
+//! - `archivo`: el resumen de una partida y el archivo que se exporta;
 //! - `vistas`: lo que se enseña.
 
 use crate::mapa::{Conjunto, Mapa};
@@ -39,6 +41,7 @@ use crate::ruedas::Ruedas;
 use crate::seleccion::HistorialReto;
 use crate::vista::MarcaContrarreloj;
 
+mod archivo;
 mod cerradura;
 mod coleccion;
 mod cuentas;
@@ -48,6 +51,7 @@ mod logros;
 mod rondas;
 mod vistas;
 
+pub use archivo::{PartidaImportada, ResumenPartida};
 use cuentas::{Cuentas, DiaJugado};
 pub use guardado::{Cargada, VERSION_PARTIDA};
 use historia::Historia;
@@ -174,7 +178,7 @@ impl Partida {
         let mut azar = Azar::desde_semilla(semilla);
         Partida {
             version: VERSION_PARTIDA,
-            id: format!("p-{:08x}", azar.siguiente() >> 32),
+            id: id_nuevo(&mut azar),
             perfil: Perfil::default(),
             juego: AjustesDeJuego::default(),
             reloj: Reloj::default(),
@@ -196,6 +200,11 @@ impl Partida {
             maquina: Maquina::default(),
             azar,
         }
+    }
+
+    /// Con qué nombre se guarda: `"p-3f9a1c2e"`.
+    pub fn id(&self) -> &str {
+        &self.id
     }
 
     /// **La única puerta para cambiar la partida.** `ahora` son minutos locales desde una época
@@ -288,11 +297,13 @@ impl Partida {
                 respuesta,
                 seguridad,
                 tiempo_ms,
+                compilada,
             } => {
                 let respuesta = Contestacion::Respuesta {
                     respuesta,
                     seguridad,
                     tiempo_ms,
+                    compilada,
                 };
                 self.contestar(catalogo, &reto, respuesta, ahora)
             }
@@ -386,6 +397,11 @@ impl Partida {
     pub fn exportar(&self) -> String {
         serde_json::to_string(self).expect("la partida siempre se puede pasar a JSON")
     }
+}
+
+/// El identificador de una partida: `"p-3f9a1c2e"`.
+fn id_nuevo(azar: &mut Azar) -> String {
+    format!("p-{:08x}", azar.siguiente() >> 32)
 }
 
 impl EnJuego {

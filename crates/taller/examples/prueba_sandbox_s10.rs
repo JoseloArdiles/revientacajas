@@ -65,7 +65,7 @@ fn main() {
 
     let mut estado = buscar_rustc();
     if let EstadoTaller::FaltaObjetivo { rustc } = &estado {
-        let resultado = taller::estado::preparar(rustc);
+        let resultado = taller::estado::preparar(rustc, |linea| println!("  {linea}"));
         informe.linea(format!("Preparar el taller: {}", resultado.is_ok()));
         estado = buscar_rustc();
     }
@@ -194,13 +194,13 @@ fn main() {
             .replace("CONTAINS", "secreto.contains(c)")
             .replace("(i, (s, c))", "(_, (s, c))"),
     );
-    let atraco = jugar_atraco(&ejecutor, &buena, &turnos(), cerradura_del_jefe);
+    let atraco = jugar_atraco(&ejecutor, &buena, &turnos());
     informe.linea(format!(
         "   La buena: {:?}, alarma {:?}",
         atraco.respuestas, atraco.alarma
     ));
     let impostor = cargar(&CERRADURA.replace("CONTAINS", "secreto[..i].contains(c)"));
-    let atraco_impostor = jugar_atraco(&ejecutor, &impostor, &turnos(), cerradura_del_jefe);
+    let atraco_impostor = jugar_atraco(&ejecutor, &impostor, &turnos());
     informe.linea(format!(
         "   El impostor: {:?}, alarma {:?}",
         atraco_impostor.respuestas, atraco_impostor.alarma
@@ -240,8 +240,9 @@ fn main() {
     // (e) Varios archivos, y biblioteca más binario.
     informe.linea("\n(e) Varios archivos y biblioteca más binario");
     let archivos = banda_y_tienda(MAIN_TRES_ARCHIVOS);
-    let compilado = prefiltro::revisar_archivos(&archivos)
-        .and_then(|()| compilar_archivos(&rustc, &archivos, &Opciones::default()));
+    let compilado = prefiltro::revisar_archivos(&archivos).and_then(|()| {
+        compilar_archivos(&rustc, &archivos, &Opciones::default()).map_err(String::from)
+    });
     let tres = match compilado {
         Ok(compilado) if compilado.compila => {
             let modulo = ejecutor.cargar(&compilado.wasm).expect("wasmtime lo carga");

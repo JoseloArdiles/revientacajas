@@ -11,7 +11,8 @@ pub struct Prueba {
 }
 
 /// Un mensaje de `rustc` (error o aviso), tal como lo da `--error-format=json`.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Diagnostico {
     pub nivel: String,
     pub codigo: Option<String>,
@@ -22,6 +23,14 @@ pub struct Diagnostico {
     pub archivo: Option<String>,
     pub linea: Option<u32>,
     pub columna: Option<u32>,
+    /// Dónde acaba la marca principal: la columna final ya no se subraya, como en `rustc`.
+    #[serde(default)]
+    pub linea_final: Option<u32>,
+    #[serde(default)]
+    pub columna_final: Option<u32>,
+    /// Lo que `rustc` escribe junto a la marca principal: «value moved here».
+    #[serde(default)]
+    pub etiqueta: Option<String>,
     /// Las líneas de las marcas secundarias (`---`) en el código del jugador, ordenadas, sin
     /// repetir y sin la línea principal. La lámina las ilumina, y el motor de memoria las compara
     /// con las de su comprobador de juguete (plan 6.9.4).
@@ -33,6 +42,7 @@ pub struct Diagnostico {
 
 /// Qué pasó en una prueba.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(tag = "tipo")]
 pub enum ResultadoPrueba {
     Pasa {
@@ -46,6 +56,8 @@ pub enum ResultadoPrueba {
     Panico {
         mensaje: String,
         linea: Option<u32>,
+        #[serde(default)]
+        archivo: Option<String>,
     },
     /// Se cortó al pasar el tiempo máximo (2 s). `ms`: cuánto llevaba la prueba.
     SinTiempo {
@@ -67,6 +79,7 @@ pub enum ResultadoPrueba {
 
 /// El informe completo que el *backend* entrega al núcleo (`RegistrarTaller`).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct InformeTaller {
     pub compila: bool,
     /// Si el prefiltro lo rechazó antes de compilar, por qué.
@@ -77,6 +90,61 @@ pub struct InformeTaller {
     pub pruebas: Vec<(String, ResultadoPrueba)>,
     pub ms_compilacion: u64,
     pub ms_total: u64,
+}
+
+impl ResultadoPrueba {
+    pub fn pasa(&self) -> bool {
+        matches!(self, ResultadoPrueba::Pasa { .. })
+    }
+
+    /// Lo que lee quien juega, con la voz del juego: qué ha pasado, por qué y cómo arreglarlo (plan
+    /// 6.10.7). En Markdown en línea.
+    pub fn explicacion(&self, prueba: &str) -> String {
+        match self {
+            ResultadoPrueba::Pasa { .. } => "Pasa.".into(),
+            ResultadoPrueba::Falla { obtenido, esperado } => {
+                format!("Se esperaba `{esperado}` y tu código dejó `{obtenido}`.")
+            }
+            ResultadoPrueba::Panico {
+                mensaje,
+                linea,
+                archivo,
+            } => {
+                let sitio = match (linea, archivo.as_deref()) {
+                    (Some(linea), Some("src/main.rs") | None) => format!("Línea {linea}: "),
+                    (Some(linea), Some(archivo)) => format!("{archivo}, línea {linea}: "),
+                    (None, _) => String::new(),
+                };
+                format!("{sitio}tu programa entró en pánico. `{mensaje}`")
+            }
+            ResultadoPrueba::SinTiempo { ms } => format!(
+                "**Tu programa lleva {} en la prueba «{prueba}» y lo hemos parado.** Suele pasar con \
+                 un bucle que nunca termina. Revisa la condición de salida de tus bucles.",
+                segundos(*ms)
+            ),
+            ResultadoPrueba::PilaAgotada => format!(
+                "**Tu programa se ha quedado sin pila en la prueba «{prueba}».** Suele pasar cuando \
+                 una función se llama a sí misma sin parar."
+            ),
+            ResultadoPrueba::SinMemoria => format!(
+                "**Tu programa ha intentado usar más de 64 MB en la prueba «{prueba}».** Suele pasar \
+                 cuando un bucle añade elementos sin parar."
+            ),
+            ResultadoPrueba::SalidaDemasiadoLarga { .. } => format!(
+                "**Tu programa ha escrito más de 64 KB en la prueba «{prueba}».** Revisa si hay un \
+                 `println!` dentro de un bucle."
+            ),
+            ResultadoPrueba::Otro { detalle } => format!("{detalle}."),
+        }
+    }
+}
+
+/// 1 812 ms → «2 segundos»: nadie cuenta décimas mirando un piloto.
+fn segundos(ms: u64) -> String {
+    match (ms + 500) / 1000 {
+        0 | 1 => "1 segundo".into(),
+        n => format!("{n} segundos"),
+    }
 }
 
 impl InformeTaller {

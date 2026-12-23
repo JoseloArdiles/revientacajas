@@ -25,9 +25,11 @@ pub(crate) mod ordenar;
 mod parejas;
 mod programa;
 mod salida;
+pub(crate) mod taller;
 pub(crate) mod traza;
 
 pub use salida::{LineaComparada, Trozo, comparar_salidas, misma_salida, normalizar_salida};
+pub use taller::{ParaElTaller, para_el_taller};
 
 /// Lo que responde quien juega. Cada tipo de reto tiene su forma.
 ///
@@ -68,7 +70,7 @@ pub enum Respuesta {
     Brazos { patrones: Vec<String> },
     /// La tabla de la traza, fila a fila (T10).
     Casillas { valores: Vec<Vec<String>> },
-    /// Un programa entero, escrito «con red» (T13).
+    /// Un programa entero: escrito «con red» (T13) o, en el escritorio, arreglado a mano (T06).
     Programa { texto: String },
 }
 json::variantes! {
@@ -492,6 +494,16 @@ fn corregir(reto: &Reto, baraja: Baraja, respuesta: &Respuesta) -> Result<Correc
             },
             Respuesta::Zonas { valores },
         ) => arreglos::zonas(reto, prohibido, arreglos, valores),
+        (
+            Cuerpo::Arreglar {
+                modo: ModoRespuesta::Escribir,
+                edicion_libre_escritorio: true,
+                prohibido,
+                arreglos,
+                ..
+            },
+            Respuesta::Programa { texto },
+        ) => taller::programa_arreglado(reto, prohibido, arreglos, texto),
         // T08
         (
             Cuerpo::EncontrarBug {

@@ -97,6 +97,7 @@ fn traducir(intencion: &Intencion, catalogo: &Catalogo, partida: &Partida) -> Ac
         respuesta,
         seguridad: None,
         tiempo_ms: 0,
+        compilada: None,
     };
     let cualquiera = Respuesta::Opcion { indice: 0 };
     match intencion {

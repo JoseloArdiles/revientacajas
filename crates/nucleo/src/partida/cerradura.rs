@@ -19,7 +19,7 @@ use crate::dominio::{CambioDeLlave, Desenlace, Llave, Origen, Oxido};
 use crate::economia::{Botin, Tropiezo, factor_tras, valor_de_la_rueda};
 use crate::error::ErrorNucleo;
 use crate::evaluar::{Explicacion, Respuesta, RespuestaPorque, Veredicto};
-use crate::evaluar::{evaluar, ofrecer, sin_responder};
+use crate::evaluar::{evaluar, ofrecer, sin_responder, taller::dictar};
 use crate::oficio::MotivoOficio;
 use crate::perfil::Dificultad;
 use crate::ruedas::{EstadoRueda, Fuente, LlaveAntes, Marcha, PILOTOS_POR_CAJA};
@@ -46,6 +46,7 @@ pub(super) enum Contestacion {
         respuesta: Respuesta,
         seguridad: Option<Seguridad>,
         tiempo_ms: u32,
+        compilada: Option<bool>,
     },
     NoLoSe,
 }
@@ -253,12 +254,14 @@ impl Partida {
                 respuesta,
                 seguridad,
                 tiempo_ms,
-            } => (
-                evaluar(mesa.reto, baraja, &respuesta)?,
-                Some(respuesta),
-                seguridad,
-                tiempo_ms,
-            ),
+                compilada,
+            } => {
+                let mut explicacion = evaluar(mesa.reto, baraja, &respuesta)?;
+                if let Some(funciona) = compilada {
+                    dictar(&mut explicacion, funciona);
+                }
+                (explicacion, Some(respuesta), seguridad, tiempo_ms)
+            }
             Contestacion::NoLoSe => (sin_responder(mesa.reto, baraja)?, None, None, 0),
         };
         let veredicto = explicacion.veredicto;

@@ -4,7 +4,7 @@ mod comun;
 
 use comun::*;
 use nucleo::contenido::*;
-use nucleo::evaluar::{Estado, Explicacion, evaluar, sin_responder, soluciones};
+use nucleo::evaluar::{Estado, Explicacion, evaluar, para_el_taller, sin_responder, soluciones};
 use nucleo::*;
 
 /// Todas las pruebas barajan igual: lo que importa es que se corrija lo que se ve.
@@ -176,9 +176,7 @@ fn una_respuesta_que_no_encaja_es_un_error() {
         Respuesta::Casillas {
             valores: vec![textos(&["1", " "]); 3],
         },
-        Respuesta::Programa {
-            texto: "fn main() {}".into(),
-        },
+        Respuesta::Programa { texto: " ".into() },
     ];
     for reto in &retos {
         for respuesta in &todas {
@@ -1202,6 +1200,89 @@ fn en_la_traza_cuenta_el_valor_y_no_como_se_escribe() {
 // ---------------------------------------------------------------------------------------------
 // T13: escribir con red
 // ---------------------------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------------------------
+// Las respuestas desconocidas, en el escritorio
+// ---------------------------------------------------------------------------------------------
+
+#[test]
+fn el_taller_recibe_el_programa_con_la_respuesta_puesta() {
+    let hueco = el_triple();
+    let rellenar = |segundo: &str| Respuesta::Huecos {
+        valores: textos(&["-> u32", segundo]),
+    };
+    let encargo = para_el_taller(&hueco, &rellenar("n + n + n")).unwrap();
+    assert_eq!(encargo.archivos.len(), 1);
+    assert_eq!(encargo.archivos[0].ruta, "src/main.rs");
+    assert_eq!(
+        encargo.archivos[0].codigo,
+        "fn triple(n: u32) -> u32 { n + n + n }\n"
+    );
+    // Lo que ya se sabe corregir no hay que compilarlo.
+    assert_eq!(para_el_taller(&hueco, &rellenar("n * 3")), None);
+    assert_eq!(para_el_taller(&hueco, &rellenar("n * 3;")), None);
+
+    let arreglo = Respuesta::Zonas {
+        valores: textos(&["impl AsRef<str>", "&botin"]),
+    };
+    let encargo = para_el_taller(&sin_perder_el_botin(ModoRespuesta::Escribir), &arreglo).unwrap();
+    assert!(
+        encargo.archivos[0]
+            .codigo
+            .starts_with("fn guardar(maletin: impl AsRef<str>) {}\n")
+    );
+
+    // «Con red»: si falta un nombre del enunciado, que compile no basta.
+    let programa = |texto: &str| Respuesta::Programa {
+        texto: texto.into(),
+    };
+    let con_nombre = programa("fn main() { let intentos = 3 - 1; println!(\"{intentos}\"); }");
+    let encargo = para_el_taller(&con_red(), &con_nombre).unwrap();
+    assert_eq!(encargo.salida.texto, "2\n");
+    let sin_nombre = programa("fn main() { println!(\"2\"); }");
+    assert_eq!(para_el_taller(&con_red(), &sin_nombre), None);
+}
+
+#[test]
+fn en_el_escritorio_se_puede_cambiar_el_programa_entero() {
+    let reto = sin_perder_el_botin(ModoRespuesta::Escribir);
+    let escribir = |texto: &str| Respuesta::Programa {
+        texto: texto.into(),
+    };
+    let con_la_firma = escribir(
+        "fn guardar(maletin: &str) {}\nfn main() {\n    // sin perderlo\n    guardar(&botin);\n}\n",
+    );
+    // Escrito a mano, sigue siendo uno de los arreglos conocidos.
+    let conocido = corregir(&reto, con_la_firma);
+    assert_eq!(conocido.veredicto, Veredicto::AbiertaConNota);
+    let igual = escribir("fn guardar(maletin: String) {}\nfn main() {\n    guardar(botin);\n}\n");
+    assert!(evaluar(&reto, BARAJA, &igual).is_err());
+    let prohibido = escribir("fn main() { guardar(botin.to_owned()); }");
+    assert_eq!(corregir(&reto, prohibido).veredicto, Veredicto::Alarma);
+
+    let otro = escribir("fn main() { println!(\"hola\"); }");
+    assert_eq!(
+        corregir(&reto, otro.clone()).veredicto,
+        Veredicto::Desconocida
+    );
+    let encargo = para_el_taller(&reto, &otro).unwrap();
+    assert_eq!(
+        encargo.archivos[0].codigo,
+        "fn main() { println!(\"hola\"); }"
+    );
+
+    // Si el reto no lo permite, solo se tocan las zonas.
+    let mut cerrado = reto.clone();
+    let Cuerpo::Arreglar {
+        edicion_libre_escritorio,
+        ..
+    } = &mut cerrado.cuerpo
+    else {
+        panic!("es de arreglar");
+    };
+    *edicion_libre_escritorio = false;
+    assert!(evaluar(&cerrado, BARAJA, &otro).is_err());
+}
 
 fn con_red() -> Reto {
     let programa = |linea: &str| {

@@ -3,26 +3,44 @@
 //! Abre una ventana con la misma web de `app/` y el mismo núcleo en WebAssembly, y añade el
 //! **taller**: compilar y probar Rust de verdad con el `rustc` del jugador (plan maestro 6.10).
 //!
-//! La interfaz solo puede llamar a los comandos de esta lista y a `open_url` del *plugin* opener,
-//! limitado a las direcciones de `capabilities/predeterminada.json`. Los argumentos de `rustc`
-//! los pone el taller, nunca la interfaz.
+//! La interfaz solo puede llamar a los comandos con permiso en `capabilities/predeterminada.json` y a
+//! `open_url` del *plugin* opener, limitado a las direcciones que dice ese archivo. Los argumentos de
+//! `rustc` los pone el taller, y las rutas de los archivos, este programa: nunca la interfaz.
+//!
+//! - [`comandos_taller`]: compilar, probar y ejecutar; [`trabajos`] guarda el código a medias.
+//! - [`comandos_partidas`]: guardar y cargar, sobre el almacén de [`partidas`].
+//! - [`propuestas`]: las respuestas que funcionan y el juego no conocía.
+//! - `datos_uso`: enviar los datos de uso, solo con su *feature*.
 
 // En Windows, sin ventana de consola detrás de la app (solo en la versión de publicación). Las
 // pruebas (`cargo test --release`) se quedan con su consola para que se vea lo que escriben.
 #![cfg_attr(all(not(debug_assertions), not(test)), windows_subsystem = "windows")]
 
 // El puerto de depuración solo existe en `tauri dev` o con la *feature* de las pruebas (S9).
+mod comandos_partidas;
+mod comandos_taller;
+#[cfg(feature = "datos-uso")]
+mod datos_uso;
 #[cfg(any(debug_assertions, feature = "depuracion-remota"))]
 mod depuracion;
 mod navegacion;
+mod partidas;
+mod propuestas;
 #[cfg(feature = "recordatorio")]
 mod recordatorio;
+mod trabajos;
 
+use std::sync::Arc;
 use std::time::Instant;
 
-use taller::{EstadoTaller, InformeTaller, Prueba};
 use tauri::webview::NewWindowResponse;
-use tauri::{State, WebviewWindowBuilder};
+use tauri::{Manager, State, WebviewWindowBuilder};
+
+use comandos_partidas::*;
+use comandos_taller::*;
+use partidas::Almacen;
+use propuestas::Propuestas;
+use trabajos::Trabajos;
 
 /// Cuándo arrancó la app, para medir cuánto tarda en tener el núcleo listo.
 struct Arranque(Instant);
@@ -34,55 +52,17 @@ fn nucleo_listo(version: String, arranque: State<'_, Arranque>) {
     println!("nucleo_listo: núcleo {version} cargado en la app de escritorio a los {ms} ms");
 }
 
-/// ¿Hay Rust en el equipo y está listo para el taller? Busca sin depender del PATH heredado.
-#[tauri::command]
-async fn estado_taller() -> EstadoTaller {
-    tauri::async_runtime::spawn_blocking(taller::buscar_rustc)
-        .await
-        .unwrap_or(EstadoTaller::SinRust)
-}
-
-/// «Preparar el taller»: `rustup target add wasm32-wasip1`, solo tras confirmar el jugador.
-#[tauri::command]
-async fn preparar_taller() -> Result<String, String> {
-    tauri::async_runtime::spawn_blocking(|| match taller::buscar_rustc() {
-        EstadoTaller::FaltaObjetivo { rustc } | EstadoTaller::Listo { rustc } => {
-            taller::estado::preparar(&rustc)
-        }
-        EstadoTaller::RustAntiguo { .. } => {
-            Err("Tu Rust es anterior a la 1.85. Ejecuta `rustup update` y vuelve a probar.".into())
-        }
-        EstadoTaller::SinRust => Err("No se ha encontrado Rust en este equipo.".into()),
-    })
-    .await
-    .map_err(|e| e.to_string())?
-}
-
-/// «Compilar y probar» el código del taller libre del *spike* S2 contra sus pruebas.
-#[tauri::command]
-async fn probar_codigo(codigo: String) -> InformeTaller {
-    tauri::async_runtime::spawn_blocking(move || match taller::buscar_rustc() {
-        EstadoTaller::Listo { rustc } => {
-            taller::probar(&rustc, &codigo, &pruebas_del_taller_libre())
-        }
-        otro => InformeTaller::error(format!("El taller no está preparado: {otro:?}")),
-    })
-    .await
-    .unwrap_or_else(|e| InformeTaller::error(e.to_string()))
-}
-
-/// Las pruebas del reto de ejemplo: una función `saludo(nombre)` que devuelve un saludo.
-fn pruebas_del_taller_libre() -> Vec<Prueba> {
-    vec![
-        Prueba {
-            nombre: "Saluda a Reme".into(),
-            codigo: "comparar(saludo(\"Reme\"), String::from(\"¡Hola, Reme!\"));".into(),
-        },
-        Prueba {
-            nombre: "Saluda al Tuerto".into(),
-            codigo: "comparar(saludo(\"Tuerto\"), String::from(\"¡Hola, Tuerto!\"));".into(),
-        },
-    ]
+/// Lo que hace falta antes de enseñar nada: dónde se guarda cada cosa, y la ventana.
+fn preparar(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
+    // `%APPDATA%\online.joseardiles.revientacajas`: lo que no se puede perder.
+    let datos = app.path().app_data_dir()?;
+    // `%LOCALAPPDATA%\...`: el código a medias, que no hace falta llevarse a otro equipo.
+    let del_equipo = app.path().app_local_data_dir()?;
+    let propuestas = Propuestas::en(datos.join("propuestas.json"));
+    let trabajos = Trabajos::en(del_equipo.join("taller"));
+    app.manage(Arc::new(Taller::nuevo(trabajos, propuestas)?));
+    app.manage(Arc::new(Almacen::en(datos)));
+    crear_ventana(app)
 }
 
 /// Crea la ventana del juego. No la crea Tauri solo (en `tauri.conf.json` tiene
@@ -150,7 +130,16 @@ fn main() {
     }
 
     let app = tauri::Builder::default()
+        // Va el primero: si el juego ya está abierto, enseña su ventana y este se cierra.
+        .plugin(tauri_plugin_single_instance::init(|app, _, _| {
+            if let Some(ventana) = app.get_webview_window("main") {
+                let _ = ventana.unminimize();
+                let _ = ventana.set_focus();
+            }
+        }))
         .manage(Arranque(Instant::now()))
+        // Solo se usa desde Rust, para exportar e importar: la interfaz no tiene permiso.
+        .plugin(tauri_plugin_dialog::init())
         // Abre los enlaces externos en el navegador del sistema. Qué direcciones puede pedir la
         // interfaz lo dice la capacidad, no el *plugin* (ver `capabilities/`).
         .plugin(tauri_plugin_opener::init());
@@ -158,15 +147,82 @@ fn main() {
     #[cfg(feature = "recordatorio")]
     let app = app.plugin(tauri_plugin_notification::init());
 
-    app.setup(crear_ventana)
+    app.setup(preparar)
         .invoke_handler(tauri::generate_handler![
             nucleo_listo,
             estado_taller,
             preparar_taller,
+            parar_taller,
+            reto_del_taller,
+            comprobar_codigo,
             probar_codigo,
+            probar_reto,
+            medir_proyecto,
+            probar_programa,
+            probar_pruebas_propias,
+            probar_respuesta,
+            etapas_del_taller,
+            copia_de_etapa,
+            ejecutar_etapa,
+            probar_etapa,
+            comprobar_encargo,
+            leer_trabajo,
+            guardar_trabajo,
+            olvidar_trabajo,
+            abrir_en_editor,
+            cuantas_propuestas,
+            exportar_propuestas,
+            lista_de_partidas,
+            cargar_partida,
+            guardar_partida,
+            copias_de_partida,
+            restaurar_copia,
+            borrar_partida,
+            partidas_borradas,
+            recuperar_partida,
+            vaciar_borradas,
+            exportar_partida,
+            importar_partida,
+            #[cfg(feature = "datos-uso")]
+            datos_uso::datos_uso_enviar,
+            #[cfg(feature = "datos-uso")]
+            datos_uso::datos_uso_borrar,
             #[cfg(feature = "recordatorio")]
             recordatorio::probar_recordatorio,
         ])
         .run(tauri::generate_context!())
         .expect("no se pudo arrancar la app de escritorio");
+}
+
+#[cfg(test)]
+mod pruebas {
+    use std::collections::BTreeSet;
+
+    /// Un comando está en tres sitios: `build.rs` crea su permiso, la capacidad se lo da a la ventana y
+    /// `generate_handler!` lo atiende. Si falta en uno, solo se vería al llamarlo.
+    #[test]
+    fn cada_comando_esta_en_los_tres_sitios() {
+        let entre = |texto: &'static str, de: &str, a: &str| {
+            let desde = texto.split_once(de).unwrap().1;
+            desde.split_once(a).unwrap().0.lines().map(str::trim)
+        };
+        let declarados: BTreeSet<String> = entre(include_str!("../build.rs"), "= &[", "];")
+            .filter_map(|l| l.strip_prefix('"')?.strip_suffix("\","))
+            .map(String::from)
+            .collect();
+        let permitidos: BTreeSet<String> = include_str!("../capabilities/predeterminada.json")
+            .lines()
+            .filter_map(|l| l.trim().strip_prefix("\"allow-")?.strip_suffix("\","))
+            .map(|c| c.replace('-', "_"))
+            .collect();
+        let atendidos: BTreeSet<String> =
+            entre(include_str!("main.rs"), "generate_handler![", "])")
+                .filter(|l| !l.starts_with('#'))
+                .filter_map(|l| l.strip_suffix(',')?.rsplit("::").next())
+                .map(String::from)
+                .collect();
+        assert!(declarados.len() > 30);
+        assert_eq!(declarados, permitidos);
+        assert_eq!(declarados, atendidos);
+    }
 }

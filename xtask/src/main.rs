@@ -27,6 +27,7 @@ use xtask::peso::{con_brotli, kb};
 mod orden_contenido;
 mod orden_fuentes;
 mod orden_tokens;
+mod tipos_taller;
 
 fn main() -> ExitCode {
     let argumentos: Vec<String> = env::args().skip(1).collect();
@@ -98,12 +99,18 @@ const LAMINAS: Modulo = Modulo {
     presupuesto: 120 * 1024,
 };
 
-/// Compila los dos WASM, genera su JavaScript y sus tipos, y dice lo que pesan.
+/// Dónde van el JavaScript y los tipos generados. No se versionan.
+const GENERADO: &str = "app/src/lib/nucleo/generado";
+
+/// Compila los dos WASM, genera su JavaScript y sus tipos, y dice lo que pesan. Los tipos del taller van
+/// al lado, aunque no sean de ningún WASM.
 fn orden_wasm(desarrollo: bool, completa: bool) -> Result<[Medida; 2], String> {
-    Ok([
+    let medidas = [
         compilar_wasm(&NUCLEO, desarrollo, completa)?,
         compilar_wasm(&LAMINAS, desarrollo, false)?,
-    ])
+    ];
+    tipos_taller::escribir(&raiz().join(GENERADO))?;
+    Ok(medidas)
 }
 
 /// Compila uno, ejecuta wasm-bindgen y devuelve lo que pesa el `.wasm` final.
@@ -135,7 +142,7 @@ fn compilar_wasm(modulo: &Modulo, desarrollo: bool, completa: bool) -> Result<Me
         .join("target/wasm32-unknown-unknown")
         .join(carpeta_perfil)
         .join(format!("{}.wasm", paquete.replace('-', "_")));
-    let salida = raiz.join("app/src/lib/nucleo/generado");
+    let salida = raiz.join(GENERADO);
     fs::create_dir_all(&salida)
         .map_err(|e| format!("no se pudo crear {}: {e}", salida.display()))?;
     let mut bindgen = Command::new("wasm-bindgen");

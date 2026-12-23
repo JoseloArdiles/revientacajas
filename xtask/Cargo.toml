@@ -25,7 +25,9 @@ nucleo = { path = "../crates/nucleo" }
 # Leer y validar los guiones de las láminas, que viajan en el JSON de su distrito (plan 6.9).
 memoria = { path = "../crates/memoria" }
 # El taller compila con el rustc real hacia wasm32-wasip1 y ejecuta en wasmtime con límites.
-taller = { path = "../crates/taller" }
+taller = { path = "../crates/taller", features = ["ts"] }
+# Leer las declaraciones de TypeScript de los tipos del taller. La misma versión que en `nucleo`.
+tsify = { version = "0.5.8", default-features = false, features = ["json"] }
 # Carpeta temporal para compilar en nativo (la misma versión que usa el taller).
 tempfile = "3.27.0"
 

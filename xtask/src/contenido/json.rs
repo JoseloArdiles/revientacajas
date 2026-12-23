@@ -51,11 +51,11 @@ pub enum Perfil {
 }
 
 impl Perfil {
-    fn trae_distrito(self, distrito: &leer::Distrito) -> bool {
+    pub(super) fn trae_distrito(self, distrito: &leer::Distrito) -> bool {
         self == Perfil::Desarrollo || distrito.fuente.publicado
     }
 
-    fn trae_reto(self, reto: &RetoLeido) -> bool {
+    pub(super) fn trae_reto(self, reto: &RetoLeido) -> bool {
         match self {
             Perfil::Desarrollo => reto.fuente.estado != Estado::Retirado,
             Perfil::Publicacion => reto.fuente.estado == Estado::Publicado,

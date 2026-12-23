@@ -674,6 +674,36 @@ fn un_encargo_se_cobra_una_vez() {
     assert_eq!(ciudad.vista().oficio.puntos, 40);
 }
 
+/// Sin las fases escritas, un proyecto redondo se queda sin el primer metal: no es de orfebre.
+#[test]
+fn la_rubrica_junta_lo_medido_en_el_taller_con_las_fases_de_la_partida() {
+    let mut ciudad = Ciudad::nueva(18);
+    let medidas = MedidasProyecto {
+        atraco_limpio: true,
+        pruebas_propias: 8,
+        prueba_vacio: true,
+        prueba_repetidos: true,
+        prueba_tildes: true,
+        descubre_chapuzas: true,
+        sin_panicos: true,
+        errores_claros: true,
+        display_de_errores: true,
+        modulos_aparte: 1,
+        biblioteca: true,
+        ..MedidasProyecto::default()
+    };
+    let eventos = ciudad.hacer(Accion::RegistrarTaller {
+        informe: InformeTaller::Rubrica { medidas },
+    });
+    let Some(Evento::RubricaLista { rubrica }) = eventos.first() else {
+        panic!("falta la rúbrica: {eventos:?}");
+    };
+    assert!(!rubrica.orfebre);
+    let sin_metal = rubrica.notas.iter().filter(|n| n.metal.is_none());
+    let criterios: Vec<Criterio> = sin_metal.map(|n| n.criterio).collect();
+    assert_eq!(criterios, [Criterio::Funciona]);
+}
+
 // ---------------------------------------------------------------------------------------------
 // La máquina del Tuerto y la partida guardada
 // ---------------------------------------------------------------------------------------------
@@ -754,6 +784,58 @@ fn escribir_la_partida_de_esta_version() {
         env!("CARGO_MANIFEST_DIR")
     );
     std::fs::write(ruta, partida_vivida().partida.exportar() + "\n").unwrap();
+}
+
+/// La pantalla «¿Quién juega?» y los archivos que se exportan no necesitan el contenido del juego.
+#[test]
+fn de_quien_es_una_partida_y_su_archivo() {
+    let ciudad = partida_vivida();
+    let guardada = ciudad.partida.exportar();
+    let resumen = Partida::examinar(&guardada).unwrap();
+    assert_eq!(resumen.perfil, ciudad.vista().perfil);
+    assert_eq!(resumen.pestillos, [1]);
+    assert_eq!(
+        (resumen.version, resumen.terminada),
+        (VERSION_PARTIDA, false)
+    );
+    assert!(resumen.llaves > 0 && resumen.ultimo_dia.is_some());
+
+    let archivo = Partida::archivo(&guardada, "1.2.3").unwrap();
+    let principio = r#"{"tipo":"partida de Revientacajas","version_juego":"1.2.3","version":1,"#;
+    assert!(archivo.starts_with(principio), "{archivo:.90}");
+    // Sin semilla vuelve la misma, también con la marca que ponen algunos editores.
+    let misma = Partida::importar(&format!("\u{feff}{archivo}\n"), None).unwrap();
+    assert_eq!(
+        (misma.partida, misma.resumen),
+        (guardada.clone(), resumen.clone())
+    );
+    // Con ella es otra partida igual: cambia el identificador y nada más.
+    let nueva = Partida::importar(&archivo, Some(7)).unwrap();
+    assert_ne!(nueva.resumen.id, resumen.id);
+    assert_eq!(
+        nueva.partida,
+        guardada.replace(&resumen.id, &nueva.resumen.id)
+    );
+    assert_eq!(Partida::importar(&guardada, None).unwrap().resumen, resumen);
+
+    for ajeno in [
+        "",
+        "hola",
+        "[1]",
+        "{}",
+        r#"{"tipo":"otra cosa","version":1}"#,
+    ] {
+        let error = Partida::importar(ajeno, None).unwrap_err();
+        assert!(error.to_string().contains("no es una partida"), "{ajeno}");
+    }
+    // El identificador es el nombre de una carpeta: no puede ser una ruta.
+    let ruta = guardada.replace(&resumen.id, "../../otra");
+    let error = Partida::examinar(&ruta).unwrap_err().to_string();
+    assert!(error.contains("identificador"), "{error}");
+    // Y una de una versión más nueva se dice, sin tocarla.
+    let nueva = guardada.replacen("\"version\":1", "\"version\":99", 1);
+    let error = Partida::examinar(&nueva).unwrap_err();
+    assert_eq!(error, ErrorNucleo::PartidaDeOtraVersion { version: 99 });
 }
 
 #[test]

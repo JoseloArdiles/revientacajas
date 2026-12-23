@@ -15,6 +15,7 @@ use crate::economia::{BOTIN_CAMARA, BOTIN_TAQUILLA, prima, valor_de_la_rueda};
 use crate::error::ErrorNucleo;
 use crate::maquina::probar_en;
 use crate::oficio::MotivoOficio;
+use crate::rubrica::{self, Fases};
 use crate::ruedas::{Cobro, EstadoRueda, Fuente, Marcha, Ruedas};
 
 /// La taquilla de la estación se juega con las reglas de la hucha de la terminal: 3 cifras y 6
@@ -381,10 +382,17 @@ impl Partida {
                     self.ganar_oficio(MotivoOficio::Taller, OFICIO_ENCARGO, &mut eventos);
                 }
             }
-            InformeTaller::Rubrica { todo_pan_de_oro } => {
-                if todo_pan_de_oro {
+            InformeTaller::Rubrica { medidas } => {
+                let escrita = |fase: &str| self.fase_escrita(catalogo, fase);
+                let fases = Fases {
+                    cerradura: ["PF1", "PF2", "PF3", "PF4"].into_iter().all(escrita),
+                    chivato: escrita("PF5"),
+                };
+                let rubrica = rubrica::calcular(&medidas, fases);
+                if rubrica.orfebre {
                     self.cuentas.sumar(Medida::RubricasDeOro);
                 }
+                eventos.push(Evento::RubricaLista { rubrica });
             }
             InformeTaller::Escrito {
                 superado: false, ..
@@ -403,6 +411,15 @@ impl Partida {
             }
         }
         Ok(eventos)
+    }
+
+    /// ¿Se ha escrito en el taller esta fase del Banco Central?
+    fn fase_escrita(&self, catalogo: &Catalogo, fase: &str) -> bool {
+        let escritas = self.historia.paradas.get(&Parada::Banco);
+        let mut cajas = catalogo.cajas().iter();
+        cajas
+            .find(|c| c.reto.as_ref().is_some_and(|r| r.0 == fase))
+            .is_some_and(|caja| escritas.is_some_and(|p| p.escritas.contains(&caja.id)))
     }
 
     /// Se ha escrito el programa de una caja del distrito y pasa sus pruebas. Abre la caja igual que el

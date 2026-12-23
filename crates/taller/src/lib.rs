@@ -20,18 +20,37 @@
 //! - [`cerradura`]: «tu cerradura» como módulo WASM al que el juego habla por tuberías (fase 6).
 //! - [`azar`]: la copia de una etapa con `rand` que compila sin Cargo.
 //! - [`compilar::compilar_archivos`]: varios archivos, y biblioteca más binario.
+//!
+//! Y lo que se juega con todo eso:
+//!
+//! - [`retos`]: los retos de escribir código, con sus pruebas ocultas y sus chapuzas ([`contenido`]).
+//! - [`correr`]: ejecutar un programa línea a línea y probar una respuesta que el juego no conocía.
+//! - [`etapas`]: las 14 etapas de `examples/` y sus encargos.
+//! - [`proyecto`]: medir el proyecto final para su rúbrica.
+//! - [`turnos`]: una sola compilación a la vez, y poder pararla.
 
 pub mod arnes;
 pub mod azar;
 pub mod cerradura;
 pub mod compilar;
+pub mod contenido;
+pub mod correr;
 pub mod ejecutar;
+mod entrada;
 pub mod estado;
+pub mod etapas;
+pub mod firmas;
 pub mod informe;
+pub mod mezcla;
 pub mod prefiltro;
+mod proceso;
 pub mod propias;
+pub mod proyecto;
+pub mod retos;
+pub mod turnos;
 
-pub use compilar::{Archivo, Opciones};
+pub use compilar::{Archivo, Fallo, Opciones};
+pub use contenido::ContenidoTaller;
 pub use ejecutar::{Capacidades, Ejecucion, FinPrograma};
 pub use estado::{EstadoTaller, Rustc, buscar_rustc};
 pub use informe::{Diagnostico, InformeTaller, Prueba, ResultadoPrueba};
@@ -47,7 +66,7 @@ pub fn probar(rustc: &Rustc, codigo: &str, pruebas: &[Prueba]) -> InformeTaller 
     let fuente = arnes::montar(codigo, pruebas);
     let compilado = match compilar::compilar(rustc, &fuente.codigo) {
         Ok(compilado) => compilado,
-        Err(error) => return InformeTaller::error(error),
+        Err(fallo) => return InformeTaller::error(fallo.to_string()),
     };
     if !compilado.compila {
         let mut informe = InformeTaller::no_compila(compilado.diagnosticos, compilado.ms);

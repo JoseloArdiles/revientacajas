@@ -18,6 +18,7 @@ use crate::evaluar::{Explicacion, Respuesta};
 use crate::maquina::JugadaMaquina;
 use crate::oficio::MotivoOficio;
 use crate::perfil::Perfil;
+use crate::rubrica::{MedidasProyecto, Rubrica};
 use crate::vista::{VistaPartida, VistaPista};
 
 /// Lo que la interfaz le pide al núcleo.
@@ -48,6 +49,10 @@ pub enum Accion {
         #[serde(default)] // En TypeScript se puede omitir.
         seguridad: Option<Seguridad>,
         tiempo_ms: u32,
+        /// Lo que dijo el compilador del taller de una respuesta que no estaba en ninguna lista: si
+        /// funciona. Sin taller no se manda, y esa respuesta se queda sin corregir.
+        #[serde(default)]
+        compilada: Option<bool>,
     },
     /// Pulsó «No lo sé todavía».
     NoLoSe {
@@ -126,7 +131,7 @@ pub enum Accion {
 json::variantes! {
     Accion {
         Entrar, EmpezarCaja { parada, caja }, EmpezarRonda { asunto }, Dejar,
-        Responder { reto, respuesta, seguridad, tiempo_ms }, NoLoSe { reto },
+        Responder { reto, respuesta, seguridad, tiempo_ms, compilada }, NoLoSe { reto },
         ResponderPorque { reto, razon }, PedirPista { reto }, ComprarSilenciador,
         PonerSilenciador { caja }, BajarMarcha { caja, aceptar }, TerminarRefuerzo { concepto },
         ProbarCombinacion { caja, combinacion }, Maquina { jugada }, CambiarPerfil { perfil },
@@ -320,13 +325,13 @@ pub enum InformeTaller {
     Etapa { etapa: String },
     /// Un encargo de una etapa, comprobado.
     Encargo { etapa: String, encargo: String },
-    /// La rúbrica del Banco Central.
-    Rubrica { todo_pan_de_oro: bool },
+    /// Lo que se ha medido del proyecto del Banco Central. El metal lo pone el núcleo.
+    Rubrica { medidas: MedidasProyecto },
 }
 json::variantes! {
     InformeTaller {
         Preparado { rustc }, Escrito { reto, superado, compilaciones, pruebas_propias, impostores },
-        Etapa { etapa }, Encargo { etapa, encargo }, Rubrica { todo_pan_de_oro },
+        Etapa { etapa }, Encargo { etapa, encargo }, Rubrica { medidas },
     }
 }
 
@@ -451,6 +456,10 @@ pub enum Evento {
     /// El sello de hoy, del 1 al 40.
     SelloPegado {
         sello: u8,
+    },
+    /// La rúbrica del proyecto final: un metal por criterio y qué falta para el siguiente.
+    RubricaLista {
+        rubrica: Rubrica,
     },
     /// La taquilla (o la máquina del Tuerto) contestó a una combinación, con una pista por cifra.
     CombinacionProbada {

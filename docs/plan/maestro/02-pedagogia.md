@@ -820,6 +820,10 @@ Cuando una respuesta escrita (un hueco, un arreglo, un brazo) no está en ningun
 | Web | «No tengo esa respuesta en mis planos. Estas son las que sí abren la caja: [...]. Si crees que la tuya también vale, pruébala en la versión de escritorio o en el Playground oficial.» | **Intento neutro**: sin piloto y sin perder botín. El reto vuelve más tarde en la misma caja y su siguiente acierto cuenta como acierto con chuleta, porque ya viste las respuestas **[canon K41]** |
 | Escritorio | El taller compila el programa con tu respuesta y lo ejecuta. Si funciona: «Tu respuesta no estaba en mis planos y funciona: la apunto». Si no, la ficha real | Lo que diga la compilación |
 
+El núcleo monta el programa con la respuesta puesta (`Motor.para_el_taller`), el taller lo ejecuta y la
+interfaz le devuelve al núcleo lo que dijo (`compilada`, en la acción `Responder`). Si a la respuesta le
+falta algo que el enunciado exige, como un nombre obligatorio, no se compila: seguiría sin valer.
+
 Las respuestas nuevas válidas se guardan en `propuestas.json`; «Exportar propuestas» crea un archivo
 que puedes enviar a quien mantiene el contenido. Tu respuesta nunca se envía sola: si compartes
 datos de uso, solo sale que en ese reto hubo una respuesta desconocida, nunca cuál era (2.10.3)
@@ -4056,9 +4060,11 @@ necesitar nada más (las etapas con `rand` usan el módulo `azar` de la plantill
 
 ### 2.11.2 El taller (solo escritorio)
 
-- **Nunca toca el repositorio.** «Preparar el taller» copia el proyecto (`Cargo.toml`, `Cargo.lock`,
-  `examples/` y `src/`) a una carpeta de trabajo (en Windows, `%LOCALAPPDATA%\Revientacajas\taller\`)
-  y trabaja ahí. «Restaurar el original» vuelve a empezar.
+- **Nunca toca el repositorio.** Las 14 etapas van dentro del programa, ya con el módulo `azar` en lugar de
+  `rand`. El código a medias se guarda como un pequeño proyecto Cargo por reto o por etapa, en
+  `%LOCALAPPDATA%\online.joseardiles.revientacajas\taller\<reto>\`, para poder abrirlo en un editor.
+  No es `%LOCALAPPDATA%\Revientacajas\`: ahí se instala el juego, y una actualización podría borrarlo.
+  «Restaurar el original» quita ese proyecto.
 - **Botones:** «Compilar y probar» (`Ctrl` + `Intro`), «Abrir en mi editor» (se recomienda la
   extensión rust-analyzer) y «Restaurar el original».
 - **Encargos:** cada RETO de las etapas se convierte en un encargo T14 con validación automática

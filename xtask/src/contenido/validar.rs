@@ -15,7 +15,7 @@ use super::fuente::*;
 use super::leer::{Contenido, RetoLeido};
 use super::salida::{en_una_linea, misma_salida};
 use super::textos::{self, TerminoProhibido};
-use super::{Problemas, catalogos, coleccion, distrito, laminas, referencias};
+use super::{Problemas, catalogos, coleccion, distrito, laminas, referencias, taller};
 
 /// Máximo parecido entre la chuleta y el reto (6.6.6): «parecido, no igual».
 pub const PARECIDO_MAXIMO_CHULETA: f64 = 0.8;
@@ -441,8 +441,13 @@ pub fn validar_reto(
             );
         }
     }
-    if let Some(t) = f.escribir.as_ref().filter(|t| t.red) {
-        validar_con_red(t, ruta, problemas);
+    match &f.escribir {
+        Some(t) if t.red => validar_con_red(t, ruta, problemas),
+        Some(t) => taller::validar_escribir(f, t, ruta, problemas),
+        None => {}
+    }
+    if let Some(t) = &f.encargo {
+        taller::validar_encargo(t, ruta, problemas);
     }
     if !f.tipo.se_verifica() {
         problemas.aviso(
@@ -556,7 +561,12 @@ fn validar_archivos(f: &RetoFuente, ruta: &str, problemas: &mut Problemas) {
             problemas,
         );
     }
-    if !f.archivo.is_empty() && f.codigo.is_none() {
+    let escribir = f.tipo == TipoReto::Escribir;
+    if !escribir && f.archivo.iter().any(|a| a.plantilla.is_some()) {
+        let mensaje = "`plantilla` es solo de los retos de escribir";
+        problemas.error(ruta, "[[archivo]]", mensaje);
+    }
+    if !f.archivo.is_empty() && f.codigo.is_none() && !escribir {
         problemas.error(
             ruta,
             "[[archivo]]",

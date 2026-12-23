@@ -25,10 +25,11 @@
 use std::ops::Range;
 use std::time::Instant;
 
+use proc_macro2::{TokenStream, TokenTree};
 use serde::{Deserialize, Serialize};
 use syn::{Attribute, Item, Meta};
 
-use crate::compilar::{Archivo, Opciones, compilar, compilar_archivos};
+use crate::compilar::{Archivo, Fallo, Opciones, compilar_archivos};
 use crate::ejecutar::Ejecutor;
 use crate::estado::Rustc;
 use crate::informe::{Diagnostico, ResultadoPrueba};
@@ -36,6 +37,7 @@ use crate::prefiltro;
 
 /// Qué pánico espera una prueba.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(tag = "tipo", rename_all = "snake_case")]
 pub enum PanicoEsperado {
     /// Una prueba normal: no debe entrar en pánico.
@@ -48,12 +50,15 @@ pub enum PanicoEsperado {
 
 /// Una prueba `#[test]` del jugador.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct PruebaPropia {
     /// Como la llama `cargo test`: `tests::caja_vacia`.
     pub nombre: String,
     /// Dónde está el nombre de la función (línea y columna, desde 1).
     pub linea: u32,
     pub columna: u32,
+    /// El archivo donde está: `src/main.rs`, `src/banda.rs`...
+    pub archivo: String,
     pub panico: PanicoEsperado,
     /// `#[ignore]`: no se ejecuta, como en `cargo test`.
     pub ignorada: bool,
@@ -61,6 +66,7 @@ pub struct PruebaPropia {
 
 /// Cómo acabó una prueba del jugador.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(tag = "tipo")]
 pub enum ResultadoPropia {
     /// Terminó sin pánico o, si lo esperaba, con el pánico esperado.
@@ -108,8 +114,8 @@ impl ResultadoPropia {
                  expected substring: {esperado:?}"
             )),
             ResultadoPropia::SinPanico { .. } => Some(format!(
-                "test did not panic as expected at src/main.rs:{}:{}",
-                prueba.linea, prueba.columna
+                "test did not panic as expected at {}:{}:{}",
+                prueba.archivo, prueba.linea, prueba.columna
             )),
             ResultadoPropia::DevolvioError { error } => Some(format!("Error: {error}")),
             _ => None,
@@ -186,6 +192,8 @@ pub struct InformePropias {
     pub compila: bool,
     pub rechazo: Option<String>,
     pub error: Option<String>,
+    /// Se paró a propósito.
+    pub parado: bool,
     pub diagnosticos: Vec<Diagnostico>,
     pub pruebas: Vec<(PruebaPropia, ResultadoPropia)>,
     pub ms_compilacion: u64,
@@ -198,11 +206,27 @@ impl InformePropias {
             compila: false,
             rechazo: None,
             error: None,
+            parado: false,
             diagnosticos: Vec::new(),
             pruebas: Vec::new(),
             ms_compilacion: 0,
             ms_total: 0,
         }
+    }
+
+    /// ¿Pasan todas las que no están ignoradas?
+    pub fn todas_pasan(&self) -> bool {
+        self.compila
+            && self.error.is_none()
+            && self
+                .pruebas
+                .iter()
+                .all(|(_, r)| matches!(r, ResultadoPropia::Pasa | ResultadoPropia::Ignorada))
+    }
+
+    /// Cuántas pasan de verdad: una ignorada no cuenta.
+    pub fn pasan(&self) -> usize {
+        self.pruebas.iter().filter(|(_, r)| r.pasa()).count()
     }
 }
 
@@ -231,11 +255,82 @@ struct Recorrido {
     cambios: Vec<(Range<usize>, Cambio)>,
     /// Cada módulo con cuerpo: su ruta y el byte de la llave que lo cierra.
     modulos: Vec<(Vec<String>, usize)>,
+    /// Los módulos de la raíz sin cuerpo: están en su propio archivo.
+    modulos_aparte: Vec<String>,
 }
 
-/// Lee las pruebas del código del jugador y prepara el programa del arnés. `Err` con el mensaje de
+/// El proyecto listo para compilar y las pruebas que se han encontrado en él.
+#[derive(Debug, Clone)]
+pub struct ProyectoPreparado {
+    pub archivos: Vec<Archivo>,
+    pub pruebas: Vec<PruebaPropia>,
+    pub ficha: String,
+}
+
+/// Lee las pruebas de un programa de un solo archivo y prepara el del arnés. `Err` con el mensaje de
 /// `syn` si el código no se puede leer (está a medio escribir).
 pub fn preparar(codigo: &str) -> Result<Preparado, String> {
+    let proyecto = preparar_proyecto(&[Archivo::new("src/main.rs", codigo)], "src/main.rs")?;
+    let archivo = proyecto.archivos.into_iter().next();
+    Ok(Preparado {
+        codigo: archivo.map(|a| a.codigo).unwrap_or_default(),
+        pruebas: proyecto.pruebas,
+        ficha: proyecto.ficha,
+    })
+}
+
+/// Lee las pruebas de un proyecto de varios archivos y prepara el programa que las pasa.
+///
+/// `raiz` es `src/main.rs` o `src/lib.rs`: las pruebas de una biblioteca se compilan con ella como si
+/// fuera el programa, igual que hace `cargo test`. Se miran la raíz y los archivos de los módulos que
+/// declara (`mod banda;`). En el resultado, la raíz se llama siempre `src/main.rs`.
+pub fn preparar_proyecto(archivos: &[Archivo], raiz: &str) -> Result<ProyectoPreparado, String> {
+    let la_raiz = archivos
+        .iter()
+        .find(|a| a.ruta == raiz)
+        .ok_or_else(|| format!("Falta {raiz}"))?;
+    let mut encontradas = Vec::new();
+    let mut adaptada = adaptar(la_raiz, None, &mut encontradas)?;
+    let modulos = std::mem::take(&mut adaptada.modulos_aparte);
+    let ficha = crate::arnes::nueva_ficha();
+    let mut nuevos = Vec::new();
+    for archivo in archivos.iter().filter(|a| a.ruta != raiz) {
+        match archivo.modulo() {
+            // La otra raíz: con una biblioteca, el binario la usa como un *crate* aparte.
+            Some("lib") => nuevos.push(archivo.clone()),
+            Some("main") => {}
+            Some(modulo) if modulos.iter().any(|m| m == modulo) => {
+                let adaptado = adaptar(archivo, Some(modulo), &mut encontradas)?;
+                nuevos.push(Archivo::new(archivo.ruta.as_str(), adaptado.codigo));
+            }
+            _ => nuevos.push(archivo.clone()),
+        }
+    }
+    let mut codigo = adaptada.codigo;
+    poner_arnes(&mut codigo, &encontradas, &ficha);
+    nuevos.insert(0, Archivo::new("src/main.rs", codigo));
+    Ok(ProyectoPreparado {
+        archivos: nuevos,
+        pruebas: encontradas.into_iter().map(|e| e.prueba).collect(),
+        ficha,
+    })
+}
+
+/// Un archivo con sus pruebas al alcance del arnés.
+struct Adaptado {
+    codigo: String,
+    /// Los módulos que declara sin cuerpo: `mod banda;`.
+    modulos_aparte: Vec<String>,
+}
+
+/// Quita los `#[test]` de un archivo y pone las funciones puente hacia sus pruebas, que se añaden a
+/// `encontradas`. `modulo`: cómo se llama el archivo si no es la raíz.
+fn adaptar(
+    archivo: &Archivo,
+    modulo: Option<&str>,
+    encontradas: &mut Vec<Encontrada>,
+) -> Result<Adaptado, String> {
+    let codigo = archivo.codigo.as_str();
     // `syn` no admite la marca BOM ni la línea `#!` del principio: se salta y se suma al final.
     let mut inicio = 0;
     if codigo.starts_with('\u{feff}') {
@@ -245,17 +340,21 @@ pub fn preparar(codigo: &str) -> Result<Preparado, String> {
     if resto.starts_with("#!") && !resto[2..].trim_start().starts_with('[') {
         inicio += resto.find('\n').unwrap_or(resto.len());
     }
-    let archivo = syn::parse_str::<syn::File>(&codigo[inicio..]);
+    let base: Vec<String> = modulo.map(String::from).into_iter().collect();
     let mut recorrido = Recorrido::default();
-    let leido = match archivo {
-        Ok(archivo) => {
-            recorrer(&archivo.items, &mut Vec::new(), &mut recorrido);
+    let leido = match syn::parse_str::<syn::File>(&codigo[inicio..]) {
+        Ok(arbol) => {
+            recorrer(&arbol.items, &mut base.clone(), &mut recorrido);
             Ok(())
         }
         Err(error) => {
             let lugar = error.span().start();
+            let sitio = match modulo {
+                None => String::new(),
+                Some(_) => format!("{}: ", archivo.ruta),
+            };
             Err(format!(
-                "Línea {}, columna {}: {error}",
+                "{sitio}Línea {}, columna {}: {error}",
                 lugar.line,
                 lugar.column + 1
             ))
@@ -268,26 +367,31 @@ pub fn preparar(codigo: &str) -> Result<Preparado, String> {
     leido?;
     let desplazar = |r: Range<usize>| r.start + inicio..r.end + inicio;
 
-    // Las funciones puente, antes de la llave que cierra cada módulo de la ruta de cada prueba.
-    for (n, encontrada) in recorrido.encontradas.iter().enumerate() {
+    // Las funciones puente, antes de la llave que cierra cada módulo de la ruta de cada prueba. Las
+    // de un archivo que no es la raíz también van al final de él: es otro módulo.
+    let primera = encontradas.len();
+    let mut al_final = String::new();
+    for (n, encontrada) in (primera..).zip(&recorrido.encontradas) {
         for profundidad in 1..=encontrada.ruta.len() {
             let ruta = &encontrada.ruta[..profundidad];
-            let Some((_, cierre)) = recorrido.modulos.iter().find(|(r, _)| r == ruta) else {
-                continue;
-            };
             let llamada = if profundidad == encontrada.ruta.len() {
                 format!("crate::__arnes::terminar({}())", encontrada.funcion)
             } else {
                 format!("{}::__arnes_prueba_{n}()", encontrada.ruta[profundidad])
             };
-            recorrido.cambios.push((
-                *cierre..*cierre,
-                Cambio::Poner(format!(
-                    " pub(crate) fn __arnes_prueba_{n}() {{ {llamada} }} "
-                )),
-            ));
+            let puente = format!(" pub(crate) fn __arnes_prueba_{n}() {{ {llamada} }} ");
+            if ruta == base {
+                al_final.push_str(&format!("\n#[allow(dead_code)]{puente}"));
+            } else if let Some((_, cierre)) = recorrido.modulos.iter().find(|(r, _)| r == ruta) {
+                let cambio = Cambio::Poner(puente);
+                recorrido.cambios.push((*cierre..*cierre, cambio));
+            }
         }
     }
+    for encontrada in &mut recorrido.encontradas {
+        encontrada.prueba.archivo = archivo.ruta.clone();
+    }
+    encontradas.append(&mut recorrido.encontradas);
 
     let mut cambios: Vec<(Range<usize>, Cambio)> = recorrido
         .cambios
@@ -313,11 +417,18 @@ pub fn preparar(codigo: &str) -> Result<Preparado, String> {
         posicion = rango.end;
     }
     nuevo.push_str(&codigo[posicion..]);
+    nuevo.push_str(&al_final);
     if !nuevo.ends_with('\n') {
         nuevo.push('\n');
     }
+    Ok(Adaptado {
+        codigo: nuevo,
+        modulos_aparte: recorrido.modulos_aparte,
+    })
+}
 
-    let ficha = crate::arnes::nueva_ficha();
+/// Añade a la raíz el `main` que elige la prueba por su número.
+fn poner_arnes(nuevo: &mut String, encontradas: &[Encontrada], ficha: &str) {
     nuevo.push_str("\n// ---- arnés propio generado por el taller (el jugador no lo ve) ----\n");
     nuevo.push_str("#[allow(dead_code)]\nmod __arnes {\n");
     nuevo.push_str(&format!("    pub const FICHA: &str = \"{ficha}\";\n"));
@@ -344,7 +455,7 @@ pub fn preparar(codigo: &str) -> Result<Preparado, String> {
     nuevo.push_str("fn main() {\n");
     nuevo.push_str("    let n = std::env::args().nth(1).and_then(|a| a.parse::<usize>().ok());\n");
     nuevo.push_str("    match n {\n");
-    for (n, encontrada) in recorrido.encontradas.iter().enumerate() {
+    for (n, encontrada) in encontradas.iter().enumerate() {
         let llamada = match encontrada.ruta.first() {
             None => format!("__arnes::terminar({}())", encontrada.funcion),
             Some(modulo) => format!("{modulo}::__arnes_prueba_{n}()"),
@@ -353,16 +464,6 @@ pub fn preparar(codigo: &str) -> Result<Preparado, String> {
     }
     nuevo.push_str("        _ => std::process::exit(2),\n    }\n");
     nuevo.push_str("    println!(\"{} ok\", __arnes::FICHA);\n}\n");
-
-    Ok(Preparado {
-        codigo: nuevo,
-        pruebas: recorrido
-            .encontradas
-            .into_iter()
-            .map(|e| e.prueba)
-            .collect(),
-        ficha,
-    })
 }
 
 /// Recorre los elementos de un módulo (y de sus módulos con cuerpo) buscando pruebas.
@@ -406,6 +507,8 @@ fn recorrer(items: &[Item], ruta: &mut Vec<String>, recorrido: &mut Recorrido) {
                         .push((ruta.clone(), llaves.span.close().byte_range().start));
                     recorrer(contenido, ruta, recorrido);
                     ruta.pop();
+                } else if ruta.is_empty() {
+                    recorrido.modulos_aparte.push(modulo.ident.to_string());
                 }
             }
             _ => {}
@@ -463,102 +566,138 @@ fn leer_prueba(
         nombre: completo.join("::"),
         linea: lugar.line as u32,
         columna: lugar.column as u32 + 1,
+        archivo: String::new(), // Lo pone quien sabe qué archivo es.
         panico,
         ignorada: atributos.iter().any(|a| a.path().is_ident("ignore")),
     })
 }
 
-/// Pasa las pruebas `#[test]` del jugador: prefiltro, arnés propio, compilación con `--cfg test` y
-/// una instancia de wasmtime por prueba.
+/// Pasa las pruebas `#[test]` de un programa de un solo archivo.
 pub fn probar(rustc: &Rustc, codigo: &str) -> InformePropias {
-    let inicio = Instant::now();
-    if let Err(rechazo) = prefiltro::revisar(codigo) {
+    let archivos = [Archivo::new("src/main.rs", codigo)];
+    probar_proyecto(rustc, &archivos, &Opciones::default())
+}
+
+/// Pasa las pruebas `#[test]` del jugador: prefiltro, arnés propio, compilación con `--cfg test` y
+/// una instancia de wasmtime por prueba. Con biblioteca, primero las suyas y después las del binario.
+pub fn probar_proyecto(rustc: &Rustc, archivos: &[Archivo], opciones: &Opciones) -> InformePropias {
+    if let Err(rechazo) = prefiltro::revisar_archivos(archivos) {
         return InformePropias {
             rechazo: Some(rechazo),
             ..InformePropias::vacio()
         };
     }
-    let preparado = match preparar(codigo) {
-        Ok(preparado) => preparado,
-        Err(error_de_syn) => {
-            // El código no se puede leer: lo más útil es el mensaje de verdad de `rustc`.
-            return match compilar(rustc, codigo) {
-                Ok(compilado) if !compilado.compila => InformePropias {
-                    diagnosticos: compilado.diagnosticos,
-                    ms_compilacion: compilado.ms,
-                    ms_total: inicio.elapsed().as_millis() as u64,
-                    ..InformePropias::vacio()
-                },
-                Ok(_) => InformePropias {
-                    error: Some(error_de_syn),
-                    ..InformePropias::vacio()
-                },
-                Err(error) => InformePropias {
-                    error: Some(error),
-                    ..InformePropias::vacio()
-                },
+    pasar(rustc, archivos, opciones)
+}
+
+/// Como [`probar_proyecto`], sin el prefiltro: para lo que ya lo ha pasado.
+pub(crate) fn pasar(rustc: &Rustc, archivos: &[Archivo], opciones: &Opciones) -> InformePropias {
+    let inicio = Instant::now();
+    let mut informe = InformePropias {
+        compila: true,
+        ..InformePropias::vacio()
+    };
+    for raiz in ["src/lib.rs", "src/main.rs"] {
+        if archivos.iter().any(|a| a.ruta == raiz) && informe.compila && informe.error.is_none() {
+            pasar_las_de(rustc, archivos, raiz, opciones, &mut informe);
+        }
+    }
+    informe.ms_total = inicio.elapsed().as_millis() as u64;
+    informe
+}
+
+/// Pasa las pruebas de una raíz y las añade al informe.
+fn pasar_las_de(
+    rustc: &Rustc,
+    archivos: &[Archivo],
+    raiz: &str,
+    opciones: &Opciones,
+    informe: &mut InformePropias,
+) {
+    let (preparado, error_de_syn) = match preparar_proyecto(archivos, raiz) {
+        Ok(preparado) => (preparado, None),
+        // El código no se puede leer: lo más útil es el mensaje de verdad de `rustc`.
+        Err(error) => {
+            let tal_cual = ProyectoPreparado {
+                archivos: archivos.to_vec(),
+                pruebas: Vec::new(),
+                ficha: String::new(),
             };
+            (tal_cual, Some(error))
         }
     };
     let opciones = Opciones {
         cfg_test: true,
-        ..Opciones::default()
+        ..opciones.clone()
     };
-    let compilado = match compilar_archivos(
-        rustc,
-        &[Archivo::new("src/main.rs", preparado.codigo.as_str())],
-        &opciones,
-    ) {
+    let compilado = match compilar_archivos(rustc, &preparado.archivos, &opciones) {
         Ok(compilado) => compilado,
-        Err(error) => {
-            return InformePropias {
-                error: Some(error),
-                ..InformePropias::vacio()
-            };
+        Err(fallo) => {
+            informe.compila = false;
+            informe.parado = fallo == Fallo::Parado;
+            informe.error = Some(fallo.to_string());
+            return;
         }
     };
-    let mut informe = InformePropias {
-        compila: compilado.compila,
-        diagnosticos: compilado.diagnosticos,
-        ms_compilacion: compilado.ms,
-        ..InformePropias::vacio()
-    };
+    informe.compila = compilado.compila;
+    informe.diagnosticos.extend(compilado.diagnosticos);
+    informe.ms_compilacion += compilado.ms;
     if !compilado.compila {
-        informe.ms_total = inicio.elapsed().as_millis() as u64;
-        return informe;
+        return;
     }
-    let ejecutor = match Ejecutor::nuevo() {
-        Ok(ejecutor) => ejecutor,
+    if let Some(error) = error_de_syn {
+        informe.compila = false;
+        informe.error = Some(error);
+        return;
+    }
+    if preparado.pruebas.is_empty() {
+        return;
+    }
+    let ejecutor = Ejecutor::nuevo().map(|e| e.con_testigo(opciones.testigo.clone()));
+    let cargado = ejecutor.and_then(|e| e.cargar(&compilado.wasm).map(|modulo| (e, modulo)));
+    let (ejecutor, modulo) = match cargado {
+        Ok(cargado) => cargado,
         Err(error) => {
             informe.error = Some(error);
-            return informe;
+            return;
         }
     };
-    let modulo = match ejecutor.cargar(&compilado.wasm) {
-        Ok(modulo) => modulo,
-        Err(error) => {
-            informe.error = Some(error);
-            return informe;
+    for (n, prueba) in preparado.pruebas.into_iter().enumerate() {
+        let resultado = if prueba.ignorada {
+            ResultadoPropia::Ignorada
+        } else {
+            juzgar(
+                &prueba.panico,
+                ejecutor.ejecutar_prueba_propia(&modulo, n, &preparado.ficha),
+            )
+        };
+        if opciones.testigo.parado() {
+            informe.parado = true;
+            informe.error = Some(Fallo::Parado.to_string());
+            return;
         }
-    };
-    informe.pruebas = preparado
-        .pruebas
-        .into_iter()
-        .enumerate()
-        .map(|(n, prueba)| {
-            let resultado = if prueba.ignorada {
-                ResultadoPropia::Ignorada
-            } else {
-                juzgar(
-                    &prueba.panico,
-                    ejecutor.ejecutar_prueba_propia(&modulo, n, &preparado.ficha),
-                )
-            };
-            (prueba, resultado)
-        })
-        .collect();
-    informe.ms_total = inicio.elapsed().as_millis() as u64;
-    informe
+        informe.pruebas.push((prueba, resultado));
+    }
+}
+
+/// `#[test]` o `#[cfg(test)]`: lo que solo existe al probar.
+pub(crate) fn es_de_pruebas(atributos: &[Attribute]) -> bool {
+    atributos.iter().any(|a| {
+        a.path().is_ident("test")
+            || (a.path().is_ident("cfg")
+                && a.meta
+                    .require_list()
+                    .is_ok_and(|l| nombra(l.tokens.clone(), "test")))
+    })
+}
+
+/// ¿Sale `nombre` en algún sitio?
+pub(crate) fn nombra(fichas: TokenStream, nombre: &str) -> bool {
+    fichas.into_iter().any(|f| match f {
+        TokenTree::Ident(i) => i == nombre,
+        TokenTree::Group(g) => nombra(g.stream(), nombre),
+        _ => false,
+    })
 }
 
 /// Decide si una prueba pasa según cómo acabó su instancia y el pánico que esperaba.
@@ -573,14 +712,14 @@ fn juzgar(esperado: &PanicoEsperado, resultado: ResultadoPrueba) -> ResultadoPro
             ResultadoPropia::DevolvioError { error: obtenido }
         }
         (PanicoEsperado::Ninguno, ResultadoPrueba::Pasa { .. }) => ResultadoPropia::Pasa,
-        (PanicoEsperado::Ninguno, ResultadoPrueba::Panico { mensaje, linea }) => {
+        (PanicoEsperado::Ninguno, ResultadoPrueba::Panico { mensaje, linea, .. }) => {
             ResultadoPropia::Panico { mensaje, linea }
         }
         (_, ResultadoPrueba::Pasa { .. }) => ResultadoPropia::SinPanico {
             esperado: texto_esperado,
         },
         (PanicoEsperado::Cualquiera, ResultadoPrueba::Panico { .. }) => ResultadoPropia::Pasa,
-        (PanicoEsperado::ConMensaje { texto }, ResultadoPrueba::Panico { mensaje, linea }) => {
+        (PanicoEsperado::ConMensaje { texto }, ResultadoPrueba::Panico { mensaje, linea, .. }) => {
             if mensaje.contains(texto.as_str()) {
                 ResultadoPropia::Pasa
             } else {
@@ -677,6 +816,7 @@ mod pruebas {
         let panico = |m: &str| ResultadoPrueba::Panico {
             mensaje: m.into(),
             linea: Some(2),
+            archivo: Some("src/main.rs".into()),
         };
         assert_eq!(
             juzgar(&vacia, panico("la caja está vacía")),

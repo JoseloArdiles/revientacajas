@@ -30,6 +30,7 @@ pub mod leer;
 pub mod nombres;
 pub mod referencias;
 pub mod salida;
+pub mod taller;
 pub mod textos;
 pub mod validar;
 pub mod verificar;

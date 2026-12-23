@@ -41,7 +41,8 @@ input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.52-el-botin-qu
       "fin": {
         "tipo": "panico",
         "mensaje": "index out of bounds: the len is 3 but the index is 3",
-        "linea": 5
+        "linea": 5,
+        "archivo": "src/main.rs"
       }
     }
   ]

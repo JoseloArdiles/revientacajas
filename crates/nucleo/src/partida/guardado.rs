@@ -6,6 +6,7 @@
 
 use json::{Leer, Valor};
 
+use super::archivo::comprobar_id;
 use super::{EnJuego, EstadoCaja, Partida};
 use crate::contenido::{CajaId, Catalogo, ClaseCaja, Renombres};
 use crate::error::ErrorNucleo;
@@ -14,7 +15,7 @@ use crate::mapa::Mapa;
 /// La versión de la forma de la partida guardada.
 ///
 /// Cuando cambie: subir el número, dejar aquí la forma antigua con su propio `struct` y convertirla en
-/// la nueva dentro de [`Partida::cargar`]. En `crates/nucleo/pruebas/partidas/` hay partidas de cada
+/// la nueva dentro de `leer_version`. En `crates/nucleo/pruebas/partidas/` hay partidas de cada
 /// versión para comprobar que se siguen leyendo.
 pub const VERSION_PARTIDA: u32 = 1;
 
@@ -29,27 +30,49 @@ pub struct Cargada {
     pub apartadas: Vec<CajaId>,
 }
 
-fn danada(detalle: impl Into<String>) -> ErrorNucleo {
+pub(super) fn danada(detalle: impl Into<String>) -> ErrorNucleo {
     ErrorNucleo::PartidaDanada(detalle.into())
+}
+
+/// Una partida leída y con sus cuentas comprobadas, antes de mirarla con el contenido.
+pub(super) struct Leida {
+    pub partida: Partida,
+    /// La versión en la que estaba escrita.
+    pub version: u32,
+    pub renombrada: bool,
+}
+
+/// Lee una partida de cualquier versión conocida y la deja en la forma de ahora.
+pub(super) fn leer_version(json: &str, renombres: &Renombres) -> Result<Leida, ErrorNucleo> {
+    let leer_mal = |e: json::Error| danada(e.to_string());
+    let mut valor = json::analizar(json).map_err(leer_mal)?;
+    // Primero la versión: el resto de una partida más nueva puede tener otra forma.
+    let version = valor.objeto().and_then(|campos| campos.campo("version"));
+    let version: u32 = version.map_err(leer_mal)?;
+    if version > VERSION_PARTIDA {
+        return Err(ErrorNucleo::PartidaDeOtraVersion { version });
+    }
+    let renombrada = renombrar(&mut valor, renombres);
+    let partida: Partida = match version {
+        VERSION_PARTIDA => Leer::leer(&valor).map_err(leer_mal)?,
+        _ => return Err(danada(format!("no existe la versión {version}"))),
+    };
+    partida.comprobar()?;
+    Ok(Leida {
+        partida,
+        version,
+        renombrada,
+    })
 }
 
 impl Partida {
     /// Recupera una partida guardada y comprueba que tiene sentido con este contenido.
     pub fn cargar(json: &str, catalogo: &Catalogo) -> Result<Cargada, ErrorNucleo> {
-        let leer_mal = |e: json::Error| danada(e.to_string());
-        let mut valor = json::analizar(json).map_err(leer_mal)?;
-        // Primero la versión: el resto de una partida más nueva puede tener otra forma.
-        let version = valor.objeto().and_then(|campos| campos.campo("version"));
-        let version: u32 = version.map_err(leer_mal)?;
-        if version > VERSION_PARTIDA {
-            return Err(ErrorNucleo::PartidaDeOtraVersion { version });
-        }
-        let renombrada = renombrar(&mut valor, &catalogo.indice().renombres);
-        let mut partida: Partida = match version {
-            VERSION_PARTIDA => Leer::leer(&valor).map_err(leer_mal)?,
-            _ => return Err(danada(format!("no existe la versión {version}"))),
-        };
-        partida.comprobar()?;
+        let Leida {
+            mut partida,
+            version,
+            renombrada,
+        } = leer_version(json, &catalogo.indice().renombres)?;
         let apartadas = partida.apartar(catalogo);
         partida.perfil = partida.perfil.arreglado();
         partida.juego = partida.juego.arreglados();
@@ -62,6 +85,7 @@ impl Partida {
 
     /// Las cuentas de dentro, que no dependen del contenido.
     fn comprobar(&self) -> Result<(), ErrorNucleo> {
+        comprobar_id(&self.id)?;
         for (id, estado) in &self.cajas {
             let bien = match estado {
                 EstadoCaja::Ruedas(ruedas) => ruedas.cuadra(),

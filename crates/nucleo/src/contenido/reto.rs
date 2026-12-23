@@ -272,6 +272,7 @@ impl CodigoMarcado {
 
 /// Un archivo más del programa, junto a `src/main.rs`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct ArchivoExtra {
     /// `"src/tienda.rs"`.
     pub ruta: String,

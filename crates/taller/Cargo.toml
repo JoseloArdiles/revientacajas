@@ -7,7 +7,17 @@ rust-version.workspace = true
 license.workspace = true
 publish = false
 
+[features]
+# Los tipos de TypeScript de lo que recibe la interfaz. Los escribe `cargo xtask wasm`, con los del
+# núcleo; el programa de escritorio no la necesita.
+ts = ["dep:tsify", "dep:wasm-bindgen", "nucleo/ts"]
+
 [dependencies]
+# Las mismas versiones que en `nucleo`.
+tsify = { version = "0.5.8", default-features = false, features = ["json"], optional = true }
+wasm-bindgen = { version = "=0.2.130", optional = true }
+# Las reglas que ya tiene el juego: cuándo dos salidas son la misma y qué responde la cerradura.
+nucleo = { path = "../nucleo" }
 serde.workspace = true
 serde_json.workspace = true
 rustc_lexer = { package = "ra-ap-rustc_lexer", version = "=0.190.0" }
@@ -21,9 +31,12 @@ proc-macro2 = { version = "1.0.107", default-features = false, features = ["span
 # LTS de wasmtime (plan 6.3.1). Sin las funciones que no hacen falta, para que pese menos (K71).
 wasmtime = { version = "~48.0", default-features = false, features = ["cranelift", "runtime", "std"] }
 wasmtime-wasi = { version = "~48.0", default-features = false, features = ["p1"] }
+# Ya vienen con wasmtime-wasi. Hacen falta por su nombre para escribir una entrada propia (entrada.rs).
+bytes = "1.12.2"
+tokio = { version = "1.54.2", default-features = false }
 
 [target.'cfg(windows)'.dependencies]
 winreg = "0.56.0"
 # Job Object de Windows con límite de memoria y de procesos. win32job 2.1 no expone esos dos
-# límites, así que se usa la API de Windows directamente (ver compilar.rs).
-windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_System_JobObjects", "Win32_System_Threading"] }
+# límites, así que se usa la API de Windows directamente (ver proceso.rs).
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_System_Diagnostics_ToolHelp", "Win32_System_JobObjects", "Win32_System_Threading"] }

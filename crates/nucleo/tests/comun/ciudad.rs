@@ -379,6 +379,7 @@ impl Ciudad {
             respuesta,
             seguridad,
             tiempo_ms,
+            compilada: None,
         }
     }
 

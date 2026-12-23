@@ -3282,6 +3282,10 @@ Cuando una respuesta escrita (un hueco, un arreglo, un brazo) no está en ningun
 | Web | «No tengo esa respuesta en mis planos. Estas son las que sí abren la caja: [...]. Si crees que la tuya también vale, pruébala en la versión de escritorio o en el Playground oficial.» | **Intento neutro**: sin piloto y sin perder botín. El reto vuelve más tarde en la misma caja y su siguiente acierto cuenta como acierto con chuleta, porque ya viste las respuestas **[canon K41]** |
 | Escritorio | El taller compila el programa con tu respuesta y lo ejecuta. Si funciona: «Tu respuesta no estaba en mis planos y funciona: la apunto». Si no, la ficha real | Lo que diga la compilación |
 
+El núcleo monta el programa con la respuesta puesta (`Motor.para_el_taller`), el taller lo ejecuta y la
+interfaz le devuelve al núcleo lo que dijo (`compilada`, en la acción `Responder`). Si a la respuesta le
+falta algo que el enunciado exige, como un nombre obligatorio, no se compila: seguiría sin valer.
+
 Las respuestas nuevas válidas se guardan en `propuestas.json`; «Exportar propuestas» crea un archivo
 que puedes enviar a quien mantiene el contenido. Tu respuesta nunca se envía sola: si compartes
 datos de uso, solo sale que en ese reto hubo una respuesta desconocida, nunca cuál era (2.10.3)
@@ -6518,9 +6522,11 @@ necesitar nada más (las etapas con `rand` usan el módulo `azar` de la plantill
 
 ### 2.11.2 El taller (solo escritorio)
 
-- **Nunca toca el repositorio.** «Preparar el taller» copia el proyecto (`Cargo.toml`, `Cargo.lock`,
-  `examples/` y `src/`) a una carpeta de trabajo (en Windows, `%LOCALAPPDATA%\Revientacajas\taller\`)
-  y trabaja ahí. «Restaurar el original» vuelve a empezar.
+- **Nunca toca el repositorio.** Las 14 etapas van dentro del programa, ya con el módulo `azar` en lugar de
+  `rand`. El código a medias se guarda como un pequeño proyecto Cargo por reto o por etapa, en
+  `%LOCALAPPDATA%\online.joseardiles.revientacajas\taller\<reto>\`, para poder abrirlo en un editor.
+  No es `%LOCALAPPDATA%\Revientacajas\`: ahí se instala el juego, y una actualización podría borrarlo.
+  «Restaurar el original» quita ese proyecto.
 - **Botones:** «Compilar y probar» (`Ctrl` + `Intro`), «Abrir en mi editor» (se recomienda la
   extensión rust-analyzer) y «Restaurar el original».
 - **Encargos:** cada RETO de las etapas se convierte en un encargo T14 con validación automática
@@ -8947,7 +8953,7 @@ y [la maqueta de Ajustes](plan/secciones/maquetas.md#8-ajustes-ajusteshtml)
 
 | | Web | Escritorio (Tauri, la aplicación de Windows) |
 |---|---|---|
-| Partida | IndexedDB, la base de datos del navegador, con una entrada por partida | `%APPDATA%\online.joseardiles.revientacajas\perfiles\<id>\partida.json` |
+| Partida | IndexedDB, la base de datos del navegador, con una entrada por partida | `%APPDATA%\online.joseardiles.revientacajas\partidas\<id>\partida.json` |
 | Cuándo | Tras cada rueda, agrupando escrituras cada 500 ms | Igual |
 | Integridad | El núcleo la valida al cargar; si falla, se ofrece recuperar la última copia buena o importar una | Escritura segura (archivo temporal y cambio de nombre) y 3 copias rotativas |
 | Protección | Se pide almacenamiento persistente; aviso en modo privado | Permanente; no se borra al desinstalar salvo que lo pidas |
@@ -16061,6 +16067,7 @@ una propuesta y pendiente de confirmar al instalar.
 | `syn` | 3.0.10 | `taller` (nativo) | Comprobaciones de estructura del código del jugador y arnés de sus `#[test]` (6.10.4). Sin las *features* por defecto y con `features = ["full", "parsing"]`, más `proc-macro2` 1.0.107 con `span-locations` para tener bytes, líneas y columnas. Después de leer cada código hay que llamar a `proc_macro2::extra::invalidate_current_thread_spans()`: si no, guarda una copia de cada uno mientras la app esté abierta [verificado en S10] | V |
 | `tauri` | **2.13.1** (la 3.0 está en alfa desde septiembre de 2026; `3.0.0-alpha.7`, 13-12-2026). Punto de decisión al empezar H2, antes de ES02 a ES04: «Tauri 2.x o 3.0 estable», para no migrar dos veces | `escritorio` | Aplicación de escritorio. Su compañera de compilación, `tauri-build`, va por la **2.8.1** [verificado en S1] | V |
 | `tauri-plugin-updater`, `-dialog`, `-window-state`, `-single-instance` | 2.14.1, 2.9.0, 2.5.1, 2.5.5 | `escritorio` | Actualizaciones firmadas, exportar e importar, recordar la ventana, evitar dos copias pisándose la partida | P |
+| `reqwest` | 0.13.5 | `escritorio` (solo con la *feature* `datos-uso`) | Enviar los datos de uso desde el programa, con el TLS de Windows (`native-tls`): así no entra otra biblioteca de criptografía (6.11.6) | V |
 | `tauri-plugin-opener` | 2.7.3 (pide `tauri ^2.12`) [verificado en S9] | `escritorio` | Abrir enlaces externos en el navegador del sistema (el Libro, el Playground, GitHub, rustup.rs), con un permiso limitado a esas direcciones (6.10.3) | V |
 | `tauri-plugin-notification` | 2.8.1 [verificado en S9] | `escritorio` (solo si U17 lo pide) | El recordatorio de repaso. En escritorio no programa avisos: ignora `schedule` (U17, 7.12.3). Este *plugin* y el anterior tienen ya una 3.0 en alfa, como Tauri | V |
 | `wasmtime`, `wasmtime-wasi` | **`~48.0`** (hoy 48.0.11), la versión con soporte largo (LTS) | `taller` | Ejecutar aislado el programa del jugador. wasmtime saca una versión mayor cada mes y solo da parches a las dos últimas, salvo las LTS (una de cada 12, con 24 meses de soporte): con la 51, el *sandbox* se quedaría sin parches hacia febrero de 2027. Tarea con fecha: saltar a la siguiente LTS, la 60, prevista hacia agosto de 2027. Dependabot solo propone parches dentro de la LTS. Los nombres de la API de la 48 están en 6.10.5 [verificado en S2]. `wasmtime-wasi` va con la *feature* `p1`, que arrastra `component-model` y `async` de wasmtime; aun así el programa cabe | V |
@@ -16649,13 +16656,13 @@ no existe se conserva; solo se aparta una caja a medias cuyas preguntas ya no es
 
 | | Web | Escritorio (Tauri) |
 |---|---|---|
-| Partidas | IndexedDB con `idb-keyval`: claves `partidas/<id>` y `partida-activa` (UX D8) | `%APPDATA%\online.joseardiles.revientacajas\partidas\<id>.json` |
+| Partidas | IndexedDB con `idb-keyval`: una ficha por partida, `partidas/<id>`, con su copia y sus respaldos. La partida activa va en `rc.ajustes.v1` (3.12.13), que hace falta antes de abrir IndexedDB | Una carpeta por partida, `%APPDATA%\online.joseardiles.revientacajas\partidas\<id>\`, con `partida.json` y sus copias |
 | Cuándo se guarda | Tras cada `Resultado` con `guardar: true`, agrupando 500 ms; como mínimo tras cada rueda | Igual |
-| Integridad | `Partida::validar()` en Rust al cargar; si falla, se ofrece la última copia buena o importar una | Escritura atómica (archivo temporal y renombrar), 3 copias rotativas; el *backend* valida con los tipos de `nucleo` antes de escribir |
-| Antes de migrar | Copia en `partida:<id>:v1` | `partida.v1.respaldo.json` |
+| Integridad | Se lee con el núcleo antes de guardar y al cargar; una sola transacción por cambio; la última copia buena. Una partida solo se abre en una pestaña a la vez (`navigator.locks`): con dos, la última en guardar borraría lo de la otra | Escritura atómica (archivo temporal y renombrar), 3 copias rotativas; el *backend* valida con los tipos de `nucleo` antes de escribir; una sola instancia de la app |
+| Antes de migrar | Respaldo dentro de la ficha, uno por versión | `partida.v1.respaldo.json` |
 | Protección | `navigator.storage.persist()`; aviso en modo privado: «Tu navegador puede borrar esta partida. Guarda una copia desde Ajustes.» | Permanente; no se borra al desinstalar salvo que el jugador lo pida |
-| Exportar e importar | Archivo `.json` | El mismo archivo, con el diálogo nativo |
-| Partidas borradas | Se recuperan durante 30 días | Igual |
+| Exportar e importar | Archivo `.json`: la partida guardada, con `tipo` y `version_juego` delante | El mismo archivo, con el diálogo nativo |
+| Partidas borradas | Se recuperan durante 30 días (`borradas/<id>`) | Igual, en `partidas-borradas\<id>\` |
 | Ajustes de presentación | `localStorage` | `localStorage` de WebView2 (persistente) |
 | *Service worker* | Sí, desde H2 (AP19): juego sin conexión tras la primera visita. En H1 no hay, así que una vuelta atrás del cambio de dominio no deja a nadie atrapado con una versión vieja (6.11.5) [usuario U05]. Nunca intercepta `/datos/` | No (los archivos van en el instalador) |
 | Instalar en la pantalla de inicio | `manifest.webmanifest` con nombre, iconos y colores, para añadir la web a la pantalla de inicio del móvil. **Todavía no existe:** es una tarea de la interfaz (AP14); la prueba de S7 usa uno propio, solo en `/dev/despliegue` | No aplica |
@@ -16673,6 +16680,18 @@ muestran un aviso propio («En iPhone, añade el juego a tu pantalla de inicio o
 Safari borra los datos de las webs que no abres en 7 días»); el juego recuerda exportar cada pocos
 días; y P28-14 cubre el caso «No encontramos tu partida en este navegador», con «Importar una
 copia». Justo quien vuelve tras más de 7 días es quien recibe la puesta al día del repaso.
+
+**Las copias se hacen cada 30 minutos de juego**, no en cada guardado: se guarda tras cada rueda, y tres
+copias de las tres últimas ruedas no servirían para volver atrás. Una partida que no se puede leer no
+desplaza a una copia buena, y encima de una de una versión más nueva no se escribe nunca. Al cerrar la
+app se guarda lo pendiente, con un máximo de 3 segundos; en la web, al dejar de verse la página.
+
+**Importar nunca pisa otra partida.** «Crear una partida nueva» le da otro identificador; «Sustituir esta
+partida» lleva primero la de antes a las borradas, así que también se puede deshacer.
+
+El código está en `app/src/lib/partidas/`: `almacen.ts` es lo que ve la interfaz, con una versión para el
+navegador y otra para el escritorio; `guardado.ts` decide cuándo se escribe, y `partida.ts` abre, crea,
+importa y sustituye. El banco de pruebas es `/dev/partidas`.
 
 Una partida exportada en la web se importa en el escritorio y al revés: es el mismo `struct`. La
 sincronización en la nube queda fuera de la 1.0 (sin cuentas, K79); si algún día llega, sería un
@@ -18186,6 +18205,23 @@ primeras y **solo lo caza la cuarta, que es oculta** (cuenta 4 en vez de 3); la 
 pánico («not yet implemented») en todas [verificado en nativo]. Ese es el papel de los impostores:
 demostrar que las pruebas ocultas no son decorativas.
 
+**Las cuatro formas** de `[escribir]` sin red:
+
+| `forma` | Qué se escribe | Cómo se juzga | Ejemplo |
+|---|---|---|---|
+| `funciones` | Funciones sueltas | Cada prueba lleva `codigo`, que las llama y usa `comparar` | `J06` |
+| `programa` | Un programa con su `main` | Cada prueba lo ejecuta: `entrada`, `argumentos`, `archivos` y `entorno`; mira `salida`, `errores_contienen` y `codigo_de_salida` | `PF5` |
+| `pruebas` | Solo pruebas `#[test]`, sobre un código que ya está bien | Pasan con el código bueno y cazan a cada impostor. `pruebas_propias` dice cuántas hacen falta | `J15` |
+| `cerradura` | La cerradura del Banco Central | El juego le lanza un atraco entero y compara cada respuesta con las reglas del juego original | `PF6` |
+
+Además, en cualquiera: `[[archivo]]` con `plantilla`, para los programas en varios archivos;
+`archivos_libres = true`, si se pueden añadir módulos propios; `[escribir.capacidades]`, lo que ve el
+programa en todas sus pruebas (6.10.8); y `tiempo_por_prueba_ms`.
+
+Todo esto **no va en el JSON de la web**: la solución y las pruebas ocultas se quedan en
+`escritorio/generado/taller.json`, que escribe `cargo xtask contenido` y se mete en el programa al
+compilarlo. A la interfaz solo le llega lo que se puede ver (`reto_del_taller`).
+
 #### T14. Encargo del taller (solo escritorio)
 
 Trabajar sobre una copia de una etapa de `examples/`. La validación puede ser `sabotaje` (provocar
@@ -18219,6 +18255,10 @@ errores_minimos = ["E0384"]
 
 En la etapa real, quitar ese `mut` da tres E0384, en las líneas 51, 54 y 57 [verificado]: por eso
 el encargo pide «al menos» ese artículo y no un número exacto de errores.
+
+Con `salida_contiene` van `texto` y, si hace falta, `entrada` (lo que se teclea); con `pruebas`,
+`pruebas_nuevas`, cuántas hay que añadir a las de la etapa. El `manual` se da por hecho al marcarlo, sin
+compilar nada y sin contar para el llavero.
 
 #### Montaje: la caja del distrito en la web
 
@@ -19741,8 +19781,11 @@ es quien decide si la caja se abre.
 
 ### 6.10.3 Comandos de Tauri
 
-Son los **únicos** que la interfaz puede llamar, declarados en `capabilities/predeterminada.json`.
-Sin *plugins* `shell` ni `fs`: la interfaz no puede lanzar procesos ni leer archivos.
+Son los **únicos** que la interfaz puede llamar. Cada uno está en tres sitios: `build.rs` (con
+`AppManifest::commands`, Tauri rechaza los que no estén), su permiso en
+`capabilities/predeterminada.json` y el `generate_handler!` de `main.rs`; una prueba comprueba que
+coinciden. Sin *plugins* `shell` ni `fs`: la interfaz no puede lanzar procesos ni leer archivos. El
+*plugin* de los diálogos solo lo usa Rust, y la interfaz nunca ve una ruta.
 
 **Enlaces externos.** El escritorio abre el Libro en español, «Abrir en el Playground oficial», el
 repositorio de «Ver cómo está hecho», rustup.rs y la página de descargas con `tauri-plugin-opener`
@@ -19767,12 +19810,18 @@ Tres cosas que S9 dejó fijadas [verificado en S9]:
 | Comando | Qué hace |
 |---|---|
 | `estado_taller` | Busca Rust **sin depender del PATH heredado** (un programa de Windows se queda con el PATH que tenía al arrancar): primero en `%CARGO_HOME%\bin` o `%USERPROFILE%\.cargo\bin`, después en el PATH de usuario leído del registro (`HKCU\Environment`). Resuelve la ruta real con `rustup which rustc` (o `rustc --print sysroot`) y desde ahí llama a ese `rustc.exe` directamente, sin el proxy de `rustup`. Comprueba `rustc --version` (exige 1.85 o posterior por la edición 2024) y el objetivo con `--print target-libdir --target wasm32-wasip1`. `rustup which rustc` depende de la carpeta de trabajo: desde el repositorio elige la 1.100.0 de `rust-toolchain.toml`; desde el menú Inicio, la versión por defecto del jugador, que es lo correcto [verificado en S9] |
-| `preparar_taller` | Solo tras pulsar «Preparar el taller» y confirmar: `rustup target add wasm32-wasip1` con su salida en vivo |
+| `preparar_taller`, `parar_taller` | Solo tras pulsar «Preparar el taller» y confirmar: `rustup target add wasm32-wasip1`, con cada línea en cuanto sale, por un `Channel`. `parar_taller` corta lo que se esté compilando o ejecutando |
+| `reto_del_taller` | Con qué se empieza un reto: archivos, firmas y pruebas visibles. De las ocultas, solo el nombre |
 | `comprobar_codigo` | `rustc --emit=metadata`: tipos y préstamos sin generar código, para avisar mientras se escribe. Usa **el mismo prefiltro, el mismo entorno, la misma carpeta temporal (con `--out-dir` dentro de ella) y el mismo Job Object** que `probar_reto`, porque las macros se expanden igual. Solo puede haber un `rustc` vivo por ventana: el nuevo cierra al anterior |
-| `probar_reto` | El recorrido del diagrama. Falta que acepte los archivos de `[[archivo]]` y que el tipo TypeScript de `Diagnostico` lleve `archivo` (ES03) |
-| `probar_pruebas_propias`, `probar_programa`, `jugar_atraco` | Por añadir en ES03 [detectado en S10]: las pruebas `#[test]` del jugador (La Maqueta, `PF2` y `J15`); un programa completo con sus capacidades y sus archivos (`PF5`); y la fase 6 del Banco (`PF6`) |
-| `guardar_partida`, `cargar_partida`, `exportar_partida`, `importar_partida` | Persistencia (6.5.7) |
-| `datos_uso_enviar` [usuario U04] | Solo en la compilación de publicación con la *feature* `datos-uso` y si la partida comparte (desde H2, ES07): valida el lote con `datos-uso` y lo envía con un `POST` a una dirección fija en el código, que la interfaz no puede elegir. La CSP de la ventana no cambia (6.11.6) |
+| `probar_reto` | El recorrido del diagrama, con uno o varios archivos y en las cuatro formas de T13. Avisa por un `Channel` de por dónde va. Con `forma = "cerradura"` lanza los atracos: por eso no hay `jugar_atraco` |
+| `medir_proyecto` | Lo que mira la rúbrica del Banco Central (K38): el atraco, las pruebas propias y las chapuzas que cazan, los avisos, los nombres, las funciones largas, los comentarios y los módulos. La nota la pone el núcleo |
+| `probar_respuesta` | Una respuesta que el juego no conocía (2.4.5). Si funciona, la apunta en `propuestas.json` |
+| `probar_programa`, `probar_pruebas_propias` | El taller libre: ejecuta un programa con lo que se teclea, o pasa sus `#[test]` |
+| `etapas_del_taller`, `copia_de_etapa`, `ejecutar_etapa`, `probar_etapa`, `comprobar_encargo` | Las 14 etapas y los encargos T14 |
+| `leer_trabajo`, `guardar_trabajo`, `olvidar_trabajo`, `abrir_en_editor` | El código a medias (2.11.2). `abrir_en_editor` usa Visual Studio Code si está y, si no, abre la carpeta |
+| `cuantas_propuestas`, `exportar_propuestas` | «Exportar propuestas» |
+| `lista_de_partidas`, `cargar_partida`, `guardar_partida`, `copias_de_partida`, `restaurar_copia`, `borrar_partida`, `partidas_borradas`, `recuperar_partida`, `vaciar_borradas`, `exportar_partida`, `importar_partida` | Persistencia (6.5.7). El identificador solo puede tener la forma `p-3f9a1c2e`: es el nombre de la carpeta |
+| `datos_uso_enviar`, `datos_uso_borrar` [usuario U04] | Solo en la compilación de publicación con la *feature* `datos-uso` y si la partida comparte (desde H2, ES07): validan con `datos-uso` y envían con un `POST` a una dirección fija en el código, que la interfaz no puede elegir. Sale lo que entendió el validador, no el texto que llegó. La CSP de la ventana no cambia (6.11.6) |
 
 ### 6.10.4 El arnés de pruebas
 
@@ -23566,7 +23615,7 @@ interfaz solo pinta lo que el núcleo decide.
 | NR10 | Marcadores `// rayos-x:` y extracción para «Ver cómo está hecho» | 1-2 | XT05 | v0.3 |
 | NR11 [canon] | `nucleo::clasico` (las pistas `#`, `~` y `.` del juego de terminal) para la taquilla de la estación, la máquina del Tuerto y como referencia de «tu cerradura» | 1-2 | NR03 | **H1a** (la hoja de ruta lo ponía en la v0.6; canon c.2) |
 | NR12 | `nucleo-web`: fachada, tipos con `tsify`, pruebas con `wasm-bindgen-test` | 3-5 | NR03 | H0-H1 |
-| NR13 [canon] | Rúbrica del proyecto final en latón, plata y pan de oro (K38) | 1-2 | NR11, TA05 | v0.6 |
+| NR13 [canon] | Rúbrica del proyecto final en latón, plata y pan de oro (K38). **Hecho** (`nucleo/src/rubrica.rs`). «Nombres claros» y «mensajes claros» se miden con reglas aproximadas: sin una persona no se puede hacer mejor | 1-2 | NR11, TA05 | v0.6 |
 | NR14 [nuevo] | Reglas finas de la cerradura: «No lo sé todavía», «casi», pregunta del porqué, seguridad, bajar una marcha, detección de tanteo, revisión del Jefe, prueba y examen de acceso, puesta al día | 4-7 | NR06 | H1a-H2 |
 | NR15 [nuevo] | Modos y cosméticos: golpe del día (semilla = fecha + partida) y sellos, mesa de trabajo, ronda del sereno, mercado, obras de Herrumbre, trastienda, monedero propio de la máquina del Tuerto, hasta 6 partidas | 5-9 | NR06, NR08 | H2-v0.6 |
 | NR16 [nuevo, usuario U04] | *Crate* `datos-uso`: tipos del lote y de cada hecho sin texto libre (ids con forma, construidos desde el catálogo), `Lote::validar`, tipos TypeScript con `tsify`, métricas compartidas con `xtask diario analizar`, prueba de propiedades «ningún hecho lleva texto libre» | 2-4 | NR03, NR12 | H1 (repaso y taller en H2) |
@@ -23584,11 +23633,11 @@ interfaz solo pinta lo que el núcleo decide.
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| TA01 | `rustc` hacia `wasm32-wasip1`, ejecución en wasmtime, *Job Object* de Windows (límites del proceso), prefiltro con `syn`, límites de canon d.17. La base viene de S2; faltan el texto de «firma cambiada», los tipos TypeScript generados desde Rust (hoy, copiados en `app/src/lib/taller.ts`) y crear `rustc` suspendido para meterlo en el *Job Object* sin hueco | 5-8 | NR01, S2 | H0-H2 |
-| TA02 | Arnés de pruebas ocultas, una instancia por prueba, y arnés propio para las pruebas `#[test]` del jugador (sin libtest, 6.10.4). Criterio: el arnés distingue pánico esperado, pánico con otro mensaje y ausencia de pánico [cumplido en S10]; varios archivos (`[[archivo]]`) en `probar_reto` | 3-5 | TA01, S10 | H2 |
-| TA03 | Diagnósticos mientras se escribe (`comprobar_codigo`, `--emit=metadata`) con línea y columna, conectados al editor del taller | 2-3 | TA01 | H2 |
-| TA04 | Etapas de `examples/` (T14) según U12, con el módulo `azar` en lugar de `rand` y el límite de tamaño contando solo el código (6.10.5) | 3-6 | TA01, S10, U12 | H2 o 1.1 |
-| TA05 | Proyecto final: *preopen*, entorno controlado, «tu cerradura» por tuberías. El motor viene de S10; faltan los comandos de Tauri `probar_programa` y `jugar_atraco` (6.10.3) | 3-5 | TA02, S10 | v0.6 |
+| TA01 | `rustc` hacia `wasm32-wasip1`, ejecución en wasmtime, *Job Object* de Windows (límites del proceso), prefiltro con `syn`, límites de canon d.17. **Hecho**, con el texto de «firma cambiada» y los tipos TypeScript generados por `cargo xtask wasm` (`taller.d.ts`); falta crear `rustc` suspendido para meterlo en el *Job Object* sin hueco | 5-8 | NR01, S2 | H0-H2 |
+| TA02 | Arnés de pruebas ocultas, una instancia por prueba, y arnés propio para las pruebas `#[test]` del jugador (sin libtest, 6.10.4). Criterio: el arnés distingue pánico esperado, pánico con otro mensaje y ausencia de pánico [cumplido en S10]; varios archivos (`[[archivo]]`) en `probar_reto`. **Hecho** | 3-5 | TA01, S10 | H2 |
+| TA03 | Diagnósticos mientras se escribe (`comprobar_codigo`, `--emit=metadata`) con línea y columna. **Hecho** el motor; falta conectarlo al editor en la pantalla del taller | 2-3 | TA01 | H2 |
+| TA04 | Etapas de `examples/` (T14) según U12, con el módulo `azar` en lugar de `rand` y el límite de tamaño contando solo el código (6.10.5). **Hecho** el motor, con las 14 etapas y las cuatro validaciones. La 13 y la 14 no pueden guardar récords: el taller no deja escribir archivos | 3-6 | TA01, S10, U12 | H2 o 1.1 |
+| TA05 | Proyecto final: *preopen*, entorno controlado, «tu cerradura» por tuberías. **Hecho** el motor (6.10.3); faltan los retos `PF1` a `PF6` y su pantalla | 3-5 | TA02, S10 | v0.6 |
 
 **Herramientas (XT):** `xtask`, las órdenes propias del proyecto.
 
@@ -23717,12 +23766,12 @@ ritmo de producción es **una caja por semana**:
 | AC02 | Auditoría manual de cada hito (6 hitos) | 12-18 | Ninguna | H1-H4 |
 | AC03 | Lectura fácil, colores para daltonismo, audio mono | 2-3 | AP02, AU01 | H1 |
 | ES01 | Esqueleto Tauri | 1-2 | AP01, S1 | H0 |
-| ES02 | Comandos de partida: guardar, cargar, exportar, importar; escritura atómica; 3 copias. Con ellos, la prueba de S9 pasa a cargar una partida de verdad (E2E-18) | 2-4 | NR09 | H2 |
-| ES03 | Comandos del taller (faltan `probar_pruebas_propias`, `probar_programa` y `jugar_atraco`, y el campo `archivo` en el tipo TypeScript de `Diagnostico`, 6.10.3), permisos de Tauri, CSP | 2-3 | TA01 | H2 |
-| ES04 | Instalador NSIS (≤ 60 MB), actualizaciones firmadas, una sola instancia, estado de ventana, iconos; fijar `mainBinaryName` antes de la primera versión (hoy se instala `escritorio.exe`) y pasar `comprobar-puerto-publicacion.mjs` [S9] | 3-5 | ES02 | H2 |
+| ES02 | Comandos de partida: guardar, cargar, exportar, importar; escritura atómica; 3 copias. **Hecho**, también en la web (6.5.7). Falta que la prueba de S9 pase a cargar una partida de verdad (E2E-18) | 2-4 | NR09 | H2 |
+| ES03 | Comandos del taller (6.10.3), permisos de Tauri, CSP. **Hecho** | 2-3 | TA01 | H2 |
+| ES04 | Instalador NSIS (≤ 60 MB), actualizaciones firmadas, una sola instancia (**hecha**), estado de ventana, iconos; fijar `mainBinaryName` antes de la primera versión (hoy se instala `escritorio.exe`) y pasar `comprobar-puerto-publicacion.mjs` [S9] | 3-5 | ES02 | H2 |
 | ES05 | Pruebas de extremo a extremo del escritorio, con Playwright por CDP (7.6.1) [S9] | 2-4 | ES04, S9 | H0-H2 |
 | ES06 | Página de descarga, guía de SmartScreen, SHA-256 | 1-2 | ES04 | H2 |
-| ES07 [nuevo, usuario U04] | Escritorio: comando `datos_uso_enviar` con dirección fija y validación; capacidad declarada; sin tocar la CSP de la ventana; prueba de que el taller no produce hechos con código ni mensajes de `rustc` | 1-2 | ES03, NR16 | H2 |
+| ES07 [nuevo, usuario U04] | Escritorio: comandos `datos_uso_enviar` y `datos_uso_borrar`, **hechos**, con dirección fija y validación; capacidad declarada; sin tocar la CSP de la ventana; prueba de que el taller no produce hechos con código ni mensajes de `rustc` | 1-2 | ES03, NR16 | H2 |
 | WE01 | Configuración del Worker, `_headers`, CSP con *hashes* | 1-2 | AP01, S7 | H0 |
 | WE02 [usuario U05] | URL de versión con alias (`pr-N`, `candidata`) y sufijo difícil de adivinar, solo para pruebas técnicas sin personas y apagadas fuera de ellas (`workers_dev` y `preview_urls` en `false`), sin Access [usuario FP14]; descarga de la candidata para jugarla en local; flujo `web-vista-previa.yml` que vive en `main` y no ejecuta nada de la PR en el trabajo con *token*; perfiles de compilación `publicacion` y `desarrollo`; entornos `vista-previa` y `produccion` limitados a `main` y a las etiquetas | 1-2 (era 1) | WE01, S7, FP14 | H0-H1a (era H1) |
 | WE03 [retirado, usuario U05] | ~~Migración del dominio en H2, con aviso en la vista previa e invitación a importar~~. Lo sustituyen WE04 y WE05; la mudanza de partidas ya no existe | 0 (era 1-2) | | |
@@ -24686,7 +24735,7 @@ principal [usuario U05]: por eso la `candidata` se juega antes de etiquetar.
 |---|---|---|
 | Formato de partida | Campo `version` de la partida en `nucleo` | Empieza en **1** en H1. Cualquier cambio de campos sube 1 y añade una función de migración pura con su prueba y un archivo de referencia sacado de una partida real de esa versión. Las migraciones se encadenan y nunca se borran |
 | Partida más nueva que el juego | Al cargar | No se sobrescribe; mensaje: «Esta partida es de una versión más nueva del juego. Actualiza el juego para abrirla.» |
-| Copia antes de migrar | Escritorio | `partida.vN.bak.json` junto a las 3 copias rotativas |
+| Copia antes de migrar | Escritorio y web | `partida.vN.respaldo.json` junto a las 3 copias rotativas; en la web, dentro de la ficha de la partida (6.5.7) |
 | Archivo exportado | JSON | Incluye el tipo de archivo, la versión de la partida y la del juego, para diagnosticar |
 | Ajustes de presentación | `localStorage`, clave `rc.ajustes.v1`, por partida | Campos nuevos con valor por defecto; los desconocidos se ignoran. Solo un cambio incompatible pasa a `v2`, con migración |
 | Identificadores de contenido (retos, conceptos, insignias, guiones) | `contenido/` | **Inmutables una vez publicados.** Renombrar: `contenido/renombres.toml`. Retirar: `contenido/retirados.toml` (el progreso queda como historial y no cuenta) |

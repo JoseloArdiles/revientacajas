@@ -80,9 +80,11 @@ pub fn compilar(
         etiquetas: f.etiquetas.clone(),
         enunciado: f.enunciado.trim().to_string(),
         codigo,
+        // En un reto de escribir, los archivos llevan la solución: esos van con el taller.
         archivos: f
             .archivo
             .iter()
+            .filter(|_| f.escribir.is_none())
             .map(|a| ArchivoExtra {
                 ruta: a.ruta.clone(),
                 codigo: a.contenido.clone(),
@@ -413,7 +415,7 @@ fn compilar_cuerpo(
     }
     if let Some(t) = &f.escribir {
         return Ok(Cuerpo::Escribir {
-            programa: t.forma == FormaEscribir::Programa,
+            programa: t.forma != FormaEscribir::Funciones,
             con_red: t.red,
             firmas: t.firmas.clone(),
             plantilla: t.plantilla.clone(),
@@ -423,7 +425,7 @@ fn compilar_cuerpo(
                 .filter(|p| p.visible)
                 .map(|p| nc::Prueba {
                     nombre: p.nombre.clone(),
-                    codigo: p.codigo.clone(),
+                    codigo: p.codigo.clone().unwrap_or_default(),
                 })
                 .collect(),
             aceptados: t.aceptados.clone(),
@@ -709,12 +711,13 @@ fn dictamen_guardado(trabajo: &TrabajoGuardado) -> Option<Dictamen> {
     let salida = trabajo.salida.clone().unwrap_or_default();
     Some(match trabajo.fin.as_ref()? {
         FinPrograma::Termina | FinPrograma::Codigo { .. } => Dictamen::Compila { salida },
-        FinPrograma::Panico { mensaje, linea } => Dictamen::Panico {
+        FinPrograma::Panico { mensaje, linea, .. } => Dictamen::Panico {
             linea: linea.unwrap_or_default(),
             mensaje: mensaje.clone(),
             salida,
         },
         FinPrograma::SinTiempo
+        | FinPrograma::EsperaEntrada
         | FinPrograma::PilaAgotada
         | FinPrograma::SinMemoria
         | FinPrograma::SalidaDemasiadoLarga

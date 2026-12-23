@@ -6,7 +6,7 @@ use std::time::Instant;
 
 use xtask::contenido::json::Perfil;
 use xtask::contenido::leer::Contenido;
-use xtask::contenido::{Problemas, esquema, json, leer, textos, validar, verificar};
+use xtask::contenido::{Problemas, esquema, json, leer, taller, textos, validar, verificar};
 use xtask::peso::kb;
 
 struct Argumentos {
@@ -157,6 +157,14 @@ fn generar_json(
     if problemas.errores() == 0 {
         json::escribir(&archivos, &repo.join("app/static/contenido"))?;
         println!("JSON del contenido en app/static/contenido/.");
+        let del_taller = taller::reunir(contenido, perfil);
+        taller::escribir(&del_taller, repo)?;
+        println!(
+            "Para el taller, {} retos y {} encargos en {}.",
+            del_taller.retos.len(),
+            del_taller.encargos.len(),
+            taller::DESTINO
+        );
     }
     Ok(())
 }

@@ -217,7 +217,7 @@ fn compilar_y_ejecutar(
     let ejecucion = ejecutor.ejecutar_programa(&modulo, "", &[]);
     let fin = match ejecucion.fin {
         FinPrograma::Termina => Fin::Bien,
-        FinPrograma::Panico { mensaje, linea } => Fin::Panico {
+        FinPrograma::Panico { mensaje, linea, .. } => Fin::Panico {
             mensaje,
             linea: linea.unwrap_or(0) as u16,
         },

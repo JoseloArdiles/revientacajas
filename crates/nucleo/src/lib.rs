@@ -37,6 +37,7 @@
 //!     respuesta: Respuesta::NoCompila { motivo: 0, linea: None },
 //!     seguridad: None,
 //!     tiempo_ms: 4000,
+//!     compilada: None,
 //! };
 //! let resultado = partida.despachar(&catalogo, responder, ahora).unwrap();
 //! let Evento::ExplicacionLista { explicacion, .. } = &resultado.eventos[0] else {
@@ -62,6 +63,7 @@ mod maquina;
 mod oficio;
 mod partida;
 mod perfil;
+mod rubrica;
 mod ruedas;
 mod seleccion;
 mod vista;
@@ -79,13 +81,14 @@ pub use contenido::{CosmeticoId, LogroId};
 pub use contenido::{Reto, RetoId};
 pub use dominio::{Apunte, Desenlace, Oxido, Talla};
 pub use error::ErrorNucleo;
-pub use evaluar::{Explicacion, Respuesta, RespuestaPorque, Veredicto};
+pub use evaluar::{Explicacion, ParaElTaller, Respuesta, RespuestaPorque, Veredicto};
 pub use fichas::{ClaseFicha, Ficha, separar_en_fichas};
 pub use mapa::{Conjunto, Mapa};
 pub use maquina::{Golpe, JugadaMaquina, VistaCajaClasica, VistaMaquina};
 pub use oficio::MotivoOficio;
-pub use partida::{Cargada, Partida, VERSION_PARTIDA};
+pub use partida::{Cargada, Partida, PartidaImportada, ResumenPartida, VERSION_PARTIDA};
 pub use perfil::{Dificultad, Panuelo, Perfil, Silueta, Trato};
+pub use rubrica::{Criterio, MedidasProyecto, Nota, Rubrica};
 pub use ruedas::{Cobro, Marcha, PILOTOS_POR_CAJA};
 pub use vista::*;
 pub use vista_reto::{

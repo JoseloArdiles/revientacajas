@@ -155,7 +155,7 @@ pub fn compilar_y_ejecutar(
     };
     let compilado = match compilar_archivos(&entorno.rustc, &archivos, &opciones) {
         Ok(compilado) => compilado,
-        Err(error) => return Hecho::fallido(error),
+        Err(error) => return Hecho::fallido(error.to_string()),
     };
     let diagnosticos: Vec<Diag> = compilado.diagnosticos.iter().map(normalizar).collect();
     let mut hecho = Hecho {
@@ -390,7 +390,11 @@ fn una_ejecucion(
             } else if errores.contains("memory allocation of") {
                 FinPrograma::SinMemoria
             } else if let Some((mensaje, linea)) = panico_nativo(&errores) {
-                FinPrograma::Panico { mensaje, linea }
+                FinPrograma::Panico {
+                    mensaje,
+                    linea,
+                    archivo: None,
+                }
             } else {
                 FinPrograma::Codigo {
                     codigo: estado.code().unwrap_or(-1),

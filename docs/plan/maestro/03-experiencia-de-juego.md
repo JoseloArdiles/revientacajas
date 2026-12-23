@@ -2306,7 +2306,7 @@ y [la maqueta de Ajustes](plan/secciones/maquetas.md#8-ajustes-ajusteshtml)
 
 | | Web | Escritorio (Tauri, la aplicación de Windows) |
 |---|---|---|
-| Partida | IndexedDB, la base de datos del navegador, con una entrada por partida | `%APPDATA%\online.joseardiles.revientacajas\perfiles\<id>\partida.json` |
+| Partida | IndexedDB, la base de datos del navegador, con una entrada por partida | `%APPDATA%\online.joseardiles.revientacajas\partidas\<id>\partida.json` |
 | Cuándo | Tras cada rueda, agrupando escrituras cada 500 ms | Igual |
 | Integridad | El núcleo la valida al cargar; si falla, se ofrece recuperar la última copia buena o importar una | Escritura segura (archivo temporal y cambio de nombre) y 3 copias rotativas |
 | Protección | Se pide almacenamiento persistente; aviso en modo privado | Permanente; no se borra al desinstalar salvo que lo pidas |

@@ -290,7 +290,8 @@ fn fase5_el_panico_de_un_unwrap_sobre_un_archivo_que_no_existe() {
             mensaje: "called `Result::unwrap()` on an `Err` value: Os { code: 44, kind: \
                       NotFound, message: \"No such file or directory\" }"
                 .into(),
-            linea: Some(2)
+            linea: Some(2),
+            archivo: Some("src/main.rs".into()),
         }
     );
 }
@@ -306,7 +307,7 @@ fn tu_cerradura_responde_por_tuberias_y_salta_la_alarma_si_miente() {
         .replace("CONTAINS", "secreto.contains(c)")
         .replace("(i, (s, c))", "(_, (s, c))");
     let (ejecutor, modulo) = cargar(&rustc, &buena);
-    let atraco = jugar_atraco(&ejecutor, &modulo, &turnos(), cerradura_del_jefe);
+    let atraco = jugar_atraco(&ejecutor, &modulo, &turnos());
     println!("buena: {:?}", atraco.respuestas);
     assert_eq!(atraco.fin, FinPrograma::Termina);
     assert_eq!(atraco.alarma, None);
@@ -318,7 +319,7 @@ fn tu_cerradura_responde_por_tuberias_y_salta_la_alarma_si_miente() {
     // El impostor solo mira los dígitos de su izquierda: el turno 2 le delata.
     let impostor = CERRADURA.replace("CONTAINS", "secreto[..i].contains(c)");
     let (ejecutor, modulo) = cargar(&rustc, &impostor);
-    let atraco = jugar_atraco(&ejecutor, &modulo, &turnos(), cerradura_del_jefe);
+    let atraco = jugar_atraco(&ejecutor, &modulo, &turnos());
     println!("impostor: {:?} -> {:?}", atraco.respuestas, atraco.alarma);
     let alarma = atraco.alarma.expect("salta la alarma");
     assert_eq!(alarma.turno, 1);
@@ -332,7 +333,7 @@ fn tu_cerradura_responde_por_tuberias_y_salta_la_alarma_si_miente() {
         "let (secreto, intento) = linea.split_once(' ').unwrap();\n        let _ = intento[..4].len();",
     );
     let (ejecutor, modulo) = cargar(&rustc, &fragil);
-    let atraco = jugar_atraco(&ejecutor, &modulo, &turnos(), cerradura_del_jefe);
+    let atraco = jugar_atraco(&ejecutor, &modulo, &turnos());
     println!("frágil: {:?} {:?}", atraco.respuestas, atraco.fin);
     assert_eq!(atraco.alarma.as_ref().map(|a| a.turno), Some(3));
     assert_eq!(atraco.alarma.unwrap().tuya, None);

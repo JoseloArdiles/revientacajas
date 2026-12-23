@@ -880,13 +880,14 @@ pub fn describir(hecho: &Hecho) -> String {
 fn describir_corrida(c: &Corrida) -> String {
     match &c.fin {
         FinPrograma::Termina => format!("compila e imprime {}", en_una_linea(&c.salida)),
-        FinPrograma::Panico { mensaje, linea } => format!(
+        FinPrograma::Panico { mensaje, linea, .. } => format!(
             "entra en pánico en la línea {} («{mensaje}») tras imprimir {}",
             linea.map(|l| l.to_string()).unwrap_or("?".into()),
             en_una_linea(&c.salida)
         ),
         FinPrograma::Codigo { codigo } => format!("termina con el código {codigo}"),
         FinPrograma::SinTiempo => "no termina: se cortó a los 2 segundos".into(),
+        FinPrograma::EsperaEntrada => "se queda esperando a que se escriba algo".into(),
         FinPrograma::PilaAgotada => "agota la pila".into(),
         FinPrograma::SinMemoria => "se queda sin memoria".into(),
         FinPrograma::SalidaDemasiadoLarga => "escribe más de 64 KB".into(),
@@ -1121,7 +1122,7 @@ pub fn comparar_declarado(d: &Declarado, determinista: bool, hecho: &Hecho) -> V
         && let (
             Some(panico),
             Some(Corrida {
-                fin: FinPrograma::Panico { mensaje, linea },
+                fin: FinPrograma::Panico { mensaje, linea, .. },
                 ..
             }),
         ) = (&d.panico, &hecho.taller)
@@ -1177,10 +1178,12 @@ fn mismo_fin(a: &FinPrograma, b: &FinPrograma) -> bool {
             FinPrograma::Panico {
                 mensaje: m1,
                 linea: l1,
+                ..
             },
             FinPrograma::Panico {
                 mensaje: m2,
                 linea: l2,
+                ..
             },
         ) => m1.trim() == m2.trim() && l1 == l2,
         _ => a == b,

@@ -50,7 +50,7 @@ fn un_panico_trae_su_linea_y_lo_impreso_antes() {
     let ejecucion = ejecutar(&rustc, codigo, "", &[]);
     assert_eq!(ejecucion.salida, "antes\n");
     match ejecucion.fin {
-        FinPrograma::Panico { mensaje, linea } => {
+        FinPrograma::Panico { mensaje, linea, .. } => {
             assert_eq!(linea, Some(5));
             assert_eq!(
                 mensaje,

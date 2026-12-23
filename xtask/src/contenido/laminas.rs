@@ -314,7 +314,7 @@ fn ejecucion(corrida: &Corrida) -> Ejecucion {
         salida: corrida.salida.clone(),
         fin: match &corrida.fin {
             FinPrograma::Termina => Fin::Bien,
-            FinPrograma::Panico { mensaje, linea } => Fin::Panico {
+            FinPrograma::Panico { mensaje, linea, .. } => Fin::Panico {
                 mensaje: mensaje.clone(),
                 linea: linea.unwrap_or(0) as u16,
             },

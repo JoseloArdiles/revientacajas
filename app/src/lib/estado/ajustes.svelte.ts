@@ -173,6 +173,28 @@ class Ajustes {
 	/** `true` si el navegador no deja guardar (modo privado estricto): se avisa en Ajustes. */
 	sinGuardar = $state(false);
 
+	/** La partida abierta, o la última que se abrió: con la que se entra al volver. */
+	get activa(): string | null {
+		return leerDocumento().activa ?? null;
+	}
+
+	/**
+	 * Pasa a los ajustes de otra partida; con `null`, a los del equipo. La primera vez, la partida
+	 * empieza con los del equipo: es lo que se estaba viendo.
+	 */
+	activar(id: string | null) {
+		const documento = leerDocumento();
+		documento.version = 1;
+		documento.activa = id;
+		if (id) {
+			documento.partidas = { ...documento.partidas };
+			documento.partidas[id] ??= structuredClone(documento.equipo ?? {});
+		}
+		this.escribir(documento);
+		this.cargar();
+		this.aplicar();
+	}
+
 	/** Los valores actuales como un objeto normal (sin reactividad), para guardarlos. */
 	valores(): Aspecto {
 		return {
@@ -242,6 +264,10 @@ class Ajustes {
 		} else {
 			documento.equipo = enBloque(documento.equipo ?? {}, a);
 		}
+		this.escribir(documento);
+	}
+
+	private escribir(documento: Documento) {
 		try {
 			localStorage.setItem(CLAVE, JSON.stringify(documento));
 			this.sinGuardar = false;

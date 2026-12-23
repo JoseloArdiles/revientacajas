@@ -316,8 +316,11 @@ pub struct ArchivoExtra {
     /// biblioteca y un binario, como hace Cargo.
     #[schemars(regex(pattern = PATRON_ARCHIVO))]
     pub ruta: String,
-    /// El contenido del archivo, entre `'''`.
+    /// El contenido del archivo, entre `'''`. En un reto de escribir, como lo hizo el Jefe.
     pub contenido: String,
+    /// Solo en los retos de escribir: con qué se empieza. Si no se escribe, el archivo ya viene hecho.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub plantilla: Option<String>,
     /// Solo en `src/lib.rs`: el nombre con el que se usa (`banco` para `use banco::Caja;`). Si no se
     /// escribe, `golpe`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -1095,7 +1098,6 @@ pub struct EventoGuion {
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Escribir {
-    /// `funciones` (el arnés trae `main`) o `programa`.
     pub forma: FormaEscribir,
     /// «Con red» (paradas 0 a 4): se juzga contra `aceptados`.
     #[serde(default)]
@@ -1110,6 +1112,17 @@ pub struct Escribir {
     pub tiempo_por_prueba_ms: Option<u32>,
     #[serde(default)]
     pub pruebas: Vec<PruebaEscribir>,
+    /// Cuántas pruebas `#[test]` tiene que escribir quien juega, como poco.
+    #[serde(default)]
+    pub pruebas_propias: u8,
+    /// Se pueden añadir archivos propios (`mod pistas;`), como en el proyecto final.
+    #[serde(default)]
+    pub archivos_libres: bool,
+    /// Lo que ve el programa en todas sus pruebas: archivos y variables de entorno.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub capacidades: Option<CapacidadesFuente>,
+    /// Versiones con un fallo sutil. Con `funciones` y `programa`, las cazan las pruebas del reto; con
+    /// `pruebas` y `cerradura`, las de quien juega.
     #[serde(default)]
     pub impostores: Vec<Impostor>,
     /// «Con red»: programas completos aceptados.
@@ -1125,16 +1138,55 @@ pub struct Escribir {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum FormaEscribir {
+    /// Funciones sueltas: el `main` lo pone el arnés, con las pruebas.
     Funciones,
+    /// Un programa con su `main`: se juzga por lo que escribe y por cómo termina.
     Programa,
+    /// Solo las pruebas `#[test]`: el código ya está bien (`J15`).
+    Pruebas,
+    /// La cerradura del Banco Central: contesta a cada intento que le manda el juego (`PF6`).
+    Cerradura,
+}
+
+/// Los archivos y las variables que ve un programa. Salen del reto, nunca del disco de quien juega.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct CapacidadesFuente {
+    /// Nombre del archivo, sin carpetas, y su contenido.
+    #[serde(default)]
+    pub archivos: BTreeMap<String, String>,
+    #[serde(default)]
+    pub entorno: BTreeMap<String, String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct PruebaEscribir {
+    /// Lo que se ve, también de las ocultas: «Una mochila vacía no tiene herramientas».
     pub nombre: String,
     pub visible: bool,
-    pub codigo: String,
+    /// Con `funciones`: las llama y usa `comparar(obtenido, esperado)`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub codigo: Option<String>,
+    /// Con `programa`: lo que se teclea.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub entrada: Option<String>,
+    #[serde(default)]
+    pub argumentos: Vec<String>,
+    /// Archivos de esta prueba, además de los de `[escribir.capacidades]`.
+    #[serde(default)]
+    pub archivos: BTreeMap<String, String>,
+    /// Variables de entorno de esta prueba, además de las de `[escribir.capacidades]`.
+    #[serde(default)]
+    pub entorno: BTreeMap<String, String>,
+    /// Con `programa`: lo que tiene que escribir. Sin ella, da igual.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub salida: Option<String>,
+    /// Con `programa`: trozos que tienen que salir por la salida de error.
+    #[serde(default)]
+    pub errores_contienen: Vec<String>,
+    #[serde(default)]
+    pub codigo_de_salida: i32,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
@@ -1155,6 +1207,13 @@ pub struct Encargo {
     pub errores_minimos: Vec<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub texto: Option<String>,
+    /// Con `salida_contiene`: lo que se teclea al comprobarlo. Si no se escribe, lo que haya tecleado
+    /// quien juega.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub entrada: Option<String>,
+    /// Con `pruebas`: cuántas hay que escribir, además de las que trae la etapa.
+    #[serde(default)]
+    pub pruebas_nuevas: u8,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]

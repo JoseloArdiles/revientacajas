@@ -2,7 +2,7 @@
 //!
 //! `rustc` directo, sin Cargo: sin dependencias ni `build.rs`. Los argumentos los pone el taller,
 //! nunca la interfaz. El entorno va vacío salvo lo imprescindible y el proceso vive dentro de un
-//! Job Object de Windows con límites de memoria, de procesos y de tiempo.
+//! Job Object de Windows con límites de memoria, de procesos y de tiempo ([`crate::proceso`]).
 
 use std::io::Read;
 use std::path::Path;
@@ -13,6 +13,8 @@ use serde::{Deserialize, Serialize};
 
 use crate::estado::Rustc;
 use crate::informe::Diagnostico;
+use crate::proceso;
+use crate::turnos::Testigo;
 
 /// Límites de la compilación (canon d.17).
 pub const TIEMPO_MAXIMO: Duration = Duration::from_secs(20);
@@ -23,13 +25,52 @@ pub const PROCESOS_MAXIMOS: u32 = 8;
 pub struct Compilado {
     pub compila: bool,
     pub diagnosticos: Vec<Diagnostico>,
+    /// Vacío si no compila o si solo se ha comprobado.
     pub wasm: Vec<u8>,
     pub ms: u64,
+}
+
+/// Por qué no se ha podido ni compilar ni decir qué falla.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Fallo {
+    /// Lo paró quien juega, o llegó otra compilación (`turnos`).
+    Parado,
+    /// Pasó de [`TIEMPO_MAXIMO`].
+    SinTiempo,
+    /// Algo del propio taller: no se pudo lanzar `rustc`, crear la carpeta...
+    Otro(String),
+}
+
+impl std::fmt::Display for Fallo {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Fallo::Parado => f.write_str("La compilación se ha parado."),
+            Fallo::SinTiempo => write!(
+                f,
+                "La compilación pasó de {} segundos y se ha parado.",
+                TIEMPO_MAXIMO.as_secs()
+            ),
+            Fallo::Otro(detalle) => f.write_str(detalle),
+        }
+    }
+}
+
+impl From<String> for Fallo {
+    fn from(detalle: String) -> Fallo {
+        Fallo::Otro(detalle)
+    }
+}
+
+impl From<Fallo> for String {
+    fn from(fallo: Fallo) -> String {
+        fallo.to_string()
+    }
 }
 
 /// Un archivo del código del jugador, con su ruta dentro del proyecto: `src/main.rs`,
 /// `src/banda.rs`, `src/lib.rs`... (los `[[archivo]]` de un reto, K82).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Archivo {
     pub ruta: String,
     pub codigo: String,
@@ -68,10 +109,17 @@ pub struct Opciones {
     /// El nombre de la biblioteca si hay `src/lib.rs` (el `golpe` de `use golpe::...`). Por
     /// defecto, `golpe`, como el binario: Cargo hace lo mismo con un paquete que tiene los dos.
     pub biblioteca: Option<String>,
+    /// Solo tipos y préstamos, sin generar el programa (`--emit=metadata`): los avisos mientras se
+    /// escribe. Tarda una fracción.
+    pub solo_comprobar: bool,
+    /// `-W missing_docs`, para la rúbrica del proyecto final.
+    pub pedir_documentacion: bool,
+    /// Para poder pararla a medias.
+    pub testigo: Testigo,
 }
 
 /// Compila `codigo` (el del jugador más el arnés) y devuelve el `.wasm` o los diagnósticos.
-pub fn compilar(rustc: &Rustc, codigo: &str) -> Result<Compilado, String> {
+pub fn compilar(rustc: &Rustc, codigo: &str) -> Result<Compilado, Fallo> {
     compilar_archivos(
         rustc,
         &[Archivo::new("src/main.rs", codigo)],
@@ -93,15 +141,15 @@ pub fn compilar_archivos(
     rustc: &Rustc,
     archivos: &[Archivo],
     opciones: &Opciones,
-) -> Result<Compilado, String> {
+) -> Result<Compilado, Fallo> {
     if !archivos.iter().any(|a| a.ruta == "src/main.rs") {
-        return Err("Falta src/main.rs".into());
+        return Err(Fallo::Otro("Falta src/main.rs".into()));
     }
     if let Some(mala) = archivos.iter().find(|a| a.modulo().is_none()) {
-        return Err(format!(
+        return Err(Fallo::Otro(format!(
             "El archivo «{}» no es válido: tiene que ser src/<nombre>.rs",
             mala.ruta
-        ));
+        )));
     }
     let carpeta = tempfile::Builder::new()
         .prefix("revientacajas-taller-")
@@ -126,24 +174,22 @@ pub fn compilar_archivos(
             .chars()
             .all(|c| c.is_ascii_alphanumeric() || c == '_')
         {
-            return Err(format!("Nombre de biblioteca no válido: {nombre}"));
+            return Err(Fallo::Otro(format!(
+                "Nombre de biblioteca no válido: {nombre}"
+            )));
         }
-        let rlib = format!("lib{nombre}.rlib");
-        let biblioteca = invocar(
-            rustc,
-            carpeta.path(),
-            &[
-                "--crate-name",
-                nombre,
-                "--crate-type",
-                "lib",
-                "src/lib.rs",
-                "-o",
-                &rlib,
-            ],
-            opciones,
-            limite,
-        )?;
+        let mut argumentos = vec!["--crate-name", nombre, "--crate-type", "lib", "src/lib.rs"];
+        // Para comprobar el binario basta con los tipos de la biblioteca (`.rmeta`).
+        let extension = if opciones.solo_comprobar {
+            "rmeta"
+        } else {
+            "rlib"
+        };
+        let rlib = format!("lib{nombre}.{extension}");
+        if !opciones.solo_comprobar {
+            argumentos.extend(["-o", &rlib]);
+        }
+        let biblioteca = invocar(rustc, carpeta.path(), &argumentos, opciones, limite)?;
         ms += biblioteca.ms;
         diagnosticos.extend(biblioteca.diagnosticos);
         if !biblioteca.exito {
@@ -163,14 +209,15 @@ pub fn compilar_archivos(
         "--crate-type",
         "bin",
         "src/main.rs",
-        "-o",
-        "golpe.wasm",
     ];
+    if !opciones.solo_comprobar {
+        argumentos.extend(["-o", "golpe.wasm"]);
+    }
     argumentos.extend(externo.iter().map(String::as_str));
     let binario = invocar(rustc, carpeta.path(), &argumentos, opciones, limite)?;
     ms += binario.ms;
     diagnosticos.extend(binario.diagnosticos);
-    let wasm = if binario.exito {
+    let wasm = if binario.exito && !opciones.solo_comprobar {
         std::fs::read(carpeta.path().join("golpe.wasm"))
             .map_err(|e| format!("No se encontró golpe.wasm: {e}"))?
     } else {
@@ -199,7 +246,10 @@ fn invocar(
     propios: &[&str],
     opciones: &Opciones,
     limite: Instant,
-) -> Result<Invocacion, String> {
+) -> Result<Invocacion, Fallo> {
+    if opciones.testigo.parado() {
+        return Err(Fallo::Parado);
+    }
     let mut orden = Command::new(&rustc.ruta);
     orden
         .current_dir(carpeta)
@@ -228,6 +278,13 @@ fn invocar(
     if opciones.cfg_test {
         orden.args(["--cfg", "test"]);
     }
+    if opciones.pedir_documentacion {
+        orden.args(["-W", "missing_docs"]);
+    }
+    if opciones.solo_comprobar {
+        // `--out-dir`: que tampoco esto deje nada fuera de la carpeta temporal.
+        orden.args(["--emit=metadata", "--out-dir", "."]);
+    }
     if let Some(carpeta_rustc) = rustc.ruta.parent() {
         orden.env("PATH", carpeta_rustc);
     }
@@ -243,14 +300,11 @@ fn invocar(
     }
 
     let inicio = Instant::now();
-    let mut hijo = orden
-        .spawn()
+    let mut lanzado = proceso::lanzar_limitado(orden, MEMORIA_MAXIMA, PROCESOS_MAXIMOS)
         .map_err(|e| format!("No se pudo lanzar rustc: {e}"))?;
-    #[cfg(windows)]
-    let _trabajo = limites::Trabajo::para(&hijo)?;
 
     // Leer la salida de error en otro hilo para que rustc no se bloquee si escribe mucho.
-    let mut tuberia = hijo.stderr.take().expect("stderr con tubería");
+    let mut tuberia = lanzado.hijo.stderr.take().expect("stderr con tubería");
     let lector = std::thread::spawn(move || {
         let mut texto = String::new();
         let _ = tuberia.read_to_string(&mut texto);
@@ -258,18 +312,21 @@ fn invocar(
     });
 
     let estado = loop {
-        if let Some(estado) = hijo.try_wait().map_err(|e| e.to_string())? {
+        let estado = lanzado.hijo.try_wait().map_err(|e| e.to_string())?;
+        if let Some(estado) = estado {
             break estado;
         }
-        if Instant::now() > limite {
-            let _ = hijo.kill();
-            let _ = hijo.wait();
-            return Err(format!(
-                "La compilación pasó de {} segundos y se ha parado.",
-                TIEMPO_MAXIMO.as_secs()
-            ));
+        let parado = opciones.testigo.parado();
+        if parado || Instant::now() > limite {
+            let _ = lanzado.hijo.kill();
+            let _ = lanzado.hijo.wait();
+            return Err(if parado {
+                Fallo::Parado
+            } else {
+                Fallo::SinTiempo
+            });
         }
-        std::thread::sleep(Duration::from_millis(20));
+        std::thread::sleep(Duration::from_millis(5));
     };
     let ms = inicio.elapsed().as_millis() as u64;
     let stderr = lector.join().unwrap_or_default();
@@ -280,11 +337,8 @@ fn invocar(
             nivel: "error".into(),
             codigo: None,
             mensaje: format!("rustc terminó sin compilar ({estado})"),
-            archivo: None,
-            linea: None,
-            columna: None,
-            relacionadas: Vec::new(),
             texto: stderr,
+            ..Diagnostico::default()
         });
     }
     Ok(Invocacion {
@@ -316,10 +370,11 @@ fn leer_diagnosticos(stderr: &str) -> Vec<Diagnostico> {
             let primario = marcas
                 .iter()
                 .find(|s| s.get("is_primary") == Some(&true.into()));
-            let linea = primario
-                .and_then(|s| s.get("line_start"))
-                .and_then(|l| l.as_u64())
-                .map(|l| l as u32);
+            let numero = |campo: &str| {
+                let valor = primario.and_then(|s| s.get(campo));
+                valor.and_then(|l| l.as_u64()).map(|l| l as u32)
+            };
+            let linea = numero("line_start");
             let archivo = primario
                 .and_then(|s| s.get("file_name"))
                 .and_then(|f| f.as_str())
@@ -339,10 +394,13 @@ fn leer_diagnosticos(stderr: &str) -> Vec<Diagnostico> {
                     linea,
                 ),
                 archivo,
-                columna: primario
-                    .and_then(|s| s.get("column_start"))
-                    .and_then(|l| l.as_u64())
-                    .map(|l| l as u32),
+                columna: numero("column_start"),
+                linea_final: numero("line_end"),
+                columna_final: numero("column_end"),
+                etiqueta: primario
+                    .and_then(|s| s.get("label"))
+                    .and_then(|l| l.as_str())
+                    .map(String::from),
                 texto: texto(&v, "rendered"),
             }
         })
@@ -381,66 +439,4 @@ fn texto(valor: &serde_json::Value, campo: &str) -> String {
         .and_then(|t| t.as_str())
         .unwrap_or_default()
         .to_string()
-}
-
-/// El Job Object de Windows: memoria total, número de procesos y matar al cerrar.
-#[cfg(windows)]
-mod limites {
-    use std::os::windows::io::AsRawHandle;
-    use std::process::Child;
-
-    use windows_sys::Win32::Foundation::{CloseHandle, HANDLE};
-    use windows_sys::Win32::System::JobObjects::{
-        AssignProcessToJobObject, CreateJobObjectW, JOB_OBJECT_LIMIT_ACTIVE_PROCESS,
-        JOB_OBJECT_LIMIT_JOB_MEMORY, JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
-        JOBOBJECT_EXTENDED_LIMIT_INFORMATION, JobObjectExtendedLimitInformation,
-        SetInformationJobObject,
-    };
-
-    use super::{MEMORIA_MAXIMA, PROCESOS_MAXIMOS};
-
-    /// Mientras exista, `rustc` y sus hijos están limitados; al soltarlo, se matan.
-    pub struct Trabajo(HANDLE);
-
-    impl Trabajo {
-        pub fn para(hijo: &Child) -> Result<Trabajo, String> {
-            // SAFETY: llamadas a la API de Windows con punteros válidos durante la llamada; el
-            // handle del trabajo se cierra una sola vez, en `drop`.
-            unsafe {
-                let trabajo = CreateJobObjectW(std::ptr::null(), std::ptr::null());
-                if trabajo.is_null() {
-                    return Err("No se pudo crear el Job Object para rustc".into());
-                }
-                let trabajo = Trabajo(trabajo);
-                let mut info: JOBOBJECT_EXTENDED_LIMIT_INFORMATION = std::mem::zeroed();
-                info.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_JOB_MEMORY
-                    | JOB_OBJECT_LIMIT_ACTIVE_PROCESS
-                    | JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
-                info.BasicLimitInformation.ActiveProcessLimit = PROCESOS_MAXIMOS;
-                info.JobMemoryLimit = MEMORIA_MAXIMA;
-                let ok = SetInformationJobObject(
-                    trabajo.0,
-                    JobObjectExtendedLimitInformation,
-                    (&raw const info).cast(),
-                    size_of::<JOBOBJECT_EXTENDED_LIMIT_INFORMATION>() as u32,
-                );
-                if ok == 0 {
-                    return Err("No se pudieron fijar los límites del Job Object".into());
-                }
-                if AssignProcessToJobObject(trabajo.0, hijo.as_raw_handle() as HANDLE) == 0 {
-                    return Err("No se pudo meter rustc en el Job Object".into());
-                }
-                Ok(trabajo)
-            }
-        }
-    }
-
-    impl Drop for Trabajo {
-        fn drop(&mut self) {
-            // SAFETY: el handle es válido y solo se cierra aquí.
-            unsafe {
-                CloseHandle(self.0);
-            }
-        }
-    }
 }
