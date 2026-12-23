@@ -116,10 +116,18 @@ jobs:
       - name: Dependencias de la interfaz
         run: npm ci --ignore-scripts
         working-directory: app
-      - name: WASM de publicación y contenido
+      - name: WASM de publicación y contenido (los borradores, solo en desarrollo)
+        env:
+          COMPILACION: ${{ inputs.compilacion }}
         run: |
-          cargo xtask wasm
-          cargo xtask contenido
+          if [ "$COMPILACION" = publicacion ]; then
+            cargo xtask creditos --comprobar --publicacion
+            cargo xtask wasm
+            cargo xtask contenido --publicacion
+          else
+            cargo xtask wasm
+            cargo xtask contenido
+          fi
       - name: Compilar (publicación)
         if: inputs.compilacion == 'publicacion'
         run: npm run build

@@ -14,6 +14,7 @@ use std::path::{Path, PathBuf};
 
 use serde::Deserialize;
 
+use crate::arte::imagen::{Imagen, es_parada};
 use crate::peso::{con_brotli, kb};
 
 const KB: u64 = 1024;
@@ -384,50 +385,6 @@ fn pagina_de_inicio(app: &Path) -> Result<u32, String> {
     numero.ok_or_else(|| format!("no encuentro la página de inicio en {}", ruta.display()))
 }
 
-/// El nombre de una imagen: `<ámbito>_<recurso>_<modo>_<escala>[_<fotograma>].<huella>.<ext>` (5.10.10).
-#[derive(Debug, PartialEq, Eq)]
-struct Imagen<'a> {
-    ambito: &'a str,
-    recurso: &'a str,
-    modo: &'a str,
-    escala: &'a str,
-    fotograma: bool,
-}
-
-impl<'a> Imagen<'a> {
-    fn leer(nombre: &'a str) -> Option<Imagen<'a>> {
-        let (tallo, resto) = nombre.split_once('.')?;
-        let (huella, _) = resto.split_once('.')?;
-        let es_huella = huella.len() == 8 && huella.chars().all(|c| c.is_ascii_hexdigit());
-        let partes: Vec<&str> = tallo.split('_').collect();
-        let (&[ambito, recurso, modo, escala], fotograma) = match &partes[..] {
-            [a, r, m, e] => (&[*a, *r, *m, *e], None),
-            [a, r, m, e, f] => (&[*a, *r, *m, *e], Some(*f)),
-            _ => return None,
-        };
-        let vale = es_huella
-            && (ambito == "comun" || es_parada(ambito))
-            && ["noche", "dia"].contains(&modo)
-            && ["1x", "2x"].contains(&escala)
-            && fotograma.is_none_or(|f| f.len() == 2 && f.parse::<u8>().is_ok());
-        vale.then_some(Imagen {
-            ambito,
-            recurso,
-            modo,
-            escala,
-            fotograma: fotograma.is_some(),
-        })
-    }
-}
-
-/// `p05`, `p06a`.
-fn es_parada(ambito: &str) -> bool {
-    let numero = ambito
-        .strip_prefix('p')
-        .map(|n| n.trim_end_matches(['a', 'b']));
-    numero.is_some_and(|n| n.len() == 2 && n.parse::<u8>().is_ok())
-}
-
 /// Lo que pesa un conjunto de archivos que se descargan juntos y el mayor de ellos.
 #[derive(Default)]
 struct Grupo<'a> {
@@ -479,8 +436,9 @@ fn arte_y_audio(web: &Web, revision: &mut Revision) -> Result<(), String> {
             modo,
             escala,
             fotograma,
+            ..
         } = imagen;
-        let (que, por_archivo, por_grupo) = match (ambito, fotograma, escala) {
+        let (que, por_archivo, por_grupo) = match (ambito, fotograma.is_some(), escala) {
             ("comun", true, "2x") => (format!("Apertura {recurso}, {modo}, 2x"), 30 * KB, 520 * KB),
             ("comun", false, "2x") => {
                 ("Renders fijos comunes a 2x".to_string(), 120 * KB, u64::MAX)
@@ -806,24 +764,5 @@ mod pruebas {
             fallos[0].contains("no debería: «datos/v1/» sale en _app/2.js"),
             "{fallos:?}"
         );
-    }
-
-    #[test]
-    fn los_nombres_del_arte() {
-        let imagen = Imagen::leer("comun_caja-fuerte-apertura_dia_2x_07.3f7f2c7a.avif").unwrap();
-        assert_eq!(
-            (imagen.ambito, imagen.recurso, imagen.fotograma),
-            ("comun", "caja-fuerte-apertura", true)
-        );
-        assert!(Imagen::leer("p06a_fondo_noche_1x.3f7f2c7a.webp").is_some());
-        for malo in [
-            "p6_fondo_noche_1x.3f7f2c7a.webp",
-            "comun_fondo_tarde_1x.3f7f2c7a.webp",
-            "comun_fondo_noche_3x.3f7f2c7a.webp",
-            "comun_fondo_noche_1x.webp",
-            "comun_fondo_noche_1x_a.3f7f2c7a.webp",
-        ] {
-            assert_eq!(Imagen::leer(malo), None, "{malo}");
-        }
     }
 }

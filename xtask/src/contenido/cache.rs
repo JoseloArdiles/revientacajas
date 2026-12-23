@@ -5,8 +5,7 @@
 //! influye en él**: el programa, su entrada, la versión de `rustc` y el propio código que lo compila.
 //! Si algo de eso cambia, cambia el nombre, no se encuentra y se vuelve a compilar.
 //!
-//! El nombre es un SHA-256: 64 cifras que resumen un texto de cualquier largo, y que en la práctica
-//! nunca salen iguales para dos textos distintos.
+//! El nombre es un SHA-256 (ver [`crate::huella`]).
 
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
@@ -15,6 +14,8 @@ use std::sync::{Mutex, PoisonError};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 use sha2::{Digest, Sha256};
+
+use crate::huella::{archivos_de, en_hexadecimal};
 
 /// Dónde se guarda, desde la raíz del repositorio.
 pub const CARPETA: &str = "target/contenido-cache";
@@ -123,26 +124,6 @@ impl Cache {
             .filter(|a| std::fs::remove_file(a.path()).is_ok())
             .count()
     }
-}
-
-/// Un archivo, o todos los de una carpeta, siempre en el mismo orden.
-fn archivos_de(ruta: &Path) -> Result<Vec<PathBuf>, String> {
-    if ruta.is_file() {
-        return Ok(vec![ruta.to_path_buf()]);
-    }
-    let carpeta =
-        std::fs::read_dir(ruta).map_err(|e| format!("no se pudo leer {}: {e}", ruta.display()))?;
-    let mut dentro: Vec<PathBuf> = carpeta.flatten().map(|a| a.path()).collect();
-    dentro.sort();
-    let mut todos = Vec::new();
-    for uno in dentro {
-        todos.extend(archivos_de(&uno)?);
-    }
-    Ok(todos)
-}
-
-fn en_hexadecimal(bytes: &[u8]) -> String {
-    bytes.iter().map(|b| format!("{b:02x}")).collect()
 }
 
 #[cfg(test)]

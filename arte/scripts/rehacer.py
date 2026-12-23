@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-Rehace la caja fuerte de punta a punta, en orden (lo que hará `cargo xtask arte`, 5.10.9):
+Rehace la caja fuerte de punta a punta, en orden. Es para cuando cambia su modelo; si no, los pasos 3 y 4 los
+hacen `cargo xtask arte render` y `convertir`, que se saltan lo que no ha cambiado (5.10.9):
 
   1. construir_biblioteca.py   (Blender)  arte/blender/biblioteca/herrumbre.blend
   2. construir_caja_fuerte.py  (Blender)  arte/blender/cajas/caja_fuerte.blend

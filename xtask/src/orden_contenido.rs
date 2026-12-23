@@ -199,10 +199,10 @@ fn generar_json(
 
 /// Lo que necesita la web además del WASM: valida deprisa, sin `rustc`, y escribe el JSON. Los avisos
 /// se callan, que para verlos está `cargo xtask contenido`.
-pub fn solo_json(repo: &Path) -> Result<(), String> {
+pub fn solo_json(repo: &Path, perfil: Perfil) -> Result<(), String> {
     let (contenido, mut problemas) = leer_y_validar(&repo.join("contenido"), repo)?;
     if problemas.errores() == 0 {
-        generar_json(&contenido, Perfil::Desarrollo, repo, &mut problemas)?;
+        generar_json(&contenido, perfil, repo, &mut problemas)?;
     }
     match problemas.errores() {
         0 => Ok(()),

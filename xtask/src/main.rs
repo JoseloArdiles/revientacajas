@@ -4,6 +4,8 @@
 //!   a WebAssembly, genera su envoltura JavaScript y sus tipos TypeScript en
 //!   `app/src/lib/nucleo/generado/`, enseña cuánto pesan y escribe lo demás que la interfaz necesita para
 //!   compilarse y probarse: el JSON del contenido y el código de «Ver cómo está hecho».
+//! - `cargo xtask web [--perfil publicacion|desarrollo] [--con-datos-de-uso]`: la web entera, en una sola
+//!   orden: WASM, contenido, interfaz y presupuesto (plan 6.3.3). Ver `orden_web`.
 //! - `cargo xtask medir`: compila los WASM de publicación (el núcleo, también con la superficie
 //!   completa) y compara su peso comprimido con su presupuesto. También escribe el JSON.
 //! - `cargo xtask contenido [--verificar] [--regenerar] [--publicacion]`: valida `contenido/` y lo
@@ -20,6 +22,8 @@
 //!   comprueba los contrastes declarados (plan 6.5.8). Ver `xtask::tokens`.
 //! - `cargo xtask sonidos [--comprobar]`: genera `app/src/lib/audio/sonidos.ts` desde
 //!   `contenido/sonidos.toml` (plan 5.13.3). Ver `xtask::sonidos`.
+//! - `cargo xtask arte render|convertir|comprobar`: renderiza las recetas con Blender, pasa los renders a la
+//!   web y comprueba lo que hay en ella (plan 5.10.9). Ver `orden_arte` y `xtask::arte`.
 //! - `cargo xtask creditos [--comprobar] [--publicacion]`: comprueba que todo lo que se publica está en
 //!   `arte/CREDITOS.toml` con una licencia que se acepta, y genera los créditos (plan 5.13.9). Ver
 //!   `xtask::creditos`.
@@ -36,9 +40,11 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 use std::time::Instant;
 
+use xtask::contenido::json::Perfil;
 use xtask::peso::{con_brotli, kb};
 use xtask::{como_esta_hecho, presupuesto, version};
 
+mod orden_arte;
 mod orden_autoria;
 mod orden_contenido;
 mod orden_creditos;
@@ -46,6 +52,7 @@ mod orden_datos;
 mod orden_fuentes;
 mod orden_sonidos;
 mod orden_tokens;
+mod orden_web;
 mod tipos_taller;
 
 fn main() -> ExitCode {
@@ -54,9 +61,13 @@ fn main() -> ExitCode {
         Some("wasm") => {
             let desarrollo = argumentos.iter().any(|a| a == "--desarrollo");
             let completa = argumentos.iter().any(|a| a == "--superficie-completa");
-            orden_wasm(desarrollo, completa).and_then(|_| orden_contenido::solo_json(&raiz()))
+            orden_wasm(desarrollo, completa)
+                .and_then(|_| orden_contenido::solo_json(&raiz(), Perfil::Desarrollo))
         }
-        Some("medir") => orden_medir().and_then(|()| orden_contenido::solo_json(&raiz())),
+        Some("web") => orden_web::ejecutar(&argumentos[1..], &raiz()),
+        Some("medir") => {
+            orden_medir().and_then(|()| orden_contenido::solo_json(&raiz(), Perfil::Desarrollo))
+        }
         Some("contenido") => orden_contenido::ejecutar(&argumentos[1..], &raiz()),
         Some("reto" | "plantilla" | "guion" | "fichas" | "cobertura") => {
             orden_autoria::ejecutar(&argumentos, &raiz())
@@ -65,12 +76,14 @@ fn main() -> ExitCode {
         Some("esquema") => orden_contenido::esquema(&raiz()),
         Some("tokens") => orden_tokens::ejecutar(&argumentos[1..], &raiz()),
         Some("sonidos") => orden_sonidos::ejecutar(&argumentos[1..], &raiz()),
+        Some("arte") => orden_arte::ejecutar(&argumentos[1..], &raiz()),
         Some("creditos") => orden_creditos::ejecutar(&argumentos[1..], &raiz()),
         Some("presupuesto") => orden_presupuesto(&argumentos[1..]),
         Some("version") => orden_version(&argumentos[1..]),
         Some("fuentes") => orden_fuentes::ejecutar(&argumentos[1..], &raiz()),
         _ => {
             eprintln!("Uso: cargo xtask wasm [--desarrollo] [--superficie-completa]");
+            eprintln!("{}", orden_web::USO.replace("Uso: ", "     "));
             eprintln!("     cargo xtask medir");
             eprintln!(
                 "     cargo xtask contenido [--verificar] [--publicacion] [--aceptar] [--regenerar] [--hilos N] [--raiz CARPETA] [--sin-instantaneas]"
@@ -81,6 +94,7 @@ fn main() -> ExitCode {
             eprintln!("     cargo xtask esquema");
             eprintln!("     cargo xtask tokens [--comprobar]");
             eprintln!("     cargo xtask sonidos [--comprobar]");
+            eprintln!("{}", orden_arte::USO.replace("Uso: ", "     "));
             eprintln!("     cargo xtask creditos [--comprobar] [--publicacion]");
             eprintln!("     cargo xtask fuentes");
             eprintln!("     cargo xtask presupuesto [--con-datos-de-uso]");
@@ -268,13 +282,17 @@ fn orden_medir() -> Result<(), String> {
     }
 }
 
-/// Lo que pesa la web ya compilada (`npm run build`).
 fn orden_presupuesto(argumentos: &[String]) -> Result<(), String> {
     let con_datos_de_uso = match argumentos {
         [] => false,
         [opcion] if opcion == "--con-datos-de-uso" => true,
         _ => return Err("solo admite --con-datos-de-uso".into()),
     };
+    comprobar_presupuesto(con_datos_de_uso)
+}
+
+/// Lo que pesa la web ya compilada (`npm run build`).
+fn comprobar_presupuesto(con_datos_de_uso: bool) -> Result<(), String> {
     let revision = presupuesto::revisar(&raiz().join("app"), con_datos_de_uso)?;
     print!("{}", revision.tabla());
     match &revision.fallos()[..] {
