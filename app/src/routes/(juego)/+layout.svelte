@@ -4,6 +4,7 @@
 	import { onMount, type Snippet } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { juego } from '#lib/estado/juego.svelte.ts';
+	import { enlaceLeido } from '#lib/estado/lecturas.ts';
 	import Problema from '#lib/interfaz/Problema.svelte';
 
 	let { children }: { children: Snippet } = $props();
@@ -21,6 +22,8 @@
 		}
 	}
 </script>
+
+<svelte:window onclick={enlaceLeido} />
 
 {#if juego.abierta}
 	{@render children()}

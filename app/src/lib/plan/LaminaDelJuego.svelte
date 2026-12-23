@@ -5,7 +5,8 @@
 	import { anchoDeLamina } from '#lib/visual/lamina.ts';
 	import { abrirLaminas, type MotorLaminas } from '#lib/nucleo/laminas.ts';
 
-	let { id }: { id: string } = $props();
+	/** `desdeCuaderno`: se vuelve a mirar, y eso se cuenta aparte. */
+	let { id, desdeCuaderno = false }: { id: string; desdeCuaderno?: boolean } = $props();
 
 	let motor = $state.raw<MotorLaminas>();
 	let fallo = $state(false);

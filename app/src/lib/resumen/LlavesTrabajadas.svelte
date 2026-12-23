@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Las llaves que se han trabajado en una caja o en una ronda, y cómo han quedado (P14 y 4.8.3).
 	import { juego } from '#lib/estado/juego.svelte.ts';
-	import Icono from '#lib/interfaz/Icono.svelte';
+	import Llave from '#lib/interfaz/Llave.svelte';
 	import type { CambioDeUnaLlave } from '#lib/nucleo/motor.ts';
 	import { cuandoVuelve } from '#lib/ronda/rondas.ts';
 	import Texto from '#lib/texto/Texto.svelte';
@@ -31,7 +31,7 @@
 		<ul>
 			{#each llaves as llave (llave.concepto)}
 				<li>
-					<Icono nombre="llave" />
+					<Llave talla={llave.ahora} dientes={llave.dientes} muda />
 					<span>
 						<strong><Texto texto={llave.nombre} /></strong>
 						<span class="estado">
@@ -64,10 +64,6 @@
 	li {
 		display: flex;
 		gap: var(--esp-3);
-	}
-	li :global(svg) {
-		flex: none;
-		color: var(--laton);
 	}
 	.estado {
 		display: block;

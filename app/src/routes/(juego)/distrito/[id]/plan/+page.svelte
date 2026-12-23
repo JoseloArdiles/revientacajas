@@ -8,6 +8,7 @@
 	import Pregunta from '#lib/cerradura/Pregunta.svelte';
 	import { esAtajo } from '#lib/cerradura/teclas.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
+	import { leido } from '#lib/estado/lecturas.ts';
 	import Barra from '#lib/interfaz/Barra.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import Pausa from '#lib/interfaz/Pausa.svelte';
@@ -81,6 +82,14 @@
 			})
 			.catch(console.error);
 	}
+
+	// Llegar a la última página es haberlo leído.
+	let leidoYa = false;
+	$effect(() => {
+		if (!plan || !ultima || leidoYa) return;
+		leidoYa = true;
+		leido({ tipo: 'PlanDelJefe', parada: data.parada });
+	});
 
 	async function copiar(texto: string) {
 		try {

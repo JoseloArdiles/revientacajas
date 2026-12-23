@@ -1,11 +1,12 @@
 <script lang="ts">
 	// La cerradura (P08, plan 4.6): una caja con ruedas, de principio a fin. Junta la barra, la mesa de trabajo,
 	// las pistas, el resultado y la apertura. Sirve también para las rondas (4.6.5): el repaso, el golpe del día o
-	// la práctica son la misma pantalla con otra placa y otras reglas. Lo que va pasando lo lleva `ControlDeCerradura`; aquí se pinta y se
-	// atienden las teclas.
+	// la práctica son la misma pantalla con otra placa y otras reglas. Lo que va pasando lo lleva
+	// `ControlDeCerradura`; aquí se pinta y se atienden las teclas.
 	import { onDestroy, tick } from 'svelte';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { beforeNavigate, goto } from '$app/navigation';
+	import Panel from '#lib/cuaderno/Panel.svelte';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import Barra from '#lib/interfaz/Barra.svelte';
 	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
@@ -145,6 +146,10 @@
 		botonDePistas?.focus();
 	}
 
+	/** En el repaso y en las pruebas de acceso está cerrado: se trata de recordar. */
+	const conCuadernoAbierto = $derived(!(ronda && rondas.conCuadernoCerrado(ronda)));
+	let conCuaderno = $state(false);
+
 	function tecla(e: KeyboardEvent) {
 		if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && contestando && !enPausa) {
 			e.preventDefault();
@@ -153,7 +158,9 @@
 		}
 		if (!esAtajo(e) || e.repeat) return;
 		const letra = e.key.toLowerCase();
-		if (e.key === 'Escape') enPausa = true;
+		if (e.key === 'Escape' && conCuaderno) conCuaderno = false;
+		else if (e.key === 'Escape') enPausa = true;
+		else if (letra === 'c' && conCuadernoAbierto) conCuaderno = !conCuaderno;
 		else if (!contestando) return;
 		// En un botón o un enlace, Intro es pulsarlo.
 		else if (e.key === 'Enter' && !(e.target as Element).closest('button, a, summary')) void probar();
@@ -224,6 +231,16 @@
 	pilotos={control.visto.pilotos}
 	late={control.visto.late}
 >
+	{#if conCuadernoAbierto}
+		<button
+			class="boton boton--secundario"
+			aria-expanded={conCuaderno}
+			aria-keyshortcuts="C"
+			onclick={() => (conCuaderno = !conCuaderno)}
+		>
+			<Icono nombre="cuaderno" />Cuaderno
+		</button>
+	{/if}
 	<button class="boton boton--secundario" onclick={() => (enPausa = true)}>
 		<Icono nombre="pausa" />Pausa
 	</button>
@@ -248,7 +265,7 @@
 	{#if control.lista && (!ronda || rondas.acabaEnApertura(ronda))}
 		<AlAbrirla
 			abriendo={control.fase === 'abriendo'}
-			entera={caja?.clase === 'Distrito'}
+			eventos={golpe?.eventos}
 			alSaltar={() => control.saltarLaApertura()}
 		/>
 	{/if}
@@ -436,6 +453,8 @@
 		</section>
 	{/if}
 {/snippet}
+
+{#if conCuaderno}<Panel alCerrar={() => (conCuaderno = false)} />{/if}
 
 <Pausa
 	bind:abierta={enPausa}

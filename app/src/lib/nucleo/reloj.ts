@@ -9,3 +9,8 @@ export function minutosAhora(ahora = new Date()): number {
 	const epocaLocal = EPOCA - new Date(EPOCA).getTimezoneOffset() * 60_000;
 	return Math.floor((local - epocaLocal) / 60_000);
 }
+
+/** La fecha de un día de juego, que es como el núcleo cuenta los días. */
+export function fechaDelDia(dia: number): Date {
+	return new Date(2026, 0, 1 + dia);
+}

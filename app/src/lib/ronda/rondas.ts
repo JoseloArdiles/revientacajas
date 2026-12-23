@@ -19,7 +19,7 @@ export const NOMBRES: Record<Asunto['tipo'], string> = {
 /** Lo que conviene saber de sus reglas mientras se juega. Una línea, siempre a la vista. */
 export const REGLAS: Partial<Record<Asunto['tipo'], string>> = {
 	Repaso: 'Sin alarmas. El Cuaderno está cerrado: se trata de recordar.',
-	PuestaAlDia: 'Sin alarmas, y con las llaves que más óxido tienen.',
+	PuestaAlDia: 'Sin alarmas, con el Cuaderno cerrado y con las llaves que más óxido tienen.',
 	GolpeDelDia: 'En el golpe del día la bolsa nunca se cae.',
 	Revision: 'Sin alarmas y con las pistas gratis.',
 	PruebaDeAcceso: 'Sin pistas ni alarmas. Cada rueda sale una sola vez, y se admite un fallo.',
@@ -29,6 +29,10 @@ export const REGLAS: Partial<Record<Asunto['tipo'], string>> = {
 /** Estas rondas repasan llaves: enseñan cuáles, en vez de las ruedas de una caja. */
 export const conTiraDeLlaves = (asunto: Asunto): boolean =>
 	['Repaso', 'PuestaAlDia', 'Revision'].includes(asunto.tipo);
+
+/** Con el Cuaderno delante no se practica el recuerdo ni se demuestra lo que se sabe. */
+export const conCuadernoCerrado = (asunto: Asunto): boolean =>
+	['Repaso', 'PuestaAlDia', 'PruebaDeAcceso', 'ExamenDeAcceso'].includes(asunto.tipo);
 
 /** De las rondas, solo el golpe del día acaba abriendo una caja. */
 export const acabaEnApertura = (asunto: Asunto): boolean => asunto.tipo === 'GolpeDelDia';

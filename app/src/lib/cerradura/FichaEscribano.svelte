@@ -2,6 +2,7 @@
 	// La ficha del Escribano (P10, plan 4.7.2): un error del compilador, en llano. Primero qué dice y cómo se
 	// arregla; el mensaje original va al final, plegado, con sus notas a lápiz.
 	import { juego } from '#lib/estado/juego.svelte.ts';
+	import { leido } from '#lib/estado/lecturas.ts';
 	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
 	import type { ErrorRustc, FichaError } from '#lib/nucleo/motor.ts';
 	import Texto from '#lib/texto/Texto.svelte';
@@ -30,6 +31,14 @@
 	const seccion = $derived(juego.indice?.libro.find((s) => s.id === ficha?.libro));
 	/** Los códigos tienen una explicación larga en la web de Rust; los errores de escritura, no. */
 	const codigo = $derived(/^E\d{4}$/.test(error.codigo) ? error.codigo : undefined);
+
+	let leida = false;
+	/** El mensaje original, abierto: se apunta una vez por ficha. */
+	function alAbrir(e: Event & { currentTarget: HTMLDetailsElement }) {
+		if (leida || !e.currentTarget.open) return;
+		leida = true;
+		leido({ tipo: 'MensajeOriginal', codigo: error.codigo });
+	}
 </script>
 
 <section
@@ -52,7 +61,7 @@
 
 	<!-- El plan del Jefe solo dice qué error da su código: ahí no hay mensaje que enseñar. -->
 	{#if error.texto}
-		<details open={desplegado}>
+		<details open={desplegado} ontoggle={alAbrir}>
 			<summary>El mensaje original de <code>rustc</code>, parte por parte</summary>
 			<MensajeRustc {error} />
 			<p class="tenue">Este mensaje es de rustc 1.100. En otra versión puede cambiar alguna palabra.</p>

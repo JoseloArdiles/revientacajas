@@ -1,0 +1,27 @@
+/*
+ * Los metales de los mecanismos (plan 5.3.7): el latón, el bronce y el hierro con su luz y su sombra.
+ *
+ * No hay colores nuevos: todos salen de un token, más claro o más oscuro. Los usan el dial, las ruedas, los
+ * pestillos, las llaves y las cajas dibujadas, para que parezcan hechos de lo mismo. El latón es el de las
+ * placas, que es latón con cualquier luz.
+ */
+:root {
+	--metal-luz: color-mix(in oklab, var(--placa), white 58%);
+	--metal-claro: color-mix(in oklab, var(--placa), white 24%);
+	--metal: var(--placa);
+	--metal-medio: color-mix(in oklab, var(--placa), black 22%);
+	--metal-sombra: color-mix(in oklab, var(--placa), black 48%);
+	/* La aguja y los dibujos sobre el marfil: el latón no se distinguiría (1,48:1). */
+	--bronce: color-mix(in oklab, var(--placa), black 44%);
+
+	--hierro-luz: color-mix(in oklab, var(--hierro), white 42%);
+	--hierro-claro: color-mix(in oklab, var(--hierro), white 18%);
+	--hierro-sombra: color-mix(in oklab, var(--hierro), black 46%);
+
+	/* Lo que hay detrás de una chapa: oscuro de noche y de día, como el forro del estuche. */
+	--hueco: color-mix(in oklab, var(--tinta-esfera), black 46%);
+	/* La chapa esmaltada de las cajas, la misma de los renders. */
+	--chapa: color-mix(in oklab, var(--terciopelo), var(--cardenillo) 42%);
+	--chapa-luz: color-mix(in oklab, var(--chapa), white 22%);
+	--chapa-sombra: color-mix(in oklab, var(--chapa), black 34%);
+}

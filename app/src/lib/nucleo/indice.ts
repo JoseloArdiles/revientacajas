@@ -24,6 +24,8 @@ export interface DistritoDelIndice {
 	id: string;
 	parada: Parada;
 	nombre: string;
+	/** Dónde se descarga su contenido. Falta en las paradas que todavía no están. */
+	archivos?: { ruta: string }[];
 }
 
 export interface Indice {
