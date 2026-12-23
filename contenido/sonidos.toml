@@ -1,0 +1,165 @@
+# Los efectos de sonido del juego (plan maestro 5.13.3). `cargo xtask sonidos` comprueba este archivo y
+# genera desde él app/src/lib/audio/sonidos.ts, que es lo que lee el motor de sonido.
+#
+#   id           cómo se llama el efecto. Los que hay, y su orden, están en `EFECTOS`
+#                (app/src/lib/audio/tipos.ts): si es nuevo, añádelo primero allí
+#   bus          con qué regulador de Ajustes sube y baja: "interfaz" (botones y mandos), "efectos" (lo
+#                que pasa en la caja y en la ciudad), "musica" o "ambiente"
+#   variaciones  cuántas grabaciones distintas tiene. Suena una al azar, nunca dos veces la misma
+#   segun        cuando la grabación no la decide el azar: "caja" (el tipo de caja) o "metal" (el de la
+#                insignia). Tiene que haber una por cada tipo, en el orden de su comentario
+#   afinado      true si toca notas: así no se le cambia un poco el tono cada vez, que desafinaría
+#   bucle        true si se repite hasta que se para
+#   subtitulo    lo que se escribe en la banda de subtítulos, sin los corchetes: los pone el juego
+#
+# Un efecto sin subtítulo deja sin aviso a quien no oye. Solo se admite en los de `SIN_SUBTITULO`
+# (xtask/src/sonidos.rs), donde lo mismo se ve en la pantalla.
+
+[[sonido]]
+id = "ui_tecla"
+bus = "interfaz"
+variaciones = 4
+
+[[sonido]]
+id = "ui_interruptor"
+bus = "interfaz"
+variaciones = 2
+subtitulo = "interruptor"
+
+[[sonido]]
+id = "ui_regulador"
+bus = "interfaz"
+variaciones = 3
+
+[[sonido]]
+id = "dial_trinquete"
+bus = "efectos"
+variaciones = 6
+subtitulo = "tic del dial"
+
+[[sonido]]
+id = "rueda_alineada"
+bus = "efectos"
+variaciones = 3
+subtitulo = "la rueda encaja"
+
+[[sonido]]
+id = "cerca_cae"
+bus = "efectos"
+variaciones = 1
+subtitulo = "clac"
+
+[[sonido]]
+id = "pestillo"
+bus = "efectos"
+variaciones = 4
+subtitulo = "pestillos"
+
+# Una por tipo de caja: taquilla, hucha, caja fuerte, caja blindada, sala y distrito. Dos tipos pueden
+# compartir la misma grabación: eso se dice en el paquete de sonidos, no aquí.
+[[sonido]]
+id = "puerta_abre"
+bus = "efectos"
+variaciones = 6
+segun = "caja"
+subtitulo = "la puerta se abre"
+
+# Es el acorde con el que se abre la caja: baja con la música y no lleva subtítulo.
+[[sonido]]
+id = "luz_dentro"
+bus = "musica"
+variaciones = 1
+afinado = true
+
+[[sonido]]
+id = "sello_conforme"
+bus = "efectos"
+variaciones = 2
+subtitulo = "sello: conforme"
+
+[[sonido]]
+id = "escribano_lee"
+bus = "efectos"
+variaciones = 1
+bucle = true
+subtitulo = "el Escribano lee"
+
+[[sonido]]
+id = "escribano_rechaza"
+bus = "efectos"
+variaciones = 2
+subtitulo = "ding: no compila"
+
+[[sonido]]
+id = "nota_margen"
+bus = "efectos"
+variaciones = 2
+subtitulo = "nota al margen"
+
+[[sonido]]
+id = "alarma_suave"
+bus = "efectos"
+variaciones = 1
+subtitulo = "alarma"
+
+[[sonido]]
+id = "alarma_general"
+bus = "efectos"
+variaciones = 1
+subtitulo = "alarma general"
+
+[[sonido]]
+id = "linterna"
+bus = "efectos"
+variaciones = 1
+subtitulo = "llega la inspectora"
+
+[[sonido]]
+id = "estetoscopio"
+bus = "efectos"
+variaciones = 1
+subtitulo = "escuchas la cerradura"
+
+[[sonido]]
+id = "monedas"
+bus = "efectos"
+variaciones = 3
+subtitulo = "monedas"
+
+# Una por metal: hierro, latón, plata y pan de oro. Toca tres notas de trompeta.
+[[sonido]]
+id = "insignia"
+bus = "efectos"
+variaciones = 4
+segun = "metal"
+afinado = true
+subtitulo = "insignia conseguida"
+
+[[sonido]]
+id = "ferro_pasos"
+bus = "efectos"
+variaciones = 1
+bucle = true
+
+[[sonido]]
+id = "ficha_papel"
+bus = "efectos"
+variaciones = 3
+
+[[sonido]]
+id = "tranvia"
+bus = "efectos"
+variaciones = 1
+subtitulo = "tranvía"
+
+[[sonido]]
+id = "llave_oxidada"
+bus = "efectos"
+variaciones = 1
+subtitulo = "llave oxidada"
+
+[[sonido]]
+id = "modo_luz"
+bus = "interfaz"
+variaciones = 2
+subtitulo = "interruptor de la luz"

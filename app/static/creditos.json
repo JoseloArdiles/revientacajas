@@ -1,0 +1,101 @@
+{
+  "secciones": [
+    {
+      "id": "sonido",
+      "nombre": "Sonido",
+      "obras": [
+        {
+          "titulo": "Tic del dial (muestra)",
+          "autor": "Revientacajas (proyecto)",
+          "licencia": "CC BY-SA 4.0",
+          "enlace_licencia": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+          "propia": true
+        }
+      ]
+    },
+    {
+      "id": "imagen",
+      "nombre": "Imagen",
+      "obras": [
+        {
+          "titulo": "Studio Small 01 (versión de 1K incluida en Blender como studio.exr)",
+          "autor": "Greg Zaal (Poly Haven)",
+          "licencia": "CC0 1.0",
+          "enlace_licencia": "https://creativecommons.org/publicdomain/zero/1.0/deed.es",
+          "origen": "https://polyhaven.com/a/studio_small_01",
+          "cambios": "Teñido con la paleta y usado solo como iluminación y reflejos; no aparece en imagen.",
+          "propia": false
+        },
+        {
+          "titulo": "La caja fuerte de Ferrán y Cía. y su apertura",
+          "autor": "Revientacajas (proyecto)",
+          "licencia": "CC BY-SA 4.0",
+          "enlace_licencia": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+          "propia": true
+        },
+        {
+          "titulo": "El dial de la cerradura",
+          "autor": "Revientacajas (proyecto)",
+          "licencia": "CC BY-SA 4.0",
+          "enlace_licencia": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+          "propia": true
+        }
+      ]
+    },
+    {
+      "id": "tipografia",
+      "nombre": "Tipografía",
+      "obras": [
+        {
+          "titulo": "Georgia Bold (fuente del sistema de Windows)",
+          "autor": "Matthew Carter (Microsoft)",
+          "licencia": "LicenseRef-Microsoft-fuente-del-sistema",
+          "cambios": "Rasterizada en los números del dial y en la placa de la caja fuerte.",
+          "propia": false
+        },
+        {
+          "titulo": "Archivo",
+          "autor": "The Archivo Project Authors (Omnibus-Type)",
+          "licencia": "SIL OFL 1.1",
+          "enlace_licencia": "https://openfontlicense.org",
+          "origen": "https://github.com/Omnibus-Type/Archivo",
+          "cambios": "Recortada a los caracteres, los pesos y las anchuras que usa el juego.",
+          "atribucion": "Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)",
+          "propia": false
+        },
+        {
+          "titulo": "Besley",
+          "autor": "The Besley Project Authors (Owen Earl, indestructible type)",
+          "licencia": "SIL OFL 1.1",
+          "enlace_licencia": "https://openfontlicense.org",
+          "origen": "https://github.com/indestructible-type/Besley",
+          "cambios": "Recortada a los caracteres y los pesos que usa el juego.",
+          "atribucion": "Copyright 2020 The Besley Project Authors (https://github.com/indestructible-type/Besley)",
+          "propia": false
+        },
+        {
+          "titulo": "Recursive",
+          "autor": "The Recursive Project Authors (Arrow Type, Stephen Nixon)",
+          "licencia": "SIL OFL 1.1",
+          "enlace_licencia": "https://openfontlicense.org",
+          "origen": "https://github.com/arrowtype/recursive",
+          "cambios": "Recortada a los caracteres, los pesos y los estilos que usa el juego. El cero lleva siempre la barra.",
+          "atribucion": "Copyright 2020 The Recursive Project Authors (https://github.com/arrowtype/recursive)",
+          "propia": false
+        }
+      ]
+    },
+    {
+      "id": "herramientas",
+      "nombre": "Herramientas",
+      "obras": [
+        {
+          "titulo": "Los guiones que construyen y convierten el arte",
+          "autor": "Revientacajas (proyecto)",
+          "licencia": "MIT o Apache-2.0",
+          "propia": true
+        }
+      ]
+    }
+  ]
+}

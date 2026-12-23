@@ -18,6 +18,11 @@
 //! - `cargo xtask esquema`: genera los esquemas JSON del contenido en `contenido/esquema/`.
 //! - `cargo xtask tokens [--comprobar]`: genera `app/src/lib/tema/tokens.css` desde `tokens.toml` y
 //!   comprueba los contrastes declarados (plan 6.5.8). Ver `xtask::tokens`.
+//! - `cargo xtask sonidos [--comprobar]`: genera `app/src/lib/audio/sonidos.ts` desde
+//!   `contenido/sonidos.toml` (plan 5.13.3). Ver `xtask::sonidos`.
+//! - `cargo xtask creditos [--comprobar] [--publicacion]`: comprueba que todo lo que se publica está en
+//!   `arte/CREDITOS.toml` con una licencia que se acepta, y genera los créditos (plan 5.13.9). Ver
+//!   `xtask::creditos`.
 //! - `cargo xtask presupuesto [--con-datos-de-uso]`: comprueba que la web ya compilada (`app/build`) cabe
 //!   en sus presupuestos y que los datos de uso solo están si se pidieron. Ver `xtask::presupuesto`.
 //! - `cargo xtask version [X.Y.Z]`: dice la versión del juego o la cambia en todas partes (plan 7.8.4).
@@ -36,8 +41,10 @@ use xtask::{como_esta_hecho, presupuesto, version};
 
 mod orden_autoria;
 mod orden_contenido;
+mod orden_creditos;
 mod orden_datos;
 mod orden_fuentes;
+mod orden_sonidos;
 mod orden_tokens;
 mod tipos_taller;
 
@@ -57,6 +64,8 @@ fn main() -> ExitCode {
         Some("datos" | "diario") => orden_datos::ejecutar(&argumentos, &raiz()),
         Some("esquema") => orden_contenido::esquema(&raiz()),
         Some("tokens") => orden_tokens::ejecutar(&argumentos[1..], &raiz()),
+        Some("sonidos") => orden_sonidos::ejecutar(&argumentos[1..], &raiz()),
+        Some("creditos") => orden_creditos::ejecutar(&argumentos[1..], &raiz()),
         Some("presupuesto") => orden_presupuesto(&argumentos[1..]),
         Some("version") => orden_version(&argumentos[1..]),
         Some("fuentes") => orden_fuentes::ejecutar(&argumentos[1..], &raiz()),
@@ -71,6 +80,8 @@ fn main() -> ExitCode {
             eprintln!("{}", orden_datos::USO.replace("Uso: ", "     "));
             eprintln!("     cargo xtask esquema");
             eprintln!("     cargo xtask tokens [--comprobar]");
+            eprintln!("     cargo xtask sonidos [--comprobar]");
+            eprintln!("     cargo xtask creditos [--comprobar] [--publicacion]");
             eprintln!("     cargo xtask fuentes");
             eprintln!("     cargo xtask presupuesto [--con-datos-de-uso]");
             eprintln!("     cargo xtask version [X.Y.Z]");

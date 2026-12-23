@@ -1,59 +1,157 @@
-# Registro de créditos y licencias de los recursos de terceros.
-# Copiado de la prueba de arte (docs/plan/arte/CREDITOS.toml) en el spike S6, con las rutas nuevas.
-# `cargo xtask creditos` (pendiente) generará a partir de él:
-#   - app/static/creditos.json  (la pantalla «Créditos» del juego)
-#   - CREDITS.md en la raíz     (para quien lea el repositorio)
-# y CI falla si un archivo publicado no tiene entrada aquí ni está marcado como propio.
+# De quién es cada recurso del juego y con qué licencia (plan maestro 5.13.9). `cargo xtask creditos`
+# comprueba este registro y genera desde él:
+#   - app/static/creditos.json, para la pantalla Créditos del juego
+#   - CREDITS.md en la raíz, para quien lea el repositorio
+# Falla si un archivo de app/static/ no está aquí: al añadir una imagen, un sonido o una fuente, apúntalo.
 #
-# Campos:
-#   id          identificador estable (kebab-case, ASCII)
-#   titulo      nombre de la obra tal como la publica su autor
-#   autor       persona o estudio, como pide la licencia
-#   licencia    identificador SPDX (CC0-1.0, CC-BY-4.0, OFL-1.1, ...)
-#   origen      URL de la ficha original (la página, no el enlace de descarga)
-#   consultado  fecha en que se comprobó la licencia en la ficha (AAAA-MM-DD)
-#   cambios     qué se ha modificado (obligatorio en CC BY si hay cambios)
-#   usado_en    rutas o patrones de los archivos publicados que derivan de esta obra
-#   atribucion  texto exacto que se muestra en la pantalla de créditos (si la licencia lo pide)
+# [[obra]]: lo que ha hecho otra persona.
+#   id                 identificador estable, en minúsculas y con guiones
+#   titulo             el nombre de la obra, como la publica su autor
+#   autor              la persona o el estudio, como pide la licencia
+#   licencia           identificador SPDX. Se aceptan CC0-1.0, CC-BY-4.0, OFL-1.1 y
+#                      LicenseRef-Sonniss-GameAudioGDC
+#   seccion            en qué apartado sale: musica, sonido, imagen, tipografia o herramientas
+#   origen             la página de la obra, no el enlace de descarga
+#   consultado         el día que se comprobó la licencia en esa página (AAAA-MM-DD)
+#   usado_en           los archivos en los que está. Con [] es una candidata, y no sale en los créditos
+#   cambios            opcional: qué se ha modificado
+#   atribucion         opcional: el texto exacto que pide la licencia. En CC BY es obligatorio
+#   antes_de_publicar  opcional: lo que falta para poder publicarla. Es un aviso, y un error con
+#                      `cargo xtask creditos --publicacion`. Sin él no se admite otra licencia
+#   nota               opcional: para nosotros, no se publica
+#
+# [[propio]]: lo que se ha hecho en el proyecto.
+#   titulo, autor, seccion y nota, como arriba. Sin `seccion` no sale en los créditos: es código
+#   licencia           CC-BY-SA-4.0 (arte, música y sonidos), «MIT OR Apache-2.0» (guiones y código) o
+#                      PENDIENTE, que es un aviso como el de `antes_de_publicar`
+#   patrones           los archivos
+#
+# En `usado_en` y en `patrones`, `*` vale por cualquier nombre y `**`, por cualquier carpeta de dentro.
+# Mejor carpetas concretas: con `app/static/**` nada quedaría sin registrar, ni lo que es de otros.
+
+# -------------------------------------------------------------------------------------------------
+# De otras personas
+# -------------------------------------------------------------------------------------------------
 
 [[obra]]
 id = "hdri-studio-small-01"
 titulo = "Studio Small 01 (versión de 1K incluida en Blender como studio.exr)"
 autor = "Greg Zaal (Poly Haven)"
 licencia = "CC0-1.0"
+seccion = "imagen"
 origen = "https://polyhaven.com/a/studio_small_01"
 consultado = "2026-12-16"
-cambios = "Teñido con la paleta y usado solo como iluminación y reflejos; no aparece en imagen."
 usado_en = ["arte/blender/biblioteca/herrumbre.blend", "app/static/arte/caja-fuerte/*"]
-atribucion = ""  # CC0: no exige atribución; se lista por cortesía y trazabilidad
-nota = "El license.txt de Blender 5.2 dice «Probably studio_small_01»: confirmar el original antes de publicar."
+cambios = "Teñido con la paleta y usado solo como iluminación y reflejos; no aparece en imagen."
+antes_de_publicar = "confirmar que el original es studio_small_01. El license.txt de Blender 5.2 solo dice «Probably studio_small_01»"
+nota = "CC0 no exige atribución: se lista por cortesía y trazabilidad."
 
 [[obra]]
 id = "fuente-georgia-solo-prueba"
 titulo = "Georgia Bold (fuente del sistema de Windows)"
 autor = "Matthew Carter (Microsoft)"
 licencia = "LicenseRef-Microsoft-fuente-del-sistema"
+seccion = "tipografia"
 origen = "C:/Windows/Fonts/georgiab.ttf"
 consultado = "2026-12-16"
-cambios = "Rasterizada en los números del dial y en la placa de la caja fuerte."
 usado_en = ["app/static/arte/caja-fuerte/*"]
-atribucion = ""
-nota = "SOLO PRUEBA. construir_caja_fuerte.py usa Besley (OFL-1.1) en cuanto esté en arte/fuentes/; hasta entonces cae en Georgia. No se distribuye el archivo de fuente."
+cambios = "Rasterizada en los números del dial y en la placa de la caja fuerte."
+antes_de_publicar = "volver a renderizar la caja fuerte con Besley (OFL-1.1) en arte/fuentes/. La licencia de Georgia no se acepta"
+nota = "construir_caja_fuerte.py usa Besley en cuanto está en arte/fuentes/; hasta entonces cae en Georgia. No se distribuye el archivo de la fuente."
 
 [[obra]]
 id = "sonido-cerradura-boveda-v6"
 titulo = "Bank Vault Combination Lock Sound - V6"
 autor = "Pixeliota"
 licencia = "CC0-1.0"
+seccion = "sonido"
 origen = "https://freesound.org/people/Pixeliota/sounds/678254/"
 consultado = "2026-12-16"
-cambios = ""
-usado_en = []   # candidato: aún no se usa en ningún archivo publicado
-atribucion = ""
+usado_en = [] # candidato: aún no se usa en ningún archivo publicado
 nota = "Candidato para dial_trinquete y cerca_cae. Escuchar y recortar antes de aceptarlo."
 
+# Las tres tipografías. Todo lo que se dice de ellas sale de app/static/fuentes/LICENCIAS.md y de sus
+# OFL-*.txt, que son los del repositorio google/fonts en el commit
+# ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9. Las recorta herramientas/fuentes/generar.py.
+
+[[obra]]
+id = "fuente-archivo"
+titulo = "Archivo"
+autor = "The Archivo Project Authors (Omnibus-Type)"
+licencia = "OFL-1.1"
+seccion = "tipografia"
+origen = "https://github.com/Omnibus-Type/Archivo"
+consultado = "2026-12-19"
+usado_en = ["app/static/fuentes/archivo.woff2", "app/static/fuentes/OFL-archivo.txt"]
+cambios = "Recortada a los caracteres, los pesos y las anchuras que usa el juego."
+atribucion = "Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)"
+
+[[obra]]
+id = "fuente-besley"
+titulo = "Besley"
+autor = "The Besley Project Authors (Owen Earl, indestructible type)"
+licencia = "OFL-1.1"
+seccion = "tipografia"
+origen = "https://github.com/indestructible-type/Besley"
+consultado = "2026-12-19"
+usado_en = ["app/static/fuentes/besley.woff2", "app/static/fuentes/OFL-besley.txt"]
+cambios = "Recortada a los caracteres y los pesos que usa el juego."
+atribucion = "Copyright 2020 The Besley Project Authors (https://github.com/indestructible-type/Besley)"
+
+[[obra]]
+id = "fuente-recursive"
+titulo = "Recursive"
+autor = "The Recursive Project Authors (Arrow Type, Stephen Nixon)"
+licencia = "OFL-1.1"
+seccion = "tipografia"
+origen = "https://github.com/arrowtype/recursive"
+consultado = "2026-12-19"
+usado_en = ["app/static/fuentes/recursive-codigo.woff2", "app/static/fuentes/OFL-recursive.txt"]
+cambios = "Recortada a los caracteres, los pesos y los estilos que usa el juego. El cero lleva siempre la barra."
+atribucion = "Copyright 2020 The Recursive Project Authors (https://github.com/arrowtype/recursive)"
+
+# -------------------------------------------------------------------------------------------------
+# Del proyecto
+# -------------------------------------------------------------------------------------------------
+
 [[propio]]
-# Todo lo que se produce en el proyecto. La licencia la decide el usuario (ver arquitectura §7.1, R15).
-patrones = ["arte/scripts/**", "arte/recetas/**", "arte/blender/**", "arte/svg/**", "app/static/arte/**", "app/src/lib/caja/dial.svg"]
-licencia = "PENDIENTE"   # recomendación: CC-BY-SA-4.0 para arte y audio; MIT o Apache-2.0 para los scripts
+titulo = "La caja fuerte de Ferrán y Cía. y su apertura"
 autor = "Revientacajas (proyecto)"
+licencia = "CC-BY-SA-4.0"
+seccion = "imagen"
+patrones = ["arte/blender/**", "arte/recetas/**", "app/static/arte/caja-fuerte/**"]
+
+[[propio]]
+titulo = "El dial de la cerradura"
+autor = "Revientacajas (proyecto)"
+licencia = "CC-BY-SA-4.0"
+seccion = "imagen"
+patrones = ["arte/svg/**", "app/src/lib/caja/dial.svg"]
+nota = "Lo dibuja arte/scripts/generar_svg.py."
+
+[[propio]]
+titulo = "Tic del dial (muestra)"
+autor = "Revientacajas (proyecto)"
+licencia = "CC-BY-SA-4.0"
+seccion = "sonido"
+patrones = ["app/static/audio/prueba/*"]
+nota = "Son docs/plan/arte/audio-prueba/tic_dial.webm y .m4a, con su hash en el nombre: «un tic de dial sintetizado» (docs/plan/secciones/arte-y-audio-produccion.md). Constan las órdenes que lo codifican (5.8), pero no la que lo sintetizó. Es una muestra del spike S7: se borra cuando haya grabaciones."
+
+[[propio]]
+titulo = "Los guiones que construyen y convierten el arte"
+autor = "Revientacajas (proyecto)"
+licencia = "MIT OR Apache-2.0"
+seccion = "herramientas"
+patrones = ["arte/scripts/**"]
+
+[[propio]]
+titulo = "Archivos sueltos de la web"
+autor = "Revientacajas (proyecto)"
+licencia = "MIT OR Apache-2.0"
+patrones = [
+    "app/static/_headers",
+    "app/static/creditos.json",
+    "app/static/dev/s7.webmanifest",
+    "app/static/fuentes/LICENCIAS.md",
+    "app/static/tema-inicial.js",
+]
