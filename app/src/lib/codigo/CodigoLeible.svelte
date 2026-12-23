@@ -15,6 +15,8 @@
 		/** Ya se ha probado: cuáles estaban bien. No se puede cambiar nada. */
 		resueltos?: Record<string, boolean>;
 		alEntrar?: (id: string) => void;
+		/** Cómo se llaman, para el lector de pantalla: «Zona 1 de 2, línea 4». */
+		nombre?: string;
 	}
 </script>
 
@@ -175,7 +177,7 @@
 							onkeydown={(e) => teclaEnHueco(e, trozo.id)}
 							readonly={huecos.conFichas || !!huecos.resueltos}
 							style:width={ancho(trozo.id)}
-							aria-label={`Hueco ${trozo.numero} de ${totalHuecos}, línea ${linea.numero}`}
+							aria-label={`${huecos.nombre ?? 'Hueco'} ${trozo.numero} de ${totalHuecos}, línea ${linea.numero}`}
 							autocomplete="off"
 							autocapitalize="off"
 							{...{ autocorrect: 'off' }}
@@ -365,9 +367,18 @@
 		clip-path: inset(50%);
 		white-space: nowrap;
 	}
+	/* Una zona son varios trozos seguidos, uno por color: el contorno los rodea a todos. */
 	.zona {
-		outline: 1px dashed var(--laton);
-		outline-offset: 1px;
-		border-radius: 2px;
+		padding-block: 1px;
+		border-block: 1px dashed var(--laton);
+	}
+	.zona:first-child,
+	:not(.zona) + .zona {
+		margin-left: -1px;
+		border-left: 1px dashed var(--laton);
+	}
+	.zona:not(:has(+ .zona)) {
+		margin-right: -1px;
+		border-right: 1px dashed var(--laton);
 	}
 </style>

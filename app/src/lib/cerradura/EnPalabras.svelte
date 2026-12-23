@@ -3,11 +3,21 @@
 
 	/** ¿Se puede leer aquí? Las líneas y el orden se ven mejor en su sitio, con su marca. */
 	export const seDice = (respuesta: Respuesta): boolean =>
-		['Opcion', 'Opciones', 'Compila', 'NoCompila', 'Texto', 'Huecos'].includes(respuesta.tipo);
+		[
+			'Opcion',
+			'Opciones',
+			'Compila',
+			'NoCompila',
+			'Texto',
+			'Huecos',
+			'Zonas',
+			'Programa'
+		].includes(respuesta.tipo);
 </script>
 
 <script lang="ts">
 	// Una respuesta escrita con palabras: «La respuesta» del resultado, y la que se eligió.
+	import CodigoLeible from '#lib/codigo/CodigoLeible.svelte';
 	import Texto from '#lib/texto/Texto.svelte';
 	import SalidaTerminal from './SalidaTerminal.svelte';
 
@@ -22,6 +32,12 @@
 					? respuesta.indices
 					: [];
 		return cuales.flatMap((i) => cuerpo.opciones[i] ?? []);
+	});
+	/** Lo que va en cada hueco o en cada zona. Un arreglo que se elige también son zonas. */
+	const zonas = $derived.by((): string[] => {
+		if (respuesta.tipo === 'Huecos' || respuesta.tipo === 'Zonas') return respuesta.valores;
+		if (cuerpo.tipo !== 'Arreglar' || respuesta.tipo !== 'Opcion') return [];
+		return cuerpo.arreglos[respuesta.indice] ?? [];
 	});
 	const salida = $derived.by(() => {
 		if (respuesta.tipo === 'Texto') return respuesta;
@@ -40,12 +56,15 @@
 	);
 </script>
 
-{#if respuesta.tipo === 'Huecos'}
-	{#each respuesta.valores as valor, i (i)}
-		<p>
-			{respuesta.valores.length > 1 ? `Hueco ${i + 1}: ` : ''}<code translate="no">{valor}</code>
-		</p>
-	{/each}
+{#each zonas as valor, i (i)}
+	<p>
+		{zonas.length > 1 ? `${respuesta.tipo === 'Huecos' ? 'Hueco' : 'Zona'} ${i + 1}: ` : ''}{#if valor.trim()}<code
+				translate="no">{valor}</code
+			>{:else}nada{/if}
+	</p>
+{/each}
+{#if respuesta.tipo === 'Programa'}
+	<CodigoLeible codigo={respuesta.texto} etiqueta="Un programa que vale" />
 {/if}
 {#each opciones as opcion (opcion)}
 	<p><strong><Texto texto={opcion} /></strong></p>

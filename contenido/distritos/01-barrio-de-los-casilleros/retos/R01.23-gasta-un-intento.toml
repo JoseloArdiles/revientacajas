@@ -1,0 +1,88 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.23"
+tipo = "escribir"
+titulo = "Gasta un intento"
+nivel = "N2"
+conceptos = ["C01.5", "C01.4", "C01.2"]
+estado = "borrador"
+enunciado = "Empiezas con 3 `intentos`. Resta uno con `-=` e imprime el texto `Quedan 2 intentos`, con la variable dentro:"
+libro = "3.1"
+explicacion = """
+Tres pasos: crear, cambiar e imprimir. `intentos` necesita `mut` porque la línea siguiente lo cambia, e `intentos -=
+1;` guarda en el mismo casillero lo que había menos uno. En el texto va `{intentos}` y no un 2: así el cartel dice
+siempre la verdad.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Son tres líneas dentro de `main`: crear, cambiar e imprimir. ¿Cuál obliga a pedir la tapa?" },
+    { herramienta = "rayos_x", texto = "Revisa que cada línea acabe en `;` y que en el texto el nombre vaya entre llaves." },
+    { herramienta = "chuleta", texto = "Un caso parecido, con una suma:", codigo = '''
+fn main() {
+    let mut vueltas = 1;
+    vueltas += 4;
+    println!("Van {vueltas} vueltas");
+}
+''', salida = '''
+Van 5 vueltas
+''' },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Quedan 2 intentos
+'''
+
+[escribir]
+forma = "programa"
+red = true
+nombres = ["intentos"]
+plantilla = '''
+fn main() {
+    let intentos = 3;
+
+}
+'''
+aceptados = [
+'''
+fn main() {
+    let mut intentos = 3;
+    intentos -= 1;
+    println!("Quedan {intentos} intentos");
+}
+''',
+'''
+fn main() {
+    let mut intentos = 3;
+    intentos = intentos - 1;
+    println!("Quedan {intentos} intentos");
+}
+''',
+'''
+fn main() {
+    let mut intentos = 3;
+    intentos -= 1;
+    println!("Quedan {} intentos", intentos);
+}
+''',
+'''
+fn main() {
+    let mut intentos: u32 = 3;
+    intentos -= 1;
+    println!("Quedan {intentos} intentos");
+}
+''',
+'''
+fn main() {
+    let mut intentos: i32 = 3;
+    intentos -= 1;
+    println!("Quedan {intentos} intentos");
+}
+''',
+'''
+fn main() {
+    let intentos = 3;
+    let intentos = intentos - 1;
+    println!("Quedan {intentos} intentos");
+}
+''',
+]

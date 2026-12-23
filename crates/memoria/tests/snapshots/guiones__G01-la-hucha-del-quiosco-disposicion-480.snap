@@ -1,0 +1,60 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G01-la-hucha-del-quiosco a 480 de ancho, 386 de alto
+── Paso 1 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×292
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×292
+   b1             bandeja de main                            (8, 36) 213×56 halo
+── Paso 2 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×292
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×292
+   b1             bandeja de main                            (8, 36) 213×88
+   c3             casillero botin Vivo                       (18, 62) 193×48 halo
+── Paso 3 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×292
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×292
+   b1             bandeja de main                            (8, 36) 213×144
+   c3             casillero botin Vivo                       (18, 62) 193×48
+   c4             casillero alarmas Vivo                     (18, 118) 193×48 halo
+── Paso 4 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×292
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×292
+   b1             bandeja de main                            (8, 36) 213×144
+   c3             casillero botin Vivo                       (18, 62) 193×48 halo
+   c4             casillero alarmas Vivo                     (18, 118) 193×48
+── Paso 5 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×292
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×292
+   b1             bandeja de main                            (8, 36) 213×200
+   c3             casillero botin Vivo                       (18, 62) 193×48
+   c4             casillero alarmas Vivo                     (18, 118) 193×48 halo
+   c5             casillero alarmas Vivo                     (18, 174) 193×48 halo
+── Paso 6 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×292
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×292
+   b1             bandeja de main                            (8, 36) 213×256
+   c3             casillero botin Vivo                       (18, 62) 193×48
+   c4             casillero alarmas Vivo                     (18, 118) 193×48
+   c5             casillero alarmas Vivo                     (18, 174) 193×48
+   c7             casillero mensaje Vivo                     (18, 230) 193×48 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 316) 464×62
+   r6             rótulo «Noche tranquila»                   (18, 344) 136×26 halo
+   k-r6-0         Rotulo: (203, 254) → (86, 344)
+── Paso 7 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×292
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×292
+   b1             bandeja de main                            (8, 36) 213×256
+   c3             casillero botin Vivo                       (18, 62) 193×48 halo
+   c4             casillero alarmas Vivo                     (18, 118) 193×48
+   c5             casillero alarmas Vivo                     (18, 174) 193×48 halo
+   c7             casillero mensaje Vivo                     (18, 230) 193×48 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 316) 464×62
+   r6             rótulo «Noche tranquila»                   (18, 344) 136×26
+   k-r6-0         Rotulo: (203, 254) → (86, 344)
+── Paso 8 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×292
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×292
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 316) 464×62
+   r6             rótulo «Noche tranquila»                   (18, 344) 136×26

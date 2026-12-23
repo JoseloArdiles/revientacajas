@@ -1,0 +1,41 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R01.26. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.26-sin-tapa-y-otra-vez.toml
+---
+{
+  "reto": "R01.26",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `codigo`",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `codigo`\n --> src/main.rs:4:5\n  |\n3 |     let codigo = codigo.len();\n  |         ------ first assignment to `codigo`\n4 |     codigo = codigo + 1;\n  |     ^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n3 |     let mut codigo = codigo.len();\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `codigo`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

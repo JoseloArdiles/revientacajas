@@ -1,0 +1,55 @@
+# Guion G01-cajas-delante-de-cajas: dos casilleros con la misma etiqueta (reto R01.3).
+id = "G01-cajas-delante-de-cajas"
+titulo = "Cajas delante de cajas"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let codigo = 5;
+    {
+        let codigo = codigo * 2;
+        println!("Dentro: {codigo}");
+    }
+    println!("Fuera: {codigo}");
+}
+'''
+resultado = { tipo = "compila", salida = "Dentro: 10\nFuera: 5\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`: su bandeja llega vacía al mostrador."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "codigo", valor = { entero = 5 } }]
+narracion = "Un casillero `codigo` con un 5, lacrado."
+
+[[paso]]
+linea = 3
+ops = [{ op = "abrir_ambito" }]
+narracion = "La `{` abre un bloque. Desde dentro se sigue viendo lo de fuera."
+
+[[paso]]
+linea = 4
+ops = [{ op = "usar", variable = "codigo" }, { op = "declarar", variable = "codigo", valor = { entero = 10 } }]
+narracion = "Se lee el 5, se multiplica por 2 y el 10 va a un casillero nuevo, con la misma etiqueta y dentro del bloque."
+
+[[paso]]
+linea = 5
+ops = [{ op = "usar", variable = "codigo" }, { op = "imprimir", texto = "Dentro: 10" }]
+narracion = "Dentro del bloque se ve el que está delante: 10."
+
+[[paso]]
+linea = 6
+ops = [{ op = "cerrar_ambito" }]
+narracion = "La `}` se lleva el casillero del bloque. El 5 vuelve a quedar a la vista."
+
+[[paso]]
+linea = 7
+ops = [{ op = "usar", variable = "codigo" }, { op = "imprimir", texto = "Fuera: 5" }]
+narracion = "Fuera, `codigo` es el de la línea 2: 5. Nadie lo ha cambiado."
+
+[[paso]]
+linea = 8
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Termina `main` y se retira la bandeja con todos sus casilleros."

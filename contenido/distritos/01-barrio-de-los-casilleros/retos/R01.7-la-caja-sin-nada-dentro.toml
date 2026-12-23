@@ -1,0 +1,68 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.7"
+tipo = "compila"
+titulo = "La caja sin nada dentro"
+nivel = "N2"
+conceptos = ["C01.9", "C01.2"]
+estado = "borrador"
+enunciado = "Hay casillero, hay etiqueta y hay cartel. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let botin: u32;
+    println!("Llevo {botin} monedas");
+}
+'''
+libro = "3.1"
+explicacion = """
+`let botin: u32;` pone el casillero y dice qué cabrá dentro, pero no guarda nada. Rust nunca deja leer un casillero
+vacío: artículo E0381. No supone un 0 ni imprime lo primero que encuentre. El `42` que propone el `help:` es solo un
+ejemplo: pon el valor que tenga sentido.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Entre crear una variable y leerla tiene que pasar algo. ¿Qué?" },
+    { herramienta = "rayos_x", texto = "En la línea 2 busca el `=`. ¿Qué se guarda en `botin` antes de la 3?", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn main() {
+    let hora: u32;
+    hora = 3;
+    println!("Son las {hora}");
+}
+''', salida = '''
+Son las 3
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0381", linea = 3 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "La línea 3 lee `botin`, que aún no tiene valor"
+correcto = true
+
+[[compila.motivos]]
+texto = "Un `let` tiene que llevar siempre su `=`"
+malentendido = "let-siempre-con-valor"
+feedback = "Muy cerca. La línea 2 sola es válida: el valor puede llegar después. Lo que no se puede es leer antes de que llegue."
+
+[[compila.motivos]]
+texto = "A `botin` le falta `mut` para recibir un valor"
+malentendido = "mut-por-si-acaso"
+feedback = "El primer valor no necesita tapa: llenar un casillero vacío no es cambiarlo. Aquí el problema es que nadie lo llena."
+
+[[compila.salidas]]
+salida = '''
+Llevo 0 monedas
+'''
+malentendido = "sin-valor-es-cero"
+feedback = "En otros lenguajes los números empiezan valiendo 0. Rust no inventa valores: si no has guardado nada, no te deja leer."
+
+[[compila.salidas]]
+salida = '''
+Llevo  monedas
+'''
+malentendido = "sin-valor-es-cero"
+feedback = "Sería lo natural: no hay nada, no sale nada. Pero Rust no deja ni intentarlo: lo descubre antes de ejecutar."

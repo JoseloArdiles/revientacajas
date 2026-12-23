@@ -1,0 +1,65 @@
+# Guion G01-la-hucha-del-quiosco: el programa de la caja del distrito, J01. De aquí sale la tabla de R01.30.
+id = "G01-la-hucha-del-quiosco"
+titulo = "La hucha del quiosco"
+escena = "memoria"
+codigo = '''
+const PREMIO: u32 = 50;
+
+fn main() {
+    let mut botin = 100;
+    let alarmas = 0;
+    botin += PREMIO;
+    let alarmas = alarmas + 1;
+    let mensaje = "Noche tranquila";
+    println!("{botin} {alarmas} {mensaje}");
+}
+'''
+resultado = { tipo = "compila", salida = "150 1 Noche tranquila\n" }
+lineas_sin_paso = [
+    { linea = 1, motivo = "Una constante no ocupa casillero: su valor se escribe allí donde se usa." },
+]
+
+[[paso]]
+linea = 3
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`. La constante `PREMIO` no está en la bandeja: su 50 ya va grabado donde haga falta."
+
+[[paso]]
+linea = 4
+ops = [{ op = "declarar", variable = "botin", tipo = "u32", mutable = true, valor = { entero = 100 } }]
+narracion = "Un casillero `botin` con un 100. Lleva `mut`: tiene tapa."
+
+[[paso]]
+linea = 5
+ops = [{ op = "declarar", variable = "alarmas", valor = { entero = 0 } }]
+narracion = "Un casillero `alarmas` con un 0, lacrado."
+
+[[paso]]
+linea = 6
+ops = [{ op = "usar", variable = "botin" }, { op = "asignar", variable = "botin", valor = { entero = 150 } }]
+narracion = "`+=` suma 50 a lo que había. Se abre la tapa de `botin` y dentro queda un 150."
+
+[[paso]]
+linea = 7
+ops = [{ op = "usar", variable = "alarmas" }, { op = "declarar", variable = "alarmas", valor = { entero = 1 } }]
+narracion = "0 más 1 es 1, y va a un casillero nuevo, delante del anterior. Nadie ha tocado el lacre."
+
+[[paso]]
+linea = 8
+ops = [{ op = "declarar", variable = "mensaje", valor = { literal = "Noche tranquila" } }]
+narracion = "Un casillero `mensaje`, con un texto."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "usar", variable = "botin" },
+    { op = "usar", variable = "alarmas" },
+    { op = "usar", variable = "mensaje" },
+    { op = "imprimir", texto = "150 1 Noche tranquila" },
+]
+narracion = "Se imprimen los tres, en el orden en que están escritos."
+
+[[paso]]
+linea = 10
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Termina `main` y se retira la bandeja con todos sus casilleros."

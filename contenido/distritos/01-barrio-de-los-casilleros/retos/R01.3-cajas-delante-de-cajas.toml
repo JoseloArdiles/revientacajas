@@ -1,0 +1,56 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.3"
+tipo = "predecir_salida"
+titulo = "Cajas delante de cajas"
+nivel = "N2"
+conceptos = ["C01.7", "C01.6"]
+estado = "borrador"
+enunciado = "Hay dos `let codigo`, y uno está dentro de un bloque. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let codigo = 5;
+    {
+        let codigo = codigo * 2;
+        println!("Dentro: {codigo}");
+    }
+    println!("Fuera: {codigo}");
+}
+'''
+libro = "3.1"
+explicacion = """
+El segundo `let` crea un casillero **nuevo** que tapa al anterior: eso es [[sombrear]]. Para llenarlo se lee el de
+fuera, 5, y se multiplica por 2. Al cerrar la llave, el de dentro desaparece y vuelve a verse el de fuera, que sigue
+valiendo 5: nadie lo ha cambiado.
+"""
+guion = "G01-cajas-delante-de-cajas"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos casilleros `codigo` hay en total? ¿Y cuántos quedan después de la `}`?" },
+    { herramienta = "rayos_x", texto = "La línea 6 cierra el bloque. ¿Qué se lleva con ella?", lineas = [3, 4, 6] },
+    { herramienta = "chuleta", texto = "Lo que se crea en una habitación se queda en ella: al salir y cerrar, fuera está todo como estaba." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Dentro: 10
+Fuera: 5
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Dentro: 10
+Fuera: 10
+'''
+malentendido = "la-sombra-cambia-la-de-fuera"
+feedback = "Así sería si la línea 4 cambiara el casillero de fuera. Pero lleva `let`: crea otro, y ese otro se va con el bloque."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Dentro: 5
+Fuera: 5
+'''
+malentendido = "manda-el-primero"
+feedback = "El de fuera lo tienes. Dentro del bloque hay otro casillero delante, con 5 * 2, y ese es el que se ve en la línea 5."

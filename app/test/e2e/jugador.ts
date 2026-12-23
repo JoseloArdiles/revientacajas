@@ -1,14 +1,17 @@
-// Quien juega el prólogo en las pruebas: mira la pantalla y contesta, bien o mal a propósito.
+// Quien juega en las pruebas: mira la pantalla y contesta, bien o mal a propósito.
 //
 // No lleva las respuestas escritas: las pregunta al mismo núcleo que usa el juego, con el contenido que se
 // acaba de generar. Así, cambiar un reto no rompe estas pruebas; dejar uno que no se pueda contestar, sí.
 import { readFileSync } from 'node:fs';
 import { expect, type Locator, type Page } from '@playwright/test';
 import {
+	type Accion,
+	archivo_de_partida,
 	initSync,
 	Motor,
 	type Respuesta,
 	type Salida,
+	type VistaPartida,
 	type VistaReto
 } from '../../src/lib/nucleo/generado/nucleo.js';
 import { sinMarcas } from '../../src/lib/textos.ts';
@@ -18,7 +21,8 @@ const wasm = new URL('../../src/lib/nucleo/generado/nucleo_bg.wasm', import.meta
 
 interface DistritoDelIndice {
 	parada: number | 'banco';
-	archivos: { ruta: string }[];
+	/** Los que solo están apuntados no traen ninguno. */
+	archivos?: { ruta: string }[];
 }
 
 /** Lo mismo escrito igual: sin marcas y con un solo espacio entre palabras. */
@@ -93,6 +97,12 @@ export class Jugador {
 		} else if (respuesta.tipo === 'NoCompila' && cuerpo.tipo === 'Compila') {
 			await this.elegir(cuerpo.motivos[respuesta.motivo]!);
 			if (cuerpo.pide_linea) await linea(respuesta.linea ?? 1).check();
+		} else if (respuesta.tipo === 'Huecos' && cuerpo.tipo === 'Hueco' && cuerpo.modo === 'Elegir') {
+			// Cada ficha va al primer hueco que siga vacío.
+			const fichas = page.getByRole('group', { name: 'Fichas' });
+			for (const valor of respuesta.valores) {
+				await fichas.getByRole('button', { name: valor, exact: true }).click();
+			}
 		} else if (respuesta.tipo === 'Huecos') {
 			for (const [i, valor] of respuesta.valores.entries()) {
 				await page.locator('.codigo .hueco').nth(i).fill(valor);
@@ -111,6 +121,27 @@ export class Jugador {
 			}
 		} else if (respuesta.tipo === 'Lineas') {
 			for (const n of respuesta.lineas) await linea(n).check();
+		} else if (respuesta.tipo === 'Opcion' && cuerpo.tipo === 'Arreglar') {
+			const queda = limpio(cuerpo.arreglos[respuesta.indice]!.join('. '));
+			// En la pantalla, cada trozo va detrás de su línea.
+			await this.marcar(
+				page.locator('.respuesta .opciones label'),
+				(visto) => visto.replace(/Línea \d+: /g, '') === queda,
+				queda
+			);
+		} else if (respuesta.tipo === 'Zonas') {
+			for (const [i, valor] of respuesta.valores.entries()) {
+				await page.locator('.codigo .hueco').nth(i).fill(valor);
+			}
+		} else if (respuesta.tipo === 'Casillas') {
+			// Con el teclado: Intro pasa a la casilla siguiente.
+			await page.locator('.respuesta table input').first().focus();
+			for (const valor of respuesta.valores.flat()) {
+				await page.keyboard.type(valor === '—' ? '-' : valor);
+				await page.keyboard.press('Enter');
+			}
+		} else if (respuesta.tipo === 'Programa') {
+			await page.locator('.cm-content').fill(respuesta.texto.replace(/\n$/, ''));
 		} else {
 			throw new Error(`No sé contestar ${respuesta.tipo} en un reto de ${cuerpo.tipo}`);
 		}
@@ -147,7 +178,10 @@ export class Jugador {
 		/** Lee lo que ha contestado a un intento, y descarta lo que ya no puede ser. */
 		const leer = async (intento: number): Promise<boolean> => {
 			const fila = filas.nth(intento - 1);
-			await expect(fila).toBeVisible();
+			// Al abrirse, pasa sola al resumen, y puede que la última fila ya no esté.
+			const abierta = page.getByRole('heading', { name: 'Caja abierta', level: 1 });
+			await expect(fila.or(abierta).first()).toBeVisible();
+			if (await abierta.isVisible()) return true;
 			const cifras = (await fila.locator('strong').allInnerTexts()).map(Number);
 			const dice = await fila
 				.locator('.respuesta')
@@ -188,6 +222,69 @@ export class Jugador {
 	}
 }
 
+/**
+ * Una partida con las paradas anteriores ya terminadas, como la guarda «Exportar progreso». La juega el núcleo
+ * aquí mismo, sin navegador: así la prueba de una parada no repite las de antes.
+ */
+export function partidaEnLaParada(parada: number, alias: string): string {
+	initSync({ module: readFileSync(wasm) });
+	const indice = readFileSync(new URL('indice.json', contenido), 'utf8');
+	const { distritos } = JSON.parse(indice) as { distritos: DistritoDelIndice[] };
+	const anteriores = distritos.filter((d) => typeof d.parada === 'number' && d.parada < parada);
+	const textos = anteriores
+		.flatMap((d) => d.archivos ?? [])
+		.map(({ ruta }) => readFileSync(new URL(ruta, contenido), 'utf8'));
+	const nuevo = (guardada?: string) => {
+		const motor = new Motor(indice, guardada, 7n);
+		for (const texto of textos) motor.cargar_distrito(texto);
+		return motor;
+	};
+
+	const motor = nuevo();
+	let minuto = 29_000_000;
+	const hacer = (accion: Accion): VistaPartida => motor.despachar(accion, minuto++).vista;
+	let vista = hacer({ tipo: 'Entrar' });
+	vista = hacer({ tipo: 'CambiarPerfil', perfil: { ...vista.perfil, alias } });
+
+	/** Contesta bien la rueda que toca: la respuesta buena la dice una copia de la partida que se rinde. */
+	const contestar = (reto: string) => {
+		const copia = nuevo(motor.exportar());
+		const { eventos } = copia.despachar({ tipo: 'NoLoSe', reto }, minuto);
+		copia.free();
+		const dicho = eventos.find((e) => e.tipo === 'ExplicacionLista');
+		const respuesta = dicho?.explicacion.soluciones[0]?.respuesta;
+		if (!respuesta) throw new Error(`El reto ${reto} no tiene solución`);
+		return hacer({ tipo: 'Responder', reto, respuesta, tiempo_ms: 20_000 });
+	};
+
+	for (const { id: caja, parada: suya } of vista.cajas.filter((c) =>
+		anteriores.some((d) => d.parada === c.parada)
+	)) {
+		vista = hacer({ tipo: 'EmpezarCaja', parada: suya, caja });
+		let posibles = todasLasCombinaciones();
+		for (let i = 0; i < 40; i++) {
+			const cerradura = vista.en_juego?.cerradura;
+			if (cerradura?.tipo === 'Taquilla') {
+				if (cerradura.situacion !== 'EnJuego') break;
+				const ultimo = cerradura.intentos.at(-1);
+				if (ultimo) {
+					posibles = posibles.filter((c) => loQueDiria(c, ultimo.cifras) === ultimo.pistas.join());
+				}
+				const prueba = ultimo ? laQueMasDice(todasLasCombinaciones(), posibles) : [0, 1, 2];
+				vista = hacer({ tipo: 'ProbarCombinacion', caja, combinacion: prueba.join('') });
+			} else if (cerradura?.tipo === 'Ruedas' && cerradura.reto && !cerradura.resumen) {
+				const reto = cerradura.reto.id;
+				vista = cerradura.turno.porque
+					? hacer({ tipo: 'ResponderPorque', reto, razon: 0 })
+					: contestar(reto);
+			} else break;
+		}
+	}
+	const guardada = motor.exportar();
+	motor.free();
+	return archivo_de_partida(guardada);
+}
+
 /** Una respuesta cualquiera del tipo que pide el reto. */
 function algo(reto: VistaReto | undefined): Respuesta {
 	const cuerpo = reto?.cuerpo;
@@ -201,13 +298,21 @@ function algo(reto: VistaReto | undefined): Respuesta {
 		case 'Compila':
 			return { tipo: 'Compila', salida: 0 };
 		case 'Hueco':
-			return { tipo: 'Huecos', valores: cuerpo.huecos.map(() => 'nada') };
+			return { tipo: 'Huecos', valores: cuerpo.huecos.map(() => cuerpo.fichas[0] ?? 'nada') };
 		case 'Ordenar':
 			return { tipo: 'Orden', lineas: [0] };
 		case 'LeerFicha':
 			return { tipo: 'Preguntas', por_pregunta: cuerpo.preguntas.map(() => 0) };
 		case 'Senalar':
 			return { tipo: 'Lineas', lineas: [1] };
+		case 'Arreglar':
+			return cuerpo.modo === 'Elegir'
+				? { tipo: 'Opcion', indice: 0 }
+				: { tipo: 'Zonas', valores: cuerpo.zonas.map(() => ')') };
+		case 'Traza':
+			return { tipo: 'Casillas', valores: cuerpo.lineas.map(() => cuerpo.columnas.map(() => '-')) };
+		case 'Escribir':
+			return { tipo: 'Programa', texto: 'fn main() {}\n' };
 		default:
 			throw new Error(`No sé contestar ${reto?.id}`);
 	}
@@ -229,13 +334,25 @@ function otra({ cuerpo, id }: VistaReto, buena: Respuesta): Respuesta {
 		case 'NoCompila':
 			return { tipo: 'Compila', salida: 0 };
 		case 'Huecos':
-			return { tipo: 'Huecos', valores: buena.valores.map(() => 'nada') };
+			// Con fichas, otra de las que hay. Escribiendo, algo que no vale nunca.
+			return {
+				tipo: 'Huecos',
+				valores: buena.valores.map(
+					(buen) => (cuerpo.tipo === 'Hueco' && cuerpo.fichas.find((f) => f !== buen)) || 'nada'
+				)
+			};
 		case 'Orden':
 			return { tipo: 'Orden', lineas: [...buena.lineas].reverse() };
 		case 'Preguntas':
 			return { tipo: 'Preguntas', por_pregunta: buena.por_pregunta.map((i) => (i === 0 ? 1 : 0)) };
 		case 'Lineas':
 			return { tipo: 'Lineas', lineas: [buena.lineas[0] === 1 ? 2 : 1] };
+		case 'Zonas':
+			return { tipo: 'Zonas', valores: buena.valores.map(() => ')') };
+		case 'Casillas':
+			return { tipo: 'Casillas', valores: buena.valores.map((fila) => fila.map(() => '777')) };
+		case 'Programa':
+			return { tipo: 'Programa', texto: 'fn main() {\n    let sin_cerrar = (;\n}' };
 		default:
 			throw new Error(`No sé fallar ${id}`);
 	}

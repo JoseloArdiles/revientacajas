@@ -1,0 +1,162 @@
+<script lang="ts">
+	// T10, la traza: una tabla con una fila por línea y una columna por variable. Se rellena casilla a casilla, y
+	// cada una se corrige aparte.
+	import Icono from '#lib/interfaz/Icono.svelte';
+	import type { PropsDeReto } from './tipos.ts';
+
+	let { cuerpo, resuelto, alCambiar }: PropsDeReto<'Traza'> = $props();
+
+	/** Lo puesto en cada casilla: primero la línea y después la columna. */
+	let casillas = $state<string[][]>([]);
+	const puesto = (fila: number, columna: number) => casillas[fila]?.[columna] ?? '';
+
+	const todas = $derived(
+		cuerpo.lineas.map((_, f) => cuerpo.columnas.map((_, c) => puesto(f, c).trim()))
+	);
+	const vacias = $derived(todas.flat().filter((valor) => !valor).length);
+	const total = $derived(cuerpo.lineas.length * cuerpo.columnas.length);
+	const buenas = $derived.by(() => {
+		const buena = resuelto?.explicacion.soluciones[0]?.respuesta;
+		return buena?.tipo === 'Casillas' ? buena.valores : undefined;
+	});
+
+	$effect(() => {
+		alCambiar({
+			respuesta: vacias === 0 ? { tipo: 'Casillas', valores: todas } : undefined,
+			falta:
+				vacias === 1 ? 'Rellena la casilla que falta' : `Rellena las ${vacias} casillas que faltan`,
+			empezada: vacias < total
+		});
+	});
+
+	function poner(fila: number, columna: number, valor: string) {
+		const nuevas = todas.map((f) => [...f]);
+		nuevas[fila]![columna] = valor;
+		casillas = nuevas;
+	}
+
+	let tabla: HTMLTableElement;
+
+	/** Las flechas arriba y abajo cambian de línea; Intro pasa a la casilla siguiente. */
+	function tecla(e: KeyboardEvent, fila: number, columna: number) {
+		const campos = [...tabla.querySelectorAll<HTMLElement>('input, select')];
+		const aqui = fila * cuerpo.columnas.length + columna;
+		// En un desplegable, las flechas eligen.
+		const conFlechas = cuerpo.estados.length === 0;
+		const pasos = { ArrowDown: cuerpo.columnas.length, ArrowUp: -cuerpo.columnas.length };
+		const paso = conFlechas ? pasos[e.key as keyof typeof pasos] : undefined;
+		const siguiente = e.key === 'Enter' && !e.ctrlKey && !e.metaKey ? 1 : paso;
+		if (siguiente === undefined) return;
+		e.preventDefault();
+		campos[aqui + siguiente]?.focus();
+	}
+</script>
+
+{#if !resuelto}
+	<p class="ayuda">
+		Escribe lo que vale cada variable <strong>después</strong> de cada línea. Si todavía no existe, pon un guion:
+		<code>-</code>
+	</p>
+{/if}
+<div class="marco">
+	<table bind:this={tabla}>
+		<thead>
+			<tr>
+				<th scope="col">Tras la línea</th>
+				{#each cuerpo.columnas as columna (columna)}
+					<th scope="col" translate="no"><code>{columna}</code></th>
+				{/each}
+			</tr>
+		</thead>
+		<tbody>
+			{#each cuerpo.lineas as linea, f (linea)}
+				<tr>
+					<th scope="row">{linea}</th>
+					{#each cuerpo.columnas as columna, c (columna)}
+						{@const parte = resuelto?.explicacion.partes[f * cuerpo.columnas.length + c]}
+						{@const bien = parte?.estado === 'Bien'}
+						{@const nombre = `${columna}, tras la línea ${linea}`}
+						<td class={resuelto && parte && (bien ? 'bien' : 'mal')}>
+							{#if buenas}
+								<!-- Sin haber contestado no hay nada que corregir: solo se enseña la tabla buena. -->
+								{#if parte && !bien}
+									<s translate="no">{puesto(f, c)}</s>
+									<Icono nombre="error" tam={18} /><span class="solo-lector"> (no era eso). Era: </span>
+								{/if}
+								<strong translate="no">{buenas[f]?.[c]}</strong>
+								{#if bien}<Icono nombre="exito" tam={18} /><span class="solo-lector"> (bien)</span>{/if}
+							{:else if cuerpo.estados.length > 0}
+								<select
+									class="campo"
+									aria-label={nombre}
+									value={puesto(f, c)}
+									onchange={(e) => poner(f, c, e.currentTarget.value)}
+									onkeydown={(e) => tecla(e, f, c)}
+								>
+									<option value="" disabled>…</option>
+									{#each cuerpo.estados as estado (estado)}<option>{estado}</option>{/each}
+								</select>
+							{:else}
+								<input
+									class="campo"
+									type="text"
+									aria-label={nombre}
+									value={puesto(f, c)}
+									oninput={(e) => poner(f, c, e.currentTarget.value)}
+									onkeydown={(e) => tecla(e, f, c)}
+									autocomplete="off"
+									autocapitalize="off"
+									spellcheck="false"
+									translate="no"
+								/>
+							{/if}
+						</td>
+					{/each}
+				</tr>
+			{/each}
+		</tbody>
+	</table>
+</div>
+
+<style>
+	.ayuda {
+		margin: 0 0 var(--esp-3);
+		color: var(--texto-tenue);
+		font-size: 1rem;
+	}
+	.marco {
+		overflow-x: auto;
+	}
+	table {
+		border-collapse: collapse;
+		font-variant-numeric: tabular-nums;
+	}
+	th,
+	td {
+		padding: var(--esp-1) var(--esp-2);
+		border-bottom: 1px solid var(--borde);
+		text-align: left;
+	}
+	thead th {
+		font-size: 1rem;
+	}
+	tbody th {
+		color: var(--texto-tenue);
+		text-align: center;
+	}
+	td {
+		font-family: var(--fuente-codigo);
+	}
+	input {
+		width: 6.5rem;
+	}
+	.bien :global(svg) {
+		color: var(--exito);
+	}
+	.mal :global(svg) {
+		color: var(--error);
+	}
+	s {
+		color: var(--texto-tenue);
+	}
+</style>

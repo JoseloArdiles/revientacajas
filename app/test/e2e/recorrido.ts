@@ -1,0 +1,73 @@
+// Lo que se repite al jugar una parada en las pruebas: leer el plan, abrir cajas y mirar que todo se explique.
+import { expect, type Page } from '@playwright/test';
+import type { Jugador } from './jugador.ts';
+
+/** Cómo se juega: todo bien, o fallando la primera vez que sale cada reto. */
+export type Como = 'bien' | 'fallando';
+
+/**
+ * Jugando seguido se guarda cada medio segundo (ver `guardado.ts`), y las pruebas van más deprisa que nadie:
+ * antes de salir de la página hay que darle ese tiempo.
+ */
+export const descansar = (page: Page) => page.waitForTimeout(700);
+
+/** Tras cada respuesta sale el resultado con su explicación. Falle o acierte: de eso depende que se aprenda. */
+export async function seExplica(page: Page): Promise<string> {
+	const porque = page.getByRole('heading', { name: 'Dígame por qué' });
+	const titulo = page.locator('#titulo-resultado');
+	await expect(porque.or(titulo)).toBeVisible();
+	if (await porque.isVisible()) await page.locator('.razones button').first().click();
+	await expect(titulo).toBeVisible();
+	const explicacion = page.locator('section.resultado h3', { hasText: /^Por qué$/ }).locator('+ *');
+	await expect(explicacion).toHaveText(/\S.{15,}/s);
+	return (await titulo.innerText()).trim();
+}
+
+/** Espera a que acaben las transiciones: a mitad de un fundido, los colores todavía no son los buenos. */
+export const quieta = (page: Page) =>
+	page.evaluate(async () => {
+		const acaban = document
+			.getAnimations()
+			.filter((a) => Number.isFinite(a.effect?.getComputedTiming().endTime));
+		await Promise.allSettled(acaban.map((a) => a.finished));
+	});
+
+/** Lee el plan del Jefe entero, con sus preguntas. */
+export async function leerElPlan(jugador: Jugador, como: Como, paginas: number, conPreguntas: number) {
+	const { page } = jugador;
+	let preguntas = 0;
+	for (let pagina = 1; pagina <= paginas; pagina++) {
+		await expect(page.getByText(`Página ${pagina} de ${paginas}`)).toBeVisible();
+		if (await page.locator('#titulo-reto').isVisible()) {
+			await jugador.contestar(como === 'bien');
+			await seExplica(page);
+			preguntas++;
+		}
+		if (pagina < paginas) await page.getByRole('button', { name: 'Siguiente' }).click();
+	}
+	expect(preguntas).toBe(conPreguntas);
+	await page.getByRole('link', { name: 'Empezar la primera caja' }).click();
+}
+
+/** Juega una caja de ruedas hasta su resumen. Devuelve los retos que han salido. */
+export async function abrirCaja(jugador: Jugador, caja: string, como: Como): Promise<Set<string>> {
+	const { page } = jugador;
+	await page.waitForURL(`**/caja/${caja}/rueda/**`);
+	const vistos = new Set<string>();
+	const manivela = jugador.boton('Girar la manivela');
+	for (let i = 0; i < 20; i++) {
+		const titulo = await page.locator('#titulo-reto').innerText();
+		const bien = como === 'bien' || vistos.has(titulo);
+		await jugador.contestar(bien);
+		vistos.add(titulo);
+		const resultado = await seExplica(page);
+		if (bien) expect(resultado).toMatch(/^La rueda encaja/);
+		else expect(resultado).not.toMatch(/^La rueda encaja/);
+		if (await manivela.isVisible()) break;
+		await jugador.boton(/^(Siguiente rueda|Volver a intentarlo)$/).click();
+	}
+	await manivela.click();
+	await page.waitForURL(`**/caja/${caja}/resumen`);
+	await expect(page.getByRole('heading', { level: 1, name: 'Caja abierta' })).toBeVisible();
+	return vistos;
+}

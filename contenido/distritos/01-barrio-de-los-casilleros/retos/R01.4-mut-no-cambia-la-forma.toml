@@ -1,0 +1,61 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.4"
+tipo = "compila"
+titulo = "La tapa no cambia la forma"
+nivel = "N2"
+conceptos = ["C01.6", "C01.4"]
+estado = "borrador"
+enunciado = "`espacios.len()` cuenta las letras de un texto. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let mut espacios = "   ";
+    espacios = espacios.len();
+    println!("{espacios}");
+}
+'''
+libro = "3.1"
+explicacion = """
+Con `mut` puedes cambiar **el valor**, pero no **el [[tipo]]**. `espacios` nació para guardar un texto, y
+`espacios.len()` es un número: el molde no coincide, artículo E0308. Con otro `let` sí se puede: `let espacios =
+espacios.len();` crea un casillero nuevo, y uno nuevo puede ser de otro tipo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué clase de cosa se guarda en la línea 2? ¿Y qué clase de cosa da la cuenta de la 3?" },
+    { herramienta = "rayos_x", texto = "Una línea lleva comillas y la otra cuenta letras. Compara lo que hay a la derecha de cada `=`.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Un casillero para llaves, aunque tenga tapa, no sirve para guardar un paraguas." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 3 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`espacios` guarda un texto y la línea 3 le da un número"
+correcto = true
+
+[[compila.motivos]]
+texto = "A `espacios` le falta `mut`"
+malentendido = "cambiar-sin-mut"
+feedback = "Es el primer sitio donde mirar, y esta vez sí está: `let mut espacios`. El casillero tiene tapa; lo que no encaja es lo que se quiere meter."
+
+[[compila.motivos]]
+texto = "Un texto no puede ser solo espacios"
+malentendido = "simbolos-que-molestan"
+feedback = "Un espacio es un carácter como los demás: `\"   \"` es un texto de tres. El problema está en la línea siguiente."
+
+[[compila.salidas]]
+salida = '''
+3
+'''
+malentendido = "mut-cambia-el-tipo"
+feedback = "Has contado bien, y con `let` en la línea 3 saldría eso. Pero `mut` solo deja cambiar el valor: un casillero de texto no puede pasar a guardar un número."
+
+[[compila.salidas]]
+salida = '''
+espacios
+'''
+malentendido = "el-nombre-solo-ya-vale"
+feedback = "Las llaves están puestas, así que saldría el valor y no el nombre. Y antes de eso, la línea 3 no encaja."

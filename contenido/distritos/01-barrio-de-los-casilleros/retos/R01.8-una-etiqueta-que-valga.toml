@@ -1,0 +1,62 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.8"
+tipo = "opcion_multiple"
+titulo = "Una etiqueta que valga"
+nivel = "N1"
+conceptos = ["C01.1"]
+estado = "borrador"
+enunciado = "Quieres añadir un casillero con la suma de los dos. ¿Qué etiqueta admite Rust?"
+codigo = '''
+fn main() {
+    let botin = 10;
+    let propina = 2;
+    println!("{botin} y {propina}");
+}
+'''
+libro = "3.1"
+explicacion = """
+El nombre de una [[variable]] es **una sola palabra**: letras, cifras y `_`, sin empezar por una cifra. La
+costumbre en Rust es escribirlo en minúsculas y unir las partes con `_`: `botin_total`. A esa forma se la
+llama *snake case*.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "El Escribano lee símbolo a símbolo. ¿Dónde pensaría que acaba cada nombre?" },
+    { herramienta = "rayos_x", texto = "Las etiquetas del programa son una sola palabra. Una resta como `5 - 3` lleva un guion y espacios.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Para la hora de la alarma, un buen nombre es `hora_alarma`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+10 y 2
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "`botin_total`"
+correcta = true
+al_acertar = "Eso es: minúsculas, sin tildes y con `_` entre palabra y palabra."
+
+[[opcion_multiple.opciones]]
+texto = "`botin total`"
+malentendido = "nombres-con-espacios"
+feedback = "En una etiqueta de papel quedaría perfecto. Pero para el Escribano el espacio termina la palabra: leería `botin` y no sabría qué hacer con `total`."
+
+[[opcion_multiple.opciones]]
+texto = "`botin-total`"
+malentendido = "el-guion-une-palabras"
+feedback = "Se usa en muchos sitios, así que tiene sentido probarlo. En Rust ese guion es una resta: `botin` menos `total`."
+
+[[opcion_multiple.opciones]]
+texto = "`1botin`"
+malentendido = "nombres-que-empiezan-por-cifra"
+feedback = "Las cifras valen, pero no al principio: ahí el Escribano espera un número. `botin1` sí serviría."
+
+[porque]
+razones = [
+    { texto = "Es una sola palabra, sin espacios ni guiones de resta", correcta = true },
+    { texto = "Es el único que está escrito en minúsculas", malentendido = "el-guion-une-palabras" },
+    { texto = "Es el más largo, y así no se repite", malentendido = "el-nombre-no-se-repite" },
+]

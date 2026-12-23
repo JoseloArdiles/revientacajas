@@ -35,7 +35,7 @@
 
 <!-- Las líneas largas se desplazan de lado, así que tiene que poder recibir el foco. -->
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-<div class="mensaje" role="region" aria-label="Mensaje de rustc" tabindex="0">
+<div class="mensaje" role="region" aria-label={`Mensaje de rustc, línea ${error.linea}`} tabindex="0">
 	{#each lineas as linea, i (i)}
 		<span class="linea {linea.clase}" lang="en" translate="no">{linea.texto || ' '}</span>
 		{#if notas}

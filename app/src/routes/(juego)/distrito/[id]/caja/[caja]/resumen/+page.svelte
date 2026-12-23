@@ -186,7 +186,7 @@
 
 		{#if terminada}
 			<p class="terminada">
-				<strong>{parada?.nombre}, terminada.</strong>
+				<strong>{parada?.nombre}: parada terminada.</strong>
 				{#if otraParada}
 					Se abre {otraParada.nombre}.
 				{:else}

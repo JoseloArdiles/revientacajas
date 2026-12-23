@@ -4,7 +4,7 @@
 # El `nombre` sale del temario, abreviado cuando pasa de 80 caracteres. El nombre de la `llave` está
 # en borrador, salvo el de C05.4, que viene en el plan: se revisa al redactar cada distrito.
 #
-# De los 148 conceptos del temario, aquí están los de las paradas 0, 4, 5 y 6, más los que citan sus
+# De los 148 conceptos del temario, aquí están los de las paradas 0, 1, 4, 5 y 6, más los que citan sus
 # retos. Los demás se apuntan al redactar su distrito.
 
 # 00-estacion-del-norte
@@ -83,11 +83,82 @@ prerrequisitos = ["C00.3"]
 # 01-barrio-de-los-casilleros
 
 [[concepto]]
+id = "C01.1"
+nombre = "`let` y nombres de variable (`snake_case`, sin tildes)"
+distrito = "01-barrio-de-los-casilleros"
+libro = "3.1"
+llave = "Un casillero con etiqueta"
+prerrequisitos = ["C00.7"]
+guion = "G01-los-casilleros-del-barrio"
+
+[[concepto]]
+id = "C01.2"
+nombre = "Mostrar variables: `{nombre}` dentro de `println!`"
+distrito = "01-barrio-de-los-casilleros"
+libro = "3.1"
+llave = "Enseñar lo que hay dentro"
+prerrequisitos = ["C01.1", "C00.5"]
+
+[[concepto]]
+id = "C01.3"
+nombre = "Asignar no es una ecuación: se copia el valor en ese momento"
+distrito = "01-barrio-de-los-casilleros"
+libro = "3.1"
+llave = "La fotocopia"
+prerrequisitos = ["C01.1"]
+guion = "G01-los-casilleros-del-barrio"
+
+[[concepto]]
 id = "C01.4"
 nombre = "Inmutable por defecto; `mut` para poder cambiar"
 distrito = "01-barrio-de-los-casilleros"
 libro = "3.1"
 llave = "Tapa abierta o lacrada"
+prerrequisitos = ["C01.3"]
+guion = "G01-el-casillero-lacrado"
+
+[[concepto]]
+id = "C01.5"
+nombre = "Operadores compuestos `+=` y `-=`"
+distrito = "01-barrio-de-los-casilleros"
+libro = "3.1"
+llave = "Sumar y restar en el sitio"
+prerrequisitos = ["C01.4"]
+guion = "G01-la-hucha-del-quiosco"
+
+[[concepto]]
+id = "C01.6"
+nombre = "*Shadowing*: una variable nueva con el mismo nombre (puede cambiar de tipo)"
+distrito = "01-barrio-de-los-casilleros"
+libro = "3.1"
+llave = "La misma etiqueta delante"
+prerrequisitos = ["C01.3"]
+guion = "G01-el-cuaderno-de-cuentas"
+
+[[concepto]]
+id = "C01.7"
+nombre = "Ámbito de bloque: lo creado dentro de `{}` desaparece al cerrar"
+distrito = "01-barrio-de-los-casilleros"
+libro = "3.1"
+llave = "Lo que se va con la llave"
+prerrequisitos = ["C01.6"]
+guion = "G01-cajas-delante-de-cajas"
+
+[[concepto]]
+id = "C01.8"
+nombre = "`const`: tipo obligatorio, mayúsculas y valor fijo"
+distrito = "01-barrio-de-los-casilleros"
+libro = "3.1"
+llave = "Grabado en la placa"
+prerrequisitos = ["C01.1"]
+
+[[concepto]]
+id = "C01.9"
+nombre = "Una variable debe tener valor antes de leerse"
+distrito = "01-barrio-de-los-casilleros"
+libro = "3.1"
+llave = "Primero se llena"
+prerrequisitos = ["C01.1"]
 
 # 04-cocheras-del-tranvia
 

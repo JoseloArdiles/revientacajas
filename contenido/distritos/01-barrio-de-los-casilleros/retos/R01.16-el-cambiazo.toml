@@ -1,0 +1,55 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.16"
+tipo = "predecir_salida"
+titulo = "El cambiazo"
+nivel = "N2"
+conceptos = ["C01.3", "C01.4"]
+estado = "borrador"
+enunciado = "Alguien ha querido cambiar el oro por la plata con dos líneas. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let mut oro = 1;
+    let mut plata = 2;
+    println!("{oro} {plata}");
+    oro = plata;
+    plata = oro;
+    println!("{oro} {plata}");
+}
+'''
+libro = "3.1"
+explicacion = """
+La línea 5 guarda un 2 en `oro`, y el 1 que había **se pierde**. Cuando llega la 6, `oro` ya vale 2, así que
+`plata` recibe otro 2. Para cambiar dos valores de sitio hay que apartar uno antes:
+`let aparte = oro;`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué pasa con el valor que había en un casillero cuando guardas otro encima?" },
+    { herramienta = "rayos_x", texto = "Antes de leer la línea 6, apunta lo que vale `oro` después de la 5.", lineas = [5, 6] },
+    { herramienta = "chuleta", texto = "Para cambiar de vaso el agua y el vino hacen falta tres vasos." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+1 2
+2 2
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+1 2
+2 1
+'''
+malentendido = "los-valores-se-intercambian"
+feedback = "Es lo que quería quien lo escribió. Pero las líneas van de una en una: al llegar a la 6, el 1 ya no está en ningún sitio."
+
+[[predecir_salida.conocidas]]
+salida = '''
+1 2
+1 2
+'''
+malentendido = "cambiar-sin-mut"
+feedback = "Así sería si las dos variables estuvieran lacradas. Llevan `mut`, y la línea 5 cambia `oro`."

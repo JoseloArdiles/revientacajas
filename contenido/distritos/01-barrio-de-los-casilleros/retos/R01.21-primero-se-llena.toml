@@ -1,0 +1,47 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.21"
+tipo = "ordenar"
+titulo = "Primero se llena"
+nivel = "N2"
+conceptos = ["C01.9", "C01.6"]
+estado = "borrador"
+enunciado = "Coloca las líneas para que imprima `Hay 30` y después `Ahora 35`. Sobra una:"
+codigo = '''
+fn main() {
+    let botin: u32;
+    botin = 30;
+    println!("Hay {botin}");
+    let botin = botin + 5;
+    println!("Ahora {botin}");
+}
+'''
+libro = "3.1"
+explicacion = """
+Primero se crea el casillero, después se llena y solo entonces se lee. El valor puede llegar más tarde que el `let`, y no
+hace falta `mut`: poner el **primer** valor no es cambiarlo. Para sumar 5 se crea otro casillero delante, y a ese es al
+que mira el último cartel.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿En qué orden pasan estas tres cosas: leer un casillero, ponerlo y llenarlo?" },
+    { herramienta = "rayos_x", texto = "Hay dos `let`. Uno no lleva ningún valor: ¿cuál de los dos puede ir antes?" },
+    { herramienta = "chuleta", texto = "`let hora: u32;`, luego `hora = 3;` y al final `println!(\"{hora}\");`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Hay 30
+Ahora 35
+'''
+
+[ordenar]
+fijas = [1, 7]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "mut botin = 30;"
+sustituye = 3
+malentendido = "cambiar-sin-mut"
+feedback = "`mut` solo se escribe al crear la variable, detrás de `let`. Y aquí no hace falta: es el primer valor que recibe."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 3 }]

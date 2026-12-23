@@ -1,0 +1,266 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R01.29. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.29-tres-errores-dos-fichas.toml
+---
+{
+  "reto": "R01.29",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mensage` in this scope",
+          "linea": 9,
+          "columna": 34,
+          "texto": "error[E0425]: cannot find value `mensage` in this scope\n --> src/main.rs:9:34\n  |\n9 |     println!(\"{botin} {alarmas} {mensage}\");\n  |                                  ^^^^^^^ not found in this scope\n  |\nhelp: a local variable with a similar name exists\n  |\n9 -     println!(\"{botin} {alarmas} {mensage}\");\n9 +     println!(\"{botin} {alarmas} {mensaje}\");\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a local variable with a similar name exists"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 1,
+          "columna": 21,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:1:21\n  |\n1 | const PREMIO: u32 = \"50\";\n  |               ---   ^^^^ expected `u32`, found `&str`\n  |               |\n  |               expected because of the type of the constant",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `&str`",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected because of the type of the constant",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo botin=let mut botin, mensaje=mensaje, premio=50",
+      "compila": true,
+      "salida": "150 1 Noche tranquila\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto botin=let botin, mensaje=mensaje, premio=50",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `botin`",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `botin`\n --> src/main.rs:6:5\n  |\n4 |     let botin = 100;\n  |         ----- first assignment to `botin`\n5 |     let alarmas = 0;\n6 |     botin += PREMIO;\n  |     ^^^^^^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n4 |     let mut botin = 100;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `botin`",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto botin=let mut botin, mensaje=mensaje, premio=\"50\"",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 1,
+          "columna": 21,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:1:21\n  |\n1 | const PREMIO: u32 = \"50\";\n  |               ---   ^^^^ expected `u32`, found `&str`\n  |               |\n  |               expected because of the type of the constant",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `&str`",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected because of the type of the constant",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto botin=let botin, mensaje=mensage, premio=50",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mensage` in this scope",
+          "linea": 9,
+          "columna": 34,
+          "texto": "error[E0425]: cannot find value `mensage` in this scope\n --> src/main.rs:9:34\n  |\n9 |     println!(\"{botin} {alarmas} {mensage}\");\n  |                                  ^^^^^^^ not found in this scope\n  |\nhelp: a local variable with a similar name exists\n  |\n9 -     println!(\"{botin} {alarmas} {mensage}\");\n9 +     println!(\"{botin} {alarmas} {mensaje}\");\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a local variable with a similar name exists"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto botin=let botin, mensaje=mensaje, premio=\"50\"",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 1,
+          "columna": 21,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:1:21\n  |\n1 | const PREMIO: u32 = \"50\";\n  |               ---   ^^^^ expected `u32`, found `&str`\n  |               |\n  |               expected because of the type of the constant",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `&str`",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected because of the type of the constant",
+              "linea": 1
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `botin`",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `botin`\n --> src/main.rs:6:5\n  |\n4 |     let botin = 100;\n  |         ----- first assignment to `botin`\n5 |     let alarmas = 0;\n6 |     botin += PREMIO;\n  |     ^^^^^^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n4 |     let mut botin = 100;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `botin`",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto botin=let mut botin, mensaje=mensage, premio=\"50\"",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mensage` in this scope",
+          "linea": 9,
+          "columna": 34,
+          "texto": "error[E0425]: cannot find value `mensage` in this scope\n --> src/main.rs:9:34\n  |\n9 |     println!(\"{botin} {alarmas} {mensage}\");\n  |                                  ^^^^^^^ not found in this scope\n  |\nhelp: a local variable with a similar name exists\n  |\n9 -     println!(\"{botin} {alarmas} {mensage}\");\n9 +     println!(\"{botin} {alarmas} {mensaje}\");\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a local variable with a similar name exists"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 1,
+          "columna": 21,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:1:21\n  |\n1 | const PREMIO: u32 = \"50\";\n  |               ---   ^^^^ expected `u32`, found `&str`\n  |               |\n  |               expected because of the type of the constant",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `&str`",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected because of the type of the constant",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto botin=let mut botin, mensaje=mensage, premio=50",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mensage` in this scope",
+          "linea": 9,
+          "columna": 34,
+          "texto": "error[E0425]: cannot find value `mensage` in this scope\n --> src/main.rs:9:34\n  |\n9 |     println!(\"{botin} {alarmas} {mensage}\");\n  |                                  ^^^^^^^ not found in this scope\n  |\nhelp: a local variable with a similar name exists\n  |\n9 -     println!(\"{botin} {alarmas} {mensage}\");\n9 +     println!(\"{botin} {alarmas} {mensaje}\");\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a local variable with a similar name exists"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

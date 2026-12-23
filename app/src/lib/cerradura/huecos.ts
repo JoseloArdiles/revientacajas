@@ -1,6 +1,8 @@
-// Los huecos de un programa (T04): el núcleo dice delante de qué ficha va cada uno, y `CodigoLeible` los pinta
-// donde encuentra `@@h0@@`, `@@h1@@`...
-import type { Ficha, VistaHueco } from '#lib/nucleo/motor.ts';
+// Los huecos (T04) y las zonas que se pueden cambiar (T06) de un programa. El núcleo dice entre qué fichas va
+// cada uno, y `CodigoLeible` los pinta donde encuentra `@@h0@@`, `@@h1@@`...
+import type { Ficha, VistaCuerpo, VistaHueco } from '#lib/nucleo/motor.ts';
+
+type VistaZona = Extract<VistaCuerpo, { tipo: 'Arreglar' }>['zonas'][number];
 
 export const idDeHueco = (cual: number): string => `h${cual}`;
 
@@ -14,6 +16,38 @@ export function conHuecos(fichas: readonly Ficha[], huecos: readonly VistaHueco[
 		texto += fichas[i]?.texto ?? '';
 	}
 	return texto;
+}
+
+/**
+ * El programa con las marcas de sus zonas. Si se van a cambiar, cada una es un hueco que ya trae algo escrito;
+ * si no, se queda como está, con su contorno.
+ */
+export function conZonas(
+	fichas: readonly Ficha[],
+	zonas: readonly VistaZona[],
+	seCambian: boolean
+): string {
+	let texto = '';
+	let desde = 0;
+	zonas.forEach((zona, cual) => {
+		const id = idDeHueco(cual);
+		texto += juntar(fichas.slice(desde, zona.desde));
+		texto += seCambian ? `@@${id}@@` : `@@${id}:${zona.texto}@@`;
+		desde = zona.hasta;
+	});
+	return texto + juntar(fichas.slice(desde));
+}
+
+const juntar = (fichas: readonly Ficha[]) => fichas.map((f) => f.texto).join('');
+
+/** La línea, desde 1, en la que empieza la ficha número `cual`. */
+export const lineaDeFicha = (fichas: readonly Ficha[], cual: number): number =>
+	juntar(fichas.slice(0, cual)).split('\n').length;
+
+/** Con qué empieza cada campo: los huecos, vacíos; las zonas, con lo que ya hay escrito. */
+export function alEmpezar(cuerpo: VistaCuerpo): Record<string, string> {
+	if (cuerpo.tipo !== 'Arreglar') return {};
+	return Object.fromEntries(cuerpo.zonas.map((zona, i) => [idDeHueco(i), zona.texto]));
 }
 
 /** Los valores en el orden de los huecos. Los que faltan, vacíos. */

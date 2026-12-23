@@ -43,6 +43,18 @@ patron = 'expected `;`, found `(?P<h>[^`]+)`'
 texto = "Se esperaba un `;` y aparece `{h}`."
 
 [[error.mensajes]]
+patron = 'expected `;`, found keyword `(?P<h>[^`]+)`'
+texto = "Se esperaba un `;` y aparece `{h}`."
+
+[[error.mensajes]]
+patron = 'expected expression, found `(?P<h>[^`]+)`'
+texto = "Se esperaba un valor o una cuenta y aparece `{h}`."
+
+[[error.mensajes]]
+patron = 'invalid variable declaration'
+texto = "Así no se crea una variable."
+
+[[error.mensajes]]
 patron = 'expected identifier, found `(?P<h>[^`]+)`'
 texto = "Se esperaba un nombre y aparece `{h}`."
 
@@ -58,9 +70,33 @@ texto = "Falta `fn` para empezar una función."
 patron = 'unexpected closing delimiter: `(?P<h>[^`]+)`'
 texto = "Hay un `{h}` que no cierra nada."
 
+[[error.mensajes]]
+patron = 'expected one of .+, found `(?P<h>[^`]+)`'
+texto = "Aquí no encaja `{h}`."
+
+[[error.mensajes]]
+patron = 'missing type for `const` item'
+texto = "A la constante le falta su tipo."
+
+[[error.mensajes]]
+patron = 'expected item, found keyword `(?P<h>[^`]+)`'
+texto = "Fuera de las funciones no puede ir `{h}`."
+
+[[error.mensajes]]
+patron = 'leading `(?P<s>[^`]+)` is not supported'
+texto = "Un número no puede empezar por `{s}`."
+
+[[error.mensajes]]
+patron = 'format argument must be a string literal'
+texto = "Lo primero que recibe la orden tiene que ser un texto entre comillas."
+
 [[error.etiquetas]]
 patron = 'unexpected token'
 texto = "Aquí me he dado cuenta: esto ya no encaja."
+
+[[error.etiquetas]]
+patron = 'expected expression'
+texto = "Aquí iba un valor."
 
 [[error.etiquetas]]
 patron = 'expected identifier'
@@ -74,6 +110,14 @@ texto = "Esto cierra algo que nadie ha abierto."
 patron = 'caused by the macro expansion here'
 texto = "Viene de esta orden."
 
+[[error.etiquetas]]
+patron = '`let` cannot be used for global variables'
+texto = "Una variable no puede vivir fuera de una función."
+
+[[error.etiquetas]]
+patron = 'unexpected `(?P<s>[^`]+)`'
+texto = "Este `{s}` sobra aquí."
+
 [[error.ayudas]]
 patron = 'the usage of `(?P<m>[^`]+)` is likely invalid in item context'
 texto = "`{m}` no puede ir suelto, fuera de una función."
@@ -81,6 +125,45 @@ texto = "`{m}` no puede ir suelto, fuera de una función."
 [[error.ayudas]]
 patron = 'add `;` here'
 texto = "Sugerencia: ponga aquí un `;`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'missing keyword'
+texto = "Sugerencia: falta la palabra `let`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'write `let` instead of `(?P<o>[^`]+)` to introduce a new variable'
+texto = "Sugerencia: escriba `let` en lugar de `{o}`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'provide a type for the item'
+texto = "Sugerencia: escriba el tipo detrás del nombre."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'provide a type for the constant'
+texto = "Sugerencia: escriba el tipo de la constante detrás de su nombre."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider using `static` or `const` instead of `let`'
+texto = "Sugerencia: si el valor es fijo, use `const`."
+valoracion = "a_veces"
+
+[[error.ayudas]]
+patron = 'for a full list of items that can appear in modules, see <(?P<u>[^>]+)>'
+texto = "La lista completa de lo que puede ir fuera de una función está en la referencia de Rust."
+
+[[error.ayudas]]
+patron = 'try removing the `(?P<s>[^`]+)`'
+texto = "Sugerencia: quite el `{s}`."
+valoracion = "trampa"
+
+[[error.ayudas]]
+patron = 'you might be missing a string literal to format with'
+texto = "Sugerencia: ponga delante un texto con el hueco de la variable."
 valoracion = "util"
 
 [[error.ayudas]]
@@ -94,6 +177,32 @@ coste = "Ninguno."
 
 [[error.arreglos]]
 texto = "Si la línea parece bien, mira el final de la anterior: muchas veces falta ahí un `;`, una comilla o una llave."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0070: guardar algo donde no se puede
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0070"
+titulo = "Quieres guardar un valor en algo que no es un casillero"
+articulo = "Artículo E0070: a la izquierda del `=` no hay dónde guardar."
+libro = "3.1"
+
+[[error.mensajes]]
+patron = 'invalid left-hand side of assignment'
+texto = "A la izquierda del `=` no hay nada que pueda recibir un valor."
+
+[[error.etiquetas]]
+patron = 'cannot assign to this expression'
+texto = "Aquí no se puede guardar nada."
+
+[[error.arreglos]]
+texto = "Si el valor tiene que cambiar, usa una variable: `let mut` en lugar de `const`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si querías comparar, son dos signos: `==`."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
@@ -123,8 +232,21 @@ patron = 'expected `(?P<e>[^`]+)`, found floating-point number'
 texto = "Se esperaba `{e}` y esto es un número con decimales."
 
 [[error.etiquetas]]
+patron = 'expected due to this value'
+texto = "El molde lo fijó este primer valor."
+
+[[error.etiquetas]]
+patron = 'expected because of the type of the constant'
+texto = "El molde lo pide el tipo de la constante."
+
+[[error.etiquetas]]
 patron = 'expected due to this'
 texto = "El molde lo pide esto."
+
+[[error.ayudas]]
+patron = 'use a float literal'
+texto = "Sugerencia: escriba el número con su punto decimal."
+valoracion = "a_veces"
 
 [[error.ayudas]]
 patron = 'consider borrowing here'
@@ -157,6 +279,41 @@ coste = "Ninguno."
 [[error.arreglos]]
 texto = "Convierte el valor: `.to_string()`, `.parse()`..."
 coste = "Según la conversión: puede reservar memoria o fallar."
+
+# ---------------------------------------------------------------------------------------------
+# E0381: leer lo que aún no tiene valor
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0381"
+titulo = "Lees una variable que todavía no tiene valor"
+articulo = "Artículo E0381: se usa una variable antes de darle valor."
+libro = "3.1"
+
+[[error.mensajes]]
+patron = 'used binding `(?P<v>[^`]+)` isn.t initialized'
+texto = "Se lee `{v}`, pero su casillero está vacío."
+
+[[error.etiquetas]]
+patron = 'binding declared here but left uninitialized'
+texto = "Aquí se pone el casillero, sin nada dentro."
+
+[[error.etiquetas]]
+patron = '`(?P<v>[^`]+)` used here but it isn.t initialized'
+texto = "Y aquí se quiere leer `{v}`."
+
+[[error.ayudas]]
+patron = 'consider assigning a value'
+texto = "Sugerencia: dele un valor al declararla."
+valoracion = "a_veces"
+
+[[error.arreglos]]
+texto = "Dale su valor antes de la línea que la lee."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si ya lo sabes al crearla, ponlo ahí: `let botin = 30;`."
+coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
 # E0382: usar lo que ya se entregó
@@ -224,6 +381,7 @@ codigo = "E0384"
 titulo = "Cambias una variable que no es `mut`"
 articulo = "Artículo E0384: se asigna dos veces a una variable inmutable."
 libro = "3.1"
+guion = "G01-el-casillero-lacrado"
 
 [[error.mensajes]]
 patron = 'cannot assign twice to immutable variable `(?P<v>[^`]+)`'
@@ -264,6 +422,14 @@ libro = "1.2"
 patron = 'cannot find function `(?P<f>[^`]+)` in this scope'
 texto = "No encuentro ninguna función que se llame `{f}`."
 
+[[error.mensajes]]
+patron = 'cannot find value `(?P<v>[^`]+)` in this scope'
+texto = "No encuentro ningún valor que se llame `{v}`."
+
+[[error.ayudas]]
+patron = 'a builtin type named `(?P<t>[^`]+)` exists in another namespace'
+texto = "`{t}` es el nombre de un tipo, no un valor."
+
 [[error.etiquetas]]
 patron = 'not found in this scope'
 texto = "Nadie se llama así por aquí."
@@ -283,6 +449,51 @@ coste = "Ninguno."
 
 [[error.arreglos]]
 texto = "Si querías una función tuya, revisa que el nombre esté escrito igual que donde la definiste."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0425: un nombre que nadie conoce
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0425"
+titulo = "Usas un nombre que no existe en ese sitio"
+articulo = "Artículo E0425: no consta nadie con ese nombre."
+libro = "3.1"
+
+[[error.mensajes]]
+patron = 'cannot find value `(?P<v>[^`]+)` in this scope'
+texto = "No encuentro nada que se llame `{v}` en este sitio."
+
+[[error.etiquetas]]
+patron = 'not found in this scope'
+texto = "Nadie se llama así por aquí."
+
+[[error.ayudas]]
+patron = 'a constant with a similar name exists'
+texto = "Sugerencia: hay una constante con un nombre muy parecido."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'similarly named constant `(?P<c>[^`]+)` defined here'
+texto = "La constante que más se parece, `{c}`, está aquí."
+
+[[error.ayudas]]
+patron = 'a local variable with a similar name exists'
+texto = "Sugerencia: hay una variable con un nombre muy parecido."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'the binding `(?P<v>[^`]+)` is available in a different scope in the same function'
+texto = "Hay una `{v}`, pero en otro bloque de esta función."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Compara el nombre letra a letra con el de la línea del `let`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si se creó dentro de un bloque `{ }`, úsala dentro o créala antes de abrirlo."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------

@@ -1,0 +1,57 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.17"
+tipo = "predecir_salida"
+titulo = "El número del apartado"
+nivel = "N2"
+conceptos = ["C01.6"]
+estado = "borrador"
+enunciado = "El número del apartado se calcula en tres pasos, siempre con el mismo nombre. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let apartado = 4;
+    let apartado = apartado * 10;
+    let apartado = apartado + 2;
+    println!("Apartado {apartado}");
+}
+'''
+libro = "3.1"
+explicacion = """
+Cada `let` crea un casillero nuevo que tapa al anterior, y para llenarlo se usa el que se veía hasta entonces: 4,
+40 y 42. Son tres casilleros, ninguno lleva `mut` y ninguno ha cambiado. Es una forma limpia de llegar a un
+resultado por pasos sin inventar tres nombres.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos casilleros se crean? Cuenta los `let`." },
+    { herramienta = "rayos_x", texto = "A la derecha de cada `=`, `apartado` es el de la línea anterior.", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "Con `let n = 1;` y luego `let n = n + 1;`, `{n}` imprime 2." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Apartado 42
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Apartado 4
+'''
+malentendido = "manda-el-primero"
+feedback = "Ese es el primero, y sigue ahí detrás. Pero lo que se ve es el último que se ha puesto delante."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Apartado 6
+'''
+malentendido = "la-sombra-cambia-la-de-fuera"
+feedback = "Has sumado 2 al 4 de la línea 2. En la línea 4 el que está a la vista es el de la 3, que vale 40."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Apartado 40
+'''
+malentendido = "manda-el-primero"
+feedback = "Hasta la línea 3 vas perfecto. Falta el tercer `let`, que suma 2."

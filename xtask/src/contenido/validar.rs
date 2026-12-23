@@ -511,6 +511,26 @@ pub fn codigo_canonico(f: &RetoFuente) -> Result<Option<String>, String> {
     codigo::sustituir(codigo, &valores).map(Some)
 }
 
+/// El programa cuando el reto ya está resuelto. Solo cambia en `arreglar`, que empieza por uno que no
+/// compila: aquí lleva puesto el arreglo que se enseña primero.
+pub fn codigo_resuelto(f: &RetoFuente) -> Result<Option<String>, String> {
+    let (Some(arreglar), Some(codigo)) = (&f.arreglar, &f.codigo) else {
+        return codigo_canonico(f);
+    };
+    let recomendado = arreglar.arreglos.iter().find(|a| a.recomendado);
+    let zonas = recomendado
+        .or(arreglar.arreglos.first())
+        .map(|a| &a.zonas)
+        .or_else(|| {
+            let correcta = arreglar.propuestas.iter().find(|p| p.correcta);
+            correcta.map(|p| &p.zonas)
+        });
+    match zonas {
+        Some(zonas) => codigo::sustituir(codigo, zonas).map(Some),
+        None => codigo_canonico(f),
+    }
+}
+
 fn tablas_presentes(f: &RetoFuente) -> Vec<TipoReto> {
     let mut lista = Vec::new();
     let mut si = |presente: bool, tipo: TipoReto| {

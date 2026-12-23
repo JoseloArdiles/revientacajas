@@ -16,7 +16,7 @@ use super::escribano;
 use super::fuente::*;
 use super::glosario;
 use super::leer::{Contenido, Distrito, RetoLeido};
-use super::validar::codigo_canonico;
+use super::validar::{codigo_canonico, codigo_resuelto};
 
 /// Las paradas cuyos retos N2 y N3 necesitan un guion propio (canon K96): propiedad, préstamos y
 /// tiempos de vida, donde lo que cuenta es seguir la llave línea a línea.
@@ -486,7 +486,7 @@ pub(super) fn comprobar_publicado(
 }
 
 /// Los pasos de un montaje: retos normales del mismo distrito cuyo programa, con la respuesta buena
-/// puesta, es el que se monta.
+/// puesta (o ya arreglado), es el que se monta.
 fn validar_pasos<'a>(
     distrito: &'a Distrito,
     montaje: &'a RetoLeido,
@@ -518,18 +518,20 @@ fn validar_pasos<'a>(
                 | TipoReto::Hueco
                 | TipoReto::PredecirSalida
                 | TipoReto::CompletarMatch
+                | TipoReto::Arreglar
+                | TipoReto::Traza
         ) {
             problemas.error(
                 ruta,
                 campo,
                 format!(
-                    "{id} es de tipo «{}»; un paso es de ordenar, hueco, predecir_salida o completar_match",
+                    "{id} es de tipo «{}»; un paso es de ordenar, hueco, predecir_salida, completar_match, arreglar o traza",
                     f.tipo.nombre()
                 ),
             );
         }
         // Si el código está mal, ya se ha dicho en el propio reto.
-        if let Ok(Some(codigo)) = codigo_canonico(f)
+        if let Ok(Some(codigo)) = codigo_resuelto(f)
             && codigo != tabla.programa
         {
             problemas.error(

@@ -2464,7 +2464,8 @@ compilar nada y sin contar para el llavero.
 #### Montaje: la caja del distrito en la web
 
 La web no compila, así que la caja del distrito se **monta**: encadena de 3 a 6 retos normales
-(`ordenar`, `hueco`, `predecir_salida`, `completar_match`) sobre **el mismo programa**, que es la
+(`ordenar`, `hueco`, `predecir_salida`, `traza`, `arreglar`, `completar_match`) sobre **el mismo
+programa** (el de `arreglar`, ya arreglado), que es la
 solución de la caja de escritorio más un `main` de demostración. Cuenta igual que la de escritorio
 (retira el pestillo si es la caja del distrito); la insignia de código real queda para quien la
 escriba. En el ejemplo, `J06` es la caja de la sala «Ventanillas de consulta» y no retira pestillo:
@@ -3286,7 +3287,7 @@ el peldaño 5 de la escalera de contribución.
 | `abrir_ambito` | Ninguno | Abre un bloque `{` dentro de la bandeja | Ninguno |
 | `cerrar_ambito` | Ninguno | Cierra el bloque más interno: vacía, **en orden inverso**, las taquillas de los casilleros que aún tienen llave | E0597 |
 | `declarar` | `variable`, `tipo`, `mutable`, `valor` (sin él, `let x;`) | Casillero nuevo; si ya hay uno con ese nombre, el viejo queda tapado | Ninguno |
-| `asignar` | `variable`, `valor` | Cambia el valor o da el primero. No cuenta como uso (6.9.4) | E0384, E0506 |
+| `asignar` | `variable`, `valor` | Cambia el valor o da el primero. No cuenta como uso (6.9.4). Con E0384, un valor de los que se copian no entra: el casillero se queda como estaba | E0384, E0506 |
 | `mover` | `de`, `a`, `mutable` (para `let mut a = b;`) | La llave pasa de `de` a `a`; `de` queda con el gancho vacío y el sello «Movido» | E0382, E0505; error de validación si el tipo es `Copy` |
 | `copiar` | `de`, `a` | Fotocopia: los dos valen | E0382; error de validación si el tipo no es `Copy` |
 | `clonar` | `de`, `a` | Taquilla nueva con el mismo contenido y llave nueva; relojito «esto cuesta» | E0382, E0502 |
@@ -6830,3 +6831,11 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 25. **Los términos del glosario** salen como texto corriente: el Cuaderno que los explica es AP13.
 26. **Pantallas que faltan alrededor:** el expediente (P02), el estuche, los ajustes completos (P15), el
     Cuaderno (P24) y el repaso del día. El prólogo no las necesita para terminarse.
+
+**Lo que dejó abierto la parada 1 (CO03):**
+
+27. **Publicarla**, igual que el prólogo (punto 23): `publicado = false` y los retos en `borrador` hasta que
+    alguien la juegue.
+28. **La escena secreta** del nombre de la ciudad y su insignia (parada 1, «Cómo quedó al construirla»).
+29. **El golpe del día** se abre al terminar esta parada, pero todavía no tiene pantalla. La última escena
+    no lo anuncia para no prometer algo que no está: el anuncio vuelve con la pantalla.

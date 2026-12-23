@@ -171,10 +171,172 @@ descripcion = "Cree que `>=` deja de cumplirse al llegar al límite, igual que `
 cuaderno = "`>=` también se cumple cuando los dos números son iguales: esa vuelta cuenta."
 
 [[malentendido]]
+id = "nombres-con-espacios"
+concepto = "C01.1"
+descripcion = "Cree que el nombre de una variable puede llevar espacios, como una etiqueta de papel."
+cuaderno = "El nombre de una variable es una sola palabra. Si lleva varias, se unen con `_`."
+
+[[malentendido]]
+id = "el-guion-une-palabras"
+concepto = "C01.1"
+descripcion = "Cree que el guion `-` sirve para unir las palabras de un nombre."
+cuaderno = "Para Rust, el guion es una resta. Las palabras de un nombre se unen con `_`."
+
+[[malentendido]]
+id = "nombres-que-empiezan-por-cifra"
+concepto = "C01.1"
+descripcion = "Cree que el nombre de una variable puede empezar por una cifra."
+cuaderno = "Un nombre puede llevar cifras, pero no empezar por una: `botin1`, no `1botin`."
+
+[[malentendido]]
+id = "var-crea-variables"
+concepto = "C01.1"
+descripcion = "Cree que las variables se crean con `var`, como en otros lenguajes."
+cuaderno = "En Rust, una variable se crea con `let`."
+
+[[malentendido]]
+id = "el-tipo-se-escribe-siempre"
+concepto = "C01.1"
+descripcion = "Cree que hay que escribir el tipo de todas las variables."
+cuaderno = "Rust deduce el tipo de una variable por el valor que recibe. Casi nunca hace falta escribirlo."
+
+[[malentendido]]
+id = "las-llaves-se-imprimen"
+concepto = "C01.2"
+descripcion = "Cree que `{botin}` sale en la pantalla tal como está escrito."
+cuaderno = "Las llaves no se imprimen: en su sitio sale el valor de la variable."
+
+[[malentendido]]
+id = "el-nombre-solo-ya-vale"
+concepto = "C01.2"
+descripcion = "Cree que basta con escribir el nombre dentro del texto para ver su valor."
+cuaderno = "Dentro de un texto, un nombre sin llaves es una palabra más. Para ver su valor se escribe `{botin}`."
+
+[[malentendido]]
+id = "println-sin-texto"
+concepto = "C01.2"
+descripcion = "Cree que a `println!` se le puede dar una variable suelta, sin comillas."
+cuaderno = "`println!` empieza siempre por un texto entre comillas. La variable va dentro, entre llaves."
+
+[[malentendido]]
+id = "imprime-en-otro-orden"
+concepto = "C01.2"
+descripcion = "Cree que `println!` ordena los valores a su manera."
+cuaderno = "Cada valor sale en el sitio exacto donde están sus llaves dentro del texto."
+
+[[malentendido]]
+id = "asignar-ata-las-variables"
+concepto = "C01.3"
+descripcion = "Cree que `copia = botin` deja las dos variables atadas para siempre, como una ecuación."
+cuaderno = "`=` guarda el valor que hay en ese momento. Si luego cambia una variable, la otra no se entera."
+
+[[malentendido]]
+id = "el-igual-es-una-ecuacion"
+concepto = "C01.3"
+descripcion = "Cree que `botin = botin + 5` es imposible, porque en matemáticas lo sería."
+cuaderno = "`=` significa «guarda esto aquí»: primero se calcula la derecha y después se guarda."
+
+[[malentendido]]
+id = "leer-tambien-cambia"
+concepto = "C01.3"
+descripcion = "Cree que usar una variable en una cuenta o imprimirla la cambia."
+cuaderno = "Usar una variable no la cambia. Solo cambia la que está a la izquierda del `=`."
+
+[[malentendido]]
+id = "los-valores-se-intercambian"
+concepto = "C01.3"
+descripcion = "Cree que `a = b; b = a;` cambia los dos valores de sitio."
+cuaderno = "Al guardar un valor nuevo, el anterior se pierde. Para un intercambio hay que apartarlo antes."
+
+[[malentendido]]
 id = "cambiar-sin-mut"
 concepto = "C01.4"
 descripcion = "Cree que una variable se puede cambiar sin haberla creado con `mut`."
 cuaderno = "Sin `mut`, el casillero queda lacrado: la variable no se puede cambiar."
+
+[[malentendido]]
+id = "mut-por-si-acaso"
+concepto = "C01.4"
+descripcion = "Cree que conviene poner `mut` en todas las variables, por si acaso."
+cuaderno = "`mut` se pone donde hace falta. Si sobra, el Escribano lo avisa y quien lee deja de saber qué cambia."
+
+[[malentendido]]
+id = "mut-cambia-el-tipo"
+concepto = "C01.6"
+descripcion = "Cree que con `mut` una variable puede pasar a guardar otro tipo de valor."
+cuaderno = "`mut` deja cambiar el valor, no el tipo. Para guardar otro tipo se crea otra variable con `let`."
+
+[[malentendido]]
+id = "el-compuesto-sustituye"
+concepto = "C01.5"
+descripcion = "Cree que `botin += 5` guarda un 5 en `botin`."
+cuaderno = "`botin += 5` suma 5 a lo que ya había. Es lo mismo que `botin = botin + 5`."
+
+[[malentendido]]
+id = "el-compuesto-al-reves"
+concepto = "C01.5"
+descripcion = "Cree que da igual escribir `+=` que `=+`."
+cuaderno = "El signo de la cuenta va delante: `+=` y `-=`."
+
+[[malentendido]]
+id = "la-sombra-cambia-la-de-fuera"
+concepto = "C01.6"
+descripcion = "Cree que otro `let` con el mismo nombre cambia la variable que ya existía."
+cuaderno = "Otro `let` crea un casillero nuevo delante del anterior. El de antes sigue detrás, sin cambiar."
+
+[[malentendido]]
+id = "el-nombre-no-se-repite"
+concepto = "C01.6"
+descripcion = "Cree que no se puede usar dos veces el mismo nombre con `let`."
+cuaderno = "En Rust se puede repetir el nombre: el casillero nuevo tapa al anterior."
+
+[[malentendido]]
+id = "manda-el-primero"
+concepto = "C01.6"
+descripcion = "Cree que vale siempre el primero cuando un nombre se repite."
+cuaderno = "Vale el último que se creó, mientras su bloque siga abierto."
+
+[[malentendido]]
+id = "el-bloque-no-se-cierra"
+concepto = "C01.7"
+descripcion = "Cree que una variable creada dentro de un bloque sigue existiendo fuera."
+cuaderno = "Al cerrar la `}` desaparece todo lo que se creó dentro de ese bloque."
+
+[[malentendido]]
+id = "el-bloque-no-ve-fuera"
+concepto = "C01.7"
+descripcion = "Cree que dentro de un bloque no se pueden usar las variables de fuera."
+cuaderno = "Desde dentro de un bloque se ve lo de fuera. Lo que no se ve es lo de dentro desde fuera."
+
+[[malentendido]]
+id = "la-constante-deduce-el-tipo"
+concepto = "C01.8"
+descripcion = "Cree que Rust deduce el tipo de una constante, igual que con una variable."
+cuaderno = "Una constante lleva siempre su tipo escrito: `const PREMIO: u32 = 50;`."
+
+[[malentendido]]
+id = "inmutable-es-constante"
+concepto = "C01.8"
+descripcion = "Cree que una variable sin `mut` y una constante son lo mismo."
+cuaderno = "Una variable sin `mut` vive dentro de su función. Una constante se graba una vez para todo el programa."
+
+[[malentendido]]
+id = "las-constantes-van-dentro"
+concepto = "C01.8"
+descripcion = "Cree que fuera de una función no se puede escribir nada."
+cuaderno = "Fuera de las funciones caben las constantes y otras funciones. Las variables, no."
+
+[[malentendido]]
+id = "sin-valor-es-cero"
+concepto = "C01.9"
+descripcion = "Cree que una variable sin valor empieza valiendo 0."
+cuaderno = "Rust no inventa valores: hasta que una variable no recibe el suyo, no se puede leer."
+
+[[malentendido]]
+id = "let-siempre-con-valor"
+concepto = "C01.9"
+descripcion = "Cree que `let botin;` ya es un error, aunque el valor llegue después."
+cuaderno = "Se puede crear una variable sin valor, si recibe uno antes de que alguien la lea."
 
 [[malentendido]]
 id = "la-suma-esta-mal"

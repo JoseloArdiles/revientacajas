@@ -123,6 +123,11 @@ test('el contenido del juego se carga distrito a distrito', () => {
 	}
 	expect(laminas.guiones()).toEqual([
 		'G00-el-escribano-lee-la-receta',
+		'G01-cajas-delante-de-cajas',
+		'G01-el-casillero-lacrado',
+		'G01-el-cuaderno-de-cuentas',
+		'G01-la-hucha-del-quiosco',
+		'G01-los-casilleros-del-barrio',
 		'G05-mover-string',
 		'G06-dos-pases-de-obra'
 	]);

@@ -15,15 +15,17 @@
 		acertado: boolean;
 		/** El mensaje original sale desplegado. */
 		desplegado: boolean;
+		/** Se ha intentado arreglar, y sigue sin compilar. */
+		todavia?: boolean;
 	}
 
-	let { error, ficha, acertado, desplegado }: Props = $props();
+	let { error, ficha, acertado, desplegado, todavia = false }: Props = $props();
 
 	const cita = $derived.by(() => {
 		const regla = ficha?.articulo ?? 'así no sé leerlo.';
 		return acertado
 			? `Conforme: no compila, tal como usted dijo. ${regla}`
-			: `Con su permiso: no compila. ${regla}`;
+			: `Con su permiso: ${todavia ? 'todavía ' : ''}no compila. ${regla}`;
 	});
 	const seccion = $derived(juego.indice?.libro.find((s) => s.id === ficha?.libro));
 	/** Los códigos tienen una explicación larga en la web de Rust; los errores de escritura, no. */

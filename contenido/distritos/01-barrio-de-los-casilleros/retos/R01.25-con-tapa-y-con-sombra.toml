@@ -1,0 +1,68 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.25"
+tipo = "predecir_salida"
+titulo = "Con tapa y con sombra"
+nivel = "N3"
+conceptos = ["C01.6", "C01.5", "C01.3"]
+estado = "borrador"
+enunciado = "Tres `let dial`, un `+=` y una fotocopia. Sigue el programa línea a línea. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let dial = 2;
+    let mut dial = dial * 3;
+    dial += 1;
+    let copia = dial;
+    let dial = dial - 5;
+    println!("{dial} {copia}");
+}
+'''
+libro = "3.1"
+explicacion = """
+Con `let` nace un casillero; sin él, cambia el que está a la vista. La línea 3 crea uno con tapa, 6, y la 4 lo deja en
+7. La 5 fotocopia ese 7. La 6 crea otro `dial` delante, con 7 - 5. La copia no depende de ningún `dial`: se queda como
+estaba.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada línea, pregúntate: ¿hay `let`? Con él nace otro casillero; sin él, cambia el que está a la vista." },
+    { herramienta = "rayos_x", texto = "Apunta lo que vale `dial` justo antes de la línea 5: eso es lo que se fotocopia.", lineas = [3, 4, 5] },
+    { herramienta = "chuleta", texto = "Un caso parecido:", codigo = '''
+fn main() {
+    let mut luces = 5;
+    luces -= 1;
+    let luces = luces * 10;
+    println!("{luces}");
+}
+''', salida = '''
+40
+''' },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+2 7
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+2 2
+'''
+malentendido = "asignar-ata-las-variables"
+feedback = "`dial` está perfecto. `copia` guardó el 7 que había en la línea 5, y nada de lo que pasa después la toca."
+
+[[predecir_salida.conocidas]]
+salida = '''
+1 6
+'''
+malentendido = "cambiar-sin-mut"
+feedback = "Solo te has saltado la línea 4. El `dial` de la 3 lleva `mut`, así que ese `+= 1` sí cuenta."
+
+[[predecir_salida.conocidas]]
+salida = '''
+7 2
+'''
+malentendido = "imprime-en-otro-orden"
+feedback = "Las cuentas están bien. Solo se han cruzado: en el texto, `{dial}` va primero."

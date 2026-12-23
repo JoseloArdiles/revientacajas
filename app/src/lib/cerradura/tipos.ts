@@ -4,7 +4,7 @@
 // `alCambiar(borrador)`. La pantalla no sabe nada de tipos: tiene el botón «Probar combinación», y lo que
 // prueba es `borrador.respuesta`. Si aún falta algo, enseña `borrador.falta` en vez de un botón apagado que
 // no dice por qué.
-import type { Explicacion, Respuesta, VistaCuerpo } from '#lib/nucleo/motor.ts';
+import type { Dictamen, Explicacion, Respuesta, VistaCuerpo } from '#lib/nucleo/motor.ts';
 
 /** Un cuerpo de reto de un tipo: `Cuerpo<'Compila'>`. */
 export type Cuerpo<T extends VistaCuerpo['tipo']> = Extract<VistaCuerpo, { tipo: T }>;
@@ -43,4 +43,14 @@ export interface PropsDeReto<T extends VistaCuerpo['tipo']> {
 	cuerpo: Cuerpo<T>;
 	resuelto?: Resuelto;
 	alCambiar: (borrador: Borrador) => void;
+}
+
+/**
+ * Lo que dice `rustc` del programa que hay que explicar. Casi siempre es el del reto. Al arreglar un error es el
+ * que ha quedado después del cambio: si aún no compila, ese es el error que hay que mirar ahora.
+ */
+export function loQuePasa(cuerpo: VistaCuerpo, explicacion: Explicacion): Dictamen | null {
+	if (cuerpo.tipo !== 'Arreglar') return explicacion.dictamen;
+	if (explicacion.veredicto.startsWith('Abierta')) return null;
+	return explicacion.conjunto?.dictamen ?? explicacion.dictamen;
 }

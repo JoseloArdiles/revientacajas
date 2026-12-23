@@ -1,0 +1,68 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.5"
+tipo = "hueco"
+titulo = "La constante del Jefe"
+nivel = "N2"
+conceptos = ["C01.8"]
+estado = "borrador"
+enunciado = "Dos alarmas y nos vamos: es una regla fija. Escribe lo que le falta a la constante para compilar:"
+codigo = '''
+const ALARMAS_MAXIMAS@@tipo@@ = 2;
+
+fn main() {
+    println!("Alarmas permitidas: {ALARMAS_MAXIMAS}");
+}
+'''
+libro = "3.1"
+explicacion = """
+Una [[constante]] lleva **siempre** su [[tipo]] escrito, detrás del nombre y de dos puntos. Con `let` Rust lo
+deduce; con `const` lo tienes que decir tú. Se escribe en mayúsculas, puede ir fuera de las funciones y la conoce
+todo el programa.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hay que escribir siempre en una constante y casi nunca en una variable?" },
+    { herramienta = "rayos_x", texto = "En el plan del Jefe hay otra constante, `CASILLEROS`. Compárala con la línea 1.", lineas = [1] },
+    { herramienta = "chuleta", texto = "Con decimales sería así: `const PESO: f64 = 2.5;`. Los dos puntos van pegados al nombre." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Alarmas permitidas: 2
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "tipo"
+ancho = 6
+aceptadas = [
+    { texto = ": u32", nota = "`u32` es un entero sin signo: justo lo que hace falta para contar alarmas." },
+    { texto = ": i32", nota = "También vale. `i32` admite números negativos, y nadie espera menos dos alarmas: `u32` lo dice mejor." },
+    { texto = ": u8", nota = "También vale: un `u8` guarda de 0 a 255. En la próxima parada verás cuándo se queda corto." },
+    { texto = ": u64", nota = "También vale, aunque guarda sitio para números mucho más grandes." },
+    { texto = ": i64", nota = "También vale, aunque guarda sitio para números mucho más grandes, y para negativos." },
+    { texto = ": usize", nota = "También vale. `usize` se suele dejar para contar posiciones." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "u32"
+malentendido = "simbolos-que-molestan"
+feedback = "El tipo es bueno. Falta lo que lo separa del nombre: dos puntos."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 1 }, { codigo = "E0425", linea = 4 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "= u32"
+malentendido = "la-constante-deduce-el-tipo"
+feedback = "El `=` guarda un valor, y `u32` no es un valor: es el tipo. Se escribe detrás de dos puntos."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 1 }, { codigo = "E0423", linea = 1 }]
+
+[[hueco.huecos.incorrectas]]
+texto = ": f64"
+malentendido = "el-tipo-se-escribe-siempre"
+feedback = "La forma es la buena. Pero `f64` es para números con decimales, y ese 2 no los lleva."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 1 }]

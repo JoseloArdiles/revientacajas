@@ -2,7 +2,13 @@
 // `e2e/prologo.spec.ts`.
 import { expect, test } from '@playwright/test';
 import { angulos, caminoCorto, DE_CIFRAS, dientes, polar } from '../../src/lib/cerradura/dial.ts';
-import { conHuecos, enOrden } from '../../src/lib/cerradura/huecos.ts';
+import {
+	alEmpezar,
+	conHuecos,
+	conZonas,
+	enOrden,
+	lineaDeFicha
+} from '../../src/lib/cerradura/huecos.ts';
 import { montar, mover, textoDe } from '../../src/lib/cerradura/orden.ts';
 import { relato, type LoQueHaPasado } from '../../src/lib/cerradura/relato.ts';
 import { pasosDe } from '../../src/lib/escena/escena.ts';
@@ -12,6 +18,7 @@ import type {
 	Ficha,
 	Veredicto,
 	VistaCaja,
+	VistaCuerpo,
 	VistaPartida
 } from '../../src/lib/nucleo/generado/nucleo.js';
 import { cajaDeLaRuta, dondeSeguir, rutaDeRueda, rutaDelResumen } from '../../src/lib/rutas.ts';
@@ -92,6 +99,20 @@ test('los huecos van delante de su ficha, también al final', () => {
 	const huecos = [0, codigo.length].map((antes_de) => ({ antes_de, ancho: 4 }));
 	expect(conHuecos(codigo, huecos)).toBe('@@h0@@let x;@@h1@@');
 	expect(enOrden(huecos, { h1: 'dos' })).toEqual(['', 'dos']);
+});
+
+test('las zonas que se cambian traen ya lo que hay escrito', () => {
+	const codigo = fichas('fn main() {\n    let x;\n}');
+	const desde = codigo.findIndex((f) => f.texto === 'let');
+	const zonas = [{ desde, hasta: desde + 3, texto: 'let x' }];
+	expect(conZonas(codigo, zonas, true)).toBe('fn main() {\n    @@h0@@;\n}');
+	// Con el reto resuelto solo se marca por dónde iba.
+	expect(conZonas(codigo, zonas, false)).toBe('fn main() {\n    @@h0:let x@@;\n}');
+	expect(lineaDeFicha(codigo, desde)).toBe(2);
+	expect(lineaDeFicha(codigo, 0)).toBe(1);
+	const cuerpo = { tipo: 'Arreglar', zonas, arreglos: [], errores: [] } as unknown as VistaCuerpo;
+	expect(alEmpezar(cuerpo)).toEqual({ h0: 'let x' });
+	expect(alEmpezar({ tipo: 'Hueco' } as VistaCuerpo)).toEqual({});
 });
 
 test.describe('las marcas de los textos', () => {

@@ -1,0 +1,35 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.6"
+tipo = "traza"
+titulo = "El cuaderno de cuentas"
+nivel = "N2"
+conceptos = ["C01.3", "C01.4", "C01.6"]
+estado = "borrador"
+enunciado = "El encargado hace tres cuentas seguidas. ¿Cuánto valen `dinero` y `precio` después de cada línea?"
+codigo = '''
+fn main() {
+    let mut dinero = 60;
+    let precio = 40;
+    dinero = dinero - precio;
+    let dinero = dinero * 3;
+    let precio = precio + 5;
+    println!("{dinero} {precio}");
+}
+'''
+libro = "3.1"
+explicacion = """
+Cada línea hace una sola cosa. La 4 cambia el casillero `dinero`, que tiene tapa: 60 - 40 son 20. La 5 y la 6
+llevan `let`, así que crean casilleros **nuevos** con la misma etiqueta: 20 * 3 son 60 y 40 + 5 son 45. En cada
+cuenta se usa el valor que hay en ese momento, no el del principio.
+"""
+guion = "G01-el-cuaderno-de-cuentas"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada línea hace una sola cosa: o crea un casillero, o cambia lo que hay en uno." },
+    { herramienta = "rayos_x", texto = "La cuenta de la línea 5 parte de lo que dejó la 4, no de lo que había en la 2.", lineas = [4, 5] },
+    { herramienta = "chuleta", texto = "Con `let a = 2;` y luego `let a = a + 1;`, la columna de `a` dice 2 y después 3." },
+]
+
+[traza]
+columnas = ["dinero", "precio"]
+lineas = [2, 3, 4, 5, 6]
+vocabulario = "valores"

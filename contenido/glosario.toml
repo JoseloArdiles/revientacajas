@@ -51,6 +51,60 @@ libro = "1.2"
 distrito = "00-estacion-del-norte"
 
 [[termino]]
+id = "variable"
+termino = "variable"
+original = "variable"
+metafora = "un casillero con etiqueta"
+definicion = "Un nombre que guarda un valor. Se crea con `let`."
+libro = "3.1"
+distrito = "01-barrio-de-los-casilleros"
+
+[[termino]]
+id = "mutable"
+termino = "mutable"
+original = "mutable"
+metafora = "un casillero con tapa"
+definicion = "Que puede cambiar. Se pide con `mut`; sin él, la variable se queda como nació."
+libro = "3.1"
+distrito = "01-barrio-de-los-casilleros"
+
+[[termino]]
+id = "sombrear"
+termino = "sombrear"
+original = "shadowing"
+metafora = "otra etiqueta igual, delante"
+definicion = "Crear con `let` otra variable con el mismo nombre. La nueva tapa a la anterior, que no cambia."
+libro = "3.1"
+distrito = "01-barrio-de-los-casilleros"
+
+[[termino]]
+id = "ambito"
+termino = "ámbito"
+original = "scope"
+metafora = "el rato que el casillero está puesto"
+definicion = "La parte del programa donde existe una variable: hasta la `}` que cierra su bloque."
+libro = "3.1"
+distrito = "01-barrio-de-los-casilleros"
+
+[[termino]]
+id = "constante"
+termino = "constante"
+original = "constant"
+metafora = "una placa grabada"
+definicion = "Un valor fijo con nombre, para todo el programa. Se crea con `const` y lleva su tipo escrito."
+libro = "3.1"
+distrito = "01-barrio-de-los-casilleros"
+
+[[termino]]
+id = "tipo"
+termino = "tipo"
+original = "type"
+metafora = "la forma del molde"
+definicion = "La clase de valor que se guarda: un número, un texto... Decide qué se puede hacer con él."
+libro = "3.2"
+distrito = "01-barrio-de-los-casilleros"
+
+[[termino]]
 id = "mover"
 termino = "mover"
 original = "move"

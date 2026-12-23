@@ -49,10 +49,13 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('una partida sigue ahí al recargar', async ({ page }) => {
+	// Con el reloj parado: «pendiente» solo dura medio segundo.
+	await page.clock.pauseAt(new Date(2026, 11, 22, 10, 1));
 	await page.getByRole('button', { name: 'Nueva partida' }).click();
 	await expect(page.getByTestId('estado')).toHaveText('pendiente');
 	await page.clock.runFor(600);
 	await expect(page.getByTestId('estado')).toHaveText('guardado');
+	await page.clock.resume();
 	const id = await page.locator('strong').innerText();
 
 	await page.reload();

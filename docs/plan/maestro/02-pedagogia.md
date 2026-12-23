@@ -800,8 +800,8 @@ para la llave como cualquier T13.
 En escritorio con el taller preparado, las cajas del distrito desde `J03` son retos T13 de código
 real; `J00` a `J02` son siempre de montaje, también en escritorio, para que nadie tenga que instalar
 Rust en el prólogo, y sin el taller preparado cualquier caja se juega con el montaje **[canon K98]**.
-El **montaje** encadena entre **3 y 6 retos normales** (ordenar, rellenar, predecir la salida, completar el
-`match`) sobre **el mismo programa**: la solución de la caja de escritorio más un `main` de
+El **montaje** encadena entre **3 y 6 retos normales** (ordenar, rellenar, predecir la salida, rellenar la
+tabla de traza, arreglar, completar el `match`) sobre **el mismo programa**: la solución de la caja de escritorio más un `main` de
 demostración. La CI comprueba que cada paso, con su respuesta puesta, es exactamente ese programa.
 El montaje abre la caja y retira el pestillo igual que en escritorio; la insignia «Código real» queda
 para quien la escribe en escritorio. En las paradas 0 a 4 (`J00` a `J04`), el **último paso** pide
@@ -1237,6 +1237,23 @@ día.
   `150 1 Noche tranquila`. El validador acepta también `let mut alarmas` con `alarmas += 1` y
   comenta la diferencia con el *shadowing*.
 - **Al abrirla:** pestillo 1, la insignia «Lacre y bisagra» y el trofeo del lacre de apartados.
+
+**Cómo quedó al construirla [CO03].** Una hucha de 4 ruedas, dos cajas fuertes de 5 y `J01`: 14 ranuras
+con dos variantes cada una (28 retos) y los tres pasos de `J01` (R01.29 a R01.31). Lo que cambia
+respecto a lo escrito arriba y en el temario detallado:
+
+- **`J01`.** El montaje exige que todos los pasos lleven, resueltos, exactamente el mismo programa, y las
+  oleadas parten de uno con tres errores. Por eso el E0308 no viene de cambiarle el tipo a una variable:
+  es una constante con el número entre comillas (`const PREMIO: u32 = "50";`), que se arregla quitándolas.
+  Los tres pasos son arreglar en oleadas, la tabla de traza y teclear el `let mut` y el `+=`. Imprime lo
+  previsto: `150 1 Noche tranquila`.
+- **R01.3** pierde un casillero para caber en las 8 líneas que el temario pone de tope en los capítulos 0
+  a 2 (tenía 9). **R01.25** compara `mut` y sombra sin bloque, por lo mismo.
+- **R01.5** se escribe en vez de elegirse de una paleta: el tipo vale con cualquier entero en el que quepa el
+  número, y así `u32` no parece la única respuesta. **R01.4** enseña el valor con un `println!`. **R01.21**
+  se rehízo para que solo haya un orden que compile y dé esa salida.
+- **La escena secreta** del nombre de la ciudad no está: Reme lo explica al llegar. La insignia «Herrumbre»
+  sigue apuntada, y `cargo xtask contenido` avisa de que nadie la da todavía.
 
 #### Rueda de ejemplo: R01.2 «El casillero lacrado» (¿Compila?, N2, C01.4)
 

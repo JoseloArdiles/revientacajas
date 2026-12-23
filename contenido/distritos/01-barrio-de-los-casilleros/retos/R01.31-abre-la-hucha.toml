@@ -1,0 +1,75 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.31"
+tipo = "hueco"
+titulo = "Abre la hucha"
+nivel = "N2"
+conceptos = ["C01.4", "C01.5"]
+estado = "borrador"
+enunciado = "De memoria: crea `botin` con 100, para que pueda cambiar, y súmale `PREMIO` con la forma corta:"
+codigo = '''
+const PREMIO: u32 = 50;
+
+fn main() {
+    @@crear@@
+    let alarmas = 0;
+    @@sumar@@
+    let alarmas = alarmas + 1;
+    let mensaje = "Noche tranquila";
+    println!("{botin} {alarmas} {mensaje}");
+}
+'''
+libro = "3.1"
+explicacion = """
+`let mut botin = 100;` pide un casillero con tapa, y `botin += PREMIO;` la usa. Son las dos líneas que sostienen el
+programa: una da permiso para cambiar y la otra cambia.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La segunda línea va a cambiar lo que crea la primera. ¿Qué hay que pedir desde el principio?" },
+    { herramienta = "rayos_x", texto = "La línea 5 crea otra variable: la tuya es igual, con una palabra más.", lineas = [5] },
+    { herramienta = "chuleta", texto = "Para otra variable: `let mut velas = 9;` y después `velas -= RACION;`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+150 1 Noche tranquila
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "crear"
+ancho = 22
+aceptadas = [
+    { texto = "let mut botin = 100;" },
+    { texto = "let mut botin: u32 = 100;", nota = "Con el tipo escrito también vale. Rust lo habría deducido solo." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "let botin = 100;"
+malentendido = "cambiar-sin-mut"
+feedback = "Falta la tapa: sin `mut`, la línea 6 no puede sumar nada."
+
+[[hueco.huecos.incorrectas]]
+texto = "let mut botin = 100"
+malentendido = "llaves-sin-pareja"
+feedback = "Solo falta el `;` del final, que separa esta instrucción de la siguiente."
+
+[[hueco.huecos]]
+id = "sumar"
+ancho = 18
+aceptadas = [
+    { texto = "botin += PREMIO;" },
+    { texto = "botin = botin + PREMIO;", nota = "Es lo mismo escrito entero. `+=` ahorra repetir el nombre." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "botin = PREMIO;"
+malentendido = "el-compuesto-sustituye"
+feedback = "Así `botin` se queda en 50: guarda el premio, pero pierde los 100 que había."
+
+[[hueco.huecos.incorrectas]]
+texto = "botin =+ PREMIO;"
+malentendido = "el-compuesto-al-reves"
+feedback = "Los símbolos son esos, en el otro orden: primero el de la cuenta."

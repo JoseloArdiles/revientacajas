@@ -1,0 +1,60 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.19"
+tipo = "arreglar"
+titulo = "Una tapa o dos"
+nivel = "N3"
+conceptos = ["C01.4", "C01.5"]
+estado = "borrador"
+enunciado = "El Escribano no deja compilar. Pon la tapa solo donde haga falta:"
+codigo = '''
+fn main() {
+    @@total:let@@ total = 30;
+    @@parte:let@@ parte = total / 3;
+    total -= parte;
+    println!("Quedan {total}, tu parte es {parte}");
+}
+'''
+libro = "3.1"
+explicacion = """
+La línea 4 cambia `total`, así que es quien necesita la tapa: `let mut total`. `parte` se crea, se lee y se
+imprime, pero nadie la cambia. Si también le pones `mut`, compila, y el Escribano te deja una nota: esa tapa
+sobra. Quien lea el código buscaría un cambio que no existe.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Usar una variable en una cuenta ¿la cambia? ¿Cuál de las dos recibe un valor nuevo?" },
+    { herramienta = "rayos_x", texto = "En la línea 4, mira qué nombre queda a la izquierda del `-=`.", lineas = [4] },
+    { herramienta = "chuleta", texto = "En `caja += propina;` cambia `caja`. `propina` solo se lee y puede seguir lacrada." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0384", linea = 4 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+Quedan 20, tu parte es 10
+'''
+
+[[arreglar.arreglos]]
+zonas = { total = "let mut", parte = "let" }
+recomendado = true
+nota = "Una sola tapa, en la variable que cambia. De un vistazo se sabe qué se mueve."
+
+[[arreglar.incorrectos]]
+zonas = { total = "let mut", parte = "let mut" }
+malentendido = "mut-por-si-acaso"
+feedback = "Compila, pero el Escribano deja una nota al margen: `parte` no cambia nunca, y su tapa sobra. Poner `mut` por si acaso esconde lo que cambia de verdad."
+resultado = "compila"
+avisos = ["unused_mut"]
+salida = '''
+Quedan 20, tu parte es 10
+'''
+
+[[arreglar.incorrectos]]
+zonas = { total = "let", parte = "let mut" }
+malentendido = "leer-tambien-cambia"
+feedback = "La línea 4 usa las dos, y se cruzan sin querer. `parte` solo se lee; la que recibe un valor nuevo está a la izquierda del `-=`."
+resultado = "no_compila"
+errores = [{ codigo = "E0384", linea = 4 }]
+avisos = ["unused_mut"]

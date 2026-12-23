@@ -751,6 +751,7 @@ impl Mesa<'_> {
         let Some(c) = self.e.casillero(&sitio.raiz).cloned() else {
             return Ok(());
         };
+        let mut no_entra = false;
         if sitio.lugar.camino.is_empty() && !sitio.en_hueco {
             // Antes de guardar lo nuevo hay que vaciar lo viejo: si está prestado, el Escribano no
             // llega a mirar si el casillero está lacrado. Un número no se vacía.
@@ -771,6 +772,11 @@ impl Mesa<'_> {
                     &c.id,
                     Vec::new(),
                 );
+                // El lacre no cede: se queda lo que había. Solo con lo que se copia, que no cambia nada de lo
+                // que viene detrás; a un casillero vaciado, para `rustc` esto le da un valor nuevo.
+                no_entra = c.estado == EstadoCasillero::Vivo
+                    && self.e.es_copia(&c.tipo)
+                    && !c.tipo.starts_with('&');
             }
         } else {
             if c.estado != EstadoCasillero::Vivo {
@@ -789,6 +795,18 @@ impl Mesa<'_> {
         }
         self.acceso(&sitio, Acceso::Asignar);
 
+        if no_entra {
+            let (nuevo, viejo) = (
+                self.e.escrito(&hallado.contenido),
+                self.e.escrito(&c.contenido),
+            );
+            self.cambio(
+                "",
+                format!("El valor nuevo, {nuevo}, no entra: `{variable}` sigue valiendo {viejo}."),
+            );
+            self.halo(&sitio.destino);
+            return Ok(());
+        }
         if !hallado.contado {
             let frase = match &hallado.contenido {
                 Contenido::Llave { taquilla, .. } => format!(

@@ -7,15 +7,15 @@
 	//
 	// En el documento van siempre en el mismo orden, que es el de lectura y el del tabulador: código, respuesta,
 	// mecanismo y resultado.
-	import { tick, type Snippet } from 'svelte';
+	import { tick, untrack, type Snippet } from 'svelte';
 	import CodigoLeible, { type Marca } from '#lib/codigo/CodigoLeible.svelte';
 	import type { VistaPista, VistaReto } from '#lib/nucleo/motor.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 	import Dial from './Dial.svelte';
-	import { conHuecos, idDeHueco } from './huecos.ts';
+	import { alEmpezar, conHuecos, conZonas, idDeHueco } from './huecos.ts';
 	import { textoDe } from './orden.ts';
 	import Reto from './Reto.svelte';
-	import type { Borrador, Resuelto } from './tipos.ts';
+	import { loQuePasa, type Borrador, type Resuelto } from './tipos.ts';
 
 	interface Props {
 		reto: VistaReto;
@@ -51,24 +51,31 @@
 
 	let lineas = $state<number[]>([]);
 	/** Lo puesto en los huecos del código, si los tiene. */
-	let valores = $state.raw<Record<string, string>>({});
+	let valores = $state.raw(untrack(() => alEmpezar(reto.cuerpo)));
 	let huecoActivo = $state<string>();
 	let respuesta = $state<Reto>();
 	let enunciado = $state<HTMLElement>();
 	let zona = $state<HTMLElement>();
 
 	const conHueco = $derived(reto.cuerpo.tipo === 'Hueco' ? reto.cuerpo : undefined);
-	const codigo = $derived(
-		conHueco ? conHuecos(reto.fichas, conHueco.huecos) : textoDe(reto.fichas)
-	);
+	const conZona = $derived(reto.cuerpo.tipo === 'Arreglar' ? reto.cuerpo : undefined);
+	const codigo = $derived.by(() => {
+		if (conHueco) return conHuecos(reto.fichas, conHueco.huecos);
+		if (conZona) return conZonas(reto.fichas, conZona.zonas, conZona.modo === 'Escribir');
+		return textoDe(reto.fichas);
+	});
 	const huecos = $derived({
 		anchos: Object.fromEntries(conHueco?.huecos.map((h, i) => [idDeHueco(i), h.ancho]) ?? []),
 		conFichas: conHueco?.modo === 'Elegir',
 		resueltos:
 			resuelto &&
 			Object.fromEntries(
-				resuelto.explicacion.partes.map((p, i) => [idDeHueco(i), p.estado.startsWith('Bien')])
+				resuelto.explicacion.partes.flatMap((p, i) =>
+					// De una respuesta que no se conoce no se dice que esté mal.
+					p.estado === 'Desconocida' ? [] : [[idDeHueco(i), p.estado.startsWith('Bien')]]
+				)
 			),
+		nombre: conZona && 'Zona',
 		alEntrar: (id: string) => (huecoActivo = id)
 	});
 	const alto = $derived(codigo.split('\n').length > LINEAS_QUE_CABEN);
@@ -97,7 +104,8 @@
 
 	/** Una marca por línea: primero dónde está el problema, después lo que se señaló. */
 	function lasDelResultado({ explicacion }: Resuelto): Marca[] {
-		const { dictamen, soluciones } = explicacion;
+		const { soluciones } = explicacion;
+		const dictamen = loQuePasa(reto.cuerpo, explicacion);
 		const todas: Marca[] = [];
 		if (dictamen?.tipo === 'NoCompila') {
 			for (const { linea } of dictamen.errores) {
@@ -132,14 +140,17 @@
 	/** Falta algo por contestar: se va adonde hace falta. */
 	export async function enfocarLoQueFalta() {
 		await tick();
-		const vacio = [...(zona?.querySelectorAll<HTMLInputElement>('.codigo .hueco') ?? [])].find(
-			(hueco) => !hueco.value.trim()
-		);
+		const campos = [
+			...(zona?.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
+				'.codigo .hueco, .respuesta td :is(input, select)'
+			) ?? [])
+		];
+		const vacio = campos.find(({ value }) => !value.trim()) ?? campos[0];
 		const donde = borrador.pideLineas ? '.codigo [type="radio"], .codigo [type="checkbox"]' : '';
 		const campo =
 			vacio ||
 			(donde && zona?.querySelector<HTMLElement>(donde)) ||
-			zona?.querySelector<HTMLElement>('.respuesta :is(input, textarea, .mesa button)');
+			zona?.querySelector<HTMLElement>('.respuesta :is(input, textarea, [contenteditable="true"], .mesa button)');
 		campo?.focus();
 	}
 </script>
@@ -165,6 +176,7 @@
 					cuerpo={reto.cuerpo}
 					{resuelto}
 					{lineas}
+					fichas={reto.fichas}
 					huecos={{
 						valores,
 						activo: huecoActivo,

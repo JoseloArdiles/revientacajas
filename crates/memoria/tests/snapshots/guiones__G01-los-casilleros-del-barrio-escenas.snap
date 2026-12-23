@@ -1,0 +1,76 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `botin` (i32) guarda 10 en la bandeja.
+   bandeja b1 de main
+     c3 mut botin: i32, vivo, valor 10
+── Paso 3 · línea 3
+   Línea 3: `copia` recibe una fotocopia de `botin`: las dos valen.
+   bandeja b1 de main
+     c3 mut botin: i32, vivo, valor 10
+     c4 copia: i32, vivo, valor 10
+── Paso 4 · línea 4
+   Línea 4: Se lee `botin`: vale 10. `botin` pasa a valer 15.
+   bandeja b1 de main
+     c3 mut botin: i32, vivo, valor 15
+     c4 copia: i32, vivo, valor 10
+── Paso 5 · línea 5
+   Línea 5: `codigo` (i32) guarda 7 en la bandeja.
+   bandeja b1 de main
+     c3 mut botin: i32, vivo, valor 15
+     c4 copia: i32, vivo, valor 10
+     c5 codigo: i32, vivo, valor 7
+── Paso 6 · línea 6
+   Línea 6: Se lee `codigo`: vale 7. `codigo` (i32) guarda 14 en la bandeja.
+   bandeja b1 de main
+     c3 mut botin: i32, vivo, valor 15
+     c4 copia: i32, vivo, valor 10
+     c5 codigo: i32 (tapado), vivo, valor 7
+     c6 codigo: i32, vivo, valor 14
+── Paso 7 · línea 7
+   Línea 7: Se abre un bloque dentro de la bandeja.
+   bandeja b1 de main
+     c3 mut botin: i32, vivo, valor 15
+     c4 copia: i32, vivo, valor 10
+     c5 codigo: i32 (tapado), vivo, valor 7
+     c6 codigo: i32, vivo, valor 14
+     bloque a7 (línea 7)
+── Paso 8 · línea 8
+   Línea 8: `codigo` (i32) guarda 99 en la bandeja.
+   bandeja b1 de main
+     c3 mut botin: i32, vivo, valor 15
+     c4 copia: i32, vivo, valor 10
+     c5 codigo: i32 (tapado), vivo, valor 7
+     c6 codigo: i32 (tapado), vivo, valor 14
+     bloque a7 (línea 7)
+     c8 codigo: i32, vivo, valor 99
+── Paso 9 · línea 9
+   Línea 9: Se lee `codigo`: vale 99.
+   bandeja b1 de main
+     c3 mut botin: i32, vivo, valor 15
+     c4 copia: i32, vivo, valor 10
+     c5 codigo: i32 (tapado), vivo, valor 7
+     c6 codigo: i32 (tapado), vivo, valor 14
+     bloque a7 (línea 7)
+     c8 codigo: i32, vivo, valor 99
+── Paso 10 · línea 10
+   Línea 10: Se cierra el bloque.
+   bandeja b1 de main
+     c3 mut botin: i32, vivo, valor 15
+     c4 copia: i32, vivo, valor 10
+     c5 codigo: i32 (tapado), vivo, valor 7
+     c6 codigo: i32, vivo, valor 14
+── Paso 11 · línea 11
+   Línea 11: Se lee `botin`: vale 15. Se lee `copia`: vale 10. Se lee `codigo`: vale 14.
+   bandeja b1 de main
+     c3 mut botin: i32, vivo, valor 15
+     c4 copia: i32, vivo, valor 10
+     c5 codigo: i32 (tapado), vivo, valor 7
+     c6 codigo: i32, vivo, valor 14
+── Paso 12 · línea 12
+   Línea 12: Termina `main`: su bandeja se retira del mostrador.

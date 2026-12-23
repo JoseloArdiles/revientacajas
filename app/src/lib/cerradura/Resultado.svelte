@@ -21,6 +21,7 @@
 	import FichaEscribano from './FichaEscribano.svelte';
 	import type { Relato } from './relato.ts';
 	import SalidaTerminal from './SalidaTerminal.svelte';
+	import { loQuePasa } from './tipos.ts';
 
 	interface Props {
 		reto: VistaReto;
@@ -48,10 +49,16 @@
 	}: Props = $props();
 
 	const bien = $derived(relato.tono === 'bien');
-	const dictamen = $derived(explicacion.dictamen);
+	const dictamen = $derived(loQuePasa(reto.cuerpo, explicacion));
 	const comparada = $derived(explicacion.diferencias.length > 0);
 	/** Se ha escrito la salida: se compara línea a línea en vez de repetirla. */
 	const solucion = $derived(explicacion.soluciones[0]);
+	/** Un error se arregla de varias maneras, y un programa se escribe de muchas: las demás que valen. */
+	const otras = $derived(
+		reto.cuerpo.tipo === 'Arreglar' || reto.cuerpo.tipo === 'Escribir'
+			? explicacion.soluciones.slice(1)
+			: []
+	);
 
 	/** Lo que se le dice a quien ha fallado sobre lo que eligió. Dos partes pueden decir lo mismo. */
 	const tentaba = $derived.by(() => {
@@ -60,6 +67,10 @@
 		const dicen = partes.flatMap((p) => (p?.comentario && p.estado !== 'Bien' ? [p.comentario] : []));
 		return [...new Set(dicen)];
 	});
+	/** Lo que se escribe no es una opción que tentara. */
+	const escrita = $derived(
+		respuesta?.tipo === 'Casillas' || respuesta?.tipo === 'Zonas' || respuesta?.tipo === 'Programa'
+	);
 	/** Al acertar, una respuesta válida pero mejorable lleva su nota. */
 	const notas = $derived(
 		bien
@@ -78,6 +89,16 @@
 	);
 	const refuerzo = $derived(eventos.find((e) => e.tipo === 'RefuerzoOfrecido'));
 	const tanteo = $derived(eventos.some((e) => e.tipo === 'TanteoDetectado'));
+
+	let vistas = false;
+	/** Mirar las demás maneras cuenta para una insignia. */
+	function verOtras() {
+		if (vistas || !juego.vista) return;
+		vistas = true;
+		void juego
+			.jugar({ tipo: 'RegistrarLectura', lectura: { tipo: 'OtrosArreglos', reto: reto.id } })
+			.catch(console.error);
+	}
 
 	const ICONO = { bien: 'exito', mal: 'error', neutro: 'info' } as const;
 
@@ -121,8 +142,20 @@
 
 	{#each notas as nota (nota)}<p><Texto texto={nota} /></p>{/each}
 
+	{#if otras.length > 0}
+		<details ontoggle={(e) => e.currentTarget.open && verOtras()}>
+			<summary>{reto.cuerpo.tipo === 'Arreglar' ? 'Otros arreglos que valen' : 'Otras formas de escribirlo'}</summary>
+			{#each otras as { respuesta: otra, comentario }, i (i)}
+				<div class="otra">
+					<EnPalabras cuerpo={reto.cuerpo} respuesta={otra} />
+					{#if comentario}<p><Texto texto={comentario} /></p>{/if}
+				</div>
+			{/each}
+		</details>
+	{/if}
+
 	{#if tentaba.length > 0}
-		<h3>Por qué tentaba tu opción</h3>
+		<h3>{escrita ? 'Sobre tu respuesta' : 'Por qué tentaba tu opción'}</h3>
 		{#each tentaba as comentario (comentario)}<p><Texto texto={comentario} /></p>{/each}
 	{/if}
 
@@ -133,6 +166,7 @@
 				ficha={ficha(error.codigo)}
 				acertado={bien && reto.cuerpo.tipo === 'Compila'}
 				desplegado={desplegado && i === 0}
+				todavia={reto.cuerpo.tipo === 'Arreglar' && !!respuesta}
 			/>
 		{/each}
 	{:else if dictamen?.tipo === 'Panico'}
@@ -141,6 +175,9 @@
 			texto={`Compiló, pero se detuvo en la línea ${dictamen.linea}: \`${dictamen.mensaje}\`.`}
 			pequeno
 		/>
+	{:else if dictamen?.tipo === 'Compila' && reto.cuerpo.tipo === 'Arreglar'}
+		<p>Con ese cambio compila, pero imprime otra cosa:</p>
+		<SalidaTerminal salida={{ texto: dictamen.salida }} />
 	{:else if dictamen?.tipo === 'NoTermina'}
 		<p>El programa compila, pero no termina nunca.</p>
 	{/if}
@@ -216,6 +253,21 @@
 	.refuerzo {
 		display: grid;
 		gap: var(--esp-3);
+	}
+	details {
+		margin-top: var(--esp-3);
+	}
+	summary {
+		min-height: var(--zona-pulsable);
+		padding: var(--esp-2) 0;
+		color: var(--laton);
+		font-weight: 600;
+		cursor: pointer;
+	}
+	.otra + .otra {
+		margin-top: var(--esp-3);
+		padding-top: var(--esp-3);
+		border-top: 1px solid var(--borde);
 	}
 	.botones {
 		display: flex;

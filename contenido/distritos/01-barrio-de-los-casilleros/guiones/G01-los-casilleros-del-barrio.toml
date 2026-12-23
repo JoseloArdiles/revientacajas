@@ -1,0 +1,87 @@
+# Guion G01-los-casilleros-del-barrio: la lámina L01 (plan maestro 2.7.1), la del plan del Jefe.
+#
+# En un solo programa: el casillero lacrado y el de la tapa, la fotocopia, el cambio y el casillero nuevo
+# con la misma etiqueta. El error E0384 tiene su propio guion, G01-el-casillero-lacrado.
+id = "G01-los-casilleros-del-barrio"
+titulo = "Los casilleros del barrio"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut botin = 10;
+    let copia = botin;
+    botin = botin + 5;
+    let codigo = 7;
+    let codigo = codigo * 2;
+    {
+        let codigo = 99;
+        println!("Dentro: {codigo}");
+    }
+    println!("{botin} {copia} {codigo}");
+}
+'''
+resultado = { tipo = "compila", salida = "Dentro: 99\n15 10 14\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`: su bandeja llega vacía al mostrador."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "botin", mutable = true, valor = { entero = 10 } }]
+narracion = "Un casillero con la etiqueta `botin` y un 10 dentro. Lleva `mut`, así que tiene tapa: se puede cambiar."
+
+[[paso]]
+linea = 3
+ops = [{ op = "copiar", de = "botin", a = "copia" }]
+narracion = "Una fotocopia del 10 entra en otro casillero, `copia`. Este no lleva `mut`: queda lacrado."
+
+[[paso]]
+linea = 4
+ops = [{ op = "usar", variable = "botin" }, { op = "asignar", variable = "botin", valor = { entero = 15 } }]
+narracion = "Primero se calcula 10 + 5. Después se abre la tapa de `botin` y el 15 ocupa el sitio del 10. `copia` ni se entera."
+
+[[paso]]
+linea = 5
+ops = [{ op = "declarar", variable = "codigo", valor = { entero = 7 } }]
+narracion = "Otro casillero lacrado: `codigo`, con un 7."
+
+[[paso]]
+linea = 6
+ops = [{ op = "usar", variable = "codigo" }, { op = "declarar", variable = "codigo", valor = { entero = 14 } }]
+narracion = "Otro `let` con la misma etiqueta: un casillero nuevo, con un 14, delante del anterior. El 7 sigue detrás, sin tocar."
+
+[[paso]]
+linea = 7
+ops = [{ op = "abrir_ambito" }]
+narracion = "Una `{` abre un bloque: un sitio aparte dentro de la misma bandeja."
+
+[[paso]]
+linea = 8
+ops = [{ op = "declarar", variable = "codigo", valor = { entero = 99 } }]
+narracion = "Dentro del bloque, un tercer casillero `codigo`, con un 99. Mientras el bloque esté abierto, es el que se ve."
+
+[[paso]]
+linea = 9
+ops = [{ op = "usar", variable = "codigo" }, { op = "imprimir", texto = "Dentro: 99" }]
+narracion = "Se imprime el `codigo` que está delante: 99."
+
+[[paso]]
+linea = 10
+ops = [{ op = "cerrar_ambito" }]
+narracion = "La `}` cierra el bloque y se lleva lo que se creó dentro. Vuelve a verse el `codigo` de fuera."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "usar", variable = "botin" },
+    { op = "usar", variable = "copia" },
+    { op = "usar", variable = "codigo" },
+    { op = "imprimir", texto = "15 10 14" },
+]
+narracion = "`botin` cambió a 15, `copia` se quedó en 10 y `codigo` vuelve a ser 14."
+
+[[paso]]
+linea = 12
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Termina `main` y se retira la bandeja con todos sus casilleros."

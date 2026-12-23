@@ -3,11 +3,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { Jugador } from './jugador.ts';
-
-/** Cómo se juega: todo bien, o fallando la primera vez que sale cada reto. */
-type Como = 'bien' | 'fallando';
-
-const PAGINAS_DEL_PLAN = 9;
+import { abrirCaja, descansar, leerElPlan, quieta, seExplica } from './recorrido.ts';
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -15,12 +11,6 @@ test.beforeEach(async ({ page }) => {
 		throw e;
 	});
 });
-
-/**
- * Jugando seguido se guarda cada medio segundo (ver `guardado.ts`), y las pruebas van más deprisa que nadie:
- * antes de salir de la página hay que darle ese tiempo.
- */
-const descansar = (page: Page) => page.waitForTimeout(700);
 
 /** De la portada al principio de la primera escena. */
 async function empezar(page: Page, alias = 'Rosa') {
@@ -39,58 +29,6 @@ async function irALaTaquilla(page: Page) {
 	await expect(page.getByRole('spinbutton').first()).toBeVisible();
 }
 
-/** Tras cada respuesta sale el resultado con su explicación. Falle o acierte: de eso depende que se aprenda. */
-async function seExplica(page: Page): Promise<string> {
-	const porque = page.getByRole('heading', { name: 'Dígame por qué' });
-	const titulo = page.locator('#titulo-resultado');
-	await expect(porque.or(titulo)).toBeVisible();
-	if (await porque.isVisible()) await page.locator('.razones button').first().click();
-	await expect(titulo).toBeVisible();
-	const explicacion = page.locator('section.resultado h3', { hasText: /^Por qué$/ }).locator('+ *');
-	await expect(explicacion).toHaveText(/\S.{15,}/s);
-	return (await titulo.innerText()).trim();
-}
-
-/** Lee el plan del Jefe entero, con sus preguntas. */
-async function leerElPlan(jugador: Jugador, como: Como) {
-	const { page } = jugador;
-	let preguntas = 0;
-	for (let pagina = 1; pagina <= PAGINAS_DEL_PLAN; pagina++) {
-		await expect(page.getByText(`Página ${pagina} de ${PAGINAS_DEL_PLAN}`)).toBeVisible();
-		if (await page.locator('#titulo-reto').isVisible()) {
-			await jugador.contestar(como === 'bien');
-			await seExplica(page);
-			preguntas++;
-		}
-		if (pagina < PAGINAS_DEL_PLAN) await page.getByRole('button', { name: 'Siguiente' }).click();
-	}
-	expect(preguntas).toBe(4);
-	await page.getByRole('link', { name: 'Empezar la primera caja' }).click();
-}
-
-/** Juega una caja de ruedas hasta su resumen. Devuelve los retos que han salido. */
-async function abrirCaja(jugador: Jugador, caja: string, como: Como): Promise<Set<string>> {
-	const { page } = jugador;
-	await page.waitForURL(`**/caja/${caja}/rueda/**`);
-	const vistos = new Set<string>();
-	const manivela = jugador.boton('Girar la manivela');
-	for (let i = 0; i < 20; i++) {
-		const titulo = await page.locator('#titulo-reto').innerText();
-		const bien = como === 'bien' || vistos.has(titulo);
-		await jugador.contestar(bien);
-		vistos.add(titulo);
-		const resultado = await seExplica(page);
-		if (bien) expect(resultado).toMatch(/^La rueda encaja/);
-		else expect(resultado).not.toMatch(/^La rueda encaja/);
-		if (await manivela.isVisible()) break;
-		await jugador.boton(/^(Siguiente rueda|Volver a intentarlo)$/).click();
-	}
-	await manivela.click();
-	await page.waitForURL(`**/caja/${caja}/resumen`);
-	await expect(page.getByRole('heading', { level: 1, name: 'Caja abierta' })).toBeVisible();
-	return vistos;
-}
-
 for (const como of ['bien', 'fallando'] as const) {
 	const nombre = como === 'bien' ? 'con todo bien' : 'fallando cada reto una vez';
 	test(`el prólogo de principio a fin, ${nombre}`, async ({ page, browserName }) => {
@@ -100,7 +38,7 @@ for (const como of ['bien', 'fallando'] as const) {
 
 		await empezar(page);
 		await jugador.verEscena('Llegas tarde');
-		await leerElPlan(jugador, como);
+		await leerElPlan(jugador, como, 9, 4);
 
 		await jugador.abrirTaquilla();
 		await page.waitForURL('**/caja/taquilla/resumen');
@@ -120,7 +58,7 @@ for (const como of ['bien', 'fallando'] as const) {
 		if (como === 'bien') expect(retos.size).toBe(11);
 		else expect(retos.size).toBeGreaterThan(11);
 
-		await expect(page.getByText('Estación del Norte, terminada.')).toBeVisible();
+		await expect(page.getByText('Estación del Norte: parada terminada.')).toBeVisible();
 		await jugador.boton('Volver al plano').click();
 		await jugador.verEscena('El carné de la banda');
 		await page.waitForURL('**/plano');
@@ -251,6 +189,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
 			const jugador = new Jugador(page);
 			const problemas: string[] = [];
 			const mirar = async (pantalla: string) => {
+				await quieta(page);
 				const { violations } = await new AxeBuilder({ page })
 					.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
 					.analyze();

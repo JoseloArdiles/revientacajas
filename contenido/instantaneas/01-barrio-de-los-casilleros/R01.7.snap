@@ -1,0 +1,50 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R01.7. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.7-la-caja-sin-nada-dentro.toml
+---
+{
+  "reto": "R01.7",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0381",
+          "mensaje": "used binding `botin` isn't initialized",
+          "linea": 3,
+          "columna": 22,
+          "texto": "error[E0381]: used binding `botin` isn't initialized\n --> src/main.rs:3:22\n  |\n2 |     let botin: u32;\n  |         ----- binding declared here but left uninitialized\n3 |     println!(\"Llevo {botin} monedas\");\n  |                      ^^^^^ `botin` used here but it isn't initialized\n  |\nhelp: consider assigning a value\n  |\n2 |     let botin: u32 = 42;\n  |                    ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`botin` used here but it isn't initialized",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding declared here but left uninitialized",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider assigning a value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "Son las 3\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

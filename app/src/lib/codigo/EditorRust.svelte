@@ -27,6 +27,8 @@
 		atajosOriginales?: boolean;
 		oncambio?: (texto: string, zonas: Record<string, string>) => void;
 		oncompilar?: () => void;
+		/** Qué hace Ctrl + Intro, para decirlo. */
+		alCompilar?: string;
 	}
 
 	let {
@@ -36,7 +38,8 @@
 		barra = true,
 		atajosOriginales = false,
 		oncambio,
-		oncompilar
+		oncompilar,
+		alCompilar = 'compila'
 	}: Props = $props();
 
 	// Identificador único por editor, para enlazar la ayuda con `aria-describedby`.
@@ -123,8 +126,7 @@
 		<span>Línea {linea}, columna {columna}.</span>
 		<!-- Esta frase es la descripción accesible del editor: se lee al entrar en él. -->
 		<span id={idAyuda}
-			>Escape y después Tab salen del editor.{#if oncompilar}
-				Ctrl + Intro compila.{/if}</span
+			>Escape y después Tab salen del editor.{oncompilar ? ` Ctrl + Intro ${alCompilar}.` : ''}</span
 		>
 	</p>
 	<p class="aviso" role="status">{aviso}</p>

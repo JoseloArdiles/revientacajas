@@ -1,0 +1,61 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.18"
+tipo = "compila"
+titulo = "Fuera de la función"
+nivel = "N2"
+conceptos = ["C01.8", "C01.1"]
+estado = "borrador"
+enunciado = "La tarifa no cambia nunca, así que alguien la ha puesto arriba del todo. ¿Compila?"
+codigo = '''
+let tarifa = 3;
+
+fn main() {
+    println!("Cada apartado cuesta {tarifa}");
+}
+'''
+libro = "3.1"
+explicacion = """
+Que una variable no cambie no la convierte en una constante. `let` crea un casillero en la bandeja de una función,
+y fuera de `main` no hay bandeja. Lo que sí puede ir ahí es una [[constante]]: `const TARIFA: u32 = 3;`, en
+mayúsculas y con su tipo escrito.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Dónde vive una variable? ¿Y qué cosas conoce el programa entero?" },
+    { herramienta = "rayos_x", texto = "La línea 1 está fuera de las llaves de `main`. ¿Qué has visto escrito ahí otras veces?", lineas = [1, 3] },
+    { herramienta = "chuleta", texto = "Encima de `fn main` se puede escribir, por ejemplo, `const PISOS: u32 = 4;`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 1 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`let` solo sirve dentro de una función"
+correcto = true
+
+[[compila.motivos]]
+texto = "Fuera de `main` no se puede escribir nada"
+malentendido = "las-constantes-van-dentro"
+feedback = "Casi: una variable no puede ir ahí, pero otras cosas sí. Una constante, por ejemplo, u otra función."
+
+[[compila.motivos]]
+texto = "A `tarifa` le falta `mut`"
+malentendido = "cambiar-sin-mut"
+feedback = "`mut` hace falta cuando la variable cambia, y `tarifa` no cambia. El problema es el sitio donde está."
+
+[[compila.salidas]]
+salida = '''
+Cada apartado cuesta 3
+'''
+malentendido = "inmutable-es-constante"
+feedback = "Se parece mucho a una constante: no cambia y está arriba. Pero la escribe `let`, y `let` solo crea variables dentro de una función."
+
+[[compila.salidas]]
+salida = '''
+Cada apartado cuesta {tarifa}
+'''
+malentendido = "las-llaves-se-imprimen"
+feedback = "Las llaves no se imprimen nunca: o sale el valor o no hay programa. Aquí no lo hay, por la línea 1."

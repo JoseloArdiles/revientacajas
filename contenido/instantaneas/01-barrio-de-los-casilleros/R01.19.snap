@@ -1,0 +1,126 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R01.19. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.19-una-tapa-o-dos.toml
+---
+{
+  "reto": "R01.19",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `total`",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `total`\n --> src/main.rs:4:5\n  |\n2 |     let total = 30;\n  |         ----- first assignment to `total`\n3 |     let parte = total / 3;\n4 |     total -= parte;\n  |     ^^^^^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n2 |     let mut total = 30;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `total`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo parte=let, total=let mut",
+      "compila": true,
+      "salida": "Quedan 20, tu parte es 10\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto parte=let mut, total=let mut",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 3,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n --> src/main.rs:3:9\n  |\n3 |     let mut parte = total / 3;\n  |         ----^^^^^\n  |         |\n  |         help: remove this `mut`\n  |\n  = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        }
+      ],
+      "salida": "Quedan 20, tu parte es 10\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecto parte=let mut, total=let",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 3,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n --> src/main.rs:3:9\n  |\n3 |     let mut parte = total / 3;\n  |         ----^^^^^\n  |         |\n  |         help: remove this `mut`\n  |\n  = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `total`",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `total`\n --> src/main.rs:4:5\n  |\n2 |     let total = 30;\n  |         ----- first assignment to `total`\n3 |     let mut parte = total / 3;\n4 |     total -= parte;\n  |     ^^^^^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n2 |     let mut total = 30;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `total`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.11"
+tipo = "hueco"
+titulo = "El cartel de los intentos"
+nivel = "N1"
+conceptos = ["C01.2", "C01.1"]
+estado = "borrador"
+enunciado = "El cartel tiene que decir `Quedan 3 intentos`. Elige lo que va dentro de `println!`:"
+codigo = '''
+fn main() {
+    let intentos = 3;
+    println!(@@texto@@);
+}
+'''
+libro = "3.1"
+explicacion = """
+`println!` recibe un texto entre comillas. Dentro, cada `{nombre}` se cambia por el valor de esa variable. Así
+el cartel sirve siempre: si mañana `intentos` vale 5, dirá 5 sin tocar la línea 3.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Hacen falta dos cosas: un texto y un sitio para el valor. ¿Qué ficha tiene las dos?" },
+    { herramienta = "rayos_x", texto = "En la línea 2 está el valor. En la 3, busca la ficha que lo pide por su nombre.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Si `calle` vale 7, `println!(\"Calle {calle}\");` imprime `Calle 7`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Quedan 3 intentos
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ['"Quedan intentos intentos"', '"Quedan {intentos} intentos"', 'intentos']
+
+[[hueco.huecos]]
+id = "texto"
+ancho = 28
+aceptadas = [{ texto = '"Quedan {intentos} intentos"' }]
+
+[[hueco.huecos.incorrectas]]
+texto = '"Quedan intentos intentos"'
+malentendido = "el-nombre-solo-ya-vale"
+feedback = "Casi: ahí está el nombre, pero sin llaves es una palabra más. En la pantalla saldría «Quedan intentos intentos»."
+resultado = "compila"
+avisos = ["unused_variables"]
+salida = '''
+Quedan intentos intentos
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "intentos"
+malentendido = "println-sin-texto"
+feedback = "Es la variable correcta, pero `println!` necesita antes un texto entre comillas donde colocarla."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 3 }]

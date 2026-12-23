@@ -1,0 +1,44 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.12"
+tipo = "senalar"
+titulo = "Quién toca el saldo"
+nivel = "N1"
+conceptos = ["C01.3", "C01.4"]
+estado = "borrador"
+enunciado = "Tres líneas nombran `saldo` después de crearlo, pero solo una lo cambia:"
+codigo = '''
+fn main() {
+    let mut saldo = 50;
+    let apunte = saldo;
+    saldo = apunte - 20;
+    println!("{apunte} {saldo}");
+}
+'''
+libro = "3.1"
+explicacion = """
+Una variable cambia cuando está **a la izquierda** del `=`. En la línea 3, `saldo` está a la derecha: se lee su
+valor y se fotocopia. En la 5 solo se imprime. La única que guarda algo nuevo en `saldo` es la 4, que lo deja
+en 30.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Dónde tiene que estar el nombre para que se guarde algo en él: a un lado o al otro del `=`?" },
+    { herramienta = "rayos_x", texto = "En las líneas 3 y 4 hay un `=`. Mira qué nombre queda a su izquierda en cada una.", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "En `hora = turno + 1;`, cambia `hora`. `turno` solo se lee." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+50 30
+'''
+
+[senalar]
+pregunta = "Toca la línea que cambia el valor de `saldo`."
+lineas = [4]
+
+[porque]
+razones = [
+    { texto = "Ahí `saldo` está a la izquierda del `=`", correcta = true },
+    { texto = "Ahí `apunte` y `saldo` quedan atados", malentendido = "asignar-ata-las-variables" },
+    { texto = "Cada vez que se usa una variable, cambia", malentendido = "leer-tambien-cambia" },
+]

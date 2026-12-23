@@ -1,0 +1,43 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `dinero` (i32) guarda 60 en la bandeja.
+   bandeja b1 de main
+     c3 mut dinero: i32, vivo, valor 60
+── Paso 3 · línea 3
+   Línea 3: `precio` (i32) guarda 40 en la bandeja.
+   bandeja b1 de main
+     c3 mut dinero: i32, vivo, valor 60
+     c4 precio: i32, vivo, valor 40
+── Paso 4 · línea 4
+   Línea 4: Se lee `dinero`: vale 60. Se lee `precio`: vale 40. `dinero` pasa a valer 20.
+   bandeja b1 de main
+     c3 mut dinero: i32, vivo, valor 20
+     c4 precio: i32, vivo, valor 40
+── Paso 5 · línea 5
+   Línea 5: Se lee `dinero`: vale 20. `dinero` (i32) guarda 60 en la bandeja.
+   bandeja b1 de main
+     c3 mut dinero: i32 (tapado), vivo, valor 20
+     c4 precio: i32, vivo, valor 40
+     c5 dinero: i32, vivo, valor 60
+── Paso 6 · línea 6
+   Línea 6: Se lee `precio`: vale 40. `precio` (i32) guarda 45 en la bandeja.
+   bandeja b1 de main
+     c3 mut dinero: i32 (tapado), vivo, valor 20
+     c4 precio: i32 (tapado), vivo, valor 40
+     c5 dinero: i32, vivo, valor 60
+     c6 precio: i32, vivo, valor 45
+── Paso 7 · línea 7
+   Línea 7: Se lee `dinero`: vale 60. Se lee `precio`: vale 45.
+   bandeja b1 de main
+     c3 mut dinero: i32 (tapado), vivo, valor 20
+     c4 precio: i32 (tapado), vivo, valor 40
+     c5 dinero: i32, vivo, valor 60
+     c6 precio: i32, vivo, valor 45
+── Paso 8 · línea 8
+   Línea 8: Termina `main`: su bandeja se retira del mostrador.

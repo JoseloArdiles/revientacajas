@@ -1,0 +1,66 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.22"
+tipo = "compila"
+titulo = "La propina se queda dentro"
+nivel = "N2"
+conceptos = ["C01.7"]
+estado = "borrador"
+enunciado = "La propina se cuenta aparte, dentro de un bloque. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let botin = 20;
+    {
+        let propina = botin / 10;
+        println!("Propina: {propina}");
+    }
+    println!("Total: {botin} y {propina}");
+}
+'''
+libro = "3.1"
+explicacion = """
+`propina` se crea dentro del bloque y desaparece en la línea 6, al cerrarse la llave. En la 7 ya no hay nadie con ese
+nombre: artículo E0425. Al revés sí funciona: desde dentro del bloque se ve `botin`, que está fuera. El rato en el que
+una variable existe es su [[ambito|ámbito]].
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Hasta dónde vive una variable que se crea entre `{` y `}`?" },
+    { herramienta = "rayos_x", texto = "Mira en qué línea nace cada variable que nombra la 7, y qué llaves la rodean.", lineas = [2, 4, 6, 7] },
+    { herramienta = "chuleta", texto = "Para usar un valor después del bloque, se crea antes de abrirlo." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 7 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`propina` ya no existe al llegar a la línea 7"
+correcto = true
+
+[[compila.motivos]]
+texto = "Dentro del bloque no se puede usar `botin`"
+malentendido = "el-bloque-no-ve-fuera"
+feedback = "Ese lado sí funciona: desde dentro se ve todo lo que hay fuera. Es al salir cuando se pierde lo de dentro."
+
+[[compila.motivos]]
+texto = "No puede haber unas llaves sueltas dentro de `main`"
+malentendido = "simbolos-que-molestan"
+feedback = "Se pueden poner donde quieras: abren un bloque aparte. Sirven justo para que algo dure solo un rato."
+
+[[compila.salidas]]
+salida = '''
+Propina: 2
+Total: 20 y 2
+'''
+malentendido = "el-bloque-no-se-cierra"
+feedback = "Las cuentas están bien. Pero la `}` de la línea 6 se lleva `propina`: en la 7 ya no queda nadie con ese nombre."
+
+[[compila.salidas]]
+salida = '''
+Propina: 2
+Total: 20 y 0
+'''
+malentendido = "sin-valor-es-cero"
+feedback = "Has visto que fuera del bloque `propina` no guarda su valor. Es que ni siquiera existe, y Rust no pone un 0 en su lugar."

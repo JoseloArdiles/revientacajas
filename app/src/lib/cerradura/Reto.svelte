@@ -10,13 +10,19 @@
 			'Hueco',
 			'Ordenar',
 			'LeerFicha',
-			'Senalar'
+			'Senalar',
+			'Arreglar',
+			'Traza',
+			'Escribir'
 		].includes(tipo);
 </script>
 
 <script lang="ts">
 	// Lo que hay que contestar, según el tipo de reto. Cada uno tiene su componente (ver `tipos.ts`).
+	import type { Ficha } from '#lib/nucleo/motor.ts';
+	import Arreglar from './Arreglar.svelte';
 	import Compila from './Compila.svelte';
+	import Escribir from './Escribir.svelte';
 	import Hueco, { type EnLosHuecos } from './Hueco.svelte';
 	import LeerFicha from './LeerFicha.svelte';
 	import OpcionMultiple from './OpcionMultiple.svelte';
@@ -24,6 +30,7 @@
 	import PredecirSalida from './PredecirSalida.svelte';
 	import Senalar from './Senalar.svelte';
 	import type { Borrador, Resuelto } from './tipos.ts';
+	import Traza from './Traza.svelte';
 
 	interface Props {
 		cuerpo: VistaCuerpo;
@@ -33,9 +40,11 @@
 		lineas: number[];
 		/** Lo que hay puesto en los huecos del código. */
 		huecos: EnLosHuecos;
+		/** El programa, separado en fichas. */
+		fichas: readonly Ficha[];
 	}
 
-	let { cuerpo, resuelto, alCambiar, lineas, huecos }: Props = $props();
+	let { cuerpo, resuelto, alCambiar, lineas, huecos, fichas }: Props = $props();
 
 	let puesto = $state<{ elegir?: (cual: number) => void }>();
 
@@ -59,6 +68,12 @@
 	<LeerFicha {cuerpo} {resuelto} {alCambiar} />
 {:else if cuerpo.tipo === 'Senalar'}
 	<Senalar {cuerpo} {resuelto} {alCambiar} {lineas} />
+{:else if cuerpo.tipo === 'Arreglar'}
+	<Arreglar bind:this={puesto} {cuerpo} {resuelto} {alCambiar} {huecos} {fichas} />
+{:else if cuerpo.tipo === 'Traza'}
+	<Traza {cuerpo} {resuelto} {alCambiar} />
+{:else if cuerpo.tipo === 'Escribir'}
+	<Escribir {cuerpo} {resuelto} {alCambiar} />
 {:else}
 	<p>Este tipo de reto todavía no tiene pantalla.</p>
 {/if}

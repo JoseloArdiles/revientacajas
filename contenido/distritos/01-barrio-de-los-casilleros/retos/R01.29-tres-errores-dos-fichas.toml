@@ -1,0 +1,89 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.29"
+tipo = "arreglar"
+titulo = "Tres errores, dos fichas"
+nivel = "N2"
+conceptos = ["C01.4", "C01.8", "C01.1"]
+estado = "borrador"
+enunciado = "Hay **tres** errores, pero el Escribano solo te enseña dos de primeras. Arréglalos todos:"
+codigo = '''
+const PREMIO: u32 = @@premio:"50"@@;
+
+fn main() {
+    @@botin:let botin@@ = 100;
+    let alarmas = 0;
+    botin += PREMIO;
+    let alarmas = alarmas + 1;
+    let mensaje = "Noche tranquila";
+    println!("{botin} {alarmas} {@@mensaje:mensage@@}");
+}
+'''
+libro = "3.1"
+explicacion = """
+El Escribano revisa **por fases**: primero que los nombres existan y que los tipos encajen; después, lo demás. Por eso
+el lacre de `botin` no aparece hasta que arreglas los otros dos. Arreglar, volver a entregar y leer lo que sale es la
+manera normal de trabajar. `let alarmas = alarmas + 1;` no era un error: es otro casillero delante.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La ficha enseña dos errores. El tercero va de algo que cambia sin permiso." },
+    { herramienta = "rayos_x", texto = "Busca un número entre comillas, un nombre mal copiado y una variable que cambia en la línea 6.", lineas = [1, 4, 6, 9] },
+    { herramienta = "chuleta", texto = "`\"8\"` es un texto y `8`, un número. `let mut velas = 8;` se puede cambiar; `let velas = 8;`, no." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 9 }, { codigo = "E0308", linea = 1 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+150 1 Noche tranquila
+'''
+
+[[arreglar.arreglos]]
+zonas = { premio = "50", botin = "let mut botin", mensaje = "mensaje" }
+recomendado = true
+nota = "Los tres: el número sin comillas, la tapa de `botin` y el nombre bien escrito."
+
+[[arreglar.incorrectos]]
+zonas = { premio = "50", botin = "let botin", mensaje = "mensaje" }
+malentendido = "cambiar-sin-mut"
+feedback = "Los dos que enseñaba la ficha ya están. Ahora sale el tercero: la línea 6 cambia `botin`, que sigue lacrado."
+resultado = "no_compila"
+errores = [{ codigo = "E0384", linea = 6 }]
+
+[[arreglar.incorrectos]]
+zonas = { premio = '"50"', botin = "let mut botin", mensaje = "mensaje" }
+malentendido = "comillas-se-imprimen"
+feedback = "Queda uno: entre comillas, `\"50\"` es un texto, y la constante pide un número `u32`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 1 }]
+
+# Arreglar de uno en uno también es una manera buena de empezar: cada arreglo a medias tiene su respuesta.
+[[arreglar.incorrectos]]
+zonas = { premio = "50", botin = "let botin", mensaje = "mensage" }
+malentendido = "el-ordenador-adivina"
+feedback = "El número ya está bien. Sigue sin existir `mensage`: compáralo, letra a letra, con el nombre de la línea 8."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 9 }]
+
+[[arreglar.incorrectos]]
+zonas = { premio = '"50"', botin = "let botin", mensaje = "mensaje" }
+malentendido = "comillas-se-imprimen"
+feedback = "El nombre ya está bien, y al arreglarlo asoma otro error. Quedan dos: las comillas del `50` y el lacre de `botin`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 1 }, { codigo = "E0384", linea = 6 }]
+
+[[arreglar.incorrectos]]
+zonas = { premio = '"50"', botin = "let mut botin", mensaje = "mensage" }
+malentendido = "el-ordenador-adivina"
+feedback = "Has visto el que la ficha todavía no enseñaba: `botin` necesita tapa. Quedan los dos que sí enseña."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 9 }, { codigo = "E0308", linea = 1 }]
+
+[[arreglar.incorrectos]]
+zonas = { premio = "50", botin = "let mut botin", mensaje = "mensage" }
+malentendido = "el-ordenador-adivina"
+feedback = "Queda uno: en la línea 9 pone `mensage`, y el casillero de la línea 8 se llama `mensaje`."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 9 }]

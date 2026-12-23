@@ -1,0 +1,58 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.15"
+tipo = "hueco"
+titulo = "Cinco más"
+nivel = "N1"
+conceptos = ["C01.5", "C01.4"]
+estado = "borrador"
+enunciado = "Suma 5 a lo que ya hay en `botin`, para que imprima `Botín: 15`:"
+codigo = '''
+fn main() {
+    let mut botin = 10;
+    botin @@signo@@ 5;
+    println!("Botín: {botin}");
+}
+'''
+libro = "3.1"
+explicacion = """
+`botin += 5;` suma 5 a lo que hay y guarda el resultado en el mismo casillero. Es la forma corta de `botin =
+botin + 5;`. El signo de la cuenta va siempre **delante** del `=`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Hacen falta dos cosas en un solo símbolo: hacer la cuenta y guardar el resultado." },
+    { herramienta = "rayos_x", texto = "En la línea 2 hay un 10 y al final tiene que haber un 15. ¿Qué ficha tiene en cuenta ese 10?", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Para restar 1 a `intentos` se escribe `intentos -= 1;`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Botín: 15
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["=", "+=", "=+"]
+
+[[hueco.huecos]]
+id = "signo"
+ancho = 2
+aceptadas = [{ texto = "+=" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "="
+malentendido = "el-compuesto-sustituye"
+feedback = "`=` a secas guarda el 5 y se olvida del 10 que había. Saldría «Botín: 5»."
+resultado = "compila"
+avisos = ["unused_assignments"]
+salida = '''
+Botín: 5
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "=+"
+malentendido = "el-compuesto-al-reves"
+feedback = "Los dos símbolos son los buenos, pero en el otro orden. Escrito así, el Escribano entiende «guarda un +5», y no admite un número con el `+` delante."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 3 }]
+avisos = ["unused_assignments"]

@@ -1,0 +1,62 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.26"
+tipo = "compila"
+titulo = "Sin tapa y otra vez"
+nivel = "N3"
+conceptos = ["C01.6", "C01.4"]
+estado = "borrador"
+enunciado = "`len()` cuenta las letras de un texto. ¿Compila? Si no, toca la línea que señala el Escribano:"
+codigo = '''
+fn main() {
+    let codigo = "abrir";
+    let codigo = codigo.len();
+    codigo = codigo + 1;
+    println!("{codigo}");
+}
+'''
+libro = "3.1"
+explicacion = """
+La línea 3 está bien: con otro `let`, `codigo` pasa de guardar un texto a guardar un número, porque es un casillero
+nuevo. La 4 no lleva `let`, así que quiere **cambiar** ese casillero, y nació lacrado: artículo E0384. Repetir el
+nombre y cambiar el valor son dos cosas distintas.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Hay dos maneras de que un nombre pase a valer otra cosa. ¿Cuál usa cada línea?" },
+    { herramienta = "rayos_x", texto = "Las líneas 3 y 4 empiezan distinto. ¿Cuál crea y cuál cambia?", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "`let paso = 1;` y `let paso = paso + 1;` compila: los dos llevan `let`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0384", linea = 4 }]
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "Se cambia `codigo`, y ese casillero no lleva `mut`"
+correcto = true
+
+[[compila.motivos]]
+texto = "`codigo` era un texto y no puede pasar a ser un número"
+malentendido = "mut-cambia-el-tipo"
+feedback = "Con `mut` no podría. Pero la línea 3 lleva `let`: es un casillero nuevo, y uno nuevo puede ser de otro tipo."
+
+[[compila.motivos]]
+texto = "Ya hay otra variable que se llama `codigo`"
+malentendido = "el-nombre-no-se-repite"
+feedback = "En muchos lenguajes sería un error. En Rust se puede repetir: el casillero nuevo se pone delante del anterior."
+
+[[compila.salidas]]
+salida = '''
+6
+'''
+malentendido = "cambiar-sin-mut"
+feedback = "Cinco letras y una más: la cuenta es esa. Pero la línea 4 cambia un casillero que nació lacrado."
+
+[[compila.salidas]]
+salida = '''
+5
+'''
+malentendido = "compila-lo-que-puede"
+feedback = "Has visto que la línea 4 no puede cambiar nada. Rust no se la salta: se para ahí."

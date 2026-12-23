@@ -1,0 +1,37 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.30"
+tipo = "traza"
+titulo = "Las cuentas del quiosco"
+nivel = "N2"
+conceptos = ["C01.3", "C01.5", "C01.6"]
+estado = "borrador"
+enunciado = "El plan ya compila. ¿Cuánto valen `botin` y `alarmas` después de cada línea?"
+codigo = '''
+const PREMIO: u32 = 50;
+
+fn main() {
+    let mut botin = 100;
+    let alarmas = 0;
+    botin += PREMIO;
+    let alarmas = alarmas + 1;
+    let mensaje = "Noche tranquila";
+    println!("{botin} {alarmas} {mensaje}");
+}
+'''
+libro = "3.1"
+explicacion = """
+`botin` es un solo casillero que cambia: 100 y después 150. `alarmas` son dos casilleros con la misma etiqueta: el
+primero guarda un 0 y el segundo, que se pone delante en la línea 7, un 1. El resultado se parece; lo que pasa por
+dentro, no.
+"""
+guion = "G01-la-hucha-del-quiosco"
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada línea cambia, como mucho, una columna. La otra repite lo de arriba." },
+    { herramienta = "rayos_x", texto = "`PREMIO` está en la línea 1. La 6 lo suma a lo que ya hay.", lineas = [1, 6] },
+    { herramienta = "chuleta", texto = "Con `let mut n = 7;` y luego `n += 2;`, la columna de `n` dice 7 y después 9." },
+]
+
+[traza]
+columnas = ["botin", "alarmas"]
+lineas = [4, 5, 6, 7]
+vocabulario = "valores"

@@ -3272,8 +3272,8 @@ para la llave como cualquier T13.
 En escritorio con el taller preparado, las cajas del distrito desde `J03` son retos T13 de código
 real; `J00` a `J02` son siempre de montaje, también en escritorio, para que nadie tenga que instalar
 Rust en el prólogo, y sin el taller preparado cualquier caja se juega con el montaje **[canon K98]**.
-El **montaje** encadena entre **3 y 6 retos normales** (ordenar, rellenar, predecir la salida, completar el
-`match`) sobre **el mismo programa**: la solución de la caja de escritorio más un `main` de
+El **montaje** encadena entre **3 y 6 retos normales** (ordenar, rellenar, predecir la salida, rellenar la
+tabla de traza, arreglar, completar el `match`) sobre **el mismo programa**: la solución de la caja de escritorio más un `main` de
 demostración. La CI comprueba que cada paso, con su respuesta puesta, es exactamente ese programa.
 El montaje abre la caja y retira el pestillo igual que en escritorio; la insignia «Código real» queda
 para quien la escribe en escritorio. En las paradas 0 a 4 (`J00` a `J04`), el **último paso** pide
@@ -3709,6 +3709,23 @@ día.
   `150 1 Noche tranquila`. El validador acepta también `let mut alarmas` con `alarmas += 1` y
   comenta la diferencia con el *shadowing*.
 - **Al abrirla:** pestillo 1, la insignia «Lacre y bisagra» y el trofeo del lacre de apartados.
+
+**Cómo quedó al construirla [CO03].** Una hucha de 4 ruedas, dos cajas fuertes de 5 y `J01`: 14 ranuras
+con dos variantes cada una (28 retos) y los tres pasos de `J01` (R01.29 a R01.31). Lo que cambia
+respecto a lo escrito arriba y en el temario detallado:
+
+- **`J01`.** El montaje exige que todos los pasos lleven, resueltos, exactamente el mismo programa, y las
+  oleadas parten de uno con tres errores. Por eso el E0308 no viene de cambiarle el tipo a una variable:
+  es una constante con el número entre comillas (`const PREMIO: u32 = "50";`), que se arregla quitándolas.
+  Los tres pasos son arreglar en oleadas, la tabla de traza y teclear el `let mut` y el `+=`. Imprime lo
+  previsto: `150 1 Noche tranquila`.
+- **R01.3** pierde un casillero para caber en las 8 líneas que el temario pone de tope en los capítulos 0
+  a 2 (tenía 9). **R01.25** compara `mut` y sombra sin bloque, por lo mismo.
+- **R01.5** se escribe en vez de elegirse de una paleta: el tipo vale con cualquier entero en el que quepa el
+  número, y así `u32` no parece la única respuesta. **R01.4** enseña el valor con un `println!`. **R01.21**
+  se rehízo para que solo haya un orden que compile y dé esa salida.
+- **La escena secreta** del nombre de la ciudad no está: Reme lo explica al llegar. La insignia «Herrumbre»
+  sigue apuntada, y `cargo xtask contenido` avisa de que nadie la da todavía.
 
 #### Rueda de ejemplo: R01.2 «El casillero lacrado» (¿Compila?, N2, C01.4)
 
@@ -18326,7 +18343,8 @@ compilar nada y sin contar para el llavero.
 #### Montaje: la caja del distrito en la web
 
 La web no compila, así que la caja del distrito se **monta**: encadena de 3 a 6 retos normales
-(`ordenar`, `hueco`, `predecir_salida`, `completar_match`) sobre **el mismo programa**, que es la
+(`ordenar`, `hueco`, `predecir_salida`, `traza`, `arreglar`, `completar_match`) sobre **el mismo
+programa** (el de `arreglar`, ya arreglado), que es la
 solución de la caja de escritorio más un `main` de demostración. Cuenta igual que la de escritorio
 (retira el pestillo si es la caja del distrito); la insignia de código real queda para quien la
 escriba. En el ejemplo, `J06` es la caja de la sala «Ventanillas de consulta» y no retira pestillo:
@@ -19148,7 +19166,7 @@ el peldaño 5 de la escalera de contribución.
 | `abrir_ambito` | Ninguno | Abre un bloque `{` dentro de la bandeja | Ninguno |
 | `cerrar_ambito` | Ninguno | Cierra el bloque más interno: vacía, **en orden inverso**, las taquillas de los casilleros que aún tienen llave | E0597 |
 | `declarar` | `variable`, `tipo`, `mutable`, `valor` (sin él, `let x;`) | Casillero nuevo; si ya hay uno con ese nombre, el viejo queda tapado | Ninguno |
-| `asignar` | `variable`, `valor` | Cambia el valor o da el primero. No cuenta como uso (6.9.4) | E0384, E0506 |
+| `asignar` | `variable`, `valor` | Cambia el valor o da el primero. No cuenta como uso (6.9.4). Con E0384, un valor de los que se copian no entra: el casillero se queda como estaba | E0384, E0506 |
 | `mover` | `de`, `a`, `mutable` (para `let mut a = b;`) | La llave pasa de `de` a `a`; `de` queda con el gancho vacío y el sello «Movido» | E0382, E0505; error de validación si el tipo es `Copy` |
 | `copiar` | `de`, `a` | Fotocopia: los dos valen | E0382; error de validación si el tipo no es `Copy` |
 | `clonar` | `de`, `a` | Taquilla nueva con el mismo contenido y llave nueva; relojito «esto cuesta» | E0382, E0502 |
@@ -22693,6 +22711,14 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 26. **Pantallas que faltan alrededor:** el expediente (P02), el estuche, los ajustes completos (P15), el
     Cuaderno (P24) y el repaso del día. El prólogo no las necesita para terminarse.
 
+**Lo que dejó abierto la parada 1 (CO03):**
+
+27. **Publicarla**, igual que el prólogo (punto 23): `publicado = false` y los retos en `borrador` hasta que
+    alguien la juegue.
+28. **La escena secreta** del nombre de la ciudad y su insignia (parada 1, «Cómo quedó al construirla»).
+29. **El golpe del día** se abre al terminar esta parada, pero todavía no tiene pantalla. La última escena
+    no lo anuncia para no prometer algo que no está: el anuncio vuelve con la pantalla.
+
 ---
 
 # 7. Hoja de ruta, calidad, riesgos y decisiones
@@ -23721,9 +23747,9 @@ interfaz solo pinta lo que el núcleo decide.
 | AP06 | Portada, «Antes de subir al tren», plano (vista Plano), ficha de distrito. **Hecho** con arte provisional. Las paradas sin contenido están apuntadas con su nombre y salen como «Sin servicio todavía»; en la dirección, las cajas van con el identificador corto | 4-7 | AP03, AP04, A207 | H1a-H1 |
 | AP07 | Planes del Jefe: árbol tipado, bloques `:::visual`, enlaces `[[glosario]]`, preguntas finales. **Hecho**, menos los enlaces al glosario, que esperan al Cuaderno (AP13) | 3-5 | XT02, VI01 | H1a |
 | AP08 | Cerradura: marco, resultado, ficha del Escribano, parte de la inspectora, carrito del Tuerto, diario de sesión (fuente también de los datos de uso, AP26) [usuario U04]. **Hecho** con arte provisional: la partida se guarda en el momento de cada jugada, y la taquilla se abre sola al acertar, sin manivela | 5-8 | AP03, NR04 | H1a-H1 |
-| AP09 | Interfaces de T01 a T05, T07, T11 y T12. **Hechas** las seis del prólogo: T01, T02, T03, T05, T11 y T12 | 8-12 | AP08, AP10 | H1a-H1 |
+| AP09 | Interfaces de T01 a T05, T07, T11 y T12. **Hechas** T01 a T05, T11 y T12, y también T06 eligiendo el arreglo (parada 1). Falta T07 | 8-12 | AP08, AP10 | H1a-H1 |
 | AP10 | `CodigoLeible` (resaltado con Lezer) con huecos y `EditorRust` (CodeMirror bajo demanda). La base viene de S4; faltan el panel de diagnósticos accesible con su anuncio al compilar (CMP-16) y las fichas táctiles de los huecos en móvil. Aquí se decide, con la portada real, si `CodigoLeible` paga los 39,4 KB de Lezer en la primera pantalla o pinta con las fichas del *lexer* de `rustc` (6.12.1) [medido en S4] | 7-11 | AP02, S4 | H0-H2 |
-| AP11 | Interfaces de T06 editable, T08, T09, T10 y T13 | 6-10 | AP09, AP10, TA03 | H2-v0.3 |
+| AP11 | Interfaces de T06 editable, T08, T09, T10 y T13. **Hechas** T06 editable (también en oleadas), T10 y T13 con red. Faltan T08, T09 y T13 con el taller | 6-10 | AP09, AP10, TA03 | H2-v0.3 |
 | AP12 | La apertura (corta y completa) con imágenes, CSS 3D y movimiento reducido | 4-6 | AP04, A303, AU02 | H1a-H1 |
 | AP13 | Expediente, estuche de insignias, llavero, Cuaderno | 6-10 | NR07, NR08 | H1-v0.3 |
 | AP14 | Ajustes completos (las 10 secciones del canon d.14), créditos, exportar e importar, errores del sistema | 3-5 | AP02, NR09 | H1 |
@@ -23745,7 +23771,7 @@ interfaz solo pinta lo que el núcleo decide.
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
 | VI01 | `Escenario.svelte`: dibujo de la disposición, transiciones, manivela, velocidad, vista de tabla, narración. La base viene de S3; faltan las cintas de tiempo en el margen del código, «Reproducir» y «Pausar», la vista de tabla, el enlace código-lámina en los dos sentidos y Ferro. Ya arreglados, tras H0: el dibujo que se salía de su recuadro al avanzar deprisa (S11) y el movimiento reducido del sistema, que ahora empieza en Reducidas, con fundidos (5.7.5) [usuario rev. 1.7] | 5-8 | ME01, S3 | H0-H1 |
-| VI02 | Láminas L00 a L02 | 4-6 | VI01, A204 | H1a-H1 |
+| VI02 | Láminas L00 a L02. **Hechas** L00 y L01, con sus guiones pequeños y arte provisional. Falta L02 | 4-6 | VI01, A204 | H1a-H1 |
 | VI03 | Láminas L03 a L10 | 10-16 | ME02, ME03 | H2 |
 | VI04 | Láminas L11 a L19 | 12-20 | ME03 | v0.3-v0.5 |
 | VI05 | Minijuegos M1 a M4 con alternativa de teclado | 12-20 | ME04 | H2-v0.5 |
@@ -23757,8 +23783,8 @@ interfaz solo pinta lo que el núcleo decide.
 |---|---|---|---|---|
 | CO01 | Guía de redacción de retos y plantillas (del temario, de la guía de autoría del motor y del canon) | 2-3 | FP3, S5 | H1a |
 | CO02 | Prólogo: escenas del andén, taquilla, 17 retos (K97 [usuario FP12]), `J00`, diálogos. **Hecho**, sin publicar hasta que lo juegues (6.15, punto 23) | 4-6 | CO01 | H1a |
-| CO03 | **Un distrito:** plan del Jefe, de 25 a 70 retos con distractores y 3 pistas, de 2 a 12 guiones, caja del distrito (web y escritorio), diálogos, glosario y artículos nuevos. **× 15 distritos** (la parada 6 cuenta como uno con dos salas) | 8-14 por distrito; **120-210** en total | CO01 y las láminas del distrito | H1-v0.5 |
-| CO04 [canon] | `errores-rustc.toml`: las **47** fichas del Escribano con su traducción. Hay 4; `cargo xtask fichas faltan` dice qué falta para los retos que hay | 6-10 | CO01 | H1-v0.5 |
+| CO03 | **Un distrito:** plan del Jefe, de 25 a 70 retos con distractores y 3 pistas, de 2 a 12 guiones, caja del distrito (web y escritorio), diálogos, glosario y artículos nuevos. **× 15 distritos** (la parada 6 cuenta como uno con dos salas). **Hecha** la parada 1, con la caja del distrito solo en la web y sin publicar hasta que la juegues (6.15, punto 27) | 8-14 por distrito; **120-210** en total | CO01 y las láminas del distrito | H1-v0.5 |
+| CO04 [canon] | `errores-rustc.toml`: las **47** fichas del Escribano con su traducción. Hay 11; `cargo xtask fichas faltan` dice qué falta para los retos que hay | 6-10 | CO01 | H1-v0.5 |
 | CO05 [canon] | Glosario: unos **120** términos | 3-5 | CO01 | Continuo |
 | CO06 [canon] | **118** insignias: texto, pista de la silueta y recompensa (las condiciones ya están en sistemas §6) | 3-5 | NR07 | H1-v0.6 |
 | CO07 | Narrativa transversal: pistas sembradas del giro, giro, epílogo, voces de Montero y del Palanca | 4-7 | FP3 | v0.3-v0.6 |

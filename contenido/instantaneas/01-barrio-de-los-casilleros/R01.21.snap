@@ -1,0 +1,4531 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R01.21. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.21-primero-se-llena.toml
+---
+{
+  "reto": "R01.21",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Hay 30\nAhora 35\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa mut botin = 30;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "invalid variable declaration",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error: invalid variable declaration\n --> src/main.rs:3:5\n  |\n3 |     mut botin = 30;\n  |     ^^^\n  |\nhelp: missing keyword\n  |\n3 |     let mut botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "missing keyword"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 3,
+          "columna": 5,
+          "texto": "warning: variable does not need to be mutable\n --> src/main.rs:3:5\n  |\n3 |     mut botin = 30;\n  |     ----^^^^^\n  |     |\n  |     help: remove this `mut`\n  |\n  = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `botin`",
+          "linea": 2,
+          "columna": 9,
+          "texto": "warning: unused variable: `botin`\n --> src/main.rs:2:9\n  |\n2 |     let botin: u32;\n  |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_botin`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←5",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `botin`",
+          "linea": 6,
+          "columna": 9,
+          "texto": "warning: unused variable: `botin`\n --> src/main.rs:6:9\n  |\n6 |     let botin = botin + 5;\n  |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_botin`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "Hay 30\nAhora 30\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←4",
+      "compila": true,
+      "salida": "Hay 35\nAhora 35\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←6,6←4",
+      "compila": true,
+      "salida": "Ahora 35\nHay 35\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←4,6←5",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `botin`",
+          "linea": 6,
+          "columna": 9,
+          "texto": "warning: unused variable: `botin`\n --> src/main.rs:6:9\n  |\n6 |     let botin = botin + 5;\n  |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_botin`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "Ahora 30\nHay 30\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←6,6←4",
+      "compila": true,
+      "salida": "Ahora 30\nHay 35\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0381",
+          "mensaje": "used binding `botin` isn't initialized on any path leading to this point",
+          "linea": 3,
+          "columna": 20,
+          "texto": "error[E0381]: used binding `botin` isn't initialized on any path leading to this point\n --> src/main.rs:3:20\n  |\n2 |     let botin: u32;\n  |         ----- binding declared here but left uninitialized\n3 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ `botin` used here but it isn't initialized on any path leading to this point\n  |\nhelp: consider assigning a value\n  |\n2 |     let botin: u32 = 42;\n  |                    ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`botin` used here but it isn't initialized on any path leading to this point",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding declared here but left uninitialized",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider assigning a value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3,5←6,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0381",
+          "mensaje": "used binding `botin` isn't initialized on any path leading to this point",
+          "linea": 3,
+          "columna": 20,
+          "texto": "error[E0381]: used binding `botin` isn't initialized on any path leading to this point\n --> src/main.rs:3:20\n  |\n2 |     let botin: u32;\n  |         ----- binding declared here but left uninitialized\n3 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ `botin` used here but it isn't initialized on any path leading to this point\n  |\nhelp: consider assigning a value\n  |\n2 |     let botin: u32 = 42;\n  |                    ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`botin` used here but it isn't initialized on any path leading to this point",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding declared here but left uninitialized",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider assigning a value"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `botin`",
+          "linea": 6,
+          "columna": 9,
+          "texto": "warning: unused variable: `botin`\n --> src/main.rs:6:9\n  |\n6 |     let botin = botin + 5;\n  |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_botin`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0381",
+          "mensaje": "used binding `botin` isn't initialized",
+          "linea": 3,
+          "columna": 20,
+          "texto": "error[E0381]: used binding `botin` isn't initialized\n --> src/main.rs:3:20\n  |\n2 |     let botin: u32;\n  |         ----- binding declared here but left uninitialized\n3 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ `botin` used here but it isn't initialized\n  |\nhelp: consider assigning a value\n  |\n2 |     let botin: u32 = 42;\n  |                    ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`botin` used here but it isn't initialized",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding declared here but left uninitialized",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider assigning a value"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `botin`",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `botin`\n --> src/main.rs:5:5\n  |\n4 |     let botin = botin + 5;\n  |         ----- first assignment to `botin`\n5 |     botin = 30;\n  |     ^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n4 |     let mut botin = botin + 5;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `botin`",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `botin` is never read",
+          "linea": 4,
+          "columna": 17,
+          "texto": "warning: value assigned to `botin` is never read\n --> src/main.rs:4:17\n  |\n4 |     let botin = botin + 5;\n  |                 ^^^^^^^^^ this value is reassigned later and never used\n5 |     botin = 30;\n  |     ---------- `botin` is overwritten here before the previous value is read\n  |\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this value is reassigned later and never used",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`botin` is overwritten here before the previous value is read",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0381",
+          "mensaje": "used binding `botin` isn't initialized",
+          "linea": 3,
+          "columna": 20,
+          "texto": "error[E0381]: used binding `botin` isn't initialized\n --> src/main.rs:3:20\n  |\n2 |     let botin: u32;\n  |         ----- binding declared here but left uninitialized\n3 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ `botin` used here but it isn't initialized\n  |\nhelp: consider assigning a value\n  |\n2 |     let botin: u32 = 42;\n  |                    ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`botin` used here but it isn't initialized",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding declared here but left uninitialized",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider assigning a value"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `botin`",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `botin`\n --> src/main.rs:6:5\n  |\n4 |     let botin = botin + 5;\n  |         ----- first assignment to `botin`\n5 |     println!(\"Ahora {botin}\");\n6 |     botin = 30;\n  |     ^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n4 |     let mut botin = botin + 5;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `botin`",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `botin` is never read",
+          "linea": 6,
+          "columna": 5,
+          "texto": "warning: value assigned to `botin` is never read\n --> src/main.rs:6:5\n  |\n6 |     botin = 30;\n  |     ^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,5←3,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0381",
+          "mensaje": "used binding `botin` isn't initialized on any path leading to this point",
+          "linea": 3,
+          "columna": 20,
+          "texto": "error[E0381]: used binding `botin` isn't initialized on any path leading to this point\n --> src/main.rs:3:20\n  |\n2 |     let botin: u32;\n  |         ----- binding declared here but left uninitialized\n3 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ `botin` used here but it isn't initialized on any path leading to this point\n  |\nhelp: consider assigning a value\n  |\n2 |     let botin: u32 = 42;\n  |                    ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`botin` used here but it isn't initialized on any path leading to this point",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding declared here but left uninitialized",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider assigning a value"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `botin`",
+          "linea": 6,
+          "columna": 9,
+          "texto": "warning: unused variable: `botin`\n --> src/main.rs:6:9\n  |\n6 |     let botin = botin + 5;\n  |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_botin`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0381",
+          "mensaje": "used binding `botin` isn't initialized",
+          "linea": 3,
+          "columna": 20,
+          "texto": "error[E0381]: used binding `botin` isn't initialized\n --> src/main.rs:3:20\n  |\n2 |     let botin: u32;\n  |         ----- binding declared here but left uninitialized\n3 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ `botin` used here but it isn't initialized\n  |\nhelp: consider assigning a value\n  |\n2 |     let botin: u32 = 42;\n  |                    ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`botin` used here but it isn't initialized",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding declared here but left uninitialized",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider assigning a value"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `botin`",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `botin`\n --> src/main.rs:6:5\n  |\n5 |     let botin = botin + 5;\n  |         ----- first assignment to `botin`\n6 |     botin = 30;\n  |     ^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n5 |     let mut botin = botin + 5;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `botin`",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "variable `botin` is assigned to, but never used",
+          "linea": 5,
+          "columna": 9,
+          "texto": "warning: variable `botin` is assigned to, but never used\n --> src/main.rs:5:9\n  |\n5 |     let botin = botin + 5;\n  |         ^^^^^\n  |\n  = note: consider using `_botin` instead\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "consider using `_botin` instead"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `botin` is never read",
+          "linea": 6,
+          "columna": 5,
+          "texto": "warning: value assigned to `botin` is never read\n --> src/main.rs:6:5\n  |\n6 |     botin = 30;\n  |     ^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0381",
+          "mensaje": "used binding `botin` isn't initialized",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0381]: used binding `botin` isn't initialized\n --> src/main.rs:3:17\n  |\n2 |     let botin: u32;\n  |         ----- binding declared here but left uninitialized\n3 |     let botin = botin + 5;\n  |                 ^^^^^ `botin` used here but it isn't initialized\n  |\nhelp: consider assigning a value\n  |\n2 |     let botin: u32 = 42;\n  |                    ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`botin` used here but it isn't initialized",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding declared here but left uninitialized",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider assigning a value"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `botin`",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `botin`\n --> src/main.rs:4:5\n  |\n3 |     let botin = botin + 5;\n  |         ----- first assignment to `botin`\n4 |     botin = 30;\n  |     ^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n3 |     let mut botin = botin + 5;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `botin`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `botin` is never read",
+          "linea": 3,
+          "columna": 17,
+          "texto": "warning: value assigned to `botin` is never read\n --> src/main.rs:3:17\n  |\n3 |     let botin = botin + 5;\n  |                 ^^^^^^^^^ this value is reassigned later and never used\n4 |     botin = 30;\n  |     ---------- `botin` is overwritten here before the previous value is read\n  |\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this value is reassigned later and never used",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`botin` is overwritten here before the previous value is read",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0381",
+          "mensaje": "used binding `botin` isn't initialized",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0381]: used binding `botin` isn't initialized\n --> src/main.rs:3:17\n  |\n2 |     let botin: u32;\n  |         ----- binding declared here but left uninitialized\n3 |     let botin = botin + 5;\n  |                 ^^^^^ `botin` used here but it isn't initialized\n  |\nhelp: consider assigning a value\n  |\n2 |     let botin: u32 = 42;\n  |                    ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`botin` used here but it isn't initialized",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding declared here but left uninitialized",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider assigning a value"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `botin`",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `botin`\n --> src/main.rs:4:5\n  |\n3 |     let botin = botin + 5;\n  |         ----- first assignment to `botin`\n4 |     botin = 30;\n  |     ^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n3 |     let mut botin = botin + 5;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `botin`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `botin` is never read",
+          "linea": 3,
+          "columna": 17,
+          "texto": "warning: value assigned to `botin` is never read\n --> src/main.rs:3:17\n  |\n3 |     let botin = botin + 5;\n  |                 ^^^^^^^^^ this value is reassigned later and never used\n4 |     botin = 30;\n  |     ---------- `botin` is overwritten here before the previous value is read\n  |\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this value is reassigned later and never used",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`botin` is overwritten here before the previous value is read",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0381",
+          "mensaje": "used binding `botin` isn't initialized",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0381]: used binding `botin` isn't initialized\n --> src/main.rs:3:17\n  |\n2 |     let botin: u32;\n  |         ----- binding declared here but left uninitialized\n3 |     let botin = botin + 5;\n  |                 ^^^^^ `botin` used here but it isn't initialized\n  |\nhelp: consider assigning a value\n  |\n2 |     let botin: u32 = 42;\n  |                    ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`botin` used here but it isn't initialized",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding declared here but left uninitialized",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider assigning a value"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `botin`",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `botin`\n --> src/main.rs:5:5\n  |\n3 |     let botin = botin + 5;\n  |         ----- first assignment to `botin`\n4 |     println!(\"Hay {botin}\");\n5 |     botin = 30;\n  |     ^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n3 |     let mut botin = botin + 5;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `botin`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0381",
+          "mensaje": "used binding `botin` isn't initialized",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0381]: used binding `botin` isn't initialized\n --> src/main.rs:3:17\n  |\n2 |     let botin: u32;\n  |         ----- binding declared here but left uninitialized\n3 |     let botin = botin + 5;\n  |                 ^^^^^ `botin` used here but it isn't initialized\n  |\nhelp: consider assigning a value\n  |\n2 |     let botin: u32 = 42;\n  |                    ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`botin` used here but it isn't initialized",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding declared here but left uninitialized",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider assigning a value"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `botin`",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `botin`\n --> src/main.rs:6:5\n  |\n3 |     let botin = botin + 5;\n  |         ----- first assignment to `botin`\n...\n6 |     botin = 30;\n  |     ^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n3 |     let mut botin = botin + 5;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `botin`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `botin` is never read",
+          "linea": 6,
+          "columna": 5,
+          "texto": "warning: value assigned to `botin` is never read\n --> src/main.rs:6:5\n  |\n6 |     botin = 30;\n  |     ^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0381",
+          "mensaje": "used binding `botin` isn't initialized",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0381]: used binding `botin` isn't initialized\n --> src/main.rs:3:17\n  |\n2 |     let botin: u32;\n  |         ----- binding declared here but left uninitialized\n3 |     let botin = botin + 5;\n  |                 ^^^^^ `botin` used here but it isn't initialized\n  |\nhelp: consider assigning a value\n  |\n2 |     let botin: u32 = 42;\n  |                    ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`botin` used here but it isn't initialized",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding declared here but left uninitialized",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider assigning a value"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `botin`",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `botin`\n --> src/main.rs:5:5\n  |\n3 |     let botin = botin + 5;\n  |         ----- first assignment to `botin`\n4 |     println!(\"Ahora {botin}\");\n5 |     botin = 30;\n  |     ^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n3 |     let mut botin = botin + 5;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `botin`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←4,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0381",
+          "mensaje": "used binding `botin` isn't initialized",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0381]: used binding `botin` isn't initialized\n --> src/main.rs:3:17\n  |\n2 |     let botin: u32;\n  |         ----- binding declared here but left uninitialized\n3 |     let botin = botin + 5;\n  |                 ^^^^^ `botin` used here but it isn't initialized\n  |\nhelp: consider assigning a value\n  |\n2 |     let botin: u32 = 42;\n  |                    ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`botin` used here but it isn't initialized",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding declared here but left uninitialized",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider assigning a value"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `botin`",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `botin`\n --> src/main.rs:6:5\n  |\n3 |     let botin = botin + 5;\n  |         ----- first assignment to `botin`\n...\n6 |     botin = 30;\n  |     ^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n3 |     let mut botin = botin + 5;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `botin`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `botin` is never read",
+          "linea": 6,
+          "columna": 5,
+          "texto": "warning: value assigned to `botin` is never read\n --> src/main.rs:6:5\n  |\n6 |     botin = 30;\n  |     ^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,5←4,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0381",
+          "mensaje": "used binding `botin` isn't initialized on any path leading to this point",
+          "linea": 3,
+          "columna": 22,
+          "texto": "error[E0381]: used binding `botin` isn't initialized on any path leading to this point\n --> src/main.rs:3:22\n  |\n2 |     let botin: u32;\n  |         ----- binding declared here but left uninitialized\n3 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ `botin` used here but it isn't initialized on any path leading to this point\n  |\nhelp: consider assigning a value\n  |\n2 |     let botin: u32 = 42;\n  |                    ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`botin` used here but it isn't initialized on any path leading to this point",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding declared here but left uninitialized",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider assigning a value"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `botin`",
+          "linea": 6,
+          "columna": 9,
+          "texto": "warning: unused variable: `botin`\n --> src/main.rs:6:9\n  |\n6 |     let botin = botin + 5;\n  |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_botin`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0381",
+          "mensaje": "used binding `botin` isn't initialized on any path leading to this point",
+          "linea": 3,
+          "columna": 22,
+          "texto": "error[E0381]: used binding `botin` isn't initialized on any path leading to this point\n --> src/main.rs:3:22\n  |\n2 |     let botin: u32;\n  |         ----- binding declared here but left uninitialized\n3 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ `botin` used here but it isn't initialized on any path leading to this point\n  |\nhelp: consider assigning a value\n  |\n2 |     let botin: u32 = 42;\n  |                    ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`botin` used here but it isn't initialized on any path leading to this point",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding declared here but left uninitialized",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider assigning a value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,5←3,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0381",
+          "mensaje": "used binding `botin` isn't initialized on any path leading to this point",
+          "linea": 3,
+          "columna": 22,
+          "texto": "error[E0381]: used binding `botin` isn't initialized on any path leading to this point\n --> src/main.rs:3:22\n  |\n2 |     let botin: u32;\n  |         ----- binding declared here but left uninitialized\n3 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ `botin` used here but it isn't initialized on any path leading to this point\n  |\nhelp: consider assigning a value\n  |\n2 |     let botin: u32 = 42;\n  |                    ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`botin` used here but it isn't initialized on any path leading to this point",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding declared here but left uninitialized",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider assigning a value"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `botin`",
+          "linea": 6,
+          "columna": 9,
+          "texto": "warning: unused variable: `botin`\n --> src/main.rs:6:9\n  |\n6 |     let botin = botin + 5;\n  |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_botin`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0381",
+          "mensaje": "used binding `botin` isn't initialized",
+          "linea": 3,
+          "columna": 22,
+          "texto": "error[E0381]: used binding `botin` isn't initialized\n --> src/main.rs:3:22\n  |\n2 |     let botin: u32;\n  |         ----- binding declared here but left uninitialized\n3 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ `botin` used here but it isn't initialized\n  |\nhelp: consider assigning a value\n  |\n2 |     let botin: u32 = 42;\n  |                    ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`botin` used here but it isn't initialized",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding declared here but left uninitialized",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider assigning a value"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `botin`",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `botin`\n --> src/main.rs:6:5\n  |\n5 |     let botin = botin + 5;\n  |         ----- first assignment to `botin`\n6 |     botin = 30;\n  |     ^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n5 |     let mut botin = botin + 5;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `botin`",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "variable `botin` is assigned to, but never used",
+          "linea": 5,
+          "columna": 9,
+          "texto": "warning: variable `botin` is assigned to, but never used\n --> src/main.rs:5:9\n  |\n5 |     let botin = botin + 5;\n  |         ^^^^^\n  |\n  = note: consider using `_botin` instead\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "consider using `_botin` instead"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `botin` is never read",
+          "linea": 6,
+          "columna": 5,
+          "texto": "warning: value assigned to `botin` is never read\n --> src/main.rs:6:5\n  |\n6 |     botin = 30;\n  |     ^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0381",
+          "mensaje": "used binding `botin` isn't initialized",
+          "linea": 3,
+          "columna": 22,
+          "texto": "error[E0381]: used binding `botin` isn't initialized\n --> src/main.rs:3:22\n  |\n2 |     let botin: u32;\n  |         ----- binding declared here but left uninitialized\n3 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ `botin` used here but it isn't initialized\n  |\nhelp: consider assigning a value\n  |\n2 |     let botin: u32 = 42;\n  |                    ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`botin` used here but it isn't initialized",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding declared here but left uninitialized",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider assigning a value"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `botin`",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `botin`\n --> src/main.rs:5:5\n  |\n4 |     let botin = botin + 5;\n  |         ----- first assignment to `botin`\n5 |     botin = 30;\n  |     ^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n4 |     let mut botin = botin + 5;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `botin`",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `botin` is never read",
+          "linea": 4,
+          "columna": 17,
+          "texto": "warning: value assigned to `botin` is never read\n --> src/main.rs:4:17\n  |\n4 |     let botin = botin + 5;\n  |                 ^^^^^^^^^ this value is reassigned later and never used\n5 |     botin = 30;\n  |     ---------- `botin` is overwritten here before the previous value is read\n  |\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this value is reassigned later and never used",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`botin` is overwritten here before the previous value is read",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←4,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0381",
+          "mensaje": "used binding `botin` isn't initialized",
+          "linea": 3,
+          "columna": 22,
+          "texto": "error[E0381]: used binding `botin` isn't initialized\n --> src/main.rs:3:22\n  |\n2 |     let botin: u32;\n  |         ----- binding declared here but left uninitialized\n3 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ `botin` used here but it isn't initialized\n  |\nhelp: consider assigning a value\n  |\n2 |     let botin: u32 = 42;\n  |                    ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`botin` used here but it isn't initialized",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding declared here but left uninitialized",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider assigning a value"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `botin`",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `botin`\n --> src/main.rs:6:5\n  |\n4 |     let botin = botin + 5;\n  |         ----- first assignment to `botin`\n5 |     println!(\"Hay {botin}\");\n6 |     botin = 30;\n  |     ^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n4 |     let mut botin = botin + 5;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `botin`",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `botin` is never read",
+          "linea": 6,
+          "columna": 5,
+          "texto": "warning: value assigned to `botin` is never read\n --> src/main.rs:6:5\n  |\n6 |     botin = 30;\n  |     ^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←2,5←6,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←2,4←5,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←2,4←5,5←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←2,4←6,5←4,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←2,4←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←4,4←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:20\n  |\n3 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←4,4←2,5←6,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:20\n  |\n3 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←4,4←5,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:20\n  |\n3 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:17\n  |\n4 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←4,4←5,5←6,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:20\n  |\n3 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:17\n  |\n4 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←4,4←6,5←2,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:20\n  |\n3 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:22\n  |\n4 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←4,4←6,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:20\n  |\n3 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:22\n  |\n4 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 5,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:5:17\n  |\n5 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←5,4←2,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←5,4←2,5←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←5,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←5,5←6,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←5,4←6,5←2,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←5,4←6,5←4,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←6,4←2,5←4,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:22\n  |\n3 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←6,4←2,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:22\n  |\n3 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←6,5←2,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:22\n  |\n3 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:20\n  |\n4 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←6,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:22\n  |\n3 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:20\n  |\n4 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 5,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:5:17\n  |\n5 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←6,4←5,5←2,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:22\n  |\n3 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:17\n  |\n4 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←6,4←5,5←4,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:5\n  |\n2 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:22\n  |\n3 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:17\n  |\n4 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←2,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←2,4←3,5←6,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←2,4←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←2,4←5,5←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←2,4←6,5←3,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←2,4←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,4←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:5\n  |\n3 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,4←2,5←6,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:5\n  |\n3 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,4←5,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:5\n  |\n3 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:17\n  |\n4 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,4←5,5←6,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:5\n  |\n3 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:17\n  |\n4 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,4←6,5←2,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:5\n  |\n3 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:22\n  |\n4 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,4←6,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:5\n  |\n3 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:22\n  |\n4 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 5,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:5:17\n  |\n5 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←5,4←2,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←5,4←2,5←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←5,4←3,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←5,4←3,5←6,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←5,4←6,5←2,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←5,4←6,5←3,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←6,4←2,5←3,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:22\n  |\n3 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←6,4←2,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:22\n  |\n3 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←6,4←3,5←2,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:22\n  |\n3 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:5\n  |\n4 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n4 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←6,4←3,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:22\n  |\n3 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:5\n  |\n4 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n4 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 5,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:5:17\n  |\n5 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←6,4←5,5←2,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:22\n  |\n3 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:17\n  |\n4 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←6,4←5,5←3,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:20\n  |\n2 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:22\n  |\n3 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:17\n  |\n4 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←2,4←3,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←2,4←3,5←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←2,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←2,5←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←2,4←6,5←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←2,4←6,5←4,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,4←2,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,4←2,5←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,5←6,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,4←6,5←2,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,4←6,5←4,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←4,4←2,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←4,4←2,5←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←4,4←3,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←4,4←3,5←6,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←4,4←6,5←2,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←4,4←6,5←3,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←6,4←2,5←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←6,4←2,5←4,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←6,4←3,5←2,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←6,4←3,5←4,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←6,5←2,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←6,5←3,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:17\n  |\n2 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←2,4←3,5←4,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←2,4←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←2,5←3,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←2,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←2,4←5,5←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←2,4←5,5←4,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,4←2,5←4,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:5\n  |\n3 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,4←2,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:5\n  |\n3 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,5←2,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:5\n  |\n3 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:20\n  |\n4 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:5\n  |\n3 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:20\n  |\n4 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 5,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:5:17\n  |\n5 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,4←5,5←2,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:5\n  |\n3 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:17\n  |\n4 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,4←5,5←4,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:5\n  |\n3 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n3 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:17\n  |\n4 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←4,4←2,5←3,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:20\n  |\n3 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←4,4←2,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:20\n  |\n3 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←4,4←3,5←2,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:20\n  |\n3 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:5\n  |\n4 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n4 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←4,4←3,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:20\n  |\n3 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:5\n  |\n4 |     botin = 30;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n4 |     let botin = 30;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 5,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:5:17\n  |\n5 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←4,4←5,5←2,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:20\n  |\n3 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:17\n  |\n4 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←4,4←5,5←3,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:20\n  |\n3 |     println!(\"Hay {botin}\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 4,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:4:17\n  |\n4 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←5,4←2,5←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←5,4←2,5←4,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←5,4←3,5←2,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←5,4←3,5←4,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←5,5←2,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←5,5←3,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:2:22\n  |\n2 |     println!(\"Ahora {botin}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `botin` in this scope",
+          "linea": 3,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find value `botin` in this scope\n --> src/main.rs:3:17\n  |\n3 |     let botin = botin + 5;\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

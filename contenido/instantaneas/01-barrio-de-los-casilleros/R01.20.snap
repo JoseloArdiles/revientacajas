@@ -1,0 +1,138 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R01.20. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.20-el-turno-de-noche.toml
+---
+{
+  "reto": "R01.20",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `turno`",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `turno`\n --> src/main.rs:4:5\n  |\n2 |     let turno = 1;\n  |         ----- first assignment to `turno`\n3 |     println!(\"Turno {turno}\");\n4 |     turno = 2;\n  |     ^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n2 |     let mut turno = 1;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `turno`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta crear=let mut turno = 1, pasar=turno = 2",
+      "compila": true,
+      "salida": "Turno 1\nTurno 2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta crear=let turno = 1, pasar=mut turno = 2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "invalid variable declaration",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error: invalid variable declaration\n --> src/main.rs:4:5\n  |\n4 |     mut turno = 2;\n  |     ^^^\n  |\nhelp: missing keyword\n  |\n4 |     let mut turno = 2;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "missing keyword"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "warning: variable does not need to be mutable\n --> src/main.rs:4:5\n  |\n4 |     mut turno = 2;\n  |     ----^^^^^\n  |     |\n  |     help: remove this `mut`\n  |\n  = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta crear=let turno = 2, pasar=turno = 2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `turno`",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `turno`\n --> src/main.rs:4:5\n  |\n2 |     let turno = 2;\n  |         ----- first assignment to `turno`\n3 |     println!(\"Turno {turno}\");\n4 |     turno = 2;\n  |     ^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n2 |     let mut turno = 2;\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `turno`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta crear=const turno: u32 = 1, pasar=turno = 2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0070",
+          "mensaje": "invalid left-hand side of assignment",
+          "linea": 4,
+          "columna": 11,
+          "texto": "error[E0070]: invalid left-hand side of assignment\n --> src/main.rs:4:11\n  |\n4 |     turno = 2;\n  |     ----- ^\n  |     |\n  |     cannot assign to this expression",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "cannot assign to this expression",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

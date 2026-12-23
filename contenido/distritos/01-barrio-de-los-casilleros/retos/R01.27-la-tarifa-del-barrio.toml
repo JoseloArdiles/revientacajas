@@ -1,0 +1,67 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.27"
+tipo = "escribir"
+titulo = "La tarifa del barrio"
+nivel = "N3"
+conceptos = ["C01.8", "C01.2"]
+estado = "borrador"
+enunciado = "Crea la constante `TARIFA`, de tipo `u32` y con un 3. En `main`, imprime el texto `Tarifa: 3`, con la constante dentro:"
+libro = "3.1"
+explicacion = """
+`const TARIFA: u32 = 3;` lleva las cuatro cosas de una [[constante]]: `const`, el nombre en mayúsculas, el tipo detrás de
+los dos puntos y el valor. Se imprime igual que una variable, con `{TARIFA}`. Si un día sube la tarifa, se cambia en
+una sola línea.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una constante lleva cuatro cosas: la palabra, el nombre, el tipo y el valor." },
+    { herramienta = "rayos_x", texto = "Entre el nombre y el `=` tiene que haber algo más. Con `let` no haría falta." },
+    { herramienta = "chuleta", texto = "Un caso parecido:", codigo = '''
+const PISOS: u32 = 4;
+
+fn main() {
+    println!("Pisos: {PISOS}");
+}
+''', salida = '''
+Pisos: 4
+''' },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Tarifa: 3
+'''
+
+[escribir]
+forma = "programa"
+red = true
+nombres = ["TARIFA"]
+aceptados = [
+'''
+const TARIFA: u32 = 3;
+
+fn main() {
+    println!("Tarifa: {TARIFA}");
+}
+''',
+'''
+fn main() {
+    println!("Tarifa: {TARIFA}");
+}
+
+const TARIFA: u32 = 3;
+''',
+'''
+fn main() {
+    const TARIFA: u32 = 3;
+    println!("Tarifa: {TARIFA}");
+}
+''',
+'''
+const TARIFA: u32 = 3;
+
+fn main() {
+    println!("Tarifa: {}", TARIFA);
+}
+''',
+]

@@ -139,7 +139,8 @@ test('recorrido sin errores de CSP y sin peticiones a otros orígenes', async ({
 
 	for (const { ruta, lista } of RECORRIDO) {
 		await page.goto(ruta);
-		await expect(page.locator(lista).first()).toBeVisible();
+		// La primera, con el navegador y el servidor recién arrancados, puede tardar unos segundos.
+		await expect(page.locator(lista).first()).toBeVisible({ timeout: 15_000 });
 		if (ruta === '/dev/reto/R00.1') {
 			// Contestar algo: el núcleo (WASM) trabaja de verdad.
 			await page.getByRole('radio').first().check();
@@ -154,6 +155,8 @@ test('recorrido sin errores de CSP y sin peticiones a otros orígenes', async ({
 			await expect(page.getByTestId('estado-avif')).not.toHaveText('cargando');
 		}
 		todasLasViolaciones.push(...(await violaciones()));
+		// Irse con una descarga a medias la corta, y Firefox lo apunta como error en la consola.
+		await page.waitForLoadState('networkidle');
 	}
 
 	const ajenas = peticiones.filter((u) => {
