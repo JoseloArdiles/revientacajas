@@ -58,6 +58,11 @@ fn preparar(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
     let datos = app.path().app_data_dir()?;
     // `%LOCALAPPDATA%\...`: el código a medias, que no hace falta llevarse a otro equipo.
     let del_equipo = app.path().app_local_data_dir()?;
+    #[cfg(any(debug_assertions, feature = "depuracion-remota"))]
+    let (datos, del_equipo) = match depuracion::carpeta_de_datos() {
+        Some(raiz) => (raiz.join("datos"), raiz.join("del-equipo")),
+        None => (datos, del_equipo),
+    };
     let propuestas = Propuestas::en(datos.join("propuestas.json"));
     let trabajos = Trabajos::en(del_equipo.join("taller"));
     app.manage(Arc::new(Taller::nuevo(trabajos, propuestas)?));
@@ -103,6 +108,13 @@ fn crear_ventana(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>>
             eprintln!("ventana nueva bloqueada: {url}");
             NewWindowResponse::Deny
         });
+
+    // Las pruebas tienen también su propio WebView2: sus ajustes no se mezclan con los del jugador.
+    #[cfg(any(debug_assertions, feature = "depuracion-remota"))]
+    let ventana = match depuracion::carpeta_de_datos() {
+        Some(raiz) => ventana.data_directory(raiz.join("webview")),
+        None => ventana,
+    };
 
     #[cfg(any(debug_assertions, feature = "depuracion-remota"))]
     let ventana = match depuracion::argumentos_webview2() {

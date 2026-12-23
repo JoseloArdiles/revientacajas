@@ -1,11 +1,15 @@
 // Pruebas de humo de la app de escritorio real (spike S9): las tres del plan (arranca, carga una
-// partida y compila «hola» en el taller) y las de los enlaces externos (6.10.3).
+// partida y compila «hola» en el taller), lo que se guarda en el disco y las de los enlaces externos
+// (6.10.3).
 //
 // Cómo compilar y lanzar: mira `playwright.escritorio.config.ts`.
 
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import type { Page, Route } from '@playwright/test';
-import { expect, invocar, ORIGEN, test } from './app.ts';
+import { initSync, Motor, type Accion } from '../../src/lib/nucleo/generado/nucleo.js';
+import type { Borrada, EnLista } from '../../src/lib/partidas/almacen.ts';
+import { expect, invocar, ORIGEN, pedir, test } from './app.ts';
 
 const LIBRO = 'https://book.rustlang-es.org/';
 
@@ -29,12 +33,13 @@ test('arranca: la ventana carga, el núcleo está listo y se ve el primer reto',
 test('carga una partida: el estado inicial, responde un reto y pasa a la rueda siguiente', async ({
 	app
 }) => {
-	// Todavía no hay guardado (llega con `guardar_partida` y `cargar_partida`, 6.10.3): la
-	// partida que se carga es la inicial del núcleo.
+	// La portada de los spikes empieza siempre de cero: la partida que se carga es la inicial del
+	// núcleo. Guardar y volver a abrir se prueba más abajo.
 	const { pagina } = app;
 	await expect(pagina.getByText(/Rueda 1 de 2 · alineadas: 0/)).toBeVisible({ timeout: 30_000 });
 
 	await pagina.getByRole('radio', { name: 'No compila' }).check();
+	await pagina.getByRole('radio', { name: 'Hay dos pases de obra' }).check();
 	await pagina.getByRole('button', { name: 'Probar combinación' }).click();
 	const veredicto = pagina.getByRole('status');
 	await expect(veredicto).toContainText('¡Clac! Rueda alineada');
@@ -65,6 +70,70 @@ test('abre el taller y compila «hola» con el rustc del equipo', async ({ app }
 		{ timeout: 60_000 }
 	);
 	await expect(informe).toContainText(/Compilado en \d+ ms/);
+});
+
+test('una partida sigue donde estaba aunque la app se corte de golpe, y se puede borrar y recuperar', async ({
+	app
+}) => {
+	// Se juega aquí, con el mismo núcleo que lleva la app, y con un índice que solo tiene la taquilla: el
+	// contenido todavía no trae ninguna caja, y las pantallas de las partidas aún no existen.
+	const wasm = new URL('../../src/lib/nucleo/generado/nucleo_bg.wasm', import.meta.url);
+	initSync({ module: readFileSync(wasm) });
+	const caja = '00-estacion-del-norte/taquilla';
+	const indice = JSON.stringify({
+		version: 1,
+		distritos: [
+			{ id: '00-estacion-del-norte', parada: 0, nombre: 'Estación del Norte', publicado: true }
+		],
+		cajas: [{ id: caja, parada: 0, nombre: 'La taquilla de la estación', clase: 'Taquilla' }]
+	});
+	const motor = new Motor(indice, undefined, 7n);
+	const { id } = motor;
+	const guardar = async (accion: Accion) => {
+		motor.despachar(accion, 600);
+		await pedir(app.pagina, 'guardar_partida', { id, partida: motor.exportar() });
+	};
+	const alias = async () =>
+		(await pedir<EnLista[]>(app.pagina, 'lista_de_partidas')).map(
+			(p) => p.resumen?.perfil.alias ?? p.problema
+		);
+
+	expect(await alias()).toEqual([]);
+	await guardar({ tipo: 'CambiarPerfil', perfil: { ...motor.vista().perfil, alias: 'Reme' } });
+	await guardar({ tipo: 'EmpezarCaja', parada: 0, caja });
+	await guardar({ tipo: 'ProbarCombinacion', caja, combinacion: '1 2 3' });
+
+	await app.reabrir();
+	expect(await alias()).toEqual(['Reme']);
+	const guardada = await pedir<string>(app.pagina, 'cargar_partida', { id });
+	const recuperado = new Motor(indice, guardada, 0n);
+	expect(recuperado.vista().en_juego?.cerradura).toMatchObject({ quedan: 5 });
+	expect(recuperado.vista()).toEqual(motor.vista());
+
+	await pedir(app.pagina, 'borrar_partida', { id });
+	expect(await alias()).toEqual([]);
+	expect(await pedir<Borrada[]>(app.pagina, 'partidas_borradas')).toMatchObject([{ id, dias: 30 }]);
+	await pedir(app.pagina, 'recuperar_partida', { id });
+	expect(await alias()).toEqual(['Reme']);
+});
+
+test('una etapa del juego de terminal se cambia, se guarda y pasa sus pruebas', async ({ app }) => {
+	await expect(tituloDelReto(app.pagina)).toBeVisible({ timeout: 30_000 });
+	const etapas = await pedir<{ id: string; con_pruebas: boolean }[]>(app.pagina, 'etapas_del_taller');
+	const etapa = etapas.find((e) => e.con_pruebas)!.id;
+	const codigo = `// A medias.\n${await pedir<string>(app.pagina, 'copia_de_etapa', { etapa })}`;
+	const archivos = [{ ruta: 'src/main.rs', codigo }];
+	await pedir(app.pagina, 'guardar_trabajo', { trabajo: etapa, archivos });
+
+	await app.reabrir();
+	await expect(tituloDelReto(app.pagina)).toBeVisible({ timeout: 30_000 });
+	expect(await pedir(app.pagina, 'leer_trabajo', { trabajo: etapa })).toEqual(archivos);
+
+	type Informe = { propias: { resultado: { tipo: string } }[]; informe: object };
+	const { propias, informe } = await pedir<Informe>(app.pagina, 'probar_etapa', { etapa, codigo });
+	expect(informe).toMatchObject({ compila: true, error: null, rechazo: null });
+	expect(propias.length).toBeGreaterThan(0);
+	expect(propias.map((p) => p.resultado.tipo)).toEqual(propias.map(() => 'Pasa'));
 });
 
 /** Responde por el backend a las llamadas a `open_url`, sin abrir nada, y las apunta. */

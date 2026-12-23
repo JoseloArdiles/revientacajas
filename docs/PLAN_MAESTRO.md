@@ -23817,7 +23817,7 @@ ritmo de producción es **una caja por semana**:
 | AC02 | Auditoría manual de cada hito (6 hitos) | 12-18 | Ninguna | H1-H4 |
 | AC03 | Lectura fácil, colores para daltonismo, audio mono | 2-3 | AP02, AU01 | H1 |
 | ES01 | Esqueleto Tauri | 1-2 | AP01, S1 | H0 |
-| ES02 | Comandos de partida: guardar, cargar, exportar, importar; escritura atómica; 3 copias. **Hecho**, también en la web (6.5.7). Falta que la prueba de S9 pase a cargar una partida de verdad (E2E-18) | 2-4 | NR09 | H2 |
+| ES02 | Comandos de partida: guardar, cargar, exportar, importar; escritura atómica; 3 copias. **Hecho**, también en la web (6.5.7) y probado con la app abierta (E2E-18) | 2-4 | NR09 | H2 |
 | ES03 | Comandos del taller (6.10.3), permisos de Tauri, CSP. **Hecho** | 2-3 | TA01 | H2 |
 | ES04 | Instalador NSIS (≤ 60 MB), actualizaciones firmadas, una sola instancia (**hecha**), estado de ventana, iconos; fijar `mainBinaryName` antes de la primera versión (hoy se instala `escritorio.exe`) y pasar `comprobar-puerto-publicacion.mjs` [S9] | 3-5 | ES02 | H2 |
 | ES05 | Pruebas de extremo a extremo del escritorio, con Playwright por CDP (7.6.1) [S9] | 2-4 | ES04, S9 | H0-H2 |
@@ -24172,7 +24172,7 @@ Playwright; variantes con modo noche y día, movimiento reducido, colores forzad
 | E2E-15 Consola limpia | Ningún error de CSP ni excepción en todas las rutas | H1 |
 | E2E-16 Repaso | Con el reloj simulado, las llaves vuelven a los 1, 3 y 7 días; no jugar nunca baja la caja de Leitner | H2 |
 | E2E-17 Minijuegos con teclado | M1 a M4 completos sin ratón | H2 |
-| E2E-18 Escritorio | Arrancar, cargar partida, compilar «hola» en el taller (S9). Hoy arranca y compila; cuando existan `guardar_partida` y `cargar_partida` (ES02), pasa a jugar una rueda, cerrar la app, volver a abrirla y seguir en la rueda 2, con una carpeta de datos temporal para no tocar la del equipo | H2 |
+| E2E-18 Escritorio | Arrancar, cargar partida, compilar «hola» en el taller (S9). Además, probar una combinación en la taquilla, matar la app de golpe, volver a abrirla y seguir donde estaba; y lo mismo con el código a medias de una etapa del juego de terminal. Cada prueba usa una carpeta de datos temporal (`REVIENTACAJAS_DATOS`, solo en la compilación de las pruebas) para no tocar la del equipo. Cuando haya cajas escritas, pasa a jugar una rueda y seguir en la 2 | H2 |
 | E2E-19 Atajos [nuevo] | Los atajos del canon d.15; los de una tecla se pueden apagar y reasignar y no actúan dentro de campos de texto | H1 |
 | E2E-20 Verbos de los botones [nuevo] | Recorre las pantallas y falla si un botón dice un verbo prohibido (Enviar, Aceptar, OK, Continuar, Reintentar...) | H1 |
 | E2E-21 Partidas [nuevo] | Hasta 6 partidas; borrar una y recuperarla dentro de 30 días | H2 |
