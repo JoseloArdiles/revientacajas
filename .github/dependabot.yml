@@ -60,6 +60,18 @@ updates:
         patterns: ["*"]
         update-types: [minor, patch]
 
+  - package-ecosystem: npm
+    directory: /herramientas/lighthouse
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    labels: ["area/ci"]
+    groups:
+      npm-lighthouse:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
   - package-ecosystem: github-actions
     directory: /
     schedule:

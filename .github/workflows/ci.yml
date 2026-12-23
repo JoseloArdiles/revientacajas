@@ -52,6 +52,25 @@ jobs:
       - name: Pruebas de xtask (validación del contenido, los 3 retos mal etiquetados y los tokens del tema)
         run: cargo test --locked -p xtask
 
+  dependencias:
+    name: Dependencias de Rust (licencias y avisos de seguridad)
+    # No compila nada: compara Cargo.lock con deny.toml y con la lista pública de avisos. Puede ponerse en
+    # rojo sin que nadie haya tocado el código, el día que se publique un aviso de algo que ya se usaba.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Instalar Rust (versión de rust-toolchain.toml)
+        run: rustup toolchain install
+      - name: Instalar cargo-deny 0.22.3
+        uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
+        with:
+          tool: cargo-deny@0.22.3
+      - name: Licencias permitidas, ningún aviso sin revisar y todo de crates.io (deny.toml)
+        run: cargo deny --locked --workspace check
+
   contenido:
     name: Contenido (retos verificados con rustc)
     needs: rust
@@ -161,6 +180,14 @@ jobs:
       - name: Wrangler fijado (deploy/cloudflare/package-lock.json), sin token
         run: npm ci --ignore-scripts
         working-directory: deploy/cloudflare
+      # Antes de las pruebas del despliegue, que dejan en app/build otra compilación.
+      - name: "La primera pantalla, en 4 s en un móvil medio, y accesible (Lighthouse, mediana de 3)"
+        run: |
+          npm ci --ignore-scripts
+          npx --no-install lhci autorun
+        working-directory: herramientas/lighthouse
+        env:
+          WRANGLER_SEND_METRICS: "false"
       # Los ejecutores de Linux no tienen tarjeta de sonido: sin ninguna salida de audio, Firefox no
       # reproduce nada («OnMediaSinkAudioError») y la prueba del audio no puede comprobar que suena.
       # Una salida nula de PulseAudio hace de tarjeta de sonido.
