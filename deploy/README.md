@@ -66,6 +66,39 @@ ingress:
 - El juego corre con el usuario `juego`, sin shell, con el sistema de archivos en solo lectura y límites de memoria y procesos.
 - Las credenciales del túnel (`/etc/cloudflared/*.json` y `/root/.cloudflared/cert.pem`) están solo en el servidor. Nunca las subas a GitHub.
 
+## El aviso del modo clásico
+
+El servicio no abre el juego directamente: ejecuta `deploy/aviso-terminal.sh`, que enseña
+`deploy/aviso.txt`, espera a que se pulse Intro y abre la partida. **Si ese archivo no existe, no hay
+aviso** y la partida empieza como siempre. Los dos textos de la mudanza ya están escritos:
+
+| Cuándo | Qué se hace, en una PR |
+|---|---|
+| Al estrenar `revientacajas-terminal` | Copiar `deploy/avisos/antes.txt` a `deploy/aviso.txt` |
+| El día que la web nueva ocupa el dominio principal | Copiar `deploy/avisos/despues.txt` a `deploy/aviso.txt` |
+| Uno o dos meses después | Borrar `deploy/aviso.txt` |
+
+Con la PR fusionada, `actualizar.sh` lo pone en marcha. El guion y el aviso se leen del repositorio
+(`/opt/revientacajas`), no de una copia. Antes de la primera vez, comprueba en el servidor que el usuario
+del juego puede leerlos: `sudo -u juego test -r /opt/revientacajas/deploy/aviso-terminal.sh && echo bien`.
+
+## Comprobar los dominios
+
+```bash
+bash deploy/comprobar-dominios.sh antes      # el principal sigue con el juego de terminal
+bash deploy/comprobar-dominios.sh despues    # el principal ya tiene la web nueva
+```
+
+Solo mira, no cambia nada. Se puede ejecutar en el servidor o en Git Bash. Los pasos de la mudanza están
+en el plan maestro (6.11.5).
+
+## Registro de cambios de dominio
+
+Se rellena con el ensayo general y con cada cambio de verdad.
+
+| Fecha y hora | Qué se hizo | Segundos de corte | Incidencias |
+|---|---|---|---|
+
 ## Foto de partida del dominio (18-12-2026)
 
 Estado antes de mudar el modo de terminal a `revientacajas-terminal` y publicar la web en
