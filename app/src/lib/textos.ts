@@ -1,0 +1,162 @@
+// Los textos de la interfaz que cambian con un número o con un nombre (plan 4.12.3 y 4.15.4; canon b.9,
+// b.10 y d.7). Los que son siempre iguales se escriben en su pantalla.
+//
+// Los plurales y los números los pone `Intl`, que ya sabe español: aquí no hay ninguna biblioteca.
+//
+// Las frases salen sin el punto final, porque muchas son también etiquetas («Alarmas: 2 de 3»). Para decir
+// varias seguidas está `frases`, que lo pone.
+import type { Asunto, Perfil, Veredicto } from '#lib/nucleo/motor.ts';
+
+type Trato = Perfil['trato'];
+
+// --- Números y listas -------------------------------------------------------------------------------
+
+const ENTEROS = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 });
+const PLURALES = new Intl.PluralRules('es-ES');
+const LISTAS = new Intl.ListFormat('es-ES');
+
+/** `340`, `12.500`. */
+export const numero = (n: number): string => ENTEROS.format(n);
+
+/** «1 rueda», «2 ruedas». */
+export function cuantos(n: number, una: string, varias: string): string {
+	const forma = PLURALES.select(n);
+	// El español tiene una tercera forma, para los millones: «1.000.000 de monedas».
+	const nombre = forma === 'one' ? una : forma === 'many' ? `de ${varias}` : varias;
+	return `${numero(n)} ${nombre}`;
+}
+
+/** «lámina, ejemplo resuelto y un reto». */
+export const lista = (cosas: string[]): string => LISTAS.format(cosas);
+
+/**
+ * Junta frases en un solo texto: cada una con su punto, sin repetir ninguna y sin las que faltan.
+ * `frases('Caja abierta', null, 'Botín: 68 monedas')` es «Caja abierta. Botín: 68 monedas.»
+ */
+export function frases(...partes: (string | null | undefined)[]): string {
+	const distintas = new Set(partes.filter((p): p is string => !!p));
+	return [...distintas].map((p) => (/[.!?…]»?$/.test(p) ? p : `${p}.`)).join(' ');
+}
+
+/**
+ * Un texto del contenido sin sus marcas de Markdown: `[[mover|entregar la llave]]` es «entregar la llave».
+ * Es para decirlo en voz alta: en pantalla, el código y los términos se pintan.
+ */
+export function sinMarcas(texto: string): string {
+	return texto
+		.replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1')
+		.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+		.replace(/`+([^`]*)`+/g, '$1')
+		.replace(/(\*\*|\*)(\S(?:.*?\S)?)\1/g, '$2')
+		.replace(/\s+/g, ' ')
+		.trim();
+}
+
+// --- Cuántos hay ------------------------------------------------------------------------------------
+
+export const monedas = (n: number): string => cuantos(n, 'moneda', 'monedas');
+export const ruedas = (n: number): string => cuantos(n, 'rueda', 'ruedas');
+export const intentos = (n: number): string => cuantos(n, 'intento', 'intentos');
+export const insignias = (n: number): string => cuantos(n, 'insignia', 'insignias');
+export const llaves = (n: number): string => cuantos(n, 'llave', 'llaves');
+
+// --- La caja ----------------------------------------------------------------------------------------
+
+/** Los pilotos de una caja. */
+export const PILOTOS = 3;
+const PESTILLOS = 15;
+const SELLOS = 40;
+
+/** «Rueda 4 de 5»: lo que se dice al pasar a la siguiente. */
+export const rueda = (cual: number, total: number): string => `Rueda ${cual} de ${total}`;
+
+export const ruedasAlineadas = (alineadas: number, total: number): string =>
+	`Ruedas alineadas: ${alineadas} de ${total}`;
+
+/** Una rueda en espera: «La rueda 3 vuelve después de la rueda 5». */
+export const ruedaEnEspera = (cual: number, vuelveTras: number): string =>
+	`La rueda ${cual} vuelve después de la rueda ${vuelveTras}`;
+
+export const alarmas = (pilotos: number): string => `Alarmas: ${pilotos} de ${PILOTOS}`;
+
+/** Lo que sale en grande después de probar, en el orden en que lo decide el núcleo. */
+export const VEREDICTOS: Record<Veredicto, string> = {
+	Abierta: 'La rueda encaja',
+	AbiertaConNota: 'La rueda encaja',
+	Casi: 'Casi',
+	Alarma: 'Esta vez no',
+	Desconocida: 'No tengo esa respuesta en mis planos',
+	NoLoSe: 'Vamos a mirarlo'
+};
+
+/** Las tres pistas del Tuerto, de menos a más. */
+export function pista(nivel: number): string {
+	return ['Estetoscopio', 'Rayos X', 'Chuleta'][nivel - 1] ?? 'Pista';
+}
+
+/** «4 8 2». */
+export const combinacion = (cifras: readonly number[]): string => cifras.join(' ');
+
+// --- El golpe ---------------------------------------------------------------------------------------
+
+export const pestilloRetirado = (parada: number | 'banco', dorado = false): string =>
+	`Pestillo ${parada} retirado${dorado ? ', con todas sus llaves pulidas' : ''}`;
+
+export const pestillosRetirados = (n: number): string =>
+	`${n} de ${PESTILLOS} pestillos retirados`;
+
+export const sello = (cual: number): string => `Sello ${cual} de ${SELLOS}`;
+
+/** Una o varias: «Insignia conseguida: Esta vez sí», «Insignias conseguidas: Primer clac y Manos limpias». */
+export function insigniasConseguidas(nombres: string[]): string {
+	const titulo = nombres.length > 1 ? 'Insignias conseguidas' : 'Insignia conseguida';
+	return nombres.length > 0 ? `${titulo}: ${lista(nombres)}` : titulo;
+}
+
+/** Lo que se dice al acabar una ronda, según cuál era. */
+export const RONDAS_TERMINADAS: Record<Asunto['tipo'], string> = {
+	Repaso: 'Trabajito terminado',
+	PuestaAlDia: 'Puesta al día terminada',
+	GolpeDelDia: 'Golpe del día terminado',
+	Practica: 'Práctica terminada',
+	Contrarreloj: 'Ronda del sereno terminada',
+	Revision: 'Revisión del Jefe terminada',
+	PruebaDeAcceso: 'Prueba de acceso terminada',
+	ExamenDeAcceso: 'Examen de acceso terminado'
+};
+
+// --- El rango ---------------------------------------------------------------------------------------
+
+/** Los 12 rangos (canon d.7). Con tres nombres, cambian con el trato: neutro, femenino y masculino. */
+const RANGOS: (string | Record<Trato, string>)[] = [
+	'Billete de ida',
+	'Carné de la banda',
+	{ neutro: 'Mano ligera', femenino: 'Ratera de barrio', masculino: 'Ratero de barrio' },
+	'Carterista profesional',
+	'Aprendiz de cerrajería',
+	'Ganzúa fina',
+	'Oído de estetoscopio',
+	{
+		neutro: 'Guante blanco',
+		femenino: 'Ladrona de guante blanco',
+		masculino: 'Ladrón de guante blanco'
+	},
+	'Pulso de relojería',
+	'Oficial de cerrajería',
+	'Leyenda del hampa',
+	{
+		neutro: 'Llave maestra de Herrumbre',
+		femenino: 'Maestra cerrajera de Herrumbre',
+		masculino: 'Maestro cerrajero de Herrumbre'
+	}
+];
+
+/** El nombre de un rango, del 1 al 12. */
+export function rango(cual: number, trato: Trato = 'neutro'): string {
+	const nombre = RANGOS[cual - 1] ?? '';
+	return typeof nombre === 'string' ? nombre : nombre[trato];
+}
+
+/** Los 4 rangos de la máquina del Tuerto son los del juego de terminal, que también están entre los 12. */
+export const rangoClasico = (cual: number, trato: Trato = 'neutro'): string =>
+	rango([3, 4, 8, 11][cual - 1] ?? 0, trato);

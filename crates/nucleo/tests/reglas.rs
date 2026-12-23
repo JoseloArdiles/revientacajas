@@ -420,9 +420,11 @@ fn dos_tropiezos_con_la_misma_llave_traen_a_reme() {
     });
     assert_eq!(ciudad.cerradura().refuerzo, None);
 
-    // La siguiente de esa llave no enciende piloto: toca la 1, que vuelve.
+    // La siguiente de esa llave no enciende piloto, y la vista lo avisa: toca la 1, que vuelve.
     assert_eq!(ciudad.reto().conceptos[0], llave("C01.1"));
+    assert!(ciudad.cerradura().sin_alarma);
     let eventos = ciudad.contestar(false);
+    assert!(!ciudad.cerradura().sin_alarma);
     assert!(!hay!(eventos, Evento::PilotoEncendido { .. }));
     assert_eq!(ciudad.cerradura().pilotos, Some(2));
 }

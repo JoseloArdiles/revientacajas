@@ -264,6 +264,7 @@ impl Partida {
                     ofrecer: self.juego.oferta(),
                 }),
             refuerzo: ruedas.refuerzo.clone(),
+            sin_alarma: rueda.is_some_and(|r| r.tras_refuerzo),
             viene_de: rueda.and_then(|r| match &r.fuente {
                 Fuente::Llave(llave) => catalogo.parada_de(llave),
                 Fuente::Ranura(_) => None,

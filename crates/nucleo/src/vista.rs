@@ -226,6 +226,8 @@ pub enum VistaCerradura {
         tuerto: Option<VistaTuerto>,
         /// La llave de la que Reme ofrece un refuerzo.
         refuerzo: Option<ConceptoId>,
+        /// La rueda que toca viene de un refuerzo de Reme: fallarla no enciende ningún piloto.
+        sin_alarma: bool,
         /// De qué parada viene la rueda, si no es de esta: «Del Puerto».
         viene_de: Option<Parada>,
         /// Los milisegundos que hay para responder, en la ronda del sereno.
