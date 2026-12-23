@@ -7,7 +7,7 @@ use crate::mapa::{Mapa, ordenar};
 
 use super::rondas::ClaseRonda;
 use super::{EnJuego, EstadoCaja, Partida};
-use crate::acciones::{Evento, Seguridad};
+use crate::acciones::{Accion, Evento, Seguridad};
 use crate::adaptacion::{Zona, nivel_buscado};
 use crate::ajustes::Porques;
 use crate::baraja::Baraja;
@@ -20,6 +20,7 @@ use crate::economia::{Botin, Tropiezo, factor_tras, valor_de_la_rueda};
 use crate::error::ErrorNucleo;
 use crate::evaluar::{Explicacion, Respuesta, RespuestaPorque, Veredicto};
 use crate::evaluar::{evaluar, ofrecer, sin_responder, taller::dictar};
+use crate::medida::{self, MedidaRueda};
 use crate::oficio::MotivoOficio;
 use crate::perfil::Dificultad;
 use crate::ruedas::{EstadoRueda, Fuente, LlaveAntes, Marcha, PILOTOS_POR_CAJA};
@@ -161,6 +162,22 @@ impl Mesa<'_> {
     }
 }
 
+/// Una medida a la que le falta saber qué día es: lo dice la acción.
+pub(super) struct PorMedir {
+    pub de_la_rueda: MedidaRueda,
+    /// El último día que se vio el reto y el último que se practicó su llave.
+    visto: Option<u32>,
+    practicada: Option<u32>,
+}
+
+impl PorMedir {
+    pub fn contar_dias(&mut self, hoy: u32) {
+        let desde = |dia: Option<u32>| dia.map(|d| hoy.saturating_sub(d));
+        self.de_la_rueda.visto_hace = desde(self.visto);
+        self.de_la_rueda.intervalo = desde(self.practicada);
+    }
+}
+
 /// Lo que cambia la pregunta que sale, además de la llave.
 #[derive(Debug, Clone, Copy, Default)]
 pub(super) struct Preferencias {
@@ -220,6 +237,59 @@ impl Partida {
             ruedas: std::mem::take(ruedas),
             numero,
             reto,
+        })
+    }
+
+    /// Lo que se apunta de la respuesta que se va a dar, con la rueda como está antes de darla.
+    pub(super) fn medir_respuesta(&self, catalogo: &Catalogo, accion: &Accion) -> Option<PorMedir> {
+        let (id, respuesta) = match accion {
+            Accion::Responder {
+                reto, respuesta, ..
+            } => (reto, Some(respuesta)),
+            Accion::NoLoSe { reto } => (reto, None),
+            _ => return None,
+        };
+        let (caja, clase) = match self.en_juego.as_ref()? {
+            EnJuego::Caja(caja) => (Some(caja), None),
+            EnJuego::Ronda(clase) => (None, Some(*clase)),
+        };
+        let ruedas = match (caja, clase) {
+            (Some(caja), _) => match self.cajas.get(caja)? {
+                EstadoCaja::Ruedas(ruedas) => ruedas,
+                EstadoCaja::Taquilla(_) => return None,
+            },
+            (_, Some(clase)) => &self.rondas.get(&clase)?.ruedas,
+            _ => return None,
+        };
+        let numero = ruedas.actual()?;
+        let rueda = &ruedas.ruedas[usize::from(numero)];
+        let reto = catalogo.reto(id).filter(|r| r.id == rueda.variante)?;
+        let antes = self.retos.get(id);
+        let repaso = Reglas::de(clase).origen == Some(Origen::Repaso);
+        let llave = self.conceptos.get(&reto.conceptos[0]).filter(|_| repaso);
+        Some(PorMedir {
+            de_la_rueda: MedidaRueda {
+                reto: reto.id.clone(),
+                revision: reto.revision,
+                tipo: reto.cuerpo.tipo(),
+                nivel: reto.nivel,
+                caja: caja.cloned(),
+                posicion: numero + 1,
+                total: ruedas.total(),
+                intercalada: caja.is_some() && matches!(rueda.fuente, Fuente::Llave(_)),
+                vez: antes.map_or(0, |h| h.veces) + 1,
+                vuelve: rueda.intentos > 0,
+                visto_hace: None,
+                eleccion: respuesta.and_then(|r| medida::eleccion(reto, rueda.baraja, r)),
+                pista: rueda.pista_max,
+                estetoscopio_gratis: rueda.gratis,
+                silenciador: ruedas.silenciador,
+                modo: medida::modo(reto),
+                leitner: llave.map(|l| l.caja),
+                intervalo: None,
+            },
+            visto: antes.map(|h| h.ultimo_dia),
+            practicada: llave.and_then(|l| l.historial.last()).map(|a| a.dia),
         })
     }
 

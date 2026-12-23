@@ -14,6 +14,20 @@ aquí está lo justo para empezar.
 - **Archivo:** `contenido/distritos/05-el-puerto/retos/R05.60-un-nombre-sin-tildes.toml`. El nombre
   empieza por el identificador, sigue un guion y un nombre corto en minúsculas, sin tildes ni eñes.
 
+Si prefieres no partir de cero, hay una orden que crea el archivo con todos los campos puestos y el
+siguiente identificador libre; solo quedan por rellenar los `...`:
+
+```powershell
+cargo xtask reto nuevo --tipo compila --distrito 05-el-puerto --concepto C05.4 --id R05.60
+```
+
+Y otra que dice qué hace falta escribir: los conceptos con pocos retos, los malentendidos que ninguna
+opción ataca y los errores de `rustc` que aún no tienen ficha del Escribano.
+
+```powershell
+cargo xtask cobertura
+```
+
 Antes de empezar, en VS Code instala la extensión **Even Better TOML**. La primera línea de cada
 reto, `#:schema ../../../esquema/reto.schema.json`, le dice qué esquema usar. Con ella, al escribir
 te propone los campos y subraya los que están mal escritos. Si cambias algo de los tipos en
@@ -182,6 +196,10 @@ dice.
 Para «leer la ficha» (`tipo = "leer_ficha"`) solo se dice qué se pregunta: las opciones salen del
 mensaje real de `rustc`.
 
+Si en una explicación o en una pista aparece una palabra del oficio (mover, préstamo, ámbito...),
+puedes enlazarla con el glosario: `[[mover]]` o, si la frase pide otra forma, `[[mover|se movió]]`.
+El término tiene que estar en `contenido/glosario.toml`.
+
 ### 6. Validar y verificar
 
 Desde la raíz del repositorio, en PowerShell:
@@ -198,7 +216,14 @@ hacer en los distritos (cajas, plan del Jefe, guiones): no son de tu reto. Cuand
 cargo xtask contenido --verificar
 ```
 
-Compila tu programa con el `rustc` 1.100.0 del proyecto, lo ejecuta en el taller y tres veces en
+Para mirar solo tu reto, que es mucho más rápido:
+
+```powershell
+cargo xtask reto probar R05.60
+```
+
+Esta orden no guarda nada: enseña qué hace el programa y qué no cuadra. `--verificar`, en cambio,
+compila tu programa con el `rustc` 1.100.0 del proyecto, lo ejecuta en el taller y tres veces en
 tu terminal, y comprueba cada cosa que afirma el reto. Al final guarda lo que dijo `rustc` en
 `contenido/instantaneas/05-el-puerto/R05.60.snap`. La primera vez es nueva, así que la orden
 termina pidiéndote que la revises:
@@ -239,6 +264,8 @@ cargo xtask contenido --verificar --raiz xtask/tests/mal-etiquetados --sin-insta
 
 ## Cuando esté listo
 
-1. `cargo xtask contenido --verificar` termina con «0 errores».
-2. Juégalo tú mismo en voz alta: ¿se entiende la pregunta? ¿Tienta cada opción equivocada?
+1. `cargo xtask contenido --verificar` termina con «0 errores». Los retos que no han cambiado no se
+   vuelven a compilar: la orden recuerda el resultado en `target/contenido-cache`.
+2. Juégalo tú mismo en voz alta: ¿se entiende la pregunta? ¿Tienta cada opción equivocada? Se puede
+   hacer en la terminal, sin abrir el juego, con `cargo xtask reto jugar R05.60`.
 3. Deja `estado = "borrador"` hasta que lo haya jugado otra persona; entonces, `revisado`.

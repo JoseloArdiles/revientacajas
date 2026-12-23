@@ -830,6 +830,7 @@ fn el_contenido_del_taller_va_y_vuelve_por_json() {
     let contenido = ContenidoTaller {
         retos: vec![j06(), j15(), chivato(), pf6()],
         encargos: Vec::new(),
+        ..ContenidoTaller::default()
     };
     let json = serde_json::to_string(&contenido).unwrap();
     assert_eq!(ContenidoTaller::leer(&json).unwrap(), contenido);

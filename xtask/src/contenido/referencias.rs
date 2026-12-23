@@ -12,7 +12,9 @@ use super::Problemas;
 use super::catalogos::buscar_ciclo;
 use super::compilar::tabla_de_la_traza;
 use super::distrito::Aspecto;
+use super::escribano;
 use super::fuente::*;
+use super::glosario;
 use super::leer::{Contenido, Distrito, RetoLeido};
 use super::validar::codigo_canonico;
 
@@ -25,6 +27,8 @@ const PRIMER_J_DE_ESCRIBIR: u32 = 3;
 
 pub fn validar(contenido: &Contenido, repo: &Path, problemas: &mut Problemas) {
     validar_catalogos(contenido, problemas);
+    escribano::validar_referencias(contenido, problemas);
+    glosario::validar_referencias(contenido, problemas);
     for distrito in &contenido.distritos {
         validar_distrito(contenido, distrito, repo, problemas);
         for reto in &distrito.retos {
@@ -35,10 +39,11 @@ pub fn validar(contenido: &Contenido, repo: &Path, problemas: &mut Problemas) {
     validar_ranuras(contenido, problemas);
 }
 
-/// El capítulo del temario de un identificador: `R05.51`, `C05.4`, `G05-mover-string` y `J05` son del
-/// 5.
+/// El capítulo del temario de un identificador: `R05.51`, `C05.4`, `G05-mover-string`, `J05` y `PL05.1`
+/// son del 5.
 pub fn capitulo_de(id: &str) -> Option<u32> {
-    id.get(1..3)?.parse().ok()
+    let desde = id.find(|c: char| c.is_ascii_digit())?;
+    id.get(desde..desde + 2)?.parse().ok()
 }
 
 fn validar_catalogos(contenido: &Contenido, problemas: &mut Problemas) {
@@ -221,7 +226,7 @@ fn validar_caja_montada(distrito: &Distrito, caja: &CajaMontada, problemas: &mut
         );
         return;
     };
-    comprobar_publicado(distrito, montaje, &caja.campo, problemas);
+    comprobar_publicado(distrito, montaje, ruta, &caja.campo, problemas);
     if tabla.de.as_deref() != caja.reto {
         problemas.error(
             &montaje.ruta,
@@ -258,7 +263,7 @@ fn validar_caja_montada(distrito: &Distrito, caja: &CajaMontada, problemas: &mut
         );
         return;
     };
-    comprobar_publicado(distrito, reto, &caja.campo, problemas);
+    comprobar_publicado(distrito, reto, ruta, &caja.campo, problemas);
     let Some(escribir) = &reto.fuente.escribir else {
         problemas.error(
             ruta,
@@ -443,7 +448,7 @@ fn validar_variante(
             format!("es {nivel:?} y {} es {:?}", f.id, f.nivel),
         );
     }
-    comprobar_publicado(distrito, reto, campo, problemas);
+    comprobar_publicado(distrito, reto, ruta, campo, problemas);
     if f.plataformas
         .as_ref()
         .is_some_and(|p| !p.contains(&Plataforma::Web))
@@ -461,14 +466,14 @@ fn validar_variante(
 
 /// Una caja no puede usar un reto retirado. Y si el distrito está publicado, tampoco uno a medias: la
 /// versión publicada solo trae los retos `publicado`.
-fn comprobar_publicado(
+pub(super) fn comprobar_publicado(
     distrito: &Distrito,
     reto: &RetoLeido,
+    ruta: &str,
     campo: &str,
     problemas: &mut Problemas,
 ) {
     let f = &reto.fuente;
-    let ruta = distrito.ruta.as_str();
     if f.estado == Estado::Retirado {
         problemas.error(ruta, campo, format!("{} está retirado", f.id));
     } else if distrito.fuente.publicado && f.estado != Estado::Publicado {

@@ -8,6 +8,7 @@ use super::{Correccion, Estado, Parte, Respuesta, Solucion, no_encaja};
 use crate::error::ErrorNucleo;
 use crate::fichas::{nombres as nombres_de, por_su_papel};
 
+// rayos-x: inicio escribir_codigo
 pub(super) fn corregir(
     plantilla: Option<&str>,
     aceptados: &[String],
@@ -36,6 +37,7 @@ pub(super) fn corregir(
     };
     Ok(vec![parte].into())
 }
+// rayos-x: fin
 
 pub(super) fn soluciones(aceptados: &[String]) -> Option<Vec<Solucion>> {
     let lista = aceptados.iter().map(|texto| Solucion {

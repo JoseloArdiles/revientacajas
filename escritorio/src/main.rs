@@ -182,6 +182,7 @@ fn main() {
             recuperar_partida,
             vaciar_borradas,
             exportar_partida,
+            guardar_archivo,
             importar_partida,
             #[cfg(feature = "datos-uso")]
             datos_uso::datos_uso_enviar,

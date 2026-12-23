@@ -13,21 +13,30 @@ use ::taller::ContenidoTaller;
 use ::taller::etapas::Validacion;
 use ::taller::retos::{Forma, QuePrueba};
 use memoria::Laminas;
-use nucleo::contenido::{Cuerpo, Indice};
+use nucleo::contenido::{BloquePlan, ClaseParte, Cuerpo, Dictamen, Indice, ParteFicha, Personaje};
+use nucleo::contenido::{PlanDelJefe, Valoracion};
 use nucleo::evaluar::{evaluar, soluciones};
-use nucleo::{Baraja, CajaId, Catalogo, Parada, Respuesta, RetoId, Veredicto};
+use nucleo::{Baraja, CajaId, Catalogo, Parada, Respuesta, RetoId, Veredicto, VistaReto};
 use tempfile::TempDir;
+use xtask::contenido::ejecucion::{self, Diag, Entorno};
+use xtask::contenido::instantaneas::{self, Instantanea, TrabajoGuardado};
 use xtask::contenido::json::{self, ArchivoJson, Perfil};
+use xtask::contenido::jugar::{self, Mesa};
 use xtask::contenido::leer::{self, Contenido};
 use xtask::contenido::{
-    Problemas, compilar, correccion, laminas, taller, textos, validar, verificar,
+    Problemas, autoria, compilar, correccion, laminas, plan, taller, textos, validar, verificar,
 };
 
 const DISTRITO: &str = "contenido/distritos/03-calle-de-prueba/distrito.toml";
 const RETOS: &str = "contenido/distritos/03-calle-de-prueba/retos";
 const CAJA: &str = "contenido/distritos/03-calle-de-prueba/caja-distrito";
+const PLAN: &str = "contenido/distritos/03-calle-de-prueba/plan.md";
+const GLOSARIO: &str = "contenido/glosario.toml";
 const GUION: &str = "contenido/distritos/03-calle-de-prueba/guiones/G03-mover.toml";
 const MINIJUEGO: &str = "contenido/distritos/03-calle-de-prueba/minijuegos/M1-prueba.toml";
+
+const PLANTILLA: &str = "contenido/distritos/03-calle-de-prueba/plantillas/PL03.1-prueba.toml";
+const ERRORES: &str = "contenido/errores-rustc.toml";
 
 /// El programa de la caja del distrito; sus pasos lo piden por trozos.
 const PROGRAMA: &str = r#"fn abrir(vueltas: u32) -> u32 {
@@ -51,10 +60,7 @@ impl Mini {
         mini.pon("contenido/malentendidos.toml", MALENTENDIDOS);
         mini.pon("contenido/libro.toml", LIBRO);
         mini.pon(DISTRITO, &distrito());
-        mini.pon(
-            &DISTRITO.replace("distrito.toml", "plan.md"),
-            "El plan del Jefe.\n",
-        );
+        mini.pon(PLAN, PLAN_DEL_JEFE);
         for n in 1..=24 {
             // La primera variante de cada ranura es de un tipo y la segunda, de otro.
             let texto = if n % 2 == 1 {
@@ -158,6 +164,19 @@ impl Validado {
     }
 }
 
+/// El `rustc` del taller. En la CI tiene que estar; en un equipo sin él, la prueba se salta y lo dice.
+fn con_rustc() -> Option<Entorno> {
+    let repo = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+    match verificar::preparar(repo) {
+        Ok(entorno) => Some(entorno),
+        Err(motivo) => {
+            assert!(std::env::var_os("CI").is_none(), "{motivo}");
+            eprintln!("Sin rustc para verificar ({motivo}): se salta esta prueba");
+            None
+        }
+    }
+}
+
 fn reto(id: &str) -> String {
     format!("{RETOS}/{id}-prueba.toml")
 }
@@ -178,13 +197,9 @@ fn con_programa(id: &str, texto: &str) -> String {
 #[test]
 fn un_distrito_terminado_pasa_entero() {
     let lista = Mini::completo().validado().mensajes();
-    // Quedan dos avisos, y los dos se esperan.
-    assert_eq!(lista.len(), 2, "{lista:#?}");
+    // Queda un aviso, y se espera.
+    assert_eq!(lista.len(), 1, "{lista:#?}");
     assert!(lista[0].contains("sin guion canónico: C03.2"), "{lista:#?}");
-    assert!(
-        lista[1].contains("«escribir» todavía no se verifican"),
-        "{lista:#?}"
-    );
 }
 
 #[test]
@@ -356,7 +371,9 @@ fn arreglar_completar_trazar_y_escribir_llegan_listos_para_corregir() {
     let nada = validado.carpeta.path().join("sin-instantaneas");
     let compilado = |id: &str| {
         let leido = validado.contenido.buscar(id).unwrap();
-        compilar::compilar(&validado.contenido, leido, &nada, &mut Problemas::default()).unwrap()
+        compilar::compilar(&validado.contenido, leido, &nada, &mut Problemas::default())
+            .unwrap()
+            .reto
     };
     for (id, ..) in retos {
         correccion::comprobar(&compilado(id), id, &mut problemas);
@@ -507,6 +524,439 @@ fn lo_del_taller_va_aparte() {
     assert!(publicado.retos.is_empty());
 }
 
+/// Un reto con huecos da varios parecidos, y desde ahí cada uno es un reto normal.
+#[test]
+fn de_una_plantilla_salen_sus_variantes() {
+    let con_plantilla = || {
+        Mini::completo().con(PLANTILLA, PREDECIR_PLANTILLA).cambia(
+            DISTRITO,
+            "\"R03.12\"]",
+            "\"R03.12\", \"PL03.1\"]",
+        )
+    };
+    let mut validado = con_plantilla().validado();
+    assert_eq!(
+        validado.problemas.errores(),
+        0,
+        "{:#?}",
+        validado.mensajes()
+    );
+    let ids: Vec<&str> = validado
+        .contenido
+        .retos()
+        .filter(|r| r.variante.is_some())
+        .map(|r| r.fuente.id.as_str())
+        .collect();
+    assert_eq!(ids, ["PL03.1~1", "PL03.1~2", "PL03.1~3"]);
+    let segunda = &validado.contenido.buscar("PL03.1~2").unwrap().fuente;
+    assert_eq!(segunda.explicacion, "«ganzúa» ocupa 7 bytes.");
+    assert!(segunda.codigo.as_ref().unwrap().contains("\"ganzúa\""));
+    // La rueda que cita la plantilla puede salir con cualquiera de ellas.
+    let ranura = &validado.contenido.distritos[0].fuente.cajas[1].ranuras[1];
+    assert_eq!(ranura.variantes.len(), 5);
+
+    // Sin la instantánea no se sabe qué imprimen, y no se puede publicar.
+    let generar = |validado: &Validado| {
+        let mut problemas = Problemas::default();
+        let instantaneas = validado.carpeta.path().join("contenido/instantaneas");
+        json::generar(
+            &validado.contenido,
+            &instantaneas,
+            Perfil::Publicacion,
+            &mut problemas,
+        )
+        .map(|archivos| (archivos, problemas))
+    };
+    let (_, problemas) = generar(&validado).unwrap();
+    assert_eq!(problemas.errores(), 3, "{:#?}", problemas.lista);
+
+    // Con lo que dijo rustc, sí. La de otra versión de la plantilla no vale.
+    let Some(entorno) = con_rustc() else {
+        return;
+    };
+    let carpeta = validado.carpeta.path().join("contenido/instantaneas");
+    let guardar = |validado: &Validado, carpeta: &Path| {
+        for reto in validado.contenido.retos().filter(|r| r.variante.is_some()) {
+            let trabajos = verificar::trabajos(reto, &mut Problemas::default());
+            let original = &trabajos[0];
+            let hecho = ejecucion::compilar_y_ejecutar(
+                &entorno,
+                &original.programa,
+                "",
+                &[],
+                ejecucion::Encargo {
+                    ejecutar: true,
+                    nativo: false,
+                },
+            );
+            let datos = instantaneas::construir(reto, "rustc", &[(original, &hecho)]);
+            let texto = serde_json::to_string(&datos).unwrap();
+            let suya = carpeta.join(&reto.distrito);
+            fs::create_dir_all(&suya).unwrap();
+            fs::write(
+                suya.join(format!("{}.snap", reto.fuente.id)),
+                format!("---\nsource: prueba\n---\n{texto}\n"),
+            )
+            .unwrap();
+        }
+    };
+    guardar(&validado, &carpeta);
+    let (archivos, problemas) = generar(&validado).unwrap();
+    assert_eq!(problemas.errores(), 0, "{:#?}", problemas.lista);
+    let mut catalogo = Catalogo::desde_json(&archivos[0].texto).unwrap();
+    catalogo.cargar_json::<Laminas>(&archivos[1].texto).unwrap();
+    let compilado = catalogo.reto(&RetoId("PL03.1~2".into())).unwrap();
+    assert_eq!(
+        compilado.dictamen,
+        Some(Dictamen::Compila {
+            salida: "7\n".into()
+        })
+    );
+    // Cambia una palabra, y lo guardado de esa variante deja de valer.
+    let suya = validado.contenido.distritos[0]
+        .retos
+        .iter_mut()
+        .find(|r| r.fuente.id == "PL03.1~3")
+        .unwrap();
+    let codigo = suya.fuente.codigo.as_mut().unwrap();
+    *codigo = codigo.replace("candado", "candil");
+    let (_, problemas) = generar(&validado).unwrap();
+    assert_eq!(problemas.errores(), 1, "{:#?}", problemas.lista);
+}
+
+#[test]
+fn una_plantilla_mal_escrita() {
+    let mal = |de: &str, a: &str, mensaje: &str| {
+        Mini::completo()
+            .con(PLANTILLA, PREDECIR_PLANTILLA)
+            .cambia(PLANTILLA, de, a)
+            .dice(PLANTILLA, mensaje);
+    };
+    mal(", \"candado\"]", "]", "tienen que medir lo mismo");
+    mal(
+        "bytes = [",
+        "sobra = [\"1\", \"2\", \"3\"]\nbytes = [",
+        "«sobra» no se usa",
+    );
+    mal(
+        "«{{palabra}}» ocupa",
+        "«{{palabro}}» ocupa",
+        "falta «palabro»",
+    );
+    mal(
+        "[parametros]",
+        "combinar = true\n\n[parametros]\notras = [\"a\", \"b\", \"c\"]",
+        "salen 27 variantes",
+    );
+    mal(
+        "salida_de = \"ejecucion\"\n",
+        "",
+        "si compila, se declara lo que imprime",
+    );
+    mal(
+        "resultado = \"compila\"",
+        "resultado = \"compila\"\nsalida = \"4\"",
+        "la dice rustc",
+    );
+    mal(
+        "id = \"PL03.1\"",
+        "id = \"R03.90\"",
+        "o PL05.1 en las plantillas",
+    );
+    mal(
+        "[\"año\", \"ganzúa\", \"candado\"]\nbytes = [\"4\"",
+        "[\"candado\", \"ganzúa\", \"candado\"]\nbytes = [\"7\"",
+        "las variantes 1 y 3 son iguales",
+    );
+    mal(
+        "modo = \"escribir\"",
+        "modo = \"elegir\"",
+        "una plantilla es de tipo",
+    );
+    // Y al revés: un reto normal no lleva parámetros.
+    let r33 = reto("R03.33");
+    Mini::completo()
+        .cambia(
+            &r33,
+            "[predecir_salida]",
+            "[parametros]\na = [\"1\", \"2\"]\n\n[predecir_salida]",
+        )
+        .dice(&r33, "son solo de las plantillas");
+}
+
+/// Lo que dijo `rustc` de R03.41, como lo guarda `--verificar`.
+fn con_instantanea(mini: Mini) -> Mini {
+    let parte = |clase, linea, original: &str| ParteFicha {
+        linea,
+        ..ParteFicha::nueva(clase, original)
+    };
+    let diagnostico = Diag {
+        nivel: "error".into(),
+        codigo: Some("E0382".into()),
+        mensaje: "borrow of moved value: `botin`".into(),
+        archivo: None,
+        linea: Some(5),
+        columna: Some(16),
+        texto: "error[E0382]: borrow of moved value: `botin`\n5 |     println!(\"{botin}\");\n  |                ^^^^^ value borrowed here after move\n3 |     let maleta = botin;\n  |                  ----- value moved here\n  = help: consider cloning".into(),
+        partes: vec![
+            parte(ClaseParte::Principal, Some(5), "value borrowed here after move"),
+            parte(ClaseParte::Etiqueta, Some(3), "value moved here"),
+            parte(ClaseParte::Ayuda, None, "consider cloning"),
+        ],
+        relacionadas: Vec::new(),
+    };
+    let datos = Instantanea {
+        reto: "R03.41".into(),
+        rustc: "rustc 1.100.0".into(),
+        programa: None,
+        trabajos: vec![TrabajoGuardado {
+            nombre: "original".into(),
+            compila: false,
+            diagnosticos: vec![diagnostico],
+            salida: None,
+            fin: None,
+            ejecuciones_nativas_iguales: None,
+        }],
+    };
+    let texto = serde_json::to_string_pretty(&datos).unwrap();
+    mini.con(
+        "contenido/instantaneas/03-calle-de-prueba/R03.41.snap",
+        &format!("---\nsource: prueba\n---\n{texto}\n"),
+    )
+}
+
+/// `rustc` habla en inglés: el Escribano lo traduce, y nada llega sin traducir a lo publicado.
+#[test]
+fn el_escribano_traduce_lo_que_dijo_rustc() {
+    let con_fichas = || con_instantanea(Mini::completo().con(ERRORES, ERRORES_RUSTC));
+    let anotado = con_fichas().cambia(
+        &reto("R03.41"),
+        "[senalar]",
+        "[escribano]\nanotaciones = [{ linea = 3, texto = \"Aquí `botin` da su llave.\" }]\n\n[senalar]",
+    );
+    let archivos = anotado.validado().json(Perfil::Publicacion);
+    let mut catalogo = Catalogo::desde_json(&archivos[0].texto).unwrap();
+    catalogo.cargar_json::<Laminas>(&archivos[1].texto).unwrap();
+    let compilado = catalogo.reto(&RetoId("R03.41".into())).unwrap();
+    let Some(Dictamen::NoCompila { errores }) = &compilado.dictamen else {
+        panic!("{:?}", compilado.dictamen);
+    };
+    let error = &errores[0];
+    let traducciones: Vec<&str> = error
+        .partes
+        .iter()
+        .map(|p| p.traduccion.as_deref().unwrap())
+        .collect();
+    assert_eq!(
+        traducciones,
+        [
+            "Se presta `botin`, pero su llave ya se entregó.",
+            "Se usa aquí.",
+            // La nota del reto manda sobre la de siempre.
+            "Aquí `botin` da su llave.",
+            "Haz una copia.",
+        ]
+    );
+    for parte in &error.partes {
+        let en = parte.en.unwrap() as usize;
+        assert!(error.texto[en..].starts_with(&parte.original), "{parte:?}");
+    }
+    assert_eq!(error.partes[3].valoracion, Some(Valoracion::AVeces));
+    let ficha = catalogo.ficha_de_error("E0382").unwrap();
+    assert_eq!(ficha.arreglos.len(), 1);
+    // La ficha que nadie necesita no viaja, pero el taller las lleva todas.
+    assert!(catalogo.ficha_de_error("E0384").is_none());
+    let del_taller = taller::reunir(&con_fichas().validado().contenido, Perfil::Publicacion);
+    assert_eq!(del_taller.escribano.articulos.len(), 2);
+
+    // Lo que falta por traducir: un error en lo publicado y un aviso en un borrador.
+    let falta = |mini: Mini| {
+        let validado = mini.validado();
+        assert_eq!(
+            validado.problemas.errores(),
+            0,
+            "{:#?}",
+            validado.mensajes()
+        );
+        let mut problemas = Problemas::default();
+        let instantaneas = validado.carpeta.path().join("contenido/instantaneas");
+        json::generar(
+            &validado.contenido,
+            &instantaneas,
+            Perfil::Desarrollo,
+            &mut problemas,
+        )
+        .unwrap();
+        let suyos = problemas.lista.iter().map(|p| p.to_string());
+        let suyos: Vec<String> = suyos.filter(|m| m.contains("Escribano")).collect();
+        (problemas.errores(), suyos)
+    };
+    let sin_etiqueta = || con_fichas().cambia(ERRORES, "value moved here", "otra cosa");
+    let (errores, lista) = falta(sin_etiqueta());
+    assert_eq!((errores, lista.len()), (1, 1), "{lista:#?}");
+    assert!(
+        lista[0].contains("la etiqueta «value moved here» (E0382)"),
+        "{lista:#?}"
+    );
+    let borrador = sin_etiqueta().cambia(
+        &reto("R03.41"),
+        "estado = \"publicado\"",
+        "estado = \"borrador\"",
+    );
+    let (errores, lista) = falta(borrador);
+    assert_eq!((errores, lista.len()), (0, 1), "{lista:#?}");
+    // Una nota en una línea que rustc no marca no se vería nunca.
+    let (errores, lista) = falta(con_fichas().cambia(
+        &reto("R03.41"),
+        "[senalar]",
+        "[escribano]\nanotaciones = [{ linea = 2, texto = \"Nada.\" }]\n\n[senalar]",
+    ));
+    assert_eq!(errores, 1, "{lista:#?}");
+}
+
+/// El catálogo de los errores, mal escrito.
+#[test]
+fn las_fichas_del_escribano_mal_escritas() {
+    for (de, a, donde, mensaje) in [
+        ("`{v}`, pero", "`{x}`, pero", "E0382", "ningún `(?P<x>...)`"),
+        ("(?P<v>[^`]+)", "(?P<v>[^`]+", "E0382", "no vale"),
+        (
+            "Artículo E0382",
+            "Artículo E0381",
+            "E0382",
+            "nombrar el código",
+        ),
+        (
+            "codigo = \"E0384\"",
+            "codigo = \"E0382\"",
+            "E0382",
+            "repetido",
+        ),
+        (
+            "codigo = \"E0384\"",
+            "codigo = \"Raro 1\"",
+            "Raro 1",
+            "formato de `codigo`",
+        ),
+        (
+            "libro = \"3.3\"",
+            "libro = \"33.3\"",
+            "E0382",
+            "no está en libro.toml",
+        ),
+        (
+            "libro = \"3.3\"",
+            "libro = \"3.3\"\nguion = \"G99-nada\"",
+            "E0382",
+            "no existe",
+        ),
+    ] {
+        Mini::completo()
+            .con(ERRORES, ERRORES_RUSTC)
+            .cambia(ERRORES, de, a)
+            .dice(donde, mensaje);
+    }
+}
+
+/// Lo de escribir código se comprueba con `rustc` y con el mismo código que lo juzga en el escritorio.
+#[test]
+fn lo_del_taller_se_prueba_de_verdad() {
+    let Some(entorno) = con_rustc() else {
+        return;
+    };
+    let (programa, bits, encargo, con_red) = (
+        reto("R03.56"),
+        reto("R03.55"),
+        reto("R03.57"),
+        reto("R03.58"),
+    );
+    let j03 = format!("{CAJA}/J03-prueba.toml");
+    let bueno = || {
+        let mut mini = Mini::completo();
+        mini.pon("examples/etapa03_alarma.rs", "fn main() {}\n");
+        for (ruta, id, tipo, texto) in [
+            (&programa, "R03.56", "escribir", ESCRIBIR_PROGRAMA),
+            (&bits, "R03.55", "escribir", ESCRIBIR_BITS),
+            (&encargo, "R03.57", "encargo", ENCARGO),
+            (&con_red, "R03.58", "escribir", ESCRIBIR_CON_RED),
+        ] {
+            let cabecera = cabecera(id, tipo, "N3", "Escríbelo así:").replace(", lineas = [3]", "");
+            mini.pon(ruta, &format!("{cabecera}{texto}"));
+        }
+        // De las etapas de mentira, el taller no tiene ninguna.
+        mini.cambia(&encargo, "etapa03_prueba", "etapa03_alarma")
+    };
+    let revisar = |mini: Mini| {
+        let mut validado = mini.validado();
+        assert_eq!(
+            validado.problemas.errores(),
+            0,
+            "{:#?}",
+            validado.mensajes()
+        );
+        validado.contenido.distritos[0].retos.retain(|r| {
+            ["J03", "R03.55", "R03.56", "R03.57", "R03.58"].contains(&r.fuente.id.as_str())
+        });
+        let resumen = verificar::verificar(
+            &validado.contenido,
+            &entorno,
+            &verificar::Opciones {
+                hilos: 4,
+                repo: validado.carpeta.path().to_path_buf(),
+                instantaneas: None,
+            },
+        );
+        let del_taller = resumen.del_taller;
+        assert_eq!((del_taller.retos, del_taller.encargos), (3, 1));
+        assert_eq!(del_taller.impostores, 3);
+        let mensajes: Vec<String> = resumen
+            .problemas
+            .lista
+            .iter()
+            .map(|p| p.to_string())
+            .collect();
+        mensajes
+    };
+    assert_eq!(revisar(bueno()), Vec::<String>::new());
+
+    let malo = bueno()
+        // La plantilla ya funciona, y al impostor no lo caza ninguna prueba oculta.
+        .cambia(&j03, "    todo!()", "    2 * vueltas")
+        .cambia(
+            &j03,
+            "vueltas + 2 }",
+            "if vueltas == 4 { 0 } else { vueltas * 2 } }",
+        )
+        // La solución no hace lo que dice la prueba.
+        .cambia(&programa, "salida = \"1\"", "salida = \"9\"")
+        // `usize` no mide lo mismo en el taller que en la terminal.
+        .cambia(&bits, "{}\", 40 + 2", "{}\", usize::BITS + 10")
+        // La etapa ya lo escribe sin tocar nada.
+        .cambia(&encargo, "¡Aviso!", "Gira el dial")
+        // Uno de los programas que se dan por buenos escribe otra cosa.
+        .cambia(&con_red, "4 + 4", "4 + 5");
+    let lista = revisar(malo);
+    for (donde, mensaje) in [
+        ("[escribir].plantilla", "ya pasa todas las pruebas"),
+        ("«se queda corta", "solo lo caza una prueba que se ve"),
+        ("«Cuenta otro botín»", "se esperaba `9`"),
+        (
+            "«Cuarenta y dos»",
+            "no imprime lo mismo en el taller que en la terminal",
+        ),
+        ("[encargo]", "ya está hecho en la etapa original"),
+        ("[escribir].aceptados[1]", ""),
+    ] {
+        assert!(
+            lista
+                .iter()
+                .any(|m| m.contains(donde) && m.contains(mensaje)),
+            "falta «{donde}» … «{mensaje}» en {lista:#?}"
+        );
+    }
+    assert_eq!(lista.len(), 6, "{lista:#?}");
+}
+
 /// Lo que el taller no podría juzgar se dice al validar, sin compilar nada.
 #[test]
 fn un_reto_del_taller_mal_escrito() {
@@ -586,8 +1036,8 @@ fn un_reto_del_taller_mal_escrito() {
         ),
         ("salida = \"2\"", "", "falta su `salida`"),
         (
-            "fn main() {\n    match",
-            "fn otra() {\n    match",
+            "fn main() {\n    if",
+            "fn otra() {\n    if",
             "falta su `fn main() { ... }`",
         ),
         (
@@ -684,13 +1134,8 @@ fn un_distrito_que_pesa_de_mas_es_un_error() {
 /// todas.
 #[test]
 fn lo_que_solo_se_ve_con_rustc() {
-    let repo = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
-    let entorno = match verificar::preparar(repo) {
-        Ok(entorno) => entorno,
-        Err(motivo) => {
-            eprintln!("Sin rustc para verificar ({motivo}): se salta esta prueba");
-            return;
-        }
+    let Some(entorno) = con_rustc() else {
+        return;
     };
     let revisar = |mini: Mini| -> Vec<String> {
         let mut validado = mini.validado();
@@ -752,6 +1197,519 @@ fn lo_que_solo_se_ve_con_rustc() {
         "{lista:#?}"
     );
 }
+
+// ---------------------------------------------------------------------------------------------
+// Las órdenes de quien escribe retos
+// ---------------------------------------------------------------------------------------------
+
+/// Cada tipo se juega en la terminal con lo que se teclea: la buena abre y una mala, no.
+#[test]
+fn un_reto_se_juega_en_la_terminal() {
+    let validado = Mini::completo().validado();
+    let instantaneas = validado.carpeta.path().join("contenido/instantaneas");
+    let baraja = Baraja(7);
+    let jugar = |id: &str, teclas: &str| -> (Option<Veredicto>, String) {
+        let leido = validado.contenido.buscar(id).unwrap();
+        let mut problemas = Problemas::default();
+        let compilado =
+            compilar::compilar(&validado.contenido, leido, &instantaneas, &mut problemas);
+        let reto = compilado.unwrap().reto;
+        let vista = VistaReto::de(&reto, baraja);
+        let (mut entrada, mut salida) = (teclas.as_bytes(), Vec::new());
+        let mut mesa = Mesa {
+            entrada: &mut entrada,
+            salida: &mut salida,
+        };
+        jugar::presentar(&reto, &vista, &mut mesa).unwrap();
+        let veredicto = jugar::responder(&vista, &mut mesa).unwrap().map(|r| {
+            let explicacion = evaluar(&reto, baraja, &r).unwrap();
+            jugar::explicar(&explicacion, &vista, &mut mesa).unwrap();
+            explicacion.veredicto
+        });
+        (veredicto, String::from_utf8(salida).unwrap())
+    };
+
+    // ¿Qué imprime?, escribiéndolo. Lo que no se entiende se vuelve a preguntar.
+    let (veredicto, pantalla) = jugar("R03.5", "10\n.\nquizá\nn\n");
+    assert_eq!(veredicto, Some(Veredicto::Abierta), "{pantalla}");
+    assert!(
+        pantalla.contains("   2      let vueltas = 5;"),
+        "{pantalla}"
+    );
+    assert!(pantalla.contains("Eso no lo entiendo."), "{pantalla}");
+    let (veredicto, pantalla) = jugar("R03.5", "7\n.\nn\n");
+    assert_eq!(veredicto, Some(Veredicto::Alarma));
+    assert!(pantalla.contains("[doblar-es-sumar]"), "{pantalla}");
+    assert!(pantalla.contains("La respuesta buena:\n10"), "{pantalla}");
+
+    // Eligiendo: alguna de las opciones es la buena.
+    let bien = |id: &str, posibles: &[&str]| {
+        let abiertas = posibles
+            .iter()
+            .filter(|teclas| jugar(id, teclas).0 == Some(Veredicto::Abierta));
+        assert_eq!(abiertas.count(), 1, "{id}");
+    };
+    bien("R03.1", &["1\n", "2\n", "3\n"]);
+    bien("R03.2", &["s\n1\n", "s\n2\n", "n\n1\n", "n\n2\n", "n\n3\n"]);
+
+    // Un hueco: se ve dónde va.
+    let (veredicto, pantalla) = jugar("R03.32", "vueltas * 2\n");
+    assert_eq!(veredicto, Some(Veredicto::Abierta), "{pantalla}");
+    assert!(pantalla.contains("[ 1 ]"), "{pantalla}");
+
+    // Escribir la caja entera es cosa del taller.
+    assert_eq!(jugar("J03", "").0, None);
+}
+
+#[test]
+fn lo_que_falta_por_cubrir() {
+    let contenido = Mini::completo().validado().contenido;
+    // Los números hasta el 50 son del temario.
+    assert_eq!(autoria::siguiente_id(&contenido, 3), "R03.51");
+    let con_uno = Mini::completo().con(&reto("R03.77"), &de_predecir(77));
+    let contenido_con_uno = con_uno.validado().contenido;
+    assert_eq!(autoria::siguiente_id(&contenido_con_uno, 3), "R03.78");
+    assert_eq!(autoria::siguiente_id(&contenido_con_uno, 9), "R09.51");
+
+    let informe = autoria::cobertura(&contenido);
+    // De C03.1 hay de sobra; de C03.2, ninguno.
+    assert!(!informe.contains("C03.1 "), "{informe}");
+    assert!(informe.contains("C03.2 "), "{informe}");
+    assert!(
+        informe.contains("ninguna opción ataca: nadie-lo-cita."),
+        "{informe}"
+    );
+
+    let guion = contenido.guion("G03-mover").unwrap();
+    let tabla = autoria::tabla_del_guion(guion, None).unwrap();
+    assert!(
+        tabla.contains("mover (a = \"maleta\", de = \"botin\")"),
+        "{tabla}"
+    );
+    assert!(tabla.contains("Aquí para: E0382"), "{tabla}");
+    assert!(
+        tabla.contains("Según sus pasos: no compila: E0382 en la línea 5."),
+        "{tabla}"
+    );
+}
+
+// ---------------------------------------------------------------------------------------------
+// El plan del Jefe y el glosario
+// ---------------------------------------------------------------------------------------------
+
+fn plan_de(mini: Mini) -> PlanDelJefe {
+    let archivos = mini.validado().json(Perfil::Publicacion);
+    let mut catalogo = Catalogo::desde_json(&archivos[0].texto).unwrap();
+    let distrito = archivos.iter().find(|a| a.ruta.starts_with("distritos/"));
+    let _: Laminas = catalogo.cargar_json(&distrito.unwrap().texto).unwrap();
+    catalogo
+        .plan_del_jefe("03-calle-de-prueba")
+        .expect("el plan va con el distrito")
+        .clone()
+}
+
+#[test]
+fn el_plan_del_jefe_llega_en_piezas() {
+    let plan = plan_de(Mini::completo());
+    assert_eq!((plan.titulo.as_str(), plan.minutos), ("La doble vuelta", 4));
+    assert_eq!(plan.etapa.as_deref(), Some("etapa03_prueba"));
+    let titulos: Vec<&str> = plan.pantallas.iter().map(|p| p.titulo.as_str()).collect();
+    assert_eq!(
+        titulos,
+        ["Esta noche", "Lo que falla", "Un trozo", "La regla"]
+    );
+    let preguntas: Vec<&str> = plan.preguntas().map(|r| r.0.as_str()).collect();
+    assert_eq!(preguntas, ["R03.2", "R03.1", "R03.3"]);
+
+    let [texto, dialogo, codigo] = plan.pantallas[0].bloques.as_slice() else {
+        panic!("{:#?}", plan.pantallas[0]);
+    };
+    // Los párrafos y las listas seguidos son un solo texto.
+    let esperado =
+        "Una función es **una herramienta** con nombre.\n\n- Se le da algo.\n- Devuelve algo.";
+    assert!(matches!(texto, BloquePlan::Texto { texto } if texto == esperado));
+    assert!(matches!(
+        dialogo,
+        BloquePlan::Dialogo { quien: Personaje::Jefe, texto } if texto == "Dos vueltas. Ni una más."
+    ));
+    let BloquePlan::Codigo {
+        codigo,
+        salida,
+        errores,
+        panico: false,
+    } = codigo
+    else {
+        panic!("{codigo:#?}");
+    };
+    assert!(codigo.starts_with("fn main() {\n") && codigo.ends_with("}\n"));
+    assert_eq!(salida.as_deref(), Some("8\n"));
+    assert!(errores.is_empty());
+
+    let [lamina, codigo, _] = plan.pantallas[1].bloques.as_slice() else {
+        panic!("{:#?}", plan.pantallas[1]);
+    };
+    assert!(matches!(
+        lamina,
+        BloquePlan::Lamina { guion, paso: Some(2) } if guion == "G03-mover"
+    ));
+    assert!(matches!(
+        codigo,
+        BloquePlan::Codigo { errores, .. } if errores.len() == 1 && errores[0].linea == 5
+    ));
+    // De un trozo viaja solo el trozo, sin lo que hizo falta para compilarlo.
+    assert!(matches!(
+        &plan.pantallas[2].bloques[0],
+        BloquePlan::Codigo { codigo, .. } if codigo == "let vueltas = 4;\nlet doble = vueltas * 2;\n"
+    ));
+}
+
+#[test]
+fn un_plan_mal_escrito() {
+    let linea = |de: &str| {
+        let n = PLAN_DEL_JEFE.lines().position(|l| l.starts_with(de));
+        format!("plan.md: línea {}: ", n.expect("está") + 1)
+    };
+    let cambiado = |de: &str, a: &str| Mini::completo().cambia(PLAN, de, a);
+    for (de, a, donde, mensaje) in [
+        // La cabecera.
+        (
+            "+++\ntitulo",
+            "titulo",
+            "línea 1".into(),
+            "entre dos líneas «+++»",
+        ),
+        (
+            "minutos = 4",
+            "minuto = 4",
+            linea("minutos"),
+            "¿Querías decir «minutos»?",
+        ),
+        (
+            "\"jefe\"",
+            "\"reme\"",
+            linea("personaje"),
+            "«reme» no es válido",
+        ),
+        (
+            "minutos = 4",
+            "minutos = 12",
+            "minutos".into(),
+            "3 a 10 minutos",
+        ),
+        (
+            "[\"R03.1\", \"R03.3\"]",
+            "[\"R03.1\"]",
+            "sin_chuleta".into(),
+            "son 2 preguntas",
+        ),
+        (
+            "libro = [\"3.3\"]",
+            "libro = [\"9.9\"]",
+            "libro".into(),
+            "la sección 9.9",
+        ),
+        // Los bloques.
+        (
+            ":::pantalla La regla\n",
+            "",
+            "plan.md: ".into(),
+            "tiene 3 pantallas y van de 4 a 8",
+        ),
+        (
+            ":::regla\n",
+            ":::cuaderno\n",
+            "plan.md: ".into(),
+            "`:::regla`, y este tiene 0",
+        ),
+        (
+            ":::dialogo jefe",
+            ":::dialogo gerente",
+            linea(":::dialogo"),
+            "no es un personaje",
+        ),
+        (
+            ":::pregunta R03.2",
+            ":::prregunta R03.2",
+            linea(":::pregunta"),
+            "no hay ninguna directiva",
+        ),
+        (
+            ":::pregunta R03.2",
+            ":::pregunta",
+            linea(":::pregunta"),
+            "le falta algo detrás",
+        ),
+        (
+            "más.\n:::\n",
+            "más.\n",
+            linea(":::dialogo"),
+            "saca de aquí el otro bloque",
+        ),
+        // El código.
+        (
+            "```rust salida",
+            "```rust",
+            linea("```rust salida"),
+            "falta decir qué pasa",
+        ),
+        (
+            "```text",
+            "```",
+            linea("```rust salida"),
+            "va un bloque `text`",
+        ),
+        (
+            "E0382@5",
+            "E0382",
+            linea("```rust no-compila"),
+            "es E0382@5",
+        ),
+        // Lo que cita.
+        (
+            "paso=2",
+            "paso=99",
+            linea(":::visual"),
+            "pasos, contando desde 1",
+        ),
+        (
+            "G03-mover",
+            "G03-nada",
+            linea(":::visual"),
+            "el guion G03-nada no existe",
+        ),
+        (
+            ":::pregunta R03.2",
+            ":::pregunta R03.99",
+            linea(":::pregunta"),
+            "el reto R03.99 no está",
+        ),
+        (
+            ":::pregunta R03.2",
+            ":::pregunta R03.5",
+            linea(":::pregunta"),
+            "solo se preguntan retos N1",
+        ),
+        (
+            ":::pregunta R03.2",
+            ":::pregunta R03.1",
+            "sin_chuleta".into(),
+            "R03.1 ya se pregunta antes",
+        ),
+        // Los textos.
+        (
+            "Dos vueltas, una llave.",
+            &"vuelta ".repeat(13),
+            linea(":::regla"),
+            "13 palabras (máximo 12)",
+        ),
+        (
+            "Una función es",
+            &format!("{}es", "herramienta ".repeat(130)),
+            linea(":::pantalla"),
+            "pártela en dos",
+        ),
+        (
+            "Dos vueltas. Ni",
+            "Mire usted. Ni",
+            linea(":::dialogo"),
+            "solo el Escribano habla de usted",
+        ),
+    ] {
+        cambiado(de, a).dice(&donde, mensaje);
+    }
+}
+
+#[test]
+fn el_codigo_del_plan_se_comprueba_con_rustc() {
+    let Some(entorno) = con_rustc() else {
+        return;
+    };
+    let revisar = |de: &str, a: &str| -> Vec<String> {
+        let mut validado = Mini::completo().cambia(PLAN, de, a).validado();
+        assert_eq!(
+            validado.problemas.errores(),
+            0,
+            "{:#?}",
+            validado.mensajes()
+        );
+        validado.contenido.distritos[0].retos.clear();
+        let mut problemas = Problemas::default();
+        let hechos = plan::verificar(&validado.contenido, &entorno, 4, &mut problemas);
+        assert_eq!((hechos.planes, hechos.programas), (1, 3));
+        problemas.lista.iter().map(|p| p.to_string()).collect()
+    };
+    let lista = revisar("titulo", "titulo");
+    assert!(lista.is_empty(), "{lista:#?}");
+    for (de, a, mensaje) in [
+        ("```text\n8", "```text\n9", "8"),
+        (
+            "E0382@5",
+            "E0382@4",
+            "en la línea 5, pero declaras la línea 4",
+        ),
+        ("vueltas * 2;\n```", "vuelta * 2;\n```", "E0425"),
+        (
+            "    let vueltas = 4;",
+            "    let  vueltas = 4;",
+            "formato de rustfmt",
+        ),
+    ] {
+        let lista = revisar(de, a);
+        assert_eq!(lista.len(), 1, "{lista:#?}");
+        assert!(lista[0].contains(mensaje), "«{mensaje}» en {lista:#?}");
+    }
+}
+
+#[test]
+fn el_glosario() {
+    let con_glosario = |texto: &str| {
+        Mini::completo().con(GLOSARIO, texto).cambia(
+            PLAN,
+            "**una herramienta**",
+            "[[funcion|una herramienta]]",
+        )
+    };
+    let archivos = con_glosario(TERMINOS).validado().json(Perfil::Publicacion);
+    let mut catalogo = Catalogo::desde_json(&archivos[0].texto).unwrap();
+    let coleccion = archivos.iter().find(|a| a.ruta.starts_with("coleccion."));
+    catalogo
+        .cargar_coleccion(&coleccion.unwrap().texto)
+        .unwrap();
+    let glosario = catalogo.coleccion();
+    let ids: Vec<&str> = glosario.glosario.iter().map(|t| t.id.as_str()).collect();
+    assert_eq!(ids, ["ambito", "funcion"], "por orden alfabético");
+    let funcion = glosario.termino("funcion").unwrap();
+    assert_eq!(funcion.termino, "función");
+    assert_eq!(funcion.original.as_deref(), Some("function"));
+    assert_eq!(funcion.parada, Parada::Numero(3));
+
+    // Citar algo que no está, en un texto o en un concepto.
+    con_glosario(&TERMINOS.replace("\"funcion\"", "\"metodo\"")).dice(
+        "plan.md",
+        "cita «[[funcion]]», que no está en glosario.toml",
+    );
+    con_glosario(TERMINOS)
+        .cambia(
+            "contenido/conceptos.toml",
+            "llave = ",
+            "glosario = [\"nada\"]\nllave = ",
+        )
+        .dice("conceptos.toml", "cita «[[nada]]»");
+    for (de, a, mensaje) in [
+        (
+            "Un trozo de programa",
+            "Una función o trozo",
+            "usa «función»",
+        ),
+        (
+            "03-calle-de-prueba",
+            "09-nada",
+            "que se explica más adelante, en 09-nada",
+        ),
+        ("03-calle-de-prueba", "calle", "no es un distrito"),
+        ("id = \"ambito\"", "id = \"funcion\"", "está repetido"),
+        ("libro = \"3.3\"", "libro = \"8.8\"", "la sección 8.8"),
+        (
+            "metafora = \"la herramienta\"",
+            &format!("metafora = \"{}\"", "x".repeat(41)),
+            "máximo 40",
+        ),
+    ] {
+        con_glosario(&TERMINOS.replacen(de, a, 1)).dice("", mensaje);
+    }
+}
+
+const TERMINOS: &str = r#"#:schema esquema/glosario.schema.json
+[[termino]]
+id = "funcion"
+termino = "función"
+original = "function"
+metafora = "la herramienta"
+definicion = "Un trozo de programa con nombre, que se puede usar muchas veces."
+libro = "3.3"
+distrito = "03-calle-de-prueba"
+
+[[termino]]
+id = "ambito"
+termino = "ámbito"
+definicion = "Desde dónde se puede usar una variable."
+distrito = "03-calle-de-prueba"
+"#;
+
+const PLAN_DEL_JEFE: &str = r#"+++
+titulo = "La doble vuelta"
+personaje = "jefe"
+libro = ["3.3"]
+minutos = 4
+sin_chuleta = ["R03.1", "R03.3"]
++++
+
+:::pantalla Esta noche
+
+Una función es **una herramienta** con nombre.
+
+- Se le da algo.
+- Devuelve algo.
+
+:::dialogo jefe
+Dos vueltas. Ni una más.
+:::
+
+```rust salida
+fn main() {
+    let vueltas = 4;
+    println!("{}", vueltas * 2);
+}
+```
+
+```text
+8
+```
+
+:::pantalla Lo que falla
+
+:::visual G03-mover paso=2
+
+```rust no-compila E0382@5
+fn main() {
+    let botin = String::from("oro");
+    let maleta = botin;
+    println!("{maleta}");
+    println!("{botin}");
+}
+```
+
+:::pregunta R03.2
+
+:::pantalla Un trozo
+
+```rust fragmento
+let vueltas = 4;
+let doble = vueltas * 2;
+```
+
+:::simplificado
+Una función también puede no devolver nada.
+:::
+
+:::cuaderno
+Una función se escribe una vez y se usa muchas.
+:::
+
+:::pantalla La regla
+
+:::regla
+Dos vueltas, una llave.
+:::
+
+:::escribano
+Que nadie use una llave que ya entregó.
+:::
+
+:::ferro boton-siguiente
+
+:::libro 3.3
+"#;
 
 // ---------------------------------------------------------------------------------------------
 // Los distritos, sus cajas y sus ranuras
@@ -1176,14 +2134,8 @@ fn los_minijuegos() {
 /// `--verificar` compila también las láminas: un dibujo que no dice la verdad no pasa.
 #[test]
 fn las_laminas_se_contrastan_con_rustc() {
-    let repo = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
-    let entorno = match verificar::preparar(repo) {
-        Ok(entorno) => entorno,
-        Err(motivo) => {
-            assert!(std::env::var_os("CI").is_none(), "{motivo}");
-            eprintln!("Sin rustc para verificar ({motivo}): se salta esta prueba");
-            return;
-        }
+    let Some(entorno) = con_rustc() else {
+        return;
     };
     let clonar = GUION.replace("mover", "clonar");
     let revisar = |mini: Mini| -> Vec<String> {
@@ -1260,6 +2212,49 @@ distrito = "03-calle-de-prueba"
 libro = "3.3"
 llave = "El mostrador de salida"
 prerrequisitos = ["C03.1"]
+"#;
+
+const ERRORES_RUSTC: &str = r#"#:schema esquema/errores-rustc.schema.json
+[[comunes.ayudas]]
+patron = 'consider cloning'
+texto = "Haz una copia."
+valoracion = "a_veces"
+
+[[error]]
+codigo = "E0382"
+titulo = "Usas algo que ya no tienes"
+articulo = "Artículo E0382: sin llave no se abre."
+libro = "3.3"
+
+[[error.mensajes]]
+patron = 'borrow of moved value: `(?P<v>[^`]+)`'
+texto = "Se presta `{v}`, pero su llave ya se entregó."
+
+[[error.etiquetas]]
+patron = 'value borrowed here after move'
+texto = "Se usa aquí."
+
+[[error.etiquetas]]
+patron = 'value moved here'
+texto = "Aquí se fue la llave."
+
+[[error.arreglos]]
+texto = "Préstalo con `&`."
+coste = "Ninguno"
+
+[[error]]
+codigo = "E0384"
+titulo = "Cambias algo que no es `mut`"
+articulo = "Artículo E0384: lo cerrado no se toca."
+libro = "3.3"
+
+[[error.mensajes]]
+patron = 'cannot assign twice'
+texto = "No se cambia dos veces."
+
+[[error.arreglos]]
+texto = "Escribe `mut`."
+coste = "Ninguno"
 "#;
 
 const MALENTENDIDOS: &str = r#"#:schema esquema/malentendidos.schema.json
@@ -1460,6 +2455,40 @@ feedback = "`println!` solo mira: se puede imprimir dos veces."
     )
 }
 
+const PREDECIR_PLANTILLA: &str = r#"#:schema ../../../esquema/reto.schema.json
+id = "PL03.1"
+tipo = "predecir_salida"
+titulo = "¿Cuántos bytes ocupa?"
+nivel = "N2"
+conceptos = ["C03.1"]
+estado = "publicado"
+enunciado = "¿Qué imprime este programa?"
+libro = "3.3"
+explicacion = "«{{palabra}}» ocupa {{bytes}} bytes."
+codigo = '''
+fn main() {
+    let palabra = String::from("{{palabra}}");
+    println!("{}", palabra.len());
+}
+'''
+salida_de = "ejecucion"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Lee despacio." },
+    { herramienta = "rayos_x", texto = "Mira aquí.", lineas = [2] },
+    { herramienta = "chuleta", texto = "Un caso parecido." },
+]
+
+[parametros]
+palabra = ["año", "ganzúa", "candado"]
+bytes = ["4", "7", "7"]
+
+[verificacion]
+resultado = "compila"
+
+[predecir_salida]
+modo = "escribir"
+"#;
+
 const ORDENAR: &str = r#"#:schema ../../../esquema/reto.schema.json
 id = "R03.31"
 tipo = "ordenar"
@@ -1652,6 +2681,14 @@ contenido = '''
 pub fn contar(lista: &str) -> usize {
     lista.lines().count()
 }
+
+#[cfg(test)]
+mod pruebas {
+    #[test]
+    fn dos_lineas_son_dos() {
+        assert_eq!(super::contar("oro\nplata"), 2);
+    }
+}
 '''
 
 [escribir]
@@ -1670,6 +2707,9 @@ solucion = '''
 mod botin;
 
 fn main() {
+    if std::env::args().count() > 1 {
+        std::process::exit(2);
+    }
     match std::fs::read_to_string("botin.txt") {
         Ok(lista) => println!("{}", botin::contar(&lista)),
         Err(_) => std::process::exit(2),
@@ -1708,6 +2748,51 @@ codigo_de_salida = 2
 [[escribir.impostores]]
 nombre = "cuenta una de más"
 codigo = "pub fn contar(lista: &str) -> usize { lista.lines().count() + 1 }"
+"#;
+
+/// Un programa entero sin archivos ni variables: se prueba también en la terminal.
+const ESCRIBIR_BITS: &str = r#"
+[verificacion]
+resultado = "pruebas_pasan"
+
+[escribir]
+forma = "programa"
+plantilla = '''
+fn main() {
+    todo!()
+}
+'''
+solucion = '''
+fn main() {
+    println!("{}", 40 + 2);
+}
+'''
+
+[[escribir.pruebas]]
+nombre = "Cuarenta y dos"
+visible = true
+salida = "42"
+
+[[escribir.pruebas]]
+nombre = "Otra vez cuarenta y dos"
+visible = true
+salida = "42"
+
+[[escribir.pruebas]]
+nombre = "Con argumentos, igual"
+visible = false
+argumentos = ["--otra"]
+salida = "42"
+
+[[escribir.pruebas]]
+nombre = "Con dos, también"
+visible = false
+argumentos = ["--otra", "--mas"]
+salida = "42"
+
+[[escribir.impostores]]
+nombre = "se equivoca con argumentos"
+codigo = "fn main() { println!(\"{}\", 41 + u8::from(std::env::args().count() == 1)); }"
 "#;
 
 const ENCARGO: &str = r#"plataformas = ["escritorio"]
@@ -1884,6 +2969,12 @@ aceptados = [
 '''
 fn main() {
     let total = 8;
+    println!("{total}");
+}
+''',
+'''
+fn main() {
+    let total = 4 + 4;
     println!("{total}");
 }
 ''',

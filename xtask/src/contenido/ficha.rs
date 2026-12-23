@@ -230,6 +230,7 @@ help: consider cloning the value if the performance cost is acceptable
             codigo: "E0382".into(),
             linea: 8,
             texto: texto.into(),
+            partes: Vec::new(),
         }]
     }
 
@@ -287,6 +288,7 @@ help: consider cloning the value if the performance cost is acceptable
             codigo: "sintaxis".into(),
             linea: 2,
             texto: "error: expected `;`".into(),
+            partes: Vec::new(),
         }];
         assert!(opciones(TipoPregunta::Codigo, None, &de_sintaxis, PROGRAMA).is_empty());
         assert!(opciones(TipoPregunta::QueProponeHelp, None, &de_sintaxis, PROGRAMA).is_empty());

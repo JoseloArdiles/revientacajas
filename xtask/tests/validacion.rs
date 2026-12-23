@@ -123,6 +123,7 @@ fn mensajes(texto: &str) -> Vec<String> {
         ruta: "R05.99-prueba.toml".into(),
         archivo: "R05.99-prueba.toml".into(),
         de_la_caja: false,
+        variante: None,
         es_paso: false,
         distrito: "05-el-puerto".into(),
         texto: texto.into(),

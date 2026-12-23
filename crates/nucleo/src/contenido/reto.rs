@@ -10,6 +10,7 @@
 
 use serde::Serialize;
 
+use super::escribano::ParteFicha;
 use super::indice::ConceptoId;
 use crate::evaluar::misma_salida;
 
@@ -48,9 +49,9 @@ pub struct Reto {
     /// Lo que pasa de verdad con `codigo`, con la respuesta canónica en sus huecos.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dictamen: Option<Dictamen>,
-    /// Los avisos que da el compilador (nombres de *lint*: `unused_variables`).
+    /// Los avisos que da el compilador. Su `codigo` es el nombre de un *lint*: `unused_variables`.
     #[serde(skip_serializing_if = "Vec::is_empty")]
-    pub avisos: Vec<String>,
+    pub avisos: Vec<ErrorRustc>,
     /// La escalera del Tuerto: estetoscopio, rayos X y chuleta, en ese orden.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub pistas: Vec<Pista>,
@@ -102,8 +103,10 @@ pub enum Personaje {
     Tuerto,
     Palanca,
     Montero,
+    /// Solo habla en el plan del Jefe: de los retos se ocupa en sus fichas.
+    Escribano,
 }
-json::nombres! { Personaje { Jefe, Reme, Tuerto, Palanca, Montero } }
+json::nombres! { Personaje { Jefe, Reme, Tuerto, Palanca, Montero, Escribano } }
 
 /// Cómo se responde un reto. Es lo que se mira para pulir una llave: hacen falta aciertos limpios en
 /// dos tipos distintos (canon d.8).
@@ -318,7 +321,7 @@ json::variantes! {
     }
 }
 
-/// Un error del compilador.
+/// Un error del compilador, o un aviso.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct ErrorRustc {
@@ -326,12 +329,15 @@ pub struct ErrorRustc {
     pub codigo: String,
     /// La línea de la marca `^^^` principal.
     pub linea: u32,
-    /// El mensaje completo, tal como sale en la terminal. La ficha del Escribano, traducida parte
-    /// por parte, llega con XT03.
+    /// El mensaje completo, tal como sale en la terminal.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub texto: String,
+    /// El mismo mensaje trozo a trozo y traducido. Qué significa el error, en
+    /// [`FichaError`](super::FichaError).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub partes: Vec<ParteFicha>,
 }
-json::campos! { ErrorRustc { codigo, linea; texto } }
+json::campos! { ErrorRustc { codigo, linea; texto, partes } }
 
 /// Lo que se ve al ejecutar un programa que compila: lo que imprime y cómo acaba.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]

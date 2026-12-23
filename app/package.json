@@ -1,7 +1,6 @@
 {
   "name": "revientacajas-app",
   "private": true,
-  "version": "0.0.1",
   "type": "module",
   "imports": {
     "#lib/*": "./src/lib/*"
@@ -17,7 +16,6 @@
     "e2e:escritorio": "playwright test -c playwright.escritorio.config.ts",
     "visual": "playwright test -c playwright.visual.config.ts",
     "visual:docker": "node test/visual/en-contenedor.mjs",
-    "medir-editor": "node scripts/medir-editor.mjs",
     "e2e:despliegue": "playwright test -c playwright.despliegue.config.ts"
   },
   "devDependencies": {

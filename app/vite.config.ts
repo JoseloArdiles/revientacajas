@@ -5,6 +5,11 @@ import { defineConfig } from 'vite';
 // SvelteKit en modo SPA (plan maestro 6.5.1): todo se sirve como archivos estáticos y la
 // página `index.html` hace de respaldo para cualquier ruta.
 export default defineConfig({
+	define: {
+		// Los datos de uso (plan 6.11.6): vacía, no entran ni la pregunta ni el código que los envía. `si`,
+		// en las compilaciones que se publican; `pruebas`, para enviar al servidor de este equipo.
+		'import.meta.env.PUBLIC_DATOS_USO': JSON.stringify(process.env.PUBLIC_DATOS_USO ?? '')
+	},
 	plugins: [
 		sveltekit({
 			adapter: adapter({ fallback: 'index.html' }),

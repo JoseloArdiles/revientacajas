@@ -1,6 +1,6 @@
 [package]
 name = "nucleo-web"
-version = "0.0.1"
+version.workspace = true
 description = "Fachada del núcleo para la web: junto con `laminas-web`, lo único que sabe que existe JavaScript (plan 6.5.2)."
 edition.workspace = true
 rust-version.workspace = true

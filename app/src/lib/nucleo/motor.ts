@@ -9,6 +9,7 @@ import iniciar, {
 	version_partida
 } from './generado/nucleo.js';
 import type { Accion, Resultado } from './generado/nucleo.js';
+import { minutosAhora } from './reloj.ts';
 import urlWasm from './generado/nucleo_bg.wasm?url';
 
 export type {
@@ -16,6 +17,7 @@ export type {
 	AjustesDeJuego,
 	Asunto,
 	CajaEnJuego,
+	ClaseCaja,
 	ClaseFicha,
 	Evento,
 	Exploracion,
@@ -23,6 +25,8 @@ export type {
 	Ficha,
 	JugadaMaquina,
 	Lectura,
+	MedidaRueda,
+	Parada,
 	ParaElTaller,
 	PartidaImportada,
 	Perfil,
@@ -46,6 +50,7 @@ export type {
 	VistaRueda,
 	VistaTrastienda
 } from './generado/nucleo.js';
+export { minutosAhora } from './reloj.ts';
 export { archivo_de_partida, examinar_partida, importar_partida, Motor, version_partida };
 
 let cargado: Promise<void> | undefined;
@@ -69,10 +74,14 @@ export async function cargarMotor(
  * Manda una acción al núcleo. Si le faltan distritos, los descarga antes: el repaso y el golpe del día
  * mezclan ruedas de varios.
  */
-export async function jugar(motor: Motor, accion: Accion): Promise<Resultado> {
+export async function jugar(
+	motor: Motor,
+	accion: Accion,
+	minuto = minutosAhora()
+): Promise<Resultado> {
 	for (;;) {
-		const falta = motor.falta_para(accion, minutosAhora());
-		if (!falta) return motor.despachar(accion, minutosAhora());
+		const falta = motor.falta_para(accion, minuto);
+		if (!falta) return motor.despachar(accion, minuto);
 		await cargarDistrito(motor, falta);
 	}
 }
@@ -121,15 +130,4 @@ export function semillaNueva(): bigint {
 export async function cargarWasm(): Promise<void> {
 	cargado ??= iniciar({ module_or_path: urlWasm }).then(() => undefined);
 	await cargado;
-}
-
-/** Época fija del juego: el núcleo no tiene reloj y recibe minutos locales desde aquí. */
-const EPOCA = new Date(2026, 0, 1).getTime();
-
-/** Minutos locales desde la época, como los espera `despachar(accion, ahora)`. */
-export function minutosAhora(): number {
-	const ahora = new Date();
-	const local = ahora.getTime() - ahora.getTimezoneOffset() * 60_000;
-	const epocaLocal = EPOCA - new Date(EPOCA).getTimezoneOffset() * 60_000;
-	return Math.floor((local - epocaLocal) / 60_000);
 }

@@ -111,6 +111,17 @@ pub async fn exportar_partida(
     .await
 }
 
+/// Guarda un texto donde se elija: el diario de sesión o la copia de lo enviado.
+#[tauri::command]
+pub async fn guardar_archivo(
+    nombre: String,
+    texto: String,
+    app: AppHandle,
+    ventana: WebviewWindow,
+) -> Result<Exportado, String> {
+    aparte(move || guardar_como(&app, &ventana, &nombre, &texto)).await
+}
+
 /// «Importar progreso»: pide el archivo y dice de quién es. No guarda nada: eso se decide después de ver
 /// el resumen. `null` si se cerró el diálogo.
 #[tauri::command]

@@ -5,7 +5,9 @@ use crate::mapa::{Conjunto, Mapa};
 use json::Leer;
 
 use super::coleccion::Coleccionables;
+use super::escribano::FichaError;
 use super::indice::*;
+use super::plan::PlanDelJefe;
 use super::reto::{CodigoMarcado, Conocida, Cuerpo, Dictamen, ErrorRustc, Nivel, Personaje};
 use super::reto::{Plataforma, Reto, RetoId, Salida};
 use crate::error::ErrorNucleo;
@@ -20,6 +22,10 @@ pub struct Catalogo {
     indice: Indice,
     retos: Mapa<RetoId, Reto>,
     malentendidos: Mapa<String, Malentendido>,
+    /// Lo que se sabe de cada código de error.
+    escribano: Mapa<String, FichaError>,
+    /// El plan del Jefe de cada distrito, por su `id`.
+    planes: Mapa<String, PlanDelJefe>,
     /// Las rutas de los archivos ya cargados.
     cargados: Conjunto<String>,
     coleccion: Coleccionables,
@@ -35,6 +41,8 @@ impl Catalogo {
             indice,
             retos: Mapa::new(),
             malentendidos: Mapa::new(),
+            escribano: Mapa::new(),
+            planes: Mapa::new(),
             cargados: Conjunto::new(),
             coleccion: Coleccionables::default(),
         })
@@ -61,6 +69,11 @@ impl Catalogo {
                 .extend(archivo.retos.into_iter().map(|r| (r.id.clone(), r)));
             self.malentendidos
                 .extend(archivo.malentendidos.into_iter().map(|m| (m.id.clone(), m)));
+            // Un mismo error sale en varios distritos: la ficha es la misma.
+            self.escribano
+                .extend(archivo.escribano.into_iter().map(|f| (f.codigo.clone(), f)));
+            self.planes
+                .extend(archivo.plan.map(|plan| (archivo.distrito, plan)));
         }
         Ok(archivo.laminas)
     }
@@ -91,6 +104,14 @@ impl Catalogo {
             if reto.codigo.as_ref().is_some_and(|c| !c.es_valido()) {
                 return Err(format!("el reto {} tiene una marca fuera del código", id.0));
             }
+        }
+        // Las preguntas del plan se responden sin más descargas.
+        let mut preguntas = archivo.plan.iter().flat_map(|p| p.preguntas());
+        if let Some(falta) = preguntas.find(|id| !ids.contains(id)) {
+            return Err(format!(
+                "el plan de {} pregunta el reto {}, que no existe",
+                distrito.id, falta.0
+            ));
         }
         // Lo que usan sus cajas tiene que venir aquí: si no, una rueda se quedaría sin pregunta.
         let suyas = |c: &&Caja| c.parada == distrito.parada && c.sala == archivo.sala;
@@ -147,7 +168,17 @@ impl Catalogo {
         self.malentendidos.get(id)
     }
 
-    /// Lee `coleccion.json`: las insignias y los cosméticos.
+    /// Qué significa un código de error, si sale en algún distrito cargado.
+    pub fn ficha_de_error(&self, codigo: &str) -> Option<&FichaError> {
+        self.escribano.get(codigo)
+    }
+
+    /// El plan del Jefe de un distrito (`"05-el-puerto"`), si está cargado y tiene.
+    pub fn plan_del_jefe(&self, distrito: &str) -> Option<&PlanDelJefe> {
+        self.planes.get(distrito)
+    }
+
+    /// Lee `coleccion.json`: las insignias, los cosméticos y el glosario.
     pub fn cargar_coleccion(&mut self, json: &str) -> Result<(), ErrorNucleo> {
         let coleccion: Coleccionables = leer(json)?;
         comprobar_version(coleccion.version).map_err(ErrorNucleo::ContenidoInvalido)?;
@@ -267,6 +298,7 @@ impl Catalogo {
                         codigo: "E0499".into(),
                         linea: 4,
                         texto: String::new(),
+                        partes: Vec::new(),
                     }],
                 },
                 [
@@ -302,7 +334,7 @@ impl Catalogo {
                 "Un pase de obra (`&mut`) deja cambiar el contenido, y solo puede haber uno vivo a la vez. `pase_b` nace en la línea 4, cuando `pase_a` todavía se usa en la 5. El Escribano lo para con E0499.",
             ),
             reto(
-                "G06.1",
+                "R06.1",
                 "Muchos pases de visita a la vez",
                 "fn main() {\n    let mut plano = String::from(\"planta baja\");\n    let vistazo_a = &plano;\n    let vistazo_b = &plano;\n    println!(\"{vistazo_a} y {vistazo_b}\");\n    plano.push_str(\", zona este\");\n    println!(\"{plano}\");\n}\n",
                 Dictamen::Compila {
@@ -388,6 +420,8 @@ impl Catalogo {
             sala: None,
             retos,
             malentendidos: Vec::new(),
+            escribano: Vec::new(),
+            plan: None,
             laminas: (),
         };
         catalogo
@@ -514,6 +548,8 @@ mod pruebas {
             sala: None,
             retos: ejemplo.retos.into_iter().map(|(_, r)| r).collect(),
             malentendidos: Vec::new(),
+            escribano: Vec::new(),
+            plan: None,
             laminas: "un guion".to_string(),
         };
         (ejemplo.indice, archivo)

@@ -1,6 +1,6 @@
 [package]
 name = "taller"
-version = "0.0.1"
+version.workspace = true
 description = "El taller: compila el código Rust del jugador con su propio rustc y lo ejecuta aislado en wasmtime."
 edition.workspace = true
 rust-version.workspace = true
@@ -20,6 +20,9 @@ wasm-bindgen = { version = "=0.2.130", optional = true }
 nucleo = { path = "../nucleo" }
 serde.workspace = true
 serde_json.workspace = true
+# Los patrones con los que el Escribano traduce los mensajes de `rustc` (plan 6.6.9). Ya la trae Tauri: el
+# programa de escritorio no pesa más.
+regex = { version = "1.13.2", default-features = false, features = ["std"] }
 rustc_lexer = { package = "ra-ap-rustc_lexer", version = "=0.190.0" }
 tempfile = "3.27.0"
 # El arnés propio de las pruebas `#[test]` del jugador (plan 6.10.4) lee su código con `syn` (la

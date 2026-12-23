@@ -12,6 +12,14 @@
 // 3. sigue al sistema en vivo («Como el sistema»), mira la hora cada minuto («Según la hora») y se
 //    entera si otra pestaña cambia los ajustes.
 
+import {
+	CLAVE,
+	escribirDocumento,
+	leerDocumento,
+	type Bloque,
+	type Documento
+} from './documento.ts';
+
 /** Modo de color (K54). `sistema` es «Como el sistema» y `hora`, «Según la hora». */
 export type ModoColor = 'sistema' | 'hora' | 'noche' | 'dia';
 /** Esmalte de la interfaz (K51): los alternativos se compran en el mercado del Tuerto. */
@@ -58,23 +66,6 @@ const CAMPOS_DE: Record<Seccion, (keyof Aspecto)[]> = {
 	movimiento: ['animaciones']
 };
 
-// ---------------------------------------------------------------------------------------------
-// El formato guardado (3.12.13)
-// ---------------------------------------------------------------------------------------------
-
-const CLAVE = 'rc.ajustes.v1';
-
-/** Un bloque de ajustes: secciones con claves sueltas. Lo que no conocemos se conserva tal cual. */
-type Bloque = Record<string, Record<string, unknown> | undefined>;
-
-interface Documento {
-	version?: number;
-	activa?: string | null;
-	equipo?: Bloque;
-	partidas?: Record<string, Bloque>;
-	[otra: string]: unknown;
-}
-
 /** Lo que resuelve `tema-inicial.js` y pone en `<html>`. */
 export interface Resuelto {
 	tema: 'noche' | 'dia';
@@ -92,15 +83,6 @@ interface RcTema {
 
 function rcTema(): RcTema | undefined {
 	return (globalThis as { rcTema?: RcTema }).rcTema;
-}
-
-function leerDocumento(): Documento {
-	try {
-		const crudo: unknown = JSON.parse(localStorage.getItem(CLAVE) ?? 'null');
-		return crudo && typeof crudo === 'object' ? (crudo as Documento) : {};
-	} catch {
-		return {};
-	}
 }
 
 /**
@@ -268,13 +250,8 @@ class Ajustes {
 	}
 
 	private escribir(documento: Documento) {
-		try {
-			localStorage.setItem(CLAVE, JSON.stringify(documento));
-			this.sinGuardar = false;
-		} catch {
-			// Sin almacenamiento: los ajustes se aplican igual hasta que se cierre la pestaña.
-			this.sinGuardar = true;
-		}
+		// Sin almacenamiento, los ajustes se aplican igual hasta que se cierre la pestaña.
+		this.sinGuardar = !escribirDocumento(documento);
 	}
 
 	/**

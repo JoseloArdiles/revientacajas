@@ -1,4 +1,4 @@
-//! `coleccion.json`: las insignias y los cosméticos (sistemas §6 y §8).
+//! `coleccion.json`: las insignias, los cosméticos (sistemas §6 y §8) y el glosario.
 //!
 //! Va en un archivo aparte porque no hace falta para jugar la primera rueda. Hasta que se carga no se
 //! entrega ninguna insignia; en cuanto llega, se entregan las que ya tocaban.
@@ -14,11 +14,34 @@ pub struct Coleccionables {
     pub version: u32,
     pub logros: Vec<Logro>,
     pub cosmeticos: Vec<Cosmetico>,
-    /// Los términos del glosario, para la insignia de abrirlos todos.
+    /// Lo que abren las etiquetas de equipaje, por orden alfabético.
     #[serde(skip_serializing_if = "Vec::is_empty")]
-    pub glosario: Vec<String>,
+    pub glosario: Vec<Termino>,
 }
 json::campos! { Coleccionables { version, logros, cosmeticos; glosario } }
+
+/// Un término del glosario. En los textos se cita como `[[mover]]` o `[[mover|entregar la llave]]`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub struct Termino {
+    /// Lo que va entre corchetes: `"mover"`.
+    pub id: String,
+    /// Como se lee: `"monticulo"` es «montículo».
+    pub termino: String,
+    /// En inglés. No se enseña si el ajuste «Mostrar términos en inglés» está apagado.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub original: Option<String>,
+    /// Lo que es en Ferrán: «entregar la llave».
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub metafora: Option<String>,
+    /// En Markdown en línea.
+    pub definicion: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub libro: Option<String>,
+    /// Dónde aparece por primera vez.
+    pub parada: Parada,
+}
+json::campos! { Termino { id, termino, original, metafora, definicion, libro, parada } }
 
 /// El identificador de una insignia: `"primer_clac"`. En el código se llaman «logros» y en la
 /// pantalla, «insignias».
@@ -322,5 +345,9 @@ impl Coleccionables {
 
     pub fn cosmetico(&self, id: &CosmeticoId) -> Option<&Cosmetico> {
         self.cosmeticos.iter().find(|c| c.id == *id)
+    }
+
+    pub fn termino(&self, id: &str) -> Option<&Termino> {
+        self.glosario.iter().find(|t| t.id == id)
     }
 }

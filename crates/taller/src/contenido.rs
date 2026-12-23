@@ -5,6 +5,7 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::escribano::Articulos;
 use crate::etapas::EncargoTaller;
 use crate::retos::RetoTaller;
 
@@ -14,6 +15,9 @@ pub struct ContenidoTaller {
     pub retos: Vec<RetoTaller>,
     #[serde(default)]
     pub encargos: Vec<EncargoTaller>,
+    /// Cómo se traducen los mensajes de `rustc`.
+    #[serde(default)]
+    pub escribano: Articulos,
 }
 
 impl ContenidoTaller {

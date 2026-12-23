@@ -2670,8 +2670,10 @@ sequenceDiagram
 | Audio de una parada | 340 KB | 1,2 MB por parada |
 | Todo lo publicado | 25 MiB por archivo (límite de Cloudflare Workers) | 20 000 archivos |
 
-Además, cada AVIF tiene su WebP, cada imagen declara sus dimensiones en el manifiesto, los nombres
-siguen la convención y cada archivo está en `CREDITOS.toml`.
+Además, cada AVIF tiene su WebP y los nombres siguen la convención de 5.10.10. Que cada imagen declare
+sus dimensiones en el manifiesto y que cada archivo esté en `CREDITOS.toml` lo mirará
+`cargo xtask arte comprobar` (XT04), con el arte de verdad. Los grupos se miden en AVIF, por modo y por
+escala: cada navegador descarga solo uno.
 
 [Detalle: presupuesto de tamaño y rendimiento](plan/secciones/arte-y-audio-produccion.md#6-presupuesto-de-tamaño-y-rendimiento)
 y [presupuestos canónicos](plan/canon.md#d17-presupuestos-técnicos)

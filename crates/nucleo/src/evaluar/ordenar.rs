@@ -107,6 +107,7 @@ impl<'a> Lineas<'a> {
         buenas.into_iter().map(|(_, indice)| indice).collect()
     }
 
+    // rayos-x: inicio ordenar_lineas
     pub(super) fn corregir(
         &self,
         baraja: Baraja,
@@ -160,6 +161,7 @@ impl<'a> Lineas<'a> {
             ..Correccion::default()
         })
     }
+    // rayos-x: fin
 
     /// El programa entero: las líneas enviadas, con las fijas en su sitio.
     fn montar(&self, enviadas: &[Ofrecida<'a>]) -> Vec<Puesta<'a>> {

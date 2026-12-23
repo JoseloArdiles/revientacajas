@@ -13,27 +13,37 @@
 //! Todos los mensajes dicen el archivo, el campo y qué arreglar, en español: son el primer
 //! profesor de quien escribe retos (6.8.2).
 
+pub mod autoria;
+pub mod cache;
 pub mod catalogos;
 pub mod codigo;
 pub mod coleccion;
 pub mod compilar;
 pub mod correccion;
+pub mod diferencias;
 pub mod distrito;
 pub mod ejecucion;
+pub mod escribano;
 pub mod esquema;
 pub mod ficha;
 pub mod fuente;
+pub mod glosario;
 pub mod instantaneas;
 pub mod json;
+pub mod jugar;
 pub mod laminas;
 pub mod leer;
+pub mod moldes;
 pub mod nombres;
+pub mod plan;
+pub mod plantillas;
 pub mod referencias;
 pub mod salida;
 pub mod taller;
 pub mod textos;
 pub mod validar;
 pub mod verificar;
+pub mod verificar_taller;
 
 use std::fmt;
 
@@ -81,21 +91,27 @@ pub struct Problemas {
 
 impl Problemas {
     pub fn error(&mut self, archivo: &str, donde: impl Into<String>, mensaje: impl Into<String>) {
-        self.lista.push(Problema {
-            gravedad: Gravedad::Error,
-            archivo: archivo.to_string(),
-            donde: donde.into(),
-            mensaje: mensaje.into(),
-        });
+        self.apuntar(Gravedad::Error, archivo, donde.into(), mensaje.into());
     }
 
     pub fn aviso(&mut self, archivo: &str, donde: impl Into<String>, mensaje: impl Into<String>) {
-        self.lista.push(Problema {
-            gravedad: Gravedad::Aviso,
-            archivo: archivo.to_string(),
-            donde: donde.into(),
-            mensaje: mensaje.into(),
-        });
+        self.apuntar(Gravedad::Aviso, archivo, donde.into(), mensaje.into());
+    }
+
+    /// Las variantes de una plantilla comparten archivo y casi siempre el fallo: se dice una vez.
+    fn apuntar(&mut self, gravedad: Gravedad, archivo: &str, donde: String, mensaje: String) {
+        let repetido = self
+            .lista
+            .iter()
+            .any(|p| p.archivo == archivo && p.donde == donde && p.mensaje == mensaje);
+        if !repetido {
+            self.lista.push(Problema {
+                gravedad,
+                archivo: archivo.to_string(),
+                donde,
+                mensaje,
+            });
+        }
     }
 
     pub fn errores(&self) -> usize {

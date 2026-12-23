@@ -41,6 +41,22 @@ export async function antesDeCerrar(
 	});
 }
 
+/**
+ * Hace `trabajo` cada vez que la página deja de verse. En el móvil es el último aviso antes de que el
+ * sistema la cierre. Devuelve la función que deja de hacerlo.
+ */
+export function alOcultarse(trabajo: () => unknown): () => void {
+	const mirar = () => {
+		if (document.visibilityState === 'hidden') void trabajo();
+	};
+	document.addEventListener('visibilitychange', mirar);
+	addEventListener('pagehide', mirar);
+	return () => {
+		document.removeEventListener('visibilitychange', mirar);
+		removeEventListener('pagehide', mirar);
+	};
+}
+
 // ---------------------------------------------------------------------------------------------
 // Enlaces externos en la app de escritorio (plan maestro 6.10.3, spike S9).
 //

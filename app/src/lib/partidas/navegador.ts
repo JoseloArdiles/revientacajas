@@ -213,7 +213,7 @@ export const navegador: Almacen = {
 	async exportar(id, nombre) {
 		const partida = await navegador.cargar(id);
 		if (partida === null) return 'vacio';
-		descargar(nombre, archivo_de_partida(partida));
+		await descargar(nombre, archivo_de_partida(partida));
 		return 'guardado';
 	},
 

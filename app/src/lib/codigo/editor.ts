@@ -3,8 +3,8 @@
 // Este módulo es **el único** que importa CodeMirror, y `EditorRust.svelte` lo carga con
 // `import()` cuando aparece en pantalla. Así Vite lo separa en un trozo (*chunk*) aparte y la
 // portada no lo paga: unos 80 KB con brotli, más 39 KB de la gramática de Lezer si la página no la
-// tenía ya, que solo se descargan en el primer reto con edición (plan 6.12.1; ver
-// `scripts/medir-editor.mjs`).
+// tenía ya, que solo se descargan en el primer reto con edición (plan 6.12.1; lo mide
+// `cargo xtask presupuesto`).
 //
 // No usamos el paquete `codemirror` (su `basicSetup`) porque arrastra la búsqueda, el plegado y el
 // autocompletado, que aquí no hacen falta. Elegimos las piezas una a una.

@@ -1,4 +1,4 @@
-//! Los tipos de TypeScript de lo que contesta el taller.
+//! Los tipos de TypeScript de lo que contesta el taller, y los de los datos de uso.
 //!
 //! El taller no va en ningún WASM: sus informes llegan a la interfaz por los comandos de Tauri. Aun así,
 //! sus tipos salen de Rust, como los del núcleo: si cambia un campo, `svelte-check` lo dice.
@@ -13,6 +13,7 @@ use tsify::Tsify;
 const CABECERA: &str = "\
 // Generado por `cargo xtask wasm` con los tipos de `crates/taller`. No se edita a mano.
 import type { InformeTaller as ApunteTaller, MedidasProyecto } from './nucleo.js';
+import type { FichaError, ParteFicha } from './nucleo.js';
 ";
 
 macro_rules! declaraciones {
@@ -66,10 +67,25 @@ fn tipos() -> String {
     texto
 }
 
+/// Los de los datos de uso, que tampoco van en ningún WASM: `hechos.d.ts`.
+fn tipos_de_los_hechos() -> String {
+    let mut texto = String::from(
+        "// Generado por `cargo xtask wasm` con los tipos de `crates/datos-uso`. No se edita a mano.\n",
+    );
+    texto.push_str(&datos_uso::ts::declaraciones());
+    texto
+}
+
 pub fn escribir(carpeta: &Path) -> Result<(), String> {
-    let destino = carpeta.join("taller.d.ts");
-    fs::write(&destino, tipos())
-        .map_err(|e| format!("no se pudo escribir {}: {e}", destino.display()))
+    for (nombre, texto) in [
+        ("taller.d.ts", tipos()),
+        ("hechos.d.ts", tipos_de_los_hechos()),
+    ] {
+        let destino = carpeta.join(nombre);
+        fs::write(&destino, texto)
+            .map_err(|e| format!("no se pudo escribir {}: {e}", destino.display()))?;
+    }
+    Ok(())
 }
 
 #[cfg(test)]
@@ -79,7 +95,17 @@ mod pruebas {
     /// Un tipo que se usa y no se declara no lo vería nadie: con `skipLibCheck` no se revisan los `.d.ts`.
     #[test]
     fn no_falta_ningun_tipo() {
-        let texto = tipos();
+        let de_fuera = [
+            "ApunteTaller",
+            "MedidasProyecto",
+            "FichaError",
+            "ParteFicha",
+        ];
+        estan_todos(&tipos(), &de_fuera);
+        estan_todos(&tipos_de_los_hechos(), &[]);
+    }
+
+    fn estan_todos(texto: &str, de_fuera: &[&str]) {
         let declarados: Vec<&str> = texto
             .lines()
             .filter_map(|l| {
@@ -87,13 +113,13 @@ mod pruebas {
                     .or_else(|| l.strip_prefix("export interface "))
             })
             .filter_map(|l| l.split([' ', '<', '=']).next())
-            .chain(["ApunteTaller", "MedidasProyecto"])
+            .chain(de_fuera.iter().copied())
             .collect();
         // Fuera los textos entre comillas y los comentarios: ahí puede ir cualquier palabra.
         let sin_comentarios = texto
             .lines()
-            .filter(|l| !l.trim_start().starts_with(['*', '/']));
-        for linea in sin_comentarios.skip(1) {
+            .filter(|l| !l.trim_start().starts_with(['*', '/']) && !l.starts_with("import "));
+        for linea in sin_comentarios {
             let sin_textos: String = linea.split('"').step_by(2).collect::<Vec<_>>().join(" ");
             let palabras = sin_textos.split(|c: char| !c.is_alphanumeric() && c != '_');
             for palabra in palabras.filter(|p| p.starts_with(|c: char| c.is_ascii_uppercase())) {

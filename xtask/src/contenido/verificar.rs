@@ -15,6 +15,7 @@ use std::time::Instant;
 use taller::{EstadoTaller, FinPrograma};
 
 use super::Problemas;
+use super::cache::Cache;
 use super::codigo;
 use super::ejecucion::{self, Corrida, Encargo, Entorno, Hecho, Programa};
 use super::fuente::*;
@@ -22,8 +23,10 @@ use super::instantaneas;
 use super::laminas::{self, Verificadas};
 use super::leer::{Contenido, RetoLeido};
 use super::nombres;
+use super::plan;
 use super::salida::{en_una_linea, misma_salida, normalizar_salida};
 use super::validar::codigo_canonico;
+use super::verificar_taller::{self, DelTaller};
 
 /// Qué tiene que pasar con un programa.
 #[derive(Debug, Clone)]
@@ -56,6 +59,8 @@ pub struct Trabajo {
     pub espera: Espera,
     /// Qué hacer si una incorrecta resulta funcionar.
     pub consejo: &'static str,
+    /// Un orden al azar: se comprueba, pero no llena la instantánea.
+    pub al_azar: bool,
 }
 
 impl Trabajo {
@@ -108,6 +113,9 @@ pub struct Resumen {
     /// Programas que además se compilaron y ejecutaron en nativo (3 veces cada uno).
     pub compilaciones_nativas: usize,
     pub laminas: Verificadas,
+    pub del_taller: DelTaller,
+    /// Los planes del Jefe y los programas que enseñan.
+    pub planes: plan::Verificados,
     pub segundos: f64,
     pub instantaneas_nuevas_o_cambiadas: Vec<String>,
     pub rustc: String,
@@ -143,6 +151,7 @@ pub fn preparar(repo: &Path) -> Result<Entorno, String> {
         rustc,
         ejecutor,
         rustfmt,
+        cache: Cache::default(),
     })
 }
 
@@ -248,7 +257,12 @@ pub fn verificar(contenido: &Contenido, entorno: &Entorno, opciones: &Opciones) 
     // 12. Instantáneas.
     if let Some(carpeta) = &opciones.instantaneas {
         for ((reto, trabajos), hechos) in retos.iter().zip(&por_reto).zip(&hechos_por_reto) {
-            let datos = instantaneas::construir(&reto.fuente.id, &resumen.rustc, trabajos, hechos);
+            let suyos: Vec<(&Trabajo, &Hecho)> = trabajos
+                .iter()
+                .zip(hechos.iter().copied())
+                .filter(|(t, _)| !t.al_azar)
+                .collect();
+            let datos = instantaneas::construir(reto, &resumen.rustc, &suyos);
             match instantaneas::comprobar(
                 &carpeta.join(&reto.distrito),
                 &opciones.repo,
@@ -266,8 +280,23 @@ pub fn verificar(contenido: &Contenido, entorno: &Entorno, opciones: &Opciones) 
     // Las láminas: que dibujan lo que pasa de verdad.
     resumen.laminas =
         laminas::verificar(contenido, entorno, opciones.hilos, &mut resumen.problemas);
+    resumen.planes = plan::verificar(contenido, entorno, opciones.hilos, &mut resumen.problemas);
+    // Lo que juzga el taller: escribir código y los encargos.
+    resumen.del_taller =
+        verificar_taller::verificar(contenido, entorno, opciones.hilos, &mut resumen.problemas);
     resumen.segundos = inicio.elapsed().as_secs_f64();
     resumen
+}
+
+/// Compila y, si hace falta, ejecuta uno solo.
+pub fn hacer(entorno: &Entorno, trabajo: &Trabajo) -> Hecho {
+    ejecucion::compilar_y_ejecutar(
+        entorno,
+        &trabajo.programa,
+        &trabajo.entrada,
+        &trabajo.argumentos,
+        trabajo.encargo(),
+    )
 }
 
 /// Hace `trabajo` con cada cosa, repartidas entre varios hilos. Los resultados salen en su orden.
@@ -325,6 +354,7 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
                 argumentos: argumentos.clone(),
                 espera,
                 consejo,
+                al_azar: false,
             }
         };
     let canonico = match codigo_canonico(f) {
@@ -508,6 +538,32 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
 
     if let (Some(t), Some(codigo)) = (&f.ordenar, &canonico) {
         trabajos_ordenar(t, codigo, &salida_correcta, &nuevo, &incorrecta, &mut lista);
+    }
+
+    // «Con red»: los programas que se dan por buenos, lo son. El primero es el canónico.
+    if let (Some(t), Some(v)) = (&f.escribir, &f.verificacion)
+        && t.red
+    {
+        for (n, programa) in t.aceptados.iter().enumerate() {
+            let (nombre, espera) = match (n, &salida_correcta) {
+                (0, _) => (
+                    nombres::ORIGINAL.into(),
+                    Espera::Declarado {
+                        declarado: v.declarado(),
+                        determinista: v.determinista,
+                    },
+                ),
+                (_, Some(salida)) => (
+                    nombres::solucion(n),
+                    Espera::Correcta {
+                        salida: salida.clone(),
+                    },
+                ),
+                _ => continue,
+            };
+            let campo = format!("[escribir].aceptados[{n}]");
+            lista.push(nuevo(nombre, campo, programa.clone(), espera, ""));
+        }
     }
 
     if let (Some(t), Some(codigo)) = (&f.arreglar, &f.codigo) {
@@ -799,21 +855,64 @@ fn trabajos_ordenar(
         }
     }
     let mut vistos = validos.clone();
-    for orden in intercambios {
-        let programa = montar(&orden);
+    let mut no_declarado = |orden: &[usize], al_azar: bool| {
+        let programa = montar(orden);
         if !vistos.insert(programa.clone()) {
-            continue; // un orden declarado, o dos `}` intercambiadas: es el mismo programa
+            return; // un orden declarado, o dos `}` intercambiadas: es el mismo programa
         }
-        lista.push(nuevo(
-            format!("orden no declarado {}", describir_orden(&orden)),
+        let trabajo = nuevo(
+            format!("orden no declarado {}", describir_orden(orden)),
             "[ordenar]".into(),
             programa,
             Espera::Incorrecta {
                 salida_correcta: salida.clone(),
             },
             "ese orden también funciona y no está declarado: añade esas líneas a `libres`",
-        ));
+        );
+        lista.push(Trabajo { al_azar, ..trabajo });
+    };
+    for orden in &intercambios {
+        no_declarado(orden, false);
     }
+    // Y otros muchos al azar, siempre los mismos: la semilla es el propio código.
+    if !t.exhaustivo {
+        for orden in ordenes_al_azar(&identidad, &moviles, codigo) {
+            no_declarado(&orden, true);
+        }
+    }
+}
+
+/// Hasta [`ORDENES_AL_AZAR`] formas distintas de barajar las líneas que se mueven.
+fn ordenes_al_azar(identidad: &[usize], moviles: &[usize], codigo: &str) -> BTreeSet<Vec<usize>> {
+    let mut azar = codigo
+        .bytes()
+        .fold(moviles.len() as u64, |s, b| siguiente(s ^ u64::from(b)));
+    let mut ordenes = BTreeSet::new();
+    // Con pocas líneas se repiten enseguida: por eso se cuentan los intentos y no los hallados.
+    for _ in 0..ORDENES_AL_AZAR {
+        let mut barajadas = moviles.to_vec();
+        for i in (1..barajadas.len()).rev() {
+            azar = siguiente(azar);
+            barajadas.swap(i, (azar % (i as u64 + 1)) as usize);
+        }
+        let mut orden = identidad.to_vec();
+        for (destino, origen) in moviles.iter().zip(&barajadas) {
+            orden[*destino] = *origen;
+        }
+        ordenes.insert(orden);
+    }
+    ordenes
+}
+
+/// Plan 6.8.4.
+const ORDENES_AL_AZAR: usize = 200;
+
+/// Un número que parece al azar a partir del anterior (*splitmix64*).
+fn siguiente(semilla: u64) -> u64 {
+    let mut z = semilla.wrapping_add(0x9e37_79b9_7f4a_7c15);
+    z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+    z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+    z ^ (z >> 31)
 }
 
 fn permutaciones(elementos: &[usize]) -> Vec<Vec<usize>> {
@@ -1149,7 +1248,7 @@ pub fn comparar_declarado(d: &Declarado, determinista: bool, hecho: &Hecho) -> V
 }
 
 /// En nativo, las tres ejecuciones dan lo mismo, y lo mismo que en el taller (6.8.5).
-fn determinismo(hecho: &Hecho) -> Option<String> {
+pub(super) fn determinismo(hecho: &Hecho) -> Option<String> {
     let taller = hecho.taller.as_ref()?;
     let primera = hecho.nativo.first()?;
     if hecho
@@ -1215,6 +1314,24 @@ fn diferencia_salida(declarada: &str, real: &str) -> String {
 // Formato y leer la ficha
 // ---------------------------------------------------------------------------------------------
 
+/// La primera línea que `rustfmt` cambiaría, y cómo la dejaría. Ninguna si está bien.
+pub(super) fn linea_sin_formato(
+    rustfmt: &Path,
+    programa: &str,
+) -> Result<Option<(usize, String)>, String> {
+    let formateado = ejecucion::formatear(rustfmt, programa)?;
+    if formateado == programa {
+        return Ok(None);
+    }
+    let original: Vec<&str> = programa.lines().collect();
+    let nuevo: Vec<&str> = formateado.lines().collect();
+    let i = (0..original.len().max(nuevo.len()))
+        .find(|i| original.get(*i) != nuevo.get(*i))
+        .unwrap_or(0);
+    let quedaria = nuevo.get(i).copied().unwrap_or_default();
+    Ok(Some((i + 1, quedaria.to_string())))
+}
+
 fn comprobar_formato(reto: &RetoLeido, entorno: &Entorno, problemas: &mut Problemas) {
     let f = &reto.fuente;
     let pide_formato = f.verificacion.as_ref().is_none_or(|v| v.rustfmt);
@@ -1238,24 +1355,15 @@ fn comprobar_formato(reto: &RetoLeido, entorno: &Entorno, problemas: &mut Proble
         }
     }
     for (campo, programa) in programas {
-        match ejecucion::formatear(rustfmt, &programa) {
-            Ok(formateado) if formateado == programa => {}
-            Ok(formateado) => {
-                let original: Vec<&str> = programa.lines().collect();
-                let nuevo: Vec<&str> = formateado.lines().collect();
-                let i = (0..original.len().max(nuevo.len()))
-                    .find(|i| original.get(*i) != nuevo.get(*i))
-                    .unwrap_or(0);
-                problemas.error(
-                    &reto.ruta,
-                    campo,
-                    format!(
-                        "no tiene el formato de rustfmt (max_width = 72): la línea {} quedaría «{}». Si el reto trata del formato, pon `rustfmt = false` y `motivo_formato` en [verificacion]",
-                        i + 1,
-                        nuevo.get(i).unwrap_or(&"")
-                    ),
-                );
-            }
+        match linea_sin_formato(rustfmt, &programa) {
+            Ok(None) => {}
+            Ok(Some((linea, quedaria))) => problemas.error(
+                &reto.ruta,
+                campo,
+                format!(
+                    "no tiene el formato de rustfmt (max_width = 72): la línea {linea} quedaría «{quedaria}». Si el reto trata del formato, pon `rustfmt = false` y `motivo_formato` en [verificacion]"
+                ),
+            ),
             Err(error) => problemas.aviso(
                 &reto.ruta,
                 campo,

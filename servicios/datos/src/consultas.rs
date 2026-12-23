@@ -63,6 +63,40 @@ pub const RETENCION: [&str; 2] = [
     "DELETE FROM hecho WHERE dia < ?1",
     "DELETE FROM sesion WHERE dia < ?1",
 ];
+/// Suma en `total_mensual` las ruedas de un mes: `?1` es el mes, y va de `?2` a `?3`, sin contar este
+/// último día. Si el mes ya está sumado no hace nada, así que se puede repetir todos los días.
+///
+/// - `primera`: la primera vez que se ve el reto y sin pistas, que es lo que mide lo difícil que es.
+/// - `tiempo`: de 15 en 15 segundos, hasta 300. Una mediana no se puede sumar; esto sí.
+///
+/// Cada rueda se abre en sus cuentas con `json_each`, y no con un `UNION ALL` por cuenta: D1 no admite más
+/// de cinco.
+pub const SUMAR_MES: &str = "INSERT INTO total_mensual (mes, reto, revision, tipo, nivel, clase, valor, cuenta) \
+     WITH r AS ( \
+       SELECT reto, datos ->> 'revision' AS revision, datos ->> 'tipo_reto' AS tipo, datos ->> 'nivel' AS nivel, \
+         datos ->> 'resultado' AS resultado, datos ->> 'vez' AS vez, datos ->> 'pista' AS pista, \
+         datos -> 'eleccion' AS eleccion, datos ->> 'malentendido' AS malentendido, datos ->> 'tiempo_s' AS tiempo \
+       FROM hecho WHERE dia >= ?2 AND dia < ?3 AND tipo = 'rueda' \
+         AND NOT EXISTS (SELECT 1 FROM total_mensual WHERE mes = ?1) \
+     ) \
+     SELECT ?1, reto, revision, min(tipo), min(nivel), c.key, c.value, count(*) \
+     FROM r, json_each(json_object( \
+       'resultado', resultado, \
+       'primera', CASE WHEN vez = 1 AND pista = 0 THEN resultado END, \
+       'pista', pista, \
+       'eleccion', CASE WHEN resultado IN ('fallo', 'casi') THEN eleccion END, \
+       'malentendido', malentendido, \
+       'tiempo', CASE WHEN resultado <> 'no_lo_se' THEN min(tiempo / 15 * 15, 300) END \
+     )) AS c \
+     WHERE c.value IS NOT NULL \
+     GROUP BY reto, revision, c.key, c.value";
+/// Los meses completos hacia atrás que se intentan sumar: si el Cron falla unos días, o si esta tabla
+/// llega más tarde que los datos, no se pierde ninguno. Son los que siguen enteros con 180 días.
+pub const MESES_POR_SUMAR: u32 = 4;
+/// Meses que se guardan los totales: tres años.
+pub const MESES_DE_TOTALES: u32 = 36;
+pub const RETENCION_TOTALES: &str = "DELETE FROM total_mensual WHERE mes < ?1";
+
 /// Retención del contador diario: los días de antes del límite del cupo.
 pub const RETENCION_CUPO: &str = "DELETE FROM cupo WHERE dia < ?1";
 
@@ -119,20 +153,12 @@ pub fn insertar_hechos(hechos: &[&HechoEnSesion]) -> Vec<Insercion> {
         .collect()
 }
 
-/// El día UTC (`AAAA-MM-DD`) de un instante en milisegundos desde 1970 (algoritmo de los días
-/// civiles de Howard Hinnant). Sin `chrono`: el Worker solo necesita esto.
-pub fn dia_utc(milisegundos: i64) -> String {
-    let dias = milisegundos.div_euclid(86_400_000);
-    let z = dias + 719_468;
-    let era = z.div_euclid(146_097);
-    let doe = z - era * 146_097;
-    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
-    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
-    let mp = (5 * doy + 2) / 153;
-    let d = doy - (153 * mp + 2) / 5 + 1;
-    let m = if mp < 10 { mp + 3 } else { mp - 9 };
-    let y = yoe + era * 400 + if m <= 2 { 1 } else { 0 };
-    format!("{y:04}-{m:02}-{d:02}")
+/// El mes (`AAAA-MM`) de hace `atras` meses, contando desde el de un día (`AAAA-MM-DD`).
+pub fn mes_de_hace(dia: &str, atras: u32) -> String {
+    let mut cifras = dia.split('-').map(|n| n.parse::<u32>().unwrap_or(1));
+    let (y, m) = (cifras.next().unwrap_or(1970), cifras.next().unwrap_or(1));
+    let meses = (y * 12 + m - 1).saturating_sub(atras);
+    format!("{:04}-{:02}", meses / 12, meses % 12 + 1)
 }
 
 /// Segundos hasta las 00:00 UTC siguientes (para `Retry-After` cuando se agota el cupo del día).
@@ -185,11 +211,15 @@ mod pruebas {
     }
 
     #[test]
-    fn dias_utc() {
-        assert_eq!(dia_utc(0), "1970-01-01");
-        assert_eq!(dia_utc(1_797_724_800_000), "2026-12-20");
-        assert_eq!(dia_utc(951_782_400_000), "2000-02-29");
-        assert_eq!(dia_utc(-1), "1969-12-31");
+    fn los_meses_hacia_atras() {
+        assert_eq!(mes_de_hace("2027-11-01", 0), "2027-11");
+        assert_eq!(mes_de_hace("2027-11-30", 1), "2027-10");
+        assert_eq!(mes_de_hace("2027-02-10", 4), "2026-10");
+        assert_eq!(mes_de_hace("2027-01-10", MESES_DE_TOTALES), "2024-01");
+    }
+
+    #[test]
+    fn hasta_medianoche() {
         assert_eq!(segundos_hasta_medianoche(1_797_724_800_000), 86_400);
         assert_eq!(segundos_hasta_medianoche(1_797_724_800_000 + 86_399_500), 1);
     }

@@ -1,6 +1,6 @@
 [package]
 name = "nucleo"
-version = "0.0.1"
+version.workspace = true
 description = "Las reglas del juego: partida, retos y corrección. Rust puro, sin saber nada de la web."
 edition.workspace = true
 rust-version.workspace = true

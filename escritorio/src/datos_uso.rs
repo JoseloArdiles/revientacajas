@@ -24,10 +24,17 @@ pub struct Contestacion {
     pub esperar: Option<u32>,
 }
 
-/// Envía un lote. Falla si el lote no vale o si no hay conexión.
+/// Envía un lote. Falla si no hay conexión. A un lote que no vale se le contesta aquí mismo, con el código
+/// que daría el servidor: así la interfaz lo descarta en vez de volver a intentarlo.
 #[tauri::command]
 pub async fn datos_uso_enviar(lote: String) -> Result<Contestacion, String> {
-    enviar(LOTES, lote_revisado(&lote)?).await
+    match lote_revisado(&lote) {
+        Ok(lote) => enviar(LOTES, lote).await,
+        Err(_) => Ok(Contestacion {
+            codigo: 400,
+            esperar: None,
+        }),
+    }
 }
 
 /// «Borrar lo enviado»: hasta 100 sesiones cada vez.

@@ -1,0 +1,209 @@
+#:schema esquema/errores-rustc.schema.json
+# Las fichas del Escribano: qué significa cada error de `rustc` y cómo se traducen sus mensajes (plan
+# maestro 6.6.9 y 6.8.6). El título y los arreglos te hablan de tú; el Escribano, de usted.
+#
+# Cada `patron` es una expresión regular que encaja con el trozo ENTERO del mensaje. `(?P<v>[^`]+)` guarda
+# un nombre y `{v}` lo copia en la traducción. Van entre comillas simples para que `\` sea una barra normal.
+#
+# `cargo xtask contenido` dice qué trozos faltan por traducir. Aquí están los de los retos que hay; las
+# fichas de los demás errores del temario llegan con sus distritos (CO04).
+
+# ---------------------------------------------------------------------------------------------
+# Lo que `rustc` dice con cualquier error
+# ---------------------------------------------------------------------------------------------
+
+[[comunes.etiquetas]]
+patron = 'in this function'
+texto = "Es de este taller."
+
+[[comunes.etiquetas]]
+patron = 'arguments to this (?:function|method|enum variant|struct) are incorrect'
+texto = "Lo que se le entrega aquí no es lo que pide."
+
+[[comunes.ayudas]]
+patron = '(?:function|method|associated function) defined here'
+texto = "Este taller se define aquí."
+
+[[comunes.ayudas]]
+patron = '`#\[(?:warn|deny)\((?P<l>[^)]+)\)\]`.* on by default'
+texto = "El Escribano revisa siempre esto. En su registro se llama `{l}`."
+
+# ---------------------------------------------------------------------------------------------
+# E0308: un molde donde iba otro
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0308"
+titulo = "Pones un valor de un tipo donde se esperaba otro"
+articulo = "Artículo E0308: el molde del valor no es el que se pide."
+libro = "3.2"
+
+[[error.mensajes]]
+patron = 'mismatched types'
+texto = "Los moldes no coinciden."
+
+[[error.etiquetas]]
+patron = 'expected `(?P<e>[^`]+)`, found `(?P<h>[^`]+)`'
+texto = "Se esperaba `{e}` y esto es `{h}`."
+
+[[error.etiquetas]]
+patron = 'expected `(?P<e>[^`]+)`, found integer'
+texto = "Se esperaba `{e}` y esto es un número entero."
+
+[[error.etiquetas]]
+patron = 'expected `(?P<e>[^`]+)`, found floating-point number'
+texto = "Se esperaba `{e}` y esto es un número con decimales."
+
+[[error.etiquetas]]
+patron = 'expected due to this'
+texto = "El molde lo pide esto."
+
+[[error.ayudas]]
+patron = 'consider borrowing here'
+texto = "Sugerencia: preste el valor con `&` en lugar de entregarlo."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'try using a conversion method'
+texto = "Sugerencia: hágalo pasar por un método que lo convierta."
+valoracion = "a_veces"
+
+[[error.ayudas]]
+patron = 'if you meant to write a string literal, use double quotes'
+texto = "Sugerencia: si es un texto, va entre comillas dobles."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'you can cast a `char` to (?:a|an) `(?P<t>[^`]+)`, since a `char` always occupies 4 bytes'
+texto = "Se puede convertir la letra en su número con `as {t}`. No suele ser lo que se busca."
+valoracion = "trampa"
+
+[[error.arreglos]]
+texto = "Cambia el valor o la anotación para que los dos sean del mismo tipo."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si quien lo recibe solo mira, presta el valor: `&botin`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Convierte el valor: `.to_string()`, `.parse()`..."
+coste = "Según la conversión: puede reservar memoria o fallar."
+
+# ---------------------------------------------------------------------------------------------
+# E0382: usar lo que ya se entregó
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0382"
+titulo = "Usas un valor después de haber entregado su llave"
+articulo = "Artículo E0382: se usa un valor que ya se entregó."
+libro = "4.1"
+guion = "G05-mover-string"
+
+[[error.mensajes]]
+patron = 'borrow of moved value: `(?P<v>[^`]+)`'
+texto = "Se presta `{v}`, pero su llave ya se entregó."
+
+[[error.mensajes]]
+patron = 'use of moved value: `(?P<v>[^`]+)`'
+texto = "Se usa `{v}`, pero su llave ya se entregó."
+
+[[error.etiquetas]]
+patron = 'value moved here'
+texto = "Aquí entregó la llave."
+
+[[error.etiquetas]]
+patron = 'value borrowed here after move'
+texto = "Y aquí intenta mirar la taquilla sin llave."
+
+[[error.etiquetas]]
+patron = 'value used here after move'
+texto = "Y aquí intenta usarlo sin llave."
+
+[[error.etiquetas]]
+patron = 'move occurs because `(?P<v>[^`]+)` has type `(?P<t>[^`]+)`, which does not implement the `Copy` trait'
+texto = "La llave se entrega porque un `{t}` no se fotocopia (no es `Copy`)."
+
+[[error.etiquetas]]
+patron = 'this parameter takes ownership of the value'
+texto = "Este parámetro se queda con la llave."
+
+[[error.ayudas]]
+patron = 'consider cloning the value if the performance cost is acceptable'
+texto = "Sugerencia: encargue una taquilla gemela con `.clone()`, si el coste le parece aceptable."
+valoracion = "a_veces"
+
+[[error.ayudas]]
+patron = "consider changing this parameter type in function `(?P<f>[^`]+)` to borrow instead if owning the value isn't necessary"
+texto = "El taller `{f}` se queda la llave. Si solo necesita mirar, que pida un pase de visita."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Presta en vez de entregar: `&botin`, y que quien lo recibe pida `&str` o `&String`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Encarga una taquilla gemela: `botin.clone()`."
+coste = "Una taquilla nueva con una copia de las letras."
+
+# ---------------------------------------------------------------------------------------------
+# E0384: cambiar lo que no es `mut`
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0384"
+titulo = "Cambias una variable que no es `mut`"
+articulo = "Artículo E0384: se asigna dos veces a una variable inmutable."
+libro = "3.1"
+
+[[error.mensajes]]
+patron = 'cannot assign twice to immutable variable `(?P<v>[^`]+)`'
+texto = "No se puede dar otro valor a `{v}`: no es `mut`."
+
+[[error.etiquetas]]
+patron = 'first assignment to `(?P<v>[^`]+)`'
+texto = "Aquí recibe `{v}` su primer valor."
+
+[[error.etiquetas]]
+patron = 'cannot assign twice to immutable variable'
+texto = "Y aquí se le quiere dar otro."
+
+[[error.ayudas]]
+patron = 'consider making this binding mutable'
+texto = "Sugerencia: declárela con `let mut`."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Si tiene que cambiar, declárala con `let mut`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si es un valor nuevo, crea otra variable con `let`."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0599: un método que no existe
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0599"
+titulo = "Llamas a un método que ese tipo no tiene"
+articulo = "Artículo E0599: no consta ningún método con ese nombre."
+libro = "5.3"
+
+[[error.mensajes]]
+patron = 'no method named `(?P<m>[^`]+)` found for (?:struct|enum|type|reference) `(?P<t>[^`]+)` in the current scope'
+texto = "Un `{t}` no tiene ningún método `{m}`."
+
+[[error.etiquetas]]
+patron = 'method not found in `(?P<t>[^`]+)`'
+texto = "Aquí se pide. En `{t}` no está."
+
+[[error.arreglos]]
+texto = "Revisa el nombre: en la documentación del tipo están todos sus métodos."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si el método es de un trait, tráelo con `use`."
+coste = "Ninguno."

@@ -2,16 +2,25 @@
 //!
 //! - `cargo xtask wasm [--desarrollo] [--superficie-completa]`: compila `nucleo-web` y `laminas-web`
 //!   a WebAssembly, genera su envoltura JavaScript y sus tipos TypeScript en
-//!   `app/src/lib/nucleo/generado/`, enseña cuánto pesan y escribe el JSON del contenido, que la interfaz también necesita para compilarse y
-//!   probarse.
+//!   `app/src/lib/nucleo/generado/`, enseña cuánto pesan y escribe lo demás que la interfaz necesita para
+//!   compilarse y probarse: el JSON del contenido y el código de «Ver cómo está hecho».
 //! - `cargo xtask medir`: compila los WASM de publicación (el núcleo, también con la superficie
 //!   completa) y compara su peso comprimido con su presupuesto. También escribe el JSON.
-//! - `cargo xtask contenido [--verificar] [--publicacion]`: valida `contenido/` y lo compila a JSON;
-//!   con `--verificar`, contrasta cada reto con el `rustc` real (plan 6.8), y con `--publicacion`,
-//!   deja fuera lo que está a medias (plan 7.8.1). Ver `xtask::contenido`.
+//! - `cargo xtask contenido [--verificar] [--regenerar] [--publicacion]`: valida `contenido/` y lo
+//!   compila a JSON; con `--verificar`, contrasta cada reto con el `rustc` real (plan 6.8), y con
+//!   `--publicacion`, deja fuera lo que está a medias (plan 7.8.1). Lo que no ha cambiado sale de una
+//!   caché, salvo con `--regenerar`. Ver `xtask::contenido`.
+//! - `cargo xtask contenido diferencias`: qué ha cambiado en las instantáneas que esperan revisión.
+//! - `cargo xtask reto nuevo|probar|jugar`, `plantilla ver`, `guion tabla`, `fichas faltan` y
+//!   `cobertura`: para escribir retos (plan 6.8.9). Ver `orden_autoria`.
+//! - `cargo xtask datos informe|exportar|retencion|purgar` y `diario analizar`: qué dicen los datos de uso
+//!   y tus sesiones de prueba (plan 6.11.6 y 7.6.8). Ver `orden_datos`.
 //! - `cargo xtask esquema`: genera los esquemas JSON del contenido en `contenido/esquema/`.
 //! - `cargo xtask tokens [--comprobar]`: genera `app/src/lib/tema/tokens.css` desde `tokens.toml` y
 //!   comprueba los contrastes declarados (plan 6.5.8). Ver `xtask::tokens`.
+//! - `cargo xtask presupuesto [--con-datos-de-uso]`: comprueba que la web ya compilada (`app/build`) cabe
+//!   en sus presupuestos y que los datos de uso solo están si se pidieron. Ver `xtask::presupuesto`.
+//! - `cargo xtask version [X.Y.Z]`: dice la versión del juego o la cambia en todas partes (plan 7.8.4).
 //! - `cargo xtask fuentes`: comprueba que las fuentes `woff2` de `app/static/fuentes/` caben en su
 //!   presupuesto (plan 6.12.1, spike S11). Ver `orden_fuentes`.
 
@@ -23,8 +32,11 @@ use std::process::{Command, ExitCode};
 use std::time::Instant;
 
 use xtask::peso::{con_brotli, kb};
+use xtask::{como_esta_hecho, presupuesto, version};
 
+mod orden_autoria;
 mod orden_contenido;
+mod orden_datos;
 mod orden_fuentes;
 mod orden_tokens;
 mod tipos_taller;
@@ -39,18 +51,29 @@ fn main() -> ExitCode {
         }
         Some("medir") => orden_medir().and_then(|()| orden_contenido::solo_json(&raiz())),
         Some("contenido") => orden_contenido::ejecutar(&argumentos[1..], &raiz()),
+        Some("reto" | "plantilla" | "guion" | "fichas" | "cobertura") => {
+            orden_autoria::ejecutar(&argumentos, &raiz())
+        }
+        Some("datos" | "diario") => orden_datos::ejecutar(&argumentos, &raiz()),
         Some("esquema") => orden_contenido::esquema(&raiz()),
         Some("tokens") => orden_tokens::ejecutar(&argumentos[1..], &raiz()),
+        Some("presupuesto") => orden_presupuesto(&argumentos[1..]),
+        Some("version") => orden_version(&argumentos[1..]),
         Some("fuentes") => orden_fuentes::ejecutar(&argumentos[1..], &raiz()),
         _ => {
             eprintln!("Uso: cargo xtask wasm [--desarrollo] [--superficie-completa]");
             eprintln!("     cargo xtask medir");
             eprintln!(
-                "     cargo xtask contenido [--verificar] [--publicacion] [--aceptar] [--hilos N] [--raiz CARPETA] [--sin-instantaneas]"
+                "     cargo xtask contenido [--verificar] [--publicacion] [--aceptar] [--regenerar] [--hilos N] [--raiz CARPETA] [--sin-instantaneas]"
             );
+            eprintln!("     cargo xtask contenido diferencias");
+            eprintln!("{}", orden_autoria::USO.replace("Uso: ", "     "));
+            eprintln!("{}", orden_datos::USO.replace("Uso: ", "     "));
             eprintln!("     cargo xtask esquema");
             eprintln!("     cargo xtask tokens [--comprobar]");
             eprintln!("     cargo xtask fuentes");
+            eprintln!("     cargo xtask presupuesto [--con-datos-de-uso]");
+            eprintln!("     cargo xtask version [X.Y.Z]");
             return ExitCode::from(2);
         }
     };
@@ -109,7 +132,9 @@ fn orden_wasm(desarrollo: bool, completa: bool) -> Result<[Medida; 2], String> {
         compilar_wasm(&NUCLEO, desarrollo, completa)?,
         compilar_wasm(&LAMINAS, desarrollo, false)?,
     ];
-    tipos_taller::escribir(&raiz().join(GENERADO))?;
+    let generado = raiz().join(GENERADO);
+    tipos_taller::escribir(&generado)?;
+    como_esta_hecho::escribir(&raiz(), &generado)?;
     Ok(medidas)
 }
 
@@ -230,6 +255,48 @@ fn orden_medir() -> Result<(), String> {
         [] => Ok(()),
         _ => Err(pesados.join("; ")),
     }
+}
+
+/// Lo que pesa la web ya compilada (`npm run build`).
+fn orden_presupuesto(argumentos: &[String]) -> Result<(), String> {
+    let con_datos_de_uso = match argumentos {
+        [] => false,
+        [opcion] if opcion == "--con-datos-de-uso" => true,
+        _ => return Err("solo admite --con-datos-de-uso".into()),
+    };
+    let revision = presupuesto::revisar(&raiz().join("app"), con_datos_de_uso)?;
+    print!("{}", revision.tabla());
+    match &revision.fallos()[..] {
+        [] => Ok(()),
+        fallos => Err(fallos.join("\nerror: ")),
+    }
+}
+
+/// Dice la versión o la cambia. `Cargo.lock` la repite, así que se pone al día con ella.
+fn orden_version(argumentos: &[String]) -> Result<(), String> {
+    let archivo = raiz().join("Cargo.toml");
+    let cargo = fs::read_to_string(&archivo)
+        .map_err(|e| format!("no se pudo leer {}: {e}", archivo.display()))?;
+    let nueva = match argumentos {
+        [] => {
+            println!("{}", version::leer(&cargo)?);
+            return Ok(());
+        }
+        [nueva] => nueva.parse()?,
+        _ => return Err("solo admite una versión, como 0.2.0".into()),
+    };
+    let cambiado = version::poner(&cargo, nueva)?;
+    fs::write(&archivo, cambiado)
+        .map_err(|e| format!("no se pudo escribir {}: {e}", archivo.display()))?;
+    let mut cargo = Command::new(env::var("CARGO").unwrap_or_else(|_| "cargo".into()));
+    cargo
+        .current_dir(raiz())
+        .args(["update", "--workspace", "--offline", "--quiet"]);
+    ejecutar(&mut cargo, "cargo update --workspace")?;
+    println!(
+        "El juego pasa a la versión {nueva}. Lo siguiente: la PR y, ya en main, la etiqueta v{nueva}."
+    );
+    Ok(())
 }
 
 /// Dos tipos de Rust con el mismo nombre, cada uno en su módulo, chocan al pasar a TypeScript, que

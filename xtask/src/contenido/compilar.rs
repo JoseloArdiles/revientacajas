@@ -13,7 +13,8 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 use nucleo::contenido as nc;
-use nucleo::contenido::{ArchivoExtra, Conocida, Cuerpo, Dictamen, ErrorRustc, ModoRespuesta};
+use nucleo::contenido::{ArchivoExtra, ClaseParte, Conocida, Cuerpo, Dictamen, ErrorRustc};
+use nucleo::contenido::{ModoRespuesta, ParteFicha};
 use nucleo::{ConceptoId, RetoId};
 use taller::FinPrograma;
 
@@ -21,6 +22,7 @@ use super::Problemas;
 use super::codigo;
 use super::correccion;
 use super::ejecucion::Diag;
+use super::escribano::Traductor;
 use super::ficha;
 use super::fuente::{self, *};
 use super::instantaneas::{self, Instantanea, TrabajoGuardado};
@@ -29,6 +31,13 @@ use super::nombres;
 use super::referencias::lineas_del_evento;
 use super::salida::misma_salida;
 use super::validar::codigo_canonico;
+
+/// Un reto convertido y los errores que salen en él, para que viajen sus fichas.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Compilado {
+    pub reto: nc::Reto,
+    pub codigos: BTreeSet<String>,
+}
 
 /// Convierte un reto. `instantaneas` es la carpeta con lo que dijo `rustc`
 /// (`contenido/instantaneas`).
@@ -39,9 +48,9 @@ pub fn compilar(
     reto: &RetoLeido,
     instantaneas: &Path,
     problemas: &mut Problemas,
-) -> Result<nc::Reto, String> {
+) -> Result<Compilado, String> {
     let f = &reto.fuente;
-    let mut lo_que_dijo = LoQueDijoRustc::leer(reto, instantaneas);
+    let mut lo_que_dijo = LoQueDijoRustc::leer(contenido, reto, instantaneas);
 
     let dictamen = f
         .verificacion
@@ -92,11 +101,7 @@ pub fn compilar(
             })
             .collect(),
         dictamen,
-        avisos: f
-            .verificacion
-            .as_ref()
-            .map(|v| v.avisos.clone())
-            .unwrap_or_default(),
+        avisos: lo_que_dijo.avisos(f),
         pistas: f
             .pistas
             .iter()
@@ -121,7 +126,18 @@ pub fn compilar(
         guion: f.guion.clone(),
         cuerpo,
     };
-    if lo_que_dijo.falta && (f.tipo.se_verifica() || f.leer_ficha.is_some()) {
+    // Lo que juzga el taller no tiene instantánea: su programa lo escribe quien juega.
+    let del_taller = f.escribir.as_ref().is_some_and(|t| !t.red);
+    if lo_que_dijo.falta && f.salida_de.is_some() {
+        problemas.error(
+            &reto.ruta,
+            "salida_de",
+            format!(
+                "falta saber qué imprime {}: ejecuta `cargo xtask contenido --verificar --aceptar` y revisa la instantánea",
+                f.id
+            ),
+        );
+    } else if lo_que_dijo.falta && !del_taller {
         problemas.aviso(
             &reto.ruta,
             "instantánea",
@@ -131,7 +147,12 @@ pub fn compilar(
         // Con lo que dijo rustc delante, ya se puede corregir como en el juego.
         correccion::comprobar(&compilado, &reto.ruta, problemas);
     }
-    Ok(compilado)
+    let traductor = lo_que_dijo.traductor;
+    traductor.contar_lo_que_falta(f, &reto.ruta, problemas);
+    Ok(Compilado {
+        reto: compilado,
+        codigos: traductor.codigos,
+    })
 }
 
 pub fn nivel(nivel: Nivel) -> nc::Nivel {
@@ -194,7 +215,7 @@ fn compilar_cuerpo(
     contenido: &Contenido,
     f: &RetoFuente,
     ids: &[&str],
-    lo_que_dijo: &mut LoQueDijoRustc,
+    lo_que_dijo: &mut LoQueDijoRustc<'_>,
     instantaneas: &Path,
 ) -> Result<Cuerpo, String> {
     // Los valores de unas zonas, en el orden de las marcas del código.
@@ -453,7 +474,7 @@ fn compilar_cuerpo(
 /// Los caracteres de más que se ven en la caja de un hueco si el reto no dice su ancho.
 const HOLGURA_DEL_HUECO: u32 = 2;
 
-fn compilar_hueco(t: &Hueco, lo_que_dijo: &mut LoQueDijoRustc) -> Cuerpo {
+fn compilar_hueco(t: &Hueco, lo_que_dijo: &mut LoQueDijoRustc<'_>) -> Cuerpo {
     let canonica = |n: usize| -> &str {
         if t.enlazados {
             t.soluciones
@@ -545,7 +566,11 @@ fn compilar_fila(fila: &FilaTipo) -> nc::FilaTipos {
 }
 
 /// Todas las combinaciones de la paleta (6.8.4), con el puesto de la ficha de cada brazo.
-fn compilar_match(t: &CompletarMatch, ids: &[&str], lo_que_dijo: &mut LoQueDijoRustc) -> Cuerpo {
+fn compilar_match(
+    t: &CompletarMatch,
+    ids: &[&str],
+    lo_que_dijo: &mut LoQueDijoRustc<'_>,
+) -> Cuerpo {
     // Los brazos, en el orden de las marcas del código.
     let brazos: Vec<&Brazo> = ids
         .iter()
@@ -630,19 +655,21 @@ pub fn tabla_de_la_traza(guion: &memoria::Guion, t: &Traza) -> Result<Vec<Vec<St
 fn compilar_ficha(
     contenido: &Contenido,
     t: &LeerFicha,
-    lo_que_dijo: &mut LoQueDijoRustc,
+    lo_que_dijo: &mut LoQueDijoRustc<'_>,
     instantaneas: &Path,
 ) -> Result<Cuerpo, String> {
     let otro = contenido
         .buscar(&t.de)
         .ok_or_else(|| format!("no existe el reto {}", t.de))?;
-    let mut del_otro = LoQueDijoRustc::leer(otro, instantaneas);
+    let mut del_otro = LoQueDijoRustc::leer(contenido, otro, instantaneas);
     let declarado = otro.fuente.verificacion.as_ref().map(|v| v.declarado());
     let errores = match del_otro.de(nombres::ORIGINAL, declarado.as_ref()) {
         Some(Dictamen::NoCompila { errores }) => errores,
         _ => Vec::new(),
     };
     lo_que_dijo.falta |= del_otro.falta;
+    let sus_codigos = del_otro.traductor.codigos;
+    lo_que_dijo.traductor.codigos.extend(sus_codigos);
     let codigo = codigo_canonico(&otro.fuente)?.unwrap_or_default();
     let preguntas = t.preguntas.iter().map(|p| {
         let tipo = match p.tipo {
@@ -670,34 +697,79 @@ fn compilar_ficha(
 // ---------------------------------------------------------------------------------------------
 
 /// La instantánea de un reto, para consultarla por el nombre de cada programa.
-struct LoQueDijoRustc {
+struct LoQueDijoRustc<'a> {
     guardada: Option<Instantanea>,
+    traductor: Traductor<'a>,
     /// Se ha pedido algo que no está o que ya no coincide con lo que declara el reto.
     falta: bool,
 }
 
-impl LoQueDijoRustc {
-    fn leer(reto: &RetoLeido, instantaneas: &Path) -> LoQueDijoRustc {
+impl<'a> LoQueDijoRustc<'a> {
+    fn leer(
+        contenido: &'a Contenido,
+        reto: &'a RetoLeido,
+        instantaneas: &Path,
+    ) -> LoQueDijoRustc<'a> {
+        // La de otra versión de la plantilla no vale: era otro programa.
+        let programa = instantaneas::programa_de_variante(reto);
         LoQueDijoRustc {
-            guardada: instantaneas::leer(&instantaneas.join(&reto.distrito), &reto.fuente.id),
+            guardada: instantaneas::leer(&instantaneas.join(&reto.distrito), &reto.fuente.id)
+                .filter(|i| i.programa == programa),
+            traductor: Traductor::nuevo(&contenido.escribano, &reto.fuente),
             falta: false,
         }
+    }
+
+    fn trabajo(&self, nombre: &str) -> Option<&TrabajoGuardado> {
+        let trabajos = self.guardada.iter().flat_map(|i| &i.trabajos);
+        trabajos.into_iter().find(|t| t.nombre == nombre)
     }
 
     /// Lo que pasó con el programa `nombre`. `declarado` es lo que afirma el reto de él, si afirma
     /// algo.
     fn de(&mut self, nombre: &str, declarado: Option<&Declarado>) -> Option<Dictamen> {
-        let guardado = self
-            .guardada
-            .iter()
-            .flat_map(|i| &i.trabajos)
-            .find(|t| t.nombre == nombre)
+        let mut guardado = self
+            .trabajo(nombre)
             .and_then(dictamen_guardado)
             .filter(|dictamen| declarado.is_none_or(|d| cumple(dictamen, d)));
-        if guardado.is_none() {
-            self.falta = true;
+        match &mut guardado {
+            Some(Dictamen::NoCompila { errores }) => {
+                for error in errores {
+                    self.traductor.traducir(error, nombre == nombres::ORIGINAL);
+                }
+            }
+            Some(_) => {}
+            None => self.falta = true,
         }
         guardado.or_else(|| declarado.and_then(dictamen_declarado))
+    }
+
+    /// Los avisos que declara el reto, con lo que dice `rustc` de ellos si se sabe.
+    fn avisos(&mut self, f: &RetoFuente) -> Vec<ErrorRustc> {
+        let declarados = f.verificacion.iter().flat_map(|v| &v.avisos);
+        let guardados: Vec<ErrorRustc> = self
+            .trabajo(nombres::ORIGINAL)
+            .into_iter()
+            .flat_map(|t| &t.diagnosticos)
+            .filter(|d| d.es_aviso())
+            .map(error_rustc)
+            .collect();
+        let mut avisos = Vec::new();
+        for codigo in declarados {
+            let mut suyos: Vec<ErrorRustc> = guardados
+                .iter()
+                .filter(|a| a.codigo == *codigo)
+                .cloned()
+                .collect();
+            for aviso in &mut suyos {
+                self.traductor.traducir(aviso, true);
+            }
+            if suyos.is_empty() {
+                suyos.push(sin_detalle(codigo, 0));
+            }
+            avisos.extend(suyos);
+        }
+        avisos
     }
 }
 
@@ -725,11 +797,26 @@ fn dictamen_guardado(trabajo: &TrabajoGuardado) -> Option<Dictamen> {
     })
 }
 
+/// Un mensaje guardado, todavía sin traducir.
 fn error_rustc(diagnostico: &Diag) -> ErrorRustc {
+    let mensaje = ParteFicha::nueva(ClaseParte::Mensaje, &diagnostico.mensaje);
     ErrorRustc {
         codigo: diagnostico.codigo_o_sintaxis(),
         linea: diagnostico.linea.unwrap_or_default(),
         texto: diagnostico.texto.clone(),
+        partes: std::iter::once(mensaje)
+            .chain(diagnostico.partes.iter().cloned())
+            .collect(),
+    }
+}
+
+/// Lo que se sabe de un error antes de verificar el reto.
+fn sin_detalle(codigo: &str, linea: u32) -> ErrorRustc {
+    ErrorRustc {
+        codigo: codigo.into(),
+        linea,
+        texto: String::new(),
+        partes: Vec::new(),
     }
 }
 
@@ -741,11 +828,7 @@ fn dictamen_declarado(d: &Declarado) -> Option<Dictamen> {
             errores: d
                 .errores
                 .iter()
-                .map(|e| ErrorRustc {
-                    codigo: e.codigo.clone(),
-                    linea: e.linea,
-                    texto: String::new(),
-                })
+                .map(|e| sin_detalle(&e.codigo, e.linea))
                 .collect(),
         }),
         Resultado::Panico => {

@@ -129,7 +129,7 @@ impl Partida {
             }
             Medida::TerminosSinAbrir => {
                 let terminos = catalogo.coleccion().glosario.iter();
-                let sin_abrir = terminos.filter(|t| !anotada(Medida::GlosarioTerminos, t));
+                let sin_abrir = terminos.filter(|t| !anotada(Medida::GlosarioTerminos, &t.id));
                 // Sin glosario en el contenido no hay nada que completar.
                 let sin_glosario = u32::from(catalogo.coleccion().glosario.is_empty());
                 cuantos(sin_abrir.count()) + por_publicar() + sin_glosario

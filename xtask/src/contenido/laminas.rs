@@ -98,7 +98,7 @@ fn revisar<T>(
 }
 
 /// Lo que se lee en una lámina, con el campo del que sale.
-fn textos_del_guion(guion: &Guion) -> Vec<(String, &str)> {
+pub(super) fn textos_del_guion(guion: &Guion) -> Vec<(String, &str)> {
     let mut textos = vec![("titulo".to_string(), guion.titulo.as_str())];
     if let Some(texto) = &guion.simplificado {
         textos.push(("simplificado".into(), texto));

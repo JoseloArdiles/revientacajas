@@ -60,6 +60,7 @@ pub mod evaluar;
 mod fichas;
 mod mapa;
 mod maquina;
+pub mod medida;
 mod oficio;
 mod partida;
 mod perfil;
@@ -85,6 +86,7 @@ pub use evaluar::{Explicacion, ParaElTaller, Respuesta, RespuestaPorque, Veredic
 pub use fichas::{ClaseFicha, Ficha, separar_en_fichas};
 pub use mapa::{Conjunto, Mapa};
 pub use maquina::{Golpe, JugadaMaquina, VistaCajaClasica, VistaMaquina};
+pub use medida::MedidaRueda;
 pub use oficio::MotivoOficio;
 pub use partida::{Cargada, Partida, PartidaImportada, ResumenPartida, VERSION_PARTIDA};
 pub use perfil::{Dificultad, Panuelo, Perfil, Silueta, Trato};

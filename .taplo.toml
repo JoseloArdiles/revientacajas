@@ -50,6 +50,20 @@ include = ["contenido/libro.toml", "xtask/tests/mal-etiquetados/libro.toml"]
 path = "contenido/esquema/libro.schema.json"
 
 [[rule]]
+name = "errores-rustc"
+include = ["contenido/errores-rustc.toml"]
+
+[rule.schema]
+path = "contenido/esquema/errores-rustc.schema.json"
+
+[[rule]]
+name = "glosario"
+include = ["contenido/glosario.toml"]
+
+[rule.schema]
+path = "contenido/esquema/glosario.schema.json"
+
+[[rule]]
 name = "logros"
 include = ["contenido/logros.toml"]
 

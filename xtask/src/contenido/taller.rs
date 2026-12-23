@@ -33,7 +33,11 @@ pub fn reunir(contenido: &Contenido, perfil: Perfil) -> ContenidoTaller {
         .iter()
         .filter(|d| perfil.trae_distrito(d));
     let retos = distritos.flat_map(|d| d.retos.iter().filter(|r| perfil.trae_reto(r)));
-    let mut reunido = ContenidoTaller::default();
+    let mut reunido = ContenidoTaller {
+        // En el taller el código es de quien juega: puede salir cualquier error, no solo los de sus retos.
+        escribano: contenido.catalogos.errores.fuente.articulos(),
+        ..ContenidoTaller::default()
+    };
     for reto in retos {
         reunido.retos.extend(reto_del_taller(&reto.fuente));
         reunido.encargos.extend(encargo_del_taller(&reto.fuente));

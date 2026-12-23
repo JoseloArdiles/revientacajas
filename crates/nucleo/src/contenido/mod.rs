@@ -15,16 +15,20 @@
 
 mod catalogo;
 mod coleccion;
+mod escribano;
 mod indice;
+mod plan;
 mod reto;
 
 pub use catalogo::Catalogo;
 pub use coleccion::{CategoriaCosmetico, CategoriaLogro, Coleccionables, Condicion, Cosmetico};
-pub use coleccion::{CosmeticoId, Logro, LogroId, Medida, Metal};
+pub use coleccion::{CosmeticoId, Logro, LogroId, Medida, Metal, Termino};
+pub use escribano::{ArregloFicha, ClaseParte, FichaError, ParteFicha, Valoracion};
 pub use indice::{ArchivoDistrito, ArchivoIndice, Distrito, Indice, Parada, VERSION_CONTENIDO};
 pub use indice::{
     Caja, CajaId, ClaseCaja, Concepto, ConceptoId, Malentendido, Ranura, Renombres, SeccionLibro,
 };
+pub use plan::{BloquePlan, PantallaPlan, PlanDelJefe};
 pub use reto::{ArchivoExtra, CodigoMarcado, Marca, Nivel, Personaje, Pista, Plataforma};
 pub use reto::{
     Conocida, Cuerpo, Dictamen, Ejemplo, ErrorRustc, FilaTipos, FilaTraza, Hueco, Linea,

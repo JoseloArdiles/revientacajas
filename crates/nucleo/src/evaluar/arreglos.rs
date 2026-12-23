@@ -8,6 +8,7 @@ use crate::contenido::{Conocida, Linea, ModoRespuesta, Reto};
 use crate::error::ErrorNucleo;
 use crate::fichas::{legible, lleva_ficha, mismo_codigo, mismos_codigos};
 
+// rayos-x: inicio arreglar_error
 /// Los textos puestos en las zonas del programa, uno por zona.
 pub(super) fn zonas(
     reto: &Reto,
@@ -50,7 +51,9 @@ pub(super) fn zonas(
         ..Correccion::default()
     })
 }
+// rayos-x: fin
 
+// rayos-x: inicio encontrar_bug
 /// La línea culpable y con qué se cambia.
 pub(super) fn bug(
     reto: &Reto,
@@ -90,6 +93,7 @@ pub(super) fn bug(
     let arreglo = conocido.map_or_else(|| sin_conocer([texto]), Parte::con_nota);
     Ok(vec![tocada, arreglo].into())
 }
+// rayos-x: fin
 
 fn sin_cambios() -> ErrorNucleo {
     no_encaja("todavía no hay ningún cambio")

@@ -11,6 +11,7 @@ use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
 
+use crate::escribano;
 use crate::estado::Rustc;
 use crate::informe::Diagnostico;
 use crate::proceso;
@@ -379,6 +380,9 @@ fn leer_diagnosticos(stderr: &str) -> Vec<Diagnostico> {
                 .and_then(|s| s.get("file_name"))
                 .and_then(|f| f.as_str())
                 .map(normalizar_ruta);
+            let texto_entero = texto(&v, "rendered");
+            let mut partes = escribano::partes(&v, archivo.as_deref().unwrap_or("src/main.rs"));
+            escribano::colocar(&texto_entero, &mut partes);
             Diagnostico {
                 nivel: texto(&v, "level"),
                 codigo: v
@@ -401,7 +405,9 @@ fn leer_diagnosticos(stderr: &str) -> Vec<Diagnostico> {
                     .and_then(|s| s.get("label"))
                     .and_then(|l| l.as_str())
                     .map(String::from),
-                texto: texto(&v, "rendered"),
+                texto: texto_entero,
+                partes,
+                ficha: None,
             }
         })
         .collect()

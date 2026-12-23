@@ -24,8 +24,9 @@ fn de_verdad() -> (Contenido, Coleccionables) {
     let contenido = leer::leer(&repo.join("contenido"), &repo, &mut problemas);
     coleccion::validar(&contenido, &[], &mut problemas);
     assert_eq!(problemas.errores(), 0, "{:#?}", problemas.lista);
-    let coleccionables = contenido.coleccion.compilar();
-    (contenido, coleccionables)
+    let glosario = &contenido.catalogos.glosario.fuente;
+    let coleccionables = contenido.coleccion.compilar(glosario);
+    (contenido, coleccionables.expect("hay colección"))
 }
 
 #[test]

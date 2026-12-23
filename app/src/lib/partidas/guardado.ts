@@ -3,6 +3,7 @@
 // El núcleo dice cuándo hay algo que guardar (`Resultado.guardar`). Aquí se decide cuándo se escribe:
 // como mucho una vez cada medio segundo, siempre de una en una, y lo pendiente antes de irse.
 import type { Resultado } from '#lib/nucleo/motor.ts';
+import { alOcultarse } from '#lib/plataforma.ts';
 
 /** `error`: no se ha podido, y se volverá a intentar con el próximo cambio o con `ya()`. */
 export type EstadoGuardado = 'guardado' | 'pendiente' | 'error';
@@ -62,20 +63,9 @@ export class Guardado {
 		return this.ya();
 	}
 
-	/**
-	 * Guarda lo pendiente cuando la página deja de verse. En el móvil es el último aviso antes de que el
-	 * sistema la cierre. Devuelve la función que deja de vigilar.
-	 */
+	/** Guarda lo pendiente cuando la página deja de verse. Devuelve la función que deja de vigilar. */
 	vigilar(): () => void {
-		const guardar = () => {
-			if (document.visibilityState === 'hidden') void this.#escribir();
-		};
-		document.addEventListener('visibilitychange', guardar);
-		addEventListener('pagehide', guardar);
-		return () => {
-			document.removeEventListener('visibilitychange', guardar);
-			removeEventListener('pagehide', guardar);
-		};
+		return alOcultarse(() => this.#escribir());
 	}
 
 	/** Escribe hasta que no quede nada, de una en una: nunca hay dos escrituras a la vez. */

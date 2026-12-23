@@ -1,6 +1,6 @@
 [package]
 name = "laminas-web"
-version = "0.0.1"
+version.workspace = true
 description = "El motor de las láminas para la web, en su propio WASM: se descarga con la primera lámina (plan 6.12.1)."
 edition.workspace = true
 rust-version.workspace = true

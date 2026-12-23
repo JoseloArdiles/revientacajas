@@ -1,6 +1,6 @@
 [package]
 name = "json"
-version = "0.0.1"
+version.workspace = true
 description = "Leer JSON ocupando poco sitio en el WASM (plan 6.12.1)."
 edition.workspace = true
 rust-version.workspace = true

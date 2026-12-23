@@ -41,6 +41,7 @@ const COMANDOS: &[&str] = &[
     "vaciar_borradas",
     "exportar_partida",
     "importar_partida",
+    "guardar_archivo",
     // Solo con su *feature*: sin ella no existen, aunque tengan permiso.
     "datos_uso_enviar",
     "datos_uso_borrar",

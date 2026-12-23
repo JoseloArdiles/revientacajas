@@ -1,7 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Revientacajas",
-  "version": "0.0.1",
   "identifier": "online.joseardiles.revientacajas",
   "build": {
     "beforeDevCommand": {

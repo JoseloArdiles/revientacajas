@@ -8,9 +8,11 @@
 //    (`wrangler d1 migrations apply --local`: nunca `--remote`).
 // 4. Arranca `wrangler dev` con pruebas/wrangler.pruebas.jsonc (el Worker envuelto en espia.mjs).
 // 5. Ejecuta pruebas/codigo.test.mjs y pruebas/worker.test.mjs con `node --test`.
-// 6. Para wrangler y sale con el resultado de las pruebas.
+// 6. Con --interfaz, juega en un navegador con la interfaz de verdad, que envía a este Worker (A17:
+//    app/playwright.datos-uso.config.ts). Necesita `npm ci` en app/ y el WASM (`cargo xtask wasm`).
+// 7. Para wrangler y sale con el resultado de las pruebas.
 //
-// Uso (desde la raíz del repositorio): node servicios/datos/pruebas/lanzar.mjs [--sin-compilar]
+// Uso (desde la raíz del repositorio): node servicios/datos/pruebas/lanzar.mjs [--sin-compilar] [--interfaz]
 // Necesita: `npm ci --ignore-scripts` en deploy/cloudflare, worker-build 0.9.0 y wasm-bindgen
 // 0.2.130 en el PATH (ver compilar.mjs). Las mediciones quedan en target/s12/medidas.json.
 
@@ -21,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 
 const aqui = dirname(fileURLToPath(import.meta.url));
 const raiz = resolve(aqui, '../../..');
-const salida = join(raiz, 'target/s12');
+const salida = resolve(raiz, process.env.DATOS_SALIDA ?? 'target/s12');
 const estado = join(salida, 'estado');
 const config = join(aqui, 'wrangler.pruebas.jsonc');
 const wrangler = join(raiz, 'deploy/cloudflare/node_modules/wrangler/bin/wrangler.js');
@@ -94,7 +96,18 @@ const pruebas = spawnSync(process.execPath, ['--test', '--test-concurrency=1', j
   stdio: 'inherit',
   env: { ...entorno, DATOS_URL: url, DATOS_LOTES: join(salida, 'lotes.json'), DATOS_MEDIDAS: join(salida, 'medidas.json') },
 });
+let estadoFinal = pruebas.status ?? 1;
+if (estadoFinal === 0 && process.argv.includes('--interfaz')) {
+  console.log('\n== La interfaz contra este Worker');
+  const playwright = join(raiz, 'app/node_modules/@playwright/test/cli.js');
+  const interfaz = spawnSync(process.execPath, [playwright, 'test', '-c', 'playwright.datos-uso.config.ts'], {
+    cwd: join(raiz, 'app'),
+    stdio: 'inherit',
+    env: { ...entorno, DATOS_WORKER: url },
+  });
+  estadoFinal = interfaz.status ?? 1;
+}
 parar();
-if (pruebas.status !== 0) console.error(`\nRegistro de wrangler dev:\n${registro.slice(-4000)}`);
+if (estadoFinal !== 0) console.error(`\nRegistro de wrangler dev:\n${registro.slice(-4000)}`);
 else console.log(`\nMediciones en ${join(salida, 'medidas.json')}`);
-process.exit(pruebas.status ?? 1);
+process.exit(estadoFinal);

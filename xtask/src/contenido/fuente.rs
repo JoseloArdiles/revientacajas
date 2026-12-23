@@ -19,8 +19,10 @@ use serde::{Deserialize, Serialize};
 /// y no con `\d`, que en Rust y en JavaScript con la bandera `u` admite cifras de cualquier alfabeto.
 ///
 /// Un reto es `R05.51` (va en `retos/`) o `J05` y `J05m`: el de escribir y el montaje de la caja del
-/// distrito (van en `caja-distrito/`).
-pub const PATRON_RETO: &str = r"^(R[0-9]{2}\.[0-9]{1,3}[a-z]?|J[0-9]{2}m?)$";
+/// distrito (van en `caja-distrito/`). `PL05.1` es una plantilla (va en `plantillas/`) y `PL05.1~2`, la
+/// segunda de sus variantes.
+pub const PATRON_RETO: &str =
+    r"^(R[0-9]{2}\.[0-9]{1,3}[a-z]?|J[0-9]{2}m?|PL[0-9]{2}\.[0-9]{1,3}(~[0-9]{1,2})?)$";
 pub const PATRON_CONCEPTO: &str = r"^C[0-9]{2}\.[0-9]{1,2}$";
 pub const PATRON_GUION: &str = r"^G[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$";
 pub const PATRON_SLUG: &str = r"^[a-z0-9]+(-[a-z0-9]+)*$";
@@ -39,6 +41,10 @@ pub const PATRON_MARCADOR: &str = r"^[a-z][a-z0-9_]*$";
 
 fn si() -> bool {
     true
+}
+
+fn es_falso(valor: &bool) -> bool {
+    !valor
 }
 
 fn uno() -> u32 {
@@ -120,6 +126,21 @@ pub struct RetoFuente {
     /// La pregunta del porqué tras acertar un reto de elegir: tres razones, una correcta.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub porque: Option<Porque>,
+    /// Lo que dice el Escribano de este programa, si la traducción general se queda corta.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub escribano: Option<NotasDelEscribano>,
+
+    // Solo en `plantillas/`.
+    /// Los valores de cada `{{parametro}}`: `palabra = ["año", "ganzúa"]`. Sale una variante por
+    /// posición, así que las listas miden lo mismo.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub parametros: Option<BTreeMap<String, Vec<String>>>,
+    /// `true`: una variante por cada combinación de valores, 24 como mucho.
+    #[serde(default, skip_serializing_if = "es_falso")]
+    pub combinar: bool,
+    /// `ejecucion`: lo que imprime cada variante lo dice `rustc`, y no quien la escribe.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub salida_de: Option<SalidaDe>,
 
     // Las tablas de cada tipo. Exactamente una, la que dice `tipo`.
     /// Lo propio de `tipo = "opcion_multiple"`.
@@ -256,14 +277,6 @@ impl TipoReto {
         }
     }
 
-    /// ¿Comprueba ya `--verificar` lo que afirma? Los demás llegan con XT03.
-    pub fn se_verifica(self) -> bool {
-        !matches!(
-            self,
-            TipoReto::Traza | TipoReto::Escribir | TipoReto::Encargo
-        )
-    }
-
     /// ¿Es un reto «de elegir», con pregunta del porqué? (sistemas §3.8 y canon d.4). Para
     /// `predecir_salida`, solo en modo `elegir`.
     pub fn es_de_elegir(self) -> bool {
@@ -306,6 +319,32 @@ pub enum Personaje {
     Tuerto,
     Palanca,
     Montero,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum SalidaDe {
+    Ejecucion,
+}
+
+/// Anotaciones propias de un reto. Cada una sustituye a la que `rustc` pone en esa línea.
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct NotasDelEscribano {
+    #[schemars(length(min = 1))]
+    pub anotaciones: Vec<Anotacion>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Anotacion {
+    /// Una línea en la que `rustc` pone una marca.
+    #[schemars(range(min = 1))]
+    pub linea: u32,
+    /// Lo que se lee al margen, en Markdown en línea, hasta 120 caracteres: «Aquí `botin` entrega la llave
+    /// al taller `guardar`.»
+    #[schemars(length(min = 1, max = 120))]
+    pub texto: String,
 }
 
 /// Un archivo más del programa, junto a `src/main.rs`.

@@ -1,0 +1,332 @@
+{
+	"esquema": 1,
+	"consentimiento": 1,
+	"sesion": "0123456789abcdef0123456789abcdef",
+	"plataforma": "web",
+	"juego": "0.1.0",
+	"contenido": "0123456789ab",
+	"lote": 1,
+	"hechos": [
+		{
+			"tipo": "inicio",
+			"pantalla": "estrecha",
+			"dificultad": "oficial",
+			"ajuste_automatico": true,
+			"ofrecer_pista": "tras_2",
+			"preguntar_seguridad": true,
+			"porques": "automaticas",
+			"prologo_terminado": false,
+			"distritos_terminados": "0",
+			"antiguedad": "hoy",
+			"ausencia": "primera",
+			"noches": "1",
+			"n": 1,
+			"t": 0
+		},
+		{
+			"tipo": "arranque",
+			"primera_pantalla_ms": 1250,
+			"n": 2,
+			"t": 0
+		},
+		{
+			"tipo": "caja_empieza",
+			"caja": "00-ejemplo/hucha",
+			"aspecto": "hucha",
+			"contexto": "golpe",
+			"repetida": false,
+			"n": 3,
+			"t": 0
+		},
+		{
+			"tipo": "lamina",
+			"guion": "G05-mover-string",
+			"origen": "reto",
+			"pasos_vistos": 3,
+			"pasos_total": 9,
+			"hasta_el_final": false,
+			"tiempo_s": 20,
+			"n": 4,
+			"t": 0
+		},
+		{
+			"tipo": "rueda",
+			"reto": "R06.51",
+			"revision": 1,
+			"tipo_reto": "T03",
+			"nivel": "N1",
+			"caja": "00-ejemplo/hucha",
+			"posicion": 1,
+			"total": 2,
+			"intercalada": false,
+			"vez": 1,
+			"vuelve": false,
+			"visto_hace": "nunca",
+			"resultado": "no_lo_se",
+			"pista": 0,
+			"estetoscopio_gratis": false,
+			"silenciador": false,
+			"lamina_antes": true,
+			"tiempo_s": 0,
+			"tanteo": false,
+			"n": 5,
+			"t": 0
+		},
+		{
+			"tipo": "explicacion",
+			"rueda": 5,
+			"ficha": "leida",
+			"ficha_s": 600,
+			"pasos_vistos": 0,
+			"pasos_total": 0,
+			"mensaje_original": true,
+			"inspectora": false,
+			"n": 6,
+			"t": 0
+		},
+		{
+			"tipo": "rueda",
+			"reto": "R06.1",
+			"revision": 1,
+			"tipo_reto": "T03",
+			"nivel": "N1",
+			"caja": "00-ejemplo/hucha",
+			"posicion": 2,
+			"total": 2,
+			"intercalada": false,
+			"vez": 1,
+			"vuelve": false,
+			"visto_hace": "nunca",
+			"resultado": "acierto",
+			"eleccion": [
+				0,
+				0
+			],
+			"seguridad": "creo_que_si",
+			"pista": 0,
+			"estetoscopio_gratis": false,
+			"silenciador": false,
+			"lamina_antes": false,
+			"tiempo_s": 40,
+			"tanteo": false,
+			"n": 7,
+			"t": 40
+		},
+		{
+			"tipo": "rueda",
+			"reto": "R06.51",
+			"revision": 1,
+			"tipo_reto": "T03",
+			"nivel": "N1",
+			"caja": "00-ejemplo/hucha",
+			"posicion": 1,
+			"total": 2,
+			"intercalada": false,
+			"vez": 2,
+			"vuelve": true,
+			"visto_hace": "menos_14",
+			"resultado": "acierto",
+			"eleccion": [
+				1,
+				0
+			],
+			"seguridad": "creo_que_si",
+			"pista": 0,
+			"estetoscopio_gratis": false,
+			"silenciador": false,
+			"lamina_antes": false,
+			"tiempo_s": 40,
+			"tanteo": false,
+			"n": 8,
+			"t": 80
+		},
+		{
+			"tipo": "caja_termina",
+			"caja": "00-ejemplo/hucha",
+			"abierta": true,
+			"alineadas": 2,
+			"total": 2,
+			"alarmas": 0,
+			"ruedas_con_pista": 0,
+			"botin": "1-49",
+			"marcha_baja": false,
+			"tiempo_s": 80,
+			"n": 9,
+			"t": 80
+		},
+		{
+			"tipo": "ajuste_de_juego",
+			"clave": "dificultad",
+			"valor": "maestro",
+			"n": 10,
+			"t": 80
+		},
+		{
+			"tipo": "ajuste_de_juego",
+			"clave": "limite_repaso",
+			"valor": 15,
+			"n": 11,
+			"t": 80
+		},
+		{
+			"tipo": "ajuste_de_juego",
+			"clave": "contrarreloj",
+			"valor": true,
+			"n": 12,
+			"t": 80
+		},
+		{
+			"tipo": "plan_del_jefe",
+			"parada": "5",
+			"pantallas_vistas": 6,
+			"pantallas_total": 8,
+			"micro_acertadas": 2,
+			"micro_total": 3,
+			"sin_chuleta_acertadas": 1,
+			"saltado": false,
+			"tiempo_s": 1800,
+			"n": 13,
+			"t": 80
+		},
+		{
+			"tipo": "ayuda",
+			"clase": "pista_ofrecida",
+			"aceptada": false,
+			"n": 14,
+			"t": 80
+		},
+		{
+			"tipo": "taller",
+			"reto": "J05",
+			"compilaciones": 99,
+			"errores": [
+				"E0382",
+				"unused_mut"
+			],
+			"pruebas_pasan": 3,
+			"pruebas_total": 4,
+			"resultado": "dejado",
+			"tiempo_s": 0,
+			"n": 15,
+			"t": 80
+		},
+		{
+			"tipo": "error",
+			"error": "P28-5",
+			"pantalla": "P14",
+			"n": 16,
+			"t": 80
+		},
+		{
+			"tipo": "caja_empieza",
+			"contexto": "repaso",
+			"repetida": false,
+			"n": 17,
+			"t": 80
+		},
+		{
+			"tipo": "repaso",
+			"fase": "empieza",
+			"llaves": 6,
+			"ruedas": 6,
+			"aciertos": 0,
+			"tiempo_s": 0,
+			"n": 18,
+			"t": 80
+		},
+		{
+			"tipo": "caja_termina",
+			"abierta": true,
+			"alineadas": 0,
+			"total": 6,
+			"alarmas": 0,
+			"ruedas_con_pista": 0,
+			"botin": "0",
+			"marcha_baja": false,
+			"tiempo_s": 0,
+			"n": 19,
+			"t": 80
+		},
+		{
+			"tipo": "repaso",
+			"fase": "termina",
+			"llaves": 6,
+			"ruedas": 0,
+			"aciertos": 0,
+			"tiempo_s": 0,
+			"n": 20,
+			"t": 80
+		},
+		{
+			"tipo": "caja_empieza",
+			"caja": "05-el-puerto/sala-1",
+			"aspecto": "caja_distrito",
+			"contexto": "golpe",
+			"repetida": false,
+			"n": 21,
+			"t": 80
+		},
+		{
+			"tipo": "alarma",
+			"caja": "05-el-puerto/sala-1",
+			"piloto": 3,
+			"general": true,
+			"silenciador": false,
+			"n": 22,
+			"t": 80
+		},
+		{
+			"tipo": "ayuda",
+			"clase": "bajar_marcha",
+			"aceptada": true,
+			"n": 23,
+			"t": 80
+		},
+		{
+			"tipo": "ayuda",
+			"clase": "refuerzo_reme",
+			"aceptada": false,
+			"n": 24,
+			"t": 80
+		},
+		{
+			"tipo": "caja_termina",
+			"caja": "05-el-puerto/sala-1",
+			"abierta": true,
+			"alineadas": 0,
+			"total": 6,
+			"alarmas": 3,
+			"ruedas_con_pista": 0,
+			"botin": "200_mas",
+			"marcha_baja": true,
+			"tiempo_s": 0,
+			"n": 25,
+			"t": 80
+		},
+		{
+			"tipo": "distrito_termina",
+			"parada": "5",
+			"pestillo_dorado": true,
+			"blindada": true,
+			"antiguedad": "hoy",
+			"n": 26,
+			"t": 80
+		},
+		{
+			"tipo": "insignia",
+			"logro": "primer_clac",
+			"antiguedad": "hoy",
+			"n": 27,
+			"t": 80
+		},
+		{
+			"tipo": "compra",
+			"cosmetico": "panuelo_rojo",
+			"precio": 3800,
+			"minutos_partida": "0-30",
+			"monedas_tras": "1000-2999",
+			"n": 28,
+			"t": 80
+		}
+	]
+}

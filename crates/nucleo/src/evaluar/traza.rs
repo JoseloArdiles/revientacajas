@@ -22,6 +22,7 @@ pub(crate) const ESTADOS: [&str; 6] = [
 /// Con el 90 % de las casillas bien, el reto está superado.
 const ACIERTO_SOBRE_10: usize = 9;
 
+// rayos-x: inicio traza
 pub(super) fn corregir(
     columnas: usize,
     vocabulario: Vocabulario,
@@ -53,6 +54,7 @@ pub(super) fn corregir(
         ..Correccion::default()
     })
 }
+// rayos-x: fin
 
 /// Al escribir valores da igual poner las comillas de un texto o no, y una raya corta por una larga.
 fn igual(bueno: &str, puesto: &str) -> bool {

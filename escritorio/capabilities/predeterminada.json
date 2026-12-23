@@ -40,6 +40,7 @@
     "allow-vaciar-borradas",
     "allow-exportar-partida",
     "allow-importar-partida",
+    "allow-guardar-archivo",
     "allow-datos-uso-enviar",
     "allow-datos-uso-borrar",
     "allow-probar-recordatorio",

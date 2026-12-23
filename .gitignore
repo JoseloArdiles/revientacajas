@@ -6,3 +6,10 @@ ranking_revientacajas.txt
 arte/.maestros/
 # Lo que `cargo xtask contenido` prepara para el taller: pruebas ocultas y soluciones.
 /escritorio/generado/
+# Exportaciones de los datos de uso y diarios de sesión: se guardan fuera del repositorio, y aquí no
+# entran ni por error.
+/datos/
+.wrangler/
+/revientacajas-datos/
+*.sqlite
+diario-revientacajas-*

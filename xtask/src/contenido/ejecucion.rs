@@ -12,11 +12,13 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
+use nucleo::contenido::{ClaseParte, ParteFicha};
 use serde::{Deserialize, Serialize};
 use taller::compilar::{Archivo, Opciones, compilar_archivos};
 use taller::ejecutar::Ejecutor;
 use taller::{Diagnostico, FinPrograma, Rustc};
 
+use super::cache::Cache;
 use super::fuente::RetoFuente;
 
 /// Topes de la ejecución nativa (6.8.3): 5 s y 64 KB de salida.
@@ -30,6 +32,8 @@ pub struct Entorno {
     pub rustc: Rustc,
     pub ejecutor: Ejecutor,
     pub rustfmt: Option<PathBuf>,
+    /// Lo que ya se comprobó y no ha cambiado.
+    pub cache: Cache,
 }
 
 /// Un diagnóstico de `rustc` listo para guardar: sin rutas de este equipo.
@@ -48,6 +52,10 @@ pub struct Diag {
     pub columna: Option<u32>,
     /// El mensaje tal cual lo imprime `rustc` en la terminal.
     pub texto: String,
+    /// Lo que pone junto a cada marca y cada `help:` y `note:`, sin traducir. La primera línea no está:
+    /// es `mensaje`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub partes: Vec<ParteFicha>,
     /// Las líneas de las marcas `---`, para compararlas con las de las láminas. No se guardan.
     #[serde(skip)]
     pub relacionadas: Vec<u32>,
@@ -71,7 +79,7 @@ impl Diag {
 }
 
 /// Lo que pasó de verdad con un programa.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Hecho {
     pub compila: bool,
     pub diagnosticos: Vec<Diag>,
@@ -83,21 +91,28 @@ pub struct Hecho {
     pub fallo: Option<String>,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+/// Un resultado en la caché, con lo que las instantáneas no guardan.
+#[derive(Serialize, Deserialize)]
+struct Guardado {
+    hecho: Hecho,
+    relacionadas: Vec<Vec<u32>>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Corrida {
     pub salida: String,
     pub fin: FinPrograma,
 }
 
 /// Qué hay que hacer con un programa.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, Serialize)]
 pub struct Encargo {
     pub ejecutar: bool,
     pub nativo: bool,
 }
 
 /// Un programa entero: `src/main.rs` y los archivos que lo acompañan, si los tiene (`[[archivo]]`).
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize)]
 pub struct Programa {
     /// Pares de ruta y código.
     archivos: Vec<(String, String)>,
@@ -114,6 +129,14 @@ impl Programa {
         Programa {
             archivos: vec![("src/main.rs".into(), codigo)],
             biblioteca: NOMBRE.into(),
+        }
+    }
+
+    /// Pares de ruta y código, con su `src/main.rs`.
+    pub fn con(archivos: Vec<(String, String)>, biblioteca: Option<&str>) -> Programa {
+        Programa {
+            archivos,
+            biblioteca: biblioteca.unwrap_or(NOMBRE).into(),
         }
     }
 
@@ -136,8 +159,39 @@ impl Programa {
     }
 }
 
-/// Compila el programa en el taller y, si hace falta, lo ejecuta allí y en nativo.
+/// Compila el programa en el taller y, si hace falta, lo ejecuta allí y en nativo. Si ya se hizo antes
+/// y no ha cambiado nada, sale de la caché.
 pub fn compilar_y_ejecutar(
+    entorno: &Entorno,
+    programa: &Programa,
+    entrada: &str,
+    argumentos: &[String],
+    encargo: Encargo,
+) -> Hecho {
+    let guardado = entorno.cache.recordar(
+        &(programa, entrada, argumentos, encargo),
+        |g: &Guardado| g.hecho.es_fiable(encargo),
+        || {
+            let hecho = de_verdad(entorno, programa, entrada, argumentos, encargo);
+            let relacionadas = hecho
+                .diagnosticos
+                .iter()
+                .map(|d| d.relacionadas.clone())
+                .collect();
+            Guardado {
+                hecho,
+                relacionadas,
+            }
+        },
+    );
+    let mut hecho = guardado.hecho;
+    for (diagnostico, lineas) in hecho.diagnosticos.iter_mut().zip(guardado.relacionadas) {
+        diagnostico.relacionadas = lineas;
+    }
+    hecho
+}
+
+fn de_verdad(
     entorno: &Entorno,
     programa: &Programa,
     entrada: &str,
@@ -197,6 +251,16 @@ pub fn compilar_y_ejecutar(
 }
 
 impl Hecho {
+    /// ¿Saldría lo mismo otra vez? Ni un fallo del equipo ni un programa bueno que esta vez no llegó a
+    /// tiempo se guardan en la caché.
+    fn es_fiable(&self, encargo: Encargo) -> bool {
+        let corridas = self.taller.iter().chain(&self.nativo);
+        let sin_tiempo = corridas
+            .into_iter()
+            .any(|c| c.fin == FinPrograma::SinTiempo);
+        self.fallo.is_none() && !(encargo.nativo && sin_tiempo)
+    }
+
     fn fallido(error: String) -> Hecho {
         Hecho {
             compila: false,
@@ -219,6 +283,18 @@ pub fn normalizar(d: &Diagnostico) -> Diag {
         linea: d.linea,
         columna: d.columna,
         texto: normalizar_texto(&d.texto),
+        partes: d
+            .partes
+            .iter()
+            .filter(|p| p.clase != ClaseParte::Mensaje)
+            .map(|p| ParteFicha {
+                original: normalizar_texto(&p.original),
+                archivo: p.archivo.as_deref().map(normalizar_texto),
+                // Cambia con cada ruta normalizada: se busca al traducir.
+                en: None,
+                ..p.clone()
+            })
+            .collect(),
         relacionadas: d.relacionadas.clone(),
     }
 }

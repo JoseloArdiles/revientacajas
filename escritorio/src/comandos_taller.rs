@@ -13,6 +13,7 @@ use serde::Serialize;
 use taller::correr::{
     self, InformeEjecucion, InformePruebas, InformeRespuesta, RespuestaPorProbar, UltimoPrograma,
 };
+use taller::escribano::{ConMensajes, Escribano};
 use taller::etapas::{self, Etapa, InformeEtapa};
 use taller::proyecto::{self, InformeProyecto};
 use taller::retos::{self, Avance, InformeComprobacion, InformeReto, Mesa, VistaRetoTaller};
@@ -33,6 +34,8 @@ const LIBRE: &str = "libre";
 /// Lo que el taller recuerda mientras el juego está abierto.
 pub struct Taller {
     contenido: ContenidoTaller,
+    /// Traduce lo que dice `rustc`.
+    escribano: Escribano,
     turnos: Turnos,
     /// El Rust encontrado: buscarlo tarda y no cambia de un momento a otro.
     rustc: Mutex<Option<Rustc>>,
@@ -47,8 +50,10 @@ pub type ElTaller<'a> = State<'a, Arc<Taller>>;
 
 impl Taller {
     pub fn nuevo(trabajos: Trabajos, propuestas: Propuestas) -> Result<Taller, String> {
+        let contenido = ContenidoTaller::leer(CONTENIDO)?;
         Ok(Taller {
-            contenido: ContenidoTaller::leer(CONTENIDO)?,
+            escribano: Escribano::nuevo(&contenido.escribano)?,
+            contenido,
             turnos: Turnos::default(),
             rustc: Mutex::default(),
             ultimo: UltimoPrograma::default(),
@@ -81,19 +86,21 @@ impl Taller {
         }
     }
 
-    /// Entra en el taller (y para a quien estuviera) y hace `trabajo`.
-    fn trabajar<T>(
+    /// Entra en el taller (y para a quien estuviera), hace `trabajo` y traduce los errores que traiga.
+    fn trabajar<T: ConMensajes>(
         &self,
         avisar: &dyn Fn(Avance),
         trabajo: impl FnOnce(&Mesa) -> T,
     ) -> Result<T, String> {
         let rustc = self.rustc()?;
         let turno = self.turnos.entrar();
-        Ok(trabajo(&Mesa {
+        let mut informe = trabajo(&Mesa {
             rustc: &rustc,
             testigo: turno.testigo().clone(),
             avisar,
-        }))
+        });
+        self.escribano.anotar(informe.mensajes());
+        Ok(informe)
     }
 
     /// Una compilación más de este reto. Devuelve cuántas van.

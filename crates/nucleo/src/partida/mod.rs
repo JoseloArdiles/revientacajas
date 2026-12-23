@@ -219,13 +219,19 @@ impl Partida {
         ahora: u32,
     ) -> Result<Resultado, ErrorNucleo> {
         let mut despues = self.clone();
+        let mut medida = self.medir_respuesta(catalogo, &accion);
         let eventos = despues.hacer(catalogo, accion, ahora)?;
+        if let Some(medida) = &mut medida {
+            // El día puede haber cambiado desde la acción anterior.
+            medida.contar_dias(despues.dia());
+        }
         let guardar = despues != *self;
         *self = despues;
         Ok(Resultado {
             eventos,
             vista: self.vista(catalogo),
             guardar,
+            medida: medida.map(|m| Box::new(m.de_la_rueda)),
         })
     }
 

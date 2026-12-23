@@ -1,6 +1,6 @@
 [package]
 name = "memoria"
-version = "0.0.1"
+version.workspace = true
 description = "El motor de las láminas: escena, operaciones, comprobador de préstamos de juguete y disposición (plan 6.9)."
 edition.workspace = true
 rust-version.workspace = true

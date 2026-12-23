@@ -5,6 +5,8 @@ use crate::mapa::Mapa;
 use json::{Error, Leer, Valor};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
+use super::escribano::FichaError;
+use super::plan::PlanDelJefe;
 use super::reto::{Nivel, Reto, RetoId};
 
 /// La versión de la forma de los JSON del contenido. Sube cuando cambian los tipos de este módulo
@@ -282,9 +284,17 @@ pub struct ArchivoDistrito<L> {
     pub retos: Vec<Reto>,
     /// Los malentendidos que citan esos retos.
     pub malentendidos: Vec<Malentendido>,
+    /// Las fichas de los errores que salen en esos retos.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub escribano: Vec<FichaError>,
+    /// La mini-lección del distrito. En el Archivo Municipal va con la primera sala.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub plan: Option<PlanDelJefe>,
     pub laminas: L,
 }
-json::campos! { ArchivoDistrito<L> { version, distrito, sala, retos, malentendidos, laminas } }
+json::campos! {
+    ArchivoDistrito<L> { version, distrito, sala, retos, malentendidos, plan, laminas; escribano }
+}
 
 #[cfg(test)]
 mod pruebas {

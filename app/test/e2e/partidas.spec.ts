@@ -3,9 +3,10 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import type { Almacen } from '../../src/lib/partidas/almacen.ts';
+import type * as Diario from '../../src/lib/diario/diario.ts';
 import type * as Partida from '../../src/lib/partidas/partida.ts';
 
-declare const partidas: { almacen: Almacen } & typeof Partida;
+declare const partidas: { almacen: Almacen } & typeof Partida & typeof Diario;
 
 const MINUTO = 60_000;
 const DIA = 24 * 60 * MINUTO;
@@ -202,4 +203,56 @@ test('una partida estropeada sale en la lista y no pisa la copia buena', async (
 	await expect(renombrar(page, id, 'Tres')).rejects.toThrow();
 	await page.evaluate((id) => partidas.almacen.restaurar(id, 1), id);
 	expect(await alias(page)).toEqual(['Uno']);
+});
+
+test('el diario de sesión solo se guarda si se activa, y al apagarlo se borra', async ({ page }) => {
+	const jugar = (id: string, activar?: boolean) =>
+		page.evaluate(
+			async ([id, activar]) => {
+				if (activar !== undefined) await partidas.guardarSesiones(id as string, !!activar);
+				const abierta = await partidas.abrirPartida(id as string);
+				await abierta.jugar({ tipo: 'Entrar' });
+				await abierta.cerrar();
+				const sesiones = await partidas.sesionesGuardadas(id as string);
+				return sesiones.map((s) => s.entradas.map((e) => e.que));
+			},
+			[id, activar] as const
+		);
+	const id = await crear(page, 'Paca');
+	expect(await jugar(id)).toEqual([]);
+	expect(await jugar(id, true)).toEqual([['inicio', 'accion']]);
+	await page.reload();
+	await page.waitForFunction(() => 'partidas' in window);
+	await page.clock.setSystemTime(new Date(2026, 11, 22, 11));
+	expect(await jugar(id)).toHaveLength(2);
+	expect(await jugar(id, false)).toEqual([]);
+});
+
+test('el diario de sesión se exporta con lo que se ha hecho', async ({ page }) => {
+	await page.getByRole('button', { name: 'Nueva partida' }).click();
+	const descarga = page.waitForEvent('download');
+	await page.getByRole('button', { name: 'Exportar diario' }).click();
+	const archivo = await descarga;
+	expect(archivo.suggestedFilename()).toBe('diario-revientacajas-Gato-2026-12-22.json');
+	const { formato, sesiones } = JSON.parse(await readFile(await archivo.path(), 'utf8'));
+	expect(formato).toBe(1);
+	expect(sesiones[0].datos).toMatchObject({ plataforma: 'web', inicio: { ausencia: 'primera' } });
+	expect(sesiones[0].contenido).toMatch(/^[0-9a-f]{12}$/);
+	expect(sesiones[0].entradas).toMatchObject([
+		{ que: 'inicio' },
+		{ que: 'accion', accion: { tipo: 'Entrar' } }
+	]);
+});
+
+test('sin la bandera no hay datos de uso ni se pide nada a su servidor', async ({ page }) => {
+	const pedidas: string[] = [];
+	page.on('request', (r) => pedidas.push(new URL(r.url()).pathname));
+	const hay = await page.evaluate(async () => {
+		const abierta = await partidas.nuevaPartida();
+		await abierta.jugar({ tipo: 'Entrar' });
+		await abierta.cerrar();
+		return abierta.datosDeUso !== undefined;
+	});
+	expect(hay).toBe(false);
+	expect(pedidas.filter((ruta) => ruta.startsWith('/datos/'))).toEqual([]);
 });

@@ -1,0 +1,202 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "definitions": {
+    "Arreglo": {
+      "additionalProperties": false,
+      "properties": {
+        "coste": {
+          "description": "Qué cuesta: «Ninguno», «Una taquilla nueva con una copia».",
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "texto": {
+          "description": "Qué hacer, en Markdown en línea, hasta 160 caracteres.",
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "texto",
+        "coste"
+      ],
+      "type": "object"
+    },
+    "Ayuda": {
+      "additionalProperties": false,
+      "properties": {
+        "patron": {
+          "description": "Una expresión regular que encaja con el trozo entero.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "texto": {
+          "description": "Lo que se lee, en Markdown en línea.",
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        "valoracion": {
+          "$ref": "#/definitions/ValoracionAyuda",
+          "description": "Solo si propone un arreglo: `util`, `a_veces` o `trampa` (compila, pero esconde el problema)."
+        }
+      },
+      "required": [
+        "patron",
+        "texto"
+      ],
+      "type": "object"
+    },
+    "Comunes": {
+      "additionalProperties": false,
+      "properties": {
+        "ayudas": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/Ayuda"
+          },
+          "type": "array"
+        },
+        "etiquetas": {
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/Traduccion"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "ErrorFuente": {
+      "additionalProperties": false,
+      "description": "Un código de error.",
+      "properties": {
+        "arreglos": {
+          "description": "De 1 a 3 maneras de arreglarlo, de más a menos recomendable.",
+          "items": {
+            "$ref": "#/definitions/Arreglo"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "type": "array"
+        },
+        "articulo": {
+          "description": "Lo que dice el Escribano, de usted, hasta 90 caracteres: «Artículo E0382: se usa un valor que ya\nse entregó.»",
+          "maxLength": 90,
+          "minLength": 1,
+          "type": "string"
+        },
+        "ayudas": {
+          "default": [],
+          "description": "Las de los `help:` y los `note:`.",
+          "items": {
+            "$ref": "#/definitions/Ayuda"
+          },
+          "type": "array"
+        },
+        "codigo": {
+          "description": "`E0382`, el nombre de un *lint* (`unused_variables`) o `sintaxis`, para los que no tienen código.",
+          "pattern": "^(E[0-9]{4}|[a-z][a-z0-9_]*)$",
+          "type": "string"
+        },
+        "etiquetas": {
+          "default": [],
+          "description": "Las de lo que pone junto a las marcas `^^^` y `---`.",
+          "items": {
+            "$ref": "#/definitions/Traduccion"
+          },
+          "type": "array"
+        },
+        "guion": {
+          "description": "La lámina que lo explica: `G05-mover-string`.",
+          "pattern": "^G[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "libro": {
+          "description": "La sección del Libro: `4.1`.",
+          "pattern": "^[0-9]{1,2}(\\.[0-9]{1,2})?$",
+          "type": "string"
+        },
+        "mensajes": {
+          "description": "Las traducciones de la primera línea del mensaje.",
+          "items": {
+            "$ref": "#/definitions/Traduccion"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "titulo": {
+          "description": "En llano y de tú, hasta 80 caracteres: «Usas un valor después de haber entregado su llave».",
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "codigo",
+        "titulo",
+        "articulo",
+        "libro",
+        "mensajes",
+        "arreglos"
+      ],
+      "type": "object"
+    },
+    "Traduccion": {
+      "additionalProperties": false,
+      "description": "Un trozo de un mensaje de `rustc` y lo que dice el Escribano en su lugar.",
+      "properties": {
+        "patron": {
+          "description": "Una expresión regular que encaja con el trozo entero. `(?P<v>[^`]+)` guarda lo que haya ahí con el\nnombre `v`.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "texto": {
+          "description": "Lo que se lee, en Markdown en línea. `{v}` se cambia por lo que guardó el patrón.",
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "patron",
+        "texto"
+      ],
+      "type": "object"
+    },
+    "ValoracionAyuda": {
+      "enum": [
+        "util",
+        "a_veces",
+        "trampa"
+      ],
+      "type": "string"
+    }
+  },
+  "description": "Las fichas del Escribano, en `contenido/errores-rustc.toml`: qué significa cada error de `rustc` y\ncómo se traducen sus mensajes. Plan maestro 6.6.9.",
+  "properties": {
+    "comunes": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/Comunes"
+        }
+      ],
+      "default": {
+        "ayudas": [],
+        "etiquetas": []
+      },
+      "description": "Lo que `rustc` dice con cualquier error."
+    },
+    "error": {
+      "default": [],
+      "items": {
+        "$ref": "#/definitions/ErrorFuente"
+      },
+      "type": "array"
+    }
+  },
+  "title": "Fichas del Escribano de Revientacajas",
+  "type": "object"
+}

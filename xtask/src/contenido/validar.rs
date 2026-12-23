@@ -15,7 +15,7 @@ use super::fuente::*;
 use super::leer::{Contenido, RetoLeido};
 use super::salida::{en_una_linea, misma_salida};
 use super::textos::{self, TerminoProhibido};
-use super::{Problemas, catalogos, coleccion, distrito, laminas, referencias, taller};
+use super::{Problemas, catalogos, coleccion, distrito, laminas, plan, referencias, taller};
 
 /// Máximo parecido entre la chuleta y el reto (6.6.6): «parecido, no igual».
 pub const PARECIDO_MAXIMO_CHULETA: f64 = 0.8;
@@ -48,6 +48,7 @@ pub fn validar(
     }
     coleccion::validar(contenido, terminos, problemas);
     laminas::validar(contenido, terminos, problemas);
+    plan::validar(contenido, terminos, problemas);
     referencias::validar(contenido, repo, problemas);
 }
 
@@ -62,21 +63,30 @@ pub fn validar_reto(
     let ruta = reto.ruta.as_str();
 
     // --- Identificador, archivo y capítulo ---
+    let id = reto.variante.as_ref().map_or(&f.id, |v| &v.plantilla);
+    let carpeta = match (&reto.variante, reto.de_la_caja) {
+        (Some(_), _) => "PL",
+        (None, true) => "J",
+        (None, false) => "R",
+    };
     if !coincide(PATRON_RETO, &f.id) {
         problemas.error(
             ruta,
             "id",
             format!(
-                "«{}» no tiene el formato de un reto: R, dos cifras del capítulo, punto y número (R05.51), o J05 y J05m en la caja del distrito",
-                f.id
+                "«{id}» no tiene el formato de un reto: R, dos cifras del capítulo, punto y número (R05.51), J05 y J05m en la caja del distrito, o PL05.1 en las plantillas"
             ),
         );
-    } else if f.id.starts_with('J') != reto.de_la_caja {
+    } else if f.id.trim_end_matches(|c: char| !c.is_ascii_uppercase()) != carpeta {
         problemas.error(
             ruta,
             "id",
-            "los retos R van en retos/ y los J, en caja-distrito/: muévelo o cámbiale el identificador",
+            "los retos R van en retos/, los J en caja-distrito/ y los PL en plantillas/: muévelo o cámbiale el identificador",
         );
+    }
+    if reto.variante.is_none() && (f.parametros.is_some() || f.combinar || f.salida_de.is_some()) {
+        let mensaje = "sobra: `[parametros]`, `combinar` y `salida_de` son solo de las plantillas";
+        problemas.error(ruta, "[parametros]", mensaje);
     }
     if (f.nivel == Nivel::J) != reto.de_la_caja {
         problemas.error(
@@ -85,7 +95,7 @@ pub fn validar_reto(
             "`J` es solo, y siempre, el nivel de los retos de caja-distrito/",
         );
     }
-    let esperado = format!("{}-", f.id);
+    let esperado = format!("{id}-");
     let slug = reto
         .archivo
         .strip_prefix(&esperado)
@@ -95,13 +105,10 @@ pub fn validar_reto(
         _ => problemas.error(
             ruta,
             "",
-            format!(
-                "el nombre del archivo tiene que ser «{}-un-nombre-sin-tildes.toml»",
-                f.id
-            ),
+            format!("el nombre del archivo tiene que ser «{id}-un-nombre-sin-tildes.toml»"),
         ),
     }
-    let capitulo = f.id.get(1..3).and_then(|c| c.parse::<u32>().ok());
+    let capitulo = referencias::capitulo_de(&f.id);
     if let Some(capitulo) = capitulo
         && !distrito.capitulos_temario.contains(&capitulo)
     {
@@ -109,8 +116,8 @@ pub fn validar_reto(
             ruta,
             "id",
             format!(
-                "{} es del capítulo {capitulo} del temario, pero {} cubre {:?}: muévelo a su distrito o cambia el número",
-                f.id, distrito.id, distrito.capitulos_temario
+                "{id} es del capítulo {capitulo} del temario, pero {} cubre {:?}: muévelo a su distrito o cambia el número",
+                distrito.id, distrito.capitulos_temario
             ),
         );
     }
@@ -322,7 +329,7 @@ pub fn validar_reto(
         _ => {}
     }
     if let Some(v) = &f.verificacion {
-        validar_verificacion(v, f.tipo, &linea_valida, ruta, problemas);
+        validar_verificacion(v, f, &linea_valida, ruta, problemas);
     }
 
     // --- [[pistas]] ---
@@ -334,6 +341,15 @@ pub fn validar_reto(
         ruta,
         problemas,
     );
+
+    // --- [escribano] ---
+    for anotacion in f.escribano.iter().flat_map(|e| &e.anotaciones) {
+        let campo = "[escribano].anotaciones";
+        textos::en_linea(&anotacion.texto, 120, ruta, campo, problemas);
+        if let Err(mensaje) = linea_valida(anotacion.linea) {
+            problemas.error(ruta, campo, mensaje);
+        }
+    }
 
     // --- [porque] ---
     let de_elegir = f.tipo.es_de_elegir()
@@ -448,16 +464,6 @@ pub fn validar_reto(
     }
     if let Some(t) = &f.encargo {
         taller::validar_encargo(t, ruta, problemas);
-    }
-    if !f.tipo.se_verifica() {
-        problemas.aviso(
-            ruta,
-            "tipo",
-            format!(
-                "los retos de tipo «{}» todavía no se verifican con rustc (llega con XT03)",
-                f.tipo.nombre()
-            ),
-        );
     }
 
     // --- Términos prohibidos en todo lo que se ve ---
@@ -643,7 +649,7 @@ const MAXIMO_CON_RED: usize = 8;
 
 fn validar_verificacion(
     v: &Verificacion,
-    tipo: TipoReto,
+    f: &RetoFuente,
     linea_valida: &dyn Fn(u32) -> Result<(), String>,
     ruta: &str,
     problemas: &mut Problemas,
@@ -653,7 +659,7 @@ fn validar_verificacion(
     if matches!(
         v.resultado,
         Resultado::PruebasPasan | Resultado::PruebasFallan
-    ) && tipo != TipoReto::Escribir
+    ) && f.tipo != TipoReto::Escribir
     {
         problemas.error(
             ruta,
@@ -661,7 +667,16 @@ fn validar_verificacion(
             "`pruebas_pasan` y `pruebas_fallan` son solo de los retos de escribir",
         );
     }
-    if v.resultado == Resultado::Compila && v.salida.is_none() {
+    if f.salida_de.is_some() {
+        if f.tipo != TipoReto::PredecirSalida || v.resultado == Resultado::NoCompila {
+            let mensaje = "solo en los predecir_salida que se ejecutan: es su respuesta";
+            problemas.error(ruta, "salida_de", mensaje);
+        }
+        if v.salida.is_some() {
+            let mensaje = "sobra: con `salida_de = \"ejecucion\"` la dice rustc";
+            problemas.error(ruta, "[verificacion].salida", mensaje);
+        }
+    } else if v.resultado == Resultado::Compila && v.salida.is_none() {
         problemas.error(
             ruta,
             "[verificacion].salida",
@@ -1805,6 +1820,9 @@ pub fn textos_visibles(f: &RetoFuente) -> Vec<(String, &str)> {
         for (n, r) in p.razones.iter().enumerate() {
             lista.push((format!("[porque].razones[{n}]"), &r.texto));
         }
+    }
+    for a in f.escribano.iter().flat_map(|e| &e.anotaciones) {
+        lista.push(("[escribano].anotaciones".into(), &a.texto));
     }
     let mut extra: Vec<(String, Option<&str>)> = Vec::new();
     if let Some(t) = &f.opcion_multiple {

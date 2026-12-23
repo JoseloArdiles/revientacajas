@@ -903,6 +903,8 @@ dependencies = [
  "regex",
  "serde",
  "serde_json",
+ "tsify",
+ "wasm-bindgen",
 ]
 
 [[package]]
@@ -4151,6 +4153,7 @@ dependencies = [
  "nucleo",
  "proc-macro2",
  "ra-ap-rustc_lexer",
+ "regex",
  "serde",
  "serde_json",
  "syn 3.0.10",
@@ -6089,6 +6092,7 @@ name = "xtask"
 version = "0.0.1"
 dependencies = [
  "brotli",
+ "datos-uso",
  "insta",
  "json",
  "memoria",
@@ -6097,6 +6101,7 @@ dependencies = [
  "schemars 1.2.3",
  "serde",
  "serde_json",
+ "sha2 0.11.3",
  "taller",
  "tempfile",
  "toml",

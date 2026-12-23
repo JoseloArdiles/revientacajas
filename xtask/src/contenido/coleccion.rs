@@ -17,6 +17,7 @@ use serde::Deserialize;
 use super::Problemas;
 use super::catalogos::Leido;
 use super::fuente::PATRON_INSIGNIA;
+use super::glosario::{self, GlosarioFuente};
 use super::leer::Contenido;
 use super::textos::{self, TerminoProhibido};
 use super::validar::coincide;
@@ -162,13 +163,8 @@ pub struct Coleccion {
 }
 
 impl Coleccion {
-    /// ¿Trae algo que coleccionar?
-    pub fn vacia(&self) -> bool {
-        self.logros.fuente.logro.is_empty() && self.cosmeticos.fuente.cosmetico.is_empty()
-    }
-
-    /// Lo que va en `coleccion.json`.
-    pub fn compilar(&self) -> Coleccionables {
+    /// Lo que va en `coleccion.json`, si hay algo. El glosario también va ahí.
+    pub fn compilar(&self, glosario: &GlosarioFuente) -> Option<Coleccionables> {
         let logros = self.logros.fuente.logro.iter().map(|l| Logro {
             id: LogroId(l.id.clone()),
             nombre: l.nombre.clone(),
@@ -192,13 +188,16 @@ impl Coleccion {
             desde: c.desde,
             rango: c.rango,
         });
-        Coleccionables {
+        let coleccion = Coleccionables {
             version: VERSION_CONTENIDO,
             logros: logros.collect(),
             cosmeticos: cosmeticos.collect(),
-            // Todavía no hay glosario: sin él, la insignia de abrirlo entero no se puede conseguir.
-            glosario: Vec::new(),
-        }
+            glosario: glosario::compilar(glosario),
+        };
+        let vacia = coleccion.logros.is_empty()
+            && coleccion.cosmeticos.is_empty()
+            && coleccion.glosario.is_empty();
+        (!vacia).then_some(coleccion)
     }
 
     pub fn renombres(&self) -> Renombres {

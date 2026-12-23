@@ -12,6 +12,12 @@ es = "https://book.rustlang-es.org/ch03-01-variables-and-mutability.html"
 en = "https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html"
 
 [[seccion]]
+id = "3.2"
+titulo = "Tipos de datos"
+es = "https://book.rustlang-es.org/ch03-02-data-types.html"
+en = "https://doc.rust-lang.org/book/ch03-02-data-types.html"
+
+[[seccion]]
 id = "3.5"
 titulo = "Control de flujo"
 es = "https://book.rustlang-es.org/ch03-05-control-flow.html"
@@ -34,3 +40,9 @@ id = "4.3"
 titulo = "El tipo slice"
 es = "https://book.rustlang-es.org/ch04-03-slices.html"
 en = "https://doc.rust-lang.org/book/ch04-03-slices.html"
+
+[[seccion]]
+id = "5.3"
+titulo = "Sintaxis de métodos"
+es = "https://book.rustlang-es.org/ch05-03-method-syntax.html"
+en = "https://doc.rust-lang.org/book/ch05-03-method-syntax.html"

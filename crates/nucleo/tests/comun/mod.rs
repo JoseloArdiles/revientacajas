@@ -151,6 +151,7 @@ pub fn no_compila(lineas: &[u32]) -> Dictamen {
                 codigo: "E0384".into(),
                 linea: *linea,
                 texto: "error[E0384]: cannot assign twice".into(),
+                partes: Vec::new(),
             })
             .collect(),
     }
@@ -421,6 +422,7 @@ pub fn uno_de_cada() -> Vec<Reto> {
                     codigo: "E0384".into(),
                     linea: 3,
                     texto: "error[E0384]: cannot assign twice".into(),
+                    partes: Vec::new(),
                 }],
                 preguntas: vec![PreguntaFicha {
                     tipo: TipoPregunta::Codigo,
@@ -530,6 +532,8 @@ pub fn archivo(distrito: &str, sala: Option<&str>, retos: Vec<Reto>) -> ArchivoD
         sala: sala.map(Into::into),
         retos,
         malentendidos: Vec::new(),
+        escribano: Vec::new(),
+        plan: None,
         laminas: (),
     }
 }

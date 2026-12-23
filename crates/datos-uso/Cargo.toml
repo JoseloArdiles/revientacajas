@@ -1,6 +1,6 @@
 [package]
 name = "datos-uso"
-version = "0.0.1"
+version.workspace = true
 description = "La forma de los datos de uso: el lote, los hechos y su validación, sin texto libre (plan 6.11.6)."
 edition.workspace = true
 rust-version.workspace = true
@@ -8,11 +8,17 @@ license.workspace = true
 publish = false
 
 # Rust puro, como `nucleo`: sin entrada ni salida y sin saber que existe la web. Lo usan el Worker de
-# datos (`servicios/datos`), el escritorio antes de enviar y, más adelante, la interfaz con los
-# tipos de TypeScript que generará `tsify` (feature `ts`, NR16; el spike S12 no la necesita).
+# datos (`servicios/datos`), el escritorio antes de enviar y `cargo xtask`, que saca de aquí los tipos de
+# TypeScript de la interfaz (feature `ts`) y las cuentas de los informes.
+[features]
+ts = ["dep:tsify", "dep:wasm-bindgen"]
+
 [dependencies]
 serde.workspace = true
 serde_json.workspace = true
+# Solo con `ts`.
+tsify = { version = "0.5.8", default-features = false, features = ["json"], optional = true }
+wasm-bindgen = { version = "=0.2.130", optional = true }
 
 [dev-dependencies]
 # 10 000 lotes al azar (A17, punto 4). Sin las features de serie: ni `fork` ni `timeout`.

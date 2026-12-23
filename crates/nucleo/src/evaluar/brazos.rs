@@ -8,6 +8,7 @@ use crate::contenido::{Conocida, ModoRespuesta};
 use crate::error::ErrorNucleo;
 use crate::fichas::mismo_codigo;
 
+// rayos-x: inicio completar_match
 pub(super) fn corregir(
     modo: ModoRespuesta,
     paleta: &[String],
@@ -54,6 +55,7 @@ pub(super) fn corregir(
         ..Correccion::default()
     })
 }
+// rayos-x: fin
 
 /// La primera es la canónica.
 pub(super) fn soluciones(

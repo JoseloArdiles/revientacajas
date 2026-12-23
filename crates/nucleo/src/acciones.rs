@@ -16,6 +16,7 @@ use crate::contenido::{CajaId, ConceptoId, CosmeticoId, Ejemplo, LogroId, Parada
 use crate::dominio::{Oxido, Talla};
 use crate::evaluar::{Explicacion, Respuesta};
 use crate::maquina::JugadaMaquina;
+use crate::medida::MedidaRueda;
 use crate::oficio::MotivoOficio;
 use crate::perfil::Perfil;
 use crate::rubrica::{MedidasProyecto, Rubrica};
@@ -502,4 +503,6 @@ pub struct Resultado {
     pub vista: VistaPartida,
     /// ¿Cambió algo que haya que guardar?
     pub guardar: bool,
+    /// Si se respondió a un reto, lo que se apunta en el diario de la sesión. No se enseña.
+    pub medida: Option<Box<MedidaRueda>>,
 }

@@ -1,5 +1,6 @@
 //! Lo que el taller cuenta de una compilación y de sus pruebas.
 
+use nucleo::contenido::{FichaError, ParteFicha};
 use serde::{Deserialize, Serialize};
 
 /// Una prueba del reto: su nombre y el código que la comprueba, que usa `comparar(obtenido,
@@ -38,6 +39,12 @@ pub struct Diagnostico {
     pub relacionadas: Vec<u32>,
     /// El mensaje completo, con el dibujo de las líneas, como lo enseña `rustc` en la terminal.
     pub texto: String,
+    /// El mismo mensaje trozo a trozo, con la traducción de los que conoce el Escribano.
+    #[serde(default)]
+    pub partes: Vec<ParteFicha>,
+    /// Qué significa este error, si tiene ficha.
+    #[serde(default)]
+    pub ficha: Option<FichaError>,
 }
 
 /// Qué pasó en una prueba.

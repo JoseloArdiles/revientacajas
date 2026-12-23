@@ -43,8 +43,8 @@ jobs:
         run: cargo build --locked --examples
       - name: Pruebas del juego de terminal
         run: cargo test --locked
-      - name: Pruebas del núcleo
-        run: cargo test --locked -p nucleo
+      - name: Pruebas del núcleo y del lector de JSON
+        run: cargo test --locked -p nucleo -p json
       - name: El núcleo compila con la superficie completa
         run: cargo build --locked -p nucleo --features superficie-completa
       - name: Pruebas del taller (prefiltro, compilar y ejecutar en wasmtime)
@@ -69,6 +69,13 @@ jobs:
         run: |
           cargo xtask esquema
           git diff --exit-code contenido/esquema
+      # Lo ya comprobado con rustc, por la huella de cada programa (plan 6.8.7): solo se compila lo que ha
+      # cambiado. Si cambia cualquier cosa que influya, cambia su huella: guardar de más no engaña.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: target/contenido-cache
+          key: contenido-${{ hashFiles('rust-toolchain.toml') }}-${{ hashFiles('contenido/**', 'crates/taller/**') }}
+          restore-keys: contenido-${{ hashFiles('rust-toolchain.toml') }}-
       - name: Validar, verificar con rustc 1.100.0 y comparar las instantáneas
         run: cargo xtask contenido --verificar --hilos 4
       - name: Ninguna instantánea sin revisar
@@ -86,10 +93,11 @@ jobs:
           rustup toolchain install
           rustup component add rustfmt clippy
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - name: Formato de los crates de S3 (memoria, nucleo-web y taller)
-        run: cargo fmt -p memoria -p nucleo-web -p taller --check
-      - name: Clippy sin avisos en los crates de S3
-        run: cargo clippy --locked -p memoria -p nucleo-web -p taller --all-targets -- -D warnings
+      # Todos los crates nuevos menos los que se miran en su propio trabajo: escritorio y servicio-datos.
+      - name: Formato de los crates nuevos
+        run: cargo fmt -p json -p nucleo -p nucleo-web -p laminas-web -p memoria -p taller -p datos-uso -p xtask --check
+      - name: Clippy sin avisos en los crates nuevos
+        run: cargo clippy --locked -p json -p nucleo -p nucleo-web -p laminas-web -p memoria -p taller -p datos-uso -p xtask --all-targets -- -D warnings
       - name: "Motor de memoria: instantáneas, propiedades, triple coherencia con rustc y el guion falso"
         run: cargo test --locked -p memoria -- --nocapture
 
@@ -142,9 +150,8 @@ jobs:
       - name: Compilar la web
         run: npm run build
         working-directory: app
-      - name: CodeMirror diferido y dentro del presupuesto (160 KB con brotli)
-        run: node scripts/medir-editor.mjs >> "$GITHUB_STEP_SUMMARY"
-        working-directory: app
+      - name: Todo dentro de su presupuesto, y ni rastro de los datos de uso (cargo xtask presupuesto)
+        run: cargo xtask presupuesto >> "$GITHUB_STEP_SUMMARY"
       - name: Navegadores de Playwright
         run: npx playwright install --with-deps chromium firefox webkit
         working-directory: app
@@ -218,9 +225,9 @@ jobs:
           Copy-Item target\release\escritorio.exe target\release\escritorio-publicacion.exe
       - name: Pruebas unitarias del escritorio (navegación permitida y puerto de depuración)
         # Con las mismas features que `tauri build` (custom-protocol), para reutilizar lo compilado.
-        run: cargo test --release --locked -p escritorio --features tauri/custom-protocol,depuracion-remota,recordatorio
-      - name: Compilar la app de las pruebas (puerto de depuración y recordatorio de U17)
-        run: app\node_modules\.bin\tauri build --no-bundle --features depuracion-remota,recordatorio -c escritorio\tauri.sin-web.conf.json
+        run: cargo test --release --locked -p escritorio --features tauri/custom-protocol,depuracion-remota,recordatorio,datos-uso
+      - name: Compilar la app de las pruebas (puerto de depuración, recordatorio de U17 y datos de uso)
+        run: app\node_modules\.bin\tauri build --no-bundle --features depuracion-remota,recordatorio,datos-uso -c escritorio\tauri.sin-web.conf.json
       - name: La compilación de publicación NO abre el puerto de depuración
         run: node scripts/comprobar-puerto-publicacion.mjs ..\target\release\escritorio-publicacion.exe
         working-directory: app
@@ -297,8 +304,9 @@ jobs:
     name: Datos de uso (datos-uso y el Worker con D1 local)
     # Spike S12 (plan 6.11.6 y 7.6.2): la prueba de propiedades de datos-uso (10 000 lotes) y el
     # Worker de datos compilado a wasm32-unknown-unknown, probado contra `wrangler dev` con D1 local
-    # (sin cuenta de Cloudflare ni secretos). Solo hace el trabajo si la PR o el push tocan los datos
-    # de uso; si no, termina en verde sin compilar nada.
+    # (sin cuenta de Cloudflare ni secretos), primero solo y después con la interfaz de verdad (A17).
+    # Sin la bandera, la interfaz se prueba en el trabajo «Web». Solo hace el trabajo si la PR o el push
+    # tocan los datos de uso; si no, termina en verde sin compilar nada.
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -313,7 +321,7 @@ jobs:
         run: |
           if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
             echo "datos=si" >> "$GITHUB_OUTPUT"
-          elif git diff --name-only "$BASE" HEAD | grep -Eq '^(crates/datos-uso/|servicios/datos/|deploy/cloudflare/(datos/|package)|Cargo\.(toml|lock)$|rust-toolchain\.toml$|\.github/workflows/ci\.yml$)'; then
+          elif git diff --name-only "$BASE" HEAD | grep -Eq '^(crates/datos-uso/|servicios/datos/|app/(src/lib/(datos-uso|diario|partidas)/|test/datos-uso/|playwright\.datos-uso|vite\.config)|deploy/cloudflare/(datos/|package)|Cargo\.(toml|lock)$|rust-toolchain\.toml$|\.github/workflows/ci\.yml$)'; then
             echo "datos=si" >> "$GITHUB_OUTPUT"
           else
             echo "datos=no" >> "$GITHUB_OUTPUT"
@@ -354,16 +362,27 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: deploy/cloudflare/package-lock.json
+          cache-dependency-path: |
+            deploy/cloudflare/package-lock.json
+            app/package-lock.json
       - name: Wrangler fijado (deploy/cloudflare/package-lock.json), sin token
         if: steps.cambios.outputs.datos == 'si'
         run: npm ci --ignore-scripts
         working-directory: deploy/cloudflare
-      - name: "Worker con D1 local: lote, límites, borrado en dos pasos, retención y cabeceras"
+      - name: La interfaz (dependencias, Chromium, WASM y contenido)
         if: steps.cambios.outputs.datos == 'si'
-        run: node servicios/datos/pruebas/lanzar.mjs
+        run: |
+          npm ci --ignore-scripts --prefix app
+          (cd app && npx playwright install --with-deps chromium)
+          cargo xtask wasm
+      - name: "Worker con D1 local (lote, límites, borrado, retención y cabeceras) y la interfaz contra él"
+        if: steps.cambios.outputs.datos == 'si'
+        run: node servicios/datos/pruebas/lanzar.mjs --interfaz
         env:
           WRANGLER_SEND_METRICS: "false"
+      - name: Con la bandera, el módulo de los datos de uso cabe en 8 KB y va aparte
+        if: steps.cambios.outputs.datos == 'si'
+        run: cargo xtask presupuesto --con-datos-de-uso >> "$GITHUB_STEP_SUMMARY"
       - name: Mediciones (consultas, filas, bytes por fila y tamaño del Worker)
         if: steps.cambios.outputs.datos == 'si'
         run: |

@@ -142,8 +142,11 @@ impl Lector<'_> {
             return Err(self.mal("un número no empieza por cero"));
         }
         let mut valor = match entera {
-            Some(cifras) => Valor::Entero { negativo, cifras },
-            None => Valor::OtroNumero,
+            // De los negativos, los de `i64`: uno más abajo ya no cabe en 64 bits.
+            Some(cifras) if !negativo || cifras <= i64::MIN.unsigned_abs() => {
+                Valor::Entero { negativo, cifras }
+            }
+            _ => Valor::OtroNumero,
         };
         if self.byte() == Some(b'.') {
             self.puesto += 1;

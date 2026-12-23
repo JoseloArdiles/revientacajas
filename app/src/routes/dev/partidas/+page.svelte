@@ -2,7 +2,9 @@
 	// Banco de pruebas del guardado (plan 6.5.7): las partidas de este equipo, sin las pantallas del
 	// juego. Las pruebas de extremo a extremo usan el almacén de verdad desde `window.partidas`.
 	import { onMount } from 'svelte';
-	import { nombreDeArchivo } from '#lib/archivos.ts';
+	import { descargar, nombreDeArchivo } from '#lib/archivos.ts';
+	import * as diario from '#lib/diario/diario.ts';
+	import { diarioEntero } from '#lib/diario/exportar.ts';
 	import { almacen, type EnLista } from '#lib/partidas/almacen.ts';
 	import * as partida from '#lib/partidas/partida.ts';
 	import type { PartidaAbierta } from '#lib/partidas/partida.ts';
@@ -42,8 +44,14 @@
 	const exportar = async (id: string) =>
 		(await almacen()).exportar(id, nombreDeArchivo(abierta?.motor.vista().perfil.alias ?? id));
 
+	async function exportarDiario() {
+		const { motor, diario } = abierta!;
+		const nombre = nombreDeArchivo(motor.vista().perfil.alias);
+		await descargar(`diario-${nombre}`, await diarioEntero(diario));
+	}
+
 	onMount(async () => {
-		Object.assign(window, { partidas: { almacen: await almacen(), ...partida } });
+		Object.assign(window, { partidas: { almacen: await almacen(), ...partida, ...diario } });
 		await hacer(async () => {});
 	});
 </script>
@@ -54,6 +62,9 @@
 		{#if abierta}
 			Abierta: <strong>{abierta.motor.id}</strong> (<span data-testid="estado">{estado}</span>)
 			<button class="boton boton--secundario" onclick={() => hacer(cerrar)}>Cerrar</button>
+			<button class="boton boton--secundario" onclick={() => hacer(exportarDiario)}>
+				Exportar diario
+			</button>
 		{:else}
 			<button
 				class="boton boton--principal"

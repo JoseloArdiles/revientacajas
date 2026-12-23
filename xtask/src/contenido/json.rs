@@ -1,11 +1,11 @@
 //! Fase 13 (6.6.9 y 6.8.2): el JSON que viaja a la web, en `app/static/contenido/`.
 //!
 //! - `indice.json`: distritos, cajas, conceptos y secciones del Libro. Se descarga al abrir el juego.
-//! - `coleccion.<huella>.json`: las insignias y los cosméticos. Se descarga después: para jugar no hace
-//!   falta.
-//! - `distritos/<distrito>.<huella>.json`: sus retos, los malentendidos que citan, los guiones de sus
-//!   láminas y sus minijuegos. El Archivo Municipal se parte por salas. La huella cambia con el contenido, así que
-//!   el navegador nunca usa una copia vieja.
+//! - `coleccion.<huella>.json`: las insignias, los cosméticos y el glosario. Se descarga después: para
+//!   jugar no hace falta.
+//! - `distritos/<distrito>.<huella>.json`: su plan del Jefe, sus retos, los malentendidos que citan, los
+//!   guiones de sus láminas y sus minijuegos. El Archivo Municipal se parte por salas. La huella cambia
+//!   con el contenido, así que el navegador nunca usa una copia vieja.
 //!
 //! Las formas son las de `nucleo::contenido`, y antes de darlo por bueno se carga todo en un
 //! `Catalogo`: lo que se escribe es lo que el núcleo sabe leer. No se versiona: lo genera
@@ -25,17 +25,19 @@ use serde::Serialize;
 use super::Problemas;
 use super::compilar::{self, nivel};
 use super::distrito::{Aspecto, Sala, parada_de, salas};
+use super::escribano;
 use super::fuente::Estado;
 use super::leer::{self, Contenido, RetoLeido};
+use super::plan::{self, PlanLeido};
 use super::referencias::{capitulo_de, malentendidos_citados};
 use crate::peso::{con_brotli, kb};
 
 /// Presupuestos del canon (d.17), comprimido con brotli.
 const MAXIMO_INDICE: u64 = 20 * 1024;
 const MAXIMO_DISTRITO: u64 = 40 * 1024;
-/// Las insignias y los cosméticos. No está en el canon: hoy son 8 KB, y faltan casi todos los textos de
-/// ambiente.
-const MAXIMO_COLECCION: u64 = 16 * 1024;
+/// Las insignias, los cosméticos y el glosario. No está en el canon: hoy son 8 KB, y faltan casi todos los
+/// textos de ambiente y los 120 términos.
+const MAXIMO_COLECCION: u64 = 24 * 1024;
 
 /// La etiqueta de los retos con un comportamiento que sorprende: uno sale en cada golpe del día.
 const ETIQUETA_RAREZA: &str = "rareza";
@@ -112,10 +114,14 @@ pub fn generar(
         for sala in salas(f).into_iter().filter(|_| publicado) {
             let suyos = retos_de(distrito, sala, perfil);
             let mut retos = Vec::new();
+            // En el Archivo Municipal, con la primera sala.
+            let plan = distrito.plan.as_ref().filter(|_| es_la_entrada(sala));
+            let mut codigos = plan.map(PlanLeido::codigos).unwrap_or_default();
             for &reto in &suyos {
                 let compilado = compilar::compilar(contenido, reto, instantaneas, problemas)
                     .map_err(|e| format!("{}: {e}", reto.ruta))?;
-                retos.push(compilado);
+                retos.push(compilado.reto);
+                codigos.extend(compilado.codigos);
             }
             let archivo = ArchivoDistrito {
                 version: VERSION_CONTENIDO,
@@ -123,8 +129,10 @@ pub fn generar(
                 sala: sala.map(|s| s.nombre().to_string()),
                 retos,
                 malentendidos: malentendidos(contenido, &suyos),
+                escribano: escribano::fichas(&contenido.escribano, &codigos),
+                plan: plan.map(|p| plan::compilar(p, f.etapa_relacionada.clone())),
                 laminas: Laminas {
-                    guiones: guiones(contenido, distrito, sala, &suyos),
+                    guiones: guiones(contenido, distrito, sala, &suyos, plan),
                     minijuegos: minijuegos(distrito, sala),
                 },
             };
@@ -181,8 +189,9 @@ pub fn generar(
     }
 
     let mut sueltos = Vec::new();
-    if !contenido.coleccion.vacia() {
-        let (texto, brotli) = a_json(&contenido.coleccion.compilar())?;
+    let glosario = &contenido.catalogos.glosario.fuente;
+    if let Some(coleccion) = contenido.coleccion.compilar(glosario) {
+        let (texto, brotli) = a_json(&coleccion)?;
         if brotli > MAXIMO_COLECCION {
             problemas.error(
                 &contenido.coleccion.logros.ruta,
@@ -274,7 +283,7 @@ fn pesa_de_mas(nombre: &str, brotli: u64, maximo: u64) -> String {
 
 /// La sala de un reto del Archivo Municipal: la de la caja que lo usa o, si no lo usa ninguna, la de
 /// su capítulo (el 6 en la primera y el 7 en la segunda).
-fn sala_de(distrito: &leer::Distrito, id: &str) -> Sala {
+pub(super) fn sala_de(distrito: &leer::Distrito, id: &str) -> Sala {
     let f = &distrito.fuente;
     let en_ranuras = f.cajas.iter().find_map(|caja| {
         caja.ranuras
@@ -363,13 +372,14 @@ fn malentendidos(contenido: &Contenido, retos: &[&RetoLeido]) -> Vec<Malentendid
         .collect()
 }
 
-/// Los guiones del distrito (o de la sala) y los que piden sus retos, que pueden ser de otro: el suyo
-/// o, si no tienen, el de su concepto principal.
+/// Los guiones del distrito (o de la sala) y los que piden su plan y sus retos, que pueden ser de otro. Un
+/// reto pide el suyo o, si no tiene, el de su concepto principal.
 fn guiones(
     contenido: &Contenido,
     distrito: &leer::Distrito,
     sala: Option<Sala>,
     retos: &[&RetoLeido],
+    plan: Option<&PlanLeido>,
 ) -> Vec<Guion> {
     let pedidos: BTreeSet<&str> = retos
         .iter()
@@ -380,6 +390,7 @@ fn guiones(
             };
             r.fuente.guion.as_deref().or_else(del_concepto)
         })
+        .chain(plan.iter().flat_map(|p| p.guiones()))
         .collect();
     let propio = |id: &str| {
         distrito.guiones.iter().any(|g| g.lamina.id == id)
@@ -393,10 +404,14 @@ fn guiones(
         .collect()
 }
 
+/// ¿Es lo primero que se descarga del distrito?
+fn es_la_entrada(sala: Option<Sala>) -> bool {
+    sala.is_none_or(|s| s == Sala::P06a)
+}
+
 /// Los minijuegos van con la entrada del distrito: en el Archivo, con la primera sala.
 fn minijuegos(distrito: &leer::Distrito, sala: Option<Sala>) -> Vec<Minijuego> {
-    let entrada = sala.is_none_or(|s| s == Sala::P06a);
-    let suyos = distrito.minijuegos.iter().filter(|_| entrada);
+    let suyos = distrito.minijuegos.iter().filter(|_| es_la_entrada(sala));
     suyos.map(|m| m.lamina.clone()).collect()
 }
 

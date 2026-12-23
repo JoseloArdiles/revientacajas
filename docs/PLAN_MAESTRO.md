@@ -12105,7 +12105,8 @@ solo con permiso, son **hechos** del juego (qué rueda, si encajó, qué pista, 
 ni su código, ni sus ajustes de accesibilidad. Qué hechos se envían, el Worker y la base de datos,
 la privacidad, la ley y el mantenimiento están en 6.11.6; este apartado recoge lo que se ve y se
 pulsa: la pregunta, el ajuste, P37, P38, P27-11, P28-15 y su accesibilidad. Todo es [propuesta]
-hasta que lo apruebes.
+hasta que lo apruebes. Lo que pasa por dentro ya está programado (`DatosDeUso`, 6.11.6): compartir,
+«Ahora no», apagar, ver, descargar y borrar lo enviado. Faltan las pantallas.
 
 Si la compilación no trae los datos de uso (la bandera apagada de los *forks*, la CI y las
 compilaciones de prueba), no hay pregunta, ni ajuste, ni P38, ni código que envíe nada (6.11.6). Y
@@ -15751,8 +15752,10 @@ sequenceDiagram
 | Audio de una parada | 340 KB | 1,2 MB por parada |
 | Todo lo publicado | 25 MiB por archivo (límite de Cloudflare Workers) | 20 000 archivos |
 
-Además, cada AVIF tiene su WebP, cada imagen declara sus dimensiones en el manifiesto, los nombres
-siguen la convención y cada archivo está en `CREDITOS.toml`.
+Además, cada AVIF tiene su WebP y los nombres siguen la convención de 5.10.10. Que cada imagen declare
+sus dimensiones en el manifiesto y que cada archivo esté en `CREDITOS.toml` lo mirará
+`cargo xtask arte comprobar` (XT04), con el arte de verdad. Los grupos se miden en AVIF, por modo y por
+escala: cada navegador descarga solo uno.
 
 [Detalle: presupuesto de tamaño y rendimiento](plan/secciones/arte-y-audio-produccion.md#6-presupuesto-de-tamaño-y-rendimiento)
 y [presupuestos canónicos](plan/canon.md#d17-presupuestos-técnicos)
@@ -16124,14 +16127,16 @@ conexión).
 
 | Orden | Qué hace |
 |---|---|
-| `cargo xtask wasm` | `cargo build -p nucleo-web -p laminas-web --target wasm32-unknown-unknown --profile wasm` (6.4.2), después `wasm-bindgen --target web` y `wasm-opt -Oz` (solo en publicación); deja el resultado en `app/src/lib/nucleo/generado/`. `wasm-opt` todavía no está instalado: sin él el WASM ya cabe de sobra [medido en S1], y su ahorro se medirá cuando entre en la compilación de publicación. Después escribe el JSON del contenido, igual que `cargo xtask contenido`: sin él, la interfaz no se puede compilar ni probar |
+| `cargo xtask wasm` | `cargo build -p nucleo-web -p laminas-web --target wasm32-unknown-unknown --profile wasm` (6.4.2), después `wasm-bindgen --target web` y `wasm-opt -Oz` (solo en publicación); deja el resultado en `app/src/lib/nucleo/generado/`. `wasm-opt` todavía no está instalado: sin él el WASM ya cabe de sobra [medido en S1], y su ahorro se medirá cuando entre en la compilación de publicación. Después escribe el JSON del contenido, igual que `cargo xtask contenido`, y el código de «Ver cómo está hecho» (6.5.11): sin ellos, la interfaz no se puede compilar ni probar |
 | `cargo xtask contenido [--verificar] [--publicacion]` | Valida y compila `contenido/` a JSON; con `--verificar`, contrasta cada programa con `rustc` (6.8). Por defecto salen también los borradores, que hacen falta en `/dev` y en las pruebas; con `--publicacion`, solo lo publicado (7.8.1) |
 | `cargo xtask esquema` | Genera los esquemas JSON del contenido (retos, distritos y catálogos) para que VS Code valide y autocomplete |
 | `cargo xtask tokens` | Genera `tokens.css` desde `tokens.toml` y comprueba los contrastes declarados (6.5.8) [propuesta de este capítulo] |
 | `cargo xtask arte` | Lanza Blender sin ventana y empaqueta las imágenes |
 | `cargo xtask web` | Todo lo anterior más `npm run build`; es el `beforeBuildCommand` de Tauri. Con `--perfil publicacion` (que genera el contenido con `--publicacion`) o `--perfil desarrollo` (con `/dev`), para las URL de versión (6.11.5) [propuesta, usuario U05]. El perfil `desarrollo` es un `--mode` de Vite distinto de `production`: las rutas `/dev/...` responden 404 cuando `import.meta.env.MODE` es `production` (las pruebas compilan con `vite build --mode pruebas`) [verificado en S4] |
-| `cargo xtask presupuesto` | Falla si algún archivo supera su presupuesto de tamaño (6.12) |
-| `cargo xtask datos informe`, `exportar` y `retencion` | Datos de uso [usuario U04]: informe semanal o de hito solo con agregados, exportación fuera del repositorio y comprobación de la retención; las lanzas tú con tu sesión de `wrangler` (6.11.6) |
+| `cargo xtask presupuesto [--con-datos-de-uso]` | Mide la web ya compilada (`app/build`) y falla si algo supera su presupuesto (6.12.1 y 5.14.4), si alguna página carga CodeMirror nada más abrirse o si los datos de uso están donde no deben (6.11.6). Avisa desde el 80 % |
+| `cargo xtask version [X.Y.Z]` | Dice la versión del juego o la cambia (7.8.4) |
+| `cargo xtask datos informe`, `exportar`, `retencion` y `purgar` | Datos de uso [usuario U04]: informe semanal o de hito solo con agregados, exportación fuera del repositorio, comprobación de la retención y borrado de un día de basura; las lanzas tú, y la sesión de `wrangler` dura lo que la orden (6.11.6) |
+| `cargo xtask diario analizar ARCHIVO` | Las mismas métricas sobre un diario de sesión exportado (7.6.8) |
 | `bacon` o `watchexec` | Recompila el WASM al guardar un `.rs` durante el desarrollo |
 
 Preparación del equipo de desarrollo, una sola vez. Desde rustup 1.28, `rustup show` ya no instala
@@ -16920,6 +16925,12 @@ función real del núcleo que la evaluó, marcada en el código con `// rayos-x:
 `// rayos-x: fin`, extraída por `xtask` y con enlace al archivo en GitHub. En la interfaz nunca se
 llama «rayos X»: ese nombre es solo de la pista del Tuerto (K11).
 
+La marca de inicio dice de qué tipos de reto es el trozo (`// rayos-x: inicio completar_match`), y un tipo
+puede tener varios. `cargo xtask wasm` los junta en `como-esta-hecho.json`, que se descarga la primera
+vez que se pide, y falla si un tipo se queda sin ninguno. La interfaz los lee con
+`app/src/lib/nucleo/como-esta-hecho.ts`; el enlace apunta a la etiqueta de la versión que se juega, porque
+en `main` las líneas ya serán otras. Falta la pantalla.
+
 [Detalle: diseño de alto nivel](plan/secciones/arquitectura-decision.md#4-diseño-de-alto-nivel)
 y [guardado y eventos](plan/secciones/sistemas-de-juego.md#10-modelo-de-datos-del-guardado-y-eventos)
 
@@ -17181,7 +17192,8 @@ etiqueta que filtra una insignia existe en algún reto publicado y que cada insi
 puede conseguir sin el taller.
 
 **El plan del Jefe** es Markdown con una cabecera TOML entre dos líneas `+++` (`titulo`,
-`personaje = "jefe"`, `libro`, `minutos` de 3 a 10). `xtask` lo convierte en un **árbol tipado**,
+`personaje = "jefe"`, `libro`, `minutos` de 3 a 10 y `sin_chuleta`, los dos retos del final [propuesta,
+22-12-2026]). `xtask` lo convierte en un **árbol tipado**,
 no en HTML suelto, y la interfaz pinta cada nodo con su componente:
 
 | Directiva | Qué pinta | Reglas |
@@ -18368,6 +18380,9 @@ texto = "Presta en vez de entregar: `&botin`, y que quien lo recibe pida `&str` 
 coste = "Ninguno."
 ```
 
+Un reto con parámetros dice cómo se juntan sus valores en la cabecera (`combinar`). Las reglas que valen para
+cualquier código de error (el `help:` de `.clone()`, por ejemplo) van una sola vez, en `[comunes]`.
+
 La traducción se aplica **al compilar el contenido**, no en el navegador: el JSON lleva la ficha ya
 traducida parte por parte (así el WASM no necesita un motor de expresiones regulares). En el taller
 de escritorio, donde el código es del jugador, la traducción en vivo la hace el *backend* nativo con
@@ -18389,7 +18404,8 @@ porque en TOML no existen [verificado en S5].
 
 ```text
 app/static/contenido/
-├─ indice.json                         # distritos, cajas, conceptos, insignias, glosario, Libro (sin retos)
+├─ indice.json                         # distritos, cajas, conceptos, Libro (sin retos)
+├─ coleccion.674083.json               # insignias, cosméticos y glosario: se descarga después de la portada
 └─ distritos/
    ├─ 05-el-puerto.3f9a1c.json         # retos + malentendidos que citan + láminas (guiones y minijuegos) + fichas del Escribano
    ├─ 06-archivo-municipal-p06a.….json # el Archivo se parte por salas para no pasar de 40 KB
@@ -18399,14 +18415,15 @@ app/static/contenido/
 | Archivo | Tamaño estimado (brotli) | Presupuesto del canon (d.17) |
 |---|---|---|
 | `indice.json` | 14-18 KB [estimación] | ≤ 20 KB |
+| `coleccion.json` | 7,8 KB, sin el glosario ni los textos de ambiente que faltan [medido] | ≤ 24 KB [propuesta: no está en el canon] |
 | Distrito medio (35 retos, 4 guiones) | 25-35 KB [estimación] | ≤ 40 KB |
 | Archivo Municipal entero (70 retos, 12 guiones) | 50-60 KB [estimación] | Se pasa: un archivo por sala |
 
 La estimación aguanta la primera medida: 8 retos de El Puerto y su guion pesan 5,6 KB, y el índice con
 34 conceptos, 1,8 [medido en XT02]. Pasarse del presupuesto es un error de `cargo xtask contenido`.
 Los guiones van **sin resolver**, como operaciones: resueltos dependerían del ancho de la lámina, así
-que los resuelve el WASM (6.5.2). Las insignias, el glosario y las fichas entran en estos archivos
-cuando exista su catálogo.
+que los resuelve el WASM (6.5.2). Cada distrito lleva las fichas del Escribano de los errores que salen en
+sus retos y en su plan.
 
 [Detalle: esquema formal del contenido](plan/secciones/motor-de-retos-y-contenido.md#1-esquema-formal-del-contenido)
 y [guía de autoría](plan/secciones/motor-de-retos-y-contenido.md#6-guía-de-autoría-de-retos)
@@ -18872,7 +18889,8 @@ apuntan a la biblioteca estándar van plegadas (6.8.5). Los avisos que acompaña
    la llave pasa a `guardar`»). Un reto puede sustituir una anotación con una tabla `[escribano]`.
 4. **Cobertura obligatoria.** Si una parte de un mensaje que llega al jugador no tiene traducción,
    la CI falla. Un mensaje sin traducir solo puede aparecer en el taller (código del propio
-   jugador); ahí se enseña el original con una guía general de lectura.
+   jugador); ahí se enseña el original con una guía general de lectura. **Mientras se escriben las 47
+   fichas (CO04; hoy hay 4), es un aviso** en los retos en borrador y un error en los publicados.
 5. **Avisos.** Usan la misma ficha en versión «nota al margen».
 6. **Un error propio del teclado español.** La tecla de la tilde seguida de espacio da `´` (U+00B4),
    que no es `'`: `rustc` responde «unknown start of token: \u{b4}» y sugiere la comilla [verificado en
@@ -18908,11 +18926,15 @@ intentarlo» pasa a «Siguiente rueda» (K55).*
       - uses: actions/cache@<sha> # v6.1.0
         with:
           path: target/contenido-cache
-          key: contenido-${{ hashFiles('rust-toolchain.toml') }}-${{ github.sha }}
+          key: contenido-${{ hashFiles('rust-toolchain.toml') }}-${{ hashFiles('contenido/**', 'crates/taller/**') }}
           restore-keys: contenido-${{ hashFiles('rust-toolchain.toml') }}-
       - run: cargo xtask contenido --verificar --jobs 4
       - run: git diff --exit-code contenido/instantaneas   # red de seguridad: con CI=true la orden anterior ya falla
 ```
+
+En la caché hay un archivo por programa y uno por reto, con el nombre de la huella de todo lo que influye
+en el resultado: el código, las opciones, `rustc`, el taller y el propio `xtask`. Lo que ya no se usa se
+borra al terminar, y `--regenerar` la ignora.
 
 ### 6.8.8 Cuando cambia la versión de Rust
 
@@ -18940,11 +18962,12 @@ cambian y un reto cuya respuesta cambia pasa a ser otro reto.
 | `cargo xtask reto nuevo --tipo compila --distrito 05-el-puerto` | Crea el archivo con el siguiente `id` libre y la plantilla del tipo |
 | `cargo xtask reto probar R05.52` | Ejecuta los trabajos de ese reto y los resume en una tabla legible |
 | `cargo xtask reto jugar R05.52` | Juega el reto en la terminal con el mismo `nucleo::evaluar` del juego |
-| `cargo xtask reto vista R05.52` | Abre `/dev/reto/R05.52` en el navegador |
+| `cargo xtask reto vista R05.52` | Abre `/dev/reto/R05.52` en el navegador. Falta: llega con esa página |
+| `cargo xtask plantilla ver PL05.1` | Los retos que salen de una plantilla, con sus valores |
 | `cargo xtask guion tabla G06-estante` | Imprime la tabla de pasos con lo que dicen el comprobador y `rustc` |
 | `cargo xtask fichas faltan` | Mensajes, etiquetas y `help:` sin traducir |
 | `cargo xtask cobertura` | Conceptos con menos de 3 retos o de 2 tipos, malentendidos que ningún distractor ataca, errores sin ficha |
-| `cargo xtask estadisticas --partidas <carpeta>` | Dificultad real a partir de partidas de prueba exportadas a mano. Los diarios de tus sesiones de prueba se miden con `cargo xtask diario analizar`, y los datos de uso de quien decide compartirlos, con `cargo xtask datos informe`: las mismas métricas del *crate* `datos-uso` para las dos fuentes (6.11.6) [usuario U04] |
+| `cargo xtask diario analizar ARCHIVO` | Dificultad real en tus sesiones de prueba. No hay `estadisticas --partidas`: una partida guarda el progreso, no los tiempos ni las respuestas, y el diario trae todo eso. Los diarios se miden con esta orden, y los datos de uso de quien decide compartirlos, con `cargo xtask datos informe`: las mismas métricas del *crate* `datos-uso` para las dos fuentes (6.11.6) [usuario U04] |
 
 ```text
 R05.52 «Guardar sin perder el botín» (arreglar, N3, El Puerto)
@@ -19821,6 +19844,7 @@ Tres cosas que S9 dejó fijadas [verificado en S9]:
 | `leer_trabajo`, `guardar_trabajo`, `olvidar_trabajo`, `abrir_en_editor` | El código a medias (2.11.2). `abrir_en_editor` usa Visual Studio Code si está y, si no, abre la carpeta |
 | `cuantas_propuestas`, `exportar_propuestas` | «Exportar propuestas» |
 | `lista_de_partidas`, `cargar_partida`, `guardar_partida`, `copias_de_partida`, `restaurar_copia`, `borrar_partida`, `partidas_borradas`, `recuperar_partida`, `vaciar_borradas`, `exportar_partida`, `importar_partida` | Persistencia (6.5.7). El identificador solo puede tener la forma `p-3f9a1c2e`: es el nombre de la carpeta |
+| `guardar_archivo` | «Guardar como» para lo que se exporta como texto: el diario de sesión y lo que se ha enviado. La interfaz pone el contenido y un nombre; la carpeta la elige quien juega en el diálogo de Windows |
 | `datos_uso_enviar`, `datos_uso_borrar` [usuario U04] | Solo en la compilación de publicación con la *feature* `datos-uso` y si la partida comparte (desde H2, ES07): validan con `datos-uso` y envían con un `POST` a una dirección fija en el código, que la interfaz no puede elegir. Sale lo que entendió el validador, no el texto que llegó. La CSP de la ventana no cambia (6.11.6) |
 
 ### 6.10.4 El arnés de pruebas
@@ -20448,7 +20472,7 @@ jobs:
       - run: npm audit signatures --prefix app # firmas y procedencia de los paquetes
       - run: npm run --prefix app check        # svelte-check: tipos y accesibilidad
       - run: npm run --prefix app test         # vitest
-      - run: cargo xtask presupuesto app/build
+      - run: cargo xtask presupuesto
       - run: npm run --prefix app e2e          # Playwright + axe en noche, día y movimiento reducido
   taller-windows:                             # el Job Object y wasmtime solo se prueban en Windows
     needs: rust
@@ -21863,8 +21887,7 @@ Rust]. Los ids que usa salen siempre del catálogo cargado, nunca de lo que tecl
    encendida y la marca no aparece en ningún cuerpo enviado. Una marca como `zz-marca-unica` no sirve:
    tiene forma de id de malentendido y pasaría la validación en ese campo [verificado en S12]. Lo mismo
    haría cualquier palabra en minúsculas, así que lo que protege ese campo es que su valor sale del
-   catálogo cargado; que `datos-uso` lleve además la lista cerrada de malentendidos queda para NR16
-   [propuesta].
+   catálogo cargado; `datos-uso` no lleva la lista cerrada de malentendidos («Cómo ha quedado al programarlos»).
 
 **El cliente: cola, lotes y envío.**
 
@@ -21989,6 +22012,30 @@ filas reales de S12 no hace falta todavía. Qué hacer si se acerca, en orden: a
 días; muestrear (solo una de cada dos sesiones envía `rueda` y `explicacion`); repartir por
 semestres en varias bases (10 bases y 5 GB por cuenta); y solo si tú lo decides, el plan de pago
 («Coste», más abajo).
+
+#### Cómo ha quedado al programarlos [propuesta, 22-12-2026]
+
+Todo lo de arriba está programado y probado de punta a punta: la interfaz de verdad, en Chromium, contra
+el Worker de verdad con D1 en local. Falta desplegarlo y las pantallas (la pregunta, P37 y P38); lo que
+hacen por dentro está en `DatosDeUso` (`app/src/lib/datos-uso/compartir.ts`). Donde el código se aparta de
+este apartado, o lo que decía no se podía hacer tal cual, ha quedado así:
+
+| Tema | Cómo ha quedado |
+|---|---|
+| Hechos con caja (H03, H04, H07 y H09) | `caja` y `aspecto` son opcionales: el repaso, el golpe del día y la mesa de trabajo no ocurren en ninguna caja |
+| H03 `caja_empieza` | Sale también al retomar en otra sesión una caja a medias: sin él, sus ruedas no se sabría de dónde vienen |
+| H05 y H06 | Llevan el guion (`G05-mover-string`), que ya dice de qué lámina es. No va `L05` |
+| H14 `repaso` | `termina` solo si se acaba; dejarlo a medias no es terminarlo |
+| `eleccion` | También en T06 y T11 cuando se elige de una lista |
+| Malentendidos | No hay lista cerrada en `datos-uso`: cambiaría con cada reto nuevo, y habría que desplegar el Worker a la vez que el contenido. Se comprueban la forma y que el valor salga del catálogo cargado |
+| Tiempos y tanteo | Los mide el núcleo y llegan en `Resultado.medida`: la interfaz no calcula nada |
+| Consultas | Siete, por días, en vez de las doce de «Cómo se consultan los datos»: sacan los hechos sin el número de sesión, y las cuentas las hace `datos_uso::metricas` en Rust, igual que con el diario. Así no hay dos versiones de cada métrica, una en SQL y otra en Rust |
+| Exportación | Un archivo JSONL por consulta y sin el número de sesión, en vez de `wrangler d1 export`: aquel lo escribía en el disco antes de poder quitarlo |
+| Sesión de `wrangler` | `cargo xtask datos` la abre y la cierra. **No hay permiso de solo lectura para D1**: el más corto es `d1:write` |
+| Totales mensuales (WE07) | Los suma el Worker cada noche antes de borrar, en una tabla larga, `total_mensual`: por reto y revisión, una fila por cada `clase` y `valor`, con su `cuenta` |
+| Lote rechazado en el escritorio | El comando contesta `400`, como el Worker: la cola lo trata igual en los dos sitios |
+| Bandera | `PUBLIC_DATOS_USO` se lee al compilar con `define` de Vite. Sin ella el módulo ni se genera; lo comprueba `cargo xtask presupuesto`, que con la bandera exige lo contrario |
+| Diario de sesión | El de la sesión en curso está siempre en memoria y se puede exportar. **Guardarlo de una sesión a otra viene apagado** y se enciende por partida (`datos.diario`): lleva lo que se teclea |
 
 #### Privacidad y ley
 
@@ -22211,7 +22258,10 @@ capas: el resumen (capa 1), los apartados (capa 2) y las tablas de detalle (capa
 | Cierre de hito | Informe de calibración para la replanificación (2.10.3); actualizar la política si cambió el esquema | Tú con un agente | 1-2 h |
 | Año | Releer el DPA de Cloudflare y los límites del plan gratuito; decidir si la recogida sigue siendo útil (R60) | Tú | 1 h |
 
-**Cómo se consultan los datos.** Consultas guardadas en `servicios/datos/consultas/` [propuesta]:
+**Cómo se consultan los datos.** Las consultas guardadas en `servicios/datos/consultas/` sacan los hechos
+por días y sin el número de sesión; las cuentas de esta tabla las hace `datos_uso::metricas`, en Rust, y
+salen todas en el informe. El nombre es el de la consulta que iba a haber («Cómo ha quedado al
+programarlos», más arriba):
 
 | Archivo | Qué saca |
 |---|---|
@@ -22228,13 +22278,13 @@ capas: el resumen (capa 1), los apartados (capa 2) y las tablas de detalle (capa
 | `retencion.sql` | Filas de más de 180 días (debe dar 0) |
 | `volumen.sql` | Filas por día, para vigilar las cuotas |
 
-Órdenes de `cargo xtask datos` [propuesta]:
+Órdenes de `cargo xtask datos`:
 
 | Orden | Qué hace |
 |---|---|
 | `informe --semana` | Ejecuta contra la base remota (`wrangler d1 execute --remote`) **solo las consultas `SELECT` guardadas y revisadas** de `servicios/datos/consultas/`, todas con `WHERE dia >= ?`, y escribe un informe en Markdown **solo con agregados** de n ≥ 10. Lo guarda fuera del repositorio y del alcance de los agentes; al agente le llega solo ese Markdown |
 | `informe --hito` | Lo mismo sobre la última exportación local, sin tocar la base remota |
-| `exportar` | `wrangler d1 export` a una carpeta fuera del repositorio, a una hora sin juego (una exportación bloquea la base mientras dura), y sustituye la columna `sesion` por un número nuevo por exportación; `--limpiar` borra las exportaciones de más de 7 días |
+| `exportar` | Las mismas consultas, día a día, a un archivo JSONL en `revientacajas-datos/`, en tu carpeta personal. El número de sesión no sale de la base: en su lugar va el puesto entre las de su día. `--limpiar` borra las exportaciones de más de 7 días |
 | `purgar --dia AAAA-MM-DD [--juego X.Y.Z]` | Borra todo lo llegado un día (y, si se indica, de una versión del juego), con `WHERE dia = ?`: el procedimiento de R58 para quitar un día de basura o de abuso. Pide confirmación y lo anota en el registro de incidentes |
 | `retencion` | La comprobación mensual |
 
@@ -22247,9 +22297,8 @@ capas: el resumen (capa 1), los apartados (capa 2) y las tablas de detalle (capa
   login` deja en tu perfil de Windows un *token* con permiso de escritura en D1 que cualquier
   proceso de tu usuario podría usar, también un agente que trabaje en el mismo equipo. Por eso, o
   `wrangler login` solo para la orden y `wrangler logout` al terminar (`cargo xtask datos` lo hace
-  solo), o un *token* de solo lectura de D1 en una variable de esa terminal que no se guarda en
-  disco [sin verificar: que `wrangler d1 execute --remote` funcione con un permiso de solo lectura;
-  S12 no lo probó y queda para XT07]. Mejor aún, los agentes trabajan con un usuario de Windows aparte.
+  solo), o un *token* en la variable `CLOUDFLARE_API_TOKEN` de esa terminal, que no se guarda en
+  disco. `wrangler login` no ofrece un permiso de solo lectura para D1 [verificado en XT07]. Mejor aún, los agentes trabajan con un usuario de Windows aparte.
 - **Los agentes** escriben consultas y código, y leen **solo los informes agregados**. Nunca leen la
   base ni sus exportaciones, ni tienen el *token* (regla 10 de 7.9.6). Como el código de `cargo
   xtask datos` decide qué sale de la base y con qué n mínimo, `xtask/src/datos*` está en la lista de
@@ -22360,7 +22409,7 @@ Lo que queda sin verificar está en 6.15.
 
 ### 6.12.1 Presupuestos
 
-La CI falla si se superan (`cargo xtask presupuesto` y `size-limit`). Son los del canon (d.17):
+La CI falla si se superan (`cargo xtask presupuesto`, sobre la web ya compilada). Son los del canon (d.17):
 
 | Recurso | Cuándo se carga | Presupuesto (brotli) |
 |---|---|---|
@@ -22376,8 +22425,8 @@ La CI falla si se superan (`cargo xtask presupuesto` y `size-limit`). Son los de
 | `indice.json` / JSON de un distrito | Al abrir / al entrar en la parada | ≤ 20 KB / ≤ 40 KB |
 | Arte de una parada / audio de una parada | Al entrar / después, solo con sonido | ≤ 300 KB / ≤ 1,2 MB |
 | Por tipo de caja: capa frontal + cerradura / apertura a 2x | En la primera caja de ese tipo | ≤ 25 + 60 KB / ≤ 500 KB |
-| CodeMirror | Primer reto con edición | ≤ 160 KB (142,6 según `medir-editor.mjs`, que desde S3 cuenta también el *runtime* de Svelte; lo propio del editor sigue en 80,2 [medido en S3]) |
-| Módulo de datos de uso (`app/src/lib/datos-uso/`) [usuario U04] | Solo tras consentir, fuera de la primera pantalla | ≤ 8 KB [propuesta] |
+| CodeMirror | Primer reto con edición | ≤ 160 KB (121,7, sin contar lo que ya trae cualquier página [medido, 22-12-2026]) |
+| Módulo de datos de uso (`app/src/lib/datos-uso/`) [usuario U04] | Al abrir una partida, solo en las compilaciones que lo llevan y fuera de la primera pantalla | ≤ 8 KB [propuesta] (7,1 con lo que comparte con el diario; 3,2 lo suyo [medido, 22-12-2026]) |
 | Lote de datos de uso (sin comprimir) | Al enviarse | ≤ 100 hechos y ≤ 48 KiB [propuesta] |
 | Cámara final | Al entrar en el Banco | ≤ 1,4 MB |
 | three.js, Threlte y `.glb` (fase 2) | Primera caja del distrito en 3D | ≤ 250 KB + ≤ 1,5 MB |
@@ -22403,7 +22452,9 @@ la mano.
   caminos: pintar el código con las fichas del *lexer* de `rustc`, que ya están en el WASM (no
   distinguen tipos ni macros sin reglas propias), o aceptar ese peso. Se decide en AP10 con la portada
   real (S4).
-- **`medir-editor.mjs`** debería descontar los trozos que la entrada ya carga (S3; CI05).
+- **La primera pantalla pesa 287 KB** sin su arte, de los 430 que le quedan sin él [medido, 22-12-2026].
+  Lo que más se acerca a su límite es el WASM de las láminas: 115,4 de 120 KB.
+- **El glosario tiene un solo término**, `mover`, de los ≈ 120: la colección crecerá al escribirlos.
 - **Las cursivas de Archivo y de Besley no se cargan** (unos 35 y 40 KB [medido en S11]): el navegador
   inclina la redonda [usuario rev. 1.7] (5.4.2).
 
@@ -23612,13 +23663,13 @@ interfaz solo pinta lo que el núcleo decide.
 | NR07 | Motor de insignias: condiciones de `logros.toml` como `enum` y `match`, con fecha y lugar | 2-4 | NR03 | H1a-H1 |
 | NR08 | Dominio: Leitner con los 3 ajustes (sistemas, apéndice A), repaso, ideas a revisar, ajuste automático, intercalado | 5-8 | NR03 (los datos se registran desde H1) | H2 |
 | NR09 | Formato de partida con versión, migraciones y archivos de referencia | 1-3 y continuo | NR03 | H1 y cada versión |
-| NR10 | Marcadores `// rayos-x:` y extracción para «Ver cómo está hecho» | 1-2 | XT05 | v0.3 |
+| NR10 | Marcadores `// rayos-x:` y extracción para «Ver cómo está hecho» (6.5.11). **Hecho**; falta la pantalla | 1-2 | XT05 | v0.3 |
 | NR11 [canon] | `nucleo::clasico` (las pistas `#`, `~` y `.` del juego de terminal) para la taquilla de la estación, la máquina del Tuerto y como referencia de «tu cerradura» | 1-2 | NR03 | **H1a** (la hoja de ruta lo ponía en la v0.6; canon c.2) |
-| NR12 | `nucleo-web`: fachada, tipos con `tsify`, pruebas con `wasm-bindgen-test` | 3-5 | NR03 | H0-H1 |
+| NR12 | `nucleo-web`: fachada, tipos con `tsify`. **Hecho.** Sin `wasm-bindgen-test`: la frontera se prueba desde el otro lado, con el WASM de publicación en Node (`app/test/unidad/motor.spec.ts`), que es como se usa y no pide otra herramienta | 3-5 | NR03 | H0-H1 |
 | NR13 [canon] | Rúbrica del proyecto final en latón, plata y pan de oro (K38). **Hecho** (`nucleo/src/rubrica.rs`). «Nombres claros» y «mensajes claros» se miden con reglas aproximadas: sin una persona no se puede hacer mejor | 1-2 | NR11, TA05 | v0.6 |
 | NR14 [nuevo] | Reglas finas de la cerradura: «No lo sé todavía», «casi», pregunta del porqué, seguridad, bajar una marcha, detección de tanteo, revisión del Jefe, prueba y examen de acceso, puesta al día | 4-7 | NR06 | H1a-H2 |
 | NR15 [nuevo] | Modos y cosméticos: golpe del día (semilla = fecha + partida) y sellos, mesa de trabajo, ronda del sereno, mercado, obras de Herrumbre, trastienda, monedero propio de la máquina del Tuerto, hasta 6 partidas | 5-9 | NR06, NR08 | H2-v0.6 |
-| NR16 [nuevo, usuario U04] | *Crate* `datos-uso`: tipos del lote y de cada hecho sin texto libre (ids con forma, construidos desde el catálogo), `Lote::validar`, tipos TypeScript con `tsify`, métricas compartidas con `xtask diario analizar`, prueba de propiedades «ningún hecho lleva texto libre» | 2-4 | NR03, NR12 | H1 (repaso y taller en H2) |
+| NR16 [nuevo, usuario U04] | *Crate* `datos-uso`: tipos del lote y de cada hecho sin texto libre (ids con forma, construidos desde el catálogo), `Lote::validar`, tipos TypeScript con `tsify`, métricas compartidas con `xtask diario analizar`, prueba de propiedades «ningún hecho lleva texto libre». **Hecho**, con los 17 hechos | 2-4 | NR03, NR12 | H1 (repaso y taller en H2) |
 
 **Motor didáctico (ME):** `crates/memoria`, el modelo que dibujan las láminas.
 
@@ -23643,13 +23694,13 @@ interfaz solo pinta lo que el núcleo decide.
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| XT01 | `cargo xtask wasm` y `cargo xtask web` | 2-3 | NR12 | H0 |
-| XT02 | `cargo xtask contenido`: validación, referencias cruzadas, JSON por distrito con *hash*, esquema con `schemars`, `.taplo.toml`. La base viene de S5; en H1a se añadieron las referencias a `conceptos.toml`, `malentendidos.toml`, `libro.toml` y los guiones; las cajas y ranuras de `distrito.toml`; `[[archivo]]`; el presupuesto con brotli; `--publicacion`; y los guiones de S3, que ahora están en `contenido/distritos/*/guiones/` y salen con el resto del JSON (el `build.rs` de `nucleo-web` ya no existe). Las referencias a insignias, glosario y fichas del Escribano, y el formato del plan del Jefe, se comprueban cuando exista cada archivo | 4-6 | NR02, S5 | H0-H1a |
-| XT03 | `--verificar` con `rustc`: compila o no, códigos, salida en el *sandbox* del taller, huecos, permutaciones de *parsons*, arreglos, triple coherencia (`memoria::verificar` y el taller), instantáneas de mensajes, caché por *hash*. El programa terminado de un `montaje` ya se verifica (XT02). Faltan `traza`, `escribir`, `encargo` y las plantillas, las 200 permutaciones al azar de ordenar, la caché por SHA-256 y traducir las fichas del Escribano | 6-10 | XT02, TA01, ME01 | H1a-H2 |
+| XT01 | `cargo xtask wasm` (**hecho**) y `cargo xtask web`. El segundo hace falta el día que haya un distrito publicado: hoy `web.yml` y el instalador llevan también los borradores | 2-3 | NR12 | H0 |
+| XT02 | `cargo xtask contenido`: validación, referencias cruzadas, JSON por distrito con *hash*, esquema con `schemars`, `.taplo.toml`. La base viene de S5; en H1a se añadieron las referencias a `conceptos.toml`, `malentendidos.toml`, `libro.toml` y los guiones; las cajas y ranuras de `distrito.toml`; `[[archivo]]`; el presupuesto con brotli; `--publicacion`; y los guiones de S3, que ahora están en `contenido/distritos/*/guiones/` y salen con el resto del JSON (el `build.rs` de `nucleo-web` ya no existe). **Hecho**, también las referencias a insignias, glosario y fichas del Escribano, y el formato del plan del Jefe | 4-6 | NR02, S5 | H0-H1a |
+| XT03 | `--verificar` con `rustc`: compila o no, códigos, salida en el *sandbox* del taller, huecos, permutaciones de *parsons*, arreglos, triple coherencia (`memoria::verificar` y el taller), instantáneas de mensajes, caché por *hash*. El programa terminado de un `montaje` ya se verifica (XT02). **Hecho**, con todos los tipos de reto, las plantillas, las 200 permutaciones al azar de ordenar, la caché por SHA-256 y la traducción de las fichas del Escribano | 6-10 | XT02, TA01, ME01 | H1a-H2 |
 | XT04 | `cargo xtask arte`: Blender sin ventana, AVIF y WebP | 2-4 | A301 | H1 |
-| XT05 | `presupuesto`, `version` (un solo número para escritorio y app), extracción de `rayos-x` | 2-3 | XT01 | H1-v0.3 |
-| XT06 [canon] | Lint pedagógico y del canon (verbos de b.9, términos prohibidos de b.10); `cargo xtask diario analizar` para los diarios de sesión, con las métricas compartidas con `cargo xtask datos` (NR16) [usuario U04] | 2-4 | XT02 y el canon (hecho) | H1 |
-| XT07 [nuevo, usuario U04] | `cargo xtask datos` (`informe`, `exportar`, `retencion`, `purgar`) y las consultas guardadas (solo `SELECT`, siempre con `dia`), sin sesión persistente de `wrangler`; exportaciones sin la columna `sesion`; comprobación en la CI de que la compilación por defecto no contiene `/datos/v1/` | 1-2 | WE06, XT06 | H1 |
+| XT05 | `presupuesto`, `version` (un solo número para escritorio y app), extracción de `rayos-x`. **Hecho** | 2-3 | XT01 | H1-v0.3 |
+| XT06 [canon] | Lint pedagógico y del canon (verbos de b.9, términos prohibidos de b.10); `cargo xtask diario analizar` para los diarios de sesión, con las métricas compartidas con `cargo xtask datos` (NR16) [usuario U04]. **Hecho** | 2-4 | XT02 y el canon (hecho) | H1 |
+| XT07 [nuevo, usuario U04] | `cargo xtask datos` (`informe`, `exportar`, `retencion`, `purgar`) y las consultas guardadas (solo `SELECT`, siempre con `dia`), sin sesión persistente de `wrangler`; exportaciones sin la columna `sesion`; comprobación en la CI de que la compilación por defecto no contiene `/datos/v1/`. **Hecho**, probado con una base local; falta la remota | 1-2 | WE06, XT06 | H1 |
 
 **Interfaz (AP):** `app/`, en Svelte 5 y TypeScript.
 
@@ -23680,7 +23731,7 @@ interfaz solo pinta lo que el núcleo decide.
 | AP23 [nuevo] | El mercado del Tuerto (P34) y la trastienda (P35) | 3-5 | AP03, NR15 | H2-v0.6 |
 | AP24 [nuevo] | Modos: golpe del día (P08.19), mesa de trabajo (P08.18), ronda del sereno (P08.17), máquina del Tuerto (P36) | 3-6 | AP08, NR11, NR15 | H2-v0.6 |
 | AP25 [nuevo, usuario U05] | **Versión temprana en abierto** (4.4.1, 4.5.1, 4.5.2, 4.8.2 y 4.11.3): placa y estado final en P01, enlace al modo clásico en el pie, apartado «Esta versión» en P24 (generado al compilar), estado «Sin servicio todavía» en P05 y P06, variante de P15 para la última parada publicada, P28-1 con la dirección nueva, franja «Versión de prueba», título y descripción en `app.html`; sus pruebas | 1-2 | AP06, AP22, AP20 | H1 |
-| AP26 [nuevo, usuario U04] | Cliente de los datos de uso: proyección del diario a hechos, cola por partida en IndexedDB, lotes y reintentos, la pregunta en P05 y su diálogo en Ajustes, el ajuste de Tus datos, P37, P38, P27-11, P28-15, la casilla de la edad, «Borrar también lo enviado» en P27-1 y P27-10, estado vacío, versiones de lectura fácil, bandera `PUBLIC_DATOS_USO` y destino decidido al cargar según el origen | 3-5 | AP08, AP14, NR16, WE06 | H1 |
+| AP26 [nuevo, usuario U04] | Cliente de los datos de uso: proyección del diario a hechos, cola por partida en IndexedDB, lotes y reintentos, la pregunta en P05 y su diálogo en Ajustes, el ajuste de Tus datos, P37, P38, P27-11, P28-15, la casilla de la edad, «Borrar también lo enviado» en P27-1 y P27-10, estado vacío, versiones de lectura fácil, bandera `PUBLIC_DATOS_USO` y destino decidido al cargar según el origen. **Hecho todo menos las pantallas** | 3-5 | AP08, AP14, NR16, WE06 | H1 |
 
 **Visualizaciones (VI):** `app/src/lib/visual`, las láminas y los minijuegos.
 
@@ -23700,7 +23751,7 @@ interfaz solo pinta lo que el núcleo decide.
 | CO01 | Guía de redacción de retos y plantillas (del temario, de la guía de autoría del motor y del canon) | 2-3 | FP3, S5 | H1a |
 | CO02 | Prólogo: escenas del andén, taquilla, 17 retos (K97 [usuario FP12]), `J00`, diálogos | 4-6 | CO01 | H1a |
 | CO03 | **Un distrito:** plan del Jefe, de 25 a 70 retos con distractores y 3 pistas, de 2 a 12 guiones, caja del distrito (web y escritorio), diálogos, glosario y artículos nuevos. **× 15 distritos** (la parada 6 cuenta como uno con dos salas) | 8-14 por distrito; **120-210** en total | CO01 y las láminas del distrito | H1-v0.5 |
-| CO04 [canon] | `errores-rustc.toml`: las **47** fichas del Escribano con su traducción | 6-10 | CO01 | H1-v0.5 |
+| CO04 [canon] | `errores-rustc.toml`: las **47** fichas del Escribano con su traducción. Hay 4; `cargo xtask fichas faltan` dice qué falta para los retos que hay | 6-10 | CO01 | H1-v0.5 |
 | CO05 [canon] | Glosario: unos **120** términos | 3-5 | CO01 | Continuo |
 | CO06 [canon] | **118** insignias: texto, pista de la silueta y recompensa (las condiciones ya están en sistemas §6) | 3-5 | NR07 | H1-v0.6 |
 | CO07 | Narrativa transversal: pistas sembradas del giro, giro, epílogo, voces de Montero y del Palanca | 4-7 | FP3 | v0.3-v0.6 |
@@ -23771,21 +23822,21 @@ ritmo de producción es **una caja por semana**:
 | ES04 | Instalador NSIS (≤ 60 MB), actualizaciones firmadas, una sola instancia (**hecha**), estado de ventana, iconos; fijar `mainBinaryName` antes de la primera versión (hoy se instala `escritorio.exe`) y pasar `comprobar-puerto-publicacion.mjs` [S9] | 3-5 | ES02 | H2 |
 | ES05 | Pruebas de extremo a extremo del escritorio, con Playwright por CDP (7.6.1) [S9] | 2-4 | ES04, S9 | H0-H2 |
 | ES06 | Página de descarga, guía de SmartScreen, SHA-256 | 1-2 | ES04 | H2 |
-| ES07 [nuevo, usuario U04] | Escritorio: comandos `datos_uso_enviar` y `datos_uso_borrar`, **hechos**, con dirección fija y validación; capacidad declarada; sin tocar la CSP de la ventana; prueba de que el taller no produce hechos con código ni mensajes de `rustc` | 1-2 | ES03, NR16 | H2 |
+| ES07 [nuevo, usuario U04] | Escritorio: comandos `datos_uso_enviar` y `datos_uso_borrar`, **hechos**, con dirección fija y validación; capacidad declarada; sin tocar la CSP de la ventana; prueba de que el taller no produce hechos con código ni mensajes de `rustc` (falta: va con la pantalla del taller, que es la que apunta el hecho; hoy el hecho no tiene dónde llevar texto) | 1-2 | ES03, NR16 | H2 |
 | WE01 | Configuración del Worker, `_headers`, CSP con *hashes* | 1-2 | AP01, S7 | H0 |
 | WE02 [usuario U05] | URL de versión con alias (`pr-N`, `candidata`) y sufijo difícil de adivinar, solo para pruebas técnicas sin personas y apagadas fuera de ellas (`workers_dev` y `preview_urls` en `false`), sin Access [usuario FP14]; descarga de la candidata para jugarla en local; flujo `web-vista-previa.yml` que vive en `main` y no ejecuta nada de la PR en el trabajo con *token*; perfiles de compilación `publicacion` y `desarrollo`; entornos `vista-previa` y `produccion` limitados a `main` y a las etiquetas | 1-2 (era 1) | WE01, S7, FP14 | H0-H1a (era H1) |
 | WE03 [retirado, usuario U05] | ~~Migración del dominio en H2, con aviso en la vista previa e invitación a importar~~. Lo sustituyen WE04 y WE05; la mudanza de partidas ya no existe | 0 (era 1-2) | | |
 | WE04 [nuevo, usuario U05] | **Mudanza del modo clásico** a `revientacajas-terminal` (6.11.5, fases 1 y 2): segundo nombre en el túnel y su DNS; `deploy/aviso-terminal.sh`, `deploy/aviso.txt` («antes»), cambios en `revientacajas-web.service`, `instalar.sh` y `actualizar.sh`; `deploy/comprobar-dominios.sh`; redirección a HTTPS; **ensayo general** en `revientacajas-ensayo`, anotado | 1-2 | FP14, WE02, S7 | H1a (semana del 22-03-2027) |
 | WE05 [nuevo, usuario U05] | **El cambio y la limpieza** (6.11.5, fases 3 y 4): PR de `wrangler.jsonc` con la ruta y `workers_dev: false`; `web.yml` en dos trabajos; aviso «después»; antes del cambio, Bot Fight Mode apagado en la zona y una *Configuration Rule* que apague Email Address Obfuscation y Rocket Loader para el nombre del juego; el día de publicar, el cambio; entre 7 y 14 días después, de ruta a dominio personalizado y fuera el nombre viejo del túnel; registro. No toca la ruta `/datos/*` del Worker de datos | 1-2 | WE04, CI04, AP25, DO02, criterios de H1; DO07 si la `v0.1.0` sale con los datos de uso encendidos | H1 (día de publicar) y las dos semanas siguientes |
 | WE06 [nuevo, usuario U04] | Worker de datos `revientacajas-datos` en `servicios/datos/` (Rust): ruta `/datos/*` en modo cerrado (puesto en el panel y comprobado tras cada despliegue), D1 con jurisdicción UE y migraciones, `POST /datos/v1/lotes` y `/datos/v1/borrar` (hasta 100 sesiones, en dos pasos), límites por sesión, tope diario de filas y sesiones nuevas, interruptor general, Cron de retención, sin registros; la regla del WAF, documentada para que la crees tú | 2-4 | S12, NR16, WE01 | H1 |
-| WE07 [nuevo, usuario U04] | Totales mensuales (Cron) y consultas de H2 (repaso, taller); revisión de cuotas | 1-2 | WE06 | H2 (antes del 24-11-2027) |
+| WE07 [nuevo, usuario U04] | Totales mensuales (Cron) y consultas de H2 (repaso, taller), **hechos**; revisión de cuotas | 1-2 | WE06 | H2 (antes del 24-11-2027) |
 | CI01 | Flujo base: formato y `clippy` solo de los crates nuevos; `cargo build`, `cargo test` y ejemplos del clásico; `git diff` contra `clasico-v0.1.0` con `fetch-depth: 0` (6.11.4) | 1-2 | NR01 | H0 |
 | CI02 | Trabajos de contenido, web y taller en Windows | 2-3 | XT03 | H1a |
 | CI03 | Matriz de Playwright, axe y regresión visual en contenedor. La visual compila Rust dentro del contenedor: si tarda demasiado, el trabajo «Web» le pasa el WASM como artefacto; falta la etiqueta `actualizar-capturas` (7.6.5) [S11] | 2-4 | AP18, S11 | H0-H1 |
 | CI04 | Flujos de publicación web y escritorio, entornos y secretos | 1-2 | WE01, ES04 | H1-H2 |
-| CI05 | Dependabot (con `cooldown` de 7 días), presupuestos, Lighthouse CI, `cargo-deny`; acciones fijadas por SHA, `zizmor`, permisos mínimos, `npm ci --ignore-scripts`, `npm audit signatures` y la comprobación de archivos sensibles con la etiqueta `seguridad-revisada` (6.11.4); la lista de sensibles incluye `deploy/**` y `deploy/cloudflare/wrangler.jsonc` [usuario U05]. Dependabot lleva también una entrada de npm para `deploy/cloudflare`, que tiene su propio `package-lock.json` [S7]. **Hecho tras H0:** Dependabot, las acciones por SHA, `zizmor`, los permisos mínimos y `sensibles`. Falta lo demás, y que `medir-editor.mjs` descuente los trozos que la entrada ya carga [S3] | 1-2 | CI01 | H1 |
+| CI05 | Dependabot (con `cooldown` de 7 días), presupuestos, Lighthouse CI, `cargo-deny`; acciones fijadas por SHA, `zizmor`, permisos mínimos, `npm ci --ignore-scripts`, `npm audit signatures` y la comprobación de archivos sensibles con la etiqueta `seguridad-revisada` (6.11.4); la lista de sensibles incluye `deploy/**` y `deploy/cloudflare/wrangler.jsonc` [usuario U05]. Dependabot lleva también una entrada de npm para `deploy/cloudflare`, que tiene su propio `package-lock.json` [S7]. **Hecho tras H0:** Dependabot, las acciones por SHA, `zizmor`, los permisos mínimos y `sensibles`. También los presupuestos (`cargo xtask presupuesto`, que sustituye a `medir-editor.mjs`). Faltan Lighthouse CI y `cargo-deny` | 1-2 | CI01 | H1 |
 | CI06 | Notas de versión con `git-cliff` | 1 | Ninguna | H1 |
-| CI07 [nuevo, usuario U04] | Trabajo `datos` de la CI (Worker a `wasm32-unknown-unknown`, pruebas con D1 local, Playwright con la opción apagada y encendida, comparación de lo capturado con P38); flujo `datos.yml` de despliegue y migraciones con aprobación, en el entorno `datos`; ampliar la lista de `sensibles` (también `xtask/src/datos*`) | 1-2 | CI04, WE06 | H1 |
+| CI07 [nuevo, usuario U04] | Trabajo `datos` de la CI (Worker a `wasm32-unknown-unknown`, pruebas con D1 local, Playwright con la opción apagada y encendida, comparación de lo capturado con P38); flujo `datos.yml` de despliegue y migraciones con aprobación, en el entorno `datos`; ampliar la lista de `sensibles` (también `xtask/src/datos*`). **Hecho**; la comparación con P38, cuando exista esa pantalla | 1-2 | CI04, WE06 | H1 |
 | QA01 | Plan de pruebas y archivos de referencia (partidas, retos) | 2-3 | Ninguna | H0 |
 | QA02 | Recorridos de extremo a extremo | 8-14 | AP* | H1-H4, continuo |
 | QA03 | Referencias de regresión visual | 3-6 | CI03 | H1-H4, continuo |
@@ -24714,7 +24765,7 @@ revisor distinto del autor deja sus comentarios.
 | Pieza | Esquema | Detalle |
 |---|---|---|
 | Juego nuevo | `0.MENOR.PARCHE` hasta la 1.0; `-pre.N` para versiones internas | MENOR = hito o entrega beta; PARCHE = correcciones |
-| Número único | `escritorio/Cargo.toml` es la fuente | `cargo xtask version X.Y.Z` lo aplica al escritorio, a la app y al *workspace* |
+| Número único | `[workspace.package]` del `Cargo.toml` de la raíz | Los crates lo heredan, el instalador lo toma del crate `escritorio` y la interfaz se lo pregunta al núcleo: no está escrito en ningún otro sitio (lo comprueba una prueba). `cargo xtask version X.Y.Z` lo cambia, junto con `Cargo.lock`, y no deja ir hacia atrás |
 | Juego de terminal | Se queda en `0.1.0` | Etiquetas propias `clasico-vX.Y.Z` (7.8.6) |
 | Escritorio | Etiqueta `vX.Y.Z` | Lanza el flujo de escritorio: instalador y *Release* **en borrador** |
 | Web | Etiqueta `web-vX.Y.Z` | Lanza el flujo web en dos trabajos: compila sin secretos y despliega tras tu aprobación en el entorno `produccion` (6.11.4); desde H1, en el dominio principal [usuario U05] |

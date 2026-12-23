@@ -2992,7 +2992,8 @@ solo con permiso, son **hechos** del juego (qué rueda, si encajó, qué pista, 
 ni su código, ni sus ajustes de accesibilidad. Qué hechos se envían, el Worker y la base de datos,
 la privacidad, la ley y el mantenimiento están en 6.11.6; este apartado recoge lo que se ve y se
 pulsa: la pregunta, el ajuste, P37, P38, P27-11, P28-15 y su accesibilidad. Todo es [propuesta]
-hasta que lo apruebes.
+hasta que lo apruebes. Lo que pasa por dentro ya está programado (`DatosDeUso`, 6.11.6): compartir,
+«Ahora no», apagar, ver, descargar y borrar lo enviado. Faltan las pantallas.
 
 Si la compilación no trae los datos de uso (la bandera apagada de los *forks*, la CI y las
 compilaciones de prueba), no hay pregunta, ni ajuste, ni P38, ni código que envíe nada (6.11.6). Y

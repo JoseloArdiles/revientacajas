@@ -5,6 +5,7 @@ use crate::contenido::{Conocida, Hueco, ModoRespuesta};
 use crate::error::ErrorNucleo;
 use crate::fichas::{mismo_codigo, mismos_codigos};
 
+// rayos-x: inicio rellenar_hueco
 pub(super) fn corregir(
     modo: ModoRespuesta,
     fichas: &[String],
@@ -46,6 +47,7 @@ pub(super) fn corregir(
     });
     Ok(partes.collect::<Vec<_>>().into())
 }
+// rayos-x: fin
 
 /// Un valor que no está en ninguna lista. Si se elegía entre fichas, está mal: las que valen están
 /// todas. Si se escribía, puede que valga, y aquí no hay compilador para probarlo.

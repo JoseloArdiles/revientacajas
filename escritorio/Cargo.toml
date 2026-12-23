@@ -1,6 +1,6 @@
 [package]
 name = "escritorio"
-version = "0.0.1"
+version.workspace = true
 description = "La app de escritorio de Revientacajas (Tauri 2). Carga la misma web que app/."
 edition.workspace = true
 rust-version.workspace = true
@@ -18,7 +18,7 @@ depuracion-remota = []
 # decida al empezar H2, la app de publicación no lo lleva.
 recordatorio = ["dep:tauri-plugin-notification"]
 # Enviar los datos de uso de quien los comparte (plan 6.11.6). Apagada: sin ella no existe ni el
-# comando. Solo la lleva la compilación que se publica.
+# comando. Solo la llevan la compilación que se publica y la de las pruebas de la CI.
 datos-uso = ["dep:datos-uso", "dep:reqwest"]
 
 [build-dependencies]

@@ -117,6 +117,8 @@ pub struct Explicacion {
     pub soluciones: Vec<Solucion>,
     /// Lo que pasa de verdad con el programa del reto.
     pub dictamen: Option<Dictamen>,
+    /// Los avisos del compilador, que van como nota al margen.
+    pub avisos: Vec<ErrorRustc>,
     /// La explicación del Escribano, en Markdown.
     pub explicacion: String,
     /// El guion de su lámina.
@@ -270,6 +272,7 @@ pub fn sin_responder(reto: &Reto, baraja: Baraja) -> Result<Explicacion, ErrorNu
         diferencias: Vec::new(),
         soluciones: soluciones(reto, baraja)?,
         dictamen: reto.dictamen.clone(),
+        avisos: reto.avisos.clone(),
         explicacion: reto.explicacion.clone(),
         guion: reto.guion.clone(),
         porque: None,
@@ -281,6 +284,7 @@ const SIN_CORREGIR: ErrorNucleo = ErrorNucleo::NoDisponible("corregir este tipo 
 
 fn corregir(reto: &Reto, baraja: Baraja, respuesta: &Respuesta) -> Result<Correccion, ErrorNucleo> {
     match (&reto.cuerpo, respuesta) {
+        // rayos-x: inicio opcion_multiple
         // T01
         (
             Cuerpo::OpcionMultiple {
@@ -312,6 +316,8 @@ fn corregir(reto: &Reto, baraja: Baraja, respuesta: &Respuesta) -> Result<Correc
                 ..Correccion::default()
             })
         }
+        // rayos-x: fin
+        // rayos-x: inicio predecir_salida
         // T02
         (
             Cuerpo::PredecirSalida {
@@ -350,6 +356,8 @@ fn corregir(reto: &Reto, baraja: Baraja, respuesta: &Respuesta) -> Result<Correc
                 }),
             )
         }
+        // rayos-x: fin
+        // rayos-x: inicio compila
         // T03
         (Cuerpo::Compila { salidas, .. }, Respuesta::Compila { salida }) => {
             let ofrecidas = ofrecer::barajadas(baraja, salidas);
@@ -393,6 +401,8 @@ fn corregir(reto: &Reto, baraja: Baraja, respuesta: &Respuesta) -> Result<Correc
             }
             Ok(partes.into())
         }
+        // rayos-x: fin
+        // rayos-x: inicio rellenar_hueco
         // T04
         (
             Cuerpo::Hueco {
@@ -403,6 +413,8 @@ fn corregir(reto: &Reto, baraja: Baraja, respuesta: &Respuesta) -> Result<Correc
             },
             Respuesta::Huecos { valores },
         ) => hueco::corregir(*modo, fichas, huecos, combinaciones, valores),
+        // rayos-x: fin
+        // rayos-x: inicio ordenar_lineas
         // T05
         (
             Cuerpo::Ordenar {
@@ -415,6 +427,8 @@ fn corregir(reto: &Reto, baraja: Baraja, respuesta: &Respuesta) -> Result<Correc
             sin_repetir(lineas)?;
             ordenar::Lineas::de(reto, fijas, libres).corregir(baraja, trampas, lineas)
         }
+        // rayos-x: fin
+        // rayos-x: inicio elegir_tipo
         // T07
         (
             Cuerpo::ElegirTipo {
@@ -440,6 +454,8 @@ fn corregir(reto: &Reto, baraja: Baraja, respuesta: &Respuesta) -> Result<Correc
             });
             Ok(partes.collect::<Vec<_>>().into())
         }
+        // rayos-x: fin
+        // rayos-x: inicio leer_ficha
         // T11
         (Cuerpo::LeerFicha { preguntas, .. }, Respuesta::Preguntas { por_pregunta }) => {
             misma_cantidad(preguntas.len(), por_pregunta.len(), "preguntas")?;
@@ -450,6 +466,8 @@ fn corregir(reto: &Reto, baraja: Baraja, respuesta: &Respuesta) -> Result<Correc
                 .collect();
             Ok(partes?.into())
         }
+        // rayos-x: fin
+        // rayos-x: inicio senalar
         // T12
         (Cuerpo::Senalar { lineas: buenas, .. }, Respuesta::Lineas { lineas }) => {
             sin_repetir(lineas)?;
@@ -473,6 +491,8 @@ fn corregir(reto: &Reto, baraja: Baraja, respuesta: &Respuesta) -> Result<Correc
                 ..Correccion::default()
             })
         }
+        // rayos-x: fin
+        // rayos-x: inicio arreglar_error
         // T06
         (
             Cuerpo::Arreglar {
@@ -504,6 +524,8 @@ fn corregir(reto: &Reto, baraja: Baraja, respuesta: &Respuesta) -> Result<Correc
             },
             Respuesta::Programa { texto },
         ) => taller::programa_arreglado(reto, prohibido, arreglos, texto),
+        // rayos-x: fin
+        // rayos-x: inicio encontrar_bug
         // T08
         (
             Cuerpo::EncontrarBug {
@@ -514,6 +536,8 @@ fn corregir(reto: &Reto, baraja: Baraja, respuesta: &Respuesta) -> Result<Correc
             },
             Respuesta::Bug { linea, arreglo },
         ) => arreglos::bug(reto, *modo, lineas, arreglos, *linea, arreglo),
+        // rayos-x: fin
+        // rayos-x: inicio completar_match
         // T09
         (
             Cuerpo::CompletarMatch {
@@ -524,6 +548,8 @@ fn corregir(reto: &Reto, baraja: Baraja, respuesta: &Respuesta) -> Result<Correc
             },
             Respuesta::Brazos { patrones },
         ) => brazos::corregir(*modo, paleta, fichas, combinaciones, patrones),
+        // rayos-x: fin
+        // rayos-x: inicio traza
         // T10
         (
             Cuerpo::Traza {
@@ -533,6 +559,8 @@ fn corregir(reto: &Reto, baraja: Baraja, respuesta: &Respuesta) -> Result<Correc
             },
             Respuesta::Casillas { valores },
         ) => traza::corregir(columnas.len(), *vocabulario, filas, valores),
+        // rayos-x: fin
+        // rayos-x: inicio escribir_codigo
         // T13, solo «con red»
         (
             Cuerpo::Escribir {
@@ -544,6 +572,7 @@ fn corregir(reto: &Reto, baraja: Baraja, respuesta: &Respuesta) -> Result<Correc
             },
             Respuesta::Programa { texto },
         ) => programa::corregir(plantilla.as_deref(), aceptados, nombres, texto),
+        // rayos-x: fin
         (cuerpo, _) if !cuerpo.se_corrige() => Err(SIN_CORREGIR),
         _ => Err(no_encaja("se esperaba otra clase de respuesta")),
     }
@@ -735,6 +764,7 @@ fn errores(reto: &Reto) -> Result<Option<&[ErrorRustc]>, ErrorNucleo> {
     }
 }
 
+// rayos-x: inicio predecir_salida, compila
 fn corregir_salida(real: &Salida, elegida: &Conocida<Salida>) -> Result<Correccion, ErrorNucleo> {
     Ok(Correccion {
         partes: vec![Parte::de(elegida)],
@@ -745,6 +775,7 @@ fn corregir_salida(real: &Salida, elegida: &Conocida<Salida>) -> Result<Correcci
         ..Correccion::default()
     })
 }
+// rayos-x: fin
 
 /// Cuando el texto está bien y solo se falla en si el programa se detiene con un error, comparar las
 /// líneas no lo explica: hay que decirlo.

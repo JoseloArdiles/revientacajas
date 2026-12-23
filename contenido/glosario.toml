@@ -1,0 +1,15 @@
+#:schema esquema/glosario.schema.json
+# El glosario: lo que se lee al pulsar un [[término]] en cualquier texto del juego (plan maestro
+# 6.6.5). Serán unos 120; se añaden con el distrito que los explica.
+#
+# En un texto se escribe `[[mover]]` o, para que la frase suene bien, `[[mover|entregar la llave]]`.
+# `cargo xtask contenido` avisa si se cita uno que no está aquí o si se cita antes de explicarlo.
+
+[[termino]]
+id = "mover"
+termino = "mover"
+original = "move"
+metafora = "entregar la llave"
+definicion = "Pasar la propiedad de un valor a otra variable."
+libro = "4.1"
+distrito = "05-el-puerto"

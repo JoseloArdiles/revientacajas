@@ -1,7 +1,12 @@
-// Guardar y abrir archivos en la web. En el escritorio lo hacen los diálogos de Windows.
+// Guardar y abrir archivos.
+import { esEscritorio, llamar } from './plataforma.ts';
 
-/** Descarga un texto con ese nombre. */
-export function descargar(nombre: string, texto: string): void {
+/** Guarda un texto con ese nombre: en la web, una descarga; en el escritorio se pregunta dónde. */
+export async function descargar(nombre: string, texto: string): Promise<void> {
+	if (esEscritorio()) {
+		await llamar('guardar_archivo', { nombre, texto });
+		return;
+	}
 	const url = URL.createObjectURL(new Blob([texto], { type: 'application/json' }));
 	const enlace = document.createElement('a');
 	enlace.href = url;

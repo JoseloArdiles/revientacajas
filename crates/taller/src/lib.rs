@@ -28,6 +28,7 @@
 //! - [`etapas`]: las 14 etapas de `examples/` y sus encargos.
 //! - [`proyecto`]: medir el proyecto final para su rúbrica.
 //! - [`turnos`]: una sola compilación a la vez, y poder pararla.
+//! - [`escribano`]: los mensajes de `rustc`, traducidos parte por parte.
 
 pub mod arnes;
 pub mod azar;
@@ -37,6 +38,7 @@ pub mod contenido;
 pub mod correr;
 pub mod ejecutar;
 mod entrada;
+pub mod escribano;
 pub mod estado;
 pub mod etapas;
 pub mod firmas;
@@ -52,6 +54,7 @@ pub mod turnos;
 pub use compilar::{Archivo, Fallo, Opciones};
 pub use contenido::ContenidoTaller;
 pub use ejecutar::{Capacidades, Ejecucion, FinPrograma};
+pub use escribano::Escribano;
 pub use estado::{EstadoTaller, Rustc, buscar_rustc};
 pub use informe::{Diagnostico, InformeTaller, Prueba, ResultadoPrueba};
 

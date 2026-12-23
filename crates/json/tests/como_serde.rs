@@ -233,6 +233,19 @@ proptest! {
 }
 
 #[test]
+fn los_enteros_llegan_hasta_donde_caben() {
+    for (texto, cabe) in [
+        ("18446744073709551615", true),
+        ("18446744073709551616", false),
+        ("-9223372036854775808", true),
+        ("-9223372036854775809", false),
+    ] {
+        let valor = analizar(texto).unwrap();
+        assert_eq!(matches!(valor, Valor::Entero { .. }), cabe, "{texto}");
+    }
+}
+
+#[test]
 fn la_etiqueta_puede_ir_en_cualquier_sitio() {
     let con_campos = Etiquetado::ConCampos {
         a: 1,

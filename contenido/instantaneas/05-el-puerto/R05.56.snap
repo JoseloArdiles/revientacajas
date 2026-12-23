@@ -35,7 +35,28 @@ input_file: contenido/distritos/05-el-puerto/retos/R05.56-dos-duenas.toml
           "mensaje": "borrow of moved value: `original`",
           "linea": 4,
           "columna": 16,
-          "texto": "error[E0382]: borrow of moved value: `original`\n --> src/main.rs:4:16\n  |\n2 |     let original = String::from(\"plano del muelle\");\n  |         -------- move occurs because `original` has type `String`, which does not implement the `Copy` trait\n3 |     let gemela = original;\n  |                  -------- value moved here\n4 |     println!(\"{original}\");\n  |                ^^^^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let gemela = original.clone();\n  |                          ++++++++"
+          "texto": "error[E0382]: borrow of moved value: `original`\n --> src/main.rs:4:16\n  |\n2 |     let original = String::from(\"plano del muelle\");\n  |         -------- move occurs because `original` has type `String`, which does not implement the `Copy` trait\n3 |     let gemela = original;\n  |                  -------- value moved here\n4 |     println!(\"{original}\");\n  |                ^^^^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let gemela = original.clone();\n  |                          ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `original` has type `String`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
         }
       ]
     },
@@ -49,7 +70,14 @@ input_file: contenido/distritos/05-el-puerto/retos/R05.56-dos-duenas.toml
           "mensaje": "no method named `copy` found for struct `String` in the current scope",
           "linea": 3,
           "columna": 27,
-          "texto": "error[E0599]: no method named `copy` found for struct `String` in the current scope\n --> src/main.rs:3:27\n  |\n3 |     let gemela = original.copy();\n  |                           ^^^^ method not found in `String`"
+          "texto": "error[E0599]: no method named `copy` found for struct `String` in the current scope\n --> src/main.rs:3:27\n  |\n3 |     let gemela = original.copy();\n  |                           ^^^^ method not found in `String`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "method not found in `String`",
+              "linea": 3
+            }
+          ]
         }
       ]
     }

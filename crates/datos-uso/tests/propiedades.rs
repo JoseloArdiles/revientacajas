@@ -26,9 +26,12 @@ const MARCA: &str = "ZZ marca única";
 
 // Las expresiones del plan (6.6.2 y catálogo de hechos de 6.11.6).
 const RE_SESION: &str = "^[0-9a-f]{32}$";
-const RE_RETO: &str = r"^R[0-9]{2}\.[0-9]{1,3}[a-z]?$";
+const RE_RETO: &str = r"^(R[0-9]{2}\.[0-9]{1,3}[a-z]?|PL[0-9]{2}\.[0-9]{1,3}[a-z]?~[0-9]{1,3})$";
+const RE_RETO_TALLER: &str = r"^(J[0-9]{2}m?|R[0-9]{2}\.[0-9]{1,3}[a-z]?)$";
+const RE_GUION: &str = "^G[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$";
+const RE_CATALOGO: &str = "^[a-z0-9]+(_[a-z0-9]+)*$";
+const RE_CODIGO: &str = "^(E[0-9]{4}|unused_mut|unused_variables)$";
 const RE_CAJA: &str = r"^(J[0-9]{2}m?|([0-9]{2}-[a-z0-9-]+|banco-central)/[a-z0-9]+(-[a-z0-9]+)*)$";
-const RE_LAMINA: &str = r"^L[0-9]{2}$";
 const RE_PANTALLA: &str = r"^P[0-9]{2}$";
 const RE_ERROR: &str = r"^P28-[0-9]{1,2}$";
 const RE_MALENTENDIDO: &str = "^[a-z0-9]+(-[a-z0-9]+)*$";
@@ -40,6 +43,8 @@ const RE_CONTENIDO: &str =
 /// longitud máxima). Para comprobar se usan las de arriba, sin acotar.
 const GEN_CAJA: &str =
     r"^(J[0-9]{2}m?|([0-9]{2}-[a-z0-9-]{1,16}|banco-central)/[a-z0-9]{1,8}(-[a-z0-9]{1,8}){0,3})$";
+const GEN_GUION: &str = "^G[0-9]{2}-[a-z0-9]{1,8}(-[a-z0-9]{1,8}){0,4}$";
+const GEN_CATALOGO: &str = "^[a-z0-9]{1,8}(_[a-z0-9]{1,8}){0,4}$";
 const GEN_MALENTENDIDO: &str = "^[a-z0-9]{1,8}(-[a-z0-9]{1,8}){0,4}$";
 
 fn generar(expresion: &str, maximo: usize) -> impl Strategy<Value = String> {
@@ -68,8 +73,135 @@ fn redondeado<const PASO: u32, const TOPE: u32>() -> impl Strategy<Value = Redon
     (0..=TOPE / PASO).prop_map(|k| Redondeado::try_from(k * PASO).unwrap())
 }
 
-fn caja() -> impl Strategy<Value = IdCaja> {
-    id(GEN_CAJA, IdCaja::MAXIMO, IdCaja::nuevo)
+fn caja() -> impl Strategy<Value = Option<IdCaja>> {
+    proptest::option::of(id(GEN_CAJA, IdCaja::MAXIMO, IdCaja::nuevo))
+}
+
+/// Dos números, el primero menor o igual que el segundo.
+fn parte_de<const MAX: u16>() -> impl Strategy<Value = (Acotado<0, MAX>, Acotado<0, MAX>)> {
+    (acotado(), acotado()).prop_map(|(a, b)| (a.min(b), a.max(b)))
+}
+
+/// Los hechos que se añadieron después de S12: H02, H06, H08 y H10 a H15.
+fn otros() -> impl Strategy<Value = Hecho> {
+    let plan = (
+        (de(Parada::TODOS), parte_de(), parte_de()),
+        (acotado(), any::<bool>(), redondeado()),
+    )
+        .prop_map(
+            |((parada, pantallas, micro), (final_, saltado, tiempo_s))| {
+                Hecho::PlanDelJefe(PlanVisto {
+                    parada,
+                    pantallas_vistas: pantallas.0,
+                    pantallas_total: pantallas.1,
+                    micro_acertadas: micro.0,
+                    micro_total: micro.1,
+                    sin_chuleta_acertadas: final_,
+                    saltado,
+                    tiempo_s,
+                })
+            },
+        );
+    let lamina = (
+        id(GEN_GUION, IdGuion::MAXIMO, IdGuion::nuevo),
+        de(OrigenLamina::TODOS),
+        parte_de(),
+        any::<bool>(),
+        redondeado(),
+    )
+        .prop_map(|(guion, origen, pasos, hasta_el_final, tiempo_s)| {
+            Hecho::Lamina(LaminaVista {
+                guion,
+                origen,
+                pasos_vistos: pasos.0,
+                pasos_total: pasos.1,
+                hasta_el_final,
+                tiempo_s,
+            })
+        });
+    let ayuda = (de(ClaseAyuda::TODOS), any::<bool>())
+        .prop_map(|(clase, aceptada)| Hecho::Ayuda(Ayuda { clase, aceptada }));
+    let distrito = (
+        de(Parada::TODOS),
+        any::<bool>(),
+        any::<bool>(),
+        de(Antiguedad::TODOS),
+    )
+        .prop_map(|(parada, pestillo_dorado, blindada, antiguedad)| {
+            Hecho::DistritoTermina(DistritoTermina {
+                parada,
+                pestillo_dorado,
+                blindada,
+                antiguedad,
+            })
+        });
+    let compra = (
+        id(GEN_CATALOGO, IdCosmetico::MAXIMO, IdCosmetico::nuevo),
+        acotado(),
+        de(MinutosPartida::TODOS),
+        de(TramoMonedas::TODOS),
+    )
+        .prop_map(|(cosmetico, precio, minutos_partida, monedas_tras)| {
+            Hecho::Compra(Compra {
+                cosmetico,
+                precio,
+                minutos_partida,
+                monedas_tras,
+            })
+        });
+    let insignia = (
+        id(GEN_CATALOGO, IdLogro::MAXIMO, IdLogro::nuevo),
+        de(Antiguedad::TODOS),
+    )
+        .prop_map(|(logro, antiguedad)| Hecho::Insignia(InsigniaConseguida { logro, antiguedad }));
+    let ajuste = prop_oneof![
+        de(Dificultad::TODOS).prop_map(AjusteDeJuego::Dificultad),
+        any::<bool>().prop_map(AjusteDeJuego::AjusteAutomatico),
+        de(OfrecerPista::TODOS).prop_map(AjusteDeJuego::OfrecerPista),
+        de(Porques::TODOS).prop_map(AjusteDeJuego::Porques),
+        any::<bool>().prop_map(AjusteDeJuego::PreguntarSeguridad),
+        any::<bool>().prop_map(AjusteDeJuego::Intercalado),
+        acotado().prop_map(AjusteDeJuego::LimiteRepaso),
+        any::<bool>().prop_map(AjusteDeJuego::RepasoNuevas),
+        any::<bool>().prop_map(AjusteDeJuego::Contrarreloj),
+    ]
+    .prop_map(Hecho::AjusteDeJuego);
+    let repaso = (de(FaseRepaso::TODOS), acotado(), parte_de(), redondeado()).prop_map(
+        |(fase, llaves, (aciertos, ruedas), tiempo_s)| {
+            Hecho::Repaso(Repaso {
+                fase,
+                llaves,
+                ruedas,
+                aciertos,
+                tiempo_s,
+            })
+        },
+    );
+    let codigo = id(RE_CODIGO, CodigoError::MAXIMO, CodigoError::nuevo);
+    let taller = (
+        id(RE_RETO_TALLER, IdRetoTaller::MAXIMO, IdRetoTaller::nuevo),
+        acotado(),
+        proptest::collection::vec(codigo, 0..=10),
+        parte_de(),
+        de(ResultadoTaller::TODOS),
+        redondeado(),
+    )
+        .prop_map(
+            |(reto, compilaciones, errores, pruebas, resultado, tiempo_s)| {
+                Hecho::Taller(Taller {
+                    reto,
+                    compilaciones,
+                    errores: errores.try_into().unwrap(),
+                    pruebas_pasan: pruebas.0,
+                    pruebas_total: pruebas.1,
+                    resultado,
+                    tiempo_s,
+                })
+            },
+        );
+    prop_oneof![
+        plan, lamina, ayuda, distrito, compra, insignia, ajuste, repaso, taller
+    ]
 }
 
 fn inicio() -> impl Strategy<Value = Inicio> {
@@ -198,19 +330,19 @@ fn hecho(n: u32) -> impl Strategy<Value = Hecho> {
         1..n.max(2),
         proptest::option::of(de(Ficha::TODOS)),
         redondeado::<5, 600>(),
-        proptest::option::of(id(RE_LAMINA, IdLamina::MAXIMO, IdLamina::nuevo)),
+        proptest::option::of(id(GEN_GUION, IdGuion::MAXIMO, IdGuion::nuevo)),
         acotado::<0, 50>(),
         acotado::<0, 50>(),
         any::<bool>(),
         any::<bool>(),
     )
         .prop_map(
-            |(rueda, ficha, ficha_s, lamina, a, b, mensaje_original, inspectora)| {
+            |(rueda, ficha, ficha_s, guion, a, b, mensaje_original, inspectora)| {
                 Hecho::Explicacion(Explicacion {
                     rueda,
                     ficha,
                     ficha_s,
-                    lamina,
+                    guion,
                     pasos_vistos: a.min(b),
                     pasos_total: a.max(b),
                     mensaje_original,
@@ -257,13 +389,14 @@ fn hecho(n: u32) -> impl Strategy<Value = Hecho> {
     let base = prop_oneof![
         3 => rueda().prop_map(Hecho::Rueda),
         1 => inicio().prop_map(Hecho::Inicio),
-        1 => (caja(), de(Aspecto::TODOS), de(Contexto::TODOS), any::<bool>())
+        1 => (caja(), proptest::option::of(de(Aspecto::TODOS)), de(Contexto::TODOS), any::<bool>())
             .prop_map(|(caja, aspecto, contexto, repetida)| Hecho::CajaEmpieza(CajaEmpieza { caja, aspecto, contexto, repetida })),
         1 => (caja(), acotado::<1, 3>(), any::<bool>(), any::<bool>())
             .prop_map(|(caja, piloto, general, silenciador)| Hecho::Alarma(Alarma { caja, piloto, general, silenciador })),
         1 => caja_termina,
         1 => (id(RE_ERROR, IdErrorSistema::MAXIMO, IdErrorSistema::nuevo), id(RE_PANTALLA, IdPantalla::MAXIMO, IdPantalla::nuevo))
             .prop_map(|(error, pantalla)| Hecho::Error(ErrorSistema { error, pantalla })),
+        5 => otros(),
         1 => redondeado::<250, 30_000>().prop_map(|primera_pantalla_ms| Hecho::Arranque(Arranque { primera_pantalla_ms })),
     ];
     if n > 1 {
@@ -330,8 +463,7 @@ fn forma_de(clave: &str) -> Option<&'static Regex> {
             let valores: Vec<String> = todos.iter().map(|v| regex::escape(texto(*v))).collect();
             format!("^({})$", valores.join("|"))
         }
-        let tipos = "^(inicio|caja_empieza|rueda|explicacion|alarma|caja_termina|error|arranque)$"
-            .to_owned();
+        let tipos = format!("^({})$", Hecho::NOMBRES.join("|"));
         vec![
             ("sesion", RE_SESION.to_owned()),
             ("juego", RE_VERSION.to_owned()),
@@ -341,9 +473,39 @@ fn forma_de(clave: &str) -> Option<&'static Regex> {
                 cerrada(Plataforma::TODOS, Plataforma::como_str),
             ),
             ("tipo", tipos),
-            ("reto", RE_RETO.to_owned()),
+            ("reto", format!("{RE_RETO}|{RE_RETO_TALLER}")),
+            ("guion", RE_GUION.to_owned()),
+            ("logro", RE_CATALOGO.to_owned()),
+            ("cosmetico", RE_CATALOGO.to_owned()),
+            ("errores", RE_CODIGO.to_owned()),
+            ("parada", cerrada(Parada::TODOS, Parada::como_str)),
+            ("origen", cerrada(OrigenLamina::TODOS, OrigenLamina::como_str)),
+            ("clase", cerrada(ClaseAyuda::TODOS, ClaseAyuda::como_str)),
+            ("fase", cerrada(FaseRepaso::TODOS, FaseRepaso::como_str)),
+            (
+                "minutos_partida",
+                cerrada(MinutosPartida::TODOS, MinutosPartida::como_str),
+            ),
+            (
+                "monedas_tras",
+                cerrada(TramoMonedas::TODOS, TramoMonedas::como_str),
+            ),
+            (
+                "clave",
+                "^(dificultad|ajuste_automatico|ofrecer_pista|porques|preguntar_seguridad|intercalado\
+                 |limite_repaso|repaso_nuevas|contrarreloj)$"
+                    .replace(char::is_whitespace, ""),
+            ),
+            (
+                "valor",
+                [
+                    cerrada(Dificultad::TODOS, Dificultad::como_str),
+                    cerrada(OfrecerPista::TODOS, OfrecerPista::como_str),
+                    cerrada(Porques::TODOS, Porques::como_str),
+                ]
+                .join("|"),
+            ),
             ("caja", RE_CAJA.to_owned()),
-            ("lamina", RE_LAMINA.to_owned()),
             (
                 "pantalla",
                 format!(
@@ -380,7 +542,11 @@ fn forma_de(clave: &str) -> Option<&'static Regex> {
             ("visto_hace", cerrada(VistoHace::TODOS, VistoHace::como_str)),
             (
                 "resultado",
-                cerrada(ResultadoRueda::TODOS, ResultadoRueda::como_str),
+                format!(
+                    "{}|{}",
+                    cerrada(ResultadoRueda::TODOS, ResultadoRueda::como_str),
+                    cerrada(ResultadoTaller::TODOS, ResultadoTaller::como_str)
+                ),
             ),
             (
                 "porque",
@@ -431,28 +597,40 @@ fn claves(valor: &Value, todas: &mut BTreeSet<String>) {
     }
 }
 
-proptest! {
-    #![proptest_config(ProptestConfig { cases: CASOS, failure_persistence: None, ..ProptestConfig::default() })]
-
-    /// Un lote válido pasa `validar` (salvo que pase de 48 KiB), vuelve igual de su JSON y ninguna
-    /// de sus cadenas queda fuera de su forma.
-    #[test]
-    fn ningun_hecho_lleva_texto_libre(lote in lote()) {
-        let json = serde_json::to_vec(&lote).unwrap();
-        match lote.validar() {
-            Ok(()) => prop_assert_eq!(Lote::desde_json(&json).unwrap(), lote.clone()),
-            Err(ErrorLote::DemasiadoGrande { bytes }) => {
-                prop_assert!(bytes > MAX_BYTES);
-                prop_assert_eq!(Lote::desde_json(&json).unwrap_err(), ErrorLote::DemasiadoGrande { bytes });
-            }
-            Err(e) => prop_assert!(false, "un lote válido rechazado: {e}"),
+/// Un lote válido pasa `validar` (salvo que pase de 48 KiB), vuelve igual de su JSON y ninguna de sus
+/// cadenas queda fuera de su forma.
+fn sin_texto_libre(lote: Lote) -> Result<(), TestCaseError> {
+    let json = serde_json::to_vec(&lote).unwrap();
+    match lote.validar() {
+        Ok(()) => prop_assert_eq!(Lote::desde_json(&json).unwrap(), lote.clone()),
+        Err(ErrorLote::DemasiadoGrande { bytes }) => {
+            prop_assert!(bytes > MAX_BYTES);
+            prop_assert_eq!(
+                Lote::desde_json(&json).unwrap_err(),
+                ErrorLote::DemasiadoGrande { bytes }
+            );
         }
-        let valor: Value = serde_json::from_slice(&json).unwrap();
-        let mut fuera = Vec::new();
-        cadenas_fuera_de_forma(&valor, "", &mut fuera);
-        prop_assert!(fuera.is_empty(), "cadenas fuera de su forma: {fuera:?}");
+        Err(e) => prop_assert!(false, "un lote válido rechazado: {e}"),
     }
+    let valor: Value = serde_json::from_slice(&json).unwrap();
+    let mut fuera = Vec::new();
+    cadenas_fuera_de_forma(&valor, "", &mut fuera);
+    prop_assert!(fuera.is_empty(), "cadenas fuera de su forma: {fuera:?}");
+    Ok(())
+}
 
+// Los 10 000 lotes, en cuatro partes que corren a la vez: cada una empieza en otro sitio del azar.
+proptest! {
+    #![proptest_config(ProptestConfig { cases: CASOS / 4, failure_persistence: None, ..ProptestConfig::default() })]
+
+    #[test]
+    fn ningun_hecho_lleva_texto_libre_1(lote in lote()) { sin_texto_libre(lote)?; }
+    #[test]
+    fn ningun_hecho_lleva_texto_libre_2(lote in lote()) { sin_texto_libre(lote)?; }
+    #[test]
+    fn ningun_hecho_lleva_texto_libre_3(lote in lote()) { sin_texto_libre(lote)?; }
+    #[test]
+    fn ningun_hecho_lleva_texto_libre_4(lote in lote()) { sin_texto_libre(lote)?; }
 }
 
 proptest! {

@@ -3,6 +3,7 @@
 // se prueban en Rust.
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { comoEstaHecho, enGitHub } from '../../src/lib/nucleo/como-esta-hecho.ts';
 import {
 	initSync,
 	Motor,
@@ -215,6 +216,16 @@ test('las insignias y los cosméticos llegan aparte, y cada pantalla pide lo suy
 		600
 	);
 	expect(motor.vista().ajustes).toEqual({ ...ajustes, limite_repaso: 5 });
+});
+
+test('se ve el código de verdad que corrige cada tipo de reto, con su enlace', async () => {
+	const [puerta, brazos] = await comoEstaHecho('completar_match');
+	expect(puerta!.codigo).toContain('Cuerpo::CompletarMatch');
+	const archivo = readFileSync(new URL(`../../../${brazos!.archivo}`, import.meta.url), 'utf8');
+	const lineas = archivo.split(/\r?\n/).slice(brazos!.desde - 1, brazos!.hasta);
+	expect(brazos!.codigo).toBe(lineas.join('\n'));
+	expect(enGitHub(brazos!, '0.2.0')).toMatch(/\/blob\/v0\.2\.0\/crates\/.+\/brazos\.rs#L\d+-L\d+$/);
+	expect(enGitHub(brazos!, '0.0.1')).toContain('/blob/main/');
 });
 
 test('un contenido estropeado o de otra versión se dice en español', () => {

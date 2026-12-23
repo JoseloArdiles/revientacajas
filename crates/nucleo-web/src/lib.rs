@@ -12,10 +12,11 @@
 //! Lo que se pinta en todas partes viene en `vista()`. Las pantallas grandes tienen la suya y se pide
 //! al abrirlas: `llavero()`, `expediente()`, `estuche()` y `trastienda()`.
 
-use nucleo::evaluar::para_el_taller;
-use nucleo::{Accion, CajaId, Cargada, Catalogo, Partida, Resultado, VistaPartida};
+use nucleo::contenido::{FichaError, PlanDelJefe, Termino};
+use nucleo::evaluar::{Explicacion, evaluar, para_el_taller};
+use nucleo::{Accion, Baraja, CajaId, Cargada, Catalogo, Partida, Resultado, VistaPartida};
 use nucleo::{ParaElTaller, PartidaImportada, Respuesta, ResumenPartida, RetoId};
-use nucleo::{VistaExpediente, VistaInsignia, VistaLlave, VistaTrastienda};
+use nucleo::{VistaExpediente, VistaInsignia, VistaLlave, VistaReto, VistaTrastienda};
 use serde::Serialize;
 use tsify::{Ts, Tsify};
 use wasm_bindgen::prelude::*;
@@ -27,6 +28,10 @@ pub struct VistaLlavero(Vec<VistaLlave>);
 /// Las insignias, para el estuche (P18).
 #[derive(Serialize, Tsify)]
 pub struct VistaEstuche(Vec<VistaInsignia>);
+
+/// Los términos, para el glosario del Cuaderno (P20) y las etiquetas de equipaje.
+#[derive(Serialize, Tsify)]
+pub struct VistaGlosario(Vec<Termino>);
 
 /// El motor del juego tal como lo ve JavaScript: la partida y el contenido con el que se juega.
 #[wasm_bindgen]
@@ -152,6 +157,47 @@ impl Motor {
         let reto = self.catalogo.reto(&RetoId(reto));
         let programa = reto.and_then(|reto| para_el_taller(reto, &respuesta));
         Ok(programa.map(|p| p.into_ts()).transpose()?)
+    }
+
+    /// Qué significa un código de error (`"E0382"`) y cómo se arregla: la ficha del Escribano. `undefined`
+    /// si no sale en ningún distrito cargado.
+    pub fn ficha_de_error(&self, codigo: &str) -> Result<Option<Ts<FichaError>>, JsError> {
+        let ficha = self.catalogo.ficha_de_error(codigo).cloned();
+        Ok(ficha.map(|f| f.into_ts()).transpose()?)
+    }
+
+    /// El plan del Jefe de un distrito (`"05-el-puerto"`), por páginas. `undefined` si no está cargado o
+    /// no tiene.
+    pub fn plan_del_jefe(&self, distrito: &str) -> Result<Option<Ts<PlanDelJefe>>, JsError> {
+        let plan = self.catalogo.plan_del_jefe(distrito).cloned();
+        Ok(plan.map(|p| p.into_ts()).transpose()?)
+    }
+
+    /// Una pregunta de las del plan del Jefe, fuera de una caja. `semilla` baraja las opciones: hay que dar
+    /// la misma al corregirla.
+    pub fn pregunta(&self, reto: String, semilla: u64) -> Result<Option<Ts<VistaReto>>, JsError> {
+        let reto = self.catalogo.reto(&RetoId(reto));
+        let vista = reto.map(|r| VistaReto::de(r, Baraja(semilla)));
+        Ok(vista.map(|v| v.into_ts()).transpose()?)
+    }
+
+    /// Corrige una de esas preguntas. No toca la partida: ni da botín ni cuenta para el repaso.
+    pub fn corregir_pregunta(
+        &self,
+        reto: String,
+        semilla: u64,
+        respuesta: Ts<Respuesta>,
+    ) -> Result<Ts<Explicacion>, JsError> {
+        let respuesta: Respuesta = json::leer(&en_texto(&respuesta.into())?)?;
+        let Some(reto) = self.catalogo.reto(&RetoId(reto)) else {
+            return Err(JsError::new("esa pregunta no está cargada"));
+        };
+        Ok(evaluar(reto, Baraja(semilla), &respuesta)?.into_ts()?)
+    }
+
+    /// Los términos del glosario. Vacío hasta que se carga la colección.
+    pub fn glosario(&self) -> Result<Ts<VistaGlosario>, JsError> {
+        Ok(VistaGlosario(self.catalogo.coleccion().glosario.clone()).into_ts()?)
     }
 
     /// Lo que la interfaz pinta, sin soluciones.
