@@ -222,17 +222,17 @@ jobs:
       - name: Compilar la app tal como se publica (sin features)
         run: |
           app\node_modules\.bin\tauri build --no-bundle -c escritorio\tauri.sin-web.conf.json
-          Copy-Item target\release\escritorio.exe target\release\escritorio-publicacion.exe
+          Copy-Item target\release\Revientacajas.exe target\release\escritorio-publicacion.exe
       - name: Pruebas unitarias del escritorio (navegación permitida y puerto de depuración)
         # Con las mismas features que `tauri build` (custom-protocol), para reutilizar lo compilado.
-        run: cargo test --release --locked -p escritorio --features tauri/custom-protocol,depuracion-remota,recordatorio,datos-uso
-      - name: Compilar la app de las pruebas (puerto de depuración, recordatorio de U17 y datos de uso)
-        run: app\node_modules\.bin\tauri build --no-bundle --features depuracion-remota,recordatorio,datos-uso -c escritorio\tauri.sin-web.conf.json
+        run: cargo test --release --locked -p escritorio --features tauri/custom-protocol,depuracion-remota,recordatorio,datos-uso,actualizaciones
+      - name: Compilar la app de las pruebas (puerto de depuración, recordatorio de U17, datos de uso y actualizaciones)
+        run: app\node_modules\.bin\tauri build --no-bundle --features depuracion-remota,recordatorio,datos-uso,actualizaciones -c escritorio\tauri.sin-web.conf.json
       - name: La compilación de publicación NO abre el puerto de depuración
         run: node scripts/comprobar-puerto-publicacion.mjs ..\target\release\escritorio-publicacion.exe
         working-directory: app
       - name: "Control: la de las pruebas sí lo abre (la comprobación anterior no es ciega)"
-        run: node scripts/comprobar-puerto-publicacion.mjs ..\target\release\escritorio.exe --debe-abrir
+        run: node scripts/comprobar-puerto-publicacion.mjs ..\target\release\Revientacajas.exe --debe-abrir
         working-directory: app
       - name: Pruebas de humo, 5 veces seguidas y sin reintentos
         run: npm run e2e:escritorio -- --repeat-each=5

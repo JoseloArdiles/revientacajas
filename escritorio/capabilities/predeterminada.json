@@ -44,6 +44,8 @@
     "allow-datos-uso-enviar",
     "allow-datos-uso-borrar",
     "allow-probar-recordatorio",
+    "allow-buscar-actualizacion",
+    "allow-instalar-al-cerrar",
     {
       "identifier": "opener:allow-open-url",
       "allow": [

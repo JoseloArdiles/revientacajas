@@ -13,7 +13,7 @@ const enCamello = (nombre: string) => nombre.replace(/_(\w)/g, (_, letra) => let
 
 /** Los comandos de Rust, con los argumentos que manda la interfaz. */
 function comandosDeRust(): Map<string, string[]> {
-	const archivos = ['comandos_taller', 'comandos_partidas', 'datos_uso', 'main'];
+	const archivos = ['comandos_taller', 'comandos_partidas', 'datos_uso', 'actualizaciones', 'main'];
 	const codigo = archivos.map((a) => leer(`escritorio/src/${a}.rs`)).join('\n');
 	const comandos = codigo.matchAll(
 		/#\[tauri::command\]\s*(?:pub )?(?:async )?fn (\w+)\(([^)]*)\)/g
@@ -34,7 +34,7 @@ function comandosDeRust(): Map<string, string[]> {
 
 test('cada comando que pide la interfaz existe en Rust, con los mismos argumentos', () => {
 	const deRust = comandosDeRust();
-	const web = ['taller.ts', 'plataforma.ts', 'partidas/escritorio.ts'];
+	const web = ['taller.ts', 'plataforma.ts', 'partidas/escritorio.ts', 'actualizaciones.ts'];
 	const codigo = web.map((a) => leer(`app/src/lib/${a}`)).join('\n');
 	const pedidos = [...codigo.matchAll(/llamar(?:<[^(]*>)?\(\s*'(\w+)'(?:,\s*\{([^}]*)\})?/g)];
 	expect(pedidos.length).toBeGreaterThan(30);

@@ -4,12 +4,11 @@
 //
 // Cómo compilar y lanzar: mira `playwright.escritorio.config.ts`.
 
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import type { Page, Route } from '@playwright/test';
 import { initSync, Motor, type Accion } from '../../src/lib/nucleo/generado/nucleo.js';
 import type { Borrada, EnLista } from '../../src/lib/partidas/almacen.ts';
-import { expect, invocar, ORIGEN, pedir, test } from './app.ts';
+import { expect, invocar, ORIGEN, pedir, powershell, test } from './app.ts';
 
 const LIBRO = 'https://book.rustlang-es.org/';
 
@@ -238,10 +237,6 @@ test('el permiso de opener solo deja abrir las direcciones de 6.10.3', async ({ 
 // REVIENTACAJAS_EFECTOS_DEL_SISTEMA=1: la CI las pasa una vez; en tu equipo, con --repeat-each,
 // abrirían una pestaña y un aviso en cada pasada.
 // ---------------------------------------------------------------------------------------------
-
-/** Una orden de PowerShell; devuelve lo que escribe. */
-const powershell = (orden: string) =>
-	execFileSync('powershell', ['-NoProfile', '-Command', orden], { encoding: 'utf8' }).trim();
 
 test.describe('efectos en el sistema', () => {
 	test.skip(

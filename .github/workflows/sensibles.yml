@@ -38,8 +38,9 @@ jobs:
           REVISADA: ${{ contains(github.event.pull_request.labels.*.name, 'seguridad-revisada') }}
         run: |
           # Los límites del taller están repartidos por su código: cuenta todo `src/`. De
-          # tauri.conf.json importa la CSP, pero cambia poco: cuenta el archivo entero.
-          sensibles='^(\.github/(workflows/|dependabot\.yml$)|escritorio/(capabilities/|tauri[^/]*\.conf\.json$)|crates/taller/(src/|Cargo\.toml$)|deploy/|crates/datos-uso/|servicios/datos/|xtask/src/([^/]*_)?datos|contenido/textos/privacidad\.md$)'
+          # tauri.conf.json importan la CSP y la clave de las actualizaciones, pero cambia poco: cuenta
+          # el archivo entero. Y cuenta lo que firma y comprueba las versiones nuevas.
+          sensibles='^(\.github/(workflows/|dependabot\.yml$)|escritorio/(capabilities/|tauri[^/]*\.conf\.json$|src/actualizaciones\.rs$)|app/scripts/firmar-instalador\.mjs$|crates/taller/(src/|Cargo\.toml$)|deploy/|crates/datos-uso/|servicios/datos/|xtask/src/([^/]*_)?datos|contenido/textos/privacidad\.md$)'
 
           # Una línea por archivo; de los renombrados, también el nombre anterior.
           gh api --paginate "repos/$REPO/pulls/$PR/files?per_page=100" \

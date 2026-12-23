@@ -46,6 +46,8 @@ const COMANDOS: &[&str] = &[
     "datos_uso_enviar",
     "datos_uso_borrar",
     "probar_recordatorio",
+    "buscar_actualizacion",
+    "instalar_al_cerrar",
 ];
 
 fn main() {

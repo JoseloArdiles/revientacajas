@@ -20,6 +20,10 @@ recordatorio = ["dep:tauri-plugin-notification"]
 # Enviar los datos de uso de quien los comparte (plan 6.11.6). Apagada: sin ella no existe ni el
 # comando. Solo la llevan la compilación que se publica y la de las pruebas de la CI.
 datos-uso = ["dep:datos-uso", "dep:reqwest"]
+# Buscar versiones nuevas en GitHub e instalarlas al cerrar el juego (plan 6.11.3). Apagada: hace falta una
+# clave de firma que solo tiene quien publica (ver ACTUALIZACIONES.md). La lleva la compilación que se
+# publica y la de las pruebas.
+actualizaciones = ["dep:tauri-plugin-updater"]
 
 [build-dependencies]
 tauri-build = { version = "2.8.1", features = [] }
@@ -33,6 +37,11 @@ tauri-plugin-notification = { version = "2.8.1", optional = true }
 tauri-plugin-dialog = "2.9.0"
 # Abrir el juego dos veces enseña la ventana que ya había: dos a la vez se pisarían las partidas.
 tauri-plugin-single-instance = "2.5.5"
+# Abre la ventana donde se cerró. Solo se usa desde Rust: la interfaz no tiene permiso.
+tauri-plugin-window-state = "2.5.1"
+# Con el TLS de Windows, el mismo que usa `reqwest` aquí abajo. Sin `zip`: en Windows se descarga el
+# instalador tal cual.
+tauri-plugin-updater = { version = "2.14.1", optional = true, default-features = false, features = ["native-tls", "system-proxy"] }
 serde.workspace = true
 serde_json.workspace = true
 # Comprueba cada partida antes de escribirla.

@@ -10,13 +10,17 @@
 //! - [`comandos_taller`]: compilar, probar y ejecutar; [`trabajos`] guarda el código a medias.
 //! - [`comandos_partidas`]: guardar y cargar, sobre el almacén de [`partidas`].
 //! - [`propuestas`]: las respuestas que funcionan y el juego no conocía.
+//! - [`ventana`]: el juego se abre donde se cerró.
 //! - `datos_uso`: enviar los datos de uso, solo con su *feature*.
+//! - `actualizaciones`: buscar versiones nuevas e instalarlas al cerrar, solo con su *feature*.
 
 // En Windows, sin ventana de consola detrás de la app (solo en la versión de publicación). Las
 // pruebas (`cargo test --release`) se quedan con su consola para que se vea lo que escriben.
 #![cfg_attr(all(not(debug_assertions), not(test)), windows_subsystem = "windows")]
 
 // El puerto de depuración solo existe en `tauri dev` o con la *feature* de las pruebas (S9).
+#[cfg(feature = "actualizaciones")]
+mod actualizaciones;
 mod comandos_partidas;
 mod comandos_taller;
 #[cfg(feature = "datos-uso")]
@@ -29,6 +33,7 @@ mod propuestas;
 #[cfg(feature = "recordatorio")]
 mod recordatorio;
 mod trabajos;
+mod ventana;
 
 use std::sync::Arc;
 use std::time::Instant;
@@ -56,13 +61,16 @@ fn nucleo_listo(version: String, arranque: State<'_, Arranque>) {
 fn preparar(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
     // `%APPDATA%\online.joseardiles.revientacajas`: lo que no se puede perder.
     let datos = app.path().app_data_dir()?;
-    // `%LOCALAPPDATA%\...`: el código a medias, que no hace falta llevarse a otro equipo.
+    // `%LOCALAPPDATA%\...`: el código a medias y el sitio de la ventana, que no hace falta llevarse a
+    // otro equipo.
     let del_equipo = app.path().app_local_data_dir()?;
     #[cfg(any(debug_assertions, feature = "depuracion-remota"))]
     let (datos, del_equipo) = match depuracion::carpeta_de_datos() {
         Some(raiz) => (raiz.join("datos"), raiz.join("del-equipo")),
         None => (datos, del_equipo),
     };
+    // Aquí y no en `main`, con los demás *plugins*: hace falta saber en qué carpeta.
+    app.handle().plugin(ventana::recordar(&del_equipo))?;
     let propuestas = Propuestas::en(datos.join("propuestas.json"));
     let trabajos = Trabajos::en(del_equipo.join("taller"));
     app.manage(Arc::new(Taller::nuevo(trabajos, propuestas)?));
@@ -91,6 +99,8 @@ fn crear_ventana(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>>
     };
 
     let ventana = WebviewWindowBuilder::from_config(app.handle(), &config)?
+        // Escondida hasta que esté en su sitio.
+        .visible(false)
         // Antes de cada navegación de la página entera. `false` la cancela y la ventana se
         // queda como estaba (6.10.3). Los cambios de ruta de SvelteKit no pasan por aquí: no
         // cambian de página, solo de historial.
@@ -125,7 +135,7 @@ fn crear_ventana(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>>
         None => ventana,
     };
 
-    ventana.build()?;
+    ventana::ensenar(&ventana.build()?, &config)?;
     Ok(())
 }
 
@@ -158,6 +168,16 @@ fn main() {
 
     #[cfg(feature = "recordatorio")]
     let app = app.plugin(tauri_plugin_notification::init());
+
+    // Solo se usa desde Rust: la interfaz tiene nuestros dos comandos, no los del *plugin*.
+    #[cfg(feature = "actualizaciones")]
+    let app = app
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .manage(actualizaciones::Actualizacion::default());
+
+    let contexto = tauri::generate_context!();
+    #[cfg(any(debug_assertions, feature = "depuracion-remota"))]
+    let contexto = depuracion::con_actualizaciones_de_prueba(contexto);
 
     app.setup(preparar)
         .invoke_handler(tauri::generate_handler![
@@ -202,9 +222,19 @@ fn main() {
             datos_uso::datos_uso_borrar,
             #[cfg(feature = "recordatorio")]
             recordatorio::probar_recordatorio,
+            #[cfg(feature = "actualizaciones")]
+            actualizaciones::buscar_actualizacion,
+            #[cfg(feature = "actualizaciones")]
+            actualizaciones::instalar_al_cerrar,
         ])
-        .run(tauri::generate_context!())
-        .expect("no se pudo arrancar la app de escritorio");
+        .build(contexto)
+        .expect("no se pudo arrancar la app de escritorio")
+        .run(|_app, _aviso| {
+            #[cfg(feature = "actualizaciones")]
+            if let tauri::RunEvent::Exit = _aviso {
+                actualizaciones::al_salir(_app);
+            }
+        });
 }
 
 #[cfg(test)]

@@ -24,7 +24,7 @@ export const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 
 /** El ejecutable compilado con `--features depuracion-remota` (o el que diga la variable). */
 export const EJECUTABLE =
-	process.env.REVIENTACAJAS_EXE ?? path.join(RAIZ, 'target', 'release', 'escritorio.exe');
+	process.env.REVIENTACAJAS_EXE ?? path.join(RAIZ, 'target', 'release', 'Revientacajas.exe');
 
 /** El origen desde el que WebView2 sirve la app empotrada en el ejecutable (Windows). */
 export const ORIGEN = 'http://tauri.localhost';
@@ -32,9 +32,14 @@ export const ORIGEN = 'http://tauri.localhost';
 export type App = {
 	pagina: Page;
 	navegador: Browser;
+	proceso: ChildProcess;
+	/** Dónde lo guarda todo. */
+	carpeta: string;
 	/** Lo que la app ha escrito hasta ahora por su salida estándar y de errores. */
 	salida: () => string;
-	/** La mata de golpe, como un corte de luz, y la abre otra vez con los mismos datos. */
+	/** La cierra como quien pulsa la X y espera a que termine sola. */
+	cerrarConLaX: () => Promise<void>;
+	/** La mata de golpe, como un corte de luz (si sigue abierta), y la abre otra vez con los mismos datos. */
 	reabrir: () => Promise<void>;
 };
 
@@ -66,9 +71,39 @@ async function cerrar(proceso: ChildProcess): Promise<void> {
 	await Promise.race([terminado, esperar(10_000)]);
 }
 
-type Abierta = Omit<App, 'reabrir'> & { proceso: ChildProcess };
+/** Una orden de PowerShell; devuelve lo que escribe. */
+export const powershell = (orden: string) =>
+	execFileSync('powershell', ['-NoProfile', '-Command', orden], { encoding: 'utf8' }).trim();
 
-async function arrancar(carpeta: string): Promise<Abierta> {
+/**
+ * Ejecuta una orden de PowerShell sobre la ventana del juego, `$v`, con las funciones de Windows que hay
+ * en `[W.U]`. No vale la «ventana principal» que da PowerShell: con la del juego minimizada, es otra que
+ * está escondida (la que avisa a la app de que la han abierto dos veces).
+ */
+export const conLaVentana = ({ pid }: ChildProcess, orden: string) =>
+	powershell(
+		`Add-Type -Namespace W -Name U -MemberDefinition '
+			[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindowEx(IntPtr madre, IntPtr tras, string clase, string titulo);
+			[DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr v, out uint proceso);
+			[DllImport("user32.dll")] public static extern bool PostMessage(IntPtr v, uint mensaje, IntPtr a, IntPtr b);
+			[DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr v, int x, int y, int ancho, int alto, bool pintar);
+			[DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr v, int como);
+			[DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr v);
+		'
+		$v = [IntPtr]::Zero
+		do {
+			$v = [W.U]::FindWindowEx(0, $v, [NullString]::Value, 'Revientacajas')
+			if ($v -eq 0) { throw 'La app no tiene ventana' }
+			$de = 0
+			[void][W.U]::GetWindowThreadProcessId($v, [ref]$de)
+		} until ($de -eq ${pid})
+		${orden}`
+	);
+
+type Abierta = Pick<App, 'pagina' | 'navegador' | 'proceso' | 'salida'>;
+type Entorno = Record<string, string>;
+
+async function arrancar(carpeta: string, deLaPrueba: Entorno): Promise<Abierta> {
 	if (!existsSync(EJECUTABLE)) {
 		throw new Error(
 			`No existe ${EJECUTABLE}. Compílalo antes (mira playwright.escritorio.config.ts).`
@@ -78,7 +113,8 @@ async function arrancar(carpeta: string): Promise<Abierta> {
 	const entorno: NodeJS.ProcessEnv = {
 		...process.env,
 		REVIENTACAJAS_PUERTO_CDP: String(puerto),
-		REVIENTACAJAS_DATOS: carpeta
+		REVIENTACAJAS_DATOS: carpeta,
+		...deLaPrueba
 	};
 	// Que una variable olvidada en la terminal no cambie los argumentos de WebView2.
 	delete entorno.WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS;
@@ -95,7 +131,10 @@ async function arrancar(carpeta: string): Promise<Abierta> {
 		let navegador: Browser | undefined;
 		for (let intento = 0; !navegador; intento++) {
 			if (proceso.exitCode !== null) {
-				throw new Error(`La app terminó al arrancar (código ${proceso.exitCode}):\n${texto}`);
+				throw new Error(
+					`La app terminó al arrancar (código ${proceso.exitCode}). ¿Es la app? El juego de terminal ` +
+						`se compila con el mismo nombre en la misma carpeta.\n${texto}`
+				);
 			}
 			try {
 				navegador = await chromium.connectOverCDP(`http://127.0.0.1:${puerto}`, {
@@ -120,16 +159,27 @@ async function arrancar(carpeta: string): Promise<Abierta> {
 	}
 }
 
-export const test = base.extend<{ app: App }>({
-	app: async ({}, usar, info) => {
+export const test = base.extend<{ app: App; entorno: Entorno }>({
+	/** Más variables de entorno para la app, si la prueba las necesita. */
+	entorno: async ({}, usar) => usar({}),
+	app: async ({ entorno }, usar, info) => {
 		const carpeta = mkdtempSync(path.join(tmpdir(), 'revientacajas-'));
-		let abierta = await arrancar(carpeta);
+		let abierta = await arrancar(carpeta, entorno);
 		const app: App = {
 			...abierta,
+			carpeta,
+			async cerrarConLaX() {
+				const { proceso } = abierta;
+				const terminado = new Promise<boolean>((r) => proceso.once('exit', () => r(true)));
+				const WM_CLOSE = '0x10';
+				conLaVentana(proceso, `[W.U]::PostMessage($v, ${WM_CLOSE}, 0, 0)`);
+				const sola = await Promise.race([terminado, esperar(10_000).then(() => false)]);
+				if (!sola) throw new Error(`La app no se ha cerrado en 10 s:\n${abierta.salida()}`);
+			},
 			async reabrir() {
 				await cerrar(abierta.proceso);
 				await abierta.navegador.close().catch(() => undefined);
-				abierta = await arrancar(carpeta);
+				abierta = await arrancar(carpeta, entorno);
 				Object.assign(app, abierta);
 			}
 		};
