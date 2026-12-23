@@ -67,6 +67,8 @@ export class ControlDeCerradura {
 	error = $state('');
 	/** Lo que se ofrece sin que se pida: una pista. */
 	ofrecePista = $state(false);
+	/** Las ruedas que han encajado desde que se entró: en la mesa de trabajo no hay un total. */
+	encajadas = $state(0);
 
 	/** Lo que valía la rueda sin pistas: el núcleo solo dice lo que vale ahora. */
 	valia: number | undefined;
@@ -192,6 +194,13 @@ export class ControlDeCerradura {
 		this.alCambiarDeRueda();
 	}
 
+	/** Las rondas, menos el golpe del día, acaban sin abrir ninguna caja: se pasa a su resumen. */
+	terminar(): void {
+		if (this.fase !== 'resultado' || !this.lista) return;
+		this.director.terminar();
+		this.alAbrirse();
+	}
+
 	/** «Girar la manivela». */
 	girar(): void {
 		if (this.fase !== 'resultado' || !this.lista) return;
@@ -238,6 +247,7 @@ export class ControlDeCerradura {
 		clearTimeout(this.reloj);
 		const lista = eventos.find((e) => e.tipo === 'ExplicacionLista');
 		const porque = eventos.find((e) => e.tipo === 'PreguntaPorque');
+		if (eventos.some((e) => e.tipo === 'RuedaAlineada')) this.encajadas += 1;
 		if (lista) {
 			const { explicacion } = lista;
 			this.golpe = { explicacion, respuesta: this.respuesta, eventos, antes, despues };

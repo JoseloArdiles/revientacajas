@@ -10,7 +10,7 @@
 	import Barra from '#lib/interfaz/Barra.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import type { Parada, VistaCaja } from '#lib/nucleo/motor.ts';
-	import { rutaDelPlan, rutaDeRueda } from '#lib/rutas.ts';
+	import { rutaDelPlan, rutaDeParada, rutaDeRueda } from '#lib/rutas.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 	import * as textos from '#lib/textos.ts';
 
@@ -23,6 +23,7 @@
 	const abiertas = $derived(cajas.filter((c) => c.acceso === 'Abierta').length);
 	const nueva = $derived(abiertas === 0 && !cajas.some((c) => c.acceso === 'AMedias'));
 	const llaves = $derived(juego.indice?.conceptos.filter((c) => c.parada === data.parada) ?? []);
+	const piden = $derived(parada?.llaves_por_repasar ?? 0);
 	const seJuega = $derived(parada && !['sin_servicio', 'bloqueada'].includes(parada.estado));
 
 	const ESTADOS: Record<VistaCaja['acceso'], string> = {
@@ -94,7 +95,41 @@
 						{/if}
 						<a class="boton boton--secundario" href={rutaDelPlan(data.parada)}>Leer el plan del Jefe</a>
 					{/if}
+					{#if piden > 0}
+						<a class="boton boton--secundario" href="/repaso?parada={data.parada}">Repasar aquí</a>
+					{/if}
 				</div>
+				{#if parada?.revision_del_jefe && siguiente?.clase === 'Distrito'}
+					<div class="oferta">
+						<p>El Jefe quiere repasar tus llaves flojas antes del golpe, sin alarmas. Tú decides.</p>
+						<a class="boton boton--secundario" href="{rutaDeParada(data.parada)}/revision">
+							Hacer la revisión del Jefe
+						</a>
+					</div>
+				{/if}
+				{#if parada?.prueba_de_acceso && nueva}
+					<div class="oferta">
+						<p>
+							<strong>¿Ya sabes de esto? Haz la prueba de acceso.</strong> 8 ruedas sin pistas ni alarmas. Con
+							7 aciertos, la parada queda convalidada y se abre la siguiente. El pestillo sigue pidiendo su
+							caja del distrito.
+						</p>
+						<a class="boton boton--secundario" href="{rutaDeParada(data.parada)}/prueba">
+							Hacer la prueba de acceso
+						</a>
+					</div>
+				{/if}
+				{#if parada?.examen_de_acceso}
+					<div class="oferta">
+						<p>
+							<strong>Vas muy bien: tienes un examen de acceso.</strong> 5 ruedas difíciles. Si abres 4, pasas
+							directo a la caja del distrito. Si no, sigues donde estabas: no pierdes nada.
+						</p>
+						<a class="boton boton--secundario" href="{rutaDeParada(data.parada)}/examen">
+							Hacer el examen de acceso
+						</a>
+					</div>
+				{/if}
 			</section>
 		{/if}
 
@@ -174,6 +209,18 @@
 		flex-wrap: wrap;
 		gap: var(--esp-3);
 		margin-top: var(--esp-5);
+	}
+	.oferta {
+		margin-top: var(--esp-5);
+		padding: var(--esp-3) var(--esp-4) var(--esp-4);
+		border-radius: var(--radio-ficha);
+		background: var(--esmalte-alto);
+	}
+	.oferta p {
+		margin: 0 0 var(--esp-3);
+	}
+	.oferta .boton {
+		background: var(--esmalte);
 	}
 	.aviso {
 		display: flex;

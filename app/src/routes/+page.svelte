@@ -16,6 +16,7 @@
 	import { avisarListo, esEscritorio } from '#lib/plataforma.ts';
 	import { dondeSeguir } from '#lib/rutas.ts';
 	import ConmutadorTema from '#lib/tema/ConmutadorTema.svelte';
+	import * as textos from '#lib/textos.ts';
 
 	let lista = $state(false);
 	let error = $state('');
@@ -23,6 +24,7 @@
 
 	const vista = $derived(juego.vista);
 	const seguir = $derived(vista && dondeSeguir(vista));
+	const hoy = $derived(vista?.hoy);
 	const parada = $derived(vista?.paradas.findLast((p) => p.estado === 'abierta'));
 
 	onMount(abrir);
@@ -91,6 +93,43 @@
 						<strong>Seguir el golpe</strong>
 						<span>{seguir.lugar}</span>
 					</a>
+					{#if hoy?.ausencia && hoy.llaves_por_repasar > 0}
+						<a class="entrada" href="/repaso?puesta=si">
+							<Icono nombre="llave" />
+							<span>
+								<strong>Quitar óxido</strong>
+								<small>Qué bien verte por aquí. Te proponemos 5 ruedas para ponerte al día.</small>
+							</span>
+						</a>
+					{:else if hoy && hoy.llaves_del_repaso > 0}
+						<a class="entrada" href="/repaso">
+							<Icono nombre="llave" />
+							<span>
+								<strong>Repasar ahora</strong>
+								<small>
+									{textos.llaves(hoy.llaves_por_repasar)}
+									{hoy.llaves_por_repasar === 1 ? 'pide' : 'piden'} repaso. Unos {textos.cuantos(
+										hoy.minutos_del_repaso,
+										'minuto',
+										'minutos'
+									)}.
+								</small>
+							</span>
+						</a>
+					{/if}
+					{#if hoy?.golpe_del_dia === 'disponible'}
+						<a class="entrada" href="/golpe-del-dia">
+							<Icono nombre="dial" />
+							<span>
+								<strong>Empezar el golpe del día</strong>
+								<small>5 ruedas mezcladas, unos 8 minutos.</small>
+							</span>
+						</a>
+					{:else if hoy?.golpe_del_dia === 'hecho'}
+						<p class="hecho">
+							<Icono nombre="exito" />Golpe del día: hecho. El de mañana estará a partir de las 4:00.
+						</p>
+					{/if}
 				</section>
 				<section aria-labelledby="titulo-banda">
 					<h2 id="titulo-banda">Tu banda</h2>
@@ -234,6 +273,17 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
+	}
+	.hecho {
+		display: flex;
+		align-items: center;
+		gap: var(--esp-2);
+		color: var(--texto-tenue);
+		font-size: 1rem;
+	}
+	.hecho :global(svg) {
+		flex: none;
+		color: var(--exito);
 	}
 	.version {
 		margin: var(--esp-3) 0 0;

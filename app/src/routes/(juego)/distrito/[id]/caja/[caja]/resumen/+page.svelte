@@ -1,16 +1,15 @@
 <script lang="ts">
 	// El resumen de la caja (P14, plan 4.8.1): qué se ha ganado y qué se ha aprendido. Es un sitio para parar
 	// con calma: seguir y dejarlo pesan lo mismo, y no hay ninguna cuenta atrás.
-	import { untrack } from 'svelte';
-	import { SvelteSet } from 'svelte/reactivity';
 	import { goto } from '$app/navigation';
 	import Escenas from '#lib/escena/Escenas.svelte';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import Placa from '#lib/interfaz/Placa.svelte';
 	import type { Parada } from '#lib/nucleo/motor.ts';
+	import LlavesTrabajadas from '#lib/resumen/LlavesTrabajadas.svelte';
+	import LoGanado from '#lib/resumen/LoGanado.svelte';
 	import { cajaDeLaRuta, rutaDeParada, rutaDeRueda } from '#lib/rutas.ts';
-	import Texto from '#lib/texto/Texto.svelte';
 	import * as textos from '#lib/textos.ts';
 
 	interface Props {
@@ -34,42 +33,6 @@
 		if (reciente || caja?.acceso === 'Abierta') return;
 		void goto(caja ? rutaDeRueda(caja) : rutaDeParada(data.parada), { replace: true });
 	});
-
-	// Las insignias se dan por vistas al enseñarlas aquí. Los nombres llegan con la colección, que se descarga
-	// aparte; las que se ganan al cargarla se añaden a la lista.
-	const nuevas = new SvelteSet<string>();
-	$effect(() => {
-		const llegan = vista?.insignias_nuevas ?? [];
-		if (!juego.conColeccion || llegan.length === 0) return;
-		untrack(() => {
-			for (const id of llegan) nuevas.add(id);
-			void juego.jugar({ tipo: 'VerInsignias' }).catch(console.error);
-		});
-	});
-	const insignias = $derived.by(() => {
-		if (nuevas.size === 0) return [];
-		return juego.motor.estuche().filter((i) => nuevas.has(i.id));
-	});
-
-	const oficio = $derived(vista?.oficio);
-	const trato = $derived(vista?.perfil.trato);
-
-	/** «Vuelve mañana», «Vuelve en 3 días». */
-	function vuelve(dia: number): string {
-		const faltan = dia - (vista?.hoy.dia ?? dia);
-		if (faltan <= 0) return 'Hoy mismo la puedes repasar.';
-		return faltan === 1
-			? 'Vuelve mañana, con otro código.'
-			: `Vuelve en ${textos.cuantos(faltan, 'día', 'días')}, con otro código.`;
-	}
-	const llaves = $derived(
-		(resumen?.llaves ?? []).map((ll) => ({
-			...ll,
-			nombre: juego.indice?.conceptos.find((c) => c.id === ll.concepto)?.nombre ?? ll.concepto,
-			antesEra: textos.comoEstaLaLlave(ll.antes, ll.dientes_antes),
-			ahoraEs: textos.comoEstaLaLlave(ll.ahora, ll.dientes)
-		}))
-	);
 
 	const siguiente = $derived(
 		vista?.cajas.find(
@@ -134,54 +97,10 @@
 				{:else}
 					<p>Esta caja ya la habías abierto. Puedes repetirla cuando quieras.</p>
 				{/if}
-				{#if resumen && oficio}
-					<p>
-						Oficio: +{textos.numero(resumen.oficio)}. {textos.rango(oficio.rango, trato)}{#if oficio.hasta !== null}: faltan {textos.numero(oficio.hasta - oficio.puntos)} para
-							{textos.rango(oficio.rango + 1, trato)}{/if}.
-					</p>
-				{/if}
-				{#if juego.rangoNuevo !== undefined}
-					<p class="nuevo">
-						<Icono nombre="insignia" /><span
-							><strong>Nuevo rango:</strong> {textos.rango(juego.rangoNuevo, trato)}</span
-						>
-					</p>
-				{/if}
-				{#each insignias as insignia (insignia.id)}
-					<p class="nuevo">
-						<Icono nombre="insignia" /><span>
-							<strong>Insignia nueva:</strong>
-							{insignia.texto?.nombre ?? 'Insignia secreta'}{#if insignia.texto?.descripcion}. <Texto
-									texto={insignia.texto.descripcion}
-								/>{/if}
-						</span>
-					</p>
-				{/each}
+				<LoGanado oficio={resumen?.oficio} />
 			</section>
 
-			{#if llaves.length > 0}
-				<section aria-labelledby="titulo-llaves">
-					<h2 id="titulo-llaves">Llaves que has trabajado</h2>
-					<ul>
-						{#each llaves as llave (llave.concepto)}
-							<li>
-								<Icono nombre="llave" />
-								<span>
-									<strong><Texto texto={llave.nombre} /></strong>
-									<span class="estado">
-										{textos.frases(
-											llave.ahoraEs === llave.antesEra
-												? `Sigue ${llave.ahoraEs}`
-												: `Ahora ${llave.ahoraEs}. Antes, ${llave.antesEra}`,
-											vuelve(llave.proximo_repaso)
-										)}
-									</span>
-								</span>
-							</li>
-						{/each}
-					</ul>
-				</section>
-			{/if}
+			<LlavesTrabajadas llaves={resumen?.llaves ?? []} />
 		</div>
 
 		{#if terminada}
@@ -248,38 +167,8 @@
 		font-size: 1.375rem;
 		font-weight: 600;
 	}
-	.tenue,
-	.estado {
+	.tenue {
 		color: var(--texto-tenue);
-	}
-	.estado {
-		display: block;
-	}
-	.nuevo {
-		display: flex;
-		align-items: center;
-		gap: var(--esp-3);
-		padding: var(--esp-3) var(--esp-4);
-		border-radius: var(--radio-ficha);
-		background: var(--esmalte-alto);
-		box-shadow:
-			inset 4px 0 0 var(--laton),
-			var(--relieve-1);
-	}
-	:is(.nuevo, li) :global(svg) {
-		flex: none;
-		color: var(--laton);
-	}
-	ul {
-		display: grid;
-		gap: var(--esp-3);
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-	li {
-		display: flex;
-		gap: var(--esp-3);
 	}
 	.terminada {
 		margin-top: var(--esp-5);

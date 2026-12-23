@@ -30,6 +30,8 @@ export interface Indice {
 	distritos: DistritoDelIndice[];
 	conceptos: ConceptoDelIndice[];
 	libro: SeccionDelLibro[];
+	/** Los retos que enseñan algo sorprendente, para el golpe del día. Falta si aún no hay ninguno. */
+	rarezas?: string[];
 }
 
 let leido: Promise<Indice> | undefined;

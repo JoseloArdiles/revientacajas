@@ -25,6 +25,8 @@
 		pistas?: VistaPista[];
 		/** Aún no se enseña con qué contestar: primero, la corazonada. */
 		corazonada?: boolean;
+		/** De dónde viene la rueda, si la ronda mezcla de varias paradas: «Del Puerto». */
+		origen?: string;
 		/** Entre el enunciado y las opciones: lo que ha dicho una pista. */
 		ayuda?: Snippet;
 		/** Debajo de las opciones: los botones. */
@@ -40,6 +42,7 @@
 		resuelto,
 		pistas = [],
 		corazonada = false,
+		origen,
 		ayuda,
 		acciones,
 		mecanismo,
@@ -168,6 +171,7 @@
 
 		<section class="respuesta" aria-labelledby="titulo-reto">
 			<h2 id="titulo-reto" bind:this={enunciado} tabindex="-1">{reto.titulo}</h2>
+			{#if origen}<p class="origen">{origen}</p>{/if}
 			<div class="enunciado"><Texto texto={reto.enunciado} largo /></div>
 			{@render ayuda?.()}
 			{#if !corazonada}
@@ -225,6 +229,12 @@
 	h2 {
 		margin: 0;
 		font-size: 1.25rem;
+	}
+	.origen {
+		margin: 0;
+		color: var(--laton);
+		font-size: 1rem;
+		font-weight: 600;
 	}
 	.enunciado {
 		margin: var(--esp-2) 0 var(--esp-4);

@@ -34,6 +34,7 @@ export type {
 	Expresion,
 	Ficha,
 	FichaError,
+	FiltroRepaso,
 	Intento,
 	JugadaMaquina,
 	Lectura,

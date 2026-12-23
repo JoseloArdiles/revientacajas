@@ -66,14 +66,16 @@ export function relato(pasado: LoQueHaPasado): Relato {
 	const botin = busca('BotinALaBolsa')?.monedas;
 	if (botin) frases.push(`+${textos.monedas(botin)} a la bolsa${conDudas ? ' (la mitad)' : ''}`);
 	if (botin && !conDudas) frases.push(loQueSeQuedan(pasado, botin));
-	if (alineada && alineada.alineadas === alineada.total) {
+	// En la mesa de trabajo no hay un total: siempre queda otra.
+	const sinFin = pasado.despues.en_juego?.ronda?.tipo === 'Practica';
+	if (alineada && alineada.alineadas === alineada.total && !sinFin) {
 		frases.push('Todas las ruedas están alineadas');
 	}
 
 	const espera = busca('RuedaEnEspera');
 	const vuelve = espera
 		? `Esta rueda volverá después de la rueda ${espera.vuelve_tras}, con otro código.`
-		: vuelveAhora(pasado)
+		: !alineada && vuelveAhora(pasado)
 			? 'Esta rueda vuelve ahora, con otro código.'
 			: undefined;
 

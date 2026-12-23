@@ -14,6 +14,7 @@ import {
 	type VistaPartida,
 	type VistaReto
 } from '../../src/lib/nucleo/generado/nucleo.js';
+import { minutosAhora } from '../../src/lib/nucleo/reloj.ts';
 import { sinMarcas } from '../../src/lib/textos.ts';
 
 const contenido = new URL('../../static/contenido/', import.meta.url);
@@ -34,13 +35,15 @@ export class Jugador {
 	/** El identificador de cada reto, por su título. */
 	private retos = new Map<string, string>();
 
-	constructor(page: Page, parada = 0) {
+	/** Conoce los retos de esas paradas: las rondas mezclan los de varias. */
+	constructor(page: Page, ...paradas: number[]) {
 		this.page = page;
 		initSync({ module: readFileSync(wasm) });
 		const indice = readFileSync(new URL('indice.json', contenido), 'utf8');
 		this.motor = new Motor(indice, undefined, 1n);
 		const { distritos } = JSON.parse(indice) as { distritos: DistritoDelIndice[] };
-		for (const { ruta } of distritos.find((d) => d.parada === parada)?.archivos ?? []) {
+		const suyos = distritos.filter((d) => (paradas.length ? paradas : [0]).some((p) => p === d.parada));
+		for (const { ruta } of suyos.flatMap((d) => d.archivos ?? [])) {
 			const texto = readFileSync(new URL(ruta, contenido), 'utf8');
 			this.motor.cargar_distrito(texto);
 			const { retos } = JSON.parse(texto) as { retos: { id: string; titulo: string }[] };
@@ -224,9 +227,10 @@ export class Jugador {
 
 /**
  * Una partida con las paradas anteriores ya terminadas, como la guarda «Exportar progreso». La juega el núcleo
- * aquí mismo, sin navegador: así la prueba de una parada no repite las de antes.
+ * aquí mismo, sin navegador: así la prueba de una parada no repite las de antes. `haceDias`: cuándo se jugó, para
+ * las pruebas en las que importa si las llaves tienen óxido. Sin decirlo, no lo tienen.
  */
-export function partidaEnLaParada(parada: number, alias: string): string {
+export function partidaEnLaParada(parada: number, alias: string, haceDias?: number): string {
 	initSync({ module: readFileSync(wasm) });
 	const indice = readFileSync(new URL('indice.json', contenido), 'utf8');
 	const { distritos } = JSON.parse(indice) as { distritos: DistritoDelIndice[] };
@@ -241,7 +245,7 @@ export function partidaEnLaParada(parada: number, alias: string): string {
 	};
 
 	const motor = nuevo();
-	let minuto = 29_000_000;
+	let minuto = haceDias === undefined ? 29_000_000 : minutosAhora() - haceDias * 24 * 60;
 	const hacer = (accion: Accion): VistaPartida => motor.despachar(accion, minuto++).vista;
 	let vista = hacer({ tipo: 'Entrar' });
 	vista = hacer({ tipo: 'CambiarPerfil', perfil: { ...vista.perfil, alias } });

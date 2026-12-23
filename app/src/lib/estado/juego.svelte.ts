@@ -66,7 +66,7 @@ class Juego {
 		if (!this.abierta) throw new Error('No hay ninguna partida abierta.');
 		const resultado = await this.abierta.jugar(accion);
 		// Lo cuenta el resumen de la caja en la que se ha ganado, y la siguiente empieza sin él.
-		if (accion.tipo === 'EmpezarCaja') this.rangoNuevo = undefined;
+		if (accion.tipo === 'EmpezarCaja' || accion.tipo === 'EmpezarRonda') this.rangoNuevo = undefined;
 		for (const e of resultado.eventos) if (e.tipo === 'RangoNuevo') this.rangoNuevo = e.rango;
 		this.vista = resultado.vista;
 		return resultado;

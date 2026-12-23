@@ -11,6 +11,17 @@ export type Como = 'bien' | 'fallando';
  */
 export const descansar = (page: Page) => page.waitForTimeout(700);
 
+/** Importa una partida ya empezada y entra con ella: en el plano o adonde se diga. */
+export async function entrarCon(page: Page, partida: string, ruta = '/plano') {
+	const archivo = { name: 'partida.json', mimeType: 'application/json', buffer: Buffer.from(partida) };
+	await page.goto('/dev/partidas');
+	const ventana = page.waitForEvent('filechooser');
+	await page.getByRole('button', { name: 'Importar' }).click();
+	await (await ventana).setFiles(archivo);
+	await expect(page.getByRole('listitem')).toHaveCount(1);
+	await page.goto(ruta);
+}
+
 /** Tras cada respuesta sale el resultado con su explicación. Falle o acierte: de eso depende que se aprenda. */
 export async function seExplica(page: Page): Promise<string> {
 	const porque = page.getByRole('heading', { name: 'Dígame por qué' });

@@ -1,6 +1,7 @@
 <script lang="ts">
 	// La cerradura (P08, plan 4.6): una caja con ruedas, de principio a fin. Junta la barra, la mesa de trabajo,
-	// las pistas, el resultado y la apertura. Lo que va pasando lo lleva `ControlDeCerradura`; aquí se pinta y se
+	// las pistas, el resultado y la apertura. Sirve también para las rondas (4.6.5): el repaso, el golpe del día o
+	// la práctica son la misma pantalla con otra placa y otras reglas. Lo que va pasando lo lleva `ControlDeCerradura`; aquí se pinta y se
 	// atienden las teclas.
 	import { onDestroy, tick } from 'svelte';
 	import { SvelteSet } from 'svelte/reactivity';
@@ -13,6 +14,8 @@
 	import Pausa from '#lib/interfaz/Pausa.svelte';
 	import CodigoLeible from '#lib/codigo/CodigoLeible.svelte';
 	import type { Personaje, Seguridad, VistaPista } from '#lib/nucleo/motor.ts';
+	import * as rondas from '#lib/ronda/rondas.ts';
+	import TiraDeLlaves from '#lib/ronda/TiraDeLlaves.svelte';
 	import { nombreEnLaRuta } from '#lib/rutas.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 	import * as textos from '#lib/textos.ts';
@@ -30,11 +33,17 @@
 	interface Props {
 		/** La rueda que se está viendo: para la dirección de la página. */
 		alCambiarDeRueda?: (rueda: number) => void;
-		/** La caja ya está abierta y se ha visto abrirse. */
+		/** La caja ya está abierta y se ha visto abrirse. En una ronda, se ha terminado. */
 		alAbrirse: () => void;
+		/** Lo que dice la placa bajo el nombre de la ronda, si no es «Rueda 2 de 5». */
+		detalle?: string;
+		/** Una línea sobre las reglas de esta ronda. */
+		nota?: string;
+		/** «Dejar la mesa»: solo en la práctica, que no se acaba sola. */
+		alDejar?: () => void;
 	}
 
-	let { alCambiarDeRueda, alAbrirse }: Props = $props();
+	let { alCambiarDeRueda, alAbrirse, detalle, nota, alDejar }: Props = $props();
 
 	const control = new ControlDeCerradura({
 		alAbrirse: () => {
@@ -66,17 +75,17 @@
 
 	const foto = $derived(control.foto);
 	const caja = $derived(control.caja.caja);
+	const ronda = $derived(control.caja.ronda);
 	const parada = $derived(juego.vista?.paradas.find((p) => p.parada === caja?.parada));
-	const titulo = $derived(parada?.nombre ?? '');
+	const titulo = $derived(ronda ? rondas.NOMBRES[ronda.tipo] : (parada?.nombre ?? ''));
+	const origen = $derived(rondas.origenDeLaRueda(ronda, foto, juego.indice));
 	const total = $derived(foto.ruedas.length);
-	const donde = $derived(
-		textos.frases(
-			caja && textos.nombreDeCaja(caja),
-			foto.rueda ? textos.rueda(foto.rueda, total) : null
-		)
+	const cualRueda = $derived(foto.rueda ? textos.rueda(foto.rueda, total) : null);
+	const donde = $derived(textos.frases(caja && textos.nombreDeCaja(caja), detalle ?? cualRueda));
+	/** En el prólogo aún no ha aparecido el Tuerto: las pistas las da el Jefe. Y su revisión es cosa suya. */
+	const quien = $derived<Personaje>(
+		caja?.parada === 0 || ronda?.tipo === 'Revision' ? 'Jefe' : 'Tuerto'
 	);
-	/** En el prólogo aún no ha aparecido el Tuerto: las pistas las da el Jefe. */
-	const quien = $derived<Personaje>(caja?.parada === 0 ? 'Jefe' : 'Tuerto');
 	const pideA = $derived(quien === 'Jefe' ? 'Pedir pista al Jefe' : 'Pedir pista al Tuerto');
 
 	const golpe = $derived(control.golpe);
@@ -173,6 +182,12 @@
 		preguntaAlSalir = true;
 	});
 
+	/** Dejar la mesa es la forma de acabar la práctica: no hay nada que perder ni que preguntar. */
+	function dejar() {
+		salirSinPreguntar = true;
+		alDejar?.();
+	}
+
 	function salir() {
 		salirSinPreguntar = true;
 		preguntaAlSalir = false;
@@ -198,13 +213,13 @@
 <svelte:window onkeydown={tecla} />
 
 <svelte:head>
-	<title>{textos.frases(titulo, caja && textos.cualCaja(caja), foto.rueda ? textos.rueda(foto.rueda, total) : null)} Revientacajas</title>
+	<title>{textos.frases(titulo, caja && textos.cualCaja(caja), detalle ?? cualRueda)} Revientacajas</title>
 </svelte:head>
 
 <Barra
 	{titulo}
 	detalle={donde}
-	bolsa={control.visto.bolsa}
+	bolsa={ronda?.tipo === 'Practica' ? undefined : control.visto.bolsa}
 	monedas={control.visto.monedas}
 	pilotos={control.visto.pilotos}
 	late={control.visto.late}
@@ -212,6 +227,9 @@
 	<button class="boton boton--secundario" onclick={() => (enPausa = true)}>
 		<Icono nombre="pausa" />Pausa
 	</button>
+	{#if alDejar}
+		<button class="boton boton--secundario" onclick={dejar}>Dejar la mesa</button>
+	{/if}
 </Barra>
 
 {#snippet laPista(pista: VistaPista)}
@@ -221,7 +239,13 @@
 {/snippet}
 
 <main>
-	{#if control.lista}
+	{#if nota}
+		<p class="nota">
+			{nota}
+			{#if alDejar}<strong>Ruedas practicadas: {control.encajadas}.</strong>{/if}
+		</p>
+	{/if}
+	{#if control.lista && (!ronda || rondas.acabaEnApertura(ronda))}
 		<AlAbrirla
 			abriendo={control.fase === 'abriendo'}
 			entera={caja?.clase === 'Distrito'}
@@ -237,6 +261,7 @@
 				{reto}
 				{resuelto}
 				{corazonada}
+				{origen}
 				pistas={abiertas}
 				resultado={golpe || control.fase === 'porque' || conPistas || chuleta ? lado : undefined}
 			>
@@ -244,7 +269,13 @@
 					{#each abiertas as pista (pista.nivel)}{@render laPista(pista)}{/each}
 				{/snippet}
 
-				{#snippet mecanismo()}<Ruedas ruedas={control.visto.ruedas} />{/snippet}
+				{#snippet mecanismo()}
+					{#if ronda && rondas.conTiraDeLlaves(ronda)}
+						<TiraDeLlaves ruedas={control.visto.ruedas} llaves={foto.llaves} />
+					{:else if ronda?.tipo !== 'Practica'}
+						<Ruedas ruedas={control.visto.ruedas} />
+					{/if}
+				{/snippet}
 
 				{#snippet acciones()}
 					{#if contestando}
@@ -376,7 +407,9 @@
 					</button>
 				</div>
 			{/if}
-			{#if control.lista}
+			{#if control.lista && ronda && !rondas.acabaEnApertura(ronda)}
+				<button class="boton boton--principal" onclick={() => control.terminar()}>Ver el resumen</button>
+			{:else if control.lista}
 				<button class="boton boton--principal" onclick={() => control.girar()}>
 					<Icono nombre="manivela" />Girar la manivela
 				</button>
@@ -404,7 +437,14 @@
 	{/if}
 {/snippet}
 
-<Pausa bind:abierta={enPausa} {donde} {titulo} avisoSinProbar={sinProbar} alSalir={() => (salirSinPreguntar = true)} />
+<Pausa
+	bind:abierta={enPausa}
+	{donde}
+	{titulo}
+	seguir={ronda ? 'Seguir con las ruedas' : undefined}
+	avisoSinProbar={sinProbar}
+	alSalir={() => (salirSinPreguntar = true)}
+/>
 
 <Dialogo bind:abierto={preguntaAlSalir} titulo="¿Salir sin probar tu combinación?">
 	<p>Tu combinación no se guardará. Las ruedas que ya alineaste se quedan como están.</p>
@@ -412,7 +452,7 @@
 		<button class="boton boton--secundario" onclick={salir}>Salir sin probar</button>
 		<!-- svelte-ignore a11y_autofocus -->
 		<button autofocus class="boton boton--principal" onclick={() => (preguntaAlSalir = false)}>
-			Seguir en la caja
+			{ronda ? 'Seguir con las ruedas' : 'Seguir en la caja'}
 		</button>
 	{/snippet}
 </Dialogo>
@@ -422,6 +462,11 @@
 		max-width: 96rem;
 		margin-inline: auto;
 		padding: var(--esp-5);
+	}
+	.nota {
+		margin: 0 0 var(--esp-4);
+		color: var(--texto-tenue);
+		font-size: 1rem;
 	}
 	.botones {
 		display: flex;

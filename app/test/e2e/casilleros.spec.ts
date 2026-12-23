@@ -3,7 +3,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { Jugador, partidaEnLaParada } from './jugador.ts';
-import { abrirCaja, descansar, leerElPlan, quieta, seExplica } from './recorrido.ts';
+import { abrirCaja, entrarCon, leerElPlan, quieta, seExplica } from './recorrido.ts';
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -12,27 +12,12 @@ test.beforeEach(async ({ page }) => {
 	});
 });
 
-/** Entra en el plano con el prólogo ya hecho. */
-async function llegar(page: Page) {
-	const archivo = {
-		name: 'prologo.json',
-		mimeType: 'application/json',
-		buffer: Buffer.from(partidaEnLaParada(1, 'Rosa'))
-	};
-	await page.goto('/dev/partidas');
-	const ventana = page.waitForEvent('filechooser');
-	await page.getByRole('button', { name: 'Importar' }).click();
-	await (await ventana).setFiles(archivo);
-	await expect(page.getByRole('listitem')).toContainText('Rosa');
-	await page.goto('/plano');
-}
-
 for (const como of ['bien', 'fallando'] as const) {
 	const nombre = como === 'bien' ? 'con todo bien' : 'fallando cada reto una vez';
 	test(`el Barrio de los Casilleros de principio a fin, ${nombre}`, async ({ page, browserName }) => {
 		test.skip(browserName !== 'chromium', 'Es largo: en los demás navegadores bastan los retos sueltos');
 		test.setTimeout(180_000);
-		await llegar(page);
+		await entrarCon(page, partidaEnLaParada(1, 'Rosa'));
 		const jugador = new Jugador(page, 1);
 		await page.getByRole('link', { name: 'Barrio de los Casilleros' }).click();
 		await jugador.verEscena('El Bar La Ganzúa');
