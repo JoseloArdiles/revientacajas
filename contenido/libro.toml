@@ -18,6 +18,12 @@ es = "https://book.rustlang-es.org/ch01-03-hello-cargo.html"
 en = "https://doc.rust-lang.org/book/ch01-03-hello-cargo.html"
 
 [[seccion]]
+id = "2"
+titulo = "Programando un juego de adivinanzas"
+es = "https://book.rustlang-es.org/ch02-00-guessing-game-tutorial.html"
+en = "https://doc.rust-lang.org/book/ch02-00-guessing-game-tutorial.html"
+
+[[seccion]]
 id = "3.1"
 titulo = "Variables y mutabilidad"
 es = "https://book.rustlang-es.org/ch03-01-variables-and-mutability.html"

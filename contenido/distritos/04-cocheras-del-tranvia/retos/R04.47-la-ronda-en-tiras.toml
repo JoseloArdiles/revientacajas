@@ -1,0 +1,106 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.47"
+tipo = "ordenar"
+titulo = "La ronda en tiras"
+nivel = "N2"
+conceptos = ["C04.6", "C04.1", "C04.2"]
+estado = "borrador"
+enunciado = "La ronda pasa por los pisos del 1 al 15. En los múltiplos de 3 hay una cámara; en los de 5, un guardia; en los demás se imprime el número. Coloca las líneas que faltan. Sobran dos:"
+codigo = '''
+fn main() {
+    for piso in 1..=15 {
+        if piso % 3 == 0 && piso % 5 == 0 {
+            println!("cámara y guardia");
+        } else if piso % 3 == 0 {
+            println!("cámara");
+        } else if piso % 5 == 0 {
+            println!("guardia");
+        } else {
+            println!("{piso}");
+        }
+    }
+}
+'''
+libro = "3.5"
+explicacion = """
+El `for` da una [[vuelta]] por piso y en cada una se toma una sola [[rama]]. La pregunta doble va la primera: si se mirase antes la
+cámara, el piso 15 no llegaría a ella. Las dos líneas que sobran compilan y se ejecutan. La ronda acaba, pero no es la buena.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas vueltas tiene que dar? ¿Y en qué piso se cumplen las dos preguntas a la vez?" },
+    { herramienta = "rayos_x", texto = "Las dos que sobran tienen una pareja casi igual. En una, mira lo que hay entre los puntos y el 15; en la otra, lo que une las dos preguntas." },
+    { herramienta = "chuleta", texto = "`for n in 5..=7 {` pasa por el 5, el 6 y el 7. Y `if n > 5 && n < 7 {` pide las dos cosas: solo se cumple con el 6." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+1
+2
+cámara
+4
+guardia
+cámara
+7
+8
+cámara
+guardia
+11
+cámara
+13
+14
+cámara y guardia
+'''
+
+# Las dos preguntas sencillas van puestas: cambiadas de sitio, con sus líneas, la ronda sale igual, y el juego daría por
+# malo ese orden.
+[ordenar]
+fijas = [1, 5, 7, 9, 10, 11, 12, 13]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "for piso in 1..15 {"
+sustituye = 2
+malentendido = "el-rango-incluye-el-final"
+feedback = "Se lee «del 1 al 15», pero `..` se para antes del último: la ronda acaba en el 14, y el 15 es justo donde están las dos cosas."
+resultado = "compila"
+salida = '''
+1
+2
+cámara
+4
+guardia
+cámara
+7
+8
+cámara
+guardia
+11
+cámara
+13
+14
+'''
+
+[[ordenar.trampas]]
+texto = "if piso % 3 == 0 || piso % 5 == 0 {"
+sustituye = 3
+malentendido = "la-o-pide-las-dos"
+feedback = "A `||` le basta con una de las dos: en el piso 3 ya saldría `cámara y guardia`, y a las otras preguntas no se llegaría nunca."
+resultado = "compila"
+salida = '''
+1
+2
+cámara y guardia
+4
+cámara y guardia
+cámara y guardia
+7
+8
+cámara y guardia
+cámara y guardia
+11
+cámara y guardia
+13
+14
+cámara y guardia
+'''

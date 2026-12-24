@@ -16,6 +16,9 @@ use crate::guion::{Op, Valor};
 /// Con más paradas, el dibujo no se lee.
 const MAXIMO_DE_PARADAS: i64 = 20;
 
+/// Lo que pone en un bucle cuando se sale del que lo lleva dentro.
+const A_MEDIAS: &str = "se deja a medias";
+
 /// Las paradas de un `for` sobre un rango, en su orden, y el final si se queda fuera.
 #[derive(Debug, Default, PartialEq, Eq)]
 struct Paradas {
@@ -308,15 +311,16 @@ impl Mesa<'_> {
         }
     }
 
-    /// Sale del bucle `n` y de los que tiene dentro.
+    /// Sale del bucle `n`, que se queda con ese `detalle`, y de los que tiene dentro.
     fn salir(&mut self, n: usize, detalle: &str) -> Hecho {
         let fuera = self.e.definiciones.circuitos.split_off(n);
         let ambitos = fuera.first().map_or(0, |c| c.ambitos);
-        for c in &fuera {
+        for (dentro, c) in fuera.iter().enumerate() {
             self.dejar_la_parada(c);
+            let suyo = if dentro == 0 { detalle } else { A_MEDIAS };
             self.en_las_tarjetas(&c.cabecera, |t| {
                 t.estado = EstadoTarjeta::Bien;
-                t.detalle = detalle.into();
+                t.detalle = suyo.into();
             });
         }
         // Sigue por el bucle de fuera, si lo hay; si no, por la vía principal.
@@ -373,7 +377,7 @@ impl Mesa<'_> {
         let n = self.cual(etiqueta, "saltar")?;
         // Con una etiqueta de fuera, los bucles de dentro se dejan a medias.
         if n + 1 < self.e.definiciones.circuitos.len() {
-            self.salir(n + 1, "se deja a medias")?;
+            self.salir(n + 1, A_MEDIAS)?;
         }
         let c = self.e.definiciones.circuitos[n].clone();
         let Some(parada) = Self::parada_de(&c) else {

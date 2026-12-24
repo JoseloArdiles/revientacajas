@@ -1,0 +1,51 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.4. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.4-dos-caminos-dos-tipos.toml
+---
+{
+  "reto": "R04.4",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "`if` and `else` have incompatible types",
+          "linea": 6,
+          "columna": 9,
+          "texto": "error[E0308]: `if` and `else` have incompatible types\n --> src/main.rs:6:9\n  |\n3 |       let mensaje = if alarma {\n  |  ___________________-\n4 | |         \"¡Corre, que suena la sirena!\"\n  | |         ------------------------------ expected because of this\n5 | |     } else {\n6 | |         0\n  | |         ^ expected `&str`, found integer\n7 | |     };\n  | |_____- `if` and `else` have incompatible types",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found integer",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`if` and `else` have incompatible types",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected because of this",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "Pagas 25\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

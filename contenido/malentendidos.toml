@@ -993,6 +993,24 @@ descripcion = "Cree que el fallo de un total está siempre en la línea que suma
 cuaderno = "Si un total no cuadra, mira también qué vueltas da el bucle."
 
 [[malentendido]]
+id = "la-y-se-conforma-con-una"
+concepto = "C04.2"
+descripcion = "Cree que a `&&` le basta con que se cumpla una de las dos condiciones."
+cuaderno = "Con `&&` se tienen que cumplir las dos condiciones. Si falla una, el resultado es `false`."
+
+[[malentendido]]
+id = "la-pregunta-se-reparte"
+concepto = "C04.2"
+descripcion = "Cree que lo de delante de `&&` vale también para lo de detrás, como al hablar: `piso % 3 == 0 && 5 == 0`."
+cuaderno = "A cada lado de `&&` y de `||` va una pregunta entera: `piso % 3 == 0 && piso % 5 == 0`."
+
+[[malentendido]]
+id = "un-numero-se-recorre"
+concepto = "C04.6"
+descripcion = "Cree que `for i in 5` da cinco vueltas."
+cuaderno = "Un `for` no recorre un número suelto: necesita un rango, como `1..=5`, o una fila de cosas."
+
+[[malentendido]]
 id = "posiciones-desde-uno"
 concepto = "C02.8"
 descripcion = "Cree que la primera posición de un array es la 1."

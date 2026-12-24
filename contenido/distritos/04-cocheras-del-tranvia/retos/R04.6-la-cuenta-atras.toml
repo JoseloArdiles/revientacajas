@@ -1,0 +1,60 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.6"
+tipo = "ordenar"
+titulo = "La cuenta atrás"
+nivel = "N2"
+conceptos = ["C04.6"]
+estado = "borrador"
+enunciado = "Ordena las líneas para que la cuenta vaya del 3 al 1 y después se abra la puerta. Sobran dos:"
+codigo = '''
+fn main() {
+    for segundos in (1..=3).rev() {
+        println!("{segundos}...");
+    }
+    println!("¡BUM! La puerta está abierta.");
+}
+'''
+libro = "3.5"
+explicacion = """
+Un [[rango]] solo cuenta hacia arriba. Para contar hacia atrás se escribe al derecho, `1..=3`, y se le da la vuelta con
+`.rev()`. El `=` hace falta para que entre el 3. Lo que va detrás de la llave del `for` se hace una sola vez, al final.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Los rangos cuentan hacia arriba. ¿Cómo se le da la vuelta a uno?" },
+    { herramienta = "rayos_x", texto = "Hay tres líneas `for`. Apunta qué números da cada una: solo una pasa por el 3.", lineas = [2] },
+    { herramienta = "chuleta", texto = "`(5..=7).rev()` da 7, 6 y 5. `(5..7).rev()` da 6 y 5: el 7 no entra." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+3...
+2...
+1...
+¡BUM! La puerta está abierta.
+'''
+
+[ordenar]
+fijas = [1, 6]
+
+[[ordenar.trampas]]
+texto = "for segundos in 3..1 {"
+sustituye = 2
+malentendido = "el-rango-cuenta-hacia-atras"
+feedback = "Se lee «del 3 al 1», pero un rango no sabe bajar. `3..1` está vacío: el tranvía no para en ningún sitio y solo se oye el final."
+resultado = "compila"
+salida = '''
+¡BUM! La puerta está abierta.
+'''
+
+[[ordenar.trampas]]
+texto = "for segundos in (1..3).rev() {"
+sustituye = 2
+malentendido = "el-rango-incluye-el-final"
+feedback = "Está dado la vuelta, pero `1..3` no llega al 3: solo da el 2 y el 1. Falta el `=`."
+resultado = "compila"
+salida = '''
+2...
+1...
+¡BUM! La puerta está abierta.
+'''

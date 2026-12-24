@@ -1,16 +1,23 @@
 #:schema ../../esquema/distrito.schema.json
-# Parada 4 de la Línea 1 (canon c.1).
+# Parada 4 de la Línea 1 (canon c.1): `if` y los bucles. Tiene su plan, las cinco preguntas que hace (R04.1 y de R04.8
+# a R04.11) y los retos que fija el temario (de R04.1 a R04.6); faltan las cajas, las escenas y la caja del distrito.
+# Hasta entonces, en el plano sale «Sin servicio todavía».
 #
-# A medio hacer: `publicado = false`. Lo que falta (las cajas, la caja del distrito y el plan del
-# Jefe) sale como aviso en `cargo xtask contenido` y será un error al publicarlo.
+# R04.7 está reservado para el temario: «Salir de dos bucles a la vez» (C04.9).
 id = "04-cocheras-del-tranvia"
 parada = 4
 nombre = "Cocheras del Tranvía"
 publicado = false
-capitulos_libro = ["3.5"]
+capitulos_libro = ["3.5", "2"]
 capitulos_temario = [4]
 conceptos = [
     "C04.1", "C04.2", "C04.3", "C04.4", "C04.5", "C04.6", "C04.7", "C04.8", "C04.9", "C04.10",
 ]
+plan = "plan.md"
 desbloqueo = { tras = ["03-calle-de-los-oficios"] }
+pestillo = "La palanca de freno"
 insignia = "la_palanca_de_freno"
+
+[caja_del_distrito]
+montaje = "J04m"
+reto = "J04"

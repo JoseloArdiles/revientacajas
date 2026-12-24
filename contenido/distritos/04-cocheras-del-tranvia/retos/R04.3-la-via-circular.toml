@@ -1,0 +1,53 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.3"
+tipo = "predecir_salida"
+titulo = "La vía circular"
+nivel = "N2"
+conceptos = ["C04.4"]
+estado = "borrador"
+enunciado = "Este `loop` entrega un código al frenar. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let mut vueltas = 0;
+    let codigo = loop {
+        vueltas += 1;
+        if vueltas == 4 {
+            break vueltas * 7;
+        }
+    };
+    println!("{codigo}");
+}
+'''
+libro = "3.5"
+explicacion = """
+`break vueltas * 7` hace dos cosas: sale del [[bucle]] **y** entrega un valor. En ese momento `vueltas` vale 4, así que el
+`loop` entero vale 28, y eso es lo que guarda `codigo`. Solo `loop` puede entregar un valor: un `while` o un `for`, no.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuánto vale `vueltas` cuando la aguja da `true`? ¿Y qué lleva detrás el `break`?" },
+    { herramienta = "rayos_x", texto = "En cada vuelta, primero se suma y después se pregunta. A la línea 6 solo se llega una vez.", lineas = [4, 5, 6] },
+    { herramienta = "chuleta", texto = "En `let doble = loop { n += 1; if n == 5 { break n + n; } };`, con `n` desde 0, `doble` vale 10." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+28
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+4
+'''
+malentendido = "break-entrega-las-vueltas"
+feedback = "4 son las vueltas que da. Pero `break` no entrega el contador: entrega lo que lleva detrás, que es una cuenta."
+
+[[predecir_salida.conocidas]]
+salida = '''
+21
+'''
+malentendido = "el-valor-de-antes-de-sumar"
+feedback = "La cuenta es esa, con otro número. Cuando la aguja da `true`, la suma de la línea 4 ya está hecha: `vueltas` no vale 3."

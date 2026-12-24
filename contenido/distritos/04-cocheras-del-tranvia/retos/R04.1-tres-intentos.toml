@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.1"
+tipo = "predecir_salida"
+titulo = "Tres intentos"
+nivel = "N1"
+conceptos = ["C04.6"]
+estado = "borrador"
+enunciado = "Un `for` recorre un rango de números. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    for intento in 1..4 {
+        println!("Intento {intento}");
+    }
+}
+'''
+libro = "3.5"
+explicacion = """
+El [[rango]] `a..b` va desde `a` hasta **antes** de `b`: `1..4` son el 1, el 2 y el 3. Para incluir el 4 se escribe con un
+signo más: `1..=4`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un rango tiene dos números. ¿Se para en los dos?" },
+    { herramienta = "rayos_x", texto = "Entre los dos puntos y el último número no hay ningún `=`.", lineas = [2] },
+    { herramienta = "chuleta", texto = "`5..7` son dos números, el 5 y el 6. `5..=7` son tres: el 5, el 6 y el 7." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Intento 1
+Intento 2
+Intento 3
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+Intento 1
+Intento 2
+Intento 3
+Intento 4
+'''
+malentendido = "el-rango-incluye-el-final"
+feedback = "Se lee «del 1 al 4», y al hablar el 4 entra. En Rust, `..` se para justo antes del último: para que entre hace falta `..=`."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Intento 0
+Intento 1
+Intento 2
+Intento 3
+'''
+malentendido = "el-rango-empieza-en-cero"
+feedback = "Las posiciones de un array sí empiezan en 0. Un rango empieza donde se le dice, y aquí se le dice que en el 1."
+
+[porque]
+razones = [
+    { texto = "`a..b` va de `a` a `b`, con los dos incluidos", malentendido = "el-rango-incluye-el-final" },
+    { texto = "`a..b` empieza en `a` y se para antes de `b`", correcta = true },
+    { texto = "`a..b` cuenta desde 0, como las posiciones", malentendido = "el-rango-empieza-en-cero" },
+]

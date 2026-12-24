@@ -312,6 +312,60 @@ libro = "3.3"
 distrito = "03-calle-de-los-oficios"
 
 [[termino]]
+id = "condicion"
+termino = "condición"
+original = "condition"
+metafora = "el semáforo de la aguja"
+definicion = "La pregunta de un `if` o de un `while`. Su respuesta es `true` o `false`."
+libro = "3.5"
+distrito = "04-cocheras-del-tranvia"
+
+[[termino]]
+id = "rama"
+termino = "rama"
+original = "branch"
+metafora = "una de las vías de la aguja"
+definicion = "Lo que va entre las llaves de un `if` o de un `else`. De todas se toma una."
+libro = "3.5"
+distrito = "04-cocheras-del-tranvia"
+
+[[termino]]
+id = "bucle"
+termino = "bucle"
+original = "loop"
+metafora = "un circuito de tranvía"
+definicion = "Un trozo de programa que se repite. En Rust hay tres: `loop`, `while` y `for`."
+libro = "3.5"
+distrito = "04-cocheras-del-tranvia"
+
+[[termino]]
+id = "vuelta"
+termino = "vuelta"
+original = "iteration"
+metafora = "una pasada por el circuito"
+definicion = "Cada vez que se repite lo que hay dentro de un bucle."
+libro = "3.5"
+distrito = "04-cocheras-del-tranvia"
+
+[[termino]]
+id = "rango"
+termino = "rango"
+original = "range"
+metafora = "las paradas del recorrido"
+definicion = "Números seguidos: `1..4` son el 1, el 2 y el 3. Con `1..=4` entra también el 4."
+libro = "3.5"
+distrito = "04-cocheras-del-tranvia"
+
+[[termino]]
+id = "etiqueta-de-bucle"
+termino = "etiqueta de bucle"
+original = "loop label"
+metafora = "el nombre de la vía"
+definicion = "Un nombre para un bucle, como `'vias:`. Con él, `break` y `continue` dicen de cuál hablan."
+libro = "3.5"
+distrito = "04-cocheras-del-tranvia"
+
+[[termino]]
 id = "mover"
 termino = "mover"
 original = "move"

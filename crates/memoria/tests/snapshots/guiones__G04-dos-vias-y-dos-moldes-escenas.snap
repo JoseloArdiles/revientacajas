@@ -1,0 +1,20 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `alarmas` (i32) guarda 0 en la bandeja.
+   bandeja b1 de main
+     c3 alarmas: i32, vivo, valor 0
+── Paso 3 · línea 3
+   Línea 3: Se lee `alarmas`: vale 0. La condición `alarmas == 0` se cumple.
+   bandeja b1 de main
+     c3 alarmas: i32, vivo, valor 0
+── Paso 4 · línea 6
+   Línea 6: Artículo E0308: una vía entrega un texto y la otra, un número: `aviso` solo puede tener un tipo.
+   bandeja b1 de main
+     c3 alarmas: i32, vivo, valor 0
+   ✕ E0308 en la línea 6, relacionadas [3, 4], culpable Some("j4"), piezas []

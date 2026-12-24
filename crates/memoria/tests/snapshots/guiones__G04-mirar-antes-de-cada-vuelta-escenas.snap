@@ -1,0 +1,49 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `velocidad` (i32) guarda 40 en la bandeja.
+   bandeja b1 de main
+     c3 mut velocidad: i32, vivo, valor 40
+── Paso 3 · línea 3
+   Línea 3: Se lee `velocidad`: vale 40. Empieza el circuito de `while velocidad > 0`: da vueltas mientras la aguja esté en verde. La condición `velocidad > 0` se cumple. Vuelta 1.
+   bandeja b1 de main
+     c3 mut velocidad: i32, vivo, valor 40
+     bloque a7 (línea 3)
+── Paso 4 · línea 4
+   Línea 4: Se lee `velocidad`: vale 40.
+   bandeja b1 de main
+     c3 mut velocidad: i32, vivo, valor 40
+     bloque a7 (línea 3)
+── Paso 5 · línea 5
+   Línea 5: 40 - 20 = 20: cabe en un `i32`. `velocidad` pasa a valer 20.
+   bandeja b1 de main
+     c3 mut velocidad: i32, vivo, valor 20
+     bloque a7 (línea 3)
+── Paso 6 · línea 3
+   Línea 3: Se lee `velocidad`: vale 20. La condición `velocidad > 0` se cumple. Vuelta 2.
+   bandeja b1 de main
+     c3 mut velocidad: i32, vivo, valor 20
+     bloque a9 (línea 3)
+── Paso 7 · línea 4
+   Línea 4: Se lee `velocidad`: vale 20.
+   bandeja b1 de main
+     c3 mut velocidad: i32, vivo, valor 20
+     bloque a9 (línea 3)
+── Paso 8 · línea 5
+   Línea 5: 20 - 20 = 0: cabe en un `i32`. `velocidad` pasa a valer 0.
+   bandeja b1 de main
+     c3 mut velocidad: i32, vivo, valor 0
+     bloque a9 (línea 3)
+── Paso 9 · línea 3
+   Línea 3: Se lee `velocidad`: vale 0. La condición `velocidad > 0` no se cumple. El circuito de `while velocidad > 0` termina: la aguja está en rojo.
+   bandeja b1 de main
+     c3 mut velocidad: i32, vivo, valor 0
+── Paso 10 · línea 7
+   Línea 7: No cambia nada en la memoria.
+   bandeja b1 de main
+     c3 mut velocidad: i32, vivo, valor 0

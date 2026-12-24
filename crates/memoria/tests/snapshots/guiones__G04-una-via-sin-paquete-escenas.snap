@@ -1,0 +1,20 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `viajeros` (i32) guarda 0 en la bandeja.
+   bandeja b1 de main
+     c3 viajeros: i32, vivo, valor 0
+── Paso 3 · línea 3
+   Línea 3: Se lee `viajeros`: vale 0. La condición `viajeros > 0` no se cumple.
+   bandeja b1 de main
+     c3 viajeros: i32, vivo, valor 0
+── Paso 4 · línea 3
+   Línea 3: Artículo E0317: sin `else`, cuando la aguja da `false` no llega ningún texto a `aviso`.
+   bandeja b1 de main
+     c3 viajeros: i32, vivo, valor 0
+   ✕ E0317 en la línea 3, relacionadas [4], culpable Some("j4"), piezas []

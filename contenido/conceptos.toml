@@ -323,14 +323,17 @@ nombre = "`if`, `else if`, `else`; la condición debe ser `bool`"
 distrito = "04-cocheras-del-tranvia"
 libro = "3.5"
 llave = "La aguja de desvío"
+prerrequisitos = ["C02.5"]
+guion = "G04-la-aguja"
 
 [[concepto]]
 id = "C04.2"
-nombre = "Comparaciones (`==`, `<`, `>=`...) y lógica (`&&`, `||`, `!`)"
+nombre = "Comparaciones (`==`, `!=`, `<`, `>=`...) y lógica (`&&`, `||`, `!`)"
 distrito = "04-cocheras-del-tranvia"
 libro = "3.5"
 llave = "Dos señales a la vez"
 prerrequisitos = ["C04.1"]
+guion = "G04-el-semaforo-en-gris"
 
 [[concepto]]
 id = "C04.3"
@@ -338,7 +341,8 @@ nombre = "`if` como expresión"
 distrito = "04-cocheras-del-tranvia"
 libro = "3.5"
 llave = "El desvío que devuelve"
-prerrequisitos = ["C04.1"]
+prerrequisitos = ["C04.1", "C03.4"]
+guion = "G04-dos-vias-y-dos-moldes"
 
 [[concepto]]
 id = "C04.4"
@@ -347,6 +351,7 @@ distrito = "04-cocheras-del-tranvia"
 libro = "3.5"
 llave = "La vía circular"
 prerrequisitos = ["C04.1"]
+guion = "G04-la-palanca-de-freno"
 
 [[concepto]]
 id = "C04.5"
@@ -355,6 +360,7 @@ distrito = "04-cocheras-del-tranvia"
 libro = "3.5"
 llave = "Vueltas con condición"
 prerrequisitos = ["C04.2"]
+guion = "G04-mirar-antes-de-cada-vuelta"
 
 [[concepto]]
 id = "C04.6"
@@ -363,6 +369,7 @@ distrito = "04-cocheras-del-tranvia"
 libro = "3.5"
 llave = "De parada en parada"
 prerrequisitos = ["C04.5"]
+guion = "G04-las-paradas-del-for"
 
 [[concepto]]
 id = "C04.7"
@@ -370,7 +377,7 @@ nombre = "`for` sobre arrays"
 distrito = "04-cocheras-del-tranvia"
 libro = "3.5"
 llave = "Vagón por vagón"
-prerrequisitos = ["C04.6"]
+prerrequisitos = ["C04.6", "C02.8"]
 
 [[concepto]]
 id = "C04.8"
@@ -379,6 +386,7 @@ distrito = "04-cocheras-del-tranvia"
 libro = "3.5"
 llave = "Parada sin servicio"
 prerrequisitos = ["C04.4"]
+guion = "G04-saltarse-una-vuelta"
 
 [[concepto]]
 id = "C04.9"
@@ -387,14 +395,15 @@ distrito = "04-cocheras-del-tranvia"
 libro = "3.5"
 llave = "El nombre de la vía"
 prerrequisitos = ["C04.4"]
+guion = "G04-frenar-los-dos-circuitos"
 
 [[concepto]]
 id = "C04.10"
 nombre = "Integración: el juego de adivinar"
 distrito = "04-cocheras-del-tranvia"
-libro = "3.5"
+libro = "2"
 llave = "Adivinar el número"
-prerrequisitos = ["C04.2", "C04.4"]
+prerrequisitos = ["C04.2", "C04.4", "C02.9"]
 
 # 05-el-puerto
 

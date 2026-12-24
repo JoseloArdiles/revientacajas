@@ -1,0 +1,191 @@
+#:schema ../../../esquema/reto.schema.json
+# Solo en el escritorio, con el taller preparado. En la web, y sin el taller, la caja se abre con J04m.
+#
+# Es el clásico FizzBuzz. Aquí se escribe un programa entero, y no funciones como en J03: todavía no se sabe devolver
+# un texto, y lo que se comprueba es la ronda completa.
+id = "J04"
+tipo = "escribir"
+titulo = "La ronda del vigilante"
+nivel = "J"
+conceptos = ["C04.6", "C04.1", "C04.2"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "Escribe la ronda, del piso 1 al 15, con una línea por piso: `cámara y guardia` si es múltiplo de 3 y de 5; `cámara`, si solo lo es de 3; `guardia`, si solo lo es de 5; y, si no, el número:"
+libro = "3.5"
+explicacion = """
+El orden de las preguntas importa: se toma la primera [[rama]] que se cumple. El 15 es múltiplo de los dos, así que esa pregunta
+va antes que las otras. Y el [[rango]] lleva un `=`, o la ronda se queda en el 14. Este ejercicio es famoso: se llama *FizzBuzz*, y
+con él se ha hecho más de una entrevista de trabajo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿En qué piso se cumplen dos cosas a la vez? Entonces, ¿qué hay que preguntar primero?" },
+    { herramienta = "rayos_x", texto = "Compara tu última línea con la que se espera. Si pone `cámara`, esa pregunta está demasiado arriba; si pone 14, falta una vuelta." },
+    { herramienta = "chuleta", texto = "En palabras: para cada piso del 1 al 15, si no sobra nada ni entre 3 ni entre 5, las dos cosas; si no, si no sobra entre 3, la cámara; si no, si no sobra entre 5, el guardia; y si no, el número." },
+]
+
+[verificacion]
+resultado = "pruebas_pasan"
+
+[escribir]
+forma = "programa"
+plantilla = '''
+fn main() {
+    todo!()
+}
+'''
+solucion = '''
+fn main() {
+    for piso in 1..=15 {
+        if piso % 3 == 0 && piso % 5 == 0 {
+            println!("cámara y guardia");
+        } else if piso % 3 == 0 {
+            println!("cámara");
+        } else if piso % 5 == 0 {
+            println!("guardia");
+        } else {
+            println!("{piso}");
+        }
+    }
+}
+'''
+montaje = "J04m"
+
+# El programa no recibe nada: las cuatro pruebas piden las mismas quince líneas. Las ocultas le dan cosas que no ha
+# pedido, para comprobar que la ronda no cambia.
+[[escribir.pruebas]]
+nombre = "Los quince pisos, uno por línea y en orden"
+visible = true
+salida = '''
+1
+2
+cámara
+4
+guardia
+cámara
+7
+8
+cámara
+guardia
+11
+cámara
+13
+14
+cámara y guardia
+'''
+
+[[escribir.pruebas]]
+nombre = "La noche siguiente, la misma ronda"
+visible = true
+salida = '''
+1
+2
+cámara
+4
+guardia
+cámara
+7
+8
+cámara
+guardia
+11
+cámara
+13
+14
+cámara y guardia
+'''
+
+[[escribir.pruebas]]
+nombre = "Con prisas, tampoco se salta ningún piso"
+visible = false
+argumentos = ["deprisa"]
+salida = '''
+1
+2
+cámara
+4
+guardia
+cámara
+7
+8
+cámara
+guardia
+11
+cámara
+13
+14
+cámara y guardia
+'''
+
+[[escribir.pruebas]]
+nombre = "Aunque alguien teclee en la garita, no cambia nada"
+visible = false
+entrada = '''
+9
+'''
+salida = '''
+1
+2
+cámara
+4
+guardia
+cámara
+7
+8
+cámara
+guardia
+11
+cámara
+13
+14
+cámara y guardia
+'''
+
+[[escribir.impostores]]
+nombre = "Pregunta primero por la cámara"
+codigo = '''
+fn main() {
+    for piso in 1..=15 {
+        if piso % 3 == 0 {
+            println!("cámara");
+        } else if piso % 5 == 0 {
+            println!("guardia");
+        } else if piso % 3 == 0 && piso % 5 == 0 {
+            println!("cámara y guardia");
+        } else {
+            println!("{piso}");
+        }
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Se deja el piso 15"
+codigo = '''
+fn main() {
+    for piso in 1..15 {
+        if piso % 3 == 0 && piso % 5 == 0 {
+            println!("cámara y guardia");
+        } else if piso % 3 == 0 {
+            println!("cámara");
+        } else if piso % 5 == 0 {
+            println!("guardia");
+        } else {
+            println!("{piso}");
+        }
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Se conforma con una de las dos cosas"
+codigo = '''
+fn main() {
+    for piso in 1..=15 {
+        if piso % 3 == 0 || piso % 5 == 0 {
+            println!("cámara y guardia");
+        } else {
+            println!("{piso}");
+        }
+    }
+}
+'''

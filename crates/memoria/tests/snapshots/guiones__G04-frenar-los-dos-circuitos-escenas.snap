@@ -1,0 +1,91 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: Empieza el circuito de `for via in 1..=3`: el tranvía para 3 veces. Vuelta 1 de 3: `via` vale 1.
+   bandeja b1 de main
+     bloque a7 (línea 2)
+     c8 via: i32, vivo, valor 1
+── Paso 3 · línea 3
+   Línea 3: Empieza el circuito de `for puesto in 1..=2`: el tranvía para 2 veces. Vuelta 1 de 2: `puesto` vale 1.
+   bandeja b1 de main
+     bloque a7 (línea 2)
+     c8 via: i32, vivo, valor 1
+     bloque a12 (línea 3)
+     c13 puesto: i32, vivo, valor 1
+── Paso 4 · línea 4
+   Línea 4: Se lee `via`: vale 1. Se lee `puesto`: vale 1.
+   bandeja b1 de main
+     bloque a7 (línea 2)
+     c8 via: i32, vivo, valor 1
+     bloque a12 (línea 3)
+     c13 puesto: i32, vivo, valor 1
+── Paso 5 · línea 5
+   Línea 5: Se lee `via`: vale 1. La condición `via == 2` no se cumple.
+   bandeja b1 de main
+     bloque a7 (línea 2)
+     c8 via: i32, vivo, valor 1
+     bloque a12 (línea 3)
+     c13 puesto: i32, vivo, valor 1
+── Paso 6 · línea 3
+   Línea 3: Vuelta 2 de 2: `puesto` vale 2.
+   bandeja b1 de main
+     bloque a7 (línea 2)
+     c8 via: i32, vivo, valor 1
+     bloque a15 (línea 3)
+     c16 puesto: i32, vivo, valor 2
+── Paso 7 · línea 4
+   Línea 4: Se lee `via`: vale 1. Se lee `puesto`: vale 2.
+   bandeja b1 de main
+     bloque a7 (línea 2)
+     c8 via: i32, vivo, valor 1
+     bloque a15 (línea 3)
+     c16 puesto: i32, vivo, valor 2
+── Paso 8 · línea 5
+   Línea 5: Se lee `via`: vale 1. La condición `via == 2` no se cumple.
+   bandeja b1 de main
+     bloque a7 (línea 2)
+     c8 via: i32, vivo, valor 1
+     bloque a15 (línea 3)
+     c16 puesto: i32, vivo, valor 2
+── Paso 9 · línea 3
+   Línea 3: El circuito de `for puesto in 1..=2` termina: no quedan más paradas.
+   bandeja b1 de main
+     bloque a7 (línea 2)
+     c8 via: i32, vivo, valor 1
+── Paso 10 · línea 2
+   Línea 2: Vuelta 2 de 3: `via` vale 2.
+   bandeja b1 de main
+     bloque a18 (línea 2)
+     c19 via: i32, vivo, valor 2
+── Paso 11 · línea 3
+   Línea 3: Empieza el circuito de `for puesto in 1..=2`: el tranvía para 2 veces. Vuelta 1 de 2: `puesto` vale 1.
+   bandeja b1 de main
+     bloque a18 (línea 2)
+     c19 via: i32, vivo, valor 2
+     bloque a23 (línea 3)
+     c24 puesto: i32, vivo, valor 1
+── Paso 12 · línea 4
+   Línea 4: Se lee `via`: vale 2. Se lee `puesto`: vale 1.
+   bandeja b1 de main
+     bloque a18 (línea 2)
+     c19 via: i32, vivo, valor 2
+     bloque a23 (línea 3)
+     c24 puesto: i32, vivo, valor 1
+── Paso 13 · línea 5
+   Línea 5: Se lee `via`: vale 2. La condición `via == 2` se cumple.
+   bandeja b1 de main
+     bloque a18 (línea 2)
+     c19 via: i32, vivo, valor 2
+     bloque a23 (línea 3)
+     c24 puesto: i32, vivo, valor 1
+── Paso 14 · línea 6
+   Línea 6: Freno echado: el tranvía sale de `'vias: for via in 1..=3`.
+   bandeja b1 de main
+── Paso 15 · línea 10
+   Línea 10: No cambia nada en la memoria.
+   bandeja b1 de main

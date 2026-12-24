@@ -1,0 +1,60 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.11"
+tipo = "predecir_salida"
+titulo = "Viajeros por vagón"
+nivel = "N1"
+conceptos = ["C04.7", "C02.8"]
+estado = "borrador"
+enunciado = "Tres vagones, y en cada uno suben unos cuantos viajeros. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let viajeros = [5, 12, 7];
+    for n in viajeros {
+        println!("Suben {n}");
+    }
+}
+'''
+libro = "3.5"
+explicacion = """
+Un `for` sobre un [[array]] da una [[vuelta]] por cada pieza, en orden, y en cada una `n` **es** la pieza: 5, 12 y 7. No hace
+falta pedir ninguna posición, así que tampoco hay forma de salirse del array.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas vueltas da? ¿Qué guarda `n` en cada una?" },
+    { herramienta = "rayos_x", texto = "Detrás del `in` no hay un rango: hay una fila de casilleros.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "`for letra in ['a', 'b'] { println!(\"{letra}\"); }` imprime una `a` y, en otra línea, una `b`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Suben 5
+Suben 12
+Suben 7
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+Suben 0
+Suben 1
+Suben 2
+'''
+malentendido = "el-for-da-la-posicion"
+feedback = "Esas son las posiciones. En algunos lenguajes, un `for` las da; en Rust, sobre un array, da directamente lo que hay en cada casillero."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Suben 5 12 7
+'''
+malentendido = "el-for-lo-trae-todo-junto"
+feedback = "Son esos números, pero no a la vez: el `for` da una vuelta por cada uno, y cada `println!` escribe su propia línea."
+
+[porque]
+razones = [
+    { texto = "En cada vuelta, `n` es una pieza del array", correcta = true },
+    { texto = "En cada vuelta, `n` es una posición: 0, 1 y 2", malentendido = "el-for-da-la-posicion" },
+    { texto = "Hay una sola vuelta, y `n` es el array entero", malentendido = "el-for-lo-trae-todo-junto" },
+]

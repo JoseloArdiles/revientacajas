@@ -198,6 +198,14 @@ texto = "Las posiciones empiezan en el 0: no hay ninguna por debajo."
 patron = 'expected type'
 texto = "Aquí iba un tipo."
 
+[[error.etiquetas]]
+patron = 'this delimiter might not be properly closed\.\.\.'
+texto = "Puede que esto no se cierre donde debe..."
+
+[[error.etiquetas]]
+patron = '\.\.\.as it matches this but it has different indentation'
+texto = "...porque lo que lo cierra es esto, y no está a su misma altura."
+
 [[error.ayudas]]
 patron = 'the usage of `(?P<m>[^`]+)` is likely invalid in item context'
 texto = "`{m}` no puede ir suelto, fuera de una función."
@@ -714,6 +722,10 @@ texto = "Un `if` como este, sin nada detrás, no puede dejar ningún valor."
 [[error.etiquetas]]
 patron = 'expected because of this'
 texto = "El molde lo fijó esta primera rama."
+
+[[error.etiquetas]]
+patron = '`if` and `else` have incompatible types'
+texto = "De este `if` tiene que salir un solo tipo, venga de donde venga."
 
 [[error.ayudas]]
 patron = 'remove this semicolon to return this value'
