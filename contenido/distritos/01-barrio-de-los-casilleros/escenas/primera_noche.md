@@ -15,6 +15,10 @@ La hucha se abre con un clic pequeño. Dentro hay monedas, un sello de lacre y u
 «El Banco Central tenía quince pestillos. Ya son catorce.»
 :::
 
+:::dialogo tuerto contento
+«Y si una noche vas con prisa, está el golpe del día: cinco ruedas de lo que ya sabes, y a casa.»
+:::
+
 :::dialogo jefe
 «La próxima parada es el Mercado. Allí todo se pesa.»
 :::
