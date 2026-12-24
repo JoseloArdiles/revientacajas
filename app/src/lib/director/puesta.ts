@@ -137,6 +137,9 @@ function busca<T extends Evento['tipo']>(g: Golpe, tipo: T): De<T> | undefined {
 	return g.eventos.find((e): e is De<T> => e.tipo === tipo);
 }
 
+/** Lo que tarda en oírse la linterna, en milisegundos: después del timbre del Escribano, si lo hay. */
+const LLEGA_MONTERO = 450;
+
 const suena = (id: IdEfecto | null, cual?: number): SonidoDelPaso[] =>
 	id ? [{ id, cual, en: 0 }] : [];
 
@@ -156,7 +159,11 @@ const TOMAS: { [T in Evento['tipo']]: (evento: De<T>, golpe: Golpe) => Toma | nu
 		const pilotos = busca(g, 'PilotoEncendido');
 		return {
 			dura: DURA.ficha,
-			sonidos: fallo && !pilotos ? suena('escribano_rechaza') : [],
+			sonidos: [
+				...(fallo && !pilotos ? suena('escribano_rechaza') : []),
+				// La inspectora llega un momento después, con su parte.
+				...(explicacion.dictamen?.tipo === 'Panico' ? [{ id: 'linterna' as const, en: LLEGA_MONTERO }] : [])
+			],
 			musica: { fallo, leyendo: true },
 			anuncio: queHaPasado(explicacion, g)
 		};

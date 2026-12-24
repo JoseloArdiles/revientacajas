@@ -7,7 +7,9 @@
 	import { SvelteSet } from 'svelte/reactivity';
 	import { beforeNavigate, goto } from '$app/navigation';
 	import Panel from '#lib/cuaderno/Panel.svelte';
+	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
+	import { consejo } from '#lib/ferro/consejos.svelte.ts';
 	import Barra from '#lib/interfaz/Barra.svelte';
 	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
 	import Dialogo from '#lib/interfaz/Dialogo.svelte';
@@ -183,6 +185,8 @@
 	beforeNavigate(({ to, cancel, willUnload }) => {
 		// Al cerrar la pestaña no se puede preguntar en español, y lo que se pierde es muy poco.
 		if (willUnload || salirSinPreguntar || !sinProbar || !to) return;
+		// Con el ajuste de confirmar siempre, pregunta la página, y solo una vez.
+		if (caja && ajustes.valores.confirmarSalida) return;
 		// Pasar de una rueda a la siguiente solo cambia la dirección.
 		if (to.route.id?.includes('/rueda/') && to.params?.caja === (caja && nombreEnLaRuta(caja.id))) return;
 		cancel();
@@ -343,7 +347,7 @@
 								</div>
 							{/if}
 							<p class="falta" role="alert">{aviso}</p>
-							<div class="botones">
+							<div class="botones" {@attach foto.tuerto && consejo('pista')}>
 								<button
 									class="boton boton--principal"
 									aria-disabled={control.ocupado}
@@ -412,7 +416,7 @@
 			respuesta={golpe.respuesta}
 			relato={relatado}
 			eventos={golpe.eventos}
-			ficha={(codigo) => juego.motor.ficha_de_error(codigo)}
+			motor={juego.motor}
 			{desplegado}
 		>
 			{#if control.ofreceMarcha}
@@ -449,6 +453,8 @@
 			{quien}
 			ocupado={control.ocupado}
 			alPedir={() => void control.pedirPista()}
+			alComprarSilenciador={() => control.comprarSilenciador()}
+			alPonerSilenciador={() => control.ponerSilenciador()}
 			alCerrar={() => void cerrarPistas()}
 		/>
 	{:else if chuleta?.ejemplo}

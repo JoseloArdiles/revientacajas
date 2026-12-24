@@ -25,7 +25,8 @@ export async function entrarCon(page: Page, partida: string, ruta = '/plano', co
 	const ventana = page.waitForEvent('filechooser');
 	await page.getByRole('button', { name: 'Importar' }).click();
 	await (await ventana).setFiles(archivo);
-	await expect(page.getByRole('listitem')).toHaveCount(1);
+	// «No hay ninguna.» también es un elemento de la lista.
+	await expect(page.getByRole('listitem').getByRole('button', { name: 'Abrir' })).toHaveCount(1);
 	await page.goto(ruta);
 }
 

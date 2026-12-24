@@ -1,11 +1,13 @@
 <script lang="ts">
 	// La cerradura (P08). La rueda de la dirección es solo informativa: la que toca la dice el núcleo.
 	import { untrack } from 'svelte';
-	import { goto } from '$app/navigation';
+	import { beforeNavigate, goto } from '$app/navigation';
 	import Cerradura from '#lib/cerradura/Cerradura.svelte';
 	import Taquilla from '#lib/cerradura/Taquilla.svelte';
 	import Escenas from '#lib/escena/Escenas.svelte';
+	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
+	import Dialogo from '#lib/interfaz/Dialogo.svelte';
 	import Problema from '#lib/interfaz/Problema.svelte';
 	import type { Parada } from '#lib/nucleo/motor.ts';
 	import { cajaDeLaRuta, rutaDelResumen, rutaDeParada, rutaDeRueda } from '#lib/rutas.ts';
@@ -58,6 +60,21 @@
 		if (caja) void goto(rutaDelResumen(caja), { replace: true });
 	}
 
+	// «Confirmar al salir de una caja» (Ajustes, Juego). De serie no se pregunta, porque no se pierde nada.
+	let adonde = $state.raw<URL>();
+	let seguro = false;
+	beforeNavigate(({ to, cancel, willUnload }) => {
+		if (seguro || willUnload || !to || !ajustes.valores.confirmarSalida) return;
+		if (!lista || !juego.vista?.en_juego || juego.vista.en_juego.abierta) return;
+		if (to.route.id?.includes('/rueda/') && to.params?.caja === params.caja) return;
+		cancel();
+		adonde = to.url;
+	});
+	function salir() {
+		seguro = true;
+		if (adonde) void goto(adonde);
+	}
+
 	const cerradura = $derived(juego.vista?.en_juego?.cerradura);
 	const escena = $derived(juego.escenaPendiente(data.parada));
 </script>
@@ -84,6 +101,15 @@
 		{/if}
 	{/key}
 {/if}
+
+<Dialogo bind:abierto={() => adonde !== undefined, () => (adonde = undefined)} titulo="¿Salir de la caja?">
+	<p>Se queda como está, para seguir cuando quieras. Lo que tengas a medias en esta rueda no se guarda.</p>
+	{#snippet botones()}
+		<button class="boton boton--secundario" onclick={salir}>Salir</button>
+		<!-- svelte-ignore a11y_autofocus -->
+		<button autofocus class="boton boton--principal" onclick={() => (adonde = undefined)}>Seguir en la caja</button>
+	{/snippet}
+</Dialogo>
 
 <style>
 	main {

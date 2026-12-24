@@ -2,7 +2,8 @@
 // cada uno, y `CodigoLeible` los pinta donde encuentra `@@h0@@`, `@@h1@@`...
 import type { Ficha, VistaCuerpo, VistaHueco } from '#lib/nucleo/motor.ts';
 
-type VistaZona = Extract<VistaCuerpo, { tipo: 'Arreglar' }>['zonas'][number];
+type CuerpoArreglar = Extract<VistaCuerpo, { tipo: 'Arreglar' }>;
+type VistaZona = CuerpoArreglar['zonas'][number];
 
 export const idDeHueco = (cual: number): string => `h${cual}`;
 
@@ -43,6 +44,21 @@ const juntar = (fichas: readonly Ficha[]) => fichas.map((f) => f.texto).join('')
 /** La línea, desde 1, en la que empieza la ficha número `cual`. */
 export const lineaDeFicha = (fichas: readonly Ficha[], cual: number): number =>
 	juntar(fichas.slice(0, cual)).split('\n').length;
+
+/** Cada arreglo que se ofrece, en palabras: qué queda en cada línea. */
+export const arreglosEnPalabras = (
+	{ arreglos, zonas }: CuerpoArreglar,
+	fichas: readonly Ficha[]
+): string[] =>
+	arreglos.map((valores) =>
+		valores
+			.map((valor, i) => {
+				const queda = valor.trim() ? `\`${valor}\`` : 'nada';
+				const linea = lineaDeFicha(fichas, zonas[i]?.desde ?? 0);
+				return valores.length > 1 ? `Línea ${linea}: ${queda}` : queda;
+			})
+			.join('. ')
+	);
 
 /** Con qué empieza cada campo: los huecos, vacíos; las zonas, con lo que ya hay escrito. */
 export function alEmpezar(cuerpo: VistaCuerpo): Record<string, string> {

@@ -4,6 +4,7 @@
 	//
 	// Lo que dice el dibujo está escrito debajo, así que para el lector de pantalla el dibujo no cuenta.
 	import Mecanismo from '#lib/caja/Mecanismo.svelte';
+	import { consejo } from '#lib/ferro/consejos.svelte.ts';
 	import type { VistaRueda } from '#lib/nucleo/motor.ts';
 	import * as textos from '#lib/textos.ts';
 
@@ -17,7 +18,7 @@
 	);
 </script>
 
-<div class="ruedas" data-testid="ruedas" style:--cuantas={ruedas.length}>
+<div class="ruedas" data-testid="ruedas" style:--cuantas={ruedas.length} {@attach consejo('ruedas')}>
 	<Mecanismo ruedas={ruedas.map((r) => r.estado)} cae={alineadas === ruedas.length} />
 	<div class={['rotulos', ruedas.length > 6 && 'muchas']} aria-hidden="true">
 		{#each ruedas as rueda, i (i)}

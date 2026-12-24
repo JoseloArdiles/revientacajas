@@ -1,15 +1,16 @@
 <script lang="ts">
 	// Ferro señala algo (CMP-27): llega andando de lado, levanta la pinza y deja al lado una etiqueta con el consejo.
-	// No se lleva el foco ni tapa lo que señala, y se va con «Entendido» o al usarlo. Con las animaciones reducidas
+	// No se lleva el foco ni tapa lo que señala, y se va con «Entendido» o al usarlo. Al irse, el foco vuelve a donde estaba. Con las animaciones reducidas
 	// aparece sin andar; con las mínimas, o si se le pide que no ande, lo señala un marco de latón.
 	//
 	// Va una sola vez, en el marco del juego. Qué se puede señalar lo dice cada pantalla: `consejos.svelte.ts`.
+	import { tick } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { explorado } from '#lib/estado/lecturas.ts';
 	import { sonido } from '#lib/estado/sonido.svelte.ts';
 	import Cangrejo from './Cangrejo.svelte';
-	import { consejos } from './consejos.svelte.ts';
+	import { consejos, type Consejo } from './consejos.svelte.ts';
 
 	/** Lo que mide él, el aire que deja y lo que tarda en llegar. */
 	const TAM = 64;
@@ -108,6 +109,23 @@
 		if (from?.route.id !== to?.route.id) consejos.otraPantalla();
 	});
 
+	/** Con el ratón o el dedo, el foco se queda donde está: puede ser en una rueda a medio escribir. */
+	const sinFoco = (e: MouseEvent) => e.preventDefault();
+	/** Dónde estaba el foco antes de llegar aquí con el teclado. */
+	let antes: HTMLElement | undefined;
+	function entra(e: FocusEvent) {
+		const de = e.relatedTarget;
+		if (de instanceof HTMLElement && !grupo?.contains(de)) antes = de;
+	}
+	async function entendido(cual: Consejo) {
+		const estabaAqui = grupo?.contains(document.activeElement);
+		const sitio = donde;
+		consejos.entendido(cual);
+		if (!estabaAqui) return;
+		await tick();
+		(antes?.isConnected ? antes : sitio)?.focus();
+	}
+
 	/** Le hace gracia. Y a quien le toca cinco veces seguidas, también. */
 	function tocar() {
 		sonido.tocar('ui_tecla');
@@ -130,15 +148,28 @@
 				style:top="{y}px"
 				style:--tam="{TAM}px"
 				style:gap="{AIRE}px"
+				onfocusin={entra}
 			>
 				{#if sale}
-					<button bind:this={cangrejo} type="button" class="cangrejo" aria-label="Tocar a Ferro" onclick={tocar}>
+					<button
+						bind:this={cangrejo}
+						type="button"
+						class="cangrejo"
+						aria-label="Tocar a Ferro"
+						onmousedown={sinFoco}
+						onclick={tocar}
+					>
 						<Cangrejo {andando} senala={!andando} />
 					</button>
 				{/if}
 				<div class={['etiqueta', { espera: andando }]}>
 					<p><span class="solo-lector">Consejo de Ferro: </span>{actual.texto}</p>
-					<button type="button" class="boton boton--secundario" onclick={() => consejos.entendido(actual.cual)}>
+					<button
+						type="button"
+						class="boton boton--secundario"
+						onmousedown={sinFoco}
+						onclick={() => void entendido(actual.cual)}
+					>
 						Entendido
 					</button>
 				</div>

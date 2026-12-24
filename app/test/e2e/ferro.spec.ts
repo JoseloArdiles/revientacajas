@@ -39,6 +39,17 @@ test('señala dónde se está sin taparlo ni llevarse el foco, y no vuelve a dec
 	await expect(ferro(page)).toHaveCount(0);
 });
 
+test('con el teclado, al cerrarlo el foco vuelve a donde estaba', async ({ page }) => {
+	await entrar(page, '/cuaderno/glosario');
+	await expect(entendido(page)).toBeVisible();
+	const enlace = page.getByRole('link').first();
+	await enlace.focus();
+	await entendido(page).focus();
+	await page.keyboard.press('Enter');
+	await expect(ferro(page)).toHaveCount(0);
+	await expect(enlace).toBeFocused();
+});
+
 test('en el móvil cabe, y señala también si no anda', async ({ page }) => {
 	await page.setViewportSize({ width: 360, height: 740 });
 	await entrar(page);

@@ -5,10 +5,16 @@
 	//
 	// Está dibujada entera, sin imágenes, y quieta. Es de adorno: quien la usa escribe debajo cuántos van.
 	import '#lib/caja/materiales.css';
+	import { esmalteDe, puesto } from '#lib/coleccion/puesto.svelte.ts';
 	import type { VistaPartida } from '#lib/nucleo/motor.ts';
 
-	/** Sin partida, todos echados. */
-	let { vista }: { vista?: VistaPartida } = $props();
+	interface Props {
+		/** Sin partida, todos echados. */
+		vista?: VistaPartida;
+		/** Se ha tocado la esfera del dial: en el cero, o en otro sitio. */
+		alTocarElDial?: (enElCero: boolean) => void;
+	}
+	let { vista, alTocarElDial }: Props = $props();
 
 	const id = $props.id();
 	const pestillos = $derived(
@@ -17,10 +23,21 @@
 			return !pestillo || pestillo === 'ninguno' ? 'echado' : pestillo;
 		})
 	);
+	/** El centro del dial, su radio, y el del dedo alrededor del cero, en las medidas del dibujo. */
+	const DIAL = { x: 300, y: 302, radio: 106, cero: 242, dedo: 30 };
+	function tocada(e: MouseEvent & { currentTarget: SVGSVGElement }) {
+		const { left, top, width } = e.currentTarget.getBoundingClientRect();
+		const x = ((e.clientX - left) * 600) / width;
+		const y = ((e.clientY - top) * 600) / width;
+		if (Math.hypot(x - DIAL.x, y - DIAL.y) > DIAL.radio) return;
+		alTocarElDial?.(Math.hypot(x - DIAL.x, y - DIAL.cero) <= DIAL.dedo);
+	}
 	const NUMEROS = Array.from({ length: 10 }, (_, i) => i * 10);
 </script>
 
-<svg viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+<!-- Con el teclado, lo mismo lo hace la tecla 0 en la portada. -->
+<!-- svelte-ignore a11y_click_events_have_key_events -->
+<svg viewBox="0 0 600 600" aria-hidden="true" focusable="false" onclick={tocada}>
 	<defs>
 		<linearGradient id="{id}-chapa" x1=".15" y1="0" x2=".85" y2="1">
 			<stop offset="0" stop-color="var(--chapa-luz)" /><stop offset=".3" stop-color="var(--chapa)" />
@@ -38,6 +55,10 @@
 		<linearGradient id="{id}-dorado">
 			<stop offset="0" stop-color="var(--metal-sombra)" /><stop offset=".35" stop-color="var(--metal-luz)" />
 			<stop offset=".7" stop-color="var(--pan-de-oro)" /><stop offset="1" stop-color="var(--metal-sombra)" />
+		</linearGradient>
+		<linearGradient id="{id}-esmalte" x1=".15" y1="0" x2=".85" y2="1">
+			<stop offset="0" stop-color="#fff" stop-opacity=".5" /><stop offset=".35" stop-color="#fff" stop-opacity=".06" />
+			<stop offset=".7" stop-color="#000" stop-opacity=".18" /><stop offset="1" stop-color="#fff" stop-opacity=".2" />
 		</linearGradient>
 	</defs>
 
@@ -89,6 +110,9 @@
 	<!-- El dial. -->
 	<circle class="caida" cx="304" cy="312" r="106" />
 	<circle class="placa" cx="300" cy="302" r="106" fill="url(#{id}-laton)" />
+	<!-- El anillo, con el esmalte que se lleva puesto. -->
+	<circle class="anillo" cx="300" cy="302" r="96" style:stroke={esmalteDe(puesto.esmalte).color} />
+	<circle class="luz-del-anillo" cx="300" cy="302" r="96" stroke="url(#{id}-esmalte)" />
 	<circle class="esfera" cx="300" cy="302" r="87" />
 	<g fill="none" stroke="var(--tinta-esfera)" transform="rotate(-90 300 302)">
 		<circle cx="300" cy="302" r="80" stroke-width="6" pathLength="1000" stroke-dasharray="1.6 8.4" />
@@ -185,6 +209,15 @@
 		fill: var(--marfil-esfera);
 		stroke: var(--metal-sombra);
 		stroke-width: 2;
+	}
+	.anillo,
+	.luz-del-anillo {
+		fill: none;
+		stroke-width: 13;
+	}
+	/* Al abrir la partida, el que se lleva puesto se sabe un momento después. */
+	.anillo {
+		transition: stroke var(--dur-tema);
 	}
 	.sombra-de-aguja {
 		fill: rgb(0 0 0 / 0.2);

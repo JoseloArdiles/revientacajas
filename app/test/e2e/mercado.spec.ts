@@ -3,7 +3,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { Jugador, partidaEnLaParada } from './jugador.ts';
-import { abrirCaja, entrarCon, leerElPlan, quieta, seExplica } from './recorrido.ts';
+import { abrirCaja, descansar, entrarCon, leerElPlan, quieta, seExplica } from './recorrido.ts';
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -55,7 +55,8 @@ async function abrirReto(page: Page, reto: string) {
 
 for (const [reto, tipo] of [
 	['R02.19', 'marcar varias opciones'],
-	['R02.2', 'tres huecos con fichas'],
+	['R02.2', 'elegir el tipo de cada dato en una tabla'],
+	['R02.11', 'un hueco con fichas'],
 	['R02.6', 'un programa que compila y se detiene al ejecutar'],
 	['R02.20', 'leer una ficha del Escribano']
 ] as const) {
@@ -76,6 +77,77 @@ test('con varias buenas, acertar solo una no abre la rueda', async ({ page }) =>
 	await page.getByRole('button', { name: 'Probar combinación' }).click();
 	expect(await seExplica(page)).not.toMatch(/^La rueda encaja/);
 	await expect(page.locator('section.resultado')).toContainText('Falta 1 opción');
+});
+
+test('al elegir tipos, uno que vale sin ser el mejor cuenta, y se dice cuál lo es', async ({ page }) => {
+	await abrirReto(page, 'R02.2');
+	const tipo = (dato: string) => page.getByRole('combobox', { name: `Tipo ${dato}` });
+	const saldo = tipo('Saldo de un cliente, que puede bajar de cero');
+	await saldo.selectOption('i32');
+	// Con el teclado se pasa de una fila a otra, y lo que falta se dice en vez de no hacer nada.
+	await saldo.press('Tab');
+	const gramos = tipo('Gramos de una pieza: las hay de hasta 900');
+	await expect(gramos).toBeFocused();
+	await gramos.selectOption('i32');
+	await page.keyboard.press('Control+Enter');
+	await expect(page.getByRole('alert')).toHaveText('Elige el tipo que falta antes de probar.');
+	const precio = tipo('Precio de cada gramo');
+	await expect(precio).toBeFocused();
+	await precio.selectOption('f64');
+	await page.keyboard.press('Control+Enter');
+	expect(await seExplica(page)).toBe('La rueda encaja');
+	await expect(page.getByRole('row', { name: /^Gramos de una pieza/ })).toContainText('Vale. Mejor aún, u32');
+	await expect(page.locator('section.resultado')).toContainText('un peso no baja de cero');
+});
+
+test('lo que se lee después de contestar y al margen se apunta', async ({ page }) => {
+	const errores: string[] = [];
+	page.on('console', (m) => m.type() === 'error' && errores.push(m.text()));
+	// Ningún reto de esta versión trae un aviso del compilador: se le pone uno al de la página 4 del plan.
+	await page.route('**/contenido/distritos/02-*.json', async (ruta) => {
+		const respuesta = await ruta.fetch();
+		const distrito = (await respuesta.json()) as { retos: { id: string; avisos?: object[] }[] };
+		distrito.retos.find((r) => r.id === 'R02.1')!.avisos = [
+			{
+				codigo: 'unused_variables',
+				linea: 2,
+				texto: 'warning: unused variable: `parte`\n --> src/main.rs:2:9',
+				partes: [{ clase: 'Mensaje', original: 'unused variable: `parte`', traduccion: 'No se usa `parte`.', en: 9 }]
+			}
+		];
+		await ruta.fulfill({ response: respuesta, json: distrito });
+	});
+	await entrarCon(page, partidaEnLaParada(2, 'Rosa'), '/distrito/2/plan?pagina=4');
+	const jugador = new Jugador(page, 2);
+	await jugador.contestar(true);
+	expect(await seExplica(page)).toMatch(/^La rueda encaja/);
+
+	const otras = page.getByRole('group').filter({ hasText: 'Por qué no eran las demás opciones' });
+	await otras.locator('summary').click();
+	await expect(otras.locator('.otra')).toHaveCount(3);
+	await expect(otras.locator('.otra p').first()).toHaveText(/\S.{15,}/s);
+	const nota = page.getByRole('group').filter({ hasText: 'Nota al margen.' });
+	await expect(nota.locator('summary')).toHaveText(/No se usa parte\./);
+	await nota.locator('summary').click();
+	await expect(nota.getByRole('region', { name: 'Mensaje de rustc, línea 2' })).toBeVisible();
+	await descansar(page);
+
+	// Un detalle de los que esconde el plan: es una de las pistas del giro.
+	await page.goto('/distrito/2/plan?pagina=8');
+	const quemadura = page.getByText(/asoma una quemadura vieja/);
+	await expect(quemadura).toBeHidden();
+	await page.getByText('Mirar de cerca').click();
+	await expect(quemadura).toBeVisible();
+	await descansar(page);
+
+	for (const [insignia, lleva] of [
+		['y_por_que_no_la_otra', 'Llevas 1 de 15.'],
+		['notas_al_margen', 'Llevas 1 de 10.']
+	] as const) {
+		await page.goto(`/insignias?ver=${insignia}`);
+		await expect(page.getByText(lleva)).toBeVisible();
+	}
+	expect(errores).toEqual([]);
 });
 
 test('al arreglar solo lo que enseña la ficha, avisa de lo que queda por salir', async ({ page }) => {

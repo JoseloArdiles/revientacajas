@@ -92,7 +92,7 @@
 			explicacion={resuelto.explicacion}
 			respuesta={resuelto.respuesta}
 			relato={relato({ ...resuelto, eventos: [], antes: vista, despues: vista, quienVende: 'El Jefe' })}
-			ficha={(codigo) => motor.ficha_de_error(codigo)}
+			{motor}
 			desplegado
 		>
 			{@render seguir?.()}

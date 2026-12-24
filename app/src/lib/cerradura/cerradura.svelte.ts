@@ -183,6 +183,22 @@ export class ControlDeCerradura {
 		await this.hacer({ tipo: 'PedirPista', reto: reto.id });
 	}
 
+	/** El del carrito: sale del monedero, no de lo que da la rueda. */
+	async comprarSilenciador(): Promise<void> {
+		await this.hacer({ tipo: 'ComprarSilenciador' });
+		if (this.error || !juego.vista) return;
+		this.visto = { ...this.visto, monedas: juego.vista.monedas };
+		anunciador().decir('Silenciador comprado.');
+	}
+
+	/** Se pone antes de probar, y vale para esta combinación. */
+	async ponerSilenciador(): Promise<void> {
+		const caja = this.caja.caja;
+		if (!caja || this.fase !== 'pregunta') return;
+		await this.hacer({ tipo: 'PonerSilenciador', caja: caja.id });
+		if (!this.error) anunciador().decir('Silenciador puesto.');
+	}
+
 	async bajarMarcha(aceptar: boolean): Promise<void> {
 		const caja = this.caja.caja;
 		if (caja) await this.hacer({ tipo: 'BajarMarcha', caja: caja.id, aceptar });

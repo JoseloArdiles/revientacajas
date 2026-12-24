@@ -13,6 +13,7 @@
 			'Senalar',
 			'Arreglar',
 			'Traza',
+			'ElegirTipo',
 			'Escribir'
 		].includes(tipo);
 </script>
@@ -22,6 +23,7 @@
 	import type { Ficha } from '#lib/nucleo/motor.ts';
 	import Arreglar from './Arreglar.svelte';
 	import Compila from './Compila.svelte';
+	import ElegirTipo from './ElegirTipo.svelte';
 	import Escribir from './Escribir.svelte';
 	import Hueco, { type EnLosHuecos } from './Hueco.svelte';
 	import LeerFicha from './LeerFicha.svelte';
@@ -33,6 +35,7 @@
 	import Traza from './Traza.svelte';
 
 	interface Props {
+		id: string;
 		cuerpo: VistaCuerpo;
 		resuelto?: Resuelto;
 		alCambiar: (borrador: Borrador) => void;
@@ -44,7 +47,7 @@
 		fichas: readonly Ficha[];
 	}
 
-	let { cuerpo, resuelto, alCambiar, lineas, huecos, fichas }: Props = $props();
+	let { id, cuerpo, resuelto, alCambiar, lineas, huecos, fichas }: Props = $props();
 
 	let puesto = $state<{ elegir?: (cual: number) => void }>();
 
@@ -72,8 +75,10 @@
 	<Arreglar bind:this={puesto} {cuerpo} {resuelto} {alCambiar} {huecos} {fichas} />
 {:else if cuerpo.tipo === 'Traza'}
 	<Traza {cuerpo} {resuelto} {alCambiar} />
+{:else if cuerpo.tipo === 'ElegirTipo'}
+	<ElegirTipo {cuerpo} {resuelto} {alCambiar} />
 {:else if cuerpo.tipo === 'Escribir'}
-	<Escribir {cuerpo} {resuelto} {alCambiar} />
+	<Escribir {id} {cuerpo} {resuelto} {alCambiar} />
 {:else}
 	<p>Este tipo de reto todavía no tiene pantalla.</p>
 {/if}

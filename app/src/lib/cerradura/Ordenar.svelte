@@ -190,7 +190,7 @@
 		margin-right: 1ch;
 		color: var(--texto-tenue);
 		font-family: var(--fuente-codigo);
-		font-size: 1rem;
+		font-size: calc(1rem * var(--escala-codigo, 1));
 		text-align: right;
 	}
 	.renglon {

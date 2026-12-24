@@ -3,7 +3,7 @@
 	// el nivel 2 se elige el arreglo; en el 3 se escribe, solo dentro de las zonas marcadas del código.
 	import type { Ficha } from '#lib/nucleo/motor.ts';
 	import type { EnLosHuecos } from './Hueco.svelte';
-	import { enOrden, lineaDeFicha } from './huecos.ts';
+	import { arreglosEnPalabras, enOrden } from './huecos.ts';
 	import MensajeRustc from './MensajeRustc.svelte';
 	import Opciones from './Opciones.svelte';
 	import SalidaTerminal from './SalidaTerminal.svelte';
@@ -24,18 +24,7 @@
 		if (eligiendo) elegido = cual;
 	}
 
-	const lineas = $derived(cuerpo.zonas.map((zona) => lineaDeFicha(fichas, zona.desde)));
-	/** Cada arreglo, en palabras: qué queda en cada línea. */
-	const opciones = $derived(
-		cuerpo.arreglos.map((valores) => ({
-			texto: valores
-				.map((valor, i) => {
-					const queda = valor.trim() ? `\`${valor}\`` : 'nada';
-					return valores.length > 1 ? `Línea ${lineas[i]}: ${queda}` : queda;
-				})
-				.join('. ')
-		}))
-	);
+	const opciones = $derived(arreglosEnPalabras(cuerpo, fichas).map((texto) => ({ texto })));
 	const buenas = $derived(
 		resuelto?.explicacion.soluciones.flatMap(({ respuesta }) =>
 			respuesta.tipo === 'Opcion' ? [respuesta.indice] : []

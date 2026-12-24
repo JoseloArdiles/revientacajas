@@ -4,21 +4,21 @@
 	// puede hacer ahora.
 	import { onMount, type Snippet } from 'svelte';
 	import CodigoLeible from '#lib/codigo/CodigoLeible.svelte';
+	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
+	import { leido } from '#lib/estado/lecturas.ts';
 	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
-	import type {
-		Evento,
-		Explicacion,
-		FichaError,
-		Respuesta,
-		VistaReto
-	} from '#lib/nucleo/motor.ts';
+	import type { Evento, Explicacion, Motor, Parte, Respuesta, VistaReto } from '#lib/nucleo/motor.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 	import * as textos from '#lib/textos.ts';
+	import ComoEstaHecho from './ComoEstaHecho.svelte';
 	import Diferencias from './Diferencias.svelte';
 	import EnPalabras, { seDice } from './EnPalabras.svelte';
 	import FichaEscribano from './FichaEscribano.svelte';
+	import NotaAlMargen from './NotaAlMargen.svelte';
+	import { otrasOpciones } from './otras.ts';
+	import ParteInspectora from './ParteInspectora.svelte';
 	import type { Relato } from './relato.ts';
 	import SalidaTerminal from './SalidaTerminal.svelte';
 	import { loQuePasa } from './tipos.ts';
@@ -30,7 +30,8 @@
 		respuesta: Respuesta | null;
 		relato: Relato;
 		eventos?: readonly Evento[];
-		ficha: (codigo: string) => FichaError | undefined;
+		/** El que ha corregido: sabe las fichas de los errores y por qué no eran las demás opciones. */
+		motor: Motor;
 		/** El mensaje de `rustc` sale desplegado. */
 		desplegado?: boolean;
 		/** Los botones. */
@@ -43,7 +44,7 @@
 		respuesta,
 		relato,
 		eventos = [],
-		ficha,
+		motor,
 		desplegado = false,
 		children
 	}: Props = $props();
@@ -60,25 +61,27 @@
 			: []
 	);
 
+	/** Lo que se dice de una parte. En una tabla, delante va el dato de su fila. */
+	function loQueDice(parte: Parte | null, cual: number): string[] {
+		if (!parte?.comentario) return [];
+		const fila = reto.cuerpo.tipo === 'ElegirTipo' ? reto.cuerpo.filas[cual] : undefined;
+		return [fila ? `**${fila.dato}:** ${parte.comentario}` : parte.comentario];
+	}
 	/** Lo que se le dice a quien ha fallado sobre lo que eligió. Dos partes pueden decir lo mismo. */
 	const tentaba = $derived.by(() => {
 		if (bien || !respuesta) return [];
 		const partes = [...explicacion.partes, explicacion.conjunto];
-		const dicen = partes.flatMap((p) => (p?.comentario && p.estado !== 'Bien' ? [p.comentario] : []));
-		return [...new Set(dicen)];
+		return [...new Set(partes.flatMap((p, i) => (p?.estado === 'Bien' ? [] : loQueDice(p, i))))];
 	});
-	/** Lo que se escribe no es una opción que tentara. */
+	/** Lo que se escribe no es una opción que tentara, y en una tabla se elige fila a fila. */
 	const escrita = $derived(
-		respuesta?.tipo === 'Casillas' || respuesta?.tipo === 'Zonas' || respuesta?.tipo === 'Programa'
+		['Casillas', 'Zonas', 'Programa', 'Tipos'].includes(respuesta?.tipo ?? '')
 	);
 	/** Al acertar, una respuesta válida pero mejorable lleva su nota. */
 	const notas = $derived(
-		bien
-			? explicacion.partes.flatMap((p) =>
-					p.estado === 'BienConNota' && p.comentario ? [p.comentario] : []
-				)
-			: []
+		bien ? explicacion.partes.flatMap((p, i) => (p.estado === 'BienConNota' ? loQueDice(p, i) : [])) : []
 	);
+	const equivocadas = $derived(otrasOpciones(motor, reto, respuesta));
 
 	const llaves = $derived(
 		eventos.flatMap((e) => {
@@ -90,14 +93,12 @@
 	const refuerzo = $derived(eventos.find((e) => e.tipo === 'RefuerzoOfrecido'));
 	const tanteo = $derived(eventos.some((e) => e.tipo === 'TanteoDetectado'));
 
-	let vistas = false;
-	/** Mirar las demás maneras cuenta para una insignia. */
-	function verOtras() {
-		if (vistas || !juego.vista) return;
-		vistas = true;
-		void juego
-			.jugar({ tipo: 'RegistrarLectura', lectura: { tipo: 'OtrosArreglos', reto: reto.id } })
-			.catch(console.error);
+	/** Mirar las demás maneras, o por qué no eran las demás opciones, cuenta para una insignia. */
+	const apuntadas = new Set<string>();
+	function alAbrir(e: Event & { currentTarget: HTMLDetailsElement }, tipo: 'OtrosArreglos' | 'Distractor') {
+		if (!e.currentTarget.open || apuntadas.has(tipo)) return;
+		apuntadas.add(tipo);
+		leido({ tipo, reto: reto.id });
 	}
 
 	const ICONO = { bien: 'exito', mal: 'error', neutro: 'info' } as const;
@@ -144,7 +145,7 @@
 	{#each notas as nota (nota)}<p><Texto texto={nota} /></p>{/each}
 
 	{#if otras.length > 0}
-		<details ontoggle={(e) => e.currentTarget.open && verOtras()}>
+		<details ontoggle={(e) => alAbrir(e, 'OtrosArreglos')}>
 			<summary>{reto.cuerpo.tipo === 'Arreglar' ? 'Otros arreglos que valen' : 'Otras formas de escribirlo'}</summary>
 			{#each otras as { respuesta: otra, comentario }, i (i)}
 				<div class="otra">
@@ -160,29 +161,46 @@
 		{#each tentaba as comentario (comentario)}<p><Texto texto={comentario} /></p>{/each}
 	{/if}
 
+	{#if equivocadas.length > 0}
+		<details ontoggle={(e) => alAbrir(e, 'Distractor')}>
+			<summary>Por qué no eran las demás opciones</summary>
+			{#each equivocadas as { opcion, porque }, i (i)}
+				<div class="otra">
+					{#if 'salida' in opcion}
+						<SalidaTerminal
+							salida={opcion.salida}
+							mostrarEspacios={reto.cuerpo.tipo === 'PredecirSalida' && reto.cuerpo.mostrar_espacios}
+						/>
+					{:else}
+						<strong><Texto texto={opcion.texto} /></strong>
+					{/if}
+					<p><Texto texto={porque} /></p>
+				</div>
+			{/each}
+		</details>
+	{/if}
+
 	{#if dictamen?.tipo === 'NoCompila'}
 		{#each dictamen.errores as error, i (i)}
 			<FichaEscribano
 				{error}
-				ficha={ficha(error.codigo)}
+				ficha={motor.ficha_de_error(error.codigo)}
 				acertado={bien && reto.cuerpo.tipo === 'Compila'}
 				desplegado={desplegado && i === 0}
 				todavia={reto.cuerpo.tipo === 'Arreglar' && !!respuesta}
 			/>
 		{/each}
 	{:else if dictamen?.tipo === 'Panico'}
-		<Bocadillo
-			quien="Montero"
-			gesto="serio"
-			texto={`Compiló, pero se detuvo en la línea ${dictamen.linea}: \`${dictamen.mensaje}\`.`}
-			pequeno
-		/>
+		<ParteInspectora linea={dictamen.linea} mensaje={dictamen.mensaje} />
 	{:else if dictamen?.tipo === 'Compila' && reto.cuerpo.tipo === 'Arreglar'}
 		<p>Con ese cambio compila, pero imprime otra cosa:</p>
 		<SalidaTerminal salida={{ texto: dictamen.salida }} />
 	{:else if dictamen?.tipo === 'NoTermina'}
 		<p>El programa compila, pero no termina nunca.</p>
 	{/if}
+	{#each explicacion.avisos as aviso, i (i)}
+		<NotaAlMargen {aviso} ficha={motor.ficha_de_error(aviso.codigo)} />
+	{/each}
 
 	{#if refuerzo?.tipo === 'RefuerzoOfrecido'}
 		<div class="refuerzo">
@@ -199,6 +217,8 @@
 		<h3>Qué ha cambiado</h3>
 		{#each llaves as frase (frase)}<p>{frase}</p>{/each}
 	{/if}
+
+	{#if ajustes.valores.comoEstaHecho}<ComoEstaHecho tipo={reto.cuerpo.tipo} />{/if}
 
 	{#if children}<div class="botones">{@render children()}</div>{/if}
 	{#if relato.vuelve}<p class="vuelve">{relato.vuelve}</p>{/if}
@@ -241,11 +261,11 @@
 		font-size: 1.125rem;
 	}
 	p {
-		max-width: 64ch;
+		max-width: var(--medida);
 		margin: var(--esp-1) 0 0;
 	}
 	.prosa {
-		max-width: 64ch;
+		max-width: var(--medida);
 	}
 	.resultado > :global(.papel),
 	.resultado > :global(.bocadillo),

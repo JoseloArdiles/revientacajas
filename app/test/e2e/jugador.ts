@@ -152,6 +152,10 @@ export class Jugador {
 				await page.keyboard.type(valor === '—' ? '-' : valor);
 				await page.keyboard.press('Enter');
 			}
+		} else if (respuesta.tipo === 'Tipos') {
+			for (const [i, tipo] of respuesta.por_fila.entries()) {
+				await page.locator('.respuesta table select').nth(i).selectOption(tipo);
+			}
 		} else if (respuesta.tipo === 'Programa') {
 			await page.locator('.cm-content').fill(respuesta.texto.replace(/\n$/, ''));
 		} else {
@@ -324,6 +328,8 @@ function algo(reto: VistaReto | undefined): Respuesta {
 				: { tipo: 'Zonas', valores: cuerpo.zonas.map(() => ')') };
 		case 'Traza':
 			return { tipo: 'Casillas', valores: cuerpo.lineas.map(() => cuerpo.columnas.map(() => '-')) };
+		case 'ElegirTipo':
+			return { tipo: 'Tipos', por_fila: cuerpo.filas.map(() => cuerpo.opciones[0]!) };
 		case 'Escribir':
 			return { tipo: 'Programa', texto: 'fn main() {}\n' };
 		default:
@@ -364,6 +370,14 @@ function otra({ cuerpo, id }: VistaReto, buena: Respuesta): Respuesta {
 			return { tipo: 'Zonas', valores: buena.valores.map(() => ')') };
 		case 'Casillas':
 			return { tipo: 'Casillas', valores: buena.valores.map((fila) => fila.map(() => '777')) };
+		case 'Tipos':
+			// En cada fila, otro de los que se ofrecen.
+			return {
+				tipo: 'Tipos',
+				por_fila: buena.por_fila.map(
+					(buen) => (cuerpo.tipo === 'ElegirTipo' && cuerpo.opciones.find((t) => t !== buen)) || buen
+				)
+			};
 		case 'Programa':
 			return { tipo: 'Programa', texto: 'fn main() {\n    let sin_cerrar = (;\n}' };
 		default:

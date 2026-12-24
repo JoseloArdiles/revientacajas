@@ -272,7 +272,8 @@ test('las insignias y los cosméticos llegan aparte, y cada pantalla pide lo suy
 });
 
 test('se ve el código de verdad que corrige cada tipo de reto, con su enlace', async () => {
-	const [puerta, brazos] = await comoEstaHecho('completar_match');
+	const leer = async () => JSON.parse(readFileSync(new URL('como-esta-hecho.json', generado), 'utf8'));
+	const [puerta, brazos] = await comoEstaHecho('completar_match', leer);
 	expect(puerta!.codigo).toContain('Cuerpo::CompletarMatch');
 	const archivo = readFileSync(new URL(`../../../${brazos!.archivo}`, import.meta.url), 'utf8');
 	const lineas = archivo.split(/\r?\n/).slice(brazos!.desde - 1, brazos!.hasta);

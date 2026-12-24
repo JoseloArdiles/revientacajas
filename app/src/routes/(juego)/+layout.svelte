@@ -1,10 +1,11 @@
 <script lang="ts">
 	// El marco de las pantallas que necesitan una partida abierta. Si se llega por un enlace o recargando la
 	// página, abre la última que se jugó; si no hay ninguna, lleva a la portada.
-	import { onMount, type Snippet } from 'svelte';
+	import { onMount, untrack, type Snippet } from 'svelte';
 	import { goto } from '$app/navigation';
+	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
-	import { enlaceLeido } from '#lib/estado/lecturas.ts';
+	import { enlaceLeido, explorado } from '#lib/estado/lecturas.ts';
 	import Ferro from '#lib/ferro/Ferro.svelte';
 	import { vigilarDescanso } from '#lib/interfaz/descanso.ts';
 	import Problema from '#lib/interfaz/Problema.svelte';
@@ -16,6 +17,12 @@
 
 	onMount(abrir);
 	onMount(vigilarDescanso);
+
+	// Hay una insignia por abrir cajas de noche y de día, y el núcleo no sabe qué se ve en la pantalla.
+	const tema = $derived(juego.abierta && ajustes.resuelto?.tema);
+	$effect(() => {
+		if (tema) untrack(() => explorado({ tipo: 'ModoDeColor', noche: tema === 'noche' }));
+	});
 
 	async function abrir() {
 		if (!hayWasm()) return;

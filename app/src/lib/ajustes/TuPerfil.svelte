@@ -1,5 +1,6 @@
 <script lang="ts">
 	// Tu perfil: cambia lo que se eligió antes de subir al tren. Se guarda en la partida.
+	import { puesto } from '#lib/coleccion/puesto.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import type { Perfil } from '#lib/nucleo/motor.ts';
 	import Figura from '#lib/perfil/Figura.svelte';
@@ -9,16 +10,23 @@
 
 	let { guardado }: { guardado: Perfil } = $props();
 
+	/** El que lleva puesto no es uno de los cuatro de aquí: salió del mercado, o de un rango. */
+	const deFuera = $derived(puesto.panuelo !== guardado.panuelo ? puesto.panuelo : undefined);
 	/** Una copia para escribir en ella: vuelve a ser la guardada cada vez que el núcleo contesta. */
-	let perfil = $derived({ ...guardado });
+	let perfil = $derived({ ...guardado, panuelo: (deFuera ?? guardado.panuelo) as Perfil['panuelo'] });
 
-	const guardar = () =>
-		void cambios.hacer(() =>
-			juego.jugar({
-				tipo: 'CambiarPerfil',
-				perfil: { ...perfil, alias: perfil.alias.trim() || SIN_NOMBRE }
-			})
-		);
+	const guardar = () => {
+		const seLoQuita = deFuera !== undefined && perfil.panuelo !== deFuera;
+		const nuevo: Perfil = {
+			...perfil,
+			alias: perfil.alias.trim() || SIN_NOMBRE,
+			panuelo: deFuera === undefined || seLoQuita ? perfil.panuelo : guardado.panuelo
+		};
+		return cambios.hacer(async () => {
+			if (seLoQuita) await juego.jugar({ tipo: 'Equipar', cosmetico: nuevo.panuelo });
+			await juego.jugar({ tipo: 'CambiarPerfil', perfil: nuevo });
+		});
+	};
 </script>
 
 <div class="perfil">
@@ -28,7 +36,14 @@
 			Cambia los textos que te nombran: rangos, insignias y frases. Tu alias nunca cambia solo.
 		</p>
 	</div>
-	<div><Figura bind:perfil alCambiar={guardar} /></div>
+	<div>
+		<Figura bind:perfil alCambiar={guardar} />
+		{#if deFuera}
+			<p class="ayuda">
+				Llevas puesto otro, de <a href="/trastienda">la trastienda</a>. Si eliges uno de estos, allí seguirá.
+			</p>
+		{/if}
+	</div>
 </div>
 
 <style>

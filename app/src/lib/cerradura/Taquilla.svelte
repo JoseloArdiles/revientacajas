@@ -11,6 +11,7 @@
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import { sonido } from '#lib/estado/sonido.svelte.ts';
+	import { consejo } from '#lib/ferro/consejos.svelte.ts';
 	import Barra from '#lib/interfaz/Barra.svelte';
 	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
@@ -210,7 +211,7 @@
 			<div class="mesa">
 				<section class="puerta" aria-labelledby="titulo-taquilla">
 					<h2 id="titulo-taquilla">Juego clásico, todavía sin Rust</h2>
-					<div class="dial">
+					<div class="dial" {@attach consejo('dial')}>
 						<Dial
 							dial={{ posiciones: 10, cifras: true, elegida: cifras[activa] }}
 							alElegir={enJuego ? delDial : undefined}

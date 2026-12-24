@@ -1,11 +1,12 @@
 <script lang="ts">
-	// El dial de la caja (CMP-01): bisel de latón, esfera de marfil y un mando con aguja «cabeza de gallo» que
-	// apunta a la opción elegida. El control de verdad es el grupo de opciones; esto es su eco, así que el lector
+	// El dial de la caja (CMP-01): bisel de latón con su anillo esmaltado, esfera de marfil y un mando con aguja
+	// «cabeza de gallo» que apunta a la opción elegida. El control de verdad es el grupo de opciones; esto es su eco, así que el lector
 	// de pantalla y la tecla Tab se lo saltan. Con el ratón o el dedo se puede tocar una marca o girar el mando.
 	//
 	// Solo giran las marcas, los números y el mando. La luz está quieta: el brillo del bisel, el del pomo y la
 	// sombra de la aguja caen siempre hacia el mismo lado.
 	import '#lib/caja/materiales.css';
+	import { esmalteDe, puesto } from '#lib/coleccion/puesto.svelte.ts';
 	import {
 		angulos,
 		anguloDe,
@@ -23,9 +24,13 @@
 		/** Después de probar: si la elegida era buena. */
 		resultado?: 'bien' | 'mal';
 		alElegir?: (posicion: number) => void;
+		/** El esmalte del anillo. Sin decirlo, el que se lleva puesto; en el mercado, el que se prueba. */
+		esmalte?: string;
+		/** De su color, aunque los ajustes de accesibilidad pidan otro: así se ve qué se compra. */
+		talCual?: boolean;
 	}
 
-	let { dial, resultado, alElegir }: Props = $props();
+	let { dial, resultado, alElegir, esmalte, talCual }: Props = $props();
 
 	const id = $props.id();
 	const lugares = $derived(
@@ -46,7 +51,7 @@
 					}
 				]
 	);
-	const BISEL = 126;
+	const pintura = $derived(esmalteDe(esmalte ?? puesto.esmalte, talCual));
 	const ESFERA = 91;
 	/** El borde del dibujo: los rótulos de los sectores van por fuera del bisel. */
 	const borde = $derived(sectores.length > 0 ? 158 : 128);
@@ -116,6 +121,7 @@
 	data-elegida={dial.elegida}
 >
 	<div class="bisel"></div>
+	<div class="anillo" style:background-color={pintura.color} style:--encima={pintura.encima ?? 'none'}></div>
 	<svg bind:this={dibujo} viewBox="{-borde} {-borde} {borde * 2} {borde * 2}" focusable="false">
 		<defs>
 			<radialGradient id="{id}-esfera" cy=".54" r=".52">
@@ -142,6 +148,9 @@
 				<text class="sector"><textPath href="#{id}-{desde}" startOffset="50%">{texto}</textPath></text>
 			</g>
 		{/each}
+
+		<!-- El labio de latón entre el esmalte y la esfera. -->
+		<circle class="labio" r="94.5" /><circle class="canto-del-labio" r="97.4" />
 
 		{#each TORNILLOS as donde (donde)}
 			{@const [x, y] = polar(109, donde)}
@@ -287,6 +296,43 @@
 			0 5px 0 var(--sombra-chapa),
 			0 18px 22px -10px var(--sombra-puerta);
 	}
+	/* El anillo esmaltado (plan 3.11.1): lo único del dial que cambia de color. Está hundido en el latón, y la luz
+	   le da siempre desde el mismo lado. Encima no hay nada que leer: los números van en sus chapas. */
+	.anillo {
+		position: absolute;
+		inset: calc(50% - 50% * 120 / var(--borde-del-dibujo));
+		border-radius: 50%;
+		background:
+			conic-gradient(
+				from -45deg,
+				rgb(255 255 255 / 0.5),
+				rgb(255 255 255 / 0.06) 9%,
+				rgb(0 0 0 / 0.16) 30%,
+				rgb(255 255 255 / 0.08) 42%,
+				rgb(255 255 255 / 0.2) 50%,
+				rgb(0 0 0 / 0.12) 60%,
+				rgb(0 0 0 / 0.16) 80%,
+				rgb(255 255 255 / 0.06) 92%,
+				rgb(255 255 255 / 0.5)
+			),
+			var(--encima);
+		box-shadow:
+			inset 0 0 0 1px rgb(0 0 0 / 0.5),
+			inset 0 2px 4px rgb(0 0 0 / 0.42);
+		/* Al abrir una partida, el que se lleva puesto se sabe un momento después. */
+		transition: background-color var(--dur-tema);
+	}
+	.labio {
+		fill: none;
+		stroke: var(--metal);
+		stroke-width: 6;
+	}
+	.canto-del-labio {
+		fill: none;
+		stroke: var(--metal-luz);
+		stroke-opacity: 0.8;
+		stroke-width: 0.8;
+	}
 	.giro {
 		transform: rotate(var(--giro));
 		transition: transform calc(var(--dur-salto-dial) * var(--saltos)) var(--trinquete);
@@ -420,6 +466,10 @@
 	:global(:root[data-contraste='alto']) .bisel {
 		background: var(--metal);
 		box-shadow: 0 0 0 2px var(--texto);
+	}
+	:global(:root[data-contraste='alto']) .anillo {
+		background: none;
+		box-shadow: none;
 	}
 	:global(:root[data-contraste='alto']) .cristal {
 		display: none;

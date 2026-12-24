@@ -15,12 +15,17 @@ export interface Trozo {
 	codigo: string;
 }
 
+type Trozos = Record<TipoReto, Trozo[]>;
+
+async function descargar(): Promise<Trozos> {
+	const respuesta = await fetch(new URL('./generado/como-esta-hecho.json', import.meta.url));
+	if (!respuesta.ok) throw new Error(`como-esta-hecho.json: ${respuesta.status}`);
+	return respuesta.json();
+}
+
 /** Los trozos que corrigen ese tipo de reto, en el orden en que se ejecutan. */
-export async function comoEstaHecho(tipo: TipoReto): Promise<Trozo[]> {
-	const { default: trozos } = await import('./generado/como-esta-hecho.json', {
-		with: { type: 'json' }
-	});
-	return trozos[tipo];
+export async function comoEstaHecho(tipo: TipoReto, leer = descargar): Promise<Trozo[]> {
+	return (await leer())[tipo];
 }
 
 /**

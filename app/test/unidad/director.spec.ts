@@ -191,6 +191,17 @@ test.describe('los anuncios de la tabla del plan (4.15.4)', () => {
 		expect(pasos[0]).toMatchObject({ urge: true, musica: { fallo: true, leyendo: true } });
 	});
 
+	test('si el programa se detuvo al ejecutar, después del timbre llega la inspectora', () => {
+		const primero = explicacion('Alarma');
+		if (primero.tipo !== 'ExplicacionLista') throw new Error('No es una explicación');
+		primero.explicacion.dictamen = { tipo: 'Panico', linea: 4, mensaje: 'attempt to add with overflow', salida: '' };
+		const [paso] = poner([primero]);
+		expect(paso!.sonidos).toEqual([
+			{ id: 'escribano_rechaza', cual: undefined, en: 0 },
+			{ id: 'linterna', en: 450 }
+		]);
+	});
+
 	test('la alarma general late y se dice una sola vez', () => {
 		const pasos = poner(ALARMA_GENERAL);
 		expect(anuncios(pasos)).toEqual(['Esta vez no. Alarma general. La bolsa pierde 20 monedas.']);

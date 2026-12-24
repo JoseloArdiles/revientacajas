@@ -11,6 +11,7 @@
 			'Texto',
 			'Huecos',
 			'Zonas',
+			'Tipos',
 			'Programa'
 		].includes(respuesta.tipo);
 </script>
@@ -49,6 +50,12 @@
 		}
 		return undefined;
 	});
+	/** Los tipos se leen donde se escriben: en su `let`. */
+	const conTipos = $derived(
+		cuerpo.tipo === 'ElegirTipo' && respuesta.tipo === 'Tipos'
+			? cuerpo.filas.map((f, i) => `let ${f.variable}: ${respuesta.por_fila[i]} = ${f.valor};`).join('\n')
+			: ''
+	);
 	const motivo = $derived(
 		cuerpo.tipo === 'Compila' && respuesta.tipo === 'NoCompila'
 			? cuerpo.motivos[respuesta.motivo]
@@ -63,6 +70,7 @@
 			>{:else}nada{/if}
 	</p>
 {/each}
+{#if conTipos}<CodigoLeible codigo={conTipos} etiqueta="Cada dato con su tipo" />{/if}
 {#if respuesta.tipo === 'Programa'}
 	<CodigoLeible codigo={respuesta.texto} etiqueta="Un programa que vale" />
 {/if}

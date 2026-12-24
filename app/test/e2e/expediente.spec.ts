@@ -15,6 +15,36 @@ test.beforeEach(async ({ page }) => {
 const partida = () => partidaEnLaParada(2, 'Rosa', 5);
 const titulo = (page: Page, nombre: string) => page.getByRole('heading', { level: 1, name: nombre });
 
+test('curiosear también cuenta: el dial al cero y los créditos hasta el final', async ({ page }) => {
+	await page.setViewportSize({ width: 1366, height: 768 });
+	await entrarCon(page, partida(), '/');
+	await expect(page.getByRole('link', { name: 'Seguir el golpe' })).toBeVisible();
+	const secreto = page.getByRole('dialog', { name: 'De donde viene todo' });
+	// Dos veces y otra cosa no vale: tienen que ser seguidas.
+	for (const tecla of ['0', '0', 'x', '0', '0']) await page.keyboard.press(tecla);
+	await expect(secreto).toBeHidden();
+	await page.keyboard.press('0');
+	await expect(secreto).toBeVisible();
+	const { violations } = await new AxeBuilder({ page }).analyze();
+	expect(violations).toEqual([]);
+	await page.keyboard.press('Escape');
+
+	// Con el ratón, en el cero de la esfera.
+	const puerta = (await page.locator('.puerta svg').boundingBox())!;
+	const cero = { x: puerta.x + puerta.width / 2, y: puerta.y + (puerta.width * 242) / 600 };
+	for (let i = 0; i < 3; i++) await page.mouse.click(cero.x, cero.y);
+	await expect(secreto).toBeVisible();
+	await secreto.getByRole('button', { name: 'Cerrar el cajón' }).click();
+
+	await page.goto('/creditos');
+	await page.getByRole('img', { name: /^Dibujo en ASCII/ }).scrollIntoViewIfNeeded();
+	await page.waitForTimeout(1200);
+	await page.goto('/insignias');
+	for (const nombre of ['Vuelta al cero', 'Gente de oficio']) {
+		await expect(page.getByRole('button', { name: new RegExp(`^${nombre}`) })).toBeVisible();
+	}
+});
+
 test('el llavero: se elige una llave, se ve qué le falta y se repasa', async ({ page }) => {
 	await entrarCon(page, partida(), '/llavero');
 	await expect(titulo(page, 'Llavero')).toBeVisible();

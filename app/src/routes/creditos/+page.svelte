@@ -3,6 +3,8 @@
 	// `creditos.json`, que escribe `cargo xtask creditos` desde el registro de licencias.
 	import { onMount } from 'svelte';
 	import { LIBRO, MODO_CLASICO, REPOSITORIO } from '#lib/enlaces.ts';
+	import { juego } from '#lib/estado/juego.svelte.ts';
+	import { explorado } from '#lib/estado/lecturas.ts';
 	import Placa from '#lib/interfaz/Placa.svelte';
 	import { leerIndice, type DistritoDelIndice } from '#lib/nucleo/indice.ts';
 	import * as textos from '#lib/textos.ts';
@@ -44,6 +46,19 @@
 		secciones = obras.secciones;
 		distritos = indice.distritos;
 	});
+
+	/** Al llegar al dibujo del final se han leído enteros. Sin ninguna partida, no hay a quién apuntárselo. */
+	function alFinal(dibujo: HTMLElement) {
+		const vigia = new IntersectionObserver(([visto]) => {
+			if (!visto?.isIntersecting) return;
+			vigia.disconnect();
+			juego.seguir().then((hay) => {
+				if (hay) explorado({ tipo: 'CreditosCompletos' });
+			}, console.error);
+		});
+		vigia.observe(dibujo);
+		return () => vigia.disconnect();
+	}
 
 	const DIBUJO = String.raw`
 ╔══════════════════════════════════╗
@@ -146,9 +161,16 @@
 		</p>
 	</section>
 
-	<div class="clasico" role="img" aria-label="Dibujo en ASCII de la caja del juego original de terminal">
-		<pre aria-hidden="true">{DIBUJO}</pre>
-	</div>
+	{#if secciones.length}
+		<div
+			class="clasico"
+			role="img"
+			aria-label="Dibujo en ASCII de la caja del juego original de terminal"
+			{@attach alFinal}
+		>
+			<pre aria-hidden="true">{DIBUJO}</pre>
+		</div>
+	{/if}
 </main>
 
 <style>

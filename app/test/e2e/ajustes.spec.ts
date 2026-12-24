@@ -26,17 +26,18 @@ test('cada ajuste se guarda al momento, y una sección se puede restablecer y de
 	page
 }) => {
 	await page.goto('/ajustes/aspecto');
-	const acero = page.getByRole('radio', { name: 'Gris acero (día)' });
-	await acero.check();
+	const modo = page.getByRole('radiogroup', { name: 'Modo de color' });
+	const noche = modo.getByRole('radio', { name: 'Noche' });
+	await noche.check();
 	await expect(page.getByText('Cambio guardado.')).toBeVisible();
 	await page.reload();
-	await expect(acero).toBeChecked();
+	await expect(noche).toBeChecked();
 
 	await page.getByRole('button', { name: 'Restablecer esta sección' }).click();
-	await expect(page.getByRole('radio', { name: 'De serie' })).toBeChecked();
+	await expect(modo.getByRole('radio', { name: 'Como el sistema' })).toBeChecked();
 	await page.getByRole('button', { name: 'Deshacer' }).click();
-	await expect(acero).toBeChecked();
-	await expect(page.locator('html')).toHaveAttribute('data-esmalte', 'gris-acero');
+	await expect(noche).toBeChecked();
+	await expect(page.locator('html')).toHaveAttribute('data-tema', 'noche');
 });
 
 test('los ajustes de juego van dentro de la partida', async ({ page }) => {
@@ -148,4 +149,34 @@ test('los créditos dicen qué se ha usado, y una dirección mal copiada tiene s
 	await expect(page.getByText('Esta página no existe en Herrumbre')).toBeVisible();
 	await page.getByRole('link', { name: 'Ir a la portada' }).click();
 	await expect(page).toHaveURL('/');
+});
+
+test('las líneas largas de código se parten en el móvil, y se puede pedir que no', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/dev/lamina?guion=G05-mover-string');
+	const codigo = page.getByRole('region', { name: 'Código de la lámina' });
+	await expect(codigo).toBeVisible();
+	const sobra = () => codigo.evaluate((e) => e.scrollWidth - e.clientWidth);
+	expect(await sobra()).toBe(0);
+	// Lo que baja empieza más adentro que la línea.
+	const larga = codigo.locator('li[data-linea="2"]');
+	expect((await larga.boundingBox())!.height).toBeGreaterThan(
+		1.5 * (await codigo.locator('li[data-linea="1"]').boundingBox())!.height
+	);
+
+	await page.goto('/ajustes/lectura');
+	await page.getByRole('radio', { name: 'Nunca' }).check();
+	await page.goto('/dev/lamina?guion=G05-mover-string');
+	await expect(codigo).toBeVisible();
+	expect(await sobra()).toBeGreaterThan(0);
+});
+
+test('las láminas como tabla y los fondos sencillos se eligen en Ajustes', async ({ page }) => {
+	await page.goto('/ajustes/accesibilidad');
+	await interruptor(page, 'Verlas como tabla').click();
+	await page.goto('/ajustes/aspecto');
+	await page.getByRole('radio', { name: 'Sencillos' }).check();
+	await expect(page.locator('html')).toHaveAttribute('data-fondos', 'sencillos');
+	await page.goto('/dev/lamina?guion=G05-mover-string');
+	await expect(page.getByRole('region', { name: 'La lámina como tabla' })).toBeVisible();
 });

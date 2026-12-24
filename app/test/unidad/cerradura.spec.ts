@@ -13,12 +13,14 @@ import {
 } from '../../src/lib/cerradura/dial.ts';
 import {
 	alEmpezar,
+	arreglosEnPalabras,
 	conHuecos,
 	conZonas,
 	enOrden,
 	lineaDeFicha
 } from '../../src/lib/cerradura/huecos.ts';
 import { montar, mover, textoDe } from '../../src/lib/cerradura/orden.ts';
+import { otrasOpciones } from '../../src/lib/cerradura/otras.ts';
 import { relato, type LoQueHaPasado } from '../../src/lib/cerradura/relato.ts';
 import { pasosDe } from '../../src/lib/escena/escena.ts';
 import type {
@@ -28,7 +30,8 @@ import type {
 	Veredicto,
 	VistaCaja,
 	VistaCuerpo,
-	VistaPartida
+	VistaPartida,
+	VistaReto
 } from '../../src/lib/nucleo/generado/nucleo.js';
 import { cajaDeLaRuta, dondeSeguir, rutaDeRueda, rutaDelResumen } from '../../src/lib/rutas.ts';
 import { bloques, enLinea } from '../../src/lib/texto/marcas.ts';
@@ -142,6 +145,65 @@ test('las zonas que se cambian traen ya lo que hay escrito', () => {
 	const cuerpo = { tipo: 'Arreglar', zonas, arreglos: [], errores: [] } as unknown as VistaCuerpo;
 	expect(alEmpezar(cuerpo)).toEqual({ h0: 'let x' });
 	expect(alEmpezar({ tipo: 'Hueco' } as VistaCuerpo)).toEqual({});
+});
+
+test.describe('por qué no eran las demás opciones', () => {
+	type Dicho = Record<string, { estado: string; comentario: string | null }>;
+	const reto = (cuerpo: object) => ({ id: 'R1', cuerpo, fichas: [] }) as unknown as VistaReto;
+	/** Un motor que ofrece `cuerpo` y de cada opción dice lo suyo. En «¿Compila?», delante va el lado. */
+	const motor = (cuerpo: object, dice: Dicho): Parameters<typeof otrasOpciones>[0] => ({
+		pregunta: () => reto(cuerpo),
+		corregir_pregunta: (_id, _semilla, r) => {
+			const { opciones, salidas, motivos } = cuerpo as Record<string, string[]>;
+			if (r.tipo === 'Opcion') return { partes: [dice[opciones![r.indice]!]] } as never;
+			if (r.tipo === 'Opciones') return { partes: r.indices.map((i) => dice[opciones![i]!]) } as never;
+			const cual = r.tipo === 'Compila' ? salidas![r.salida] : r.tipo === 'NoCompila' && motivos![r.motivo];
+			return { partes: [{ estado: 'Bien', comentario: 'el lado' }, dice[String(cual)]] } as never;
+		}
+	});
+	const mal = (comentario: string | null) => ({ estado: 'Mal', comentario });
+	const bien = { estado: 'Bien', comentario: 'Es la buena.' };
+
+	test('ni la elegida ni la buena, aunque el motor las dé en otro orden', () => {
+		const dice = { a: bien, b: mal('Por b.'), c: mal('Por c.'), d: mal(null) };
+		const visto = reto({ tipo: 'OpcionMultiple', opciones: ['c', 'a', 'b', 'd'] });
+		const suyo = motor({ tipo: 'OpcionMultiple', opciones: ['a', 'b', 'c', 'd'] }, dice);
+		const textos = (respuesta: Parameters<typeof otrasOpciones>[2]) =>
+			otrasOpciones(suyo, visto, respuesta).map((o) => ['texto' in o.opcion && o.opcion.texto, o.porque]);
+		expect(textos({ tipo: 'Opcion', indice: 0 })).toEqual([['b', 'Por b.']]);
+		expect(textos({ tipo: 'Opcion', indice: 1 })).toHaveLength(2);
+		// «No lo sé todavía»: ninguna es la elegida.
+		expect(textos(null)).toHaveLength(2);
+	});
+
+	test('con varias que marcar, cada una se explica sola', () => {
+		const cuerpo = { tipo: 'OpcionMultiple', varias: true, opciones: ['a', 'b', 'c'] };
+		const suyo = motor(cuerpo, { a: bien, b: mal('Por b.'), c: mal('Por c.') });
+		const otras = otrasOpciones(suyo, reto(cuerpo), { tipo: 'Opciones', indices: [0, 1] });
+		expect(otras).toEqual([{ opcion: { texto: 'c' }, porque: 'Por c.' }]);
+	});
+
+	test('en «¿Compila?», también las del otro lado', () => {
+		const cuerpo = { tipo: 'Compila', pide_linea: true, salidas: ['1'], motivos: ['x', 'y'] };
+		const suyo = motor(cuerpo, { '1': mal('No llega a imprimir.'), x: bien, y: mal('Por y.') });
+		const respuesta = { tipo: 'NoCompila', motivo: 1, linea: 2 } as const;
+		expect(otrasOpciones(suyo, reto(cuerpo), respuesta)).toEqual([
+			{ opcion: { salida: '1' }, porque: 'No llega a imprimir.' }
+		]);
+	});
+
+	test('si no se elegía entre varias, no hay nada que contar', () => {
+		const cuerpo = { tipo: 'PredecirSalida', modo: 'Escribir', salidas: [] };
+		expect(otrasOpciones(motor(cuerpo, {}), reto(cuerpo), null)).toEqual([]);
+	});
+});
+
+test('cada arreglo se dice con su línea, y lo que se quita, con «nada»', () => {
+	const codigo = fichas('let x;\nlet y;');
+	const zonas = [0, codigo.length - 1].map((desde) => ({ desde }));
+	const cuerpo = { tipo: 'Arreglar', zonas, arreglos: [['let mut', ' ']] };
+	expect(arreglosEnPalabras(cuerpo as never, codigo)[0]).toBe('Línea 1: `let mut`. Línea 2: nada');
+	expect(arreglosEnPalabras({ ...cuerpo, arreglos: [['let mut']] } as never, codigo)).toEqual(['`let mut`']);
 });
 
 test.describe('las marcas de los textos', () => {

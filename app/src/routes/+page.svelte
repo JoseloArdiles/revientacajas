@@ -5,15 +5,21 @@
 	// Con sitio, al lado del menú está la puerta de la cámara con sus 15 pestillos; en estrecho se queda en la tira.
 	// Del menú están las entradas de las pantallas que ya existen.
 	import { onMount } from 'svelte';
+	import { esAtajo } from '#lib/cerradura/teclas.ts';
+	import { hayMercado } from '#lib/coleccion/genero.ts';
 	import { MODO_CLASICO, LIBRO } from '#lib/enlaces.ts';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
+	import { explorado } from '#lib/estado/lecturas.ts';
+	import Dialogo from '#lib/interfaz/Dialogo.svelte';
 	import Fileteado from '#lib/interfaz/Fileteado.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import Logo from '#lib/interfaz/Logo.svelte';
+	import LogoDeTerminal from '#lib/interfaz/LogoDeTerminal.svelte';
 	import Pestillos from '#lib/interfaz/Pestillos.svelte';
 	import Plaquita from '#lib/interfaz/Plaquita.svelte';
 	import Problema from '#lib/interfaz/Problema.svelte';
+	import SinWasm, { hayWasm } from '#lib/interfaz/SinWasm.svelte';
 	import { cargarWasm } from '#lib/nucleo/motor.ts';
 	import Importar from '#lib/partidas/Importar.svelte';
 	import PuertaCamara from '#lib/plano/PuertaCamara.svelte';
@@ -21,6 +27,7 @@
 	import { dondeSeguir } from '#lib/rutas.ts';
 	import ConmutadorTema from '#lib/tema/ConmutadorTema.svelte';
 	import * as textos from '#lib/textos.ts';
+	import { VERSION_TEMPRANA } from '#lib/version.ts';
 
 	let lista = $state(false);
 	let error = $state('');
@@ -30,9 +37,21 @@
 	const hoy = $derived(vista?.hoy);
 	const parada = $derived(vista?.paradas.findLast((p) => p.estado === 'abierta'));
 
+	/** Las veces seguidas que se ha llevado el dial al cero. A la tercera, sale de dónde viene el juego. */
+	let ceros = 0;
+	let secreto = $state(false);
+	function alDial(enElCero: boolean) {
+		ceros = enElCero ? ceros + 1 : 0;
+		if (ceros < 3) return;
+		ceros = 0;
+		secreto = true;
+		explorado({ tipo: 'DialAlCero' });
+	}
+
 	onMount(abrir);
 
 	async function abrir() {
+		if (!hayWasm()) return;
 		error = '';
 		try {
 			const version = await cargarWasm();
@@ -49,6 +68,7 @@
 </script>
 
 <svelte:head><title>Revientacajas</title></svelte:head>
+<svelte:window onkeydown={(e) => esAtajo(e) && !e.repeat && alDial(e.key === '0')} />
 
 <div class="pared">
 	<main data-listo={lista || error ? '' : undefined}>
@@ -60,7 +80,9 @@
 			<ConmutadorTema />
 		</header>
 
-		{#if error}
+		{#if !hayWasm()}
+			<SinWasm />
+		{:else if error}
 			<Problema titulo="No se ha podido abrir el juego">
 				<p>{error}</p>
 				{#snippet botones()}
@@ -74,12 +96,15 @@
 		{:else}
 			<nav aria-label="Menú principal">
 				{#if vista && seguir}
-					<section aria-labelledby="titulo-noche">
+					<section class="noche" aria-labelledby="titulo-noche">
 						<h2 id="titulo-noche">Esta noche</h2>
 						<a class="golpe" href={seguir.ruta}>
 							<strong>Seguir el golpe</strong>
 							<span>{seguir.lugar}</span>
 						</a>
+						{#if seguir.ruta === '/plano'}
+							<p>Has terminado la primera noche. El tranvía seguirá en una próxima versión.</p>
+						{/if}
 						{#if hoy?.ausencia && hoy.llaves_por_repasar > 0 && ajustes.valores.avisoRepaso}
 							<a class="entrada" href="/repaso?puesta=si">
 								<Icono nombre="llave" />
@@ -118,7 +143,7 @@
 							</p>
 						{/if}
 					</section>
-					<section aria-labelledby="titulo-banda">
+					<section class={{ enDos: hayMercado(vista) }} aria-labelledby="titulo-banda">
 						<h2 id="titulo-banda">Tu banda</h2>
 						<a class="entrada" href="/plano">
 							<Icono nombre="plano" />
@@ -147,6 +172,15 @@
 								<small>Lo que has aprendido, apuntado con su ejemplo.</small>
 							</span>
 						</a>
+						{#if hayMercado(vista)}
+							<a class="entrada" href="/trastienda">
+								<Icono nombre="reloj" />
+								<span>
+									<strong>La trastienda</strong>
+									<small>Tus trofeos, tu pañuelo y el dial.</small>
+								</span>
+							</a>
+						{/if}
 						{#if esEscritorio()}
 							<a class="entrada" href="/taller"><Icono nombre="lapiz" /><strong>Taller</strong></a>
 						{/if}
@@ -190,12 +224,27 @@
 		{/if}
 
 		<footer>
-			<div class="puerta"><PuertaCamara {vista} /></div>
+			<div class="puerta"><PuertaCamara {vista} alTocarElDial={alDial} /></div>
 			<Pestillos {vista} />
-			<p class="version"><a href="/creditos#esta-version"><Plaquita>Versión temprana 0.1</Plaquita></a></p>
+			{#if VERSION_TEMPRANA}
+				<p class="version">
+					<a href="/creditos#esta-version" aria-label="Versión temprana {VERSION_TEMPRANA}: qué incluye">
+						<Plaquita>Versión temprana {VERSION_TEMPRANA}</Plaquita>
+					</a>
+				</p>
+			{/if}
 		</footer>
 	</main>
 	<div class="marco"><Fileteado /></div>
+	<Dialogo bind:abierto={secreto} titulo="De donde viene todo" ancho="largo">
+		<p>Tres veces al cero, y se abre el cajón de abajo: así se veía la portada cuando el juego vivía en una terminal.</p>
+		<LogoDeTerminal />
+		{#snippet botones()}
+			<a class="boton boton--secundario" href={MODO_CLASICO} rel="external" target="_blank">Jugar al modo clásico</a>
+			<!-- svelte-ignore a11y_autofocus -->
+			<button class="boton boton--principal" autofocus onclick={() => (secreto = false)}>Cerrar el cajón</button>
+		{/snippet}
+	</Dialogo>
 </div>
 
 <style>
@@ -249,6 +298,19 @@
 	}
 	nav {
 		gap: var(--esp-5);
+	}
+	/* Si son pares, de dos en dos: así el menú entero cabe en la primera pantalla de un portátil. */
+	.enDos,
+	.noche:has(.entrada + .entrada) {
+		grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+	}
+	:is(.enDos, .noche:has(.entrada + .entrada)) .entrada {
+		padding-block: var(--esp-2);
+	}
+	h2,
+	.golpe,
+	.hecho {
+		grid-column: 1 / -1;
 	}
 	nav p {
 		margin: 0;

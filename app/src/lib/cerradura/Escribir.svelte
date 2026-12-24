@@ -3,11 +3,12 @@
 	// compilaron. Si no es ninguno de ellos no es un fallo, porque puede que funcione.
 	import CodigoLeible from '#lib/codigo/CodigoLeible.svelte';
 	import EditorRust from '#lib/codigo/EditorRust.svelte';
+	import { explorado } from '#lib/estado/lecturas.ts';
 	import { lista } from '#lib/textos.ts';
 	import { enElPlayground } from './playground.ts';
 	import type { PropsDeReto } from './tipos.ts';
 
-	let { cuerpo, resuelto, alCambiar }: PropsDeReto<'Escribir'> = $props();
+	let { id, cuerpo, resuelto, alCambiar }: PropsDeReto<'Escribir'> & { id: string } = $props();
 
 	const EMPEZADO = 'fn main() {\n    \n}\n';
 	const inicial = $derived(cuerpo.plantilla ?? EMPEZADO);
@@ -32,7 +33,13 @@
 		<CodigoLeible codigo={programa} etiqueta="Tu programa" />
 		{#if sinConocer}
 			<p>
-				<a href={enElPlayground(programa)} rel="external">Abrir tu programa en el Playground oficial</a>
+				<a
+					href={enElPlayground(programa)}
+					rel="external"
+					onclick={() => explorado({ tipo: 'Playground', reto: id })}
+				>
+					Abrir tu programa en el Playground oficial</a
+				>
 				<span class="tenue">Allí sí se compila. Tu código viaja en la dirección de la página.</span>
 			</p>
 		{/if}

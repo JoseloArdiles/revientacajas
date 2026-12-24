@@ -21,6 +21,16 @@
 			({ linea }): Marca => ({ linea, clase: 'error', texto: 'aquí marca el error el Escribano' })
 		)
 	);
+
+	let mirado = false;
+	/** Es una de las pistas del giro. No se avisa de que lo sea: solo se apunta que se ha mirado. */
+	function mirar(e: Event & { currentTarget: HTMLDetailsElement }, numero: number) {
+		if (mirado || !e.currentTarget.open) return;
+		mirado = true;
+		void juego
+			.jugar({ tipo: 'RegistrarExploracion', exploracion: { tipo: 'PistaDelGiro', numero } })
+			.catch(console.error);
+	}
 </script>
 
 {#if bloque.tipo === 'Texto'}
@@ -59,6 +69,12 @@
 	</section>
 {:else if bloque.tipo === 'Simplificado'}
 	<p class="simplificado"><strong>Simplificado.</strong> <Texto texto={bloque.texto} /></p>
+{:else if bloque.tipo === 'Detalle'}
+	{@const { pista } = bloque}
+	<details ontoggle={(e) => mirar(e, pista)}>
+		<summary>Mirar de cerca</summary>
+		<p><em><Texto texto={bloque.texto} /></em></p>
+	</details>
 {:else if bloque.tipo === 'Libro' && seccion}
 	<p>
 		<a href={seccion.es} target="_blank" rel="external noopener">
@@ -93,6 +109,24 @@
 		box-shadow:
 			inset 4px 0 0 var(--laton),
 			var(--relieve-1);
+	}
+	/* Un papel como el de los bocadillos, para lo que no dice nadie. */
+	details {
+		padding: 0 var(--esp-4);
+		border-left: 3px solid var(--laton);
+		border-radius: 0 var(--radio-ficha) var(--radio-ficha) 0;
+		background: var(--hoja);
+		box-shadow: var(--ficha);
+	}
+	summary {
+		min-height: var(--zona-pulsable);
+		align-content: center;
+		font-weight: 600;
+		cursor: pointer;
+	}
+	details p {
+		max-width: var(--medida);
+		padding-bottom: var(--esp-3);
 	}
 	.simplificado {
 		color: var(--texto-tenue);

@@ -3,7 +3,9 @@
 	// es una lista ordenada con sus números. La dibuja `PlanoLinea1`.
 	//
 	// Faltan la vista Ciudad y la ficha al lado: llegan con su arte. Hoy cada parada lleva a su ficha.
+	import { hayMercado } from '#lib/coleccion/genero.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
+	import { consejos } from '#lib/ferro/consejos.svelte.ts';
 	import Barra from '#lib/interfaz/Barra.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import Pestillos from '#lib/interfaz/Pestillos.svelte';
@@ -32,6 +34,9 @@
 <svelte:head><title>Plano de Herrumbre. Revientacajas</title></svelte:head>
 
 <Barra titulo="Plano de Herrumbre" monedas={vista?.monedas}>
+	{#if vista && hayMercado(vista)}
+		<a class="boton boton--secundario" href="/mercado"><Icono nombre="moneda" />El mercado del Tuerto</a>
+	{/if}
 	<a class="boton boton--secundario" href="/"><Icono nombre="casa" />Volver a la portada</a>
 </Barra>
 
@@ -50,7 +55,7 @@
 				</p>
 			{/if}
 		</div>
-		{#if cargarPregunta && datosDeUso}
+		{#if cargarPregunta && datosDeUso && !consejos.actual}
 			{#await cargarPregunta() then { default: EnElPlano }}
 				<EnElPlano datos={datosDeUso} />
 			{/await}

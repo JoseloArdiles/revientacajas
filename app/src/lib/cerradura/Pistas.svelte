@@ -2,6 +2,12 @@
 	// Las pistas de una rueda (P21, plan 4.6.6). Van en orden y sin tapar el código: la primera dice qué
 	// concepto está en juego; la segunda, qué líneas deciden; la tercera, un caso parecido ya resuelto. Lo que
 	// cuestan se descuenta de lo que da la rueda, nunca del monedero.
+	//
+	// Aparte, y solo donde sirve de algo, el silenciador (3.4.6): no es una pista, y ese sí se paga del monedero.
+	import { tick } from 'svelte';
+	import * as genero from '#lib/coleccion/genero.ts';
+	import Silenciador from '#lib/coleccion/Silenciador.svelte';
+	import { juego } from '#lib/estado/juego.svelte.ts';
 	import type { Personaje } from '#lib/nucleo/motor.ts';
 	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
@@ -13,10 +19,12 @@
 		quien: Personaje;
 		ocupado: boolean;
 		alPedir: () => void;
+		alComprarSilenciador: () => Promise<void>;
+		alPonerSilenciador: () => Promise<void>;
 		alCerrar: () => void;
 	}
 
-	let { foto, quien, ocupado, alPedir, alCerrar }: Props = $props();
+	let { foto, quien, ocupado, alPedir, alComprarSilenciador, alPonerSilenciador, alCerrar }: Props = $props();
 
 	const QUE_HACE = [
 		'Te dice qué concepto está en juego y qué preguntarte.',
@@ -31,8 +39,20 @@
 	const gratis = $derived(pistaGratis(foto));
 	const seQueda = $derived(quien === 'Jefe' ? 'El Jefe se queda' : 'El Tuerto se queda');
 
+	const lleva = $derived(juego.vista?.silenciadores ?? 0);
+	const monedas = $derived(juego.vista?.monedas ?? 0);
+	const faltan = $derived(genero.loQueFalta(genero.PRECIO_SILENCIADOR, monedas));
+
 	let titulo: HTMLElement;
+	let tituloDelSilenciador = $state<HTMLElement>();
 	$effect(() => titulo.focus());
+
+	async function poner() {
+		await alPonerSilenciador();
+		await tick();
+		// El botón ya no está.
+		if (foto.silenciador === 'puesto') tituloDelSilenciador?.focus();
+	}
 </script>
 
 <svelte:window
@@ -84,6 +104,31 @@
 			</li>
 		{/each}
 	</ol>
+	{#if foto.silenciador && quien === 'Tuerto'}
+		<section class="silenciador" aria-labelledby="titulo-silenciador">
+			<div class="pieza"><Silenciador hueco={foto.silenciador !== 'puesto' && lleva === 0} /></div>
+			<div>
+				<h3 id="titulo-silenciador" bind:this={tituloDelSilenciador} tabindex="-1">Silenciador</h3>
+				<p>Si esta combinación falla, no se enciende el piloto. Se gasta al probar.</p>
+				{#if foto.silenciador === 'puesto'}
+					<p class="usada"><Icono nombre="exito" tam={20} />Puesto.</p>
+				{:else}
+					<p>{genero.silenciadores(lleva)}.</p>
+					{#if lleva === 0 && faltan}
+						<p class="tenue">Cuesta {textos.monedas(genero.PRECIO_SILENCIADOR)} de tu monedero. {faltan}.</p>
+					{:else}
+						<button
+							class="boton boton--secundario"
+							aria-disabled={ocupado}
+							onclick={() => void (lleva > 0 ? poner() : alComprarSilenciador())}
+						>
+							{lleva > 0 ? 'Poner el silenciador' : `Comprar un silenciador por ${genero.PRECIO_SILENCIADOR}`}
+						</button>
+					{/if}
+				{/if}
+			</div>
+		</section>
+	{/if}
 	<p class="tenue">La explicación completa llega siempre al final, con pistas o sin ellas.</p>
 	<button class="boton boton--secundario" onclick={alCerrar}>Cerrar las pistas</button>
 </aside>
@@ -119,7 +164,20 @@
 		color: var(--laton);
 		font-weight: 700;
 	}
-	li .boton {
+	.silenciador {
+		display: grid;
+		grid-template-columns: 4.5rem minmax(0, 1fr);
+		gap: var(--esp-4);
+		margin-top: var(--esp-5);
+		padding-top: var(--esp-4);
+		border-top: 1px solid color-mix(in srgb, var(--borde) 45%, transparent);
+	}
+	.pieza {
+		padding-top: var(--esp-1);
+	}
+	li .boton,
+	.silenciador .boton {
+		hyphens: manual;
 		margin-top: var(--esp-2);
 		background: var(--esmalte);
 	}

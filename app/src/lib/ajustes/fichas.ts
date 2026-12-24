@@ -4,6 +4,7 @@
 // equipo, de los que cambian las reglas, que van en la partida. `Accesibilidad` reúne algunos de otras secciones:
 // son las mismas fichas, no copias.
 import { SONIDO_POR_DEFECTO, type AjustesDeSonido } from '#lib/audio/ajustes-sonido.ts';
+import { puesto } from '#lib/coleccion/puesto.svelte.ts';
 import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 import {
 	HORAS_DIA,
@@ -161,6 +162,42 @@ const animaciones = presentacion('animaciones', {
 	)
 });
 
+/**
+ * Los esmaltes de la interfaz se compran en el mercado del Tuerto (K51): aquí salen el de serie, los que ya son tuyos y
+ * el que estuviera elegido de antes, que no se quita a nadie. Mientras solo haya uno, no hay nada que elegir.
+ */
+const ESMALTES = [
+	['serie', 'De serie', undefined],
+	['azul-telegrafo', 'Azul telégrafo (noche)', 'interfaz_azul_telegrafo'],
+	['gris-acero', 'Gris acero (día)', 'interfaz_gris_acero']
+] as const;
+/** Los que se han visto elegidos en esta partida: al cambiar a otro para probar, se puede volver. */
+const yaElegidos = new Set<Valores['esmalte']>();
+let deQuien: string | null | undefined;
+
+function esmaltesQueHay() {
+	if (deQuien !== ajustes.activa) yaElegidos.clear();
+	deQuien = ajustes.activa;
+	yaElegidos.add(ajustes.valores.esmalte);
+	const cosmeticos = puesto.trastienda?.cosmeticos ?? [];
+	return ESMALTES.filter(
+		([valor, , id]) =>
+			!id || yaElegidos.has(valor) || cosmeticos.some((c) => c.tuyo && c.cosmetico.id === id)
+	).map(([valor, nombre]) => [valor, nombre] as const);
+}
+
+const esmalte = presentacion('esmalte', {
+	titulo: 'Esmalte de la interfaz',
+	ayuda: 'Azul telégrafo cambia la noche, y gris acero, el día.',
+	control: {
+		tipo: 'teclas',
+		get opciones() {
+			return esmaltesQueHay();
+		}
+	},
+	haceFalta: () => esmaltesQueHay().length > 1
+});
+
 const aspecto = [
 	presentacion('modoColor', {
 		titulo: 'Modo de color',
@@ -191,15 +228,7 @@ const aspecto = [
 		control: lista(HORAS_NOCHE, (h) => h),
 		haceFalta: () => ajustes.valores.modoColor === 'hora'
 	}),
-	presentacion('esmalte', {
-		titulo: 'Esmalte de la interfaz',
-		ayuda: 'Azul telégrafo cambia la noche, y gris acero, el día.',
-		control: teclas(
-			['serie', 'De serie'],
-			['azul-telegrafo', 'Azul telégrafo (noche)'],
-			['gris-acero', 'Gris acero (día)']
-		)
-	}),
+	esmalte,
 	contraste,
 	daltonismo,
 	presentacion('fondos', {

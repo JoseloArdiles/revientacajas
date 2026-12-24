@@ -1,0 +1,120 @@
+<script lang="ts">
+	// Un trofeo de los que deja cada distrito al terminarlo, de pie en su estante. Es un dibujo: su nombre va debajo.
+	// Los que aún no tienen el suyo son una copa con su dial, hasta que se abra su parada.
+	import '#lib/caja/materiales.css';
+	import { ESMALTES } from './pinturas.ts';
+
+	let { cual }: { cual: string } = $props();
+
+	const id = $props.id();
+</script>
+
+<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false" style:--lacre={ESMALTES.esmalte_lacre?.color}>
+	<defs>
+		<linearGradient id="{id}-laton">
+			<stop offset="0" stop-color="var(--metal-medio)" /><stop offset=".24" stop-color="var(--metal-luz)" />
+			<stop offset=".5" stop-color="var(--metal)" /><stop offset="1" stop-color="var(--metal-sombra)" />
+		</linearGradient>
+		<linearGradient id="{id}-luz" x2=".6" y2="1">
+			<stop offset="0" stop-color="#fff" stop-opacity=".3" /><stop offset=".5" stop-color="#fff" stop-opacity="0" />
+			<stop offset="1" stop-color="#000" stop-opacity=".26" />
+		</linearGradient>
+	</defs>
+	<ellipse class="sombra" cx="62" cy="114.5" rx="44" ry="4.5" />
+
+	{#if cual === 'trofeo_carne_de_la_banda'}
+		<!-- El carné, abierto en su atril: la foto con pañuelo, tres renglones y el sello del Jefe. -->
+		<path class="canto" d="M52 104H68L72 115H48Z" fill="url(#{id}-laton)" />
+		<g transform="rotate(-4 60 60)">
+			<rect x="12" y="19" width="97" height="80" rx="5" fill="var(--granate-canto)" />
+			<rect x="12" y="16" width="97" height="80" rx="5" fill="var(--granate)" />
+			<path class="hoja" d="M17 21H58V91H17ZM63 21H104V91H63Z" />
+			<path d="M58 21H63V91H58Z" fill="#000" fill-opacity=".28" />
+			<rect x="22" y="27" width="31" height="36" fill="var(--cardenillo)" />
+			<path class="tinta" d="M24 63C25 52 31 50 37.5 50S50 52 51 63ZM37.5 32A8 8 0 1 1 37.5 48 8 8 0 0 1 37.5 32Z" />
+			<path d="M30.5 50C35 54 40 54 44.5 50L46 54C40 58.5 35 58.5 29 54Z" fill="var(--placa)" />
+			<path class="renglon" d="M22 71H53M22 77.5H47M22 84H51M69 29H98M69 36H92M69 43H96" />
+			<g transform="rotate(-14 84 69)" fill="none" stroke="var(--lacre)">
+				<circle cx="84" cy="69" r="14.5" stroke-width="2.4" /><circle cx="84" cy="69" r="10.5" />
+				<path d="M84 62.5V75.5M77.5 69H90.5" stroke-width="2.2" />
+			</g>
+			<rect x="12" y="16" width="97" height="80" rx="5" fill="url(#{id}-luz)" />
+		</g>
+	{:else if cual === 'trofeo_lacre_de_apartados'}
+		<!-- La puerta de un apartado de correos, con su mirilla, su número y el lacre roto colgando de la cinta. -->
+		<path class="canto" d="M20 104H100L104 115H16Z" fill="var(--baquelita)" />
+		<rect class="canto" x="27" y="12" width="66" height="93" rx="4" fill="url(#{id}-laton)" />
+		<rect x="33" y="18" width="54" height="81" rx="2" fill="var(--chapa)" />
+		<rect x="33" y="18" width="54" height="81" rx="2" fill="url(#{id}-luz)" />
+		<rect class="canto" x="41" y="25" width="38" height="17" rx="2" fill="url(#{id}-laton)" />
+		<text x="60" y="38">114</text>
+		<path d="M57 42H63V62H57Z" fill="var(--granate-texto)" fill-opacity=".9" />
+		<path
+			d="M60 51C66 48 72 51 75 56S83 64 80 71 75 83 68 86 53 90 48 85 38 77 40 69 44 57 49 55 55 52 60 51Z"
+			fill="var(--lacre-sombra)"
+		/>
+		<path
+			d="M60 49C66 46 72 49 75 54S83 62 80 69 75 81 68 84 53 88 48 83 38 75 40 67 44 55 49 53 55 50 60 49Z"
+			fill="var(--lacre)"
+		/>
+		<circle cx="60" cy="67" r="12" fill="none" stroke="var(--lacre-sombra)" stroke-width="2" />
+		<path d="M60 60A4 4 0 1 1 60 68 4 4 0 0 1 60 60ZM60 68V76M60 72H64" fill="none" stroke="var(--lacre-sombra)" stroke-width="2.4" />
+		<path d="M46 60Q50 54 58 53" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.2" stroke-linecap="round" />
+	{:else if cual === 'trofeo_lupa_de_tasador'}
+		<!-- La lupa de pie sobre un joyero, con la pesa de una onza al lado. -->
+		<path class="canto" d="M24 101H96L100 115H20Z" fill="var(--terciopelo)" />
+		<path d="M24 101H96L97 105H23Z" fill="#fff" fill-opacity=".14" />
+		<rect class="canto" x="55" y="78" width="10" height="25" rx="4" fill="var(--baquelita)" />
+		<rect class="canto" x="53" y="71" width="14" height="9" rx="2" fill="url(#{id}-laton)" />
+		<circle cx="60" cy="41" r="33" fill="var(--metal-sombra)" />
+		<circle cx="60" cy="40" r="32.5" fill="url(#{id}-laton)" />
+		<circle cx="60" cy="40" r="26" fill="#dfeee8" stroke="var(--metal-sombra)" />
+		<!-- Dentro, muy grande, la aguja de una balanza en su sitio. -->
+		<g fill="none" stroke="var(--tinta-esfera)" stroke-width="2.2">
+			<path d="M42 54A20 20 0 0 1 78 54" /><path d="M45 47 48 49M52 41.5 54 44.5M60 39V43M68 41.5 66 44.5M75 47 72 49" />
+			<path d="M60 58V34" stroke="var(--granate)" stroke-width="2.6" />
+		</g>
+		<path d="M39 36A22 22 0 0 1 56 19" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+		<path class="canto" d="M78 101V91H82V88H88V91H92V101Z" fill="url(#{id}-laton)" />
+	{:else}
+		<path class="canto" d="M34 100H86L92 115H28Z" fill="var(--baquelita)" />
+		<path class="canto" d="M55 74H65V90L74 100H46L55 90Z" fill="url(#{id}-laton)" />
+		<path d="M32 26C12 24 14 52 40 58M88 26C108 24 106 52 80 58" fill="none" stroke="var(--metal-medio)" stroke-width="5" />
+		<path class="canto" d="M30 16H90C90 52 82 74 60 76 38 74 30 52 30 16Z" fill="url(#{id}-laton)" />
+		<circle class="canto" cx="60" cy="41" r="15" fill="var(--marfil-esfera)" />
+		<circle cx="60" cy="41" r="11.5" fill="none" stroke="var(--tinta-esfera)" stroke-width="3" stroke-dasharray="1.2 6.020" />
+		<path d="M60 31 63.5 42H56.5Z" fill="var(--bronce)" />
+	{/if}
+</svg>
+
+<style>
+	svg {
+		--lacre-sombra: color-mix(in oklab, var(--lacre), black 24%);
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.sombra {
+		fill: rgb(0 0 0 / 0.45);
+	}
+	.canto {
+		stroke: var(--metal-sombra);
+	}
+	.hoja {
+		fill: var(--marfil-esfera);
+	}
+	.tinta {
+		fill: var(--tinta-esfera);
+	}
+	.renglon {
+		fill: none;
+		stroke: var(--tinta-esfera);
+		stroke-width: 2.4;
+		stroke-opacity: 0.55;
+	}
+	text {
+		fill: var(--tinta-esfera);
+		font: 700 14px var(--fuente-titulos);
+		text-anchor: middle;
+	}
+</style>

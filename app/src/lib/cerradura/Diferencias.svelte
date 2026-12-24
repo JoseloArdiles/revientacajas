@@ -60,7 +60,7 @@
 		background: var(--pizarra);
 		box-shadow: var(--grabado);
 		font-family: var(--fuente-codigo);
-		font-size: 1rem;
+		font-size: calc(1rem * var(--escala-codigo, 1));
 		line-height: 1.5;
 	}
 	li {

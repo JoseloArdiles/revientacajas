@@ -20,7 +20,7 @@ export const DIFICULTADES: [AjustesDeJuego['dificultad'], string, string][] = [
 ];
 
 export const PANUELOS: Record<Perfil['panuelo'], [string, string]> = {
-	panuelo_laton: ['Latón', 'var(--laton)'],
+	panuelo_laton: ['Latón', 'var(--placa)'],
 	panuelo_granate: ['Granate', 'var(--granate)'],
 	panuelo_azul_telegrafo: ['Azul telégrafo', '#3b6ea5'],
 	panuelo_cardenillo: ['Cardenillo', 'var(--cardenillo)']

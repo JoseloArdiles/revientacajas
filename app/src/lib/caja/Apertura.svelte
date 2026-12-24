@@ -42,6 +42,7 @@
 	import { onDestroy, tick, untrack } from 'svelte';
 	import { cubicOut } from 'svelte/easing';
 	import { Tween } from 'svelte/motion';
+	import { esmalteDe, puesto } from '#lib/coleccion/puesto.svelte.ts';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import Sello from '#lib/interfaz/Sello.svelte';
 	import * as textos from '#lib/textos.ts';
@@ -393,7 +394,10 @@
 </script>
 
 {#snippet elDial()}
-	<div class={['dibujo-del-dial', { gira: ha('dial') && !deGolpe }]}>
+	<div
+		class={['dibujo-del-dial', { gira: ha('dial') && !deGolpe, esmaltado: !conRender }]}
+		style:--esmalte-del-dial={esmalteDe(puesto.esmalte).color}
+	>
 		<!-- El SVG sale de arte/scripts/generar_svg.py: archivo propio, sin datos del jugador. -->
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 		{@html dialSvg}
@@ -604,6 +608,13 @@
 	}
 	.dibujo-del-dial :global(.dial-trazo) {
 		stroke: var(--dial-tinta);
+	}
+	/* El anillo lleva el esmalte que se ha puesto (plan 3.11.2). En la caja fuerte, no: sus fotogramas traen el dial
+	   dibujado con el suyo de latón, y al abrirse se vería cambiar de color. */
+	.esmaltado :global(#dial-anillo-fijo circle + circle) {
+		stroke: var(--esmalte-del-dial);
+		stroke-opacity: 1;
+		stroke-width: 13;
 	}
 	.dibujo-del-dial :global(.dial-granate) {
 		fill: var(--dial-granate);
