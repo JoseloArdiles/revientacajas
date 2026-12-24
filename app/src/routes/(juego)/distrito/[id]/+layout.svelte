@@ -30,8 +30,8 @@
 </script>
 
 {#if fallo}
-	<main>
-		<Problema titulo="No se ha podido cargar {nombre ?? 'el distrito'}">
+	<main id="contenido">
+		<Problema solo titulo="No se ha podido cargar {nombre ?? 'el distrito'}">
 			<p>La conexión se cortó mientras descargaba sus cajas. Tu progreso está a salvo.</p>
 			{#snippet botones()}
 				<button class="boton boton--principal" onclick={() => void cargar(data.parada)}>
@@ -44,7 +44,7 @@
 {:else if cargada === data.parada}
 	{@render children()}
 {:else}
-	<main><p role="status">Cargando {nombre ?? 'el distrito'}…</p></main>
+	<main id="contenido"><p role="status">Cargando {nombre ?? 'el distrito'}…</p></main>
 {/if}
 
 <style>

@@ -6,6 +6,7 @@
 	import CodigoLeible, { type Marca } from '#lib/codigo/CodigoLeible.svelte';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
+	import EnVozAlta from '#lib/interfaz/EnVozAlta.svelte';
 	import type { BloquePlan } from '#lib/nucleo/motor.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 	import LaminaDelJuego from './LaminaDelJuego.svelte';
@@ -35,6 +36,7 @@
 
 {#if bloque.tipo === 'Texto'}
 	<div class="prosa"><Texto texto={bloque.texto} largo glosario /></div>
+	<EnVozAlta texto={bloque.texto} que={bloque.texto.slice(0, 40)} />
 {:else if bloque.tipo === 'Dialogo'}
 	<Bocadillo quien={bloque.quien} texto={bloque.texto} />
 {:else if bloque.tipo === 'Codigo'}

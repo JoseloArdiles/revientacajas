@@ -202,7 +202,7 @@
 	</button>
 </Barra>
 
-<main>
+<main id="contenido">
 	{#if probadas > 0}
 		<AlAbrirla {abriendo} alSaltar={() => director.terminar()} />
 	{/if}

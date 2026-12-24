@@ -42,7 +42,8 @@
 		['plano', 'Del juego: la portada y el despacho'],
 		['p00', 'Del juego: la Estación del Norte'],
 		['p01', 'Del juego: el Barrio de los Casilleros'],
-		['p02', 'Del juego: el Mercado de Pesos y Medidas']
+		['p02', 'Del juego: el Mercado de Pesos y Medidas'],
+		['p03', 'Del juego: la Calle de los Oficios']
 	];
 
 	let motor = $state.raw<MotorDeSonido | undefined>();
@@ -100,7 +101,7 @@
 	});
 </script>
 
-<main data-listo={motor ? '' : undefined}>
+<main id="contenido" data-listo={motor ? '' : undefined}>
 	<h1>Banco de pruebas del sonido</h1>
 	<p>Nada suena hasta el primer clic o la primera tecla.</p>
 

@@ -71,7 +71,7 @@
 <svelte:window onkeydown={(e) => esAtajo(e) && !e.repeat && alDial(e.key === '0')} />
 
 <div class="pared">
-	<main data-listo={lista || error ? '' : undefined}>
+	<main id="contenido" data-listo={lista || error ? '' : undefined}>
 		<header>
 			<div class="rotulo">
 				<h1><Logo /></h1>

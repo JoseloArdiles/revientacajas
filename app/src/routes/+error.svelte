@@ -8,17 +8,20 @@
 	const titulo = $derived(
 		noExiste ? 'Esta página no existe en Herrumbre' : 'No se ha podido abrir esta pantalla'
 	);
+	/** SvelteKit pone «Internal Error» cuando no sabe más, y eso no ayuda a nadie. */
+	const mensaje = $derived(page.error?.message ?? '');
+	const detalle = $derived(mensaje && mensaje !== 'Internal Error' ? ` ${mensaje}` : '');
 </script>
 
 <svelte:head><title>{titulo}. Revientacajas</title></svelte:head>
 
-<main>
-	<Problema {titulo}>
+<main id="contenido">
+	<Problema solo {titulo}>
 		{#if noExiste}
 			<p>Puede que el enlace esté mal copiado.</p>
 		{:else}
 			<p>
-				El juego ha tenido un fallo interno. No pierdes nada de lo guardado. {page.error?.message}
+				El juego ha tenido un fallo interno. No pierdes nada de lo guardado.{detalle}
 			</p>
 		{/if}
 		{#snippet botones()}

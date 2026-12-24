@@ -22721,8 +22721,7 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 **Lo que dejaron las pantallas, el sonido y la parada 2 (23-12-2026):**
 
 30. **Publicar la parada 2**, igual que las otras (puntos 23 y 27).
-31. **Ajustes que todavía no están, porque no harían nada:** la fuente Atkinson, la lectura fácil, los términos en
-    inglés, cómo aparece el texto, el avance solo de los diálogos, el paralaje, los pilotos que laten, el recordatorio,
+31. **Ajustes que todavía no están, porque no harían nada:** la fuente Atkinson, los términos en inglés, cómo aparece el texto, el avance solo de los diálogos, el paralaje, los pilotos que laten, el recordatorio,
     reasignar atajos y las teclas de Rust. Cada uno llega con lo que cambia.
 32. **Oír los sonidos y la música.** Los hace `arte/audio/generar.mjs`, sin grabaciones, y se han comprobado con números
     (volumen, picos, que los bucles casen), pero nadie los ha escuchado. Van en Opus a 16-20 kbps y no a 48, para que
@@ -22742,6 +22741,16 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 40. **«Sí» y «No», o «Encendido» y «Apagado»:** CMP-20 y 5.6.3 no dicen lo mismo de los interruptores. Dicen «Sí» y «No».
 41. **«Deshacer»** sale en la propia página, donde ha pasado, y no en un telegrama de 10 segundos (CMP-10): así no hay
     prisa.
+42. **La lectura fácil** cambia la presentación (4.15.6): letra normal en vez de cursiva, más aire, 56 caracteres, menos
+    adorno, iconos con su palabra, una instrucción debajo de cada pregunta, sin el selector de seguridad y «Leer en voz
+    alta» si el sistema tiene una voz en español. Faltan su fuente (Atkinson, que hay que descargar) y los textos
+    `facil` del contenido: todavía no hay ninguno, y por eso Ajustes no habla de cobertura.
+43. **El mercado y la trastienda (AP23)** están en su versión mínima. Por decidir: desde qué parada se vende cada esmalte
+    (ninguno tiene `desde`, así que salen todos), y si el golpe del día da «unas 80» monedas (3.4.8) o «unas 90» (P34).
+    El mercado se abre al acabar el prólogo, pero el Tuerto se presenta en la parada 1. Los esmaltes de la interfaz
+    todavía no se venden.
+44. **Cada resultado enlaza con el Playground oficial**, con el programa puesto. Es un enlace: no se manda nada hasta que
+    se pulsa.
 
 ---
 
@@ -23785,7 +23794,7 @@ interfaz solo pinta lo que el núcleo decide.
 | AP20 | `textos.ts`, plurales y revisión de textos | 2-4 | Ninguna | Continuo |
 | AP21 | El golpe del siglo: giro, epílogo y créditos finales (P30) | 2-4 | CO07 | v0.6 |
 | AP22 [nuevo] | Pantallas de apoyo: ¿Quién juega? (P02), resúmenes de caja y de distrito (P14, P15), pausa (P23), confirmaciones (P27), estados vacíos (P29), atajos (P31), avisos (P32). **Hechas** todas | 4-7 | AP03 | H1-H2 |
-| AP23 [nuevo] | El mercado del Tuerto (P34) y la trastienda (P35) | 3-5 | AP03, NR15 | H2-v0.6 |
+| AP23 [nuevo] | El mercado del Tuerto (P34) y la trastienda (P35). **Hechas** las dos en su versión mínima (6.15, punto 43) | 3-5 | AP03, NR15 | H2-v0.6 |
 | AP24 [nuevo] | Modos: golpe del día (P08.19), mesa de trabajo (P08.18), ronda del sereno (P08.17), máquina del Tuerto (P36) | 3-6 | AP08, NR11, NR15 | H2-v0.6 |
 | AP25 [nuevo, usuario U05] | **Versión temprana en abierto** (4.4.1, 4.5.1, 4.5.2, 4.8.2 y 4.11.3): placa y estado final en P01, enlace al modo clásico en el pie, apartado «Esta versión» en P24 (generado al compilar), estado «Sin servicio todavía» en P05 y P06, variante de P15 para la última parada publicada, P28-1 con la dirección nueva, franja «Versión de prueba», título y descripción en `app.html`; sus pruebas. **Hecho**; la franja de las versiones de prueba sale en `*.workers.dev` y falta verla allí | 1-2 | AP06, AP22, AP20 | H1 |
 | AP26 [nuevo, usuario U04] | Cliente de los datos de uso: proyección del diario a hechos, cola por partida en IndexedDB, lotes y reintentos, la pregunta en P05 y su diálogo en Ajustes, el ajuste de Tus datos, P37, P38, P27-11, P28-15, la casilla de la edad, «Borrar también lo enviado» en P27-1 y P27-10, estado vacío, versiones de lectura fácil, bandera `PUBLIC_DATOS_USO` y destino decidido al cargar según el origen. **Hecho**; falta la revisión de la política (DO07) y su versión de lectura fácil | 3-5 | AP08, AP14, NR16, WE06 | H1 |
@@ -23871,7 +23880,7 @@ ritmo de producción es **una caja por semana**:
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
 | AC01 | Lista de comprobación, plantillas de pruebas (axe, teclado), prueba de contraste de los tokens | 2-3 | AP02 | H0-H1 |
-| AC02 | Auditoría manual de cada hito (6 hitos) | 12-18 | Ninguna | H1-H4 |
+| AC02 | Auditoría manual de cada hito (6 hitos). **Hecha la parte automática**: 37 pantallas a 320 px, con más espaciado, con el texto al 200 % y con axe, en cada cambio (`accesibilidad.spec.ts`); la manual, con NVDA y Narrador, es tuya | 12-18 | Ninguna | H1-H4 |
 | AC03 | Lectura fácil, colores para daltonismo, audio mono | 2-3 | AP02, AU01 | H1 |
 | ES01 | Esqueleto Tauri | 1-2 | AP01, S1 | H0 |
 | ES02 | Comandos de partida: guardar, cargar, exportar, importar; escritura atómica; 3 copias. **Hecho**, también en la web (6.5.7) y probado con la app abierta (E2E-18) | 2-4 | NR09 | H2 |

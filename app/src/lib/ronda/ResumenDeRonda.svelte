@@ -56,7 +56,7 @@
 
 <header><Placa titulo={textos.RONDAS_TERMINADAS[asunto.tipo]} detalle={parada?.nombre} /></header>
 
-<main>
+<main id="contenido">
 	<div class="columnas">
 		<section aria-labelledby="titulo-cuentas">
 			<h2 id="titulo-cuentas">{botin > 0 ? 'Lo que te llevas' : 'Cómo ha ido'}</h2>

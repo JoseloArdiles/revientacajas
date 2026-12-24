@@ -108,6 +108,31 @@ li {
 	word-spacing: normal;
 }
 
+/*
+ * «Lectura fácil» (Ajustes, Lectura; plan 4.15.6). Pone también «Espaciado: Amplio», y quita texturas y decorados:
+ * de eso se encarga `tema-inicial.js`. Aquí, sin cursivas, con más aire entre párrafos y los iconos con su palabra.
+ */
+:root[data-lectura='facil'] * {
+	/* Sin cursivas en ningún sitio, tampoco en el código. */
+	font-style: normal !important;
+}
+:root[data-lectura='facil'] p + p {
+	margin-top: 1.2em;
+}
+:root[data-lectura='facil'] .boton--icono {
+	width: auto;
+	padding-inline: var(--esp-2);
+}
+:root[data-lectura='facil'] .boton--icono::after {
+	content: attr(aria-label);
+	position: static;
+	margin-left: var(--esp-2);
+	padding: 0;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+}
+
 a {
 	color: var(--laton);
 	text-underline-offset: 4px;

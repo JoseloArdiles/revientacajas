@@ -23,7 +23,7 @@
 </Barra>
 <Separadores nombre="Expediente" partes={PARTES} {actual} />
 
-<main>{@render children()}</main>
+<main id="contenido">{@render children()}</main>
 
 <style>
 	main {

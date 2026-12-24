@@ -46,8 +46,6 @@
 
 <svelte:head><title>Ajustes: {seccion.nombre.toLowerCase()}. Revientacajas</title></svelte:head>
 
-<a class="saltar" href="#seccion">Saltar a los ajustes</a>
-
 <header>
 	<Placa titulo="Ajustes" detalle="Se aplican y se guardan al momento" />
 	<div class="herramientas">
@@ -68,7 +66,7 @@
 		</ul>
 	</nav>
 
-	<main id="seccion" bind:this={contenido} aria-labelledby="titulo-seccion" tabindex="-1">
+	<main id="contenido" bind:this={contenido} aria-labelledby="titulo-seccion" tabindex="-1">
 		<h2 id="titulo-seccion">{seccion.nombre}</h2>
 
 		{#if pidePartida && !juego.vista}

@@ -7,9 +7,11 @@
 	// El navegador no puede con el juego (P28-1, plan 4.11.6).
 	import { MODO_CLASICO } from '#lib/enlaces.ts';
 	import Problema from './Problema.svelte';
+
+	let { solo }: { solo?: boolean } = $props();
 </script>
 
-<Problema titulo="Este navegador no puede abrir el juego">
+<Problema {solo} titulo="Este navegador no puede abrir el juego">
 	<p>
 		Revientacajas necesita WebAssembly, que traen Edge, Chrome, Firefox y Safari actuales. Actualiza tu navegador o
 		prueba con otro. Si está al día, puede tenerlo apagado: en un iPhone, por ejemplo, lo apaga el modo de aislamiento.

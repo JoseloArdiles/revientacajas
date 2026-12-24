@@ -17,7 +17,7 @@
 <Barra titulo="Cuaderno">
 	<a class="boton boton--secundario" href="/"><Icono nombre="casa" />Volver a la portada</a>
 </Barra>
-<main>
+<main id="contenido">
 	<Cuaderno
 		seccion={data.seccion}
 		cual={data.cual}

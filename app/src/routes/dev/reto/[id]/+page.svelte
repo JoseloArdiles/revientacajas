@@ -46,7 +46,7 @@
 	</label>
 </Barra>
 
-<main data-listo={motor ? '' : undefined}>
+<main id="contenido" data-listo={motor ? '' : undefined}>
 	{#if error}
 		<p role="alert">{error}</p>
 	{:else if motor}

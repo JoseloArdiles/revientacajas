@@ -41,10 +41,10 @@
 	{@render children()}
 	<Ferro />
 {:else if !hayWasm()}
-	<main><SinWasm /></main>
+	<main id="contenido"><SinWasm solo /></main>
 {:else if error}
-	<main>
-		<Problema titulo="No se ha podido abrir tu partida">
+	<main id="contenido">
+		<Problema solo titulo="No se ha podido abrir tu partida">
 			<p>{error}</p>
 			{#snippet botones()}
 				<button class="boton boton--principal" onclick={abrir}>Volver a intentarlo</button>
@@ -53,7 +53,7 @@
 		</Problema>
 	</main>
 {:else}
-	<main><p role="status">Abriendo tu partida…</p></main>
+	<main id="contenido"><p role="status">Abriendo tu partida…</p></main>
 {/if}
 
 <style>

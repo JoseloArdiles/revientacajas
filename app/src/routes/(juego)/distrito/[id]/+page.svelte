@@ -56,7 +56,7 @@
 	<a class="boton boton--secundario" href="/plano"><Icono nombre="plano" />Volver al plano</a>
 </Barra>
 
-<main>
+<main id="contenido">
 	<div class="vista"><Fondo parada={data.parada} franja /></div>
 
 	{#if page.url.searchParams.get('aviso') === 'bloqueada'}

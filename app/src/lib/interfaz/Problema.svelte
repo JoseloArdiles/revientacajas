@@ -7,19 +7,21 @@
 	interface Props {
 		/** Qué ha pasado: «No se ha podido cargar El Puerto». */
 		titulo: string;
+		/** No hay nada más en la pantalla: su título es el de la página. */
+		solo?: boolean;
 		/** Por qué. */
 		children?: Snippet;
 		/** Qué se puede hacer. */
 		botones?: Snippet;
 	}
 
-	let { titulo, children, botones }: Props = $props();
+	let { titulo, solo = false, children, botones }: Props = $props();
 </script>
 
 <section class="problema" role="alert">
 	<Icono nombre="error" tam={32} />
 	<div>
-		<h2>{titulo}</h2>
+		<svelte:element this={solo ? 'h1' : 'h2'} class="titulo">{titulo}</svelte:element>
 		{@render children?.()}
 		{#if botones}<div class="botones">{@render botones()}</div>{/if}
 	</div>
@@ -41,7 +43,7 @@
 	.problema > :global(svg) {
 		color: var(--error);
 	}
-	h2 {
+	.titulo {
 		margin: 0 0 var(--esp-2);
 		font-size: 1.375rem;
 	}

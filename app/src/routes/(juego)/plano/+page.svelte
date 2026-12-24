@@ -40,7 +40,7 @@
 	<a class="boton boton--secundario" href="/"><Icono nombre="casa" />Volver a la portada</a>
 </Barra>
 
-<main>
+<main id="contenido">
 	{#if vista}
 		<div class="arriba">
 			<Pestillos {vista} />

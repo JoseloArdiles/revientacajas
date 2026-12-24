@@ -42,6 +42,7 @@
 	}
 	ol {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 4px;
 		margin: 0;
 		padding: 0;
@@ -57,6 +58,9 @@
 		color: var(--texto-tenue);
 		font-size: 1rem;
 		line-height: 1.4;
+	}
+	.nombre {
+		overflow-wrap: anywhere;
 	}
 	li :global(svg) {
 		color: var(--borde);

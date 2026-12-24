@@ -13,8 +13,8 @@
  * Qué hace: lee de localStorage («rc.ajustes.v1») el bloque de la partida activa, o el bloque
  * «equipo» si no hay ninguna (3.12.13); resuelve «Como el sistema» y «Según la hora», y pone en
  * <html> los atributos que usan tokens.css y base.css: data-tema, data-esmalte, data-movimiento,
- * data-contraste, data-daltonismo, data-foco, data-fondos, data-texturas, data-interlineado
- * y data-enlaces, y las variables --escala-texto, --escala-codigo, --medida y --zona-pulsable. Si
+ * data-contraste, data-daltonismo, data-foco, data-fondos, data-texturas, data-interlineado,
+ * data-enlaces y data-lectura, y las variables --escala-texto, --escala-codigo, --medida y --zona-pulsable. Si
  * la clave no existe o está dañada, usa los valores por defecto y no falla.
  *
  * La interfaz reutiliza estas mismas funciones (window.rcTema) para aplicar los cambios: así solo
@@ -64,6 +64,9 @@
 		var movimiento = bloque.movimiento || {};
 		var acceso = bloque.acceso || {};
 
+		// «Lectura fácil» manda sobre lo que elige por su cuenta: el aire, el ancho y los adornos (4.15.6).
+		var facil = lectura.facil === true;
+
 		var tema;
 		if (aspecto.modo_color === 'noche' || aspecto.modo_color === 'dia') {
 			tema = aspecto.modo_color;
@@ -110,11 +113,12 @@
 			zonas: acceso.zonas === 56 ? 56 : 44,
 			escala: escala,
 			escalaCodigo: { mas: 1.15, menos: 0.9 }[lectura.tamano_codigo] || 1,
-			medida: lectura.medida === 80 ? 80 : 64,
-			interlineado: lectura.interlineado === 'amplio' ? 'amplio' : 'normal',
+			medida: facil ? 56 : lectura.medida === 80 ? 80 : 64,
+			interlineado: facil || lectura.interlineado === 'amplio' ? 'amplio' : 'normal',
 			enlaces: lectura.subrayar_enlaces === false ? 'lisos' : 'subrayados',
-			fondos: aspecto.fondos === 'sencillos' ? 'sencillos' : 'completos',
-			texturas: aspecto.texturas === false ? 'no' : 'si'
+			fondos: facil || aspecto.fondos === 'sencillos' ? 'sencillos' : 'completos',
+			texturas: facil || aspecto.texturas === false ? 'no' : 'si',
+			lectura: facil ? 'facil' : 'normal'
 		};
 	}
 
@@ -132,6 +136,7 @@
 		raiz.dataset.texturas = r.texturas;
 		raiz.dataset.interlineado = r.interlineado;
 		raiz.dataset.enlaces = r.enlaces;
+		raiz.dataset.lectura = r.lectura;
 		raiz.style.setProperty('--escala-texto', String(r.escala));
 		raiz.style.setProperty('--escala-codigo', String(r.escalaCodigo));
 		raiz.style.setProperty('--medida', r.medida + 'ch');

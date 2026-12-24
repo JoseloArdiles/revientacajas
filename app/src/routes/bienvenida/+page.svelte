@@ -60,7 +60,7 @@
 	{#if otra}<a href="/partidas">Volver a las partidas</a>{/if}
 </header>
 
-<main>
+<main id="contenido">
 	<p>Ya está todo elegido. Cámbialo si quieres; también podrás hacerlo después en Ajustes.</p>
 
 	<form onsubmit={subir}>

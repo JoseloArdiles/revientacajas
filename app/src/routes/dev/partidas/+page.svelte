@@ -56,7 +56,7 @@
 	});
 </script>
 
-<main>
+<main id="contenido">
 	<h1>Partidas guardadas</h1>
 	<p>
 		{#if abierta}

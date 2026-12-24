@@ -29,7 +29,7 @@
 	<a href="/ajustes/datos">Volver a Ajustes</a>
 </header>
 
-<main>
+<main id="contenido">
 	{#if problema}
 		<p role="alert">{problema}</p>
 	{:else if !abierto}

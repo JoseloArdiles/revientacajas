@@ -81,7 +81,7 @@
 	<a href="/">Volver a la portada</a>
 </header>
 
-<main>
+<main id="contenido">
 	{#if VERSION_TEMPRANA}
 		<section id="esta-version" aria-labelledby="t-version">
 			<h2 id="t-version">Esta versión</h2>

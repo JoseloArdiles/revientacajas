@@ -35,6 +35,15 @@
 	// retira el que hubiera. Nunca en el escritorio ni en `npm run dev`.
 	onMount(() => iniciarSinConexion());
 
+	/** Lo primero con el teclado: pasar la barra, o el menú, de una vez (WCAG 2.4.1). */
+	function alContenido(e: MouseEvent) {
+		e.preventDefault();
+		const main = document.querySelector('main');
+		if (!main) return;
+		main.tabIndex = -1;
+		main.focus();
+	}
+
 	function teclas(e: KeyboardEvent) {
 		if ((e.key !== '?' && e.key !== 'F1') || !esAtajo(e)) return;
 		e.preventDefault();
@@ -43,6 +52,8 @@
 </script>
 
 <svelte:window onkeydown={teclas} />
+
+<a class="saltar" href="#contenido" onclick={alContenido}>Saltar al contenido</a>
 
 {#if dePrueba}
 	{#await import('#lib/interfaz/VersionDePrueba.svelte') then { default: VersionDePrueba }}

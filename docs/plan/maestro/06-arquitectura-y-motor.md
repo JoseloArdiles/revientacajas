@@ -6842,8 +6842,7 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 **Lo que dejaron las pantallas, el sonido y la parada 2 (23-12-2026):**
 
 30. **Publicar la parada 2**, igual que las otras (puntos 23 y 27).
-31. **Ajustes que todavía no están, porque no harían nada:** la fuente Atkinson, la lectura fácil, los términos en
-    inglés, cómo aparece el texto, el avance solo de los diálogos, el paralaje, los pilotos que laten, el recordatorio,
+31. **Ajustes que todavía no están, porque no harían nada:** la fuente Atkinson, los términos en inglés, cómo aparece el texto, el avance solo de los diálogos, el paralaje, los pilotos que laten, el recordatorio,
     reasignar atajos y las teclas de Rust. Cada uno llega con lo que cambia.
 32. **Oír los sonidos y la música.** Los hace `arte/audio/generar.mjs`, sin grabaciones, y se han comprobado con números
     (volumen, picos, que los bucles casen), pero nadie los ha escuchado. Van en Opus a 16-20 kbps y no a 48, para que
@@ -6863,3 +6862,13 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 40. **«Sí» y «No», o «Encendido» y «Apagado»:** CMP-20 y 5.6.3 no dicen lo mismo de los interruptores. Dicen «Sí» y «No».
 41. **«Deshacer»** sale en la propia página, donde ha pasado, y no en un telegrama de 10 segundos (CMP-10): así no hay
     prisa.
+42. **La lectura fácil** cambia la presentación (4.15.6): letra normal en vez de cursiva, más aire, 56 caracteres, menos
+    adorno, iconos con su palabra, una instrucción debajo de cada pregunta, sin el selector de seguridad y «Leer en voz
+    alta» si el sistema tiene una voz en español. Faltan su fuente (Atkinson, que hay que descargar) y los textos
+    `facil` del contenido: todavía no hay ninguno, y por eso Ajustes no habla de cobertura.
+43. **El mercado y la trastienda (AP23)** están en su versión mínima. Por decidir: desde qué parada se vende cada esmalte
+    (ninguno tiene `desde`, así que salen todos), y si el golpe del día da «unas 80» monedas (3.4.8) o «unas 90» (P34).
+    El mercado se abre al acabar el prólogo, pero el Tuerto se presenta en la parada 1. Los esmaltes de la interfaz
+    todavía no se venden.
+44. **Cada resultado enlaza con el Playground oficial**, con el programa puesto. Es un enlace: no se manda nada hasta que
+    se pulsa.

@@ -43,6 +43,13 @@
 		<CodigoLeible codigo={hoja.ejemplo.codigo} etiqueta="Ejemplo del apunte" />
 		<p>Imprime:</p>
 		<SalidaTerminal salida={{ texto: hoja.ejemplo.salida, panico: false }} />
+		<details>
+			<summary>Consejo si usas lector de pantalla</summary>
+			<p>
+				Para leer código, sube el nivel de puntuación de tu lector a «Todo»: así dice las llaves, los
+				puntos y coma y las exclamaciones.
+			</p>
+		</details>
 	{/if}
 {:else if hoja.seccion === 'glosario'}
 	{#if hoja.termino.original}

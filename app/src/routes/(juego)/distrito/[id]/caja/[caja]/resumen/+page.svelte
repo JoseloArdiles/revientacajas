@@ -64,7 +64,7 @@
 		<Placa titulo="Caja abierta" detalle="{parada?.nombre}. {textos.nombreDeCaja(caja)}" />
 	</header>
 
-	<main>
+	<main id="contenido">
 		<div class="columnas">
 			<section aria-labelledby="titulo-botin">
 				<h2 id="titulo-botin">Lo que te llevas</h2>

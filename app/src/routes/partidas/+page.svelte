@@ -118,7 +118,7 @@
 	<a href="/">Volver a la portada</a>
 </header>
 
-<main>
+<main id="contenido">
 	<p>Las partidas se guardan solo en este equipo. No hace falta cuenta.</p>
 
 	{#if !lista}

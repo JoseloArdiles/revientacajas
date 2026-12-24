@@ -130,6 +130,13 @@ const tamano = presentacion('tamano', {
 	}
 });
 
+const lecturaFacil = presentacion('lecturaFacil', {
+	titulo: 'Lectura fácil',
+	ayuda:
+		'Más aire, sin cursivas ni adornos, una instrucción en cada paso y un botón para oír los textos. Manda sobre el espaciado, el ancho, los fondos y las texturas.',
+	control: interruptor
+});
+
 const interlineado = presentacion('interlineado', {
 	titulo: 'Espaciado del texto',
 	ayuda: 'Más espacio entre líneas, palabras y letras. El código no cambia.',
@@ -244,6 +251,7 @@ const aspecto = [
 ];
 
 const lectura = [
+	lecturaFacil,
 	tamano,
 	presentacion('tamanoCodigo', {
 		titulo: 'Tamaño del código',
@@ -532,7 +540,7 @@ export const FICHAS = {
 		{ titulo: 'El mercado del Tuerto', fichas: mercado }
 	],
 	accesibilidad: [
-		{ titulo: 'Ver y oír', fichas: [contraste, daltonismo, tamano, interlineado, animaciones, subtitulos] },
+		{ titulo: 'Ver y oír', fichas: [lecturaFacil, contraste, daltonismo, tamano, interlineado, animaciones, subtitulos] },
 		{ titulo: 'Láminas', fichas: laminas },
 		{ titulo: 'Teclado y puntero', fichas: teclado }
 	]

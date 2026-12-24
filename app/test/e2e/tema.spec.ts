@@ -186,6 +186,7 @@ test('«Según la hora» y los demás valores se resuelven como dice el canon', 
 				600
 			),
 			escala: resolver({ lectura: { tamano: 1.6 } }, sis, 600).escala,
+			facil: resolver({ lectura: { facil: true, medida: 80 }, aspecto: { texturas: true } }, sis, 600),
 			cambiado: resolver(
 				{
 					aspecto: { fondos: 'sencillos', texturas: false },
@@ -215,13 +216,21 @@ test('«Según la hora» y los demás valores se resuelven como dice el canon', 
 		interlineado: 'normal',
 		enlaces: 'subrayados',
 		fondos: 'completos',
-		texturas: 'si'
+		texturas: 'si',
+		lectura: 'normal'
 	});
 	expect(casos.cambiado).toMatchObject({
 		escalaCodigo: 1.15,
 		medida: 80,
 		interlineado: 'amplio',
 		enlaces: 'lisos',
+		fondos: 'sencillos',
+		texturas: 'no'
+	});
+	expect(casos.facil).toMatchObject({
+		lectura: 'facil',
+		medida: 56,
+		interlineado: 'amplio',
 		fondos: 'sencillos',
 		texturas: 'no'
 	});

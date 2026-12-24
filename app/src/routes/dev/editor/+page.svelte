@@ -172,7 +172,7 @@
 	<title>Banco de pruebas del editor (S4)</title>
 </svelte:head>
 
-<main>
+<main id="contenido">
 	<p><a href="/">Volver a la portada</a></p>
 	<h1>Banco de pruebas del editor</h1>
 	<p class="nota">

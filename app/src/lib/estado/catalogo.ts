@@ -45,6 +45,8 @@ const CATALOGO = {
 	fondos: elige('aspecto.fondos', ['completos', 'sencillos']),
 	texturas: siONo('aspecto.texturas', true),
 
+	/** Más aire, menos adornos y una instrucción en cada paso (plan 4.15.6). */
+	lecturaFacil: siONo('lectura.facil', false),
 	tamano: elige<number>('lectura.tamano', PASOS_TEXTO, 1),
 	/** El del código, respecto al del texto. */
 	tamanoCodigo: elige('lectura.tamano_codigo', ['igual', 'mas', 'menos']),

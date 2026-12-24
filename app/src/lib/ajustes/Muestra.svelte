@@ -2,6 +2,7 @@
 	// La vista previa de Aspecto y de Lectura: una frase, una línea de código, los tres estados y dos botones. Cambia
 	// a la vez que los ajustes, como todo lo demás.
 	import '#lib/codigo/codigo.css';
+	import { seParten } from '#lib/codigo/partir.ts';
 	import Icono from '#lib/interfaz/Icono.svelte';
 </script>
 
@@ -11,7 +12,8 @@
 		Mover es entregar la llave: después de <code>let maleta = botin;</code>, la taquilla es de
 		<code>maleta</code>. Il1 O0 rn m.
 	</p>
-	<pre class="codigo"><code
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+	<pre class={['codigo', { partida: seParten() }]} tabindex={seParten() ? undefined : 0}><code
 			><span class="n" aria-hidden="true">6</span>    <span class="cr-macro">println!</span>(<span
 				class="cr-cadena">"{'{}'}"</span
 			>, botin.len()); <span class="cr-comentario">// 8 bytes</span></code
@@ -47,6 +49,9 @@
 		background: var(--linea-actual);
 		font-size: calc(1rem * var(--escala-codigo, 1));
 		white-space: pre;
+	}
+	.partida {
+		white-space: pre-wrap;
 	}
 	.n {
 		display: inline-block;

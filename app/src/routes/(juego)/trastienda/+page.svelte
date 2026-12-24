@@ -48,7 +48,7 @@
 	<a class="boton boton--secundario" href="/"><Icono nombre="casa" />Volver a la portada</a>
 </Barra>
 
-<main>
+<main id="contenido">
 	{#if !puesto.trastienda || !vista}
 		<p role="status">Encendiendo la luz de la trastienda…</p>
 	{:else}

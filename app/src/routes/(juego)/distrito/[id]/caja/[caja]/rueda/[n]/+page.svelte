@@ -80,8 +80,8 @@
 </script>
 
 {#if error}
-	<main>
-		<Problema titulo="No se ha podido abrir esta caja">
+	<main id="contenido">
+		<Problema solo titulo="No se ha podido abrir esta caja">
 			<p>{error}</p>
 			{#snippet botones()}
 				<button class="boton boton--principal" onclick={() => void entrar()}>Volver a intentarlo</button>

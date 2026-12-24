@@ -176,7 +176,7 @@
 	}
 </script>
 
-<main data-listo={director ? '' : undefined}>
+<main id="contenido" data-listo={director ? '' : undefined}>
 	<h1>Banco de pruebas del director</h1>
 	<p>Está <strong data-testid="estado">{estado}</strong>. Aquí no suena nada: se escribe lo que sonaría.</p>
 

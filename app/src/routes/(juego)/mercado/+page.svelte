@@ -123,7 +123,7 @@
 	{/if}
 </Barra>
 
-<main>
+<main id="contenido">
 	<div class="tuerto">
 		<Bocadillo
 			quien="Tuerto"

@@ -113,7 +113,7 @@
 	</button>
 </Barra>
 
-<main>
+<main id="contenido">
 	{#if !plan}
 		<Problema titulo="Esta parada todavía no tiene plan">
 			<p>Puedes ir directamente a sus cajas.</p>

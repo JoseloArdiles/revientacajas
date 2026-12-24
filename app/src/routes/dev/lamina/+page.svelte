@@ -73,7 +73,7 @@
 	<title>Banco de pruebas de la lámina (S3)</title>
 </svelte:head>
 
-<main bind:clientWidth={anchoPx}>
+<main id="contenido" bind:clientWidth={anchoPx}>
 	<h1>Banco de pruebas de la lámina</h1>
 	<form class="mandos" onsubmit={(e) => e.preventDefault()}>
 		<label>

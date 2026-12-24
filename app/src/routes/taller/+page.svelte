@@ -46,7 +46,7 @@
 	}
 </script>
 
-<main>
+<main id="contenido">
 	<p><a href="/">Volver a la portada</a></p>
 	<h1>El taller</h1>
 	<p>

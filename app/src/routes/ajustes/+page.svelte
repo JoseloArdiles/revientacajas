@@ -18,7 +18,7 @@
 	<a href="/">Volver a la portada</a>
 </header>
 
-<main>
+<main id="contenido">
 	<ul>
 		{#each SECCIONES as { id, nombre, que } (id)}
 			<li><a href="/ajustes/{id}"><strong>{nombre}</strong> <span>{que}</span></a></li>

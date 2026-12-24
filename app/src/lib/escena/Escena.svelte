@@ -3,6 +3,7 @@
 	// encima de la pantalla en la que se está, en un `<dialog>`: el foco no se sale de ella y Escape la salta.
 	import { onMount } from 'svelte';
 	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
+	import EnVozAlta from '#lib/interfaz/EnVozAlta.svelte';
 	import { PERSONAJES } from '#lib/interfaz/personajes.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import type { Escena, Parada } from '#lib/nucleo/motor.ts';
@@ -74,7 +75,7 @@
 	}}
 >
 	<div class="escena">
-		<h2 {id} class="solo-lector">{escena.titulo}</h2>
+		<h1 {id} class="solo-lector">{escena.titulo}</h1>
 		<div class="escenario" aria-hidden="true">
 			<Fondo {parada} />
 			{#if enEscena}
@@ -98,6 +99,7 @@
 					<p class="acotacion detalle"><Texto texto={paso.detalle.texto} /></p>
 				{/if}
 			</div>
+			{#if paso && 'texto' in paso.bloque}<EnVozAlta texto={paso.bloque.texto} que="la escena" />{/if}
 
 			{#if paso?.bloque.tipo === 'Eleccion'}
 				<fieldset>

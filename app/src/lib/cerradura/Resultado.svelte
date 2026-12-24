@@ -8,6 +8,7 @@
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import { explorado, leido } from '#lib/estado/lecturas.ts';
 	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
+	import EnVozAlta from '#lib/interfaz/EnVozAlta.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import type { Evento, Explicacion, Motor, Parte, Respuesta, VistaReto } from '#lib/nucleo/motor.ts';
 	import Texto from '#lib/texto/Texto.svelte';
@@ -142,6 +143,7 @@
 	{#if explicacion.explicacion}
 		<h3>Por qué</h3>
 		<div class="prosa"><Texto texto={explicacion.explicacion} largo glosario /></div>
+		<EnVozAlta texto={explicacion.explicacion} que="el porqué" />
 	{/if}
 
 	{#each notas as nota (nota)}<p><Texto texto={nota} /></p>{/each}

@@ -9,6 +9,8 @@
 	// mecanismo y resultado.
 	import { tick, untrack, type Snippet } from 'svelte';
 	import CodigoLeible, { type Marca } from '#lib/codigo/CodigoLeible.svelte';
+	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
+	import EnVozAlta from '#lib/interfaz/EnVozAlta.svelte';
 	import type { VistaPista, VistaReto } from '#lib/nucleo/motor.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 	import Dial from './Dial.svelte';
@@ -174,6 +176,7 @@
 			<h2 id="titulo-reto" bind:this={enunciado} tabindex="-1">{reto.titulo}</h2>
 			{#if origen}<p class="origen">{origen}</p>{/if}
 			<div class="enunciado"><Texto texto={reto.enunciado} largo /></div>
+			<EnVozAlta texto={reto.enunciado} que="el enunciado" />
 			{@render ayuda?.()}
 			{#if !corazonada}
 				<Reto
@@ -189,6 +192,9 @@
 					}}
 					alCambiar={(nuevo) => (borrador = nuevo)}
 				/>
+			{/if}
+			{#if ajustes.valores.lecturaFacil && !resuelto && !corazonada && borrador.falta}
+				<p class="instruccion">{borrador.falta}. Después pulsa «Probar combinación».</p>
 			{/if}
 			{@render acciones?.()}
 		</section>
@@ -239,6 +245,10 @@
 		margin: 0;
 		color: var(--laton);
 		font-size: 1rem;
+		font-weight: 600;
+	}
+	.instruccion {
+		margin: var(--esp-3) 0;
 		font-weight: 600;
 	}
 	.enunciado {

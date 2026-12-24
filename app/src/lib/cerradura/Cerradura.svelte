@@ -71,6 +71,8 @@
 	let mesa = $state<Mesa>();
 	let borrador = $state.raw<Borrador>(SIN_EMPEZAR);
 	let seguridad = $state<Seguridad | null>(null);
+	/** Con «Lectura fácil» hay menos que decidir, y sin marcarla cuenta lo mismo. */
+	const conSeguridad = $derived(control.foto.turno.seguridad && !ajustes.valores.lecturaFacil);
 	let aviso = $state('');
 	let conPistas = $state(false);
 	let enPausa = $state(false);
@@ -134,7 +136,7 @@
 		}
 		aviso = '';
 		conPistas = false;
-		await control.probar(borrador.respuesta, foto.turno.seguridad ? seguridad : null);
+		await control.probar(borrador.respuesta, conSeguridad ? seguridad : null);
 	}
 
 	function noLoSe() {
@@ -169,7 +171,7 @@
 		else if (e.key === 'Enter' && !(e.target as Element).closest('button, a, summary')) void probar();
 		else if (letra === 'n') noLoSe();
 		else if (letra === 'p' && foto.tuerto) conPistas = !conPistas;
-		else if (letra === 's' && foto.turno.seguridad) {
+		else if (letra === 's' && conSeguridad) {
 			const cual = SEGURIDADES.findIndex(([id]) => id === seguridad);
 			seguridad = SEGURIDADES[(cual + 1) % SEGURIDADES.length]?.[0] ?? null;
 		} else return;
@@ -232,6 +234,14 @@
 	<title>{textos.frases(titulo, caja && textos.cualCaja(caja), detalle ?? cualRueda)} Revientacajas</title>
 </svelte:head>
 
+<a
+	class="saltar"
+	href="#titulo-reto"
+	onclick={(e) => {
+		e.preventDefault();
+		document.getElementById('titulo-reto')?.focus();
+	}}>Saltar a tu respuesta</a
+>
 <Barra
 	{titulo}
 	detalle={donde}
@@ -264,7 +274,7 @@
 	</div>
 {/snippet}
 
-<main>
+<main id="contenido">
 	{#if nota}
 		<p class="nota">
 			{nota}
@@ -318,7 +328,7 @@
 								</button>
 							</p>
 						{:else}
-							{#if foto.turno.seguridad}
+							{#if conSeguridad}
 								<fieldset class="seguridad">
 									<legend>Tu seguridad (opcional)</legend>
 									<div class="teclas">

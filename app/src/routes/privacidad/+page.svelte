@@ -68,7 +68,7 @@
 	<a href="/">Volver a la portada</a>
 </header>
 
-<main>
+<main id="contenido">
 	<section class="resumen" aria-labelledby="t-resumen">
 		<h2 id="t-resumen">En cinco líneas</h2>
 		<ul>
