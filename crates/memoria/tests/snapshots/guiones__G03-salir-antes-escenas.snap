@@ -1,0 +1,36 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara `fn parte(botin: u32, ladrones: u32) -> u32`.
+   taller o1 de parte (botin: u32, ladrones: u32) -> «u32»: entra [], sale None
+── Paso 2 · línea 8
+   Línea 8: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b2 de main
+   taller o1 de parte (botin: u32, ladrones: u32) -> «u32»: entra [], sale None
+── Paso 3 · línea 9
+   Línea 9: Empieza `parte`: su bandeja se pone encima del mostrador. `botin` (u32) guarda 90 en la bandeja. `ladrones` (u32) guarda 0 en la bandeja.
+   bandeja b2 de main
+   bandeja b4 de parte
+     c6 botin: u32, vivo, valor 90
+     c7 ladrones: u32, vivo, valor 0
+   taller o1 de parte (botin: u32, ladrones: u32) -> «u32»: entra [90, 0], sale None
+── Paso 4 · línea 2
+   Línea 2: Se lee `ladrones`: vale 0. La condición `ladrones == 0` se cumple.
+   bandeja b2 de main
+   bandeja b4 de parte
+     c6 botin: u32, vivo, valor 90
+     c7 ladrones: u32, vivo, valor 0
+   taller o1 de parte (botin: u32, ladrones: u32) -> «u32»: entra [], sale None
+── Paso 5 · línea 3
+   Línea 3: Termina `parte`: su bandeja se retira del mostrador. `toca` (u32) guarda 0 en la bandeja.
+   bandeja b2 de main
+     c8 toca: u32, vivo, valor 0
+   taller o1 de parte (botin: u32, ladrones: u32) -> «u32»: entra [], sale Some("0")
+   viaje de o1-2 a c8
+── Paso 6 · línea 10
+   Línea 10: Se lee `toca`: vale 0.
+   bandeja b2 de main
+     c8 toca: u32, vivo, valor 0
+   taller o1 de parte (botin: u32, ladrones: u32) -> «u32»: entra [], sale None

@@ -30,6 +30,12 @@ es = "https://book.rustlang-es.org/ch03-02-data-types.html"
 en = "https://doc.rust-lang.org/book/ch03-02-data-types.html"
 
 [[seccion]]
+id = "3.3"
+titulo = "Funciones"
+es = "https://book.rustlang-es.org/ch03-03-how-functions-work.html"
+en = "https://doc.rust-lang.org/book/ch03-03-how-functions-work.html"
+
+[[seccion]]
 id = "3.4"
 titulo = "Comentarios"
 es = "https://book.rustlang-es.org/ch03-04-comments.html"

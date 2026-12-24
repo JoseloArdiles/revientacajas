@@ -1,0 +1,56 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.9"
+tipo = "hueco"
+titulo = "Las horas del relojero"
+nivel = "N1"
+conceptos = ["C03.5", "C03.3"]
+estado = "borrador"
+enunciado = "El relojero cobra por horas y cuenta en días. Elige la última línea, la que entrega el resultado:"
+codigo = '''
+fn horas(dias: u32) -> u32 {
+    @@ultima@@
+}
+
+fn main() {
+    println!("Horas: {}", horas(3));
+}
+'''
+libro = "3.3"
+explicacion = """
+La firma promete un `u32`, y lo entrega la última línea si no lleva `;`. Con `;` la cuenta se hace y se tira: lo que
+queda es la caja vacía, `()`, el [[valor-vacio|valor vacío]].
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué promete la firma? ¿Qué tiene que quedar en el mostrador de salida?" },
+    { herramienta = "rayos_x", texto = "Las tres fichas hacen la misma cuenta. Fíjate en cómo acaba cada una.", lineas = [1, 2] },
+    { herramienta = "chuleta", texto = "Una función que entrega el doble: `fn doble(n: u32) -> u32 { n + n }`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Horas: 72
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["let total = dias * 24;", "dias * 24", "dias * 24;"]
+
+[[hueco.huecos]]
+id = "ultima"
+ancho = 22
+aceptadas = [{ texto = "dias * 24" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "dias * 24;"
+malentendido = "punto-y-coma-devuelve"
+feedback = "La cuenta es esa, pero el `;` la convierte en una sentencia y tira el resultado. La firma promete un `u32` y solo queda `()`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 1 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "let total = dias * 24;"
+malentendido = "guardar-es-devolver"
+feedback = "`total` guarda el 72, pero dentro de la función, y desaparece con ella. Guardar no es entregar: falta dejarlo al final, sin `;`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 1 }]

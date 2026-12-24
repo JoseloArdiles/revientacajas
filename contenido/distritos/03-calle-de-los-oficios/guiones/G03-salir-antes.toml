@@ -1,0 +1,64 @@
+# Guion G03-salir-antes: `return` (C03.6). Compila.
+id = "G03-salir-antes"
+titulo = "Salir antes de tiempo con return"
+escena = "taller"
+codigo = '''
+fn parte(botin: u32, ladrones: u32) -> u32 {
+    if ladrones == 0 {
+        return 0;
+    }
+    botin / ladrones
+}
+
+fn main() {
+    let toca = parte(90, 0);
+    println!("{toca}");
+}
+'''
+resultado = { tipo = "compila", salida = "0\n" }
+lineas_sin_paso = [
+    { linea = 5, motivo = "con 0 ladrones no se llega: la función ya ha salido en la línea 3" },
+]
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "declarar_funcion", nombre = "parte", parametros = ["botin: u32", "ladrones: u32"], retorno = "u32" },
+]
+narracion = "El taller de repartir, con una mejora: entre 0 no se puede dividir."
+
+[[paso]]
+linea = 8
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "entrar", funcion = "parte", firma = 1, argumentos = [
+        { parametro = "botin", tipo = "u32", valor = { entero = 90 } },
+        { parametro = "ladrones", tipo = "u32", valor = { entero = 0 } },
+    ] },
+]
+narracion = "Por la segunda ventanilla entra un 0."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "ladrones" },
+    { op = "decidir", condicion = "ladrones == 0", resultado = true },
+]
+narracion = "`if` pregunta: si `ladrones` es 0, se hace lo de dentro de las llaves. Y lo es."
+
+[[paso]]
+linea = 3
+ops = [{ op = "volver", valor = { entero = 0 }, a = "toca" }]
+narracion = "`return 0;` deja el 0 en el mostrador y sale en el acto. A la división de la línea 5 no se llega."
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "usar", variable = "toca" },
+    { op = "imprimir", texto = "0" },
+]
+narracion = "Con 3 ladrones no habría entrado en el `if`: la función habría acabado en su última línea, sin `return`."

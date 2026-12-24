@@ -1,0 +1,41 @@
+# Guion G03-la-ventanilla-sin-llenar: falta un argumento (C03.2). No compila: E0061. Es el mismo error
+# que R03.3 «Falta un socio», con otro programa.
+id = "G03-la-ventanilla-sin-llenar"
+titulo = "Una ventanilla sin llenar"
+escena = "taller"
+codigo = '''
+fn total(horas: u32, precio: u32) -> u32 {
+    horas * precio
+}
+
+fn main() {
+    let cuenta = total(5);
+    println!("{cuenta}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0061", linea = 6 }] }
+lineas_sin_paso = [
+    { linea = 2, motivo = "`total` está bien escrita: el fallo está en la llamada" },
+    { linea = 7, motivo = "el Escribano ya ha parado en la llamada" },
+]
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "declarar_funcion", nombre = "total", parametros = ["horas: u32", "precio: u32"], retorno = "u32" },
+]
+narracion = "El Escribano lee la firma: dos parámetros, dos ventanillas."
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Sigue por `main`, que es quien la llama."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "entrar", funcion = "total", firma = 1, argumentos = [
+        { parametro = "horas", tipo = "u32", valor = { entero = 5 } },
+    ] },
+]
+narracion = "La llamada entrega un 5 y nada más. Rust no pone un 0 ni un 1 donde falta algo: hay que llenar todas las ventanillas."

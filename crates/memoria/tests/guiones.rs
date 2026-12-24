@@ -184,6 +184,24 @@ fn describir_escena(e: &Escena, texto: &mut String) {
         )
         .unwrap();
     }
+    for t in &e.talleres {
+        let copia = |si: bool| if si { " (fotocopia)" } else { "" };
+        let entra = t.entra.iter().map(|(v, si)| format!("{v}{}", copia(*si)));
+        writeln!(
+            texto,
+            "   taller {} de {} ({}) -> «{}»: entra [{}], sale {:?}",
+            t.id,
+            t.nombre,
+            t.ventanillas.join(", "),
+            t.retorno,
+            entra.collect::<Vec<_>>().join(", "),
+            t.sale.as_ref().map(|c| e.escrito(c))
+        )
+        .unwrap();
+    }
+    for (de, a) in &e.viajes {
+        writeln!(texto, "   viaje de {de} a {a}").unwrap();
+    }
     if let Some(error) = &e.conflicto {
         writeln!(
             texto,
@@ -247,6 +265,16 @@ fn describir_disposicion(d: &Disposicion, texto: &mut String) {
             Pieza::Bascula {
                 ruedas, renglones, ..
             } => format!("báscula {} «{}»", ruedas.concat(), renglones.join(" / ")),
+            Pieza::Puesto {
+                entrada,
+                rotulo,
+                valor,
+                copia,
+            } => {
+                let cual = if *entrada { "entrada" } else { "salida" };
+                let copia = if *copia { " (fotocopia)" } else { "" };
+                format!("{cual} «{rotulo}» {valor:?}{copia}")
+            }
             Pieza::Tarjeta {
                 tarjeta, titulo, ..
             } => format!("tarjeta {tarjeta:?} «{}»", titulo.join(" ")),

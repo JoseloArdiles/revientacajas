@@ -1,0 +1,66 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.7"
+tipo = "predecir_salida"
+titulo = "Se abre el taller"
+nivel = "N1"
+conceptos = ["C03.1"]
+estado = "borrador"
+enunciado = "Alguien llama a la puerta de un taller. ¿Qué imprime?"
+codigo = '''
+fn abrir() {
+    println!("Taller abierto");
+}
+
+fn main() {
+    println!("Toc, toc");
+    abrir();
+    println!("Buenas noches");
+}
+'''
+libro = "3.3"
+explicacion = """
+El programa empieza por `main`, aunque `abrir` esté escrita antes. En la línea 7 se la [[llamar|llama]]: `main` espera,
+la [[funcion|función]] hace su trabajo y, cuando termina, `main` sigue por la línea 8.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Por qué función empieza siempre un programa?" },
+    { herramienta = "rayos_x", texto = "Empieza en la línea 6. En la 7, salta a `abrir`, haz lo suyo y vuelve al mismo sitio.", lineas = [6, 7, 8] },
+    { herramienta = "chuleta", texto = "Si `fn silbar()` imprime «Fiu», nada suena hasta que alguien escribe `silbar();`. Si se escribe dos veces, suena dos veces." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Toc, toc
+Taller abierto
+Buenas noches
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+Taller abierto
+Toc, toc
+Taller abierto
+Buenas noches
+'''
+malentendido = "la-funcion-trabaja-sola"
+feedback = "Las tres últimas líneas están bien. La primera sobra: donde está escrita, `abrir` solo se define. No trabaja hasta que la llaman."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Toc, toc
+Buenas noches
+Taller abierto
+'''
+malentendido = "main-no-espera"
+feedback = "Empieza donde toca. Pero `main` no sigue por su cuenta: en la línea 7 espera a que `abrir` acabe, y solo entonces pasa a la 8."
+
+[porque]
+razones = [
+    { texto = "`abrir` trabaja al llamarla, y `main` espera", correcta = true },
+    { texto = "`abrir` trabaja donde está escrita y al llamarla", malentendido = "la-funcion-trabaja-sola" },
+    { texto = "`main` hace todo lo suyo y después va `abrir`", malentendido = "main-no-espera" },
+]

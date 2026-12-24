@@ -6,7 +6,9 @@
 //! calcula el motor con las mismas reglas que `rustc`.
 
 use super::{Hecho, Mesa};
-use crate::escena::{ClaseTablero, ClaseTarjeta, Despacho, EstadoTarjeta, Id, Tablero, Tarjeta};
+use crate::escena::{
+    ClaseTablero, ClaseTarjeta, Despacho, EstadoTarjeta, Id, Tablero, Taller, Tarjeta,
+};
 use crate::guion::{ClaseDespacho, Etapa, Exigencia, Op};
 use crate::patrones::{Patron, Selectores, encaja, faltan};
 use crate::tipos;
@@ -88,7 +90,7 @@ impl Mesa<'_> {
     fn tablero(&mut self, clase: ClaseTablero, op: &str) -> Hecho<&mut Tablero> {
         match &mut self.e.tablero {
             Some(tablero) if tablero.clase == clase => Ok(tablero),
-            _ => Err(format!("la operación `{op}` no es de esta escena")),
+            _ => Err(mal!("la operación `{op}` no es de esta escena")),
         }
     }
 
@@ -152,6 +154,19 @@ impl Mesa<'_> {
                 parametros.join(", ")
             ),
         );
+        if self.e.con_talleres {
+            let id = self.e.nuevo_id('o');
+            self.cambio(&id, String::new());
+            self.e.talleres.push(Taller {
+                id,
+                nombre: nombre.into(),
+                linea: self.ctx.linea,
+                ventanillas: parametros.to_vec(),
+                retorno: retorno.into(),
+                entra: Vec::new(),
+                sale: None,
+            });
+        }
         if pases_sin_nombre(retorno) > 0 && !con_self && prestados != 1 {
             let motivo = if prestados == 0 {
                 "no recibe ningún pase del que pueda salir".to_string()
@@ -307,7 +322,7 @@ impl Mesa<'_> {
                 // Con `if`, el motor no sabe si se cumple: lo dice el guion.
                 Some(p) if p != n + 1 => {
                     if !patron.condicion {
-                        return Err(format!(
+                        return Err(mal!(
                             "`{valor}` se queda en la rampa {} (`{escrita}`): no llega a la {p}",
                             n + 1
                         ));
@@ -315,7 +330,7 @@ impl Mesa<'_> {
                     continue;
                 }
                 None if patron.condicion => {
-                    return Err(format!(
+                    return Err(mal!(
                         "la rampa {} (`{escrita}`) tiene una condición: di con `puerta` por cuál baja `{valor}`",
                         n + 1
                     ));
@@ -326,7 +341,7 @@ impl Mesa<'_> {
             break;
         }
         let Some((n, escrita, id)) = elegida else {
-            return Err(format!("`{valor}` no encaja en ninguna rampa"));
+            return Err(mal!("`{valor}` no encaja en ninguna rampa"));
         };
         self.poner_estado(&id, EstadoTarjeta::Activa);
         let tarjetas = self.e.tablero.iter().flat_map(|t| &t.tarjetas);
@@ -405,14 +420,13 @@ impl Mesa<'_> {
     fn pasar(&mut self, pieza: &str, pasos: &[String]) -> Hecho {
         self.tablero(ClaseTablero::Cinta, "pasar")?;
         if !self.e.definiciones.en_marcha {
-            return Err(
+            return Err(mal!(
                 "`pasar` con la cinta parada: hasta que alguien recoge (`arrancar`) no se mueve nada"
-                    .into(),
-            );
+            ));
         }
         let estaciones = self.e.definiciones.estaciones.len();
         if pasos.len() > estaciones {
-            return Err(format!(
+            return Err(mal!(
                 "`pasar`: {} pasos y solo hay {estaciones} estaciones",
                 pasos.len()
             ));
@@ -456,7 +470,9 @@ impl Mesa<'_> {
     fn recoger(&mut self, resultado: &str) -> Hecho {
         self.tablero(ClaseTablero::Cinta, "recoger")?;
         if !self.e.definiciones.en_marcha {
-            return Err("`recoger` con la cinta parada: falta `arrancar` antes".into());
+            return Err(mal!(
+                "`recoger` con la cinta parada: falta `arrancar` antes"
+            ));
         }
         self.calmar();
         let fila = self.fila_nueva();
@@ -490,7 +506,7 @@ impl Mesa<'_> {
                 .iter()
                 .any(|d| d.ruta == padre)
         {
-            return Err(format!("`{ruta}`: falta antes el despacho de `{padre}`"));
+            return Err(mal!("`{ruta}`: falta antes el despacho de `{padre}`"));
         }
         let que = match clase {
             ClaseDespacho::Modulo => "módulo",
@@ -537,7 +553,7 @@ impl Mesa<'_> {
             let tramo = &ruta[..hasta];
             let despachos = &self.e.definiciones.despachos;
             let Some(d) = despachos.iter().find(|d| d.ruta == tramo).cloned() else {
-                return Err(format!(
+                return Err(mal!(
                     "no hay ningún despacho `{tramo}`: falta un `despacho` antes"
                 ));
             };
@@ -723,7 +739,7 @@ impl Mesa<'_> {
         self.tablero(ClaseTablero::Ensayos, "ensayo")?;
         self.solo_si_compila("ensayo")?;
         if pasa && mensaje.is_some() {
-            return Err(format!("`{nombre}` pasa: no hay ningún mensaje de error"));
+            return Err(mal!("`{nombre}` pasa: no hay ningún mensaje de error"));
         }
         let fila = self.fila_nueva();
         let como = match (pasa, mensaje) {

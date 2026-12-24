@@ -31,7 +31,7 @@ pub fn validar(guion: &Guion) -> Vec<String> {
     }
     if Clase::de(&guion.escena).is_none() {
         problemas.push(format!(
-            "escena «{}»: tiene que ser memoria, molde, rampas, cinta, organigrama, insignias, ensayos o maquina",
+            "escena «{}»: tiene que ser memoria, molde, taller, rampas, cinta, organigrama, insignias, ensayos o maquina",
             guion.escena
         ));
     }
@@ -99,6 +99,22 @@ pub fn validar(guion: &Guion) -> Vec<String> {
                 if usize::from(*firma) > lineas.len() || *firma == 0 {
                     problemas.push(format!(
                         "paso {n}: la firma, en la línea {firma}, no existe"
+                    ));
+                }
+            }
+            // Lo que entrega una función depende de su `;`: la operación no puede contar otra cosa.
+            if let Op::Entregar { valor, .. } = op {
+                let ultima = usize::from(alcance[linea - 1].sentencia).max(linea);
+                let con_punto = lineas[ultima - 1].trim_end().ends_with(';');
+                if con_punto == valor.is_some() {
+                    problemas.push(format!(
+                        "paso {n}: `entregar` {}: «{}»",
+                        if con_punto {
+                            "con `valor` en una línea que acaba en `;`"
+                        } else {
+                            "sin `valor` en una línea que no acaba en `;`"
+                        },
+                        lineas[ultima - 1].trim()
                     ));
                 }
             }

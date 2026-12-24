@@ -1,0 +1,60 @@
+# Guion G03-el-bloque: un bloque `{}` tiene valor (C03.4), con otro programa que R03.2. Compila.
+id = "G03-el-bloque"
+titulo = "Un bloque {} también vale algo"
+escena = "taller"
+codigo = '''
+fn main() {
+    let precio = {
+        let horas = 3;
+        let hora = 20;
+        horas * hora
+    };
+    println!("Arreglo: {precio}");
+}
+'''
+resultado = { tipo = "compila", salida = "Arreglo: 60\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "precio", tipo = "i32" },
+    { op = "abrir_ambito" },
+]
+narracion = "Detrás del `=` no hay un número: se abre un bloque. `precio` tendrá lo que valga el bloque, y todavía no se sabe."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "horas", valor = { entero = 3 } }]
+narracion = "Dentro del bloque se puede trabajar como siempre. `horas` solo existe aquí dentro."
+
+[[paso]]
+linea = 4
+ops = [{ op = "declarar", variable = "hora", valor = { entero = 20 } }]
+narracion = "`let hora = 20;` es una sentencia: hace algo y no vale nada."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "horas" },
+    { op = "usar", variable = "hora" },
+    { op = "entregar", valor = { entero = 60 }, a = "precio" },
+]
+narracion = "`horas * hora` no lleva `;`: es una expresión, y vale 60. Como es lo último del bloque, el bloque entero vale 60."
+
+[[paso]]
+linea = 6
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se cierra el bloque y se van `horas` y `hora`. El `;` de aquí es del `let` de la línea 2."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "usar", variable = "precio" },
+    { op = "imprimir", texto = "Arreglo: 60" },
+]
+narracion = "Queda `precio`, con su 60. Es la misma regla que en una función: cuenta lo último, si no lleva `;`."

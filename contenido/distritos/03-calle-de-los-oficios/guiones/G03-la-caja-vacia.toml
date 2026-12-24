@@ -1,0 +1,31 @@
+# Guion G03-la-caja-vacia: el apartado 4 de la lámina L03 (plan maestro 2.7.3). No compila: E0308. Es
+# el mismo error que R03.1 «El punto y coma traicionero», con otro programa.
+id = "G03-la-caja-vacia"
+titulo = "Un ; de más y la caja vacía"
+escena = "taller"
+codigo = '''
+fn peso(cajas: u32) -> u32 {
+    cajas * 12;
+}
+
+fn main() {
+    println!("{}", peso(4));
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0308", linea = 1 }] }
+lineas_sin_paso = [
+    { linea = 5, motivo = "el Escribano ya ha parado en `peso`: nada llega a ejecutarse" },
+    { linea = 6, motivo = "el Escribano ya ha parado en `peso`: nada llega a ejecutarse" },
+]
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "declarar_funcion", nombre = "peso", parametros = ["cajas: u32"], retorno = "u32" },
+]
+narracion = "El Escribano lee la firma: entra un `u32` y, en el mostrador de salida, el rótulo promete otro `u32`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "entregar" }]
+narracion = "La cuenta está bien, pero el `;` tira el resultado. En el mostrador queda `()`, la caja vacía, y no encaja con `-> u32`. Sin ese `;`, el programa compila."

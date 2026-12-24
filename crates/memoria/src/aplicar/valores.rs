@@ -33,7 +33,7 @@ impl Mesa<'_> {
             Valor::Entero(n) => {
                 let tipo = tipo_o("i32");
                 if !tipos::cabe(&tipo, *n) {
-                    return Err(format!(
+                    return Err(mal!(
                         "el número {n} no cabe en un `{tipo}`: ese programa no compila"
                     ));
                 }
@@ -312,7 +312,7 @@ impl Mesa<'_> {
     pub fn entregar(&mut self, de: &str, para: &str) -> Hecho<Hallado> {
         let sitio = self.sitio(de)?;
         if !sitio.cortado && self.e.es_copia(&sitio.tipo) {
-            return Err(format!(
+            return Err(mal!(
                 "`{de}` es de tipo `{}`, que es `Copy`: se fotocopia, no se mueve. Usa `copiar`",
                 sitio.tipo
             ));
@@ -369,7 +369,7 @@ impl Mesa<'_> {
     pub fn fotocopiar(&mut self, de: &str, para: &str) -> Hecho<Hallado> {
         let sitio = self.sitio(de)?;
         if !sitio.cortado && !self.e.es_copia(&sitio.tipo) {
-            return Err(format!(
+            return Err(mal!(
                 "`{de}` es de tipo `{}`, que no es `Copy`: no se fotocopia. Usa `mover` o `clonar`",
                 sitio.tipo
             ));
@@ -608,7 +608,7 @@ impl Mesa<'_> {
                 _,
             ) => (taquilla, *desde, *hasta),
             _ => {
-                return Err(format!(
+                return Err(mal!(
                     "`{de}` no es un texto ni un estante: `tramo` no vale aquí"
                 ));
             }
@@ -745,7 +745,7 @@ impl Mesa<'_> {
 }
 
 fn sin_tramo(de: &str, desde: usize, hasta: usize) -> String {
-    format!(
+    mal!(
         "`{de}` no se puede cortar de {desde} a {hasta}: se sale o parte una letra por la mitad. Si ahí el programa entra en pánico, usa `panico`"
     )
 }

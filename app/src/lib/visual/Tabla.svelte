@@ -18,6 +18,7 @@
 	/** Una columna entera vacía no dice nada: solo quita sitio. */
 	const conConsigna = $derived(guion.pasos.some((p) => p.tabla.consigna !== NADA));
 	const conPases = $derived(guion.pasos.some((p) => p.tabla.pases !== NADA));
+	const conTalleres = $derived(guion.pasos.some((p) => p.tabla.talleres !== NADA));
 </script>
 
 <!-- Con muchas variables no cabe: se desplaza de lado, y para eso tiene que poder recibir el foco. -->
@@ -32,6 +33,7 @@
 				{#each guion.columnas as columna (columna)}<th scope="col"><code translate="no">{columna}</code></th>{/each}
 				{#if conConsigna}<th scope="col">Consigna</th>{/if}
 				{#if conPases}<th scope="col">Pases</th>{/if}
+				{#if conTalleres}<th scope="col">Entra y sale</th>{/if}
 				<th scope="col" class="larga">Qué pasa</th>
 			</tr>
 		</thead>
@@ -48,6 +50,7 @@
 					{#each p.tabla.casillas as casilla, i (i)}<td>{casilla}</td>{/each}
 					{#if conConsigna}<td>{p.tabla.consigna}</td>{/if}
 					{#if conPases}<td>{p.tabla.pases}</td>{/if}
+					{#if conTalleres}<td><Texto texto={p.tabla.talleres} /></td>{/if}
 					<td class="larga">
 						{#if p.despues_del_error}<strong>Lo que vendría después:</strong>{/if}
 						<Texto texto={p.narracion} />

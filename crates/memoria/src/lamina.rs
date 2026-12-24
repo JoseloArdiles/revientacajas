@@ -62,7 +62,8 @@ pub struct PasoGuion {
     pub texto_equivalente: String,
     pub error: Option<ErrorPrestamo>,
     pub despues_del_error: bool,
-    pub escena: Escena,
+    /// Lo impreso hasta ahora.
+    pub terminal: Vec<String>,
     pub disposicion: Disposicion,
     /// La fila de este paso en «Ver como tabla».
     pub tabla: FilaDeTabla,
@@ -78,6 +79,8 @@ pub struct FilaDeTabla {
     pub consigna: String,
     /// Los pases vivos.
     pub pases: String,
+    /// Lo que entra y sale de cada taller.
+    pub talleres: String,
 }
 
 /// Cuánto dura una variable.
@@ -109,9 +112,9 @@ pub fn preparar(guion: &Guion, ancho: i32) -> Result<GuionResuelto, ErrorGuion> 
     let resuelto = resolver(guion)?;
     // Primera vuelta: cuánto pide cada zona en todos los pasos. Segunda: todos los pasos con el alto
     // mayor de cada una, para que nada cambie de sitio al girar la manivela.
-    let molde = Clase::de(&guion.escena) == Some(Clase::Molde);
+    let en_columna = matches!(Clase::de(&guion.escena), Some(Clase::Molde | Clase::Taller));
     let vacia = Reserva {
-        molde,
+        en_columna,
         sin_consigna: true,
         sin_memoria: true,
         ..Reserva::default()
@@ -135,7 +138,7 @@ pub fn preparar(guion: &Guion, ancho: i32) -> Result<GuionResuelto, ErrorGuion> 
             texto_equivalente: p.texto_equivalente,
             error: p.error,
             despues_del_error: p.despues_del_error,
-            escena: p.escena,
+            terminal: p.escena.terminal,
         })
         .collect();
     let alto = pasos.iter().map(|p| p.disposicion.alto).max().unwrap_or(0);
@@ -222,8 +225,17 @@ fn fila_de_tabla(escena: &Escena, columnas: &[Columna]) -> FilaDeTabla {
         let titular = titular.map_or("temporal".into(), |c| format!("de {}", c.nombre));
         format!("{tipo} {titular} sobre {}", escena.mirado(&p.sobre))
     });
+    let talleres = escena.talleres.iter().flat_map(|t| {
+        let entra = t.entra.iter().zip(&t.ventanillas).map(|(e, ventanilla)| {
+            let copia = if e.1 { " (fotocopia)" } else { "" };
+            format!("entra {} por `{ventanilla}`{copia}", e.0)
+        });
+        let sale = t.sale.iter().map(|c| format!("sale {}", escena.escrito(c)));
+        entra.chain(sale).map(|que| format!("{}: {que}", t.nombre))
+    });
     FilaDeTabla {
         casillas: casillas.collect(),
+        talleres: juntar(talleres),
         consigna: juntar(consigna),
         pases: juntar(pases),
     }

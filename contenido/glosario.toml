@@ -231,6 +231,87 @@ libro = "3.2"
 distrito = "02-mercado-de-pesos-y-medidas"
 
 [[termino]]
+id = "funcion"
+termino = "función"
+original = "function"
+metafora = "un taller con su nombre"
+definicion = "Un trozo de programa con nombre, que trabaja cada vez que alguien lo llama. Se crea con `fn`."
+libro = "3.3"
+distrito = "03-calle-de-los-oficios"
+
+[[termino]]
+id = "llamar"
+termino = "llamar"
+original = "call"
+metafora = "un encargo al taller"
+definicion = "Pedir a una función que haga su trabajo: su nombre y unos paréntesis, `saludar()`."
+libro = "3.3"
+distrito = "03-calle-de-los-oficios"
+
+[[termino]]
+id = "parametro"
+termino = "parámetro"
+original = "parameter"
+metafora = "una ventanilla con su rótulo"
+definicion = "Un dato que pide una función. En la firma lleva su nombre y su tipo: `botin: u32`."
+libro = "3.3"
+distrito = "03-calle-de-los-oficios"
+
+[[termino]]
+id = "argumento"
+termino = "argumento"
+original = "argument"
+metafora = "lo que se entrega por la ventanilla"
+definicion = "El valor que se le da a una función al llamarla, uno por cada parámetro y en el mismo orden."
+libro = "3.3"
+distrito = "03-calle-de-los-oficios"
+
+[[termino]]
+id = "firma"
+termino = "firma"
+original = "signature"
+metafora = "el cartel del taller"
+definicion = "La primera línea de una función: su nombre, lo que pide y lo que devuelve."
+libro = "3.3"
+distrito = "03-calle-de-los-oficios"
+
+[[termino]]
+id = "devolver"
+termino = "devolver"
+original = "return"
+metafora = "lo que queda en el mostrador de salida"
+definicion = "Lo que hace una función con su resultado: entregárselo a quien la llamó. Su tipo va detrás de `->`."
+libro = "3.3"
+distrito = "03-calle-de-los-oficios"
+
+[[termino]]
+id = "expresion"
+termino = "expresión"
+original = "expression"
+metafora = "algo que vale algo"
+definicion = "Un trozo de código que da un valor: `90`, `botin / 3` o una llamada a una función."
+libro = "3.3"
+distrito = "03-calle-de-los-oficios"
+
+[[termino]]
+id = "sentencia"
+termino = "sentencia"
+original = "statement"
+metafora = "una orden que no entrega nada"
+definicion = "Una línea que hace algo y no da ningún valor, como `let botin = 90;`. Acaba en `;`."
+libro = "3.3"
+distrito = "03-calle-de-los-oficios"
+
+[[termino]]
+id = "valor-vacio"
+termino = "valor vacío"
+original = "unit"
+metafora = "la caja vacía"
+definicion = "El valor `()`: el de lo que no tiene nada que entregar. Una función sin `->` devuelve eso."
+libro = "3.3"
+distrito = "03-calle-de-los-oficios"
+
+[[termino]]
 id = "mover"
 termino = "mover"
 original = "move"

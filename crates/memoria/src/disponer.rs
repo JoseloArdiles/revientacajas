@@ -16,6 +16,9 @@
 //! - **Llaves y pases.** Un icono en el sitio que los guarda; un pase temporal flota junto al
 //!   casillero del dueño. Cada uno con su conector (una curva de Bézier) hasta lo que abre o mira.
 //! - **Tablero.** Las rampas, la cinta, el organigrama... van encima de todo, en filas de tarjetas.
+//! - **Talleres.** En la escena `taller`, encima del mostrador, cada función con una ventanilla por
+//!   parámetro a la izquierda y su mostrador de salida a la derecha. Las zonas, una encima de otra, como
+//!   en `molde`. Lo que cambia de sitio en el paso (una fotocopia, el resultado) lleva su cordel.
 //! - **Rótulos.** Los literales de texto, debajo de todo, solo si los hay.
 //! - **Moldes.** En la escena `molde`, cada casillero lleva su pie: cuántos bytes ocupa y la regla de
 //!   su tipo con la aguja en su valor. Los *arrays* y las tuplas van en fila, pieza a pieza; los
@@ -72,6 +75,9 @@ const REGLA_MINIMA: i32 = 60;
 const ALTO_CASILLA: i32 = 48;
 const CASILLA_MINIMA: i32 = 52;
 const HUECO_CASILLA: i32 = 6;
+/// Una ventanilla o un mostrador de salida de un taller: su rótulo encima y el hueco debajo.
+const ALTO_PUESTO: i32 = 66;
+const PUESTO_MINIMO: i32 = 84;
 /// Lo que se aparta del borde la bajada a la cinta, para no pisar los valores de otros casilleros.
 const BAJADA_A_LA_CINTA: i32 = 72;
 /// Cada rueda de la báscula.
@@ -215,6 +221,15 @@ pub enum Pieza {
         /// La cuenta y lo que hace con ella la báscula.
         renglones: Vec<String>,
     },
+    /// Una ventanilla de un taller o, si no es de entrada, su mostrador de salida.
+    Puesto {
+        entrada: bool,
+        /// `botin: u32`, `-> u32`.
+        rotulo: String,
+        /// Lo que pasa por él en este paso. `()` es la caja vacía.
+        valor: Option<String>,
+        copia: bool,
+    },
     /// Una pieza de un tablero, un aviso o la linterna. El texto ya viene partido en renglones.
     Tarjeta {
         tarjeta: ClaseTarjeta,
@@ -290,6 +305,8 @@ pub enum ClaseConector {
     Obra,
     /// De un `&'static str` a su rótulo.
     Rotulo,
+    /// Una fotocopia que entra en un taller, o el resultado que sale.
+    Viaje,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -333,9 +350,9 @@ impl Caja {
 /// pasos: así nada salta de sitio al girar la manivela.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct Reserva {
-    /// Es la escena `molde`: las zonas, una encima de otra.
-    pub molde: bool,
-    /// `true`: ningún paso tiene taquillas. En la escena `molde`, entonces no hay consigna.
+    /// Las escenas `molde` y `taller`: las zonas, una encima de otra a cualquier ancho.
+    pub en_columna: bool,
+    /// `true`: ningún paso tiene taquillas. En columna, entonces no hay consigna.
     pub sin_consigna: bool,
     /// `true`: ningún paso tiene memoria que enseñar (una lámina que es solo un tablero).
     pub sin_memoria: bool,
@@ -350,7 +367,7 @@ impl Reserva {
     /// La que vale para los dos.
     pub fn juntar(self, otra: Reserva) -> Reserva {
         Reserva {
-            molde: self.molde || otra.molde,
+            en_columna: self.en_columna || otra.en_columna,
             sin_consigna: self.sin_consigna && otra.sin_consigna,
             sin_memoria: self.sin_memoria && otra.sin_memoria,
             alto_franja: self.alto_franja.max(otra.alto_franja),
@@ -370,17 +387,17 @@ pub fn disponer(escena: &Escena, ancho: i32) -> Disposicion {
 /// Como [`disponer`], con el sitio reservado para cada zona. Devuelve también el que usa esta escena.
 pub fn disponer_con(escena: &Escena, ancho: i32, reserva: Reserva) -> (Disposicion, Reserva) {
     let ancho = ancho.max(240);
-    let lado_a_lado = ancho >= ANCHO_MINIMO_LADO_A_LADO && !reserva.molde;
+    let lado_a_lado = ancho >= ANCHO_MINIMO_LADO_A_LADO && !reserva.en_columna;
     let util = ancho - 2 * MARGEN;
     let mut usa = Reserva {
-        molde: reserva.molde,
+        en_columna: reserva.en_columna,
         sin_consigna: escena.taquillas.is_empty() && escena.supuesta.is_none(),
         sin_memoria: escena.bandejas.is_empty() && escena.taquillas.is_empty(),
         ..Reserva::default()
     };
     let mut plano = Plano {
         escena,
-        molde: reserva.molde,
+        molde: escena.molde,
         lado_a_lado,
         nodos: Vec::new(),
         enchufes: Vec::new(),
@@ -404,10 +421,19 @@ pub fn disponer_con(escena: &Escena, ancho: i32, reserva: Reserva) -> (Disposici
         usa.alto_tablero = plano.colocar_tablero(tablero, entera(y), reserva.alto_tablero);
         y += usa.alto_tablero.max(reserva.alto_tablero) + HUECO;
     }
+    if escena.con_talleres {
+        usa.alto_tablero = plano.colocar_talleres(entera(y));
+        // Una lámina con un bloque y sin funciones no tiene ninguno.
+        let alto = usa.alto_tablero.max(reserva.alto_tablero);
+        if alto > 0 {
+            y += alto + HUECO;
+        }
+    }
 
-    // 2. La memoria, salvo que la lámina sea solo el tablero.
+    // 2. La memoria, salvo que la lámina sea solo el tablero o los talleres.
     let mut fondo = y - HUECO;
-    if !(reserva.sin_memoria && usa.sin_memoria && escena.tablero.is_some()) {
+    let algo_encima = escena.tablero.is_some() || escena.con_talleres;
+    if !(reserva.sin_memoria && usa.sin_memoria && algo_encima) {
         fondo = plano.colocar_memoria(y, util, reserva, &mut usa);
     }
     if let Some(bascula) = &escena.bascula {
@@ -616,6 +642,65 @@ impl Plano<'_> {
         alto
     }
 
+    /// Cada función: sus ventanillas y, pegado a la derecha, su mostrador de salida. Lo que no cabe en
+    /// un renglón sigue en el de abajo. Devuelve lo que ocupan todas.
+    fn colocar_talleres(&mut self, zona: Caja) -> i32 {
+        let escena = self.escena;
+        let izquierda = zona.x + RELLENO_BANDEJA;
+        let derecha = zona.x + zona.ancho - RELLENO_BANDEJA;
+        let mut y = zona.y;
+        for t in &escena.talleres {
+            let sitio = self.nodos.len();
+            let (mut x, mut renglon) = (izquierda, y + TITULO_ZONA);
+            for n in 0..=t.ventanillas.len() {
+                let ventanilla = t.ventanillas.get(n);
+                let rotulo = match ventanilla {
+                    Some(rotulo) => rotulo.clone(),
+                    None if t.retorno.is_empty() => "sin ->".into(),
+                    None => format!("-> {}", t.retorno),
+                };
+                let rotulo = recortar(&rotulo, (derecha - izquierda - 20) / LETRA);
+                let ancho = (rotulo.chars().count() as i32 * LETRA + 20).max(PUESTO_MINIMO);
+                if x > izquierda && x + ancho > derecha {
+                    x = izquierda;
+                    renglon += ALTO_PUESTO + HUECO;
+                }
+                let entra = t.entra.get(n).filter(|_| ventanilla.is_some());
+                let sale = t.sale.as_ref().filter(|_| ventanilla.is_none());
+                let caja = Caja {
+                    x: if ventanilla.is_some() {
+                        x
+                    } else {
+                        derecha - ancho
+                    },
+                    y: renglon,
+                    ancho,
+                    alto: ALTO_PUESTO,
+                };
+                let pieza = Pieza::Puesto {
+                    entrada: ventanilla.is_some(),
+                    rotulo,
+                    valor: match entra {
+                        Some(entra) => Some(entra.0.clone()),
+                        None => sale.map(|c| escena.escrito(c)),
+                    },
+                    copia: entra.is_some_and(|e| e.1),
+                };
+                self.nodos.push(nodo(&t.puesto(n), caja, pieza));
+                x += ancho + HUECO;
+            }
+            let alto = renglon + ALTO_PUESTO + RELLENO_BANDEJA - y;
+            let pieza = Pieza::Zona {
+                titulo: format!("Taller de {}", t.nombre),
+                vacia: false,
+            };
+            self.nodos
+                .insert(sitio, nodo(&t.id, Caja { y, alto, ..zona }, pieza));
+            y += alto + HUECO;
+        }
+        (y - HUECO - zona.y).max(0)
+    }
+
     // -----------------------------------------------------------------------------------------
     // Mostrador y consigna
     // -----------------------------------------------------------------------------------------
@@ -649,7 +734,7 @@ impl Plano<'_> {
                 },
             )
         };
-        if self.molde && reserva.sin_consigna && usa.sin_consigna {
+        if reserva.en_columna && reserva.sin_consigna && usa.sin_consigna {
             let zona = zona_mostrador(fondo_mostrador - y);
             self.nodos.insert(sitio, zona);
             return fondo_mostrador;
@@ -1317,6 +1402,13 @@ impl Plano<'_> {
             nuevos.push(nodo(&p.id, icono, pieza_pase(p)));
         }
         self.nodos.extend(nuevos);
+
+        for (de, a) in &escena.viajes {
+            if let (Some(de), Some(caja)) = (self.caja_de(de), self.caja_de(a)) {
+                let (id, clase) = (format!("k-{a}"), ClaseConector::Viaje);
+                self.conectores.push(cordel(id, clase, de, caja, 20));
+            }
+        }
     }
 
     /// Un marco sobre las casillas que deja ver cada pase a un trozo. Si el trozo sigue en otra fila,
@@ -1429,24 +1521,7 @@ impl Plano<'_> {
         if por_la_consigna {
             return Some(por_debajo(id, clase, icono, caja, 36));
         }
-        let desde = Punto {
-            x: icono.x + icono.ancho,
-            y: icono.y + icono.alto / 2,
-        };
-        let hasta = Punto {
-            x: caja.x + caja.ancho,
-            y: caja.y + caja.alto / 2,
-        };
-        // Sale por la derecha del mostrador y vuelve, como un cordel.
-        let x = desde.x.max(hasta.x) + 28;
-        Some(Conector {
-            id,
-            clase,
-            desde,
-            control1: Punto { x, y: desde.y },
-            control2: Punto { x, y: hasta.y },
-            hasta,
-        })
+        Some(cordel(id, clase, icono, caja, 28))
     }
 
     /// Halo en lo que cambió, marcas del error y la linterna.
@@ -1618,6 +1693,24 @@ fn envolver(texto: &str, letras: i32) -> Vec<String> {
         }
     }
     renglones
+}
+
+/// De una caja a otra por la derecha: sale del borde y vuelve, como un cordel.
+fn cordel(id: String, clase: ClaseConector, de: Caja, a: Caja, vuelo: i32) -> Conector {
+    let borde = |caja: Caja| Punto {
+        x: caja.x + caja.ancho,
+        y: caja.y + caja.alto / 2,
+    };
+    let (desde, hasta) = (borde(de), borde(a));
+    let x = desde.x.max(hasta.x) + vuelo;
+    Conector {
+        id,
+        clase,
+        desde,
+        control1: Punto { x, y: desde.y },
+        control2: Punto { x, y: hasta.y },
+        hasta,
+    }
 }
 
 /// Curva del icono de la izquierda a una casilla de la derecha, que llega por debajo (`caida`

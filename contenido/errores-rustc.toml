@@ -47,6 +47,10 @@ patron = 'expected `;`, found keyword `(?P<h>[^`]+)`'
 texto = "Se esperaba un `;` y aparece `{h}`."
 
 [[error.mensajes]]
+patron = 'expected expression, found `let` statement'
+texto = "Se esperaba un valor y aparece un `let`, que es una sentencia y no vale nada."
+
+[[error.mensajes]]
 patron = 'expected expression, found `(?P<h>[^`]+)`'
 texto = "Se esperaba un valor o una cuenta y aparece `{h}`."
 
@@ -75,6 +79,14 @@ patron = 'unexpected closing delimiter: `(?P<h>[^`]+)`'
 texto = "Hay un `{h}` que no cierra nada."
 
 [[error.mensajes]]
+patron = 'expected one of `:`, `@`, or `\|`, found `(?P<h>[^`]+)`'
+texto = "A este parámetro le falta su tipo: detrás del nombre aparece `{h}`."
+
+[[error.mensajes]]
+patron = 'return types are denoted using `->`'
+texto = "Lo que devuelve una función se escribe con `->`."
+
+[[error.mensajes]]
 patron = 'expected one of .+, found `(?P<h>[^`]+)`'
 texto = "Aquí no encaja `{h}`."
 
@@ -94,6 +106,26 @@ texto = "Un número no puede empezar por `{s}`."
 patron = 'format argument must be a string literal'
 texto = "Lo primero que recibe la orden tiene que ser un texto entre comillas."
 
+[[error.mensajes]]
+patron = 'cannot find macro `(?P<m>[^`]+)` in this scope'
+texto = "No existe ninguna orden que se llame `{m}!`."
+
+[[error.mensajes]]
+patron = 'expected item, found `(?P<h>[^`]+)`'
+texto = "Aquí solo puede empezar algo nuevo, como otra función, y aparece `{h}`."
+
+[[error.mensajes]]
+patron = 'invalid reference to positional argument (?P<n>\d+) \(no arguments were given\)'
+texto = "El texto pide el valor número {n}, y detrás del texto no hay ninguno."
+
+[[error.mensajes]]
+patron = 'const globals cannot be mutable'
+texto = "Una constante no puede ser `mut`."
+
+[[error.mensajes]]
+patron = 'negative integers cannot be used to index on a `[^`]+`'
+texto = "Un número negativo no vale como posición."
+
 [[error.etiquetas]]
 patron = 'unexpected token'
 texto = "Aquí me he dado cuenta: esto ya no encaja."
@@ -101,6 +133,10 @@ texto = "Aquí me he dado cuenta: esto ya no encaja."
 [[error.etiquetas]]
 patron = 'expected expression'
 texto = "Aquí iba un valor."
+
+[[error.etiquetas]]
+patron = 'expected one of `:`, `@`, or `\|`'
+texto = "Aquí iban los dos puntos y el tipo."
 
 [[error.etiquetas]]
 patron = 'expected identifier'
@@ -122,6 +158,18 @@ texto = "Una variable no puede vivir fuera de una función."
 patron = 'unexpected `(?P<s>[^`]+)`'
 texto = "Este `{s}` sobra aquí."
 
+[[error.etiquetas]]
+patron = 'expected one of (?P<o>`[^`]+`(?:, `[^`]+`)*,? or `[^`]+`)'
+texto = "Aquí se esperaba otra cosa. Lo que vale, separado por comas: {o}."
+
+[[error.etiquetas]]
+patron = 'cannot be mutable'
+texto = "Con `const` no puede ir `mut`."
+
+[[error.etiquetas]]
+patron = 'cannot use a negative integer for indexing on `[^`]+`'
+texto = "Las posiciones empiezan en el 0: no hay ninguna por debajo."
+
 [[error.ayudas]]
 patron = 'the usage of `(?P<m>[^`]+)` is likely invalid in item context'
 texto = "`{m}` no puede ir suelto, fuera de una función."
@@ -140,6 +188,30 @@ valoracion = "util"
 patron = 'write `let` instead of `(?P<o>[^`]+)` to introduce a new variable'
 texto = "Sugerencia: escriba `let` en lugar de `{o}`."
 valoracion = "util"
+
+[[error.ayudas]]
+patron = 'if this is a parameter name, give it a type'
+texto = "Sugerencia: si es el nombre del parámetro, escriba detrás dos puntos y su tipo."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'declare the type after the parameter binding'
+texto = "Sugerencia: escriba primero el nombre y detrás, con dos puntos, el tipo."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'if this is a type, explicitly ignore the parameter name'
+texto = "Si fuera un tipo, le faltaría el nombre delante."
+valoracion = "trampa"
+
+[[error.ayudas]]
+patron = 'use `->` instead'
+texto = "Sugerencia: cambie los dos puntos por `->`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'only supported directly in conditions of `if` and `while` expressions'
+texto = "Un `let` solo puede ir ahí dentro en las condiciones de `if` y de `while`."
 
 [[error.ayudas]]
 patron = 'provide a type for the item'
@@ -180,6 +252,43 @@ patron = 'if you meant to write a string literal, use double quotes'
 texto = "Sugerencia: si es un texto, va entre comillas dobles."
 valoracion = "a_veces"
 
+[[error.ayudas]]
+patron = 'similarly named macro `(?P<m>[^`]+)` defined here'
+texto = "Hay una orden con un nombre muy parecido: `{m}!`."
+
+[[error.ayudas]]
+patron = 'a macro with a similar name exists'
+texto = "Sugerencia: el nombre se parece mucho al de otra orden que sí existe. Es la de abajo."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'function declarations are not followed by a semicolon'
+texto = "Detrás de una función no va ningún `;`."
+
+[[error.ayudas]]
+patron = 'remove this semicolon'
+texto = "Sugerencia: quite este `;`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'you might want to declare a static instead'
+texto = "Sugerencia: aquí propone `static`, que es para otra cosa. Si el valor cambia, use una variable dentro de la función."
+valoracion = "trampa"
+
+[[error.ayudas]]
+patron = 'consider using `static` and a `Mutex` instead of `let mut`'
+texto = "Sugerencia: si el valor es fijo, use `const`. Si cambia, cree la variable dentro de una función."
+valoracion = "trampa"
+
+[[error.ayudas]]
+patron = 'positional arguments are zero-based'
+texto = "Los valores que van detrás del texto se numeran desde el 0."
+
+[[error.ayudas]]
+patron = 'to access an element starting from the end of the `[^`]+`, compute the index'
+texto = "Sugerencia: para contar desde el final, reste a la longitud: `len() - 1` es la última posición."
+valoracion = "util"
+
 [[error.arreglos]]
 texto = "Ve al sitio que señala la flecha `-->` y compara esa línea con otra parecida que funcione."
 coste = "Ninguno."
@@ -210,6 +319,50 @@ valoracion = "a_veces"
 [[error.arreglos]]
 texto = "Si ya sabes la respuesta, escríbela: `true` o `false`, sin comillas."
 coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0061: no hay un argumento por cada parámetro
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0061"
+titulo = "Llamas a una función con más o menos argumentos de los que pide"
+articulo = "Artículo E0061: los argumentos no cuadran con los parámetros."
+libro = "3.3"
+
+[[error.mensajes]]
+patron = 'this (?:function|method) takes (?P<p>\d+) arguments? but (?P<l>\d+) arguments? (?:was|were) supplied'
+texto = "Argumentos que pide: {p}. Argumentos que recibe: {l}."
+
+[[error.etiquetas]]
+patron = 'argument #(?P<n>\d+) of type `(?P<t>[^`]+)` is missing'
+texto = "Falta el argumento {n}, de tipo `{t}`."
+
+[[error.etiquetas]]
+patron = 'unexpected argument #(?P<n>\d+) of type `\{integer\}`'
+texto = "El argumento {n}, un número entero, sobra."
+
+[[error.etiquetas]]
+patron = 'unexpected argument #(?P<n>\d+) of type `(?P<t>[^`]+)`'
+texto = "El argumento {n}, de tipo `{t}`, sobra."
+
+[[error.ayudas]]
+patron = 'provide the arguments?'
+texto = "Sugerencia: entregue lo que falta. Lo que va entre `/*` y `*/` es su tipo: ponga ahí un valor."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'remove the extra arguments?'
+texto = "Sugerencia: quite lo que sobra."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Cuenta los parámetros de la firma y da un argumento por cada uno, en el mismo orden."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si a la función le sobra un parámetro, quítalo de la firma y de todas las llamadas."
+coste = "Hay que repasar cada sitio desde el que se la llama."
 
 # ---------------------------------------------------------------------------------------------
 # E0070: guardar algo donde no se puede
@@ -406,6 +559,18 @@ patron = 'mismatched types'
 texto = "Los moldes no coinciden."
 
 [[error.etiquetas]]
+patron = 'expected `(?P<e>[^`]+)`, found `\(\)`'
+texto = "Se esperaba `{e}` y lo que llega es la caja vacía, `()`."
+
+[[error.etiquetas]]
+patron = 'expected `\(\)`, found `(?P<h>[^`]+)`'
+texto = "Aquí no se esperaba ningún valor y esto es `{h}`."
+
+[[error.etiquetas]]
+patron = 'implicitly returns `\(\)` as its body has no tail or `return` expression'
+texto = "Este taller entrega `()`: su última línea no deja ningún valor."
+
+[[error.etiquetas]]
 patron = 'expected `(?P<e>[^`]+)`, found `(?P<h>[^`]+)`'
 texto = "Se esperaba `{e}` y esto es `{h}`."
 
@@ -442,6 +607,26 @@ patron = 'expected due to this'
 texto = "El molde lo pide esto."
 
 [[error.ayudas]]
+patron = 'remove this semicolon to return this value'
+texto = "Sugerencia: quite este `;` y el taller entregará el valor."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'try adding a return type'
+texto = "Sugerencia: si el taller entrega algo, dígalo en su firma con `->` y el tipo."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider returning one of these bindings'
+texto = "Estos nombres guardan un valor del tipo prometido. Falta entregar el que se busca."
+valoracion = "a_veces"
+
+[[error.ayudas]]
+patron = 'consider returning the local binding `(?P<v>[^`]+)`'
+texto = "Sugerencia: entregue `{v}`. Así compila, pero puede no ser el resultado que se busca."
+valoracion = "trampa"
+
+[[error.ayudas]]
 patron = 'use a float literal'
 texto = "Sugerencia: escriba el número con su punto decimal."
 valoracion = "a_veces"
@@ -476,6 +661,11 @@ patron = 'you can cast a `char` to (?:a|an) `(?P<t>[^`]+)`, since a `char` alway
 texto = "Se puede convertir la letra en su número con `as {t}`. No suele ser lo que se busca."
 valoracion = "trampa"
 
+[[error.ayudas]]
+patron = 'replace the comma with a semicolon to create an array'
+texto = "Sugerencia: con un `;` se repite el primer valor muchas veces. Si quería dos datos distintos, no es eso."
+valoracion = "trampa"
+
 [[error.arreglos]]
 texto = "Cambia el valor o la anotación para que los dos sean del mismo tipo."
 coste = "Ninguno."
@@ -499,7 +689,7 @@ articulo = "Artículo E0381: se usa una variable antes de darle valor."
 libro = "3.1"
 
 [[error.mensajes]]
-patron = 'used binding `(?P<v>[^`]+)` isn.t initialized'
+patron = 'used binding `(?P<v>[^`]+)` isn.t initialized(?: on any path leading to this point)?'
 texto = "Se lee `{v}`, pero su casillero está vacío."
 
 [[error.etiquetas]]
@@ -507,7 +697,7 @@ patron = 'binding declared here but left uninitialized'
 texto = "Aquí se pone el casillero, sin nada dentro."
 
 [[error.etiquetas]]
-patron = '`(?P<v>[^`]+)` used here but it isn.t initialized'
+patron = '`(?P<v>[^`]+)` used here but it isn.t initialized(?: on any path leading to this point)?'
 texto = "Y aquí se quiere leer `{v}`."
 
 [[error.ayudas]]
@@ -680,6 +870,11 @@ texto = "No encuentro ningún tipo que se llame `{t}`."
 [[error.etiquetas]]
 patron = 'not found in this scope'
 texto = "Nadie se llama así por aquí."
+
+[[error.ayudas]]
+patron = 'you might have meant to introduce a new binding'
+texto = "Sugerencia: si quería crear una variable, póngale `let` delante."
+valoracion = "util"
 
 [[error.ayudas]]
 patron = 'a constant with a similar name exists'

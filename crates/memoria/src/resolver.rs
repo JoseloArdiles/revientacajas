@@ -24,7 +24,6 @@ pub struct Resuelto {
 
 /// Un paso con la memoria tal como queda **después** de su línea.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct PasoResuelto {
     /// Desde 1, como lo cuenta la manivela: «Paso 2 de 5».
     pub numero: usize,
@@ -90,7 +89,10 @@ pub fn resolver(guion: &Guion) -> Result<Resuelto, ErrorGuion> {
                 tarjetas: Vec::new(),
             });
         }
-        Some(clase) => escena.molde = clase == Clase::Molde,
+        Some(clase) => {
+            escena.molde = clase == Clase::Molde;
+            escena.con_talleres = clase == Clase::Taller;
+        }
         None => {
             return Err(ErrorGuion {
                 paso: None,
@@ -156,6 +158,14 @@ impl<'a> Pasada<'a> {
         self.escena.supuesta = None;
         self.escena.hueco = None;
         self.escena.bascula = None;
+        self.escena.viajes.clear();
+        for t in &mut self.escena.talleres {
+            t.entra.clear();
+            // Lo que entregó sigue en el mostrador hasta que termina.
+            if self.escena.bandejas.iter().all(|b| b.funcion != t.nombre) {
+                t.sale = None;
+            }
+        }
         caducar_pases(&mut self.escena, k);
         let despues_del_error = self.error.is_some();
         let mut error_del_paso = None;

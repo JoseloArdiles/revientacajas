@@ -1,7 +1,17 @@
 <script lang="ts" module>
 	import type { PasoGuion } from '#lib/nucleo/laminas.ts';
 
-	type Forma = 'dueno' | 'visita' | 'obra' | 'movido' | 'vaciada' | 'halo';
+	type Forma =
+		| 'ventanilla'
+		| 'fotocopia'
+		| 'salida'
+		| 'caja-vacia'
+		| 'dueno'
+		| 'visita'
+		| 'obra'
+		| 'movido'
+		| 'vaciada'
+		| 'halo';
 
 	/** Las formas que salen en una lámina, en el orden en que se explican. */
 	export function formasDe(pasos: readonly PasoGuion[]): Forma[] {
@@ -11,7 +21,11 @@
 			if (pieza.clase === 'pase') salen.add(pieza.tipo);
 			else if (pieza.clase === 'campo' && pieza.movido) salen.add('movido');
 			else if (pieza.clase === 'taquilla' && pieza.estado.estado === 'vaciada') salen.add('vaciada');
-			else if (pieza.clase === 'casillero') {
+			else if (pieza.clase === 'puesto') {
+				salen.add(pieza.entrada ? 'ventanilla' : 'salida');
+				if (pieza.copia) salen.add('fotocopia');
+				if (pieza.valor === '()') salen.add('caja-vacia');
+			} else if (pieza.clase === 'casillero') {
 				if (pieza.estado.estado === 'vivo') salen.add('dueno');
 				if (pieza.estado.estado === 'movido') salen.add('movido');
 			}
@@ -20,6 +34,26 @@
 	}
 
 	const FORMAS: readonly [Forma, nombre: string, que: string][] = [
+		[
+			'ventanilla',
+			'Ventanilla',
+			'Un arco con su rótulo: por ahí entra lo que se le da a una función. Hay una por parámetro.'
+		],
+		[
+			'fotocopia',
+			'Fotocopia',
+			'Dos hojas, una encima de otra: entra una copia del valor. El original se queda en su casillero, y una línea de puntos dice cuál es.'
+		],
+		[
+			'salida',
+			'Mostrador de salida',
+			'Una mesa con el tipo que promete la función: ahí deja su resultado.'
+		],
+		[
+			'caja-vacia',
+			'Caja vacía, `()`',
+			'Una caja abierta y sin nada: lo que queda cuando la última línea acaba en `;`.'
+		],
 		[
 			'dueno',
 			'Dueño',
@@ -74,6 +108,14 @@
 					<use href="#{id}-llave-inglesa" x="21" y="11" width="22" height="22" />
 				{:else if forma === 'movido'}
 					<use href="#{id}-gancho" x="20" y="10" width="24" height="24" />
+				{:else if forma === 'ventanilla'}
+					<path d="M22 36V24a10 10 0 0 1 20 0v12" />
+				{:else if forma === 'fotocopia'}
+					<use href="#{id}-fotocopia" x="20" y="10" width="24" height="24" />
+				{:else if forma === 'salida'}
+					<path d="M12 23h40M17 23v13M47 23v13" />
+				{:else if forma === 'caja-vacia'}
+					<path d="M18 19v14h28V19M18 19l-6 -6M46 19l6 -6" />
 				{:else if forma === 'halo'}
 					<rect class="dentro" x="11" y="11" width="42" height="22" rx="3" />
 				{/if}
@@ -114,6 +156,13 @@
 	}
 	svg:not(.movido) .caja {
 		fill: var(--pizarra);
+	}
+	:is(.ventanilla, .fotocopia, .salida, .caja-vacia) {
+		--color: var(--laton);
+	}
+	:is(.ventanilla, .fotocopia, .salida, .caja-vacia) .caja {
+		stroke: var(--borde);
+		stroke-width: 1.5;
 	}
 	.visita {
 		--color: var(--mem-compartido);

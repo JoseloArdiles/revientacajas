@@ -1,0 +1,68 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G03-la-llamada a 320 de ancho, 478 de alto
+── Paso 1 · línea 1
+   o1             zona «Taller de parte»                     (8, 8) 304×178 halo
+   o1-0           entrada «botin: u32» None                  (18, 36) 100×66
+   o1-1           entrada «ladrones: u32» None               (126, 36) 124×66
+   o1-2           salida «-> u32» None                       (218, 110) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 194) 304×276
+── Paso 2 · línea 5
+   o1             zona «Taller de parte»                     (8, 8) 304×178
+   o1-0           entrada «botin: u32» None                  (18, 36) 100×66
+   o1-1           entrada «ladrones: u32» None               (126, 36) 124×66
+   o1-2           salida «-> u32» None                       (218, 110) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 194) 304×276
+   b2             bandeja de main                            (8, 222) 304×56 halo
+── Paso 3 · línea 6
+   o1             zona «Taller de parte»                     (8, 8) 304×178
+   o1-0           entrada «botin: u32» None                  (18, 36) 100×66
+   o1-1           entrada «ladrones: u32» None               (126, 36) 124×66
+   o1-2           salida «-> u32» None                       (218, 110) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 194) 304×276
+   b2             bandeja de main                            (8, 222) 304×88
+   c4             casillero botin Vivo                       (18, 248) 284×48 halo
+── Paso 4 · línea 7
+   o1             zona «Taller de parte»                     (8, 8) 304×178
+   o1-0           entrada «botin: u32» Some("90") (fotocopia) (18, 36) 100×66 halo
+   o1-1           entrada «ladrones: u32» Some("3")          (126, 36) 124×66 halo
+   o1-2           salida «-> u32» None                       (218, 110) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 194) 304×276
+   b5             bandeja de parte                           (8, 222) 304×144 halo
+   c7             casillero botin Vivo                       (18, 248) 284×48 halo
+   c8             casillero ladrones Vivo                    (18, 304) 284×48 halo
+   b2             bandeja de main                            (8, 374) 304×88
+   c4             casillero botin Vivo                       (18, 400) 284×48
+   k-c7           Viaje: (302, 424) → (302, 272)
+── Paso 5 · línea 2
+   o1             zona «Taller de parte»                     (8, 8) 304×178
+   o1-0           entrada «botin: u32» None                  (18, 36) 100×66
+   o1-1           entrada «ladrones: u32» None               (126, 36) 124×66
+   o1-2           salida «-> u32» Some("30")                 (218, 110) 84×66 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 194) 304×276
+   b5             bandeja de parte                           (8, 222) 304×144
+   c7             casillero botin Vivo                       (18, 248) 284×48 halo
+   c8             casillero ladrones Vivo                    (18, 304) 284×48 halo
+   b2             bandeja de main                            (8, 374) 304×88
+   c4             casillero botin Vivo                       (18, 400) 284×48
+── Paso 6 · línea 3
+   o1             zona «Taller de parte»                     (8, 8) 304×178
+   o1-0           entrada «botin: u32» None                  (18, 36) 100×66
+   o1-1           entrada «ladrones: u32» None               (126, 36) 124×66
+   o1-2           salida «-> u32» Some("30")                 (218, 110) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 194) 304×276
+   b2             bandeja de main                            (8, 222) 304×144
+   c4             casillero botin Vivo                       (18, 248) 284×48
+   c9             casillero toca Vivo                        (18, 304) 284×48 halo
+   k-c9           Viaje: (302, 143) → (302, 328)
+── Paso 7 · línea 8
+   o1             zona «Taller de parte»                     (8, 8) 304×178
+   o1-0           entrada «botin: u32» None                  (18, 36) 100×66
+   o1-1           entrada «ladrones: u32» None               (126, 36) 124×66
+   o1-2           salida «-> u32» None                       (218, 110) 84×66
+   zona-mostrador zona «Mostrador (pila)»                    (8, 194) 304×276
+   b2             bandeja de main                            (8, 222) 304×144
+   c4             casillero botin Vivo                       (18, 248) 284×48 halo
+   c9             casillero toca Vivo                        (18, 304) 284×48 halo

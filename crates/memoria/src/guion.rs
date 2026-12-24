@@ -16,7 +16,8 @@ pub struct Guion {
     pub id: String,
     /// Como mucho 48 caracteres.
     pub titulo: String,
-    /// Qué se dibuja: `memoria`, `molde` o uno de los tableros (ver [`crate::escena::Clase`]).
+    /// Qué se dibuja: `memoria`, `molde`, `taller` o uno de los tableros (ver
+    /// [`crate::escena::Clase`]).
     pub escena: String,
     /// El programa, tal cual lo compila `rustc`.
     pub codigo: String,
@@ -370,6 +371,16 @@ pub enum Op {
         #[serde(default, skip_serializing_if = "es_falso")]
         tubo: bool,
     },
+    /// Lo último de una función o de un bloque `{}`: lo que entrega. En la escena `taller` se queda en
+    /// el mostrador de salida hasta que `volver`, sin `valor`, se lo lleva a quien llamó.
+    Entregar {
+        /// `n * 3`, sin `;`. Sin `valor`, la línea acaba en `;` y queda la caja vacía, `()`.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        valor: Option<Valor>,
+        /// La variable que recibe el valor de un bloque: `let a = { ... };`, declarada sin valor.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        a: Option<String>,
+    },
     /// Abre un bloque `{` dentro de la bandeja de arriba.
     AbrirAmbito,
     /// Cierra el bloque más interno y vacía, en orden inverso, las taquillas de sus dueños.
@@ -630,7 +641,7 @@ pub enum Op {
 json::variantes! {
     Op {
         Entrar { funcion, firma; argumentos }, Volver { valor, a, tipo; mutable, hilos, tubo },
-        AbrirAmbito, CerrarAmbito, Declarar { variable, tipo, valor, capacidad; mutable },
+        Entregar { valor, a }, AbrirAmbito, CerrarAmbito, Declarar { variable, tipo, valor, capacidad; mutable },
         Asignar { variable, valor }, Calcular { variable, operador, numero },
         Mover { de, a; mutable }, Copiar { de, a; mutable },
         Clonar { de, a; mutable }, Prestar { de, a, tipo, elemento, tramo, motivo },
@@ -669,7 +680,8 @@ impl Op {
     /// Los nombres que la operación da por escritos en su línea de código.
     ///
     /// De `ficha.dueno` salen `ficha` y `dueno`. Los parámetros de `entrar` y quien recibe lo que
-    /// devuelve `volver` no están: se escriben en otra línea, la de la firma y la de la llamada.
+    /// devuelven `volver` y `entregar` no están: se escriben en otra línea, la de la firma y la de la
+    /// llamada.
     pub fn variables(&self) -> Vec<&str> {
         let mut sitios: Vec<&str> = Vec::new();
         match self {
@@ -684,6 +696,9 @@ impl Op {
                 }
             }
             Op::Volver {
+                valor: Some(valor), ..
+            }
+            | Op::Entregar {
                 valor: Some(valor), ..
             } => valor.variables(&mut sitios),
             Op::Declarar {

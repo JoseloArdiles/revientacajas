@@ -27,6 +27,24 @@ descripcion = "Cree que el ordenador ejecuta directamente el texto que se escrib
 cuaderno = "El código se traduce a un programa, y lo que se ejecuta es ese programa."
 
 [[malentendido]]
+id = "el-escribano-ejecuta"
+concepto = "C00.2"
+descripcion = "Cree que es el Escribano quien hace lo que pone el código."
+cuaderno = "El Escribano revisa y traduce. Lo que se ejecuta después es el programa, sin él."
+
+[[malentendido]]
+id = "el-programa-necesita-el-codigo"
+concepto = "C00.2"
+descripcion = "Cree que el programa compilado lee el código mientras funciona."
+cuaderno = "El programa ya compilado no lee el código: lo lleva todo traducido."
+
+[[malentendido]]
+id = "rust-para-ejecutar"
+concepto = "C00.2"
+descripcion = "Cree que hace falta tener Rust instalado para ejecutar un programa ya compilado."
+cuaderno = "Rust hace falta para compilar. El programa ya compilado funciona sin él."
+
+[[malentendido]]
 id = "compilar-es-ejecutar"
 concepto = "C00.3"
 descripcion = "Cree que compilar y ejecutar son la misma cosa, o que `cargo run` solo hace una."
@@ -61,6 +79,12 @@ id = "empieza-por-arriba"
 concepto = "C00.4"
 descripcion = "Cree que el programa empieza por la primera línea del código."
 cuaderno = "El programa empieza por `main`, esté en la línea que esté."
+
+[[malentendido]]
+id = "solo-se-ejecuta-main"
+concepto = "C00.4"
+descripcion = "Cree que las funciones que no se llaman `main` no se ejecutan nunca."
+cuaderno = "El programa empieza por `main`, y desde ahí se puede llamar a las demás por su nombre."
 
 [[malentendido]]
 id = "fn-se-puede-quitar"
@@ -111,6 +135,12 @@ descripcion = "Cree que `println!` no se puede usar varias veces seguidas."
 cuaderno = "`println!` se puede usar tantas veces como haga falta, una por línea."
 
 [[malentendido]]
+id = "las-ordenes-se-traducen"
+concepto = "C00.5"
+descripcion = "Cree que una orden como `println!` se puede escribir en español."
+cuaderno = "Las órdenes de Rust tienen un nombre fijo, y no se traducen: `println!`, `panic!`."
+
+[[malentendido]]
 id = "comentarios-se-ejecutan"
 concepto = "C00.6"
 descripcion = "Cree que una instrucción detrás de `//` también se ejecuta."
@@ -129,6 +159,12 @@ descripcion = "Cree que un comentario anula también lo que tiene delante en su 
 cuaderno = "Un comentario empieza en las `//`: lo que hay antes se ejecuta como siempre."
 
 [[malentendido]]
+id = "otra-marca-de-comentario"
+concepto = "C00.6"
+descripcion = "Cree que un comentario empieza por una sola barra, o por `#`, como en otros lenguajes."
+cuaderno = "En Rust, un comentario empieza por dos barras seguidas: `//`."
+
+[[malentendido]]
 id = "siempre-falta-un-punto-y-coma"
 concepto = "C00.7"
 descripcion = "Cree que cualquier error se debe a un `;` que falta."
@@ -139,6 +175,12 @@ id = "llaves-sin-pareja"
 concepto = "C00.7"
 descripcion = "Cree que se puede cerrar algo sin haberlo abierto, o acabar una instrucción sin `;`."
 cuaderno = "Cada `{` tiene su `}`, y cada instrucción, su `;`."
+
+[[malentendido]]
+id = "llaves-y-parentesis"
+concepto = "C00.7"
+descripcion = "Cree que da igual usar llaves o paréntesis para encerrar algo."
+cuaderno = "Cada símbolo tiene su trabajo: lo que hay dentro de una función va entre llaves, `{` y `}`."
 
 [[malentendido]]
 id = "si-compila-no-falla"
@@ -195,6 +237,12 @@ descripcion = "Cree que las variables se crean con `var`, como en otros lenguaje
 cuaderno = "En Rust, una variable se crea con `let`."
 
 [[malentendido]]
+id = "las-variables-se-crean-solas"
+concepto = "C01.1"
+descripcion = "Cree que una variable se crea sola la primera vez que se le da un valor."
+cuaderno = "Una variable se crea con `let`. Sin él, Rust no conoce ese nombre."
+
+[[malentendido]]
 id = "el-tipo-se-escribe-siempre"
 concepto = "C01.1"
 descripcion = "Cree que hay que escribir el tipo de todas las variables."
@@ -225,6 +273,12 @@ descripcion = "Cree que `println!` ordena los valores a su manera."
 cuaderno = "Cada valor sale en el sitio exacto donde están sus llaves dentro del texto."
 
 [[malentendido]]
+id = "entre-llaves-va-el-valor"
+concepto = "C01.2"
+descripcion = "Cree que entre las llaves de un texto se escribe el valor, y no el nombre de la variable."
+cuaderno = "Entre las llaves va el nombre de la variable: el valor lo pone Rust."
+
+[[malentendido]]
 id = "asignar-ata-las-variables"
 concepto = "C01.3"
 descripcion = "Cree que `copia = botin` deja las dos variables atadas para siempre, como una ecuación."
@@ -243,6 +297,12 @@ descripcion = "Cree que usar una variable en una cuenta o imprimirla la cambia."
 cuaderno = "Usar una variable no la cambia. Solo cambia la que está a la izquierda del `=`."
 
 [[malentendido]]
+id = "comparar-es-guardar"
+concepto = "C01.3"
+descripcion = "Cree que `==` guarda un valor, igual que `=`."
+cuaderno = "`=` guarda un valor; `==` solo pregunta si dos cosas son iguales."
+
+[[malentendido]]
 id = "los-valores-se-intercambian"
 concepto = "C01.3"
 descripcion = "Cree que `a = b; b = a;` cambia los dos valores de sitio."
@@ -259,6 +319,12 @@ id = "mut-por-si-acaso"
 concepto = "C01.4"
 descripcion = "Cree que conviene poner `mut` en todas las variables, por si acaso."
 cuaderno = "`mut` se pone donde hace falta. Si sobra, el Escribano lo avisa y quien lee deja de saber qué cambia."
+
+[[malentendido]]
+id = "mut-para-el-primer-valor"
+concepto = "C01.4"
+descripcion = "Cree que hace falta `mut` para dar a una variable su primer valor."
+cuaderno = "Dar el primer valor no es cambiarlo. `mut` solo hace falta si después se le da otro."
 
 [[malentendido]]
 id = "mut-cambia-el-tipo"
@@ -309,6 +375,12 @@ descripcion = "Cree que dentro de un bloque no se pueden usar las variables de f
 cuaderno = "Desde dentro de un bloque se ve lo de fuera. Lo que no se ve es lo de dentro desde fuera."
 
 [[malentendido]]
+id = "desaparece-al-usarla"
+concepto = "C01.7"
+descripcion = "Cree que una variable desaparece cuando se usa por última vez."
+cuaderno = "Una variable dura hasta la `}` de su bloque, aunque nadie la vuelva a usar."
+
+[[malentendido]]
 id = "la-constante-deduce-el-tipo"
 concepto = "C01.8"
 descripcion = "Cree que Rust deduce el tipo de una constante, igual que con una variable."
@@ -319,6 +391,12 @@ id = "inmutable-es-constante"
 concepto = "C01.8"
 descripcion = "Cree que una variable sin `mut` y una constante son lo mismo."
 cuaderno = "Una variable sin `mut` vive dentro de su función. Una constante se graba una vez para todo el programa."
+
+[[malentendido]]
+id = "la-constante-admite-mut"
+concepto = "C01.8"
+descripcion = "Cree que una constante se puede cambiar si se crea con `mut`."
+cuaderno = "Una constante no cambia nunca, y no admite `mut`. Lo que cambia se guarda en una variable."
 
 [[malentendido]]
 id = "las-constantes-van-dentro"
@@ -459,6 +537,12 @@ descripcion = "Cree que `bool` y sus valores se escriben como en otros lenguajes
 cuaderno = "El tipo es `bool`, y sus dos valores, `true` y `false`: siempre en minúsculas."
 
 [[malentendido]]
+id = "bool-con-tres-valores"
+concepto = "C02.5"
+descripcion = "Cree que en un `bool` cabe una tercera respuesta, como «quizá» o «no se sabe»."
+cuaderno = "Un `bool` solo tiene dos valores: `true` y `false`. Con tres respuestas, no sirve."
+
+[[malentendido]]
 id = "char-y-texto-son-lo-mismo"
 concepto = "C02.6"
 descripcion = "Cree que `'G'` y `\"G\"` son lo mismo, porque se ven iguales al imprimir."
@@ -501,6 +585,12 @@ descripcion = "Cree que las piezas de una tupla se piden por su nombre, como `re
 cuaderno = "Las piezas de una tupla no tienen nombre, solo número: `.0`, `.1`, `.2`."
 
 [[malentendido]]
+id = "las-comillas-juntan-datos"
+concepto = "C02.7"
+descripcion = "Cree que varios datos dentro de las mismas comillas son varias piezas."
+cuaderno = "Unas comillas hacen un solo texto, lleve lo que lleve dentro. Las piezas se separan con comas fuera de ellas."
+
+[[malentendido]]
 id = "los-arrays-crecen"
 concepto = "C02.8"
 descripcion = "Cree que a un array se le pueden añadir elementos."
@@ -511,6 +601,18 @@ id = "el-array-mezcla-tipos"
 concepto = "C02.8"
 descripcion = "Cree que en un array caben valores de tipos distintos."
 cuaderno = "En un array, todo es del mismo tipo. Para juntar tipos distintos está la tupla."
+
+[[malentendido]]
+id = "la-posicion-es-el-valor"
+concepto = "C02.8"
+descripcion = "Cree que entre los corchetes va el valor que se busca, y no su posición."
+cuaderno = "Entre los corchetes va la posición: `precios[2]` es el tercer precio, valga lo que valga."
+
+[[malentendido]]
+id = "posiciones-negativas"
+concepto = "C02.8"
+descripcion = "Cree que la posición `-1` es la última, como en otros lenguajes."
+cuaderno = "En Rust no hay posiciones negativas: la última es la longitud menos uno."
 
 [[malentendido]]
 id = "fuera-del-array-hay-algo"
@@ -555,6 +657,12 @@ descripcion = "Cree que un entero negativo convertido con `as` a un tipo sin sig
 cuaderno = "Un -1 convertido en `u8` con `as` no se queda en 0: da la vuelta y es 255."
 
 [[malentendido]]
+id = "as-quita-el-signo"
+concepto = "C02.9"
+descripcion = "Cree que `as` quita el signo de un número negativo."
+cuaderno = "`as` no quita el signo: un -3 convertido en `u8` da la vuelta y es 253."
+
+[[malentendido]]
 id = "as-cambia-la-variable"
 concepto = "C02.9"
 descripcion = "Cree que `peso as u32` cambia también lo que guarda `peso`."
@@ -565,6 +673,126 @@ id = "parse-adivina-el-tipo"
 concepto = "C02.9"
 descripcion = "Cree que `parse` sabe qué tipo se quiere mirando el texto."
 cuaderno = "`parse` sabe hacer muchos tipos: tienes que escribir cuál quieres."
+
+[[malentendido]]
+id = "la-funcion-trabaja-sola"
+concepto = "C03.1"
+descripcion = "Cree que una función hace su trabajo donde está escrita, sin que nadie la llame."
+cuaderno = "Definir una función no la pone en marcha: trabaja cada vez que alguien la llama."
+
+[[malentendido]]
+id = "llamar-sin-parentesis"
+concepto = "C03.1"
+descripcion = "Cree que basta con escribir el nombre de una función para llamarla."
+cuaderno = "Para llamar a una función hacen falta los paréntesis, aunque vayan vacíos: `saludar()`."
+
+[[malentendido]]
+id = "main-no-espera"
+concepto = "C03.1"
+descripcion = "Cree que `main` sigue con sus líneas mientras la función trabaja."
+cuaderno = "Quien llama espera: `main` sigue con su línea cuando la función ha terminado."
+
+[[malentendido]]
+id = "los-parametros-no-necesitan-tipo"
+concepto = "C03.2"
+descripcion = "Cree que Rust deduce el tipo de los parámetros, como hace con `let`."
+cuaderno = "En la firma no se deduce nada: cada parámetro lleva su tipo escrito."
+
+[[malentendido]]
+id = "el-tipo-va-delante"
+concepto = "C03.2"
+descripcion = "Cree que el tipo se escribe delante del nombre, como en otros lenguajes."
+cuaderno = "Primero el nombre y después el tipo, con dos puntos en medio: `cajas: u32`."
+
+[[malentendido]]
+id = "lo-que-falta-vale-cero"
+concepto = "C03.2"
+descripcion = "Cree que Rust pone un 0 o un 1 si en una llamada falta un argumento."
+cuaderno = "Rust no rellena huecos: hay que dar un argumento por cada parámetro."
+
+[[malentendido]]
+id = "los-argumentos-van-por-nombre"
+concepto = "C03.2"
+descripcion = "Cree que cada argumento va al parámetro que se llama igual."
+cuaderno = "Los argumentos se reparten por orden: el primero, para el primer parámetro. Los nombres no cuentan."
+
+[[malentendido]]
+id = "la-flecha-son-dos-puntos"
+concepto = "C03.3"
+descripcion = "Cree que el tipo de lo que devuelve una función se escribe con `:`, como el de un parámetro."
+cuaderno = "Lo que entra lleva `:`; lo que sale, `->`."
+
+[[malentendido]]
+id = "el-retorno-se-deduce"
+concepto = "C03.3"
+descripcion = "Cree que no hace falta escribir `->`, porque Rust ya ve qué devuelve la función."
+cuaderno = "Si una función devuelve algo, la firma lo dice con `->`. Sin flecha, no devuelve nada."
+
+[[malentendido]]
+id = "imprimir-es-devolver"
+concepto = "C03.3"
+descripcion = "Cree que hacer `println!` dentro de una función es devolver el valor."
+cuaderno = "`println!` enseña un valor en la pantalla. Quien llamó a la función no lo recibe."
+
+[[malentendido]]
+id = "guardar-es-devolver"
+concepto = "C03.3"
+descripcion = "Cree que guardar el resultado en una variable de la función es devolverlo."
+cuaderno = "Una variable de dentro desaparece con la función: para entregar su valor tiene que ser lo último, sin `;`."
+
+[[malentendido]]
+id = "un-bloque-no-se-guarda"
+concepto = "C03.4"
+descripcion = "Cree que detrás de un `=` no puede ir un bloque `{}`."
+cuaderno = "Un bloque es una expresión: vale lo que su última línea sin `;`, y se puede guardar."
+
+[[malentendido]]
+id = "el-bloque-vale-su-ultimo-let"
+concepto = "C03.4"
+descripcion = "Cree que un bloque vale lo que guarde su último `let`."
+cuaderno = "Un `let` no vale nada. Lo que cuenta es la última línea sin `;`."
+
+[[malentendido]]
+id = "el-bloque-guarda-todo"
+concepto = "C03.4"
+descripcion = "Cree que un bloque guarda todas las variables que se crean dentro."
+cuaderno = "Un bloque vale una sola cosa: su última línea sin `;`. Lo demás desaparece con él."
+
+[[malentendido]]
+id = "punto-y-coma-devuelve"
+concepto = "C03.5"
+descripcion = "Cree que da igual poner o no el `;` en la última línea de una función."
+cuaderno = "Con `;`, la última línea no entrega nada: queda la caja vacía, `()`."
+
+[[malentendido]]
+id = "return-es-obligatorio"
+concepto = "C03.6"
+descripcion = "Cree que una función necesita `return` para devolver algo."
+cuaderno = "La última línea sin `;` ya devuelve su valor. `return` es para salir antes."
+
+[[malentendido]]
+id = "return-no-corta"
+concepto = "C03.6"
+descripcion = "Cree que la función sigue con las líneas que quedan después de un `return`."
+cuaderno = "`return` acaba la función en ese momento: lo que hay debajo no se hace."
+
+[[malentendido]]
+id = "la-funcion-cambia-el-original"
+concepto = "C03.7"
+descripcion = "Cree que cambiar un parámetro cambia la variable de quien llamó a la función."
+cuaderno = "La función recibe una copia del número: la variable de fuera se queda como estaba."
+
+[[malentendido]]
+id = "el-mut-de-dentro-sale-fuera"
+concepto = "C03.7"
+descripcion = "Cree que el `mut` de un parámetro obliga a poner `mut` en la variable de quien llama."
+cuaderno = "El `mut` de un parámetro es para la copia de dentro. Fuera no pide nada."
+
+[[malentendido]]
+id = "definir-antes-de-usar"
+concepto = "C03.8"
+descripcion = "Cree que una función tiene que estar escrita antes de la línea que la llama."
+cuaderno = "El orden de las funciones da igual: el Escribano lee el programa entero antes de decidir."
 
 [[malentendido]]
 id = "la-suma-esta-mal"

@@ -17,6 +17,19 @@
 //! Un pase vive desde que se crea hasta su **último uso**, no hasta la `}`. Por eso el guion se
 //! recorre dos veces: ver [`crate::vidas`].
 
+/// Lo que se le dice a quien escribe un guion que no se puede seguir, con `format!`. Lo lee en `cargo
+/// xtask contenido`. A la web solo llegan guiones ya comprobados: ahí estos textos no hacen falta, y sin
+/// ellos el WASM pesa 2 KB menos.
+macro_rules! mal {
+    ($($texto:tt)*) => {
+        if cfg!(target_arch = "wasm32") {
+            String::new()
+        } else {
+            format!($($texto)*)
+        }
+    };
+}
+
 mod comprobar;
 mod sitio;
 mod tablero;
@@ -132,9 +145,9 @@ pub fn suponer(escena: &Escena, valor: &Valor) -> Result<FormaTaquilla, String> 
         {
             Ok(forma)
         }
-        _ => Err(
-            "`supuesta` tiene que ser un texto, una lista o un estante de valores sueltos".into(),
-        ),
+        _ => Err(mal!(
+            "`supuesta` tiene que ser un texto, una lista o un estante de valores sueltos"
+        )),
     }
 }
 
@@ -149,7 +162,9 @@ struct Mesa<'a> {
 impl Mesa<'_> {
     fn hacer(&mut self, op: &Op) -> Hecho {
         if self.e.linterna.is_some() {
-            return Err("el programa ya entró en pánico: después no pasa nada más".into());
+            return Err(mal!(
+                "el programa ya entró en pánico: después no pasa nada más"
+            ));
         }
         match op {
             Op::Entrar {
@@ -171,6 +186,7 @@ impl Mesa<'_> {
                 hilos,
                 *tubo,
             ),
+            Op::Entregar { valor, a } => self.dejar_en_el_mostrador(valor.as_ref(), a.as_deref()),
             Op::AbrirAmbito => {
                 let id = self.abrir_ambito(false)?;
                 self.cambio(&id, "Se abre un bloque dentro de la bandeja.".into());
@@ -296,13 +312,13 @@ impl Mesa<'_> {
                 elemento,
             } => {
                 if self.e.modo == Modo::Ejecucion {
-                    return Err("`rechazar` en un guion que compila".into());
+                    return Err(mal!("`rechazar` en un guion que compila"));
                 }
                 let culpable = match (variable, elemento) {
                     (Some(v), Some(indice)) => self.abrir_hueco(&self.sitio(v)?, *indice)?,
                     (Some(v), None) => self.sitio(v)?.raiz,
                     (None, Some(_)) => {
-                        return Err("`rechazar`: `elemento` necesita la `variable`".into());
+                        return Err(mal!("`rechazar`: `elemento` necesita la `variable`"));
                     }
                     (None, None) => String::new(),
                 };
@@ -323,7 +339,7 @@ impl Mesa<'_> {
     fn solo_si_compila(&self, op: &str) -> Hecho {
         match self.e.modo {
             Modo::Ejecucion => Ok(()),
-            Modo::Revision => Err(format!(
+            Modo::Revision => Err(mal!(
                 "`{op}` en un guion que no compila: ese programa no llega a ejecutarse"
             )),
         }
@@ -337,8 +353,21 @@ impl Mesa<'_> {
         // Los argumentos se calculan todavía en la bandeja de quien llama.
         let antes = self.e.cambios.len();
         let mut llegan = Vec::new();
+        // De qué casillero sale cada fotocopia.
+        let mut originales = Vec::new();
         for a in argumentos {
+            let original = match &a.valor {
+                Valor::Copiar(v) => self.e.buscar(v).map(|c| c.id.clone()),
+                _ => None,
+            };
+            originales.push(original);
             llegan.push(self.evaluar(&a.valor, a.tipo.as_deref(), &a.parametro)?);
+        }
+        let valores = llegan.iter().zip(&originales);
+        let valores = valores.map(|(l, o)| (self.e.escrito(&l.contenido), o.is_some()));
+        let valores: Vec<(String, bool)> = valores.collect();
+        if self.pasar_por_las_ventanillas(funcion, valores) {
+            return Ok(());
         }
         for llega in &llegan {
             self.usa_contenido(&llega.contenido);
@@ -359,7 +388,7 @@ impl Mesa<'_> {
                 texto: format!("Empieza `{funcion}`: su bandeja se pone encima del mostrador."),
             },
         );
-        for (a, llega) in argumentos.iter().zip(llegan) {
+        for ((a, llega), original) in argumentos.iter().zip(llegan).zip(originales) {
             self.contar_llegada(&a.parametro, &llega);
             let tipo = a.tipo.clone().unwrap_or(llega.tipo);
             let linea = firma.unwrap_or(self.ctx.linea);
@@ -368,6 +397,83 @@ impl Mesa<'_> {
             if let Some(c) = self.e.casillero_mut(&id) {
                 c.parametro = true;
             }
+            if let Some(original) = original.filter(|_| self.e.con_talleres) {
+                self.e.viajes.push((original, id));
+            }
+        }
+        Ok(())
+    }
+
+    /// En la escena `taller`, los argumentos entran por las ventanillas de su función. Si no hay uno
+    /// por ventanilla, E0061 y `true`: no se llega a llamar.
+    fn pasar_por_las_ventanillas(&mut self, funcion: &str, valores: Vec<(String, bool)>) -> bool {
+        let taller = self.e.talleres.iter_mut().find(|t| t.nombre == funcion);
+        let Some(taller) = taller else {
+            return false;
+        };
+        taller.entra = valores;
+        let (pide, llegan) = (taller.ventanillas.len(), taller.entra.len());
+        let puestos: Vec<Id> = (0..pide).map(|n| taller.puesto(n)).collect();
+        for id in puestos.iter().take(llegan) {
+            self.cambio(id, String::new());
+        }
+        if pide != llegan {
+            self.falla(
+                "E0061",
+                &[],
+                format!("tiene que haber un argumento por parámetro: `{funcion}` pide {pide} y la llamada le entrega {llegan}."),
+                puestos.get(llegan).map_or("", |id| id),
+                Vec::new(),
+            );
+        }
+        pide != llegan
+    }
+
+    /// Lo último de una función, o de un bloque que se guarda en `a`.
+    fn dejar_en_el_mostrador(&mut self, valor: Option<&Valor>, a: Option<&str>) -> Hecho {
+        if let (Some(valor), Some(a)) = (valor, a) {
+            return self.asignar(a, valor);
+        }
+        let retorno = self.e.taller_mut().map(|t| t.retorno.clone());
+        let sale = match valor {
+            Some(valor) => {
+                let hallado = self.evaluar(valor, retorno.as_deref(), "el mostrador")?;
+                if !matches!(hallado.contenido, Contenido::Valor { .. }) {
+                    return Err(mal!(
+                        "`entregar` es para valores sueltos: lo demás va en `volver`"
+                    ));
+                }
+                hallado.contenido
+            }
+            None => Contenido::Valor { texto: "()".into() },
+        };
+        let Some(taller) = self.e.taller_mut() else {
+            return Err(mal!(
+                "`entregar` sin `a` necesita un taller: `declarar_funcion` antes"
+            ));
+        };
+        let (nombre, retorno) = (taller.nombre.clone(), taller.retorno.clone());
+        let (linea, mostrador) = (taller.linea, taller.mostrador());
+        taller.sale = Some(sale.clone());
+        let que = match valor {
+            Some(_) => self.e.escrito(&sale),
+            None => "la caja vacía, `()`".into(),
+        };
+        self.cambio(
+            &mostrador,
+            format!("En el mostrador de salida de `{nombre}` queda {que}."),
+        );
+        if valor.is_none() && !matches!(retorno.as_str(), "" | "()") {
+            self.falla_en(
+                linea,
+                "E0308",
+                &[],
+                format!(
+                    "`{nombre}` promete un `{retorno}`, pero su última línea acaba en `;`: en el mostrador solo queda la caja vacía, `()`."
+                ),
+                &mostrador,
+                Vec::new(),
+            );
         }
         Ok(())
     }
@@ -376,7 +482,9 @@ impl Mesa<'_> {
         let id = self.e.nuevo_id('a');
         let linea_apertura = self.ctx.linea;
         let Some(bandeja) = self.e.bandejas.last_mut() else {
-            return Err("`abrir_ambito` fuera de una función: falta `entrar` antes".into());
+            return Err(mal!(
+                "`abrir_ambito` fuera de una función: falta `entrar` antes"
+            ));
         };
         bandeja.ambitos.push(Ambito {
             id: id.clone(),
@@ -391,7 +499,7 @@ impl Mesa<'_> {
     fn cerrar_ambito(&mut self) -> Hecho {
         let ambito = self.e.bandejas.last().and_then(|b| b.ambitos.last());
         let Some(ambito) = ambito.cloned() else {
-            return Err("`cerrar_ambito` sin ningún bloque abierto".into());
+            return Err(mal!("`cerrar_ambito` sin ningún bloque abierto"));
         };
 
         // 1. ¿Algo de este bloque sigue prestado?
@@ -476,7 +584,7 @@ impl Mesa<'_> {
         tubo: bool,
     ) -> Hecho {
         let Some(bandeja) = self.e.bandejas.last() else {
-            return Err("`volver` fuera de una función: falta `entrar` antes".into());
+            return Err(mal!("`volver` fuera de una función: falta `entrar` antes"));
         };
         let (funcion, llamada) = (bandeja.id.clone(), bandeja.llamada);
         let locales: Vec<Id> = bandeja
@@ -484,12 +592,20 @@ impl Mesa<'_> {
             .iter()
             .flat_map(|a| a.casilleros.iter().map(|c| c.id.clone()))
             .collect();
-        if a.is_some() && valor.is_none() {
-            return Err("`volver` con `a` y sin `valor`: no hay nada que recibir".into());
-        }
-
         let mut vuelve = None;
         let mut pases = Vec::new();
+        // En la escena `taller`, el resultado sale por el mostrador de la función.
+        let taller = self.e.taller_mut().map(|t| t.clone());
+        if let Some(t) = &taller {
+            vuelve = t.sale.clone().map(|contenido| Hallado {
+                contenido,
+                tipo: t.retorno.clone(),
+                contado: false,
+            });
+        }
+        // El tipo del resultado lo dice la firma.
+        let promete = taller.as_ref().map(|t| t.retorno.as_str());
+        let tipo = tipo.or(promete.filter(|r| !r.is_empty()));
         if let Some(valor) = valor {
             let para = a.map_or("quien llamó", |(a, _)| a);
             let hallado = self.evaluar(valor, tipo, para)?;
@@ -497,11 +613,19 @@ impl Mesa<'_> {
             self.pases_guardados(&hallado.contenido, &mut pases);
             self.que_no_sea_de_aqui(&pases, &locales);
             self.atar(&pases, hilos)?;
+            if let Some(t) = self.e.taller_mut() {
+                t.sale = Some(hallado.contenido.clone());
+            }
             if tubo {
                 let texto = self.e.escrito(&hallado.contenido);
                 self.e.aviso = Some(Aviso::Tubo { texto });
             }
             vuelve = Some(hallado);
+        }
+        if a.is_some() && vuelve.is_none() {
+            return Err(mal!(
+                "`volver` con `a` y sin `valor`: no hay nada que recibir"
+            ));
         }
         while self.e.bandejas.last().is_some_and(|b| b.id == funcion) {
             self.cerrar_ambito()?;
@@ -525,12 +649,16 @@ impl Mesa<'_> {
             self.vaciar(&vuelve.contenido);
             return Ok(());
         };
-        if self.e.buscar(a).is_some_and(Casillero::sin_valor) {
-            return self.guardar_en(a, vuelve);
-        }
-        self.contar_llegada(a, &vuelve);
-        let tipo = tipo.map_or(vuelve.tipo, String::from);
-        self.nuevo_casillero(a, tipo, mutable, Some(vuelve.contenido), llamada)?;
+        let espera = self.e.buscar(a).filter(|c| c.sin_valor());
+        let id = if let Some(id) = espera.map(|c| c.id.clone()) {
+            self.guardar_en(a, vuelve)?;
+            id
+        } else {
+            self.contar_llegada(a, &vuelve);
+            let tipo = tipo.map_or(vuelve.tipo, String::from);
+            self.nuevo_casillero(a, tipo, mutable, Some(vuelve.contenido), llamada)?
+        };
+        self.e.viajes.extend(taller.map(|t| (t.mostrador(), id)));
         Ok(())
     }
 
@@ -614,7 +742,7 @@ impl Mesa<'_> {
         let copia = self.e.es_copia(&tipo);
         let bandeja = self.e.bandejas.last_mut();
         let Some(ambito) = bandeja.and_then(|b| b.ambitos.last_mut()) else {
-            return Err(format!(
+            return Err(mal!(
                 "`{nombre}` se declara fuera de una función: falta `entrar` antes"
             ));
         };
@@ -724,7 +852,7 @@ impl Mesa<'_> {
     ) -> Hecho {
         let Some(valor) = valor else {
             let Some(tipo) = tipo else {
-                return Err(format!(
+                return Err(mal!(
                     "`let {variable};` sin valor necesita `tipo`: el motor no lo puede deducir"
                 ));
             };
@@ -741,7 +869,7 @@ impl Mesa<'_> {
         }
         if let Some(capacidad) = capacidad {
             let Contenido::Llave { taquilla, .. } = &hallado.contenido else {
-                return Err(format!(
+                return Err(mal!(
                     "`{variable}` no tiene taquilla: `capacidad` no vale aquí"
                 ));
             };
@@ -756,9 +884,10 @@ impl Mesa<'_> {
             return Ok(());
         };
         if let Some(c) = capacidad.filter(|c| *c < t.ocupado) {
-            return Err(format!(
+            return Err(mal!(
                 "capacidad {c}: en la taquilla {:02} hay {}",
-                t.numero, t.ocupado
+                t.numero,
+                t.ocupado
             ));
         }
         t.capacidad = capacidad;
@@ -799,7 +928,7 @@ impl Mesa<'_> {
             Some((antes, tope, resultado, vuelta))
         });
         let Some((antes, (menor, mayor), resultado, vuelta)) = resultado else {
-            return Err(format!(
+            return Err(mal!(
                 "`{variable}`: `calcular` solo sabe de enteros, y no de los más grandes"
             ));
         };
@@ -821,7 +950,7 @@ impl Mesa<'_> {
         self.cambio("bascula", frase);
         if como == ComoAcaba::Bloqueada {
             if self.e.modo == Modo::Revision {
-                return Err(format!(
+                return Err(mal!(
                     "{escrita} no cabe en un `{tipo}`, y ese programa no llega a ejecutarse: si lo para el Escribano, usa `rechazar`"
                 ));
             }
@@ -1019,7 +1148,7 @@ impl Mesa<'_> {
             {
                 Ok(None)
             }
-            _ => Err(format!(
+            _ => Err(mal!(
                 "`{}` no lleva a ninguna taquilla: aquí hace falta un texto, un estante o un guardarropa",
                 sitio.escrito
             )),
@@ -1040,7 +1169,7 @@ impl Mesa<'_> {
             return Ok(());
         };
         if t.forma.dentro().iter().any(|c| !c.taquillas().is_empty()) {
-            return Err(format!(
+            return Err(mal!(
                 "`{variable}` guarda llaves de otras taquillas: usa `empujar`, `sacar` o `asignar`"
             ));
         }
@@ -1074,7 +1203,7 @@ impl Mesa<'_> {
         let hueco = match self.e.contenido(&sitio.destino) {
             Some(Contenido::Llave { taquilla, .. }) => match self.e.taquilla(taquilla) {
                 Some(t) if matches!(t.forma, FormaTaquilla::Estante { .. }) => t.ocupado,
-                _ => return Err(format!("`{vec}` no es un estante: `empujar` no vale aquí")),
+                _ => return Err(mal!("`{vec}` no es un estante: `empujar` no vale aquí")),
             },
             _ => 0,
         };
@@ -1180,7 +1309,7 @@ impl Mesa<'_> {
             Some(FormaTaquilla::Guardarropa { perchas }) => Ok(perchas
                 .iter()
                 .position(|p| self.e.escrito(&p.clave) == clave)),
-            _ => Err("aquí hace falta un guardarropa (`HashMap`)".into()),
+            _ => Err(mal!("aquí hace falta un guardarropa (`HashMap`)")),
         }
     }
 
@@ -1210,13 +1339,13 @@ impl Mesa<'_> {
         };
         let sale = match &mut t.forma {
             FormaTaquilla::Texto { .. } => {
-                return Err(format!("`{de}` es un texto: usa `modificar`"));
+                return Err(mal!("`{de}` es un texto: usa `modificar`"));
             }
             FormaTaquilla::Estante { elementos } => {
                 match elemento.or(elementos.len().checked_sub(1)) {
                     Some(n) if n < elementos.len() => Some(elementos.remove(n)),
                     Some(n) => {
-                        return Err(format!(
+                        return Err(mal!(
                             "`{de}` no tiene el hueco {n}. Si ahí el programa entra en pánico, usa `panico`"
                         ));
                     }
@@ -1225,7 +1354,7 @@ impl Mesa<'_> {
             }
             FormaTaquilla::Guardarropa { perchas } => {
                 if clave.is_none() {
-                    return Err(format!(
+                    return Err(mal!(
                         "`{de}` es un guardarropa: `sacar` necesita la `clave`"
                     ));
                 }
@@ -1250,7 +1379,7 @@ impl Mesa<'_> {
             }
             (Some(sale), false) => (sale, tipo.map_or(suyo, String::from)),
             (None, false) => {
-                return Err(format!(
+                return Err(mal!(
                     "de `{de}` no sale nada: pon `tipo = \"Option<...>\"` para guardar el `None`"
                 ));
             }
@@ -1394,7 +1523,7 @@ impl Mesa<'_> {
                 .iter()
                 .flat_map(Contenido::pases)
                 .any(|id| self.e.pase(id).is_some_and(|p| p.tipo == TipoPase::Obra)),
-            _ => return Err(format!("`{variable}` no es una navaja (*closure*)")),
+            _ => return Err(mal!("`{variable}` no es una navaja (*closure*)")),
         };
         let tipo = if lleva_obra {
             TipoPase::Obra
@@ -1472,7 +1601,9 @@ impl Mesa<'_> {
                 _ => sitio.destino,
             });
         } else if elemento.is_some() || tramo.is_some() {
-            return Err("`panico`: `elemento` y `tramo` necesitan la `variable`".into());
+            return Err(mal!(
+                "`panico`: `elemento` y `tramo` necesitan la `variable`"
+            ));
         }
         let linea = self.ctx.linea;
         self.cambio(
@@ -1522,12 +1653,12 @@ impl Mesa<'_> {
     fn abrir_hueco(&mut self, sitio: &Sitio, indice: usize) -> Hecho<Id> {
         let variable = &sitio.escrito;
         let Some(piezas) = self.piezas_a_la_vista(sitio) else {
-            return Err(format!(
+            return Err(mal!(
                 "`{variable}`: `elemento` es para un *array* o una tupla en la escena `molde`"
             ));
         };
         if indice < piezas {
-            return Err(format!("`{variable}` sí tiene la posición {indice}"));
+            return Err(mal!("`{variable}` sí tiene la posición {indice}"));
         }
         let ultima = piezas.saturating_sub(1);
         self.cambio(

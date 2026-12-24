@@ -1,0 +1,56 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.8"
+tipo = "hueco"
+titulo = "La ventanilla del sastre"
+nivel = "N1"
+conceptos = ["C03.2"]
+estado = "borrador"
+enunciado = "Cada traje lleva 3 metros de tela. Elige cómo se escribe el parámetro de esta función:"
+codigo = '''
+fn metros(@@parametro@@) -> u32 {
+    trajes * 3
+}
+
+fn main() {
+    println!("Metros: {}", metros(4));
+}
+'''
+libro = "3.3"
+explicacion = """
+Un [[parametro|parámetro]] se escribe con el nombre delante, dos puntos y el tipo: `trajes: u32`. En un `let` el tipo se puede
+callar, porque se deduce del valor. En la [[firma]] no: quien la lee tiene que saber qué entra.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué dos cosas dice el rótulo de una ventanilla?" },
+    { herramienta = "rayos_x", texto = "En la línea 2, el nombre del parámetro es `trajes`. Falta decir de qué tipo es, y en qué orden se escribe.", lineas = [1, 2] },
+    { herramienta = "chuleta", texto = "Una función que recibe una temperatura: `fn hierve(grados: i32) -> bool`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Metros: 12
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["trajes", "u32 trajes", "trajes: u32"]
+
+[[hueco.huecos]]
+id = "parametro"
+ancho = 11
+aceptadas = [{ texto = "trajes: u32" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "trajes"
+malentendido = "los-parametros-no-necesitan-tipo"
+feedback = "El nombre es ese, pero falta su tipo. En una firma, el Escribano no deduce nada, ni aunque solo haya una llamada."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 1 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "u32 trajes"
+malentendido = "el-tipo-va-delante"
+feedback = "Están las dos cosas, pero al revés y sin los dos puntos. En Rust va primero el nombre, igual que en un `let`."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 1 }]

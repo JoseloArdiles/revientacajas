@@ -356,3 +356,105 @@ pasos = [
   [7, [{ op = "usar", variable = "ninguna" }, { op = "imprimir", texto = "None" }]],
   [8, [{ op = "cerrar_ambito" }]],
 ]
+
+# La escena `taller`: lo que entra por las ventanillas y lo que queda en el mostrador de salida.
+
+[[caso]]
+nombre = "la-caja-vacia-no-encaja"
+espera = "E0308 en la línea 1 (sin relacionadas)"
+escena = "taller"
+codigo = '''
+fn doble(n: u32) -> u32 {
+    n * 2;
+}
+fn main() {}
+'''
+pasos = [
+  [1, [{ op = "declarar_funcion", nombre = "doble", parametros = ["n: u32"], retorno = "u32" }]],
+  [2, [{ op = "entregar" }]],
+]
+
+[[caso]]
+nombre = "sin-flecha-la-caja-vacia-encaja"
+espera = "compila"
+salida = "6\n"
+escena = "taller"
+codigo = '''
+fn doble(n: u32) {
+    println!("{}", n * 2);
+}
+fn main() {
+    doble(3);
+}
+'''
+pasos = [
+  [1, [{ op = "declarar_funcion", nombre = "doble", parametros = ["n: u32"] }]],
+  [4, [{ op = "entrar", funcion = "main" }]],
+  [5, [{ op = "entrar", funcion = "doble", firma = 1, argumentos = [{ parametro = "n", tipo = "u32", valor = { entero = 3 } }] }]],
+  [2, [{ op = "usar", variable = "n" }, { op = "imprimir", texto = "6" }, { op = "entregar" }]],
+  [3, [{ op = "volver" }]],
+]
+
+[[caso]]
+nombre = "falta-un-argumento"
+espera = "E0061 en la línea 5 (sin relacionadas)"
+escena = "taller"
+codigo = '''
+fn suma(a: u32, b: u32) -> u32 {
+    a + b
+}
+fn main() {
+    println!("{}", suma(3));
+}
+'''
+pasos = [
+  [1, [{ op = "declarar_funcion", nombre = "suma", parametros = ["a: u32", "b: u32"], retorno = "u32" }]],
+  [4, [{ op = "entrar", funcion = "main" }]],
+  [5, [{ op = "entrar", funcion = "suma", firma = 1, argumentos = [{ parametro = "a", tipo = "u32", valor = { entero = 3 } }] }]],
+]
+
+[[caso]]
+nombre = "sobra-un-argumento"
+espera = "E0061 en la línea 5 (sin relacionadas)"
+escena = "taller"
+codigo = '''
+fn doble(n: u32) -> u32 {
+    n * 2
+}
+fn main() {
+    println!("{}", doble(3, 4));
+}
+'''
+pasos = [
+  [1, [{ op = "declarar_funcion", nombre = "doble", parametros = ["n: u32"], retorno = "u32" }]],
+  [4, [{ op = "entrar", funcion = "main" }]],
+  [5, [{ op = "entrar", funcion = "doble", firma = 1, argumentos = [
+    { parametro = "n", tipo = "u32", valor = { entero = 3 } },
+    { parametro = "_", tipo = "u32", valor = { entero = 4 } },
+  ] }]],
+]
+
+[[caso]]
+nombre = "lo-del-mostrador-llega-a-quien-esperaba"
+espera = "compila"
+salida = "8\n"
+escena = "taller"
+codigo = '''
+fn doble(n: u32) -> u32 {
+    n * 2
+}
+fn main() {
+    let resultado;
+    resultado = doble(4);
+    println!("{resultado}");
+}
+'''
+pasos = [
+  [1, [{ op = "declarar_funcion", nombre = "doble", parametros = ["n: u32"], retorno = "u32" }]],
+  [4, [{ op = "entrar", funcion = "main" }]],
+  [5, [{ op = "declarar", variable = "resultado", tipo = "u32" }]],
+  [6, [{ op = "entrar", funcion = "doble", firma = 1, argumentos = [{ parametro = "n", tipo = "u32", valor = { entero = 4 } }] }]],
+  [2, [{ op = "usar", variable = "n" }, { op = "entregar", valor = { entero = 8 } }]],
+  [3, [{ op = "volver", a = "resultado" }]],
+  [7, [{ op = "usar", variable = "resultado" }, { op = "imprimir", texto = "8" }]],
+]

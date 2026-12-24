@@ -83,6 +83,12 @@
 				return p.numero === 0
 					? 'Taquilla que no llega a existir'
 					: `Taquilla ${String(p.numero).padStart(2, '0')}`;
+			case 'puesto': {
+				const que = p.valor === '()' ? 'la caja vacía, ()' : (p.valor ?? 'nada');
+				return p.entrada
+					? `Ventanilla ${p.rotulo}. Entra ${que}${p.copia ? ', en fotocopia' : ''}`
+					: `Mostrador de salida ${p.rotulo}. Sale ${que}`;
+			}
 			case 'llave':
 				return `Llave de la taquilla ${String(p.taquilla).padStart(2, '0')}`;
 			case 'pase':
@@ -144,7 +150,9 @@
 				/>
 			{/if}
 			{#if n.marca === 'culpable'}
-				<g class="culpable" transform="translate({n.ancho - 14} -10)">
+				<!-- En un puesto, más arriba y a la derecha: el rótulo tiene que poder leerse. -->
+				{@const [dx, dy] = n.pieza.clase === 'puesto' ? [4, -14] : [14, -10]}
+				<g class="culpable" transform="translate({n.ancho - dx} {dy})">
 					<path d="M-8 -16 L8 -16 L16 -8 L16 8 L8 16 L-8 16 L-16 8 L-16 -8 Z" />
 					<path class="aspa" d="M-6 -6 L6 6 M6 -6 L-6 6" />
 				</g>
@@ -216,6 +224,13 @@
 	.conector.rotulo {
 		stroke: var(--mem-compartido);
 		stroke-width: 1.5;
+	}
+	/* Una fotocopia que entra en un taller, o el resultado que sale: a puntos. */
+	.conector.viaje {
+		stroke: var(--texto);
+		stroke-width: 3;
+		stroke-dasharray: 0.1 6;
+		stroke-linecap: round;
 	}
 	/* La luz de la linterna: dónde entró en pánico el programa. */
 	.linterna {

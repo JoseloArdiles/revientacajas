@@ -11,6 +11,8 @@
 	// - taquilla vaciada: solo contorno punteado;
 	// - lo que falta (una puerta, un gremio, la posición 3 de un *array* de 3): punteado; lo que sale
 	//   mal, con una ✕;
+	// - un taller: cada ventanilla, un arco; el mostrador de salida, una mesa; una fotocopia, dos hojas;
+	//   la caja vacía `()`, una caja abierta;
 	// - la báscula: candado si se bloquea, flecha en redondo si da la vuelta, visto si cabe.
 	import type { Nodo } from '#lib/nucleo/laminas.ts';
 
@@ -154,6 +156,28 @@
 				<path d="M3 9l4 5l8 -10" />
 			{/if}
 		</g>
+	</g>
+{:else if p.clase === 'puesto'}
+	{@const vacia = p.valor === '()'}
+	<g class="puesto">
+		<rect class="caja" width={w} height={h} rx="5" />
+		<text class="letra" x={w / 2} y="16" text-anchor="middle">{p.rotulo}</text>
+		{#if p.entrada}
+			<path class="hueco" d="M10 {h - 5}V34q0 -11 12 -11H{w - 22}q12 0 12 11V{h - 5}z" />
+		{:else}
+			<path class="mesa" d="M6 {h - 14}H{w - 6}M14 {h - 14}V{h - 4}M{w - 14} {h - 14}V{h - 4}" />
+		{/if}
+		{#if vacia}
+			<path class="caja-vacia" d="M{w / 2 - 15} 29v19h30v-19M{w / 2 - 15} 29l-7 -6M{w / 2 + 15} 29l7 -6" />
+			<text class="letra" x={w / 2} y="42" text-anchor="middle">()</text>
+		{:else if p.valor}
+			{#if p.copia}
+				<use class="fotocopia" href="#{prefijo}-fotocopia" x="16" y="32" width="24" height="24" />
+			{/if}
+			<text class="valor" x={w / 2 + (p.copia ? 14 : 0)} y={p.entrada ? 50 : 46} text-anchor="middle"
+				>{p.valor}</text
+			>
+		{/if}
 	</g>
 {:else if p.clase === 'taquilla'}
 	{@const vaciada = p.estado.estado === 'vaciada'}
@@ -361,6 +385,26 @@
 		stroke-width: 2;
 		stroke-linecap: round;
 		stroke-linejoin: round;
+	}
+	.puesto .caja {
+		fill: var(--esmalte-alto);
+		stroke: var(--borde);
+		stroke-width: 1.5;
+	}
+	.hueco {
+		fill: var(--pizarra);
+		stroke: var(--laton);
+		stroke-width: 2;
+	}
+	:is(.mesa, .caja-vacia, .fotocopia) {
+		fill: none;
+		stroke: var(--laton);
+		stroke-width: 2.5;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.fotocopia {
+		stroke-width: 2;
 	}
 	.agujero {
 		fill: var(--mem-compartido);

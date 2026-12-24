@@ -1,0 +1,67 @@
+# Guion G03-la-llamada: los apartados 1, 2, 3 y 5 de la lámina L03, «El taller de la calle de los
+# Oficios» (plan maestro 2.7.3). Compila.
+id = "G03-la-llamada"
+titulo = "El taller de la calle de los Oficios"
+escena = "taller"
+codigo = '''
+fn parte(botin: u32, ladrones: u32) -> u32 {
+    botin / ladrones
+}
+
+fn main() {
+    let botin = 90;
+    let toca = parte(botin, 3);
+    println!("{toca} de {botin}");
+}
+'''
+resultado = { tipo = "compila", salida = "30 de 90\n" }
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "declarar_funcion", nombre = "parte", parametros = ["botin: u32", "ladrones: u32"], retorno = "u32" },
+]
+narracion = "Una función es un taller. Tiene una ventanilla por parámetro, con su nombre y su tipo, y un mostrador de salida con el tipo de lo que entrega. De momento, nadie la ha llamado."
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "El programa empieza siempre por `main`, esté donde esté. Su bandeja se pone en el mostrador."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "botin", tipo = "u32", valor = { entero = 90 } }]
+narracion = "`botin` es una variable de `main`: su casillero está en la bandeja de `main`."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "entrar", funcion = "parte", firma = 1, argumentos = [
+        { parametro = "botin", tipo = "u32", valor = { copiar = "botin" } },
+        { parametro = "ladrones", tipo = "u32", valor = { entero = 3 } },
+    ] },
+]
+narracion = "`parte(botin, 3)` llama a la función. Se pone una bandeja nueva encima y por las ventanillas entran un 3 y una fotocopia del 90. El original no se mueve de `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "botin" },
+    { op = "usar", variable = "ladrones" },
+    { op = "entregar", valor = { entero = 30 } },
+]
+narracion = "La última línea no lleva `;`: lo que vale, 90 entre 3, se queda en el mostrador de salida."
+
+[[paso]]
+linea = 3
+ops = [{ op = "volver", a = "toca" }]
+narracion = "Se acabó el trabajo. La bandeja de `parte` se retira con todo lo suyo, y el 30 llega a quien llamó: se guarda en `toca`."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "usar", variable = "toca" },
+    { op = "usar", variable = "botin" },
+    { op = "imprimir", texto = "30 de 90" },
+]
+narracion = "En `main` están el resultado y el original, que sigue valiendo 90."

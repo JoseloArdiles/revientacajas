@@ -17,7 +17,7 @@ use crate::tipos::{self, Molde};
 use crate::vidas::Uso;
 
 /// Identificador estable de una pieza: `b1` (bandeja), `a1` (ámbito), `c1` (casillero), `f1` (campo),
-/// `t1` (taquilla), `l1` (llave), `p1` (pase), `r1` (rótulo), `j1` (tarjeta).
+/// `t1` (taquilla), `l1` (llave), `p1` (pase), `r1` (rótulo), `j1` (tarjeta), `o1` (taller).
 pub type Id = String;
 
 /// Qué dibuja el guion: su campo `escena`.
@@ -26,6 +26,8 @@ pub enum Clase {
     Memoria,
     /// La memoria, con el molde de cada casillero: cuánto ocupa y hasta dónde llega.
     Molde,
+    /// Las funciones, cada una con sus ventanillas y su mostrador de salida, encima de la memoria.
+    Taller,
     /// Una de las que ponen un tablero.
     Tablero(ClaseTablero),
 }
@@ -35,6 +37,7 @@ impl Clase {
         Some(match escena {
             "memoria" => Clase::Memoria,
             "molde" => Clase::Molde,
+            "taller" => Clase::Taller,
             "rampas" => Clase::Tablero(ClaseTablero::Rampas),
             "cinta" => Clase::Tablero(ClaseTablero::Cinta),
             "organigrama" => Clase::Tablero(ClaseTablero::Organigrama),
@@ -48,7 +51,6 @@ impl Clase {
 
 /// La memoria del programa en un paso.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Escena {
     /// El mostrador: la última bandeja es la de la función que se está ejecutando.
     pub bandejas: Vec<Bandeja>,
@@ -62,6 +64,13 @@ pub struct Escena {
     /// Las rampas, la cinta, el organigrama..., en las escenas que lo tienen.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tablero: Option<Tablero>,
+    /// Las funciones declaradas, en la escena `taller`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub talleres: Vec<Taller>,
+    /// Lo que cambia de sitio en este paso, de una pieza a otra: una fotocopia que entra en un taller
+    /// o el resultado que sale de él.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub viajes: Vec<(Id, Id)>,
     /// Algo que se cuenta solo en este paso: por qué vía sigue el programa, qué vuelta es...
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub aviso: Option<Aviso>,
@@ -90,6 +99,9 @@ pub struct Escena {
     /// Es la escena `molde`: cada casillero cuenta cuánto ocupa.
     #[serde(skip)]
     pub(crate) molde: bool,
+    /// Es la escena `taller`: cada función que se declara pone el suyo.
+    #[serde(skip)]
+    pub(crate) con_talleres: bool,
     /// Compilado con `--release`: las cuentas que no caben dan la vuelta.
     #[serde(skip)]
     pub(crate) optimizado: bool,
@@ -153,7 +165,6 @@ pub enum Modo {
 
 /// Una bandeja del mostrador: la memoria de una llamada a función.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Bandeja {
     pub id: Id,
     pub funcion: String,
@@ -164,9 +175,36 @@ pub struct Bandeja {
     pub(crate) llamada: u16,
 }
 
+/// Una función: su código. No es memoria: la de cada llamada es su [`Bandeja`].
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Taller {
+    pub id: Id,
+    pub nombre: String,
+    /// La línea de la firma.
+    pub linea: u16,
+    /// Una ventanilla por parámetro, con su rótulo: `botin: u32`.
+    pub ventanillas: Vec<String>,
+    /// El tipo que promete la firma detrás de `->`. Vacío si no hay flecha.
+    pub retorno: String,
+    /// Lo que entra por cada ventanilla en este paso, y si es una fotocopia.
+    pub entra: Vec<(String, bool)>,
+    /// Lo que hay en el mostrador de salida.
+    pub sale: Option<Contenido>,
+}
+
+impl Taller {
+    /// El `id` de una ventanilla; detrás de la última va el mostrador de salida.
+    pub(crate) fn puesto(&self, n: usize) -> Id {
+        format!("{}-{n}", self.id)
+    }
+
+    pub(crate) fn mostrador(&self) -> Id {
+        self.puesto(self.ventanillas.len())
+    }
+}
+
 /// Un bloque `{ ... }` dentro de una bandeja.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Ambito {
     pub id: Id,
     pub linea_apertura: u16,
@@ -179,7 +217,6 @@ pub struct Ambito {
 
 /// Una variable: un casillero con etiqueta.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Casillero {
     pub id: Id,
     pub nombre: String,
@@ -218,7 +255,6 @@ pub enum EstadoCasillero {
 
 /// Lo que hay dentro de un casillero, de un campo o de un hueco.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(tag = "tipo", rename_all = "snake_case")]
 pub enum Contenido {
     /// Nada: un gancho vacío.
@@ -262,7 +298,6 @@ pub enum ClaseCompuesto {
 
 /// Una de las piezas de un compuesto.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct CampoCompuesto {
     pub id: Id,
     /// El nombre del campo, o su puesto: `0`, `1`...
@@ -275,7 +310,6 @@ pub struct CampoCompuesto {
 
 /// Una taquilla de la consigna (montículo).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Taquilla {
     pub id: Id,
     /// Número de ejemplo: se numeran desde el 08 (plan 6.9.2).
@@ -293,7 +327,6 @@ pub struct Taquilla {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(tag = "forma", rename_all = "snake_case")]
 pub enum FormaTaquilla {
     /// Un `String`: una cinta de teletipo con sus bytes en UTF-8.
@@ -306,7 +339,6 @@ pub enum FormaTaquilla {
 
 /// Un resguardo y su abrigo: la clave y el valor.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Percha {
     pub clave: Contenido,
     pub valor: Contenido,
@@ -325,7 +357,6 @@ pub enum EstadoTaquilla {
 
 /// Un literal de texto, pintado en la pared del programa.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Rotulo {
     pub id: Id,
     pub texto: String,
@@ -333,7 +364,6 @@ pub struct Rotulo {
 
 /// Un préstamo: un pase de visita (`&`) o de obra (`&mut`).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Pase {
     pub id: Id,
     pub tipo: TipoPase,
@@ -408,7 +438,6 @@ impl Lugar {
 
 /// Lo que mira un pase.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(tag = "tipo", rename_all = "snake_case")]
 pub enum Destino {
     /// Un casillero entero (`&plano`).
@@ -434,14 +463,12 @@ pub enum Destino {
 
 /// Una escena que no es memoria: tarjetas en filas.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Tablero {
     pub clase: ClaseTablero,
     pub tarjetas: Vec<Tarjeta>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(rename_all = "snake_case")]
 pub enum ClaseTablero {
     /// `match`: las rampas clasificadoras.
@@ -460,7 +487,6 @@ pub enum ClaseTablero {
 
 /// Una pieza de un tablero.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Tarjeta {
     pub id: Id,
     pub clase: ClaseTarjeta,
@@ -518,7 +544,6 @@ pub enum EstadoTarjeta {
 
 /// Lo que se cuenta solo en este paso.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(tag = "tipo", rename_all = "snake_case")]
 pub enum Aviso {
     /// La aguja de un `if` o de un `while`.
@@ -531,7 +556,6 @@ pub enum Aviso {
 
 /// La linterna de la inspectora: el programa entró en pánico aquí.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Linterna {
     pub linea: u16,
     /// El mensaje, tal como lo escribe el programa.
@@ -542,7 +566,6 @@ pub struct Linterna {
 
 /// Una posición de más: `codigo[3]` en un *array* de 3.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Hueco {
     /// El casillero del *array*.
     pub casillero: Id,
@@ -551,7 +574,6 @@ pub struct Hueco {
 
 /// Una báscula de ruedas: no puede marcar más que el tope del tipo.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Bascula {
     pub casillero: Id,
     pub variable: String,
@@ -562,7 +584,6 @@ pub struct Bascula {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Cuenta {
     /// `250 + 10 = 260`, con el resultado de verdad, aunque no quepa.
     pub escrita: String,
@@ -583,7 +604,6 @@ pub enum ComoAcaba {
 
 /// Un cambio de este paso: la pieza que lleva halo y la frase que lo cuenta.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct Cambio {
     pub id: Id,
     pub texto: String,
@@ -719,6 +739,8 @@ impl Escena {
             rotulos: Vec::new(),
             pases: Vec::new(),
             tablero: None,
+            talleres: Vec::new(),
+            viajes: Vec::new(),
             aviso: None,
             supuesta: None,
             terminal: Vec::new(),
@@ -730,6 +752,7 @@ impl Escena {
             bascula: None,
             contador: 0,
             molde: false,
+            con_talleres: false,
             optimizado: false,
             reloj: 0,
             apuntes: Vec::new(),
@@ -775,6 +798,13 @@ impl Escena {
             .flat_map(|a| a.casilleros.iter())
             .rev()
             .find(|c| c.nombre == nombre && !c.tapado)
+    }
+
+    /// El taller de la función que se ejecuta. Si no se ejecuta ninguna, el que acaba de leer el
+    /// Escribano.
+    pub(crate) fn taller_mut(&mut self) -> Option<&mut Taller> {
+        let funcion = self.bandejas.last().map(|b| b.funcion.as_str());
+        (self.talleres.iter_mut().rev()).find(|t| funcion.is_none_or(|f| f == t.nombre))
     }
 
     pub fn taquilla(&self, id: &str) -> Option<&Taquilla> {

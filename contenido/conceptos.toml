@@ -242,6 +242,79 @@ llave = "Cambiar de molde"
 prerrequisitos = ["C02.2", "C02.3"]
 guion = "G02-as-recorta"
 
+# 03-calle-de-los-oficios
+
+[[concepto]]
+id = "C03.1"
+nombre = "Definir una función (`fn nombre() {}`) y llamarla (`nombre()`)"
+distrito = "03-calle-de-los-oficios"
+libro = "3.3"
+llave = "Abrir taller"
+prerrequisitos = ["C00.2"]
+guion = "G03-la-llamada"
+
+[[concepto]]
+id = "C03.2"
+nombre = "Parámetros y argumentos: el tipo de cada parámetro es obligatorio"
+distrito = "03-calle-de-los-oficios"
+libro = "3.3"
+llave = "Una ventanilla por dato"
+prerrequisitos = ["C03.1", "C02.2"]
+guion = "G03-la-ventanilla-sin-llenar"
+
+[[concepto]]
+id = "C03.3"
+nombre = "Lo que devuelve una función: `-> Tipo`"
+distrito = "03-calle-de-los-oficios"
+libro = "3.3"
+llave = "El mostrador de salida"
+prerrequisitos = ["C03.2"]
+guion = "G03-la-llamada"
+
+[[concepto]]
+id = "C03.4"
+nombre = "Expresión frente a sentencia; un bloque `{}` tiene valor"
+distrito = "03-calle-de-los-oficios"
+libro = "3.3"
+llave = "Lo que vale y lo que hace"
+prerrequisitos = ["C01.1"]
+guion = "G03-el-bloque"
+
+[[concepto]]
+id = "C03.5"
+nombre = "El `;` final convierte una expresión en sentencia: el valor pasa a ser `()`"
+distrito = "03-calle-de-los-oficios"
+libro = "3.3"
+llave = "La caja vacía"
+prerrequisitos = ["C03.3", "C03.4"]
+guion = "G03-la-caja-vacia"
+
+[[concepto]]
+id = "C03.6"
+nombre = "`return` para salir antes"
+distrito = "03-calle-de-los-oficios"
+libro = "3.3"
+llave = "Salir antes de tiempo"
+prerrequisitos = ["C03.3"]
+guion = "G03-salir-antes"
+
+[[concepto]]
+id = "C03.7"
+nombre = "Paso por valor: con enteros, la función recibe una copia"
+distrito = "03-calle-de-los-oficios"
+libro = "3.3"
+llave = "Entra una fotocopia"
+prerrequisitos = ["C03.2", "C01.2"]
+guion = "G03-la-copia"
+
+[[concepto]]
+id = "C03.8"
+nombre = "Las funciones se pueden definir antes o después de usarse"
+distrito = "03-calle-de-los-oficios"
+libro = "3.3"
+llave = "El orden de la calle"
+prerrequisitos = ["C03.1"]
+
 # 04-cocheras-del-tranvia
 
 [[concepto]]

@@ -47,7 +47,7 @@ impl Mesa<'_> {
         let corte = |texto: &str| texto.find(['.', '[']).unwrap_or(texto.len());
         let (nombre, mut resto) = sin_estrellas.split_at(corte(sin_estrellas));
         let Some(c) = self.e.buscar(nombre) else {
-            return Err(format!(
+            return Err(mal!(
                 "`{nombre}` no está declarada en la bandeja actual: falta un `declarar` antes"
             ));
         };
@@ -84,7 +84,7 @@ impl Mesa<'_> {
                     .and_then(|r| r.split_once(']'))
                     .and_then(|(numero, sigue)| Some((numero.parse().ok()?, sigue)));
                 let Some((hueco, sigue)) = hueco else {
-                    return Err(format!(
+                    return Err(mal!(
                         "«{escrito}» no es un sitio: se escribe `variable`, `variable.campo`, `variable[0]` o `*pase`"
                     ));
                 };
@@ -127,14 +127,14 @@ impl Mesa<'_> {
                 return Ok(());
             }
             _ => {
-                return Err(format!(
+                return Err(mal!(
                     "`{}`: ahí no hay ningún pase por el que pasar",
                     sitio.escrito
                 ));
             }
         };
         let Some(pase) = self.e.pase(pase) else {
-            return Err(format!("el pase de `{}` ya no existe", sitio.escrito));
+            return Err(mal!("el pase de `{}` ya no existe", sitio.escrito));
         };
         sitio.permiso = match (sitio.permiso, pase.tipo) {
             (Permiso::Visita, _) | (_, TipoPase::Visita) => Permiso::Visita,
@@ -200,7 +200,7 @@ impl Mesa<'_> {
             return Ok(());
         }
         let no_existe = |sitio: &Sitio| {
-            Err(format!(
+            Err(mal!(
                 "`{}`: no hay ningún hueco {hueco}. Si ahí el programa entra en pánico, usa `panico`",
                 sitio.escrito
             ))
@@ -210,7 +210,7 @@ impl Mesa<'_> {
                 let forma = self.e.taquilla(taquilla).map(|t| &t.forma);
                 match forma {
                     Some(FormaTaquilla::Texto { .. }) => {
-                        return Err(format!(
+                        return Err(mal!(
                             "`{}`: a un texto no se le pide una letra por su número",
                             sitio.escrito
                         ));
@@ -254,8 +254,9 @@ impl Mesa<'_> {
 }
 
 fn no_tiene_campo(sitio: &Sitio, campo: &str) -> String {
-    format!(
+    mal!(
         "`{}`: un `{}` no tiene el campo `{campo}`",
-        sitio.escrito, sitio.tipo
+        sitio.escrito,
+        sitio.tipo
     )
 }

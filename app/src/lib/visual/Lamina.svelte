@@ -49,7 +49,15 @@
 	});
 	const revision = $derived(guion.modo === 'revision');
 	/** Se mira la lámina entera, y no el paso: así el aviso no aparece y desaparece. */
-	const conTaquillas = $derived(guion.pasos.some((p) => p.escena.taquillas.length > 0));
+	const conTaquillas = $derived(
+		guion.pasos.some((p) => p.disposicion.nodos.some((n) => n.pieza.clase === 'taquilla'))
+	);
+	/** Las líneas que señala el Escribano, además de la del paso: la firma que no se cumple, por ejemplo. */
+	const relacionadas = $derived.by(() => {
+		if (!paso.error) return [];
+		const { linea, relacionadas } = paso.error;
+		return linea === paso.linea ? relacionadas : [linea, ...relacionadas];
+	});
 
 	const formas = $derived(formasDe(guion.pasos));
 	const cintas = $derived(cintasDe(guion));
@@ -164,7 +172,7 @@
 				codigo={guion.codigo}
 				etiqueta="Código de la lámina"
 				lineaActual={paso.linea}
-				relacionadas={paso.error?.relacionadas ?? []}
+				{relacionadas}
 				{cintas}
 				enlace={{ nombres: guion.enlaces, senalados, alSenalar }}
 			/>
@@ -180,10 +188,10 @@
 			{/if}
 			{#if !revision}
 				<div class="terminal" aria-label="Salida del programa" role="region">
-					{#if paso.escena.terminal.length === 0}
+					{#if paso.terminal.length === 0}
 						<span class="vacia">Todavía no se ha impreso nada.</span>
 					{:else}
-						<pre>{paso.escena.terminal.join('\n')}</pre>
+						<pre>{paso.terminal.join('\n')}</pre>
 					{/if}
 				</div>
 			{/if}
@@ -218,9 +226,9 @@
 				<div class="ficha" role="note" aria-label="Ficha del Escribano">
 					<!-- Las normas sin artículo (los *lints*) se llaman por su nombre. -->
 					{#if /^E\d+$/.test(paso.error.codigo)}
-						<strong>Artículo {paso.error.codigo}</strong>, línea {paso.error.linea}.
+						<strong>Artículo {paso.error.codigo}</strong>, línea {paso.error.linea}:
 					{:else}
-						<strong>Norma <code>{paso.error.codigo}</code></strong>, línea {paso.error.linea}.
+						<strong>Norma <code>{paso.error.codigo}</code></strong>, línea {paso.error.linea}:
 					{/if}
 					{#each trozos(paso.error.mensaje.replace(/^(Artículo|Norma) \w+: /, '')) as t, i (i)}{#if t.codigo}<code
 								>{t.texto}</code

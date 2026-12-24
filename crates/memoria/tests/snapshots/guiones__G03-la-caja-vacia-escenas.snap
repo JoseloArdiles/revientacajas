@@ -1,0 +1,11 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara `fn peso(cajas: u32) -> u32`.
+   taller o1 de peso (cajas: u32) -> «u32»: entra [], sale None
+── Paso 2 · línea 2
+   Línea 2: En el mostrador de salida de `peso` queda la caja vacía, `()`. Artículo E0308: `peso` promete un `u32`, pero su última línea acaba en `;`: en el mostrador solo queda la caja vacía, `()`.
+   taller o1 de peso (cajas: u32) -> «u32»: entra [], sale Some("()")
+   ✕ E0308 en la línea 1, relacionadas [], culpable Some("o1-1"), piezas []
