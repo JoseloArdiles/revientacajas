@@ -273,7 +273,7 @@ impl Partida {
                 .filter(|(clase, _)| *clase == ClaseRonda::Contrarreloj)
                 .zip(puesto)
                 .map(|((_, ronda), (_, reto))| limite_ms(reto, ronda.tiempo)),
-            resumen: actual.is_none().then(|| self.resumen(ruedas)),
+            resumen: actual.is_none().then(|| Box::new(self.resumen(ruedas))),
         }
     }
 

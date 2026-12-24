@@ -31,7 +31,7 @@ pub struct Cerradura {
     pub sin_alarma: bool,
     pub viene_de: Option<Parada>,
     pub tiempo_ms: Option<u32>,
-    pub resumen: Option<VistaResumen>,
+    pub resumen: Option<Box<VistaResumen>>,
 }
 
 pub fn llave(id: &str) -> ConceptoId {

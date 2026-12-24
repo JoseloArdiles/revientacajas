@@ -232,8 +232,8 @@ pub enum VistaCerradura {
         viene_de: Option<Parada>,
         /// Los milisegundos que hay para responder, en la ronda del sereno.
         tiempo_ms: Option<u32>,
-        /// Al terminar.
-        resumen: Option<VistaResumen>,
+        /// Al terminar. En su propia taquilla, porque casi siempre falta y ocupa más que todo lo demás.
+        resumen: Option<Box<VistaResumen>>,
     },
     /// La taquilla de la estación: el juego clásico.
     Taquilla {
