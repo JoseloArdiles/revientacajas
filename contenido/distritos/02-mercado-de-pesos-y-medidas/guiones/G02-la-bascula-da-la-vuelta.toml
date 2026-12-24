@@ -1,0 +1,39 @@
+# Guion G02-la-bascula-da-la-vuelta: el mismo programa que G02-la-bascula-se-bloquea, en modo
+# optimizado (`cargo run --release`). Imprime 4.
+id = "G02-la-bascula-da-la-vuelta"
+titulo = "La misma suma, en modo optimizado"
+escena = "molde"
+optimizado = true
+codigo = '''
+fn main() {
+    let mut cerrojos: u8 = 250;
+    cerrojos += 10;
+    println!("{cerrojos}");
+}
+'''
+resultado = { tipo = "compila", salida = "4\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "El mismo programa, letra por letra, con `cargo run --release`. Es el modo optimizado: el programa va más deprisa y ya no comprueba las cuentas."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "cerrojos", tipo = "u8", mutable = true, valor = { entero = 250 } },
+]
+narracion = "Hasta aquí, todo igual: un `u8` con 250 y un tope de 255."
+
+[[paso]]
+linea = 3
+ops = [{ op = "calcular", variable = "cerrojos", operador = "suma", numero = 10 }]
+narracion = "Ahora nadie comprueba si cabe. Las ruedas pasan de 255 a 0 y siguen: 251, 252, 253, 254, 255, 0, 1, 2, 3 y 4. Son diez pasos."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "cerrojos" },
+    { op = "imprimir", texto = "4" },
+]
+narracion = "Imprime un 4 y termina tan tranquilo. Es peor que un pánico: el número está mal y nadie avisa."

@@ -1,0 +1,33 @@
+# Guion G02-la-bascula-se-bloquea: el apartado 2 de la lámina L02 (plan maestro 2.7.2), en modo
+# depuración. Compila y entra en pánico. Es el programa de R02.9.
+id = "G02-la-bascula-se-bloquea"
+titulo = "La báscula se bloquea"
+escena = "molde"
+codigo = '''
+fn main() {
+    let mut cerrojos: u8 = 250;
+    cerrojos += 10;
+    println!("{cerrojos}");
+}
+'''
+resultado = { tipo = "compila", salida = "" }
+lineas_sin_paso = [
+    { linea = 4, motivo = "El programa se para en la línea 3: no llega a imprimir." },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "El Escribano ha dado el visto bueno, y el programa se ejecuta con `cargo run`: es el modo de depuración."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "cerrojos", tipo = "u8", mutable = true, valor = { entero = 250 } },
+]
+narracion = "Un `u8` con 250. La báscula tiene tres ruedas y podría marcar 999, pero su tope es el del tipo: 255."
+
+[[paso]]
+linea = 3
+ops = [{ op = "calcular", variable = "cerrojos", operador = "suma", numero = 10 }]
+narracion = "250 más 10 son 260, y no cabe. En este modo, el programa lo comprueba en cada cuenta: la báscula se bloquea y llega la inspectora. Eso es un pánico."

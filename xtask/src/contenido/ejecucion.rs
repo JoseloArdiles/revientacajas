@@ -242,10 +242,40 @@ fn de_verdad(
     });
     // Si en el taller no terminó (bucle sin fin, pila...), en nativo tampoco: no se espera 5 s.
     if encargo.nativo && termino {
-        match ejecutar_nativo(&entorno.rustc, programa, entrada, argumentos) {
+        match ejecutar_nativo(&entorno.rustc, programa, entrada, argumentos, DEPURACION) {
             Ok(corridas) => hecho.nativo = corridas,
             Err(error) => hecho.fallo = Some(error),
         }
+    }
+    hecho
+}
+
+/// Un programa suelto con `cargo run --release`: lo que dice `rustc` sale del taller, como siempre, pero
+/// se ejecuta en nativo y optimizado, porque el taller lleva siempre puestas las comprobaciones.
+pub fn ejecutar_optimizado(entorno: &Entorno, codigo: &str) -> Hecho {
+    let programa = Programa::suelto(codigo.into());
+    let encargo = Encargo {
+        ejecutar: false,
+        nativo: false,
+    };
+    let mut hecho = compilar_y_ejecutar(entorno, &programa, "", &[], encargo);
+    if !hecho.compila {
+        return hecho;
+    }
+    let corridas = entorno.cache.recordar(
+        &("optimizado", codigo),
+        |corridas: &Result<Vec<Corrida>, String>| {
+            let bien = |c: &[Corrida]| c.iter().all(|c| c.fin != FinPrograma::SinTiempo);
+            corridas.as_ref().is_ok_and(|c| bien(c))
+        },
+        || ejecutar_nativo(&entorno.rustc, &programa, "", &[], OPTIMIZADO),
+    );
+    match corridas {
+        Ok(corridas) => {
+            hecho.taller = corridas.first().cloned();
+            hecho.nativo = corridas;
+        }
+        Err(error) => hecho.fallo = Some(error),
     }
     hecho
 }
@@ -310,12 +340,17 @@ pub fn normalizar_texto(texto: &str) -> String {
     texto.trim_end().to_string()
 }
 
+/// Las opciones de `cargo run` y las de `cargo run --release`.
+const DEPURACION: &[&str] = &["-C", "debug-assertions=on", "-C", "overflow-checks=on"];
+const OPTIMIZADO: &[&str] = &["-C", "opt-level=3"];
+
 /// Compila en nativo (`rustc` para este equipo) y ejecuta tres veces con 5 s de tope.
 fn ejecutar_nativo(
     rustc: &Rustc,
     programa: &Programa,
     entrada: &str,
     argumentos: &[String],
+    modo: &[&str],
 ) -> Result<Vec<Corrida>, String> {
     let carpeta = tempfile::Builder::new()
         .prefix("revientacajas-contenido-")
@@ -334,6 +369,7 @@ fn ejecutar_nativo(
         compilar_nativo(
             rustc,
             carpeta.path(),
+            modo,
             &[
                 "--crate-type",
                 "lib",
@@ -357,7 +393,7 @@ fn ejecutar_nativo(
         &ejecutable,
     ];
     argumentos_rustc.extend(externo.iter().map(String::as_str));
-    compilar_nativo(rustc, carpeta.path(), &argumentos_rustc)?;
+    compilar_nativo(rustc, carpeta.path(), modo, &argumentos_rustc)?;
     (0..EJECUCIONES_NATIVAS)
         .map(|_| {
             una_ejecucion(
@@ -371,7 +407,12 @@ fn ejecutar_nativo(
 }
 
 /// Una llamada a `rustc` con las opciones fijas de 6.8.3 y las que se le pasan.
-fn compilar_nativo(rustc: &Rustc, carpeta: &Path, argumentos: &[&str]) -> Result<(), String> {
+fn compilar_nativo(
+    rustc: &Rustc,
+    carpeta: &Path,
+    modo: &[&str],
+    argumentos: &[&str],
+) -> Result<(), String> {
     let salida = Command::new(&rustc.ruta)
         .current_dir(carpeta)
         .args([
@@ -380,11 +421,8 @@ fn compilar_nativo(rustc: &Rustc, carpeta: &Path, argumentos: &[&str]) -> Result
             "--error-format=json",
             "--color",
             "never",
-            "-C",
-            "debug-assertions=on",
-            "-C",
-            "overflow-checks=on",
         ])
+        .args(modo)
         .args(argumentos)
         .env_remove("RUSTC_BOOTSTRAP")
         .output()

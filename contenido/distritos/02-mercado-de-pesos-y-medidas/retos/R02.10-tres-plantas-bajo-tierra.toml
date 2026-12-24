@@ -1,0 +1,53 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.10"
+tipo = "hueco"
+titulo = "Tres plantas bajo tierra"
+nivel = "N1"
+conceptos = ["C02.1", "C02.2"]
+estado = "borrador"
+enunciado = "La cámara del tasador está en la planta -3. Elige un tipo en el que quepa:"
+codigo = '''
+fn main() {
+    let planta: @@molde@@ = -3;
+    println!("Planta {planta}");
+}
+'''
+libro = "3.2"
+explicacion = """
+Para bajar de cero hace falta un tipo con signo, de los que empiezan por `i`. Un `i8` ocupa 1 [[byte]] y va del
+-128 al 127: de sobra para las plantas de un edificio.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué tiene el -3 que no tienen todos los números? ¿Lleva decimales?" },
+    { herramienta = "rayos_x", texto = "Fíjate en la primera letra de cada ficha y en el signo que hay detrás del `=`.", lineas = [2] },
+    { herramienta = "chuleta", texto = "Para un saldo de 1200 monedas en rojo, apuntado como `-1200`, sirve un `i32`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Planta -3
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["u8", "i8", "f64"]
+
+[[hueco.huecos]]
+id = "molde"
+ancho = 3
+aceptadas = [{ texto = "i8" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "u8"
+malentendido = "la-u-admite-negativos"
+feedback = "De tamaño va bien, pero la `u` es de «sin signo»: un `u8` empieza en el 0 y no baja de ahí."
+resultado = "no_compila"
+errores = [{ codigo = "E0600", linea = 2 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "f64"
+malentendido = "cualquier-tipo-sirve"
+feedback = "Un `f64` admite negativos, pero guarda números con decimales, y el -3 está escrito sin punto. Rust no lo convierte por su cuenta."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 2 }]

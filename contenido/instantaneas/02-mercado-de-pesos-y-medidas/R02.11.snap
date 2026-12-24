@@ -1,0 +1,127 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R02.11. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/02-mercado-de-pesos-y-medidas/retos/R02.11-la-inicial-de-gata.toml
+---
+{
+  "reto": "R02.11",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Inicial: G\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta letra=\"G\"",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:25\n  |\n2 |     let inicial: char = \"G\";\n  |                  ----   ^^^ expected `char`, found `&str`\n  |                  |\n  |                  expected due to this\n  |\nhelp: if you meant to write a `char` literal, use single quotes\n  |\n2 -     let inicial: char = \"G\";\n2 +     let inicial: char = 'G';\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `char`, found `&str`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if you meant to write a `char` literal, use single quotes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta letra='Gata'",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "character literal may only contain one codepoint",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error: character literal may only contain one codepoint\n --> src/main.rs:2:25\n  |\n2 |     let inicial: char = 'Gata';\n  |                         ^^^^^^\n  |\nhelp: if you meant to write a string literal, use double quotes\n  |\n2 -     let inicial: char = 'Gata';\n2 +     let inicial: char = \"Gata\";\n  |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "if you meant to write a string literal, use double quotes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas letra=\"G\"",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:25\n  |\n2 |     let inicial: char = \"G\";\n  |                  ----   ^^^ expected `char`, found `&str`\n  |                  |\n  |                  expected due to this\n  |\nhelp: if you meant to write a `char` literal, use single quotes\n  |\n2 -     let inicial: char = \"G\";\n2 +     let inicial: char = 'G';\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `char`, found `&str`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if you meant to write a `char` literal, use single quotes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas letra='G'",
+      "compila": true,
+      "salida": "Inicial: G\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas letra='Gata'",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "character literal may only contain one codepoint",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error: character literal may only contain one codepoint\n --> src/main.rs:2:25\n  |\n2 |     let inicial: char = 'Gata';\n  |                         ^^^^^^\n  |\nhelp: if you meant to write a string literal, use double quotes\n  |\n2 -     let inicial: char = 'Gata';\n2 +     let inicial: char = \"Gata\";\n  |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "if you meant to write a string literal, use double quotes"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

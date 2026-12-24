@@ -400,3 +400,211 @@ pasos = [
   ]],
   [6, [{ op = "cerrar_ambito" }]],
 ]
+
+[[caso]]
+nombre = "la-cuenta-que-no-cabe"
+espera = "compila"
+escena = "molde"
+salida = ""
+codigo = '''
+fn main() {
+    let mut cerrojos: u8 = 250;
+    cerrojos += 10;
+    println!("{cerrojos}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "cerrojos", tipo = "u8", mutable = true, valor = { entero = 250 } }]],
+  [3, [{ op = "calcular", variable = "cerrojos", operador = "suma", numero = 10 }]],
+]
+
+[[caso]]
+nombre = "la-cuenta-da-la-vuelta"
+espera = "compila"
+escena = "molde"
+salida = "4 127 -128\n"
+optimizado = true
+codigo = '''
+fn main() {
+    let mut cerrojos: u8 = 250;
+    let mut planta: i8 = -100;
+    let mut golpes: i8 = 16;
+    cerrojos += 10;
+    planta -= 29;
+    golpes *= 8;
+    println!("{cerrojos} {planta} {golpes}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "cerrojos", tipo = "u8", mutable = true, valor = { entero = 250 } }]],
+  [3, [{ op = "declarar", variable = "planta", tipo = "i8", mutable = true, valor = { entero = -100 } }]],
+  [4, [{ op = "declarar", variable = "golpes", tipo = "i8", mutable = true, valor = { entero = 16 } }]],
+  [5, [{ op = "calcular", variable = "cerrojos", operador = "suma", numero = 10 }]],
+  [6, [{ op = "calcular", variable = "planta", operador = "resta", numero = 29 }]],
+  [7, [{ op = "calcular", variable = "golpes", operador = "producto", numero = 8 }]],
+  [8, [{ op = "imprimir", texto = "4 127 -128" }]],
+]
+
+[[caso]]
+nombre = "restar-de-mas"
+espera = "compila"
+salida = "2\n"
+codigo = '''
+fn main() {
+    let mut intentos: u32 = 3;
+    intentos -= 1;
+    println!("{intentos}");
+    intentos -= 3;
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "intentos", tipo = "u32", mutable = true, valor = { entero = 3 } }]],
+  [3, [{ op = "calcular", variable = "intentos", operador = "resta", numero = 1 }]],
+  [4, [{ op = "imprimir", texto = "2" }]],
+  [5, [{ op = "calcular", variable = "intentos", operador = "resta", numero = 3 }]],
+]
+
+[[caso]]
+nombre = "multiplicar-de-mas"
+espera = "compila"
+salida = ""
+codigo = '''
+fn main() {
+    let mut golpes: i32 = 70000;
+    golpes *= 70000;
+    println!("{golpes}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "golpes", tipo = "i32", mutable = true, valor = { entero = 70000 } }]],
+  [3, [{ op = "calcular", variable = "golpes", operador = "producto", numero = 70000 }]],
+]
+
+[[caso]]
+nombre = "una-cuenta-con-el-casillero-lacrado"
+espera = "E0384 en la línea 3 (relacionadas: 2)"
+codigo = '''
+fn main() {
+    let cerrojos: u8 = 3;
+    cerrojos += 10;
+    println!("{cerrojos}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "cerrojos", tipo = "u8", valor = { entero = 3 } }]],
+  [3, [{ op = "calcular", variable = "cerrojos", operador = "suma", numero = 10 }]],
+  [4, [{ op = "usar", variable = "cerrojos" }]],
+]
+
+[[caso]]
+nombre = "una-cuenta-sin-valor"
+espera = "E0381 en la línea 3 (relacionadas: 2)"
+codigo = '''
+fn main() {
+    let mut cerrojos: u8;
+    cerrojos += 10;
+    println!("{cerrojos}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "cerrojos", tipo = "u8", mutable = true }]],
+  [3, [{ op = "calcular", variable = "cerrojos", operador = "suma", numero = 10 }]],
+]
+
+[[caso]]
+nombre = "una-cuenta-con-un-pase-de-visita-vivo"
+espera = "E0506 en la línea 4 (relacionadas: 3 y 5)"
+codigo = '''
+fn main() {
+    let mut cerrojos: u8 = 3;
+    let vistazo = &cerrojos;
+    cerrojos += 10;
+    println!("{vistazo}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "cerrojos", tipo = "u8", mutable = true, valor = { entero = 3 } }]],
+  [3, [{ op = "prestar", de = "cerrojos", a = "vistazo", tipo = "visita" }]],
+  [4, [{ op = "calcular", variable = "cerrojos", operador = "suma", numero = 10 }]],
+  [5, [{ op = "usar", variable = "vistazo" }]],
+]
+
+[[caso]]
+nombre = "una-cuenta-con-un-pase-de-obra-vivo"
+espera = "E0503 en la línea 4 (relacionadas: 3 y 5)"
+codigo = '''
+fn main() {
+    let mut cerrojos: u8 = 3;
+    let obra = &mut cerrojos;
+    cerrojos += 10;
+    *obra += 1;
+    println!("{cerrojos}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "cerrojos", tipo = "u8", mutable = true, valor = { entero = 3 } }]],
+  [3, [{ op = "prestar", de = "cerrojos", a = "obra", tipo = "obra" }]],
+  [4, [{ op = "calcular", variable = "cerrojos", operador = "suma", numero = 10 }]],
+  [5, [{ op = "calcular", variable = "*obra", operador = "suma", numero = 1 }]],
+  [6, [{ op = "usar", variable = "cerrojos" }]],
+]
+
+[[caso]]
+nombre = "la-casilla-que-no-existe"
+espera = "unconditional_panic en la línea 3 (sin relacionadas)"
+escena = "molde"
+codigo = '''
+fn main() {
+    let codigo = [4, 0, 9];
+    println!("{}", codigo[3]);
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "codigo", valor = { fila = [{ entero = 4 }, { entero = 0 }, { entero = 9 }] } }]],
+  [3, [{ op = "rechazar", codigo = "unconditional_panic", mensaje = "Ahí no hay nada.", variable = "codigo", elemento = 3 }]],
+]
+
+[[caso]]
+nombre = "la-casilla-que-se-pide-al-ejecutar"
+espera = "compila"
+escena = "molde"
+salida = ""
+codigo = '''
+fn main() {
+    let codigo = [4, 0, 9];
+    println!("{}", codigo[codigo.len() + 4]);
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "codigo", valor = { fila = [{ entero = 4 }, { entero = 0 }, { entero = 9 }] } }]],
+  [3, [{ op = "panico", mensaje = "index out of bounds: the len is 3 but the index is 7", variable = "codigo", elemento = 7 }]],
+]
+
+[[caso]]
+nombre = "una-ficha-y-un-tramo-de-cinta"
+espera = "compila"
+escena = "molde"
+salida = "G caña\n"
+codigo = '''
+fn main() {
+    let inicial = 'G';
+    let apodo = "caña";
+    println!("{inicial} {apodo}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "inicial", valor = { caracter = "G" } }]],
+  [3, [{ op = "declarar", variable = "apodo", valor = { literal = "caña" } }]],
+  [4, [{ op = "imprimir", texto = "G caña" }]],
+]

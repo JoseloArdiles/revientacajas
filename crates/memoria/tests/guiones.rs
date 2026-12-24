@@ -205,7 +205,21 @@ fn describir_disposicion(d: &Disposicion, texto: &mut String) {
             Pieza::Zona { titulo, .. } => format!("zona «{titulo}»"),
             Pieza::Bandeja { funcion } => format!("bandeja de {funcion}"),
             Pieza::Ambito { linea } => format!("bloque de la línea {linea}"),
-            Pieza::Casillero { nombre, estado, .. } => format!("casillero {nombre} {estado:?}"),
+            Pieza::Casillero {
+                nombre,
+                estado,
+                molde,
+                ..
+            } => {
+                let pie = molde.as_ref().map_or(String::new(), |m| {
+                    let regla = m.regla.as_ref().map_or(String::new(), |r| {
+                        let aguja = r.aguja.map_or(String::new(), |a| format!(", aguja en {a}"));
+                        format!("; regla de {} en {}{aguja}", r.ancho, r.x)
+                    });
+                    format!(" [{}{regla}]", m.renglones.join(" / "))
+                });
+                format!("casillero {nombre} {estado:?}{pie}")
+            }
             Pieza::Taquilla { numero, celdas, .. } => {
                 let letras: String = celdas.iter().map(|c| c.texto.as_str()).collect();
                 format!(
@@ -219,7 +233,20 @@ fn describir_disposicion(d: &Disposicion, texto: &mut String) {
             }
             Pieza::Campo { nombre, valor, .. } => format!("campo {nombre} {valor:?}"),
             Pieza::Ventanilla { tipo } => format!("ventanilla {tipo:?}"),
-            Pieza::Rotulo { texto } => format!("rótulo «{texto}»"),
+            Pieza::Rotulo { texto, celdas } if celdas.is_empty() => format!("rótulo «{texto}»"),
+            Pieza::Rotulo { texto, celdas } => format!("cinta «{texto}» ({})", celdas.len()),
+            Pieza::Casilla {
+                etiqueta,
+                tipo,
+                valor,
+            } => {
+                let tipo = tipo.as_ref().map_or(String::new(), |t| format!(" {t}"));
+                let valor = valor.as_deref().unwrap_or("no existe");
+                format!("casilla {etiqueta}{tipo}: {valor}")
+            }
+            Pieza::Bascula {
+                ruedas, renglones, ..
+            } => format!("báscula {} «{}»", ruedas.concat(), renglones.join(" / ")),
             Pieza::Tarjeta {
                 tarjeta, titulo, ..
             } => format!("tarjeta {tarjeta:?} «{}»", titulo.join(" ")),

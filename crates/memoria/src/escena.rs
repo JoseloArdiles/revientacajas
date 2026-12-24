@@ -13,7 +13,7 @@
 use serde::{Deserialize, Serialize};
 
 use crate::guion::TipoPase;
-use crate::tipos;
+use crate::tipos::{self, Molde};
 use crate::vidas::Uso;
 
 /// Identificador estable de una pieza: `b1` (bandeja), `a1` (ámbito), `c1` (casillero), `f1` (campo),
@@ -78,9 +78,21 @@ pub struct Escena {
     /// La inspectora ya ha llegado: el programa se paró aquí y no sigue.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub linterna: Option<Linterna>,
+    /// La posición que se ha pedido de un *array* y no existe. Se dibuja punteada.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hueco: Option<Hueco>,
+    /// La báscula del número con el que se hacen cuentas. Solo en la escena `molde`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bascula: Option<Bascula>,
     /// Contador para dar nombres nuevos a las piezas. No se dibuja.
     pub contador: u32,
 
+    /// Es la escena `molde`: cada casillero cuenta cuánto ocupa.
+    #[serde(skip)]
+    pub(crate) molde: bool,
+    /// Compilado con `--release`: las cuentas que no caben dan la vuelta.
+    #[serde(skip)]
+    pub(crate) optimizado: bool,
     /// Cuántas cosas han pasado: ordena los usos, también dentro de una misma línea.
     #[serde(skip)]
     pub(crate) reloj: u32,
@@ -528,6 +540,47 @@ pub struct Linterna {
     pub sobre: Option<Destino>,
 }
 
+/// Una posición de más: `codigo[3]` en un *array* de 3.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub struct Hueco {
+    /// El casillero del *array*.
+    pub casillero: Id,
+    pub indice: usize,
+}
+
+/// Una báscula de ruedas: no puede marcar más que el tope del tipo.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub struct Bascula {
+    pub casillero: Id,
+    pub variable: String,
+    /// Lo que marcan las ruedas, con sus ceros y, si el tipo tiene signo, con la suya: `004`.
+    pub marca: String,
+    /// La cuenta de este paso, si la hay.
+    pub cuenta: Option<Cuenta>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub struct Cuenta {
+    /// `250 + 10 = 260`, con el resultado de verdad, aunque no quepa.
+    pub escrita: String,
+    pub como: ComoAcaba,
+}
+
+/// Qué hace la báscula con el resultado.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+#[serde(rename_all = "snake_case")]
+pub enum ComoAcaba {
+    Cabe,
+    /// No cabe, y el programa entra en pánico.
+    Bloqueada,
+    /// No cabe, y las ruedas dan la vuelta (modo optimizado).
+    DaLaVuelta,
+}
+
 /// Un cambio de este paso: la pieza que lleva halo y la frase que lo cuenta.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
@@ -673,7 +726,11 @@ impl Escena {
             cambios: Vec::new(),
             conflicto: None,
             linterna: None,
+            hueco: None,
+            bascula: None,
             contador: 0,
+            molde: false,
+            optimizado: false,
             reloj: 0,
             apuntes: Vec::new(),
             intentos: Vec::new(),
@@ -838,6 +895,40 @@ impl Escena {
     /// ¿Es `Copy` ese tipo, contando los que el programa declara con `#[derive(Copy)]`?
     pub(crate) fn es_copia(&self, tipo: &str) -> bool {
         tipos::es_copia(tipo, &self.definiciones.copiables)
+    }
+
+    /// Cuánto ocupa un casillero y qué cabe en él, si es la escena `molde`.
+    pub(crate) fn molde_de(&self, c: &Casillero) -> Option<Molde> {
+        if !self.molde {
+            return None;
+        }
+        let campos: Vec<&str> = match &c.contenido {
+            Contenido::Compuesto {
+                clase: ClaseCompuesto::Formulario,
+                campos,
+                ..
+            } => campos.iter().map(|c| c.tipo.as_str()).collect(),
+            _ => Vec::new(),
+        };
+        let valor = match &c.contenido {
+            Contenido::Valor { texto } => Some(texto.as_str()),
+            _ => None,
+        };
+        tipos::molde(&c.tipo, &campos, valor)
+    }
+
+    /// Lo que marca la báscula de una variable: solo la tienen los enteros pequeños.
+    pub(crate) fn en_la_bascula(&self, variable: &str, cuenta: Option<Cuenta>) -> Option<Bascula> {
+        let c = self.buscar(variable).filter(|_| self.molde)?;
+        let Contenido::Valor { texto } = &c.contenido else {
+            return None;
+        };
+        Some(Bascula {
+            casillero: c.id.clone(),
+            variable: variable.into(),
+            marca: tipos::ruedas(&c.tipo, texto.parse().ok()?)?,
+            cuenta,
+        })
     }
 
     /// Si el programa no compila, la máquina del Escribano se para donde estaba.

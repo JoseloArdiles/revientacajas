@@ -1,0 +1,39 @@
+# Guion G02-el-casillero-que-no-existe: el apartado 4 de la lámina L02 (plan maestro 2.7.2), con el
+# índice que rechaza el Escribano. No compila: `unconditional_panic`. Su pareja, con el mismo array y
+# el índice que solo se sabe al ejecutar, es G02-la-posicion-calculada.
+id = "G02-el-casillero-que-no-existe"
+titulo = "El casillero que no existe"
+escena = "molde"
+simplificado = "el límite exacto depende del compilador"
+codigo = '''
+fn main() {
+    let codigo = [4, 0, 9];
+    println!("{}", codigo[0]);
+    println!("{}", codigo[3]);
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "unconditional_panic", linea = 4 }] }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "El Escribano empieza a leer por `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "codigo", valor = { fila = [{ entero = 4 }, { entero = 0 }, { entero = 9 }] } },
+]
+narracion = "Un array de tres números: una fila de casilleros del mismo tipo. Se numeran desde el 0, así que las posiciones son la 0, la 1 y la 2. `[i32; 3]` lo dice todo: tipo y cuántos."
+
+[[paso]]
+linea = 3
+ops = [{ op = "usar", variable = "codigo[0]" }]
+narracion = "`codigo[0]` es el primero: el 4."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "rechazar", codigo = "unconditional_panic", mensaje = "La posición 3 está escrita en el programa, y el array tiene 3 elementos: de la 0 a la 2. Esta operación entraría en pánico siempre, así que no la dejo pasar.", variable = "codigo", elemento = 3 },
+]
+narracion = "Tres casilleros, pero ninguno es el 3. El número está a la vista, así que el Escribano lo ve sin ejecutar nada y para aquí."

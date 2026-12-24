@@ -9,7 +9,9 @@
 	// - pase de obra (`&mut`): contorno doble y llave inglesa;
 	// - movido: trama rayada, sello «Movido» y gancho vacío;
 	// - taquilla vaciada: solo contorno punteado;
-	// - lo que falta (una puerta, un gremio): tarjeta punteada; lo que sale mal, con una ✕.
+	// - lo que falta (una puerta, un gremio, la posición 3 de un *array* de 3): punteado; lo que sale
+	//   mal, con una ✕;
+	// - la báscula: candado si se bloquea, flecha en redondo si da la vuelta, visto si cabe.
 	import type { Nodo } from '#lib/nucleo/laminas.ts';
 
 	let { nodo, prefijo }: { nodo: Nodo; prefijo: string } = $props();
@@ -19,6 +21,9 @@
 	const UNIDADES = { bytes: 'bytes', huecos: 'huecos', perchas: 'perchas' } as const;
 	/** El alto del renglón del nombre: debajo, si es un formulario, van sus campos. */
 	const RENGLON = 48;
+	/** Dentro de cada byte, las 7 rayas que separan sus 8 compartimentos. */
+	const rayas = (ancho: number, alto: number) =>
+		[1, 2, 3, 4, 5, 6, 7].map((n) => `M${(ancho * n) / 8} 0v${alto}`).join('');
 </script>
 
 {#if p.clase === 'zona'}
@@ -46,7 +51,11 @@
 		/>
 		<text class="nombre" x="12" y="21">{p.nombre}</text>
 		<text class="tipo" x="12" y="39">{p.tipo}{p.mutable ? ' · mut' : ''}</text>
-		{#if p.valor !== undefined}
+		{#if p.molde && p.tipo === 'char' && p.valor}
+			<!-- Una ficha suelta: un solo carácter. -->
+			<rect class="ficha" x={w - 54} y="7" width="42" height="34" rx="5" />
+			<text class="valor" x={w - 33} y="30" text-anchor="middle">{p.valor}</text>
+		{:else if p.valor !== undefined}
 			<text class="valor" x={w - 12} y="30" text-anchor="end">{p.valor}</text>
 		{/if}
 		{#if p.compuesto}
@@ -54,10 +63,34 @@
 		{/if}
 		{#if p.molde}
 			{@const m = p.molde}
-			<text class="tipo" x="12" y={h - 20}>
-				{m.bytes} {m.bytes === 1 ? 'byte' : 'bytes'}{m.tope ? ` · de ${m.tope[0]} a ${m.tope[1]}` : ''}
-			</text>
-			{#if m.bits}<text class="tipo bits" x="12" y={h - 6}>{m.bits}</text>{/if}
+			{@const fin = m.bytes.at(-1)}
+			<line class="separa" x1="0" x2={w} y1={m.y} y2={m.y} />
+			{#each m.renglones as renglon, i (i)}
+				<text class="tipo" x="12" y={m.y + 17 + 16 * i}>{renglon}</text>
+			{/each}
+			{#each m.bytes as byte, i (i)}
+				<g transform="translate({byte.x} {byte.y})">
+					<rect class="byte" width={byte.ancho} height="16" rx="2" />
+					{#each m.bits ?? '' as bit, n (n)}
+						{#if bit === '1'}
+							<rect class="uno" x={(byte.ancho * n) / 8} width={byte.ancho / 8} height="16" />
+						{/if}
+					{/each}
+					<path class="separa" d={rayas(byte.ancho, 16)} />
+				</g>
+			{/each}
+			{#if m.bits && fin}
+				<text class="tipo bits" x={fin.x + fin.ancho + 7} y={fin.y + 12}>{m.bits}</text>
+			{/if}
+			{#if m.regla && fin}
+				{@const r = m.regla}
+				<g class="regla" transform="translate({r.x} {fin.y + 11})">
+					<path d="M0 -6v12M0 0h{r.ancho}M{r.ancho} -6v12M{r.ancho / 4} -3v6M{r.ancho / 2} -3v6M{(r.ancho * 3) / 4} -3v6" />
+					{#if typeof r.aguja === 'number'}
+						<path class="aguja" d="M{r.aguja} 0l-5 -11h10z" />
+					{/if}
+				</g>
+			{/if}
 		{/if}
 		{#if sinValor}
 			<text class="tipo" x={w - 12} y="30" text-anchor="end">sin valor</text>
@@ -86,6 +119,41 @@
 		{:else if p.valor !== undefined}
 			<text class="letra" x={w - 8} y="18" text-anchor="end">{p.valor}</text>
 		{/if}
+	</g>
+{:else if p.clase === 'casilla'}
+	<g class="casilla" class:falta={!p.valor}>
+		<rect width={w} height={h} rx="3" />
+		<text class="posicion" x="8" y="16">{p.etiqueta}</text>
+		{#if p.tipo}<text class="tipo" x={w - 8} y="16" text-anchor="end">{p.tipo}</text>{/if}
+		{#if p.valor}
+			<text class="valor" x={w / 2} y="38" text-anchor="middle">{p.valor}</text>
+		{:else}
+			<text x={w / 2} y="37" text-anchor="middle">no existe</text>
+		{/if}
+	</g>
+{:else if p.clase === 'bascula'}
+	<g class="bascula" class:bloqueada={p.como === 'bloqueada'}>
+		<rect class="caja" width={w} height={h} rx="8" />
+		<text class="titulo-zona" x="10" y="19">Báscula de {p.variable} ({p.tipo})</text>
+		{#each p.ruedas as cifra, i (i)}
+			<g transform="translate({10 + 26 * i} 28)">
+				<rect class="rueda" width="24" height="40" rx="3" />
+				<path class="separa" d="M1 7h22M1 33h22" />
+				<text class="cifra" x="12" y="27" text-anchor="middle">{cifra}</text>
+			</g>
+		{/each}
+		{#each p.renglones as renglon, i (i)}
+			<text class="letra" x={20 + 26 * p.ruedas.length} y={43 + 18 * i}>{renglon}</text>
+		{/each}
+		<g class="como" transform="translate({w - 28} 6)">
+			{#if p.como === 'bloqueada'}
+				<path d="M3 9h12v8H3zM6 9V6a3 3 0 0 1 6 0v3" />
+			{:else if p.como === 'da_la_vuelta'}
+				<path d="M15 9a6 6 0 1 1-2 -4.5M14 1v4h-4" />
+			{:else if p.como === 'cabe'}
+				<path d="M3 9l4 5l8 -10" />
+			{/if}
+		</g>
 	</g>
 {:else if p.clase === 'taquilla'}
 	{@const vaciada = p.estado.estado === 'vaciada'}
@@ -132,7 +200,15 @@
 {:else if p.clase === 'rotulo'}
 	<g class="rotulo-esmaltado">
 		<rect width={w} height={h} rx="3" />
-		<text class="letra" x="8" y={h / 2 + 5}>{p.texto}</text>
+		{#each p.celdas as c, i (i)}
+			<!-- Un tramo de cinta de teletipo: una letra en cada casilla y los agujeros de arrastre. -->
+			{#if i > 0}<path class="separa" d="M{c.x} 0v{h}" />{/if}
+			<circle class="agujero" cx={c.x + c.ancho / 2} cy="3.5" r="1.3" />
+			<circle class="agujero" cx={c.x + c.ancho / 2} cy={h - 3.5} r="1.3" />
+			<text class="letra" x={c.x + c.ancho / 2} y={h / 2 + 4.5} text-anchor="middle">{c.texto}</text>
+		{:else}
+			<text class="letra" x="8" y={h / 2 + 5}>{p.texto}</text>
+		{/each}
 	</g>
 {:else if p.clase === 'tarjeta'}
 	<g class="tarjeta {p.estado}">
@@ -212,8 +288,73 @@
 	.separa {
 		stroke: color-mix(in srgb, var(--borde) 60%, transparent);
 	}
-	.bits {
-		letter-spacing: 3px;
+	.ficha {
+		fill: var(--pizarra);
+		stroke: var(--laton);
+		stroke-width: 2;
+	}
+	.byte {
+		fill: var(--pizarra);
+		stroke: var(--texto-tenue);
+		stroke-width: 1.5;
+	}
+	.uno {
+		fill: var(--laton);
+	}
+	.regla path {
+		fill: none;
+		stroke: var(--texto-tenue);
+		stroke-width: 1.5;
+	}
+	.regla .aguja {
+		fill: var(--laton);
+		stroke: var(--esmalte-alto);
+		stroke-width: 1;
+	}
+	.casilla rect {
+		fill: var(--pizarra);
+		stroke: var(--borde);
+		stroke-width: 1.5;
+	}
+	.casilla.falta rect {
+		fill: none;
+		stroke: var(--error);
+		stroke-width: 2;
+		stroke-dasharray: 5 4;
+	}
+	.posicion {
+		font-family: var(--fuente-codigo);
+		font-weight: 600;
+	}
+	.bascula .caja {
+		fill: var(--esmalte-alto);
+		stroke: var(--borde);
+		stroke-width: 1.5;
+	}
+	.bascula.bloqueada .caja {
+		stroke: var(--error);
+		stroke-width: 2.5;
+	}
+	.rueda {
+		fill: var(--pizarra);
+		stroke: var(--texto-tenue);
+		stroke-width: 1.5;
+	}
+	.cifra {
+		font-family: var(--fuente-codigo);
+		font-size: 20px;
+		font-weight: 600;
+		fill: var(--texto);
+	}
+	.como path {
+		fill: none;
+		stroke: var(--texto);
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.agujero {
+		fill: var(--mem-compartido);
 	}
 	.campo rect {
 		fill: var(--pizarra);

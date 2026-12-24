@@ -4,8 +4,8 @@
 # El `nombre` sale del temario, abreviado cuando pasa de 80 caracteres. El nombre de la `llave` está
 # en borrador, salvo el de C05.4, que viene en el plan: se revisa al redactar cada distrito.
 #
-# De los 148 conceptos del temario, aquí están los de las paradas 0, 1, 4, 5 y 6, más los que citan sus
-# retos. Los demás se apuntan al redactar su distrito.
+# De los 148 conceptos del temario, aquí están los de las paradas 0, 1, 2, 4, 5 y 6, más los que citan
+# sus retos. Los demás se apuntan al redactar su distrito.
 
 # 00-estacion-del-norte
 
@@ -159,6 +159,88 @@ distrito = "01-barrio-de-los-casilleros"
 libro = "3.1"
 llave = "Primero se llena"
 prerrequisitos = ["C01.1"]
+
+# 02-mercado-de-pesos-y-medidas
+
+[[concepto]]
+id = "C02.1"
+nombre = "Enteros con signo (`i32`, `i64`) y sin signo (`u8`, `u32`, `usize`); rangos"
+distrito = "02-mercado-de-pesos-y-medidas"
+libro = "3.2"
+llave = "Cada número, en su molde"
+prerrequisitos = ["C01.1"]
+guion = "G02-moldes-de-numeros"
+
+[[concepto]]
+id = "C02.2"
+nombre = "Deducción de tipos y anotación `: tipo`; `i32` y `f64` por defecto"
+distrito = "02-mercado-de-pesos-y-medidas"
+libro = "3.2"
+llave = "El molde se deduce"
+prerrequisitos = ["C02.1"]
+guion = "G02-moldes-de-numeros"
+
+[[concepto]]
+id = "C02.3"
+nombre = "Desbordamiento: dos casos no compilan, uno entra en pánico y otro da la vuelta"
+distrito = "02-mercado-de-pesos-y-medidas"
+libro = "3.2"
+llave = "La báscula no marca más"
+prerrequisitos = ["C02.1", "C00.8"]
+guion = "G02-la-bascula-se-bloquea"
+
+[[concepto]]
+id = "C02.4"
+nombre = "`f64`; división entera frente a decimal; resto `%`"
+distrito = "02-mercado-de-pesos-y-medidas"
+libro = "3.2"
+llave = "Repartir y lo que sobra"
+prerrequisitos = ["C02.1"]
+
+[[concepto]]
+id = "C02.5"
+nombre = "`bool`: solo `true` o `false`"
+distrito = "02-mercado-de-pesos-y-medidas"
+libro = "3.2"
+llave = "Sí o no"
+prerrequisitos = ["C01.1"]
+guion = "G02-moldes-de-numeros"
+
+[[concepto]]
+id = "C02.6"
+nombre = "`char` (comillas simples) frente a texto (comillas dobles)"
+distrito = "02-mercado-de-pesos-y-medidas"
+libro = "3.2"
+llave = "Ficha suelta o cinta"
+prerrequisitos = ["C01.1"]
+guion = "G02-ficha-y-cinta"
+
+[[concepto]]
+id = "C02.7"
+nombre = "Tuplas: valores de tipos distintos; acceso con `.0`, `.1`"
+distrito = "02-mercado-de-pesos-y-medidas"
+libro = "3.2"
+llave = "Un estuche con piezas"
+prerrequisitos = ["C02.2"]
+guion = "G02-el-estuche"
+
+[[concepto]]
+id = "C02.8"
+nombre = "Arrays `[T; N]`: tamaño fijo, posiciones desde la 0"
+distrito = "02-mercado-de-pesos-y-medidas"
+libro = "3.2"
+llave = "La fila empieza en cero"
+prerrequisitos = ["C02.2", "C00.8"]
+guion = "G02-el-casillero-que-no-existe"
+
+[[concepto]]
+id = "C02.9"
+nombre = "Conversiones: `as` (corta) y `parse` (necesita saber el tipo)"
+distrito = "02-mercado-de-pesos-y-medidas"
+libro = "3.2"
+llave = "Cambiar de molde"
+prerrequisitos = ["C02.2", "C02.3"]
+guion = "G02-as-recorta"
 
 # 04-cocheras-del-tranvia
 

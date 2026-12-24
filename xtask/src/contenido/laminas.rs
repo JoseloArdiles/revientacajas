@@ -17,7 +17,7 @@ use taller::FinPrograma;
 
 use super::Problemas;
 use super::ejecucion::{
-    Corrida, Encargo, Entorno, Hecho, Programa, compilar_y_ejecutar, formatear,
+    Corrida, Encargo, Entorno, Hecho, Programa, compilar_y_ejecutar, ejecutar_optimizado, formatear,
 };
 use super::leer::{Contenido, LaminaLeida};
 use super::referencias::capitulo_de;
@@ -214,8 +214,17 @@ pub fn verificar(
     }
 }
 
+/// El programa de un guion, compilado y ejecutado como dice: en depuración u optimizado.
+pub fn compilar_guion(entorno: &Entorno, guion: &Guion, nativo: bool) -> Hecho {
+    if guion.optimizado {
+        ejecutar_optimizado(entorno, &guion.codigo)
+    } else {
+        compilar(entorno, &guion.codigo, nativo)
+    }
+}
+
 fn verificar_guion(entorno: &Entorno, guion: &Guion) -> Vec<String> {
-    let programa = compilar(entorno, &guion.codigo, true);
+    let programa = compilar_guion(entorno, guion, true);
     if let Some(fallo) = programa.fallo {
         return vec![fallo];
     }

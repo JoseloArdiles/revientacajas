@@ -1,13 +1,18 @@
 #:schema ../../esquema/distrito.schema.json
-# Parada 2 de la Línea 1 (canon c.1).
+# Parada 2 de la Línea 1 (canon c.1): tipos de datos.
 #
-# Solo está apuntada: en el plano sale «Sin servicio todavía», y así las insignias que piden todas las
-# llaves o todos los distritos saben que aún falta.
+# Tiene las llaves, el plan del Jefe y las láminas. Le faltan las cajas y casi todos los retos: los cuatro que
+# hay son los que pregunta el plan. Por eso sigue sin publicar, y en el plano sale «Sin servicio todavía».
 id = "02-mercado-de-pesos-y-medidas"
 parada = 2
 nombre = "Mercado de Pesos y Medidas"
 publicado = false
 capitulos_libro = ["3.2"]
 capitulos_temario = [2]
+conceptos = [
+    "C02.1", "C02.2", "C02.3", "C02.4", "C02.5", "C02.6", "C02.7", "C02.8", "C02.9",
+]
+plan = "plan.md"
 desbloqueo = { tras = ["01-barrio-de-los-casilleros"] }
+pestillo = "Ojo de tasador"
 insignia = "ojo_de_tasador"

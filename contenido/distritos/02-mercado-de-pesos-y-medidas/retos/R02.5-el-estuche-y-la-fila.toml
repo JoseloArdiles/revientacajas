@@ -1,0 +1,60 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.5"
+tipo = "predecir_salida"
+titulo = "El estuche y la fila"
+nivel = "N1"
+conceptos = ["C02.7", "C02.8"]
+estado = "borrador"
+enunciado = "Una tupla con los datos de una caja y un array con su combinación. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let caja = ("Banco", 5, true);
+    let codigo = [4, 0, 9, 2];
+    println!("{} {}", caja.0, caja.1);
+    println!("{}", codigo[1]);
+}
+'''
+libro = "3.2"
+explicacion = """
+Las dos cuentan desde el 0. En la [[tupla]], `caja.0` es la primera pieza y `caja.1`, la segunda. En el
+[[array]], `codigo[0]` es el primer número, así que `codigo[1]` es el segundo. La tercera pieza de la tupla, el
+`true`, no se imprime.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Por qué número empieza a contar Rust las posiciones?" },
+    { herramienta = "rayos_x", texto = "Escribe encima de cada pieza de las líneas 2 y 3 su número, empezando donde empieza Rust.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Con `let pisos = [7, 8];`, `pisos[0]` es 7. Con `let cita = (\"lunes\", 9);`, `cita.0` es `lunes`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Banco 5
+0
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+Banco 5
+4
+'''
+malentendido = "posiciones-desde-uno"
+feedback = "La tupla está bien. En el array has contado desde el 1, como en una lista de la compra. Rust empieza en el 0."
+
+[[predecir_salida.candidatas]]
+salida = '''
+5 true
+0
+'''
+malentendido = "la-tupla-empieza-en-uno"
+feedback = "El array está bien. Las tuplas también empiezan en el 0: `caja.0` es la primera pieza, no una que no existe."
+
+[porque]
+razones = [
+    { texto = "En las tuplas y en los arrays, lo primero es el 0", correcta = true },
+    { texto = "Las tuplas empiezan en el 0 y los arrays, en el 1", malentendido = "posiciones-desde-uno" },
+    { texto = "Los arrays empiezan en el 0 y las tuplas, en el 1", malentendido = "la-tupla-empieza-en-uno" },
+]

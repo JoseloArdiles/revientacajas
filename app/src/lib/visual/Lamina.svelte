@@ -73,6 +73,9 @@
 			{#if revision}
 				<span class="sello">Así lo lee el Escribano</span>
 			{/if}
+			{#if guion.optimizado}
+				<span class="sello">Modo optimizado: <code>cargo run --release</code></span>
+			{/if}
 			{#if guion.simplificado}
 				<span class="sello">Simplificado: {guion.simplificado}</span>
 			{/if}
@@ -121,8 +124,13 @@
 			{/if}
 			{#if paso.error}
 				<div class="ficha" role="note" aria-label="Ficha del Escribano">
-					<strong>Artículo {paso.error.codigo}</strong>, línea {paso.error.linea}.
-					{#each trozos(paso.error.mensaje.replace(/^Artículo E\d+: /, '')) as t, i (i)}{#if t.codigo}<code
+					<!-- Las normas sin artículo (los *lints*) se llaman por su nombre. -->
+					{#if /^E\d+$/.test(paso.error.codigo)}
+						<strong>Artículo {paso.error.codigo}</strong>, línea {paso.error.linea}.
+					{:else}
+						<strong>Norma <code>{paso.error.codigo}</code></strong>, línea {paso.error.linea}.
+					{/if}
+					{#each trozos(paso.error.mensaje.replace(/^(Artículo|Norma) \w+: /, '')) as t, i (i)}{#if t.codigo}<code
 								>{t.texto}</code
 							>{:else}{t.texto}{/if}{/each}
 				</div>
@@ -187,6 +195,10 @@
 		padding: 2px 10px;
 		font-weight: 700;
 		transform: rotate(-2deg);
+	}
+	/* La orden se lee entera: partida en dos líneas parecen dos órdenes. */
+	.sello code {
+		white-space: nowrap;
 	}
 	.cuerpo {
 		display: grid;

@@ -119,7 +119,7 @@ pub fn verificar(guion: &Guion, realidad: &Realidad) -> Result<Resuelto, Vec<Str
     triple_coherencia(guion, &resuelto, &realidad.rustc, &mut problemas);
     lineas_saltadas(guion, &resuelto, &mut problemas);
     if matches!(guion.resultado, ResultadoDeclarado::Compila { .. }) {
-        lo_que_imprime(guion, realidad.programa.as_ref(), &mut problemas);
+        lo_que_imprime(guion, &resuelto, realidad.programa.as_ref(), &mut problemas);
         los_ensayos(guion, &realidad.ensayos, &mut problemas);
     }
     la_sonda(guion, &resuelto, realidad, &mut problemas);
@@ -226,7 +226,12 @@ fn guarda_un_pase(escena: &Escena, contenido: &Contenido) -> bool {
 
 /// Garantía 2: la terminal de la lámina, la salida declarada y la del programa son la misma, y si
 /// el programa entra en pánico, es donde dice el guion y con el mismo mensaje.
-fn lo_que_imprime(guion: &Guion, programa: Option<&Ejecucion>, problemas: &mut Vec<String>) {
+fn lo_que_imprime(
+    guion: &Guion,
+    resuelto: &Resuelto,
+    programa: Option<&Ejecucion>,
+    problemas: &mut Vec<String>,
+) {
     let impreso: String = operaciones(guion)
         .filter_map(|(_, op)| match op {
             Op::Imprimir { texto } => Some(format!("{texto}\n")),
@@ -250,15 +255,15 @@ fn lo_que_imprime(guion: &Guion, programa: Option<&Ejecucion>, problemas: &mut V
             programa.salida
         ));
     }
-    let contado = operaciones(guion)
-        .find_map(|(linea, op)| match op {
-            Op::Panico { mensaje, .. } => Some(Fin::Panico {
-                mensaje: mensaje.clone(),
-                linea,
-            }),
-            _ => None,
-        })
-        .unwrap_or(Fin::Bien);
+    // Lo escriba el guion o lo calcule el motor, el pánico deja encendida la linterna.
+    let mut linternas = resuelto
+        .pasos
+        .iter()
+        .filter_map(|p| p.escena.linterna.as_ref());
+    let contado = linternas.next().map_or(Fin::Bien, |l| Fin::Panico {
+        mensaje: l.mensaje.clone(),
+        linea: l.linea,
+    });
     if contado != programa.fin {
         problemas.push(format!(
             "según el guion, el programa {}; de verdad, {}",

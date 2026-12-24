@@ -5,8 +5,8 @@
 # Cada `patron` es una expresión regular que encaja con el trozo ENTERO del mensaje. `(?P<v>[^`]+)` guarda
 # un nombre y `{v}` lo copia en la traducción. Van entre comillas simples para que `\` sea una barra normal.
 #
-# `cargo xtask contenido` dice qué trozos faltan por traducir. Aquí están los de los retos que hay; las
-# fichas de los demás errores del temario llegan con sus distritos (CO04).
+# `cargo xtask contenido` dice qué trozos faltan por traducir. Aquí están los de los retos que hay y los de
+# los planes; las fichas de los demás errores del temario llegan con sus distritos (CO04).
 
 # ---------------------------------------------------------------------------------------------
 # Lo que `rustc` dice con cualquier error
@@ -49,6 +49,10 @@ texto = "Se esperaba un `;` y aparece `{h}`."
 [[error.mensajes]]
 patron = 'expected expression, found `(?P<h>[^`]+)`'
 texto = "Se esperaba un valor o una cuenta y aparece `{h}`."
+
+[[error.mensajes]]
+patron = 'character literal may only contain one codepoint'
+texto = "Entre comillas simples va un solo carácter."
 
 [[error.mensajes]]
 patron = 'invalid variable declaration'
@@ -171,6 +175,11 @@ patron = 'add `fn` here to parse `(?P<f>[^`]+)` as a function'
 texto = "Sugerencia: ponga `fn` delante de `{f}`."
 valoracion = "util"
 
+[[error.ayudas]]
+patron = 'if you meant to write a string literal, use double quotes'
+texto = "Sugerencia: si es un texto, va entre comillas dobles."
+valoracion = "a_veces"
+
 [[error.arreglos]]
 texto = "Ve al sitio que señala la flecha `-->` y compara esa línea con otra parecida que funcione."
 coste = "Ninguno."
@@ -206,6 +215,151 @@ texto = "Si querías comparar, son dos signos: `==`."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
+# E0277: a ese tipo no se le puede pedir eso
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0277"
+titulo = "Pides una cuenta o una operación que esos tipos no saben hacer"
+articulo = "Artículo E0277: esa operación no consta para esos moldes."
+libro = "3.2"
+
+[[error.mensajes]]
+patron = 'cannot add (?:a float to an integer|an integer to a float|`[^`]+` to `[^`]+`)'
+texto = "Estos dos tipos no se pueden sumar."
+
+[[error.mensajes]]
+patron = 'cannot subtract `[^`]+` from `[^`]+`'
+texto = "Estos dos tipos no se pueden restar."
+
+[[error.mensajes]]
+patron = 'cannot multiply `[^`]+` by `[^`]+`'
+texto = "Estos dos tipos no se pueden multiplicar."
+
+[[error.mensajes]]
+patron = 'cannot divide `[^`]+` by `[^`]+`'
+texto = "Estos dos tipos no se pueden dividir."
+
+[[error.mensajes]]
+patron = 'cannot calculate the remainder of `[^`]+` divided by `[^`]+`'
+texto = "Entre estos dos tipos no se puede sacar el resto."
+
+[[error.mensajes]]
+patron = 'cannot \w+-assign `[^`]+` (?:to|from|by) `[^`]+`'
+texto = "Con estos dos tipos no se puede hacer la cuenta y guardarla."
+
+[[error.mensajes]]
+patron = "can't compare `[^`]+` with `[^`]+`"
+texto = "Estos dos tipos no se pueden comparar."
+
+[[error.mensajes]]
+patron = 'the type `\[[^`]+\]` cannot be indexed by `(?P<t>[^`]+)`'
+texto = "Una posición no se puede pedir con un `{t}`."
+
+[[error.etiquetas]]
+patron = 'no implementation for `\{(?:integer|float)\} (?P<o>[^ `]+) \{(?:integer|float)\}`'
+texto = "Aquí. Un lado es entero y el otro lleva decimales: no hay `{o}` para esa mezcla."
+
+[[error.etiquetas]]
+patron = 'no implementation for `(?P<a>[^ `]+) (?P<o>[^ `]+) \{float\}`'
+texto = "Aquí. No hay `{o}` entre un `{a}` y un número con decimales."
+
+[[error.etiquetas]]
+patron = 'no implementation for `(?P<a>[^ `]+) (?P<o>[^ `]+) \{integer\}`'
+texto = "Aquí. No hay `{o}` entre un `{a}` y un número entero."
+
+[[error.etiquetas]]
+patron = 'no implementation for `\{float\} (?P<o>[^ `]+) (?P<b>[^ `]+)`'
+texto = "Aquí. No hay `{o}` entre un número con decimales y un `{b}`."
+
+[[error.etiquetas]]
+patron = 'no implementation for `\{integer\} (?P<o>[^ `]+) (?P<b>[^ `]+)`'
+texto = "Aquí. No hay `{o}` entre un número entero y un `{b}`."
+
+[[error.etiquetas]]
+patron = 'no implementation for `(?P<a>[^` ]+) (?P<o>[^ `]+) (?P<b>[^` ]+)`'
+texto = "Aquí. No hay `{o}` entre un `{a}` y un `{b}`."
+
+[[error.etiquetas]]
+patron = 'slice indices are of type `usize` or ranges of `usize`'
+texto = "Las posiciones se piden con un `usize`."
+
+[[error.ayudas]]
+patron = 'the trait `(?:(?:Add|Sub|Mul|Div|Rem)(?:Assign)?|PartialEq)<[^`]+>` is not implemented for `[^`]+`'
+texto = "Lo mismo, con nombres de oficio: ese tipo no sabe hacer esa cuenta con el otro."
+
+[[error.ayudas]]
+patron = 'the following other types implement trait `[^`]+`.*'
+texto = "Lista de los tipos que sí saben hacerla. Es larga, y casi nunca hace falta leerla."
+
+[[error.ayudas]]
+patron = '`[^`]+` implements trait `(?:Add|Sub|Mul|Div|Rem)Assign<Rhs>`'
+texto = "Esa cuenta sí la sabe hacer, pero con otro número de su mismo tipo."
+
+[[error.ayudas]]
+patron = 'the trait `SliceIndex<[^`]+>` is not implemented for `[^`]+`'
+texto = "Lo mismo, con nombres de oficio: ese tipo no vale como posición."
+
+[[error.ayudas]]
+patron = '`usize` implements trait `SliceIndex<[^`]+>`'
+texto = "El tipo que sí vale es `usize`."
+
+[[error.ayudas]]
+patron = 'required for `[^`]+` to implement `Index<[^`]+>`'
+texto = "Lo pide la forma de abrir un casillero por su posición."
+
+[[error.arreglos]]
+texto = "Escribe los dos números del mismo tipo: `10.0 + 2.5`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Convierte uno de los dos a la vista: `lingotes as f64 * precio`."
+coste = "De decimal a entero se cortan los decimales; al revés, ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0284: falta el tipo y no hay de dónde deducirlo
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0284"
+titulo = "Falta escribir el tipo: el Escribano no puede deducirlo"
+articulo = "Artículo E0284: falta un tipo y no hay de dónde sacarlo."
+libro = "3.2"
+
+[[error.mensajes]]
+patron = 'type annotations needed'
+texto = "Hace falta escribir el tipo."
+
+[[error.etiquetas]]
+patron = 'type must be known at this point'
+texto = "Aquí ya hay que saber qué tipo se quiere."
+
+[[error.ayudas]]
+patron = 'consider giving `(?P<v>[^`]+)` an explicit type'
+texto = "Sugerencia: escriba el tipo de `{v}`, detrás de dos puntos."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'cannot satisfy `<_ as FromStr>::Err == _`'
+texto = "No sé en qué hay que convertir el texto. El `_` es el hueco del tipo que falta."
+
+[[error.ayudas]]
+patron = 'the type must also implement `FromStr`'
+texto = "Tiene que ser un tipo que se pueda sacar de un texto."
+
+[[error.ayudas]]
+patron = 'required by a bound in `core::str::<impl str>::parse`'
+texto = "Lo pide `parse`, que convierte textos."
+
+[[error.arreglos]]
+texto = "Anota el tipo de la variable: `let n: u32 = ...`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "O dilo en la propia llamada: `\"42\".parse::<u32>()`."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
 # E0308: un molde donde iba otro
 # ---------------------------------------------------------------------------------------------
 
@@ -230,6 +384,18 @@ texto = "Se esperaba `{e}` y esto es un número entero."
 [[error.etiquetas]]
 patron = 'expected `(?P<e>[^`]+)`, found floating-point number'
 texto = "Se esperaba `{e}` y esto es un número con decimales."
+
+[[error.etiquetas]]
+patron = 'expected integer, found floating-point number'
+texto = "Se esperaba un número entero y esto lleva decimales."
+
+[[error.etiquetas]]
+patron = 'expected integer, found `(?P<h>[^`]+)`'
+texto = "Se esperaba un número entero y esto es `{h}`."
+
+[[error.etiquetas]]
+patron = 'expected an array with a size of (?P<e>\d+), found one with a size of (?P<h>\d+)'
+texto = "Se esperaba un array de {e} y este es de {h}."
 
 [[error.etiquetas]]
 patron = 'expected due to this value'
@@ -262,6 +428,16 @@ valoracion = "a_veces"
 patron = 'if you meant to write a string literal, use double quotes'
 texto = "Sugerencia: si es un texto, va entre comillas dobles."
 valoracion = "util"
+
+[[error.ayudas]]
+patron = 'if you meant to write a `char` literal, use single quotes'
+texto = "Sugerencia: si es un solo carácter, va entre comillas simples."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider specifying the actual array length'
+texto = "Sugerencia: escriba en el tipo el tamaño que tiene de verdad."
+valoracion = "a_veces"
 
 [[error.ayudas]]
 patron = 'you can cast a `char` to (?:a|an) `(?P<t>[^`]+)`, since a `char` always occupies 4 bytes'
@@ -510,6 +686,14 @@ libro = "5.3"
 patron = 'no method named `(?P<m>[^`]+)` found for (?:struct|enum|type|reference) `(?P<t>[^`]+)` in the current scope'
 texto = "Un `{t}` no tiene ningún método `{m}`."
 
+[[error.mensajes]]
+patron = 'no method named `(?P<m>[^`]+)` found for array `[^`]+` in the current scope'
+texto = "Un array no tiene ningún método `{m}`."
+
+[[error.etiquetas]]
+patron = 'method not found in `\[[^`]+; \d+\]`'
+texto = "Aquí se pide. En un array no está."
+
 [[error.etiquetas]]
 patron = 'method not found in `(?P<t>[^`]+)`'
 texto = "Aquí se pide. En `{t}` no está."
@@ -521,6 +705,32 @@ coste = "Ninguno."
 [[error.arreglos]]
 texto = "Si el método es de un trait, tráelo con `use`."
 coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0600: un signo delante que ese tipo no admite
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0600"
+titulo = "Pones delante un signo que ese tipo no admite"
+articulo = "Artículo E0600: ese molde no admite el signo que lleva delante."
+libro = "3.2"
+
+[[error.mensajes]]
+patron = 'cannot apply unary operator `-` to type `(?P<t>[^`]+)`'
+texto = "Un `{t}` no puede llevar un `-` delante."
+
+[[error.etiquetas]]
+patron = 'cannot apply unary operator `-`'
+texto = "Este `-` sobra, o el molde no es el bueno."
+
+[[error.ayudas]]
+patron = 'unsigned values cannot be negated'
+texto = "Los tipos que empiezan por `u` no tienen números negativos."
+
+[[error.arreglos]]
+texto = "Usa un tipo con signo: `i32` en lugar de `u32`, `i8` en lugar de `u8`."
+coste = "Ninguno: ocupan lo mismo."
 
 # ---------------------------------------------------------------------------------------------
 # E0601: el programa no tiene puerta
@@ -565,3 +775,89 @@ texto = "Este texto empieza y no termina."
 [[error.arreglos]]
 texto = "Pon la comilla que falta justo donde acaba el texto."
 coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# Normas sin número: los avisos que deniegan. Van por su nombre
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "arithmetic_overflow"
+titulo = "Una cuenta que no cabe en su tipo, y se sabe antes de ejecutar"
+articulo = "Norma `arithmetic_overflow`: esa cuenta se pasa siempre."
+libro = "3.2"
+guion = "G02-la-bascula-se-bloquea"
+
+[[error.mensajes]]
+patron = 'this arithmetic operation will overflow'
+texto = "Esta cuenta se va a desbordar."
+
+[[error.etiquetas]]
+patron = 'attempt to compute `(?P<a>-?\d+)_(?P<t>\w+) (?P<o>[^ `]+) (?P<b>-?\d+)_\w+`, which would overflow'
+texto = "He hecho la cuenta: `{a} {o} {b}` no cabe en un `{t}`."
+
+[[error.arreglos]]
+texto = "Usa un tipo donde quepa el resultado: `u16` o `u32` en lugar de `u8`."
+coste = "Unos bytes más en el mostrador."
+
+[[error.arreglos]]
+texto = "Revisa los números: quizá el que sobra es uno de ellos."
+coste = "Ninguno."
+
+[[error]]
+codigo = "overflowing_literals"
+titulo = "Escribes un número que no cabe en su tipo"
+articulo = "Norma `overflowing_literals`: el número no cabe en el molde."
+libro = "3.2"
+guion = "G02-moldes-de-numeros"
+
+[[error.mensajes]]
+patron = 'literal out of range for `(?P<t>[^`]+)`'
+texto = "Ese número no cabe en un `{t}`."
+
+[[error.ayudas]]
+patron = 'the literal `(?P<n>[^`]+)` does not fit into the type `(?P<t>[^`]+)` whose range is `(?P<r>[^`]+)`'
+texto = "El `{n}` no cabe: los números de un `{t}` van de `{r}`."
+
+[[error.ayudas]]
+patron = 'consider using the type `(?P<t>[^`]+)` instead'
+texto = "Sugerencia: use `{t}`, donde sí cabe."
+valoracion = "a_veces"
+
+[[error.arreglos]]
+texto = "Usa un tipo donde quepa: `let llave: u16 = 300;`."
+coste = "Un byte más en el mostrador."
+
+[[error.arreglos]]
+texto = "Revisa el número: si el tipo es el bueno, sobra una cifra."
+coste = "Ninguno."
+
+[[error]]
+codigo = "unconditional_panic"
+titulo = "Una operación que se detendría siempre, y se sabe antes de ejecutar"
+articulo = "Norma `unconditional_panic`: esa operación acaba siempre en pánico."
+libro = "3.2"
+guion = "G02-el-casillero-que-no-existe"
+
+[[error.mensajes]]
+patron = 'this operation will panic at runtime'
+texto = "Esta operación entraría en pánico al ejecutar."
+
+[[error.etiquetas]]
+patron = 'index out of bounds: the length is (?P<n>\d+) but the index is (?P<i>\d+)'
+texto = "No existe esa posición: hay {n} elementos y se pide el número {i}. Se cuenta desde el 0."
+
+[[error.etiquetas]]
+patron = 'attempt to divide `(?P<n>[^`]+)_\w+` by zero'
+texto = "Divide {n} entre cero."
+
+[[error.etiquetas]]
+patron = 'attempt to calculate the remainder of `(?P<n>[^`]+)_\w+` with a divisor of zero'
+texto = "Pide el resto de dividir {n} entre cero."
+
+[[error.arreglos]]
+texto = "Pide una posición que exista: en un array de 3, la 0, la 1 o la 2."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si de verdad hacen falta más elementos, ponlos al crear el array."
+coste = "Un casillero más por elemento."

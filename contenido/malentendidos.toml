@@ -339,6 +339,222 @@ descripcion = "Cree que `let botin;` ya es un error, aunque el valor llegue desp
 cuaderno = "Se puede crear una variable sin valor, si recibe uno antes de que alguien la lea."
 
 [[malentendido]]
+id = "cualquier-tipo-sirve"
+concepto = "C02.1"
+descripcion = "Cree que un número es un número, y que cualquier tipo sirve para cualquier dato."
+cuaderno = "Cada tipo tiene un tamaño y unos límites: elige uno donde quepan todos los valores del dato."
+
+[[malentendido]]
+id = "la-u-admite-negativos"
+concepto = "C02.1"
+descripcion = "Cree que un tipo sin signo, como `u32`, también guarda números negativos."
+cuaderno = "Los tipos que empiezan por `u` van del 0 hacia arriba. Para bajar de cero hace falta uno con `i`."
+
+[[malentendido]]
+id = "el-tope-es-256"
+concepto = "C02.1"
+descripcion = "Cree que un `u8` llega hasta 256, porque puede valer 256 cosas distintas."
+cuaderno = "Un `u8` tiene 256 valores, pero el 0 es uno de ellos: el último es el 255."
+
+[[malentendido]]
+id = "el-numero-son-cifras"
+concepto = "C02.1"
+descripcion = "Cree que el 8 de `u8` son cifras o bytes, y no bits."
+cuaderno = "El número del tipo son bits: un `u8` tiene 8, que es 1 byte. Un `i32` tiene 32: 4 bytes."
+
+[[malentendido]]
+id = "sin-anotar-no-hay-tipo"
+concepto = "C02.2"
+descripcion = "Cree que una variable sin tipo escrito no tiene tipo, o que vale para guardar de todo."
+cuaderno = "Si no escribes el tipo, el Escribano lo deduce. Desde ahí ya no cambia."
+
+[[malentendido]]
+id = "se-elige-el-mas-pequeno"
+concepto = "C02.2"
+descripcion = "Cree que Rust elige el tipo más pequeño en el que cabe el número."
+cuaderno = "Sin más pistas, un entero es `i32` y un número con decimales, `f64`, por pequeño que sea."
+
+[[malentendido]]
+id = "el-tipo-es-una-etiqueta"
+concepto = "C02.3"
+descripcion = "Cree que el tipo es solo una etiqueta, y que el casillero crece si hace falta."
+cuaderno = "El tipo fija el tamaño del casillero. Si el valor no cabe, el casillero no se agranda."
+
+[[malentendido]]
+id = "el-literal-da-la-vuelta"
+concepto = "C02.3"
+descripcion = "Cree que un número escrito tal cual, si no cabe, da la vuelta como en una cuenta."
+cuaderno = "Un número escrito que no cabe en su tipo no compila: ni da la vuelta ni se recorta."
+
+[[malentendido]]
+id = "se-queda-en-el-tope"
+concepto = "C02.3"
+descripcion = "Cree que una cuenta que se pasa se queda en el valor máximo del tipo."
+cuaderno = "Al pasarse, una cuenta no se queda en el tope: entra en pánico o da la vuelta, según el modo."
+
+[[malentendido]]
+id = "pasarse-siempre-es-panico"
+concepto = "C02.3"
+descripcion = "Cree que una cuenta que no cabe siempre se detiene al ejecutar."
+cuaderno = "Si el Escribano puede hacer la cuenta sin ejecutar nada, el programa ni siquiera compila."
+
+[[malentendido]]
+id = "release-solo-es-mas-rapido"
+concepto = "C02.3"
+descripcion = "Cree que en modo optimizado también hay pánico, y que solo cambia la velocidad."
+cuaderno = "Con `--release` ya no se comprueban las cuentas: la que no cabe da la vuelta sin avisar."
+
+[[malentendido]]
+id = "la-division-da-decimales"
+concepto = "C02.4"
+descripcion = "Cree que `7 / 2` da 3.5."
+cuaderno = "Entre enteros, `/` da un entero: 7 entre 2 son 3, y los decimales se pierden."
+
+[[malentendido]]
+id = "la-division-siempre-es-entera"
+concepto = "C02.4"
+descripcion = "Cree que `/` quita siempre los decimales, también entre números con punto."
+cuaderno = "Entre números con decimales, `/` sí los conserva: `7.0 / 2.0` son 3.5."
+
+[[malentendido]]
+id = "la-division-redondea"
+concepto = "C02.4"
+descripcion = "Cree que la división entre enteros redondea al más cercano."
+cuaderno = "La división entre enteros no redondea, corta: 11 entre 4 son 2, aunque 2.75 esté más cerca del 3."
+
+[[malentendido]]
+id = "el-resto-es-un-porcentaje"
+concepto = "C02.4"
+descripcion = "Cree que `%` calcula un porcentaje o da la parte decimal de la división."
+cuaderno = "`%` da lo que sobra al repartir: `7 % 2` es 1."
+
+[[malentendido]]
+id = "mezclar-enteros-y-decimales"
+concepto = "C02.4"
+descripcion = "Cree que Rust convierte un entero en decimal, o al revés, para poder hacer la cuenta."
+cuaderno = "Rust no mezcla enteros y decimales en una cuenta: hay que convertir uno de los dos, a la vista."
+
+[[malentendido]]
+id = "el-punto-siempre-se-imprime"
+concepto = "C02.4"
+descripcion = "Cree que un `f64` sin decimales se imprime con su `.0`."
+cuaderno = "Con `{}`, un decimal exacto sale sin el punto: `666.0` se imprime como 666."
+
+[[malentendido]]
+id = "true-es-un-uno"
+concepto = "C02.5"
+descripcion = "Cree que `true` y `false` son el 1 y el 0, y que valen donde se pide un número."
+cuaderno = "Un `bool` no es un número: solo vale `true` o `false`, y no se suma ni se cambia por un 1."
+
+[[malentendido]]
+id = "true-va-entre-comillas"
+concepto = "C02.5"
+descripcion = "Cree que `true` y `false` se escriben entre comillas, como un texto."
+cuaderno = "`true` y `false` van sin comillas. Con ellas serían un texto."
+
+[[malentendido]]
+id = "char-y-texto-son-lo-mismo"
+concepto = "C02.6"
+descripcion = "Cree que `'G'` y `\"G\"` son lo mismo, porque se ven iguales al imprimir."
+cuaderno = "`'G'` es una ficha suelta y `\"G\"`, un tramo de cinta con una letra: son tipos distintos."
+
+[[malentendido]]
+id = "varias-letras-en-un-char"
+concepto = "C02.6"
+descripcion = "Cree que entre comillas simples cabe una palabra."
+cuaderno = "Entre comillas simples va un solo carácter. Una palabra va entre comillas dobles."
+
+[[malentendido]]
+id = "la-cifra-es-un-numero"
+concepto = "C02.6"
+descripcion = "Cree que `'7'` es el número 7."
+cuaderno = "`'7'` es un carácter con forma de cifra: para hacer cuentas hace falta el 7 sin comillas."
+
+[[malentendido]]
+id = "la-tupla-empieza-en-uno"
+concepto = "C02.7"
+descripcion = "Cree que la primera pieza de una tupla es la `.1`."
+cuaderno = "Las piezas de una tupla se numeran desde el 0: la primera es la `.0`."
+
+[[malentendido]]
+id = "la-tupla-lleva-corchetes"
+concepto = "C02.7"
+descripcion = "Cree que las piezas de una tupla se piden con corchetes, como en un array."
+cuaderno = "La tupla se abre con un punto, `ficha.0`; los corchetes son del array, `codigo[0]`."
+
+[[malentendido]]
+id = "la-tupla-es-de-un-solo-tipo"
+concepto = "C02.7"
+descripcion = "Cree que todas las piezas de una tupla tienen que ser del mismo tipo."
+cuaderno = "Cada pieza de una tupla puede ser de un tipo distinto. Eso es lo que la separa de un array."
+
+[[malentendido]]
+id = "los-arrays-crecen"
+concepto = "C02.8"
+descripcion = "Cree que a un array se le pueden añadir elementos."
+cuaderno = "Un array nace con un tamaño y se queda con él. Lo que crece es un `Vec`, que llega más adelante."
+
+[[malentendido]]
+id = "el-array-mezcla-tipos"
+concepto = "C02.8"
+descripcion = "Cree que en un array caben valores de tipos distintos."
+cuaderno = "En un array, todo es del mismo tipo. Para juntar tipos distintos está la tupla."
+
+[[malentendido]]
+id = "fuera-del-array-hay-algo"
+concepto = "C02.8"
+descripcion = "Cree que pedir una posición de más da 0, el último valor o lo que haya al lado."
+cuaderno = "Una posición que no existe no da ningún valor: o no compila, o el programa se detiene."
+
+[[malentendido]]
+id = "el-compilador-lo-ve-todo"
+concepto = "C02.8"
+descripcion = "Cree que Rust encuentra todos los errores al compilar."
+cuaderno = "El Escribano solo sabe lo que puede deducir sin ejecutar. Lo demás lo para la inspectora."
+
+[[malentendido]]
+id = "las-posiciones-no-se-miran"
+concepto = "C02.8"
+descripcion = "Cree que el compilador nunca mira qué posición se pide."
+cuaderno = "Si el Escribano puede deducir la posición y no existe, el programa no compila."
+
+[[malentendido]]
+id = "solo-ve-lo-escrito"
+concepto = "C02.8"
+descripcion = "Cree que el Escribano solo ve los números escritos tal cual, y no las cuentas entre ellos."
+cuaderno = "El Escribano también hace cuentas con números fijos: si pone `1 + 2`, sabe que es un 3."
+
+[[malentendido]]
+id = "as-redondea"
+concepto = "C02.9"
+descripcion = "Cree que `as` redondea al entero más cercano."
+cuaderno = "`as` no redondea, corta: `2.9 as u32` es 2."
+
+[[malentendido]]
+id = "as-avisa-si-no-cabe"
+concepto = "C02.9"
+descripcion = "Cree que `as` no compila, entra en pánico o se queda en el tope si el número no cabe."
+cuaderno = "Entre enteros, `as` no avisa: si el número no cabe en el tipo nuevo, da la vuelta."
+
+[[malentendido]]
+id = "el-negativo-se-queda-en-cero"
+concepto = "C02.9"
+descripcion = "Cree que un entero negativo convertido con `as` a un tipo sin signo se queda en 0."
+cuaderno = "Un -1 convertido en `u8` con `as` no se queda en 0: da la vuelta y es 255."
+
+[[malentendido]]
+id = "as-cambia-la-variable"
+concepto = "C02.9"
+descripcion = "Cree que `peso as u32` cambia también lo que guarda `peso`."
+cuaderno = "`as` da un valor nuevo: la variable de la que sale se queda como estaba."
+
+[[malentendido]]
+id = "parse-adivina-el-tipo"
+concepto = "C02.9"
+descripcion = "Cree que `parse` sabe qué tipo se quiere mirando el texto."
+cuaderno = "`parse` sabe hacer muchos tipos: tienes que escribir cuál quieres."
+
+[[malentendido]]
 id = "la-suma-esta-mal"
 concepto = "C04.7"
 descripcion = "Cree que el fallo de un total está siempre en la línea que suma."
@@ -346,7 +562,7 @@ cuaderno = "Si un total no cuadra, mira también qué vueltas da el bucle."
 
 [[malentendido]]
 id = "posiciones-desde-uno"
-concepto = "C04.6"
+concepto = "C02.8"
 descripcion = "Cree que la primera posición de un array es la 1."
 cuaderno = "Las posiciones empiezan en 0: la última es la longitud menos uno."
 

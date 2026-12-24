@@ -213,20 +213,21 @@ impl Minijuego {
             id: self.id.clone(),
             titulo: self.titulo.clone(),
             enunciado: self.enunciado.clone(),
-            tablero: match self.juego.clone() {
+            tablero: match &self.juego {
                 Juego::Furgon { .. } => TableroMinijuego::Furgon,
-                Juego::Reparto { huecos, duenos, .. } => {
-                    TableroMinijuego::Reparto { huecos, duenos }
-                }
+                Juego::Reparto { huecos, duenos, .. } => TableroMinijuego::Reparto {
+                    huecos: *huecos,
+                    duenos: duenos.clone(),
+                },
                 Juego::Puertas {
                     selector,
                     variantes,
                     fichas,
                     ..
                 } => TableroMinijuego::Puertas {
-                    selector,
-                    variantes,
-                    fichas,
+                    selector: selector.clone(),
+                    variantes: variantes.clone(),
+                    fichas: fichas.clone(),
                 },
                 Juego::Guardia {
                     horas,
@@ -234,9 +235,9 @@ impl Minijuego {
                     cubrir,
                     ..
                 } => TableroMinijuego::Guardia {
-                    horas,
-                    duenos,
-                    cubrir,
+                    horas: *horas,
+                    duenos: duenos.clone(),
+                    cubrir: *cubrir,
                 },
             },
             vista: self.ver(&inicio)?,
@@ -264,7 +265,7 @@ impl Minijuego {
                 return Err(format!("{}: ahí no cabe {}", self.id, pieza.nombre));
             }
         }
-        let programa = match &self.juego {
+        let mut programa = match &self.juego {
             Juego::Furgon { cargas } => furgon::programa(cargas),
             Juego::Reparto {
                 huecos,
@@ -451,7 +452,9 @@ impl Programa {
         });
     }
 
-    fn guion(&self) -> Guion {
+    /// El guion del programa. Se lleva las operaciones de las líneas en vez de copiarlas: después solo
+    /// hacen falta el código y la pieza, y la copia de `Op` pesaba 6 KB en el WASM.
+    fn guion(&mut self) -> Guion {
         let mut codigo = String::new();
         for linea in &self.lineas {
             let _ = writeln!(codigo, "{}", linea.codigo);
@@ -464,15 +467,16 @@ impl Programa {
             resultado: ResultadoDeclarado::Compila { salida: None },
             sonda: None,
             simplificado: None,
+            optimizado: false,
             lineas_sin_paso: Vec::new(),
             pasos: self
                 .lineas
-                .iter()
+                .iter_mut()
                 .zip(1..)
                 .filter(|(linea, _)| !linea.ops.is_empty())
                 .map(|(linea, n)| Paso {
                     linea: n,
-                    ops: linea.ops.clone(),
+                    ops: std::mem::take(&mut linea.ops),
                     narracion: String::new(),
                     hipotesis: None,
                     supuesta: None,

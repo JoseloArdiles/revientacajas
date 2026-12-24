@@ -152,6 +152,7 @@ mod pruebas {
             resultado: ResultadoDeclarado::Compila { salida: None },
             sonda: None,
             simplificado: None,
+            optimizado: false,
             lineas_sin_paso: Vec::new(),
             pasos: pasos.collect(),
         })

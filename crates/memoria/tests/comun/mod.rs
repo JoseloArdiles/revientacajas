@@ -99,6 +99,8 @@ struct Caso {
     escena: Option<String>,
     salida: Option<String>,
     sonda: Option<String>,
+    #[serde(default)]
+    optimizado: bool,
     codigo: String,
     pasos: Vec<(u16, Vec<Op>)>,
 }
@@ -150,6 +152,7 @@ impl Caso {
             resultado,
             sonda: self.sonda,
             simplificado: None,
+            optimizado: self.optimizado,
             lineas_sin_paso: Vec::new(),
             pasos: self
                 .pasos
@@ -181,7 +184,10 @@ impl Caso {
 
 /// Compila y ejecuta un guion con el taller: el programa, su sonda y sus ensayos.
 pub fn realidad(rustc: &Rustc, ejecutor: &Ejecutor, guion: &Guion) -> Realidad {
-    let (veredicto, programa) = compilar_y_ejecutar(rustc, ejecutor, &guion.codigo);
+    let (veredicto, mut programa) = compilar_y_ejecutar(rustc, ejecutor, &guion.codigo);
+    if guion.optimizado && programa.is_some() {
+        programa = Some(ejecutar_optimizado(rustc, ejecutor, guion));
+    }
     let sonda =
         guion.sonda.as_ref().map(
             |codigo| match compilar_y_ejecutar(rustc, ejecutor, codigo) {
@@ -204,6 +210,25 @@ pub fn realidad(rustc: &Rustc, ejecutor: &Ejecutor, guion: &Guion) -> Realidad {
     }
 }
 
+/// Lo que hace el programa con `cargo run --release`: sin las comprobaciones de las cuentas, que el
+/// taller lleva siempre puestas.
+fn ejecutar_optimizado(rustc: &Rustc, ejecutor: &Ejecutor, guion: &Guion) -> Ejecucion {
+    let carpeta = Path::new(env!("CARGO_TARGET_TMPDIR"));
+    let fuente = carpeta.join(format!("{}.rs", guion.id));
+    let wasm = fuente.with_extension("wasm");
+    std::fs::write(&fuente, &guion.codigo).expect("carpeta temporal");
+    let salida = std::process::Command::new(&rustc.ruta)
+        .args(["--edition", "2024", "--target", "wasm32-wasip1"])
+        .args(["--crate-name", "golpe", "-C", "opt-level=3", "-o"])
+        .args([&wasm, &fuente])
+        .output()
+        .expect("rustc arranca");
+    let errores = String::from_utf8_lossy(&salida.stderr);
+    assert!(salida.status.success(), "{}: {errores}", guion.id);
+    let bytes = std::fs::read(&wasm).expect("el WASM");
+    ejecutar(ejecutor, &bytes)
+}
+
 fn compilar_y_ejecutar(
     rustc: &Rustc,
     ejecutor: &Ejecutor,
@@ -213,7 +238,12 @@ fn compilar_y_ejecutar(
     if !compilado.compila {
         return (lo_que_dice(&compilado), None);
     }
-    let modulo = ejecutor.cargar(&compilado.wasm).expect("un WASM válido");
+    let ejecucion = ejecutar(ejecutor, &compilado.wasm);
+    (Veredicto::Compila, Some(ejecucion))
+}
+
+fn ejecutar(ejecutor: &Ejecutor, wasm: &[u8]) -> Ejecucion {
+    let modulo = ejecutor.cargar(wasm).expect("un WASM válido");
     let ejecucion = ejecutor.ejecutar_programa(&modulo, "", &[]);
     let fin = match ejecucion.fin {
         FinPrograma::Termina => Fin::Bien,
@@ -224,7 +254,7 @@ fn compilar_y_ejecutar(
         otro => Fin::Mal(format!("{otro:?}")),
     };
     let salida = ejecucion.salida;
-    (Veredicto::Compila, Some(Ejecucion { salida, fin }))
+    Ejecucion { salida, fin }
 }
 
 /// Lo que dice `rustc` 1.100 del programa, compilado por el taller.

@@ -49,6 +49,17 @@
 	>
 		<path d="M0 0 L10 5 L0 10 z" fill="var(--mem-compartido)" />
 	</marker>
+	<!-- De dónde sale la línea de un texto: en su casillero no hay más icono que este. -->
+	<marker
+		id="{prefijo}-ancla"
+		viewBox="0 0 10 10"
+		refX="5"
+		refY="5"
+		markerWidth="6"
+		markerHeight="6"
+	>
+		<circle cx="5" cy="5" r="5" fill="var(--mem-compartido)" />
+	</marker>
 	<marker
 		id="{prefijo}-punta-obra"
 		viewBox="0 0 10 10"

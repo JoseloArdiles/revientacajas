@@ -1,0 +1,54 @@
+# Guion G02-as-recorta: las conversiones con `as` (C02.9). Compila.
+id = "G02-as-recorta"
+titulo = "Convertir con as: ni redondea ni avisa"
+escena = "molde"
+codigo = '''
+fn main() {
+    let peso = 7.8;
+    let gramos = peso as u32;
+    let golpes = 300;
+    let marca = golpes as u8;
+    println!("{gramos} {marca}");
+}
+'''
+resultado = { tipo = "compila", salida = "7 44\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "peso", valor = { decimal = "7.8" } }]
+narracion = "Un número con decimales es un `f64`: 8 bytes."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "peso" },
+    { op = "declarar", variable = "gramos", tipo = "u32", valor = { entero = 7 } },
+]
+narracion = "`as u32` lo pasa a entero. No redondea: corta los decimales y se queda con el 7, aunque 7.8 esté más cerca del 8. `peso` no cambia."
+
+[[paso]]
+linea = 4
+ops = [{ op = "declarar", variable = "golpes", valor = { entero = 300 } }]
+narracion = "Un 300 en un `i32`. Cabe de sobra."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "golpes" },
+    { op = "declarar", variable = "marca", tipo = "u8", valor = { entero = 44 } },
+]
+narracion = "En un `u8` no cabe, y `as` no protesta: el número da la vuelta. 300 menos 256 son 44. Con `as` pasa en los dos modos, sin pánico."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "gramos" },
+    { op = "usar", variable = "marca" },
+    { op = "imprimir", texto = "7 44" },
+]
+narracion = "Usa `as` solo cuando sepas que el valor cabe."

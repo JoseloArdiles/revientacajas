@@ -4,19 +4,16 @@
 //! Los tipos llegan escritos como en el programa (`Vec<(i32, bool)>`), así que aquí se leen como
 //! texto. Los tamaños son los de un equipo de 64 bits, que es lo que dice la lámina.
 
-use serde::{Deserialize, Serialize};
-
 /// Cuánto ocupa un casillero y qué cabe en él. Lo dibuja la escena `molde`.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
-pub struct Molde {
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct Molde {
     pub bytes: u32,
-    /// Lo que marca la báscula en cada extremo, en los enteros: `("0", "255")`.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// El menor y el mayor número que caben, en los enteros: `("0", "255")`.
     pub tope: Option<(String, String)>,
-    /// Los compartimentos, si caben en la lámina (enteros de 1 byte): `"11111010"`.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// Los compartimentos, en los enteros de 1 byte: `"11111010"`.
     pub bits: Option<String>,
+    /// En qué punto de la regla está el valor, de 0 (el menor) a 1000 (el mayor).
+    pub aguja: Option<i32>,
 }
 
 /// Los enteros: nombre, bytes y si tienen signo.
@@ -211,6 +208,7 @@ pub(crate) fn molde(tipo: &str, campos: &[&str], valor: Option<&str>) -> Option<
     Some(Molde {
         bytes,
         tope: tope(tipo),
+        aguja: numero.and_then(|n| aguja(tipo, n)),
         bits: match (entero(tipo), numero) {
             (Some((1, _)), Some(n)) => Some(format!("{:08b}", n as u8)),
             _ => None,
@@ -218,7 +216,20 @@ pub(crate) fn molde(tipo: &str, campos: &[&str], valor: Option<&str>) -> Option<
     })
 }
 
-fn tope(tipo: &str) -> Option<(String, String)> {
+/// Dónde cae un número en la regla de su tipo, de 0 a 1000. En los de 128 bits, no se marca.
+fn aguja(tipo: &str, numero: i64) -> Option<i32> {
+    let (bytes, signo) = entero(tipo).filter(|(bytes, _)| *bytes < 16)?;
+    let bits = bytes * 8;
+    let menor = if signo { -1i128 << (bits - 1) } else { 0 };
+    // De los tipos grandes bastan los 32 bits de arriba: es un dibujo.
+    let cuentan = bits.min(32);
+    let sitio = ((i128::from(numero) - menor) >> (bits - cuentan)) as u64;
+    let ultimo = (1u64 << cuentan) - 1;
+    Some(((sitio * 1000 + ultimo / 2) / ultimo) as i32)
+}
+
+/// El menor y el mayor número que caben en un entero.
+pub(crate) fn tope(tipo: &str) -> Option<(String, String)> {
     let (bytes, signo) = entero(tipo)?;
     let bits = bytes * 8;
     Some(if signo {
@@ -243,6 +254,35 @@ pub(crate) fn cabe(tipo: &str, numero: i64) -> bool {
         }
         (false, _) => (0..1i128 << (bytes * 8)).contains(&numero),
     }
+}
+
+/// El número que queda si no cabe y da la vuelta: `260` en un `u8` es `4`. Es lo que hace el programa
+/// en modo optimizado. `None`: el tipo no es un entero, o es tan grande que no se sabe calcular aquí.
+pub(crate) fn dar_la_vuelta(tipo: &str, numero: i64) -> Option<i64> {
+    let (bytes, _) = entero(tipo)?;
+    if cabe(tipo, numero) {
+        return Some(numero);
+    }
+    // Los números distintos que caben: 256 en un `u8`.
+    let cuantos = 1i64.checked_shl(bytes * 8).filter(|_| bytes < 8)?;
+    let resto = numero.rem_euclid(cuantos);
+    Some(if cabe(tipo, resto) {
+        resto
+    } else {
+        resto - cuantos
+    })
+}
+
+/// Lo que marcan las ruedas de una báscula, con sus ceros: `004`. Solo las de los enteros de 1 byte,
+/// que son tres; con signo, una más.
+pub(crate) fn ruedas(tipo: &str, numero: i64) -> Option<String> {
+    let (_, signo) = entero(tipo).filter(|(bytes, _)| *bytes == 1)?;
+    let signo = match (signo, numero < 0) {
+        (false, _) => "",
+        (true, false) => "+",
+        (true, true) => "-",
+    };
+    Some(format!("{signo}{:03}", numero.unsigned_abs()))
 }
 
 #[cfg(test)]
@@ -357,5 +397,32 @@ mod pruebas {
             assert!(cabe(tipo, si) && !cabe(tipo, no), "{tipo}");
         }
         assert!(cabe("i64", i64::MIN) && cabe("u128", i64::MAX) && cabe("f64", 3));
+        // La aguja va del menor al mayor.
+        let aguja = |tipo, n| molde(tipo, &[], Some(n)).unwrap().aguja;
+        assert_eq!(
+            (aguja("u8", "0"), aguja("u8", "255")),
+            (Some(0), Some(1000))
+        );
+        assert_eq!(aguja("i64", "0"), Some(500));
+        assert_eq!((aguja("bool", "true"), aguja("char", "'G'")), (None, None));
+    }
+
+    /// La vuelta que dan los números es la de verdad: la que hace este compilador con `as`.
+    #[test]
+    fn un_numero_que_no_cabe_da_la_vuelta() {
+        for n in [260, -1, 255, 128, -129, 1000, -70_000] {
+            assert_eq!(dar_la_vuelta("u8", n), Some((n as u8).into()), "u8 {n}");
+            assert_eq!(dar_la_vuelta("i8", n), Some((n as i8).into()), "i8 {n}");
+            assert_eq!(dar_la_vuelta("u32", n), Some((n as u32).into()), "u32 {n}");
+            assert_eq!(dar_la_vuelta("i64", n), Some(n), "i64 {n}");
+        }
+        assert_eq!(
+            (dar_la_vuelta("u64", -1), dar_la_vuelta("f64", 1)),
+            (None, None)
+        );
+        assert_eq!(ruedas("u8", 4).as_deref(), Some("004"));
+        assert_eq!(ruedas("i8", -5).as_deref(), Some("-005"));
+        assert_eq!(ruedas("i8", 5).as_deref(), Some("+005"));
+        assert_eq!(ruedas("i32", 5), None);
     }
 }

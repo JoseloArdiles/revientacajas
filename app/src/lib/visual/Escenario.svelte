@@ -66,7 +66,11 @@
 		const p = n.pieza;
 		switch (p.clase) {
 			case 'casillero':
-				return `${p.nombre}: ${p.tipo}`;
+				return [`${p.nombre}: ${p.tipo}`, ...(p.molde?.renglones ?? [])].join(' · ');
+			case 'casilla':
+				return p.valor ? `Posición ${p.etiqueta}: ${p.valor}` : `La posición ${p.etiqueta} no existe`;
+			case 'bascula':
+				return `La báscula de ${p.variable} marca ${p.ruedas.join('')}`;
 			case 'taquilla':
 				return p.numero === 0
 					? 'Taquilla que no llega a existir'
@@ -78,7 +82,7 @@
 			case 'campo':
 				return `Campo ${p.nombre}`;
 			case 'rotulo':
-				return `Rótulo ${p.texto}`;
+				return `${p.celdas.length > 0 ? 'Tramo de cinta' : 'Rótulo'} ${p.texto}`;
 			default:
 				return undefined;
 		}
@@ -114,7 +118,14 @@
 			{/if}
 			<Pieza nodo={n} {prefijo} />
 			{#if n.marca === 'alumbrada'}
-				<circle class="linterna" cx={n.ancho / 2} cy={n.alto / 2} r={Math.max(n.ancho, n.alto) / 2 + 10} />
+				<rect
+					class="linterna"
+					x="-10"
+					y="-10"
+					width={n.ancho + 20}
+					height={n.alto + 20}
+					rx="22"
+				/>
 			{/if}
 			{#if n.marca === 'culpable'}
 				<g class="culpable" transform="translate({n.ancho - 14} -10)">
@@ -131,6 +142,7 @@
 			data-id={c.id}
 			d={rutaConector(c)}
 			style:d={`path("${rutaConector(c)}")`}
+			marker-start={c.clase === 'rotulo' ? `url(#${prefijo}-ancla)` : undefined}
 			marker-end="url(#{prefijo}-punta-{c.clase})"
 			transition:fade={fundido()}
 		/>

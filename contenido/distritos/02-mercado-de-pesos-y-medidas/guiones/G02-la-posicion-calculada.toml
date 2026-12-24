@@ -1,0 +1,42 @@
+# Guion G02-la-posicion-calculada: el apartado 4 de la lámina L02 (plan maestro 2.7.2), con el índice
+# que solo se sabe al ejecutar. Compila y entra en pánico. Es el programa B de R02.6.
+id = "G02-la-posicion-calculada"
+titulo = "La posición que nadie vio venir"
+escena = "molde"
+simplificado = "el límite exacto depende del compilador"
+codigo = '''
+fn main() {
+    let codigo = [4, 0, 9];
+    let posicion = codigo.len();
+    println!("{}", codigo[posicion]);
+}
+'''
+resultado = { tipo = "compila", salida = "" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Este programa ha pasado la mesa del Escribano: compila, y se ejecuta."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "codigo", valor = { fila = [{ entero = 4 }, { entero = 0 }, { entero = 9 }] } },
+]
+narracion = "El mismo array de antes: posiciones 0, 1 y 2."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "codigo" },
+    { op = "declarar", variable = "posicion", tipo = "usize", valor = { entero = 3 } },
+]
+narracion = "`len()` dice cuántos elementos hay: 3. Es un `usize`, el tipo de las posiciones. El Escribano no hace esta llamada al leer, así que no sabe cuánto vale `posicion`."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "posicion" },
+    { op = "panico", mensaje = "index out of bounds: the len is 3 but the index is 3", variable = "codigo", elemento = 3 },
+]
+narracion = "Al ejecutar, `codigo[3]` no existe. Rust no lee lo que haya al lado: el programa se detiene y llega la inspectora."

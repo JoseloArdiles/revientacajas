@@ -25,10 +25,11 @@ mod valores;
 pub use comprobar::choque;
 
 use crate::escena::{
-    Ambito, Aviso, Bandeja, Cambio, CampoCompuesto, Casillero, ClaseCompuesto, Contenido, Destino,
-    Deuda, ErrorPrestamo, Escena, EstadoCasillero, FormaTaquilla, Id, Linterna, Modo, Percha,
+    Ambito, Aviso, Bandeja, Cambio, CampoCompuesto, Casillero, ClaseCompuesto, ComoAcaba,
+    Contenido, Cuenta, Destino, Deuda, ErrorPrestamo, Escena, EstadoCasillero, FormaTaquilla,
+    Hueco, Id, Linterna, Modo, Percha,
 };
-use crate::guion::{Argumento, Op, Prestamo, TipoPase, Valor};
+use crate::guion::{Argumento, Op, Operador, Prestamo, TipoPase, Valor};
 use crate::tipos;
 use crate::vidas::Uso;
 use comprobar::{Acceso, clase};
@@ -190,6 +191,11 @@ impl Mesa<'_> {
                 *capacidad,
             ),
             Op::Asignar { variable, valor } => self.asignar(variable, valor),
+            Op::Calcular {
+                variable,
+                operador,
+                numero,
+            } => self.calcular(variable, *operador, *numero),
             Op::Mover { de, a, mutable } => self.recibir(&Valor::Mover(de.clone()), a, *mutable),
             Op::Copiar { de, a, mutable } => self.recibir(&Valor::Copiar(de.clone()), a, *mutable),
             Op::Clonar { de, a, mutable } => self.recibir(&Valor::Clonar(de.clone()), a, *mutable),
@@ -287,13 +293,18 @@ impl Mesa<'_> {
                 relacionadas,
                 mensaje,
                 variable,
+                elemento,
             } => {
                 if self.e.modo == Modo::Ejecucion {
                     return Err("`rechazar` en un guion que compila".into());
                 }
-                let culpable = match variable {
-                    Some(v) => self.sitio(v)?.raiz,
-                    None => String::new(),
+                let culpable = match (variable, elemento) {
+                    (Some(v), Some(indice)) => self.abrir_hueco(&self.sitio(v)?, *indice)?,
+                    (Some(v), None) => self.sitio(v)?.raiz,
+                    (None, Some(_)) => {
+                        return Err("`rechazar`: `elemento` necesita la `variable`".into());
+                    }
+                    (None, None) => String::new(),
                 };
                 self.falla(codigo, relacionadas, mensaje.clone(), &culpable, Vec::new());
                 Ok(())
@@ -633,14 +644,26 @@ impl Mesa<'_> {
     fn estrenar(&mut self, nombre: &str, hallado: Hallado, mutable: bool) -> Hecho {
         self.contar_llegada(nombre, &hallado);
         let linea = self.ctx.linea;
-        self.nuevo_casillero(
+        let id = self.nuevo_casillero(
             nombre,
             hallado.tipo,
             mutable,
             Some(hallado.contenido),
             linea,
         )?;
+        self.contar_molde(&id);
         Ok(())
+    }
+
+    /// En la escena `molde`, cuánto ocupa el casillero y qué números caben en él.
+    fn contar_molde(&mut self, casillero: &str) {
+        let molde = self.e.casillero(casillero).and_then(|c| self.e.molde_de(c));
+        let Some(molde) = molde else { return };
+        let bytes = if molde.bytes == 1 { "byte" } else { "bytes" };
+        let tope = molde.tope.map_or_else(String::new, |(menor, mayor)| {
+            format!(" y caben los números del {menor} al {mayor}")
+        });
+        self.cambio("", format!("Ocupa {} {bytes}{tope}.", molde.bytes));
     }
 
     fn recibir(&mut self, valor: &Valor, a: &str, mutable: bool) -> Hecho {
@@ -659,6 +682,10 @@ impl Mesa<'_> {
                 "`{variable}` ({tipo}) es dueño de la taquilla {:02}: {}. En la bandeja solo queda la llave.",
                 self.numero(taquilla),
                 self.describir_taquilla(taquilla)
+            ),
+            Contenido::Rotulo { .. } if self.e.molde => format!(
+                "`{variable}` ({tipo}) mira un tramo de cinta con el texto {}. El casillero solo guarda dónde empieza el tramo y cuánto mide.",
+                self.e.escrito(&hallado.contenido)
             ),
             Contenido::Rotulo { .. } => format!(
                 "`{variable}` ({tipo}) mira un rótulo pintado, {}: no ocupa ninguna taquilla y dura todo el programa.",
@@ -701,10 +728,11 @@ impl Mesa<'_> {
                     "`let {variable};` sin valor necesita `tipo`: el motor no lo puede deducir"
                 ));
             };
-            self.nuevo_casillero(variable, tipo.into(), mutable, None, self.ctx.linea)?;
+            let id = self.nuevo_casillero(variable, tipo.into(), mutable, None, self.ctx.linea)?;
             let frase =
                 format!("`{variable}` ({tipo}) tiene casillero, pero todavía no tiene valor.");
             self.cambio("", frase);
+            self.contar_molde(&id);
             return Ok(());
         };
         let mut hallado = self.evaluar(valor, tipo, variable)?;
@@ -741,6 +769,78 @@ impl Mesa<'_> {
         let tipo = self.sitio(variable)?.tipo;
         let hallado = self.evaluar(valor, Some(&tipo), variable)?;
         self.guardar_en(variable, hallado)
+    }
+
+    /// `cerrojos += 10;`. Al compilar en depuración, `rustc` añade a la cuenta la comprobación de que
+    /// cabe, y si no cabe el programa entra en pánico sin guardarla. Con `--release` no la añade.
+    fn calcular(&mut self, variable: &str, operador: Operador, numero: i64) -> Hecho {
+        let sitio = self.hasta_el_final(self.sitio(variable)?)?;
+        self.con_valor(&sitio);
+        self.acceso(&sitio, Acceso::Fotocopiar);
+        let tipo = sitio.tipo.clone();
+        let antes = match self.e.contenido(&sitio.destino) {
+            // No llegó a tener valor: el error ya está dicho.
+            Some(Contenido::Nada) => return Ok(()),
+            Some(Contenido::Valor { texto }) => texto.parse::<i64>().ok(),
+            _ => None,
+        };
+        let (signo, en_ingles) = match operador {
+            Operador::Suma => ("+", "add"),
+            Operador::Resta => ("-", "subtract"),
+            Operador::Producto => ("*", "multiply"),
+        };
+        let resultado = antes.zip(tipos::tope(&tipo)).and_then(|(antes, tope)| {
+            let resultado = match operador {
+                Operador::Suma => antes.checked_add(numero),
+                Operador::Resta => antes.checked_sub(numero),
+                Operador::Producto => antes.checked_mul(numero),
+            }?;
+            let vuelta = tipos::dar_la_vuelta(&tipo, resultado)?;
+            Some((antes, tope, resultado, vuelta))
+        });
+        let Some((antes, (menor, mayor), resultado, vuelta)) = resultado else {
+            return Err(format!(
+                "`{variable}`: `calcular` solo sabe de enteros, y no de los más grandes"
+            ));
+        };
+        let escrita = format!("{antes} {signo} {numero} = {resultado}");
+        let como = match vuelta == resultado {
+            true => ComoAcaba::Cabe,
+            false if self.e.optimizado => ComoAcaba::DaLaVuelta,
+            false => ComoAcaba::Bloqueada,
+        };
+        let frase = match como {
+            ComoAcaba::Cabe => format!("{escrita}: cabe en un `{tipo}`."),
+            ComoAcaba::Bloqueada => format!(
+                "{escrita} no cabe en un `{tipo}`, que va del {menor} al {mayor}: la cuenta no se guarda y `{variable}` sigue valiendo {antes}."
+            ),
+            ComoAcaba::DaLaVuelta => format!(
+                "{escrita} no cabe en un `{tipo}`, que va del {menor} al {mayor}: en modo optimizado nadie lo comprueba y el número da la vuelta."
+            ),
+        };
+        self.cambio("bascula", frase);
+        if como == ComoAcaba::Bloqueada {
+            if self.e.modo == Modo::Revision {
+                return Err(format!(
+                    "{escrita} no cabe en un `{tipo}`, y ese programa no llega a ejecutarse: si lo para el Escribano, usa `rechazar`"
+                ));
+            }
+            let mensaje = format!("attempt to {en_ingles} with overflow");
+            self.panico(&mensaje, Some(variable), None, None)?;
+        } else {
+            let texto = vuelta.to_string();
+            self.guardar_en(
+                &sitio.escrito,
+                Hallado {
+                    contenido: Contenido::Valor { texto },
+                    tipo,
+                    contado: false,
+                },
+            )?;
+        }
+        let cuenta = Cuenta { escrita, como };
+        self.e.bascula = self.e.en_la_bascula(variable, Some(cuenta));
+        Ok(())
     }
 
     /// Guarda un valor en un sitio que ya existe. Lo que hubiera se vacía **después** de llegar lo
@@ -897,7 +997,8 @@ impl Mesa<'_> {
             Some(Contenido::Nada) | None => format!("Se lee `{variable}`."),
             Some(otro) => format!("Se lee `{variable}`: vale {}.", self.e.escrito(otro)),
         };
-        self.cambio(&sitio.raiz, frase);
+        let pieza = self.casilla(&sitio.destino).unwrap_or(sitio.raiz);
+        self.cambio(&pieza, frase);
         Ok(())
     }
 
@@ -1347,6 +1448,11 @@ impl Mesa<'_> {
         let mut sobre = None;
         if let Some(variable) = variable {
             let sitio = self.hasta_el_final(self.sitio(variable)?)?;
+            if let Some(indice) = elemento
+                && self.piezas_a_la_vista(&sitio).is_some()
+            {
+                self.abrir_hueco(&sitio, indice)?;
+            }
             let taquilla = match self.e.contenido(&sitio.destino) {
                 Some(Contenido::Llave { taquilla, .. }) => Some(taquilla.clone()),
                 _ => None,
@@ -1379,6 +1485,62 @@ impl Mesa<'_> {
             sobre,
         });
         Ok(())
+    }
+
+    /// En la escena `molde`, cuántas piezas tiene el *array* o la tupla de ese casillero, si se ven
+    /// una a una.
+    fn piezas_a_la_vista(&self, sitio: &Sitio) -> Option<usize> {
+        match (self.e.contenido(&sitio.destino), &sitio.destino) {
+            (Some(Contenido::Compuesto { clase, campos, .. }), Destino::Casillero { .. })
+                if self.e.molde
+                    && matches!(clase, ClaseCompuesto::Fila | ClaseCompuesto::Tupla) =>
+            {
+                Some(campos.len())
+            }
+            _ => None,
+        }
+    }
+
+    /// La casilla en la que está `codigo[0]` o `placa.0`, si en la escena se dibuja aparte.
+    fn casilla(&self, sitio: &Destino) -> Option<Id> {
+        let Destino::Campo { casillero, campo } = sitio else {
+            return None;
+        };
+        let Contenido::Compuesto { clase, campos, .. } = &self.e.casillero(casillero)?.contenido
+        else {
+            return None;
+        };
+        let en_fila = matches!(clase, ClaseCompuesto::Fila | ClaseCompuesto::Tupla);
+        let pieza = campos.iter().find(|c| c.nombre == *campo);
+        pieza
+            .filter(|_| self.e.molde && en_fila)
+            .map(|c| c.id.clone())
+    }
+
+    /// Se ha pedido una posición que no existe: la escena dibuja el hueco. Devuelve la pieza que lo
+    /// señala.
+    fn abrir_hueco(&mut self, sitio: &Sitio, indice: usize) -> Hecho<Id> {
+        let variable = &sitio.escrito;
+        let Some(piezas) = self.piezas_a_la_vista(sitio) else {
+            return Err(format!(
+                "`{variable}`: `elemento` es para un *array* o una tupla en la escena `molde`"
+            ));
+        };
+        if indice < piezas {
+            return Err(format!("`{variable}` sí tiene la posición {indice}"));
+        }
+        let ultima = piezas.saturating_sub(1);
+        self.cambio(
+            "hueco",
+            format!(
+                "Se pide la posición {indice} de `{variable}`, que no existe: tiene {piezas}, de la 0 a la {ultima}."
+            ),
+        );
+        self.e.hueco = Some(Hueco {
+            casillero: sitio.raiz.clone(),
+            indice,
+        });
+        Ok("hueco".into())
     }
 }
 

@@ -1,0 +1,53 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.11"
+tipo = "hueco"
+titulo = "La inicial de Gata"
+nivel = "N1"
+conceptos = ["C02.6"]
+estado = "borrador"
+enunciado = "El recibo solo lleva la inicial. Elige lo que cabe en un `char`:"
+codigo = '''
+fn main() {
+    let inicial: char = @@letra@@;
+    println!("Inicial: {inicial}");
+}
+'''
+libro = "3.2"
+explicacion = """
+Un `char` es una ficha suelta: un solo [[caracter|carácter]], entre comillas simples. Con comillas dobles sería
+un texto, un tramo de cinta, aunque tuviera una sola letra.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Un `char` es una ficha suelta o un tramo de cinta? ¿Qué comillas lleva?" },
+    { herramienta = "rayos_x", texto = "Las tres fichas se distinguen en dos cosas: las comillas y cuántas letras hay entre ellas.", lineas = [2] },
+    { herramienta = "chuleta", texto = "El estante B se guarda así: `let estante: char = 'B';`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Inicial: G
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["\"G\"", "'G'", "'Gata'"]
+
+[[hueco.huecos]]
+id = "letra"
+ancho = 6
+aceptadas = [{ texto = "'G'" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "\"G\""
+malentendido = "char-y-texto-son-lo-mismo"
+feedback = "En la pantalla se verían igual. Pero las comillas dobles hacen un texto, y un texto de una letra sigue siendo un texto: no cabe en un `char`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 2 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "'Gata'"
+malentendido = "varias-letras-en-un-char"
+feedback = "Las comillas son las buenas. Lo que sobra son letras: en un `char` va una, y ni una más."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 2 }]

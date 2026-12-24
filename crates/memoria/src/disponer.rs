@@ -17,6 +17,10 @@
 //!   casillero del dueño. Cada uno con su conector (una curva de Bézier) hasta lo que abre o mira.
 //! - **Tablero.** Las rampas, la cinta, el organigrama... van encima de todo, en filas de tarjetas.
 //! - **Rótulos.** Los literales de texto, debajo de todo, solo si los hay.
+//! - **Moldes.** En la escena `molde`, cada casillero lleva su pie: cuántos bytes ocupa y la regla de
+//!   su tipo con la aguja en su valor. Los *arrays* y las tuplas van en fila, pieza a pieza; los
+//!   textos, en un tramo de cinta letra a letra. Las zonas van una encima de otra a cualquier ancho, y
+//!   sin taquillas no hay consigna. Debajo, la báscula del número con el que se hacen cuentas.
 //!
 //! Cada pieza conserva su `id`: si la llave pasa de `botin` a `maleta`, cambian sus coordenadas
 //! pero no su `id`, y la piel la desliza de un sitio a otro.
@@ -24,8 +28,9 @@
 use serde::{Deserialize, Serialize};
 
 use crate::escena::{
-    Aviso, Casillero, ClaseCompuesto, ClaseTablero, ClaseTarjeta, Contenido, Destino, Escena,
-    EstadoCasillero, EstadoTaquilla, EstadoTarjeta, FormaTaquilla, Id, Pase, Tablero,
+    Aviso, Bascula, Casillero, ClaseCompuesto, ClaseTablero, ClaseTarjeta, ComoAcaba, Contenido,
+    Destino, Escena, EstadoCasillero, EstadoTaquilla, EstadoTarjeta, FormaTaquilla, Id, Pase,
+    Tablero,
 };
 use crate::guion::TipoPase;
 use crate::tipos::{self, Molde};
@@ -55,8 +60,23 @@ const TAQUILLAS_POR_FILA: usize = 3;
 /// Una fila de un formulario, dentro de su casillero.
 const ALTO_CAMPO: i32 = 26;
 const ICONO_CAMPO: i32 = 20;
-/// Las básculas y los compartimentos de la escena `molde`.
-const ALTO_MOLDE: i32 = 36;
+/// El pie de un casillero en la escena `molde`: cada renglón y la fila de los bytes y la regla.
+const RENGLON_MOLDE: i32 = 16;
+const FILA_MOLDE: i32 = 26;
+/// Un byte del pie. Todos se dibujan iguales: 4 bytes ocupan cuatro veces más que 1.
+const ANCHO_BYTE: i32 = 30;
+const MAXIMO_DE_BYTES: u32 = 8;
+/// Con menos, una regla no se lee.
+const REGLA_MINIMA: i32 = 60;
+/// Una pieza de un *array* o de una tupla: su número encima y su valor debajo.
+const ALTO_CASILLA: i32 = 48;
+const CASILLA_MINIMA: i32 = 52;
+const HUECO_CASILLA: i32 = 6;
+/// Lo que se aparta del borde la bajada a la cinta, para no pisar los valores de otros casilleros.
+const BAJADA_A_LA_CINTA: i32 = 72;
+/// Cada rueda de la báscula.
+const ANCHO_RUEDA: i32 = 26;
+const ALTO_RUEDA: i32 = 40;
 /// De un estante con mucho sitio libre solo se dibujan unos cuantos huecos.
 const MAXIMO_DE_HUECOS_LIBRES: usize = 8;
 /// Lo que ocupa una letra de código a 16 y a 13 píxeles, redondeado hacia arriba.
@@ -133,7 +153,15 @@ pub enum Pieza {
         /// Un formulario, una tupla, un selector...
         compuesto: Option<ClaseCompuesto>,
         /// Cuánto ocupa y hasta dónde llega: solo en la escena `molde`.
-        molde: Option<Molde>,
+        molde: Option<PieDeMolde>,
+    },
+    /// Una pieza de un *array* (`[0]`) o de una tupla (`.0`), en la escena `molde`.
+    Casilla {
+        etiqueta: String,
+        /// En una tupla, cada una tiene el suyo.
+        tipo: Option<String>,
+        /// `None`: es la posición que no existe.
+        valor: Option<String>,
     },
     /// Una fila de un formulario.
     Campo {
@@ -173,6 +201,19 @@ pub enum Pieza {
     /// Un literal de texto.
     Rotulo {
         texto: String,
+        /// En la escena `molde`, sus letras: es un tramo de cinta.
+        celdas: Vec<Celda>,
+    },
+    /// La báscula del número con el que se hacen cuentas.
+    Bascula {
+        variable: String,
+        tipo: String,
+        /// Lo que marca cada rueda.
+        ruedas: Vec<String>,
+        /// Qué pasa con la cuenta, si la hay en este paso.
+        como: Option<ComoAcaba>,
+        /// La cuenta y lo que hace con ella la báscula.
+        renglones: Vec<String>,
     },
     /// Una pieza de un tablero, un aviso o la linterna. El texto ya viene partido en renglones.
     Tarjeta {
@@ -181,6 +222,30 @@ pub enum Pieza {
         titulo: Vec<String>,
         detalle: Vec<String>,
     },
+}
+
+/// Cuánto ocupa un casillero y qué números caben en él. Las coordenadas son las del casillero.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub struct PieDeMolde {
+    pub y: i32,
+    /// `1 byte · 0..=255`, en uno o dos renglones.
+    pub renglones: Vec<String>,
+    /// Cada byte, con sus 8 compartimentos. Vacío si no caben en el dibujo.
+    pub bytes: Vec<Celda>,
+    /// Lo que hay en cada compartimento, en los enteros de 1 byte: `11111010`.
+    pub bits: Option<String>,
+    /// La regla del tipo, con la aguja donde cae el valor.
+    pub regla: Option<Regla>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub struct Regla {
+    pub x: i32,
+    pub ancho: i32,
+    /// Desde el principio de la regla. `None`: todavía no hay valor.
+    pub aguja: Option<i32>,
 }
 
 /// En qué se mide lo que hay en una taquilla.
@@ -268,14 +333,17 @@ impl Caja {
 /// pasos: así nada salta de sitio al girar la manivela.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct Reserva {
-    /// Con las básculas de la escena `molde`.
+    /// Es la escena `molde`: las zonas, una encima de otra.
     pub molde: bool,
+    /// `true`: ningún paso tiene taquillas. En la escena `molde`, entonces no hay consigna.
+    pub sin_consigna: bool,
     /// `true`: ningún paso tiene memoria que enseñar (una lámina que es solo un tablero).
     pub sin_memoria: bool,
     pub alto_franja: i32,
     pub alto_tablero: i32,
     pub alto_mostrador: i32,
     pub alto_consigna: i32,
+    pub alto_bascula: i32,
 }
 
 impl Reserva {
@@ -283,11 +351,13 @@ impl Reserva {
     pub fn juntar(self, otra: Reserva) -> Reserva {
         Reserva {
             molde: self.molde || otra.molde,
+            sin_consigna: self.sin_consigna && otra.sin_consigna,
             sin_memoria: self.sin_memoria && otra.sin_memoria,
             alto_franja: self.alto_franja.max(otra.alto_franja),
             alto_tablero: self.alto_tablero.max(otra.alto_tablero),
             alto_mostrador: self.alto_mostrador.max(otra.alto_mostrador),
             alto_consigna: self.alto_consigna.max(otra.alto_consigna),
+            alto_bascula: self.alto_bascula.max(otra.alto_bascula),
         }
     }
 }
@@ -300,10 +370,11 @@ pub fn disponer(escena: &Escena, ancho: i32) -> Disposicion {
 /// Como [`disponer`], con el sitio reservado para cada zona. Devuelve también el que usa esta escena.
 pub fn disponer_con(escena: &Escena, ancho: i32, reserva: Reserva) -> (Disposicion, Reserva) {
     let ancho = ancho.max(240);
-    let lado_a_lado = ancho >= ANCHO_MINIMO_LADO_A_LADO;
+    let lado_a_lado = ancho >= ANCHO_MINIMO_LADO_A_LADO && !reserva.molde;
     let util = ancho - 2 * MARGEN;
     let mut usa = Reserva {
         molde: reserva.molde,
+        sin_consigna: escena.taquillas.is_empty() && escena.supuesta.is_none(),
         sin_memoria: escena.bandejas.is_empty() && escena.taquillas.is_empty(),
         ..Reserva::default()
     };
@@ -338,6 +409,17 @@ pub fn disponer_con(escena: &Escena, ancho: i32, reserva: Reserva) -> (Disposici
     let mut fondo = y - HUECO;
     if !(reserva.sin_memoria && usa.sin_memoria && escena.tablero.is_some()) {
         fondo = plano.colocar_memoria(y, util, reserva, &mut usa);
+    }
+    if let Some(bascula) = &escena.bascula {
+        let zona = Caja {
+            alto: reserva.alto_bascula,
+            ..entera(fondo + HUECO)
+        };
+        usa.alto_bascula = plano.colocar_bascula(bascula, zona);
+    }
+    let bascula = usa.alto_bascula.max(reserva.alto_bascula);
+    if bascula > 0 {
+        fondo += HUECO + bascula;
     }
 
     // 3. Los rótulos, debajo.
@@ -557,6 +639,21 @@ impl Plano<'_> {
         };
         usa.alto_mostrador = self.colocar_mostrador(mostrador) - y;
         let fondo_mostrador = y + usa.alto_mostrador.max(reserva.alto_mostrador);
+        let zona_mostrador = |alto| {
+            nodo(
+                "zona-mostrador",
+                Caja { alto, ..mostrador },
+                Pieza::Zona {
+                    titulo: "Mostrador (pila)".into(),
+                    vacia: self.escena.bandejas.is_empty(),
+                },
+            )
+        };
+        if self.molde && reserva.sin_consigna && usa.sin_consigna {
+            let zona = zona_mostrador(fondo_mostrador - y);
+            self.nodos.insert(sitio, zona);
+            return fondo_mostrador;
+        }
         // La consigna, a la derecha o debajo.
         let consigna = Caja {
             x: x_consigna,
@@ -578,17 +675,7 @@ impl Plano<'_> {
             (fondo_mostrador - y, usa.alto_consigna)
         };
         let zonas = [
-            nodo(
-                "zona-mostrador",
-                Caja {
-                    alto: alto_mostrador,
-                    ..mostrador
-                },
-                Pieza::Zona {
-                    titulo: "Mostrador (pila)".into(),
-                    vacia: self.escena.bandejas.is_empty(),
-                },
-            ),
+            zona_mostrador(alto_mostrador),
             nodo(
                 "zona-consigna",
                 Caja {
@@ -685,7 +772,14 @@ impl Plano<'_> {
         // El valor va a la derecha del nombre: tiene lo que quede de ancho.
         let sobra = caja.ancho / LETRA_GRANDE - c.nombre.chars().count() as i32 - 3;
         let mut valor = self.en_un_renglon(&c.contenido, sobra);
-        if let (None, Contenido::Compuesto { titulo, campos, .. }) = (&valor, &c.contenido) {
+        let en_fila = Caja {
+            y: caja.y + alto,
+            ..caja
+        };
+        if let Some(de_las_casillas) = self.colocar_casillas(c, en_fila) {
+            alto += de_las_casillas;
+            valor = None;
+        } else if let (None, Contenido::Compuesto { titulo, campos, .. }) = (&valor, &c.contenido) {
             let zona = Caja {
                 y: caja.y + alto,
                 ..caja
@@ -695,25 +789,11 @@ impl Plano<'_> {
         } else if valor.is_none() {
             self.enchufar(&c.contenido, caja.icono(ICONO, 8, ALTO_CASILLERO));
         }
-        let mut molde = None;
-        if self.molde {
-            let campos: Vec<&str> = match &c.contenido {
-                Contenido::Compuesto {
-                    clase: ClaseCompuesto::Formulario,
-                    campos,
-                    ..
-                } => campos.iter().map(|c| c.tipo.as_str()).collect(),
-                _ => Vec::new(),
-            };
-            let texto = match &c.contenido {
-                Contenido::Valor { texto } => Some(texto.as_str()),
-                _ => None,
-            };
-            molde = tipos::molde(&c.tipo, &campos, texto);
-            if molde.is_some() {
-                alto += ALTO_MOLDE;
-            }
-        }
+        let molde = self.escena.molde_de(c).map(|molde| {
+            let (pie, mide) = pie_de_molde(molde, alto, caja.ancho);
+            alto += mide;
+            pie
+        });
         let pieza = Pieza::Casillero {
             nombre: c.nombre.clone(),
             tipo: c.tipo.clone(),
@@ -726,6 +806,124 @@ impl Plano<'_> {
         };
         self.nodos
             .insert(sitio, nodo(&c.id, Caja { alto, ..caja }, pieza));
+        alto
+    }
+
+    /// Un *array* o una tupla de valores sueltos, en la escena `molde`: una casilla por pieza y, si se
+    /// ha pedido una posición que no existe, su hueco. Devuelve lo que ocupan, o `None` si no es eso.
+    fn colocar_casillas(&mut self, c: &Casillero, zona: Caja) -> Option<i32> {
+        let Contenido::Compuesto { clase, campos, .. } = &c.contenido else {
+            return None;
+        };
+        let es_fila = *clase == ClaseCompuesto::Fila;
+        let sueltos = campos
+            .iter()
+            .all(|c| matches!(c.contenido, Contenido::Valor { .. }));
+        if !(self.molde && sueltos && (es_fila || *clase == ClaseCompuesto::Tupla)) {
+            return None;
+        }
+        let etiqueta = |numero: &str| match es_fila {
+            true => format!("[{numero}]"),
+            false => format!(".{numero}"),
+        };
+        let largo = |texto: &str| texto.chars().count() as i32;
+        let mut casillas: Vec<(&str, i32, Pieza)> = Vec::new();
+        for c in campos {
+            let valor = self.escena.escrito(&c.contenido);
+            let etiqueta = etiqueta(&c.nombre);
+            // En un *array* todas son del mismo tipo: lo dice el casillero.
+            let tipo = (!es_fila).then(|| c.tipo.clone());
+            let arriba = largo(&etiqueta) + tipo.as_deref().map_or(0, |t| largo(t) + 1);
+            let ancho = (arriba * LETRA)
+                .max(largo(&valor) * LETRA_GRANDE)
+                .max(CASILLA_MINIMA - 16);
+            let pieza = Pieza::Casilla {
+                etiqueta,
+                tipo,
+                valor: Some(valor),
+            };
+            casillas.push((&c.id, ancho + 16, pieza));
+        }
+        if es_fila {
+            let ancho = casillas.iter().map(|(_, ancho, _)| *ancho).max();
+            casillas.iter_mut().for_each(|c| c.1 = ancho.unwrap_or(0));
+        }
+        let hueco = self.escena.hueco.as_ref().filter(|h| h.casillero == c.id);
+        if let Some(hueco) = hueco {
+            let pieza = Pieza::Casilla {
+                etiqueta: etiqueta(&hueco.indice.to_string()),
+                tipo: None,
+                valor: None,
+            };
+            casillas.push(("hueco", 9 * LETRA + 16, pieza));
+        }
+        let (izquierda, derecha) = (zona.x + RELLENO_BANDEJA, zona.x + zona.ancho - 8);
+        let (mut x, mut y) = (izquierda, zona.y + 8);
+        for (id, ancho, pieza) in casillas {
+            // Entre la última pieza y una posición lejana hay más sitio: por medio faltan otras.
+            let salta = hueco.is_some_and(|h| id == "hueco" && h.indice > campos.len());
+            if salta {
+                x += 4 * HUECO_CASILLA;
+            }
+            if x > izquierda && x + ancho > derecha {
+                x = izquierda;
+                y += ALTO_CASILLA + HUECO_CASILLA;
+            }
+            let caja = Caja {
+                x,
+                y,
+                ancho: ancho.min(derecha - izquierda),
+                alto: ALTO_CASILLA,
+            };
+            self.nodos.push(nodo(id, caja, pieza));
+            x += ancho + HUECO_CASILLA;
+        }
+        Some(y + ALTO_CASILLA + 8 - zona.y)
+    }
+
+    /// La báscula: sus ruedas a la izquierda y la cuenta a la derecha. Devuelve su alto.
+    fn colocar_bascula(&mut self, bascula: &Bascula, zona: Caja) -> i32 {
+        let ruedas: Vec<String> = bascula.marca.chars().map(String::from).collect();
+        let tipo = self
+            .escena
+            .casillero(&bascula.casillero)
+            .map_or_else(String::new, |c| c.tipo.clone());
+        let (menor, mayor) = tipos::tope(&tipo).unwrap_or_default();
+        let ancho = zona.ancho - ruedas.len() as i32 * ANCHO_RUEDA - 3 * RELLENO_BANDEJA;
+        let letras = ancho / LETRA;
+        let mut renglones = Vec::new();
+        let como = bascula.cuenta.as_ref().map(|c| c.como);
+        if let Some(cuenta) = &bascula.cuenta {
+            renglones = envolver(&cuenta.escrita, letras);
+        }
+        let marca = bascula.marca.trim_start_matches(['+', '0']);
+        renglones.extend(envolver(
+            &match como {
+                None => format!("Marca del {menor} al {mayor}."),
+                Some(ComoAcaba::Cabe) => format!("Cabe: llega hasta {mayor}."),
+                Some(ComoAcaba::Bloqueada) => {
+                    format!("Se bloquea: va del {menor} al {mayor}.")
+                }
+                Some(ComoAcaba::DaLaVuelta) => format!(
+                    "Da la vuelta y marca {}.",
+                    if marca.is_empty() { "0" } else { marca }
+                ),
+            },
+            letras,
+        ));
+        let dentro = ALTO_RUEDA.max(18 * renglones.len() as i32);
+        let alto = (TITULO_ZONA + dentro + RELLENO_BANDEJA).max(zona.alto);
+        self.nodos.push(nodo(
+            "bascula",
+            Caja { alto, ..zona },
+            Pieza::Bascula {
+                variable: bascula.variable.clone(),
+                tipo,
+                ruedas,
+                como,
+                renglones,
+            },
+        ));
         alto
     }
 
@@ -955,15 +1153,52 @@ impl Plano<'_> {
     /// Coloca los literales. Devuelve la `y` donde acaban.
     fn colocar_rotulos(&mut self, zona: Caja) -> i32 {
         let sitio = self.nodos.len();
-        let (mut x, mut y) = (zona.x + RELLENO_BANDEJA, zona.y + TITULO_ZONA);
+        let izquierda = zona.x + RELLENO_BANDEJA;
         let derecha = zona.x + zona.ancho - RELLENO_BANDEJA;
+        // Los tramos de cinta se cuelgan desde la derecha, cada uno a la izquierda del anterior: así
+        // su línea baja recta desde el casillero, sin pasar por encima de los nombres ni del título.
+        let (mut x, mut y) = (
+            if self.molde { derecha } else { izquierda },
+            zona.y + TITULO_ZONA,
+        );
         for r in &self.escena.rotulos {
-            let maximo = derecha - zona.x - RELLENO_BANDEJA;
-            let texto = recortar(&r.texto, (maximo - 16) / LETRA);
-            let ancho = (texto.chars().count() as i32 * LETRA + 16).max(CELDA_ESTANTE);
-            if x > zona.x + RELLENO_BANDEJA && x + ancho > derecha {
-                x = zona.x + RELLENO_BANDEJA;
+            let maximo = derecha - izquierda;
+            let por_letra = if self.molde { CELDA } else { LETRA };
+            let texto = recortar(&r.texto, (maximo - 16) / por_letra);
+            let mut ancho = 8;
+            let mut celdas = Vec::new();
+            for letra in texto.chars() {
+                // En la cinta, cada letra ocupa sus bytes: la `ñ`, dos.
+                let bytes = if self.molde {
+                    letra.len_utf8() as i32
+                } else {
+                    1
+                };
+                if self.molde {
+                    celdas.push(Celda {
+                        x: ancho,
+                        y: 0,
+                        ancho: CELDA * bytes,
+                        texto: letra.into(),
+                    });
+                }
+                ancho += por_letra * bytes;
+            }
+            let ancho = (ancho + 8).max(if self.molde { 0 } else { CELDA_ESTANTE });
+            let empieza = if self.molde { derecha } else { izquierda };
+            let cabe = match self.molde {
+                true => x - ancho >= izquierda,
+                false => x + ancho <= derecha,
+            };
+            if x != empieza && !cabe {
+                x = empieza;
                 y += ALTO_CAMPO + HUECO;
+            }
+            if self.molde {
+                if x == derecha {
+                    x -= (BAJADA_A_LA_CINTA - ancho / 2).max(0);
+                }
+                x -= ancho;
             }
             let caja = Caja {
                 x,
@@ -971,11 +1206,16 @@ impl Plano<'_> {
                 ancho,
                 alto: ALTO_CAMPO,
             };
-            self.nodos.push(nodo(&r.id, caja, Pieza::Rotulo { texto }));
-            x += ancho + HUECO;
+            let pieza = Pieza::Rotulo { texto, celdas };
+            self.nodos.push(nodo(&r.id, caja, pieza));
+            x += if self.molde { -HUECO } else { ancho + HUECO };
         }
         let fondo = y + ALTO_CAMPO + HUECO;
-        let titulo = "Rótulos (literales, duran todo el programa)";
+        let titulo = if self.molde {
+            "Textos en cinta"
+        } else {
+            "Rótulos (literales, duran todo el programa)"
+        };
         self.nodos.insert(
             sitio,
             nodo(
@@ -1035,8 +1275,11 @@ impl Plano<'_> {
                     if let Some(caja) = self.caja_de(rotulo) {
                         let id = format!("k-{rotulo}-{}", self.conectores.len());
                         let clase = ClaseConector::Rotulo;
-                        self.conectores
-                            .push(por_debajo(id, clase, icono, caja, -36));
+                        self.conectores.push(if self.molde {
+                            bajada_a_la_cinta(id, icono, caja)
+                        } else {
+                            por_debajo(id, clase, icono, caja, -36)
+                        });
                     }
                 }
                 _ => {}
@@ -1209,7 +1452,10 @@ impl Plano<'_> {
     /// Halo en lo que cambió, marcas del error y la linterna.
     fn marcar(&mut self) {
         let escena = self.escena;
+        let hueco = "hueco".to_string();
         let alumbrado = escena.linterna.as_ref().and_then(|l| match &l.sobre {
+            // Lo que alumbra es lo que no está.
+            Some(_) if escena.hueco.is_some() => Some(&hueco),
             Some(
                 Destino::Casillero { casillero: id }
                 | Destino::Campo { casillero: id, .. }
@@ -1243,6 +1489,64 @@ struct Medida {
     celdas: Vec<Celda>,
     ocultos: usize,
     enchufes: Vec<Enchufe>,
+}
+
+/// El pie de un casillero de la escena `molde`, que empieza en `y`. Devuelve también lo que mide.
+fn pie_de_molde(molde: Molde, y: i32, ancho: i32) -> (PieDeMolde, i32) {
+    let bytes = if molde.bytes == 1 { "byte" } else { "bytes" };
+    let ocupa = format!("{} {bytes}", molde.bytes);
+    let letras = (ancho - 24) / 7;
+    let renglones = match &molde.tope {
+        None => vec![ocupa],
+        Some((menor, mayor)) => {
+            let regla = format!("{menor}..={mayor}");
+            let junto = format!("{ocupa} · {regla}");
+            if junto.chars().count() as i32 <= letras {
+                vec![junto]
+            } else {
+                vec![ocupa, recortar(&regla, letras)]
+            }
+        }
+    };
+    let arriba = 6 + RENGLON_MOLDE * renglones.len() as i32;
+    let mut celdas = Vec::new();
+    let mut x = 12;
+    let caben =
+        molde.bytes <= MAXIMO_DE_BYTES && molde.bytes as i32 * (ANCHO_BYTE + 2) <= ancho - 24;
+    if caben {
+        for _ in 0..molde.bytes {
+            celdas.push(Celda {
+                x,
+                y: y + arriba,
+                ancho: ANCHO_BYTE,
+                texto: String::new(),
+            });
+            x += ANCHO_BYTE + 2;
+        }
+    }
+    if molde.bits.is_some() {
+        x += 8 * LETRA + 6;
+    }
+    x += 12;
+    let regla = Regla {
+        x,
+        ancho: ancho - x - 14,
+        aguja: molde.aguja.map(|a| a * (ancho - x - 14) / 1000),
+    };
+    let regla = (molde.tope.is_some() && regla.ancho >= REGLA_MINIMA).then_some(regla);
+    let fila = if celdas.is_empty() && regla.is_none() {
+        4
+    } else {
+        FILA_MOLDE
+    };
+    let pie = PieDeMolde {
+        y,
+        renglones,
+        bytes: celdas,
+        bits: molde.bits,
+        regla,
+    };
+    (pie, arriba + fila)
 }
 
 fn pieza_pase(p: &Pase) -> Pieza {
@@ -1349,6 +1653,28 @@ fn por_debajo(
             x: hasta.x,
             y: hasta.y + caida,
         },
+        hasta,
+    }
+}
+
+/// La línea del casillero de un `&str` a su tramo de cinta: baja recta, salvo que el tramo empiece
+/// tan a la izquierda que fuera a pisar los nombres.
+fn bajada_a_la_cinta(id: String, icono: Caja, cinta: Caja) -> Conector {
+    let desde = Punto {
+        x: (cinta.x + cinta.ancho / 2).max(icono.x / 2),
+        y: icono.y + icono.alto / 2,
+    };
+    let hasta = Punto {
+        x: desde.x.min(cinta.x + cinta.ancho - CELDA),
+        y: cinta.y,
+    };
+    let medio = (desde.y + hasta.y) / 2;
+    Conector {
+        id,
+        clase: ClaseConector::Rotulo,
+        desde,
+        control1: Punto { y: medio, ..desde },
+        control2: Punto { y: medio, ..hasta },
         hasta,
     }
 }

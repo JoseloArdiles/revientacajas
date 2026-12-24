@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::aplicar::{Contexto, Fallo, aplicar, suponer};
 use crate::escena::{Clase, ErrorPrestamo, Escena, Id, Modo, Tablero};
-use crate::guion::{Guion, Paso, ResultadoDeclarado, TipoPase};
+use crate::guion::{Guion, Op, Paso, ResultadoDeclarado, TipoPase};
 use crate::vidas::{self, Vidas};
 
 /// Un guion ya resuelto: cada paso con su escena.
@@ -82,6 +82,7 @@ pub fn resolver(guion: &Guion) -> Result<Resuelto, ErrorGuion> {
         ResultadoDeclarado::NoCompila { .. } => Modo::Revision,
     };
     let mut escena = Escena::nueva(modo);
+    escena.optimizado = guion.optimizado;
     match Clase::de(&guion.escena) {
         Some(Clase::Tablero(clase)) => {
             escena.tablero = Some(Tablero {
@@ -89,7 +90,7 @@ pub fn resolver(guion: &Guion) -> Result<Resuelto, ErrorGuion> {
                 tarjetas: Vec::new(),
             });
         }
-        Some(_) => {}
+        Some(clase) => escena.molde = clase == Clase::Molde,
         None => {
             return Err(ErrorGuion {
                 paso: None,
@@ -104,6 +105,12 @@ pub fn resolver(guion: &Guion) -> Result<Resuelto, ErrorGuion> {
     let vidas = vidas::calcular(primera.escena.apuntes);
 
     let mut segunda = Pasada::nueva(escena, Some(&vidas));
+    segunda.pesada = guion.pasos.iter().flat_map(|p| &p.ops).find_map(|op| {
+        let Op::Calcular { variable, .. } = op else {
+            return None;
+        };
+        Some(variable.as_str())
+    });
     let mut pasos = Vec::with_capacity(guion.pasos.len());
     for (k, paso) in guion.pasos.iter().enumerate() {
         pasos.push(segunda.dar(k, paso)?);
@@ -122,6 +129,8 @@ struct Pasada<'a> {
     vidas: Option<&'a Vidas>,
     error: Option<ErrorPrestamo>,
     cintas: Vec<Cinta>,
+    /// La variable de las cuentas: está en la báscula desde que se declara.
+    pesada: Option<&'a str>,
 }
 
 impl<'a> Pasada<'a> {
@@ -131,6 +140,7 @@ impl<'a> Pasada<'a> {
             vidas,
             error: None,
             cintas: Vec::new(),
+            pesada: None,
         }
     }
 
@@ -144,6 +154,8 @@ impl<'a> Pasada<'a> {
         self.escena.conflicto = None;
         self.escena.aviso = None;
         self.escena.supuesta = None;
+        self.escena.hueco = None;
+        self.escena.bascula = None;
         caducar_pases(&mut self.escena, k);
         let despues_del_error = self.error.is_some();
         let mut error_del_paso = None;
@@ -175,6 +187,9 @@ impl<'a> Pasada<'a> {
                     c.sobresale = Some(paso.linea);
                 }
             }
+        }
+        if let (None, Some(variable)) = (&self.escena.bascula, self.pesada) {
+            self.escena.bascula = self.escena.en_la_bascula(variable, None);
         }
         if let Some(valor) = &paso.supuesta {
             self.escena.supuesta = Some(suponer(&self.escena, valor).map_err(mal_escrito)?);

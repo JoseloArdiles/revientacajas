@@ -105,6 +105,132 @@ libro = "3.2"
 distrito = "01-barrio-de-los-casilleros"
 
 [[termino]]
+id = "entero"
+termino = "entero"
+original = "integer"
+metafora = "un molde sin decimales"
+definicion = "Un número sin decimales. Los tipos con `i` (`i32`) admiten negativos; los que llevan `u` (`u8`), no."
+libro = "3.2"
+distrito = "02-mercado-de-pesos-y-medidas"
+
+[[termino]]
+id = "byte"
+termino = "byte"
+original = "byte"
+metafora = "una cajita de 8 compartimentos"
+definicion = "La unidad con la que se mide la memoria: 8 bits, y cada bit es un 0 o un 1."
+libro = "3.2"
+distrito = "02-mercado-de-pesos-y-medidas"
+
+[[termino]]
+id = "deducir"
+termino = "deducir el tipo"
+original = "type inference"
+metafora = "el Escribano mira y apunta"
+definicion = "Lo que hace el compilador cuando no escribes el tipo: lo averigua por el valor y por cómo se usa."
+libro = "3.2"
+distrito = "02-mercado-de-pesos-y-medidas"
+
+[[termino]]
+id = "anotacion"
+termino = "anotación de tipo"
+original = "type annotation"
+metafora = "el tipo escrito en la etiqueta"
+definicion = "El tipo que escribes tú, detrás de dos puntos: `let llave: u8 = 7;`."
+libro = "3.2"
+distrito = "02-mercado-de-pesos-y-medidas"
+
+[[termino]]
+id = "desbordamiento"
+termino = "desbordamiento"
+original = "overflow"
+metafora = "la báscula no marca más"
+definicion = "Lo que pasa cuando el resultado de una cuenta no cabe en su tipo."
+libro = "3.2"
+distrito = "02-mercado-de-pesos-y-medidas"
+
+[[termino]]
+id = "modo-optimizado"
+termino = "modo optimizado"
+original = "release mode"
+metafora = "las prisas"
+definicion = "El programa compilado con `cargo run --release`: va más deprisa y no comprueba si las cuentas caben."
+libro = "3.2"
+distrito = "02-mercado-de-pesos-y-medidas"
+
+[[termino]]
+id = "decimal"
+termino = "número decimal"
+original = "floating-point number"
+metafora = "un molde con punto"
+definicion = "Un número con decimales, como `2.5`. Su tipo habitual es `f64`."
+libro = "3.2"
+distrito = "02-mercado-de-pesos-y-medidas"
+
+[[termino]]
+id = "resto"
+termino = "resto"
+original = "remainder"
+metafora = "lo que sobra del reparto"
+definicion = "Lo que queda al dividir dos enteros. Se pide con `%`: `7 % 2` es 1."
+libro = "3.2"
+distrito = "02-mercado-de-pesos-y-medidas"
+
+[[termino]]
+id = "booleano"
+termino = "booleano"
+original = "boolean"
+metafora = "sí o no"
+definicion = "Un valor que solo puede ser `true` (verdadero) o `false` (falso). Su tipo es `bool`."
+libro = "3.2"
+distrito = "02-mercado-de-pesos-y-medidas"
+
+[[termino]]
+id = "caracter"
+termino = "carácter"
+original = "character"
+metafora = "una ficha suelta"
+definicion = "Una letra, una cifra o un signo, uno solo. Va entre comillas simples y su tipo es `char`."
+libro = "3.2"
+distrito = "02-mercado-de-pesos-y-medidas"
+
+[[termino]]
+id = "tupla"
+termino = "tupla"
+original = "tuple"
+metafora = "un estuche con piezas distintas"
+definicion = "Varios valores juntos, cada uno del tipo que sea. Se piden con un punto: `ficha.0`, `ficha.1`."
+libro = "3.2"
+distrito = "02-mercado-de-pesos-y-medidas"
+
+[[termino]]
+id = "array"
+termino = "array"
+original = "array"
+metafora = "una fila de casilleros iguales"
+definicion = "Una fila de valores del mismo tipo, con un tamaño que no cambia. Se piden por su posición: `codigo[0]`."
+libro = "3.2"
+distrito = "02-mercado-de-pesos-y-medidas"
+
+[[termino]]
+id = "posicion"
+termino = "posición"
+original = "index"
+metafora = "el número del casillero en la fila"
+definicion = "El número de un elemento dentro de un array. Se cuenta desde el 0."
+libro = "3.2"
+distrito = "02-mercado-de-pesos-y-medidas"
+
+[[termino]]
+id = "conversion"
+termino = "conversión"
+original = "cast"
+metafora = "pasar a otro molde"
+definicion = "Sacar de un valor otro de un tipo distinto. Entre números se hace con `as`, que corta y no avisa."
+libro = "3.2"
+distrito = "02-mercado-de-pesos-y-medidas"
+
+[[termino]]
 id = "mover"
 termino = "mover"
 original = "move"

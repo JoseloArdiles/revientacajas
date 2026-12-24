@@ -55,6 +55,11 @@ pub fn validar(guion: &Guion) -> Vec<String> {
     {
         problemas.push("resultado: «no_compila» sin ningún error declarado".into());
     }
+    if no_compila && guion.optimizado {
+        problemas.push(
+            "`optimizado` en un guion que no compila: ese programa no llega a ejecutarse".into(),
+        );
+    }
 
     // Las líneas en las que se declaran los parámetros de cada función a la que se entra.
     let mut firmas = Vec::new();

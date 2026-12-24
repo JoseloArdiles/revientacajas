@@ -32,6 +32,8 @@ pub struct GuionResuelto {
     pub modo: Modo,
     /// Si existe, la lámina lleva el sello «Simplificado» con este texto.
     pub simplificado: Option<String>,
+    /// Compilado con `cargo run --release`. La lámina lo dice con un sello.
+    pub optimizado: bool,
     pub ancho: i32,
     /// El alto mayor de todos los pasos: así el dibujo no cambia de tamaño al girar la manivela.
     pub alto: i32,
@@ -110,6 +112,7 @@ pub fn preparar(guion: &Guion, ancho: i32) -> Result<GuionResuelto, ErrorGuion> 
     let molde = Clase::de(&guion.escena) == Some(Clase::Molde);
     let vacia = Reserva {
         molde,
+        sin_consigna: true,
         sin_memoria: true,
         ..Reserva::default()
     };
@@ -148,6 +151,7 @@ pub fn preparar(guion: &Guion, ancho: i32) -> Result<GuionResuelto, ErrorGuion> 
             ResultadoDeclarado::NoCompila { .. } => Modo::Revision,
         },
         simplificado: guion.simplificado.clone(),
+        optimizado: guion.optimizado,
         ancho: pasos.first().map(|p| p.disposicion.ancho).unwrap_or(ancho),
         alto,
         pasos,

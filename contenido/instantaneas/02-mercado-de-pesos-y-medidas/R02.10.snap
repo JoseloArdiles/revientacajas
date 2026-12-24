@@ -1,0 +1,139 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R02.10. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/02-mercado-de-pesos-y-medidas/retos/R02.10-tres-plantas-bajo-tierra.toml
+---
+{
+  "reto": "R02.10",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Planta -3\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta molde=u8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0600",
+          "mensaje": "cannot apply unary operator `-` to type `u8`",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0600]: cannot apply unary operator `-` to type `u8`\n --> src/main.rs:2:22\n  |\n2 |     let planta: u8 = -3;\n  |                      ^^ cannot apply unary operator `-`\n  |\n  = note: unsigned values cannot be negated",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot apply unary operator `-`",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "unsigned values cannot be negated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta molde=f64",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 23,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:23\n  |\n2 |     let planta: f64 = -3;\n  |                 ---   ^^ expected `f64`, found integer\n  |                 |\n  |                 expected due to this\n  |\nhelp: use a float literal\n  |\n2 |     let planta: f64 = -3.0;\n  |                         ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `f64`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use a float literal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas molde=u8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0600",
+          "mensaje": "cannot apply unary operator `-` to type `u8`",
+          "linea": 2,
+          "columna": 22,
+          "texto": "error[E0600]: cannot apply unary operator `-` to type `u8`\n --> src/main.rs:2:22\n  |\n2 |     let planta: u8 = -3;\n  |                      ^^ cannot apply unary operator `-`\n  |\n  = note: unsigned values cannot be negated",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot apply unary operator `-`",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "unsigned values cannot be negated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas molde=i8",
+      "compila": true,
+      "salida": "Planta -3\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas molde=f64",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 23,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:23\n  |\n2 |     let planta: f64 = -3;\n  |                 ---   ^^ expected `f64`, found integer\n  |                 |\n  |                 expected due to this\n  |\nhelp: use a float literal\n  |\n2 |     let planta: f64 = -3.0;\n  |                         ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `f64`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use a float literal"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

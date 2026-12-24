@@ -29,6 +29,10 @@ pub struct Guion {
     /// Si el guion deja algo fuera, qué deja fuera. La lámina lleva entonces el sello «Simplificado».
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub simplificado: Option<String>,
+    /// El programa se compila en modo optimizado (`cargo run --release`): una cuenta que no cabe da
+    /// la vuelta en vez de parar el programa. La CI lo ejecuta así.
+    #[serde(default, skip_serializing_if = "es_falso")]
+    pub optimizado: bool,
     /// Líneas con código que el guion salta a propósito, cada una con su motivo.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub lineas_sin_paso: Vec<LineaSinPaso>,
@@ -38,7 +42,8 @@ pub struct Guion {
 }
 json::campos! {
     Guion {
-        id, titulo, escena, codigo, resultado, sonda, simplificado, pasos = "paso"; lineas_sin_paso
+        id, titulo, escena, codigo, resultado, sonda, simplificado, pasos = "paso";
+        optimizado, lineas_sin_paso
     }
 }
 
@@ -103,6 +108,19 @@ pub enum TipoPase {
     Obra,
 }
 json::nombres! { TipoPase { Visita, Obra } }
+
+/// La cuenta de `calcular`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Operador {
+    /// `+=`
+    Suma,
+    /// `-=`
+    Resta,
+    /// `*=`
+    Producto,
+}
+json::nombres! { Operador { Suma, Resta, Producto } }
 
 /// Un préstamo escrito como valor: `{ pase = { de = "novela", tipo = "visita" } }`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -373,6 +391,13 @@ pub enum Op {
     },
     /// `variable = valor;`
     Asignar { variable: String, valor: Valor },
+    /// `variable += numero;` con un entero. El resultado lo calcula el motor: si no cabe en el tipo,
+    /// llega la inspectora o, en un guion `optimizado`, el número da la vuelta.
+    Calcular {
+        variable: String,
+        operador: Operador,
+        numero: i64,
+    },
     /// `let a = de;` con un tipo que no es `Copy`: la llave pasa de `de` a `a`.
     Mover {
         de: String,
@@ -494,6 +519,9 @@ pub enum Op {
         mensaje: String,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         variable: Option<String>,
+        /// La posición que se pide de un *array*, si es la que no existe.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        elemento: Option<usize>,
     },
 
     // -- Firmas y formularios -----------------------------------------------------------------
@@ -603,14 +631,15 @@ json::variantes! {
     Op {
         Entrar { funcion, firma; argumentos }, Volver { valor, a, tipo; mutable, hilos, tubo },
         AbrirAmbito, CerrarAmbito, Declarar { variable, tipo, valor, capacidad; mutable },
-        Asignar { variable, valor }, Mover { de, a; mutable }, Copiar { de, a; mutable },
+        Asignar { variable, valor }, Calcular { variable, operador, numero },
+        Mover { de, a; mutable }, Copiar { de, a; mutable },
         Clonar { de, a; mutable }, Prestar { de, a, tipo, elemento, tramo, motivo },
         Usar { variable }, Modificar { variable, nuevo, capacidad },
         Empujar { vec, valor, capacidad }, Insertar { mapa, clave, valor },
         Sacar { de, elemento, clave, a, tipo; mutable }, Recorrer { de, a, tipo, elemento },
         Llamar { variable; una_vez }, Imprimir { texto }, Decidir { condicion, resultado },
         Vuelta { numero }, Panico { mensaje, variable, elemento, tramo },
-        Rechazar { codigo, mensaje, variable; relacionadas },
+        Rechazar { codigo, mensaje, variable, elemento; relacionadas },
         DeclararFuncion { nombre; parametros, retorno },
         DeclararFormulario { nombre; campos, copia }, DeclararSelector { nombre, variantes; copia },
         Rampas { sobre, selector, puertas }, SoltarFicha { valor, puerta },
@@ -670,6 +699,7 @@ impl Op {
                 valor.variables(&mut sitios);
             }
             Op::Usar { variable }
+            | Op::Calcular { variable, .. }
             | Op::Modificar { variable, .. }
             | Op::Llamar { variable, .. }
             | Op::Rechazar {

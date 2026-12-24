@@ -8,7 +8,8 @@ use std::path::Path;
 use memoria::Guion;
 use memoria::guion::ResultadoDeclarado;
 
-use super::ejecucion::{Encargo, Entorno, Hecho, Programa, compilar_y_ejecutar};
+use super::ejecucion::Entorno;
+use super::laminas::compilar_guion;
 use super::leer::Contenido;
 use super::referencias::{capitulo_de, malentendidos_citados};
 use super::validar::codigo_canonico;
@@ -190,7 +191,7 @@ pub fn tabla_del_guion(guion: &Guion, entorno: Option<&Entorno>) -> Result<Strin
     let _ = writeln!(texto, "El guion dice: {declarado}.");
     let _ = writeln!(texto, "Según sus pasos: {hallado}.");
     if let Some(entorno) = entorno {
-        let hecho = compilar(entorno, guion);
+        let hecho = compilar_guion(entorno, guion, false);
         let _ = writeln!(texto, "Según rustc: {}.", verificar::describir(&hecho));
     }
     Ok(texto)
@@ -206,15 +207,6 @@ fn decir_operacion(op: &memoria::Op) -> String {
         .collect();
     let nombre = op["op"].as_str().unwrap_or_default();
     format!("{nombre} ({})", campos.join(", "))
-}
-
-fn compilar(entorno: &Entorno, guion: &Guion) -> Hecho {
-    let encargo = Encargo {
-        ejecutar: true,
-        nativo: false,
-    };
-    let programa = Programa::suelto(guion.codigo.clone());
-    compilar_y_ejecutar(entorno, &programa, "", &[], encargo)
 }
 
 fn decir<'a>(errores: impl Iterator<Item = (&'a str, u32)>) -> String {

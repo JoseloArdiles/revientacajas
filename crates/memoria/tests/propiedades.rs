@@ -118,6 +118,7 @@ fn guion_al_azar(azar: &mut Azar) -> Guion {
         resultado: ResultadoDeclarado::Compila { salida: None },
         sonda: None,
         simplificado: None,
+        optimizado: false,
         lineas_sin_paso: Vec::new(),
         pasos,
     }
