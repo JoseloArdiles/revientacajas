@@ -18,7 +18,13 @@
 	import Escenario from './Escenario.svelte';
 	import Manivela from './Manivela.svelte';
 
-	let { guion }: { guion: GuionResuelto } = $props();
+	interface Propiedades {
+		guion: GuionResuelto;
+		/** Se ha cambiado de paso. */
+		alIr?: (paso: number, haciaAtras: boolean) => void;
+	}
+
+	let { guion, alIr }: Propiedades = $props();
 
 	let indice = $state(0);
 	let aviso = $state('');
@@ -33,8 +39,10 @@
 	const conTaquillas = $derived(guion.pasos.some((p) => p.escena.taquillas.length > 0));
 
 	function ir(n: number) {
+		const antes = indice;
 		indice = Math.max(0, Math.min(total - 1, n - 1));
 		aviso = '';
+		if (indice !== antes) alIr?.(indice + 1, indice < antes);
 	}
 
 	function avisar(texto: string) {

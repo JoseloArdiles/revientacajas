@@ -29,10 +29,15 @@
 </div>
 
 <style>
+	.ruedas {
+		display: grid;
+		justify-items: var(--al-lado, start);
+	}
 	/* Fuera del SVG, para que se lean igual de bien cuando el dibujo encoge. */
 	.rotulos {
 		display: grid;
 		grid-template-columns: repeat(var(--cuantas), minmax(0, 1fr));
+		width: 100%;
 		max-width: calc(var(--cuantas) * 3.375rem + 0.75rem);
 		margin-top: 2px;
 		padding-inline: 0.375rem;

@@ -1,23 +1,26 @@
 <script lang="ts">
 	// Una escena de diálogo (P04, plan 4.4.4): frases cortas, se avanza a mano y siempre se puede saltar. Va por
 	// encima de la pantalla en la que se está, en un `<dialog>`: el foco no se sale de ella y Escape la salta.
-	//
-	// ARTE PROVISIONAL (H1a, «caja gris»): el fondo será el render de cada sitio.
 	import { onMount } from 'svelte';
 	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
 	import { PERSONAJES } from '#lib/interfaz/personajes.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
-	import type { Escena } from '#lib/nucleo/motor.ts';
+	import type { Escena, Parada } from '#lib/nucleo/motor.ts';
+	import Busto from '#lib/personajes/Busto.svelte';
+	import { gestoDe } from '#lib/personajes/gestos.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 	import { pasosDe, type Tono } from './escena.ts';
+	import Fondo from './Fondo.svelte';
 
 	interface Props {
 		escena: Escena;
+		/** Dónde pasa. */
+		parada: Parada;
 		/** Vista o saltada: es lo mismo. */
 		alTerminar: () => void;
 	}
 
-	let { escena, alTerminar }: Props = $props();
+	let { escena, parada, alTerminar }: Props = $props();
 
 	const id = $props.id();
 	let dialogo: HTMLDialogElement;
@@ -31,6 +34,14 @@
 	const paso = $derived(pasos[cual]);
 	const ultimo = $derived(cual >= pasos.length - 1);
 	const dichos = $derived(pasos.slice(0, cual));
+	/** Quien ha hablado el último sigue en el escenario mientras se contesta o se cuenta algo. */
+	const enEscena = $derived.by(() => {
+		for (const { bloque } of pasos.slice(0, cual + 1).reverse()) {
+			if (bloque.tipo === 'Dialogo') return bloque;
+		}
+		return undefined;
+	});
+	const habla = $derived(paso?.bloque.tipo === 'Dialogo');
 
 	onMount(() => dialogo.showModal());
 
@@ -64,14 +75,22 @@
 >
 	<div class="escena">
 		<h2 {id} class="solo-lector">{escena.titulo}</h2>
-		<!-- Aquí va el fondo del sitio. -->
-		<div class="fondo" aria-hidden="true"></div>
+		<div class="escenario" aria-hidden="true">
+			<Fondo {parada} />
+			{#if enEscena}
+				{#key enEscena.quien}
+					<div class={['actor', { habla }]}>
+						<Busto quien={enEscena.quien} gesto={gestoDe(enEscena.expresion)} />
+					</div>
+				{/key}
+			{/if}
+		</div>
 
 		<div class="papel">
 			<!-- La frase entera, de una vez: se lee sola al cambiar, y el foco se queda en «Siguiente». -->
 			<div class="frase" aria-live="polite" aria-atomic="true">
 				{#if paso?.bloque.tipo === 'Dialogo'}
-					<Bocadillo quien={paso.bloque.quien} texto={paso.bloque.texto} />
+					<Bocadillo quien={paso.bloque.quien} texto={paso.bloque.texto} sinRetrato />
 				{:else if paso?.bloque.tipo === 'Acotacion'}
 					<p class="acotacion"><Texto texto={paso.bloque.texto} /></p>
 				{/if}
@@ -144,14 +163,47 @@
 	}
 	.escena {
 		display: grid;
-		grid-template-rows: minmax(8rem, 1fr) auto;
+		grid-template-rows: minmax(13rem, 1fr) auto;
 		min-height: 100%;
 	}
-	.fondo {
-		background:
-			radial-gradient(ellipse 30% 60% at 50% 0, var(--luz-sodio), transparent 70%),
-			linear-gradient(180deg, var(--pizarra), var(--esmalte));
-		opacity: 0.35;
+	.escenario {
+		position: relative;
+		overflow: hidden;
+		border-bottom: 3px solid var(--laton);
+	}
+	.escenario > :global(svg) {
+		position: absolute;
+		inset: 0;
+	}
+	/* En la misma columna que el papel, a la izquierda, asomando por detrás del borde. */
+	.actor {
+		position: absolute;
+		bottom: 0;
+		left: max(var(--esp-5), calc(50% - 26rem + var(--esp-5)));
+		height: min(90%, 24rem);
+		aspect-ratio: 200 / 240;
+		filter: drop-shadow(0 10px 24px rgb(4 16 13 / 0.45));
+		animation: entrar var(--dur-base) var(--curva-salida);
+	}
+	.actor:not(.habla) {
+		filter: brightness(0.72) saturate(0.8);
+	}
+	@keyframes entrar {
+		from {
+			opacity: 0;
+			transform: translateX(-16px);
+		}
+	}
+	:global(:root[data-movimiento='reducido']) .actor {
+		animation-name: aparecer-actor;
+	}
+	:global(:root[data-movimiento='ninguno']) .actor {
+		animation: none;
+	}
+	@keyframes aparecer-actor {
+		from {
+			opacity: 0;
+		}
 	}
 	.papel {
 		display: grid;
@@ -250,6 +302,10 @@
 		list-style: none;
 	}
 	@media (max-width: 599px) {
+		.actor {
+			left: 50%;
+			margin-left: -7rem;
+		}
 		.papel {
 			padding: var(--esp-4) var(--esp-3);
 		}

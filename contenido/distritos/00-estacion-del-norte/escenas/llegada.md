@@ -17,11 +17,11 @@ El tren nocturno te deja en el andén, con una maleta y una carta de recomendaci
 - curioso: ¿Qué se guarda en esas taquillas?
 :::
 
-:::dialogo jefe si=prudente
+:::dialogo jefe pensativo si=prudente
 «Las cartas las escribe cualquiera. Prefiero ver cómo piensas.»
 :::
 
-:::dialogo jefe si=chulesco
+:::dialogo jefe sorprendido si=chulesco
 «Con esa boca llegarás lejos. O a la comisaría.»
 :::
 

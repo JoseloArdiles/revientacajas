@@ -11,7 +11,7 @@ El Jefe saca del abrigo una tarjeta con tu nombre. La tinta todavía está húme
 «Ya la tenía escrita. Me gusta llevar los planes por adelantado.»
 :::
 
-:::dialogo jefe
+:::dialogo jefe contento
 «Hoy has leído. Has montado un programa entero y has tecleado sus dos líneas más importantes. Eso ya es programar.»
 :::
 

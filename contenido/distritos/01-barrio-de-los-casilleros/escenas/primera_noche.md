@@ -11,7 +11,7 @@ La hucha se abre con un clic pequeño. Dentro hay monedas, un sello de lacre y u
 «Tres errores en dos oleadas. Yo tardé una semana en no enfadarme con el autómata.»
 :::
 
-:::dialogo jefe
+:::dialogo jefe contento
 «El Banco Central tenía quince pestillos. Ya son catorce.»
 :::
 

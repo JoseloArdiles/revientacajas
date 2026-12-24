@@ -17,5 +17,5 @@
 </script>
 
 {#if escena}
-	{#key escena.id}<Escena {escena} alTerminar={() => vista(escena.id)} />{/key}
+	{#key escena.id}<Escena {escena} {parada} alTerminar={() => vista(escena.id)} />{/key}
 {/if}

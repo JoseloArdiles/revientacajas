@@ -49,7 +49,7 @@
 	etiqueta={codigo ? `Ficha del Escribano: artículo ${codigo}` : 'Ficha del Escribano'}
 >
 	<div class="dice">
-		<Retrato quien="Escribano" tam={56} />
+		<Retrato quien="Escribano" gesto={acertado ? 'neutral' : 'serio'} tam={56} />
 		<p><span class="quien">El Escribano</span><Texto texto={`«${cita}»`} /></p>
 	</div>
 

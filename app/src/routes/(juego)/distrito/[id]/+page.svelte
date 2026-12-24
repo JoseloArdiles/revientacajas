@@ -6,6 +6,7 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import Escenas from '#lib/escena/Escenas.svelte';
+	import Fondo from '#lib/escena/Fondo.svelte';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import Barra from '#lib/interfaz/Barra.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
@@ -56,6 +57,8 @@
 </Barra>
 
 <main>
+	<div class="vista"><Fondo parada={data.parada} franja /></div>
+
 	{#if page.url.searchParams.get('aviso') === 'bloqueada'}
 		<p class="aviso" role="status">
 			<Icono nombre="candado" />Esa caja se abre después: van en orden, y cada una abre la siguiente.
@@ -64,8 +67,8 @@
 
 	{#if parada?.estado === 'sin_servicio'}
 		<p>
-			Sin servicio todavía. El tranvía llegará hasta aquí en una próxima versión. Mientras tanto, puedes
-			leer qué se aprende en esta parada.
+			Sin servicio todavía. El tranvía llegará hasta aquí en una próxima versión.
+			{#if llaves.length > 0}Mientras tanto, puedes leer qué se aprende en esta parada.{/if}
 		</p>
 	{:else if parada?.estado === 'bloqueada'}
 		<p>Esta parada se abre al terminar la anterior.</p>
@@ -153,6 +156,14 @@
 		max-width: 72rem;
 		margin-inline: auto;
 		padding: var(--esp-5);
+	}
+	.vista {
+		overflow: hidden;
+		height: clamp(8rem, 22vh, 14rem);
+		margin-bottom: var(--esp-5);
+		border: 1px solid var(--borde);
+		border-bottom: 3px solid var(--laton);
+		border-radius: var(--radio-ficha);
 	}
 	.columnas {
 		display: grid;

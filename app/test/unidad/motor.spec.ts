@@ -1,7 +1,7 @@
 // El `Motor` de WASM desde JavaScript, sin navegador: lo que solo puede fallar en la frontera (la
 // semilla de 64 bits, guardar y recuperar, cargar el contenido y los errores en español). Las reglas
 // se prueban en Rust.
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { comoEstaHecho, enGitHub } from '../../src/lib/nucleo/como-esta-hecho.ts';
 import {
@@ -121,16 +121,13 @@ test('el contenido del juego se carga distrito a distrito', () => {
 		motor.cargar_distrito(texto(ruta));
 		laminas.cargar_distrito(texto(ruta));
 	}
-	expect(laminas.guiones()).toEqual([
-		'G00-el-escribano-lee-la-receta',
-		'G01-cajas-delante-de-cajas',
-		'G01-el-casillero-lacrado',
-		'G01-el-cuaderno-de-cuentas',
-		'G01-la-hucha-del-quiosco',
-		'G01-los-casilleros-del-barrio',
-		'G05-mover-string',
-		'G06-dos-pases-de-obra'
-	]);
+	// Están todos los que hay escritos, de cualquier parada.
+	const distritosEscritos = new URL('../../../contenido/distritos/', import.meta.url);
+	const escritos = readdirSync(distritosEscritos, { recursive: true, encoding: 'utf8' })
+		.map((ruta) => /guiones[\\/](.+)\.toml$/.exec(ruta)?.[1])
+		.filter((nombre) => nombre !== undefined);
+	expect(escritos.length).toBeGreaterThan(0);
+	expect(laminas.guiones()).toEqual(escritos.sort());
 	expect(laminas.guion('G05-mover-string', 320).id).toBe('G05-mover-string');
 	expect(() => laminas.cargar_distrito('{"laminas":{}}')).toThrow(/guiones/);
 });

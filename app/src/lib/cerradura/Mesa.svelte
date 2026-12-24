@@ -16,6 +16,7 @@
 	import { textoDe } from './orden.ts';
 	import Reto from './Reto.svelte';
 	import { loQuePasa, type Borrador, type Resuelto } from './tipos.ts';
+	import Ventanuco from './Ventanuco.svelte';
 
 	interface Props {
 		reto: VistaReto;
@@ -195,6 +196,8 @@
 		<div class="lado">
 			{#if borrador.dial || mecanismo}
 				<div class="mecanismo">
+					<!-- Lo que solo cabe en la puerta grande: el ventanuco y, si no hay opciones, el dial quieto. -->
+					<div class="solo-grande"><Ventanuco /></div>
 					{#if borrador.dial}
 						<div class="dial">
 							<Dial
@@ -203,6 +206,8 @@
 								alElegir={resuelto || corazonada ? undefined : (cual) => respuesta?.elegir(cual)}
 							/>
 						</div>
+					{:else}
+						<div class="dial solo-grande"><Dial dial={{ posiciones: 0 }} /></div>
 					{/if}
 					{#if mecanismo}<div class="ruedas">{@render mecanismo()}</div>{/if}
 				</div>
@@ -239,14 +244,36 @@
 	.enunciado {
 		margin: var(--esp-2) 0 var(--esp-4);
 	}
+	/* La puerta de la caja: una chapa con su marco y un remache en cada esquina. */
 	.mecanismo {
+		--remache: radial-gradient(circle, var(--metal-luz) 0 1px, var(--metal) 2px 3px, var(--metal-sombra) 4px, transparent 5px);
 		display: flex;
 		align-items: center;
 		gap: var(--esp-5);
+		padding: var(--esp-5);
+		border-radius: var(--radio-puerta);
+		background:
+			var(--remache) 6px 6px / 12px 12px no-repeat,
+			var(--remache) calc(100% - 6px) 6px / 12px 12px no-repeat,
+			var(--remache) 6px calc(100% - 6px) / 12px 12px no-repeat,
+			var(--remache) calc(100% - 6px) calc(100% - 6px) / 12px 12px no-repeat,
+			var(--esmalte-alto);
+		box-shadow:
+			var(--relieve-1),
+			inset 0 0 0 1px var(--borde);
+	}
+	.solo-grande {
+		display: none;
+	}
+	@media (max-width: 599px) {
+		.mecanismo {
+			gap: var(--esp-3);
+			padding: var(--esp-4);
+		}
 	}
 	.dial {
 		flex: 0 1 11rem;
-		min-width: 8rem;
+		min-width: 7rem;
 	}
 	.ruedas {
 		flex: 1;
@@ -297,6 +324,14 @@
 			.dial {
 				width: min(100%, 20rem);
 				margin-inline: auto;
+			}
+			&:not(.con-resultado) {
+				.solo-grande {
+					display: block;
+				}
+				.ruedas {
+					--al-lado: center;
+				}
 			}
 		}
 		/* Con mucho código, la respuesta va a su lado y el dial se queda en pequeño encima. */

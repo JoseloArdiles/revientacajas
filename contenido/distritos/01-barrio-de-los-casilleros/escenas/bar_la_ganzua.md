@@ -21,11 +21,11 @@ Primera noche en el barrio. En el Bar La Ganzúa hay una mesa al fondo, una lám
 - curioso: ¿Por qué se llama Herrumbre esta ciudad?
 :::
 
-:::dialogo reme si=prudente
+:::dialogo reme contento si=prudente
 «Así da gusto. Ferro te acaba de saludar con la pinza, aunque no lo parezca.»
 :::
 
-:::dialogo reme si=chulesco
+:::dialogo reme contento si=chulesco
 «Cobra en aceite. Y es más formal que muchos.»
 :::
 
@@ -33,7 +33,7 @@ Primera noche en el barrio. En el Bar La Ganzúa hay una mesa al fondo, una lám
 «Buena pregunta para empezar. Mira la barandilla de la puerta.»
 :::
 
-:::dialogo reme
+:::dialogo reme pensativo
 «“Herrumbre” es óxido. Aquí el salitre se lo come todo, y en inglés óxido se dice *rust*. Como el lenguaje del Libro.»
 :::
 

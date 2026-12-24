@@ -187,8 +187,16 @@ test('una hucha con los atajos: elegir, pedir pistas, «No lo sé todavía», y 
 	await jugador.boton('Siguiente rueda').click();
 	await expect(titulo).not.toHaveText(cual);
 
-	await page.keyboard.press('Escape');
 	const pausa = page.getByRole('dialog', { name: 'Pausa' });
+	// Desde la pausa se abren los paneles del marco; al cerrarlos, el foco vuelve a su botón.
+	await jugador.boton('Pausa').click();
+	await pausa.getByRole('button', { name: 'Avisos recientes' }).click();
+	await expect(pausa).toBeHidden();
+	const recientes = page.getByRole('dialog', { name: 'Avisos recientes' });
+	await recientes.getByRole('button', { name: 'Cerrar' }).click();
+	await expect(jugador.boton('Pausa')).toBeFocused();
+
+	await page.keyboard.press('Escape');
 	await pausa.getByRole('button', { name: 'Volver al plano' }).click();
 	await page.waitForURL('**/plano');
 	await page.getByRole('link', { name: 'Seguir el golpe' }).click();

@@ -118,6 +118,7 @@
 	{#if tanteo}
 		<Bocadillo
 			quien="Reme"
+			gesto="preocupado"
 			texto="Para un momento. Probar al tuntún sale más caro que decir “No lo sé todavía”, y no te deja nada."
 			pequeno
 		/>
@@ -172,6 +173,7 @@
 	{:else if dictamen?.tipo === 'Panico'}
 		<Bocadillo
 			quien="Montero"
+			gesto="serio"
 			texto={`Compiló, pero se detuvo en la línea ${dictamen.linea}: \`${dictamen.mensaje}\`.`}
 			pequeno
 		/>
@@ -184,7 +186,7 @@
 
 	{#if refuerzo?.tipo === 'RefuerzoOfrecido'}
 		<div class="refuerzo">
-			<Bocadillo quien="Reme" texto="Mira, esto se ve mejor así." pequeno />
+			<Bocadillo quien="Reme" gesto="contento" texto="Mira, esto se ve mejor así." pequeno />
 			{#if refuerzo.ejemplo}
 				<CodigoLeible codigo={refuerzo.ejemplo.codigo} etiqueta="Ejemplo de Reme" />
 				<SalidaTerminal salida={{ texto: refuerzo.ejemplo.salida, panico: false }} />

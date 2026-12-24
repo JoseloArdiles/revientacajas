@@ -95,7 +95,13 @@ test('el Cuaderno: apuntes, búsqueda en todo a la vez y sellos', async ({ page 
 
 	await page.getByRole('link', { name: 'Láminas' }).click();
 	await page.getByRole('link', { name: 'Los casilleros del barrio' }).click();
-	await expect(page.getByRole('button', { name: 'Paso adelante' })).toBeVisible();
+	// Recorrerla entera cuenta, y la insignia se dice al momento: aquí no hay ningún resumen que la cuente después.
+	const adelante = page.getByRole('button', { name: 'Paso adelante' });
+	await expect(adelante).toBeVisible();
+	const pasos = page.getByText(/^Paso \d+ de \d+/).first();
+	const cuantos = Number(/de (\d+)/.exec(await pasos.innerText())?.[1]);
+	for (let paso = 1; paso < cuantos; paso++) await adelante.click();
+	await expect(page.getByText('Insignia conseguida: Primera vuelta de manivela')).toBeVisible();
 	await page.getByRole('link', { name: 'Sellos' }).click();
 	await expect(page.getByText('El álbum está vacío.')).toBeVisible();
 });

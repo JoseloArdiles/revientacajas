@@ -7,11 +7,11 @@ cuando = { antes_de = "J01" }
 Medianoche. En el quiosco de la plaza, la hucha de latón brilla entre los periódicos de ayer.
 :::
 
-:::dialogo jefe
+:::dialogo jefe preocupado
 «El plan lo copió alguien con prisas. Tiene tres errores.»
 :::
 
-:::dialogo reme
+:::dialogo reme pensativo
 «Y el Escribano solo te va a enseñar dos. No se guarda el otro por gusto: primero mira los nombres y los tipos, y después lo demás.»
 :::
 

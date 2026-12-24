@@ -204,8 +204,12 @@
 
 	// --- El mensaje de `rustc` ------------------------------------------------------------------------
 
-	/** En el prólogo se está aprendiendo a leerlo: sale desplegado (canon K61). */
-	const desplegado = $derived(caja?.parada === 0);
+	/** Las primeras veces se está aprendiendo a leerlo: sale desplegado (canon K61). */
+	const FICHAS_DESPLEGADAS = 10;
+	const desplegado = $derived(
+		golpe?.explicacion.dictamen?.tipo === 'NoCompila' &&
+			juego.motor.expediente().fichas_leidas < FICHAS_DESPLEGADAS
+	);
 
 	const leidas = new SvelteSet<string>();
 	$effect(() => {
@@ -300,6 +304,7 @@
 						{#if corazonada}
 							<Bocadillo
 								quien="Reme"
+								gesto="pensativo"
 								texto="Primero, tu corazonada: piensa qué hace este código antes de mirar las opciones."
 								pequeno
 							/>
@@ -414,6 +419,7 @@
 				<div class="marcha">
 					<Bocadillo
 						quien="Reme"
+						gesto="contento"
 						texto="¿Bajamos una marcha? El resto de la caja, sin alarmas y con ruedas más guiadas."
 						pequeno
 					/>

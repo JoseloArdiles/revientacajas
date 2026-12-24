@@ -11,7 +11,7 @@ Al fondo del andén se enciende una luz. Alguien con gabardina apunta algo en un
 «La inspectora Montero. No corras: solo viene cuando algo ya está en marcha y se para.»
 :::
 
-:::dialogo montero
+:::dialogo montero serio
 «Buenas noches. Las fichas mal escritas no son cosa mía: de eso se encarga el autómata. Lo mío viene después.»
 :::
 
@@ -25,10 +25,10 @@ Al fondo del andén se enciende una luz. Alguien con gabardina apunta algo en un
 «Educación. Lo apunto también.»
 :::
 
-:::dialogo montero si=chulesco
+:::dialogo montero pensativo si=chulesco
 «Ojalá. Me quedan muchas páginas en blanco.»
 :::
 
-:::dialogo montero si=curioso
+:::dialogo montero pensativo si=curioso
 «Después de que el Escribano diga “conforme”. Hay cosas que solo fallan cuando ya se mueven.»
 :::
