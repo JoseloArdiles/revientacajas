@@ -3660,7 +3660,10 @@ anterior.
   inicial no puede ser una de ellas.
 - **No dan nada ni guardan nada**: el plan no dice qué recompensa tienen ni si cuentan para el dominio.
   Si se decide, es una acción nueva del núcleo.
-- Faltan los cuatro de verdad. Los de `crates/memoria/tests/minijuegos/` sirven de modelo.
+- **La pantalla vale para los cuatro** [VI05]: se coge una pieza y se elige un sitio, arrastrando, tocando o con el
+  teclado, y siempre se puede deshacer. Escritos hay dos: `M1-carga-del-furgon` (El Puerto) y
+  `M2-plano-del-archivo` (el Archivo). Un plan del Jefe los pide como una lámina: `:::visual M1-carga-del-furgon`.
+  Faltan M3 y M4; los de `crates/memoria/tests/minijuegos/` sirven de modelo.
 
 ### 6.9.11 Tres guiones completos
 
@@ -6906,3 +6909,21 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 54. **T08 y T09 ya tienen pantalla.** En T08 se toca la línea y, solo después, sale el arreglo: verlo antes diría cuál es
     la línea. T09 usa los huecos de T04, y el resultado enseña el error de la combinación elegida. Falta la traza del
     caso que falla en T08 (4.6.4), que hoy se cuenta con el parte de la inspectora o con la salida.
+55. **Las Cocheras del Tranvía (parada 4)** tienen su plan, 46 retos sueltos, tres cajas con 14 ranuras de tres variantes,
+    `J04` en tres pasos y cuatro escenas. Es la primera parada en la que la caja del distrito es un programa entero, con
+    su `main`. «Salir de dos bucles a la vez» cierra la primera caja fuerte y no la última: así las dos tienen el reparto
+    de niveles del canon. R04.7 imprime `2-3` y no «Pasillo 2, caja 3», como en el temario, para caber en 42 columnas.
+    C04.7 y C04.10 no tienen guion propio.
+56. **El decorado F04** y el ambiente y la música de la parada 4 son propios, hechos con los mismos generadores que los
+    de las paradas 0 a 3. Nada viene de Freesound.
+57. **El taller (AP16)** está entero: práctica libre, «Preparar el taller», las 14 etapas y la caja del distrito escrita.
+    Con el taller listo, entrar en la caja del distrito lleva a escribirla, y siempre se ofrece montarla por piezas; las
+    dos cosas abren lo mismo. En el taller las pistas no cuestan nada: no hay botín que perder. Los encargos de las etapas
+    (T14), el gran golpe y las chapuzas de los jefes tienen motor, pero ningún contenido los usa y por eso no tienen
+    pantalla. El comando `probar_codigo` se ha quedado sin uso.
+58. **La versión de escritorio (P33)** no tiene todavía instalador que descargar, y la página lo dice. Al publicarlo, basta
+    con poner su dirección en `INSTALADOR`, en `app/src/routes/escritorio/+page.svelte`.
+59. **El código en un móvil.** A 390 px, el número y la sangría se llevaban un tercio del ancho y las líneas con cuatro
+    niveles se partían por la mitad de una palabra. En pantallas estrechas, el margen es más corto y cada nivel entra
+    dos letras en vez de cuatro; lo que se copia lleva los cuatro espacios. De paso, en el ordenador caben 44 columnas en
+    la ventanilla de código a 1280 px, tres más que antes.
