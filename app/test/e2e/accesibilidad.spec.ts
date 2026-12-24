@@ -3,7 +3,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { partidaEnLaParada } from './jugador.ts';
-import { entrarCon, quieta } from './recorrido.ts';
+import { descansar, entrarCon, quieta } from './recorrido.ts';
 
 const DE_LA_PARTIDA = [
 	'/',
@@ -141,6 +141,8 @@ test('la lectura fácil: una instrucción en cada paso, menos que decidir y los 
 	const leer = page.getByRole('button', { name: 'Leer en voz alta: el enunciado' });
 	await expect(leer).toBeHidden();
 	const habia = await seguridad.isVisible();
+	// Que dé tiempo a guardar que la escena ya se ha visto.
+	await descansar(page);
 
 	await page.goto('/ajustes/accesibilidad');
 	await page.getByRole('switch', { name: 'Lectura fácil' }).click();

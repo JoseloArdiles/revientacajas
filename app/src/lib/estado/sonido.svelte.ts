@@ -117,7 +117,9 @@ class SonidoDelJuego {
 			addEventListener(tipo, hacer, { signal: fin.signal, capture: true, passive: true });
 		for (const gesto of ['pointerdown', 'keydown']) escuchar(gesto, () => void this.#cargar());
 		for (const tipo of ['click', 'change', 'input']) escuchar(tipo, (e) => this.#interfaz(e));
-		for (const tipo of ['click', 'keydown', 'pointerdown', 'pointermove']) escuchar(tipo, (e) => this.#mirar(e));
+		// Un diálogo que se descarga la primera vez se abre después del gesto: lo dice el foco, que se va a él.
+		for (const tipo of ['click', 'keydown', 'pointerdown', 'pointermove', 'focusin'])
+			escuchar(tipo, (e) => this.#mirar(e));
 		addEventListener('keydown', this.#tecla, { signal: fin.signal });
 
 		const dejar = $effect.root(() => {
@@ -161,6 +163,7 @@ class SonidoDelJuego {
 			// El gesto ya ha pasado, pero cuenta: el navegador se acuerda de que se ha tocado la página.
 			motor.arrancar();
 			this.#motor = motor;
+			this.#leyendoDelante = hayAlgoQueLeer();
 		} catch {
 			// Sin red, por ejemplo: en silencio, que no es un error del juego.
 		} finally {

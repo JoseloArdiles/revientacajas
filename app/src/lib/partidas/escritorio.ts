@@ -3,6 +3,8 @@ import { llamar } from '#lib/plataforma.ts';
 import type { Almacen } from './almacen.ts';
 
 export const escritorio: Almacen = {
+	// Aquí las examina el programa, no la página: pedir la lista ya es rápido.
+	hayAlguna: async () => (await llamar<unknown[]>('lista_de_partidas')).length > 0,
 	lista: () => llamar('lista_de_partidas'),
 	cargar: (id) => llamar('cargar_partida', { id }),
 	guardar: (id, partida) => llamar('guardar_partida', { id, partida }),

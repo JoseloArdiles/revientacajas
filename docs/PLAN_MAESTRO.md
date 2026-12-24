@@ -22853,6 +22853,20 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     saltaban de una punta a otra sin parar cuando el foco estaba en la página entera, también al «Saltar al contenido» en
     cualquier navegador; está arreglado. WebKit para Windows se comporta como Safari y el de Linux, que es el de la CI,
     no siempre: conviene pasar las pruebas también en Windows.
+70. **Un solo archivo para lo que cargan todas las pantallas.** SvelteKit pone aparte cada módulo que comparten dos o más,
+    y la portada llegó a pedir 58 archivos, muchos de menos de 1 KB. En `vite.config.ts`, el grupo `marco` junta lo que
+    ya descargaban todas (el marco y la página de error): 33 archivos y unos 6 KB menos en cada pantalla. Juntar por
+    tamaño, que es lo que se suele proponer, triplicaba el peso de la portada. Lo que importa el arranque de SvelteKit va
+    en otro grupo, `arranque`: dentro del `marco`, el juego no sabía su versión y se recargaba sin parar.
+71. **La primera visita no espera al núcleo.** Saber si hay partidas guardadas ya no lo necesita (`hayAlguna` en
+    `almacen.ts`): el menú y los ajustes salen enseguida, y el núcleo se descarga después de pintarlos. Y el pie de la
+    portada, en estrecho, no se ve hasta que está el menú: antes daba un salto (0,15, con el tope en 0,1).
+72. **Curiosear espera a la lista de insignias.** Se descarga aparte, y sin ella el núcleo no da ninguna: la daba, sin
+    aviso, con lo siguiente que se hiciera. Lo que se lee y lo que se curiosea se apunta cuando ya está
+    (`juego.coleccion`, en `lecturas.ts`).
+73. **Volver a intentarlo tiene que volver a intentarlo.** Si fallaba la descarga del núcleo o la de las láminas, el fallo
+    se quedaba guardado y el botón repetía el mismo error hasta recargar la página. Lo que se descarga una sola vez pasa
+    ahora por `unaVez` (`descargas.ts`), que no recuerda los fallos, y los cortes de la red se cuentan en español.
 
 ---
 

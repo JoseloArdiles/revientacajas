@@ -9,6 +9,7 @@ import iniciar, {
 	version_partida
 } from './generado/nucleo.js';
 import type { Accion, Resultado } from './generado/nucleo.js';
+import { conRed, unaVez } from '#lib/descargas.ts';
 import { minutosAhora } from './reloj.ts';
 import urlWasm from './generado/nucleo_bg.wasm?url';
 
@@ -92,8 +93,6 @@ export type {
 export { minutosAhora } from './reloj.ts';
 export { archivo_de_partida, examinar_partida, importar_partida, Motor, version_partida };
 
-let cargado: Promise<string> | undefined;
-
 /**
  * Carga el WASM una sola vez y devuelve un motor con la partida `guardada` (el texto que dio
  * `motor.exportar()`) o, si no hay, con una nueva.
@@ -159,11 +158,11 @@ export async function cargarColeccion(motor: Motor): Promise<void> {
  * para crearlo. Los distritos se cargan con `cargarDistrito`.
  */
 export async function descargarContenido(ruta: string): Promise<string> {
-	const respuesta = await fetch(`/contenido/${ruta}`);
+	const respuesta = await conRed(fetch(`/contenido/${ruta}`));
 	if (!respuesta.ok) {
 		throw new Error(`No se ha podido descargar /contenido/${ruta} (${respuesta.status})`);
 	}
-	return respuesta.text();
+	return conRed(respuesta.text());
 }
 
 /** 64 bits al azar para una partida nueva. Todo el azar del juego sale de este número. */
@@ -176,7 +175,7 @@ export function semillaNueva(): bigint {
  * Carga el WASM una sola vez (sin crear partida). Hace falta antes de usar cualquier función suya. Devuelve
  * la versión del núcleo.
  */
-export function cargarWasm(): Promise<string> {
-	cargado ??= iniciar({ module_or_path: urlWasm }).then(() => version_nucleo());
-	return cargado;
-}
+export const cargarWasm = unaVez(async () => {
+	await conRed(iniciar({ module_or_path: urlWasm }));
+	return version_nucleo();
+});

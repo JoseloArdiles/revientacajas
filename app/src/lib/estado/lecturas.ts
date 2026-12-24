@@ -25,6 +25,11 @@ export function explorado(exploracion: Exploracion): void {
 }
 
 async function apuntar(accion: Accion): Promise<void> {
+	// Recién abierta la partida, el motor puede no tener todavía la lista de insignias, y sin ella no da ninguna: la
+	// daría, sin aviso, con lo siguiente que se hiciera.
+	const { abierta } = juego;
+	await juego.coleccion;
+	if (juego.abierta !== abierta) return;
 	const { eventos, vista } = await juego.jugar(accion);
 	// Con una caja a medias, las insignias las cuenta su resumen: aquí distraerían.
 	if (!vista.en_juego || vista.en_juego.abierta) avisarInsignias(eventos);

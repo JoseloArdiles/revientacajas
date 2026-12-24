@@ -25,6 +25,7 @@ test('curiosear también cuenta: el dial al cero y los créditos hasta el final'
 	await expect(secreto).toBeHidden();
 	await page.keyboard.press('0');
 	await expect(secreto).toBeVisible();
+	await quieta(page);
 	const { violations } = await new AxeBuilder({ page }).analyze();
 	expect(violations).toEqual([]);
 	await page.keyboard.press('Escape');
@@ -45,7 +46,8 @@ test('curiosear también cuenta: el dial al cero y los créditos hasta el final'
 	}
 });
 
-test('el llavero: se elige una llave, se ve qué le falta y se repasa', async ({ page }) => {
+test('el llavero: se elige una llave, se ve qué le falta y se repasa', async ({ page, browserName }) => {
+	test.slow(browserName === 'firefox', 'La pantalla va fluida, pero Playwright tarda en buscar por nombre entre tantas');
 	await entrarCon(page, partida(), '/llavero');
 	await expect(titulo(page, 'Llavero')).toBeVisible();
 	await expect(page.getByText(/piden repaso: unos \d+ minutos?\./)).toBeVisible();

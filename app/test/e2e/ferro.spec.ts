@@ -84,7 +84,12 @@ test('apagarlos y encenderlos los trae otra vez', async ({ page }) => {
 	await expect(entendido(page)).toBeVisible();
 });
 
-test('tocarle cinco veces seguidas tiene premio', async ({ page }) => {
+test('tocarle cinco veces seguidas tiene premio, aunque la lista de insignias tarde en llegar', async ({ page }) => {
+	// La lista se descarga aparte: en un móvil lento, se puede ganar una antes de tenerla.
+	await page.route('**/contenido/coleccion.*.json', async (ruta) => {
+		await new Promise((ya) => setTimeout(ya, 2500));
+		await ruta.continue().catch(() => undefined);
+	});
 	await entrar(page);
 	for (let i = 0; i < 5; i++) await ferro(page).click();
 	await expect(page.getByRole('status').filter({ hasText: 'Clic-clic' })).toBeVisible();

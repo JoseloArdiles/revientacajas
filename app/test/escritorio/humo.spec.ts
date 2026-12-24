@@ -7,20 +7,24 @@
 import { readFileSync } from 'node:fs';
 import type { Page, Route } from '@playwright/test';
 import { initSync, Motor, type Accion } from '../../src/lib/nucleo/generado/nucleo.js';
+import { minutosAhora } from '../../src/lib/nucleo/reloj.ts';
 import type { Borrada, EnLista } from '../../src/lib/partidas/almacen.ts';
 import { expect, invocar, ORIGEN, pedir, powershell, test } from './app.ts';
 
 const LIBRO = 'https://book.rustlang-es.org/';
 
-/** El botón de la portada sin partidas: si se ve, el núcleo está cargado. */
+/** El botón de la portada sin partidas. Sale sin esperar al núcleo. */
 const empezar = (pagina: Page) => pagina.getByRole('link', { name: 'Empezar el golpe' });
+
+/** Espera a la marca que pone la portada cuando el núcleo está listo. */
+const nucleoListo = (pagina: Page) =>
+	expect.poll(() => pagina.evaluate(() => performance.getEntriesByName('nucleo-listo').length)).toBe(1);
 
 test('arranca: la ventana carga, el núcleo está listo y se puede empezar', async ({ app }) => {
 	const { pagina } = app;
 	await expect(empezar(pagina)).toBeVisible({ timeout: 30_000 });
-	// La marca que pone la portada cuando el núcleo está listo...
-	expect(await pagina.evaluate(() => performance.getEntriesByName('nucleo-listo').length)).toBe(1);
-	// ... y el aviso que llega al backend por IPC (`nucleo_listo`), con lo que tardó.
+	await nucleoListo(pagina);
+	// Y el aviso que llega al backend por IPC (`nucleo_listo`), con lo que tardó.
 	await expect.poll(app.salida).toMatch(/nucleo_listo: núcleo .* a los \d+ ms/);
 	console.log(app.salida().match(/nucleo_listo: .*/)?.[0]);
 });
@@ -52,7 +56,7 @@ test('abre el taller y compila «hola» con el rustc del equipo', async ({ app }
 	expect(new URL(pagina.url()).origin).toBe(ORIGEN);
 
 	// El taller encuentra rustc 1.100.0 con wasm32-wasip1 (`estado_taller`).
-	const codigo = pagina.getByLabel('Tu código');
+	const codigo = pagina.getByRole('textbox', { name: 'Tu código' });
 	await expect(codigo).toBeVisible({ timeout: 30_000 });
 	await codigo.fill('fn main() {\n    let quien = "Reme";\n    println!("¡Hola, {quien}!");\n}\n');
 	await pagina.getByRole('button', { name: 'Compilar y ejecutar' }).click();
@@ -65,7 +69,7 @@ test('abre el taller y compila «hola» con el rustc del equipo', async ({ app }
 	await codigo.fill('fn main() {\n    let monedas: u32 = "tres";\n}\n');
 	await pagina.getByRole('button', { name: 'Compilar y ejecutar' }).click();
 	await expect(pagina.getByText('Tu programa no compila: 1 error.')).toBeVisible({ timeout: 60_000 });
-	await expect(pagina.getByText('Artículo E0308')).toBeVisible();
+	await expect(pagina.getByText('Artículo E0308', { exact: true })).toBeVisible();
 });
 
 test('una caja escrita entera pasa sus pruebas, y con la plantilla no', async ({ app }) => {
@@ -113,8 +117,10 @@ test('una partida sigue donde estaba aunque la app se corte de golpe, y se puede
 	});
 	const motor = new Motor(indice, undefined, 7n);
 	const { id } = motor;
+	// Hoy, que es el día que apunta la portada en cuanto la abre.
+	const ahora = minutosAhora();
 	const guardar = async (accion: Accion) => {
-		motor.despachar(accion, 600);
+		motor.despachar(accion, ahora);
 		await pedir(app.pagina, 'guardar_partida', { id, partida: motor.exportar() });
 	};
 	const alias = async () =>
@@ -214,6 +220,8 @@ test('on_navigation: la ventana no sale del origen de la app aunque se salte la 
 }) => {
 	const { pagina } = app;
 	await expect(empezar(pagina)).toBeVisible({ timeout: 30_000 });
+	// Intentar irse corta lo que se esté descargando, aunque luego no se vaya a ningún sitio.
+	await nucleoListo(pagina);
 	const antes = pagina.url();
 	const paginasAntes = pagina.context().pages().length;
 

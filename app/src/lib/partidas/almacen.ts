@@ -3,6 +3,7 @@
 // En la web, en la base de datos del navegador (`navegador.ts`); en el escritorio, en archivos que
 // escribe el programa (`escritorio.ts`). El resto de la interfaz no nota la diferencia: habla con un
 // `Almacen`. Los errores son siempre `Error` con un mensaje en español, listo para enseñar.
+import { unaVez } from '#lib/descargas.ts';
 import { esEscritorio } from '#lib/plataforma.ts';
 import type { PartidaImportada, ResumenPartida } from '#lib/nucleo/motor.ts';
 
@@ -39,6 +40,8 @@ export interface Borrada {
 export type Exportado = 'guardado' | 'cancelado' | 'vacio';
 
 export interface Almacen {
+	/** ¿Hay alguna, aunque esté estropeada? Se sabe sin esperar al núcleo, que en un móvil tarda en llegar. */
+	hayAlguna(): Promise<boolean>;
 	/** La última que se jugó, la primera. Las estropeadas también salen, con el motivo. */
 	lista(): Promise<EnLista[]>;
 	/** El texto de una partida, para dárselo al motor. `null` si no está. */
@@ -60,12 +63,7 @@ export interface Almacen {
 	importar(): Promise<PartidaImportada | null>;
 }
 
-let elegido: Promise<Almacen> | undefined;
-
 /** El almacén de este equipo. */
-export function almacen(): Promise<Almacen> {
-	elegido ??= esEscritorio()
-		? import('./escritorio.ts').then((m) => m.escritorio)
-		: import('./navegador.ts').then((m) => m.navegador);
-	return elegido;
-}
+export const almacen = unaVez<Almacen>(async () =>
+	esEscritorio() ? (await import('./escritorio.ts')).escritorio : (await import('./navegador.ts')).navegador
+);

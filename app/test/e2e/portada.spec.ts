@@ -30,6 +30,35 @@ test('la primera visita no pide nada: se empieza con un botón', async ({ page }
 	await expect(page.getByText('En la web no se compila código.')).toBeVisible();
 });
 
+test('la primera visita enseña el menú y los ajustes sin esperar al núcleo', async ({ page }) => {
+	// El núcleo es lo que más pesa: en un móvil puede tardar segundos. Aquí no llega nunca.
+	let pedido = false;
+	await page.route('**/*.wasm', () => {
+		pedido = true;
+	});
+	await page.goto('/');
+	await expect(page.getByRole('link', { name: 'Empezar el golpe' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Importar progreso' })).toBeVisible();
+	// Pero se va trayendo, para que al empezar ya esté.
+	await expect.poll(() => pedido).toBe(true);
+	await page.goto('/ajustes/aspecto');
+	await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible();
+});
+
+test('si el núcleo no llega, se dice y se puede volver a intentar', async ({ page }) => {
+	let sinRed = true;
+	await page.route('**/*.wasm', (ruta) => (sinRed ? ruta.abort() : ruta.continue()));
+	await page.goto('/');
+	const otraVez = page.getByRole('button', { name: 'Volver a intentarlo' });
+	await expect(otraVez).toBeVisible();
+	await expect(page.getByText('Comprueba tu conexión.')).toBeVisible();
+	sinRed = false;
+	await otraVez.click();
+	await expect.poll(() => page.evaluate(() => performance.getEntriesByName('nucleo-listo').length)).toBe(1);
+	await expect(page.getByRole('link', { name: 'Empezar el golpe' })).toBeVisible();
+	await expect(otraVez).toBeHidden();
+});
+
 test('la partida se exporta y se importa en otro navegador', async ({ page, browser, baseURL }) => {
 	await crearPartida(page, 'Rosa');
 	await page.goto('/ajustes/datos');

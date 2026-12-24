@@ -22,6 +22,7 @@
 	import { cargarWasm } from '#lib/nucleo/motor.ts';
 	import PuertaCamara from '#lib/plano/PuertaCamara.svelte';
 	import { avisarListo, esEscritorio } from '#lib/plataforma.ts';
+	import { cuandoHayaUnRato } from '#lib/rato.ts';
 	import { dondeSeguir } from '#lib/rutas.ts';
 	import ConmutadorTema from '#lib/tema/ConmutadorTema.svelte';
 	import * as textos from '#lib/textos.ts';
@@ -55,12 +56,14 @@
 		if (!hayWasm()) return;
 		error = '';
 		try {
+			// Quien llega por primera vez no tiene nada que abrir: ve el menú ya, y el núcleo viene después.
+			const conPartida = await juego.seguir();
+			lista = true;
+			if (!conPartida) await cuandoHayaUnRato(500);
 			const version = await cargarWasm();
 			// Marca para medir el arranque (criterios del spike S1).
 			performance.mark('nucleo-listo');
 			await avisarListo(version);
-			await juego.seguir();
-			lista = true;
 		} catch (e) {
 			console.error(e);
 			error = e instanceof Error ? e.message : String(e);
@@ -208,7 +211,10 @@
 						</li>
 					{:else}
 						<!-- Quien ya tiene partida no lo ve: solo se descarga la primera vez. -->
-						{#await import('#lib/partidas/Importar.svelte') then { default: Importar }}
+						{#await import('#lib/partidas/Importar.svelte')}
+							<!-- Su hueco, para que al llegar no mueva lo de debajo. -->
+							<li class="hueco"><span class="boton boton--texto"><Icono nombre="importar" />Importar progreso</span></li>
+						{:then { default: Importar }}
 							<li><Importar alImportar={() => {}} /></li>
 						{/await}
 					{/if}
@@ -232,7 +238,7 @@
 			</nav>
 		{/if}
 
-		<footer>
+		<footer class={{ abriendo: hayWasm() && !lista && !error }}>
 			<div class="puerta"><PuertaCamara {vista} alTocarElDial={alDial} /></div>
 			<Pestillos {vista} />
 			{#if VERSION_TEMPRANA}
@@ -291,6 +297,11 @@
 	.puerta,
 	.marco {
 		display: none;
+	}
+	/* En estrecho, el pie va debajo del menú: si se viera antes de que llegue, daría un salto. */
+	.abriendo,
+	.hueco {
+		visibility: hidden;
 	}
 	nav,
 	section {
@@ -439,6 +450,9 @@
 		main > p {
 			grid-area: menu;
 			align-self: start;
+		}
+		.abriendo {
+			visibility: visible;
 		}
 		footer {
 			grid-area: puerta;

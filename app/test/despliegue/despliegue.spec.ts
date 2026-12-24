@@ -141,6 +141,10 @@ test('recorrido sin errores de CSP y sin peticiones a otros orígenes', async ({
 		await page.goto(ruta);
 		// La primera, con el navegador y el servidor recién arrancados, puede tardar unos segundos.
 		await expect(page.locator(lista).first()).toBeVisible({ timeout: 15_000 });
+		if (ruta === '/') {
+			// La portada trae el núcleo después de enseñar el menú: si se corta a medias, Safari lo apunta como error.
+			await page.waitForFunction(() => performance.getEntriesByName('nucleo-listo').length > 0);
+		}
 		if (ruta === '/dev/reto/R00.1') {
 			// Contestar algo: el núcleo (WASM) trabaja de verdad.
 			await page.getByRole('radio').first().check();
@@ -315,11 +319,13 @@ for (const [nombre, red] of Object.entries(REDES)) {
 		await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
 		await page.goto('/');
 		await expect(page.getByRole('link', { name: 'Empezar el golpe' })).toBeVisible({ timeout: 30_000 });
-		// `nucleo-listo` la pone la portada en cuanto el núcleo está cargado (spike S1).
-		const ms = await page.evaluate(() => {
-			const marca = performance.getEntriesByName('nucleo-listo')[0];
-			return marca ? Math.round(marca.startTime) : -1;
-		});
+		// `nucleo-listo` la pone la portada en cuanto el núcleo está cargado (spike S1), después de enseñar el menú.
+		const marca = await page.waitForFunction(
+			() => performance.getEntriesByName('nucleo-listo')[0]?.startTime,
+			undefined,
+			{ timeout: 30_000 }
+		);
+		const ms = Math.round((await marca.jsonValue()) ?? -1);
 		const transferido = await page.evaluate(() =>
 			Math.round(
 				performance

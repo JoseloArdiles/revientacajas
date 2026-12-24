@@ -15,6 +15,7 @@ import {
 import { leerIndice, type Indice } from '#lib/nucleo/indice.ts';
 import { almacen } from '#lib/partidas/almacen.ts';
 import { abrirPartida, nuevaPartida, type PartidaAbierta } from '#lib/partidas/partida.ts';
+import { cuandoHayaUnRato } from '#lib/rato.ts';
 import { ajustes } from './ajustes.svelte.ts';
 
 class Juego {
@@ -24,6 +25,8 @@ class Juego {
 	indice = $state.raw<Indice | undefined>();
 	/** Ya están los nombres de las insignias y el glosario, que se descargan aparte. */
 	conColeccion = $state(false);
+	/** Termina cuando ya están, o cuando no se ha podido: para quien los necesite y pueda esperar. */
+	coleccion: Promise<void> = Promise.resolve();
 
 	/** Cuándo se guardó por última vez, en milisegundos. `undefined`: aún no ha hecho falta. */
 	guardadaEl = $state<number | undefined>();
@@ -127,10 +130,14 @@ class Juego {
 			// Las dos a la vez: con una partida abierta, las pantallas dan por hecho que ya hay vista.
 			this.vista = vista;
 			this.abierta = abierta;
-			cuandoHayaUnRato(async () => {
-				await cargarColeccion(abierta.motor);
-				if (this.abierta === abierta) this.conColeccion = true;
-			});
+			this.coleccion = cuandoHayaUnRato()
+				.then(() => cargarColeccion(abierta.motor))
+				.then(
+					() => {
+						if (this.abierta === abierta) this.conColeccion = true;
+					},
+					(e) => console.error('No se ha podido cargar la colección:', e)
+				);
 		})();
 		this.abriendo = trabajo;
 		try {
@@ -143,15 +150,10 @@ class Juego {
 
 /** La partida con la que se sigue: la última abierta o, si ya no está, la última que se jugó. */
 export async function ultimaPartida(): Promise<string | undefined> {
-	const lista = await (await almacen()).lista();
+	const partidas = await almacen();
+	if (!(await partidas.hayAlguna())) return undefined;
+	const lista = await partidas.lista();
 	return (lista.find((p) => p.id === ajustes.activa) ?? lista[0])?.id;
-}
-
-function cuandoHayaUnRato(hacer: () => Promise<void>) {
-	const tarea = () => void hacer().catch((e) => console.error('No se ha podido cargar la colección:', e));
-	// Safari todavía no tiene `requestIdleCallback`.
-	if ('requestIdleCallback' in globalThis) requestIdleCallback(tarea, { timeout: 2000 });
-	else setTimeout(tarea, 300);
 }
 
 export const juego = new Juego();

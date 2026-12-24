@@ -1,5 +1,6 @@
 // El índice del contenido, visto desde la interfaz: los nombres que no salen en la vista del núcleo. Lo lee
 // también el motor, que es quien decide qué está abierto; aquí solo se buscan rótulos y enlaces.
+import { unaVez } from '#lib/descargas.ts';
 import { descargarContenido, type Parada } from './motor.ts';
 
 export interface SeccionDelLibro {
@@ -38,16 +39,5 @@ export interface Indice {
 	rarezas?: string[];
 }
 
-let leido: Promise<Indice> | undefined;
-
-/** Se descarga una vez. Si falla, la siguiente vuelve a intentarlo. */
-export function leerIndice(): Promise<Indice> {
-	leido ??= descargarContenido('indice.json').then(
-		(texto) => JSON.parse(texto) as Indice,
-		(e) => {
-			leido = undefined;
-			throw e;
-		}
-	);
-	return leido;
-}
+/** Se descarga una vez. */
+export const leerIndice = unaVez(async () => JSON.parse(await descargarContenido('indice.json')) as Indice);

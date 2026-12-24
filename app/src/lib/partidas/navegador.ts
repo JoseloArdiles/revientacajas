@@ -79,9 +79,11 @@ async function en<T>(
 const leer = (cajon: IDBObjectStore, clave: string): Promise<Ficha | undefined> =>
 	pedir<Ficha | undefined>(cajon.get(clave));
 
+const contar = (cajon: IDBObjectStore): Promise<number> =>
+	pedir(cajon.count(IDBKeyRange.bound(PARTIDAS, `${PARTIDAS}\uffff`)));
+
 async function hayHueco(cajon: IDBObjectStore, para: string): Promise<void> {
-	const cuantas = await pedir(cajon.count(IDBKeyRange.bound(PARTIDAS, `${PARTIDAS}\uffff`)));
-	if (cuantas >= MAXIMO_PARTIDAS) {
+	if ((await contar(cajon)) >= MAXIMO_PARTIDAS) {
 		throw new Error(`Ya hay ${MAXIMO_PARTIDAS} partidas: borra una para ${para} otra.`);
 	}
 }
@@ -116,6 +118,8 @@ function esDeOtraVersion(partida: string): boolean {
 }
 
 export const navegador: Almacen = {
+	hayAlguna: async () => (await enEspanol(transaccion('readonly', contar))) > 0,
+
 	async lista() {
 		const fichas = await en('readonly', (cajon) => bajo<Ficha>(cajon, PARTIDAS));
 		return fichas

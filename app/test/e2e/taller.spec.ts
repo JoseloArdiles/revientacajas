@@ -60,6 +60,9 @@ const ejecutado = (cambios: Partial<InformeEjecucion> = {}): InformeEjecucion =>
 	...cambios
 });
 
+/** `fill` deja vacío el editor en Firefox, y el taller solo existe en la app de escritorio, que nunca lo es. */
+const SIN_FIREFOX = 'El taller no se abre nunca en Firefox, y ahí las pruebas no pueden pegar el código entero';
+
 /** Cambia el código como quien lo pega. */
 async function escribir(page: Page, codigo: string) {
 	await page.getByRole('textbox', { name: 'Tu código' }).fill(codigo);
@@ -149,7 +152,8 @@ test('sin Rust, con uno antiguo o si falla, se dice qué hacer', async ({ page }
 	await expect(page.getByRole('heading', { name: 'No se ha podido preparar el taller' })).toBeVisible();
 });
 
-test('práctica libre: se escribe, se guarda, se compila y se ejecuta', async ({ page }) => {
+test('práctica libre: se escribe, se guarda, se compila y se ejecuta', async ({ page, browserName }) => {
+	test.skip(browserName === 'firefox', SIN_FIREFOX);
 	let toca = ejecutado({ compila: false, ejecucion: null, diagnosticos: [TIPOS] });
 	const app = await Escritorio.en(page, {
 		etapas_del_taller: () => [],
@@ -249,7 +253,8 @@ test('una etapa se ejecuta, pasa sus pruebas y cuenta para el expediente', async
 	await expect(page.getByRole('heading', { name: 'Esta página no existe en Herrumbre' })).toBeVisible();
 });
 
-test('la caja del distrito se escribe, se pone a prueba y se abre', async ({ page }) => {
+test('la caja del distrito se escribe, se pone a prueba y se abre', async ({ page, browserName }) => {
+	test.skip(browserName === 'firefox', SIN_FIREFOX);
 	const plantilla = 'fn bonus(intentos: u32) -> u32 {\n    todo!()\n}\n';
 	const buena: Archivo = { ruta: 'src/main.rs', codigo: 'fn bonus(intentos: u32) -> u32 {\n    intentos * 10\n}\n' };
 	const prueba = (nombre: string, bien: boolean): PruebaHecha => ({
