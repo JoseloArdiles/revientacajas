@@ -122,7 +122,9 @@ export class Jugador {
 		} else if (respuesta.tipo === 'Orden' && cuerpo.tipo === 'Ordenar') {
 			for (const cual of respuesta.lineas) {
 				const texto = cuerpo.lineas[cual]!.map((f) => f.texto).join('');
-				await page.locator('.bandeja').getByRole('button', { name: texto }).first().click();
+				// El nombre entero: `botin % ladrones` también está dentro de la trampa `botin % ladrones;`.
+				const ficha = { name: `Añadir al programa: ${texto}`, exact: true };
+				await page.locator('.bandeja').getByRole('button', ficha).first().click();
 			}
 		} else if (respuesta.tipo === 'Preguntas' && cuerpo.tipo === 'LeerFicha') {
 			for (const [i, cual] of respuesta.por_pregunta.entries()) {

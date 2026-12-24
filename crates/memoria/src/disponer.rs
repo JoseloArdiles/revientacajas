@@ -88,6 +88,14 @@ const MAXIMO_DE_HUECOS_LIBRES: usize = 8;
 /// Lo que ocupa una letra de código a 16 y a 13 píxeles, redondeado hacia arriba.
 const LETRA_GRANDE: i32 = 10;
 const LETRA: i32 = 8;
+/// En las cocheras: el tranvía, la vía principal, y una parada con su letrero debajo de la vía.
+const TRANVIA: (i32, i32) = (44, 24);
+const ALTO_VIA: i32 = 32;
+const ANCHO_PARADA: i32 = 52;
+const ALTO_PARADA: i32 = 62;
+/// El sitio del dibujo, a la derecha del texto: el desvío de una aguja y la vuelta de un circuito.
+const ANCHO_DESVIO: i32 = 128;
+const ALTO_DESVIO: i32 = 60;
 
 /// Todo lo que la piel necesita para dibujar un paso.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -417,7 +425,14 @@ pub fn disponer_con(escena: &Escena, ancho: i32, reserva: Reserva) -> (Disposici
     if franja > 0 {
         y += franja + HUECO;
     }
-    if let Some(tablero) = &escena.tablero {
+    let vias = escena
+        .tablero
+        .as_ref()
+        .is_some_and(|t| t.clase == ClaseTablero::Vias);
+    if let Some(tablero) = escena.tablero.as_ref().filter(|_| vias) {
+        usa.alto_tablero = plano.colocar_vias(tablero, entera(y), reserva.alto_tablero);
+        y += usa.alto_tablero.max(reserva.alto_tablero) + HUECO;
+    } else if let Some(tablero) = &escena.tablero {
         usa.alto_tablero = plano.colocar_tablero(tablero, entera(y), reserva.alto_tablero);
         y += usa.alto_tablero.max(reserva.alto_tablero) + HUECO;
     }
@@ -430,10 +445,11 @@ pub fn disponer_con(escena: &Escena, ancho: i32, reserva: Reserva) -> (Disposici
         }
     }
 
-    // 2. La memoria, salvo que la lámina sea solo el tablero o los talleres.
+    // 2. La memoria, salvo que la lámina sea solo el tablero o los talleres. La de las cocheras va en su
+    //    tabla de traza, no en el dibujo.
     let mut fondo = y - HUECO;
     let algo_encima = escena.tablero.is_some() || escena.con_talleres;
-    if !(reserva.sin_memoria && usa.sin_memoria && algo_encima) {
+    if !vias && !(reserva.sin_memoria && usa.sin_memoria && algo_encima) {
         fondo = plano.colocar_memoria(y, util, reserva, &mut usa);
     }
     if let Some(bascula) = &escena.bascula {
@@ -449,7 +465,7 @@ pub fn disponer_con(escena: &Escena, ancho: i32, reserva: Reserva) -> (Disposici
     }
 
     // 3. Los rótulos, debajo.
-    if !escena.rotulos.is_empty() {
+    if !vias && !escena.rotulos.is_empty() {
         fondo = plano.colocar_rotulos(entera(fondo + 2 * HUECO));
     }
 
@@ -578,6 +594,7 @@ impl Plano<'_> {
             ClaseTablero::Insignias => "Insignias (traits)",
             ClaseTablero::Ensayos => "Ensayos (pruebas)",
             ClaseTablero::Maquina => "La máquina del Escribano",
+            ClaseTablero::Vias => "Cocheras",
         };
         let sitio = self.nodos.len();
         let filas = tablero
@@ -639,6 +656,129 @@ impl Plano<'_> {
                 },
             ),
         );
+        alto
+    }
+
+    /// Las cocheras: la vía principal y, debajo, un renglón por cada bucle, con sus paradas en otro, y
+    /// por cada aguja. El tranvía, encima de todo, donde esté el programa.
+    fn colocar_vias(&mut self, tablero: &Tablero, zona: Caja, reservado: i32) -> i32 {
+        let izquierda = zona.x + RELLENO_BANDEJA;
+        let derecha = zona.x + zona.ancho - RELLENO_BANDEJA;
+        let vacia = Pieza::Zona {
+            titulo: "Cocheras (if y bucles)".into(),
+            vacia: false,
+        };
+        let sitio = self.nodos.len();
+        self.nodos.push(nodo("zona-tablero", zona, vacia));
+
+        let via = Caja {
+            x: izquierda,
+            y: zona.y + TITULO_ZONA,
+            ancho: derecha - izquierda,
+            alto: ALTO_VIA,
+        };
+        let sin_texto = |clase| Pieza::Tarjeta {
+            tarjeta: clase,
+            estado: EstadoTarjeta::Quieta,
+            titulo: Vec::new(),
+            detalle: Vec::new(),
+        };
+        self.nodos
+            .push(nodo("via", via, sin_texto(ClaseTarjeta::Via)));
+
+        let filas = tablero.tarjetas.iter().map(|t| t.fila + 1).max();
+        let mut y = via.y + ALTO_VIA + HUECO;
+        for fila in 0..filas.unwrap_or(0) {
+            let mut x = izquierda;
+            let mut alto_renglon = 0;
+            for t in tablero.tarjetas.iter().filter(|t| t.fila == fila) {
+                let margen = izquierda + i32::from(t.sangria) * 2 * SANGRIA_AMBITO;
+                x = x.max(margen);
+                let largo = t.titulo.chars().count() as i32 * LETRA + 16;
+                if matches!(t.clase, ClaseTarjeta::Parada | ClaseTarjeta::Anden) {
+                    // Una detrás de otra, pegadas: la vía no se corta. Las que no caben, debajo.
+                    let minimo = if t.clase == ClaseTarjeta::Parada {
+                        ANCHO_PARADA
+                    } else {
+                        2 * ANCHO_PARADA
+                    };
+                    let ancho = largo.max(minimo).min(derecha - margen);
+                    if x > margen && x + ancho > derecha {
+                        x = margen;
+                        y += ALTO_PARADA + HUECO;
+                    }
+                    let caja = Caja {
+                        x,
+                        y,
+                        ancho,
+                        alto: ALTO_PARADA,
+                    };
+                    self.tarjeta(&t.id, caja, t.clase, t.estado, &t.titulo, &t.detalle);
+                    alto_renglon = ALTO_PARADA;
+                    x += ancho;
+                    if let Some(n) = self.nodos.last_mut() {
+                        n.alto = ALTO_PARADA;
+                    }
+                } else {
+                    let caja = Caja {
+                        x,
+                        y,
+                        ancho: derecha - x - ANCHO_DESVIO,
+                        alto: 0,
+                    };
+                    let alto = self.tarjeta(&t.id, caja, t.clase, t.estado, &t.titulo, &t.detalle);
+                    alto_renglon = alto.max(ALTO_DESVIO);
+                    // El texto deja a su derecha el sitio del dibujo.
+                    if let Some(n) = self.nodos.last_mut() {
+                        n.alto = alto_renglon;
+                        n.ancho += ANCHO_DESVIO;
+                    }
+                }
+            }
+            y += alto_renglon.max(ALTO_PARADA) + HUECO;
+        }
+        let alto = (y - zona.y).max(reservado);
+        self.nodos[sitio].alto = alto;
+
+        // El tranvía: encima de su parada, en la rama que toque de la aguja o en la vía principal.
+        let (ancho, alto_tranvia) = TRANVIA;
+        let donde = self.escena.definiciones.tranvia.as_ref();
+        let donde = donde.and_then(|id| self.nodos.iter().find(|n| n.id == *id));
+        let (x, y) = match donde {
+            Some(n) => match n.pieza {
+                Pieza::Tarjeta {
+                    tarjeta: ClaseTarjeta::Parada,
+                    ..
+                } => (n.x + (n.ancho - ancho) / 2, n.y),
+                Pieza::Tarjeta {
+                    tarjeta: ClaseTarjeta::Aguja,
+                    estado,
+                    ..
+                } => {
+                    let x = n.x + n.ancho - ancho - 6;
+                    match estado {
+                        EstadoTarjeta::Bien => (x, n.y + 4),
+                        EstadoTarjeta::Mal => (x, n.y + n.alto - alto_tranvia - 4),
+                        // Con el semáforo en gris no pasa.
+                        _ => (
+                            n.x + n.ancho - ANCHO_DESVIO,
+                            n.y + (n.alto - alto_tranvia) / 2,
+                        ),
+                    }
+                }
+                _ => (n.x + n.ancho - ancho - 6, n.y + (n.alto - alto_tranvia) / 2),
+            },
+            None if tablero.tarjetas.is_empty() => (via.x + 6, via.y),
+            None => (derecha - ancho - 6, via.y),
+        };
+        let caja = Caja {
+            x,
+            y,
+            ancho,
+            alto: alto_tranvia,
+        };
+        self.nodos
+            .push(nodo("tranvia", caja, sin_texto(ClaseTarjeta::Tranvia)));
         alto
     }
 

@@ -1,7 +1,11 @@
-//! Los nombres que aparecen en un programa y hasta dónde llega cada sentencia. Usa el analizador
-//! léxico real de `rustc`.
+//! Los nombres que aparecen en un programa y hasta dónde llega cada sentencia.
+//!
+//! Las sentencias las mira solo el validador, con el analizador léxico real de `rustc`. Los nombres hacen
+//! falta también en la web, y ahí ese analizador ocupa demasiado: trae las tablas de todos los alfabetos
+//! (plan 6.12.1). Por eso [`nombres`] trocea el código por su cuenta, y las pruebas comprueban que dice lo
+//! mismo que el de `rustc` en todos los guiones.
 
-use rustc_lexer::{FrontmatterAllowed, LiteralKind, TokenKind, tokenize};
+use rustc_lexer::{FrontmatterAllowed, TokenKind, tokenize};
 
 /// Un nombre escrito en el código.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -17,20 +21,18 @@ pub struct Nombre {
 /// `println!`, los `{nombre}` de los argumentos en línea.
 pub fn nombres(codigo: &str) -> Vec<Nombre> {
     let mut nombres = Vec::new();
-    let (mut linea, mut columna, mut inicio) = (1, 1, 0);
-    for token in tokenize(codigo, FrontmatterAllowed::No) {
-        let fin = inicio + token.len as usize;
-        let texto = &codigo[inicio..fin];
-        match token.kind {
-            TokenKind::Ident | TokenKind::RawIdent => nombres.push(Nombre {
+    let (mut linea, mut columna) = (1, 1);
+    let mut resto = codigo;
+    while !resto.is_empty() {
+        let (trozo, largo) = primer_trozo(resto);
+        let (texto, siguiente) = resto.split_at(largo);
+        match trozo {
+            Trozo::Nombre => nombres.push(Nombre {
                 texto: texto.trim_start_matches("r#").into(),
                 linea,
                 columna,
             }),
-            TokenKind::Literal {
-                kind: LiteralKind::Str { .. } | LiteralKind::RawStr { .. },
-                ..
-            } => {
+            Trozo::Cadena => {
                 for (sitio, nombre) in argumentos_en_linea(texto) {
                     // Una cadena puede seguir en la línea de abajo.
                     let (l, c) = avanzar(linea, columna, &texto[..sitio]);
@@ -41,12 +43,131 @@ pub fn nombres(codigo: &str) -> Vec<Nombre> {
                     });
                 }
             }
-            _ => {}
+            Trozo::Otro => {}
         }
         (linea, columna) = avanzar(linea, columna, texto);
-        inicio = fin;
+        resto = siguiente;
     }
     nombres
+}
+
+/// Lo que interesa de un trozo de código.
+#[derive(Clone, Copy)]
+enum Trozo {
+    Nombre,
+    /// `"..."` o `r"..."`: puede llevar argumentos en línea. Las de bytes (`b"..."`) no.
+    Cadena,
+    Otro,
+}
+
+/// El primer trozo del código, que no está vacío, y cuántos bytes ocupa.
+fn primer_trozo(codigo: &str) -> (Trozo, usize) {
+    let sigue = |c: char| c.is_alphanumeric() || c == '_';
+    let mientras = |t: &str, vale: fn(char) -> bool| t.find(|c| !vale(c)).unwrap_or(t.len());
+    let primera = codigo.chars().next().unwrap_or(' ');
+
+    if codigo.starts_with("//") {
+        return (Trozo::Otro, codigo.find('\n').unwrap_or(codigo.len()));
+    }
+    if codigo.starts_with("/*") {
+        return (Trozo::Otro, comentario(codigo));
+    }
+    if primera == '"' {
+        return (Trozo::Cadena, hasta_el_cierre(codigo, '"'));
+    }
+    if primera == '\'' {
+        // `'x'` y `'\n'` son letras; `'a`, la marca de una vida.
+        let mut letras = codigo[1..].chars();
+        let escapada = letras.next() == Some('\\');
+        return (
+            Trozo::Otro,
+            if escapada || letras.next() == Some('\'') {
+                hasta_el_cierre(codigo, '\'')
+            } else {
+                1 + mientras(&codigo[1..], sigue)
+            },
+        );
+    }
+    if primera.is_ascii_digit() {
+        // Con su sufijo (`5u32`) y sus decimales, pero sin tocar `1..4` ni `2.pow(3)`.
+        let largo = mientras(codigo, sigue);
+        let decimales = codigo[largo..]
+            .strip_prefix('.')
+            .filter(|t| t.starts_with(|c: char| c.is_ascii_digit()))
+            .map_or(0, |t| 1 + mientras(t, sigue));
+        return (Trozo::Otro, largo + decimales);
+    }
+    if !sigue(primera) {
+        return (Trozo::Otro, primera.len_utf8());
+    }
+
+    // Una palabra. Pegada a unas comillas, puede ser el principio de una cadena: `r"..."`, `b'x'`...
+    let largo = mientras(codigo, sigue);
+    let (palabra, detras) = codigo.split_at(largo);
+    let trozo = if palabra == "r" {
+        Trozo::Cadena
+    } else {
+        Trozo::Otro
+    };
+    match palabra {
+        "r" | "br" | "cr" => {
+            let vallas = mientras(detras, |c| c == '#');
+            if let Some(dentro) = detras[vallas..].strip_prefix('"') {
+                let cierre = format!("\"{}", &detras[..vallas]);
+                let fin = dentro.find(&cierre).map_or(codigo.len(), |donde| {
+                    largo + vallas + 1 + donde + cierre.len()
+                });
+                return (trozo, fin);
+            }
+            // `r#type`: un nombre que coincide con una palabra de Rust.
+            if palabra == "r" && vallas == 1 && detras[1..].starts_with(sigue) {
+                return (Trozo::Nombre, 2 + mientras(&detras[1..], sigue));
+            }
+        }
+        "b" | "c" if detras.starts_with('"') => {
+            return (trozo, largo + hasta_el_cierre(detras, '"'));
+        }
+        "b" if detras.starts_with('\'') => {
+            return (trozo, largo + hasta_el_cierre(detras, '\''));
+        }
+        _ => {}
+    }
+    (Trozo::Nombre, largo)
+}
+
+/// Los bytes de un texto entre comillas, con las dos: se salta las que llevan delante una `\`.
+fn hasta_el_cierre(texto: &str, comilla: char) -> usize {
+    let mut letras = texto.char_indices().skip(1);
+    while let Some((i, c)) = letras.next() {
+        if c == comilla {
+            return i + 1;
+        }
+        if c == '\\' {
+            letras.next();
+        }
+    }
+    texto.len()
+}
+
+/// Los bytes de un comentario `/* ... */`, que puede llevar otros dentro.
+fn comentario(texto: &str) -> usize {
+    let (mut hondo, mut i) = (0, 0);
+    while i < texto.len() {
+        let par = texto.as_bytes().get(i..i + 2);
+        match par {
+            Some(b"/*") => hondo += 1,
+            Some(b"*/") => hondo -= 1,
+            _ => {
+                i += 1;
+                continue;
+            }
+        }
+        i += 2;
+        if hondo == 0 {
+            return i;
+        }
+    }
+    texto.len()
 }
 
 /// Una línea del programa.
@@ -216,7 +337,87 @@ fn argumentos_en_linea(cadena: &str) -> Vec<(usize, &str)> {
 
 #[cfg(test)]
 mod pruebas {
+    use rustc_lexer::LiteralKind;
+
     use super::*;
+
+    /// Lo mismo que [`nombres`], con el analizador de `rustc`: es quien tiene la razón.
+    fn nombres_de_rustc(codigo: &str) -> Vec<Nombre> {
+        let mut nombres = Vec::new();
+        let (mut linea, mut columna, mut inicio) = (1, 1, 0);
+        for token in tokenize(codigo, FrontmatterAllowed::No) {
+            let fin = inicio + token.len as usize;
+            let texto = &codigo[inicio..fin];
+            match token.kind {
+                TokenKind::Ident | TokenKind::RawIdent => nombres.push(Nombre {
+                    texto: texto.trim_start_matches("r#").into(),
+                    linea,
+                    columna,
+                }),
+                TokenKind::Literal {
+                    kind: LiteralKind::Str { .. } | LiteralKind::RawStr { .. },
+                    ..
+                } => {
+                    for (sitio, nombre) in argumentos_en_linea(texto) {
+                        // Una cadena puede seguir en la línea de abajo.
+                        let (l, c) = avanzar(linea, columna, &texto[..sitio]);
+                        nombres.push(Nombre {
+                            texto: nombre.into(),
+                            linea: l,
+                            columna: c,
+                        });
+                    }
+                }
+                _ => {}
+            }
+            (linea, columna) = avanzar(linea, columna, texto);
+            inicio = fin;
+        }
+        nombres
+    }
+
+    #[test]
+    fn dice_lo_mismo_que_rustc() {
+        let codigo = r##"
+            fn mas_larga<'a>(uno: &'a str, _otro: &'static str) -> &'a str { uno }
+            /* fuera /* dentro {no} */ fuera */ // {tampoco} "ni" 'esto
+            fn main() {
+                let (año, r#type, r, b) = (5u32, 1.5e3, 0xFF_u8, 1_000.25f64);
+                for i in 1..4 { 2.pow(3); (1..=3).rev(); par.0.1; 1.max(2) }
+                let letras = ['a', '\'', '\\', '\u{1F600}', 'ñ', '"', b'x', b'\''];
+                println!("{año} {{no}} \"{type:?}\" {0} \\", r"{r}\", r#"{b} "x""#, b"{no}", br"{no}");
+                'fuera: loop { break 'fuera; }
+                let _ = c"{no}"; let s = "a
+                    {uno}"; x::<Vec<_>>(|a| a?);
+            }
+        "##;
+        assert_eq!(nombres(codigo), nombres_de_rustc(codigo));
+        // A medio escribir también: lo que no se cierra llega hasta el final.
+        for cortado in ["\"abc {x}", "'", "'\\", "/* a", "r#\"{x}", "b'", "1.", "«»"] {
+            assert_eq!(nombres(cortado), nombres_de_rustc(cortado), "{cortado}");
+        }
+    }
+
+    /// Con todos los programas de las láminas del juego.
+    #[cfg(feature = "toml")]
+    #[test]
+    fn dice_lo_mismo_que_rustc_en_todos_los_guiones() {
+        let distritos = concat!(env!("CARGO_MANIFEST_DIR"), "/../../contenido/distritos");
+        let mut mirados = 0;
+        for distrito in std::fs::read_dir(distritos).unwrap() {
+            let Ok(guiones) = std::fs::read_dir(distrito.unwrap().path().join("guiones")) else {
+                continue;
+            };
+            for guion in guiones {
+                let texto = std::fs::read_to_string(guion.unwrap().path()).unwrap();
+                let guion = crate::leer_toml(&texto).unwrap();
+                let de_rustc = nombres_de_rustc(&guion.codigo);
+                assert_eq!(nombres(&guion.codigo), de_rustc, "{}", guion.id);
+                mirados += 1;
+            }
+        }
+        assert!(mirados > 0);
+    }
 
     #[test]
     fn encuentra_los_nombres_y_su_sitio() {

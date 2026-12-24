@@ -1,0 +1,35 @@
+# Guion G04-el-semaforo-en-gris: un número no es una condición (C04.1). No compila: E0308.
+id = "G04-el-semaforo-en-gris"
+titulo = "Un número no enciende el semáforo"
+escena = "vias"
+codigo = '''
+fn main() {
+    let alarmas: u32 = 2;
+    if alarmas {
+        println!("Suena la sirena.");
+    }
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0308", linea = 3 }] }
+lineas_sin_paso = [
+    { linea = 4, motivo = "el Escribano para en la línea 3: no se sabe qué vía tomar" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "El Escribano revisa el recorrido antes de que salga el tranvía."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "alarmas", tipo = "u32", valor = { entero = 2 } }]
+narracion = "`alarmas` es un `u32`: un número."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "alarmas" },
+    { op = "decidir", condicion = "alarmas" },
+    { op = "rechazar", codigo = "E0308", mensaje = "la condición de un `if` tiene que ser un `bool`, y `alarmas` es un `u32`." },
+]
+narracion = "El semáforo solo entiende `true` o `false`. Con un número se queda en gris: hay que preguntar algo, como `alarmas > 0`."

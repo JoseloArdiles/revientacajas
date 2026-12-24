@@ -18,6 +18,7 @@
 	import CodigoLeible from '#lib/codigo/CodigoLeible.svelte';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { consejo } from '#lib/ferro/consejos.svelte.ts';
+	import EnVozAlta from '#lib/interfaz/EnVozAlta.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import type { GuionResuelto, PasoGuion } from '#lib/nucleo/laminas.ts';
 	import Escenario from './Escenario.svelte';
@@ -25,6 +26,7 @@
 	import { cintasDe, duracionDelPaso } from './lamina.ts';
 	import Manivela from './Manivela.svelte';
 	import Tabla from './Tabla.svelte';
+	import Traza from './Traza.svelte';
 
 	interface Propiedades {
 		guion: GuionResuelto;
@@ -186,7 +188,10 @@
 					</ul>
 				</div>
 			{/if}
-			{#if !revision}
+			{#if guion.traza && !comoTabla}
+				<!-- Lo que se imprime va en su última columna: no hace falta la terminal. -->
+				<Traza {guion} paso={paso.numero} />
+			{:else if !revision}
 				<div class="terminal" aria-label="Salida del programa" role="region">
 					{#if paso.terminal.length === 0}
 						<span class="vacia">Todavía no se ha impreso nada.</span>
@@ -249,6 +254,7 @@
 			{#each trozos(paso.narracion) as t, i (i)}{#if t.codigo}<code>{t.texto}</code
 					>{:else}{t.texto}{/if}{/each}
 		</p>
+		<EnVozAlta texto={paso.narracion} que="la explicación de este paso" />
 		<p class="solo-lector" role="status">{aviso}</p>
 		<div {@attach consejo('lamina')}>
 			<Manivela paso={paso.numero} {total} {reproduciendo} {ir} {alternar} {avisar} />

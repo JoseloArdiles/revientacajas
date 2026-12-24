@@ -1,0 +1,90 @@
+# Guion G04-la-palanca-de-freno: `loop` y `break` con valor (C04.4). Compila.
+id = "G04-la-palanca-de-freno"
+titulo = "Dar vueltas hasta que alguien frene"
+escena = "vias"
+codigo = '''
+fn main() {
+    let mut intentos = 0;
+    let clave = loop {
+        intentos += 1;
+        if intentos == 3 {
+            break intentos * 10;
+        }
+    };
+    println!("La clave es {clave}.");
+}
+'''
+resultado = { tipo = "compila", salida = "La clave es 30.\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "El tranvía sale de las cocheras."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "intentos", mutable = true, valor = { entero = 0 } }]
+narracion = "`intentos` empieza en 0 y va a cambiar: por eso lleva `mut`."
+
+[[paso]]
+linea = 3
+ops = [{ op = "circuito", bucle = "loop" }, { op = "vuelta", numero = 1 }]
+narracion = "`loop` es una vía circular: no tiene final. Da vueltas hasta que alguien tire del freno."
+
+[[paso]]
+linea = 4
+ops = [{ op = "calcular", variable = "intentos", operador = "suma", numero = 1 }]
+narracion = "`intentos` pasa a valer 1."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "intentos" },
+    { op = "decidir", condicion = "intentos == 3", resultado = false },
+]
+narracion = "Todavía no son 3: la aguja da `false` y no se llega al freno."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "vuelta", numero = 2 },
+    { op = "calcular", variable = "intentos", operador = "suma", numero = 1 },
+]
+narracion = "Otra vuelta. `intentos` pasa a valer 2: lo que se declaró fuera del bucle no se pierde."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "intentos" },
+    { op = "decidir", condicion = "intentos == 3", resultado = false },
+]
+narracion = "2 tampoco es 3."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "vuelta", numero = 3 },
+    { op = "calcular", variable = "intentos", operador = "suma", numero = 1 },
+]
+narracion = "Tercera vuelta: `intentos` vale 3."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "intentos" },
+    { op = "decidir", condicion = "intentos == 3", resultado = true },
+]
+narracion = "Ahora sí: la aguja se pone en verde y el tranvía va hacia el freno."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "intentos" },
+    { op = "frenar", valor = { entero = 30 }, a = "clave" },
+]
+narracion = "`break` es la palanca de freno. Con un valor detrás, deja un paquete en el andén: 30. Ese es el valor del `loop`."
+
+[[paso]]
+linea = 9
+ops = [{ op = "usar", variable = "clave" }, { op = "imprimir", texto = "La clave es 30." }]
+narracion = "`break` no acaba el programa, solo el bucle: el tranvía sigue por la vía principal."

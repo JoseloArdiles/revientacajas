@@ -46,6 +46,8 @@ pub struct GuionResuelto {
     pub enlaces: Vec<Enlace>,
     /// Las columnas de «Ver como tabla»: las variables, en el orden en que aparecen.
     pub columnas: Vec<String>,
+    /// La escena no dibuja la memoria: las variables se siguen en una tabla de traza.
+    pub traza: bool,
     /// El error del Escribano, si el programa no compila.
     pub error: Option<ErrorPrestamo>,
 }
@@ -161,6 +163,7 @@ pub fn preparar(guion: &Guion, ancho: i32) -> Result<GuionResuelto, ErrorGuion> 
         cintas: resuelto.cintas,
         duenos,
         enlaces,
+        traza: guion.escena == "vias",
         columnas: columnas.into_iter().map(|c| c.titulo).collect(),
         error: resuelto.error,
     })

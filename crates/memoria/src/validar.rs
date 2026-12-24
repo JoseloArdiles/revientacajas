@@ -31,7 +31,7 @@ pub fn validar(guion: &Guion) -> Vec<String> {
     }
     if Clase::de(&guion.escena).is_none() {
         problemas.push(format!(
-            "escena «{}»: tiene que ser memoria, molde, taller, rampas, cinta, organigrama, insignias, ensayos o maquina",
+            "escena «{}»: tiene que ser memoria, molde, taller, vias, rampas, cinta, organigrama, insignias, ensayos o maquina",
             guion.escena
         ));
     }
@@ -118,6 +118,15 @@ pub fn validar(guion: &Guion) -> Vec<String> {
                     ));
                 }
             }
+            // En las cocheras no se dibuja la memoria: lo que se cuenta es lo que está escrito.
+            if let Some(escrito) = escrito_en_las_vias(op, guion.escena == "vias")
+                && !lineas[linea - 1].contains(escrito)
+            {
+                problemas.push(format!(
+                    "paso {n}: la línea {linea} no dice `{escrito}` («{}»)",
+                    lineas[linea - 1].trim()
+                ));
+            }
             // Cada variable que nombra el paso tiene que estar escrita en su línea de código (o en
             // las que siguen, si la sentencia no cabe en una). Así un paso no puede contar algo de
             // una variable que esa línea ni menciona.
@@ -187,6 +196,17 @@ fn solo_al_ejecutar(op: &Op) -> Option<&'static str> {
         } => "una `etapa` posterior a la revisión",
         _ => return None,
     })
+}
+
+/// Lo que una operación de la escena `vias` da por escrito en su línea.
+fn escrito_en_las_vias(op: &Op, vias: bool) -> Option<&str> {
+    match op {
+        Op::Circuito { bucle, .. } => Some(bucle),
+        Op::Frenar { .. } => Some("break"),
+        Op::Saltar { .. } => Some("continue"),
+        Op::Decidir { condicion, .. } if vias => Some(condicion),
+        _ => None,
+    }
 }
 
 /// `G05-mover-string`: G, dos cifras, guion y palabras en minúsculas separadas por guiones.

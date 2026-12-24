@@ -19,8 +19,8 @@ ts = ["dep:tsify", "dep:wasm-bindgen"]
 # Los guiones llegan a la web en JSON.
 json = { path = "../json" }
 serde.workspace = true
-# El analizador léxico real de rustc, la misma versión exacta que usa `nucleo` (plan 6.3.1). Sirve
-# para comprobar que cada variable que nombra un paso aparece de verdad en su línea de código.
+# El analizador léxico real de rustc, la misma versión exacta que usa `nucleo` (plan 6.3.1). Sirve al
+# validador para saber hasta dónde llega cada sentencia. En el WASM no va: ahí no se valida.
 rustc_lexer = { package = "ra-ap-rustc_lexer", version = "=0.190.0" }
 toml = { version = "1.2.3", optional = true }
 tsify = { version = "0.5.8", default-features = false, features = ["json"], optional = true }

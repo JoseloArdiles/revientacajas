@@ -15,11 +15,14 @@
 	//   la caja vacía `()`, una caja abierta;
 	// - la báscula: candado si se bloquea, flecha en redondo si da la vuelta, visto si cabe.
 	import type { Nodo } from '#lib/nucleo/laminas.ts';
+	import Vias from './Vias.svelte';
 
 	let { nodo, prefijo }: { nodo: Nodo; prefijo: string } = $props();
 	const p = $derived(nodo.pieza);
 	const w = $derived(nodo.ancho);
 	const h = $derived(nodo.alto);
+	/** Las tarjetas de las cocheras (L04) tienen su propio dibujo. */
+	const DE_LAS_VIAS = new Set(['via', 'tranvia', 'circuito', 'parada', 'aguja', 'anden']);
 	const UNIDADES = { bytes: 'bytes', huecos: 'huecos', perchas: 'perchas' } as const;
 	/** El alto del renglón del nombre: debajo, si es un formulario, van sus campos. */
 	const RENGLON = 48;
@@ -234,6 +237,8 @@
 			<text class="letra" x="8" y={h / 2 + 5}>{p.texto}</text>
 		{/each}
 	</g>
+{:else if p.clase === 'tarjeta' && DE_LAS_VIAS.has(p.tarjeta)}
+	<Vias {nodo} />
 {:else if p.clase === 'tarjeta'}
 	<g class="tarjeta {p.estado}">
 		<rect width={w} height={h} rx="5" />

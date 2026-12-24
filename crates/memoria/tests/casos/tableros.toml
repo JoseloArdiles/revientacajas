@@ -608,3 +608,88 @@ pasos = [
   [3, [{ op = "declarar", variable = "apodo", valor = { literal = "caña" } }]],
   [4, [{ op = "imprimir", texto = "G caña" }]],
 ]
+
+[[caso]]
+nombre = "un-while-hasta-que-la-aguja-se-pone-en-rojo"
+espera = "compila"
+escena = "vias"
+salida = "quedan 2\nquedan 1\n"
+codigo = '''
+fn main() {
+    let mut vidas = 2;
+    while vidas > 0 {
+        println!("quedan {vidas}");
+        vidas -= 1;
+    }
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "vidas", mutable = true, valor = { entero = 2 } }]],
+  [3, [
+    { op = "circuito", bucle = "while vidas > 0" },
+    { op = "decidir", condicion = "vidas > 0", resultado = true },
+    { op = "vuelta", numero = 1 },
+  ]],
+  [4, [{ op = "usar", variable = "vidas" }, { op = "imprimir", texto = "quedan 2" }]],
+  [5, [{ op = "calcular", variable = "vidas", operador = "resta", numero = 1 }]],
+  [3, [{ op = "decidir", condicion = "vidas > 0", resultado = true }, { op = "vuelta", numero = 2 }]],
+  [4, [{ op = "usar", variable = "vidas" }, { op = "imprimir", texto = "quedan 1" }]],
+  [5, [{ op = "calcular", variable = "vidas", operador = "resta", numero = 1 }]],
+  [3, [{ op = "decidir", condicion = "vidas > 0", resultado = false }, { op = "acabar" }]],
+]
+
+[[caso]]
+nombre = "dos-circuitos-y-una-etiqueta"
+espera = "compila"
+escena = "vias"
+salida = "1-1\n2-1\nfuera\n"
+codigo = '''
+fn main() {
+    'pasillos: for pasillo in 1..=3 {
+        for puerta in [1, 2] {
+            println!("{pasillo}-{puerta}");
+            if pasillo == 2 {
+                break 'pasillos;
+            }
+            continue 'pasillos;
+        }
+    }
+    println!("fuera");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "circuito", bucle = "'pasillos: for pasillo in 1..=3" }, { op = "vuelta", numero = 1 }]],
+  [3, [{ op = "circuito", bucle = "for puerta in [1, 2]", paradas = ["1", "2"] }, { op = "vuelta", numero = 1 }]],
+  [4, [{ op = "usar", variable = "puerta" }, { op = "imprimir", texto = "1-1" }]],
+  [5, [{ op = "usar", variable = "pasillo" }, { op = "decidir", condicion = "pasillo == 2", resultado = false }]],
+  [8, [{ op = "saltar", etiqueta = "'pasillos" }]],
+  [2, [{ op = "vuelta", numero = 2 }]],
+  [3, [{ op = "circuito", bucle = "for puerta in [1, 2]", paradas = ["1", "2"] }, { op = "vuelta", numero = 1 }]],
+  [4, [{ op = "usar", variable = "puerta" }, { op = "imprimir", texto = "2-1" }]],
+  [5, [{ op = "usar", variable = "pasillo" }, { op = "decidir", condicion = "pasillo == 2", resultado = true }]],
+  [6, [{ op = "frenar", etiqueta = "'pasillos" }]],
+  [11, [{ op = "imprimir", texto = "fuera" }]],
+]
+
+[[caso]]
+nombre = "un-if-sin-else-no-da-un-texto"
+espera = "E0317 en la línea 3 (sin relacionadas)"
+escena = "vias"
+codigo = '''
+fn main() {
+    let botin = 50;
+    let rango = if botin > 100 { "Carterista" };
+    println!("{rango}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "botin", valor = { entero = 50 } }]],
+  [3, [
+    { op = "usar", variable = "botin" },
+    { op = "decidir", condicion = "botin > 100", resultado = false },
+    { op = "rechazar", codigo = "E0317", mensaje = "sin `else`, esta vía no lleva a ningún valor." },
+  ]],
+]

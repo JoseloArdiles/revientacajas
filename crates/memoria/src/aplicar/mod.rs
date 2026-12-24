@@ -34,6 +34,7 @@ mod comprobar;
 mod sitio;
 mod tablero;
 mod valores;
+mod vias;
 
 pub use comprobar::choque;
 
@@ -281,6 +282,12 @@ impl Mesa<'_> {
                 condicion,
                 resultado,
             } => {
+                if self.hay_vias() {
+                    return self.aguja(condicion, *resultado);
+                }
+                let Some(resultado) = resultado else {
+                    return Err(mal!("`decidir` sin `resultado` fuera de la escena `vias`"));
+                };
                 let que = if *resultado {
                     "se cumple"
                 } else {
@@ -293,6 +300,7 @@ impl Mesa<'_> {
                 });
                 Ok(())
             }
+            Op::Vuelta { numero } if self.hay_vias() => self.vuelta_en_las_vias(*numero),
             Op::Vuelta { numero } => {
                 self.cambio("aviso", format!("Vuelta {numero} del bucle."));
                 self.e.aviso = Some(Aviso::Vuelta { numero: *numero });
@@ -320,11 +328,16 @@ impl Mesa<'_> {
                     (None, Some(_)) => {
                         return Err(mal!("`rechazar`: `elemento` necesita la `variable`"));
                     }
+                    // En las cocheras no hay casilleros que señalar: se señala la aguja.
+                    (None, None) if self.hay_vias() => {
+                        self.e.definiciones.tranvia.clone().unwrap_or_default()
+                    }
                     (None, None) => String::new(),
                 };
                 self.falla(codigo, relacionadas, mensaje.clone(), &culpable, Vec::new());
                 Ok(())
             }
+            otra if self.en_las_vias(otra)? => Ok(()),
             otra => self.en_el_tablero(otra),
         }
     }

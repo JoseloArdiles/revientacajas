@@ -1,0 +1,56 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `intentos` (i32) guarda 0 en la bandeja.
+   bandeja b1 de main
+     c3 mut intentos: i32, vivo, valor 0
+── Paso 3 · línea 3
+   Línea 3: Empieza el circuito de `loop`: vía circular: solo se sale con el freno. Vuelta 1.
+   bandeja b1 de main
+     c3 mut intentos: i32, vivo, valor 0
+     bloque a6 (línea 3)
+── Paso 4 · línea 4
+   Línea 4: 0 + 1 = 1: cabe en un `i32`. `intentos` pasa a valer 1.
+   bandeja b1 de main
+     c3 mut intentos: i32, vivo, valor 1
+     bloque a6 (línea 3)
+── Paso 5 · línea 5
+   Línea 5: Se lee `intentos`: vale 1. La condición `intentos == 3` no se cumple.
+   bandeja b1 de main
+     c3 mut intentos: i32, vivo, valor 1
+     bloque a6 (línea 3)
+── Paso 6 · línea 4
+   Línea 4: Vuelta 2. 1 + 1 = 2: cabe en un `i32`. `intentos` pasa a valer 2.
+   bandeja b1 de main
+     c3 mut intentos: i32, vivo, valor 2
+     bloque a9 (línea 4)
+── Paso 7 · línea 5
+   Línea 5: Se lee `intentos`: vale 2. La condición `intentos == 3` no se cumple.
+   bandeja b1 de main
+     c3 mut intentos: i32, vivo, valor 2
+     bloque a9 (línea 4)
+── Paso 8 · línea 4
+   Línea 4: Vuelta 3. 2 + 1 = 3: cabe en un `i32`. `intentos` pasa a valer 3.
+   bandeja b1 de main
+     c3 mut intentos: i32, vivo, valor 3
+     bloque a12 (línea 4)
+── Paso 9 · línea 5
+   Línea 5: Se lee `intentos`: vale 3. La condición `intentos == 3` se cumple.
+   bandeja b1 de main
+     c3 mut intentos: i32, vivo, valor 3
+     bloque a12 (línea 4)
+── Paso 10 · línea 6
+   Línea 6: Se lee `intentos`: vale 3. Freno echado: el tranvía sale de `loop`. En el andén queda 30: es lo que vale el `loop`. `clave` (i32) guarda 30 en la bandeja.
+   bandeja b1 de main
+     c3 mut intentos: i32, vivo, valor 3
+     c15 clave: i32, vivo, valor 30
+── Paso 11 · línea 9
+   Línea 9: Se lee `clave`: vale 30.
+   bandeja b1 de main
+     c3 mut intentos: i32, vivo, valor 3
+     c15 clave: i32, vivo, valor 30

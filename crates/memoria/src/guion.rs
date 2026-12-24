@@ -506,8 +506,13 @@ pub enum Op {
     // -- Lo que se ve en la calle -------------------------------------------------------------
     /// Añade una línea a la terminal de la lámina (solo en guiones que compilan).
     Imprimir { texto: String },
-    /// Por qué vía sigue el programa: la condición de un `if` o de un `while`.
-    Decidir { condicion: String, resultado: bool },
+    /// Por qué vía sigue el programa: la condición de un `if` o de un `while`. Sin `resultado`, no es un
+    /// `bool`: solo en la escena `vias` de un guion que no compila.
+    Decidir {
+        condicion: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        resultado: Option<bool>,
+    },
     /// Otra vuelta de un bucle.
     Vuelta { numero: u32 },
     /// Llega la inspectora: el programa se para aquí.
@@ -588,6 +593,35 @@ pub enum Op {
     /// Lo que se lleva quien recoge.
     Recoger { resultado: String },
 
+    // -- Escena `vias` ------------------------------------------------------------------------
+    /// Empieza un bucle, escrito como en el código: `for i in 1..4`, `while vidas > 0` o `loop`.
+    Circuito {
+        bucle: String,
+        /// Lo que toma la variable de un `for`, si no son números escritos: los elementos de un *array*.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        paradas: Vec<String>,
+        /// El tipo de esa variable; si falta, `i32`.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        tipo: Option<String>,
+    },
+    /// `break`. Con `valor`, el del `loop`: lo recibe `a`.
+    Frenar {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        valor: Option<Valor>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        a: Option<String>,
+        /// `'pasillos`, si no sale del bucle de dentro.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        etiqueta: Option<String>,
+    },
+    /// `continue`.
+    Saltar {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        etiqueta: Option<String>,
+    },
+    /// El bucle acaba solo: al `for` no le quedan paradas o la condición del `while` ya no se cumple.
+    Acabar,
+
     // -- Escena `organigrama` -----------------------------------------------------------------
     /// Un despacho: un módulo, una función, un tipo o un campo. `ruta`: `banda::plan`.
     Despacho {
@@ -655,6 +689,7 @@ json::variantes! {
         DeclararFormulario { nombre; campos, copia }, DeclararSelector { nombre, variantes; copia },
         Rampas { sobre, selector, puertas }, SoltarFicha { valor, puerta },
         Cinta { de, estaciones }, Arrancar { con }, Pasar { pieza, pasos }, Recoger { resultado },
+        Circuito { bucle, tipo; paradas }, Frenar { valor, a, etiqueta }, Saltar { etiqueta }, Acabar,
         Despacho { ruta, clase; publico }, Visitar { ruta; desde },
         Insignia { nombre; exige, regala }, Otorgar { insignia, a; metodos },
         Tallar { funcion, tipo, insignias }, Ensayo { nombre, pasa, mensaje },
@@ -680,8 +715,8 @@ impl Op {
     /// Los nombres que la operación da por escritos en su línea de código.
     ///
     /// De `ficha.dueno` salen `ficha` y `dueno`. Los parámetros de `entrar` y quien recibe lo que
-    /// devuelven `volver` y `entregar` no están: se escriben en otra línea, la de la firma y la de la
-    /// llamada.
+    /// devuelven `volver`, `entregar` y `frenar` no están: se escriben en otra línea, la de la firma, la
+    /// de la llamada y la del `loop`.
     pub fn variables(&self) -> Vec<&str> {
         let mut sitios: Vec<&str> = Vec::new();
         match self {
@@ -699,6 +734,9 @@ impl Op {
                 valor: Some(valor), ..
             }
             | Op::Entregar {
+                valor: Some(valor), ..
+            }
+            | Op::Frenar {
                 valor: Some(valor), ..
             } => valor.variables(&mut sitios),
             Op::Declarar {

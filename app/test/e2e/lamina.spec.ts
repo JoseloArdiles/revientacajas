@@ -302,3 +302,23 @@ test('las cintas de tiempo: una por dueño y otra por pase, con su texto', async
 	await expect(page.getByText('pase_a: pase de obra, de la línea 3 a la 5.')).toBeVisible();
 	await expect(page.getByText('plano: dueño, de la línea 2 a la 8.')).toBeVisible();
 });
+
+test('cocheras: el tranvía va de parada en parada y la tabla de traza se rellena', async ({ page }) => {
+	await abrir(page, 'G04-las-paradas-del-for');
+	const donde = async () => (await page.locator('[data-id="tranvia"]').boundingBox())?.x ?? 0;
+	const traza = page.getByRole('region', { name: 'Tabla de traza' });
+	// Las filas que faltan guardan el sitio, pero no se leen.
+	const filas = traza.getByRole('row');
+
+	await adelante(page).click();
+	await expect(filas.last()).toHaveText(/^2\s*1/);
+	await expect.poll(donde).toBeGreaterThan(0);
+	const primera = await donde();
+	await adelante(page).click();
+	await expect(filas.last()).toContainText('Intento 1');
+	await adelante(page).click();
+	await expect(filas.last()).toHaveText(/^2\s*2/);
+	await expect.poll(donde).toBeGreaterThan(primera + 20);
+	// Lo que se imprime sale en la tabla, así que no hay terminal aparte.
+	await expect(page.getByRole('region', { name: 'Salida del programa' })).toHaveCount(0);
+});

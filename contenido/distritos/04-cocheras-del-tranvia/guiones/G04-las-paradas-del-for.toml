@@ -1,0 +1,81 @@
+# Guion G04-las-paradas-del-for: `for` con `..` y con `..=` (C04.6). Compila.
+id = "G04-las-paradas-del-for"
+titulo = "En qué paradas para un for"
+escena = "vias"
+codigo = '''
+fn main() {
+    for intento in 1..4 {
+        println!("Intento {intento}");
+    }
+    for aviso in (1..=2).rev() {
+        println!("Quedan {aviso}");
+    }
+}
+'''
+resultado = { tipo = "compila", salida = "Intento 1\nIntento 2\nIntento 3\nQuedan 2\nQuedan 1\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "El tranvía sale de las cocheras."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "circuito", bucle = "for intento in 1..4" },
+    { op = "vuelta", numero = 1 },
+]
+narracion = "`1..4` llega hasta el 4 sin incluirlo: hay tres paradas, y la del 4 se queda fuera. En la primera, `intento` vale 1."
+
+[[paso]]
+linea = 3
+ops = [{ op = "usar", variable = "intento" }, { op = "imprimir", texto = "Intento 1" }]
+narracion = "En cada parada se hace lo que hay entre las llaves."
+
+[[paso]]
+linea = 2
+ops = [{ op = "vuelta", numero = 2 }]
+narracion = "Al llegar a la llave de cierre, el tranvía vuelve al `for` y va a la parada siguiente."
+
+[[paso]]
+linea = 3
+ops = [{ op = "usar", variable = "intento" }, { op = "imprimir", texto = "Intento 2" }]
+narracion = "Las mismas líneas, con otro valor."
+
+[[paso]]
+linea = 2
+ops = [{ op = "vuelta", numero = 3 }]
+narracion = "La tercera parada, y la última."
+
+[[paso]]
+linea = 3
+ops = [{ op = "usar", variable = "intento" }, { op = "imprimir", texto = "Intento 3" }]
+narracion = "Tres paradas, tres líneas en la terminal."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "acabar" },
+    { op = "circuito", bucle = "for aviso in (1..=2).rev()" },
+    { op = "vuelta", numero = 1 },
+]
+narracion = "No quedan paradas y el bucle acaba solo. El siguiente lleva `=`, que incluye el último, y `.rev()`, que le da la vuelta."
+
+[[paso]]
+linea = 6
+ops = [{ op = "usar", variable = "aviso" }, { op = "imprimir", texto = "Quedan 2" }]
+narracion = "Empieza por el 2."
+
+[[paso]]
+linea = 5
+ops = [{ op = "vuelta", numero = 2 }]
+narracion = "Y acaba en el 1."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "aviso" },
+    { op = "imprimir", texto = "Quedan 1" },
+    { op = "acabar" },
+]
+narracion = "Después de la última parada, el tranvía sale del circuito y sigue su camino."

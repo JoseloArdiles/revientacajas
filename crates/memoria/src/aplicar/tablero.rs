@@ -87,7 +87,7 @@ impl Mesa<'_> {
     // -----------------------------------------------------------------------------------------
 
     /// El tablero, si es el que toca.
-    fn tablero(&mut self, clase: ClaseTablero, op: &str) -> Hecho<&mut Tablero> {
+    pub(super) fn tablero(&mut self, clase: ClaseTablero, op: &str) -> Hecho<&mut Tablero> {
         match &mut self.e.tablero {
             Some(tablero) if tablero.clase == clase => Ok(tablero),
             _ => Err(mal!("la operación `{op}` no es de esta escena")),
@@ -95,7 +95,7 @@ impl Mesa<'_> {
     }
 
     /// Pone una tarjeta en el tablero, si lo hay. Lo cuenta con `frase`.
-    fn tarjeta(&mut self, tarjeta: Tarjeta, frase: String) -> Id {
+    pub(super) fn tarjeta(&mut self, tarjeta: Tarjeta, frase: String) -> Id {
         let id = self.e.nuevo_id('j');
         self.cambio(&id, frase);
         if let Some(tablero) = &mut self.e.tablero {
@@ -108,7 +108,7 @@ impl Mesa<'_> {
     }
 
     /// La fila que viene después de la última.
-    fn fila_nueva(&self) -> u16 {
+    pub(super) fn fila_nueva(&self) -> u16 {
         let tarjetas = self.e.tablero.iter().flat_map(|t| &t.tarjetas);
         tarjetas.map(|t| t.fila + 1).max().unwrap_or(0)
     }

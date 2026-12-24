@@ -44,6 +44,7 @@ impl Clase {
             "insignias" => Clase::Tablero(ClaseTablero::Insignias),
             "ensayos" => Clase::Tablero(ClaseTablero::Ensayos),
             "maquina" => Clase::Tablero(ClaseTablero::Maquina),
+            "vias" => Clase::Tablero(ClaseTablero::Vias),
             _ => return None,
         })
     }
@@ -143,6 +144,31 @@ pub(crate) struct Definiciones {
     pub insignias: Vec<(String, Vec<(String, u16)>)>,
     /// Quién lleva cada insignia.
     pub otorgadas: Vec<(String, String)>,
+    /// Los bucles abiertos, el de dentro el último.
+    pub circuitos: Vec<Circuito>,
+    /// La tarjeta en la que está el tranvía. `None`: en la vía principal.
+    pub tranvia: Option<Id>,
+}
+
+/// Un bucle en marcha.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct Circuito {
+    pub cabecera: Id,
+    /// Tal como está escrito, con su etiqueta: `'pasillos: for p in 1..=3`.
+    pub bucle: String,
+    /// Es un `for`: sus paradas se saben antes de empezar.
+    pub de_for: bool,
+    /// Es un `loop`.
+    pub circular: bool,
+    /// La variable del `for`, y su tipo.
+    pub variable: Option<String>,
+    pub tipo: String,
+    pub paradas: Vec<Id>,
+    /// Por qué vuelta va. 0: ninguna todavía.
+    pub vuelta: u32,
+    pub fila: u16,
+    /// Cuántos bloques había abiertos al empezar.
+    pub ambitos: usize,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -483,6 +509,8 @@ pub enum ClaseTablero {
     Ensayos,
     /// Del código a la ejecución: la máquina del Escribano.
     Maquina,
+    /// Los `if` y los bucles: las cocheras del tranvía.
+    Vias,
 }
 
 /// Una pieza de un tablero.
@@ -525,6 +553,16 @@ pub enum ClaseTarjeta {
     Aviso,
     /// Lo que alumbra la inspectora.
     Linterna,
+    /// La vía principal de las cocheras, y el tranvía: por dónde va el programa.
+    Via,
+    Tranvia,
+    /// Un bucle, y cada una de sus vueltas.
+    Circuito,
+    Parada,
+    /// La condición de un `if` o de un `while`, con su semáforo.
+    Aguja,
+    /// Donde `break` deja el valor de un `loop`.
+    Anden,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
