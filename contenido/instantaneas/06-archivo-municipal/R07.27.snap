@@ -1,0 +1,175 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R07.27. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R07.27-el-titular-y-la-letra-pequena.toml
+---
+{
+  "reto": "R07.27",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `texto` as mutable because it is also borrowed as immutable",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `texto` as mutable because it is also borrowed as immutable\n --> src/main.rs:8:5\n  |\n7 |     let titular = resumir(&texto);\n  |                           ------ immutable borrow occurs here\n8 |     texto.push_str(\", sin pistas\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n9 |     println!(\"{titular}. {texto}\");\n  |                ------- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta resumen=&resumir(&texto)[..]",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `texto` as mutable because it is also borrowed as immutable",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `texto` as mutable because it is also borrowed as immutable\n --> src/main.rs:8:5\n  |\n7 |     let titular = &resumir(&texto)[..];\n  |                            ------ immutable borrow occurs here\n8 |     texto.push_str(\", sin pistas\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n9 |     println!(\"{titular}. {texto}\");\n  |                ------- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta resumen=resumir(&texto.clone())",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0716",
+          "mensaje": "temporary value dropped while borrowed",
+          "linea": 7,
+          "columna": 28,
+          "texto": "error[E0716]: temporary value dropped while borrowed\n --> src/main.rs:7:28\n  |\n7 |     let titular = resumir(&texto.clone());\n  |                            ^^^^^^^^^^^^^ - temporary value is freed at the end of this statement\n  |                            |\n  |                            creates a temporary value which is freed while still in use\n8 |     texto.push_str(\", sin pistas\");\n9 |     println!(\"{titular}. {texto}\");\n  |                ------- borrow later used here\n  |\nhelp: consider using a `let` binding to create a longer lived value\n  |\n7 ~     let binding = texto.clone();\n8 ~     let titular = resumir(&binding);\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "creates a temporary value which is freed while still in use",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "temporary value is freed at the end of this statement",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using a `let` binding to create a longer lived value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta resumen=String::from(resumir(&texto))",
+      "compila": true,
+      "salida": "Robo. Robo en el casino, sin pistas\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta resumen=resumir(&mut texto)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0499",
+          "mensaje": "cannot borrow `texto` as mutable more than once at a time",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0499]: cannot borrow `texto` as mutable more than once at a time\n --> src/main.rs:8:5\n  |\n7 |     let titular = resumir(&mut texto);\n  |                           ---------- first mutable borrow occurs here\n8 |     texto.push_str(\", sin pistas\");\n  |     ^^^^^ second mutable borrow occurs here\n9 |     println!(\"{titular}. {texto}\");\n  |                ------- first borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "second mutable borrow occurs here",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first borrow later used here",
+              "linea": 9
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `texto` as immutable because it is also borrowed as mutable",
+          "linea": 9,
+          "columna": 27,
+          "texto": "error[E0502]: cannot borrow `texto` as immutable because it is also borrowed as mutable\n --> src/main.rs:9:27\n  |\n7 |     let titular = resumir(&mut texto);\n  |                           ---------- mutable borrow occurs here\n8 |     texto.push_str(\", sin pistas\");\n9 |     println!(\"{titular}. {texto}\");\n  |     ----------------------^^^^^---\n  |     |                     |\n  |     |                     immutable borrow occurs here\n  |     mutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "immutable borrow occurs here",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "mutable borrow later used here",
+              "linea": 148,
+              "archivo": "<biblioteca estándar de Rust>/std/src/macros.rs"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

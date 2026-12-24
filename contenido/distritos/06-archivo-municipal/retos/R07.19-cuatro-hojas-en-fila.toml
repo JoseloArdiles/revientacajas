@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.19"
+tipo = "predecir_salida"
+titulo = "Cuatro hojas en fila"
+nivel = "N1"
+conceptos = ["C07.6", "C07.1"]
+estado = "borrador"
+enunciado = "Un periódico tiene cuatro hojas, y de la fila se recorta un tramo. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let hojas = ["Mar", "Cine", "Robo", "Gol"];
+    let tramo = &hojas[1..3];
+    println!("{tramo:?}: {}", tramo.len());
+}
+'''
+libro = "4.3"
+explicacion = """
+`[1..3]` enmarca las posiciones 1 y 2: `Cine` y `Robo`. En un texto, cada posición es un byte. En una fila, es un elemento entero, mida
+lo que mida. Por eso `len()` da 2, que son las palabras, y no 8, que son sus letras. El [[recorte]] no copia nada: es un pase a un
+tramo de la fila.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hay en cada posición de esta fila: una letra o una palabra?" },
+    { herramienta = "rayos_x", texto = "Numera las cuatro hojas, empezando por el 0. ¿En cuál empieza el recorte? ¿Y en cuál se para?", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Con `let pisos = [\"bajo\", \"alto\", \"ático\"];`, `&pisos[1..]` es `[\"alto\", \"ático\"]`, y su `len()` da 2." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+["Cine", "Robo"]: 2
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+["Cine", "Robo"]: 8
+'''
+malentendido = "la-fila-se-mide-en-letras"
+feedback = "El recorte es ese. Pero `len()` cuenta letras, o más bien bytes, en un texto. En una fila cuenta elementos, y aquí hay dos palabras."
+
+[[predecir_salida.candidatas]]
+salida = '''
+["Cine", "Robo", "Gol"]: 3
+'''
+malentendido = "el-recorte-incluye-el-final"
+feedback = "Empieza bien, en la posición 1. Pero la 3, la de `Gol`, es donde se para el recorte, y no entra."
+
+[[predecir_salida.candidatas]]
+salida = '''
+["Mar", "Cine"]: 2
+'''
+malentendido = "posiciones-desde-uno"
+feedback = "Son dos hojas, sí. Pero `Mar` es la posición 0, porque se empieza a contar por ahí: la 1 es `Cine`."
+
+[porque]
+razones = [
+    { texto = "`len()` cuenta siempre letras, también en una fila de palabras", malentendido = "la-fila-se-mide-en-letras" },
+    { texto = "En una fila, cada posición es un elemento entero", correcta = true },
+    { texto = "El segundo número del rango también entra en el recorte", malentendido = "el-recorte-incluye-el-final" },
+]

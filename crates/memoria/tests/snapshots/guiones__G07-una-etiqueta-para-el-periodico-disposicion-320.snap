@@ -1,0 +1,32 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G07-una-etiqueta-para-el-periodico a 320 de ancho, 304 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×76
+   b1             bandeja de main                            (8, 36) 304×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×76
+   b1             bandeja de main                            (8, 36) 304×88
+   c6             casillero paginas Vivo                     (18, 62) 284×48 halo
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×92
+   b1             bandeja de main                            (8, 36) 304×144
+   c6             casillero paginas Vivo                     (18, 62) 284×48
+   c9             casillero seccion Vivo                     (18, 118) 284×48 halo
+   t7             taquilla 08 «Sucesos» (7 casillas)         (8, 232) 124×64 halo
+   l8             llave de la 08                             (266, 128) 28×28 halo
+   k-l8           Llave: (280, 156) → (32, 232)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×92
+   b1             bandeja de main                            (8, 36) 304×144
+   c6             casillero paginas Vivo                     (18, 62) 284×48
+   c9             casillero seccion Vivo                     (18, 118) 284×48 ✕
+   t7             taquilla 08 «Sucesos» (7 casillas)         (8, 232) 124×64
+   l8             llave de la 08                             (266, 128) 28×28
+   k-l8           Llave: (280, 156) → (32, 232)

@@ -1,0 +1,38 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `salas` ([&str; 2]) guarda ["Norte", "Sur"] en la bandeja.
+   bandeja b1 de main
+     c7 salas: [&str; 2], vivo, ["Norte", "Sur"]
+── Paso 3 · línea 3
+   Línea 3: `lema` (String) es dueño de la taquilla 08: «No tocar», 8 de 8 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c7 salas: [&str; 2], vivo, ["Norte", "Sur"]
+     c10 lema: String, vivo, llave l9 de t8
+   taquilla t8 n.º 08: «No tocar», 8 de Some(8), ocupada
+── Paso 4 · línea 4
+   Línea 4: Se pide un pase de visita temporal sobre un trozo de `lema`, «No».
+   bandeja b1 de main
+     c7 salas: [&str; 2], vivo, ["Norte", "Sur"]
+     c10 lema: String, vivo, llave l9 de t8
+   taquilla t8 n.º 08: «No tocar», 8 de Some(8), ocupada
+   pase p11 Visita sobre Tramo { taquilla: "t8", desde: 0, hasta: 2 }, titular None, cinta 4-4
+── Paso 5 · línea 5
+   Línea 5: `salas[1]` mira su rótulo.
+   bandeja b1 de main
+     c7 salas: [&str; 2], vivo, ["Norte", "Sur"]
+     c10 lema: String, vivo, llave l9 de t8
+   taquilla t8 n.º 08: «No tocar», 8 de Some(8), ocupada
+── Paso 6 · línea 6
+   Línea 6: Artículo E0277: un texto no se abre con un solo número. Pida un tramo, y mídalo en bytes.
+   bandeja b1 de main
+     c7 salas: [&str; 2], vivo, ["Norte", "Sur"]
+     c10 lema: String, vivo, llave l9 de t8
+   taquilla t8 n.º 08: «No tocar», 8 de Some(8), ocupada
+   ✕ E0277 en la línea 6, relacionadas [], culpable Some("c10"), piezas []
+cinta p11 (None, Visita): líneas 4 a 4

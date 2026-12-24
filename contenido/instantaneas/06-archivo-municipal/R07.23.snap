@@ -1,0 +1,73 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R07.23. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R07.23-una-nota-del-cajon-12.toml
+---
+{
+  "reto": "R07.23",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "cajón: 12\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta fin=5",
+      "compila": true,
+      "salida": "cajó: 12\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta fin=4",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "end byte index 4 is not a char boundary; it is inside 'ó' (bytes 3..5 of string)",
+        "linea": 3,
+        "archivo": "src/main.rs"
+      }
+    },
+    {
+      "nombre": "incorrecta fin=7",
+      "compila": true,
+      "salida": "cajón : 12\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "aceptada desde=mueble.len() + 1",
+      "compila": true,
+      "salida": "cajón: 12\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta desde=6",
+      "compila": true,
+      "salida": "cajón:  12\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta desde=8",
+      "compila": true,
+      "salida": "cajón: 2\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

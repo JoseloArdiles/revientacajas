@@ -1,0 +1,48 @@
+# Guion G07-una-nota-del-cajon-12: la lámina de R07.23, con su mismo código y los huecos ya rellenos. Compila. Una tilde mueve
+# un sitio lo que va detrás, y hay que contarla en los dos recortes (C07.4).
+id = "G07-una-nota-del-cajon-12"
+titulo = "Una nota del cajón 12"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let nota = String::from("cajón 12");
+    let mueble = &nota[..6];
+    let numero = &nota[7..];
+    println!("{mueble}: {numero}");
+}
+'''
+resultado = { tipo = "compila", salida = "cajón: 12\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "nota", tipo = "String", valor = { texto = "cajón 12" } }]
+narracion = "Ocho letras, contando el espacio, y nueve bytes. La `ó` ocupa las posiciones 3 y 4."
+
+[[paso]]
+linea = 3
+ops = [{ op = "prestar", de = "nota", a = "mueble", tipo = "visita", tramo = [0, 6] }]
+narracion = "La `n` está en la 5, así que la ventanilla se para antes de la 6: `cajón`."
+
+[[paso]]
+linea = 4
+ops = [{ op = "prestar", de = "nota", a = "numero", tipo = "visita", tramo = [7, 9] }]
+narracion = "En la 6 está el espacio, que se queda fuera. Esta empieza en la 7 y llega hasta el final."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "mueble" },
+    { op = "usar", variable = "numero" },
+    { op = "imprimir", texto = "cajón: 12" },
+]
+narracion = "Dos ventanillas sobre la misma cinta, y ninguna corta la `ó`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va el dueño y se vacía la taquilla."

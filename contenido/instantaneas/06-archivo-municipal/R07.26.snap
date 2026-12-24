@@ -1,0 +1,3727 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R07.26. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R07.26-ultima-hora.toml
+---
+{
+  "reto": "R07.26",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Antes: Fuga\nAhora: Falsa\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa let ahora = &antes[..5];",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n4 |     println!(\"Antes: {antes}\");\n5 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n6 |     noticia.push_str(\"Falsa alarma\");\n7 |     let ahora = &antes[..5];\n  |                  ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:6:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n...\n6 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n7 |     let ahora = &antes[..5];\n  |                  ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n6 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n7 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←5",
+      "compila": true,
+      "salida": "Antes: Fuga\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "end byte index 5 is out of bounds for string of length 0",
+        "linea": 7,
+        "archivo": "src/main.rs"
+      }
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n6 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n7 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←7,6←5,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:6:5\n  |\n5 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n6 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n7 |     noticia.push_str(\"Falsa alarma\");\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n5 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n6 |     noticia.clear();\n7 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:6:5\n  |\n5 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n6 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n7 |     noticia.clear();\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n5 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n6 |     noticia.push_str(\"Falsa alarma\");\n7 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n5 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←4,6←7,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n5 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n6 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n7 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n5 |     noticia.push_str(\"Falsa alarma\");\n6 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.clear();\n5 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n6 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←6,6←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n...\n7 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.clear();\n5 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n6 |     let ahora = &noticia[..5];\n7 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←7,6←4,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n5 |     let ahora = &noticia[..5];\n6 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n5 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n6 |     println!(\"Antes: {antes}\");\n7 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n...\n7 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:6:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n...\n6 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n7 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←4,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n5 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←4,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n5 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n6 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n7 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n5 |     noticia.clear();\n6 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.push_str(\"Falsa alarma\");\n5 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n6 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,6←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n...\n7 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.push_str(\"Falsa alarma\");\n5 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n6 |     let ahora = &noticia[..5];\n7 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←7,6←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n5 |     let ahora = &noticia[..5];\n6 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n5 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n6 |     println!(\"Antes: {antes}\");\n7 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←7,6←5,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n...\n7 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:6:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n...\n6 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n7 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,5←4,6←5,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:6:5\n  |\n4 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n5 |     println!(\"Antes: {antes}\");\n6 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n7 |     noticia.push_str(\"Falsa alarma\");\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n4 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n...\n7 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,5←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:6:5\n  |\n4 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n5 |     println!(\"Antes: {antes}\");\n6 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n7 |     noticia.clear();\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n4 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n...\n7 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,6←4,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n4 |     let ahora = &noticia[..5];\n5 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n6 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n4 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n...\n7 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n4 |     let ahora = &noticia[..5];\n5 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n6 |     noticia.push_str(\"Falsa alarma\");\n7 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:6:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n...\n6 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n7 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,5←6,6←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n4 |     let ahora = &noticia[..5];\n5 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n6 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n4 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n...\n7 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←7,5←6,6←5,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n4 |     let ahora = &noticia[..5];\n5 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n6 |     noticia.clear();\n7 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:6:5\n  |\n3 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n...\n6 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n7 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3,6←7,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3,5←6,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3,5←6,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3,5←7,6←5,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3,5←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←3,6←7,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←6,6←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←7,6←3,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,5←3,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,5←3,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,6←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,5←7,6←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,5←7,6←5,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←7,5←3,6←5,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←7,5←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←7,6←3,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←7,5←6,6←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←7,5←6,6←5,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:3:23\n  |\n3 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←4",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "end byte index 4 is out of bounds for string of length 0",
+        "linea": 4,
+        "archivo": "src/main.rs"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←4,6←7,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n6 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n7 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:5\n  |\n4 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n5 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n6 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←6,6←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:5\n  |\n4 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n5 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n6 |     let ahora = &noticia[..5];\n7 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←7,6←4,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n5 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n6 |     println!(\"Antes: {antes}\");\n7 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:6:5\n  |\n4 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n5 |     let ahora = &noticia[..5];\n6 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n7 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:4:23\n  |\n4 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←3,6←7,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:4:23\n  |\n4 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:4:23\n  |\n4 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←6,6←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:4:23\n  |\n4 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←7,6←3,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:4:23\n  |\n4 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:4:23\n  |\n4 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←3,6←4",
+      "compila": true,
+      "salida": "Antes: Fals\nAhora: Falsa\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←3,6←7,7←4",
+      "compila": true,
+      "salida": "Antes: Fals\nAhora: Falsa\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←4,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 5,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:5:23\n  |\n5 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←4,6←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 5,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:5:23\n  |\n5 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←7,6←3,7←4",
+      "compila": true,
+      "salida": "Antes: Fals\nAhora: Falsa\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←7,6←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 6,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:6:23\n  |\n6 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←7,5←3,6←4,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n4 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n...\n7 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←7,5←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:6:5\n  |\n4 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n5 |     let antes = &noticia[..4];\n6 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n7 |     println!(\"Antes: {antes}\");\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←7,5←4,6←3,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 5,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:5:23\n  |\n5 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←7,5←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 5,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:5:23\n  |\n5 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←7,5←6,6←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:5\n  |\n4 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n5 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n...\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←7,5←6,6←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 6,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:6:23\n  |\n6 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,5←4,6←5",
+      "compila": true,
+      "salida": "Antes: Fuga\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "end byte index 5 is out of bounds for string of length 0",
+        "linea": 7,
+        "archivo": "src/main.rs"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,5←4,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n6 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n7 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:5\n  |\n4 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n5 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n6 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,6←7,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:5\n  |\n4 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n5 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n6 |     let ahora = &noticia[..5];\n7 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,5←7,6←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n5 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n6 |     println!(\"Antes: {antes}\");\n7 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,5←7,6←5,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:6:5\n  |\n4 |     let antes = &noticia[..4];\n  |                  ------- immutable borrow occurs here\n5 |     let ahora = &noticia[..5];\n6 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n7 |     println!(\"Antes: {antes}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,5←3,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:4:23\n  |\n4 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,5←3,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:4:23\n  |\n4 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:4:23\n  |\n4 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,6←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:4:23\n  |\n4 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,5←7,6←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:4:23\n  |\n4 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,5←7,6←5,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:4:23\n  |\n4 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←3,6←4",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "end byte index 4 is out of bounds for string of length 0",
+        "linea": 5,
+        "archivo": "src/main.rs"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←3,6←7,7←4",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "end byte index 4 is out of bounds for string of length 0",
+        "linea": 5,
+        "archivo": "src/main.rs"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←4,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 5,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:5:23\n  |\n5 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←4,6←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 5,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:5:23\n  |\n5 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←7,6←3,7←4",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "end byte index 5 is out of bounds for string of length 0",
+        "linea": 5,
+        "archivo": "src/main.rs"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←7,6←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 6,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:6:23\n  |\n6 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←7,5←3,6←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n4 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n...\n7 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←7,5←3,6←5,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:6:5\n  |\n4 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n5 |     let antes = &noticia[..4];\n6 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n7 |     println!(\"Antes: {antes}\");\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←7,5←4,6←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 5,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:5:23\n  |\n5 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←7,5←4,6←5,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 5,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:5:23\n  |\n5 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←7,6←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:5\n  |\n4 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n5 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n...\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←7,6←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 6,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:6:23\n  |\n6 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←3,5←4,6←5,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:6:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n...\n6 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n7 |     noticia.push_str(\"Falsa alarma\");\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n...\n7 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←3,5←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:6:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n...\n6 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n7 |     noticia.clear();\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n...\n7 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←3,6←4,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n4 |     let antes = &noticia[..4];\n5 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n...\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n...\n7 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n4 |     let antes = &noticia[..4];\n5 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n...\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:6:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n...\n6 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n7 |     println!(\"Antes: {antes}\");\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←3,5←6,6←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n4 |     let antes = &noticia[..4];\n5 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n...\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n...\n7 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←3,5←6,6←5,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n4 |     let antes = &noticia[..4];\n5 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n...\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:6:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n...\n6 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n7 |     println!(\"Antes: {antes}\");\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,5←3,6←5,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:4:23\n  |\n4 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,5←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:4:23\n  |\n4 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,6←3,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:4:23\n  |\n4 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:4:23\n  |\n4 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,5←6,6←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:4:23\n  |\n4 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,5←6,6←5,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 4,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:4:23\n  |\n4 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←5,5←3,6←4,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n...\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n...\n7 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←5,5←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n...\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:6:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n...\n6 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n7 |     println!(\"Antes: {antes}\");\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←5,5←4,6←3,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 5,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:5:23\n  |\n5 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←5,5←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 5,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:5:23\n  |\n5 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←5,5←6,6←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n...\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.clear();\n5 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n...\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←5,5←6,6←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 6,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:6:23\n  |\n6 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←6,5←3,6←4,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n...\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 7,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:7:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n...\n7 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←6,5←3,6←5,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n...\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:6:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n...\n6 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n7 |     println!(\"Antes: {antes}\");\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←6,5←4,6←3,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 5,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:5:23\n  |\n5 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←6,5←4,6←5,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 5,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:5:23\n  |\n5 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←6,6←3,7←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.push_str(\"Falsa alarma\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n...\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `noticia` as mutable because it is also borrowed as immutable",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `noticia` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:5\n  |\n3 |     let ahora = &noticia[..5];\n  |                  ------- immutable borrow occurs here\n4 |     noticia.push_str(\"Falsa alarma\");\n5 |     noticia.clear();\n  |     ^^^^^^^^^^^^^^^ mutable borrow occurs here\n...\n8 |     println!(\"Ahora: {ahora}\");\n  |                       ----- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←7,4←6,6←4,7←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `antes` in this scope",
+          "linea": 6,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `antes` in this scope\n --> src/main.rs:6:23\n  |\n6 |     println!(\"Antes: {antes}\");\n  |                       ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

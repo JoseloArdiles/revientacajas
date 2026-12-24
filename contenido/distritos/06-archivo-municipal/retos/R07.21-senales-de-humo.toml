@@ -1,0 +1,66 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.21"
+tipo = "predecir_salida"
+titulo = "Señales de humo"
+nivel = "N2"
+conceptos = ["C07.4", "C07.1"]
+estado = "borrador"
+enunciado = "De un titular se imprime la medida y, después, dos recortes. Los corchetes salen tal cual. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let titular = String::from("señal de humo");
+    println!("Mide {}", titular.len());
+    println!("[{}]", &titular[..6]);
+    println!("[{}]", &titular[7..9]);
+}
+'''
+libro = "8.2"
+explicacion = """
+En [[utf-8|UTF-8]], la `ñ` ocupa dos bytes: hay trece letras, contando los espacios, y catorce bytes. `señal` tiene cinco letras, pero
+llena seis posiciones, de la 0 a la 5. La 6 es el espacio, y `de` está en la 7 y la 8. Una letra de dos bytes mueve un sitio todo lo
+que va detrás.
+"""
+guion = "G07-senales-de-humo"
+pistas = [
+    { herramienta = "estetoscopio", texto = "`len()` y las posiciones de un recorte cuentan lo mismo. ¿Son letras?" },
+    { herramienta = "rayos_x", texto = "Numera el titular desde el 0 y dale dos posiciones seguidas a la `ñ`. ¿Cuál le toca al primer espacio?", lineas = [2, 4, 5], paso_guion = 2 },
+    { herramienta = "chuleta", texto = "Con `let t = \"año dos\";`, `t.len()` es 8. `&t[..4]` es `año` y `&t[5..]`, `dos`: el espacio está en la 4." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Mide 14
+[señal]
+[de]
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Mide 13
+[señal ]
+[e ]
+'''
+malentendido = "los-indices-cuentan-letras"
+feedback = "Has contado letras, y saldría eso si cada una ocupara una posición. La `ñ` ocupa dos: suma uno a la medida y mueve todo lo que va detrás."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Mide 13
+[señal]
+[de]
+'''
+malentendido = "los-indices-cuentan-letras"
+feedback = "Los recortes están bien. La medida se cuenta igual que ellos, en bytes: trece letras, y uno más por la `ñ`."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Mide 14
+[señal ]
+[e ]
+'''
+malentendido = "los-indices-cuentan-letras"
+feedback = "La medida está bien: son catorce bytes. Las posiciones de un recorte también son bytes, y la `ñ` ocupa la 2 y la 3."

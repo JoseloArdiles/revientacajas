@@ -1,0 +1,62 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.20"
+tipo = "opcion_multiple"
+titulo = "La cuenta del quiosco"
+nivel = "N1"
+conceptos = ["C07.6", "C07.2"]
+estado = "borrador"
+enunciado = "Cada número dice cuántos periódicos vendió el quiosco un día. ¿Qué guarda `tramo`?"
+codigo = '''
+fn main() {
+    let ventas = [30, 45, 20, 50];
+    let tramo = &ventas[2..];
+    println!("{tramo:?} de {ventas:?}");
+}
+'''
+libro = "4.3"
+explicacion = """
+`[2..]` empieza en la posición 2 y llega hasta el final: ahí están el 20 y el 50. Con el `&` se mira ese trozo de la fila, sin copiarlo
+ni quitarlo, y por eso `ventas` se imprime entera después: `[20, 50] de [30, 45, 20, 50]`. El tipo de `tramo` es `&[i32]`: un pase a
+un tramo de números. Con una lista de las que se crean con `vec!` sería igual.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué se hace con un `&`: copiar, quitar o mirar?" },
+    { herramienta = "rayos_x", texto = "Busca la posición 2, contando desde el 0. Al rango le falta el segundo número: ¿hasta dónde llega?", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Con `let notas = [7, 9, 4];`, `&notas[1..]` mira el 9 y el 4, y `notas` sigue teniendo los tres números." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+[20, 50] de [30, 45, 20, 50]
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "Un pase al trozo de `ventas` donde están el 20 y el 50"
+correcta = true
+al_acertar = "Eso es: la misma fila, mirada por una ventanilla."
+
+[[opcion_multiple.opciones]]
+texto = "Otra fila, con una copia del 20 y otra del 50"
+malentendido = "el-recorte-copia"
+feedback = "Al asignar un número se saca una fotocopia, es verdad. Pero aquí hay un `&`, y con un `&` no se copia nada: se mira lo que ya hay."
+
+[[opcion_multiple.opciones]]
+texto = "Un pase al 20, que es el número de la posición 2"
+malentendido = "al-rango-le-faltan-numeros"
+feedback = "Eso sería `&ventas[2]`, sin los puntos. Con `[2..]` se empieza en el 20 y se sigue hasta el final."
+
+[[opcion_multiple.opciones]]
+texto = "Un pase al 30 y al 45, que van antes de la posición 2"
+malentendido = "el-lado-del-recorte"
+feedback = "Para eso, el número va detrás de los puntos: `[..2]`. Con el número delante, se empieza ahí."
+
+[porque]
+razones = [
+    { texto = "Los números se copian siempre, también al recortar una fila", malentendido = "el-recorte-copia" },
+    { texto = "Sin segundo número, un recorte toma una sola posición", malentendido = "al-rango-le-faltan-numeros" },
+    { texto = "Un recorte mira la fila que ya hay, y aquí llega hasta el final", correcta = true },
+]

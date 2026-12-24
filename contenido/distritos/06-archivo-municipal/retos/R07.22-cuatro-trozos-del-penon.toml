@@ -1,0 +1,48 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.22"
+tipo = "senalar"
+titulo = "Cuatro trozos del Peñón"
+nivel = "N2"
+conceptos = ["C07.4", "C07.1"]
+estado = "borrador"
+enunciado = "Un nombre de cinco letras se imprime en cuatro trozos. El programa compila, pero se para antes de terminar:"
+codigo = '''
+fn main() {
+    let mapa = String::from("Peñón");
+    println!("{}", &mapa[..2]);
+    println!("{}", &mapa[2..4]);
+    println!("{}", &mapa[4..5]);
+    println!("{}", &mapa[6..]);
+}
+'''
+libro = "8.2"
+explicacion = """
+La `P` y la `e` están en las posiciones 0 y 1. La `ñ` ocupa la 2 y la 3, y `[2..4]` la toma entera. La `ó` ocupa la 4 y la 5: `[4..5]`
+se llevaría solo su primera mitad, y el programa entra en [[panico|pánico]]. Con `[4..6]` saldría `ó`. El Escribano no avisa, porque no
+mira qué letras hay en un texto.
+"""
+guion = "G07-cuatro-trozos-del-penon"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un corte vale si cae entre dos letras. ¿Qué pasa si cae dentro de una?" },
+    { herramienta = "rayos_x", texto = "En este nombre hay dos letras que ocupan dos bytes. Numéralos todos desde el 0 y mira dónde cae el final de cada recorte.", lineas = [2, 3, 4, 5, 6], paso_guion = 2 },
+    { herramienta = "chuleta", texto = "En `\"dúo\"`, la `ú` ocupa los bytes 1 y 2. `[..1]` y `[1..3]` valen. `[..2]` la corta por la mitad, y el programa se para." },
+]
+
+[verificacion]
+resultado = "panico"
+panico = { linea = 5, mensaje = "end byte index 5 is not a char boundary; it is inside 'ó' (bytes 4..6 of string)" }
+salida = '''
+Pe
+ñ
+'''
+
+[senalar]
+pregunta = "Toca la línea en la que se para."
+lineas = [5]
+
+[porque]
+razones = [
+    { texto = "El recorte acaba en medio de la `ó`, que ocupa dos bytes", correcta = true },
+    { texto = "Son cinco letras, y la posición 5 ya no existe", malentendido = "los-indices-cuentan-letras" },
+    { texto = "Un texto con tildes o eñes no se puede recortar", malentendido = "los-textos-no-se-recortan" },
+]

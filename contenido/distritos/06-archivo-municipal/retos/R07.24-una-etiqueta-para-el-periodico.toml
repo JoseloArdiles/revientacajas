@@ -1,0 +1,85 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.24"
+tipo = "arreglar"
+titulo = "Una etiqueta para el periódico"
+nivel = "N2"
+conceptos = ["C07.5", "C07.1"]
+estado = "borrador"
+enunciado = "La etiqueta lleva la primera letra de la sección y el número de la primera página: `S4`. El Escribano no deja pasar la línea 4. Cambia la zona marcada:"
+codigo = '''
+fn main() {
+    let paginas = [4, 12, 9];
+    let seccion = String::from("Sucesos");
+    let letra = @@letra:seccion[0]@@;
+    println!("{letra}{}", paginas[0]);
+}
+'''
+libro = "8.2"
+explicacion = """
+`paginas[0]` sí vale: en una fila, cada posición es un elemento entero. En un texto es un byte, y una letra puede ocupar más de uno. Con
+un número suelto no se sabe cuál de las dos cosas se pide: artículo E0277. Con un tramo no hay duda: `&seccion[0..1]` es el primer
+byte, y aquí ese byte es la `S`. En una sección como `Ópera` harían falta dos: `[0..2]`.
+"""
+guion = "G07-una-etiqueta-para-el-periodico"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cada posición de un texto es una letra? ¿Y cada posición de una fila de números, un número?" },
+    { herramienta = "rayos_x", texto = "Las líneas 4 y 5 piden la posición 0 de dos cosas distintas. En la 4 hay que decir dónde se empieza y dónde se para.", lineas = [2, 3, 4, 5], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con `let clave = String::from(\"gato\");`, `clave[3]` no compila. `&clave[3..4]` sí, y es `o`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 4 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+S4
+'''
+
+[[arreglar.arreglos]]
+zonas = { letra = "&seccion[0..1]" }
+recomendado = true
+nota = "Un tramo de un byte. Es un `&str`, y mira la misma taquilla que `seccion`."
+
+[[arreglar.arreglos]]
+zonas = { letra = "&seccion[..1]" }
+nota = "Es lo mismo: sin el primer número, se empieza por el principio."
+
+[[arreglar.arreglos]]
+zonas = { letra = "&seccion[0..=0]" }
+nota = "Vale: con `..=`, el último número sí entra. Se lee mejor con `0..1`."
+
+[[arreglar.arreglos]]
+zonas = { letra = "seccion.chars().next().unwrap()" }
+nota = "Vale, y serviría también con una `Ó`, porque `chars` da letras y no bytes. Se ve más adelante."
+
+[[arreglar.incorrectos]]
+zonas = { letra = "&seccion[0]" }
+malentendido = "el-texto-se-abre-por-posicion"
+feedback = "El `&` hará falta, pero entre los corchetes sigue habiendo un número suelto. Hay que pedir un tramo, con sus dos puntos."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 4 }]
+
+[[arreglar.incorrectos]]
+zonas = { letra = "seccion[0..1]" }
+malentendido = "str-sin-el-pase"
+feedback = "El tramo está bien. Pero un trozo de texto puede medir cualquier cosa, y no se guarda suelto: falta el `&`, para mirarlo."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 4 }, { codigo = "E0277", linea = 5 }]
+
+[[arreglar.incorrectos]]
+zonas = { letra = "seccion[1]" }
+malentendido = "posiciones-desde-uno"
+feedback = "La `S` está en la posición 0. Y da igual cuál se pida: un texto no se abre con un número suelto."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 4 }]
+
+[[arreglar.incorrectos]]
+zonas = { letra = "&seccion[0..2]" }
+malentendido = "el-recorte-incluye-el-final"
+feedback = "Compila, pero sale `Su4`. Hacen falta dos bytes para una `Ó`; la `S` ocupa uno, y ahí hay que pararse."
+resultado = "compila"
+salida = '''
+Su4
+'''

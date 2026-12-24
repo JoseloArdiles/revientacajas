@@ -1,0 +1,70 @@
+# Guion G07-ultima-hora: la lámina de R07.26, con su mismo código. Compila. Un recorte acaba en su último uso, y entonces se puede
+# cambiar el texto y pedir otro (C07.7, C06.4).
+id = "G07-ultima-hora"
+titulo = "Última hora"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut noticia = String::from("Fuga en el muelle");
+    let antes = &noticia[..4];
+    println!("Antes: {antes}");
+    noticia.clear();
+    noticia.push_str("Falsa alarma");
+    let ahora = &noticia[..5];
+    println!("Ahora: {ahora}");
+}
+'''
+resultado = { tipo = "compila", salida = "Antes: Fuga\nAhora: Falsa\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "noticia", tipo = "String", mutable = true, valor = { texto = "Fuga en el muelle" } },
+]
+narracion = "`noticia` lleva `mut`: su dueño la puede cambiar."
+
+[[paso]]
+linea = 3
+ops = [{ op = "prestar", de = "noticia", a = "antes", tipo = "visita", tramo = [0, 4] }]
+narracion = "Se abre una ventanilla sobre las cuatro primeras letras. Mientras dure, la noticia no se toca."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "antes" },
+    { op = "imprimir", texto = "Antes: Fuga" },
+]
+narracion = "Aquí se lee, y es la última vez: la visita ha terminado."
+
+[[paso]]
+linea = 5
+ops = [{ op = "modificar", variable = "noticia", nuevo = { texto = "" } }]
+narracion = "`clear()` necesita un pase de obra, y ya no hay nadie mirando. Se borran todas las letras."
+
+[[paso]]
+linea = 6
+ops = [{ op = "modificar", variable = "noticia", nuevo = { texto = "Falsa alarma" } }]
+narracion = "Otra obra: se escribe la noticia nueva."
+
+[[paso]]
+linea = 7
+ops = [{ op = "prestar", de = "noticia", a = "ahora", tipo = "visita", tramo = [0, 5] }]
+narracion = "Ahora sí hay letras que mirar. Es otra ventanilla: la primera ya no existe."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "usar", variable = "ahora" },
+    { op = "imprimir", texto = "Ahora: Falsa" },
+]
+narracion = "Dos recortes de la misma noticia, y entre los dos, la obra."
+
+[[paso]]
+linea = 9
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va el dueño y se vacía la taquilla."

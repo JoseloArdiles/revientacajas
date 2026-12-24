@@ -1,0 +1,34 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `titular` (String) es dueño de la taquilla 08: «señal de humo», 14 de 14 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 titular: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «señal de humo», 14 de Some(14), ocupada
+── Paso 3 · línea 3
+   Línea 3: `titular` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 titular: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «señal de humo», 14 de Some(14), ocupada
+── Paso 4 · línea 4
+   Línea 4: Se pide un pase de visita temporal sobre un trozo de `titular`, «señal».
+   bandeja b1 de main
+     c5 titular: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «señal de humo», 14 de Some(14), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 6 }, titular None, cinta 4-4
+── Paso 5 · línea 5
+   Línea 5: Se pide un pase de visita temporal sobre un trozo de `titular`, «de».
+   bandeja b1 de main
+     c5 titular: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «señal de humo», 14 de Some(14), ocupada
+   pase p7 Visita sobre Tramo { taquilla: "t3", desde: 7, hasta: 9 }, titular None, cinta 5-5
+── Paso 6 · línea 6
+   Línea 6: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «señal de humo», 14 de Some(14), vaciada en la línea 6
+cinta p6 (None, Visita): líneas 4 a 4
+cinta p7 (None, Visita): líneas 5 a 5

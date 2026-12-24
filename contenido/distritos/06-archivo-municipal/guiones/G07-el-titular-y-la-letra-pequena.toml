@@ -1,0 +1,57 @@
+# Guion G07-el-titular-y-la-letra-pequena: la lámina de R07.27, con su mismo código. No compila, E0502: el recorte que devuelve
+# una función sigue siendo un préstamo de lo que se le dio (C07.7, C06.3).
+id = "G07-el-titular-y-la-letra-pequena"
+titulo = "El titular y la letra pequeña"
+escena = "memoria"
+codigo = '''
+fn resumir(noticia: &str) -> &str {
+    &noticia[..4]
+}
+
+fn main() {
+    let mut texto = String::from("Robo en el casino");
+    let titular = resumir(&texto);
+    texto.push_str(", sin pistas");
+    println!("{titular}. {texto}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0502", linea = 8 }] }
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "declarar", variable = "texto", tipo = "String", mutable = true, valor = { texto = "Robo en el casino" } },
+]
+narracion = "`texto` tiene la llave de la taquilla 08, y puede cambiar lo que hay dentro."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "entrar", funcion = "resumir", firma = 1, argumentos = [
+        { parametro = "noticia", tipo = "&str", valor = { pase = { de = "texto", tipo = "visita", tramo = [0, 17] } } },
+    ] },
+]
+narracion = "La función recibe un pase de visita al texto entero."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "volver", valor = { pase = { de = "noticia", tipo = "visita", tramo = [0, 4] } }, a = "titular", tipo = "&str" },
+]
+narracion = "Y entrega otro, a las cuatro primeras letras. No son letras nuevas: `titular` mira la misma taquilla."
+
+[[paso]]
+linea = 8
+ops = [{ op = "modificar", variable = "texto", nuevo = { texto = "Robo en el casino, sin pistas" } }]
+narracion = "`push_str` es una obra. Pero `titular` tiene todavía su visita, y se usa en la línea 9: artículo E0502."
+hipotesis = "Si el Escribano lo dejara pasar, el texto podría mudarse a una taquilla más grande, y `titular` se quedaría mirando la vieja."
+
+[[paso]]
+linea = 9
+ops = [{ op = "usar", variable = "titular" }, { op = "usar", variable = "texto" }]
+narracion = "Aquí acabaría la visita. Con una copia en `titular`, habría acabado mucho antes."

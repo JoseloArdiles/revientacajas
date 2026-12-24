@@ -718,6 +718,15 @@ patron = 'all function arguments must have a statically known size'
 texto = "De todo lo que recibe un taller hay que saber cuánto ocupa."
 
 [[error.ayudas]]
+patron = 'all local variables must have a statically known size'
+texto = "De todo lo que se guarda en una variable hay que saber cuánto ocupa."
+
+[[error.ayudas]]
+patron = 'consider borrowing here'
+texto = "Sugerencia: ponga un `&` delante. Un trozo no se guarda suelto: se mira."
+valoracion = "util"
+
+[[error.ayudas]]
 patron = 'the trait `(?:std::fmt::)?Display` is not implemented for `(?P<t>[^`]+)`'
 texto = "Lo mismo, con nombres de oficio: `{t}` no sabe convertirse en texto."
 
@@ -998,6 +1007,10 @@ texto = "Se pide un pase de obra, `{e}`, y lo que llega es un pase de visita, `{
 [[error.ayudas]]
 patron = 'expected reference `(?P<e>[^`]+)`\s+found reference `[^`]+`'
 texto = "Se pide `{e}`, y este pase lleva hasta un valor de otro tipo."
+
+[[error.ayudas]]
+patron = 'expected struct `(?P<e>[^`]+)`\s+found reference `(?P<h>[^`]+)`'
+texto = "Se pide el valor entero, `{e}`, y lo que llega es un pase, `{h}`."
 
 [[error.arreglos]]
 texto = "Cambia el valor o la anotación para que los dos sean del mismo tipo."
