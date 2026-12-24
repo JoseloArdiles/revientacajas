@@ -1175,7 +1175,7 @@ Distrito 05-el-puerto («Parada 5: El Puerto»)
 
 Desde la parada 6, 1 o 2 ruedas de cada caja son **intercaladas**: el núcleo las toma de llaves de
 paradas anteriores, con etiqueta de origen («Del Puerto»). Por eso 557 retos alcanzan para 298
-ranuras (canon d.1). El Archivo Municipal tiene dos **salas** (`p06a` «Ventanillas de consulta» y
+ranuras (canon d.1; el Archivo se ha quedado en 24 y no en 28: 6.15, punto 61). El Archivo Municipal tiene dos **salas** (`p06a` «Ventanillas de consulta» y
 `p06b` «Sala de recortes»), cada una con sus tres cajas, y un solo pestillo (K10, K21).
 
 **Árbol de carpetas:**
@@ -6926,4 +6926,42 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 59. **El código en un móvil.** A 390 px, el número y la sangría se llevaban un tercio del ancho y las líneas con cuatro
     niveles se partían por la mitad de una palabra. En pantallas estrechas, el margen es más corto y cada nivel entra
     dos letras en vez de cuatro; lo que se copia lleva los cuatro espacios. De paso, en el ordenador caben 44 columnas en
-    la ventanilla de código a 1280 px, tres más que antes.
+    la ventanilla de código a 1280 px, tres más que antes (después, las 60 del punto 63).
+60. **El Puerto (parada 5)** tiene su plan de 8 pantallas, sus láminas, tres cajas con 14 ranuras, `J05` en tres pasos y
+    cinco escenas. Para cumplir el reparto de niveles, C05.7 en N3 va en la aduana y el muelle lleva dos ranuras de
+    C05.8. R05.52 «Guardar sin perder el botín» se arregla con un préstamo, que se enseña una parada después: es ahora
+    **R06.30**, del Archivo, y en este documento queda como ejemplo de formato. «Las correcciones válidas son dos de
+    cuatro» (2.4) se juega eligiendo una, y valen las dos. En `J05`, las copias escondidas no se buscan por el nombre de la función: dos pruebas ocultas
+    comparan con `as_ptr()` si la taquilla es la misma. Y en la tabla de la traza, lo que una función devuelve queda
+    «movido» en su parámetro, no «liberado».
+61. **El Archivo Municipal (parada 6)** está entero en sus dos salas: un plan para las dos, tres cajas por sala, `J06` para
+    cerrar la primera, `J07` y cinco escenas. Cada caja lleva cuatro ranuras propias y 1, 2 y 2 ruedas intercaladas: son
+    24 ranuras y no 28, porque con más las cajas pasarían de 6 ruedas. `J06` no retira el pestillo. R06.27 es de «¿compila?» y no de arreglar:
+    al arreglar, la ficha del Escribano sale antes, y ahí `rustc` da la solución. R06.18 empieza por E0308 y no
+    por E0596.
+62. **El Archivo se descarga en dos archivos**, uno por sala, para no pasar de 40 KB. El plan es de las dos y va con el
+    primero, así que los retos que pregunta están en los dos: el núcleo admite el mismo reto en las dos salas de un
+    distrito si es idéntico. Las escenas van con su sala y solo pueden preguntar retos de ella. El decorado
+    lo elige también la sala (`app/src/lib/escena/salas.ts`).
+    La primera sala pesa 39,8 KB: para añadir algo ahí hay que quitar otra cosa.
+63. **La lámina de cada reto** ya se ve al jugar (4.7.4): «Ver la lámina paso a paso» en el resultado, la tecla `L`, los
+    rayos X, la dificultad Aprendiz, el ajuste «Ver el mecanismo mientras pienso» y el refuerzo de Reme. Antes de
+    contestar se para en `paso_guion`, sin terminal, sin el sello del Escribano y con las cintas abiertas; si los rayos X
+    no dicen dónde parar, no se enseña. El validador comprueba que hasta ahí la narración no da la respuesta. **P12** es un
+    diálogo a pantalla completa con dirección propia: atrás, Escape y «Volver a la rueda» lo cierran sin perder
+    lo contestado. El código de la mesa recibe el ancho de su línea más larga, y a 1280 px caben las 60 columnas de 2.4.
+    Falta `lamina_antes` en los datos de uso (3.12) y la lámina en el parte de la inspectora.
+64. **Límites del dibujo de las láminas**, conocidos y sin resolver: las casillas de una taquilla no llevan número, y las
+    letras de dos bytes no llevan grapa; de un literal se señala el rótulo entero y no el trozo; un `&str` que mira un
+    literal se rotula como dueño; lo que se cambia con un pase de visita se dibuja como una obra; una lámina que no compila
+    admite un solo error; y una función no puede devolver un trozo de un literal.
+65. **El decorado, el ambiente y la música** de las paradas 5 y 6 son propios, con los generadores de siempre. El
+    Archivo tiene un decorado por sala. La tabla de 5.13.2 pide «Grabación propia» para el Archivo: de momento es
+    síntesis, como en los demás.
+66. **Las ruedas mezcladas (canon d.8) no salían en una sesión nueva**: el núcleo solo mezclaba retos de distritos ya
+    descargados, y la aplicación solo descarga el que se juega. Ahora `falta_para` dice también qué distrito conviene
+    descargar antes de empezar una caja (dos como mucho); si no se puede, la caja se empieza con las ruedas que haya. Y al
+    volver a una caja o a una ronda a medias se vuelven a pedir los distritos de las ruedas que le quedan, que antes
+    dejaban la mesa sin pregunta.
+67. **La política de privacidad (DO07)** tiene un borrador en `app/src/routes/privacidad/+page.svelte`, con el contacto
+    vacío a propósito. Hay que revisarla antes de publicar nada que recoja datos.

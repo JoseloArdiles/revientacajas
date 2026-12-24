@@ -17054,7 +17054,7 @@ Distrito 05-el-puerto («Parada 5: El Puerto»)
 
 Desde la parada 6, 1 o 2 ruedas de cada caja son **intercaladas**: el núcleo las toma de llaves de
 paradas anteriores, con etiqueta de origen («Del Puerto»). Por eso 557 retos alcanzan para 298
-ranuras (canon d.1). El Archivo Municipal tiene dos **salas** (`p06a` «Ventanillas de consulta» y
+ranuras (canon d.1; el Archivo se ha quedado en 24 y no en 28: 6.15, punto 61). El Archivo Municipal tiene dos **salas** (`p06a` «Ventanillas de consulta» y
 `p06b` «Sala de recortes»), cada una con sus tres cajas, y un solo pestillo (K10, K21).
 
 **Árbol de carpetas:**
@@ -22805,7 +22805,45 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 59. **El código en un móvil.** A 390 px, el número y la sangría se llevaban un tercio del ancho y las líneas con cuatro
     niveles se partían por la mitad de una palabra. En pantallas estrechas, el margen es más corto y cada nivel entra
     dos letras en vez de cuatro; lo que se copia lleva los cuatro espacios. De paso, en el ordenador caben 44 columnas en
-    la ventanilla de código a 1280 px, tres más que antes.
+    la ventanilla de código a 1280 px, tres más que antes (después, las 60 del punto 63).
+60. **El Puerto (parada 5)** tiene su plan de 8 pantallas, sus láminas, tres cajas con 14 ranuras, `J05` en tres pasos y
+    cinco escenas. Para cumplir el reparto de niveles, C05.7 en N3 va en la aduana y el muelle lleva dos ranuras de
+    C05.8. R05.52 «Guardar sin perder el botín» se arregla con un préstamo, que se enseña una parada después: es ahora
+    **R06.30**, del Archivo, y en este documento queda como ejemplo de formato. «Las correcciones válidas son dos de
+    cuatro» (2.4) se juega eligiendo una, y valen las dos. En `J05`, las copias escondidas no se buscan por el nombre de la función: dos pruebas ocultas
+    comparan con `as_ptr()` si la taquilla es la misma. Y en la tabla de la traza, lo que una función devuelve queda
+    «movido» en su parámetro, no «liberado».
+61. **El Archivo Municipal (parada 6)** está entero en sus dos salas: un plan para las dos, tres cajas por sala, `J06` para
+    cerrar la primera, `J07` y cinco escenas. Cada caja lleva cuatro ranuras propias y 1, 2 y 2 ruedas intercaladas: son
+    24 ranuras y no 28, porque con más las cajas pasarían de 6 ruedas. `J06` no retira el pestillo. R06.27 es de «¿compila?» y no de arreglar:
+    al arreglar, la ficha del Escribano sale antes, y ahí `rustc` da la solución. R06.18 empieza por E0308 y no
+    por E0596.
+62. **El Archivo se descarga en dos archivos**, uno por sala, para no pasar de 40 KB. El plan es de las dos y va con el
+    primero, así que los retos que pregunta están en los dos: el núcleo admite el mismo reto en las dos salas de un
+    distrito si es idéntico. Las escenas van con su sala y solo pueden preguntar retos de ella. El decorado
+    lo elige también la sala (`app/src/lib/escena/salas.ts`).
+    La primera sala pesa 39,8 KB: para añadir algo ahí hay que quitar otra cosa.
+63. **La lámina de cada reto** ya se ve al jugar (4.7.4): «Ver la lámina paso a paso» en el resultado, la tecla `L`, los
+    rayos X, la dificultad Aprendiz, el ajuste «Ver el mecanismo mientras pienso» y el refuerzo de Reme. Antes de
+    contestar se para en `paso_guion`, sin terminal, sin el sello del Escribano y con las cintas abiertas; si los rayos X
+    no dicen dónde parar, no se enseña. El validador comprueba que hasta ahí la narración no da la respuesta. **P12** es un
+    diálogo a pantalla completa con dirección propia: atrás, Escape y «Volver a la rueda» lo cierran sin perder
+    lo contestado. El código de la mesa recibe el ancho de su línea más larga, y a 1280 px caben las 60 columnas de 2.4.
+    Falta `lamina_antes` en los datos de uso (3.12) y la lámina en el parte de la inspectora.
+64. **Límites del dibujo de las láminas**, conocidos y sin resolver: las casillas de una taquilla no llevan número, y las
+    letras de dos bytes no llevan grapa; de un literal se señala el rótulo entero y no el trozo; un `&str` que mira un
+    literal se rotula como dueño; lo que se cambia con un pase de visita se dibuja como una obra; una lámina que no compila
+    admite un solo error; y una función no puede devolver un trozo de un literal.
+65. **El decorado, el ambiente y la música** de las paradas 5 y 6 son propios, con los generadores de siempre. El
+    Archivo tiene un decorado por sala. La tabla de 5.13.2 pide «Grabación propia» para el Archivo: de momento es
+    síntesis, como en los demás.
+66. **Las ruedas mezcladas (canon d.8) no salían en una sesión nueva**: el núcleo solo mezclaba retos de distritos ya
+    descargados, y la aplicación solo descarga el que se juega. Ahora `falta_para` dice también qué distrito conviene
+    descargar antes de empezar una caja (dos como mucho); si no se puede, la caja se empieza con las ruedas que haya. Y al
+    volver a una caja o a una ronda a medias se vuelven a pedir los distritos de las ruedas que le quedan, que antes
+    dejaban la mesa sin pregunta.
+67. **La política de privacidad (DO07)** tiene un borrador en `app/src/routes/privacidad/+page.svelte`, con el contacto
+    vacío a propósito. Hay que revisarla antes de publicar nada que recoja datos.
 
 ---
 
@@ -23833,7 +23871,7 @@ interfaz solo pinta lo que el núcleo decide.
 | AP04 | Dial, ruedas, pestillos, llavero. **Hechos** el dial, las ruedas, los pestillos y el llavero | 5-8 | AP03 | H1a-H2 |
 | AP05 | Director: cola de eventos con animación, sonido y anuncio en los 3 niveles de movimiento | 3-5 | AP01, AU01 | H1a |
 | AP06 | Portada, «Antes de subir al tren», plano (vista Plano), ficha de distrito. **Hecho** con arte provisional. Las paradas sin contenido están apuntadas con su nombre y salen como «Sin servicio todavía»; en la dirección, las cajas van con el identificador corto | 4-7 | AP03, AP04, A207 | H1a-H1 |
-| AP07 | Planes del Jefe: árbol tipado, bloques `:::visual`, enlaces `[[glosario]]`, preguntas finales. **Hecho**, menos los enlaces al glosario, que esperan al Cuaderno (AP13) | 3-5 | XT02, VI01 | H1a |
+| AP07 | Planes del Jefe: árbol tipado, bloques `:::visual`, enlaces `[[glosario]]`, preguntas finales. **Hecho** | 3-5 | XT02, VI01 | H1a |
 | AP08 | Cerradura: marco, resultado, ficha del Escribano, parte de la inspectora, carrito del Tuerto, diario de sesión (fuente también de los datos de uso, AP26) [usuario U04]. **Hecho** con arte provisional: la partida se guarda en el momento de cada jugada, y la taquilla se abre sola al acertar, sin manivela | 5-8 | AP03, NR04 | H1a-H1 |
 | AP09 | Interfaces de T01 a T05, T07, T11 y T12. **Hechas** todas, y también T06 eligiendo el arreglo (parada 1) | 8-12 | AP08, AP10 | H1a-H1 |
 | AP10 | `CodigoLeible` (resaltado con Lezer) con huecos y `EditorRust` (CodeMirror bajo demanda). La base viene de S4; faltan el panel de diagnósticos accesible con su anuncio al compilar (CMP-16) y las fichas táctiles de los huecos en móvil. Aquí se decide, con la portada real, si `CodigoLeible` paga los 39,4 KB de Lezer en la primera pantalla o pinta con las fichas del *lexer* de `rustc` (6.12.1) [medido en S4] | 7-11 | AP02, S4 | H0-H2 |
@@ -23860,7 +23898,7 @@ interfaz solo pinta lo que el núcleo decide.
 |---|---|---|---|---|
 | VI01 | `Escenario.svelte`: dibujo de la disposición, transiciones, manivela, velocidad, vista de tabla, narración. La base viene de S3; faltan las cintas de tiempo en el margen del código, «Reproducir» y «Pausar», la vista de tabla, el enlace código-lámina en los dos sentidos y Ferro. Ya arreglados, tras H0: el dibujo que se salía de su recuadro al avanzar deprisa (S11) y el movimiento reducido del sistema, que ahora empieza en Reducidas, con fundidos (5.7.5) [usuario rev. 1.7]. **Hecho todo** (6.15, punto 34) | 5-8 | ME01, S3 | H0-H1 |
 | VI02 | Láminas L00 a L02. **Hechas** las tres, con sus guiones pequeños y arte provisional | 4-6 | VI01, A204 | H1a-H1 |
-| VI03 | Láminas L03 a L10. **Hechas** L03 y L04 | 10-16 | ME02, ME03 | H2 |
+| VI03 | Láminas L03 a L10. **Hechas** todas las que piden las paradas 3 a 6, y P12 a pantalla completa (6.15, puntos 63 y 64) | 10-16 | ME02, ME03 | H2 |
 | VI04 | Láminas L11 a L19 | 12-20 | ME03 | v0.3-v0.5 |
 | VI05 | Minijuegos M1 a M4 con alternativa de teclado. **Hecha** la pantalla de los cuatro; faltan M3 y M4 | 12-20 | ME04 | H2-v0.5 |
 | VI06 | La linterna de la inspectora Montero (pánicos al ejecutar). **Hecha**: su parte sale en la cerradura, con el panel de Rust y lo que quiere decir | 1-2 | VI01 | H1 |
@@ -23871,7 +23909,7 @@ interfaz solo pinta lo que el núcleo decide.
 |---|---|---|---|---|
 | CO01 | Guía de redacción de retos y plantillas (del temario, de la guía de autoría del motor y del canon) | 2-3 | FP3, S5 | H1a |
 | CO02 | Prólogo: escenas del andén, taquilla, 17 retos (K97 [usuario FP12]), `J00`, diálogos. **Hecho**, sin publicar hasta que lo juegues (6.15, punto 23) | 4-6 | CO01 | H1a |
-| CO03 | **Un distrito:** plan del Jefe, de 25 a 70 retos con distractores y 3 pistas, de 2 a 12 guiones, caja del distrito (web y escritorio), diálogos, glosario y artículos nuevos. **× 15 distritos** (la parada 6 cuenta como uno con dos salas). **Hechas** las paradas 1 a 4, sin publicar todavía (6.15, puntos 27, 30, 53 y 55) | 8-14 por distrito; **120-210** en total | CO01 y las láminas del distrito | H1-v0.5 |
+| CO03 | **Un distrito:** plan del Jefe, de 25 a 70 retos con distractores y 3 pistas, de 2 a 12 guiones, caja del distrito (web y escritorio), diálogos, glosario y artículos nuevos. **× 15 distritos** (la parada 6 cuenta como uno con dos salas). **Hechas** las paradas 1 a 6, sin publicar todavía (6.15, puntos 27, 30, 53, 55, 60 y 61) | 8-14 por distrito; **120-210** en total | CO01 y las láminas del distrito | H1-v0.5 |
 | CO04 [canon] | `errores-rustc.toml`: las **47** fichas del Escribano con su traducción. Hay 23; `cargo xtask fichas faltan` dice qué falta para los retos que hay | 6-10 | CO01 | H1-v0.5 |
 | CO05 [canon] | Glosario: unos **120** términos | 3-5 | CO01 | Continuo |
 | CO06 [canon] | **118** insignias: texto, pista de la silueta y recompensa (las condiciones ya están en sistemas §6) | 3-5 | NR07 | H1-v0.6 |
@@ -23915,7 +23953,7 @@ ritmo de producción es **una caja por semana**:
 | A304 | ART-T03: la hucha (H1, la pide el prólogo), la caja del distrito y la cámara de banco (K127) | 3-5 | A301 | H1-H2 |
 | A305 | ART-T04 cerradura de cristal en corte | 2-4 | A301 | H1 |
 | A306 | ART-T09 Ferro: modelo y fotogramas. **Hecho en SVG**, con su andar en CSS, y no como render (6.15, punto 33) | 3-5 | A301 | H1-H2 |
-| A307 [canon] | **19** fondos en noche y día con capas (F00 a F15 con F06a y F06b, Fbanco y Fepi). La hoja de ruta estimaba 16-30 JP para 16. **Hechos** F00 a F04 en SVG | 19-36 [cálculo] | A308 | H1-v0.6 |
+| A307 [canon] | **19** fondos en noche y día con capas (F00 a F15 con F06a y F06b, Fbanco y Fepi). La hoja de ruta estimaba 16-30 JP para 16. **Hechos** F00 a F05, F06a y F06b en SVG | 19-36 [cálculo] | A308 | H1-v0.6 |
 | A308 [canon] | Kit modular de ciudad, ciudad axonométrica y renders de las 17 obras de Herrumbre | 8-15 | A301 | H2-v0.5 |
 | A309 | Estuche de terciopelo en 3D | 1-2 | A301 | v0.6 |
 
@@ -23925,8 +23963,8 @@ ritmo de producción es **una caja por semana**:
 |---|---|---|---|---|
 | AU01 | Motor de audio: buses, subtítulos de sonido, mono, modo calma, silencio al perder el foco, bajar al leer. **Hecho** y conectado a Ajustes y a las pantallas; faltan los sonidos sueltos de los ambientes | 3-5 | AP01 | H1a-H1 |
 | AU02 | Efectos: selección CC0, grabación propia, edición, variaciones. **Hechos** los 21 de H1, sintetizados (`arte/audio/generar.mjs`); faltan escucharlos y las grabaciones propias | 5-9 | Ninguna | H1-H2 |
-| AU03 | Ambientes de 17 lugares (bucles de más de 60 s). **Hechos** los de las paradas 0 a 4, en bucles de 20 a 36 segundos | 6-10 | Ninguna | H1-v0.6 |
-| AU04 | Música del MVP (4 piezas de una capa). **Hechas** las cuatro, y además la de la parada 4, sintetizadas; falta escucharlas (6.15, punto 32) | 3-6 | U09 | H1 |
+| AU03 | Ambientes de 17 lugares (bucles de más de 60 s). **Hechos** los de las paradas 0 a 6, en bucles de 20 a 36 segundos | 6-10 | Ninguna | H1-v0.6 |
+| AU04 | Música del MVP (4 piezas de una capa). **Hechas** las cuatro, y además las de las paradas 4 a 6, sintetizadas; falta escucharlas (6.15, puntos 32 y 65) | 3-6 | U09 | H1 |
 | AU05 | Música de la 1.0 (18 arreglos del motivo, 4 capas) | 20-40, o encargo | U09 | H2-v0.6 |
 | AU06 | Mezcla final y normalización | 2-4 | Ninguna | H4 |
 
