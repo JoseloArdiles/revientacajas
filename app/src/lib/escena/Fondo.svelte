@@ -1,5 +1,5 @@
 <script lang="ts">
-	// El sitio donde pasa una escena (F00 a F04), dibujado como un decorado: el cielo, lo de lejos, lo de en medio y
+	// El sitio donde pasa una escena (F00 a F05), dibujado como un decorado: el cielo, lo de lejos, lo de en medio y
 	// lo de delante. De noche lo encienden las farolas; de día entra la luz por los cristales. Los que aún no tienen
 	// el suyo enseñan la ciudad.
 	//
@@ -53,6 +53,29 @@
 	/>
 {/snippet}
 
+<!-- Una grúa de puerto, con las patas en y = 0 y la pluma hacia la izquierda. -->
+{#snippet grua()}
+	<path class="tirante grueso" d="M-66 0-44-136M66 0 44-136M-60-34 50-104M60-34-50-104" />
+	<path class="hierro" d="M-78-8H-52V0H-78ZM52-8H78V0H52ZM-72-148H72V-134H-72ZM-22-172H22V-148H-22ZM-46-240H40L56-226V-172H-46ZM56-218H92V-182H56Z" />
+	<path class="tirante doble" d="M-44-200-166-412-22-240M20-240 12-306-6-240M12-306-166-412M12-306 80-218" />
+	<path class="tirante" d="M-22-240-59-225-57-281-88-276-91-323-117-327-126-364-144-374" />
+	<path class="ventana" d="M-38-230H-10V-196H-38Z" />
+{/snippet}
+
+{#snippet niebla(bancos: number[][])}
+	{#each bancos as [cx, cy, rx, ry] (cx)}
+		<ellipse {cx} {cy} {rx} {ry} fill="url(#{id}-niebla)" />
+	{/each}
+{/snippet}
+
+<!-- Una gaviota, de pie en y = 0. -->
+{#snippet gaviota()}
+	<path class="filete" d="M-2-8V0M4-8V0" />
+	<path class="marfil" d="M-26-14C-14-16-8-24 2-25 4-34 14-36 18-29L19-26C16-14 8-7-4-8-12-9-18-13-26-14Z" />
+	<path class="medio" d="M-28-15C-14-17-8-22 4-21 6-14-2-11-10-12Z" />
+	<path class="oro" d="M18-30 27-27 18-25Z" />
+{/snippet}
+
 <svg
 	viewBox="0 0 1200 520"
 	preserveAspectRatio={franja ? 'xMidYMid slice' : 'xMidYMax slice'}
@@ -65,12 +88,19 @@
 			<stop class="cielo-bajo" offset="1" />
 		</linearGradient>
 		<radialGradient id="{id}-halo">
-			<stop class={['halo', { escaparate: parada === 3 || parada === 4 }]} offset="0" />
+			<stop class={['halo', { escaparate: [3, 4, 5].includes(Number(parada)) }]} offset="0" />
 			<stop class="halo-fin" offset="1" />
 		</radialGradient>
 		{#if parada === 4}
 			<radialGradient id="{id}-azul">
 				<stop class="azul" offset="0" /><stop class="azul medio-azul" offset=".3" /><stop class="azul fin-azul" offset="1" />
+			</radialGradient>
+		{:else if parada === 5}
+			<radialGradient id="{id}-niebla">
+				<stop class="niebla" offset="0" /><stop class="niebla media-niebla" offset=".55" /><stop class="niebla fin-niebla" offset="1" />
+			</radialGradient>
+			<radialGradient id="{id}-haz" gradientUnits="userSpaceOnUse" cx="745" cy="196" r="640">
+				<stop class="halo escaparate" offset="0" /><stop class="halo-fin" offset="1" />
 			</radialGradient>
 		{/if}
 	</defs>
@@ -341,6 +371,96 @@
 		<path class="hierro" d="M785 292 821 328 785 364 749 328Z" />
 		<path class="esfera" d="M785 301 812 328 785 355 758 328Z" />
 		<path class="tirante flecha" d="M780 344V312M774 319 780 312 786 319M780 340Q780 330 797 329M791 323 798 329 791 335" />
+	{:else if parada === 5}
+		<!-- El muelle: el faro y las grúas en la niebla, un vapor que descarga y, a la izquierda, las taquillas de la consigna. -->
+		<path fill="url(#{id}-haz)" d="M745 196-60-94V84ZM745 196 1260 268V382Z" />
+		{@render niebla([[900, 170, 520, 190], [420, 230, 420, 130]])}
+		<g class="bruma" transform="translate(604 344) scale(-.54 .54)">{@render grua()}</g>
+		<g class="bruma" transform="translate(500 344) scale(.4)">{@render grua()}</g>
+		<path class="lejos" d="M440 350 520 334H880L960 350Z" />
+		{@render niebla([[560, 330, 260, 60], [900, 320, 260, 56]])}
+		{@render farola(745, 196, 110)}
+		<path class="marfil" d="M730 214H760L772 336H718Z" />
+		<path class="toldo" d="M727.3 241H762.7L765 265H725ZM722.500 290H767.500L770 314H720Z" />
+		<path class="hierro" d="M724 206H766V214H724ZM730 184C732 168 758 168 760 184ZM743 158H747V172H743ZM741 326V336H749V326A4 4 0 0 0 741 326Z" />
+		<path class="bombilla" d="M733 184H757V206H733Z" />
+		<path class="tirante fino" d="M741 184V206M749 184V206" />
+		<path class="mar" d="M0 344H1200V436H0Z" />
+		<path class="ola" d="M470 366H560M600 358H680M640 384H740M500 402H600M800 368H860M700 412H820M790 396H850M452 384H484" />
+		<path class="reflejo" d="M722 354H768M730 366H762M716 378H776M734 391H758M726 405H766" />
+		{@render niebla([[660, 346, 300, 30]])}
+		<!-- El vapor, amarrado. -->
+		<path class="hierro" d="M1116 168H1154V250H1116Z" />
+		<path class="toldo" d="M1116 182H1154V204H1116Z" />
+		<path class="marfil" d="M1090 276H1210V332H1090ZM1112 240H1210V276H1112Z" />
+		<path class="luna" d="M1124 250H1142V268H1124ZM1152 250H1170V268H1152ZM1180 250H1198V268H1180ZM1104 290H1126V312H1104ZM1138 290H1160V312H1138ZM1172 290H1194V312H1172Z" />
+		<path class="puerta" d="M850 300C920 322 1000 328 1210 328V436H900C886 400 866 350 850 300Z" />
+		<path class="toldo" d="M889 408H1210V436H900Z" />
+		<path class="filete marino" d="M850 301C920 323 1000 329 1210 329" />
+		<path class="hierro" d={serie(7).map((i) => `M${922 + i * 42} 354a8 8 0 1 0 .1 0Z`).join('')} />
+		<path class="luna" d={serie(7).map((i) => `M${922 + i * 42} 357a5 5 0 1 0 .1 0Z`).join('')} />
+		{@render niebla([[1010, 424, 280, 40]])}
+		<!-- El suelo del muelle, con los raíles de la grúa. -->
+		<path class="anden" d="M0 432H1200V520H0Z" />
+		<path class="claro" d="M0 430H1200V438H0Z" />
+		<path class="carril" d="M430 466H1200M430 476H1200" />
+		<path class="luz" d="M50 438H530L590 520H10ZM1146 438H1206L1266 520H1086Z" />
+		<!-- La grúa grande, con un cajón colgado de su cadena. -->
+		<g transform="translate(1030 470)">{@render grua()}</g>
+		<path class="cadena" d="M864 60V166" />
+		<path class="tirante" d="M864 176 826 204M864 176 902 204M858 168H870V180H858Z" />
+		<path class="rotulo" d="M820 202H908V264H820Z" />
+		<path class="tirante" d="M820 202H908V264H820ZM820 217H908M820 249H908M838 217 890 249M890 217 838 249" />
+		{@render farola(500, 246, 138)}
+		{@render farola(1176, 246, 138)}
+		<!-- La consigna: cada taquilla con su número y su cerradura. La 08 está abierta y tiene puesta la llave. -->
+		<g transform="translate(30)">
+			<path class="cerca" d="M-40 84H418L448 122H-40Z" />
+			<path class="tirante" d={serie(12).map((i) => `M${i * 38 - 20} 86l${1 + i * 2.4} 34`).join('')} />
+			<path class="medio" d="M-40 122H432V436H-40Z" />
+			<path class="claro" d="M-40 120H448V130H-40Z" />
+			<path class="cerca" d="M112 170H324V218H112Z" />
+			<path class="filete" d="M118 176H318V212H118Z" />
+			<text x="218" y="204">Consigna</text>
+			<path class="hierro" d="M6 226H426V436H6Z" />
+			{#each serie(14) as i (i)}
+				{@const x = 13 + (i % 7) * 58}
+				{@const y = 233 + Math.floor(i / 7) * 100}
+				<rect class={i === 2 ? 'hueco' : 'puerta'} {x} {y} width="52" height="93" rx="3" />
+				{#if i !== 2}
+					<rect class="rotulo" x={x + 10} y={y + 9} width="32" height="19" rx="2" />
+					<text class="tinta numero" x={x + 26} y={y + 23.5}>{`${i + 6}`.padStart(2, '0')}</text>
+					<path class="tirante rejilla" d="M{x + 12} {y + 40}h28m-28 9h28m-28 9h28" />
+					<circle class="oro" cx={x + 42} cy={y + 73} r="4" />
+				{/if}
+			{/each}
+			<path class="toldo" d="M136 290H174V322H136Z" />
+			<path class="filete" d="M148 290V284H162V290M136 300H174M144 296V305M166 296V305" />
+			<path class="claro" d="M129 233 100 223V338L129 326Z" />
+			<path class="tirante rejilla" d="M106 264 123 268M106 274 123 277M106 284 123 286" />
+			<path class="filete llavin" d="M110 300A6 6 0 1 1 109.900 300M110 312V332M110 326H117M110 332H116" />
+			{#each [66, 370] as x (x)}
+				<path class="tirante grueso" d="M{x} 132V194" />
+				<path class="cerca" d="M{x - 24} 206C{x - 18} 184 {x + 18} 184 {x + 24} 206Z" />
+				{@render farola(x, 218, 108)}
+				<ellipse class="bombilla" cx={x} cy="207" rx="17" ry="5" />
+			{/each}
+			<g transform="translate(404 84)">{@render gaviota()}</g>
+		</g>
+		<!-- Los norays y el cabo del vapor. -->
+		<path class="cabo" d="M888 354C884 410 872 436 852 441" />
+		<circle class="hierro" cx="889" cy="352" r="7" />
+		{#each [600, 764, 846] as x (x)}
+			<path class="hierro" d="M{x - 20} 452H{x + 20}V460H{x - 20}ZM{x - 12} 432H{x + 12}V452H{x - 12}ZM{x - 18} 420H{x + 18}Q{x + 20} 432 {x + 12} 434H{x - 12}Q{x - 20} 432 {x - 18} 420Z" />
+		{/each}
+		<path class="cabo" d="M833 440H859M833 446H859" />
+		<g transform="translate(764 420)">{@render gaviota()}</g>
+		<!-- Las farolas. -->
+		{#each [500, 1176] as x (x)}
+			<path class="hierro" d="M{x - 4} 262H{x + 4}V444H{x - 4}ZM{x - 13} 430H{x + 13}V446H{x - 13}ZM{x - 18} 230 {x} 216 {x + 18} 230ZM{x - 15} 230H{x + 15}L{x + 9} 264H{x - 9}Z" />
+			<path class="bombilla" d="M{x - 11} 234H{x + 11}L{x + 6} 259H{x - 6}Z" />
+		{/each}
+		<g class="rasa">{@render niebla([[660, 486, 460, 36], [1090, 508, 300, 26], [150, 508, 300, 22]])}</g>
 	{:else}
 		<!-- La ciudad, con la cúpula del Banco Central al fondo. -->
 		{@render tejados()}
@@ -520,6 +640,75 @@
 	/* De día, la luz que cae del lucernario. */
 	.rayo {
 		fill: light-dark(rgb(255 255 255 / 0.2), transparent);
+	}
+	/* El puerto. La niebla, a bancos: blanca de día; de noche, del color de la luz que le llega. */
+	.niebla {
+		stop-color: light-dark(rgb(255 255 255 / 0.95), rgb(120 164 166 / 0.5));
+	}
+	.media-niebla {
+		stop-color: light-dark(rgb(255 255 255 / 0.6), rgb(120 164 166 / 0.26));
+	}
+	.fin-niebla {
+		stop-color: light-dark(rgb(255 255 255 / 0), rgb(120 164 166 / 0));
+	}
+	.rasa {
+		opacity: 0.55;
+	}
+	.bruma :is(.hierro, .ventana) {
+		fill: light-dark(#a3bab6, #17353a);
+	}
+	.bruma .ventana {
+		fill: light-dark(#d3e1db, #c79f52);
+	}
+	.bruma .tirante {
+		stroke: light-dark(#a3bab6, #17353a);
+	}
+	.mar {
+		fill: light-dark(#a5c1be, #133b44);
+	}
+	.ola,
+	.reflejo {
+		fill: none;
+		stroke: light-dark(#dbe8e4, #2f626a);
+		stroke-width: 3;
+		stroke-linecap: round;
+	}
+	.reflejo {
+		stroke: light-dark(#f8fbf8, #e9b85c);
+	}
+	.doble {
+		stroke-width: 5;
+		stroke-linejoin: round;
+	}
+	.fino {
+		stroke-width: 2;
+	}
+	.rejilla {
+		stroke: light-dark(#6d8b82, #12302a);
+		stroke-width: 3;
+	}
+	.cadena {
+		fill: none;
+		stroke: light-dark(#40605a, #0c211d);
+		stroke-width: 6;
+		stroke-linecap: round;
+		stroke-dasharray: 5 8;
+	}
+	.numero {
+		font-size: 15px;
+	}
+	.marino,
+	.cabo {
+		fill: none;
+		stroke: light-dark(#fbf3dc, #dccfa6);
+		stroke-width: 5;
+	}
+	.cabo {
+		stroke: light-dark(#8d7a48, #b9a873);
+		stroke-width: 4;
+	}
+	.llavin {
+		stroke-width: 3.5;
 	}
 	/* De noche, la luz de los escaparates en la acera; a mediodía, la sombra corta de toldos, rótulos y cornisas. */
 	.luz {

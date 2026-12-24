@@ -16,7 +16,8 @@
 		[2, 'Mercado de Pesos y Medidas'],
 		[3, 'Calle de los Oficios'],
 		[4, 'Cocheras del Tranvía'],
-		[5, 'Las que aún no tienen el suyo']
+		[5, 'El Puerto'],
+		[6, 'Las que aún no tienen el suyo']
 	];
 	const una = $derived(page.url.searchParams.get('parada'));
 	const ensena = $derived(DECORADOS.filter(([p]) => una === null || `${p}` === una));

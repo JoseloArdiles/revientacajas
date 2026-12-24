@@ -142,6 +142,32 @@
 		<path class="canto" d="M22 95H102V105H22Z" fill="url(#{id}-laton)" />
 		<circle class="canto" cx="64" cy="94" r="7.5" fill="url(#{id}-laton)" />
 		<circle cx="64" cy="94" r="2.4" fill="var(--metal-sombra)" />
+	{:else if cual === 'trofeo_llave_patentada'}
+		<!-- La llave, puesta en un trozo de su taquilla, con la chapa colgando: el número, lo que hay y lo que cabe. -->
+		<path class="canto" d="M14 104H106L110 115H10Z" fill="var(--baquelita)" />
+		<path d="M66 30C78 25 93 28 97 43" fill="none" stroke="var(--metal-medio)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1.5 5" />
+		<g transform="translate(2 -4) rotate(7 95 50)">
+			<path
+				class="canto"
+				fill-rule="evenodd"
+				d="M88 42H102L110 50V80A4 4 0 0 1 106 84H84A4 4 0 0 1 80 80V50ZM95 45.5A3.5 3.5 0 1 0 95 52.5 3.5 3.5 0 0 0 95 45.5Z"
+				fill="var(--marfil-esfera)"
+			/>
+			<text class="grande" x="95" y="69">08</text>
+			<path class="renglon" d="M85 74.5H105M85 79H98" />
+			<path d="M88 42H102L110 50V80A4 4 0 0 1 106 84H84A4 4 0 0 1 80 80V50Z" fill="url(#{id}-luz)" />
+		</g>
+		<path class="canto" d="M50 62H73V68H66V72H73V86H67V80H62V86H56V77H50Z" fill="url(#{id}-laton)" />
+		<path class="canto" d="M39 48H51V98H39Z" fill="url(#{id}-laton)" />
+		<path class="canto" d="M34 47H56V53H34ZM36.5 56H53.5V60H36.5Z" fill="url(#{id}-laton)" />
+		<g fill="none" stroke-linejoin="round">
+			<path d="M34.5 17A10.5 10.5 0 0 1 55.5 17 10.5 10.5 0 0 1 55.5 38 10.5 10.5 0 0 1 34.5 38 10.5 10.5 0 0 1 34.5 17Z" stroke="var(--metal-sombra)" stroke-width="10" />
+			<path d="M34.5 17A10.5 10.5 0 0 1 55.5 17 10.5 10.5 0 0 1 55.5 38 10.5 10.5 0 0 1 34.5 38 10.5 10.5 0 0 1 34.5 17Z" stroke="url(#{id}-laton)" stroke-width="8" />
+			<path d="M37 14A8 8 0 0 1 47 9M27 32A8 8 0 0 1 28 22" stroke="#fff" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round" />
+		</g>
+		<path class="canto" d="M19 90H36V98H54V90H87L91 105H15Z" fill="var(--chapa)" />
+		<path d="M19 90H36V98H54V90H87L91 105H15Z" fill="url(#{id}-luz)" />
+		<path d="M61 94.5H83M61 100H84" stroke="var(--chapa-sombra)" stroke-width="2.6" />
 	{:else}
 		<path class="canto" d="M34 100H86L92 115H28Z" fill="var(--baquelita)" />
 		<path class="canto" d="M55 74H65V90L74 100H46L55 90Z" fill="url(#{id}-laton)" />
@@ -185,5 +211,8 @@
 		fill: var(--tinta-esfera);
 		font: 700 14px var(--fuente-titulos);
 		text-anchor: middle;
+	}
+	.grande {
+		font-size: 17px;
 	}
 </style>

@@ -736,5 +736,15 @@ test('en el juego, cada sitio tiene su música, y se aparta al leer', async ({ p
 		'/audio/p04_ambiente',
 		'/audio/p04_musica'
 	]);
+
+	// Y en el Puerto, la suya.
+	await page.goto('/plano');
+	await page.getByRole('heading', { level: 1 }).click();
+	await page.getByRole('link', { name: 'Parada 5: El Puerto' }).click();
+	await expect.poll(bucles, { timeout: 15_000 }).toEqual([35, 64]);
+	expect(pedidos.filter((p) => p.startsWith('/audio/p05')).map((p) => p.split('.')[0])).toEqual([
+		'/audio/p05_ambiente',
+		'/audio/p05_musica'
+	]);
 	expect(problemas).toEqual([]);
 });

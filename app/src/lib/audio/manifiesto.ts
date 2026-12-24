@@ -197,6 +197,23 @@ export const MANIFIESTO: Manifiesto = {
 				pista: { webm: '/audio/p04_musica.113081b6.webm', m4a: '/audio/p04_musica.a47b8a6e.m4a' },
 				subtitulo: 'música: clarinete, vibráfono y guitarra de swing'
 			}
+		},
+		p05: {
+			ambiente: {
+				archivos: {
+					webm: '/audio/p05_ambiente.c2fffd73.webm',
+					m4a: '/audio/p05_ambiente.43d7eb99.m4a'
+				},
+				inicio: 0.1,
+				duracion: 35,
+				subtitulo: 'agua contra el muelle; una sirena de niebla, a lo lejos'
+			},
+			musica: {
+				ritmo: { ppm: 60, pulsos: 4, compases: 16 },
+				inicio: 0.1,
+				pista: { webm: '/audio/p05_musica.704859fd.webm', m4a: '/audio/p05_musica.7e1247b8.m4a' },
+				subtitulo: 'música: bandoneón lento y metales graves'
+			}
 		}
 	}
 };

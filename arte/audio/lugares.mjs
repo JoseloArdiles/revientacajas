@@ -1,11 +1,13 @@
 // Lo que suena de fondo en cada sitio (tabla 5.13.2 del plan): un bucle de lluvia sin nada que se reconozca, para que
 // no se note que se repite. Nada de silbatos ni de perros aquí: al tercer bucle ya cansan. En el Mercado hay pasos y una
-// báscula; en la Calle de los Oficios, una lima y una máquina de coser, y en las Cocheras, un tranvía que toma la curva y
-// su campana, pero tan flojos que hay que buscarlos.
+// báscula; en la Calle de los Oficios, una lima y una máquina de coser; en las Cocheras, un tranvía que toma la curva y
+// su campana, y en el Puerto, un cabo que se tensa, una grúa y una sirena de niebla, pero tan flojos que hay que
+// buscarlos.
 //
 // La lluvia no es ruido: son miles de golpes pequeños. Lo que la distingue del siseo de una radio es que se oyen
 // sueltas las gotas de cerca, cada una en su sitio y con la nota de lo que moja: chapa, cristal, un charco.
 import {
+	BARRA,
 	barrer,
 	conForma,
 	DISCO,
@@ -174,6 +176,58 @@ function enLaCurva(azar, donde, cuando, segundos) {
 	const gime = barrer(ruido(azar, segundos), (t) => 610 + 130 * Math.sin((Math.PI * t) / segundos) + 14 * Math.sin(2 * Math.PI * 5.3 * t), 34);
 	const roza = porPuntos([[0, 0], [segundos * 0.3, 0], [segundos * 0.5, 1], [segundos * 0.62, 0.45], [segundos * 0.74, 0.9], [segundos * 0.92, 0]]);
 	donde.poner(conForma(gime, roza), cuando, 2.6);
+}
+
+/**
+ * Una ola pequeña que llega al muelle: el agua se hincha, da en la piedra, blando y grave, y se escurre entre los pilotes.
+ * Lo que se reconoce no es el golpe, sino lo de después: un montón de burbujas, cada vez más separadas.
+ */
+function ola(azar, sitio, cuando, fuerza, lado) {
+	const [sube, baja] = [azar.entre(1, 1.5), azar.entre(1.8, 2.5)];
+	const forma = porPuntos([[0, 0], [sube, 1], [sube + 0.35, 0.62], [sube + baja, 0]]);
+	const agua = barrer(ruido(azar, sube + baja), (t) => 210 + 380 * forma(t), 0.75);
+	sitio.poner(conForma(agua, (t) => forma(t) ** 1.6), cuando, 0.16 * fuerza, lado);
+	const golpe = golpear(azar, [[74, 1, 0.24], [121, 0.8, 0.17], [205, 0.45, 0.11], [338, 0.2, 0.07]], { blando: 5, varia: 0.09 });
+	sitio.poner(golpe, cuando + sube - 0.06, 0.2 * fuerza, lado);
+	const burbujas = varias(16, () => enAgua(azar, azar.entre(330, 1500), azar.entre(0.025, 0.065)));
+	for (let i = 0; i < 70; i++) {
+		const luego = baja * azar.uno() ** 1.5;
+		const donde = Math.min(0.95, Math.max(0.05, lado + azar.entre(-0.18, 0.18)));
+		sitio.poner(burbujas[i % 16], cuando + sube - 0.04 + luego, 0.13 * fuerza * azar.uno() ** 2.5 * (1.1 - luego / baja), donde);
+	}
+}
+
+/** Un cabo que aguanta un barco: las fibras ceden de una en una, y la madera del noray les pone la nota. */
+function cabo(azar, donde, cuando, segundos) {
+	const cede = tirones(azar, segundos, (t) => 26 + 20 * Math.sin((Math.PI * t) / segundos), 0.35);
+	const noray = resonar(cede, [[212, 1, 0.05], [347, 0.8, 0.035], [581, 0.5, 0.022], [940, 0.22, 0.012]]);
+	donde.poner(conForma(noray, porPuntos([[0, 0], [segundos * 0.35, 0.7], [segundos * 0.7, 1], [segundos, 0]])), cuando);
+}
+
+/** La cadena de una grúa que recoge: eslabones que pasan por la polea, de dos en dos, y al parar uno que se queda bailando. */
+function cadena(azar, donde, cuando, eslabones) {
+	const hierro = varias(7, () => golpear(azar, modosDe(azar.cerca(690, 0.12), BARRA, 1, 0.13, { baja: 0.9, apaga: 0.8 }), { blando: 0.5, roce: 0.2, tono: 1900 }));
+	let t = cuando;
+	for (let i = 0; i < eslabones; i++) {
+		donde.poner(hierro[i % 7], t, (i % 2 ? 0.55 : 1) * azar.entre(0.6, 1));
+		t += i < eslabones - 3 ? azar.cerca(i % 2 ? 0.24 : 0.13, 0.15) : 0.3 + 0.16 * (i - eslabones + 4);
+	}
+}
+
+/** La sirena de niebla: dos bocinas casi iguales, muy graves, que se dejan caer al quedarse sin aire. */
+function sirena(segundos, nota) {
+	const aire = porPuntos([[0, 0], [0.3, 0.9], [segundos * 0.5, 1], [segundos - 0.45, 0.85], [segundos, 0]]);
+	const cae = porPuntos([[0, 0.985], [0.25, 1], [segundos - 0.6, 1], [segundos, 0.93]]);
+	const salida = vacio(segundos);
+	for (const [suya, volumen] of [[nota, 1], [nota * 1.006, 0.6]]) {
+		let giro = 0;
+		for (let i = 0; i < salida.length; i++) {
+			const t = i / RITMO;
+			giro += (2 * Math.PI * suya * cae(t)) / RITMO;
+			for (let n = 1; n <= 7; n++) salida[i] += Math.sin(n * giro) * n ** -0.8 * volumen * aire(t);
+		}
+	}
+	return salida;
 }
 
 /** Le pone el eco del sitio a todo lo que hay puesto. */
@@ -404,6 +458,58 @@ export const LUGARES = {
 			// La ciudad por el lucernario.
 			s.sumar(cortina(azar, T, 300, 2600, 0.35), 0.02);
 			s.sumar(cortina(azar, T, 70, 230, 0.5), 0.08);
+			return s.canales;
+		}
+	},
+	/**
+	 * El Puerto, de noche y con niebla: el agua contra el muelle, a un lado y a otro y nunca a compás. Los cabos crujen
+	 * cuando el barco tira, una grúa recoge su cadena y, muy lejos, suena la sirena de niebla. Suena una vez por vuelta, y
+	 * no importa que se espere: las de verdad también repiten siempre el mismo aviso, cada tantos segundos.
+	 */
+	p05: {
+		nombre: 'p05_ambiente',
+		subtitulo: 'agua contra el muelle; una sirena de niebla, a lo lejos',
+		opus: '40k',
+		aac: '64k',
+		hacer(azar) {
+			const T = 35;
+			const s = new Sitio(T);
+			// Las olas llegan cada tres segundos y pico, pero cada una cuando quiere, y casi nunca dos seguidas por el mismo lado.
+			for (let i = 0; i < 11; i++) {
+				const lado = i % 2 ? azar.entre(0.6, 0.88) : azar.entre(0.12, 0.42);
+				ola(azar, s, ((i + azar.entre(-0.25, 0.25)) * T) / 11, azar.entre(0.7, 1), lado);
+			}
+			// Lo que no para nunca: el agua que da vueltas debajo, entre los pilotes.
+			const debajo = new Lienzo(T, EN_BUCLE);
+			const burbujas = varias(40, () => enAgua(azar, azar.entre(240, 980), azar.entre(0.03, 0.07)));
+			for (let i = 0; i < T * 26; i++) {
+				debajo.poner(burbujas[Math.floor(azar.entre(0, 40))], azar.entre(0, T), 0.1 + 0.9 * azar.uno() ** 3);
+			}
+			const vaiven = racha(azar, T, 0.7);
+			s.poner(conForma(filtrar(debajo.datos, 'graves', 1300, EN_BUCLE), vaiven), 0, 0.18, 0.5);
+			// La niebla se junta en la grúa y gotea en las losas.
+			gotera(azar, s, varias(5, () => enAgua(azar, azar.cerca(860, 0.08), azar.entre(0.05, 0.08))), 2.7, 0.14, 0.7);
+			gotera(azar, s, varias(5, () => enChapa(azar, azar.cerca(980, 0.03), 0.07)), 4.1, 0.13, 0.28);
+			// Los cabos, y el barco que se arrima.
+			const tenso = new Lienzo(T, EN_BUCLE);
+			for (const [cuando, segundos] of [[4.3, 1.1], [5.7, 0.7], [15.8, 1.3], [26.1, 0.9], [27.3, 1.2]]) cabo(azar, tenso, cuando, segundos);
+			s.poner(filtrar(tenso.datos, 'graves', 1200, EN_BUCLE), 0, 0.013, 0.62);
+			// Por debajo del muelle todo retumba un poco.
+			conEco(s, { cola: 1.3, brillo: 1500 }, 0.32);
+			// Lo de lejos: la niebla se come los agudos y deja mucha cola.
+			const grua = new Lienzo(T, EN_BUCLE);
+			cadena(azar, grua, 9.6, 14);
+			cadena(azar, grua, 31.2, 9);
+			const aviso = new Lienzo(T, EN_BUCLE);
+			aviso.poner(sirena(3.1, 110), 19.4);
+			for (const [lejos, hasta, volumen, lado] of [[grua.datos, 1700, 0.05, 0.8], [aviso.datos, 420, 0.005, 0.24]]) {
+				const apagado = filtrar(filtrar(lejos, 'graves', hasta, EN_BUCLE), 'graves', hasta * 1.3, EN_BUCLE);
+				s.poner(apagado, 0, volumen, lado);
+				s.sumar(eco(apagado, { cola: 3.6, brillo: 1100, ...EN_BUCLE }), volumen * 0.4);
+			}
+			// El mar abierto, detrás del espigón.
+			s.sumar(cortina(azar, T, 180, 1500, 0.5), 0.11);
+			s.sumar(cortina(azar, T, 60, 200, 0.5), 0.26);
 			return s.canales;
 		}
 	}

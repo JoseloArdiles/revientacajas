@@ -316,5 +316,52 @@ export function junta(azar, _, __, fuerza) {
 	return salida;
 }
 
+// --- Los del puerto -------------------------------------------------------------------------------------------------
+
+/**
+ * Un bandoneón. Cada botón abre dos lengüetas de metal afinadas a una octava justa, así que no tiembla como un acordeón:
+ * suena entero y un poco áspero. La caja de madera se come los agudos, y en una nota larga el fuelle empuja, llega y
+ * afloja. Al empezar se oye el botón, y debajo, siempre, el aire.
+ */
+export function bandoneon(azar, nota, dura, fuerza) {
+	const cierra = 0.1;
+	const larga = Math.max(0.16, dura);
+	const fuelle = porPuntos([[0, 0], [0.07, 0.8], [Math.max(0.12, larga * 0.45), 1], [Math.max(0.15, larga * 0.88), 0.74], [larga + cierra, 0]]);
+	const caja = (f) => (0.45 + 0.75 * Math.exp(-(((f - 640) / 420) ** 2))) * Math.exp(-f / (900 + 700 * fuerza));
+	const salida = vacio(larga + cierra);
+	for (const [lengueta, volumen] of [[nota, 1], [nota * 2, 0.4]]) {
+		const pesos = Array.from({ length: 17 }, (_, n) => n && n ** -0.6 * caja(n * lengueta));
+		// La lengüeta tarda un instante en coger su nota: entra algo baja.
+		const suena = soplar(larga + cierra, lengueta * azar.cerca(1, 0.0006), 16, (t) => 1 - 0.005 * Math.exp(-t / 0.03), (n, t) =>
+			pesos[n] * Math.max(0, fuelle(t)) ** (1 + n * 0.08));
+		suena.forEach((m, i) => (salida[i] += m * volumen));
+	}
+	const aire = entreFrecuencias(ruido(azar, larga + cierra), 500, 2200);
+	const boton = golpear(azar, [[320, 1, 0.022], [710, 0.5, 0.014], [1350, 0.2, 0.008]], { blando: 1.2, varia: 0.08 });
+	return salida.map((m, i) => fuerza * (m + aire[i] * 0.013 * fuelle(i / RITMO) + (boton[i] ?? 0) * 0.05));
+}
+
+/**
+ * Un trombón que toca abajo y flojo. El metal grave no empieza de golpe: el labio tarda en mover tanta columna de aire, y
+ * los armónicos llegan detrás de la nota. Larga y sin vibrar, es media sirena de barco.
+ */
+export function trombon(azar, nota, dura, fuerza) {
+	const cierra = 0.2;
+	const larga = Math.max(0.3, dura);
+	const forma = porPuntos([[0, 0], [0.1, 0.75], [Math.max(0.2, larga * 0.5), 1], [Math.max(0.28, larga * 0.85), 0.8], [larga + cierra, 0]]);
+	const campana = (f) => (0.35 + Math.exp(-(((f - 460) / 330) ** 2))) * Math.exp(-f / (620 + 520 * fuerza));
+	const pesos = Array.from({ length: 17 }, (_, n) => n && n ** -0.4 * campana(n * nota));
+	const salida = soplar(larga + cierra, nota * azar.cerca(1, 0.0012), 16, (t) => 1 - 0.014 * Math.exp(-t / 0.05), (n, t) =>
+		pesos[n] * Math.max(0, forma(t)) ** (1 + n * 0.2));
+	const aire = entreFrecuencias(ruido(azar, larga + cierra), 300, 1400);
+	return salida.map((m, i) => fuerza * (m + aire[i] * 0.01 * forma(i / RITMO)));
+}
+
+/** El casco de un barco que toca las defensas del muelle: mucho hierro hueco y muy blando. Se nota más que se oye. */
+export function casco(azar, _, __, fuerza) {
+	const chapa = [[67, 1, 0.55], [103, 0.75, 0.42], [171, 0.5, 0.3], [262, 0.3, 0.2], [415, 0.12, 0.12]];
+	return golpear(azar, chapa, { blando: 5, varia: 0.02 }).map((m) => m * fuerza);
+}
+
 /** Las que no tocan notas. */
-export const PERCUSION = [barrido, toque, tic, tac, martillo, lima, junta];
+export const PERCUSION = [barrido, toque, tic, tac, martillo, lima, junta, casco];

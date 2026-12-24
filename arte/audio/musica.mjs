@@ -1,4 +1,4 @@
-// La música (plan 5.13.4): seis piezas de una sola pista, escritas aquí nota a nota.
+// La música (plan 5.13.4): siete piezas de una sola pista, escritas aquí nota a nota.
 //
 // Todas salen del mismo motivo, el de «El golpe del siglo»: re, la, mi, fa. Son los cuatro números de una combinación,
 // así que va a un lado, vuelve, y se queda en el último: tic, tic, tic y clac. Encaja en casi cualquier acorde de re
@@ -8,7 +8,9 @@
 // Quien las oye está leyendo código. Por eso son lentas, dejan huecos, no suben de golpe y no tienen un final: el último
 // compás pide el primero.
 import {
+	bandoneon,
 	barrido,
+	casco,
 	clarinete,
 	contrabajo,
 	guitarra,
@@ -23,6 +25,7 @@ import {
 	tac,
 	tic,
 	toque,
+	trombon,
 	trompeta,
 	vibrafono
 } from './instrumentos.mjs';
@@ -153,6 +156,9 @@ export function componer(azar, pieza) {
 
 /** Los acordes de las Cocheras, uno por compás. De uno al siguiente, cada nota se mueve lo menos posible. */
 const RUEDA = ['fa3+la3+re4', 'fa3+sib3+re4', 'mi3+sib3+re4', 'mi3+la3+do4', 're3+la3+do4', 're3+sol3+sib3', 'do#3+sol3+sib3', 're3+fa3+la3'];
+
+/** Un compás de la mano izquierda en El Puerto: el acorde, tres veces, y la última más corta. */
+const pasoLento = (acorde) => `${acorde}:1.5 ${acorde}:1.5*0.7 ${acorde}:1*0.6`;
 
 /**
  * Cada voz es un instrumento y lo que toca (`que`). `nivel` es lo fuerte que suena ella sola, en LUFS; `lado`, dónde
@@ -503,6 +509,75 @@ export const PIEZAS = {
 				// Las ruedas en las juntas de la vía: dos por compás y, cuando el tranvía frena, una.
 				instrumento: junta, lado: 0.5, nivel: -31, eco: 0.6, torpe: 0.004,
 				que: `${veces(24, 'x:2 x:2*0.7')} | ${veces(7, 'x:4*0.9')} | -:4`
+			}
+		]
+	},
+
+	/**
+	 * El Puerto: un tango muy lento, casi sin andar. En los cuatro primeros compases el bajo no se mueve de re, como un
+	 * barco amarrado, y es la armonía la que sube y baja por encima, como la marea. El bandoneón dice el motivo; los
+	 * metales entran por debajo, uno solo y largo, que podría ser una sirena, y luego los tres; en la tercera frase el
+	 * trombón coge el motivo una octava más abajo y el bandoneón le contesta. Al final vuelve a negras, y nadie lo cierra.
+	 */
+	p05: {
+		nombre: 'p05_musica',
+		subtitulo: 'música: bandoneón lento y metales graves',
+		ritmo: { ppm: 60, pulsos: 4, compases: 16 },
+		sala: { cola: 2.1, brillo: 1600 },
+		voces: [
+			{
+				instrumento: bandoneon, lado: 0.42, nivel: -20.5, eco: 1.3, ligado: 0.98, torpe: 0.014,
+				que: `
+					re4:.5 la4:.5 mi4:.5 fa4:2.5 | -:1 fa4:.5*0.8 sol4:.5*0.8 sib4:1*0.9 la4:1*0.8 |
+					sol4:1.5*0.9 mi4:.5*0.8 do#4:1*0.8 mi4:1*0.8 | re4:3*0.9 -:1 |
+					sol4:.5 re5:.5 la4:.5 sib4:2.5 | -:1 sib4:.5*0.8 do5:.5*0.8 mi5:1*0.9 re5:1*0.8 |
+					do5:1.5*0.9 la4:.5*0.8 fa4:2*0.8 | -:.5 mi4:.5*0.7 sol4:.5*0.8 la4:1*0.9 sol4:.5*0.8 do#4:1*0.8 |
+					-:4 | -:4 | -:2 sol4:.5*0.7 sib4:.5*0.8 mib5:1*0.8 | do#5:1.5*0.8 sib4:.5*0.7 la4:1*0.8 sol4:1*0.7 |
+					sib4:1.5*0.9 la4:.5*0.8 sol4:1*0.8 re4:1*0.8 | fa4:1.5*0.9 mi4:.5*0.8 re4:2*0.8 |
+					re4:1 la4:1 mi4:1 fa4:1 | mi4:2.5*0.8 -:1.5`
+			},
+			{
+				// La mano izquierda, que casi solo respira: tres, tres y dos, el paso del tango a esta velocidad.
+				instrumento: bandoneon, lado: 0.58, nivel: -28, eco: 0.9, ligado: 0.72, torpe: 0.012,
+				que: `
+					${juntos(...['fa3+la3', 'sol3+sib3', 'mi3+sol3', 'fa3+la3', 'sol3+sib3', 'mi3+sib3', 'la3+do4', 'sol3+do#4'].map(pasoLento))} |
+					${juntos(...['la3+re4', 'fa3+re4', 'sib3+mib4', 'sol3+do#4'].map(pasoLento))} |
+					re4+sol4:4*0.6 | la3+re4:4*0.6 | fa3+sib3:4*0.6 | sol3+do#4:2.5*0.6 -:1.5`
+			},
+			{
+				instrumento: trombon, lado: 0.34, nivel: -22.5, eco: 1.8, ligado: 0.97, torpe: 0.016,
+				que: `
+					-:4 | -:4 | -:4 | -:1 la2:3*0.7 |
+					-:4 | -:4 | -:4 | -:4 |
+					re3:.5 la3:.5 mi3:.5 fa3:2.5 | -:1 fa3:.5*0.8 sol3:.5*0.8 sib3:1*0.9 la3:1*0.8 |
+					sol3:1.5*0.9 mib3:.5*0.8 sib2:2*0.9 | la2:1*0.8 do#3:1*0.8 mi3:2*0.8 |
+					-:4 | -:4 | -:4 | -:4`
+			},
+			{
+				// Los otros metales: acordes de compás entero, abiertos, para que abajo no se amontone todo.
+				instrumento: trombon, lado: 0.66, abre: 0.06, nivel: -25.5, eco: 1.5, ligado: 0.96, torpe: 0.02,
+				que: `
+					-:4 | -:4 | -:4 | -:4 |
+					re3+sol3:4*0.7 | mi3+sol3:4*0.8 | do3+fa3:4*0.9 | do#3+sol3:3*0.8 -:1 |
+					-:4 | -:4 | -:4 | -:4 |
+					sib2+re3+sol3:4*0.9 | la2+re3+fa3:4*0.9 | sib2+re3+fa3:4*0.8 | la2+do#3+sol3:3*0.7 -:1`
+			},
+			{
+				instrumento: contrabajo, nivel: -23, eco: 0.3, ligado: 0.95,
+				que: `
+					re2:1.5 re2:1.5*0.7 la1:1*0.7 | re2:1.5 re2:1.5*0.7 la1:1*0.7 | re2:1.5 re2:1.5*0.7 la1:1*0.7 | re2:1.5 re2:1.5*0.7 fa2:1*0.7 |
+					sol2:1.5 re2:1.5*0.8 sol1:1*0.8 | do2:1.5 sol2:1.5*0.8 do2:1*0.8 | fa2:1.5 do2:1.5*0.8 fa2:1*0.8 | la1:1.5 mi2:1.5*0.8 do#2:1*0.8 |
+					re2:1.5 la2:1.5*0.8 re2:1*0.8 | sib1:1.5 fa2:1.5*0.8 sib1:1*0.8 | mib2:1.5 sib1:1.5*0.8 mib2:1*0.8 | la1:1.5 mi2:1.5*0.8 la1:1*0.8 |
+					sol1:4 | la1:4*0.9 | sib1:4 | la1:3*0.9 do#2:1*0.7`
+			},
+			{
+				// El agua: una escobilla que tarda un compás entero en ir y volver.
+				instrumento: barrido, lado: 0.5, nivel: -38, eco: 0.8, torpe: 0.08,
+				que: veces(8, 'x:4 | x:4*0.7')
+			},
+			{
+				instrumento: casco, lado: 0.72, nivel: -34, eco: 0.8, torpe: 0.03,
+				que: `${veces(6, 'x:4 | -:1.5 x:2.5*0.6')} | ${veces(2, 'x:4*0.8 | -:4')}`
 			}
 		]
 	}

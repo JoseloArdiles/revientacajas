@@ -172,12 +172,14 @@ test('la trastienda: los trofeos, y con las flechas se cambia lo que se lleva pu
 	await page.getByRole('link', { name: /^La trastienda/ }).click();
 	await expect(titulo(page, 'La trastienda')).toBeVisible();
 	const trofeos = page.getByRole('region', { name: 'Trofeos' });
-	await expect(trofeos).toContainText('2 de 3.');
-	await expect(trofeos.getByRole('listitem')).toHaveText([
-		/Carné de la banda\s*Estación del Norte/,
-		/Lacre de apartados\s*Barrio de los Casilleros/,
+	// Hay un sitio por parada en servicio, así que el total crece con el contenido.
+	await expect(trofeos).toContainText(/\b2 de \d+\./);
+	const sitio = trofeos.getByRole('listitem');
+	await expect(sitio.nth(0)).toHaveText(/Carné de la banda\s*Estación del Norte/);
+	await expect(sitio.nth(1)).toHaveText(/Lacre de apartados\s*Barrio de los Casilleros/);
+	await expect(sitio.nth(2)).toHaveText(
 		/Un sitio libre\s*Termina «Mercado de Pesos y Medidas» para llenarlo\./
-	]);
+	);
 
 	const aspecto = page.getByRole('region', { name: 'Mi aspecto' });
 	await expect(aspecto.getByRole('radio', { name: 'Latón Puesto' })).toBeChecked();
