@@ -19,7 +19,7 @@ for (const como of ['bien', 'fallando'] as const) {
 		test.setTimeout(180_000);
 		await entrarCon(page, partidaEnLaParada(1, 'Rosa'));
 		const jugador = new Jugador(page, 1);
-		await page.getByRole('link', { name: 'Barrio de los Casilleros' }).click();
+		await page.getByRole('link', { name: 'Parada 1: Barrio de los Casilleros' }).click();
 		await jugador.verEscena('El Bar La Ganzúa');
 		await leerElPlan(jugador, como, 8, 4);
 
@@ -41,7 +41,7 @@ for (const como of ['bien', 'fallando'] as const) {
 		await jugador.boton('Volver al plano').click();
 		await jugador.verEscena('Noche tranquila');
 		await page.waitForURL('**/plano');
-		await expect(page.getByRole('link', { name: 'Barrio de los Casilleros' })).toContainText(
+		await expect(page.getByRole('link', { name: 'Parada 1: Barrio de los Casilleros' })).toContainText(
 			'Terminada: 4 de 4 cajas'
 		);
 	});

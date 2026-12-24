@@ -2,18 +2,21 @@
 	// La portada (P01, plan 4.4.1): volver al golpe en un clic. Abre ya la última partida, así que al pulsar
 	// «Seguir el golpe» no hay que esperar a nada.
 	//
-	// PROVISIONAL (H1a, «caja gris»): la puerta de la cámara con su dial llega con su arte. Del menú están las
-	// entradas de las pantallas que ya existen.
+	// Con sitio, al lado del menú está la puerta de la cámara con sus 15 pestillos; en estrecho se queda en la tira.
+	// Del menú están las entradas de las pantallas que ya existen.
 	import { onMount } from 'svelte';
 	import { MODO_CLASICO, LIBRO } from '#lib/enlaces.ts';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
+	import Fileteado from '#lib/interfaz/Fileteado.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
+	import Logo from '#lib/interfaz/Logo.svelte';
 	import Pestillos from '#lib/interfaz/Pestillos.svelte';
 	import Plaquita from '#lib/interfaz/Plaquita.svelte';
 	import Problema from '#lib/interfaz/Problema.svelte';
 	import { cargarWasm } from '#lib/nucleo/motor.ts';
 	import Importar from '#lib/partidas/Importar.svelte';
+	import PuertaCamara from '#lib/plano/PuertaCamara.svelte';
 	import { avisarListo, esEscritorio } from '#lib/plataforma.ts';
 	import { dondeSeguir } from '#lib/rutas.ts';
 	import ConmutadorTema from '#lib/tema/ConmutadorTema.svelte';
@@ -47,151 +50,161 @@
 
 <svelte:head><title>Revientacajas</title></svelte:head>
 
-<main data-listo={lista || error ? '' : undefined}>
-	<header>
-		<div>
-			<h1>Revientacajas</h1>
-			<p class="lema">El golpe del siglo</p>
-		</div>
-		<ConmutadorTema />
-	</header>
+<div class="pared">
+	<main data-listo={lista || error ? '' : undefined}>
+		<header>
+			<div class="rotulo">
+				<h1><Logo /></h1>
+				<p class="lema">El golpe del siglo</p>
+			</div>
+			<ConmutadorTema />
+		</header>
 
-	{#if error}
-		<Problema titulo="No se ha podido abrir el juego">
-			<p>{error}</p>
-			{#snippet botones()}
-				<button class="boton boton--principal" onclick={() => void abrir()}>
-					Volver a intentarlo
-				</button>
-			{/snippet}
-		</Problema>
-	{:else if !lista}
-		<p role="status">Abriendo…</p>
-	{:else}
-		<nav aria-label="Menú principal">
-			{#if vista && seguir}
-				<section aria-labelledby="titulo-noche">
-					<h2 id="titulo-noche">Esta noche</h2>
-					<a class="golpe" href={seguir.ruta}>
-						<strong>Seguir el golpe</strong>
-						<span>{seguir.lugar}</span>
-					</a>
-					{#if hoy?.ausencia && hoy.llaves_por_repasar > 0 && ajustes.valores.avisoRepaso}
-						<a class="entrada" href="/repaso?puesta=si">
+		{#if error}
+			<Problema titulo="No se ha podido abrir el juego">
+				<p>{error}</p>
+				{#snippet botones()}
+					<button class="boton boton--principal" onclick={() => void abrir()}>
+						Volver a intentarlo
+					</button>
+				{/snippet}
+			</Problema>
+		{:else if !lista}
+			<p role="status">Abriendo…</p>
+		{:else}
+			<nav aria-label="Menú principal">
+				{#if vista && seguir}
+					<section aria-labelledby="titulo-noche">
+						<h2 id="titulo-noche">Esta noche</h2>
+						<a class="golpe" href={seguir.ruta}>
+							<strong>Seguir el golpe</strong>
+							<span>{seguir.lugar}</span>
+						</a>
+						{#if hoy?.ausencia && hoy.llaves_por_repasar > 0 && ajustes.valores.avisoRepaso}
+							<a class="entrada" href="/repaso?puesta=si">
+								<Icono nombre="llave" />
+								<span>
+									<strong>Quitar óxido</strong>
+									<small>Qué bien verte por aquí. Te proponemos 5 ruedas para ponerte al día.</small>
+								</span>
+							</a>
+						{:else if hoy && hoy.llaves_del_repaso > 0 && ajustes.valores.avisoRepaso}
+							<a class="entrada" href="/repaso">
+								<Icono nombre="llave" />
+								<span>
+									<strong>Repasar ahora</strong>
+									<small>
+										{textos.llaves(hoy.llaves_por_repasar)}
+										{hoy.llaves_por_repasar === 1 ? 'pide' : 'piden'} repaso. Unos {textos.cuantos(
+											hoy.minutos_del_repaso,
+											'minuto',
+											'minutos'
+										)}.
+									</small>
+								</span>
+							</a>
+						{/if}
+						{#if hoy?.golpe_del_dia === 'disponible'}
+							<a class="entrada" href="/golpe-del-dia">
+								<Icono nombre="dial" />
+								<span>
+									<strong>Empezar el golpe del día</strong>
+									<small>5 ruedas mezcladas, unos 8 minutos.</small>
+								</span>
+							</a>
+						{:else if hoy?.golpe_del_dia === 'hecho'}
+							<p class="hecho">
+								<Icono nombre="exito" />Golpe del día: hecho. El de mañana estará a partir de las 4:00.
+							</p>
+						{/if}
+					</section>
+					<section aria-labelledby="titulo-banda">
+						<h2 id="titulo-banda">Tu banda</h2>
+						<a class="entrada" href="/plano">
+							<Icono nombre="plano" />
+							<span>
+								<strong>Plano de Herrumbre</strong>
+								{#if parada}
+									<small>
+										{parada.parada === 0
+											? 'Vas por el prólogo'
+											: `Vas por la parada ${parada.parada} de la Línea 1`}
+									</small>
+								{/if}
+							</span>
+						</a>
+						<a class="entrada" href="/llavero">
 							<Icono nombre="llave" />
 							<span>
-								<strong>Quitar óxido</strong>
-								<small>Qué bien verte por aquí. Te proponemos 5 ruedas para ponerte al día.</small>
+								<strong>Expediente</strong>
+								<small>Tus llaves, tus insignias y cómo te va.</small>
 							</span>
 						</a>
-					{:else if hoy && hoy.llaves_del_repaso > 0 && ajustes.valores.avisoRepaso}
-						<a class="entrada" href="/repaso">
-							<Icono nombre="llave" />
+						<a class="entrada" href="/cuaderno/apuntes">
+							<Icono nombre="cuaderno" />
 							<span>
-								<strong>Repasar ahora</strong>
-								<small>
-									{textos.llaves(hoy.llaves_por_repasar)}
-									{hoy.llaves_por_repasar === 1 ? 'pide' : 'piden'} repaso. Unos {textos.cuantos(
-										hoy.minutos_del_repaso,
-										'minuto',
-										'minutos'
-									)}.
-								</small>
+								<strong>Cuaderno</strong>
+								<small>Lo que has aprendido, apuntado con su ejemplo.</small>
 							</span>
 						</a>
-					{/if}
-					{#if hoy?.golpe_del_dia === 'disponible'}
-						<a class="entrada" href="/golpe-del-dia">
-							<Icono nombre="dial" />
-							<span>
-								<strong>Empezar el golpe del día</strong>
-								<small>5 ruedas mezcladas, unos 8 minutos.</small>
-							</span>
-						</a>
-					{:else if hoy?.golpe_del_dia === 'hecho'}
-						<p class="hecho">
-							<Icono nombre="exito" />Golpe del día: hecho. El de mañana estará a partir de las 4:00.
-						</p>
-					{/if}
-				</section>
-				<section aria-labelledby="titulo-banda">
-					<h2 id="titulo-banda">Tu banda</h2>
-					<a class="entrada" href="/plano">
-						<Icono nombre="plano" />
-						<span>
-							<strong>Plano de Herrumbre</strong>
-							{#if parada}
-								<small>
-									{parada.parada === 0
-										? 'Vas por el prólogo'
-										: `Vas por la parada ${parada.parada} de la Línea 1`}
-								</small>
-							{/if}
-						</span>
-					</a>
-					<a class="entrada" href="/llavero">
-						<Icono nombre="llave" />
-						<span>
-							<strong>Expediente</strong>
-							<small>Tus llaves, tus insignias y cómo te va.</small>
-						</span>
-					</a>
-					<a class="entrada" href="/cuaderno/apuntes">
-						<Icono nombre="cuaderno" />
-						<span>
-							<strong>Cuaderno</strong>
-							<small>Lo que has aprendido, apuntado con su ejemplo.</small>
-						</span>
-					</a>
-					{#if esEscritorio()}
-						<a class="entrada" href="/taller"><Icono nombre="lapiz" /><strong>Taller</strong></a>
-					{/if}
-				</section>
-			{:else}
-				<a class="golpe" href="/bienvenida"><strong>Empezar el golpe</strong></a>
-				<p>Las partidas se guardan solo en este equipo. No hace falta cuenta.</p>
-			{/if}
-
-			<ul class="pie">
-				<li>
-					<a class="boton boton--texto" href="/ajustes"><Icono nombre="engranaje" />Ajustes</a>
-				</li>
-				{#if vista}
-					<li>
-						<a class="boton boton--texto" href="/partidas">
-							<Icono nombre="casa" />Cambiar de partida (ahora juega {vista.perfil.alias})
-						</a>
-					</li>
+						{#if esEscritorio()}
+							<a class="entrada" href="/taller"><Icono nombre="lapiz" /><strong>Taller</strong></a>
+						{/if}
+					</section>
 				{:else}
-					<li><Importar alImportar={() => {}} /></li>
+					<a class="golpe" href="/bienvenida"><strong>Empezar el golpe</strong></a>
+					<p>Las partidas se guardan solo en este equipo. No hace falta cuenta.</p>
 				{/if}
-				<li>
-					<!-- En el escritorio, los de fuera se abren en el navegador del sistema, no en esta ventana (S9). -->
-					<a class="boton boton--texto" href={LIBRO} rel="external">
-						<Icono nombre="libro" />El Libro de Rust
-					</a>
-				</li>
-				<li>
-					<a class="boton boton--texto" href="/creditos"><Icono nombre="insignia" />Créditos y licencias</a>
-				</li>
-				{#if !esEscritorio()}
+
+				<ul class="pie">
 					<li>
-						<a class="boton boton--texto" href={MODO_CLASICO} rel="external" target="_blank">
-							<Icono nombre="teclado" />Jugar al modo clásico (terminal)
+						<a class="boton boton--texto" href="/ajustes"><Icono nombre="engranaje" />Ajustes</a>
+					</li>
+					{#if vista}
+						<li>
+							<a class="boton boton--texto" href="/partidas">
+								<Icono nombre="casa" />Cambiar de partida (ahora juega {vista.perfil.alias})
+							</a>
+						</li>
+					{:else}
+						<li><Importar alImportar={() => {}} /></li>
+					{/if}
+					<li>
+						<!-- En el escritorio, los de fuera se abren en el navegador del sistema, no en esta ventana (S9). -->
+						<a class="boton boton--texto" href={LIBRO} rel="external">
+							<Icono nombre="libro" />El Libro de Rust
 						</a>
 					</li>
-				{/if}
-			</ul>
-		</nav>
-	{/if}
+					<li>
+						<a class="boton boton--texto" href="/creditos"><Icono nombre="insignia" />Créditos y licencias</a>
+					</li>
+					{#if !esEscritorio()}
+						<li>
+							<a class="boton boton--texto" href={MODO_CLASICO} rel="external" target="_blank">
+								<Icono nombre="teclado" />Jugar al modo clásico (terminal)
+							</a>
+						</li>
+					{/if}
+				</ul>
+			</nav>
+		{/if}
 
-	<footer>
-		<Pestillos {vista} />
-		<p class="version"><a href="/creditos#esta-version"><Plaquita>Versión temprana 0.1</Plaquita></a></p>
-	</footer>
-</main>
+		<footer>
+			<div class="puerta"><PuertaCamara {vista} /></div>
+			<Pestillos {vista} />
+			<p class="version"><a href="/creditos#esta-version"><Plaquita>Versión temprana 0.1</Plaquita></a></p>
+		</footer>
+	</main>
+	<div class="marco"><Fileteado /></div>
+</div>
 
 <style>
+	/* La caja de fuera mide el sitio que hay: en `rem`, para que cuente también el tamaño del texto. */
+	.pared {
+		container: pared / inline-size;
+		position: relative;
+		min-height: 100vh;
+	}
 	main {
 		display: grid;
 		gap: var(--esp-6);
@@ -204,19 +217,30 @@
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
-		gap: var(--esp-4);
+		gap: var(--esp-4) var(--esp-5);
+	}
+	.rotulo {
+		flex: 1 1 18rem;
+		max-width: 30rem;
 	}
 	h1 {
 		margin: 0;
-		color: var(--laton);
-		font-size: clamp(2.25rem, 8vw, 3.5rem);
-		line-height: 1.05;
 	}
+	/* La cinta con el lema: granate de esmalte, con los extremos en cola de golondrina. */
 	.lema {
-		margin: 0;
-		color: var(--texto-tenue);
+		width: fit-content;
+		margin: var(--esp-2) auto 0;
+		padding: 2px 2.25rem 4px;
+		background: var(--granate);
+		clip-path: polygon(0 0, 100% 0, calc(100% - 0.75rem) 50%, 100% 100%, 0 100%, 0.75rem 50%);
+		color: var(--sobre-granate);
 		font-family: var(--fuente-titulos);
-		font-size: 1.25rem;
+		font-size: 1.125rem;
+		text-align: center;
+	}
+	.puerta,
+	.marco {
+		display: none;
 	}
 	nav,
 	section {
@@ -311,9 +335,68 @@
 	.version {
 		margin: var(--esp-4) 0 0;
 	}
-	@media (max-width: 599px) {
+	@container pared (max-width: 37.4rem) {
 		main {
 			padding: var(--esp-5) var(--esp-3);
+		}
+		header {
+			justify-content: center;
+		}
+	}
+	/* Con sitio: a la izquierda, el rótulo y el menú; a la derecha, la puerta de la cámara, y todo, en su marco. */
+	@container pared (min-width: 60rem) {
+		main {
+			grid-template:
+				'rotulo modo' auto
+				'rotulo puerta' auto
+				'menu puerta' 1fr / minmax(0, 6fr) minmax(0, 7fr);
+			gap: var(--esp-3) var(--esp-8);
+			max-width: 84rem;
+			min-height: 100vh;
+			padding: var(--esp-7) var(--esp-8) var(--esp-8);
+		}
+		/* El rótulo y el conmutador se colocan cada uno en su hueco. */
+		header {
+			display: contents;
+		}
+		.rotulo {
+			grid-area: rotulo;
+			max-width: none;
+			padding-bottom: var(--esp-3);
+		}
+		header > :global(:last-child) {
+			grid-area: modo;
+			justify-self: end;
+			margin-right: var(--esp-5);
+		}
+		nav,
+		main > :global(.problema),
+		main > p {
+			grid-area: menu;
+			align-self: start;
+		}
+		footer {
+			grid-area: puerta;
+			align-self: center;
+			text-align: center;
+		}
+		.puerta {
+			display: block;
+			width: min(100%, max(24rem, 100vh - 15rem));
+			margin-inline: auto;
+		}
+		/* La puerta ya enseña los pestillos: de la tira queda solo lo que dice. */
+		footer > :global(.pestillos ol) {
+			display: none;
+		}
+		footer > :global(.pestillos p) {
+			margin: var(--esp-3) auto 0;
+		}
+		.marco {
+			display: block;
+			position: absolute;
+			inset: var(--esp-4);
+			pointer-events: none;
 		}
 	}
 </style>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- El icono de Revientacajas (ART-A02): un dial con una bocallave en el centro. Es el mismo en noche y en día,
+       con los colores de los tokens escritos tal cual. A 16 px se quedan el aro, la esfera y la bocallave.
+       app/static/icono.svg es una copia de este archivo. -->
+  <title>Revientacajas</title>
+  <defs>
+    <linearGradient id="icono-laton" x1=".15" y1="0" x2=".85" y2="1">
+      <stop offset="0" stop-color="#F6E2AE"/>
+      <stop offset=".4" stop-color="#E2BC5E"/>
+      <stop offset="1" stop-color="#A9812F"/>
+    </linearGradient>
+    <linearGradient id="icono-chapa" x2=".6" y2="1">
+      <stop offset="0" stop-color="#2F5C50"/>
+      <stop offset="1" stop-color="#12302A"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#icono-chapa)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="11.5" fill="none" stroke="#C9A23F" stroke-width="1.2"/>
+  <circle cx="32" cy="33.5" r="26" fill="#071512" fill-opacity=".5"/>
+  <circle cx="32" cy="32" r="26" fill="url(#icono-laton)"/>
+  <circle cx="32" cy="32" r="19.5" fill="#F1E8CF" stroke="#5F4714" stroke-width="1.2"/>
+  <path d="M32 13.8L32 17M41.1 16.2L39.5 19M47.8 22.9L45 24.5M50.2 32L47 32M47.8 41.1L45 39.5M41.1 47.8L39.5 45M32 50.2L32 47M22.9 47.8L24.5 45M16.2 41.1L19 39.5M13.8 32L17 32M16.2 22.9L19 24.5M22.9 16.2L24.5 19" stroke="#16332C" stroke-width="2"/>
+  <path d="M27 3.5H37L32 12Z" fill="#8B2A36" stroke="#F1E8CF" stroke-width="1"/>
+  <path d="M28.3 34.2A7 7 0 1 1 35.7 34.2L38 43.5H26Z" fill="#16332C"/>
+</svg>

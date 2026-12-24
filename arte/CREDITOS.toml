@@ -94,8 +94,8 @@ licencia = "OFL-1.1"
 seccion = "tipografia"
 origen = "https://github.com/indestructible-type/Besley"
 consultado = "2026-12-19"
-usado_en = ["app/static/fuentes/besley.woff2", "app/static/fuentes/OFL-besley.txt"]
-cambios = "Recortada a los caracteres y los pesos que usa el juego."
+usado_en = ["app/static/fuentes/besley.woff2", "app/static/fuentes/OFL-besley.txt", "arte/svg/logo/*.svg"]
+cambios = "Recortada a los caracteres y los pesos que usa el juego. En el logo, sus letras están pasadas a trazos y combadas."
 atribucion = "Copyright 2020 The Besley Project Authors (https://github.com/indestructible-type/Besley)"
 
 [[obra]]
@@ -126,8 +126,16 @@ titulo = "El dial de la cerradura"
 autor = "Revientacajas (proyecto)"
 licencia = "CC-BY-SA-4.0"
 seccion = "imagen"
-patrones = ["arte/svg/**", "app/src/lib/caja/dial.svg"]
+patrones = ["arte/svg/generados/**", "arte/svg/texturas/**", "app/src/lib/caja/dial.svg"]
 nota = "Lo dibuja arte/scripts/generar_svg.py."
+
+[[propio]]
+titulo = "El logo, el icono y el plano de Herrumbre"
+autor = "Revientacajas (proyecto)"
+licencia = "CC-BY-SA-4.0"
+seccion = "imagen"
+patrones = ["arte/svg/icono/**", "arte/svg/logo/**", "arte/svg/plano/**", "app/static/icono.svg"]
+nota = "El logo lo escribe arte/svg/logo/generar.py con las letras de Besley, y las calles del plano, arte/svg/plano/generar.mjs."
 
 [[propio]]
 titulo = "Tic del dial (muestra)"

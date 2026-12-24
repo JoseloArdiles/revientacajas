@@ -12,6 +12,7 @@
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import { ICONOS, type NombreIcono } from '#lib/interfaz/iconos.ts';
 	import Interruptor from '#lib/interfaz/Interruptor.svelte';
+	import Logo from '#lib/interfaz/Logo.svelte';
 	import Papel from '#lib/interfaz/Papel.svelte';
 	import Pausa from '#lib/interfaz/Pausa.svelte';
 	import { PERSONAJES } from '#lib/interfaz/personajes.ts';
@@ -24,6 +25,8 @@
 	import Telegrama from '#lib/interfaz/Telegrama.svelte';
 	import Telegramas from '#lib/interfaz/Telegramas.svelte';
 	import type { Personaje } from '#lib/nucleo/motor.ts';
+	import Disco from '#lib/plano/Disco.svelte';
+	import Edificio from '#lib/plano/Edificio.svelte';
 
 	const PILOTOS: [EstadoPiloto, string][] = [
 		['apagado', 'Apagado'],
@@ -38,6 +41,14 @@
 		['no', 'No']
 	];
 	const SEGURIDADES = ['Lo sé', 'Creo que sí', 'Lo dudo'];
+	const DISCOS = [
+		['Terminada', { estado: 'terminada', abiertas: 4 }],
+		['Estás aquí', { estado: 'abierta', abiertas: 2, actual: true }],
+		['Disponible', { estado: 'abierta' }],
+		['Convalidada', { estado: 'convalidada' }],
+		['Cerrada', { estado: 'bloqueada' }],
+		['Sin servicio todavía', { estado: 'sin_servicio' }]
+	] as const;
 	const NOMBRES = Object.keys(ICONOS) as NombreIcono[];
 	const QUIENES = Object.keys(PERSONAJES) as Personaje[];
 
@@ -295,6 +306,24 @@
 			{/each}
 		</ul>
 	</section>
+
+	<section aria-labelledby="t-logo">
+		<h2 id="t-logo">El logo y el plano</h2>
+		<div class="fila">
+			<div class="logo"><Logo /></div>
+			<div class="logo reducido"><Logo version="reducido" /></div>
+		</div>
+		<ul class="iconos">
+			{#each DISCOS as [nombre, disco], i (nombre)}
+				<li><Disco parada={i + 4} {...disco} />{nombre}</li>
+			{/each}
+		</ul>
+		<div class="fila">
+			{#each [...Array(16).keys(), 'banco' as const] as parada (parada)}
+				<div class="edificio"><Edificio {parada} encendido /></div>
+			{/each}
+		</div>
+	</section>
 </main>
 
 <Telegramas />
@@ -424,6 +453,16 @@
 		display: flex;
 		align-items: center;
 		gap: var(--esp-2);
+	}
+	.logo {
+		width: min(100%, 30rem);
+	}
+	.logo.reducido {
+		width: 11rem;
+		color: var(--laton);
+	}
+	.edificio {
+		width: 5rem;
 	}
 	@media (max-width: 599px) {
 		main {
