@@ -1,0 +1,55 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 5
+   Línea 5: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 6
+   Línea 6: `botin` (u32) guarda 50 en la bandeja.
+   bandeja b1 de main
+     c3 mut botin: u32, vivo, valor 50
+── Paso 3 · línea 7
+   Línea 7: Empieza `subir_botin`: su bandeja se pone encima del mostrador. `botin` recibe un pase de obra sobre `botin`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c3 mut botin: u32, vivo, valor 50
+   bandeja b5 de subir_botin
+     c7 botin: &mut u32, vivo, pase p4
+   pase p4 Obra sobre Casillero { casillero: "c3" }, titular Some("c7"), cinta 7-7
+── Paso 4 · línea 2
+   Línea 2: 50 + 100 = 150: cabe en un `u32`. `*botin` pasa a valer 150.
+   bandeja b1 de main
+     c3 mut botin: u32, vivo, valor 150
+   bandeja b5 de subir_botin
+     c7 botin: &mut u32, vivo, pase p4
+   pase p4 Obra sobre Casillero { casillero: "c3" }, titular Some("c7"), cinta 7-7
+── Paso 5 · línea 3
+   Línea 3: Termina `subir_botin`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c3 mut botin: u32, vivo, valor 150
+── Paso 6 · línea 8
+   Línea 8: Empieza `subir_botin`: su bandeja se pone encima del mostrador. `botin` recibe un pase de obra sobre `botin`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c3 mut botin: u32, vivo, valor 150
+   bandeja b9 de subir_botin
+     c11 botin: &mut u32, vivo, pase p8
+   pase p8 Obra sobre Casillero { casillero: "c3" }, titular Some("c11"), cinta 8-8
+── Paso 7 · línea 2
+   Línea 2: 150 + 100 = 250: cabe en un `u32`. `*botin` pasa a valer 250.
+   bandeja b1 de main
+     c3 mut botin: u32, vivo, valor 250
+   bandeja b9 de subir_botin
+     c11 botin: &mut u32, vivo, pase p8
+   pase p8 Obra sobre Casillero { casillero: "c3" }, titular Some("c11"), cinta 8-8
+── Paso 8 · línea 3
+   Línea 3: Termina `subir_botin`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c3 mut botin: u32, vivo, valor 250
+── Paso 9 · línea 9
+   Línea 9: Se lee `botin`: vale 250.
+   bandeja b1 de main
+     c3 mut botin: u32, vivo, valor 250
+── Paso 10 · línea 10
+   Línea 10: Termina `main`: su bandeja se retira del mostrador.
+cinta p4 (Some("botin"), Obra): líneas 7 a 7
+cinta p8 (Some("botin"), Obra): líneas 8 a 8

@@ -1,0 +1,54 @@
+# Guion G07-gritar-ordenes: la lámina de R07.5, con su mismo código. No compila, E0308: se pide un `&String` y llega un literal
+# (C07.3). El motor no compara tipos: lo declara el guion y lo confirma `rustc`. El mismo caso, ya arreglado, es
+# G07-una-ventanilla-para-todo.
+id = "G07-gritar-ordenes"
+titulo = "Gritar órdenes"
+escena = "memoria"
+codigo = '''
+fn gritar(texto: &String) {
+    println!("¡{texto}!");
+}
+
+fn main() {
+    let orden = String::from("al suelo");
+    gritar(&orden);
+    gritar("manos arriba");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0308", linea = 8 }] }
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "orden", tipo = "String", valor = { texto = "al suelo" } }]
+narracion = "`orden` es un `String`: tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "entrar", funcion = "gritar", firma = 1, argumentos = [
+        { parametro = "texto", tipo = "&String", valor = { pase = { de = "orden", tipo = "visita" } } },
+    ] },
+]
+narracion = "La firma pide un `&String` y llega `&orden`, que es justo eso: un pase a un `String`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "usar", variable = "texto" }]
+narracion = "El pase lleva hasta `orden`, y de ahí a sus letras."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Termina `gritar` y se va el pase."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "rechazar", codigo = "E0308", mensaje = "`gritar` pide un `&String`, y un texto entre comillas es un `&str`." },
+]
+narracion = "Un literal está en la pared: no tiene taquilla, ni dueño, ni ningún `String` al que llevar un pase. Artículo E0308. Pidiendo `&str`, valdrían las dos llamadas."

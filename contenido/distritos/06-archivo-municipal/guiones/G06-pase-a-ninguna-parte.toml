@@ -1,0 +1,47 @@
+# Guion G06-pase-a-ninguna-parte: una función no puede devolver un pase a algo que ha creado ella (C06.6). No compila,
+# E0106: el Escribano para en la firma. Lo de después está para que se vea por qué. Con otra ficha, es R06.5.
+id = "G06-pase-a-ninguna-parte"
+titulo = "Un pase a ninguna parte"
+escena = "memoria"
+codigo = '''
+fn buscar() -> &String {
+    let ficha = String::from("sala 9");
+    &ficha
+}
+
+fn main() {
+    let hallada = buscar();
+    println!("{hallada}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0106", linea = 1 }] }
+
+[[paso]]
+linea = 1
+ops = [{ op = "declarar_funcion", nombre = "buscar", parametros = [], retorno = "&String" }]
+narracion = "La firma promete devolver un pase, pero `buscar` no recibe ninguno. ¿Un pase a qué taquilla? El Escribano para aquí: artículo E0106."
+
+[[paso]]
+linea = 6
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Si lo dejara pasar, `main` empezaría como siempre."
+
+[[paso]]
+linea = 7
+ops = [{ op = "entrar", funcion = "buscar", firma = 1 }]
+narracion = "Llamaría a `buscar`, que pondría su bandeja encima."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "ficha", tipo = "String", valor = { texto = "sala 9" } }]
+narracion = "`ficha` nacería en la bandeja de `buscar`, con la llave de la taquilla 08."
+
+[[paso]]
+linea = 3
+ops = [{ op = "volver", valor = { pase = { de = "ficha", tipo = "visita" } }, a = "hallada" }]
+narracion = "Al terminar `buscar`, su bandeja se retiraría y la taquilla quedaría vacía. ¿Adónde llevaría el pase de `hallada`? A ninguna parte."
+
+[[paso]]
+linea = 8
+ops = [{ op = "usar", variable = "hallada" }]
+narracion = "Y aquí se leería una taquilla que ya no es de nadie."

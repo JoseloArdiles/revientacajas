@@ -1,0 +1,56 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G06-un-plano-fuera-de-su-rollo a 480 de ancho, 227 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×211
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×211
+   b1             bandeja de main                            (8, 36) 213×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×211
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×211
+   b1             bandeja de main                            (8, 36) 213×88
+   c3             casillero plano SinValor                   (18, 62) 193×48 halo
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×211
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×211
+   b1             bandeja de main                            (8, 36) 213×119
+   c3             casillero plano SinValor                   (18, 62) 193×48
+   a4             bloque de la línea 3                       (18, 118) 193×27 halo
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×211
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×211
+   b1             bandeja de main                            (8, 36) 213×175
+   c3             casillero plano SinValor                   (18, 62) 193×48
+   a4             bloque de la línea 3                       (18, 118) 193×83
+   c7             casillero rollo Vivo                       (28, 140) 173×48 halo
+   t5             taquilla 08 «foso» (4 casillas)            (259, 36) 76×64 halo
+   l6             llave de la 08                             (165, 150) 28×28 halo
+   k-l6           Llave: (193, 164) → (259, 69)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×211
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×211
+   b1             bandeja de main                            (8, 36) 213×175
+   c3             casillero plano Vivo                       (18, 62) 193×48 halo
+   a4             bloque de la línea 3                       (18, 118) 193×83
+   c7             casillero rollo Vivo                       (28, 140) 173×48
+   t5             taquilla 08 «foso» (4 casillas)            (259, 36) 76×64
+   p8             pase Visita                                (175, 72) 28×28 halo
+   l6             llave de la 08                             (165, 150) 28×28
+   k-p8           Visita: (203, 86) → (201, 164)
+   k-l6           Llave: (193, 164) → (259, 69)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×211
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×211
+   b1             bandeja de main                            (8, 36) 213×88
+   c3             casillero plano Vivo                       (18, 62) 193×48 realce
+   t5             taquilla 08 «» (4 casillas)                (259, 36) 76×64 halo
+   p8             pase Visita                                (175, 72) 28×28 realce
+── Paso 7 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×211
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×211
+   b1             bandeja de main                            (8, 36) 213×88
+   c3             casillero plano Vivo                       (18, 62) 193×48 halo
+   t5             taquilla 08 «» (4 casillas)                (259, 36) 76×64
+   p8             pase Visita                                (175, 72) 28×28

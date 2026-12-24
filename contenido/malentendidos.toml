@@ -1393,3 +1393,291 @@ id = "la-llave-o-el-resultado"
 concepto = "C05.9"
 descripcion = "Cree que una función tiene que elegir entre devolver la llave y devolver su resultado."
 cuaderno = "Una función entrega una sola cosa, pero puede ser una tupla: la llave y el resultado vuelven juntos."
+
+[[malentendido]]
+id = "string-inmutable"
+concepto = "C05.2"
+descripcion = "Cree que un `String` no se puede cambiar después de crearlo."
+cuaderno = "Un `String` puede cambiar y crecer si su dueño lleva `mut`."
+
+[[malentendido]]
+id = "prestar-copia"
+concepto = "C06.1"
+descripcion = "Cree que `&` o `&mut` sacan una copia del valor."
+cuaderno = "Un pase no copia nada: lleva hasta el valor de siempre, que es el único que hay."
+
+[[malentendido]]
+id = "prestar-entrega-la-llave"
+concepto = "C06.1"
+descripcion = "Cree que al prestar un valor su dueño lo pierde, como al moverlo."
+cuaderno = "Prestar no mueve la llave: el dueño sigue siendo el mismo."
+
+[[malentendido]]
+id = "lo-prestado-se-devuelve"
+concepto = "C06.1"
+descripcion = "Cree que para recuperar un valor prestado hay que devolverlo."
+cuaderno = "Lo prestado no hay que devolverlo: el pase caduca solo y la llave nunca salió de su sitio."
+
+[[malentendido]]
+id = "con-visita-se-escribe"
+concepto = "C06.1"
+descripcion = "Cree que con un `&` se puede cambiar el valor prestado."
+cuaderno = "Con un pase de visita solo se mira. Para cambiar algo hace falta un pase de obra, `&mut`."
+
+[[malentendido]]
+id = "cambiar-el-pase-cambia-lo-prestado"
+concepto = "C06.1"
+descripcion = "Cree que guardar otro pase en la misma variable cambia el valor que se miraba antes."
+cuaderno = "Guardar otro pase en una variable mueve la flecha. Lo que se miraba antes se queda como estaba."
+
+[[malentendido]]
+id = "el-mut-del-dueno-se-contagia"
+concepto = "C06.2"
+descripcion = "Cree que si el dueño lleva `mut`, con cualquier pase se puede escribir."
+cuaderno = "El `mut` es del dueño y no viaja con el pase. Para escribir, el pase tiene que ser `&mut`."
+
+[[malentendido]]
+id = "obra-sin-dueno-mut"
+concepto = "C06.2"
+descripcion = "Cree que con `&mut` basta para escribir, aunque la variable no lleve `mut`."
+cuaderno = "Para dar un pase de obra, la variable tiene que ser `mut`: nadie da un permiso que no tiene."
+
+[[malentendido]]
+id = "mut-en-la-variable-del-pase"
+concepto = "C06.2"
+descripcion = "Cree que la variable que guarda un `&mut` también necesita `mut`."
+cuaderno = "El permiso para escribir ya va en `&mut`. La variable del pase solo llevaría `mut` para guardar en ella otro pase."
+
+[[malentendido]]
+id = "cada-llamada-empieza-de-cero"
+concepto = "C06.2"
+descripcion = "Cree que la segunda llamada con `&mut` parte otra vez del valor del principio."
+cuaderno = "Con un pase de obra, cada llamada encuentra el valor como lo dejó la anterior."
+
+[[malentendido]]
+id = "obras-seguidas-no-chocan"
+concepto = "C06.3"
+descripcion = "Cree que dos `&mut` valen a la vez si escriben uno después de otro."
+cuaderno = "No cuenta en qué orden escriben, sino si un pase de obra se pide antes de acabar el otro."
+
+[[malentendido]]
+id = "segundo-pase-pisa"
+concepto = "C06.3"
+descripcion = "Cree que un segundo `&mut` anula el primero o borra lo que escribió."
+cuaderno = "Un pase de obra no anula a otro ni borra lo que hizo. Dos a la vez no compilan; uno después de otro, sí."
+
+[[malentendido]]
+id = "visita-y-obra-conviven"
+concepto = "C06.3"
+descripcion = "Cree que se puede mirar con un `&` mientras otro escribe con un `&mut`."
+cuaderno = "O muchas visitas, o una obra. Mientras alguien pueda escribir, nadie más mira."
+
+[[malentendido]]
+id = "dos-visitas-se-estorban"
+concepto = "C06.3"
+descripcion = "Cree que dos pases de visita al mismo valor tampoco pueden coincidir."
+cuaderno = "Mirar no estropea lo que miran los demás: puede haber a la vez tantos pases de visita como haga falta."
+
+[[malentendido]]
+id = "la-obra-no-cierra-al-dueno"
+concepto = "C06.3"
+descripcion = "Cree que el dueño puede mirar lo suyo, o clonarlo, mientras otro tiene un pase de obra."
+cuaderno = "Durante una obra la puerta está cerrada para todos, también para el dueño. Solo lee quien tiene el pase."
+
+[[malentendido]]
+id = "el-pase-dura-hasta-el-final"
+concepto = "C06.4"
+descripcion = "Cree que un préstamo dura hasta la `}` del bloque."
+cuaderno = "Un pase dura hasta su último uso. Desde ahí ya no estorba, aunque falte mucho para la `}`."
+
+[[malentendido]]
+id = "el-pase-guarda-una-foto"
+concepto = "C06.4"
+descripcion = "Cree que un `&` recuerda el valor como estaba cuando se pidió."
+cuaderno = "Un pase no guarda nada: lleva hasta el valor. Por eso nadie puede cambiarlo mientras alguien lo mira."
+
+[[malentendido]]
+id = "el-pase-no-se-imprime"
+concepto = "C06.5"
+descripcion = "Cree que `println!` no puede imprimir una referencia, o que imprime otra cosa."
+cuaderno = "`println!` sigue la flecha del pase y enseña lo que hay al final: no hace falta `*`."
+
+[[malentendido]]
+id = "el-pase-es-el-valor"
+concepto = "C06.5"
+descripcion = "Cree que `pase` y `*pase` son lo mismo: el número que hay al final."
+cuaderno = "`pase` es la flecha y `*pase`, lo que hay al final. Para cambiar un número con un pase hace falta el `*`."
+
+[[malentendido]]
+id = "el-ampersand-sigue-la-flecha"
+concepto = "C06.5"
+descripcion = "Cree que con `&` se llega a lo que hay al final de un pase."
+cuaderno = "Con `&` se pide un pase; con `*` se sigue el que ya se tiene."
+
+[[malentendido]]
+id = "el-asterisco-va-en-el-dueno"
+concepto = "C06.5"
+descripcion = "Cree que para cambiar lo prestado hay que poner `*` en el dueño, y no en el pase."
+cuaderno = "El `*` sigue una flecha, y la flecha la tiene el pase. El dueño ya tiene el valor: no necesita `*`."
+
+[[malentendido]]
+id = "devolver-un-pase-local"
+concepto = "C06.6"
+descripcion = "Cree que una función puede devolver una referencia a algo que ha creado ella."
+cuaderno = "Lo que crea una función se va con ella. Si alguien lo necesita fuera, se devuelve el valor, no un pase."
+
+[[malentendido]]
+id = "lo-liberado-se-lee-vacio"
+concepto = "C06.6"
+descripcion = "Cree que leer con un pase algo ya liberado da un texto vacío."
+cuaderno = "Lo que ya se liberó no se lee, ni vacío ni lleno: Rust no deja que quede un pase hasta ahí."
+
+[[malentendido]]
+id = "un-pase-no-sale-de-la-funcion"
+concepto = "C06.6"
+descripcion = "Cree que una función no puede devolver nunca una referencia."
+cuaderno = "Una función puede devolver un pase que ha recibido, porque su dueño está fuera. A lo que crea ella, no."
+
+[[malentendido]]
+id = "un-pase-alarga-la-vida"
+concepto = "C06.6"
+descripcion = "Cree que un valor no se libera mientras haya una referencia hasta él."
+cuaderno = "Un valor se va con su dueño, tenga pases o no. Si alguno se usa después, Rust no compila."
+
+[[malentendido]]
+id = "la-funcion-se-lo-queda-siempre"
+concepto = "C06.7"
+descripcion = "Cree que una función solo puede usar un valor si se queda con él."
+cuaderno = "Si la función solo mira, que pida un pase: `&String`. La llave se queda con quien la llamó."
+
+[[malentendido]]
+id = "pedir-obra-por-si-acaso"
+concepto = "C06.7"
+descripcion = "Cree que conviene pedir `&mut` aunque la función no cambie nada, o que un `&` sirve donde se pide un `&mut`."
+cuaderno = "Una función pide lo justo: `&` si solo mira y `&mut` si cambia algo. La llamada entrega ese mismo pase."
+
+[[malentendido]]
+id = "el-recorte-incluye-el-final"
+concepto = "C07.1"
+descripcion = "Cree que `[0..3]` incluye la posición 3."
+cuaderno = "Un recorte se para antes del segundo número: `[0..3]` toma las posiciones 0, 1 y 2."
+
+[[malentendido]]
+id = "al-rango-le-faltan-numeros"
+concepto = "C07.1"
+descripcion = "Cree que un rango al que le falta un número toma una sola posición, o ninguna."
+cuaderno = "El número que falta es el borde: `[..3]` sale del principio, `[2..]` llega al final y `[..]` lo toma todo."
+
+[[malentendido]]
+id = "el-principio-tampoco-entra"
+concepto = "C07.1"
+descripcion = "Cree que el primer número de un rango tampoco entra, y que el recorte empieza detrás."
+cuaderno = "El primer número de un rango sí entra: `[2..5]` empieza en la posición 2. El que se queda fuera es el segundo."
+
+[[malentendido]]
+id = "el-recorte-conserva-los-numeros"
+concepto = "C07.1"
+descripcion = "Cree que las posiciones de un recorte siguen siendo las del texto del que sale."
+cuaderno = "En cada recorte se vuelve a contar: su primera letra es la 0, esté donde esté en el original."
+
+[[malentendido]]
+id = "el-recorte-copia"
+concepto = "C07.2"
+descripcion = "Cree que un recorte guarda su propia copia del trozo."
+cuaderno = "Un recorte no tiene letras suyas: es una ventanilla sobre un tramo de las que ya hay."
+
+[[malentendido]]
+id = "el-recorte-quita-el-trozo"
+concepto = "C07.2"
+descripcion = "Cree que recortar un texto le quita esas letras al original."
+cuaderno = "Aquí nadie usa tijeras: el original se queda entero, y el recorte solo lo mira."
+
+[[malentendido]]
+id = "todo-str-es-un-rotulo"
+concepto = "C07.2"
+descripcion = "Cree que un `&str` siempre mira un literal."
+cuaderno = "Un `&str` mira letras que están en otro sitio: en la pared, si es un literal, o en la taquilla de un `String`."
+
+[[malentendido]]
+id = "el-pase-al-string-no-vale"
+concepto = "C07.3"
+descripcion = "Cree que un `&String` no entra donde se pide un `&str`."
+cuaderno = "Rust convierte solo un `&String` en un `&str`. Al revés, no."
+
+[[malentendido]]
+id = "un-recorte-es-otro-tipo"
+concepto = "C07.3"
+descripcion = "Cree que un recorte de un texto no vale donde se pide un `&str`."
+cuaderno = "El recorte de un texto es justo un `&str`: entra donde se pida uno."
+
+[[malentendido]]
+id = "str-sin-el-pase"
+concepto = "C07.3"
+descripcion = "Cree que `str`, sin el `&`, sirve como tipo de un parámetro."
+cuaderno = "Un `str` puede medir cualquier cosa, y por eso no cabe en un parámetro. Se mira por una ventanilla: `&str`."
+
+[[malentendido]]
+id = "los-indices-cuentan-letras"
+concepto = "C07.4"
+descripcion = "Cree que las posiciones de un texto cuentan letras."
+cuaderno = "Las posiciones de un texto cuentan bytes. La `ñ` y las vocales con tilde ocupan dos."
+
+[[malentendido]]
+id = "media-letra-sale-rara"
+concepto = "C07.4"
+descripcion = "Cree que cortar una letra por la mitad imprime un símbolo raro."
+cuaderno = "Rust no enseña media letra: si el corte cae dentro de una, el programa se detiene."
+
+[[malentendido]]
+id = "el-texto-se-abre-por-posicion"
+concepto = "C07.5"
+descripcion = "Cree que `texto[0]` da la primera letra, como en otros lenguajes."
+cuaderno = "A un texto no se le pide «la 0», porque una letra puede ocupar varios bytes. Se le pide un tramo."
+
+[[malentendido]]
+id = "la-posicion-da-el-byte"
+concepto = "C07.5"
+descripcion = "Cree que `texto[0]` da el número del primer byte."
+cuaderno = "`texto[0]` no compila: Rust no elige por ti entre el primer byte y la primera letra."
+
+[[malentendido]]
+id = "los-textos-no-se-recortan"
+concepto = "C07.5"
+descripcion = "Cree que un `String` no admite corchetes de ninguna clase."
+cuaderno = "Con un solo número, no. Con un rango, sí: `&texto[0..3]` es un recorte."
+
+[[malentendido]]
+id = "la-funcion-ve-la-fila-entera"
+concepto = "C07.6"
+descripcion = "Cree que la función recibe la fila entera, aunque se le entregue un tramo."
+cuaderno = "La función solo ve lo que enmarca la ventanilla. De lo demás no sabe nada."
+
+[[malentendido]]
+id = "el-recorte-ve-el-cambio"
+concepto = "C07.7"
+descripcion = "Cree que el recorte enseñará lo nuevo si cambia el original."
+cuaderno = "Mientras un recorte se vaya a usar, su texto no se puede cambiar: el programa no compila."
+
+[[malentendido]]
+id = "el-lado-del-recorte"
+concepto = "C07.1"
+descripcion = "Cree que `[i..]` es lo que hay delante de `i`, y `[..i]`, lo de detrás."
+cuaderno = "`[i..]` empieza en `i` y llega al final. `[..i]` empieza en el principio y se para antes de `i`."
+
+[[malentendido]]
+id = "el-recorte-se-lleva-la-marca"
+concepto = "C07.1"
+descripcion = "Cree que se recorta desde el espacio encontrado, y no desde la posición siguiente."
+cuaderno = "Si el espacio está en la posición `n`, la palabra de detrás empieza en la `n + 1`."
+
+[[malentendido]]
+id = "sin-hallazgo-no-hay-nada"
+concepto = "C07.2"
+descripcion = "Cree que una búsqueda que no encuentra nada en un texto entrega un texto vacío."
+cuaderno = "Un texto sin espacios es una sola palabra: buscar y no encontrar no lo vacía."
+
+[[malentendido]]
+id = "los-bytes-son-el-texto"
+concepto = "C07.4"
+descripcion = "Cree que una fila de bytes, `&[u8]`, vale donde se pide un `&str`."
+cuaderno = "`as_bytes` da números, uno por byte. Para tener texto hay que recortar el texto."

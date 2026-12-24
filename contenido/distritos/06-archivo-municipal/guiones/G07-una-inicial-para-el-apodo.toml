@@ -1,0 +1,31 @@
+# Guion G07-una-inicial-para-el-apodo: la lámina de R07.4, con su mismo código. Compila y entra en pánico: el corte cae dentro
+# de la `Ñ` (C07.4).
+id = "G07-una-inicial-para-el-apodo"
+titulo = "Una inicial para el apodo"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let apodo = String::from("Ñata");
+    let inicial = &apodo[0..1];
+    println!("{inicial}");
+}
+'''
+resultado = { tipo = "compila", salida = "" }
+lineas_sin_paso = [{ linea = 4, motivo = "El programa se detiene en la línea 3: hasta aquí no se llega." }]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "apodo", tipo = "String", valor = { texto = "Ñata" } }]
+narracion = "Las letras van a la taquilla 08. Una casilla del doble de ancho es una letra que ocupa dos bytes."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "panico", mensaje = "end byte index 1 is not a char boundary; it is inside 'Ñ' (bytes 0..2 of string)", variable = "apodo", tramo = [0, 2] },
+]
+narracion = "`[0..1]` pide un solo byte, y la `Ñ` ocupa el 0 y el 1. El corte cae en medio de la letra. El programa se detiene y llega la inspectora. Con `[0..2]`, la letra saldría entera."

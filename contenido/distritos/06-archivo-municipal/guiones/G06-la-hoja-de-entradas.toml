@@ -1,0 +1,44 @@
+# Guion G06-la-hoja-de-entradas: la lámina de R06.18, con su mismo código. No compila, E0308: la firma pide un pase de obra y
+# la llamada da uno de visita (C06.2). El motor no compara tipos: lo declara el guion y lo confirma `rustc`.
+id = "G06-la-hoja-de-entradas"
+titulo = "La hoja de entradas"
+escena = "memoria"
+codigo = '''
+fn apuntar(hoja: &mut String) {
+    hoja.push_str(", Palanca");
+}
+
+fn main() {
+    let hoja = String::from("Reme");
+    apuntar(&hoja);
+    println!("Han entrado: {hoja}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0308", linea = 7 }] }
+lineas_sin_paso = [
+    { linea = 2, motivo = "El Escribano para en la llamada: `apuntar` no llega a empezar." },
+    { linea = 8, motivo = "El Escribano para en la línea 7: hasta aquí no se llega." },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "declarar_funcion", nombre = "apuntar", parametros = ["hoja: &mut String"] }]
+narracion = "La firma pide un `&mut String`: un pase de obra. La función va a escribir en la hoja de quien la llame."
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "hoja", tipo = "String", valor = { texto = "Reme" } }]
+narracion = "`hoja` tiene la llave de la taquilla 08. Mira su casillero: ahí se ve si puede cambiar o no."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "prestar", de = "hoja", tipo = "visita", motivo = "la llamada da un `&`" },
+    { op = "rechazar", codigo = "E0308", mensaje = "`apuntar` pide un pase de obra, `&mut String`, y se le da uno de visita, `&String`.", variable = "hoja" },
+]
+narracion = "La llamada da un pase de visita, y con él no se escribe. Artículo E0308. Harían falta dos `mut`: uno para que `hoja` pueda cambiar y otro para prestarla así."

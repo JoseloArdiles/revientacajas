@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.17"
+tipo = "opcion_multiple"
+titulo = "Una multa con rebaja"
+nivel = "N1"
+conceptos = ["C06.5", "C06.2"]
+estado = "borrador"
+enunciado = "El ujier rebaja una multa. Cuando el programa llega a la línea 4, `multa` vale 30. ¿Qué hay guardado en `pase`?"
+codigo = '''
+fn main() {
+    let mut multa = 30;
+    let pase = &mut multa;
+    *pase -= 10;
+    println!("Multa: {multa}");
+}
+'''
+libro = "4.2"
+explicacion = """
+En `pase` hay una flecha, y el 30 sigue en su sitio, en `multa`. Por eso, para rebajarla, se escribe `*pase -= 10`: el `*` sigue la
+flecha y la resta se hace en el número de `multa`, que baja a 20. Sin el `*` se estaría restando 10 a la propia flecha, y eso no
+compila. Así son todos los pases: dicen dónde está el valor.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿El `&mut` saca el número de su sitio o dice cómo llegar a él?" },
+    { herramienta = "rayos_x", texto = "En la línea 4 hace falta un `*` para tocar el número. ¿Haría falta si `pase` ya fuera un número?", lineas = [4] },
+    { herramienta = "chuleta", texto = "Tras `let r = &mut luces;`, el número está solo en `luces`. Para apagar una con `r` se escribe `*r -= 1;`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Multa: 20
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "Otro 30: una copia para trabajar"
+malentendido = "prestar-copia"
+feedback = "Con `let pase = multa;` sería así, y la multa no bajaría. Con `&mut` no se copia el número: se guarda cómo llegar a él."
+
+[[opcion_multiple.opciones]]
+texto = "Una flecha que lleva hasta `multa`"
+correcta = true
+al_acertar = "Eso es: y con el `*` se sigue la flecha hasta el número."
+
+[[opcion_multiple.opciones]]
+texto = "El 30: es otro nombre de `multa`"
+malentendido = "el-pase-es-el-valor"
+feedback = "Se parece, porque con `pase` se cambia la multa. Pero si fuera otro nombre, bastaría `pase -= 10`, y eso no compila."
+
+[[opcion_multiple.opciones]]
+texto = "El 30, y `multa` se queda sin él"
+malentendido = "prestar-entrega-la-llave"
+feedback = "Prestar no quita nada: `multa` conserva su 30, y la línea 5 lo lee ya rebajado."
+
+[porque]
+razones = [
+    { texto = "Un pase dice dónde está el valor, y el `*` va hasta allí", correcta = true },
+    { texto = "Un pase guarda el valor, y el `*` lo devuelve al acabar", malentendido = "lo-prestado-se-devuelve" },
+    { texto = "Un pase es un segundo nombre, y el `*` recuerda cuál es", malentendido = "el-pase-es-el-valor" },
+]

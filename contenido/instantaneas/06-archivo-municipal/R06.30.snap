@@ -1,0 +1,122 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R06.30. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.30-guardar-sin-perder-el-botin.toml
+---
+{
+  "reto": "R06.30",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `botin`",
+          "linea": 8,
+          "columna": 31,
+          "texto": "error[E0382]: borrow of moved value: `botin`\n --> src/main.rs:8:31\n  |\n6 |     let botin = String::from(\"lingotes\");\n  |         ----- move occurs because `botin` has type `String`, which does not implement the `Copy` trait\n7 |     guardar(botin);\n  |             ----- value moved here\n8 |     println!(\"Sigo teniendo: {botin}\");\n  |                               ^^^^^ value borrowed here after move\n  |\nnote: consider changing this parameter type in function `guardar` to borrow instead if owning the value isn't necessary\n --> src/main.rs:1:21\n  |\n1 | fn guardar(maletin: String) {\n  |    -------          ^^^^^^ this parameter takes ownership of the value\n  |    |\n  |    in this function\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n7 |     guardar(botin.clone());\n  |                  ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `botin` has type `String`, which does not implement the `Copy` trait",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "consider changing this parameter type in function `guardar` to borrow instead if owning the value isn't necessary"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this parameter takes ownership of the value",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "in this function",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo firma=&String, llamada=&botin",
+      "compila": true,
+      "salida": "Guardado: lingotes\nSigo teniendo: lingotes\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo firma=&str, llamada=&botin",
+      "compila": true,
+      "salida": "Guardado: lingotes\nSigo teniendo: lingotes\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo firma=String, llamada=botin.clone()",
+      "compila": true,
+      "salida": "Guardado: lingotes\nSigo teniendo: lingotes\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto firma=&String, llamada=botin",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:13\n  |\n7 |     guardar(botin);\n  |     ------- ^^^^^ expected `&String`, found `String`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn guardar(maletin: &String) {\n  |    ^^^^^^^ ----------------\nhelp: consider borrowing here\n  |\n7 |     guardar(&botin);\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&String`, found `String`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

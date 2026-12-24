@@ -1,0 +1,53 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R06.5. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.5-una-llave-a-medida.toml
+---
+{
+  "reto": "R06.5",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0106",
+          "mensaje": "missing lifetime specifier",
+          "linea": 1,
+          "columna": 21,
+          "texto": "error[E0106]: missing lifetime specifier\n --> src/main.rs:1:21\n  |\n1 | fn crear_llave() -> &String {\n  |                     ^ expected named lifetime parameter\n  |\n  = help: this function's return type contains a borrowed value, but there is no value for it to be borrowed from\nhelp: consider using the `'static` lifetime, but this is uncommon unless you're returning a borrowed value from a `const` or a `static`\n  |\n1 | fn crear_llave() -> &'static String {\n  |                      +++++++\nhelp: instead, you are more likely to want to return an owned value\n  |\n1 - fn crear_llave() -> &String {\n1 + fn crear_llave() -> String {\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected named lifetime parameter",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "this function's return type contains a borrowed value, but there is no value for it to be borrowed from"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using the `'static` lifetime, but this is uncommon unless you're returning a borrowed value from a `const` or a `static`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "instead, you are more likely to want to return an owned value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "Sala 4\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+# Guion G06-mirar-y-luego-escribir: la lámina de R06.3, con su mismo código. Compila: la visita acaba antes de que
+# empiece la obra (C06.4). Hace pareja con G06-mirar-mientras-otro-escribe, y en el plan salen juntos.
+id = "G06-mirar-y-luego-escribir"
+titulo = "Un vistazo y un lápiz"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut plano = String::from("sótano");
+    let vistazo = &plano;
+    println!("Miro: {vistazo}");
+    let lapiz = &mut plano;
+    lapiz.push_str(" con túnel");
+    println!("{plano}");
+}
+'''
+resultado = { tipo = "compila", salida = "Miro: sótano\nsótano con túnel\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "plano", tipo = "String", mutable = true, valor = { texto = "sótano" } },
+]
+narracion = "`plano` es dueño de la taquilla 08 y lleva `mut`."
+
+[[paso]]
+linea = 3
+ops = [{ op = "prestar", de = "plano", a = "vistazo", tipo = "visita" }]
+narracion = "`vistazo` recibe un pase de visita. Su cinta empieza aquí. ¿Hasta dónde llega?"
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "vistazo" },
+    { op = "imprimir", texto = "Miro: sótano" },
+]
+narracion = "`vistazo` mira la taquilla. Es su último uso, así que su cinta acaba aquí. No hay que esperar a la `}`."
+
+[[paso]]
+linea = 5
+ops = [{ op = "prestar", de = "plano", a = "lapiz", tipo = "obra" }]
+narracion = "`lapiz` pide un pase de obra. ¿Queda alguna visita? No: la de `vistazo` acabó en la línea de arriba. Puede entrar."
+
+[[paso]]
+linea = 6
+ops = [{ op = "modificar", variable = "lapiz", nuevo = { texto = "sótano con túnel" } }]
+narracion = "`lapiz` escribe en la taquilla de `plano`. También es su último uso: la obra termina."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "usar", variable = "plano" },
+    { op = "imprimir", texto = "sótano con túnel" },
+]
+narracion = "Ya no queda ningún pase, y `plano` mira lo suyo. Las dos cintas van una detrás de otra: no se tocan."
+
+[[paso]]
+linea = 8
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va `plano` y se vacía su taquilla."

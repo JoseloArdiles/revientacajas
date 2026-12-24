@@ -1,0 +1,67 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.18"
+tipo = "arreglar"
+titulo = "La hoja de entradas"
+nivel = "N2"
+conceptos = ["C06.2", "C06.7"]
+estado = "borrador"
+enunciado = "`apuntar` añade un nombre a la hoja de `main`, y su firma ya está bien. Cambia las zonas marcadas para que pueda hacerlo:"
+codigo = '''
+fn apuntar(hoja: &mut String) {
+    hoja.push_str(", Palanca");
+}
+
+fn main() {
+    let @@dueno:hoja@@ = String::from("Reme");
+    apuntar(@@llamada:&hoja@@);
+    println!("Han entrado: {hoja}");
+}
+'''
+libro = "4.2"
+explicacion = """
+La firma pide un **pase de obra** y la llamada da uno de visita: artículo E0308. Hace falta `&mut hoja`, pero con eso no basta, porque
+`hoja` nació sin `mut` y no puede dar ese pase: sería el E0596. Son dos `mut` y dicen cosas distintas. El de `let mut hoja`, que la
+hoja puede cambiar. El de `&mut hoja`, que se presta para cambiarla.
+"""
+guion = "G06-la-hoja-de-entradas"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué clase de pase pide la función? ¿Y puede darlo una hoja que nació sin permiso para cambiar?" },
+    { herramienta = "rayos_x", texto = "Compara el tipo que pide la firma con lo que se entrega en la llamada. Después, mira cómo nace la hoja.", lineas = [1, 6, 7], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Si `fn subir(n: &mut u32)` suma 1, con `let mut luces = 3;` y `subir(&mut luces);`, en `luces` queda un 4." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 7 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+Han entrado: Reme, Palanca
+'''
+
+[[arreglar.arreglos]]
+zonas = { dueno = "mut hoja", llamada = "&mut hoja" }
+recomendado = true
+nota = "El dueño puede cambiar y presta la hoja para que la cambien. Al volver, sigue siendo suya."
+
+[[arreglar.incorrectos]]
+zonas = { dueno = "hoja", llamada = "&mut hoja" }
+malentendido = "obra-sin-dueno-mut"
+feedback = "La llamada ya da el pase que pide la firma. Ahora falla el dueño: `hoja` nació sin `mut`, y no puede dar permiso para cambiarla."
+resultado = "no_compila"
+errores = [{ codigo = "E0596", linea = 7 }]
+
+[[arreglar.incorrectos]]
+zonas = { dueno = "mut hoja", llamada = "&hoja" }
+malentendido = "el-mut-del-dueno-se-contagia"
+feedback = "Ahora la hoja puede cambiar, y hacía falta. Pero ese `mut` no viaja con el pase: la llamada sigue dando uno de visita."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 7 }]
+
+[[arreglar.incorrectos]]
+zonas = { dueno = "mut hoja", llamada = "hoja" }
+malentendido = "la-funcion-se-lo-queda-siempre"
+feedback = "Sin `&` no se da un pase: se entrega la hoja con su llave. La firma no la pide, solo quiere permiso para escribir en ella."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 7 }]

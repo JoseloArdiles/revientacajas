@@ -1,0 +1,37 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R06.27. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.27-cien-monedas-mas.toml
+---
+{
+  "reto": "R06.27",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0368",
+          "mensaje": "binary assignment operation `+=` cannot be applied to type `&mut {integer}`",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0368]: binary assignment operation `+=` cannot be applied to type `&mut {integer}`\n --> src/main.rs:4:5\n  |\n4 |     r += 100;\n  |     -^^^^^^^\n  |     |\n  |     cannot use `+=` on type `&mut {integer}`\n  |\nhelp: `+=` can be used on `{integer}` if you dereference the left-hand side\n  |\n4 |     *r += 100;\n  |     +",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "cannot use `+=` on type `&mut {integer}`",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "`+=` can be used on `{integer}` if you dereference the left-hand side"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

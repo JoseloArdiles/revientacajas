@@ -1,0 +1,50 @@
+# Guion G06-guardar-sin-perder-el-botin: la lámina de R06.30, con su mismo código. No compila: la firma pide la llave (C06.7).
+id = "G06-guardar-sin-perder-el-botin"
+titulo = "Guardar sin perder el botín"
+escena = "memoria"
+codigo = '''
+fn guardar(maletin: String) {
+    println!("Guardado: {maletin}");
+}
+
+fn main() {
+    let botin = String::from("lingotes");
+    guardar(botin);
+    println!("Sigo teniendo: {botin}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0382", linea = 8 }] }
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "botin", tipo = "String", valor = { texto = "lingotes" } }]
+narracion = "`botin` tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "entrar", funcion = "guardar", firma = 1, argumentos = [
+        { parametro = "maletin", tipo = "String", valor = { mover = "botin" } },
+    ] },
+]
+narracion = "La firma dice `String`, sin `&`: no pide un pase, pide la llave. `botin` se queda con el gancho vacío."
+
+[[paso]]
+linea = 2
+ops = [{ op = "usar", variable = "maletin" }]
+narracion = "Y todo lo que hace `guardar` con ella es leer."
+
+[[paso]]
+linea = 3
+ops = [{ op = "volver" }]
+narracion = "Al terminar, `maletin` se retira con la llave puesta: la taquilla se vaciaría aquí."
+
+[[paso]]
+linea = 8
+ops = [{ op = "usar", variable = "botin" }]
+narracion = "`main` todavía quería leer el botín, y ya no tiene con qué. Artículo E0382."

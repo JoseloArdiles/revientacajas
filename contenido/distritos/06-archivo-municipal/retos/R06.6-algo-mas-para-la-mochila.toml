@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.6"
+tipo = "compila"
+titulo = "Algo más para la mochila"
+nivel = "N2"
+conceptos = ["C06.2", "C01.4"]
+estado = "borrador"
+enunciado = "Hay que meter una cosa más en la mochila. ¿Compila este programa? Si no compila, ¿por qué?"
+codigo = '''
+fn main() {
+    let mochila = String::from("ganzúa");
+    let r = &mut mochila;
+    r.push_str(", linterna");
+    println!("{r}");
+}
+'''
+libro = "4.2"
+explicacion = """
+Para dar un pase de obra hay que poder cambiar el valor, y `mochila` nació sin `mut`. Nadie presta un permiso que no tiene:
+artículo E0596. La ficha señala la línea 3, donde se pide el pase, y la solución está en la 2: `let mut mochila`. El `mut` va
+dos veces, y cada uno dice una cosa: en la variable, que su valor puede cambiar; en `&mut`, que se presta para cambiarlo.
+"""
+guion = "G06-caja-cerrada"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Antes de prestar algo para cambiarlo, ¿puede cambiarlo su dueño?" },
+    { herramienta = "rayos_x", texto = "Compara cómo se crea la variable y qué se pide de ella después.", lineas = [2, 3], paso_guion = 2 },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn main() {
+    let mut turno = 1; // puede cambiar
+    let pase = &mut turno;
+    *pase += 1;
+    println!("Turno {turno}");
+}
+''', salida = '''
+Turno 2
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0596", linea = 3 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`r` tendría que llevar `mut`: `let mut r`"
+malentendido = "mut-en-la-variable-del-pase"
+feedback = "Falta un `mut`, pero no ahí. `r` no va a guardar otro pase: lo que cambia es el texto de `mochila`."
+
+[[compila.motivos]]
+texto = "En la línea 5, `r` es un pase y no se puede imprimir"
+malentendido = "el-pase-no-se-imprime"
+feedback = "Un pase se imprime sin problema: `println!` sigue la flecha y enseña el texto que hay al final."
+
+[[compila.motivos]]
+texto = "`mochila` nació sin permiso para cambiar"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+ganzúa, linterna
+'''
+malentendido = "obra-sin-dueno-mut"
+feedback = "Con `let mut mochila` saldría justo eso. Sin ese `mut`, `mochila` no puede dar un pase para algo que ella misma no puede hacer."
+
+[[compila.salidas]]
+salida = '''
+ganzúa
+'''
+malentendido = "prestar-copia"
+feedback = "`r` no tiene una copia: lleva a la mochila de siempre. Si se pudiera escribir con él, el cambio se vería."

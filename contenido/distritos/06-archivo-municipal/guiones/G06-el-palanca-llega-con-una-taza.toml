@@ -1,0 +1,59 @@
+# Guion G06-el-palanca-llega-con-una-taza: la lámina de R06.24, con su mismo código. No compila, E0502: de las dos visitas, solo
+# una sigue en marcha cuando se pide la obra (C06.3, C06.4).
+id = "G06-el-palanca-llega-con-una-taza"
+titulo = "El Palanca llega con una taza"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut mesa = String::from("plano 3");
+    let reme = &mesa;
+    println!("Reme ve: {reme}");
+    let jefe = &mesa;
+    let palanca = &mut mesa;
+    palanca.push_str(" y una taza");
+    println!("El Jefe ve: {jefe}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0502", linea = 6 }] }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "mesa", tipo = "String", mutable = true, valor = { texto = "plano 3" } },
+]
+narracion = "`mesa` es dueña de la taquilla 08 y lleva `mut`."
+
+[[paso]]
+linea = 3
+ops = [{ op = "prestar", de = "mesa", a = "reme", tipo = "visita" }]
+narracion = "Un pase de visita para `reme`. Su cinta empieza aquí."
+
+[[paso]]
+linea = 4
+ops = [{ op = "usar", variable = "reme" }]
+narracion = "`reme` mira la mesa. ¿Volverá a usar su pase?"
+
+[[paso]]
+linea = 5
+ops = [{ op = "prestar", de = "mesa", a = "jefe", tipo = "visita" }]
+narracion = "Otro pase de visita, para `jefe`. ¿Hasta dónde llegará esta cinta?"
+
+[[paso]]
+linea = 6
+ops = [{ op = "prestar", de = "mesa", a = "palanca", tipo = "obra" }]
+narracion = "`palanca` pide un pase de obra. `reme` ya acabó en la línea 4, pero a `jefe` le queda una mirada, en la 8. Artículo E0502."
+
+[[paso]]
+linea = 7
+ops = [{ op = "modificar", variable = "palanca", nuevo = { texto = "plano 3 y una taza" } }]
+narracion = "Aquí dejaría la taza, con el Jefe a medio mirar."
+
+[[paso]]
+linea = 8
+ops = [{ op = "usar", variable = "jefe" }]
+narracion = "Y hasta aquí llega la cinta de `jefe`. Si esta línea fuera antes que la 6, los tres tendrían su turno."

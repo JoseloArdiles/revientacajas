@@ -1,0 +1,51 @@
+# Guion G06-un-plano-fuera-de-su-rollo: la lámina de R06.35, con su mismo código. No compila: E0597. El dueño se va en la `}` del
+# bloque, y el pase se usa después (C06.6).
+id = "G06-un-plano-fuera-de-su-rollo"
+titulo = "Un plano fuera de su rollo"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let plano;
+    {
+        let rollo = String::from("foso");
+        plano = &rollo;
+    }
+    println!("Plano del {plano}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0597", linea = 5 }] }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "plano", tipo = "&String" }]
+narracion = "`plano` tiene su casillero en `main`, todavía sin nada dentro."
+
+[[paso]]
+linea = 3
+ops = [{ op = "abrir_ambito" }]
+narracion = "Se abre un bloque. Lo que nazca aquí dura hasta su `}`."
+
+[[paso]]
+linea = 4
+ops = [{ op = "declarar", variable = "rollo", tipo = "String", valor = { texto = "foso" } }]
+narracion = "`rollo` nace dentro del bloque, con la llave de la taquilla 08."
+
+[[paso]]
+linea = 5
+ops = [{ op = "asignar", variable = "plano", valor = { pase = { de = "rollo", tipo = "visita" } } }]
+narracion = "`plano`, que es de fuera, recibe un pase hasta la taquilla de `rollo`, que es de dentro."
+
+[[paso]]
+linea = 6
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se cierra el bloque: `rollo` se va y la 08 se vacía. Pero el pase de `plano` todavía hace falta."
+
+[[paso]]
+linea = 7
+ops = [{ op = "usar", variable = "plano" }]
+narracion = "Aquí se leería una taquilla vacía. El Escribano no deja pasar el préstamo de la línea 5: artículo E0597."

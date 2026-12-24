@@ -1,0 +1,71 @@
+# Guion G07-una-ventanilla-para-todo: un parámetro `&str` recibe un `&String` y un literal (C07.3). Compila. El `&String` se
+# dibuja como una ventanilla sobre la cinta entera, porque en eso lo convierte Rust al llamar.
+id = "G07-una-ventanilla-para-todo"
+titulo = "Una ventanilla para todo"
+escena = "memoria"
+codigo = '''
+fn anunciar(texto: &str) {
+    println!("Aviso: {texto}");
+}
+
+fn main() {
+    let nota = String::from("hay ronda");
+    anunciar(&nota);
+    anunciar("todo libre");
+}
+'''
+resultado = { tipo = "compila", salida = "Aviso: hay ronda\nAviso: todo libre\n" }
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`. A `anunciar` no la ha llamado nadie todavía."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "nota", tipo = "String", valor = { texto = "hay ronda" } }]
+narracion = "`nota` es un `String`, con sus letras en la taquilla 08."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "entrar", funcion = "anunciar", firma = 1, argumentos = [
+        { parametro = "texto", tipo = "&str", valor = { pase = { de = "nota", tipo = "visita", tramo = [0, 9] } } },
+    ] },
+]
+narracion = "La firma pide un `&str` y llega `&nota`, que es un `&String`. Rust lo convierte solo: abre una ventanilla sobre la cinta entera."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "texto" },
+    { op = "imprimir", texto = "Aviso: hay ronda" },
+]
+narracion = "`texto` lee por la ventanilla. La llave no se ha movido de `main`."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Termina `anunciar`, y con ella se va el pase."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "entrar", funcion = "anunciar", firma = 1, argumentos = [
+        { parametro = "texto", tipo = "&str", valor = { literal = "todo libre" } },
+    ] },
+]
+narracion = "Ahora llega un literal, que ya es un `&str`: entra tal cual, sin `&`. Si la firma pidiera `&String`, esta llamada no compilaría."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "texto" },
+    { op = "imprimir", texto = "Aviso: todo libre" },
+]
+narracion = "La misma línea lee ahora un rótulo de la pared. La función no nota la diferencia."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Una sola firma ha servido para los dos."

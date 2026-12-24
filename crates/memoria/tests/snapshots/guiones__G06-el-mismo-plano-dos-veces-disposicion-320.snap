@@ -1,0 +1,70 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G06-el-mismo-plano-dos-veces a 320 de ancho, 400 de alto
+── Paso 1 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×276
+   zona-consigna  zona «Consigna (montículo)»                (8, 300) 304×76
+   b1             bandeja de main                            (8, 36) 304×56 halo
+── Paso 2 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×276
+   zona-consigna  zona «Consigna (montículo)»                (8, 300) 304×92
+   b1             bandeja de main                            (8, 36) 304×88
+   c5             casillero plano Vivo                       (18, 62) 284×48 halo
+   t3             taquilla 08 «patio » (6 casillas)          (8, 328) 108×64 halo
+   l4             llave de la 08                             (266, 72) 28×28 halo
+   k-l4           Llave: (280, 100) → (32, 328)
+── Paso 3 · línea 11
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×276
+   zona-consigna  zona «Consigna (montículo)»                (8, 300) 304×92
+   b8             bandeja de comparar                        (8, 36) 304×144 halo
+   c10            casillero a Vivo                           (18, 62) 284×48 halo
+   c11            casillero b Vivo                           (18, 118) 284×48 halo
+   b1             bandeja de main                            (8, 188) 304×88
+   c5             casillero plano Vivo                       (18, 214) 284×48
+   t3             taquilla 08 «patio » (6 casillas)          (8, 328) 108×64
+   p6             pase Visita                                (266, 72) 28×28 halo
+   p7             pase Visita                                (266, 128) 28×28 halo
+   l4             llave de la 08                             (266, 224) 28×28
+   k-p6           Visita: (294, 86) → (302, 238)
+   k-p7           Visita: (294, 142) → (302, 238)
+   k-l4           Llave: (280, 252) → (32, 328)
+── Paso 4 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×276
+   zona-consigna  zona «Consigna (montículo)»                (8, 300) 304×92
+   b1             bandeja de main                            (8, 36) 304×88
+   c5             casillero plano Vivo                       (18, 62) 284×48
+   t3             taquilla 08 «patio » (6 casillas)          (8, 328) 108×64
+   l4             llave de la 08                             (266, 72) 28×28
+   k-l4           Llave: (280, 100) → (32, 328)
+── Paso 5 · línea 12
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×276
+   zona-consigna  zona «Consigna (montículo)»                (8, 300) 304×92
+   b14            bandeja de pegar                           (8, 36) 304×144 halo
+   c16            casillero a Vivo                           (18, 62) 284×48 halo
+   c17            casillero b Vivo                           (18, 118) 284×48 halo
+   b1             bandeja de main                            (8, 188) 304×88
+   c5             casillero plano Vivo                       (18, 214) 284×48 ✕
+   t3             taquilla 08 «patio » (6 casillas)          (8, 328) 108×64
+   p12            pase Obra                                  (266, 72) 28×28 halo realce
+   p13            pase Visita                                (266, 128) 28×28 halo
+   l4             llave de la 08                             (266, 224) 28×28
+   k-p12          Obra: (294, 86) → (302, 238)
+   k-p13          Visita: (294, 142) → (302, 238)
+   k-l4           Llave: (280, 252) → (32, 328)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×276
+   zona-consigna  zona «Consigna (montículo)»                (8, 300) 304×92
+   b14            bandeja de pegar                           (8, 36) 304×144
+   c16            casillero a Vivo                           (18, 62) 284×48 halo
+   c17            casillero b Vivo                           (18, 118) 284×48 halo
+   b1             bandeja de main                            (8, 188) 304×88
+   c5             casillero plano Vivo                       (18, 214) 284×48
+   t3             taquilla 08 «patio patio » (12 casillas)   (8, 328) 204×64 halo
+   p12            pase Obra                                  (266, 72) 28×28
+   p13            pase Visita                                (266, 128) 28×28
+   l4             llave de la 08                             (266, 224) 28×28
+   k-p12          Obra: (294, 86) → (302, 238)
+   k-p13          Visita: (294, 142) → (302, 238)
+   k-l4           Llave: (280, 252) → (32, 328)

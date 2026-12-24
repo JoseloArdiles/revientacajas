@@ -1,0 +1,59 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.10"
+tipo = "hueco"
+titulo = "Tres cajones de la fila"
+nivel = "N1"
+conceptos = ["C07.6", "C07.1"]
+estado = "borrador"
+enunciado = "Cada número dice cuántos planos hay en un cajón. Elige el rango que imprime `[5, 8, 30]`:"
+codigo = '''
+fn main() {
+    let cajones = [12, 5, 8, 30, 7];
+    let tramo = &cajones[@@rango@@];
+    println!("{tramo:?}");
+}
+'''
+libro = "4.3"
+explicacion = """
+El 5 está en la posición 1 y el 30, en la 3. El [[recorte]] empieza en la 1 y se tiene que parar **antes** de la 4: `1..4`. En una
+fila de números, cada posición es un número entero, no un byte. El tipo de `tramo` es `&[i32]`: un pase a un trozo de la fila, que
+sigue entera.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué posición tiene el primer número de una fila? ¿Entra la última que se escribe en el rango?" },
+    { herramienta = "rayos_x", texto = "Busca en qué posición está el 5 y en cuál está el 7, que es el primero que ya no entra.", lineas = [2] },
+    { herramienta = "chuleta", texto = "Con `let pisos = [7, 9, 4, 6];`, `&pisos[2..4]` es `[4, 6]`: las posiciones 2 y 3." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+[5, 8, 30]
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["2..4", "1..3", "1..4"]
+
+[[hueco.huecos]]
+id = "rango"
+ancho = 5
+aceptadas = [{ texto = "1..4" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "2..4"
+malentendido = "posiciones-desde-uno"
+feedback = "Contando desde el 1, el 5 es el segundo. Pero las posiciones empiezan en el 0: la 2 es la del 8, y sale `[8, 30]`."
+resultado = "compila"
+salida = '''
+[8, 30]
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "1..3"
+malentendido = "el-recorte-incluye-el-final"
+feedback = "El principio está bien. El final es donde se para, y no entra: con el 3 se queda fuera el 30, y sale `[5, 8]`."
+resultado = "compila"
+salida = '''
+[5, 8]
+'''

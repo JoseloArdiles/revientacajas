@@ -1,0 +1,43 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `caja` (String) es dueño de la taquilla 08: «oro-12-b», 8 de 8 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 caja: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «oro-12-b», 8 de Some(8), ocupada
+── Paso 3 · línea 3
+   Línea 3: Se pide un pase de visita temporal sobre un trozo de `caja`, «12».
+   bandeja b1 de main
+     c5 caja: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «oro-12-b», 8 de Some(8), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 4, hasta: 6 }, titular None, cinta 3-3
+── Paso 4 · línea 4
+   Línea 4: Se pide un pase de visita temporal sobre un trozo de `caja`, «oro».
+   bandeja b1 de main
+     c5 caja: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «oro-12-b», 8 de Some(8), ocupada
+   pase p7 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 3 }, titular None, cinta 4-4
+── Paso 5 · línea 5
+   Línea 5: Se pide un pase de visita temporal sobre un trozo de `caja`, «b».
+   bandeja b1 de main
+     c5 caja: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «oro-12-b», 8 de Some(8), ocupada
+   pase p8 Visita sobre Tramo { taquilla: "t3", desde: 7, hasta: 8 }, titular None, cinta 5-5
+── Paso 6 · línea 6
+   Línea 6: Se pide un pase de visita temporal sobre un trozo de `caja`, «oro-12-b».
+   bandeja b1 de main
+     c5 caja: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «oro-12-b», 8 de Some(8), ocupada
+   pase p9 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 8 }, titular None, cinta 6-6
+── Paso 7 · línea 7
+   Línea 7: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «oro-12-b», 8 de Some(8), vaciada en la línea 7
+cinta p6 (None, Visita): líneas 3 a 3
+cinta p7 (None, Visita): líneas 4 a 4
+cinta p8 (None, Visita): líneas 5 a 5
+cinta p9 (None, Visita): líneas 6 a 6

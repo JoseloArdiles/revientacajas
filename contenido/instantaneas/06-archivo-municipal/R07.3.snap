@@ -1,0 +1,52 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R07.3. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R07.3-vaciar-el-cuaderno-mientras-lo-miras.toml
+---
+{
+  "reto": "R07.3",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `nota` as mutable because it is also borrowed as immutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `nota` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let primera = &nota[0..7];\n  |                    ---- immutable borrow occurs here\n4 |     nota.clear();\n  |     ^^^^^^^^^^^^ mutable borrow occurs here\n5 |     println!(\"{primera}\");\n  |                ------- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "Dos: [3, 6]\nQuedan 0\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

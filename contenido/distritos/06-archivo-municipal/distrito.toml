@@ -1,9 +1,14 @@
 #:schema ../../esquema/distrito.schema.json
 # Parada 6 de la Línea 1 (canon c.1): dos salas y un solo pestillo.
 #
-# A medio hacer: `publicado = false`. Lo que falta (las cajas, la caja del distrito y el plan del
-# Jefe) sale como aviso en `cargo xtask contenido` y será un error al publicarlo.
-# Existe ya porque su guion G06 lo usan la lámina de prueba y sus pruebas.
+# Cada sala tiene su hucha y sus dos cajas fuertes, y aquí empiezan las ruedas mezcladas: una llave de paradas anteriores en la
+# hucha y dos en cada caja fuerte. La primera sala la cierra J06, que no retira el pestillo; la segunda, la caja del distrito.
+#
+# «Ventanillas de consulta» va de un pase (la hucha) a dos a la vez: primero el choque se señala (`fichero`) y después hay que
+# saber por qué uno choca y el otro no, y qué pase no puede salir de su función (`planos`).
+#
+# A medio hacer: `publicado = false`. Faltan las cajas de la sala B y las dos finales, que salen como avisos en
+# `cargo xtask contenido` y serán errores al publicarlo.
 id = "06-archivo-municipal"
 parada = 6
 nombre = "El Archivo Municipal"
@@ -14,5 +19,51 @@ conceptos = [
     "C06.1", "C06.2", "C06.3", "C06.4", "C06.5", "C06.6", "C06.7",
     "C07.1", "C07.2", "C07.3", "C07.4", "C07.5", "C07.6", "C07.7",
 ]
+plan = "plan.md"
 desbloqueo = { tras = ["05-el-puerto"] }
+pestillo = "Muchas visitas o una obra"
 insignia = "pase_de_visita"
+
+[[cajas]]
+id = "ujier"
+nombre = "La hucha del ujier"
+aspecto = "hucha"
+clase = "obligatoria"
+sala = "p06a"
+intercaladas = 1
+ranuras = [
+    { concepto = "C06.1", nivel = "N1", variantes = ["R06.9", "R06.11", "R06.12"] },
+    { concepto = "C06.2", nivel = "N1", variantes = ["R06.10", "R06.13", "R06.14"] },
+    { concepto = "C06.5", nivel = "N1", variantes = ["R06.15", "R06.16", "R06.17"] },
+    { concepto = "C06.2", nivel = "N2", variantes = ["R06.6", "R06.8", "R06.18"] },
+]
+
+[[cajas]]
+id = "fichero"
+nombre = "El fichero de los pases"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+sala = "p06a"
+intercaladas = 2
+ranuras = [
+    { concepto = "C06.7", nivel = "N1", variantes = ["R06.19", "R06.20", "R06.21"] },
+    { concepto = "C06.1", nivel = "N2", variantes = ["R06.1", "R06.22", "R06.23"] },
+    { concepto = "C06.3", nivel = "N2", variantes = ["R06.2", "R06.51", "R06.24"] },
+    { concepto = "C06.4", nivel = "N3", variantes = ["R06.3", "R06.25", "R06.26"] },
+]
+
+[[cajas]]
+id = "planos"
+nombre = "La caja de los planos"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+sala = "p06a"
+intercaladas = 2
+ranuras = [
+    { concepto = "C06.5", nivel = "N2", variantes = ["R06.27", "R06.28", "R06.29"] },
+    { concepto = "C06.7", nivel = "N2", variantes = ["R06.7", "R06.30", "R06.31"] },
+    { concepto = "C06.3", nivel = "N3", variantes = ["R06.4", "R06.32", "R06.33"] },
+    { concepto = "C06.6", nivel = "N3", variantes = ["R06.5", "R06.34", "R06.35"] },
+]
+
+# La primera sala: no retira el pestillo.

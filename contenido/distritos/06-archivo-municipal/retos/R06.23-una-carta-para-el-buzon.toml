@@ -1,0 +1,38 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.23"
+tipo = "traza"
+titulo = "Una carta para el buzón"
+nivel = "N2"
+conceptos = ["C06.1", "C05.4"]
+estado = "borrador"
+enunciado = "La carta se lee en la ventanilla y después va al buzón. ¿Cómo están `carta` y `hoja` después de cada línea? «dueño» si tiene la llave, «pase de visita» si solo puede mirar, «movido» si ya la entregó, y «—» si no existe. No hay que usar los demás estados:"
+codigo = '''
+fn leer(hoja: &String) {
+    println!("Leo: {hoja}");
+}
+
+fn main() {
+    let carta = String::from("ven pronto");
+    leer(&carta);
+    let buzon = carta;
+    println!("En el buzón: {buzon}");
+}
+'''
+libro = "4.2"
+explicacion = """
+`hoja` no es dueña en ningún momento: recibe un pase y mira. Cuando se cierra la función desaparece, pero no queda en «liberado»,
+porque no tenía ninguna taquilla que vaciar. Mientras tanto, `carta` conserva su llave. La entrega después, en la línea 8, donde no hay `&`, y desde
+ahí la dueña es `buzon`. Prestar no la cambió; entregar, sí.
+"""
+guion = "G06-una-carta-para-el-buzon"
+pistas = [
+    { herramienta = "estetoscopio", texto = "La carta se da dos veces. ¿En cuál se presta y en cuál se entrega?" },
+    { herramienta = "rayos_x", texto = "En una de estas líneas hay un `&` y en la otra, no. Y en la 3 se cierra la función: ¿quién se va?", lineas = [3, 7, 8], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Tras `let r = &nota;`, `nota` es «dueño» y `r`, «pase de visita». Tras `let b = nota;`, `nota` pasa a «movido»." },
+]
+
+# Sin `buzon`: con tres columnas, en un móvil la última quedaría fuera de la vista.
+[traza]
+columnas = ["carta", "hoja"]
+lineas = [6, 2, 3, 8, 10]
+vocabulario = "propiedad"

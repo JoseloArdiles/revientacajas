@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.31"
+tipo = "opcion_multiple"
+titulo = "La nota de Reme"
+nivel = "N2"
+conceptos = ["C06.7", "C06.2"]
+estado = "borrador"
+enunciado = "Este programa compila y funciona, pero una de las dos funciones pide más permiso del que usa. ¿Qué cambiarías?"
+codigo = '''
+fn firmar(nota: &mut String) {
+    nota.push_str(" (Reme)");
+}
+
+fn es_corta(nota: &mut String) -> bool {
+    nota.len() < 30
+}
+
+fn main() {
+    let mut nota = String::from("a las 9");
+    firmar(&mut nota);
+    let corta = es_corta(&mut nota);
+    println!("{nota}: {corta}");
+}
+'''
+libro = "4.2"
+explicacion = """
+Una función pide lo justo. `firmar` escribe en la nota y necesita el pase de obra. `es_corta` solo la mide: le basta un `&String`, y
+entonces la llamada entrega `&nota`. Con `&mut` también compila, pero quien lee `main` cree que la nota puede salir cambiada de ahí.
+Y además estorba: mientras dura una obra, nadie más puede mirar.
+"""
+guion = "G06-la-nota-de-reme"
+pistas = [
+    { herramienta = "estetoscopio", texto = "De cada función, una pregunta: ¿cambia la nota o solo la mira?" },
+    { herramienta = "rayos_x", texto = "Mira qué hace el cuerpo de cada una y compáralo con el pase que pide su firma.", lineas = [2, 6], paso_guion = 5 },
+    { herramienta = "chuleta", texto = "Con un número: `fn doble(n: &mut u32) -> u32 { *n * 2 }` no cambia `n`. Puede ser `n: &u32`, y se llama con `doble(&luces)`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+a las 9 (Reme): true
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "`firmar`: que pida un `&String`, y llamarla con `&nota`"
+malentendido = "con-visita-se-escribe"
+feedback = "`firmar` hace un `push_str`, y con un pase de visita no se escribe: dejaría de compilar. El suyo es el permiso justo."
+
+[[opcion_multiple.opciones]]
+texto = "`es_corta`: que pida un `String`, y llamarla con `nota`"
+malentendido = "la-funcion-se-lo-queda-siempre"
+feedback = "La función es esa. Pero un `String` pide más todavía: se quedaría la llave, y `main` no podría leer `nota` en la línea 13."
+
+[[opcion_multiple.opciones]]
+texto = "`es_corta`: que pida un `&String`, y llamarla con `&nota`"
+correcta = true
+al_acertar = "Eso es: medir es solo mirar. Y la firma y la llamada cambian juntas."
+
+[[opcion_multiple.opciones]]
+texto = "Nada: con un `&mut String` se puede escribir y también leer"
+malentendido = "pedir-obra-por-si-acaso"
+feedback = "Se puede, y por eso compila. Pero `es_corta` no escribe nada, y así `main` no sabe quién puede cambiarle la nota."
+
+[porque]
+razones = [
+    { texto = "Para mirar no hace falta permiso para cambiar nada", correcta = true },
+    { texto = "Con `&` la función recibe una copia, y no puede estropear la nota", malentendido = "prestar-copia" },
+    { texto = "Con `&mut`, la llave de la nota se queda en la función", malentendido = "prestar-entrega-la-llave" },
+]

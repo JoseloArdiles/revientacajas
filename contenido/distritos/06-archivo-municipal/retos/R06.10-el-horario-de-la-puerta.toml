@@ -1,0 +1,56 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.10"
+tipo = "hueco"
+titulo = "El horario de la puerta"
+nivel = "N1"
+conceptos = ["C06.2"]
+estado = "borrador"
+enunciado = "Hay que alargar el aviso de la puerta con ayuda de `pase`. Elige lo que falta:"
+codigo = '''
+fn main() {
+    let mut aviso = String::from("cerrado");
+    let pase = @@pase@@;
+    pase.push_str(" los lunes");
+    println!("{aviso}");
+}
+'''
+libro = "4.2"
+explicacion = """
+`push_str` cambia el texto, así que `pase` tiene que ser un **pase de obra**: `&mut aviso`. Se puede dar porque `aviso` nació con
+`mut`. Lo que se escribe con el pase queda en la taquilla de `aviso`: no hay otra. En la línea 5 la obra ha terminado, y su dueño
+lee el texto completo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué quiere hacer `pase` con el texto: mirarlo o cambiarlo?" },
+    { herramienta = "rayos_x", texto = "La línea 4 escribe con `pase`, y la 5 todavía necesita `aviso`.", lineas = [4, 5] },
+    { herramienta = "chuleta", texto = "Con un número: tras `let mut luces = 3;` y `let mano = &mut luces;`, la línea `*mano += 1;` deja 4 en `luces`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+cerrado los lunes
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["&aviso", "&mut aviso", "aviso"]
+
+[[hueco.huecos]]
+id = "pase"
+ancho = 10
+aceptadas = [{ texto = "&mut aviso" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&aviso"
+malentendido = "con-visita-se-escribe"
+feedback = "Es un pase, pero de visita: con él se mira, y `push_str` cambia el texto. Para eso hace falta permiso de obra."
+resultado = "no_compila"
+errores = [{ codigo = "E0596", linea = 4 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "aviso"
+malentendido = "asignar-copia-string"
+feedback = "Sin `&` no se presta nada: la llave pasa a `pase`, y `aviso` ya no se podría leer en la línea 5."
+resultado = "no_compila"
+errores = [{ codigo = "E0596", linea = 4 }, { codigo = "E0382", linea = 5 }]

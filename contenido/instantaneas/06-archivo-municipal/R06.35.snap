@@ -1,0 +1,135 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R06.35. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.35-un-plano-fuera-de-su-rollo.toml
+---
+{
+  "reto": "R06.35",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0597",
+          "mensaje": "`rollo` does not live long enough",
+          "linea": 5,
+          "columna": 17,
+          "texto": "error[E0597]: `rollo` does not live long enough\n --> src/main.rs:5:17\n  |\n4 |         let rollo = String::from(\"foso\");\n  |             ----- binding `rollo` declared here\n5 |         plano = &rollo;\n  |                 ^^^^^^ borrowed value does not live long enough\n6 |     }\n  |     - `rollo` dropped here while still borrowed\n7 |     println!(\"Plano del {plano}\");\n  |                          ----- borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "borrowed value does not live long enough",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding `rollo` declared here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`rollo` dropped here while still borrowed",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo guardar=rollo",
+      "compila": true,
+      "salida": "Plano del foso\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo guardar=rollo.clone()",
+      "compila": true,
+      "salida": "Plano del foso\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo guardar=rollo.to_string()",
+      "compila": true,
+      "salida": "Plano del foso\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto guardar=&rollo.clone()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0716",
+          "mensaje": "temporary value dropped while borrowed",
+          "linea": 5,
+          "columna": 18,
+          "texto": "error[E0716]: temporary value dropped while borrowed\n --> src/main.rs:5:18\n  |\n5 |         plano = &rollo.clone();\n  |                  ^^^^^^^^^^^^^- temporary value is freed at the end of this statement\n  |                  |\n  |                  creates a temporary value which is freed while still in use\n6 |     }\n7 |     println!(\"Plano del {plano}\");\n  |                          ----- borrow later used here\n  |\n  = note: consider using a `let` binding to create a longer lived value",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "creates a temporary value which is freed while still in use",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "temporary value is freed at the end of this statement",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "borrow later used here",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "consider using a `let` binding to create a longer lived value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto guardar=&mut rollo",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `rollo` as mutable, as it is not declared as mutable",
+          "linea": 5,
+          "columna": 17,
+          "texto": "error[E0596]: cannot borrow `rollo` as mutable, as it is not declared as mutable\n --> src/main.rs:5:17\n  |\n5 |         plano = &mut rollo;\n  |                 ^^^^^^^^^^ cannot borrow as mutable\n  |\nhelp: consider changing this to be mutable\n  |\n4 |         let mut rollo = String::from(\"foso\");\n  |             +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

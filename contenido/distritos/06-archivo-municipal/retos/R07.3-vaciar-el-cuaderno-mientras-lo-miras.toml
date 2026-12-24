@@ -1,0 +1,74 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.3"
+tipo = "compila"
+titulo = "Vaciar el cuaderno mientras lo miras"
+nivel = "N3"
+conceptos = ["C07.7", "C07.4"]
+estado = "borrador"
+enunciado = "Se recorta la primera palabra de una nota, y la nota se borra. ¿Compila? Si no compila, ¿por qué?"
+codigo = '''
+fn main() {
+    let mut nota = String::from("cámara 9");
+    let primera = &nota[0..7];
+    nota.clear();
+    println!("{primera}");
+}
+'''
+libro = "4.3"
+explicacion = """
+Un [[recorte]] no copia: `primera` es un pase de visita a un tramo de `nota`, y dura hasta la línea 5. En la 4, `clear()` borra
+las letras, y para eso hace falta un pase de obra: artículo E0502. Con el `println!` antes que `clear()`, compilaría e imprimiría
+`cámara`. Son seis letras, pero siete bytes, del 0 al 6: la `á` ocupa dos.
+"""
+guion = "G07-vaciar-con-alguien-mirando"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Un recorte tiene letras suyas o mira las de otro? ¿Qué necesita `clear()` para borrar?" },
+    { herramienta = "rayos_x", texto = "Mira en qué línea se abre el recorte y en cuál se usa por última vez.", lineas = [3, 4, 5], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn main() {
+    let mut lista = vec![3, 6, 9];
+    let dos = &lista[..2];
+    println!("Dos: {dos:?}"); // último uso
+    lista.clear(); // ya no mira nadie
+    println!("Quedan {}", lista.len());
+}
+''', salida = '''
+Dos: [3, 6]
+Quedan 0
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0502", linea = 4 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`primera` se ha quedado con la llave de `nota`"
+malentendido = "prestar-entrega-la-llave"
+feedback = "Un recorte es un pase, y un pase no se lleva la llave: `nota` sigue siendo el dueño. Lo que no puede es borrar mientras alguien mira."
+
+[[compila.motivos]]
+texto = "El recorte corta la `á` por la mitad"
+malentendido = "los-indices-cuentan-letras"
+feedback = "La `á` está en los bytes 1 y 2, y el corte cae en el 7, detrás de la última `a`. Aunque la cortara, el Escribano no lo sabría: eso se ve al ejecutar."
+
+[[compila.motivos]]
+texto = "Se borra la nota antes de acabar de mirarla"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+cámara
+'''
+malentendido = "el-recorte-copia"
+feedback = "Saldría eso si `primera` tuviera su propia copia. Solo tiene una ventanilla sobre las letras de `nota`, que son las que se borran."
+
+[[compila.salidas]]
+salida = '''
+
+'''
+malentendido = "el-recorte-ve-el-cambio"
+feedback = "Buena idea: el recorte mira la nota, y la nota queda vacía. Pero Rust no deja llegar a eso: el programa no compila."

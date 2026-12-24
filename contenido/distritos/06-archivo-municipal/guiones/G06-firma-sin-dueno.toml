@@ -1,0 +1,49 @@
+# Guion G06-firma-sin-dueno (plan maestro 6.9.12): la lámina de R06.5, con su mismo código. No compila, E0106 (C06.6).
+# El Escribano para en la firma. Lo que vendría después enseña por qué: el pase saldría sin nada que mirar.
+id = "G06-firma-sin-dueno"
+titulo = "Una llave a medida"
+escena = "memoria"
+codigo = '''
+fn crear_llave() -> &String {
+    let llave = String::from("llave maestra");
+    &llave
+}
+
+fn main() {
+    let llave = crear_llave();
+    println!("{llave}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0106", linea = 1 }] }
+
+[[paso]]
+linea = 1
+ops = [{ op = "declarar_funcion", nombre = "crear_llave", parametros = [], retorno = "&String" }]
+narracion = "`-> &String` promete un pase. La función no recibe ninguno, así que la firma no dice de quién sería. Artículo E0106. El Escribano para sin leer lo demás."
+
+[[paso]]
+linea = 6
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Si siguiera leyendo, vería por qué no puede salir bien. `main` empezaría aquí."
+
+[[paso]]
+linea = 7
+ops = [{ op = "entrar", funcion = "crear_llave", firma = 1 }]
+narracion = "Llamaría a `crear_llave`, y su bandeja se pondría encima."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "llave", tipo = "String", valor = { texto = "llave maestra" } },
+]
+narracion = "El dueño del texto sería la `llave` de esta función, que dura hasta su `}`."
+
+[[paso]]
+linea = 3
+ops = [{ op = "volver", valor = { pase = { de = "llave", tipo = "visita" } }, a = "llave" }]
+narracion = "Con la función se iría el dueño, y la taquilla se vaciaría. A `main` le llegaría un pase que no lleva a ningún sitio."
+
+[[paso]]
+linea = 8
+ops = [{ op = "usar", variable = "llave" }]
+narracion = "Aquí se leería lo que ya no está. Con `-> String` y `llave`, sin los `&`, `main` recibiría la llave de verdad."

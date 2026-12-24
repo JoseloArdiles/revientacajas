@@ -1,0 +1,29 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G06-la-hoja-de-entradas a 480 de ancho, 140 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×124
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×124
+── Paso 2 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×124
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×124
+   b1             bandeja de main                            (8, 36) 213×56 halo
+── Paso 3 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×124
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×124
+   b1             bandeja de main                            (8, 36) 213×88
+   c5             casillero hoja Vivo                        (18, 62) 193×48 halo
+   t3             taquilla 08 «Reme» (4 casillas)            (259, 36) 76×64 halo
+   l4             llave de la 08                             (175, 72) 28×28 halo
+   k-l4           Llave: (203, 86) → (259, 69)
+── Paso 4 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×124
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×124
+   b1             bandeja de main                            (8, 36) 213×88
+   c5             casillero hoja Vivo                        (18, 62) 193×48 ✕
+   t3             taquilla 08 «Reme» (4 casillas)            (259, 36) 76×64
+   l4             llave de la 08                             (175, 72) 28×28
+   p6             pase Visita                                (141, 72) 28×28 halo
+   k-l4           Llave: (203, 86) → (259, 69)

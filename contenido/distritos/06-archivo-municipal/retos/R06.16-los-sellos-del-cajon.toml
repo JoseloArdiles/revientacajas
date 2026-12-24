@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.16"
+tipo = "predecir_salida"
+titulo = "Los sellos del cajón"
+nivel = "N1"
+conceptos = ["C06.5", "C06.2"]
+estado = "borrador"
+enunciado = "Hay 6 sellos en el cajón y llegan 4 más. `pase` se usa dos veces: primero para leer y después para sumar. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let mut sellos = 6;
+    let pase = &mut sellos;
+    let antes = *pase;
+    *pase += 4;
+    println!("Antes: {antes}");
+    println!("Ahora: {sellos}");
+}
+'''
+libro = "4.2"
+explicacion = """
+`*pase` es el número que hay al final de la flecha: el de `sellos`. En la línea 4 se lee, y como es un número, `antes` se lleva una
+fotocopia del 6. En la 5 se escribe en ese mismo sitio, y `sellos` pasa a valer 10. `antes` no se entera: guarda un número, no un
+pase.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`*pase` lleva hasta un número. ¿De qué variable es ese número?" },
+    { herramienta = "rayos_x", texto = "Las dos líneas siguen la misma flecha. Una lee lo que hay al final y la otra lo cambia.", lineas = [4, 5] },
+    { herramienta = "chuleta", texto = "Si `r` es un pase de obra hasta `n`, que vale 2, `let x = *r;` guarda un 2 en `x`, y `*r += 5;` deja un 7 en `n`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Antes: 6
+Ahora: 10
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+Antes: 6
+Ahora: 6
+'''
+malentendido = "prestar-copia"
+feedback = "Sería así si `pase` tuviera su propio 6. No tiene ninguno: lleva hasta el de `sellos`, y es ahí donde se suman los 4."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Antes: 10
+Ahora: 10
+'''
+malentendido = "asignar-ata-las-variables"
+feedback = "El 10 de `sellos` está bien. Pero `antes` no lleva hasta `sellos`: en la línea 4 se guardó una fotocopia del número, y ya no cambia."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Antes: 6
+Ahora: 4
+'''
+malentendido = "el-compuesto-sustituye"
+feedback = "La suma se hace en `sellos`, eso sí. Pero `+=` añade a lo que ya había: 6 y 4 son 10."
+
+[porque]
+razones = [
+    { texto = "`pase` y `*pase` son el mismo número, escrito de dos maneras", malentendido = "el-pase-es-el-valor" },
+    { texto = "`*pase` llega hasta el número de `sellos`, para leerlo o cambiarlo", correcta = true },
+    { texto = "`pase` guarda una copia del 6 y la devuelve cambiada", malentendido = "prestar-copia" },
+]

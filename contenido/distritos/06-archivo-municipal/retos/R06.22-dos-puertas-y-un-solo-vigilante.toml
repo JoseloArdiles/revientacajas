@@ -1,0 +1,60 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.22"
+tipo = "predecir_salida"
+titulo = "Dos puertas y un solo vigilante"
+nivel = "N2"
+conceptos = ["C06.1", "C01.4"]
+estado = "borrador"
+enunciado = "El vigilante mira una puerta y después la otra. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let norte = String::from("cerrada");
+    let sur = String::from("abierta");
+    let mut ojo = &norte;
+    println!("Miro: {ojo}");
+    ojo = &sur;
+    println!("Miro: {ojo}");
+    println!("Norte: {norte}");
+}
+'''
+libro = "4.2"
+explicacion = """
+`ojo` guarda un pase de visita, y lleva `mut` para poder guardar otro más tarde. En la línea 6 cambia de sitio la flecha: deja de
+llevar a `norte` y lleva a `sur`. Los dos textos se quedan como estaban, cada uno con su dueño. Para cambiar lo que pone en `norte`
+haría falta un pase de obra, `&mut norte`, y en este programa solo se mira.
+"""
+guion = "G06-dos-puertas-y-un-solo-vigilante"
+pistas = [
+    { herramienta = "estetoscopio", texto = "En la línea 6 cambia algo. ¿Es lo que pone en una puerta o es hacia dónde mira `ojo`?" },
+    { herramienta = "rayos_x", texto = "Compara lo que recibe `ojo` en estas dos líneas. ¿A qué puerta lleva cada pase?", lineas = [4, 6], paso_guion = 5 },
+    { herramienta = "chuleta", texto = "Con números: si `a` vale 1 y `b`, 2, tras `let mut r = &a;` y `r = &b;`, con `r` se lee un 2. En `a` sigue habiendo un 1." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Miro: cerrada
+Miro: abierta
+Norte: cerrada
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Miro: cerrada
+Miro: abierta
+Norte: abierta
+'''
+malentendido = "cambiar-el-pase-cambia-lo-prestado"
+feedback = "Las dos primeras están bien. Pero en la línea 6 solo cambia la flecha de `ojo`: la puerta norte no la ha tocado nadie."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Miro: cerrada
+Miro: cerrada
+Norte: cerrada
+'''
+malentendido = "el-pase-guarda-una-foto"
+feedback = "`ojo` no se quedó con lo que vio la primera vez. En la línea 6 guarda otro pase, y la segunda mirada llega hasta `sur`."

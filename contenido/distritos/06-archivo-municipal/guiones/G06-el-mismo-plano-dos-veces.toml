@@ -1,0 +1,69 @@
+# Guion G06-el-mismo-plano-dos-veces: la lámina de R06.33, con su mismo código. No compila, E0502: en una llamada, los dos pases
+# están en uso a la vez (C06.3). Dos visitas sí caben.
+id = "G06-el-mismo-plano-dos-veces"
+titulo = "El mismo plano, dos veces"
+escena = "memoria"
+codigo = '''
+fn comparar(a: &String, b: &String) {
+    println!("¿Iguales? {}", a == b);
+}
+
+fn pegar(a: &mut String, b: &String) {
+    a.push_str(b);
+}
+
+fn main() {
+    let mut plano = String::from("patio ");
+    comparar(&plano, &plano);
+    pegar(&mut plano, &plano);
+    println!("{plano}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0502", linea = 12 }] }
+lineas_sin_paso = [{ linea = 13, motivo = "El Escribano para en la llamada a `pegar`: hasta aquí no se llega." }]
+
+[[paso]]
+linea = 9
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "declarar", variable = "plano", tipo = "String", mutable = true, valor = { texto = "patio " } },
+]
+narracion = "Un solo plano, con una llave: la de `plano`."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "entrar", funcion = "comparar", firma = 1, argumentos = [
+        { parametro = "a", tipo = "&String", valor = { pase = { de = "plano", tipo = "visita" } } },
+        { parametro = "b", tipo = "&String", valor = { pase = { de = "plano", tipo = "visita" } } },
+    ] },
+]
+narracion = "Dos pases de visita hasta el mismo plano. Caben los dos: mirar no estorba a nadie."
+
+[[paso]]
+linea = 2
+ops = [{ op = "usar", variable = "a" }, { op = "usar", variable = "b" }, { op = "volver" }]
+narracion = "`a` y `b` leen la misma taquilla a la vez. Al terminar, los dos pases se van con su bandeja."
+
+[[paso]]
+linea = 12
+ops = [
+    { op = "entrar", funcion = "pegar", firma = 5, argumentos = [
+        { parametro = "a", tipo = "&mut String", valor = { pase = { de = "plano", tipo = "obra" } } },
+        { parametro = "b", tipo = "&String", valor = { pase = { de = "plano", tipo = "visita" } } },
+    ] },
+]
+narracion = "Se da un pase de obra y, antes de que empiece la función, uno de visita. Los dos entrarían juntos. Artículo E0502."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "b" },
+    { op = "modificar", variable = "a", nuevo = { texto = "patio patio " } },
+]
+narracion = "Aquí `b` leería el plano mientras `a` lo alarga."
+hipotesis = "Si se dejara pasar, `b` podría quedarse mirando unas letras que `a` acaba de cambiar de sitio."

@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.1"
+tipo = "predecir_salida"
+titulo = "La ventanilla sobre la cinta"
+nivel = "N1"
+conceptos = ["C07.1"]
+estado = "borrador"
+enunciado = "Los corchetes de la línea 5 se imprimen tal cual. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let joya = String::from("perlas rosas");
+    let trozo = &joya[0..6];
+    let resto = &joya[7..];
+    println!("[{trozo}] [{resto}]");
+}
+'''
+libro = "4.3"
+explicacion = """
+`[0..6]` toma las posiciones de la 0 a la 5: ahí está `perlas`. `[7..]` empieza en la 7 y llega hasta el final. La posición 6 es
+el espacio, y se queda fuera de los dos [[recorte|recortes]]. `joya` sigue entera en su taquilla: nadie ha cortado nada.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En un rango, ¿el segundo número entra o es donde se para?" },
+    { herramienta = "rayos_x", texto = "Pon el dedo en la primera letra y empieza a contar por el 0. ¿Dónde cae el espacio?", lineas = [2, 3, 4] },
+    { herramienta = "chuleta", texto = "Con `let via = \"norte-sur\";`, `&via[0..5]` es `norte` y `&via[6..]` es `sur`. El guion está en la 5 y no sale." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+[perlas] [rosas]
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+[perlas ] [rosas]
+'''
+malentendido = "el-recorte-incluye-el-final"
+feedback = "El 6 es donde se para el recorte, y no entra. En esa posición está el espacio, que por eso no sale en ninguno de los dos."
+
+[[predecir_salida.candidatas]]
+salida = '''
+[perla] [ rosas]
+'''
+malentendido = "posiciones-desde-uno"
+feedback = "Saldría eso si la `p` fuera la posición 1. Es la 0, y la `s` de `perlas` es la 5: entra en el primer recorte."
+
+[[predecir_salida.candidatas]]
+salida = '''
+[perlas] [r]
+'''
+malentendido = "al-rango-le-faltan-numeros"
+feedback = "El primer recorte está bien. En el segundo falta el número de detrás, y eso no quiere decir «solo la 7»: quiere decir «hasta el final»."
+
+[porque]
+razones = [
+    { texto = "El recorte se para antes del segundo número", correcta = true },
+    { texto = "El recorte llega hasta el segundo número, incluido", malentendido = "el-recorte-incluye-el-final" },
+    { texto = "La primera letra de un texto está en la posición 1", malentendido = "posiciones-desde-uno" },
+]

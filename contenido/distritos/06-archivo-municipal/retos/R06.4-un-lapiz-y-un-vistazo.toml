@@ -1,0 +1,84 @@
+#:schema ../../../esquema/reto.schema.json
+# El par de R06.3, con la última línea del plan maestro (2.7.6): solo cambia de sitio el `println!` de `vistazo`.
+id = "R06.4"
+tipo = "compila"
+titulo = "Un lápiz y un vistazo"
+nivel = "N3"
+conceptos = ["C06.3", "C06.4"]
+estado = "borrador"
+enunciado = "Dos pases para el mismo plano: uno mira y el otro dibuja. ¿Compila? Si no compila, ¿por qué?"
+codigo = '''
+fn main() {
+    let mut plano = String::from("sótano");
+    let vistazo = &plano;
+    let lapiz = &mut plano;
+    lapiz.push_str(" con túnel");
+    println!("Miro: {vistazo}");
+    println!("{plano}");
+}
+'''
+libro = "4.2"
+explicacion = """
+`vistazo` se usa en la línea 6, así que su visita va de la 3 a la 6. En la 4, en medio, se pide un pase de obra: artículo E0502.
+Si se pudiera, `vistazo` estaría leyendo un texto que otro cambia a la vez. Se arregla sin quitar nada: basta con subir el
+`println!` de `vistazo` por encima de la línea 4. Así la visita acaba antes de que empiece la obra.
+"""
+guion = "G06-mirar-mientras-otro-escribe"
+pistas = [
+    { herramienta = "estetoscopio", texto = "O muchas visitas, o una sola obra. ¿Hasta qué línea se usa `vistazo`?" },
+    { herramienta = "rayos_x", texto = "Mira la cinta que se abre en la línea 3. ¿Hasta qué línea tiene que llegar?", lineas = [3, 4, 6], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Un caso parecido que compila, porque la visita acaba a tiempo:", codigo = '''
+fn main() {
+    let mut lista = vec![1, 2];
+    let primero = &lista[0];
+    println!("Primero: {primero}"); // último uso
+    lista.push(3); // ya no mira nadie
+    println!("{lista:?}");
+}
+''', salida = '''
+Primero: 1
+[1, 2, 3]
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0502", linea = 4 }]
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "Falta `mut` en `let lapiz`"
+malentendido = "mut-en-la-variable-del-pase"
+feedback = "El permiso para escribir ya está en `&mut plano`. `lapiz` guarda ese pase y no se le da otro."
+
+[[compila.motivos]]
+texto = "En una misma función no pueden estar `&` y `&mut`"
+malentendido = "el-pase-dura-hasta-el-final"
+feedback = "Pueden estar, si uno acaba antes de que empiece el otro. Aquí no acaba: `vistazo` se usa todavía en la línea 6."
+
+[[compila.motivos]]
+texto = "El lápiz entra antes de que acabe la visita de `vistazo`"
+correcto = true
+
+[[compila.motivos]]
+texto = "En la línea 7, la llave de `plano` la tiene `lapiz`"
+malentendido = "prestar-entrega-la-llave"
+feedback = "`lapiz` solo tiene un pase, y su último uso es la línea 5. La 7 está bien: el choque viene de más arriba."
+
+[[compila.salidas]]
+salida = '''
+Miro: sótano con túnel
+sótano con túnel
+'''
+malentendido = "visita-y-obra-conviven"
+feedback = "Eso saldría si se pudiera mirar durante una obra. Rust no lo permite: `vistazo` sigue de visita cuando se pide el `&mut`."
+
+[[compila.salidas]]
+salida = '''
+Miro: sótano
+sótano con túnel
+'''
+malentendido = "el-pase-guarda-una-foto"
+feedback = "`vistazo` no recuerda cómo estaba el plano: lleva hasta él. Por eso Rust no deja que cambie mientras `vistazo` se siga usando."

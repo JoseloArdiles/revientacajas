@@ -1,0 +1,60 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 6
+   Línea 6: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 7
+   Línea 7: `carro` (u32) guarda 7 en la bandeja.
+   bandeja b1 de main
+     c3 mut carro: u32, vivo, valor 7
+── Paso 3 · línea 8
+   Línea 8: `balda` (u32) guarda 20 en la bandeja.
+   bandeja b1 de main
+     c3 mut carro: u32, vivo, valor 7
+     c4 mut balda: u32, vivo, valor 20
+── Paso 4 · línea 9
+   Línea 9: Empieza `pasar`: su bandeja se pone encima del mostrador. `de` recibe un pase de obra sobre `carro`. Su cinta de tiempo empieza aquí. `a` recibe un pase de obra sobre `balda`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c3 mut carro: u32, vivo, valor 7
+     c4 mut balda: u32, vivo, valor 20
+   bandeja b7 de pasar
+     c9 de: &mut u32, vivo, pase p5
+     c10 a: &mut u32, vivo, pase p6
+   pase p5 Obra sobre Casillero { casillero: "c3" }, titular Some("c9"), cinta 9-9
+   pase p6 Obra sobre Casillero { casillero: "c4" }, titular Some("c10"), cinta 9-9
+── Paso 5 · línea 2
+   Línea 2: Se lee `*de`: vale 7. 20 + 7 = 27: cabe en un `u32`. `*a` pasa a valer 27.
+   bandeja b1 de main
+     c3 mut carro: u32, vivo, valor 7
+     c4 mut balda: u32, vivo, valor 27
+   bandeja b7 de pasar
+     c9 de: &mut u32, vivo, pase p5
+     c10 a: &mut u32, vivo, pase p6
+   pase p5 Obra sobre Casillero { casillero: "c3" }, titular Some("c9"), cinta 9-9
+   pase p6 Obra sobre Casillero { casillero: "c4" }, titular Some("c10"), cinta 9-9
+── Paso 6 · línea 3
+   Línea 3: `*de` pasa a valer 0.
+   bandeja b1 de main
+     c3 mut carro: u32, vivo, valor 0
+     c4 mut balda: u32, vivo, valor 27
+   bandeja b7 de pasar
+     c9 de: &mut u32, vivo, pase p5
+     c10 a: &mut u32, vivo, pase p6
+   pase p5 Obra sobre Casillero { casillero: "c3" }, titular Some("c9"), cinta 9-9
+   pase p6 Obra sobre Casillero { casillero: "c4" }, titular Some("c10"), cinta 9-9, caducado
+── Paso 7 · línea 4
+   Línea 4: Termina `pasar`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c3 mut carro: u32, vivo, valor 0
+     c4 mut balda: u32, vivo, valor 27
+── Paso 8 · línea 10
+   Línea 10: Se lee `carro`: vale 0. Se lee `balda`: vale 27.
+   bandeja b1 de main
+     c3 mut carro: u32, vivo, valor 0
+     c4 mut balda: u32, vivo, valor 27
+── Paso 9 · línea 11
+   Línea 11: Termina `main`: su bandeja se retira del mostrador.
+cinta p5 (Some("de"), Obra): líneas 9 a 9
+cinta p6 (Some("a"), Obra): líneas 9 a 9

@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.6"
+tipo = "predecir_salida"
+titulo = "Los montones del medio"
+nivel = "N2"
+conceptos = ["C07.6", "C07.1"]
+estado = "borrador"
+enunciado = "Hay cuatro montones en la mesa, y a `sumar` se le enseñan unos pocos. ¿Qué imprime este programa?"
+codigo = '''
+fn sumar(montones: &[u32]) -> u32 {
+    let mut total = 0;
+    for m in montones {
+        total += m;
+    }
+    total
+}
+
+fn main() {
+    let botines = vec![10, 20, 30, 40];
+    println!("{}", sumar(&botines[1..3]));
+}
+'''
+libro = "4.3"
+explicacion = """
+`&botines[1..3]` es un [[recorte]] de la lista: enmarca las posiciones 1 y 2, donde están el 20 y el 30. `sumar` recibe un
+`&[u32]` y solo ve esos dos números. No sabe que antes hay un 10 y después, un 40. Con el array `[10, 20, 30, 40]` sería igual: un
+recorte vale para los dos, y por eso una función que lee números suele pedir `&[u32]`.
+"""
+guion = "G07-un-tramo-de-la-fila"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué recibe la función: la fila entera o una parte?" },
+    { herramienta = "rayos_x", texto = "Escribe encima de cada número su posición, empezando por el 0. ¿Cuáles entran en el rango?", lineas = [10, 11], paso_guion = 2 },
+    { herramienta = "chuleta", texto = "Con `let pisos = [7, 9, 4];`, el recorte `&pisos[..2]` enmarca el 7 y el 9. Sumados, 16." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+50
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+90
+'''
+malentendido = "el-recorte-incluye-el-final"
+feedback = "Has sumado también el 40, que está en la posición 3. Ahí es donde se para el recorte, y no entra."
+
+[[predecir_salida.conocidas]]
+salida = '''
+30
+'''
+malentendido = "posiciones-desde-uno"
+feedback = "Has sumado el 10 y el 20, contando desde el 1. La posición 1 es la segunda: el 20."
+
+[[predecir_salida.conocidas]]
+salida = '''
+100
+'''
+malentendido = "la-funcion-ve-la-fila-entera"
+feedback = "Esa es la suma de los cuatro. A `sumar` solo le llega el tramo que se enmarca en la línea 11."

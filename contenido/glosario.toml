@@ -436,3 +436,57 @@ metafora = "vaciar la taquilla"
 definicion = "Devolver la memoria de un valor cuando su dueño sale de su ámbito. En Rust pasa solo, en la `}`."
 libro = "4.1"
 distrito = "05-el-puerto"
+
+[[termino]]
+id = "referencia"
+termino = "referencia"
+original = "reference"
+metafora = "un pase"
+definicion = "Una flecha hasta un valor que es de otra variable. Con `&` se mira; con `&mut` también se cambia. No tiene la llave."
+libro = "4.2"
+distrito = "06-archivo-municipal"
+
+[[termino]]
+id = "prestar"
+termino = "prestar"
+original = "borrow"
+metafora = "dar un pase"
+definicion = "Dejar usar un valor, con `&` o `&mut`, sin entregar su propiedad. Dura hasta el último uso del pase."
+libro = "4.2"
+distrito = "06-archivo-municipal"
+
+[[termino]]
+id = "desreferenciar"
+termino = "desreferenciar"
+original = "dereference"
+metafora = "seguir la flecha"
+definicion = "Llegar con `*` a lo que hay al final de una referencia. `*pase += 1` cambia el valor, no el pase."
+libro = "4.2"
+distrito = "06-archivo-municipal"
+
+[[termino]]
+id = "referencia-colgante"
+termino = "referencia colgante"
+original = "dangling reference"
+metafora = "un pase a ninguna parte"
+definicion = "Una referencia a un valor que ya se ha liberado. En Rust no puede existir: no compila."
+libro = "4.2"
+distrito = "06-archivo-municipal"
+
+[[termino]]
+id = "recorte"
+termino = "recorte"
+original = "slice"
+metafora = "una ventanilla sobre un tramo"
+definicion = "Un pase a un trozo de un texto (`&str`) o de una lista (`&[u32]`). No copia nada: solo mira."
+libro = "4.3"
+distrito = "06-archivo-municipal"
+
+[[termino]]
+id = "utf-8"
+termino = "UTF-8"
+original = "UTF-8"
+metafora = "lo que ocupa cada letra en la cinta"
+definicion = "Cómo guarda Rust las letras. Una sin tilde ocupa un byte; la `ñ` y las vocales con tilde, dos; un emoji, cuatro."
+libro = "8.2"
+distrito = "06-archivo-municipal"

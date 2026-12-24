@@ -1,0 +1,88 @@
+# Guion G06-las-dos-ventanillas: una función que pide un pase no se queda la llave (C06.7). Compila. Una pide
+# `&String` y otra, `&mut String`, y las dos trabajan con la única taquilla que hay.
+id = "G06-las-dos-ventanillas"
+titulo = "Una ventanilla para cada pase"
+escena = "memoria"
+codigo = '''
+fn leer(ficha: &String) {
+    println!("Leo: {ficha}");
+}
+
+fn corregir(ficha: &mut String) {
+    ficha.push_str(" bis");
+}
+
+fn main() {
+    let mut nota = String::from("sala 4");
+    leer(&nota);
+    corregir(&mut nota);
+    println!("Queda: {nota}");
+}
+'''
+resultado = { tipo = "compila", salida = "Leo: sala 4\nQueda: sala 4 bis\n" }
+
+[[paso]]
+linea = 9
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`. A las otras dos funciones no las ha llamado nadie todavía."
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "declarar", variable = "nota", tipo = "String", mutable = true, valor = { texto = "sala 4" } },
+]
+narracion = "`nota` tiene la llave de la taquilla 08 y lleva `mut`."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "entrar", funcion = "leer", firma = 1, argumentos = [
+        { parametro = "ficha", tipo = "&String", valor = { pase = { de = "nota", tipo = "visita" } } },
+    ] },
+]
+narracion = "`leer` pide un `&String`, y se le da `&nota`: un pase de visita. La llave no se mueve de la bandeja de `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "ficha" },
+    { op = "imprimir", texto = "Leo: sala 4" },
+]
+narracion = "`ficha` sigue su flecha hasta `nota` y lee la taquilla 08."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cerrar_ambito" }]
+narracion = "`leer` termina y su bandeja se retira. Con ella se va el pase, pero la taquilla sigue llena: ahí no había ninguna llave."
+
+[[paso]]
+linea = 12
+ops = [
+    { op = "entrar", funcion = "corregir", firma = 5, argumentos = [
+        { parametro = "ficha", tipo = "&mut String", valor = { pase = { de = "nota", tipo = "obra" } } },
+    ] },
+]
+narracion = "`corregir` pide un `&mut String`: un pase de obra. Se dice en los dos sitios, en la firma y en la llamada. Así, al leer `main` ya se sabe que `nota` puede cambiar."
+
+[[paso]]
+linea = 6
+ops = [{ op = "modificar", variable = "ficha", nuevo = { texto = "sala 4 bis" } }]
+narracion = "`ficha` escribe a través del pase, en la misma taquilla."
+
+[[paso]]
+linea = 7
+ops = [{ op = "cerrar_ambito" }]
+narracion = "La obra se acaba con la función. No hace falta devolver nada."
+
+[[paso]]
+linea = 13
+ops = [
+    { op = "usar", variable = "nota" },
+    { op = "imprimir", texto = "Queda: sala 4 bis" },
+]
+narracion = "`nota` nunca ha dejado de ser el dueño, y encuentra el cambio hecho."
+
+[[paso]]
+linea = 14
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va `nota`, que tiene la llave, y ahora sí se vacía la taquilla."

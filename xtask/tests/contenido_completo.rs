@@ -2680,7 +2680,7 @@ fn lo_que_cita_un_reto() {
             "R03.41",
             "lineas = [3]",
             "lineas = [3], paso_guion = 40",
-            "no tiene paso 40",
+            "no hay paso 40",
         ),
     ] {
         Mini::completo()

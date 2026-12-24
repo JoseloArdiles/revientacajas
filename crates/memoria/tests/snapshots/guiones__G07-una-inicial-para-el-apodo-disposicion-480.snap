@@ -1,0 +1,26 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G07-una-inicial-para-el-apodo a 480 de ancho, 208 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 76) 213×124
+   zona-consigna  zona «Consigna (montículo)»                (259, 76) 213×124
+   b1             bandeja de main                            (8, 104) 213×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 76) 213×124
+   zona-consigna  zona «Consigna (montículo)»                (259, 76) 213×124
+   b1             bandeja de main                            (8, 104) 213×88
+   c5             casillero apodo Vivo                       (18, 130) 193×48 halo
+   t3             taquilla 08 «Ñata» (4 casillas)            (259, 104) 92×64 halo
+   l4             llave de la 08                             (175, 140) 28×28 halo
+   k-l4           Llave: (203, 154) → (259, 137)
+── Paso 3 · línea 3
+   linterna       tarjeta Linterna «Pánico en la línea 3»    (8, 8) 464×60 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 76) 213×124
+   zona-consigna  zona «Consigna (montículo)»                (259, 76) 213×124
+   b1             bandeja de main                            (8, 104) 213×88
+   c5             casillero apodo Vivo                       (18, 130) 193×48
+   t3             taquilla 08 «Ñata» (4 casillas)            (259, 104) 92×64 linterna
+   l4             llave de la 08                             (175, 140) 28×28
+   k-l4           Llave: (203, 154) → (259, 137)

@@ -1,0 +1,80 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.1"
+tipo = "compila"
+titulo = "El sello del sobre"
+nivel = "N2"
+conceptos = ["C06.1", "C06.2"]
+estado = "borrador"
+enunciado = "Una función pone el sello en un sobre. ¿Compila este programa? Si no compila, ¿por qué?"
+codigo = '''
+fn sellar(sobre: &String) {
+    sobre.push_str(" [sellado]");
+}
+
+fn main() {
+    let mut sobre = String::from("planos");
+    sellar(&sobre);
+    println!("{sobre}");
+}
+'''
+libro = "4.2"
+explicacion = """
+`&String` es un **pase de visita**: con él se mira y nada más. `push_str` cambia el texto, así que necesita un pase de obra:
+artículo E0596. Para arreglarlo hay que tocar dos sitios: la firma, `sobre: &mut String`, y la llamada, `sellar(&mut sobre)`.
+La ficha solo propone el primero. Fíjate también en la nota al margen: avisa de que el `mut` de `main` no sirve de nada, porque
+ahí nadie llega a cambiar el sobre.
+"""
+guion = "G06-el-pase-de-solo-lectura"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué se puede hacer con un `&`? ¿Y con un `&mut`?" },
+    { herramienta = "rayos_x", texto = "Mira qué pase pide la firma y qué hace la función con él.", lineas = [1, 2], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn alargar(lista: &mut Vec<i32>) {
+    lista.push(9);
+}
+
+fn main() {
+    let mut turnos = vec![7, 8];
+    alargar(&mut turnos); // pase de obra
+    println!("{turnos:?}");
+}
+''', salida = '''
+[7, 8, 9]
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0596", linea = 2 }]
+avisos = ["unused_mut"]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Falta devolver el `String` al terminar `sellar`"
+malentendido = "lo-prestado-se-devuelve"
+feedback = "En El Puerto hacía falta, porque la función se quedaba con la llave. Aquí solo recibe un pase, y la llave no sale de `main`."
+
+[[compila.motivos]]
+texto = "`sellar` solo tiene permiso para mirar"
+correcto = true
+
+[[compila.motivos]]
+texto = "Después de llamar a `sellar`, `sobre` ya no es de `main`"
+malentendido = "prestar-entrega-la-llave"
+feedback = "Eso pasaría con `sellar(sobre)`. Con el `&` delante solo se da un pase, y la línea 8 puede leer el sobre sin problema."
+
+[[compila.salidas]]
+salida = '''
+planos [sellado]
+'''
+malentendido = "el-mut-del-dueno-se-contagia"
+feedback = "`sobre` lleva `mut`, es verdad. Pero ese permiso es de `main`: la función recibió un `&`, y con él no se escribe."
+
+[[compila.salidas]]
+salida = '''
+planos
+'''
+malentendido = "prestar-copia"
+feedback = "Saldría eso si `sellar` escribiera en una copia. No hay copia: el pase lleva al sobre de `main`, y con un `&` no se puede tocar."

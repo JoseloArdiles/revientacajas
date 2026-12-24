@@ -1,0 +1,49 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.11"
+tipo = "senalar"
+titulo = "Tres nombres para un expediente"
+nivel = "N1"
+conceptos = ["C06.1", "C05.4"]
+estado = "borrador"
+enunciado = "El mismo expediente se lee con tres nombres más: `reme`, `jefe` y `cajon`. Su llave cambia de dueño una sola vez:"
+codigo = '''
+fn main() {
+    let caso = String::from("caso 12");
+    let reme = &caso;
+    let jefe = &caso;
+    println!("Reme lee: {reme}");
+    println!("El Jefe lee: {jefe}");
+    let cajon = caso;
+    println!("Guardado: {cajon}");
+}
+'''
+libro = "4.2"
+explicacion = """
+En las líneas 3 y 4 se dan dos **pases de visita**. `reme` y `jefe` llegan con ellos hasta el texto, pero la llave no sale de `caso`,
+y puede haber tantos pases como haga falta. En la 7 no hay `&`: `caso` entrega su llave a `cajon`, igual que en El Puerto. Puede
+hacerlo porque ya nadie está mirando: los dos pases se usan por última vez en las líneas 5 y 6.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Prestar y entregar se escriben casi igual. ¿Qué signo los distingue?" },
+    { herramienta = "rayos_x", texto = "Compara lo que hay detrás del `=` en estas tres líneas.", lineas = [3, 4, 7] },
+    { herramienta = "chuleta", texto = "Tras `let a = &nota;`, la llave la tiene `nota`. Tras `let b = nota;`, la tiene `b`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Reme lee: caso 12
+El Jefe lee: caso 12
+Guardado: caso 12
+'''
+
+[senalar]
+pregunta = "Toca la línea en la que la llave cambia de dueño."
+lineas = [7]
+
+[porque]
+razones = [
+    { texto = "`reme` y `jefe` devuelven lo prestado, y entonces la llave queda libre", malentendido = "lo-prestado-se-devuelve" },
+    { texto = "Es la única línea que da el valor sin ponerle un `&` delante", correcta = true },
+    { texto = "Cada `let` se lleva la llave, y se la queda el último", malentendido = "prestar-entrega-la-llave" },
+]

@@ -1,0 +1,48 @@
+# Guion G07-el-rotulo-y-el-recorte: un literal y un recorte tienen el mismo tipo, `&str` (C07.2). Compila. Uno mira la pared
+# y el otro, un tramo de una taquilla.
+id = "G07-el-rotulo-y-el-recorte"
+titulo = "El rótulo y el recorte"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let rotulo: &str = "Sala 4";
+    let cinta = String::from("abierta ya");
+    let recorte: &str = &cinta[..7];
+    println!("{rotulo}: {recorte}");
+}
+'''
+resultado = { tipo = "compila", salida = "Sala 4: abierta\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "rotulo", tipo = "&str", valor = { literal = "Sala 4" } }]
+narracion = "Un literal está pintado en la pared del programa. `rotulo` lo mira, y su tipo es `&str`. No hay ninguna taquilla."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "cinta", tipo = "String", valor = { texto = "abierta ya" } }]
+narracion = "`cinta` es un `String`: sus letras van a la taquilla 08, y ella tiene la llave."
+
+[[paso]]
+linea = 4
+ops = [{ op = "prestar", de = "cinta", a = "recorte", tipo = "visita", tramo = [0, 7] }]
+narracion = "`recorte` mira siete casillas de esa cinta. Su tipo también es `&str`. A un `&str` le da igual dónde estén las letras: solo las mira."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "rotulo" },
+    { op = "usar", variable = "recorte" },
+    { op = "imprimir", texto = "Sala 4: abierta" },
+]
+narracion = "Al imprimir, uno lee la pared y el otro, un tramo de la taquilla."
+
+[[paso]]
+linea = 6
+ops = [{ op = "cerrar_ambito" }]
+narracion = "La taquilla se vacía porque se va `cinta`. El rótulo sigue en su pared: es parte del programa."

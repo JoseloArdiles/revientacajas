@@ -1,0 +1,54 @@
+# Guion G06-mirar-mientras-otro-escribe: la lámina de R06.4, con su mismo código. No compila, E0502: es el programa de
+# R06.3 con una línea cambiada de sitio, y la cinta de la visita llega hasta después de la obra (C06.3, C06.4).
+id = "G06-mirar-mientras-otro-escribe"
+titulo = "Un lápiz y un vistazo"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut plano = String::from("sótano");
+    let vistazo = &plano;
+    let lapiz = &mut plano;
+    lapiz.push_str(" con túnel");
+    println!("Miro: {vistazo}");
+    println!("{plano}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0502", linea = 4 }] }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "plano", tipo = "String", mutable = true, valor = { texto = "sótano" } },
+]
+narracion = "`plano` es dueño de la taquilla 08 y lleva `mut`."
+
+[[paso]]
+linea = 3
+ops = [{ op = "prestar", de = "plano", a = "vistazo", tipo = "visita" }]
+narracion = "`vistazo` recibe un pase de visita. Su cinta empieza aquí. ¿Hasta dónde llega?"
+
+[[paso]]
+linea = 4
+ops = [{ op = "prestar", de = "plano", a = "lapiz", tipo = "obra" }]
+narracion = "`lapiz` pide un pase de obra, pero la visita no ha terminado: `vistazo` se usa más abajo, en la línea 6. Artículo E0502."
+hipotesis = "Si el Escribano lo dejara pasar, `lapiz` cambiaría el texto con `vistazo` todavía pendiente de leerlo."
+
+[[paso]]
+linea = 5
+ops = [{ op = "modificar", variable = "lapiz", nuevo = { texto = "sótano con túnel" } }]
+narracion = "Aquí escribiría `lapiz`, en plena visita de `vistazo`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "usar", variable = "vistazo" }]
+narracion = "Y aquí miraría `vistazo` por última vez. Hasta esta línea llega su cinta. Por eso se cruza con la de `lapiz`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "usar", variable = "plano" }]
+narracion = "Al final, `plano` miraría lo suyo. Con esta línea no hay problema: ya no quedaría ningún pase."

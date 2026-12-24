@@ -467,6 +467,28 @@ texto = "Si a la función le sobra un parámetro, quítalo de la firma y de toda
 coste = "Hay que repasar cada sitio desde el que se la llama."
 
 # ---------------------------------------------------------------------------------------------
+# E0067: `+=` sobre algo que no guarda nada
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0067"
+titulo = "Quieres sumar en algo que no es un casillero"
+articulo = "Artículo E0067: a la izquierda de `+=` no hay dónde guardar."
+libro = "4.2"
+
+[[error.mensajes]]
+patron = 'invalid left-hand side of assignment'
+texto = "Delante de `+=` no hay nada que pueda recibir el resultado."
+
+[[error.etiquetas]]
+patron = 'cannot assign to this expression'
+texto = "Aquí no se puede guardar nada."
+
+[[error.arreglos]]
+texto = "Delante de `+=` va una variable que pueda cambiar o, si tienes un pase de obra, el pase con su `*`."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
 # E0070: guardar algo donde no se puede
 # ---------------------------------------------------------------------------------------------
 
@@ -490,6 +512,48 @@ coste = "Ninguno."
 
 [[error.arreglos]]
 texto = "Si querías comparar, son dos signos: `==`."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0106: se devuelve algo prestado sin decir de quién
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0106"
+titulo = "Prometes un pase y no se sabe hasta dónde lleva"
+articulo = "Artículo E0106: se pide o se devuelve algo prestado, y no consta de dónde sale."
+libro = "4.2"
+guion = "G06-pase-a-ninguna-parte"
+
+[[error.mensajes]]
+patron = 'missing lifetime specifier'
+texto = "Falta decir de dónde sale lo prestado."
+
+[[error.etiquetas]]
+patron = 'expected named lifetime parameter'
+texto = "Esto es un pase, y no consta de quién es lo que enseña."
+
+[[error.ayudas]]
+patron = "this function's return type contains a borrowed value, but there is no value for it to be borrowed from"
+texto = "El taller promete algo prestado, pero no recibe nada que pueda prestar."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = "consider using the `'static` lifetime, but this is uncommon unless you're returning a borrowed value from a `const` or a `static`"
+texto = "Con `'static` se promete algo que dura todo el programa. Lo que nace en un taller no dura tanto."
+valoracion = "trampa"
+
+[[error.ayudas]]
+patron = 'instead, you are more likely to want to return an owned value'
+texto = "Sugerencia: entregue el valor, con su llave, y no un pase."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Si el valor nace en la función, devuélvelo entero: `-> String`, y al final la variable, sin `&`."
+coste = "Ninguno: se entrega la llave y no se copia nada."
+
+[[error.arreglos]]
+texto = "Si ya existía fuera, que la función lo reciba prestado y devuelva un pase hasta él."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
@@ -535,6 +599,14 @@ patron = 'the type `\[[^`]+\]` cannot be indexed by `(?P<t>[^`]+)`'
 texto = "Una posición no se puede pedir con un `{t}`."
 
 [[error.mensajes]]
+patron = 'the type `str` cannot be indexed by `[^`]+`'
+texto = "Un texto no se abre con un solo número."
+
+[[error.mensajes]]
+patron = 'the size for values of type `(?P<t>[^`]+)` cannot be known at compilation time'
+texto = "No se sabe de antemano cuánto ocupa un `{t}`."
+
+[[error.mensajes]]
 patron = "`(?P<t>[^`]+)` doesn't implement `std::fmt::Display`"
 texto = "`{t}` no se puede imprimir así."
 
@@ -569,6 +641,18 @@ texto = "Aquí. No hay `{o}` entre un `{a}` y un `{b}`."
 [[error.etiquetas]]
 patron = 'slice indices are of type `usize` or ranges of `usize`'
 texto = "Las posiciones se piden con un `usize`."
+
+[[error.etiquetas]]
+patron = 'string indices are ranges of `usize`'
+texto = "Aquí iba un tramo, como `0..1`. Se mide en bytes."
+
+[[error.etiquetas]]
+patron = '`SliceIndex<[^`]+>`'
+texto = "Aquí se dice qué vale para abrirlo."
+
+[[error.etiquetas]]
+patron = "doesn't have a size known at compile-time"
+texto = "Esto puede medir cualquier cosa, y la taquilla se prepara con una medida fija."
 
 [[error.etiquetas]]
 patron = '`&?(?P<t>\w+)` implements `(?:Add|Sub|Mul|Div|Rem)(?:<[^`]+>)?`'
@@ -609,11 +693,29 @@ texto = "Lo mismo, con nombres de oficio: ese tipo no vale como posición."
 
 [[error.ayudas]]
 patron = '`usize` implements trait `SliceIndex<[^`]+>`'
-texto = "El tipo que sí vale es `usize`."
+texto = "Una fila de valores se abre con un `usize`. Un texto, con ningún número suelto."
+
+[[error.ayudas]]
+patron = '(?s)you can use `\.chars\(\)\.nth\(\)` or `\.bytes\(\)\.nth\(\)`.*'
+texto = "Hay dos maneras de pedirlo sin dudas: `.chars()` cuenta letras y `.bytes()`, bytes. Las aprenderá más adelante."
+valoracion = "a_veces"
 
 [[error.ayudas]]
 patron = 'required for `[^`]+` to implement `Index<[^`]+>`'
 texto = "Lo pide la forma de abrir un casillero por su posición."
+
+[[error.ayudas]]
+patron = 'the trait `Sized` is not implemented for `(?P<t>[^`]+)`'
+texto = "Lo mismo, con nombres de oficio: un `{t}` no tiene una medida fija."
+
+[[error.ayudas]]
+patron = 'function arguments must have a statically known size, borrowed types always have a known size'
+texto = "Sugerencia: ponga un `&` delante del tipo. Un pase siempre mide lo mismo."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'all function arguments must have a statically known size'
+texto = "De todo lo que recibe un taller hay que saber cuánto ocupa."
 
 [[error.ayudas]]
 patron = 'the trait `(?:std::fmt::)?Display` is not implemented for `(?P<t>[^`]+)`'
@@ -638,16 +740,16 @@ patron = 'required for `(?:\{integer\}|[iu](?:8|16|32|64|128|size))` to implemen
 texto = "Lo pide el `for`, que necesita algo que recorrer."
 
 [[error.arreglos]]
-texto = "Escribe los dos números del mismo tipo: `10.0 + 2.5`."
-coste = "Ninguno."
-
-[[error.arreglos]]
-texto = "Convierte uno de los dos a la vista: `lingotes as f64 * precio`."
-coste = "De decimal a entero se cortan los decimales; al revés, ninguno."
+texto = "Escribe los dos números del mismo tipo, `10.0 + 2.5`, o convierte uno a la vista: `lingotes as f64 * precio`."
+coste = "Al convertir de decimal a entero se cortan los decimales; al revés, ninguno."
 
 [[error.arreglos]]
 texto = "Si lo que no se puede imprimir es `()`, falta el valor: mira si la función o el bloque acaba en un `;` de más."
 coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si querías un trozo de un texto, pide un tramo: `&clave[0..1]`. Cuenta bytes: la `ñ` y las vocales con tilde ocupan dos."
+coste = "Ninguno: un recorte no copia nada."
 
 # ---------------------------------------------------------------------------------------------
 # E0284: falta el tipo y no hay de dónde deducirlo
@@ -782,6 +884,10 @@ texto = "El molde lo fijó esta primera rama."
 patron = '`if` and `else` have incompatible types'
 texto = "De este `if` tiene que salir un solo tipo, venga de donde venga."
 
+[[error.etiquetas]]
+patron = 'types differ in mutability'
+texto = "Los dos son pases, pero uno es de visita y el otro, de obra."
+
 [[error.ayudas]]
 patron = 'remove this semicolon to return this value'
 texto = "Sugerencia: quite este `;` y el taller entregará el valor."
@@ -810,6 +916,11 @@ valoracion = "a_veces"
 [[error.ayudas]]
 patron = 'consider borrowing here'
 texto = "Sugerencia: preste el valor con `&` en lugar de entregarlo."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider mutably borrowing here'
+texto = "Sugerencia: preste el valor con `&mut` en lugar de entregarlo."
 valoracion = "util"
 
 [[error.ayudas]]
@@ -871,6 +982,23 @@ patron = "you can convert an? `(?P<a>[^`]+)` to an? `(?P<b>[^`]+)` and panic if 
 texto = "Sugerencia: convertir el `{a}` en `{b}` y detener el programa si no cabe. Suele bastar con que los dos sean del mismo tipo."
 valoracion = "trampa"
 
+[[error.ayudas]]
+patron = 'consider removing the borrow'
+texto = "Sugerencia: quite el `&` y entregue el valor. Compila, pero su dueño se queda sin la llave."
+valoracion = "a_veces"
+
+[[error.ayudas]]
+patron = '\s*expected tuple `(?P<e>[^`]+)`\s+found unit type `\(\)`'
+texto = "Se pide una tupla, `{e}`, y lo que llega es la caja vacía, `()`."
+
+[[error.ayudas]]
+patron = 'expected mutable reference `(?P<e>[^`]+)`\s+found reference `(?P<h>[^`]+)`'
+texto = "Se pide un pase de obra, `{e}`, y lo que llega es un pase de visita, `{h}`."
+
+[[error.ayudas]]
+patron = 'expected reference `(?P<e>[^`]+)`\s+found reference `[^`]+`'
+texto = "Se pide `{e}`, y este pase lleva hasta un valor de otro tipo."
+
 [[error.arreglos]]
 texto = "Cambia el valor o la anotación para que los dos sean del mismo tipo."
 coste = "Ninguno."
@@ -924,6 +1052,34 @@ coste = "Ninguno."
 
 [[error.arreglos]]
 texto = "Si no necesitas ningún valor, quita el `let` y deja el `if` solo."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0368: `+=` sobre un pase, sin seguir su flecha
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0368"
+titulo = "Haces la cuenta con el pase, y no con el número"
+articulo = "Artículo E0368: `+=` y los de su familia no valen para este tipo."
+libro = "4.2"
+guion = "G06-seguir-la-flecha"
+
+[[error.mensajes]]
+patron = 'binary assignment operation `(?P<o>[^`]+)` cannot be applied to type `&[^`]+`'
+texto = "No se puede hacer `{o}` con un pase: es una flecha, no un número."
+
+[[error.etiquetas]]
+patron = 'cannot use `(?P<o>[^`]+)` on type `&[^`]+`'
+texto = "Lo que hay delante de `{o}` es un pase."
+
+[[error.ayudas]]
+patron = '`(?P<o>[^`]+)` can be used on `[^`]+` if you dereference the left-hand side'
+texto = "Sugerencia: ponga `*` delante del pase. Así `{o}` llega al número."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Pon `*` delante del pase: `*pase += 1` cambia el número que hay al final de la flecha."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
@@ -1227,6 +1383,111 @@ texto = "Si ya lo tiene, compara las dos etiquetas letra a letra."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
+# E0499: dos pases de obra a la vez
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0499"
+titulo = "Pides un pase de obra antes de acabar con otro"
+articulo = "Artículo E0499: se piden dos `&mut` del mismo valor a la vez."
+libro = "4.2"
+guion = "G06-dos-pases-de-obra"
+
+[[error.mensajes]]
+patron = 'cannot borrow `(?P<v>[^`]+)` as mutable more than once at a time'
+texto = "`{v}` no admite dos pases de obra a la vez."
+
+[[error.etiquetas]]
+patron = 'first mutable borrow occurs here'
+texto = "Aquí se pide el primer pase de obra."
+
+[[error.etiquetas]]
+patron = 'second mutable borrow occurs here'
+texto = "Aquí se pide el segundo, y el primero no ha terminado."
+
+[[error.etiquetas]]
+patron = 'first borrow later used here'
+texto = "Aquí se vuelve a usar el primero: la obra sigue en marcha."
+
+[[error.arreglos]]
+texto = "Acaba con el primer pase antes de pedir el segundo: a menudo basta con cambiar una línea de sitio."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si los dos escriben en lo mismo, usa un solo pase para todo."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0502: una visita y una obra a la vez
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0502"
+titulo = "Miras y cambias lo mismo a la vez"
+articulo = "Artículo E0502: coinciden un `&` y un `&mut` del mismo valor."
+libro = "4.2"
+guion = "G06-mirar-mientras-otro-escribe"
+
+[[error.mensajes]]
+patron = 'cannot borrow `(?P<v>[^`]+)` as mutable because it is also borrowed as immutable'
+texto = "No se puede cambiar `{v}`: todavía lo está mirando alguien."
+
+[[error.mensajes]]
+patron = 'cannot borrow `(?P<v>[^`]+)` as immutable because it is also borrowed as mutable'
+texto = "No se puede mirar `{v}`: todavía hay una obra en marcha."
+
+[[error.etiquetas]]
+patron = 'immutable borrow occurs here'
+texto = "Aquí se pide el pase de visita."
+
+[[error.etiquetas]]
+patron = 'mutable borrow occurs here'
+texto = "Aquí se pide el pase de obra."
+
+[[error.etiquetas]]
+patron = 'immutable borrow later used here'
+texto = "Aquí se vuelve a usar el de visita: sigue mirando."
+
+[[error.etiquetas]]
+patron = 'mutable borrow later used here'
+texto = "Aquí se vuelve a usar el de obra: sigue en marcha."
+
+[[error.etiquetas]]
+patron = 'mutable borrow later used by call'
+texto = "Esta función usa los dos pases a la vez."
+
+[[error.arreglos]]
+texto = "Acaba con un pase antes de pedir el otro: a menudo basta con cambiar una línea de sitio."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si necesitas guardar cómo estaba antes, pide una taquilla gemela: `.clone()`."
+coste = "Una taquilla nueva con una copia de las letras."
+
+# ---------------------------------------------------------------------------------------------
+# E0515: una función devuelve un pase a algo suyo
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0515"
+titulo = "Devuelves un pase a algo que se va con la función"
+articulo = "Artículo E0515: el pase que se devuelve lleva a un valor de la propia función."
+libro = "4.2"
+guion = "G06-dos-firmas-iguales"
+
+[[error.mensajes]]
+patron = 'cannot return reference to local variable `(?P<v>[^`]+)`'
+texto = "No se puede devolver un pase a `{v}`: se va al terminar la función."
+
+[[error.etiquetas]]
+patron = 'returns a reference to data owned by the current function'
+texto = "Este pase lleva a algo de la propia función."
+
+[[error.arreglos]]
+texto = "Devuelve el valor entero: `-> String` en la firma, y al final la variable, sin `&`."
+coste = "Ninguno: se entrega la llave y no se copia nada."
+
+# ---------------------------------------------------------------------------------------------
 # E0571: un `break` con valor donde no puede haberlo
 # ---------------------------------------------------------------------------------------------
 
@@ -1262,35 +1523,92 @@ texto = "Si el bucle tiene que entregar algo, cámbialo por un `loop`, o guárda
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
-# E0596: cambiar el contenido de lo que no es `mut`
+# E0596: cambiar algo sin permiso: su dueño no es `mut`, o solo se tiene un `&`
 # ---------------------------------------------------------------------------------------------
 
 [[error]]
 codigo = "E0596"
-titulo = "Cambias lo que guarda una variable que no es `mut`"
-articulo = "Artículo E0596: se quiere cambiar el contenido de algo que no es `mut`."
+titulo = "Cambias algo sin tener permiso para cambiarlo"
+articulo = "Artículo E0596: se quiere cambiar algo sin permiso. Falta un `mut`."
 libro = "4.2"
+guion = "G06-pase-de-obra"
 
 [[error.mensajes]]
 patron = 'cannot borrow `(?P<v>[^`]+)` as mutable, as it is not declared as mutable'
 texto = "No se puede cambiar lo que guarda `{v}`: no es `mut`."
 
+[[error.mensajes]]
+patron = 'cannot borrow `\*(?P<v>[^`]+)` as mutable, as it is behind a `&` reference'
+texto = "No se puede cambiar lo que hay detrás de `{v}`: es un pase de visita."
+
 [[error.etiquetas]]
 patron = 'cannot borrow as mutable'
 texto = "Aquí se quiere cambiar."
+
+[[error.etiquetas]]
+patron = '`(?P<v>[^`]+)` is a `&` reference, so it cannot be borrowed as mutable'
+texto = "Aquí se quiere cambiar, y `{v}` es un `&`: solo deja mirar."
 
 [[error.ayudas]]
 patron = 'consider changing this to be mutable'
 texto = "Sugerencia: ponga `mut` donde se crea la variable."
 valoracion = "util"
 
+[[error.ayudas]]
+patron = 'consider changing this to be a mutable reference'
+texto = "Sugerencia: pida aquí un pase de obra, `&mut`. Si es un parámetro, la llamada también cambia."
+valoracion = "util"
+
 [[error.arreglos]]
-texto = "Si tiene que cambiar, declárala con `let mut`."
+texto = "Si la variable tiene que cambiar, declárala con `let mut`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si solo tienes un `&`, pide un `&mut` en la firma y entrégalo en la llamada."
 coste = "Ninguno."
 
 [[error.arreglos]]
 texto = "Si no tiene que cambiar, mira el nombre: quizá querías escribir en otra variable."
 coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0597: el dueño se va, y su pase se usa después
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0597"
+titulo = "Usas un pase cuando su dueño ya se ha ido"
+articulo = "Artículo E0597: lo prestado se va antes de que acabe el préstamo."
+libro = "4.2"
+guion = "G06-un-plano-fuera-de-su-rollo"
+
+[[error.mensajes]]
+patron = '`(?P<v>[^`]+)` does not live long enough'
+texto = "`{v}` se va demasiado pronto: su pase se usa después."
+
+[[error.etiquetas]]
+patron = 'binding `(?P<v>[^`]+)` declared here'
+texto = "Aquí nace `{v}`."
+
+[[error.etiquetas]]
+patron = 'borrowed value does not live long enough'
+texto = "Aquí se presta, y lo prestado no dura lo que dura el pase."
+
+[[error.etiquetas]]
+patron = '`(?P<v>[^`]+)` dropped here while still borrowed'
+texto = "Aquí se va `{v}`, y el préstamo no ha acabado."
+
+[[error.etiquetas]]
+patron = 'borrow later used here'
+texto = "Aquí se vuelve a usar el pase."
+
+[[error.arreglos]]
+texto = "Entrega la llave en vez de un pase: guarda el valor, sin `&`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Declara al dueño fuera del bloque, antes que su pase."
+coste = "Ninguno: la taquilla se vacía más tarde."
 
 # ---------------------------------------------------------------------------------------------
 # E0599: un método que no existe
@@ -1317,6 +1635,11 @@ texto = "Aquí se pide. En un array no está."
 [[error.etiquetas]]
 patron = 'method not found in `(?P<t>[^`]+)`'
 texto = "Aquí se pide. En `{t}` no está."
+
+[[error.ayudas]]
+patron = 'there is a method `(?P<m>[^`]+)` with a similar name, but with different arguments'
+texto = "Sugerencia: hay un método con un nombre parecido, `{m}`, pero sirve para otra cosa."
+valoracion = "trampa"
 
 [[error.arreglos]]
 texto = "Revisa el nombre: en la documentación del tipo están todos sus métodos."
@@ -1538,6 +1861,45 @@ texto = "Rodea el rango con paréntesis: `(1..=5).rev()`."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
+# E0716: un pase a un valor que no tiene dueño
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0716"
+titulo = "Prestas algo que no ha guardado nadie"
+articulo = "Artículo E0716: se presta un valor sin dueño, que se va al acabar la línea."
+libro = "4.2"
+
+[[error.mensajes]]
+patron = 'temporary value dropped while borrowed'
+texto = "Lo prestado se ha ido, y el préstamo no ha acabado."
+
+[[error.etiquetas]]
+patron = 'creates a temporary value which is freed while still in use'
+texto = "Este valor se acaba de crear y nadie lo ha guardado."
+
+[[error.etiquetas]]
+patron = 'temporary value is freed at the end of this statement'
+texto = "Aquí acaba la línea, y el valor se va."
+
+[[error.etiquetas]]
+patron = 'borrow later used here'
+texto = "Aquí se vuelve a usar el pase."
+
+[[error.ayudas]]
+patron = 'consider using a `let` binding to create a longer lived value'
+texto = "Sugerencia: guárdelo antes en una variable, con `let`."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Quédate con el valor: guárdalo sin `&`."
+coste = "Ninguno: la taquilla ya estaba encargada."
+
+[[error.arreglos]]
+texto = "Guárdalo primero en una variable que dure lo suficiente, y presta esa."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
 # E0765: un texto que no se cierra
 # ---------------------------------------------------------------------------------------------
 
@@ -1666,4 +2028,27 @@ coste = "Ninguno."
 
 [[error.arreglos]]
 texto = "Si sobra, quita su línea."
+coste = "Ninguno."
+
+[[error]]
+codigo = "unused_mut"
+titulo = "Un `mut` que no hace falta"
+articulo = "Norma `unused_mut`: pedir permiso para cambiar algo y no cambiarlo nunca."
+libro = "3.1"
+
+[[error.mensajes]]
+patron = 'variable does not need to be mutable'
+texto = "Esta variable lleva `mut` y nadie la cambia."
+
+[[error.ayudas]]
+patron = 'remove this `mut`'
+texto = "Sugerencia: quite este `mut`."
+valoracion = "a_veces"
+
+[[error.arreglos]]
+texto = "Si querías cambiarla, busca dónde se ha quedado el cambio sin hacer: quizá hay un `&` donde iba un `&mut`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si no tiene que cambiar, quita el `mut`."
 coste = "Ninguno."

@@ -1,0 +1,150 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R06.32. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.32-un-pedido-a-medio-escribir.toml
+---
+{
+  "reto": "R06.32",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Ahora: mapas y lupas\nAl final: mapas y lupas, para hoy\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada quien=*pluma",
+      "compila": true,
+      "salida": "Ahora: mapas y lupas\nAl final: mapas y lupas, para hoy\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada quien=&pluma",
+      "compila": true,
+      "salida": "Ahora: mapas y lupas\nAl final: mapas y lupas, para hoy\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada quien=pluma.clone()",
+      "compila": true,
+      "salida": "Ahora: mapas y lupas\nAl final: mapas y lupas, para hoy\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada quien=pluma.to_string()",
+      "compila": true,
+      "salida": "Ahora: mapas y lupas\nAl final: mapas y lupas, para hoy\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta quien=hoja",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `hoja` as immutable because it is also borrowed as mutable",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0502]: cannot borrow `hoja` as immutable because it is also borrowed as mutable\n --> src/main.rs:5:27\n  |\n3 |     let pluma = &mut hoja;\n  |                 --------- mutable borrow occurs here\n4 |     pluma.push_str(\" y lupas\");\n5 |     println!(\"Ahora: {}\", hoja);\n  |                           ^^^^ immutable borrow occurs here\n6 |     pluma.push_str(\", para hoy\");\n  |     ----- mutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "immutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "mutable borrow later used here",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta quien=&hoja",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `hoja` as immutable because it is also borrowed as mutable",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0502]: cannot borrow `hoja` as immutable because it is also borrowed as mutable\n --> src/main.rs:5:27\n  |\n3 |     let pluma = &mut hoja;\n  |                 --------- mutable borrow occurs here\n4 |     pluma.push_str(\" y lupas\");\n5 |     println!(\"Ahora: {}\", &hoja);\n  |                           ^^^^^ immutable borrow occurs here\n6 |     pluma.push_str(\", para hoy\");\n  |     ----- mutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "immutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "mutable borrow later used here",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta quien=hoja.clone()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `hoja` as immutable because it is also borrowed as mutable",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0502]: cannot borrow `hoja` as immutable because it is also borrowed as mutable\n --> src/main.rs:5:27\n  |\n3 |     let pluma = &mut hoja;\n  |                 --------- mutable borrow occurs here\n4 |     pluma.push_str(\" y lupas\");\n5 |     println!(\"Ahora: {}\", hoja.clone());\n  |                           ^^^^ immutable borrow occurs here\n6 |     pluma.push_str(\", para hoy\");\n  |     ----- mutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "immutable borrow occurs here",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "mutable borrow later used here",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

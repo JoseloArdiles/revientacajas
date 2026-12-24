@@ -1,0 +1,60 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.24"
+tipo = "opcion_multiple"
+titulo = "El Palanca llega con una taza"
+nivel = "N2"
+conceptos = ["C06.3", "C06.4"]
+estado = "borrador"
+enunciado = "Reme, el Jefe y el Palanca piden cada uno un pase para la misma mesa, y el programa no compila. ¿Qué dos pases chocan?"
+codigo = '''
+fn main() {
+    let mut mesa = String::from("plano 3");
+    let reme = &mesa;
+    println!("Reme ve: {reme}");
+    let jefe = &mesa;
+    let palanca = &mut mesa;
+    palanca.push_str(" y una taza");
+    println!("El Jefe ve: {jefe}");
+}
+'''
+libro = "4.2"
+explicacion = """
+El pase de `palanca` es de obra, y se pide en la línea 6. ¿Queda alguien mirando? `reme` no: miró por última vez en la 4. `jefe` sí,
+porque todavía se usa en la 8. Una visita y una obra a la vez: artículo E0502. Los pases de `reme` y de `jefe` nunca se estorban,
+porque los dos son de visita. Bastaría con que el Jefe mirara antes de la línea 6.
+"""
+guion = "G06-el-palanca-llega-con-una-taza"
+pistas = [
+    { herramienta = "estetoscopio", texto = "O muchas visitas, o una sola obra. ¿De qué clase es cada uno de los tres pases?" },
+    { herramienta = "rayos_x", texto = "Busca en qué línea se usa cada pase por última vez. ¿Cuál no ha terminado al llegar a la 6?", lineas = [4, 6, 8], paso_guion = 5 },
+    { herramienta = "chuleta", texto = "Si `a` y `b` son `&caja` y `c` es `&mut caja`, `a` y `b` pueden coincidir. `c` tiene que esperar a que las dos acaben." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0502", linea = 6 }]
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "El de `reme` y el de `jefe`"
+malentendido = "dos-visitas-se-estorban"
+feedback = "Los dos son para mirar la misma mesa, pero mirar no estropea lo que ven los demás. Puede haber muchas visitas a la vez."
+
+[[opcion_multiple.opciones]]
+texto = "El de `reme` y el de `palanca`"
+malentendido = "el-pase-dura-hasta-el-final"
+feedback = "Uno es de visita y el otro, de obra: si coincidieran, chocarían. Pero `reme` mira por última vez en la línea 4, y la obra se pide en la 6."
+
+[[opcion_multiple.opciones]]
+texto = "El de `jefe` y el de `palanca`"
+correcta = true
+al_acertar = "Eso es: al Jefe le queda una mirada, y la obra se pide antes."
+
+[porque]
+razones = [
+    { texto = "El pase del Palanca anula el del Jefe, que se queda sin mesa", malentendido = "segundo-pase-pisa" },
+    { texto = "El Jefe todavía tiene que mirar cuando se pide la obra", correcta = true },
+    { texto = "Son los dos últimos, y nunca puede haber dos pases a la vez", malentendido = "dos-visitas-se-estorban" },
+]

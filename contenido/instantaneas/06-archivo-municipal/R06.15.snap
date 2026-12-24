@@ -1,0 +1,151 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R06.15. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.15-una-consulta-mas.toml
+---
+{
+  "reto": "R06.15",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Consultas: 9\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta donde=pase",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0368",
+          "mensaje": "binary assignment operation `+=` cannot be applied to type `&mut {integer}`",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0368]: binary assignment operation `+=` cannot be applied to type `&mut {integer}`\n --> src/main.rs:4:5\n  |\n4 |     pase += 1;\n  |     ----^^^^^\n  |     |\n  |     cannot use `+=` on type `&mut {integer}`\n  |\nhelp: `+=` can be used on `{integer}` if you dereference the left-hand side\n  |\n4 |     *pase += 1;\n  |     +",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "cannot use `+=` on type `&mut {integer}`",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "`+=` can be used on `{integer}` if you dereference the left-hand side"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta donde=&pase",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0368",
+          "mensaje": "binary assignment operation `+=` cannot be applied to type `&&mut {integer}`",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0368]: binary assignment operation `+=` cannot be applied to type `&&mut {integer}`\n --> src/main.rs:4:5\n  |\n4 |     &pase += 1;\n  |     -----^^^^^\n  |     |\n  |     cannot use `+=` on type `&&mut {integer}`",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "cannot use `+=` on type `&&mut {integer}`",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0067",
+          "mensaje": "invalid left-hand side of assignment",
+          "linea": 4,
+          "columna": 11,
+          "texto": "error[E0067]: invalid left-hand side of assignment\n --> src/main.rs:4:11\n  |\n4 |     &pase += 1;\n  |     ----- ^^\n  |     |\n  |     cannot assign to this expression",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "cannot assign to this expression",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas donde=pase",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0368",
+          "mensaje": "binary assignment operation `+=` cannot be applied to type `&mut {integer}`",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0368]: binary assignment operation `+=` cannot be applied to type `&mut {integer}`\n --> src/main.rs:4:5\n  |\n4 |     pase += 1;\n  |     ----^^^^^\n  |     |\n  |     cannot use `+=` on type `&mut {integer}`\n  |\nhelp: `+=` can be used on `{integer}` if you dereference the left-hand side\n  |\n4 |     *pase += 1;\n  |     +",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "cannot use `+=` on type `&mut {integer}`",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "`+=` can be used on `{integer}` if you dereference the left-hand side"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas donde=*pase",
+      "compila": true,
+      "salida": "Consultas: 9\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas donde=&pase",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0368",
+          "mensaje": "binary assignment operation `+=` cannot be applied to type `&&mut {integer}`",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0368]: binary assignment operation `+=` cannot be applied to type `&&mut {integer}`\n --> src/main.rs:4:5\n  |\n4 |     &pase += 1;\n  |     -----^^^^^\n  |     |\n  |     cannot use `+=` on type `&&mut {integer}`",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "cannot use `+=` on type `&&mut {integer}`",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0067",
+          "mensaje": "invalid left-hand side of assignment",
+          "linea": 4,
+          "columna": 11,
+          "texto": "error[E0067]: invalid left-hand side of assignment\n --> src/main.rs:4:11\n  |\n4 |     &pase += 1;\n  |     ----- ^^\n  |     |\n  |     cannot assign to this expression",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "cannot assign to this expression",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

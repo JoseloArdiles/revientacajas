@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.32"
+tipo = "hueco"
+titulo = "Un pedido a medio escribir"
+nivel = "N3"
+conceptos = ["C06.3", "C06.4"]
+estado = "borrador"
+enunciado = "En la ventanilla están rellenando la hoja de un pedido. Escribe qué hay que leer en la línea 5 para que imprima `Ahora: mapas y lupas`, sin tocar lo demás:"
+codigo = '''
+fn main() {
+    let mut hoja = String::from("mapas");
+    let pluma = &mut hoja;
+    pluma.push_str(" y lupas");
+    println!("Ahora: {}", @@quien@@);
+    pluma.push_str(", para hoy");
+    println!("Al final: {hoja}");
+}
+'''
+libro = "4.2"
+explicacion = """
+`pluma` vuelve a escribir en la línea 6, así que en la 5 la obra sigue en marcha. Mientras dura, nadie más puede mirar la hoja: ni
+una visita, ni un `.clone()`, ni su propio dueño. Con `hoja` en la línea 5 saldría el artículo E0502. Pero quien tiene el pase de
+obra puede leer lo que está escribiendo. En la 7 la obra ya ha acabado, y ahí `hoja` se lee sin problema.
+"""
+guion = "G06-un-pedido-a-medio-escribir"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Al llegar a la línea 5, ¿ha terminado la obra? Y si no ha terminado, ¿quién puede mirar?" },
+    { herramienta = "rayos_x", texto = "El pase que se da en la línea 3 se usa por última vez en la 6. La 5 cae en medio.", lineas = [3, 5, 6] },
+    { herramienta = "chuleta", texto = "Con un número: si `mano` es un `&mut` a `luces` y se usa más abajo, `println!(\"{mano}\")` compila y `println!(\"{luces}\")`, no." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Ahora: mapas y lupas
+Al final: mapas y lupas, para hoy
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "quien"
+ancho = 10
+aceptadas = [
+    { texto = "pluma" },
+    { texto = "*pluma", nota = "Vale: el `*` sigue la flecha hasta el texto. Con `println!` no hace falta, porque la sigue solo." },
+    { texto = "&pluma", nota = "Vale, aunque sobra el `&`: es un pase hasta otro pase, y `println!` sigue las dos flechas." },
+    { texto = "pluma.clone()", nota = "Funciona, porque `pluma` puede mirar. Pero encarga una taquilla nueva solo para imprimirla." },
+    { texto = "pluma.to_string()", nota = "Funciona, porque `pluma` puede mirar. Pero encarga una taquilla nueva solo para imprimirla." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "hoja"
+malentendido = "la-obra-no-cierra-al-dueno"
+feedback = "El texto es suyo, sí. Pero `pluma` todavía va a escribir en la línea 6, y durante una obra la puerta está cerrada también para el dueño."
+resultado = "no_compila"
+errores = [{ codigo = "E0502", linea = 5 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&hoja"
+malentendido = "visita-y-obra-conviven"
+feedback = "Es un pase de visita, y la obra de `pluma` no ha terminado: escribe otra vez en la línea 6. Las dos cosas a la vez no caben."
+resultado = "no_compila"
+errores = [{ codigo = "E0502", linea = 5 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "hoja.clone()"
+malentendido = "la-obra-no-cierra-al-dueno"
+feedback = "Para copiar un texto hay que leerlo, y `hoja` no puede leer hasta que `pluma` acabe, en la línea 6. Clonar no se salta la regla."
+resultado = "no_compila"
+errores = [{ codigo = "E0502", linea = 5 }]

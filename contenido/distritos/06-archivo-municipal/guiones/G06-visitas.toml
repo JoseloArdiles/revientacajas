@@ -1,0 +1,76 @@
+# Guion G06-visitas (plan maestro 6.9.12): dos pases de visita a la vez y, cuando terminan, una obra (C06.1, C06.3).
+# Compila. El texto es más corto que el del plan para que el código quepa entero al lado de la lámina.
+id = "G06-visitas"
+titulo = "Muchas visitas a la vez"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut plano = String::from("patio");
+    let vistazo_a = &plano;
+    let vistazo_b = &plano;
+    println!("{vistazo_a} y {vistazo_b}");
+    plano.push_str(", torre");
+    println!("{plano}");
+}
+'''
+resultado = { tipo = "compila", salida = "patio y patio\npatio, torre\n" }
+sonda = '''
+fn main() {
+    let mut plano = String::from("patio");
+    println!("{} {}", plano.len(), plano.capacity());
+    plano.push_str(", torre");
+    println!("{} {}", plano.len(), plano.capacity());
+}
+'''
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "plano", tipo = "String", mutable = true, valor = { texto = "patio" } },
+]
+narracion = "`plano` es el dueño y lleva `mut`: lo que hay en su taquilla se podrá cambiar."
+
+[[paso]]
+linea = 3
+ops = [{ op = "prestar", de = "plano", a = "vistazo_a", tipo = "visita" }]
+narracion = "Un pase de visita para `vistazo_a`. Deja mirar, no tocar."
+
+[[paso]]
+linea = 4
+ops = [{ op = "prestar", de = "plano", a = "vistazo_b", tipo = "visita" }]
+narracion = "Y otro para `vistazo_b`, con el primero todavía en uso. No pasa nada: mirar no estropea lo que miran los demás."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "vistazo_a" },
+    { op = "usar", variable = "vistazo_b" },
+    { op = "imprimir", texto = "patio y patio" },
+]
+narracion = "Los dos miran la misma taquilla. Ninguno se vuelve a usar: sus dos cintas acaban aquí."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "prestar", de = "plano", tipo = "obra", motivo = "push_str necesita un pase de obra" },
+    { op = "modificar", variable = "plano", nuevo = { texto = "patio, torre" }, capacidad = 12 },
+]
+narracion = "Para escribir, `push_str` pide un pase de obra, que solo dura esta línea. Ya no queda ninguna visita: puede entrar."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "usar", variable = "plano" },
+    { op = "imprimir", texto = "patio, torre" },
+]
+narracion = "La obra ha terminado, y `plano` mira cómo ha quedado."
+
+[[paso]]
+linea = 8
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va `plano` y se vacía su taquilla."

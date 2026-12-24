@@ -1,0 +1,43 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R06.33. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.33-el-mismo-plano-dos-veces.toml
+---
+{
+  "reto": "R06.33",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `plano` as immutable because it is also borrowed as mutable",
+          "linea": 12,
+          "columna": 23,
+          "texto": "error[E0502]: cannot borrow `plano` as immutable because it is also borrowed as mutable\n  --> src/main.rs:12:23\n   |\n12 |     pegar(&mut plano, &plano);\n   |     ----- ----------  ^^^^^^ immutable borrow occurs here\n   |     |     |\n   |     |     mutable borrow occurs here\n   |     mutable borrow later used by call",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "immutable borrow occurs here",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "mutable borrow occurs here",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "mutable borrow later used by call",
+              "linea": 12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+#:schema ../../../esquema/reto.schema.json
+# En el temario se llama «La eñe partida», y ese título daba la respuesta.
+id = "R07.4"
+tipo = "compila"
+titulo = "Una inicial para el apodo"
+nivel = "N3"
+conceptos = ["C07.4"]
+estado = "borrador"
+enunciado = "Hay que bordar la inicial del apodo en un pañuelo. ¿Compila este programa? Si compila, ¿cómo acaba?"
+codigo = '''
+fn main() {
+    let apodo = String::from("Ñata");
+    let inicial = &apodo[0..1];
+    println!("{inicial}");
+}
+'''
+libro = "8.2"
+explicacion = """
+Compila: el Escribano comprueba los tipos, y no qué letras hay en el texto. Pero en [[utf-8|UTF-8]] la `Ñ` ocupa dos bytes, y
+`[0..1]` pide solo el primero. Al ejecutar, el corte cae en medio de la letra, y el programa entra en [[panico|pánico]]. Con
+`&apodo[0..2]` sale la `Ñ`. Para pedir la primera letra sin saber cuánto ocupa está `apodo.chars().next()`, que se ve más adelante.
+"""
+guion = "G07-una-inicial-para-el-apodo"
+pistas = [
+    { herramienta = "estetoscopio", texto = "En un texto, ¿las posiciones cuentan letras o cuentan bytes?" },
+    { herramienta = "rayos_x", texto = "¿Cuántos bytes pide el rango? ¿Cuántos ocupa la primera letra?", lineas = [2, 3], paso_guion = 2 },
+    { herramienta = "chuleta", texto = "Un caso parecido que termina bien:", codigo = '''
+fn main() {
+    let caja = "cartón"; // seis letras
+    println!("{} bytes", caja.len());
+    println!("{}", &caja[4..6]); // la ó, entera
+}
+''', salida = '''
+7 bytes
+ó
+''' },
+]
+
+[verificacion]
+resultado = "panico"
+panico = { linea = 3, mensaje = "end byte index 1 is not a char boundary; it is inside 'Ñ' (bytes 0..2 of string)" }
+salida = ""
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Un `String` no se puede abrir con corchetes"
+malentendido = "los-textos-no-se-recortan"
+feedback = "Con un solo número, como `apodo[0]`, no compila. Con un rango, sí: es un recorte."
+
+[[compila.motivos]]
+texto = "Falta `mut`: al recortar, `apodo` cambia"
+malentendido = "el-recorte-quita-el-trozo"
+feedback = "Recortar no quita nada: solo mira. Para mirar no hace falta `mut`."
+
+[[compila.motivos]]
+texto = "El Escribano ve que esa letra ocupa dos bytes"
+malentendido = "el-compilador-lo-ve-todo"
+feedback = "Los ocupa, y ahí está el problema. Pero él no mira qué hay escrito dentro de un `String`: solo se sabe al ejecutar."
+
+[[compila.salidas]]
+salida = '''
+Ñ
+'''
+malentendido = "los-indices-cuentan-letras"
+feedback = "Sería así si las posiciones contaran letras. Cuentan bytes, y la `Ñ` ocupa dos: saldría con `[0..2]`."
+
+[[compila.salidas]]
+salida = ""
+panico = true
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+�
+'''
+malentendido = "media-letra-sale-rara"
+feedback = "En otros programas se ven símbolos así cuando un texto se corta mal. Rust prefiere detenerse a enseñar media letra."

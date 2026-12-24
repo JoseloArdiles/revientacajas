@@ -76,3 +76,9 @@ id = "5.3"
 titulo = "Sintaxis de métodos"
 es = "https://book.rustlang-es.org/ch05-03-method-syntax.html"
 en = "https://doc.rust-lang.org/book/ch05-03-method-syntax.html"
+
+[[seccion]]
+id = "8.2"
+titulo = "Guardar texto en UTF-8 con String"
+es = "https://book.rustlang-es.org/ch08-02-strings.html"
+en = "https://doc.rust-lang.org/book/ch08-02-strings.html"

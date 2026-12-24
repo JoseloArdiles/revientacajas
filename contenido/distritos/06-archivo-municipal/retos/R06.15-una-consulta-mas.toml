@@ -1,0 +1,56 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.15"
+tipo = "hueco"
+titulo = "Una consulta más"
+nivel = "N1"
+conceptos = ["C06.5", "C06.2"]
+estado = "borrador"
+enunciado = "Hoy se han hecho 8 consultas y acaba de entrar otra. Hay que sumarla con ayuda de `pase`. Elige lo que falta:"
+codigo = '''
+fn main() {
+    let mut consultas = 8;
+    let pase = &mut consultas;
+    @@donde@@ += 1;
+    println!("Consultas: {consultas}");
+}
+'''
+libro = "4.2"
+explicacion = """
+`pase` no es un 8: es una flecha que lleva hasta `consultas`. A una flecha no se le puede sumar 1, y `pase += 1` no compila: artículo
+E0368. Con `*pase` se sigue la flecha, y la suma se hace en el número que hay al final, que es el de `consultas`. Por eso sale un 9.
+Seguir la flecha se llama [[desreferenciar]].
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una cosa es la flecha y otra, el número al que lleva. ¿A cuál de las dos hay que sumarle 1?" },
+    { herramienta = "rayos_x", texto = "En la línea 3 se guarda algo en `pase`. ¿Es un 8, o es el camino hasta el 8?", lineas = [3] },
+    { herramienta = "chuleta", texto = "Tras `let mut luces = 5;` y `let mano = &mut luces;`, la línea `*mano -= 1;` deja un 4 en `luces`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Consultas: 9
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["pase", "*pase", "&pase"]
+
+[[hueco.huecos]]
+id = "donde"
+ancho = 7
+aceptadas = [{ texto = "*pase" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "pase"
+malentendido = "el-pase-es-el-valor"
+feedback = "Es la variable que hay que usar, pero ella sola es la flecha. El 1 hay que sumarlo al número que está al final."
+resultado = "no_compila"
+errores = [{ codigo = "E0368", linea = 4 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&pase"
+malentendido = "el-ampersand-sigue-la-flecha"
+feedback = "Con `&` se pide un pase nuevo, y aquí ya hay uno. Lo que falta es seguirlo hasta el número."
+resultado = "no_compila"
+errores = [{ codigo = "E0368", linea = 4 }, { codigo = "E0067", linea = 4 }]

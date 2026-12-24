@@ -1,0 +1,88 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.5"
+tipo = "arreglar"
+titulo = "Gritar órdenes"
+nivel = "N3"
+conceptos = ["C07.3", "C07.2"]
+estado = "borrador"
+enunciado = "`gritar` tiene que servir para las dos llamadas, y el Escribano no deja pasar la línea 8. Cambia lo que pide la función:"
+codigo = '''
+fn gritar(texto: @@tipo:&String@@) {
+    println!("¡{texto}!");
+}
+
+fn main() {
+    let orden = String::from("al suelo");
+    gritar(&orden);
+    gritar("manos arriba");
+}
+'''
+libro = "4.3"
+explicacion = """
+Un [[literal]] es un `&str`, y donde se pide un `&String` no entra: artículo E0308. Si la función pide `&str`, valen las dos
+llamadas. El literal entra tal cual, y el `&String` lo convierte Rust en un [[recorte]] del texto entero. Al revés no lo hace. Por
+eso, una función que solo mira un texto pide `&str`. También compilaría dejar la firma y llamar a
+`gritar(&String::from("manos arriba"))`, pero encarga una taquilla solo para mirarla.
+"""
+guion = "G07-gritar-ordenes"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué tipo tiene un texto entre comillas? ¿Tiene taquilla propia?" },
+    { herramienta = "rayos_x", texto = "El Escribano se queja en la 8, pero ese texto está bien. Mira qué pide la firma: ¿no es demasiado?", lineas = [1, 7, 8], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con números pasa lo mismo. Esta función pide un recorte y le sirve la lista entera:", codigo = '''
+fn cuantos(tramo: &[i32]) -> usize {
+    tramo.len()
+}
+
+fn main() {
+    let lista = vec![4, 7, 1];
+    println!("{}", cuantos(&lista));
+    println!("{}", cuantos(&lista[1..]));
+}
+''', salida = '''
+3
+2
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 8 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+¡al suelo!
+¡manos arriba!
+'''
+
+[[arreglar.arreglos]]
+zonas = { tipo = "&str" }
+recomendado = true
+nota = "Es lo justo para mirar un texto: vale con un `&String`, con un literal y con un recorte."
+
+[[arreglar.incorrectos]]
+zonas = { tipo = "String" }
+malentendido = "la-funcion-se-lo-queda-siempre"
+feedback = "Así la función pediría la llave, y ninguna de las dos llamadas la entrega: una da un pase y la otra, un literal."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 7 }, { codigo = "E0308", linea = 8 }]
+
+[[arreglar.incorrectos]]
+zonas = { tipo = "&mut String" }
+malentendido = "pedir-obra-por-si-acaso"
+feedback = "Un pase de obra es para cambiar el texto, y `gritar` solo lo lee. Además, un literal no se puede cambiar."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 7 }, { codigo = "E0308", linea = 8 }]
+
+[[arreglar.incorrectos]]
+zonas = { tipo = "str" }
+malentendido = "str-sin-el-pase"
+feedback = "Es casi eso. Pero un `str` puede medir cualquier cosa, y un parámetro ocupa siempre lo mismo. Hace falta el pase que lo mira."
+resultado = "no_compila"
+errores = [
+    { codigo = "E0277", linea = 1 },
+    { codigo = "E0277", linea = 2 },
+    { codigo = "E0277", linea = 7 },
+    { codigo = "E0308", linea = 7 },
+    { codigo = "E0308", linea = 8 },
+]

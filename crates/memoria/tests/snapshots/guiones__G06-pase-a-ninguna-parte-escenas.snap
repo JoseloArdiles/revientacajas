@@ -1,0 +1,38 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara `fn buscar() -> &String`. Artículo E0106: `buscar` devuelve un pase, pero no recibe ningún pase del que pueda salir.
+   ✕ E0106 en la línea 1, relacionadas [], culpable None, piezas []
+── Paso 2 · línea 6
+   (lo que vendría después)
+   Línea 6, lo que vendría después (el programa no llega a existir): Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 3 · línea 7
+   (lo que vendría después)
+   Línea 7, lo que vendría después (el programa no llega a existir): Empieza `buscar`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+   bandeja b3 de buscar
+── Paso 4 · línea 2
+   (lo que vendría después)
+   Línea 2, lo que vendría después (el programa no llega a existir): `ficha` (String) es dueño de la taquilla 08: «sala 9», 6 de 6 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+   bandeja b3 de buscar
+     c7 ficha: String, vivo, llave l6 de t5
+   taquilla t5 n.º 08: «sala 9», 6 de Some(6), ocupada
+── Paso 5 · línea 3
+   (lo que vendría después)
+   Línea 3, lo que vendría después (el programa no llega a existir): `hallada` recibe un pase de visita sobre `ficha`. Su cinta de tiempo empieza aquí. La taquilla 08 se vacía. Termina `buscar`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c9 hallada: &String, vivo, pase p8
+   taquilla t5 n.º 08: «sala 9», 6 de Some(6), vaciada en la línea 3
+   pase p8 Visita sobre Casillero { casillero: "c7" }, titular Some("c9"), cinta 7-8
+── Paso 6 · línea 8
+   (lo que vendría después)
+   Línea 8, lo que vendría después (el programa no llega a existir): `hallada` usa su pase de visita.
+   bandeja b1 de main
+     c9 hallada: &String, vivo, pase p8
+   taquilla t5 n.º 08: «sala 9», 6 de Some(6), vaciada en la línea 3
+   pase p8 Visita sobre Casillero { casillero: "c7" }, titular Some("c9"), cinta 7-8
+cinta p8 (Some("hallada"), Visita): líneas 7 a 8

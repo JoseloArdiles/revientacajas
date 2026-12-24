@@ -1,0 +1,307 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R07.5. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R07.5-gritar-ordenes.toml
+---
+{
+  "reto": "R07.5",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 12,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:12\n  |\n8 |     gritar(\"manos arriba\");\n  |     ------ ^^^^^^^^^^^^^^ expected `&String`, found `&str`\n  |     |\n  |     arguments to this function are incorrect\n  |\n  = note: expected reference `&String`\n             found reference `&'static str`\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn gritar(texto: &String) {\n  |    ^^^^^^ --------------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&String`, found `&str`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "expected reference `&String`\n   found reference `&'static str`"
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "3\n2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo tipo=&str",
+      "compila": true,
+      "salida": "¡al suelo!\n¡manos arriba!\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto tipo=String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 12,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:12\n  |\n7 |     gritar(&orden);\n  |     ------ ^^^^^^ expected `String`, found `&String`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn gritar(texto: String) {\n  |    ^^^^^^ -------------\nhelp: consider removing the borrow\n  |\n7 -     gritar(&orden);\n7 +     gritar(orden);\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&String`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing the borrow"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 12,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:12\n  |\n8 |     gritar(\"manos arriba\");\n  |     ------ ^^^^^^^^^^^^^^ expected `String`, found `&str`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn gritar(texto: String) {\n  |    ^^^^^^ -------------\nhelp: try using a conversion method\n  |\n8 |     gritar(\"manos arriba\".to_string());\n  |                          ++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&str`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto tipo=&mut String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 12,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:12\n  |\n7 |     gritar(&orden);\n  |     ------ ^^^^^^ types differ in mutability\n  |     |\n  |     arguments to this function are incorrect\n  |\n  = note: expected mutable reference `&mut String`\n                     found reference `&String`\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn gritar(texto: &mut String) {\n  |    ^^^^^^ ------------------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "types differ in mutability",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "expected mutable reference `&mut String`\n           found reference `&String`"
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 12,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:12\n  |\n8 |     gritar(\"manos arriba\");\n  |     ------ ^^^^^^^^^^^^^^ types differ in mutability\n  |     |\n  |     arguments to this function are incorrect\n  |\n  = note: expected mutable reference `&mut String`\n                     found reference `&'static str`\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn gritar(texto: &mut String) {\n  |    ^^^^^^ ------------------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "types differ in mutability",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "expected mutable reference `&mut String`\n           found reference `&'static str`"
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto tipo=str",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the size for values of type `str` cannot be known at compilation time",
+          "linea": 1,
+          "columna": 18,
+          "texto": "error[E0277]: the size for values of type `str` cannot be known at compilation time\n --> src/main.rs:1:18\n  |\n1 | fn gritar(texto: str) {\n  |                  ^^^ doesn't have a size known at compile-time\n  |\n  = help: the trait `Sized` is not implemented for `str`\nhelp: function arguments must have a statically known size, borrowed types always have a known size\n  |\n1 | fn gritar(texto: &str) {\n  |                  +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "doesn't have a size known at compile-time",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Sized` is not implemented for `str`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "function arguments must have a statically known size, borrowed types always have a known size"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the size for values of type `str` cannot be known at compilation time",
+          "linea": 2,
+          "columna": 16,
+          "texto": "error[E0277]: the size for values of type `str` cannot be known at compilation time\n --> src/main.rs:2:16\n  |\n2 |     println!(\"¡{texto}!\");\n  |                ^^^^^^^ doesn't have a size known at compile-time\n  |\n  = help: the trait `Sized` is not implemented for `str`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "doesn't have a size known at compile-time",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Sized` is not implemented for `str`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 12,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:12\n  |\n7 |     gritar(&orden);\n  |     ------ ^^^^^^ expected `str`, found `&String`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn gritar(texto: str) {\n  |    ^^^^^^ ----------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `str`, found `&String`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 12,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:12\n  |\n8 |     gritar(\"manos arriba\");\n  |     ------ ^^^^^^^^^^^^^^ expected `str`, found `&str`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn gritar(texto: str) {\n  |    ^^^^^^ ----------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `str`, found `&str`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the size for values of type `str` cannot be known at compilation time",
+          "linea": 7,
+          "columna": 12,
+          "texto": "error[E0277]: the size for values of type `str` cannot be known at compilation time\n --> src/main.rs:7:12\n  |\n7 |     gritar(&orden);\n  |            ^^^^^^ doesn't have a size known at compile-time\n  |\n  = help: the trait `Sized` is not implemented for `str`\n  = note: all function arguments must have a statically known size",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "doesn't have a size known at compile-time",
+              "linea": 7
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Sized` is not implemented for `str`"
+            },
+            {
+              "clase": "Nota",
+              "original": "all function arguments must have a statically known size"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

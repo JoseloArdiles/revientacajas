@@ -1,0 +1,50 @@
+# Guion G07-la-ventanilla-y-la-cinta: un recorte mira un tramo de la cinta original, sin copiarla ni cortarla (C07.1 y
+# C07.2). Compila. Es el primer apartado de la lámina L09, «La ventanilla que enmarca un tramo» (plan maestro 2.7.7).
+id = "G07-la-ventanilla-y-la-cinta"
+titulo = "Una ventanilla sobre la cinta"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let cinta = String::from("puerta azul");
+    let recorte = &cinta[0..6];
+    println!("Recorte: {recorte}");
+    println!("Entera: {cinta}");
+}
+'''
+resultado = { tipo = "compila", salida = "Recorte: puerta\nEntera: puerta azul\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`: su bandeja, en el mostrador."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "cinta", tipo = "String", valor = { texto = "puerta azul" } }]
+narracion = "`cinta` tiene la llave de la taquilla 08. Dentro, el texto es una cinta con una casilla detrás de otra. La primera es la 0."
+
+[[paso]]
+linea = 3
+ops = [{ op = "prestar", de = "cinta", a = "recorte", tipo = "visita", tramo = [0, 6] }]
+narracion = "`&cinta[0..6]` pide un pase de visita, pero solo a un tramo. La ventanilla deja ver de la casilla 0 a la 5: el 6 es donde se para, y no entra."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "recorte" },
+    { op = "imprimir", texto = "Recorte: puerta" },
+]
+narracion = "`recorte` no tiene letras suyas. Lee, por la ventanilla, las de la taquilla 08. Sigue habiendo una sola cinta."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "cinta" },
+    { op = "imprimir", texto = "Entera: puerta azul" },
+]
+narracion = "Aquí nadie ha usado las tijeras. La cinta sigue entera, y su dueño la lee de punta a punta."
+
+[[paso]]
+linea = 6
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va el dueño y se vacía la taquilla. El recorte no vacía nada: era un pase."

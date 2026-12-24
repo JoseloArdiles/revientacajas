@@ -1,0 +1,68 @@
+# Guion G06-una-carta-para-el-buzon: de aquí sale la tabla de R06.23. Primero se presta y después se entrega (C06.1 y C05.4).
+# Compila.
+id = "G06-una-carta-para-el-buzon"
+titulo = "Una carta para el buzón"
+escena = "memoria"
+codigo = '''
+fn leer(hoja: &String) {
+    println!("Leo: {hoja}");
+}
+
+fn main() {
+    let carta = String::from("ven pronto");
+    leer(&carta);
+    let buzon = carta;
+    println!("En el buzón: {buzon}");
+}
+'''
+resultado = { tipo = "compila", salida = "Leo: ven pronto\nEn el buzón: ven pronto\n" }
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "carta", tipo = "String", valor = { texto = "ven pronto" } }]
+narracion = "`carta` tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "entrar", funcion = "leer", firma = 1, argumentos = [
+        { parametro = "hoja", tipo = "&String", valor = { pase = { de = "carta", tipo = "visita" } } },
+    ] },
+]
+narracion = "La llamada da `&carta`. Mira qué le llega a `hoja` y qué se queda en la bandeja de `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "hoja" },
+    { op = "imprimir", texto = "Leo: ven pronto" },
+]
+narracion = "`hoja` sigue la flecha y lee."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va `hoja`, que ya había mirado lo que tenía que mirar. La taquilla sigue llena: la llave no estaba aquí."
+
+[[paso]]
+linea = 8
+ops = [{ op = "mover", de = "carta", a = "buzon" }]
+narracion = "Ahora no hay `&`: `carta` entrega su llave, y se queda con el gancho vacío. Puede hacerlo porque ya no la mira nadie."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "usar", variable = "buzon" },
+    { op = "imprimir", texto = "En el buzón: ven pronto" },
+]
+narracion = "La dueña es `buzon`."
+
+[[paso]]
+linea = 10
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se cierra `main`, y la taquilla se vacía una sola vez: la vacía `buzon`."

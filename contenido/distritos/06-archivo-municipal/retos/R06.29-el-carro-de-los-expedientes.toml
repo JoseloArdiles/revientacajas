@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.29"
+tipo = "predecir_salida"
+titulo = "El carro de los expedientes"
+nivel = "N2"
+conceptos = ["C06.5", "C06.2"]
+estado = "borrador"
+enunciado = "El carro trae 7 expedientes, y en la balda ya hay 20. La función recibe dos pases y trabaja con ellos. ¿Qué imprime este programa?"
+codigo = '''
+fn pasar(de: &mut u32, a: &mut u32) {
+    *a += *de;
+    *de = 0;
+}
+
+fn main() {
+    let mut carro = 7;
+    let mut balda = 20;
+    pasar(&mut carro, &mut balda);
+    println!("{carro} y {balda}");
+}
+'''
+libro = "4.2"
+explicacion = """
+El `*` sirve para leer y para escribir. En la línea 2, `*de` lee el 7 del carro y `*a` es la balda, que pasa de 20 a 27. En la 3,
+`*de = 0` deja el carro vacío. Los números que cambian son los de `main`, porque hasta ellos llevan las flechas. Hay dos pases de
+obra a la vez, y no chocan: cada uno lleva a una variable distinta.
+"""
+guion = "G06-el-carro-de-los-expedientes"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada parámetro es una flecha. ¿A qué variable de `main` lleva cada una?" },
+    { herramienta = "rayos_x", texto = "Las líneas 2 y 3 se hacen en ese orden. Lee `*de` y `*a` con el nombre de la variable que hay al final.", lineas = [2, 3, 9], paso_guion = 4 },
+    { herramienta = "chuleta", texto = "Si `fn igualar(de: &mut u32, a: &mut u32)` hace `*a = *de;`, tras llamarla con pases a un 3 y a un 8 quedan un 3 y un 3." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+0 y 27
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+7 y 20
+'''
+malentendido = "prestar-copia"
+feedback = "Saldría eso si `pasar` recibiera fotocopias de los números. Recibe dos pases, y con el `*` llega a las variables de `main`."
+
+[[predecir_salida.conocidas]]
+salida = '''
+7 y 27
+'''
+malentendido = "prestar-copia"
+feedback = "La balda está bien. Pero la línea 3 también sigue una flecha: `*de` es el número de `carro`, no una copia, y ahí se guarda el 0."
+
+[[predecir_salida.conocidas]]
+salida = '''
+0 y 7
+'''
+malentendido = "el-compuesto-sustituye"
+feedback = "El carro queda vacío, sí. Pero `+=` suma a lo que ya había, y en la balda había 20."

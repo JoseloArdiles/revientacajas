@@ -1,0 +1,51 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.33"
+tipo = "senalar"
+titulo = "El mismo plano, dos veces"
+nivel = "N3"
+conceptos = ["C06.3", "C06.7"]
+estado = "borrador"
+enunciado = "Las dos funciones piden dos pases cada una, y `main` se los da siempre del mismo plano. El Escribano no deja pasar una de estas líneas:"
+codigo = '''
+fn comparar(a: &String, b: &String) {
+    println!("¿Iguales? {}", a == b);
+}
+
+fn pegar(a: &mut String, b: &String) {
+    a.push_str(b);
+}
+
+fn main() {
+    let mut plano = String::from("patio ");
+    comparar(&plano, &plano);
+    pegar(&mut plano, &plano);
+    println!("{plano}");
+}
+'''
+libro = "4.2"
+explicacion = """
+En la línea 11 se dan dos pases de visita, y visitas puede haber muchas. En la 12, uno es de obra y el otro, de visita. Aunque se
+escriban uno detrás de otro, a la función le llegan juntos, y los dos duran hasta que acaba de usarlos: artículo E0502. Si se
+pudiera, `pegar` leería un texto que está creciendo. Para duplicar el plano, primero se clona, y después se pega la copia.
+"""
+guion = "G06-el-mismo-plano-dos-veces"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una función usa a la vez todo lo que recibe. ¿Qué pases pueden coincidir sobre el mismo valor?" },
+    { herramienta = "rayos_x", texto = "Apunta de qué clase es cada pase en las dos llamadas: visita u obra.", lineas = [11, 12], paso_guion = 2 },
+    { herramienta = "chuleta", texto = "Con números: si `fn sumar(a: &mut u32, b: &u32)` hace `*a += *b;`, `sumar(&mut x, &y)` compila, porque son dos variables." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0502", linea = 12 }]
+
+[senalar]
+pregunta = "Toca la línea en la que se dan dos pases que no pueden coincidir."
+lineas = [12]
+
+[porque]
+razones = [
+    { texto = "De un mismo valor no se pueden dar dos pases a la vez", malentendido = "dos-visitas-se-estorban" },
+    { texto = "En una llamada, la visita y la obra están en uso a la vez", correcta = true },
+    { texto = "Al entregar el primer pase, `plano` se queda sin su llave", malentendido = "prestar-entrega-la-llave" },
+]

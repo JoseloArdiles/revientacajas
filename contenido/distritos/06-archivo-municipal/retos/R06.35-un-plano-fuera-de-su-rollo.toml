@@ -1,0 +1,67 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.35"
+tipo = "arreglar"
+titulo = "Un plano fuera de su rollo"
+nivel = "N3"
+conceptos = ["C06.6", "C05.8"]
+estado = "borrador"
+enunciado = "`rollo` nace dentro del bloque, y `plano` se usa fuera. El Escribano no deja pasar la línea 5. Cambia lo que se guarda en `plano` para que imprima `Plano del foso`:"
+codigo = '''
+fn main() {
+    let plano;
+    {
+        let rollo = String::from("foso");
+        plano = @@guardar:&rollo@@;
+    }
+    println!("Plano del {plano}");
+}
+'''
+libro = "4.2"
+explicacion = """
+`rollo` dura hasta la `}` de la línea 6: ahí se va y su taquilla se vacía. `plano` se usa en la 7, y con `&rollo` llevaría a una
+taquilla vacía: artículo E0597. Tener un pase no hace que lo prestado dure más. Con `plano = rollo` no se presta nada: la llave pasa
+a `plano`, que nació fuera del bloque y dura hasta el final de `main`. Con `.clone()` también sale, con una taquilla de más.
+"""
+guion = "G06-un-plano-fuera-de-su-rollo"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Hasta qué línea dura el dueño del texto? ¿Y hasta cuál hace falta?" },
+    { herramienta = "rayos_x", texto = "Mira en qué bloque nace cada variable y qué pasa en la línea 6.", lineas = [2, 4, 6, 7], paso_guion = 4 },
+    { herramienta = "chuleta", texto = "Con una lista: si `v` se va antes que `fuera`, `fuera = &v` no vale. Hay que darle a `fuera` algo que sea suyo." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0597", linea = 5 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+Plano del foso
+'''
+
+[[arreglar.arreglos]]
+zonas = { guardar = "rollo" }
+recomendado = true
+nota = "La llave pasa a `plano`. Cuando se cierra el bloque, `rollo` ya no tiene nada que vaciar."
+
+[[arreglar.arreglos]]
+zonas = { guardar = "rollo.clone()" }
+nota = "Funciona: la copia es de `plano`. Pero `rollo` se va en la línea siguiente, y habría bastado con quedarse su llave."
+
+[[arreglar.arreglos]]
+zonas = { guardar = "rollo.to_string()" }
+nota = "Funciona: la copia es de `plano`. Pero `rollo` se va en la línea siguiente, y habría bastado con quedarse su llave."
+
+[[arreglar.incorrectos]]
+zonas = { guardar = "&rollo.clone()" }
+malentendido = "un-pase-alarga-la-vida"
+feedback = "Hay una copia, pero no la guarda nadie: `plano` solo tiene un pase. Sin dueño, la copia se va al acabar la línea 5."
+resultado = "no_compila"
+errores = [{ codigo = "E0716", linea = 5 }]
+
+[[arreglar.incorrectos]]
+zonas = { guardar = "&mut rollo" }
+malentendido = "pedir-obra-por-si-acaso"
+feedback = "Aquí nadie cambia el texto. Y con `&mut` tampoco dura más: `rollo` se va en la línea 6 con cualquier pase."
+resultado = "no_compila"
+errores = [{ codigo = "E0596", linea = 5 }]

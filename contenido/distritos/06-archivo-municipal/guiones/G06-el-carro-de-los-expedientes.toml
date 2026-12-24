@@ -1,0 +1,76 @@
+# Guion G06-el-carro-de-los-expedientes: la lámina de R06.29, con su mismo código. Compila. Dos pases de obra a la vez, cada uno
+# hasta una variable: con `*` se lee lo que hay al final y también se cambia (C06.5).
+id = "G06-el-carro-de-los-expedientes"
+titulo = "El carro de los expedientes"
+escena = "memoria"
+codigo = '''
+fn pasar(de: &mut u32, a: &mut u32) {
+    *a += *de;
+    *de = 0;
+}
+
+fn main() {
+    let mut carro = 7;
+    let mut balda = 20;
+    pasar(&mut carro, &mut balda);
+    println!("{carro} y {balda}");
+}
+'''
+resultado = { tipo = "compila", salida = "0 y 27\n" }
+
+[[paso]]
+linea = 6
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "declarar", variable = "carro", tipo = "u32", mutable = true, valor = { entero = 7 } }]
+narracion = "En el carro vienen 7."
+
+[[paso]]
+linea = 8
+ops = [{ op = "declarar", variable = "balda", tipo = "u32", mutable = true, valor = { entero = 20 } }]
+narracion = "Y en la balda ya había 20."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "entrar", funcion = "pasar", firma = 1, argumentos = [
+        { parametro = "de", tipo = "&mut u32", valor = { pase = { de = "carro", tipo = "obra" } } },
+        { parametro = "a", tipo = "&mut u32", valor = { pase = { de = "balda", tipo = "obra" } } },
+    ] },
+]
+narracion = "Entran dos pases de obra. No chocan, porque cada uno lleva a una variable: `de`, al carro, y `a`, a la balda."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "*de" },
+    { op = "calcular", variable = "*a", operador = "suma", numero = 7 },
+]
+narracion = "`*de` sigue su flecha y lee un 7. `*a` sigue la suya, y la suma se hace en la balda: 27."
+
+[[paso]]
+linea = 3
+ops = [{ op = "asignar", variable = "*de", valor = { entero = 0 } }]
+narracion = "Aquí el `*` sirve para escribir: el 0 se guarda al final de la flecha, en el carro."
+
+[[paso]]
+linea = 4
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se van la bandeja y los dos pases. Lo que han cambiado se queda, porque no estaba aquí."
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "usar", variable = "carro" },
+    { op = "usar", variable = "balda" },
+    { op = "imprimir", texto = "0 y 27" },
+]
+narracion = "`main` lee sus dos variables y encuentra el trabajo hecho."
+
+[[paso]]
+linea = 11
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Termina `main`."

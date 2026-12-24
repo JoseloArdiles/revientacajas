@@ -1,0 +1,793 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R06.14. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.14-la-lampara-del-fondo.toml
+---
+{
+  "reto": "R06.14",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Lámpara: verde y apagada\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa let mano = &lampara;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 2,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n --> src/main.rs:2:9\n  |\n2 |     let mut lampara = String::from(\"verde\");\n  |         ----^^^^^^^\n  |         |\n  |         help: remove this `mut`\n  |\n  = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `*mano` as mutable, as it is behind a `&` reference",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0596]: cannot borrow `*mano` as mutable, as it is behind a `&` reference\n --> src/main.rs:4:5\n  |\n4 |     mano.push_str(\" y apagada\");\n  |     ^^^^ `mano` is a `&` reference, so it cannot be borrowed as mutable\n  |\nhelp: consider changing this to be a mutable reference\n  |\n3 |     let mano = &mut lampara;\n  |                 +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`mano` is a `&` reference, so it cannot be borrowed as mutable",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "trampa let lampara = String::from(\"verde\");",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `lampara` as mutable, as it is not declared as mutable",
+          "linea": 3,
+          "columna": 16,
+          "texto": "error[E0596]: cannot borrow `lampara` as mutable, as it is not declared as mutable\n --> src/main.rs:3:16\n  |\n3 |     let mano = &mut lampara;\n  |                ^^^^^^^^^^^^ cannot borrow as mutable\n  |\nhelp: consider changing this to be mutable\n  |\n2 |     let mut lampara = String::from(\"verde\");\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `lampara` as immutable because it is also borrowed as mutable",
+          "linea": 4,
+          "columna": 25,
+          "texto": "error[E0502]: cannot borrow `lampara` as immutable because it is also borrowed as mutable\n --> src/main.rs:4:25\n  |\n3 |     let mano = &mut lampara;\n  |                ------------ mutable borrow occurs here\n4 |     println!(\"Lámpara: {lampara}\");\n  |                         ^^^^^^^ immutable borrow occurs here\n5 |     mano.push_str(\" y apagada\");\n  |     ---- mutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "immutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "mutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "mutable borrow later used here",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mano` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `mano` in this scope\n --> src/main.rs:3:5\n  |\n3 |     mano.push_str(\" y apagada\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mano` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `mano` in this scope\n --> src/main.rs:3:5\n  |\n3 |     mano.push_str(\" y apagada\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←4",
+      "compila": true,
+      "salida": "Lámpara: verde\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mano` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `mano` in this scope\n --> src/main.rs:4:5\n  |\n4 |     mano.push_str(\" y apagada\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 2,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:2:21\n  |\n2 |     let mano = &mut lampara;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←2,4←5,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 2,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:2:21\n  |\n2 |     let mano = &mut lampara;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←4,4←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 2,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:2:21\n  |\n2 |     let mano = &mut lampara;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←4,4←5,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 2,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:2:21\n  |\n2 |     let mano = &mut lampara;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 4,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:4:25\n  |\n4 |     println!(\"Lámpara: {lampara}\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←5,4←2,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 2,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:2:21\n  |\n2 |     let mano = &mut lampara;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 3,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:3:25\n  |\n3 |     println!(\"Lámpara: {lampara}\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←5,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 2,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:2:21\n  |\n2 |     let mano = &mut lampara;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 3,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:3:25\n  |\n3 |     println!(\"Lámpara: {lampara}\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←2,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mano` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `mano` in this scope\n --> src/main.rs:2:5\n  |\n2 |     mano.push_str(\" y apagada\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←2,4←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mano` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `mano` in this scope\n --> src/main.rs:2:5\n  |\n2 |     mano.push_str(\" y apagada\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,4←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mano` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `mano` in this scope\n --> src/main.rs:2:5\n  |\n2 |     mano.push_str(\" y apagada\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 3,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:3:21\n  |\n3 |     let mano = &mut lampara;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,4←5,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mano` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `mano` in this scope\n --> src/main.rs:2:5\n  |\n2 |     mano.push_str(\" y apagada\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 3,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:3:21\n  |\n3 |     let mano = &mut lampara;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 4,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:4:25\n  |\n4 |     println!(\"Lámpara: {lampara}\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←5,4←2,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mano` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `mano` in this scope\n --> src/main.rs:2:5\n  |\n2 |     mano.push_str(\" y apagada\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 3,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:3:25\n  |\n3 |     println!(\"Lámpara: {lampara}\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←5,4←3,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mano` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `mano` in this scope\n --> src/main.rs:2:5\n  |\n2 |     mano.push_str(\" y apagada\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 3,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:3:25\n  |\n3 |     println!(\"Lámpara: {lampara}\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 4,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:4:21\n  |\n4 |     let mano = &mut lampara;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←2,4←3,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:2:25\n  |\n2 |     println!(\"Lámpara: {lampara}\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←2,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:2:25\n  |\n2 |     println!(\"Lámpara: {lampara}\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mano` in this scope",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `mano` in this scope\n --> src/main.rs:4:5\n  |\n4 |     mano.push_str(\" y apagada\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,4←2,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:2:25\n  |\n2 |     println!(\"Lámpara: {lampara}\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 3,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:3:21\n  |\n3 |     let mano = &mut lampara;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:2:25\n  |\n2 |     println!(\"Lámpara: {lampara}\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 3,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:3:21\n  |\n3 |     let mano = &mut lampara;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←4,4←2,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:2:25\n  |\n2 |     println!(\"Lámpara: {lampara}\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mano` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `mano` in this scope\n --> src/main.rs:3:5\n  |\n3 |     mano.push_str(\" y apagada\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←4,4←3,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:2:25\n  |\n2 |     println!(\"Lámpara: {lampara}\");\n  |                         ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `mano` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `mano` in this scope\n --> src/main.rs:3:5\n  |\n3 |     mano.push_str(\" y apagada\");\n  |     ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `lampara` in this scope",
+          "linea": 4,
+          "columna": 21,
+          "texto": "error[E0425]: cannot find value `lampara` in this scope\n --> src/main.rs:4:21\n  |\n4 |     let mano = &mut lampara;\n  |                     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

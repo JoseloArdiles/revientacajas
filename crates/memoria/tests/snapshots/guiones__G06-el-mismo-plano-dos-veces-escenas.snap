@@ -1,0 +1,53 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 9
+   Línea 9: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 10
+   Línea 10: `plano` (String) es dueño de la taquilla 08: «patio », 6 de 6 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 mut plano: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «patio », 6 de Some(6), ocupada
+── Paso 3 · línea 11
+   Línea 11: Empieza `comparar`: su bandeja se pone encima del mostrador. `a` recibe un pase de visita sobre `plano`. Su cinta de tiempo empieza aquí. `b` recibe un pase de visita sobre `plano`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 mut plano: String, vivo, llave l4 de t3
+   bandeja b8 de comparar
+     c10 a: &String, vivo, pase p6
+     c11 b: &String, vivo, pase p7
+   taquilla t3 n.º 08: «patio », 6 de Some(6), ocupada
+   pase p6 Visita sobre Casillero { casillero: "c5" }, titular Some("c10"), cinta 11-11
+   pase p7 Visita sobre Casillero { casillero: "c5" }, titular Some("c11"), cinta 11-11
+── Paso 4 · línea 2
+   Línea 2: `a` usa su pase de visita. `b` usa su pase de visita. Termina `comparar`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 mut plano: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «patio », 6 de Some(6), ocupada
+── Paso 5 · línea 12
+   Línea 12: Empieza `pegar`: su bandeja se pone encima del mostrador. `a` recibe un pase de obra sobre `plano`. Su cinta de tiempo empieza aquí. `b` recibe un pase de visita sobre `plano`. Su cinta de tiempo empieza aquí. Artículo E0502: no se puede dar un pase de visita sobre `plano` mientras el pase temporal (pase de obra, línea 12) se usa todavía en la línea 12.
+   bandeja b1 de main
+     c5 mut plano: String, vivo, llave l4 de t3
+   bandeja b14 de pegar
+     c16 a: &mut String, vivo, pase p12
+     c17 b: &String, vivo, pase p13
+   taquilla t3 n.º 08: «patio », 6 de Some(6), ocupada
+   pase p12 Obra sobre Casillero { casillero: "c5" }, titular Some("c16"), cinta 12-12
+   pase p13 Visita sobre Casillero { casillero: "c5" }, titular Some("c17"), cinta 12-12
+   ✕ E0502 en la línea 12, relacionadas [], culpable Some("c5"), piezas ["p12"]
+── Paso 6 · línea 6
+   (lo que vendría después)
+   Línea 6, lo que vendría después (el programa no llega a existir): `b` usa su pase de visita. Cambia la taquilla 08 a través del pase de obra de `a`: ahora «patio patio », 12 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c5 mut plano: String, vivo, llave l4 de t3
+   bandeja b14 de pegar
+     c16 a: &mut String, vivo, pase p12
+     c17 b: &String, vivo, pase p13
+   taquilla t3 n.º 08: «patio patio », 12 de None, ocupada
+   pase p12 Obra sobre Casillero { casillero: "c5" }, titular Some("c16"), cinta 12-12
+   pase p13 Visita sobre Casillero { casillero: "c5" }, titular Some("c17"), cinta 12-12
+cinta p6 (Some("a"), Visita): líneas 11 a 11
+cinta p7 (Some("b"), Visita): líneas 11 a 11
+cinta p12 (Some("a"), Obra): líneas 12 a 12
+cinta p13 (Some("b"), Visita): líneas 12 a 12

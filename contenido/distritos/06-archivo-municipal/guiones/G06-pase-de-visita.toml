@@ -1,0 +1,50 @@
+# Guion G06-pase-de-visita: `&` presta sin entregar la llave (C06.1). Compila.
+# Es el primer apartado de la lámina L08, «Las ventanillas de consulta» (plan maestro 2.7.6).
+id = "G06-pase-de-visita"
+titulo = "Mirar sin llevarse la llave"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let plano = String::from("azotea");
+    let vistazo = &plano;
+    println!("Miro: {vistazo}");
+    println!("Sigue aquí: {plano}");
+}
+'''
+resultado = { tipo = "compila", salida = "Miro: azotea\nSigue aquí: azotea\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`: su bandeja, en el mostrador."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "plano", tipo = "String", valor = { texto = "azotea" } }]
+narracion = "`plano` es dueño de la taquilla 08: tiene su llave."
+
+[[paso]]
+linea = 3
+ops = [{ op = "prestar", de = "plano", a = "vistazo", tipo = "visita" }]
+narracion = "`&plano` pide un pase de visita. `vistazo` no recibe la llave ni una copia de las letras: recibe un pase que lleva hasta `plano`. Sigue habiendo una sola taquilla."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "vistazo" },
+    { op = "imprimir", texto = "Miro: azotea" },
+]
+narracion = "Con el pase se llega a `plano`, y de ahí a la taquilla 08, la de siempre. Es la última vez que se usa `vistazo`: aquí acaba su pase."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "plano" },
+    { op = "imprimir", texto = "Sigue aquí: azotea" },
+]
+narracion = "`plano` no ha entregado nada. Tiene su llave y puede seguir leyendo."
+
+[[paso]]
+linea = 6
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va el dueño, y su taquilla se vacía. Un pase no vacía nada: no es dueño de ninguna."

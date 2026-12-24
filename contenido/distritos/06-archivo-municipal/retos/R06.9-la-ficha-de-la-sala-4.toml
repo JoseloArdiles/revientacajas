@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R06.9"
+tipo = "opcion_multiple"
+titulo = "La ficha de la sala 4"
+nivel = "N1"
+conceptos = ["C06.1"]
+estado = "borrador"
+enunciado = "Cuando el programa llega a la línea 4, ¿quién tiene la llave de la taquilla?"
+codigo = '''
+fn main() {
+    let ficha = String::from("sala 4");
+    let ojo = &ficha;
+    println!("{ojo}");
+    println!("{ficha}");
+}
+'''
+libro = "4.2"
+explicacion = """
+`&ficha` da un **pase de visita**: con él, `ojo` llega hasta el texto y lo lee. La llave no se ha movido: la tiene `ficha`, igual
+que en la línea 2. Por eso las dos variables sirven después, y se imprime lo mismo dos veces. Con `let ojo = ficha;`, sin el `&`,
+la llave habría pasado a `ojo` y la línea 5 no compilaría.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Es lo mismo entregar algo que dejar que lo miren?" },
+    { herramienta = "rayos_x", texto = "Fíjate en lo que hay justo detrás del `=` en la línea 3.", lineas = [3] },
+    { herramienta = "chuleta", texto = "Tras `let mapa = String::from(\"isla\");` y `let guia = &mapa;`, se pueden usar los dos: `guia` mira y `mapa` sigue siendo el dueño." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+sala 4
+sala 4
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "`ojo`, que la ha recibido en la línea 3"
+malentendido = "prestar-entrega-la-llave"
+feedback = "Eso pasaría con `let ojo = ficha;`. El `&` cambia la frase: `ojo` recibe un pase, y la llave no se mueve."
+
+[[opcion_multiple.opciones]]
+texto = "Los dos: cada uno tiene la suya"
+malentendido = "prestar-copia"
+feedback = "Los dos pueden leer el texto, sí. Pero taquilla hay una, y llave también: `ojo` solo mira por la ventanilla."
+
+[[opcion_multiple.opciones]]
+texto = "Nadie, hasta que `ojo` la devuelva"
+malentendido = "lo-prestado-se-devuelve"
+feedback = "No hay nada que devolver, porque la llave no ha salido de su sitio. El pase deja de servir cuando ya no se usa, y listo."
+
+[[opcion_multiple.opciones]]
+texto = "`ficha`, que la tiene desde el principio"
+correcta = true
+al_acertar = "Eso es: `ojo` solo tiene un pase de visita."
+
+[porque]
+razones = [
+    { texto = "El `&` hace una copia del texto para `ojo`", malentendido = "prestar-copia" },
+    { texto = "El `&` deja mirar sin entregar nada", correcta = true },
+    { texto = "El `&` entrega la llave por un rato", malentendido = "prestar-entrega-la-llave" },
+]
