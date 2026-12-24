@@ -1,4 +1,4 @@
-// La música (plan 5.13.4): siete piezas de una sola pista, escritas aquí nota a nota.
+// La música (plan 5.13.4): ocho piezas de una sola pista, escritas aquí nota a nota.
 //
 // Todas salen del mismo motivo, el de «El golpe del siglo»: re, la, mi, fa. Son los cuatro números de una combinación,
 // así que va a un lado, vuelve, y se queda en el último: tic, tic, tic y clac. Encaja en casi cualquier acorde de re
@@ -27,7 +27,10 @@ import {
 	toque,
 	trombon,
 	trompeta,
-	vibrafono
+	vibrafono,
+	viola,
+	violin,
+	violonchelo
 } from './instrumentos.mjs';
 import { sonoridad } from './medidas.mjs';
 import { acercar, db, eco, EN_BUCLE, filtrar, Lienzo, Sitio } from './sintesis.mjs';
@@ -578,6 +581,66 @@ export const PIEZAS = {
 			{
 				instrumento: casco, lado: 0.72, nivel: -34, eco: 0.8, torpe: 0.03,
 				que: `${veces(6, 'x:4 | -:1.5 x:2.5*0.6')} | ${veces(2, 'x:4*0.8 | -:4')}`
+			}
+		]
+	},
+
+	/**
+	 * El Archivo Municipal: un cuarteto de cuerda sin arcos, para no molestar. Primero se pasan el motivo de uno a otro
+	 * mientras el violonchelo baja por medios tonos, como quien busca en un cajón. Luego lo leen todos a la vez, cada uno
+	 * empezando un compás más tarde: es un canon, y ninguno estorba a los demás. En el medio, el violonchelo se queda solo y
+	 * lo cambia de sitio, y hasta que no acaba no toca nadie más. Son los dos pases de la parada, el de visita y el de obra.
+	 * Al final vuelven todos, y el último acorde pide el primero.
+	 */
+	p06: {
+		nombre: 'p06_musica',
+		subtitulo: 'música: cuarteto de cuerda en pizzicato',
+		ritmo: { ppm: 80, pulsos: 4, compases: 22 },
+		sala: { cola: 1.9, brillo: 2000 },
+		voces: [
+			{
+				instrumento: violin, lado: 0.26, nivel: -21.5, eco: 1.3, ligado: 1.3,
+				que: `
+					-:4 | -:4 | fa4:.5 do5:.5 sol4:.5 la4:1.5 -:1 | -:2 re5:.5*0.8 si4:.5*0.8 sol4:1*0.8 |
+					sib4:.5 fa5:.5 do5:.5 re5:1.5 -:1 | -:2 la4:.5*0.8 re5:.5*0.8 fa5:1*0.8 |
+					mi5:1*0.9 re5:.5*0.8 sib4:.5*0.8 sol4:1*0.8 -:1 | -:1 do#5:.5*0.9 mi5:.5*0.8 sol5:1*0.8 mi5:1*0.7 |
+					re4:1 la4:1 mi4:1 fa4:1 | la4:1 fa4:1 sol4:1 la4:1 | re5:.5 mi5:.5*0.8 fa5:.5 re5:.5*0.8 do#5:1 re5:1 | re4:1 la4:1 mi4:1 fa4:1 |
+					-:4 | -:4 | -:4 | -:2 la4:.5*0.7 do#5:.5*0.7 mi5:1*0.8 |
+					re5:1 la5:1*0.9 mi5:1 fa5:1 | mi5:1.5*0.9 do#5:.5*0.8 la4:2*0.8 |
+					fa4:1 do5:1 sol4:1 la4:1 | si4:1.5*0.9 re5:.5*0.8 sol5:1*0.8 -:1 |
+					sib4:1 fa5:1*0.9 do5:1 re5:1 | do#5:1*0.8 la4:1*0.7 -:2`
+			},
+			{
+				instrumento: violin, lado: 0.42, nivel: -23, eco: 1.2, ligado: 1.3,
+				que: `
+					re4:.5 la4:.5 mi4:.5 fa4:1.5 -:1 | -:2 mi4:.5*0.7 sol4:.5*0.7 la4:1*0.7 | -:1 fa4:1*0.6 -:1 fa4:1*0.6 | sol4:.5 re5:.5 la4:.5 si4:1.5 -:1 |
+					-:1 fa4:1*0.6 -:1 fa4:1*0.6 | re4:.5 la4:.5 mi4:.5 fa4:1.5 -:1 | -:1 sol4:1*0.6 -:1 sol4:1*0.6 | do#4:1*0.8 -:1 mi4:1*0.7 do#4:1*0.7 |
+					-:4 | re4:1 la4:1 mi4:1 fa4:1 | la4:1 fa4:1 sol4:1 la4:1 | re5:.5 mi5:.5*0.8 fa5:.5 re5:.5*0.8 do#5:1 re5:1 |
+					-:4 | -:4 | -:4 | -:3 sol4:1*0.7 |
+					-:.5 fa4:.5*0.7 -:.5 fa4:.5*0.6 -:.5 fa4:.5*0.7 -:.5 la4:.5*0.6 | -:.5 sol4:.5*0.7 -:.5 sol4:.5*0.6 -:.5 mi4:.5*0.7 -:.5 sol4:.5*0.6 |
+					-:.5 la4:.5*0.7 -:.5 fa4:.5*0.6 -:.5 do4:.5*0.7 -:.5 fa4:.5*0.6 | -:.5 sol4:.5*0.7 -:.5 sol4:.5*0.6 -:.5 si4:.5*0.7 -:.5 sol4:.5*0.6 |
+					-:.5 fa4:.5*0.7 -:.5 sib4:.5*0.6 -:.5 fa4:.5*0.7 -:.5 fa4:.5*0.6 | mi4:1*0.8 mi4:1*0.7 -:2`
+			},
+			{
+				instrumento: viola, lado: 0.6, nivel: -23.5, eco: 1.1, ligado: 1.3,
+				que: `
+					-:1 la3:1*0.6 -:1 la3:1*0.6 | la3:.5 mi4:.5 si3:.5 do#4:1.5 -:1 | -:1 do4:1*0.6 -:1 do4:1*0.6 | -:1 re4:1*0.6 -:1 re4:1*0.6 |
+					-:1 sib3:1*0.6 -:1 sib3:1*0.6 | -:1 la3:1*0.6 -:1 la3:1*0.6 | sol3:.5 re4:.5 la3:.5 sib3:1.5 -:1 | sol3:1*0.8 -:1 la3:1*0.7 sol3:1*0.7 |
+					-:4 | -:4 | re3:1 la3:1 mi3:1 fa3:1 | la3:1 fa3:1 sol3:1 la3:1 |
+					-:4 | -:4 | -:4 | -:3 do#4:1*0.7 |
+					la3:1*0.8 re4:1*0.7 la3:1*0.8 re4:1*0.7 | la3:1*0.8 mi4:1*0.7 la3:1*0.8 mi4:1*0.7 | la3:1*0.8 do4:1*0.7 la3:1*0.8 do4:1*0.7 |
+					sol3:1*0.8 re4:1*0.7 sol3:1*0.8 re4:1*0.7 | re4:1*0.8 sib3:1*0.7 re4:1*0.8 sib3:1*0.7 | do#4:1*0.8 sol3:1*0.7 -:2`
+			},
+			{
+				instrumento: violonchelo, lado: 0.74, nivel: -22, eco: 0.8, ligado: 1.15,
+				que: `
+					re3:2 la2:2*0.7 | do#3:2 la2:2*0.7 | do3:2 fa2:2*0.7 | si2:2 sol2:2*0.7 |
+					sib2:2 fa2:2*0.7 | la2:2 re3:2*0.7 | sol2:2 mi2:2*0.7 | la2:2 la2:1*0.6 do#3:1*0.7 |
+					re3:2 la2:1*0.8 re3:1*0.7 | re3:1 fa3:1*0.7 la2:1*0.8 re2:1*0.7 | re3:2 la2:1*0.8 re3:1*0.7 | re3:1 re2:1*0.7 la2:1*0.8 re3:1*0.7 |
+					re3:.5 la3:.5 mi3:.5 fa3:1.5 re3:.5*0.8 fa3:.5*0.8 | sol2:.5 re3:.5 la2:.5 sib2:1.5 re3:.5*0.8 sol3:.5*0.8 |
+					do3:.5 sol3:.5 re3:.5 mi3:1.5 sol3:.5*0.8 do4:.5*0.8 | la2:.5 mi3:.5 si2:.5 do#3:1.5 -:1 |
+					re3:2 re2:2*0.8 | do#3:2 la2:2*0.8 | do3:2 fa2:2*0.8 | si2:2 sol2:2*0.8 |
+					sib2:2 fa2:2*0.8 | la2:1.5 la2:.5*0.6 mi2:1*0.7 do#3:1*0.7`
 			}
 		]
 	}

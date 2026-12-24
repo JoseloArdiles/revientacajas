@@ -17,11 +17,13 @@
 		escena: Escena;
 		/** Dónde pasa. */
 		parada: Parada;
+		/** En el Archivo Municipal, en cuál de sus dos salas. */
+		sala?: string;
 		/** Vista o saltada: es lo mismo. */
 		alTerminar: () => void;
 	}
 
-	let { escena, parada, alTerminar }: Props = $props();
+	let { escena, parada, sala, alTerminar }: Props = $props();
 
 	const id = $props.id();
 	let dialogo: HTMLDialogElement;
@@ -77,7 +79,7 @@
 	<div class="escena">
 		<h1 {id} class="solo-lector">{escena.titulo}</h1>
 		<div class="escenario" aria-hidden="true">
-			<Fondo {parada} />
+			<Fondo {parada} {sala} />
 			{#if enEscena}
 				{#key enEscena.quien}
 					<div class={['actor', { habla }]}>

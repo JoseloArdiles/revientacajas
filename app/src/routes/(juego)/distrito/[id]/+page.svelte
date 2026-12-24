@@ -7,6 +7,7 @@
 	import { page } from '$app/state';
 	import Escenas from '#lib/escena/Escenas.svelte';
 	import Fondo from '#lib/escena/Fondo.svelte';
+	import { salaQueToca } from '#lib/escena/salas.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import Barra from '#lib/interfaz/Barra.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
@@ -70,7 +71,7 @@
 </Barra>
 
 <main id="contenido">
-	<div class="vista"><Fondo parada={data.parada} franja /></div>
+	<div class="vista"><Fondo parada={data.parada} sala={salaQueToca(cajas)} franja /></div>
 
 	{#if page.url.searchParams.get('aviso') === 'bloqueada'}
 		<p class="aviso" role="status">

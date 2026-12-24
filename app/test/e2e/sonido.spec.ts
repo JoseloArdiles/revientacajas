@@ -746,5 +746,15 @@ test('en el juego, cada sitio tiene su música, y se aparta al leer', async ({ p
 		'/audio/p05_ambiente',
 		'/audio/p05_musica'
 	]);
+
+	// Y en el Archivo Municipal, la suya, que es la misma en sus dos salas.
+	await page.goto('/plano');
+	await page.getByRole('heading', { level: 1 }).click();
+	await page.getByRole('link', { name: 'Parada 6: El Archivo Municipal' }).click();
+	await expect.poll(bucles, { timeout: 15_000 }).toEqual([36, 66]);
+	expect(pedidos.filter((p) => p.startsWith('/audio/p06')).map((p) => p.split('.')[0])).toEqual([
+		'/audio/p06_ambiente',
+		'/audio/p06_musica'
+	]);
 	expect(problemas).toEqual([]);
 });

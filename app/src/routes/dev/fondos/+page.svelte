@@ -2,7 +2,7 @@
 	// Banco de los decorados: el de cada parada como se ve en el juego, en la franja del distrito y detrás de quien
 	// habla en una escena, en una pantalla ancha y en un móvil.
 	//
-	// `?parada=3` enseña solo ese; sirve para las fotos.
+	// `?parada=3` enseña solo ese; sirve para las fotos. Los del Archivo se piden por su sala: `?parada=p06b`.
 	import { page } from '$app/state';
 	import Fondo from '#lib/escena/Fondo.svelte';
 	import Placa from '#lib/interfaz/Placa.svelte';
@@ -10,17 +10,19 @@
 	import Busto from '#lib/personajes/Busto.svelte';
 
 	/** Las que tienen el suyo, y una de las que enseñan la ciudad. */
-	const DECORADOS: [Parada, string][] = [
+	const DECORADOS: [Parada, string, sala?: string][] = [
 		[0, 'Estación del Norte'],
 		[1, 'Barrio de los Casilleros'],
 		[2, 'Mercado de Pesos y Medidas'],
 		[3, 'Calle de los Oficios'],
 		[4, 'Cocheras del Tranvía'],
 		[5, 'El Puerto'],
-		[6, 'Las que aún no tienen el suyo']
+		[6, 'Archivo Municipal: Ventanillas de consulta', 'p06a'],
+		[6, 'Archivo Municipal: Sala de recortes', 'p06b'],
+		[7, 'Las que aún no tienen el suyo']
 	];
 	const una = $derived(page.url.searchParams.get('parada'));
-	const ensena = $derived(DECORADOS.filter(([p]) => una === null || `${p}` === una));
+	const ensena = $derived(DECORADOS.filter(([p, , sala]) => una === null || (sala ?? `${p}`) === una));
 </script>
 
 <svelte:head><title>Decorados. Revientacajas</title></svelte:head>
@@ -28,20 +30,20 @@
 <header><Placa titulo="Decorados" detalle="Banco de pruebas" /></header>
 
 <main id="contenido">
-	{#each ensena as [parada, nombre] (parada)}
+	{#each ensena as [parada, nombre, sala] (nombre)}
 		<section aria-label={nombre}>
 			<h2>{nombre}</h2>
-			<div class="franja"><Fondo {parada} franja /></div>
+			<div class="franja"><Fondo {parada} {sala} franja /></div>
 			<div class="fila">
-				<div class="franja movil"><Fondo {parada} franja /></div>
+				<div class="franja movil"><Fondo {parada} {sala} franja /></div>
 				<div class="escena movil">
-					<Fondo {parada} />
+					<Fondo {parada} {sala} />
 					<div class="actor"><Busto quien="Jefe" /></div>
 				</div>
-				<div class="escena entera"><Fondo {parada} /></div>
+				<div class="escena entera"><Fondo {parada} {sala} /></div>
 			</div>
 			<div class="escena ancha">
-				<Fondo {parada} />
+				<Fondo {parada} {sala} />
 				<div class="actor"><Busto quien="Jefe" /></div>
 			</div>
 		</section>

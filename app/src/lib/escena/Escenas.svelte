@@ -3,11 +3,13 @@
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import type { Parada } from '#lib/nucleo/motor.ts';
 	import Escena from './Escena.svelte';
+	import { salaQueToca } from './salas.ts';
 
 	let { parada }: { parada: Parada } = $props();
 
 	const id = $derived(juego.escenaPendiente(parada));
 	const escena = $derived(id === undefined ? undefined : juego.motor.escena(id));
+	const cajas = $derived(juego.vista?.cajas.filter((c) => c.parada === parada) ?? []);
 
 	function vista(cual: string) {
 		void juego
@@ -17,5 +19,12 @@
 </script>
 
 {#if escena}
-	{#key escena.id}<Escena {escena} {parada} alTerminar={() => vista(escena.id)} />{/key}
+	{#key escena.id}
+		<Escena
+			{escena}
+			{parada}
+			sala={salaQueToca(cajas, escena.cuando)}
+			alTerminar={() => vista(escena.id)}
+		/>
+	{/key}
 {/if}

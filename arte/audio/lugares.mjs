@@ -1,8 +1,8 @@
 // Lo que suena de fondo en cada sitio (tabla 5.13.2 del plan): un bucle de lluvia sin nada que se reconozca, para que
 // no se note que se repite. Nada de silbatos ni de perros aquí: al tercer bucle ya cansan. En el Mercado hay pasos y una
 // báscula; en la Calle de los Oficios, una lima y una máquina de coser; en las Cocheras, un tranvía que toma la curva y
-// su campana, y en el Puerto, un cabo que se tensa, una grúa y una sirena de niebla, pero tan flojos que hay que
-// buscarlos.
+// su campana; en el Puerto, un cabo que se tensa, una grúa y una sirena de niebla, y en el Archivo, alguien que pasa
+// páginas, un cajón y un sello, pero tan flojos que hay que buscarlos.
 //
 // La lluvia no es ruido: son miles de golpes pequeños. Lo que la distingue del siseo de una radio es que se oyen
 // sueltas las gotas de cerca, cada una en su sitio y con la nota de lo que moja: chapa, cristal, un charco.
@@ -228,6 +228,51 @@ function sirena(segundos, nota) {
 		}
 	}
 	return salida;
+}
+
+/**
+ * Una hoja que se pasa: los dedos la levantan, cruza el aire y cae sobre las demás. El roce sube de tono mientras la hoja
+ * se dobla, y encima van los crujidos del papel, que son lo que se reconoce.
+ */
+function hoja(azar, donde, cuando, volumen, lado) {
+	const dura = azar.entre(0.55, 0.85);
+	const forma = porPuntos([[0, 0], [dura * 0.22, 0.55], [dura * 0.42, 0.3], [dura * 0.74, 1], [dura, 0]]);
+	const aire = barrer(ruido(azar, dura), (t) => 700 + 1500 * Math.sin((Math.PI * t) / dura / 1.3), 0.8);
+	donde.poner(conForma(aire, (t) => forma(t) ** 1.5), cuando, volumen * 0.5, lado);
+	const crujidos = varias(6, () => golpear(azar, [[azar.entre(900, 1700), 1, 0.006], [azar.entre(1900, 3300), 0.7, 0.004]], { blando: 0.2, roce: 0.5, tono: 2400 }));
+	for (let t = 0.03; t < dura; t += azar.entre(0.008, 0.05)) {
+		donde.poner(crujidos[Math.floor(azar.entre(0, 6))], cuando + t, volumen * forma(t) * azar.uno() ** 2, lado);
+	}
+	const cae = golpear(azar, [[190, 1, 0.03], [420, 0.5, 0.02]], { blando: 3, varia: 0.1 });
+	donde.poner(cae, cuando + dura * 0.8, volumen * 0.7, lado);
+}
+
+/** Un cajón del fichero: corre por sus guías de madera, se pasan unas cuantas fichas con el dedo, y se cierra. */
+function cajon(azar, donde, cuando, fichas, volumen, lado) {
+	const correr = (desde, dura) => {
+		const guias = tirones(azar, dura, (t) => 60 + 90 * Math.sin((Math.PI * t) / dura), 0.35);
+		const madera = resonar(guias, [[168, 1, 0.03], [305, 0.8, 0.022], [590, 0.4, 0.014], [1080, 0.15, 0.008]]);
+		donde.poner(conForma(madera, porPuntos([[0, 0], [dura * 0.3, 1], [dura * 0.8, 0.7], [dura, 0]])), desde, volumen * 0.13, lado);
+	};
+	const tope = (desde, cuanto) =>
+		donde.poner(golpear(azar, [[112, 1, 0.12], [214, 0.8, 0.08], [388, 0.45, 0.05], [820, 0.15, 0.02]], { blando: 1.8, varia: 0.05 }), desde, volumen * cuanto, lado);
+	correr(cuando, 0.6);
+	tope(cuando + 0.56, 0.7);
+	let t = cuando + 1;
+	for (let i = 0; i < fichas; i++) {
+		const carton = golpear(azar, [[azar.entre(480, 640), 1, 0.014], [azar.entre(1100, 1500), 0.6, 0.008]], { blando: 0.6, roce: 0.3, tono: 2000 });
+		donde.poner(carton, t, volumen * azar.entre(0.2, 0.36), lado);
+		t += azar.entre(0.09, 0.2);
+	}
+	correr(t + 0.5, 0.45);
+	tope(t + 0.92, 1);
+}
+
+/** Un sello de goma: primero en el tampón, blando, y luego en el papel, con la mesa debajo. */
+function sello(azar, donde, cuando, volumen, lado) {
+	donde.poner(golpear(azar, [[150, 1, 0.05], [290, 0.5, 0.035]], { blando: 4, varia: 0.05 }), cuando, volumen * 0.5, lado);
+	const mesa = golpear(azar, [[97, 1, 0.15], [182, 0.8, 0.1], [341, 0.45, 0.06], [720, 0.18, 0.025]], { blando: 1.6, roce: 0.12, tono: 1500, varia: 0.03 });
+	donde.poner(mesa, cuando + azar.entre(0.42, 0.5), volumen, lado);
 }
 
 /** Le pone el eco del sitio a todo lo que hay puesto. */
@@ -510,6 +555,56 @@ export const LUGARES = {
 			// El mar abierto, detrás del espigón.
 			s.sumar(cortina(azar, T, 180, 1500, 0.5), 0.11);
 			s.sumar(cortina(azar, T, 60, 200, 0.5), 0.26);
+			return s.canales;
+		}
+	},
+	/**
+	 * El Archivo Municipal, para sus dos salas: el silencio de una biblioteca, que está hecho de cosas pequeñas. Alguien pasa
+	 * páginas, alguien abre un cajón del fichero y en una ventanilla sellan un papel. Un reloj de pared, en la otra punta, va
+	 * a segundo por golpe, y las lámparas verdes zumban en la, tan flojo que solo se nota cuando faltan.
+	 */
+	p06: {
+		nombre: 'p06_ambiente',
+		subtitulo: 'silencio de biblioteca; páginas y un reloj de pared, a lo lejos',
+		opus: '40k',
+		aac: '64k',
+		hacer(azar) {
+			const T = 36;
+			const s = new Sitio(T);
+			// Dos que leen, uno a cada lado. Ninguno lleva un paso que se pueda seguir, y están a unas mesas de aquí: el
+			// papel de cerca es todo siseo, y despertaría a cualquiera.
+			const papel = new Sitio(T);
+			for (const [cuando, volumen, lado] of [
+				[1.8, 0.2, 0.3], [6.1, 0.16, 0.74], [8.3, 0.19, 0.32], [15.2, 0.2, 0.27], [16.4, 0.14, 0.3],
+				[20.9, 0.17, 0.78], [27.2, 0.2, 0.3], [31.6, 0.16, 0.72], [34.1, 0.18, 0.34]
+			]) hoja(azar, papel, cuando, volumen, lado);
+			s.sumar(papel.canales.map((c) => filtrar(filtrar(c, 'graves', 2100, EN_BUCLE), 'graves', 3200, EN_BUCLE)), 0.5);
+			cajon(azar, s, 10.7, 9, 0.12, 0.14);
+			cajon(azar, s, 29.1, 4, 0.05, 0.6);
+			sello(azar, s, 18.3, 0.13, 0.82);
+			sello(azar, s, 19.4, 0.11, 0.82);
+			// Lo que está en la otra punta: el reloj, y alguien que cruza sobre el mármol.
+			const lejos = new Sitio(T);
+			reloj(azar, lejos, { golpes: 36, caja: [[242, 1, 0.07], [418, 0.7, 0.05], [905, 0.4, 0.024], [1760, 0.2, 0.012]], volumen: 0.16, lado: 0.62, cojea: 0.015 });
+			const suela = varias(5, () => golpear(azar, [[156, 1, 0.05], [330, 0.6, 0.035], [790, 0.3, 0.018]], { blando: 1, roce: 0.2, tono: 1500, varia: 0.05 }));
+			for (let i = 0; i < 9; i++) {
+				lejos.poner(suela[i % 5], 22.6 + i * 0.61 + azar.entre(-0.025, 0.025), 0.13 * Math.sin((Math.PI * (i + 0.8)) / 9.6), 0.2 + i * 0.06);
+			}
+			s.sumar(lejos.canales.map((c) => filtrar(c, 'graves', 1700, EN_BUCLE)), 0.45);
+			const [izquierda, derecha] = lejos.canales;
+			const junto = izquierda.map((m, i) => (m + derecha[i]) / 2);
+			s.sumar(eco(junto, { cola: 2.6, brillo: 1500, ...EN_BUCLE }), 0.6);
+			// Techos altos, mármol y mucho papel, que se come los agudos.
+			conEco(s, { cola: 1.9, brillo: 1700 }, 0.3);
+			// Las lámparas: dos notas casi iguales, una a cada lado, con vueltas enteras en el bucle.
+			for (const [nota, volumen, lado] of [[110, 0.0045, 0.32], [110.25, 0.0038, 0.7]]) {
+				const giro = (2 * Math.PI * Math.round(nota * T)) / (T * RITMO);
+				const zumba = vacio(T).map((_, i) => Math.sin(giro * i) + 0.7 * Math.sin(2 * giro * i) + 0.35 * Math.sin(4 * giro * i) + 0.12 * Math.sin(6 * giro * i));
+				s.poner(zumba, 0, volumen, lado);
+			}
+			// El aire de una sala grande y, detrás de los ventanales, la ciudad.
+			s.sumar(cortina(azar, T, 180, 1500, 0.3), 0.034);
+			s.sumar(cortina(azar, T, 70, 230, 0.4), 0.07);
 			return s.canales;
 		}
 	}

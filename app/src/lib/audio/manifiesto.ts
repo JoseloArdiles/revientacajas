@@ -214,6 +214,23 @@ export const MANIFIESTO: Manifiesto = {
 				pista: { webm: '/audio/p05_musica.704859fd.webm', m4a: '/audio/p05_musica.7e1247b8.m4a' },
 				subtitulo: 'música: bandoneón lento y metales graves'
 			}
+		},
+		p06: {
+			ambiente: {
+				archivos: {
+					webm: '/audio/p06_ambiente.f4c805d3.webm',
+					m4a: '/audio/p06_ambiente.e5779951.m4a'
+				},
+				inicio: 0.1,
+				duracion: 36,
+				subtitulo: 'silencio de biblioteca; páginas y un reloj de pared, a lo lejos'
+			},
+			musica: {
+				ritmo: { ppm: 80, pulsos: 4, compases: 22 },
+				inicio: 0.1,
+				pista: { webm: '/audio/p06_musica.94d46b50.webm', m4a: '/audio/p06_musica.78ff4bc1.m4a' },
+				subtitulo: 'música: cuarteto de cuerda en pizzicato'
+			}
 		}
 	}
 };

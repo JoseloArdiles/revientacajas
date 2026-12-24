@@ -168,6 +168,25 @@
 		<path class="canto" d="M19 90H36V98H54V90H87L91 105H15Z" fill="var(--chapa)" />
 		<path d="M19 90H36V98H54V90H87L91 105H15Z" fill="url(#{id}-luz)" />
 		<path d="M61 94.5H83M61 100H84" stroke="var(--chapa-sombra)" stroke-width="2.6" />
+	{:else if cual === 'trofeo_pase_de_visita'}
+		<!-- El pase, con su ojo y su contorno discontinuo, detrás de un cristal: se mira, pero ya no se lo lleva nadie. -->
+		<path class="canto" d="M14 104H106L110 115H10Z" fill="var(--baquelita)" />
+		<path class="canto" d="M32 92H42L46 105H28ZM78 92H88L92 105H74Z" fill="url(#{id}-laton)" />
+		<path class="canto" fill-rule="evenodd" d="M15 9H105V98H15ZM23 17V90H97V17Z" fill="var(--tabla)" />
+		<path d="M15 9 23 17V90L15 98ZM15 98 23 90H97L105 98Z" fill="#000" fill-opacity=".22" />
+		<path d="M15.500 9.500H104.500L102 12H18Z" fill="#fff" fill-opacity=".25" />
+		<path d="M23.500 17.500H96.500V89.500H23.500Z" fill="var(--granate)" stroke="url(#{id}-laton)" stroke-width="2.4" />
+		<path d="M60 18V24L45 33M60 24 75 33" fill="none" stroke="var(--placa)" stroke-width="2.4" />
+		<circle cx="60" cy="24" r="2.600" fill="url(#{id}-laton)" />
+		<path class="canto" d="M33 31H87A4 4 0 0 1 91 35V80A4 4 0 0 1 87 84H33A4 4 0 0 1 29 80V35A4 4 0 0 1 33 31Z" fill="var(--marfil-esfera)" />
+		<path d="M32.500 34.500H87.500V80.500H32.500Z" fill="none" stroke="var(--cardenillo)" stroke-width="2" stroke-dasharray="4.200 3" />
+		<text x="60" y="48.500">Visita</text>
+		<path d="M41 62C49 51.500 71 51.500 79 62 71 72.500 49 72.500 41 62Z" fill="#fff" stroke="var(--tinta-esfera)" stroke-width="2.4" />
+		<circle cx="60" cy="62" r="6.800" fill="var(--cardenillo)" />
+		<circle cx="60" cy="62" r="3" fill="var(--tinta-esfera)" />
+		<path class="renglon" d="M45 76H75" />
+		<path d="M25 19H50L25 58ZM58 19H64L25 80V70Z" fill="#fff" fill-opacity=".13" />
+		<path class="canto" d="M15 9H28L15 22ZM92 9H105V22ZM15 85 28 98H15ZM105 85V98H92Z" fill="url(#{id}-laton)" />
 	{:else}
 		<path class="canto" d="M34 100H86L92 115H28Z" fill="var(--baquelita)" />
 		<path class="canto" d="M55 74H65V90L74 100H46L55 90Z" fill="url(#{id}-laton)" />

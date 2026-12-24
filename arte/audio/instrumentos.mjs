@@ -363,5 +363,33 @@ export function casco(azar, _, __, fuerza) {
 	return golpear(azar, chapa, { blando: 5, varia: 0.02 }).map((m) => m * fuerza);
 }
 
+// --- El cuarteto del Archivo ----------------------------------------------------------------------------------------
+
+/**
+ * La familia del violín, pulsada con la yema. La cuerda se apaga enseguida, y antes cuanto más arriba: lo que queda es la
+ * madera, y por ella se distinguen unos de otros. `madera` son las notas que refuerza cada caja (`[hercios, ancho,
+ * cuánto]`): la del aire, la de la tapa y la del puente. `cola`, lo que tarda en apagarse la nota más grave.
+ */
+const pizzicato = ({ madera, grave, cola }) => (azar, nota, dura, fuerza) => {
+	const cierra = 0.14;
+	const segundos = dura + cierra;
+	const caja = (f) => 0.28 + madera.reduce((s, [en, ancho, cuanto]) => s + cuanto * Math.exp(-(((f - en) / ancho) ** 2)), 0);
+	const pesos = Array.from({ length: 15 }, (_, n) =>
+		n && (Math.abs(Math.sin(Math.PI * n * 0.17)) + 0.06) * n ** -0.5 * Math.exp(-((n - 1) * nota) / (520 + 560 * fuerza)) * caja(n * nota));
+	const apaga = cola * (grave / nota) ** 0.55;
+	const cuerda = soplar(segundos, nota, 14, (t) => 1 + 0.005 * Math.exp(-t / 0.03), (n, t) =>
+		pesos[n] * Math.exp((-6.9 * t * (1 + 0.45 * (n - 1))) / apaga));
+	const forma = soltar(dura, cierra);
+	const salida = conForma(cuerda, (t) => Math.min(1, t / 0.005) * forma(t) * fuerza);
+	const golpe = golpear(azar, madera.map(([en, , cuanto]) => [en, cuanto, 0.045]), { blando: 2.2, varia: 0.05 });
+	golpe.forEach((m, i) => i < salida.length && (salida[i] += m * 0.09 * fuerza));
+	const yema = conForma(entreFrecuencias(ruido(azar, 0.035), 350, 1700), golpeSeco(0.003, 0.03));
+	yema.forEach((m, i) => i < salida.length && (salida[i] += m * 0.035 * fuerza));
+	return salida;
+};
+export const violin = pizzicato({ madera: [[285, 60, 0.7], [470, 120, 0.9], [980, 380, 0.45]], grave: 196, cola: 1.7 });
+export const viola = pizzicato({ madera: [[225, 50, 0.8], [375, 100, 0.9], [760, 300, 0.4]], grave: 131, cola: 2.1 });
+export const violonchelo = pizzicato({ madera: [[106, 34, 0.55], [205, 70, 1], [370, 130, 0.75], [700, 260, 0.35]], grave: 65, cola: 3.4 });
+
 /** Las que no tocan notas. */
 export const PERCUSION = [barrido, toque, tic, tac, martillo, lima, junta, casco];
