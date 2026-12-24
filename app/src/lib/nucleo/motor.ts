@@ -110,8 +110,8 @@ export async function cargarMotor(
 }
 
 /**
- * Manda una acción al núcleo. Si le faltan distritos, los descarga antes: el repaso y el golpe del día
- * mezclan ruedas de varios.
+ * Manda una acción al núcleo. Si le faltan distritos, los descarga antes: el repaso, el golpe del día y,
+ * desde la parada 6, las cajas mezclan ruedas de varios.
  */
 export async function jugar(
 	motor: Motor,
@@ -121,7 +121,14 @@ export async function jugar(
 	for (;;) {
 		const falta = motor.falta_para(accion, minuto);
 		if (!falta) return motor.despachar(accion, minuto);
-		await cargarDistrito(motor, falta);
+		try {
+			await cargarDistrito(motor, falta);
+		} catch (e) {
+			// Una caja se puede empezar sin las ruedas de otras paradas. Si lo que falta es lo suyo, lo dirá el núcleo.
+			if (accion.tipo !== 'EmpezarCaja') throw e;
+			console.warn('Sin las ruedas de otra parada:', e);
+			return motor.despachar(accion, minuto);
+		}
 	}
 }
 

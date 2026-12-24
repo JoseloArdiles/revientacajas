@@ -4,7 +4,7 @@ use crate::mapa::{Conjunto, Mapa, ordenar_por};
 
 use serde::Serialize;
 
-use super::cerradura::Preferencias;
+use super::cerradura::{Preferencias, comprobar_ruedas};
 use super::{EnJuego, EstadoCaja, Partida};
 use crate::acciones::{Evento, InformeTaller};
 use crate::adaptacion::{VENTANA_DE_ZONA, Zona, zona};
@@ -138,9 +138,15 @@ impl Partida {
             return Err(ErrorNucleo::CajaBloqueada(id.0));
         }
         comprobar_cargada(catalogo, caja)?;
-        if !self.cajas.get(&id).is_some_and(EstadoCaja::a_medias) {
-            let estado = self.preparar(catalogo, caja, ahora)?;
-            self.cajas.insert(id.clone(), estado);
+        match self.cajas.get(&id) {
+            Some(EstadoCaja::Ruedas(ruedas)) if ruedas.actual().is_some() => {
+                comprobar_ruedas(catalogo, ruedas)?;
+            }
+            Some(a_medias) if a_medias.a_medias() => {}
+            _ => {
+                let estado = self.preparar(catalogo, caja, ahora)?;
+                self.cajas.insert(id.clone(), estado);
+            }
         }
         self.en_juego = Some(EnJuego::Caja(id));
         Ok(Vec::new())
@@ -183,9 +189,43 @@ impl Partida {
         Ok(EstadoRueda::nueva(fuente, variante, ahora))
     }
 
-    /// Las llaves de paradas anteriores que entran en esta caja (canon d.8). Se quedan fuera las de
-    /// distritos que no están cargados: para empezar una caja nunca hace falta descargar otro.
+    /// Las llaves de paradas anteriores que entran en esta caja (canon d.8). Si el distrito de alguna
+    /// no se ha podido descargar, entra la siguiente: sin conexión, la caja se empieza igual.
     fn intercaladas(&mut self, catalogo: &Catalogo, caja: &Caja) -> Vec<ConceptoId> {
+        let mut llaves = self.llaves_para_mezclar(catalogo, caja);
+        llaves.retain(|id| catalogo.retos_de(id).is_ok());
+        llaves.truncate(usize::from(caja.intercaladas));
+        llaves
+    }
+
+    /// El archivo que falta para mezclar en una caja las ruedas que le tocan. Conviene descargarlo antes
+    /// de empezarla, pero no es obligatorio.
+    pub(super) fn falta_para_mezclar(
+        &self,
+        catalogo: &Catalogo,
+        id: &CajaId,
+        ahora: u32,
+    ) -> Option<String> {
+        let caja = catalogo.caja(id)?;
+        if self.cajas.get(id).is_some_and(EstadoCaja::a_medias) {
+            return None;
+        }
+        // Con el mismo azar que al empezarla: salen las mismas llaves.
+        let mut copia = self.clone();
+        copia.pasar_el_tiempo(ahora, true);
+        let llaves = copia.llaves_para_mezclar(catalogo, caja);
+        let suyas = llaves.iter().take(usize::from(caja.intercaladas));
+        suyas
+            .filter_map(|llave| match catalogo.retos_de(llave) {
+                Err(ErrorNucleo::SinCargar { archivo }) => Some(archivo),
+                _ => None,
+            })
+            .next()
+    }
+
+    /// Las que podrían entrar, primero las que más falta hacen. No depende de qué distritos estén
+    /// cargados.
+    fn llaves_para_mezclar(&mut self, catalogo: &Catalogo, caja: &Caja) -> Vec<ConceptoId> {
         let sin_mezclar = !self.juego.intercalado
             || caja.parada < PRIMERA_CON_INTERCALADAS
             // Los pasos de un montaje van seguidos.
@@ -200,7 +240,6 @@ impl Partida {
                 CAJAS_INTERCALABLES.contains(&llave.caja)
                     && catalogo.parada_de(id).is_some_and(|p| p < caja.parada)
                     && catalogo.se_practica(id)
-                    && catalogo.retos_de(id).is_ok()
             })
             .map(|(id, _)| id.clone())
             .collect();
@@ -208,7 +247,6 @@ impl Partida {
         self.azar.barajar(&mut llaves);
         let hoy = self.dia();
         ordenar_por(&mut llaves, |id| !self.conceptos[id].pide_repaso(hoy));
-        llaves.truncate(usize::from(caja.intercaladas));
         llaves
     }
 

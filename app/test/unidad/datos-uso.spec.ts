@@ -319,7 +319,7 @@ test('nada de lo que se escribe llega a los hechos', () => {
 	const contenido = new URL('../../static/contenido/', import.meta.url);
 	const texto = (ruta: string) => readFileSync(new URL(ruta, contenido), 'utf8');
 	const real = JSON.parse(texto('indice.json')) as {
-		cajas: object[];
+		cajas: { id: string; parada: number; ranuras?: { variantes: string[] }[] }[];
 		distritos: { parada: number; tras?: number[]; archivos: { ruta: string }[] }[];
 	};
 	const puerto = real.distritos.find((d) => d.parada === 5)!;
@@ -334,19 +334,15 @@ test('nada de lo que se escribe llega a los hechos', () => {
 	};
 	const reto = retos.find((r) => r.cuerpo.Hueco?.modo === 'Escribir')!;
 	delete puerto.tras;
-	const caja = '05-el-puerto/hucha-de-prueba';
-	real.cajas.push({
-		id: caja,
-		parada: 5,
-		nombre: 'La hucha de la prueba',
-		clase: 'Hucha',
-		ranuras: [{ concepto: reto.conceptos[0], nivel: reto.nivel, variantes: [reto.id] }]
-	});
+	const caja = real.cajas.find((c) => c.ranuras?.some((r) => r.variantes.includes(reto.id)))!;
+	caja.ranuras = caja.ranuras!.filter((r) => r.variantes.includes(reto.id));
+	caja.ranuras[0]!.variantes = [reto.id];
+	real.cajas = [caja, ...real.cajas.filter((c) => c !== caja)];
 
 	const jugada = new Jugada(JSON.stringify(real), [distrito]);
 	const { perfil } = jugada.motor.vista();
 	jugada.hacer({ tipo: 'CambiarPerfil', perfil: { ...perfil, alias: MARCA } });
-	jugada.empezar(caja);
+	jugada.empezar(caja.id);
 	jugada.hacer({ tipo: 'PedirPista', reto: jugada.reto.id });
 	jugada.responder({ tipo: 'Huecos', valores: reto.cuerpo.Hueco!.huecos.map(() => MARCA) });
 	const { sesion } = jugada.diario;

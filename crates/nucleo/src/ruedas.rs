@@ -189,6 +189,11 @@ impl Ruedas {
         self.cola.first().copied()
     }
 
+    /// Las ruedas que quedan por alinear.
+    pub fn pendientes(&self) -> impl Iterator<Item = &EstadoRueda> {
+        self.cola.iter().map(|n| &self.ruedas[usize::from(*n)])
+    }
+
     pub fn total(&self) -> u8 {
         self.ruedas.len() as u8
     }

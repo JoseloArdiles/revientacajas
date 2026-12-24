@@ -127,7 +127,7 @@ test('el contenido del juego se carga distrito a distrito', () => {
 		.map((ruta) => /guiones[\\/](.+)\.toml$/.exec(ruta)?.[1])
 		.filter((nombre) => nombre !== undefined);
 	expect(escritos.length).toBeGreaterThan(0);
-	expect(laminas.guiones()).toEqual(escritos.sort());
+	expect(laminas.guiones().toSorted()).toEqual(escritos.sort());
 	expect(laminas.guion('G05-mover-string', 320).id).toBe('G05-mover-string');
 	expect(() => laminas.cargar_distrito('{"laminas":{}}')).toThrow(/guiones/);
 });
@@ -213,7 +213,7 @@ test('dice qué falta por descargar antes de una acción', () => {
 	const contenido = new URL('../../static/contenido/', import.meta.url);
 	const texto = (ruta: string) => readFileSync(new URL(ruta, contenido), 'utf8');
 	const real = JSON.parse(texto('indice.json')) as {
-		cajas: object[];
+		cajas: { id: string; parada: number; ranuras?: { variantes: string[] }[] }[];
 		distritos: { parada: number; tras?: number[]; archivos: { ruta: string }[] }[];
 	};
 	const puerto = real.distritos.find((d) => d.parada === 5)!;
@@ -221,19 +221,15 @@ test('dice qué falta por descargar antes de una acción', () => {
 	const reto = (JSON.parse(texto(archivo!.ruta)) as { retos: Reto[] }).retos.find(
 		(r) => 'Compila' in r.cuerpo
 	)!;
-	// Una hucha con ese reto, en una parada abierta desde el principio.
+	// Su caja, con ese reto y nada más, es la primera de una parada abierta desde el principio.
 	delete puerto.tras;
-	const hucha = '05-el-puerto/hucha-de-prueba';
-	real.cajas.push({
-		id: hucha,
-		parada: 5,
-		nombre: 'La hucha de la prueba',
-		clase: 'Hucha',
-		ranuras: [{ concepto: reto.conceptos[0], nivel: reto.nivel, variantes: [reto.id] }]
-	});
+	const caja = real.cajas.find((c) => c.ranuras?.some((r) => r.variantes.includes(reto.id)))!;
+	caja.ranuras = caja.ranuras!.filter((r) => r.variantes.includes(reto.id));
+	caja.ranuras[0]!.variantes = [reto.id];
+	real.cajas = [caja, ...real.cajas.filter((c) => c !== caja)];
 
 	const motor = new Motor(JSON.stringify(real), undefined, SEMILLA);
-	const empezar = { tipo: 'EmpezarCaja', parada: 5, caja: hucha } as const;
+	const empezar = { tipo: 'EmpezarCaja', parada: 5, caja: caja.id } as const;
 	expect(motor.falta_para(empezar, 600)).toBe(archivo!.ruta);
 	motor.cargar_distrito(texto(archivo!.ruta));
 	expect(motor.falta_para(empezar, 600)).toBeUndefined();

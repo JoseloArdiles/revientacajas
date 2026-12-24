@@ -239,10 +239,18 @@ impl Partida {
 
     /// El archivo que hay que descargar antes de hacer algo, si falta alguno. Un repaso puede
     /// necesitar varios distritos: se pregunta otra vez después de cargar cada uno.
+    ///
+    /// Al empezar una caja puede ser el de una rueda de otra parada. Si ese no se puede descargar, la
+    /// caja se empieza igual, con otra rueda o con una menos.
     pub fn falta_para(&self, catalogo: &Catalogo, accion: Accion, ahora: u32) -> Option<String> {
+        let empieza = match &accion {
+            Accion::EmpezarCaja { caja, .. } => Some(caja.clone()),
+            _ => None,
+        };
         match self.clone().hacer(catalogo, accion, ahora) {
             Err(ErrorNucleo::SinCargar { archivo }) => Some(archivo),
-            _ => None,
+            Err(_) => None,
+            Ok(_) => self.falta_para_mezclar(catalogo, &empieza?, ahora),
         }
     }
 

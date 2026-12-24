@@ -8,7 +8,7 @@ use crate::mapa::{Conjunto, ordenar, ordenar_por};
 
 use serde::Serialize;
 
-use super::cerradura::{Mesa, Preferencias};
+use super::cerradura::{Mesa, Preferencias, comprobar_ruedas};
 use super::{EnJuego, Partida};
 use crate::acciones::{Asunto, Evento, FiltroRepaso};
 use crate::ajustes::TiempoContrarreloj;
@@ -110,8 +110,10 @@ impl Partida {
         let sigue = self
             .rondas
             .get(&clase)
-            .is_some_and(|r| r.asunto == asunto && r.dia == hoy && !r.terminada);
-        if !sigue {
+            .filter(|r| r.asunto == asunto && r.dia == hoy && !r.terminada);
+        if let Some(ronda) = sigue {
+            comprobar_ruedas(catalogo, &ronda.ruedas)?;
+        } else {
             // El golpe del día sale de la fecha y de la partida, no de lo que se haya jugado antes.
             let azar = (clase == ClaseRonda::GolpeDelDia).then(|| {
                 let suyo = Azar::desde_semilla(mezclar(&self.id, hoy));

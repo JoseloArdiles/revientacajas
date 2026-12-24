@@ -1324,6 +1324,16 @@ fn ideas_de(explicacion: &Explicacion) -> Vec<String> {
     ideas
 }
 
+/// Al volver a una caja o a una ronda a medias, sus ruedas pueden ser de un distrito que hoy todavía no
+/// se ha descargado.
+pub(super) fn comprobar_ruedas(catalogo: &Catalogo, ruedas: &Ruedas) -> Result<(), ErrorNucleo> {
+    let mut retos = ruedas.pendientes().map(|rueda| &rueda.variante);
+    match retos.find(|id| catalogo.reto(id).is_none()) {
+        Some(id) => Err(falta_el_reto(catalogo, id)),
+        None => Ok(()),
+    }
+}
+
 /// Un reto que está en el índice y no se encuentra: casi siempre, porque falta cargar su distrito.
 fn falta_el_reto(catalogo: &Catalogo, reto: &RetoId) -> ErrorNucleo {
     let archivo = catalogo

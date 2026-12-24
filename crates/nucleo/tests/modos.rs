@@ -118,6 +118,80 @@ fn repasar_puede_pedir_varios_distritos() {
     partida
         .despachar(&sin_cargar, empezar_ronda(REPASO), ahora)
         .unwrap();
+    // Al recargar la página, la ronda sigue a medias y los distritos hay que volver a pedirlos.
+    let (indice, _) = ciudad_por_partes(|_| {});
+    let otra_vez = Catalogo::nuevo(indice).unwrap();
+    let falta = partida.falta_para(&otra_vez, empezar_ronda(REPASO), ahora);
+    assert!(pedidos.contains(&falta.unwrap()));
+}
+
+/// Solo con el Archivo cargado, y con dos llaves de otras paradas por repasar.
+fn en_el_archivo() -> (Catalogo, Vec<ArchivoDistrito<()>>, Partida, Accion) {
+    let (indice, archivos) = ciudad_por_partes(|_| {});
+    let mut catalogo = Catalogo::nuevo(indice).unwrap();
+    catalogo.cargar(archivos[2].clone()).unwrap();
+    let mut ciudad = Ciudad::nueva(5);
+    ciudad.terminar(&[1, 2]);
+    ciudad.poner_llave("C01.1", 2, -1, false);
+    ciudad.poner_llave("C02.1", 3, -1, false);
+    let empezar = Accion::EmpezarCaja {
+        parada: SEIS,
+        caja: CajaId("06/hucha".into()),
+    };
+    (catalogo, archivos, ciudad.partida, empezar)
+}
+
+/// De qué paradas vienen las ruedas que hay delante, además de la suya.
+fn ruedas_de_fuera(partida: &Partida, catalogo: &Catalogo) -> Vec<ConceptoId> {
+    let en_juego = partida.vista(catalogo).en_juego.unwrap();
+    let VistaCerradura::Ruedas { mut llaves, .. } = en_juego.cerradura else {
+        panic!("es la taquilla");
+    };
+    llaves.retain(|id| !id.0.starts_with("C06"));
+    llaves.sort();
+    llaves
+}
+
+#[test]
+fn una_caja_pide_los_distritos_de_las_ruedas_que_mezcla() {
+    let (mut catalogo, archivos, mut partida, empezar) = en_el_archivo();
+    let ahora = 100 * 24 * 60 + 600;
+    let mut pedidos = Vec::new();
+    while let Some(archivo) = partida.falta_para(&catalogo, empezar.clone(), ahora) {
+        let suyo = archivos.iter().find(|a| a.distrito == archivo).unwrap();
+        catalogo.cargar(suyo.clone()).unwrap();
+        pedidos.push(archivo);
+    }
+    pedidos.sort();
+    assert_eq!(pedidos, ["01-descampado", "02-metro"]);
+    partida
+        .despachar(&catalogo, empezar.clone(), ahora)
+        .unwrap();
+    assert_eq!(
+        ruedas_de_fuera(&partida, &catalogo),
+        ["C01.1", "C02.1"].map(llave)
+    );
+
+    // Al volver otro día a la caja a medias, sus ruedas de fuera sí hacen falta.
+    let (sin_cargar, ..) = en_el_archivo();
+    let falta = partida.falta_para(&sin_cargar, empezar.clone(), ahora);
+    assert!(pedidos.contains(&falta.unwrap()));
+    let error = partida.despachar(&sin_cargar, empezar, ahora);
+    assert!(matches!(error, Err(ErrorNucleo::SinCargar { .. })));
+}
+
+#[test]
+fn sin_conexion_la_caja_se_empieza_con_las_ruedas_que_haya() {
+    let (mut catalogo, archivos, partida, empezar) = en_el_archivo();
+    let ahora = 100 * 24 * 60 + 600;
+    let mut sola = partida.clone();
+    sola.despachar(&catalogo, empezar.clone(), ahora).unwrap();
+    assert!(ruedas_de_fuera(&sola, &catalogo).is_empty());
+    // Con uno solo de los dos distritos, entra la suya.
+    catalogo.cargar(archivos[1].clone()).unwrap();
+    let mut con_una = partida;
+    con_una.despachar(&catalogo, empezar, ahora).unwrap();
+    assert_eq!(ruedas_de_fuera(&con_una, &catalogo), [llave("C02.1")]);
 }
 
 #[test]
