@@ -247,11 +247,12 @@
 		opacity: 0.65;
 		stroke-linejoin: round;
 	}
-	/* Los casilleros sí, para señalar su nombre en el código; su halo, que puede salirse, no. */
+	/* Los casilleros sí, para señalar su nombre en el código; su halo, que puede salirse, no. Ni el marco de señalado:
+	   si desaparece con el ratón encima, Safari no avisa de que ha salido del casillero, y se queda encendido. */
 	.se-senala {
 		pointer-events: auto;
 	}
-	.se-senala .halo {
+	.se-senala :is(.halo, .senalado) {
 		pointer-events: none;
 	}
 	.senalado {
