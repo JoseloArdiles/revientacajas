@@ -1,0 +1,65 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.12"
+tipo = "elegir_tipo"
+titulo = "Cinco textos sobre la mesa"
+nivel = "N1"
+conceptos = ["C07.2", "C05.2"]
+estado = "borrador"
+enunciado = "Hay cinco textos sobre la mesa de recortes. Mira cómo nace cada uno en el programa: ¿de qué tipo es?"
+libro = "4.3"
+explicacion = """
+La pregunta es quién tiene las letras. `String::from` encarga una taquilla, y quien la pide se queda con la llave: eso es un
+`String`, mida lo que mida. Un [[literal]] está en la pared, y un [[recorte]] mira un trozo de algo que ya existe. Ninguno de los dos
+tiene letras suyas, y por eso los dos son `&str`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada fila, la misma pregunta: ¿este texto tiene letras suyas o mira unas que están en otro sitio?" },
+    { herramienta = "rayos_x", texto = "Mira por dónde empieza cada ejemplo: por unas comillas, por `String::from` o por un `&`. Y si lleva un rango, es un trozo." },
+    { herramienta = "chuleta", texto = "`let hoja = \"mapa\";` guarda un `&str`. `let nota = String::from(\"mapa\");`, un `String`. Y `let trozo = &nota[..2];`, otra vez un `&str`." },
+]
+
+[elegir_tipo]
+modo = "tabla"
+opciones = ["String", "&String", "&str", "char"]
+
+[[elegir_tipo.filas]]
+dato = "El letrero de la puerta"
+variable = "letrero"
+valor = '"Silencio"'
+mejor = "&str"
+feedback_general = "Unas comillas dobles y nada más: es un literal. Está en la pared del programa, y se mira con un `&str`."
+
+[[elegir_tipo.filas]]
+dato = "Un parte que irá creciendo"
+variable = "parte"
+valor = 'String::from("niebla")'
+mejor = "String"
+feedback_general = "`String::from` encarga una taquilla, y `parte` tiene la llave. Es un `String`, y por eso puede crecer."
+
+[[elegir_tipo.filas]]
+dato = "La inicial de otro parte"
+variable = "trozo"
+valor = '&String::from("ya")[..1]'
+mejor = "&str"
+feedback_general = "El trozo de un `String` no es otro `String`: no tiene taquilla propia. Mira una letra de la que ya hay, y eso es un `&str`. Un `char` va entre comillas simples: `'y'`."
+
+[[elegir_tipo.filas]]
+dato = "Medio letrero"
+variable = "medio"
+valor = '&"Silencio"[..4]'
+mejor = "&str"
+feedback_general = "El literal era un `&str`, y su trozo también lo es: mira cuatro letras de la misma pared."
+
+[[elegir_tipo.filas]]
+dato = "Una respuesta corta"
+variable = "respuesta"
+valor = 'String::from("no")'
+mejor = "String"
+feedback_general = "Son dos letras, y es un `String`. El tipo no depende de lo largo que sea un texto, sino de si tiene letras suyas."
+
+[porque]
+razones = [
+    { texto = "Un `&str` solo mira letras; un `String` tiene las suyas", correcta = true },
+    { texto = "Un `&str` es un texto corto; un `String`, uno largo", malentendido = "str-es-texto-corto" },
+    { texto = "Un trozo de un `String` es otro `String`, más pequeño", malentendido = "el-recorte-copia" },
+]

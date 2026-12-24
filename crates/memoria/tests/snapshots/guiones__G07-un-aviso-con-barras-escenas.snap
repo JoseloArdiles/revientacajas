@@ -1,0 +1,57 @@
+---
+source: crates/memoria/tests/guiones.rs
+assertion_line: 57
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `aviso` (String) es dueño de la taquilla 08: «Reme/faro/ya», 12 de 12 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «Reme/faro/ya», 12 de Some(12), ocupada
+── Paso 3 · línea 3
+   Línea 3: `quien` recibe un pase de visita sobre un trozo de `aviso`, «Reme». Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+     c7 quien: &str, vivo, pase p6
+   taquilla t3 n.º 08: «Reme/faro/ya», 12 de Some(12), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 4 }, titular Some("c7"), cinta 3-6
+── Paso 4 · línea 4
+   Línea 4: `donde` recibe un pase de visita sobre un trozo de `aviso`, «far». Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+     c7 quien: &str, vivo, pase p6
+     c9 donde: &str, vivo, pase p8
+   taquilla t3 n.º 08: «Reme/faro/ya», 12 de Some(12), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 4 }, titular Some("c7"), cinta 3-6
+   pase p8 Visita sobre Tramo { taquilla: "t3", desde: 5, hasta: 8 }, titular Some("c9"), cinta 4-6
+── Paso 5 · línea 5
+   Línea 5: `cuando` recibe un pase de visita sobre un trozo de `aviso`, «ya». Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+     c7 quien: &str, vivo, pase p6
+     c9 donde: &str, vivo, pase p8
+     c11 cuando: &str, vivo, pase p10
+   taquilla t3 n.º 08: «Reme/faro/ya», 12 de Some(12), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 4 }, titular Some("c7"), cinta 3-6
+   pase p8 Visita sobre Tramo { taquilla: "t3", desde: 5, hasta: 8 }, titular Some("c9"), cinta 4-6
+   pase p10 Visita sobre Tramo { taquilla: "t3", desde: 10, hasta: 12 }, titular Some("c11"), cinta 5-6
+── Paso 6 · línea 6
+   Línea 6: `quien` usa su pase de visita. `donde` usa su pase de visita. `cuando` usa su pase de visita.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+     c7 quien: &str, vivo, pase p6
+     c9 donde: &str, vivo, pase p8
+     c11 cuando: &str, vivo, pase p10
+   taquilla t3 n.º 08: «Reme/faro/ya», 12 de Some(12), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 4 }, titular Some("c7"), cinta 3-6
+   pase p8 Visita sobre Tramo { taquilla: "t3", desde: 5, hasta: 8 }, titular Some("c9"), cinta 4-6
+   pase p10 Visita sobre Tramo { taquilla: "t3", desde: 10, hasta: 12 }, titular Some("c11"), cinta 5-6
+── Paso 7 · línea 7
+   Línea 7: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «Reme/faro/ya», 12 de Some(12), vaciada en la línea 7
+cinta p6 (Some("quien"), Visita): líneas 3 a 6
+cinta p8 (Some("donde"), Visita): líneas 4 a 6
+cinta p10 (Some("cuando"), Visita): líneas 5 a 6

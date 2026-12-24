@@ -1,0 +1,86 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.17"
+tipo = "encontrar_bug"
+titulo = "Un aviso con barras"
+nivel = "N2"
+conceptos = ["C07.1"]
+estado = "borrador"
+enunciado = "El aviso trae tres datos separados por barras, y el programa tiene que imprimir `Reme: faro, ya`. Pero se come una letra. Toca la línea culpable y arréglala:"
+codigo = '''
+fn main() {
+    let aviso = String::from("Reme/faro/ya");
+    let quien = &aviso[..4];
+    let donde = &aviso[5..8];
+    let cuando = &aviso[10..];
+    println!("{quien}: {donde}, {cuando}");
+}
+'''
+libro = "4.3"
+explicacion = """
+La `f` de `faro` es la posición 5 y la `o`, la 8. Con `[5..8]` el [[recorte]] se para antes de la 8, y sale `far`. El segundo número
+tiene que ser el de la primera posición que ya no se quiere: la 9, donde está la barra. Lo mismo hace `quien`: se para antes de la 4,
+que es la otra barra, y por eso sale bien.
+"""
+guion = "G07-un-aviso-con-barras"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué letra falta? Busca su posición y mira si entra en el recorte que la tendría que tomar." },
+    { herramienta = "rayos_x", texto = "Numera las letras de `aviso` desde el 0, contando también las barras. Después, compara los bordes de los tres recortes.", lineas = [2, 3, 4, 5], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con `let ruta = \"sur/puente\";`, `&ruta[4..9]` es `puent`: la última `e` es la 9, y ahí se para. `&ruta[4..10]` sí es `puente`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Reme: far, ya
+'''
+
+[encontrar_bug]
+salida_esperada = '''
+Reme: faro, ya
+'''
+lineas_culpables = [4]
+modo_arreglo = "escribir"
+arreglos = [
+    { linea = 4, texto = "    let donde = &aviso[5..9];" },
+    { linea = 4, texto = "    let donde = &aviso[5..=8];", nota = "También vale: con `..=`, como en un `for`, el último número sí entra. En los recortes se usa más `5..9`." },
+]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 4
+texto = "    let donde = &aviso[5..];"
+malentendido = "al-rango-le-faltan-numeros"
+feedback = "Ahora entra la `o`, y todo lo de detrás: sin segundo número se llega hasta el final, y saldría `faro/ya`."
+resultado = "compila"
+salida = '''
+Reme: faro/ya, ya
+'''
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 4
+texto = "    let donde = &aviso[4..9];"
+malentendido = "el-principio-tampoco-entra"
+feedback = "El final ya está bien. Pero el primer número sí entra, y la 4 es una barra: saldría `/faro`. La `f` es la 5."
+resultado = "compila"
+salida = '''
+Reme: /faro, ya
+'''
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 4
+texto = "    let donde = &aviso[5..10];"
+malentendido = "posiciones-desde-uno"
+feedback = "Una de más: saldría `faro/`. Contando desde el 0, la `o` es la 8, y hay que parar en la 9."
+resultado = "compila"
+salida = '''
+Reme: faro/, ya
+'''
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 3
+malentendido = "al-rango-le-faltan-numeros"
+feedback = "Al rango le falta un número, pero no es un error: se empieza por el principio, y sale `Reme`. La letra que falta es de otro dato."
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 6
+malentendido = "el-mensaje-es-lo-que-falla"
+feedback = "Ahí se nota el fallo, pero no nace ahí. Esta línea imprime lo que mira cada variable: a una de ellas ya le falta la letra."

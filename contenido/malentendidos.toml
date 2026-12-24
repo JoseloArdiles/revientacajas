@@ -1653,6 +1653,18 @@ descripcion = "Cree que la función recibe la fila entera, aunque se le entregue
 cuaderno = "La función solo ve lo que enmarca la ventanilla. De lo demás no sabe nada."
 
 [[malentendido]]
+id = "la-fila-se-mide-en-letras"
+concepto = "C07.6"
+descripcion = "Cree que en una fila de textos las posiciones y `len()` cuentan letras o bytes."
+cuaderno = "En una fila, cada posición es un elemento entero, mida lo que mida, y `len()` cuenta elementos."
+
+[[malentendido]]
+id = "el-tramo-es-otra-lista"
+concepto = "C07.6"
+descripcion = "Cree que un tramo de una lista es otra lista, y que se pide con `&Vec<u32>`."
+cuaderno = "Un tramo mira un trozo de la lista que ya hay. Su tipo es `&[u32]`, y no dice cuántos números trae."
+
+[[malentendido]]
 id = "el-recorte-ve-el-cambio"
 concepto = "C07.7"
 descripcion = "Cree que el recorte enseñará lo nuevo si cambia el original."

@@ -1,0 +1,60 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.15"
+tipo = "ordenar"
+titulo = "Tres titulares entre rayas"
+nivel = "N1"
+conceptos = ["C07.3", "C05.2"]
+estado = "borrador"
+enunciado = "`titular` escribe un texto entre rayas. Ordena las líneas para que salgan tres: `Última hora`, después `fuga` y, por último, `fuga de gallinas`. Sobran dos:"
+codigo = '''
+fn titular(texto: &str) {
+    println!("- {texto} -");
+}
+
+fn main() {
+    let nota = String::from("fuga de gallinas");
+    titular("Última hora");
+    titular(&nota[..4]);
+    titular(&nota);
+}
+'''
+libro = "4.3"
+explicacion = """
+Una sola firma, `&str`, vale para tres cosas distintas. El [[literal]] ya es un `&str` y entra tal cual. `&nota[..4]` es un
+[[recorte]], que también lo es. Y `&nota` es un `&String`, que Rust convierte solo. Lo que no entra es un `String` con su llave, venga
+de `nota` o recién hecho: la función pide un pase. El primer titular no usa `nota`, y puede ir antes o después de crearla.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La función pide un pase a un texto. ¿Qué líneas dan un pase y cuáles entregan un `String` entero, con su llave?" },
+    { herramienta = "rayos_x", texto = "Hay dos llamadas con `Última hora` y otras dos con `nota` sin recortar. Compara cada pareja con lo que pide la firma.", lineas = [1] },
+    { herramienta = "chuleta", texto = "Con `fn medir(t: &str) -> usize`, valen `medir(\"sol\")`, `medir(&mapa)` y `medir(&mapa[..2])`, si `mapa` es un `String`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+- Última hora -
+- fuga -
+- fuga de gallinas -
+'''
+
+[ordenar]
+fijas = [1, 2, 3, 5, 10]
+libres = [[6, 7]]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "titular(String::from(\"Última hora\"));"
+sustituye = 7
+malentendido = "string-y-str-iguales"
+feedback = "Las letras son las mismas, pero así se entrega un `String` recién hecho, con su llave, y se pide un pase. Un literal ya es un `&str`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 7 }]
+
+[[ordenar.trampas]]
+texto = "titular(nota);"
+sustituye = 9
+malentendido = "la-funcion-se-lo-queda-siempre"
+feedback = "Así se entrega la nota con su llave, y la función no la pide: solo quiere mirar un texto. Falta el `&`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 9 }]

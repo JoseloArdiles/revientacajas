@@ -1,0 +1,99 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.14"
+tipo = "hueco"
+titulo = "El teletipo teclea dos veces"
+nivel = "N1"
+conceptos = ["C07.3", "C07.1"]
+estado = "borrador"
+enunciado = "`teclear` pide un `&str`. Elige qué darle en cada llamada para que escriba primero `lluvia y viento` y después, solo `lluvia`:"
+codigo = '''
+fn teclear(texto: &str) {
+    println!("> {texto}");
+}
+
+fn main() {
+    let parte = String::from("lluvia y viento");
+    teclear(@@entero@@);
+    teclear(@@trozo@@);
+}
+'''
+libro = "4.3"
+explicacion = """
+La firma pide un pase a un texto, y por eso las dos llamadas llevan `&`. `&parte` es un `&String`, y Rust lo convierte solo en un
+`&str` del texto entero. `&parte[..6]` ya es un `&str`: el de las seis primeras letras. A `teclear` le da igual cuál le llegue. Con esa
+misma firma valdría también un [[literal]].
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La función no se queda con el texto: pide un pase para mirarlo. ¿Qué signo lleva delante un pase?" },
+    { herramienta = "rayos_x", texto = "Para la segunda llamada, cuenta las letras de `lluvia`. ¿Con qué número se para el recorte justo detrás?", lineas = [1, 6] },
+    { herramienta = "chuleta", texto = "Si `fn leer(t: &str)` y `let nota = String::from(\"sal ya\");`, `leer(&nota)` recibe `sal ya` y `leer(&nota[4..])`, solo `ya`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+> lluvia y viento
+> lluvia
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["parte[..6]", "&parte", "&parte[..6]", "parte"]
+
+[[hueco.huecos]]
+id = "entero"
+ancho = 11
+aceptadas = [{ texto = "&parte" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "parte"
+malentendido = "la-funcion-se-lo-queda-siempre"
+feedback = "Sin el `&` se entrega el parte con su llave, y `teclear` no la pide: quiere un pase."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 7 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&parte[..6]"
+malentendido = "el-pase-al-string-no-vale"
+feedback = "Es un `&str`, pero de seis letras: saldría `lluvia` a secas. Para el texto entero vale `&parte`, porque Rust convierte solo un `&String`."
+resultado = "compila"
+salida = '''
+> lluvia
+> lluvia
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "parte[..6]"
+malentendido = "str-sin-el-pase"
+feedback = "Son solo seis letras y, además, falta el `&`: un trozo de texto se entrega siempre con un pase."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 7 }]
+
+[[hueco.huecos]]
+id = "trozo"
+ancho = 11
+aceptadas = [{ texto = "&parte[..6]" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "parte[..6]"
+malentendido = "str-sin-el-pase"
+feedback = "Las letras son esas, pero falta el `&`. Un trozo puede medir cualquier cosa, y no se entrega suelto: se da un pase que lo mira."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 8 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&parte"
+malentendido = "un-recorte-es-otro-tipo"
+feedback = "Así saldría el parte entero otra vez. Un recorte también vale aquí: es justo un `&str`, lo que pide la firma."
+resultado = "compila"
+salida = '''
+> lluvia y viento
+> lluvia y viento
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "parte"
+malentendido = "la-funcion-se-lo-queda-siempre"
+feedback = "Sin el `&` se entrega el parte con su llave, y `teclear` no la pide: quiere un pase. Además, saldría entero."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 8 }]

@@ -1,0 +1,462 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R07.12. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R07.12-cinco-textos-sobre-la-mesa.toml
+---
+{
+  "reto": "R07.12",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "fila letrero tipo String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 27,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:27\n  |\n2 |     let letrero: String = \"Silencio\";\n  |                  ------   ^^^^^^^^^^ expected `String`, found `&str`\n  |                  |\n  |                  expected due to this\n  |\nhelp: try using a conversion method\n  |\n2 |     let letrero: String = \"Silencio\".to_string();\n  |                                     ++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&str`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila letrero tipo &String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 28,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:28\n  |\n2 |     let letrero: &String = \"Silencio\";\n  |                  -------   ^^^^^^^^^^ expected `&String`, found `&str`\n  |                  |\n  |                  expected due to this\n  |\n  = note: expected reference `&String`\n             found reference `&'static str`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&String`, found `&str`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "expected reference `&String`\n   found reference `&'static str`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila letrero tipo &str",
+      "compila": true
+    },
+    {
+      "nombre": "fila letrero tipo char",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:25\n  |\n2 |     let letrero: char = \"Silencio\";\n  |                  ----   ^^^^^^^^^^ expected `char`, found `&str`\n  |                  |\n  |                  expected due to this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `char`, found `&str`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila parte tipo String",
+      "compila": true
+    },
+    {
+      "nombre": "fila parte tipo &String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 26,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:26\n  |\n2 |     let parte: &String = String::from(\"niebla\");\n  |                -------   ^^^^^^^^^^^^^^^^^^^^^^ expected `&String`, found `String`\n  |                |\n  |                expected due to this\n  |\nhelp: consider borrowing here\n  |\n2 |     let parte: &String = &String::from(\"niebla\");\n  |                          +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&String`, found `String`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila parte tipo &str",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 23,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:23\n  |\n2 |     let parte: &str = String::from(\"niebla\");\n  |                ----   ^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found `String`\n  |                |\n  |                expected due to this\n  |\nhelp: consider borrowing here\n  |\n2 |     let parte: &str = &String::from(\"niebla\");\n  |                       +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `String`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila parte tipo char",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 23,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:23\n  |\n2 |     let parte: char = String::from(\"niebla\");\n  |                ----   ^^^^^^^^^^^^^^^^^^^^^^ expected `char`, found `String`\n  |                |\n  |                expected due to this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `char`, found `String`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila trozo tipo String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:25\n  |\n2 |     let trozo: String = &String::from(\"ya\")[..1];\n  |                ------   ^^^^^^^^^^^^^^^^^^^^^^^^ expected `String`, found `&str`\n  |                |\n  |                expected due to this\n  |\nhelp: try using a conversion method\n  |\n2 |     let trozo: String = (&String::from(\"ya\")[..1]).to_string();\n  |                         +                        +++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&str`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila trozo tipo &String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 26,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:26\n  |\n2 |     let trozo: &String = &String::from(\"ya\")[..1];\n  |                -------   ^^^^^^^^^^^^^^^^^^^^^^^^ expected `&String`, found `&str`\n  |                |\n  |                expected due to this\n  |\n  = note: expected reference `&String`\n             found reference `&str`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&String`, found `&str`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "expected reference `&String`\n   found reference `&str`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila trozo tipo &str",
+      "compila": true
+    },
+    {
+      "nombre": "fila trozo tipo char",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 23,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:23\n  |\n2 |     let trozo: char = &String::from(\"ya\")[..1];\n  |                ----   ^^^^^^^^^^^^^^^^^^^^^^^^ expected `char`, found `&str`\n  |                |\n  |                expected due to this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `char`, found `&str`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila medio tipo String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:25\n  |\n2 |     let medio: String = &\"Silencio\"[..4];\n  |                ------   ^^^^^^^^^^^^^^^^ expected `String`, found `&str`\n  |                |\n  |                expected due to this\n  |\nhelp: try using a conversion method\n  |\n2 |     let medio: String = (&\"Silencio\"[..4]).to_string();\n  |                         +                +++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&str`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila medio tipo &String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 26,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:26\n  |\n2 |     let medio: &String = &\"Silencio\"[..4];\n  |                -------   ^^^^^^^^^^^^^^^^ expected `&String`, found `&str`\n  |                |\n  |                expected due to this\n  |\n  = note: expected reference `&String`\n             found reference `&str`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&String`, found `&str`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "expected reference `&String`\n   found reference `&str`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila medio tipo &str",
+      "compila": true
+    },
+    {
+      "nombre": "fila medio tipo char",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 23,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:23\n  |\n2 |     let medio: char = &\"Silencio\"[..4];\n  |                ----   ^^^^^^^^^^^^^^^^ expected `char`, found `&str`\n  |                |\n  |                expected due to this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `char`, found `&str`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila respuesta tipo String",
+      "compila": true
+    },
+    {
+      "nombre": "fila respuesta tipo &String",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 30,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:30\n  |\n2 |     let respuesta: &String = String::from(\"no\");\n  |                    -------   ^^^^^^^^^^^^^^^^^^ expected `&String`, found `String`\n  |                    |\n  |                    expected due to this\n  |\nhelp: consider borrowing here\n  |\n2 |     let respuesta: &String = &String::from(\"no\");\n  |                              +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&String`, found `String`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila respuesta tipo &str",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 27,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:27\n  |\n2 |     let respuesta: &str = String::from(\"no\");\n  |                    ----   ^^^^^^^^^^^^^^^^^^ expected `&str`, found `String`\n  |                    |\n  |                    expected due to this\n  |\nhelp: consider borrowing here\n  |\n2 |     let respuesta: &str = &String::from(\"no\");\n  |                           +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `String`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila respuesta tipo char",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 27,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:27\n  |\n2 |     let respuesta: char = String::from(\"no\");\n  |                    ----   ^^^^^^^^^^^^^^^^^^ expected `char`, found `String`\n  |                    |\n  |                    expected due to this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `char`, found `String`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R07.13. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R07.13-el-parte-del-tiempo.toml
+---
+{
+  "reto": "R07.13",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 26,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:26\n  |\n3 |     let tiempo: String = &parte[5..];\n  |                 ------   ^^^^^^^^^^^ expected `String`, found `&str`\n  |                 |\n  |                 expected due to this\n  |\nhelp: try using a conversion method\n  |\n3 |     let tiempo: String = (&parte[5..]).to_string();\n  |                          +           +++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `String`, found `&str`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try using a conversion method"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

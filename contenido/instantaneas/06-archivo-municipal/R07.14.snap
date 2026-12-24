@@ -1,0 +1,726 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R07.14. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R07.14-el-teletipo-teclea-dos-veces.toml
+---
+{
+  "reto": "R07.14",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "> lluvia y viento\n> lluvia\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta entero=parte",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:13\n  |\n7 |     teclear(parte);\n  |     ------- ^^^^^ expected `&str`, found `String`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn teclear(texto: &str) {\n  |    ^^^^^^^ -----------\nhelp: consider borrowing here\n  |\n7 |     teclear(&parte);\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `String`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta entero=&parte[..6]",
+      "compila": true,
+      "salida": "> lluvia\n> lluvia\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta entero=parte[..6]",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:13\n  |\n7 |     teclear(parte[..6]);\n  |     ------- ^^^^^^^^^^ expected `&str`, found `str`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn teclear(texto: &str) {\n  |    ^^^^^^^ -----------\nhelp: consider borrowing here\n  |\n7 |     teclear(&parte[..6]);\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `str`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta trozo=parte[..6]",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:13\n  |\n8 |     teclear(parte[..6]);\n  |     ------- ^^^^^^^^^^ expected `&str`, found `str`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn teclear(texto: &str) {\n  |    ^^^^^^^ -----------\nhelp: consider borrowing here\n  |\n8 |     teclear(&parte[..6]);\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `str`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta trozo=&parte",
+      "compila": true,
+      "salida": "> lluvia y viento\n> lluvia y viento\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta trozo=parte",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:13\n  |\n8 |     teclear(parte);\n  |     ------- ^^^^^ expected `&str`, found `String`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn teclear(texto: &str) {\n  |    ^^^^^^^ -----------\nhelp: consider borrowing here\n  |\n8 |     teclear(&parte);\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `String`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas entero=parte[..6], trozo=parte[..6]",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:13\n  |\n7 |     teclear(parte[..6]);\n  |     ------- ^^^^^^^^^^ expected `&str`, found `str`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn teclear(texto: &str) {\n  |    ^^^^^^^ -----------\nhelp: consider borrowing here\n  |\n7 |     teclear(&parte[..6]);\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `str`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:13\n  |\n8 |     teclear(parte[..6]);\n  |     ------- ^^^^^^^^^^ expected `&str`, found `str`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn teclear(texto: &str) {\n  |    ^^^^^^^ -----------\nhelp: consider borrowing here\n  |\n8 |     teclear(&parte[..6]);\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `str`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas entero=parte[..6], trozo=&parte",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:13\n  |\n7 |     teclear(parte[..6]);\n  |     ------- ^^^^^^^^^^ expected `&str`, found `str`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn teclear(texto: &str) {\n  |    ^^^^^^^ -----------\nhelp: consider borrowing here\n  |\n7 |     teclear(&parte[..6]);\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `str`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas entero=parte[..6], trozo=&parte[..6]",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:13\n  |\n7 |     teclear(parte[..6]);\n  |     ------- ^^^^^^^^^^ expected `&str`, found `str`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn teclear(texto: &str) {\n  |    ^^^^^^^ -----------\nhelp: consider borrowing here\n  |\n7 |     teclear(&parte[..6]);\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `str`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas entero=parte[..6], trozo=parte",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:13\n  |\n7 |     teclear(parte[..6]);\n  |     ------- ^^^^^^^^^^ expected `&str`, found `str`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn teclear(texto: &str) {\n  |    ^^^^^^^ -----------\nhelp: consider borrowing here\n  |\n7 |     teclear(&parte[..6]);\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `str`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:13\n  |\n8 |     teclear(parte);\n  |     ------- ^^^^^ expected `&str`, found `String`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn teclear(texto: &str) {\n  |    ^^^^^^^ -----------\nhelp: consider borrowing here\n  |\n8 |     teclear(&parte);\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `String`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas entero=&parte, trozo=parte[..6]",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:13\n  |\n8 |     teclear(parte[..6]);\n  |     ------- ^^^^^^^^^^ expected `&str`, found `str`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn teclear(texto: &str) {\n  |    ^^^^^^^ -----------\nhelp: consider borrowing here\n  |\n8 |     teclear(&parte[..6]);\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `str`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas entero=&parte, trozo=&parte",
+      "compila": true,
+      "salida": "> lluvia y viento\n> lluvia y viento\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas entero=&parte, trozo=&parte[..6]",
+      "compila": true,
+      "salida": "> lluvia y viento\n> lluvia\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas entero=&parte, trozo=parte",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:13\n  |\n8 |     teclear(parte);\n  |     ------- ^^^^^ expected `&str`, found `String`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn teclear(texto: &str) {\n  |    ^^^^^^^ -----------\nhelp: consider borrowing here\n  |\n8 |     teclear(&parte);\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `String`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas entero=&parte[..6], trozo=parte[..6]",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:13\n  |\n8 |     teclear(parte[..6]);\n  |     ------- ^^^^^^^^^^ expected `&str`, found `str`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn teclear(texto: &str) {\n  |    ^^^^^^^ -----------\nhelp: consider borrowing here\n  |\n8 |     teclear(&parte[..6]);\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `str`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas entero=&parte[..6], trozo=&parte",
+      "compila": true,
+      "salida": "> lluvia\n> lluvia y viento\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas entero=&parte[..6], trozo=&parte[..6]",
+      "compila": true,
+      "salida": "> lluvia\n> lluvia\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas entero=&parte[..6], trozo=parte",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:13\n  |\n8 |     teclear(parte);\n  |     ------- ^^^^^ expected `&str`, found `String`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn teclear(texto: &str) {\n  |    ^^^^^^^ -----------\nhelp: consider borrowing here\n  |\n8 |     teclear(&parte);\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `String`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas entero=parte, trozo=parte[..6]",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:13\n  |\n7 |     teclear(parte);\n  |     ------- ^^^^^ expected `&str`, found `String`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn teclear(texto: &str) {\n  |    ^^^^^^^ -----------\nhelp: consider borrowing here\n  |\n7 |     teclear(&parte);\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `String`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:13\n  |\n8 |     teclear(parte[..6]);\n  |     ------- ^^^^^^^^^^ expected `&str`, found `str`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn teclear(texto: &str) {\n  |    ^^^^^^^ -----------\nhelp: consider borrowing here\n  |\n8 |     teclear(&parte[..6]);\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `str`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas entero=parte, trozo=&parte",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:13\n  |\n7 |     teclear(parte);\n  |     ------- ^^^^^ expected `&str`, found `String`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn teclear(texto: &str) {\n  |    ^^^^^^^ -----------\nhelp: consider borrowing here\n  |\n7 |     teclear(&parte);\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `String`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas entero=parte, trozo=&parte[..6]",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:13\n  |\n7 |     teclear(parte);\n  |     ------- ^^^^^ expected `&str`, found `String`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn teclear(texto: &str) {\n  |    ^^^^^^^ -----------\nhelp: consider borrowing here\n  |\n7 |     teclear(&parte);\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `String`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas entero=parte, trozo=parte",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:13\n  |\n7 |     teclear(parte);\n  |     ------- ^^^^^ expected `&str`, found `String`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn teclear(texto: &str) {\n  |    ^^^^^^^ -----------\nhelp: consider borrowing here\n  |\n7 |     teclear(&parte);\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `String`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:13\n  |\n8 |     teclear(parte);\n  |     ------- ^^^^^ expected `&str`, found `String`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn teclear(texto: &str) {\n  |    ^^^^^^^ -----------\nhelp: consider borrowing here\n  |\n8 |     teclear(&parte);\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `String`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

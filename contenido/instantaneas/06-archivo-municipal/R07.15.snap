@@ -1,0 +1,602 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R07.15. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R07.15-tres-titulares-entre-rayas.toml
+---
+{
+  "reto": "R07.15",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "- Última hora -\n- fuga -\n- fuga de gallinas -\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "orden libre 6←7,7←6",
+      "compila": true,
+      "salida": "- Última hora -\n- fuga -\n- fuga de gallinas -\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa titular(String::from(\"Última hora\"));",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:13\n  |\n7 |     titular(String::from(\"Última hora\"));\n  |     ------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found `String`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn titular(texto: &str) {\n  |    ^^^^^^^ -----------\nhelp: consider borrowing here\n  |\n7 |     titular(&String::from(\"Última hora\"));\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `String`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "trampa titular(nota);",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 9,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:9:13\n  |\n9 |     titular(nota);\n  |     ------- ^^^^ expected `&str`, found `String`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn titular(texto: &str) {\n  |    ^^^^^^^ -----------\nhelp: consider borrowing here\n  |\n9 |     titular(&nota);\n  |             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `String`",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 8←9,9←8",
+      "compila": true,
+      "salida": "- Última hora -\n- fuga de gallinas -\n- fuga -\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 7←8,8←7",
+      "compila": true,
+      "salida": "- fuga -\n- Última hora -\n- fuga de gallinas -\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 7←8,8←9,9←7",
+      "compila": true,
+      "salida": "- fuga -\n- fuga de gallinas -\n- Última hora -\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 7←9,8←7,9←8",
+      "compila": true,
+      "salida": "- fuga de gallinas -\n- Última hora -\n- fuga -\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 7←9,9←7",
+      "compila": true,
+      "salida": "- fuga de gallinas -\n- fuga -\n- Última hora -\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←6,8←9,9←8",
+      "compila": true,
+      "salida": "- Última hora -\n- fuga de gallinas -\n- fuga -\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←8,8←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 7,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:7:14\n  |\n7 |     titular(&nota[..4]);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←8,8←9,9←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 7,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:7:14\n  |\n7 |     titular(&nota[..4]);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 8,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:8:14\n  |\n8 |     titular(&nota);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←9,8←6,9←8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 7,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:7:14\n  |\n7 |     titular(&nota);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←9,9←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 7,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:7:14\n  |\n7 |     titular(&nota);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 8,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:8:14\n  |\n8 |     titular(&nota[..4]);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←8,7←6,8←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 6,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:6:14\n  |\n6 |     titular(&nota[..4]);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←8,7←6,8←9,9←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 6,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:6:14\n  |\n6 |     titular(&nota[..4]);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←8,8←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 6,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:6:14\n  |\n6 |     titular(&nota[..4]);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←8,8←9,9←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 6,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:6:14\n  |\n6 |     titular(&nota[..4]);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 8,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:8:14\n  |\n8 |     titular(&nota);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←8,7←9,8←6,9←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 6,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:6:14\n  |\n6 |     titular(&nota[..4]);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 7,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:7:14\n  |\n7 |     titular(&nota);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←8,7←9,8←7,9←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 6,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:6:14\n  |\n6 |     titular(&nota[..4]);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 7,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:7:14\n  |\n7 |     titular(&nota);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←9,7←6,8←7,9←8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 6,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:6:14\n  |\n6 |     titular(&nota);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←9,7←6,9←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 6,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:6:14\n  |\n6 |     titular(&nota);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←9,8←6,9←8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 6,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:6:14\n  |\n6 |     titular(&nota);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←9,9←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 6,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:6:14\n  |\n6 |     titular(&nota);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 8,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:8:14\n  |\n8 |     titular(&nota[..4]);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←9,7←8,8←6,9←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 6,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:6:14\n  |\n6 |     titular(&nota);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 7,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:7:14\n  |\n7 |     titular(&nota[..4]);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←9,7←8,8←7,9←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 6,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:6:14\n  |\n6 |     titular(&nota);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `nota` in this scope",
+          "linea": 7,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `nota` in this scope\n --> src/main.rs:7:14\n  |\n7 |     titular(&nota[..4]);\n  |              ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

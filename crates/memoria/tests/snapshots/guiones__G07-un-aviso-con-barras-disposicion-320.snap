@@ -1,0 +1,90 @@
+---
+source: crates/memoria/tests/guiones.rs
+assertion_line: 74
+expression: texto
+---
+G07-un-aviso-con-barras a 320 de ancho, 416 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×292
+   zona-consigna  zona «Consigna (montículo)»                (8, 316) 304×76
+   b1             bandeja de main                            (8, 36) 304×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×292
+   zona-consigna  zona «Consigna (montículo)»                (8, 316) 304×92
+   b1             bandeja de main                            (8, 36) 304×88
+   c5             casillero aviso Vivo                       (18, 62) 284×48 halo
+   t3             taquilla 08 «Reme/faro/ya» (12 casillas)   (8, 344) 204×64 halo
+   l4             llave de la 08                             (266, 72) 28×28 halo
+   k-l4           Llave: (280, 100) → (32, 344)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×292
+   zona-consigna  zona «Consigna (montículo)»                (8, 316) 304×92
+   b1             bandeja de main                            (8, 36) 304×144
+   c5             casillero aviso Vivo                       (18, 62) 284×48
+   c7             casillero quien Vivo                       (18, 118) 284×48 halo
+   t3             taquilla 08 «Reme/faro/ya» (12 casillas)   (8, 344) 204×64
+   v0-p6          ventanilla Visita                          (12, 364) 68×26
+   l4             llave de la 08                             (266, 72) 28×28
+   p6             pase Visita                                (266, 128) 28×28 halo
+   k-l4           Llave: (280, 100) → (32, 344)
+   k-p6           Visita: (294, 142) → (46, 390)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×292
+   zona-consigna  zona «Consigna (montículo)»                (8, 316) 304×92
+   b1             bandeja de main                            (8, 36) 304×200
+   c5             casillero aviso Vivo                       (18, 62) 284×48
+   c7             casillero quien Vivo                       (18, 118) 284×48
+   c9             casillero donde Vivo                       (18, 174) 284×48 halo
+   t3             taquilla 08 «Reme/faro/ya» (12 casillas)   (8, 344) 204×64
+   v0-p6          ventanilla Visita                          (12, 364) 68×26
+   v0-p8          ventanilla Visita                          (92, 364) 52×26
+   l4             llave de la 08                             (266, 72) 28×28
+   p6             pase Visita                                (266, 128) 28×28
+   p8             pase Visita                                (266, 184) 28×28 halo
+   k-l4           Llave: (280, 100) → (32, 344)
+   k-p6           Visita: (294, 142) → (46, 390)
+   k-p8           Visita: (294, 198) → (118, 390)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×292
+   zona-consigna  zona «Consigna (montículo)»                (8, 316) 304×92
+   b1             bandeja de main                            (8, 36) 304×256
+   c5             casillero aviso Vivo                       (18, 62) 284×48
+   c7             casillero quien Vivo                       (18, 118) 284×48
+   c9             casillero donde Vivo                       (18, 174) 284×48
+   c11            casillero cuando Vivo                      (18, 230) 284×48 halo
+   t3             taquilla 08 «Reme/faro/ya» (12 casillas)   (8, 344) 204×64
+   v0-p6          ventanilla Visita                          (12, 364) 68×26
+   v0-p8          ventanilla Visita                          (92, 364) 52×26
+   v0-p10         ventanilla Visita                          (172, 364) 36×26
+   l4             llave de la 08                             (266, 72) 28×28
+   p6             pase Visita                                (266, 128) 28×28
+   p8             pase Visita                                (266, 184) 28×28
+   p10            pase Visita                                (266, 240) 28×28 halo
+   k-l4           Llave: (280, 100) → (32, 344)
+   k-p6           Visita: (294, 142) → (46, 390)
+   k-p8           Visita: (294, 198) → (118, 390)
+   k-p10          Visita: (294, 254) → (190, 390)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×292
+   zona-consigna  zona «Consigna (montículo)»                (8, 316) 304×92
+   b1             bandeja de main                            (8, 36) 304×256
+   c5             casillero aviso Vivo                       (18, 62) 284×48
+   c7             casillero quien Vivo                       (18, 118) 284×48 halo
+   c9             casillero donde Vivo                       (18, 174) 284×48 halo
+   c11            casillero cuando Vivo                      (18, 230) 284×48 halo
+   t3             taquilla 08 «Reme/faro/ya» (12 casillas)   (8, 344) 204×64
+   v0-p6          ventanilla Visita                          (12, 364) 68×26
+   v0-p8          ventanilla Visita                          (92, 364) 52×26
+   v0-p10         ventanilla Visita                          (172, 364) 36×26
+   l4             llave de la 08                             (266, 72) 28×28
+   p6             pase Visita                                (266, 128) 28×28
+   p8             pase Visita                                (266, 184) 28×28
+   p10            pase Visita                                (266, 240) 28×28
+   k-l4           Llave: (280, 100) → (32, 344)
+   k-p6           Visita: (294, 142) → (46, 390)
+   k-p8           Visita: (294, 198) → (118, 390)
+   k-p10          Visita: (294, 254) → (190, 390)
+── Paso 7 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×292
+   zona-consigna  zona «Consigna (montículo)»                (8, 316) 304×92
+   t3             taquilla 08 «» (12 casillas)               (8, 344) 204×64 halo

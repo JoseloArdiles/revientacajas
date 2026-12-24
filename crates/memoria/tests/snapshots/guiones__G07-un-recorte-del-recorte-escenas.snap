@@ -1,0 +1,43 @@
+---
+source: crates/memoria/tests/guiones.rs
+assertion_line: 57
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `aviso` (String) es dueño de la taquilla 08: «clave brisa», 11 de 11 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «clave brisa», 11 de Some(11), ocupada
+── Paso 3 · línea 3
+   Línea 3: `clave` recibe un pase de visita sobre un trozo de `aviso`, «brisa». Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+     c7 clave: &str, vivo, pase p6
+   taquilla t3 n.º 08: «clave brisa», 11 de Some(11), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 6, hasta: 11 }, titular Some("c7"), cinta 3-5
+── Paso 4 · línea 4
+   Línea 4: `centro` recibe un pase de visita sobre un trozo de `clave`, «ris». Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+     c7 clave: &str, vivo, pase p6
+     c9 centro: &str, vivo, pase p8
+   taquilla t3 n.º 08: «clave brisa», 11 de Some(11), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 6, hasta: 11 }, titular Some("c7"), cinta 3-5
+   pase p8 Visita sobre Tramo { taquilla: "t3", desde: 7, hasta: 10 }, titular Some("c9"), cinta 4-5
+── Paso 5 · línea 5
+   Línea 5: `clave` usa su pase de visita. `centro` usa su pase de visita.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+     c7 clave: &str, vivo, pase p6
+     c9 centro: &str, vivo, pase p8
+   taquilla t3 n.º 08: «clave brisa», 11 de Some(11), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 6, hasta: 11 }, titular Some("c7"), cinta 3-5
+   pase p8 Visita sobre Tramo { taquilla: "t3", desde: 7, hasta: 10 }, titular Some("c9"), cinta 4-5
+── Paso 6 · línea 6
+   Línea 6: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «clave brisa», 11 de Some(11), vaciada en la línea 6
+cinta p6 (Some("clave"), Visita): líneas 3 a 5
+cinta p8 (Some("centro"), Visita): líneas 4 a 5

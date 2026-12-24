@@ -1,0 +1,52 @@
+---
+source: crates/memoria/tests/guiones.rs
+assertion_line: 57
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `cinta` (String) es dueño de la taquilla 08: «sala-cerrada», 12 de 12 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «sala-cerrada», 12 de Some(12), ocupada
+── Paso 3 · línea 3
+   Línea 3: `guion` (usize) guarda 4 en la bandeja.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+     c6 guion: usize, vivo, valor 4
+   taquilla t3 n.º 08: «sala-cerrada», 12 de Some(12), ocupada
+── Paso 4 · línea 4
+   Línea 4: `lugar` recibe un pase de visita sobre un trozo de `cinta`, «sala». Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+     c6 guion: usize, vivo, valor 4
+     c8 lugar: &str, vivo, pase p7
+   taquilla t3 n.º 08: «sala-cerrada», 12 de Some(12), ocupada
+   pase p7 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 4 }, titular Some("c8"), cinta 4-6
+── Paso 5 · línea 5
+   Línea 5: `estado` recibe un pase de visita sobre un trozo de `cinta`, «cerrada». Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+     c6 guion: usize, vivo, valor 4
+     c8 lugar: &str, vivo, pase p7
+     c10 estado: &str, vivo, pase p9
+   taquilla t3 n.º 08: «sala-cerrada», 12 de Some(12), ocupada
+   pase p7 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 4 }, titular Some("c8"), cinta 4-6
+   pase p9 Visita sobre Tramo { taquilla: "t3", desde: 5, hasta: 12 }, titular Some("c10"), cinta 5-6
+── Paso 6 · línea 6
+   Línea 6: `lugar` usa su pase de visita. `estado` usa su pase de visita.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+     c6 guion: usize, vivo, valor 4
+     c8 lugar: &str, vivo, pase p7
+     c10 estado: &str, vivo, pase p9
+   taquilla t3 n.º 08: «sala-cerrada», 12 de Some(12), ocupada
+   pase p7 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 4 }, titular Some("c8"), cinta 4-6
+   pase p9 Visita sobre Tramo { taquilla: "t3", desde: 5, hasta: 12 }, titular Some("c10"), cinta 5-6
+── Paso 7 · línea 7
+   Línea 7: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «sala-cerrada», 12 de Some(12), vaciada en la línea 7
+cinta p7 (Some("lugar"), Visita): líneas 4 a 6
+cinta p9 (Some("estado"), Visita): líneas 5 a 6

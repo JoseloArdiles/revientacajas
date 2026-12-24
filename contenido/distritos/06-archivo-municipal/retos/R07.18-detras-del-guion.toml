@@ -1,0 +1,76 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.18"
+tipo = "hueco"
+titulo = "Lo que hay detrás del guion"
+nivel = "N2"
+conceptos = ["C07.1"]
+estado = "borrador"
+enunciado = "La línea 3 guarda la posición del guion. Escribe dónde tiene que empezar el segundo recorte para que imprima `sala: cerrada`:"
+codigo = '''
+fn main() {
+    let cinta = String::from("sala-cerrada");
+    let guion = 4;
+    let lugar = &cinta[..guion];
+    let estado = &cinta[@@desde@@..];
+    println!("{lugar}: {estado}");
+}
+'''
+libro = "4.3"
+explicacion = """
+En un rango caben variables y cuentas. En `[..guion]`, el 4 es donde se para, y no entra: `lugar` es `sala`. En `[guion..]` el 4 sería
+donde empieza, y sí entra: saldría `-cerrada`. Hay que empezar en la siguiente, `guion + 1`. Un 5 también vale, pero, si un día cambia
+la palabra de delante, con la cuenta solo hay que tocar la línea 3.
+"""
+guion = "G07-detras-del-guion"
+pistas = [
+    { herramienta = "estetoscopio", texto = "El primer número de un rango, ¿entra en el recorte o se queda fuera?" },
+    { herramienta = "rayos_x", texto = "El primer recorte se para justo en el guion y no lo toma. ¿Qué posición tiene la letra que va detrás?", lineas = [2, 3, 4] },
+    { herramienta = "chuleta", texto = "Con `let hora = \"19:45\";` y `let puntos = 2;`, `&hora[..puntos]` es `19` y `&hora[puntos..]` es `:45`, con los dos puntos delante." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+sala: cerrada
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "desde"
+ancho = 10
+aceptadas = [
+    { texto = "guion + 1" },
+    { texto = "1 + guion" },
+    { texto = "(guion + 1)", nota = "Vale, y los paréntesis sobran: primero se hace la cuenta y después, el rango." },
+    { texto = "5", nota = "Vale para esta cinta. Con `guion + 1`, si cambia la palabra de delante, basta con tocar la línea 3." },
+    { texto = "lugar.len() + 1", nota = "Vale: `lugar` mide 4, lo mismo que dice `guion`. Con `guion + 1` se lee antes." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "guion"
+malentendido = "el-principio-tampoco-entra"
+feedback = "El primer número de un rango sí entra, y en esa posición está el guion: saldría `-cerrada`. Hay que empezar una más allá."
+resultado = "compila"
+salida = '''
+sala: -cerrada
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "4"
+malentendido = "el-principio-tampoco-entra"
+feedback = "La 4 es la posición del guion, y el primer número de un rango sí entra: saldría `-cerrada`."
+resultado = "compila"
+salida = '''
+sala: -cerrada
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "6"
+malentendido = "posiciones-desde-uno"
+feedback = "Contando desde el 1, la `c` sería la sexta. Pero se cuenta desde el 0: con un 6 se pierde, y saldría `errada`."
+resultado = "compila"
+salida = '''
+sala: errada
+'''

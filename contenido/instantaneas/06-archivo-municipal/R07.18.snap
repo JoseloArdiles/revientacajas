@@ -1,0 +1,81 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R07.18. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R07.18-detras-del-guion.toml
+---
+{
+  "reto": "R07.18",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "sala: cerrada\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada desde=1 + guion",
+      "compila": true,
+      "salida": "sala: cerrada\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada desde=(guion + 1)",
+      "compila": true,
+      "salida": "sala: cerrada\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada desde=5",
+      "compila": true,
+      "salida": "sala: cerrada\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada desde=lugar.len() + 1",
+      "compila": true,
+      "salida": "sala: cerrada\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta desde=guion",
+      "compila": true,
+      "salida": "sala: -cerrada\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta desde=4",
+      "compila": true,
+      "salida": "sala: -cerrada\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta desde=6",
+      "compila": true,
+      "salida": "sala: errada\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}
