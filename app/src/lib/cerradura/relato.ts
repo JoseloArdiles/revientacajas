@@ -91,6 +91,7 @@ export function relato(pasado: LoQueHaPasado): Relato {
 function porQueCasi(respuesta: Respuesta | null): string {
 	if (respuesta?.tipo === 'Compila') return 'Has visto que compila, pero no imprime eso';
 	if (respuesta?.tipo === 'NoCompila') return 'Has visto que no compila, pero el motivo es otro';
+	if (respuesta?.tipo === 'Bug') return 'De la línea y el arreglo, uno está bien y el otro no';
 	return 'Una parte está bien, pero falta la otra';
 }
 

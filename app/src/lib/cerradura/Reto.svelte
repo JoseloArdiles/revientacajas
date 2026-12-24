@@ -8,10 +8,12 @@
 			'PredecirSalida',
 			'Compila',
 			'Hueco',
+			'CompletarMatch',
 			'Ordenar',
 			'LeerFicha',
 			'Senalar',
 			'Arreglar',
+			'EncontrarBug',
 			'Traza',
 			'ElegirTipo',
 			'Escribir'
@@ -24,6 +26,7 @@
 	import Arreglar from './Arreglar.svelte';
 	import Compila from './Compila.svelte';
 	import ElegirTipo from './ElegirTipo.svelte';
+	import EncontrarBug from './EncontrarBug.svelte';
 	import Escribir from './Escribir.svelte';
 	import Hueco, { type EnLosHuecos } from './Hueco.svelte';
 	import LeerFicha from './LeerFicha.svelte';
@@ -62,7 +65,7 @@
 	<PredecirSalida bind:this={puesto} {cuerpo} {resuelto} {alCambiar} />
 {:else if cuerpo.tipo === 'Compila'}
 	<Compila bind:this={puesto} {cuerpo} {resuelto} {alCambiar} linea={lineas[0]} />
-{:else if cuerpo.tipo === 'Hueco'}
+{:else if cuerpo.tipo === 'Hueco' || cuerpo.tipo === 'CompletarMatch'}
 	<Hueco {cuerpo} {resuelto} {alCambiar} {huecos} />
 {:else if cuerpo.tipo === 'Ordenar'}
 	<Ordenar {cuerpo} {resuelto} {alCambiar} />
@@ -72,6 +75,8 @@
 	<Senalar {cuerpo} {resuelto} {alCambiar} {lineas} />
 {:else if cuerpo.tipo === 'Arreglar'}
 	<Arreglar bind:this={puesto} {cuerpo} {resuelto} {alCambiar} {huecos} {fichas} />
+{:else if cuerpo.tipo === 'EncontrarBug'}
+	<EncontrarBug bind:this={puesto} {cuerpo} {resuelto} {alCambiar} {lineas} {fichas} />
 {:else if cuerpo.tipo === 'Traza'}
 	<Traza {cuerpo} {resuelto} {alCambiar} />
 {:else if cuerpo.tipo === 'ElegirTipo'}

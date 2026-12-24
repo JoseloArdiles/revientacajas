@@ -47,10 +47,19 @@ export interface PropsDeReto<T extends VistaCuerpo['tipo']> {
 
 /**
  * Lo que dice `rustc` del programa que hay que explicar. Casi siempre es el del reto. Al arreglar un error es el
- * que ha quedado después del cambio: si aún no compila, ese es el error que hay que mirar ahora.
+ * que ha quedado después del cambio: si aún no compila, ese es el error que hay que mirar ahora. En un `match` que
+ * no encaja, el de los patrones que se han puesto.
  */
 export function loQuePasa(cuerpo: VistaCuerpo, explicacion: Explicacion): Dictamen | null {
-	if (cuerpo.tipo !== 'Arreglar') return explicacion.dictamen;
-	if (explicacion.veredicto.startsWith('Abierta')) return null;
-	return explicacion.conjunto?.dictamen ?? explicacion.dictamen;
+	const bien = explicacion.veredicto.startsWith('Abierta');
+	const conLoPuesto = explicacion.conjunto?.dictamen;
+	if (cuerpo.tipo === 'Arreglar') return bien ? null : (conLoPuesto ?? explicacion.dictamen);
+	// Primero va la línea y después el arreglo. Lo que hacía el programa ya se ha visto en el enunciado.
+	if (cuerpo.tipo === 'EncontrarBug') return bien ? null : (explicacion.partes[1]?.dictamen ?? null);
+	if (cuerpo.tipo === 'CompletarMatch') return conLoPuesto ?? explicacion.dictamen;
+	return explicacion.dictamen;
 }
+
+/** Los tipos en los que se cambia un programa y se cuenta qué pasa con el cambio. */
+export const cambiaElPrograma = ({ tipo }: VistaCuerpo): boolean =>
+	tipo === 'Arreglar' || tipo === 'EncontrarBug' || tipo === 'CompletarMatch';

@@ -23,7 +23,7 @@
 	import { enElPlayground, programaDe } from './playground.ts';
 	import type { Relato } from './relato.ts';
 	import SalidaTerminal from './SalidaTerminal.svelte';
-	import { loQuePasa } from './tipos.ts';
+	import { cambiaElPrograma, loQuePasa } from './tipos.ts';
 
 	interface Props {
 		reto: VistaReto;
@@ -58,10 +58,9 @@
 	const solucion = $derived(explicacion.soluciones[0]);
 	const programa = $derived(programaDe(reto, respuesta, solucion?.respuesta));
 	/** Un error se arregla de varias maneras, y un programa se escribe de muchas: las demás que valen. */
+	const seArregla = $derived(reto.cuerpo.tipo === 'Arreglar' || reto.cuerpo.tipo === 'EncontrarBug');
 	const otras = $derived(
-		reto.cuerpo.tipo === 'Arreglar' || reto.cuerpo.tipo === 'Escribir'
-			? explicacion.soluciones.slice(1)
-			: []
+		seArregla || reto.cuerpo.tipo === 'Escribir' ? explicacion.soluciones.slice(1) : []
 	);
 
 	/** Lo que se dice de una parte. En una tabla, delante va el dato de su fila. */
@@ -78,7 +77,7 @@
 	});
 	/** Lo que se escribe no es una opción que tentara, y en una tabla se elige fila a fila. */
 	const escrita = $derived(
-		['Casillas', 'Zonas', 'Programa', 'Tipos'].includes(respuesta?.tipo ?? '')
+		['Casillas', 'Zonas', 'Programa', 'Tipos', 'Bug', 'Brazos'].includes(respuesta?.tipo ?? '')
 	);
 	/** Al acertar, una respuesta válida pero mejorable lleva su nota. */
 	const notas = $derived(
@@ -150,7 +149,7 @@
 
 	{#if otras.length > 0}
 		<details ontoggle={(e) => alAbrir(e, 'OtrosArreglos')}>
-			<summary>{reto.cuerpo.tipo === 'Arreglar' ? 'Otros arreglos que valen' : 'Otras formas de escribirlo'}</summary>
+			<summary>{seArregla ? 'Otros arreglos que valen' : 'Otras formas de escribirlo'}</summary>
 			{#each otras as { respuesta: otra, comentario }, i (i)}
 				<div class="otra">
 					<EnPalabras cuerpo={reto.cuerpo} respuesta={otra} />
@@ -184,6 +183,9 @@
 		</details>
 	{/if}
 
+	{#if reto.cuerpo.tipo === 'EncontrarBug' && dictamen && dictamen.tipo !== 'Compila'}
+		<h3>Lo que pasa con tu cambio</h3>
+	{/if}
 	{#if dictamen?.tipo === 'NoCompila'}
 		{#each dictamen.errores as error, i (i)}
 			<FichaEscribano
@@ -196,8 +198,10 @@
 		{/each}
 	{:else if dictamen?.tipo === 'Panico'}
 		<ParteInspectora linea={dictamen.linea} mensaje={dictamen.mensaje} />
-	{:else if dictamen?.tipo === 'Compila' && reto.cuerpo.tipo === 'Arreglar'}
-		<p>Con ese cambio compila, pero imprime otra cosa:</p>
+	{:else if dictamen?.tipo === 'Compila' && cambiaElPrograma(reto.cuerpo) && !bien && respuesta}
+		<p>
+			Con {reto.cuerpo.tipo === 'CompletarMatch' ? 'esos patrones' : 'ese cambio'} compila, pero imprime otra cosa:
+		</p>
 		<SalidaTerminal salida={{ texto: dictamen.salida }} />
 	{:else if dictamen?.tipo === 'NoTermina'}
 		<p>El programa compila, pero no termina nunca.</p>

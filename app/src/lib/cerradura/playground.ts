@@ -28,6 +28,10 @@ export function programaDe(
 	else if (solucion?.tipo === 'Programa') programa = solucion.texto;
 	else if (cuerpo.tipo === 'Hueco' && solucion?.tipo === 'Huecos') {
 		programa = rellenar(conHuecos(fichas, cuerpo.huecos), solucion.valores);
+	} else if (cuerpo.tipo === 'CompletarMatch' && solucion?.tipo === 'Brazos') {
+		programa = rellenar(conHuecos(fichas, cuerpo.brazos), solucion.patrones);
+	} else if (solucion?.tipo === 'Bug') {
+		programa = programa.split('\n').with(solucion.linea - 1, solucion.arreglo).join('\n');
 	} else if (cuerpo.tipo === 'Arreglar') {
 		const valores =
 			solucion?.tipo === 'Zonas'

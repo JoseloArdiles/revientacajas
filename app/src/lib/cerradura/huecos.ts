@@ -1,11 +1,17 @@
-// Los huecos (T04) y las zonas que se pueden cambiar (T06) de un programa. El núcleo dice entre qué fichas va
-// cada uno, y `CodigoLeible` los pinta donde encuentra `@@h0@@`, `@@h1@@`...
+// Los huecos (T04 y, en los brazos de un `match`, T09) y las zonas que se pueden cambiar (T06) de un programa. El
+// núcleo dice entre qué fichas va cada uno, y `CodigoLeible` los pinta donde encuentra `@@h0@@`, `@@h1@@`...
 import type { Ficha, VistaCuerpo, VistaHueco } from '#lib/nucleo/motor.ts';
 
 type CuerpoArreglar = Extract<VistaCuerpo, { tipo: 'Arreglar' }>;
 type VistaZona = CuerpoArreglar['zonas'][number];
 
 export const idDeHueco = (cual: number): string => `h${cual}`;
+
+/** Los huecos de un reto que los tiene. En un `match`, son los patrones que faltan. */
+export function huecosDe(cuerpo: VistaCuerpo): VistaHueco[] | undefined {
+	if (cuerpo.tipo === 'Hueco') return cuerpo.huecos;
+	return cuerpo.tipo === 'CompletarMatch' ? cuerpo.brazos : undefined;
+}
 
 /** El programa con las marcas de sus huecos. */
 export function conHuecos(fichas: readonly Ficha[], huecos: readonly VistaHueco[]): string {

@@ -14,7 +14,7 @@
 	import type { VistaPista, VistaReto } from '#lib/nucleo/motor.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 	import Dial from './Dial.svelte';
-	import { alEmpezar, conHuecos, conZonas, idDeHueco } from './huecos.ts';
+	import { alEmpezar, conHuecos, conZonas, huecosDe, idDeHueco } from './huecos.ts';
 	import { textoDe } from './orden.ts';
 	import Reto from './Reto.svelte';
 	import { loQuePasa, type Borrador, type Resuelto } from './tipos.ts';
@@ -63,16 +63,16 @@
 	let enunciado = $state<HTMLElement>();
 	let zona = $state<HTMLElement>();
 
-	const conHueco = $derived(reto.cuerpo.tipo === 'Hueco' ? reto.cuerpo : undefined);
+	const losHuecos = $derived(huecosDe(reto.cuerpo));
 	const conZona = $derived(reto.cuerpo.tipo === 'Arreglar' ? reto.cuerpo : undefined);
 	const codigo = $derived.by(() => {
-		if (conHueco) return conHuecos(reto.fichas, conHueco.huecos);
+		if (losHuecos) return conHuecos(reto.fichas, losHuecos);
 		if (conZona) return conZonas(reto.fichas, conZona.zonas, conZona.modo === 'Escribir');
 		return textoDe(reto.fichas);
 	});
 	const huecos = $derived({
-		anchos: Object.fromEntries(conHueco?.huecos.map((h, i) => [idDeHueco(i), h.ancho]) ?? []),
-		conFichas: conHueco?.modo === 'Elegir',
+		anchos: Object.fromEntries(losHuecos?.map((h, i) => [idDeHueco(i), h.ancho]) ?? []),
+		conFichas: !!losHuecos && 'modo' in reto.cuerpo && reto.cuerpo.modo === 'Elegir',
 		resueltos:
 			resuelto &&
 			Object.fromEntries(
@@ -81,7 +81,7 @@
 					p.estado === 'Desconocida' ? [] : [[idDeHueco(i), p.estado.startsWith('Bien')]]
 				)
 			),
-		nombre: conZona && 'Zona',
+		nombre: conZona ? 'Zona' : reto.cuerpo.tipo === 'CompletarMatch' ? 'Brazo' : undefined,
 		alEntrar: (id: string) => (huecoActivo = id)
 	});
 	const alto = $derived(codigo.split('\n').length > LINEAS_QUE_CABEN);
@@ -121,9 +121,12 @@
 		if (dictamen?.tipo === 'Panico') {
 			todas.push({ linea: dictamen.linea, clase: 'panico', texto: 'aquí se detuvo el programa' });
 		}
-		if (reto.cuerpo.tipo === 'Senalar') {
-			const buenas = soluciones.flatMap(({ respuesta: r }) => (r.tipo === 'Lineas' ? r.lineas : []));
-			for (const linea of buenas) todas.unshift({ linea, clase: 'buena', texto: 'la respuesta' });
+		if (reto.cuerpo.tipo === 'Senalar' || reto.cuerpo.tipo === 'EncontrarBug') {
+			const texto = reto.cuerpo.tipo === 'Senalar' ? 'la respuesta' : 'la línea que falla';
+			const buenas = soluciones.flatMap(({ respuesta: r }) =>
+				r.tipo === 'Lineas' ? r.lineas : r.tipo === 'Bug' ? [r.linea] : []
+			);
+			for (const linea of buenas) todas.unshift({ linea, clase: 'buena', texto });
 			for (const linea of lineas.filter((l) => !buenas.includes(l))) {
 				todas.unshift({ linea, clase: 'mala', texto: 'tu respuesta, que no era' });
 			}
@@ -152,7 +155,8 @@
 			) ?? [])
 		];
 		const vacio = campos.find(({ value }) => !value.trim()) ?? campos[0];
-		const donde = borrador.pideLineas ? '.codigo [type="radio"], .codigo [type="checkbox"]' : '';
+		const donde =
+			borrador.pideLineas && lineas.length === 0 ? '.codigo [type="radio"], .codigo [type="checkbox"]' : '';
 		const campo =
 			vacio ||
 			(donde && zona?.querySelector<HTMLElement>(donde)) ||

@@ -31,8 +31,9 @@ export function otrasOpciones(
 	return opcionesDe(barajado).flatMap(({ opcion, respuesta: sola }) => {
 		if (elegidas.has(JSON.stringify(opcion))) return [];
 		const { partes } = motor.corregir_pregunta(reto.id, BARAJA, sola);
-		// En «¿Compila?», la primera parte es el lado y la segunda, lo que se elige.
-		const parte = reto.cuerpo.tipo === 'Compila' ? partes[1] : partes[0];
+		// En «¿Compila?», la primera parte es el lado y la segunda, lo que se elige. Al encontrar un fallo, la línea va
+		// antes que el arreglo.
+		const parte = ['Compila', 'EncontrarBug'].includes(reto.cuerpo.tipo) ? partes[1] : partes[0];
 		return parte?.estado === 'Mal' && parte.comentario ? [{ opcion, porque: parte.comentario }] : [];
 	});
 }
@@ -51,6 +52,13 @@ function opcionesDe({ cuerpo, fichas }: VistaReto): { opcion: Opcion; respuesta:
 	}
 	if (cuerpo.tipo === 'Arreglar' && cuerpo.modo === 'Elegir') {
 		return arreglosEnPalabras(cuerpo, fichas).map((texto, i) => ({ opcion: { texto }, respuesta: una(i) }));
+	}
+	if (cuerpo.tipo === 'EncontrarBug') {
+		// Da igual en qué línea: solo se mira lo que se dice del arreglo.
+		return cuerpo.arreglos.map((arreglo) => ({
+			opcion: { texto: `\`${arreglo.trim()}\`` },
+			respuesta: { tipo: 'Bug', linea: 1, arreglo }
+		}));
 	}
 	if (cuerpo.tipo !== 'Compila') return [];
 	return [
@@ -74,6 +82,7 @@ function estaEn(sola: Respuesta, respuesta: Respuesta): boolean {
 		return sola.indices.every((i) => respuesta.indices.includes(i));
 	}
 	if (sola.tipo === 'Opcion' && respuesta.tipo === 'Opcion') return sola.indice === respuesta.indice;
+	if (sola.tipo === 'Bug' && respuesta.tipo === 'Bug') return sola.arreglo === respuesta.arreglo;
 	if (sola.tipo === 'Compila' && respuesta.tipo === 'Compila') return sola.salida === respuesta.salida;
 	return sola.tipo === 'NoCompila' && respuesta.tipo === 'NoCompila' && sola.motivo === respuesta.motivo;
 }

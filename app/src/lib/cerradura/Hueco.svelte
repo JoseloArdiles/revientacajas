@@ -9,9 +9,9 @@
 </script>
 
 <script lang="ts">
-	// T04, rellenar el hueco. Los huecos son campos de verdad dentro del código. En el nivel 1 se rellenan con
-	// fichas; en los demás, se teclean.
-	import { enOrden, idDeHueco } from './huecos.ts';
+	// T04, rellenar el hueco, y T09, completar el `match`: en ese, los huecos son los patrones de los brazos. Los
+	// huecos son campos de verdad dentro del código. En el nivel 1 se rellenan con fichas; en los demás, se teclean.
+	import { enOrden, huecosDe, idDeHueco } from './huecos.ts';
 	import type { PropsDeReto } from './tipos.ts';
 
 	let {
@@ -19,16 +19,24 @@
 		resuelto,
 		alCambiar,
 		huecos
-	}: PropsDeReto<'Hueco'> & { huecos: EnLosHuecos } = $props();
+	}: PropsDeReto<'Hueco' | 'CompletarMatch'> & { huecos: EnLosHuecos } = $props();
 
-	const puestos = $derived(enOrden(cuerpo.huecos, huecos.valores));
+	const suyos = $derived(huecosDe(cuerpo) ?? []);
+	const puestos = $derived(enOrden(suyos, huecos.valores));
 	const eligiendo = $derived(cuerpo.modo === 'Elegir');
-	const cuantos = $derived(cuerpo.huecos.length);
+	const cuantos = $derived(suyos.length);
+	const esMatch = $derived(cuerpo.tipo === 'CompletarMatch');
+	const fichas = $derived(cuerpo.tipo === 'CompletarMatch' ? cuerpo.paleta : cuerpo.fichas);
 
 	$effect(() => {
 		const vacios = puestos.filter((p) => p.trim() === '').length;
 		alCambiar({
-			respuesta: vacios === 0 ? { tipo: 'Huecos', valores: puestos } : undefined,
+			respuesta:
+				vacios > 0
+					? undefined
+					: esMatch
+						? { tipo: 'Brazos', patrones: puestos }
+						: { tipo: 'Huecos', valores: puestos },
 			falta:
 				cuantos === 1
 					? 'Rellena el hueco'
@@ -55,12 +63,18 @@
 {#if !resuelto}
 	{#if eligiendo}
 		<p class="ayuda" id="ayuda-fichas">
-			{cuantos === 1
-				? 'Pulsa la ficha que va en el hueco.'
-				: 'Entra en un hueco del código y pulsa la ficha que va en él.'} Supr la quita.
+			{#if esMatch}
+				{cuantos === 1
+					? 'Pulsa el patrón que va en el brazo vacío.'
+					: 'Entra en un brazo vacío del código y pulsa el patrón que va en él.'} Supr lo quita.
+			{:else}
+				{cuantos === 1
+					? 'Pulsa la ficha que va en el hueco.'
+					: 'Entra en un hueco del código y pulsa la ficha que va en él.'} Supr la quita.
+			{/if}
 		</p>
-		<div class="fichas" role="group" aria-label="Fichas" aria-describedby="ayuda-fichas" translate="no">
-			{#each cuerpo.fichas as ficha (ficha)}
+		<div class="fichas" role="group" aria-label={esMatch ? 'Patrones' : 'Fichas'} aria-describedby="ayuda-fichas" translate="no">
+			{#each fichas as ficha (ficha)}
 				<button class="boton boton--secundario" onclick={() => poner(ficha)}><code>{ficha}</code></button>
 			{/each}
 		</div>

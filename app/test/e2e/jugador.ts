@@ -147,6 +147,18 @@ export class Jugador {
 			for (const [i, valor] of respuesta.valores.entries()) {
 				await page.locator('.codigo .hueco').nth(i).fill(valor);
 			}
+		} else if (respuesta.tipo === 'Bug' && cuerpo.tipo === 'EncontrarBug') {
+			await linea(respuesta.linea).check();
+			if (cuerpo.modo === 'Elegir') await this.elegir(`\`${respuesta.arreglo.trim()}\``);
+			else await page.locator('.respuesta input[type="text"]').fill(respuesta.arreglo);
+		} else if (respuesta.tipo === 'Brazos' && cuerpo.tipo === 'CompletarMatch') {
+			for (const [i, patron] of respuesta.patrones.entries()) {
+				if (cuerpo.modo === 'Escribir') await page.locator('.codigo .hueco').nth(i).fill(patron);
+				else {
+					const patrones = page.getByRole('group', { name: 'Patrones' });
+					await patrones.getByRole('button', { name: patron, exact: true }).click();
+				}
+			}
 		} else if (respuesta.tipo === 'Casillas') {
 			// Con el teclado: Intro pasa a la casilla siguiente.
 			await page.locator('.respuesta table input').first().focus();
@@ -328,6 +340,10 @@ function algo(reto: VistaReto | undefined): Respuesta {
 			return cuerpo.modo === 'Elegir'
 				? { tipo: 'Opcion', indice: 0 }
 				: { tipo: 'Zonas', valores: cuerpo.zonas.map(() => ')') };
+		case 'EncontrarBug':
+			return { tipo: 'Bug', linea: 1, arreglo: cuerpo.arreglos[0] ?? ')' };
+		case 'CompletarMatch':
+			return { tipo: 'Brazos', patrones: cuerpo.brazos.map(() => cuerpo.paleta[0] ?? '_') };
 		case 'Traza':
 			return { tipo: 'Casillas', valores: cuerpo.lineas.map(() => cuerpo.columnas.map(() => '-')) };
 		case 'ElegirTipo':
@@ -370,6 +386,17 @@ function otra({ cuerpo, id }: VistaReto, buena: Respuesta): Respuesta {
 			return { tipo: 'Lineas', lineas: [buena.lineas[0] === 1 ? 2 : 1] };
 		case 'Zonas':
 			return { tipo: 'Zonas', valores: buena.valores.map(() => ')') };
+		case 'Bug': {
+			const arreglo = cuerpo.tipo === 'EncontrarBug' && cuerpo.arreglos.find((a) => a !== buena.arreglo);
+			return { tipo: 'Bug', linea: buena.linea === 1 ? 2 : 1, arreglo: arreglo || ')' };
+		}
+		case 'Brazos':
+			return {
+				tipo: 'Brazos',
+				patrones: buena.patrones.map(
+					(buen) => (cuerpo.tipo === 'CompletarMatch' && cuerpo.paleta.find((p) => p !== buen)) || '_'
+				)
+			};
 		case 'Casillas':
 			return { tipo: 'Casillas', valores: buena.valores.map((fila) => fila.map(() => '777')) };
 		case 'Tipos':

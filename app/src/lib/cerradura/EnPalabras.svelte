@@ -11,6 +11,8 @@
 			'Texto',
 			'Huecos',
 			'Zonas',
+			'Bug',
+			'Brazos',
 			'Tipos',
 			'Programa'
 		].includes(respuesta.tipo);
@@ -37,9 +39,12 @@
 	/** Lo que va en cada hueco o en cada zona. Un arreglo que se elige también son zonas. */
 	const zonas = $derived.by((): string[] => {
 		if (respuesta.tipo === 'Huecos' || respuesta.tipo === 'Zonas') return respuesta.valores;
+		if (respuesta.tipo === 'Brazos') return respuesta.patrones;
 		if (cuerpo.tipo !== 'Arreglar' || respuesta.tipo !== 'Opcion') return [];
 		return cuerpo.arreglos[respuesta.indice] ?? [];
 	});
+	const NOMBRES: Partial<Record<Respuesta['tipo'], string>> = { Huecos: 'Hueco', Brazos: 'Brazo' };
+	const nombre = $derived(NOMBRES[respuesta.tipo] ?? 'Zona');
 	const salida = $derived.by(() => {
 		if (respuesta.tipo === 'Texto') return respuesta;
 		if (cuerpo.tipo === 'PredecirSalida' && respuesta.tipo === 'Opcion') {
@@ -65,11 +70,14 @@
 
 {#each zonas as valor, i (i)}
 	<p>
-		{zonas.length > 1 ? `${respuesta.tipo === 'Huecos' ? 'Hueco' : 'Zona'} ${i + 1}: ` : ''}{#if valor.trim()}<code
+		{zonas.length > 1 ? `${nombre} ${i + 1}: ` : ''}{#if valor.trim()}<code
 				translate="no">{valor}</code
 			>{:else}nada{/if}
 	</p>
 {/each}
+{#if respuesta.tipo === 'Bug'}
+	<p>Línea {respuesta.linea}: <code translate="no">{respuesta.arreglo.trim()}</code></p>
+{/if}
 {#if conTipos}<CodigoLeible codigo={conTipos} etiqueta="Cada dato con su tipo" />{/if}
 {#if respuesta.tipo === 'Programa'}
 	<CodigoLeible codigo={respuesta.texto} etiqueta="Un programa que vale" />
