@@ -7,7 +7,7 @@
 	import Mesa from './Mesa.svelte';
 	import { relato } from './relato.ts';
 	import Resultado from './Resultado.svelte';
-	import type { Borrador, Resuelto } from './tipos.ts';
+	import type { Borrador, Resuelto, VerLamina } from './tipos.ts';
 
 	interface Props {
 		id: string;
@@ -84,7 +84,7 @@
 	<p>No hay ningún reto con ese nombre.</p>
 {/if}
 
-{#snippet elResultado()}
+{#snippet elResultado(verLamina: VerLamina)}
 	{#if reto && resuelto}
 		{@const vista = motor.vista()}
 		<Resultado
@@ -93,6 +93,7 @@
 			respuesta={resuelto.respuesta}
 			relato={relato({ ...resuelto, eventos: [], antes: vista, despues: vista, quienVende: 'El Jefe' })}
 			{motor}
+			{verLamina}
 			desplegado
 		>
 			{@render seguir?.()}

@@ -158,6 +158,42 @@ fn en_aprendiz_las_alarmas_se_encienden_pero_no_cuestan_nada() {
 }
 
 #[test]
+fn la_lamina_se_ve_mientras_se_piensa_segun_la_dificultad_y_solo_hasta_donde_decide() {
+    let mut ciudad = Ciudad::con_retos(7, |reto| {
+        if !reto.pistas.is_empty() {
+            reto.pistas[1].paso_guion = Some(2);
+        }
+    });
+    ciudad.empezar(HUCHA);
+    let hasta = |ciudad: &Ciudad| {
+        let lamina = ciudad.cerradura().turno.lamina;
+        lamina.map(|l| (l.guion, l.hasta))
+    };
+    // La primera rueda es de nivel N1.
+    let entera = Some(("L00".to_string(), 2));
+    assert_eq!(hasta(&ciudad), entera);
+    ciudad.dificultad(Dificultad::Maestro);
+    assert_eq!(hasta(&ciudad), None);
+    ciudad.ajustar(|a| a.lamina_en_reto = LaminaEnReto::Siempre);
+    assert_eq!(hasta(&ciudad), entera);
+    ciudad.ajustar(|a| {
+        a.dificultad = Dificultad::Oficial;
+        a.lamina_en_reto = LaminaEnReto::SegunDificultad;
+    });
+    // La segunda es de N2: ahí la abren los rayos X, y en Aprendiz se ve siempre.
+    ciudad.contestar(true);
+    assert_eq!(hasta(&ciudad), None);
+    ciudad.dificultad(Dificultad::Aprendiz);
+    assert_eq!(hasta(&ciudad), entera);
+
+    // Sin saber dónde parar no se enseña: regalaría la respuesta.
+    let mut ciudad = Ciudad::nueva(7);
+    ciudad.dificultad(Dificultad::Aprendiz);
+    ciudad.empezar(HUCHA);
+    assert_eq!(hasta(&ciudad), None);
+}
+
+#[test]
 fn en_maestro_el_botin_es_vez_y_media_y_la_prima_solo_sin_alarmas() {
     let mut ciudad = Ciudad::nueva(6);
     ciudad.dificultad(Dificultad::Maestro);

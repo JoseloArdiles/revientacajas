@@ -323,7 +323,7 @@ vocabulario = "propiedad"        # o "valores"
         TipoReto::LeerFicha => sin_codigo(
             "Lee la ficha del Escribano y contesta:",
             r#"[leer_ficha]
-de = "R05.52"                    # un reto que no compila
+de = "R05.18"                    # un reto que no compila
 
 [[leer_ficha.preguntas]]
 tipo = "codigo"

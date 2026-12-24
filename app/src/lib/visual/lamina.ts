@@ -78,6 +78,25 @@ export function cintasDe({ cintas, duenos, codigo }: GuionResuelto): CintaContad
 }
 
 /**
+ * Las mismas cintas mientras se piensa: solo hasta la línea por la que va, con el extremo abierto. Hasta dónde llegan
+ * es justo lo que se pregunta (plan 6.9.7).
+ */
+export function cintasAbiertas(cintas: readonly CintaContada[], linea: number): CintaContada[] {
+	return cintas
+		.filter((c) => c.desde <= linea)
+		.map(({ id, clase, variable, desde, movido }) => ({
+			id,
+			clase,
+			variable,
+			desde,
+			hasta: linea,
+			movido: movido !== undefined && movido <= linea ? movido : undefined,
+			abierta: true,
+			texto: `${clase === 'dueno' ? 'dueño' : `pase de ${clase}`}, desde la línea ${desde}. ¿Hasta dónde llega?`
+		}));
+}
+
+/**
  * El ancho de la disposición para un hueco de `px` píxeles: 480 (lado a lado) o 320 (una zona
  * encima de otra). Por debajo de 420 px, el texto del SVG a 480 unidades quedaría por debajo de
  * 14 px (canon d.13).

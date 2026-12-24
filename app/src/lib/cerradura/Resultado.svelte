@@ -23,7 +23,7 @@
 	import { enElPlayground, programaDe } from './playground.ts';
 	import type { Relato } from './relato.ts';
 	import SalidaTerminal from './SalidaTerminal.svelte';
-	import { cambiaElPrograma, loQuePasa } from './tipos.ts';
+	import { cambiaElPrograma, loQuePasa, type VerLamina } from './tipos.ts';
 
 	interface Props {
 		reto: VistaReto;
@@ -36,6 +36,8 @@
 		motor: Motor;
 		/** El mensaje de `rustc` sale desplegado. */
 		desplegado?: boolean;
+		/** Abre una lámina debajo de la mesa. */
+		verLamina?: VerLamina;
 		/** Los botones. */
 		children?: Snippet;
 	}
@@ -48,6 +50,7 @@
 		eventos = [],
 		motor,
 		desplegado = false,
+		verLamina,
 		children
 	}: Props = $props();
 
@@ -93,6 +96,10 @@
 		})
 	);
 	const refuerzo = $derived(eventos.find((e) => e.tipo === 'RefuerzoOfrecido'));
+	/** La del reto. Si no tiene, y Reme lo explica otra vez, la de su concepto. */
+	const lamina = $derived(
+		explicacion.guion ?? (refuerzo?.tipo === 'RefuerzoOfrecido' ? refuerzo.guion : null)
+	);
 	const tanteo = $derived(eventos.some((e) => e.tipo === 'TanteoDetectado'));
 
 	/** Mirar las demás maneras, o por qué no eran las demás opciones, cuenta para una insignia. */
@@ -106,7 +113,11 @@
 	const ICONO = { bien: 'exito', mal: 'error', neutro: 'info' } as const;
 
 	let titulo: HTMLElement;
-	onMount(() => titulo.focus());
+	onMount(() => {
+		titulo.focus();
+		// El refuerzo de Reme se abre solo, menos en Maestro. Sin mover el foco: antes hay que leer el resultado.
+		if (refuerzo?.tipo === 'RefuerzoOfrecido' && refuerzo.se_abre && lamina) void verLamina?.(lamina, false);
+	});
 </script>
 
 <section class={['resultado', relato.tono]} aria-labelledby="titulo-resultado">
@@ -244,7 +255,21 @@
 
 	{#if ajustes.valores.comoEstaHecho}<ComoEstaHecho tipo={reto.cuerpo.tipo} />{/if}
 
-	{#if children}<div class="botones">{@render children()}</div>{/if}
+	{#if children || lamina}
+		<div class="botones">
+			{#if lamina && verLamina}
+				<!-- Tras un fallo, lo primero es verlo. -->
+				<button
+					class={['boton', bien ? 'boton--secundario' : 'boton--principal']}
+					aria-keyshortcuts="L"
+					onclick={() => void verLamina(lamina)}
+				>
+					Ver la lámina paso a paso
+				</button>
+			{/if}
+			{@render children?.()}
+		</div>
+	{/if}
 	{#if relato.vuelve}<p class="vuelve">{relato.vuelve}</p>{/if}
 </section>
 

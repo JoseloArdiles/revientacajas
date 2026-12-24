@@ -23,6 +23,7 @@
 				[['N'], 'No lo sé todavía'],
 				[['P'], 'Pedir una pista al Tuerto'],
 				[['S'], 'Cambiar la seguridad'],
+				[['L'], 'Ver la lámina paso a paso, o cerrarla'],
 				[['C'], 'Abrir el Cuaderno']
 			]
 		},

@@ -1,13 +1,22 @@
 <script lang="ts">
 	// Una lámina dentro de otra pantalla. Su motor se descarga la primera vez que hace falta una: mientras
 	// llega, el resto de la página ya se puede leer.
+	import { untrack } from 'svelte';
 	import { leido } from '#lib/estado/lecturas.ts';
 	import { abrirLaminas, type MotorLaminas } from '#lib/nucleo/laminas.ts';
 	import Lamina from '#lib/visual/Lamina.svelte';
 	import { anchoDeLamina } from '#lib/visual/lamina.ts';
 
-	/** `desdeCuaderno`: se vuelve a mirar, y eso se cuenta aparte. */
-	let { id, desdeCuaderno = false }: { id: string; desdeCuaderno?: boolean } = $props();
+	interface Props {
+		id: string;
+		/** Se vuelve a mirar, y eso se cuenta aparte. */
+		desdeCuaderno?: boolean;
+		/** Mientras se piensa la respuesta, el último paso que se enseña (ver `Lamina`). */
+		hasta?: number;
+		empezar?: number;
+	}
+
+	let { id, desdeCuaderno = false, hasta, empezar = 1 }: Props = $props();
 
 	let motor = $state.raw<MotorLaminas>();
 	let fallo = $state(false);
@@ -47,7 +56,7 @@
 	const cual = $derived(id);
 	$effect(() => {
 		const esta = cual;
-		vistos = new Set([1]);
+		vistos = new Set([untrack(() => empezar)]);
 		entera = false;
 		return () => {
 			if (pasosAtras > 0 || (desdeCuaderno && !entera)) apuntar(esta, false);
@@ -57,7 +66,7 @@
 
 <div bind:clientWidth={ancho}>
 	{#if guion}
-		<Lamina {guion} {alIr} />
+		<Lamina {guion} {hasta} {empezar} {alIr} />
 	{:else if fallo}
 		<p role="alert">
 			La lámina no se ha podido cargar. El texto de la página dice lo mismo.

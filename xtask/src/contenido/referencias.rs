@@ -626,6 +626,75 @@ pub fn malentendidos_citados(f: &RetoFuente) -> Vec<(String, String)> {
     lista
 }
 
+/// Los rayos X enseñan la lámina hasta `paso` a quien aún no ha contestado (6.9.7): ni la respuesta, ni que el
+/// Escribano vaya a decir que no, ni lo que viene más abajo.
+fn por_que_no_se_puede_ensenar(f: &RetoFuente, guion: &memoria::Guion, paso: usize) -> Vec<String> {
+    if !(1..=guion.pasos.len()).contains(&paso) {
+        return vec![format!("no hay paso {paso}: tiene {}", guion.pasos.len())];
+    }
+    if matches!(
+        f.tipo,
+        TipoReto::Hueco | TipoReto::CompletarMatch | TipoReto::Ordenar | TipoReto::Escribir
+    ) {
+        return vec![
+            "la lámina lleva el programa ya resuelto: en este tipo de reto no se enseña antes"
+                .into(),
+        ];
+    }
+    let mut motivos = Vec::new();
+    if let Ok(resuelto) = memoria::resolver(guion)
+        && let Some(del_error) = resuelto.pasos.iter().find(|p| p.error.is_some())
+        && paso >= del_error.numero
+    {
+        motivos.push(format!(
+            "el paso {paso} enseña el error: tiene que parar en el {} como mucho",
+            del_error.numero.saturating_sub(1)
+        ));
+    }
+    // Las funciones van encima de `main`: la llamada que ya ha pasado puede estar más abajo.
+    let mut la_ultima = 0;
+    for (n, visto) in guion.pasos.iter().take(paso).enumerate() {
+        la_ultima = visto.linea.max(la_ultima);
+        if let Some(que) = lo_que_adelanta(&visto.narracion, la_ultima) {
+            motivos.push(format!("la narración del paso {} {que}", n + 1));
+        }
+    }
+    motivos
+}
+
+/// ¿Cuenta esta narración algo que aún no ha pasado? `linea` es la más baja por la que se ha ido.
+fn lo_que_adelanta(narracion: &str, linea: u16) -> Option<String> {
+    if narracion.contains("Escribano") || narracion.contains("compila") {
+        return Some("dice si el programa compila".into());
+    }
+    if ["Artículo E", "artículo E"]
+        .iter()
+        .any(|a| narracion.contains(a))
+    {
+        return Some("nombra el error".into());
+    }
+    // «en la línea 3», «en la 9», «las líneas 4 y 5»: interesa el número que va detrás.
+    let mut palabras = narracion.split_whitespace().peekable();
+    while let Some(palabra) = palabras.next() {
+        if !matches!(palabra, "línea" | "líneas" | "la") {
+            continue;
+        }
+        let numero = palabras
+            .peek()
+            .map(|p| p.trim_matches(|c: char| !c.is_ascii_digit()));
+        if let Some(Ok(n)) = numero
+            .filter(|n| !n.starts_with('0'))
+            .map(str::parse::<u16>)
+            && n > linea
+        {
+            return Some(format!(
+                "habla de la línea {n}, y todavía va por la {linea}"
+            ));
+        }
+    }
+    None
+}
+
 fn validar_guion_del_reto(
     contenido: &Contenido,
     distrito: &Distrito,
@@ -668,15 +737,9 @@ fn validar_guion_del_reto(
             format!("el código de {id} tiene que ser igual que el del reto, letra por letra"),
         );
     }
-    for pista in &f.pistas {
-        if let Some(paso) = pista.paso_guion
-            && !(1..=guion.pasos.len()).contains(&(paso as usize))
-        {
-            problemas.error(
-                ruta,
-                "[[pistas]].paso_guion",
-                format!("{id} no tiene paso {paso}: tiene {}", guion.pasos.len()),
-            );
+    if let Some(paso) = f.pistas.iter().find_map(|p| p.paso_guion) {
+        for motivo in por_que_no_se_puede_ensenar(f, guion, paso as usize) {
+            problemas.error(ruta, "[[pistas]].paso_guion", format!("con {id}, {motivo}"));
         }
     }
     if let Some(traza) = &f.traza
@@ -724,4 +787,28 @@ fn validar_ficha_leida(
         Some(_) => return,
     };
     problemas.error(&reto.ruta, "[leer_ficha].de", mensaje);
+}
+
+#[cfg(test)]
+mod pruebas {
+    use super::lo_que_adelanta;
+
+    #[test]
+    fn una_narracion_de_antes_de_contestar_no_cuenta_lo_que_viene() {
+        for bien in [
+            "Empieza `main`.",
+            "Se entregó en la línea 3, y en la 4 se lee.",
+            "`carga` tiene la llave de la taquilla 08, y `miel`, la de la 09.",
+        ] {
+            assert_eq!(lo_que_adelanta(bien, 4), None, "{bien}");
+        }
+        for mal in [
+            "El Escribano revisa `main` línea a línea.",
+            "Hará falta en la línea 9.",
+            "Entre la 3 y la 7, `ojo` mira.",
+            "Artículo E0382.",
+        ] {
+            assert!(lo_que_adelanta(mal, 4).is_some(), "{mal}");
+        }
+    }
 }

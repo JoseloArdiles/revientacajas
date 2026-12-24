@@ -16,6 +16,8 @@
 		movido?: number;
 		/** Desde esta línea va en rojo: lo que mira ya no existe. */
 		sobresale?: number;
+		/** Sigue más abajo, y todavía no se dice hasta dónde. */
+		abierta?: boolean;
 	}
 
 	/** Cómo se rellenan los huecos. Sin esto, son campos en los que se escribe sin más. */
@@ -183,11 +185,11 @@
 				style:--sangria={sangria(linea) || undefined}
 			>
 				<!-- Sin espacios entre un bloque y el siguiente: aquí cuentan, y moverían el código (y saldrían al copiarlo). -->
-				{#each cintas as { id, clase, desde, hasta, movido = Infinity, sobresale = Infinity }, i (id)}
+				{#each cintas as { id, clase, desde, hasta, movido = Infinity, sobresale = Infinity, abierta }, i (id)}
 					{@const n = linea.numero}
 					{#if n >= desde && n <= hasta}
 						<span
-							class={['cinta', clase, { empieza: n === desde, acaba: n === hasta, movida: n >= movido, roja: n >= sobresale }]}
+							class={['cinta', clase, { empieza: n === desde, acaba: n === hasta && !abierta, abierta: n === hasta && abierta, movida: n >= movido, roja: n >= sobresale }]}
 							style:--i={i}
 						></span>
 					{/if}
@@ -389,6 +391,9 @@
 	}
 	.cinta.empieza.acaba {
 		border-radius: 3px;
+	}
+	.cinta.abierta {
+		mask-image: linear-gradient(#000 40%, transparent);
 	}
 	.cinta.visita {
 		--color: var(--mem-compartido);

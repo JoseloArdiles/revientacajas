@@ -7,17 +7,22 @@
 	//
 	// En el documento van siempre en el mismo orden, que es el de lectura y el del tabulador: código, respuesta,
 	// mecanismo y resultado.
+	//
+	// Debajo de todo, y a todo el ancho, la lámina del reto: antes de probar, solo hasta donde dejan la dificultad
+	// o los rayos X; después, entera.
 	import { tick, untrack, type Snippet } from 'svelte';
 	import CodigoLeible, { type Marca } from '#lib/codigo/CodigoLeible.svelte';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import EnVozAlta from '#lib/interfaz/EnVozAlta.svelte';
-	import type { VistaPista, VistaReto } from '#lib/nucleo/motor.ts';
+	import type { LaminaParaPensar, VistaPista, VistaReto } from '#lib/nucleo/motor.ts';
+	import LaminaDelJuego from '#lib/plan/LaminaDelJuego.svelte';
 	import Texto from '#lib/texto/Texto.svelte';
 	import Dial from './Dial.svelte';
 	import { alEmpezar, conHuecos, conZonas, huecosDe, idDeHueco } from './huecos.ts';
 	import { textoDe } from './orden.ts';
 	import Reto from './Reto.svelte';
-	import { loQuePasa, type Borrador, type Resuelto } from './tipos.ts';
+	import { esAtajo } from './teclas.ts';
+	import { loQuePasa, type Borrador, type Resuelto, type VerLamina } from './tipos.ts';
 	import Ventanuco from './Ventanuco.svelte';
 
 	interface Props {
@@ -28,6 +33,8 @@
 		pistas?: VistaPista[];
 		/** Aún no se enseña con qué contestar: primero, la corazonada. */
 		corazonada?: boolean;
+		/** La lámina que se puede mirar antes de contestar. */
+		paraPensar?: LaminaParaPensar | null;
 		/** De dónde viene la rueda, si la ronda mezcla de varias paradas: «Del Puerto». */
 		origen?: string;
 		/** Entre el enunciado y las opciones: lo que ha dicho una pista. */
@@ -36,7 +43,8 @@
 		acciones?: Snippet;
 		/** Junto al dial: las ruedas de la caja. */
 		mecanismo?: Snippet;
-		resultado?: Snippet;
+		/** Recibe cómo abrir una lámina: la del reto o la que diga Reme. */
+		resultado?: Snippet<[VerLamina]>;
 	}
 
 	let {
@@ -45,6 +53,7 @@
 		resuelto,
 		pistas = [],
 		corazonada = false,
+		paraPensar,
 		origen,
 		ayuda,
 		acciones,
@@ -141,6 +150,63 @@
 		return resuelto.explicacion.veredicto.startsWith('Abierta') ? 'bien' : 'mal';
 	});
 
+	// --- La lámina ------------------------------------------------------------------------------------
+
+	interface Puesta {
+		id: string;
+		hasta?: number;
+		empezar?: number;
+	}
+	/** La que se enseña mientras se piensa. Los rayos X la abren parada justo antes de lo que decide. */
+	const deAntes = $derived.by((): Puesta | undefined => {
+		if (resuelto || corazonada) return undefined;
+		const rayos = pistas.find((p) => p.guion);
+		if (rayos?.guion && rayos.paso_guion) {
+			return { id: rayos.guion, hasta: rayos.paso_guion, empezar: rayos.paso_guion };
+		}
+		return paraPensar ? { id: paraPensar.guion, hasta: paraPensar.hasta } : undefined;
+	});
+	/** La abierta a mano. `null`: se ha cerrado. */
+	let aMano = $state.raw<Puesta | null>();
+	const lamina = $derived(aMano === undefined ? deAntes : aMano);
+	let zonaDeLamina = $state<HTMLElement>();
+	let volverA: HTMLElement | null = null;
+
+	// Al responder, o si una pista trae otra, se empieza de nuevo.
+	const cual = $derived(`${!!resuelto} ${deAntes?.id} ${deAntes?.empezar}`);
+	$effect.pre(() => {
+		void cual;
+		aMano = undefined;
+	});
+
+	async function verLamina(id: string, enfocar = true) {
+		volverA = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+		// Antes de contestar no se abre entera: solo la que toque.
+		if (!resuelto) aMano = undefined;
+		else if (lamina?.id !== id) aMano = { id };
+		await tick();
+		if (enfocar) irALaLamina();
+	}
+	function irALaLamina() {
+		zonaDeLamina?.focus({ preventScroll: true });
+		zonaDeLamina?.scrollIntoView({ block: 'start' });
+	}
+	async function abrirOCerrar() {
+		if (lamina) {
+			aMano = null;
+			await tick();
+			// Al cerrarla se vuelve a donde se estaba.
+			if (volverA?.isConnected) volverA.focus();
+			volverA = null;
+		} else if (deAntes) {
+			aMano = undefined;
+			await tick();
+			irALaLamina();
+		} else if (resuelto?.explicacion.guion) {
+			await verLamina(resuelto.explicacion.guion);
+		}
+	}
+
 	/** Con el teclado, al pasar de rueda se sigue por el enunciado. */
 	export function enfocarEnunciado() {
 		enunciado?.focus();
@@ -164,6 +230,15 @@
 		campo?.focus();
 	}
 </script>
+
+<svelte:window
+	onkeydown={(e) => {
+		if (e.key.toLowerCase() !== 'l' || e.repeat || !esAtajo(e)) return;
+		if (!lamina && !deAntes && !resuelto?.explicacion.guion) return;
+		e.preventDefault();
+		void abrirOCerrar();
+	}}
+/>
 
 <div class="marco">
 	<div
@@ -222,9 +297,26 @@
 					{#if mecanismo}<div class="ruedas">{@render mecanismo()}</div>{/if}
 				</div>
 			{/if}
-			{#if resultado}<div class="resultado">{@render resultado()}</div>{/if}
+			{#if resultado}<div class="resultado">{@render resultado(verLamina)}</div>{/if}
 		</div>
 	</div>
+	{#if lamina || deAntes}
+		<section class="la-lamina" bind:this={zonaDeLamina} tabindex="-1" aria-label="Lámina del reto">
+			{#if lamina}
+				{#key `${lamina.id} ${lamina.hasta}`}
+					<LaminaDelJuego id={lamina.id} hasta={lamina.hasta} empezar={lamina.empezar} />
+				{/key}
+			{/if}
+			<button
+				class="boton boton--secundario"
+				aria-expanded={!!lamina}
+				aria-keyshortcuts="L"
+				onclick={() => void abrirOCerrar()}
+			>
+				{lamina ? 'Cerrar la lámina' : 'Ver la lámina'}
+			</button>
+		</section>
+	{/if}
 </div>
 
 <style>
@@ -240,6 +332,19 @@
 	}
 	.lado {
 		display: contents;
+	}
+	.la-lamina {
+		display: grid;
+		gap: var(--esp-4);
+		max-width: 87rem;
+		margin: var(--esp-6) auto 0;
+		padding-top: var(--esp-5);
+		border-top: 1px solid color-mix(in srgb, var(--borde) 45%, transparent);
+		scroll-margin-top: var(--esp-7);
+		outline: none;
+	}
+	.la-lamina > button {
+		justify-self: start;
 	}
 	h2 {
 		margin: 0;

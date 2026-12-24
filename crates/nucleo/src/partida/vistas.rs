@@ -310,7 +310,9 @@ impl Partida {
             porque: None,
             seguridad: self.juego.seguridad && !en_el_prologo && !reglas.una_vez,
             corazonada: self.sesion.corazonada > 0 && !reglas.una_vez && reto.es_de_elegir(),
-            lamina: lamina && !reglas.una_vez && reto.guion.is_some(),
+            lamina: (lamina && !reglas.una_vez)
+                .then(|| lamina_para_pensar(reto))
+                .flatten(),
         }
     }
 
@@ -581,6 +583,14 @@ fn contador(catalogo: &Catalogo, caja: &Caja) -> Option<Contador> {
     Some(Contador {
         numero,
         total: contadas.by_ref().count() as u8,
+    })
+}
+
+/// Llega hasta el mismo paso que los rayos X. Sin él no se sabe dónde parar, y no se enseña.
+fn lamina_para_pensar(reto: &Reto) -> Option<LaminaParaPensar> {
+    Some(LaminaParaPensar {
+        guion: reto.guion.clone()?,
+        hasta: reto.pistas.iter().find_map(|p| p.paso_guion)?,
     })
 }
 

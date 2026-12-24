@@ -257,8 +257,17 @@ pub struct Turno {
     pub seguridad: bool,
     /// «Primero, tu corazonada»: las opciones aparecen después de pulsar «Ya tengo una idea».
     pub corazonada: bool,
-    /// Enseñar la lámina mientras se piensa.
-    pub lamina: bool,
+    /// La lámina que se enseña mientras se piensa, si toca enseñarla.
+    pub lamina: Option<LaminaParaPensar>,
+}
+
+/// Una lámina sin el final: se ve hasta justo antes de lo que decide, y el resto, al responder.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub struct LaminaParaPensar {
+    pub guion: String,
+    /// El último paso que se enseña, desde 1.
+    pub hasta: u32,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -289,6 +298,8 @@ pub struct SiguientePista {
     pub de: u32,
     /// El minuto desde el que sale gratis, si esta rueda aún puede tener su estetoscopio gratis.
     pub gratis_desde: Option<u32>,
+    /// Los rayos X de este reto, además de marcar líneas, abren su lámina.
+    pub con_lamina: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]

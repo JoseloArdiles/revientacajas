@@ -1279,6 +1279,7 @@ pub(super) fn siguiente_pista(
         de,
         gratis_desde: (nivel == 1 && !rueda.gratis && rueda.pista_pagada == 0)
             .then_some(rueda.desde + MINUTOS_PARA_LA_GRATIS),
+        con_lamina: reto.guion.is_some() && reto.pistas.iter().any(|p| p.paso_guion.is_some()),
     })
 }
 

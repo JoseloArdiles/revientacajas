@@ -17,8 +17,8 @@ use xtask::contenido::{Problemas, autoria, compilar, moldes, verificar};
 use crate::orden_contenido::leer_y_validar;
 
 pub const USO: &str = "Uso: cargo xtask reto nuevo --tipo TIPO --distrito 05-el-puerto [--concepto C05.4] [--id R05.60]
-     cargo xtask reto probar R05.52
-     cargo xtask reto jugar R05.52
+     cargo xtask reto probar R05.18
+     cargo xtask reto jugar R05.18
      cargo xtask plantilla ver PL05.1
      cargo xtask guion tabla G05-mover-string
      cargo xtask fichas faltan

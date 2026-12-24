@@ -43,6 +43,7 @@ export type {
 	Golpe,
 	Intento,
 	JugadaMaquina,
+	LaminaParaPensar,
 	Lectura,
 	LineaComparada,
 	MedidaRueda,

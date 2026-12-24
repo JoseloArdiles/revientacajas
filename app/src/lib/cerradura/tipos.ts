@@ -38,6 +38,9 @@ export interface Resuelto {
 	explicacion: Explicacion;
 }
 
+/** Abre una lámina debajo de la mesa y va hasta ella, salvo que se diga que no. */
+export type VerLamina = (id: string, enfocar?: boolean) => Promise<void>;
+
 /** Lo que recibe el componente de cada tipo de reto. */
 export interface PropsDeReto<T extends VistaCuerpo['tipo']> {
 	cuerpo: Cuerpo<T>;

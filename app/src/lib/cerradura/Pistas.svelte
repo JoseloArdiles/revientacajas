@@ -22,9 +22,11 @@
 		alComprarSilenciador: () => Promise<void>;
 		alPonerSilenciador: () => Promise<void>;
 		alCerrar: () => void;
+		/** Lleva hasta la lámina que han abierto los rayos X. */
+		alVerLamina: (id: string) => void;
 	}
 
-	let { foto, quien, ocupado, alPedir, alComprarSilenciador, alPonerSilenciador, alCerrar }: Props = $props();
+	let { foto, quien, ocupado, alPedir, alComprarSilenciador, alPonerSilenciador, alCerrar, alVerLamina }: Props = $props();
 
 	const QUE_HACE = [
 		'Te dice qué concepto está en juego y qué preguntarte.',
@@ -35,6 +37,7 @@
 
 	const tuerto = $derived(foto.tuerto);
 	const siguiente = $derived(tuerto?.siguiente);
+	const lamina = $derived(tuerto?.abiertas.find((p) => p.guion)?.guion);
 	const usadas = $derived(tuerto?.abiertas.length ?? 0);
 	const gratis = $derived(pistaGratis(foto));
 	const seQueda = $derived(quien === 'Jefe' ? 'El Jefe se queda' : 'El Tuerto se queda');
@@ -84,14 +87,19 @@
 			{@const nombre = textos.pista(nivel)}
 			<li>
 				<h3>{nombre}</h3>
-				<p>{que}</p>
+				<p>{que}{#if nivel === 2 && siguiente?.con_lamina}{' '}Y abre la lámina justo antes.{/if}</p>
 				{#if nivel <= usadas}
 					<p class="usada"><Icono nombre="exito" tam={20} />Ya la has usado en esta rueda.</p>
+					{#if nivel === 2 && lamina}
+						<button class="boton boton--secundario" onclick={() => alVerLamina(lamina)}>Ir a la lámina</button>
+					{/if}
 				{:else if nivel === siguiente?.nivel}
 					<p>
 						{gratis
 							? 'Esta vez no cuesta nada.'
-							: `${seQueda} ${siguiente.coste} de las ${textos.monedas(siguiente.de)}.`}
+							: siguiente.de === 1
+								? `${seQueda} la moneda.`
+								: `${seQueda} ${siguiente.coste} de las ${textos.monedas(siguiente.de)}.`}
 					</p>
 					<button class="boton boton--secundario" disabled={ocupado} onclick={alPedir}>
 						{nivel === 1 ? 'Usar el estetoscopio' : nivel === 2 ? 'Usar los rayos X' : 'Ver la chuleta'}

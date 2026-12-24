@@ -206,7 +206,7 @@ fn main() {
 }
 "#;
 
-    /// El de R05.52, tal cual lo da rustc 1.100.
+    /// El de R06.30, tal cual lo da rustc 1.100.
     fn errores() -> Vec<ErrorRustc> {
         let texto = r#"error[E0382]: borrow of moved value: `botin`
  --> src/main.rs:8:31

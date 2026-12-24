@@ -32,7 +32,7 @@
 	import Ruedas from './Ruedas.svelte';
 	import SalidaTerminal from './SalidaTerminal.svelte';
 	import { esAtajo } from './teclas.ts';
-	import type { Borrador, Resuelto } from './tipos.ts';
+	import type { Borrador, Resuelto, VerLamina } from './tipos.ts';
 
 	interface Props {
 		/** La rueda que se está viendo: para la dirección de la página. */
@@ -106,6 +106,8 @@
 				quienVende: quien === 'Jefe' ? 'El Jefe' : 'El Tuerto'
 			})
 	);
+	/** Tras un fallo, el botón principal es el de su lámina. */
+	const primeroLaLamina = $derived(relatado?.tono !== 'bien' && !!golpe?.explicacion.guion);
 	const abiertas = $derived(foto.tuerto?.abiertas ?? []);
 	const chuleta = $derived(abiertas.find((p) => p.ejemplo));
 	const contestando = $derived(control.fase === 'pregunta');
@@ -297,6 +299,7 @@
 				{reto}
 				{resuelto}
 				{corazonada}
+				paraPensar={contestando ? foto.turno.lamina : undefined}
 				{origen}
 				pistas={abiertas}
 				resultado={golpe || control.fase === 'porque' || conPistas || chuleta ? lado : undefined}
@@ -400,7 +403,7 @@
 	{/if}
 </main>
 
-{#snippet lado()}
+{#snippet lado(verLamina: VerLamina)}
 	{#if control.fase === 'porque'}
 		<section class="porque" aria-labelledby="titulo-porque">
 			<!-- svelte-ignore a11y_autofocus -->
@@ -428,6 +431,7 @@
 			eventos={golpe.eventos}
 			motor={juego.motor}
 			{desplegado}
+			{verLamina}
 		>
 			{#if control.ofreceMarcha}
 				<div class="marcha">
@@ -452,7 +456,10 @@
 					<Icono nombre="manivela" />Girar la manivela
 				</button>
 			{:else}
-				<button class="boton boton--principal" onclick={() => void control.siguiente()}>
+				<button
+					class={['boton', primeroLaLamina ? 'boton--secundario' : 'boton--principal']}
+					onclick={() => void control.siguiente()}
+				>
 					{relatado.vuelve?.includes('ahora') ? 'Volver a intentarlo' : 'Siguiente rueda'}
 				</button>
 			{/if}
@@ -466,6 +473,7 @@
 			alComprarSilenciador={() => control.comprarSilenciador()}
 			alPonerSilenciador={() => control.ponerSilenciador()}
 			alCerrar={() => void cerrarPistas()}
+			alVerLamina={(id) => void verLamina(id)}
 		/>
 	{:else if chuleta?.ejemplo}
 		<Papel tipo="chuleta" etiqueta="Chuleta: un caso parecido">

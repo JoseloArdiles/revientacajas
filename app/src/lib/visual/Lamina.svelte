@@ -14,7 +14,7 @@
 	// - La línea actual del código lleva `aria-current="step"`.
 	// - Teclado: `←` y `→` cambian de paso; `Inicio` y `Fin` van al primero y al último; `T` cambia entre el
 	//   dibujo y la tabla, y Espacio la hace andar sola, salvo sobre un botón, que se pulsa.
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import CodigoLeible from '#lib/codigo/CodigoLeible.svelte';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { consejo } from '#lib/ferro/consejos.svelte.ts';
@@ -23,33 +23,42 @@
 	import type { GuionResuelto, PasoGuion } from '#lib/nucleo/laminas.ts';
 	import Escenario from './Escenario.svelte';
 	import Formas, { formasDe } from './Formas.svelte';
-	import { cintasDe, duracionDelPaso } from './lamina.ts';
+	import { cintasAbiertas, cintasDe, duracionDelPaso } from './lamina.ts';
 	import Manivela from './Manivela.svelte';
 	import Tabla from './Tabla.svelte';
 	import Traza from './Traza.svelte';
 
 	interface Propiedades {
 		guion: GuionResuelto;
+		/**
+		 * Mientras se piensa la respuesta, el último paso que se enseña. No se dice nada de lo que viene después, ni
+		 * siquiera si el programa compila.
+		 */
+		hasta?: number;
+		/** El paso por el que se abre. */
+		empezar?: number;
 		/** Se ha cambiado de paso. */
 		alIr?: (paso: number, haciaAtras: boolean) => void;
 	}
 
-	let { guion, alIr }: Propiedades = $props();
+	let { guion: entero, hasta, empezar = 1, alIr }: Propiedades = $props();
 
 	const id = $props.id();
 	let seccion: HTMLElement;
-	let indice = $state(0);
+	let indice = $state(untrack(() => empezar) - 1);
 	let aviso = $state('');
 	let comoTabla = $state(ajustes.valores.laminasTabla);
 	/** La manivela gira sola. */
 	let reproduciendo = $state(false);
+	const pensando = $derived(hasta !== undefined);
+	const guion = $derived(pensando ? { ...entero, pasos: entero.pasos.slice(0, hasta) } : entero);
 	const total = $derived(guion.pasos.length);
 	const paso: PasoGuion = $derived.by(() => {
 		const p = guion.pasos[Math.min(indice, total - 1)];
 		if (!p) throw new Error(`La lámina ${guion.id} no tiene pasos`);
 		return p;
 	});
-	const revision = $derived(guion.modo === 'revision');
+	const revision = $derived(guion.modo === 'revision' && !pensando);
 	/** Se mira la lámina entera, y no el paso: así el aviso no aparece y desaparece. */
 	const conTaquillas = $derived(
 		guion.pasos.some((p) => p.disposicion.nodos.some((n) => n.pieza.clase === 'taquilla'))
@@ -62,7 +71,7 @@
 	});
 
 	const formas = $derived(formasDe(guion.pasos));
-	const cintas = $derived(cintasDe(guion));
+	const cintas = $derived(pensando ? cintasAbiertas(cintasDe(guion), paso.linea) : cintasDe(guion));
 	/** El casillero que se señala con el puntero, desde el código o desde el dibujo. */
 	let senalados = $state.raw<string[]>([]);
 	const alSenalar = (cuales: string[]) => (senalados = cuales);
@@ -191,7 +200,7 @@
 			{#if guion.traza && !comoTabla}
 				<!-- Lo que se imprime va en su última columna: no hace falta la terminal. -->
 				<Traza {guion} paso={paso.numero} />
-			{:else if !revision}
+			{:else if !revision && !pensando}
 				<div class="terminal" aria-label="Salida del programa" role="region">
 					{#if paso.terminal.length === 0}
 						<span class="vacia">Todavía no se ha impreso nada.</span>
@@ -255,6 +264,9 @@
 					>{:else}{t.texto}{/if}{/each}
 		</p>
 		<EnVozAlta texto={paso.narracion} que="la explicación de este paso" />
+		{#if pensando}
+			<p class="nota">La lámina se queda aquí, justo antes de lo que decide. El resto se ve al probar la combinación.</p>
+		{/if}
 		<p class="solo-lector" role="status">{aviso}</p>
 		<div {@attach consejo('lamina')}>
 			<Manivela paso={paso.numero} {total} {reproduciendo} {ir} {alternar} {avisar} />
