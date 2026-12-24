@@ -12,6 +12,8 @@ CC BY-SA 4.0 ([texto completo](contenido/LICENSE)).
 ## Sonido
 
 - **Tic del dial (muestra)**, de Revientacajas (proyecto). Licencia: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
+- **Los sonidos de la interfaz, de la caja y del Banco**, de Revientacajas (proyecto). Licencia: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
+- **Los ambientes del despacho, de la estación y del Barrio de los Casilleros**, de Revientacajas (proyecto). Licencia: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
 
 ## Imagen
 

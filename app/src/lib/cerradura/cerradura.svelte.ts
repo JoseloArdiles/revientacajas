@@ -3,12 +3,12 @@
 // El núcleo va siempre por delante: al contestar ya sabe cuál es la rueda siguiente. La pantalla no la cambia
 // hasta que se pulsa «Siguiente rueda», así que aquí se guarda una foto de la que se está mirando (`foto`), y
 // el director va poniendo al día lo de alrededor (`visto`) a la vez que lo cuenta.
-import { SONIDO_POR_DEFECTO } from '#lib/audio/ajustes-sonido.ts';
 import { anunciador } from '#lib/director/anunciador.ts';
 import { Director } from '#lib/director/director.ts';
 import { momentoDe, puesta, type Paso } from '#lib/director/puesta.ts';
 import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 import { juego } from '#lib/estado/juego.svelte.ts';
+import { sonido } from '#lib/estado/sonido.svelte.ts';
 import {
 	minutosAhora,
 	type Accion,
@@ -51,6 +51,9 @@ interface Visto {
 	late: number;
 }
 
+/** Lo que se espera, en milisegundos, antes de que se oiga leer al Escribano. */
+const TARDA_EN_LEER = 250;
+
 export class ControlDeCerradura {
 	foto = $state.raw() as ConRuedas;
 	caja = $state.raw() as CajaEnJuego;
@@ -74,6 +77,7 @@ export class ControlDeCerradura {
 	valia: number | undefined;
 
 	private director: Director;
+	private sonido = sonido.deUnaCaja();
 	private alAbrirse: () => void;
 	private alCambiarDeRueda: () => void;
 	private respuesta: Respuesta | null = null;
@@ -91,7 +95,8 @@ export class ControlDeCerradura {
 		this.director = new Director({
 			anunciador: anunciador(),
 			alPaso: (paso) => this.ensenar(paso),
-			alAcabar: () => this.acabar()
+			alAcabar: () => this.acabar(),
+			sonido: this.sonido
 		});
 		this.empezar();
 		if (juego.vista) this.director.cambiarDeSitio(momentoDe(juego.vista));
@@ -103,6 +108,7 @@ export class ControlDeCerradura {
 		// Cerrar el director acaba lo que quede: si se estaba abriendo la caja, ya no hay que ir a su resumen.
 		if (this.fase === 'abriendo') this.fase = 'resultado';
 		this.director.cerrar();
+		this.sonido.soltar();
 	}
 
 	/** Lo último que ha dicho el núcleo de esta caja: puede ir una rueda por delante de la foto. */
@@ -232,6 +238,9 @@ export class ControlDeCerradura {
 		if (this.ocupado || !antes) return;
 		this.ocupado = true;
 		this.error = '';
+		// Si hay que compilar, se oye leer al Escribano. En la web contesta al momento, y no llega a empezar.
+		let dejarDeLeer = () => {};
+		const lee = setTimeout(() => (dejarDeLeer = sonido.bucle('escribano_lee')), TARDA_EN_LEER);
 		try {
 			const accion = typeof que === 'function' ? await que() : que;
 			this.tras(antes, await juego.jugar(accion));
@@ -239,6 +248,8 @@ export class ControlDeCerradura {
 			console.error(e);
 			this.error = e instanceof Error ? e.message : String(e);
 		} finally {
+			clearTimeout(lee);
+			dejarDeLeer();
 			this.ocupado = false;
 		}
 	}
@@ -267,7 +278,7 @@ export class ControlDeCerradura {
 				despues,
 				movimiento: ajustes.resuelto?.movimiento ?? 'completo',
 				ajusteApertura: ajustes.valores.apertura,
-				sonido: SONIDO_POR_DEFECTO,
+				sonido: ajustes.sonido,
 				insignias: () => juego.motor.estuche()
 			})
 		);

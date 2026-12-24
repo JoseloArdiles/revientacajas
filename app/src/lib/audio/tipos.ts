@@ -89,6 +89,8 @@ export interface Paquete {
 export interface Lugar {
 	ambiente?: {
 		archivos: Archivos;
+		/** Dónde empieza el bucle. Lo de antes es un poco de su final, para unirlos (`bucle.ts`). Si falta, en 0. */
+		inicio?: number;
 		/** Lo que dura el bucle, sin el relleno que añade el códec. */
 		duracion: number;
 		subtitulo?: string;

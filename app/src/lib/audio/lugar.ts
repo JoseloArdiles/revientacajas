@@ -2,6 +2,7 @@
 //
 // Qué capas tocan lo decide `musica.ts`; aquí se descargan, arrancan a la vez y se les mueve el volumen.
 // Al salir del lugar se suelta todo.
+import { coser } from './bucle.ts';
 import { cargar } from './formato.ts';
 import { type Grafo, llevar, type Pista } from './grafo.ts';
 import {
@@ -181,7 +182,8 @@ export class LugarSonando {
 		const { ambiente } = this.lugar;
 		const sonido = await this.cargar(ambiente?.archivos);
 		if (!ambiente || !sonido) return;
-		const bucle = { inicio: 0, duracion: ambiente.duracion };
+		const bucle = { inicio: ambiente.inicio ?? 0, duracion: ambiente.duracion };
+		coser(sonido, bucle);
 		this.ambiente = this.grafo.pista(sonido, 'ambiente', { bucle, volumen: 0 });
 		const { contexto } = this.grafo;
 		llevar(contexto, this.ambiente.volumen, 1, contexto.currentTime, RAMPA);

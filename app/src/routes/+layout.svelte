@@ -13,6 +13,7 @@
 	import Atajos from '#lib/interfaz/Atajos.svelte';
 	import { paneles } from '#lib/interfaz/paneles.svelte.ts';
 	import Recientes from '#lib/interfaz/Recientes.svelte';
+	import SubtitulosDeSonido from '#lib/interfaz/SubtitulosDeSonido.svelte';
 	import Telegramas from '#lib/interfaz/Telegramas.svelte';
 	import { interceptarEnlacesExternos } from '#lib/plataforma.ts';
 	import { iniciarSinConexion } from '#lib/sin-conexion.ts';
@@ -44,4 +45,5 @@
 
 <Atajos />
 <Recientes />
+<SubtitulosDeSonido />
 <Telegramas />

@@ -1,4 +1,4 @@
-// El motor de sonido sobre Web Audio (plan 5.13), en el banco de pruebas `/dev/sonido`.
+// El motor de sonido sobre Web Audio (plan 5.13), en el banco de pruebas `/dev/sonido` y, al final, en el juego.
 //
 // Nada se comprueba de oído. Lo que sale por los altavoces se calcula con un `OfflineAudioContext`, que da
 // las muestras sin tocarlas: como los sonidos de prueba valen siempre lo mismo (una línea recta), lo que se
@@ -550,4 +550,38 @@ test.describe('cuando no se puede', () => {
 		expect(await page.evaluate(() => window.espia.fuentes.length)).toBe(1);
 		expect(problemas).toEqual([]);
 	});
+});
+
+test('en el juego, el primer clic arranca el motor y pide los efectos, y la M los calla', async ({ page }) => {
+	const problemas = errores(page);
+	await page.addInitScript(espiar);
+	const pedidos: string[] = [];
+	page.on('request', (r) => pedidos.push(new URL(r.url()).pathname));
+	const audios = () => pedidos.filter((p) => p.startsWith('/audio/')).join(' ');
+	const suenan = () => page.evaluate(() => window.espia.fuentes.length);
+	/** Al ajustar la mezcla se ponen cinco volúmenes, los cuatro buses y el general, y solo callado hay uno a cero. */
+	const callado = () => page.evaluate(() => window.espia.rampas.slice(-5).some((r) => r.valor === 0));
+
+	await page.goto('/');
+	const empezar = page.getByRole('link', { name: 'Empezar el golpe' });
+	await expect(empezar).toBeVisible();
+	await page.waitForTimeout(300);
+	expect(await page.evaluate(() => window.espia.contextos.length)).toBe(0);
+	expect(audios()).toBe('');
+
+	await page.getByRole('heading', { level: 1 }).click();
+	await expect.poll(() => estado(page)).toBe('running');
+	// Solo los de la interfaz: los de la caja esperan a la primera caja, y aquí no hay ambiente.
+	await expect.poll(audios).toMatch(/^\/audio\/comun_efectos-interfaz\.\w+\.webm$/);
+	await expect.poll(() => page.evaluate(() => window.espia.sonidos.length)).toBe(2);
+	expect(await suenan()).toBe(0);
+
+	await page.keyboard.press('m');
+	await expect.poll(callado).toBe(true);
+	await page.keyboard.press('m');
+	await expect.poll(callado).toBe(false);
+
+	await empezar.click();
+	await expect.poll(suenan).toBe(1);
+	expect(problemas).toEqual([]);
 });

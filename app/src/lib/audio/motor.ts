@@ -6,6 +6,7 @@
 // Que falte un archivo, que no haya altavoces o que el navegador no deje es normal: ese sonido no suena, no
 // sale ningún error y los subtítulos de los efectos se escriben igual (5.13.7).
 import type { AjustesDeSonido } from './ajustes-sonido.ts';
+import { coser } from './bucle.ts';
 import { cargar, elegirFormato } from './formato.ts';
 import { Grafo } from './grafo.ts';
 import { LugarSonando } from './lugar.ts';
@@ -219,8 +220,15 @@ export class MotorDeSonido {
 			if (paquete.cuando !== cuando || paquetes.has(paquete)) continue;
 			paquetes.set(paquete, undefined);
 			void cargar(contexto, paquete.archivos, formato).then((sonido) => {
+				if (sonido) this.coserBucles(paquete, sonido);
 				paquetes.set(paquete, sonido);
 			});
+		}
+	}
+
+	private coserBucles({ efectos }: Paquete, sonido: AudioBuffer) {
+		for (const id of Object.keys(efectos) as IdEfecto[]) {
+			if (this.tabla[id].bucle) for (const trozo of efectos[id] ?? []) coser(sonido, trozo);
 		}
 	}
 

@@ -1,11 +1,14 @@
 <script lang="ts">
 	// La pausa (P23, plan 4.4.5): seguir, ajustar lo urgente o salir. Salir no cuesta nada y no pregunta: la caja
 	// espera como está.
+	import { tick } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { juego } from '#lib/estado/juego.svelte.ts';
+	import BotonDeSonido from './BotonDeSonido.svelte';
 	import ComoSeVe from './ComoSeVe.svelte';
 	import Dialogo from './Dialogo.svelte';
 	import Icono from './Icono.svelte';
+	import { paneles } from './paneles.svelte.ts';
 
 	interface Props {
 		abierta: boolean;
@@ -48,6 +51,13 @@
 		abierta = false;
 		void goto(ruta);
 	}
+
+	/** Un panel del marco, en lugar de la pausa. Primero se cierra ella: así, al cerrar el panel, el foco vuelve a su botón. */
+	async function abrir(panel: NonNullable<typeof paneles.abierto>) {
+		abierta = false;
+		await tick();
+		paneles.abierto = panel;
+	}
 </script>
 
 <Dialogo bind:abierto={abierta} titulo="Pausa" ancho="medio">
@@ -64,6 +74,7 @@
 	<section class="rapidos" aria-labelledby={id}>
 		<h3 {id}>Ajustes rápidos</h3>
 		<ComoSeVe />
+		<p class="sonido"><BotonDeSonido conTexto /></p>
 	</section>
 
 	<p class="salidas">
@@ -76,6 +87,8 @@
 		<button class="boton boton--texto" onclick={() => ir('/ajustes/aspecto')}>
 			<Icono nombre="engranaje" tam={20} />Todos los ajustes
 		</button>
+		<button class="boton boton--texto" onclick={() => void abrir('atajos')}>Atajos de teclado</button>
+		<button class="boton boton--texto" onclick={() => void abrir('recientes')}>Avisos recientes</button>
 	</p>
 </Dialogo>
 
@@ -97,6 +110,9 @@
 	h3 {
 		margin: 0 0 var(--esp-3);
 		font-size: 1.125rem;
+	}
+	.sonido {
+		margin: var(--esp-4) 0 0;
 	}
 	.salidas {
 		display: flex;

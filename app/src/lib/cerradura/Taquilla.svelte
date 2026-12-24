@@ -5,12 +5,12 @@
 	// Cada rueda es un control de los que suben y bajan (`spinbutton`): se juega entera con el teclado, tocando
 	// el dial o con los botones de cada rueda.
 	import { onDestroy, tick } from 'svelte';
-	import { SONIDO_POR_DEFECTO } from '#lib/audio/ajustes-sonido.ts';
 	import { anunciador } from '#lib/director/anunciador.ts';
 	import { Director } from '#lib/director/director.ts';
 	import { momentoDe, puesta } from '#lib/director/puesta.ts';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
+	import { sonido } from '#lib/estado/sonido.svelte.ts';
 	import Barra from '#lib/interfaz/Barra.svelte';
 	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
@@ -46,8 +46,10 @@
 	const ruedas: HTMLElement[] = $state([]);
 	let volver = $state<HTMLButtonElement>();
 
+	const deLaCaja = sonido.deUnaCaja();
 	const director = new Director({
 		anunciador: anunciador(),
+		sonido: deLaCaja,
 		alPaso: ({ evento }) => {
 			// Con la combinación buena se abre sola: no hay ninguna explicación que leer antes.
 			if (evento.tipo === 'CajaAbierta') abriendo = true;
@@ -61,6 +63,7 @@
 	onDestroy(() => {
 		fuera = true;
 		director.cerrar();
+		deLaCaja.soltar();
 	});
 	if (juego.vista) director.cambiarDeSitio(momentoDe(juego.vista));
 
@@ -90,6 +93,7 @@
 
 	function poner(rueda: number, cifra: number) {
 		cifras[rueda] = (cifra + 10) % 10;
+		sonido.tocar('dial_trinquete');
 		aviso = '';
 	}
 
@@ -152,7 +156,7 @@
 					despues,
 					movimiento: ajustes.resuelto?.movimiento ?? 'completo',
 					ajusteApertura: ajustes.valores.apertura,
-					sonido: SONIDO_POR_DEFECTO,
+					sonido: ajustes.sonido,
 					insignias: () => juego.motor.estuche()
 				})
 			);

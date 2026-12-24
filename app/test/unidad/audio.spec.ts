@@ -10,6 +10,8 @@ import {
 	type AjustesDeSonido
 } from '../../src/lib/audio/ajustes-sonido.ts';
 import { efectoDeAlarma } from '../../src/lib/audio/alarmas.ts';
+import { coser } from '../../src/lib/audio/bucle.ts';
+import { MANIFIESTO } from '../../src/lib/audio/manifiesto.ts';
 import {
 	decibelios,
 	enPausa,
@@ -37,8 +39,9 @@ import {
 	type Linea
 } from '../../src/lib/audio/subtitulos.ts';
 import { SONIDOS } from '../../src/lib/audio/sonidos.ts';
-import { EFECTOS, type TablaDeSonidos } from '../../src/lib/audio/tipos.ts';
+import { EFECTOS, type TablaDeSonidos, type Trozo } from '../../src/lib/audio/tipos.ts';
 import { cambioDeTono, elegirVariacion, Variador } from '../../src/lib/audio/variaciones.ts';
+import { esUnViaje, lugarDe, seLee, seMueveElDial } from '../../src/lib/estado/sonido-interfaz.ts';
 
 const con = (cambios: Partial<AjustesDeSonido>): AjustesDeSonido => ({
 	...SONIDO_POR_DEFECTO,
@@ -491,4 +494,106 @@ test('sin Web Audio (aquí, en Node, no lo hay) el motor calla, pero escribe los
 	motor.tocar('dial_trinquete');
 	expect(banda).toEqual([]);
 	motor.cerrar();
+});
+
+test.describe('los archivos de sonido', () => {
+	const trozos = Object.assign({}, ...MANIFIESTO.paquetes.map((p) => p.efectos)) as Record<string, Trozo[]>;
+
+	test('están los 24 efectos, cada uno en un paquete y con todas sus grabaciones', () => {
+		const ids = MANIFIESTO.paquetes.flatMap((p) => Object.keys(p.efectos));
+		expect(ids.toSorted()).toEqual(EFECTOS.toSorted());
+		for (const id of EFECTOS) expect(trozos[id], id).toHaveLength(SONIDOS[id].variaciones);
+	});
+
+	test('los de la interfaz se descargan con el primer gesto, sin esperar a una caja', () => {
+		const alPrincipio = MANIFIESTO.paquetes.filter((p) => p.cuando === 'inicio');
+		const ids = alPrincipio.flatMap((p) => Object.keys(p.efectos));
+		for (const id of EFECTOS) if (SONIDOS[id].bus === 'interfaz') expect(ids).toContain(id);
+	});
+
+	test('dentro de un paquete, ninguno pisa al siguiente', () => {
+		for (const { efectos } of MANIFIESTO.paquetes) {
+			// Dos cajas parecidas comparten la grabación de la puerta: cuenta una vez.
+			const distintos = new Map(Object.values(efectos).flatMap((e) => e.map((t) => [t.inicio, t])));
+			const enOrden = [...distintos.values()].toSorted((a, b) => a.inicio - b.inicio);
+			enOrden.slice(1).forEach((trozo, i) => {
+				const antes = enOrden[i]!;
+				expect(trozo.inicio).toBeGreaterThan(antes.inicio + antes.duracion);
+			});
+		}
+	});
+
+	test('todo lo que se repite trae antes un poco de su final, para coserlo', () => {
+		for (const id of EFECTOS) {
+			if (SONIDOS[id].bucle) for (const { inicio } of trozos[id]!) expect(inicio, id).toBeGreaterThan(0.03);
+		}
+		for (const [id, { ambiente }] of Object.entries(MANIFIESTO.lugares)) {
+			expect(ambiente?.inicio, id).toBeGreaterThan(0.03);
+			expect(ambiente?.subtitulo, id).toBeTruthy();
+		}
+	});
+});
+
+test.describe('los bucles', () => {
+	/** Un solo canal y mil muestras por segundo: cada una es un milisegundo. */
+	const sonido = (datos: Float32Array<ArrayBuffer>) => ({
+		sampleRate: 1000,
+		numberOfChannels: 1,
+		getChannelData: () => datos
+	});
+
+	test('al coserlo, el final acaba justo en lo que hay antes del principio', () => {
+		// Lo de antes del bucle vale 1 y el bucle, 0: sin coser, cada vuelta daría un salto.
+		const datos = new Float32Array(1100).fill(1, 0, 100);
+		coser(sonido(datos), { inicio: 0.1, duracion: 1 });
+		expect(datos[1099]).toBe(1);
+		expect(datos[1069]).toBe(0);
+		// Y llega hasta ahí poco a poco.
+		for (let i = 1070; i < 1100; i++) expect(datos[i]! - datos[i - 1]!).toBeLessThan(0.04);
+	});
+
+	test('si no hay nada antes del bucle, se queda como estaba', () => {
+		const datos = Float32Array.from({ length: 500 }, (_, i) => i);
+		coser(sonido(datos), { inicio: 0, duracion: 0.5 });
+		expect([...datos]).toEqual(Array.from({ length: 500 }, (_, i) => i));
+	});
+});
+
+test.describe('lo que suena según la pantalla', () => {
+	const DISTRITO = '/(juego)/distrito/[id]';
+
+	test('cada distrito tiene su ambiente y lo demás del juego, el del despacho', () => {
+		expect(lugarDe(DISTRITO, { id: '0' })).toBe('p00');
+		expect(lugarDe(DISTRITO, { id: '01' })).toBe('p01');
+		expect(lugarDe(`${DISTRITO}/plan`, { id: '12' })).toBe('p12');
+		expect(lugarDe('/(juego)/plano')).toBe('plano');
+	});
+
+	test('fuera del juego sigue lo que hubiera', () => {
+		expect(lugarDe('/')).toBeUndefined();
+		expect(lugarDe('/ajustes')).toBeUndefined();
+		expect(lugarDe(null)).toBeUndefined();
+	});
+
+	test('el tranvía solo pasa al ir del plano a un distrito', () => {
+		expect(esUnViaje('/(juego)/plano', DISTRITO)).toBe(true);
+		expect(esUnViaje(DISTRITO, '/(juego)/plano')).toBe(false);
+		// Al abrir el juego ya en un distrito no se viene de ningún sitio.
+		expect(esUnViaje(null, DISTRITO)).toBe(false);
+	});
+
+	test('el plan del Jefe y el Cuaderno son para leer', () => {
+		expect(seLee(`${DISTRITO}/plan`)).toBe(true);
+		expect(seLee('/(juego)/cuaderno/[seccion]/[[cual]]')).toBe(true);
+		expect(seLee(DISTRITO)).toBe(false);
+	});
+
+	test('el dial suena al cambiar de opción, y no al llegar la rueda siguiente', () => {
+		const con = (pregunta: string, cuales: string) => ({ pregunta, cuales });
+		expect(seMueveElDial(con('a', '100'), con('a', '010'))).toBe(true);
+		expect(seMueveElDial(con('a', '100'), con('a', '100'))).toBe(false);
+		expect(seMueveElDial(con('a', '100'), con('b', '000'))).toBe(false);
+		// Al echar el cierre, las opciones se apagan.
+		expect(seMueveElDial(con('a', '100'), con('', ''))).toBe(false);
+	});
 });

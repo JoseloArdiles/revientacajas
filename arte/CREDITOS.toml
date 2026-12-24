@@ -138,11 +138,31 @@ patrones = ["app/static/audio/prueba/*"]
 nota = "Son docs/plan/arte/audio-prueba/tic_dial.webm y .m4a, con su hash en el nombre: «un tic de dial sintetizado» (docs/plan/secciones/arte-y-audio-produccion.md). Constan las órdenes que lo codifican (5.8), pero no la que lo sintetizó. Es una muestra del spike S7: se borra cuando haya grabaciones."
 
 [[propio]]
+titulo = "Los sonidos de la interfaz, de la caja y del Banco"
+autor = "Revientacajas (proyecto)"
+licencia = "CC-BY-SA-4.0"
+seccion = "sonido"
+patrones = ["app/static/audio/comun_efectos-*"]
+nota = "Sintetizados por arte/audio/generar.mjs, sin ninguna grabación de nadie. Las recetas están en arte/audio/efectos.mjs."
+
+[[propio]]
+titulo = "Los ambientes del despacho, de la estación y del Barrio de los Casilleros"
+autor = "Revientacajas (proyecto)"
+licencia = "CC-BY-SA-4.0"
+seccion = "sonido"
+patrones = [
+    "app/static/audio/comun_ambiente-*",
+    "app/static/audio/p00_ambiente.*",
+    "app/static/audio/p01_ambiente.*",
+]
+nota = "Sintetizados por arte/audio/generar.mjs, sin ninguna grabación de nadie. Las recetas están en arte/audio/lugares.mjs."
+
+[[propio]]
 titulo = "Los guiones que construyen y convierten el arte"
 autor = "Revientacajas (proyecto)"
 licencia = "MIT OR Apache-2.0"
 seccion = "herramientas"
-patrones = ["arte/scripts/**"]
+patrones = ["arte/audio/**", "arte/scripts/**"]
 
 [[propio]]
 titulo = "Archivos sueltos de la web"
