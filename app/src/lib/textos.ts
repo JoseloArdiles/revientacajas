@@ -205,6 +205,21 @@ export const cualCaja = ({ clase, contador }: Pick<VistaCaja, 'clase' | 'contado
 /** «Caja fuerte 2 de 4: La aduana del muelle» (canon K92). */
 export const nombreDeCaja = (caja: VistaCaja): string => `${cualCaja(caja)}: ${caja.nombre}`;
 
+/** Las dos salas del Archivo Municipal, el único distrito que tiene (canon K21). */
+const SALAS: Record<string, string> = { p06a: 'Ventanillas de consulta', p06b: 'Sala de recortes' };
+
+/** «Ventanillas de consulta: caja 2 de 4», «Sala de recortes: sin empezar». */
+export function avanceDeSala(sala: string, cajas: readonly VistaCaja[]): string {
+	const suyas = cajas.filter((c) => c.sala === sala && c.contador);
+	const va = suyas.find((c) => c.acceso !== 'Abierta')?.contador;
+	const como = !va
+		? 'terminada'
+		: va.numero === 1 && suyas[0]?.acceso !== 'AMedias'
+			? 'sin empezar'
+			: `caja ${va.numero} de ${va.total}`;
+	return `${SALAS[sala] ?? sala}: ${como}`;
+}
+
 const TALLAS: Record<Talla, string> = {
 	en_bruto: 'en bruto',
 	tallada: 'tallada',

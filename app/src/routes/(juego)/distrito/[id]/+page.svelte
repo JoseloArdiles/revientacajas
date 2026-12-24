@@ -33,8 +33,10 @@
 	const llaves = $derived(juego.indice?.conceptos.filter((c) => c.parada === data.parada) ?? []);
 	/** La caja que se puede escribir entera en el taller, si ya se ha llegado a ella. */
 	const deEscribir = $derived(
-		esEscritorio() ? cajas.find((c) => c.reto_de_escribir && c.acceso !== 'Bloqueada') : undefined
+		esEscritorio() ? cajas.findLast((c) => c.reto_de_escribir && c.acceso !== 'Bloqueada') : undefined
 	);
+	/** Un solo bloque de cajas o, en el Archivo Municipal, uno por sala. */
+	const salas = $derived([...new Set(cajas.map((c) => c.sala))]);
 	const piden = $derived(parada?.llaves_por_repasar ?? 0);
 	const seJuega = $derived(parada && !['sin_servicio', 'bloqueada'].includes(parada.estado));
 
@@ -89,17 +91,22 @@
 		{#if seJuega}
 			<section aria-labelledby="titulo-cajas">
 				<h2 id="titulo-cajas">Tu avance: {abiertas} de {textos.cuantos(cajas.length, 'caja', 'cajas')}</h2>
-				<ol>
-					{#each cajas as caja (caja.id)}
-						<li class={caja.acceso}>
-							<Icono nombre={caja.acceso === 'Abierta' ? 'exito' : caja.acceso === 'Bloqueada' ? 'candado' : 'dial'} />
-							<span>
-								<strong>{textos.nombreDeCaja(caja)}</strong>
-								<span class="estado">{ESTADOS[caja.acceso]}</span>
-							</span>
-						</li>
-					{/each}
-				</ol>
+				{#each salas as sala (sala)}
+					{#if sala}<h3>{textos.avanceDeSala(sala, cajas)}</h3>{/if}
+					<ol>
+						{#each cajas.filter((c) => c.sala === sala) as caja (caja.id)}
+							<li class={caja.acceso}>
+								<Icono
+									nombre={caja.acceso === 'Abierta' ? 'exito' : caja.acceso === 'Bloqueada' ? 'candado' : 'dial'}
+								/>
+								<span>
+									<strong>{textos.nombreDeCaja(caja)}</strong>
+									<span class="estado">{ESTADOS[caja.acceso]}</span>
+								</span>
+							</li>
+						{/each}
+					</ol>
+				{/each}
 				<div class="botones">
 					{#if nueva}
 						<a class="boton boton--principal" href={rutaDelPlan(data.parada)}>Empezar {nombre}</a>
@@ -124,7 +131,7 @@
 				{#if deEscribir}
 					<div class="oferta">
 						<p>
-							La caja del distrito se puede escribir entera: el taller la compila con tu Rust y la pone a
+							«{deEscribir.nombre}» se puede escribir entera: el taller la compila con tu Rust y la pone a
 							prueba. También se puede montar por piezas, y abre lo mismo.
 						</p>
 						<div class="dos">
@@ -202,6 +209,10 @@
 	h2 {
 		margin: 0 0 var(--esp-3);
 		font-size: 1.375rem;
+	}
+	h3 {
+		margin: var(--esp-4) 0 var(--esp-2);
+		font-size: 1.125rem;
 	}
 	ol,
 	ul {

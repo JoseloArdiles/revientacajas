@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { Respuesta, VistaCuerpo } from '#lib/nucleo/motor.ts';
+	import type { Ficha, Respuesta, VistaCuerpo } from '#lib/nucleo/motor.ts';
 
 	/** ¿Se puede leer aquí? Las líneas y el orden se ven mejor en su sitio, con su marca. */
 	export const seDice = (respuesta: Respuesta): boolean =>
@@ -22,9 +22,16 @@
 	// Una respuesta escrita con palabras: «La respuesta» del resultado, y la que se eligió.
 	import CodigoLeible from '#lib/codigo/CodigoLeible.svelte';
 	import Texto from '#lib/texto/Texto.svelte';
+	import { lineaDeFicha } from './huecos.ts';
 	import SalidaTerminal from './SalidaTerminal.svelte';
 
-	let { cuerpo, respuesta }: { cuerpo: VistaCuerpo; respuesta: Respuesta } = $props();
+	interface Props {
+		cuerpo: VistaCuerpo;
+		/** El código del reto, para decir en qué línea va cada cosa. */
+		fichas: readonly Ficha[];
+		respuesta: Respuesta;
+	}
+	let { cuerpo, fichas, respuesta }: Props = $props();
 
 	const opciones = $derived.by((): string[] => {
 		if (cuerpo.tipo !== 'OpcionMultiple') return [];
@@ -43,8 +50,11 @@
 		if (cuerpo.tipo !== 'Arreglar' || respuesta.tipo !== 'Opcion') return [];
 		return cuerpo.arreglos[respuesta.indice] ?? [];
 	});
-	const NOMBRES: Partial<Record<Respuesta['tipo'], string>> = { Huecos: 'Hueco', Brazos: 'Brazo' };
-	const nombre = $derived(NOMBRES[respuesta.tipo] ?? 'Zona');
+	/** Cómo se llama cada una. En un arreglo, por su línea, que es lo que se ve en el código. */
+	const nombreDe = (i: number): string =>
+		cuerpo.tipo === 'Arreglar'
+			? `Línea ${lineaDeFicha(fichas, cuerpo.zonas[i]?.desde ?? 0)}`
+			: `${respuesta.tipo === 'Brazos' ? 'Brazo' : 'Hueco'} ${i + 1}`;
 	const salida = $derived.by(() => {
 		if (respuesta.tipo === 'Texto') return respuesta;
 		if (cuerpo.tipo === 'PredecirSalida' && respuesta.tipo === 'Opcion') {
@@ -70,7 +80,7 @@
 
 {#each zonas as valor, i (i)}
 	<p>
-		{zonas.length > 1 ? `${nombre} ${i + 1}: ` : ''}{#if valor.trim()}<code
+		{zonas.length > 1 ? `${nombreDe(i)}: ` : ''}{#if valor.trim()}<code
 				translate="no">{valor}</code
 			>{:else}nada{/if}
 	</p>

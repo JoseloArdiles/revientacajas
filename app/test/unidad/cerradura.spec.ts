@@ -21,6 +21,7 @@ import {
 } from '../../src/lib/cerradura/huecos.ts';
 import { montar, mover, textoDe } from '../../src/lib/cerradura/orden.ts';
 import { otrasOpciones } from '../../src/lib/cerradura/otras.ts';
+import { enPalabras, pasesDe } from '../../src/lib/cerradura/pases.ts';
 import { programaDe } from '../../src/lib/cerradura/playground.ts';
 import { relato, type LoQueHaPasado } from '../../src/lib/cerradura/relato.ts';
 import { pasosDe } from '../../src/lib/escena/escena.ts';
@@ -40,11 +41,12 @@ import { bloques, enLinea } from '../../src/lib/texto/marcas.ts';
 /** Un trozo de código partido en fichas, lo justo para estas pruebas. */
 const fichas = (texto: string): Ficha[] =>
 	texto
-		.split(/("[^"]*"|\s+|[{}();])/)
+		.split(/("[^"]*"|\s+|\w+!?)/)
 		.filter(Boolean)
+		.flatMap((t) => (/^["\s\w]/.test(t) ? t : [...t]))
 		.map((t) => ({
 			texto: t,
-			clase: /^\s/.test(t) ? 'Espacio' : /^[{}();]$/.test(t) ? 'Simbolo' : 'Texto'
+			clase: /^\s/.test(t) ? 'Espacio' : t.startsWith('"') ? 'Texto' : /^\w/.test(t) ? 'Nombre' : 'Simbolo'
 		})) as Ficha[];
 
 test.describe('el dial', () => {
@@ -124,6 +126,39 @@ test.describe('ordenar líneas', () => {
 		expect(mover([4, 5, 6], 0, 2)).toEqual([5, 6, 4]);
 		expect(mover([4, 5, 6], 2, 0)).toEqual([6, 4, 5]);
 		expect(mover([4, 5, 6], 9, 0)).toEqual([4, 5, 6]);
+	});
+
+	test('las cintas de los pases llegan a su último uso, y cambian al mover una línea', () => {
+		const programa = [
+			'fn main() {',
+			'let mut plano = String::from("sótano");',
+			'let vistazo = &plano;',
+			'println!("Miro: {vistazo}");',
+			'let lapiz = &mut plano;',
+			'lapiz.push_str("!");',
+			'println!("{plano}");',
+			'}'
+		].map(fichas);
+		const de = (orden: number[]) => pasesDe(montar([], programa, orden)).map(enPalabras);
+		expect(de([0, 1, 2, 3, 4, 5, 6, 7])).toEqual([
+			'`vistazo`, pase de visita para `plano`: líneas 3 a 4',
+			'`lapiz`, pase de obra para `plano`: líneas 5 a 6'
+		]);
+		// R06.4: la misma línea, más abajo. No se dice que chocan: solo hasta dónde llega cada uno.
+		expect(de([0, 1, 2, 4, 5, 3, 6, 7])).toEqual([
+			'`vistazo`, pase de visita para `plano`: líneas 3 a 6',
+			'`lapiz`, pase de obra para `plano`: líneas 4 a 5'
+		]);
+		expect(de([0, 1, 2])).toEqual(['`vistazo`, pase de visita para `plano`: línea 3']);
+		expect(de([0, 1, 6, 7])).toEqual([]);
+	});
+
+	test('un pase no pasa de su bloque ni se confunde con otra variable del mismo nombre', () => {
+		const programa = ['{', 'let v = &a;', '}', 'let v = &b;', 'let v = 3;', 'println!("{v}");'].map(fichas);
+		expect(pasesDe(montar([], programa, [0, 1, 2, 3, 4, 5]))).toMatchObject([
+			{ de: 'a', desde: 2, hasta: 2 },
+			{ de: 'b', desde: 4, hasta: 4 }
+		]);
 	});
 });
 

@@ -5,8 +5,10 @@
 	import { tick } from 'svelte';
 	import { anunciador } from '#lib/director/anunciador.ts';
 	import Icono from '#lib/interfaz/Icono.svelte';
+	import Texto from '#lib/texto/Texto.svelte';
 	import Fichas from './Fichas.svelte';
 	import { montar, mover, textoDe } from './orden.ts';
+	import { enPalabras, pasesDe } from './pases.ts';
 	import type { PropsDeReto } from './tipos.ts';
 
 	let { cuerpo, resuelto, alCambiar }: PropsDeReto<'Ordenar'> = $props();
@@ -15,6 +17,8 @@
 	let lista = $state<HTMLElement>();
 
 	const programa = $derived(montar(cuerpo.fijas, cuerpo.lineas, puestas));
+	/** Las cintas de los pases, en el margen: cambian al mover una línea. Si chocan o no, se dice al probar. */
+	const pases = $derived(pasesDe(programa));
 	const sueltas = $derived(cuerpo.lineas.map((_, i) => i).filter((i) => !puestas.includes(i)));
 	/** Las que se han puesto y estaban bien, en su puesto. */
 	const partes = $derived(resuelto?.respuesta ? resuelto.explicacion.partes : undefined);
@@ -80,7 +84,7 @@
 <div class="mesa" bind:this={lista}>
 	<section>
 		<h3>Tu programa</h3>
-		<ol class="programa">
+		<ol class={['programa', pases.length > 0 && 'con-cintas']} style:--cintas={pases.length || undefined}>
 			{#each programa as { fichas, sangria, puesto, cual }, i (cual ?? `fija-${i}-${textoDe(fichas)}`)}
 				{@const estado = puesto === undefined ? undefined : partes?.[puesto]?.estado}
 				<!-- Las teclas llegan desde sus botones, que son los que reciben el foco. -->
@@ -90,6 +94,14 @@
 					class={{ fija: cual === undefined, bien: estado?.startsWith('Bien'), mal: estado === 'Mal' }}
 					onkeydown={cual === undefined || resuelto ? undefined : (e) => tecla(e, cual)}
 				>
+					{#each pases as { clase, desde, hasta }, n (n)}
+						{#if i + 1 >= desde && i + 1 <= hasta}
+							<span
+								class={['cinta', clase, { empieza: i + 1 === desde, acaba: i + 1 === hasta }]}
+								style:--i={n}
+							></span>
+						{/if}
+					{/each}
 					<span class="renglon" style:padding-left="{sangria * 2}ch"><Fichas {fichas} /></span>
 					{#if estado}
 						<span class="estado">
@@ -113,6 +125,15 @@
 			{/each}
 			{#if programa.length === 0}<li class="vacio">Toca una línea suelta para añadirla.</li>{/if}
 		</ol>
+		{#if pases.length > 0}
+			<ul class="leyenda" aria-label="Hasta dónde llega cada pase">
+				{#each pases as pase, n (n)}
+					<li>
+						<span class={['muestra', pase.clase]}></span><span><Texto texto={enPalabras(pase)} /></span>
+					</li>
+				{/each}
+			</ul>
+		{/if}
 	</section>
 
 	{#if resuelto}
@@ -196,6 +217,46 @@
 	.renglon {
 		flex: 1;
 		min-width: 0;
+	}
+	/* Las cintas de tiempo, como en las láminas: a trazos la de visita y doble la de obra. */
+	.con-cintas li {
+		position: relative;
+		padding-left: calc(var(--cintas) * 0.75rem + 0.25rem);
+	}
+	.visita {
+		--color: var(--mem-compartido);
+		background: repeating-linear-gradient(var(--color) 0 6px, transparent 6px 9px);
+	}
+	.obra {
+		--color: var(--mem-mutable);
+		background: linear-gradient(90deg, var(--color) 0 2px, transparent 2px 4px, var(--color) 4px);
+	}
+	.cinta {
+		position: absolute;
+		inset: 0 auto 0 calc(0.4rem + var(--i) * 0.75rem);
+		width: 6px;
+	}
+	.cinta.empieza {
+		top: 0.5rem;
+		border-radius: 3px 3px 0 0;
+	}
+	.cinta.acaba {
+		bottom: 0.5rem;
+		border-radius: 0 0 3px 3px;
+	}
+	.leyenda {
+		margin-top: var(--esp-2);
+		font-size: 1rem;
+	}
+	.leyenda li {
+		display: flex;
+		align-items: center;
+		gap: var(--esp-2);
+	}
+	.muestra {
+		flex: none;
+		width: 6px;
+		height: 1.25rem;
 	}
 	/* Las que ya venían puestas no se mueven: van más tenues y sin botones. */
 	.fija .renglon {

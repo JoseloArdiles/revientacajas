@@ -182,6 +182,7 @@
 				data-linea={linea.numero}
 				style:--sangria={sangria(linea) || undefined}
 			>
+				<!-- Sin espacios entre un bloque y el siguiente: aquí cuentan, y moverían el código (y saldrían al copiarlo). -->
 				{#each cintas as { id, clase, desde, hasta, movido = Infinity, sobresale = Infinity }, i (id)}
 					{@const n = linea.numero}
 					{#if n >= desde && n <= hasta}
@@ -190,9 +191,8 @@
 							style:--i={i}
 						></span>
 					{/if}
-				{/each}
-				{#if marca}<span class="marca"><Icono nombre={ICONOS[marca.clase]} tam={20} /></span>{/if}
-				{#if seleccion && linea.trozos.length > 0}
+				{/each}{#if marca}<span class="marca"><Icono nombre={ICONOS[marca.clase]} tam={20} /></span
+					>{/if}{#if seleccion && linea.trozos.length > 0}
 					<input
 						class="tocar"
 						type={seleccion.varias ? 'checkbox' : 'radio'}
@@ -201,8 +201,7 @@
 						onchange={() => tocar(linea.numero)}
 						aria-label="Línea {linea.numero}"
 					/>
-				{/if}
-				{#each trozosDe(linea) as trozo, i (i)}
+				{/if}{#each trozosDe(linea) as trozo, i (i)}
 					{#if trozo.tipo === 'hueco'}
 						{@const bien = huecos.resueltos?.[trozo.id]}
 						<input
@@ -234,11 +233,14 @@
 							onpointerleave={() => enlace.alSenalar([])}>{trozo.texto}</span
 						>
 					{:else}
-						<span class={[trozo.clase, trozo.zona && 'zona']}>{trozo.texto}</span>
+						{@const espacios = i === 0 ? sangria(linea) : 0}
+						{#if espacios > 0}<span class="sangria">{trozo.texto.slice(0, espacios)}</span
+							>{/if}{#if trozo.texto.length > espacios}<span class={[trozo.clase, trozo.zona && 'zona']}
+								>{trozo.texto.slice(espacios)}</span
+							>{/if}
 					{/if}
-				{/each}
-				{#if relacionada}<span class="solo-lector"> (línea relacionada con el error)</span>{/if}
-				{#if marca}<span class="solo-lector"> ({marca.texto})</span>{/if}
+				{/each}{#if relacionada}<span class="solo-lector"> (línea relacionada con el error)</span
+					>{/if}{#if marca}<span class="solo-lector"> ({marca.texto})</span>{/if}
 			</li>
 		{/each}
 	</ol>
@@ -246,6 +248,10 @@
 
 <style>
 	.codigo-leible {
+		/* Lo que ocupan el número, el aire que lleva detrás y cada espacio de la sangría. */
+		--numero: 3ch;
+		--aire: 1.5ch;
+		--paso: 1ch;
 		color: var(--texto);
 		background: var(--pizarra);
 		border: 1px solid var(--borde);
@@ -281,12 +287,23 @@
 		/* El texto tras «/» es el que lee el lector de pantalla: ninguno. */
 		content: counter(linea) / '';
 		display: inline-block;
-		width: 3ch;
-		margin-right: 1.5ch;
+		width: var(--numero);
+		margin-right: var(--aire);
 		text-align: right;
 		color: var(--texto-tenue);
 		font-variant-numeric: tabular-nums;
 		user-select: none;
+	}
+	.sangria {
+		letter-spacing: calc(var(--paso) - 1ch);
+	}
+	/* En un móvil, con cuatro niveles no quedaría sitio para el código: cada uno entra la mitad. */
+	@media (max-width: 640px) {
+		.codigo-leible {
+			--numero: 2ch;
+			--aire: 1ch;
+			--paso: 0.5ch;
+		}
 	}
 	.hueco {
 		font: inherit;
@@ -398,13 +415,13 @@
 	}
 	/*
 	 * Una línea que no cabe y se parte: lo que baja se mete dos espacios más, para que no parezca otra línea. La
-	 * primera sale hacia la izquierda lo mismo que entran las demás. El 4,5 es lo que ocupa el número.
+	 * primera sale hacia la izquierda lo mismo que entran las demás.
 	 */
 	.partida ol {
 		min-width: 0;
 	}
 	.partida li {
-		--entra: calc(4.5ch + (var(--sangria, 0) + 2) * 1ch);
+		--entra: calc(var(--numero) + var(--aire) + var(--sangria, 0) * var(--paso) + 2ch);
 		padding-left: calc(var(--margen, 0px) + var(--entra));
 		text-indent: calc(-1 * var(--entra));
 		white-space: pre-wrap;

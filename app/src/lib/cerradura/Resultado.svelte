@@ -135,7 +135,7 @@
 		/>
 	{:else if solucion && seDice(solucion.respuesta)}
 		<h3>La respuesta</h3>
-		<EnPalabras cuerpo={reto.cuerpo} respuesta={solucion.respuesta} />
+		<EnPalabras cuerpo={reto.cuerpo} fichas={reto.fichas} respuesta={solucion.respuesta} />
 	{/if}
 	{#if solucion?.comentario}<p><Texto texto={solucion.comentario} /></p>{/if}
 
@@ -152,7 +152,7 @@
 			<summary>{seArregla ? 'Otros arreglos que valen' : 'Otras formas de escribirlo'}</summary>
 			{#each otras as { respuesta: otra, comentario }, i (i)}
 				<div class="otra">
-					<EnPalabras cuerpo={reto.cuerpo} respuesta={otra} />
+					<EnPalabras cuerpo={reto.cuerpo} fichas={reto.fichas} respuesta={otra} />
 					{#if comentario}<p><Texto texto={comentario} /></p>{/if}
 				</div>
 			{/each}

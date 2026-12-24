@@ -26,6 +26,26 @@ test('las barras del juego, con las palabras del plan', () => {
 	expect([1, 2, 3].map(textos.pista)).toEqual(['Estetoscopio', 'Rayos X', 'Chuleta']);
 });
 
+test('en el Archivo, cada sala cuenta sus cajas', () => {
+	type Caja = Parameters<typeof textos.nombreDeCaja>[0];
+	const sala = (nombre: string, ...accesos: Caja['acceso'][]) =>
+		accesos.map(
+			(acceso, i) => ({ sala: nombre, acceso, contador: { numero: i + 1, total: accesos.length } }) as Caja
+		);
+	const empezada = [
+		...sala('p06a', 'Abierta', 'Disponible', 'Bloqueada', 'Bloqueada'),
+		...sala('p06b', 'Bloqueada', 'Bloqueada')
+	];
+	expect(textos.avanceDeSala('p06a', empezada)).toBe('Ventanillas de consulta: caja 2 de 4');
+	expect(textos.avanceDeSala('p06b', empezada)).toBe('Sala de recortes: sin empezar');
+	expect(textos.avanceDeSala('p06a', sala('p06a', 'AMedias', 'Bloqueada'))).toBe(
+		'Ventanillas de consulta: caja 1 de 2'
+	);
+	expect(textos.avanceDeSala('p06a', sala('p06a', 'Abierta', 'Abierta'))).toBe(
+		'Ventanillas de consulta: terminada'
+	);
+});
+
 test('las frases se juntan con su punto, sin repetir y sin las que faltan', () => {
 	expect(textos.frases('Caja abierta', null, 'Botín: 68 monedas')).toBe(
 		'Caja abierta. Botín: 68 monedas.'
