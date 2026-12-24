@@ -29,6 +29,15 @@
 		});
 	});
 
+	/** En un bucle, la misma línea sale una vez por vuelta: se dice cuál es, o habría dos filas iguales. */
+	const filas = $derived(
+		cuerpo.lineas.map((linea, f) => {
+			const vuelta = cuerpo.lineas.slice(0, f + 1).filter((l) => l === linea).length;
+			const seRepite = cuerpo.lineas.filter((l) => l === linea).length > 1;
+			return { linea, vez: seRepite ? `, vez ${vuelta}` : '' };
+		})
+	);
+
 	function poner(fila: number, columna: number, valor: string) {
 		const nuevas = todas.map((f) => [...f]);
 		nuevas[fila]![columna] = valor;
@@ -69,13 +78,13 @@
 			</tr>
 		</thead>
 		<tbody>
-			{#each cuerpo.lineas as linea, f (linea)}
+			{#each filas as { linea, vez }, f (f)}
 				<tr>
-					<th scope="row">{linea}</th>
+					<th scope="row">{linea}{vez}</th>
 					{#each cuerpo.columnas as columna, c (columna)}
 						{@const parte = resuelto?.explicacion.partes[f * cuerpo.columnas.length + c]}
 						{@const bien = parte?.estado === 'Bien'}
-						{@const nombre = `${columna}, tras la línea ${linea}`}
+						{@const nombre = `${columna}, tras la línea ${linea}${vez}`}
 						<td class={resuelto && parte && (bien ? 'bien' : 'mal')}>
 							{#if buenas}
 								<!-- Sin haber contestado no hay nada que corregir: solo se enseña la tabla buena. -->

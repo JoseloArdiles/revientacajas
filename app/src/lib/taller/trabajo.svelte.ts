@@ -1,0 +1,181 @@
+// El código que se está escribiendo: el de un reto, el de una etapa o el del taller libre.
+//
+// Se guarda solo, en la carpeta del taller (`escritorio/src/trabajos.rs`), y un rato después de dejar de
+// teclear se comprueba con `rustc`, sin ejecutar nada.
+import {
+	abrirEnEditor,
+	comprobarCodigo,
+	guardarTrabajo,
+	leerTrabajo,
+	olvidarTrabajo,
+	type Archivo,
+	type Diagnostico,
+	type FirmaDistinta
+} from '#lib/taller.ts';
+import { mensaje, taller } from './estado.svelte.ts';
+
+const GUARDAR_A_LOS = 400;
+/** Lo que dice el plan (4.6.4, T13). */
+const COMPROBAR_A_LOS = 800;
+
+export class Trabajo {
+	/** El identificador del reto, el de la etapa o `LIBRE`. */
+	readonly id: string;
+	private readonly original: readonly Archivo[];
+	private readonly reto: string | null;
+
+	archivos = $state.raw<readonly Archivo[]>([]);
+	/** El archivo que se ve. */
+	cual = $state(0);
+	/** Cambia cuando el código no lo cambia quien escribe: el editor se crea otra vez. */
+	version = $state(0);
+	diagnosticos = $state.raw<readonly Diagnostico[]>([]);
+	/** Las funciones que ya no se llaman o no reciben lo que pide el reto. */
+	firmas = $state.raw<readonly FirmaDistinta[]>([]);
+	problema = $state('');
+	aviso = $state('');
+
+	readonly archivo = $derived(this.archivos[this.cual]);
+	readonly tocado = $derived.by(
+		() =>
+			this.archivos.length !== this.original.length ||
+			this.archivos.some((a, i) => a.codigo !== this.original[i]?.codigo)
+	);
+
+	private fuera = false;
+	private paraGuardar: ReturnType<typeof setTimeout> | undefined;
+	private paraComprobar: ReturnType<typeof setTimeout> | undefined;
+
+	/** `reto`: el que se comprueba. Sin él, el código es de quien juega y no hay nada que respetar. */
+	constructor(id: string, original: readonly Archivo[], reto: string | null = null) {
+		this.id = id;
+		this.original = original;
+		this.reto = reto;
+		this.archivos = original;
+	}
+
+	/** Lo que se dejó escrito la última vez, si hay algo. */
+	async abrir(): Promise<void> {
+		try {
+			const guardados = await leerTrabajo(this.id);
+			if (guardados) this.poner(guardados);
+		} catch (e) {
+			this.problema = mensaje(e);
+		}
+		void this.comprobar();
+	}
+
+	escribir(texto: string): void {
+		if (this.archivo?.codigo === texto) return;
+		this.archivos = this.archivos.map((a, i) => (i === this.cual ? { ...a, codigo: texto } : a));
+		this.aviso = '';
+		clearTimeout(this.paraGuardar);
+		this.paraGuardar = setTimeout(() => void this.guardar(), GUARDAR_A_LOS);
+		this.comprobarLuego();
+	}
+
+	async guardar(): Promise<void> {
+		clearTimeout(this.paraGuardar);
+		this.paraGuardar = undefined;
+		try {
+			await guardarTrabajo(this.id, [...this.archivos]);
+			this.problema = '';
+		} catch (e) {
+			this.problema = mensaje(e);
+		}
+	}
+
+	/** «Restaurar el original», ya confirmado. */
+	async restaurar(): Promise<void> {
+		clearTimeout(this.paraGuardar);
+		this.paraGuardar = undefined;
+		try {
+			await olvidarTrabajo(this.id);
+			this.poner(this.original);
+			this.aviso = 'Es el código del principio.';
+		} catch (e) {
+			this.problema = mensaje(e);
+		}
+	}
+
+	/** «Abrir en mi editor». */
+	async abrirFuera(): Promise<void> {
+		this.problema = '';
+		try {
+			const editor = await abrirEnEditor(this.id, [...this.archivos]);
+			this.fuera = true;
+			this.aviso =
+				editor === 'visual_studio_code'
+					? 'Abierto en Visual Studio Code. Guarda allí y, al volver aquí, estará lo que hayas cambiado.'
+					: 'Abierto con el programa que tiene Windows para los archivos `.rs`. Guarda allí y, al volver aquí, estará lo que hayas cambiado.';
+		} catch (e) {
+			this.problema = mensaje(e);
+		}
+	}
+
+	/** Se vuelve al juego: trae lo que se haya cambiado en el otro editor. */
+	async volver(): Promise<void> {
+		// Lo que se acaba de teclear aquí es más nuevo que lo que hay en el disco.
+		if (!this.fuera || this.paraGuardar) return;
+		try {
+			const guardados = await leerTrabajo(this.id);
+			if (!guardados || iguales(guardados, this.archivos)) return;
+			this.poner(guardados);
+			this.aviso = 'Aquí está lo que has cambiado en tu editor.';
+			void this.comprobar();
+		} catch (e) {
+			this.problema = mensaje(e);
+		}
+	}
+
+	/** Compila o ejecuta lo que hay escrito, y se queda con lo que diga `rustc`. */
+	async probar<T>(
+		con: (archivos: Archivo[]) => Promise<T>,
+		diagnosticosDe: (informe: T) => readonly Diagnostico[]
+	): Promise<T | undefined> {
+		clearTimeout(this.paraComprobar);
+		if (this.paraGuardar) await this.guardar();
+		const { archivos } = this;
+		const informe = await taller.hacer(() => con([...archivos]));
+		if (this.archivos !== archivos) this.comprobarLuego();
+		else if (informe) this.diagnosticos = diagnosticosDe(informe);
+		return informe;
+	}
+
+	/** Al irse de la pantalla: guarda lo que falte. */
+	soltar(): void {
+		clearTimeout(this.paraComprobar);
+		if (this.paraGuardar) void this.guardar();
+	}
+
+	private poner(archivos: readonly Archivo[]) {
+		this.archivos = archivos;
+		this.cual = Math.min(this.cual, archivos.length - 1);
+		this.diagnosticos = [];
+		this.firmas = [];
+		this.version += 1;
+	}
+
+	private comprobarLuego() {
+		clearTimeout(this.paraComprobar);
+		this.paraComprobar = setTimeout(() => void this.comprobar(), COMPROBAR_A_LOS);
+	}
+
+	/** Mientras se compila no se comprueba: pararía la compilación. */
+	private async comprobar() {
+		if (!taller.listo || taller.trabajando) return;
+		const { archivos } = this;
+		try {
+			const informe = await comprobarCodigo(this.reto, [...archivos]);
+			if (informe.parado || this.archivos !== archivos) return;
+			this.diagnosticos = informe.diagnosticos;
+			this.firmas = informe.firmas;
+		} catch (e) {
+			// Comprobar es una ayuda: si falla, lo dirá el botón de compilar.
+			console.error('No se ha podido comprobar el código:', e);
+		}
+	}
+}
+
+const iguales = (unos: readonly Archivo[], otros: readonly Archivo[]): boolean =>
+	unos.length === otros.length && unos.every((a, i) => a.codigo === otros[i]?.codigo);

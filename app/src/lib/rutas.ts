@@ -23,6 +23,14 @@ export const rutaDeRueda = (caja: Pick<VistaCaja, 'parada' | 'id'>, rueda = 1): 
 export const rutaDelResumen = (caja: Pick<VistaCaja, 'parada' | 'id'>): string =>
 	`${rutaDeCaja(caja)}/resumen`;
 
+/** Escribir entera la caja del distrito, en el taller de la versión de escritorio. */
+export const rutaParaEscribir = (caja: Pick<VistaCaja, 'parada' | 'id'>): string =>
+	`${rutaDeCaja(caja)}/taller`;
+
+/** Montarla por piezas, aunque el taller esté listo. */
+export const rutaDelMontaje = (caja: Pick<VistaCaja, 'parada' | 'id'>): string =>
+	`${rutaDeRueda(caja)}?montaje`;
+
 /** La caja a la que lleva una dirección, si existe. */
 export const cajaDeLaRuta = (
 	vista: VistaPartida,

@@ -255,9 +255,14 @@ export class Jugador {
 /**
  * Una partida con las paradas anteriores ya terminadas, como la guarda «Exportar progreso». La juega el núcleo
  * aquí mismo, sin navegador: así la prueba de una parada no repite las de antes. `haceDias`: cuándo se jugó, para
- * las pruebas en las que importa si las llaves tienen óxido. Sin decirlo, no lo tienen.
+ * las pruebas en las que importa si las llaves tienen óxido. Sin decirlo, no lo tienen. `sinLaUltima`: queda por
+ * abrir la caja del distrito de la parada anterior.
  */
-export function partidaEnLaParada(parada: number, alias: string, haceDias?: number): string {
+export function partidaEnLaParada(
+	parada: number,
+	alias: string,
+	{ haceDias, sinLaUltima = false }: { haceDias?: number; sinLaUltima?: boolean } = {}
+): string {
 	initSync({ module: readFileSync(wasm) });
 	const indice = readFileSync(new URL('indice.json', contenido), 'utf8');
 	const { distritos } = JSON.parse(indice) as { distritos: DistritoDelIndice[] };
@@ -288,9 +293,8 @@ export function partidaEnLaParada(parada: number, alias: string, haceDias?: numb
 		return hacer({ tipo: 'Responder', reto, respuesta, tiempo_ms: 20_000 });
 	};
 
-	for (const { id: caja, parada: suya } of vista.cajas.filter((c) =>
-		anteriores.some((d) => d.parada === c.parada)
-	)) {
+	const suyas = vista.cajas.filter((c) => anteriores.some((d) => d.parada === c.parada));
+	for (const { id: caja, parada: suya } of sinLaUltima ? suyas.slice(0, -1) : suyas) {
 		vista = hacer({ tipo: 'EmpezarCaja', parada: suya, caja });
 		let posibles = todasLasCombinaciones();
 		for (let i = 0; i < 40; i++) {

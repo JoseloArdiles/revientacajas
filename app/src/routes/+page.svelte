@@ -181,9 +181,14 @@
 								</span>
 							</a>
 						{/if}
-						{#if esEscritorio()}
-							<a class="entrada" href="/taller"><Icono nombre="lapiz" /><strong>Taller</strong></a>
-						{/if}
+						<!-- En la web no se compila: en el sitio del taller, dónde se puede hacer. -->
+						<a class="entrada" href={esEscritorio() ? '/taller' : '/escritorio'}>
+							<Icono nombre="lapiz" />
+							<span>
+								<strong>{esEscritorio() ? 'Taller' : 'Versión de escritorio'}</strong>
+								<small>Para escribir y compilar código de verdad.</small>
+							</span>
+						</a>
 					</section>
 				{:else}
 					<a class="golpe" href="/bienvenida"><strong>Empezar el golpe</strong></a>
@@ -309,7 +314,9 @@
 	}
 	h2,
 	.golpe,
-	.hecho {
+	.hecho,
+	/* La que se queda sin pareja (el título es el primero de la lista). */
+	.enDos .entrada:last-child:nth-child(even) {
 		grid-column: 1 / -1;
 	}
 	nav p {

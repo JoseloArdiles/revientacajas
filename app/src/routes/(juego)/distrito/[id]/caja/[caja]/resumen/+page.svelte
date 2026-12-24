@@ -7,9 +7,11 @@
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import Placa from '#lib/interfaz/Placa.svelte';
 	import type { Parada } from '#lib/nucleo/motor.ts';
+	import { esEscritorio } from '#lib/plataforma.ts';
 	import LlavesTrabajadas from '#lib/resumen/LlavesTrabajadas.svelte';
 	import LoGanado from '#lib/resumen/LoGanado.svelte';
-	import { cajaDeLaRuta, rutaDeParada, rutaDeRueda } from '#lib/rutas.ts';
+	import { cajaDeLaRuta, rutaDeParada, rutaDeRueda, rutaParaEscribir } from '#lib/rutas.ts';
+	import { taller } from '#lib/taller/estado.svelte.ts';
 	import * as textos from '#lib/textos.ts';
 
 	interface Props {
@@ -24,6 +26,8 @@
 	const enJuego = $derived(vista?.en_juego);
 	/** Es la caja que se acaba de abrir. De una de otro día ya no se sabe qué dio. */
 	const reciente = $derived(!!enJuego?.abierta && enJuego.caja?.id === caja?.id);
+	/** Se acaba de escribir en el taller: no ha habido ruedas. */
+	const escrita = $derived(taller.escrita?.caja === caja?.id ? taller.escrita : undefined);
 	const cerradura = $derived(reciente ? enJuego?.cerradura : undefined);
 	const ruedas = $derived(cerradura?.tipo === 'Ruedas' ? cerradura : undefined);
 	const resumen = $derived(ruedas?.resumen);
@@ -94,6 +98,11 @@
 						<strong translate="no">{textos.combinacion(cerradura.combinacion ?? [])}</strong>. La has
 						sacado en {textos.intentos(cerradura.intentos.length)}.
 					</p>
+				{:else if escrita}
+					<p class="cifra">
+						<Icono nombre="moneda" />Botín de la caja: {textos.monedas(escrita.monedas)}
+					</p>
+					<p>La has escrito entera, y el taller la ha compilado y ha pasado todas sus pruebas.</p>
 				{:else}
 					<p>Esta caja ya la habías abierto. Puedes repetirla cuando quieras.</p>
 				{/if}
@@ -102,6 +111,13 @@
 
 			<LlavesTrabajadas llaves={resumen?.llaves ?? []} />
 		</div>
+
+		{#if caja.reto_de_escribir && !escrita && esEscritorio()}
+			<p class="terminada">
+				Esta caja también se puede escribir entera, sin piezas.
+				<a href={rutaParaEscribir(caja)}>Escribirla en el taller</a>
+			</p>
+		{/if}
 
 		{#if terminada}
 			<p class="terminada">

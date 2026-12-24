@@ -86,7 +86,7 @@ for (const [grupo, rutas] of Object.entries({ 'de la partida': DE_LA_PARTIDA, 'd
 			page.on('pageerror', (e) => {
 				throw e;
 			});
-			await entrarCon(page, partidaEnLaParada(2, 'Rosa', 5));
+			await entrarCon(page, partidaEnLaParada(2, 'Rosa', { haceDias: 5 }));
 		});
 
 		test('caben en 320 px, también con más aire entre las letras', async ({ page }) => {
@@ -134,7 +134,7 @@ test('la lectura fácil: una instrucción en cada paso, menos que decidir y los 
 			}
 		});
 	});
-	await entrarCon(page, partidaEnLaParada(2, 'Rosa', 5), '/distrito/2/caja/especias/rueda/1');
+	await entrarCon(page, partidaEnLaParada(2, 'Rosa', { haceDias: 5 }), '/distrito/2/caja/especias/rueda/1');
 	await page.getByRole('button', { name: 'Saltar la escena' }).click();
 	await expect(page.locator('#titulo-reto')).toBeVisible();
 	const seguridad = page.getByRole('group', { name: /^Tu seguridad/ });

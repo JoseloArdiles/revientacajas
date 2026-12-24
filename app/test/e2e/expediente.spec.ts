@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
 	});
 });
 
-const partida = () => partidaEnLaParada(2, 'Rosa', 5);
+const partida = () => partidaEnLaParada(2, 'Rosa', { haceDias: 5 });
 const titulo = (page: Page, nombre: string) => page.getByRole('heading', { level: 1, name: nombre });
 
 test('curiosear también cuenta: el dial al cero y los créditos hasta el final', async ({ page }) => {

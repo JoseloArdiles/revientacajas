@@ -17,9 +17,7 @@ import type {
 	InformePruebas,
 	InformeRespuesta,
 	InformeReto,
-	InformeTaller,
 	RespuestaPorProbar,
-	ResultadoPrueba,
 	VistaRetoTaller
 } from './nucleo/generado/taller.d.ts';
 
@@ -29,7 +27,7 @@ export type * from './nucleo/generado/taller.d.ts';
 export const LIBRE = 'libre';
 
 /** Con qué se ha abierto el código: Visual Studio Code o el programa que tenga puesto Windows. */
-export type Editor = 'VisualStudioCode' | 'DelSistema';
+export type Editor = 'visual_studio_code' | 'del_sistema';
 
 /** Por dónde Rust va contando algo mientras un comando no ha terminado. */
 async function canal<T>(alLlegar?: (aviso: T) => void) {
@@ -87,9 +85,6 @@ export const probarPrograma = (archivos: Archivo[], escrito = '') =>
 export const probarPruebasPropias = (archivos: Archivo[]) =>
 	llamar<InformePruebas>('probar_pruebas_propias', { archivos });
 
-/** Las pruebas de `saludo`, la función de ejemplo del spike S2. */
-export const probarCodigo = (codigo: string) => llamar<InformeTaller>('probar_codigo', { codigo });
-
 // --- Las 14 etapas del juego original --------------------------------------------------------------
 
 export const etapasDelTaller = () => llamar<Etapa[]>('etapas_del_taller');
@@ -130,25 +125,3 @@ export const abrirEnEditor = (trabajo: string, archivos: Archivo[]) =>
 export const cuantasPropuestas = () => llamar<number>('cuantas_propuestas');
 
 export const exportarPropuestas = () => llamar<Exportado>('exportar_propuestas');
-
-/** Lo que ve el jugador de cada resultado (plan 6.10.4). */
-export function describir(nombre: string, r: ResultadoPrueba): string {
-	switch (r.tipo) {
-		case 'Pasa':
-			return 'Pasa';
-		case 'Falla':
-			return `Se esperaba ${r.esperado} y tu función dejó ${r.obtenido}`;
-		case 'Panico':
-			return `Pánico${r.linea ? ` en la línea ${r.linea}` : ''}: ${r.mensaje}`;
-		case 'SinTiempo':
-			return `Tu programa llevaba ${(r.ms / 1000).toFixed(1)} segundos en la prueba «${nombre}» y lo hemos parado`;
-		case 'PilaAgotada':
-			return `Tu programa se ha quedado sin pila en la prueba «${nombre}». Suele pasar cuando una función se llama a sí misma sin parar.`;
-		case 'SinMemoria':
-			return 'Tu programa ha pedido más memoria de la que permite el taller (64 MB)';
-		case 'SalidaDemasiadoLarga':
-			return 'Tu programa escribió más de 64 KB: salida demasiado larga';
-		case 'Otro':
-			return r.detalle;
-	}
-}

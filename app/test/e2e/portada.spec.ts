@@ -23,6 +23,11 @@ test('la primera visita no pide nada: se empieza con un botón', async ({ page }
 	await page.goto('/');
 	await expect(page.getByRole('link', { name: 'Seguir el golpe' })).toContainText('Estación del Norte');
 	await expect(page.getByRole('link', { name: 'Empezar el golpe' })).toBeHidden();
+
+	// En su sitio, la web cuenta dónde se puede.
+	await page.getByRole('link', { name: 'Versión de escritorio' }).click();
+	await expect(page.getByRole('heading', { level: 1, name: 'Versión de escritorio' })).toBeVisible();
+	await expect(page.getByText('En la web no se compila código.')).toBeVisible();
 });
 
 test('la partida se exporta y se importa en otro navegador', async ({ page, browser, baseURL }) => {

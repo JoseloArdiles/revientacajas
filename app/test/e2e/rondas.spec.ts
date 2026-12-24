@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
 	});
 });
 
-const partida = () => partidaEnLaParada(2, 'Rosa', 5);
+const partida = () => partidaEnLaParada(2, 'Rosa', { haceDias: 5 });
 
 /** Juega la ronda hasta que sale el botón con el que se acaba, y lo pulsa. Dice cuántas ruedas ha jugado. */
 async function jugarHasta(jugador: Jugador, final: string, fallar = 0): Promise<number> {

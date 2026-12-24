@@ -54,16 +54,46 @@ test('abre el taller y compila «hola» con el rustc del equipo', async ({ app }
 	// El taller encuentra rustc 1.100.0 con wasm32-wasip1 (`estado_taller`).
 	const codigo = pagina.getByLabel('Tu código');
 	await expect(codigo).toBeVisible({ timeout: 30_000 });
-	await codigo.fill('fn saludo(nombre: &str) -> String {\n    format!("¡Hola, {nombre}!")\n}\n');
-	await pagina.getByRole('button', { name: 'Compilar y probar' }).click();
+	await codigo.fill('fn main() {\n    let quien = "Reme";\n    println!("¡Hola, {quien}!");\n}\n');
+	await pagina.getByRole('button', { name: 'Compilar y ejecutar' }).click();
 
-	// rustc compila a wasm32-wasip1 y wasmtime ejecuta cada prueba: las dos en verde.
-	const informe = pagina.locator('main').getByRole('status');
-	await expect(informe.getByRole('listitem')).toHaveText(
-		['✓ Saluda a Reme: Pasa', '✓ Saluda al Tuerto: Pasa'],
-		{ timeout: 60_000 }
-	);
-	await expect(informe).toContainText(/Compilado en \d+ ms/);
+	// rustc compila a wasm32-wasip1 y wasmtime lo ejecuta: sale lo que escribe el programa.
+	await expect(pagina.getByText('Tu programa terminó sin errores.')).toBeVisible({ timeout: 60_000 });
+	await expect(pagina.getByText('¡Hola, Reme!', { exact: true })).toBeVisible();
+
+	// Y si no compila, lo cuenta el Escribano, con el mensaje de rustc.
+	await codigo.fill('fn main() {\n    let monedas: u32 = "tres";\n}\n');
+	await pagina.getByRole('button', { name: 'Compilar y ejecutar' }).click();
+	await expect(pagina.getByText('Tu programa no compila: 1 error.')).toBeVisible({ timeout: 60_000 });
+	await expect(pagina.getByText('Artículo E0308')).toBeVisible();
+});
+
+test('una caja escrita entera pasa sus pruebas, y con la plantilla no', async ({ app }) => {
+	await expect(empezar(app.pagina)).toBeVisible({ timeout: 30_000 });
+	type Reto = { archivos: { ruta: string; codigo: string }[]; ocultas: number };
+	type Informe = {
+		superado: boolean;
+		solucion: { ruta: string; codigo: string }[];
+		pruebas: { resultado: { tipo: string } }[];
+	};
+	const { archivos, ocultas } = await pedir<Reto>(app.pagina, 'reto_del_taller', { reto: 'J03' });
+	expect(ocultas).toBeGreaterThan(0);
+	// El canal por el que cuenta cómo va: aquí no lo escucha nadie.
+	const avance = '__CHANNEL__:1';
+	const probar = (archivos: Reto['archivos']) =>
+		pedir<Informe>(app.pagina, 'probar_reto', { reto: 'J03', archivos, avance });
+	const sinHacer = await probar(archivos);
+	expect(sinHacer).toMatchObject({ superado: false, solucion: [] });
+
+	const codigo = [
+		'fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {\n    botin / ladrones\n}\n',
+		'fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {\n    botin % ladrones\n}\n',
+		'fn bonus(intentos: u32) -> u32 {\n    intentos * 10\n}\n'
+	].join('\n');
+	const hecho = await probar([{ ruta: archivos[0]!.ruta, codigo }]);
+	expect(hecho.superado).toBe(true);
+	expect(hecho.solucion[0]?.codigo).not.toBe(archivos[0]!.codigo);
+	expect(hecho.pruebas.length).toBeGreaterThan(ocultas);
 });
 
 test('una partida sigue donde estaba aunque la app se corte de golpe, y se puede borrar y recuperar', async ({

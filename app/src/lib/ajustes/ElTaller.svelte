@@ -26,6 +26,7 @@
 		En el taller se escribe Rust y se compila de verdad, con el compilador de tu equipo. Solo está en la
 		aplicación de escritorio: el navegador no puede compilar.
 	</p>
+	<p><a class="boton boton--secundario" href="/escritorio">Ver la versión de escritorio</a></p>
 {:else}
 	<p role="status">
 		{#if problema}{problema}{:else if estado}{QUE_HAY[estado.tipo]}{:else}Mirando qué hay instalado…{/if}

@@ -2,6 +2,7 @@
 	// La cerradura (P08). La rueda de la dirección es solo informativa: la que toca la dice el núcleo.
 	import { untrack } from 'svelte';
 	import { beforeNavigate, goto } from '$app/navigation';
+	import { page } from '$app/state';
 	import Cerradura from '#lib/cerradura/Cerradura.svelte';
 	import Taquilla from '#lib/cerradura/Taquilla.svelte';
 	import Escenas from '#lib/escena/Escenas.svelte';
@@ -10,7 +11,14 @@
 	import Dialogo from '#lib/interfaz/Dialogo.svelte';
 	import Problema from '#lib/interfaz/Problema.svelte';
 	import type { Parada } from '#lib/nucleo/motor.ts';
-	import { cajaDeLaRuta, rutaDelResumen, rutaDeParada, rutaDeRueda } from '#lib/rutas.ts';
+	import {
+		cajaDeLaRuta,
+		rutaDelResumen,
+		rutaDeParada,
+		rutaDeRueda,
+		rutaParaEscribir
+	} from '#lib/rutas.ts';
+	import { taller } from '#lib/taller/estado.svelte.ts';
 
 	interface Props {
 		data: { parada: Parada };
@@ -34,6 +42,12 @@
 		// Ya se abrió y faltaba ver el resumen: entrar otra vez la empezaría de nuevo.
 		if (puesta?.caja?.id === caja.id && puesta.abierta) {
 			await goto(rutaDelResumen(caja), { replace: true });
+			return;
+		}
+		// Con el taller listo, la caja del distrito se escribe (canon K98). También se puede pedir el montaje.
+		const sinEmpezar = caja.reto_de_escribir && caja.acceso === 'Disponible';
+		if (sinEmpezar && !page.url.searchParams.has('montaje') && (await taller.preparado())) {
+			await goto(rutaParaEscribir(caja), { replace: true });
 			return;
 		}
 		try {

@@ -11,7 +11,14 @@
 	import Barra from '#lib/interfaz/Barra.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import type { Parada, VistaCaja } from '#lib/nucleo/motor.ts';
-	import { rutaDelPlan, rutaDeParada, rutaDeRueda } from '#lib/rutas.ts';
+	import { esEscritorio } from '#lib/plataforma.ts';
+	import {
+		rutaDelMontaje,
+		rutaDelPlan,
+		rutaDeParada,
+		rutaDeRueda,
+		rutaParaEscribir
+	} from '#lib/rutas.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 	import * as textos from '#lib/textos.ts';
 
@@ -24,6 +31,10 @@
 	const abiertas = $derived(cajas.filter((c) => c.acceso === 'Abierta').length);
 	const nueva = $derived(abiertas === 0 && !cajas.some((c) => c.acceso === 'AMedias'));
 	const llaves = $derived(juego.indice?.conceptos.filter((c) => c.parada === data.parada) ?? []);
+	/** La caja que se puede escribir entera en el taller, si ya se ha llegado a ella. */
+	const deEscribir = $derived(
+		esEscritorio() ? cajas.find((c) => c.reto_de_escribir && c.acceso !== 'Bloqueada') : undefined
+	);
 	const piden = $derived(parada?.llaves_por_repasar ?? 0);
 	const seJuega = $derived(parada && !['sin_servicio', 'bloqueada'].includes(parada.estado));
 
@@ -108,6 +119,20 @@
 						<a class="boton boton--secundario" href="{rutaDeParada(data.parada)}/revision">
 							Hacer la revisión del Jefe
 						</a>
+					</div>
+				{/if}
+				{#if deEscribir}
+					<div class="oferta">
+						<p>
+							La caja del distrito se puede escribir entera: el taller la compila con tu Rust y la pone a
+							prueba. También se puede montar por piezas, y abre lo mismo.
+						</p>
+						<div class="dos">
+							<a class="boton boton--secundario" href={rutaParaEscribir(deEscribir)}>Escribirla en el taller</a>
+							{#if deEscribir.acceso === 'Disponible'}
+								<a class="boton boton--secundario" href={rutaDelMontaje(deEscribir)}>Montarla por piezas</a>
+							{/if}
+						</div>
 					</div>
 				{/if}
 				{#if parada?.prueba_de_acceso && nueva}
@@ -232,6 +257,11 @@
 	}
 	.oferta p {
 		margin: 0 0 var(--esp-3);
+	}
+	.dos {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--esp-3);
 	}
 	.oferta .boton {
 		background: var(--esmalte);
