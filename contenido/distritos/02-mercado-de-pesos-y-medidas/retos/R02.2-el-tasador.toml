@@ -1,132 +1,63 @@
 #:schema ../../../esquema/reto.schema.json
 id = "R02.2"
-tipo = "hueco"
+tipo = "elegir_tipo"
 titulo = "El tasador"
 nivel = "N2"
 conceptos = ["C02.1", "C02.4"]
 estado = "borrador"
-enunciado = "El tasador apunta el saldo de un cliente, los gramos de una pieza y el precio de cada gramo. Pon a cada dato su tipo:"
-codigo = '''
-fn main() {
-    let saldo: @@saldo@@ = -1200;
-    let gramos: @@gramos@@ = 900;
-    let precio: @@precio@@ = 12.5;
-    println!("Saldo {saldo}, {gramos} g a {precio}");
-}
-'''
+enunciado = "El tasador apunta tres datos. Elige para cada uno un tipo en el que quepan todos sus valores, no solo el de hoy:"
 libro = "3.2"
 explicacion = """
-Cada dato pide su tipo. El saldo baja de cero, así que necesita signo y sitio: `i32`. Los gramos nunca son negativos, y
-900 no caben en 8 bits: `u32`. El precio lleva punto: `f64`. Los números sin punto y con punto no se cambian solos: en
-un `u32` no entra un 12.5, ni en un `f64`, un 900 a secas.
+Cada dato pide su tipo. El saldo puede bajar de cero, así que necesita signo y sitio: `i32`. Los gramos nunca son
+negativos, y 900 no caben en 8 bits: `u32`. El precio lleva punto: `f64`. Los números sin punto y con punto no se cambian
+solos: en un `u32` no entra un 12.5, ni en un `f64`, un 240 a secas.
 """
 pistas = [
-    { herramienta = "estetoscopio", texto = "Para cada dato, tres preguntas: ¿baja de cero? ¿Lleva punto? ¿Pasa de 255?" },
-    { herramienta = "rayos_x", texto = "Mira lo que va detrás de cada `=`: un signo menos, un número que pasa de 255 y un punto.", lineas = [2, 3, 4] },
+    { herramienta = "estetoscopio", texto = "Para cada dato, tres preguntas: ¿puede bajar de cero? ¿Lleva punto? ¿Puede pasar de 255?" },
+    { herramienta = "rayos_x", texto = "El ejemplo es solo el valor de hoy. En los dos primeros decide lo que pone detrás del dato; en el tercero, el punto." },
     { herramienta = "chuleta", texto = "Una temperatura de `-15` cabe en un `i8`, una edad en un `u8` y `1.75` metros, en un `f64`." },
 ]
 
-[verificacion]
-resultado = "compila"
-salida = '''
-Saldo -1200, 900 g a 12.5
-'''
+[elegir_tipo]
+modo = "tabla"
+opciones = ["u8", "i8", "u32", "i32", "f64"]
 
-[hueco]
-modo = "fichas"
-fichas = ["u8", "i8", "u32", "i32", "f64"]
+[[elegir_tipo.filas]]
+dato = "Saldo de un cliente, que puede bajar de cero"
+variable = "saldo"
+valor = "1200"
+mejor = "i32"
+feedback_general = "Hacen falta tres cosas: signo, porque puede bajar de cero; sitio, porque 1200 no cabe en 8 bits; y un tipo de enteros, porque no lleva punto. Las tiene el `i32`."
 
-[[hueco.huecos]]
-id = "saldo"
-ancho = 3
-aceptadas = [{ texto = "i32" }]
-
-[[hueco.huecos.incorrectas]]
-texto = "u32"
+[[elegir_tipo.filas.desaconsejados]]
+tipo = "u32"
 malentendido = "la-u-admite-negativos"
-feedback = "Sitio hay de sobra, pero la `u` es de «sin signo», y el saldo está por debajo de cero."
-resultado = "no_compila"
-errores = [{ codigo = "E0600", linea = 2 }]
+feedback = "Para el saldo de hoy hay sitio de sobra. Pero la `u` es de «sin signo», y el día que el cliente deba dinero estará por debajo de cero."
 
-[[hueco.huecos.incorrectas]]
-texto = "u8"
-malentendido = "la-u-admite-negativos"
-feedback = "Le faltan dos cosas: el signo, porque la `u` empieza en el 0, y el sitio, porque acaba en el 255."
-resultado = "no_compila"
-errores = [{ codigo = "E0600", linea = 2 }]
+[[elegir_tipo.filas]]
+dato = "Gramos de una pieza: las hay de hasta 900"
+variable = "gramos"
+valor = "240"
+mejor = "u32"
+validos = ["i32"]
+nota_validos = "El `i32` también vale. Con un `u32` queda dicho, además, que un peso no baja de cero."
+feedback_general = "Es un número sin punto que llega al 900. Un `f64` lo pide con punto, y un `i8` acaba en el 127: va en un `u32`."
 
-[[hueco.huecos.incorrectas]]
-texto = "i8"
+[[elegir_tipo.filas.desaconsejados]]
+tipo = "u8"
 malentendido = "cualquier-tipo-sirve"
-feedback = "El signo lo tiene. Lo que falta es sitio: un `i8` no baja del -128."
-resultado = "no_compila"
-errores = [{ codigo = "overflowing_literals", linea = 2 }]
+feedback = "Para la pieza de hoy valdría. Con una de 900 gramos se queda corto: su tope es el 255."
 
-[[hueco.huecos.incorrectas]]
-texto = "f64"
-malentendido = "mezclar-enteros-y-decimales"
-feedback = "Un `f64` admite negativos, pero espera un número con punto, y el -1200 no lo lleva. Rust no lo cambia por su cuenta."
-resultado = "no_compila"
-errores = [{ codigo = "E0308", linea = 2 }]
+[[elegir_tipo.filas]]
+dato = "Precio de cada gramo"
+variable = "precio"
+valor = "12.5"
+mejor = "f64"
+feedback_general = "Lleva punto. Los tipos que empiezan por `u` o por `i`, por grandes que sean, solo guardan enteros: aquí va un `f64`."
 
-[[hueco.huecos]]
-id = "gramos"
-ancho = 3
-aceptadas = [
-    { texto = "u32" },
-    { texto = "i32", nota = "El `i32` de los gramos también vale. Con un `u32` queda dicho, además, que un peso no baja de cero." },
+[porque]
+razones = [
+    { texto = "Cuentan todos los valores que puede tener el dato, no solo el de hoy", correcta = true },
+    { texto = "Basta con que quepa el valor de hoy: el tipo se estira si hace falta", malentendido = "cualquier-tipo-sirve" },
+    { texto = "Con sitio de sobra, un tipo sin signo también baja de cero", malentendido = "la-u-admite-negativos" },
 ]
-
-[[hueco.huecos.incorrectas]]
-texto = "u8"
-malentendido = "cualquier-tipo-sirve"
-feedback = "Para un anillo valdría. Con 900 gramos se queda corto: su tope es el 255."
-resultado = "no_compila"
-errores = [{ codigo = "overflowing_literals", linea = 3 }]
-
-[[hueco.huecos.incorrectas]]
-texto = "i8"
-malentendido = "cualquier-tipo-sirve"
-feedback = "Es el que menos sitio tiene hacia arriba: solo llega al 127, y hay que guardar un 900."
-resultado = "no_compila"
-errores = [{ codigo = "overflowing_literals", linea = 3 }]
-
-[[hueco.huecos.incorrectas]]
-texto = "f64"
-malentendido = "mezclar-enteros-y-decimales"
-feedback = "Para eso el número tendría que ser `900.0`. Sin punto es un entero, y Rust no lo convierte por su cuenta."
-resultado = "no_compila"
-errores = [{ codigo = "E0308", linea = 3 }]
-
-[[hueco.huecos]]
-id = "precio"
-ancho = 3
-aceptadas = [{ texto = "f64" }]
-
-[[hueco.huecos.incorrectas]]
-texto = "u32"
-malentendido = "cualquier-tipo-sirve"
-feedback = "Un `u32` llega muy lejos, pero solo guarda números enteros, y aquí hay medio en juego."
-resultado = "no_compila"
-errores = [{ codigo = "E0308", linea = 4 }]
-
-[[hueco.huecos.incorrectas]]
-texto = "i32"
-malentendido = "cualquier-tipo-sirve"
-feedback = "Es el tipo más normal, pero solo para enteros. El 12.5 lleva punto."
-resultado = "no_compila"
-errores = [{ codigo = "E0308", linea = 4 }]
-
-[[hueco.huecos.incorrectas]]
-texto = "u8"
-malentendido = "cualquier-tipo-sirve"
-feedback = "El 12 cabría. El medio que lleva detrás, no: es un tipo de enteros."
-resultado = "no_compila"
-errores = [{ codigo = "E0308", linea = 4 }]
-
-[[hueco.huecos.incorrectas]]
-texto = "i8"
-malentendido = "cualquier-tipo-sirve"
-feedback = "El 12 cabría. El medio que lleva detrás, no: es un tipo de enteros."
-resultado = "no_compila"
-errores = [{ codigo = "E0308", linea = 4 }]

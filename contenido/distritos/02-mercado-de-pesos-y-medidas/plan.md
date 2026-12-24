@@ -162,7 +162,11 @@ fn main() {
 
 :::pantalla El plan de esta noche
 
-El Jefe se remanga para señalar el plano. En la muñeca tiene una quemadura vieja, de fragua. No la explica.
+El Jefe se remanga para señalar el plano. Los guantes no se los quita.
+
+:::detalle 2
+Entre el guante y el puño de la camisa asoma una quemadura vieja, de las que dejan las fraguas. No la explica.
+:::
 
 :::dialogo jefe
 «Entramos en la casa del tasador. Pesa cada cosa en su molde.»
