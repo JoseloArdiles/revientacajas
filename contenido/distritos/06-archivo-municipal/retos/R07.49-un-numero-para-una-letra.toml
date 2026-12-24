@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.49"
+tipo = "arreglar"
+titulo = "Un número para una letra"
+nivel = "N2"
+conceptos = ["C07.5", "C07.4"]
+estado = "borrador"
+enunciado = "El Palanca ha copiado la función con prisas. En la línea 2 se ha dejado algo, y la 5 pide una sola posición. ¿Qué tiene que haber en `bytes` para que la búsqueda funcione?"
+codigo = '''
+fn ultima_palabra(texto: &str) -> &str {
+    let bytes = @@abre:texto@@;
+    let mut i = bytes.len();
+    while i > 0 {
+        if bytes[i - 1] == b' ' {
+            return &texto[i..];
+        }
+        i -= 1;
+    }
+    texto
+}
+
+fn main() {
+    let cinta = String::from("cámara acorazada");
+    println!("[{}]", ultima_palabra(&cinta));
+    println!("[{}]", ultima_palabra("botín"));
+    println!("[{}]", ultima_palabra(""));
+}
+'''
+libro = "8.2"
+explicacion = """
+`bytes` se llama así, pero era un texto, y un texto no se abre con un solo número: una letra puede ocupar varios bytes, artículo
+E0277. `as_bytes` enseña lo mismo de otra manera: como una fila de bytes, y en una fila sí se puede pedir una posición. No copia nada:
+es otro pase de visita a las mismas letras.
+"""
+guion = "G07-un-numero-para-una-letra"
+pistas = [
+    { herramienta = "estetoscopio", texto = "`b' '` es un byte. ¿De qué tiene que ser la fila en la que se busca?" },
+    { herramienta = "rayos_x", texto = "En la línea 5 hay un número solo entre los corchetes. Con cada propuesta, piensa qué habría en esa posición: un byte, una letra o ninguna de las dos cosas.", lineas = [2, 5], paso_guion = 5 },
+    { herramienta = "chuleta", texto = "`\"sol\"[0]` no compila. `\"sol\".as_bytes()[0]` sí, y es 115, el byte de la `s`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 5 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+[acorazada]
+[botín]
+[]
+'''
+
+[[arreglar.propuestas]]
+zonas = { abre = "texto.as_bytes()" }
+correcta = true
+feedback = "Ahora es una fila de bytes, `&[u8]`, y en una fila cada posición es una sola cosa. Los espacios se buscan ahí y las palabras se recortan en `texto`."
+
+[[arreglar.propuestas]]
+zonas = { abre = "&texto[..]" }
+malentendido = "los-indices-cuentan-letras"
+feedback = "Es un recorte del texto entero: otro `&str`, igual que antes. Sigue sin saberse si se pide una letra o un byte, y vuelve a salir el E0277."
+
+[[arreglar.propuestas]]
+zonas = { abre = "String::from(texto)" }
+malentendido = "string-y-str-iguales"
+feedback = "Esto copia las letras en una taquilla nueva, y no cambia nada: un `String` tampoco se abre con un solo número. E0277 otra vez."
+
+[[arreglar.propuestas]]
+zonas = { abre = "texto.chars()" }
+malentendido = "el-texto-se-abre-por-posicion"
+feedback = "`chars` da las letras de una en una, según se piden. No es una fila: ni sabe cuántas son ni deja ir a una posición."

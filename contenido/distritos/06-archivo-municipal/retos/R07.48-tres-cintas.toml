@@ -1,0 +1,78 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.48"
+tipo = "predecir_salida"
+titulo = "Tres cintas"
+nivel = "N2"
+conceptos = ["C07.4", "C07.3", "C07.1"]
+estado = "borrador"
+enunciado = "La función ya está completa, y recibe tres textos: un `String` prestado y dos literales. Los corchetes enseñan dónde empieza y dónde acaba cada resultado. ¿Qué imprime?"
+codigo = '''
+fn ultima_palabra(texto: &str) -> &str {
+    let bytes = texto.as_bytes();
+    let mut i = bytes.len();
+    while i > 0 {
+        if bytes[i - 1] == b' ' {
+            return &texto[i..];
+        }
+        i -= 1;
+    }
+    texto
+}
+
+fn main() {
+    let cinta = String::from("cámara acorazada");
+    println!("[{}]", ultima_palabra(&cinta));
+    println!("[{}]", ultima_palabra("botín"));
+    println!("[{}]", ultima_palabra(""));
+}
+'''
+libro = "4.3"
+explicacion = """
+En `cámara acorazada`, `i` baja de 17 a 8: el espacio está en la posición 7, y el recorte empieza en la 8. En `botín` no hay espacios, y
+sale entero, con la tilde en su sitio. Y un texto vacío tiene 0 bytes: el bucle no da ninguna vuelta, y entre los corchetes no hay
+nada. Aunque se cuente en bytes, no se parte ninguna letra, porque un espacio ocupa uno solo.
+"""
+guion = "G07-tres-cintas"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas vueltas da el bucle con cada texto? Hay uno con el que no da ninguna." },
+    { herramienta = "rayos_x", texto = "El primer texto sale por la línea 6. Los otros dos no tienen espacios: mira en qué línea acaban.", lineas = [6, 10], paso_guion = 5 },
+    { herramienta = "chuleta", texto = "Con la misma función, `el faro` da `faro`, y `faro`, que no tiene espacios, también." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+[acorazada]
+[botín]
+[]
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+[cámara]
+[botín]
+[]
+'''
+malentendido = "el-lado-del-recorte"
+feedback = "Las dos últimas están bien. En la primera se para en el espacio, pero `[i..]` va de ahí al final: es lo que hay detrás, no delante."
+
+[[predecir_salida.conocidas]]
+salida = '''
+[ acorazada]
+[botín]
+[]
+'''
+malentendido = "el-recorte-se-lleva-la-marca"
+feedback = "Casi: sobra el espacio de la primera. Está en la posición `i - 1`, y el recorte empieza en `i`."
+
+[[predecir_salida.conocidas]]
+salida = '''
+[acorazada]
+[]
+[]
+'''
+malentendido = "sin-hallazgo-no-hay-nada"
+feedback = "La primera y la última están bien. En `botín` no hay espacios, así que el bucle acaba sin recortar nada y la línea 10 entrega el texto entero."

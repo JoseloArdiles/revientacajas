@@ -1,0 +1,151 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G06-una-llave-de-mas a 480 de ancho, 482 de alto
+── Paso 1 · línea 16
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×388
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×388
+   b1             bandeja de main                            (8, 36) 213×56 halo
+── Paso 2 · línea 17
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×388
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×388
+   b1             bandeja de main                            (8, 36) 213×88
+   c5             casillero equipo Vivo                      (18, 62) 193×48 halo
+   t3             taquilla 08 «cuerda» (6 casillas)          (259, 36) 108×64 halo
+   l4             llave de la 08                             (175, 72) 28×28 halo
+   k-l4           Llave: (203, 86) → (259, 69)
+── Paso 3 · línea 18
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×388
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×388
+   b1             bandeja de main                            (8, 36) 213×144
+   c5             casillero equipo Vivo                      (18, 62) 193×48
+   c7             casillero visita Vivo                      (18, 118) 193×48 halo
+   t3             taquilla 08 «cuerda» (6 casillas)          (259, 36) 108×64
+   l4             llave de la 08                             (175, 72) 28×28
+   p6             pase Visita                                (175, 128) 28×28 halo
+   k-l4           Llave: (203, 86) → (259, 69)
+   k-p6           Visita: (203, 142) → (211, 86)
+── Paso 4 · línea 19
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×388
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×388
+   b1             bandeja de main                            (8, 36) 213×144
+   c5             casillero equipo Vivo                      (18, 62) 193×48
+   c7             casillero visita Vivo                      (18, 118) 193×48 halo
+   t3             taquilla 08 «cuerda» (6 casillas)          (259, 36) 108×64
+   l4             llave de la 08                             (175, 72) 28×28
+   p6             pase Visita                                (175, 128) 28×28
+   k-l4           Llave: (203, 86) → (259, 69)
+   k-p6           Visita: (203, 142) → (211, 86)
+── Paso 5 · línea 20
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×388
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×388
+   b1             bandeja de main                            (8, 36) 213×144
+   c5             casillero equipo Vivo                      (18, 62) 193×48
+   c7             casillero visita Vivo                      (18, 118) 193×48 halo
+   t3             taquilla 08 «cuerda» (6 casillas)          (259, 36) 108×64
+   l4             llave de la 08                             (175, 72) 28×28
+   p6             pase Visita                                (175, 128) 28×28
+   k-l4           Llave: (203, 86) → (259, 69)
+   k-p6           Visita: (203, 142) → (211, 86)
+── Paso 6 · línea 21
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×388
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×388
+   b1             bandeja de main                            (8, 36) 213×200
+   c5             casillero equipo Movido { linea: 21 }      (18, 62) 193×48 halo
+   c7             casillero visita Vivo                      (18, 118) 193×48
+   c8             casillero obra Vivo                        (18, 174) 193×48 halo
+   t3             taquilla 08 «cuerda» (6 casillas)          (259, 36) 108×64
+   p6             pase Visita caducado                       (175, 128) 28×28
+   l4             llave de la 08                             (175, 184) 28×28 halo
+   k-l4           Llave: (203, 198) → (259, 69)
+── Paso 7 · línea 22
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×388
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×388
+   b10            bandeja de anadir_herramienta              (8, 36) 213×144 halo
+   c12            casillero mochila Vivo                     (18, 62) 193×48 halo
+   c13            casillero nueva Vivo                       (18, 118) 193×48 halo
+   b1             bandeja de main                            (8, 188) 213×200
+   c5             casillero equipo Movido { linea: 21 }      (18, 214) 193×48
+   c7             casillero visita Vivo                      (18, 270) 193×48
+   c8             casillero obra Movido { linea: 22 }        (18, 326) 193×48 halo
+   t3             taquilla 08 «cuerda» (6 casillas)          (259, 36) 108×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 412) 464×62
+   r9             rótulo «lupa»                              (18, 440) 48×26 halo
+   l4             llave de la 08                             (175, 72) 28×28 halo
+   p6             pase Visita caducado                       (175, 280) 28×28
+   k-l4           Llave: (203, 86) → (259, 69)
+   k-r9-1         Rotulo: (203, 142) → (42, 440)
+── Paso 8 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×388
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×388
+   b10            bandeja de anadir_herramienta              (8, 36) 213×144
+   c12            casillero mochila Vivo                     (18, 62) 193×48 halo
+   c13            casillero nueva Vivo                       (18, 118) 193×48
+   b1             bandeja de main                            (8, 188) 213×200
+   c5             casillero equipo Movido { linea: 21 }      (18, 214) 193×48
+   c7             casillero visita Vivo                      (18, 270) 193×48
+   c8             casillero obra Movido { linea: 22 }        (18, 326) 193×48
+   t3             taquilla 08 «cuerda» (6 casillas)          (259, 36) 108×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 412) 464×62
+   r9             rótulo «lupa»                              (18, 440) 48×26
+   l4             llave de la 08                             (175, 72) 28×28
+   p6             pase Visita caducado                       (175, 280) 28×28
+   k-l4           Llave: (203, 86) → (259, 69)
+   k-r9-1         Rotulo: (203, 142) → (42, 440)
+── Paso 9 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×388
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×388
+   b10            bandeja de anadir_herramienta              (8, 36) 213×144
+   c12            casillero mochila Vivo                     (18, 62) 193×48 halo
+   c13            casillero nueva Vivo                       (18, 118) 193×48
+   b1             bandeja de main                            (8, 188) 213×200
+   c5             casillero equipo Movido { linea: 21 }      (18, 214) 193×48
+   c7             casillero visita Vivo                      (18, 270) 193×48
+   c8             casillero obra Movido { linea: 22 }        (18, 326) 193×48
+   t3             taquilla 08 «cuerda, » (8 casillas)        (259, 36) 140×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 412) 464×62
+   r9             rótulo «lupa»                              (18, 440) 48×26
+   l4             llave de la 08                             (175, 72) 28×28
+   p6             pase Visita caducado                       (175, 280) 28×28
+   k-l4           Llave: (203, 86) → (259, 69)
+   k-r9-1         Rotulo: (203, 142) → (42, 440)
+── Paso 10 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×388
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×388
+   b10            bandeja de anadir_herramienta              (8, 36) 213×144
+   c12            casillero mochila Vivo                     (18, 62) 193×48 halo
+   c13            casillero nueva Vivo                       (18, 118) 193×48 halo
+   b1             bandeja de main                            (8, 188) 213×200
+   c5             casillero equipo Movido { linea: 21 }      (18, 214) 193×48
+   c7             casillero visita Vivo                      (18, 270) 193×48
+   c8             casillero obra Movido { linea: 22 }        (18, 326) 193×48
+   t3             taquilla 08 «cuerda, lupa» (12 casillas)   (259, 36) 204×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 412) 464×62
+   r9             rótulo «lupa»                              (18, 440) 48×26
+   l4             llave de la 08                             (175, 72) 28×28
+   p6             pase Visita caducado                       (175, 280) 28×28
+   k-l4           Llave: (203, 86) → (259, 69)
+   k-r9-1         Rotulo: (203, 142) → (42, 440)
+── Paso 11 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×388
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×388
+   b1             bandeja de main                            (8, 36) 213×200
+   c5             casillero equipo Movido { linea: 21 }      (18, 62) 193×48
+   c7             casillero visita Vivo                      (18, 118) 193×48
+   c8             casillero obra Movido { linea: 22 }        (18, 174) 193×48
+   t3             taquilla 08 «» (12 casillas)               (259, 36) 204×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 412) 464×62
+   r9             rótulo «lupa»                              (18, 440) 48×26
+   p6             pase Visita caducado                       (175, 128) 28×28
+── Paso 12 · línea 23
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×388
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×388
+   b1             bandeja de main                            (8, 36) 213×200
+   c5             casillero equipo Movido { linea: 21 }      (18, 62) 193×48 halo ✕
+   c7             casillero visita Vivo                      (18, 118) 193×48
+   c8             casillero obra Movido { linea: 22 }        (18, 174) 193×48 realce
+   t3             taquilla 08 «» (12 casillas)               (259, 36) 204×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 412) 464×62
+   r9             rótulo «lupa»                              (18, 440) 48×26
+   p6             pase Visita caducado                       (175, 128) 28×28

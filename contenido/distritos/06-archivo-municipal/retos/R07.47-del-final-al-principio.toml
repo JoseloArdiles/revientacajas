@@ -1,0 +1,110 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.47"
+tipo = "hueco"
+titulo = "Del final al principio"
+nivel = "N2"
+conceptos = ["C07.1", "C07.4", "C07.2"]
+estado = "borrador"
+enunciado = "La función busca un espacio desde el final y entrega lo que hay detrás; si no hay ninguno, el texto entero. `as_bytes` da los bytes del texto, y `b' '` es el del espacio. Al empezar, `i` es el número de bytes. Completa los tres huecos:"
+codigo = '''
+fn ultima_palabra(texto: &str) -> &str {
+    let bytes = texto.as_bytes();
+    let mut i = bytes.len();
+    while i > 0 {
+        if bytes[@@mirar@@] == b' ' {
+            return &texto[@@recortar@@];
+        }
+        i -= 1;
+    }
+    @@entregar@@
+}
+
+fn main() {
+    let cinta = String::from("cámara acorazada");
+    println!("[{}]", ultima_palabra(&cinta));
+    println!("[{}]", ultima_palabra("botín"));
+    println!("[{}]", ultima_palabra(""));
+}
+'''
+libro = "4.3"
+explicacion = """
+Las posiciones empiezan en 0, así que el último byte está en `i - 1`. Si ese es el espacio, la palabra empieza justo detrás, en `i`, y
+sin número al otro lado del `..` se llega hasta el final. Si no aparece ninguno, no hay nada que recortar: se entrega `texto`, el
+mismo pase que llegó.
+"""
+guion = "G07-tres-cintas"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Con 6 bytes, `i` empieza en 6. ¿En qué posición está el último? ¿Y qué hay que entregar cuando se acaba el bucle?" },
+    { herramienta = "rayos_x", texto = "En la línea 5 se mira una sola posición. En la 6 hace falta un tramo: decide dónde empieza y dónde se para.", lineas = [5, 6, 10] },
+    { herramienta = "chuleta", texto = "En `let v = [7, 8, 9];`, el último es `v[v.len() - 1]`, y `&v[1..]` va del 8 al final." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+[acorazada]
+[botín]
+[]
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "mirar"
+ancho = 7
+aceptadas = [{ texto = "i - 1" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "i"
+malentendido = "posiciones-desde-uno"
+feedback = "En la primera vuelta, `i` es el número de bytes, y esa posición no existe: se empieza en la 0. El programa se detendría ahí."
+
+[[hueco.huecos]]
+id = "recortar"
+ancho = 5
+aceptadas = [
+    { texto = "i.." },
+    { texto = "i..texto.len()", nota = "Es lo mismo: sin el segundo número, `i..` ya llega hasta el final." },
+    { texto = "i..bytes.len()", nota = "Es lo mismo: sin el segundo número, `i..` ya llega hasta el final." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "..i"
+malentendido = "el-lado-del-recorte"
+feedback = "Eso es lo que hay antes: empieza por el principio y se para en `i`. Para lo de detrás, el número va delante de los puntos."
+
+[[hueco.huecos.incorrectas]]
+texto = "i - 1.."
+malentendido = "el-recorte-se-lleva-la-marca"
+feedback = "Casi: en `i - 1` está el espacio, y entraría en el recorte. La palabra empieza una posición después."
+
+[[hueco.huecos.incorrectas]]
+texto = "i"
+malentendido = "el-texto-se-abre-por-posicion"
+feedback = "Con un número solo se pide una posición, y un texto no se abre así: E0277. Hace falta un tramo, con sus dos puntos."
+
+[[hueco.huecos]]
+id = "entregar"
+ancho = 7
+aceptadas = [
+    { texto = "texto" },
+    { texto = "&texto[..]", nota = "Vale: es el recorte entero. Pero `texto` ya es un `&str`, y entra tal cual." },
+    { texto = "&texto[i..]", nota = "Vale: aquí `i` es 0, y sale el texto entero. Con `texto` se lee antes." },
+    { texto = "return texto;", nota = "Funciona. En la última línea no hace falta: lo que va sin punto y coma es lo que se entrega." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "\"\""
+malentendido = "sin-hallazgo-no-hay-nada"
+feedback = "Que no haya espacios no quiere decir que no haya nada: quiere decir que todo es una sola palabra."
+
+[[hueco.huecos.incorrectas]]
+texto = "bytes"
+malentendido = "los-bytes-son-el-texto"
+feedback = "`bytes` son números, y la firma promete un `&str`: E0308. Se buscan los espacios en los bytes, pero se entrega texto."
+
+[[hueco.huecos.incorrectas]]
+texto = "texto;"
+malentendido = "punto-y-coma-devuelve"
+feedback = "Es lo que hay que entregar, pero el `;` lo tira: la función se quedaría sin nada que devolver, E0308."

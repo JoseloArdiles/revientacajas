@@ -1,0 +1,176 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 13
+   Línea 13: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 14
+   Línea 14: `cinta` (String) es dueño de la taquilla 08: «cámara acorazada», 17 de 17 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «cámara acorazada», 17 de Some(17), ocupada
+── Paso 3 · línea 15
+   Línea 15: Empieza `ultima_palabra`: su bandeja se pone encima del mostrador. `texto` recibe un pase de visita sobre un trozo de `cinta`, «cámara acorazada». Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+   bandeja b7 de ultima_palabra
+     c9 texto: &str, vivo, pase p6
+   taquilla t3 n.º 08: «cámara acorazada», 17 de Some(17), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 17 }, titular Some("c9"), cinta 15-15
+── Paso 4 · línea 2
+   Línea 2: `bytes` recibe una fotocopia de `texto`: las dos valen.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+   bandeja b7 de ultima_palabra
+     c9 texto: &str, vivo, pase p6
+     c11 bytes: &[u8], vivo, pase p10
+   taquilla t3 n.º 08: «cámara acorazada», 17 de Some(17), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 17 }, titular Some("c9"), cinta 15-15
+   pase p10 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 17 }, titular Some("c11"), cinta 2-5
+── Paso 5 · línea 3
+   Línea 3: `bytes` usa su pase de visita. `i` (usize) guarda 17 en la bandeja.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+   bandeja b7 de ultima_palabra
+     c9 texto: &str, vivo, pase p6
+     c11 bytes: &[u8], vivo, pase p10
+     c12 mut i: usize, vivo, valor 17
+   taquilla t3 n.º 08: «cámara acorazada», 17 de Some(17), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 17 }, titular Some("c9"), cinta 15-15
+   pase p10 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 17 }, titular Some("c11"), cinta 2-5
+── Paso 6 · línea 4
+   Línea 4: Se lee `i`: vale 17.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+   bandeja b7 de ultima_palabra
+     c9 texto: &str, vivo, pase p6
+     c11 bytes: &[u8], vivo, pase p10
+     c12 mut i: usize, vivo, valor 17
+   taquilla t3 n.º 08: «cámara acorazada», 17 de Some(17), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 17 }, titular Some("c9"), cinta 15-15
+   pase p10 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 17 }, titular Some("c11"), cinta 2-5
+── Paso 7 · línea 5
+   Línea 5: `bytes` usa su pase de visita. Se lee `i`: vale 17.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+   bandeja b7 de ultima_palabra
+     c9 texto: &str, vivo, pase p6
+     c11 bytes: &[u8], vivo, pase p10
+     c12 mut i: usize, vivo, valor 17
+   taquilla t3 n.º 08: «cámara acorazada», 17 de Some(17), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 17 }, titular Some("c9"), cinta 15-15
+   pase p10 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 17 }, titular Some("c11"), cinta 2-5
+── Paso 8 · línea 8
+   Línea 8: `i` pasa a valer 8.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+   bandeja b7 de ultima_palabra
+     c9 texto: &str, vivo, pase p6
+     c11 bytes: &[u8], vivo, pase p10
+     c12 mut i: usize, vivo, valor 8
+   taquilla t3 n.º 08: «cámara acorazada», 17 de Some(17), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 17 }, titular Some("c9"), cinta 15-15
+   pase p10 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 17 }, titular Some("c11"), cinta 2-5
+── Paso 9 · línea 5
+   Línea 5: `bytes` usa su pase de visita. Se lee `i`: vale 8.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+   bandeja b7 de ultima_palabra
+     c9 texto: &str, vivo, pase p6
+     c11 bytes: &[u8], vivo, pase p10
+     c12 mut i: usize, vivo, valor 8
+   taquilla t3 n.º 08: «cámara acorazada», 17 de Some(17), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 17 }, titular Some("c9"), cinta 15-15
+   pase p10 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 17 }, titular Some("c11"), cinta 2-5
+── Paso 10 · línea 6
+   Línea 6: Se lee `i`: vale 8. `quien llamó` recibe un pase de visita sobre un trozo de `texto`, «acorazada». Su cinta de tiempo empieza aquí. Termina `ultima_palabra`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «cámara acorazada», 17 de Some(17), ocupada
+   pase p13 Visita sobre Tramo { taquilla: "t3", desde: 8, hasta: 17 }, titular None, cinta 15-15
+── Paso 11 · línea 15
+   Línea 15: No cambia nada en la memoria.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «cámara acorazada», 17 de Some(17), ocupada
+── Paso 12 · línea 16
+   Línea 16: Empieza `ultima_palabra`: su bandeja se pone encima del mostrador. `texto` (&str) mira un rótulo pintado, "botín": no ocupa ninguna taquilla y dura todo el programa.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+   bandeja b15 de ultima_palabra
+     c17 texto: &str, vivo, "botín"
+   taquilla t3 n.º 08: «cámara acorazada», 17 de Some(17), ocupada
+── Paso 13 · línea 3
+   Línea 3: `i` (usize) guarda 6 en la bandeja.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+   bandeja b15 de ultima_palabra
+     c17 texto: &str, vivo, "botín"
+     c18 mut i: usize, vivo, valor 6
+   taquilla t3 n.º 08: «cámara acorazada», 17 de Some(17), ocupada
+── Paso 14 · línea 8
+   Línea 8: `i` pasa a valer 0.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+   bandeja b15 de ultima_palabra
+     c17 texto: &str, vivo, "botín"
+     c18 mut i: usize, vivo, valor 0
+   taquilla t3 n.º 08: «cámara acorazada», 17 de Some(17), ocupada
+── Paso 15 · línea 4
+   Línea 4: Se lee `i`: vale 0.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+   bandeja b15 de ultima_palabra
+     c17 texto: &str, vivo, "botín"
+     c18 mut i: usize, vivo, valor 0
+   taquilla t3 n.º 08: «cámara acorazada», 17 de Some(17), ocupada
+── Paso 16 · línea 10
+   Línea 10: `quien llamó` recibe una fotocopia de `texto`: las dos valen. Termina `ultima_palabra`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «cámara acorazada», 17 de Some(17), ocupada
+── Paso 17 · línea 16
+   Línea 16: No cambia nada en la memoria.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «cámara acorazada», 17 de Some(17), ocupada
+── Paso 18 · línea 17
+   Línea 17: Empieza `ultima_palabra`: su bandeja se pone encima del mostrador. `texto` (&str) mira un rótulo pintado, "": no ocupa ninguna taquilla y dura todo el programa.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+   bandeja b20 de ultima_palabra
+     c22 texto: &str, vivo, ""
+   taquilla t3 n.º 08: «cámara acorazada», 17 de Some(17), ocupada
+── Paso 19 · línea 3
+   Línea 3: `i` (usize) guarda 0 en la bandeja.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+   bandeja b20 de ultima_palabra
+     c22 texto: &str, vivo, ""
+     c23 mut i: usize, vivo, valor 0
+   taquilla t3 n.º 08: «cámara acorazada», 17 de Some(17), ocupada
+── Paso 20 · línea 4
+   Línea 4: Se lee `i`: vale 0.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+   bandeja b20 de ultima_palabra
+     c22 texto: &str, vivo, ""
+     c23 mut i: usize, vivo, valor 0
+   taquilla t3 n.º 08: «cámara acorazada», 17 de Some(17), ocupada
+── Paso 21 · línea 10
+   Línea 10: `quien llamó` recibe una fotocopia de `texto`: las dos valen. Termina `ultima_palabra`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «cámara acorazada», 17 de Some(17), ocupada
+── Paso 22 · línea 17
+   Línea 17: No cambia nada en la memoria.
+   bandeja b1 de main
+     c5 cinta: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «cámara acorazada», 17 de Some(17), ocupada
+── Paso 23 · línea 18
+   Línea 18: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «cámara acorazada», 17 de Some(17), vaciada en la línea 18
+cinta p6 (Some("texto"), Visita): líneas 15 a 15
+cinta p10 (Some("bytes"), Visita): líneas 2 a 5
+cinta p13 (None, Visita): líneas 15 a 15

@@ -1,0 +1,150 @@
+#:schema ../../../esquema/reto.schema.json
+# Solo en el escritorio, con el taller preparado. En la web, y sin el taller, la caja se abre con J07m. Retira el pestillo 6.
+#
+# Valen también las formas cortas (`rfind(' ')`, `split(' ').last()`): se juzga con pruebas. Lo que haría con un espacio al final
+# del texto no lo dice el enunciado, así que ninguna prueba lo pregunta.
+id = "J07"
+tipo = "escribir"
+titulo = "El último tramo"
+nivel = "J"
+conceptos = ["C07.4", "C07.1", "C07.3"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "Escribe `ultima_palabra`: recibe un texto y devuelve lo que hay detrás del último espacio. Si no hay espacios, el texto entero. Tiene que valer con tildes, con eñes y con un texto vacío. `as_bytes()` da los bytes, y el del espacio es `b' '`:"
+libro = "4.3"
+explicacion = """
+Se busca el espacio empezando por el final, y se entrega un [[recorte]] del texto que ha llegado: no se copia ni una letra. El corte
+nunca parte una eñe, porque un espacio ocupa un solo byte y ninguna letra lleva ese byte dentro. Con un texto vacío no hay nada que
+mirar, y se entrega tal cual.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Por dónde conviene empezar a mirar, si lo que se busca es el último espacio? ¿Y qué se entrega si no aparece?" },
+    { herramienta = "rayos_x", texto = "Si una prueba acaba en pánico, mira el número: con un texto vacío no hay último byte, y las posiciones de un recorte cuentan bytes, no letras." },
+    { herramienta = "chuleta", texto = "En palabras: `i` empieza en el número de bytes. Mientras no sea 0, mira el byte de justo antes: si es un espacio, entrega desde `i` hasta el final; si no, resta 1. Si no aparece, el texto entero." },
+]
+
+[verificacion]
+resultado = "pruebas_pasan"
+
+[escribir]
+forma = "funciones"
+firmas = ["fn ultima_palabra(texto: &str) -> &str"]
+plantilla = '''
+fn ultima_palabra(texto: &str) -> &str {
+    todo!()
+}
+'''
+solucion = '''
+fn ultima_palabra(texto: &str) -> &str {
+    let bytes = texto.as_bytes();
+    let mut i = bytes.len();
+    while i > 0 {
+        if bytes[i - 1] == b' ' {
+            return &texto[i..];
+        }
+        i -= 1;
+    }
+    texto
+}
+'''
+montaje = "J07m"
+
+[[escribir.pruebas]]
+nombre = "La última de dos palabras"
+visible = true
+codigo = '''
+comparar(ultima_palabra("cámara acorazada"), "acorazada");
+'''
+
+[[escribir.pruebas]]
+nombre = "Una sola palabra, con su tilde"
+visible = true
+codigo = '''
+comparar(ultima_palabra("botín"), "botín");
+'''
+
+[[escribir.pruebas]]
+nombre = "Un texto vacío"
+visible = false
+codigo = '''
+comparar(ultima_palabra(""), "");
+'''
+
+[[escribir.pruebas]]
+nombre = "Más de un espacio y una eñe por delante"
+visible = false
+codigo = '''
+comparar(ultima_palabra("el año del plano"), "plano");
+comparar(ultima_palabra("ñandú sin caña"), "caña");
+'''
+
+[[escribir.pruebas]]
+nombre = "La última empieza por una letra de dos bytes"
+visible = false
+codigo = '''
+comparar(ultima_palabra("puerta única"), "única");
+comparar(ultima_palabra("con la ñ"), "ñ");
+'''
+
+# Los dos primeros pasan las pruebas que se ven. A los cuatro los para alguna de las ocultas.
+[[escribir.impostores]]
+nombre = "Falla con el texto vacío"
+codigo = '''
+fn ultima_palabra(texto: &str) -> &str {
+    let bytes = texto.as_bytes();
+    let mut i = bytes.len() - 1;
+    while i > 0 {
+        if bytes[i] == b' ' {
+            return &texto[i + 1..];
+        }
+        i -= 1;
+    }
+    texto
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Se para en el primer espacio, y no en el último"
+codigo = '''
+fn ultima_palabra(texto: &str) -> &str {
+    let bytes = texto.as_bytes();
+    for i in 0..bytes.len() {
+        if bytes[i] == b' ' {
+            return &texto[i + 1..];
+        }
+    }
+    texto
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Cuenta letras y corta por la mitad de una"
+codigo = '''
+fn ultima_palabra(texto: &str) -> &str {
+    let mut desde = 0;
+    let mut letras = 0;
+    for letra in texto.chars() {
+        letras += 1;
+        if letra == ' ' {
+            desde = letras;
+        }
+    }
+    &texto[desde..]
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Se come la primera letra"
+codigo = '''
+fn ultima_palabra(texto: &str) -> &str {
+    let bytes = texto.as_bytes();
+    let mut i = bytes.len();
+    while i > 0 {
+        if bytes[i - 1] == b' ' {
+            return &texto[i + 1..];
+        }
+        i -= 1;
+    }
+    texto
+}
+'''

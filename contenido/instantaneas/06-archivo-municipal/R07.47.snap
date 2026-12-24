@@ -1,0 +1,205 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R07.47. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R07.47-del-final-al-principio.toml
+---
+{
+  "reto": "R07.47",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "[acorazada]\n[botín]\n[]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta mirar=i",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "index out of bounds: the len is 17 but the index is 17",
+        "linea": 5,
+        "archivo": "src/main.rs"
+      }
+    },
+    {
+      "nombre": "aceptada recortar=i..texto.len()",
+      "compila": true,
+      "salida": "[acorazada]\n[botín]\n[]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada recortar=i..bytes.len()",
+      "compila": true,
+      "salida": "[acorazada]\n[botín]\n[]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta recortar=..i",
+      "compila": true,
+      "salida": "[cámara ]\n[botín]\n[]\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta recortar=i - 1..",
+      "compila": true,
+      "salida": "[ acorazada]\n[botín]\n[]\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta recortar=i",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the type `str` cannot be indexed by `usize`",
+          "linea": 6,
+          "columna": 27,
+          "texto": "error[E0277]: the type `str` cannot be indexed by `usize`\n --> src/main.rs:6:27\n  |\n6 |             return &texto[i];\n  |                           ^ string indices are ranges of `usize`\n  |\n  = help: the trait `SliceIndex<str>` is not implemented for `usize`\nhelp: `usize` implements trait `SliceIndex<T>`\n --> <biblioteca estándar de Rust>/core/src/slice/index.rs:179:0\n  |\n  = note: `SliceIndex<[T]>`\n --> <biblioteca estándar de Rust>/core/src/bstr/traits.rs:201:0\n  |\n  = note: `SliceIndex<ByteStr>`\n  = note: required for `str` to implement `Index<usize>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "string indices are ranges of `usize`",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `SliceIndex<str>` is not implemented for `usize`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "`usize` implements trait `SliceIndex<T>`"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`SliceIndex<ByteStr>`",
+              "linea": 201,
+              "archivo": "<biblioteca estándar de Rust>/core/src/bstr/traits.rs"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`SliceIndex<[T]>`",
+              "linea": 179,
+              "archivo": "<biblioteca estándar de Rust>/core/src/slice/index.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "required for `str` to implement `Index<usize>`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "aceptada entregar=&texto[..]",
+      "compila": true,
+      "salida": "[acorazada]\n[botín]\n[]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada entregar=&texto[i..]",
+      "compila": true,
+      "salida": "[acorazada]\n[botín]\n[]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada entregar=return texto;",
+      "compila": true,
+      "salida": "[acorazada]\n[botín]\n[]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta entregar=\"\"",
+      "compila": true,
+      "salida": "[acorazada]\n[]\n[]\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta entregar=bytes",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 10,
+          "columna": 5,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:10:5\n   |\n 1 | fn ultima_palabra(texto: &str) -> &str {\n   |                                   ---- expected `&str` because of return type\n...\n10 |     bytes\n   |     ^^^^^ expected `&str`, found `&[u8]`\n   |\n   = note: expected reference `&str`\n              found reference `&[u8]`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `&[u8]`",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `&str` because of return type",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected reference `&str`\n   found reference `&[u8]`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta entregar=texto;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 1,
+          "columna": 35,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:1:35\n   |\n 1 | fn ultima_palabra(texto: &str) -> &str {\n   |    --------------                 ^^^^ expected `&str`, found `()`\n   |    |\n   |    implicitly returns `()` as its body has no tail or `return` expression\n...\n10 |     texto;\n   |          - help: remove this semicolon to return this value",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `()`",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this semicolon to return this value"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

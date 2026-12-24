@@ -1,0 +1,195 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R06.47. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R06.47-primero-se-mira.toml
+---
+{
+  "reto": "R06.47",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Antes: cuerda\nTotal: 1\nDespués: cuerda, lupa\nTotal: 2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa let obra = &equipo;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 22,
+          "columna": 24,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:22:24\n   |\n22 |     anadir_herramienta(obra, \"lupa\");\n   |     ------------------ ^^^^ types differ in mutability\n   |     |\n   |     arguments to this function are incorrect\n   |\n   = note: expected mutable reference `&mut String`\n                      found reference `&String`\nnote: function defined here\n  --> src/main.rs:1:4\n   |\n 1 | fn anadir_herramienta(mochila: &mut String, nueva: &str) {\n   |    ^^^^^^^^^^^^^^^^^^ --------------------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "types differ in mutability",
+              "linea": 22
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 22
+            },
+            {
+              "clase": "Nota",
+              "original": "expected mutable reference `&mut String`\n           found reference `&String`"
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 17←18,18←17",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `equipo` in this scope",
+          "linea": 17,
+          "columna": 19,
+          "texto": "error[E0425]: cannot find value `equipo` in this scope\n  --> src/main.rs:17:19\n   |\n17 |     let visita = &equipo;\n   |                   ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 18←19,19←18",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `visita` in this scope",
+          "linea": 18,
+          "columna": 23,
+          "texto": "error[E0425]: cannot find value `visita` in this scope\n  --> src/main.rs:18:23\n   |\n18 |     println!(\"Antes: {visita}\");\n   |                       ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 19←20,20←19",
+      "compila": true,
+      "salida": "Total: 1\nAntes: cuerda\nDespués: cuerda, lupa\nTotal: 2\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 20←21,21←20",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `equipo` as mutable because it is also borrowed as immutable",
+          "linea": 20,
+          "columna": 16,
+          "texto": "error[E0502]: cannot borrow `equipo` as mutable because it is also borrowed as immutable\n  --> src/main.rs:20:16\n   |\n18 |     let visita = &equipo;\n   |                  ------- immutable borrow occurs here\n19 |     println!(\"Antes: {visita}\");\n20 |     let obra = &mut equipo;\n   |                ^^^^^^^^^^^ mutable borrow occurs here\n21 |     println!(\"Total: {}\", cuantas_herramientas(visita));\n   |                                                ------ immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 20
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 18
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 21
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 21←22,22←21",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `obra` in this scope",
+          "linea": 21,
+          "columna": 24,
+          "texto": "error[E0425]: cannot find value `obra` in this scope\n  --> src/main.rs:21:24\n   |\n21 |     anadir_herramienta(obra, \"lupa\");\n   |                        ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 21
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 22←23,23←22",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `equipo` as immutable because it is also borrowed as mutable",
+          "linea": 22,
+          "columna": 25,
+          "texto": "error[E0502]: cannot borrow `equipo` as immutable because it is also borrowed as mutable\n  --> src/main.rs:22:25\n   |\n21 |     let obra = &mut equipo;\n   |                ----------- mutable borrow occurs here\n22 |     println!(\"Después: {equipo}\");\n   |                         ^^^^^^ immutable borrow occurs here\n23 |     anadir_herramienta(obra, \"lupa\");\n   |                        ---- mutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "immutable borrow occurs here",
+              "linea": 22
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "mutable borrow occurs here",
+              "linea": 21
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "mutable borrow later used here",
+              "linea": 23
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 23←24,24←23",
+      "compila": true,
+      "salida": "Antes: cuerda\nTotal: 1\nTotal: 2\nDespués: cuerda, lupa\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+#:schema ../../../esquema/reto.schema.json
+# Solo en el escritorio, con el taller preparado. En la web, y sin el taller, la caja se abre con J06m. Es la caja de la primera
+# sala: no retira el pestillo.
+#
+# El segundo parámetro se llama `nueva`, y no `herramienta` como en el plan maestro, para que la firma quepa en un móvil.
+id = "J06"
+tipo = "escribir"
+titulo = "El pase de obra"
+nivel = "J"
+conceptos = ["C06.7", "C06.2", "C06.1"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "Escribe las dos funciones. `anadir_herramienta` pone `nueva` al final de la mochila y, si ya había algo, separa con una coma y un espacio. `cuantas_herramientas` dice cuántas hay. Para contar las comas sirve `mochila.matches(\", \").count()`:"
+libro = "4.2"
+explicacion = """
+La que cambia la mochila pide un pase de obra, `&mut String`. A la que solo mira le basta uno de visita, `&String`. Ninguna devuelve
+nada que no fuera suyo. Y entre dos herramientas hay una coma: hay una herramienta más que comas, menos en la mochila vacía.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hace cada función con la mochila: la cambia o la mira? ¿Y cuántas comas hay si solo lleva una herramienta?" },
+    { herramienta = "rayos_x", texto = "La prueba que falla dice qué esperaba. Empieza por la mochila vacía: es el caso distinto en las dos funciones." },
+    { herramienta = "chuleta", texto = "En palabras: si la mochila no está vacía, añade la coma y el espacio; después, `nueva`. Para contar: si está vacía, 0; si no, las comas y una más." },
+]
+
+[verificacion]
+resultado = "pruebas_pasan"
+
+[escribir]
+forma = "funciones"
+firmas = [
+    "fn anadir_herramienta(mochila: &mut String, nueva: &str)",
+    "fn cuantas_herramientas(mochila: &String) -> usize",
+]
+plantilla = '''
+fn anadir_herramienta(mochila: &mut String, nueva: &str) {
+    todo!()
+}
+
+fn cuantas_herramientas(mochila: &String) -> usize {
+    todo!()
+}
+'''
+solucion = '''
+fn anadir_herramienta(mochila: &mut String, nueva: &str) {
+    if !mochila.is_empty() {
+        mochila.push_str(", ");
+    }
+    mochila.push_str(nueva);
+}
+
+fn cuantas_herramientas(mochila: &String) -> usize {
+    if mochila.is_empty() {
+        0
+    } else {
+        mochila.matches(", ").count() + 1
+    }
+}
+'''
+montaje = "J06m"
+
+[[escribir.pruebas]]
+nombre = "Una mochila vacía no tiene herramientas"
+visible = true
+codigo = '''
+let mochila = String::new();
+comparar(cuantas_herramientas(&mochila), 0);
+'''
+
+[[escribir.pruebas]]
+nombre = "La primera herramienta va sin coma"
+visible = true
+codigo = '''
+let mut mochila = String::new();
+anadir_herramienta(&mut mochila, "cuerda");
+comparar(mochila.as_str(), "cuerda");
+comparar(cuantas_herramientas(&mochila), 1);
+'''
+
+[[escribir.pruebas]]
+nombre = "Dos herramientas, en orden y separadas"
+visible = false
+codigo = '''
+let mut mochila = String::new();
+anadir_herramienta(&mut mochila, "cuerda");
+anadir_herramienta(&mut mochila, "lupa");
+comparar(mochila.as_str(), "cuerda, lupa");
+comparar(cuantas_herramientas(&mochila), 2);
+'''
+
+[[escribir.pruebas]]
+nombre = "Una herramienta de dos palabras cuenta como una"
+visible = false
+codigo = '''
+let mut mochila = String::new();
+anadir_herramienta(&mut mochila, "cuerda");
+anadir_herramienta(&mut mochila, "llave inglesa");
+anadir_herramienta(&mut mochila, "lupa");
+comparar(cuantas_herramientas(&mochila), 3);
+'''
+
+[[escribir.pruebas]]
+nombre = "Una mochila que ya venía llena"
+visible = false
+codigo = '''
+let mut mochila = String::from("guantes, gancho");
+comparar(cuantas_herramientas(&mochila), 2);
+anadir_herramienta(&mut mochila, "lima");
+comparar(mochila.as_str(), "guantes, gancho, lima");
+comparar(cuantas_herramientas(&mochila), 3);
+'''
+
+# Los cinco pasan las pruebas que se ven y caen en alguna de las ocultas.
+[[escribir.impostores]]
+nombre = "Cuenta palabras en vez de herramientas"
+codigo = '''
+fn cuantas_herramientas(mochila: &String) -> usize {
+    mochila.split_whitespace().count()
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Solo sabe contar hasta una"
+codigo = '''
+fn cuantas_herramientas(mochila: &String) -> usize {
+    if mochila.is_empty() { 0 } else { 1 }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Se olvida de la coma"
+codigo = '''
+fn anadir_herramienta(mochila: &mut String, nueva: &str) {
+    mochila.push_str(nueva);
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Saca lo que había para meter la nueva"
+codigo = '''
+fn anadir_herramienta(mochila: &mut String, nueva: &str) {
+    mochila.clear();
+    mochila.push_str(nueva);
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Mete la nueva por delante"
+codigo = '''
+fn anadir_herramienta(mochila: &mut String, nueva: &str) {
+    if !mochila.is_empty() {
+        mochila.insert_str(0, ", ");
+    }
+    mochila.insert_str(0, nueva);
+}
+'''

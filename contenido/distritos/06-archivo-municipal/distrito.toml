@@ -67,3 +67,12 @@ ranuras = [
 ]
 
 # La primera sala: no retira el pestillo.
+[[cajas_de_sala]]
+sala = "p06a"
+montaje = "J06m"
+reto = "J06"
+retira_pestillo = false
+
+[caja_del_distrito]
+montaje = "J07m"
+reto = "J07"

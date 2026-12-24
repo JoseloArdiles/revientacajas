@@ -1,0 +1,303 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G07-tres-cintas a 320 de ancho, 534 de alto
+── Paso 1 · línea 13
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×76
+   b1             bandeja de main                            (8, 36) 304×56 halo
+── Paso 2 · línea 14
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
+   b1             bandeja de main                            (8, 36) 304×88
+   c5             casillero cinta Vivo                       (18, 62) 284×48 halo
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (8, 384) 284×64 halo
+   l4             llave de la 08                             (266, 72) 28×28 halo
+   k-l4           Llave: (280, 100) → (32, 384)
+── Paso 3 · línea 15
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
+   b7             bandeja de ultima_palabra                  (8, 36) 304×88 halo
+   c9             casillero texto Vivo                       (18, 62) 284×48 halo
+   b1             bandeja de main                            (8, 132) 304×88
+   c5             casillero cinta Vivo                       (18, 158) 284×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (8, 384) 284×64
+   v0-p6          ventanilla Visita                          (12, 404) 276×26
+   p6             pase Visita                                (266, 72) 28×28 halo
+   l4             llave de la 08                             (266, 168) 28×28
+   k-p6           Visita: (294, 86) → (150, 430)
+   k-l4           Llave: (280, 196) → (32, 384)
+── Paso 4 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
+   b7             bandeja de ultima_palabra                  (8, 36) 304×144
+   c9             casillero texto Vivo                       (18, 62) 284×48
+   c11            casillero bytes Vivo                       (18, 118) 284×48 halo
+   b1             bandeja de main                            (8, 188) 304×88
+   c5             casillero cinta Vivo                       (18, 214) 284×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (8, 384) 284×64
+   v0-p6          ventanilla Visita                          (12, 404) 276×26
+   v0-p10         ventanilla Visita                          (12, 404) 276×26
+   p6             pase Visita                                (266, 72) 28×28
+   p10            pase Visita                                (266, 128) 28×28
+   l4             llave de la 08                             (266, 224) 28×28
+   k-p6           Visita: (294, 86) → (150, 430)
+   k-p10          Visita: (294, 142) → (150, 430)
+   k-l4           Llave: (280, 252) → (32, 384)
+── Paso 5 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
+   b7             bandeja de ultima_palabra                  (8, 36) 304×200
+   c9             casillero texto Vivo                       (18, 62) 284×48
+   c11            casillero bytes Vivo                       (18, 118) 284×48 halo
+   c12            casillero i Vivo                           (18, 174) 284×48 halo
+   b1             bandeja de main                            (8, 244) 304×88
+   c5             casillero cinta Vivo                       (18, 270) 284×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (8, 384) 284×64
+   v0-p6          ventanilla Visita                          (12, 404) 276×26
+   v0-p10         ventanilla Visita                          (12, 404) 276×26
+   p6             pase Visita                                (266, 72) 28×28
+   p10            pase Visita                                (266, 128) 28×28
+   l4             llave de la 08                             (266, 280) 28×28
+   k-p6           Visita: (294, 86) → (150, 430)
+   k-p10          Visita: (294, 142) → (150, 430)
+   k-l4           Llave: (280, 308) → (32, 384)
+── Paso 6 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
+   b7             bandeja de ultima_palabra                  (8, 36) 304×200
+   c9             casillero texto Vivo                       (18, 62) 284×48
+   c11            casillero bytes Vivo                       (18, 118) 284×48
+   c12            casillero i Vivo                           (18, 174) 284×48 halo
+   b1             bandeja de main                            (8, 244) 304×88
+   c5             casillero cinta Vivo                       (18, 270) 284×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (8, 384) 284×64
+   v0-p6          ventanilla Visita                          (12, 404) 276×26
+   v0-p10         ventanilla Visita                          (12, 404) 276×26
+   p6             pase Visita                                (266, 72) 28×28
+   p10            pase Visita                                (266, 128) 28×28
+   l4             llave de la 08                             (266, 280) 28×28
+   k-p6           Visita: (294, 86) → (150, 430)
+   k-p10          Visita: (294, 142) → (150, 430)
+   k-l4           Llave: (280, 308) → (32, 384)
+── Paso 7 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
+   b7             bandeja de ultima_palabra                  (8, 36) 304×200
+   c9             casillero texto Vivo                       (18, 62) 284×48
+   c11            casillero bytes Vivo                       (18, 118) 284×48 halo
+   c12            casillero i Vivo                           (18, 174) 284×48 halo
+   b1             bandeja de main                            (8, 244) 304×88
+   c5             casillero cinta Vivo                       (18, 270) 284×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (8, 384) 284×64
+   v0-p6          ventanilla Visita                          (12, 404) 276×26
+   v0-p10         ventanilla Visita                          (12, 404) 276×26
+   p6             pase Visita                                (266, 72) 28×28
+   p10            pase Visita                                (266, 128) 28×28
+   l4             llave de la 08                             (266, 280) 28×28
+   k-p6           Visita: (294, 86) → (150, 430)
+   k-p10          Visita: (294, 142) → (150, 430)
+   k-l4           Llave: (280, 308) → (32, 384)
+── Paso 8 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
+   b7             bandeja de ultima_palabra                  (8, 36) 304×200
+   c9             casillero texto Vivo                       (18, 62) 284×48
+   c11            casillero bytes Vivo                       (18, 118) 284×48
+   c12            casillero i Vivo                           (18, 174) 284×48 halo
+   b1             bandeja de main                            (8, 244) 304×88
+   c5             casillero cinta Vivo                       (18, 270) 284×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (8, 384) 284×64
+   v0-p6          ventanilla Visita                          (12, 404) 276×26
+   v0-p10         ventanilla Visita                          (12, 404) 276×26
+   p6             pase Visita                                (266, 72) 28×28
+   p10            pase Visita                                (266, 128) 28×28
+   l4             llave de la 08                             (266, 280) 28×28
+   k-p6           Visita: (294, 86) → (150, 430)
+   k-p10          Visita: (294, 142) → (150, 430)
+   k-l4           Llave: (280, 308) → (32, 384)
+── Paso 9 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
+   b7             bandeja de ultima_palabra                  (8, 36) 304×200
+   c9             casillero texto Vivo                       (18, 62) 284×48
+   c11            casillero bytes Vivo                       (18, 118) 284×48 halo
+   c12            casillero i Vivo                           (18, 174) 284×48 halo
+   b1             bandeja de main                            (8, 244) 304×88
+   c5             casillero cinta Vivo                       (18, 270) 284×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (8, 384) 284×64
+   v0-p6          ventanilla Visita                          (12, 404) 276×26
+   v0-p10         ventanilla Visita                          (12, 404) 276×26
+   p6             pase Visita                                (266, 72) 28×28
+   p10            pase Visita                                (266, 128) 28×28
+   l4             llave de la 08                             (266, 280) 28×28
+   k-p6           Visita: (294, 86) → (150, 430)
+   k-p10          Visita: (294, 142) → (150, 430)
+   k-l4           Llave: (280, 308) → (32, 384)
+── Paso 10 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
+   b1             bandeja de main                            (8, 36) 304×88
+   c5             casillero cinta Vivo                       (18, 62) 284×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (8, 384) 284×64
+   v0-p13         ventanilla Visita                          (140, 404) 148×26
+   l4             llave de la 08                             (266, 72) 28×28
+   p13            pase Visita                                (232, 72) 28×28 halo
+   k-l4           Llave: (280, 100) → (32, 384)
+── Paso 11 · línea 15
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
+   b1             bandeja de main                            (8, 36) 304×88
+   c5             casillero cinta Vivo                       (18, 62) 284×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (8, 384) 284×64
+   l4             llave de la 08                             (266, 72) 28×28
+   k-l4           Llave: (280, 100) → (32, 384)
+── Paso 12 · línea 16
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
+   b15            bandeja de ultima_palabra                  (8, 36) 304×88 halo
+   c17            casillero texto Vivo                       (18, 62) 284×48 halo
+   b1             bandeja de main                            (8, 132) 304×88
+   c5             casillero cinta Vivo                       (18, 158) 284×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (8, 384) 284×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 464) 304×62
+   r14            rótulo «botín»                             (18, 492) 56×26 halo
+   l4             llave de la 08                             (266, 168) 28×28
+   k-r14-0        Rotulo: (294, 86) → (46, 492)
+   k-l4           Llave: (280, 196) → (32, 384)
+── Paso 13 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
+   b15            bandeja de ultima_palabra                  (8, 36) 304×144
+   c17            casillero texto Vivo                       (18, 62) 284×48
+   c18            casillero i Vivo                           (18, 118) 284×48 halo
+   b1             bandeja de main                            (8, 188) 304×88
+   c5             casillero cinta Vivo                       (18, 214) 284×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (8, 384) 284×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 464) 304×62
+   r14            rótulo «botín»                             (18, 492) 56×26
+   l4             llave de la 08                             (266, 224) 28×28
+   k-r14-0        Rotulo: (294, 86) → (46, 492)
+   k-l4           Llave: (280, 252) → (32, 384)
+── Paso 14 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
+   b15            bandeja de ultima_palabra                  (8, 36) 304×144
+   c17            casillero texto Vivo                       (18, 62) 284×48
+   c18            casillero i Vivo                           (18, 118) 284×48 halo
+   b1             bandeja de main                            (8, 188) 304×88
+   c5             casillero cinta Vivo                       (18, 214) 284×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (8, 384) 284×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 464) 304×62
+   r14            rótulo «botín»                             (18, 492) 56×26
+   l4             llave de la 08                             (266, 224) 28×28
+   k-r14-0        Rotulo: (294, 86) → (46, 492)
+   k-l4           Llave: (280, 252) → (32, 384)
+── Paso 15 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
+   b15            bandeja de ultima_palabra                  (8, 36) 304×144
+   c17            casillero texto Vivo                       (18, 62) 284×48
+   c18            casillero i Vivo                           (18, 118) 284×48 halo
+   b1             bandeja de main                            (8, 188) 304×88
+   c5             casillero cinta Vivo                       (18, 214) 284×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (8, 384) 284×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 464) 304×62
+   r14            rótulo «botín»                             (18, 492) 56×26
+   l4             llave de la 08                             (266, 224) 28×28
+   k-r14-0        Rotulo: (294, 86) → (46, 492)
+   k-l4           Llave: (280, 252) → (32, 384)
+── Paso 16 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
+   b1             bandeja de main                            (8, 36) 304×88
+   c5             casillero cinta Vivo                       (18, 62) 284×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (8, 384) 284×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 464) 304×62
+   r14            rótulo «botín»                             (18, 492) 56×26
+   l4             llave de la 08                             (266, 72) 28×28
+   k-l4           Llave: (280, 100) → (32, 384)
+── Paso 17 · línea 16
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
+   b1             bandeja de main                            (8, 36) 304×88
+   c5             casillero cinta Vivo                       (18, 62) 284×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (8, 384) 284×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 464) 304×62
+   r14            rótulo «botín»                             (18, 492) 56×26
+   l4             llave de la 08                             (266, 72) 28×28
+   k-l4           Llave: (280, 100) → (32, 384)
+── Paso 18 · línea 17
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
+   b20            bandeja de ultima_palabra                  (8, 36) 304×88 halo
+   c22            casillero texto Vivo                       (18, 62) 284×48 halo
+   b1             bandeja de main                            (8, 132) 304×88
+   c5             casillero cinta Vivo                       (18, 158) 284×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (8, 384) 284×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 464) 304×62
+   r14            rótulo «botín»                             (18, 492) 56×26
+   r19            rótulo «»                                  (82, 492) 40×26 halo
+   l4             llave de la 08                             (266, 168) 28×28
+   k-r19-0        Rotulo: (294, 86) → (102, 492)
+   k-l4           Llave: (280, 196) → (32, 384)
+── Paso 19 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
+   b20            bandeja de ultima_palabra                  (8, 36) 304×144
+   c22            casillero texto Vivo                       (18, 62) 284×48
+   c23            casillero i Vivo                           (18, 118) 284×48 halo
+   b1             bandeja de main                            (8, 188) 304×88
+   c5             casillero cinta Vivo                       (18, 214) 284×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (8, 384) 284×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 464) 304×62
+   r14            rótulo «botín»                             (18, 492) 56×26
+   r19            rótulo «»                                  (82, 492) 40×26
+   l4             llave de la 08                             (266, 224) 28×28
+   k-r19-0        Rotulo: (294, 86) → (102, 492)
+   k-l4           Llave: (280, 252) → (32, 384)
+── Paso 20 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
+   b20            bandeja de ultima_palabra                  (8, 36) 304×144
+   c22            casillero texto Vivo                       (18, 62) 284×48
+   c23            casillero i Vivo                           (18, 118) 284×48 halo
+   b1             bandeja de main                            (8, 188) 304×88
+   c5             casillero cinta Vivo                       (18, 214) 284×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (8, 384) 284×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 464) 304×62
+   r14            rótulo «botín»                             (18, 492) 56×26
+   r19            rótulo «»                                  (82, 492) 40×26
+   l4             llave de la 08                             (266, 224) 28×28
+   k-r19-0        Rotulo: (294, 86) → (102, 492)
+   k-l4           Llave: (280, 252) → (32, 384)
+── Paso 21 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
+   b1             bandeja de main                            (8, 36) 304×88
+   c5             casillero cinta Vivo                       (18, 62) 284×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (8, 384) 284×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 464) 304×62
+   r14            rótulo «botín»                             (18, 492) 56×26
+   r19            rótulo «»                                  (82, 492) 40×26
+   l4             llave de la 08                             (266, 72) 28×28
+   k-l4           Llave: (280, 100) → (32, 384)
+── Paso 22 · línea 17
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
+   b1             bandeja de main                            (8, 36) 304×88
+   c5             casillero cinta Vivo                       (18, 62) 284×48
+   t3             taquilla 08 «cámara acorazada» (16 casillas) (8, 384) 284×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 464) 304×62
+   r14            rótulo «botín»                             (18, 492) 56×26
+   r19            rótulo «»                                  (82, 492) 40×26
+   l4             llave de la 08                             (266, 72) 28×28
+   k-l4           Llave: (280, 100) → (32, 384)
+── Paso 23 · línea 18
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
+   zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
+   t3             taquilla 08 «» (16 casillas)               (8, 384) 284×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 464) 304×62
+   r14            rótulo «botín»                             (18, 492) 56×26
+   r19            rótulo «»                                  (82, 492) 40×26

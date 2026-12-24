@@ -1,0 +1,62 @@
+#:schema ../../../esquema/reto.schema.json
+# El montaje de J06: sus dos funciones, con el `main` que las llama. Ordenar va primero, porque los otros dos pasos ya enseñan el
+# programa montado. En `main` la mochila se llama `equipo`: con el mismo nombre en las dos partes, la traza no sabría de cuál se
+# pregunta.
+id = "J06m"
+tipo = "montaje"
+titulo = "El pase de obra"
+nivel = "J"
+conceptos = ["C06.7", "C06.4", "C06.2"]
+estado = "borrador"
+enunciado = "Una función mira la mochila y la otra la cambia. Ordena el programa para que los pases no coincidan, di quién tiene la llave en cada momento y arregla la copia del Palanca:"
+libro = "4.2"
+explicacion = """
+La función que **cambia** la mochila pide un pase de obra; la que solo **mira**, uno de visita. Has colocado los pases para que no se
+crucen, y la llave no ha salido de `main`. Muchas visitas o una sola obra: con esa regla se entra en cualquier ventanilla.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada paso trae sus pistas. La de la caja entera: ¿quién mira, quién cambia y hasta cuándo?" },
+    { herramienta = "rayos_x", texto = "Las firmas de las líneas 1 y 8 dicen qué pase pide cada función. En la 18 y en la 21 se dan.", lineas = [1, 8, 18, 21] },
+    { herramienta = "chuleta", texto = "Para cambiar algo ajeno, `&mut` en los dos sitios: `fn subir(n: &mut u32)` en la firma y `subir(&mut total)` al llamar." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Antes: cuerda
+Total: 1
+Después: cuerda, lupa
+Total: 2
+'''
+
+[montaje]
+de = "J06"
+programa = '''
+fn anadir_herramienta(mochila: &mut String, nueva: &str) {
+    if !mochila.is_empty() {
+        mochila.push_str(", ");
+    }
+    mochila.push_str(nueva);
+}
+
+fn cuantas_herramientas(mochila: &String) -> usize {
+    if mochila.is_empty() {
+        0
+    } else {
+        mochila.matches(", ").count() + 1
+    }
+}
+
+fn main() {
+    let mut equipo = String::from("cuerda");
+    let visita = &equipo;
+    println!("Antes: {visita}");
+    println!("Total: {}", cuantas_herramientas(visita));
+    let obra = &mut equipo;
+    anadir_herramienta(obra, "lupa");
+    println!("Después: {equipo}");
+    println!("Total: {}", cuantas_herramientas(&equipo));
+}
+'''
+pasos = ["R06.47", "R06.48", "R06.49"]
+invitacion = "Añade otra herramienta después de contar y di qué total saldría antes de ejecutarlo. Y en la versión de escritorio, escribe las dos funciones: el taller las prueba con mochilas de todas clases."

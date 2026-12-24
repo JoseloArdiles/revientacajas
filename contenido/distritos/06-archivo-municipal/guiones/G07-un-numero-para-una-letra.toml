@@ -1,0 +1,80 @@
+# Guion G07-un-numero-para-una-letra: la lámina de R07.49, con su mismo código. No compila, E0277: se pide una posición suelta de
+# un texto (C07.5). El motor no sabe de posiciones de un texto: lo declara el guion y lo confirma `rustc`.
+id = "G07-un-numero-para-una-letra"
+titulo = "Un número para una letra"
+escena = "memoria"
+codigo = '''
+fn ultima_palabra(texto: &str) -> &str {
+    let bytes = texto;
+    let mut i = bytes.len();
+    while i > 0 {
+        if bytes[i - 1] == b' ' {
+            return &texto[i..];
+        }
+        i -= 1;
+    }
+    texto
+}
+
+fn main() {
+    let cinta = String::from("cámara acorazada");
+    println!("[{}]", ultima_palabra(&cinta));
+    println!("[{}]", ultima_palabra("botín"));
+    println!("[{}]", ultima_palabra(""));
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0277", linea = 5 }] }
+lineas_sin_paso = [
+    { linea = 8, motivo = "El Escribano ya ha parado en la línea 5." },
+    { linea = 16, motivo = "El Escribano ya ha parado en la línea 5." },
+    { linea = 17, motivo = "El Escribano ya ha parado en la línea 5." },
+]
+
+[[paso]]
+linea = 13
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 14
+ops = [{ op = "declarar", variable = "cinta", tipo = "String", valor = { texto = "cámara acorazada" } }]
+narracion = "Una cinta de diecisiete bytes. Las letras son dieciséis, contando el espacio."
+
+[[paso]]
+linea = 15
+ops = [
+    { op = "entrar", funcion = "ultima_palabra", firma = 1, argumentos = [
+        { parametro = "texto", tipo = "&str", valor = { pase = { de = "cinta", tipo = "visita", tramo = [0, 17] } } },
+    ] },
+]
+narracion = "La función recibe un pase a la cinta entera."
+
+[[paso]]
+linea = 2
+ops = [{ op = "copiar", de = "texto", a = "bytes" }]
+narracion = "`bytes` es una fotocopia del pase. Tiene otro nombre, pero mira lo mismo: un texto."
+
+[[paso]]
+linea = 3
+ops = [{ op = "usar", variable = "bytes" }, { op = "declarar", variable = "i", tipo = "usize", mutable = true, valor = { entero = 17 } }]
+narracion = "`len` cuenta 17 bytes."
+
+[[paso]]
+linea = 4
+ops = [{ op = "usar", variable = "i" }]
+narracion = "17 es mayor que 0: primera vuelta."
+
+[[paso]]
+linea = 5
+ops = [{ op = "rechazar", codigo = "E0277", mensaje = "un texto no se abre con un solo número. Pida un tramo, o pida sus bytes.", variable = "bytes" }]
+narracion = "La posición 16, ¿es una letra o un byte? En un texto no está claro, y Rust no elige: artículo E0277. En una fila de bytes, cada posición es un byte y no hay duda."
+
+[[paso]]
+linea = 6
+ops = [{ op = "usar", variable = "texto" }]
+narracion = "Aquí ya no se llega. Pero mira los corchetes: `i..` es un tramo, y un tramo sí se le puede pedir a un texto."
+
+[[paso]]
+linea = 10
+ops = [{ op = "volver", valor = { copiar = "texto" } }]
+narracion = "Aquí tampoco se llega. Se entregaría el texto entero."
