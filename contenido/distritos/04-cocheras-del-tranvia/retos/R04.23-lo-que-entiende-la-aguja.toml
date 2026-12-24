@@ -1,0 +1,57 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.23"
+tipo = "elegir_tipo"
+titulo = "Lo que entiende la aguja"
+nivel = "N2"
+conceptos = ["C04.1", "C04.2"]
+estado = "borrador"
+enunciado = "El revisor quiere poner estas cuatro cosas detrás de un `if`, y solo dos sirven. ¿De qué tipo es cada una?"
+libro = "3.5"
+explicacion = """
+La [[condicion|condición]] de un `if` tiene que ser un `bool`. Una comparación siempre lo es: contesta `true` o `false`. Una
+cuenta da un número, y con un número la aguja no sabe qué hacer. Por eso `12 % 2` no sirve y `12 % 2 == 0`, sí.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Lee cada ejemplo en voz alta. ¿Se contesta con un número o con un sí o un no?" },
+    { herramienta = "rayos_x", texto = "Busca un signo de comparar: `>`, `<` o `==`. En dos de los ejemplos hay uno; en los otros, ninguno." },
+    { herramienta = "chuleta", texto = "`7 - 2` es un número, 5. `7 - 2 == 5` es un `bool`: vale `true`." },
+]
+
+[elegir_tipo]
+modo = "tabla"
+opciones = ["u32", "f64", "bool"]
+
+[[elegir_tipo.filas]]
+dato = "Cuántos viajeros van de pie"
+variable = "de_pie"
+valor = "12"
+mejor = "u32"
+feedback_general = "«¿Cuántos?» se contesta con un número: un `u32`. Que no sea 0 no lo convierte en un sí, y detrás de un `if` no compila."
+
+[[elegir_tipo.filas]]
+dato = "Si van más de diez"
+variable = "muchos"
+valor = "12 > 10"
+mejor = "bool"
+feedback_general = "Tiene dos números, pero lo que vale es la respuesta: ¿12 es mayor que 10? Es `true`, un `bool`, y un `if` lo entiende."
+
+[[elegir_tipo.filas]]
+dato = "Cuántos se quedan sin pareja"
+variable = "sueltos"
+valor = "12 % 2"
+mejor = "u32"
+feedback_general = "`%` hace una cuenta y da lo que sobra, que aquí es un 0. Es un `u32`: ni ese 0 es un no, ni un 1 sería un sí."
+
+[[elegir_tipo.filas]]
+dato = "Si todos tienen pareja"
+variable = "parejas"
+valor = "12 % 2 == 0"
+mejor = "bool"
+feedback_general = "Primero se hace la cuenta, y después `==` pregunta si da 0. Una pregunta vale `true` o `false`: es un `bool`."
+
+[porque]
+razones = [
+    { texto = "Un número también vale: el 0 es un no y los demás, un sí", malentendido = "un-numero-es-una-condicion" },
+    { texto = "Comparar da un sí o un no, y una cuenta da un número", correcta = true },
+    { texto = "`true` y `false` son el 1 y el 0, así que todo son números", malentendido = "true-es-un-uno" },
+]

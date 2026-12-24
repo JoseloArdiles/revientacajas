@@ -207,6 +207,12 @@ descripcion = "Cree que cuando un programa se acaba es que algo ha ido mal."
 cuaderno = "Un programa que llega al final de `main` ha terminado bien."
 
 [[malentendido]]
+id = "un-aviso-no-deja-compilar"
+concepto = "C00.9"
+descripcion = "Cree que un aviso impide compilar, igual que un error."
+cuaderno = "Un aviso es una nota al margen: el programa compila igual. Lo que no deja compilar es un error."
+
+[[malentendido]]
 id = "condicion-incluye-el-limite"
 concepto = "C04.5"
 descripcion = "Cree que `>=` deja de cumplirse al llegar al límite, igual que `>`."
@@ -741,6 +747,12 @@ descripcion = "Cree que Rust pone un 0 o un 1 si en una llamada falta un argumen
 cuaderno = "Rust no rellena huecos: hay que dar un argumento por cada parámetro."
 
 [[malentendido]]
+id = "la-funcion-ve-lo-de-fuera"
+concepto = "C03.2"
+descripcion = "Cree que una función puede usar las variables de quien la llama."
+cuaderno = "Una función solo ve sus parámetros y lo que crea ella. Lo demás está en otra bandeja."
+
+[[malentendido]]
 id = "los-argumentos-van-por-nombre"
 concepto = "C03.2"
 descripcion = "Cree que cada argumento va al parámetro que se llama igual."
@@ -987,6 +999,78 @@ descripcion = "Cree que `continue` sigue con la línea de debajo."
 cuaderno = "`continue` no sigue hacia abajo: lo que queda de esa vuelta no se hace."
 
 [[malentendido]]
+id = "menor-que-incluye-el-igual"
+concepto = "C04.2"
+descripcion = "Cree que `<` y `>` también se cumplen con dos números iguales."
+cuaderno = "`12 < 12` y `12 > 12` son `false`: son iguales. Para que el 12 entre, `<=` o `>=`."
+
+[[malentendido]]
+id = "las-comparaciones-se-encadenan"
+concepto = "C04.2"
+descripcion = "Cree que se puede escribir `3 <= n <= 6`, como en matemáticas."
+cuaderno = "Se compara de dos en dos: `n >= 3 && n <= 6`."
+
+[[malentendido]]
+id = "la-exclamacion-no-cambia-nada"
+concepto = "C04.2"
+descripcion = "Cree que el `!` delante de un `bool` no le cambia el valor."
+cuaderno = "`!` le da la vuelta a un `bool`: donde había `true` queda `false`, y al revés."
+
+[[malentendido]]
+id = "basta-con-el-caso-de-hoy"
+concepto = "C04.1"
+descripcion = "Cree que una condición está bien si acierta con el valor que hay ahora."
+cuaderno = "Una condición tiene que acertar con cualquier valor, no solo con el de hoy."
+
+[[malentendido]]
+id = "lo-de-detras-es-el-else"
+concepto = "C04.1"
+descripcion = "Cree que lo que va detrás de un `if` solo se hace si la condición da `false`."
+cuaderno = "Lo que va detrás de la llave de un `if` se hace siempre. Para el «si no» está el `else`."
+
+[[malentendido]]
+id = "la-rama-guarda-el-valor"
+concepto = "C04.3"
+descripcion = "Cree que cada rama tiene que guardar el valor en la variable, con su `=`."
+cuaderno = "La rama solo deja el valor en su última línea, sin `;`. Quien lo guarda es el `let` del principio."
+
+[[malentendido]]
+id = "un-if-sin-else-da-cero"
+concepto = "C04.3"
+descripcion = "Cree que un `if` sin `else` da 0 o un texto vacío cuando no se cumple."
+cuaderno = "Sin `else`, un `if` que no se cumple da `()`: ni un 0 ni un texto. Por eso no compila si se guarda."
+
+[[malentendido]]
+id = "el-loop-entrega-solo"
+concepto = "C04.4"
+descripcion = "Cree que un `loop` entrega por su cuenta la variable que ha ido cambiando."
+cuaderno = "Un `loop` entrega lo que ponga detrás de `break`. Si no pone nada, no entrega nada."
+
+[[malentendido]]
+id = "el-loop-junta-las-vueltas"
+concepto = "C04.4"
+descripcion = "Cree que un `loop` va juntando lo de cada vuelta y lo entrega todo al frenar."
+cuaderno = "`break` entrega un solo valor, una sola vez. Para juntar lo de cada vuelta hace falta una variable."
+
+[[malentendido]]
+id = "return-sale-del-bucle"
+concepto = "C04.4"
+descripcion = "Cree que `return` sale del bucle, como `break`."
+cuaderno = "`break` sale del bucle; `return`, de la función entera."
+
+[[malentendido]]
+id = "la-condicion-dice-cuando-parar"
+concepto = "C04.5"
+descripcion = "Cree que la condición de un `while` dice cuándo parar, y no cuándo seguir."
+cuaderno = "`while` se lee «mientras»: se dan vueltas si la condición da `true`, y se para cuando da `false`."
+
+[[malentendido]]
+id = "la-variable-del-for-se-crea-antes"
+concepto = "C04.6"
+descripcion = "Cree que la variable de un `for` hay que crearla antes con `let`."
+cuaderno = "El `for` crea su variable y le da un valor nuevo en cada vuelta."
+
+[[malentendido]]
 id = "la-suma-esta-mal"
 concepto = "C04.7"
 descripcion = "Cree que el fallo de un total está siempre en la línea que suma."
@@ -1011,10 +1095,124 @@ descripcion = "Cree que `for i in 5` da cinco vueltas."
 cuaderno = "Un `for` no recorre un número suelto: necesita un rango, como `1..=5`, o una fila de cosas."
 
 [[malentendido]]
+id = "rev-sin-parentesis"
+concepto = "C04.6"
+descripcion = "Cree que en `1..=5.rev()` se le da la vuelta al rango entero."
+cuaderno = "`.rev()` se queda con lo que tiene pegado. El rango va entre paréntesis: `(1..=5).rev()`."
+
+[[malentendido]]
+id = "rev-cambia-el-que-falta"
+concepto = "C04.6"
+descripcion = "Cree que `(4..7).rev()` deja fuera el 4 en vez del 7."
+cuaderno = "`.rev()` da los mismos números en el orden contrario: en `(4..7).rev()` sigue faltando el 7."
+
+[[malentendido]]
+id = "la-condicion-va-entre-parentesis"
+concepto = "C04.1"
+descripcion = "Cree que la condición de un `if` necesita paréntesis, como en otros lenguajes."
+cuaderno = "La condición va sin paréntesis: `if via == 1 {`. Lo que nunca puede faltar son las llaves."
+
+[[malentendido]]
+id = "la-frase-elige-el-signo"
+concepto = "C04.2"
+descripcion = "Cree que la «y» de una frase es siempre `&&` y la «o», siempre `||`."
+cuaderno = "Al hablar, «y» y «o» se mezclan. Para elegir el signo: si se tienen que cumplir las dos, `&&`; si basta con una, `||`."
+
+[[malentendido]]
+id = "el-no-llega-a-toda-la-pregunta"
+concepto = "C04.2"
+descripcion = "Cree que en `!via == 1` el `!` le da la vuelta a la pregunta entera."
+cuaderno = "`!` se queda con lo que tiene pegado. Para negar una pregunta entera, `!(via == 1)` o, mejor, `via != 1`."
+
+[[malentendido]]
+id = "el-orden-de-la-comparacion"
+concepto = "C04.2"
+descripcion = "Cree que `37 < n` pregunta algo distinto de `n > 37`."
+cuaderno = "`37 < n` y `n > 37` son la misma pregunta: cambian de lado los números y también el signo."
+
+[[malentendido]]
+id = "la-etiqueta-no-cambia-el-break"
+concepto = "C04.9"
+descripcion = "Cree que un `break` con etiqueta frena solo el bucle de dentro, como uno a secas."
+cuaderno = "`break 'vias` acaba el bucle que se llama así, y con él, los que tenga dentro."
+
+[[malentendido]]
+id = "la-etiqueta-es-un-destino"
+concepto = "C04.9"
+descripcion = "Cree que `break 'vias` salta a la línea de la etiqueta y empieza otra vez desde ahí."
+cuaderno = "La etiqueta dice qué bucle se acaba, no adónde se va: el programa sigue por debajo de ese bucle."
+
+[[malentendido]]
+id = "break-frena-todos-los-bucles"
+concepto = "C04.9"
+descripcion = "Cree que un `break` a secas sale de todos los bucles a la vez."
+cuaderno = "Un `break` a secas solo frena el bucle más cercano. El de fuera pasa a su vuelta siguiente."
+
+[[malentendido]]
+id = "la-etiqueta-se-crea-sola"
+concepto = "C04.9"
+descripcion = "Cree que basta con escribir la etiqueta detrás del `break`."
+cuaderno = "Primero se le pone nombre al bucle, `'vias: for ...`, y después se usa, `break 'vias`."
+
+[[malentendido]]
+id = "la-comilla-de-la-etiqueta"
+concepto = "C04.9"
+descripcion = "Cree que la etiqueta va sin comilla, como una variable, o con una a cada lado, como un `char`."
+cuaderno = "Una etiqueta lleva una sola comilla, delante: `'vias`."
+
+[[malentendido]]
+id = "los-dos-puntos-de-la-etiqueta"
+concepto = "C04.9"
+descripcion = "Cree que la etiqueta se escribe igual al ponerla y al usarla."
+cuaderno = "Los dos puntos van donde se pone el nombre, `'vias: for ...`. Detrás del `break`, no: `break 'vias`."
+
+[[malentendido]]
+id = "el-for-necesita-un-rango"
+concepto = "C04.7"
+descripcion = "Cree que un `for` solo puede recorrer un rango de posiciones."
+cuaderno = "Un `for` también recorre un array: `for n in viajeros` va pieza por pieza, sin posiciones."
+
+[[malentendido]]
+id = "parse-entrega-el-numero"
+concepto = "C04.10"
+descripcion = "Cree que `parse` entrega directamente el número."
+cuaderno = "El texto podía no ser un número, y lo que da `parse` todavía hay que abrirlo. `expect` saca el número o, si no lo hay, para el programa."
+
+[[malentendido]]
+id = "as-saca-numeros-de-textos"
+concepto = "C04.10"
+descripcion = "Cree que `as` convierte un texto en número."
+cuaderno = "`as` cambia un número por otro. Para sacar un número de un texto está `parse`."
+
+[[malentendido]]
+id = "el-mensaje-es-lo-que-falla"
+concepto = "C04.10"
+descripcion = "Cree que hay que cambiar el mensaje cuando sale el que no toca."
+cuaderno = "Si sale un mensaje en vez de otro, mira antes la pregunta que elige entre los dos."
+
+[[malentendido]]
 id = "posiciones-desde-uno"
 concepto = "C02.8"
 descripcion = "Cree que la primera posición de un array es la 1."
 cuaderno = "Las posiciones empiezan en 0: la última es la longitud menos uno."
+
+[[malentendido]]
+id = "todo-va-a-la-consigna"
+concepto = "C05.1"
+descripcion = "Cree que todas las variables se guardan en el montículo."
+cuaderno = "Las variables están en la bandeja, en el mostrador. A la consigna van las letras de un `String` y lo que puede crecer."
+
+[[malentendido]]
+id = "a-la-consigna-lo-grande"
+concepto = "C05.1"
+descripcion = "Cree que al montículo va lo que ocupa mucho y a la pila, lo que ocupa poco."
+cuaderno = "No decide el tamaño: a la consigna va lo que puede crecer. Un número enorme sigue en la bandeja."
+
+[[malentendido]]
+id = "sin-mut-no-hay-taquilla"
+concepto = "C05.1"
+descripcion = "Cree que un `String` sin `mut` se queda en la pila, porque no va a cambiar."
+cuaderno = "Un `String` guarda siempre sus letras en una taquilla, lleve `mut` o no."
 
 [[malentendido]]
 id = "string-y-str-iguales"
@@ -1033,6 +1231,24 @@ id = "push-str-no-cambia"
 concepto = "C05.2"
 descripcion = "Cree que `push_str` crea otro `String` y deja el original como estaba."
 cuaderno = "`push_str` añade letras a la misma taquilla: por eso pide `mut`."
+
+[[malentendido]]
+id = "push-str-sustituye"
+concepto = "C05.2"
+descripcion = "Cree que `push_str` cambia el texto que había por el nuevo."
+cuaderno = "`push_str` añade al final. Lo que ya había se queda delante."
+
+[[malentendido]]
+id = "el-literal-tiene-llave"
+concepto = "C05.2"
+descripcion = "Cree que un literal también entrega una llave cuando de él sale un `String`."
+cuaderno = "Un literal no tiene taquilla ni llave: `String::from` copia sus letras y él se queda como estaba."
+
+[[malentendido]]
+id = "el-dueno-es-quien-lo-creo"
+concepto = "C05.3"
+descripcion = "Cree que el dueño de un valor es siempre la variable que lo creó."
+cuaderno = "El dueño es quien tiene la llave ahora, no quien encargó la taquilla."
 
 [[malentendido]]
 id = "mover-borra-datos"
@@ -1065,6 +1281,12 @@ descripcion = "Cree que hace falta `mut` para mover un valor o para usarlo despu
 cuaderno = "`mut` sirve para cambiar un valor. Para entregar la llave no hace falta."
 
 [[malentendido]]
+id = "un-string-no-se-asigna"
+concepto = "C05.4"
+descripcion = "Cree que un `String` no se puede dar a otra variable."
+cuaderno = "Un `String` sí se puede dar a otra variable. Lo que no se puede es seguir usando la de antes."
+
+[[malentendido]]
 id = "basta-con-la-firma"
 concepto = "C05.5"
 descripcion = "Cree que basta con cambiar la firma, sin tocar el cuerpo ni las llamadas."
@@ -1077,10 +1299,34 @@ descripcion = "Cree que `println!` se queda con el valor que imprime."
 cuaderno = "`println!` solo mira: después de imprimir, la llave sigue en su sitio."
 
 [[malentendido]]
+id = "la-funcion-recibe-una-copia"
+concepto = "C05.5"
+descripcion = "Cree que un `String` entra copiado en una función, como un número."
+cuaderno = "Un número entra fotocopiado. Un `String` entra con su llave: la función se la queda."
+
+[[malentendido]]
 id = "copy-es-un-metodo"
 concepto = "C05.6"
 descripcion = "Cree que un `String` se copia llamando a un método `.copy()`."
 cuaderno = "`Copy` no se llama: los tipos sencillos se copian solos. Un `String` se copia con `.clone()`."
+
+[[malentendido]]
+id = "los-numeros-se-mueven"
+concepto = "C05.6"
+descripcion = "Cree que un número también se mueve al asignarlo, y que la primera variable deja de valer."
+cuaderno = "Los números no entregan nada: se fotocopian, y las dos variables siguen valiendo."
+
+[[malentendido]]
+id = "todo-se-clona"
+concepto = "C05.6"
+descripcion = "Cree que para copiar un número hace falta `.clone()`."
+cuaderno = "Los tipos `Copy`, como los números, se copian solos. `.clone()` es para lo que tiene llave."
+
+[[malentendido]]
+id = "se-copia-lo-pequeno"
+concepto = "C05.6"
+descripcion = "Cree que se copia solo lo que ocupa poco y que lo grande se mueve."
+cuaderno = "No depende del tamaño: se fotocopia lo que no tiene ninguna llave, como los números, los `bool` y los `char`."
 
 [[malentendido]]
 id = "clonar-comparte"
@@ -1093,6 +1339,12 @@ id = "clonar-mueve"
 concepto = "C05.7"
 descripcion = "Cree que `.clone()` se lleva la llave del original."
 cuaderno = "`.clone()` deja la llave donde estaba y encarga otra taquilla con la suya."
+
+[[malentendido]]
+id = "clonar-sin-llave"
+concepto = "C05.7"
+descripcion = "Cree que con `.clone()` se puede copiar un valor que ya se entregó."
+cuaderno = "Para encargar una gemela hay que tener la llave: se clona antes de entregarla, no después."
 
 [[malentendido]]
 id = "doble-liberacion"
@@ -1111,3 +1363,15 @@ id = "orden-de-liberacion-inventado"
 concepto = "C05.8"
 descripcion = "Cree que las variables se liberan por orden alfabético o al azar."
 cuaderno = "Al cerrar la `}`, las taquillas se vacían en orden inverso: primero la última."
+
+[[malentendido]]
+id = "la-llave-vuelve-sola"
+concepto = "C05.9"
+descripcion = "Cree que la llave vuelve sola a la variable que la entregó cuando acaba la función."
+cuaderno = "La llave no vuelve sola: la función tiene que devolverla, y alguien tiene que guardarla."
+
+[[malentendido]]
+id = "la-llave-o-el-resultado"
+concepto = "C05.9"
+descripcion = "Cree que una función tiene que elegir entre devolver la llave y devolver su resultado."
+cuaderno = "Una función entrega una sola cosa, pero puede ser una tupla: la llave y el resultado vuelven juntos."

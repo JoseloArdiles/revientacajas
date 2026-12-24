@@ -1,0 +1,61 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.17. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.17-la-linea-tiene-cinco-paradas.toml
+---
+{
+  "reto": "R04.17",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Parada 1\nParada 2\nParada 3\nParada 4\nParada 5\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta paradas=1..5",
+      "compila": true,
+      "salida": "Parada 1\nParada 2\nParada 3\nParada 4\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta paradas=0..5",
+      "compila": true,
+      "salida": "Parada 0\nParada 1\nParada 2\nParada 3\nParada 4\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas paradas=1..5",
+      "compila": true,
+      "salida": "Parada 1\nParada 2\nParada 3\nParada 4\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas paradas=0..5",
+      "compila": true,
+      "salida": "Parada 0\nParada 1\nParada 2\nParada 3\nParada 4\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas paradas=1..=5",
+      "compila": true,
+      "salida": "Parada 1\nParada 2\nParada 3\nParada 4\nParada 5\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

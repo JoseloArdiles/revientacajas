@@ -1,0 +1,51 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.35"
+tipo = "senalar"
+titulo = "Un tranvía en el patio"
+nivel = "N3"
+conceptos = ["C04.9", "C04.2"]
+estado = "borrador"
+enunciado = "Se busca un tranvía por las vías del patio, puesto por puesto. Cuando aparece, se frena con una etiqueta. ¿Por dónde sigue el programa?"
+codigo = '''
+fn main() {
+    'patio: for via in 1..=3 {
+        for puesto in 1..=4 {
+            if via == 2 && puesto == 3 {
+                println!("Aquí está");
+                break 'patio;
+            }
+        }
+        println!("Vía {via}: nada");
+    }
+    println!("Luces apagadas");
+}
+'''
+libro = "3.5"
+explicacion = """
+`'patio` es el nombre del [[bucle]] de fuera. `break 'patio` lo acaba, y con él el de dentro, así que se sigue por lo primero que hay
+debajo de los dos: la línea 11. La 9 es del bucle de fuera, que ya ha acabado: por eso no sale `Vía 2: nada`, y a la vía 3 no se llega.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Después de un `break`, se sigue por debajo del bucle que se acaba. ¿Cuál es aquí?" },
+    { herramienta = "rayos_x", texto = "Busca la llave que cierra cada bucle: una está en la línea 8 y la otra, en la 10. ¿Cuál es la del que se llama `'patio`?", lineas = [2, 8, 10] },
+    { herramienta = "chuleta", texto = "Con un `break` a secas, solo se saldría del bucle de dentro y la vía 2 seguiría su vuelta." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Vía 1: nada
+Aquí está
+Luces apagadas
+'''
+
+[senalar]
+pregunta = "Toca la línea que se ejecuta justo después de `break 'patio;`."
+lineas = [11]
+
+[porque]
+razones = [
+    { texto = "Acaba el bucle en el que está escrito, el de dentro", malentendido = "la-etiqueta-no-cambia-el-break" },
+    { texto = "Vuelve a la línea de la etiqueta y empieza otra vez", malentendido = "la-etiqueta-es-un-destino" },
+    { texto = "Acaba el bucle de la etiqueta y sigue por debajo", correcta = true },
+]

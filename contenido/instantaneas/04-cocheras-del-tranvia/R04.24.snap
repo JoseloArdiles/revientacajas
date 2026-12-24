@@ -1,0 +1,196 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.24. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.24-un-vagon-o-dos.toml
+---
+{
+  "reto": "R04.24",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0317",
+          "mensaje": "`if` may be missing an `else` clause",
+          "linea": 3,
+          "columna": 19,
+          "texto": "error[E0317]: `if` may be missing an `else` clause\n --> src/main.rs:3:19\n  |\n3 |       let vagones = if viajeros > 30 {\n  |  ___________________^\n4 | |         2\n  | |         - found here\n5 | |     };\n  | |_____^ expected integer, found `()`\n  |\n  = note: `if` expressions without `else` evaluate to `()`\n  = help: consider adding an `else` block that evaluates to the expected type",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected integer, found `()`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "found here",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "`if` expressions without `else` evaluate to `()`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider adding an `else` block that evaluates to the expected type"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo cierre=} else { 1 };",
+      "compila": true,
+      "salida": "Vagones: 1\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto cierre=} else { vagones = 1 };",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `vagones` in this scope",
+          "linea": 5,
+          "columna": 14,
+          "texto": "error[E0425]: cannot find value `vagones` in this scope\n --> src/main.rs:5:14\n  |\n5 |     } else { vagones = 1 };\n  |              ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto cierre=} else { 1; };",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "`if` and `else` have incompatible types",
+          "linea": 5,
+          "columna": 14,
+          "texto": "error[E0308]: `if` and `else` have incompatible types\n --> src/main.rs:5:14\n  |\n3 |       let vagones = if viajeros > 30 {\n  |  ___________________-\n4 | |         2\n  | |         - expected because of this\n5 | |     } else { 1; };\n  | |______________^-_- `if` and `else` have incompatible types\n  |                ||\n  |                |help: consider removing this semicolon\n  |                expected integer, found `()`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected integer, found `()`",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`if` and `else` have incompatible types",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected because of this",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider removing this semicolon"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto cierre=} else 1;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `{`, found `1`",
+          "linea": 5,
+          "columna": 12,
+          "texto": "error: expected `{`, found `1`\n --> src/main.rs:5:12\n  |\n5 |     } else 1;\n  |            ^ expected `{`\n  |\nhelp: you might have meant to write this as part of a block\n  |\n5 |     } else { 1 };\n  |            +   +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `{`",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to write this as part of a block"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto cierre=} else { };",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "`if` and `else` have incompatible types",
+          "linea": 5,
+          "columna": 12,
+          "texto": "error[E0308]: `if` and `else` have incompatible types\n --> src/main.rs:5:12\n  |\n3 |     let vagones = if viajeros > 30 {\n  |                   ---------------- `if` and `else` have incompatible types\n4 |         2\n  |         - expected because of this\n5 |     } else { };\n  |            ^^^ expected integer, found `()`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected integer, found `()`",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`if` and `else` have incompatible types",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected because of this",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto cierre=} else { \"1\" };",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "`if` and `else` have incompatible types",
+          "linea": 5,
+          "columna": 14,
+          "texto": "error[E0308]: `if` and `else` have incompatible types\n --> src/main.rs:5:14\n  |\n3 |       let vagones = if viajeros > 30 {\n  |  ___________________-\n4 | |         2\n  | |         - expected because of this\n5 | |     } else { \"1\" };\n  | |______________^^^_- `if` and `else` have incompatible types\n  |                |\n  |                expected integer, found `&str`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected integer, found `&str`",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`if` and `else` have incompatible types",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected because of this",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.23. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.23-lo-que-entiende-la-aguja.toml
+---
+{
+  "reto": "R04.23",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "fila de_pie tipo u32",
+      "compila": true
+    },
+    {
+      "nombre": "fila de_pie tipo f64",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 23,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:23\n  |\n2 |     let de_pie: f64 = 12;\n  |                 ---   ^^ expected `f64`, found integer\n  |                 |\n  |                 expected due to this\n  |\nhelp: use a float literal\n  |\n2 |     let de_pie: f64 = 12.0;\n  |                         ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `f64`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use a float literal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila de_pie tipo bool",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 24,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:24\n  |\n2 |     let de_pie: bool = 12;\n  |                 ----   ^^ expected `bool`, found integer\n  |                 |\n  |                 expected due to this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `bool`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila muchos tipo u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 23,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:23\n  |\n2 |     let muchos: u32 = 12 > 10;\n  |                 ---   ^^^^^^^ expected `u32`, found `bool`\n  |                 |\n  |                 expected due to this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `bool`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila muchos tipo f64",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 23,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:23\n  |\n2 |     let muchos: f64 = 12 > 10;\n  |                 ---   ^^^^^^^ expected `f64`, found `bool`\n  |                 |\n  |                 expected due to this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `f64`, found `bool`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila muchos tipo bool",
+      "compila": true
+    },
+    {
+      "nombre": "fila sueltos tipo u32",
+      "compila": true
+    },
+    {
+      "nombre": "fila sueltos tipo f64",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 24,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:24\n  |\n2 |     let sueltos: f64 = 12 % 2;\n  |                  ---   ^^^^^^ expected `f64`, found integer\n  |                  |\n  |                  expected due to this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `f64`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila sueltos tipo bool",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:25\n  |\n2 |     let sueltos: bool = 12 % 2;\n  |                  ----   ^^^^^^ expected `bool`, found integer\n  |                  |\n  |                  expected due to this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `bool`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila parejas tipo u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 24,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:24\n  |\n2 |     let parejas: u32 = 12 % 2 == 0;\n  |                  ---   ^^^^^^^^^^^ expected `u32`, found `bool`\n  |                  |\n  |                  expected due to this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `bool`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila parejas tipo f64",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 24,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:24\n  |\n2 |     let parejas: f64 = 12 % 2 == 0;\n  |                  ---   ^^^^^^^^^^^ expected `f64`, found `bool`\n  |                  |\n  |                  expected due to this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `f64`, found `bool`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fila parejas tipo bool",
+      "compila": true
+    }
+  ]
+}

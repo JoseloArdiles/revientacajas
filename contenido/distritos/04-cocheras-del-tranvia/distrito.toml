@@ -1,9 +1,14 @@
 #:schema ../../esquema/distrito.schema.json
-# Parada 4 de la Línea 1 (canon c.1): `if` y los bucles. Tiene su plan, las cinco preguntas que hace (R04.1 y de R04.8
-# a R04.11) y los retos que fija el temario (de R04.1 a R04.6); faltan las cajas, las escenas y la caja del distrito.
-# Hasta entonces, en el plano sale «Sin servicio todavía».
+# Parada 4 de la Línea 1 (canon c.1): `if` y los bucles. Una hucha de cuatro ruedas, dos cajas fuertes de cinco y la caja
+# del distrito.
 #
-# R04.7 está reservado para el temario: «Salir de dos bucles a la vez» (C04.9).
+# Catorce ranuras de tres variantes para diez llaves. C04.3, C04.4, C04.5, C04.8, C04.9 y C04.10 salen una vez; las demás
+# tienen dos ranuras, la segunda de más nivel. Salir de dos bucles a la vez cierra la primera caja fuerte en N3, y
+# la segunda termina recorriendo una lista y con el juego de adivinar, por piezas.
+#
+# Se escribe un programa con red en dos variantes de `circular` (R04.37 y R04.39), antes de la caja del distrito.
+#
+# R04.10 solo lo pregunta el plan. R04.47, R04.48 y R04.49 son pasos de la caja del distrito.
 id = "04-cocheras-del-tranvia"
 parada = 4
 nombre = "Cocheras del Tranvía"
@@ -17,6 +22,44 @@ plan = "plan.md"
 desbloqueo = { tras = ["03-calle-de-los-oficios"] }
 pestillo = "La palanca de freno"
 insignia = "la_palanca_de_freno"
+
+[[cajas]]
+id = "cobrador"
+nombre = "La hucha del cobrador"
+aspecto = "hucha"
+clase = "obligatoria"
+ranuras = [
+    { concepto = "C04.1", nivel = "N1", variantes = ["R04.8", "R04.12", "R04.13"] },
+    { concepto = "C04.2", nivel = "N1", variantes = ["R04.9", "R04.14", "R04.15"] },
+    { concepto = "C04.6", nivel = "N1", variantes = ["R04.1", "R04.16", "R04.17"] },
+    { concepto = "C04.4", nivel = "N2", variantes = ["R04.3", "R04.18", "R04.19"] },
+]
+
+[[cajas]]
+id = "guardagujas"
+nombre = "La caja del guardagujas"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+ranuras = [
+    { concepto = "C04.7", nivel = "N1", variantes = ["R04.11", "R04.20", "R04.21"] },
+    { concepto = "C04.1", nivel = "N2", variantes = ["R04.2", "R04.22", "R04.23"] },
+    { concepto = "C04.3", nivel = "N2", variantes = ["R04.4", "R04.24", "R04.25"] },
+    { concepto = "C04.8", nivel = "N2", variantes = ["R04.5", "R04.28", "R04.29"] },
+    { concepto = "C04.9", nivel = "N3", variantes = ["R04.7", "R04.35", "R04.36"] },
+]
+
+[[cajas]]
+id = "circular"
+nombre = "La caja de la vía circular"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+ranuras = [
+    { concepto = "C04.5", nivel = "N2", variantes = ["R04.51", "R04.26", "R04.27"] },
+    { concepto = "C04.6", nivel = "N2", variantes = ["R04.6", "R04.30", "R04.31"] },
+    { concepto = "C04.2", nivel = "N2", variantes = ["R04.32", "R04.33", "R04.34"] },
+    { concepto = "C04.7", nivel = "N3", variantes = ["R04.52", "R04.37", "R04.38"] },
+    { concepto = "C04.10", nivel = "N3", variantes = ["R04.39", "R04.40", "R04.41"] },
+]
 
 [caja_del_distrito]
 montaje = "J04m"

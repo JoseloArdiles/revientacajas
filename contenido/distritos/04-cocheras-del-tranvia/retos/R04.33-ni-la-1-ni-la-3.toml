@@ -1,0 +1,109 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.33"
+tipo = "hueco"
+titulo = "Ni la 1 ni la 3"
+nivel = "N2"
+conceptos = ["C04.2", "C04.1"]
+estado = "borrador"
+enunciado = "De las cuatro vías, la 1 y la 3 están en obras. Una vía está libre si no es ni la 1 ni la 3. Escribe esa condición:"
+codigo = '''
+fn main() {
+    for via in 1..=4 {
+        if @@libre@@ {
+            println!("{via}: libre");
+        } else {
+            println!("{via}: en obras");
+        }
+    }
+}
+'''
+libro = "3.5"
+explicacion = """
+«Ni la 1 ni la 3» son dos noes, y se tienen que cumplir los dos: `via != 1 && via != 3`. Con `||` bastaría con uno, y eso le pasa
+a cualquier vía: la 1 no es la 3, y la 3 no es la 1. También se puede negar la pregunta entera, con paréntesis:
+`!(via == 1 || via == 3)`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La vía 1 no es la 3. ¿Basta con eso para que esté libre, o tiene que cumplir algo más?" },
+    { herramienta = "rayos_x", texto = "Prueba tu condición con las cuatro vías, una por una. Con la 1 y con la 3 tiene que dar `false`.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "«Ni lunes ni martes» se escribe `dia != 1 && dia != 2`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+1: en obras
+2: libre
+3: en obras
+4: libre
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "libre"
+ancho = 26
+aceptadas = [
+    { texto = "via != 1 && via != 3" },
+    { texto = "via != 3 && via != 1" },
+    { texto = "(via != 1) && (via != 3)", nota = "Funciona. Los paréntesis no hacen falta: `!=` se mira antes que `&&`." },
+    { texto = "(via != 3) && (via != 1)", nota = "Funciona. Los paréntesis no hacen falta: `!=` se mira antes que `&&`." },
+    { texto = "!(via == 1 || via == 3)", nota = "También vale: es la pregunta de «está en obras», dada la vuelta entera con el `!`." },
+    { texto = "!(via == 3 || via == 1)", nota = "También vale: es la pregunta de «está en obras», dada la vuelta entera con el `!`." },
+    { texto = "!(via == 1) && !(via == 3)", nota = "Funciona. `!(via == 1)` se escribe antes con `via != 1`." },
+    { texto = "!(via == 3) && !(via == 1)", nota = "Funciona. `!(via == 1)` se escribe antes con `via != 1`." },
+    { texto = "via == 2 || via == 4", nota = "Aquí da lo mismo, porque solo hay cuatro vías. Si mañana hay seis, la 5 y la 6 saldrían en obras." },
+    { texto = "via == 4 || via == 2", nota = "Aquí da lo mismo, porque solo hay cuatro vías. Si mañana hay seis, la 5 y la 6 saldrían en obras." },
+    { texto = "via % 2 == 0", nota = "Con estas cuatro vías da lo mismo: las que están en obras son las impares. Mañana pueden ser otras." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "via != 1 || via != 3"
+malentendido = "la-frase-elige-el-signo"
+feedback = "Al hablar se dice «que no sea la 1 o la 3». Con `||` basta con un no, y siempre hay alguno: la 1 no es la 3. Saldrían todas libres."
+resultado = "compila"
+salida = '''
+1: libre
+2: libre
+3: libre
+4: libre
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "via != 1 && 3"
+malentendido = "la-pregunta-se-reparte"
+feedback = "La idea es buena, pero `via !=` no se reparte: a la derecha de `&&` hay un 3 suelto, y ahí va otra pregunta entera."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 3 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "!via == 1 && !via == 3"
+malentendido = "el-no-llega-a-toda-la-pregunta"
+feedback = "El `!` se queda con `via`, y no con la pregunta entera. Compila, porque `!` también sabe hacer algo con un número, pero pregunta otra cosa. Usa `!=`."
+resultado = "compila"
+salida = '''
+1: en obras
+2: en obras
+3: en obras
+4: en obras
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "via != 1 and via != 3"
+malentendido = "los-signos-van-con-letras"
+feedback = "Las dos preguntas son esas. Pero en Rust, «y» no se escribe con letras: son dos signos seguidos, `&&`."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 3 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "!(via == 1 && via == 3)"
+malentendido = "la-frase-elige-el-signo"
+feedback = "Ninguna vía es la 1 y la 3 a la vez, así que lo de dentro da siempre `false` y, dado la vuelta, siempre `true`. Dentro va `||`."
+resultado = "compila"
+salida = '''
+1: libre
+2: libre
+3: libre
+4: libre
+'''

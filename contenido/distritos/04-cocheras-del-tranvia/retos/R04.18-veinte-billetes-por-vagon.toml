@@ -1,0 +1,84 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.18"
+tipo = "arreglar"
+titulo = "Veinte billetes por vagón"
+nivel = "N2"
+conceptos = ["C04.4"]
+estado = "borrador"
+enunciado = "El revisor pica 20 billetes en cada vagón y para en el tercero. El `loop` tiene que entregar todos los billetes, pero no compila. Arregla el freno para que imprima `Billetes: 60`:"
+codigo = '''
+fn main() {
+    let mut vagones = 0;
+    let billetes = loop {
+        vagones += 1;
+        if vagones == 3 {
+            @@freno:break;@@
+        }
+    };
+    println!("Billetes: {billetes}");
+}
+'''
+libro = "3.5"
+explicacion = """
+`break` a secas sale del [[bucle]] sin entregar nada: `billetes` se queda con el [[valor-vacio|valor vacío]], `()`, que no se
+puede imprimir. Lo que se escribe detrás es lo que vale el `loop`: con `break vagones * 20;`, tres vagones por 20, 60.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`billetes` guarda lo que vale el `loop`. ¿Quién dice cuánto vale un `loop`?" },
+    { herramienta = "rayos_x", texto = "Cuando se llega a la línea 6, `vagones` ya vale 3. Falta la cuenta que da 60.", lineas = [4, 5, 6] },
+    { herramienta = "chuleta", texto = "En `let metros = loop { n += 1; if n == 2 { break n * 15; } };`, con `n` desde 0, `metros` vale 30." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 9 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+Billetes: 60
+'''
+
+[[arreglar.arreglos]]
+zonas = { freno = "break vagones * 20;" }
+recomendado = true
+nota = "Frena y entrega el resultado de la cuenta, las dos cosas en la misma línea."
+
+[[arreglar.arreglos]]
+zonas = { freno = "break 20 * vagones;" }
+
+[[arreglar.arreglos]]
+zonas = { freno = "break 60;" }
+nota = "También vale: siempre son tres vagones. Con la cuenta escrita, además, se ve de dónde sale el 60."
+
+[[arreglar.incorrectos]]
+zonas = { freno = "break vagones;" }
+malentendido = "break-entrega-las-vueltas"
+feedback = "Ya compila, porque ahora el `loop` entrega algo. Pero entrega los vagones, 3, y se piden los billetes: a 20 por vagón."
+resultado = "compila"
+salida = '''
+Billetes: 3
+'''
+
+[[arreglar.incorrectos]]
+zonas = { freno = "break 20;" }
+malentendido = "el-loop-junta-las-vueltas"
+feedback = "20 son los billetes de un vagón. El `loop` no va juntando los de cada vuelta: entrega una vez, al frenar, lo que ponga ahí."
+resultado = "compila"
+salida = '''
+Billetes: 20
+'''
+
+[[arreglar.incorrectos]]
+zonas = { freno = "return vagones * 20;" }
+malentendido = "return-sale-del-bucle"
+feedback = "La cuenta es esa. Pero `return` no sale del bucle: sale de `main` entera, y `main` no entrega nada. Quien frena un bucle es `break`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 6 }]
+
+[[arreglar.incorrectos]]
+zonas = { freno = "vagones * 20" }
+malentendido = "el-valor-del-if-sale"
+feedback = "La cuenta es esa, pero falta quien frene. Sin `break`, el bucle no sabe que ha acabado ni que ese número es para `billetes`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 6 }]

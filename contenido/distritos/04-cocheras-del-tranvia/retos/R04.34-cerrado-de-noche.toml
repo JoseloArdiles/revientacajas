@@ -1,0 +1,68 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.34"
+tipo = "opcion_multiple"
+titulo = "Cerrado de noche"
+nivel = "N2"
+conceptos = ["C04.2", "C04.1"]
+estado = "borrador"
+enunciado = "Las cocheras cierran a las 23 y abren a las 6, pero este programa las da siempre por abiertas. ¿Qué tiene que ir detrás del `if`?"
+codigo = '''
+fn main() {
+    for hora in [3, 12, 23] {
+        if hora >= 23 && hora < 6 {
+            println!("{hora}: cerrado");
+        } else {
+            println!("{hora}: abierto");
+        }
+    }
+}
+'''
+libro = "3.5"
+explicacion = """
+Al hablar se dice «desde las 23 y antes de las 6», pero esa «y» junta dos ratos distintos, y ninguna hora está en los dos: con
+`&&` da siempre `false`. Basta con estar en uno, así que va `||`. Y como a las 23 en punto ya está cerrado, hace falta el `=` de
+`>=`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Piensa en las 3 de la madrugada. ¿Cuántas de las dos preguntas cumple?" },
+    { herramienta = "rayos_x", texto = "Prueba cada opción con las tres horas de la línea 2. Con el 3 y con el 23 tiene que dar `true`; con el 12, `false`.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Viajan gratis «los menores de 4 y los mayores de 90»: `edad < 4 || edad > 90`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+3: abierto
+12: abierto
+23: abierto
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "`hora > 23 || hora < 6`"
+malentendido = "menor-que-incluye-el-igual"
+feedback = "El `||` es el que hace falta, y las 3 ya salen bien. Pero 23 no es mayor que 23: a las 23 seguiría abierto. Falta un `=`."
+
+[[opcion_multiple.opciones]]
+texto = "`hora >= 23 || hora < 6`"
+correcta = true
+al_acertar = "A las 23 se cumple la primera pregunta y a las 3, la segunda: con una basta."
+
+[[opcion_multiple.opciones]]
+texto = "`!(hora >= 23 && hora < 6)`"
+malentendido = "la-frase-elige-el-signo"
+feedback = "Lo de dentro no se cumple nunca, así que dado la vuelta se cumple siempre: también estaría cerrado a mediodía. El problema es el `&&`."
+
+[[opcion_multiple.opciones]]
+texto = "`23 <= hora < 6`"
+malentendido = "las-comparaciones-se-encadenan"
+feedback = "En un cartel se entendería. En Rust, cada signo compara dos cosas, y así seguidos no compila. Además, ningún número está entre el 23 y el 6."
+
+[porque]
+razones = [
+    { texto = "Son dos ratos distintos, y basta con estar en uno", correcta = true },
+    { texto = "La frase lleva una «y», y eso siempre se escribe `&&`", malentendido = "la-frase-elige-el-signo" },
+    { texto = "`||` pide que se cumplan las dos preguntas a la vez", malentendido = "la-o-pide-las-dos" },
+]

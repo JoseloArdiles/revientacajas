@@ -1,0 +1,81 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.40. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.40-una-caja-que-contesta.toml
+---
+{
+  "reto": "R04.40",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "50: pide más\n25: pide menos\n37: clac\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 8: if n < secreto {",
+      "compila": true,
+      "salida": "50: pide menos\n25: pide más\n37: clac\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 8: if secreto > n {",
+      "compila": true,
+      "salida": "50: pide menos\n25: pide más\n37: clac\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 8: if n <= secreto {",
+      "compila": true,
+      "salida": "50: pide menos\n25: pide más\n37: clac\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 8: if secreto >= n {",
+      "compila": true,
+      "salida": "50: pide menos\n25: pide más\n37: clac\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 8: if !(n > secreto) {",
+      "compila": true,
+      "salida": "50: pide menos\n25: pide más\n37: clac\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo incorrecto linea 8: if secreto < n {",
+      "compila": true,
+      "salida": "50: pide más\n25: pide menos\n37: clac\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "arreglo incorrecto linea 9: println!(\"{n}: pide menos\");",
+      "compila": true,
+      "salida": "50: pide menos\n25: pide menos\n37: clac\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4210 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.28. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.28-obras-en-la-tercera.toml
+---
+{
+  "reto": "R04.28",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Parada 1\nParada 2\nParada 4\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa break;",
+      "compila": true,
+      "salida": "Parada 1\nParada 2\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "trampa if parada != 3 {",
+      "compila": true,
+      "salida": "Parada 3\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←5",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_code",
+          "mensaje": "unreachable statement",
+          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
+          "linea": 147,
+          "columna": 23,
+          "texto": "warning: unreachable statement\n --> src/main.rs:5:9\n  |\n4 |             continue;\n  |             -------- any code following this expression is unreachable\n5 |         println!(\"Parada {parada}\");\n  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unreachable statement",
+              "linea": 147
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "any code following this expression is unreachable",
+              "linea": 4,
+              "archivo": "src/main.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←4",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_code",
+          "mensaje": "unreachable statement",
+          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
+          "linea": 147,
+          "columna": 23,
+          "texto": "warning: unreachable statement\n --> src/main.rs:6:9\n  |\n5 |             continue;\n  |             -------- any code following this expression is unreachable\n6 |         println!(\"Parada {parada}\");\n  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unreachable statement",
+              "linea": 147
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "any code following this expression is unreachable",
+              "linea": 5,
+              "archivo": "src/main.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←6,6←4",
+      "compila": true,
+      "salida": "Parada 1\nParada 2\nParada 3\nParada 4\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←4,6←5",
+      "compila": true,
+      "salida": "Parada 3\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←6,6←4",
+      "compila": true,
+      "salida": "Parada 3\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_code",
+          "mensaje": "unreachable statement",
+          "linea": 4,
+          "columna": 9,
+          "texto": "warning: unreachable statement\n --> src/main.rs:4:9\n  |\n3 |               continue;\n  |               -------- any code following this expression is unreachable\n4 | /         if parada == 3 {\n5 | |         }\n  | |_________^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unreachable statement",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "any code following this expression is unreachable",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `parada`",
+          "linea": 2,
+          "columna": 9,
+          "texto": "warning: unused variable: `parada`\n --> src/main.rs:2:9\n  |\n2 |     for parada in 1..=4 {\n  |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_parada`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3,5←6,6←5",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_code",
+          "mensaje": "unreachable expression",
+          "linea": 4,
+          "columna": 9,
+          "texto": "warning: unreachable expression\n --> src/main.rs:4:9\n  |\n3 |               continue;\n  |               -------- any code following this expression is unreachable\n4 | /         if parada == 3 {\n5 | |         println!(\"Parada {parada}\");\n6 | |         }\n  | |_________^ unreachable expression\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unreachable expression",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "any code following this expression is unreachable",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `parada`",
+          "linea": 2,
+          "columna": 9,
+          "texto": "warning: unused variable: `parada`\n --> src/main.rs:2:9\n  |\n2 |     for parada in 1..=4 {\n  |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_parada`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 5,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:5:12\n  |\n5 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 6,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:6:27\n  |\n6 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:5:27\n  |\n5 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 6,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:6:12\n  |\n6 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,5←3,6←5",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_code",
+          "mensaje": "unreachable statement",
+          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
+          "linea": 147,
+          "columna": 23,
+          "texto": "warning: unreachable statement\n --> src/main.rs:4:9\n  |\n3 |             continue;\n  |             -------- any code following this expression is unreachable\n4 |         println!(\"Parada {parada}\");\n  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unreachable statement",
+              "linea": 147
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "any code following this expression is unreachable",
+              "linea": 3,
+              "archivo": "src/main.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `parada`",
+          "linea": 2,
+          "columna": 9,
+          "texto": "warning: unused variable: `parada`\n --> src/main.rs:2:9\n  |\n2 |     for parada in 1..=4 {\n  |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_parada`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 6,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:6:12\n  |\n6 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_code",
+          "mensaje": "unreachable statement",
+          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
+          "linea": 147,
+          "columna": 23,
+          "texto": "warning: unreachable statement\n --> src/main.rs:4:9\n  |\n3 |             continue;\n  |             -------- any code following this expression is unreachable\n4 |         println!(\"Parada {parada}\");\n  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unreachable statement",
+              "linea": 147
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "any code following this expression is unreachable",
+              "linea": 3,
+              "archivo": "src/main.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 4,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:4:12\n  |\n4 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 6,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:6:27\n  |\n6 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 5,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:5:13\n  |\n5 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 4,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:4:12\n  |\n4 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:5:27\n  |\n5 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 6,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:6:13\n  |\n6 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 5,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:5:12\n  |\n5 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 6,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:6:27\n  |\n6 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:4:13\n  |\n4 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:5:27\n  |\n5 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 6,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:6:12\n  |\n6 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:4:13\n  |\n4 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:4:27\n  |\n4 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 5,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:5:12\n  |\n5 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 6,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:6:13\n  |\n6 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←4,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:4:27\n  |\n4 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 6,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:6:12\n  |\n6 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 5,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:5:13\n  |\n5 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,5←4,6←5",
+      "compila": true,
+      "salida": "Parada 1\nParada 2\nParada 3\nParada 4\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,6←4",
+      "compila": true,
+      "salida": "Parada 1\nParada 2\nParada 3\nParada 4\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←6,5←3,6←5",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_code",
+          "mensaje": "unreachable expression",
+          "linea": 5,
+          "columna": 9,
+          "texto": "warning: unreachable expression\n --> src/main.rs:5:9\n  |\n4 |               continue;\n  |               -------- any code following this expression is unreachable\n5 | /         if parada == 3 {\n6 | |         }\n  | |_________^ unreachable expression\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unreachable expression",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "any code following this expression is unreachable",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Parada 1\nParada 2\nParada 3\nParada 4\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 6,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:6:12\n  |\n6 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 5,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:5:12\n  |\n5 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 6,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:6:13\n  |\n6 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←4,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 6,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:6:12\n  |\n6 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 5,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:5:13\n  |\n5 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 6,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:6:27\n  |\n6 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←2,5←6,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_code",
+          "mensaje": "unreachable statement",
+          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
+          "linea": 147,
+          "columna": 23,
+          "texto": "warning: unreachable statement\n --> src/main.rs:5:9\n  |\n4 |             continue;\n  |             -------- any code following this expression is unreachable\n5 |         println!(\"Parada {parada}\");\n  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unreachable statement",
+              "linea": 147
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "any code following this expression is unreachable",
+              "linea": 4,
+              "archivo": "src/main.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←2,4←5,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 6,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:6:27\n  |\n6 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 5,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:5:13\n  |\n5 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←2,4←5,5←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:5:27\n  |\n5 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 6,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:6:13\n  |\n6 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←2,4←6,5←4,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←2,4←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 6,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:6:13\n  |\n6 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←4,4←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 6,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:6:27\n  |\n6 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:3:13\n  |\n3 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←4,4←2,5←6,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:3:13\n  |\n3 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←4,4←5,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:3:13\n  |\n3 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←4,4←5,5←6,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:5:27\n  |\n5 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:3:13\n  |\n3 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←4,4←6,5←2,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:4:27\n  |\n4 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:3:13\n  |\n3 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←4,4←6,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:4:27\n  |\n4 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:3:13\n  |\n3 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←5,4←2,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_code",
+          "mensaje": "unreachable statement",
+          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
+          "linea": 147,
+          "columna": 23,
+          "texto": "warning: unreachable statement\n --> src/main.rs:6:9\n  |\n5 |             continue;\n  |             -------- any code following this expression is unreachable\n6 |         println!(\"Parada {parada}\");\n  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unreachable statement",
+              "linea": 147
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "any code following this expression is unreachable",
+              "linea": 5,
+              "archivo": "src/main.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←5,4←2,5←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←5,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:4:13\n  |\n4 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←5,5←6,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:5:27\n  |\n5 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:4:13\n  |\n4 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←5,4←6,5←2,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:4:27\n  |\n4 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←5,4←6,5←4,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:4:27\n  |\n4 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 5,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:5:13\n  |\n5 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←6,4←2,5←4,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:3:27\n  |\n3 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←6,4←2,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:3:27\n  |\n3 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 6,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:6:13\n  |\n6 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←6,5←2,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:3:27\n  |\n3 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:4:13\n  |\n4 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←6,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:3:27\n  |\n3 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:4:13\n  |\n4 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←6,4←5,5←2,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:3:27\n  |\n3 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←6,4←5,5←4,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:12\n  |\n2 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:3:27\n  |\n3 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 5,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:5:13\n  |\n5 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←2,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:2:13\n  |\n2 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←2,4←3,5←6,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:2:13\n  |\n2 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←2,4←5,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 5,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:5:12\n  |\n5 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 6,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:6:27\n  |\n6 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:2:13\n  |\n2 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←2,4←5,5←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:5:27\n  |\n5 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 6,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:6:12\n  |\n6 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:2:13\n  |\n2 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←2,4←6,5←3,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:2:13\n  |\n2 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←2,4←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 6,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:6:12\n  |\n6 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:2:13\n  |\n2 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,4←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 3,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:3:12\n  |\n3 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 6,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:6:27\n  |\n6 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:2:13\n  |\n2 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,4←2,5←6,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 3,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:3:12\n  |\n3 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:2:13\n  |\n2 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,4←5,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 3,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:3:12\n  |\n3 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:2:13\n  |\n2 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,4←5,5←6,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 3,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:3:12\n  |\n3 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 5,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:5:27\n  |\n5 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:2:13\n  |\n2 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,4←6,5←2,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 3,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:3:12\n  |\n3 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:4:27\n  |\n4 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:2:13\n  |\n2 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,4←6,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 3,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:3:12\n  |\n3 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 4,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:4:27\n  |\n4 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:2:13\n  |\n2 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←5,4←2,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `for`",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `for`\n --> src/main.rs:4:5\n  |\n4 |     for parada in 1..=4 {\n  |     ^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←5,4←2,5←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `for`",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `for`\n --> src/main.rs:4:5\n  |\n4 |     for parada in 1..=4 {\n  |     ^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←5,4←3,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `if`",
+          "linea": 4,
+          "columna": 9,
+          "texto": "error: expected item, found keyword `if`\n --> src/main.rs:4:9\n  |\n4 |         if parada == 3 {\n  |         ^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←5,4←3,5←6,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `if`",
+          "linea": 4,
+          "columna": 9,
+          "texto": "error: expected item, found keyword `if`\n --> src/main.rs:4:9\n  |\n4 |         if parada == 3 {\n  |         ^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←5,4←6,5←2,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `for`",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `for`\n --> src/main.rs:5:5\n  |\n5 |     for parada in 1..=4 {\n  |     ^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←5,4←6,5←3,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `if`",
+          "linea": 5,
+          "columna": 9,
+          "texto": "error: expected item, found keyword `if`\n --> src/main.rs:5:9\n  |\n5 |         if parada == 3 {\n  |         ^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←6,4←2,5←3,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:3:27\n  |\n3 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:2:13\n  |\n2 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←6,4←2,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:3:27\n  |\n3 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 6,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:6:12\n  |\n6 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:2:13\n  |\n2 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←6,4←3,5←2,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:3:27\n  |\n3 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 4,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:4:12\n  |\n4 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:2:13\n  |\n2 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←6,4←3,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:3:27\n  |\n3 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 4,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:4:12\n  |\n4 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:2:13\n  |\n2 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←6,4←5,5←2,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `for`",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `for`\n --> src/main.rs:5:5\n  |\n5 |     for parada in 1..=4 {\n  |     ^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←6,4←5,5←3,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `if`",
+          "linea": 5,
+          "columna": 9,
+          "texto": "error: expected item, found keyword `if`\n --> src/main.rs:5:9\n  |\n5 |         if parada == 3 {\n  |         ^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←2,4←3,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `for`",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `for`\n --> src/main.rs:3:5\n  |\n3 |     for parada in 1..=4 {\n  |     ^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←2,4←3,5←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `for`",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `for`\n --> src/main.rs:3:5\n  |\n3 |     for parada in 1..=4 {\n  |     ^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←2,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `for`",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `for`\n --> src/main.rs:3:5\n  |\n3 |     for parada in 1..=4 {\n  |     ^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←2,5←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `for`",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `for`\n --> src/main.rs:3:5\n  |\n3 |     for parada in 1..=4 {\n  |     ^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←2,4←6,5←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `for`",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `for`\n --> src/main.rs:3:5\n  |\n3 |     for parada in 1..=4 {\n  |     ^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←2,4←6,5←4,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `for`",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `for`\n --> src/main.rs:3:5\n  |\n3 |     for parada in 1..=4 {\n  |     ^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,4←2,5←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `if`",
+          "linea": 3,
+          "columna": 9,
+          "texto": "error: expected item, found keyword `if`\n --> src/main.rs:3:9\n  |\n3 |         if parada == 3 {\n  |         ^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,4←2,5←6,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `if`",
+          "linea": 3,
+          "columna": 9,
+          "texto": "error: expected item, found keyword `if`\n --> src/main.rs:3:9\n  |\n3 |         if parada == 3 {\n  |         ^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `if`",
+          "linea": 3,
+          "columna": 9,
+          "texto": "error: expected item, found keyword `if`\n --> src/main.rs:3:9\n  |\n3 |         if parada == 3 {\n  |         ^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,5←6,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `if`",
+          "linea": 3,
+          "columna": 9,
+          "texto": "error: expected item, found keyword `if`\n --> src/main.rs:3:9\n  |\n3 |         if parada == 3 {\n  |         ^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,4←6,5←2,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `if`",
+          "linea": 3,
+          "columna": 9,
+          "texto": "error: expected item, found keyword `if`\n --> src/main.rs:3:9\n  |\n3 |         if parada == 3 {\n  |         ^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,4←6,5←4,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `if`",
+          "linea": 3,
+          "columna": 9,
+          "texto": "error: expected item, found keyword `if`\n --> src/main.rs:3:9\n  |\n3 |         if parada == 3 {\n  |         ^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←4,4←2,5←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `continue`",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error: expected item, found keyword `continue`\n --> src/main.rs:3:13\n  |\n3 |             continue;\n  |             ^^^^^^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←4,4←2,5←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `continue`",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error: expected item, found keyword `continue`\n --> src/main.rs:3:13\n  |\n3 |             continue;\n  |             ^^^^^^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←4,4←3,5←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `continue`",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error: expected item, found keyword `continue`\n --> src/main.rs:3:13\n  |\n3 |             continue;\n  |             ^^^^^^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←4,4←3,5←6,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `continue`",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error: expected item, found keyword `continue`\n --> src/main.rs:3:13\n  |\n3 |             continue;\n  |             ^^^^^^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←4,4←6,5←2,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `continue`",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error: expected item, found keyword `continue`\n --> src/main.rs:3:13\n  |\n3 |             continue;\n  |             ^^^^^^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←4,4←6,5←3,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `continue`",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error: expected item, found keyword `continue`\n --> src/main.rs:3:13\n  |\n3 |             continue;\n  |             ^^^^^^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←6,4←2,5←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `for`",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `for`\n --> src/main.rs:4:5\n  |\n4 |     for parada in 1..=4 {\n  |     ^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←6,4←2,5←4,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `for`",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `for`\n --> src/main.rs:4:5\n  |\n4 |     for parada in 1..=4 {\n  |     ^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←6,4←3,5←2,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `if`",
+          "linea": 4,
+          "columna": 9,
+          "texto": "error: expected item, found keyword `if`\n --> src/main.rs:4:9\n  |\n4 |         if parada == 3 {\n  |         ^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←6,4←3,5←4,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `if`",
+          "linea": 4,
+          "columna": 9,
+          "texto": "error: expected item, found keyword `if`\n --> src/main.rs:4:9\n  |\n4 |         if parada == 3 {\n  |         ^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←6,5←2,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `continue`",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error: expected item, found keyword `continue`\n --> src/main.rs:4:13\n  |\n4 |             continue;\n  |             ^^^^^^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←5,3←6,5←3,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `continue`",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error: expected item, found keyword `continue`\n --> src/main.rs:4:13\n  |\n4 |             continue;\n  |             ^^^^^^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←2,4←3,5←4,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:27\n  |\n2 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←2,4←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:27\n  |\n2 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←2,5←3,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:27\n  |\n2 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_code",
+          "mensaje": "unreachable expression",
+          "linea": 5,
+          "columna": 9,
+          "texto": "warning: unreachable expression\n --> src/main.rs:5:9\n  |\n4 |               continue;\n  |               -------- any code following this expression is unreachable\n5 | /         if parada == 3 {\n6 | |         }\n  | |_________^ unreachable expression\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unreachable expression",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "any code following this expression is unreachable",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←2,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:27\n  |\n2 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 6,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:6:12\n  |\n6 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←2,4←5,5←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:27\n  |\n2 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 5,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:5:12\n  |\n5 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 6,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:6:13\n  |\n6 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←2,4←5,5←4,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:27\n  |\n2 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 6,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:6:12\n  |\n6 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 5,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:5:13\n  |\n5 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,4←2,5←4,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:27\n  |\n2 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 3,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:3:12\n  |\n3 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,4←2,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:27\n  |\n2 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 3,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:3:12\n  |\n3 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 6,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:6:13\n  |\n6 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,5←2,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:27\n  |\n2 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 3,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:3:12\n  |\n3 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:4:13\n  |\n4 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:27\n  |\n2 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 3,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:3:12\n  |\n3 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:4:13\n  |\n4 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,4←5,5←2,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:27\n  |\n2 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 3,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:3:12\n  |\n3 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,4←5,5←4,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:27\n  |\n2 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 3,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:3:12\n  |\n3 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 5,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:5:13\n  |\n5 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←4,4←2,5←3,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:27\n  |\n2 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:3:13\n  |\n3 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←4,4←2,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:27\n  |\n2 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 6,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:6:12\n  |\n6 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:3:13\n  |\n3 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←4,4←3,5←2,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:27\n  |\n2 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 4,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:4:12\n  |\n4 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:3:13\n  |\n3 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←4,4←3,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 2,
+          "columna": 27,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:2:27\n  |\n2 |         println!(\"Parada {parada}\");\n  |                           ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `parada` in this scope",
+          "linea": 4,
+          "columna": 12,
+          "texto": "error[E0425]: cannot find value `parada` in this scope\n --> src/main.rs:4:12\n  |\n4 |         if parada == 3 {\n  |            ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 4
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0268",
+          "mensaje": "`continue` outside of a loop",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0268]: `continue` outside of a loop\n --> src/main.rs:3:13\n  |\n3 |             continue;\n  |             ^^^^^^^^ cannot `continue` outside of a loop",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot `continue` outside of a loop",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←4,4←5,5←2,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `for`",
+          "linea": 5,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `for`\n --> src/main.rs:5:5\n  |\n5 |     for parada in 1..=4 {\n  |     ^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←4,4←5,5←3,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `if`",
+          "linea": 5,
+          "columna": 9,
+          "texto": "error: expected item, found keyword `if`\n --> src/main.rs:5:9\n  |\n5 |         if parada == 3 {\n  |         ^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←5,4←2,5←3,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `for`",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `for`\n --> src/main.rs:4:5\n  |\n4 |     for parada in 1..=4 {\n  |     ^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←5,4←2,5←4,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `for`",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `for`\n --> src/main.rs:4:5\n  |\n4 |     for parada in 1..=4 {\n  |     ^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←5,4←3,5←2,6←4",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `if`",
+          "linea": 4,
+          "columna": 9,
+          "texto": "error: expected item, found keyword `if`\n --> src/main.rs:4:9\n  |\n4 |         if parada == 3 {\n  |         ^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←5,4←3,5←4,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `if`",
+          "linea": 4,
+          "columna": 9,
+          "texto": "error: expected item, found keyword `if`\n --> src/main.rs:4:9\n  |\n4 |         if parada == 3 {\n  |         ^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←5,5←2,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `continue`",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error: expected item, found keyword `continue`\n --> src/main.rs:4:13\n  |\n4 |             continue;\n  |             ^^^^^^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←6,3←5,5←3,6←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `continue`",
+          "linea": 4,
+          "columna": 13,
+          "texto": "error: expected item, found keyword `continue`\n --> src/main.rs:4:13\n  |\n4 |             continue;\n  |             ^^^^^^^^ expected item\n  |\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected item",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

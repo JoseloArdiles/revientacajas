@@ -1,0 +1,95 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.30. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.30-la-vuelta-a-cocheras.toml
+---
+{
+  "reto": "R04.30",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Parada 5\nParada 4\nParada 3\nParada 2\nParada 1\nCocheras\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada vuelta=(1..6).rev()",
+      "compila": true,
+      "salida": "Parada 5\nParada 4\nParada 3\nParada 2\nParada 1\nCocheras\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada vuelta=[5, 4, 3, 2, 1]",
+      "compila": true,
+      "salida": "Parada 5\nParada 4\nParada 3\nParada 2\nParada 1\nCocheras\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta vuelta=5..1",
+      "compila": true,
+      "salida": "Cocheras\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta vuelta=5..=1",
+      "compila": true,
+      "salida": "Cocheras\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta vuelta=(5..=1).rev()",
+      "compila": true,
+      "salida": "Cocheras\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta vuelta=(1..5).rev()",
+      "compila": true,
+      "salida": "Parada 4\nParada 3\nParada 2\nParada 1\nCocheras\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta vuelta=1..=5.rev()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0689",
+          "mensaje": "can't call method `rev` on type `{integer}`",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0689]: can't call method `rev` on type `{integer}`\n --> src/main.rs:2:25\n  |\n2 |     for parada in 1..=5.rev() {\n  |                         ^^^ can't call method `rev` on type `{integer}`\n  |\nhelp: you must surround the range in parentheses to call its `rev` function\n  |\n2 |     for parada in (1..=5).rev() {\n  |                   +     +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "can't call method `rev` on type `{integer}`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you must surround the range in parentheses to call its `rev` function"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

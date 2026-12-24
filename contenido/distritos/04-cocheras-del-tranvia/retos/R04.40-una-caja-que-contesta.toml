@@ -1,0 +1,93 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.40"
+tipo = "encontrar_bug"
+titulo = "Una caja que contesta"
+nivel = "N3"
+conceptos = ["C04.10", "C04.2"]
+estado = "borrador"
+enunciado = "La caja se abre con el 37. Si el número se queda corto, tiene que pedir más; si se pasa, menos. Contesta al revés. Toca la línea culpable y arréglala:"
+codigo = '''
+fn main() {
+    let secreto = 37;
+    for n in [50, 25, 37] {
+        if n == secreto {
+            println!("{n}: clac");
+            break;
+        }
+        if n > secreto {
+            println!("{n}: pide más");
+        } else {
+            println!("{n}: pide menos");
+        }
+    }
+}
+'''
+libro = "2"
+explicacion = """
+Con el 50, `n > secreto` da `true`, y se pide más cuando ya sobra. Quedarse corto es ser menor: `n < secreto`. Los dos mensajes están
+bien; lo que falla es la pregunta que elige entre ellos. Y no hay que preocuparse por si son iguales: ese caso ha salido antes, con el
+`break`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Prueba con el 50. ¿Se queda corto o se pasa? ¿Por qué rama entra?" },
+    { herramienta = "rayos_x", texto = "Lee la segunda pregunta con números en vez de nombres: 50 donde pone `n` y 37 donde pone `secreto`.", lineas = [8, 9] },
+    { herramienta = "chuleta", texto = "Un caso parecido, el de la calefacción: `if grados < 20 { println!(\"Sube\"); } else { println!(\"Baja\"); }`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+50: pide más
+25: pide menos
+37: clac
+'''
+
+[encontrar_bug]
+salida_esperada = '''
+50: pide menos
+25: pide más
+37: clac
+'''
+lineas_culpables = [8]
+modo_arreglo = "escribir"
+arreglos = [
+    { linea = 8, texto = "        if n < secreto {" },
+    { linea = 8, texto = "        if secreto > n {", nota = "Es la misma pregunta, leída desde el otro lado." },
+    { linea = 8, texto = "        if n <= secreto {", nota = "Funciona, porque el caso de ser iguales ya ha salido antes. Con `<` se entiende mejor." },
+    { linea = 8, texto = "        if secreto >= n {", nota = "Funciona, porque el caso de ser iguales ya ha salido antes. Con `n < secreto` se entiende mejor." },
+    { linea = 8, texto = "        if !(n > secreto) {", nota = "Funciona: le da la vuelta a la respuesta. Con `n < secreto` se lee de una vez." },
+]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 8
+texto = "        if secreto < n {"
+malentendido = "el-orden-de-la-comparacion"
+feedback = "La línea es esa. Pero `secreto < n` pregunta lo mismo que `n > secreto`: han cambiado de lado los números y también el signo."
+resultado = "compila"
+salida = '''
+50: pide más
+25: pide menos
+37: clac
+'''
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 9
+texto = "            println!(\"{n}: pide menos\");"
+malentendido = "el-mensaje-es-lo-que-falla"
+feedback = "Así el 50 sale bien, pero ahora la caja pide menos siempre, también con el 25. Lo que falla está justo encima: la pregunta."
+resultado = "compila"
+salida = '''
+50: pide menos
+25: pide menos
+37: clac
+'''
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 9
+malentendido = "el-mensaje-es-lo-que-falla"
+feedback = "Con el 50 sale este mensaje, y no tocaba. Pero el texto está bien: lo que falla es la pregunta que ha traído hasta aquí."
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 11
+malentendido = "el-mensaje-es-lo-que-falla"
+feedback = "Con el 25 sale este mensaje, y no tocaba. Pero el texto está bien: lo que falla es la pregunta que ha traído hasta aquí."

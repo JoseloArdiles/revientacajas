@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.32"
+tipo = "compila"
+titulo = "Por la 1 o por la 2"
+nivel = "N2"
+conceptos = ["C04.2", "C04.1"]
+estado = "borrador"
+enunciado = "Por la vía 1 y por la 2 se va al centro; por las demás, al puerto. ¿Compila este programa? Si no compila, ¿por qué?"
+codigo = '''
+fn main() {
+    let via = 3;
+    if via == 1 || 2 {
+        println!("Al centro");
+    } else {
+        println!("Al puerto");
+    }
+}
+'''
+libro = "3.5"
+explicacion = """
+Al hablar se dice «la 1 o la 2», y se entiende. En Rust, a cada lado de `||` va una [[condicion|condición]] entera, que dé
+`true` o `false`, y un 2 suelto no pregunta nada: artículo E0308. Hay que repetir la variable: `via == 1 || via == 2`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué une `||`: dos números o dos respuestas de sí o no?" },
+    { herramienta = "rayos_x", texto = "Tapa con el dedo lo que hay a la izquierda de `||` y lee solo lo de la derecha. ¿Es una pregunta?", lineas = [3] },
+    { herramienta = "chuleta", texto = "«Sábado o domingo» se escribe `dia == 6 || dia == 7`: `dia` sale dos veces." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 3 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "La condición tiene que ir entre paréntesis"
+malentendido = "la-condicion-va-entre-parentesis"
+feedback = "En C, en Java o en JavaScript, sí. En Rust, la condición de un `if` va tal cual: con paréntesis, este programa seguiría sin compilar."
+
+[[compila.motivos]]
+texto = "`||` pide las dos cosas, y una vía no puede ser dos"
+malentendido = "la-o-pide-las-dos"
+feedback = "A `||` le basta con una de las dos, así que el signo es el bueno. Lo que falla es lo que tiene a la derecha."
+
+[[compila.motivos]]
+texto = "El 2 es un número, y ahí va una pregunta entera"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+Al puerto
+'''
+malentendido = "la-pregunta-se-reparte"
+feedback = "Es lo que se quería: la 3 no es ni la 1 ni la 2. Pero `via ==` no se reparte entre los dos lados; hay que escribirlo otra vez."
+
+[[compila.salidas]]
+salida = '''
+Al centro
+'''
+malentendido = "un-numero-es-una-condicion"
+feedback = "Eso pasaría en C o en JavaScript: allí, un 2 suelto cuenta como un sí. En Rust, un número no es ni un sí ni un no, y no compila."

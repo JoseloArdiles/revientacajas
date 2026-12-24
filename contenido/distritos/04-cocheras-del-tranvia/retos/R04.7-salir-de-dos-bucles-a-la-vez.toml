@@ -1,0 +1,55 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.7"
+tipo = "predecir_salida"
+titulo = "Salir de dos bucles a la vez"
+nivel = "N3"
+conceptos = ["C04.9", "C04.6"]
+estado = "borrador"
+enunciado = "En las cocheras hay tres pasillos de taquillas, con cuatro cajas en cada uno. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let mut clave = (0, 0);
+    'pasillos: for pasillo in 1..=3 {
+        for caja in 1..=4 {
+            if pasillo * caja == 6 {
+                clave = (pasillo, caja);
+                break 'pasillos;
+            }
+        }
+    }
+    println!("{}-{}", clave.0, clave.1);
+}
+'''
+libro = "3.5"
+explicacion = """
+En el pasillo 1 ninguna caja da 6. En el 2 la da la 3, y ahí `break 'pasillos` acaba el [[bucle]] que se llama así, el de fuera, y
+con él el de dentro. Al pasillo 3 no se llega, aunque 3 por 2 también sean 6. Se queda guardada la primera que se encuentra.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Hay dos bucles y un solo `break`. ¿A cuál de los dos frena?" },
+    { herramienta = "rayos_x", texto = "Recorre el pasillo 1 entero antes de pasar al 2, y detente en cuanto se cumpla la línea 5.", lineas = [3, 5, 7] },
+    { herramienta = "chuleta", texto = "En `'a: for x in 1..=9 { for y in 1..=9 { break 'a; } }` se da una sola vuelta: ese `break` acaba los dos." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+2-3
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+3-2
+'''
+malentendido = "la-etiqueta-no-cambia-el-break"
+feedback = "Con un `break` a secas saldría eso: acabaría el pasillo 2, y en el 3 se guardaría otra clave encima. Pero este lleva etiqueta, y acaba los dos bucles."
+
+[[predecir_salida.conocidas]]
+salida = '''
+0-0
+'''
+malentendido = "el-bloque-no-ve-fuera"
+feedback = "Eso saldría si la línea 6 llevara un `let`, que crearía otra `clave`. Sin él, cambia la de fuera, y el cambio sigue ahí cuando acaban los bucles."

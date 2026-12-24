@@ -1,0 +1,151 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.20. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.20-proxima-parada.toml
+---
+{
+  "reto": "R04.20",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Próxima: Sur\nPróxima: Mar\nPróxima: Sol\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta fila=0..3",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `paradas`",
+          "linea": 2,
+          "columna": 9,
+          "texto": "warning: unused variable: `paradas`\n --> src/main.rs:2:9\n  |\n2 |     let paradas = [\"Sur\", \"Mar\", \"Sol\"];\n  |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_paradas`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "Próxima: 0\nPróxima: 1\nPróxima: 2\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta fila=paradas.len()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`usize` is not an iterator",
+          "linea": 3,
+          "columna": 19,
+          "texto": "error[E0277]: `usize` is not an iterator\n --> src/main.rs:3:19\n  |\n3 |     for parada in paradas.len() {\n  |                   ^^^^^^^^^^^^^ `usize` is not an iterator\n  |\n  = help: the trait `Iterator` is not implemented for `usize`\n  = note: if you want to iterate between `start` until a value `end`, use the exclusive range syntax `start..end` or the inclusive range syntax `start..=end`\n  = note: required for `usize` to implement `IntoIterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`usize` is not an iterator",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Iterator` is not implemented for `usize`"
+            },
+            {
+              "clase": "Nota",
+              "original": "if you want to iterate between `start` until a value `end`, use the exclusive range syntax `start..end` or the inclusive range syntax `start..=end`"
+            },
+            {
+              "clase": "Nota",
+              "original": "required for `usize` to implement `IntoIterator`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas fila=paradas.len()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`usize` is not an iterator",
+          "linea": 3,
+          "columna": 19,
+          "texto": "error[E0277]: `usize` is not an iterator\n --> src/main.rs:3:19\n  |\n3 |     for parada in paradas.len() {\n  |                   ^^^^^^^^^^^^^ `usize` is not an iterator\n  |\n  = help: the trait `Iterator` is not implemented for `usize`\n  = note: if you want to iterate between `start` until a value `end`, use the exclusive range syntax `start..end` or the inclusive range syntax `start..=end`\n  = note: required for `usize` to implement `IntoIterator`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`usize` is not an iterator",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Iterator` is not implemented for `usize`"
+            },
+            {
+              "clase": "Nota",
+              "original": "if you want to iterate between `start` until a value `end`, use the exclusive range syntax `start..end` or the inclusive range syntax `start..=end`"
+            },
+            {
+              "clase": "Nota",
+              "original": "required for `usize` to implement `IntoIterator`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas fila=paradas",
+      "compila": true,
+      "salida": "Próxima: Sur\nPróxima: Mar\nPróxima: Sol\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas fila=0..3",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `paradas`",
+          "linea": 2,
+          "columna": 9,
+          "texto": "warning: unused variable: `paradas`\n --> src/main.rs:2:9\n  |\n2 |     let paradas = [\"Sur\", \"Mar\", \"Sol\"];\n  |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_paradas`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "Próxima: 0\nPróxima: 1\nPróxima: 2\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

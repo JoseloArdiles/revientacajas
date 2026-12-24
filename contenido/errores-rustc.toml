@@ -91,6 +91,10 @@ patron = 'expected one of .+, found `(?P<h>[^`]+)`'
 texto = "Aquí no encaja `{h}`."
 
 [[error.mensajes]]
+patron = 'expected `\{`, found `(?P<h>[^`]+)`'
+texto = "Aquí iba una llave `{` y hay `{h}`."
+
+[[error.mensajes]]
 patron = 'missing type for `const` item'
 texto = "A la constante le falta su tipo."
 
@@ -141,6 +145,26 @@ texto = "Se esperaba un tipo y aparece `{h}`."
 [[error.mensajes]]
 patron = '`(?P<p>and|or)` is not a logical operator'
 texto = "`{p}` no une condiciones: en Rust se hace con signos."
+
+[[error.mensajes]]
+patron = 'malformed loop label'
+texto = "A esta etiqueta le falta su comilla."
+
+[[error.mensajes]]
+patron = 'labeled expression must be followed by `:`'
+texto = "Detrás de una etiqueta van dos puntos."
+
+[[error.mensajes]]
+patron = 'expected `while`, `for`, `loop` or `\{` after a label'
+texto = "Detrás de una etiqueta con dos puntos va un bucle, y aquí no lo hay."
+
+[[error.etiquetas]]
+patron = 'the label'
+texto = "Esta es la etiqueta."
+
+[[error.etiquetas]]
+patron = 'expected `while`, `for`, `loop` or `\{` after a label'
+texto = "Aquí iba un bucle."
 
 [[error.etiquetas]]
 patron = 'unexpected token'
@@ -209,6 +233,15 @@ texto = "...porque lo que lo cierra es esto, y no está a su misma altura."
 [[error.ayudas]]
 patron = 'the usage of `(?P<m>[^`]+)` is likely invalid in item context'
 texto = "`{m}` no puede ir suelto, fuera de una función."
+
+[[error.etiquetas]]
+patron = 'expected `\{`'
+texto = "Aquí iba una llave `{`."
+
+[[error.ayudas]]
+patron = 'you might have meant to write this as part of a block'
+texto = "Sugerencia: póngalo entre llaves, como el resto de los bloques."
+valoracion = "util"
 
 [[error.ayudas]]
 patron = 'add `;` here'
@@ -334,6 +367,20 @@ valoracion = "trampa"
 patron = 'remove the unnecessary `let` keyword'
 texto = "Sugerencia: quite el `let`."
 valoracion = "util"
+
+[[error.ayudas]]
+patron = 'use the correct loop label format'
+texto = "Sugerencia: póngale una comilla delante, y solo una."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'add `:` after the label'
+texto = "Sugerencia: escriba dos puntos detrás de la etiqueta."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = "labels are used before loops and blocks, allowing e.g., `break 'label` to them"
+texto = "La etiqueta le pone nombre a un bucle, para poder decir cuál se frena."
 
 [[error.ayudas]]
 patron = 'unlike in e\.g\., Python and PHP, `&&` and `\|\|` are used for logical operators'
@@ -492,7 +539,7 @@ patron = "`(?P<t>[^`]+)` doesn't implement `std::fmt::Display`"
 texto = "`{t}` no se puede imprimir así."
 
 [[error.mensajes]]
-patron = '`\{integer\}` is not an iterator'
+patron = '`(?:\{integer\}|[iu](?:8|16|32|64|128|size))` is not an iterator'
 texto = "Un número suelto no se puede recorrer con un `for`."
 
 [[error.etiquetas]]
@@ -536,7 +583,7 @@ patron = 'required by this formatting parameter'
 texto = "Este es el hueco en el que iba."
 
 [[error.etiquetas]]
-patron = '`\{integer\}` is not an iterator'
+patron = '`(?:\{integer\}|[iu](?:8|16|32|64|128|size))` is not an iterator'
 texto = "Aquí iba algo con varias piezas, y esto es un solo número."
 
 [[error.ayudas]]
@@ -578,7 +625,7 @@ texto = "Con `{:?}` algunos valores sí se imprimen. Si lo que llega es `()`, no
 valoracion = "trampa"
 
 [[error.ayudas]]
-patron = 'the trait `Iterator` is not implemented for `\{integer\}`'
+patron = 'the trait `Iterator` is not implemented for `(?:\{integer\}|[iu](?:8|16|32|64|128|size))`'
 texto = "Lo mismo, con nombres de oficio: un número no sabe dar sus piezas de una en una."
 
 [[error.ayudas]]
@@ -587,7 +634,7 @@ texto = "Sugerencia: para ir de un número a otro, escriba un rango: `0..5` se p
 valoracion = "util"
 
 [[error.ayudas]]
-patron = 'required for `\{integer\}` to implement `IntoIterator`'
+patron = 'required for `(?:\{integer\}|[iu](?:8|16|32|64|128|size))` to implement `IntoIterator`'
 texto = "Lo pide el `for`, que necesita algo que recorrer."
 
 [[error.arreglos]]
@@ -712,6 +759,14 @@ patron = 'expected due to this'
 texto = "El molde lo pide esto."
 
 [[error.etiquetas]]
+patron = 'expected because this is `(?P<e>[^`]+)`'
+texto = "El molde lo pide esto, que es `{e}`."
+
+[[error.etiquetas]]
+patron = 'expected `\(\)` because of default return type'
+texto = "Este taller no promete nada en su firma: solo puede entregar `()`."
+
+[[error.etiquetas]]
 patron = 'expected `(?P<e>[^`]+)` because of return type'
 texto = "El taller promete entregar un `{e}`."
 
@@ -788,9 +843,28 @@ texto = "Sugerencia: con un `;` se repite el primer valor muchas veces. Si quer�
 valoracion = "trampa"
 
 [[error.ayudas]]
+patron = 'you might have meant to break the loop with this value'
+texto = "Sugerencia: si es lo que entrega el bucle, ponga delante `break`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider removing this semicolon'
+texto = "Sugerencia: quite este `;` para que el valor no se pierda."
+valoracion = "util"
+
+[[error.ayudas]]
 patron = 'you might have meant to return this value'
 texto = "Sugerencia: si el taller tiene que entregar ese valor y acabar ahí, ponga delante `return`."
 valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider using `Result::expect` to unwrap the `Result<[^`]+>` value, panicking if the value is a `Result::Err`'
+texto = "Sugerencia: añada `expect`, que saca el valor o, si no lo hay, detiene el programa."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'expected type `(?P<e>[^`]+)`\s+found enum `(?P<h>[^`]+)`'
+texto = "Se pide `{e}`, y lo que hay es `{h}`: un resultado que todavía hay que abrir."
 
 [[error.ayudas]]
 patron = "you can convert an? `(?P<a>[^`]+)` to an? `(?P<b>[^`]+)` and panic if the converted value doesn't fit"
@@ -1058,6 +1132,10 @@ patron = 'cannot find function `(?P<f>[^`]+)` in this scope'
 texto = "No encuentro ninguna función que se llame `{f}`."
 
 [[error.etiquetas]]
+patron = 'a label with a similar name exists'
+texto = "Aquí hay una etiqueta con un nombre muy parecido."
+
+[[error.etiquetas]]
 patron = 'not found in this scope'
 texto = "Nadie se llama así por aquí."
 
@@ -1078,6 +1156,11 @@ texto = "La constante que más se parece, `{c}`, está aquí."
 [[error.ayudas]]
 patron = 'a local variable with a similar name exists'
 texto = "Sugerencia: hay una variable con un nombre muy parecido."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'use the similarly named label'
+texto = "Sugerencia: si es la etiqueta de un bucle, póngale la comilla delante."
 valoracion = "util"
 
 [[error.ayudas]]
@@ -1115,6 +1198,98 @@ coste = "Ninguno."
 
 [[error.arreglos]]
 texto = "Si se creó dentro de un bloque `{ }`, úsala dentro o créala antes de abrirlo."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0426: una etiqueta que no lleva ningún bucle
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0426"
+titulo = "Ningún bucle de los que hay alrededor lleva esa etiqueta"
+articulo = "Artículo E0426: no consta ningún bucle con ese nombre."
+libro = "3.5"
+
+[[error.mensajes]]
+patron = "use of undeclared label `(?P<e>[^`]+)`"
+texto = "Se usa la etiqueta `{e}`, y no la lleva ningún bucle."
+
+[[error.etiquetas]]
+patron = "undeclared label `(?P<e>[^`]+)`"
+texto = "No encuentro a quién llama `{e}`."
+
+[[error.arreglos]]
+texto = "Ponle el nombre al bucle que quieres frenar: `'vias: for via in 1..=3 {`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si ya lo tiene, compara las dos etiquetas letra a letra."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0571: un `break` con valor donde no puede haberlo
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0571"
+titulo = "Un `for` o un `while` no puede entregar un valor"
+articulo = "Artículo E0571: solo `loop` entrega algo al frenar."
+libro = "3.5"
+
+[[error.mensajes]]
+patron = '`break` with value from a `(?P<b>[^`]+)` loop'
+texto = "Este `break` lleva algo detrás, y frena un `{b}`."
+
+[[error.etiquetas]]
+patron = "you can't `break` with a value in a `(?P<b>[^`]+)` loop"
+texto = "Este `{b}` no puede entregar nada."
+
+[[error.etiquetas]]
+patron = 'can only break with a value inside `loop` or breakable block'
+texto = "Un `break` solo puede llevar un valor detrás dentro de un `loop`."
+
+[[error.ayudas]]
+patron = 'use `break` on its own without a value inside this `(?P<b>[^`]+)` loop'
+texto = "Sugerencia: deje el `break` solo. Si lo de detrás quería ser una etiqueta, le falta la comilla."
+valoracion = "a_veces"
+
+[[error.arreglos]]
+texto = "Si era una etiqueta, ponle su comilla delante: `break 'vias;`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si el bucle tiene que entregar algo, cámbialo por un `loop`, o guárdalo en una variable creada antes."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0596: cambiar el contenido de lo que no es `mut`
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0596"
+titulo = "Cambias lo que guarda una variable que no es `mut`"
+articulo = "Artículo E0596: se quiere cambiar el contenido de algo que no es `mut`."
+libro = "4.2"
+
+[[error.mensajes]]
+patron = 'cannot borrow `(?P<v>[^`]+)` as mutable, as it is not declared as mutable'
+texto = "No se puede cambiar lo que guarda `{v}`: no es `mut`."
+
+[[error.etiquetas]]
+patron = 'cannot borrow as mutable'
+texto = "Aquí se quiere cambiar."
+
+[[error.ayudas]]
+patron = 'consider changing this to be mutable'
+texto = "Sugerencia: ponga `mut` donde se crea la variable."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Si tiene que cambiar, declárala con `let mut`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si no tiene que cambiar, mira el nombre: quizá querías escribir en otra variable."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
@@ -1231,6 +1406,29 @@ texto = "Si ya sabes qué carácter es, escríbelo entre comillas simples: `'F'`
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
+# E0606: un `as` entre cosas que no se convierten
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0606"
+titulo = "`as` no sabe convertir ese valor"
+articulo = "Artículo E0606: entre esos dos moldes no hay conversión con `as`."
+libro = "3.2"
+
+[[error.mensajes]]
+patron = 'casting `(?P<a>[^`]+)` as `(?P<b>[^`]+)` is invalid'
+texto = "Un `{a}` no se convierte en `{b}` con `as`."
+
+[[error.ayudas]]
+patron = 'cast through a raw pointer first'
+texto = "Sugerencia: habla de pasar antes por un puntero. No es para esto."
+valoracion = "trampa"
+
+[[error.arreglos]]
+texto = "Para sacar un número de un texto, `parse`: `let n: u32 = texto.parse().expect(\"número\");`."
+coste = "Si el texto no es un número, el programa se para."
+
+# ---------------------------------------------------------------------------------------------
 # E0608: corchetes donde no van
 # ---------------------------------------------------------------------------------------------
 
@@ -1288,6 +1486,33 @@ valoracion = "util"
 
 [[error.arreglos]]
 texto = "Pide la pieza por su número, contando desde el 0: `reloj.0` es la primera."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0689: un método pedido a un número suelto
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0689"
+titulo = "Le pides un método a un número suelto"
+articulo = "Artículo E0689: ese número no sabe hacer lo que se le pide."
+libro = "3.5"
+
+[[error.mensajes]]
+patron = "can't call method `(?P<m>[^`]+)` on type `(?P<t>[^`]+)`"
+texto = "A un número suelto no se le puede pedir `{m}`."
+
+[[error.etiquetas]]
+patron = "can't call method `(?P<m>[^`]+)` on type `(?P<t>[^`]+)`"
+texto = "Este `{m}` se le pide solo al número que tiene delante."
+
+[[error.ayudas]]
+patron = 'you must surround the range in parentheses to call its `(?P<m>[^`]+)` function'
+texto = "Sugerencia: ponga el rango entre paréntesis, y `{m}` irá con el rango entero."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Rodea el rango con paréntesis: `(1..=5).rev()`."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
@@ -1393,3 +1618,30 @@ coste = "Ninguno."
 [[error.arreglos]]
 texto = "Si de verdad hacen falta más elementos, ponlos al crear el array."
 coste = "Un casillero más por elemento."
+
+# ---------------------------------------------------------------------------------------------
+# Las notas al margen: avisos que salen y no impiden compilar. También van por su nombre
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "unused_variables"
+titulo = "Una variable que no se usa"
+articulo = "Norma `unused_variables`: guardar algo y no leerlo nunca."
+libro = "3.1"
+
+[[error.mensajes]]
+patron = 'unused variable: `(?P<v>[^`]+)`'
+texto = "Nadie usa `{v}`."
+
+[[error.ayudas]]
+patron = 'if this is intentional, prefix it with an underscore'
+texto = "Sugerencia: si es a propósito, empiece su nombre por un guion bajo."
+valoracion = "a_veces"
+
+[[error.arreglos]]
+texto = "Si te hacía falta, úsala: quizá has escrito otro nombre en su lugar."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si sobra, quita su línea."
+coste = "Ninguno."

@@ -1,0 +1,37 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.32. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.32-por-la-1-o-por-la-2.toml
+---
+{
+  "reto": "R04.32",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 20,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:20\n  |\n3 |     if via == 1 || 2 {\n  |        --------    ^ expected `bool`, found integer\n  |        |\n  |        expected because this is `bool`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `bool`, found integer",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected because this is `bool`",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

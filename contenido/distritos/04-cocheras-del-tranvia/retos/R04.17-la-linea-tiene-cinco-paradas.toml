@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.17"
+tipo = "hueco"
+titulo = "La línea tiene cinco paradas"
+nivel = "N1"
+conceptos = ["C04.6"]
+estado = "borrador"
+enunciado = "El tranvía para en las cinco: empieza en la 1 y acaba en la 5. Elige el rango:"
+codigo = '''
+fn main() {
+    for parada in @@paradas@@ {
+        println!("Parada {parada}");
+    }
+}
+'''
+libro = "3.5"
+explicacion = """
+En `1..=5`, el `=` incluye el último número: 1, 2, 3, 4 y 5. Sin él, `1..5` se para en el 4, y nadie se baja en la última.
+`0..5` también da cinco vueltas, pero empieza en una parada 0 que no existe.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "De un rango hay que saber dos cosas: por qué número empieza y si el último entra." },
+    { herramienta = "rayos_x", texto = "Apunta los números que da cada ficha. Tienen que salir los cinco, y ninguno más." },
+    { herramienta = "chuleta", texto = "`7..9` son el 7 y el 8. `7..=9` son el 7, el 8 y el 9." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Parada 1
+Parada 2
+Parada 3
+Parada 4
+Parada 5
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["1..5", "0..5", "1..=5"]
+
+[[hueco.huecos]]
+id = "paradas"
+ancho = 6
+aceptadas = [{ texto = "1..=5" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "1..5"
+malentendido = "el-rango-incluye-el-final"
+feedback = "Se lee «del 1 al 5», y al hablar el 5 entra. En Rust, `..` se para justo antes: la última parada sería la 4."
+resultado = "compila"
+salida = '''
+Parada 1
+Parada 2
+Parada 3
+Parada 4
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "0..5"
+malentendido = "el-rango-empieza-en-cero"
+feedback = "Son cinco vueltas, y eso está bien. Pero van del 0 al 4: sale una parada 0 que no existe y falta la 5."
+resultado = "compila"
+salida = '''
+Parada 0
+Parada 1
+Parada 2
+Parada 3
+Parada 4
+'''

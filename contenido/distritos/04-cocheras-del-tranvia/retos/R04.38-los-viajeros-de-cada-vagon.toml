@@ -1,0 +1,82 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.38"
+tipo = "compila"
+titulo = "Los viajeros de cada vagón"
+nivel = "N3"
+conceptos = ["C04.7", "C02.8"]
+estado = "borrador"
+enunciado = "Un array guarda los viajeros de tres vagones, y un `for` lo recorre. ¿Compila este programa? Si compila, di cómo acaba:"
+codigo = '''
+fn main() {
+    let vagones = [2, 0, 5];
+    for i in vagones {
+        println!("Suben {}", vagones[i]);
+    }
+    println!("Todos dentro");
+}
+'''
+libro = "3.5"
+explicacion = """
+En un `for` sobre un [[array]], la variable es la **pieza**: `i` vale 2, 0 y 5. Aquí se usa como si fuera una posición, así que sale
+lo que hay en la 2, un 5, y lo que hay en la 0, un 2. La posición 5 no existe, y llega la inspectora. Basta con imprimir la pieza:
+`println!("Suben {i}")`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Detrás del `in` va el array, y no un rango. ¿Qué guarda entonces `i` en cada vuelta?" },
+    { herramienta = "rayos_x", texto = "Apunta los tres valores de `i`. Después, busca cada uno como posición en la línea 2, contando desde el 0.", lineas = [2, 3, 4] },
+    { herramienta = "chuleta", texto = "Con `let fila = [1, 8];`, en `for x in fila` la `x` vale 1 y después 8. `fila[1]` es 8, y `fila[8]` no existe." },
+]
+
+[verificacion]
+resultado = "panico"
+panico = { linea = 4, mensaje = "index out of bounds: the len is 3 but the index is 5" }
+salida = '''
+Suben 5
+Suben 2
+'''
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "El Escribano ve que la posición 5 no existe"
+malentendido = "el-compilador-lo-ve-todo"
+feedback = "No existe, y ahí está el problema. Pero para saber que `i` llegará a valer 5 hay que dar las vueltas, y él no ejecuta el programa."
+
+[[compila.motivos]]
+texto = "Un `for` recorre un rango, como `0..3`, y no un array"
+malentendido = "el-for-necesita-un-rango"
+feedback = "También recorre un array, pieza por pieza, y es lo más cómodo. Lo que hay que mirar es qué guarda `i`."
+
+[[compila.motivos]]
+texto = "A `vagones` le falta decir de qué tipo son sus números"
+malentendido = "el-tipo-se-escribe-siempre"
+feedback = "El Escribano lo deduce de cómo se usan: si van entre corchetes, como posiciones, es que son `usize`. Compila sin escribirlo."
+
+[[compila.salidas]]
+salida = '''
+Suben 2
+Suben 0
+Suben 5
+Todos dentro
+'''
+malentendido = "el-for-da-la-posicion"
+feedback = "Eso saldría si `i` fuera la posición: 0, 1 y 2. Pero en un `for` sobre un array, `i` ya es la pieza, y aquí se busca otra vez con ella."
+
+[[compila.salidas]]
+salida = '''
+Suben 5
+Suben 2
+'''
+panico = true
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+Suben 5
+Suben 2
+Suben 0
+Todos dentro
+'''
+malentendido = "fuera-del-array-hay-algo"
+feedback = "Las dos primeras líneas están bien. Pero la posición 5 no tiene un 0 ni nada: no existe, y el programa se detiene ahí."

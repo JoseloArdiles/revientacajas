@@ -1,0 +1,191 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R04.18. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/04-cocheras-del-tranvia/retos/R04.18-veinte-billetes-por-vagon.toml
+---
+{
+  "reto": "R04.18",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`()` doesn't implement `std::fmt::Display`",
+          "linea": 9,
+          "columna": 25,
+          "texto": "error[E0277]: `()` doesn't implement `std::fmt::Display`\n --> src/main.rs:9:25\n  |\n9 |     println!(\"Billetes: {billetes}\");\n  |                         ^^^^^^^^^^ `()` cannot be formatted with the default formatter\n  |\n  = help: the trait `std::fmt::Display` is not implemented for `()`\n  = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`()` cannot be formatted with the default formatter",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `std::fmt::Display` is not implemented for `()`"
+            },
+            {
+              "clase": "Nota",
+              "original": "in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo freno=break vagones * 20;",
+      "compila": true,
+      "salida": "Billetes: 60\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo freno=break 20 * vagones;",
+      "compila": true,
+      "salida": "Billetes: 60\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo freno=break 60;",
+      "compila": true,
+      "salida": "Billetes: 60\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto freno=break vagones;",
+      "compila": true,
+      "salida": "Billetes: 3\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecto freno=break 20;",
+      "compila": true,
+      "salida": "Billetes: 20\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecto freno=return vagones * 20;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 6,
+          "columna": 20,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:6:20\n  |\n1 | fn main() {\n  |          - expected `()` because of default return type\n...\n6 |             return vagones * 20;\n  |                    ^^^^^^^^^^^^ expected `()`, found integer",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `()`, found integer",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `()` because of default return type",
+              "linea": 1
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_code",
+          "mensaje": "unreachable statement",
+          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
+          "linea": 147,
+          "columna": 23,
+          "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n3 |       let billetes = loop {\n  |  ____________________-\n4 | |         vagones += 1;\n5 | |         if vagones == 3 {\n6 | |             return vagones * 20;\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Billetes: {billetes}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unreachable statement",
+              "linea": 147
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "any code following this expression is unreachable",
+              "linea": 3,
+              "archivo": "src/main.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto freno=vagones * 20",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 6,
+          "columna": 13,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:6:13\n  |\n5 | /         if vagones == 3 {\n6 | |             vagones * 20\n  | |             ^^^^^^^^^^^^ expected `()`, found integer\n7 | |         }\n  | |_________- `if` expressions without `else` arms expect their inner expression to be `()`\n  |\nhelp: you might have meant to break the loop with this value\n  |\n6 |             break vagones * 20;\n  |             +++++             +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `()`, found integer",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`if` expressions without `else` arms expect their inner expression to be `()`",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to break the loop with this value"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_code",
+          "mensaje": "unreachable statement",
+          "archivo": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/macros.rs",
+          "linea": 147,
+          "columna": 23,
+          "texto": "warning: unreachable statement\n --> src/main.rs:9:5\n  |\n3 |       let billetes = loop {\n  |  ____________________-\n4 | |         vagones += 1;\n5 | |         if vagones == 3 {\n6 | |             vagones * 20\n7 | |         }\n8 | |     };\n  | |_____- any code following this expression is unreachable\n9 |       println!(\"Billetes: {billetes}\");\n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement\n  |\n  = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unreachable statement",
+              "linea": 147
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "any code following this expression is unreachable",
+              "linea": 3,
+              "archivo": "src/main.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

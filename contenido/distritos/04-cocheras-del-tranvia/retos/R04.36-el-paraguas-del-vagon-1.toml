@@ -1,0 +1,104 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.36"
+tipo = "arreglar"
+titulo = "El paraguas del vagón 1"
+nivel = "N3"
+conceptos = ["C04.9", "C04.6"]
+estado = "borrador"
+enunciado = "Hay un paraguas perdido en un asiento 2, no se sabe de qué vagón. Aparece en el 1-2, pero el programa sigue por el vagón siguiente. Ponle al bucle de fuera la etiqueta `'vagones` y frena los dos:"
+codigo = '''
+fn main() {
+    @@fuera:for vagon in 1..=2@@ {
+        for asiento in 1..=3 {
+            println!("{vagon}-{asiento}");
+            if asiento == 2 {
+                @@freno:break@@;
+            }
+        }
+    }
+    println!("Aquí está");
+}
+'''
+libro = "3.5"
+explicacion = """
+Un `break` a secas solo acaba el [[bucle]] más cercano, el de los asientos, y el de fuera pasa al vagón 2. Con `'vagones:` delante del
+`for` de fuera y `break 'vagones` dentro, se acaban los dos. La etiqueta lleva una sola comilla, y los dos puntos van únicamente donde
+se pone el nombre.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Son dos cambios: ponerle un nombre al bucle de fuera y decir ese nombre al frenar." },
+    { herramienta = "rayos_x", texto = "En la línea 2, el nombre va delante del `for`, con dos puntos. En la 6, detrás del `break`, sin ellos.", lineas = [2, 6] },
+    { herramienta = "chuleta", texto = "Con otro nombre: `'pisos: for piso in 1..=5 {` y, dentro, `break 'pisos;`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+1-1
+1-2
+2-1
+2-2
+Aquí está
+'''
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+1-1
+1-2
+Aquí está
+'''
+
+[[arreglar.arreglos]]
+zonas = { fuera = "'vagones: for vagon in 1..=2", freno = "break 'vagones" }
+recomendado = true
+nota = "El nombre se pone una vez, delante del bucle, y se usa al frenar."
+
+[[arreglar.incorrectos]]
+zonas = { fuera = "'vagones: for vagon in 1..=2", freno = "break" }
+malentendido = "break-frena-todos-los-bucles"
+feedback = "El bucle ya tiene nombre, pero al frenar no se dice. Un `break` a secas solo para el de dentro, y el Escribano avisa de que la etiqueta no se usa."
+resultado = "compila"
+salida = '''
+1-1
+1-2
+2-1
+2-2
+Aquí está
+'''
+avisos = ["unused_labels"]
+
+[[arreglar.incorrectos]]
+zonas = { fuera = "for vagon in 1..=2", freno = "break 'vagones" }
+malentendido = "la-etiqueta-se-crea-sola"
+feedback = "Se frena un bucle que se llama `'vagones`, y todavía no hay ninguno. Falta ponerle el nombre al de fuera, delante de su `for`."
+resultado = "no_compila"
+errores = [{ codigo = "E0426", linea = 6 }]
+
+[[arreglar.incorrectos]]
+zonas = { fuera = "'vagones for vagon in 1..=2", freno = "break 'vagones" }
+malentendido = "los-dos-puntos-de-la-etiqueta"
+feedback = "Muy cerca. Donde se pone el nombre, detrás van dos puntos: `'vagones:`. Solo se quitan al usarlo en el `break`."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 2 }]
+
+[[arreglar.incorrectos]]
+zonas = { fuera = "'vagones: for vagon in 1..=2", freno = "break 'vagones:" }
+malentendido = "los-dos-puntos-de-la-etiqueta"
+feedback = "Casi: los dos puntos van solo donde se pone el nombre. Detrás del `break`, la etiqueta va sin ellos."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 6 }, { codigo = "sintaxis", linea = 6 }]
+
+[[arreglar.incorrectos]]
+zonas = { fuera = "'vagones: for vagon in 1..=2", freno = "break vagones" }
+malentendido = "la-comilla-de-la-etiqueta"
+feedback = "Falta la comilla. Sin ella, `vagones` parece una variable, y no hay ninguna que se llame así. La comilla es parte del nombre."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 6 }, { codigo = "E0571", linea = 6 }]
+
+[[arreglar.incorrectos]]
+zonas = { fuera = "vagones: for vagon in 1..=2", freno = "break vagones" }
+malentendido = "la-comilla-de-la-etiqueta"
+feedback = "El sitio es ese en las dos líneas, pero a una etiqueta le hace falta su comilla delante: `'vagones`."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 2 }, { codigo = "E0425", linea = 6 }, { codigo = "E0571", linea = 6 }]

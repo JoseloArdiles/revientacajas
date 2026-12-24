@@ -1,0 +1,56 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R04.19"
+tipo = "ordenar"
+titulo = "El tranvía se llena"
+nivel = "N2"
+conceptos = ["C04.4"]
+estado = "borrador"
+enunciado = "En cada vuelta suben 15 viajeros. Con más de 40, el tranvía sale del circuito, y se guarda cuántos lleva. Ordena las líneas para que imprima `Salen 45`. Sobran dos:"
+codigo = '''
+fn main() {
+    let mut viajeros = 0;
+    let salen = loop {
+        viajeros += 15;
+        if viajeros > 40 {
+            break viajeros;
+        }
+    };
+    println!("Salen {salen}");
+}
+'''
+libro = "3.5"
+explicacion = """
+`viajeros` nace antes del [[bucle]], o empezaría de cero en cada [[vuelta]]. Dentro suben 15 y se pregunta: 15, 30, 45. En la
+tercera se frena, y `break viajeros` entrega el 45. Para que alguien lo guarde, el `loop` va detrás de `let salen =`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué tiene que existir antes de la primera vuelta? ¿Y qué se hace en todas?" },
+    { herramienta = "rayos_x", texto = "La última línea imprime `salen`: alguna línea tiene que crear esa variable, y algo tiene que darle un número.", lineas = [9] },
+    { herramienta = "chuleta", texto = "Otro contador: `let mut n = 1;` y después `let fin = loop { n *= 2; if n > 10 { break n; } };`. `fin` vale 16." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Salen 45
+'''
+
+[ordenar]
+fijas = [1, 7, 8, 9, 10]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "break;"
+sustituye = 6
+malentendido = "el-loop-entrega-solo"
+feedback = "Frena en el momento justo, pero no entrega nada. El `loop` no adivina que el número que interesa es `viajeros`: hay que ponerlo detrás de `break`."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 9 }]
+
+[[ordenar.trampas]]
+texto = "loop {"
+sustituye = 3
+malentendido = "lo-devuelto-se-guarda-solo"
+feedback = "El bucle da las mismas vueltas y entrega el mismo 45. Pero nadie lo recoge: sin `let salen =`, la variable `salen` no existe."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 9 }]
