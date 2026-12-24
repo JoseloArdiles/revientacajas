@@ -89,7 +89,7 @@
 							{#if 'salida' in opcion}
 								<SalidaTerminal salida={opcion.salida} {mostrarEspacios} />
 							{:else}
-								<Texto texto={opcion.texto} />
+								<span class="texto"><Texto texto={opcion.texto} /></span>
 							{/if}
 							{#if buena}
 								<span class="veredicto bien">
@@ -179,6 +179,10 @@
 	.mala .num {
 		background: var(--error);
 		color: var(--esmalte);
+	}
+	/* Un arreglo de varias líneas trae cada una en la suya. */
+	.texto {
+		white-space: pre-line;
 	}
 	.veredicto {
 		display: flex;

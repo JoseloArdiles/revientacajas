@@ -6872,3 +6872,11 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     todavía no se venden.
 44. **Cada resultado enlaza con el Playground oficial**, con el programa puesto. Es un enlace: no se manda nada hasta que
     se pulsa.
+45. **La máquina del Tuerto (P36)** ya tiene su pantalla, y se entra por la trastienda. La taquilla de la estación y ella
+    comparten la combinación y las respuestas. Con cuatro y cinco cifras, las respuestas van con el signo y la leyenda
+    debajo: las palabras no caben.
+46. **El refuerzo de las paradas 0 a 2 (CO10):** 18 retos más, y cada ranura tiene dos tipos o más. El motor elige la
+    variante sin mirar la rueda de antes, así que dos seguidas pueden ser del mismo tipo.
+47. **La lámina L03** sale de una escena nueva del motor, el taller, con la operación `entregar`. El WASM de las láminas
+    queda en 118,9 de sus 120 KB: la próxima escena obliga a recortar o a subir el tope (6.12.1).
+48. **El decorado F03** está hecho en SVG con las variables del tema, como los otros tres (6,4 KB).

@@ -134,8 +134,8 @@ export class Jugador {
 		} else if (respuesta.tipo === 'Lineas') {
 			for (const n of respuesta.lineas) await linea(n).check();
 		} else if (respuesta.tipo === 'Opcion' && cuerpo.tipo === 'Arreglar') {
-			const queda = limpio(cuerpo.arreglos[respuesta.indice]!.join('. '));
-			// En la pantalla, cada trozo va detrás de su línea.
+			const queda = limpio(cuerpo.arreglos[respuesta.indice]!.join(' '));
+			// En la pantalla, cada trozo va en su renglón, detrás del número de su línea.
 			await this.marcar(
 				page.locator('.respuesta .opciones label'),
 				(visto) => visto.replace(/Línea \d+: /g, '') === queda,
@@ -385,7 +385,7 @@ function otra({ cuerpo, id }: VistaReto, buena: Respuesta): Respuesta {
 	}
 }
 
-function todasLasCombinaciones(): number[][] {
+export function todasLasCombinaciones(): number[][] {
 	const cifras = Array.from({ length: 10 }, (_, i) => i);
 	return cifras.flatMap((a) =>
 		cifras.flatMap((b) => cifras.flatMap((c) => (a !== b && b !== c && a !== c ? [[a, b, c]] : [])))
@@ -393,7 +393,7 @@ function todasLasCombinaciones(): number[][] {
 }
 
 /** Lo que contestaría la cerradura a `prueba` si se abriera con `combinacion`. */
-const loQueDiria = (combinacion: number[], prueba: number[]): string =>
+export const loQueDiria = (combinacion: number[], prueba: number[]): string =>
 	prueba
 		.map((cifra, i) => {
 			if (combinacion[i] === cifra) return 'EnSuSitio';
@@ -402,7 +402,7 @@ const loQueDiria = (combinacion: number[], prueba: number[]): string =>
 		.join();
 
 /** La prueba que más reparte lo que aún es posible: así la taquilla se abre siempre a tiempo. */
-function laQueMasDice(todas: number[][], posibles: number[][]): number[] {
+export function laQueMasDice(todas: number[][], posibles: number[][]): number[] {
 	if (posibles.length <= 2) return posibles[0] ?? [];
 	let mejor = { prueba: posibles[0] ?? [], quedan: Infinity };
 	for (const prueba of [...posibles, ...todas]) {

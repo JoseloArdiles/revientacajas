@@ -4,20 +4,20 @@
 	import * as textos from '#lib/textos.ts';
 	import Piloto from './Piloto.svelte';
 
-	/** `late`: acaba de saltar la alarma. Dos latidos, o tres si es la general (canon K58). */
-	let { encendidos, late = 0 }: { encendidos: number; late?: number } = $props();
+	/** `de`: cuántos hay; en la máquina del Tuerto, dos. `late`: acaba de saltar la alarma. Dos latidos, o tres si es la general (canon K58). */
+	let { encendidos, de = textos.PILOTOS, late = 0 }: { encendidos: number; de?: number; late?: number } = $props();
 </script>
 
 <span class="alarmas" data-testid="alarmas">
 	<span class="pilotos" aria-hidden="true">
-		{#each { length: textos.PILOTOS }, i (i)}
+		{#each { length: de }, i (i)}
 			<Piloto
 				estado={i < encendidos ? 'rojo' : 'apagado'}
 				late={i === encendidos - 1 ? late : 0}
 			/>
 		{/each}
 	</span>
-	{textos.alarmas(encendidos)}
+	{textos.alarmas(encendidos, de)}
 </span>
 
 <style>

@@ -40,6 +40,7 @@ export type {
 	FichaError,
 	FiltroRepaso,
 	IdeaARevisar,
+	Golpe,
 	Intento,
 	JugadaMaquina,
 	Lectura,

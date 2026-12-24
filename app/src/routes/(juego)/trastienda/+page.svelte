@@ -45,6 +45,7 @@
 
 <Barra titulo="La trastienda" detalle="Relojería La Puntual" monedas={vista?.monedas}>
 	<a class="boton boton--secundario" href="/mercado"><Icono nombre="moneda" />El mercado del Tuerto</a>
+	<a class="boton boton--secundario" href="/clasico"><Icono nombre="taquilla" />La máquina del Tuerto</a>
 	<a class="boton boton--secundario" href="/"><Icono nombre="casa" />Volver a la portada</a>
 </Barra>
 

@@ -306,6 +306,9 @@
 		font-weight: 600;
 		cursor: pointer;
 	}
+	.otra strong {
+		white-space: pre-line;
+	}
 	.otra + .otra {
 		margin-top: var(--esp-3);
 		padding-top: var(--esp-3);

@@ -24,6 +24,7 @@ const DE_LA_PARTIDA = [
 	'/mercado',
 	'/mercado?ver=panuelos',
 	'/trastienda',
+	'/clasico',
 	'/repaso',
 	'/golpe-del-dia',
 	'/practica/C01.3'

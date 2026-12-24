@@ -45,7 +45,7 @@ const juntar = (fichas: readonly Ficha[]) => fichas.map((f) => f.texto).join('')
 export const lineaDeFicha = (fichas: readonly Ficha[], cual: number): number =>
 	juntar(fichas.slice(0, cual)).split('\n').length;
 
-/** Cada arreglo que se ofrece, en palabras: qué queda en cada línea. */
+/** Cada arreglo que se ofrece, en palabras: qué queda en cada línea, una debajo de otra. */
 export const arreglosEnPalabras = (
 	{ arreglos, zonas }: CuerpoArreglar,
 	fichas: readonly Ficha[]
@@ -57,7 +57,7 @@ export const arreglosEnPalabras = (
 				const linea = lineaDeFicha(fichas, zonas[i]?.desde ?? 0);
 				return valores.length > 1 ? `Línea ${linea}: ${queda}` : queda;
 			})
-			.join('. ')
+			.join('\n')
 	);
 
 /** Con qué empieza cada campo: los huecos, vacíos; las zonas, con lo que ya hay escrito. */

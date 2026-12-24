@@ -85,7 +85,7 @@ export const ruedasAlineadas = (alineadas: number, total: number): string =>
 export const ruedaEnEspera = (cual: number, vuelveTras: number): string =>
 	`La rueda ${cual} vuelve después de la rueda ${vuelveTras}`;
 
-export const alarmas = (pilotos: number): string => `Alarmas: ${pilotos} de ${PILOTOS}`;
+export const alarmas = (pilotos: number, de = PILOTOS): string => `Alarmas: ${pilotos} de ${de}`;
 
 /** Lo que sale en grande después de probar, en el orden en que lo decide el núcleo. */
 export const VEREDICTOS: Record<Veredicto, string> = {

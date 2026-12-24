@@ -22751,6 +22751,14 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     todavía no se venden.
 44. **Cada resultado enlaza con el Playground oficial**, con el programa puesto. Es un enlace: no se manda nada hasta que
     se pulsa.
+45. **La máquina del Tuerto (P36)** ya tiene su pantalla, y se entra por la trastienda. La taquilla de la estación y ella
+    comparten la combinación y las respuestas. Con cuatro y cinco cifras, las respuestas van con el signo y la leyenda
+    debajo: las palabras no caben.
+46. **El refuerzo de las paradas 0 a 2 (CO10):** 18 retos más, y cada ranura tiene dos tipos o más. El motor elige la
+    variante sin mirar la rueda de antes, así que dos seguidas pueden ser del mismo tipo.
+47. **La lámina L03** sale de una escena nueva del motor, el taller, con la operación `entregar`. El WASM de las láminas
+    queda en 118,9 de sus 120 KB: la próxima escena obliga a recortar o a subir el tope (6.12.1).
+48. **El decorado F03** está hecho en SVG con las variables del tema, como los otros tres (6,4 KB).
 
 ---
 
@@ -23795,7 +23803,7 @@ interfaz solo pinta lo que el núcleo decide.
 | AP21 | El golpe del siglo: giro, epílogo y créditos finales (P30) | 2-4 | CO07 | v0.6 |
 | AP22 [nuevo] | Pantallas de apoyo: ¿Quién juega? (P02), resúmenes de caja y de distrito (P14, P15), pausa (P23), confirmaciones (P27), estados vacíos (P29), atajos (P31), avisos (P32). **Hechas** todas | 4-7 | AP03 | H1-H2 |
 | AP23 [nuevo] | El mercado del Tuerto (P34) y la trastienda (P35). **Hechas** las dos en su versión mínima (6.15, punto 43) | 3-5 | AP03, NR15 | H2-v0.6 |
-| AP24 [nuevo] | Modos: golpe del día (P08.19), mesa de trabajo (P08.18), ronda del sereno (P08.17), máquina del Tuerto (P36) | 3-6 | AP08, NR11, NR15 | H2-v0.6 |
+| AP24 [nuevo] | Modos: golpe del día (P08.19), mesa de trabajo (P08.18), ronda del sereno (P08.17), máquina del Tuerto (P36). **Hechos** todos menos la ronda del sereno, que va en la v0.6 (U18) | 3-6 | AP08, NR11, NR15 | H2-v0.6 |
 | AP25 [nuevo, usuario U05] | **Versión temprana en abierto** (4.4.1, 4.5.1, 4.5.2, 4.8.2 y 4.11.3): placa y estado final en P01, enlace al modo clásico en el pie, apartado «Esta versión» en P24 (generado al compilar), estado «Sin servicio todavía» en P05 y P06, variante de P15 para la última parada publicada, P28-1 con la dirección nueva, franja «Versión de prueba», título y descripción en `app.html`; sus pruebas. **Hecho**; la franja de las versiones de prueba sale en `*.workers.dev` y falta verla allí | 1-2 | AP06, AP22, AP20 | H1 |
 | AP26 [nuevo, usuario U04] | Cliente de los datos de uso: proyección del diario a hechos, cola por partida en IndexedDB, lotes y reintentos, la pregunta en P05 y su diálogo en Ajustes, el ajuste de Tus datos, P37, P38, P27-11, P28-15, la casilla de la edad, «Borrar también lo enviado» en P27-1 y P27-10, estado vacío, versiones de lectura fácil, bandera `PUBLIC_DATOS_USO` y destino decidido al cargar según el origen. **Hecho**; falta la revisión de la política (DO07) y su versión de lectura fácil | 3-5 | AP08, AP14, NR16, WE06 | H1 |
 
@@ -23823,7 +23831,7 @@ interfaz solo pinta lo que el núcleo decide.
 | CO07 | Narrativa transversal: pistas sembradas del giro, giro, epílogo, voces de Montero y del Palanca | 4-7 | FP3 | v0.3-v0.6 |
 | CO08 | Banco Central: 6 fases (escritorio) y montaje guiado (web) | 8-12 | TA05, NR11 | v0.6 |
 | CO09 | Instrumentos de tus sesiones de prueba [usuario FP9]: pre y post test de 20 ítems, guion de sesión, plantilla de notas y, para cada sesión, un enunciado de escribir código que no hayas visto (lo prepara un agente y no lo abres hasta la sesión) | 2-3 | Ninguna | H1 |
-| CO10 [nuevo] | Lo que pide la sección de sistemas: las 3 razones de la pregunta del porqué en los retos de elegir, chuletas paralelas, 8 retos de prueba de acceso y 5 de examen por parada, 2 preguntas finales por plan del Jefe, reparto de los 557 retos en las 298 ranuras | 6-10 | CO03 | H1-v0.5 |
+| CO10 [nuevo] | Lo que pide la sección de sistemas: las 3 razones de la pregunta del porqué en los retos de elegir, chuletas paralelas, 8 retos de prueba de acceso y 5 de examen por parada, 2 preguntas finales por plan del Jefe, reparto de los 557 retos en las 298 ranuras. **Hecho en las paradas 0 a 2**: 101 retos, con el porqué donde el formato lo admite (6.15, punto 46) | 6-10 | CO03 | H1-v0.5 |
 
 Desglose orientativo de un distrito medio (CO03): plan del Jefe, 1-2 JP; 35 retos a 0,6-1 h cada
 uno (redacción, verificación y correcciones), 4-6 JP; guiones, 1-2 JP; caja del distrito, 1-2 JP;
@@ -23860,7 +23868,7 @@ ritmo de producción es **una caja por semana**:
 | A304 | ART-T03: la hucha (H1, la pide el prólogo), la caja del distrito y la cámara de banco (K127) | 3-5 | A301 | H1-H2 |
 | A305 | ART-T04 cerradura de cristal en corte | 2-4 | A301 | H1 |
 | A306 | ART-T09 Ferro: modelo y fotogramas. **Hecho en SVG**, con su andar en CSS, y no como render (6.15, punto 33) | 3-5 | A301 | H1-H2 |
-| A307 [canon] | **19** fondos en noche y día con capas (F00 a F15 con F06a y F06b, Fbanco y Fepi). La hoja de ruta estimaba 16-30 JP para 16. **Hechos** F00 a F02 en SVG | 19-36 [cálculo] | A308 | H1-v0.6 |
+| A307 [canon] | **19** fondos en noche y día con capas (F00 a F15 con F06a y F06b, Fbanco y Fepi). La hoja de ruta estimaba 16-30 JP para 16. **Hechos** F00 a F03 en SVG | 19-36 [cálculo] | A308 | H1-v0.6 |
 | A308 [canon] | Kit modular de ciudad, ciudad axonométrica y renders de las 17 obras de Herrumbre | 8-15 | A301 | H2-v0.5 |
 | A309 | Estuche de terciopelo en 3D | 1-2 | A301 | v0.6 |
 
@@ -23870,7 +23878,7 @@ ritmo de producción es **una caja por semana**:
 |---|---|---|---|---|
 | AU01 | Motor de audio: buses, subtítulos de sonido, mono, modo calma, silencio al perder el foco, bajar al leer. **Hecho** y conectado a Ajustes y a las pantallas; faltan los sonidos sueltos de los ambientes | 3-5 | AP01 | H1a-H1 |
 | AU02 | Efectos: selección CC0, grabación propia, edición, variaciones. **Hechos** los 21 de H1, sintetizados (`arte/audio/generar.mjs`); faltan escucharlos y las grabaciones propias | 5-9 | Ninguna | H1-H2 |
-| AU03 | Ambientes de 17 lugares (bucles de más de 60 s). **Hechos** los de la estación, los Casilleros y el Mercado, en bucles de 20 a 36 segundos | 6-10 | Ninguna | H1-v0.6 |
+| AU03 | Ambientes de 17 lugares (bucles de más de 60 s). **Hechos** los de la estación, los Casilleros, el Mercado y los Oficios, en bucles de 20 a 36 segundos | 6-10 | Ninguna | H1-v0.6 |
 | AU04 | Música del MVP (4 piezas de una capa). **Hechas** las cuatro, sintetizadas; falta escucharlas (6.15, punto 32) | 3-6 | U09 | H1 |
 | AU05 | Música de la 1.0 (18 arreglos del motivo, 4 capas) | 20-40, o encargo | U09 | H2-v0.6 |
 | AU06 | Mezcla final y normalización | 2-4 | Ninguna | H4 |

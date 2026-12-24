@@ -127,16 +127,22 @@ async function paginaConRespaldo(peticion: Request): Promise<Response> {
 async function redPrimero(peticion: Request): Promise<Response> {
 	try {
 		const respuesta = await fetch(peticion);
-		if (guardable(respuesta)) {
-			const copia = respuesta.clone();
-			const cache = await caches.open(cacheDe(peticion));
-			await cache.put(peticion, copia);
-		}
+		if (guardable(respuesta)) await guardar(peticion, respuesta);
 		return respuesta;
 	} catch (e) {
 		const guardada = await caches.match(peticion, { ignoreSearch: true });
 		if (guardada) return guardada;
 		throw e;
+	}
+}
+
+/** Guarda una copia. Si no se puede (sin espacio, por ejemplo), se sigue sin ella: la respuesta ya ha llegado. */
+async function guardar(peticion: Request, respuesta: Response): Promise<void> {
+	try {
+		const cache = await caches.open(cacheDe(peticion));
+		await cache.put(peticion.url, respuesta.clone());
+	} catch (e) {
+		console.warn('No se ha podido guardar una copia de', peticion.url, e);
 	}
 }
 
@@ -153,8 +159,7 @@ async function cachePrimero(peticion: Request): Promise<Response> {
 		// Sin copia: a la red. Si es un trozo de un audio, se pide el archivo entero para guardarlo.
 		const respuesta = await fetch(rango ? peticion.url : peticion);
 		if (!guardable(respuesta)) return respuesta;
-		const cache = await caches.open(cacheDe(peticion));
-		await cache.put(peticion.url, respuesta.clone());
+		await guardar(peticion, respuesta);
 		guardada = respuesta;
 	}
 	return rango ? trozo(guardada, rango) : guardada;

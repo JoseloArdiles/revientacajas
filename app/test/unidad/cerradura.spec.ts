@@ -203,7 +203,7 @@ test('cada arreglo se dice con su línea, y lo que se quita, con «nada»', () =
 	const codigo = fichas('let x;\nlet y;');
 	const zonas = [0, codigo.length - 1].map((desde) => ({ desde }));
 	const cuerpo = { tipo: 'Arreglar', zonas, arreglos: [['let mut', ' ']] };
-	expect(arreglosEnPalabras(cuerpo as never, codigo)[0]).toBe('Línea 1: `let mut`. Línea 2: nada');
+	expect(arreglosEnPalabras(cuerpo as never, codigo)[0]).toBe('Línea 1: `let mut`\nLínea 2: nada');
 	expect(arreglosEnPalabras({ ...cuerpo, arreglos: [['let mut']] } as never, codigo)).toEqual(['`let mut`']);
 });
 

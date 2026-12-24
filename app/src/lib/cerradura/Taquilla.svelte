@@ -1,9 +1,6 @@
 <script lang="ts">
 	// La taquilla de la estación (canon c.2 y K103): la primera caja, sin Rust todavía. Es el juego de la
 	// terminal: tres cifras distintas, seis intentos, y la cerradura contesta a cada uno.
-	//
-	// Cada rueda es un control de los que suben y bajan (`spinbutton`): se juega entera con el teclado, tocando
-	// el dial o con los botones de cada rueda.
 	import { onDestroy, tick } from 'svelte';
 	import { anunciador } from '#lib/director/anunciador.ts';
 	import { Director } from '#lib/director/director.ts';
@@ -11,15 +8,15 @@
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import { sonido } from '#lib/estado/sonido.svelte.ts';
-	import { consejo } from '#lib/ferro/consejos.svelte.ts';
 	import Barra from '#lib/interfaz/Barra.svelte';
 	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import Pausa from '#lib/interfaz/Pausa.svelte';
-	import type { Accion, Pista, VistaCaja, VistaCerradura } from '#lib/nucleo/motor.ts';
+	import type { Accion, VistaCaja, VistaCerradura } from '#lib/nucleo/motor.ts';
 	import * as textos from '#lib/textos.ts';
 	import AlAbrirla from './AlAbrirla.svelte';
-	import Dial from './Dial.svelte';
+	import Combinacion from './Combinacion.svelte';
+	import Respuestas from './Respuestas.svelte';
 	import { esAtajo } from './teclas.ts';
 
 	interface Props {
@@ -30,21 +27,13 @@
 
 	let { caja, taquilla, alAbrirse }: Props = $props();
 
-	/** Lo que quiere decir cada marca. El signo es el de la terminal, y nunca va solo. */
-	const MARCAS: Record<Pista, { signo: string; texto: string }> = {
-		EnSuSitio: { signo: '#', texto: 'en su sitio' },
-		EnOtroSitio: { signo: '~', texto: 'en otra rueda' },
-		NoEsta: { signo: '·', texto: 'no está' }
-	};
-
 	// svelte-ignore state_referenced_locally
 	let cifras = $state<(number | undefined)[]>(Array.from({ length: taquilla.cifras }));
-	let activa = $state(0);
+	let combinacion = $state<Combinacion>();
 	let aviso = $state('');
 	let ocupado = $state(false);
 	let abriendo = $state(false);
 	let enPausa = $state(false);
-	const ruedas: HTMLElement[] = $state([]);
 	let volver = $state<HTMLButtonElement>();
 
 	const deLaCaja = sonido.deUnaCaja();
@@ -92,48 +81,6 @@
 		return undefined;
 	});
 
-	function poner(rueda: number, cifra: number) {
-		cifras[rueda] = (cifra + 10) % 10;
-		sonido.tocar('dial_trinquete');
-		aviso = '';
-	}
-
-	function girar(rueda: number, cuanto: 1 | -1) {
-		const ahora = cifras[rueda];
-		// La primera vez, subir empieza por el 0 y bajar, por el 9.
-		poner(rueda, ahora === undefined ? (cuanto === 1 ? 0 : 9) : ahora + cuanto);
-		activa = rueda;
-	}
-
-	function enfocar(rueda: number) {
-		activa = Math.max(0, Math.min(taquilla.cifras - 1, rueda));
-		ruedas[activa]?.focus();
-	}
-
-	/** Pulsar una cifra del dial la pone en la rueda en la que se está, y pasa a la siguiente vacía. */
-	function delDial(cifra: number) {
-		poner(activa, cifra);
-		const vacia = cifras.findIndex((c) => c === undefined);
-		if (vacia !== -1) activa = vacia;
-	}
-
-	function teclaEnRueda(e: KeyboardEvent, rueda: number) {
-		if (e.ctrlKey || e.altKey || e.metaKey) return;
-		if (/^\d$/.test(e.key)) {
-			poner(rueda, Number(e.key));
-			enfocar(rueda + 1);
-		} else if (e.key === 'ArrowUp') girar(rueda, 1);
-		else if (e.key === 'ArrowDown') girar(rueda, -1);
-		else if (e.key === 'ArrowLeft') enfocar(rueda - 1);
-		else if (e.key === 'ArrowRight') enfocar(rueda + 1);
-		else if (e.key === 'Home') poner(rueda, 0);
-		else if (e.key === 'End') poner(rueda, 9);
-		else if (e.key === 'Backspace' || e.key === 'Delete') cifras[rueda] = undefined;
-		else if (e.key === 'Enter') void probar();
-		else return;
-		e.preventDefault();
-	}
-
 	function tecla(e: KeyboardEvent) {
 		if (e.key !== 'Escape' || !esAtajo(e) || abriendo) return;
 		e.preventDefault();
@@ -174,19 +121,21 @@
 		const vacia = cifras.findIndex((c) => c === undefined);
 		if (vacia !== -1) {
 			aviso = `Falta la cifra de la rueda ${vacia + 1}.`;
-			enfocar(vacia);
+			combinacion?.enfocar(vacia);
 			return;
 		}
 		await hacer({ tipo: 'ProbarCombinacion', caja: caja.id, combinacion: cifras.join('') });
 		await tick();
-		if (!abriendo) (volver ?? ruedas[activa])?.focus();
+		if (abriendo) return;
+		if (volver) volver.focus();
+		else combinacion?.volver();
 	}
 
 	async function otraVez() {
 		await hacer({ tipo: 'EmpezarCaja', parada: caja.parada, caja: caja.id });
 		cifras = Array.from({ length: taquilla.cifras });
 		await tick();
-		enfocar(0);
+		combinacion?.enfocar(0);
 	}
 </script>
 
@@ -211,48 +160,13 @@
 			<div class="mesa">
 				<section class="puerta" aria-labelledby="titulo-taquilla">
 					<h2 id="titulo-taquilla">Juego clásico, todavía sin Rust</h2>
-					<div class="dial" {@attach consejo('dial')}>
-						<Dial
-							dial={{ posiciones: 10, cifras: true, elegida: cifras[activa] }}
-							alElegir={enJuego ? delDial : undefined}
-						/>
-					</div>
-
-					<div class="ruedas" role="group" aria-label="La combinación">
-						{#each cifras as cifra, i (i)}
-							{@const nombre = `Rueda ${i + 1}`}
-							<div class={['rueda', i === activa && enJuego && 'activa']}>
-								<button
-									tabindex="-1"
-									aria-label="Subir la {nombre.toLowerCase()}"
-									disabled={!enJuego}
-									onclick={() => girar(i, 1)}><Icono nombre="subir" /></button
-								>
-								<div
-									bind:this={ruedas[i]}
-									class="cifra"
-									role="spinbutton"
-									tabindex={enJuego ? 0 : -1}
-									aria-label="{nombre} de {taquilla.cifras}"
-									aria-valuemin={0}
-									aria-valuemax={9}
-									aria-valuenow={cifra}
-									aria-valuetext={cifra === undefined ? 'sin girar' : String(cifra)}
-									aria-disabled={!enJuego}
-									onfocus={() => (activa = i)}
-									onkeydown={(e) => enJuego && teclaEnRueda(e, i)}
-								>
-									{cifra ?? '–'}
-								</div>
-								<button
-									tabindex="-1"
-									aria-label="Bajar la {nombre.toLowerCase()}"
-									disabled={!enJuego}
-									onclick={() => girar(i, -1)}><Icono nombre="bajar" /></button
-								>
-							</div>
-						{/each}
-					</div>
+					<Combinacion
+						bind:this={combinacion}
+						bind:cifras
+						{enJuego}
+						alCambiar={() => (aviso = '')}
+						alProbar={() => void probar()}
+					/>
 
 					<p class="aviso" role="alert">{aviso}</p>
 					<div class="botones">
@@ -288,20 +202,7 @@
 					{#if probadas === 0}
 						<p class="tenue">Aquí queda apuntado cada intento, con lo que dice de cada cifra.</p>
 					{:else}
-						<ol>
-							{#each taquilla.intentos as intento, i (i)}
-								<li>
-									{#each intento.cifras as cifra, k (k)}
-										{@const pista = intento.pistas[k] ?? 'NoEsta'}
-										<span class="respuesta {pista}">
-											<strong>{cifra}</strong>
-											<span class="signo" aria-hidden="true">{MARCAS[pista].signo}</span>
-											<span class="que">{MARCAS[pista].texto}</span>
-										</span>
-									{/each}
-								</li>
-							{/each}
-						</ol>
+						<Respuestas intentos={taquilla.intentos} />
 					{/if}
 					{#if enJuego}<p class="quedan">{quedan}.</p>{/if}
 				</section>
@@ -342,57 +243,6 @@
 		margin: 0;
 		font-size: 1.25rem;
 	}
-	.dial {
-		width: min(100%, 17rem);
-		margin: var(--esp-4) auto;
-	}
-	.ruedas {
-		display: flex;
-		justify-content: center;
-		gap: var(--esp-3);
-	}
-	.rueda {
-		display: grid;
-		gap: var(--esp-1);
-		justify-items: center;
-	}
-	.rueda button {
-		display: grid;
-		place-items: center;
-		width: 4rem;
-		min-height: var(--zona-pulsable);
-		padding: 0;
-		border: 0;
-		border-radius: var(--radio-boton);
-		background: none;
-		color: var(--texto);
-		cursor: pointer;
-	}
-	.rueda button:hover:enabled {
-		background: var(--esmalte);
-	}
-	.rueda button:disabled {
-		cursor: default;
-		opacity: 0.4;
-	}
-	.cifra {
-		display: grid;
-		place-items: center;
-		width: 4rem;
-		height: 4.5rem;
-		border-radius: var(--radio-campo);
-		background: var(--pizarra);
-		box-shadow: var(--grabado);
-		font-family: var(--fuente-codigo);
-		font-size: 2.25rem;
-		font-weight: 700;
-		font-variant-numeric: tabular-nums;
-	}
-	.activa .cifra {
-		box-shadow:
-			var(--grabado),
-			inset 0 0 0 2px var(--laton);
-	}
 	.aviso {
 		margin: var(--esp-3) 0 0;
 		color: var(--error);
@@ -424,70 +274,12 @@
 	.quedan {
 		font-weight: 600;
 	}
-	ol {
-		display: grid;
-		gap: var(--esp-2);
-		margin: 0;
-		padding: 0;
-		list-style: none;
-		counter-reset: intento;
-	}
-	li {
-		display: grid;
-		grid-template-columns: 1.5rem repeat(3, minmax(0, 1fr));
-		gap: var(--esp-2);
-		align-items: center;
-		max-width: none;
-		counter-increment: intento;
-	}
-	li::before {
-		content: counter(intento);
-		color: var(--texto-tenue);
-		text-align: right;
-	}
-	.respuesta {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: 0 var(--esp-2);
-		min-height: var(--zona-pulsable);
-		padding: var(--esp-2) var(--esp-3);
-		border-radius: var(--radio-campo);
-		background: var(--pizarra);
-		box-shadow: inset 0 -3px 0 var(--color);
-		line-height: 1.3;
-		--color: var(--borde);
-	}
-	.respuesta strong,
-	.signo {
-		font-family: var(--fuente-codigo);
-		font-size: 1.375rem;
-	}
-	.signo {
-		color: var(--color);
-		font-weight: 700;
-	}
-	.que {
-		font-size: 1rem;
-	}
-	.EnSuSitio {
-		--color: var(--exito);
-	}
-	.EnOtroSitio {
-		--color: var(--laton);
-	}
-	.NoEsta {
-		color: var(--texto-tenue);
-	}
 	@media (max-width: 599px) {
 		main {
 			padding: var(--esp-4) var(--esp-3);
 		}
 		.puerta {
 			padding: var(--esp-4);
-		}
-		.dial {
-			width: min(100%, 14rem);
 		}
 	}
 </style>
