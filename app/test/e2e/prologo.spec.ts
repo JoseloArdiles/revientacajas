@@ -39,7 +39,7 @@ for (const como of ['bien', 'fallando'] as const) {
 
 		await empezar(page);
 		await jugador.verEscena('Llegas tarde');
-		await leerElPlan(jugador, como, 9, 4);
+		await leerElPlan(jugador, como, 9, 5);
 
 		await jugador.abrirTaquilla();
 		await page.waitForURL('**/caja/taquilla/resumen');

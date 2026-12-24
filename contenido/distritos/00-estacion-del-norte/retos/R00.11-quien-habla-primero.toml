@@ -43,5 +43,5 @@ lineas = [6]
 razones = [
     { texto = "El programa empieza por `main`, esté donde esté", correcta = true },
     { texto = "El programa empieza por la primera línea del código", malentendido = "empieza-por-arriba" },
-    { texto = "Las funciones se ejecutan por orden alfabético", malentendido = "el-orden-logico" },
+    { texto = "`avisar` no se ejecuta nunca, porque no es `main`", malentendido = "solo-se-ejecuta-main" },
 ]

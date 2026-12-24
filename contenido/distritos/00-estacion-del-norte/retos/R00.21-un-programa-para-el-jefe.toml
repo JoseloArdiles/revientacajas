@@ -1,0 +1,59 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.21"
+tipo = "opcion_multiple"
+titulo = "Un programa para el Jefe"
+nivel = "N1"
+conceptos = ["C00.3", "C00.2"]
+estado = "borrador"
+enunciado = "Quieres que el Jefe ejecute este programa en su ordenador, que es como el tuyo pero no tiene Rust. ¿Qué tienes que llevarle?"
+codigo = '''
+fn main() {
+    println!("Quedamos a las once");
+}
+'''
+libro = "1.2"
+explicacion = """
+Rust hace falta para **compilar**. El programa que sale de ahí ya está traducido, y funciona solo: no necesita ni el
+código ni al Escribano. Por eso puedes dárselo a alguien que no haya oído hablar nunca de Rust.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Para qué sirve Rust: para traducir el código o para que el programa funcione después?" },
+    { herramienta = "rayos_x", texto = "Piensa qué trabajo queda por hacer en el ordenador del Jefe. ¿Falta traducir algo?" },
+    { herramienta = "chuleta", texto = "Para leer un libro traducido no hace falta llevar a quien lo tradujo." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Quedamos a las once
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "Solo el programa ya compilado"
+correcta = true
+al_acertar = "Eso es: la traducción ya está hecha y no hay que repetirla."
+
+[[opcion_multiple.opciones]]
+texto = "Solo el código, para que lo ejecute"
+malentendido = "el-codigo-es-el-programa"
+feedback = "Con el código solo no podría hacer nada: su ordenador no entiende ese texto, y allí no hay nadie que lo traduzca."
+
+[[opcion_multiple.opciones]]
+texto = "El programa y también el código"
+malentendido = "el-programa-necesita-el-codigo"
+feedback = "Van siempre tan juntos que parece que se necesiten. El código te hace falta a ti, para cambiar algo; el programa ya no lo usa."
+
+[[opcion_multiple.opciones]]
+texto = "El programa, y Rust para que funcione"
+malentendido = "rust-para-ejecutar"
+feedback = "Hay lenguajes que sí lo piden: hay que tenerlos instalados para ejecutar lo que se escribe con ellos. Un programa de Rust, una vez compilado, va solo."
+
+[porque]
+razones = [
+    { texto = "Lo que se ejecuta ya está traducido", correcta = true },
+    { texto = "Todos los ordenadores entienden Rust", malentendido = "el-codigo-es-el-programa" },
+    { texto = "El Escribano va dentro de cada programa", malentendido = "el-escribano-ejecuta" },
+]

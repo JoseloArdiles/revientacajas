@@ -1,0 +1,158 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R01.35. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.35-las-llaves-llegan-despues.toml
+---
+{
+  "reto": "R01.35",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Tengo 6 llaves\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada llenar=let llaves = 6;",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `llaves`",
+          "linea": 2,
+          "columna": 9,
+          "texto": "warning: unused variable: `llaves`\n --> src/main.rs:2:9\n  |\n2 |     let llaves: u32;\n  |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_llaves`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "Tengo 6 llaves\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta llenar=mut llaves = 6;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "invalid variable declaration",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error: invalid variable declaration\n --> src/main.rs:3:5\n  |\n3 |     mut llaves = 6;\n  |     ^^^\n  |\nhelp: missing keyword\n  |\n3 |     let mut llaves = 6;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "missing keyword"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 3,
+          "columna": 5,
+          "texto": "warning: variable does not need to be mutable\n --> src/main.rs:3:5\n  |\n3 |     mut llaves = 6;\n  |     ----^^^^^^\n  |     |\n  |     help: remove this `mut`\n  |\n  = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `llaves`",
+          "linea": 2,
+          "columna": 9,
+          "texto": "warning: unused variable: `llaves`\n --> src/main.rs:2:9\n  |\n2 |     let llaves: u32;\n  |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_llaves`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta llenar=llaves = 6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found `println`",
+          "linea": 3,
+          "columna": 15,
+          "texto": "error: expected `;`, found `println`\n --> src/main.rs:3:15\n  |\n3 |     llaves = 6\n  |               ^ help: add `;` here\n4 |     println!(\"Tengo {llaves} llaves\");\n  |     ------- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta llenar=llaves == 6;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0381",
+          "mensaje": "used binding `llaves` isn't initialized",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0381]: used binding `llaves` isn't initialized\n --> src/main.rs:3:5\n  |\n2 |     let llaves: u32;\n  |         ------ binding declared here but left uninitialized\n3 |     llaves == 6;\n  |     ^^^^^^ `llaves` used here but it isn't initialized\n  |\nhelp: consider assigning a value\n  |\n2 |     let llaves: u32 = 42;\n  |                     ++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`llaves` used here but it isn't initialized",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "binding declared here but left uninitialized",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider assigning a value"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

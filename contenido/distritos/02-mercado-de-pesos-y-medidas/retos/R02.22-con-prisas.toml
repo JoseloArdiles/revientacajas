@@ -15,7 +15,7 @@ fn main() {
 '''
 libro = "3.2"
 explicacion = """
-254 y 5 son 259, y un `u8` acaba en el 255. Con `cargo run` a secas, el programa se detendría. En
+254 y 5 son 259, y un `u8` acaba en el 255. Con un `cargo run` normal, el programa se detendría. En
 [[modo-optimizado|modo optimizado]] nadie comprueba la cuenta, y las ruedas dan la vuelta: 255, 0, 1, 2 y 3. El programa
 termina sin una queja, y el número está mal.
 """
@@ -49,7 +49,7 @@ feedback = "Una báscula de verdad se quedaría ahí. Estas ruedas no tienen fre
 [[opcion_multiple.opciones]]
 texto = "Se detiene en la línea 3"
 malentendido = "release-solo-es-mas-rapido"
-feedback = "Eso pasa con `cargo run` a secas. El modo optimizado no solo va más deprisa: también deja de comprobar las cuentas."
+feedback = "Eso pasa con un `cargo run` normal. El modo optimizado no solo va más deprisa: también deja de comprobar las cuentas."
 
 [[opcion_multiple.opciones]]
 texto = "El Escribano no lo deja compilar"

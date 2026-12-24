@@ -1,0 +1,109 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R00.23. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/00-estacion-del-norte/retos/R00.23-la-luz-del-anden.toml
+---
+{
+  "reto": "R00.23",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Último tren: 2:15\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta marca=/",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `/`",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error: expected expression, found `/`\n --> src/main.rs:3:5\n  |\n3 |     / Apagar la luz del andén\n  |     ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta marca=#",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `[`, found `Apagar`",
+          "linea": 3,
+          "columna": 7,
+          "texto": "error: expected one of `!` or `[`, found `Apagar`\n --> src/main.rs:3:7\n  |\n3 |     # Apagar la luz del andén\n  |       ^^^^^^ expected one of `!` or `[`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `[`",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas marca=/",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `/`",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error: expected expression, found `/`\n --> src/main.rs:3:5\n  |\n3 |     / Apagar la luz del andén\n  |     ^ expected expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected expression",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas marca=//",
+      "compila": true,
+      "salida": "Último tren: 2:15\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas marca=#",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `[`, found `Apagar`",
+          "linea": 3,
+          "columna": 7,
+          "texto": "error: expected one of `!` or `[`, found `Apagar`\n --> src/main.rs:3:7\n  |\n3 |     # Apagar la luz del andén\n  |       ^^^^^^ expected one of `!` or `[`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `[`",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

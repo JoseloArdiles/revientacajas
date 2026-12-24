@@ -20,7 +20,7 @@ aparece un problema, no hay programa, y no se ejecuta nada.
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Entiende el ordenador directamente el texto que escribes, o hace falta alguien en medio?" },
     { herramienta = "rayos_x", texto = "Fíjate en el orden: ¿el Escribano revisa antes o después de que el programa se mueva?" },
-    { herramienta = "chuleta", texto = "La orden `cargo build` solo hace la primera mitad: deja el programa listo, pero no lo pone en marcha." },
+    { herramienta = "chuleta", texto = "La orden `cargo build` solo hace la primera mitad: traduce el código y ahí se queda, sin poner nada en marcha." },
 ]
 
 [verificacion]

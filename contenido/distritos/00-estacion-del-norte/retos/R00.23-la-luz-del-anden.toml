@@ -1,0 +1,53 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.23"
+tipo = "hueco"
+titulo = "La luz del andén"
+nivel = "N1"
+conceptos = ["C00.6"]
+estado = "borrador"
+enunciado = "La línea 3 es una nota para quien venga después. Márcala para que el Escribano se la salte:"
+codigo = '''
+fn main() {
+    println!("Último tren: 2:15");
+    @@marca@@ Apagar la luz del andén
+}
+'''
+libro = "3.4"
+explicacion = """
+Un [[comentario]] empieza por dos barras seguidas, `//`, y llega hasta el final de la línea. Con otra marca, el Escribano
+no sabe que es una nota: intenta leerla como si fuera código, y el programa no compila.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cómo le dices al Escribano que una línea no es para él?" },
+    { herramienta = "rayos_x", texto = "La línea 3 no lleva comillas ni `;`. Es una frase para personas, y falta la señal del principio.", lineas = [3] },
+    { herramienta = "chuleta", texto = "Así se deja una nota: `// Dar cuerda al reloj`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Último tren: 2:15
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["/", "//", "#"]
+
+[[hueco.huecos]]
+id = "marca"
+ancho = 2
+aceptadas = [{ texto = "//" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "/"
+malentendido = "otra-marca-de-comentario"
+feedback = "Es el símbolo bueno, pero falta uno. Una sola `/` es el signo de dividir, y el Escribano no encuentra qué dividir."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 3 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "#"
+malentendido = "otra-marca-de-comentario"
+feedback = "Así se marcan las notas en otros lenguajes, como Python. En Rust, `#` sirve para otra cosa, y el Escribano intenta leer lo que viene detrás."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 3 }]

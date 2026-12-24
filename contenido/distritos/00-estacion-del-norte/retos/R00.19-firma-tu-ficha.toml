@@ -21,7 +21,7 @@ Acabas de escribir tus dos primeras líneas de Rust. `fn main() {` abre la puert
 final la cierra. `println!` va con su `!`, el texto entre comillas y un `;` al terminar.
 """
 pistas = [
-    { herramienta = "estetoscopio", texto = "La primera línea es la misma en todos los programas que has visto hoy." },
+    { herramienta = "estetoscopio", texto = "La puerta se escribe igual en todos los programas: mira cualquiera de los de hoy." },
     { herramienta = "rayos_x", texto = "La línea 4 tiene la misma forma que la que te falta: solo cambia el texto.", lineas = [4] },
     { herramienta = "chuleta", texto = "Para imprimir `Hola` se escribe `println!(\"Hola\");`: la exclamación, los paréntesis, las comillas y el punto y coma." },
 ]

@@ -1,0 +1,111 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R02.36. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/02-mercado-de-pesos-y-medidas/retos/R02.36-el-ultimo-precio.toml
+---
+{
+  "reto": "R02.36",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "unconditional_panic",
+          "mensaje": "this operation will panic at runtime",
+          "linea": 3,
+          "columna": 35,
+          "texto": "error: this operation will panic at runtime\n --> src/main.rs:3:35\n  |\n3 |     println!(\"El último vale {}\", precios[3]);\n  |                                   ^^^^^^^^^^ index out of bounds: the length is 3 but the index is 3\n  |\n  = note: `#[deny(unconditional_panic)]` on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "index out of bounds: the length is 3 but the index is 3",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[deny(unconditional_panic)]` on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo cual=2",
+      "compila": true,
+      "salida": "El último vale 7\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo cual=precios.len() - 1",
+      "compila": true,
+      "salida": "El último vale 7\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto cual=7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "unconditional_panic",
+          "mensaje": "this operation will panic at runtime",
+          "linea": 3,
+          "columna": 35,
+          "texto": "error: this operation will panic at runtime\n --> src/main.rs:3:35\n  |\n3 |     println!(\"El último vale {}\", precios[7]);\n  |                                   ^^^^^^^^^^ index out of bounds: the length is 3 but the index is 7\n  |\n  = note: `#[deny(unconditional_panic)]` on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "index out of bounds: the length is 3 but the index is 7",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[deny(unconditional_panic)]` on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto cual=1",
+      "compila": true,
+      "salida": "El último vale 12\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecto cual=-1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "negative integers cannot be used to index on a `[{integer}; 3]`",
+          "linea": 3,
+          "columna": 43,
+          "texto": "error: negative integers cannot be used to index on a `[{integer}; 3]`\n --> src/main.rs:3:43\n  |\n3 |     println!(\"El último vale {}\", precios[-1]);\n  |                                           ^^ cannot use a negative integer for indexing on `[{integer}; 3]`\n  |\nhelp: to access an element starting from the end of the `[{integer}; 3]`, compute the index\n  |\n3 |     println!(\"El último vale {}\", precios[precios.len() -1]);\n  |                                           +++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot use a negative integer for indexing on `[{integer}; 3]`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "to access an element starting from the end of the `[{integer}; 3]`, compute the index"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R01.32. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.32-un-nombre-sin-casillero.toml
+---
+{
+  "reto": "R01.32",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `cajas` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `cajas` in this scope\n --> src/main.rs:2:5\n  |\n2 |     cajas = 3;\n  |     ^^^^^\n  |\nhelp: you might have meant to introduce a new binding\n  |\n2 |     let cajas = 3;\n  |     +++",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to introduce a new binding"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `cajas` in this scope",
+          "linea": 3,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find value `cajas` in this scope\n --> src/main.rs:3:20\n  |\n3 |     println!(\"Hay {cajas} cajas\");\n  |                    ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

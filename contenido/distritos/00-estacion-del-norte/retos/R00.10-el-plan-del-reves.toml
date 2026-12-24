@@ -16,8 +16,8 @@ fn main() {
 libro = "1.2"
 explicacion = """
 El ordenador no sabe que para abrir una caja hay que haber llegado antes. Sigue las instrucciones **en el
-orden en que están escritas**, de arriba abajo, aunque el plan no tenga ni pies ni cabeza. Poner el orden es
-trabajo tuyo.
+orden en que están escritas**, de arriba abajo, aunque el plan no tenga sentido. Poner el orden es trabajo
+tuyo.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Quién decide el orden: el sentido común o el sitio que ocupa cada línea?" },

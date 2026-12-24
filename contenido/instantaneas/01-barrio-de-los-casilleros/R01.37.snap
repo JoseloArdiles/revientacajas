@@ -1,0 +1,532 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R01.37. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/01-barrio-de-los-casilleros/retos/R01.37-el-fondo-de-la-banda.toml
+---
+{
+  "reto": "R01.37",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Antes: 15\nDespués: 40\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa fondo = 25;",
+      "compila": true,
+      "salida": "Antes: 15\nDespués: 25\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←5",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `fondo` is never read",
+          "linea": 6,
+          "columna": 5,
+          "texto": "warning: value assigned to `fondo` is never read\n --> src/main.rs:6:5\n  |\n6 |     fondo += 25;\n  |     ^^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Antes: 15\nDespués: 15\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←4",
+      "compila": true,
+      "salida": "Antes: 40\nDespués: 40\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←6,6←4",
+      "compila": true,
+      "salida": "Después: 40\nAntes: 40\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←6,5←4,6←5",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `fondo` is never read",
+          "linea": 6,
+          "columna": 5,
+          "texto": "warning: value assigned to `fondo` is never read\n --> src/main.rs:6:5\n  |\n6 |     fondo += 25;\n  |     ^^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Después: 15\nAntes: 15\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←6,6←4",
+      "compila": true,
+      "salida": "Después: 15\nAntes: 40\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3",
+      "compila": true,
+      "salida": "Antes: 10\nDespués: 40\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3,5←6,6←5",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `fondo` is never read",
+          "linea": 6,
+          "columna": 5,
+          "texto": "warning: value assigned to `fondo` is never read\n --> src/main.rs:6:5\n  |\n6 |     fondo += 25;\n  |     ^^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Antes: 10\nDespués: 15\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←3",
+      "compila": true,
+      "salida": "Antes: 10\nDespués: 40\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←6,6←3",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `fondo` is never read",
+          "linea": 6,
+          "columna": 5,
+          "texto": "warning: value assigned to `fondo` is never read\n --> src/main.rs:6:5\n  |\n6 |     fondo += 5;\n  |     ^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Antes: 10\nDespués: 35\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,5←3,6←5",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `fondo` is never read",
+          "linea": 5,
+          "columna": 5,
+          "texto": "warning: value assigned to `fondo` is never read\n --> src/main.rs:5:5\n  |\n5 |     fondo += 5;\n  |     ^^^^^^^^^^ this value is reassigned later and never used\n6 |     fondo += 25;\n  |     ----------- `fondo` is overwritten here before the previous value is read\n  |\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this value is reassigned later and never used",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`fondo` is overwritten here before the previous value is read",
+              "linea": 6
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `fondo` is never read",
+          "linea": 6,
+          "columna": 5,
+          "texto": "warning: value assigned to `fondo` is never read\n --> src/main.rs:6:5\n  |\n6 |     fondo += 25;\n  |     ^^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            }
+          ]
+        }
+      ],
+      "salida": "Antes: 10\nDespués: 10\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←6,6←3",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `fondo` is never read",
+          "linea": 5,
+          "columna": 5,
+          "texto": "warning: value assigned to `fondo` is never read\n --> src/main.rs:5:5\n  |\n5 |     fondo += 25;\n  |     ^^^^^^^^^^^ this value is reassigned later and never used\n6 |     fondo += 5;\n  |     ---------- `fondo` is overwritten here before the previous value is read\n  |\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this value is reassigned later and never used",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`fondo` is overwritten here before the previous value is read",
+              "linea": 6
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `fondo` is never read",
+          "linea": 6,
+          "columna": 5,
+          "texto": "warning: value assigned to `fondo` is never read\n --> src/main.rs:6:5\n  |\n6 |     fondo += 5;\n  |     ^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            }
+          ]
+        }
+      ],
+      "salida": "Antes: 10\nDespués: 10\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←4",
+      "compila": true,
+      "salida": "Antes: 40\nDespués: 40\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←6,6←4",
+      "compila": true,
+      "salida": "Después: 40\nAntes: 40\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←3",
+      "compila": true,
+      "salida": "Antes: 35\nDespués: 40\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←6,6←3",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `fondo` is never read",
+          "linea": 6,
+          "columna": 5,
+          "texto": "warning: value assigned to `fondo` is never read\n --> src/main.rs:6:5\n  |\n6 |     fondo += 5;\n  |     ^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Antes: 35\nDespués: 35\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←3,6←4",
+      "compila": true,
+      "salida": "Después: 35\nAntes: 40\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←6,5←4,6←3",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `fondo` is never read",
+          "linea": 6,
+          "columna": 5,
+          "texto": "warning: value assigned to `fondo` is never read\n --> src/main.rs:6:5\n  |\n6 |     fondo += 5;\n  |     ^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Después: 35\nAntes: 35\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,5←4,6←5",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `fondo` is never read",
+          "linea": 6,
+          "columna": 5,
+          "texto": "warning: value assigned to `fondo` is never read\n --> src/main.rs:6:5\n  |\n6 |     fondo += 25;\n  |     ^^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Después: 10\nAntes: 15\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←3,6←4",
+      "compila": true,
+      "salida": "Después: 10\nAntes: 40\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←6,5←3,6←5",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `fondo` is never read",
+          "linea": 5,
+          "columna": 5,
+          "texto": "warning: value assigned to `fondo` is never read\n --> src/main.rs:5:5\n  |\n5 |     fondo += 5;\n  |     ^^^^^^^^^^ this value is reassigned later and never used\n6 |     fondo += 25;\n  |     ----------- `fondo` is overwritten here before the previous value is read\n  |\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this value is reassigned later and never used",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`fondo` is overwritten here before the previous value is read",
+              "linea": 6
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `fondo` is never read",
+          "linea": 6,
+          "columna": 5,
+          "texto": "warning: value assigned to `fondo` is never read\n --> src/main.rs:6:5\n  |\n6 |     fondo += 25;\n  |     ^^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            }
+          ]
+        }
+      ],
+      "salida": "Después: 10\nAntes: 10\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←6,6←3",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `fondo` is never read",
+          "linea": 5,
+          "columna": 5,
+          "texto": "warning: value assigned to `fondo` is never read\n --> src/main.rs:5:5\n  |\n5 |     fondo += 25;\n  |     ^^^^^^^^^^^ this value is reassigned later and never used\n6 |     fondo += 5;\n  |     ---------- `fondo` is overwritten here before the previous value is read\n  |\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this value is reassigned later and never used",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`fondo` is overwritten here before the previous value is read",
+              "linea": 6
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `fondo` is never read",
+          "linea": 6,
+          "columna": 5,
+          "texto": "warning: value assigned to `fondo` is never read\n --> src/main.rs:6:5\n  |\n6 |     fondo += 5;\n  |     ^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            }
+          ]
+        }
+      ],
+      "salida": "Después: 10\nAntes: 10\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←3,6←4",
+      "compila": true,
+      "salida": "Después: 10\nAntes: 40\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←6,4←5,5←4,6←3",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `fondo` is never read",
+          "linea": 6,
+          "columna": 5,
+          "texto": "warning: value assigned to `fondo` is never read\n --> src/main.rs:6:5\n  |\n6 |     fondo += 5;\n  |     ^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Después: 10\nAntes: 35\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

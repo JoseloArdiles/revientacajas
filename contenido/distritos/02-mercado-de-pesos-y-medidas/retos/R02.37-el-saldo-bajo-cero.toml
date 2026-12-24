@@ -1,0 +1,57 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.37"
+tipo = "predecir_salida"
+titulo = "El saldo bajo cero"
+nivel = "N3"
+conceptos = ["C02.9", "C02.4", "C02.1"]
+estado = "borrador"
+enunciado = "Alguien pasó a `u8` un saldo que estaba por debajo de cero, y luego quiso sacar la mitad. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let saldo = -3;
+    let apunte = saldo as u8;
+    let mitad = apunte as f64 / 2.0;
+    println!("{saldo} {apunte} {mitad}");
+}
+'''
+libro = "3.2"
+explicacion = """
+Un `u8` va del 0 al 255 y no tiene negativos. Con `as`, un -3 da la vuelta: 256 menos 3 son 253, y nadie avisa. La línea 4
+pasa ese 253 a `f64` antes de dividir, así que la mitad conserva su decimal: 126.5. Y `saldo` sigue siendo -3, porque `as`
+no lo toca.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hace `as` cuando el número no cabe en el tipo nuevo: avisa, se queda en el borde o da la vuelta?" },
+    { herramienta = "rayos_x", texto = "Baja desde el 0 dando la vuelta: después del 0 viene el 255, luego el 254... Son tres pasos.", lineas = [3] },
+    { herramienta = "chuleta", texto = "`-1 as u8` es 255. Y `5 as f64 / 2.0` es 2.5: con un `f64`, la división conserva los decimales." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+-3 253 126.5
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+-3 0 0
+'''
+malentendido = "el-negativo-se-queda-en-cero"
+feedback = "El 0 es el borde de un `u8`, y parece lógico que se quede ahí. Pero `as` entre enteros no se para en el borde: da la vuelta."
+
+[[predecir_salida.conocidas]]
+salida = '''
+-3 3 1.5
+'''
+malentendido = "as-quita-el-signo"
+feedback = "Quitar el signo sería lo cómodo, y la mitad de 3 está bien calculada. Pero `as` no hace eso: baja tres pasos desde el 0, dando la vuelta."
+
+[[predecir_salida.conocidas]]
+salida = '''
+-3 253 126
+'''
+malentendido = "la-division-siempre-es-entera"
+feedback = "El 253 es lo difícil, y lo tienes. La división es entre números con punto, porque `apunte` ha pasado antes a `f64`: el .5 se conserva."

@@ -46,7 +46,7 @@ al_acertar = "El puesto cabe: 90 queda lejos del tope."
 [[opcion_multiple.opciones]]
 texto = "El número de un cajón, del 1 al 256"
 malentendido = "el-tope-es-256"
-feedback = "Todos menos uno. Un `u8` vale 256 cosas distintas, pero como empieza en el 0, acaba en el 255."
+feedback = "Todos menos uno. Un `u8` puede valer 256 cosas distintas, pero como empieza en el 0, acaba en el 255."
 
 [[opcion_multiple.opciones]]
 texto = "La planta de una cámara, de la -3 a la 5"

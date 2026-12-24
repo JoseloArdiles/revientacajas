@@ -1,0 +1,67 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.36"
+tipo = "arreglar"
+titulo = "El último precio"
+nivel = "N2"
+conceptos = ["C02.8"]
+estado = "borrador"
+enunciado = "Hay tres precios, y este programa pide una posición que no existe. Cámbiala para que imprima `El último vale 7`:"
+codigo = '''
+fn main() {
+    let precios = [30, 12, 7];
+    println!("El último vale {}", precios[@@cual:3@@]);
+}
+'''
+libro = "3.2"
+explicacion = """
+Se cuenta desde el 0: los tres precios están en las posiciones 0, 1 y 2. La 3 no existe, y el Escribano lo ve sin ejecutar
+nada: norma `unconditional_panic`. La última posición es siempre la longitud menos uno, y con `precios.len() - 1` no hace
+falta ni contar.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Por qué número se empieza a contar en un array?" },
+    { herramienta = "rayos_x", texto = "Pon el dedo en el primer precio y cuenta en voz alta: «cero, uno...». ¿En qué número acabas?", lineas = [2] },
+    { herramienta = "chuleta", texto = "Con `let pisos = [8, 5];`, `pisos[0]` es 8 y `pisos[1]` es 5." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "unconditional_panic", linea = 3 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+El último vale 7
+'''
+
+[[arreglar.arreglos]]
+zonas = { cual = "2" }
+recomendado = true
+nota = "Tres precios, tres posiciones: 0, 1 y 2."
+
+[[arreglar.arreglos]]
+zonas = { cual = "precios.len() - 1" }
+nota = "También vale, y sirve para un array de cualquier tamaño: la longitud menos uno es siempre la última posición."
+
+[[arreglar.incorrectos]]
+zonas = { cual = "7" }
+malentendido = "la-posicion-es-el-valor"
+feedback = "El 7 es el precio que buscas, y entre corchetes no va el precio, sino el número del casillero donde está."
+resultado = "no_compila"
+errores = [{ codigo = "unconditional_panic", linea = 3 }]
+
+[[arreglar.incorrectos]]
+zonas = { cual = "1" }
+malentendido = "posiciones-desde-uno"
+feedback = "Ahora compila, pero imprime 12, que es el de en medio. La posición 1 es la segunda, porque la primera es la 0."
+resultado = "compila"
+salida = '''
+El último vale 12
+'''
+
+[[arreglar.incorrectos]]
+zonas = { cual = "-1" }
+malentendido = "posiciones-negativas"
+feedback = "En algunos lenguajes, el -1 es el último. En Rust las posiciones no bajan de cero: hay que decir cuál es, o calcularla con la longitud."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 3 }]

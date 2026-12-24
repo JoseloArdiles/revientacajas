@@ -1,0 +1,54 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.35"
+tipo = "hueco"
+titulo = "El recibo del reloj"
+nivel = "N1"
+conceptos = ["C02.7", "C02.8"]
+estado = "borrador"
+enunciado = "Un recibo junta dos datos: qué se ha pesado y cuántos gramos son. Elige cómo se guardan juntos para que imprima `Reloj: 90 gramos`:"
+codigo = '''
+fn main() {
+    let recibo = @@juntos@@;
+    println!("{}: {} gramos", recibo.0, recibo.1);
+}
+'''
+libro = "3.2"
+explicacion = """
+Una [[tupla]] junta valores de tipos distintos entre paréntesis y separados por comas: aquí, un texto y un número. Cada
+pieza se pide por su puesto, y se cuenta desde el 0: `recibo.0` es el nombre y `recibo.1`, los gramos.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un texto y un número son tipos distintos. ¿Qué deja guardarlos juntos?" },
+    { herramienta = "rayos_x", texto = "La línea 3 pide dos piezas con un punto y un número. ¿Qué ficha tiene dos piezas de verdad?", lineas = [3] },
+    { herramienta = "chuleta", texto = "`let sala = (\"Oro\", 4);` guarda dos piezas, y `sala.1` es 4." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Reloj: 90 gramos
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ['["Reloj", 90]', '("Reloj", 90)', '("Reloj, 90")']
+
+[[hueco.huecos]]
+id = "juntos"
+ancho = 13
+aceptadas = [{ texto = '("Reloj", 90)' }]
+
+[[hueco.huecos.incorrectas]]
+texto = '["Reloj", 90]'
+malentendido = "el-array-mezcla-tipos"
+feedback = "Son dos piezas, bien separadas. Pero con corchetes es un array, y en un array todo tiene que ser del mismo tipo."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 2 }]
+
+[[hueco.huecos.incorrectas]]
+texto = '("Reloj, 90")'
+malentendido = "las-comillas-juntan-datos"
+feedback = "Están los dos datos y los paréntesis, pero la coma ha quedado dentro de las comillas. Así solo hay una pieza: un texto."
+resultado = "no_compila"
+errores = [{ codigo = "E0609", linea = 3 }]
+avisos = ["unused_parens"]

@@ -37,7 +37,7 @@ pide_linea = true
 [[compila.motivos]]
 texto = "250 más 10 no caben en un `u8`, y el Escribano lo ve"
 malentendido = "el-compilador-lo-ve-todo"
-feedback = "No caben, es verdad. Pero `cerrojos` lleva `mut`, y ahí el Escribano no echa la cuenta. Sin `mut` y con un `let total`, sí la haría."
+feedback = "No caben, es verdad. Pero `cerrojos` lleva `mut`, y ahí el Escribano no hace la cuenta. Sin `mut` y con un `let total`, sí la haría."
 
 [[compila.motivos]]
 texto = "Una variable `u8` no se puede cambiar con `+=`"
@@ -59,7 +59,7 @@ salida = '''
 4
 '''
 malentendido = "release-solo-es-mas-rapido"
-feedback = "Eso saldría en modo optimizado, donde nadie comprueba la cuenta. Con `cargo run` a secas, Rust la comprueba y se detiene."
+feedback = "Eso saldría en modo optimizado, donde nadie comprueba la cuenta. Con `cargo run`, sin nada más, Rust la comprueba y se detiene."
 
 [[compila.salidas]]
 salida = '''

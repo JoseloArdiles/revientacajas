@@ -42,7 +42,7 @@ aceptadas = [{ texto = "+=" }]
 [[hueco.huecos.incorrectas]]
 texto = "="
 malentendido = "el-compuesto-sustituye"
-feedback = "`=` a secas guarda el 5 y se olvida del 10 que había. Saldría «Botín: 5»."
+feedback = "Con `=` se guarda el 5 y se pierde el 10 que había. Saldría «Botín: 5»."
 resultado = "compila"
 avisos = ["unused_assignments"]
 salida = '''

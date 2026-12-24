@@ -1,0 +1,40 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R00.22"
+tipo = "senalar"
+titulo = "Ni una sola frase"
+nivel = "N1"
+conceptos = ["C00.3", "C00.5"]
+estado = "borrador"
+enunciado = "Tecleas `cargo run` y no sale ninguna de las tres frases, ni siquiera la primera. Solo una línea está mal escrita:"
+codigo = '''
+fn main() {
+    println!("Paso el control");
+    println!("Subo al vagón");
+    println("Me siento al fondo");
+}
+'''
+libro = "1.2"
+explicacion = """
+A la línea 4 le falta el `!`. El Escribano revisa el código **entero** antes de que nada se mueva, y con un solo error no
+hay programa. Las líneas 2 y 3 están bien, pero no llegan a ejecutarse: no hay nada que ejecutar.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿El Escribano revisa línea a línea mientras el programa funciona, o lo revisa todo antes?" },
+    { herramienta = "rayos_x", texto = "Las tres líneas de dentro se parecen mucho. Compáralas símbolo a símbolo, hasta el paréntesis.", lineas = [2, 3, 4] },
+    { herramienta = "chuleta", texto = "Las órdenes `println!` y `panic!` llevan siempre su símbolo pegado al nombre." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0423", linea = 4 }]
+
+[senalar]
+pregunta = "Toca la línea que impide que se ejecuten las demás."
+lineas = [4]
+
+[porque]
+razones = [
+    { texto = "Se revisa todo antes de ejecutar: basta un error", correcta = true },
+    { texto = "Las líneas 2 y 3 sí se ejecutan, pero no se ven", malentendido = "compila-lo-que-puede" },
+    { texto = "El programa se para al llegar a la línea 4", malentendido = "primero-se-ejecuta" },
+]

@@ -80,6 +80,6 @@ feedback = "El programa no enseña su propio código: solo aparece lo que se man
 [porque]
 razones = [
     { texto = "La línea 3 empieza por `//`: es una nota", correcta = true },
-    { texto = "La línea 3 se ejecutará cuando termine la 4", malentendido = "comentarios-se-ejecutan" },
-    { texto = "`println!` solo funciona una línea sí y otra no", malentendido = "un-solo-println" },
+    { texto = "Las `//` esconden la frase, pero la línea se ejecuta", malentendido = "comentarios-se-ejecutan" },
+    { texto = "La línea 3 está mal escrita, y por eso se la salta", malentendido = "compila-lo-que-puede" },
 ]

@@ -1,0 +1,103 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R00.24. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/00-estacion-del-norte/retos/R00.24-por-donde-se-entra.toml
+---
+{
+  "reto": "R00.24",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 4,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:4:1\n  |\n4 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta final=}, puerta=fn main() {",
+      "compila": true,
+      "salida": "Subo al vagón\nBajo en la última parada\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta final=}, puerta=fn main();",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "unexpected closing delimiter: `}`",
+          "linea": 4,
+          "columna": 1,
+          "texto": "error: unexpected closing delimiter: `}`\n --> src/main.rs:4:1\n  |\n4 | }\n  | ^ unexpected closing delimiter",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected closing delimiter",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta final=};, puerta=fn main() {",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found `;`",
+          "linea": 4,
+          "columna": 2,
+          "texto": "error: expected item, found `;`\n --> src/main.rs:4:2\n  |\n4 | };\n  |  ^\n  |\n  = help: function declarations are not followed by a semicolon\nhelp: remove this semicolon\n  |\n4 - };\n4 + }\n  |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "function declarations are not followed by a semicolon"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this semicolon"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta final=), puerta=fn main() (",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `->`, `where`, or `{`, found `(`",
+          "linea": 1,
+          "columna": 11,
+          "texto": "error: expected one of `->`, `where`, or `{`, found `(`\n --> src/main.rs:1:11\n  |\n1 | fn main() (\n  |           ^ expected one of `->`, `where`, or `{`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `->`, `where`, or `{`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

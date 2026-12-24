@@ -17,7 +17,7 @@ fn main() {
 libro = "3.2"
 explicacion = """
 Cada línea usa lo que calcula la anterior: gramos, kilos y mitad. Todos los números llevan punto, así que son `f64` y
-la división conserva los decimales. Con un `1000` a secas no compila, porque mezcla tipos. Y `%` no parte por la mitad:
+la división conserva los decimales. Con un `1000` sin punto no compila, porque mezcla tipos. Y `%` no parte por la mitad:
 da lo que sobra.
 """
 pistas = [

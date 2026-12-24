@@ -17,7 +17,7 @@ libro = "3.2"
 explicacion = """
 Las comillas dobles hacen un texto, un tramo de cinta, tenga cuatro letras o una. Un `char` es una ficha suelta y va
 entre comillas simples: `'G'`. Son tipos distintos, así que no encajan: artículo E0308. En la ficha verás el tipo del
-texto con su nombre de oficio, `&str`.
+texto con el nombre que le da Rust, `&str`.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Una cinta con una sola letra, ¿es una ficha suelta o sigue siendo una cinta?" },

@@ -68,6 +68,6 @@ feedback = "Has visto que ahí va el valor, y eso es lo importante. Las llaves s
 [porque]
 razones = [
     { texto = "Solo las llaves cambian el nombre por su valor", correcta = true },
-    { texto = "Un valor solo se puede imprimir una vez", malentendido = "leer-tambien-cambia" },
+    { texto = "Al imprimirse en la línea 3, `botin` se queda vacío", malentendido = "leer-tambien-cambia" },
     { texto = "La línea 4 no sabe que `botin` existe", malentendido = "el-nombre-solo-ya-vale" },
 ]

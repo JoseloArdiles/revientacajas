@@ -30,6 +30,8 @@ El texto que escribes es el **código**. El Escribano lo revisa y lo traduce a u
 
 :::visual G00-el-escribano-lee-la-receta
 
+:::pregunta R00.20
+
 :::pantalla Tu primer programa
 
 :::dialogo jefe

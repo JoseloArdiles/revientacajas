@@ -5,7 +5,7 @@ titulo = "La constante del Jefe"
 nivel = "N2"
 conceptos = ["C01.8"]
 estado = "borrador"
-enunciado = "Dos alarmas y nos vamos: es una regla fija. Escribe lo que le falta a la constante para compilar:"
+enunciado = "Dos alarmas y nos vamos: es una regla fija. Escribe lo que le falta a la constante para que compile:"
 codigo = '''
 const ALARMAS_MAXIMAS@@tipo@@ = 2;
 

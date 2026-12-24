@@ -1,0 +1,46 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.36"
+tipo = "senalar"
+titulo = "Hasta dónde llega la clave"
+nivel = "N2"
+conceptos = ["C01.7"]
+estado = "borrador"
+enunciado = "La línea 4 crea `clave`. Desde ahí se puede usar, pero no hasta el final del programa:"
+codigo = '''
+fn main() {
+    let pasos = 12;
+    {
+        let clave = 31;
+        println!("Clave: {clave}");
+    }
+    println!("Pasos: {pasos}");
+}
+'''
+libro = "3.1"
+explicacion = """
+Las llaves de las líneas 3 y 6 forman un **bloque**. Todo lo que se crea dentro desaparece al cerrarlo: después de la
+línea 6, `clave` ya no existe. `pasos` se creó fuera, así que dura hasta la `}` de `main`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Dentro de qué llaves nace esta variable?" },
+    { herramienta = "rayos_x", texto = "El programa tiene dos `{` y dos `}`. Busca la pareja de la línea 3.", lineas = [3] },
+    { herramienta = "chuleta", texto = "Lo que se escribe en la pizarra de una sala se queda en esa sala: al salir, ya no lo tienes delante." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Clave: 31
+Pasos: 12
+'''
+
+[senalar]
+pregunta = "Toca la línea en la que desaparece `clave`."
+lineas = [6]
+
+[porque]
+razones = [
+    { texto = "Ahí se cierra el bloque en el que se creó", correcta = true },
+    { texto = "Desaparece en cuanto se usa por última vez", malentendido = "desaparece-al-usarla" },
+    { texto = "Todas las variables duran hasta el final de `main`", malentendido = "el-bloque-no-se-cierra" },
+]

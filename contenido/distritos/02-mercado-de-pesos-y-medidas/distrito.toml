@@ -2,11 +2,11 @@
 # Parada 2 de la Línea 1 (canon c.1): tipos de datos. Una hucha de cuatro ruedas, dos cajas fuertes de cinco y
 # la caja del distrito.
 #
-# Catorce ranuras para nueve llaves, con dos variantes cada una. C02.2, C02.5, C02.6 y C02.7 salen una vez como
-# principales; las demás tienen dos ranuras, la segunda de más nivel.
+# Catorce ranuras para nueve llaves, con dos o tres variantes cada una. C02.2, C02.5, C02.6 y C02.7 salen una vez
+# como principales; las demás tienen dos ranuras, la segunda de más nivel.
 #
-# Dos ranuras repiten tipo a propósito, las dos en `lonja`: así nadie termina la parada sin haber escrito dos
-# programas enteros, uno con un array y otro con `as`.
+# Dos ranuras de `lonja` piden escribir un programa entero en dos de sus tres variantes: una, con un array; la otra,
+# con `as`. Es donde más se practica escribir antes de la caja del distrito.
 #
 # R02.11 solo lo pregunta el plan. R02.33 no lo pregunta nadie: es el programa cuya ficha se lee en R02.20.
 id = "02-mercado-de-pesos-y-medidas"
@@ -31,7 +31,7 @@ clase = "obligatoria"
 ranuras = [
     { concepto = "C02.1", nivel = "N1", variantes = ["R02.10", "R02.12"] },
     { concepto = "C02.4", nivel = "N1", variantes = ["R02.1", "R02.13"] },
-    { concepto = "C02.5", nivel = "N2", variantes = ["R02.14", "R02.15"] },
+    { concepto = "C02.5", nivel = "N2", variantes = ["R02.14", "R02.15", "R02.34"] },
     { concepto = "C02.6", nivel = "N2", variantes = ["R02.7", "R02.16"] },
 ]
 
@@ -41,7 +41,7 @@ nombre = "La caja de las básculas"
 aspecto = "caja_fuerte"
 clase = "obligatoria"
 ranuras = [
-    { concepto = "C02.7", nivel = "N1", variantes = ["R02.5", "R02.17"] },
+    { concepto = "C02.7", nivel = "N1", variantes = ["R02.5", "R02.17", "R02.35"] },
     { concepto = "C02.3", nivel = "N2", variantes = ["R02.4", "R02.18"] },
     { concepto = "C02.1", nivel = "N2", variantes = ["R02.2", "R02.19"] },
     { concepto = "C02.2", nivel = "N2", variantes = ["R02.20", "R02.21"] },
@@ -55,10 +55,10 @@ aspecto = "caja_fuerte"
 clase = "obligatoria"
 ranuras = [
     { concepto = "C02.4", nivel = "N2", variantes = ["R02.3", "R02.23"] },
-    { concepto = "C02.8", nivel = "N2", variantes = ["R02.24", "R02.25"] },
+    { concepto = "C02.8", nivel = "N2", variantes = ["R02.24", "R02.25", "R02.36"] },
     { concepto = "C02.9", nivel = "N2", variantes = ["R02.8", "R02.26"] },
     { concepto = "C02.8", nivel = "N3", variantes = ["R02.6", "R02.27"] },
-    { concepto = "C02.9", nivel = "N3", variantes = ["R02.28", "R02.29"] },
+    { concepto = "C02.9", nivel = "N3", variantes = ["R02.28", "R02.29", "R02.37"] },
 ]
 
 [caja_del_distrito]

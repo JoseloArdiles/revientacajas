@@ -5,7 +5,7 @@ titulo = "Tres errores, dos fichas"
 nivel = "N2"
 conceptos = ["C01.4", "C01.8", "C01.1"]
 estado = "borrador"
-enunciado = "Hay **tres** errores, pero el Escribano solo te enseña dos de primeras. Arréglalos todos:"
+enunciado = "Hay **tres** errores, pero al principio el Escribano solo enseña dos. Arréglalos todos:"
 codigo = '''
 const PREMIO: u32 = @@premio:"50"@@;
 

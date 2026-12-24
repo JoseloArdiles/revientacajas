@@ -57,6 +57,6 @@ feedback = "Que un programa se acabe no es un fallo: ha hecho todo lo que tenía
 [porque]
 razones = [
     { texto = "Ese programa sí compiló: el fallo apareció al ejecutarlo", correcta = true },
-    { texto = "Los programas que imprimen algo siempre acaban fallando", malentendido = "terminar-es-fallar" },
-    { texto = "El Escribano estaba mirando a otro lado", malentendido = "todo-lo-para-la-inspectora" },
+    { texto = "Si un programa deja de funcionar, es que ha fallado", malentendido = "terminar-es-fallar" },
+    { texto = "Había algo mal escrito, y el Escribano no lo vio", malentendido = "todo-lo-para-la-inspectora" },
 ]

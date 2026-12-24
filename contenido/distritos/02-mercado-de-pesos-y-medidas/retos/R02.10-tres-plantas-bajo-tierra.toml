@@ -20,7 +20,7 @@ Para bajar de cero hace falta un tipo con signo, de los que empiezan por `i`. Un
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Qué tiene el -3 que no tienen todos los números? ¿Lleva decimales?" },
     { herramienta = "rayos_x", texto = "Fíjate en la primera letra de cada ficha y en el signo que hay detrás del `=`.", lineas = [2] },
-    { herramienta = "chuleta", texto = "Para un saldo de 1200 monedas en rojo, apuntado como `-1200`, sirve un `i32`." },
+    { herramienta = "chuleta", texto = "Si un cliente debe 1200 monedas, su saldo es `-1200`, y para guardarlo sirve un `i32`." },
 ]
 
 [verificacion]

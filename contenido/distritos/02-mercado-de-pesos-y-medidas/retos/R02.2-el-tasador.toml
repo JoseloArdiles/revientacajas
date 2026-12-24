@@ -10,7 +10,7 @@ libro = "3.2"
 explicacion = """
 Cada dato pide su tipo. El saldo puede bajar de cero, así que necesita signo y sitio: `i32`. Los gramos nunca son
 negativos, y 900 no caben en 8 bits: `u32`. El precio lleva punto: `f64`. Los números sin punto y con punto no se cambian
-solos: en un `u32` no entra un 12.5, ni en un `f64`, un 240 a secas.
+solos: en un `u32` no entra un 12.5, ni en un `f64`, un 240 sin punto.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Para cada dato, tres preguntas: ¿puede bajar de cero? ¿Lleva punto? ¿Puede pasar de 255?" },

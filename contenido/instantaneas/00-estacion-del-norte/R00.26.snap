@@ -1,0 +1,102 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R00.26. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/00-estacion-del-norte/retos/R00.26-lo-dice-la-ficha.toml
+---
+{
+  "reto": "R00.26",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "cannot find macro `prinln` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error: cannot find macro `prinln` in this scope\n --> src/main.rs:2:5\n  |\n2 |     prinln!(\"Aquí no para nadie\");\n  |     ^^^^^^\n  |\nnote: similarly named macro `println` defined here\n --> <biblioteca estándar de Rust>/std/src/macros.rs:143:0\nhelp: a macro with a similar name exists\n  |\n2 |     println!(\"Aquí no para nadie\");\n  |         +",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "similarly named macro `println` defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a macro with a similar name exists"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo orden=println",
+      "compila": true,
+      "salida": "Aquí no para nadie\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto orden=printl",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "cannot find macro `printl` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error: cannot find macro `printl` in this scope\n --> src/main.rs:2:5\n  |\n2 |     printl!(\"Aquí no para nadie\");\n  |     ^^^^^^\n  |\nnote: similarly named macro `print` defined here\n --> <biblioteca estándar de Rust>/std/src/macros.rs:86:0\nhelp: a macro with a similar name exists\n  |\n2 -     printl!(\"Aquí no para nadie\");\n2 +     print!(\"Aquí no para nadie\");\n  |",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "similarly named macro `print` defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a macro with a similar name exists"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto orden=Println",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "cannot find macro `Println` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error: cannot find macro `Println` in this scope\n --> src/main.rs:2:5\n  |\n2 |     Println!(\"Aquí no para nadie\");\n  |     ^^^^^^^\n  |\nnote: similarly named macro `println` defined here\n --> <biblioteca estándar de Rust>/std/src/macros.rs:143:0\nhelp: a macro with a similar name exists\n  |\n2 -     Println!(\"Aquí no para nadie\");\n2 +     println!(\"Aquí no para nadie\");\n  |",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "similarly named macro `println` defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a macro with a similar name exists"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto orden=imprime",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "cannot find macro `imprime` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error: cannot find macro `imprime` in this scope\n --> src/main.rs:2:5\n  |\n2 |     imprime!(\"Aquí no para nadie\");\n  |     ^^^^^^^"
+        }
+      ]
+    }
+  ]
+}

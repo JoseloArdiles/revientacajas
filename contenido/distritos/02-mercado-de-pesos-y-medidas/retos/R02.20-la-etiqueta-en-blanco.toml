@@ -10,7 +10,7 @@ libro = "3.2"
 explicacion = """
 El Escribano suele deducir los tipos, pero `parse` sabe hacer muchos y aquí nadie dice cuál. Por eso el `help:` propone
 anotar la variable. El `/* Type */` de la ficha no se copia tal cual: es el hueco donde escribes el tipo que quieres, por
-ejemplo `u32`. Lo demás de la ficha es letra pequeña.
+ejemplo `u32`. Lo demás de la ficha son detalles.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "La primera línea dice qué falta, y el `help:`, dónde ponerlo." },

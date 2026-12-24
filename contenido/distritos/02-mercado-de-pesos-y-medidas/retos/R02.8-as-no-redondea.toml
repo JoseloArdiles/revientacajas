@@ -17,12 +17,12 @@ fn main() {
 '''
 libro = "3.2"
 explicacion = """
-`as` hace la [[conversion|conversión]] a lo bruto. Al 2.9 le corta los decimales, aunque esté más cerca del 3. El -1 no
+`as` hace la [[conversion|conversión]] sin preguntar. Al 2.9 le corta los decimales, aunque esté más cerca del 3. El -1 no
 existe en un `u8`, así que da la vuelta: un paso por debajo del 0 está el 255. No hay error ni aviso, ni ahora ni al
 ejecutar. Úsalo cuando sepas que el valor cabe.
 """
 pistas = [
-    { herramienta = "estetoscopio", texto = "¿Qué hace una báscula sin decimales con el 2.9? ¿Y qué número hay justo antes del 0 si las ruedas dan la vuelta?" },
+    { herramienta = "estetoscopio", texto = "¿Qué le pasa a un peso con decimales cuando va a un tipo que no los tiene? ¿Y qué número hay justo antes del 0 si las ruedas dan la vuelta?" },
     { herramienta = "rayos_x", texto = "Son dos conversiones distintas: la línea 3 pierde los decimales y la 5, el signo.", lineas = [3, 5] },
     { herramienta = "chuleta", texto = "`7.8 as u32` es 7, y `300 as u8` es 44: 300 menos 256." },
 ]

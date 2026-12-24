@@ -57,6 +57,6 @@ feedback = "Las cifras valen, pero no al principio: ahí el Escribano espera un 
 [porque]
 razones = [
     { texto = "Es una sola palabra, sin espacios ni guiones de resta", correcta = true },
-    { texto = "Es el único que está escrito en minúsculas", malentendido = "el-guion-une-palabras" },
-    { texto = "Es el más largo, y así no se repite", malentendido = "el-nombre-no-se-repite" },
+    { texto = "El `_` y el `-` valen igual, pero este es más claro", malentendido = "el-guion-une-palabras" },
+    { texto = "Rust lee el `_` como si fuera un espacio", malentendido = "nombres-con-espacios" },
 ]

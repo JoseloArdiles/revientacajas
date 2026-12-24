@@ -1,0 +1,49 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R01.37"
+tipo = "ordenar"
+titulo = "El fondo de la banda"
+nivel = "N2"
+conceptos = ["C01.5", "C01.4"]
+estado = "borrador"
+enunciado = "Coloca las líneas para que imprima `Antes: 15` y después `Después: 40`. Sobra una:"
+codigo = '''
+fn main() {
+    let mut fondo = 10;
+    fondo += 5;
+    println!("Antes: {fondo}");
+    fondo += 25;
+    println!("Después: {fondo}");
+}
+'''
+libro = "3.1"
+explicacion = """
+Cada `+=` suma sobre lo que hay en ese momento: 10 y 5 son 15, y 25 más son 40. El cartel enseña lo que vale la variable
+justo cuando le toca, así que su sitio importa tanto como la cuenta. Con `=`, los 15 que había se pierden.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuánto tiene que haber en `fondo` cuando se imprime cada cartel?" },
+    { herramienta = "rayos_x", texto = "Empieza con 10. ¿Qué línea lo lleva a 15? ¿Y cuál lo lleva después de 15 a 40?" },
+    { herramienta = "chuleta", texto = "Si `velas` vale 8, `velas += 2;` lo deja en 10 y `velas = 2;` lo deja en 2." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Antes: 15
+Después: 40
+'''
+
+[ordenar]
+fijas = [1, 2, 7]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "fondo = 25;"
+sustituye = 5
+malentendido = "el-compuesto-sustituye"
+feedback = "Compila, pero guarda un 25 en lugar de sumarlo: los 15 que había se pierden, y el último cartel dice 25."
+resultado = "compila"
+salida = '''
+Antes: 15
+Después: 25
+'''
