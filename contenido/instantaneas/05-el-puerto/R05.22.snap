@@ -1,0 +1,10 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R05.22. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/05-el-puerto/retos/R05.22-seda-para-el-barco.toml
+---
+{
+  "reto": "R05.22",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": []
+}

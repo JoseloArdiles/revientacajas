@@ -1,0 +1,56 @@
+# Guion G05-clonar (plan maestro 6.9.11). Encargar una taquilla gemela (C05.7): compila, con sonda.
+id = "G05-clonar"
+titulo = "Encargar una taquilla gemela"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let botin = String::from("oro");
+    let copia = botin.clone();
+    println!("{botin} y {copia}");
+}
+'''
+resultado = { tipo = "compila", salida = "oro y oro\n" }
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn main() {
+    let botin = Taquilla("botin");
+    let copia = Taquilla("copia");
+    println!("{} y {}", botin.0, copia.0);
+}
+'''
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`: bandeja nueva en el mostrador."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "botin", tipo = "String", valor = { texto = "oro" } }]
+narracion = "`botin` guarda la llave de la taquilla 08, con «oro» dentro."
+
+[[paso]]
+linea = 3
+ops = [{ op = "clonar", de = "botin", a = "copia" }]
+narracion = "`clone()` encarga una taquilla nueva, la 09, con las mismas letras y una llave propia. Esto cuesta: hay que copiar."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "botin" },
+    { op = "usar", variable = "copia" },
+    { op = "imprimir", texto = "oro y oro" },
+]
+narracion = "Los dos son dueños de lo suyo: se pueden usar a la vez."
+
+[[paso]]
+linea = 5
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Al cerrar la `}`, Rust vacía las taquillas en orden inverso: primero la de `copia`, después la de `botin`."

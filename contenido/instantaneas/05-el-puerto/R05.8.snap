@@ -1,0 +1,241 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R05.8. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/05-el-puerto/retos/R05.8-la-llave-de-la-bodega.toml
+---
+{
+  "reto": "R05.8",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Queda aceite\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta quien=farol",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `farol`",
+          "linea": 4,
+          "columna": 26,
+          "texto": "error[E0382]: borrow of moved value: `farol`\n --> src/main.rs:4:26\n  |\n2 |     let farol = String::from(\"aceite\");\n  |         ----- move occurs because `farol` has type `String`, which does not implement the `Copy` trait\n3 |     let bodega = farol;\n  |                  ----- value moved here\n4 |     println!(\"Queda {}\", farol);\n  |                          ^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let bodega = farol.clone();\n  |                       ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `farol` has type `String`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `bodega`",
+          "linea": 3,
+          "columna": 9,
+          "texto": "warning: unused variable: `bodega`\n --> src/main.rs:3:9\n  |\n3 |     let bodega = farol;\n  |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_bodega`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta quien=farol.clone()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `farol`",
+          "linea": 4,
+          "columna": 26,
+          "texto": "error[E0382]: borrow of moved value: `farol`\n --> src/main.rs:4:26\n  |\n2 |     let farol = String::from(\"aceite\");\n  |         ----- move occurs because `farol` has type `String`, which does not implement the `Copy` trait\n3 |     let bodega = farol;\n  |                  ----- value moved here\n4 |     println!(\"Queda {}\", farol.clone());\n  |                          ^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let bodega = farol.clone();\n  |                       ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `farol` has type `String`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `bodega`",
+          "linea": 3,
+          "columna": 9,
+          "texto": "warning: unused variable: `bodega`\n --> src/main.rs:3:9\n  |\n3 |     let bodega = farol;\n  |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_bodega`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas quien=farol",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `farol`",
+          "linea": 4,
+          "columna": 26,
+          "texto": "error[E0382]: borrow of moved value: `farol`\n --> src/main.rs:4:26\n  |\n2 |     let farol = String::from(\"aceite\");\n  |         ----- move occurs because `farol` has type `String`, which does not implement the `Copy` trait\n3 |     let bodega = farol;\n  |                  ----- value moved here\n4 |     println!(\"Queda {}\", farol);\n  |                          ^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let bodega = farol.clone();\n  |                       ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `farol` has type `String`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `bodega`",
+          "linea": 3,
+          "columna": 9,
+          "texto": "warning: unused variable: `bodega`\n --> src/main.rs:3:9\n  |\n3 |     let bodega = farol;\n  |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_bodega`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas quien=farol.clone()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `farol`",
+          "linea": 4,
+          "columna": 26,
+          "texto": "error[E0382]: borrow of moved value: `farol`\n --> src/main.rs:4:26\n  |\n2 |     let farol = String::from(\"aceite\");\n  |         ----- move occurs because `farol` has type `String`, which does not implement the `Copy` trait\n3 |     let bodega = farol;\n  |                  ----- value moved here\n4 |     println!(\"Queda {}\", farol.clone());\n  |                          ^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let bodega = farol.clone();\n  |                       ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `farol` has type `String`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `bodega`",
+          "linea": 3,
+          "columna": 9,
+          "texto": "warning: unused variable: `bodega`\n --> src/main.rs:3:9\n  |\n3 |     let bodega = farol;\n  |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_bodega`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas quien=bodega",
+      "compila": true,
+      "salida": "Queda aceite\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

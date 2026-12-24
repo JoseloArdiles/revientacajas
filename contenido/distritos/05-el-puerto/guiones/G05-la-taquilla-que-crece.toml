@@ -1,0 +1,60 @@
+# Guion G05-la-taquilla-que-crece: un `String`, que puede crecer, y un texto entre comillas, que no (C05.2).
+# Compila. La sonda imprime lo que cabe en la taquilla antes y después de `push_str`.
+id = "G05-la-taquilla-que-crece"
+titulo = "El rótulo y la taquilla que crece"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let muelle = "Muelle 3";
+    let mut carga = String::from("canela");
+    carga.push_str(" fina");
+    println!("{muelle}: {carga}");
+}
+'''
+resultado = { tipo = "compila", salida = "Muelle 3: canela fina\n" }
+sonda = '''
+fn main() {
+    let mut carga = String::from("canela");
+    println!("{} {}", carga.len(), carga.capacity());
+    carga.push_str(" fina");
+    println!("{} {}", carga.len(), carga.capacity());
+}
+'''
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`: su bandeja, en el mostrador."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "muelle", valor = { literal = "Muelle 3" } }]
+narracion = "Un texto entre comillas ya viene dentro del programa, como un rótulo pintado en la pared. `muelle` lo mira. No puede crecer: donde está pintado, no hay más sitio."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "declarar", variable = "carga", tipo = "String", mutable = true, valor = { texto = "canela" } },
+]
+narracion = "`String::from` encarga una taquilla y copia dentro las letras: hay 6 y caben 6. Con `mut`, `carga` la podrá cambiar."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "modificar", variable = "carga", nuevo = { texto = "canela fina" }, capacidad = 12 },
+]
+narracion = "`push_str` añade 5 letras, contando el espacio. No cabían, así que se pide más sitio: ahora hay 11 y caben 12. En la bandeja sigue habiendo una llave, igual de grande que antes."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "muelle" },
+    { op = "usar", variable = "carga" },
+    { op = "imprimir", texto = "Muelle 3: canela fina" },
+]
+narracion = "Al imprimir no se nota la diferencia. Está en quién tiene taquilla propia: `carga`, sí; `muelle`, no."
+
+[[paso]]
+linea = 6
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Al cerrar la `}`, la taquilla se vacía. El rótulo se queda donde estaba: es parte del programa."

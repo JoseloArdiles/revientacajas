@@ -1,0 +1,67 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.9"
+tipo = "opcion_multiple"
+titulo = "La señal del faro"
+nivel = "N1"
+conceptos = ["C05.5", "C05.8"]
+estado = "borrador"
+enunciado = "La luz va del muelle al faro, y nadie la devuelve. ¿En qué línea se vacía la taquilla de «verde»?"
+codigo = '''
+fn encender(luz: String) {
+    println!("Señal: {luz}");
+}
+
+fn main() {
+    let farol = String::from("verde");
+    encender(farol);
+    println!("Barco a la vista");
+}
+'''
+libro = "4.1"
+explicacion = """
+En la línea 7, la llave pasa de `farol` a `luz`: solo cambia de dueño. Cuando `encender` llega a su `}`, su bandeja se retira
+con la llave dentro, y la taquilla se vacía ahí. Todavía falta por imprimir `Barco a la vista`. En la línea 9, `farol` tiene el
+gancho vacío y no vacía nada.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién es el último dueño? ¿Dónde acaba su bloque?" },
+    { herramienta = "rayos_x", texto = "La función pide un `String` y no devuelve nada. ¿Qué pasa con lo que se queda dentro?", lineas = [1, 7] },
+    { herramienta = "chuleta", texto = "Una variable que nadie mueve se va en la `}` de su función, y su taquilla se vacía en ese punto." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Señal: verde
+Barco a la vista
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "En la 7, nada más entregar la llave"
+malentendido = "mover-borra-datos"
+feedback = "Ahí cambia de dueño, pero las letras siguen en su taquilla: si no, `encender` no podría imprimirlas."
+
+[[opcion_multiple.opciones]]
+texto = "En la 2, al imprimir el texto"
+malentendido = "imprimir-consume"
+feedback = "`println!` solo mira. Si detrás hubiera otro `println!`, podría volver a leer `luz`."
+
+[[opcion_multiple.opciones]]
+texto = "En la 9, cuando acaba `main`"
+malentendido = "liberacion-diferida"
+feedback = "Sería así si `farol` tuviera todavía la llave. La entregó en la línea 7, y quien la tiene se va antes."
+
+[[opcion_multiple.opciones]]
+texto = "En la 3, cuando acaba `encender`"
+correcta = true
+al_acertar = "Eso es: se va el dueño, y la taquilla se vacía."
+
+[porque]
+razones = [
+    { texto = "Se vacía cuando se va quien tiene la llave", correcta = true },
+    { texto = "Se vacía cuando la llave cambia de dueño", malentendido = "mover-borra-datos" },
+    { texto = "Se vacía cuando termina todo el programa", malentendido = "liberacion-diferida" },
+]

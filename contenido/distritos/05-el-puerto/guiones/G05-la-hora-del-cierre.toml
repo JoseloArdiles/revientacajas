@@ -1,0 +1,64 @@
+# Guion G05-la-hora-del-cierre: al cerrar la `}` se vacía en orden inverso, y un gancho vacío no vacía nada (C05.8).
+# Compila. La sonda dice el orden de verdad. Los bloques interiores son la pregunta de R05.5.
+id = "G05-la-hora-del-cierre"
+titulo = "La hora del cierre"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let barril = String::from("ron");
+    let saco = String::from("sal");
+    let furgon = barril;
+    println!("{saco} y {furgon}");
+}
+'''
+resultado = { tipo = "compila", salida = "sal y ron\n" }
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn main() {
+    let barril = Taquilla("barril");
+    let saco = Taquilla("saco");
+    let furgon = barril;
+    println!("{} y {}", saco.0, furgon.0);
+}
+'''
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "barril", tipo = "String", valor = { texto = "ron" } }]
+narracion = "`barril` tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "saco", tipo = "String", valor = { texto = "sal" } }]
+narracion = "`saco`, la de la 09."
+
+[[paso]]
+linea = 4
+ops = [{ op = "mover", de = "barril", a = "furgon" }]
+narracion = "`barril` entrega su llave a `furgon` y se queda con el gancho vacío. Hay tres variables, pero siguen siendo dos llaves."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "saco" },
+    { op = "usar", variable = "furgon" },
+    { op = "imprimir", texto = "sal y ron" },
+]
+narracion = "Se usan las dos llaves. Todavía no se vacía nada: el programa no ha llegado a la `}`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se recoge del revés. `furgon`, el último en llegar, vacía la 08. Después `saco` vacía la 09. `barril` tiene el gancho vacío y no vacía nada: ninguna taquilla se vacía dos veces."

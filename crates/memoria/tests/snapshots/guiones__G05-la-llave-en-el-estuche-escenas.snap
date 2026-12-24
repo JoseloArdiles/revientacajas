@@ -1,0 +1,42 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 6
+   Línea 6: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 7
+   Línea 7: `carga` (String) es dueño de la taquilla 08: «cacao», 5 de 5 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 carga: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «cacao», 5 de Some(5), ocupada
+── Paso 3 · línea 8
+   Línea 8: Empieza `medir`: su bandeja se pone encima del mostrador. La llave de la taquilla 08 pasa de `carga` a `saco`. `carga` ya no se puede usar.
+   bandeja b1 de main
+     c5 carga: String, movido en la línea 8, gancho vacío
+   bandeja b6 de medir
+     c8 saco: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «cacao», 5 de Some(5), ocupada
+── Paso 4 · línea 2
+   Línea 2: `saco` mira su taquilla, la 08: tiene la llave. `letras` (usize) guarda 5 en la bandeja.
+   bandeja b1 de main
+     c5 carga: String, movido en la línea 8, gancho vacío
+   bandeja b6 de medir
+     c8 saco: String, vivo, llave l4 de t3
+     c9 letras: usize, vivo, valor 5
+   taquilla t3 n.º 08: «cacao», 5 de Some(5), ocupada
+── Paso 5 · línea 3
+   Línea 3: La llave de la taquilla 08 pasa de `saco` a `recibo.0`. `saco` ya no se puede usar. `recibo.1` recibe una fotocopia de `letras`: las dos valen. Termina `medir`: su bandeja se retira del mostrador. `recibo` ((String, usize)) guarda ("cacao", 5) en la bandeja. Dentro va la llave de la taquilla 08.
+   bandeja b1 de main
+     c5 carga: String, movido en la línea 8, gancho vacío
+     c12 recibo: (String, usize), vivo, ("cacao", 5)
+   taquilla t3 n.º 08: «cacao», 5 de Some(5), ocupada
+── Paso 6 · línea 9
+   Línea 9: `recibo.0` mira su taquilla, la 08: tiene la llave. Se lee `recibo.1`: vale 5.
+   bandeja b1 de main
+     c5 carga: String, movido en la línea 8, gancho vacío
+     c12 recibo: (String, usize), vivo, ("cacao", 5)
+   taquilla t3 n.º 08: «cacao», 5 de Some(5), ocupada
+── Paso 7 · línea 10
+   Línea 10: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «cacao», 5 de Some(5), vaciada en la línea 10

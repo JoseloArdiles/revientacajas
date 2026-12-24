@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.13"
+tipo = "opcion_multiple"
+titulo = "El relevo del faro"
+nivel = "N1"
+conceptos = ["C05.3", "C05.4"]
+estado = "borrador"
+enunciado = "El candil del faro pasa por tres variables. Cuando el programa llega a la línea 5, ¿quién ha sido dueño de su taquilla?"
+codigo = '''
+fn main() {
+    let guardia = String::from("candil");
+    let relevo = guardia;
+    let farero = relevo;
+    println!("Se enciende el {farero}");
+}
+'''
+libro = "4.1"
+explicacion = """
+Es la segunda regla de la [[propiedad]]: solo hay un dueño a la vez. Cada `=` entrega la llave: primero la tiene `guardia`, después
+`relevo` y al final `farero`. La taquilla es siempre la misma y nadie toca las letras. Lo que cambia es quién la puede abrir, y en la
+línea 5 solo puede `farero`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "De esa taquilla hay una sola llave. ¿Por qué manos pasa?" },
+    { herramienta = "rayos_x", texto = "En las líneas 3 y 4, mira quién entrega la llave y quién la recibe.", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "Tras `let a = String::from(\"mapa\");` y `let b = a;`, la llave la tiene `b`. Antes de esa línea la tenía `a`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Se enciende el candil
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "Solo `guardia`, que encargó la taquilla"
+malentendido = "el-dueno-es-quien-lo-creo"
+feedback = "Fue el primero, pero ser dueño no es para siempre: es tener la llave. En la línea 3 se la entregó a `relevo`."
+
+[[opcion_multiple.opciones]]
+texto = "Los tres, uno detrás de otro"
+correcta = true
+al_acertar = "Eso es: tres dueños, y nunca dos a la vez."
+
+[[opcion_multiple.opciones]]
+texto = "Los tres a la vez, con una llave cada uno"
+malentendido = "mover-copia"
+feedback = "Por ahí han pasado los tres, sí. Pero llave hay una: quien la entrega se queda con el gancho vacío."
+
+[[opcion_multiple.opciones]]
+texto = "Solo `farero`: los otros tenían copias"
+malentendido = "asignar-copia-string"
+feedback = "`farero` es quien la tiene al final, eso está bien visto. Pero no hay copias: un `=` con un `String` entrega la llave de siempre."
+
+[porque]
+razones = [
+    { texto = "Cada `=` hace otra llave para la misma taquilla", malentendido = "mover-copia" },
+    { texto = "Cada `=` entrega la única llave que hay", correcta = true },
+    { texto = "La llave es siempre de quien encargó la taquilla", malentendido = "el-dueno-es-quien-lo-creo" },
+]

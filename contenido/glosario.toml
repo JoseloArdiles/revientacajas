@@ -366,10 +366,73 @@ libro = "3.5"
 distrito = "04-cocheras-del-tranvia"
 
 [[termino]]
+id = "pila"
+termino = "pila"
+original = "stack"
+metafora = "el mostrador con bandejas"
+definicion = "La memoria de las funciones: cada una pone su bandeja al empezar y la retira al acabar. Guarda lo que no crece."
+libro = "4.1"
+distrito = "05-el-puerto"
+
+[[termino]]
+id = "monticulo"
+termino = "montículo"
+original = "heap"
+metafora = "la consigna, con sus taquillas"
+definicion = "La memoria para lo que puede crecer, como las letras de un `String`. Se llega a ella con una llave."
+libro = "4.1"
+distrito = "05-el-puerto"
+
+[[termino]]
+id = "literal"
+termino = "literal"
+original = "literal"
+metafora = "un rótulo pintado en la pared"
+definicion = "Un valor escrito tal cual en el programa, como `\"Muelle 3\"`. Es fijo: ni cambia ni crece."
+libro = "4.1"
+distrito = "05-el-puerto"
+
+[[termino]]
+id = "propiedad"
+termino = "propiedad"
+original = "ownership"
+metafora = "una llave, un dueño"
+definicion = "La regla de Rust para la memoria: cada valor tiene un solo dueño y se libera cuando el dueño se va."
+libro = "4.1"
+distrito = "05-el-puerto"
+
+[[termino]]
 id = "mover"
 termino = "mover"
 original = "move"
 metafora = "entregar la llave"
 definicion = "Pasar la propiedad de un valor a otra variable."
+libro = "4.1"
+distrito = "05-el-puerto"
+
+[[termino]]
+id = "copy"
+termino = "tipo `Copy`"
+original = "Copy"
+metafora = "lo que se fotocopia solo"
+definicion = "Un tipo que se copia al asignarlo, sin mover nada: los números, `bool`, `char` y las tuplas hechas solo con ellos."
+libro = "4.1"
+distrito = "05-el-puerto"
+
+[[termino]]
+id = "clonar"
+termino = "clonar"
+original = "clone"
+metafora = "encargar una taquilla gemela"
+definicion = "Pedir con `.clone()` una copia entera de un valor, con su propio dueño. Cuesta tiempo y memoria."
+libro = "4.1"
+distrito = "05-el-puerto"
+
+[[termino]]
+id = "liberar"
+termino = "liberar"
+original = "drop"
+metafora = "vaciar la taquilla"
+definicion = "Devolver la memoria de un valor cuando su dueño sale de su ámbito. En Rust pasa solo, en la `}`."
 libro = "4.1"
 distrito = "05-el-puerto"

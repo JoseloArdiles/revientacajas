@@ -1,0 +1,44 @@
+#:schema ../../../esquema/reto.schema.json
+# Una sola columna, y sin `bulto`: con seis casillas y el 90 % para superarlo, hay que acertarlas todas.
+id = "R05.47"
+tipo = "traza"
+titulo = "La llave, línea a línea"
+nivel = "N2"
+conceptos = ["C05.5", "C05.9", "C05.8"]
+estado = "borrador"
+enunciado = "La carga pasa por dos funciones. `let (carga, peso)` abre el estuche que llega y pone cada pieza en su variable. Las líneas van en el orden en que se ejecutan, y los pases son de la próxima parada. ¿Cómo está `carga` después de cada una?"
+codigo = '''
+fn revisar(bulto: String) -> (String, usize) {
+    let peso = bulto.len();
+    (bulto, peso)
+}
+
+fn sellar(mut bulto: String) -> String {
+    bulto.push_str(" [sellado]");
+    bulto
+}
+
+fn main() {
+    let carga = String::from("relojes");
+    let (carga, peso) = revisar(carga);
+    let carga = sellar(carga);
+    println!("{carga} pesa {peso}");
+}
+'''
+libro = "4.1"
+explicacion = """
+En cada llamada, `carga` entrega su llave y se queda con el gancho vacío: se ha [[mover|movido]]. Al volver, la llave no va a la
+variable de antes, sino a un `carga` nuevo que la tapa. Por eso hay `let` en la 13 y en la 14. Imprimir solo mira. Y en la `}` de
+`main` queda un único dueño, el último `carga`: su taquilla se [[liberar|vacía]] una vez.
+"""
+guion = "G05-el-contrabando-del-muelle"
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada línea, la misma pregunta: ¿quién tiene ahora la llave, `main` o una función?" },
+    { herramienta = "rayos_x", texto = "Las líneas 2 y 7 están dentro de una función: mira qué se le dio al llamarla. Y en la 13 y la 14, qué hay a la izquierda del `=`.", lineas = [2, 7, 13, 14], paso_guion = 5 },
+    { herramienta = "chuleta", texto = "Si `fn pasar(t: String) -> String` devuelve `t`, con `let nota = pasar(nota);` la `nota` de antes está movida mientras trabaja la función. Después hay otra `nota`, y es dueña." },
+]
+
+[traza]
+columnas = ["carga"]
+lineas = [12, 2, 13, 7, 15, 16]
+vocabulario = "propiedad"

@@ -1,0 +1,58 @@
+# Guion G05-dos-gruas-casi-iguales: la lámina de R05.20, con su mismo código. Una tupla de tipos `Copy` se fotocopia, y
+# cambiar la fotocopia no toca el original (C05.6). Compila.
+id = "G05-dos-gruas-casi-iguales"
+titulo = "Dos grúas casi iguales"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let grua = (4, 'N');
+    let mut otra = grua;
+    otra.0 += 1;
+    println!("{}{}", grua.0, grua.1);
+    println!("{}{}", otra.0, otra.1);
+}
+'''
+resultado = { tipo = "compila", salida = "4N\n5N\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "grua", valor = { tupla = [
+        { entero = 4 },
+        { caracter = "N" },
+    ] } },
+]
+narracion = "Un número y una letra suelta, juntos en la bandeja. No hay taquilla, y por tanto no hay llave."
+
+[[paso]]
+linea = 3
+ops = [{ op = "copiar", de = "grua", a = "otra", mutable = true }]
+narracion = "Las dos piezas son de tipos `Copy`, así que la tupla también. Sale una fotocopia, y `grua` conserva la suya."
+
+[[paso]]
+linea = 4
+ops = [{ op = "calcular", variable = "otra.0", operador = "suma", numero = 1 }]
+narracion = "Se suma 1 en la fotocopia. Son dos papeles distintos: el de `grua` sigue diciendo 4."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "grua.0" },
+    { op = "usar", variable = "grua.1" },
+    { op = "imprimir", texto = "4N" },
+]
+narracion = "`grua` se puede usar, y está como el primer día."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "otra.0" },
+    { op = "usar", variable = "otra.1" },
+    { op = "imprimir", texto = "5N" },
+]
+narracion = "En `otra` ha cambiado el número. La letra, no."

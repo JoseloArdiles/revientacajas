@@ -1,0 +1,34 @@
+# Guion G05-del-barco-a-la-grua: la lámina de R05.18 y del programa que lee la ficha de R05.19. No compila: E0382.
+id = "G05-del-barco-a-la-grua"
+titulo = "Del barco a la grúa"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let barco = String::from("canela");
+    let grua = barco;
+    println!("Barco: {barco}");
+    println!("Grúa: {grua}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0382", linea = 4 }] }
+lineas_sin_paso = [{ linea = 5, motivo = "El Escribano para en la línea 4: hasta aquí no se llega." }]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "El Escribano empieza a leer por `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "barco", tipo = "String", valor = { texto = "canela" } }]
+narracion = "La canela está en la taquilla 08, y la llave la tiene `barco`. En este momento, `barco` puede leer lo que quiera."
+
+[[paso]]
+linea = 3
+ops = [{ op = "mover", de = "barco", a = "grua" }]
+narracion = "La llave pasa a `grua`. En `barco` queda el gancho vacío. La canela no se ha movido de su taquilla."
+
+[[paso]]
+linea = 4
+ops = [{ op = "usar", variable = "barco" }]
+narracion = "Se le pide la canela a `barco`, que ya no puede abrir: artículo E0382. Una línea antes sí habría podido."

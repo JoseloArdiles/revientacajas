@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.7"
+tipo = "opcion_multiple"
+titulo = "Qué hay en la consigna"
+nivel = "N1"
+conceptos = ["C05.1", "C05.2"]
+estado = "borrador"
+enunciado = "Mientras se ejecuta `main`, ¿quién tiene algo guardado en una taquilla de la consigna?"
+codigo = '''
+fn main() {
+    let sacos = 900000;
+    let grada = 'B';
+    let carga = String::from("té");
+    println!("{sacos} {grada} {carga}");
+}
+'''
+libro = "4.1"
+explicacion = """
+Las letras de un `String` van siempre a la consigna, que es el [[monticulo|montículo]]: en la bandeja solo queda la llave. No
+importa que sean dos letras ni que falte `mut`. Un número y un `char` ocupan siempre lo mismo y viven enteros en el mostrador,
+la [[pila]].
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuál de los tres tipos sirve para algo que puede crecer?" },
+    { herramienta = "rayos_x", texto = "No mires si el valor es grande o pequeño. Mira cómo se crea cada uno.", lineas = [2, 3, 4] },
+    { herramienta = "chuleta", texto = "Un `Vec` con un solo número tiene su estante en la consigna. Un array con cien, no: va entero en la bandeja." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+900000 B té
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "`sacos`, que es el que más ocupa"
+malentendido = "a-la-consigna-lo-grande"
+feedback = "Es un número alto, pero ocupa 4 bytes, los mismos que un 7. Lo que decide no es el tamaño: es si puede crecer."
+
+[[opcion_multiple.opciones]]
+texto = "`carga`, y solo ella"
+correcta = true
+al_acertar = "Eso es: las letras, en la consigna; la llave, en la bandeja."
+
+[[opcion_multiple.opciones]]
+texto = "Los tres: ahí se guardan las variables"
+malentendido = "todo-va-a-la-consigna"
+feedback = "Las variables están en la bandeja de `main`, en el mostrador. A la consigna van las letras de un `String` y poco más."
+
+[[opcion_multiple.opciones]]
+texto = "Ninguno: sin `mut`, `carga` no puede crecer"
+malentendido = "sin-mut-no-hay-taquilla"
+feedback = "Sin `mut` no se podrá cambiar, es verdad. Pero sigue siendo un `String`, y un `String` guarda siempre sus letras en una taquilla."
+
+[porque]
+razones = [
+    { texto = "Un `String` guarda sus letras en una taquilla", correcta = true },
+    { texto = "A la consigna va lo que ocupa muchos bytes", malentendido = "a-la-consigna-lo-grande" },
+    { texto = "A la consigna va lo que lleva `mut`", malentendido = "sin-mut-no-hay-taquilla" },
+]

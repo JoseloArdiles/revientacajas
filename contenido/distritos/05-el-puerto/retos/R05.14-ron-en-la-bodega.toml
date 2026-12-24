@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.14"
+tipo = "compila"
+titulo = "Ron en la bodega"
+nivel = "N1"
+conceptos = ["C05.3", "C05.4"]
+estado = "borrador"
+enunciado = "Un barril de ron baja de la cubierta a la bodega. ¿Compila este programa? Si no compila, ¿por qué?"
+codigo = '''
+fn main() {
+    let cubierta = String::from("ron");
+    let bodega = cubierta;
+    println!("En la bodega: {bodega}");
+}
+'''
+libro = "4.1"
+explicacion = """
+Compila. En la línea 3, `cubierta` entrega su llave a `bodega` ([[mover]]), y en la 4 abre quien la tiene. Entregar la llave no es
+ningún error: lo que el Escribano no deja es usar después a quien ya la entregó, y aquí nadie vuelve a pedir `cubierta`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Se puede leer una taquilla si se tiene la llave. ¿Quién la tiene al final?" },
+    { herramienta = "rayos_x", texto = "En la línea 4 se pide una sola variable. Mira qué recibió en la 3.", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "Con dos entregas pasa igual:", codigo = '''
+fn main() {
+    let tren = String::from("correo");
+    let furgon = tren;
+    let saca = furgon;
+    println!("{saca}");
+}
+''', salida = '''
+correo
+''' },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+En la bodega: ron
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Un `String` no se puede dar a otra variable"
+malentendido = "un-string-no-se-asigna"
+feedback = "Sí se puede, y es lo normal: la llave cambia de dueño. El error llegaría si después se pidiera `cubierta`."
+
+[[compila.motivos]]
+texto = "Falta `mut` para que el ron cambie de sitio"
+malentendido = "mut-para-mover"
+feedback = "`mut` hace falta para cambiar lo que hay en la taquilla, y aquí nadie lo toca. Cambia quién tiene la llave, y eso no lo pide."
+
+[[compila.motivos]]
+texto = "`cubierta` se crea y nadie la imprime"
+malentendido = "un-aviso-no-deja-compilar"
+feedback = "Nadie la imprime, es verdad. Pero entregar la llave ya es usarla: no sale ni un aviso. Y un aviso tampoco impediría compilar."
+
+[[compila.salidas]]
+salida = '''
+En la bodega: 
+'''
+malentendido = "mover-borra-datos"
+feedback = "Compila, eso sí. Las letras no se pierden por el camino: siguen en su taquilla, y `bodega` tiene la llave para leerlas."
+
+[[compila.salidas]]
+salida = '''
+En la bodega: ron
+'''
+correcta = true

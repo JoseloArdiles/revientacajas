@@ -1,0 +1,39 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `barril` (String) es dueño de la taquilla 08: «ron», 3 de 3 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 barril: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «ron», 3 de Some(3), ocupada
+── Paso 3 · línea 3
+   Línea 3: `saco` (String) es dueño de la taquilla 09: «sal», 3 de 3 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 barril: String, vivo, llave l4 de t3
+     c8 saco: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «ron», 3 de Some(3), ocupada
+   taquilla t6 n.º 09: «sal», 3 de Some(3), ocupada
+── Paso 4 · línea 4
+   Línea 4: La llave de la taquilla 08 pasa de `barril` a `furgon`. `barril` ya no se puede usar.
+   bandeja b1 de main
+     c5 barril: String, movido en la línea 4, gancho vacío
+     c8 saco: String, vivo, llave l7 de t6
+     c9 furgon: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «ron», 3 de Some(3), ocupada
+   taquilla t6 n.º 09: «sal», 3 de Some(3), ocupada
+── Paso 5 · línea 5
+   Línea 5: `saco` mira su taquilla, la 09: tiene la llave. `furgon` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 barril: String, movido en la línea 4, gancho vacío
+     c8 saco: String, vivo, llave l7 de t6
+     c9 furgon: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «ron», 3 de Some(3), ocupada
+   taquilla t6 n.º 09: «sal», 3 de Some(3), ocupada
+── Paso 6 · línea 6
+   Línea 6: La taquilla 08 se vacía. La taquilla 09 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «ron», 3 de Some(3), vaciada en la línea 6
+   taquilla t6 n.º 09: «sal», 3 de Some(3), vaciada en la línea 6

@@ -413,6 +413,7 @@ nombre = "Pila (el mostrador) y montículo (la consigna), a nivel intuitivo"
 distrito = "05-el-puerto"
 libro = "4.1"
 llave = "Mostrador y consigna"
+guion = "G05-mostrador-y-consigna"
 
 [[concepto]]
 id = "C05.2"
@@ -421,6 +422,7 @@ distrito = "05-el-puerto"
 libro = "4.1"
 llave = "La taquilla que crece"
 prerrequisitos = ["C05.1"]
+guion = "G05-la-taquilla-que-crece"
 
 [[concepto]]
 id = "C05.3"
@@ -429,6 +431,7 @@ distrito = "05-el-puerto"
 libro = "4.1"
 llave = "Una llave, un dueño"
 prerrequisitos = ["C05.1"]
+guion = "G05-mover-string"
 
 [[concepto]]
 id = "C05.4"
@@ -446,6 +449,7 @@ distrito = "05-el-puerto"
 libro = "4.1"
 llave = "La llave en la ventanilla"
 prerrequisitos = ["C05.4"]
+guion = "G05-la-llave-en-la-ventanilla"
 
 [[concepto]]
 id = "C05.6"
@@ -454,6 +458,7 @@ distrito = "05-el-puerto"
 libro = "4.1"
 llave = "Copias de bolsillo"
 prerrequisitos = ["C05.4"]
+guion = "G05-copias-de-bolsillo"
 
 [[concepto]]
 id = "C05.7"
@@ -462,6 +467,7 @@ distrito = "05-el-puerto"
 libro = "4.1"
 llave = "La taquilla gemela"
 prerrequisitos = ["C05.4"]
+guion = "G05-clonar"
 
 [[concepto]]
 id = "C05.8"
@@ -470,6 +476,7 @@ distrito = "05-el-puerto"
 libro = "4.1"
 llave = "La hora del cierre"
 prerrequisitos = ["C05.3"]
+guion = "G05-la-hora-del-cierre"
 
 [[concepto]]
 id = "C05.9"
@@ -478,6 +485,7 @@ distrito = "05-el-puerto"
 libro = "4.1"
 llave = "Llave de ida y vuelta"
 prerrequisitos = ["C05.5"]
+guion = "G05-llave-de-ida-y-vuelta"
 
 # 06-archivo-municipal
 

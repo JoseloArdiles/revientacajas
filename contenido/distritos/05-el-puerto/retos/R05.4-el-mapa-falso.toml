@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.4"
+tipo = "predecir_salida"
+titulo = "El mapa falso"
+nivel = "N1"
+conceptos = ["C05.7"]
+estado = "borrador"
+enunciado = "Hay que dar el cambiazo: un mapa bueno y uno falso. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let original = String::from("mapa");
+    let mut copia = original.clone();
+    copia.push_str(" falso");
+    println!("{original} / {copia}");
+}
+'''
+libro = "4.1"
+explicacion = """
+`clone()` encarga una **taquilla gemela** en la consigna, con las mismas letras y su propia llave. Cambiar la copia no toca el
+original. Cuesta tiempo y memoria, y por eso Rust no lo hace sin que lo pidas.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿`clone` llena otra taquilla o comparte la misma?" },
+    { herramienta = "rayos_x", texto = "En la línea 4, ¿a cuál de las dos variables se le añade algo?", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "Si `b` es un clon de `a` y se añade algo a `b`, `a` sigue diciendo lo de siempre." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+mapa / mapa falso
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+mapa falso / mapa falso
+'''
+malentendido = "clonar-comparte"
+feedback = "Pasaría si las dos llaves abrieran la misma taquilla. Pero `clone()` llena otra: lo que se escribe en una no sale en la otra."
+
+[[predecir_salida.candidatas]]
+salida = '''
+mapa / falso
+'''
+malentendido = "push-str-sustituye"
+feedback = "El original está bien. Lo otro no: `push_str` añade al final de lo que ya había, no lo cambia por un texto nuevo."
+
+[[predecir_salida.candidatas]]
+salida = '''
+mapa / mapa
+'''
+malentendido = "push-str-no-cambia"
+feedback = "Al original no le pasa nada, en eso aciertas. Pero `copia` lleva `mut`, y `push_str` le añade letras a su taquilla."
+
+[porque]
+razones = [
+    { texto = "Las dos variables miran la misma taquilla", malentendido = "clonar-comparte" },
+    { texto = "`clone()` se lleva la llave del original", malentendido = "clonar-mueve" },
+    { texto = "Cada una tiene su taquilla y su llave", correcta = true },
+]

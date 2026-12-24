@@ -1,0 +1,67 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.21"
+tipo = "opcion_multiple"
+titulo = "Un apunte y un cofre"
+nivel = "N2"
+conceptos = ["C05.6", "C05.4"]
+estado = "borrador"
+enunciado = "Dos datos van a un apunte, y otros dos, a un cofre. ¿Cuáles de estas cuatro variables se pueden seguir usando después de la línea 7?"
+codigo = '''
+fn main() {
+    let sacos = 40;
+    let carga = String::from("café");
+    let grada = 'C';
+    let clave = String::from("luna");
+    let apunte = (sacos, grada);
+    let cofre = (carga, clave);
+    println!("{} {}", apunte.0, cofre.0);
+}
+'''
+libro = "4.1"
+explicacion = """
+Las líneas 6 y 7 se escriben igual y no hacen lo mismo. Un entero y un `char` son [[copy|`Copy`]]: en `apunte` entran dos fotocopias, y
+`sacos` y `grada` siguen valiendo. Un `String` entrega su llave: `carga` y `clave` se han [[mover|movido]] a `cofre`. Si después se
+pidiera una de las dos, saldría el artículo E0382.
+"""
+guion = "G05-un-apunte-y-un-cofre"
+pistas = [
+    { herramienta = "estetoscopio", texto = "De las cuatro, ¿cuáles tienen una llave que entregar?" },
+    { herramienta = "rayos_x", texto = "Meter algo en una tupla es como dárselo a otra variable. Mira cómo nació cada pieza de la línea 6 y de la 7.", lineas = [6, 7], paso_guion = 7 },
+    { herramienta = "chuleta", texto = "Con `let n = 3;`, `let t = String::from(\"té\");` y `let par = (n, t);`, se puede usar `n`. `t`, no." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+40 café
+'''
+
+[opcion_multiple]
+varias = true
+
+[[opcion_multiple.opciones]]
+texto = "`sacos`"
+correcta = true
+al_acertar = "Es un número: en el apunte hay una fotocopia."
+
+[[opcion_multiple.opciones]]
+texto = "`carga`"
+malentendido = "asignar-copia-string"
+feedback = "En el cofre no ha entrado una copia del café, sino la llave de su taquilla. Ahora la tiene `cofre.0`, y `carga` ya no puede abrir."
+
+[[opcion_multiple.opciones]]
+texto = "`grada`"
+correcta = true
+al_acertar = "Un `char` también se fotocopia."
+
+[[opcion_multiple.opciones]]
+texto = "`clave`"
+malentendido = "se-copia-lo-pequeno"
+feedback = "Cuatro letras parecen poca cosa, pero el tamaño da igual. `clave` es un `String`: tiene llave, y la ha entregado a `cofre.1`."
+
+[porque]
+razones = [
+    { texto = "En una tupla se guardan copias, sean de lo que sean", malentendido = "asignar-copia-string" },
+    { texto = "Lo que ocupa poco se copia, y lo que ocupa mucho se mueve", malentendido = "se-copia-lo-pequeno" },
+    { texto = "Lo que tiene llave se mueve, y lo que no la tiene se copia", correcta = true },
+]

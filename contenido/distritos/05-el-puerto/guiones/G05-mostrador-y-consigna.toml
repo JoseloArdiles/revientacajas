@@ -1,0 +1,42 @@
+# Guion G05-mostrador-y-consigna: qué va al mostrador (la pila) y qué a la consigna (el montículo), C05.1. Compila.
+# Es el primer apartado de la lámina L05, «La consigna del puerto» (plan maestro 2.7.5).
+id = "G05-mostrador-y-consigna"
+titulo = "El mostrador y la consigna"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let sacos = 40;
+    let carga = String::from("cacao");
+    println!("{sacos} sacos de {carga}");
+}
+'''
+resultado = { tipo = "compila", salida = "40 sacos de cacao\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main` y su bandeja se pone en el mostrador. Cada función tiene la suya."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "sacos", valor = { entero = 40 } }]
+narracion = "`sacos` es un número. Ocupa 4 bytes y nunca ocupará más, así que está entero en la bandeja."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "carga", tipo = "String", valor = { texto = "cacao" } }]
+narracion = "Un `String` se reparte en dos sitios. Las letras van a una taquilla de la consigna. En la bandeja queda la llave: dice qué taquilla es, cuánto hay dentro y cuánto cabe."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "sacos" },
+    { op = "usar", variable = "carga" },
+    { op = "imprimir", texto = "40 sacos de cacao" },
+]
+narracion = "El 40 se lee en la bandeja. Para leer las letras, se va con la llave hasta su taquilla."
+
+[[paso]]
+linea = 5
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Al cerrar la `}`, la bandeja se retira. Se va la llave, y con ella se vacía la taquilla. Nadie ha tenido que pedirlo."

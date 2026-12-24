@@ -1,0 +1,52 @@
+# Guion G05-el-escondite: la lámina de R05.3, con su mismo código. No compila: E0382 después de una función.
+id = "G05-el-escondite"
+titulo = "El escondite"
+escena = "memoria"
+codigo = '''
+fn esconder(botin: String) {
+    println!("Escondo: {botin}");
+}
+
+fn main() {
+    let botin = String::from("diamante");
+    esconder(botin);
+    println!("Aún tengo: {botin}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0382", linea = 8 }] }
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "El Escribano revisa `main` línea a línea."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "declarar", variable = "botin", tipo = "String", valor = { texto = "diamante" } },
+]
+narracion = "El `botin` de `main` tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "entrar", funcion = "esconder", firma = 1, argumentos = [
+        { parametro = "botin", tipo = "String", valor = { mover = "botin" } },
+    ] },
+]
+narracion = "`esconder` pide un `String`: la llave pasa a su bandeja. El parámetro también se llama `botin`, pero es otro casillero."
+
+[[paso]]
+linea = 2
+ops = [{ op = "usar", variable = "botin" }]
+narracion = "Dentro no hay problema: aquí `botin` es el del parámetro, y tiene la llave."
+
+[[paso]]
+linea = 3
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Aquí se retiraría la bandeja de `esconder`. La llave está en ella y nadie la devuelve, así que la taquilla se vaciaría."
+
+[[paso]]
+linea = 8
+ops = [{ op = "usar", variable = "botin" }]
+narracion = "El `botin` de `main` entregó su llave en la línea 7. Ya no puede abrir nada: artículo E0382."

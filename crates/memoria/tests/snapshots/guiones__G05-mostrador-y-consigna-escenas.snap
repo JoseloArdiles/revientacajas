@@ -1,0 +1,26 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `sacos` (i32) guarda 40 en la bandeja.
+   bandeja b1 de main
+     c3 sacos: i32, vivo, valor 40
+── Paso 3 · línea 3
+   Línea 3: `carga` (String) es dueño de la taquilla 08: «cacao», 5 de 5 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c3 sacos: i32, vivo, valor 40
+     c6 carga: String, vivo, llave l5 de t4
+   taquilla t4 n.º 08: «cacao», 5 de Some(5), ocupada
+── Paso 4 · línea 4
+   Línea 4: Se lee `sacos`: vale 40. `carga` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c3 sacos: i32, vivo, valor 40
+     c6 carga: String, vivo, llave l5 de t4
+   taquilla t4 n.º 08: «cacao», 5 de Some(5), ocupada
+── Paso 5 · línea 5
+   Línea 5: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t4 n.º 08: «cacao», 5 de Some(5), vaciada en la línea 5

@@ -1,0 +1,50 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.24"
+tipo = "senalar"
+titulo = "La tasa de los mapas"
+nivel = "N1"
+conceptos = ["C05.9", "C02.7"]
+estado = "borrador"
+enunciado = "La aduana abre la caja, le pone una tasa y devuelve las dos cosas en una tupla:"
+codigo = '''
+fn tasar(caja: String) -> (String, u32) {
+    println!("Se abre: {caja}");
+    let tasa = 30;
+    (caja, tasa)
+}
+
+fn main() {
+    let carga = String::from("mapas");
+    let nota = tasar(carga);
+    println!("{}: {}", nota.0, nota.1);
+}
+'''
+libro = "4.1"
+explicacion = """
+Lo último de una función, sin `;`, es lo que entrega. Aquí es una [[tupla]] con dos piezas: la llave, que se
+[[mover|mueve]], y el 30, que se copia. En `main`, la tupla se guarda en `nota`, y desde entonces la taquilla se abre con
+`nota.0`. Sin la llave en la tupla, la taquilla se habría vaciado al acabar `tasar`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Por qué línea sale de una función lo que devuelve?" },
+    { herramienta = "rayos_x", texto = "La flecha promete dos cosas a la vez, un texto y un número. Busca dónde aparecen juntas.", lineas = [1] },
+    { herramienta = "chuleta", texto = "`fn marcar(t: String) -> (String, bool) { (t, true) }` devuelve una llave y un `true`, los dos en su última línea." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Se abre: mapas
+mapas: 30
+'''
+
+[senalar]
+pregunta = "Toca la línea en la que `caja` entrega su llave a `main`."
+lineas = [4]
+
+[porque]
+razones = [
+    { texto = "La llave sale dentro de lo que devuelve la función", correcta = true },
+    { texto = "Al imprimir la caja, su llave vuelve a `main`", malentendido = "imprimir-consume" },
+    { texto = "Al acabar la función, la llave vuelve sola a `carga`", malentendido = "la-llave-vuelve-sola" },
+]
