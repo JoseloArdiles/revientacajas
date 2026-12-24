@@ -107,6 +107,41 @@
 		<path d="M20 36H32.5V54H37.5V36H50V54L46 63H24L20 54Z" fill="url(#{id}-luz)" />
 		<path class="canto" d="M10 62H110V74H10Z" fill="var(--tabla)" />
 		<path d="M10.5 62.5H109.5V65.5H10.5Z" fill="#fff" fill-opacity=".2" />
+	{:else if cual === 'trofeo_billete_de_tranvia'}
+		<!-- El billete, capicúa y picado, que alguien dejó cogido en el gatillo de la palanca de freno. -->
+		<path class="canto" d="M14 104H106L110 115H10Z" fill="var(--baquelita)" />
+		<path class="canto" d="M29 96A35 35 0 0 1 99 96H88A24 24 0 0 0 40 96Z" fill="var(--hierro-claro)" />
+		<path d="M32.5 96A31.5 31.5 0 0 1 95.5 96" fill="none" stroke="var(--hierro-sombra)" stroke-width="5" stroke-dasharray="2.4 6.6" />
+		<g transform="rotate(-9 44 44)">
+			<path
+				class="canto"
+				fill-rule="evenodd"
+				d="M22 5H66A4 4 0 0 0 70 9V75A4 4 0 0 0 66 79H22A4 4 0 0 0 18 75V9A4 4 0 0 0 22 5ZM29 64A4.5 4.5 0 1 1 29 73 4.5 4.5 0 0 1 29 64ZM57 52A4.5 4.5 0 1 1 57 61 4.5 4.5 0 0 1 57 52Z"
+				fill="var(--marfil-esfera)"
+			/>
+			<path d="M22 10H66V30H22Z" fill="var(--chapa)" />
+			<path
+				fill-rule="evenodd"
+				fill="var(--marfil-esfera)"
+				d="M31 15H57Q60 15 60 18V25H28V18Q28 15 31 15ZM31 17.500V21H36V17.500ZM38.5 17.500V21H43.500V17.500ZM46 17.500V21H51V17.500ZM53.5 17.500V21H57.500V17.500ZM35 23.500A2.5 2.5 0 1 1 35 28.5 2.5 2.5 0 0 1 35 23.500ZM53 23.500A2.5 2.5 0 1 1 53 28.5 2.5 2.5 0 0 1 53 23.500Z"
+			/>
+			<path d="M40 16 51 11.5M47 11.5H56" stroke="var(--marfil-esfera)" stroke-width="1.6" />
+			<text x="44" y="45">4114</text>
+			<path class="renglon" d="M23 51H47M23 57H49M38 68.500H65M38 74H58" />
+			<path d="M22 5H66A4 4 0 0 0 70 9V75A4 4 0 0 0 66 79H22A4 4 0 0 0 18 75V9A4 4 0 0 0 22 5Z" fill="url(#{id}-luz)" />
+		</g>
+		<g fill="none" stroke-linecap="round">
+			<path d="M64 95 88 24" stroke="var(--metal-sombra)" stroke-width="9.5" />
+			<path d="M64 95 88 24" stroke="var(--metal)" stroke-width="7" />
+			<path d="M62.5 94 86.5 23.5" stroke="var(--metal-luz)" stroke-width="2" />
+			<path d="M66 66 76 36 79 33" stroke="var(--hierro-sombra)" stroke-width="5" />
+			<path d="M66 66 76 36 79 33" stroke="var(--hierro-luz)" stroke-width="2.6" />
+		</g>
+		<circle class="canto" cx="90" cy="18" r="11.5" fill="var(--baquelita)" />
+		<path d="M82.5 17A8 8 0 0 1 90 10" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.6" stroke-linecap="round" />
+		<path class="canto" d="M22 95H102V105H22Z" fill="url(#{id}-laton)" />
+		<circle class="canto" cx="64" cy="94" r="7.5" fill="url(#{id}-laton)" />
+		<circle cx="64" cy="94" r="2.4" fill="var(--metal-sombra)" />
 	{:else}
 		<path class="canto" d="M34 100H86L92 115H28Z" fill="var(--baquelita)" />
 		<path class="canto" d="M55 74H65V90L74 100H46L55 90Z" fill="url(#{id}-laton)" />

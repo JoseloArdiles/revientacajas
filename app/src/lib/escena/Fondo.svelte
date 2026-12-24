@@ -1,5 +1,5 @@
 <script lang="ts">
-	// El sitio donde pasa una escena (F00 a F03), dibujado como un decorado: el cielo, lo de lejos, lo de en medio y
+	// El sitio donde pasa una escena (F00 a F04), dibujado como un decorado: el cielo, lo de lejos, lo de en medio y
 	// lo de delante. De noche lo encienden las farolas; de día entra la luz por los cristales. Los que aún no tienen
 	// el suyo enseñan la ciudad.
 	//
@@ -29,6 +29,30 @@
 	/>
 {/snippet}
 
+<!-- Un tranvía de frente, con las ruedas en y = 0. El que está en el taller va apagado. -->
+{#snippet tranvia(cartel: string, encendido: boolean)}
+	<path class="hierro" d="M-54-18H-38V0H-54ZM38-18H54V0H38ZM-50-159C-46-170-40-172-30-172H30C40-172 46-170 50-159Z" />
+	<path class="marfil" d="M-63-72-59-147C-58-156-53-161-44-161H44C53-161 58-156 59-147L63-72Z" />
+	<path class={encendido ? 'luna' : 'hueco'} d="M-52-133H-24V-87H-55ZM-18-133H18V-87H-18ZM24-133H52L55-87H24Z" />
+	<path class="coche" d="M-64-78H64L62-24C62-16 57-12 49-12H-49C-57-12-62-16-62-24Z" />
+	<path class="marfil" d="M-64-78H64V-71H-64ZM-63-64-5-22V-14L-62-54ZM63-64 5-22V-14L62-54Z" />
+	<rect class="hierro" x="-38" y="-156" width="76" height="17" rx="3" />
+	<text class={['chico', { apagado: !encendido }]} y="-143.5">{cartel}</text>
+	<circle class="hierro" cy="-46" r="14" />
+	<circle class={encendido ? 'bombilla' : 'puerta'} cy="-46" r="9.5" />
+	<path class="hierro" d="M-50-14H50V-6H-50Z" />
+{/snippet}
+
+<!-- Un arco eléctrico: donde el trole toca el cable y donde están soldando. -->
+{#snippet arco(x: number, y: number, r: number)}
+	<circle cx={x} cy={y} {r} fill="url(#{id}-azul)" />
+	<path
+		class="arco"
+		d="M0-26 4-7 17-19 8-4 27 0 9 5 16 18 3 8 0 25-4 8-18 17-8 4-27 0-8-5-15-18-4-7Z"
+		transform="translate({x} {y}) scale({r / 120})"
+	/>
+{/snippet}
+
 <svg
 	viewBox="0 0 1200 520"
 	preserveAspectRatio={franja ? 'xMidYMid slice' : 'xMidYMax slice'}
@@ -41,9 +65,14 @@
 			<stop class="cielo-bajo" offset="1" />
 		</linearGradient>
 		<radialGradient id="{id}-halo">
-			<stop class={['halo', { escaparate: parada === 3 }]} offset="0" />
+			<stop class={['halo', { escaparate: parada === 3 || parada === 4 }]} offset="0" />
 			<stop class="halo-fin" offset="1" />
 		</radialGradient>
+		{#if parada === 4}
+			<radialGradient id="{id}-azul">
+				<stop class="azul" offset="0" /><stop class="azul medio-azul" offset=".3" /><stop class="azul fin-azul" offset="1" />
+			</radialGradient>
+		{/if}
 	</defs>
 	<rect width="1200" height="520" fill="url(#{id}-cielo)" />
 
@@ -245,6 +274,73 @@
 		<path class="luz" d="M34 447H94L80 500H6ZM122 447H378L420 512H92ZM650 447H722L736 474H640ZM830 447H986L1030 512H800Z" />
 		<path class="mediodia" d="M0 447H1200V460H0Z" />
 		<path class="claro" d="M0 440H1200V447H0Z" />
+	{:else if parada === 4}
+		<!-- Las cocheras: el lucernario, los tranvías y, en el suelo, las agujas que dan a la vía circular. -->
+		<path class="cristal" d="M0 0H1200V140H0Z" />
+		<path
+			class="tirante"
+			d={serie(17)
+				.map((i) => `M${40 + i * 70} 134V${(132 - 120 * Math.sqrt(1 - ((i - 8) / 8.3) ** 2)).toFixed(0)}`)
+				.join('')}
+		/>
+		<path class="tirante" d="M20 134A580 66 0 0 1 1180 134" />
+		<path class="medio" fill-rule="evenodd" d="M0 0H1200V400H0ZM20 128A580 118 0 0 1 1180 128Z" />
+		<path class="claro" fill-rule="evenodd" d="M8 128A592 128 0 0 1 1192 128V136H8ZM20 128A580 118 0 0 1 1180 128Z" />
+		<path class="anden" d="M0 400H1200V520H0Z" />
+		<path class="luz" d="M488 406H712L780 520H420Z" />
+		<path class="luz azulada" d="M900 406H1062L1190 520H930Z" />
+		<path class="rayo" d="M150 136H330L230 520H-30ZM480 136H720L660 520H350ZM860 136H1050L1130 520H850Z" />
+		<path class="claro" d="M0 400H1200V406H0Z" />
+		<!-- El portón del medio y el del taller. -->
+		<path class="puerta" d="M474 400V306A126 98 0 0 1 726 306V400ZM824 400V306A126 98 0 0 1 1076 306V400Z" />
+		<path class="hueco" d="M488 400V308A112 86 0 0 1 712 308V400ZM838 400V308A112 86 0 0 1 1062 308V400Z" />
+		<path class="cerca" d="M486 164H714V212H486ZM870 164H1030V212H870Z" />
+		<path class="filete" d="M493 170H707V206H493ZM877 170H1023V206H877Z" />
+		<text x="600" y="199">Cocheras</text>
+		<text x="950" y="199">Taller</text>
+		{@render farola(600, 330, 170)}
+		<g transform="translate(600 400)">{@render tranvia('Circular', true)}</g>
+		{@render farola(600, 354, 50)}
+		<g transform="translate(934 400)">{@render tranvia('Fuera', false)}</g>
+		{@render arco(1034, 344, 150)}
+		<path class="pavesas" d="M1034 344Q1066 350 1080 398M1034 344Q1050 366 1056 398M1034 344Q1012 364 1008 398" />
+		<!-- La Línea 1, de lado, con el trole en el cable. -->
+		<path class="cable" d="M0 146Q300 160 600 148T1200 146M110 134V151M1140 134V144" />
+		<path class="tirante grueso" d="M130 196 262 156" />
+		<path class="cerca" d="M-10 208H336C366 208 378 218 382 234H-10ZM-10 194H296C306 194 312 200 314 210H-10Z" />
+		<path class="marfil" d="M-10 232H384V312H-10Z" />
+		<path class="luna" d={serie(5).map((i) => `M${-22 + i * 62} 244h50v54h-50z`).join('')} />
+		<path class="hueco" d="M292 240H366V368H292Z" />
+		<path class="coche" d="M-10 312H292V372H-10ZM328 312H386V356C386 366 380 372 370 372H328Z" />
+		<path class="marfil" d="M-10 312H292V319H-10ZM328 312H386V319H328Z" />
+		<path class="filete" d="M-10 364H292M328 364H384M310 242V366M348 242V312" />
+		<text x="140" y="352">Línea 1</text>
+		<path class="hierro" d="M20 372H386V382H20ZM54 400A20 20 0 0 1 94 400ZM254 400A20 20 0 0 1 294 400Z" />
+		<circle class="bombilla" cx="382" cy="338" r="8" />
+		{@render arco(262, 156, 110)}
+		<!-- Las lámparas de sodio. -->
+		{#each [432, 778] as x (x)}
+			<path class="hierro" d="M{x - 2} 134H{x + 2}V196H{x - 2}ZM{x - 26} 214C{x - 22} 192 {x + 22} 192 {x + 26} 214Z" />
+			{@render farola(x, 222, 120)}
+			<ellipse class="bombilla" cx={x} cy="215" rx="17" ry="5" />
+		{/each}
+		<!-- El cuadro de palancas del guardagujas. -->
+		<path class="cerca" d="M1108 330H1200V400H1108Z" />
+		<path class="claro" d="M1102 326H1200V334H1102Z" />
+		<path class="tirante grueso" d="M1126 334 1118 284M1150 334 1142 284M1174 334 1188 288" />
+		<path class="oro" d="M1118 272A8 8 0 1 1 1118 288 8 8 0 0 1 1118 272ZM1142 272A8 8 0 1 1 1142 288 8 8 0 0 1 1142 272ZM1189 276A8 8 0 1 1 1189 292 8 8 0 0 1 1189 276Z" />
+		<!-- La vía circular, vista casi a ras del suelo, y la aguja de cada portón: los raíles van embutidos en el pavimento. -->
+		<path
+			class="carril"
+			d="M100 474A500 42 0 0 1 1100 474 500 42 0 0 1 100 474ZM196 474A404 29 0 0 1 1004 474 404 29 0 0 1 196 474ZM554 406C552 422 520 433 430 434.5M646 406C643 434 590 446 460 446.8M646 406C648 422 680 433 770 434.5M554 406C557 434 610 446 740 446.8M888 406C886 424 850 433 760 434.2M980 406C977 436 920 447 800 448.8"
+		/>
+		<!-- La palanca de una aguja, con su señal. -->
+		<path class="hierro" d="M781 330H789V470H781ZM768 464H822V474H768Z" />
+		<path class="tirante grueso" d="M798 466 820 414" />
+		<circle class="oro" cx="821" cy="410" r="8" />
+		<path class="hierro" d="M785 292 821 328 785 364 749 328Z" />
+		<path class="esfera" d="M785 301 812 328 785 355 758 328Z" />
+		<path class="tirante flecha" d="M780 344V312M774 319 780 312 786 319M780 340Q780 330 797 329M791 323 798 329 791 335" />
 	{:else}
 		<!-- La ciudad, con la cúpula del Banco Central al fondo. -->
 		{@render tejados()}
@@ -374,6 +470,56 @@
 		stroke-width: 5;
 		stroke-dasharray: 2.4 12.26;
 		stroke-dashoffset: 1.2;
+	}
+	/* Los tranvías, verde y marfil, y las vías, que brillan de tanto uso. */
+	.marfil {
+		fill: light-dark(#fbf3dc, #dccfa6);
+	}
+	.luna {
+		fill: light-dark(#6f948c, #f1c56e);
+	}
+	.coche {
+		fill: light-dark(#2f7a5f, #2c7a63);
+	}
+	.apagado {
+		fill: light-dark(#a9c0bb, #5f8a7e);
+	}
+	.carril {
+		fill: none;
+		stroke: light-dark(#40605a, #8fb0ab);
+		stroke-width: 3.5;
+	}
+	/* Los arcos eléctricos: de noche tiñen de azul lo que tienen cerca; de día, casi solo la chispa. */
+	.arco {
+		fill: light-dark(#ffffff, #eef7ff);
+	}
+	.azul {
+		stop-color: light-dark(rgb(59 110 165 / 0.75), rgb(140 200 255 / 0.85));
+	}
+	.medio-azul {
+		stop-color: light-dark(rgb(59 110 165 / 0.22), rgb(110 180 255 / 0.36));
+	}
+	.fin-azul {
+		stop-color: light-dark(rgb(59 110 165 / 0), rgb(110 180 255 / 0));
+	}
+	.flecha {
+		stroke-width: 4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.pavesas {
+		fill: none;
+		stroke: light-dark(#ffffff, #ffe6a8);
+		stroke-width: 3.5;
+		stroke-linecap: round;
+		stroke-dasharray: 0 11;
+	}
+	.luz.azulada {
+		fill: light-dark(transparent, rgb(140 200 255 / 0.17));
+	}
+	/* De día, la luz que cae del lucernario. */
+	.rayo {
+		fill: light-dark(rgb(255 255 255 / 0.2), transparent);
 	}
 	/* De noche, la luz de los escaparates en la acera; a mediodía, la sombra corta de toldos, rótulos y cornisas. */
 	.luz {

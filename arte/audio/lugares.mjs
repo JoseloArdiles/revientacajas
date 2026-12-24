@@ -1,10 +1,12 @@
 // Lo que suena de fondo en cada sitio (tabla 5.13.2 del plan): un bucle de lluvia sin nada que se reconozca, para que
 // no se note que se repite. Nada de silbatos ni de perros aquí: al tercer bucle ya cansan. En el Mercado hay pasos y una
-// báscula, y en la Calle de los Oficios, una lima y una máquina de coser, pero tan flojos que hay que buscarlos.
+// báscula; en la Calle de los Oficios, una lima y una máquina de coser, y en las Cocheras, un tranvía que toma la curva y
+// su campana, pero tan flojos que hay que buscarlos.
 //
 // La lluvia no es ruido: son miles de golpes pequeños. Lo que la distingue del siseo de una radio es que se oyen
 // sueltas las gotas de cerca, cada una en su sitio y con la nota de lo que moja: chapa, cristal, un charco.
 import {
+	barrer,
 	conForma,
 	DISCO,
 	eco,
@@ -12,6 +14,7 @@ import {
 	entreFrecuencias,
 	filtrar,
 	golpear,
+	latiendo,
 	Lienzo,
 	modosDe,
 	porPuntos,
@@ -126,6 +129,51 @@ function coser(azar, donde, cuando, segundos) {
 	for (let t = 0, i = 0; t < segundos; t += azar.cerca(1 / ritmo(t), 0.03), i++) {
 		donde.poner(puntadas[i % 5], cuando + t, (i % 2 ? 0.75 : 1) * azar.entre(0.85, 1));
 	}
+}
+
+/**
+ * Un cable con corriente. Zumba en la, como el farol del Mercado, pero son dos notas casi iguales, una más floja: por eso
+ * late despacio. El viento lo hace cantar, además, en una nota alta que va y viene y casi no se oye.
+ */
+function cable(azar, segundos, nota, late, cantan) {
+	// Vueltas enteras en el bucle: si no, el zumbido saltaría al repetirse.
+	const notas = [[nota, 1], [nota + late, 0.4]].map(([f, v]) => [(2 * Math.PI * Math.round(f * segundos)) / segundos, v]);
+	const corriente = racha(azar, segundos, 0.5);
+	const zumba = vacio(segundos).map((_, i) => {
+		const t = i / RITMO;
+		const giros = (w) =>
+			Math.sin(w * t) + 0.75 * Math.sin(2 * w * t) + 0.45 * Math.sin(3 * w * t) + 0.28 * Math.sin(4 * w * t) + 0.12 * Math.sin(6 * w * t);
+		return notas.reduce((suma, [w, v]) => suma + v * giros(w), 0) * corriente(t);
+	});
+	const viento = racha(azar, segundos, 1.5);
+	const silbo = [45, 20].reduce((s, q) => filtrar(s, 'banda', cantan, { q, ...EN_BUCLE }), ruido(azar, segundos));
+	const canta = conForma(silbo, (t) => Math.max(0, viento(t)) ** 2);
+	return zumba.map((m, i) => m * 0.12 + canta[i] * 1.6);
+}
+
+/** Chispas en un contacto: chasquidos muy cortos, muchos seguidos y luego casi ninguno. */
+function chisporroteo(azar, donde, cuando, segundos, volumen) {
+	const chispas = varias(8, () => golpear(azar, [[azar.entre(1500, 3200), 1, 0.004], [azar.entre(700, 1300), 0.6, 0.006]], { blando: 0.15, roce: 0.6, tono: 2600 }));
+	for (let t = 0; t < segundos; t += azar.entre(0.006, 0.05) * (1 + (4 * t) / segundos)) {
+		donde.poner(chispas[Math.floor(azar.entre(0, 8))], cuando + t, volumen * azar.uno() ** 2 * (1 - t / segundos));
+	}
+}
+
+/**
+ * Un tranvía que toma la curva, lejos: rueda sordo, pasa las juntas de dos en dos y las pestañas de las ruedas gimen
+ * contra el raíl. El gemido no llega a ser una nota: sube, tiembla y baja.
+ */
+function enLaCurva(azar, donde, cuando, segundos) {
+	const pasa = porPuntos([[0, 0], [segundos * 0.45, 1], [segundos * 0.7, 0.8], [segundos, 0]]);
+	const rueda = entreFrecuencias(ruido(azar, segundos), 70, 260);
+	donde.poner(conForma(rueda, pasa), cuando, 1.1);
+	const golpes = varias(4, () => golpear(azar, [[104, 1, 0.13], [187, 0.7, 0.09], [342, 0.4, 0.06], [760, 0.15, 0.04]], { blando: 1.5, varia: 0.03 }));
+	for (let t = 0.5, i = 0; t < segundos - 0.5; t += 0.94, i++) {
+		for (const [mas, cuanto] of [[0, 1], [0.13, 0.7]]) donde.poner(golpes[(2 * i + (mas ? 1 : 0)) % 4], cuando + t + mas, 0.9 * cuanto * pasa(t));
+	}
+	const gime = barrer(ruido(azar, segundos), (t) => 610 + 130 * Math.sin((Math.PI * t) / segundos) + 14 * Math.sin(2 * Math.PI * 5.3 * t), 34);
+	const roza = porPuntos([[0, 0], [segundos * 0.3, 0], [segundos * 0.5, 1], [segundos * 0.62, 0.45], [segundos * 0.74, 0.9], [segundos * 0.92, 0]]);
+	donde.poner(conForma(gime, roza), cuando, 2.6);
 }
 
 /** Le pone el eco del sitio a todo lo que hay puesto. */
@@ -308,6 +356,54 @@ export const LUGARES = {
 			// La calle, sin lluvia: algo de aire y la ciudad.
 			s.sumar(cortina(azar, T, 300, 2600, 0.35), 0.02);
 			s.sumar(cortina(azar, T, 70, 230, 0.5), 0.07);
+			return s.canales;
+		}
+	},
+	/**
+	 * Las Cocheras del Tranvía, de noche: una nave grande de hierro y cristal. Los cables zumban, uno a cada lado, y el
+	 * lucernario, que ha cogido agua, gotea en las vías. Fuera, el tranvía circular pasa por la curva dos veces, y en una
+	 * toca la campana, de lejos y detrás de los portones: si se oyera bien, a la tercera vuelta ya se estaría esperando.
+	 */
+	p04: {
+		nombre: 'p04_ambiente',
+		subtitulo: 'cables que zumban; un tranvía en la curva, a lo lejos',
+		opus: '40k',
+		aac: '64k',
+		hacer(azar) {
+			const T = 36;
+			const s = new Sitio(T);
+			// Las goteras: en el raíl, en el foso y en un cubo.
+			gotera(azar, s, varias(5, () => enChapa(azar, azar.cerca(1080, 0.03), 0.09)), 2.6, 0.085, 0.76);
+			gotera(azar, s, varias(6, () => enAgua(azar, azar.cerca(520, 0.09), azar.entre(0.07, 0.1))), 1.9, 0.11, 0.24);
+			gotera(azar, s, varias(6, () => enAgua(azar, azar.cerca(780, 0.09), azar.entre(0.05, 0.08))), 3.4, 0.08, 0.6);
+			// El trole de un coche que sigue encendido, y el taller.
+			const contacto = new Lienzo(T, EN_BUCLE);
+			for (const [cuando, segundos, volumen] of [[3.2, 0.7, 0.5], [9.6, 0.4, 0.35], [17.1, 0.9, 0.55], [27.4, 0.5, 0.4], [33.3, 0.6, 0.35]]) {
+				chisporroteo(azar, contacto, cuando, segundos, volumen);
+			}
+			s.poner(filtrar(contacto.datos, 'graves', 3400, EN_BUCLE), 0, 0.42, 0.3);
+			// Mucho hierro y mucho cristal, y el techo muy alto.
+			conEco(s, { cola: 2.1, brillo: 2100 }, 0.36);
+			// Los cables, por encima de todo lo demás: son el sitio.
+			s.poner(cable(azar, T, 110, 0.25, 880), 0, 0.036, 0.22);
+			s.poner(cable(azar, T, 110, 0.36, 660), 0, 0.031, 0.8);
+			// Lo de fuera, detrás de los portones: solo pasan los graves y un poco del gemido.
+			const curva = new Lienzo(T, EN_BUCLE);
+			enLaCurva(azar, curva, 11.2, 6.4);
+			enLaCurva(azar, curva, 28.6, 5.2);
+			const campana = new Lienzo(T, EN_BUCLE);
+			const gong = latiendo([[534, 0.8, 1.6], [823, 0.8, 1.2], [1258, 0.5, 0.8], [1810, 0.2, 0.5]], 0.0031);
+			for (const [cuando, volumen] of [[12.9, 1], [13.31, 0.8]]) {
+				campana.poner(golpear(azar, gong, { blando: 0.9, varia: 0.004 }), cuando, volumen);
+			}
+			for (const [fuera, hasta, volumen, lado] of [[curva.datos, 1100, 0.034, 0.7], [campana.datos, 1300, 0.0125, 0.66]]) {
+				const apagado = filtrar(filtrar(fuera, 'graves', hasta, EN_BUCLE), 'graves', hasta * 1.3, EN_BUCLE);
+				s.poner(apagado, 0, volumen, lado);
+				s.sumar(eco(apagado, { cola: 2.4, brillo: 1300, ...EN_BUCLE }), volumen * 0.6);
+			}
+			// La ciudad por el lucernario.
+			s.sumar(cortina(azar, T, 300, 2600, 0.35), 0.02);
+			s.sumar(cortina(azar, T, 70, 230, 0.5), 0.08);
 			return s.canales;
 		}
 	}

@@ -43,7 +43,8 @@
 		['p00', 'Del juego: la Estación del Norte'],
 		['p01', 'Del juego: el Barrio de los Casilleros'],
 		['p02', 'Del juego: el Mercado de Pesos y Medidas'],
-		['p03', 'Del juego: la Calle de los Oficios']
+		['p03', 'Del juego: la Calle de los Oficios'],
+		['p04', 'Del juego: las Cocheras del Tranvía']
 	];
 
 	let motor = $state.raw<MotorDeSonido | undefined>();

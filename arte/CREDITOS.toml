@@ -154,7 +154,7 @@ patrones = ["app/static/audio/comun_efectos-*"]
 nota = "Sintetizados por arte/audio/generar.mjs, sin ninguna grabación de nadie. Las recetas están en arte/audio/efectos.mjs."
 
 [[propio]]
-titulo = "Los ambientes del despacho, de la estación, del Barrio de los Casilleros, del Mercado y de la Calle de los Oficios"
+titulo = "Los ambientes del despacho, de la estación, del Barrio de los Casilleros, del Mercado, de la Calle de los Oficios y de las Cocheras del Tranvía"
 autor = "Revientacajas (proyecto)"
 licencia = "CC-BY-SA-4.0"
 seccion = "sonido"
@@ -164,11 +164,12 @@ patrones = [
     "app/static/audio/p01_ambiente.*",
     "app/static/audio/p02_ambiente.*",
     "app/static/audio/p03_ambiente.*",
+    "app/static/audio/p04_ambiente.*",
 ]
 nota = "Sintetizados por arte/audio/generar.mjs, sin ninguna grabación de nadie. Las recetas están en arte/audio/lugares.mjs."
 
 [[propio]]
-titulo = "«El golpe del siglo» y sus arreglos para la estación, el Barrio de los Casilleros, el Mercado y la Calle de los Oficios"
+titulo = "«El golpe del siglo» y sus arreglos para la estación, el Barrio de los Casilleros, el Mercado, la Calle de los Oficios y las Cocheras del Tranvía"
 autor = "Revientacajas (proyecto)"
 licencia = "CC-BY-SA-4.0"
 seccion = "musica"
@@ -178,6 +179,7 @@ patrones = [
     "app/static/audio/p01_musica.*",
     "app/static/audio/p02_musica.*",
     "app/static/audio/p03_musica.*",
+    "app/static/audio/p04_musica.*",
 ]
 nota = "Compuesta y sintetizada en el proyecto, sin ninguna grabación ni biblioteca de instrumentos. Las partituras están en arte/audio/musica.mjs; los instrumentos, en arte/audio/instrumentos.mjs."
 

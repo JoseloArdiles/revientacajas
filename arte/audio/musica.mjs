@@ -1,4 +1,4 @@
-// La música (plan 5.13.4): cinco piezas de una sola pista, escritas aquí nota a nota.
+// La música (plan 5.13.4): seis piezas de una sola pista, escritas aquí nota a nota.
 //
 // Todas salen del mismo motivo, el de «El golpe del siglo»: re, la, mi, fa. Son los cuatro números de una combinación,
 // así que va a un lado, vuelve, y se queda en el último: tic, tic, tic y clac. Encaja en casi cualquier acorde de re
@@ -9,8 +9,11 @@
 // compás pide el primero.
 import {
 	barrido,
+	clarinete,
 	contrabajo,
+	guitarra,
 	hercios,
+	junta,
 	lima,
 	marimba,
 	martillo,
@@ -147,6 +150,9 @@ export function componer(azar, pieza) {
 }
 
 // --- Las piezas ---------------------------------------------------------------------------------------------------
+
+/** Los acordes de las Cocheras, uno por compás. De uno al siguiente, cada nota se mueve lo menos posible. */
+const RUEDA = ['fa3+la3+re4', 'fa3+sib3+re4', 'mi3+sib3+re4', 'mi3+la3+do4', 're3+la3+do4', 're3+sol3+sib3', 'do#3+sol3+sib3', 're3+fa3+la3'];
 
 /**
  * Cada voz es un instrumento y lo que toca (`que`). `nivel` es lo fuerte que suena ella sola, en LUFS; `lado`, dónde
@@ -419,6 +425,84 @@ export const PIEZAS = {
 			{
 				instrumento: lima, lado: 0.74, nivel: -35, eco: 0.6, torpe: 0.012,
 				que: `${veces(4, '-:4')} | ${veces(4, 'x:1 -:.5 x:.5*0.6 x:1 -:1')} | ${veces(8, 'x:1 x:.5*0.6 -:.5 x:1 x:.5*0.6 -:.5')} | ${veces(7, 'x:1 -:.5 x:.5*0.6 x:1 -:1')} | ${veces(5, '-:4')}`
+			}
+		]
+	},
+
+	/**
+	 * Las Cocheras del Tranvía: un swing que da vueltas. Los acordes van de quinta en quinta, re, sol, do, fa, si bemol, mi,
+	 * la, y al octavo compás están otra vez en re: es la vía circular, y son cuatro vueltas. En la primera, el clarinete
+	 * dice el motivo cada vez un escalón más abajo; en la segunda pasea por encima; en la tercera lo coge el vibráfono, que
+	 * lo canta en cada parada; y en la cuarta alguien echa el freno: el motivo a negras, y el último acorde pide otra vuelta.
+	 */
+	p04: {
+		nombre: 'p04_musica',
+		subtitulo: 'música: clarinete, vibráfono y guitarra de swing',
+		ritmo: { ppm: 120, pulsos: 4, compases: 32 },
+		balanceo: 0.62,
+		sala: { cola: 1.4, brillo: 1800 },
+		voces: [
+			{
+				instrumento: clarinete, lado: 0.4, nivel: -21, eco: 1.4, ligado: 0.97,
+				que: `
+					re4:.5 la4:.5 mi4:.5 fa4:1.5 -:1 | -:2 re4:.5*0.8 fa4:.5*0.8 re4:1*0.8 |
+					do4:.5 sol4:.5 re4:.5 mi4:1.5 -:1 | -:2 do4:.5*0.8 mi4:.5*0.8 do4:1*0.8 |
+					sib3:.5 fa4:.5 do4:.5 re4:1.5 -:1 | -:2 sib3:.5*0.8 re4:.5*0.8 sib3:1*0.8 |
+					la3:.5 mi4:.5 sib3:.5 do#4:1.5 -:1 | re4:2.5*0.9 -:1.5 |
+					la4:1.5*0.9 fa4:.5*0.8 re4:1*0.8 -:1 | sib4:1.5*0.9 sol4:.5*0.8 re4:1*0.8 -:1 |
+					-:1 sol4:.5*0.8 mi4:.5*0.8 do4:1*0.8 re4:.5*0.7 mi4:.5*0.7 | fa4:2.5*0.9 -:1.5 |
+					re5:1.5*0.9 sib4:.5*0.8 fa4:1*0.8 -:1 | -:1 sib4:.5*0.8 sol4:.5*0.8 mi4:1*0.8 sol4:1*0.7 |
+					la4:1*0.9 sol4:.5*0.8 mi4:.5*0.8 do#4:1*0.8 -:1 | re4:2*0.9 -:2 |
+					${veces(4, '-:4')} |
+					-:1 fa3:3*0.7 | -:1 sol3:3*0.7 | -:1 sol3:3*0.7 | fa3:2.5*0.7 -:1.5 |
+					re4:1 la4:1 mi4:1 fa4:1 | fa4:1.5*0.8 -:2.5 | do4:1 sol4:1 re4:1 mi4:1 | mi4:1.5*0.8 -:2.5 |
+					sib3:1 fa4:1 do4:1 re4:1 | re4:1.5*0.8 -:2.5 | la3:1*0.9 mi4:1*0.9 sib3:1*0.8 do#4:1*0.8 | la3:2*0.7 -:2`
+			},
+			{
+				instrumento: vibrafono, lado: 0.66, abre: 0.08, nivel: -23.5, eco: 1.6, ligado: 0.9,
+				que: `
+					-:4 | -:4 | -:4 | -:4 | -:4 | -:4 | -:4 | -:1.5 re4:.5*0.7 fa4:.5*0.7 la4:1.5*0.7 |
+					-:3 fa4:1*0.7 | -:4 | -:4 | -:1.5 la4:.5*0.8 do5:.5*0.8 mi5:1.5*0.7 |
+					-:3 re4:1*0.7 | -:4 | -:4 | -:1.5 fa4:.5*0.7 la4:.5*0.7 do#5:1.5*0.7 |
+					re4:.5 la4:.5 mi4:.5 fa4:1.5 -:1 | sol4:.5 re5:.5 la4:.5 sib4:1.5 -:1 |
+					do4:.5 sol4:.5 re4:.5 mi4:1.5 -:1 | fa4:.5 do5:.5 sol4:.5 la4:1.5 -:1 |
+					sib3:.5 fa4:.5 do4:.5 re4:1.5 -:1 | mi4:.5 sib4:.5 fa4:.5 sol4:1.5 -:1 |
+					la3:.5 mi4:.5 sib3:.5 do#4:1.5 -:1 | re4:1*0.9 fa4:1*0.8 -:2 |
+					-:4 | -:2 sib4:.5*0.8 re5:1.5*0.7 | -:4 | -:2 la4:.5*0.8 do5:1.5*0.7 |
+					-:4 | -:2 sol4:.5*0.8 sib4:1.5*0.7 | -:4 | -:2 sol4:2*0.6`
+			},
+			{
+				// El ritmo: en la primera vuelta solo a contratiempo, luego los cuatro golpes y, al frenar, uno por compás. Ahí el
+				// último acorde no llega a re: se queda en la, para que vuelva a empezar.
+				instrumento: guitarra, lado: 0.58, nivel: -27.5, eco: 0.7, ligado: 0.42, torpe: 0.005,
+				que: `
+					${juntos(...RUEDA.map((a) => `-:1 ${a}:1 -:1 ${a}:1*0.9`))} |
+					${veces(2, juntos(...RUEDA.map((a) => `${a}:1*0.55 ${a}:1 ${a}:1*0.55 ${a}:1*0.9`)))} |
+					${juntos(...RUEDA.with(-1, RUEDA.at(-2)).map((a) => `-:1 ${a}:1*0.9 -:2`))}`
+			},
+			{
+				instrumento: contrabajo, nivel: -23.5, eco: 0.3, ligado: 0.93,
+				que: `
+					re2:2 la1:1.5*0.8 re2:.5*0.6 | sol2:2 re2:2*0.8 | do2:2 sol1:1.5*0.8 do2:.5*0.6 | fa2:2 do2:2*0.8 |
+					sib1:2 fa2:1.5*0.8 sib1:.5*0.6 | mi2:2 sib1:2*0.8 | la1:2 mi2:1*0.8 do#2:1*0.8 | re2:2 la1:1*0.8 do#2:1*0.8 |
+					re2:1 mi2:1*0.8 fa2:1*0.9 fa#2:1*0.8 | sol2:1 fa2:1*0.8 re2:1*0.9 si1:1*0.8 | do2:1 mi2:1*0.8 sol2:1*0.9 mi2:1*0.8 | fa2:1 mi2:1*0.8 do2:1*0.9 la1:1*0.8 |
+					sib1:1 re2:1*0.8 fa2:1*0.9 re2:1*0.8 | mi2:1 sol2:1*0.8 sib2:1*0.9 sol2:1*0.8 | la2:1 sol2:1*0.8 mi2:1*0.9 do#2:1*0.8 | re2:1 fa2:1*0.8 la1:1*0.9 do#2:1*0.8 |
+					re2:1 la2:1*0.8 fa2:1*0.9 re2:1*0.8 | sol2:1 re2:1*0.8 sib1:1*0.9 re2:1*0.8 | do2:1 mi2:1*0.8 sol2:1*0.9 sib2:1*0.8 | la2:1 fa2:1*0.8 do2:1*0.9 la1:1*0.8 |
+					sib1:1 fa2:1*0.8 re2:1*0.9 fa2:1*0.8 | mi2:1 sib1:1*0.8 sol2:1*0.9 mi2:1*0.8 | la1:1 do#2:1*0.8 mi2:1*0.9 sol2:1*0.8 | fa2:1 re2:1*0.8 la1:1*0.9 do#2:1*0.8 |
+					re2:4 | sol2:4*0.9 | do2:4 | fa2:4*0.9 | sib1:4 | mi2:4*0.9 | la1:4 | la1:2.5*0.9 -:.5 do#2:1*0.7`
+			},
+			{
+				instrumento: barrido, lado: 0.52, nivel: -39.5, eco: 0.5, torpe: 0.012,
+				que: `${veces(8, 'x:2*0.8 x:2*0.8')} | ${veces(16, 'x:1 x:1*0.8 x:1 x:1*0.8')} | ${veces(8, 'x:2*0.7 x:2*0.7')}`
+			},
+			{
+				instrumento: toque, lado: 0.52, nivel: -36, eco: 0.5, torpe: 0.004,
+				que: `${veces(8, '-:4')} | ${veces(16, '-:1 x:.5 x:.5*0.45 -:1 x:.5 x:.5*0.45')} | ${veces(8, '-:4')}`
+			},
+			{
+				// Las ruedas en las juntas de la vía: dos por compás y, cuando el tranvía frena, una.
+				instrumento: junta, lado: 0.5, nivel: -31, eco: 0.6, torpe: 0.004,
+				que: `${veces(24, 'x:2 x:2*0.7')} | ${veces(7, 'x:4*0.9')} | -:4`
 			}
 		]
 	}

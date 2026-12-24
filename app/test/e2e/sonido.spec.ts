@@ -726,5 +726,15 @@ test('en el juego, cada sitio tiene su música, y se aparta al leer', async ({ p
 		'/audio/p03_ambiente',
 		'/audio/p03_musica'
 	]);
+
+	// Y en las Cocheras del Tranvía, la suya.
+	await page.goto('/plano');
+	await page.getByRole('heading', { level: 1 }).click();
+	await page.getByRole('link', { name: 'Parada 4: Cocheras del Tranvía' }).click();
+	await expect.poll(bucles, { timeout: 15_000 }).toEqual([36, 64]);
+	expect(pedidos.filter((p) => p.startsWith('/audio/p04')).map((p) => p.split('.')[0])).toEqual([
+		'/audio/p04_ambiente',
+		'/audio/p04_musica'
+	]);
 	expect(problemas).toEqual([]);
 });

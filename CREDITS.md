@@ -11,13 +11,13 @@ CC BY-SA 4.0 ([texto completo](contenido/LICENSE)).
 
 ## Música
 
-- **«El golpe del siglo» y sus arreglos para la estación, el Barrio de los Casilleros, el Mercado y la Calle de los Oficios**, de Revientacajas (proyecto). Licencia: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
+- **«El golpe del siglo» y sus arreglos para la estación, el Barrio de los Casilleros, el Mercado, la Calle de los Oficios y las Cocheras del Tranvía**, de Revientacajas (proyecto). Licencia: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
 
 ## Sonido
 
 - **Tic del dial (muestra)**, de Revientacajas (proyecto). Licencia: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
 - **Los sonidos de la interfaz, de la caja y del Banco**, de Revientacajas (proyecto). Licencia: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
-- **Los ambientes del despacho, de la estación, del Barrio de los Casilleros, del Mercado y de la Calle de los Oficios**, de Revientacajas (proyecto). Licencia: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
+- **Los ambientes del despacho, de la estación, del Barrio de los Casilleros, del Mercado, de la Calle de los Oficios y de las Cocheras del Tranvía**, de Revientacajas (proyecto). Licencia: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
 
 ## Imagen
 

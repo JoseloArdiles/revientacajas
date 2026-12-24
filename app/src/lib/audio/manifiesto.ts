@@ -180,6 +180,23 @@ export const MANIFIESTO: Manifiesto = {
 				pista: { webm: '/audio/p03_musica.feedfa4b.webm', m4a: '/audio/p03_musica.c9e3c434.m4a' },
 				subtitulo: 'música: marimba y percusión de taller'
 			}
+		},
+		p04: {
+			ambiente: {
+				archivos: {
+					webm: '/audio/p04_ambiente.9a314c33.webm',
+					m4a: '/audio/p04_ambiente.d641892e.m4a'
+				},
+				inicio: 0.1,
+				duracion: 36,
+				subtitulo: 'cables que zumban; un tranvía en la curva, a lo lejos'
+			},
+			musica: {
+				ritmo: { ppm: 120, pulsos: 4, compases: 32 },
+				inicio: 0.1,
+				pista: { webm: '/audio/p04_musica.113081b6.webm', m4a: '/audio/p04_musica.a47b8a6e.m4a' },
+				subtitulo: 'música: clarinete, vibráfono y guitarra de swing'
+			}
 		}
 	}
 };

@@ -253,5 +253,68 @@ export function lima(azar, _, dura, fuerza) {
 	return hierro.map((m, i) => fuerza * sube(i / RITMO) * (m * 0.5 + polvo[i] * 0.35));
 }
 
+// --- Los de las cocheras --------------------------------------------------------------------------------------------
+
+/**
+ * Un clarinete en su registro grave. Es un tubo cerrado por un lado: los armónicos pares casi faltan en las notas bajas,
+ * y de ahí la voz hueca; hacia arriba van apareciendo. La caña empieza sin golpe, y solo si la nota es larga vibra.
+ */
+export function clarinete(azar, nota, dura, fuerza) {
+	const cierra = 0.09;
+	const larga = Math.max(0.12, dura);
+	const forma = porPuntos([[0, 0], [0.05, 0.85], [0.16, 1], [Math.max(0.17, larga * 0.75), 0.86], [larga + cierra, 0]]);
+	const pesos = Array.from({ length: 15 }, (_, n) => {
+		const f = n * nota;
+		const pares = 0.05 + 0.5 / (1 + (1500 / f) ** 4);
+		return n && (n % 2 ? 1 : pares) * n ** -0.75 * Math.exp(-(f - nota) / (460 + 540 * fuerza));
+	});
+	const vibra = azar.entre(0, 6);
+	const salida = soplar(
+		larga + cierra,
+		nota,
+		14,
+		(t) => 1 - 0.007 * Math.exp(-t / 0.025) + 0.0022 * Math.min(1, Math.max(0, t - 0.4) / 0.5) * Math.sin(2 * Math.PI * 4.6 * t + vibra),
+		(n, t) => pesos[n] * Math.max(0, forma(t)) ** (1 + n * 0.09)
+	);
+	const aire = entreFrecuencias(ruido(azar, salida.length / RITMO), 600, 2400);
+	return salida.map((m, i) => fuerza * (m + aire[i] * 0.014 * forma(i / RITMO)));
+}
+
+/**
+ * Una guitarra de ritmo, de las de caja y cuerdas de acero, a púa. La mano izquierda suelta el acorde nada más tocarlo:
+ * se oye un golpe con nota, no un acorde que se queda.
+ */
+export function guitarra(azar, nota, dura, fuerza) {
+	const cierra = 0.12;
+	const modos = [];
+	for (let n = 1; n * nota < 3600; n++) {
+		const f = n * nota * Math.sqrt(1 + 6e-5 * n * n);
+		// La púa da a un sexto de la cuerda, y la tapa de la guitarra se come lo más grave.
+		const pua = Math.abs(Math.sin((Math.PI * n) / 6.3)) + 0.06;
+		const tapa = 0.35 + 0.65 / (1 + (170 / f) ** 4);
+		modos.push([f, pua * tapa * n ** -0.7 * Math.exp(-(f - nota) / (700 + 500 * fuerza)) * (n % 3 === 2 ? -1 : 1), 1.9 * (150 / f) ** 0.5]);
+	}
+	const cuerda = resonar(new Float64Array([1]), modos, dura + cierra);
+	const forma = soltar(dura, cierra);
+	const salida = conForma(cuerda, (t) => fuerza * Math.min(1, t / 0.003) * forma(t));
+	const pua = conForma(entreFrecuencias(ruido(azar, 0.03), 900, 2800), golpeSeco(0.002, 0.024));
+	pua.forEach((m, i) => i < salida.length && (salida[i] += m * 0.05 * fuerza));
+	return salida;
+}
+
+/**
+ * Las dos ruedas de un tranvía al pasar por la junta de dos raíles: la de delante y, enseguida, la de atrás. De lejos y
+ * debajo de la música es casi una escobilla en un tambor grave.
+ */
+export function junta(azar, _, __, fuerza) {
+	const rail = [[94, 1, 0.12], [173, 0.7, 0.08], [318, 0.35, 0.05], [705, 0.13, 0.05], [1130, 0.06, 0.035]];
+	const [salida, tarde] = [vacio(0.26), Math.round(0.082 * RITMO)];
+	for (const [desde, cuanto] of [[0, 1], [tarde, 0.62]]) {
+		const golpe = golpear(azar, rail, { blando: 1.7, roce: 0.05, tono: 1100, varia: 0.02 });
+		golpe.forEach((m, i) => i + desde < salida.length && (salida[i + desde] += m * cuanto * fuerza));
+	}
+	return salida;
+}
+
 /** Las que no tocan notas. */
-export const PERCUSION = [barrido, toque, tic, tac, martillo, lima];
+export const PERCUSION = [barrido, toque, tic, tac, martillo, lima, junta];
