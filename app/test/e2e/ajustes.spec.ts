@@ -111,6 +111,27 @@ test('exportar descarga la partida y lo dice con un telegrama', async ({ page })
 	await expect(page.getByText(/Progreso exportado: .*rosa/i)).toBeVisible();
 });
 
+test('el diario se puede guardar: recargar ya no lo pierde, y al apagarlo se borra', async ({ page }) => {
+	await conPartidas(page, 'Rosa');
+	const guardar = interruptor(page, 'Guardar el diario');
+	const sesiones = async () => {
+		const descarga = page.waitForEvent('download');
+		await page.getByRole('button', { name: 'Exportar diario de sesión' }).click();
+		return JSON.parse(await readFile(await (await descarga).path(), 'utf8')).sesiones.length as number;
+	};
+	await page.goto('/ajustes/datos');
+	await expect(guardar).not.toBeChecked();
+	await guardar.click();
+	await expect(page.getByText('El diario se guarda desde ahora.')).toBeVisible();
+	expect(await sesiones()).toBe(1);
+	await page.reload();
+	await expect(guardar).toBeChecked();
+	expect(await sesiones()).toBe(2);
+	await guardar.click();
+	await expect(page.getByText('lo que había se ha borrado')).toBeVisible();
+	expect(await sesiones()).toBe(1);
+});
+
 test('«?» y F1 abren los atajos, y los de una tecla se pueden apagar', async ({ page }) => {
 	await page.goto('/ajustes/accesibilidad');
 	await expect(page.getByRole('heading', { level: 2, name: 'Accesibilidad' })).toBeVisible();

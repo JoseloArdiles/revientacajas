@@ -28,6 +28,7 @@ Si H2 ya ha empezado y se te pasó, hazla cuanto antes y apunta qué habías vis
 ## Mientras se hace H2: tu ronda 0
 
 Juegas cada distrito nuevo antes de estudiarlo y de revisar sus retos. **Exporta el diario cada vez**, antes de cerrar.
+Con **Guardar el diario** encendido en Ajustes, Tus datos, no se pierde si se te olvida: quedan las 10 últimas sesiones.
 Esos diarios son los que dicen el acierto a la primera de verdad en las paradas 3 a 6: cuando lleguen las sesiones del
 final, esos retos ya los habrás visto y no contarán.
 
@@ -69,8 +70,8 @@ a las notas, con el nombre de su caja.
 | 5 hasta el final | Jugar. Al terminar cada distrito, las preguntas de la parte 4 de la plantilla |
 | Los 2 últimos | **Exportar diario de sesión** y **Exportar progreso**, en Ajustes, Tus datos |
 
-El diario se pierde al cerrar, al recargar, al cambiar de partida o tras media hora sin tocar nada, igual que en H1. En
-el escritorio, el juego pregunta dónde guardar cada archivo: elige `revientacajas-datos\sesiones\`. No se mezclan: cada
+Enciende **Guardar el diario** al empezar, en Ajustes, Tus datos, igual que en H1: apagado, se pierde al cerrar, al
+recargar, al cambiar de partida o tras media hora sin tocar nada. En el escritorio, el juego pregunta dónde guardar cada archivo: elige `revientacajas-datos\sesiones\`. No se mezclan: cada
 sesión da su propio diario.
 
 ### La última sesión

@@ -76,18 +76,16 @@ primera.
    la verdad. Deja la dificultad que el juego recomiende.
 5. Pulsa **Subir al tren** y apunta la hora. Ese es el minuto 0 de tus notas y también el del diario.
 
-El **diario de sesión** no hay que encenderlo: empieza solo con la partida.
+6. Entra un momento en **Ajustes, Tus datos** y, abajo del todo, enciende **Guardar el diario**. Vuelve al juego.
 
-> **El diario se pierde con facilidad.** Vive en la memoria de la pestaña hasta que lo exportas. Durante la
-> sesión:
+> **Por qué lo del diario.** Sin encenderlo, el diario vive en la memoria de la pestaña y se pierde al recargar, al
+> cambiar de partida o tras media hora sin tocar nada. Encendido, se guardan las 10 últimas sesiones, y al exportar
+> salen todas juntas. Aun así:
 >
-> - No recargues la página (F5) ni cierres la pestaña o la ventana.
-> - No cambies de partida.
-> - No pases media hora seguida sin tocar el juego.
-> - No enciendas los datos de uso a mitad de partida: abajo se explica qué hacer cuando el juego pregunte.
->
-> Volver a la portada del juego o entrar en Ajustes no lo borra. Si tienes que recargar por un fallo, intenta
-> exportarlo antes, y apunta el fallo: es un G1 o un G2.
+> - **No cierres la ventana privada** hasta haber exportado el diario y el progreso: al cerrarla, el navegador lo
+>   borra todo.
+> - Si tienes que recargar por un fallo, espera cinco segundos sin tocar nada para que se guarde lo último, y apunta
+>   el fallo: es un G1 o un G2.
 
 ## Minutos 5-75: jugar
 
@@ -110,8 +108,8 @@ una fila en las notas. No la adornes: ya la ordenarás.
 
 1. Lee la pregunta una vez, como la leerías en cualquier otro juego.
 2. Apunta en tus notas qué contestarías de verdad, y por qué.
-3. Pulsa **Ahora no**, contestaras lo que contestaras. Encenderlos a mitad de partida empieza un diario nuevo, y
-   el del prólogo se perdería. En esta sesión no se envía nada en ningún caso.
+3. Pulsa **Ahora no**, contestaras lo que contestaras: encenderlos a mitad de partida parte la sesión en dos y
+   enreda las cuentas. En esta sesión no se envía nada en ningún caso.
 
 **Cuando termines cada distrito,** para un minuto y contesta las preguntas de la parte 4 de la plantilla.
 

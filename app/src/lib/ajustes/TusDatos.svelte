@@ -2,9 +2,11 @@
 	// Tus datos (plan 3.12.11): llevarse una copia, volver a otra, borrar y recuperar. Todo está en este equipo.
 	import { goto } from '$app/navigation';
 	import { descargar, nombreDeArchivo } from '#lib/archivos.ts';
+	import { guardarSesiones, seGuarda } from '#lib/diario/diario.ts';
 	import { diarioEntero } from '#lib/diario/exportar.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import Icono from '#lib/interfaz/Icono.svelte';
+	import Interruptor from '#lib/interfaz/Interruptor.svelte';
 	import Borradas from '#lib/partidas/Borradas.svelte';
 	import Borrar from '#lib/partidas/Borrar.svelte';
 	import Copias from '#lib/partidas/Copias.svelte';
@@ -55,6 +57,22 @@
 		actual = (await (await almacen()).lista()).find((p) => p.id === id);
 		borrando = actual !== undefined;
 	}
+
+	// Lo que dice el interruptor se lee una vez por partida: solo se cambia aquí.
+	let conDiario = $derived(id !== undefined && seGuarda(id));
+	const guardarElDiario = (si: boolean) =>
+		cambios.hacer(
+			async () => {
+				if (!juego.abierta) return;
+				if (!(await guardarSesiones(juego.abierta.motor.id, si))) {
+					throw new Error('El navegador no deja guardarlo.');
+				}
+				conDiario = si;
+				// Lo que ya se ha jugado en esta sesión también cuenta.
+				if (si) await juego.abierta.diario.guardar();
+			},
+			si ? 'El diario se guarda desde ahora.' : 'El diario ya no se guarda, y lo que había se ha borrado.'
+		);
 
 	const exportarDiario = () =>
 		cambios.hacer(async () => {
@@ -125,9 +143,22 @@
 		<section aria-labelledby="t-diario">
 			<h3 id="t-diario">Diario de sesión</h3>
 			<p class="tenue">
-				Un archivo con todo lo que has hecho en esta partida, también lo que has escrito. No sale de este equipo
-				si no se lo das a alguien.
+				Todo lo que haces mientras juegas, también lo que escribes, para estudiar después cómo ha ido. No sale de
+				este equipo si no se lo das a alguien.
 			</p>
+			<div class="fila">
+				<div class="texto">
+					<span class="titulo" id="diario-guardar">Guardar el diario</span>
+					<span class="tenue" id="diario-guardar-ayuda">
+						Las 10 últimas sesiones. Sin esto solo existe la de ahora, y se pierde al recargar o al cerrar.
+					</span>
+				</div>
+				<Interruptor
+					aria-labelledby="diario-guardar"
+					aria-describedby="diario-guardar-ayuda"
+					bind:activo={() => conDiario, (si) => void guardarElDiario(si)}
+				/>
+			</div>
 			<p>
 				<button class="boton boton--texto" onclick={() => void exportarDiario()}>
 					<Icono nombre="descargar" />Exportar diario de sesión
@@ -179,5 +210,23 @@
 	}
 	.tenue {
 		color: var(--texto-tenue);
+	}
+	.fila {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--esp-3) var(--esp-6);
+	}
+	.texto {
+		display: grid;
+		gap: 2px;
+		flex: 1 1 16rem;
+		min-width: 0;
+		max-width: 60ch;
+	}
+	.titulo {
+		font-weight: 600;
+		font-size: 1.125rem;
 	}
 </style>
