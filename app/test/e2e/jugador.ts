@@ -26,6 +26,13 @@ interface DistritoDelIndice {
 	archivos?: { ruta: string }[];
 }
 
+interface RetoDelArchivo {
+	id: string;
+	titulo: string;
+	/** Una sola clave: el tipo de reto. */
+	cuerpo: object;
+}
+
 /** Lo mismo escrito igual: sin marcas y con un solo espacio entre palabras. */
 const limpio = (texto: string) => sinMarcas(texto).replace(/\s+/g, ' ').trim();
 
@@ -46,8 +53,10 @@ export class Jugador {
 		for (const { ruta } of suyos.flatMap((d) => d.archivos ?? [])) {
 			const texto = readFileSync(new URL(ruta, contenido), 'utf8');
 			this.motor.cargar_distrito(texto);
-			const { retos } = JSON.parse(texto) as { retos: { id: string; titulo: string }[] };
-			for (const { id, titulo } of retos) {
+			const { retos } = JSON.parse(texto) as { retos: RetoDelArchivo[] };
+			for (const { id, titulo, cuerpo } of retos) {
+				// El título de un montaje no se ve al jugar, solo los de sus pasos: puede repetir el de una rueda.
+				if ('Montaje' in cuerpo) continue;
 				if (this.retos.has(titulo)) throw new Error(`Dos retos se titulan igual: ${titulo}`);
 				this.retos.set(titulo, id);
 			}

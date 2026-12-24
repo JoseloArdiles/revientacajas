@@ -1,0 +1,211 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R02.14. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/02-mercado-de-pesos-y-medidas/retos/R02.14-abierto-o-cerrado.toml
+---
+{
+  "reto": "R02.14",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "¿Abierto? false\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta tipo=boolean",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `boolean` in this scope",
+          "linea": 2,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find type `boolean` in this scope\n --> src/main.rs:2:18\n  |\n2 |     let abierto: boolean = false;\n  |                  ^^^^^^^ not found in this scope\n  |\nhelp: you might have intended to use the `bool` primitive type\n  |\n2 -     let abierto: boolean = false;\n2 +     let abierto: bool = false;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might have intended to use the `bool` primitive type"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta tipo=Bool",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `Bool` in this scope",
+          "linea": 2,
+          "columna": 18,
+          "texto": "error[E0425]: cannot find type `Bool` in this scope\n --> src/main.rs:2:18\n  |\n2 |     let abierto: Bool = false;\n  |                  ^^^^ not found in this scope\n  |\nhelp: a builtin type with a similar name exists\n  |\n2 -     let abierto: Bool = false;\n2 +     let abierto: bool = false;\n  |\nhelp: you might have intended to use the `bool` primitive type\n  |\n2 -     let abierto: Bool = false;\n2 +     let abierto: bool = false;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a builtin type with a similar name exists"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might have intended to use the `bool` primitive type"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta tipo=u8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 23,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:23\n  |\n2 |     let abierto: u8 = false;\n  |                  --   ^^^^^ expected `u8`, found `bool`\n  |                  |\n  |                  expected due to this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u8`, found `bool`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta tipo=char",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:25\n  |\n2 |     let abierto: char = false;\n  |                  ----   ^^^^^ expected `char`, found `bool`\n  |                  |\n  |                  expected due to this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `char`, found `bool`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta valor=\"false\"",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:25\n  |\n2 |     let abierto: bool = \"false\";\n  |                  ----   ^^^^^^^ expected `bool`, found `&str`\n  |                  |\n  |                  expected due to this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `bool`, found `&str`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta valor=0",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:25\n  |\n2 |     let abierto: bool = 0;\n  |                  ----   ^ expected `bool`, found integer\n  |                  |\n  |                  expected due to this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `bool`, found integer",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta valor=False",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `False` in this scope",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0425]: cannot find value `False` in this scope\n --> src/main.rs:2:25\n  |\n2 |     let abierto: bool = False;\n  |                         ^^^^^ not found in this scope\n  |\nhelp: you may want to use a bool value instead (notice the capitalization)\n  |\n2 -     let abierto: bool = False;\n2 +     let abierto: bool = false;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you may want to use a bool value instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta valor=true",
+      "compila": true,
+      "salida": "¿Abierto? true\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

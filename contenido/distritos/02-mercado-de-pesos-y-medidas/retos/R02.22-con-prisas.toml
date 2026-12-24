@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.22"
+tipo = "opcion_multiple"
+titulo = "Con prisas"
+nivel = "N3"
+conceptos = ["C02.3"]
+estado = "borrador"
+enunciado = "Alguien tiene prisa y lo ejecuta en modo optimizado, con `cargo run --release`. ¿Qué pasa?"
+codigo = '''
+fn main() {
+    let mut puestos: u8 = 254;
+    puestos += 5;
+    println!("Puestos: {puestos}");
+}
+'''
+libro = "3.2"
+explicacion = """
+254 y 5 son 259, y un `u8` acaba en el 255. Con `cargo run` a secas, el programa se detendría. En
+[[modo-optimizado|modo optimizado]] nadie comprueba la cuenta, y las ruedas dan la vuelta: 255, 0, 1, 2 y 3. El programa
+termina sin una queja, y el número está mal.
+"""
+guion = "G02-con-prisas"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué es lo que deja de hacer Rust cuando le pides que vaya más deprisa?" },
+    { herramienta = "rayos_x", texto = "En la línea 3, cuenta de uno en uno desde el 254. ¿Qué viene después del 255?", lineas = [3] },
+    { herramienta = "chuleta", texto = "Con un `u8` que vale 250, sumar 10 en modo optimizado da 4: 255 y vuelta a empezar por el 0." },
+]
+
+# Con `cargo run`, que es como prueba los retos la herramienta, entra en pánico. En modo optimizado imprime 3: eso lo
+# comprueba la lámina.
+[verificacion]
+resultado = "panico"
+panico = { linea = 3, mensaje = "attempt to add with overflow" }
+salida = ""
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "Imprime `Puestos: 3`"
+correcta = true
+al_acertar = "Eso es: da la vuelta, y no se entera nadie."
+
+[[opcion_multiple.opciones]]
+texto = "Imprime `Puestos: 255`"
+malentendido = "se-queda-en-el-tope"
+feedback = "Una báscula de verdad se quedaría ahí. Estas ruedas no tienen freno: después del 255 viene el 0, y siguen."
+
+[[opcion_multiple.opciones]]
+texto = "Se detiene en la línea 3"
+malentendido = "release-solo-es-mas-rapido"
+feedback = "Eso pasa con `cargo run` a secas. El modo optimizado no solo va más deprisa: también deja de comprobar las cuentas."
+
+[[opcion_multiple.opciones]]
+texto = "El Escribano no lo deja compilar"
+malentendido = "el-compilador-lo-ve-todo"
+feedback = "Lo haría si `puestos` no cambiara nunca. Lleva `mut`, y ahí no sigue la cuenta, vaya con prisas o sin ellas."
+
+[porque]
+razones = [
+    { texto = "Sin comprobar la cuenta, después del 255 viene el 0", correcta = true },
+    { texto = "Al optimizar cambia la velocidad, pero no el resultado", malentendido = "release-solo-es-mas-rapido" },
+    { texto = "Un `u8` se queda en su valor más alto si no cabe más", malentendido = "se-queda-en-el-tope" },
+]

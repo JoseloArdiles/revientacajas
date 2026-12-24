@@ -1,0 +1,84 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.14"
+tipo = "hueco"
+titulo = "Abierto o cerrado"
+nivel = "N2"
+conceptos = ["C02.5", "C02.2"]
+estado = "borrador"
+enunciado = "El puesto de especias está cerrado. Escribe el tipo de `abierto`, que es un sí o no, y su valor, para que imprima `¿Abierto? false`:"
+codigo = '''
+fn main() {
+    let abierto: @@tipo@@ = @@valor@@;
+    println!("¿Abierto? {abierto}");
+}
+'''
+libro = "3.2"
+explicacion = """
+Para un sí o no está `bool`, y solo tiene dos valores: `true` y `false`. Son palabras del lenguaje, no textos, así que
+van sin comillas y en minúsculas. En la pantalla se ven igual que un texto, pero el casillero solo admite uno de los
+dos: nadie podrá guardar ahí un «quizá».
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Hay un tipo que solo puede valer dos cosas. Se escribe con cuatro letras." },
+    { herramienta = "rayos_x", texto = "En la línea 2, el tipo va detrás de los dos puntos, y el valor, detrás del `=`. Ninguno lleva comillas.", lineas = [2] },
+    { herramienta = "chuleta", texto = "`let llueve: bool = true;` guarda un sí." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+¿Abierto? false
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "tipo"
+ancho = 8
+aceptadas = [{ texto = "bool" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "boolean"
+malentendido = "bool-como-en-otros-lenguajes"
+feedback = "Así se llama en otros lenguajes. En Rust es más corto: se queda en las cuatro primeras letras."
+
+[[hueco.huecos.incorrectas]]
+texto = "Bool"
+malentendido = "bool-como-en-otros-lenguajes"
+feedback = "Es la palabra buena, pero toda en minúsculas. Para Rust, `Bool` es otro nombre, y no lo conoce."
+
+[[hueco.huecos.incorrectas]]
+texto = "u8"
+malentendido = "true-es-un-uno"
+feedback = "Un `u8` guarda números, y un sí o no no es un número: necesita su propio tipo."
+
+[[hueco.huecos.incorrectas]]
+texto = "char"
+malentendido = "char-y-texto-son-lo-mismo"
+feedback = "Un `char` guarda un solo carácter, una letra suelta. Para un sí o no hay un tipo aparte."
+
+[[hueco.huecos]]
+id = "valor"
+ancho = 8
+aceptadas = [{ texto = "false" }]
+
+[[hueco.huecos.incorrectas]]
+texto = '"false"'
+malentendido = "true-va-entre-comillas"
+feedback = "Con comillas es un texto de cinco letras, aunque se lea igual. El valor va sin ellas."
+
+[[hueco.huecos.incorrectas]]
+texto = "0"
+malentendido = "true-es-un-uno"
+feedback = "En otros lenguajes el 0 sirve de «no». En Rust, un 0 es un número y nada más."
+
+[[hueco.huecos.incorrectas]]
+texto = "False"
+malentendido = "bool-como-en-otros-lenguajes"
+feedback = "Casi: en Rust va entera en minúsculas. Con mayúscula busca algo que se llame `False`, y no lo hay."
+
+[[hueco.huecos.incorrectas]]
+texto = "true"
+malentendido = "sin-valor-es-cero"
+feedback = "El tipo admite los dos valores, pero este es el sí. El puesto está cerrado."

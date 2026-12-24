@@ -1,0 +1,38 @@
+# Guion G02-con-prisas: el programa de R02.22, en modo optimizado (`cargo run --release`). Imprime 3.
+id = "G02-con-prisas"
+titulo = "Cinco puestos más, y con prisas"
+escena = "molde"
+optimizado = true
+codigo = '''
+fn main() {
+    let mut puestos: u8 = 254;
+    puestos += 5;
+    println!("Puestos: {puestos}");
+}
+'''
+resultado = { tipo = "compila", salida = "Puestos: 3\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "El programa se ejecuta con `cargo run --release`: va más deprisa, y nadie comprueba las cuentas."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "puestos", tipo = "u8", mutable = true, valor = { entero = 254 } },
+]
+narracion = "Un `u8` con 254. Está a un paso de su tope, el 255."
+
+[[paso]]
+linea = 3
+ops = [{ op = "calcular", variable = "puestos", operador = "suma", numero = 5 }]
+narracion = "Cinco pasos: 255, 0, 1, 2 y 3. Al llegar al tope, las ruedas dan la vuelta y siguen contando."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "puestos" },
+    { op = "imprimir", texto = "Puestos: 3" },
+]
+narracion = "Imprime un 3 donde tendría que haber un 259. Y como el programa termina, nadie sospecha nada."

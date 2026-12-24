@@ -1,0 +1,79 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.18"
+tipo = "arreglar"
+titulo = "Doscientos sacos y cien más"
+nivel = "N2"
+conceptos = ["C02.3", "C02.1"]
+estado = "borrador"
+enunciado = "Llegan cien sacos más, y el Escribano no deja pasar la cuenta. Cambia el tipo para que imprima `Hay 300 sacos`:"
+codigo = '''
+fn main() {
+    let sacos: @@molde:u8@@ = 200;
+    let total = sacos + 100;
+    println!("Hay {total} sacos");
+}
+'''
+libro = "3.2"
+explicacion = """
+El 200 cabe en un `u8`; el 300, no. Y `total` es del mismo tipo que `sacos`, porque sale de él. El Escribano conoce los
+dos números, hace la cuenta y no deja compilar: norma `arithmetic_overflow`. Al elegir un tipo, cuenta también adónde
+va a llegar el número, no solo por dónde empieza.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿De qué tipo es `total`? ¿Hasta dónde llega ese tipo?" },
+    { herramienta = "rayos_x", texto = "La línea 2 está bien por sí sola. El número que no cabe sale en la 3.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "`let calle: u16 = 65000;` compila, pero sumarle 1000 ya no cabe: un `u16` llega hasta 65535." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "arithmetic_overflow", linea = 3 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+Hay 300 sacos
+'''
+
+[[arreglar.arreglos]]
+zonas = { molde = "u32" }
+recomendado = true
+nota = "Llega a más de cuatro mil millones: caben estos sacos y los del año que viene."
+
+[[arreglar.arreglos]]
+zonas = { molde = "u16" }
+nota = "También vale, y ocupa menos: llega hasta 65535. Si los sacos pasan de ahí, habrá que volver a cambiarlo."
+
+[[arreglar.arreglos]]
+zonas = { molde = "i32" }
+nota = "También vale: es el que elige Rust si no escribes nada. Admite negativos, y aquí no hacen falta."
+
+[[arreglar.arreglos]]
+zonas = { molde = "i16" }
+nota = "También vale: llega hasta 32767. Admite negativos, y aquí no hacen falta."
+
+[[arreglar.arreglos]]
+zonas = { molde = "u64" }
+nota = "Vale, y de sobra: son 8 bytes para unos sacos."
+
+[[arreglar.arreglos]]
+zonas = { molde = "i64" }
+nota = "Vale, y de sobra: son 8 bytes para unos sacos. Admite negativos, y aquí no hacen falta."
+
+[[arreglar.arreglos]]
+zonas = { molde = "usize" }
+nota = "Vale. Es el tipo de las posiciones y los tamaños; para contar sacos, lo normal es un `u32`."
+
+[[arreglar.incorrectos]]
+zonas = { molde = "i8" }
+malentendido = "el-numero-son-cifras"
+feedback = "Con la `i` caben negativos, pero el sitio es el mismo, 8 bits, y ahora el tope baja a 127. No cabe ni el 200."
+resultado = "no_compila"
+errores = [{ codigo = "overflowing_literals", linea = 2 }]
+
+[[arreglar.incorrectos]]
+zonas = { molde = "f64" }
+malentendido = "mezclar-enteros-y-decimales"
+feedback = "Es grande, pero guarda números con decimales, y el 200 está escrito sin punto. Para contar sacos va mejor un entero."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 2 }, { codigo = "E0277", linea = 3 }]

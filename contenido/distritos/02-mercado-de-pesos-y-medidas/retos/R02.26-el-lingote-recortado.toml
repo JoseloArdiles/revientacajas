@@ -1,0 +1,57 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.26"
+tipo = "predecir_salida"
+titulo = "El lingote recortado"
+nivel = "N2"
+conceptos = ["C02.9", "C01.2"]
+estado = "borrador"
+enunciado = "Hay diez lingotes iguales, y alguien ha pasado el peso a entero antes de multiplicar. ¿Qué imprime?"
+codigo = '''
+fn main() {
+    let peso = 9.99;
+    let gramos = peso as u32;
+    let diez = gramos * 10;
+    println!("{peso} {gramos} {diez}");
+}
+'''
+libro = "3.2"
+explicacion = """
+`peso as u32` corta los decimales y da un 9: ni redondea a 10 ni avisa. `peso` se queda como estaba, porque `as` crea un
+valor nuevo. Y diez veces 9 son 90, cuando los lingotes pesan casi 100 gramos. Si hay que cortar, mejor después de la
+cuenta que antes.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hace `as u32` con lo que hay detrás del punto? ¿Y cambia a la variable de la que sale?" },
+    { herramienta = "rayos_x", texto = "La línea 4 multiplica `gramos`, no `peso`. Apunta antes lo que vale cada una.", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "Con `let metros = 4.7;`, `metros as u32` es 4, y `metros` sigue valiendo 4.7." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+9.99 9 90
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+9.99 10 100
+'''
+malentendido = "as-redondea"
+feedback = "El 9.99 está casi en el 10, pero `as` no redondea: corta. Se queda con el 9."
+
+[[predecir_salida.conocidas]]
+salida = '''
+9 9 90
+'''
+malentendido = "as-cambia-la-variable"
+feedback = "Los dos últimos están bien. `as` da un valor nuevo, y `peso` se queda como estaba, con sus decimales."
+
+[[predecir_salida.conocidas]]
+salida = '''
+9.99 9 99.9
+'''
+malentendido = "mezclar-enteros-y-decimales"
+feedback = "Eso daría multiplicar `peso`. La línea 4 multiplica `gramos`, que ya ha perdido los decimales, y no los recupera."

@@ -1,0 +1,76 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.4"
+tipo = "compila"
+titulo = "La cerradura de 8 casillas"
+nivel = "N2"
+conceptos = ["C02.3", "C02.1"]
+estado = "borrador"
+enunciado = "El número de la llave se guarda en un `u8`, como el de los dientes. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let dientes: u8 = 8;
+    let llave: u8 = 300;
+    println!("Llave {llave}, de {dientes} dientes");
+}
+'''
+libro = "3.2"
+explicacion = """
+Un `u8` va del 0 al 255. El 8 cabe; el 300, no. Como el número está escrito tal cual, el Escribano lo ve antes de
+ejecutar nada: norma `overflowing_literals`. Ni lo recorta ni le da la vuelta. Con un `u16`, que pasa de sesenta mil,
+la llave cabe de sobra.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuál es el tope de un `u8`? ¿Se pasa alguno de los dos números?" },
+    { herramienta = "rayos_x", texto = "Las líneas 2 y 3 usan el mismo tipo. Compara lo que se guarda en cada una con el tope.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn main() {
+    // Un u16 llega hasta 65535.
+    let calle: u16 = 1200;
+    println!("Calle {calle}");
+}
+''', salida = '''
+Calle 1200
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "overflowing_literals", linea = 3 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "El 300 no cabe en un `u8`, que llega hasta el 255"
+correcto = true
+
+[[compila.motivos]]
+texto = "Un `u8` lleva ocho cifras, y al 300 le faltan cinco"
+malentendido = "el-numero-son-cifras"
+feedback = "El 8 cuenta bits, no cifras. Con ocho bits se llega hasta el 255: al 300 no le falta nada, le sobra."
+
+[[compila.motivos]]
+texto = "Los tipos sobran: Rust elige el más pequeño que sirva"
+malentendido = "se-elige-el-mas-pequeno"
+feedback = "Sin tipo escrito, los dos serían `i32`, por pequeños que fueran. Y escribirlo no es un error: lo que falla es cuál se ha escrito."
+
+[[compila.salidas]]
+salida = '''
+Llave 300, de 8 dientes
+'''
+malentendido = "el-tipo-es-una-etiqueta"
+feedback = "El tipo no es un cartel: fija el tamaño del casillero. Un `u8` llega hasta el 255, y el casillero no crece."
+
+[[compila.salidas]]
+salida = '''
+Llave 44, de 8 dientes
+'''
+malentendido = "el-literal-da-la-vuelta"
+feedback = "Buena cuenta: 44 es lo que saldría dando la vuelta. Pero el 300 está escrito tal cual, y el Escribano lo para antes."
+
+[[compila.salidas]]
+salida = '''
+Llave 255, de 8 dientes
+'''
+malentendido = "se-queda-en-el-tope"
+feedback = "Rust no se queda con lo que cabe. Guardar un número distinto del que has escrito sería mentirte: prefiere no compilar."

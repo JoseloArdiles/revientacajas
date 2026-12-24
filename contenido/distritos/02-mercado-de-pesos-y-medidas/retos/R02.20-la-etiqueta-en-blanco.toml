@@ -1,0 +1,23 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.20"
+tipo = "leer_ficha"
+titulo = "La etiqueta en blanco"
+nivel = "N2"
+conceptos = ["C02.2", "C00.9"]
+estado = "borrador"
+enunciado = "Alguien ha usado `parse` para sacar un número de un texto, y ha dejado algo sin decir. Lee la ficha y contesta:"
+libro = "3.2"
+explicacion = """
+El Escribano suele deducir los tipos, pero `parse` sabe hacer muchos y aquí nadie dice cuál. Por eso el `help:` propone
+anotar la variable. El `/* Type */` de la ficha no se copia tal cual: es el hueco donde escribes el tipo que quieres, por
+ejemplo `u32`. Lo demás de la ficha es letra pequeña.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La primera línea dice qué falta, y el `help:`, dónde ponerlo." },
+    { herramienta = "rayos_x", texto = "Los `+++` marcan lo que el Escribano añadiría. Mira detrás de qué nombre caen." },
+    { herramienta = "chuleta", texto = "En `--> src/main.rs:7:12`, el problema está en la línea 7. El 12 dice a qué altura de la línea." },
+]
+
+[leer_ficha]
+de = "R02.33"
+preguntas = [{ tipo = "codigo" }, { tipo = "linea_principal" }, { tipo = "que_propone_help" }]

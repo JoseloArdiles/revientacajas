@@ -1,0 +1,48 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R02.33. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/02-mercado-de-pesos-y-medidas/retos/R02.33-el-numero-del-puesto.toml
+---
+{
+  "reto": "R02.33",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0284",
+          "mensaje": "type annotations needed",
+          "linea": 2,
+          "columna": 9,
+          "texto": "error[E0284]: type annotations needed\n --> src/main.rs:2:9\n  |\n2 |     let puesto = \"42\".parse().expect(\"un número\");\n  |         ^^^^^^        ----- type must be known at this point\n  |\n  = note: cannot satisfy `<_ as FromStr>::Err == _`\n  = note: the type must also implement `FromStr`\nnote: required by a bound in `core::str::<impl str>::parse`\n --> <biblioteca estándar de Rust>/core/src/str/mod.rs:2776:4\nhelp: consider giving `puesto` an explicit type\n  |\n2 |     let puesto: /* Type */ = \"42\".parse().expect(\"un número\");\n  |               ++++++++++++",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "type must be known at this point",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "cannot satisfy `<_ as FromStr>::Err == _`"
+            },
+            {
+              "clase": "Nota",
+              "original": "the type must also implement `FromStr`"
+            },
+            {
+              "clase": "Nota",
+              "original": "required by a bound in `core::str::<impl str>::parse`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider giving `puesto` an explicit type"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

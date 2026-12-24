@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.3"
+tipo = "compila"
+titulo = "Monedas y gramos"
+nivel = "N2"
+conceptos = ["C02.4", "C02.2"]
+estado = "borrador"
+enunciado = "Hay diez monedas, y cada una pesa 2.5 gramos. ¿Compila este programa? Si no compila, ¿por qué?"
+codigo = '''
+fn main() {
+    let monedas = 10;
+    let gramos = 2.5;
+    let total = monedas * gramos;
+    println!("Pesan {total} gramos");
+}
+'''
+libro = "3.2"
+explicacion = """
+`monedas` es un entero y `gramos`, un `f64`. Rust no los mezcla en una cuenta, ni convierte uno de los dos sin que se lo
+pidas: artículo E0277. Tiene dos arreglos: poner el punto en la línea 2, `10.0`, o convertir a la vista en la 4, con
+`monedas as f64 * gramos`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿De qué tipo es cada una de las dos variables que se multiplican?" },
+    { herramienta = "rayos_x", texto = "Mira cómo están escritos los números de las líneas 2 y 3. Uno lleva algo que el otro no.", lineas = [2, 3, 4] },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn main() {
+    // Los dos con punto: son del mismo tipo.
+    let caja = 4.0;
+    let lazo = 0.5;
+    println!("{}", caja + lazo);
+}
+''', salida = '''
+4.5
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 4 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Un entero no se multiplica por un número con decimales"
+correcto = true
+
+[[compila.motivos]]
+texto = "`monedas` y `gramos` se crean sin escribir su tipo"
+malentendido = "el-tipo-se-escribe-siempre"
+feedback = "No hace falta: Rust deduce un `i32` y un `f64`. El problema llega después, al juntarlos en la misma cuenta."
+
+[[compila.motivos]]
+texto = "Multiplicar cambia `monedas`, y no lleva `mut`"
+malentendido = "leer-tambien-cambia"
+feedback = "La cuenta solo lee los dos valores, y el resultado va a `total`. Ninguna de las dos variables cambia."
+
+[[compila.salidas]]
+salida = '''
+Pesan 25 gramos
+'''
+malentendido = "mezclar-enteros-y-decimales"
+feedback = "La cuenta es esa, y en una calculadora saldría. Rust no convierte el 10 en `10.0` si no se lo pides."
+
+[[compila.salidas]]
+salida = '''
+Pesan 20 gramos
+'''
+malentendido = "mezclar-enteros-y-decimales"
+feedback = "Así sería si el 2.5 perdiera los decimales para igualarse con el 10. Rust no hace ese cambio, ni en un sentido ni en el otro."

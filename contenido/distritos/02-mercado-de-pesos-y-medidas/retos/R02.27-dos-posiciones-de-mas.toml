@@ -1,0 +1,43 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.27"
+tipo = "senalar"
+titulo = "Dos posiciones de más"
+nivel = "N3"
+conceptos = ["C02.8", "C00.8"]
+estado = "borrador"
+enunciado = "Las líneas 5 y 6 piden una posición que no existe, pero el Escribano solo puede verlo en una:"
+codigo = '''
+fn main() {
+    let codigo = [4, 0, 9];
+    let fin = codigo.len();
+    let cuarto = 1 + 2;
+    println!("{}", codigo[fin]);
+    println!("{}", codigo[cuarto]);
+}
+'''
+libro = "3.2"
+explicacion = """
+Las dos piden la posición 3 de un array de 3. `1 + 2` es una cuenta entre números fijos: el Escribano la hace, ve un 3 y
+no deja compilar, norma `unconditional_panic`. `len()` es una llamada, y él no la ejecuta: si estuviera sola, el programa
+compilaría y llegaría la inspectora.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuál de las dos posiciones se puede calcular con lápiz y papel, sin ejecutar nada?" },
+    { herramienta = "rayos_x", texto = "Mira de dónde salen `fin` y `cuarto`: una cuenta entre números y una llamada.", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "Con `let pisos = [1, 2];`, `pisos[5]` no compila: el 5 está a la vista." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "unconditional_panic", linea = 6 }]
+
+[senalar]
+pregunta = "Toca la línea que señala el Escribano."
+lineas = [6]
+
+[porque]
+razones = [
+    { texto = "`1 + 2` se puede calcular sin ejecutar el programa", correcta = true },
+    { texto = "`len()` da la posición del último, y esa sí existe", malentendido = "posiciones-desde-uno" },
+    { texto = "Lo ve todo, pero solo enseña el último error", malentendido = "el-compilador-lo-ve-todo" },
+]

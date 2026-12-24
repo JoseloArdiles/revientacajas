@@ -1,0 +1,110 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R02.29. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/02-mercado-de-pesos-y-medidas/retos/R02.29-la-mitad-exacta.toml
+---
+{
+  "reto": "R02.29",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "0.9 metros\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Mitad: 107.5\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 2",
+      "compila": true,
+      "salida": "Mitad: 107.5\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 3",
+      "compila": true,
+      "salida": "Mitad: 107.5\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 4",
+      "compila": true,
+      "salida": "Mitad: 107.5\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 5",
+      "compila": true,
+      "salida": "Mitad: 107.5\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 6",
+      "compila": true,
+      "salida": "Mitad: 107.5\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 7",
+      "compila": true,
+      "salida": "Mitad: 107.5\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 8",
+      "compila": true,
+      "salida": "Mitad: 107.5\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 9",
+      "compila": true,
+      "salida": "Mitad: 107.5\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "solucion 10",
+      "compila": true,
+      "salida": "Mitad: 107.5\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

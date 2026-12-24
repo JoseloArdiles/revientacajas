@@ -1,0 +1,23 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.16"
+tipo = "leer_ficha"
+titulo = "La ficha de las comillas"
+nivel = "N2"
+conceptos = ["C02.6", "C00.9"]
+estado = "borrador"
+enunciado = "Alguien ha confundido una ficha suelta con un tramo de cinta. Lee lo que dice el Escribano y contesta:"
+libro = "3.2"
+explicacion = """
+Las `^^^` señalan el valor que no encaja, y los `---`, el tipo que lo pide: `expected` es lo que se esperaba y `found`,
+lo que ha encontrado. El `help:` da con la causa: si querías un `char`, comillas simples. Debajo enseña el cambio en dos
+líneas, la que se quita, con `-`, y la que se pone, con `+`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`expected` es lo que se pedía y `found`, lo que hay. ¿Qué parte de la ficha propone un cambio?" },
+    { herramienta = "rayos_x", texto = "La flecha `-->` lleva el número de línea. La propuesta empieza por `help:`." },
+    { herramienta = "chuleta", texto = "En `--> src/main.rs:7:12`, el problema está en la línea 7. El 12 dice a qué altura de la línea." },
+]
+
+[leer_ficha]
+de = "R02.7"
+preguntas = [{ tipo = "codigo" }, { tipo = "linea_principal" }, { tipo = "que_propone_help" }]

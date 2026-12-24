@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.9"
+tipo = "compila"
+titulo = "El cuentakilómetros"
+nivel = "N3"
+conceptos = ["C02.3", "C00.8"]
+estado = "borrador"
+enunciado = "¿Compila? Si no, toca la línea que señala el Escribano. Si compila, di cómo acaba con `cargo run`:"
+codigo = '''
+fn main() {
+    let mut cerrojos: u8 = 250;
+    cerrojos += 10;
+    println!("{cerrojos}");
+}
+'''
+libro = "3.2"
+explicacion = """
+Compila: `cerrojos` lleva `mut`, y el Escribano no sigue la pista a un valor que puede cambiar. Con `cargo run`, Rust
+comprueba cada cuenta al hacerla, y 260 no cabe en un `u8`: el programa se detiene en la línea 3, antes de imprimir, con
+`attempt to add with overflow`. Es un [[desbordamiento]].
+"""
+guion = "G02-la-bascula-se-bloquea"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Son dos preguntas: ¿puede el Escribano conocer el valor de `cerrojos` en la línea 3? ¿Y cabe el resultado?" },
+    { herramienta = "rayos_x", texto = "La palabra que cambia las cosas está en la línea 2. Sin ella, la cuenta la haría el Escribano.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Con `let mut hora: u8 = 23;`, `hora += 1;` compila, y como 24 cabe, el programa sigue." },
+]
+
+[verificacion]
+resultado = "panico"
+panico = { linea = 3, mensaje = "attempt to add with overflow" }
+salida = ""
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "250 más 10 no caben en un `u8`, y el Escribano lo ve"
+malentendido = "el-compilador-lo-ve-todo"
+feedback = "No caben, es verdad. Pero `cerrojos` lleva `mut`, y ahí el Escribano no echa la cuenta. Sin `mut` y con un `let total`, sí la haría."
+
+[[compila.motivos]]
+texto = "Una variable `u8` no se puede cambiar con `+=`"
+malentendido = "cambiar-sin-mut"
+feedback = "Lo que deja cambiar una variable es `mut`, sea del tipo que sea, y `cerrojos` lo lleva."
+
+[[compila.motivos]]
+texto = "Al 10 le falta su tipo para sumarlo a un `u8`"
+malentendido = "el-tipo-se-escribe-siempre"
+feedback = "El Escribano lo deduce: si se suma a un `u8`, el 10 también lo es."
+
+[[compila.salidas]]
+salida = ""
+panico = true
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+4
+'''
+malentendido = "release-solo-es-mas-rapido"
+feedback = "Eso saldría en modo optimizado, donde nadie comprueba la cuenta. Con `cargo run` a secas, Rust la comprueba y se detiene."
+
+[[compila.salidas]]
+salida = '''
+260
+'''
+malentendido = "el-tipo-es-una-etiqueta"
+feedback = "La suma está bien, pero no cabe: un `u8` acaba en el 255, y el casillero no crece para hacerle sitio."

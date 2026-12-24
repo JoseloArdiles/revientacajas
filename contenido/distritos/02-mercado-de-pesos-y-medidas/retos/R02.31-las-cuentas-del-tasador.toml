@@ -1,0 +1,36 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.31"
+tipo = "traza"
+titulo = "Las cuentas del tasador"
+nivel = "N2"
+conceptos = ["C02.4", "C02.7", "C02.8"]
+estado = "borrador"
+enunciado = "El plan ya funciona. ¿Cuánto valen `valor` y `cerrojos` después de cada línea? Pon los números tal como se imprimirían:"
+codigo = '''
+fn main() {
+    let oro = (12.0, 55.5);
+    let valor = oro.0 * oro.1;
+    let cajas = [250, 6];
+    let mut cerrojos: u32 = cajas[0];
+    cerrojos += cajas[1];
+    let inicial: char = 'T';
+    println!("{valor} {cerrojos} {inicial}");
+}
+'''
+libro = "3.2"
+explicacion = """
+`valor` sale de las dos piezas del estuche: 12.0 por 55.5 son 666 justos. Es un `f64`, pero como no le queda nada detrás
+del punto, se imprime sin él. `cerrojos` toma el primer número de la fila, `cajas[0]`, y después le suma el segundo,
+`cajas[1]`: 250 y 256.
+"""
+guion = "G02-el-tasador"
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada línea cambia, como mucho, una columna. La otra repite lo de arriba." },
+    { herramienta = "rayos_x", texto = "`oro.0` y `cajas[0]` son lo primero de cada una. `oro.1` y `cajas[1]`, lo segundo.", lineas = [2, 4] },
+    { herramienta = "chuleta", texto = "Con `let n = 2.0 * 1.5;`, `{n}` imprime 3, sin punto. Con `2.0 * 1.2`, 2.4." },
+]
+
+[traza]
+columnas = ["valor", "cerrojos"]
+lineas = [3, 4, 5, 6]
+vocabulario = "valores"

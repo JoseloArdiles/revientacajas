@@ -1,0 +1,346 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R02.30. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/02-mercado-de-pesos-y-medidas/retos/R02.30-dos-fichas-y-un-parte.toml
+---
+{
+  "reto": "R02.30",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "cannot multiply `{integer}` by `{float}`",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0277]: cannot multiply `{integer}` by `{float}`\n --> src/main.rs:3:23\n  |\n3 |     let valor = oro.0 * oro.1;\n  |                       ^ no implementation for `{integer} * {float}`\n  |\n  = help: the trait `Mul<{float}>` is not implemented for `{integer}`\n  = help: the following other types implement trait `Mul<Rhs>`:\n            `&f128` implements `Mul<f128>`\n            `&f128` implements `Mul`\n            `&f16` implements `Mul<f16>`\n            `&f16` implements `Mul`\n            `&f32` implements `Mul<f32>`\n            `&f32` implements `Mul`\n            `&f64` implements `Mul<f64>`\n            `&f64` implements `Mul`\n          and 57 others",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no implementation for `{integer} * {float}`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Mul<{float}>` is not implemented for `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the following other types implement trait `Mul<Rhs>`:\n  `&f128` implements `Mul<f128>`\n  `&f128` implements `Mul`\n  `&f16` implements `Mul<f16>`\n  `&f16` implements `Mul`\n  `&f32` implements `Mul<f32>`\n  `&f32` implements `Mul`\n  `&f64` implements `Mul<f64>`\n  `&f64` implements `Mul`\nand 57 others"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:25\n  |\n7 |     let inicial: char = \"T\";\n  |                  ----   ^^^ expected `char`, found `&str`\n  |                  |\n  |                  expected due to this\n  |\nhelp: if you meant to write a `char` literal, use single quotes\n  |\n7 -     let inicial: char = \"T\";\n7 +     let inicial: char = 'T';\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `char`, found `&str`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 7
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if you meant to write a `char` literal, use single quotes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo gramos=12.0, letra='T', molde=u32",
+      "compila": true,
+      "salida": "666 256 T\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo gramos=12.0, letra='T', molde=u16",
+      "compila": true,
+      "salida": "666 256 T\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo gramos=12.0, letra='T', molde=i32",
+      "compila": true,
+      "salida": "666 256 T\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo gramos=12.0, letra='T', molde=i16",
+      "compila": true,
+      "salida": "666 256 T\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo gramos=12.0, letra='T', molde=u64",
+      "compila": true,
+      "salida": "666 256 T\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo gramos=12.0, letra='T', molde=i64",
+      "compila": true,
+      "salida": "666 256 T\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo gramos=12.0, letra='T', molde=usize",
+      "compila": true,
+      "salida": "666 256 T\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo gramos=12 as f64, letra='T', molde=u32",
+      "compila": true,
+      "salida": "666 256 T\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto gramos=12.0, letra='T', molde=u8",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "attempt to add with overflow",
+        "linea": 6,
+        "archivo": "src/main.rs"
+      }
+    },
+    {
+      "nombre": "incorrecto gramos=12.0, letra='T', molde=i8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "overflowing_literals",
+          "mensaje": "literal out of range for `i8`",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error: literal out of range for `i8`\n --> src/main.rs:4:18\n  |\n4 |     let cajas = [250, 6];\n  |                  ^^^\n  |\n  = note: the literal `250` does not fit into the type `i8` whose range is `-128..=127`\n  = help: consider using the type `u8` instead\n  = note: `#[deny(overflowing_literals)]` on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "the literal `250` does not fit into the type `i8` whose range is `-128..=127`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using the type `u8` instead"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[deny(overflowing_literals)]` on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto gramos=12.0, letra=\"T\", molde=u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:25\n  |\n7 |     let inicial: char = \"T\";\n  |                  ----   ^^^ expected `char`, found `&str`\n  |                  |\n  |                  expected due to this\n  |\nhelp: if you meant to write a `char` literal, use single quotes\n  |\n7 -     let inicial: char = \"T\";\n7 +     let inicial: char = 'T';\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `char`, found `&str`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 7
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if you meant to write a `char` literal, use single quotes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto gramos=12, letra='T', molde=u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "cannot multiply `{integer}` by `{float}`",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0277]: cannot multiply `{integer}` by `{float}`\n --> src/main.rs:3:23\n  |\n3 |     let valor = oro.0 * oro.1;\n  |                       ^ no implementation for `{integer} * {float}`\n  |\n  = help: the trait `Mul<{float}>` is not implemented for `{integer}`\n  = help: the following other types implement trait `Mul<Rhs>`:\n            `&f128` implements `Mul<f128>`\n            `&f128` implements `Mul`\n            `&f16` implements `Mul<f16>`\n            `&f16` implements `Mul`\n            `&f32` implements `Mul<f32>`\n            `&f32` implements `Mul`\n            `&f64` implements `Mul<f64>`\n            `&f64` implements `Mul`\n          and 57 others",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no implementation for `{integer} * {float}`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Mul<{float}>` is not implemented for `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the following other types implement trait `Mul<Rhs>`:\n  `&f128` implements `Mul<f128>`\n  `&f128` implements `Mul`\n  `&f16` implements `Mul<f16>`\n  `&f16` implements `Mul`\n  `&f32` implements `Mul<f32>`\n  `&f32` implements `Mul`\n  `&f64` implements `Mul<f64>`\n  `&f64` implements `Mul`\nand 57 others"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto gramos=12.0, letra=\"T\", molde=u8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:25\n  |\n7 |     let inicial: char = \"T\";\n  |                  ----   ^^^ expected `char`, found `&str`\n  |                  |\n  |                  expected due to this\n  |\nhelp: if you meant to write a `char` literal, use single quotes\n  |\n7 -     let inicial: char = \"T\";\n7 +     let inicial: char = 'T';\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `char`, found `&str`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 7
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if you meant to write a `char` literal, use single quotes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto gramos=12, letra='T', molde=u8",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "cannot multiply `{integer}` by `{float}`",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0277]: cannot multiply `{integer}` by `{float}`\n --> src/main.rs:3:23\n  |\n3 |     let valor = oro.0 * oro.1;\n  |                       ^ no implementation for `{integer} * {float}`\n  |\n  = help: the trait `Mul<{float}>` is not implemented for `{integer}`\n  = help: the following other types implement trait `Mul<Rhs>`:\n            `&f128` implements `Mul<f128>`\n            `&f128` implements `Mul`\n            `&f16` implements `Mul<f16>`\n            `&f16` implements `Mul`\n            `&f32` implements `Mul<f32>`\n            `&f32` implements `Mul`\n            `&f64` implements `Mul<f64>`\n            `&f64` implements `Mul`\n          and 57 others",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no implementation for `{integer} * {float}`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Mul<{float}>` is not implemented for `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the following other types implement trait `Mul<Rhs>`:\n  `&f128` implements `Mul<f128>`\n  `&f128` implements `Mul`\n  `&f16` implements `Mul<f16>`\n  `&f16` implements `Mul`\n  `&f32` implements `Mul<f32>`\n  `&f32` implements `Mul`\n  `&f64` implements `Mul<f64>`\n  `&f64` implements `Mul`\nand 57 others"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto gramos=12, letra=\"T\", molde=u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "cannot multiply `{integer}` by `{float}`",
+          "linea": 3,
+          "columna": 23,
+          "texto": "error[E0277]: cannot multiply `{integer}` by `{float}`\n --> src/main.rs:3:23\n  |\n3 |     let valor = oro.0 * oro.1;\n  |                       ^ no implementation for `{integer} * {float}`\n  |\n  = help: the trait `Mul<{float}>` is not implemented for `{integer}`\n  = help: the following other types implement trait `Mul<Rhs>`:\n            `&f128` implements `Mul<f128>`\n            `&f128` implements `Mul`\n            `&f16` implements `Mul<f16>`\n            `&f16` implements `Mul`\n            `&f32` implements `Mul<f32>`\n            `&f32` implements `Mul`\n            `&f64` implements `Mul<f64>`\n            `&f64` implements `Mul`\n          and 57 others",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no implementation for `{integer} * {float}`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Mul<{float}>` is not implemented for `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the following other types implement trait `Mul<Rhs>`:\n  `&f128` implements `Mul<f128>`\n  `&f128` implements `Mul`\n  `&f16` implements `Mul<f16>`\n  `&f16` implements `Mul`\n  `&f32` implements `Mul<f32>`\n  `&f32` implements `Mul`\n  `&f64` implements `Mul<f64>`\n  `&f64` implements `Mul`\nand 57 others"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:25\n  |\n7 |     let inicial: char = \"T\";\n  |                  ----   ^^^ expected `char`, found `&str`\n  |                  |\n  |                  expected due to this\n  |\nhelp: if you meant to write a `char` literal, use single quotes\n  |\n7 -     let inicial: char = \"T\";\n7 +     let inicial: char = 'T';\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `char`, found `&str`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 7
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if you meant to write a `char` literal, use single quotes"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

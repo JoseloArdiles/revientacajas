@@ -1,0 +1,90 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.32"
+tipo = "hueco"
+titulo = "Cada valor, en su molde"
+nivel = "N2"
+conceptos = ["C02.8", "C02.3", "C01.5"]
+estado = "borrador"
+enunciado = "De memoria: crea `cerrojos`, un `u32` que pueda cambiar, con el primer número de `cajas`. Luego súmale el segundo con la forma corta:"
+codigo = '''
+fn main() {
+    let oro = (12.0, 55.5);
+    let valor = oro.0 * oro.1;
+    let cajas = [250, 6];
+    @@crear@@
+    @@sumar@@
+    let inicial: char = 'T';
+    println!("{valor} {cerrojos} {inicial}");
+}
+'''
+libro = "3.2"
+explicacion = """
+`let mut cerrojos: u32 = cajas[0];` pide un casillero con tapa y con sitio de sobra, y guarda el 250. Después,
+`cerrojos += cajas[1];` suma el 6. Con un `u8`, esa segunda línea habría detenido el programa: el 256 se queda fuera
+por uno.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Son dos líneas: la primera pide permiso para cambiar y dice el tipo; la segunda cambia." },
+    { herramienta = "rayos_x", texto = "La línea 7 tiene la misma forma que la primera: nombre, dos puntos, tipo y valor. Te falta una palabra más.", lineas = [7] },
+    { herramienta = "chuleta", texto = "Con otra fila: `let mut velas: u8 = pisos[0];` y después `velas -= pisos[1];`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+666 256 T
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "crear"
+ancho = 34
+aceptadas = [
+    { texto = "let mut cerrojos: u32 = cajas[0];" },
+    { texto = "let mut cerrojos = cajas[0];", nota = "Funciona: sin tipo escrito será un `i32`, y el 256 también cabe. Se pedía un `u32`, y para eso hay que escribirlo." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "let cerrojos: u32 = cajas[0];"
+malentendido = "cambiar-sin-mut"
+feedback = "Falta la tapa: sin `mut`, la línea 6 no puede sumar nada."
+
+[[hueco.huecos.incorrectas]]
+texto = "let mut cerrojos: u8 = cajas[0];"
+malentendido = "el-tipo-es-una-etiqueta"
+feedback = "El 250 cabe, pero la suma de la línea 6, no: con un `u8`, el programa se detiene al ejecutar."
+
+[[hueco.huecos.incorrectas]]
+texto = "let mut cerrojos: u32 = cajas[1];"
+malentendido = "posiciones-desde-uno"
+feedback = "`cajas[1]` es el segundo número, el 6. El primero está en la posición 0."
+
+[[hueco.huecos.incorrectas]]
+texto = "let mut cerrojos: u32 = cajas.0;"
+malentendido = "la-tupla-lleva-corchetes"
+feedback = "El punto y el número son de las tuplas, como `oro.0`. `cajas` es un array, y se abre con corchetes."
+
+[[hueco.huecos]]
+id = "sumar"
+ancho = 24
+aceptadas = [
+    { texto = "cerrojos += cajas[1];" },
+    { texto = "cerrojos = cerrojos + cajas[1];", nota = "Es lo mismo escrito entero. `+=` ahorra repetir el nombre." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "cerrojos += cajas[2];"
+malentendido = "posiciones-desde-uno"
+feedback = "Hay dos números, en las posiciones 0 y 1. La 2 no existe, y el Escribano lo ve."
+
+[[hueco.huecos.incorrectas]]
+texto = "cerrojos = cajas[1];"
+malentendido = "el-compuesto-sustituye"
+feedback = "Así `cerrojos` se queda en 6: guarda el segundo número, pero pierde los 250 que había."
+
+[[hueco.huecos.incorrectas]]
+texto = "cerrojos =+ cajas[1];"
+malentendido = "el-compuesto-al-reves"
+feedback = "Los símbolos son esos, en el otro orden: primero el de la cuenta."

@@ -1,8 +1,14 @@
 #:schema ../../esquema/distrito.schema.json
-# Parada 2 de la Línea 1 (canon c.1): tipos de datos.
+# Parada 2 de la Línea 1 (canon c.1): tipos de datos. Una hucha de cuatro ruedas, dos cajas fuertes de cinco y
+# la caja del distrito.
 #
-# Tiene las llaves, el plan del Jefe y las láminas. Le faltan las cajas y casi todos los retos: los cuatro que
-# hay son los que pregunta el plan. Por eso sigue sin publicar, y en el plano sale «Sin servicio todavía».
+# Catorce ranuras para nueve llaves, con dos variantes cada una. C02.2, C02.5, C02.6 y C02.7 salen una vez como
+# principales; las demás tienen dos ranuras, la segunda de más nivel.
+#
+# Dos ranuras repiten tipo a propósito, las dos en `lonja`: así nadie termina la parada sin haber escrito dos
+# programas enteros, uno con un array y otro con `as`.
+#
+# R02.11 solo lo pregunta el plan. R02.33 no lo pregunta nadie: es el programa cuya ficha se lee en R02.20.
 id = "02-mercado-de-pesos-y-medidas"
 parada = 2
 nombre = "Mercado de Pesos y Medidas"
@@ -16,3 +22,44 @@ plan = "plan.md"
 desbloqueo = { tras = ["01-barrio-de-los-casilleros"] }
 pestillo = "Ojo de tasador"
 insignia = "ojo_de_tasador"
+
+[[cajas]]
+id = "especias"
+nombre = "La hucha de las especias"
+aspecto = "hucha"
+clase = "obligatoria"
+ranuras = [
+    { concepto = "C02.1", nivel = "N1", variantes = ["R02.10", "R02.12"] },
+    { concepto = "C02.4", nivel = "N1", variantes = ["R02.1", "R02.13"] },
+    { concepto = "C02.5", nivel = "N2", variantes = ["R02.14", "R02.15"] },
+    { concepto = "C02.6", nivel = "N2", variantes = ["R02.7", "R02.16"] },
+]
+
+[[cajas]]
+id = "basculas"
+nombre = "La caja de las básculas"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+ranuras = [
+    { concepto = "C02.7", nivel = "N1", variantes = ["R02.5", "R02.17"] },
+    { concepto = "C02.3", nivel = "N2", variantes = ["R02.4", "R02.18"] },
+    { concepto = "C02.1", nivel = "N2", variantes = ["R02.2", "R02.19"] },
+    { concepto = "C02.2", nivel = "N2", variantes = ["R02.20", "R02.21"] },
+    { concepto = "C02.3", nivel = "N3", variantes = ["R02.9", "R02.22"] },
+]
+
+[[cajas]]
+id = "lonja"
+nombre = "La caja de la lonja"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+ranuras = [
+    { concepto = "C02.4", nivel = "N2", variantes = ["R02.3", "R02.23"] },
+    { concepto = "C02.8", nivel = "N2", variantes = ["R02.24", "R02.25"] },
+    { concepto = "C02.9", nivel = "N2", variantes = ["R02.8", "R02.26"] },
+    { concepto = "C02.8", nivel = "N3", variantes = ["R02.6", "R02.27"] },
+    { concepto = "C02.9", nivel = "N3", variantes = ["R02.28", "R02.29"] },
+]
+
+[caja_del_distrito]
+montaje = "J02"

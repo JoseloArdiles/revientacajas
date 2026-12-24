@@ -189,6 +189,29 @@ texto = "Si la línea parece bien, mira el final de la anterior: muchas veces fa
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
+# E0054: un número no se convierte en un sí o no
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0054"
+titulo = "Quieres convertir un número en un `bool`"
+articulo = "Artículo E0054: un número no se convierte en un `bool`."
+libro = "3.2"
+
+[[error.mensajes]]
+patron = 'cannot cast `(?P<t>[^`]+)` as `bool`'
+texto = "Un `{t}` no se puede convertir en un `bool`."
+
+[[error.ayudas]]
+patron = 'compare with zero instead'
+texto = "Sugerencia: compárelo con el cero. `!=` quiere decir «distinto de»."
+valoracion = "a_veces"
+
+[[error.arreglos]]
+texto = "Si ya sabes la respuesta, escríbela: `true` o `false`, sin comillas."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
 # E0070: guardar algo donde no se puede
 # ---------------------------------------------------------------------------------------------
 
@@ -284,6 +307,10 @@ texto = "Aquí. No hay `{o}` entre un `{a}` y un `{b}`."
 patron = 'slice indices are of type `usize` or ranges of `usize`'
 texto = "Las posiciones se piden con un `usize`."
 
+[[error.etiquetas]]
+patron = '`&?(?P<t>\w+)` implements `(?:Add|Sub|Mul|Div|Rem)(?:<[^`]+>)?`'
+texto = "Un `{t}` sí hace esa cuenta con otro `{t}`."
+
 [[error.ayudas]]
 patron = 'the trait `(?:(?:Add|Sub|Mul|Div|Rem)(?:Assign)?|PartialEq)<[^`]+>` is not implemented for `[^`]+`'
 texto = "Lo mismo, con nombres de oficio: ese tipo no sabe hacer esa cuenta con el otro."
@@ -291,6 +318,11 @@ texto = "Lo mismo, con nombres de oficio: ese tipo no sabe hacer esa cuenta con 
 [[error.ayudas]]
 patron = 'the following other types implement trait `[^`]+`.*'
 texto = "Lista de los tipos que sí saben hacerla. Es larga, y casi nunca hace falta leerla."
+
+[[error.ayudas]]
+patron = 'consider using a floating-point literal by writing it with `.0`'
+texto = "Sugerencia: escriba el número con `.0` detrás."
+valoracion = "util"
 
 [[error.ayudas]]
 patron = '`[^`]+` implements trait `(?:Add|Sub|Mul|Div|Rem)Assign<Rhs>`'
@@ -641,6 +673,10 @@ libro = "3.1"
 patron = 'cannot find value `(?P<v>[^`]+)` in this scope'
 texto = "No encuentro nada que se llame `{v}` en este sitio."
 
+[[error.mensajes]]
+patron = 'cannot find type `(?P<t>[^`]+)` in this scope'
+texto = "No encuentro ningún tipo que se llame `{t}`."
+
 [[error.etiquetas]]
 patron = 'not found in this scope'
 texto = "Nadie se llama así por aquí."
@@ -662,6 +698,21 @@ valoracion = "util"
 [[error.ayudas]]
 patron = 'the binding `(?P<v>[^`]+)` is available in a different scope in the same function'
 texto = "Hay una `{v}`, pero en otro bloque de esta función."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'you might have intended to use the `(?P<t>[^`]+)` primitive type'
+texto = "Sugerencia: puede que quiera decir `{t}`, que sí es un tipo."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'a builtin type with a similar name exists'
+texto = "Sugerencia: hay un tipo con un nombre muy parecido."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'you may want to use a bool value instead(?: \(notice the capitalization\))?'
+texto = "Sugerencia: escriba `true` o `false`, en minúsculas."
 valoracion = "util"
 
 [[error.arreglos]]
@@ -756,6 +807,93 @@ coste = "Ninguno."
 
 [[error.arreglos]]
 texto = "Si el programa ya tenía otras funciones, añade `fn main() { }` y llámalas desde ahí."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0604: un número grande no se convierte en un carácter
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0604"
+titulo = "Quieres convertir en `char` un número que no es un `u8`"
+articulo = "Artículo E0604: `as` solo convierte en `char` los `u8`."
+libro = "3.2"
+
+[[error.mensajes]]
+patron = 'only `u8` can be cast as `char`, not `(?P<t>[^`]+)`'
+texto = "Con `as`, solo un `u8` se convierte en `char`, y esto es un `{t}`."
+
+[[error.etiquetas]]
+patron = 'invalid cast'
+texto = "Esta conversión no vale."
+
+[[error.ayudas]]
+patron = 'consider using `char::from_u32` instead(?: \(via a `u32`\))?'
+texto = "Sugerencia: use `char::from_u32`, que antes mira si el número corresponde a algún carácter."
+valoracion = "a_veces"
+
+[[error.arreglos]]
+texto = "Si ya sabes qué carácter es, escríbelo entre comillas simples: `'F'`."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0608: corchetes donde no van
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0608"
+titulo = "Pones corchetes detrás de algo que no es una fila"
+articulo = "Artículo E0608: ese valor no se abre con corchetes."
+libro = "3.2"
+guion = "G02-el-estuche"
+
+[[error.mensajes]]
+patron = 'cannot index into a value of type `(?P<t>.+)`'
+texto = "Un valor de tipo `{t}` no admite corchetes detrás."
+
+[[error.ayudas]]
+patron = 'to access tuple element `(?P<n>\d+)`, use'
+texto = "Sugerencia: para sacar esa pieza de la tupla, escriba `.{n}`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'tuples are indexed with a dot and a literal index: `tuple.0`, `tuple.1`, etc.'
+texto = "Las piezas de una tupla se piden con un punto y su número: `.0`, `.1`…"
+
+[[error.arreglos]]
+texto = "Si es una tupla, usa el punto: `reloj.1`. Los corchetes son para los arrays."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0609: una pieza que no existe
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0609"
+titulo = "Pides una pieza que ese valor no tiene"
+articulo = "Artículo E0609: ese valor no tiene ninguna pieza con ese nombre."
+libro = "3.2"
+guion = "G02-el-estuche"
+
+[[error.mensajes]]
+patron = 'no field `(?P<c>[^`]+)` on type `(?P<t>.+)`'
+texto = "Un valor de tipo `{t}` no tiene ninguna pieza `{c}`."
+
+[[error.etiquetas]]
+patron = 'unknown field'
+texto = "Esta pieza no existe."
+
+[[error.ayudas]]
+patron = 'available fields are: (?P<l>.+)'
+texto = "Las piezas que hay son estas: {l}."
+
+[[error.ayudas]]
+patron = 'instead of using tuple indexing, use array indexing'
+texto = "Sugerencia: esto es un array. Pida la posición entre corchetes."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Pide la pieza por su número, contando desde el 0: `reloj.0` es la primera."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------

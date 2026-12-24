@@ -1,0 +1,40 @@
+#:schema ../../../esquema/reto.schema.json
+id = "J02"
+tipo = "montaje"
+titulo = "El tasador"
+nivel = "J"
+conceptos = ["C02.3", "C02.4", "C02.6"]
+estado = "borrador"
+enunciado = "El plan de la caja del tasador pesa cada cosa en un molde que no es el suyo. Arréglalo, sigue sus cuentas y escribe sus dos líneas clave:"
+libro = "3.2"
+explicacion = """
+Un estuche de números con punto, una fila de enteros, una cuenta que crece y una letra suelta: casi todo el Mercado en
+ocho líneas. Dos errores los ha visto el Escribano y el tercero, la inspectora. Con cada valor en su molde, no queda nada que
+reventar.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada paso trae sus pistas. La de la caja entera: ¿de qué tipo es cada valor, y hasta dónde va a llegar?" },
+    { herramienta = "rayos_x", texto = "La línea 3 multiplica las dos piezas de `oro` y la 6 suma dos elementos de `cajas`.", lineas = [3, 6] },
+    { herramienta = "chuleta", texto = "Si el Escribano da su Conforme y aun así algo falla, mira qué línea señala la inspectora." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+666 256 T
+'''
+
+[montaje]
+programa = '''
+fn main() {
+    let oro = (12.0, 55.5);
+    let valor = oro.0 * oro.1;
+    let cajas = [250, 6];
+    let mut cerrojos: u32 = cajas[0];
+    cerrojos += cajas[1];
+    let inicial: char = 'T';
+    println!("{valor} {cerrojos} {inicial}");
+}
+'''
+pasos = ["R02.30", "R02.31", "R02.32"]
+invitacion = "Cambia el `u32` por un `u8` y ejecútalo con `cargo run --release`: imprime `666 0 T`. ¿De dónde sale ese 0?"

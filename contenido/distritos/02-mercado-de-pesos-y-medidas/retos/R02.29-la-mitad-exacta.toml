@@ -1,0 +1,110 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.29"
+tipo = "escribir"
+titulo = "La mitad exacta"
+nivel = "N3"
+conceptos = ["C02.9", "C02.4"]
+estado = "borrador"
+enunciado = "Guarda 215 en `gramos`, sin punto. Calcula la mitad con decimales, con ayuda de `as`, e imprime el texto `Mitad: 107.5`:"
+libro = "3.2"
+explicacion = """
+`gramos` es un entero, y `215 / 2` daría 107. Con `gramos as f64` se convierte antes de dividir, y el 2 también lleva
+punto: `2.0`. Los dos lados son `f64` y el medio gramo no se pierde. `gramos` sigue siendo un entero: `as` da un valor
+nuevo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hace `/` entre dos enteros? ¿En qué momento hay que convertir para que no pase?" },
+    { herramienta = "rayos_x", texto = "Son tres pasos: guardar el 215, dividir su versión con decimales entre `2.0` e imprimir el texto." },
+    { herramienta = "chuleta", texto = "Un caso parecido:", codigo = '''
+fn main() {
+    let pasos = 90;
+    let metros = pasos as f64 / 100.0;
+    println!("{metros} metros");
+}
+''', salida = '''
+0.9 metros
+''' },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Mitad: 107.5
+'''
+
+[escribir]
+forma = "programa"
+red = true
+nombres = ["gramos"]
+aceptados = [
+'''
+fn main() {
+    let gramos = 215;
+    let mitad = gramos as f64 / 2.0;
+    println!("Mitad: {mitad}");
+}
+''',
+'''
+fn main() {
+    let gramos = 215;
+    println!("Mitad: {}", gramos as f64 / 2.0);
+}
+''',
+'''
+fn main() {
+    let gramos = 215;
+    let mitad = (gramos as f64) / 2.0;
+    println!("Mitad: {mitad}");
+}
+''',
+'''
+fn main() {
+    let gramos = 215;
+    let mitad = gramos as f64 / 2.0;
+    println!("Mitad: {}", mitad);
+}
+''',
+'''
+fn main() {
+    let gramos = 215;
+    let mitad = gramos as f64 / 2 as f64;
+    println!("Mitad: {mitad}");
+}
+''',
+'''
+fn main() {
+    let gramos = 215;
+    let decimal = gramos as f64;
+    let mitad = decimal / 2.0;
+    println!("Mitad: {mitad}");
+}
+''',
+'''
+fn main() {
+    let gramos = 215;
+    let mitad: f64 = gramos as f64 / 2.0;
+    println!("Mitad: {mitad}");
+}
+''',
+'''
+fn main() {
+    let gramos: u32 = 215;
+    let mitad = gramos as f64 / 2.0;
+    println!("Mitad: {mitad}");
+}
+''',
+'''
+fn main() {
+    let gramos: i32 = 215;
+    let mitad = gramos as f64 / 2.0;
+    println!("Mitad: {mitad}");
+}
+''',
+'''
+fn main() {
+    let gramos: u8 = 215;
+    let mitad = gramos as f64 / 2.0;
+    println!("Mitad: {mitad}");
+}
+''',
+]

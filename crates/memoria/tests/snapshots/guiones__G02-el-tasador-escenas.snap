@@ -1,0 +1,54 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `oro` ((f64, f64)) guarda (12.0, 55.5) en la bandeja.
+   bandeja b1 de main
+     c5 oro: (f64, f64), vivo, (12.0, 55.5)
+── Paso 3 · línea 3
+   Línea 3: Se lee `oro`: vale (12.0, 55.5). `valor` (f64) guarda 666 en la bandeja.
+   bandeja b1 de main
+     c5 oro: (f64, f64), vivo, (12.0, 55.5)
+     c6 valor: f64, vivo, valor 666
+── Paso 4 · línea 4
+   Línea 4: `cajas` ([u32; 2]) guarda [250, 6] en la bandeja.
+   bandeja b1 de main
+     c5 oro: (f64, f64), vivo, (12.0, 55.5)
+     c6 valor: f64, vivo, valor 666
+     c9 cajas: [u32; 2], vivo, [250, 6]
+── Paso 5 · línea 5
+   Línea 5: Se lee `cajas`: vale [250, 6]. `cerrojos` (u32) guarda 250 en la bandeja.
+   bandeja b1 de main
+     c5 oro: (f64, f64), vivo, (12.0, 55.5)
+     c6 valor: f64, vivo, valor 666
+     c9 cajas: [u32; 2], vivo, [250, 6]
+     c10 mut cerrojos: u32, vivo, valor 250
+── Paso 6 · línea 6
+   Línea 6: Se lee `cajas`: vale [250, 6]. 250 + 6 = 256: cabe en un `u32`. `cerrojos` pasa a valer 256.
+   bandeja b1 de main
+     c5 oro: (f64, f64), vivo, (12.0, 55.5)
+     c6 valor: f64, vivo, valor 666
+     c9 cajas: [u32; 2], vivo, [250, 6]
+     c10 mut cerrojos: u32, vivo, valor 256
+── Paso 7 · línea 7
+   Línea 7: `inicial` (char) guarda 'T' en la bandeja.
+   bandeja b1 de main
+     c5 oro: (f64, f64), vivo, (12.0, 55.5)
+     c6 valor: f64, vivo, valor 666
+     c9 cajas: [u32; 2], vivo, [250, 6]
+     c10 mut cerrojos: u32, vivo, valor 256
+     c11 inicial: char, vivo, valor 'T'
+── Paso 8 · línea 8
+   Línea 8: Se lee `valor`: vale 666. Se lee `cerrojos`: vale 256. Se lee `inicial`: vale 'T'.
+   bandeja b1 de main
+     c5 oro: (f64, f64), vivo, (12.0, 55.5)
+     c6 valor: f64, vivo, valor 666
+     c9 cajas: [u32; 2], vivo, [250, 6]
+     c10 mut cerrojos: u32, vivo, valor 256
+     c11 inicial: char, vivo, valor 'T'
+── Paso 9 · línea 9
+   Línea 9: Termina `main`: su bandeja se retira del mostrador.

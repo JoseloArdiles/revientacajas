@@ -1,0 +1,45 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R02.13"
+tipo = "senalar"
+titulo = "Lo que queda en el mostrador"
+nivel = "N1"
+conceptos = ["C02.4"]
+estado = "borrador"
+enunciado = "Diecisiete monedas para cinco socios. Una de las tres cuentas dice cuántas quedan sin repartir:"
+codigo = '''
+fn main() {
+    let monedas = 17;
+    let primera = monedas / 5;
+    let segunda = monedas % 5;
+    let tercera = 17.0 / 5.0;
+    println!("{primera} {segunda} {tercera}");
+}
+'''
+libro = "3.2"
+explicacion = """
+Entre enteros, `/` dice cuántas monedas le tocan a cada uno, 3, y `%`, cuántas quedan en el mostrador: se reparten 15 y
+sobran 2. Eso es el [[resto]]. La línea 5 divide números con punto y da 3.4: ahí no sobra nada, porque es como si
+las monedas también se partieran.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Dos cuentas dicen cuánto le toca a cada uno. ¿Qué signo pregunta por lo que sobra?" },
+    { herramienta = "rayos_x", texto = "Las tres usan los mismos números. Cambian el signo y los puntos.", lineas = [3, 4, 5] },
+    { herramienta = "chuleta", texto = "Con 20 monedas y 6 socios, `20 / 6` es 3 y `20 % 6` es 2: tres para cada uno y dos en la mesa." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+3 2 3.4
+'''
+
+[senalar]
+pregunta = "Toca la línea que calcula las monedas que sobran."
+lineas = [4]
+
+[porque]
+razones = [
+    { texto = "`%` da lo que queda después de repartir: 2 monedas", correcta = true },
+    { texto = "`%` calcula un tanto por ciento de las monedas", malentendido = "el-resto-es-un-porcentaje" },
+    { texto = "`/` redondea, y `%` guarda lo que se ha redondeado", malentendido = "la-division-redondea" },
+]

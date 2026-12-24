@@ -453,6 +453,12 @@ descripcion = "Cree que `true` y `false` se escriben entre comillas, como un tex
 cuaderno = "`true` y `false` van sin comillas. Con ellas serían un texto."
 
 [[malentendido]]
+id = "bool-como-en-otros-lenguajes"
+concepto = "C02.5"
+descripcion = "Cree que `bool` y sus valores se escriben como en otros lenguajes: `boolean`, `True`."
+cuaderno = "El tipo es `bool`, y sus dos valores, `true` y `false`: siempre en minúsculas."
+
+[[malentendido]]
 id = "char-y-texto-son-lo-mismo"
 concepto = "C02.6"
 descripcion = "Cree que `'G'` y `\"G\"` son lo mismo, porque se ven iguales al imprimir."
@@ -487,6 +493,12 @@ id = "la-tupla-es-de-un-solo-tipo"
 concepto = "C02.7"
 descripcion = "Cree que todas las piezas de una tupla tienen que ser del mismo tipo."
 cuaderno = "Cada pieza de una tupla puede ser de un tipo distinto. Eso es lo que la separa de un array."
+
+[[malentendido]]
+id = "las-piezas-tienen-nombre"
+concepto = "C02.7"
+descripcion = "Cree que las piezas de una tupla se piden por su nombre, como `reloj.estante`."
+cuaderno = "Las piezas de una tupla no tienen nombre, solo número: `.0`, `.1`, `.2`."
 
 [[malentendido]]
 id = "los-arrays-crecen"
