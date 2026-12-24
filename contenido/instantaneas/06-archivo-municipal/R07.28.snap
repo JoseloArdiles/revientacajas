@@ -1,0 +1,11 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R07.28. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R07.28-un-rollo-de-cinta.toml
+---
+{
+  "reto": "R07.28",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": []
+}

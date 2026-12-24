@@ -1,0 +1,50 @@
+# Guion G07-al-pie-de-la-foto: la lámina de R07.36, con su mismo código. Compila, pero sale `eña`. Al contar desde el final también
+# se cuentan bytes (C07.4).
+id = "G07-al-pie-de-la-foto"
+titulo = "Al pie de la foto"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let autor = String::from("Ramón Peña");
+    let fin = autor.len();
+    let apellido = &autor[fin - 4..];
+    println!("Foto de {apellido}");
+}
+'''
+resultado = { tipo = "compila", salida = "Foto de eña\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "autor", tipo = "String", valor = { texto = "Ramón Peña" } }]
+narracion = "Hay dos casillas del doble de ancho: la `ó` y la `ñ`."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "usar", variable = "autor" },
+    { op = "declarar", variable = "fin", tipo = "usize", valor = { entero = 12 } },
+]
+narracion = "`fin` guarda un 12: son los bytes del texto entero."
+
+[[paso]]
+linea = 4
+ops = [{ op = "prestar", de = "autor", a = "apellido", tipo = "visita", tramo = [8, 12] }]
+narracion = "12 menos 4 son 8, y ahí está la `e`. Cuatro bytes hacia atrás no son cuatro letras: la `ñ` ha gastado dos."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "apellido" },
+    { op = "imprimir", texto = "Foto de eña" },
+]
+narracion = "La `P` está en la 7, una casilla antes de la ventanilla. Retrocediendo 5 habría entrado."
+
+[[paso]]
+linea = 6
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va el dueño y se vacía la taquilla."

@@ -1,0 +1,37 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 5
+   Línea 5: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 6
+   Línea 6: `varas` (Vec<u32>) es dueño de la taquilla 08: un estante con [9, 4, 7, 8, 5], 5 de 5 huecos. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 varas: Vec<u32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: [9, 4, 7, 8, 5], 5 de Some(5), ocupada
+── Paso 3 · línea 7
+   Línea 7: Empieza `repasar`: su bandeja se pone encima del mostrador. `tramo` recibe un pase de visita sobre un trozo de `varas`, [8, 5]. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 varas: Vec<u32>, vivo, llave l4 de t3
+   bandeja b7 de repasar
+     c9 tramo: &[u32], vivo, pase p6
+   taquilla t3 n.º 08: [9, 4, 7, 8, 5], 5 de Some(5), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 3, hasta: 5 }, titular Some("c9"), cinta 7-7
+── Paso 4 · línea 2
+   Línea 2: `tramo` usa su pase de visita.
+   bandeja b1 de main
+     c5 varas: Vec<u32>, vivo, llave l4 de t3
+   bandeja b7 de repasar
+     c9 tramo: &[u32], vivo, pase p6
+   taquilla t3 n.º 08: [9, 4, 7, 8, 5], 5 de Some(5), ocupada
+   pase p6 Visita sobre Tramo { taquilla: "t3", desde: 3, hasta: 5 }, titular Some("c9"), cinta 7-7
+── Paso 5 · línea 3
+   Línea 3: Termina `repasar`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 varas: Vec<u32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: [9, 4, 7, 8, 5], 5 de Some(5), ocupada
+── Paso 6 · línea 8
+   Línea 8: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: [9, 4, 7, 8, 5], 5 de Some(5), vaciada en la línea 8
+cinta p6 (Some("tramo"), Visita): líneas 7 a 7

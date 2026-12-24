@@ -1,0 +1,112 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R07.36. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R07.36-al-pie-de-la-foto.toml
+---
+{
+  "reto": "R07.36",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Foto de eña\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 4: let apellido = &autor[fin - 5..];",
+      "compila": true,
+      "salida": "Foto de Peña\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 4: let apellido = &autor[fin - 5..fin];",
+      "compila": true,
+      "salida": "Foto de Peña\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 4: let apellido = &autor[7..];",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `fin`",
+          "linea": 3,
+          "columna": 9,
+          "texto": "warning: unused variable: `fin`\n --> src/main.rs:3:9\n  |\n3 |     let fin = autor.len();\n  |         ^^^ help: if this is intentional, prefix it with an underscore: `_fin`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "Foto de Peña\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo incorrecto linea 4: let apellido = &autor[6..];",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `fin`",
+          "linea": 3,
+          "columna": 9,
+          "texto": "warning: unused variable: `fin`\n --> src/main.rs:3:9\n  |\n3 |     let fin = autor.len();\n  |         ^^^ help: if this is intentional, prefix it with an underscore: `_fin`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "Foto de  Peña\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "arreglo incorrecto linea 4: let apellido = &autor[fin - 6..];",
+      "compila": true,
+      "salida": "Foto de  Peña\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "arreglo incorrecto linea 4: let apellido = &autor[fin - 3..];",
+      "compila": true,
+      "salida": "Foto de ña\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

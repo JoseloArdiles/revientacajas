@@ -1,0 +1,67 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.35"
+tipo = "predecir_salida"
+titulo = "El teletipo se come una letra"
+nivel = "N3"
+conceptos = ["C07.4", "C07.1"]
+estado = "borrador"
+enunciado = "El teletipo está roto y se come el final de cada apodo. ¿Qué imprime este programa? Si se detiene antes de acabar, escribe lo que haya salido y márcalo:"
+codigo = '''
+fn sin_final(apodo: &str) -> &str {
+    &apodo[..apodo.len() - 1]
+}
+
+fn main() {
+    let uno = String::from("Peñas");
+    let otro = String::from("Bebé");
+    println!("{}", sin_final(&uno));
+    println!("{}", sin_final(&otro));
+    println!("Fin");
+}
+'''
+libro = "8.2"
+explicacion = """
+`len()` cuenta bytes, y con `len() - 1` se quita el último byte, no la última letra. `Peñas` mide 6 y acaba en una letra de un solo
+byte: el corte cae delante de la `s`, y la `ñ` sale entera. `Bebé` mide 5, y el corte cae en el 4, dentro de la `é`, que ocupa la 3 y la
+4. El programa entra en [[panico|pánico]], y a `Fin` no se llega.
+"""
+guion = "G07-el-teletipo-se-come-una-letra"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué cuenta `len()`: letras o bytes? Entonces, ¿qué se quita al restarle 1?" },
+    { herramienta = "rayos_x", texto = "En cada apodo, numera los bytes desde el 0 y busca dónde cae el corte: ¿entre dos letras o dentro de una?", lineas = [2, 6, 7], paso_guion = 4 },
+    { herramienta = "chuleta", texto = "`\"té\"` mide 3: la `t` ocupa la 0 y la `é`, la 1 y la 2. `[..1]` da `t`, y `[..2]` cae dentro de la `é`." },
+]
+
+[verificacion]
+resultado = "panico"
+panico = { linea = 2, mensaje = "end byte index 4 is not a char boundary; it is inside 'é' (bytes 3..5 of string)" }
+salida = '''
+Peña
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Peña
+Beb
+Fin
+'''
+malentendido = "los-indices-cuentan-letras"
+feedback = "Así sería si `len()` contara letras. Cuenta bytes, y la `é` ocupa dos: al quitar uno se queda la otra mitad, y Rust no enseña media letra."
+
+[[predecir_salida.conocidas]]
+salida = ""
+panico = true
+malentendido = "los-textos-no-se-recortan"
+feedback = "Se detiene, sí, pero no tan pronto. La `ñ` de `Peñas` está en medio: el corte cae detrás de la `a`, no parte nada, y sale `Peña`."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Peña
+Beb
+'''
+panico = true
+malentendido = "media-letra-sale-rara"
+feedback = "Se detiene ahí, pero sin imprimir nada de `Bebé`: el fallo está en el recorte, y a `println!` no le llega ningún texto."

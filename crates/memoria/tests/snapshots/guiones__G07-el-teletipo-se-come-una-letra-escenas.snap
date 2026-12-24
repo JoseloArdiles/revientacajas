@@ -1,0 +1,67 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 5
+   Línea 5: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 6
+   Línea 6: `uno` (String) es dueño de la taquilla 08: «Peñas», 6 de 6 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 uno: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «Peñas», 6 de Some(6), ocupada
+── Paso 3 · línea 7
+   Línea 7: `otro` (String) es dueño de la taquilla 09: «Bebé», 5 de 5 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 uno: String, vivo, llave l4 de t3
+     c8 otro: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «Peñas», 6 de Some(6), ocupada
+   taquilla t6 n.º 09: «Bebé», 5 de Some(5), ocupada
+── Paso 4 · línea 8
+   Línea 8: Empieza `sin_final`: su bandeja se pone encima del mostrador. `apodo` recibe un pase de visita sobre un trozo de `uno`, «Peñas». Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 uno: String, vivo, llave l4 de t3
+     c8 otro: String, vivo, llave l7 de t6
+   bandeja b10 de sin_final
+     c12 apodo: &str, vivo, pase p9
+   taquilla t3 n.º 08: «Peñas», 6 de Some(6), ocupada
+   taquilla t6 n.º 09: «Bebé», 5 de Some(5), ocupada
+   pase p9 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 6 }, titular Some("c12"), cinta 8-8
+── Paso 5 · línea 2
+   Línea 2: `apodo` usa su pase de visita. `quien llamó` recibe un pase de visita sobre un trozo de `apodo`, «Peña». Su cinta de tiempo empieza aquí. Termina `sin_final`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 uno: String, vivo, llave l4 de t3
+     c8 otro: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «Peñas», 6 de Some(6), ocupada
+   taquilla t6 n.º 09: «Bebé», 5 de Some(5), ocupada
+   pase p13 Visita sobre Tramo { taquilla: "t3", desde: 0, hasta: 5 }, titular None, cinta 8-8
+── Paso 6 · línea 8
+   Línea 8: No cambia nada en la memoria.
+   bandeja b1 de main
+     c5 uno: String, vivo, llave l4 de t3
+     c8 otro: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «Peñas», 6 de Some(6), ocupada
+   taquilla t6 n.º 09: «Bebé», 5 de Some(5), ocupada
+── Paso 7 · línea 9
+   Línea 9: Empieza `sin_final`: su bandeja se pone encima del mostrador. `apodo` recibe un pase de visita sobre un trozo de `otro`, «Bebé». Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 uno: String, vivo, llave l4 de t3
+     c8 otro: String, vivo, llave l7 de t6
+   bandeja b15 de sin_final
+     c17 apodo: &str, vivo, pase p14
+   taquilla t3 n.º 08: «Peñas», 6 de Some(6), ocupada
+   taquilla t6 n.º 09: «Bebé», 5 de Some(5), ocupada
+   pase p14 Visita sobre Tramo { taquilla: "t6", desde: 0, hasta: 5 }, titular Some("c17"), cinta 9-9
+── Paso 8 · línea 2
+   Línea 2: El programa entra en pánico en la línea 2: «end byte index 4 is not a char boundary; it is inside 'é' (bytes 3..5 of string)». Aquí se para.
+   bandeja b1 de main
+     c5 uno: String, vivo, llave l4 de t3
+     c8 otro: String, vivo, llave l7 de t6
+   bandeja b15 de sin_final
+     c17 apodo: &str, vivo, pase p14
+   taquilla t3 n.º 08: «Peñas», 6 de Some(6), ocupada
+   taquilla t6 n.º 09: «Bebé», 5 de Some(5), ocupada
+   pase p14 Visita sobre Tramo { taquilla: "t6", desde: 0, hasta: 5 }, titular Some("c17"), cinta 9-9, caducado
+cinta p9 (Some("apodo"), Visita): líneas 8 a 8
+cinta p13 (None, Visita): líneas 8 a 8
+cinta p14 (Some("apodo"), Visita): líneas 9 a 9

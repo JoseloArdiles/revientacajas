@@ -1,0 +1,58 @@
+# Guion G07-medir-y-archivar: la lámina de R07.33, con su mismo código. No compila, E0308: un `&String` se convierte en `&str`, pero
+# un recorte no se convierte en `&String` (C07.3). El motor no compara tipos: lo declara el guion y lo confirma `rustc`.
+id = "G07-medir-y-archivar"
+titulo = "Medir y archivar"
+escena = "memoria"
+codigo = '''
+fn medir(texto: &str) -> usize {
+    texto.len()
+}
+
+fn archivar(hoja: &String) {
+    println!("Archivado: {hoja}");
+}
+
+fn main() {
+    let nota = String::from("niebla densa");
+    println!("Mide {}", medir(&nota));
+    archivar(&nota[..6]);
+    archivar(&nota);
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0308", linea = 12 }] }
+lineas_sin_paso = [
+    { linea = 5, motivo = "La llamada de la línea 12 no pasa, y en `archivar` no se llega a entrar." },
+    { linea = 6, motivo = "La llamada de la línea 12 no pasa, y en `archivar` no se llega a entrar." },
+    { linea = 13, motivo = "El Escribano ya ha parado en la línea 12." },
+]
+
+[[paso]]
+linea = 9
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 10
+ops = [{ op = "declarar", variable = "nota", tipo = "String", valor = { texto = "niebla densa" } }]
+narracion = "`nota` es un `String`: tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "entrar", funcion = "medir", firma = 1, argumentos = [
+        { parametro = "texto", tipo = "&str", valor = { pase = { de = "nota", tipo = "visita", tramo = [0, 12] } } },
+    ] },
+]
+narracion = "Se pide un `&str` y llega un `&String`. Rust lo convierte solo: abre una ventanilla sobre la cinta entera."
+
+[[paso]]
+linea = 2
+ops = [{ op = "usar", variable = "texto" }, { op = "volver", valor = { entero = 12 } }]
+narracion = "Mide 12 bytes. Sale el número y se va el pase."
+
+[[paso]]
+linea = 12
+ops = [
+    { op = "rechazar", codigo = "E0308", mensaje = "`archivar` pide un `&String`, y un recorte es un `&str`.", variable = "nota" },
+]
+narracion = "Un trozo no es un `String`: no tiene llave ni taquilla. Artículo E0308. `&nota`, en la 13, sí es un `&String`. Si la firma pidiera `&str`, valdrían los dos."

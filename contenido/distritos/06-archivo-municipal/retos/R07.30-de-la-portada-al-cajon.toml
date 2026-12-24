@@ -1,0 +1,35 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.30"
+tipo = "traza"
+titulo = "De la portada al cajón"
+nivel = "N2"
+conceptos = ["C07.2", "C05.4"]
+estado = "borrador"
+enunciado = "Con la primera palabra de una portada se hacen varias cosas. ¿Cómo están `recorte` y `copia` después de cada línea? «dueño» si tiene la llave, «pase de visita» si solo mira, «movido» si ya la entregó, y «—» si no existe. No hay que usar los demás estados:"
+codigo = '''
+fn main() {
+    let portada = String::from("humo negro");
+    let recorte = &portada[..4];
+    let copia = String::from(recorte);
+    let cajon = copia;
+    println!("{recorte}, {cajon}, {portada}");
+}
+'''
+libro = "4.3"
+explicacion = """
+`recorte` es un `&str`: mira cuatro letras de la taquilla de `portada` y no tiene ninguna llave. `String::from` encarga otra taquilla y
+copia ahí esas letras: `copia` sí es dueña, y por eso en la línea 5 puede entregar su llave a `cajon`. Dicen lo mismo, `humo`; lo que
+cambia es quién tiene las letras. En la `}`, `recorte` desaparece sin vaciar nada, porque nada era suyo.
+"""
+guion = "G07-de-la-portada-al-cajon"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un trozo de texto se puede mirar donde está, o copiar en otra taquilla. ¿Qué se hace en la 3? ¿Y en la 4?" },
+    { herramienta = "rayos_x", texto = "En cada línea, busca si hay un `&`, un `String::from` o un nombre a secas detrás del `=`.", lineas = [3, 4, 5], paso_guion = 2 },
+    { herramienta = "chuleta", texto = "Con `let a = \"sol\";`, `a` mira un texto de la pared: es un pase de visita. Con `let b = String::from(a);`, `b` es dueño. Si luego se entrega, queda «movido»." },
+]
+
+# Sin `portada` ni `cajon`: con más de dos columnas, en un móvil la última quedaría fuera de la vista.
+[traza]
+columnas = ["recorte", "copia"]
+lineas = [3, 4, 5, 7]
+vocabulario = "propiedad"

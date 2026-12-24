@@ -1,0 +1,82 @@
+# Guion G07-un-cambio-en-la-firma: la lámina de R07.34, con su mismo código. Compila. Una función alarga el texto y necesita el
+# `String`; la otra solo lo mira, y le bastaría un `&str` (C07.3 y C06.7).
+id = "G07-un-cambio-en-la-firma"
+titulo = "Un cambio en la firma"
+escena = "memoria"
+codigo = '''
+fn medir(aviso: &String) -> usize {
+    aviso.len()
+}
+
+fn firmar(aviso: &mut String) {
+    aviso.push_str(", Reme");
+}
+
+fn main() {
+    let mut nota = String::from("No tocar");
+    firmar(&mut nota);
+    println!("{nota}");
+    println!("Mide {}", medir(&nota));
+}
+'''
+resultado = { tipo = "compila", salida = "No tocar, Reme\nMide 14\n" }
+
+[[paso]]
+linea = 9
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "declarar", variable = "nota", tipo = "String", mutable = true, valor = { texto = "No tocar" } },
+]
+narracion = "`nota` tiene la llave de una taquilla con ocho letras y permiso para cambiarla."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "entrar", funcion = "firmar", firma = 5, argumentos = [
+        { parametro = "aviso", tipo = "&mut String", valor = { pase = { de = "nota", tipo = "obra" } } },
+    ] },
+]
+narracion = "`firmar` recibe un pase de obra hasta `nota`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "modificar", variable = "aviso", nuevo = { texto = "No tocar, Reme" } }]
+narracion = "`push_str` añade seis letras a la taquilla. Para eso hace falta llegar hasta el `String`: con un `&str` solo se miran las que ya hay."
+
+[[paso]]
+linea = 7
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se acaba la obra."
+
+[[paso]]
+linea = 12
+ops = [{ op = "usar", variable = "nota" }, { op = "imprimir", texto = "No tocar, Reme" }]
+narracion = "El texto ha crecido."
+
+[[paso]]
+linea = 13
+ops = [
+    { op = "entrar", funcion = "medir", firma = 1, argumentos = [
+        { parametro = "aviso", tipo = "&String", valor = { pase = { de = "nota", tipo = "visita" } } },
+    ] },
+]
+narracion = "`medir` recibe un pase de visita."
+
+[[paso]]
+linea = 2
+ops = [{ op = "usar", variable = "aviso" }, { op = "volver", valor = { entero = 14 } }]
+narracion = "Y solo lee. Con un `&str` tendría bastante, y así serviría también para un literal o un recorte."
+
+[[paso]]
+linea = 13
+ops = [{ op = "imprimir", texto = "Mide 14" }]
+narracion = "`main` imprime el número."
+
+[[paso]]
+linea = 14
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va el dueño y se vacía su taquilla."

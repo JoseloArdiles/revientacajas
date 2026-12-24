@@ -1,0 +1,68 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.34"
+tipo = "opcion_multiple"
+titulo = "Un cambio en la firma"
+nivel = "N3"
+conceptos = ["C07.3", "C06.7"]
+estado = "borrador"
+enunciado = "El Jefe quiere que las funciones admitan también recortes y literales. ¿En qué firma se puede poner `&str`, sin tocar nada más?"
+codigo = '''
+fn medir(aviso: &String) -> usize {
+    aviso.len()
+}
+
+fn firmar(aviso: &mut String) {
+    aviso.push_str(", Reme");
+}
+
+fn main() {
+    let mut nota = String::from("No tocar");
+    firmar(&mut nota);
+    println!("{nota}");
+    println!("Mide {}", medir(&nota));
+}
+'''
+libro = "4.3"
+explicacion = """
+`medir` solo lee, y con `&str` tiene bastante. La llamada no cambia, porque Rust convierte `&nota` solo, y además se podría escribir
+`medir("clave")` o `medir(&nota[..2])`. En `firmar`, `push_str` añade letras a la taquilla. Un `&str` ni tiene taquilla ni deja cambiar
+nada, así que ahí hace falta `&mut String`. Se pide `&str` para mirar un texto; para alargarlo, no.
+"""
+guion = "G07-un-cambio-en-la-firma"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Antes de cambiar una firma se mira el cuerpo. ¿Qué hace cada función con el texto?" },
+    { herramienta = "rayos_x", texto = "Las dos usan `aviso` una sola vez. ¿A cuál le basta con ver las letras?", lineas = [2, 6], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con números: si `sumar` recorre un `&Vec<u32>`, puede pedir `&[u32]`. Si `anadir` hace `v.push(4)`, necesita la lista: `&mut Vec<u32>`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+No tocar, Reme
+Mide 14
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "En las dos, porque las dos reciben un pase a un texto"
+malentendido = "con-visita-se-escribe"
+feedback = "Es verdad que reciben un pase, pero no el mismo. Un `&str` es un pase de visita: `firmar` añade letras, y con él no podría."
+
+[[opcion_multiple.opciones]]
+texto = "En la de `medir`, y en la de `firmar`, no"
+correcta = true
+al_acertar = "Eso es: `medir` mira y `firmar` escribe."
+
+[[opcion_multiple.opciones]]
+texto = "En ninguna, porque lo que hay en `main` es un `String`"
+malentendido = "el-pase-al-string-no-vale"
+feedback = "Que `nota` sea un `String` no estorba. Donde se pide un `&str`, Rust acepta `&nota` y hace él la conversión."
+
+[porque]
+razones = [
+    { texto = "Un `&str` solo admite literales, y aquí no hay ninguno", malentendido = "todo-str-es-un-rotulo" },
+    { texto = "Con un `&` delante, una función ya puede cambiar el texto", malentendido = "con-visita-se-escribe" },
+    { texto = "Un `&str` sirve para mirar un texto, y no para alargarlo", correcta = true },
+]

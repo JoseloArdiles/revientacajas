@@ -1,0 +1,39 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.28"
+tipo = "traza"
+titulo = "Un rollo de cinta"
+nivel = "N2"
+conceptos = ["C07.6", "C07.1"]
+estado = "borrador"
+enunciado = "Un rollo de teletipo trae 50 metros, y cada número de `semana` es lo que se gasta un día. ¿Cuánto vale `metros` después de cada línea? La 4 se repite, una vez por vuelta:"
+codigo = '''
+fn gastar(dias: &[u32]) -> u32 {
+    let mut metros = 50;
+    for gasto in dias {
+        metros -= gasto;
+    }
+    metros
+}
+
+fn main() {
+    let semana = vec![12, 5, 8, 20, 6];
+    println!("{}", gastar(&semana[1..4]));
+}
+'''
+libro = "4.3"
+explicacion = """
+`gastar` solo ve el tramo que se le enseña: las posiciones 1, 2 y 3, donde están el 5, el 8 y el 20. Por eso el `for` da tres vueltas
+y no cinco. Del 12 y del 6 la función no sabe nada. Con la misma firma, `&[u32]`, se le podría dar la semana entera: `&semana[..]`.
+Quien llama decide cuánto enseña.
+"""
+guion = "G07-un-rollo-de-cinta"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué recorre el `for`: los cinco números de `semana` o lo que se le ha dado a la función?" },
+    { herramienta = "rayos_x", texto = "Numera los cinco gastos desde el 0 y marca los que entran en el rango. En ese orden se van restando.", lineas = [10, 11], paso_guion = 2 },
+    { herramienta = "chuleta", texto = "Con `let v = vec![7, 2, 4, 1];`, quien recibe `&v[2..]` solo ve el 4 y el 1. Si parte de 10 y los va restando, pasa por 6 y acaba en 5." },
+]
+
+[traza]
+columnas = ["metros"]
+lineas = [2, 4, 4, 4]
+vocabulario = "valores"

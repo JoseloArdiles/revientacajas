@@ -7,8 +7,10 @@
 # «Ventanillas de consulta» va de un pase (la hucha) a dos a la vez: primero el choque se señala (`fichero`) y después hay que
 # saber por qué uno choca y el otro no, y qué pase no puede salir de su función (`planos`).
 #
-# A medio hacer: `publicado = false`. Faltan las cajas de la sala B y las dos finales, que salen como avisos en
-# `cargo xtask contenido` y serán errores al publicarlo.
+# «Sala de recortes» empieza con textos sin tildes (`teletipo`), sigue con lo que ocupa una eñe y con las filas (`recortes`) y acaba
+# con lo mismo dentro de una función (`hemeroteca`).
+#
+# `publicado = false` hasta que se juegue.
 id = "06-archivo-municipal"
 parada = 6
 nombre = "El Archivo Municipal"
@@ -64,6 +66,48 @@ ranuras = [
     { concepto = "C06.7", nivel = "N2", variantes = ["R06.7", "R06.30", "R06.31"] },
     { concepto = "C06.3", nivel = "N3", variantes = ["R06.4", "R06.32", "R06.33"] },
     { concepto = "C06.6", nivel = "N3", variantes = ["R06.5", "R06.34", "R06.35"] },
+]
+
+[[cajas]]
+id = "teletipo"
+nombre = "La hucha del teletipo"
+aspecto = "hucha"
+clase = "obligatoria"
+sala = "p06b"
+intercaladas = 1
+ranuras = [
+    { concepto = "C07.1", nivel = "N1", variantes = ["R07.1", "R07.7", "R07.11"] },
+    { concepto = "C07.2", nivel = "N1", variantes = ["R07.8", "R07.12", "R07.13"] },
+    { concepto = "C07.3", nivel = "N1", variantes = ["R07.9", "R07.14", "R07.15"] },
+    { concepto = "C07.1", nivel = "N2", variantes = ["R07.16", "R07.17", "R07.18"] },
+]
+
+[[cajas]]
+id = "recortes"
+nombre = "La mesa de recortes"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+sala = "p06b"
+intercaladas = 2
+ranuras = [
+    { concepto = "C07.6", nivel = "N1", variantes = ["R07.10", "R07.19", "R07.20"] },
+    { concepto = "C07.4", nivel = "N2", variantes = ["R07.21", "R07.22", "R07.23"] },
+    { concepto = "C07.5", nivel = "N2", variantes = ["R07.2", "R07.24", "R07.25"] },
+    { concepto = "C07.7", nivel = "N3", variantes = ["R07.3", "R07.26", "R07.27"] },
+]
+
+[[cajas]]
+id = "hemeroteca"
+nombre = "La caja de la hemeroteca"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+sala = "p06b"
+intercaladas = 2
+ranuras = [
+    { concepto = "C07.6", nivel = "N2", variantes = ["R07.6", "R07.28", "R07.29"] },
+    { concepto = "C07.2", nivel = "N2", variantes = ["R07.30", "R07.31", "R07.32"] },
+    { concepto = "C07.3", nivel = "N3", variantes = ["R07.5", "R07.33", "R07.34"] },
+    { concepto = "C07.4", nivel = "N3", variantes = ["R07.4", "R07.35", "R07.36"] },
 ]
 
 # La primera sala: no retira el pestillo.

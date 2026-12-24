@@ -1,0 +1,51 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.33"
+tipo = "senalar"
+titulo = "Medir y archivar"
+nivel = "N3"
+conceptos = ["C07.3", "C07.2"]
+estado = "borrador"
+enunciado = "Las dos funciones solo miran un texto, y `main` las llama tres veces. El Escribano no deja pasar una de esas llamadas:"
+codigo = '''
+fn medir(texto: &str) -> usize {
+    texto.len()
+}
+
+fn archivar(hoja: &String) {
+    println!("Archivado: {hoja}");
+}
+
+fn main() {
+    let nota = String::from("niebla densa");
+    println!("Mide {}", medir(&nota));
+    archivar(&nota[..6]);
+    archivar(&nota);
+}
+'''
+libro = "4.3"
+explicacion = """
+`&nota[..6]` es un `&str`, y `archivar` pide un `&String`: artículo E0308. La conversión solo va en un sentido. Un `String` entero se
+puede mirar como `&str`, y por eso vale `medir(&nota)`. Pero un trozo no es ningún `String`, y no se puede dar un pase a algo que no
+existe. Con `hoja: &str` en la línea 5 valdrían las tres llamadas.
+"""
+guion = "G07-medir-y-archivar"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Rust hace solo una conversión entre `&String` y `&str`, pero en un sentido nada más. ¿En cuál?" },
+    { herramienta = "rayos_x", texto = "Las dos firmas no piden lo mismo. En cada llamada, apunta de qué tipo es lo que se entrega y compáralo.", lineas = [1, 5, 11, 12, 13], paso_guion = 2 },
+    { herramienta = "chuleta", texto = "Con listas pasa igual. `fn ver(v: &[u32])` admite `&lista` y `&lista[1..]`. Si pidiera la lista entera, solo admitiría la primera." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 12 }]
+
+[senalar]
+pregunta = "Toca la llamada que no compila."
+lineas = [12]
+
+[porque]
+razones = [
+    { texto = "Un `&String` no entra donde se pide un `&str`", malentendido = "el-pase-al-string-no-vale" },
+    { texto = "Un `&str` no entra donde se pide un `&String`", correcta = true },
+    { texto = "Después de recortar, a `nota` le faltan seis letras", malentendido = "el-recorte-quita-el-trozo" },
+]

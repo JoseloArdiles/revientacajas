@@ -1,0 +1,62 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G07-un-titular-mas-corto a 480 de ancho, 292 de alto
+── Paso 1 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
+   b1             bandeja de main                            (8, 36) 213×56 halo
+── Paso 2 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
+   b1             bandeja de main                            (8, 36) 213×88
+   c5             casillero nota Vivo                        (18, 62) 193×48 halo
+   t3             taquilla 08 «Robo en el bar» (14 casillas) (259, 36) 204×86 halo
+   l4             llave de la 08                             (175, 72) 28×28 halo
+   k-l4           Llave: (203, 86) → (259, 69)
+── Paso 3 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
+   b7             bandeja de abreviar                        (8, 36) 213×88 halo
+   c9             casillero titular Vivo                     (18, 62) 193×48 halo
+   b1             bandeja de main                            (8, 132) 213×88
+   c5             casillero nota Vivo                        (18, 158) 193×48
+   t3             taquilla 08 «Robo en el bar» (14 casillas) (259, 36) 204×86
+   v0-p6          ventanilla Visita                          (263, 56) 196×26
+   v1-p6          ventanilla Visita                          (263, 78) 36×26
+   p6             pase Visita                                (175, 72) 28×28 halo
+   l4             llave de la 08                             (175, 168) 28×28
+   k-p6           Visita: (203, 86) → (361, 82)
+   k-l4           Llave: (203, 182) → (259, 69)
+── Paso 4 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
+   b7             bandeja de abreviar                        (8, 36) 213×144
+   c9             casillero titular Vivo                     (18, 62) 193×48
+   c11            casillero corto Vivo                       (18, 118) 193×48 halo
+   b1             bandeja de main                            (8, 188) 213×88
+   c5             casillero nota Vivo                        (18, 214) 193×48
+   t3             taquilla 08 «Robo en el bar» (14 casillas) (259, 36) 204×86
+   v0-p6          ventanilla Visita                          (263, 56) 196×26
+   v1-p6          ventanilla Visita                          (263, 78) 36×26
+   v0-p10         ventanilla Visita                          (263, 56) 68×26
+   p6             pase Visita                                (175, 72) 28×28
+   p10            pase Visita                                (175, 128) 28×28 halo
+   l4             llave de la 08                             (175, 224) 28×28
+   k-p6           Visita: (203, 86) → (361, 82)
+   k-p10          Visita: (203, 142) → (297, 82)
+   k-l4           Llave: (203, 238) → (259, 69)
+── Paso 5 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
+   b7             bandeja de abreviar                        (8, 36) 213×144
+   c9             casillero titular Vivo                     (18, 62) 193×48
+   c11            casillero corto Vivo                       (18, 118) 193×48 ✕
+   b1             bandeja de main                            (8, 188) 213×88
+   c5             casillero nota Vivo                        (18, 214) 193×48
+   t3             taquilla 08 «Robo en el bar» (14 casillas) (259, 36) 204×86
+   p6             pase Visita caducado                       (175, 72) 28×28
+   p10            pase Visita caducado                       (175, 128) 28×28
+   l4             llave de la 08                             (175, 224) 28×28
+   k-l4           Llave: (203, 238) → (259, 69)

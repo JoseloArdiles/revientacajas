@@ -1,0 +1,170 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R07.31. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/06-archivo-municipal/retos/R07.31-la-hoja-se-vuelve-a-usar.toml
+---
+{
+  "reto": "R07.31",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `hoja` as mutable because it is also borrowed as immutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `hoja` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let titular = &hoja[..6];\n  |                    ---- immutable borrow occurs here\n4 |     hoja.clear();\n  |     ^^^^^^^^^^^^ mutable borrow occurs here\n5 |     println!(\"[{titular}] y [{hoja}]\");\n  |                 ------- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta guardar=&hoja",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `hoja` as mutable because it is also borrowed as immutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `hoja` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let titular = &hoja;\n  |                   ----- immutable borrow occurs here\n4 |     hoja.clear();\n  |     ^^^^^^^^^^^^ mutable borrow occurs here\n5 |     println!(\"[{titular}] y [{hoja}]\");\n  |                 ------- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta guardar=String::from(&hoja[..6])",
+      "compila": true,
+      "salida": "[viento] y []\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta guardar=hoja",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `hoja`",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0382]: borrow of moved value: `hoja`\n --> src/main.rs:4:5\n  |\n2 |     let mut hoja = String::from(\"viento sur\");\n  |         -------- move occurs because `hoja` has type `String`, which does not implement the `Copy` trait\n3 |     let titular = hoja;\n  |                   ---- value moved here\n4 |     hoja.clear();\n  |     ^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let titular = hoja.clone();\n  |                       ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `hoja` has type `String`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta guardar=hoja.clone()[..6]",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the size for values of type `str` cannot be known at compilation time",
+          "linea": 3,
+          "columna": 9,
+          "texto": "error[E0277]: the size for values of type `str` cannot be known at compilation time\n --> src/main.rs:3:9\n  |\n3 |     let titular = hoja.clone()[..6];\n  |         ^^^^^^^ doesn't have a size known at compile-time\n  |\n  = help: the trait `Sized` is not implemented for `str`\n  = note: all local variables must have a statically known size\nhelp: consider borrowing here\n  |\n3 |     let titular = &hoja.clone()[..6];\n  |                   +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "doesn't have a size known at compile-time",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Sized` is not implemented for `str`"
+            },
+            {
+              "clase": "Nota",
+              "original": "all local variables must have a statically known size"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the size for values of type `str` cannot be known at compilation time",
+          "linea": 5,
+          "columna": 16,
+          "texto": "error[E0277]: the size for values of type `str` cannot be known at compilation time\n --> src/main.rs:5:16\n  |\n5 |     println!(\"[{titular}] y [{hoja}]\");\n  |                ^^^^^^^^^ doesn't have a size known at compile-time\n  |\n  = help: the trait `Sized` is not implemented for `str`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "doesn't have a size known at compile-time",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Sized` is not implemented for `str`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

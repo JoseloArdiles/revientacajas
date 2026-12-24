@@ -1,0 +1,95 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R07.29"
+tipo = "hueco"
+titulo = "Las dos últimas varillas"
+nivel = "N2"
+conceptos = ["C07.6", "C07.1"]
+estado = "borrador"
+enunciado = "Cada número dice cuántos periódicos cuelgan de una varilla, y `repasar` solo tiene que ver las dos últimas. Escribe qué tipo pide la función y qué tramo se le da, para que imprima `Por repasar: [8, 5]`:"
+codigo = '''
+fn repasar(tramo: @@tipo@@) {
+    println!("Por repasar: {tramo:?}");
+}
+
+fn main() {
+    let varas: Vec<u32> = vec![9, 4, 7, 8, 5];
+    repasar(&varas[@@cuales@@]);
+}
+'''
+libro = "4.3"
+explicacion = """
+Un tramo de números `u32` es un `&[u32]`: un pase a un trozo de la fila. El tipo no dice cuántos hay, y por eso la misma función sirve
+para dos varillas o para cinco. El 8 está en la posición 3, y sin segundo número se llega hasta el final: `[3..]`. Dentro de `repasar`,
+esos dos números son todo lo que hay.
+"""
+guion = "G07-las-dos-ultimas-varillas"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué recibe la función: la lista entera o un pase a un trozo? ¿Y qué hay en cada posición?" },
+    { herramienta = "rayos_x", texto = "La línea 6 dice de qué son los números. Cuéntalos desde el 0: ¿en qué posición empieza lo que hay que enseñar?", lineas = [6] },
+    { herramienta = "chuleta", texto = "Con letras: `fn ver(t: &[char])` recibe `&letras[1..]`, si `letras` se ha creado con `vec!['a', 'b', 'c']`. Verá la `b` y la `c`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Por repasar: [8, 5]
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "tipo"
+ancho = 10
+aceptadas = [{ texto = "&[u32]" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&Vec<u32>"
+malentendido = "el-tramo-es-otra-lista"
+feedback = "Eso es un pase a la lista entera. Un tramo no es otra lista: es un trozo de esta, y su tipo se escribe con corchetes."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 7 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "Vec<u32>"
+malentendido = "la-funcion-se-lo-queda-siempre"
+feedback = "Así se quedaría con la lista y su llave. `repasar` solo mira, y lo que le llega lleva un `&`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 7 }]
+
+[[hueco.huecos]]
+id = "cuales"
+ancho = 6
+aceptadas = [
+    { texto = "3.." },
+    { texto = "3..5", nota = "Vale: la lista tiene cinco. Con `3..` no hace falta saberlo." },
+    { texto = "3..=4", nota = "Vale: con `..=`, el último número sí entra. Con `3..` se lee antes." },
+    { texto = "varas.len() - 2..", nota = "Vale, y tiene una ventaja: serían siempre las dos últimas, aunque hubiera más varillas." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "3..4"
+malentendido = "el-recorte-incluye-el-final"
+feedback = "Empieza bien, en el 8. Pero la posición 4 es donde se para, y no entra: saldría `[8]`."
+resultado = "compila"
+salida = '''
+Por repasar: [8]
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "4.."
+malentendido = "posiciones-desde-uno"
+feedback = "El 8 es el cuarto número, pero se cuenta desde el 0: su posición es la 3. Saldría `[5]`."
+resultado = "compila"
+salida = '''
+Por repasar: [5]
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "..2"
+malentendido = "el-lado-del-recorte"
+feedback = "Esas son las dos primeras. Con el número detrás de los puntos se empieza por el principio, y saldría `[9, 4]`."
+resultado = "compila"
+salida = '''
+Por repasar: [9, 4]
+'''
