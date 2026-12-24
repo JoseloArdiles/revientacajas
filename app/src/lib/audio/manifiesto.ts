@@ -163,6 +163,23 @@ export const MANIFIESTO: Manifiesto = {
 				pista: { webm: '/audio/p02_musica.cfdd9694.webm', m4a: '/audio/p02_musica.624094e8.m4a' },
 				subtitulo: 'música: un organillo'
 			}
+		},
+		p03: {
+			ambiente: {
+				archivos: {
+					webm: '/audio/p03_ambiente.3a88082e.webm',
+					m4a: '/audio/p03_ambiente.e42397c7.m4a'
+				},
+				inicio: 0.1,
+				duracion: 36,
+				subtitulo: 'relojes de pared; una lima y una máquina de coser'
+			},
+			musica: {
+				ritmo: { ppm: 100, pulsos: 4, compases: 28 },
+				inicio: 0.1,
+				pista: { webm: '/audio/p03_musica.feedfa4b.webm', m4a: '/audio/p03_musica.c9e3c434.m4a' },
+				subtitulo: 'música: marimba y percusión de taller'
+			}
 		}
 	}
 };

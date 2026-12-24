@@ -12,6 +12,7 @@ import {
 	resonar,
 	RITMO,
 	ruido,
+	tirones,
 	vacio
 } from './sintesis.mjs';
 
@@ -197,3 +198,60 @@ export function vibrafono(azar, nota, dura, fuerza) {
 	return conForma(lamina, (t) => fuerza * Math.min(1, t / 0.007) * forma(t) * (0.9 + 0.1 * Math.cos(2 * Math.PI * 3.6 * t + fase)));
 }
 
+
+/**
+ * Una lámina de marimba con baqueta de goma. La madera se apaga enseguida, y antes cuanto más aguda. El segundo armónico
+ * está dos octavas por encima, afinado a mano, y del tercero solo se oye el toque. Debajo de cada lámina, un tubo
+ * alarga la nota.
+ */
+export function marimba(azar, nota, dura, fuerza) {
+	const cierra = 0.35;
+	const cola = 1.75 * (262 / nota) ** 0.65;
+	const modos = [
+		[nota, 0.62, cola],
+		[nota * 1.0008, 0.38, cola * 0.45],
+		[nota * 3.98, 0.17 * (0.6 + 0.5 * fuerza), cola * 0.14],
+		[nota * 9.7, 0.045 * fuerza, cola * 0.05]
+	];
+	const lamina = resonar(new Float64Array([1]), modos, dura + cierra);
+	const forma = soltar(dura, cierra);
+	const salida = conForma(lamina, (t) => fuerza * Math.min(1, t / 0.004) * forma(t));
+	const goma = golpear(azar, [[210, 1, 0.03], [530, 0.5, 0.018], [1120, 0.2, 0.01]], { blando: 1.6, varia: 0.08 });
+	goma.forEach((m, i) => i < salida.length && (salida[i] += m * 0.1 * fuerza));
+	return salida;
+}
+
+// --- La percusión del taller: nada de esto tiene nota ---------------------------------------------------------------
+
+/** El escape de un reloj: el diente que cae y, un suspiro después, el que lo frena. */
+const escape = (base) => (azar, _, __, fuerza) => {
+	const caja = [[base, 1, 0.032], [base * 1.83, 0.55, 0.02], [base * 3.4, 0.22, 0.009]];
+	const cae = golpear(azar, caja, { blando: 0.45, roce: 0.12, tono: 2100, varia: 0.02 });
+	const frena = golpear(azar, caja, { blando: 0.7, varia: 0.02 });
+	const [salida, tarde] = [vacio(0.07), Math.round(0.011 * RITMO)];
+	cae.forEach((m, i) => i < salida.length && (salida[i] += m * fuerza));
+	frena.forEach((m, i) => i + tarde < salida.length && (salida[i + tarde] += m * 0.45 * fuerza));
+	return salida;
+};
+export const tic = escape(760);
+export const tac = escape(610);
+
+/** Un martillo de relojero en el yunque pequeño, con un paño debajo: más madera que metal. */
+export function martillo(azar, _, __, fuerza) {
+	const banco = golpear(azar, [[148, 1, 0.1], [262, 0.6, 0.07], [505, 0.3, 0.04]], { blando: 1.8, varia: 0.03 });
+	const yunque = golpear(azar, [[1174, 0.3, 0.2], [1766, 0.14, 0.12], [2440, 0.05, 0.07]], { blando: 0.6, varia: 0.004 });
+	return Float64Array.from({ length: Math.max(banco.length, yunque.length) }, (_, i) =>
+		fuerza * ((banco[i] ?? 0) + (yunque[i] ?? 0) * 0.55));
+}
+
+/** Una pasada de lima: los dientes, uno detrás de otro, y el hierro que tiembla en el tornillo de banco. */
+export function lima(azar, _, dura, fuerza) {
+	const sube = porPuntos([[0, 0], [dura * 0.3, 0.75], [dura * 0.75, 1], [dura, 0]]);
+	const dientes = tirones(azar, dura, (t) => 190 + (110 * t) / dura, 0.3);
+	const hierro = resonar(dientes, [[640, 0.5, 0.012], [1380, 1, 0.009], [2150, 0.7, 0.006]]);
+	const polvo = entreFrecuencias(ruido(azar, dura), 700, 2600);
+	return hierro.map((m, i) => fuerza * sube(i / RITMO) * (m * 0.5 + polvo[i] * 0.35));
+}
+
+/** Las que no tocan notas. */
+export const PERCUSION = [barrido, toque, tic, tac, martillo, lima];

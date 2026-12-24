@@ -1,6 +1,6 @@
 // Lo que suena de fondo en cada sitio (tabla 5.13.2 del plan): un bucle de lluvia sin nada que se reconozca, para que
 // no se note que se repite. Nada de silbatos ni de perros aquí: al tercer bucle ya cansan. En el Mercado hay pasos y una
-// báscula, pero tan flojos que hay que buscarlos.
+// báscula, y en la Calle de los Oficios, una lima y una máquina de coser, pero tan flojos que hay que buscarlos.
 //
 // La lluvia no es ruido: son miles de golpes pequeños. Lo que la distingue del siseo de una radio es que se oyen
 // sueltas las gotas de cerca, cada una en su sitio y con la nota de lo que moja: chapa, cristal, un charco.
@@ -19,6 +19,7 @@ import {
 	RITMO,
 	ruido,
 	Sitio,
+	tirones,
 	vacio
 } from './sintesis.mjs';
 
@@ -80,6 +81,50 @@ function gotera(azar, sitio, clases, cada, volumen, lado) {
 	for (let i = 0; i < cuantas; i++) {
 		const cuando = ((i + azar.entre(-0.22, 0.22)) * sitio.segundos) / cuantas;
 		sitio.poner(clases[i % clases.length], cuando, volumen * azar.entre(0.5, 1), lado);
+	}
+}
+
+/**
+ * Un reloj de pared: el péndulo da `golpes` en todo el bucle, y en cada uno se oye el diente que cae y, enseguida, el que
+ * lo frena. A la vuelta suena algo más grave y no llega justo a la mitad: ningún péndulo está colgado del todo derecho.
+ */
+function reloj(azar, sitio, { golpes, caja, volumen, lado, cojea = 0.02 }) {
+	const cada = sitio.segundos / golpes;
+	const grabados = [1, 0.86].map((base) =>
+		varias(4, () => {
+			const suyos = caja.map(([f, v, c]) => [f * base, v, c]);
+			const golpe = new Lienzo(0.2);
+			golpe.poner(golpear(azar, suyos, { blando: 0.7, roce: 0.22, tono: 2300, varia: 0.015 }));
+			golpe.poner(golpear(azar, suyos, { blando: 0.9, varia: 0.015 }), azar.entre(0.012, 0.016), 0.5);
+			return golpe.datos;
+		})
+	);
+	const empieza = azar.entre(0, cada);
+	for (let i = 0; i < golpes; i++) {
+		const vuelve = i % 2;
+		const cuando = empieza + (i + vuelve * cojea) * cada + azar.entre(-0.002, 0.002);
+		sitio.poner(grabados[vuelve][Math.floor(azar.entre(0, 4))], cuando, volumen * azar.entre(0.8, 1), lado);
+	}
+}
+
+/** Unas pasadas de lima, sin prisa: los dientes, uno detrás de otro, en un hierro sujeto a un banco. */
+function limar(azar, donde, cuando, pasadas) {
+	for (let i = 0; i < pasadas; i++) {
+		const dura = azar.entre(0.3, 0.4);
+		const dientes = tirones(azar, dura, (t) => 170 + (120 * t) / dura, 0.3);
+		const hierro = resonar(dientes, [[610, 0.6, 0.02], [1270, 1, 0.012], [1980, 0.6, 0.007]]);
+		donde.poner(conForma(hierro, porPuntos([[0, 0], [dura * 0.3, 0.8], [dura * 0.8, 1], [dura, 0]])), cuando, azar.entre(0.7, 1));
+		cuando += azar.entre(0.72, 0.86);
+	}
+}
+
+/** Una costura a pedal: arranca despacio, coge su paso y afloja al llegar al final de la tela. */
+function coser(azar, donde, cuando, segundos) {
+	const puntadas = varias(5, () =>
+		golpear(azar, [[118, 1, 0.045], [236, 0.6, 0.03], [590, 0.35, 0.014], [1240, 0.15, 0.008]], { blando: 1.1, roce: 0.12, tono: 1500, varia: 0.03 }));
+	const ritmo = porPuntos([[0, 3.5], [segundos * 0.3, 8.6], [segundos * 0.8, 8.2], [segundos, 3]]);
+	for (let t = 0, i = 0; t < segundos; t += azar.cerca(1 / ritmo(t), 0.03), i++) {
+		donde.poner(puntadas[i % 5], cuando + t, (i % 2 ? 0.75 : 1) * azar.entre(0.85, 1));
 	}
 }
 
@@ -223,6 +268,45 @@ export const LUGARES = {
 			s.poner(zumbido, 0, 0.0035, 0.3);
 			// Lo que llueve lejos, encima del puerto, y la ciudad.
 			s.sumar(cortina(azar, T, 350, 3000, 0.4), 0.022);
+			s.sumar(cortina(azar, T, 70, 230, 0.5), 0.07);
+			return s.canales;
+		}
+	},
+	/**
+	 * La Calle de los Oficios: el escaparate de una relojería, con seis relojes que nadie ha puesto de acuerdo, así que
+	 * no llevan entre todos un compás que se pueda seguir. Detrás de una pared, alguien lima un rato y alguien cose.
+	 * Ninguno da la hora: una campanada en un bucle se espera, y entonces ya no se lee.
+	 */
+	p03: {
+		nombre: 'p03_ambiente',
+		subtitulo: 'relojes de pared; una lima y una máquina de coser',
+		opus: '40k',
+		aac: '64k',
+		hacer(azar) {
+			const T = 36;
+			const s = new Sitio(T);
+			// El regulador del fondo, de péndulo largo, manda. Los demás van más deprisa y más flojos cuanto más pequeños.
+			reloj(azar, s, { golpes: 36, caja: [[196, 1, 0.07], [342, 0.7, 0.05], [735, 0.4, 0.026], [1480, 0.2, 0.012]], volumen: 0.14, lado: 0.42 });
+			reloj(azar, s, { golpes: 44, caja: [[262, 1, 0.055], [451, 0.6, 0.04], [990, 0.4, 0.02], [1910, 0.25, 0.01]], volumen: 0.13, lado: 0.74, cojea: 0.05 });
+			reloj(azar, s, { golpes: 58, caja: [[334, 1, 0.045], [602, 0.6, 0.03], [1310, 0.35, 0.014]], volumen: 0.085, lado: 0.2, cojea: -0.04 });
+			reloj(azar, s, { golpes: 74, caja: [[480, 1, 0.03], [905, 0.6, 0.02], [1840, 0.35, 0.01]], volumen: 0.075, lado: 0.88, cojea: 0.03 });
+			reloj(azar, s, { golpes: 98, caja: [[655, 1, 0.022], [1250, 0.6, 0.014], [2400, 0.35, 0.007]], volumen: 0.06, lado: 0.6, cojea: 0.06 });
+			reloj(azar, s, { golpes: 166, caja: [[1150, 1, 0.012], [2050, 0.6, 0.008]], volumen: 0.04, lado: 0.34 });
+			// Una tienda con madera por todas partes.
+			conEco(s, { cola: 0.6, brillo: 2400 }, 0.42);
+			// El taller de al lado y el de más allá, detrás de la pared: solo pasan los graves y un poco de roce.
+			const lejos = new Lienzo(T, EN_BUCLE);
+			limar(azar, lejos, 4.3, 5);
+			limar(azar, lejos, 24.6, 4);
+			const cose = new Lienzo(T, EN_BUCLE);
+			for (const [cuando, segundos] of [[11.4, 3.4], [16.2, 2.1], [31.1, 2.8]]) coser(azar, cose, cuando, segundos);
+			for (const [taller, hasta, volumen, lado] of [[lejos.datos, 1500, 0.013, 0.86], [cose.datos, 800, 0.042, 0.14]]) {
+				const apagado = filtrar(filtrar(taller, 'graves', hasta, EN_BUCLE), 'graves', hasta * 1.3, EN_BUCLE);
+				s.poner(apagado, 0, volumen, lado);
+				s.sumar(eco(apagado, { cola: 0.9, brillo: 1200, ...EN_BUCLE }), volumen * 0.5);
+			}
+			// La calle, sin lluvia: algo de aire y la ciudad.
+			s.sumar(cortina(azar, T, 300, 2600, 0.35), 0.02);
 			s.sumar(cortina(azar, T, 70, 230, 0.5), 0.07);
 			return s.canales;
 		}

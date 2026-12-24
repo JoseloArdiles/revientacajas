@@ -716,5 +716,15 @@ test('en el juego, cada sitio tiene su música, y se aparta al leer', async ({ p
 		'/audio/p02_ambiente',
 		'/audio/p02_musica'
 	]);
+
+	// Y en la Calle de los Oficios, la suya.
+	await page.goto('/plano');
+	await page.getByRole('heading', { level: 1 }).click();
+	await page.getByRole('link', { name: 'Parada 3: Calle de los Oficios' }).click();
+	await expect.poll(bucles, { timeout: 15_000 }).toEqual([36, 67.2]);
+	expect(pedidos.filter((p) => p.startsWith('/audio/p03')).map((p) => p.split('.')[0])).toEqual([
+		'/audio/p03_ambiente',
+		'/audio/p03_musica'
+	]);
 	expect(problemas).toEqual([]);
 });

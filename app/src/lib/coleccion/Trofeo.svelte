@@ -2,6 +2,7 @@
 	// Un trofeo de los que deja cada distrito al terminarlo, de pie en su estante. Es un dibujo: su nombre va debajo.
 	// Los que aún no tienen el suyo son una copa con su dial, hasta que se abra su parada.
 	import '#lib/caja/materiales.css';
+	import './madera.css';
 	import { ESMALTES } from './pinturas.ts';
 
 	let { cual }: { cual: string } = $props();
@@ -76,6 +77,36 @@
 		</g>
 		<path d="M39 36A22 22 0 0 1 56 19" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" />
 		<path class="canto" d="M78 101V91H82V88H88V91H92V101Z" fill="url(#{id}-laton)" />
+	{:else if cual === 'trofeo_banco_de_trabajo'}
+		<!-- El banco: la llave recién limada en el tornillo, la rueda que ya está lista y el martillo en la balda. -->
+		<path class="canto" d="M20 74H34V115H20ZM86 74H100V115H86Z" fill="var(--tabla)" />
+		<path class="canto" d="M16 99H104V106H16Z" fill="var(--tabla)" />
+		<path d="M45 93H76V96.5H45Z" fill="var(--placa)" />
+		<path class="canto" d="M70 88H76L82 90V96L76 99H70Z" fill="var(--hierro-claro)" />
+		<path class="canto" d="M34 74H86V88H34Z" fill="var(--tabla-sombra)" />
+		<path class="canto" d="M39 77H81V85H39Z" fill="var(--tabla)" />
+		<circle class="canto" cx="60" cy="81" r="3" fill="url(#{id}-laton)" />
+		<g fill="none" stroke="var(--metal-sombra)">
+			<circle cx="84" cy="44" r="15" stroke-width="7" stroke-dasharray="5.2 2.654" />
+			<circle cx="84" cy="44" r="15" stroke="var(--metal)" stroke-width="5" stroke-dasharray="3.4 4.454" stroke-dashoffset="-.9" />
+			<circle cx="84" cy="44" r="13.5" fill="url(#{id}-laton)" />
+			<circle cx="84" cy="44" r="8" stroke-width="5" stroke-dasharray="8.57 4" />
+			<circle cx="84" cy="44" r="1" stroke-width="2" />
+		</g>
+		<g fill="none" stroke-linecap="round">
+			<path d="M35 23V7M35 9H42M35 15H40" stroke="var(--metal-sombra)" stroke-width="7" />
+			<circle cx="35" cy="31" r="7" stroke="var(--metal-sombra)" stroke-width="6.5" />
+			<path d="M35 23V7M35 9H42M35 15H40" stroke="var(--metal-claro)" stroke-width="4.5" />
+			<circle cx="35" cy="31" r="7" stroke="var(--metal-claro)" stroke-width="4" />
+			<path d="M59 40V56" stroke="var(--hierro-sombra)" stroke-width="5" />
+			<path d="M59 40V56" stroke="var(--hierro-luz)" stroke-width="3" />
+		</g>
+		<path class="canto" d="M48 45H62V51H48Z" fill="var(--hierro-claro)" />
+		<path class="canto" d="M20 36H32.5V54H37.5V36H50V54L46 63H24L20 54Z" fill="var(--hierro-claro)" />
+		<path d="M22 38H30.5V41H22ZM39.5 38H48V41H39.5Z" fill="var(--hierro-luz)" />
+		<path d="M20 36H32.5V54H37.5V36H50V54L46 63H24L20 54Z" fill="url(#{id}-luz)" />
+		<path class="canto" d="M10 62H110V74H10Z" fill="var(--tabla)" />
+		<path d="M10.5 62.5H109.5V65.5H10.5Z" fill="#fff" fill-opacity=".2" />
 	{:else}
 		<path class="canto" d="M34 100H86L92 115H28Z" fill="var(--baquelita)" />
 		<path class="canto" d="M55 74H65V90L74 100H46L55 90Z" fill="url(#{id}-laton)" />
@@ -90,6 +121,9 @@
 <style>
 	svg {
 		--lacre-sombra: color-mix(in oklab, var(--lacre), black 24%);
+		/* Más clara que la del estante: si no, el banco se perdería. */
+		--tabla: color-mix(in oklab, var(--madera), var(--placa) 42%);
+		--tabla-sombra: color-mix(in oklab, var(--madera), var(--placa) 18%);
 		display: block;
 		width: 100%;
 		height: auto;

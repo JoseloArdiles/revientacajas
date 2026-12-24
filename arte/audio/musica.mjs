@@ -1,4 +1,4 @@
-// La música (plan 5.13.4): cuatro piezas de una sola pista, escritas aquí nota a nota.
+// La música (plan 5.13.4): cinco piezas de una sola pista, escritas aquí nota a nota.
 //
 // Todas salen del mismo motivo, el de «El golpe del siglo»: re, la, mi, fa. Son los cuatro números de una combinación,
 // así que va a un lado, vuelve, y se queda en el último: tic, tic, tic y clac. Encaja en casi cualquier acorde de re
@@ -7,7 +7,22 @@
 //
 // Quien las oye está leyendo código. Por eso son lentas, dejan huecos, no suben de golpe y no tienen un final: el último
 // compás pide el primero.
-import { contrabajo, barrido, hercios, organillo, piano, toque, trompeta, vibrafono } from './instrumentos.mjs';
+import {
+	barrido,
+	contrabajo,
+	hercios,
+	lima,
+	marimba,
+	martillo,
+	organillo,
+	PERCUSION,
+	piano,
+	tac,
+	tic,
+	toque,
+	trompeta,
+	vibrafono
+} from './instrumentos.mjs';
 import { sonoridad } from './medidas.mjs';
 import { acercar, db, eco, EN_BUCLE, filtrar, Lienzo, Sitio } from './sintesis.mjs';
 
@@ -96,7 +111,7 @@ function tocar(azar, voz, pieza, segundos) {
 	return sitio.canales.map((c) => c.map((m) => m * volumen));
 }
 
-const esPercusion = ({ instrumento }) => instrumento === barrido || instrumento === toque;
+const esPercusion = ({ instrumento }) => PERCUSION.includes(instrumento);
 
 /**
  * Las parejas de notas que suenan a la vez más de un cuarto de segundo a un semitono, o a un semitono y una octava: es lo
@@ -131,7 +146,7 @@ export function componer(azar, pieza) {
 	return acercar(mezcla.canales.map((c) => filtrar(c, 'agudos', 38, EN_BUCLE)), CONTENIDA);
 }
 
-// --- Las cuatro piezas --------------------------------------------------------------------------------------------
+// --- Las piezas ---------------------------------------------------------------------------------------------------
 
 /**
  * Cada voz es un instrumento y lo que toca (`que`). `nivel` es lo fuerte que suena ella sola, en LUFS; `lado`, dónde
@@ -322,6 +337,88 @@ export const PIEZAS = {
 					fa2:3 | do2:3*0.9 | sol2:3 | do2:3*0.9 | fa2:3 | re2:3*0.9 | sol2:3 | la1:2 do#2:1*0.8 |
 					re2:3 | la1:3*0.9 | sol2:3 | re2:3*0.9 | mi2:3 | la1:3*0.9 | re2:3 | re2:2*0.9 do2:1*0.8 |
 					sib1:3 | sol1:3 | la1:3 | la1:2*0.9 do#2:1*0.8`
+			}
+		]
+	},
+
+	/**
+	 * La Calle de los Oficios: dos marimbas, un oficial a cada lado del banco, que se pasan el motivo como se pasa una
+	 * pieza a medio hacer. Una propone y la otra contesta una octava por debajo; en la tercera vuelta lo parten a medias.
+	 * Al final suena a negras, despacio, como quien prueba el mecanismo antes de cerrarlo. Debajo, un reloj a compás, un
+	 * martillo pequeño y una lima.
+	 */
+	p03: {
+		nombre: 'p03_musica',
+		subtitulo: 'música: marimba y percusión de taller',
+		ritmo: { ppm: 100, pulsos: 4, compases: 28 },
+		sala: { cola: 1.2, brillo: 1700 },
+		voces: [
+			{
+				instrumento: marimba, lado: 0.66, abre: 0.05, nivel: -20.5, eco: 1.2, ligado: 1.05,
+				que: `
+					re4:.5 la4:.5 mi4:.5 fa4:1.5 -:1 | -:4 | sib4:.5*0.9 fa5:.5*0.8 do5:.5*0.8 re5:1.5*0.9 -:1 | -:1.5 do#5:.5*0.8 la4:1*0.8 sol4:1*0.8 |
+					re4:.5 la4:.5 mi4:.5 fa4:.5 la4:1 re5:1*0.9 | do5:1.5*0.9 la4:.5*0.8 -:2 | sol4:.5 re5:.5 la4:.5 sib4:1.5 -:1 | -:1 la4:.5*0.9 sol4:.5*0.8 mi4:1*0.9 do#4:1*0.8 |
+					fa4:.5 do5:.5 sol4:.5 la4:1.5 do5:1*0.9 | sib4:1.5*0.9 sol4:.5*0.8 -:2 | re5:1*0.9 la4:.5*0.8 fa4:.5*0.8 -:1 la4:1*0.8 | sol4:2*0.9 -:2 |
+					sib4:.5*0.9 fa5:.5*0.8 do5:.5*0.8 re5:1.5*0.9 -:1 | do5:1*0.9 la4:1*0.8 -:1 fa4:.5*0.8 sol4:.5*0.8 | sib4:1.5*0.9 la4:.5*0.8 sol4:1*0.8 re4:1*0.8 | mi4:1*0.9 sol4:1*0.8 -:2 |
+					re4:.5 la4:.5 -:3 | -:4 | -:1 do5:.5*0.8 re5:1.5*0.9 -:1 | -:2 mi5:.5*0.7 do#5:.5*0.7 la4:1*0.8 |
+					sol4:.5 re5:.5 la4:.5 sib4:1.5 -:1 | -:1 sib4:.5*0.9 sol4:.5*0.8 mi4:1*0.8 -:1 | re4:.5 la4:.5 mi4:.5 fa4:.5 -:.5 la4:.5*0.8 re5:1*0.9 | do#5:1*0.8 la4:1*0.8 -:2 |
+					re4:1 la4:1 mi4:1 fa4:1 | -:4 | sol4:1*0.9 re5:1*0.9 la4:1*0.8 sib4:1*0.8 | la4:2*0.7 -:2`
+			},
+			{
+				// El otro oficial, a la izquierda: contesta cuando el primero calla.
+				instrumento: marimba, lado: 0.3, abre: 0.05, nivel: -23, ligado: 1.05,
+				que: `
+					-:4 | re3:.5 la3:.5 mi3:.5 fa3:1.5 -:1 | -:4 | -:4 |
+					-:4 | -:2 fa3:.5 do4:.5 la3:1 | -:4 | -:4 |
+					-:4 | -:2 sol3:.5 do4:.5 mi4:1*0.9 | -:4 | -:2 mi3:.5 sol3:.5 do4:1*0.9 |
+					-:4 | -:4 | -:4 | -:2 mi3:.5 la3:.5 do#4:1*0.9 |
+					-:1 mi3:.5 fa3:1.5 -:1 | re3:.5 la3:.5 mi3:.5 fa3:1.5 la3:1*0.8 | sib3:.5*0.9 fa4:.5*0.8 -:3 | -:4 |
+					-:4 | -:4 | -:4 | -:2 mi3:.5*0.9 sol3:.5*0.8 la3:1*0.9 |
+					-:4 | re3:1*0.9 la3:1*0.9 mi3:1*0.9 fa3:1*0.9 | -:4 | -:4`
+			},
+			{
+				// El mecanismo: el mismo diente que vuelve a pasar, con el acorde que va cambiando debajo.
+				instrumento: marimba, lado: 0.46, abre: 0.05, nivel: -26.5, eco: 0.8, ligado: 0.95, torpe: 0.005,
+				que: juntos(
+					arpegio('re3 la3 do4', '0.12.12.'), arpegio('do3 la3 re4', '0.12.12.'),
+					arpegio('sib2 fa3 do4', '0.12.12.'), arpegio('la2 sol3 do#4', '0.12.12.'),
+					arpegio('re3 la3 do4', '0.12.12.'), arpegio('la2 fa3 do4', '0.12.12.'),
+					arpegio('sol2 re3 fa3', '0.12.12.'), arpegio('la2 sol3 do#4', '0.12.1..'),
+					arpegio('fa2 do3 la3 do4', '01213121'), arpegio('mi2 do3 sol3 sib3', '01213121'),
+					arpegio('re2 la2 fa3 do4', '01213121'), arpegio('do2 sol2 mi3 re4', '01213121'),
+					arpegio('sib1 fa2 re3 do4', '01213121'), arpegio('la1 fa2 do3 la3', '01213121'),
+					arpegio('sol1 re2 sib2 fa3', '01213121'), arpegio('la1 mi2 do#3 sol3', '012131..'),
+					arpegio('re3 la3 do4', '0.12.12.'), arpegio('do3 la3 re4', '0.12.12.'),
+					arpegio('sib2 fa3 do4', '0.12.12.'), arpegio('la2 sol3 do#4', '0.12.12.'),
+					arpegio('sol2 re3 fa3', '0.12.12.'), arpegio('mi2 re3 sol3', '0.12.12.'),
+					arpegio('re2 la2 fa3 do4', '0.12.32.'), arpegio('la1 mi3 sol3', '0.12....'),
+					arpegio('sib2 fa3 re4', '0..1..2.'), arpegio('fa2 do3 la3', '0..1..2.'),
+					arpegio('mi2 re3 sol3', '0..1..2.'), arpegio('la1 mi3 do#4', '0..1..2.')
+				)
+			},
+			{
+				instrumento: contrabajo, nivel: -25, eco: 0.3, ligado: 0.85,
+				que: `
+					re2:2 la1:1.5*0.8 re2:.5*0.6 | do2:2 la1:2*0.8 | sib1:2 fa2:2*0.8 | la1:2 mi2:1*0.8 do#2:1*0.8 |
+					re2:2 la1:1.5*0.8 re2:.5*0.6 | fa2:2 do2:2*0.8 | sol1:2 re2:2*0.8 | la1:3 -:1 |
+					fa2:2 do2:2*0.8 | mi2:2 do2:2*0.8 | re2:2 la1:2*0.8 | do2:2 sol2:2*0.8 |
+					sib1:2 fa2:2*0.8 | la1:2 do2:2*0.8 | sol1:2 re2:2*0.8 | la1:2 do#2:2*0.8 |
+					re2:2 la1:1.5*0.8 re2:.5*0.6 | do2:2 la1:2*0.8 | sib1:2 fa2:2*0.8 | la1:2 mi2:1*0.8 do#2:1*0.8 |
+					sol1:2 re2:2*0.8 | mi2:2 sib1:2*0.8 | re2:2 la1:2*0.8 | la1:3*0.9 -:1 |
+					sib1:4 | fa2:4*0.9 | mi2:4*0.9 | la1:2.5*0.9 -:1.5`
+			},
+			{ instrumento: tic, lado: 0.56, nivel: -34, eco: 0.6, torpe: 0.002, que: `${veces(24, 'x:2 x:2*0.9')} | ${veces(4, 'x:2*0.9 x:2*0.8')}` },
+			{ instrumento: tac, lado: 0.56, nivel: -35, eco: 0.6, torpe: 0.002, que: `${veces(24, '-:1 x:2 x:1*0.9')} | ${veces(4, '-:1 x:2*0.9 x:1*0.8')}` },
+			{
+				instrumento: martillo, lado: 0.36, nivel: -29.5, eco: 0.8,
+				que: `
+					${veces(4, '-:4 | -:3 x:.5 x:.5*0.6')} |
+					${veces(2, '-:1 x:1*0.8 -:1 x:1 | -:1 x:1*0.8 -:1 x:.5 x:.5*0.6 | -:1 x:1*0.8 -:1 x:1 | -:1 x:1*0.8 -:2')} |
+					${veces(4, '-:4 | -:3 x:.5 x:.5*0.6')} | -:4 | -:4 | -:4 | -:4`
+			},
+			{
+				instrumento: lima, lado: 0.74, nivel: -35, eco: 0.6, torpe: 0.012,
+				que: `${veces(4, '-:4')} | ${veces(4, 'x:1 -:.5 x:.5*0.6 x:1 -:1')} | ${veces(8, 'x:1 x:.5*0.6 -:.5 x:1 x:.5*0.6 -:.5')} | ${veces(7, 'x:1 -:.5 x:.5*0.6 x:1 -:1')} | ${veces(5, '-:4')}`
 			}
 		]
 	}
