@@ -86,3 +86,75 @@ test('los rayos X la abren justo antes de lo que decide, sin decir si compila', 
 	await expect(lamina.getByText('justo antes de lo que decide')).toHaveCount(0);
 	await expect(lamina.getByText(/^Paso 1 de \d+$/)).toBeVisible();
 });
+
+test('ampliada se sigue en el mismo paso, y al volver está todo como se dejó', async ({ page, browserName }) => {
+	test.skip(browserName !== 'chromium', 'Hay que jugar cuatro paradas para llegar: basta con uno');
+	test.setTimeout(60_000);
+	const jugador = new Jugador(page, 5);
+	await entrarCon(page, partidaEnLaParada(5, 'Rosa'), '/distrito/5/plan?pagina=2');
+	const saltar = jugador.boton('Saltar la escena');
+	const ampliar = page.getByRole('link', { name: 'Ampliar la lámina' }).first();
+	await expect(ampliar.or(saltar).first()).toBeVisible();
+	if (await saltar.isVisible()) await saltar.click();
+
+	// En la página, en el paso 2; ampliada, también, y desde ahí se avanza.
+	await jugador.boton('Paso adelante').first().click();
+	await ampliar.click();
+	const grande = page.getByRole('dialog', { name: 'Lámina a pantalla completa' });
+	await expect(grande.getByText(/^Paso 2 de \d+$/)).toBeVisible();
+	await expect(page).toHaveURL(/\/distrito\/5\/lamina\/G05-/);
+	await page.keyboard.press('Tab');
+	await grande.getByRole('button', { name: 'Paso adelante' }).click();
+	await expect(grande.getByText(/^Paso 3 de \d+$/)).toBeVisible();
+	await page.keyboard.press('Escape');
+	await expect(grande).toHaveCount(0);
+	await expect(page).toHaveURL(/\/plan\?pagina=2$/);
+	await expect(page.getByText(/^Paso 3 de \d+$/).first()).toBeVisible();
+	await expect(ampliar).toBeFocused();
+
+	// Con el botón de atrás del navegador también se vuelve. Al recargar, está en su propia página.
+	await ampliar.click();
+	await expect(grande).toBeVisible();
+	await page.goBack();
+	await expect(grande).toHaveCount(0);
+	await ampliar.click();
+	await expect(grande).toBeVisible();
+	await page.reload();
+	await expect(page.getByRole('heading', { level: 1, name: 'Lámina' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: /^Lámina: / })).toBeVisible();
+	await page.getByRole('link', { name: 'Volver a la parada' }).click();
+	await expect(page).toHaveURL(/\/distrito\/5$/);
+});
+
+test('ampliar la lámina no cierra el reto que hay detrás', async ({ page }) => {
+	const jugador = new Jugador(page, 5);
+	await page.goto('/dev/reto/R05.18');
+	await jugador.contestar(false);
+	await seExplica(page);
+	await jugador.boton('Ver la lámina paso a paso').click();
+	const antes = await page.locator('section.resultado').innerText();
+	await page.getByRole('link', { name: 'Ampliar la lámina' }).click();
+	const grande = page.getByRole('dialog', { name: 'Lámina a pantalla completa' });
+	await expect(grande).toBeVisible();
+	await grande.getByRole('button', { name: 'Volver a la rueda' }).click();
+	await expect(grande).toHaveCount(0);
+	expect(await page.locator('section.resultado').innerText()).toBe(antes);
+});
+
+test('ampliada en un móvil, el dibujo va primero y la manivela se queda abajo', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 700 });
+	const jugador = new Jugador(page, 5);
+	await page.goto('/dev/reto/R05.18');
+	await jugador.contestar(false);
+	await seExplica(page);
+	await jugador.boton('Ver la lámina paso a paso').click();
+	await page.getByRole('link', { name: 'Ampliar la lámina' }).click();
+	const grande = page.getByRole('dialog', { name: 'Lámina a pantalla completa' });
+	const adelante = grande.getByRole('button', { name: 'Paso adelante' });
+	await expect(adelante).toBeInViewport();
+	await expect(grande.getByRole('button', { name: 'Hasta el final' })).toBeInViewport();
+	await expect(grande.getByRole('img', { name: /^Lámina: / })).toBeInViewport();
+	await grande.getByText('Ver el código completo').click();
+	await expect(grande.getByRole('region', { name: 'Código de la lámina' })).toBeVisible();
+	expect(await grande.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
+});

@@ -94,6 +94,8 @@
 		alEntrar: (id: string) => (huecoActivo = id)
 	});
 	const alto = $derived(codigo.split('\n').length > LINEAS_QUE_CABEN);
+	/** Lo que mide su línea más larga, para darle ese sitio. */
+	const columnas = $derived(Math.max(...codigo.split('\n').map((linea) => linea.length)));
 
 	const seleccion = $derived(
 		borrador.pideLineas && !resuelto
@@ -244,6 +246,7 @@
 	<div
 		bind:this={zona}
 		class={['mesa-de-trabajo', { alto, 'sin-codigo': !codigo, 'con-resultado': !!resultado }]}
+		style:--columnas={columnas || undefined}
 	>
 		{#if codigo}
 			<div class="codigo">
@@ -425,7 +428,16 @@
 	/* Escritorio: el código con sus 60 columnas y, a la derecha, la puerta de la caja. */
 	@container (min-width: 69rem) {
 		.mesa-de-trabajo {
-			grid-template-columns: minmax(0, 46rem) minmax(22.5rem, 40rem);
+			/*
+			 * El código, con sitio para su línea más larga: 0,6 em por letra a 1,125 rem y, además, los números, el margen
+			 * y el relleno. Lo que sobra se reparte.
+			 */
+			grid-template-columns:
+				minmax(
+					min(46rem, calc((var(--columnas, 0) + 4.5) * 0.675rem * var(--escala-codigo, 1) + 2.75rem)),
+					46rem
+				)
+				minmax(22.5rem, 40rem);
 			justify-content: center;
 		}
 		.codigo {

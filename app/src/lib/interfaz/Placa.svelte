@@ -10,8 +10,8 @@
 
 	let encabezado: HTMLHeadingElement;
 
-	afterNavigate(({ from, to, type }) => {
-		if (type !== 'enter' && from?.route.id !== to?.route.id) encabezado.focus();
+	afterNavigate(({ from, to, type, shallow }) => {
+		if (type !== 'enter' && !shallow && from?.route.id !== to?.route.id) encabezado.focus();
 	});
 </script>
 

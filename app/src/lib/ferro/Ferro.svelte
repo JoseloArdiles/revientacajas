@@ -104,9 +104,9 @@
 		return () => usado.abort();
 	});
 
-	afterNavigate(({ from, to }) => {
-		// Pasar de una rueda a la siguiente solo cambia la dirección.
-		if (from?.route.id !== to?.route.id) consejos.otraPantalla();
+	afterNavigate(({ from, to, shallow }) => {
+		// Pasar de una rueda a la siguiente solo cambia la dirección, y ampliar una lámina, también.
+		if (!shallow && from?.route.id !== to?.route.id) consejos.otraPantalla();
 	});
 
 	/** Con el ratón o el dedo, el foco se queda donde está: puede ser en una rueda a medio escribir. */

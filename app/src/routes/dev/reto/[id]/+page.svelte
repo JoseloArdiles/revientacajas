@@ -25,7 +25,10 @@
 			const cargado = await cargarMotor(indice);
 			const rutas = distritos.flatMap((d) => d.archivos ?? []).map((a) => a.ruta);
 			const textos = await Promise.all(rutas.map(descargarContenido));
-			retos = textos.flatMap((t) => (JSON.parse(t) as { retos: { id: string }[] }).retos.map((r) => r.id));
+			// En el Archivo, los que pregunta el plan van en los archivos de las dos salas.
+			retos = [
+				...new Set(textos.flatMap((t) => (JSON.parse(t) as { retos: { id: string }[] }).retos.map((r) => r.id)))
+			];
 			for (const ruta of rutas) await cargarDistrito(cargado.motor, ruta);
 			juego.indice = await leerIndice();
 			motor = cargado.motor;

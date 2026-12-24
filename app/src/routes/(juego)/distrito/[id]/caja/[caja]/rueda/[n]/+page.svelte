@@ -77,8 +77,8 @@
 	// «Confirmar al salir de una caja» (Ajustes, Juego). De serie no se pregunta, porque no se pierde nada.
 	let adonde = $state.raw<URL>();
 	let seguro = false;
-	beforeNavigate(({ to, cancel, willUnload }) => {
-		if (seguro || willUnload || !to || !ajustes.valores.confirmarSalida) return;
+	beforeNavigate(({ to, cancel, willUnload, shallow }) => {
+		if (seguro || willUnload || shallow || !to || !ajustes.valores.confirmarSalida) return;
 		if (!lista || !juego.vista?.en_juego || juego.vista.en_juego.abierta) return;
 		if (to.route.id?.includes('/rueda/') && to.params?.caja === params.caja) return;
 		cancel();

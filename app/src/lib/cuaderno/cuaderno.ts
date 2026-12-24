@@ -93,6 +93,8 @@ export function hojas({ indice, distritos, llaves, terminos, ideas }: Fuentes): 
 			datos.plan?.pantallas.flatMap((p) => p.bloques.flatMap((b) => b.guion ?? [])) ?? []
 		);
 		for (const { id, titulo } of datos.laminas?.guiones ?? []) {
+			// Una misma lámina puede venir en varios archivos: en las dos salas del Archivo, por ejemplo.
+			if (laminas.some((l) => l.id === id)) continue;
 			if (terminada || delPlan.has(id)) laminas.push({ seccion: 'laminas', id, titulo, busca: titulo, parada });
 		}
 	}

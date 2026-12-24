@@ -203,6 +203,8 @@
 				vaciada
 			{:else if p.capacidad != null}
 				{p.ocupado} de {p.capacidad} {UNIDADES[p.unidad]}
+			{:else if p.ocupado === 0}
+				0 {UNIDADES[p.unidad]}
 			{:else}
 				{p.ocupado} {UNIDADES[p.unidad]} · capacidad: suficiente
 			{/if}
@@ -230,7 +232,12 @@
 		{#if p.hilo}<text class="hilo" x={w / 2} y="-3" text-anchor="middle">{p.hilo}</text>{/if}
 	</g>
 {:else if p.clase === 'ventanilla'}
-	<rect class="ventanilla {p.tipo}" x="-2" y="-2" width={w + 4} height={h + 4} rx="4" />
+	<!-- Donde empieza entra, y donde acaba no: el borde izquierdo es continuo, y el derecho, de puntos. -->
+	<g class="ventanilla {p.tipo}">
+		<path d="M-2 -2h{w + 4}M-2 {h + 2}h{w + 4}" />
+		<path class="empieza" d="M-2 -3.5v{h + 7}" />
+		<path class="acaba" d="M{w + 2} 1v{h - 1}" />
+	</g>
 {:else if p.clase === 'rotulo'}
 	<g class="rotulo-esmaltado">
 		<rect width={w} height={h} rx="3" />
@@ -534,6 +541,15 @@
 	.ventanilla.visita {
 		stroke: var(--mem-compartido);
 		stroke-dasharray: 5 3;
+	}
+	.ventanilla .empieza {
+		stroke-width: 4;
+		stroke-dasharray: none;
+	}
+	.ventanilla .acaba {
+		stroke-width: 3;
+		stroke-linecap: round;
+		stroke-dasharray: 0.1 5;
 	}
 	.ventanilla.obra {
 		stroke: var(--mem-mutable);

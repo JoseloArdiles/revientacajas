@@ -1,4 +1,5 @@
 // Las direcciones de las pantallas del juego que dependen de la partida.
+import type { Indice } from '#lib/nucleo/indice.ts';
 import type { Parada, VistaCaja, VistaPartida } from '#lib/nucleo/motor.ts';
 import { cualCaja, minuscula } from '#lib/textos.ts';
 
@@ -22,6 +23,16 @@ export const rutaDeRueda = (caja: Pick<VistaCaja, 'parada' | 'id'>, rueda = 1): 
 
 export const rutaDelResumen = (caja: Pick<VistaCaja, 'parada' | 'id'>): string =>
 	`${rutaDeCaja(caja)}/resumen`;
+
+/**
+ * Una lámina a pantalla completa. Su nombre lleva el capítulo (`G07-la-letra-partida`), y dos capítulos pueden ser de
+ * la misma parada: la dicen sus llaves. `hasta`: el último paso que se enseña, si aún se está pensando la respuesta.
+ */
+export function rutaDeLamina(indice: Indice | undefined, guion: string, hasta?: number): string {
+	const capitulo = guion.slice(1, 3);
+	const suya = indice?.conceptos.find((c) => c.id.startsWith(`C${capitulo}.`))?.parada ?? Number(capitulo);
+	return `${rutaDeParada(suya)}/lamina/${guion}${hasta === undefined ? '' : `?hasta=${hasta}`}`;
+}
 
 /** Escribir entera la caja del distrito, en el taller de la versión de escritorio. */
 export const rutaParaEscribir = (caja: Pick<VistaCaja, 'parada' | 'id'>): string =>

@@ -37,11 +37,16 @@
 		hasta?: number;
 		/** El paso por el que se abre. */
 		empezar?: number;
+		/**
+		 * Tiene toda la pantalla: el dibujo se lleva más sitio y, si es estrecha, va delante del código, con la manivela
+		 * siempre a mano abajo.
+		 */
+		amplia?: boolean;
 		/** Se ha cambiado de paso. */
 		alIr?: (paso: number, haciaAtras: boolean) => void;
 	}
 
-	let { guion: entero, hasta, empezar = 1, alIr }: Propiedades = $props();
+	let { guion: entero, hasta, empezar = 1, amplia = false, alIr }: Propiedades = $props();
 
 	const id = $props.id();
 	let seccion: HTMLElement;
@@ -50,6 +55,11 @@
 	let comoTabla = $state(ajustes.valores.laminasTabla);
 	/** La manivela gira sola. */
 	let reproduciendo = $state(false);
+	let ancho = $state(0);
+	/** El dibujo primero y el código plegado: a lo ancho no caben los dos. */
+	const apilada = $derived(amplia && ancho > 0 && ancho <= 800);
+	/** Lo que mide la línea más larga del código, para darle ese sitio. */
+	const columnas = $derived(Math.max(...entero.codigo.split('\n').map((l) => l.length)));
 	const pensando = $derived(hasta !== undefined);
 	const guion = $derived(pensando ? { ...entero, pasos: entero.pasos.slice(0, hasta) } : entero);
 	const total = $derived(guion.pasos.length);
@@ -157,7 +167,8 @@
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <section
 	bind:this={seccion}
-	class="lamina"
+	class={['lamina', { amplia, apilada }]}
+	bind:clientWidth={ancho}
 	aria-labelledby="{id}-nombre"
 	tabindex="-1"
 	onkeydown={teclado}
@@ -177,82 +188,80 @@
 		</div>
 	</header>
 
-	<div class={['cuerpo', { 'con-tabla': comoTabla }]}>
-		<div class="col-codigo">
-			<CodigoLeible
-				codigo={guion.codigo}
-				etiqueta="Código de la lámina"
-				lineaActual={paso.linea}
-				{relacionadas}
-				{cintas}
-				enlace={{ nombres: guion.enlaces, senalados, alSenalar }}
-			/>
-			{#if cintas.length > 0}
-				<div class="nota">
-					<p>Las cintas del margen dicen cuánto dura cada uno, de izquierda a derecha:</p>
-					<ul>
-						{#each cintas as { id, variable, texto } (id)}
-							<li><code translate="no">{variable}</code>: {texto}.</li>
-						{/each}
-					</ul>
-				</div>
-			{/if}
-			{#if guion.traza && !comoTabla}
-				<!-- Lo que se imprime va en su última columna: no hace falta la terminal. -->
-				<Traza {guion} paso={paso.numero} />
-			{:else if !revision && !pensando}
-				<div class="terminal" aria-label="Salida del programa" role="region">
-					{#if paso.terminal.length === 0}
-						<span class="vacia">Todavía no se ha impreso nada.</span>
-					{:else}
-						<pre>{paso.terminal.join('\n')}</pre>
-					{/if}
-				</div>
-			{/if}
-		</div>
-
-		<div class="col-escenario">
-			{#if comoTabla}
-				<Tabla {guion} paso={paso.numero} {ir} />
-			{:else}
-				<p class="rotulo">
-					{#if paso.despues_del_error}
-						<strong>Lo que vendría después</strong> (el programa no llega a existir)
-					{:else}
-						Estado después de la línea {paso.linea}
-					{/if}
-				</p>
-				<div class="lienzo">
-					<Escenario {paso} titulo="Lámina: {guion.titulo}" prefijo={id} {senalados} {alSenalar} />
-				</div>
-			{/if}
-			{#if conTaquillas}
-				<p class="nota">Los números de taquilla son de ejemplo.</p>
-			{/if}
-			{#if paso.hipotesis}
-				<aside class="hipotesis">
-					<strong>Hipótesis, no pasa:</strong>
-					{#each trozos(paso.hipotesis) as t, i (i)}{#if t.codigo}<code>{t.texto}</code
-							>{:else}{t.texto}{/if}{/each}
-				</aside>
-			{/if}
-			{#if paso.error}
-				<div class="ficha" role="note" aria-label="Ficha del Escribano">
-					<!-- Las normas sin artículo (los *lints*) se llaman por su nombre. -->
-					{#if /^E\d+$/.test(paso.error.codigo)}
-						<strong>Artículo {paso.error.codigo}</strong>, línea {paso.error.linea}:
-					{:else}
-						<strong>Norma <code>{paso.error.codigo}</code></strong>, línea {paso.error.linea}:
-					{/if}
-					{#each trozos(paso.error.mensaje.replace(/^(Artículo|Norma) \w+: /, '')) as t, i (i)}{#if t.codigo}<code
-								>{t.texto}</code
-							>{:else}{t.texto}{/if}{/each}
-				</div>
-			{/if}
-		</div>
-	</div>
-
-	<div class="banda">
+	{#snippet codigo()}
+		<CodigoLeible
+			codigo={guion.codigo}
+			etiqueta="Código de la lámina"
+			lineaActual={paso.linea}
+			{relacionadas}
+			{cintas}
+			enlace={{ nombres: guion.enlaces, senalados, alSenalar }}
+		/>
+		{#if cintas.length > 0}
+			<div class="nota">
+				<p>Las cintas del margen dicen cuánto dura cada uno, de izquierda a derecha:</p>
+				<ul>
+					{#each cintas as { id, variable, texto } (id)}
+						<li><code translate="no">{variable}</code>: {texto}.</li>
+					{/each}
+				</ul>
+			</div>
+		{/if}
+	{/snippet}
+	{#snippet salida()}
+		{#if guion.traza && !comoTabla}
+			<!-- Lo que se imprime va en su última columna: no hace falta la terminal. -->
+			<Traza {guion} paso={paso.numero} />
+		{:else if !revision && !pensando}
+			<div class="terminal" aria-label="Salida del programa" role="region">
+				{#if paso.terminal.length === 0}
+					<span class="vacia">Todavía no se ha impreso nada.</span>
+				{:else}
+					<pre>{paso.terminal.join('\n')}</pre>
+				{/if}
+			</div>
+		{/if}
+	{/snippet}
+	{#snippet escenario()}
+		{#if comoTabla}
+			<Tabla {guion} paso={paso.numero} {ir} />
+		{:else}
+			<p class="rotulo">
+				{#if paso.despues_del_error}
+					<strong>Lo que vendría después</strong> (el programa no llega a existir)
+				{:else}
+					Estado después de la línea {paso.linea}
+				{/if}
+			</p>
+			<div class="lienzo">
+				<Escenario {paso} titulo="Lámina: {guion.titulo}" prefijo={id} {senalados} {alSenalar} />
+			</div>
+		{/if}
+		{#if conTaquillas}
+			<p class="nota">Los números de taquilla son de ejemplo.</p>
+		{/if}
+		{#if paso.hipotesis}
+			<aside class="hipotesis">
+				<strong>Hipótesis, no pasa:</strong>
+				{#each trozos(paso.hipotesis) as t, i (i)}{#if t.codigo}<code>{t.texto}</code
+						>{:else}{t.texto}{/if}{/each}
+			</aside>
+		{/if}
+		{#if paso.error}
+			<div class="ficha" role="note" aria-label="Ficha del Escribano">
+				<!-- Las normas sin artículo (los *lints*) se llaman por su nombre. -->
+				{#if /^E\d+$/.test(paso.error.codigo)}
+					<strong>Artículo {paso.error.codigo}</strong>, línea {paso.error.linea}:
+				{:else}
+					<strong>Norma <code>{paso.error.codigo}</code></strong>, línea {paso.error.linea}:
+				{/if}
+				{#each trozos(paso.error.mensaje.replace(/^(Artículo|Norma) \w+: /, '')) as t, i (i)}{#if t.codigo}<code
+							>{t.texto}</code
+						>{:else}{t.texto}{/if}{/each}
+			</div>
+		{/if}
+	{/snippet}
+	{#snippet narracion()}
 		<p class="narracion" aria-live={ajustes.valores.narrarLaminas ? 'polite' : 'off'} aria-atomic="true" data-narracion>
 			<span class="solo-lector"
 				>Paso {paso.numero} de {total}{paso.despues_del_error
@@ -264,17 +273,49 @@
 					>{:else}{t.texto}{/if}{/each}
 		</p>
 		<EnVozAlta texto={paso.narracion} que="la explicación de este paso" />
+	{/snippet}
+	{#snippet mandos()}
+		<Manivela paso={paso.numero} {total} {reproduciendo} compacta={apilada} {ir} {alternar} {avisar} />
+	{/snippet}
+
+	{#if apilada}
+		<!-- La línea actual, siempre a la vista: el código entero está plegado. -->
+		<p class="linea-actual" aria-hidden="true">
+			▶ <code>{guion.codigo.split('\n')[paso.linea - 1]?.trim()}</code>
+		</p>
+		<!-- Lo que pasa se lee junto al dibujo: debajo de él no se vería sin bajar. -->
+		<div>{@render narracion()}</div>
+		<div class="col-escenario">{@render escenario()}</div>
+	{:else}
+		<div class={['cuerpo', { 'con-tabla': comoTabla }]} style:--columnas={columnas} style:--cintas={cintas.length}>
+			<div class="col-codigo">
+				{@render codigo()}
+				{@render salida()}
+			</div>
+			<div class="col-escenario">{@render escenario()}</div>
+		</div>
+	{/if}
+
+	<div class="banda">
+		{#if !apilada}{@render narracion()}{/if}
 		{#if pensando}
 			<p class="nota">La lámina se queda aquí, justo antes de lo que decide. El resto se ve al probar la combinación.</p>
 		{/if}
 		<p class="solo-lector" role="status">{aviso}</p>
-		<div {@attach consejo('lamina')}>
-			<Manivela paso={paso.numero} {total} {reproduciendo} {ir} {alternar} {avisar} />
-		</div>
-		<p class="ayuda">
-			Teclado: <kbd>←</kbd> paso atrás, <kbd>→</kbd> paso adelante, <kbd>Inicio</kbd> al principio
-			y <kbd>Fin</kbd> hasta el final.
-		</p>
+		{#if apilada}
+			{@render salida()}
+			<details>
+				<summary>Ver el código completo</summary>
+				<div class="col-codigo">{@render codigo()}</div>
+			</details>
+		{:else}
+			<!-- Ampliada va en un diálogo, y Ferro se quedaría detrás. -->
+			<div {@attach !amplia && consejo('lamina')}>{@render mandos()}</div>
+			<p class="ayuda">
+				Teclado: <kbd>←</kbd> paso atrás, <kbd>→</kbd> paso adelante, <kbd>Inicio</kbd> al principio
+				y <kbd>Fin</kbd> hasta el final.
+			</p>
+		{/if}
 		<div>
 			<button type="button" class="ver" onclick={() => (comoTabla = !comoTabla)}>
 				<Icono nombre={comoTabla ? 'ojo' : 'tabla'} tam={20} />{comoTabla ? 'Ver el dibujo' : 'Ver como tabla'}
@@ -294,6 +335,7 @@
 			</p>
 		</details>
 	</div>
+	{#if apilada}<div class="fija">{@render mandos()}</div>{/if}
 </section>
 
 <style>
@@ -432,6 +474,42 @@
 	}
 	.con-tabla {
 		grid-template-columns: minmax(0, 1fr);
+	}
+	/*
+	 * A pantalla completa, el código no necesita más que sus líneas (0,6 em por letra, los números, las cintas y el
+	 * relleno): lo que sobra es para el dibujo.
+	 */
+	.amplia .cuerpo:not(.con-tabla) {
+		grid-template-columns:
+			minmax(
+				min(
+					55cqi,
+					calc((var(--columnas) + 4.5) * 0.675rem * var(--escala-codigo, 1) + var(--cintas) * 0.75rem + 1.5rem)
+				),
+				2fr
+			)
+			minmax(0, 3fr);
+	}
+	.linea-actual {
+		margin: 0;
+		padding: var(--esp-2) var(--esp-3);
+		border-radius: 8px;
+		overflow-wrap: anywhere;
+		background: var(--linea-actual);
+	}
+	/* En una rejilla, lo que se pega abajo no sale de su fila. */
+	.apilada {
+		display: flex;
+		flex-direction: column;
+	}
+	.fija {
+		position: sticky;
+		z-index: 1;
+		bottom: 0;
+		margin-inline: calc(-1 * var(--esp-3));
+		padding: var(--esp-3);
+		border-top: 2px solid var(--laton);
+		background: var(--esmalte-alto);
 	}
 	.ver {
 		padding: 0;

@@ -186,9 +186,11 @@
 	let adonde: URL | undefined;
 	let salirSinPreguntar = false;
 
-	beforeNavigate(({ to, cancel, willUnload }) => {
+	beforeNavigate(({ to, cancel, willUnload, shallow }) => {
 		// Al cerrar la pestaña no se puede preguntar en español, y lo que se pierde es muy poco.
 		if (willUnload || salirSinPreguntar || !sinProbar || !to) return;
+		// Ampliar una lámina no es irse: la mesa sigue detrás.
+		if (shallow) return;
 		// Con el ajuste de confirmar siempre, pregunta la página, y solo una vez.
 		if (caja && ajustes.valores.confirmarSalida) return;
 		// Pasar de una rueda a la siguiente solo cambia la dirección.
