@@ -16,6 +16,12 @@
 	let { abierto = $bindable(), partida, alBorrar }: Props = $props();
 
 	const alias = $derived(partida.resumen?.perfil.alias);
+	const id = $derived(partida.id);
+	/** Solo se descarga si esta compilación trae los datos de uso. */
+	const cargarCasilla = import.meta.env.PUBLIC_DATOS_USO
+		? () => import('#lib/datos-uso/TambienLoEnviado.svelte')
+		: undefined;
+	let tambien = $state<{ borrar: () => Promise<void> }>();
 	let problema = $state('');
 	let ocupado = $state(false);
 
@@ -24,7 +30,12 @@
 		ocupado = true;
 		problema = '';
 		try {
-			if (juego.abierta?.motor.id === partida.id) await juego.cerrar();
+			if (juego.abierta?.motor.id === partida.id) {
+				// Apagado, lo que esperaba para salir ya no sale al cerrarla.
+				await juego.abierta.datosDeUso?.apagar();
+				await juego.cerrar();
+			}
+			await tambien?.borrar();
 			await (await almacen()).borrar(partida.id);
 			abierto = false;
 			await alBorrar();
@@ -49,6 +60,11 @@
 				exporta antes tu progreso
 			</button>.
 		</p>
+	{/if}
+	{#if cargarCasilla}
+		{#await cargarCasilla() then { default: TambienLoEnviado }}
+			<TambienLoEnviado bind:this={tambien} partidas={[id]} />
+		{/await}
 	{/if}
 	{#if problema}<p class="problema" role="alert">{problema}</p>{/if}
 	{#snippet botones()}

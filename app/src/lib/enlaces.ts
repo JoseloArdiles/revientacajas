@@ -5,3 +5,8 @@ export const INFORMAR = `${REPOSITORIO}/issues/new`;
 export const MODO_CLASICO = 'https://revientacajas-terminal.joseardiles.online';
 /** El Libro de Rust en español. */
 export const LIBRO = 'https://book.rustlang-es.org/';
+/**
+ * Dónde se escribe por la privacidad (DO07). Vacía, la política dice que está por publicar: hay que ponerla antes de
+ * compilar con `PUBLIC_DATOS_USO`.
+ */
+export const CONTACTO_PRIVACIDAD = '';

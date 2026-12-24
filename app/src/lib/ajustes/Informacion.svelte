@@ -2,11 +2,14 @@
 	// Información: qué versión es, de quién es cada cosa y, en el escritorio, si hay otra más nueva.
 	import { buscarActualizacion, instalarAlCerrar, type VersionNueva } from '#lib/actualizaciones.ts';
 	import { INFORMAR, REPOSITORIO } from '#lib/enlaces.ts';
+	import { juego } from '#lib/estado/juego.svelte.ts';
 	import { cargarWasm } from '#lib/nucleo/motor.ts';
 	import { esEscritorio } from '#lib/plataforma.ts';
 
 	let nucleo = $state('');
 	void cargarWasm().then((version) => (nucleo = version));
+
+	const datosDeUso = $derived(juego.abierta?.datosDeUso);
 
 	let nueva = $state.raw<VersionNueva | null>();
 	let busqueda = $state('');
@@ -50,7 +53,13 @@
 	</div>
 	<div>
 		<dt>Privacidad</dt>
-		<dd>Sin cuentas. Tu partida se guarda solo en este equipo.</dd>
+		<dd>
+			Sin cuentas. Tu partida se guarda solo en este equipo.
+			{#if datosDeUso}
+				Los datos de uso solo se comparten si tú lo eliges (ahora: {datosDeUso.estado.comparte ? 'Sí' : 'No'}).
+			{/if}
+			<a href="/privacidad">Leer la política de privacidad</a>
+		</dd>
 	</div>
 	<div>
 		<dt>Licencia</dt>

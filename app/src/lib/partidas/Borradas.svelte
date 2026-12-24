@@ -11,6 +11,11 @@
 	let dicho = $state('');
 	let problema = $state('');
 	let vaciando = $state(false);
+	let tambien = $state<{ borrar: () => Promise<void> }>();
+	/** Solo se descarga si esta compilación trae los datos de uso. */
+	const cargarCasilla = import.meta.env.PUBLIC_DATOS_USO
+		? () => import('#lib/datos-uso/TambienLoEnviado.svelte')
+		: undefined;
 
 	const cuantas = $derived(textos.cuantos(borradas?.length ?? 0, 'partida', 'partidas'));
 
@@ -44,6 +49,7 @@
 
 	const vaciar = () =>
 		hacer(async () => {
+			await tambien?.borrar();
 			vaciando = false;
 			const n = await (await almacen()).vaciarBorradas();
 			return `${textos.cuantos(n, 'partida borrada', 'partidas borradas')} para siempre.`;
@@ -80,6 +86,12 @@
 		{borradas?.length === 1 ? 'Se borrará' : 'Se borrarán'} para siempre {cuantas}
 		{borradas?.length === 1 ? 'que espera' : 'que esperan'} aquí. No se puede deshacer.
 	</p>
+	{#if cargarCasilla && borradas}
+		{@const partidas = borradas.map((b) => b.id)}
+		{#await cargarCasilla() then { default: TambienLoEnviado }}
+			<TambienLoEnviado bind:this={tambien} {partidas} />
+		{/await}
+	{/if}
 	{#snippet botones()}
 		<!-- svelte-ignore a11y_autofocus -->
 		<button autofocus class="boton boton--secundario" onclick={() => (vaciando = false)}>

@@ -29,6 +29,7 @@ const PANTALLAS = [
 	{ ruta: '/ajustes/datos', lista: 'h2#titulo-seccion' },
 	{ ruta: '/partidas', lista: '.pared' },
 	{ ruta: '/creditos', lista: 'h1' },
+	{ ruta: '/privacidad', lista: 'h1' },
 	{ ruta: '/dev/tema', lista: 'h1' },
 	{ ruta: '/bienvenida', lista: 'form, main input' },
 	{ ruta: '/dev/reto/R00.9', lista: '#titulo-reto' }

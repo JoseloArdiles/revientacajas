@@ -11,6 +11,14 @@
 	import { dondeSeguir } from '#lib/rutas.ts';
 
 	const vista = $derived(juego.vista);
+	/** Solo se descarga si esta compilación trae los datos de uso (`PUBLIC_DATOS_USO`). */
+	const cargarPregunta = import.meta.env.PUBLIC_DATOS_USO
+		? () => import('#lib/datos-uso/EnElPlano.svelte')
+		: undefined;
+	/** Con el prólogo terminado: antes no se sabe qué es una rueda, y no se podría decidir con conocimiento. */
+	const datosDeUso = $derived(
+		vista?.paradas[0]?.estado === 'terminada' ? juego.abierta?.datosDeUso : undefined
+	);
 	const seguir = $derived(vista && dondeSeguir(vista));
 	/** Donde se está: la caja a medias o la primera que se puede abrir. */
 	const aqui = $derived(
@@ -42,6 +50,11 @@
 				</p>
 			{/if}
 		</div>
+		{#if cargarPregunta && datosDeUso}
+			{#await cargarPregunta() then { default: EnElPlano }}
+				<EnElPlano datos={datosDeUso} />
+			{/await}
+		{/if}
 		<PlanoLinea1 {vista} {aqui} />
 	{/if}
 </main>

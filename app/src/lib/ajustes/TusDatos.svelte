@@ -22,6 +22,11 @@
 	let actual = $state.raw<EnLista>();
 	let borrando = $state(false);
 	let borradas: Borradas;
+	/** Solo se descarga si esta compilación trae los datos de uso (`PUBLIC_DATOS_USO`). */
+	const cargarUso = import.meta.env.PUBLIC_DATOS_USO
+		? () => import('#lib/datos-uso/EnAjustes.svelte')
+		: undefined;
+	const datosDeUso = $derived(juego.abierta?.datosDeUso);
 
 	const COMO_SE_GUARDA: Record<Permanencia, string> = {
 		permanente: 'Este navegador guarda tus partidas de forma permanente.',
@@ -88,6 +93,15 @@
 			<h3 id="t-copias">Copias automáticas</h3>
 			<Copias {id} />
 		</section>
+	{/if}
+
+	{#if cargarUso && datosDeUso}
+		{#await cargarUso() then { default: EnAjustes }}
+			<section aria-labelledby="t-uso">
+				<h3 id="t-uso">Datos de uso</h3>
+				<EnAjustes datos={datosDeUso} />
+			</section>
+		{/await}
 	{/if}
 
 	<section aria-labelledby="t-partidas">

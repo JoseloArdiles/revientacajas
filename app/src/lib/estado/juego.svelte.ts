@@ -72,6 +72,11 @@ class Juego {
 		const resultado = await this.abierta.jugar(accion);
 		// Lo cuenta el resumen de la caja en la que se ha ganado, y la siguiente empieza sin él.
 		if (accion.tipo === 'EmpezarCaja' || accion.tipo === 'EmpezarRonda') this.rangoNuevo = undefined;
+		// Empezar la primera caja de fuera de la estación sin haber contestado cuenta como «Ahora no» (4.11.8).
+		if (accion.tipo === 'EmpezarCaja' && accion.parada !== 0) {
+			const { datosDeUso } = this.abierta;
+			if (datosDeUso?.estado.preguntar) datosDeUso.ahoraNo(false);
+		}
 		for (const e of resultado.eventos) if (e.tipo === 'RangoNuevo') this.rangoNuevo = e.rango;
 		this.vista = resultado.vista;
 		return resultado;
