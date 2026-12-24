@@ -4,7 +4,7 @@
 //! Sale del guion ya resuelto, así que no puede decir otra cosa que la lámina. La calcula
 //! `cargo xtask contenido`; al juego le llega hecha.
 
-use crate::escena::{Casillero, Contenido, Escena, EstadoCasillero};
+use crate::escena::{Casillero, Contenido, Escena, EstadoCasillero, EstadoTaquilla, Id};
 use crate::guion::TipoPase;
 use crate::resolver::Resuelto;
 
@@ -44,6 +44,8 @@ pub fn tabla(
     }
     let mut casillas: Vec<String> = vec![NADA.to_string(); columnas.len()];
     let mut declarada = vec![false; columnas.len()];
+    // Las taquillas de las que cada variable tenía la llave la última vez que se la vio.
+    let mut suyas: Vec<Vec<Id>> = vec![Vec::new(); columnas.len()];
     let mut tabla = Vec::with_capacity(lineas.len());
     let mut pasos = resuelto.pasos.iter().peekable();
     for linea in lineas {
@@ -55,6 +57,7 @@ pub fn tabla(
                 match buscar(&paso.escena, columna)? {
                     Some(c) => {
                         declarada[n] = true;
+                        suyas[n] = c.contenido.taquillas().into_iter().cloned().collect();
                         casillas[n] = match pregunta {
                             Pregunta::Propiedad => estado(&paso.escena, c).to_string(),
                             Pregunta::Valor => valor(&paso.escena, c),
@@ -63,7 +66,16 @@ pub fn tabla(
                     // Acaba de cerrarse su bloque. Quien ya había entregado la llave se queda como
                     // estaba: no había nada que liberar.
                     None if declarada[n] => {
-                        casillas[n] = al_cerrar(pregunta, &casillas[n]).to_string();
+                        // Si su taquilla sigue ocupada, es que la llave salió con el valor devuelto.
+                        let sigue = |id: &Id| {
+                            let taquilla = paso.escena.taquilla(id);
+                            taquilla.is_some_and(|t| t.estado == EstadoTaquilla::Ocupada)
+                        };
+                        casillas[n] = if suyas[n].iter().any(sigue) {
+                            MOVIDO.to_string()
+                        } else {
+                            al_cerrar(pregunta, &casillas[n]).to_string()
+                        };
                     }
                     None => {}
                 }
@@ -132,7 +144,7 @@ fn al_cerrar(pregunta: Pregunta, antes: &str) -> &'static str {
 #[cfg(test)]
 mod pruebas {
     use super::*;
-    use crate::guion::{Guion, Op, Paso, ResultadoDeclarado, Valor};
+    use crate::guion::{Argumento, Guion, Op, Paso, ResultadoDeclarado, Valor};
     use crate::resolver::resolver;
 
     /// Un guion con sus pasos: la línea y lo que pasa en ella.
@@ -261,6 +273,52 @@ mod pruebas {
         assert_eq!(
             valores.unwrap(),
             ["\"oro\" | —", "movido | \"oro\"", "movido | —"]
+        );
+    }
+
+    /// `fn sellar(bulto: String) -> String { bulto }`: al terminar, `bulto` no libera nada, porque su llave
+    /// ha salido con el resultado.
+    #[test]
+    fn lo_que_se_devuelve_sale_con_su_llave() {
+        let resuelto = guion(vec![
+            (5, vec![entrar("main")]),
+            (6, vec![declarar("carga", oro())]),
+            (
+                1,
+                vec![Op::Entrar {
+                    funcion: "sellar".into(),
+                    argumentos: vec![Argumento {
+                        parametro: "bulto".into(),
+                        tipo: None,
+                        mutable: false,
+                        valor: Valor::Mover("carga".into()),
+                    }],
+                    firma: None,
+                }],
+            ),
+            (
+                2,
+                vec![Op::Volver {
+                    valor: Some(Valor::Mover("bulto".into())),
+                    a: Some("sellada".into()),
+                    tipo: None,
+                    mutable: false,
+                    hilos: Vec::new(),
+                    tubo: false,
+                }],
+            ),
+            (8, vec![Op::CerrarAmbito]),
+        ]);
+        let columnas = ["carga", "bulto", "sellada"];
+        let estados = en_tabla(&resuelto, Pregunta::Propiedad, &columnas, &[6, 1, 2, 8]);
+        assert_eq!(
+            estados.unwrap(),
+            [
+                "dueño | — | —",
+                "movido | dueño | —",
+                "movido | movido | dueño",
+                "movido | movido | liberado",
+            ]
         );
     }
 

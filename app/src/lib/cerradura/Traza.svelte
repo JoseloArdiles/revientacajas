@@ -15,6 +15,8 @@
 	);
 	const vacias = $derived(todas.flat().filter((valor) => !valor).length);
 	const total = $derived(cuerpo.lineas.length * cuerpo.columnas.length);
+	/** En la traza de propiedad no se escribe un valor: se elige un estado («dueño», «movido»...). */
+	const conEstados = $derived(cuerpo.estados.length > 0);
 	const buenas = $derived.by(() => {
 		const buena = resuelto?.explicacion.soluciones[0]?.respuesta;
 		return buena?.tipo === 'Casillas' ? buena.valores : undefined;
@@ -50,10 +52,9 @@
 	function tecla(e: KeyboardEvent, fila: number, columna: number) {
 		const campos = [...tabla.querySelectorAll<HTMLElement>('input, select')];
 		const aqui = fila * cuerpo.columnas.length + columna;
-		// En un desplegable, las flechas eligen.
-		const conFlechas = cuerpo.estados.length === 0;
 		const pasos = { ArrowDown: cuerpo.columnas.length, ArrowUp: -cuerpo.columnas.length };
-		const paso = conFlechas ? pasos[e.key as keyof typeof pasos] : undefined;
+		// En un desplegable, las flechas eligen.
+		const paso = conEstados ? undefined : pasos[e.key as keyof typeof pasos];
 		const siguiente = e.key === 'Enter' && !e.ctrlKey && !e.metaKey ? 1 : paso;
 		if (siguiente === undefined) return;
 		e.preventDefault();
@@ -63,8 +64,13 @@
 
 {#if !resuelto}
 	<p class="ayuda">
-		Escribe lo que vale cada variable <strong>después</strong> de cada línea. Si todavía no existe, pon un guion:
-		<code>-</code>
+		{#if conEstados}
+			Elige cómo está cada variable <strong>después</strong> de cada línea. Si todavía no existe, elige la raya:
+			<code>—</code>
+		{:else}
+			Escribe lo que vale cada variable <strong>después</strong> de cada línea. Si todavía no existe, pon un guion:
+			<code>-</code>
+		{/if}
 	</p>
 {/if}
 <div class="marco">
@@ -94,7 +100,7 @@
 								{/if}
 								<strong translate="no">{buenas[f]?.[c]}</strong>
 								{#if bien}<Icono nombre="exito" tam={18} /><span class="solo-lector"> (bien)</span>{/if}
-							{:else if cuerpo.estados.length > 0}
+							{:else if conEstados}
 								<select
 									class="campo"
 									aria-label={nombre}
@@ -158,6 +164,21 @@
 	}
 	input {
 		width: 6.5rem;
+	}
+	/* Tan ancho como lo elegido, y no como «pase de visita»: así caben dos o tres columnas en un móvil. Donde no
+	   existe `field-sizing`, la tabla se desplaza de lado. */
+	select {
+		field-sizing: content;
+		min-width: 6rem;
+	}
+	@media (max-width: 640px) {
+		th,
+		td {
+			padding-inline: var(--esp-1);
+		}
+		select {
+			padding-inline-start: var(--esp-2);
+		}
 	}
 	.bien :global(svg) {
 		color: var(--exito);

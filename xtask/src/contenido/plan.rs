@@ -539,6 +539,8 @@ fn validar_forma(plan: &PlanLeido, terminos: &[TerminoProhibido], problemas: &mu
         }
         let quien = match &b.bloque {
             BloquePlan::Dialogo { quien, .. } => Some(*quien),
+            // «Qué vigilará el Escribano» lo dice él.
+            BloquePlan::Escribano { .. } => personaje("escribano").ok(),
             _ => None,
         };
         avisar_del_usted(quien, texto, ruta, &donde, problemas);

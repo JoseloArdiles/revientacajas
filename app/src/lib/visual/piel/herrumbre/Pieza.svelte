@@ -26,6 +26,12 @@
 	const UNIDADES = { bytes: 'bytes', huecos: 'huecos', perchas: 'perchas' } as const;
 	/** El alto del renglón del nombre: debajo, si es un formulario, van sus campos. */
 	const RENGLON = 48;
+	/**
+	 * El valor va centrado en el casillero. Si no cabe al lado de un tipo largo, como `(i32, char) · mut`, sube
+	 * al renglón del nombre. Los anchos de letra son aproximados: medirlos obligaría a dibujar dos veces.
+	 */
+	const alturaDelValor = (tipo: string, valor: string, ancho: number) =>
+		12 + tipo.length * 6.8 + 8 + valor.length * 8.6 + 12 > ancho ? 21 : 30;
 	/** Dentro de cada byte, las 7 rayas que separan sus 8 compartimentos. */
 	const rayas = (ancho: number, alto: number) =>
 		[1, 2, 3, 4, 5, 6, 7].map((n) => `M${(ancho * n) / 8} 0v${alto}`).join('');
@@ -46,6 +52,7 @@
 {:else if p.clase === 'casillero'}
 	{@const movido = p.estado.estado === 'movido'}
 	{@const sinValor = p.estado.estado === 'sin_valor'}
+	{@const tipo = p.mutable ? `${p.tipo} · mut` : p.tipo}
 	<g class="casillero" class:movido class:sin-valor={sinValor} class:tapado={p.tapado}>
 		<rect
 			class="cuerpo"
@@ -55,13 +62,13 @@
 			fill={movido ? `url(#${prefijo}-rayado)` : undefined}
 		/>
 		<text class="nombre" x="12" y="21">{p.nombre}</text>
-		<text class="tipo" x="12" y="39">{p.tipo}{p.mutable ? ' · mut' : ''}</text>
+		<text class="tipo" x="12" y="39">{tipo}</text>
 		{#if p.molde && p.tipo === 'char' && p.valor}
 			<!-- Una ficha suelta: un solo carácter. -->
 			<rect class="ficha" x={w - 54} y="7" width="42" height="34" rx="5" />
 			<text class="valor" x={w - 33} y="30" text-anchor="middle">{p.valor}</text>
-		{:else if p.valor !== undefined}
-			<text class="valor" x={w - 12} y="30" text-anchor="end">{p.valor}</text>
+		{:else if p.valor != null}
+			<text class="valor" x={w - 12} y={alturaDelValor(tipo, p.valor, w)} text-anchor="end">{p.valor}</text>
 		{/if}
 		{#if p.compuesto}
 			<line class="separa" x1="0" x2={w} y1={RENGLON} y2={RENGLON} />
@@ -121,7 +128,7 @@
 		<text class="nombre-campo" x="8" y="18">{p.nombre}</text>
 		{#if p.movido}
 			<text class="entregado" x={w - 8} y="18" text-anchor="end">movido</text>
-		{:else if p.valor !== undefined}
+		{:else if p.valor != null}
 			<text class="letra" x={w - 8} y="18" text-anchor="end">{p.valor}</text>
 		{/if}
 	</g>
@@ -194,7 +201,7 @@
 		<text class="pie" x="6" y={h - 6}>
 			{#if vaciada}
 				vaciada
-			{:else if p.capacidad !== undefined}
+			{:else if p.capacidad != null}
 				{p.ocupado} de {p.capacidad} {UNIDADES[p.unidad]}
 			{:else}
 				{p.ocupado} {UNIDADES[p.unidad]} · capacidad: suficiente

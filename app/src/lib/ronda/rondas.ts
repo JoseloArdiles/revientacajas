@@ -87,16 +87,17 @@ export function deLaParada(nombre: string): string {
 }
 
 /**
- * La etiqueta de origen de la rueda que toca: solo en el golpe del día, que mezcla de todo. La rareza del
- * Escribano enseña algo que sorprende, y por eso se anuncia.
+ * La etiqueta de origen de la rueda que toca, donde se mezclan paradas: en el golpe del día y, desde el
+ * Archivo Municipal, en las ruedas de una caja que vienen de una parada anterior. La rareza del Escribano
+ * enseña algo que sorprende, y por eso se anuncia.
  */
 export function origenDeLaRueda(
 	asunto: Asunto | null | undefined,
 	cerradura: Extract<VistaCerradura, { tipo: 'Ruedas' }>,
 	indice: Indice | undefined
 ): string | undefined {
-	if (asunto?.tipo !== 'GolpeDelDia' || !cerradura.reto) return undefined;
-	if (indice?.rarezas?.includes(cerradura.reto.id)) return 'Rareza del Escribano';
+	if ((asunto && asunto.tipo !== 'GolpeDelDia') || !cerradura.reto) return undefined;
+	if (asunto && indice?.rarezas?.includes(cerradura.reto.id)) return 'Rareza del Escribano';
 	const nombre = indice?.distritos.find((d) => d.parada === cerradura.viene_de)?.nombre;
 	return nombre && deLaParada(nombre);
 }
