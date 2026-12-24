@@ -187,6 +187,34 @@
 		<path class="renglon" d="M45 76H75" />
 		<path d="M25 19H50L25 58ZM58 19H64L25 80V70Z" fill="#fff" fill-opacity=".13" />
 		<path class="canto" d="M15 9H28L15 22ZM92 9H105V22ZM15 85 28 98H15ZM105 85V98H92Z" fill="url(#{id}-laton)" />
+	{:else if cual === 'trofeo_ficha_de_la_jefatura'}
+		<!-- Tu ficha, asomando de su cajón: las dos fotos con pañuelo, todos los renglones escritos y el lacre sin romper. -->
+		<g transform="rotate(-3 60 60)">
+			<path class="canto" d="M21 13H57L61 6H93L97 13H99A3 3 0 0 1 102 16V92H18V16A3 3 0 0 1 21 13Z" fill="var(--marfil-esfera)" />
+			<path d="M64.500 8.500H89.500V13H64.500Z" fill="var(--granate)" />
+			<path d="M23.500 19H57.500V55H23.500ZM62.500 19H96.500V55H62.500Z" fill="var(--cardenillo)" />
+			<path d="M23.500 25H57.500M23.500 32H57.500M23.500 39H57.500M23.500 46H57.500M62.500 25H96.500M62.500 32H96.500M62.500 39H96.500M62.500 46H96.500" stroke="#fff" stroke-opacity=".3" />
+			<path
+				class="tinta"
+				d="M26 55C27 45 33 43.500 40.500 43.500S54 45 55 55ZM40.500 24A8 9 0 1 1 40.500 42 8 9 0 0 1 40.500 24ZM65.500 55C66 47 72 44 79 43.500 88 44 94 46 94.500 55ZM74 43 73.500 39.500 70.500 39 70.500 36 68.500 34.500 71 31.500C71 21 88 21 88 32.500 88 38 86 40 85.500 43Z"
+			/>
+			<path d="M33 43C38 47.500 43 47.500 48 43L49.500 47.500C43.500 52 37.500 52 31.500 47.500ZM72 43C77 46 82 45.500 86.500 41.500L88.500 45.500 95 44 92 49 86 47.500C81 50.500 76 50 71 47Z" fill="var(--placa)" />
+			<path class="renglon" d="M24 61.500H31M35 61.500H66M24 68H31M35 68H60M24 74.500H31M35 74.500H64" />
+			<path d="M21 13H57L61 6H93L97 13H99A3 3 0 0 1 102 16V92H18V16A3 3 0 0 1 21 13Z" fill="url(#{id}-luz)" />
+			<path d="M84 58C89 56 95 59 96.500 64S98 74 94 78 84 82.500 79 80 72 73 73 67 78 59 84 58Z" fill="var(--lacre-sombra)" />
+			<path d="M84 56.500C89 54.500 95 57.500 96.500 62.500S98 72.500 94 76.500 84 81 79 78.500 72 71.500 73 65.500 78 57.500 84 56.500Z" fill="var(--lacre)" />
+			<circle cx="85" cy="68" r="7.500" fill="none" stroke="var(--lacre-sombra)" stroke-width="1.8" />
+			<path d="M81.500 68 84.500 71 89 65" fill="none" stroke="var(--lacre-sombra)" stroke-width="2.4" />
+			<path d="M76.500 64Q78.500 59.500 83.500 59" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.8" stroke-linecap="round" />
+		</g>
+		<path class="canto" d="M9 83H111V89H9Z" fill="var(--hierro-luz)" />
+		<path class="canto" d="M11 87H109V115H11Z" fill="var(--hierro-claro)" />
+		<path d="M11 87H109V115H11Z" fill="url(#{id}-luz)" />
+		<path class="canto" d="M41 90H79V106H41Z" fill="url(#{id}-laton)" />
+		<path d="M44 92.500H76V103.500H44Z" fill="var(--marfil-esfera)" />
+		<text x="60" y="103">Tú</text>
+		<path class="canto" d="M46 108.500H74V112H46Z" fill="url(#{id}-laton)" />
+		<path class="canto" d="M20 95A3 3 0 1 1 20 101 3 3 0 0 1 20 95ZM100 95A3 3 0 1 1 100 101 3 3 0 0 1 100 95Z" fill="var(--hierro-luz)" />
 	{:else}
 		<path class="canto" d="M34 100H86L92 115H28Z" fill="var(--baquelita)" />
 		<path class="canto" d="M55 74H65V90L74 100H46L55 90Z" fill="url(#{id}-laton)" />

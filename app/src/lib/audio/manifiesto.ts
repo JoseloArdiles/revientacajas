@@ -231,6 +231,23 @@ export const MANIFIESTO: Manifiesto = {
 				pista: { webm: '/audio/p06_musica.94d46b50.webm', m4a: '/audio/p06_musica.78ff4bc1.m4a' },
 				subtitulo: 'música: cuarteto de cuerda en pizzicato'
 			}
+		},
+		p07: {
+			ambiente: {
+				archivos: {
+					webm: '/audio/p07_ambiente.00904489.webm',
+					m4a: '/audio/p07_ambiente.5839b60b.m4a'
+				},
+				inicio: 0.1,
+				duracion: 34,
+				subtitulo: 'máquinas de escribir; un teléfono y una radio, a lo lejos'
+			},
+			musica: {
+				ritmo: { ppm: 96, pulsos: 5, compases: 20 },
+				inicio: 0.1,
+				pista: { webm: '/audio/p07_musica.951d3360.webm', m4a: '/audio/p07_musica.26782e56.m4a' },
+				subtitulo: 'música: contrabajo y caja con escobilla'
+			}
 		}
 	}
 };

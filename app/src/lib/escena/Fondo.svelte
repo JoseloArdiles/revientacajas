@@ -1,5 +1,5 @@
 <script lang="ts">
-	// El sitio donde pasa una escena (F00 a F06), dibujado como un decorado: el cielo, lo de lejos, lo de en medio y
+	// El sitio donde pasa una escena (F00 a F07), dibujado como un decorado: el cielo, lo de lejos, lo de en medio y
 	// lo de delante. De noche lo encienden las farolas; de día entra la luz por los cristales. Los que aún no tienen
 	// el suyo enseñan la ciudad.
 	//
@@ -32,6 +32,11 @@
 				.map((i) => `M${x(i, y)} ${y}H${x(i + 1, y)}L${x(i + 1, hasta)} ${hasta}H${x(i, hasta)}Z`);
 		})
 		.join('');
+	/** Lo que deja pasar una persiana, de `x` a `x + ancho`: tiras de luz que se tuercen `cae` hacia un lado al bajar. */
+	const tiras = (x: number, y: number, ancho: number, cuantas: number, paso: number, cae: number) =>
+		serie(cuantas)
+			.map((i) => `M${x + i * cae} ${y + i * paso}h${ancho}l${cae * 0.55} ${paso * 0.55}h${-ancho}Z`)
+			.join('');
 </script>
 
 {#snippet farola(x: number, y: number, r: number)}
@@ -171,6 +176,72 @@
 	<circle class="oro" cy="34" r="4.500" />
 {/snippet}
 
+<!-- Una ventana de la Jefatura con su persiana de láminas: 190 de ancho, desde (0, 0), y la barra de abajo en `baja`. -->
+{#snippet persiana(baja: number, tuerce: number)}
+	<path class="cristal" d="M0 0H190V276H0Z" />
+	<path class="tirante grueso" d="M95 0V276M0 138H190" />
+	<path class="lamas" d={serie(Math.floor(baja / 13)).map((i) => `M4 ${18 + i * 13}L186 ${(18 + i * 13 + (tuerce * i * 13) / baja).toFixed(1)}`).join('')} />
+	<path class="tirante fino" d="M34 8V{baja + 12}M156 8V{baja + 12 + tuerce}M176 8V196" />
+	<path class="acero claro" d="M0 {baja + 10}L190 {baja + 10 + tuerce}V{baja + 18 + tuerce}L0 {baja + 18}ZM0 0H190V13H0Z" />
+	<path class="oro" d="M172 194H180L182 208H170Z" />
+	<path class="contorno" d="M0 0H190V276H0Z" />
+	<path class="acero claro" d="M-14 276H204V287H-14Z" />
+{/snippet}
+
+<!-- Una máquina de escribir, de frente y con su hoja puesta, apoyada en y = 0. -->
+{#snippet maquina()}
+	<path class="rotulo" d="M-26-86H26V-44H-26Z" />
+	<path class="titular" d="M-19-78H19M-19-70H19M-19-62H5" />
+	<path class="baquelita" d="M-50-50H50V-38H-50Z" />
+	<path class="acero claro" d="M-58-49H-49V-39H-58ZM49-49H58V-39H49Z" />
+	<path class="filete grueso" d="M-57-51-70-60" />
+	<path class="baquelita" d="M-42-40H42C49-40 51-34 52-26L56 0H-56L-52-26C-51-34-49-40-42-40Z" />
+	<path class="hueco" d="M-26-40H26C22-30 12-26 0-26S-22-30-26-40Z" />
+	<path class="filete" d="M-14-28C-9-26-5-25 0-25S9-26 14-28M-40-36H-32M32-36H40" />
+	<path class="teclas" d="M-38-17.500H40M-43.500-9.500H46" />
+	<path class="lustre" d="M-46-30C-45-34-43-36-40-36" />
+{/snippet}
+
+<!-- Un flexo, de pie en y = 0, que alumbra hacia la derecha. -->
+{#snippet flexo()}
+	{@render farola(44, -70, 120)}
+	<path class="luz" d="M24-74 58-94 128 0H-14Z" />
+	<path class="acero claro" d="M-20 0C-20-8-10-10 0-10S20-8 20 0Z" />
+	<path class="brazo" d="M0-8-24-56 20-98" />
+	<circle class="oro" cx="-24" cy="-56" r="6" />
+	<path class="bombilla" d="M26-73 56-91 60-76 40-64Z" />
+	<path class="esmaltada" d="M8-100C14-112 30-116 38-108L62-93 22-69 13-91C6-92 5-96 8-100Z" />
+	<path class="brillo rojizo" d="M17-98C21-104 27-106 32-104" />
+{/snippet}
+
+<!-- Un teléfono de baquelita, apoyado en y = 0. -->
+{#snippet telefono()}
+	<path class="baquelita" d="M-26 0-18-26C-16-32-12-34-6-34H6C12-34 16-32 18-26L26 0Z" />
+	<circle class="esfera" cy="-14" r="10" />
+	<circle class="agujeros" cy="-14" r="6.500" />
+	<path class="baquelita" d="M-34-38C-34-46-24-50 0-50S34-46 34-38L32-31H18L15-39H-15L-18-31H-32Z" />
+	<path class="lustre" d="M-28-41C-24-45-14-46-4-46" />
+{/snippet}
+
+<!-- Una ficha policial con sus dos fotos, de frente y de perfil: 74 por 50. La de nadie todavía está en blanco. -->
+{#snippet policial(tocado: 'sombrero' | 'gorra' | 'moño' | undefined)}
+	<path class="rotulo" d="M0 0H74V50H0Z" />
+	<path class="puerta" d="M4 4H35V38H4ZM39 4H70V38H39Z" />
+	{#if tocado}
+		<path class="cerca" d="M7 38C7 29 13 27 19.500 27S32 29 32 38ZM13 19A6.500 7.500 0 0 1 26 19 6.500 7.500 0 0 1 13 19ZM43 38C43 30 48 28 54 27S67 29 67 38ZM61 27H51L49 23.500 46.500 21.500 49 18.500C49 9 62 9 62 19Z" />
+		{#if tocado === 'sombrero'}
+			<path class="cerca" d="M7 16.500Q19.500 20 32 16.500L31 14H26C25 7 14 7 13 14H8ZM41 18.500 67 14 66 11.500 61 12C59 5.500 48 7 48.500 14L42 15.500Z" />
+		{:else if tocado === 'gorra'}
+			<path class="cerca" d="M10 17C10 8 29 8 29 17ZM42 18 49 16.500C49 9 64 8 64 17Z" />
+		{:else}
+			<path class="cerca" d="M15.500 9A4 4 0 1 1 23.500 9 4 4 0 0 1 15.500 9ZM60 13A4 4 0 1 1 68 13 4 4 0 0 1 60 13Z" />
+		{/if}
+	{:else}
+		<path class="puntos" d="M13 34V30M13 21A6.500 7.500 0 0 1 26 21M19.500 28.500A6.500 7.500 0 0 0 26 21M48 34V30M49 20C49 11 62 11 62 20" />
+	{/if}
+	<path class="titular" d="M4 44.500H48M56 44.500H70" />
+{/snippet}
+
 <svg
 	viewBox="0 0 1200 520"
 	preserveAspectRatio={franja ? 'xMidYMid slice' : 'xMidYMax slice'}
@@ -183,7 +254,7 @@
 			<stop class="cielo-bajo" offset="1" />
 		</linearGradient>
 		<radialGradient id="{id}-halo">
-			<stop class={['halo', { escaparate: [3, 4, 5, 6].includes(Number(parada)) }]} offset="0" />
+			<stop class={['halo', { escaparate: [3, 4, 5, 6, 7].includes(Number(parada)) }]} offset="0" />
 			<stop class="halo-fin" offset="1" />
 		</radialGradient>
 		{#if parada === 4}
@@ -727,6 +798,102 @@
 		<path class="tirante grueso" d="M927 378 935 350" />
 		<path class="luz" d="M424 384H508L540 424H390ZM822 384H906L940 424H796Z" />
 		{#each [466, 866] as x (x)}<g transform="translate({x} 400) scale(1.1)">{@render lampara()}</g>{/each}
+	{:else if parada === 7}
+		<!-- La sala de fichas: los archivadores, la pared de tallar, el tablón y las dos mesas, con la noche entre las lamas. -->
+		{@render tejados()}
+		<path class="luces" d="M296 262h7v10h-7zM318 270h7v10h-7zM404 296h7v10h-7zM1050 288h7v10h-7zM1120 258h7v10h-7zM1134 258h7v10h-7z" />
+		<path class="calle" d="M258 46H448V322H258ZM990 46H1180V322H990Z" />
+		{#each [330, 1110] as x (x)}{@render farola(x, 170, 170)}{/each}
+		<path class="pared" fill-rule="evenodd" d="M0 0H1200V440H0ZM258 46V322H448V46ZM990 46V322H1180V46Z" />
+		<path class="friso" d="M0 334H1200V440H0Z" />
+		<path class="acero claro" d="M0 328H1200V335H0ZM0 0H1200V9H0Z" />
+		<path class="acero oscuro" d="M0 432H1200V440H0Z" />
+		<g transform="translate(258 46)">{@render persiana(238, 0)}</g>
+		<g transform="translate(990 46)">{@render persiana(196, 26)}</g>
+		<path class="linoleo" d="M0 440H1200V520H0Z" />
+		<path class="tiras" d="{tiras(300, 446, 190, 5, 14, 26)}{tiras(846, 446, 190, 5, 14, 26)}{tiras(724, 24, 206, 9, 14, 7)}" />
+		<!-- La pared de tallar: una raya cada diez centímetros. -->
+		<path class="medida" d="M512 30H688V440H512Z" />
+		<path class="titular" d={serie(19).map((i) => `M${i % 5 ? 556 : 548} ${51 + i * 20}H${i % 5 ? 644 : 652}`).join('')} />
+		<path class="tirante fino" d="M548 51H652M548 151H652M548 251H652M548 351H652" />
+		{#each serie(19) as i (i)}
+			{#each [529, 671] as x (x)}
+				<text class="tinta chico" {x} y={55 + i * 20}>{(2 - i / 10).toFixed(2).replace('.', ',')}</text>
+			{/each}
+		{/each}
+		<path class="acero claro" d="M506 24H694V32H506ZM506 30H512V440H506ZM688 30H694V440H688Z" />
+		<!-- El rótulo y el tablón. -->
+		<path class="cerca" d="M716 170H962V208H716Z" />
+		<path class="filete" d="M722 175H956V203H722Z" />
+		<text x="839" y="199">Sala de fichas</text>
+		<path class="acero claro" d="M716 214H962V338H716Z" />
+		<path class="corcho" d="M722 220H956V332H722Z" />
+		<g transform="translate(728 225) rotate(-1.500 37 25)">{@render policial('sombrero')}</g>
+		<g transform="translate(803 224) rotate(1 37 25)">{@render policial('moño')}</g>
+		<g transform="translate(877 226) rotate(-1 37 25)">{@render policial('gorra')}</g>
+		<g transform="translate(802 279) rotate(1.500 37 25)">{@render policial('gorra')}</g>
+		<g transform="translate(878 278) rotate(-1 37 25)">{@render policial(undefined)}</g>
+		<path class="toldo" d={[[765, 226], [840, 226], [914, 228], [839, 281], [915, 280]].map(([x, y]) => `M${x} ${y! - 3.5}a3.500 3.500 0 1 0 .1 0Z`).join('')} />
+		<!-- Los archivadores, con un cajón fuera; encima, la gorra de plato y la caja de los objetos perdidos. -->
+		<path class="acero oscuro" d="M0 212H242V440H0Z" />
+		{#each serie(16) as i (i)}
+			{@const x = 2 + (i % 4) * 60}
+			{@const y = 218 + Math.floor(i / 4) * 55}
+			{@const fuera = i === 6}
+			{#if fuera}
+				<path class="hueco" d="M{x} {y}H{x + 58}V{y + 51}H{x}Z" />
+				<path class="rotulo" d="M{x + 6} {y + 2}H{x + 24}V{y - 3}H{x + 40}V{y + 2}H{x + 52}V{y + 30}H{x + 6}Z" />
+				<path class="titular" d="M{x + 12} {y + 10}H{x + 46}" />
+			{/if}
+			<g transform={fuera ? `translate(${x - 4} ${y + 16}) scale(1.14 1)` : `translate(${x} ${y})`}>
+				<rect class={['acero', { claro: fuera }]} width="58" height="51" rx="2" />
+				<rect class="rotulo" x="11" y="8" width="36" height="16" rx="1" />
+				<text class="tinta chico" x="29" y="20">{['A', 'B', 'C', 'CH', 'D', 'E-F', 'G', 'H-I', 'J-K', 'L', 'LL', 'M', 'N-Ñ', 'O-R', 'S-T', 'U-Z'][i]}</text>
+				<path class="oro" d="M17 32H41V37H17Z" />
+			</g>
+		{/each}
+		<path class="acero claro" d="M-4 206H246V214H-4Z" />
+		<path class="gorra" d="M28 182C22 172 34 160 66 160S110 172 104 182L98 194H34Z" />
+		<path class="baquelita" d="M34 188H98V197H34ZM36 196H96C96 206 84 206 66 206S36 206 36 196Z" />
+		<path class="oro" d="M66 168 73 172V180L66 187 59 180V172Z" />
+		<path class="corcho" d="M134 170H226V206H134Z" />
+		<path class="brazo" d="M206 172 218 148C222 140 232 144 228 152" />
+		<path class="rotulo" d="M146 178H214V198H146Z" />
+		<text class="tinta chico" x="180" y="192">Perdidos</text>
+		<!-- La cámara de las fichas, en su trípode, con el plato del fogonazo. -->
+		<path class="brazo" d="M752 386 728 474M756 386 788 474M754 386 757 470M776 346V318" />
+		<path class="acero claro" d="M754 306H800L794 320H760Z" />
+		<path class="baquelita" d="M746 342H792V384H746ZM726 346H748V380H726ZM716 352H728V374H716Z" />
+		<path class="lustre" d="M731 348V378M737 348V378M743 348V378M752 348H786" />
+		<path class="oro" d="M710 351H717V375H710Z" />
+		<!-- Las dos mesas, de chapa. -->
+		{#each [[238, 270], [828, 380]] as const as [x, ancho] (x)}
+			<path class="acero oscuro" d="M{x + 10} 366H{x + ancho - 10}V452H{x + 10}Z" />
+			<path class="acero" d="M{x + 8} 366H{x + 82}V466H{x + 8}ZM{x + ancho - 82} 366H{x + ancho - 8}V466H{x + ancho - 82}Z" />
+			{#each [x + 8, x + ancho - 82] as c (c)}
+				<path class="tirante fino" d="M{c + 6} 374h62v24h-62zM{c + 6} 403h62v24h-62zM{c + 6} 432h62v26h-62z" />
+				<path class="oro" d="M{c + 27} 383h20v5h-20zM{c + 27} 412h20v5h-20zM{c + 27} 442h20v5h-20z" />
+			{/each}
+			<path class="acero claro" d="M{x} 354H{x + ancho}V367H{x}Z" />
+		{/each}
+		<g transform="translate(284 354)">{@render telefono()}</g>
+		<g transform="translate(484 354) scale(-1 1)">{@render flexo()}</g>
+		<g transform="translate(394 354)">{@render maquina()}</g>
+		<g transform="translate(1000 354)">{@render maquina()}</g>
+		<!-- El café y la radio, encendida. -->
+		<path class="lustre" d="M885 329C880 323 890 319 885 312M895 329C890 323 900 319 895 312" />
+		<path class="esfera" d="M874 334H904C904 348 900 354 894 354H884C878 354 874 348 874 334Z" />
+		<path class="tirante fino" d="M903 338C912 336 912 348 901 348" />
+		<path class="brazo" d="M1184 298V206" />
+		<path class="baquelita" d="M1122 354V306C1122 298 1126 294 1134 294H1186C1194 294 1198 298 1198 306V354Z" />
+		<path class="lustre" d="M1126 312V306C1126 300 1129 298 1134 298H1166" />
+		<path class="acero claro" d="M1130 306H1162V346H1130Z" />
+		<path class="tirante" d="M1130 314H1162M1130 322H1162M1130 330H1162M1130 338H1162" />
+		<path class="ventana" d="M1168 306H1192V322H1168Z" />
+		<path class="tirante fino" d="M1174 312V318M1180 308V320M1186 312V318" />
+		<path class="oro" d="M1174 330A5.500 5.500 0 1 1 1174 341 5.500 5.500 0 0 1 1174 330ZM1188 330A5.500 5.500 0 1 1 1188 341 5.500 5.500 0 0 1 1188 330Z" />
+		{@render farola(1180, 314, 44)}
+		<g transform="translate(1094 354) scale(-1 1)">{@render flexo()}</g>
 	{:else}
 		<!-- La ciudad, con la cúpula del Banco Central al fondo. -->
 		{@render tejados()}
@@ -1078,6 +1245,82 @@
 	}
 	.punteada {
 		stroke-dasharray: 5 5;
+	}
+	/* La Jefatura: chapa pintada, baquelita y flexos rojos. Más azul que las demás, para no confundirla con el Archivo. */
+	.pared {
+		fill: light-dark(#a9bac1, #1d3d49);
+	}
+	.friso {
+		fill: light-dark(#8199a3, #142d37);
+	}
+	.linoleo {
+		fill: light-dark(#6a818b, #0f242d);
+	}
+	/* La pared de tallar, más apagada que un papel: de noche, tan clara, se comería a quien se ponga delante. */
+	.medida {
+		fill: light-dark(#eee9d9, #8f8d72);
+	}
+	.acero {
+		fill: light-dark(#8ba1aa, #2f505d);
+	}
+	.acero.claro {
+		fill: light-dark(#cbd7da, #517684);
+	}
+	.acero.oscuro {
+		fill: light-dark(#566d77, #12272f);
+	}
+	.contorno {
+		fill: none;
+		stroke: light-dark(#cbd7da, #517684);
+		stroke-width: 8;
+	}
+	.lamas {
+		fill: none;
+		stroke: light-dark(#f4f1e4, #33555f);
+		stroke-width: 8.5;
+	}
+	/* Lo que pasa entre las lamas: de día, el sol; de noche, la farola de la calle. */
+	.tiras {
+		fill: light-dark(rgb(255 255 255 / 0.36), rgb(246 198 107 / 0.13));
+	}
+	.calle {
+		fill: light-dark(transparent, rgb(246 198 107 / 0.38));
+	}
+	.baquelita {
+		fill: light-dark(#2f4147, #0a161b);
+	}
+	.gorra {
+		fill: light-dark(#33505f, #26495a);
+	}
+	.lustre {
+		fill: none;
+		stroke: light-dark(#7d959d, #4f7380);
+		stroke-width: 2.5;
+		stroke-linecap: round;
+	}
+	.brazo {
+		fill: none;
+		stroke: light-dark(#40565f, #7b9ba6);
+		stroke-width: 5;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.esmaltada {
+		fill: light-dark(#a6414b, #b8404f);
+	}
+	.rojizo {
+		stroke: light-dark(#e2a5a4, #f3b9b4);
+	}
+	.agujeros,
+	.puntos {
+		fill: none;
+		stroke: light-dark(#40605a, #0c211d);
+		stroke-width: 2.6;
+		stroke-linecap: round;
+		stroke-dasharray: 0 4.080;
+	}
+	.puntos {
+		stroke-width: 1.6;
 	}
 	/* De noche, la luz de los escaparates en la acera; a mediodía, la sombra corta de toldos, rótulos y cornisas. */
 	.luz {

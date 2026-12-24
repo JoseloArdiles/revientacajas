@@ -1,8 +1,8 @@
 // Lo que suena de fondo en cada sitio (tabla 5.13.2 del plan): un bucle de lluvia sin nada que se reconozca, para que
 // no se note que se repite. Nada de silbatos ni de perros aquí: al tercer bucle ya cansan. En el Mercado hay pasos y una
 // báscula; en la Calle de los Oficios, una lima y una máquina de coser; en las Cocheras, un tranvía que toma la curva y
-// su campana; en el Puerto, un cabo que se tensa, una grúa y una sirena de niebla, y en el Archivo, alguien que pasa
-// páginas, un cajón y un sello, pero tan flojos que hay que buscarlos.
+// su campana; en el Puerto, un cabo que se tensa, una grúa y una sirena de niebla; en el Archivo, alguien que pasa
+// páginas, un cajón y un sello, y en la Jefatura, un teléfono y una radio, pero tan flojos que hay que buscarlos.
 //
 // La lluvia no es ruido: son miles de golpes pequeños. Lo que la distingue del siseo de una radio es que se oyen
 // sueltas las gotas de cerca, cada una en su sitio y con la nota de lo que moja: chapa, cristal, un charco.
@@ -23,6 +23,7 @@ import {
 	resonar,
 	RITMO,
 	ruido,
+	saturar,
 	Sitio,
 	tirones,
 	vacio
@@ -273,6 +274,80 @@ function sello(azar, donde, cuando, volumen, lado) {
 	donde.poner(golpear(azar, [[150, 1, 0.05], [290, 0.5, 0.035]], { blando: 4, varia: 0.05 }), cuando, volumen * 0.5, lado);
 	const mesa = golpear(azar, [[97, 1, 0.15], [182, 0.8, 0.1], [341, 0.45, 0.06], [720, 0.18, 0.025]], { blando: 1.6, roce: 0.12, tono: 1500, varia: 0.03 });
 	donde.poner(mesa, cuando + azar.entre(0.42, 0.5), volumen, lado);
+}
+
+/**
+ * Alguien que escribe a máquina hasta que dan las `hasta`: palabras, un respiro entre una y otra y, al llegar al margen, el
+ * carro que vuelve por su cremallera. No suena la campanilla: en la caja quiere decir «no compila», y aquí nadie ha fallado.
+ */
+function escribir(azar, donde, cuando, hasta, { nota, cada, volumen, lado }) {
+	const golpe = (blando, partes) => golpear(azar, partes.map(([p, v, c]) => [nota * p, v, c]), { blando, roce: 0.16, tono: 2100, varia: 0.05 });
+	// La palanca, el tipo que da en el rodillo, que es de goma, y la tecla cuando vuelve a su sitio.
+	const teclas = varias(10, () => {
+		const suena = new Lienzo(0.2);
+		suena.poner(golpe(0.5, [[1, 0.7, 0.035], [1.83, 0.7, 0.026], [3.4, 0.8, 0.017], [6.1, 0.55, 0.01], [9.3, 0.25, 0.006]]));
+		return suena.poner(golpe(1.6, [[0.8, 1, 0.03], [2.1, 0.35, 0.014]]), azar.entre(0.055, 0.08), 0.22).datos;
+	});
+	const barra = varias(4, () => golpe(1.8, [[0.6, 1, 0.07], [1.15, 0.6, 0.045], [2.3, 0.2, 0.02]]));
+	const poner = (sonido, t, cuanto) => donde.poner(sonido, t, volumen * cuanto, lado);
+	for (let t = cuando, renglon = 0; t < hasta; ) {
+		for (let letras = Math.round(azar.entre(3, 9)); letras > 0; letras--, renglon++) {
+			poner(teclas[Math.floor(azar.entre(0, 10))], t, azar.entre(0.55, 1));
+			t += azar.cerca(cada, 0.3);
+		}
+		poner(barra[Math.floor(azar.entre(0, 4))], t, azar.entre(0.5, 0.7));
+		t += cada * azar.entre(1.1, 2.4);
+		if (renglon < 34) continue;
+		const cremallera = resonar(tirones(azar, 0.5, (x) => 52 + 70 * x, 0.12), [[nota * 1.6, 1, 0.014], [nota * 3.2, 0.7, 0.009], [nota * 5.3, 0.3, 0.005]]);
+		poner(conForma(cremallera, porPuntos([[0, 0], [0.12, 0.8], [0.44, 1], [0.5, 0]])), t, 0.2);
+		poner(golpe(1.5, [[0.42, 1, 0.13], [0.9, 0.8, 0.09], [1.7, 0.45, 0.05], [3.6, 0.15, 0.02]]), t + 0.5, 0.85);
+		t += azar.entre(1.2, 1.7);
+		renglon = 0;
+	}
+}
+
+/** Un teléfono de baquelita en otro despacho: el macillo va y viene entre sus dos campanas, y al segundo timbrazo descuelgan. */
+function telefono(azar, donde, cuando) {
+	const campanas = [1015, 1262].map((nota) =>
+		varias(3, () => golpear(azar, latiendo([[nota, 1, 0.75], [nota * 2.74, 0.3, 0.3], [nota * 0.51, 0.25, 0.2]], 0.003), { blando: 0.6, varia: 0.004 })));
+	const caja = varias(3, () => golpear(azar, [[340, 1, 0.03], [690, 0.5, 0.016]], { blando: 1.2, varia: 0.05 }));
+	for (const [desde, dura] of [[0, 1.25], [3, 0.7]]) {
+		for (let t = 0, i = 0; t < dura; t += azar.cerca(0.043, 0.03), i++) {
+			const llega = Math.min(1, 0.5 + t / 0.2);
+			donde.poner(campanas[i % 2][i % 3], cuando + desde + t, 0.3 * llega);
+			donde.poner(caja[i % 3], cuando + desde + t, 0.2);
+		}
+	}
+	donde.poner(golpear(azar, [[210, 1, 0.07], [455, 0.7, 0.04], [980, 0.3, 0.015]], { blando: 1.2 }), cuando + 3.95, 1.1);
+}
+
+/** Lo que resuena en la boca con cada vocal: a, e, i, o, u. */
+const VOCALES = [[720, 1180], [480, 1850], [310, 2150], [510, 900], [340, 760]];
+
+/**
+ * La radio de la policía: el chasquido al abrir, una voz que da un aviso y el chasquido al cerrar. Solo se sabe que alguien
+ * habla, no lo que dice: una frase que se entendiera la estaría leyendo también quien lee código.
+ */
+function aviso(azar, donde, cuando, silabas) {
+	const chasquido = (t, volumen) =>
+		donde.poner(conForma(entreFrecuencias(ruido(azar, 0.16), 700, 2300), porPuntos([[0, 0], [0.004, 1], [0.1, 0.6], [0.16, 0]])), t, volumen);
+	chasquido(cuando, 0.32);
+	let t = cuando + 0.24;
+	const voz = azar.entre(104, 122);
+	for (let i = 0; i < silabas; i++) {
+		const dura = azar.entre(0.12, 0.19) * (i === silabas - 1 ? 1.5 : 1);
+		// La frase va cayendo, y cada tres o cuatro sílabas una sube.
+		const nota = voz * (1.12 - (0.22 * i) / silabas) * (i % 4 === 1 ? 1.12 : 1);
+		const [grave, aguda] = VOCALES[Math.floor(azar.entre(0, 5))];
+		const cuerdas = resonar(tirones(azar, dura, () => nota, 0.012), [[grave, 1, 0.022], [aguda, 0.75, 0.016], [2600, 0.2, 0.01]]);
+		donde.poner(conForma(cuerdas, porPuntos([[0, 0], [0.025, 1], [dura * 0.6, 0.8], [dura, 0]])), t, 0.5);
+		if (azar.uno() < 0.45) donde.poner(conForma(entreFrecuencias(ruido(azar, 0.05), 1200, 2600), porPuntos([[0, 0], [0.02, 1], [0.05, 0]])), t - 0.03, 0.22);
+		t += dura + azar.entre(0.015, 0.05) + (azar.uno() < 0.14 ? 0.16 : 0);
+	}
+	// Mientras el canal está abierto, se oye el aire.
+	const abierto = t + 0.12 - cuando;
+	donde.poner(conForma(entreFrecuencias(ruido(azar, abierto), 700, 2200), porPuntos([[0, 0], [0.05, 1], [abierto - 0.05, 1], [abierto, 0]])), cuando, 0.045);
+	chasquido(t + 0.1, 0.26);
 }
 
 /** Le pone el eco del sitio a todo lo que hay puesto. */
@@ -605,6 +680,51 @@ export const LUGARES = {
 			// El aire de una sala grande y, detrás de los ventanales, la ciudad.
 			s.sumar(cortina(azar, T, 180, 1500, 0.3), 0.034);
 			s.sumar(cortina(azar, T, 70, 230, 0.4), 0.07);
+			return s.canales;
+		}
+	},
+	/**
+	 * La Jefatura, en el turno de noche: tres que escriben a máquina, dos en la sala y otro al otro lado del tabique, y cada uno
+	 * a su paso. De lejos ya no son golpes, sino un repiqueteo, casi una lluvia. En otro despacho suena un teléfono y lo cogen,
+	 * y la radio da un aviso y, al rato, alguien contesta.
+	 */
+	p07: {
+		nombre: 'p07_ambiente',
+		subtitulo: 'máquinas de escribir; un teléfono y una radio, a lo lejos',
+		opus: '40k',
+		aac: '64k',
+		hacer(azar) {
+			const T = 34;
+			const s = new Sitio(T);
+			// Los de la sala, a unas mesas de aquí: el papel, las carpetas y las persianas se comen lo que chasquea.
+			const sala = new Sitio(T);
+			escribir(azar, sala, 0.4, 11.6, { nota: 262, cada: 0.165, volumen: 0.2, lado: 0.26 });
+			escribir(azar, sala, 15.2, 31.4, { nota: 262, cada: 0.165, volumen: 0.2, lado: 0.26 });
+			escribir(azar, sala, 5.2, 19.8, { nota: 318, cada: 0.205, volumen: 0.17, lado: 0.76 });
+			escribir(azar, sala, 24.1, 35.6, { nota: 318, cada: 0.205, volumen: 0.17, lado: 0.76 });
+			s.sumar(sala.canales.map((c) => filtrar(filtrar(c, 'graves', 2300, EN_BUCLE), 'graves', 3400, EN_BUCLE)), 0.6);
+			// Techo bajo, muchos muebles y papeles por todas partes: el eco se acaba enseguida.
+			conEco(s, { cola: 0.75, brillo: 1600 }, 0.34);
+			// Lo de detrás del tabique.
+			const tabique = new Lienzo(T, EN_BUCLE);
+			escribir(azar, tabique, 0, 33, { nota: 236, cada: 0.185, volumen: 0.5 });
+			const llaman = new Lienzo(T, EN_BUCLE);
+			telefono(azar, llaman, 12.7);
+			const radio = new Lienzo(T, EN_BUCLE);
+			aviso(azar, radio, 8.1, 13);
+			aviso(azar, radio, 27.4, 7);
+			// La radio sale por un altavoz pequeño, que no da graves y satura un poco.
+			const altavoz = saturar(entreFrecuencias(radio.datos, 420, 1900, EN_BUCLE), 2.5);
+			for (const [lejos, hasta, volumen, lado] of [
+				[tabique.datos, 850, 0.11, 0.52], [llaman.datos, 1150, 0.042, 0.14], [altavoz, 1500, 0.016, 0.86]
+			]) {
+				const apagado = filtrar(filtrar(lejos, 'graves', hasta, EN_BUCLE), 'graves', hasta * 1.3, EN_BUCLE);
+				s.poner(apagado, 0, volumen, lado);
+				s.sumar(eco(apagado, { cola: 1.4, brillo: 1200, ...EN_BUCLE }), volumen * 0.6);
+			}
+			// El aire de la sala y, por las rendijas de las persianas, la ciudad.
+			s.sumar(cortina(azar, T, 180, 1500, 0.3), 0.05);
+			s.sumar(cortina(azar, T, 70, 230, 0.4), 0.11);
 			return s.canales;
 		}
 	}

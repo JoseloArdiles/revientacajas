@@ -1,4 +1,4 @@
-// La música (plan 5.13.4): ocho piezas de una sola pista, escritas aquí nota a nota.
+// La música (plan 5.13.4): nueve piezas de una sola pista, escritas aquí nota a nota.
 //
 // Todas salen del mismo motivo, el de «El golpe del siglo»: re, la, mi, fa. Son los cuatro números de una combinación,
 // así que va a un lado, vuelve, y se queda en el último: tic, tic, tic y clac. Encaja en casi cualquier acorde de re
@@ -10,6 +10,7 @@
 import {
 	bandoneon,
 	barrido,
+	caja,
 	casco,
 	clarinete,
 	contrabajo,
@@ -159,6 +160,15 @@ export function componer(azar, pieza) {
 
 /** Los acordes de las Cocheras, uno por compás. De uno al siguiente, cada nota se mueve lo menos posible. */
 const RUEDA = ['fa3+la3+re4', 'fa3+sib3+re4', 'mi3+sib3+re4', 'mi3+la3+do4', 're3+la3+do4', 're3+sol3+sib3', 'do#3+sol3+sib3', 're3+fa3+la3'];
+
+/** El dibujo del bajo de la Jefatura, cinco pulsos: siempre los mismos huecos, y cada vez se rellenan con otras notas. */
+const formulario = (notas, cuanto = 1) => {
+	const [a, b, c, d, e] = notas.split(' ');
+	return `${a}:1*${cuanto} ${b}:1*${cuanto * 0.9} ${c}:1.5*${cuanto} ${d}:1*${cuanto * 0.9} ${e}:.5*${cuanto * 0.6}`;
+};
+
+/** Y lo que contesta la caja: las corcheas que ese bajo deja libres. */
+const CONTESTA = '-:.5 x:.5*0.6 -:.5 x:.5*0.7 -:.5 x:.5*0.55 x:.5 -:.5 x:.5*0.75 -:.5';
 
 /** Un compás de la mano izquierda en El Puerto: el acorde, tres veces, y la última más corta. */
 const pasoLento = (acorde) => `${acorde}:1.5 ${acorde}:1.5*0.7 ${acorde}:1*0.6`;
@@ -641,6 +651,81 @@ export const PIEZAS = {
 					do3:.5 sol3:.5 re3:.5 mi3:1.5 sol3:.5*0.8 do4:.5*0.8 | la2:.5 mi3:.5 si2:.5 do#3:1.5 -:1 |
 					re3:2 re2:2*0.8 | do#3:2 la2:2*0.8 | do3:2 fa2:2*0.8 | si2:2 sol2:2*0.8 |
 					sib2:2 fa2:2*0.8 | la2:1.5 la2:.5*0.6 mi2:1*0.7 do#3:1*0.7`
+			}
+		]
+	},
+
+	/**
+	 * La Jefatura: un bajo que va y viene por el pasillo, en cinco pulsos. Da siempre la misma vuelta: es un formulario, con los
+	 * mismos huecos en cada compás, y cada compás lo rellena con otras notas. La caja va justo por donde el bajo calla, y entre
+	 * los dos no queda un hueco: es la sala entera, escribiendo a máquina. El motivo lo dice primero un clarinete muy grave y
+	 * luego, en mayor, el piano. En la cuarta frase el formulario cambia de mesa: lo copia el piano mientras el bajo se queda
+	 * quieto y el clarinete no quita la vista de una nota. Y al final lo rellenan los tres a la vez, letra por letra.
+	 */
+	p07: {
+		nombre: 'p07_musica',
+		subtitulo: 'música: contrabajo y caja con escobilla',
+		ritmo: { ppm: 96, pulsos: 5, compases: 20 },
+		sala: { cola: 1.2, brillo: 1700 },
+		voces: [
+			{
+				instrumento: contrabajo, nivel: -20, eco: 0.35, ligado: 0.92, torpe: 0.006,
+				que: juntos(
+					formulario('re2 la2 mi2 fa2 re2'), '%', '%', formulario('la1 mi2 sib1 do#2 mi2'),
+					formulario('re2 la2 mi2 fa2 re2'), formulario('sib1 fa2 do2 re2 sib1'),
+					formulario('sol2 re3 la2 sib2 sol2'), formulario('la1 mi2 sib1 do#2 mi2'),
+					formulario('fa2 do3 sol2 la2 fa2'), formulario('do2 sol2 re2 mi2 do2'),
+					formulario('sol2 re3 la2 sib2 sol2'), formulario('la1 mi2 sib1 do#2 mi2'),
+					're2:4.5*0.9 -:.5', 'sib1:4.5*0.9 -:.5', 'sol1:4.5*0.9 -:.5', 'la1:3*0.9 do#2:1*0.7 mi2:1*0.7',
+					formulario('re2 la2 mi2 fa2 re2'), formulario('sib1 fa2 do2 re2 sib1'),
+					formulario('sol2 re3 la2 sib2 sol2'), 'la1:1 mi2:1*0.9 la1:1.5 do#2:1*0.8 -:.5'
+				)
+			},
+			{
+				// Los golpes flojos son la escobilla que rebota; el fuerte cae a contratiempo, donde nadie lo espera.
+				instrumento: caja, lado: 0.42, nivel: -29.5, eco: 0.6, torpe: 0.004,
+				que: juntos(
+					veces(3, juntos(veces(3, CONTESTA), '-:.5 x:.5*0.6 -:.5 x:.5*0.7 -:.5 x:.25*0.5 x:.25*0.6 x:.5 -:.5 x:.25*0.75 x:.25*0.6 x:.25*0.5 x:.25*0.45')),
+					veces(4, '-:1.5 x:.5*0.6 -:1 x:.5*0.85 -:1 x:.5*0.6'),
+					veces(3, CONTESTA),
+					'-:.5 x:.5*0.6 -:.5 x:.5*0.7 -:1 x:.5 -:1.5'
+				)
+			},
+			{
+				instrumento: barrido, lado: 0.42, nivel: -39, eco: 0.5, torpe: 0.012,
+				que: veces(20, 'x:2*0.8 x:1.5 x:1.5*0.8')
+			},
+			{
+				instrumento: clarinete, lado: 0.62, nivel: -23, eco: 1.4, ligado: 0.97, torpe: 0.012,
+				que: `
+					-:5 | -:5 | -:5 | -:5 |
+					-:1.5 re3:.5 la3:.5 mi3:1 fa3:1.5 | fa3:1*0.8 -:1.5 re4:.5*0.8 do4:.5*0.8 la3:1.5*0.8 |
+					-:1.5 sol3:.5 re4:.5 la3:1 sib3:1.5 | sib3:1*0.8 la3:1*0.8 sol3:1*0.8 mi3:1.5*0.8 -:.5 |
+					-:5 | -:5 | -:5 | -:5 |
+					re4:4.5*0.7 -:.5 | re4:4.5*0.75 -:.5 | re4:4.5*0.8 -:.5 | do#4:3.5*0.8 -:1.5 |
+					re3:1 la3:1*0.9 mi3:1.5 fa3:1.5 | sib2:1 fa3:1*0.9 do3:1.5 re3:1.5 | sol3:1 re4:1*0.9 la3:1.5 sib3:1.5 | la3:2*0.7 -:3`
+			},
+			{
+				instrumento: piano, lado: 0.34, abre: 0.05, nivel: -23, eco: 1.1,
+				que: juntos(
+					veces(8, '-:5'),
+					'-:1.5 fa4:.5 do5:.5 sol4:1 la4:1.5', 'sib4:1.5*0.8 sol4:1*0.8 mi4:2*0.8 -:.5',
+					'-:1.5 sol4:.5 re5:.5 la4:1 sib4:1.5', 'la4:1.5*0.9 sol4:1*0.8 mi4:1*0.8 do#4:1.5*0.8',
+					formulario('re3 la3 mi3 fa3 re3', 0.9), formulario('sib2 fa3 do3 re3 sib2', 0.9),
+					formulario('sol3 re4 la3 sib3 sol3', 0.9), formulario('la2 mi3 sol3 do#3 mi3', 0.9),
+					're4:1 la4:1*0.9 mi4:1.5 fa4:1.5', 'sib3:1 fa4:1*0.9 do4:1.5 re4:1.5',
+					'sol4:1 re5:1*0.9 la4:1.5 sib4:1.5', 'do#4+sol4:2.5*0.7 -:2.5'
+				)
+			},
+			{
+				// Los acordes, cortos y a contratiempo: alguien que sella lo que le van pasando.
+				instrumento: piano, lado: 0.42, abre: 0.05, nivel: -28, eco: 1, ligado: 0.8,
+				que: `
+					-:5 | -:3.5 la3+re4:1*0.6 -:.5 | -:5 | -:3.5 sol3+do#4:1*0.7 -:.5 |
+					-:3.5 la3+re4:1*0.8 -:.5 | -:3.5 fa3+re4:1*0.8 -:.5 | -:3.5 re4+fa4:1*0.8 -:.5 | -:3.5 sol3+do#4:1*0.8 -:.5 |
+					la3+do4:1*0.8 -:2.5 la3+do4:1*0.7 -:.5 | sol3+sib3:1*0.8 -:2.5 sol3+sib3:1*0.7 -:.5 |
+					sib3+re4:1*0.8 -:2.5 sib3+re4:1*0.7 -:.5 | sol3+do#4:1*0.8 -:2.5 sol3:1*0.7 -:.5 |
+					${veces(8, '-:5')}`
 			}
 		]
 	}

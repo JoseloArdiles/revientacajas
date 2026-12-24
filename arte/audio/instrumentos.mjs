@@ -391,5 +391,18 @@ export const violin = pizzicato({ madera: [[285, 60, 0.7], [470, 120, 0.9], [980
 export const viola = pizzicato({ madera: [[225, 50, 0.8], [375, 100, 0.9], [760, 300, 0.4]], grave: 131, cola: 2.1 });
 export const violonchelo = pizzicato({ madera: [[106, 34, 0.55], [205, 70, 1], [370, 130, 0.75], [700, 260, 0.35]], grave: 65, cola: 3.4 });
 
+// --- La de la Jefatura ----------------------------------------------------------------------------------------------
+
+/**
+ * Una caja con escobilla, tocada de punta. Debajo del parche de abajo lleva la bordonera, unos muelles tensos que contestan
+ * un suspiro después del golpe. Floja suena a papel; con más fuerza, a tecla de máquina de escribir detrás de una puerta.
+ */
+export function caja(azar, _, __, fuerza) {
+	const alambres = conForma(entreFrecuencias(ruido(azar, 0.24), 700, 2500), golpeSeco(0.003, 0.055));
+	const bordonera = conForma(entreFrecuencias(ruido(azar, 0.24), 1000, 2800), golpeSeco(0.014, 0.09 + 0.12 * fuerza));
+	const parche = golpear(azar, [[188, 1, 0.13], [312, 0.6, 0.09], [476, 0.35, 0.05]], { blando: 1.7, varia: 0.02 });
+	return alambres.map((m, i) => fuerza * (m * 0.8 + bordonera[i] * fuerza + (parche[i] ?? 0) * 0.55));
+}
+
 /** Las que no tocan notas. */
-export const PERCUSION = [barrido, toque, tic, tac, martillo, lima, junta, casco];
+export const PERCUSION = [barrido, toque, tic, tac, martillo, lima, junta, casco, caja];
