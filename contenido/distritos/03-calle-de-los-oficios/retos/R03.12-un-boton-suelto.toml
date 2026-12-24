@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.12"
+tipo = "hueco"
+titulo = "Un botón suelto"
+nivel = "N1"
+conceptos = ["C03.1"]
+estado = "borrador"
+enunciado = "El cliente no se va hasta que le cosan el botón. Elige la línea que hace trabajar a `coser`:"
+codigo = '''
+fn coser() {
+    println!("Botón cosido");
+}
+
+fn main() {
+    println!("Siéntese un momento");
+    @@encargo@@
+    println!("Ya puede irse");
+}
+'''
+libro = "3.3"
+explicacion = """
+Para [[llamar]] a una función se escribe su nombre y unos paréntesis, aunque vayan vacíos: `coser();`. El `fn` solo se pone
+al definirla, y eso ya está hecho en la línea 1. Sin los paréntesis, Rust ve un nombre suelto y no hace nada con él.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La función ya está escrita. ¿Qué hace falta para pedirle que trabaje?" },
+    { herramienta = "rayos_x", texto = "Las tres fichas llevan el mismo nombre. Mira qué tienen delante y qué tienen detrás.", lineas = [1] },
+    { herramienta = "chuleta", texto = "Si alguien ha definido `fn barrer()`, para que barra se escribe `barrer();`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Siéntese un momento
+Botón cosido
+Ya puede irse
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["fn coser();", "coser();", "coser;"]
+
+[[hueco.huecos]]
+id = "encargo"
+ancho = 11
+aceptadas = [{ texto = "coser();" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "coser;"
+malentendido = "llamar-sin-parentesis"
+feedback = "El nombre es ese, pero sin paréntesis nadie le pide nada. Compila, el Escribano deja una nota al margen, y el botón sigue suelto."
+resultado = "compila"
+avisos = ["path_statements"]
+salida = '''
+Siéntese un momento
+Ya puede irse
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "fn coser();"
+malentendido = "fn-para-llamar"
+feedback = "`fn` anuncia que se va a definir una función, y `coser` ya está definida en la línea 1. Para llamarla sobra esa palabra."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 7 }]

@@ -125,7 +125,7 @@ Si quieres el número nuevo, que la función lo devuelva y guárdalo. Con los te
 
 :::pantalla El plan de esta noche
 
-Relojería La Puntual, cerrada hace años. Se entra por la trastienda. El Jefe saca su reloj de bolsillo.
+Relojería La Puntual, cerrada hace años. Se entra por el callejón. El Jefe saca su reloj de bolsillo.
 
 :::detalle 3
 En la tapa hay un grabado: «F. y Cía.». El mismo que en todas las cerraduras.

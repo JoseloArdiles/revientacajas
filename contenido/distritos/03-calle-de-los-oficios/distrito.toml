@@ -1,7 +1,15 @@
 #:schema ../../esquema/distrito.schema.json
-# Parada 3 de la Línea 1 (canon c.1): funciones. Tiene su plan y las cinco preguntas que hace; faltan las cajas,
-# las escenas y la caja del distrito. Hasta entonces, en el plano sale «Sin servicio todavía», y así las insignias
-# que piden todas las llaves o todos los distritos saben que aún falta.
+# Parada 3 de la Línea 1 (canon c.1): funciones. Una hucha de cuatro ruedas, dos cajas fuertes de cinco y la caja
+# del distrito.
+#
+# Catorce ranuras de tres variantes para ocho llaves. C03.1 y C03.8 salen una vez como principales; las demás tienen
+# dos ranuras, la segunda de más nivel. C03.4 cierra la primera caja fuerte en N3, y las tres últimas de la segunda son
+# las funciones enteras: qué devuelven, cuándo salen antes y con qué copia trabajan.
+#
+# Se escribe un programa con red en tres variantes de `cerrajeria` (R03.35, R03.36 y R03.39), antes de la caja del
+# distrito, que pide tres funciones.
+#
+# R03.10 solo lo pregunta el plan. R03.47, R03.48 y R03.49 son pasos de la caja del distrito.
 id = "03-calle-de-los-oficios"
 parada = 3
 nombre = "Calle de los Oficios"
@@ -15,3 +23,45 @@ plan = "plan.md"
 desbloqueo = { tras = ["02-mercado-de-pesos-y-medidas"] }
 pestillo = "Lo último, sin punto y coma"
 insignia = "lo_ultimo_sin_punto_y_coma"
+
+[[cajas]]
+id = "sastreria"
+nombre = "La hucha de la sastrería"
+aspecto = "hucha"
+clase = "obligatoria"
+ranuras = [
+    { concepto = "C03.1", nivel = "N1", variantes = ["R03.7", "R03.11", "R03.12"] },
+    { concepto = "C03.2", nivel = "N1", variantes = ["R03.8", "R03.13", "R03.14"] },
+    { concepto = "C03.4", nivel = "N1", variantes = ["R03.2", "R03.15", "R03.16"] },
+    { concepto = "C03.3", nivel = "N2", variantes = ["R03.4", "R03.1", "R03.17"] },
+]
+
+[[cajas]]
+id = "relojeria"
+nombre = "La caja de la relojería"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+ranuras = [
+    { concepto = "C03.5", nivel = "N1", variantes = ["R03.9", "R03.18", "R03.19"] },
+    { concepto = "C03.2", nivel = "N2", variantes = ["R03.6", "R03.3", "R03.20"] },
+    { concepto = "C03.6", nivel = "N2", variantes = ["R03.21", "R03.22", "R03.23"] },
+    { concepto = "C03.7", nivel = "N2", variantes = ["R03.5", "R03.24", "R03.25"] },
+    { concepto = "C03.4", nivel = "N3", variantes = ["R03.26", "R03.27", "R03.28"] },
+]
+
+[[cajas]]
+id = "cerrajeria"
+nombre = "La caja de la cerrajería"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+ranuras = [
+    { concepto = "C03.8", nivel = "N2", variantes = ["R03.29", "R03.30", "R03.31"] },
+    { concepto = "C03.5", nivel = "N2", variantes = ["R03.32", "R03.33", "R03.34"] },
+    { concepto = "C03.3", nivel = "N3", variantes = ["R03.35", "R03.36", "R03.37"] },
+    { concepto = "C03.6", nivel = "N3", variantes = ["R03.38", "R03.39", "R03.40"] },
+    { concepto = "C03.7", nivel = "N3", variantes = ["R03.41", "R03.42", "R03.43"] },
+]
+
+[caja_del_distrito]
+montaje = "J03m"
+reto = "J03"

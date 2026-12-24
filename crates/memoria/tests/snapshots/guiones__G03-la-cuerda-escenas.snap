@@ -1,0 +1,51 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara `fn dar_cuerda(mut vueltas: u32) -> u32`.
+   taller o1 de dar_cuerda (mut vueltas: u32) -> «u32»: entra [], sale None
+── Paso 2 · línea 6
+   Línea 6: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b2 de main
+   taller o1 de dar_cuerda (mut vueltas: u32) -> «u32»: entra [], sale None
+── Paso 3 · línea 7
+   Línea 7: `antes` (u32) guarda 10 en la bandeja.
+   bandeja b2 de main
+     c4 antes: u32, vivo, valor 10
+   taller o1 de dar_cuerda (mut vueltas: u32) -> «u32»: entra [], sale None
+── Paso 4 · línea 8
+   Línea 8: Empieza `dar_cuerda`: su bandeja se pone encima del mostrador. `vueltas` recibe una fotocopia de `antes`: las dos valen.
+   bandeja b2 de main
+     c4 antes: u32, vivo, valor 10
+   bandeja b5 de dar_cuerda
+     c7 mut vueltas: u32, vivo, valor 10
+   taller o1 de dar_cuerda (mut vueltas: u32) -> «u32»: entra [10 (fotocopia)], sale None
+   viaje de c4 a c7
+── Paso 5 · línea 2
+   Línea 2: 10 + 5 = 15: cabe en un `u32`. `vueltas` pasa a valer 15.
+   bandeja b2 de main
+     c4 antes: u32, vivo, valor 10
+   bandeja b5 de dar_cuerda
+     c7 mut vueltas: u32, vivo, valor 15
+   taller o1 de dar_cuerda (mut vueltas: u32) -> «u32»: entra [], sale None
+── Paso 6 · línea 3
+   Línea 3: Se lee `vueltas`: vale 15. En el mostrador de salida de `dar_cuerda` queda 15.
+   bandeja b2 de main
+     c4 antes: u32, vivo, valor 10
+   bandeja b5 de dar_cuerda
+     c7 mut vueltas: u32, vivo, valor 15
+   taller o1 de dar_cuerda (mut vueltas: u32) -> «u32»: entra [], sale Some("15")
+── Paso 7 · línea 4
+   Línea 4: Termina `dar_cuerda`: su bandeja se retira del mostrador. `despues` (u32) guarda 15 en la bandeja.
+   bandeja b2 de main
+     c4 antes: u32, vivo, valor 10
+     c8 despues: u32, vivo, valor 15
+   taller o1 de dar_cuerda (mut vueltas: u32) -> «u32»: entra [], sale Some("15")
+   viaje de o1-1 a c8
+── Paso 8 · línea 9
+   Línea 9: Se lee `antes`: vale 10. Se lee `despues`: vale 15.
+   bandeja b2 de main
+     c4 antes: u32, vivo, valor 10
+     c8 despues: u32, vivo, valor 15
+   taller o1 de dar_cuerda (mut vueltas: u32) -> «u32»: entra [], sale None

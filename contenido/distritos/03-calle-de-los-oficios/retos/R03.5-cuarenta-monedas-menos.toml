@@ -1,0 +1,79 @@
+#:schema ../../../esquema/reto.schema.json
+# El plan lo titula «La función no toca tu cartera», pero ese título da la respuesta.
+id = "R03.5"
+tipo = "predecir_salida"
+titulo = "Cuarenta monedas menos"
+nivel = "N2"
+conceptos = ["C03.7"]
+estado = "borrador"
+enunciado = "Hay una variable `dinero` en `main` y otra dentro de `gastar`. Las dos se imprimen. ¿Qué sale en la pantalla?"
+codigo = '''
+fn gastar(mut dinero: u32) {
+    dinero -= 40;
+    println!("Dentro: {dinero}");
+}
+
+fn main() {
+    let dinero = 100;
+    gastar(dinero);
+    println!("Fuera: {dinero}");
+}
+'''
+libro = "3.3"
+explicacion = """
+En la llamada entra una **copia** del 100. El `mut` de la [[firma]] deja cambiar esa copia, que baja a 60 y desaparece al
+acabar la función. El `dinero` de `main` es otra variable, aunque se llame igual: sigue en 100.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Las dos variables se llaman igual. ¿Son la misma?" },
+    { herramienta = "rayos_x", texto = "Mira cuál de las dos lleva `mut` y cuál no.", lineas = [1, 7] },
+    { herramienta = "chuleta", texto = "Aquí `main` conserva su número:", codigo = '''
+fn crecer(mut n: u32) {
+    n += 1;
+    println!("Crece: {n}");
+}
+
+fn main() {
+    let edad = 7;
+    crecer(edad);
+    println!("Edad: {edad}");
+}
+''', salida = '''
+Crece: 8
+Edad: 7
+''' },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Dentro: 60
+Fuera: 100
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Dentro: 60
+Fuera: 60
+'''
+malentendido = "la-funcion-cambia-el-original"
+feedback = "La primera línea está bien. Pero a la función le llegó una copia del 100: lo que gaste de ella no sale del `dinero` de `main`."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Dentro: 100
+Fuera: 100
+'''
+malentendido = "cambiar-sin-mut"
+feedback = "Fuera sí sigue habiendo 100. Dentro, en cambio, la copia se puede tocar: su `mut` está en la firma, y la línea 2 le quita 40."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Fuera: 100
+Dentro: 60
+'''
+malentendido = "main-no-espera"
+feedback = "Los números están bien. El orden no: `main` llama a la función en la línea 8 y espera a que acabe antes de seguir con la 9."

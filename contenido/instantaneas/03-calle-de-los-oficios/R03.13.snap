@@ -1,0 +1,39 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R03.13. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/03-calle-de-los-oficios/retos/R03.13-cuatro-metros-de-pana.toml
+---
+{
+  "reto": "R03.13",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `:`, `@`, or `|`, found `,`",
+          "linea": 1,
+          "columna": 16,
+          "texto": "error: expected one of `:`, `@`, or `|`, found `,`\n --> src/main.rs:1:16\n  |\n1 | fn coste(metros, precio: u32) -> u32 {\n  |                ^ expected one of `:`, `@`, or `|`\n  |\nhelp: if this is a parameter name, give it a type\n  |\n1 | fn coste(metros: TypeName, precio: u32) -> u32 {\n  |                ++++++++++\nhelp: if this is a type, explicitly ignore the parameter name\n  |\n1 | fn coste(_: metros, precio: u32) -> u32 {\n  |          ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `:`, `@`, or `|`",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is a parameter name, give it a type"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is a type, explicitly ignore the parameter name"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

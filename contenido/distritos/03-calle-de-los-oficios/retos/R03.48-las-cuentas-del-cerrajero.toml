@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.48"
+tipo = "predecir_salida"
+titulo = "Las cuentas del cerrajero"
+nivel = "N2"
+conceptos = ["C03.3", "C03.1", "C02.4"]
+estado = "borrador"
+enunciado = "Los tres talleres ya están montados, y `main` los llama. Escribe las dos líneas que imprime:"
+codigo = '''
+fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {
+    botin / ladrones
+}
+
+fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {
+    botin % ladrones
+}
+
+fn bonus(intentos: u32) -> u32 {
+    intentos * 10
+}
+
+fn main() {
+    let caja = 1000;
+    let parte = parte_de_cada_uno(caja, 3);
+    let sobra = lo_que_sobra(caja, 3);
+    println!("Parte: {parte}, sobra: {sobra}");
+    println!("Con bonus: {}", parte + bonus(4));
+}
+'''
+libro = "3.3"
+explicacion = """
+1000 entre 3 son 333, y sobra 1: `/` y `%` salen de la misma división. `bonus(4)` devuelve 40. Una llamada vale lo que
+[[devolver|devuelve]], así que se puede sumar ahí mismo, sin guardarla antes: 333 más 40 son 373.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué devuelve cada llamada? Calcula las tres por separado y después pon cada número en su sitio." },
+    { herramienta = "rayos_x", texto = "Las líneas 15 y 16 guardan lo que devuelven dos funciones. La 18 suma `parte` y lo que devuelve la tercera.", lineas = [15, 16, 18] },
+    { herramienta = "chuleta", texto = "Con `fn doble(n: u32) -> u32 { n * 2 }`, `10 + doble(3)` vale 16: primero la llamada, que da 6, y después la suma." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Parte: 333, sobra: 1
+Con bonus: 373
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Parte: 333, sobra: 1
+Con bonus: 337
+'''
+malentendido = "la-llamada-vale-su-argumento"
+feedback = "La primera línea está bien. En la segunda has sumado el 4, que es lo que entra en `bonus`. Lo que cuenta es lo que sale: 4 por 10."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Parte: 333.33, sobra: 1
+Con bonus: 373.33
+'''
+malentendido = "la-division-da-decimales"
+feedback = "Has seguido bien las llamadas. Pero son números `u32`: entre enteros, `/` corta los decimales, y a cada uno le tocan 333."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Parte: 333, sobra: 30
+Con bonus: 373
+'''
+malentendido = "el-resto-es-un-porcentaje"
+feedback = "30 es el 3 por ciento de 1000, y `%` no es un porcentaje. Dice lo que queda sin repartir: 3 veces 333 son 999, y falta 1."

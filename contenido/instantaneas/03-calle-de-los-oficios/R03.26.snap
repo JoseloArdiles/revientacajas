@@ -1,0 +1,30 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R03.26. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/03-calle-de-los-oficios/retos/R03.26-las-ruedas-y-los-tornillos.toml
+---
+{
+  "reto": "R03.26",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected expression, found `let` statement",
+          "linea": 6,
+          "columna": 16,
+          "texto": "error: expected expression, found `let` statement\n --> src/main.rs:6:16\n  |\n6 |     let tapa = let tornillos = 6;\n  |                ^^^\n  |\n  = note: only supported directly in conditions of `if` and `while` expressions",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "only supported directly in conditions of `if` and `while` expressions"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

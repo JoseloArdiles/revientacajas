@@ -1,0 +1,51 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.38"
+tipo = "senalar"
+titulo = "Tres horas de taller"
+nivel = "N3"
+conceptos = ["C03.6", "C02.5"]
+estado = "borrador"
+enunciado = "La cerrajera hace descuento cuando el trabajo sale caro. Esta función tiene tres salidas, y se la llama con 3. ¿Por cuál sale?"
+codigo = '''
+fn tarifa(horas: u32) -> u32 {
+    if horas == 0 {
+        return 0;
+    }
+    let base = horas * 20;
+    if base > 50 {
+        return base - 10;
+    }
+    base + 5
+}
+
+fn main() {
+    println!("Cuesta {}", tarifa(3));
+}
+'''
+libro = "3.3"
+explicacion = """
+Con 3 horas no se entra en el primer `if`. `base` vale 60, que es más de 50, así que se entra en el segundo y `return` entrega
+50 y acaba la función. A la línea 9 solo se llega cuando no se ha entrado en ninguno de los dos.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada llamada se usa una sola salida. Hay que seguir las líneas hasta dar con la primera que se cumple." },
+    { herramienta = "rayos_x", texto = "Pon un 3 donde ponga `horas` y calcula `base`. ¿Es más de 50?", lineas = [2, 5, 6] },
+    { herramienta = "chuleta", texto = "Con 1 hora, `base` sería 20: no es 0 ni pasa de 50, y la función acabaría en la línea 9 con 25." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Cuesta 50
+'''
+
+[senalar]
+pregunta = "Toca la línea que entrega el resultado de `tarifa(3)`."
+lineas = [7]
+
+[porque]
+razones = [
+    { texto = "`base` vale 60, y ese `return` acaba la función", correcta = true },
+    { texto = "Una función entrega siempre lo de su última línea", malentendido = "return-no-corta" },
+    { texto = "De varios `return`, el que cuenta es el primero", malentendido = "una-sola-salida" },
+]

@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.13"
+tipo = "opcion_multiple"
+titulo = "Cuatro metros de pana"
+nivel = "N1"
+conceptos = ["C03.2"]
+estado = "borrador"
+enunciado = "El sastre multiplica los metros de tela por su precio, y el Escribano no pasa de la línea 1. ¿Cómo hay que escribirla?"
+codigo = '''
+fn coste(metros, precio: u32) -> u32 {
+    metros * precio
+}
+
+fn main() {
+    println!("Coste: {}", coste(4, 25));
+}
+'''
+libro = "3.3"
+explicacion = """
+Cada [[parametro|parámetro]] es una ventanilla, y cada ventanilla lleva su rótulo entero: el nombre, dos puntos y el tipo.
+Aunque los dos sean `u32`, hay que escribirlo dos veces. Con la primera línea arreglada, imprime `Coste: 100`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos parámetros hay? ¿Cuántos dicen de qué tipo son?" },
+    { herramienta = "rayos_x", texto = "En la línea 1, uno de los dos nombres tiene algo detrás que al otro le falta.", lineas = [1] },
+    { herramienta = "chuleta", texto = "Una función que recibe una temperatura y un sí o no: `fn hervir(grados: i32, tapa: bool)`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 1 }]
+rustfmt = false
+motivo_formato = "A un parámetro le falta el tipo: rustfmt no puede leerlo."
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "`fn coste(u32 metros, u32 precio) -> u32 {`"
+malentendido = "el-tipo-va-delante"
+feedback = "Están los dos tipos, pero delante del nombre, como en otros lenguajes. En Rust va primero el nombre, y el tipo detrás, con dos puntos."
+
+[[opcion_multiple.opciones]]
+texto = "`fn coste(metros: u32, precio) -> u32 {`"
+malentendido = "un-tipo-para-todos"
+feedback = "Ahora es `precio` el que se queda sin tipo. Da igual cuál lo diga primero: no se lo presta al otro."
+
+[[opcion_multiple.opciones]]
+texto = "`fn coste(metros: u32, precio: u32) -> u32 {`"
+correcta = true
+al_acertar = "Eso es: cada ventanilla, con su nombre y su tipo."
+
+[[opcion_multiple.opciones]]
+texto = "`fn coste(metros, precio) -> u32 {`"
+malentendido = "los-parametros-no-necesitan-tipo"
+feedback = "En un `let` se puede callar el tipo, porque el valor está al lado. En una firma, nunca: faltaba uno, y así faltan los dos."
+
+[porque]
+razones = [
+    { texto = "Cada parámetro tiene que decir su tipo", correcta = true },
+    { texto = "Un tipo escrito vale para toda la lista", malentendido = "un-tipo-para-todos" },
+    { texto = "El Escribano saca los tipos de la llamada", malentendido = "los-parametros-no-necesitan-tipo" },
+]

@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.29"
+tipo = "compila"
+titulo = "Copias para el portal"
+nivel = "N2"
+conceptos = ["C03.8", "C03.3"]
+estado = "borrador"
+enunciado = "La cerrajera hace unas cuantas copias por cada puerta. Fíjate en dónde está escrita cada función. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    println!("Copias: {}", copias(4));
+}
+
+fn copias(puertas: u32) -> u32 {
+    puertas * por_puerta()
+}
+
+fn por_puerta() -> u32 {
+    3
+}
+'''
+libro = "3.3"
+explicacion = """
+Compila. El Escribano lee el programa entero antes de decidir, y por eso una función se puede escribir debajo de quien la
+llama. `main` llama a `copias`, `copias` llama a `por_puerta`, que entrega un 3, y 4 por 3 son 12. Cada una vuelve a la que la
+llamó.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada llamada necesita que su función exista. ¿Importa en qué parte del programa?" },
+    { herramienta = "rayos_x", texto = "La línea 10 no lleva `;`. ¿Qué llega entonces a la 6?", lineas = [6, 10] },
+    { herramienta = "chuleta", texto = "En casi todos los programas de esta calle, `main` va la última. No es una regla: es una costumbre." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Copias: 12
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`main` llama a una función que todavía no está escrita"
+malentendido = "definir-antes-de-usar"
+feedback = "En otros lenguajes pasaría. Rust lee primero el programa entero, y ya sabe que `copias` está más abajo."
+
+[[compila.motivos]]
+texto = "Solo `main` puede llamar a otras funciones"
+malentendido = "solo-se-ejecuta-main"
+feedback = "Cualquier función puede llamar a otra. La que espera es la que llama: `copias` se para hasta que `por_puerta` acaba."
+
+[[compila.motivos]]
+texto = "Un 3 suelto no es una instrucción: le falta algo"
+malentendido = "return-es-obligatorio"
+feedback = "Parece poco, pero es una expresión y es lo último de la función: así entrega su 3. No necesita `return` ni `;`."
+
+[[compila.salidas]]
+salida = '''
+Copias: 12
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+Copias: 4
+'''
+malentendido = "la-llamada-vale-su-argumento"
+feedback = "El 4 es lo que entra en `copias`. Dentro se multiplica por lo que entrega `por_puerta`, y eso es lo que sale."

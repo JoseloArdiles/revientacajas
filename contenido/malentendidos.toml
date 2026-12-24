@@ -693,6 +693,18 @@ descripcion = "Cree que `main` sigue con sus líneas mientras la función trabaj
 cuaderno = "Quien llama espera: `main` sigue con su línea cuando la función ha terminado."
 
 [[malentendido]]
+id = "fn-para-llamar"
+concepto = "C03.1"
+descripcion = "Cree que para llamar a una función hay que escribir otra vez `fn`."
+cuaderno = "`fn` solo se escribe al definir la función. Para llamarla, su nombre y los paréntesis."
+
+[[malentendido]]
+id = "una-llamada-por-funcion"
+concepto = "C03.1"
+descripcion = "Cree que una función solo se puede llamar una vez."
+cuaderno = "Una función trabaja tantas veces como se la llame, y cada vez empieza desde el principio."
+
+[[malentendido]]
 id = "los-parametros-no-necesitan-tipo"
 concepto = "C03.2"
 descripcion = "Cree que Rust deduce el tipo de los parámetros, como hace con `let`."
@@ -703,6 +715,24 @@ id = "el-tipo-va-delante"
 concepto = "C03.2"
 descripcion = "Cree que el tipo se escribe delante del nombre, como en otros lenguajes."
 cuaderno = "Primero el nombre y después el tipo, con dos puntos en medio: `cajas: u32`."
+
+[[malentendido]]
+id = "un-tipo-para-todos"
+concepto = "C03.2"
+descripcion = "Cree que un tipo escrito una vez vale para todos los parámetros de la firma."
+cuaderno = "Cada parámetro lleva su propio tipo, aunque sean todos iguales."
+
+[[malentendido]]
+id = "la-firma-lleva-el-valor"
+concepto = "C03.2"
+descripcion = "Cree que en la firma va el valor del parámetro, y no solo su nombre y su tipo."
+cuaderno = "En la firma van el nombre y el tipo de cada parámetro. El valor llega con la llamada."
+
+[[malentendido]]
+id = "el-parametro-se-crea-con-let"
+concepto = "C03.2"
+descripcion = "Cree que un parámetro se crea con `let`, como cualquier variable."
+cuaderno = "Un parámetro se crea al escribirlo en la firma, sin `let`. Su valor llega con la llamada."
 
 [[malentendido]]
 id = "lo-que-falta-vale-cero"
@@ -729,6 +759,12 @@ descripcion = "Cree que no hace falta escribir `->`, porque Rust ya ve qué devu
 cuaderno = "Si una función devuelve algo, la firma lo dice con `->`. Sin flecha, no devuelve nada."
 
 [[malentendido]]
+id = "sale-lo-mismo-que-entra"
+concepto = "C03.3"
+descripcion = "Cree que una función devuelve siempre el mismo tipo que recibe."
+cuaderno = "Lo que entra y lo que sale pueden ser de tipos distintos: cada uno tiene su sitio en la firma."
+
+[[malentendido]]
 id = "imprimir-es-devolver"
 concepto = "C03.3"
 descripcion = "Cree que hacer `println!` dentro de una función es devolver el valor."
@@ -739,6 +775,18 @@ id = "guardar-es-devolver"
 concepto = "C03.3"
 descripcion = "Cree que guardar el resultado en una variable de la función es devolverlo."
 cuaderno = "Una variable de dentro desaparece con la función: para entregar su valor tiene que ser lo último, sin `;`."
+
+[[malentendido]]
+id = "lo-devuelto-se-guarda-solo"
+concepto = "C03.3"
+descripcion = "Cree que lo que devuelve una función se guarda solo en la variable que se le entregó."
+cuaderno = "Lo que devuelve una función se pierde si nadie lo guarda, lo imprime o lo usa en una cuenta."
+
+[[malentendido]]
+id = "la-llamada-vale-su-argumento"
+concepto = "C03.3"
+descripcion = "Cree que una llamada vale lo que se le entrega a la función, y no lo que devuelve."
+cuaderno = "Una llamada vale lo que devuelve la función: lo que entra puede ser un 4 y lo que sale, un 40."
 
 [[malentendido]]
 id = "un-bloque-no-se-guarda"
@@ -759,6 +807,12 @@ descripcion = "Cree que un bloque guarda todas las variables que se crean dentro
 cuaderno = "Un bloque vale una sola cosa: su última línea sin `;`. Lo demás desaparece con él."
 
 [[malentendido]]
+id = "let-tiene-valor"
+concepto = "C03.4"
+descripcion = "Cree que un `let` vale lo que guarda, y que se puede poner detrás de un `=`."
+cuaderno = "Un `let` hace algo, pero no vale nada: es una sentencia. Detrás del `=` va una expresión."
+
+[[malentendido]]
 id = "punto-y-coma-devuelve"
 concepto = "C03.5"
 descripcion = "Cree que da igual poner o no el `;` en la última línea de una función."
@@ -777,6 +831,18 @@ descripcion = "Cree que la función sigue con las líneas que quedan después de
 cuaderno = "`return` acaba la función en ese momento: lo que hay debajo no se hace."
 
 [[malentendido]]
+id = "una-sola-salida"
+concepto = "C03.6"
+descripcion = "Cree que una función solo puede entregar su resultado en un sitio."
+cuaderno = "Una función puede tener varias salidas. En cada llamada se usa una, y solo una."
+
+[[malentendido]]
+id = "el-valor-del-if-sale"
+concepto = "C03.6"
+descripcion = "Cree que lo último de un `if`, sin `;`, ya es lo que entrega la función."
+cuaderno = "Lo último de la función es lo que se entrega. Para salir desde dentro de un `if` hace falta `return`."
+
+[[malentendido]]
 id = "la-funcion-cambia-el-original"
 concepto = "C03.7"
 descripcion = "Cree que cambiar un parámetro cambia la variable de quien llamó a la función."
@@ -793,6 +859,132 @@ id = "definir-antes-de-usar"
 concepto = "C03.8"
 descripcion = "Cree que una función tiene que estar escrita antes de la línea que la llama."
 cuaderno = "El orden de las funciones da igual: el Escribano lee el programa entero antes de decidir."
+
+[[malentendido]]
+id = "un-numero-es-una-condicion"
+concepto = "C04.1"
+descripcion = "Cree que un número distinto de 0 vale como `true`, igual que en otros lenguajes."
+cuaderno = "La condición de un `if` tiene que ser un `bool`. Un número no vale: se pregunta algo, como `alarmas > 0`."
+
+[[malentendido]]
+id = "lo-que-no-es-true-es-false"
+concepto = "C04.1"
+descripcion = "Cree que un valor que no es `true` cuenta como `false` en un `if`."
+cuaderno = "Un número no es ni `true` ni `false`: en un `if`, no compila."
+
+[[malentendido]]
+id = "el-else-es-obligatorio"
+concepto = "C04.1"
+descripcion = "Cree que todo `if` necesita un `else`."
+cuaderno = "Un `if` puede ir solo. El `else` hace falta cuando el `if` entrega un valor."
+
+[[malentendido]]
+id = "el-else-se-hace-siempre"
+concepto = "C04.1"
+descripcion = "Cree que el `else` se hace siempre, detrás de lo demás."
+cuaderno = "El `else` solo se toma cuando no se ha cumplido ninguna condición."
+
+[[malentendido]]
+id = "se-toman-todas-las-ramas"
+concepto = "C04.1"
+descripcion = "Cree que se hacen todas las ramas cuya condición se cumple."
+cuaderno = "De un `if` con varias ramas se toma una sola: la primera que se cumple."
+
+[[malentendido]]
+id = "manda-la-ultima-condicion"
+concepto = "C04.1"
+descripcion = "Cree que cuenta la última condición cuando se cumplen varias."
+cuaderno = "Si se cumplen varias condiciones, gana la que está escrita primero."
+
+[[malentendido]]
+id = "la-o-pide-las-dos"
+concepto = "C04.2"
+descripcion = "Cree que `||` pide que se cumplan las dos condiciones."
+cuaderno = "`&&` pide las dos condiciones; a `||` le basta con una."
+
+[[malentendido]]
+id = "los-signos-van-con-letras"
+concepto = "C04.2"
+descripcion = "Cree que «y», «o» y «no» se escriben `and`, `or` y `not`, como en otros lenguajes."
+cuaderno = "«Y» se escribe `&&`; «o», `||`; y «no», `!`."
+
+[[malentendido]]
+id = "un-if-no-se-guarda"
+concepto = "C04.3"
+descripcion = "Cree que un `if` no puede ir detrás de un `=`."
+cuaderno = "Un `if` con su `else` puede entregar un valor y guardarse en una variable."
+
+[[malentendido]]
+id = "solo-cuenta-la-rama-usada"
+concepto = "C04.3"
+descripcion = "Cree que solo importa el tipo de la rama por la que se va a pasar."
+cuaderno = "El Escribano mira todas las ramas sin ejecutar ninguna: todas tienen que dar el mismo tipo."
+
+[[malentendido]]
+id = "break-acaba-el-programa"
+concepto = "C04.4"
+descripcion = "Cree que `break` termina el programa entero."
+cuaderno = "`break` solo sale del bucle. El programa sigue por la línea de detrás."
+
+[[malentendido]]
+id = "break-espera-otra-vuelta"
+concepto = "C04.4"
+descripcion = "Cree que el bucle da todavía otra vuelta después de un `break`."
+cuaderno = "`break` sale en el acto: no espera a la vuelta siguiente."
+
+[[malentendido]]
+id = "break-entrega-las-vueltas"
+concepto = "C04.4"
+descripcion = "Cree que `break` entrega el contador o el número de vueltas."
+cuaderno = "`break` entrega lo que lleva escrito detrás, ya calculado."
+
+[[malentendido]]
+id = "el-valor-de-antes-de-sumar"
+concepto = "C04.4"
+descripcion = "Cree que una línea del bucle ve el valor que la variable tenía al empezar la vuelta."
+cuaderno = "Dentro de un bucle, las líneas van en orden: si antes se suma, lo que sigue ve ya el número nuevo."
+
+[[malentendido]]
+id = "el-rango-incluye-el-final"
+concepto = "C04.6"
+descripcion = "Cree que `1..4` incluye el 4."
+cuaderno = "`1..4` se para antes del 4. Para incluirlo, `1..=4`."
+
+[[malentendido]]
+id = "el-rango-empieza-en-cero"
+concepto = "C04.6"
+descripcion = "Cree que un rango empieza siempre en 0, como las posiciones de un array."
+cuaderno = "Un rango empieza en el número que lleva delante: `1..4` empieza en el 1."
+
+[[malentendido]]
+id = "el-rango-cuenta-hacia-atras"
+concepto = "C04.6"
+descripcion = "Cree que `3..1` cuenta del 3 al 1."
+cuaderno = "Un rango solo cuenta hacia arriba: `3..1` está vacío. Para ir hacia atrás, `(1..=3).rev()`."
+
+[[malentendido]]
+id = "el-for-da-la-posicion"
+concepto = "C04.7"
+descripcion = "Cree que la variable de un `for` sobre un array es la posición, y no la pieza."
+cuaderno = "En un `for` sobre un array, la variable es la pieza, no su posición."
+
+[[malentendido]]
+id = "el-for-lo-trae-todo-junto"
+concepto = "C04.7"
+descripcion = "Cree que un `for` sobre un array trae todas las piezas a la vez."
+cuaderno = "Un `for` da una vuelta por cada pieza, y en cada una trae solo esa."
+
+[[malentendido]]
+id = "continue-sale-del-bucle"
+concepto = "C04.8"
+descripcion = "Cree que `continue` sale del bucle, como `break`."
+cuaderno = "`continue` se salta el resto de una vuelta y empieza la siguiente. Quien sale es `break`."
+
+[[malentendido]]
+id = "continue-sigue-hacia-abajo"
+concepto = "C04.8"
+descripcion = "Cree que `continue` sigue con la línea de debajo."
+cuaderno = "`continue` no sigue hacia abajo: lo que queda de esa vuelta no se hace."
 
 [[malentendido]]
 id = "la-suma-esta-mal"

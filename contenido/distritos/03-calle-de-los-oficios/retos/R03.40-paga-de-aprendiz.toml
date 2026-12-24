@@ -1,0 +1,65 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.40"
+tipo = "compila"
+titulo = "Paga de aprendiz"
+nivel = "N3"
+conceptos = ["C03.6", "C03.5"]
+estado = "borrador"
+enunciado = "Quien aprende el oficio cobra 5 aunque no haya trabajado ninguna hora. ¿Compila este programa?"
+codigo = '''
+fn paga(horas: u32) -> u32 {
+    if horas == 0 {
+        5
+    }
+    horas * 12
+}
+
+fn main() {
+    println!("Paga: {}", paga(0));
+}
+'''
+libro = "3.3"
+explicacion = """
+El 5 es la última línea del `if`, no la de la función. Ahí no lo recoge nadie, y Rust no lo deja pasar. Para entregarlo y
+acabar hace falta decirlo: `return 5;`. Solo lo último de la función entera sale sin `return`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una función entrega sin `return` lo de su última línea. ¿Es ese el sitio en el que está el 5?" },
+    { herramienta = "rayos_x", texto = "Detrás del `}` de la línea 4 la función sigue. ¿Qué pasa entonces con lo que había dentro?", lineas = [3, 4, 5] },
+    { herramienta = "chuleta", texto = "Esta sí compila: `fn tope(n: u32) -> u32 { if n > 9 { return 9; } n }`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 3 }]
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "Ese valor es del `if`, y no sale de la función sin `return`"
+correcto = true
+
+[[compila.motivos]]
+texto = "La función entrega un resultado en dos sitios, y solo puede en uno"
+malentendido = "una-sola-salida"
+feedback = "Puede tener las salidas que haga falta. El problema es que una de estas dos no llega a serlo: le falta algo para salir."
+
+[[compila.motivos]]
+texto = "A la última cuenta de la función le falta el `;`"
+malentendido = "siempre-falta-un-punto-y-coma"
+feedback = "Ahí no debe llevarlo: es la última línea y entrega el resultado. Con el `;` lo tiraría, y habría dos errores."
+
+[[compila.salidas]]
+salida = '''
+Paga: 5
+'''
+malentendido = "el-valor-del-if-sale"
+feedback = "Es lo que se quería. Pero el 5 es lo último del `if`, y la función sigue más abajo: para salir ahí hace falta `return`."
+
+[[compila.salidas]]
+salida = '''
+Paga: 0
+'''
+malentendido = "return-no-corta"
+feedback = "Has visto que la función seguiría hasta la última línea. Pero antes hay un 5 suelto que no recoge nadie, y Rust no lo deja pasar."

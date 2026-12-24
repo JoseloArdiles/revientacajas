@@ -1,0 +1,74 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.1"
+tipo = "compila"
+titulo = "El punto y coma traicionero"
+nivel = "N2"
+conceptos = ["C03.3", "C03.5"]
+estado = "borrador"
+enunciado = "Esta función tiene que devolver el doble del botín. ¿Compila este programa? Si no compila, ¿por qué?"
+codigo = '''
+fn doble_botin(botin: u32) -> u32 {
+    botin * 2;
+}
+
+fn main() {
+    println!("{}", doble_botin(50));
+}
+'''
+libro = "3.3"
+explicacion = """
+La última línea de una función es lo que [[devolver|devuelve]], pero solo si no lleva `;`. Con él, `botin * 2` se calcula y
+se tira, y en el mostrador queda la caja vacía, `()`. La [[firma]] promete un `u32`: artículo E0308. La propia ficha señala
+el `;` que hay que quitar.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué anuncia la firma que sale por el mostrador? ¿Qué sale de verdad?" },
+    { herramienta = "rayos_x", texto = "La línea 2 es la última de la función. Mírala hasta el final.", lineas = [1, 2] },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn mitad(monedas: u32) -> u32 {
+    let parte = monedas / 2;
+    parte
+}
+
+fn main() {
+    println!("Te tocan {}", mitad(80));
+}
+''', salida = '''
+Te tocan 40
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 1 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "La función promete un `u32` y no entrega ninguno"
+correcto = true
+
+[[compila.motivos]]
+texto = "Una función solo devuelve algo si lleva la palabra `return`"
+malentendido = "return-es-obligatorio"
+feedback = "En otros lenguajes es así. En Rust basta con dejar el valor en la última línea, y por eso importa tanto cómo acaba."
+
+[[compila.motivos]]
+texto = "Se cambia `botin` sin haberlo creado con `mut`"
+malentendido = "leer-tambien-cambia"
+feedback = "La cuenta solo lee `botin`: sigue valiendo 50. Lo que se pierde es el resultado."
+
+[[compila.salidas]]
+salida = '''
+100
+'''
+malentendido = "punto-y-coma-devuelve"
+feedback = "Casi todas las líneas acaban en `;`, y este no llama la atención. Pero en la última de una función importa: con `;` no entrega nada."
+
+[[compila.salidas]]
+salida = '''
+0
+'''
+malentendido = "sin-valor-es-cero"
+feedback = "Has visto que el resultado se pierde. Pero Rust no pone un 0 en su sitio: si falta el `u32` prometido, no compila."

@@ -1,0 +1,185 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R03.24. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/03-calle-de-los-oficios/retos/R03.24-treinta-gotas-de-aceite.toml
+---
+{
+  "reto": "R03.24",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign to immutable argument `gotas`",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign to immutable argument `gotas`\n --> src/main.rs:2:5\n  |\n2 |     gotas -= 5;\n  |     ^^^^^^^^^^ cannot assign to immutable argument\n  |\nhelp: consider making this binding mutable\n  |\n1 | fn engrasar(mut gotas: u32) -> u32 {\n  |             +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign to immutable argument",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo dentro=mut gotas, fuera=let",
+      "compila": true,
+      "salida": "Había 30, quedan 25\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto dentro=mut gotas, fuera=let mut",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 7,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n --> src/main.rs:7:9\n  |\n7 |     let mut gotas = 30;\n  |         ----^^^^^\n  |         |\n  |         help: remove this `mut`\n  |\n  = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        }
+      ],
+      "salida": "Había 30, quedan 25\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecto dentro=gotas, fuera=let mut",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign to immutable argument `gotas`",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign to immutable argument `gotas`\n --> src/main.rs:2:5\n  |\n2 |     gotas -= 5;\n  |     ^^^^^^^^^^ cannot assign to immutable argument\n  |\nhelp: consider making this binding mutable\n  |\n1 | fn engrasar(mut gotas: u32) -> u32 {\n  |             +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign to immutable argument",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 7,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n --> src/main.rs:7:9\n  |\n7 |     let mut gotas = 30;\n  |         ----^^^^^\n  |         |\n  |         help: remove this `mut`\n  |\n  = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto dentro=let mut gotas, fuera=let",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected pattern, found `let`",
+          "linea": 1,
+          "columna": 13,
+          "texto": "error: expected pattern, found `let`\n --> src/main.rs:1:13\n  |\n1 | fn engrasar(let mut gotas: u32) -> u32 {\n  |             ^^^\n  |\nhelp: remove the unnecessary `let` keyword\n  |\n1 - fn engrasar(let mut gotas: u32) -> u32 {\n1 + fn engrasar(mut gotas: u32) -> u32 {\n  |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "remove the unnecessary `let` keyword"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto dentro=gotas: mut, fuera=let",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected type, found keyword `mut`",
+          "linea": 1,
+          "columna": 20,
+          "texto": "error: expected type, found keyword `mut`\n --> src/main.rs:1:20\n  |\n1 | fn engrasar(gotas: mut: u32) -> u32 {\n  |                    ^^^ expected type",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected type",
+              "linea": 1
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `gotas` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `gotas` in this scope\n --> src/main.rs:2:5\n  |\n2 |     gotas -= 5;\n  |     ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `gotas` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `gotas` in this scope\n --> src/main.rs:3:5\n  |\n3 |     gotas\n  |     ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

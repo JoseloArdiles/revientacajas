@@ -1,0 +1,48 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R03.6. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/03-calle-de-los-oficios/retos/R03.6-parametro-sin-etiqueta.toml
+---
+{
+  "reto": "R03.6",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `:`, `@`, or `|`, found `)`",
+          "linea": 1,
+          "columna": 11,
+          "texto": "error: expected one of `:`, `@`, or `|`, found `)`\n --> src/main.rs:1:11\n  |\n1 | fn doble(x) -> u32 {\n  |           ^ expected one of `:`, `@`, or `|`\n  |\nhelp: if this is a parameter name, give it a type\n  |\n1 | fn doble(x: TypeName) -> u32 {\n  |           ++++++++++\nhelp: if this is a type, explicitly ignore the parameter name\n  |\n1 | fn doble(_: x) -> u32 {\n  |          ++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `:`, `@`, or `|`",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is a parameter name, give it a type"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is a type, explicitly ignore the parameter name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "Son 15 pasos\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

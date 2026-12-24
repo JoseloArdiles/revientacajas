@@ -1,0 +1,109 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.49"
+tipo = "hueco"
+titulo = "Un taller de memoria"
+nivel = "N2"
+conceptos = ["C03.3", "C03.2", "C03.5"]
+estado = "borrador"
+enunciado = "De memoria, la función `bonus`: su firma y su cuenta. Recibe `intentos` y devuelve 10 monedas por cada uno. Las dos cosas son `u32`:"
+codigo = '''
+fn parte_de_cada_uno(botin: u32, ladrones: u32) -> u32 {
+    botin / ladrones
+}
+
+fn lo_que_sobra(botin: u32, ladrones: u32) -> u32 {
+    botin % ladrones
+}
+
+@@firma@@
+    @@cuenta@@
+}
+
+fn main() {
+    let caja = 1000;
+    let parte = parte_de_cada_uno(caja, 3);
+    let sobra = lo_que_sobra(caja, 3);
+    println!("Parte: {parte}, sobra: {sobra}");
+    println!("Con bonus: {}", parte + bonus(4));
+}
+'''
+libro = "3.3"
+explicacion = """
+`fn bonus(intentos: u32) -> u32 {` lo dice todo antes de empezar: cómo se llama, qué entra y qué sale. Después
+basta con la cuenta, `intentos * 10`. Como es la última línea y no lleva `;`, es lo que se entrega.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La primera línea dice cuatro cosas: que es una función, cómo se llama, qué entra y qué sale." },
+    { herramienta = "rayos_x", texto = "La línea 5 tiene la misma forma, con un parámetro más. Y mira cómo acaba la 6.", lineas = [5, 6] },
+    { herramienta = "chuleta", texto = "Otra función con un solo parámetro: `fn dias(semanas: u32) -> u32 {` y, dentro, `semanas * 7`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Parte: 333, sobra: 1
+Con bonus: 373
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "firma"
+ancho = 34
+aceptadas = [{ texto = "fn bonus(intentos: u32) -> u32 {" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "fn bonus(intentos) -> u32 {"
+malentendido = "los-parametros-no-necesitan-tipo"
+feedback = "Falta el tipo de lo que entra: `intentos: u32`. En una firma no se deduce nada."
+
+[[hueco.huecos.incorrectas]]
+texto = "fn bonus(u32 intentos) -> u32 {"
+malentendido = "el-tipo-va-delante"
+feedback = "Están el nombre y el tipo, pero al revés: primero el nombre, después dos puntos y, al final, el tipo."
+
+[[hueco.huecos.incorrectas]]
+texto = "fn bonus(intentos: u32) {"
+malentendido = "el-retorno-se-deduce"
+feedback = "Falta decir qué sale: `-> u32`. Sin la flecha, la función no entrega nada, y `main` espera un número."
+
+[[hueco.huecos.incorrectas]]
+texto = "fn bonus(intentos: u32): u32 {"
+malentendido = "la-flecha-son-dos-puntos"
+feedback = "Los dos puntos son para lo que entra. Lo que sale se escribe detrás de una flecha: `->`."
+
+[[hueco.huecos.incorrectas]]
+texto = "fn bonus(intentos: u32) -> u32"
+malentendido = "llaves-sin-pareja"
+feedback = "Casi: falta la `{` del final. La `}` de la línea 11 cierra algo que hay que haber abierto."
+
+[[hueco.huecos.incorrectas]]
+texto = "bonus(intentos: u32) -> u32 {"
+malentendido = "fn-se-puede-quitar"
+feedback = "Falta `fn` delante: le dice al Escribano que aquí empieza una función."
+
+[[hueco.huecos]]
+id = "cuenta"
+ancho = 28
+aceptadas = [
+    { texto = "intentos * 10" },
+    { texto = "10 * intentos" },
+    { texto = "return intentos * 10;", nota = "Funciona. Pero en la última línea no hace falta `return`: basta con la cuenta, sin `;`." },
+    { texto = "return intentos * 10", nota = "Funciona. Pero en la última línea no hace falta `return`: basta con la cuenta." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "intentos * 10;"
+malentendido = "punto-y-coma-devuelve"
+feedback = "La cuenta es esa, pero el `;` del final la tira. La firma promete un `u32` y solo queda la caja vacía, `()`."
+
+[[hueco.huecos.incorrectas]]
+texto = "let total = intentos * 10;"
+malentendido = "guardar-es-devolver"
+feedback = "`total` guarda el resultado, pero dentro de la función, y desaparece con ella. Falta entregarlo: quita el `let` y el `;` y deja solo la cuenta."
+
+[[hueco.huecos.incorrectas]]
+texto = 'println!("{}", intentos * 10);'
+malentendido = "imprimir-es-devolver"
+feedback = "Así el número se ve en la pantalla, pero no llega a `main`, que lo necesita para sumarlo. Hay que devolverlo."

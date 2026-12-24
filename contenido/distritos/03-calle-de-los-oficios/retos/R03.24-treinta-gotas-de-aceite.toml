@@ -1,0 +1,79 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.24"
+tipo = "arreglar"
+titulo = "Treinta gotas de aceite"
+nivel = "N2"
+conceptos = ["C03.7", "C03.2"]
+estado = "borrador"
+enunciado = "La función gasta 5 gotas de las que recibe y dice cuántas quedan, pero no compila. Arréglalo sin poner nada que sobre, para que imprima `Había 30, quedan 25`:"
+codigo = '''
+fn engrasar(@@dentro:gotas@@: u32) -> u32 {
+    gotas -= 5;
+    gotas
+}
+
+fn main() {
+    @@fuera:let@@ gotas = 30;
+    let quedan = engrasar(gotas);
+    println!("Había {gotas}, quedan {quedan}");
+}
+'''
+libro = "3.3"
+explicacion = """
+Un [[parametro|parámetro]] nace lacrado, igual que un `let`. La función cambia el suyo en la línea 2, así que el `mut` va en
+la [[firma]]: `mut gotas: u32`. El `gotas` de `main` no cambia nunca, porque lo que entra es una copia, y no necesita nada.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Hay dos variables que se llaman `gotas`. ¿Cuál de las dos cambia?" },
+    { herramienta = "rayos_x", texto = "La línea 2 cambia el parámetro. La 9 imprime la de `main`, que tiene que seguir en 30.", lineas = [1, 2, 9] },
+    { herramienta = "chuleta", texto = "Una función que cambia lo que recibe: `fn siguiente(mut turno: u8) -> u8 { turno += 1; turno }`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0384", linea = 2 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+Había 30, quedan 25
+'''
+
+[[arreglar.arreglos]]
+zonas = { dentro = "mut gotas", fuera = "let" }
+recomendado = true
+nota = "Solo cambia la copia de dentro, y solo ella lleva `mut`."
+
+[[arreglar.incorrectos]]
+zonas = { dentro = "mut gotas", fuera = "let mut" }
+malentendido = "el-mut-de-dentro-sale-fuera"
+feedback = "Compila, pero Rust avisa de que en `main` sobra un `mut`: ahí `gotas` no cambia. El de la firma es solo para la copia."
+resultado = "compila"
+salida = '''
+Había 30, quedan 25
+'''
+
+[[arreglar.incorrectos]]
+zonas = { dentro = "gotas", fuera = "let mut" }
+malentendido = "la-funcion-cambia-el-original"
+feedback = "Falta un `mut`, sí, pero no en esa. La función no cambia la variable de `main`, sino su copia, que es el parámetro."
+resultado = "no_compila"
+errores = [{ codigo = "E0384", linea = 2 }]
+
+[[arreglar.incorrectos]]
+zonas = { dentro = "let mut gotas", fuera = "let" }
+malentendido = "el-parametro-se-crea-con-let"
+feedback = "Has puesto el `mut` donde hacía falta. El `let` sobra: un parámetro se crea al escribirlo en la firma."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 1 }]
+
+[[arreglar.incorrectos]]
+zonas = { dentro = "gotas: mut", fuera = "let" }
+malentendido = "el-parametro-se-crea-con-let"
+feedback = "La palabra es esa, pero va delante del nombre, como en `let mut`. Detrás de los dos puntos va solo el tipo."
+resultado = "no_compila"
+errores = [
+    { codigo = "sintaxis", linea = 1 },
+    { codigo = "E0425", linea = 2 },
+    { codigo = "E0425", linea = 3 },
+]

@@ -1,0 +1,88 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.22"
+tipo = "predecir_salida"
+titulo = "La revisión de la noche"
+nivel = "N2"
+conceptos = ["C03.6", "C03.3"]
+estado = "borrador"
+enunciado = "Esta función imprime por su cuenta y además devuelve un número. Se la llama dos veces. ¿Qué sale en la pantalla?"
+codigo = '''
+fn revisar(piezas: u32) -> u32 {
+    if piezas == 0 {
+        println!("Mesa vacía");
+        return 0;
+    }
+    println!("Contando");
+    piezas * 2
+}
+
+fn main() {
+    println!("{}", revisar(0));
+    println!("{}", revisar(5));
+}
+'''
+libro = "3.3"
+explicacion = """
+Con 0 piezas se entra en el `if`: imprime «Mesa vacía» y `return` acaba la función, así que a la línea 6 no se llega. Con 5
+no se entra: imprime «Contando» y entrega 10. En las dos, la función escribe **antes** que `main`, que espera el número
+para poder imprimirlo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Para cada llamada, dos preguntas: ¿qué líneas se ejecutan? ¿Y quién imprime primero?" },
+    { herramienta = "rayos_x", texto = "Sigue con el dedo la llamada de la línea 11: 2, 3, 4... ¿y luego?", lineas = [2, 4, 11] },
+    { herramienta = "chuleta", texto = "Un caso parecido:", codigo = '''
+fn barrer() -> u32 {
+    println!("Barro");
+    return 1;
+}
+
+fn main() {
+    let veces = barrer();
+    println!("Veces: {veces}");
+}
+''', salida = '''
+Barro
+Veces: 1
+''' },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Mesa vacía
+0
+Contando
+10
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Mesa vacía
+Contando
+0
+Contando
+10
+'''
+malentendido = "return-no-corta"
+feedback = "Solo sobra el primer «Contando». Con 0 piezas, el `return` de la línea 4 acaba la función: a la 6 no se llega."
+
+[[predecir_salida.conocidas]]
+salida = '''
+0
+Mesa vacía
+10
+Contando
+'''
+malentendido = "main-no-espera"
+feedback = "Están las cuatro líneas. Pero `main` no puede imprimir un número que aún no tiene: primero trabaja la función, y luego imprime él."
+
+[[predecir_salida.conocidas]]
+salida = '''
+0
+10
+'''
+malentendido = "imprimir-es-devolver"
+feedback = "Son los dos números que devuelve. Faltan los textos: un `println!` se ve en la pantalla esté en la función que esté."

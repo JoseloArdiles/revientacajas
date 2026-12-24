@@ -1,0 +1,59 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.19"
+tipo = "opcion_multiple"
+titulo = "Ochenta piezas"
+nivel = "N1"
+conceptos = ["C03.5"]
+estado = "borrador"
+enunciado = "Este programa imprime `Piezas: 80`. Si alguien pone un `;` al final de la línea 2, ¿qué entrega la función?"
+codigo = '''
+fn piezas(relojes: u32) -> u32 {
+    relojes * 40
+}
+
+fn main() {
+    println!("Piezas: {}", piezas(2));
+}
+'''
+libro = "3.3"
+explicacion = """
+`relojes * 40` es una [[expresion|expresión]] y vale 80. Con un `;` detrás es una [[sentencia]]: la cuenta se hace, el
+resultado se tira y queda `()`, el [[valor-vacio|valor vacío]]. Como la firma promete un `u32`, el Escribano ni siquiera lo
+deja compilar.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Una línea que acaba en `;` vale algo, o solo hace algo?" },
+    { herramienta = "rayos_x", texto = "La línea 2 es la última de la función. Lo que valga es lo que sale por el mostrador.", lineas = [2] },
+    { herramienta = "chuleta", texto = "En `let n = { 7 };`, `n` vale 7. En `let n = { 7; };`, ya no." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Piezas: 80
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "La caja vacía, `()`"
+correcta = true
+al_acertar = "Eso es: la cuenta se hace y se tira."
+
+[[opcion_multiple.opciones]]
+texto = "El mismo 80 que antes"
+malentendido = "punto-y-coma-devuelve"
+feedback = "Parece una manera de acabar la línea y nada más. Pero en la última de una función, el `;` tira lo que valía."
+
+[[opcion_multiple.opciones]]
+texto = "Un 0, a falta de otra cosa"
+malentendido = "sin-valor-es-cero"
+feedback = "El 80 se pierde, es verdad. Pero Rust no lo cambia por un 0: un 0 es un número, y ahí no queda ninguno."
+
+[porque]
+razones = [
+    { texto = "El `;` tira lo que valía la última línea", correcta = true },
+    { texto = "El `;` solo dice dónde acaba la línea", malentendido = "punto-y-coma-devuelve" },
+    { texto = "Si no hay resultado, Rust pone un 0", malentendido = "sin-valor-es-cero" },
+]

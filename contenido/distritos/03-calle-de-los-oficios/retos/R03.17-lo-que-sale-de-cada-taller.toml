@@ -1,0 +1,58 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.17"
+tipo = "elegir_tipo"
+titulo = "Lo que sale de cada taller"
+nivel = "N2"
+conceptos = ["C03.3", "C02.1"]
+estado = "borrador"
+enunciado = "Cuatro funciones, y a las cuatro les falta el tipo que va detrás de la flecha `->`. Elige el de cada una:"
+libro = "3.3"
+explicacion = """
+Detrás de `->` va el tipo de lo que la función [[devolver|devuelve]], y no tiene por qué parecerse a lo que recibe. Quien
+cuenta retales entrega un entero; quien saca una media, un número con decimales; quien contesta sí o no, un `bool`, y quien
+da una letra, un `char`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada fila, tapa lo que recibe. ¿Qué clase de cosa entrega: un número, una letra, un sí o no?" },
+    { herramienta = "rayos_x", texto = "El ejemplo es lo que ha entregado hoy cada función. Mira si lleva punto, comillas o ninguna de las dos cosas." },
+    { herramienta = "chuleta", texto = "Una función que recibe dos horas y dice si coinciden: `fn coinciden(una: u32, otra: u32) -> bool`." },
+]
+
+[elegir_tipo]
+modo = "tabla"
+opciones = ["u32", "f64", "bool", "char"]
+
+[[elegir_tipo.filas]]
+dato = "Recibe unos metros de tela y cuenta los retales"
+variable = "retales"
+valor = "12"
+mejor = "u32"
+feedback_general = "Los metros pueden llevar decimales, pero lo que sale es una cuenta de trozos, y no hay medio retal. Es un número sin punto: un `u32`."
+
+[[elegir_tipo.filas]]
+dato = "Recibe tres medidas y saca la media"
+variable = "media"
+valor = "82.5"
+mejor = "f64"
+feedback_general = "Aunque las medidas sean enteras, su media casi nunca lo es. El 82.5 lleva punto, y con un `u32` no habría sitio para el .5: hace falta un `f64`."
+
+[[elegir_tipo.filas]]
+dato = "Recibe un número de botones y dice si caben"
+variable = "caben"
+valor = "true"
+mejor = "bool"
+feedback_general = "El número de botones es lo que entra. Lo que sale es la respuesta a «¿caben?», un sí o un no, y para eso está el `bool`."
+
+[[elegir_tipo.filas]]
+dato = "Recibe una cintura y da la letra de la talla"
+variable = "talla"
+valor = "'M'"
+mejor = "char"
+feedback_general = "La cintura es un número, sí, y es lo que entra. Por el mostrador sale una sola letra, entre comillas simples: un `char`."
+
+[porque]
+razones = [
+    { texto = "Detrás de la flecha va el tipo de lo que se entrega", correcta = true },
+    { texto = "Detrás de la flecha va el mismo tipo que entra", malentendido = "sale-lo-mismo-que-entra" },
+    { texto = "La flecha solo hace falta si lo que sale es un número", malentendido = "el-retorno-se-deduce" },
+]

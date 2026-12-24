@@ -1,0 +1,56 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.28"
+tipo = "ordenar"
+titulo = "La mitad, por adelantado"
+nivel = "N3"
+conceptos = ["C03.4"]
+estado = "borrador"
+enunciado = "El relojero cobra 20 por hora y 10 por la caja, y la mitad de todo se paga antes de empezar. Monta el bloque para que imprima `Adelanto: 45`. Sobran dos líneas:"
+codigo = '''
+fn main() {
+    let adelanto = {
+        let horas = 4;
+        let trabajo = horas * 20;
+        let total = trabajo + 10;
+        total / 2
+    };
+    println!("Adelanto: {adelanto}");
+}
+'''
+libro = "3.3"
+explicacion = """
+Cada línea usa la anterior: horas, trabajo y total. La última, `total / 2`, va sin `;` ni `let`, porque es la que da valor al
+bloque: 45. Las que sobran hacen la misma cuenta, pero una la tira y la otra la guarda en una variable que desaparece al cerrar
+el bloque.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué línea tiene que quedar la última para que el bloque valga algo?" },
+    { herramienta = "rayos_x", texto = "Hay tres líneas que dividen entre 2. En una sobra un `;`, y en otra, un `let` entero." },
+    { herramienta = "chuleta", texto = "`let doble = { let n = 6; n * 2 };` guarda un 12. Con `n * 2;` no guardaría ningún número." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Adelanto: 45
+'''
+
+[ordenar]
+fijas = [1, 2, 7, 8, 9]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "total / 2;"
+sustituye = 6
+malentendido = "punto-y-coma-devuelve"
+feedback = "La cuenta es esa, pero el `;` tira el resultado: el bloque se queda sin valor y no hay nada que imprimir."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 8 }]
+
+[[ordenar.trampas]]
+texto = "let mitad = total / 2;"
+sustituye = 6
+malentendido = "el-bloque-vale-su-ultimo-let"
+feedback = "Guarda el 45 en `mitad`, y `mitad` desaparece al cerrar el bloque. El bloque vale su última línea sin `;`, y aquí no hay ninguna."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 8 }]

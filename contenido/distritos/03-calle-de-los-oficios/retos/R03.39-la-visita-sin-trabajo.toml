@@ -1,0 +1,355 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.39"
+tipo = "escribir"
+titulo = "La visita sin trabajo"
+nivel = "N3"
+conceptos = ["C03.6", "C03.3"]
+estado = "borrador"
+enunciado = "La cerrajera cobra 10 por ir y 20 por hora. Si no trabaja ninguna hora, no cobra nada, y ahora mismo `cobro(0)` da 10. Añade a la función lo que falta para que imprima `Cuesta 0` y `Cuesta 50`:"
+libro = "3.3"
+explicacion = """
+El caso distinto se resuelve lo primero: `if horas == 0 { return 0; }`. Si no hay horas, la función entrega un 0 y acaba
+ahí. Si las hay, no se entra en el `if` y se llega a la cuenta de siempre. Sin `return`, el 0 se quedaría dentro del `if` y el
+programa no compilaría.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La cuenta de la última línea sirve para casi todo. ¿Para qué número de horas no?" },
+    { herramienta = "rayos_x", texto = "Lo que falta va antes de la cuenta: un `if` que compare `horas` con 0 y, dentro de sus llaves, la salida." },
+    { herramienta = "chuleta", texto = "Un caso parecido, con un tope:", codigo = '''
+fn descuento(compras: u32) -> u32 {
+    if compras == 10 {
+        return 50;
+    }
+    compras * 2
+}
+
+fn main() {
+    println!("{}", descuento(10));
+    println!("{}", descuento(3));
+}
+''', salida = '''
+50
+6
+''' },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Cuesta 0
+Cuesta 50
+'''
+
+[escribir]
+forma = "programa"
+red = true
+nombres = ["cobro"]
+plantilla = '''
+fn cobro(horas: u32) -> u32 {
+    horas * 20 + 10
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+'''
+# La salida antes de tiempo se puede escribir de varias formas, y la cuenta, en cualquier orden.
+aceptados = [
+'''
+fn cobro(horas: u32) -> u32 {
+    if horas == 0 {
+        return 0;
+    }
+    horas * 20 + 10
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+''',
+'''
+fn cobro(horas: u32) -> u32 {
+    if horas == 0 {
+        return 0;
+    }
+    return horas * 20 + 10;
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+''',
+'''
+fn cobro(horas: u32) -> u32 {
+    if horas < 1 {
+        return 0;
+    }
+    horas * 20 + 10
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+''',
+'''
+fn cobro(horas: u32) -> u32 {
+    if horas < 1 {
+        return 0;
+    }
+    return horas * 20 + 10;
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+''',
+'''
+fn cobro(horas: u32) -> u32 {
+    if horas > 0 {
+        return horas * 20 + 10;
+    }
+    0
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+''',
+'''
+fn cobro(horas: u32) -> u32 {
+    if horas == 0 {
+        return 0;
+    }
+    10 + horas * 20
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+''',
+'''
+fn cobro(horas: u32) -> u32 {
+    if horas == 0 {
+        return 0;
+    }
+    return 10 + horas * 20;
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+''',
+'''
+fn cobro(horas: u32) -> u32 {
+    if horas < 1 {
+        return 0;
+    }
+    10 + horas * 20
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+''',
+'''
+fn cobro(horas: u32) -> u32 {
+    if horas < 1 {
+        return 0;
+    }
+    return 10 + horas * 20;
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+''',
+'''
+fn cobro(horas: u32) -> u32 {
+    if horas > 0 {
+        return 10 + horas * 20;
+    }
+    0
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+''',
+'''
+fn cobro(horas: u32) -> u32 {
+    if horas == 0 {
+        return 0;
+    }
+    20 * horas + 10
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+''',
+'''
+fn cobro(horas: u32) -> u32 {
+    if horas == 0 {
+        return 0;
+    }
+    return 20 * horas + 10;
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+''',
+'''
+fn cobro(horas: u32) -> u32 {
+    if horas < 1 {
+        return 0;
+    }
+    20 * horas + 10
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+''',
+'''
+fn cobro(horas: u32) -> u32 {
+    if horas < 1 {
+        return 0;
+    }
+    return 20 * horas + 10;
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+''',
+'''
+fn cobro(horas: u32) -> u32 {
+    if horas > 0 {
+        return 20 * horas + 10;
+    }
+    0
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+''',
+'''
+fn cobro(horas: u32) -> u32 {
+    if horas == 0 {
+        return 0;
+    }
+    10 + 20 * horas
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+''',
+'''
+fn cobro(horas: u32) -> u32 {
+    if horas == 0 {
+        return 0;
+    }
+    return 10 + 20 * horas;
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+''',
+'''
+fn cobro(horas: u32) -> u32 {
+    if horas < 1 {
+        return 0;
+    }
+    10 + 20 * horas
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+''',
+'''
+fn cobro(horas: u32) -> u32 {
+    if horas < 1 {
+        return 0;
+    }
+    return 10 + 20 * horas;
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+''',
+'''
+fn cobro(horas: u32) -> u32 {
+    if horas > 0 {
+        return 10 + 20 * horas;
+    }
+    0
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+''',
+'''
+fn cobro(horas: u32) -> u32 {
+    if horas == 0 {
+        return 0
+    }
+    horas * 20 + 10
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+''',
+'''
+fn cobro(horas: u32) -> u32 {
+    if horas == 0 {
+        return horas;
+    }
+    horas * 20 + 10
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+''',
+'''
+fn cobro(horas: u32) -> u32 {
+    if horas == 0 { 0 } else { horas * 20 + 10 }
+}
+
+fn main() {
+    println!("Cuesta {}", cobro(0));
+    println!("Cuesta {}", cobro(2));
+}
+''',
+]

@@ -1,0 +1,40 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R03.31. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/03-calle-de-los-oficios/retos/R03.31-una-funcion-que-no-aparece.toml
+---
+{
+  "reto": "R03.31",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `diente` in this scope",
+          "linea": 2,
+          "columna": 29,
+          "texto": "error[E0425]: cannot find function `diente` in this scope\n --> src/main.rs:2:29\n  |\n2 |     println!(\"Dientes: {}\", diente(5));\n  |                             ^^^^^^ not found in this scope\n  |\nnote: similarly named function `dientes` defined here\n --> src/main.rs:5:1\n  |\n5 | fn dientes(llaves: u32) -> u32 {\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nhelp: a function with a similar name exists\n  |\n2 |     println!(\"Dientes: {}\", dientes(5));\n  |                                   +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "similarly named function `dientes` defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a function with a similar name exists"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

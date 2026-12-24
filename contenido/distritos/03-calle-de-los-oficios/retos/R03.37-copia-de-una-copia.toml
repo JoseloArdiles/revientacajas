@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.37"
+tipo = "predecir_salida"
+titulo = "Copia de una copia"
+nivel = "N3"
+conceptos = ["C03.3", "C03.1"]
+estado = "borrador"
+enunciado = "La función imprime y además devuelve, y `main` la llama dos veces en la misma línea. ¿Qué sale en la pantalla?"
+codigo = '''
+fn copiar(llaves: u32) -> u32 {
+    println!("Copio {llaves}");
+    llaves * 2
+}
+
+fn main() {
+    let total = copiar(copiar(3)) + 1;
+    println!("Total: {total}");
+}
+'''
+libro = "3.3"
+explicacion = """
+Para llamar a la de fuera hace falta saber qué se le entrega, así que primero trabaja la de dentro: recibe 3, lo imprime y
+devuelve 6. La de fuera recibe ese 6, lo imprime y devuelve 12. La llamada entera vale 12, y con el 1 son 13.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Hay una llamada dentro de otra. ¿Cuál se puede hacer ya, y cuál tiene que esperar?" },
+    { herramienta = "rayos_x", texto = "En la línea 7, cambia `copiar(3)` por el número que devuelve. Queda una sola llamada.", lineas = [7] },
+    { herramienta = "chuleta", texto = "Con `fn mas(n: u32) -> u32 { n + 5 }`, `mas(mas(1))` es lo mismo que `mas(6)`: vale 11." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Copio 3
+Copio 6
+Total: 13
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Copio 6
+Copio 3
+Total: 13
+'''
+malentendido = "main-no-espera"
+feedback = "Las tres frases están bien. Pero la llamada de fuera necesita un 6 para empezar, y ese 6 lo da la de dentro: va primero."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Copio 3
+Copio 3
+Total: 7
+'''
+malentendido = "la-llamada-vale-su-argumento"
+feedback = "Son dos llamadas, sí. A la segunda no le llega el 3, sino lo que ha devuelto la primera: `copiar(3)` vale 6."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Copio 3
+Total: 7
+'''
+malentendido = "una-llamada-por-funcion"
+feedback = "Eso sería con una sola llamada. Hay dos, una dentro de otra, y cada una imprime su frase y dobla lo que recibe."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Total: 13
+'''
+malentendido = "imprimir-es-devolver"
+feedback = "La cuenta está perfecta. Falta lo que imprime la función: un `println!` se ve en la pantalla aunque no esté en `main`."

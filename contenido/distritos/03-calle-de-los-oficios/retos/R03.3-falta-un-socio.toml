@@ -1,0 +1,74 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.3"
+tipo = "compila"
+titulo = "Falta un socio"
+nivel = "N2"
+conceptos = ["C03.2", "C03.1"]
+estado = "borrador"
+enunciado = "Hay 900 monedas para repartir. ¿Compila este programa? Si no compila, ¿por qué?"
+codigo = '''
+fn repartir(botin: u32, ladrones: u32) -> u32 {
+    botin / ladrones
+}
+
+fn main() {
+    let parte = repartir(900);
+    println!("{parte}");
+}
+'''
+libro = "3.3"
+explicacion = """
+La firma tiene dos [[parametro|parámetros]] y la llamada entrega un solo [[argumento]]: artículo E0061. Rust no rellena lo
+que falta con un 0 ni con un 1. La propuesta de la ficha, `repartir(900, /* u32 */)`, tampoco se copia tal cual: en ese
+sitio va el número de ladrones.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas ventanillas tiene esta función? ¿Se han llenado todas?" },
+    { herramienta = "rayos_x", texto = "Cuenta los nombres de la línea 1 y los números de la 6.", lineas = [1, 6] },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+fn sumar(uno: u32, otro: u32, mas: u32) -> u32 {
+    uno + otro + mas
+}
+
+fn main() {
+    println!("En total, {}", sumar(5, 6, 7));
+}
+''', salida = '''
+En total, 18
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0061", linea = 6 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "La función pide dos datos y recibe uno"
+correcto = true
+
+[[compila.motivos]]
+texto = "`parte` se crea sin decir de qué tipo es"
+malentendido = "el-tipo-se-escribe-siempre"
+feedback = "Ahí no hace falta: `repartir` devuelve un `u32`, así que `parte` también lo es. En un `let` se puede callar; en una firma, no."
+
+[[compila.motivos]]
+texto = "`ladrones` no tiene ningún valor en la línea 1"
+malentendido = "la-firma-lleva-el-valor"
+feedback = "Ahí no tiene que tenerlo: en la firma va el nombre y el tipo, y el valor llega con la llamada. Es en la línea 6 donde falta."
+
+[[compila.salidas]]
+salida = '''
+900
+'''
+malentendido = "lo-que-falta-vale-cero"
+feedback = "Saldría eso si Rust pusiera un 1 donde falta el dato. No inventa valores: hay que entregar uno por cada parámetro."
+
+[[compila.salidas]]
+salida = '''
+0
+'''
+malentendido = "lo-que-falta-vale-cero"
+feedback = "En otros lenguajes, lo que falta vale 0. En Rust no hay valores de relleno, y además dividir entre 0 detendría el programa."

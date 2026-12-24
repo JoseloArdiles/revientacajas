@@ -1,0 +1,49 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R03.3. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/03-calle-de-los-oficios/retos/R03.3-falta-un-socio.toml
+---
+{
+  "reto": "R03.3",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0061",
+          "mensaje": "this function takes 2 arguments but 1 argument was supplied",
+          "linea": 6,
+          "columna": 17,
+          "texto": "error[E0061]: this function takes 2 arguments but 1 argument was supplied\n --> src/main.rs:6:17\n  |\n6 |     let parte = repartir(900);\n  |                 ^^^^^^^^----- argument #2 of type `u32` is missing\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn repartir(botin: u32, ladrones: u32) -> u32 {\n  |    ^^^^^^^^             -------------\nhelp: provide the argument\n  |\n6 |     let parte = repartir(900, /* u32 */);\n  |                             +++++++++++",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "argument #2 of type `u32` is missing",
+              "linea": 6
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "provide the argument"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "En total, 18\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

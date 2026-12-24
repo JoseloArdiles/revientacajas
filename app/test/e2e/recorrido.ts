@@ -14,7 +14,8 @@ export const descansar = (page: Page) => page.waitForTimeout(700);
 /** Ferro señala cada cosa la primera vez: se le dice «Entendido» y se sigue. Cómo lo hace, en `ferro.spec.ts`. */
 export async function sinConsejos(page: Page) {
 	const entendido = page.getByRole('button', { name: 'Entendido' });
-	await page.addLocatorHandler(entendido, () => entendido.click());
+	// Pulsar lo que señala también lo quita: el botón puede irse justo antes de darle, y entonces ya está hecho.
+	await page.addLocatorHandler(entendido, () => entendido.click({ timeout: 1000 }).catch(() => undefined));
 }
 
 /** Importa una partida ya empezada y entra con ella: en el plano o adonde se diga. */

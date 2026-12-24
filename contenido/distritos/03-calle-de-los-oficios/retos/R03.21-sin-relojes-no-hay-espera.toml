@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.21"
+tipo = "hueco"
+titulo = "Sin relojes no hay espera"
+nivel = "N2"
+conceptos = ["C03.6"]
+estado = "borrador"
+enunciado = "El relojero tarda tres días por reloj, y uno más en probarlos. Si no hay relojes, no hay espera: escribe la línea que entrega un 0 y acaba ahí mismo:"
+codigo = '''
+fn espera(relojes: u32) -> u32 {
+    if relojes == 0 {
+        @@salir@@
+    }
+    relojes * 3 + 1
+}
+
+fn main() {
+    println!("Días: {}", espera(0));
+    println!("Días: {}", espera(2));
+}
+'''
+libro = "3.3"
+explicacion = """
+`return 0;` entrega el 0 y acaba la función en ese momento. Un `0` a secas no basta: entre las llaves de un `if` no es la
+última línea de la función, sino la del `if`, y la función todavía tendría trabajo. Con 2 relojes no se entra ahí, y se
+llega a la última línea, que entrega 7.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué palabra entrega un valor y sale de la función sin llegar al final?" },
+    { herramienta = "rayos_x", texto = "Si en la línea 3 no se sale, se sigue por la 5. ¿Cuánto daría con 0 relojes?", lineas = [3, 5] },
+    { herramienta = "chuleta", texto = "Una función que no pasa de 10: `if n == 11 { return 10; }`, y debajo, `n`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Días: 0
+Días: 7
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "salir"
+ancho = 14
+aceptadas = [
+    { texto = "return 0;" },
+    { texto = "return 0", nota = "Funciona igual sin el `;`. Lo normal es ponerlo: así se ve que ahí acaba algo." },
+    { texto = "return relojes;", nota = "También vale: ahí `relojes` es 0. Con el 0 escrito se entiende antes." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "0"
+malentendido = "el-valor-del-if-sale"
+feedback = "Sin `;`, el 0 es lo que vale el `if`, no lo que entrega la función: esa sigue por la línea 5. Falta la palabra que sale de ella."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 3 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "0;"
+malentendido = "return-no-corta"
+feedback = "Compila, pero ese 0 se tira y la función sigue por la línea 5: con 0 relojes diría 1 día. Hay que salir ahí mismo."
+resultado = "compila"
+salida = '''
+Días: 1
+Días: 7
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = 'println!("0");'
+malentendido = "imprimir-es-devolver"
+feedback = "El 0 saldría en la pantalla, y la función seguiría por la línea 5 como si nada. Imprimir no entrega ni termina."

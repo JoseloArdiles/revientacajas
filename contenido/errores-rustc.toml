@@ -126,6 +126,22 @@ texto = "Una constante no puede ser `mut`."
 patron = 'negative integers cannot be used to index on a `[^`]+`'
 texto = "Un número negativo no vale como posición."
 
+[[error.mensajes]]
+patron = 'free function without a body'
+texto = "A esta función le falta el cuerpo: lo que va entre llaves."
+
+[[error.mensajes]]
+patron = 'expected pattern, found `let`'
+texto = "Se esperaba el nombre de un parámetro y aparece `let`."
+
+[[error.mensajes]]
+patron = 'expected type, found keyword `(?P<h>[^`]+)`'
+texto = "Se esperaba un tipo y aparece `{h}`."
+
+[[error.mensajes]]
+patron = '`(?P<p>and|or)` is not a logical operator'
+texto = "`{p}` no une condiciones: en Rust se hace con signos."
+
 [[error.etiquetas]]
 patron = 'unexpected token'
 texto = "Aquí me he dado cuenta: esto ya no encaja."
@@ -145,6 +161,14 @@ texto = "Aquí iba un nombre."
 [[error.etiquetas]]
 patron = 'unexpected closing delimiter'
 texto = "Esto cierra algo que nadie ha abierto."
+
+[[error.etiquetas]]
+patron = 'this opening brace\.\.\.'
+texto = "Lo que se abre aquí..."
+
+[[error.etiquetas]]
+patron = '\.\.\.matches this closing brace'
+texto = "...se cierra aquí."
 
 [[error.etiquetas]]
 patron = 'caused by the macro expansion here'
@@ -169,6 +193,10 @@ texto = "Con `const` no puede ir `mut`."
 [[error.etiquetas]]
 patron = 'cannot use a negative integer for indexing on `[^`]+`'
 texto = "Las posiciones empiezan en el 0: no hay ninguna por debajo."
+
+[[error.etiquetas]]
+patron = 'expected type'
+texto = "Aquí iba un tipo."
 
 [[error.ayudas]]
 patron = 'the usage of `(?P<m>[^`]+)` is likely invalid in item context'
@@ -289,6 +317,25 @@ patron = 'to access an element starting from the end of the `[^`]+`, compute the
 texto = "Sugerencia: para contar desde el final, reste a la longitud: `len() - 1` es la última posición."
 valoracion = "util"
 
+[[error.ayudas]]
+patron = 'provide a definition for the function'
+texto = "Sugerencia: escriba el cuerpo entre llaves. Si lo que quería era llamarla, lo que sobra es el `fn`."
+valoracion = "trampa"
+
+[[error.ayudas]]
+patron = 'remove the unnecessary `let` keyword'
+texto = "Sugerencia: quite el `let`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'unlike in e\.g\., Python and PHP, `&&` and `\|\|` are used for logical operators'
+texto = "En Python y en PHP se escribe con palabras. En Rust, con `&&` y `||`."
+
+[[error.ayudas]]
+patron = 'use `(?P<s>&&|\|\|)` to perform logical (?:con|dis)junction'
+texto = "Sugerencia: escriba `{s}`."
+valoracion = "util"
+
 [[error.arreglos]]
 texto = "Ve al sitio que señala la flecha `-->` y compara esa línea con otra parecida que funcione."
 coste = "Ninguno."
@@ -396,8 +443,8 @@ coste = "Ninguno."
 
 [[error]]
 codigo = "E0277"
-titulo = "Pides una cuenta o una operación que esos tipos no saben hacer"
-articulo = "Artículo E0277: esa operación no consta para esos moldes."
+titulo = "Pides algo que ese tipo no sabe hacer"
+articulo = "Artículo E0277: eso no consta entre lo que sabe hacer ese molde."
 libro = "3.2"
 
 [[error.mensajes]]
@@ -432,6 +479,14 @@ texto = "Estos dos tipos no se pueden comparar."
 patron = 'the type `\[[^`]+\]` cannot be indexed by `(?P<t>[^`]+)`'
 texto = "Una posición no se puede pedir con un `{t}`."
 
+[[error.mensajes]]
+patron = "`(?P<t>[^`]+)` doesn't implement `std::fmt::Display`"
+texto = "`{t}` no se puede imprimir así."
+
+[[error.mensajes]]
+patron = '`\{integer\}` is not an iterator'
+texto = "Un número suelto no se puede recorrer con un `for`."
+
 [[error.etiquetas]]
 patron = 'no implementation for `\{(?:integer|float)\} (?P<o>[^ `]+) \{(?:integer|float)\}`'
 texto = "Aquí. Un lado es entero y el otro lleva decimales: no hay `{o}` para esa mezcla."
@@ -464,6 +519,18 @@ texto = "Las posiciones se piden con un `usize`."
 patron = '`&?(?P<t>\w+)` implements `(?:Add|Sub|Mul|Div|Rem)(?:<[^`]+>)?`'
 texto = "Un `{t}` sí hace esa cuenta con otro `{t}`."
 
+[[error.etiquetas]]
+patron = '`(?P<t>[^`]+)` cannot be formatted with the default formatter'
+texto = "Lo que llega aquí es `{t}`, y no sé cómo escribirlo en un texto."
+
+[[error.etiquetas]]
+patron = 'required by this formatting parameter'
+texto = "Este es el hueco en el que iba."
+
+[[error.etiquetas]]
+patron = '`\{integer\}` is not an iterator'
+texto = "Aquí iba algo con varias piezas, y esto es un solo número."
+
 [[error.ayudas]]
 patron = 'the trait `(?:(?:Add|Sub|Mul|Div|Rem)(?:Assign)?|PartialEq)<[^`]+>` is not implemented for `[^`]+`'
 texto = "Lo mismo, con nombres de oficio: ese tipo no sabe hacer esa cuenta con el otro."
@@ -493,6 +560,28 @@ texto = "El tipo que sí vale es `usize`."
 patron = 'required for `[^`]+` to implement `Index<[^`]+>`'
 texto = "Lo pide la forma de abrir un casillero por su posición."
 
+[[error.ayudas]]
+patron = 'the trait `(?:std::fmt::)?Display` is not implemented for `(?P<t>[^`]+)`'
+texto = "Lo mismo, con nombres de oficio: `{t}` no sabe convertirse en texto."
+
+[[error.ayudas]]
+patron = 'in format strings you may be able to use `\{:\?\}` \(or `\{:#\?\}` for pretty-print\) instead'
+texto = "Con `{:?}` algunos valores sí se imprimen. Si lo que llega es `()`, no es eso: falta el valor."
+valoracion = "trampa"
+
+[[error.ayudas]]
+patron = 'the trait `Iterator` is not implemented for `\{integer\}`'
+texto = "Lo mismo, con nombres de oficio: un número no sabe dar sus piezas de una en una."
+
+[[error.ayudas]]
+patron = 'if you want to iterate between `start` until a value `end`, use the exclusive range syntax `start\.\.end` or the inclusive range syntax `start\.\.=end`'
+texto = "Sugerencia: para ir de un número a otro, escriba un rango: `0..5` se para antes del 5; `0..=5` lo incluye."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'required for `\{integer\}` to implement `IntoIterator`'
+texto = "Lo pide el `for`, que necesita algo que recorrer."
+
 [[error.arreglos]]
 texto = "Escribe los dos números del mismo tipo: `10.0 + 2.5`."
 coste = "Ninguno."
@@ -500,6 +589,10 @@ coste = "Ninguno."
 [[error.arreglos]]
 texto = "Convierte uno de los dos a la vista: `lingotes as f64 * precio`."
 coste = "De decimal a entero se cortan los decimales; al revés, ninguno."
+
+[[error.arreglos]]
+texto = "Si lo que no se puede imprimir es `()`, falta el valor: mira si la función o el bloque acaba en un `;` de más."
+coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
 # E0284: falta el tipo y no hay de dónde deducirlo
@@ -558,6 +651,10 @@ libro = "3.2"
 patron = 'mismatched types'
 texto = "Los moldes no coinciden."
 
+[[error.mensajes]]
+patron = '`if` and `else` have incompatible types'
+texto = "Las dos ramas de este `if` no entregan el mismo tipo."
+
 [[error.etiquetas]]
 patron = 'expected `(?P<e>[^`]+)`, found `\(\)`'
 texto = "Se esperaba `{e}` y lo que llega es la caja vacía, `()`."
@@ -605,6 +702,18 @@ texto = "El molde lo pide el tipo de la constante."
 [[error.etiquetas]]
 patron = 'expected due to this'
 texto = "El molde lo pide esto."
+
+[[error.etiquetas]]
+patron = 'expected `(?P<e>[^`]+)` because of return type'
+texto = "El taller promete entregar un `{e}`."
+
+[[error.etiquetas]]
+patron = '`if` expressions without `else` arms expect their inner expression to be `\(\)`'
+texto = "Un `if` como este, sin nada detrás, no puede dejar ningún valor."
+
+[[error.etiquetas]]
+patron = 'expected because of this'
+texto = "El molde lo fijó esta primera rama."
 
 [[error.ayudas]]
 patron = 'remove this semicolon to return this value'
@@ -666,6 +775,16 @@ patron = 'replace the comma with a semicolon to create an array'
 texto = "Sugerencia: con un `;` se repite el primer valor muchas veces. Si quería dos datos distintos, no es eso."
 valoracion = "trampa"
 
+[[error.ayudas]]
+patron = 'you might have meant to return this value'
+texto = "Sugerencia: si el taller tiene que entregar ese valor y acabar ahí, ponga delante `return`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = "you can convert an? `(?P<a>[^`]+)` to an? `(?P<b>[^`]+)` and panic if the converted value doesn't fit"
+texto = "Sugerencia: convertir el `{a}` en `{b}` y detener el programa si no cabe. Suele bastar con que los dos sean del mismo tipo."
+valoracion = "trampa"
+
 [[error.arreglos]]
 texto = "Cambia el valor o la anotación para que los dos sean del mismo tipo."
 coste = "Ninguno."
@@ -677,6 +796,49 @@ coste = "Ninguno."
 [[error.arreglos]]
 texto = "Convierte el valor: `.to_string()`, `.parse()`..."
 coste = "Según la conversión: puede reservar memoria o fallar."
+
+# ---------------------------------------------------------------------------------------------
+# E0317: un `if` que entrega un valor y no tiene `else`
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0317"
+titulo = "A un `if` que entrega un valor le falta su `else`"
+articulo = "Artículo E0317: sin `else`, puede que no llegue ningún valor."
+libro = "3.5"
+
+[[error.mensajes]]
+patron = '`if` may be missing an `else` clause'
+texto = "A este `if` le falta su `else`."
+
+[[error.etiquetas]]
+patron = 'expected `(?P<e>[^`]+)`, found `\(\)`'
+texto = "Se esperaba `{e}`. Si la condición da `false`, lo que llega es la caja vacía, `()`."
+
+[[error.etiquetas]]
+patron = 'expected integer, found `\(\)`'
+texto = "Se esperaba un número entero. Si la condición da `false`, lo que llega es la caja vacía, `()`."
+
+[[error.etiquetas]]
+patron = 'found here'
+texto = "Este valor solo llega si la condición da `true`."
+
+[[error.ayudas]]
+patron = '`if` expressions without `else` evaluate to `\(\)`'
+texto = "Un `if` sin `else` vale `()`: la caja vacía."
+
+[[error.ayudas]]
+patron = 'consider adding an `else` block that evaluates to the expected type'
+texto = "Sugerencia: añada un `else` que entregue un valor del mismo tipo."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Añade un `else` con un valor del mismo tipo: `else { \"Aprendiz\" }`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si no necesitas ningún valor, quita el `let` y deja el `if` solo."
+coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
 # E0381: leer lo que aún no tiene valor
@@ -785,6 +947,10 @@ guion = "G01-el-casillero-lacrado"
 patron = 'cannot assign twice to immutable variable `(?P<v>[^`]+)`'
 texto = "No se puede dar otro valor a `{v}`: no es `mut`."
 
+[[error.mensajes]]
+patron = 'cannot assign to immutable argument `(?P<v>[^`]+)`'
+texto = "No se puede dar otro valor a `{v}`: es un parámetro, y no lleva `mut`."
+
 [[error.etiquetas]]
 patron = 'first assignment to `(?P<v>[^`]+)`'
 texto = "Aquí recibe `{v}` su primer valor."
@@ -793,9 +959,13 @@ texto = "Aquí recibe `{v}` su primer valor."
 patron = 'cannot assign twice to immutable variable'
 texto = "Y aquí se le quiere dar otro."
 
+[[error.etiquetas]]
+patron = 'cannot assign to immutable argument'
+texto = "Aquí se le quiere dar otro valor."
+
 [[error.ayudas]]
 patron = 'consider making this binding mutable'
-texto = "Sugerencia: declárela con `let mut`."
+texto = "Sugerencia: ponga `mut` delante del nombre."
 valoracion = "util"
 
 [[error.arreglos]]
@@ -804,6 +974,10 @@ coste = "Ninguno."
 
 [[error.arreglos]]
 texto = "Si es un valor nuevo, crea otra variable con `let`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si es un parámetro, el `mut` va en la firma: `fn gastar(mut botin: u32)`."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
@@ -867,6 +1041,10 @@ texto = "No encuentro nada que se llame `{v}` en este sitio."
 patron = 'cannot find type `(?P<t>[^`]+)` in this scope'
 texto = "No encuentro ningún tipo que se llame `{t}`."
 
+[[error.mensajes]]
+patron = 'cannot find function `(?P<f>[^`]+)` in this scope'
+texto = "No encuentro ninguna función que se llame `{f}`."
+
 [[error.etiquetas]]
 patron = 'not found in this scope'
 texto = "Nadie se llama así por aquí."
@@ -909,6 +1087,15 @@ valoracion = "util"
 patron = 'you may want to use a bool value instead(?: \(notice the capitalization\))?'
 texto = "Sugerencia: escriba `true` o `false`, en minúsculas."
 valoracion = "util"
+
+[[error.ayudas]]
+patron = 'a function with a similar name exists'
+texto = "Sugerencia: hay una función con un nombre muy parecido."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'similarly named function `(?P<f>[^`]+)` defined here'
+texto = "La función que más se parece, `{f}`, está aquí."
 
 [[error.arreglos]]
 texto = "Compara el nombre letra a letra con el de la línea del `let`."

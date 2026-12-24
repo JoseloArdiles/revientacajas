@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R03.32"
+tipo = "compila"
+titulo = "Seis dientes por llave"
+nivel = "N2"
+conceptos = ["C03.5", "C03.3"]
+estado = "borrador"
+enunciado = "La función guarda la cuenta en `total`, y en la línea siguiente solo está `total`. ¿Compila este programa?"
+codigo = '''
+fn dientes(llaves: u32) -> u32 {
+    let total = llaves * 6;
+    total;
+}
+
+fn main() {
+    println!("Dientes: {}", dientes(2));
+}
+'''
+libro = "3.3"
+explicacion = """
+`total` es una expresión y vale 12. Con el `;` detrás pasa a ser una [[sentencia]]: el 12 se tira, y la función acaba sin
+entregar nada. La [[firma]] promete un `u32`, así que no compila. Basta con quitar ese `;`. El de la línea 2 sí hace falta,
+porque ahí hay un `let`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La firma promete un `u32`. ¿Qué línea lo entrega?" },
+    { herramienta = "rayos_x", texto = "Compara el final de la línea 3 con lo que has visto en otras funciones que devuelven algo.", lineas = [1, 3] },
+    { herramienta = "chuleta", texto = "`{ let n = 4; n }` vale 4. `{ let n = 4; n; }` no vale nada: es `()`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 1 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "La función promete un `u32` y no entrega nada"
+correcto = true
+
+[[compila.motivos]]
+texto = "Una función solo devuelve algo si lleva la palabra `return`"
+malentendido = "return-es-obligatorio"
+feedback = "Muchas funciones de esta calle no lo llevan, y devuelven su resultado: les basta con una última línea sin `;`. Mira cómo acaba esta."
+
+[[compila.motivos]]
+texto = "Al `let` le falta decir de qué tipo es `total`"
+malentendido = "el-tipo-se-escribe-siempre"
+feedback = "En un `let`, Rust lo deduce: sale de multiplicar un `u32`. El tipo solo es obligatorio en la firma, y ahí está."
+
+[[compila.salidas]]
+salida = '''
+Dientes: 12
+'''
+malentendido = "punto-y-coma-devuelve"
+feedback = "La cuenta es esa. Pero la línea 3 acaba en `;`: el 12 se tira y la función se queda sin nada que entregar."
+
+[[compila.salidas]]
+salida = '''
+Dientes: 0
+'''
+malentendido = "lo-que-falta-vale-cero"
+feedback = "Has visto que el 12 se pierde. Pero Rust no pone un 0 en su lugar: si la firma promete un número y no sale ninguno, no compila."
