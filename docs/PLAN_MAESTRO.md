@@ -19110,8 +19110,11 @@ Así un guion no puede contradecirse a sí mismo, que era el punto débil de la 
 | `insignias` | 12 | *Traits* y genéricos | Insignias de gremio y moldes tallados para cada tipo |
 | `ensayos` | 14 | `#[test]` | Maqueta con ensayos verdes y rojos |
 | `maquina` | 0 | Del código al ejecutable | Las cuatro paradas de la máquina del Escribano |
+| `taller` | 3 | Funciones: lo que entra y lo que sale | Ventanilla (parámetros), banco de trabajo y mostrador de salida |
+| `vias` | 4 | `if` y bucles | Vía con sus paradas, aguja con semáforo, vía circular, palanca de freno y andén |
 
-**Las ocho escenas ya tienen motor** [ME01, ME03]. Las seis últimas ponen un **tablero** encima del
+**Las diez escenas ya tienen motor** [ME01, ME03, VI03]. `rampas`, `cinta`, `organigrama`, `insignias`, `ensayos`,
+`maquina` y `vias` ponen un **tablero** encima del
 mostrador (`Escena.tablero`), así que un mismo guion puede enseñar a la vez la memoria y las rampas. El
 apartado de `Option` y el telegrama de `Result` no son escenas: son la pieza `tarjeta` de una variante
 de `enum`, y salen en cualquiera.
@@ -19155,8 +19158,8 @@ pub struct Pase {
 
 ### 6.9.3 Operaciones
 
-Cada operación es una tabla en línea con `op` y sus campos. Hay 38 [ME01-ME03]: las 17 de la primera
-tabla, que son las del plan original, y 21 más que piden las láminas L08 a L19. Cada operación nueva es
+Cada operación es una tabla en línea con `op` y sus campos. Hay 44 [ME01-ME03, VI03]: las 17 de la primera
+tabla, que son las del plan original, 21 más que piden las láminas L08 a L19 y 6 que pidieron L02, L03 y L04. Cada operación nueva es
 el peldaño 5 de la escalera de contribución.
 
 | `op` | Campos | Efecto en la escena | Errores que puede dar |
@@ -19179,14 +19182,17 @@ el peldaño 5 de la escalera de contribución.
 | `panico` | `mensaje`, y lo que alumbra (`variable`, `elemento`, `tramo`) | Llega la inspectora con la linterna a esta línea | Ninguno (es de ejecución) |
 | `soltar_ficha` | `valor`, `puerta` (solo si depende de un `if`) | Escena `rampas`: la ficha cae por la primera rampa que encaja | Ninguno: E0004 lo da `rampas`, antes de que caiga nada |
 
-Las otras 21:
+Las demás:
 
 | `op` | Para qué | Errores que puede dar |
 |---|---|---|
 | `insertar`, `sacar` | `mapa.insert(clave, valor)`; `pop` y `remove`, por hueco o por clave | Los de prestar (obra); E0382 de lo que se guardó |
 | `recorrer` | Una vuelta de `for x in &v`, `&mut v` o `v`; sin `elemento`, el bucle termina | Los de prestar o mover |
 | `llamar` | Llamar a una *closure*; con `una_vez`, entrega lo que lleva | E0382, E0596 |
-| `decidir`, `vuelta` | Por qué vía sigue un `if`, y qué vuelta del bucle es | Ninguno |
+| `calcular` | Cambiar un número con otro: `total += 5` | E0384; el pánico, si no cabe |
+| `entregar` | Lo que vale un bloque o una función por su última línea | Ninguno |
+| `decidir`, `vuelta` | Por qué vía sigue un `if`, y qué vuelta del bucle es. Sin `resultado`, la aguja aún no se sabe hacia dónde va: es el semáforo en gris de un `if` que no recibe un `bool` | Ninguno |
+| `circuito`, `frenar`, `saltar`, `acabar` | Un bucle con sus paradas (`loop`, `while` o `for`), `break` (con `valor` y etiqueta), `continue`, y el final de un `while` o un `for` | Ninguno; el guion no compila si la línea no dice de verdad `break`, `continue` o la condición |
 | `rechazar` | El Escribano para por algo que no es de préstamos (E0308, E0425, un `;`...) | El que declara el guion: el motor no lo calcula, y lo confirma `rustc` |
 | `declarar_formulario`, `declarar_selector` | Un `struct` y un `enum`, con `copia` si llevan `#[derive(Clone, Copy)]` | E0106, si guarda un pase sin `'a` |
 | `rampas` | `match` con sus puertas | E0004, con las variantes que faltan |
@@ -19428,7 +19434,7 @@ Cada paso de cada guion tiene una instantánea de su disposición a 480 y a 320 
 | 7 | Compilar y ejecutar no se mezclan | Un guion que no compila no puede tener `imprimir` ni `panico` |
 | 8 | Lo hipotético se ve hipotético | Hipótesis y pasos posteriores al error, en discontinuo o en gris y rotulados |
 | 9 | Lo simplificado se declara | Si el guion omite algo, `simplificado` es obligatorio y la lámina lleva el sello «Simplificado» |
-| 10 | El motor no improvisa | Solo existen las 38 operaciones; un caso que no modela no se puede escribir. La única que no calcula nada es `rechazar`, y `rustc` tiene que dar justo ese error |
+| 10 | El motor no improvisa | Solo existen las 44 operaciones; un caso que no modela no se puede escribir. La única que no calcula nada es `rechazar`, y `rustc` tiene que dar justo ese error |
 | 11 | Un cambio visual no pasa desapercibido | Instantáneas de la disposición |
 | 12 | Contraste externo | Antes de publicar los guiones de las paradas 5, 6 y 13, una persona compara su lectura con Aquascope |
 
@@ -22468,7 +22474,7 @@ la mano.
   distinguen tipos ni macros sin reglas propias), o aceptar ese peso. Se decide en AP10 con la portada
   real (S4).
 - **La primera pantalla pesa 287 KB** sin su arte, de los 430 que le quedan sin él [medido, 22-12-2026].
-  Lo que más se acerca a su límite es el WASM de las láminas: 115,4 de 120 KB.
+  Lo que más se acerca a su límite es el WASM de las láminas: 117,1 de 120 KB (6.15, punto 49).
 - **El glosario tiene un solo término**, `mover`, de los ≈ 120: la colección crecerá al escribirlos.
 - **Las cursivas de Archivo y de Besley no se cargan** (unos 35 y 40 KB [medido en S11]): el navegador
   inclina la redonda [usuario rev. 1.7] (5.4.2).
@@ -22759,6 +22765,26 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 47. **La lámina L03** sale de una escena nueva del motor, el taller, con la operación `entregar`. El WASM de las láminas
     queda en 118,9 de sus 120 KB: la próxima escena obliga a recortar o a subir el tope (6.12.1).
 48. **El decorado F03** está hecho en SVG con las variables del tema, como los otros tres (6,4 KB).
+49. **La lámina L04** sale de la escena `vias`. Para que cupiera, las láminas de la web ya no llevan el analizador de
+    `rustc`: los nombres que hay en una línea los busca uno propio y pequeño (`crates/memoria/src/codigo.rs`), que las
+    pruebas comparan con el de `rustc` en todos los guiones. El WASM bajó de 118,9 a 112,8 KB, y con la escena nueva va
+    por 117,1 de 120. Si hace falta más sitio, el siguiente recorte son las tablas de `{:?}` en `Valor::codigo`
+    (2 o 3 KB).
+50. **La traza de L04** es una tabla debajo del código, con una fila por vuelta, y ocupa el sitio de la terminal: con las
+    dos no cabía la manivela en la pantalla.
+51. **El diario de sesión** se enciende en Ajustes, Tus datos, con «Guardar el diario» (3.12.11). Está apagado por
+    defecto. El plan no decía cómo se encendía.
+52. **Los guiones de las sesiones de prueba (CO09)** están en `docs/sesiones/`. Los que no conviene leer antes de la
+    sesión van en `docs/sesiones/no-abrir/`. El cuestionario de después dura 10 minutos, y no 7. Para H2, las paradas 0
+    a 6 no caben en dos o tres sesiones con una partida nueva: se entra en las paradas 1 a 4 con la prueba de acceso.
+    En el escritorio, a la pregunta de los datos de uso hay que contestar «Ahora no»: irían al servidor de verdad.
+53. **La Calle de los Oficios (parada 3)** tiene su plan, 46 retos sueltos, tres cajas con 14 ranuras de tres variantes, `J03`
+    en tres pasos y cuatro escenas. Es la primera parada en la que se escriben funciones enteras con red. R03.42 parte de
+    un programa que compila y no hace lo que debe: un «arreglar» no tiene por qué empezar con un error. R03.5 se titula
+    «Cuarenta monedas menos», porque el título del temario daba la respuesta.
+54. **T08 y T09 ya tienen pantalla.** En T08 se toca la línea y, solo después, sale el arreglo: verlo antes diría cuál es
+    la línea. T09 usa los huecos de T04, y el resultado enseña el error de la combinación elegida. Falta la traza del
+    caso que falla en T08 (4.6.4), que hoy se cuenta con el parte de la inspectora o con la salida.
 
 ---
 
@@ -23751,7 +23777,7 @@ interfaz solo pinta lo que el núcleo decide.
 |---|---|---|---|---|
 | ME01 | `Escena`, operaciones básicas, `disponer`, instantáneas `insta`, `Sombrear`. **Hecho**, con las sondas de liberación y de capacidad y las operaciones que faltaban en S3 (6.9.3) | 3-5 | NR01, S3 | H0-H1 |
 | ME02 | Comprobador de préstamos completo con `Vida`; pruebas de propiedades. **Hecho**, contrastado con `rustc` en 136 programas escritos y en miles al azar, sin `proptest` (6.9.4). Las láminas van en su propio WASM (6.12.1) | 8-14 | ME01 | H2 |
-| ME03 | Disposición de compuestos (`String`, `Vec` con mudanza, *slices*, `struct`, `enum`, `HashMap`, `Option` y `Result`, iteradores) y operaciones nuevas. **Hecho**: las 38 operaciones y las ocho escenas (6.9.2). La piel dibuja todas las piezas de forma sencilla; su aspecto definitivo es de VI | 6-10 | ME02 | H2-v0.5 |
+| ME03 | Disposición de compuestos (`String`, `Vec` con mudanza, *slices*, `struct`, `enum`, `HashMap`, `Option` y `Result`, iteradores) y operaciones nuevas. **Hecho**: las operaciones y las escenas (6.9.2), que hoy son 44 y diez. La piel dibuja todas las piezas de forma sencilla; su aspecto definitivo es de VI | 6-10 | ME02 | H2-v0.5 |
 | ME04 | Jugadas de minijuego traducidas a operaciones (M1 a M4). **Hecho** el motor (6.9.10); faltan los cuatro minijuegos escritos y su pantalla | 3-5 | ME02 | H2-v0.5 |
 
 **Taller (TA):** `crates/taller`, solo escritorio.
@@ -23790,7 +23816,7 @@ interfaz solo pinta lo que el núcleo decide.
 | AP08 | Cerradura: marco, resultado, ficha del Escribano, parte de la inspectora, carrito del Tuerto, diario de sesión (fuente también de los datos de uso, AP26) [usuario U04]. **Hecho** con arte provisional: la partida se guarda en el momento de cada jugada, y la taquilla se abre sola al acertar, sin manivela | 5-8 | AP03, NR04 | H1a-H1 |
 | AP09 | Interfaces de T01 a T05, T07, T11 y T12. **Hechas** todas, y también T06 eligiendo el arreglo (parada 1) | 8-12 | AP08, AP10 | H1a-H1 |
 | AP10 | `CodigoLeible` (resaltado con Lezer) con huecos y `EditorRust` (CodeMirror bajo demanda). La base viene de S4; faltan el panel de diagnósticos accesible con su anuncio al compilar (CMP-16) y las fichas táctiles de los huecos en móvil. Aquí se decide, con la portada real, si `CodigoLeible` paga los 39,4 KB de Lezer en la primera pantalla o pinta con las fichas del *lexer* de `rustc` (6.12.1) [medido en S4] | 7-11 | AP02, S4 | H0-H2 |
-| AP11 | Interfaces de T06 editable, T08, T09, T10 y T13. **Hechas** T06 editable (también en oleadas), T10 y T13 con red. Faltan T08, T09 y T13 con el taller | 6-10 | AP09, AP10, TA03 | H2-v0.3 |
+| AP11 | Interfaces de T06 editable, T08, T09, T10 y T13. **Hechas** todas menos T13 con el taller (6.15, punto 54) | 6-10 | AP09, AP10, TA03 | H2-v0.3 |
 | AP12 | La apertura (corta y completa) con imágenes, CSS 3D y movimiento reducido. **Hecha** para las seis clases de caja; la cámara del Banco, sin probar hasta que haya cajas allí | 4-6 | AP04, A303, AU02 | H1a-H1 |
 | AP13 | Expediente, estuche de insignias, llavero, Cuaderno. **Hechos** los cuatro. El Cuaderno enseña solo las paradas a las que se ha llegado | 6-10 | NR07, NR08 | H1-v0.3 |
 | AP14 | Ajustes completos (las 10 secciones del canon d.14), créditos, exportar e importar, errores del sistema. **Hecho**, salvo los ajustes de cosas que aún no existen (6.15, punto 31) | 3-5 | AP02, NR09 | H1 |
@@ -23813,7 +23839,7 @@ interfaz solo pinta lo que el núcleo decide.
 |---|---|---|---|---|
 | VI01 | `Escenario.svelte`: dibujo de la disposición, transiciones, manivela, velocidad, vista de tabla, narración. La base viene de S3; faltan las cintas de tiempo en el margen del código, «Reproducir» y «Pausar», la vista de tabla, el enlace código-lámina en los dos sentidos y Ferro. Ya arreglados, tras H0: el dibujo que se salía de su recuadro al avanzar deprisa (S11) y el movimiento reducido del sistema, que ahora empieza en Reducidas, con fundidos (5.7.5) [usuario rev. 1.7]. **Hecho todo** (6.15, punto 34) | 5-8 | ME01, S3 | H0-H1 |
 | VI02 | Láminas L00 a L02. **Hechas** las tres, con sus guiones pequeños y arte provisional | 4-6 | VI01, A204 | H1a-H1 |
-| VI03 | Láminas L03 a L10 | 10-16 | ME02, ME03 | H2 |
+| VI03 | Láminas L03 a L10. **Hechas** L03 y L04 | 10-16 | ME02, ME03 | H2 |
 | VI04 | Láminas L11 a L19 | 12-20 | ME03 | v0.3-v0.5 |
 | VI05 | Minijuegos M1 a M4 con alternativa de teclado | 12-20 | ME04 | H2-v0.5 |
 | VI06 | La linterna de la inspectora Montero (pánicos al ejecutar). **Hecha**: su parte sale en la cerradura, con el panel de Rust y lo que quiere decir | 1-2 | VI01 | H1 |
@@ -23824,13 +23850,13 @@ interfaz solo pinta lo que el núcleo decide.
 |---|---|---|---|---|
 | CO01 | Guía de redacción de retos y plantillas (del temario, de la guía de autoría del motor y del canon) | 2-3 | FP3, S5 | H1a |
 | CO02 | Prólogo: escenas del andén, taquilla, 17 retos (K97 [usuario FP12]), `J00`, diálogos. **Hecho**, sin publicar hasta que lo juegues (6.15, punto 23) | 4-6 | CO01 | H1a |
-| CO03 | **Un distrito:** plan del Jefe, de 25 a 70 retos con distractores y 3 pistas, de 2 a 12 guiones, caja del distrito (web y escritorio), diálogos, glosario y artículos nuevos. **× 15 distritos** (la parada 6 cuenta como uno con dos salas). **Hechas** las paradas 1 y 2, con la caja del distrito solo en la web y sin publicar hasta que las juegues (6.15, puntos 27 y 30) | 8-14 por distrito; **120-210** en total | CO01 y las láminas del distrito | H1-v0.5 |
-| CO04 [canon] | `errores-rustc.toml`: las **47** fichas del Escribano con su traducción. Hay 11; `cargo xtask fichas faltan` dice qué falta para los retos que hay | 6-10 | CO01 | H1-v0.5 |
+| CO03 | **Un distrito:** plan del Jefe, de 25 a 70 retos con distractores y 3 pistas, de 2 a 12 guiones, caja del distrito (web y escritorio), diálogos, glosario y artículos nuevos. **× 15 distritos** (la parada 6 cuenta como uno con dos salas). **Hechas** las paradas 1 a 3, con la caja del distrito solo en la web y sin publicar todavía (6.15, puntos 27, 30 y 53) | 8-14 por distrito; **120-210** en total | CO01 y las láminas del distrito | H1-v0.5 |
+| CO04 [canon] | `errores-rustc.toml`: las **47** fichas del Escribano con su traducción. Hay 23; `cargo xtask fichas faltan` dice qué falta para los retos que hay | 6-10 | CO01 | H1-v0.5 |
 | CO05 [canon] | Glosario: unos **120** términos | 3-5 | CO01 | Continuo |
 | CO06 [canon] | **118** insignias: texto, pista de la silueta y recompensa (las condiciones ya están en sistemas §6) | 3-5 | NR07 | H1-v0.6 |
 | CO07 | Narrativa transversal: pistas sembradas del giro, giro, epílogo, voces de Montero y del Palanca | 4-7 | FP3 | v0.3-v0.6 |
 | CO08 | Banco Central: 6 fases (escritorio) y montaje guiado (web) | 8-12 | TA05, NR11 | v0.6 |
-| CO09 | Instrumentos de tus sesiones de prueba [usuario FP9]: pre y post test de 20 ítems, guion de sesión, plantilla de notas y, para cada sesión, un enunciado de escribir código que no hayas visto (lo prepara un agente y no lo abres hasta la sesión) | 2-3 | Ninguna | H1 |
+| CO09 | Instrumentos de tus sesiones de prueba [usuario FP9]: pre y post test de 20 ítems, guion de sesión, plantilla de notas y, para cada sesión, un enunciado de escribir código que no hayas visto (lo prepara un agente y no lo abres hasta la sesión). **Hecho** (6.15, punto 52) | 2-3 | Ninguna | H1 |
 | CO10 [nuevo] | Lo que pide la sección de sistemas: las 3 razones de la pregunta del porqué en los retos de elegir, chuletas paralelas, 8 retos de prueba de acceso y 5 de examen por parada, 2 preguntas finales por plan del Jefe, reparto de los 557 retos en las 298 ranuras. **Hecho en las paradas 0 a 2**: 101 retos, con el porqué donde el formato lo admite (6.15, punto 46) | 6-10 | CO03 | H1-v0.5 |
 
 Desglose orientativo de un distrito medio (CO03): plan del Jefe, 1-2 JP; 35 retos a 0,6-1 h cada

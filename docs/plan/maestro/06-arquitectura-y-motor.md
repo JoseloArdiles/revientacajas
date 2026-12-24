@@ -3231,8 +3231,11 @@ Así un guion no puede contradecirse a sí mismo, que era el punto débil de la 
 | `insignias` | 12 | *Traits* y genéricos | Insignias de gremio y moldes tallados para cada tipo |
 | `ensayos` | 14 | `#[test]` | Maqueta con ensayos verdes y rojos |
 | `maquina` | 0 | Del código al ejecutable | Las cuatro paradas de la máquina del Escribano |
+| `taller` | 3 | Funciones: lo que entra y lo que sale | Ventanilla (parámetros), banco de trabajo y mostrador de salida |
+| `vias` | 4 | `if` y bucles | Vía con sus paradas, aguja con semáforo, vía circular, palanca de freno y andén |
 
-**Las ocho escenas ya tienen motor** [ME01, ME03]. Las seis últimas ponen un **tablero** encima del
+**Las diez escenas ya tienen motor** [ME01, ME03, VI03]. `rampas`, `cinta`, `organigrama`, `insignias`, `ensayos`,
+`maquina` y `vias` ponen un **tablero** encima del
 mostrador (`Escena.tablero`), así que un mismo guion puede enseñar a la vez la memoria y las rampas. El
 apartado de `Option` y el telegrama de `Result` no son escenas: son la pieza `tarjeta` de una variante
 de `enum`, y salen en cualquiera.
@@ -3276,8 +3279,8 @@ pub struct Pase {
 
 ### 6.9.3 Operaciones
 
-Cada operación es una tabla en línea con `op` y sus campos. Hay 38 [ME01-ME03]: las 17 de la primera
-tabla, que son las del plan original, y 21 más que piden las láminas L08 a L19. Cada operación nueva es
+Cada operación es una tabla en línea con `op` y sus campos. Hay 44 [ME01-ME03, VI03]: las 17 de la primera
+tabla, que son las del plan original, 21 más que piden las láminas L08 a L19 y 6 que pidieron L02, L03 y L04. Cada operación nueva es
 el peldaño 5 de la escalera de contribución.
 
 | `op` | Campos | Efecto en la escena | Errores que puede dar |
@@ -3300,14 +3303,17 @@ el peldaño 5 de la escalera de contribución.
 | `panico` | `mensaje`, y lo que alumbra (`variable`, `elemento`, `tramo`) | Llega la inspectora con la linterna a esta línea | Ninguno (es de ejecución) |
 | `soltar_ficha` | `valor`, `puerta` (solo si depende de un `if`) | Escena `rampas`: la ficha cae por la primera rampa que encaja | Ninguno: E0004 lo da `rampas`, antes de que caiga nada |
 
-Las otras 21:
+Las demás:
 
 | `op` | Para qué | Errores que puede dar |
 |---|---|---|
 | `insertar`, `sacar` | `mapa.insert(clave, valor)`; `pop` y `remove`, por hueco o por clave | Los de prestar (obra); E0382 de lo que se guardó |
 | `recorrer` | Una vuelta de `for x in &v`, `&mut v` o `v`; sin `elemento`, el bucle termina | Los de prestar o mover |
 | `llamar` | Llamar a una *closure*; con `una_vez`, entrega lo que lleva | E0382, E0596 |
-| `decidir`, `vuelta` | Por qué vía sigue un `if`, y qué vuelta del bucle es | Ninguno |
+| `calcular` | Cambiar un número con otro: `total += 5` | E0384; el pánico, si no cabe |
+| `entregar` | Lo que vale un bloque o una función por su última línea | Ninguno |
+| `decidir`, `vuelta` | Por qué vía sigue un `if`, y qué vuelta del bucle es. Sin `resultado`, la aguja aún no se sabe hacia dónde va: es el semáforo en gris de un `if` que no recibe un `bool` | Ninguno |
+| `circuito`, `frenar`, `saltar`, `acabar` | Un bucle con sus paradas (`loop`, `while` o `for`), `break` (con `valor` y etiqueta), `continue`, y el final de un `while` o un `for` | Ninguno; el guion no compila si la línea no dice de verdad `break`, `continue` o la condición |
 | `rechazar` | El Escribano para por algo que no es de préstamos (E0308, E0425, un `;`...) | El que declara el guion: el motor no lo calcula, y lo confirma `rustc` |
 | `declarar_formulario`, `declarar_selector` | Un `struct` y un `enum`, con `copia` si llevan `#[derive(Clone, Copy)]` | E0106, si guarda un pase sin `'a` |
 | `rampas` | `match` con sus puertas | E0004, con las variantes que faltan |
@@ -3549,7 +3555,7 @@ Cada paso de cada guion tiene una instantánea de su disposición a 480 y a 320 
 | 7 | Compilar y ejecutar no se mezclan | Un guion que no compila no puede tener `imprimir` ni `panico` |
 | 8 | Lo hipotético se ve hipotético | Hipótesis y pasos posteriores al error, en discontinuo o en gris y rotulados |
 | 9 | Lo simplificado se declara | Si el guion omite algo, `simplificado` es obligatorio y la lámina lleva el sello «Simplificado» |
-| 10 | El motor no improvisa | Solo existen las 38 operaciones; un caso que no modela no se puede escribir. La única que no calcula nada es `rechazar`, y `rustc` tiene que dar justo ese error |
+| 10 | El motor no improvisa | Solo existen las 44 operaciones; un caso que no modela no se puede escribir. La única que no calcula nada es `rechazar`, y `rustc` tiene que dar justo ese error |
 | 11 | Un cambio visual no pasa desapercibido | Instantáneas de la disposición |
 | 12 | Contraste externo | Antes de publicar los guiones de las paradas 5, 6 y 13, una persona compara su lectura con Aquascope |
 
@@ -6589,7 +6595,7 @@ la mano.
   distinguen tipos ni macros sin reglas propias), o aceptar ese peso. Se decide en AP10 con la portada
   real (S4).
 - **La primera pantalla pesa 287 KB** sin su arte, de los 430 que le quedan sin él [medido, 22-12-2026].
-  Lo que más se acerca a su límite es el WASM de las láminas: 115,4 de 120 KB.
+  Lo que más se acerca a su límite es el WASM de las láminas: 117,1 de 120 KB (6.15, punto 49).
 - **El glosario tiene un solo término**, `mover`, de los ≈ 120: la colección crecerá al escribirlos.
 - **Las cursivas de Archivo y de Besley no se cargan** (unos 35 y 40 KB [medido en S11]): el navegador
   inclina la redonda [usuario rev. 1.7] (5.4.2).
@@ -6880,3 +6886,23 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 47. **La lámina L03** sale de una escena nueva del motor, el taller, con la operación `entregar`. El WASM de las láminas
     queda en 118,9 de sus 120 KB: la próxima escena obliga a recortar o a subir el tope (6.12.1).
 48. **El decorado F03** está hecho en SVG con las variables del tema, como los otros tres (6,4 KB).
+49. **La lámina L04** sale de la escena `vias`. Para que cupiera, las láminas de la web ya no llevan el analizador de
+    `rustc`: los nombres que hay en una línea los busca uno propio y pequeño (`crates/memoria/src/codigo.rs`), que las
+    pruebas comparan con el de `rustc` en todos los guiones. El WASM bajó de 118,9 a 112,8 KB, y con la escena nueva va
+    por 117,1 de 120. Si hace falta más sitio, el siguiente recorte son las tablas de `{:?}` en `Valor::codigo`
+    (2 o 3 KB).
+50. **La traza de L04** es una tabla debajo del código, con una fila por vuelta, y ocupa el sitio de la terminal: con las
+    dos no cabía la manivela en la pantalla.
+51. **El diario de sesión** se enciende en Ajustes, Tus datos, con «Guardar el diario» (3.12.11). Está apagado por
+    defecto. El plan no decía cómo se encendía.
+52. **Los guiones de las sesiones de prueba (CO09)** están en `docs/sesiones/`. Los que no conviene leer antes de la
+    sesión van en `docs/sesiones/no-abrir/`. El cuestionario de después dura 10 minutos, y no 7. Para H2, las paradas 0
+    a 6 no caben en dos o tres sesiones con una partida nueva: se entra en las paradas 1 a 4 con la prueba de acceso.
+    En el escritorio, a la pregunta de los datos de uso hay que contestar «Ahora no»: irían al servidor de verdad.
+53. **La Calle de los Oficios (parada 3)** tiene su plan, 46 retos sueltos, tres cajas con 14 ranuras de tres variantes, `J03`
+    en tres pasos y cuatro escenas. Es la primera parada en la que se escriben funciones enteras con red. R03.42 parte de
+    un programa que compila y no hace lo que debe: un «arreglar» no tiene por qué empezar con un error. R03.5 se titula
+    «Cuarenta monedas menos», porque el título del temario daba la respuesta.
+54. **T08 y T09 ya tienen pantalla.** En T08 se toca la línea y, solo después, sale el arreglo: verlo antes diría cuál es
+    la línea. T09 usa los huecos de T04, y el resultado enseña el error de la combinación elegida. Falta la traza del
+    caso que falla en T08 (4.6.4), que hoy se cuenta con el parte de la inspectora o con la salida.
