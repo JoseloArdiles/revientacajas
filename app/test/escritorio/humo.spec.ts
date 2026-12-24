@@ -58,7 +58,7 @@ test('abre el taller y compila «hola» con el rustc del equipo', async ({ app }
 	await pagina.getByRole('button', { name: 'Compilar y probar' }).click();
 
 	// rustc compila a wasm32-wasip1 y wasmtime ejecuta cada prueba: las dos en verde.
-	const informe = pagina.getByRole('status');
+	const informe = pagina.locator('main').getByRole('status');
 	await expect(informe.getByRole('listitem')).toHaveText(
 		['✓ Saluda a Reme: Pasa', '✓ Saluda al Tuerto: Pasa'],
 		{ timeout: 60_000 }

@@ -25,6 +25,10 @@ const PANTALLAS = [
 	{ ruta: '/ajustes/aspecto', lista: 'h2#titulo-seccion' },
 	{ ruta: '/ajustes/lectura', lista: 'h2#titulo-seccion' },
 	{ ruta: '/ajustes/movimiento', lista: 'h2#titulo-seccion' },
+	{ ruta: '/ajustes/accesibilidad', lista: 'h2#titulo-seccion' },
+	{ ruta: '/ajustes/datos', lista: 'h2#titulo-seccion' },
+	{ ruta: '/partidas', lista: '.pared' },
+	{ ruta: '/creditos', lista: 'h1' },
 	{ ruta: '/dev/tema', lista: 'h1' },
 	{ ruta: '/bienvenida', lista: 'form, main input' },
 	{ ruta: '/dev/reto/R00.9', lista: '#titulo-reto' }
@@ -194,7 +198,9 @@ test('«Según la hora» y los demás valores se resuelven como dice el canon', 
 		movimiento: 'completo',
 		contraste: 'normal',
 		daltonismo: 'no',
-		escala: 1
+		escala: 1,
+		foco: 'normal',
+		zonas: 44
 	});
 	expect(casos.quieto).toMatchObject({ movimiento: 'reducido', contraste: 'alto' });
 	expect(casos.forzado).toMatchObject({ movimiento: 'completo', contraste: 'normal' });

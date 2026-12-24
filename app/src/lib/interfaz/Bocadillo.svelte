@@ -37,15 +37,29 @@
 		align-items: flex-start;
 		gap: var(--esp-3);
 	}
+	/* Un papel con el canto del color de quien habla, y un pico que lo señala. */
 	.papel {
+		position: relative;
 		flex: 1;
 		min-width: 0;
 		padding: var(--esp-3) var(--esp-4);
-		border-radius: var(--radio-ficha);
-		background: var(--esmalte-alto);
-		box-shadow:
-			inset 4px 0 0 var(--color),
-			var(--relieve-1);
+		border-left: 5px solid var(--color);
+		border-radius: 0 var(--radio-ficha) var(--radio-ficha) 0;
+		background: var(--hoja);
+		box-shadow: var(--ficha);
+	}
+	.papel::before {
+		content: '';
+		position: absolute;
+		top: 1.5rem;
+		right: calc(100% + 5px);
+		width: 9px;
+		height: 18px;
+		background: var(--color);
+		clip-path: polygon(100% 0, 100% 100%, 0 50%);
+	}
+	.pequeno .papel::before {
+		top: 0.9rem;
 	}
 	.nombre {
 		margin: 0;

@@ -159,7 +159,7 @@ test('se exporta a un archivo y se importa en otro navegador', async ({ page, br
 	await expect(otro.getByRole('listitem')).not.toContainText(id); // Entra con otro identificador.
 	const nota = { name: 'nota.json', mimeType: 'application/json', buffer: Buffer.from('{}') };
 	await elegir(nota);
-	await expect(otro.getByRole('status')).toHaveText(
+	await expect(otro.locator('main').getByRole('status')).toHaveText(
 		'Este archivo no es una partida de Revientacajas.'
 	);
 	await otro.context().close();

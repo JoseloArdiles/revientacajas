@@ -1,12 +1,36 @@
 /*
  * Base del tema: lo que comparten todas las pantallas (plan 6.5.8; canon d.13 y d.16).
  *
- * Aquí no hay ningún color escrito: todo sale de los tokens de `tokens.css`. Así el modo noche y
- * día, el contraste alto y los esmaltes funcionan en todas partes sin tocar este archivo.
+ * Aquí no hay ningún color escrito, salvo el blanco de los brillos: todo sale de los tokens de
+ * `tokens.css`. Así el modo noche y día, el contraste alto y los esmaltes funcionan en todas partes
+ * sin tocar este archivo.
  *
  * Se carga desde `routes/+layout.svelte`, y SvelteKit lo enlaza en el <head> de la página: el
  * navegador no pinta nada hasta tenerlo, así que el primer fotograma ya sale con los colores bien.
  */
+
+/*
+ * Las texturas (plan 5.5.4) salen de `arte/svg/texturas/generar.mjs`: el esmalte tiene poro (2 % de luz), el
+ * latón está cepillado (5 %) y el papel lleva fibras (4 %). Ninguna va debajo del código, y con contraste alto
+ * no hay.
+ */
+:root {
+	--grano: url('./texturas/grano.png');
+	--cepillado: url('./texturas/cepillado.svg');
+	--fibras: url('./texturas/papel.svg');
+	/* Para un `background`: el latón de los botones, con su brillo, y una hoja de papel. */
+	--chapa-laton:
+		var(--cepillado),
+		linear-gradient(180deg, var(--laton-luz), var(--laton) 45%, var(--laton-sombra));
+	--hoja: var(--fibras), var(--grano), var(--papel);
+	accent-color: var(--laton);
+}
+
+:root[data-contraste='alto'] {
+	--grano: none;
+	--cepillado: none;
+	--fibras: none;
+}
 
 *,
 *::before,
@@ -40,6 +64,11 @@ body {
 	 */
 	overflow-wrap: break-word;
 	hyphens: auto;
+	/*
+	 * El poro del esmalte. Va como `border-image` y no como `background-image` para que axe siga midiendo el
+	 * contraste del texto contra el color: debajo de una imagen de fondo no mide nada.
+	 */
+	border-image: var(--grano) 0 fill / 0 / 0 repeat;
 }
 
 h1,
@@ -103,6 +132,15 @@ pre {
 	outline: none;
 }
 
+/* «Foco más visible» (Ajustes, Accesibilidad): más grueso y con un halo alrededor. */
+:root[data-foco='visible'] {
+	--foco-anillo: 4px solid var(--laton);
+	--foco-separacion: 3px;
+}
+:root[data-foco='visible'] :focus-visible {
+	box-shadow: 0 0 0 11px color-mix(in srgb, var(--laton) 35%, transparent);
+}
+
 /* Solo para lectores de pantalla: se oye, pero no se ve. */
 .solo-lector {
 	position: absolute !important;
@@ -133,8 +171,16 @@ pre {
 	top: var(--esp-4);
 }
 
-/* ---- Botones: tecla de latón, de esmalte o de texto (dirección §4.9) ---------------------------- */
+/* ---- Botones (CMP-02): tecla de latón, de esmalte, de granate, texto o icono ------------------------ */
+/*
+ * Una tecla tiene canto de luz arriba (`--luz`), grueso abajo (`--canto`) y su sombra. Al pasar por encima se
+ * ilumina un 6 % sin moverse, y al pulsarla se hunde 1 px y pierde grueso.
+ */
 .boton {
+	--luz: var(--luz-canto);
+	--canto: var(--sombra-chapa);
+	--cerco: transparent;
+	position: relative;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -147,8 +193,15 @@ pre {
 	line-height: 1.3;
 	text-align: center;
 	cursor: pointer;
-	box-shadow: var(--relieve-1);
-	transition: filter var(--dur-rapida) var(--curva-salida);
+	box-shadow:
+		inset 0 0 0 1px var(--cerco),
+		inset 0 1px 0 var(--luz),
+		0 2px 0 var(--canto),
+		0 8px 16px -8px var(--sombra-caida);
+	transition:
+		filter var(--dur-rapida) var(--curva-salida),
+		transform var(--dur-instante) linear,
+		box-shadow var(--dur-instante) linear;
 }
 
 a.boton:not(.boton--texto) {
@@ -159,37 +212,125 @@ a.boton:not(.boton--texto) {
 	filter: brightness(1.06);
 }
 
-.boton:disabled {
+.boton:active {
+	transform: translateY(1px);
+	box-shadow:
+		inset 0 0 0 1px var(--cerco),
+		inset 0 1px 0 var(--luz),
+		0 1px 0 var(--canto);
+}
+
+/* La que no se puede pulsar está ya hundida, a ras de la chapa y sin color. */
+.boton:is(:disabled, [aria-disabled='true']) {
 	cursor: not-allowed;
 	filter: saturate(0.3);
 	opacity: 0.7;
+	transform: none;
+	box-shadow: inset 0 0 0 1px var(--cerco);
 }
 
 .boton--principal {
-	background: var(--laton);
+	--luz: rgb(255 255 255 / 0.42);
+	--canto: var(--laton-canto);
+	background: var(--chapa-laton);
 	color: var(--sobre-laton);
 }
 
 .boton--secundario {
+	--cerco: var(--borde);
 	background: var(--esmalte-alto);
 	color: var(--texto);
-	box-shadow:
-		var(--relieve-1),
-		inset 0 0 0 1px var(--borde);
-}
-
-.boton--texto {
-	background: none;
-	box-shadow: none;
-	color: var(--laton);
-	padding-inline: 6px;
-	text-decoration: underline;
-	text-underline-offset: 5px;
 }
 
 .boton--peligro {
+	--luz: rgb(255 255 255 / 0.24);
+	--canto: var(--granate-canto);
 	background: var(--granate);
 	color: var(--sobre-granate);
+}
+
+.boton.boton--texto {
+	padding-inline: 6px;
+	background: none;
+	box-shadow: none;
+	color: var(--laton);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 5px;
+}
+
+.boton--texto:hover {
+	filter: none;
+	text-decoration-thickness: 2px;
+}
+
+/* Solo un icono: su nombre va en `aria-label`, y se lee debajo al pasar por encima o al llegar con Tab. */
+.boton--icono {
+	width: var(--zona-pulsable);
+	padding: 0;
+	color: var(--laton);
+}
+
+.boton--icono:not(:hover, :active) {
+	background: none;
+	box-shadow: none;
+}
+
+.boton--icono:hover {
+	background: var(--esmalte-alto);
+	filter: none;
+}
+
+.boton--icono:is(:hover, :focus-visible)::after {
+	content: attr(aria-label);
+	position: absolute;
+	z-index: 5;
+	top: calc(100% + 8px);
+	right: 0;
+	width: max-content;
+	max-width: 14rem;
+	padding: 3px 10px;
+	border-radius: var(--radio-ficha);
+	background: var(--papel);
+	box-shadow: var(--ficha);
+	color: var(--texto);
+	font-size: 1rem;
+	pointer-events: none;
+}
+
+/*
+ * Ocupado: el texto pasa a decir lo que hace («Compilando…») y se enciende su piloto ámbar. Cabe en el margen,
+ * que pasa de un lado al otro, así que el botón no cambia de ancho.
+ */
+.boton[aria-busy='true'] {
+	padding: 9px 13px 9px 27px;
+	cursor: progress;
+}
+
+.boton[aria-busy='true']::before {
+	content: '';
+	position: absolute;
+	left: 9px;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 30%, #fff, var(--luz-sodio) 45%);
+	box-shadow: 0 0 0 2px var(--tinta-esfera);
+	animation: ocupado 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes ocupado {
+	to {
+		filter: brightness(0.5);
+	}
+}
+
+:root[data-movimiento='reducido'] .boton::before {
+	animation: none;
+}
+
+:root[data-contraste='alto'] .boton:not(.boton--texto) {
+	box-shadow: var(--relieve-1);
 }
 
 /* ---- Teclas de opción: un grupo de botones de opción con aspecto de teclas ----------------------- */
@@ -243,17 +384,32 @@ a.boton:not(.boton--texto) {
 	box-shadow: inset 0 0 0 2px var(--borde);
 }
 
+.teclas label:hover {
+	color: var(--texto);
+}
+
+.teclas label:hover:not(:has(input:checked)) {
+	background: color-mix(in srgb, var(--esmalte-alto) 60%, transparent);
+}
+
+.teclas label:active {
+	transform: translateY(1px);
+}
+
+/* La elegida: superficie elevada con su cerco de latón y el punto encendido. */
 .teclas label:has(input:checked) {
 	color: var(--texto);
 	background: var(--esmalte-alto);
 	box-shadow:
-		var(--relieve-1),
-		inset 0 0 0 2px var(--laton);
+		inset 0 0 0 2px var(--laton),
+		inset 0 3px 0 var(--luz-canto),
+		0 2px 0 var(--sombra-chapa),
+		0 6px 10px -6px var(--sombra-caida);
 }
 
 .teclas label:has(input:checked) .bola {
 	box-shadow: inset 0 0 0 2px var(--laton);
-	background: radial-gradient(var(--laton) 0 4px, transparent 4.5px);
+	background: radial-gradient(circle, var(--laton) 0 4px, transparent 4.5px);
 }
 
 .teclas label:has(input:focus-visible) {
@@ -261,11 +417,7 @@ a.boton:not(.boton--texto) {
 	outline-offset: var(--foco-separacion);
 }
 
-.teclas label:hover:not(:has(input:checked)) {
-	color: var(--texto);
-}
-
-/* ---- Campos ------------------------------------------------------------------------------------- */
+/* ---- Campos: un hueco grabado en la chapa ---------------------------------------------------------- */
 .campo {
 	/* Un campo nunca más ancho que su sitio: con el texto al 200 % su ancho natural no cabe. */
 	max-width: 100%;
@@ -277,6 +429,31 @@ a.boton:not(.boton--texto) {
 	box-shadow:
 		var(--grabado),
 		inset 0 0 0 1px var(--borde);
+}
+
+.campo:hover {
+	box-shadow:
+		var(--grabado),
+		inset 0 0 0 1px var(--laton);
+}
+
+/* La flecha de los desplegables, de latón: la cuña de un degradado cónico, para que siga al token. */
+select.campo {
+	appearance: none;
+	padding-right: 1.6em;
+	text-overflow: ellipsis;
+	background: conic-gradient(from -45deg at 50% 100%, var(--laton) 90deg, transparent 0) right 0.5em
+		center / 0.8em 0.4em no-repeat var(--pizarra);
+	cursor: pointer;
+}
+
+/* Con los colores forzados del sistema no hay sombras ni fondos: que se vean los bordes. */
+@media (forced-colors: active) {
+	.boton:not(.boton--texto),
+	.campo,
+	.teclas label:has(input:checked) {
+		border: 1px solid;
+	}
 }
 
 /* ---- Cambio de modo: fundido de 400 ms, como una lámpara (canon d.13) --------------------------- */

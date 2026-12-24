@@ -16,7 +16,7 @@
 			name="tema-rapido"
 			value="noche"
 			checked={visto === 'noche'}
-			onchange={() => ajustes.cambiar('modoColor', 'noche')}
+			onchange={() => ajustes.cambiar({ modoColor: 'noche' })}
 		/>
 		<span class="bola" aria-hidden="true"></span>Noche
 	</label>
@@ -26,7 +26,7 @@
 			name="tema-rapido"
 			value="dia"
 			checked={visto === 'dia'}
-			onchange={() => ajustes.cambiar('modoColor', 'dia')}
+			onchange={() => ajustes.cambiar({ modoColor: 'dia' })}
 		/>
 		<span class="bola" aria-hidden="true"></span>Día
 	</label>

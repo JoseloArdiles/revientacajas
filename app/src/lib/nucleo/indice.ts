@@ -24,6 +24,8 @@ export interface DistritoDelIndice {
 	id: string;
 	parada: Parada;
 	nombre: string;
+	/** Está terminado y revisado: se cuenta como parte de esta versión. */
+	publicado?: boolean;
 	/** Dónde se descarga su contenido. Falta en las paradas que todavía no están. */
 	archivos?: { ruta: string }[];
 }

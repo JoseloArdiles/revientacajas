@@ -9,6 +9,11 @@
 	import '#lib/tema/base.css';
 	import { onMount, type Snippet } from 'svelte';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
+	import { esAtajo } from '#lib/cerradura/teclas.ts';
+	import Atajos from '#lib/interfaz/Atajos.svelte';
+	import { paneles } from '#lib/interfaz/paneles.svelte.ts';
+	import Recientes from '#lib/interfaz/Recientes.svelte';
+	import Telegramas from '#lib/interfaz/Telegramas.svelte';
 	import { interceptarEnlacesExternos } from '#lib/plataforma.ts';
 	import { iniciarSinConexion } from '#lib/sin-conexion.ts';
 
@@ -25,6 +30,18 @@
 	// El service worker solo en las compilaciones web con la bandera (spike S7); sin ella, se
 	// retira el que hubiera. Nunca en el escritorio ni en `npm run dev`.
 	onMount(() => iniciarSinConexion());
+
+	function teclas(e: KeyboardEvent) {
+		if ((e.key !== '?' && e.key !== 'F1') || !esAtajo(e)) return;
+		e.preventDefault();
+		paneles.abierto = 'atajos';
+	}
 </script>
 
+<svelte:window onkeydown={teclas} />
+
 {@render children()}
+
+<Atajos />
+<Recientes />
+<Telegramas />

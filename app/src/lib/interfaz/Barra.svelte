@@ -27,12 +27,14 @@
 	<Placa {titulo} {detalle} />
 	<div class="lado">
 		{#if bolsa !== undefined}
-			<span class="cifra" data-testid="bolsa">Bolsa {numero(bolsa)}</span>
+			<span class="cifra" data-testid="bolsa"><Icono nombre="bolsa" tam={20} />Bolsa {numero(bolsa)}</span>
 		{/if}
 		{#if monedas !== undefined}
 			<span class="cifra" data-testid="monedas"><Icono nombre="moneda" tam={20} />Monedas {numero(monedas)}</span>
 		{/if}
-		{#if typeof pilotos === 'number'}<Pilotos encendidos={pilotos} {late} />{/if}
+		{#if typeof pilotos === 'number'}
+			<span class="cifra"><Pilotos encendidos={pilotos} {late} /></span>
+		{/if}
 		{@render children?.()}
 	</div>
 </header>
@@ -52,14 +54,23 @@
 		align-items: center;
 		gap: var(--esp-2) var(--esp-4);
 	}
+	/* Cada cuenta, en su ventanilla grabada en la chapa. */
 	.cifra {
 		display: inline-flex;
 		align-items: center;
 		gap: 6px;
+		min-height: 2.25rem;
+		padding: 2px 12px 2px 10px;
+		border-radius: var(--radio-campo);
+		background: var(--pizarra);
+		box-shadow: var(--grabado);
 		color: var(--laton);
 		font-size: 1rem;
 		font-weight: 600;
 		font-variant-numeric: tabular-nums;
+	}
+	.cifra > :global(.alarmas) {
+		color: var(--texto);
 	}
 	@media (max-width: 599px) {
 		header {

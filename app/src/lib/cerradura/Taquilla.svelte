@@ -151,6 +151,7 @@
 					antes,
 					despues,
 					movimiento: ajustes.resuelto?.movimiento ?? 'completo',
+					ajusteApertura: ajustes.valores.apertura,
 					sonido: SONIDO_POR_DEFECTO,
 					insignias: () => juego.motor.estuche()
 				})

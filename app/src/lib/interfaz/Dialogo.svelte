@@ -55,9 +55,22 @@
 		overflow: auto;
 		border: 0;
 		border-radius: var(--radio-puerta);
-		background: var(--esmalte-alto);
+		background: var(--grano), var(--esmalte-alto);
 		color: var(--texto);
-		box-shadow: var(--puerta), var(--relieve-1);
+		/*
+		 * De dentro afuera: el canto de luz, una ranura grabada que sigue el borde, como en la puerta de una caja,
+		 * el grueso de la chapa y la sombra. La ranura son dos anillos que asoman 1 px debajo del de fuera.
+		 */
+		box-shadow:
+			inset 0 1px 0 var(--luz-canto),
+			inset 0 0 0 7px var(--esmalte-alto),
+			inset 0 0 0 8px var(--sombra-hueco),
+			inset 0 0 0 9px var(--luz-canto-suave),
+			0 3px 0 var(--sombra-chapa),
+			0 32px 56px -24px var(--sombra-puerta);
+	}
+	:global(:root[data-contraste='alto']) dialog {
+		box-shadow: var(--puerta);
 	}
 	.medio {
 		width: min(40rem, calc(100vw - 32px));
@@ -72,6 +85,15 @@
 		animation: abrir var(--dur-base) var(--curva-salida);
 	}
 	@keyframes abrir {
+		from {
+			opacity: 0;
+			transform: translateY(12px);
+		}
+	}
+	:global(:root[data-movimiento='reducido']) dialog[open] {
+		animation-name: aparecer;
+	}
+	@keyframes aparecer {
 		from {
 			opacity: 0;
 		}

@@ -49,7 +49,21 @@ export const ICONOS = {
 	subir: '<path d="M6 14.5 12 8.5l6 6"/>',
 	bajar: '<path d="M6 9.5l6 6 6-6"/>',
 	quitar: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
-	linterna: '<path d="M9.5 9.5h5l1.5 3v7.5H8v-7.5ZM8 15h8M12 6.5v-3M7.5 7.3 5.6 5.2M16.5 7.3l1.9-2.1"/>'
+	linterna: '<path d="M9.5 9.5h5l1.5 3v7.5H8v-7.5ZM8 15h8M12 6.5v-3M7.5 7.3 5.6 5.2M16.5 7.3l1.9-2.1"/>',
+	rueda: '<circle cx="12" cy="12" r="8.5"/><path d="M9.8 3.8v4h4.4v-4"/><circle cx="12" cy="13" r="2"/>',
+	rayosX: '<rect x="3.5" y="5.5" width="17" height="14.5" rx="1.5"/><path d="M8 3v4M16 3v4"/><circle cx="8.6" cy="13" r="2.2"/><path d="M10.8 13H17.5M14.8 13v2.4"/>',
+	chuleta: '<path d="M5 3.5h9.5l4.5 4.5v12.5H5Z"/><path d="M14.5 3.5V8H19M5 12h14M8 15.5h4M8 8h3"/>',
+	silenciador: '<rect x="2.5" y="8.5" width="13" height="7" rx="1.5"/><path d="M15.5 10.5h6v3h-6M6 8.5v7M9 8.5v7M12 8.5v7"/>',
+	silencio: '<path d="M4 9.5h4l5-4v13l-5-4H4Z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/>',
+	teclado: '<rect x="2.5" y="6" width="19" height="12.5" rx="2"/><path d="M5.5 10.2h2M9.2 10.2h2M12.9 10.2h2M16.6 10.2h2M5.5 14.3h2M9.2 14.3h5.7M16.6 14.3h2"/>',
+	borrar: '<path d="M9 19.5 4 14.5a1.6 1.6 0 0 1 0-2.3L12.1 4.1a1.6 1.6 0 0 1 2.3 0l5.5 5.5a1.6 1.6 0 0 1 0 2.3l-7.6 7.6Z"/><path d="M8 8.2l7.8 7.8M12 19.5h8"/>',
+	copiar: '<rect x="8.5" y="8.5" width="11.5" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5.5A1.5 1.5 0 0 0 4 5v9.5A1.5 1.5 0 0 0 5.5 16h3"/>',
+	descargar: '<path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M4 15v4.5h16V15"/>',
+	oxido: '<circle cx="7" cy="14.5" r="3.6"/><path d="M10.6 14.5H21M17.2 14.5v3.6M20 14.5v2.6"/><g fill="currentColor" stroke="none"><circle cx="11" cy="7" r="1.2"/><circle cx="15" cy="10" r="1.5"/><circle cx="16.5" cy="5.5" r=".9"/><circle cx="19.5" cy="8.5" r="1.1"/></g>',
+	sello: '<path d="M9.7 13.5c.6-2 .1-3.7-.8-5.2a3.6 3.6 0 1 1 6.2 0c-.9 1.5-1.4 3.2-.8 5.2"/><path d="M5 13.5h14V17H5ZM6.5 20.5h11"/>',
+	ferro: '<path d="M6.5 14.6c0-2.3 2.4-3.9 5.5-3.9s5.5 1.6 5.5 3.9-2.4 3.6-5.5 3.6-5.5-1.3-5.5-3.6Z"/><path d="M7 13 4.6 10.6M17 13l2.4-2.4M10.3 10.8V8.5M13.7 10.8V8.5M7.5 17l-2.7 2.7M16.5 17l2.7 2.7M10 18l-1 3M14 18l1 3"/><path d="M4.6 10.6a3 3 0 1 1 2.6-4.5L4.8 7.3M19.4 10.6a3 3 0 1 0-2.6-4.5l2.4 1.2"/>',
+	calendario: '<rect x="4" y="5" width="16" height="15.5" rx="1.5"/><path d="M4 9.5h16M8.5 3v4M15.5 3v4"/><circle cx="12" cy="15" r="2.6"/>',
+	bolsa: '<path d="M9.5 7.5h5c3.2 2.6 5 5.7 5 8.6 0 3-2.6 4.4-7.5 4.4s-7.5-1.4-7.5-4.4c0-2.9 1.8-6 5-8.6Z"/><path d="M9.5 7.5 8 3.5h8l-1.5 4M12 11.8v4.7"/>'
 } as const;
 
 export type NombreIcono = keyof typeof ICONOS;

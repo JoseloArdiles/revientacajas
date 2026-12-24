@@ -5,13 +5,14 @@
 	// PROVISIONAL (H1a, «caja gris»): la puerta de la cámara con su dial llega con su arte. Del menú están las
 	// entradas de las pantallas que ya existen.
 	import { onMount } from 'svelte';
-	import { nombreDeArchivo } from '#lib/archivos.ts';
+	import { MODO_CLASICO, LIBRO } from '#lib/enlaces.ts';
+	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import Pestillos from '#lib/interfaz/Pestillos.svelte';
+	import Plaquita from '#lib/interfaz/Plaquita.svelte';
 	import Problema from '#lib/interfaz/Problema.svelte';
 	import { cargarWasm } from '#lib/nucleo/motor.ts';
-	import { almacen } from '#lib/partidas/almacen.ts';
 	import Importar from '#lib/partidas/Importar.svelte';
 	import { avisarListo, esEscritorio } from '#lib/plataforma.ts';
 	import { dondeSeguir } from '#lib/rutas.ts';
@@ -20,7 +21,6 @@
 
 	let lista = $state(false);
 	let error = $state('');
-	let exportado = $state('');
 
 	const vista = $derived(juego.vista);
 	const seguir = $derived(vista && dondeSeguir(vista));
@@ -41,23 +41,6 @@
 		} catch (e) {
 			console.error(e);
 			error = e instanceof Error ? e.message : String(e);
-		}
-	}
-
-	async function exportar() {
-		const { abierta } = juego;
-		if (!abierta || !vista) return;
-		exportado = '';
-		try {
-			await abierta.guardado.ya();
-			const nombre = nombreDeArchivo(vista.perfil.alias);
-			const como = await (await almacen()).exportar(abierta.motor.id, nombre);
-			if (como === 'guardado') exportado = `Progreso exportado: ${nombre}`;
-			if (como === 'vacio') exportado = 'Todavía no hay nada que exportar.';
-		} catch (e) {
-			console.error(e);
-			exportado =
-				'No se ha podido exportar. Comprueba que hay espacio en la carpeta elegida y vuelve a intentarlo.';
 		}
 	}
 </script>
@@ -93,7 +76,7 @@
 						<strong>Seguir el golpe</strong>
 						<span>{seguir.lugar}</span>
 					</a>
-					{#if hoy?.ausencia && hoy.llaves_por_repasar > 0}
+					{#if hoy?.ausencia && hoy.llaves_por_repasar > 0 && ajustes.valores.avisoRepaso}
 						<a class="entrada" href="/repaso?puesta=si">
 							<Icono nombre="llave" />
 							<span>
@@ -101,7 +84,7 @@
 								<small>Qué bien verte por aquí. Te proponemos 5 ruedas para ponerte al día.</small>
 							</span>
 						</a>
-					{:else if hoy && hoy.llaves_del_repaso > 0}
+					{:else if hoy && hoy.llaves_del_repaso > 0 && ajustes.valores.avisoRepaso}
 						<a class="entrada" href="/repaso">
 							<Icono nombre="llave" />
 							<span>
@@ -146,6 +129,20 @@
 							{/if}
 						</span>
 					</a>
+					<a class="entrada" href="/llavero">
+						<Icono nombre="llave" />
+						<span>
+							<strong>Expediente</strong>
+							<small>Tus llaves, tus insignias y cómo te va.</small>
+						</span>
+					</a>
+					<a class="entrada" href="/cuaderno/apuntes">
+						<Icono nombre="cuaderno" />
+						<span>
+							<strong>Cuaderno</strong>
+							<small>Lo que has aprendido, apuntado con su ejemplo.</small>
+						</span>
+					</a>
 					{#if esEscritorio()}
 						<a class="entrada" href="/taller"><Icono nombre="lapiz" /><strong>Taller</strong></a>
 					{/if}
@@ -157,30 +154,40 @@
 
 			<ul class="pie">
 				<li>
-					<a class="boton boton--texto" href="/ajustes/aspecto"><Icono nombre="engranaje" />Ajustes</a>
+					<a class="boton boton--texto" href="/ajustes"><Icono nombre="engranaje" />Ajustes</a>
 				</li>
 				{#if vista}
 					<li>
-						<button class="boton boton--texto" onclick={() => void exportar()}>
-							<Icono nombre="exportar" />Exportar progreso
-						</button>
+						<a class="boton boton--texto" href="/partidas">
+							<Icono nombre="casa" />Cambiar de partida (ahora juega {vista.perfil.alias})
+						</a>
 					</li>
+				{:else}
+					<li><Importar alImportar={() => {}} /></li>
 				{/if}
-				<li><Importar alImportar={() => (exportado = '')} /></li>
 				<li>
-					<!-- En el escritorio se abre en el navegador del sistema, no en esta ventana (S9). -->
-					<a class="boton boton--texto" href="https://book.rustlang-es.org/" rel="external">
+					<!-- En el escritorio, los de fuera se abren en el navegador del sistema, no en esta ventana (S9). -->
+					<a class="boton boton--texto" href={LIBRO} rel="external">
 						<Icono nombre="libro" />El Libro de Rust
 					</a>
 				</li>
+				<li>
+					<a class="boton boton--texto" href="/creditos"><Icono nombre="insignia" />Créditos y licencias</a>
+				</li>
+				{#if !esEscritorio()}
+					<li>
+						<a class="boton boton--texto" href={MODO_CLASICO} rel="external" target="_blank">
+							<Icono nombre="teclado" />Jugar al modo clásico (terminal)
+						</a>
+					</li>
+				{/if}
 			</ul>
-			<p role="status">{exportado}</p>
 		</nav>
 	{/if}
 
 	<footer>
 		<Pestillos {vista} />
-		<p class="version">Versión temprana 0.1</p>
+		<p class="version"><a href="/creditos#esta-version"><Plaquita>Versión temprana 0.1</Plaquita></a></p>
 	</footer>
 </main>
 
@@ -235,8 +242,11 @@
 	}
 	.golpe {
 		padding: var(--esp-4) var(--esp-5);
-		background: var(--laton);
-		box-shadow: var(--relieve-1);
+		background: var(--chapa-laton);
+		box-shadow:
+			inset 0 1px 0 rgb(255 255 255 / 0.42),
+			0 3px 0 var(--laton-canto),
+			0 14px 24px -14px var(--sombra-puerta);
 		color: var(--sobre-laton);
 	}
 	.golpe strong {
@@ -257,9 +267,22 @@
 	.entrada :global(svg) {
 		color: var(--laton);
 	}
+	.golpe,
+	.entrada {
+		transition:
+			filter var(--dur-rapida) var(--curva-salida),
+			transform var(--dur-instante) linear;
+	}
 	.entrada:hover,
 	.golpe:hover {
 		filter: brightness(1.06);
+	}
+	.entrada:active,
+	.golpe:active {
+		transform: translateY(1px);
+	}
+	:global(:root[data-contraste='alto']) .golpe {
+		box-shadow: var(--relieve-1);
 	}
 	small {
 		display: block;
@@ -286,9 +309,7 @@
 		color: var(--exito);
 	}
 	.version {
-		margin: var(--esp-3) 0 0;
-		color: var(--texto-tenue);
-		font-size: 1rem;
+		margin: var(--esp-4) 0 0;
 	}
 	@media (max-width: 599px) {
 		main {

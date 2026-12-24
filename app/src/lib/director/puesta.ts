@@ -16,6 +16,7 @@ import { efectoDeAlarma } from '#lib/audio/alarmas.ts';
 import type { MomentoDelJuego } from '#lib/audio/musica.ts';
 import type { IdEfecto } from '#lib/audio/tipos.ts';
 import type { Resuelto } from '#lib/estado/ajustes.svelte.ts';
+import type { Valores } from '#lib/estado/catalogo.ts';
 import type { ClaseCaja, Evento, VistaInsignia, VistaPartida } from '#lib/nucleo/motor.ts';
 import * as textos from '#lib/textos.ts';
 
@@ -66,6 +67,8 @@ export interface LoQueHaPasado {
 	/** La vista del `Resultado`. Dice también si es la caja del distrito, que tiene otra alarma. */
 	despues: VistaPartida;
 	movimiento: Movimiento;
+	/** El ajuste «La apertura»: sin él, completa en las cajas del distrito. */
+	ajusteApertura?: Valores['apertura'];
 	sonido: AjustesDeSonido;
 	/** Para decir el nombre de las insignias: `() => motor.estuche()`. Solo se pide si se consigue alguna. */
 	insignias?: () => readonly VistaInsignia[];
@@ -197,7 +200,7 @@ const TOMAS: { [T in Evento['tipo']]: (evento: De<T>, golpe: Golpe) => Toma | nu
 	BotinCobrado: (evento, g) => {
 		const monedas = evento.monedas + evento.prima;
 		// En la apertura completa las monedas caen dentro de la animación, que ya trae su sonido.
-		const dentro = g.apertura && queApertura(g.apertura) === 'aperturaCompleta';
+		const dentro = g.apertura && queApertura(g.apertura, g) === 'aperturaCompleta';
 		return {
 			dura: dentro ? DURA.nada : DURA.monedas,
 			sonidos: dentro && g.movimiento === 'completo' ? [] : suena('monedas'),
@@ -372,12 +375,18 @@ const SECUENCIA_CORTA: SonidoDelPaso[] = [
 	{ id: 'puerta_abre', en: 400 }
 ];
 
-/** La caja del distrito y la cámara se abren con la secuencia completa; las demás, con la corta. */
-const queApertura = ({ tipo }: Evento): 'aperturaCompleta' | 'aperturaCorta' =>
-	tipo === 'CajaDistritoAbierta' || tipo === 'CamaraAbierta' ? 'aperturaCompleta' : 'aperturaCorta';
+/**
+ * La caja del distrito y la cámara se abren con la secuencia completa; las demás, con la corta. Quien ha elegido
+ * «Solo el resultado» no ve ninguna.
+ */
+function queApertura({ tipo }: Evento, { ajusteApertura }: Golpe) {
+	if (ajusteApertura === 'resultado') return 'nada';
+	const grande = tipo === 'CajaDistritoAbierta' || tipo === 'CamaraAbierta';
+	return grande && ajusteApertura !== 'corta' ? 'aperturaCompleta' : 'aperturaCorta';
+}
 
 function abrir(evento: Evento, g: Golpe, anuncio: string): Toma {
-	const cual = queApertura(evento);
+	const cual = queApertura(evento, g);
 	const clase = g.despues.en_juego?.caja?.clase;
 	const secuencia = cual === 'aperturaCompleta' ? SECUENCIA_COMPLETA : SECUENCIA_CORTA;
 	const conPuerta = secuencia.map((s) =>
@@ -386,7 +395,7 @@ function abrir(evento: Evento, g: Golpe, anuncio: string): Toma {
 	return {
 		dura: DURA[cual],
 		// Sin la animación, un solo «clac».
-		sonidos: g.movimiento === 'completo' ? conPuerta : suena('cerca_cae'),
+		sonidos: g.movimiento === 'completo' && cual !== 'nada' ? conPuerta : suena('cerca_cae'),
 		musica: { momento: { tipo: 'apertura' }, leyendo: false },
 		anuncio
 	};

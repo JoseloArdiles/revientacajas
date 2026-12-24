@@ -1,6 +1,7 @@
 <script lang="ts">
 	// La ficha del Escribano (P10, plan 4.7.2): un error del compilador, en llano. Primero qué dice y cómo se
 	// arregla; el mensaje original va al final, plegado, con sus notas a lápiz.
+	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import { leido } from '#lib/estado/lecturas.ts';
 	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
@@ -61,7 +62,7 @@
 
 	<!-- El plan del Jefe solo dice qué error da su código: ahí no hay mensaje que enseñar. -->
 	{#if error.texto}
-		<details open={desplegado} ontoggle={alAbrir}>
+		<details open={desplegado || ajustes.valores.mensajeRustc === 'desplegado'} ontoggle={alAbrir}>
 			<summary>El mensaje original de <code>rustc</code>, parte por parte</summary>
 			<MensajeRustc {error} />
 			<p class="tenue">Este mensaje es de rustc 1.100. En otra versión puede cambiar alguna palabra.</p>

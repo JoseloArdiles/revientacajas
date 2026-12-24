@@ -111,7 +111,7 @@ test('teclado: flechas, Inicio y Fin', async ({ page }) => {
 	await expect(narracion(page)).toContainText('Paso 1 de 5');
 	// En el primer paso, «Paso atrás» no hace nada pero lo explica.
 	await page.getByRole('button', { name: 'Paso atrás' }).click({ force: true });
-	await expect(page.getByRole('status')).toHaveText('Ya estás en el primer paso.');
+	await expect(page.locator('main').getByRole('status')).toHaveText('Ya estás en el primer paso.');
 });
 
 test('animación por diferencias: la misma llave se desliza a otro casillero', async ({

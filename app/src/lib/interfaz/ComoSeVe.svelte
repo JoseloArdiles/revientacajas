@@ -1,12 +1,8 @@
 <script lang="ts">
 	// Los tres ajustes que más falta hacen para leer bien: modo de color, tamaño del texto y animaciones. Salen
 	// en la pausa y antes de subir al tren, y se aplican al momento. Los demás están en Ajustes.
-	import {
-		ajustes,
-		PASOS_TEXTO,
-		type Animaciones,
-		type ModoColor
-	} from '#lib/estado/ajustes.svelte.ts';
+	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
+	import { PASOS_TEXTO, type Animaciones, type ModoColor } from '#lib/estado/catalogo.ts';
 
 	const id = $props.id();
 
@@ -33,12 +29,12 @@
 		<select
 			id="{id}-modo"
 			class="campo"
-			value={ajustes.modoColor}
-			onchange={(e) => ajustes.cambiar('modoColor', e.currentTarget.value as ModoColor)}
+			value={ajustes.valores.modoColor}
+			onchange={(e) => ajustes.cambiar({ modoColor: e.currentTarget.value as ModoColor })}
 		>
 			{#each MODOS as [valor, nombre] (valor)}<option value={valor}>{nombre}</option>{/each}
 		</select>
-		{#if ajustes.modoColor === 'sistema' || ajustes.modoColor === 'hora'}
+		{#if ajustes.valores.modoColor === 'sistema' || ajustes.valores.modoColor === 'hora'}
 			<small>Ahora, {ahora?.tema === 'dia' ? 'día' : 'noche'}.</small>
 		{/if}
 	</div>
@@ -47,8 +43,8 @@
 		<select
 			id="{id}-tamano"
 			class="campo"
-			value={ajustes.tamano}
-			onchange={(e) => ajustes.cambiar('tamano', Number(e.currentTarget.value))}
+			value={ajustes.valores.tamano}
+			onchange={(e) => ajustes.cambiar({ tamano: Number(e.currentTarget.value) })}
 		>
 			{#each PASOS_TEXTO as paso (paso)}<option value={paso}>{Math.round(paso * 100)} %</option>{/each}
 		</select>
@@ -58,12 +54,12 @@
 		<select
 			id="{id}-animaciones"
 			class="campo"
-			value={ajustes.animaciones}
-			onchange={(e) => ajustes.cambiar('animaciones', e.currentTarget.value as Animaciones)}
+			value={ajustes.valores.animaciones}
+			onchange={(e) => ajustes.cambiar({ animaciones: e.currentTarget.value as Animaciones })}
 		>
 			{#each ANIMACIONES as [valor, nombre] (valor)}<option value={valor}>{nombre}</option>{/each}
 		</select>
-		{#if ajustes.animaciones === 'sistema' && ahora}
+		{#if ajustes.valores.animaciones === 'sistema' && ahora}
 			<small>Ahora, {MOVIMIENTO[ahora.movimiento]}.</small>
 		{/if}
 	</div>

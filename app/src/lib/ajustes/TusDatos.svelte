@@ -1,0 +1,169 @@
+<script lang="ts">
+	// Tus datos (plan 3.12.11): llevarse una copia, volver a otra, borrar y recuperar. Todo está en este equipo.
+	import { goto } from '$app/navigation';
+	import { descargar, nombreDeArchivo } from '#lib/archivos.ts';
+	import { diarioEntero } from '#lib/diario/exportar.ts';
+	import { juego } from '#lib/estado/juego.svelte.ts';
+	import Icono from '#lib/interfaz/Icono.svelte';
+	import Borradas from '#lib/partidas/Borradas.svelte';
+	import Borrar from '#lib/partidas/Borrar.svelte';
+	import Copias from '#lib/partidas/Copias.svelte';
+	import { exportarPartida } from '#lib/partidas/exportar.ts';
+	import Importar from '#lib/partidas/Importar.svelte';
+	import type { Permanencia } from '#lib/partidas/navegador.ts';
+	import { almacen, type EnLista } from '#lib/partidas/almacen.ts';
+	import { esEscritorio } from '#lib/plataforma.ts';
+	import { cambios } from './cambios.svelte.ts';
+
+	const id = $derived(juego.abierta?.motor.id);
+	const alias = $derived(juego.vista?.perfil.alias ?? '');
+
+	let permanencia = $state<Permanencia>();
+	let actual = $state.raw<EnLista>();
+	let borrando = $state(false);
+	let borradas: Borradas;
+
+	const COMO_SE_GUARDA: Record<Permanencia, string> = {
+		permanente: 'Este navegador guarda tus partidas de forma permanente.',
+		puede_borrarse:
+			'Tu navegador puede borrar las partidas si se queda sin espacio. Guarda una copia de vez en cuando.',
+		sin_almacenamiento:
+			'Este navegador no deja guardar partidas en esta ventana (pasa en modo incógnito). Abre el juego en una ventana normal.'
+	};
+
+	// En el escritorio, las partidas son archivos: nadie los borra por su cuenta.
+	if (!esEscritorio()) {
+		void import('#lib/partidas/navegador.ts').then(async (m) => (permanencia = await m.permanencia()));
+	}
+
+	const pedir = () =>
+		cambios.hacer(async () => {
+			const { pedirPermanencia } = await import('#lib/partidas/navegador.ts');
+			permanencia = await pedirPermanencia();
+			if (permanencia !== 'permanente') {
+				throw new Error('El navegador ha preferido no prometerlo. Exporta una copia de vez en cuando.');
+			}
+		}, 'Hecho: este navegador ya no borrará tus partidas.');
+
+	async function preguntarSiBorrar() {
+		await juego.abierta?.guardado.ya().catch(() => {});
+		actual = (await (await almacen()).lista()).find((p) => p.id === id);
+		borrando = actual !== undefined;
+	}
+
+	const exportarDiario = () =>
+		cambios.hacer(async () => {
+			if (!juego.abierta) return;
+			const archivo = await diarioEntero(juego.abierta.diario);
+			await descargar(`diario-${nombreDeArchivo(alias)}`, archivo);
+		}, 'Diario exportado.');
+</script>
+
+<div class="partes">
+	<section aria-labelledby="t-copia">
+		<h3 id="t-copia">Llévate una copia</h3>
+		<p>Tu partida se guarda sola en este equipo. Con un archivo puedes seguirla en otro.</p>
+		<p class="botones">
+			{#if id}
+				<button class="boton boton--secundario" onclick={() => void exportarPartida(id, alias)}>
+					<Icono nombre="exportar" />Exportar progreso
+				</button>
+			{/if}
+			<Importar alImportar={() => void goto('/')} />
+		</p>
+		{#if permanencia}
+			<p class="tenue">{COMO_SE_GUARDA[permanencia]}</p>
+			{#if permanencia === 'puede_borrarse'}
+				<p>
+					<button class="boton boton--texto" onclick={() => void pedir()}>
+						Pedir al navegador que guarde la partida
+					</button>
+				</p>
+			{/if}
+		{/if}
+	</section>
+
+	{#if id}
+		<section aria-labelledby="t-copias">
+			<h3 id="t-copias">Copias automáticas</h3>
+			<Copias {id} />
+		</section>
+	{/if}
+
+	<section aria-labelledby="t-partidas">
+		<h3 id="t-partidas">Partidas</h3>
+		<p class="botones">
+			<a class="boton boton--secundario" href="/partidas">Cambiar de partida</a>
+			{#if id}
+				<button class="boton boton--texto" onclick={() => void preguntarSiBorrar()}>
+					<Icono nombre="papelera" />Borrar mi progreso
+				</button>
+			{/if}
+		</p>
+	</section>
+
+	<section aria-labelledby="t-borradas">
+		<h3 id="t-borradas">Partidas borradas</h3>
+		<Borradas bind:this={borradas} />
+	</section>
+
+	{#if id}
+		<section aria-labelledby="t-diario">
+			<h3 id="t-diario">Diario de sesión</h3>
+			<p class="tenue">
+				Un archivo con todo lo que has hecho en esta partida, también lo que has escrito. No sale de este equipo
+				si no se lo das a alguien.
+			</p>
+			<p>
+				<button class="boton boton--texto" onclick={() => void exportarDiario()}>
+					<Icono nombre="descargar" />Exportar diario de sesión
+				</button>
+			</p>
+		</section>
+	{/if}
+</div>
+
+{#if actual}
+	<Borrar
+		bind:abierto={borrando}
+		partida={actual}
+		alBorrar={async () => {
+			await borradas.leer();
+			await goto('/partidas');
+		}}
+	/>
+{/if}
+
+<style>
+	.partes {
+		display: grid;
+		gap: var(--esp-5);
+		margin-top: var(--esp-4);
+	}
+	section {
+		display: grid;
+		gap: var(--esp-3);
+	}
+	section + section {
+		padding-top: var(--esp-5);
+		border-top: 1px solid color-mix(in srgb, var(--borde) 35%, transparent);
+	}
+	h3 {
+		margin: 0;
+		font-size: 1.25rem;
+	}
+	p {
+		max-width: 60ch;
+		margin: 0;
+	}
+	.botones {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--esp-2) var(--esp-4);
+		max-width: none;
+	}
+	.tenue {
+		color: var(--texto-tenue);
+	}
+</style>

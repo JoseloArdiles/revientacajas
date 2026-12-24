@@ -2,6 +2,7 @@
 //
 // Lo saca `cargo xtask wasm` de los archivos del núcleo, así que es siempre el de verdad. Se descarga la
 // primera vez que se pide: quien no enciende el ajuste no lo paga.
+import { REPOSITORIO } from '#lib/enlaces.ts';
 import type { TipoReto } from './generado/nucleo.js';
 
 /** Un trozo de un archivo del núcleo. */
@@ -13,8 +14,6 @@ export interface Trozo {
 	hasta: number;
 	codigo: string;
 }
-
-const REPOSITORIO = 'https://github.com/JoseloArdiles/revientacajas';
 
 /** Los trozos que corrigen ese tipo de reto, en el orden en que se ejecutan. */
 export async function comoEstaHecho(tipo: TipoReto): Promise<Trozo[]> {

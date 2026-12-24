@@ -149,7 +149,7 @@ test('recorrido sin errores de CSP y sin peticiones a otros orígenes', async ({
 		}
 		if (ruta === '/dev/apertura') {
 			await page.getByRole('button', { name: 'Girar la manivela' }).click();
-			await expect(page.getByRole('status')).toHaveText('Caja abierta.');
+			await expect(page.locator('main').getByRole('status')).toHaveText('Caja abierta.');
 		}
 		if (ruta === '/dev/despliegue') {
 			await expect(page.getByTestId('estado-avif')).not.toHaveText('cargando');

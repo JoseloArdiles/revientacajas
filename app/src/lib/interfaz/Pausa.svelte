@@ -5,6 +5,7 @@
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import ComoSeVe from './ComoSeVe.svelte';
 	import Dialogo from './Dialogo.svelte';
+	import Icono from './Icono.svelte';
 
 	interface Props {
 		abierta: boolean;
@@ -27,6 +28,8 @@
 		avisoSinProbar = false,
 		alSalir
 	}: Props = $props();
+
+	const id = $props.id();
 
 	/** «hace 3 segundos»: se mira al abrir la pausa. */
 	const guardado = $derived.by(() => {
@@ -58,13 +61,21 @@
 		</button>
 	</p>
 
-	<h3>Ajustes rápidos</h3>
-	<ComoSeVe />
+	<section class="rapidos" aria-labelledby={id}>
+		<h3 {id}>Ajustes rápidos</h3>
+		<ComoSeVe />
+	</section>
 
 	<p class="salidas">
-		<button class="boton boton--secundario" onclick={() => ir('/plano')}>Volver al plano</button>
-		<button class="boton boton--secundario" onclick={() => ir('/')}>Volver a la portada</button>
-		<button class="boton boton--texto" onclick={() => ir('/ajustes/aspecto')}>Todos los ajustes</button>
+		<button class="boton boton--secundario" onclick={() => ir('/plano')}>
+			<Icono nombre="plano" tam={20} />Volver al plano
+		</button>
+		<button class="boton boton--secundario" onclick={() => ir('/')}>
+			<Icono nombre="casa" tam={20} />Volver a la portada
+		</button>
+		<button class="boton boton--texto" onclick={() => ir('/ajustes/aspecto')}>
+			<Icono nombre="engranaje" tam={20} />Todos los ajustes
+		</button>
 	</p>
 </Dialogo>
 
@@ -75,8 +86,16 @@
 	.tenue {
 		color: var(--texto-tenue);
 	}
+	/* Los mandos, en su panel hundido. */
+	.rapidos {
+		margin-top: var(--esp-5);
+		padding: var(--esp-4);
+		border-radius: var(--radio-ventanilla);
+		background: var(--esmalte);
+		box-shadow: var(--grabado);
+	}
 	h3 {
-		margin: var(--esp-5) 0 var(--esp-3);
+		margin: 0 0 var(--esp-3);
 		font-size: 1.125rem;
 	}
 	.salidas {
@@ -84,8 +103,5 @@
 		flex-wrap: wrap;
 		gap: var(--esp-3);
 		margin: var(--esp-5) 0 0;
-	}
-	.salidas .boton--secundario {
-		background: var(--esmalte);
 	}
 </style>

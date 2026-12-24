@@ -16,7 +16,6 @@ test('la primera visita no pide nada: se empieza con un botón', async ({ page }
 	await page.goto('/');
 	await expect(page.getByText('Las partidas se guardan solo en este equipo.')).toBeVisible();
 	await expect(page.getByText('Seguir el golpe')).toBeHidden();
-	await expect(page.getByRole('button', { name: 'Exportar progreso' })).toBeHidden();
 	// El taller necesita el compilador: solo está en la app de escritorio.
 	await expect(page.getByRole('link', { name: 'Taller' })).toBeHidden();
 
@@ -28,7 +27,7 @@ test('la primera visita no pide nada: se empieza con un botón', async ({ page }
 
 test('la partida se exporta y se importa en otro navegador', async ({ page, browser, baseURL }) => {
 	await crearPartida(page, 'Rosa');
-	await page.goto('/');
+	await page.goto('/ajustes/datos');
 	const bajada = page.waitForEvent('download');
 	await page.getByRole('button', { name: 'Exportar progreso' }).click();
 	const archivo = await (await bajada).path();
