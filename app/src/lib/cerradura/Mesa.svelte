@@ -178,7 +178,6 @@
 			{#if !corazonada}
 				<Reto
 					bind:this={respuesta}
-					id={reto.id}
 					cuerpo={reto.cuerpo}
 					{resuelto}
 					{lineas}

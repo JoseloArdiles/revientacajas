@@ -6,7 +6,7 @@
 	import CodigoLeible from '#lib/codigo/CodigoLeible.svelte';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
-	import { leido } from '#lib/estado/lecturas.ts';
+	import { explorado, leido } from '#lib/estado/lecturas.ts';
 	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import type { Evento, Explicacion, Motor, Parte, Respuesta, VistaReto } from '#lib/nucleo/motor.ts';
@@ -19,6 +19,7 @@
 	import NotaAlMargen from './NotaAlMargen.svelte';
 	import { otrasOpciones } from './otras.ts';
 	import ParteInspectora from './ParteInspectora.svelte';
+	import { enElPlayground, programaDe } from './playground.ts';
 	import type { Relato } from './relato.ts';
 	import SalidaTerminal from './SalidaTerminal.svelte';
 	import { loQuePasa } from './tipos.ts';
@@ -54,6 +55,7 @@
 	const comparada = $derived(explicacion.diferencias.length > 0);
 	/** Se ha escrito la salida: se compara línea a línea en vez de repetirla. */
 	const solucion = $derived(explicacion.soluciones[0]);
+	const programa = $derived(programaDe(reto, respuesta, solucion?.respuesta));
 	/** Un error se arregla de varias maneras, y un programa se escribe de muchas: las demás que valen. */
 	const otras = $derived(
 		reto.cuerpo.tipo === 'Arreglar' || reto.cuerpo.tipo === 'Escribir'
@@ -218,6 +220,22 @@
 		{#each llaves as frase (frase)}<p>{frase}</p>{/each}
 	{/if}
 
+	{#if programa}
+		<p class="fuera">
+			<a
+				href={enElPlayground(programa)}
+				target="_blank"
+				rel="external noopener"
+				onclick={() => explorado({ tipo: 'Playground', reto: reto.id })}
+			>
+				{respuesta?.tipo === 'Programa' ? 'Abrir tu programa' : 'Abrir'} en el Playground oficial<span class="solo-lector">
+					(se abre en otra pestaña)</span
+				></a
+			>
+			<span>Es del proyecto Rust, y compila de verdad. El código viaja en la dirección de la página.</span>
+		</p>
+	{/if}
+
 	{#if ajustes.valores.comoEstaHecho}<ComoEstaHecho tipo={reto.cuerpo.tipo} />{/if}
 
 	{#if children}<div class="botones">{@render children()}</div>{/if}
@@ -296,6 +314,14 @@
 		flex-wrap: wrap;
 		gap: var(--esp-3);
 		margin-top: var(--esp-5);
+	}
+	.fuera a {
+		display: inline-block;
+		min-height: var(--zona-pulsable);
+		padding: var(--esp-2) 0;
+	}
+	.fuera span {
+		color: var(--texto-tenue);
 	}
 	.vuelve {
 		margin-top: var(--esp-3);

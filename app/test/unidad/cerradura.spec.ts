@@ -21,6 +21,7 @@ import {
 } from '../../src/lib/cerradura/huecos.ts';
 import { montar, mover, textoDe } from '../../src/lib/cerradura/orden.ts';
 import { otrasOpciones } from '../../src/lib/cerradura/otras.ts';
+import { programaDe } from '../../src/lib/cerradura/playground.ts';
 import { relato, type LoQueHaPasado } from '../../src/lib/cerradura/relato.ts';
 import { pasosDe } from '../../src/lib/escena/escena.ts';
 import type {
@@ -388,4 +389,22 @@ test.describe('lo que se cuenta al probar', () => {
 		expect(cuenta('NoLoSe').tono).toBe('neutro');
 		expect(cuenta('Desconocida').frases).toContain('Esto no cuenta como un fallo.');
 	});
+});
+
+test('al Playground se lleva el programa con sus huecos o su arreglo puestos, y nunca un trozo', () => {
+	const fichas = (...trozos: string[]) => trozos.map((texto) => ({ texto }));
+	const reto = (cuerpo: object, ...trozos: string[]) => ({ cuerpo, fichas: fichas(...trozos) }) as unknown as VistaReto;
+	const principio = 'fn main() { let ';
+
+	const hueco = reto({ tipo: 'Hueco', huecos: [{ antes_de: 1 }] }, principio, 'x = 1; }');
+	expect(programaDe(hueco, null, { tipo: 'Huecos', valores: ['mut '] })).toBe('fn main() { let mut x = 1; }');
+
+	const zonas = [{ desde: 1, hasta: 2, texto: 'x' }];
+	const arreglar = reto({ tipo: 'Arreglar', zonas, arreglos: [['y'], ['mut x']] }, principio, 'x', ' = 1; }');
+	expect(programaDe(arreglar, null, { tipo: 'Opcion', indice: 1 })).toBe('fn main() { let mut x = 1; }');
+	expect(programaDe(arreglar, null, { tipo: 'Zonas', valores: ['$&'] })).toBe('fn main() { let $& = 1; }');
+
+	const escribir = reto({ tipo: 'Escribir' });
+	expect(programaDe(escribir, { tipo: 'Programa', texto: 'fn main() {}' }, undefined)).toBe('fn main() {}');
+	expect(programaDe(reto({ tipo: 'OpcionMultiple' }, 'let x = 1;'), null, undefined)).toBeUndefined();
 });

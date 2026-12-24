@@ -35,7 +35,6 @@
 	import Traza from './Traza.svelte';
 
 	interface Props {
-		id: string;
 		cuerpo: VistaCuerpo;
 		resuelto?: Resuelto;
 		alCambiar: (borrador: Borrador) => void;
@@ -47,7 +46,7 @@
 		fichas: readonly Ficha[];
 	}
 
-	let { id, cuerpo, resuelto, alCambiar, lineas, huecos, fichas }: Props = $props();
+	let { cuerpo, resuelto, alCambiar, lineas, huecos, fichas }: Props = $props();
 
 	let puesto = $state<{ elegir?: (cual: number) => void }>();
 
@@ -78,7 +77,7 @@
 {:else if cuerpo.tipo === 'ElegirTipo'}
 	<ElegirTipo {cuerpo} {resuelto} {alCambiar} />
 {:else if cuerpo.tipo === 'Escribir'}
-	<Escribir {id} {cuerpo} {resuelto} {alCambiar} />
+	<Escribir {cuerpo} {resuelto} {alCambiar} />
 {:else}
 	<p>Este tipo de reto todavía no tiene pantalla.</p>
 {/if}
