@@ -130,7 +130,7 @@ impl PlanLeido {
         })
     }
 
-    /// Las láminas que enseña.
+    /// Las láminas y los minijuegos que enseña.
     pub fn guiones(&self) -> impl Iterator<Item = &str> {
         self.bloques().filter_map(|b| match &b.bloque {
             BloquePlan::Lamina { guion, .. } => Some(guion.as_str()),
@@ -573,7 +573,14 @@ fn validar_citas(
             continue;
         };
         let donde = en_la_linea(b.linea);
+        // Los minijuegos se piden igual, pero solo viajan con su distrito.
+        let minijuego = distrito.minijuegos.iter().any(|m| m.lamina.id == *id);
         match contenido.guion(id) {
+            None if minijuego && paso.is_none() => {}
+            None if minijuego => {
+                let mensaje = format!("{id} es un minijuego: no tiene pasos");
+                problemas.error(ruta, donde, mensaje);
+            }
             None => problemas.error(ruta, donde, format!("el guion {id} no existe")),
             Some(guion) => {
                 let pasos = guion.pasos.len();

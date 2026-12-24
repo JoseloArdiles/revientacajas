@@ -10,6 +10,7 @@
 	import type { BloquePlan } from '#lib/nucleo/motor.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 	import LaminaDelJuego from './LaminaDelJuego.svelte';
+	import MinijuegoDelJuego from './MinijuegoDelJuego.svelte';
 
 	let { bloque }: { bloque: BloquePlan } = $props();
 
@@ -22,6 +23,9 @@
 			({ linea }): Marca => ({ linea, clase: 'error', texto: 'aquí marca el error el Escribano' })
 		)
 	);
+
+	/** Los minijuegos se piden como una lámina, y se distinguen por su nombre: `M1-carga-del-furgon`. */
+	const esMinijuego = (id: string) => /^M\d/.test(id);
 
 	let mirado = false;
 	/** Es una de las pistas del giro. No se avisa de que lo sea: solo se apunta que se ha mirado. */
@@ -50,6 +54,8 @@
 			<FichaEscribano {error} ficha={juego.motor.ficha_de_error(error.codigo)} acertado={false} desplegado />
 		{/each}
 	</div>
+{:else if bloque.tipo === 'Lamina' && esMinijuego(bloque.guion)}
+	<MinijuegoDelJuego id={bloque.guion} />
 {:else if bloque.tipo === 'Lamina'}
 	<LaminaDelJuego id={bloque.guion} />
 {:else if bloque.tipo === 'Pregunta'}

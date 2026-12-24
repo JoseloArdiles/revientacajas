@@ -2726,6 +2726,20 @@ fn los_minijuegos() {
         .dice(MINIJUEGO, "algo para el mostrador y algo para la consigna");
     con("tipo = \"furgon\"", "tipo = \"camion\"").dice(MINIJUEGO, "camion");
 
+    // En el plan del Jefe se pide como una lámina, pero sin pasos.
+    let en_el_plan = |visual: &str| {
+        Mini::completo()
+            .con(MINIJUEGO, FURGON)
+            .cambia(PLAN, "G03-mover paso=2", visual)
+    };
+    let plan = plan_de(en_el_plan("M1-prueba"));
+    assert!(matches!(
+        &plan.pantallas[1].bloques[0],
+        BloquePlan::Lamina { guion, paso: None } if guion == "M1-prueba"
+    ));
+    en_el_plan("M1-prueba paso=2").dice("plan.md", "M1-prueba es un minijuego: no tiene pasos");
+    en_el_plan("M2-prueba").dice("plan.md", "el guion M2-prueba no existe");
+
     // Y llega entero al JSON de su distrito.
     let archivos = con("furgon", "furgon").validado().json(Perfil::Publicacion);
     let mut catalogo = Catalogo::desde_json(&archivos[0].texto).unwrap();

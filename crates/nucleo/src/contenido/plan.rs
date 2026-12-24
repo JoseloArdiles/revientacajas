@@ -59,7 +59,7 @@ pub enum BloquePlan {
         #[cfg_attr(feature = "ts", tsify(optional))]
         panico: bool,
     },
-    /// Una lámina con su manivela.
+    /// Una lámina con su manivela. O un minijuego, si `guion` es el suyo: `M1-carga-del-furgon`.
     Lamina {
         guion: String,
         /// Por qué paso se abre. Sin él, por el primero.
