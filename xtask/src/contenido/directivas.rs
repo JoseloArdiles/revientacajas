@@ -58,11 +58,12 @@ pub fn pista(escrito: &str) -> Result<u8, String> {
 }
 
 /// Comprueba los retos que se preguntan dentro de un texto, cada uno con dónde está y su `id`. `sitio` es
-/// «el plan» o «la escena», y `sala`, aquella con la que se descarga en el Archivo Municipal.
+/// «el plan» o «la escena», y `sala`, aquella con la que se descarga en el Archivo Municipal. El plan no la dice:
+/// es de las dos salas y se lleva consigo lo que pregunta.
 pub fn validar_preguntas<'a>(
     preguntas: impl Iterator<Item = (String, &'a str)>,
     distrito: &Distrito,
-    (sitio, sala): (&str, Sala),
+    (sitio, sala): (&str, Option<Sala>),
     ruta: &str,
     problemas: &mut Problemas,
 ) {
@@ -96,7 +97,8 @@ pub fn validar_preguntas<'a>(
         }
         // Al Archivo Municipal se entra por salas: la pregunta tiene que llegar con quien la hace.
         let suya = json::sala_de(distrito, id);
-        if distrito.fuente.parada == Parada::Numero(6)
+        if let Some(sala) = sala
+            && distrito.fuente.parada == Parada::Numero(6)
             && distrito.fuente.con_salas()
             && suya != sala
         {

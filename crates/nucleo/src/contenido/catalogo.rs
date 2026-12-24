@@ -116,10 +116,20 @@ impl Catalogo {
             .ruta;
 
         let es_nuevo = !self.cargados.contains(ruta);
+        // El plan del Archivo Municipal pregunta también lo de la segunda sala, y cada archivo se basta solo: esos
+        // retos van en los dos, iguales.
+        let con_su_otra_sala = distrito
+            .archivos
+            .iter()
+            .any(|a| self.cargados.contains(&a.ruta));
         let mut ids = Conjunto::new();
         for reto in &archivo.retos {
             let id = &reto.id;
-            let ya_estaba = es_nuevo && self.retos.contains_key(id);
+            let ya_estaba = es_nuevo
+                && self
+                    .retos
+                    .get(id)
+                    .is_some_and(|otro| !con_su_otra_sala || otro != reto);
             if !ids.insert(id) || ya_estaba {
                 return Err(format!("el reto {} está repetido", id.0));
             }
@@ -678,6 +688,41 @@ mod pruebas {
         // Otra vez el mismo: no pasa nada.
         catalogo.cargar(archivo).unwrap();
         assert_eq!(catalogo.retos.len(), 2);
+    }
+
+    /// El plan del Archivo Municipal va con la primera sala y pregunta también lo de la segunda.
+    #[test]
+    fn un_reto_va_en_las_dos_salas_si_es_el_mismo() {
+        let (mut indice, segunda) = piezas();
+        let sala = |s: &str| ArchivoIndice {
+            ruta: s.into(),
+            sala: Some(s.into()),
+        };
+        indice.distritos[0].archivos = vec![sala("p06a"), sala("p06b")];
+        indice.cajas[0].sala = Some("p06b".into());
+        let segunda = ArchivoDistrito {
+            sala: Some("p06b".into()),
+            ..segunda
+        };
+        let primera = ArchivoDistrito {
+            sala: Some("p06a".into()),
+            retos: vec![segunda.retos[0].clone()],
+            escenas: Vec::new(),
+            plan: None,
+            ..segunda.clone()
+        };
+        let mut catalogo = Catalogo::nuevo(indice.clone()).unwrap();
+        catalogo.cargar(primera.clone()).unwrap();
+        catalogo.cargar(segunda.clone()).unwrap();
+        assert_eq!(catalogo.retos.len(), 2);
+
+        // Con otro texto sería otro reto con el mismo nombre.
+        let mut distinta = primera;
+        distinta.retos[0].titulo.push('.');
+        let mut catalogo = Catalogo::nuevo(indice).unwrap();
+        catalogo.cargar(segunda).unwrap();
+        let queja = catalogo.cargar(distinta).unwrap_err().to_string();
+        assert!(queja.contains("está repetido"), "{queja}");
     }
 
     #[test]

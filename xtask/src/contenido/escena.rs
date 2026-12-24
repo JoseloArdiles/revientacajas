@@ -492,7 +492,7 @@ pub fn validar(contenido: &Contenido, terminos: &[TerminoProhibido], problemas: 
             let ruta = escena.ruta.as_str();
             let sitio = (
                 "la escena",
-                json::sala_de_la_escena(distrito, &escena.cuando),
+                Some(json::sala_de_la_escena(distrito, &escena.cuando)),
             );
             validar_preguntas(escena.preguntas(), distrito, sitio, ruta, problemas);
             if let Some(otra) = ids.insert(&escena.id, ruta) {

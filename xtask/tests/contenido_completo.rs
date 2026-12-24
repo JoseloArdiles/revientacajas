@@ -1797,7 +1797,29 @@ ranuras = [{ concepto = "C03.1", nivel = "N1", variantes = ["R06.1", "R06.2"] }]
     assert_eq!(de_la("p06a"), [true, false, false]);
     assert_eq!(de_la("p06b"), [false, true, true]);
 
-    // Lo que pregunta tiene que llegar con ella: los retos de la ventanilla son de la segunda sala.
+    // El plan es de las dos salas, se descarga con la primera y se lleva lo que pregunta: va en los dos archivos.
+    let con_reto = |archivos: &[ArchivoJson]| {
+        ["p06a", "p06b"].map(|sala| {
+            let suyo = archivos.iter().find(|a| a.ruta.contains(sala)).unwrap();
+            suyo.texto.contains("\"id\":\"R06.1\"")
+        })
+    };
+    assert_eq!(con_reto(&archivos), [false, true]);
+    let plan = PLAN_DEL_JEFE
+        .replace(":::pregunta R03.2\n", "")
+        .replace("R03.1", "R06.1")
+        .replace("R03.3", "R06.2");
+    let mini = mini.con(&carpeta("plan.md"), &plan).cambia(
+        &carpeta("distrito.toml"),
+        "desbloqueo",
+        "plan = \"plan.md\"\ndesbloqueo",
+    );
+    assert_eq!(
+        con_reto(&mini.validado().json(Perfil::Desarrollo)),
+        [true, true]
+    );
+
+    // Lo que pregunta una escena tiene que llegar con ella: los retos de la ventanilla son de la segunda sala.
     let con_pregunta = |cuando: &str| escena(cuando) + "\n:::pregunta R06.1\n";
     let mini = mini.con(
         &carpeta("escenas/salida.md"),

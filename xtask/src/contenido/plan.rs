@@ -35,7 +35,6 @@ use super::Problemas;
 use super::directivas::{
     Lineas, avisar_del_usted, en_la_linea, palabras, personaje, pista, validar_preguntas,
 };
-use super::distrito::Sala;
 use super::ejecucion::{Encargo, Entorno, Programa, compilar_y_ejecutar};
 use super::fuente::*;
 use super::leer::{Contenido, Distrito};
@@ -113,7 +112,7 @@ impl PlanLeido {
     }
 
     /// Los retos que pregunta, con la línea en la que lo hace. Los del final están en la cabecera.
-    fn preguntas(&self) -> impl Iterator<Item = (String, &str)> {
+    pub fn preguntas(&self) -> impl Iterator<Item = (String, &str)> {
         let sueltas = self.bloques().filter_map(|b| match &b.bloque {
             BloquePlan::Pregunta { reto } => Some((en_la_linea(b.linea), reto.0.as_str())),
             _ => None,
@@ -594,9 +593,13 @@ fn validar_citas(
         }
     }
 
-    // El plan del Archivo Municipal se descarga con la primera sala.
-    let sitio = ("el plan", Sala::P06a);
-    validar_preguntas(plan.preguntas(), distrito, sitio, ruta, problemas);
+    validar_preguntas(
+        plan.preguntas(),
+        distrito,
+        ("el plan", None),
+        ruta,
+        problemas,
+    );
 }
 
 // ---------------------------------------------------------------------------------------------

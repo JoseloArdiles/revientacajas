@@ -57,7 +57,8 @@ export class Jugador {
 			for (const { id, titulo, cuerpo } of retos) {
 				// El título de un montaje no se ve al jugar, solo los de sus pasos: puede repetir el de una rueda.
 				if ('Montaje' in cuerpo) continue;
-				if (this.retos.has(titulo)) throw new Error(`Dos retos se titulan igual: ${titulo}`);
+				// En el Archivo, los que pregunta el plan van en los archivos de las dos salas.
+				if ((this.retos.get(titulo) ?? id) !== id) throw new Error(`Dos retos se titulan igual: ${titulo}`);
 				this.retos.set(titulo, id);
 			}
 		}

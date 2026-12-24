@@ -333,12 +333,22 @@ fn pasos_de<'a>(distrito: &'a leer::Distrito, montaje: &str) -> &'a [String] {
         .map_or(&[], |m| m.pasos.as_slice())
 }
 
+/// Los retos de un archivo: los de esa sala y, con la primera del Archivo Municipal, también los que pregunta el
+/// plan, que habla de las dos. Esos van en los dos archivos: así ninguno necesita al otro.
 fn retos_de(distrito: &leer::Distrito, sala: Option<Sala>, perfil: Perfil) -> Vec<&RetoLeido> {
+    let plan = distrito.plan.as_ref().filter(|_| es_la_entrada(sala));
+    let del_plan: BTreeSet<&str> = plan
+        .iter()
+        .flat_map(|p| p.preguntas().map(|(_, id)| id))
+        .collect();
     distrito
         .retos
         .iter()
         .filter(|r| perfil.trae_reto(r))
-        .filter(|r| sala.is_none_or(|s| s == sala_de(distrito, &r.fuente.id)))
+        .filter(|r| {
+            let id = r.fuente.id.as_str();
+            sala.is_none_or(|s| s == sala_de(distrito, id)) || del_plan.contains(id)
+        })
         .collect()
 }
 
