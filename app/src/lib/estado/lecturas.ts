@@ -26,6 +26,7 @@ async function apuntar(lectura: Lectura): Promise<void> {
 	if ((vista.en_juego && !vista.en_juego.abierta) || !juego.conColeccion) return;
 	const ganadas = new Set(eventos.flatMap((e) => (e.tipo === 'InsigniaConseguida' ? [e.logro] : [])));
 	if (ganadas.size === 0) return;
-	const nombres = juego.motor.estuche().flatMap((i) => (ganadas.has(i.id) && i.texto ? [i.texto.nombre] : []));
-	if (nombres.length > 0) avisos.poner({ tipo: 'insignia', titulo: textos.insigniasConseguidas(nombres) });
+	const insignias = juego.motor.estuche().filter((i) => ganadas.has(i.id));
+	const nombres = insignias.flatMap((i) => (i.texto ? [i.texto.nombre] : []));
+	if (nombres.length > 0) avisos.poner({ tipo: 'insignia', titulo: textos.insigniasConseguidas(nombres), insignias });
 }

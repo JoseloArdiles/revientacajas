@@ -4,6 +4,7 @@
 	import { untrack } from 'svelte';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { juego } from '#lib/estado/juego.svelte.ts';
+	import Insignia from '#lib/expediente/Insignia.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import Texto from '#lib/texto/Texto.svelte';
 	import * as textos from '#lib/textos.ts';
@@ -45,16 +46,20 @@
 		>
 	</p>
 {/if}
-{#each insignias as insignia (insignia.id)}
-	<p class="nuevo">
-		<Icono nombre="insignia" /><span>
-			<strong>Insignia nueva:</strong>
-			{insignia.texto?.nombre ?? 'Insignia secreta'}{#if insignia.texto?.descripcion}. <Texto
-					texto={insignia.texto.descripcion}
-				/>{/if}
-		</span>
-	</p>
-{/each}
+{#if insignias.length > 0}
+	<div class={['insignias', { muchas: insignias.length > 3 }]}>
+		{#each insignias as insignia (insignia.id)}
+			<p class="nuevo">
+				<Insignia {insignia} tam={insignias.length > 3 ? 48 : 60} nueva /><span>
+					<strong>Insignia nueva:</strong>
+					{insignia.texto?.nombre ?? 'Insignia secreta'}{#if insignia.texto?.descripcion}. <Texto
+							texto={insignia.texto.descripcion}
+						/>{/if}
+				</span>
+			</p>
+		{/each}
+	</div>
+{/if}
 
 <style>
 	p {
@@ -74,5 +79,23 @@
 	.nuevo :global(svg) {
 		flex: none;
 		color: var(--laton);
+	}
+	.insignias {
+		display: grid;
+		gap: var(--esp-3);
+		margin-bottom: var(--esp-3);
+	}
+	/* Al llegar muchas de golpe, dos columnas si caben: que lo demás del resumen no se vaya de la pantalla. */
+	.muchas {
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+		gap: var(--esp-2);
+	}
+	.insignias .nuevo {
+		margin: 0;
+	}
+	.muchas .nuevo {
+		padding: var(--esp-2) var(--esp-3);
+		line-height: 1.4;
+		hyphens: manual;
 	}
 </style>

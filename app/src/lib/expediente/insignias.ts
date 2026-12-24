@@ -33,8 +33,8 @@ const PAPELES: Record<Metal, string> = {
 
 export const metalYPapel = (metal: Metal): string => `${METALES[metal]}: ${PAPELES[metal]}`;
 
-/** El dibujo del centro, mientras cada una no tenga el suyo (ART-I01). */
-const EMBLEMAS: Record<CategoriaLogro, NombreIcono> = {
+/** El icono de las que todavía no tengan su dibujo en `emblemas.ts`: el de su apartado. */
+const GENERICOS: Record<CategoriaLogro, NombreIcono> = {
 	distritos: 'dial',
 	habitos: 'ojo',
 	maestria: 'llave',
@@ -44,24 +44,8 @@ const EMBLEMAS: Record<CategoriaLogro, NombreIcono> = {
 	coleccionismo: 'llavero',
 	secretos: 'candado'
 };
-const PROPIOS: Partial<Record<string, NombreIcono>> = {
-	ya_eres_de_la_banda: 'tranvia',
-	lacre_y_bisagra: 'archivo',
-	ojo_de_tasador: 'moneda',
-	con_su_permiso: 'insignia',
-	raton_de_biblioteca: 'libro',
-	el_libro_entero: 'libro',
-	primera_vuelta_de_manivela: 'manivela',
-	mecanico_de_laminas: 'engranaje',
-	marcha_atras: 'principio',
-	hilo_de_laton: 'ondas',
-	telegrama_devuelto: 'campana',
-	pase_de_visita: 'ojo',
-	una_llave_un_dueno: 'llave'
-};
 
-export const emblema = ({ id, categoria }: Pick<VistaInsignia, 'id' | 'categoria'>): NombreIcono =>
-	PROPIOS[id] ?? EMBLEMAS[categoria];
+export const generico = (categoria: CategoriaLogro): NombreIcono => GENERICOS[categoria];
 
 /** «Llevas 6 de 10. Te faltan 4.» */
 export function cuantoFalta({ progreso }: VistaInsignia): string | undefined {

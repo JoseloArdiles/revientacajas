@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Un aviso breve (CMP-09 y CMP-10): una tira de papel de telégrafo, con la banda y el icono de lo que es, una o
-	// dos líneas, su botón si lo tiene y «Cerrar».
+	// dos líneas, su botón si lo tiene y «Cerrar». El de una insignia la enseña, si se le da: su dibujo se descarga
+	// entonces, porque este archivo va en el arranque y los dibujos no.
 	import type { NuevoAviso, TipoAviso } from './cola-avisos.ts';
 	import Icono from './Icono.svelte';
 	import type { NombreIcono } from './iconos.ts';
@@ -18,11 +19,23 @@
 		aviso: 'aviso',
 		insignia: 'insignia'
 	};
+	/** Con más, no quedaría sitio para leer. */
+	const insignias = $derived((aviso.insignias ?? []).slice(0, 3));
 </script>
 
 <div class={['telegrama', aviso.tipo]}>
 	<div class="tira">
-		<Icono nombre={ICONO[aviso.tipo]} />
+		{#if insignias.length > 0}
+			<div class="ganadas" style:--cuantas={insignias.length}>
+				{#await import('#lib/expediente/Insignia.svelte') then { default: Insignia }}
+					{#each insignias as insignia (insignia.id)}<Insignia {insignia} tam={56} nueva />{/each}
+				{:catch}
+					<Icono nombre="insignia" />
+				{/await}
+			</div>
+		{:else}
+			<Icono nombre={ICONO[aviso.tipo]} />
+		{/if}
 		<div class="cuerpo">
 			<p class="titulo">{aviso.titulo}</p>
 			{#if aviso.texto}<p>{aviso.texto}</p>{/if}
@@ -72,7 +85,21 @@
 		margin-top: 10px;
 		color: var(--color);
 	}
+	/* El sitio se guarda antes de que llegue el dibujo. Si son varias, se pisan un poco, como en un estuche lleno. */
+	.ganadas {
+		display: flex;
+		align-items: center;
+		align-self: center;
+		width: calc(3.5rem + (var(--cuantas) - 1) * 1.75rem);
+		min-height: 3.5rem;
+		margin-left: calc(-1 * var(--esp-1));
+		color: var(--color);
+	}
+	.ganadas > :global(svg + svg) {
+		margin-left: -1.75rem;
+	}
 	.cuerpo {
+		align-self: center;
 		padding-block: var(--esp-2);
 	}
 	p {

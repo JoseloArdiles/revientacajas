@@ -3,6 +3,8 @@
 // Es una lista que no se modifica: cada función devuelve otra. No mira ningún reloj ni pone temporizadores: la
 // hora llega de fuera, en milisegundos, como la da `performance.now()`. Quien la usa es `avisos.svelte.ts`.
 
+import type { VistaInsignia } from '#lib/nucleo/motor.ts';
+
 /** Los errores no van aquí: van en el sitio donde han pasado (`Problema.svelte`). */
 export type TipoAviso = 'informacion' | 'exito' | 'aviso' | 'insignia';
 
@@ -12,6 +14,8 @@ export interface NuevoAviso {
 	titulo: string;
 	/** Una línea más, si hace falta. */
 	texto?: string;
+	/** Las que se han ganado, para dibujarlas: el título ya dice sus nombres. */
+	insignias?: readonly VistaInsignia[];
 	/** Con un botón, el aviso no se va solo: se queda hasta que se pulse o se cierre. */
 	accion?: { texto: string; hacer: () => void };
 }

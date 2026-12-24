@@ -129,7 +129,7 @@
 											aria-pressed={i.id === elegida}
 											onclick={() => elegir(i.id)}
 										>
-											<Insignia insignia={i} />
+											<Insignia insignia={i} nueva={nuevas.has(i.id)} />
 											<strong>{i.texto?.nombre ?? 'Secreta'}</strong>
 											<span class="pie">{insignias.pie(i)}</span>
 											{#if nuevas.has(i.id)}<span class="nueva">Nueva</span>{/if}
@@ -269,7 +269,6 @@
 		list-style: none;
 	}
 	.estuche button {
-		position: relative;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -301,10 +300,8 @@
 	.pie {
 		opacity: 0.85;
 	}
+	/* Debajo, y no en la esquina: taparía el dibujo que se acaba de ganar. */
 	.nueva {
-		position: absolute;
-		top: 6px;
-		right: 6px;
 		padding: 1px 8px;
 		border-radius: 4px;
 		background: var(--placa);
