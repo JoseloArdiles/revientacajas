@@ -137,7 +137,7 @@
 
 	{#if explicacion.explicacion}
 		<h3>Por qué</h3>
-		<div class="prosa"><Texto texto={explicacion.explicacion} largo /></div>
+		<div class="prosa"><Texto texto={explicacion.explicacion} largo glosario /></div>
 	{/if}
 
 	{#each notas as nota (nota)}<p><Texto texto={nota} /></p>{/each}
@@ -245,7 +245,7 @@
 	.prosa {
 		max-width: 64ch;
 	}
-	.resultado :global(.ficha),
+	.resultado > :global(.papel),
 	.resultado > :global(.bocadillo),
 	.refuerzo {
 		margin-top: var(--esp-4);

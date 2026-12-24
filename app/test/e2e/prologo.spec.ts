@@ -68,6 +68,22 @@ for (const como of ['bien', 'fallando'] as const) {
 	});
 }
 
+test('los términos del plan llevan su definición, y Escape la cierra', async ({ page }) => {
+	await empezar(page);
+	await page.getByRole('button', { name: 'Saltar la escena' }).click();
+	const siguiente = page.getByRole('button', { name: 'Siguiente' });
+	const compilar = page.getByRole('button', { name: 'compilar', exact: true });
+	await expect(siguiente).toBeVisible();
+	while (!(await compilar.isVisible())) await siguiente.click();
+	const definicion = page.getByRole('tooltip');
+	await expect(definicion).toBeHidden();
+	await compilar.click();
+	await expect(definicion).toBeVisible();
+	await expect(compilar).toHaveAccessibleDescription(/\S.{10,}/);
+	await page.keyboard.press('Escape');
+	await expect(definicion).toBeHidden();
+});
+
 test('la taquilla se abre solo con el teclado, y no deja probar a medias', async ({ page }) => {
 	const jugador = new Jugador(page);
 	await irALaTaquilla(page);

@@ -30,6 +30,11 @@ class Juego {
 	/** Por qué no se ha podido guardar, en español. Se vuelve a intentar solo. */
 	sinGuardar = $state<string | undefined>();
 
+	/** La definición de cada término del glosario, por su identificador. */
+	readonly definiciones: ReadonlyMap<string, string> = $derived(
+		new Map(this.conColeccion ? this.motor.glosario().map((t) => [t.id, t.definicion]) : [])
+	);
+
 	/** El rango que se ha ganado en esta caja. */
 	rangoNuevo = $state<number | undefined>();
 

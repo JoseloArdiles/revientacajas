@@ -12,6 +12,7 @@
 	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
 	import Dialogo from '#lib/interfaz/Dialogo.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
+	import Papel from '#lib/interfaz/Papel.svelte';
 	import Pausa from '#lib/interfaz/Pausa.svelte';
 	import CodigoLeible from '#lib/codigo/CodigoLeible.svelte';
 	import type { Personaje, Seguridad, VistaPista } from '#lib/nucleo/motor.ts';
@@ -445,12 +446,12 @@
 			alCerrar={() => void cerrarPistas()}
 		/>
 	{:else if chuleta?.ejemplo}
-		<section class="chuleta" aria-labelledby="titulo-chuleta">
-			<h2 id="titulo-chuleta">Un caso parecido</h2>
+		<Papel tipo="chuleta" etiqueta="Chuleta: un caso parecido">
+			<h2 class="caso">Un caso parecido</h2>
 			<CodigoLeible codigo={chuleta.ejemplo.codigo} etiqueta="Código de la chuleta" />
 			<p>Y esto es lo que imprime:</p>
 			<SalidaTerminal salida={{ texto: chuleta.ejemplo.salida, panico: false }} />
-		</section>
+		</Papel>
 	{/if}
 {/snippet}
 
@@ -541,15 +542,14 @@
 	.problema p {
 		margin: 0;
 	}
-	.porque,
-	.chuleta {
+	.porque {
 		padding: var(--esp-5);
 		border-radius: var(--radio-puerta);
 		background: var(--esmalte-alto);
 		box-shadow: var(--relieve-1);
 	}
 	.porque h2,
-	.chuleta h2 {
+	.caso {
 		margin: 0 0 var(--esp-3);
 		font-size: 1.375rem;
 	}

@@ -4,7 +4,8 @@
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import { leido } from '#lib/estado/lecturas.ts';
-	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
+	import Papel from '#lib/interfaz/Papel.svelte';
+	import Retrato from '#lib/interfaz/Retrato.svelte';
 	import type { ErrorRustc, FichaError } from '#lib/nucleo/motor.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 	import MensajeRustc from './MensajeRustc.svelte';
@@ -42,11 +43,15 @@
 	}
 </script>
 
-<section
-	class="ficha"
-	aria-label={codigo ? `Ficha del Escribano: artículo ${codigo}` : 'Ficha del Escribano'}
+<Papel
+	conforme={acertado}
+	sello={codigo ? `Artículo ${codigo}` : 'No compila'}
+	etiqueta={codigo ? `Ficha del Escribano: artículo ${codigo}` : 'Ficha del Escribano'}
 >
-	<Bocadillo quien="Escribano" texto={cita} pequeno />
+	<div class="dice">
+		<Retrato quien="Escribano" tam={56} />
+		<p><span class="quien">El Escribano</span><Texto texto={`«${cita}»`} /></p>
+	</div>
 
 	{#if ficha && ficha.arreglos.length > 0}
 		<h3>Cómo se arregla</h3>
@@ -81,9 +86,26 @@
 			{/if}
 		</p>
 	{/if}
-</section>
+</Papel>
 
 <style>
+	.dice {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--esp-3);
+		/* Si no cabe al lado del sello, baja entera en vez de estrecharse. */
+		min-width: min(100%, 18rem);
+	}
+	.dice p {
+		min-width: 0;
+		margin: 0;
+	}
+	.quien {
+		display: block;
+		font-family: var(--fuente-titulos);
+		font-weight: 600;
+		line-height: 1.3;
+	}
 	h3 {
 		margin: var(--esp-4) 0 var(--esp-2);
 		font-size: 1.125rem;

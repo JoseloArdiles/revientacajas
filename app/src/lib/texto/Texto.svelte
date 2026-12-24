@@ -1,14 +1,27 @@
 <script lang="ts">
 	// Pinta un texto del contenido con sus marcas (ver `marcas.ts`). Por defecto, solo lo que cabe en una
 	// línea, para meterlo en un `<p>` o en un botón; con `largo`, párrafos, listas y código en bloque.
+	//
+	// Con `glosario`, cada término lleva su etiqueta con la definición. No vale dentro de un botón, y no se pone
+	// en las preguntas: allí se trata de recordar.
+	import { juego } from '#lib/estado/juego.svelte.ts';
+	import Etiqueta from '#lib/interfaz/Etiqueta.svelte';
 	import { bloques, enLinea, type EnLinea } from './marcas.ts';
 
-	let { texto, largo = false }: { texto: string; largo?: boolean } = $props();
+	interface Props {
+		texto: string;
+		largo?: boolean;
+		glosario?: boolean;
+	}
+
+	let { texto, largo = false, glosario = false }: Props = $props();
 </script>
 
 {#snippet pintar(piezas: EnLinea[])}
 	{#each piezas as p, i (i)}
-		{#if p.tipo === 'texto'}{p.texto}{:else if p.tipo === 'codigo'}<code translate="no">{p.texto}</code
+		{@const definicion = glosario && p.tipo === 'termino' && juego.definiciones.get(p.id)}
+		{#if definicion}<Etiqueta {definicion}>{@render pintar(p.dentro)}</Etiqueta
+			>{:else if p.tipo === 'texto'}{p.texto}{:else if p.tipo === 'codigo'}<code translate="no">{p.texto}</code
 			>{:else if p.tipo === 'fuerte'}<strong>{@render pintar(p.dentro)}</strong
 			>{:else if p.tipo === 'enfasis'}<em>{@render pintar(p.dentro)}</em
 			>{:else if p.tipo === 'enlace'}<a href={p.destino} rel="external">{@render pintar(p.dentro)}</a

@@ -24,7 +24,7 @@
 </script>
 
 {#if bloque.tipo === 'Texto'}
-	<div class="prosa"><Texto texto={bloque.texto} largo /></div>
+	<div class="prosa"><Texto texto={bloque.texto} largo glosario /></div>
 {:else if bloque.tipo === 'Dialogo'}
 	<Bocadillo quien={bloque.quien} texto={bloque.texto} />
 {:else if bloque.tipo === 'Codigo'}
@@ -45,7 +45,7 @@
 {:else if bloque.tipo === 'Regla'}
 	<section class="regla" aria-label="La regla">
 		<h3>La regla</h3>
-		<Texto texto={bloque.texto} largo />
+		<Texto texto={bloque.texto} largo glosario />
 	</section>
 {:else if bloque.tipo === 'Escribano'}
 	<section aria-label="Lo que vigilará el Escribano">
@@ -55,7 +55,7 @@
 {:else if bloque.tipo === 'Cuaderno'}
 	<section class="nota" aria-label="Para tu cuaderno">
 		<h3>Para tu cuaderno</h3>
-		<Texto texto={bloque.texto} largo />
+		<Texto texto={bloque.texto} largo glosario />
 	</section>
 {:else if bloque.tipo === 'Simplificado'}
 	<p class="simplificado"><strong>Simplificado.</strong> <Texto texto={bloque.texto} /></p>
