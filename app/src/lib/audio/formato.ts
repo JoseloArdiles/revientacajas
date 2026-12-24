@@ -34,16 +34,16 @@ export async function elegirFormato(contexto: BaseAudioContext): Promise<Formato
 
 /**
  * Descarga y descodifica un sonido. Si no se puede (no existe, no hay red, no se entiende o ya no hace
- * falta), nada: el juego sigue sin él.
+ * falta), nada: el juego sigue sin él. Con `prioridad` baja, el navegador lo deja para después de lo demás.
  */
 export async function cargar(
 	contexto: BaseAudioContext,
 	archivos: Archivos,
 	formato: Formato,
-	senal?: AbortSignal
+	{ senal, prioridad }: { senal?: AbortSignal; prioridad?: RequestPriority } = {}
 ): Promise<AudioBuffer | undefined> {
 	try {
-		const respuesta = await fetch(archivos[formato], { signal: senal });
+		const respuesta = await fetch(archivos[formato], { signal: senal, priority: prioridad });
 		if (!respuesta.ok) return undefined;
 		const sonido = await contexto.decodeAudioData(await respuesta.arrayBuffer());
 		return senal?.aborted ? undefined : sonido;

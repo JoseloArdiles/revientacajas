@@ -1,0 +1,199 @@
+// Los instrumentos de la música (plan 5.13.4), calculados igual que lo demás. Cada función toca una nota y devuelve su
+// sonido: recibe el azar, los hercios, los segundos que se mantiene y la fuerza, de 0 a 1.
+//
+// Todos son oscuros a propósito. Esta música acompaña a quien lee código: lo que cansa de un bucle son los ataques
+// secos y lo que pasa de 3000 hercios, así que aquí el piano lleva fieltro y la trompeta, sordina.
+import {
+	conForma,
+	entreFrecuencias,
+	golpear,
+	golpeSeco,
+	porPuntos,
+	resonar,
+	RITMO,
+	ruido,
+	vacio
+} from './sintesis.mjs';
+
+const SEMITONOS = { do: 0, re: 2, mi: 4, fa: 5, sol: 7, la: 9, si: 11 };
+
+/** Los hercios de una nota por su nombre: `la4` son 440, y `sib3` y `la#3` son la misma. */
+export function hercios(nombre) {
+	const partes = /^(do|re|mi|fa|sol|la|si)([#b]?)(\d)$/.exec(nombre);
+	if (!partes) throw new Error(`«${nombre}» no es una nota`);
+	const [, nota, alterada, octava] = partes;
+	const semitono = SEMITONOS[nota] + { '': 0, '#': 1, b: -1 }[alterada] + 12 * octava;
+	return 440 * 2 ** ((semitono - (SEMITONOS.la + 12 * 4)) / 12);
+}
+
+/** Se mantiene `dura` segundos y luego se apaga en `cierra`, sin cortarse. */
+const soltar = (dura, cierra) => (t) => (t < dura ? 1 : Math.exp((-6.9 * (t - dura)) / cierra));
+
+/** Cada cuántas muestras se vuelve a mirar cómo van el tono y los volúmenes: 1,3 ms, y entre medias, en línea recta. */
+const CADA = 64;
+
+/** Suma los armónicos de una nota que no está quieta. `tono(t)` la sube o la baja y `volumen(n, t)` lleva cada uno. */
+function soplar(segundos, nota, cuantos, tono, volumen) {
+	const salida = vacio(segundos);
+	const armonicos = Math.min(cuantos, Math.floor(6000 / nota));
+	const en = (t) => Float64Array.from({ length: armonicos + 1 }, (_, n) => (n === 0 ? 0 : volumen(n, t)));
+	let giro = 0;
+	let ahora = en(0);
+	for (let desde = 0; desde < salida.length; desde += CADA) {
+		const luego = en((desde + CADA) / RITMO);
+		const paso = (2 * Math.PI * nota * tono(desde / RITMO)) / RITMO;
+		for (let i = 0; i < CADA && desde + i < salida.length; i++) {
+			giro += paso;
+			// Cada armónico sale de los dos anteriores, sin otro seno: sen(nx) = 2·cos(x)·sen((n-1)x) - sen((n-2)x).
+			const doble = 2 * Math.cos(giro);
+			let previo = 0;
+			let seno = Math.sin(giro);
+			let suma = 0;
+			for (let n = 1; n <= armonicos; n++) {
+				suma += seno * (ahora[n] + ((luego[n] - ahora[n]) * i) / CADA);
+				const siguiente = doble * seno - previo;
+				previo = seno;
+				seno = siguiente;
+			}
+			salida[desde + i] = suma;
+		}
+		ahora = luego;
+	}
+	return salida;
+}
+
+/**
+ * Un piano de pared con la tira de fieltro puesta entre los macillos y las cuerdas. El fieltro se come los agudos, y se
+ * oye el golpe sordo del macillo. Cada nota son dos cuerdas que no van del todo a la vez: una se apaga pronto y la otra
+ * se queda cantando.
+ */
+export function piano(azar, nota, dura, fuerza) {
+	const cierra = 0.3;
+	const rigida = 2.2e-4 * (1 + (nota / 330) ** 1.6);
+	const tapado = 420 + 700 * fuerza;
+	const modos = [];
+	for (let n = 1; n <= 18; n++) {
+		const f = n * nota * Math.sqrt(1 + rigida * n * n);
+		if (f > 5000) break;
+		// El macillo da a un octavo de la cuerda: el armónico que tiene ahí un punto quieto casi no suena.
+		const reparto = (0.12 + Math.abs(Math.sin((Math.PI * n) / 8.2))) * n ** -0.4;
+		// Unos empiezan hacia arriba y otros hacia abajo: todos a una harían un pico enorme al dar la nota.
+		const volumen = reparto * Math.exp(-(f - nota) / tapado) * (Math.cos(2.4 * n * n) < 0 ? -1 : 1);
+		const cola = 9 * (110 / f) ** 0.55;
+		modos.push([f, volumen * 0.72, cola * 0.38], [f * 1.00035, volumen * 0.28, cola]);
+	}
+	const cuerdas = resonar(new Float64Array([1]), modos, dura + cierra);
+	const forma = soltar(dura, cierra);
+	const salida = conForma(cuerdas, (t) => Math.min(1, t / 0.006) ** 2 * forma(t) * fuerza * (nota / 262) ** -0.12);
+	const madera = [[93, 1, 0.09], [168, 0.7, 0.07], [259, 0.5, 0.05], [412, 0.22, 0.03]];
+	const golpe = golpear(azar, madera, { blando: 3, varia: 0.06 });
+	golpe.forEach((m, i) => i < salida.length && (salida[i] += m * 0.07 * fuerza));
+	return salida;
+}
+
+/**
+ * Lo que refuerza la caja de un contrabajo: su aire y su tapa. Lo más grave casi no sale de ella: el oído lo pone, a
+ * partir de los armónicos, y por eso la nota se reconoce hasta en el altavoz de un portátil.
+ */
+const cajaDeContrabajo = (f) =>
+	0.3 +
+	0.4 * Math.exp(-(((f - 104) / 48) ** 2)) +
+	0.9 * Math.exp(-(((f - 225) / 95) ** 2)) +
+	0.85 * Math.exp(-(((f - 440) / 170) ** 2)) +
+	0.45 * Math.exp(-(((f - 800) / 260) ** 2));
+
+/** Un contrabajo pulsado con la yema. Al tirar de la cuerda la nota sale un poco alta y se asienta enseguida. */
+export function contrabajo(azar, nota, dura, fuerza) {
+	const cierra = 0.09;
+	const segundos = dura + cierra;
+	const forma = soltar(dura, cierra);
+	const pesos = Array.from({ length: 15 }, (_, n) =>
+		n && (Math.abs(Math.sin(Math.PI * n * 0.21)) + 0.08) * n ** -0.45 * Math.exp((-n * nota) / (480 + 480 * fuerza)) * cajaDeContrabajo(n * nota)
+	);
+	const salida = soplar(
+		segundos,
+		nota,
+		14,
+		(t) => 1 + 0.007 * Math.exp(-t / 0.045),
+		(n, t) => pesos[n] * Math.exp((-6.9 * t * (1 + 0.3 * (n - 1))) / 3.1)
+	);
+	const yema = conForma(entreFrecuencias(ruido(azar, 0.05), 160, 900), golpeSeco(0.004, 0.045));
+	yema.forEach((m, i) => i < salida.length && (salida[i] += m * 0.05));
+	return conForma(salida, (t) => Math.min(1, t / 0.009) * forma(t) * fuerza);
+}
+
+/** Un barrido de escobilla por el parche, que llega y se va. No tiene nota. */
+export function barrido(azar, _, dura, fuerza) {
+	const sube = porPuntos([[0, 0], [dura * 0.42, 1], [dura * 1.05, 0]]);
+	return conForma(entreFrecuencias(ruido(azar, dura * 1.05), 650, 3400), (t) => sube(t) * fuerza * 0.5);
+}
+
+/** Un toque de escobilla: los alambres y, debajo, un poco de caja. */
+export function toque(azar, _, __, fuerza) {
+	const alambres = conForma(entreFrecuencias(ruido(azar, 0.2), 750, 3600), golpeSeco(0.006, 0.17));
+	const parche = golpear(azar, [[182, 1, 0.11], [306, 0.5, 0.07], [451, 0.3, 0.05]], { blando: 2.5 });
+	return alambres.map((m, i) => fuerza * (m + (parche[i] ?? 0) * 0.35));
+}
+
+/**
+ * Una trompeta con sordina de copa: el metal se oye lejos y sin filo. Los armónicos llegan tarde y se van pronto, y si
+ * la nota es larga acaba por vibrar.
+ */
+export function trompeta(azar, nota, dura, fuerza) {
+	const cierra = 0.16;
+	const forma = porPuntos([[0, 0], [0.055, 0.9], [0.2, 1], [Math.max(0.21, dura * 0.8), 0.82], [Math.max(0.22, dura) + cierra, 0]]);
+	const copa = (f) => (0.3 + Math.exp(-(((f - 820) / 520) ** 2))) * Math.exp(-f / 1900);
+	const pesos = Array.from({ length: 13 }, (_, n) => n && n ** -0.55 * copa(n * nota));
+	const vibra = azar.entre(0, 6);
+	const salida = soplar(
+		Math.max(0.22, dura) + cierra,
+		nota,
+		12,
+		(t) => 1 - 0.012 * Math.exp(-t / 0.03) + 0.0032 * Math.min(1, Math.max(0, t - 0.35) / 0.5) * Math.sin(2 * Math.PI * 4.8 * t + vibra),
+		(n, t) => pesos[n] * Math.max(0, forma(t)) ** (1 + n * 0.14)
+	);
+	const aire = entreFrecuencias(ruido(azar, salida.length / RITMO), 700, 2600);
+	return salida.map((m, i) => fuerza * (m + aire[i] * 0.012 * forma(i / RITMO)));
+}
+
+/** Los armónicos de un tubo de madera tapado a medias: casi todo es la nota, con el tercero por encima del segundo. */
+const TUBO = [0, 1, 0.13, 0.17, 0.03, 0.035, 0.01];
+
+/**
+ * Un tubo de organillo. Al empezar se oye el soplo buscando la nota. Suenan dos tubos casi iguales, y el fuelle no
+ * empuja siempre lo mismo: de ahí el temblor.
+ */
+export function organillo(azar, nota, dura, fuerza) {
+	const cierra = 0.07;
+	const segundos = dura + cierra;
+	const forma = porPuntos([[0, 0], [0.045, 1], [Math.max(0.05, dura * 0.7), 0.8], [segundos, 0]]);
+	const fuelle = azar.entre(0, 6);
+	const salida = vacio(segundos);
+	for (const [desafina, volumen] of [[1, 0.7], [0.9983, 0.3]]) {
+		const tubo = soplar(
+			segundos,
+			nota * desafina,
+			6,
+			(t) => 1 + 0.0011 * Math.sin(2 * Math.PI * 0.8 * t + fuelle) - 0.006 * Math.exp(-t / 0.02),
+			(n, t) => TUBO[n] * (n === 1 ? 1 : 1 + 1.3 * Math.exp(-t / 0.035))
+		);
+		tubo.forEach((m, i) => (salida[i] += m * volumen));
+	}
+	const soplo = entreFrecuencias(ruido(azar, segundos), nota * 1.6, nota * 3.6);
+	return salida.map((m, i) => {
+		const t = i / RITMO;
+		return fuerza * forma(t) * (m + soplo[i] * (0.02 + 0.1 * Math.exp(-t / 0.03)));
+	});
+}
+
+/** Una lámina de vibráfono con baqueta de lana y el motor despacio. */
+export function vibrafono(azar, nota, dura, fuerza) {
+	const cierra = 0.5;
+	const cola = 5 * (262 / nota) ** 0.4;
+	const modos = [[nota, 1, cola], [nota * 1.0006, 0.3, cola * 0.8], [nota * 3.99, 0.1, cola * 0.16]];
+	const lamina = resonar(new Float64Array([1]), modos, dura + cierra);
+	const forma = soltar(dura, cierra);
+	const fase = azar.entre(0, 6);
+	return conForma(lamina, (t) => fuerza * Math.min(1, t / 0.007) * forma(t) * (0.9 + 0.1 * Math.cos(2 * Math.PI * 3.6 * t + fase)));
+}
+

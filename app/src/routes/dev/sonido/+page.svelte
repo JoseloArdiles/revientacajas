@@ -1,7 +1,8 @@
 <script lang="ts">
 	// Banco de pruebas del sonido (plan 5.13). Solo existe en desarrollo (ver `+page.ts`).
 	//
-	// Los sonidos son de mentira (`generar.ts`), menos el tic del dial. Nada suena hasta el primer clic.
+	// Los sonidos son de mentira (`generar.ts`), menos el tic del dial y los lugares del juego, que están para oírlos
+	// sin tener que llegar a ellos. Nada suena hasta el primer clic.
 	// Las pruebas de extremo a extremo usan el motor desde `window.sonido`.
 	import { onMount } from 'svelte';
 	import { SONIDO_POR_DEFECTO, type Volumenes } from '#lib/audio/ajustes-sonido.ts';
@@ -37,7 +38,11 @@
 		['', 'Ninguno'],
 		['puerto', 'El Puerto (por capas)'],
 		['estacion', 'La Estación (una pista)'],
-		['perdido', 'Uno sin archivos']
+		['perdido', 'Uno sin archivos'],
+		['plano', 'Del juego: la portada y el despacho'],
+		['p00', 'Del juego: la Estación del Norte'],
+		['p01', 'Del juego: el Barrio de los Casilleros'],
+		['p02', 'Del juego: el Mercado de Pesos y Medidas']
 	];
 
 	let motor = $state.raw<MotorDeSonido | undefined>();
@@ -62,19 +67,20 @@
 		let dejar = () => {};
 		let fuera = false;
 		void (async () => {
-			const [{ MotorDeSonido }, { Grafo }, { Musica }, { mezclar }, { capasDe }, datos] =
+			const [{ MotorDeSonido }, { Grafo }, { Musica }, { mezclar }, { capasDe }, { MANIFIESTO }, datos] =
 				await Promise.all([
 					import('#lib/audio/motor.ts'),
 					import('#lib/audio/grafo.ts'),
 					import('#lib/audio/lugar.ts'),
 					import('#lib/audio/mezcla.ts'),
 					import('#lib/audio/musica.ts'),
+					import('#lib/audio/manifiesto.ts'),
 					manifiesto()
 				]);
 			if (fuera) return;
 			const nuevo = new MotorDeSonido({
 				tabla: SONIDOS,
-				manifiesto: datos,
+				manifiesto: { ...datos, lugares: { ...MANIFIESTO.lugares, ...datos.lugares } },
 				ajustes: { ...ajustes },
 				alEscribir: (nuevas) => (lineas = nuevas),
 				memoria: Number(new URLSearchParams(location.search).get('memoria')) || undefined

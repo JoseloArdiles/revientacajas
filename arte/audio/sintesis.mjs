@@ -67,6 +67,31 @@ export class Lienzo {
 	}
 }
 
+/** Para un sonido que da vueltas: así lo tratan `Lienzo`, `filtrar` y `eco`. */
+export const EN_BUCLE = { circular: true };
+
+/** Un sitio con izquierda y derecha, en bucle. */
+export class Sitio {
+	constructor(segundos) {
+		this.segundos = segundos;
+		this.lados = [new Lienzo(segundos, EN_BUCLE), new Lienzo(segundos, EN_BUCLE)];
+	}
+
+	/** `lado` va de 0, a la izquierda, a 1, a la derecha. */
+	poner(sonido, cuando, volumen, lado = 0.5) {
+		this.lados[0].poner(sonido, cuando, volumen * Math.cos((lado * Math.PI) / 2));
+		this.lados[1].poner(sonido, cuando, volumen * Math.sin((lado * Math.PI) / 2));
+	}
+
+	sumar(canales, volumen) {
+		canales.forEach((canal, i) => this.lados[i].poner(canal, 0, volumen));
+	}
+
+	get canales() {
+		return this.lados.map((l) => l.datos);
+	}
+}
+
 /** Multiplica cada muestra por `forma(t)`. */
 export const conForma = (sonido, forma) => sonido.map((m, i) => m * forma(i / RITMO));
 
@@ -109,6 +134,58 @@ export function cerrar(sonido, segundos = 0.008) {
 export const saturar = (sonido, fuerza) =>
 	sonido.map((m) => Math.tanh(m * fuerza) / Math.tanh(fuerza));
 
+/**
+ * Acerca lo fuerte y lo flojo, muy despacio: mira lo que suena en los tres segundos de alrededor, así que no toca cómo
+ * empieza una nota ni cómo se apaga. Con `cuanto` a 0 lo deja igual y a 1 lo aplana del todo. Da la vuelta, como un bucle.
+ */
+export function acercar(canales, cuanto) {
+	const [bloque, lados] = [muestras(0.05), 30];
+	const cuantos = Math.ceil(canales[0].length / bloque);
+	const enVuelta = (lista, i) => lista[((i % cuantos) + cuantos) % cuantos];
+	const energia = new Float64Array(cuantos);
+	for (const c of canales) c.forEach((m, i) => (energia[Math.floor(i / bloque)] += m * m));
+	// Los de más cerca pesan más: una campana.
+	const campana = Array.from({ length: 2 * lados + 1 }, (_, k) => 1 + Math.cos((Math.PI * (k - lados)) / lados));
+	const suave = energia.map((_, i) => campana.reduce((s, peso, k) => s + peso * enVuelta(energia, i + k - lados), 0));
+	const media = suave.reduce((a, b) => a + b) / cuantos;
+	const volumen = suave.map((e) => (media / Math.max(e, media / 1000)) ** (cuanto / 2));
+	return canales.map((c) =>
+		c.map((m, i) => {
+			const sitio = i / bloque - 0.5;
+			const b = Math.floor(sitio);
+			return m * (enVuelta(volumen, b) * (b + 1 - sitio) + enVuelta(volumen, b + 1) * (sitio - b));
+		})
+	);
+}
+
+/**
+ * Que ningún pico pase de `tope`, bajando el volumen un momento en vez de recortar la onda: así no se ensucia. Mira
+ * 80 ms por delante y por detrás, para que el cambio no se note, y da la vuelta: vale para un bucle.
+ */
+export function limitar(canales, tope) {
+	const [bloque, lados] = [muestras(0.005), 16];
+	const cuantos = Math.ceil(canales[0].length / bloque);
+	const enVuelta = (lista, i) => lista[((i % cuantos) + cuantos) % cuantos];
+	const cerca = (i, lista, n) => Array.from({ length: 2 * n + 1 }, (_, k) => enVuelta(lista, i + k - n));
+	const permitido = Array.from({ length: cuantos }, (_, b) => {
+		let mayor = 1e-9;
+		for (const c of canales) {
+			for (let i = b * bloque; i < Math.min((b + 1) * bloque, c.length); i++) mayor = Math.max(mayor, Math.abs(c[i]));
+		}
+		return Math.min(1, tope / mayor);
+	});
+	// Primero el más bajo de los de alrededor y luego la media: donde está el pico, la media nunca pasa de lo permitido.
+	const bajo = permitido.map((_, i) => Math.min(...cerca(i, permitido, lados)));
+	const suave = bajo.map((_, i) => cerca(i, bajo, lados - 1).reduce((a, b) => a + b) / (2 * lados - 1));
+	return canales.map((c) =>
+		c.map((m, i) => {
+			const sitio = i / bloque - 0.5;
+			const b = Math.floor(sitio);
+			return m * (enVuelta(suave, b) * (b + 1 - sitio) + enVuelta(suave, b + 1) * (sitio - b));
+		})
+	);
+}
+
 // --- Filtros ------------------------------------------------------------------------------------------------------
 
 /** Las cuentas de cada filtro (el «Audio EQ Cookbook» de Robert Bristow-Johnson). */
@@ -138,7 +215,10 @@ export function filtrar(sonido, cual, frecuencia, { q = Math.SQRT1_2, circular =
 		for (let i = 0; i < sonido.length; i++) {
 			const x = sonido[i];
 			const y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
-			[x2, x1, y2, y1] = [x1, x, y1, y];
+			x2 = x1;
+			x1 = x;
+			y2 = y1;
+			y1 = y;
 			salida[i] = y;
 		}
 	}
@@ -183,7 +263,9 @@ export function resonar(empuje, modos, cola = 0) {
 		let [y1, y2] = [0, 0];
 		for (let i = 0; i < salida.length; i++) {
 			const y = (i < empuje.length ? empuje[i] * entrada : 0) + a * y1 + b * y2;
-			[y2, y1] = [y1, y];
+			// Sin `[y2, y1] = [y1, y]`: aquí crearía una lista por muestra, y son millones.
+			y2 = y1;
+			y1 = y;
 			salida[i] += y;
 		}
 	}

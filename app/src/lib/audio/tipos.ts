@@ -97,6 +97,8 @@ export interface Lugar {
 	};
 	musica?: {
 		ritmo: Ritmo;
+		/** Dónde empieza el bucle en cada archivo, menos en el remate, que no se repite. Como el del ambiente. */
+		inicio?: number;
 		/** Las cuatro pistas de 5.13.4. Puede faltar cualquiera. */
 		capas?: Partial<Record<Capa, Archivos>>;
 		/** Todo mezclado en una sola pista, para cuando no se usan las capas. */

@@ -1,7 +1,7 @@
 // Lo que suena de fondo en un lugar: su ambiente y su música por capas (plan 5.13.4 y 5.13.5).
 //
 // Qué capas tocan lo decide `musica.ts`; aquí se descargan, arrancan a la vez y se les mueve el volumen.
-// Al salir del lugar se suelta todo.
+// Al salir del lugar se apaga despacio y se suelta todo, mientras entra lo del siguiente.
 import { coser } from './bucle.ts';
 import { cargar } from './formato.ts';
 import { type Grafo, llevar, type Pista } from './grafo.ts';
@@ -12,10 +12,14 @@ import {
 	type Ritmo,
 	siguienteCompas
 } from './musica.ts';
-import type { Archivos, Formato, Lugar } from './tipos.ts';
+import type { Archivos, Bus, Formato, Lugar } from './tipos.ts';
 
-/** Lo que tardan en aparecer el ambiente y en apagarse todo al salir. */
-const RAMPA = 0.5;
+/** Lo que tarda en aparecer el ambiente. */
+const ENTRA_EL_AMBIENTE = 1;
+/** La música empieza bajita y llega a su sitio en un par de compases. */
+const ENTRA_LA_MUSICA = 4;
+/** Lo que tarda en apagarse todo al salir: lo del siguiente lugar ya está entrando. */
+const SALIDA = 1.5;
 /** Las capas se programan un poco más tarde, para que arranquen todas en el mismo instante. */
 const ANTES_DE_ARRANCAR = 0.1;
 const CON_BUCLE = ['base', 'armonia', 'melodia'] as const;
@@ -36,18 +40,22 @@ export class Musica {
 	private puestos = new Map<Capa, { volumen: number; desde: number }>();
 	private remate?: AudioBuffer;
 
-	/** `transmitida` es la base cuando no está descodificada entera. */
+	/**
+	 * `transmitida` es la base cuando no está descodificada entera, e `inicio`, dónde empieza el bucle en los
+	 * sonidos.
+	 */
 	constructor(
 		grafo: Grafo,
 		ritmo: Ritmo,
 		sonidos: Partial<Record<Capa, AudioBuffer>>,
-		transmitida?: Pista
+		transmitida?: Pista,
+		inicio = 0
 	) {
 		this.grafo = grafo;
 		this.ritmo = ritmo;
 		this.remate = sonidos.remate;
 		this.inicio = grafo.contexto.currentTime + ANTES_DE_ARRANCAR;
-		const bucle = { inicio: 0, duracion: duracionDelBucle(ritmo) };
+		const bucle = { inicio, duracion: duracionDelBucle(ritmo) };
 		for (const capa of CON_BUCLE) {
 			const sonido = sonidos[capa];
 			if (!sonido) continue;
@@ -62,8 +70,8 @@ export class Musica {
 		return (this.puestos.get(capa)?.volumen ?? 0) > 0;
 	}
 
-	/** Lleva cada capa a su sitio. Devuelve las que estaban calladas y entran. */
-	poner(destinos: Record<Capa, Destino>): Entrada[] {
+	/** Lleva cada capa a su sitio, en `minimo` segundos por lo menos. Devuelve las que estaban calladas y entran. */
+	poner(destinos: Record<Capa, Destino>, minimo = 0): Entrada[] {
 		const { contexto } = this.grafo;
 		const ahora = contexto.currentTime;
 		const compas = siguienteCompas(ahora, this.inicio, this.ritmo);
@@ -75,7 +83,7 @@ export class Musica {
 			if (volumen === antes.volumen || cuando === 'clac') continue;
 			// Si la capa estaba esperando a su compás, este cambio también espera: así no entra antes.
 			const desde = Math.max(cuando === 'compas' ? compas : ahora, antes.desde);
-			llevar(contexto, pista.volumen, volumen, desde, rampa);
+			llevar(contexto, pista.volumen, volumen, desde, Math.max(rampa, minimo));
 			this.puestos.set(capa, { volumen, desde });
 			if (antes.volumen === 0) entradas.push({ capa, cuando: desde });
 		}
@@ -137,7 +145,7 @@ async function transmitir(
 	seguir();
 	return {
 		volumen: propio.gain,
-		parar(rampa = RAMPA) {
+		parar(rampa = SALIDA) {
 			llevar(contexto, propio.gain, 0, contexto.currentTime, rampa);
 			contexto.removeEventListener('statechange', seguir);
 			setTimeout(soltar, rampa * 2000);
@@ -151,6 +159,8 @@ export interface OpcionesDelLugar {
 	capas: boolean;
 	/** La pista única se transmite en vez de descodificarla entera. */
 	simple: boolean;
+	/** Si lo de ese bus se oiría ahora: ni silenciado ni con el regulador a cero. */
+	seOye: (bus: Bus) => boolean;
 	/** Dónde tiene que estar cada capa ahora mismo. */
 	destinos: () => Record<Capa, Destino>;
 	/** Escribe en la banda de subtítulos. */
@@ -166,16 +176,31 @@ export class LugarSonando {
 	private ambiente?: Pista;
 	private musica?: Musica;
 	private presentada = false;
+	/** Lo que ya se ha pedido, y la cola en la que se descarga. */
+	private pedido = new Set<Bus>();
+	private cola = Promise.resolve();
 	/** Los subtítulos de las capas que entran en el siguiente compás. */
 	private avisos = new Map<Capa, ReturnType<typeof setTimeout>>();
 
-	/** Empieza a descargarlo. Cada cosa suena en cuanto está lista; mientras, silencio. */
+	/** Cada cosa suena en cuanto está lista; mientras, silencio. */
 	constructor(grafo: Grafo, lugar: Lugar, opciones: OpcionesDelLugar) {
 		this.grafo = grafo;
 		this.lugar = lugar;
 		this.opciones = opciones;
-		void this.empezarAmbiente();
-		void this.empezarMusica();
+		this.pedir();
+	}
+
+	/**
+	 * Descarga lo que falta, de una en una: primero el ambiente, que pesa menos, y luego la música. Lo que no se
+	 * va a oír no se descarga; por eso hay que volver a llamarla cuando cambia un volumen.
+	 */
+	pedir(): void {
+		for (const bus of ['ambiente', 'musica'] as const) {
+			if (this.pedido.has(bus) || !this.opciones.seOye(bus)) continue;
+			this.pedido.add(bus);
+			const empezar = () => (bus === 'musica' ? this.empezarMusica() : this.empezarAmbiente());
+			this.cola = this.cola.then(empezar);
+		}
 	}
 
 	private async empezarAmbiente() {
@@ -186,15 +211,15 @@ export class LugarSonando {
 		coser(sonido, bucle);
 		this.ambiente = this.grafo.pista(sonido, 'ambiente', { bucle, volumen: 0 });
 		const { contexto } = this.grafo;
-		llevar(contexto, this.ambiente.volumen, 1, contexto.currentTime, RAMPA);
+		llevar(contexto, this.ambiente.volumen, 1, contexto.currentTime, ENTRA_EL_AMBIENTE);
 		this.opciones.escribir(ambiente.subtitulo);
 	}
 
 	private async empezarMusica() {
 		const { musica } = this.lugar;
-		if (!musica) return;
-		const { capas, simple, formato } = this.opciones;
 		const { signal } = this.salida;
+		if (!musica || signal.aborted) return;
+		const { capas, simple, formato } = this.opciones;
 		const unica = musica.pista ?? musica.capas?.base;
 		const transmitida = !capas && simple && unica;
 		const [base, armonia, melodia, remate, pista] = await Promise.all([
@@ -208,20 +233,26 @@ export class LugarSonando {
 			pista?.parar(0);
 			return;
 		}
-		this.musica = new Musica(this.grafo, musica.ritmo, { base, armonia, melodia, remate }, pista);
+		const { ritmo, inicio = 0 } = musica;
+		for (const sonido of [base, armonia, melodia]) {
+			if (sonido) coser(sonido, { inicio, duracion: duracionDelBucle(ritmo) });
+		}
+		const sonidos = { base, armonia, melodia, remate };
+		this.musica = new Musica(this.grafo, ritmo, sonidos, pista, inicio);
 		this.poner();
 	}
 
 	private async cargar(archivos: Archivos | undefined): Promise<AudioBuffer | undefined> {
 		if (!archivos) return undefined;
 		const { formato } = this.opciones;
-		return cargar(this.grafo.contexto, archivos, formato, this.salida.signal);
+		const { signal: senal } = this.salida;
+		return cargar(this.grafo.contexto, archivos, formato, { senal, prioridad: 'low' });
 	}
 
 	/** Lleva las capas adonde tocan ahora y escribe las que entran. */
 	poner(): void {
 		if (!this.musica) return;
-		const entradas = this.musica.poner(this.opciones.destinos());
+		const entradas = this.musica.poner(this.opciones.destinos(), this.presentada ? 0 : ENTRA_LA_MUSICA);
 		if (entradas.length === 0) return;
 		const { subtitulo, entradas: textos } = this.lugar.musica!;
 		// La primera vez se presenta la música entera, no capa por capa.
@@ -249,8 +280,8 @@ export class LugarSonando {
 	salir(): void {
 		this.salida.abort();
 		for (const aviso of this.avisos.values()) clearTimeout(aviso);
-		this.ambiente?.parar(RAMPA);
-		this.musica?.parar(RAMPA);
+		this.ambiente?.parar(SALIDA);
+		this.musica?.parar(SALIDA);
 		this.ambiente = this.musica = undefined;
 	}
 }

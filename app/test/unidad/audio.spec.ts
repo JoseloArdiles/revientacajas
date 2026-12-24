@@ -532,6 +532,30 @@ test.describe('los archivos de sonido', () => {
 			expect(ambiente?.subtitulo, id).toBeTruthy();
 		}
 	});
+
+	test('cada sitio de la primera versión tiene su ambiente y su música, de una pista', () => {
+		const { lugares } = MANIFIESTO;
+		expect(Object.keys(lugares).toSorted()).toEqual(['p00', 'p01', 'p02', 'plano']);
+		const pistas = Object.entries(lugares).map(([id, { ambiente, musica }]) => {
+			expect(ambiente, id).toBeDefined();
+			expect(musica?.capas, id).toBeUndefined();
+			expect(musica?.subtitulo, id).toMatch(/^música: \w/);
+			return musica?.pista?.webm;
+		});
+		// Ninguna repetida.
+		expect(new Set(pistas).size).toBe(4);
+	});
+
+	test('las músicas duran de 60 a 90 segundos, en compases de muestras justas y con su repaso delante', () => {
+		for (const [id, { musica }] of Object.entries(MANIFIESTO.lugares)) {
+			const { ritmo, inicio } = musica!;
+			expect(inicio, id).toBeGreaterThan(0.03);
+			expect(duracionDelBucle(ritmo), id).toBeGreaterThanOrEqual(60);
+			expect(duracionDelBucle(ritmo), id).toBeLessThanOrEqual(90);
+			expect((duracionDelCompas(ritmo) * 48_000) % 1, id).toBeCloseTo(0, 6);
+		}
+		expect(MANIFIESTO.lugares.p02?.musica?.ritmo.pulsos).toBe(3);
+	});
 });
 
 test.describe('los bucles', () => {
@@ -569,8 +593,11 @@ test.describe('lo que suena según la pantalla', () => {
 		expect(lugarDe('/(juego)/plano')).toBe('plano');
 	});
 
-	test('fuera del juego sigue lo que hubiera', () => {
-		expect(lugarDe('/')).toBeUndefined();
+	test('la portada suena como el despacho, y así al entrar no se corta', () => {
+		expect(lugarDe('/')).toBe(lugarDe('/(juego)/plano'));
+	});
+
+	test('en las demás pantallas de fuera del juego sigue lo que hubiera', () => {
 		expect(lugarDe('/ajustes')).toBeUndefined();
 		expect(lugarDe(null)).toBeUndefined();
 	});

@@ -1,0 +1,328 @@
+// La música (plan 5.13.4): cuatro piezas de una sola pista, escritas aquí nota a nota.
+//
+// Todas salen del mismo motivo, el de «El golpe del siglo»: re, la, mi, fa. Son los cuatro números de una combinación,
+// así que va a un lado, vuelve, y se queda en el último: tic, tic, tic y clac. Encaja en casi cualquier acorde de re
+// menor y de fa mayor, y por eso cada lugar puede vestirlo a su manera. En esa misma tonalidad están la luz de la caja
+// abierta y las trompetas de las insignias (`efectos.mjs`), que suenan encima sin desafinar.
+//
+// Quien las oye está leyendo código. Por eso son lentas, dejan huecos, no suben de golpe y no tienen un final: el último
+// compás pide el primero.
+import { contrabajo, barrido, hercios, organillo, piano, toque, trompeta, vibrafono } from './instrumentos.mjs';
+import { sonoridad } from './medidas.mjs';
+import { acercar, db, eco, EN_BUCLE, filtrar, Lienzo, Sitio } from './sintesis.mjs';
+
+// --- Cómo se escriben ---------------------------------------------------------------------------------------------
+
+/**
+ * Lee lo que toca un instrumento. Los compases van entre barras, y cada cosa dentro es `nota:pulsos`:
+ *
+ *   re4:1.5    una nota            fa3+la3:2    varias a la vez    -:1    silencio
+ *   re4:1*0.6  esa, más floja      %            lo mismo que en el compás de antes
+ *
+ * Si las cuentas de un compás no salen, lo dice: es la errata más fácil de cometer y la más difícil de oír.
+ */
+export function leer(texto, { pulsos, compases }) {
+	const escritos = texto.trim().split('|').map((c) => c.trim());
+	if (escritos.length !== compases) throw new Error(`hay ${escritos.length} compases, y son ${compases}`);
+	const notas = [];
+	let deAntes = '';
+	escritos.forEach((escrito, compas) => {
+		if (escrito !== '%') deAntes = escrito;
+		let pulso = 0;
+		for (const cosa of deAntes.split(/\s+/)) {
+			const partes = /^([^:]+):([\d.]+)(?:\*([\d.]+))?$/.exec(cosa);
+			if (!partes) throw new Error(`compás ${compas + 1}: no entiendo «${cosa}»`);
+			const [, que, dura, fuerza = 1] = partes;
+			if (que !== '-') {
+				for (const [orden, nota] of que.split('+').entries()) {
+					notas.push({ nota, orden, compas, pulso, dura: Number(dura), fuerza: Number(fuerza) });
+				}
+			}
+			pulso += Number(dura);
+		}
+		if (Math.abs(pulso - pulsos) > 1e-9) throw new Error(`el compás ${compas + 1} tiene ${pulso} pulsos: ${deAntes}`);
+	});
+	return notas;
+}
+
+/** Un acorde tocado nota a nota, en corcheas: cada cifra es una de sus notas, y un punto deja sonar la de antes. */
+function arpegio(acorde, dibujo) {
+	const notas = acorde.split(' ');
+	return dibujo.match(/\d\.*/g).map((trozo) => `${notas[trozo[0]]}:${trozo.length / 2}`).join(' ');
+}
+
+const juntos = (...compases) => compases.join(' | ');
+const veces = (cuantas, compas) => Array(cuantas).fill(compas).join(' | ');
+
+// --- Cómo se tocan ------------------------------------------------------------------------------------------------
+
+/** Lo que dura una pieza, en segundos. */
+export const cuantoDura = ({ ppm, pulsos, compases }) => (60 / ppm) * pulsos * compases;
+
+/** El eco se queda a estos decibelios de lo que suena. */
+const ECO = -13;
+/** Los pasajes fuertes y los flojos se acercan a la mitad de lo que los separa. */
+const CONTENIDA = 0.5;
+
+/**
+ * Cuándo empieza y cuánto dura cada nota de una voz, en segundos. Las corcheas de atrás llegan tarde si la pieza lleva
+ * balanceo (`swing`): 0.5 es a compás y 0.67, de jazz del todo.
+ */
+export function enSegundos({ que, pedal, ligado = 1 }, { ritmo, balanceo = 0.5 }) {
+	const pulso = 60 / ritmo.ppm;
+	const sitio = (p) => Math.floor(p) + (p % 1 === 0.5 ? balanceo : p % 1);
+	return leer(que, ritmo).map((n) => {
+		const empieza = sitio(n.pulso);
+		const acaba = pedal ? ritmo.pulsos : sitio(n.pulso + n.dura);
+		return { ...n, cuando: (n.compas * ritmo.pulsos + empieza) * pulso, segundos: (acaba - empieza) * pulso * ligado };
+	});
+}
+
+/** Toca una voz ella sola y la deja a su volumen, medido: aquí no hay quien ajuste la mezcla de oído. */
+function tocar(azar, voz, pieza, segundos) {
+	const { instrumento, lado = 0.5, abre = 0, nivel, torpe = 0.008 } = voz;
+	const sinNota = esPercusion(voz);
+	const sitio = new Sitio(segundos);
+	for (const n of enSegundos(voz, pieza)) {
+		const f = sinNota ? 0 : hercios(n.nota);
+		// El primer pulso pesa un poco más, y nadie toca dos veces igual ni clavado al compás.
+		const pesa = (n.pulso === 0 ? 1 : n.pulso % 1 === 0 ? 0.93 : 0.84) * azar.cerca(1, 0.06);
+		const cuando = n.cuando + azar.entre(-torpe, torpe) + n.orden * 0.014;
+		const donde = lado + (sinNota ? 0 : abre * Math.log2(f / 262));
+		const sonido = instrumento(azar, f, n.segundos, 0.75 * n.fuerza * pesa);
+		sitio.poner(sonido, cuando, pesa * n.fuerza, Math.min(0.85, Math.max(0.15, donde)));
+	}
+	const volumen = db(nivel - sonoridad(sitio.canales));
+	return sitio.canales.map((c) => c.map((m) => m * volumen));
+}
+
+const esPercusion = ({ instrumento }) => instrumento === barrido || instrumento === toque;
+
+/**
+ * Las parejas de notas que suenan a la vez más de un cuarto de segundo a un semitono, o a un semitono y una octava: es lo
+ * que más chirría, y en estas piezas solo puede ser una errata.
+ */
+export function choques(pieza) {
+	const notas = pieza.voces.filter((v) => !esPercusion(v)).flatMap((v) => enSegundos(v, pieza));
+	const altura = ({ nota }) => Math.round(12 * Math.log2(hercios(nota)));
+	const juntas = (a, b) => Math.min(a.cuando + a.segundos, b.cuando + b.segundos) - Math.max(a.cuando, b.cuando);
+	return notas.flatMap((a, i) =>
+		notas
+			.slice(i + 1)
+			.filter((b) => [1, 13].includes(Math.abs(altura(a) - altura(b))) && juntas(a, b) > 0.25)
+			.map((b) => `compás ${a.compas + 1}, ${a.nota} con ${b.nota}`)
+	);
+}
+
+/** La pieza entera, con sus notas del final sonando todavía al principio: así el bucle no tiene costura. */
+export function componer(azar, pieza) {
+	const segundos = cuantoDura(pieza.ritmo);
+	const mezcla = new Sitio(segundos);
+	const alEco = new Lienzo(segundos, EN_BUCLE);
+	for (const voz of pieza.voces) {
+		const canales = tocar(azar, voz, pieza, segundos);
+		mezcla.sumar(canales, 1);
+		for (const c of canales) alEco.poner(c, 0, (voz.eco ?? 1) / 2);
+	}
+	// Al eco no le llegan los graves, que lo embarran todo.
+	const sala = eco(filtrar(alEco.datos, 'agudos', 170, EN_BUCLE), { ...pieza.sala, ...EN_BUCLE });
+	mezcla.sumar(sala, db(ECO + sonoridad(mezcla.canales) - sonoridad(sala)));
+	// Por debajo de 38 hercios no hay música, solo trabajo para el altavoz.
+	return acercar(mezcla.canales.map((c) => filtrar(c, 'agudos', 38, EN_BUCLE)), CONTENIDA);
+}
+
+// --- Las cuatro piezas --------------------------------------------------------------------------------------------
+
+/**
+ * Cada voz es un instrumento y lo que toca (`que`). `nivel` es lo fuerte que suena ella sola, en LUFS; `lado`, dónde
+ * está, de 0 a 1, y `abre`, cuánto se separan las notas graves de las agudas, como en un teclado. `eco` es la parte que
+ * va a la sala (1 si no se dice); `ligado`, qué parte de su tiempo dura cada nota; `torpe`, los segundos que se
+ * adelanta o se atrasa como mucho, y con `pedal` las notas suenan hasta el final del compás.
+ */
+export const PIEZAS = {
+	/**
+	 * El tema, entero: suena en la portada y en el despacho. El piano dice el motivo, el bajo baja de re a la y sigue
+	 * hasta sol, como quien baja a un sótano, y en la vuelta lo coge la trompeta con sordina.
+	 */
+	plano: {
+		nombre: 'comun_musica-portada',
+		subtitulo: 'música: piano, contrabajo y trompeta con sordina',
+		ritmo: { ppm: 72, pulsos: 4, compases: 20 },
+		balanceo: 0.62,
+		sala: { cola: 1.5, brillo: 1900 },
+		voces: [
+			{
+				instrumento: piano, lado: 0.56, abre: 0.05, nivel: -20,
+				que: `
+					-:1 re4:.5 la4:.5 mi4:.5 fa4:1.5 | -:1.5 la4:.5 sol4:1 mi4:1 |
+					-:1 re4:.5 la4:.5 mi4:.5 fa4:1.5 | -:1 sol4:.5 fa4:.5 mi4:1 do#4:1 |
+					-:1 sol4:.5 re5:.5 la4:.5 sib4:1.5 | -:1.5 sib4:.5 la4:1 sol4:1 |
+					-:1 fa4:.5 do5:.5 sol4:.5 la4:1.5 | -:1 re4:.5 mi4:.5 sol4:1 sib4:1*0.8 |
+					-:4 | -:2 do5:.5*0.8 la4:.5*0.8 sol4:1*0.8 | -:4 | -:4 |
+					-:4 | -:2 mi5:.5*0.7 re5:.5*0.7 do5:1*0.7 | -:4 | -:4 |
+					re4:1 la4:1 mi4:1 fa4:1 | -:2 sib4:1*0.8 la4:1*0.8 |
+					sol4:2*0.8 -:2 | -:1 mi4:.5*0.7 la4:.5*0.7 -:2`
+			},
+			{
+				// La mano izquierda: tres notas que se mueven lo menos posible de un acorde al siguiente.
+				instrumento: piano, lado: 0.42, abre: 0.05, nivel: -23,
+				que: `
+					do3+fa3+la3:4 | do3+fa3+la3:2.5 fa3+la3:1.5*0.6 | re3+fa3+la3:4 | do#3+sol3+sib3:4 |
+					re3+fa3+sib3:4 | mi3+sib3+re4:2.5 sib3+re4:1.5*0.6 | re3+la3+do4:4 | re3+sol3+sib3:2 do#3+sol3+sib3:2 |
+					do3+fa3+la3:2.5 fa3+la3:1.5*0.7 | % | re3+fa3+la3:2.5 fa3+la3:1.5*0.7 | do#3+sol3+sib3:2.5 sol3+sib3:1.5*0.7 |
+					re3+fa3+sib3:2.5 fa3+sib3:1.5*0.7 | mi3+sib3+re4:4 | re3+la3+do4:2 re3+fa3+la3:2 | re3+sol3+sib3:2 do#3+sol3+sib3:2 |
+					re3+fa3+la3:4 | re3+fa3+sib3:4 | re3+sol3+sib3:4 | re3+sol3+sib3:2 do#3+sol3:2*0.8`
+			},
+			{
+				instrumento: trompeta, lado: 0.36, nivel: -23.5, eco: 2, ligado: 0.96,
+				que: `
+					${veces(8, '-:4')} |
+					-:1 re4:.5 la4:.5 mi4:.5 fa4:1.5 | fa4:1*0.8 -:3 | -:1 fa4:.5 la4:.5 re5:1 do5:1 | sib4:1 la4:2*0.9 -:1 |
+					-:1 sol4:.5 re5:.5 la4:.5 sib4:1.5 | sib4:1*0.8 -:3 | -:1 la4:.5 do5:.5 sol4:.5 fa4:1.5 | mi4:2.5*0.9 -:1.5 |
+					${veces(4, '-:4')}`
+			},
+			{
+				instrumento: contrabajo, nivel: -22, eco: 0.3, ligado: 0.97,
+				que: `
+					re2:2 la1:1.5 re2:.5*0.7 | do2:2 sol2:1.5 do2:.5*0.7 | sib1:2 fa2:1.5 sib1:.5*0.7 | la1:2 mi2:1 do#2:1 |
+					sol1:2 re2:1.5 sol1:.5*0.7 | do2:2 sol2:1 mi2:1 | fa2:2 do2:1.5 fa2:.5*0.7 | mi2:2 la1:1 do#2:1 |
+					re2:1.5 re2:.5*0.7 la1:1 re2:1 | do2:2 sol2:1 do2:1 | sib1:1.5 sib1:.5*0.7 fa2:1 re2:1 | la1:2 la1:1 mi2:1 |
+					sol2:2 re2:1 sol1:1 | do2:1.5 do2:.5*0.7 mi2:1 do2:1 | fa2:2 sib1:2 | mi2:2 la1:1.5 la1:.5*0.7 |
+					sib1:2 fa2:2 | sol1:2 re2:2 | mi2:2 sib1:2 | la1:2 la1:1 do#2:1`
+			},
+			{
+				instrumento: barrido, lado: 0.6, nivel: -39, eco: 0.5,
+				que: `${veces(8, 'x:2*0.7 x:2*0.7')} | ${veces(8, 'x:1 x:1 x:1 x:1')} | ${veces(4, 'x:2*0.7 x:2*0.7')}`
+			},
+			{
+				instrumento: toque, lado: 0.6, nivel: -36, eco: 0.5,
+				que: `${veces(8, '-:4')} | ${veces(8, '-:1 x:1 -:1 x:1')} | ${veces(4, '-:4')}`
+			}
+		]
+	},
+
+	/**
+	 * La Estación del Norte: un piano solo, en fa mayor, con las corcheas de un tren que no tiene prisa. El motivo sale
+	 * seis veces, casi siempre desde otra nota. En el compás 15, el acorde se pone menor un momento, y vuelve.
+	 */
+	p00: {
+		nombre: 'p00_musica',
+		subtitulo: 'música: piano solo',
+		ritmo: { ppm: 64, pulsos: 4, compases: 18 },
+		sala: { cola: 1.9, brillo: 2100 },
+		voces: [
+			{
+				instrumento: piano, lado: 0.57, abre: 0.05, nivel: -19, ligado: 1.02,
+				que: `
+					fa4:.5 do5:.5 sol4:.5 la4:2.5 | -:2 do5:.5*0.8 la4:.5*0.8 sol4:1*0.8 |
+					re4:.5 la4:.5 mi4:.5 fa4:2.5 | -:2 la4:.5*0.8 fa4:.5*0.8 mi4:1*0.8 |
+					sib4:.5 fa5:.5 do5:.5 re5:2.5 | -:1.5 fa5:.5*0.9 re5:1*0.9 do5:1*0.9 |
+					sib4:1 la4:1 sol4:1 re4:1 | sol4:3*0.8 -:1 |
+					do5:.5 sol5:.5*0.9 re5:.5 mi5:2.5 | -:1 fa5:.5*0.9 mi5:.5*0.8 re5:1*0.9 la4:1*0.9 |
+					sol4:.5 re5:.5 la4:.5 sib4:2.5 | -:1 re5:.5*0.9 do5:.5*0.8 sib4:1*0.9 sol4:1*0.9 |
+					la4:1 do5:1 mi5:2 | re5:3 do5:1*0.8 | reb5:3*0.9 do5:1*0.8 | la4:2 sol4:1*0.8 fa4:1*0.8 |
+					fa4:.5*0.9 do5:.5*0.9 sol4:.5*0.9 sib4:2.5*0.9 | -:4`
+			},
+			{
+				instrumento: piano, lado: 0.45, abre: 0.05, nivel: -22, pedal: true,
+				que: juntos(
+					arpegio('fa2 do3 sol3 la3', '012.31..'), arpegio('fa2 do3 sol3 la3', '013.21..'),
+					arpegio('re2 la2 do3 fa3', '012.31..'), arpegio('re2 la2 do3 fa3', '013.21..'),
+					arpegio('sib1 fa2 re3 la3', '012.31..'), arpegio('sib1 fa2 re3 la3', '013.21..'),
+					arpegio('sol2 re3 fa3 sib3', '012.31..'), arpegio('do2 sol2 fa3 sib3', '013.21..'),
+					arpegio('la2 mi3 sol3 do4', '012.31..'), arpegio('re2 la2 do3 fa3', '013.21..'),
+					arpegio('sol2 re3 fa3 sib3', '012.31..'), arpegio('do2 sol2 mi3 sib3', '013.21..'),
+					arpegio('la1 la2 do3 fa3', '012.31..'), arpegio('sib1 fa2 re3 la3', '013.21..'),
+					arpegio('sib1 fa2 reb3 sol3', '012.31..'), arpegio('do2 do3 fa3 la3', '013.21..'),
+					arpegio('do2 sol2 fa3 sib3', '012.31..'), arpegio('do2 sol2 fa3 re3', '01..2...')
+				)
+			}
+		]
+	},
+
+	/**
+	 * El Barrio de los Casilleros: un blues menor de doce compases, dos veces, a contrabajo y escobillas. En la primera
+	 * vuelta el motivo es la frase del bajo; en la segunda el bajo camina y lo contesta un vibráfono, que son casilleros
+	 * de metal al fin y al cabo.
+	 */
+	p01: {
+		nombre: 'p01_musica',
+		subtitulo: 'música: contrabajo y escobillas',
+		ritmo: { ppm: 90, pulsos: 4, compases: 24 },
+		balanceo: 0.63,
+		sala: { cola: 1.1, brillo: 1800 },
+		voces: [
+			{
+				instrumento: contrabajo, nivel: -19, eco: 0.4, ligado: 0.97,
+				que: `
+					re2:.5 la2:.5 mi2:1 fa2:1.5 la1:.5*0.7 | sol2:.5 re3:.5 la2:1 sib2:1.5 sol2:.5*0.7 |
+					re2:.5 la2:.5 mi2:1 fa2:2 | re2:1.5 mi2:.5*0.7 fa2:1 fa#2:1 |
+					sol2:.5 re3:.5 la2:1 sib2:1.5 la2:.5*0.7 | sol2:1 fa2:1 mi2:1 mib2:1 |
+					re2:.5 la2:.5 mi2:1 fa2:1.5 mi2:.5*0.7 | re2:1 re2:.5*0.7 do2:.5 la1:1 si1:1 |
+					sib1:1.5 fa2:.5*0.7 re2:1 sib1:1 | la1:1.5 mi2:.5*0.7 do#2:1 la1:1 |
+					re2:.5 la2:.5 mi2:1 fa2:2 | mi2:1 sib1:1 la1:1 do#2:1 |
+					re2:1 mi2:1 fa2:1 la2:1 | sol2:1 la2:1 sib2:1 re3:1 | re3:1 do3:1 la2:1 fa2:1 | re2:1 do3:1 la2:1 fa#2:1 |
+					sol2:1 sib2:1 re3:1 sib2:1 | sol2:1 re3:1 sib2:1 mi2:1 | re2:.5 la2:.5 mi2:1 fa2:1 do2:1 | re2:1 la1:1 re2:1 si1:1 |
+					sib1:1 fa2:1 re2:1 sib1:1 | la1:1 do#2:1 mi2:1 la1:1 | re2:.5 la2:.5 mi2:1 fa2:2 | mi2:1 la1:2 la1:1*0.8`
+			},
+			{
+				instrumento: vibrafono, lado: 0.62, abre: 0.1, nivel: -22, eco: 2,
+				que: `
+					-:4 | -:4 | -:2.5 fa3+do4+mi4:1.5*0.8 | -:4 | -:4 | -:1.5 sib3+re4:2.5*0.8 |
+					-:4 | -:1.5 fa3+la3+mi4:2.5*0.8 | lab3+re4:4*0.8 | sol3+do#4:4*0.8 | -:4 | -:4 |
+					-:1 re4:.5 la4:.5 mi4:.5 fa4:1.5 | -:4 | -:1.5 la4:.5*0.9 sol4:.5*0.8 fa4:1.5*0.9 | do4+fa#4:4*0.7 |
+					-:1 sol4:.5 re5:.5 la4:.5 sib4:1.5 | -:4 | -:2.5 la3+do4+mi4:1.5*0.7 | -:4 |
+					lab3+re4:4*0.8 | sol3+do#4:4*0.8 | la3+do4+mi4:3*0.8 -:1 | -:4`
+			},
+			{
+				instrumento: barrido, lado: 0.4, nivel: -34, eco: 0.5, torpe: 0.012,
+				que: veces(24, 'x:1 x:1*0.8 x:1 x:1*0.8')
+			},
+			{
+				instrumento: toque, lado: 0.4, nivel: -30, eco: 0.5,
+				que: veces(6, '-:1 x:1 -:1 x:1 | -:1 x:1 -:1 x:.5 x:.5*0.5 | -:1 x:1 -:1 x:1 | -:1 x:1 -:.5 x:.5*0.5 x:1')
+			}
+		]
+	},
+
+	/**
+	 * El Mercado de Pesos y Medidas: un organillo que alguien toca a tres por cuatro cuando los puestos ya han cerrado.
+	 * En la parte del medio el mismo motivo se pone en mayor. El bajo es el contrabajo de las otras piezas.
+	 */
+	p02: {
+		nombre: 'p02_musica',
+		subtitulo: 'música: un organillo',
+		ritmo: { ppm: 96, pulsos: 3, compases: 36 },
+		sala: { cola: 1.7, brillo: 1700 },
+		voces: [
+			{
+				instrumento: organillo, lado: 0.55, abre: 0.06, nivel: -21, eco: 1.3, ligado: 0.97, torpe: 0.012,
+				que: `
+					re4:1 la4:1 mi4:1 | fa4:3 | sol4:1 re5:1 la4:1 | sib4:3 | do5:2 sib4:1 | sol4:2 mi4:1 | fa4:2 la4:1 | sol4:1 mi4:1 do#4:1 |
+					re4:1 la4:1 mi4:1 | fa4:3 | sib4:1 re5:1 do5:1 | sib4:2 la4:1 | sol4:2 sib4:1 | la4:1 sol4:1 mi4:1 | re4:2.5 -:.5 | -:3 |
+					fa4:1 do5:1 sol4:1 | la4:3 | sib4:2 la4:1 | sol4:2.5 -:.5 | la4:1 do5:1 fa5:1*0.9 | re5:2*0.9 do5:1 | sib4:2 re5:1 | do#5:1 la4:1 sol4:1 |
+					re4:1 la4:1 mi4:1 | fa4:2 -:1 | sol4:1 re5:1 la4:1 | sib4:2 -:1 | sol4:1 sib4:1 la4:1 | sol4:1 fa4:1 mi4:1 | re4:2.5 -:.5 | -:3 |
+					fa4:3*0.8 | re4:3*0.8 | mi4:2.5*0.8 -:.5 | -:3`
+			},
+			{
+				// El «pa, pa» del vals, cortito. De vez en cuando se salta uno, para que no canse.
+				instrumento: organillo, lado: 0.42, abre: 0.06, nivel: -27, ligado: 0.5, torpe: 0.012,
+				que: `
+					-:1 fa3+la3:1 fa3+la3:1*0.8 | % | -:1 sol3+sib3:1 sol3+sib3:1*0.8 | % | -:1 mi3+sib3:1 mi3+sib3:1*0.8 | % | -:1 fa3+la3:1 fa3+la3:1*0.8 | -:1 mi3+sol3:1 -:1 |
+					-:1 fa3+la3:1 fa3+la3:1*0.8 | % | -:1 sol3+sib3:1 sol3+sib3:1*0.8 | % | -:1 sol3+sib3:1 -:1 | -:1 mi3+sol3:1 -:1 | -:1 fa3+la3:1 fa3+la3:1*0.8 | -:1 fa3+la3:1*0.8 -:1 |
+					-:1 la3+do4:1 la3+do4:1*0.8 | % | -:1 sol3+sib3:1 sol3+sib3:1*0.8 | -:1 mi3+sib3:1 mi3+sib3:1*0.8 | -:1 la3+do4:1 la3+do4:1*0.8 | -:1 fa#3+do4:1 fa#3+do4:1*0.8 | -:1 sol3+sib3:1 sol3+sib3:1*0.8 | -:1 mi3+sol3:1 -:1 |
+					-:1 fa3+la3:1 fa3+la3:1*0.8 | % | -:1 sol3+sib3:1 sol3+sib3:1*0.8 | % | -:1 sol3+sib3:1 -:1 | -:2 mi3+sol3:1*0.8 | -:1 fa3+la3:1 fa3+la3:1*0.8 | -:1 fa3+la3:1*0.8 -:1 |
+					-:1 re3+fa3:1*0.9 -:1 | -:1 sol3+sib3:1*0.9 -:1 | -:1 re3+sol3:1*0.8 -:1 | -:1 do#3+sol3:1*0.7 -:1`
+			},
+			{
+				instrumento: contrabajo, nivel: -24, eco: 0.3, ligado: 0.8,
+				que: `
+					re2:3 | la1:3*0.9 | sol2:3 | re2:3*0.9 | do2:3 | sol2:3*0.9 | fa2:3 | la1:2 do#2:1*0.8 |
+					re2:3 | la1:3*0.9 | sol2:3 | re2:3*0.9 | mi2:3 | la1:3*0.9 | re2:3 | re2:2*0.9 mi2:1*0.8 |
+					fa2:3 | do2:3*0.9 | sol2:3 | do2:3*0.9 | fa2:3 | re2:3*0.9 | sol2:3 | la1:2 do#2:1*0.8 |
+					re2:3 | la1:3*0.9 | sol2:3 | re2:3*0.9 | mi2:3 | la1:3*0.9 | re2:3 | re2:2*0.9 do2:1*0.8 |
+					sib1:3 | sol1:3 | la1:3 | la1:2*0.9 do#2:1*0.8`
+			}
+		]
+	}
+};

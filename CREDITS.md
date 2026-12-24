@@ -9,11 +9,15 @@ El código va con la licencia «MIT o Apache-2.0», a elección de quien lo usa 
 [Apache-2.0](LICENSE-APACHE)). El contenido didáctico, el arte, la música y los sonidos propios, con
 CC BY-SA 4.0 ([texto completo](contenido/LICENSE)).
 
+## Música
+
+- **«El golpe del siglo» y sus arreglos para la estación, el Barrio de los Casilleros y el Mercado**, de Revientacajas (proyecto). Licencia: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
+
 ## Sonido
 
 - **Tic del dial (muestra)**, de Revientacajas (proyecto). Licencia: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
 - **Los sonidos de la interfaz, de la caja y del Banco**, de Revientacajas (proyecto). Licencia: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
-- **Los ambientes del despacho, de la estación y del Barrio de los Casilleros**, de Revientacajas (proyecto). Licencia: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
+- **Los ambientes del despacho, de la estación, del Barrio de los Casilleros y del Mercado**, de Revientacajas (proyecto). Licencia: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
 
 ## Imagen
 

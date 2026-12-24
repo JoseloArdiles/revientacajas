@@ -13,6 +13,8 @@ import type { Musica } from '../../src/lib/audio/lugar.ts';
 import type { mezclar } from '../../src/lib/audio/mezcla.ts';
 import type { MotorDeSonido } from '../../src/lib/audio/motor.ts';
 import type { capasDe } from '../../src/lib/audio/musica.ts';
+import { partidaEnLaParada } from './jugador.ts';
+import { entrarCon } from './recorrido.ts';
 
 test.skip(({ browserName }) => browserName !== 'chromium', 'el audio solo se mide en Chromium');
 
@@ -24,8 +26,8 @@ interface Espia {
 	sonidos: WeakRef<AudioBuffer>[];
 	/** La pista que se descodifica según suena. */
 	transmitida?: HTMLMediaElement;
-	/** Las rampas pedidas a los volúmenes. */
-	rampas: { valor: number; espera: number }[];
+	/** Las rampas pedidas a los volúmenes: a los `dura` segundos ya han hecho el 95 % del camino. */
+	rampas: { valor: number; espera: number; dura: number }[];
 }
 
 declare global {
@@ -78,7 +80,7 @@ function espiar() {
 	const { setTargetAtTime } = AudioParam.prototype;
 	AudioParam.prototype.setTargetAtTime = function (valor, cuando, constante) {
 		const ahora = espia.contextos[0]?.currentTime ?? 0;
-		espia.rampas.push({ valor, espera: cuando - ahora });
+		espia.rampas.push({ valor, espera: cuando - ahora, dura: constante * 3 });
 		return setTargetAtTime.call(this, valor, cuando, constante);
 	};
 }
@@ -101,6 +103,7 @@ async function abrir(page: Page, consulta = '') {
 
 const boton = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 const subtitulos = (page: Page) => page.getByTestId('subtitulos').locator('li');
+const volumenDeLaMusica = (page: Page) => page.getByRole('slider', { name: 'Música' });
 const estado = (page: Page) => page.evaluate(() => window.espia.contextos[0]?.state);
 
 /** El primer clic, y a esperar a que estén los efectos del principio: la sonda y dos paquetes. */
@@ -244,6 +247,33 @@ test.describe('lo que sale por los altavoces', () => {
 		// Entrarían 4; saturar es pasar de 1.
 		expect(pico).toBeLessThan(1);
 		expect(pico).toBeGreaterThan(0.5);
+	});
+
+	test('la música entra poco a poco y su bucle no tiene costura', async ({ page }) => {
+		const { al, salto } = await page.evaluate(async () => {
+			const { Grafo, Musica, capasDe } = window.sonido;
+			const contexto = new OfflineAudioContext(1, 48_000 * 12, 48_000);
+			const grafo = new Grafo(contexto);
+			grafo.mezclar({ general: 1, musica: 1, ambiente: 1, efectos: 1, interfaz: 1 }, 0);
+			// Un compás de 2 segundos, con una décima delante y otra detrás. Fuera del bucle hay un ruido que no debe oírse.
+			const sonido = contexto.createBuffer(1, 48_000 * 2.2, 48_000);
+			sonido.getChannelData(0).forEach((_, i, m) => (m[i] = i < 4_800 || i >= 100_800 ? 0.9 : 0.1));
+			const ritmo = { ppm: 120, pulsos: 4, compases: 1 };
+			const musica = new Musica(grafo, ritmo, { base: sonido }, undefined, 0.1);
+			musica.poner(capasDe({ tipo: 'plano' }, { capas: false, calma: false }), 4);
+			const salida = (await contexto.startRendering()).getChannelData(0);
+			let salto = 0;
+			for (let i = 4_801; i < salida.length; i++) {
+				salto = Math.max(salto, Math.abs(salida[i]! - salida[i - 1]!));
+			}
+			return { al: [0.3, 1, 5, 11].map((s) => salida[s * 48_000]!), salto };
+		});
+		expect(al[0]).toBeLessThan(0.03);
+		expect(al[1]).toBeGreaterThan(al[0]!);
+		expect(al[1]).toBeLessThan(0.06);
+		expect(al[2]).toBeGreaterThan(0.09);
+		expect(al[3]).toBeCloseTo(0.1, 2);
+		expect(salto).toBeLessThan(0.001);
 	});
 
 	test('las capas entran en su compás y se apagan juntas en la apertura', async ({ page }) => {
@@ -437,6 +467,53 @@ test.describe('el motor', () => {
 			.toBe(0);
 	});
 
+	test('al cambiar de lugar, lo de antes se apaga despacio mientras entra lo nuevo', async ({ page }) => {
+		await page.addInitScript(espiar);
+		await abrir(page);
+		await arrancar(page);
+		await page.getByLabel('Lugar').selectOption('puerto');
+		await expect(subtitulos(page)).toHaveCount(2);
+		await page.evaluate(() => (window.espia.rampas = []));
+		await page.getByLabel('Lugar').selectOption('estacion');
+		await expect(subtitulos(page).filter({ hasText: 'piano solo' })).toBeVisible();
+		const rampas = await page.evaluate(() => window.espia.rampas);
+		const seVan = rampas.filter((r) => r.valor === 0);
+		// El ambiente y las tres capas que se repiten.
+		expect(seVan).toHaveLength(4);
+		for (const r of seVan) expect(r.dura).toBeCloseTo(1.5, 5);
+		const entran = rampas.filter((r) => r.valor === 1).map((r) => Math.round(r.dura));
+		expect(entran).toEqual([1, 4]);
+	});
+
+	test('lo que no se va a oír no se descarga hasta que se sube su volumen', async ({ page }) => {
+		await page.addInitScript(espiar);
+		await abrir(page);
+		await arrancar(page);
+		await volumenDeLaMusica(page).fill('0');
+		await page.evaluate(() => (window.espia.sonidos = []));
+		const llegan = () => page.evaluate(() => window.espia.sonidos.length);
+		await page.getByLabel('Lugar').selectOption('estacion');
+		await expect(subtitulos(page)).toHaveText(['[lluvia en la marquesina]']);
+		await page.waitForTimeout(400);
+		expect(await llegan()).toBe(1);
+		await volumenDeLaMusica(page).fill('60');
+		await expect(subtitulos(page).filter({ hasText: 'piano solo' })).toBeVisible();
+		expect(await llegan()).toBe(2);
+	});
+
+	test('en un lugar de una sola pista, el ajuste de las capas no la hace empezar otra vez', async ({ page }) => {
+		await page.addInitScript(espiar);
+		await abrir(page);
+		await arrancar(page);
+		await page.getByLabel('Lugar').selectOption('estacion');
+		await expect(subtitulos(page).filter({ hasText: 'piano solo' })).toBeVisible();
+		const suenan = () => page.evaluate(() => window.espia.fuentes.length);
+		expect(await suenan()).toBe(2);
+		await page.getByLabel('Música que crece con las ruedas').uncheck();
+		await page.waitForTimeout(400);
+		expect(await suenan()).toBe(2);
+	});
+
 	test('con poca memoria la música se transmite, sin descodificarla entera', async ({ page }) => {
 		const problemas = errores(page);
 		await page.addInitScript(espiar);
@@ -571,10 +648,13 @@ test('en el juego, el primer clic arranca el motor y pide los efectos, y la M lo
 
 	await page.getByRole('heading', { level: 1 }).click();
 	await expect.poll(() => estado(page)).toBe('running');
-	// Solo los de la interfaz: los de la caja esperan a la primera caja, y aquí no hay ambiente.
-	await expect.poll(audios).toMatch(/^\/audio\/comun_efectos-interfaz\.\w+\.webm$/);
-	await expect.poll(() => page.evaluate(() => window.espia.sonidos.length)).toBe(2);
-	expect(await suenan()).toBe(0);
+	// Los de la caja esperan a la primera caja. La música, que es lo que más pesa, va la última.
+	await expect.poll(audios).toMatch(
+		/^\/audio\/comun_efectos-interfaz\.\w+\.webm \/audio\/comun_ambiente-plano\.\w+\.webm \/audio\/comun_musica-portada\.\w+\.webm$/
+	);
+	await expect.poll(suenan).toBe(2);
+	const subtitulo = page.getByTestId('subtitulos-de-sonido');
+	await expect(subtitulo).toContainText('[música: piano, contrabajo y trompeta con sordina]');
 
 	await page.keyboard.press('m');
 	await expect.poll(callado).toBe(true);
@@ -582,6 +662,59 @@ test('en el juego, el primer clic arranca el motor y pide los efectos, y la M lo
 	await expect.poll(callado).toBe(false);
 
 	await empezar.click();
-	await expect.poll(suenan).toBe(1);
+	await expect.poll(suenan).toBeGreaterThan(2);
+	expect(problemas).toEqual([]);
+});
+
+test('en el juego, cada sitio tiene su música, y se aparta al leer', async ({ page }) => {
+	const problemas = errores(page);
+	await entrarCon(page, partidaEnLaParada(2, 'Rosa'));
+	await page.addInitScript(espiar);
+	const pedidos: string[] = [];
+	page.on('request', (r) => pedidos.push(new URL(r.url()).pathname));
+	/** Los bucles que suenan, por lo que dura cada uno. */
+	const bucles = () =>
+		page.evaluate(() =>
+			window.espia.fuentes
+				.filter(({ nodo }) => nodo.loop && nodo.buffer)
+				.map(({ nodo }) => Number((nodo.loopEnd - nodo.loopStart).toFixed(3)))
+		);
+	/** Los volúmenes de la última mezcla, si la ha habido después de `olvidar`: general, música, ambiente… */
+	const mezcla = () => page.evaluate(() => window.espia.rampas.slice(-5).map((r) => Number(r.valor.toFixed(3))));
+	const olvidar = () => page.evaluate(() => void (window.espia.rampas = []));
+
+	// La portada, con el ambiente del despacho y el tema del juego.
+	await page.goto('/');
+	await expect(page.getByRole('link', { name: 'Seguir el golpe' })).toBeVisible();
+	await page.getByRole('heading', { level: 1 }).click();
+	await expect.poll(bucles).toEqual([20, 66.667]);
+
+	// Un diálogo es para leer: la música baja 8 dB, y lo demás se queda igual. Al cerrarlo, vuelve.
+	await olvidar();
+	await page.keyboard.press('?');
+	await expect(page.getByRole('dialog')).toBeVisible();
+	await expect.poll(mezcla).toEqual([0.64, 0.143, 0.25, 0.64, 0.36]);
+	await page.keyboard.press('Escape');
+	await expect.poll(mezcla).toEqual([0.64, 0.36, 0.25, 0.64, 0.36]);
+
+	// En los ajustes sigue la que había, sin volver a empezar, y al volver también.
+	const empezados = () => page.evaluate(() => window.espia.fuentes.filter(({ nodo }) => nodo.loop).length);
+	await page.getByRole('link', { name: 'Ajustes' }).click();
+	await expect(page.getByRole('heading', { name: 'Ajustes', level: 1 })).toBeVisible();
+	await page.goBack();
+	await expect(page.getByRole('link', { name: 'Seguir el golpe' })).toBeVisible();
+	expect(await empezados()).toBe(2);
+
+	// En el despacho, la misma. En el Mercado, la suya: la otra se apaga y se suelta.
+	await page.goto('/plano');
+	await page.getByRole('heading', { level: 1 }).click();
+	await expect.poll(bucles).toEqual([20, 66.667]);
+	pedidos.length = 0;
+	await page.getByRole('link', { name: 'Parada 2: Mercado de Pesos y Medidas' }).click();
+	await expect.poll(bucles, { timeout: 15_000 }).toEqual([34, 67.5]);
+	expect(pedidos.filter((p) => p.startsWith('/audio/')).map((p) => p.split('.')[0])).toEqual([
+		'/audio/p02_ambiente',
+		'/audio/p02_musica'
+	]);
 	expect(problemas).toEqual([]);
 });

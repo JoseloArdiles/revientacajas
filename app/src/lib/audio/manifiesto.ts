@@ -102,6 +102,15 @@ export const MANIFIESTO: Manifiesto = {
 				inicio: 0.1,
 				duracion: 20,
 				subtitulo: 'lluvia en los cristales; un reloj de pared'
+			},
+			musica: {
+				ritmo: { ppm: 72, pulsos: 4, compases: 20 },
+				inicio: 0.1,
+				pista: {
+					webm: '/audio/comun_musica-portada.9ca16d62.webm',
+					m4a: '/audio/comun_musica-portada.760dbf4e.m4a'
+				},
+				subtitulo: 'música: piano, contrabajo y trompeta con sordina'
 			}
 		},
 		p00: {
@@ -113,6 +122,12 @@ export const MANIFIESTO: Manifiesto = {
 				inicio: 0.1,
 				duracion: 34,
 				subtitulo: 'lluvia en la marquesina'
+			},
+			musica: {
+				ritmo: { ppm: 64, pulsos: 4, compases: 18 },
+				inicio: 0.1,
+				pista: { webm: '/audio/p00_musica.3a0f375b.webm', m4a: '/audio/p00_musica.a5fd02e6.m4a' },
+				subtitulo: 'música: piano solo'
 			}
 		},
 		p01: {
@@ -124,6 +139,29 @@ export const MANIFIESTO: Manifiesto = {
 				inicio: 0.1,
 				duracion: 36,
 				subtitulo: 'gotas en los canalones'
+			},
+			musica: {
+				ritmo: { ppm: 90, pulsos: 4, compases: 24 },
+				inicio: 0.1,
+				pista: { webm: '/audio/p01_musica.610c98b1.webm', m4a: '/audio/p01_musica.4c5c4079.m4a' },
+				subtitulo: 'música: contrabajo y escobillas'
+			}
+		},
+		p02: {
+			ambiente: {
+				archivos: {
+					webm: '/audio/p02_ambiente.6579243a.webm',
+					m4a: '/audio/p02_ambiente.f1d64496.m4a'
+				},
+				inicio: 0.1,
+				duracion: 34,
+				subtitulo: 'viento en los toldos; una báscula que se asienta'
+			},
+			musica: {
+				ritmo: { ppm: 96, pulsos: 3, compases: 36 },
+				inicio: 0.1,
+				pista: { webm: '/audio/p02_musica.cfdd9694.webm', m4a: '/audio/p02_musica.624094e8.m4a' },
+				subtitulo: 'música: un organillo'
 			}
 		}
 	}

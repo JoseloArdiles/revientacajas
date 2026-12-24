@@ -59,9 +59,11 @@ export const seMueveElDial = (antes: Elegidas, ahora: Elegidas): boolean =>
 
 /**
  * El lugar que suena en una pantalla, como se llama en el manifiesto: `p01` en el Barrio de los Casilleros y `plano`
- * en el despacho donde se prepara todo. `undefined`: fuera del juego (la portada, los ajustes) sigue lo que hubiera.
+ * en el despacho donde se prepara todo. La portada suena como el despacho: así, al entrar, la música no se corta.
+ * `undefined`: en las demás pantallas de fuera del juego (los ajustes, los créditos) sigue lo que hubiera.
  */
 export function lugarDe(ruta: string | null, parametros: { id?: string } = {}): string | undefined {
+	if (ruta === '/') return 'plano';
 	if (!ruta?.startsWith('/(juego)/')) return undefined;
 	const { id } = parametros;
 	if (!ruta.startsWith('/(juego)/distrito/') || id === undefined) return 'plano';

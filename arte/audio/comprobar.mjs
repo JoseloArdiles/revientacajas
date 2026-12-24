@@ -13,6 +13,7 @@ import { SONIDOS } from '../../app/src/lib/audio/sonidos.ts';
 import { descodificar, enBruto, ffmpeg, porLosDos, PUBLICADOS } from './codificar.mjs';
 import {
 	centroide,
+	continua,
 	costura,
 	golpeDeVoz,
 	grano,
@@ -22,7 +23,8 @@ import {
 	silencioInicial,
 	sonoridad
 } from './medidas.mjs';
-import { muestras, RITMO } from './sintesis.mjs';
+import { choques, cuantoDura, PIEZAS } from './musica.mjs';
+import { filtrar, muestras, RITMO } from './sintesis.mjs';
 
 /** Los picos de cada bus (5.13.6), con medio decibelio para lo que redondea el códec. */
 const TOPES = { interfaz: -11.5, efectos: -5.5, musica: -1.5, ambiente: -3 };
@@ -33,6 +35,8 @@ const debe = (bien, mensaje) => bien || problemas.push(mensaje);
 const archivoDe = (direccion) => join(PUBLICADOS, direccion.replace('/audio/', ''));
 const peso = (direccion) => statSync(archivoDe(direccion)).size;
 const recortar = (canal, { inicio, duracion }) => canal.slice(muestras(inicio), muestras(inicio + duracion));
+/** Lo que ocupa en la memoria un sonido descodificado, en bytes. */
+const ocupa = (direccion) => descodificar(archivoDe(direccion)).reduce((suma, c) => suma + c.length * 4, 0);
 /** Une el bucle como lo hace el juego al cargarlo. */
 const coserlo = (canales, trozo) =>
 	coser({ sampleRate: RITMO, numberOfChannels: canales.length, getChannelData: (i) => canales[i] }, trozo);
@@ -120,12 +124,51 @@ for (const [nombre, { ambiente }] of Object.entries(MANIFIESTO.lugares)) {
 	}
 }
 
+console.log('\n--- La música ---');
+fila('', 'dura s', 'pico dB', 'LUFS', 'altavoz', 'centro', '> 3 kHz', 'costura', 'más-menos', 'continua');
+for (const [lugar, { ambiente, musica }] of Object.entries(MANIFIESTO.lugares)) {
+	if (!musica) continue;
+	const { ritmo, inicio = 0, pista } = musica;
+	const duracion = cuantoDura(ritmo);
+	for (const formato of ['webm', 'm4a']) {
+		const canales = descodificar(archivoDe(pista[formato]));
+		coserlo(canales, { inicio, duracion });
+		const bucle = porLosDos(canales).map((c) => recortar(c, { inicio, duracion }));
+		const quien = `${lugar} (${formato})`;
+		const pico = picoEnDb(bucle);
+		const media = sonoridad(bucle);
+		// Lo que queda en un portátil o en un móvil, que por debajo de 200 Hz apenas dan nada.
+		const pequeno = sonoridad(bucle.map((c) => filtrar(filtrar(c, 'agudos', 200), 'agudos', 200)));
+		const agudo = porEncimaDe(bucle[0], 3000);
+		const junta = Math.max(...canales.map((c) => costura(c, inicio, duracion)));
+		const partes = Array.from({ length: Math.floor(duracion / 3) }, (_, i) =>
+			sonoridad(bucle.map((c) => recortar(c, { inicio: i * 3, duracion: 3 }))));
+		const vaiven = Math.max(...partes) - Math.min(...partes);
+		const quieta = Math.max(...bucle.map(continua));
+		fila(quien, duracion.toFixed(2), pico.toFixed(1), media.toFixed(1), pequeno.toFixed(1), centroide(bucle[0]).toFixed(0),
+			`${(agudo * 100).toFixed(2)} %`, junta.toFixed(2), `${vaiven.toFixed(1)} dB`, `${quieta.toFixed(0)} dB`);
+		debe(pico <= TOPES.musica, `${quien}: el pico llega a ${pico.toFixed(1)} dBFS`);
+		debe(Math.abs(media + 20) < 1, `${quien}: suena a ${media.toFixed(1)} LUFS, y son -20`);
+		debe(pequeno > -26, `${quien}: en un altavoz pequeño casi no se oye (${pequeno.toFixed(1)} LUFS)`);
+		debe(agudo < 0.03, `${quien}: un ${(agudo * 100).toFixed(0)} % va por encima de 3 kHz`);
+		debe(junta < 3, `${quien}: el bucle chasquea (${junta.toFixed(1)})`);
+		debe(vaiven < 7, `${quien}: sube y baja ${vaiven.toFixed(1)} dB`);
+		debe(quieta < -60, `${quien}: la onda está descentrada (${quieta.toFixed(0)} dB)`);
+		if (fotos && formato === 'webm') foto(`musica-${lugar}`, bucle[0], 1500);
+		// Descodificados ocupan mucho más que en el disco: 4 bytes por muestra (5.14.3).
+		const megas = (canales.length * canales[0].length * 4 + (ambiente ? ocupa(ambiente.archivos[formato]) : 0)) / 1e6;
+		debe(megas <= 40, `${quien}: con su ambiente ocupa ${megas.toFixed(1)} MB de memoria, y son 40`);
+	}
+	debe(JSON.stringify(ritmo) === JSON.stringify(PIEZAS[lugar].ritmo), `la música de ${lugar} ha cambiado de compás: vuelve a generarla`);
+	for (const choque of choques(PIEZAS[lugar])) debe(false, `la música de ${lugar} chirría: ${choque}`);
+}
+
 console.log('\n--- Lo que pesa cada archivo (el límite es el del Opus) ---');
 const efectos = MANIFIESTO.paquetes.map((p) => p.archivos);
-for (const archivos of [...efectos, ...Object.values(MANIFIESTO.lugares).map((l) => l.ambiente?.archivos)]) {
-	if (!archivos) continue;
+const deLosLugares = Object.values(MANIFIESTO.lugares).flatMap((l) => [l.ambiente?.archivos, l.musica?.pista]).filter(Boolean);
+for (const archivos of [...efectos, ...deLosLugares]) {
 	const pesa = peso(archivos.webm);
-	const tope = /\/p\d\d/.test(archivos.webm) ? 340 : 60;
+	const tope = /\/(p\d\d|comun_musica)/.test(archivos.webm) ? 340 : 60;
 	fila(archivos.webm.replace('/audio/', '').split('.')[0], `${(pesa / KB).toFixed(1)} KB`, `${(peso(archivos.m4a) / KB).toFixed(1)} KB`);
 	debe(pesa <= tope * KB, `${archivos.webm} pesa ${(pesa / KB).toFixed(1)} KB, y son ${tope}`);
 }
@@ -133,7 +176,7 @@ const total = efectos.reduce((suma, a) => suma + peso(a.webm), 0);
 fila('Todos los efectos', `${(total / KB).toFixed(1)} KB`);
 debe(total <= 60 * KB, `los efectos pesan ${(total / KB).toFixed(1)} KB entre todos, y son 60`);
 
-const usados = new Set([...efectos, ...Object.values(MANIFIESTO.lugares).map((l) => l.ambiente?.archivos ?? {})].flatMap(Object.values));
+const usados = new Set([...efectos, ...deLosLugares].flatMap(Object.values));
 for (const archivo of readdirSync(PUBLICADOS)) {
 	const suelto = statSync(join(PUBLICADOS, archivo)).isFile() && !usados.has(`/audio/${archivo}`);
 	debe(!suelto, `${archivo} no lo usa nadie: bórralo`);

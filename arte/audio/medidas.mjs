@@ -7,6 +7,9 @@ export const enDb = (amplitud) => 20 * Math.log10(Math.max(amplitud, 1e-9));
 /** El pico de todos los canales, en dBFS: 0 es lo más que cabe. */
 export const picoEnDb = (canales) => enDb(Math.max(...canales.map(pico)));
 
+/** Lo descentrada que está la onda, en dB: su media tendría que ser cero. Si no, gasta altavoz y chasquea al parar. */
+export const continua = (sonido) => enDb(Math.abs(sonido.reduce((a, b) => a + b, 0) / sonido.length));
+
 /** Los dos filtros de la norma BS.1770: el oído oye menos los graves, y la cabeza refuerza los agudos. */
 const COMO_EL_OIDO = [
 	[1.53512485958697, -2.69169618940638, 1.19839281085285, -1.69065929318241, 0.73248077421585],
@@ -21,7 +24,10 @@ function comoElOido(sonido) {
 		for (let i = 0; i < actual.length; i++) {
 			const x = actual[i];
 			const y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
-			[x2, x1, y2, y1] = [x1, x, y1, y];
+			x2 = x1;
+			x1 = x;
+			y2 = y1;
+			y1 = y;
 			salida[i] = y;
 		}
 		actual = salida;

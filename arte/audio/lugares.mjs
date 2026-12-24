@@ -1,5 +1,6 @@
 // Lo que suena de fondo en cada sitio (tabla 5.13.2 del plan): un bucle de lluvia sin nada que se reconozca, para que
-// no se note que se repite. Nada de silbatos ni de perros aquí: al tercer bucle ya cansan.
+// no se note que se repite. Nada de silbatos ni de perros aquí: al tercer bucle ya cansan. En el Mercado hay pasos y una
+// báscula, pero tan flojos que hay que buscarlos.
 //
 // La lluvia no es ruido: son miles de golpes pequeños. Lo que la distingue del siseo de una radio es que se oyen
 // sueltas las gotas de cerca, cada una en su sitio y con la nota de lo que moja: chapa, cristal, un charco.
@@ -7,6 +8,7 @@ import {
 	conForma,
 	DISCO,
 	eco,
+	EN_BUCLE,
 	entreFrecuencias,
 	filtrar,
 	golpear,
@@ -16,32 +18,9 @@ import {
 	resonar,
 	RITMO,
 	ruido,
+	Sitio,
 	vacio
 } from './sintesis.mjs';
-
-const EN_BUCLE = { circular: true };
-
-/** Un sitio con izquierda y derecha. */
-class Sitio {
-	constructor(segundos) {
-		this.segundos = segundos;
-		this.lados = [new Lienzo(segundos, EN_BUCLE), new Lienzo(segundos, EN_BUCLE)];
-	}
-
-	/** `lado` va de 0, a la izquierda, a 1, a la derecha. */
-	poner(sonido, cuando, volumen, lado = 0.5) {
-		this.lados[0].poner(sonido, cuando, volumen * Math.cos((lado * Math.PI) / 2));
-		this.lados[1].poner(sonido, cuando, volumen * Math.sin((lado * Math.PI) / 2));
-	}
-
-	sumar(canales, volumen) {
-		canales.forEach((canal, i) => this.lados[i].poner(canal, 0, volumen));
-	}
-
-	get canales() {
-		return this.lados.map((l) => l.datos);
-	}
-}
 
 /** Sube y baja muy despacio, con vueltas enteras en el bucle: arrecia y afloja. */
 function racha(azar, segundos, cuanto) {
@@ -183,6 +162,68 @@ export const LUGARES = {
 			gotas(azar, s, varias(40, () => suelta(azar)), 190, 0.055);
 			s.sumar(cortina(azar, 36, 300, 3400, 0.36), 0.055);
 			s.sumar(cortina(azar, 36, 70, 220, 0.5), 0.09);
+			return s.canales;
+		}
+	},
+	/**
+	 * El Mercado de Pesos y Medidas, de noche y cerrado: el viento en los toldos, que son de lona mojada y gotean, un
+	 * farol, una báscula que alguien dejó sin sujetar y pasos en la otra punta. Ha dejado de llover hace un rato.
+	 */
+	p02: {
+		nombre: 'p02_ambiente',
+		subtitulo: 'viento en los toldos; una báscula que se asienta',
+		opus: '40k',
+		aac: '64k',
+		hacer(azar) {
+			const T = 34;
+			const s = new Sitio(T);
+			// El agua que se ha quedado en los toldos: unas gotas caen al empedrado y otras, a los charcos.
+			gotera(azar, s, varias(6, () => enAgua(azar, azar.cerca(620, 0.08), azar.entre(0.06, 0.09))), 1.9, 0.11, 0.2);
+			gotera(azar, s, varias(6, () => enAgua(azar, azar.cerca(480, 0.08), azar.entre(0.07, 0.1))), 2.6, 0.1, 0.78);
+			gotera(azar, s, varias(5, () => enAgua(azar, azar.cerca(910, 0.08), azar.entre(0.05, 0.07))), 3.7, 0.06, 0.5);
+			// Los pasos de alguien que cruza el fondo, despacio, y se va.
+			const zapato = varias(6, () => golpear(azar, [[128, 1, 0.07], [247, 0.7, 0.05], [610, 0.35, 0.03]], { blando: 1.4, roce: 0.3, tono: 1300 }));
+			for (let i = 0; i < 11; i++) {
+				const lejos = Math.sin((Math.PI * (i + 0.7)) / 11.4);
+				s.poner(zapato[i % 6], 12.3 + i * 0.68 + azar.entre(-0.03, 0.03), 0.1 * lejos, 0.72 - i * 0.045);
+			}
+			// La báscula: el plato va tocando su tope cada vez más flojo y más seguido, hasta que se queda quieto.
+			for (const [cuando, volumen, lado] of [[5.1, 0.075, 0.7], [23.4, 0.06, 0.66], [30.2, 0.035, 0.7]]) {
+				let t = cuando;
+				for (let i = 0; i < 6; i++) {
+					const plato = golpear(azar, modosDe(410, DISCO, 1, 0.42, { baja: 1.1, apaga: 1 }), { blando: 1.1, roce: 0.1, tono: 1500, varia: 0.012 });
+					s.poner(plato, t, volumen * 0.66 ** i, lado);
+					t += 0.46 * 0.8 ** i;
+				}
+			}
+			// Una nave abierta por los lados, con techo alto.
+			conEco(s, { cola: 1.4, brillo: 1900 }, 0.4);
+			gotas(azar, s, varias(40, () => suelta(azar)), 46, 0.085);
+			// La lona: el viento la hincha, con un fondo sordo, y los bordes sueltos aletean cuando arrecia.
+			for (const lado of [0, 1]) {
+				const viento = racha(azar, T, 0.7);
+				const fondo = filtrar(entreFrecuencias(ruido(azar, T), 90, 420, EN_BUCLE), 'graves', 300, EN_BUCLE);
+				s.lados[lado].poner(conForma(fondo, viento), 0, 0.17);
+				const aletazos = varias(9, () => {
+					const dura = azar.entre(0.09, 0.2);
+					const forma = porPuntos([[0, 0], [dura * 0.3, 1], [dura, 0]]);
+					return conForma(entreFrecuencias(ruido(azar, dura), azar.entre(180, 320), azar.entre(800, 1500)), forma);
+				});
+				for (let t = 0; t < T; t += azar.entre(0.08, 0.6)) {
+					const fuerza = azar.uno() ** 2 * Math.max(0, viento(t) - 0.75);
+					s.poner(aletazos[Math.floor(azar.entre(0, 9))], t, 0.45 * fuerza, 0.25 + lado * 0.5);
+				}
+			}
+			// El farol zumba en la, la nota que menos estorba a la música del Mercado, y a ratos le falta corriente.
+			const corriente = racha(azar, T, 0.8);
+			const zumbido = Float64Array.from({ length: s.lados[0].datos.length }, (_, i) => {
+				const giro = (2 * Math.PI * 110 * i) / RITMO;
+				return (Math.sin(giro) + 0.5 * Math.sin(2 * giro) + 0.22 * Math.sin(3 * giro) + 0.12 * Math.sin(5 * giro)) * corriente(i / RITMO);
+			});
+			s.poner(zumbido, 0, 0.0035, 0.3);
+			// Lo que llueve lejos, encima del puerto, y la ciudad.
+			s.sumar(cortina(azar, T, 350, 3000, 0.4), 0.022);
+			s.sumar(cortina(azar, T, 70, 230, 0.5), 0.07);
 			return s.canales;
 		}
 	}

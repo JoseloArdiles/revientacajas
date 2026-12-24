@@ -1,6 +1,19 @@
 {
   "secciones": [
     {
+      "id": "musica",
+      "nombre": "Música",
+      "obras": [
+        {
+          "titulo": "«El golpe del siglo» y sus arreglos para la estación, el Barrio de los Casilleros y el Mercado",
+          "autor": "Revientacajas (proyecto)",
+          "licencia": "CC BY-SA 4.0",
+          "enlace_licencia": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+          "propia": true
+        }
+      ]
+    },
+    {
       "id": "sonido",
       "nombre": "Sonido",
       "obras": [
@@ -19,7 +32,7 @@
           "propia": true
         },
         {
-          "titulo": "Los ambientes del despacho, de la estación y del Barrio de los Casilleros",
+          "titulo": "Los ambientes del despacho, de la estación, del Barrio de los Casilleros y del Mercado",
           "autor": "Revientacajas (proyecto)",
           "licencia": "CC BY-SA 4.0",
           "enlace_licencia": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",

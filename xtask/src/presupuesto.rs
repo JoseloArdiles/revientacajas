@@ -465,11 +465,15 @@ fn arte_y_audio(web: &Web, revision: &mut Revision) -> Result<(), String> {
     }
 
     for archivo in web.que_empiezan("audio/").filter(|a| a.ends_with(".webm")) {
-        let ambito = ultimo(archivo);
-        let ambito = ambito.split('_').next().unwrap_or_default();
-        let clase = match es_parada(ambito) {
-            true => (format!("Audio de {ambito}"), 340 * KB, 1229 * KB),
-            false => ("Efectos de sonido".to_string(), 60 * KB, u64::MAX),
+        let nombre = ultimo(archivo);
+        let ambito = nombre.split('_').next().unwrap_or_default();
+        let clase = if es_parada(ambito) {
+            (format!("Audio de {ambito}"), 340 * KB, 1229 * KB)
+        } else if nombre.starts_with("comun_musica-") {
+            // La de la portada no es de ninguna parada, pero es una pieza tan larga como las demás.
+            ("Música de la portada".to_string(), 340 * KB, u64::MAX)
+        } else {
+            ("Efectos de sonido".to_string(), 60 * KB, u64::MAX)
         };
         grupos
             .entry(clase)
@@ -750,6 +754,24 @@ mod pruebas {
             "{fallos:?}"
         );
         assert_eq!(fallos[3], "a arte/p05/p05_carta_noche_1x le falta su WebP");
+    }
+
+    #[test]
+    fn la_musica_puede_pesar_mas_que_un_efecto() {
+        let web = DeMentira::nueva();
+        web.archivo("audio/comun_musica-portada.0c55e9f1.webm", 339 * 1024);
+        web.archivo("audio/p01_musica.0c55e9f1.webm", 341 * 1024);
+        web.archivo("audio/comun_efectos-caja.0c55e9f1.webm", 61 * 1024);
+        let fallos = web.fallos();
+        assert_eq!(fallos.len(), 2, "{fallos:?}");
+        assert!(
+            fallos[0].starts_with("Audio de p01: el mayor (p01_musica) pesa 341.0 KB"),
+            "{fallos:?}"
+        );
+        assert!(
+            fallos[1].starts_with("Efectos de sonido: el mayor (comun_efectos-caja)"),
+            "{fallos:?}"
+        );
     }
 
     #[test]

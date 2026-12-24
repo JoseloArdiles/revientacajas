@@ -21,7 +21,15 @@ import {
 	porCapas
 } from './musica.ts';
 import { escribir, escribirEfecto, type Linea, proximaQueSeQuita, vigentes } from './subtitulos.ts';
-import type { Formato, IdEfecto, Manifiesto, Paquete, TablaDeSonidos, Trozo } from './tipos.ts';
+import type {
+	Formato,
+	IdEfecto,
+	Lugar,
+	Manifiesto,
+	Paquete,
+	TablaDeSonidos,
+	Trozo
+} from './tipos.ts';
 import { type Azar, Variador } from './variaciones.ts';
 
 export interface OpcionesDelMotor {
@@ -149,8 +157,8 @@ export class MotorDeSonido {
 		this.ajustes = ajustes;
 		this.grafo?.mono(ajustes.mono);
 		this.mezclar();
-		// Pasar de las capas a una sola pista, o al revés, son otros archivos.
-		if (antes.musicaCapas !== ajustes.musicaCapas) this.entrar();
+		// Pasar de las capas a una sola pista, o al revés, son otros archivos. Si el lugar no tiene capas, sigue igual.
+		if (antes.musicaCapas !== ajustes.musicaCapas && this.hayCapas()) this.entrar();
 		else this.aqui?.poner();
 		if (!ajustes.subtitulos) this.poner([]);
 	}
@@ -171,6 +179,7 @@ export class MotorDeSonido {
 		const { contexto } = this;
 		if (!contexto || !this.grafo) return;
 		this.grafo.mezclar(mezclar(this.ajustes, this.escucha), rampa);
+		this.aqui?.pedir();
 		clearTimeout(this.alSuspender);
 		if (enPausa(this.ajustes, this.escucha)) {
 			// Primero se apaga y luego se suspende, para que no chasquee.
@@ -241,17 +250,29 @@ export class MotorDeSonido {
 		this.entrar();
 	}
 
+	private get dondeEstoy(): Lugar | undefined {
+		return this.nombreDelLugar ? this.manifiesto.lugares[this.nombreDelLugar] : undefined;
+	}
+
+	private hayCapas(): boolean {
+		const { armonia, melodia } = this.dondeEstoy?.musica?.capas ?? {};
+		return !!(armonia ?? melodia);
+	}
+
 	private entrar() {
 		this.aqui?.salir();
 		this.aqui = undefined;
-		const lugar = this.nombreDelLugar && this.manifiesto.lugares[this.nombreDelLugar];
+		const lugar = this.dondeEstoy;
 		if (!lugar || !this.grafo || !this.formato) return;
-		const { armonia, melodia } = lugar.musica?.capas ?? {};
-		const capas = porCapas(this.ajustes, !!(armonia ?? melodia), this.memoria);
+		const capas = porCapas(this.ajustes, this.hayCapas(), this.memoria);
 		this.aqui = new LugarSonando(this.grafo, lugar, {
 			formato: this.formato,
 			capas,
 			simple: pocaMemoria(this.memoria),
+			seOye: (bus) => {
+				const volumenes = mezclar(this.ajustes, this.escucha);
+				return volumenes.general * volumenes[bus] > 0;
+			},
 			destinos: () => this.destinos(capas),
 			escribir: (texto) => this.subtitular(texto)
 		});
