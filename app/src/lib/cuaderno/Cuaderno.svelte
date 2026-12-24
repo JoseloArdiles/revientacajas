@@ -6,6 +6,7 @@
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import AlLado from '#lib/expediente/AlLado.svelte';
 	import Separadores from '#lib/expediente/Separadores.svelte';
+	import { consejo } from '#lib/ferro/consejos.svelte.ts';
 	import { distritosDescargados } from '#lib/nucleo/motor.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 	import * as textos from '#lib/textos.ts';
@@ -117,6 +118,7 @@
 				autocomplete="off"
 				spellcheck="false"
 				aria-keyshortcuts="/"
+				{@attach consejo('cuaderno')}
 			/>
 		</label>
 		<p class="solo-lector" role="status">

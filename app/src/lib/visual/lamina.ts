@@ -1,6 +1,7 @@
 // Ayudas puras de la lámina (spike S3). No deciden nada sobre la memoria: eso lo hace el motor en
 // Rust (`crates/memoria`). Aquí solo se traduce lo que llega a texto y a caminos SVG.
-import type { Conector, PasoGuion } from '#lib/nucleo/laminas.ts';
+import type { CintaDeTiempo } from '#lib/codigo/CodigoLeible.svelte';
+import type { Conector, GuionResuelto, PasoGuion } from '#lib/nucleo/laminas.ts';
 
 /** El camino SVG de un conector: una curva de Bézier cúbica con los puntos que calculó Rust. */
 export function rutaConector(c: Conector): string {
@@ -21,6 +22,59 @@ export function anuncioDelPaso(paso: PasoGuion, total: number): string {
 /** Las comillas invertidas de Markdown (`botin`) no se leen bien en voz alta: se quitan. */
 export function quitarComillas(texto: string): string {
 	return texto.replaceAll('`', '');
+}
+
+/**
+ * Cuántos milisegundos se queda un paso cuando la lámina avanza sola: lo que se tarda en leer su narración, y nunca
+ * menos de dos segundos y medio (plan 4.7.4).
+ */
+export function duracionDelPaso(paso: PasoGuion, velocidad: number): number {
+	return Math.max(2500, 50 * paso.narracion.length) / velocidad;
+}
+
+/** Una cinta de tiempo y lo que dice en palabras, para quien no la ve. */
+export type CintaContada = CintaDeTiempo & { variable: string; texto: string };
+
+/**
+ * Las cintas de tiempo del margen (plan 6.9.7): una por cada pase, hasta su último uso, y otra por cada dueño, hasta
+ * que se vacía su casillero. Solo donde hay pases: sin ellos no hay nada que comparar.
+ */
+export function cintasDe({ cintas, duenos, codigo }: GuionResuelto): CintaContada[] {
+	if (cintas.length === 0) return [];
+	const ultima = codigo.trimEnd().split('\n').length;
+	const lineas = (desde: number, hasta: number) =>
+		desde === hasta ? `solo en la línea ${desde}` : `de la línea ${desde} a la ${hasta}`;
+	const conPase = new Set(cintas.map((c) => c.variable));
+	return [
+		// El casillero que guarda un pase ya tiene la cinta de su pase.
+		...duenos
+			.filter((d) => !conPase.has(d.variable))
+			.map((d): CintaContada => {
+				const hasta = d.hasta ?? ultima;
+				const movido = d.movido ? `, y desde la ${d.movido} ya no tiene su llave` : '';
+				return {
+					id: d.casillero,
+					clase: 'dueno',
+					variable: d.variable,
+					desde: d.desde,
+					hasta,
+					movido: d.movido ?? undefined,
+					texto: `dueño, ${lineas(d.desde, hasta)}${movido}`
+				};
+			}),
+		...cintas.map(({ pase, tipo, variable, desde, hasta, sobresale }): CintaContada => {
+			const colgante = sobresale ? `. Desde la ${sobresale}, lo que mira ya no existe` : '';
+			return {
+				id: pase,
+				clase: tipo,
+				variable: variable ?? 'sin nombre',
+				desde,
+				hasta,
+				sobresale,
+				texto: `pase de ${tipo}, ${lineas(desde, hasta)}${colgante}`
+			};
+		})
+	];
 }
 
 /**

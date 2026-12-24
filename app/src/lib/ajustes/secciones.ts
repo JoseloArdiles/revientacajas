@@ -1,10 +1,10 @@
 // Las diez secciones de Ajustes (canon K65), en el orden del índice.
 export const SECCIONES = [
-	{ id: 'aspecto', nombre: 'Aspecto', que: 'Noche o día, esmalte y contraste' },
-	{ id: 'lectura', nombre: 'Lectura', que: 'Tamaño del texto y avisos' },
-	{ id: 'movimiento', nombre: 'Movimiento', que: 'Animaciones y apertura' },
+	{ id: 'aspecto', nombre: 'Aspecto', que: 'Noche o día, esmalte, contraste y fondos' },
+	{ id: 'lectura', nombre: 'Lectura', que: 'Tamaño, espaciado, código y avisos' },
+	{ id: 'movimiento', nombre: 'Movimiento', que: 'Animaciones, apertura y láminas' },
 	{ id: 'sonido', nombre: 'Sonido', que: 'Volúmenes, subtítulos y modo calma' },
-	{ id: 'juego', nombre: 'Juego', que: 'Dificultad, pistas y repaso' },
+	{ id: 'juego', nombre: 'Juego', que: 'Dificultad, pistas, repaso y consejos' },
 	{ id: 'perfil', nombre: 'Tu perfil', que: 'Alias, trato, silueta y pañuelo' },
 	{ id: 'accesibilidad', nombre: 'Accesibilidad', que: 'Lo que más ayuda, reunido, y el teclado' },
 	{ id: 'datos', nombre: 'Tus datos', que: 'Exportar, copias y partidas' },

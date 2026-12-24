@@ -6,6 +6,18 @@
 		texto: string;
 	}
 
+	/** Una cinta de tiempo en el margen: de la línea en que algo empieza a la última en que cuenta. */
+	export interface CintaDeTiempo {
+		id: string;
+		clase: 'dueno' | 'visita' | 'obra';
+		desde: number;
+		hasta: number;
+		/** Desde esta línea va rayada: ha entregado su llave. */
+		movido?: number;
+		/** Desde esta línea va en rojo: lo que mira ya no existe. */
+		sobresale?: number;
+	}
+
 	/** Cómo se rellenan los huecos. Sin esto, son campos en los que se escribe sin más. */
 	export interface ComoSonLosHuecos {
 		/** Cuántas letras caben en cada uno, para que no crezcan nada más empezar. */
@@ -37,7 +49,8 @@
 	import './codigo.css';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import type { NombreIcono } from '#lib/interfaz/iconos.ts';
-	import { prepararCodigo } from './leible.ts';
+	import { ponerNombres, prepararCodigo, type LineaLeible, type Nombre, type TrozoConNombre } from './leible.ts';
+	import { seParten } from './partir.ts';
 
 	interface Props {
 		/** El programa, con `@@id@@` para cada hueco. */
@@ -55,6 +68,9 @@
 		marcas?: Marca[];
 		/** Las líneas se pueden tocar. */
 		seleccion?: { varias: boolean; elegidas: number[]; alElegir: (lineas: number[]) => void };
+		cintas?: readonly CintaDeTiempo[];
+		/** Las variables del código que están en el dibujo de al lado, y los casilleros que se señalan ahora. */
+		enlace?: { nombres: readonly Nombre[]; senalados: readonly string[]; alSenalar: (cuales: string[]) => void };
 	}
 
 	const ICONOS: Record<Marca['clase'], NombreIcono> = {
@@ -73,7 +89,9 @@
 		lineaActual,
 		relacionadas = [],
 		marcas,
-		seleccion
+		seleccion,
+		cintas = [],
+		enlace
 	}: Props = $props();
 
 	const grupo = $props.id();
@@ -110,6 +128,14 @@
 		else alElegir([...elegidas, linea].sort((a, b) => a - b));
 	}
 
+	const trozosDe = (linea: LineaLeible): TrozoConNombre[] =>
+		enlace ? ponerNombres(linea, enlace.nombres) : linea.trozos;
+
+	/** Con cuántos espacios empieza: si la línea se parte, lo de abajo se mete dos más. */
+	function sangria({ trozos: [primero] }: LineaLeible): number {
+		return primero?.tipo === 'texto' ? primero.texto.length - primero.texto.trimStart().length : 0;
+	}
+
 	/** Ancho del hueco en caracteres: crece con lo escrito, con un mínimo de 4. */
 	function ancho(id: string): string {
 		return `${Math.max(4, huecos.anchos?.[id] ?? 0, (valores[id] ?? '').length + 1)}ch`;
@@ -130,7 +156,8 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div
 	bind:this={region}
-	class={['codigo-leible', (marcas || seleccion) && 'con-margen']}
+	class={['codigo-leible', { 'con-margen': marcas || seleccion, 'con-cintas': cintas.length > 0, partida: seParten() }]}
+	style:--cintas={cintas.length || undefined}
 	role="region"
 	aria-label={`${etiqueta}, ${totalLineas} ${totalLineas === 1 ? 'línea' : 'líneas'}`}
 	tabindex={desborda ? 0 : undefined}
@@ -153,7 +180,17 @@
 				]}
 				aria-current={actual ? 'step' : undefined}
 				data-linea={linea.numero}
+				style:--sangria={sangria(linea) || undefined}
 			>
+				{#each cintas as { id, clase, desde, hasta, movido = Infinity, sobresale = Infinity }, i (id)}
+					{@const n = linea.numero}
+					{#if n >= desde && n <= hasta}
+						<span
+							class={['cinta', clase, { empieza: n === desde, acaba: n === hasta, movida: n >= movido, roja: n >= sobresale }]}
+							style:--i={i}
+						></span>
+					{/if}
+				{/each}
 				{#if marca}<span class="marca"><Icono nombre={ICONOS[marca.clase]} tam={20} /></span>{/if}
 				{#if seleccion && linea.trozos.length > 0}
 					<input
@@ -165,7 +202,7 @@
 						aria-label="Línea {linea.numero}"
 					/>
 				{/if}
-				{#each linea.trozos as trozo, i (i)}
+				{#each trozosDe(linea) as trozo, i (i)}
 					{#if trozo.tipo === 'hueco'}
 						{@const bien = huecos.resueltos?.[trozo.id]}
 						<input
@@ -187,6 +224,15 @@
 									>{bien ? ' (bien)' : ' (no es eso)'}</span
 								></span
 							>{/if}
+					{:else if trozo.casilleros && enlace}
+						{@const suyos = trozo.casilleros}
+						<!-- Pasar por encima lo señala en el dibujo. Quien no usa el ratón lo tiene en la descripción y en la tabla. -->
+						<!-- svelte-ignore a11y_no_static_element_interactions -->
+						<span
+							class={[trozo.clase, 'nombre', { senalado: suyos.some((c) => enlace.senalados.includes(c)) }]}
+							onpointerenter={() => enlace.alSenalar(suyos)}
+							onpointerleave={() => enlace.alSenalar([])}>{trozo.texto}</span
+						>
 					{:else}
 						<span class={[trozo.clase, trozo.zona && 'zona']}>{trozo.texto}</span>
 					{/if}
@@ -207,8 +253,9 @@
 		padding: 0.5rem 0;
 		overflow-x: auto;
 		font-family: var(--fuente-codigo);
-		font-size: 1.125rem; /* el rem ya crece con el tamaño del texto (S8) */
+		font-size: calc(1.125rem * var(--escala-codigo, 1)); /* el rem ya crece con el tamaño del texto (S8) */
 		line-height: 1.56;
+		hyphens: none;
 		font-variant-ligatures: none;
 		font-feature-settings:
 			'liga' 0,
@@ -295,7 +342,77 @@
 	}
 	/* Las líneas que se tocan y las que llevan marca: el icono va delante del número. */
 	.con-margen li {
-		padding-left: 1.75rem;
+		--margen: 1.75rem;
+		padding-left: var(--margen);
+	}
+	/* Las cintas de tiempo, en su propio margen: gruesa la del dueño, a trazos la visita y doble la obra. */
+	.con-cintas li {
+		--margen: calc(var(--cintas) * 0.75rem + 0.5rem);
+		padding-left: var(--margen);
+	}
+	.con-cintas li.actual::after {
+		left: calc(var(--margen) - 0.1rem);
+	}
+	.cinta {
+		--color: var(--mem-dueno);
+		position: absolute;
+		left: calc(0.4rem + var(--i) * 0.75rem);
+		top: 0;
+		bottom: 0;
+		width: 6px;
+		background: var(--color);
+	}
+	.cinta.empieza {
+		top: 0.35rem;
+		border-radius: 3px 3px 0 0;
+	}
+	.cinta.acaba {
+		bottom: 0.35rem;
+		border-radius: 0 0 3px 3px;
+	}
+	.cinta.empieza.acaba {
+		border-radius: 3px;
+	}
+	.cinta.visita {
+		--color: var(--mem-compartido);
+		background: repeating-linear-gradient(var(--color) 0 6px, transparent 6px 9px);
+	}
+	.cinta.obra {
+		--color: var(--mem-mutable);
+		background: linear-gradient(90deg, var(--color) 0 2px, transparent 2px 4px, var(--color) 4px);
+	}
+	.cinta.movida {
+		--color: var(--mem-movido);
+		background: repeating-linear-gradient(-45deg, var(--color) 0 2px, transparent 2px 4px);
+	}
+	.cinta.roja {
+		--color: var(--error);
+		background: repeating-linear-gradient(45deg, var(--color) 0 3px, transparent 3px 5px);
+	}
+	.nombre {
+		border-radius: 3px;
+	}
+	.senalado {
+		background: color-mix(in srgb, var(--laton) 35%, transparent);
+		box-shadow: 0 0 0 2px var(--laton);
+	}
+	/*
+	 * Una línea que no cabe y se parte: lo que baja se mete dos espacios más, para que no parezca otra línea. La
+	 * primera sale hacia la izquierda lo mismo que entran las demás. El 4,5 es lo que ocupa el número.
+	 */
+	.partida ol {
+		min-width: 0;
+	}
+	.partida li {
+		--entra: calc(4.5ch + (var(--sangria, 0) + 2) * 1ch);
+		padding-left: calc(var(--margen, 0px) + var(--entra));
+		text-indent: calc(-1 * var(--entra));
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+	.partida li::before,
+	.partida li > * {
+		text-indent: 0;
 	}
 	.marca {
 		position: absolute;

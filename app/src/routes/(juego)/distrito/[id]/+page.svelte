@@ -165,6 +165,9 @@
 		border-bottom: 3px solid var(--laton);
 		border-radius: var(--radio-ficha);
 	}
+	:global(:root[data-fondos='sencillos']) .vista {
+		display: none;
+	}
 	.columnas {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));

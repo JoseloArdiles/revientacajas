@@ -7,6 +7,7 @@
 	import Marco from '#lib/expediente/Marco.svelte';
 	import { esAtajo } from '#lib/cerradura/teclas.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
+	import { consejo } from '#lib/ferro/consejos.svelte.ts';
 	import Llave from '#lib/interfaz/Llave.svelte';
 	import type { VistaLlave } from '#lib/nucleo/motor.ts';
 	import { cuandoVuelve, paradaEnTexto } from '#lib/ronda/rondas.ts';
@@ -75,7 +76,7 @@
 
 <Marco titulo="Llavero" actual="/llavero">
 	<div class="cabeza">
-		<p class="cuenta">
+		<p class="cuenta" {@attach consejo('llavero')}>
 			{#if pulidas === todas.length}
 				<strong>Llavero completo.</strong>
 			{:else}

@@ -27,10 +27,11 @@
 			]
 		},
 		{
-			donde: 'En la lámina, con el foco en la manivela',
+			donde: 'En la lámina',
 			atajos: [
 				[['←', '→'], 'Paso atrás y paso adelante'],
-				[['Espacio'], 'Reproducir o pausar'],
+				[['Espacio'], 'Reproducir o pausar. Sobre un botón, lo pulsa'],
+				[['T'], 'Cambiar entre el dibujo y la tabla'],
 				[['Inicio', 'Fin'], 'Ir al principio o hasta el final']
 			]
 		},

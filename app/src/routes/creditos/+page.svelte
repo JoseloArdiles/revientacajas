@@ -6,6 +6,7 @@
 	import Placa from '#lib/interfaz/Placa.svelte';
 	import { leerIndice, type DistritoDelIndice } from '#lib/nucleo/indice.ts';
 	import * as textos from '#lib/textos.ts';
+	import { VERSION_TEMPRANA } from '#lib/version.ts';
 
 	interface Obra {
 		titulo: string;
@@ -66,25 +67,27 @@
 </header>
 
 <main>
-	<section id="esta-version" aria-labelledby="t-version">
-		<h2 id="t-version">Esta versión</h2>
-		<p>
-			<strong>Versión 0.1, «La primera noche».</strong> Es una versión temprana: tiene el prólogo en la Estación
-			del Norte{#if paradas.length}
-				y {paradas.length === 1 ? 'la parada' : 'las paradas'}
-				{textos.lista(paradas.map((d) => `${d.parada}, ${d.nombre}`))}{/if}. Las demás paradas de la Línea 1 y el
-			Banco Central llegarán en próximas versiones.
-		</p>
-		<p>
-			Tu partida se guarda solo en este equipo y sigue contigo cuando el juego se actualice. Si quieres una copia,
-			usa «Exportar progreso» en <a href="/ajustes/datos">Ajustes, Tus datos</a>.
-		</p>
-		<p>
-			¿Buscas el juego de terminal original?
-			<a href={MODO_CLASICO} rel="external" target="_blank">Jugar al modo clásico (terminal)</a>. Se abre en otra
-			pestaña.
-		</p>
-	</section>
+	{#if VERSION_TEMPRANA}
+		<section id="esta-version" aria-labelledby="t-version">
+			<h2 id="t-version">Esta versión</h2>
+			<p>
+				<strong>Versión {VERSION_TEMPRANA}{VERSION_TEMPRANA === '0.1' ? ', «La primera noche»' : ''}.</strong> Es una versión temprana: tiene el prólogo en la Estación
+				del Norte{#if paradas.length}
+					y {paradas.length === 1 ? 'la parada' : 'las paradas'}
+					{textos.lista(paradas.map((d) => `${d.parada}, ${d.nombre}`))}{/if}. Las demás paradas de la Línea 1 y el
+				Banco Central llegarán en próximas versiones.
+			</p>
+			<p>
+				Tu partida se guarda solo en este equipo y sigue contigo cuando el juego se actualice. Si quieres una copia,
+				usa «Exportar progreso» en <a href="/ajustes/datos">Ajustes, Tus datos</a>.
+			</p>
+			<p>
+				¿Buscas el juego de terminal original?
+				<a href={MODO_CLASICO} rel="external" target="_blank">Jugar al modo clásico (terminal)</a>. Se abre en otra
+				pestaña.
+			</p>
+		</section>
+	{/if}
 
 	<section aria-labelledby="t-quien">
 		<h2 id="t-quien">Quién lo ha hecho</h2>

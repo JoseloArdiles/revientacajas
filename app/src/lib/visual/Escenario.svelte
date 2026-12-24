@@ -22,8 +22,16 @@
 	import Pieza from './piel/herrumbre/Pieza.svelte';
 	import { quitarComillas, rutaConector } from './lamina.ts';
 
-	let { paso, titulo, prefijo = 'lam' }: { paso: PasoGuion; titulo: string; prefijo?: string } =
-		$props();
+	interface Props {
+		paso: PasoGuion;
+		titulo: string;
+		prefijo?: string;
+		/** Los casilleros que se señalan desde el código, y qué hacer al pasar por encima de uno. */
+		senalados?: readonly string[];
+		alSenalar?: (cuales: string[]) => void;
+	}
+
+	let { paso, titulo, prefijo = 'lam', senalados = [], alSenalar }: Props = $props();
 
 	const d = $derived(paso.disposicion);
 	const ICONOS = new Set(['llave', 'pase']);
@@ -103,11 +111,16 @@
 	<Definiciones {prefijo} />
 
 	{#each cajas as n (n.id)}
+		{@const seSenala = alSenalar && n.pieza.clase === 'casillero'}
 		<g
 			class="nodo {n.pieza.clase}"
+			class:se-senala={seSenala}
+			role="presentation"
 			data-id={n.id}
 			style:transform="translate({n.x}px, {n.y}px)"
 			transition:fade={fundido()}
+			onpointerenter={seSenala ? () => alSenalar([n.id]) : undefined}
+			onpointerleave={seSenala ? () => alSenalar([]) : undefined}
 		>
 			{#if descripcionPieza(n)}<title>{descripcionPieza(n)}</title>{/if}
 			{#if n.halo}
@@ -117,6 +130,9 @@
 				<rect class="realce" x="-4" y="-4" width={n.ancho + 8} height={n.alto + 8} rx="7" />
 			{/if}
 			<Pieza nodo={n} {prefijo} />
+			{#if senalados.includes(n.id)}
+				<rect class="senalado" width={n.ancho} height={n.alto} rx="4" />
+			{/if}
 			{#if n.marca === 'alumbrada'}
 				<rect
 					class="linterna"
@@ -214,6 +230,18 @@
 		stroke-width: 4;
 		opacity: 0.65;
 		stroke-linejoin: round;
+	}
+	/* Los casilleros sí, para señalar su nombre en el código; su halo, que puede salirse, no. */
+	.se-senala {
+		pointer-events: auto;
+	}
+	.se-senala .halo {
+		pointer-events: none;
+	}
+	.senalado {
+		fill: color-mix(in srgb, var(--laton) 22%, transparent);
+		stroke: var(--laton);
+		stroke-width: 4;
 	}
 	.realce {
 		fill: none;

@@ -1,6 +1,7 @@
 <script lang="ts">
-	// Una ficha de papel (CMP-13), encima de todo lo demás. Hay tres:
+	// Una ficha de papel (CMP-13), encima de todo lo demás. Hay cuatro:
 	// - `escribano`: la ficha del autómata, con su banda de «conforme» o de «no compila» y el sello del artículo;
+	// - `parte`: la hoja de libreta de la inspectora, con su banda gris azulada;
 	// - `nota`: una nota al margen, a lápiz, con la esquina doblada;
 	// - `chuleta`: un papel que ha ido doblado en cuatro en un bolsillo.
 	// Con `etiqueta`, el lector de pantalla la encuentra como una región.
@@ -8,7 +9,7 @@
 	import Sello from './Sello.svelte';
 
 	interface Props {
-		tipo?: 'escribano' | 'nota' | 'chuleta';
+		tipo?: 'escribano' | 'parte' | 'nota' | 'chuleta';
 		/** Solo la del Escribano: de qué color es la banda. El sello o el texto dicen siempre lo mismo. */
 		conforme?: boolean;
 		/** Lo que pone el sello: «Artículo E0382». */
@@ -65,6 +66,15 @@
 	.escribano.conforme {
 		border-top-color: var(--exito);
 	}
+	/* El margen de una libreta: la raya doble de la izquierda. */
+	.parte {
+		padding-left: 2.25rem;
+		border-top: 6px solid var(--info);
+		background:
+			linear-gradient(var(--info) 0 0) 14px 0 / 1px 100% no-repeat,
+			linear-gradient(var(--info) 0 0) 18px 0 / 1px 100% no-repeat,
+			var(--hoja);
+	}
 	/* La letra a lápiz: la del código, con su eje informal. */
 	.nota {
 		position: relative;
@@ -109,6 +119,9 @@
 	@media (max-width: 599px) {
 		.papel {
 			padding-inline: var(--esp-4);
+		}
+		.papel.parte {
+			padding-left: 2rem;
 		}
 	}
 </style>

@@ -5,23 +5,39 @@
 	// cambiando de paso (el teclado lo atiende `Lamina`). En el primer paso, «Al principio» y «Paso
 	// atrás» no se desactivan del todo (`aria-disabled`): siguen recibiendo el foco y, al pulsarlos,
 	// explican «Ya estás en el primer paso». Los botones no se animan.
+	//
+	// «Reproducir» la gira sola, a la velocidad de los ajustes, y mientras tanto dice «Pausar».
+	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
+	import { VELOCIDADES } from '#lib/estado/catalogo.ts';
+	import Icono from '#lib/interfaz/Icono.svelte';
+	import Regulador from '#lib/interfaz/Regulador.svelte';
+
 	let {
 		paso,
 		total,
+		reproduciendo,
 		ir,
+		alternar,
 		avisar
 	}: {
 		/** El paso actual, desde 1. */
 		paso: number;
 		total: number;
+		/** Está girando sola. */
+		reproduciendo: boolean;
 		/** Ir al paso `n` (desde 1). */
 		ir: (n: number) => void;
+		/** Reproducir o pausar. */
+		alternar: () => void;
 		/** Decir algo en la región de anuncios. */
 		avisar: (texto: string) => void;
 	} = $props();
 
+	const id = $props.id();
 	const primero = $derived(paso <= 1);
 	const ultimo = $derived(paso >= total);
+
+	const velocidad = (veces: number) => `${veces.toLocaleString('es-ES')}×`;
 
 	function pulsar(destino: number, bloqueado: boolean, aviso: string) {
 		if (bloqueado) avisar(aviso);
@@ -62,6 +78,19 @@
 		onclick={() => pulsar(total, ultimo, 'Ya estás en el último paso.')}>Hasta el final</button
 	>
 	<span class="contador">Paso {paso} de {total}</span>
+	<div class="sola">
+		<button type="button" class="boton" onclick={alternar}>
+			<Icono nombre={reproduciendo ? 'pausa' : 'reproducir'} tam={22} />{reproduciendo ? 'Pausar' : 'Reproducir'}
+		</button>
+		<label for="{id}-velocidad">Velocidad</label>
+		<Regulador
+			id="{id}-velocidad"
+			max={VELOCIDADES.length - 1}
+			valor={Math.max(0, VELOCIDADES.findIndex((v) => v === ajustes.valores.velocidadLaminas))}
+			texto={(n) => velocidad(VELOCIDADES[n] ?? 1)}
+			alCambiar={(n) => ajustes.cambiar({ velocidadLaminas: VELOCIDADES[n] ?? 1 })}
+		/>
+	</div>
 </div>
 
 <style>
@@ -84,6 +113,33 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 8px;
+	}
+	/* El sitio de la palabra más larga: al cambiar de «Reproducir» a «Pausar», lo de al lado no se mueve. */
+	.sola .boton {
+		min-width: 9.5rem;
+	}
+	.sola {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 12px;
+		flex-basis: 100%;
+	}
+	@media (max-width: 480px) {
+		.manivela {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+		}
+		.manivela > .boton {
+			justify-content: center;
+			gap: 4px;
+			padding: 0 6px;
+			font-size: 1rem;
+		}
+		.contador,
+		.sola {
+			grid-column: 1 / -1;
+		}
 	}
 	.boton.principal {
 		background: var(--laton);

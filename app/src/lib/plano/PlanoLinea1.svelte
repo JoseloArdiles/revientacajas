@@ -5,6 +5,7 @@
 	//
 	// Las dos son la misma lista de enlaces, colocada de dos maneras con CSS: el lector de pantalla y el teclado
 	// encuentran siempre las 17 paradas una sola vez y en orden.
+	import { consejo } from '#lib/ferro/consejos.svelte.ts';
 	import type { VistaParada, VistaPartida } from '#lib/nucleo/motor.ts';
 	import { rutaDeParada } from '#lib/rutas.ts';
 	import * as textos from '#lib/textos.ts';
@@ -133,7 +134,11 @@
 						style:--x="{((lugar?.x ?? 0) / ANCHO) * 100}%"
 						style:--y="{((lugar?.y ?? 0) / ALTO) * 100}%"
 					>
-						<a href={rutaDeParada(parada.parada)} aria-current={estaAqui ? 'location' : undefined}>
+						<a
+							href={rutaDeParada(parada.parada)}
+							aria-current={estaAqui ? 'location' : undefined}
+							{@attach estaAqui && consejo('linea')}
+						>
 							<span class="disco">
 								<Disco
 									parada={parada.parada}

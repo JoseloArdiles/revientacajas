@@ -3,7 +3,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { Jugador } from './jugador.ts';
-import { abrirCaja, descansar, leerElPlan, quieta, seExplica } from './recorrido.ts';
+import { abrirCaja, descansar, leerElPlan, quieta, seExplica, sinConsejos } from './recorrido.ts';
 
 test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -14,6 +14,7 @@ test.beforeEach(async ({ page }) => {
 
 /** De la portada al principio de la primera escena. */
 async function empezar(page: Page, alias = 'Rosa') {
+	await sinConsejos(page);
 	await page.goto('/');
 	await page.getByRole('link', { name: 'Empezar el golpe' }).click();
 	await page.getByLabel('¿Cómo te llaman').fill(alias);

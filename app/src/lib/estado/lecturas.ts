@@ -1,7 +1,7 @@
 // Lo que se lee también cuenta: da oficio y algunas insignias (canon d.7). Se apunta sin hacer esperar a nadie, y
 // si falla no pasa nada: leer nunca se interrumpe.
 import { avisos } from '#lib/interfaz/avisos.svelte.ts';
-import type { Lectura } from '#lib/nucleo/motor.ts';
+import type { Accion, Evento, Exploracion, Lectura } from '#lib/nucleo/motor.ts';
 import * as textos from '#lib/textos.ts';
 import { juego } from './juego.svelte.ts';
 
@@ -16,17 +16,35 @@ export function enlaceLeido(e: MouseEvent): void {
 }
 
 export function leido(lectura: Lectura): void {
-	if (!juego.abierta) return;
-	void apuntar(lectura).catch(console.error);
+	if (juego.abierta) void apuntar({ tipo: 'RegistrarLectura', lectura }).catch(console.error);
 }
 
-async function apuntar(lectura: Lectura): Promise<void> {
-	const { eventos, vista } = await juego.jugar({ tipo: 'RegistrarLectura', lectura });
+/** Lo que se curiosea sin que haga falta: da insignias, y se avisa igual. */
+export function explorado(exploracion: Exploracion): void {
+	if (juego.abierta) void apuntar({ tipo: 'RegistrarExploracion', exploracion }).catch(console.error);
+}
+
+async function apuntar(accion: Accion): Promise<void> {
+	const { eventos, vista } = await juego.jugar(accion);
 	// Con una caja a medias, las insignias las cuenta su resumen: aquí distraerían.
-	if ((vista.en_juego && !vista.en_juego.abierta) || !juego.conColeccion) return;
+	if (!vista.en_juego || vista.en_juego.abierta) avisarInsignias(eventos);
+}
+
+/** Con más, un telegrama no es sitio para nombrarlas: solo pasa al abrir una partida de antes de que las hubiera. */
+const SE_NOMBRAN = 3;
+
+/** Un telegrama con las insignias que se acaban de ganar fuera de una caja, y su dibujo. */
+export function avisarInsignias(eventos: readonly Evento[]): void {
 	const ganadas = new Set(eventos.flatMap((e) => (e.tipo === 'InsigniaConseguida' ? [e.logro] : [])));
-	if (ganadas.size === 0) return;
+	if (ganadas.size === 0 || !juego.conColeccion) return;
 	const insignias = juego.motor.estuche().filter((i) => ganadas.has(i.id));
-	const nombres = insignias.flatMap((i) => (i.texto ? [i.texto.nombre] : []));
-	if (nombres.length > 0) avisos.poner({ tipo: 'insignia', titulo: textos.insigniasConseguidas(nombres), insignias });
+	const nombres = insignias.flatMap((i) => i.texto?.nombre ?? []);
+	if (nombres.length === 0) return;
+	avisos.poner({
+		tipo: 'insignia',
+		...(nombres.length > SE_NOMBRAN
+			? { titulo: `${nombres.length} insignias conseguidas`, texto: 'Están todas en el estuche.' }
+			: { titulo: textos.insigniasConseguidas(nombres) }),
+		insignias
+	});
 }

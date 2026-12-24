@@ -82,7 +82,7 @@
 		line-height: 1.3;
 	}
 	.frase {
-		max-width: 64ch;
+		max-width: var(--medida);
 		margin: var(--esp-1) 0 0;
 	}
 	.pequeno .papel {

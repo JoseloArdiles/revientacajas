@@ -6,6 +6,8 @@ import type { Bloque } from './documento.ts';
 
 /** Los 7 pasos del tamaño del texto (K53), como fracción: 0,9 es el 90 %. */
 export const PASOS_TEXTO = [0.9, 1, 1.1, 1.25, 1.5, 1.75, 2] as const;
+/** Cuántas veces más deprisa van las láminas que avanzan solas. */
+export const VELOCIDADES = [0.5, 0.75, 1, 1.25, 1.5, 2] as const;
 /** Horas que se pueden elegir con «Según la hora» (d.14). */
 export const HORAS_DIA = ['05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00'];
 export const HORAS_NOCHE = ['16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'];
@@ -39,23 +41,48 @@ const CATALOGO = {
 	esmalte: elige('aspecto.esmalte', ['serie', 'azul-telegrafo', 'gris-acero']),
 	contraste: elige('acceso.contraste', ['sistema', 'si', 'no']),
 	daltonismo: elige('acceso.daltonismo', ['no', 'rojo-verde']),
+	/** `sencillos` quita los decorados. */
+	fondos: elige('aspecto.fondos', ['completos', 'sencillos']),
+	texturas: siONo('aspecto.texturas', true),
 
 	tamano: elige<number>('lectura.tamano', PASOS_TEXTO, 1),
+	/** El del código, respecto al del texto. */
+	tamanoCodigo: elige('lectura.tamano_codigo', ['igual', 'mas', 'menos']),
+	interlineado: elige('lectura.interlineado', ['normal', 'amplio']),
+	/** Cuántos caracteres caben en una línea de un párrafo. */
+	medida: elige<number>('lectura.medida', [64, 80]),
+	/** Cuándo se parten las líneas de código que no caben. */
+	ajusteCodigo: elige('lectura.ajuste_codigo', ['estrechas', 'siempre', 'nunca']),
+	subrayarEnlaces: siONo('lectura.subrayar_enlaces', true),
 	duracionAvisos: elige('lectura.duracion_avisos', ['normal', 'larga', 'hasta-cerrar']),
 
 	/** En pantalla: Como el sistema, Completas, Reducidas y Mínimas (K52). */
 	animaciones: elige('movimiento.animaciones', ['sistema', 'completo', 'reducido', 'ninguno']),
 	/** Cuándo se ve entera la apertura: en las cajas del distrito, nunca, o solo su resultado. */
 	apertura: elige('movimiento.apertura', ['completa', 'corta', 'resultado']),
+	/** Con «No», un marco de latón señala lo que señalaría Ferro. */
+	ferroCamina: siONo('movimiento.ferro', true),
+	laminasSolas: siONo('movimiento.laminas_solas', false),
+	velocidadLaminas: elige<number>('movimiento.velocidad_laminas', VELOCIDADES, 1),
 
 	avisoRepaso: siONo('juego.aviso_repaso', true),
+	/** Preguntar antes de gastar en el mercado del Tuerto (P27-9). */
+	confirmarCompras: siONo('juego.confirmar_compras', true),
 	mensajeRustc: elige('juego.mensaje_rustc', ['plegado', 'desplegado']),
+	/** Lo que señala Ferro la primera vez. */
+	consejosFerro: siONo('juego.consejos_ferro', true),
+	comoEstaHecho: siONo('juego.como_esta_hecho', false),
+	confirmarSalida: siONo('juego.confirmar_salida', false),
+	/** A los cuántos minutos se sugiere una pausa. Con 0, nunca. */
+	pausa: elige<number>('juego.pausa', [45, 60, 90, 0], 60),
 
 	focoVisible: siONo('acceso.foco', false),
 	/** El lado de lo que se pulsa, en píxeles. */
 	zonas: elige<number>('acceso.zonas', [44, 56]),
 	/** Los atajos de una sola tecla (WCAG 2.1.4). */
-	atajos: siONo('acceso.atajos', true)
+	atajos: siONo('acceso.atajos', true),
+	narrarLaminas: siONo('acceso.narrar_laminas', true),
+	laminasTabla: siONo('acceso.laminas_tabla', false)
 };
 
 type Catalogo = typeof CATALOGO;

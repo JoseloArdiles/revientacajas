@@ -46,6 +46,7 @@ export const ICONOS = {
 	moneda: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.4"/><path d="M12 9.6v4.8"/>',
 	gancho: '<circle cx="12" cy="3.7" r="1.5"/><path d="M12 5.2v4.6a4.8 4.8 0 1 1-4.8 4.8"/>',
 	pausa: '<circle cx="12" cy="12" r="8.5"/><path d="M9.8 8.5v7M14.2 8.5v7"/>',
+	reproducir: '<circle cx="12" cy="12" r="8.5"/><path d="M10 8.3v7.4l6-3.7Z"/>',
 	subir: '<path d="M6 14.5 12 8.5l6 6"/>',
 	bajar: '<path d="M6 9.5l6 6 6-6"/>',
 	quitar: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',

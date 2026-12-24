@@ -5,6 +5,7 @@
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import { cargarWasm } from '#lib/nucleo/motor.ts';
 	import { esEscritorio } from '#lib/plataforma.ts';
+	import { VERSION_TEMPRANA } from '#lib/version.ts';
 
 	let nucleo = $state('');
 	void cargarWasm().then((version) => (nucleo = version));
@@ -45,7 +46,7 @@
 <dl>
 	<div>
 		<dt>Versión</dt>
-		<dd>Versión temprana 0.1{nucleo ? `. Núcleo ${nucleo}` : ''}</dd>
+		<dd>{VERSION_TEMPRANA ? `Versión temprana ${VERSION_TEMPRANA}` : 'Revientacajas'}{nucleo ? `. Núcleo ${nucleo}` : ''}</dd>
 	</div>
 	<div>
 		<dt>Compilador de referencia</dt>

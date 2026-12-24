@@ -13,6 +13,7 @@
 	import type { DiagnosticoRustc } from './diagnosticos.ts';
 	import type { ControlEditor } from './editor.ts';
 	import { textoYZonas } from './marcadores.ts';
+	import { seParten } from './partir.ts';
 
 	interface Props {
 		/** El programa, con marcadores `@@id:texto@@` para las zonas editables (o sin ninguno). */
@@ -120,7 +121,7 @@
 		<!-- Mientras llega CodeMirror: el mismo código, como texto, con el mismo marco. -->
 		<pre class="provisional" aria-busy="true" aria-label={`${etiqueta} (cargando)`}>{textoProvisional}</pre>
 	{/if}
-	<div class="montaje" bind:this={padre}></div>
+	<div class={{ partida: seParten() }} bind:this={padre}></div>
 
 	<p class="estado">
 		<span>Línea {linea}, columna {columna}.</span>
@@ -141,7 +142,7 @@
 		margin: 0;
 		padding: 0.5rem 0.75rem 0.5rem 3.5rem;
 		font-family: var(--fuente-codigo);
-		font-size: 1.125rem; /* el rem ya crece con el tamaño del texto (S8) */
+		font-size: calc(1.125rem * var(--escala-codigo, 1)); /* el rem ya crece con el tamaño del texto (S8) */
 		line-height: 1.56;
 		color: var(--texto);
 		background: var(--pizarra);
@@ -149,6 +150,14 @@
 		border-radius: 8px;
 		white-space: pre;
 		overflow-x: auto;
+	}
+	/* Lo mismo que hace `EditorView.lineWrapping`: CodeMirror mira el estilo y se adapta. */
+	.partida :global(.cm-content) {
+		flex-shrink: 1;
+		white-space: break-spaces;
+		word-break: break-word;
+		hyphens: none;
+		overflow-wrap: anywhere;
 	}
 	.estado {
 		display: flex;

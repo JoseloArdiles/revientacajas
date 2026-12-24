@@ -20,6 +20,9 @@
 
 	let { children }: { children: Snippet } = $props();
 
+	/** Una dirección de prueba, no la del juego (plan 6.11.4). */
+	const dePrueba = location.hostname.endsWith('.workers.dev');
+
 	// `iniciar` lee lo guardado y se queda escuchando al sistema, al reloj y a las otras pestañas.
 	// Lo que devuelve lo para si este marco desaparece (no pasa nunca, pero así queda limpio).
 	onMount(() => ajustes.iniciar());
@@ -41,6 +44,11 @@
 
 <svelte:window onkeydown={teclas} />
 
+{#if dePrueba}
+	{#await import('#lib/interfaz/VersionDePrueba.svelte') then { default: VersionDePrueba }}
+		<VersionDePrueba />
+	{/await}
+{/if}
 {@render children()}
 
 <Atajos />

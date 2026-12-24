@@ -11,10 +11,12 @@ import {
 	JUEGO_POR_DEFECTO,
 	PASOS_TEXTO,
 	POR_DEFECTO,
+	VELOCIDADES,
 	type NombreAjuste,
 	type Valores
 } from '#lib/estado/catalogo.ts';
 import { juego } from '#lib/estado/juego.svelte.ts';
+import { consejos } from '#lib/ferro/consejos.svelte.ts';
 import type { AjustesDeJuego } from '#lib/nucleo/motor.ts';
 import { DIFICULTADES } from '#lib/perfil/perfil.ts';
 import type { Seccion } from './secciones.ts';
@@ -127,6 +129,12 @@ const tamano = presentacion('tamano', {
 	}
 });
 
+const interlineado = presentacion('interlineado', {
+	titulo: 'Espaciado del texto',
+	ayuda: 'Más espacio entre líneas, palabras y letras. El código no cambia.',
+	control: teclas(['normal', 'Normal'], ['amplio', 'Amplio'])
+});
+
 const NOMBRE_MOVIMIENTO = { completo: 'Completas', reducido: 'Reducidas', ninguno: 'Mínimas' };
 const QUE_HACE_EL_MOVIMIENTO = {
 	completo: 'El dial gira en saltos, la llave viaja por la lámina y la apertura dura unos 2,6 segundos.',
@@ -193,11 +201,41 @@ const aspecto = [
 		)
 	}),
 	contraste,
-	daltonismo
+	daltonismo,
+	presentacion('fondos', {
+		titulo: 'Fondos ilustrados',
+		ayuda: 'Sencillos quita los decorados de las escenas y de cada parada: hay menos que mirar.',
+		control: teclas(['completos', 'Completos'], ['sencillos', 'Sencillos'])
+	}),
+	presentacion('texturas', {
+		titulo: 'Texturas',
+		ayuda: 'El grano del esmalte, el papel y el latón cepillado. Con contraste alto no se ven nunca.',
+		control: interruptor
+	})
 ];
 
 const lectura = [
 	tamano,
+	presentacion('tamanoCodigo', {
+		titulo: 'Tamaño del código',
+		ayuda: 'Respecto al del texto. Más grande hace que las líneas largas se partan antes.',
+		control: teclas(['menos', 'Un paso menos'], ['igual', 'Como el texto'], ['mas', 'Un paso más'])
+	}),
+	interlineado,
+	presentacion('medida', {
+		titulo: 'Ancho de los párrafos',
+		control: teclas([64, 'Estrecho (64 letras)'], [80, 'Amplio (80 letras)'])
+	}),
+	presentacion('ajusteCodigo', {
+		titulo: 'Partir las líneas largas de código',
+		ayuda: 'Las que no se parten se desplazan de lado.',
+		control: teclas(['estrechas', 'En pantallas estrechas'], ['siempre', 'Siempre'], ['nunca', 'Nunca'])
+	}),
+	presentacion('subrayarEnlaces', {
+		titulo: 'Subrayar los enlaces',
+		ayuda: 'Sin subrayar, solo se distinguen por el color.',
+		control: interruptor
+	}),
 	presentacion('duracionAvisos', {
 		titulo: 'Duración de los avisos',
 		ayuda: 'Los avisos breves salen arriba, a la derecha. Todos quedan también en «Avisos recientes».',
@@ -215,6 +253,21 @@ const movimiento = [
 			['corta', 'Siempre corta'],
 			['resultado', 'Solo el resultado']
 		)
+	}),
+	presentacion('ferroCamina', {
+		titulo: 'Ferro camina',
+		ayuda: 'Con «No», sus consejos los señala un marco de latón.',
+		control: interruptor
+	}),
+	presentacion('laminasSolas', {
+		titulo: 'Láminas',
+		ayuda: 'Paso a paso, decides cuándo avanza. Si avanzan solas, se pueden pausar.',
+		control: teclas([false, 'Paso a paso'], [true, 'Avanzan solas'])
+	}),
+	presentacion('velocidadLaminas', {
+		titulo: 'Velocidad de las láminas',
+		ayuda: 'Cuando avanzan solas. Cada paso dura lo que se tarda en leerlo.',
+		control: { tipo: 'regulador', pasos: VELOCIDADES, texto: (v) => `${v.toLocaleString('es-ES')}×` }
 	})
 ];
 
@@ -249,7 +302,9 @@ const sonidos = [
 	sonido('musicaCapas', {
 		titulo: 'Música que crece con las ruedas',
 		ayuda: 'Con «No», cada lugar tiene una sola pista.',
-		control: interruptor
+		control: interruptor,
+		// Ningún lugar tiene capas todavía: hoy no cambiaría nada.
+		haceFalta: () => false
 	}),
 	sonido('bajarAlLeer', {
 		titulo: 'Bajar la música al leer',
@@ -341,6 +396,43 @@ const cerraduras = [
 	})
 ];
 
+const alJugar = [
+	{
+		...presentacion('consejosFerro', {
+			titulo: 'Consejos de Ferro',
+			ayuda: 'Señala cada cosa la primera vez que sale. Al apagarlos y encenderlos, vuelve a empezar.',
+			control: interruptor
+		}),
+		poner: (consejosFerro: boolean) => {
+			ajustes.cambiar({ consejosFerro });
+			if (consejosFerro) consejos.olvidar();
+		}
+	},
+	presentacion('comoEstaHecho', {
+		titulo: 'Ver cómo está hecho',
+		ayuda: 'Al final de cada resultado, el código de Rust del juego que ha corregido tu respuesta.',
+		control: interruptor
+	}),
+	presentacion('confirmarSalida', {
+		titulo: 'Confirmar al salir de una caja',
+		ayuda: 'No hace falta: la caja se queda como está, para seguir cuando quieras.',
+		control: interruptor
+	}),
+	presentacion('pausa', {
+		titulo: 'Sugerir una pausa',
+		ayuda: 'Una vez cada vez que juegas, en un aviso breve que no corta nada.',
+		control: teclas([45, 'A los 45 minutos'], [60, 'A los 60'], [90, 'A los 90'], [0, 'Nunca'])
+	})
+];
+
+const mercado = [
+	presentacion('confirmarCompras', {
+		titulo: 'Confirmar las compras',
+		ayuda: 'Pregunta antes de cobrar. Lo que compres se puede devolver mientras no salgas del mercado.',
+		control: interruptor
+	})
+];
+
 const repaso = [
 	reglas('limite_repaso', {
 		titulo: 'Llaves por repaso',
@@ -382,6 +474,19 @@ const teclado = [
 	})
 ];
 
+const laminas = [
+	presentacion('narrarLaminas', {
+		titulo: 'Anunciar la narración',
+		ayuda: 'Con lector de pantalla, cada paso se lee solo al llegar a él.',
+		control: interruptor
+	}),
+	presentacion('laminasTabla', {
+		titulo: 'Verlas como tabla',
+		ayuda: 'Una fila por paso, con lo que tiene cada variable. En cada lámina se puede cambiar.',
+		control: interruptor
+	})
+];
+
 /**
  * Las secciones hechas solo de controles, por grupos. Las demás tienen su propio componente. Al juntarlas se pierde
  * de qué tipo es cada una: solo importa dentro de su ficha.
@@ -393,10 +498,13 @@ export const FICHAS = {
 	sonido: [{ fichas: sonidos }],
 	juego: [
 		{ titulo: 'En la cerradura', fichas: cerraduras },
-		{ titulo: 'El repaso', fichas: repaso }
+		{ titulo: 'El repaso', fichas: repaso },
+		{ titulo: 'Mientras juegas', fichas: alJugar },
+		{ titulo: 'El mercado del Tuerto', fichas: mercado }
 	],
 	accesibilidad: [
-		{ titulo: 'Ver y oír', fichas: [contraste, daltonismo, tamano, animaciones, subtitulos] },
+		{ titulo: 'Ver y oír', fichas: [contraste, daltonismo, tamano, interlineado, animaciones, subtitulos] },
+		{ titulo: 'Láminas', fichas: laminas },
 		{ titulo: 'Teclado y puntero', fichas: teclado }
 	]
 } as unknown as { [K in Seccion]?: { titulo?: string; fichas: Ficha[] }[] };

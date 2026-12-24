@@ -11,8 +11,8 @@
 
 /*
  * Las texturas (plan 5.5.4) salen de `arte/svg/texturas/generar.mjs`: el esmalte tiene poro (2 % de luz), el
- * latón está cepillado (5 %) y el papel lleva fibras (4 %). Ninguna va debajo del código, y con contraste alto
- * no hay.
+ * latón está cepillado (5 %) y el papel lleva fibras (4 %). Ninguna va debajo del código, y no las hay con
+ * contraste alto ni si se quitan en Ajustes.
  */
 :root {
 	--grano: url('./texturas/grano.png');
@@ -26,7 +26,7 @@
 	accent-color: var(--laton);
 }
 
-:root[data-contraste='alto'] {
+:root:is([data-contraste='alto'], [data-texturas='no']) {
 	--grano: none;
 	--cepillado: none;
 	--fibras: none;
@@ -87,7 +87,25 @@ h3 {
 
 p,
 li {
-	max-width: 72ch; /* la medida de la interfaz general (plan 5.4.3) */
+	/* La medida de la interfaz general, 72 (plan 5.4.3): algo más que la de lo que se lee seguido, `--medida`. */
+	max-width: calc(var(--medida, 64ch) + 8ch);
+}
+
+/*
+ * «Espaciado del texto: Amplio» (Ajustes, Lectura): más aire entre líneas, palabras y letras. No toca los dibujos
+ * ni el código, que se descolocarían.
+ */
+:root[data-interlineado='amplio'] body {
+	line-height: 1.85;
+	letter-spacing: 0.03em;
+	word-spacing: 0.12em;
+}
+:root[data-interlineado='amplio'] :is(p, dd, li):not(.codigo-leible *) {
+	line-height: 1.85;
+}
+:root[data-interlineado='amplio'] :is(svg, code, pre, .codigo-leible, .cm-editor) {
+	letter-spacing: normal;
+	word-spacing: normal;
 }
 
 a {
@@ -98,6 +116,10 @@ a {
 
 a:hover {
 	text-decoration-thickness: 2px;
+}
+
+:root[data-enlaces='lisos'] a:not(:hover, :focus-visible) {
+	text-decoration-line: none;
 }
 
 button,
@@ -111,6 +133,8 @@ textarea {
 code,
 pre {
 	font-family: var(--fuente-codigo);
+	/* Un guion que no está en el programa sería mentira. */
+	hyphens: none;
 	/* Sin ligaduras: `=>` y `!=` se ven como se teclean (plan 5.4.2). */
 	font-variant-ligatures: none;
 	font-feature-settings:

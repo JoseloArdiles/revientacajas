@@ -11,8 +11,15 @@ export type Como = 'bien' | 'fallando';
  */
 export const descansar = (page: Page) => page.waitForTimeout(700);
 
+/** Ferro señala cada cosa la primera vez: se le dice «Entendido» y se sigue. Cómo lo hace, en `ferro.spec.ts`. */
+export async function sinConsejos(page: Page) {
+	const entendido = page.getByRole('button', { name: 'Entendido' });
+	await page.addLocatorHandler(entendido, () => entendido.click());
+}
+
 /** Importa una partida ya empezada y entra con ella: en el plano o adonde se diga. */
-export async function entrarCon(page: Page, partida: string, ruta = '/plano') {
+export async function entrarCon(page: Page, partida: string, ruta = '/plano', conConsejos = false) {
+	if (!conConsejos) await sinConsejos(page);
 	const archivo = { name: 'partida.json', mimeType: 'application/json', buffer: Buffer.from(partida) };
 	await page.goto('/dev/partidas');
 	const ventana = page.waitForEvent('filechooser');

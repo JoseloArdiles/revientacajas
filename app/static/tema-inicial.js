@@ -12,8 +12,9 @@
  *
  * Qué hace: lee de localStorage («rc.ajustes.v1») el bloque de la partida activa, o el bloque
  * «equipo» si no hay ninguna (3.12.13); resuelve «Como el sistema» y «Según la hora», y pone en
- * <html> los atributos que usa tokens.css: data-tema, data-esmalte, data-movimiento,
- * data-contraste, data-daltonismo, data-foco y las variables --escala-texto y --zona-pulsable. Si
+ * <html> los atributos que usan tokens.css y base.css: data-tema, data-esmalte, data-movimiento,
+ * data-contraste, data-daltonismo, data-foco, data-fondos, data-texturas, data-interlineado
+ * y data-enlaces, y las variables --escala-texto, --escala-codigo, --medida y --zona-pulsable. Si
  * la clave no existe o está dañada, usa los valores por defecto y no falla.
  *
  * La interfaz reutiliza estas mismas funciones (window.rcTema) para aplicar los cambios: así solo
@@ -107,7 +108,13 @@
 			daltonismo: daltonismo,
 			foco: acceso.foco === true ? 'visible' : 'normal',
 			zonas: acceso.zonas === 56 ? 56 : 44,
-			escala: escala
+			escala: escala,
+			escalaCodigo: { mas: 1.15, menos: 0.9 }[lectura.tamano_codigo] || 1,
+			medida: lectura.medida === 80 ? 80 : 64,
+			interlineado: lectura.interlineado === 'amplio' ? 'amplio' : 'normal',
+			enlaces: lectura.subrayar_enlaces === false ? 'lisos' : 'subrayados',
+			fondos: aspecto.fondos === 'sencillos' ? 'sencillos' : 'completos',
+			texturas: aspecto.texturas === false ? 'no' : 'si'
 		};
 	}
 
@@ -121,7 +128,13 @@
 		raiz.dataset.contraste = r.contraste;
 		raiz.dataset.daltonismo = r.daltonismo;
 		raiz.dataset.foco = r.foco;
+		raiz.dataset.fondos = r.fondos;
+		raiz.dataset.texturas = r.texturas;
+		raiz.dataset.interlineado = r.interlineado;
+		raiz.dataset.enlaces = r.enlaces;
 		raiz.style.setProperty('--escala-texto', String(r.escala));
+		raiz.style.setProperty('--escala-codigo', String(r.escalaCodigo));
+		raiz.style.setProperty('--medida', r.medida + 'ch');
 		raiz.style.setProperty('--zona-pulsable', r.zonas + 'px');
 		return r;
 	}

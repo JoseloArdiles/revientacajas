@@ -258,13 +258,22 @@
 		stroke-dasharray: 6 4;
 	}
 	.casillero .cuerpo {
-		fill: var(--esmalte-alto);
 		stroke: var(--mem-dueno);
 		stroke-width: 3;
 	}
+	.casillero:not(.movido) .cuerpo {
+		fill: var(--esmalte-alto);
+	}
+	/* Lo movido va rayado, y sus letras llevan un cerco del color del fondo para que se lean encima. */
 	.casillero.movido .cuerpo {
 		stroke: var(--mem-movido);
 		stroke-width: 1.5;
+	}
+	.movido :is(.nombre, .tipo, .nombre-campo, .entregado) {
+		paint-order: stroke;
+		stroke: var(--pizarra);
+		stroke-width: 6px;
+		stroke-linejoin: round;
 	}
 	.casillero.sin-valor .cuerpo {
 		stroke: var(--borde);
@@ -356,8 +365,10 @@
 	.agujero {
 		fill: var(--mem-compartido);
 	}
-	.campo rect {
+	.campo:not(.movido) rect {
 		fill: var(--pizarra);
+	}
+	.campo rect {
 		stroke: color-mix(in srgb, var(--borde) 60%, transparent);
 	}
 	.campo.movido rect {

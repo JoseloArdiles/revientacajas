@@ -5,15 +5,20 @@
 	import { goto } from '$app/navigation';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import { enlaceLeido } from '#lib/estado/lecturas.ts';
+	import Ferro from '#lib/ferro/Ferro.svelte';
+	import { vigilarDescanso } from '#lib/interfaz/descanso.ts';
 	import Problema from '#lib/interfaz/Problema.svelte';
+	import SinWasm, { hayWasm } from '#lib/interfaz/SinWasm.svelte';
 
 	let { children }: { children: Snippet } = $props();
 
 	let error = $state('');
 
 	onMount(abrir);
+	onMount(vigilarDescanso);
 
 	async function abrir() {
+		if (!hayWasm()) return;
 		error = '';
 		try {
 			if (!(await juego.seguir())) await goto('/', { replace: true });
@@ -27,6 +32,9 @@
 
 {#if juego.abierta}
 	{@render children()}
+	<Ferro />
+{:else if !hayWasm()}
+	<main><SinWasm /></main>
 {:else if error}
 	<main>
 		<Problema titulo="No se ha podido abrir tu partida">

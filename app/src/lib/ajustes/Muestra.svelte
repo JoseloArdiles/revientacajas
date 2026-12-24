@@ -45,7 +45,7 @@
 		padding: var(--esp-2) 0;
 		overflow-x: auto;
 		background: var(--linea-actual);
-		font-size: 1rem;
+		font-size: calc(1rem * var(--escala-codigo, 1));
 		white-space: pre;
 	}
 	.n {

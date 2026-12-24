@@ -260,6 +260,10 @@
 	.halo-fin {
 		stop-color: light-dark(rgb(255 255 255 / 0), rgb(246 198 107 / 0));
 	}
+	/* «Fondos ilustrados: Sencillos» (Ajustes, Aspecto): queda el esmalte liso. */
+	:global(:root[data-fondos='sencillos']) svg {
+		display: none;
+	}
 	:global(:root[data-contraste='alto']) svg {
 		opacity: 0.35;
 	}

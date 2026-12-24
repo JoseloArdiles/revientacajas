@@ -94,3 +94,45 @@ export function prepararCodigo(codigo: string): CodigoPreparado {
 	if (lineas.length > 1 && lineas[lineas.length - 1]!.trozos.length === 0) lineas.pop();
 	return { lineas, huecos };
 }
+
+/** Unas letras del código que son algo de fuera: una variable y sus casilleros en la lámina. */
+export interface Nombre {
+	linea: number;
+	/** Desde 1, en letras. */
+	columna: number;
+	largo: number;
+	casilleros: string[];
+}
+
+/** Un trozo que, si es uno de esos nombres, sabe de qué casilleros es. */
+export type TrozoConNombre = Trozo & { casilleros?: string[] };
+
+/** Corta los trozos de una línea para que cada nombre quede en el suyo. */
+export function ponerNombres({ numero, trozos }: LineaLeible, nombres: readonly Nombre[]): TrozoConNombre[] {
+	const suyos = nombres.filter((n) => n.linea === numero).sort((a, b) => a.columna - b.columna);
+	if (suyos.length === 0) return trozos;
+	const salida: TrozoConNombre[] = [];
+	let columna = 1;
+	for (const trozo of trozos) {
+		if (trozo.tipo === 'hueco') {
+			salida.push(trozo);
+			continue;
+		}
+		const letras = [...trozo.texto];
+		let desde = 0;
+		const cortar = (hasta: number, casilleros?: string[]) => {
+			const texto = letras.slice(desde, hasta).join('');
+			if (texto) salida.push({ ...trozo, texto, casilleros });
+			desde = Math.max(desde, hasta);
+		};
+		for (const nombre of suyos) {
+			const empieza = nombre.columna - columna;
+			if (empieza < desde || empieza + nombre.largo > letras.length) continue;
+			cortar(empieza);
+			cortar(empieza + nombre.largo, nombre.casilleros);
+		}
+		cortar(letras.length);
+		columna += letras.length;
+	}
+	return salida;
+}

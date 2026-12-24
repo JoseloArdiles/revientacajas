@@ -185,7 +185,15 @@ test('«Según la hora» y los demás valores se resuelven como dice el canon', 
 				{ ...sis, quieto: true, contraste: true },
 				600
 			),
-			escala: resolver({ lectura: { tamano: 1.6 } }, sis, 600).escala
+			escala: resolver({ lectura: { tamano: 1.6 } }, sis, 600).escala,
+			cambiado: resolver(
+				{
+					aspecto: { fondos: 'sencillos', texturas: false },
+					lectura: { tamano_codigo: 'mas', medida: 80, interlineado: 'amplio', subrayar_enlaces: false }
+				},
+				sis,
+				600
+			)
 		};
 	});
 	expect(casos.a759).toBe('noche');
@@ -200,8 +208,22 @@ test('«Según la hora» y los demás valores se resuelven como dice el canon', 
 		contraste: 'normal',
 		daltonismo: 'no',
 		escala: 1,
+		escalaCodigo: 1,
 		foco: 'normal',
-		zonas: 44
+		zonas: 44,
+		medida: 64,
+		interlineado: 'normal',
+		enlaces: 'subrayados',
+		fondos: 'completos',
+		texturas: 'si'
+	});
+	expect(casos.cambiado).toMatchObject({
+		escalaCodigo: 1.15,
+		medida: 80,
+		interlineado: 'amplio',
+		enlaces: 'lisos',
+		fondos: 'sencillos',
+		texturas: 'no'
 	});
 	expect(casos.quieto).toMatchObject({ movimiento: 'reducido', contraste: 'alto' });
 	expect(casos.forzado).toMatchObject({ movimiento: 'completo', contraste: 'normal' });
@@ -408,11 +430,18 @@ test('Ajustes, Aspecto: el modo se aplica, se guarda y sigue al sistema', async 
 	await expect(html).toHaveAttribute('data-tema', 'dia');
 	await expect(page.getByText('Ahora mismo te pide día')).toBeVisible();
 
-	// Esmalte y contraste.
-	await page
-		.getByRole('radiogroup', { name: 'Esmalte de la interfaz' })
-		.getByRole('radio', { name: 'Gris acero (día)' })
-		.check();
+	// Los esmaltes de la interfaz se compran: sin tener ninguno no hay qué elegir, y el que ya lo estuviera se queda.
+	const esmaltes = page.getByRole('radiogroup', { name: 'Esmalte de la interfaz' });
+	await expect(esmaltes).toHaveCount(0);
+	await page.evaluate((clave) => {
+		const guardado = JSON.parse(localStorage.getItem(clave)!);
+		guardado.equipo.aspecto.esmalte = 'gris-acero';
+		localStorage.setItem(clave, JSON.stringify(guardado));
+	}, CLAVE);
+	await page.reload();
+	await esmaltes.getByRole('radio', { name: 'De serie' }).check();
+	await expect(html).toHaveAttribute('data-esmalte', 'serie');
+	await esmaltes.getByRole('radio', { name: 'Gris acero (día)' }).check();
 	await expect(html).toHaveAttribute('data-esmalte', 'gris-acero');
 	await expect
 		.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor))
