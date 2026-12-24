@@ -1,4 +1,4 @@
-// Pruebas de la apertura de la caja fuerte (spike S6) en Chromium, Firefox y WebKit.
+// Pruebas de la apertura de las cajas (la de la caja fuerte viene del spike S6) en Chromium, Firefox y WebKit.
 //
 // Los criterios de la tabla 6.13 del plan maestro:
 // 1. La apertura se descodifica antes de 1300 ms: los 24 fotogramas a 2x, descargados y
@@ -114,10 +114,11 @@ for (const modo of ['noche', 'dia'] as const) {
 		// Mientras se reproduce, la prueba no pregunta nada a la página: cada consulta de Playwright
 		// cuesta tiempo de la página y movería la medida.
 		await page.getByRole('button', { name: 'Girar la manivela' }).click();
-		await page.waitForTimeout(1500);
+		// La puerta empieza en el milisegundo 1300 de los 2600 que dura todo (5.7.4).
+		await page.waitForTimeout(2700);
 		await expect(page.locator('.caja')).toHaveAttribute('data-estado', 'abierta', { timeout: 10_000 });
 		const r = await medidaReproduccion(page);
-		await expect(page.getByRole('status')).toHaveText('Caja abierta.');
+		await expect(page.locator('main').getByRole('status')).toHaveText('Caja abierta.');
 		await axeSinViolaciones(page);
 
 		apuntar(
@@ -179,7 +180,7 @@ test('«Mínimas»: el estado abierto sin animación', async ({ page }) => {
 });
 
 test('Escape salta la animación y deja la caja abierta', async ({ page }) => {
-	// El reloj de la página, parado: la animación (800 ms) no puede terminar antes de que llegue
+	// El reloj de la página, parado: la animación (2600 ms) no puede terminar antes de que llegue
 	// la tecla, por lenta que vaya la máquina.
 	await page.clock.install();
 	await abrir(page, 'noche', '?movimiento=completo');
@@ -200,12 +201,41 @@ test('Escape salta la animación y deja la caja abierta', async ({ page }) => {
 test('la versión corta pinta los fotogramas 1 a 5', async ({ page, browserName }, info) => {
 	await abrir(page, 'noche', '?movimiento=completo&version=corta');
 	await page.getByRole('button', { name: 'Girar la manivela' }).click();
-	await page.waitForTimeout(500);
+	await page.waitForTimeout(900);
 	await expect(page.locator('.caja')).toHaveAttribute('data-estado', 'abierta');
 	const r = await medidaReproduccion(page);
 	expect(r.pintados + r.saltados).toBe(5);
 	expect(r.saltados).toBeLessThanOrEqual(umbrales(info, browserName).saltados);
 });
+
+// De la hucha y de la caja del distrito no hay fotogramas: están dibujadas, pero se abren igual.
+for (const [caja, nombre] of [
+	['hucha', 'La hucha'],
+	['distrito', 'La caja del distrito']
+] as const) {
+	test(`${nombre}: se abre, se salta con cualquier tecla y se vuelve a cerrar`, async ({ page }) => {
+		await page.clock.install();
+		await abrir(page, 'dia', `?movimiento=completo&caja=${caja}`);
+		const dibujo = (como: string) =>
+			page.getByRole('img', { name: `${nombre} de Ferrán y Cía., ${como}`, exact: true });
+		await expect(dibujo('cerrada')).toBeVisible();
+		await axeSinViolaciones(page);
+		await page.getByRole('button', { name: 'Girar la manivela' }).click();
+		await expect(page.getByRole('button', { name: 'Saltar la animación' })).toBeFocused();
+		await page.clock.runFor(100);
+		// Una tecla que solo acompaña a otra no la salta.
+		await page.keyboard.press('Shift');
+		await expect(page.locator('.caja')).toHaveAttribute('data-estado', 'abriendo');
+		await page.keyboard.press('Space');
+		await expect(dibujo('abierta')).toBeVisible();
+		await expect(page.locator('main').getByRole('status')).toHaveText('Caja abierta.');
+		// La misma pulsación no llega al botón que aparece en su sitio.
+		await expect(page.getByRole('button', { name: 'Volver a cerrar' })).toBeFocused();
+		await axeSinViolaciones(page);
+		await page.getByRole('button', { name: 'Volver a cerrar' }).click();
+		await expect(dibujo('cerrada')).toBeVisible();
+	});
+}
 
 test('al cambiar de modo, la capa y los fotogramas son los del modo nuevo', async ({ page }) => {
 	await abrir(page, 'noche', '?escala=1x');
@@ -245,7 +275,7 @@ test('con la CPU frenada 4 veces: listos y fluida a 2x y a 1x', async ({ page, b
 		await abrir(page, 'noche', `?escala=${escala}&movimiento=completo`);
 		const p = await medidaPreparar(page);
 		await page.getByRole('button', { name: 'Girar la manivela' }).click();
-		await page.waitForTimeout(2000);
+		await page.waitForTimeout(3500);
 		await expect(page.locator('.caja')).toHaveAttribute('data-estado', 'abierta', { timeout: 15_000 });
 		const r = await medidaReproduccion(page);
 		apuntar(

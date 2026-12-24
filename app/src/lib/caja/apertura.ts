@@ -5,7 +5,12 @@
 // según un reloj: hoy el de la página; con sonido, el del `AudioContext`, para ir con la bisagra.
 // Al terminar se liberan (`ImageBitmap.close()`): 24 fotogramas a 2x ocupan unos 105 MiB.
 //
+// Los fotogramas son solo la puerta de la caja fuerte. Lo demás (el dial, la cerca, los pestillos, la luz, el
+// sello y las monedas) son dibujos, y lo que marca cuándo le toca a cada uno es la **partitura**.
+//
 // La carpeta se llama `caja/` y no `boveda/`: el canon quita «bóveda» también del código (K73).
+
+import type { ClaseCaja } from '#lib/nucleo/motor.ts';
 
 export type Modo = 'noche' | 'dia';
 export type Escala = '1x' | '2x';
@@ -209,3 +214,110 @@ export function reproducir(
 		saltar: () => terminar(true)
 	};
 }
+
+// ----------------------------------------------------------------------------------------------------
+// Qué caja se ve
+// ----------------------------------------------------------------------------------------------------
+
+/**
+ * Las tres que se ven abrirse. De la caja fuerte hay render; la hucha y la caja del distrito se dibujan
+ * (`CajaDibujada.svelte`) hasta que lo haya.
+ */
+export type TipoDeCaja = 'hucha' | 'caja-fuerte' | 'distrito';
+
+/** La que toca a cada clase de caja del juego. En el golpe del día no hay ninguna: se abre una caja fuerte. */
+export function tipoDeCaja(clase: ClaseCaja | undefined): TipoDeCaja {
+	if (clase === 'Taquilla' || clase === 'Hucha') return 'hucha';
+	return clase === 'Distrito' ? 'distrito' : 'caja-fuerte';
+}
+
+export const NOMBRES_DE_CAJA: Record<TipoDeCaja, string> = {
+	hucha: 'La hucha',
+	'caja-fuerte': 'La caja fuerte',
+	distrito: 'La caja del distrito'
+};
+
+// ----------------------------------------------------------------------------------------------------
+// La partitura (plan 5.7.4)
+// ----------------------------------------------------------------------------------------------------
+
+/** La completa es de la caja del distrito y de la cámara del Banco Central; las demás cajas, la corta. */
+export type Version = 'completa' | 'corta';
+
+/**
+ * Lo que pasa al abrirse una caja, en su orden: el dial gira hasta el cero, la cerca cae en las muescas, los
+ * pestillos se retiran uno a uno, la puerta se abre y sale la luz, el Escribano pone su sello y se ve el botín.
+ */
+export const COMPASES = ['dial', 'cerca', 'pestillos', 'puerta', 'sello', 'botin'] as const;
+export type Compas = (typeof COMPASES)[number];
+
+export interface Partitura {
+	/** En qué milisegundo empieza cada cosa. La que falta es que en esta versión no está. */
+	entra: Partial<Record<Compas, number>>;
+	/** Lo que dura en total: lo mismo que su paso en `director/puesta.ts`. */
+	dura: number;
+	/** Los fotogramas de la puerta de la caja fuerte, y a cuántos por segundo se pintan. */
+	fotogramas: number;
+	fps: number;
+}
+
+export const PARTITURAS: Record<Version, Partitura> = {
+	completa: {
+		entra: { dial: 0, cerca: 400, pestillos: 700, puerta: 1300, sello: 1900, botin: 2100 },
+		dura: 2600,
+		fotogramas: 24,
+		fps: 30
+	},
+	// Hasta que tenga su propia secuencia, usa los fotogramas 1 a 5 de la completa, que apenas entreabren la
+	// puerta. Van más despacio que en ella para que ese poco se vea: ocupan los 400 ms que quedan.
+	corta: { entra: { dial: 0, cerca: 250, puerta: 400 }, dura: 800, fotogramas: 5, fps: 12 }
+};
+
+/** Los pestillos de la puerta y lo que tarda en retirarse uno detrás de otro, en milisegundos. */
+export const PESTILLOS_DE_LA_PUERTA = 3;
+export const ENTRE_PESTILLOS = 120;
+
+/**
+ * Sigue una partitura: avisa al entrar cada compás y, al acabar, cumple `terminada` (`true` si se ha saltado).
+ * Al saltarla no avisa de los que faltan: quien la usa lo pone todo como queda al final, sin animarlo.
+ */
+export function seguirPartitura(
+	{ entra, dura }: Partitura,
+	alEntrar: (compas: Compas) => void,
+	reloj: () => number = () => performance.now()
+): { terminada: Promise<boolean>; saltar: () => void } {
+	const porEntrar = COMPASES.flatMap((compas) => {
+		const cuando = entra[compas];
+		return cuando === undefined ? [] : [{ compas, cuando }];
+	});
+	const inicio = reloj();
+	let pedido = 0;
+	let acabada = false;
+	let fin: (saltada: boolean) => void = () => {};
+	const terminada = new Promise<boolean>((r) => (fin = r));
+	const terminar = (saltada: boolean) => {
+		if (acabada) return;
+		acabada = true;
+		cancelAnimationFrame(pedido);
+		fin(saltada);
+	};
+	const paso = () => {
+		const van = reloj() - inicio;
+		// Si el equipo se atasca, en un mismo tic pueden entrar varios: todos avisan, y en su orden.
+		while (!acabada && porEntrar[0] && porEntrar[0].cuando <= van) alEntrar(porEntrar.shift()!.compas);
+		if (acabada) return;
+		if (van >= dura) terminar(false);
+		else pedido = requestAnimationFrame(paso);
+	};
+	paso();
+	return { terminada, saltar: () => terminar(true) };
+}
+
+type Tecla = Pick<KeyboardEvent, 'key' | 'ctrlKey' | 'altKey' | 'metaKey'>;
+
+/** ¿Con esta tecla se salta la animación? Con cualquiera, menos Tab y los atajos del navegador. */
+export const saltaCon = ({ key, ctrlKey, altKey, metaKey }: Tecla): boolean =>
+	!ctrlKey &&
+	!altKey &&
+	!metaKey &&
+	!['Shift', 'Control', 'Alt', 'AltGraph', 'Meta', 'CapsLock', 'Tab'].includes(key);

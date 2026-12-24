@@ -26,10 +26,30 @@ export function caminoCorto(desde: number, hasta: number): number {
 /** Los dientes del trinquete que se recorren: uno por cada marca de la esfera, que tiene 100. */
 export const dientes = (giro: number): number => Math.max(1, Math.round(Math.abs(giro) / 3.6));
 
+/** Al arrastrar el mando, la posición en la que encaja: la que cae más cerca, por cualquiera de los lados. */
+export function masCercana(lugares: readonly number[], angulo: number): number {
+	const lejos = lugares.map((lugar) => Math.abs(caminoCorto(angulo, lugar) - angulo));
+	return lejos.indexOf(Math.min(...lejos));
+}
+
+/** El ángulo que hace con el centro un punto que está `x` a su derecha y `y` por debajo. */
+export const anguloDe = (x: number, y: number): number => (Math.atan2(x, -y) * 180) / Math.PI;
+
+/**
+ * Cuánta luz le da a cada cara de la aguja, de -1 (en sombra) a 1 (de lleno). La lámpara no gira con el dial:
+ * está siempre arriba a la izquierda. Por eso, al girar, la cara que brilla cambia.
+ */
+export function luzDeLaAguja(giro: number): { izquierda: number; derecha: number } {
+	const LAMPARA = -45;
+	const deLado = (cara: number) => redondo(Math.cos(((giro + cara - LAMPARA) * Math.PI) / 180));
+	return { izquierda: deLado(-90), derecha: deLado(90) };
+}
+
 /** Un punto a `radio` del centro. */
 export function polar(radio: number, grados: number): [x: number, y: number] {
 	const a = ((grados - 90) * Math.PI) / 180;
 	return [redondo(radio * Math.cos(a)), redondo(radio * Math.sin(a))];
 }
 
-const redondo = (n: number) => Math.round(n * 100) / 100;
+// El «+ 0» quita el signo a un cero negativo.
+const redondo = (n: number) => Math.round(n * 100) / 100 + 0;

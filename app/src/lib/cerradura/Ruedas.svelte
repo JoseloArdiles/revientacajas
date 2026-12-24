@@ -3,14 +3,11 @@
 	// arriba, justo debajo de la cerca de latón. Cuando lo están todas, la cerca cae y la caja se abre.
 	//
 	// Lo que dice el dibujo está escrito debajo, así que para el lector de pantalla el dibujo no cuenta.
+	import Mecanismo from '#lib/caja/Mecanismo.svelte';
 	import type { VistaRueda } from '#lib/nucleo/motor.ts';
 	import * as textos from '#lib/textos.ts';
 
 	let { ruedas }: { ruedas: VistaRueda[] } = $props();
-
-	const PASO = 54;
-	/** Cada rueda sin alinear mira a un sitio distinto. */
-	const GIROS = [135, 220, 300, 60, 180];
 
 	const alineadas = $derived(ruedas.filter((r) => r.estado === 'Alineada').length);
 	const enEspera = $derived(
@@ -18,36 +15,44 @@
 			r.estado === 'EnEspera' ? [textos.ruedaEnEspera(i + 1, r.vuelve_tras)] : []
 		)
 	);
-	const ancho = $derived(ruedas.length * PASO + 6);
-	const todas = $derived(alineadas === ruedas.length);
 </script>
 
-<div class="ruedas" data-testid="ruedas">
-	<svg viewBox="0 0 {ancho} 84" style:max-width={`${ancho / 16}rem`} aria-hidden="true">
+<div class="ruedas" data-testid="ruedas" style:--cuantas={ruedas.length}>
+	<Mecanismo ruedas={ruedas.map((r) => r.estado)} cae={alineadas === ruedas.length} />
+	<div class={['rotulos', ruedas.length > 6 && 'muchas']} aria-hidden="true">
 		{#each ruedas as rueda, i (i)}
-			<g
-				class="rueda {rueda.estado}"
-				transform="translate({30 + i * PASO} 46)"
-				style:--giro="{rueda.estado === 'Alineada' ? 0 : (GIROS[i % GIROS.length] ?? 0)}deg"
-			>
-				<circle class="disco" r="22" />
-				<circle class="eje" r="5" />
-				<rect class="muesca" x="-5" y="-24" width="10" height="10" rx="1.5" />
-				{#if rueda.estado === 'EnEspera'}<path class="reloj" d="M0-13V0l8 5" />{/if}
-				<text y="37">{rueda.estado === 'EnJuego' ? 'ahora' : i + 1}</text>
-			</g>
+			<span class={rueda.estado}>{rueda.estado === 'EnJuego' ? 'ahora' : i + 1}</span>
 		{/each}
-		<rect class={{ cerca: true, todas }} x="3" y="4" width={ancho - 6} height="9" rx="3" />
-	</svg>
+	</div>
 	<p>{textos.ruedasAlineadas(alineadas, ruedas.length)}</p>
 	{#each enEspera as frase (frase)}<p class="espera">{frase}</p>{/each}
 </div>
 
 <style>
-	svg {
-		display: block;
-		width: 100%;
-		height: auto;
+	/* Fuera del SVG, para que se lean igual de bien cuando el dibujo encoge. */
+	.rotulos {
+		display: grid;
+		grid-template-columns: repeat(var(--cuantas), minmax(0, 1fr));
+		max-width: calc(var(--cuantas) * 3.375rem + 0.75rem);
+		margin-top: 2px;
+		padding-inline: 0.375rem;
+		color: var(--texto-tenue);
+		font-size: 0.875rem;
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+		line-height: 1.4;
+	}
+	.rotulos span {
+		display: flex;
+		justify-content: center;
+		white-space: nowrap;
+	}
+	.muchas {
+		font-size: 0.75rem;
+	}
+	.rotulos .EnJuego {
+		color: var(--texto);
+		font-weight: 700;
 	}
 	p {
 		margin: var(--esp-1) 0 0;
@@ -55,60 +60,5 @@
 	}
 	.espera {
 		color: var(--texto-tenue);
-	}
-	.disco {
-		fill: var(--esmalte-alto);
-		stroke: var(--borde);
-		stroke-width: 2;
-	}
-	.eje {
-		fill: var(--borde);
-	}
-	.muesca {
-		fill: var(--pizarra);
-		stroke: var(--borde);
-		stroke-width: 1.5;
-		transform: rotate(var(--giro));
-		transition: transform 240ms var(--curva-mecanica);
-	}
-	.reloj {
-		fill: none;
-		stroke: var(--texto-tenue);
-		stroke-width: 2.5;
-	}
-	text {
-		fill: var(--texto-tenue);
-		font: 500 14px var(--fuente-texto);
-		text-anchor: middle;
-	}
-	/* La de ahora lleva un anillo a trazos, para que se vea sin distinguir el color. */
-	.EnJuego .disco {
-		stroke: var(--texto);
-		stroke-width: 3;
-		stroke-dasharray: 5 3;
-	}
-	.EnJuego text {
-		fill: var(--texto);
-		font-weight: 700;
-	}
-	.Alineada .disco {
-		stroke: var(--laton);
-		stroke-width: 3;
-	}
-	.Alineada .eje,
-	.Alineada .muesca {
-		fill: var(--laton);
-		stroke: var(--laton);
-	}
-	.cerca {
-		fill: var(--laton);
-		stroke: var(--esmalte);
-		transition: transform var(--dur-base) var(--curva-entrada);
-	}
-	.todas {
-		transform: translateY(4px);
-	}
-	:global(:root[data-movimiento='reducido']) :is(.muesca, .cerca) {
-		transition: none;
 	}
 </style>

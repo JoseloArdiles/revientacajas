@@ -1,9 +1,11 @@
 <script lang="ts">
-	// Banco de pruebas de la apertura (spike S6). Solo existe en desarrollo (ver `+page.ts`).
+	// Banco de pruebas de la apertura: las tres cajas que se ven abrirse y sus dos versiones. Solo existe en
+	// desarrollo (ver `+page.ts`).
 	//
 	// Sirve para que el usuario apruebe el aspecto en su pantalla, de noche y de día
 	// (docs/plan/spikes/s6-revision.md), y para las pruebas de Playwright
 	// (app/test/e2e/apertura.spec.ts). Parámetros de la dirección (todos opcionales):
+	// - `?caja=hucha`, `caja-fuerte` o `distrito`;
 	// - `?movimiento=completo`, `reducido` o `ninguno` (por defecto, el del ajuste, que sigue al sistema);
 	// - `?version=corta` (fotogramas 1 a 5) o `completa`;
 	// - `?escala=1x` o `2x` (por defecto, la regla de 5.7.4); `?formato=avif` o `webp`.
@@ -11,13 +13,21 @@
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import ConmutadorTema from '#lib/tema/ConmutadorTema.svelte';
 	import Apertura, { type MedidaPreparar } from '#lib/caja/Apertura.svelte';
-	import { cargarManifiesto, type Manifiesto, type Reproduccion } from '#lib/caja/apertura.ts';
+	import {
+		cargarManifiesto,
+		NOMBRES_DE_CAJA,
+		type Manifiesto,
+		type Reproduccion,
+		type TipoDeCaja
+	} from '#lib/caja/apertura.ts';
 
 	type Movimiento = 'sistema' | 'completo' | 'reducido' | 'ninguno';
 	const parametro = (nombre: string) => page.url.searchParams.get(nombre) ?? '';
 	const uno = <T extends string>(v: string, permitidos: readonly T[], defecto: T): T =>
 		(permitidos as readonly string[]).includes(v) ? (v as T) : defecto;
 
+	const CAJAS = Object.keys(NOMBRES_DE_CAJA) as TipoDeCaja[];
+	let caja = $state<TipoDeCaja>(uno(parametro('caja'), CAJAS, 'caja-fuerte'));
 	let movimiento = $state<Movimiento>(
 		uno(parametro('movimiento'), ['sistema', 'completo', 'reducido', 'ninguno'], 'sistema')
 	);
@@ -45,12 +55,13 @@
 </script>
 
 <svelte:head>
-	<title>Apertura de la caja fuerte (S6). Revientacajas</title>
+	<title>La apertura de las cajas. Revientacajas</title>
 </svelte:head>
 
 <header class="cabecera">
-	<h1>Apertura de la caja fuerte</h1>
+	<h1>La apertura de las cajas</h1>
 	<div class="herramientas">
+		<a href="/dev/mecanismos">Los mecanismos</a>
 		<a href="/dev/tema">Muestrario del tema</a>
 		<ConmutadorTema />
 	</div>
@@ -58,6 +69,12 @@
 
 <main id="contenido">
 	<form class="mandos" onsubmit={(e) => e.preventDefault()}>
+		<label>
+			Caja
+			<select bind:value={caja}>
+				{#each CAJAS as cual (cual)}<option value={cual}>{NOMBRES_DE_CAJA[cual]}</option>{/each}
+			</select>
+		</label>
 		<label>
 			Movimiento
 			<select bind:value={movimiento}>
@@ -101,6 +118,14 @@
 			{modo}
 			movimiento={movimientoUsado}
 			version={version as 'completa' | 'corta'}
+			tipo={caja}
+			ruedas={caja === 'hucha' ? 3 : caja === 'distrito' ? 7 : 5}
+			conceptos={['Entregar la llave', 'La fotocopia', 'Se mira y no se toca']}
+			botin={{
+				monedas: 480,
+				pestillo: caja === 'distrito' ? { parada: 5, dorado: false } : undefined,
+				insignias: caja === 'distrito' ? ['Manos de seda'] : []
+			}}
 			escala={escala as 'auto' | '1x' | '2x'}
 			formato={formato as 'auto' | 'avif' | 'webp'}
 			{compararDial}
@@ -113,7 +138,9 @@
 
 		<section class="medidas" aria-labelledby="t-medidas">
 			<h2 id="t-medidas">Medidas en este navegador</h2>
-			{#if preparada}
+			{#if caja !== 'caja-fuerte'}
+				<p>Esta caja está dibujada: no tiene fotogramas que preparar.</p>
+			{:else if preparada}
 				<dl>
 					<dt>Fotogramas listos</dt>
 					<dd id="medida-listos" data-valor={preparada.msListos}>

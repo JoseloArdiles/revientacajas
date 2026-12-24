@@ -1,7 +1,16 @@
 // Las cuentas de la cerradura, las escenas y las rutas, sin navegador. Jugarlas de verdad está en
 // `e2e/prologo.spec.ts`.
 import { expect, test } from '@playwright/test';
-import { angulos, caminoCorto, DE_CIFRAS, dientes, polar } from '../../src/lib/cerradura/dial.ts';
+import {
+	anguloDe,
+	angulos,
+	caminoCorto,
+	DE_CIFRAS,
+	dientes,
+	luzDeLaAguja,
+	masCercana,
+	polar
+} from '../../src/lib/cerradura/dial.ts';
 import {
 	alEmpezar,
 	conHuecos,
@@ -63,6 +72,26 @@ test.describe('el dial', () => {
 		expect(DE_CIFRAS[5]).toBe(180);
 		expect(polar(10, 0)).toEqual([0, -10]);
 		expect(polar(10, 90)).toEqual([10, 0]);
+	});
+
+	test('al arrastrar el mando, encaja en la posición más cercana', () => {
+		expect(anguloDe(0, -10)).toBeCloseTo(0);
+		expect(anguloDe(10, 0)).toBeCloseTo(90);
+		expect(anguloDe(-10, 0)).toBeCloseTo(-90);
+		expect(masCercana(angulos(4), 30)).toBe(2);
+		// Por debajo, cuenta el lado por el que se llega antes.
+		expect(masCercana(angulos(4), 200)).toBe(0);
+		expect(masCercana(DE_CIFRAS, -10)).toBe(0);
+		expect(masCercana(DE_CIFRAS, -30)).toBe(9);
+	});
+
+	test('la aguja gira y la lámpara no: siempre brilla la cara que mira arriba a la izquierda', () => {
+		const arriba = luzDeLaAguja(0);
+		expect(arriba.izquierda).toBeGreaterThan(0);
+		expect(arriba.derecha).toBeLessThan(0);
+		const abajo = luzDeLaAguja(180);
+		expect(abajo.izquierda).toBeLessThan(0);
+		expect(abajo.derecha).toBeGreaterThan(0);
 	});
 });
 

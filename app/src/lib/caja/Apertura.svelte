@@ -11,39 +11,77 @@
 		msDescarga: number;
 		msListos: number;
 	}
+
+	/** Lo que se gana al abrirla. Solo sale en la versión completa. */
+	export interface Botin {
+		monedas: number;
+		/** El pestillo del Banco Central que se retira al terminar un distrito. */
+		pestillo?: { parada: number; dorado: boolean };
+		/** Los nombres de las insignias nuevas. */
+		insignias?: string[];
+	}
 </script>
 
 <script lang="ts">
-	// La caja fuerte con su apertura (spike S6): capas de 3.15 de la sección de arte.
+	// Una caja y su apertura (P13, plan 4.7.5 y 5.7.4). Las capas, de abajo arriba:
 	//
-	//   z0  la capa frontal sin dial (AVIF con WebP de respaldo), del modo que se ve
+	//   z0  la caja cerrada: la capa frontal sin dial (AVIF, con WebP de respaldo), del modo que se ve
 	//   z1  el dial en SVG, en el anclaje que calcula Blender (nítido y girable)
+	//   z2  los pestillos que asoman por la junta de la puerta
 	//   z3  el <canvas> de la apertura, oculto hasta que se pinta el fotograma 01
-	//   z4  la luz que sale de dentro: degradado radial en modo «screen»
+	//   z4  la luz que sale de dentro: un degradado radial en modo «screen»
+	//   z5  el sello del Escribano
 	//
-	// Al montarse (al entrar en la caja) prepara los fotogramas del modo que se ve. «Girar la
-	// manivela» los pinta según el reloj; un clic, Espacio, Intro, Escape o cualquier tecla saltan
-	// al final (K59). Con movimiento «Reducidas», fundido de 200 ms al estado abierto; con
-	// «Mínimas», el estado abierto sin más (5.7.5). El lienzo y el dial son decorativos
-	// (`aria-hidden`): lo que pasa se anuncia una sola vez en texto.
+	// De la hucha y de la caja del distrito no hay render: en su lugar va `CajaDibujada`, que trae la puerta con
+	// su dial. Debajo de la caja está la cartela: las ruedas con su cerca, lo que abrió cada pestillo y el botín.
+	//
+	// Al montarse (al entrar en la caja) prepara los fotogramas del modo que se ve. «Girar la manivela» sigue la
+	// partitura de `apertura.ts`; un clic, Espacio, Intro, Escape o cualquier tecla saltan al final (K59). Con
+	// movimiento «Reducidas», fundido de 200 ms al estado abierto; con «Mínimas», el estado abierto sin más
+	// (5.7.5). Todo lo que se mueve es decorativo (`aria-hidden`): lo que pasa se anuncia una sola vez en texto.
 	import { onDestroy, tick, untrack } from 'svelte';
+	import { cubicOut } from 'svelte/easing';
+	import { Tween } from 'svelte/motion';
+	import Icono from '#lib/interfaz/Icono.svelte';
+	import Sello from '#lib/interfaz/Sello.svelte';
+	import * as textos from '#lib/textos.ts';
 	import {
 		cargarManifiesto,
+		COMPASES,
 		elegirEscala,
+		ENTRE_PESTILLOS,
 		liberar,
+		NOMBRES_DE_CAJA,
+		PARTITURAS,
+		PESTILLOS_DE_LA_PUERTA,
 		pintar,
 		preparar,
 		reproducir,
+		saltaCon,
+		seguirPartitura,
+		type Compas,
 		type Manifiesto,
-		type Reproduccion
+		type Reproduccion,
+		type TipoDeCaja,
+		type Version
 	} from './apertura.ts';
+	import CajaDibujada, { MEDIDAS } from './CajaDibujada.svelte';
 	import dialSvg from './dial.svg?raw';
+	import './materiales.css';
+	import Mecanismo from './Mecanismo.svelte';
+	import Pestillo, { GRABADOS } from './Pestillo.svelte';
 
 	interface Props {
 		modo: Modo;
 		movimiento: 'completo' | 'reducido' | 'ninguno';
-		/** «corta»: los fotogramas 1 a 5 (cajas normales); «completa»: los 24. */
-		version?: 'completa' | 'corta';
+		/** «completa», la de la caja del distrito; «corta», la de las demás. */
+		version?: Version;
+		tipo?: TipoDeCaja;
+		/** Cuántas ruedas tiene la caja: se ven alineadas a través del cristal. */
+		ruedas?: number;
+		/** Lo que ha abierto cada pestillo de la puerta. Caben tres. */
+		conceptos?: string[];
+		botin?: Botin;
 		escala?: Escala | 'auto';
 		formato?: Formato | 'auto';
 		/** Enseña el fotograma 01 (con el dial 3D) en lugar de la capa y el dial SVG, para compararlos. */
@@ -62,6 +100,10 @@
 		modo,
 		movimiento,
 		version = 'completa',
+		tipo = 'caja-fuerte',
+		ruedas = 5,
+		conceptos = [],
+		botin,
 		escala = 'auto',
 		formato = 'auto',
 		compararDial = false,
@@ -73,10 +115,15 @@
 
 	const FRONTAL = 'comun_caja-fuerte-frontal';
 	const APERTURA = 'comun_caja-fuerte-apertura';
-	const FOTOGRAMAS_CORTA = 5;
+	/** Los grados que se abre la puerta dibujada: 105, como en el render; en la corta queda entreabierta. */
+	const GRADOS: Record<Version, number> = { completa: 105, corta: 38 };
 
-	type Estado = 'cargando' | 'lista' | 'abriendo' | 'abierta' | 'error';
-	let estado = $state<Estado>('cargando');
+	let carga = $state<'cargando' | 'lista' | 'error'>('cargando');
+	let marcha = $state<'quieta' | 'abriendo' | 'abierta'>('quieta');
+	/** Hasta dónde se ha llegado de la partitura: el puesto en `COMPASES` del último que ha entrado. */
+	let vaPor = $state(-1);
+	/** Se ha puesto como queda al final, sin animarlo. */
+	let deGolpe = $state(false);
 	let error = $state('');
 	let anuncio = $state('');
 	let manifiesto = $state<Manifiesto | null>(null);
@@ -89,14 +136,25 @@
 	let lienzoVisible = $state(false);
 	/** Fundido de «Reducidas»: el lienzo entra con opacidad. */
 	let fundiendo = $state(false);
-	let luzEncendida = $state(false);
 	let saltarAhora: (() => void) | null = null;
+
+	const mandada = $derived(abriendo !== undefined);
+	/** Si no se han podido traer los fotogramas, en el juego se abre la dibujada: nadie se queda sin apertura. */
+	const vista = $derived<TipoDeCaja>(mandada && carga === 'error' ? 'distrito' : tipo);
+	const conRender = $derived(vista === 'caja-fuerte');
+	const estado = $derived(marcha !== 'quieta' ? marcha : conRender ? carga : 'lista');
+	const partitura = $derived(PARTITURAS[version]);
+	/** ¿Ha entrado ya este compás? En la versión corta no están todos. */
+	const ha = (compas: Compas) =>
+		partitura.entra[compas] !== undefined && vaPor >= COMPASES.indexOf(compas);
 
 	const escalaUsada = $derived<Escala>(escala === 'auto' ? elegirEscala() : escala);
 	const frontal = $derived(manifiesto?.recursos[FRONTAL]);
 	const apertura = $derived(manifiesto?.recursos[APERTURA]);
-	const hasta = $derived(version === 'corta' ? FOTOGRAMAS_CORTA : (apertura?.fotogramas ?? 24));
-	const tam = $derived(apertura?.[escalaUsada === '2x' ? 'tam_2x' : 'tam_1x'] ?? [480, 600]);
+	const tam = $derived.by<readonly [number, number]>(() => {
+		if (vista !== 'caja-fuerte') return [MEDIDAS[vista].ancho, MEDIDAS[vista].alto];
+		return apertura?.[escalaUsada === '2x' ? 'tam_2x' : 'tam_1x'] ?? [480, 600];
+	});
 
 	// Dónde va el dial: el anclaje está en píxeles de la imagen a 2x. El radio del anillo fijo del
 	// SVG mide 95 unidades de las 200 de ancho, así que el SVG entero mide r × 200 / 95.
@@ -112,20 +170,37 @@
 		};
 	});
 
+	/** La junta entre la puerta y el marco, por donde asoman los pestillos. En tantos por ciento de la caja. */
+	const junta = $derived.by(() => {
+		// En el render, medido sobre los fotogramas: a la altura de los tres agujeros del canto.
+		if (vista === 'caja-fuerte') return { x: 85, ancho: 4, alto: 4.2, alturas: [25.6, 45, 64] };
+		const { ancho, alto, hueco, puerta } = MEDIDAS[vista];
+		const [x, y, w, h] = hueco;
+		return {
+			x: ((x + puerta - 1) / ancho) * 100,
+			ancho: ((w - puerta + 6) / ancho) * 100,
+			alto: (24 / alto) * 100,
+			alturas: [0.16, 0.5, 0.84].map((parte) => ((y + h * parte) / alto) * 100)
+		};
+	});
+
+	const monedas = new Tween(0, { easing: cubicOut });
+
 	function archivo(recurso: string, m: Modo, e: Escala, f: Formato) {
 		const a = manifiesto?.recursos[recurso]?.modos[m][e][f].archivos[0];
 		return a ? `${base}/${a}` : '';
 	}
 
-	// 1. El manifiesto (otra vez solo si cambia la carpeta).
+	// 1. El manifiesto (otra vez solo si cambia la carpeta). Las cajas dibujadas no necesitan nada.
 	const control = new AbortController();
 	$effect(() => {
+		if (tipo !== 'caja-fuerte') return;
 		cargarManifiesto(base, control.signal).then(
 			(m) => (manifiesto = m),
 			(e) => {
 				if (!control.signal.aborted) {
 					error = String(e);
-					estado = 'error';
+					carga = 'error';
 				}
 			}
 		);
@@ -141,26 +216,36 @@
 	// 2. Preparar los fotogramas al entrar y cada vez que cambia el modo, la escala, el formato o
 	//    la versión. Lo de antes se libera.
 	let vez = 0;
-	async function prepararTodo() {
-		const recurso = apertura;
-		if (!recurso) return;
-		const mia = ++vez;
+	function cerrada() {
 		saltarAhora?.();
 		saltarAhora = null;
 		quitarEscuchas();
 		liberar(mapas);
-		estado = 'cargando';
+		marcha = 'quieta';
+		vaPor = -1;
+		deGolpe = false;
 		lienzoVisible = false;
-		luzEncendida = false;
+		fundiendo = false;
 		anuncio = '';
+	}
+	async function prepararTodo() {
+		const mia = ++vez;
+		cerrada();
+		if (tipo !== 'caja-fuerte') return;
+		carga = 'cargando';
+		const recurso = apertura;
+		if (!recurso) return;
 		try {
-			const p = await preparar(base, recurso, modo, escalaUsada, formato, hasta, control.signal);
+			const cuantos = partitura.fotogramas;
+			const p = await preparar(base, recurso, modo, escalaUsada, formato, cuantos, control.signal);
 			if (mia !== vez) return liberar(p.mapas);
 			mapas = p.mapas;
 			// Calentar el lienzo: el primer dibujo crea el contexto y sube la imagen a la tarjeta
 			// gráfica. Sin esto, Chromium se quedaba más de un segundo parado en el primer fotograma.
 			if (lienzo && mapas[0]) pintar(lienzo, mapas[0]);
-			estado = 'lista';
+			carga = 'lista';
+			// Han llegado tarde, con la puerta ya abriéndose: se ve al menos cómo queda.
+			if (ha('puerta')) abiertaSinMas(true);
 			alPreparar?.({
 				modo,
 				escala: escalaUsada,
@@ -174,31 +259,24 @@
 		} catch (e) {
 			if (mia !== vez || control.signal.aborted) return;
 			error = String(e);
-			estado = 'error';
+			carga = 'error';
 		}
 	}
 	$effect(() => {
-		void [apertura, modo, escalaUsada, formato, hasta];
-		prepararTodo();
+		void [apertura, modo, escalaUsada, formato, version, tipo];
+		untrack(() => void prepararTodo());
 	});
 
 	// Comparar el dial: el fotograma 01 encima, o la capa y el SVG.
 	$effect(() => {
-		if (estado !== 'lista') return;
-		if (compararDial) mostrarFotograma(0);
-		else lienzoVisible = false;
+		if (estado !== 'lista' || !conRender) return;
+		if (compararDial && lienzo && mapas[0]) pintar(lienzo, mapas[0]);
+		lienzoVisible = compararDial;
 	});
 
-	const mandada = $derived(abriendo !== undefined);
 	$effect(() => {
-		if (abriendo && estado === 'lista') untrack(girar);
+		if (abriendo) untrack(() => void girar());
 	});
-
-	function mostrarFotograma(i: number) {
-		if (!lienzo || !mapas[i]) return;
-		pintar(lienzo, mapas[i]);
-		lienzoVisible = true;
-	}
 
 	/** En reposo, la capa frontal del otro modo, para que el cambio de modo no espere (5.9). */
 	function precargarOtroModo() {
@@ -212,54 +290,70 @@
 	}
 
 	// 3. «Girar la manivela».
+
+	/** Pinta la puerta como queda al final, si es de las de fotogramas. */
+	function abiertaSinMas(conFundido: boolean) {
+		const ultimo = mapas.at(-1);
+		if (!conRender || !lienzo || !ultimo) return;
+		pintar(lienzo, ultimo);
+		fundiendo = conFundido;
+		lienzoVisible = true;
+	}
+
+	/** Lo que se apunta cuando la secuencia no ha llegado a empezar: solo se ve el último fotograma. */
+	const sinSecuencia = (saltada: boolean): Reproduccion => ({
+		pintados: conRender ? [partitura.fotogramas - 1] : [],
+		saltados: 0,
+		peorHuecoMs: 0,
+		huecosMs: [],
+		duracionMs: 0,
+		esperadoMs: 0,
+		saltada
+	});
+
 	async function girar() {
-		if (estado !== 'lista' || !lienzo || !apertura) return;
-		const fps = apertura.fps ?? 30;
-		const ultimo = Math.min(hasta, mapas.length) - 1;
+		// Mandada por otra pantalla no espera a los fotogramas: el dial, la cerca y los pestillos no los necesitan.
+		if (marcha !== 'quieta' || (!mandada && estado !== 'lista')) return;
 		if (movimiento !== 'completo') {
 			// Reducidas: fundido de 200 ms al estado abierto y la luz cálida al instante.
 			// Mínimas: el estado abierto sin más.
-			pintar(lienzo, mapas[ultimo]!);
 			fundiendo = movimiento === 'reducido';
-			lienzoVisible = true;
-			luzEncendida = true;
-			terminar({
-				pintados: [ultimo],
-				saltados: 0,
-				peorHuecoMs: 0,
-				huecosMs: [],
-				duracionMs: 0,
-				esperadoMs: 0,
-				saltada: false
-			});
+			abiertaSinMas(fundiendo);
+			terminar(sinSecuencia(false));
 			return;
 		}
-		estado = 'abriendo';
-		fundiendo = false;
-		lienzoVisible = true;
-		const r = reproducir(lienzo, mapas, fps, {
-			hasta,
-			alPintar: (i) => {
-				// La luz empieza a salir cuando la puerta se despega del marco.
-				if (i >= 2) luzEncendida = true;
-			}
-		});
-		saltarAhora = r.saltar;
+		marcha = 'abriendo';
 		const mia = vez;
+		let puerta: ReturnType<typeof reproducir> | undefined;
+		const sigue = seguirPartitura(partitura, (compas) => {
+			vaPor = COMPASES.indexOf(compas);
+			if (compas === 'puerta' && conRender && lienzo && mapas.length > 0) {
+				// El fotograma 01 trae el dial 3D en la misma posición que el SVG: se cambian sin que se note.
+				lienzoVisible = true;
+				puerta = reproducir(lienzo, mapas, partitura.fps);
+			}
+			if (compas === 'botin') void monedas.set(botin?.monedas ?? 0, { duration: 420 });
+		});
+		saltarAhora = sigue.saltar;
 		await tick();
 		botonSaltar?.focus(); // P13: el foco pasa a «Saltar la animación»
 		// Escuchar el salto después de este clic, para que no salte nada más empezar. Se escucha
 		// `click` y no `pointerdown`: si no, el botón que aparece debajo del puntero al terminar
 		// («Volver a cerrar») recibiría el clic de después.
 		setTimeout(() => {
-			if (estado === 'abriendo' && mia === vez && !mandada) {
+			if (marcha === 'abriendo' && mia === vez && !mandada) {
 				addEventListener('keydown', alSaltar, true);
 				addEventListener('click', alSaltar, true);
 			}
 		});
-		const resultado = await r.terminada;
+		const saltada = await sigue.terminada;
 		// Si mientras tanto se ha vuelto a preparar (cambio de modo), lo de antes ya está liberado.
-		if (mia === vez) terminar(resultado);
+		if (mia !== vez) return;
+		if (saltada) puerta?.saltar();
+		const resultado = await puerta?.terminada;
+		if (mia !== vez) return;
+		if (!resultado) abiertaSinMas(false);
+		terminar(resultado ? { ...resultado, saltada } : sinSecuencia(saltada), saltada);
 	}
 
 	function quitarEscuchas() {
@@ -268,16 +362,18 @@
 	}
 
 	function alSaltar(e: Event) {
-		if (e instanceof KeyboardEvent && ['Shift', 'Control', 'Alt', 'Meta', 'Tab'].includes(e.key)) return;
+		if (e instanceof KeyboardEvent && !saltaCon(e)) return;
 		e.preventDefault();
 		saltarAhora?.();
 	}
 
-	async function terminar(r: Reproduccion) {
+	async function terminar(r: Reproduccion, sinAnimar = true) {
 		quitarEscuchas();
 		saltarAhora = null;
-		luzEncendida = true;
-		estado = 'abierta';
+		deGolpe = sinAnimar;
+		vaPor = COMPASES.length;
+		if (sinAnimar) void monedas.set(botin?.monedas ?? 0, { duration: 0 });
+		marcha = 'abierta';
 		anuncio = 'Caja abierta.';
 		alReproducir?.(r);
 		// La memoria se libera al terminar: el lienzo se queda con el último fotograma.
@@ -289,59 +385,142 @@
 	}
 
 	async function cerrar() {
+		void monedas.set(0, { duration: 0 });
 		await prepararTodo();
 		await tick();
 		botonGirar?.focus();
 	}
 </script>
 
-<div class="apertura modo-{modo}">
+{#snippet elDial()}
+	<div class={['dibujo-del-dial', { gira: ha('dial') && !deGolpe }]}>
+		<!-- El SVG sale de arte/scripts/generar_svg.py: archivo propio, sin datos del jugador. -->
+		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+		{@html dialSvg}
+	</div>
+{/snippet}
+
+<div
+	class={['apertura', `modo-${modo}`, version, { 'de-golpe': deGolpe, crece: marcha !== 'quieta' }]}
+	style:--dura-el-dial="{partitura.entra.cerca}ms"
+>
+	{#if version === 'completa'}
+		<!-- Toda la interfaz se calienta un poco con la luz que sale. -->
+		<div class="resplandor" class:encendida={ha('puerta')} aria-hidden="true"></div>
+	{/if}
 	<div
 		class="caja"
 		role="img"
-		aria-label={estado === 'abierta' ? 'La caja fuerte de Ferrán y Cía., abierta' : 'La caja fuerte de Ferrán y Cía., cerrada'}
+		aria-label="{NOMBRES_DE_CAJA[vista]} de Ferrán y Cía., {estado === 'abierta' ? 'abierta' : 'cerrada'}"
 		data-estado={estado}
-		style:aspect-ratio="{tam[0]} / {tam[1]}"
-		class:abierta={estado === 'abierta' || estado === 'abriendo'}
+		style:--proporcion={tam[0] / tam[1]}
+		style:--rendija="{vista === 'hucha' ? '68% 53%' : '76% 45%'}"
 	>
-		{#if frontal}
-			<picture>
-				<source
-					type="image/avif"
-					srcset="{archivo(FRONTAL, modo, '1x', 'avif')} 1x, {archivo(FRONTAL, modo, '2x', 'avif')} 2x"
-				/>
-				<img
-					class="capa"
-					src={archivo(FRONTAL, modo, '1x', 'webp')}
-					srcset="{archivo(FRONTAL, modo, '1x', 'webp')} 1x, {archivo(FRONTAL, modo, '2x', 'webp')} 2x"
-					width={frontal.tam_1x[0]}
-					height={frontal.tam_1x[1]}
-					alt=""
-				/>
-			</picture>
-		{/if}
-		{#if dial}
-			<div
-				class="dial-capa"
+		{#if vista !== 'caja-fuerte'}
+			<CajaDibujada
+				tipo={vista}
+				grados={ha('puerta') ? GRADOS[version] : 0}
+				tarda={deGolpe ? 0 : version === 'corta' ? 400 : 800}
+				girada={ha('cerca')}
+				fundida={fundiendo && ha('puerta')}
+				dial={elDial}
+			/>
+		{:else}
+			{#if frontal}
+				<picture>
+					<source
+						type="image/avif"
+						srcset="{archivo(FRONTAL, modo, '1x', 'avif')} 1x, {archivo(FRONTAL, modo, '2x', 'avif')} 2x"
+					/>
+					<img
+						class="capa"
+						src={archivo(FRONTAL, modo, '1x', 'webp')}
+						srcset="{archivo(FRONTAL, modo, '1x', 'webp')} 1x, {archivo(FRONTAL, modo, '2x', 'webp')} 2x"
+						width={frontal.tam_1x[0]}
+						height={frontal.tam_1x[1]}
+						alt=""
+					/>
+				</picture>
+			{/if}
+			{#if dial}
+				<div
+					class="dial-capa"
+					aria-hidden="true"
+					style:left="{dial.izquierda}%"
+					style:top="{dial.arriba}%"
+					style:width="{dial.ancho}%"
+				>
+					{@render elDial()}
+				</div>
+			{/if}
+			<canvas
+				bind:this={lienzo}
+				class="lienzo"
+				class:visible={lienzoVisible}
+				class:fundido={fundiendo}
+				width={tam[0]}
+				height={tam[1]}
 				aria-hidden="true"
-				style:left="{dial.izquierda}%"
-				style:top="{dial.arriba}%"
-				style:width="{dial.ancho}%"
-			>
-				<!-- El SVG sale de arte/scripts/generar_svg.py: archivo propio, sin datos del jugador. -->
-				{@html dialSvg}
+			></canvas>
+		{/if}
+
+		{#if !lienzoVisible}
+			<div class="junta" class:retirados={ha('pestillos') || (version === 'corta' && ha('cerca'))} aria-hidden="true">
+				{#each junta.alturas as altura, i (i)}
+					<span
+						class="cerradero"
+						class:sin-luz={ha('puerta')}
+						style:left="{junta.x}%"
+						style:top="{altura}%"
+						style:width="{junta.ancho}%"
+						style:height="{junta.alto}%"
+						style:--espera="{version === 'corta' ? 0 : i * ENTRE_PESTILLOS}ms"
+					>
+						<i class="lengua"></i>
+					</span>
+				{/each}
 			</div>
 		{/if}
-		<canvas
-			bind:this={lienzo}
-			class="lienzo"
-			class:visible={lienzoVisible}
-			class:fundido={fundiendo}
-			width={tam[0]}
-			height={tam[1]}
-			aria-hidden="true"
-		></canvas>
-		<div class="luz" class:encendida={luzEncendida} aria-hidden="true"></div>
+		<div class="luz" class:encendida={ha('puerta')} aria-hidden="true"></div>
+		{#if ha('sello')}<div class="ficha" aria-hidden="true"><Sello texto="Conforme" /></div>{/if}
+	</div>
+
+	<div class="cartela" aria-hidden="true">
+		<div class="mecanismo" class:fuera={ha('botin') && botin}>
+			<div class="cristal-de-ruedas">
+				<Mecanismo ruedas={Array(ruedas).fill('Alineada')} cae={ha('cerca')} />
+			</div>
+			{#if version === 'completa' && conceptos.length > 0}
+				<ul>
+					{#each conceptos.slice(0, PESTILLOS_DE_LA_PUERTA) as concepto, i (i)}
+						<li class:retirado={ha('pestillos')} style:--espera="{i * ENTRE_PESTILLOS}ms">
+							<span>{textos.sinMarcas(concepto)}</span>
+						</li>
+					{/each}
+				</ul>
+			{/if}
+		</div>
+		{#if version === 'completa' && botin}
+			<!-- Está desde el principio, sin verse: así la caja no se mueve cuando sale. -->
+			<div class="botin" class:sale={ha('botin')}>
+				<p class="cifra">
+					<Icono nombre="moneda" tam={36} />+{textos.numero(Math.round(monedas.current))}
+					<small>{botin.monedas === 1 ? 'moneda' : 'monedas'}</small>
+				</p>
+				{#if botin.pestillo}
+					{@const { parada, dorado } = botin.pestillo}
+					<p class="del-banco">
+						<span class="uno">
+							<Pestillo estado={dorado ? 'dorado' : 'retirado'} grabado={GRABADOS[parada - 1]} recien={ha('botin') && !deGolpe} />
+						</span>
+						{textos.pestilloRetirado(parada)}
+					</p>
+				{/if}
+				{#each botin.insignias ?? [] as insignia (insignia)}
+					<p class="insignia"><Icono nombre="insignia" tam={28} />{insignia}</p>
+				{/each}
+			</div>
+		{/if}
 	</div>
 
 	{#if !mandada}
@@ -376,7 +555,9 @@
 	}
 	.caja {
 		position: relative;
-		width: min(480px, 100%);
+		/* Quien la usa puede limitar el alto, para que quepa entera con lo que lleve debajo. */
+		width: min(var(--ancho-de-la-caja, 480px), 100%, var(--alto-de-la-caja, 100vh) * var(--proporcion));
+		aspect-ratio: var(--proporcion);
 		isolation: isolate;
 	}
 	.capa {
@@ -384,12 +565,14 @@
 		width: 100%;
 		height: auto;
 	}
+
+	/* --- El dial ---------------------------------------------------------------------------------------- */
 	.dial-capa {
 		position: absolute;
 		z-index: 1;
 		aspect-ratio: 1;
 	}
-	.dial-capa :global(svg) {
+	.dibujo-del-dial :global(svg) {
 		display: block;
 		width: 100%;
 		height: 100%;
@@ -397,47 +580,111 @@
 	}
 	/* El dial lleva colores de material (no cambian con el modo) y un tinte de luz por modo para
 	   casar con el latón del render: de noche, bajo el sodio, el latón tira a ámbar (5.9). */
-	.dial-capa :global(.dial) {
-		--dial-laton: #e2bc5e;
+	.dibujo-del-dial :global(.dial) {
+		--dial-laton: var(--placa);
 		--dial-esfera: var(--marfil-esfera);
 		--dial-tinta: var(--tinta-esfera);
-		--dial-granate: #7a1f2b;
+		--dial-granate: var(--granate);
 		--dial-luz: #fff6d6;
-		--dial-laton-sombra: #8a6a1e;
-		--dial-sombra: rgb(19 40 31 / 0.28);
+		--dial-laton-sombra: var(--metal-sombra);
+		--dial-sombra: rgb(0 0 0 / 0.28);
 	}
-	.modo-noche .dial-capa :global(.dial) {
+	.modo-noche .dibujo-del-dial :global(.dial) {
 		--dial-laton: #d9a24a;
 		--dial-esfera: #efe0bf;
 		--dial-luz: #ffe1a0;
 		--dial-laton-sombra: #6e4a12;
 		--dial-sombra: rgb(4 16 13 / 0.55);
 	}
-	.dial-capa :global(.dial-esfera) {
+	.dibujo-del-dial :global(.dial-esfera) {
 		fill: var(--dial-esfera);
 	}
-	.dial-capa :global(.dial-tinta) {
+	.dibujo-del-dial :global(.dial-tinta) {
 		fill: var(--dial-tinta);
 	}
-	.dial-capa :global(.dial-trazo) {
+	.dibujo-del-dial :global(.dial-trazo) {
 		stroke: var(--dial-tinta);
 	}
-	.dial-capa :global(.dial-granate) {
+	.dibujo-del-dial :global(.dial-granate) {
 		fill: var(--dial-granate);
 	}
-	.dial-capa :global(.dial-sombra) {
+	.dibujo-del-dial :global(.dial-sombra) {
 		fill: var(--dial-sombra);
 		fill-opacity: 1;
 	}
-	.dial-capa :global(.dial-luz) {
+	.dibujo-del-dial :global(.dial-luz) {
 		stop-color: var(--dial-luz);
 	}
-	.dial-capa :global(.dial-laton) {
+	.dibujo-del-dial :global(.dial-laton) {
 		stop-color: var(--dial-laton);
 	}
-	.dial-capa :global(.dial-laton-sombra) {
+	.dibujo-del-dial :global(.dial-laton-sombra) {
 		stop-color: var(--dial-laton-sombra);
 	}
+	/* Una vuelta hasta el cero en tres saltos de trinquete, uno por cada «clic». El pomo está dentro de lo que
+	   gira, así que se le da la vuelta contraria: su brillo no se mueve, porque la lámpara tampoco. */
+	.dibujo-del-dial :global(:is(.dial-giro, #dial-pomo-grupo)) {
+		transform-origin: 100px 100px;
+	}
+	.gira :global(:is(.dial-giro, #dial-pomo-grupo)) {
+		--sentido: 1;
+		animation: al-cero var(--dura-el-dial) var(--curva-mecanica) both;
+	}
+	.gira :global(#dial-pomo-grupo) {
+		--sentido: -1;
+	}
+	@keyframes al-cero {
+		from {
+			transform: rotate(calc(var(--sentido) * -360deg));
+		}
+		37.5% {
+			transform: rotate(calc(var(--sentido) * -240deg));
+		}
+		75% {
+			transform: rotate(calc(var(--sentido) * -120deg));
+		}
+		to {
+			transform: rotate(0deg);
+		}
+	}
+
+	/* --- Los pestillos de la puerta ------------------------------------------------------------------------ */
+	.junta {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+	}
+	.cerradero {
+		position: absolute;
+		overflow: hidden;
+		border-radius: 0 3px 3px 0;
+		translate: 0 -50%;
+		background: linear-gradient(90deg, var(--metal-luz), var(--luz-sodio) 45%, transparent);
+		transition: opacity var(--dur-rapida) linear;
+	}
+	/* Con la puerta abriéndose, la luz ya sale por toda la junta. */
+	.sin-luz {
+		opacity: 0;
+	}
+	.lengua {
+		position: absolute;
+		inset: 0;
+		border-radius: 0 3px 3px 0;
+		background: linear-gradient(
+			180deg,
+			var(--hierro-luz),
+			var(--hierro-claro) 28%,
+			var(--hierro) 60%,
+			var(--hierro-sombra)
+		);
+		box-shadow: inset -2px 0 1px rgb(0 0 0 / 0.35);
+		transition: transform var(--dur-rapida) var(--curva-mecanica) var(--espera);
+	}
+	.retirados .lengua {
+		transform: translateX(-102%);
+	}
+
+	/* --- La puerta y la luz ----------------------------------------------------------------------------------- */
 	.lienzo {
 		position: absolute;
 		inset: 0;
@@ -459,16 +706,19 @@
 		}
 	}
 	/* La luz de dentro: un único fundido hacia más cálido, sin vuelta atrás (nada parpadea). */
-	.luz {
-		position: absolute;
-		inset: -12%;
-		z-index: 4;
+	.luz,
+	.resplandor {
 		pointer-events: none;
-		mix-blend-mode: screen;
 		opacity: 0;
 		/* Capa propia desde el principio: si no, el navegador la pinta por primera vez justo cuando
 		   empieza a encenderse, en mitad de la apertura, y se pierde un fotograma (medido en Chromium). */
 		will-change: opacity;
+	}
+	.luz {
+		position: absolute;
+		inset: -12%;
+		z-index: 4;
+		mix-blend-mode: screen;
 		background: radial-gradient(
 			ellipse 46% 40% at 55% 42%,
 			color-mix(in srgb, var(--luz-sodio) 38%, transparent),
@@ -479,13 +729,199 @@
 		/* De día, la luz de una ventana: más neutra. */
 		background: radial-gradient(ellipse 46% 40% at 55% 42%, rgb(255 248 228 / 0.3), transparent 70%);
 	}
-	.luz.encendida {
+	/* En la corta, la luz solo asoma por la rendija que queda a la derecha de la puerta. */
+	.corta .luz {
+		background: radial-gradient(
+			ellipse 26% 42% at var(--rendija),
+			color-mix(in srgb, var(--luz-sodio) 72%, transparent),
+			color-mix(in srgb, var(--luz-sodio) 34%, transparent) 28%,
+			color-mix(in srgb, var(--luz-sodio) 9%, transparent) 56%,
+			transparent 82%
+		);
+	}
+	/* De día no llega más allá de la caja: sobre el fondo claro, la luz se vería como una mancha. */
+	.corta.modo-dia .luz {
+		background: radial-gradient(
+			ellipse 15% 34% at var(--rendija),
+			color-mix(in srgb, var(--luz-sodio) 60%, transparent),
+			transparent
+		);
+	}
+	.resplandor {
+		position: fixed;
+		inset: 0;
+		background: radial-gradient(
+			ellipse 62% 58% at 50% 42%,
+			color-mix(in srgb, var(--luz-sodio) 30%, transparent),
+			color-mix(in srgb, var(--luz-sodio) 9%, transparent) 60%,
+			transparent
+		);
+	}
+	.modo-dia .resplandor {
+		background: radial-gradient(
+			ellipse 62% 58% at 50% 42%,
+			color-mix(in srgb, var(--luz-sodio) 17%, transparent),
+			transparent
+		);
+	}
+	:is(.luz, .resplandor).encendida {
 		opacity: 1;
 		transition: opacity 600ms var(--curva-salida);
 	}
-	:global(:root[data-movimiento='reducido']) .luz.encendida,
-	:global(:root[data-movimiento='ninguno']) .luz.encendida {
-		transition: none;
+	.corta .luz.encendida {
+		transition-duration: 400ms;
+	}
+
+	/* --- El sello del Escribano ------------------------------------------------------------------------------- */
+	/* Sobre una ficha clara también de noche: le da de lleno la luz que sale de la caja. */
+	.ficha {
+		position: absolute;
+		right: 0;
+		bottom: 3%;
+		z-index: 5;
+		padding: 0.6rem 0.9rem 0.7rem;
+		border-radius: var(--radio-ficha);
+		background: var(--papel);
+		box-shadow: 0 10px 14px 2px rgb(0 0 0 / 0.45);
+		color-scheme: light;
+		transform-origin: 100% 100%;
+		animation: estampar 160ms var(--curva-entrada) both;
+	}
+	@media (min-width: 40rem) {
+		.ficha {
+			bottom: 7%;
+			scale: 1.25;
+		}
+	}
+	@keyframes estampar {
+		from {
+			transform: scale(1.5);
+			opacity: 0;
+		}
+	}
+
+	/* --- La cartela de debajo ------------------------------------------------------------------------------------ */
+	/* Lo de antes y lo de después van en el mismo sitio, para que la caja no se mueva. */
+	.cartela {
+		display: grid;
+		width: 100%;
+		max-width: 40rem;
+		justify-items: center;
+		align-items: center;
+	}
+	.cartela > * {
+		grid-area: 1 / 1;
+	}
+	.mecanismo {
+		display: grid;
+		gap: var(--esp-3);
+		justify-items: center;
+		width: 100%;
+		transition: opacity var(--dur-base) linear;
+	}
+	.mecanismo.fuera {
+		opacity: 0;
+	}
+	.cristal-de-ruedas {
+		display: grid;
+		justify-items: center;
+		width: min(100%, 18rem);
+	}
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--esp-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	/* Cada concepto, grabado en su pestillo: de hierro mientras está echado y con su chapa de latón después. */
+	li {
+		position: relative;
+		overflow: hidden;
+		padding: 5px 14px;
+		border-radius: var(--radio-ficha);
+		background: linear-gradient(180deg, var(--hierro-luz), var(--hierro-claro) 40%, var(--hierro));
+		box-shadow:
+			inset 0 0 0 1px var(--hierro-sombra),
+			0 2px 0 var(--sombra-chapa);
+		color: var(--tinta-esfera);
+		font-family: var(--fuente-titulos);
+		font-size: 1rem;
+		font-weight: 600;
+		line-height: 1.35;
+		transition: transform var(--dur-rapida) var(--curva-mecanica) var(--espera);
+	}
+	li::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		background: linear-gradient(180deg, var(--metal-luz), var(--metal) 45%, var(--metal-medio));
+		box-shadow: inset 0 0 0 1px var(--metal-sombra);
+		opacity: 0;
+		transition: opacity var(--dur-rapida) linear var(--espera);
+	}
+	li span {
+		position: relative;
+	}
+	li.retirado {
+		transform: translateX(-6px);
+	}
+	li.retirado::before {
+		opacity: 1;
+	}
+	.botin {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: var(--esp-2) var(--esp-5);
+		visibility: hidden;
+	}
+	.botin.sale {
+		visibility: visible;
+		animation: aparecer var(--dur-base) var(--curva-salida) both;
+	}
+	@keyframes aparecer {
+		from {
+			opacity: 0;
+			transform: translateY(12px);
+		}
+	}
+	.botin p {
+		display: flex;
+		align-items: center;
+		gap: var(--esp-2);
+		margin: 0;
+		font-weight: 600;
+	}
+	.cifra {
+		color: var(--laton);
+		font-size: 2.25rem;
+		font-variant-numeric: tabular-nums;
+		line-height: 1.2;
+	}
+	.cifra small {
+		color: var(--texto);
+		font-size: 1.125rem;
+	}
+	.uno {
+		width: 2.6rem;
+		--alto-pestillo: 7.5rem;
+	}
+	.sale .insignia {
+		animation: clavar 160ms 200ms var(--curva-mecanica) both;
+	}
+	.insignia :global(svg) {
+		color: var(--laton);
+	}
+	@keyframes clavar {
+		from {
+			opacity: 0;
+			transform: scale(0.9);
+		}
 	}
 	.mandos {
 		min-height: var(--zona-pulsable);
@@ -493,5 +929,13 @@
 	.estado {
 		min-height: 1.5em;
 		margin: 0;
+	}
+
+	/* Saltada, o con menos movimiento: todo está ya como queda. */
+	.de-golpe :is(.lengua, .cerradero, .luz, .resplandor, .mecanismo, li, li::before) {
+		transition: none;
+	}
+	.de-golpe :is(.ficha, .botin.sale, .sale .insignia) {
+		animation: none;
 	}
 </style>
