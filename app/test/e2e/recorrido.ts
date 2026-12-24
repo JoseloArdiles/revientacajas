@@ -15,7 +15,9 @@ export const descansar = (page: Page) => page.waitForTimeout(700);
 export async function sinConsejos(page: Page) {
 	const entendido = page.getByRole('button', { name: 'Entendido' });
 	// Pulsar lo que señala también lo quita: el botón puede irse justo antes de darle, y entonces ya está hecho.
-	await page.addLocatorHandler(entendido, () => entendido.click({ timeout: 1000 }).catch(() => undefined));
+	// Y si el navegador va lento y no llega a tiempo, sin `noWaitAfter` esperaría a que se fuera, en vez de repetirlo.
+	const decirlo = () => entendido.click({ timeout: 1000 }).catch(() => undefined);
+	await page.addLocatorHandler(entendido, decirlo, { noWaitAfter: true });
 }
 
 /** Importa una partida ya empezada y entra con ella: en el plano o adonde se diga. */

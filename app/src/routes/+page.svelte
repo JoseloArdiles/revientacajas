@@ -11,17 +11,15 @@
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import { explorado } from '#lib/estado/lecturas.ts';
-	import Dialogo from '#lib/interfaz/Dialogo.svelte';
+	import type CajonSecreto from '#lib/interfaz/CajonSecreto.svelte';
 	import Fileteado from '#lib/interfaz/Fileteado.svelte';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import Logo from '#lib/interfaz/Logo.svelte';
-	import LogoDeTerminal from '#lib/interfaz/LogoDeTerminal.svelte';
 	import Pestillos from '#lib/interfaz/Pestillos.svelte';
 	import Plaquita from '#lib/interfaz/Plaquita.svelte';
 	import Problema from '#lib/interfaz/Problema.svelte';
 	import SinWasm, { hayWasm } from '#lib/interfaz/SinWasm.svelte';
 	import { cargarWasm } from '#lib/nucleo/motor.ts';
-	import Importar from '#lib/partidas/Importar.svelte';
 	import PuertaCamara from '#lib/plano/PuertaCamara.svelte';
 	import { avisarListo, esEscritorio } from '#lib/plataforma.ts';
 	import { dondeSeguir } from '#lib/rutas.ts';
@@ -40,11 +38,14 @@
 	/** Las veces seguidas que se ha llevado el dial al cero. A la tercera, sale de dónde viene el juego. */
 	let ceros = 0;
 	let secreto = $state(false);
+	/** El cajón secreto: se descarga al ganárselo y ya se queda, para que al cerrarlo el foco vuelva a su sitio. */
+	let Cajon = $state.raw<typeof CajonSecreto>();
 	function alDial(enElCero: boolean) {
 		ceros = enElCero ? ceros + 1 : 0;
 		if (ceros < 3) return;
 		ceros = 0;
 		secreto = true;
+		import('#lib/interfaz/CajonSecreto.svelte').then((m) => (Cajon = m.default), console.error);
 		explorado({ tipo: 'DialAlCero' });
 	}
 
@@ -206,7 +207,10 @@
 							</a>
 						</li>
 					{:else}
-						<li><Importar alImportar={() => {}} /></li>
+						<!-- Quien ya tiene partida no lo ve: solo se descarga la primera vez. -->
+						{#await import('#lib/partidas/Importar.svelte') then { default: Importar }}
+							<li><Importar alImportar={() => {}} /></li>
+						{/await}
 					{/if}
 					<li>
 						<!-- En el escritorio, los de fuera se abren en el navegador del sistema, no en esta ventana (S9). -->
@@ -241,15 +245,7 @@
 		</footer>
 	</main>
 	<div class="marco"><Fileteado /></div>
-	<Dialogo bind:abierto={secreto} titulo="De donde viene todo" ancho="largo">
-		<p>Tres veces al cero, y se abre el cajón de abajo: así se veía la portada cuando el juego vivía en una terminal.</p>
-		<LogoDeTerminal />
-		{#snippet botones()}
-			<a class="boton boton--secundario" href={MODO_CLASICO} rel="external" target="_blank">Jugar al modo clásico</a>
-			<!-- svelte-ignore a11y_autofocus -->
-			<button class="boton boton--principal" autofocus onclick={() => (secreto = false)}>Cerrar el cajón</button>
-		{/snippet}
-	</Dialogo>
+	<Cajon bind:abierto={secreto} />
 </div>
 
 <style>

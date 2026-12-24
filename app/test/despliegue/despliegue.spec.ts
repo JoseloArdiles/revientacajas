@@ -121,7 +121,7 @@ test('un enlace profundo devuelve la web con un 200 y la pantalla pedida', async
 	// Una ruta que la web no tiene: el respaldo devuelve la web y la web enseña su error.
 	const otra = await page.goto('/no-existe');
 	expect(otra?.status()).toBe(200);
-	await expect(page.locator('h1')).toHaveText('404');
+	await expect(page.locator('h1')).toHaveText('Esta página no existe en Herrumbre');
 });
 
 // ---------------------------------------------------------------------------------------------

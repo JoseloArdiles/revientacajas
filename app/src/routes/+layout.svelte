@@ -7,12 +7,10 @@
 	import '#lib/tema/fuentes.css';
 	import '#lib/tema/tokens.css';
 	import '#lib/tema/base.css';
-	import { onMount, type Snippet } from 'svelte';
+	import { onMount, type Component, type Snippet } from 'svelte';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import { esAtajo } from '#lib/cerradura/teclas.ts';
-	import Atajos from '#lib/interfaz/Atajos.svelte';
 	import { paneles } from '#lib/interfaz/paneles.svelte.ts';
-	import Recientes from '#lib/interfaz/Recientes.svelte';
 	import SubtitulosDeSonido from '#lib/interfaz/SubtitulosDeSonido.svelte';
 	import Telegramas from '#lib/interfaz/Telegramas.svelte';
 	import { interceptarEnlacesExternos } from '#lib/plataforma.ts';
@@ -34,6 +32,19 @@
 	// El service worker solo en las compilaciones web con la bandera (spike S7); sin ella, se
 	// retira el que hubiera. Nunca en el escritorio ni en `npm run dev`.
 	onMount(() => iniciarSinConexion());
+
+	/** Los atajos y los avisos recientes: se descargan la primera vez que se pide uno, y se quedan. */
+	let Ventanas = $state.raw<Component>();
+	$effect(() => {
+		if (!paneles.abierto || Ventanas) return;
+		import('#lib/interfaz/Ventanas.svelte').then(
+			(m) => (Ventanas = m.default),
+			(e) => {
+				console.error(e);
+				paneles.abierto = undefined;
+			}
+		);
+	});
 
 	/** Lo primero con el teclado: pasar la barra, o el menú, de una vez (WCAG 2.4.1). */
 	function alContenido(e: MouseEvent) {
@@ -62,7 +73,6 @@
 {/if}
 {@render children()}
 
-<Atajos />
-<Recientes />
+<Ventanas />
 <SubtitulosDeSonido />
 <Telegramas />

@@ -159,7 +159,11 @@ test('la lectura fácil: una instrucción en cada paso, menos que decidir y los 
 	expect(violations).toEqual([]);
 });
 
-test('lo primero con el tabulador es saltar al contenido', async ({ page }) => {
+test('lo primero con el tabulador es saltar al contenido', async ({ page, browserName }) => {
+	test.skip(
+		browserName === 'webkit' && process.platform === 'win32',
+		'Como Safari, WebKit para Windows no se para en los enlaces hasta que se activa en sus preferencias'
+	);
 	await page.goto('/creditos');
 	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 	await page.keyboard.press('Tab');
@@ -168,4 +172,21 @@ test('lo primero con el tabulador es saltar al contenido', async ({ page }) => {
 	await expect(saltar).toBeInViewport();
 	await page.keyboard.press('Enter');
 	await expect(page.getByRole('main')).toBeFocused();
+});
+
+test('un aviso que llega con el foco en la página entera se queda quieto', async ({ page }) => {
+	const errores: string[] = [];
+	page.on('pageerror', (e) => errores.push(e.message));
+	await page.goto('/dev/galeria');
+	const poner = page.getByRole('button', { name: 'Uno que se va solo' });
+	await expect(poner).toBeVisible();
+	// Lo que hace «Saltar al contenido». El aviso tapa la página en cualquiera de sus dos puntas.
+	await page.getByRole('main').evaluate((main) => {
+		main.tabIndex = -1;
+		main.focus();
+	});
+	await poner.evaluate((boton: HTMLElement) => boton.click());
+	await expect(page.getByRole('status').getByText('Progreso exportado', { exact: true })).toBeVisible();
+	await expect(page.getByRole('main')).toBeFocused();
+	expect(errores).toEqual([]);
 });

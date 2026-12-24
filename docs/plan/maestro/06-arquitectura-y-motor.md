@@ -6965,3 +6965,12 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     dejaban la mesa sin pregunta.
 67. **La política de privacidad (DO07)** tiene un borrador en `app/src/routes/privacidad/+page.svelte`, con el contacto
     vacío a propósito. Hay que revisarla antes de publicar nada que recoja datos.
+68. **Lo que casi nadie abre no viaja con la portada.** La interfaz inicial llegó a 103,4 KB, con el tope en 100 (6.12.1).
+    Los atajos (P31), los avisos recientes (P32), el cajón secreto de la portada e «Importar progreso» se descargan la
+    primera vez que se piden, y vuelve a haber 2,5 KB de margen. Sin conexión siguen estando: el service worker los
+    guarda al instalarse. Lo nuevo que se ponga en el marco (`+layout.svelte`) o en la portada tiene que ganarse el sitio.
+69. **Safari no da el foco a un botón pulsado con el ratón**: se queda en la página. Lo que devuelva el foco a «donde
+    estaba» necesita un sitio de repuesto, y nada puede suponer que lo que tiene el foco es pequeño. Por eso los avisos
+    saltaban de una punta a otra sin parar cuando el foco estaba en la página entera, también al «Saltar al contenido» en
+    cualquier navegador; está arreglado. WebKit para Windows se comporta como Safari y el de Linux, que es el de la CI,
+    no siempre: conviene pasar las pruebas también en Windows.

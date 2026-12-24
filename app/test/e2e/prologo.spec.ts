@@ -189,8 +189,9 @@ test('una hucha con los atajos: elegir, pedir pistas, «No lo sé todavía», y 
 	await expect(titulo).not.toHaveText(cual);
 
 	const pausa = page.getByRole('dialog', { name: 'Pausa' });
-	// Desde la pausa se abren los paneles del marco; al cerrarlos, el foco vuelve a su botón.
-	await jugador.boton('Pausa').click();
+	// Desde la pausa se abren los paneles del marco; al cerrarlos, el foco vuelve a su botón. Con el teclado: en
+	// Safari, pulsar un botón con el ratón no le da el foco.
+	await jugador.boton('Pausa').press('Enter');
 	await pausa.getByRole('button', { name: 'Avisos recientes' }).click();
 	await expect(pausa).toBeHidden();
 	const recientes = page.getByRole('dialog', { name: 'Avisos recientes' });

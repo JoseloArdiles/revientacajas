@@ -182,7 +182,9 @@
 	});
 
 	async function verLamina(id: string, enfocar = true) {
-		volverA = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+		// En Safari, pulsar un botón con el ratón no le da el foco: se queda en la página.
+		const foco = document.activeElement;
+		volverA = foco instanceof HTMLElement && foco !== document.body ? foco : null;
 		// Antes de contestar no se abre entera: solo la que toque.
 		if (!resuelto) aMano = undefined;
 		else if (lamina?.id !== id) aMano = { id };
@@ -197,8 +199,9 @@
 		if (lamina) {
 			aMano = null;
 			await tick();
-			// Al cerrarla se vuelve a donde se estaba.
-			if (volverA?.isConnected) volverA.focus();
+			// Al cerrarla se vuelve a donde se estaba o, si no se sabe, al botón que la abre.
+			const boton = zona?.querySelector<HTMLElement>('[aria-keyshortcuts="L"]');
+			(volverA?.isConnected ? volverA : boton)?.focus();
 			volverA = null;
 		} else if (deAntes) {
 			aMano = undefined;

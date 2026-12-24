@@ -141,6 +141,8 @@ test('«?» y F1 abren los atajos, y los de una tecla se pueden apagar', async (
 	await atajos.getByRole('switch', { name: 'Atajos de una tecla' }).click();
 	await page.keyboard.press('Escape');
 	await expect(atajos).toBeHidden();
+	// WebKit suelta el foco del diálogo unas centésimas después de cerrarlo: menos de lo que tarda una persona.
+	await expect(page.locator('dialog:focus-within')).toHaveCount(0);
 
 	await page.keyboard.press('?');
 	await expect(atajos).toBeHidden();

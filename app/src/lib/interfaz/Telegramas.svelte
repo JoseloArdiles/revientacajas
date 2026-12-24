@@ -3,6 +3,7 @@
 	// `role="status"` tiene que estar desde el principio para que el lector de pantalla diga lo que entra en ella.
 	//
 	// No quitan el foco ni lo tapan: si lo que tiene el foco cae debajo, se van a la otra punta de la pantalla.
+	import { untrack } from 'svelte';
 	import { avisos } from './avisos.svelte.ts';
 	import Telegrama from './Telegrama.svelte';
 
@@ -23,13 +24,17 @@
 		if (!activo || activo === document.body || region.contains(activo)) return;
 		const a = activo.getBoundingClientRect();
 		const r = region.getBoundingClientRect();
+		// Algo tan grande como la página, que tiene el foco al «Saltar al contenido» y, en Safari, al pulsar un botón
+		// con el ratón, queda debajo en las dos puntas: no hay adónde irse.
+		if (a.width > innerWidth - r.width && a.height > innerHeight - r.height) return;
 		const tapa = a.right > r.left && a.left < r.right && a.bottom > r.top && a.top < r.bottom;
 		if (r.height > 0 && tapa) abajo = !abajo;
 	}
 
-	// Al entrar uno, puede caer encima de lo que tiene el foco.
+	// Al entrar uno, puede caer encima de lo que tiene el foco. Sin `untrack`, cambiar de punta volvería a mirar, y si
+	// en la otra también tapa, no acabaría nunca.
 	$effect(() => {
-		if (avisos.visibles.length) mirarFoco();
+		if (avisos.visibles.length) untrack(mirarFoco);
 		else abajo = false;
 	});
 

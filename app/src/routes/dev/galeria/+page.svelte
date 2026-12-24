@@ -23,7 +23,6 @@
 	import Regulador from '#lib/interfaz/Regulador.svelte';
 	import Sello from '#lib/interfaz/Sello.svelte';
 	import Telegrama from '#lib/interfaz/Telegrama.svelte';
-	import Telegramas from '#lib/interfaz/Telegramas.svelte';
 	import type { Personaje } from '#lib/nucleo/motor.ts';
 	import Disco from '#lib/plano/Disco.svelte';
 	import Edificio from '#lib/plano/Edificio.svelte';
@@ -325,8 +324,6 @@
 		</div>
 	</section>
 </main>
-
-<Telegramas />
 
 <Dialogo bind:abierto={dialogo} titulo="¿Salir sin probar tu combinación?">
 	<p>
