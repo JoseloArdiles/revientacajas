@@ -2467,7 +2467,7 @@ Detalles que importan:
 
 | Bus | Objetivo | Pico real máximo | Nota |
 |---|---|---|---|
-| Música | −18 LUFS integrados | −1,5 dBTP | Baja 8 dB al leer |
+| Música | −20 LUFS integrados (al hacerla, a −18 tapaba los efectos) | −1,5 dBTP | Baja 8 dB al leer |
 | Ambiente | −24 LUFS | −3 dBTP | Bucles normalizados sin fundidos |
 | Efectos | Picos de −6 dBFS como mucho | −6 dBTP | |
 | Interfaz | Picos de −12 dBFS como mucho | −12 dBTP | Discretos |

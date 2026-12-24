@@ -1030,7 +1030,7 @@ la insignia secreta **«Leer el plano»** (pan de oro).
 | # | Pista | Dónde | Cómo se ve |
 |---|---|---|---|
 | 1 | El Jefe abre la consigna de la estación **sin mirar el número** | Prólogo, Estación del Norte | En la escena de llegada |
-| 2 | Nunca se quita los guantes; asoma una **quemadura de fragua** en la muñeca | Plan del Jefe del Mercado de Pesos y Medidas (parada 2) | En su retrato |
+| 2 | Nunca se quita los guantes; asoma una **quemadura de fragua** en la muñeca | Plan del Jefe del Mercado de Pesos y Medidas (parada 2) | En el texto de la página 8, en un detalle aparte |
 | 3 | Su reloj de bolsillo lleva grabado **«F. y Cía.»**, igual que todas las cerraduras | Cualquier escena en que lo saca | En el reloj, de cerca |
 | 4 | El Escribano se dirige a él **una sola vez** como «maestro». Nadie lo comenta | La Jefatura (parada 7) | En el diálogo |
 | 5 | El **retrato del maestro desaparecido** lleva el mismo bastón con empuñadura en forma de llave | Barrio de los Gremios (parada 12) | En la casa del gremio |

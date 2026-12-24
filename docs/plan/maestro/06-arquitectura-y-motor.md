@@ -1117,7 +1117,7 @@ La marca de inicio dice de qué tipos de reto es el trozo (`// rayos-x: inicio c
 puede tener varios. `cargo xtask wasm` los junta en `como-esta-hecho.json`, que se descarga la primera
 vez que se pide, y falla si un tipo se queda sin ninguno. La interfaz los lee con
 `app/src/lib/nucleo/como-esta-hecho.ts`; el enlace apunta a la etiqueta de la versión que se juega, porque
-en `main` las líneas ya serán otras. Falta la pantalla.
+en `main` las líneas ya serán otras. En la cerradura va plegado, debajo de la explicación.
 
 [Detalle: diseño de alto nivel](plan/secciones/arquitectura-decision.md#4-diseño-de-alto-nivel)
 y [guardado y eventos](plan/secciones/sistemas-de-juego.md#10-modelo-de-datos-del-guardado-y-eventos)
@@ -3622,8 +3622,8 @@ Cada estado tiene color, **forma** e icono, así la lámina se entiende en escal
 actual con `aria-current="step"`; la vista de tabla da la misma información en una `<table>` con
 columnas «Línea», «En la bandeja», «En la consigna», «Pases vivos» y «Qué pasó»; teclado completo.
 
-**Lo que queda para VI01**, todo de pantalla: las cintas de tiempo en el margen del código, «Reproducir»
-y «Pausar», la vista de tabla, el enlace código-lámina en los dos sentidos y Ferro. Los datos ya salen
+**Hecho todo VI01** (lo que cambió está en 6.15, punto 34): las cintas de tiempo en el margen del código,
+«Reproducir» y «Pausar», la vista de tabla, el enlace código-lámina en los dos sentidos y Ferro. Los datos salen
 del motor: `cintas` (con su dueño), `enlaces` (qué letras de cada línea son cada pieza) y `tabla` (las
 columnas de la tabla accesible) [ME01-ME03].
 
@@ -6827,15 +6827,39 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 23. **Publicarlo.** Está marcado como `publicado = false`: se juega en el servidor de desarrollo, y la web
     publicada todavía no lo ofrece. El estado `revisado` pide que alguien lo haya jugado, y eso es tu
     primera sesión (7.4.1, criterio 1).
-24. **El sonido.** El motor está hecho (AU01), pero faltan los seis efectos, así que se juega en silencio.
-25. **Los términos del glosario** salen como texto corriente: el Cuaderno que los explica es AP13.
-26. **Pantallas que faltan alrededor:** el expediente (P02), el estuche, los ajustes completos (P15), el
-    Cuaderno (P24) y el repaso del día. El prólogo no las necesita para terminarse.
+24. **El sonido. Cerrado:** suenan los efectos, los ambientes y la música (punto 32).
+25. **Los términos del glosario. Cerrado:** abren su explicación y están en el Cuaderno.
+26. **Pantallas que faltaban alrededor. Cerrado:** el expediente (P02), el estuche, los ajustes (P15), el
+    Cuaderno (P24) y el repaso.
 
 **Lo que dejó abierto la parada 1 (CO03):**
 
 27. **Publicarla**, igual que el prólogo (punto 23): `publicado = false` y los retos en `borrador` hasta que
     alguien la juegue.
 28. **La escena secreta** del nombre de la ciudad y su insignia (parada 1, «Cómo quedó al construirla»).
-29. **El golpe del día** se abre al terminar esta parada, pero todavía no tiene pantalla. La última escena
-    no lo anuncia para no prometer algo que no está: el anuncio vuelve con la pantalla.
+29. **El golpe del día. Cerrado:** tiene su pantalla y la última escena lo anuncia.
+
+**Lo que dejaron las pantallas, el sonido y la parada 2 (23-12-2026):**
+
+30. **Publicar la parada 2**, igual que las otras (puntos 23 y 27).
+31. **Ajustes que todavía no están, porque no harían nada:** la fuente Atkinson, la lectura fácil, los términos en
+    inglés, cómo aparece el texto, el avance solo de los diálogos, el paralaje, los pilotos que laten, el recordatorio,
+    reasignar atajos y las teclas de Rust. Cada uno llega con lo que cambia.
+32. **Oír los sonidos y la música.** Los hace `arte/audio/generar.mjs`, sin grabaciones, y se han comprobado con números
+    (volumen, picos, que los bucles casen), pero nadie los ha escuchado. Van en Opus a 16-20 kbps y no a 48, para que
+    quepan. Los 60 KB de 5.13 son «en total» en un sitio y «por archivo» en `xtask`: manda `xtask` hasta que lo decidas.
+33. **Ferro es un dibujo en SVG**, no un render en 3D (A306), y todavía no lleva los accesorios de la trastienda.
+34. **La lámina:** el enlace entre el código y el dibujo va con el puntero; con el teclado, lo mismo está en la
+    descripción y en la tabla. Las cintas de tiempo salen enteras, así que solo se ponen en láminas con pases y después
+    de responder. La manivela no se queda fija abajo en el móvil.
+35. **Las insignias por conseguir** enseñan su dibujo hundido en el esmalte; 5.6.4 solo hablaba de la silueta.
+36. **El plano** es una misma lista en las dos formas, colocada con CSS. Faltan la vista Ciudad y la ficha al lado.
+37. **Rutas que cambian respecto a 4.2:** el resumen del repaso no tiene la suya (`/repaso` lo enseña al terminar), la
+    puesta al día es `/repaso?puesta=si`, y la revisión y los exámenes son `/distrito/[id]/revision`, `prueba` y
+    `examen`.
+38. **La política de privacidad** es una página de la web con listas, sin versión de lectura fácil. Falta la dirección de
+    contacto (`CONTACTO_PRIVACIDAD`, en `app/src/lib/enlaces.ts`) y tu revisión (DO07) antes de encender nada.
+39. **«Ver cómo actualizar» (P28-1)** no está: no hay una página de confianza y en español a la que mandar.
+40. **«Sí» y «No», o «Encendido» y «Apagado»:** CMP-20 y 5.6.3 no dicen lo mismo de los interruptores. Dicen «Sí» y «No».
+41. **«Deshacer»** sale en la propia página, donde ha pasado, y no en un telegrama de 10 segundos (CMP-10): así no hay
+    prisa.

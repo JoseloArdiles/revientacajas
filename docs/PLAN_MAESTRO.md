@@ -1667,7 +1667,7 @@ la insignia secreta **«Leer el plano»** (pan de oro).
 | # | Pista | Dónde | Cómo se ve |
 |---|---|---|---|
 | 1 | El Jefe abre la consigna de la estación **sin mirar el número** | Prólogo, Estación del Norte | En la escena de llegada |
-| 2 | Nunca se quita los guantes; asoma una **quemadura de fragua** en la muñeca | Plan del Jefe del Mercado de Pesos y Medidas (parada 2) | En su retrato |
+| 2 | Nunca se quita los guantes; asoma una **quemadura de fragua** en la muñeca | Plan del Jefe del Mercado de Pesos y Medidas (parada 2) | En el texto de la página 8, en un detalle aparte |
 | 3 | Su reloj de bolsillo lleva grabado **«F. y Cía.»**, igual que todas las cerraduras | Cualquier escena en que lo saca | En el reloj, de cerca |
 | 4 | El Escribano se dirige a él **una sola vez** como «maestro». Nadie lo comenta | La Jefatura (parada 7) | En el diálogo |
 | 5 | El **retrato del maestro desaparecido** lleva el mismo bastón con empuñadura en forma de llave | Barrio de los Gremios (parada 12) | En la casa del gremio |
@@ -12143,8 +12143,8 @@ solo con permiso, son **hechos** del juego (qué rueda, si encajó, qué pista, 
 ni su código, ni sus ajustes de accesibilidad. Qué hechos se envían, el Worker y la base de datos,
 la privacidad, la ley y el mantenimiento están en 6.11.6; este apartado recoge lo que se ve y se
 pulsa: la pregunta, el ajuste, P37, P38, P27-11, P28-15 y su accesibilidad. Todo es [propuesta]
-hasta que lo apruebes. Lo que pasa por dentro ya está programado (`DatosDeUso`, 6.11.6): compartir,
-«Ahora no», apagar, ver, descargar y borrar lo enviado. Faltan las pantallas.
+hasta que lo apruebes. Está programado entero, por dentro (`DatosDeUso`, 6.11.6) y por fuera, y sigue
+apagado: falta la revisión de la política (DO07).
 
 Si la compilación no trae los datos de uso (la bandera apagada de los *forks*, la CI y las
 compilaciones de prueba), no hay pregunta, ni ajuste, ni P38, ni código que envíe nada (6.11.6). Y
@@ -15587,7 +15587,7 @@ Detalles que importan:
 
 | Bus | Objetivo | Pico real máximo | Nota |
 |---|---|---|---|
-| Música | −18 LUFS integrados | −1,5 dBTP | Baja 8 dB al leer |
+| Música | −20 LUFS integrados (al hacerla, a −18 tapaba los efectos) | −1,5 dBTP | Baja 8 dB al leer |
 | Ambiente | −24 LUFS | −3 dBTP | Bucles normalizados sin fundidos |
 | Efectos | Picos de −6 dBFS como mucho | −6 dBTP | |
 | Interfaz | Picos de −12 dBFS como mucho | −12 dBTP | Discretos |
@@ -16996,7 +16996,7 @@ La marca de inicio dice de qué tipos de reto es el trozo (`// rayos-x: inicio c
 puede tener varios. `cargo xtask wasm` los junta en `como-esta-hecho.json`, que se descarga la primera
 vez que se pide, y falla si un tipo se queda sin ninguno. La interfaz los lee con
 `app/src/lib/nucleo/como-esta-hecho.ts`; el enlace apunta a la etiqueta de la versión que se juega, porque
-en `main` las líneas ya serán otras. Falta la pantalla.
+en `main` las líneas ya serán otras. En la cerradura va plegado, debajo de la explicación.
 
 [Detalle: diseño de alto nivel](plan/secciones/arquitectura-decision.md#4-diseño-de-alto-nivel)
 y [guardado y eventos](plan/secciones/sistemas-de-juego.md#10-modelo-de-datos-del-guardado-y-eventos)
@@ -19501,8 +19501,8 @@ Cada estado tiene color, **forma** e icono, así la lámina se entiende en escal
 actual con `aria-current="step"`; la vista de tabla da la misma información en una `<table>` con
 columnas «Línea», «En la bandeja», «En la consigna», «Pases vivos» y «Qué pasó»; teclado completo.
 
-**Lo que queda para VI01**, todo de pantalla: las cintas de tiempo en el margen del código, «Reproducir»
-y «Pausar», la vista de tabla, el enlace código-lámina en los dos sentidos y Ferro. Los datos ya salen
+**Hecho todo VI01** (lo que cambió está en 6.15, punto 34): las cintas de tiempo en el margen del código,
+«Reproducir» y «Pausar», la vista de tabla, el enlace código-lámina en los dos sentidos y Ferro. Los datos salen
 del motor: `cintas` (con su dueño), `enlaces` (qué letras de cada línea son cada pieza) y `tabla` (las
 columnas de la tabla accesible) [ME01-ME03].
 
@@ -22706,18 +22706,42 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 23. **Publicarlo.** Está marcado como `publicado = false`: se juega en el servidor de desarrollo, y la web
     publicada todavía no lo ofrece. El estado `revisado` pide que alguien lo haya jugado, y eso es tu
     primera sesión (7.4.1, criterio 1).
-24. **El sonido.** El motor está hecho (AU01), pero faltan los seis efectos, así que se juega en silencio.
-25. **Los términos del glosario** salen como texto corriente: el Cuaderno que los explica es AP13.
-26. **Pantallas que faltan alrededor:** el expediente (P02), el estuche, los ajustes completos (P15), el
-    Cuaderno (P24) y el repaso del día. El prólogo no las necesita para terminarse.
+24. **El sonido. Cerrado:** suenan los efectos, los ambientes y la música (punto 32).
+25. **Los términos del glosario. Cerrado:** abren su explicación y están en el Cuaderno.
+26. **Pantallas que faltaban alrededor. Cerrado:** el expediente (P02), el estuche, los ajustes (P15), el
+    Cuaderno (P24) y el repaso.
 
 **Lo que dejó abierto la parada 1 (CO03):**
 
 27. **Publicarla**, igual que el prólogo (punto 23): `publicado = false` y los retos en `borrador` hasta que
     alguien la juegue.
 28. **La escena secreta** del nombre de la ciudad y su insignia (parada 1, «Cómo quedó al construirla»).
-29. **El golpe del día** se abre al terminar esta parada, pero todavía no tiene pantalla. La última escena
-    no lo anuncia para no prometer algo que no está: el anuncio vuelve con la pantalla.
+29. **El golpe del día. Cerrado:** tiene su pantalla y la última escena lo anuncia.
+
+**Lo que dejaron las pantallas, el sonido y la parada 2 (23-12-2026):**
+
+30. **Publicar la parada 2**, igual que las otras (puntos 23 y 27).
+31. **Ajustes que todavía no están, porque no harían nada:** la fuente Atkinson, la lectura fácil, los términos en
+    inglés, cómo aparece el texto, el avance solo de los diálogos, el paralaje, los pilotos que laten, el recordatorio,
+    reasignar atajos y las teclas de Rust. Cada uno llega con lo que cambia.
+32. **Oír los sonidos y la música.** Los hace `arte/audio/generar.mjs`, sin grabaciones, y se han comprobado con números
+    (volumen, picos, que los bucles casen), pero nadie los ha escuchado. Van en Opus a 16-20 kbps y no a 48, para que
+    quepan. Los 60 KB de 5.13 son «en total» en un sitio y «por archivo» en `xtask`: manda `xtask` hasta que lo decidas.
+33. **Ferro es un dibujo en SVG**, no un render en 3D (A306), y todavía no lleva los accesorios de la trastienda.
+34. **La lámina:** el enlace entre el código y el dibujo va con el puntero; con el teclado, lo mismo está en la
+    descripción y en la tabla. Las cintas de tiempo salen enteras, así que solo se ponen en láminas con pases y después
+    de responder. La manivela no se queda fija abajo en el móvil.
+35. **Las insignias por conseguir** enseñan su dibujo hundido en el esmalte; 5.6.4 solo hablaba de la silueta.
+36. **El plano** es una misma lista en las dos formas, colocada con CSS. Faltan la vista Ciudad y la ficha al lado.
+37. **Rutas que cambian respecto a 4.2:** el resumen del repaso no tiene la suya (`/repaso` lo enseña al terminar), la
+    puesta al día es `/repaso?puesta=si`, y la revisión y los exámenes son `/distrito/[id]/revision`, `prueba` y
+    `examen`.
+38. **La política de privacidad** es una página de la web con listas, sin versión de lectura fácil. Falta la dirección de
+    contacto (`CONTACTO_PRIVACIDAD`, en `app/src/lib/enlaces.ts`) y tu revisión (DO07) antes de encender nada.
+39. **«Ver cómo actualizar» (P28-1)** no está: no hay una página de confianza y en español a la que mandar.
+40. **«Sí» y «No», o «Encendido» y «Apagado»:** CMP-20 y 5.6.3 no dicen lo mismo de los interruptores. Dicen «Sí» y «No».
+41. **«Deshacer»** sale en la propia página, donde ha pasado, y no en un telegrama de 10 segundos (CMP-10): así no hay
+    prisa.
 
 ---
 
@@ -23696,7 +23720,7 @@ interfaz solo pinta lo que el núcleo decide.
 | NR07 | Motor de insignias: condiciones de `logros.toml` como `enum` y `match`, con fecha y lugar | 2-4 | NR03 | H1a-H1 |
 | NR08 | Dominio: Leitner con los 3 ajustes (sistemas, apéndice A), repaso, ideas a revisar, ajuste automático, intercalado | 5-8 | NR03 (los datos se registran desde H1) | H2 |
 | NR09 | Formato de partida con versión, migraciones y archivos de referencia | 1-3 y continuo | NR03 | H1 y cada versión |
-| NR10 | Marcadores `// rayos-x:` y extracción para «Ver cómo está hecho» (6.5.11). **Hecho**; falta la pantalla | 1-2 | XT05 | v0.3 |
+| NR10 | Marcadores `// rayos-x:` y extracción para «Ver cómo está hecho» (6.5.11). **Hecho**, con su ajuste | 1-2 | XT05 | v0.3 |
 | NR11 [canon] | `nucleo::clasico` (las pistas `#`, `~` y `.` del juego de terminal) para la taquilla de la estación, la máquina del Tuerto y como referencia de «tu cerradura» | 1-2 | NR03 | **H1a** (la hoja de ruta lo ponía en la v0.6; canon c.2) |
 | NR12 | `nucleo-web`: fachada, tipos con `tsify`. **Hecho.** Sin `wasm-bindgen-test`: la frontera se prueba desde el otro lado, con el WASM de publicación en Node (`app/test/unidad/motor.spec.ts`), que es como se usa y no pide otra herramienta | 3-5 | NR03 | H0-H1 |
 | NR13 [canon] | Rúbrica del proyecto final en latón, plata y pan de oro (K38). **Hecho** (`nucleo/src/rubrica.rs`). «Nombres claros» y «mensajes claros» se miden con reglas aproximadas: sin una persona no se puede hacer mejor | 1-2 | NR11, TA05 | v0.6 |
@@ -23740,42 +23764,42 @@ interfaz solo pinta lo que el núcleo decide.
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
 | AP01 | Esqueleto SvelteKit en modo SPA, rutas del canon b.8, carga del WASM, estado del juego | 3-5 | NR12, S1 | H0 |
-| AP02 | Tokens de «Esmalte y pan de oro», `tema-inicial.js`, estado de los ajustes, sin destello | 4-6 | AP01, S8 | H0-H1a |
-| AP03 | Kit propio: botones, placa, interruptor de baquelita, regulador, pilotos, etiqueta de equipaje, diálogo, aviso | 6-10 | AP02, A202 | H1a-H1 |
-| AP04 | Dial, ruedas, pestillos, llavero | 5-8 | AP03 | H1a-H2 |
+| AP02 | Tokens de «Esmalte y pan de oro», `tema-inicial.js`, estado de los ajustes, sin destello. **Hecho** | 4-6 | AP01, S8 | H0-H1a |
+| AP03 | Kit propio: botones, placa, interruptor de baquelita, regulador, pilotos, etiqueta de equipaje, diálogo, aviso. **Hecho** el kit, con sus piezas en la galería | 6-10 | AP02, A202 | H1a-H1 |
+| AP04 | Dial, ruedas, pestillos, llavero. **Hechos** el dial, las ruedas, los pestillos y el llavero | 5-8 | AP03 | H1a-H2 |
 | AP05 | Director: cola de eventos con animación, sonido y anuncio en los 3 niveles de movimiento | 3-5 | AP01, AU01 | H1a |
 | AP06 | Portada, «Antes de subir al tren», plano (vista Plano), ficha de distrito. **Hecho** con arte provisional. Las paradas sin contenido están apuntadas con su nombre y salen como «Sin servicio todavía»; en la dirección, las cajas van con el identificador corto | 4-7 | AP03, AP04, A207 | H1a-H1 |
 | AP07 | Planes del Jefe: árbol tipado, bloques `:::visual`, enlaces `[[glosario]]`, preguntas finales. **Hecho**, menos los enlaces al glosario, que esperan al Cuaderno (AP13) | 3-5 | XT02, VI01 | H1a |
 | AP08 | Cerradura: marco, resultado, ficha del Escribano, parte de la inspectora, carrito del Tuerto, diario de sesión (fuente también de los datos de uso, AP26) [usuario U04]. **Hecho** con arte provisional: la partida se guarda en el momento de cada jugada, y la taquilla se abre sola al acertar, sin manivela | 5-8 | AP03, NR04 | H1a-H1 |
-| AP09 | Interfaces de T01 a T05, T07, T11 y T12. **Hechas** T01 a T05, T11 y T12, y también T06 eligiendo el arreglo (parada 1). Falta T07 | 8-12 | AP08, AP10 | H1a-H1 |
+| AP09 | Interfaces de T01 a T05, T07, T11 y T12. **Hechas** todas, y también T06 eligiendo el arreglo (parada 1) | 8-12 | AP08, AP10 | H1a-H1 |
 | AP10 | `CodigoLeible` (resaltado con Lezer) con huecos y `EditorRust` (CodeMirror bajo demanda). La base viene de S4; faltan el panel de diagnósticos accesible con su anuncio al compilar (CMP-16) y las fichas táctiles de los huecos en móvil. Aquí se decide, con la portada real, si `CodigoLeible` paga los 39,4 KB de Lezer en la primera pantalla o pinta con las fichas del *lexer* de `rustc` (6.12.1) [medido en S4] | 7-11 | AP02, S4 | H0-H2 |
 | AP11 | Interfaces de T06 editable, T08, T09, T10 y T13. **Hechas** T06 editable (también en oleadas), T10 y T13 con red. Faltan T08, T09 y T13 con el taller | 6-10 | AP09, AP10, TA03 | H2-v0.3 |
-| AP12 | La apertura (corta y completa) con imágenes, CSS 3D y movimiento reducido | 4-6 | AP04, A303, AU02 | H1a-H1 |
-| AP13 | Expediente, estuche de insignias, llavero, Cuaderno | 6-10 | NR07, NR08 | H1-v0.3 |
-| AP14 | Ajustes completos (las 10 secciones del canon d.14), créditos, exportar e importar, errores del sistema | 3-5 | AP02, NR09 | H1 |
+| AP12 | La apertura (corta y completa) con imágenes, CSS 3D y movimiento reducido. **Hecha** para las seis clases de caja; la cámara del Banco, sin probar hasta que haya cajas allí | 4-6 | AP04, A303, AU02 | H1a-H1 |
+| AP13 | Expediente, estuche de insignias, llavero, Cuaderno. **Hechos** los cuatro. El Cuaderno enseña solo las paradas a las que se ha llegado | 6-10 | NR07, NR08 | H1-v0.3 |
+| AP14 | Ajustes completos (las 10 secciones del canon d.14), créditos, exportar e importar, errores del sistema. **Hecho**, salvo los ajustes de cosas que aún no existen (6.15, punto 31) | 3-5 | AP02, NR09 | H1 |
 | AP15 | El trabajito de la noche y Noches libres | 3-5 | NR08 | H2-v0.6 |
 | AP16 | Taller, «Preparar el taller» y página de la versión de escritorio | 3-5 | TA01, ES03 | H2 |
 | AP17 | Vista Ciudad (render y máscaras de ventanas encendidas) | 3-5 | A308 | v0.5 |
-| AP18 | `/dev/galeria` y `/dev/reto/[id]` | 2-4 | AP03 | H0 y continuo |
+| AP18 | `/dev/galeria` y `/dev/reto/[id]`. **Hecho**, con bancos también para las láminas, los personajes, las insignias y el sonido | 2-4 | AP03 | H0 y continuo |
 | AP19 [usuario U05] | *Service worker* y caché por versión, **con una versión que se retira sola** (se da de baja y borra sus cachés) por si hiciera falta volver atrás o un *service worker* saliera roto; no intercepta `/datos/` [usuario U04]. **El código ya está desde S7**, apagado: solo hay que poner la bandera `VITE_SERVICE_WORKER=si` en `web.yml` (6.5.7) [verificado en S7] | 2-3 (sin cambio) | WE01 | H2 |
 | AP20 | `textos.ts`, plurales y revisión de textos | 2-4 | Ninguna | Continuo |
 | AP21 | El golpe del siglo: giro, epílogo y créditos finales (P30) | 2-4 | CO07 | v0.6 |
-| AP22 [nuevo] | Pantallas de apoyo: ¿Quién juega? (P02), resúmenes de caja y de distrito (P14, P15), pausa (P23), confirmaciones (P27), estados vacíos (P29), atajos (P31), avisos (P32) | 4-7 | AP03 | H1-H2 |
+| AP22 [nuevo] | Pantallas de apoyo: ¿Quién juega? (P02), resúmenes de caja y de distrito (P14, P15), pausa (P23), confirmaciones (P27), estados vacíos (P29), atajos (P31), avisos (P32). **Hechas** todas | 4-7 | AP03 | H1-H2 |
 | AP23 [nuevo] | El mercado del Tuerto (P34) y la trastienda (P35) | 3-5 | AP03, NR15 | H2-v0.6 |
 | AP24 [nuevo] | Modos: golpe del día (P08.19), mesa de trabajo (P08.18), ronda del sereno (P08.17), máquina del Tuerto (P36) | 3-6 | AP08, NR11, NR15 | H2-v0.6 |
-| AP25 [nuevo, usuario U05] | **Versión temprana en abierto** (4.4.1, 4.5.1, 4.5.2, 4.8.2 y 4.11.3): placa y estado final en P01, enlace al modo clásico en el pie, apartado «Esta versión» en P24 (generado al compilar), estado «Sin servicio todavía» en P05 y P06, variante de P15 para la última parada publicada, P28-1 con la dirección nueva, franja «Versión de prueba», título y descripción en `app.html`; sus pruebas | 1-2 | AP06, AP22, AP20 | H1 |
-| AP26 [nuevo, usuario U04] | Cliente de los datos de uso: proyección del diario a hechos, cola por partida en IndexedDB, lotes y reintentos, la pregunta en P05 y su diálogo en Ajustes, el ajuste de Tus datos, P37, P38, P27-11, P28-15, la casilla de la edad, «Borrar también lo enviado» en P27-1 y P27-10, estado vacío, versiones de lectura fácil, bandera `PUBLIC_DATOS_USO` y destino decidido al cargar según el origen. **Hecho todo menos las pantallas** | 3-5 | AP08, AP14, NR16, WE06 | H1 |
+| AP25 [nuevo, usuario U05] | **Versión temprana en abierto** (4.4.1, 4.5.1, 4.5.2, 4.8.2 y 4.11.3): placa y estado final en P01, enlace al modo clásico en el pie, apartado «Esta versión» en P24 (generado al compilar), estado «Sin servicio todavía» en P05 y P06, variante de P15 para la última parada publicada, P28-1 con la dirección nueva, franja «Versión de prueba», título y descripción en `app.html`; sus pruebas. **Hecho**; la franja de las versiones de prueba sale en `*.workers.dev` y falta verla allí | 1-2 | AP06, AP22, AP20 | H1 |
+| AP26 [nuevo, usuario U04] | Cliente de los datos de uso: proyección del diario a hechos, cola por partida en IndexedDB, lotes y reintentos, la pregunta en P05 y su diálogo en Ajustes, el ajuste de Tus datos, P37, P38, P27-11, P28-15, la casilla de la edad, «Borrar también lo enviado» en P27-1 y P27-10, estado vacío, versiones de lectura fácil, bandera `PUBLIC_DATOS_USO` y destino decidido al cargar según el origen. **Hecho**; falta la revisión de la política (DO07) y su versión de lectura fácil | 3-5 | AP08, AP14, NR16, WE06 | H1 |
 
 **Visualizaciones (VI):** `app/src/lib/visual`, las láminas y los minijuegos.
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| VI01 | `Escenario.svelte`: dibujo de la disposición, transiciones, manivela, velocidad, vista de tabla, narración. La base viene de S3; faltan las cintas de tiempo en el margen del código, «Reproducir» y «Pausar», la vista de tabla, el enlace código-lámina en los dos sentidos y Ferro. Ya arreglados, tras H0: el dibujo que se salía de su recuadro al avanzar deprisa (S11) y el movimiento reducido del sistema, que ahora empieza en Reducidas, con fundidos (5.7.5) [usuario rev. 1.7] | 5-8 | ME01, S3 | H0-H1 |
-| VI02 | Láminas L00 a L02. **Hechas** L00 y L01, con sus guiones pequeños y arte provisional. Falta L02 | 4-6 | VI01, A204 | H1a-H1 |
+| VI01 | `Escenario.svelte`: dibujo de la disposición, transiciones, manivela, velocidad, vista de tabla, narración. La base viene de S3; faltan las cintas de tiempo en el margen del código, «Reproducir» y «Pausar», la vista de tabla, el enlace código-lámina en los dos sentidos y Ferro. Ya arreglados, tras H0: el dibujo que se salía de su recuadro al avanzar deprisa (S11) y el movimiento reducido del sistema, que ahora empieza en Reducidas, con fundidos (5.7.5) [usuario rev. 1.7]. **Hecho todo** (6.15, punto 34) | 5-8 | ME01, S3 | H0-H1 |
+| VI02 | Láminas L00 a L02. **Hechas** las tres, con sus guiones pequeños y arte provisional | 4-6 | VI01, A204 | H1a-H1 |
 | VI03 | Láminas L03 a L10 | 10-16 | ME02, ME03 | H2 |
 | VI04 | Láminas L11 a L19 | 12-20 | ME03 | v0.3-v0.5 |
 | VI05 | Minijuegos M1 a M4 con alternativa de teclado | 12-20 | ME04 | H2-v0.5 |
-| VI06 | La linterna de la inspectora Montero (pánicos al ejecutar) | 1-2 | VI01 | H1 |
+| VI06 | La linterna de la inspectora Montero (pánicos al ejecutar). **Hecha**: su parte sale en la cerradura, con el panel de Rust y lo que quiere decir | 1-2 | VI01 | H1 |
 
 **Contenido (CO):** `contenido/distritos/<distrito>/` (K74).
 
@@ -23783,7 +23807,7 @@ interfaz solo pinta lo que el núcleo decide.
 |---|---|---|---|---|
 | CO01 | Guía de redacción de retos y plantillas (del temario, de la guía de autoría del motor y del canon) | 2-3 | FP3, S5 | H1a |
 | CO02 | Prólogo: escenas del andén, taquilla, 17 retos (K97 [usuario FP12]), `J00`, diálogos. **Hecho**, sin publicar hasta que lo juegues (6.15, punto 23) | 4-6 | CO01 | H1a |
-| CO03 | **Un distrito:** plan del Jefe, de 25 a 70 retos con distractores y 3 pistas, de 2 a 12 guiones, caja del distrito (web y escritorio), diálogos, glosario y artículos nuevos. **× 15 distritos** (la parada 6 cuenta como uno con dos salas). **Hecha** la parada 1, con la caja del distrito solo en la web y sin publicar hasta que la juegues (6.15, punto 27) | 8-14 por distrito; **120-210** en total | CO01 y las láminas del distrito | H1-v0.5 |
+| CO03 | **Un distrito:** plan del Jefe, de 25 a 70 retos con distractores y 3 pistas, de 2 a 12 guiones, caja del distrito (web y escritorio), diálogos, glosario y artículos nuevos. **× 15 distritos** (la parada 6 cuenta como uno con dos salas). **Hechas** las paradas 1 y 2, con la caja del distrito solo en la web y sin publicar hasta que las juegues (6.15, puntos 27 y 30) | 8-14 por distrito; **120-210** en total | CO01 y las láminas del distrito | H1-v0.5 |
 | CO04 [canon] | `errores-rustc.toml`: las **47** fichas del Escribano con su traducción. Hay 11; `cargo xtask fichas faltan` dice qué falta para los retos que hay | 6-10 | CO01 | H1-v0.5 |
 | CO05 [canon] | Glosario: unos **120** términos | 3-5 | CO01 | Continuo |
 | CO06 [canon] | **118** insignias: texto, pista de la silueta y recompensa (las condiciones ya están en sistemas §6) | 3-5 | NR07 | H1-v0.6 |
@@ -23812,22 +23836,22 @@ ritmo de producción es **una caja por semana**:
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| A201 | Logo (variantes) e icono de la aplicación | 3-5 | Ninguna | H1 |
-| A202 | Kit de interfaz en SVG y texturas | 4-6 | Ninguna | H1a-H1 |
-| A203 | Iconos «grabado en latón» (unos 55 en el MVP y el resto en la 1.0) | 4-6 | Ninguna | H1 |
+| A201 | Logo (variantes) e icono de la aplicación. **Hechos** el logo (entero, reducido y a una tinta) y el icono en SVG; faltan el logo apilado y los iconos del escritorio | 3-5 | Ninguna | H1 |
+| A202 | Kit de interfaz en SVG y texturas. **Hecho**, con los colores del tema; las texturas son SVG en línea | 4-6 | Ninguna | H1a-H1 |
+| A203 | Iconos «grabado en latón» (unos 55 en el MVP y el resto en la 1.0). **Hechos** 75 | 4-6 | Ninguna | H1 |
 | A204 | Piezas de las láminas D01 a D15 | 8-14 | Ninguna | H1-v0.5 |
-| A205 [canon] | **118** insignias esmaltadas: 3 formas (escudo, círculo, rombo), 4 metales y un dibujo central de ≤ 3 KB cada una (K47). La hoja de ruta estimaba 6-10 JP para 40 | 15-25 [cálculo] | CO06 | H1-v0.6 |
-| A206 | Personajes: 7 bustos con hasta 6 expresiones, cuerpo entero del Jefe, siluetas del jugador | 15-30 | U08 | H1-v0.4 |
-| A207 | Plano de la Línea 1 (SVG accesible) | 2-4 | Ninguna | H1 |
-| A208 | Fileteado: portada, estuche, marco de la apertura | 2-4 | Ninguna | H1 |
+| A205 [canon] | **118** insignias esmaltadas: 3 formas (escudo, círculo, rombo), 4 metales y un dibujo central de ≤ 3 KB cada una (K47). La hoja de ruta estimaba 6-10 JP para 40. **Hechos** la forma, los metales y los dibujos de todas las insignias que hay; quedan las de los distritos sin escribir | 15-25 [cálculo] | CO06 | H1-v0.6 |
+| A206 | Personajes: 7 bustos con hasta 6 expresiones, cuerpo entero del Jefe, siluetas del jugador. **Hechos** los bustos con sus gestos y las siluetas, en SVG | 15-30 | U08 | H1-v0.4 |
+| A207 | Plano de la Línea 1 (SVG accesible). **Hecho**: el plano y la lista del móvil son la misma lista de enlaces | 2-4 | Ninguna | H1 |
+| A208 | Fileteado: portada, estuche, marco de la apertura. **Hecho** el marco y puesto en la portada; faltan el estuche y la apertura | 2-4 | Ninguna | H1 |
 | A210 [nuevo] | Cosméticos y trofeos (sistemas §13): 17 trofeos, 40 sellos, 12 esmaltes, 10 placas, 8 marcos, 13 pañuelos, 6 anillas del llavero y 7 portadas del Cuaderno; llaves en 4 tallas × 3 óxidos | 10-18 | A202 | H2-v0.6 |
 | A301 | Biblioteca de materiales, montajes de luz y guion de render por lotes | 3-5 | S6 | H0 |
 | A302 | ART-T01 puerta de la cámara con 15 pestillos | 3-5 | A301 | H1 |
 | A303 | ART-T02 caja fuerte y su apertura. Tras S6 faltan la secuencia propia de la versión corta (ART-S01b, 5.7.4) y bajar la exposición del marfil del dial (5.9.3) [usuario rev. 1.7] | 3-5 | A301 | H0-H1 |
 | A304 | ART-T03: la hucha (H1, la pide el prólogo), la caja del distrito y la cámara de banco (K127) | 3-5 | A301 | H1-H2 |
 | A305 | ART-T04 cerradura de cristal en corte | 2-4 | A301 | H1 |
-| A306 | ART-T09 Ferro: modelo y fotogramas | 3-5 | A301 | H1-H2 |
-| A307 [canon] | **19** fondos en noche y día con capas (F00 a F15 con F06a y F06b, Fbanco y Fepi). La hoja de ruta estimaba 16-30 JP para 16 | 19-36 [cálculo] | A308 | H1-v0.6 |
+| A306 | ART-T09 Ferro: modelo y fotogramas. **Hecho en SVG**, con su andar en CSS, y no como render (6.15, punto 33) | 3-5 | A301 | H1-H2 |
+| A307 [canon] | **19** fondos en noche y día con capas (F00 a F15 con F06a y F06b, Fbanco y Fepi). La hoja de ruta estimaba 16-30 JP para 16. **Hechos** F00 a F02 en SVG | 19-36 [cálculo] | A308 | H1-v0.6 |
 | A308 [canon] | Kit modular de ciudad, ciudad axonométrica y renders de las 17 obras de Herrumbre | 8-15 | A301 | H2-v0.5 |
 | A309 | Estuche de terciopelo en 3D | 1-2 | A301 | v0.6 |
 
@@ -23835,10 +23859,10 @@ ritmo de producción es **una caja por semana**:
 
 | Id | Paquete | JP | Depende de | Hito |
 |---|---|---|---|---|
-| AU01 | Motor de audio: buses, subtítulos de sonido, mono, modo calma, silencio al perder el foco, bajar al leer. **Hecho** el motor, con su banco `/dev/sonido`; faltan los sonidos sueltos de los ambientes y conectarlo a Ajustes y a las pantallas | 3-5 | AP01 | H1a-H1 |
-| AU02 | Efectos: selección CC0, grabación propia, edición, variaciones | 5-9 | Ninguna | H1-H2 |
-| AU03 | Ambientes de 17 lugares (bucles de más de 60 s) | 6-10 | Ninguna | H1-v0.6 |
-| AU04 | Música del MVP (4 piezas de una capa) | 3-6 | U09 | H1 |
+| AU01 | Motor de audio: buses, subtítulos de sonido, mono, modo calma, silencio al perder el foco, bajar al leer. **Hecho** y conectado a Ajustes y a las pantallas; faltan los sonidos sueltos de los ambientes | 3-5 | AP01 | H1a-H1 |
+| AU02 | Efectos: selección CC0, grabación propia, edición, variaciones. **Hechos** los 21 de H1, sintetizados (`arte/audio/generar.mjs`); faltan escucharlos y las grabaciones propias | 5-9 | Ninguna | H1-H2 |
+| AU03 | Ambientes de 17 lugares (bucles de más de 60 s). **Hechos** los de la estación, los Casilleros y el Mercado, en bucles de 20 a 36 segundos | 6-10 | Ninguna | H1-v0.6 |
+| AU04 | Música del MVP (4 piezas de una capa). **Hechas** las cuatro, sintetizadas; falta escucharlas (6.15, punto 32) | 3-6 | U09 | H1 |
 | AU05 | Música de la 1.0 (18 arreglos del motivo, 4 capas) | 20-40, o encargo | U09 | H2-v0.6 |
 | AU06 | Mezcla final y normalización | 2-4 | Ninguna | H4 |
 
@@ -23876,9 +23900,9 @@ ritmo de producción es **una caja por semana**:
 | QA04 | Tus sesiones de prueba de cada hito (4 sesiones: preparar, jugar con el diario, analizarlo con `cargo xtask diario analizar` y escribir el informe); en la de H1, además, la prueba de comprensión de la pregunta de los datos de uso [usuario U04]. Sin probadores externos [usuario FP9] | 6-10 (+0,5-1 por U04) (era 16,5-25 con las rondas de 3 a 5 personas; la diferencia no se resta de los totales, 7.5.2) | CO09 | H1-H4 |
 | QA05 | Rendimiento en dispositivos reales | 2-4 | Ninguna | H1, H4 |
 | QA06 | Caza de errores en cada hito | 5-10 | Ninguna | Cada hito |
-| DO01 | `CONTRIBUIR.md` (con la licencia que decidiste [usuario U01] y, para quien publique un *fork* con los datos de uso encendidos, la advertencia de que necesita su propio Worker y su propia política [usuario U04]), escalera de contribución, plantillas de *issue* y PR | 2-3 | U01 | H1 |
+| DO01 | `CONTRIBUIR.md` (con la licencia que decidiste [usuario U01] y, para quien publique un *fork* con los datos de uso encendidos, la advertencia de que necesita su propio Worker y su propia política [usuario U04]), escalera de contribución, plantillas de *issue* y PR. **Hecho** | 2-3 | U01 | H1 |
 | DO02 [usuario U05] | `README.md` y `deploy/README.md`: en H1, los dos nombres, el aviso y el registro de cambios de dominio (6.11.5); en H2, la versión de escritorio (cuando tú lo pidas) | 1-2 (sin cambio) | WE04, WE05 (era WE03) | H1 y H2 (era H2) |
-| DO03 | Guía de contenido (cómo escribir un reto) | 2-3 | CO01 | H1 |
+| DO03 | Guía de contenido (cómo escribir un reto). **Hecha**: `contenido/COMO-ESCRIBIR-UN-RETO.md` | 2-3 | CO01 | H1 |
 | DO04 | ADR y registro de *spikes* | 1-2 | Ninguna | Continuo |
 | DO05 | Documentación en el código (`rustdoc`) pensada para «Ver cómo está hecho» | 3-5 | Ninguna | Continuo |
 | DO06 | Notas de versión (unas 8 versiones) | 8 | CI06 | Cada versión |
