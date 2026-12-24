@@ -2,7 +2,7 @@
 id = "R05.23"
 tipo = "compila"
 titulo = "Harina en la báscula"
-nivel = "N1"
+nivel = "N2"
 conceptos = ["C05.9", "C05.5"]
 estado = "borrador"
 enunciado = "La carga pasa por la báscula de la aduana y después se anuncia. ¿Compila este programa? Si no compila, ¿por qué?"
@@ -24,6 +24,7 @@ En la línea 8, `carga` entrega su llave a `pesar`. La función la devuelve en s
 guarde: la taquilla se vacía ahí mismo. En la 9, `carga` sigue con el gancho vacío, y sale el artículo E0382. Con
 `let carga = pesar(carga);` la llave tendría dónde colgarse.
 """
+guion = "G05-harina-en-la-bascula"
 pistas = [
     { herramienta = "estetoscopio", texto = "Una función puede devolver una llave. ¿Qué hace falta para quedarse con ella?" },
     { herramienta = "rayos_x", texto = "La flecha de la línea 1 dice que sale un `String`. Mira qué se hace con él en la línea de la llamada.", lineas = [1, 8] },

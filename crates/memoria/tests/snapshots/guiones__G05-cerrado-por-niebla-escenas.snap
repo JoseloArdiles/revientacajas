@@ -1,0 +1,27 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 5
+   Línea 5: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 6
+   Línea 6: `aviso` (String) es dueño de la taquilla 08: «Hay niebla», 10 de 10 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 aviso: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «Hay niebla», 10 de Some(10), ocupada
+── Paso 3 · línea 7
+   Línea 7: La llave de la taquilla 08 pasa de `aviso` a `faro`. `aviso` ya no se puede usar.
+   bandeja b1 de main
+     c5 aviso: String, movido en la línea 7, gancho vacío
+     c6 faro: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «Hay niebla», 10 de Some(10), ocupada
+── Paso 4 · línea 8
+   Línea 8: Empieza `colgar`: su bandeja se pone encima del mostrador. `aviso` entrega lo que guarda a `cartel`. `aviso` ya no se puede usar. Artículo E0382: `aviso` se usa en la línea 8, pero entregó su llave en la línea 7.
+   bandeja b1 de main
+     c5 aviso: String, movido en la línea 7, gancho vacío
+     c6 faro: String, vivo, llave l4 de t3
+   bandeja b7 de colgar
+     c9 cartel: String, vivo, gancho vacío
+   taquilla t3 n.º 08: «Hay niebla», 10 de Some(10), ocupada
+   ✕ E0382 en la línea 8, relacionadas [6, 7], culpable Some("c5"), piezas ["c6"]

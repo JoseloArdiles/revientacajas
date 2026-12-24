@@ -1,0 +1,101 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.30"
+tipo = "arreglar"
+titulo = "Cerrado por niebla"
+nivel = "N3"
+conceptos = ["C05.7", "C05.4", "C05.5"]
+estado = "borrador"
+enunciado = "El aviso tiene que estar en el tablón y en el faro, pero el Escribano no deja pasar la línea 8. Arregla el programa sin encargar más taquillas de las que hacen falta:"
+codigo = '''
+fn colgar(cartel: String) {
+    println!("En el tablón: {cartel}");
+}
+
+fn main() {
+    let aviso = String::from("Hay niebla");
+    let faro = @@faro:aviso@@;
+    colgar(@@tablon:aviso@@);
+    println!("En el faro: {faro}");
+}
+'''
+libro = "4.1"
+explicacion = """
+`aviso` entrega su llave en la línea 7, y en la 8 ya no tiene qué dar: artículo E0382. Hacen falta dos textos, así que una gemela es
+obligatoria. Pero con una basta: `aviso.clone()` para el faro, y en la 8 `aviso` entrega su propia llave, porque más abajo nadie lo
+vuelve a pedir. Clonar también ahí compilaría, y se encargaría una taquilla para nada.
+"""
+guion = "G05-cerrado-por-niebla"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos textos tiene que haber a la vez? ¿Y cuántas taquillas se encargan ahora?" },
+    { herramienta = "rayos_x", texto = "Las líneas 7 y 8 piden la misma llave. Una gemela hay que encargarla mientras todavía se tiene.", lineas = [7, 8], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Dos dueños con una sola gemela:", codigo = '''
+fn main() {
+    let ruta = String::from("Cabo Sur");
+    let capitana = ruta.clone();
+    let timonel = ruta;
+    println!("{capitana} y {timonel}");
+}
+''', salida = '''
+Cabo Sur y Cabo Sur
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 8 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+En el tablón: Hay niebla
+En el faro: Hay niebla
+'''
+
+[[arreglar.arreglos]]
+zonas = { faro = "aviso.clone()", tablon = "aviso" }
+recomendado = true
+nota = "Una gemela para el faro, y el original, al tablón. Dos textos, dos taquillas."
+
+[[arreglar.arreglos]]
+zonas = { faro = "aviso", tablon = "faro.clone()" }
+nota = "También vale, y cuesta lo mismo: el faro se queda con el original y la gemela se encarga desde ahí, que es donde está la llave."
+
+[[arreglar.arreglos]]
+zonas = { faro = "aviso.clone()", tablon = "aviso.clone()" }
+nota = "Compila, pero encarga dos gemelas. La segunda sobra: `aviso` no se vuelve a usar y puede entregar su propia llave."
+
+[[arreglar.arreglos]]
+zonas = { faro = "aviso.clone()", tablon = "faro.clone()" }
+nota = "Compila, pero encarga dos gemelas, y con una basta: `aviso` conserva su llave y ya no la necesita. En el tablón podía ir esa."
+
+[[arreglar.arreglos]]
+zonas = { faro = "aviso.to_string()", tablon = "aviso" }
+nota = "Funciona, y no encarga ninguna de más. `.clone()` dice mejor lo que haces: encargar una gemela."
+
+[[arreglar.incorrectos]]
+zonas = { faro = "aviso", tablon = "aviso.clone()" }
+malentendido = "clonar-sin-llave"
+feedback = "Con una gemela basta, en eso aciertas. Pero llega una línea tarde: `aviso` ya entregó su llave en la 7, y sin llave no se puede copiar lo de dentro."
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 8 }]
+
+[[arreglar.incorrectos]]
+zonas = { faro = "aviso", tablon = "faro" }
+malentendido = "la-funcion-recibe-una-copia"
+feedback = "Bien visto: la llave la tiene `faro`. Pero `colgar` se la queda, y la línea 9 quiere leer `faro` otra vez. Sigue faltando un texto."
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 9 }]
+
+[[arreglar.incorrectos]]
+zonas = { faro = "aviso.clone()", tablon = "faro" }
+malentendido = "la-funcion-recibe-una-copia"
+feedback = "Ya hay dos taquillas, y con dos basta. Pero entregas justo la que hace falta después: la línea 9 lee `faro`, y `aviso` ya no lo pide nadie."
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 9 }]
+
+[[arreglar.incorrectos]]
+zonas = { faro = "aviso.copy()", tablon = "aviso" }
+malentendido = "copy-es-un-metodo"
+feedback = "El sitio es ese, y hace falta otro texto. Pero `Copy` no se pide: es de los números y pocos más. Un `String` se copia con `.clone()`."
+resultado = "no_compila"
+errores = [{ codigo = "E0599", linea = 7 }]

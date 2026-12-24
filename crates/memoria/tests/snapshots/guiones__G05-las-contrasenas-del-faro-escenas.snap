@@ -1,0 +1,68 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `clave` (String) es dueño de la taquilla 08: «marea», 5 de 5 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 clave: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «marea», 5 de Some(5), ocupada
+── Paso 3 · línea 3
+   Línea 3: `clave` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 clave: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «marea», 5 de Some(5), ocupada
+── Paso 4 · línea 4
+   Línea 4: `clave` (String) es dueño de la taquilla 09: «ancla», 5 de 5 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 clave: String (tapado), vivo, llave l4 de t3
+     c8 clave: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «marea», 5 de Some(5), ocupada
+   taquilla t6 n.º 09: «ancla», 5 de Some(5), ocupada
+── Paso 5 · línea 5
+   Línea 5: Se abre un bloque dentro de la bandeja.
+   bandeja b1 de main
+     c5 clave: String (tapado), vivo, llave l4 de t3
+     c8 clave: String, vivo, llave l7 de t6
+     bloque a9 (línea 5)
+   taquilla t3 n.º 08: «marea», 5 de Some(5), ocupada
+   taquilla t6 n.º 09: «ancla», 5 de Some(5), ocupada
+── Paso 6 · línea 6
+   Línea 6: La llave de la taquilla 09 pasa de `clave` a `nota`. `clave` ya no se puede usar.
+   bandeja b1 de main
+     c5 clave: String (tapado), vivo, llave l4 de t3
+     c8 clave: String, movido en la línea 6, gancho vacío
+     bloque a9 (línea 5)
+     c10 nota: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «marea», 5 de Some(5), ocupada
+   taquilla t6 n.º 09: «ancla», 5 de Some(5), ocupada
+── Paso 7 · línea 7
+   Línea 7: `nota` mira su taquilla, la 09: tiene la llave.
+   bandeja b1 de main
+     c5 clave: String (tapado), vivo, llave l4 de t3
+     c8 clave: String, movido en la línea 6, gancho vacío
+     bloque a9 (línea 5)
+     c10 nota: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «marea», 5 de Some(5), ocupada
+   taquilla t6 n.º 09: «ancla», 5 de Some(5), ocupada
+── Paso 8 · línea 8
+   Línea 8: La taquilla 09 se vacía. Se cierra el bloque.
+   bandeja b1 de main
+     c5 clave: String (tapado), vivo, llave l4 de t3
+     c8 clave: String, movido en la línea 6, gancho vacío
+   taquilla t3 n.º 08: «marea», 5 de Some(5), ocupada
+   taquilla t6 n.º 09: «ancla», 5 de Some(5), vaciada en la línea 8
+── Paso 9 · línea 9
+   Línea 9: No cambia nada en la memoria.
+   bandeja b1 de main
+     c5 clave: String (tapado), vivo, llave l4 de t3
+     c8 clave: String, movido en la línea 6, gancho vacío
+   taquilla t3 n.º 08: «marea», 5 de Some(5), ocupada
+   taquilla t6 n.º 09: «ancla», 5 de Some(5), vaciada en la línea 8
+── Paso 10 · línea 10
+   Línea 10: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «marea», 5 de Some(5), vaciada en la línea 10
+   taquilla t6 n.º 09: «ancla», 5 de Some(5), vaciada en la línea 8

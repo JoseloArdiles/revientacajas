@@ -1,0 +1,49 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 7
+   Línea 7: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 8
+   Línea 8: `carga` (String) es dueño de la taquilla 08: «mapas», 5 de 5 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 carga: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «mapas», 5 de Some(5), ocupada
+── Paso 3 · línea 9
+   Línea 9: Empieza `tasar`: su bandeja se pone encima del mostrador. La llave de la taquilla 08 pasa de `carga` a `caja`. `carga` ya no se puede usar.
+   bandeja b1 de main
+     c5 carga: String, movido en la línea 9, gancho vacío
+   bandeja b6 de tasar
+     c8 caja: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «mapas», 5 de Some(5), ocupada
+── Paso 4 · línea 2
+   Línea 2: `caja` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 carga: String, movido en la línea 9, gancho vacío
+   bandeja b6 de tasar
+     c8 caja: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «mapas», 5 de Some(5), ocupada
+── Paso 5 · línea 3
+   Línea 3: `tasa` (u32) guarda 30 en la bandeja.
+   bandeja b1 de main
+     c5 carga: String, movido en la línea 9, gancho vacío
+   bandeja b6 de tasar
+     c8 caja: String, vivo, llave l4 de t3
+     c9 tasa: u32, vivo, valor 30
+   taquilla t3 n.º 08: «mapas», 5 de Some(5), ocupada
+── Paso 6 · línea 4
+   Línea 4: La llave de la taquilla 08 pasa de `caja` a `nota.0`. `caja` ya no se puede usar. `nota.1` recibe una fotocopia de `tasa`: las dos valen. Termina `tasar`: su bandeja se retira del mostrador. `nota` ((String, u32)) guarda ("mapas", 30) en la bandeja. Dentro va la llave de la taquilla 08.
+   bandeja b1 de main
+     c5 carga: String, movido en la línea 9, gancho vacío
+     c12 nota: (String, u32), vivo, ("mapas", 30)
+   taquilla t3 n.º 08: «mapas», 5 de Some(5), ocupada
+── Paso 7 · línea 10
+   Línea 10: `nota.0` mira su taquilla, la 08: tiene la llave. Se lee `nota.1`: vale 30.
+   bandeja b1 de main
+     c5 carga: String, movido en la línea 9, gancho vacío
+     c12 nota: (String, u32), vivo, ("mapas", 30)
+   taquilla t3 n.º 08: «mapas», 5 de Some(5), ocupada
+── Paso 8 · línea 11
+   Línea 11: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «mapas», 5 de Some(5), vaciada en la línea 11

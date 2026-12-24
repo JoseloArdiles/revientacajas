@@ -1,0 +1,71 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G05-del-muelle-al-cartel a 320 de ancho, 382 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×76
+   b1             bandeja de main                            (8, 36) 304×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×76
+   b1             bandeja de main                            (8, 36) 304×88
+   c4             casillero muelle Vivo                      (18, 62) 284×48 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 312) 304×62
+   r3             rótulo «Muelle 3»                          (18, 340) 80×26 halo
+   k-r3-0         Rotulo: (294, 86) → (58, 340)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×92
+   b1             bandeja de main                            (8, 36) 304×144
+   c4             casillero muelle Vivo                      (18, 62) 284×48 halo
+   c7             casillero cartel Vivo                      (18, 118) 284×48 halo
+   t5             taquilla 08 «Muelle 3» (8 casillas)        (8, 232) 140×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 312) 304×62
+   r3             rótulo «Muelle 3»                          (18, 340) 80×26
+   l6             llave de la 08                             (266, 128) 28×28 halo
+   k-r3-0         Rotulo: (294, 86) → (58, 340)
+   k-l6           Llave: (280, 156) → (32, 232)
+── Paso 4 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×92
+   b1             bandeja de main                            (8, 36) 304×144
+   c4             casillero muelle Vivo                      (18, 62) 284×48
+   c7             casillero cartel Vivo                      (18, 118) 284×48 halo
+   t5             taquilla 08 «Muelle 3, cerrado» (17 casillas) (8, 232) 284×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 312) 304×62
+   r3             rótulo «Muelle 3»                          (18, 340) 80×26
+   l6             llave de la 08                             (266, 128) 28×28
+   k-r3-0         Rotulo: (294, 86) → (58, 340)
+   k-l6           Llave: (280, 156) → (32, 232)
+── Paso 5 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×92
+   b1             bandeja de main                            (8, 36) 304×144
+   c4             casillero muelle Vivo                      (18, 62) 284×48 halo
+   c7             casillero cartel Vivo                      (18, 118) 284×48
+   t5             taquilla 08 «Muelle 3, cerrado» (17 casillas) (8, 232) 284×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 312) 304×62
+   r3             rótulo «Muelle 3»                          (18, 340) 80×26
+   l6             llave de la 08                             (266, 128) 28×28
+   k-r3-0         Rotulo: (294, 86) → (58, 340)
+   k-l6           Llave: (280, 156) → (32, 232)
+── Paso 6 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×92
+   b1             bandeja de main                            (8, 36) 304×144
+   c4             casillero muelle Vivo                      (18, 62) 284×48
+   c7             casillero cartel Vivo                      (18, 118) 284×48 halo
+   t5             taquilla 08 «Muelle 3, cerrado» (17 casillas) (8, 232) 284×64
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 312) 304×62
+   r3             rótulo «Muelle 3»                          (18, 340) 80×26
+   l6             llave de la 08                             (266, 128) 28×28
+   k-r3-0         Rotulo: (294, 86) → (58, 340)
+   k-l6           Llave: (280, 156) → (32, 232)
+── Paso 7 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×92
+   t5             taquilla 08 «» (17 casillas)               (8, 232) 284×64 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 312) 304×62
+   r3             rótulo «Muelle 3»                          (18, 340) 80×26

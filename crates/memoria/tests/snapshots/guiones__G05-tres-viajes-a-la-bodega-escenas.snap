@@ -1,0 +1,86 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 5
+   Línea 5: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 6
+   Línea 6: `bodega` (u32) guarda 2 en la bandeja.
+   bandeja b1 de main
+     c3 bodega: u32, vivo, valor 2
+── Paso 3 · línea 7
+   Línea 7: `vino` (String) es dueño de la taquilla 08: «vino», 4 de 4 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c3 bodega: u32, vivo, valor 2
+     c6 vino: String, vivo, llave l5 de t4
+   taquilla t4 n.º 08: «vino», 4 de Some(4), ocupada
+── Paso 4 · línea 8
+   Línea 8: `miel` (String) es dueño de la taquilla 09: «miel», 4 de 4 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c3 bodega: u32, vivo, valor 2
+     c6 vino: String, vivo, llave l5 de t4
+     c9 miel: String, vivo, llave l8 de t7
+   taquilla t4 n.º 08: «vino», 4 de Some(4), ocupada
+   taquilla t7 n.º 09: «miel», 4 de Some(4), ocupada
+── Paso 5 · línea 9
+   Línea 9: Empieza `subir`: su bandeja se pone encima del mostrador. La llave de la taquilla 08 pasa de `vino` a `bulto`. `vino` ya no se puede usar. `bodega` recibe una fotocopia de `bodega`: las dos valen.
+   bandeja b1 de main
+     c3 bodega: u32, vivo, valor 2
+     c6 vino: String, movido en la línea 9, gancho vacío
+     c9 miel: String, vivo, llave l8 de t7
+   bandeja b10 de subir
+     c12 bulto: String, vivo, llave l5 de t4
+     c13 bodega: u32, vivo, valor 2
+   taquilla t4 n.º 08: «vino», 4 de Some(4), ocupada
+   taquilla t7 n.º 09: «miel», 4 de Some(4), ocupada
+── Paso 6 · línea 3
+   Línea 3: La taquilla 08 se vacía. Termina `subir`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c3 bodega: u32, vivo, valor 2
+     c6 vino: String, movido en la línea 9, gancho vacío
+     c9 miel: String, vivo, llave l8 de t7
+   taquilla t4 n.º 08: «vino», 4 de Some(4), vaciada en la línea 3
+   taquilla t7 n.º 09: «miel», 4 de Some(4), ocupada
+── Paso 7 · línea 10
+   Línea 10: Empieza `subir`: su bandeja se pone encima del mostrador. La llave de la taquilla 09 pasa de `miel` a `bulto`. `miel` ya no se puede usar. `bodega` recibe una fotocopia de `bodega`: las dos valen.
+   bandeja b1 de main
+     c3 bodega: u32, vivo, valor 2
+     c6 vino: String, movido en la línea 9, gancho vacío
+     c9 miel: String, movido en la línea 10, gancho vacío
+   bandeja b14 de subir
+     c16 bulto: String, vivo, llave l8 de t7
+     c17 bodega: u32, vivo, valor 2
+   taquilla t4 n.º 08: «vino», 4 de Some(4), vaciada en la línea 3
+   taquilla t7 n.º 09: «miel», 4 de Some(4), ocupada
+── Paso 8 · línea 2
+   Línea 2: Se lee `bodega`: vale 2. `bulto` mira su taquilla, la 09: tiene la llave.
+   bandeja b1 de main
+     c3 bodega: u32, vivo, valor 2
+     c6 vino: String, movido en la línea 9, gancho vacío
+     c9 miel: String, movido en la línea 10, gancho vacío
+   bandeja b14 de subir
+     c16 bulto: String, vivo, llave l8 de t7
+     c17 bodega: u32, vivo, valor 2
+   taquilla t4 n.º 08: «vino», 4 de Some(4), vaciada en la línea 3
+   taquilla t7 n.º 09: «miel», 4 de Some(4), ocupada
+── Paso 9 · línea 3
+   Línea 3: La taquilla 09 se vacía. Termina `subir`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c3 bodega: u32, vivo, valor 2
+     c6 vino: String, movido en la línea 9, gancho vacío
+     c9 miel: String, movido en la línea 10, gancho vacío
+   taquilla t4 n.º 08: «vino», 4 de Some(4), vaciada en la línea 3
+   taquilla t7 n.º 09: «miel», 4 de Some(4), vaciada en la línea 3
+── Paso 10 · línea 11
+   Línea 11: Empieza `subir`: su bandeja se pone encima del mostrador. `vino` entrega lo que guarda a `bulto`. `vino` ya no se puede usar. `bodega` recibe una fotocopia de `bodega`: las dos valen. Artículo E0382: `vino` se usa en la línea 11, pero entregó su llave en la línea 9.
+   bandeja b1 de main
+     c3 bodega: u32, vivo, valor 2
+     c6 vino: String, movido en la línea 9, gancho vacío
+     c9 miel: String, movido en la línea 10, gancho vacío
+   bandeja b18 de subir
+     c20 bulto: String, vivo, gancho vacío
+     c21 bodega: u32, vivo, valor 2
+   taquilla t4 n.º 08: «vino», 4 de Some(4), vaciada en la línea 3
+   taquilla t7 n.º 09: «miel», 4 de Some(4), vaciada en la línea 3
+   ✕ E0382 en la línea 11, relacionadas [7, 9], culpable Some("c6"), piezas []

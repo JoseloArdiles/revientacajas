@@ -1,0 +1,75 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `ancla` (String) es dueño de la taquilla 08: «hierro», 6 de 6 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 ancla: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «hierro», 6 de Some(6), ocupada
+── Paso 3 · línea 3
+   Línea 3: `bulto` (String) es dueño de la taquilla 09: «seda», 4 de 4 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 ancla: String, vivo, llave l4 de t3
+     c8 bulto: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «hierro», 6 de Some(6), ocupada
+   taquilla t6 n.º 09: «seda», 4 de Some(4), ocupada
+── Paso 4 · línea 4
+   Línea 4: Se abre un bloque dentro de la bandeja.
+   bandeja b1 de main
+     c5 ancla: String, vivo, llave l4 de t3
+     c8 bulto: String, vivo, llave l7 de t6
+     bloque a9 (línea 4)
+   taquilla t3 n.º 08: «hierro», 6 de Some(6), ocupada
+   taquilla t6 n.º 09: «seda», 4 de Some(4), ocupada
+── Paso 5 · línea 5
+   Línea 5: La llave de la taquilla 08 pasa de `ancla` a `caja`. `ancla` ya no se puede usar.
+   bandeja b1 de main
+     c5 ancla: String, movido en la línea 5, gancho vacío
+     c8 bulto: String, vivo, llave l7 de t6
+     bloque a9 (línea 4)
+     c10 caja: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «hierro», 6 de Some(6), ocupada
+   taquilla t6 n.º 09: «seda», 4 de Some(4), ocupada
+── Paso 6 · línea 6
+   Línea 6: `caja` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 ancla: String, movido en la línea 5, gancho vacío
+     c8 bulto: String, vivo, llave l7 de t6
+     bloque a9 (línea 4)
+     c10 caja: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «hierro», 6 de Some(6), ocupada
+   taquilla t6 n.º 09: «seda», 4 de Some(4), ocupada
+── Paso 7 · línea 7
+   Línea 7: La taquilla 08 se vacía. Se cierra el bloque.
+   bandeja b1 de main
+     c5 ancla: String, movido en la línea 5, gancho vacío
+     c8 bulto: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «hierro», 6 de Some(6), vaciada en la línea 7
+   taquilla t6 n.º 09: «seda», 4 de Some(4), ocupada
+── Paso 8 · línea 8
+   Línea 8: `saco` (String) es dueño de la taquilla 10: «sal», 3 de 3 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 ancla: String, movido en la línea 5, gancho vacío
+     c8 bulto: String, vivo, llave l7 de t6
+     c13 saco: String, vivo, llave l12 de t11
+   taquilla t3 n.º 08: «hierro», 6 de Some(6), vaciada en la línea 7
+   taquilla t6 n.º 09: «seda», 4 de Some(4), ocupada
+   taquilla t11 n.º 10: «sal», 3 de Some(3), ocupada
+── Paso 9 · línea 9
+   Línea 9: `bulto` mira su taquilla, la 09: tiene la llave. `saco` mira su taquilla, la 10: tiene la llave.
+   bandeja b1 de main
+     c5 ancla: String, movido en la línea 5, gancho vacío
+     c8 bulto: String, vivo, llave l7 de t6
+     c13 saco: String, vivo, llave l12 de t11
+   taquilla t3 n.º 08: «hierro», 6 de Some(6), vaciada en la línea 7
+   taquilla t6 n.º 09: «seda», 4 de Some(4), ocupada
+   taquilla t11 n.º 10: «sal», 3 de Some(3), ocupada
+── Paso 10 · línea 10
+   Línea 10: La taquilla 10 se vacía. La taquilla 09 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «hierro», 6 de Some(6), vaciada en la línea 7
+   taquilla t6 n.º 09: «seda», 4 de Some(4), vaciada en la línea 10
+   taquilla t11 n.º 10: «sal», 3 de Some(3), vaciada en la línea 10

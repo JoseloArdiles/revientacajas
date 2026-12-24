@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.31"
+tipo = "opcion_multiple"
+titulo = "Tres cargas en el muelle"
+nivel = "N3"
+conceptos = ["C05.8", "C05.4"]
+estado = "borrador"
+enunciado = "Este programa encarga tres taquillas: para el hierro, para la seda y para la sal. ¿En qué orden se vacían?"
+codigo = '''
+fn main() {
+    let ancla = String::from("hierro");
+    let bulto = String::from("seda");
+    {
+        let caja = ancla;
+        println!("Dentro: {caja}");
+    }
+    let saco = String::from("sal");
+    println!("Fuera: {bulto} y {saco}");
+}
+'''
+libro = "4.1"
+explicacion = """
+Una taquilla se vacía en la `}` de quien tiene la llave en ese momento. La del hierro la encargó `ancla`, pero la línea 5 le dio la
+llave a `caja`, que vive en el bloque de dentro: se vacía en la 7. Las otras dos son de `main` y esperan a la 10. En una misma `}` se
+recoge del revés: primero `saco`, que llegó el último, y después `bulto`.
+"""
+guion = "G05-tres-cargas-en-el-muelle"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Para cada taquilla, dos preguntas: ¿quién es el último que tiene su llave? ¿En qué `}` se va?" },
+    { herramienta = "rayos_x", texto = "Hay un `=` dentro del bloque. Mira de dónde viene esa llave y en qué línea se cierra el bloque.", lineas = [2, 5, 7], paso_guion = 5 },
+    { herramienta = "chuleta", texto = "Si `a` y `b` nacen en ese orden y en el mismo bloque, en su `}` se vacía primero la taquilla de `b` y después la de `a`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Dentro: hierro
+Fuera: seda y sal
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "Sal, seda y hierro"
+malentendido = "el-dueno-es-quien-lo-creo"
+feedback = "Es del revés de como llegaron, y con tres dueños en `main` sería eso. Pero la llave del hierro ya no es de `ancla`: la tiene `caja`, que se va en la línea 7."
+
+[[opcion_multiple.opciones]]
+texto = "Hierro, seda y sal"
+malentendido = "orden-de-liberacion-inventado"
+feedback = "El hierro va primero, y eso era lo difícil. Las otras dos se van en la misma `}`, y ahí se recoge del revés: `saco` llegó el último, así que sale antes que `bulto`."
+
+[[opcion_multiple.opciones]]
+texto = "Las tres a la vez, al final"
+malentendido = "liberacion-diferida"
+feedback = "Cada una tiene su momento. La del hierro ni siquiera coincide con la sal: se vacía en la línea 7, y la sal se encarga en la 8."
+
+[[opcion_multiple.opciones]]
+texto = "Hierro, sal y seda"
+correcta = true
+al_acertar = "Eso es: primero la que se fue al bloque, y después las de `main`, del revés."
+
+[porque]
+razones = [
+    { texto = "Todas esperan a la `}` de `main`, porque ahí se encargaron", malentendido = "el-dueno-es-quien-lo-creo" },
+    { texto = "Se vacían en el mismo orden en que se encargaron", malentendido = "orden-de-liberacion-inventado" },
+    { texto = "Cada una espera a la `}` de quien tiene su llave", correcta = true },
+]

@@ -1,0 +1,66 @@
+# Guion G05-la-cuenta-de-las-sardinas: la lámina de R05.35, con su mismo código y los huecos ya rellenos. Un número y una llave
+# vuelven en la misma tupla, y el orden lo dice quien la recibe (C05.9). Compila.
+id = "G05-la-cuenta-de-las-sardinas"
+titulo = "La cuenta de las sardinas"
+escena = "memoria"
+codigo = '''
+fn contar(carga: String) -> (u32, String) {
+    let total: u32 = 4 * 3;
+    (total, carga)
+}
+
+fn main() {
+    let carga = String::from("sardinas");
+    let par = contar(carga);
+    println!("{} cajas de {}", par.0, par.1);
+}
+'''
+resultado = { tipo = "compila", salida = "12 cajas de sardinas\n" }
+
+[[paso]]
+linea = 6
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "declarar", variable = "carga", tipo = "String", valor = { texto = "sardinas" } }]
+narracion = "`carga` tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "entrar", funcion = "contar", firma = 1, argumentos = [
+        { parametro = "carga", tipo = "String", valor = { mover = "carga" } },
+    ] },
+]
+narracion = "Entra la llave. La firma promete dos cosas a la vuelta: primero un número y después un texto."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "total", tipo = "u32", valor = { entero = 12 } }]
+narracion = "Cuatro filas de tres son 12. La cuenta se queda en la bandeja de la función."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "volver", valor = { tupla = [
+        { copiar = "total" },
+        { mover = "carga" },
+    ] }, a = "par" },
+]
+narracion = "Sale la tupla, en el orden prometido. Del número va una fotocopia, y del texto, su llave."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "usar", variable = "par.0" },
+    { op = "usar", variable = "par.1" },
+    { op = "imprimir", texto = "12 cajas de sardinas" },
+]
+narracion = "La frase empieza por `par.0`, el número, y acaba con `par.1`, que tiene la llave."
+
+[[paso]]
+linea = 10
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va `par`, con la llave dentro, y la 08 se vacía."

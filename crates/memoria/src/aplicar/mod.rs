@@ -1145,13 +1145,26 @@ impl Mesa<'_> {
     }
 
     /// Lo que hace falta para cambiar una taquilla: que siga ahí, permiso y que nadie la mire.
-    /// `None`: ya no está.
+    /// `None`: ya no está, o no hay permiso y no se cambia.
     fn con_obra(&mut self, sitio: &Sitio) -> Hecho<Option<Id>> {
         self.permiso_de_obra(sitio, "no se puede cambiar");
         self.acceso(sitio, Acceso::Prestar(TipoPase::Obra));
         self.usa(&sitio.raiz);
-        match self.e.contenido(&sitio.destino) {
-            Some(Contenido::Llave { taquilla, .. }) => Ok(Some(taquilla.clone())),
+        match self.e.contenido(&sitio.destino).cloned() {
+            Some(Contenido::Llave { taquilla, .. }) => {
+                let porque = match sitio.permiso {
+                    Permiso::Abierto | Permiso::Obra => return Ok(Some(taquilla)),
+                    Permiso::Visita => "se llega con un pase de visita, y con él solo se mira",
+                    Permiso::Lacrado => "el casillero de su dueño está lacrado (no es `mut`)",
+                };
+                // El Escribano ya ha dicho que no: lo de dentro se queda como estaba.
+                let numero = self.numero(&taquilla);
+                self.cambio(
+                    &taquilla,
+                    format!("La taquilla {numero:02} no cambia: {porque}."),
+                );
+                Ok(None)
+            }
             Some(Contenido::Nada) => Ok(None),
             // Detrás de un error: era un campo de algo que ya se entregó.
             None if !matches!(

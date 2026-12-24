@@ -1,7 +1,14 @@
 #:schema ../../esquema/distrito.schema.json
-# Parada 5 de la Línea 1 (canon c.1): la propiedad. Tiene su plan, las cinco preguntas que hace (R05.4 y de R05.7 a
-# R05.10), los retos que fija el temario (de R05.1 a R05.6) y el minijuego M1; faltan las cajas, las escenas y la caja del
-# distrito. Hasta entonces, en el plano sale «Sin servicio todavía».
+# Parada 5 de la Línea 1 (canon c.1): la propiedad. Una hucha de cuatro ruedas, dos cajas fuertes de cinco y la caja del
+# distrito.
+#
+# Catorce ranuras para nueve llaves, con tres variantes cada una menos la de C05.9 en N2, que tiene dos. La hucha entrega la
+# llave de las tres maneras (al dueño, con `=` y a una función). La aduana distingue lo que se copia de lo que se mueve, y
+# termina preguntando qué copia sobra. El muelle pregunta dos veces por la hora del cierre (C05.8): primero cuándo se vacía
+# una taquilla y después en qué orden, con bloques y variables tapadas.
+#
+# R05.10 solo lo pregunta el plan, y R05.56 sale en la práctica y en el repaso.
+# R05.47, R05.48 y R05.49 son pasos de la caja del distrito.
 id = "05-el-puerto"
 parada = 5
 nombre = "El Puerto"
@@ -16,6 +23,44 @@ etapa_relacionada = "etapa07_struct_caja"
 desbloqueo = { tras = ["04-cocheras-del-tranvia"] }
 pestillo = "Una llave, un dueño"
 insignia = "una_llave_un_dueno"
+
+[[cajas]]
+id = "consigna"
+nombre = "La hucha de la consigna"
+aspecto = "hucha"
+clase = "obligatoria"
+ranuras = [
+    { concepto = "C05.1", nivel = "N1", variantes = ["R05.7", "R05.11", "R05.12"] },
+    { concepto = "C05.3", nivel = "N1", variantes = ["R05.8", "R05.13", "R05.14"] },
+    { concepto = "C05.4", nivel = "N2", variantes = ["R05.53", "R05.18", "R05.19"] },
+    { concepto = "C05.5", nivel = "N1", variantes = ["R05.9", "R05.54", "R05.58"] },
+]
+
+[[cajas]]
+id = "aduana"
+nombre = "La aduana del muelle"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+ranuras = [
+    { concepto = "C05.2", nivel = "N2", variantes = ["R05.57", "R05.16", "R05.17"] },
+    { concepto = "C05.7", nivel = "N1", variantes = ["R05.4", "R05.55", "R05.15"] },
+    { concepto = "C05.6", nivel = "N2", variantes = ["R05.2", "R05.20", "R05.21"] },
+    { concepto = "C05.9", nivel = "N2", variantes = ["R05.23", "R05.24"] },
+    { concepto = "C05.7", nivel = "N3", variantes = ["R05.28", "R05.29", "R05.30"] },
+]
+
+[[cajas]]
+id = "muelle"
+nombre = "La caja del último muelle"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+ranuras = [
+    { concepto = "C05.3", nivel = "N2", variantes = ["R05.1", "R05.25", "R05.26"] },
+    { concepto = "C05.5", nivel = "N2", variantes = ["R05.3", "R05.6", "R05.27"] },
+    { concepto = "C05.8", nivel = "N2", variantes = ["R05.5", "R05.51", "R05.22"] },
+    { concepto = "C05.8", nivel = "N3", variantes = ["R05.31", "R05.32", "R05.33"] },
+    { concepto = "C05.9", nivel = "N3", variantes = ["R05.34", "R05.35", "R05.36"] },
+]
 
 [caja_del_distrito]
 montaje = "J05m"

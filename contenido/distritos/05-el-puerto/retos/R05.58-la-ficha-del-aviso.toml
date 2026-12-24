@@ -1,16 +1,16 @@
 #:schema ../../../esquema/reto.schema.json
 id = "R05.58"
 tipo = "leer_ficha"
-titulo = "La ficha del maletín"
+titulo = "La ficha del aviso"
 nivel = "N1"
 conceptos = ["C05.5"]
 estado = "borrador"
-enunciado = "Lee la ficha del Escribano del programa de «Guardar sin perder el botín» y contesta a cada pregunta:"
+enunciado = "Lee la ficha del Escribano sobre el aviso de niebla y contesta a cada pregunta:"
 libro = "4.1"
 explicacion = """
 La primera línea dice **qué pasó** (artículo E0382). La flecha `-->` dice **dónde**: línea 8. Las
-marcas `---` cuentan la historia: en la 7 `botin` entrega la llave a `guardar`. El `help:` propone
-`.clone()`: funciona, pero no siempre es lo mejor.
+marcas `---` cuentan la historia: en la 7, `aviso` entrega la llave a `faro`, y en la 8 ya no tiene nada que dar a
+`colgar`. El `help:` propone `.clone()`: una taquilla gemela.
 """
 pistas = [
     { herramienta = "estetoscopio", texto = "Una ficha se lee de arriba abajo: primero el artículo, después la flecha." },
@@ -19,7 +19,7 @@ pistas = [
 ]
 
 [leer_ficha]
-de = "R05.52"
+de = "R05.30"
 preguntas = [
     { tipo = "codigo" },
     { tipo = "linea_principal" },

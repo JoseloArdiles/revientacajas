@@ -1,0 +1,65 @@
+# Guion G05-dos-bultos-y-una-ventanilla: la lámina de R05.36, con su mismo código. Entran dos llaves y vuelve una (C05.9). No
+# compila: E0382 al pedir la que no ha vuelto.
+id = "G05-dos-bultos-y-una-ventanilla"
+titulo = "Dos bultos y una ventanilla"
+escena = "memoria"
+codigo = '''
+fn pasar(a: String, b: String) -> String {
+    println!("Se queda: {a}");
+    b
+}
+
+fn main() {
+    let farol = String::from("farol");
+    let mapa = String::from("mapa");
+    let vuelta = pasar(farol, mapa);
+    println!("Sale: {vuelta}");
+    println!("Sale: {farol}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0382", linea = 11 }] }
+
+[[paso]]
+linea = 6
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "declarar", variable = "farol", tipo = "String", valor = { texto = "farol" } }]
+narracion = "`farol` tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 8
+ops = [{ op = "declarar", variable = "mapa", tipo = "String", valor = { texto = "mapa" } }]
+narracion = "Y `mapa`, la de la 09."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "entrar", funcion = "pasar", firma = 1, argumentos = [
+        { parametro = "a", tipo = "String", valor = { mover = "farol" } },
+        { parametro = "b", tipo = "String", valor = { mover = "mapa" } },
+    ] },
+]
+narracion = "Entran las dos llaves: la del farol, en `a`, y la del mapa, en `b`. A la vuelta, la firma promete un solo `String`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "usar", variable = "a" }]
+narracion = "`a` lee su taquilla. Imprimir no la gasta."
+
+[[paso]]
+linea = 3
+ops = [{ op = "volver", valor = { mover = "b" }, a = "vuelta" }]
+narracion = "Sale la llave del mapa, y la guarda `vuelta`. La del farol se queda en la función: al retirarse la bandeja, la 08 se vacía."
+
+[[paso]]
+linea = 10
+ops = [{ op = "usar", variable = "vuelta" }]
+narracion = "`vuelta` tiene la llave del mapa. Hasta aquí, todo en orden."
+
+[[paso]]
+linea = 11
+ops = [{ op = "usar", variable = "farol" }]
+narracion = "Se pide el farol, y su llave no ha vuelto: se entregó en la línea 9. Artículo E0382."

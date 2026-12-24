@@ -1,0 +1,54 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G05-la-copia-del-palanca a 480 de ancho, 292 de alto
+── Paso 1 · línea 11
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
+   b1             bandeja de main                            (8, 36) 213×56 halo
+── Paso 2 · línea 12
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
+   b1             bandeja de main                            (8, 36) 213×88
+   c5             casillero carga Vivo                       (18, 62) 193×48 halo
+   t3             taquilla 08 «relojes» (7 casillas)         (259, 36) 124×64 halo
+   l4             llave de la 08                             (175, 72) 28×28 halo
+   k-l4           Llave: (203, 86) → (259, 69)
+── Paso 3 · línea 13
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
+   b6             bandeja de revisar                         (8, 36) 213×88 halo
+   c8             casillero bulto Vivo                       (18, 62) 193×48 halo
+   b1             bandeja de main                            (8, 132) 213×88
+   c5             casillero carga Movido { linea: 13 }       (18, 158) 193×48 halo
+   t3             taquilla 08 «relojes» (7 casillas)         (259, 36) 124×64
+   l4             llave de la 08                             (175, 72) 28×28 halo
+   k-l4           Llave: (203, 86) → (259, 69)
+── Paso 4 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
+   b6             bandeja de revisar                         (8, 36) 213×144
+   c8             casillero bulto Vivo                       (18, 62) 193×48 halo
+   c9             casillero peso Vivo                        (18, 118) 193×48 halo
+   b1             bandeja de main                            (8, 188) 213×88
+   c5             casillero carga Movido { linea: 13 }       (18, 214) 193×48
+   t3             taquilla 08 «relojes» (7 casillas)         (259, 36) 124×64
+   l4             llave de la 08                             (175, 72) 28×28
+   k-l4           Llave: (203, 86) → (259, 69)
+── Paso 5 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
+   b1             bandeja de main                            (8, 36) 213×144
+   c5             casillero carga Movido { linea: 13 }       (18, 62) 193×48
+   c10            casillero peso Vivo                        (18, 118) 193×48 halo
+   t3             taquilla 08 «» (7 casillas)                (259, 36) 124×64 halo
+── Paso 6 · línea 14
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
+   b11            bandeja de sellar                          (8, 36) 213×88 halo
+   c13            casillero bulto Vivo                       (18, 62) 193×48 halo
+   b1             bandeja de main                            (8, 132) 213×144
+   c5             casillero carga Movido { linea: 13 }       (18, 158) 193×48 halo ✕
+   c10            casillero peso Vivo                        (18, 214) 193×48 realce
+   t3             taquilla 08 «» (7 casillas)                (259, 36) 124×64

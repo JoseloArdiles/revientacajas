@@ -1,0 +1,51 @@
+# Guion G05-harina-en-la-bascula: la lámina de R05.23, con su mismo código. No compila: la llave vuelve y nadie la guarda (C05.9).
+id = "G05-harina-en-la-bascula"
+titulo = "Harina en la báscula"
+escena = "memoria"
+codigo = '''
+fn pesar(saco: String) -> String {
+    println!("En la báscula: {saco}");
+    saco
+}
+
+fn main() {
+    let carga = String::from("harina");
+    pesar(carga);
+    println!("De vuelta: {carga}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0382", linea = 9 }] }
+
+[[paso]]
+linea = 6
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "declarar", variable = "carga", tipo = "String", valor = { texto = "harina" } }]
+narracion = "`carga` tiene la llave de la taquilla 08."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "entrar", funcion = "pesar", firma = 1, argumentos = [
+        { parametro = "saco", tipo = "String", valor = { mover = "carga" } },
+    ] },
+]
+narracion = "`pesar` pide un `String`: la llave pasa a `saco`, y `carga` se queda con el gancho vacío."
+
+[[paso]]
+linea = 2
+ops = [{ op = "usar", variable = "saco" }]
+narracion = "Se lee el saco. Imprimir solo mira: la llave sigue en `saco`."
+
+[[paso]]
+linea = 3
+ops = [{ op = "volver", valor = { mover = "saco" } }]
+narracion = "`pesar` devuelve la llave, pero en la línea 8 no hay ningún `let` que la recoja. Sin dueño, la taquilla se vaciaría aquí mismo."
+
+[[paso]]
+linea = 9
+ops = [{ op = "usar", variable = "carga" }]
+narracion = "`carga` sigue con el gancho vacío: la llave no vuelve sola a su sitio. Artículo E0382."

@@ -1,0 +1,67 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 9
+   Línea 9: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 10
+   Línea 10: `proa` (String) es dueño de la taquilla 08: «mapas», 5 de 5 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 proa: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «mapas», 5 de Some(5), ocupada
+── Paso 3 · línea 11
+   Línea 11: `popa` (String) es dueño de la taquilla 09: «cabos», 5 de 5 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 proa: String, vivo, llave l4 de t3
+     c8 popa: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «mapas», 5 de Some(5), ocupada
+   taquilla t6 n.º 09: «cabos», 5 de Some(5), ocupada
+── Paso 4 · línea 12
+   Línea 12: Empieza `cargar_el_barco`: su bandeja se pone encima del mostrador. La llave de la taquilla 08 pasa de `proa` a `primera`. `proa` ya no se puede usar. La llave de la taquilla 09 pasa de `popa` a `segunda`. `popa` ya no se puede usar.
+   bandeja b1 de main
+     c5 proa: String, movido en la línea 12, gancho vacío
+     c8 popa: String, movido en la línea 12, gancho vacío
+   bandeja b9 de cargar_el_barco
+     c11 mut primera: String, vivo, llave l4 de t3
+     c12 segunda: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «mapas», 5 de Some(5), ocupada
+   taquilla t6 n.º 09: «cabos», 5 de Some(5), ocupada
+── Paso 5 · línea 5
+   Línea 5: Cambia la taquilla 08 a través de su dueño, `primera`: ahora «mapas secos», 11 bytes (capacidad: suficiente).
+   bandeja b1 de main
+     c5 proa: String, movido en la línea 12, gancho vacío
+     c8 popa: String, movido en la línea 12, gancho vacío
+   bandeja b9 de cargar_el_barco
+     c11 mut primera: String, vivo, llave l4 de t3
+     c12 segunda: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «mapas secos», 11 de None, ocupada
+   taquilla t6 n.º 09: «cabos», 5 de Some(5), ocupada
+── Paso 6 · línea 6
+   Línea 6: La llave de la taquilla 09 pasa de `segunda` a `barco.0`. `segunda` ya no se puede usar. La llave de la taquilla 08 pasa de `primera` a `barco.1`. `primera` ya no se puede usar. Termina `cargar_el_barco`: su bandeja se retira del mostrador. `barco` ((String, String)) guarda ("cabos", "mapas secos") en la bandeja. Dentro van las llaves de las taquillas 09, 08.
+   bandeja b1 de main
+     c5 proa: String, movido en la línea 12, gancho vacío
+     c8 popa: String, movido en la línea 12, gancho vacío
+     c15 barco: (String, String), vivo, ("cabos", "mapas secos")
+   taquilla t3 n.º 08: «mapas secos», 11 de None, ocupada
+   taquilla t6 n.º 09: «cabos», 5 de Some(5), ocupada
+── Paso 7 · línea 13
+   Línea 13: `barco.0` mira su taquilla, la 09: tiene la llave.
+   bandeja b1 de main
+     c5 proa: String, movido en la línea 12, gancho vacío
+     c8 popa: String, movido en la línea 12, gancho vacío
+     c15 barco: (String, String), vivo, ("cabos", "mapas secos")
+   taquilla t3 n.º 08: «mapas secos», 11 de None, ocupada
+   taquilla t6 n.º 09: «cabos», 5 de Some(5), ocupada
+── Paso 8 · línea 14
+   Línea 14: `barco.1` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 proa: String, movido en la línea 12, gancho vacío
+     c8 popa: String, movido en la línea 12, gancho vacío
+     c15 barco: (String, String), vivo, ("cabos", "mapas secos")
+   taquilla t3 n.º 08: «mapas secos», 11 de None, ocupada
+   taquilla t6 n.º 09: «cabos», 5 de Some(5), ocupada
+── Paso 9 · línea 15
+   Línea 15: La taquilla 09 se vacía. La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «mapas secos», 11 de None, vaciada en la línea 15
+   taquilla t6 n.º 09: «cabos», 5 de Some(5), vaciada en la línea 15

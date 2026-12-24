@@ -1,0 +1,25 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G05-un-rotulo-que-tiene-que-crecer a 480 de ancho, 218 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×124
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×124
+   b1             bandeja de main                            (8, 36) 213×56 halo
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×124
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×124
+   b1             bandeja de main                            (8, 36) 213×88
+   c4             casillero rotulo Vivo                      (18, 62) 193×48 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 148) 464×62
+   r3             rótulo «Muelle»                            (18, 176) 64×26 halo
+   k-r3-0         Rotulo: (203, 86) → (50, 176)
+── Paso 3 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×124
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×124
+   b1             bandeja de main                            (8, 36) 213×88
+   c4             casillero rotulo Vivo                      (18, 62) 193×48 ✕
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 148) 464×62
+   r3             rótulo «Muelle»                            (18, 176) 64×26
+   k-r3-0         Rotulo: (203, 86) → (50, 176)

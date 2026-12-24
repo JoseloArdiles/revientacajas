@@ -1,0 +1,93 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 5
+   Línea 5: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 6
+   Línea 6: `lista` (String) es dueño de la taquilla 08: «60 cajas», 8 de 8 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 lista: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «60 cajas», 8 de Some(8), ocupada
+── Paso 3 · línea 7
+   Línea 7: `clone()` encarga una taquilla gemela, la 09, con lo mismo que la 08 y una llave propia para `copia`. Esto cuesta: hay que copiarlo todo.
+   bandeja b1 de main
+     c5 lista: String, vivo, llave l4 de t3
+     c8 copia: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «60 cajas», 8 de Some(8), ocupada
+   taquilla t6 n.º 09: «60 cajas», 8 de Some(8), ocupada
+── Paso 4 · línea 8
+   Línea 8: Empieza `entregar`: su bandeja se pone encima del mostrador. `clone()` encarga una taquilla gemela, la 10, con lo mismo que la 08 y una llave propia para `papel`. Esto cuesta: hay que copiarlo todo.
+   bandeja b1 de main
+     c5 lista: String, vivo, llave l4 de t3
+     c8 copia: String, vivo, llave l7 de t6
+   bandeja b11 de entregar
+     c13 papel: String, vivo, llave l10 de t9
+   taquilla t3 n.º 08: «60 cajas», 8 de Some(8), ocupada
+   taquilla t6 n.º 09: «60 cajas», 8 de Some(8), ocupada
+   taquilla t9 n.º 10: «60 cajas», 8 de Some(8), ocupada
+── Paso 5 · línea 2
+   Línea 2: `papel` mira su taquilla, la 10: tiene la llave.
+   bandeja b1 de main
+     c5 lista: String, vivo, llave l4 de t3
+     c8 copia: String, vivo, llave l7 de t6
+   bandeja b11 de entregar
+     c13 papel: String, vivo, llave l10 de t9
+   taquilla t3 n.º 08: «60 cajas», 8 de Some(8), ocupada
+   taquilla t6 n.º 09: «60 cajas», 8 de Some(8), ocupada
+   taquilla t9 n.º 10: «60 cajas», 8 de Some(8), ocupada
+── Paso 6 · línea 3
+   Línea 3: La taquilla 10 se vacía. Termina `entregar`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 lista: String, vivo, llave l4 de t3
+     c8 copia: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «60 cajas», 8 de Some(8), ocupada
+   taquilla t6 n.º 09: «60 cajas», 8 de Some(8), ocupada
+   taquilla t9 n.º 10: «60 cajas», 8 de Some(8), vaciada en la línea 3
+── Paso 7 · línea 9
+   Línea 9: Empieza `entregar`: su bandeja se pone encima del mostrador. `clone()` encarga una taquilla gemela, la 11, con lo mismo que la 09 y una llave propia para `papel`. Esto cuesta: hay que copiarlo todo.
+   bandeja b1 de main
+     c5 lista: String, vivo, llave l4 de t3
+     c8 copia: String, vivo, llave l7 de t6
+   bandeja b16 de entregar
+     c18 papel: String, vivo, llave l15 de t14
+   taquilla t3 n.º 08: «60 cajas», 8 de Some(8), ocupada
+   taquilla t6 n.º 09: «60 cajas», 8 de Some(8), ocupada
+   taquilla t9 n.º 10: «60 cajas», 8 de Some(8), vaciada en la línea 3
+   taquilla t14 n.º 11: «60 cajas», 8 de Some(8), ocupada
+── Paso 8 · línea 2
+   Línea 2: `papel` mira su taquilla, la 11: tiene la llave.
+   bandeja b1 de main
+     c5 lista: String, vivo, llave l4 de t3
+     c8 copia: String, vivo, llave l7 de t6
+   bandeja b16 de entregar
+     c18 papel: String, vivo, llave l15 de t14
+   taquilla t3 n.º 08: «60 cajas», 8 de Some(8), ocupada
+   taquilla t6 n.º 09: «60 cajas», 8 de Some(8), ocupada
+   taquilla t9 n.º 10: «60 cajas», 8 de Some(8), vaciada en la línea 3
+   taquilla t14 n.º 11: «60 cajas», 8 de Some(8), ocupada
+── Paso 9 · línea 3
+   Línea 3: La taquilla 11 se vacía. Termina `entregar`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 lista: String, vivo, llave l4 de t3
+     c8 copia: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «60 cajas», 8 de Some(8), ocupada
+   taquilla t6 n.º 09: «60 cajas», 8 de Some(8), ocupada
+   taquilla t9 n.º 10: «60 cajas», 8 de Some(8), vaciada en la línea 3
+   taquilla t14 n.º 11: «60 cajas», 8 de Some(8), vaciada en la línea 3
+── Paso 10 · línea 10
+   Línea 10: `lista` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 lista: String, vivo, llave l4 de t3
+     c8 copia: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «60 cajas», 8 de Some(8), ocupada
+   taquilla t6 n.º 09: «60 cajas», 8 de Some(8), ocupada
+   taquilla t9 n.º 10: «60 cajas», 8 de Some(8), vaciada en la línea 3
+   taquilla t14 n.º 11: «60 cajas», 8 de Some(8), vaciada en la línea 3
+── Paso 11 · línea 11
+   Línea 11: La taquilla 09 se vacía. La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t3 n.º 08: «60 cajas», 8 de Some(8), vaciada en la línea 11
+   taquilla t6 n.º 09: «60 cajas», 8 de Some(8), vaciada en la línea 11
+   taquilla t9 n.º 10: «60 cajas», 8 de Some(8), vaciada en la línea 3
+   taquilla t14 n.º 11: «60 cajas», 8 de Some(8), vaciada en la línea 3

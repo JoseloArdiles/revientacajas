@@ -30,7 +30,7 @@ lineas_sin_paso = [
 [[paso]]
 linea = 11
 ops = [{ op = "entrar", funcion = "main" }]
-narracion = "El Escribano revisa `main` línea a línea."
+narracion = "Empieza `main`."
 
 [[paso]]
 linea = 12

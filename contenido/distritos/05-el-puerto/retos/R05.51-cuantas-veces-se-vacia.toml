@@ -19,9 +19,10 @@ La taquilla tiene **una sola llave**. En la línea 3 pasa de `botin` a `maleta` 
 llegar a la `}`, Rust vacía las taquillas de quien **todavía tiene llave**: una sola liberación,
 en un punto exacto que decide el compilador.
 """
+guion = "G05-cuantas-veces-se-vacia"
 pistas = [
     { herramienta = "estetoscopio", texto = "Esto va de **quién tiene la llave** cuando se cierra la `}`." },
-    { herramienta = "rayos_x", texto = "Mira la línea 3: después de ella, ¿quién guarda la llave?", lineas = [3, 5] },
+    { herramienta = "rayos_x", texto = "Mira la línea 3: después de ella, ¿quién guarda la llave?", lineas = [3, 5], paso_guion = 3 },
     { herramienta = "chuleta", texto = "Parecido: tras `let copia = plano.clone();` hay dos taquillas con dos llaves, y en la `}` se vacía cada una una vez." },
 ]
 

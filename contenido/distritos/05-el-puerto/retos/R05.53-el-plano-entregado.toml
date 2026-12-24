@@ -19,9 +19,10 @@ explicacion = """
 ([[mover]]). Desde la línea 3, `plano` tiene el gancho vacío, y en la línea 4 se intenta abrir
 con él: artículo E0382. Con un número sí funcionaría, porque los enteros se fotocopian.
 """
+guion = "G05-el-plano-entregado"
 pistas = [
     { herramienta = "estetoscopio", texto = "Esto va de **mover**: ¿qué le pasa a la llave de `plano` en la línea 3?" },
-    { herramienta = "rayos_x", texto = "Sigue a `plano`: ¿quién es su dueño después de la línea 3? ¿Quién lo usa en la 4?", lineas = [3, 4] },
+    { herramienta = "rayos_x", texto = "Sigue a `plano`: ¿quién es su dueño después de la línea 3? ¿Quién lo usa en la 4?", lineas = [3, 4], paso_guion = 3 },
     { herramienta = "chuleta", texto = "Con números sí compila: tras `let a = 5; let b = a;` se pueden usar `a` y `b`, porque los enteros se fotocopian." },
 ]
 

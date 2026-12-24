@@ -112,6 +112,8 @@ Devolver también es mover. La llave vuelve a `main`, y su dueño es quien guard
 
 :::visual G05-la-llave-en-el-estuche
 
+El estuche también se puede abrir al recibirlo: `let (carga, letras) = medir(carga);` pone cada pieza en su variable.
+
 Tanto ir y venir cansa. En la próxima parada, el Archivo Municipal, se aprende a dejar mirar una taquilla sin entregar la llave.
 
 :::pantalla El plan de esta noche

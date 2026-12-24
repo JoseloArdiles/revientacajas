@@ -2,7 +2,7 @@
 id = "R05.24"
 tipo = "senalar"
 titulo = "La tasa de los mapas"
-nivel = "N1"
+nivel = "N2"
 conceptos = ["C05.9", "C02.7"]
 estado = "borrador"
 enunciado = "La aduana abre la caja, le pone una tasa y devuelve las dos cosas en una tupla:"
@@ -25,6 +25,7 @@ Lo último de una función, sin `;`, es lo que entrega. Aquí es una [[tupla]] c
 [[mover|mueve]], y el 30, que se copia. En `main`, la tupla se guarda en `nota`, y desde entonces la taquilla se abre con
 `nota.0`. Sin la llave en la tupla, la taquilla se habría vaciado al acabar `tasar`.
 """
+guion = "G05-la-tasa-de-los-mapas"
 pistas = [
     { herramienta = "estetoscopio", texto = "¿Por qué línea sale de una función lo que devuelve?" },
     { herramienta = "rayos_x", texto = "La flecha promete dos cosas a la vez, un texto y un número. Busca dónde aparecen juntas.", lineas = [1] },

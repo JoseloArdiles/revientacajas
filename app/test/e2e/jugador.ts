@@ -159,6 +159,11 @@ export class Jugador {
 					await patrones.getByRole('button', { name: patron, exact: true }).click();
 				}
 			}
+		} else if (respuesta.tipo === 'Casillas' && cuerpo.tipo === 'Traza' && cuerpo.estados.length > 0) {
+			// En la traza de propiedad se elige cómo está cada variable.
+			for (const [i, estado] of respuesta.valores.flat().entries()) {
+				await page.locator('.respuesta table select').nth(i).selectOption(estado);
+			}
 		} else if (respuesta.tipo === 'Casillas') {
 			// Con el teclado: Intro pasa a la casilla siguiente.
 			await page.locator('.respuesta table input').first().focus();
@@ -349,7 +354,7 @@ function algo(reto: VistaReto | undefined): Respuesta {
 		case 'CompletarMatch':
 			return { tipo: 'Brazos', patrones: cuerpo.brazos.map(() => cuerpo.paleta[0] ?? '_') };
 		case 'Traza':
-			return { tipo: 'Casillas', valores: cuerpo.lineas.map(() => cuerpo.columnas.map(() => '-')) };
+			return { tipo: 'Casillas', valores: cuerpo.lineas.map(() => cuerpo.columnas.map(() => '—')) };
 		case 'ElegirTipo':
 			return { tipo: 'Tipos', por_fila: cuerpo.filas.map(() => cuerpo.opciones[0]!) };
 		case 'Escribir':
@@ -402,7 +407,15 @@ function otra({ cuerpo, id }: VistaReto, buena: Respuesta): Respuesta {
 				)
 			};
 		case 'Casillas':
-			return { tipo: 'Casillas', valores: buena.valores.map((fila) => fila.map(() => '777')) };
+			// Un número que no sale nunca o, si se elige de una lista, otro estado.
+			return {
+				tipo: 'Casillas',
+				valores: buena.valores.map((fila) =>
+					fila.map(
+						(buen) => (cuerpo.tipo === 'Traza' && cuerpo.estados.find((e) => e !== buen)) || '777'
+					)
+				)
+			};
 		case 'Tipos':
 			// En cada fila, otro de los que se ofrecen.
 			return {

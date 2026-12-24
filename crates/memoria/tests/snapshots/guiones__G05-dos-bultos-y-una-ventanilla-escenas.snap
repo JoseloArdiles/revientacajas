@@ -1,0 +1,64 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 6
+   Línea 6: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 7
+   Línea 7: `farol` (String) es dueño de la taquilla 08: «farol», 5 de 5 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 farol: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «farol», 5 de Some(5), ocupada
+── Paso 3 · línea 8
+   Línea 8: `mapa` (String) es dueño de la taquilla 09: «mapa», 4 de 4 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 farol: String, vivo, llave l4 de t3
+     c8 mapa: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «farol», 5 de Some(5), ocupada
+   taquilla t6 n.º 09: «mapa», 4 de Some(4), ocupada
+── Paso 4 · línea 9
+   Línea 9: Empieza `pasar`: su bandeja se pone encima del mostrador. La llave de la taquilla 08 pasa de `farol` a `a`. `farol` ya no se puede usar. La llave de la taquilla 09 pasa de `mapa` a `b`. `mapa` ya no se puede usar.
+   bandeja b1 de main
+     c5 farol: String, movido en la línea 9, gancho vacío
+     c8 mapa: String, movido en la línea 9, gancho vacío
+   bandeja b9 de pasar
+     c11 a: String, vivo, llave l4 de t3
+     c12 b: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «farol», 5 de Some(5), ocupada
+   taquilla t6 n.º 09: «mapa», 4 de Some(4), ocupada
+── Paso 5 · línea 2
+   Línea 2: `a` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 farol: String, movido en la línea 9, gancho vacío
+     c8 mapa: String, movido en la línea 9, gancho vacío
+   bandeja b9 de pasar
+     c11 a: String, vivo, llave l4 de t3
+     c12 b: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «farol», 5 de Some(5), ocupada
+   taquilla t6 n.º 09: «mapa», 4 de Some(4), ocupada
+── Paso 6 · línea 3
+   Línea 3: La llave de la taquilla 09 pasa de `b` a `vuelta`. `b` ya no se puede usar. La taquilla 08 se vacía. Termina `pasar`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 farol: String, movido en la línea 9, gancho vacío
+     c8 mapa: String, movido en la línea 9, gancho vacío
+     c13 vuelta: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «farol», 5 de Some(5), vaciada en la línea 3
+   taquilla t6 n.º 09: «mapa», 4 de Some(4), ocupada
+── Paso 7 · línea 10
+   Línea 10: `vuelta` mira su taquilla, la 09: tiene la llave.
+   bandeja b1 de main
+     c5 farol: String, movido en la línea 9, gancho vacío
+     c8 mapa: String, movido en la línea 9, gancho vacío
+     c13 vuelta: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «farol», 5 de Some(5), vaciada en la línea 3
+   taquilla t6 n.º 09: «mapa», 4 de Some(4), ocupada
+── Paso 8 · línea 11
+   Línea 11: `farol` quiere mirar, pero no puede. Artículo E0382: `farol` se usa en la línea 11, pero entregó su llave en la línea 9.
+   bandeja b1 de main
+     c5 farol: String, movido en la línea 9, gancho vacío
+     c8 mapa: String, movido en la línea 9, gancho vacío
+     c13 vuelta: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «farol», 5 de Some(5), vaciada en la línea 3
+   taquilla t6 n.º 09: «mapa», 4 de Some(4), ocupada
+   ✕ E0382 en la línea 11, relacionadas [7, 9], culpable Some("c5"), piezas ["c13"]

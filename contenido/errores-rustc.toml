@@ -1489,6 +1489,28 @@ texto = "Pide la pieza por su número, contando desde el 0: `reloj.0` es la prim
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
+# E0610: una pieza pedida a un valor que no tiene ninguna
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0610"
+titulo = "Pides una pieza a un valor que no tiene ninguna"
+articulo = "Artículo E0610: ese valor es de una sola pieza."
+libro = "3.2"
+
+[[error.mensajes]]
+patron = "`(?P<t>[^`]+)` is a primitive type and therefore doesn't have fields"
+texto = "Un `{t}` es de una sola pieza: detrás no lleva ni punto ni número."
+
+[[error.arreglos]]
+texto = "Si el valor va solo, usa su nombre, sin el punto."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si tenía que venir acompañado, junta las dos cosas en una tupla: `(12, true)`."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
 # E0689: un método pedido a un número suelto
 # ---------------------------------------------------------------------------------------------
 

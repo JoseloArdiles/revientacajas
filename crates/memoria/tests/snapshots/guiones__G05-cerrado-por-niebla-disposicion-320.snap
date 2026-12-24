@@ -1,0 +1,37 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G05-cerrado-por-niebla a 320 de ancho, 400 de alto
+── Paso 1 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×276
+   zona-consigna  zona «Consigna (montículo)»                (8, 300) 304×76
+   b1             bandeja de main                            (8, 36) 304×56 halo
+── Paso 2 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×276
+   zona-consigna  zona «Consigna (montículo)»                (8, 300) 304×92
+   b1             bandeja de main                            (8, 36) 304×88
+   c5             casillero aviso Vivo                       (18, 62) 284×48 halo
+   t3             taquilla 08 «Hay niebla» (10 casillas)     (8, 328) 172×64 halo
+   l4             llave de la 08                             (266, 72) 28×28 halo
+   k-l4           Llave: (280, 100) → (32, 328)
+── Paso 3 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×276
+   zona-consigna  zona «Consigna (montículo)»                (8, 300) 304×92
+   b1             bandeja de main                            (8, 36) 304×144
+   c5             casillero aviso Movido { linea: 7 }        (18, 62) 284×48 halo
+   c6             casillero faro Vivo                        (18, 118) 284×48 halo
+   t3             taquilla 08 «Hay niebla» (10 casillas)     (8, 328) 172×64
+   l4             llave de la 08                             (266, 128) 28×28 halo
+   k-l4           Llave: (280, 156) → (32, 328)
+── Paso 4 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×276
+   zona-consigna  zona «Consigna (montículo)»                (8, 300) 304×92
+   b7             bandeja de colgar                          (8, 36) 304×88 halo
+   c9             casillero cartel Vivo                      (18, 62) 284×48 halo
+   b1             bandeja de main                            (8, 132) 304×144
+   c5             casillero aviso Movido { linea: 7 }        (18, 158) 284×48 halo ✕
+   c6             casillero faro Vivo                        (18, 214) 284×48 realce
+   t3             taquilla 08 «Hay niebla» (10 casillas)     (8, 328) 172×64
+   l4             llave de la 08                             (266, 224) 28×28
+   k-l4           Llave: (280, 252) → (32, 328)

@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.29"
+tipo = "opcion_multiple"
+titulo = "Dos gradas para la Gaviota"
+nivel = "N3"
+conceptos = ["C05.7", "C05.6", "C05.5"]
+estado = "borrador"
+enunciado = "La Gaviota es tan larga que se anota en dos gradas del muelle. De los tres `.clone()` de este programa, ¿cuáles hacen falta para que compile?"
+codigo = '''
+fn anotar(barco: String, grada: u32) {
+    println!("Grada {grada}: {barco}");
+}
+
+fn main() {
+    let barco = String::from("Gaviota");
+    let grada = 4;
+    anotar(barco.clone(), grada.clone());
+    anotar(barco.clone(), grada + 1);
+}
+'''
+libro = "4.1"
+explicacion = """
+A cada `.clone()` se le hacen dos preguntas: ¿esto tiene llave? ¿Se vuelve a usar después? `grada` no la tiene: es un número, de los
+tipos [[copy|`Copy`]], y entra fotocopiada sin pedirlo. `barco` sí, y al llegar a la línea 8 todavía hace falta para la 9: ahí la
+gemela es necesaria. En la 9 ya no. Con `anotar(barco, grada + 1)` entregaría su llave, y habría una taquilla menos.
+"""
+guion = "G05-dos-gradas-para-la-gaviota"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una gemela hace falta si se cumplen dos cosas. Una es que el valor tenga llave. ¿Cuál es la otra?" },
+    { herramienta = "rayos_x", texto = "Quita cada `.clone()` con la imaginación, uno a uno. ¿Le faltaría algo a la línea siguiente?", lineas = [8, 9], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con `let n = 3;` y `let t = String::from(\"té\");`, dar `n` dos veces a una función compila. Dar `t` dos veces, no." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Grada 4: Gaviota
+Grada 5: Gaviota
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "Solo el `barco.clone()` de la línea 8"
+correcta = true
+al_acertar = "Eso es: tiene llave y se vuelve a pedir una línea después."
+
+[[opcion_multiple.opciones]]
+texto = "Los tres: lo que entra en una función se entrega"
+malentendido = "todo-se-clona"
+feedback = "Se entrega lo que tiene llave, y `grada` es un número: entra fotocopiada. Y a `barco`, después de la línea 9, no lo pide nadie más."
+
+[[opcion_multiple.opciones]]
+texto = "Los dos de `barco`, porque es un `String`"
+malentendido = "clonar-por-si-acaso"
+feedback = "Que sea un `String` cuenta, y en la línea 8 aciertas. Pero en la 9 se pide `barco` por última vez: puede entregar su llave y ahorrarse la gemela."
+
+[[opcion_multiple.opciones]]
+texto = "Ninguno: una función no se queda con lo de `main`"
+malentendido = "la-funcion-recibe-una-copia"
+feedback = "Con dos números, así sería. Pero sin el primer `.clone()`, `barco` entregaría su llave en la línea 8, y en la 9 no tendría nada que dar: artículo E0382."
+
+[porque]
+razones = [
+    { texto = "Se clona todo lo que aparece más de una vez", malentendido = "todo-se-clona" },
+    { texto = "Se clona lo que tiene llave y se usa después", correcta = true },
+    { texto = "Se clona cualquier `String` que entra en una función", malentendido = "clonar-por-si-acaso" },
+]

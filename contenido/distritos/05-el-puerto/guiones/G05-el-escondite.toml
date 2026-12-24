@@ -18,7 +18,7 @@ resultado = { tipo = "no_compila", errores = [{ codigo = "E0382", linea = 8 }] }
 [[paso]]
 linea = 5
 ops = [{ op = "entrar", funcion = "main" }]
-narracion = "El Escribano revisa `main` línea a línea."
+narracion = "Empieza `main`."
 
 [[paso]]
 linea = 6

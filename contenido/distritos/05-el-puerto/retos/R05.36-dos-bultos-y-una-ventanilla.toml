@@ -1,0 +1,78 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.36"
+tipo = "compila"
+titulo = "Dos bultos y una ventanilla"
+nivel = "N3"
+conceptos = ["C05.9", "C05.5"]
+estado = "borrador"
+enunciado = "Un farol y un mapa pasan por la misma ventanilla. ¿Compila este programa? Si no compila, toca también la línea que señala el Escribano:"
+codigo = '''
+fn pasar(a: String, b: String) -> String {
+    println!("Se queda: {a}");
+    b
+}
+
+fn main() {
+    let farol = String::from("farol");
+    let mapa = String::from("mapa");
+    let vuelta = pasar(farol, mapa);
+    println!("Sale: {vuelta}");
+    println!("Sale: {farol}");
+}
+'''
+libro = "4.1"
+explicacion = """
+Entran dos llaves, y la [[firma]] solo promete una a la vuelta. La última línea entrega `b`, la del mapa, y `main` la guarda en
+`vuelta`: por eso la 10 está bien. La del farol se queda en `a`, y su taquilla se vacía al acabar la función. En la 11 se pide
+`farol`, que entregó su llave en la 9: artículo E0382. Para seguir usando los dos, tendrían que volver juntos en una tupla.
+"""
+guion = "G05-dos-bultos-y-una-ventanilla"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cuenta las llaves que entran en la función y las que salen. ¿Alguien usa después la que falta?" },
+    { herramienta = "rayos_x", texto = "Sigue a `a` y a `b`: ¿cuál de las dos sale por la última línea? ¿Qué variable de `main` se la dio?", lineas = [3, 9], paso_guion = 4 },
+    { herramienta = "chuleta", texto = "Con números no pasa: si `fn elegir(a: u32, b: u32) -> u32 { b }`, tras `elegir(x, y)` se puede usar `x`, porque dentro había una fotocopia." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 11 }]
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "`vuelta` y `mapa` tendrían los dos la llave del mapa"
+malentendido = "mover-copia"
+feedback = "La tiene solo `vuelta`: `mapa` la entregó al llamar a la función, y después nadie vuelve a pedir `mapa`. Eso no es ningún error."
+
+[[compila.motivos]]
+texto = "Si entran dos `String`, tienen que salir los dos"
+malentendido = "sale-lo-mismo-que-entra"
+feedback = "No hay obligación: lo que una función no devuelve se vacía al acabar, y ya está. El error llega si `main` quiere seguir usando justo ese."
+
+[[compila.motivos]]
+texto = "La llave de `farol` se queda en la función"
+correcto = true
+
+[[compila.motivos]]
+texto = "El `println!` de la línea 2 gastó el farol"
+malentendido = "imprimir-consume"
+feedback = "`println!` solo mira. Después de la línea 2, `a` todavía tiene la llave. Lo que pasa es que nadie la devuelve."
+
+[[compila.salidas]]
+salida = '''
+Se queda: farol
+Sale: mapa
+Sale: farol
+'''
+malentendido = "la-llave-vuelve-sola"
+feedback = "Las dos primeras líneas saldrían así. Pero la llave del farol no vuelve sola cuando acaba la función: la única que sale es la de `b`."
+
+[[compila.salidas]]
+salida = '''
+Se queda: farol
+Sale: mapa
+Sale: 
+'''
+malentendido = "mover-vacia-el-original"
+feedback = "Bien visto: a `farol` no le queda nada que enseñar. Pero Rust no imprime un hueco: si no hay llave, el programa ni siquiera compila."

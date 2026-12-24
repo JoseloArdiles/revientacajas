@@ -1251,6 +1251,12 @@ descripcion = "Cree que el dueño de un valor es siempre la variable que lo cre�
 cuaderno = "El dueño es quien tiene la llave ahora, no quien encargó la taquilla."
 
 [[malentendido]]
+id = "quien-entrega-no-recibe"
+concepto = "C05.3"
+descripcion = "Cree que una variable que entregó su llave ya no puede recibir otro valor."
+cuaderno = "En un gancho vacío se puede colgar otra llave, si la variable lleva `mut`. Lo que no vuelve es la de antes."
+
+[[malentendido]]
 id = "mover-borra-datos"
 concepto = "C05.4"
 descripcion = "Cree que mover un `String` borra o copia las letras de la consigna."
@@ -1347,6 +1353,12 @@ descripcion = "Cree que con `.clone()` se puede copiar un valor que ya se entreg
 cuaderno = "Para encargar una gemela hay que tener la llave: se clona antes de entregarla, no después."
 
 [[malentendido]]
+id = "clonar-por-si-acaso"
+concepto = "C05.7"
+descripcion = "Cree que hay que clonar un `String` siempre que se da a una función o a otra variable."
+cuaderno = "La gemela solo hace falta si después se va a usar el original. Si no, basta con entregar la llave."
+
+[[malentendido]]
 id = "doble-liberacion"
 concepto = "C05.8"
 descripcion = "Cree que un valor movido se libera dos veces, una por cada variable."
@@ -1363,6 +1375,12 @@ id = "orden-de-liberacion-inventado"
 concepto = "C05.8"
 descripcion = "Cree que las variables se liberan por orden alfabético o al azar."
 cuaderno = "Al cerrar la `}`, las taquillas se vacían en orden inverso: primero la última."
+
+[[malentendido]]
+id = "tapar-vacia-la-antigua"
+concepto = "C05.8"
+descripcion = "Cree que al repetir un nombre con `let` se vacía la taquilla de la variable tapada."
+cuaderno = "Tapar una variable no vacía nada: la de antes sigue detrás, con su llave, hasta la `}` de su bloque."
 
 [[malentendido]]
 id = "la-llave-vuelve-sola"

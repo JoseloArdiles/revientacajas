@@ -1,0 +1,77 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R05.26"
+tipo = "compila"
+titulo = "La grúa y las boyas"
+nivel = "N2"
+conceptos = ["C05.3", "C05.4"]
+estado = "borrador"
+enunciado = "La grúa deja las redes en el barco y vuelve al muelle a por otra carga. ¿Compila este programa? Si no compila, ¿por qué?"
+codigo = '''
+fn main() {
+    let mut grua = String::from("redes");
+    let barco = grua;
+    grua = String::from("boyas");
+    println!("Barco: {barco}");
+    println!("Grúa: {grua}");
+}
+'''
+libro = "4.1"
+explicacion = """
+Compila. En la línea 3, `grua` entrega la llave de las redes y se queda con el gancho vacío. En la 4 cuelga ahí otra llave, la de las
+boyas: puede, porque lleva `mut`. Desde entonces hay dos taquillas, y cada una tiene un dueño. Lo que no se puede es leer `grua`
+mientras el gancho está vacío: entre la línea 3 y la 4, un `println!` con `grua` daría el artículo E0382.
+"""
+guion = "G05-la-grua-y-las-boyas"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas taquillas se encargan en este programa? Al llegar a los `println!`, ¿quién tiene la llave de cada una?" },
+    { herramienta = "rayos_x", texto = "La línea 3 deja un gancho vacío. Mira qué se cuelga en él en la 4, y si es la misma llave de antes.", lineas = [2, 3, 4], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con `let mut hora = 6;`, después de `hora = 7;` se lee un 7. Dar otro valor a una variable `mut` no la crea de nuevo." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Barco: redes
+Grúa: boyas
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`grua` entregó su llave en la línea 3 y ya no puede tener otra"
+malentendido = "quien-entrega-no-recibe"
+feedback = "Entregó la de las redes, y esa no vuelve. Pero en un gancho vacío se puede colgar otra llave, y en la línea 4 llega la de las boyas."
+
+[[compila.motivos]]
+texto = "Falta `mut` en `barco`, que es quien recibe la llave"
+malentendido = "mut-para-mover"
+feedback = "`mut` hace falta para cambiar un valor después, y `barco` no cambia nunca. Quien recibe dos valores es `grua`, y sí lo lleva."
+
+[[compila.motivos]]
+texto = "Las redes todavía son de `grua`, y la línea 4 las borraría"
+malentendido = "mover-copia"
+feedback = "Dejaron de ser suyas en la línea 3: la única llave de las redes la tiene `barco`. Lo que haga `grua` después no las toca."
+
+[[compila.salidas]]
+salida = '''
+Barco: boyas
+Grúa: boyas
+'''
+malentendido = "asignar-ata-las-variables"
+feedback = "Compila, sí. Pero las dos variables no quedan atadas: la línea 4 encarga otra taquilla, y la de `barco` sigue guardando las redes."
+
+[[compila.salidas]]
+salida = '''
+Barco: 
+Grúa: boyas
+'''
+malentendido = "mover-borra-datos"
+feedback = "Las boyas están bien. Pero nadie ha vaciado las redes: cambiaron de dueño, y ese dueño es `barco`, que las lee sin problema."
+
+[[compila.salidas]]
+salida = '''
+Barco: redes
+Grúa: boyas
+'''
+correcta = true
