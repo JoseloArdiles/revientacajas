@@ -1,5 +1,6 @@
 <script lang="ts">
 	// Un trozo de una página del plan del Jefe: una frase, un programa, una lámina, una pregunta...
+	import { porArticulo } from '#lib/cerradura/articulos.ts';
 	import FichaEscribano from '#lib/cerradura/FichaEscribano.svelte';
 	import Pregunta from '#lib/cerradura/Pregunta.svelte';
 	import SalidaTerminal from '#lib/cerradura/SalidaTerminal.svelte';
@@ -50,8 +51,13 @@
 			<p>Esto es lo que imprime:</p>
 			<SalidaTerminal salida={{ texto: bloque.salida, panico: bloque.panico }} />
 		{/if}
-		{#each errores as error, i (i)}
-			<FichaEscribano {error} ficha={juego.motor.ficha_de_error(error.codigo)} acertado={false} desplegado />
+		{#each porArticulo(errores) as suyos, i (i)}
+			<FichaEscribano
+				errores={suyos}
+				ficha={juego.motor.ficha_de_error(suyos[0]?.codigo ?? '')}
+				acertado={false}
+				desplegado
+			/>
 		{/each}
 	</div>
 {:else if bloque.tipo === 'Lamina' && esMinijuego(bloque.guion)}

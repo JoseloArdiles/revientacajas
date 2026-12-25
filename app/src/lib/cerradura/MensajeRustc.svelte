@@ -4,7 +4,15 @@
 	import type { ErrorRustc } from '#lib/nucleo/motor.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 
-	let { error, notas = true }: { error: ErrorRustc; notas?: boolean } = $props();
+	interface Props {
+		error: ErrorRustc;
+		notas?: boolean;
+		/** Si hay varios juntos, qué número hace: dos pueden señalar la misma línea. */
+		cual?: number;
+	}
+
+	let { error, notas = true, cual }: Props = $props();
+	const etiqueta = $derived(`Mensaje de rustc${cual ? ` ${cual}` : ''}, línea ${error.linea}`);
 
 	/** Las líneas del mensaje, cada una con lo que hay que traducir debajo. */
 	const lineas = $derived.by(() => {
@@ -35,7 +43,7 @@
 
 <!-- Las líneas largas se desplazan de lado, así que tiene que poder recibir el foco. -->
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-<div class="mensaje" role="region" aria-label={`Mensaje de rustc, línea ${error.linea}`} tabindex="0">
+<div class="mensaje" role="region" aria-label={etiqueta} tabindex="0">
 	{#each lineas as linea, i (i)}
 		<span class="linea {linea.clase}" lang="en" translate="no">{linea.texto || ' '}</span>
 		{#if notas}

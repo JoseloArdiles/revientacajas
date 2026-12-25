@@ -1,6 +1,7 @@
 // Las cuentas de la cerradura, las escenas y las rutas, sin navegador. Jugarlas de verdad está en
 // `e2e/prologo.spec.ts`.
 import { expect, test } from '@playwright/test';
+import { dondeSale, porArticulo } from '../../src/lib/cerradura/articulos.ts';
 import {
 	anguloDe,
 	angulos,
@@ -442,4 +443,20 @@ test('al Playground se lleva el programa con sus huecos o su arreglo puestos, y 
 	const escribir = reto({ tipo: 'Escribir' });
 	expect(programaDe(escribir, { tipo: 'Programa', texto: 'fn main() {}' }, undefined)).toBe('fn main() {}');
 	expect(programaDe(reto({ tipo: 'OpcionMultiple' }, 'let x = 1;'), null, undefined)).toBeUndefined();
+});
+
+test('los errores del mismo artículo van en una sola ficha, por orden de llegada', () => {
+	const e = (codigo: string, linea: number) => ({ codigo, linea });
+	const grupos = porArticulo([e('E0594', 20), e('E0382', 41), e('E0594', 22), e('E0382', 42)]);
+	expect(grupos.map((g) => g.map((x) => x.linea))).toEqual([
+		[20, 22],
+		[41, 42]
+	]);
+	expect(grupos.map(dondeSale)).toEqual([
+		'Son 2 errores, en las líneas 20 y 22.',
+		'Son 2 errores, en las líneas 41 y 42.'
+	]);
+	expect(dondeSale([e('E0609', 9), e('E0609', 9)])).toBe('Son 2 errores, en la línea 9.');
+	expect(dondeSale([e('E0382', 4)])).toBeUndefined();
+	expect(porArticulo([])).toEqual([]);
 });

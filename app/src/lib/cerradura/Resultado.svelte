@@ -13,6 +13,7 @@
 	import type { Evento, Explicacion, Motor, Parte, Respuesta, VistaReto } from '#lib/nucleo/motor.ts';
 	import Texto from '#lib/texto/Texto.svelte';
 	import * as textos from '#lib/textos.ts';
+	import { porArticulo } from './articulos.ts';
 	import ComoEstaHecho from './ComoEstaHecho.svelte';
 	import Diferencias from './Diferencias.svelte';
 	import EnPalabras, { seDice } from './EnPalabras.svelte';
@@ -198,10 +199,10 @@
 		<h3>Lo que pasa con tu cambio</h3>
 	{/if}
 	{#if dictamen?.tipo === 'NoCompila'}
-		{#each dictamen.errores as error, i (i)}
+		{#each porArticulo(dictamen.errores) as errores, i (i)}
 			<FichaEscribano
-				{error}
-				ficha={motor.ficha_de_error(error.codigo)}
+				{errores}
+				ficha={motor.ficha_de_error(errores[0]?.codigo ?? '')}
 				acertado={bien && reto.cuerpo.tipo === 'Compila'}
 				desplegado={desplegado && i === 0}
 				todavia={reto.cuerpo.tipo === 'Arreglar' && !!respuesta}
