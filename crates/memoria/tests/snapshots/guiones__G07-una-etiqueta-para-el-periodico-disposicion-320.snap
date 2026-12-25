@@ -20,7 +20,7 @@ G07-una-etiqueta-para-el-periodico a 320 de ancho, 304 de alto
    c9             casillero seccion Vivo                     (18, 118) 284×48 halo
    t7             taquilla 08 «Sucesos» (7 casillas)         (8, 232) 124×64 halo
    l8             llave de la 08                             (266, 128) 28×28 halo
-   k-l8           Llave: (280, 156) → (32, 232)
+   k-l8           Llave: (280, 156) → (108, 232)
 ── Paso 4 · línea 4
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
    zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×92
@@ -29,4 +29,4 @@ G07-una-etiqueta-para-el-periodico a 320 de ancho, 304 de alto
    c9             casillero seccion Vivo                     (18, 118) 284×48 ✕
    t7             taquilla 08 «Sucesos» (7 casillas)         (8, 232) 124×64
    l8             llave de la 08                             (266, 128) 28×28
-   k-l8           Llave: (280, 156) → (32, 232)
+   k-l8           Llave: (280, 156) → (108, 232)

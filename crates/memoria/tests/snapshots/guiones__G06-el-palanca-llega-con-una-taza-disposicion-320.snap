@@ -14,7 +14,7 @@ G06-el-palanca-llega-con-una-taza a 320 de ancho, 416 de alto
    c5             casillero mesa Vivo                        (18, 62) 284×48 halo
    t3             taquilla 08 «plano 3» (7 casillas)         (8, 344) 124×64 halo
    l4             llave de la 08                             (266, 72) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 344)
+   k-l4           Llave: (280, 100) → (108, 344)
 ── Paso 3 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×292
    zona-consigna  zona «Consigna (montículo)»                (8, 316) 304×92
@@ -24,7 +24,7 @@ G06-el-palanca-llega-con-una-taza a 320 de ancho, 416 de alto
    t3             taquilla 08 «plano 3» (7 casillas)         (8, 344) 124×64
    l4             llave de la 08                             (266, 72) 28×28
    p6             pase Visita                                (266, 128) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 344)
+   k-l4           Llave: (280, 100) → (108, 344)
    k-p6           Visita: (294, 142) → (302, 86)
 ── Paso 4 · línea 4
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×292
@@ -35,7 +35,7 @@ G06-el-palanca-llega-con-una-taza a 320 de ancho, 416 de alto
    t3             taquilla 08 «plano 3» (7 casillas)         (8, 344) 124×64
    l4             llave de la 08                             (266, 72) 28×28
    p6             pase Visita                                (266, 128) 28×28
-   k-l4           Llave: (280, 100) → (32, 344)
+   k-l4           Llave: (280, 100) → (108, 344)
    k-p6           Visita: (294, 142) → (302, 86)
 ── Paso 5 · línea 5
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×292
@@ -48,7 +48,7 @@ G06-el-palanca-llega-con-una-taza a 320 de ancho, 416 de alto
    l4             llave de la 08                             (266, 72) 28×28
    p6             pase Visita caducado                       (266, 128) 28×28
    p8             pase Visita                                (266, 184) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 344)
+   k-l4           Llave: (280, 100) → (108, 344)
    k-p8           Visita: (294, 198) → (302, 86)
 ── Paso 6 · línea 6
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×292
@@ -63,7 +63,7 @@ G06-el-palanca-llega-con-una-taza a 320 de ancho, 416 de alto
    p6             pase Visita caducado                       (266, 128) 28×28
    p8             pase Visita                                (266, 184) 28×28 realce
    p10            pase Obra                                  (266, 240) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 344)
+   k-l4           Llave: (280, 100) → (108, 344)
    k-p8           Visita: (294, 198) → (302, 86)
    k-p10          Obra: (294, 254) → (302, 86)
 ── Paso 7 · línea 7
@@ -79,7 +79,7 @@ G06-el-palanca-llega-con-una-taza a 320 de ancho, 416 de alto
    p6             pase Visita caducado                       (266, 128) 28×28
    p8             pase Visita                                (266, 184) 28×28
    p10            pase Obra                                  (266, 240) 28×28
-   k-l4           Llave: (280, 100) → (32, 344)
+   k-l4           Llave: (280, 100) → (280, 344)
    k-p8           Visita: (294, 198) → (302, 86)
    k-p10          Obra: (294, 254) → (302, 86)
 ── Paso 8 · línea 8
@@ -95,5 +95,5 @@ G06-el-palanca-llega-con-una-taza a 320 de ancho, 416 de alto
    p6             pase Visita caducado                       (266, 128) 28×28
    p8             pase Visita                                (266, 184) 28×28
    p10            pase Obra caducado                         (266, 240) 28×28
-   k-l4           Llave: (280, 100) → (32, 344)
+   k-l4           Llave: (280, 100) → (280, 344)
    k-p8           Visita: (294, 198) → (302, 86)

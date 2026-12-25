@@ -580,3 +580,134 @@ pasos = [
   [8, [{ op = "usar", variable = "n" }, { op = "imprimir", texto = "2" }]],
   [9, [{ op = "cerrar_ambito" }]],
 ]
+
+# -- `+` entre textos ------------------------------------------------------------------------------
+
+[[caso]]
+nombre = "el-mas-se-queda-la-izquierda"
+espera = "E0382 en la línea 5 (relacionadas: 3 y 4)"
+codigo = '''
+fn main() {
+    let nombre = String::from("Gato");
+    let apodo = String::from("El ");
+    let completo = apodo + &nombre;
+    println!("{completo} ({apodo})");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "nombre", valor = { texto = "Gato" } }]],
+  [3, [{ op = "declarar", variable = "apodo", valor = { texto = "El " } }]],
+  [4, [{ op = "mover", de = "apodo", a = "completo", mas = "nombre" }]],
+  [5, [{ op = "usar", variable = "completo" }, { op = "usar", variable = "apodo" }]],
+]
+
+[[caso]]
+nombre = "el-mas-solo-mira-la-derecha"
+espera = "compila"
+salida = "El Gato, Gato\n"
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn main() {
+    let _nombre = Taquilla("nombre");
+    let apodo = Taquilla("apodo");
+    let _coma = "";
+    let _completo = apodo;
+}
+'''
+codigo = '''
+fn main() {
+    let nombre = String::from("Gato");
+    let apodo = String::from("El ");
+    let coma = ", ";
+    let completo = apodo + &nombre;
+    let frase = completo + coma;
+    println!("{frase}{nombre}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "nombre", valor = { texto = "Gato" } }]],
+  [3, [{ op = "declarar", variable = "apodo", valor = { texto = "El " } }]],
+  [4, [{ op = "declarar", variable = "coma", valor = { literal = ", " } }]],
+  [5, [{ op = "mover", de = "apodo", a = "completo", mas = "nombre" }]],
+  [6, [{ op = "mover", de = "completo", a = "frase", mas = "coma" }]],
+  [7, [
+    { op = "usar", variable = "frase" },
+    { op = "usar", variable = "nombre" },
+    { op = "imprimir", texto = "El Gato, Gato" },
+  ]],
+  [8, [{ op = "cerrar_ambito" }]],
+]
+
+[[caso]]
+nombre = "sumar-uno-que-ya-no-esta"
+espera = "E0382 en la línea 5 (relacionadas: 2 y 4)"
+codigo = '''
+fn main() {
+    let nombre = String::from("Gato");
+    let apodo = String::from("El ");
+    let otro = nombre;
+    let completo = apodo + &nombre;
+    println!("{completo} {otro}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "nombre", valor = { texto = "Gato" } }]],
+  [3, [{ op = "declarar", variable = "apodo", valor = { texto = "El " } }]],
+  [4, [{ op = "mover", de = "nombre", a = "otro" }]],
+  [5, [{ op = "mover", de = "apodo", a = "completo", mas = "nombre" }]],
+  [6, [{ op = "usar", variable = "completo" }, { op = "usar", variable = "otro" }]],
+]
+
+# -- La mudanza ------------------------------------------------------------------------------------
+
+[[caso]]
+nombre = "la-mudanza-se-lleva-las-llaves"
+espera = "compila"
+salida = "ab\n"
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn main() {
+    let mut v = Vec::with_capacity(1);
+    println!("{} {}", v.len(), v.capacity());
+    v.push(Taquilla("v[0]"));
+    v.push(Taquilla("v[1]"));
+    println!("{} {}", v.len(), v.capacity());
+}
+'''
+codigo = '''
+fn main() {
+    let mut v = Vec::with_capacity(1);
+    v.push(String::from("a"));
+    v.push(String::from("b"));
+    println!("{}{}", v[0], v[1]);
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [{ op = "declarar", variable = "v", tipo = "Vec<String>", mutable = true, valor = { estante = [] }, capacidad = 1 }]],
+  [3, [{ op = "empujar", vec = "v", valor = { texto = "a" } }]],
+  [4, [{ op = "empujar", vec = "v", valor = { texto = "b" }, capacidad = 4 }]],
+  [5, [
+    { op = "usar", variable = "v[0]" },
+    { op = "usar", variable = "v[1]" },
+    { op = "imprimir", texto = "ab" },
+  ]],
+  [6, [{ op = "cerrar_ambito" }]],
+]

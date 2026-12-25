@@ -26,7 +26,7 @@ G05-proa-y-popa a 480 de ancho, 348 de alto
    l4             llave de la 08                             (175, 72) 28×28
    l7             llave de la 09                             (175, 128) 28×28 halo
    k-l4           Llave: (203, 86) → (259, 69)
-   k-l7           Llave: (203, 142) → (359, 69)
+   k-l7           Llave: (203, 142) → (405, 100)
 ── Paso 4 · línea 12
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×332
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×332
@@ -41,7 +41,7 @@ G05-proa-y-popa a 480 de ancho, 348 de alto
    l4             llave de la 08                             (175, 72) 28×28 halo
    l7             llave de la 09                             (175, 128) 28×28 halo
    k-l4           Llave: (203, 86) → (259, 69)
-   k-l7           Llave: (203, 142) → (359, 69)
+   k-l7           Llave: (203, 142) → (405, 100)
 ── Paso 5 · línea 5
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×332
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×332

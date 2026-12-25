@@ -167,6 +167,7 @@ impl Caso {
                     narracion: "Paso de prueba.".into(),
                     hipotesis: None,
                     supuesta: None,
+                    otra_vez: false,
                 })
                 .collect(),
         };

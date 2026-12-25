@@ -1,0 +1,60 @@
+# Guion G11-el-estante-se-muda: cuando no queda sitio, el estante entero cambia de taquilla (C11.4). Compila. La sonda imprime cuántos
+# huecos hay ocupados y cuántos caben, al empezar y después de la mudanza.
+id = "G11-el-estante-se-muda"
+titulo = "El estante se muda"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut maletas = Vec::with_capacity(2);
+    maletas.push(12);
+    maletas.push(20);
+    maletas.push(7);
+    println!("{maletas:?}");
+}
+'''
+resultado = { tipo = "compila", salida = "[12, 20, 7]\n" }
+sonda = '''
+fn main() {
+    let mut maletas: Vec<i32> = Vec::with_capacity(2);
+    println!("{} {}", maletas.len(), maletas.capacity());
+    maletas.push(12);
+    maletas.push(20);
+    maletas.push(7);
+    println!("{} {}", maletas.len(), maletas.capacity());
+}
+'''
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "maletas", tipo = "Vec<i32>", mutable = true, valor = { estante = [] }, capacidad = 2 },
+]
+narracion = "`with_capacity(2)` pide sitio para dos antes de tener nada. `len()` es 0, y la capacidad, 2."
+
+[[paso]]
+linea = 3
+ops = [{ op = "empujar", vec = "maletas", valor = { entero = 12 } }]
+narracion = "Una maleta de 12 kilos, en el hueco 0."
+
+[[paso]]
+linea = 4
+ops = [{ op = "empujar", vec = "maletas", valor = { entero = 20 } }]
+narracion = "Otra. El estante está lleno."
+
+[[paso]]
+linea = 5
+ops = [{ op = "empujar", vec = "maletas", valor = { entero = 7 }, capacidad = 4 }]
+narracion = "La tercera no cabe. Se pide una taquilla mayor, se pasa todo y la vieja se devuelve. Un pase que mirase la vieja se habría quedado mirando a la nada."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "maletas" },
+    { op = "imprimir", texto = "[12, 20, 7]" },
+]
+narracion = "Tú no notas nada: `maletas` tiene la llave de la taquilla nueva."

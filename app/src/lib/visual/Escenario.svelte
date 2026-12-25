@@ -101,7 +101,9 @@
 				return `La báscula de ${p.variable} marca ${p.ruedas.join('')}`;
 			case 'taquilla':
 				return p.numero === 0
-					? 'Taquilla que no llega a existir'
+					? paso.otra_vez
+						? 'La misma taquilla, en otra ejecución'
+						: 'Taquilla que no llega a existir'
 					: `Taquilla ${String(p.numero).padStart(2, '0')}`;
 			case 'puesto': {
 				const que = p.valor === '()' ? 'la caja vacía, ()' : (p.valor ?? 'nada');

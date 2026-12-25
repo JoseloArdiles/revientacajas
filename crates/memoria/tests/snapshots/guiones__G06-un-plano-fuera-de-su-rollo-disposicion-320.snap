@@ -27,7 +27,7 @@ G06-un-plano-fuera-de-su-rollo a 320 de ancho, 335 de alto
    c7             casillero rollo Vivo                       (28, 140) 264×48 halo
    t5             taquilla 08 «foso» (4 casillas)            (8, 263) 76×64 halo
    l6             llave de la 08                             (256, 150) 28×28 halo
-   k-l6           Llave: (270, 178) → (32, 263)
+   k-l6           Llave: (270, 178) → (60, 263)
 ── Paso 5 · línea 5
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×211
    zona-consigna  zona «Consigna (montículo)»                (8, 235) 304×92
@@ -39,7 +39,7 @@ G06-un-plano-fuera-de-su-rollo a 320 de ancho, 335 de alto
    p8             pase Visita                                (266, 72) 28×28 halo
    l6             llave de la 08                             (256, 150) 28×28
    k-p8           Visita: (294, 86) → (292, 164)
-   k-l6           Llave: (270, 178) → (32, 263)
+   k-l6           Llave: (270, 178) → (60, 263)
 ── Paso 6 · línea 6
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×211
    zona-consigna  zona «Consigna (montículo)»                (8, 235) 304×92

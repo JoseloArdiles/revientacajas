@@ -36,6 +36,7 @@ fn guion_al_azar(azar: &mut Azar) -> Guion {
         narracion: "Empieza.".into(),
         hipotesis: None,
         supuesta: None,
+        otra_vez: false,
     }];
     let n = 4 + azar.hasta(10);
     for i in 0..n {
@@ -58,6 +59,7 @@ fn guion_al_azar(azar: &mut Azar) -> Guion {
                 Op::Mover {
                     de,
                     a,
+                    mas: None,
                     mutable: false,
                 }
             }
@@ -108,6 +110,7 @@ fn guion_al_azar(azar: &mut Azar) -> Guion {
             narracion: "Paso.".into(),
             hipotesis: None,
             supuesta: None,
+            otra_vez: false,
         });
     }
     Guion {

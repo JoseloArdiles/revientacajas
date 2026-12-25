@@ -14,7 +14,7 @@ G05-papeles-para-la-aduana a 320 de ancho, 472 de alto
    c5             casillero lista Vivo                       (18, 62) 284×48 halo
    t3             taquilla 08 «60 cajas» (8 casillas)        (8, 328) 140×64 halo
    l4             llave de la 08                             (266, 72) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 328)
+   k-l4           Llave: (280, 100) → (124, 328)
 ── Paso 3 · línea 7
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×276
    zona-consigna  zona «Consigna (montículo)»                (8, 300) 304×92
@@ -25,8 +25,8 @@ G05-papeles-para-la-aduana a 320 de ancho, 472 de alto
    t6             taquilla 09 «60 cajas» (8 casillas)        (156, 328) 140×64 halo
    l4             llave de la 08                             (266, 72) 28×28
    l7             llave de la 09                             (266, 128) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 328)
-   k-l7           Llave: (280, 156) → (180, 328)
+   k-l4           Llave: (280, 100) → (124, 328)
+   k-l7           Llave: (280, 156) → (272, 328)
 ── Paso 4 · línea 8
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×276
    zona-consigna  zona «Consigna (montículo)»                (8, 300) 304×164
@@ -41,9 +41,9 @@ G05-papeles-para-la-aduana a 320 de ancho, 472 de alto
    l10            llave de la 10                             (266, 72) 28×28 halo
    l4             llave de la 08                             (266, 168) 28×28
    l7             llave de la 09                             (266, 224) 28×28
-   k-l10          Llave: (280, 100) → (32, 400)
-   k-l4           Llave: (280, 196) → (32, 328)
-   k-l7           Llave: (280, 252) → (180, 328)
+   k-l10          Llave: (280, 100) → (124, 400)
+   k-l4           Llave: (280, 196) → (124, 328)
+   k-l7           Llave: (280, 252) → (272, 328)
 ── Paso 5 · línea 2
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×276
    zona-consigna  zona «Consigna (montículo)»                (8, 300) 304×164
@@ -58,9 +58,9 @@ G05-papeles-para-la-aduana a 320 de ancho, 472 de alto
    l10            llave de la 10                             (266, 72) 28×28
    l4             llave de la 08                             (266, 168) 28×28
    l7             llave de la 09                             (266, 224) 28×28
-   k-l10          Llave: (280, 100) → (32, 400)
-   k-l4           Llave: (280, 196) → (32, 328)
-   k-l7           Llave: (280, 252) → (180, 328)
+   k-l10          Llave: (280, 100) → (124, 400)
+   k-l4           Llave: (280, 196) → (124, 328)
+   k-l7           Llave: (280, 252) → (272, 328)
 ── Paso 6 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×276
    zona-consigna  zona «Consigna (montículo)»                (8, 300) 304×164
@@ -72,8 +72,8 @@ G05-papeles-para-la-aduana a 320 de ancho, 472 de alto
    t9             taquilla 10 «» (8 casillas)                (8, 400) 140×64 halo
    l4             llave de la 08                             (266, 72) 28×28
    l7             llave de la 09                             (266, 128) 28×28
-   k-l4           Llave: (280, 100) → (32, 328)
-   k-l7           Llave: (280, 156) → (180, 328)
+   k-l4           Llave: (280, 100) → (124, 328)
+   k-l7           Llave: (280, 156) → (272, 328)
 ── Paso 7 · línea 9
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×276
    zona-consigna  zona «Consigna (montículo)»                (8, 300) 304×164
@@ -89,9 +89,9 @@ G05-papeles-para-la-aduana a 320 de ancho, 472 de alto
    l15            llave de la 11                             (266, 72) 28×28 halo
    l4             llave de la 08                             (266, 168) 28×28
    l7             llave de la 09                             (266, 224) 28×28
-   k-l15          Llave: (280, 100) → (180, 400)
-   k-l4           Llave: (280, 196) → (32, 328)
-   k-l7           Llave: (280, 252) → (180, 328)
+   k-l15          Llave: (280, 100) → (272, 400)
+   k-l4           Llave: (280, 196) → (124, 328)
+   k-l7           Llave: (280, 252) → (272, 328)
 ── Paso 8 · línea 2
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×276
    zona-consigna  zona «Consigna (montículo)»                (8, 300) 304×164
@@ -107,9 +107,9 @@ G05-papeles-para-la-aduana a 320 de ancho, 472 de alto
    l15            llave de la 11                             (266, 72) 28×28
    l4             llave de la 08                             (266, 168) 28×28
    l7             llave de la 09                             (266, 224) 28×28
-   k-l15          Llave: (280, 100) → (180, 400)
-   k-l4           Llave: (280, 196) → (32, 328)
-   k-l7           Llave: (280, 252) → (180, 328)
+   k-l15          Llave: (280, 100) → (272, 400)
+   k-l4           Llave: (280, 196) → (124, 328)
+   k-l7           Llave: (280, 252) → (272, 328)
 ── Paso 9 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×276
    zona-consigna  zona «Consigna (montículo)»                (8, 300) 304×164
@@ -122,8 +122,8 @@ G05-papeles-para-la-aduana a 320 de ancho, 472 de alto
    t14            taquilla 11 «» (8 casillas)                (156, 400) 140×64 halo
    l4             llave de la 08                             (266, 72) 28×28
    l7             llave de la 09                             (266, 128) 28×28
-   k-l4           Llave: (280, 100) → (32, 328)
-   k-l7           Llave: (280, 156) → (180, 328)
+   k-l4           Llave: (280, 100) → (124, 328)
+   k-l7           Llave: (280, 156) → (272, 328)
 ── Paso 10 · línea 10
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×276
    zona-consigna  zona «Consigna (montículo)»                (8, 300) 304×164
@@ -136,8 +136,8 @@ G05-papeles-para-la-aduana a 320 de ancho, 472 de alto
    t14            taquilla 11 «» (8 casillas)                (156, 400) 140×64
    l4             llave de la 08                             (266, 72) 28×28
    l7             llave de la 09                             (266, 128) 28×28
-   k-l4           Llave: (280, 100) → (32, 328)
-   k-l7           Llave: (280, 156) → (180, 328)
+   k-l4           Llave: (280, 100) → (124, 328)
+   k-l7           Llave: (280, 156) → (272, 328)
 ── Paso 11 · línea 11
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×276
    zona-consigna  zona «Consigna (montículo)»                (8, 300) 304×164

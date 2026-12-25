@@ -14,7 +14,7 @@ G07-una-inicial-para-el-apodo a 320 de ancho, 316 de alto
    c5             casillero apodo Vivo                       (18, 130) 284×48 halo
    t3             taquilla 08 «Ñata» (4 casillas)            (8, 244) 92×64 halo
    l4             llave de la 08                             (266, 140) 28×28 halo
-   k-l4           Llave: (280, 168) → (32, 244)
+   k-l4           Llave: (280, 168) → (76, 244)
 ── Paso 3 · línea 3
    linterna       tarjeta Linterna «Pánico en la línea 3»    (8, 8) 304×60 halo
    zona-mostrador zona «Mostrador (pila)»                    (8, 76) 304×124
@@ -23,4 +23,4 @@ G07-una-inicial-para-el-apodo a 320 de ancho, 316 de alto
    c5             casillero apodo Vivo                       (18, 130) 284×48
    t3             taquilla 08 «Ñata» (4 casillas)            (8, 244) 92×64 linterna
    l4             llave de la 08                             (266, 140) 28×28
-   k-l4           Llave: (280, 168) → (32, 244)
+   k-l4           Llave: (280, 168) → (76, 244)

@@ -54,7 +54,9 @@
 					<td class="larga">
 						{#if p.despues_del_error}<strong>Lo que vendría después:</strong>{/if}
 						<Texto texto={p.narracion} />
-						{#if p.hipotesis}<strong>Hipótesis, no pasa:</strong> <Texto texto={p.hipotesis} />{/if}
+						{#if p.hipotesis}
+							<strong>{p.otra_vez ? 'En otra ejecución:' : 'Hipótesis, no pasa:'}</strong> <Texto texto={p.hipotesis} />
+						{/if}
 					</td>
 				</tr>
 			{/each}

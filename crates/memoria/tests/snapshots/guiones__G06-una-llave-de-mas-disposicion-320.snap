@@ -14,7 +14,7 @@ G06-una-llave-de-mas a 320 de ancho, 590 de alto
    c5             casillero equipo Vivo                      (18, 62) 284×48 halo
    t3             taquilla 08 «cuerda» (6 casillas)          (8, 440) 108×64 halo
    l4             llave de la 08                             (266, 72) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 440)
+   k-l4           Llave: (280, 100) → (92, 440)
 ── Paso 3 · línea 18
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×388
    zona-consigna  zona «Consigna (montículo)»                (8, 412) 304×92
@@ -24,7 +24,7 @@ G06-una-llave-de-mas a 320 de ancho, 590 de alto
    t3             taquilla 08 «cuerda» (6 casillas)          (8, 440) 108×64
    l4             llave de la 08                             (266, 72) 28×28
    p6             pase Visita                                (266, 128) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 440)
+   k-l4           Llave: (280, 100) → (92, 440)
    k-p6           Visita: (294, 142) → (302, 86)
 ── Paso 4 · línea 19
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×388
@@ -35,7 +35,7 @@ G06-una-llave-de-mas a 320 de ancho, 590 de alto
    t3             taquilla 08 «cuerda» (6 casillas)          (8, 440) 108×64
    l4             llave de la 08                             (266, 72) 28×28
    p6             pase Visita                                (266, 128) 28×28
-   k-l4           Llave: (280, 100) → (32, 440)
+   k-l4           Llave: (280, 100) → (92, 440)
    k-p6           Visita: (294, 142) → (302, 86)
 ── Paso 5 · línea 20
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×388
@@ -46,7 +46,7 @@ G06-una-llave-de-mas a 320 de ancho, 590 de alto
    t3             taquilla 08 «cuerda» (6 casillas)          (8, 440) 108×64
    l4             llave de la 08                             (266, 72) 28×28
    p6             pase Visita                                (266, 128) 28×28
-   k-l4           Llave: (280, 100) → (32, 440)
+   k-l4           Llave: (280, 100) → (92, 440)
    k-p6           Visita: (294, 142) → (302, 86)
 ── Paso 6 · línea 21
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×388
@@ -58,7 +58,7 @@ G06-una-llave-de-mas a 320 de ancho, 590 de alto
    t3             taquilla 08 «cuerda» (6 casillas)          (8, 440) 108×64
    p6             pase Visita caducado                       (266, 128) 28×28
    l4             llave de la 08                             (266, 184) 28×28 halo
-   k-l4           Llave: (280, 212) → (32, 440)
+   k-l4           Llave: (280, 212) → (92, 440)
 ── Paso 7 · línea 22
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×388
    zona-consigna  zona «Consigna (montículo)»                (8, 412) 304×92
@@ -74,7 +74,7 @@ G06-una-llave-de-mas a 320 de ancho, 590 de alto
    r9             rótulo «lupa»                              (18, 548) 48×26 halo
    l4             llave de la 08                             (266, 72) 28×28 halo
    p6             pase Visita caducado                       (266, 280) 28×28
-   k-l4           Llave: (280, 100) → (32, 440)
+   k-l4           Llave: (280, 100) → (92, 440)
    k-r9-1         Rotulo: (294, 142) → (42, 548)
 ── Paso 8 · línea 2
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×388
@@ -91,7 +91,7 @@ G06-una-llave-de-mas a 320 de ancho, 590 de alto
    r9             rótulo «lupa»                              (18, 548) 48×26
    l4             llave de la 08                             (266, 72) 28×28
    p6             pase Visita caducado                       (266, 280) 28×28
-   k-l4           Llave: (280, 100) → (32, 440)
+   k-l4           Llave: (280, 100) → (92, 440)
    k-r9-1         Rotulo: (294, 142) → (42, 548)
 ── Paso 9 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×388
@@ -108,7 +108,7 @@ G06-una-llave-de-mas a 320 de ancho, 590 de alto
    r9             rótulo «lupa»                              (18, 548) 48×26
    l4             llave de la 08                             (266, 72) 28×28
    p6             pase Visita caducado                       (266, 280) 28×28
-   k-l4           Llave: (280, 100) → (32, 440)
+   k-l4           Llave: (280, 100) → (124, 440)
    k-r9-1         Rotulo: (294, 142) → (42, 548)
 ── Paso 10 · línea 5
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×388
@@ -125,7 +125,7 @@ G06-una-llave-de-mas a 320 de ancho, 590 de alto
    r9             rótulo «lupa»                              (18, 548) 48×26
    l4             llave de la 08                             (266, 72) 28×28
    p6             pase Visita caducado                       (266, 280) 28×28
-   k-l4           Llave: (280, 100) → (32, 440)
+   k-l4           Llave: (280, 100) → (188, 440)
    k-r9-1         Rotulo: (294, 142) → (42, 548)
 ── Paso 11 · línea 6
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×388

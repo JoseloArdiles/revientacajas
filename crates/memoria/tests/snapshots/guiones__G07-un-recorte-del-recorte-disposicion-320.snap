@@ -1,6 +1,5 @@
 ---
 source: crates/memoria/tests/guiones.rs
-assertion_line: 74
 expression: texto
 ---
 G07-un-recorte-del-recorte a 320 de ancho, 360 de alto
@@ -15,7 +14,7 @@ G07-un-recorte-del-recorte a 320 de ancho, 360 de alto
    c5             casillero aviso Vivo                       (18, 62) 284×48 halo
    t3             taquilla 08 «clave brisa» (11 casillas)    (8, 288) 188×64 halo
    l4             llave de la 08                             (266, 72) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 288)
+   k-l4           Llave: (280, 100) → (172, 288)
 ── Paso 3 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×236
    zona-consigna  zona «Consigna (montículo)»                (8, 260) 304×92
@@ -26,7 +25,7 @@ G07-un-recorte-del-recorte a 320 de ancho, 360 de alto
    v0-p6          ventanilla Visita                          (108, 308) 84×26
    l4             llave de la 08                             (266, 72) 28×28
    p6             pase Visita                                (266, 128) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 288)
+   k-l4           Llave: (280, 100) → (172, 288)
    k-p6           Visita: (294, 142) → (150, 334)
 ── Paso 4 · línea 4
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×236
@@ -41,7 +40,7 @@ G07-un-recorte-del-recorte a 320 de ancho, 360 de alto
    l4             llave de la 08                             (266, 72) 28×28
    p6             pase Visita                                (266, 128) 28×28
    p8             pase Visita                                (266, 184) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 288)
+   k-l4           Llave: (280, 100) → (172, 288)
    k-p6           Visita: (294, 142) → (150, 334)
    k-p8           Visita: (294, 198) → (150, 334)
 ── Paso 5 · línea 5
@@ -57,7 +56,7 @@ G07-un-recorte-del-recorte a 320 de ancho, 360 de alto
    l4             llave de la 08                             (266, 72) 28×28
    p6             pase Visita                                (266, 128) 28×28
    p8             pase Visita                                (266, 184) 28×28
-   k-l4           Llave: (280, 100) → (32, 288)
+   k-l4           Llave: (280, 100) → (172, 288)
    k-p6           Visita: (294, 142) → (150, 334)
    k-p8           Visita: (294, 198) → (150, 334)
 ── Paso 6 · línea 6

@@ -1,0 +1,32 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 3
+   Línea 3: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 4
+   Línea 4: `camas` (HashMap<i32, i32>) es dueño de la taquilla 08: un guardarropa con {}, 0 perchas (capacidad: suficiente). En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 mut camas: HashMap<i32, i32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: {}, 0 de None, ocupada
+── Paso 3 · línea 5
+   Línea 5: `camas` guarda 2 con el resguardo 101: ahora un guardarropa con {101: 2}, 1 percha (capacidad: suficiente).
+   bandeja b1 de main
+     c5 mut camas: HashMap<i32, i32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: {101: 2}, 1 de None, ocupada
+── Paso 4 · línea 6
+   Línea 6: `camas` guarda 1 con el resguardo 204: ahora un guardarropa con {101: 2, 204: 1}, 2 perchas (capacidad: suficiente).
+   bandeja b1 de main
+     c5 mut camas: HashMap<i32, i32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: {101: 2, 204: 1}, 2 de None, ocupada
+── Paso 5 · línea 7
+   Línea 7: `camas` guarda 3 con el resguardo 310: ahora un guardarropa con {101: 2, 204: 1, 310: 3}, 3 perchas (capacidad: suficiente).
+   bandeja b1 de main
+     c5 mut camas: HashMap<i32, i32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: {101: 2, 204: 1, 310: 3}, 3 de None, ocupada
+── Paso 6 · línea 8
+   Línea 8: `camas` mira su taquilla, la 08: tiene la llave.
+   bandeja b1 de main
+     c5 mut camas: HashMap<i32, i32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: {101: 2, 204: 1, 310: 3}, 3 de None, ocupada

@@ -61,6 +61,8 @@ pub struct PasoGuion {
     pub linea: u16,
     pub narracion: String,
     pub hipotesis: Option<String>,
+    /// Lo de `hipotesis` sí pasa, pero en otra ejecución del mismo programa.
+    pub otra_vez: bool,
     pub texto_equivalente: String,
     pub error: Option<ErrorPrestamo>,
     pub despues_del_error: bool,
@@ -137,6 +139,7 @@ pub fn preparar(guion: &Guion, ancho: i32) -> Result<GuionResuelto, ErrorGuion> 
             linea: p.linea,
             narracion: p.narracion,
             hipotesis: p.hipotesis,
+            otra_vez: p.otra_vez,
             texto_equivalente: p.texto_equivalente,
             error: p.error,
             despues_del_error: p.despues_del_error,

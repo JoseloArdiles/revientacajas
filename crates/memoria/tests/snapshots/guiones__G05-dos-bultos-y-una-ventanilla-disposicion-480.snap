@@ -26,7 +26,7 @@ G05-dos-bultos-y-una-ventanilla a 480 de ancho, 348 de alto
    l4             llave de la 08                             (175, 72) 28×28
    l7             llave de la 09                             (175, 128) 28×28 halo
    k-l4           Llave: (203, 86) → (259, 69)
-   k-l7           Llave: (203, 142) → (359, 69)
+   k-l7           Llave: (203, 142) → (397, 100)
 ── Paso 4 · línea 9
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×332
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×332
@@ -41,7 +41,7 @@ G05-dos-bultos-y-una-ventanilla a 480 de ancho, 348 de alto
    l4             llave de la 08                             (175, 72) 28×28 halo
    l7             llave de la 09                             (175, 128) 28×28 halo
    k-l4           Llave: (203, 86) → (259, 69)
-   k-l7           Llave: (203, 142) → (359, 69)
+   k-l7           Llave: (203, 142) → (397, 100)
 ── Paso 5 · línea 2
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×332
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×332
@@ -56,7 +56,7 @@ G05-dos-bultos-y-una-ventanilla a 480 de ancho, 348 de alto
    l4             llave de la 08                             (175, 72) 28×28
    l7             llave de la 09                             (175, 128) 28×28
    k-l4           Llave: (203, 86) → (259, 69)
-   k-l7           Llave: (203, 142) → (359, 69)
+   k-l7           Llave: (203, 142) → (397, 100)
 ── Paso 6 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×332
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×332
@@ -67,7 +67,7 @@ G05-dos-bultos-y-una-ventanilla a 480 de ancho, 348 de alto
    t3             taquilla 08 «» (5 casillas)                (259, 36) 92×64 halo
    t6             taquilla 09 «mapa» (4 casillas)            (359, 36) 76×64
    l7             llave de la 09                             (175, 184) 28×28 halo
-   k-l7           Llave: (203, 198) → (359, 69)
+   k-l7           Llave: (203, 198) → (397, 100)
 ── Paso 7 · línea 10
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×332
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×332
@@ -78,7 +78,7 @@ G05-dos-bultos-y-una-ventanilla a 480 de ancho, 348 de alto
    t3             taquilla 08 «» (5 casillas)                (259, 36) 92×64
    t6             taquilla 09 «mapa» (4 casillas)            (359, 36) 76×64
    l7             llave de la 09                             (175, 184) 28×28
-   k-l7           Llave: (203, 198) → (359, 69)
+   k-l7           Llave: (203, 198) → (397, 100)
 ── Paso 8 · línea 11
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×332
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×332
@@ -89,4 +89,4 @@ G05-dos-bultos-y-una-ventanilla a 480 de ancho, 348 de alto
    t3             taquilla 08 «» (5 casillas)                (259, 36) 92×64
    t6             taquilla 09 «mapa» (4 casillas)            (359, 36) 76×64
    l7             llave de la 09                             (175, 184) 28×28
-   k-l7           Llave: (203, 198) → (359, 69)
+   k-l7           Llave: (203, 198) → (397, 100)

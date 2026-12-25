@@ -34,7 +34,7 @@ G07-dos-salas-y-un-lema a 320 de ancho, 440 de alto
    l9             llave de la 08                             (266, 186) 28×28 halo
    k-r4-0         Rotulo: (290, 123) → (46, 398)
    k-r6-1         Rotulo: (290, 149) → (102, 398)
-   k-l9           Llave: (280, 214) → (32, 290)
+   k-l9           Llave: (280, 214) → (124, 290)
 ── Paso 4 · línea 4
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×238
    zona-consigna  zona «Consigna (montículo)»                (8, 262) 304×92
@@ -52,7 +52,7 @@ G07-dos-salas-y-un-lema a 320 de ancho, 440 de alto
    p11            pase Visita                                (232, 186) 28×28 halo
    k-r4-0         Rotulo: (290, 123) → (46, 398)
    k-r6-1         Rotulo: (290, 149) → (102, 398)
-   k-l9           Llave: (280, 214) → (32, 290)
+   k-l9           Llave: (280, 214) → (124, 290)
 ── Paso 5 · línea 5
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×238
    zona-consigna  zona «Consigna (montículo)»                (8, 262) 304×92
@@ -68,7 +68,7 @@ G07-dos-salas-y-un-lema a 320 de ancho, 440 de alto
    l9             llave de la 08                             (266, 186) 28×28
    k-r4-0         Rotulo: (290, 123) → (46, 398)
    k-r6-1         Rotulo: (290, 149) → (102, 398)
-   k-l9           Llave: (280, 214) → (32, 290)
+   k-l9           Llave: (280, 214) → (124, 290)
 ── Paso 6 · línea 6
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×238
    zona-consigna  zona «Consigna (montículo)»                (8, 262) 304×92
@@ -84,4 +84,4 @@ G07-dos-salas-y-un-lema a 320 de ancho, 440 de alto
    l9             llave de la 08                             (266, 186) 28×28
    k-r4-0         Rotulo: (290, 123) → (46, 398)
    k-r6-1         Rotulo: (290, 149) → (102, 398)
-   k-l9           Llave: (280, 214) → (32, 290)
+   k-l9           Llave: (280, 214) → (124, 290)

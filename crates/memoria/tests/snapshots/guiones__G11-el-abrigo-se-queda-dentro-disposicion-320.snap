@@ -1,0 +1,53 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G11-el-abrigo-se-queda-dentro a 320 de ancho, 376 de alto
+── Paso 1 · línea 3
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×76
+   b1             bandeja de main                            (8, 36) 304×56 halo
+── Paso 2 · línea 4
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×92
+   b1             bandeja de main                            (8, 36) 304×88
+   c5             casillero abrigo Vivo                      (18, 62) 284×48 halo
+   t3             taquilla 08 «gris» (4 casillas)            (8, 232) 76×64 halo
+   l4             llave de la 08                             (266, 72) 28×28 halo
+   k-l4           Llave: (280, 100) → (60, 232)
+── Paso 3 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×92
+   b1             bandeja de main                            (8, 36) 304×144
+   c5             casillero abrigo Vivo                      (18, 62) 284×48
+   c8             casillero perchas Vivo                     (18, 118) 284×48 halo
+   t3             taquilla 08 «gris» (4 casillas)            (8, 232) 76×64
+   t6             taquilla 09 «» (0 casillas)                (92, 232) 76×64 halo
+   l4             llave de la 08                             (266, 72) 28×28
+   l7             llave de la 09                             (266, 128) 28×28 halo
+   k-l4           Llave: (280, 100) → (60, 232)
+   k-l7           Llave: (280, 156) → (144, 232)
+── Paso 4 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×164
+   b1             bandeja de main                            (8, 36) 304×144
+   c5             casillero abrigo Movido { linea: 6 }       (18, 62) 284×48 halo
+   c8             casillero perchas Vivo                     (18, 118) 284×48
+   t3             taquilla 08 «gris» (4 casillas)            (8, 232) 76×64
+   t6             taquilla 09 «8» (2 casillas)               (8, 304) 304×64 halo
+   l7             llave de la 09                             (266, 128) 28×28
+   l4             llave de la 08                             (286, 328) 18×18 halo
+   k-l7           Llave: (280, 156) → (280, 304)
+   k-l4           Llave: (295, 328) → (60, 296)
+── Paso 5 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
+   zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×164
+   b1             bandeja de main                            (8, 36) 304×144
+   c5             casillero abrigo Movido { linea: 6 }       (18, 62) 284×48 halo ✕
+   c8             casillero perchas Vivo                     (18, 118) 284×48
+   t3             taquilla 08 «gris» (4 casillas)            (8, 232) 76×64
+   t6             taquilla 09 «8» (2 casillas)               (8, 304) 304×64
+   l7             llave de la 09                             (266, 128) 28×28
+   l4             llave de la 08                             (286, 328) 18×18
+   k-l7           Llave: (280, 156) → (280, 304)
+   k-l4           Llave: (295, 328) → (60, 296)

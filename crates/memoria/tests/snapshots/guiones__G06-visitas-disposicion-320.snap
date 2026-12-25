@@ -14,7 +14,7 @@ G06-visitas a 320 de ancho, 360 de alto
    c5             casillero plano Vivo                       (18, 62) 284×48 halo
    t3             taquilla 08 «patio» (5 casillas)           (8, 288) 92×64 halo
    l4             llave de la 08                             (266, 72) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 288)
+   k-l4           Llave: (280, 100) → (76, 288)
 ── Paso 3 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×236
    zona-consigna  zona «Consigna (montículo)»                (8, 260) 304×92
@@ -24,7 +24,7 @@ G06-visitas a 320 de ancho, 360 de alto
    t3             taquilla 08 «patio» (5 casillas)           (8, 288) 92×64
    l4             llave de la 08                             (266, 72) 28×28
    p6             pase Visita                                (266, 128) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 288)
+   k-l4           Llave: (280, 100) → (76, 288)
    k-p6           Visita: (294, 142) → (302, 86)
 ── Paso 4 · línea 4
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×236
@@ -37,7 +37,7 @@ G06-visitas a 320 de ancho, 360 de alto
    l4             llave de la 08                             (266, 72) 28×28
    p6             pase Visita                                (266, 128) 28×28
    p8             pase Visita                                (266, 184) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 288)
+   k-l4           Llave: (280, 100) → (76, 288)
    k-p6           Visita: (294, 142) → (302, 86)
    k-p8           Visita: (294, 198) → (302, 86)
 ── Paso 5 · línea 5
@@ -51,7 +51,7 @@ G06-visitas a 320 de ancho, 360 de alto
    l4             llave de la 08                             (266, 72) 28×28
    p6             pase Visita                                (266, 128) 28×28
    p8             pase Visita                                (266, 184) 28×28
-   k-l4           Llave: (280, 100) → (32, 288)
+   k-l4           Llave: (280, 100) → (76, 288)
    k-p6           Visita: (294, 142) → (302, 86)
    k-p8           Visita: (294, 198) → (302, 86)
 ── Paso 6 · línea 6
@@ -66,7 +66,7 @@ G06-visitas a 320 de ancho, 360 de alto
    p6             pase Visita caducado                       (266, 128) 28×28
    p8             pase Visita caducado                       (266, 184) 28×28
    p10            pase Obra                                  (232, 72) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 288)
+   k-l4           Llave: (280, 100) → (188, 288)
 ── Paso 7 · línea 7
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×236
    zona-consigna  zona «Consigna (montículo)»                (8, 260) 304×92
@@ -78,7 +78,7 @@ G06-visitas a 320 de ancho, 360 de alto
    l4             llave de la 08                             (266, 72) 28×28
    p6             pase Visita caducado                       (266, 128) 28×28
    p8             pase Visita caducado                       (266, 184) 28×28
-   k-l4           Llave: (280, 100) → (32, 288)
+   k-l4           Llave: (280, 100) → (188, 288)
 ── Paso 8 · línea 8
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×236
    zona-consigna  zona «Consigna (montículo)»                (8, 260) 304×92

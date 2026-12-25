@@ -27,6 +27,8 @@
 		| 'obra'
 		| 'movido'
 		| 'vaciada'
+		| 'libre'
+		| 'percha'
 		| 'halo';
 
 	/** Las formas que salen en una lámina, en el orden en que se explican. */
@@ -36,7 +38,11 @@
 			if (halo && pieza.clase !== 'camino') salen.add('halo');
 			if (pieza.clase === 'pase') salen.add(pieza.tipo);
 			else if (pieza.clase === 'campo' && pieza.movido) salen.add('movido');
-			else if (pieza.clase === 'taquilla' && pieza.estado.estado === 'vaciada') salen.add('vaciada');
+			else if (pieza.clase === 'taquilla') {
+				if (pieza.estado.estado === 'vaciada') salen.add('vaciada');
+				else if (pieza.unidad === 'perchas') salen.add('percha');
+				else if (pieza.unidad === 'huecos' && (pieza.capacidad ?? 0) > pieza.ocupado) salen.add('libre');
+			}
 			else if (pieza.clase === 'puesto') {
 				salen.add(pieza.entrada ? 'ventanilla' : 'salida');
 				if (pieza.copia) salen.add('fotocopia');
@@ -185,7 +191,13 @@
 		[
 			'vaciada',
 			'Taquilla vaciada',
-			'Contorno punteado: su dueño ha salido y lo que había se ha soltado.'
+			'Contorno punteado: su dueño ha salido, o el estante se ha mudado. Lo que había ya no está ahí.'
+		],
+		['libre', 'Hueco libre', 'A trazos, al final del estante: sitio de sobra para lo siguiente que llegue.'],
+		[
+			'percha',
+			'Resguardo y percha',
+			'La chapa con agujero es la clave; lo que cuelga a su lado, el valor. Las perchas no siguen ningún orden.'
 		],
 		['halo', 'Lo que cambia', 'Un cerco de latón alrededor de lo que ha cambiado en este paso.']
 	];
@@ -267,6 +279,10 @@
 				{:else if forma === 'cortado'}
 					<path d="M14 32V14h20" />
 					<path class="mal" d="M39 9l10 10m0 -10l-10 10" />
+				{:else if forma === 'libre'}
+					<path class="trazos" d="M20 12h24v18H20z" />
+				{:else if forma === 'percha'}
+					<path d="M13 15h13v14H13l-3 -3V18zM32 29l9 -9l9 9zM41 20v-3a3 3 0 1 0 -3 -3" />
 				{:else if forma === 'halo'}
 					<rect class="dentro" x="11" y="11" width="42" height="22" rx="3" />
 				{/if}
@@ -312,12 +328,12 @@
 		--color: var(--laton);
 	}
 	:is(.selector, .apartado, .ficha, .no-encaja, .portero, .cajon),
-	:is(.puerta, .letrero, .sobre, .tarjeta, .suelto, .edificio) {
+	:is(.puerta, .letrero, .sobre, .tarjeta, .suelto, .edificio, .libre, .percha) {
 		--color: var(--texto-tenue);
 	}
 	:is(.ventanilla, .fotocopia, .salida, .caja-vacia, .camino, .cortado) .caja,
 	:is(.selector, .apartado, .ficha, .no-encaja, .portero, .cajon) .caja,
-	:is(.puerta, .letrero, .sobre, .tarjeta, .suelto, .edificio) .caja {
+	:is(.puerta, .letrero, .sobre, .tarjeta, .suelto, .edificio, .libre, .percha) .caja {
 		stroke: var(--borde);
 		stroke-width: 1.5;
 	}

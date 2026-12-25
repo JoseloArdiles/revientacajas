@@ -44,7 +44,7 @@ G05-un-apunte-y-un-cofre a 480 de ancho, 478 de alto
    l5             llave de la 08                             (175, 128) 28×28
    l9             llave de la 09                             (175, 240) 28×28 halo
    k-l5           Llave: (203, 142) → (259, 69)
-   k-l9           Llave: (203, 254) → (359, 69)
+   k-l9           Llave: (203, 254) → (397, 100)
 ── Paso 6 · línea 6
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×462
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×462
@@ -59,7 +59,7 @@ G05-un-apunte-y-un-cofre a 480 de ancho, 478 de alto
    l5             llave de la 08                             (175, 128) 28×28
    l9             llave de la 09                             (175, 240) 28×28
    k-l5           Llave: (203, 142) → (259, 69)
-   k-l9           Llave: (203, 254) → (359, 69)
+   k-l9           Llave: (203, 254) → (397, 100)
 ── Paso 7 · línea 7
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×462
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×462
@@ -77,7 +77,7 @@ G05-un-apunte-y-un-cofre a 480 de ancho, 478 de alto
    l5             llave de la 08                             (179, 393) 20×20 halo
    l9             llave de la 09                             (179, 419) 20×20 halo
    k-l5           Llave: (199, 403) → (259, 69)
-   k-l9           Llave: (199, 429) → (359, 69)
+   k-l9           Llave: (199, 429) → (397, 100)
 ── Paso 8 · línea 8
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×462
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×462
@@ -95,7 +95,7 @@ G05-un-apunte-y-un-cofre a 480 de ancho, 478 de alto
    l5             llave de la 08                             (179, 393) 20×20
    l9             llave de la 09                             (179, 419) 20×20
    k-l5           Llave: (199, 403) → (259, 69)
-   k-l9           Llave: (199, 429) → (359, 69)
+   k-l9           Llave: (199, 429) → (397, 100)
 ── Paso 9 · línea 9
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×462
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×462

@@ -1,0 +1,59 @@
+# Guion G11-el-guardarropa: `insert` y `get` en un `HashMap` (C11.7). Compila.
+id = "G11-el-guardarropa"
+titulo = "El guardarropa"
+escena = "memoria"
+codigo = '''
+use std::collections::HashMap;
+
+fn main() {
+    let mut perchas = HashMap::new();
+    perchas.insert(15, "boina");
+    perchas.insert(8, "llave");
+    println!("{:?}", perchas.get(&8));
+    println!("{:?}", perchas.get(&9));
+}
+'''
+resultado = { tipo = "compila", salida = "Some(\"llave\")\nNone\n" }
+lineas_sin_paso = [{ linea = 1, motivo = "Trae `HashMap`: no hace nada al ejecutarse." }]
+
+[[paso]]
+linea = 3
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`. El `use` de la línea 1 trae `HashMap`, que no viene puesto."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "declarar", variable = "perchas", tipo = "HashMap<i32, &str>", mutable = true, valor = { guardarropa = [] } },
+]
+narracion = "Un guardarropa sin nada colgado."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "insertar", mapa = "perchas", clave = { entero = 15 }, valor = { literal = "boina" } },
+]
+narracion = "`insert` lleva dos cosas: el resguardo (la clave) y lo que se cuelga (el valor)."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "insertar", mapa = "perchas", clave = { entero = 8 }, valor = { literal = "llave" } },
+]
+narracion = "Otra percha, con el 8. Dos perchas no pueden llevar el mismo resguardo: si se repite, se cambia lo que cuelga."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "usar", variable = "perchas" },
+    { op = "imprimir", texto = 'Some("llave")' },
+]
+narracion = "Con el 8 vas derecho a su percha. `get` da un `Option`: aquí, `Some`."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "usar", variable = "perchas" },
+    { op = "imprimir", texto = "None" },
+]
+narracion = "El 9 no lo tiene nadie: `None`. Por eso `get` no puede dar el valor a secas."

@@ -155,6 +155,7 @@ mod pruebas {
             narracion: "Un paso.".into(),
             hipotesis: None,
             supuesta: None,
+            otra_vez: false,
         });
         resolver(&Guion {
             id: "G05-prueba".into(),
@@ -259,6 +260,7 @@ mod pruebas {
                 vec![Op::Mover {
                     de: de(),
                     a: a(),
+                    mas: None,
                     mutable: false,
                 }],
             ),

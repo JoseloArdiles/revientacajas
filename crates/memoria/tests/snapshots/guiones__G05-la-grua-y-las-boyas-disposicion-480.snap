@@ -34,7 +34,7 @@ G05-la-grua-y-las-boyas a 480 de ancho, 196 de alto
    t7             taquilla 09 «boyas» (5 casillas)           (359, 36) 92×64 halo
    l8             llave de la 09                             (175, 72) 28×28 halo
    l4             llave de la 08                             (175, 128) 28×28
-   k-l8           Llave: (203, 86) → (359, 69)
+   k-l8           Llave: (203, 86) → (405, 100)
    k-l4           Llave: (203, 142) → (259, 69)
 ── Paso 5 · línea 5
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×180
@@ -46,7 +46,7 @@ G05-la-grua-y-las-boyas a 480 de ancho, 196 de alto
    t7             taquilla 09 «boyas» (5 casillas)           (359, 36) 92×64
    l8             llave de la 09                             (175, 72) 28×28
    l4             llave de la 08                             (175, 128) 28×28
-   k-l8           Llave: (203, 86) → (359, 69)
+   k-l8           Llave: (203, 86) → (405, 100)
    k-l4           Llave: (203, 142) → (259, 69)
 ── Paso 6 · línea 6
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×180
@@ -58,7 +58,7 @@ G05-la-grua-y-las-boyas a 480 de ancho, 196 de alto
    t7             taquilla 09 «boyas» (5 casillas)           (359, 36) 92×64
    l8             llave de la 09                             (175, 72) 28×28
    l4             llave de la 08                             (175, 128) 28×28
-   k-l8           Llave: (203, 86) → (359, 69)
+   k-l8           Llave: (203, 86) → (405, 100)
    k-l4           Llave: (203, 142) → (259, 69)
 ── Paso 7 · línea 7
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×180

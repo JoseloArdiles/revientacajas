@@ -33,7 +33,7 @@ G05-tres-viajes-a-la-bodega a 480 de ancho, 404 de alto
    l5             llave de la 08                             (175, 128) 28×28
    l8             llave de la 09                             (175, 184) 28×28 halo
    k-l5           Llave: (203, 142) → (259, 69)
-   k-l8           Llave: (203, 198) → (343, 69)
+   k-l8           Llave: (203, 198) → (381, 100)
 ── Paso 5 · línea 9
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×388
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×388
@@ -49,7 +49,7 @@ G05-tres-viajes-a-la-bodega a 480 de ancho, 404 de alto
    l5             llave de la 08                             (175, 72) 28×28 halo
    l8             llave de la 09                             (175, 336) 28×28
    k-l5           Llave: (203, 86) → (259, 69)
-   k-l8           Llave: (203, 350) → (343, 69)
+   k-l8           Llave: (203, 350) → (381, 100)
 ── Paso 6 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×388
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×388
@@ -60,7 +60,7 @@ G05-tres-viajes-a-la-bodega a 480 de ancho, 404 de alto
    t4             taquilla 08 «» (4 casillas)                (259, 36) 76×64 halo
    t7             taquilla 09 «miel» (4 casillas)            (343, 36) 76×64
    l8             llave de la 09                             (175, 184) 28×28
-   k-l8           Llave: (203, 198) → (343, 69)
+   k-l8           Llave: (203, 198) → (381, 100)
 ── Paso 7 · línea 10
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×388
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×388
@@ -74,7 +74,7 @@ G05-tres-viajes-a-la-bodega a 480 de ancho, 404 de alto
    t4             taquilla 08 «» (4 casillas)                (259, 36) 76×64
    t7             taquilla 09 «miel» (4 casillas)            (343, 36) 76×64
    l8             llave de la 09                             (175, 72) 28×28 halo
-   k-l8           Llave: (203, 86) → (343, 69)
+   k-l8           Llave: (203, 86) → (381, 100)
 ── Paso 8 · línea 2
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×388
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×388
@@ -88,7 +88,7 @@ G05-tres-viajes-a-la-bodega a 480 de ancho, 404 de alto
    t4             taquilla 08 «» (4 casillas)                (259, 36) 76×64
    t7             taquilla 09 «miel» (4 casillas)            (343, 36) 76×64
    l8             llave de la 09                             (175, 72) 28×28
-   k-l8           Llave: (203, 86) → (343, 69)
+   k-l8           Llave: (203, 86) → (381, 100)
 ── Paso 9 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×388
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×388

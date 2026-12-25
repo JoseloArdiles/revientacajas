@@ -40,8 +40,8 @@ pub use comprobar::choque;
 
 use crate::escena::{
     Ambito, Aviso, Bandeja, Cambio, CampoCompuesto, Casillero, ClaseCompuesto, ComoAcaba,
-    Contenido, Cuenta, Destino, Deuda, ErrorPrestamo, Escena, EstadoCasillero, FormaTaquilla,
-    Hueco, Id, Linterna, Modo, Percha,
+    Contenido, Cuenta, Destino, Deuda, ErrorPrestamo, Escena, EstadoCasillero, EstadoTaquilla,
+    FormaTaquilla, Hueco, Id, Linterna, Modo, Percha, Taquilla,
 };
 use crate::guion::{Argumento, Op, Operador, Prestamo, TipoPase, Valor};
 use crate::tipos;
@@ -213,7 +213,15 @@ impl Mesa<'_> {
                 operador,
                 numero,
             } => self.calcular(variable, *operador, *numero),
-            Op::Mover { de, a, mutable } => self.recibir(&Valor::Mover(de.clone()), a, *mutable),
+            Op::Mover {
+                de,
+                a,
+                mas: Some(mas),
+                mutable,
+            } => self.juntar(de, mas, a, *mutable),
+            Op::Mover { de, a, mutable, .. } => {
+                self.recibir(&Valor::Mover(de.clone()), a, *mutable)
+            }
             Op::Copiar { de, a, mutable } => self.recibir(&Valor::Copiar(de.clone()), a, *mutable),
             Op::Clonar { de, a, mutable } => self.recibir(&Valor::Clonar(de.clone()), a, *mutable),
             Op::Prestar {
@@ -812,6 +820,42 @@ impl Mesa<'_> {
         self.estrenar(a, hallado, mutable)
     }
 
+    /// `let a = de + &mas;`: la llave de `de` pasa a `a`, y su texto crece con una copia del otro.
+    fn juntar(&mut self, de: &str, mas: &str, a: &str, mutable: bool) -> Hecho {
+        self.usar(mas)?;
+        let mirado = self.hasta_el_final(self.sitio(mas)?)?.destino;
+        let cola = match self.e.contenido(&mirado) {
+            Some(Contenido::Llave { taquilla, .. }) => match self.e.taquilla(taquilla) {
+                Some(t) => match &t.forma {
+                    FormaTaquilla::Texto { texto } => Some(texto.clone()),
+                    _ => None,
+                },
+                None => None,
+            },
+            Some(Contenido::Rotulo { rotulo }) => (self.e.rotulos.iter())
+                .find(|r| r.id == *rotulo)
+                .map(|r| r.texto.clone()),
+            _ => None,
+        };
+        let hallado = self.entregar(de, a)?;
+        let contenido = hallado.contenido.clone();
+        self.estrenar(a, hallado, mutable)?;
+        let Contenido::Llave { taquilla, .. } = contenido else {
+            return Ok(());
+        };
+        let (Some(cola), Some(t)) = (cola, self.e.taquilla_mut(&taquilla)) else {
+            return Ok(());
+        };
+        if let FormaTaquilla::Texto { texto } = &mut t.forma {
+            texto.push_str(&cola);
+            t.ocupado = texto.len();
+            // Cuánto sitio pide para crecer, solo lo dice una sonda.
+            t.capacidad = None;
+        }
+        self.contar_taquilla(&taquilla, &format!("`+` le pega detrás «{cola}»"));
+        Ok(())
+    }
+
     /// Cuenta qué guarda una variable nueva, si no se ha contado ya de dónde sale.
     fn contar_llegada(&mut self, variable: &str, hallado: &Hallado) {
         if hallado.contado {
@@ -1255,16 +1299,52 @@ impl Mesa<'_> {
         // Mientras quepa, el estante es el mismo. Si no, se muda a uno mayor: cuánto, lo dice la
         // sonda.
         let cabe = t.capacidad.filter(|c| *c >= t.ocupado);
-        let se_muda = t.capacidad.is_some() && cabe.is_none();
+        // Un `Vec::new()` todavía no tiene taquilla de verdad: con el primer elemento la estrena.
+        let se_muda = t.capacidad.is_some_and(|c| c > 0) && cabe.is_none();
         self.poner_capacidad(&taquilla, capacidad.or(cabe))?;
-        let mudanza = if se_muda {
-            ". No cabía: el estante entero se muda a una taquilla mayor"
+        let (taquilla, mudanza) = if se_muda {
+            let nueva = self.mudar(&sitio.destino, taquilla);
+            let numero = self.numero(&nueva);
+            (
+                nueva,
+                format!(". No cabía, y el estante entero se muda a la {numero:02}"),
+            )
         } else {
-            ""
+            (taquilla, String::new())
         };
         let frase = format!("`{vec}` recibe {escrito} en el hueco {hueco}{mudanza}");
         self.contar_taquilla(&taquilla, &frase);
         Ok(())
+    }
+
+    /// El estante que se quedó pequeño se muda entero a otra taquilla, y la de antes queda vacía.
+    fn mudar(&mut self, dueno: &Destino, vieja: Id) -> Id {
+        let nueva = self.e.nuevo_id('t');
+        let numero = self.e.siguiente_numero_de_taquilla();
+        let linea = self.ctx.linea;
+        let Some(t) = self.e.taquilla_mut(&vieja) else {
+            return vieja;
+        };
+        let mudada = Taquilla {
+            id: nueva.clone(),
+            numero,
+            ..t.clone()
+        };
+        // Donde estaba quedan sus huecos, sin nada: lo que mirase aquí miraría una taquilla vacía.
+        let huecos = t.ocupado.saturating_sub(1);
+        t.forma = FormaTaquilla::Estante {
+            elementos: vec![Contenido::Nada; huecos],
+        };
+        (t.ocupado, t.capacidad) = (0, Some(huecos));
+        t.estado = EstadoTaquilla::Vaciada { linea };
+        let numero = t.numero;
+        self.e.taquillas.push(mudada);
+        self.cambio(&vieja, format!("La taquilla {numero:02} se queda vacía."));
+        if let Some(Contenido::Llave { llave, .. }) = self.e.contenido(dueno).cloned() {
+            let taquilla = nueva.clone();
+            (self.e).poner(dueno, Contenido::Llave { llave, taquilla }, None);
+        }
+        nueva
     }
 
     /// Lo que entra en una colección pasa a ser de quien tiene la colección.

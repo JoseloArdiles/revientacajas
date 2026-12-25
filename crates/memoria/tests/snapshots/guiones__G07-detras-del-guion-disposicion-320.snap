@@ -1,6 +1,5 @@
 ---
 source: crates/memoria/tests/guiones.rs
-assertion_line: 74
 expression: texto
 ---
 G07-detras-del-guion a 320 de ancho, 416 de alto
@@ -15,7 +14,7 @@ G07-detras-del-guion a 320 de ancho, 416 de alto
    c5             casillero cinta Vivo                       (18, 62) 284×48 halo
    t3             taquilla 08 «sala-cerrada» (12 casillas)   (8, 344) 204×64 halo
    l4             llave de la 08                             (266, 72) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 344)
+   k-l4           Llave: (280, 100) → (188, 344)
 ── Paso 3 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×292
    zona-consigna  zona «Consigna (montículo)»                (8, 316) 304×92
@@ -24,7 +23,7 @@ G07-detras-del-guion a 320 de ancho, 416 de alto
    c6             casillero guion Vivo                       (18, 118) 284×48 halo
    t3             taquilla 08 «sala-cerrada» (12 casillas)   (8, 344) 204×64
    l4             llave de la 08                             (266, 72) 28×28
-   k-l4           Llave: (280, 100) → (32, 344)
+   k-l4           Llave: (280, 100) → (188, 344)
 ── Paso 4 · línea 4
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×292
    zona-consigna  zona «Consigna (montículo)»                (8, 316) 304×92
@@ -36,7 +35,7 @@ G07-detras-del-guion a 320 de ancho, 416 de alto
    v0-p7          ventanilla Visita                          (12, 364) 68×26
    l4             llave de la 08                             (266, 72) 28×28
    p7             pase Visita                                (266, 184) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 344)
+   k-l4           Llave: (280, 100) → (188, 344)
    k-p7           Visita: (294, 198) → (46, 390)
 ── Paso 5 · línea 5
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×292
@@ -52,7 +51,7 @@ G07-detras-del-guion a 320 de ancho, 416 de alto
    l4             llave de la 08                             (266, 72) 28×28
    p7             pase Visita                                (266, 184) 28×28
    p9             pase Visita                                (266, 240) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 344)
+   k-l4           Llave: (280, 100) → (188, 344)
    k-p7           Visita: (294, 198) → (46, 390)
    k-p9           Visita: (294, 254) → (150, 390)
 ── Paso 6 · línea 6
@@ -69,7 +68,7 @@ G07-detras-del-guion a 320 de ancho, 416 de alto
    l4             llave de la 08                             (266, 72) 28×28
    p7             pase Visita                                (266, 184) 28×28
    p9             pase Visita                                (266, 240) 28×28
-   k-l4           Llave: (280, 100) → (32, 344)
+   k-l4           Llave: (280, 100) → (188, 344)
    k-p7           Visita: (294, 198) → (46, 390)
    k-p9           Visita: (294, 254) → (150, 390)
 ── Paso 7 · línea 7

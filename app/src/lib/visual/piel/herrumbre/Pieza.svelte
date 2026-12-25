@@ -8,7 +8,9 @@
 	// - pase de visita (`&`): contorno discontinuo y ojo;
 	// - pase de obra (`&mut`): contorno doble y llave inglesa;
 	// - movido: trama rayada, sello «Movido» y gancho vacío;
-	// - taquilla vaciada: solo contorno punteado;
+	// - taquilla vaciada: solo contorno punteado; la de una hipótesis o de otra ejecución, a trazos;
+	// - un estante: cada hueco sobre su balda, y los libres, a trazos;
+	// - un guardarropa: cada resguardo, con su agujero, y al lado el abrigo, en su percha;
 	// - lo que falta (una puerta, un gremio, la posición 3 de un *array* de 3): punteado; lo que sale
 	//   mal, con una ✕;
 	// - un taller: cada ventanilla, un arco; el mostrador de salida, una mesa; una fotocopia, dos hojas;
@@ -27,7 +29,14 @@
 	const DE_LAS_VIAS = new Set(['via', 'tranvia', 'circuito', 'parada', 'aguja', 'anden']);
 	/** Las de la mesa del casino (L12), también. */
 	const DE_LAS_RAMPAS = new Set(['selector', 'boca', 'rampa', 'salida', 'ficha']);
-	const UNIDADES = { bytes: 'bytes', huecos: 'huecos', perchas: 'perchas' } as const;
+	const UNIDADES = { bytes: ['byte', 'bytes'], huecos: ['hueco', 'huecos'], perchas: ['percha', 'perchas'] } as const;
+	/** «2 de 4 huecos». Sin la capacidad comprobada, «2 huecos · capacidad: suficiente», si cabe en ese ancho. */
+	function cuenta(t: { ocupado: number; capacidad: number | null; unidad: keyof typeof UNIDADES }, ancho: number) {
+		const [una, varias] = UNIDADES[t.unidad];
+		if (t.capacidad != null) return `${t.ocupado} de ${t.capacidad} ${t.capacidad === 1 ? una : varias}`;
+		const corta = `${t.ocupado} ${t.ocupado === 1 ? una : varias}`;
+		return t.ocupado > 0 && ancho >= 190 ? `${corta} · capacidad: suficiente` : corta;
+	}
 	/** El alto del renglón del nombre: debajo, si es un formulario, van sus campos. */
 	const RENGLON = 48;
 	/**
@@ -56,7 +65,9 @@
 {:else if p.clase === 'casillero'}
 	{@const movido = p.estado.estado === 'movido'}
 	{@const sinValor = p.estado.estado === 'sin_valor'}
-	{@const tipo = p.mutable ? `${p.tipo} · mut` : p.tipo}
+	<!-- Un tipo largo (`HashMap<i32, String>`) no deja sitio al `mut` antes de la llave: sube al renglón del nombre. -->
+	{@const mutArriba = p.mutable && p.tipo.length > 12 && (p.tipo.length + 6) * 8 > w - 56}
+	{@const tipo = p.mutable && !mutArriba ? `${p.tipo} · mut` : p.tipo}
 	<!-- El dial de un `enum` ocupa el final del renglón. -->
 	{@const tope = p.posicion ? w - 34 : w}
 	<g class="casillero" class:movido class:sin-valor={sinValor} class:tapado={p.tapado}>
@@ -67,7 +78,9 @@
 			rx="4"
 			fill={movido ? `url(#${prefijo}-rayado)` : undefined}
 		/>
-		<text class="nombre" x="12" y="21">{p.nombre}</text>
+		<text class="nombre" x="12" y="21"
+			>{p.nombre}{#if mutArriba}<tspan class="tipo">{' · mut'}</tspan>{/if}</text
+		>
 		<text class="tipo" x="12" y="39">{tipo}</text>
 		{#if p.molde && p.tipo === 'char' && p.valor}
 			<!-- Una ficha suelta: un solo carácter. -->
@@ -209,25 +222,37 @@
 	</g>
 {:else if p.clase === 'taquilla'}
 	{@const vaciada = p.estado.estado === 'vaciada'}
-	<g class="taquilla" class:vaciada>
+	{@const estante = p.unidad === 'huecos'}
+	{@const guardarropa = p.unidad === 'perchas' && !vaciada}
+	<g class="taquilla" class:vaciada class:supuesta={p.numero === 0}>
 		<rect class="cuerpo" width={w} height={h} rx="3" />
 		<text class="numero" x="6" y="15">{p.numero === 0 ? '?' : String(p.numero).padStart(2, '0')}</text>
 		{#each p.celdas as c, i (i)}
-			<rect class="celda" x={c.x} y={c.y} width={c.ancho} height="22" />
-			<text class="letra" x={c.x + c.ancho / 2} y={c.y + 16} text-anchor="middle">{c.texto}</text>
-		{/each}
-		<text class="pie" x="6" y={h - 6}>
-			{#if vaciada}
-				vaciada
-			{:else if p.capacidad != null}
-				{p.ocupado} de {p.capacidad} {UNIDADES[p.unidad]}
-			{:else if p.ocupado === 0}
-				0 {UNIDADES[p.unidad]}
-			{:else}
-				{p.ocupado} {UNIDADES[p.unidad]} · capacidad: suficiente
+			{@const abrigo = guardarropa && i % 2 === 1}
+			<rect class="celda" class:libre={estante && i >= p.ocupado} x={c.x} y={c.y} width={c.ancho} height="22" />
+			{#if guardarropa && !abrigo}
+				<!-- El resguardo: una chapa con su agujero. -->
+				<path class="chapa" d="M{c.x + 7} {c.y + 3}h{c.ancho - 10}v16h-{c.ancho - 10}l-4 -4v-8z" />
+				<circle class="ojal" cx={c.x + 9} cy={c.y + 11} r="1.8" />
+			{:else if abrigo}
+				<path class="percha" d="M{c.x + 5} {c.y + 16}l7 -6l7 6zM{c.x + 12} {c.y + 10}v-2a2 2 0 1 0 -2 -2" />
+			{:else if estante && !vaciada}
+				<path class="balda" d="M{c.x} {c.y + 21}h{c.ancho}" />
 			{/if}
-			{#if p.ocultos > 0}· y {p.ocultos} más{/if}
-		</text>
+			<text class="letra" class:en-chapa={guardarropa && !abrigo} x={c.x + c.ancho / 2 + (guardarropa ? 7 : 0)} y={c.y + 16} text-anchor="middle"
+				>{c.texto}</text
+			>
+		{/each}
+		{#if estante && !vaciada}
+			<!-- Arriba: a un hueco se le mira por debajo, y la flecha taparía la cuenta. -->
+			<text class="pie" x={w - 6} y="15" text-anchor="end">{cuenta(p, w - 30)}</text>
+			{#if p.ocultos > 0}<text class="pie" x="6" y={h - 6}>y {p.ocultos} más</text>{/if}
+		{:else}
+			<text class="pie" x="6" y={h - 6}>
+				{vaciada ? 'vaciada' : cuenta(p, w)}
+				{#if p.ocultos > 0}· y {p.ocultos} más{/if}
+			</text>
+		{/if}
 	</g>
 {:else if p.clase === 'llave'}
 	<g class="llave">
@@ -506,6 +531,10 @@
 		stroke-dasharray: 2 5;
 		stroke-linecap: round;
 	}
+	.taquilla.supuesta .cuerpo {
+		stroke-width: 2;
+		stroke-dasharray: 7 4;
+	}
 	.numero {
 		font-weight: 700;
 		fill: var(--texto);
@@ -515,14 +544,37 @@
 		stroke: color-mix(in srgb, var(--borde) 60%, transparent);
 		stroke-width: 1;
 	}
-	.taquilla.vaciada .celda {
+	.taquilla.vaciada .celda,
+	.celda.libre {
 		stroke-dasharray: 2 3;
 		fill: none;
+	}
+	.balda {
+		stroke: var(--laton);
+		stroke-width: 2.5;
+	}
+	.chapa {
+		fill: var(--placa);
+		stroke: var(--placa-canto);
+	}
+	.ojal {
+		fill: var(--pizarra);
+	}
+	.percha {
+		fill: none;
+		stroke-linejoin: round;
+		stroke: var(--laton);
+		stroke-width: 1.8;
+		stroke-linecap: round;
 	}
 	.letra {
 		font-family: var(--fuente-codigo);
 		font-size: 13px;
 		fill: var(--texto);
+	}
+	.letra.en-chapa {
+		font-weight: 700;
+		fill: var(--sobre-placa);
 	}
 	.pie {
 		font-size: 11px;

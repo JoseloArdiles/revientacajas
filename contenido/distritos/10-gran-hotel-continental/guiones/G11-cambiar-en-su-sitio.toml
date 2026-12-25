@@ -1,0 +1,69 @@
+# Guion G11-cambiar-en-su-sitio: la lámina de R11.6, con su mismo código (C11.3). Compila.
+id = "G11-cambiar-en-su-sitio"
+titulo = "Cambiar en su sitio"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let mut intentos = vec![1, 2, 3];
+    for i in &mut intentos {
+        *i *= 10;
+    }
+    println!("{intentos:?}");
+}
+'''
+resultado = { tipo = "compila", salida = "[10, 20, 30]\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "intentos", tipo = "Vec<i32>", mutable = true, valor = { lista = [1, 2, 3] } },
+]
+narracion = "Tres huecos, y `mut` para poder cambiarlos."
+
+[[paso]]
+linea = 3
+ops = [{ op = "recorrer", de = "intentos", a = "i", tipo = "obra", elemento = 0 }]
+narracion = "En cada vuelta, `i` no es un número: es un pase de obra a un hueco."
+
+[[paso]]
+linea = 4
+ops = [{ op = "asignar", variable = "*i", valor = { entero = 10 } }]
+narracion = "`*i` es lo que hay al final del pase. Se cambia allí mismo, en el estante."
+
+[[paso]]
+linea = 3
+ops = [{ op = "recorrer", de = "intentos", a = "i", tipo = "obra", elemento = 1 }]
+narracion = "Siguiente hueco."
+
+[[paso]]
+linea = 4
+ops = [{ op = "asignar", variable = "*i", valor = { entero = 20 } }]
+narracion = "Otra vez por diez."
+
+[[paso]]
+linea = 3
+ops = [{ op = "recorrer", de = "intentos", a = "i", tipo = "obra", elemento = 2 }]
+narracion = "Y el último."
+
+[[paso]]
+linea = 4
+ops = [{ op = "asignar", variable = "*i", valor = { entero = 30 } }]
+narracion = "Ya están los tres."
+
+[[paso]]
+linea = 3
+ops = [{ op = "recorrer", de = "intentos", a = "i", tipo = "obra" }]
+narracion = "No quedan huecos: el bucle termina y el pase se devuelve."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "intentos" },
+    { op = "imprimir", texto = "[10, 20, 30]" },
+]
+narracion = "El `for` solo pidió pases, así que el estante sigue siendo de `intentos`, con los números cambiados."

@@ -1,0 +1,56 @@
+# Guion G11-sin-orden: las perchas de un `HashMap` no están en ningún orden, y cambia en cada ejecución (C11.9). Compila. El programa
+# no las recorre: lo que imprimiera no sería lo mismo dos veces, y la CI no podría comprobarlo.
+id = "G11-sin-orden"
+titulo = "Las perchas, como caigan"
+escena = "memoria"
+codigo = '''
+use std::collections::HashMap;
+
+fn main() {
+    let mut camas = HashMap::new();
+    camas.insert(101, 2);
+    camas.insert(204, 1);
+    camas.insert(310, 3);
+    println!("{}", camas.len());
+}
+'''
+resultado = { tipo = "compila", salida = "3\n" }
+lineas_sin_paso = [{ linea = 1, motivo = "Trae `HashMap`: no hace nada al ejecutarse." }]
+
+[[paso]]
+linea = 3
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "declarar", variable = "camas", tipo = "HashMap<i32, i32>", mutable = true, valor = { guardarropa = [] } },
+]
+narracion = "Cuántas camas tiene cada habitación."
+
+[[paso]]
+linea = 5
+ops = [{ op = "insertar", mapa = "camas", clave = { entero = 101 }, valor = { entero = 2 } }]
+narracion = "La 101."
+
+[[paso]]
+linea = 6
+ops = [{ op = "insertar", mapa = "camas", clave = { entero = 204 }, valor = { entero = 1 } }]
+narracion = "La 204."
+
+[[paso]]
+linea = 7
+ops = [{ op = "insertar", mapa = "camas", clave = { entero = 310 }, valor = { entero = 3 } }]
+narracion = "Y la 310. Aquí se dibujan como han llegado, pero un `HashMap` no guarda ese orden, ni ningún otro."
+hipotesis = "Las mismas perchas, colgadas de otra manera. Un `for` las sacaría en este orden, y mañana, quizá en otro."
+supuesta = { guardarropa = [[{ entero = 310 }, { entero = 3 }], [{ entero = 101 }, { entero = 2 }], [{ entero = 204 }, { entero = 1 }]] }
+otra_vez = true
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "usar", variable = "camas" },
+    { op = "imprimir", texto = "3" },
+]
+narracion = "Cuántas hay sí se sabe siempre: 3. Si necesitas un orden, pasa las claves a un `Vec` y ordénalo."

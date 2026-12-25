@@ -34,7 +34,7 @@ G05-las-contrasenas-del-faro a 480 de ancho, 283 de alto
    l4             llave de la 08                             (175, 72) 28×28
    l7             llave de la 09                             (175, 128) 28×28 halo
    k-l4           Llave: (203, 86) → (259, 69)
-   k-l7           Llave: (203, 142) → (359, 69)
+   k-l7           Llave: (203, 142) → (405, 100)
 ── Paso 5 · línea 5
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×267
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×267
@@ -47,7 +47,7 @@ G05-las-contrasenas-del-faro a 480 de ancho, 283 de alto
    l4             llave de la 08                             (175, 72) 28×28
    l7             llave de la 09                             (175, 128) 28×28
    k-l4           Llave: (203, 86) → (259, 69)
-   k-l7           Llave: (203, 142) → (359, 69)
+   k-l7           Llave: (203, 142) → (405, 100)
 ── Paso 6 · línea 6
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×267
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×267
@@ -61,7 +61,7 @@ G05-las-contrasenas-del-faro a 480 de ancho, 283 de alto
    l4             llave de la 08                             (175, 72) 28×28
    l7             llave de la 09                             (165, 206) 28×28 halo
    k-l4           Llave: (203, 86) → (259, 69)
-   k-l7           Llave: (193, 220) → (359, 69)
+   k-l7           Llave: (193, 220) → (405, 100)
 ── Paso 7 · línea 7
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×267
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×267
@@ -75,7 +75,7 @@ G05-las-contrasenas-del-faro a 480 de ancho, 283 de alto
    l4             llave de la 08                             (175, 72) 28×28
    l7             llave de la 09                             (165, 206) 28×28
    k-l4           Llave: (203, 86) → (259, 69)
-   k-l7           Llave: (193, 220) → (359, 69)
+   k-l7           Llave: (193, 220) → (405, 100)
 ── Paso 8 · línea 8
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×267
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×267

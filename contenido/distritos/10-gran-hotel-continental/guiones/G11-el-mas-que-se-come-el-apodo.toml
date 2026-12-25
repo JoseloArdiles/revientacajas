@@ -1,0 +1,41 @@
+# Guion G11-el-mas-que-se-come-el-apodo: la lámina de R11.5, con su mismo código (C11.5). No compila, E0382.
+id = "G11-el-mas-que-se-come-el-apodo"
+titulo = "El + que se come el apodo"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let nombre = String::from("Gato");
+    let apodo = String::from("El ");
+    let completo = apodo + &nombre;
+    println!("{completo} ({apodo})");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0382", linea = 5 }] }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "nombre", tipo = "String", valor = { texto = "Gato" } }]
+narracion = "Una cinta."
+
+[[paso]]
+linea = 3
+ops = [{ op = "declarar", variable = "apodo", tipo = "String", valor = { texto = "El " } }]
+narracion = "Y otra, con su espacio al final."
+
+[[paso]]
+linea = 4
+ops = [{ op = "mover", de = "apodo", a = "completo", mas = "nombre" }]
+narracion = "El `+` se queda la cinta de la izquierda y le pega detrás una copia de la derecha, que solo mira. La llave de `apodo` es ahora de `completo`."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "completo" },
+    { op = "usar", variable = "apodo" },
+]
+narracion = "`apodo` ya no tiene llave: artículo E0382. `nombre` sí, porque iba con `&`. Con `format!(\"{apodo}{nombre}\")` nadie pierde nada."

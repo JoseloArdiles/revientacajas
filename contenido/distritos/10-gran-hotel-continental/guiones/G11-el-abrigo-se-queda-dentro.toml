@@ -1,0 +1,43 @@
+# Guion G11-el-abrigo-se-queda-dentro: `insert` se queda el `String` que recibe (C11.10). No compila, E0382.
+id = "G11-el-abrigo-se-queda-dentro"
+titulo = "El abrigo se queda dentro"
+escena = "memoria"
+codigo = '''
+use std::collections::HashMap;
+
+fn main() {
+    let abrigo = String::from("gris");
+    let mut perchas = HashMap::new();
+    perchas.insert(8, abrigo);
+    println!("Busco el {abrigo}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0382", linea = 7 }] }
+lineas_sin_paso = [{ linea = 1, motivo = "Trae `HashMap`: no hace nada al ejecutarse." }]
+
+[[paso]]
+linea = 3
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 4
+ops = [{ op = "declarar", variable = "abrigo", tipo = "String", valor = { texto = "gris" } }]
+narracion = "`abrigo` tiene la llave de su taquilla."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "declarar", variable = "perchas", tipo = "HashMap<i32, String>", mutable = true, valor = { guardarropa = [] } },
+]
+narracion = "El guardarropa, sin nada."
+
+[[paso]]
+linea = 6
+ops = [{ op = "insertar", mapa = "perchas", clave = { entero = 8 }, valor = { mover = "abrigo" } }]
+narracion = "`insert` recibe el `String` entero, sin `&`: la llave se queda colgada en la percha 8. El 8, en cambio, es un número, y se fotocopia."
+
+[[paso]]
+linea = 7
+ops = [{ op = "usar", variable = "abrigo" }]
+narracion = "`abrigo` ya no lo tiene: artículo E0382. Se pide con su resguardo, `perchas.get(&8)`."

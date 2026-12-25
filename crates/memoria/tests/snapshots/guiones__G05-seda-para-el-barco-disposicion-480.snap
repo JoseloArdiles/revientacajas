@@ -26,7 +26,7 @@ G05-seda-para-el-barco a 480 de ancho, 292 de alto
    l4             llave de la 08                             (175, 72) 28×28
    l7             llave de la 09                             (175, 128) 28×28 halo
    k-l4           Llave: (203, 86) → (259, 69)
-   k-l7           Llave: (203, 142) → (375, 69)
+   k-l7           Llave: (203, 142) → (413, 100)
 ── Paso 4 · línea 8
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×276
@@ -39,7 +39,7 @@ G05-seda-para-el-barco a 480 de ancho, 292 de alto
    t6             taquilla 09 «seda» (4 casillas)            (375, 36) 76×64
    l7             llave de la 09                             (175, 72) 28×28 halo
    l4             llave de la 08                             (175, 168) 28×28
-   k-l7           Llave: (203, 86) → (375, 69)
+   k-l7           Llave: (203, 86) → (413, 100)
    k-l4           Llave: (203, 182) → (259, 69)
 ── Paso 5 · línea 2
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276
@@ -53,7 +53,7 @@ G05-seda-para-el-barco a 480 de ancho, 292 de alto
    t6             taquilla 09 «seda» (4 casillas)            (375, 36) 76×64
    l7             llave de la 09                             (175, 72) 28×28
    l4             llave de la 08                             (175, 168) 28×28
-   k-l7           Llave: (203, 86) → (375, 69)
+   k-l7           Llave: (203, 86) → (413, 100)
    k-l4           Llave: (203, 182) → (259, 69)
 ── Paso 6 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×276

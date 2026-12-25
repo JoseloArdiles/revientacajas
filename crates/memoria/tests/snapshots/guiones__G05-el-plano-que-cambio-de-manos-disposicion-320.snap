@@ -14,7 +14,7 @@ G05-el-plano-que-cambio-de-manos a 320 de ancho, 326 de alto
    c5             casillero plano Vivo                       (18, 62) 284×48 halo
    t3             taquilla 08 «Banco Central, planta 2» (23 casillas) (8, 232) 300×86 halo
    l4             llave de la 08                             (266, 72) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 232)
+   k-l4           Llave: (280, 100) → (280, 232)
 ── Paso 3 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
    zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×114
@@ -23,7 +23,7 @@ G05-el-plano-que-cambio-de-manos a 320 de ancho, 326 de alto
    c6             casillero copia Vivo                       (18, 118) 284×48 halo
    t3             taquilla 08 «Banco Central, planta 2» (23 casillas) (8, 232) 300×86
    l4             llave de la 08                             (266, 128) 28×28 halo
-   k-l4           Llave: (280, 156) → (32, 232)
+   k-l4           Llave: (280, 156) → (280, 232)
 ── Paso 4 · línea 4
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
    zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×114
@@ -32,4 +32,4 @@ G05-el-plano-que-cambio-de-manos a 320 de ancho, 326 de alto
    c6             casillero copia Vivo                       (18, 118) 284×48 realce
    t3             taquilla 08 «Banco Central, planta 2» (23 casillas) (8, 232) 300×86
    l4             llave de la 08                             (266, 128) 28×28
-   k-l4           Llave: (280, 156) → (32, 232)
+   k-l4           Llave: (280, 156) → (280, 232)

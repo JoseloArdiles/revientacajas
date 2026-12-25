@@ -481,6 +481,7 @@ impl Programa {
                     narracion: String::new(),
                     hipotesis: None,
                     supuesta: None,
+                    otra_vez: false,
                 })
                 .collect(),
         }

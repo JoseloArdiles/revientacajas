@@ -405,6 +405,14 @@ impl Caja {
         }
     }
 
+    fn contiene(self, otra: Caja) -> bool {
+        let (derecha, abajo) = (otra.x + otra.ancho, otra.y + otra.alto);
+        self.x <= otra.x
+            && self.y <= otra.y
+            && derecha <= self.x + self.ancho
+            && abajo <= self.y + self.alto
+    }
+
     /// Un icono cuadrado pegado al borde derecho y centrado en un renglón de `alto` unidades.
     fn icono(self, lado: i32, margen: i32, alto: i32) -> Caja {
         Caja {
@@ -1549,6 +1557,25 @@ impl Plano<'_> {
         self.nodos.iter().find(|n| n.id == id).map(Caja::de)
     }
 
+    /// Por dónde va la línea de una llave a su taquilla sin pasar por encima de otra.
+    fn camino_a_la_taquilla(&self, id: String, icono: Caja, taquilla: Caja) -> Conector {
+        let taquillas = || {
+            let cajas = self.nodos.iter();
+            cajas
+                .filter(|n| matches!(n.pieza, Pieza::Taquilla { .. }))
+                .map(Caja::de)
+        };
+        if taquillas().any(|t| t.contiene(icono)) {
+            return de_taquilla_a_taquilla(id, icono, taquilla);
+        }
+        // La segunda de una fila tiene otra delante: se llega por debajo.
+        let detras = taquillas().any(|t| t.y == taquilla.y && t.x < taquilla.x);
+        if self.lado_a_lado && detras && icono.y > taquilla.y {
+            return por_debajo(id, ClaseConector::Llave, icono, taquilla, 48);
+        }
+        curva_hacia_taquilla(id, icono, taquilla, self.lado_a_lado)
+    }
+
     /// Coloca los iconos de llaves y pases y los conectores hasta lo que abren o miran.
     fn colocar_iconos(&mut self) {
         let escena = self.escena;
@@ -1562,12 +1589,9 @@ impl Plano<'_> {
                     };
                     nuevos.push(nodo(llave, icono, Pieza::Llave { taquilla: t.numero }));
                     if let Some(destino) = self.caja_de(taquilla) {
-                        self.conectores.push(curva_hacia_taquilla(
-                            format!("k-{llave}"),
-                            icono,
-                            destino,
-                            self.lado_a_lado,
-                        ));
+                        let id = format!("k-{llave}");
+                        self.conectores
+                            .push(self.camino_a_la_taquilla(id, icono, destino));
                     }
                 }
                 Contenido::Pase { pase } => {
@@ -1995,6 +2019,41 @@ fn bajada_a_la_cinta(id: String, icono: Caja, cinta: Caja) -> Conector {
     }
 }
 
+/// La llave está guardada en una taquilla (un `Vec<String>`, un mapa con textos) y abre otra: sale
+/// por arriba o por abajo, según dónde esté la otra, y llega al canto que tiene más cerca.
+fn de_taquilla_a_taquilla(id: String, icono: Caja, taquilla: Caja) -> Conector {
+    let sube = taquilla.y < icono.y;
+    let desde = Punto {
+        x: icono.x + icono.ancho / 2,
+        y: if sube { icono.y } else { icono.y + icono.alto },
+    };
+    let hasta = Punto {
+        x: desde
+            .x
+            .clamp(taquilla.x + 24, taquilla.x + taquilla.ancho - 24),
+        y: if sube {
+            taquilla.y + taquilla.alto
+        } else {
+            taquilla.y
+        },
+    };
+    let caida = if sube { -30 } else { 30 };
+    Conector {
+        id,
+        clase: ClaseConector::Llave,
+        desde,
+        control1: Punto {
+            y: desde.y + caida,
+            ..desde
+        },
+        control2: Punto {
+            y: hasta.y - caida,
+            ..hasta
+        },
+        hasta,
+    }
+}
+
 /// Curva de la llave hasta su taquilla: hacia la derecha o hacia abajo, según las zonas.
 fn curva_hacia_taquilla(id: String, icono: Caja, taquilla: Caja, lado_a_lado: bool) -> Conector {
     let clase = ClaseConector::Llave;
@@ -2027,8 +2086,11 @@ fn curva_hacia_taquilla(id: String, icono: Caja, taquilla: Caja, lado_a_lado: bo
             x: icono.x + icono.ancho / 2,
             y: icono.y + icono.alto,
         };
+        // Lo más recto que se pueda: así no pasa por encima de la taquilla de la fila de arriba.
         let hasta = Punto {
-            x: taquilla.x + 24,
+            x: desde
+                .x
+                .clamp(taquilla.x + 24, taquilla.x + taquilla.ancho - 24),
             y: taquilla.y,
         };
         Conector {

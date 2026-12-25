@@ -14,7 +14,7 @@ G05-del-barco-a-la-grua a 320 de ancho, 304 de alto
    c5             casillero barco Vivo                       (18, 62) 284×48 halo
    t3             taquilla 08 «canela» (6 casillas)          (8, 232) 108×64 halo
    l4             llave de la 08                             (266, 72) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 232)
+   k-l4           Llave: (280, 100) → (92, 232)
 ── Paso 3 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
    zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×92
@@ -23,7 +23,7 @@ G05-del-barco-a-la-grua a 320 de ancho, 304 de alto
    c6             casillero grua Vivo                        (18, 118) 284×48 halo
    t3             taquilla 08 «canela» (6 casillas)          (8, 232) 108×64
    l4             llave de la 08                             (266, 128) 28×28 halo
-   k-l4           Llave: (280, 156) → (32, 232)
+   k-l4           Llave: (280, 156) → (92, 232)
 ── Paso 4 · línea 4
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×180
    zona-consigna  zona «Consigna (montículo)»                (8, 204) 304×92
@@ -32,4 +32,4 @@ G05-del-barco-a-la-grua a 320 de ancho, 304 de alto
    c6             casillero grua Vivo                        (18, 118) 284×48 realce
    t3             taquilla 08 «canela» (6 casillas)          (8, 232) 108×64
    l4             llave de la 08                             (266, 128) 28×28
-   k-l4           Llave: (280, 156) → (32, 232)
+   k-l4           Llave: (280, 156) → (92, 232)

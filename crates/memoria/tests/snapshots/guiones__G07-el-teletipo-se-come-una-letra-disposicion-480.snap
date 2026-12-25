@@ -26,7 +26,7 @@ G07-el-teletipo-se-come-una-letra a 480 de ancho, 360 de alto
    l4             llave de la 08                             (175, 140) 28×28
    l7             llave de la 09                             (175, 196) 28×28 halo
    k-l4           Llave: (203, 154) → (259, 137)
-   k-l7           Llave: (203, 210) → (375, 137)
+   k-l7           Llave: (203, 210) → (421, 168)
 ── Paso 4 · línea 8
    zona-mostrador zona «Mostrador (pila)»                    (8, 76) 213×276
    zona-consigna  zona «Consigna (montículo)»                (259, 76) 213×276
@@ -43,7 +43,7 @@ G07-el-teletipo-se-come-una-letra a 480 de ancho, 360 de alto
    l7             llave de la 09                             (175, 292) 28×28
    k-p9           Visita: (203, 154) → (313, 150)
    k-l4           Llave: (203, 250) → (259, 137)
-   k-l7           Llave: (203, 306) → (375, 137)
+   k-l7           Llave: (203, 306) → (421, 168)
 ── Paso 5 · línea 2
    zona-mostrador zona «Mostrador (pila)»                    (8, 76) 213×276
    zona-consigna  zona «Consigna (montículo)»                (259, 76) 213×276
@@ -57,7 +57,7 @@ G07-el-teletipo-se-come-una-letra a 480 de ancho, 360 de alto
    l7             llave de la 09                             (175, 196) 28×28
    p13            pase Visita                                (141, 140) 28×28 halo
    k-l4           Llave: (203, 154) → (259, 137)
-   k-l7           Llave: (203, 210) → (375, 137)
+   k-l7           Llave: (203, 210) → (421, 168)
 ── Paso 6 · línea 8
    zona-mostrador zona «Mostrador (pila)»                    (8, 76) 213×276
    zona-consigna  zona «Consigna (montículo)»                (259, 76) 213×276
@@ -69,7 +69,7 @@ G07-el-teletipo-se-come-una-letra a 480 de ancho, 360 de alto
    l4             llave de la 08                             (175, 140) 28×28
    l7             llave de la 09                             (175, 196) 28×28
    k-l4           Llave: (203, 154) → (259, 137)
-   k-l7           Llave: (203, 210) → (375, 137)
+   k-l7           Llave: (203, 210) → (421, 168)
 ── Paso 7 · línea 9
    zona-mostrador zona «Mostrador (pila)»                    (8, 76) 213×276
    zona-consigna  zona «Consigna (montículo)»                (259, 76) 213×276
@@ -86,7 +86,7 @@ G07-el-teletipo-se-come-una-letra a 480 de ancho, 360 de alto
    l7             llave de la 09                             (175, 292) 28×28
    k-p14          Visita: (203, 154) → (421, 150)
    k-l4           Llave: (203, 250) → (259, 137)
-   k-l7           Llave: (203, 306) → (375, 137)
+   k-l7           Llave: (203, 306) → (421, 168)
 ── Paso 8 · línea 2
    linterna       tarjeta Linterna «Pánico en la línea 2»    (8, 8) 464×60 halo
    zona-mostrador zona «Mostrador (pila)»                    (8, 76) 213×276
@@ -102,4 +102,4 @@ G07-el-teletipo-se-come-una-letra a 480 de ancho, 360 de alto
    l4             llave de la 08                             (175, 236) 28×28
    l7             llave de la 09                             (175, 292) 28×28
    k-l4           Llave: (203, 250) → (259, 137)
-   k-l7           Llave: (203, 306) → (375, 137)
+   k-l7           Llave: (203, 306) → (421, 168)

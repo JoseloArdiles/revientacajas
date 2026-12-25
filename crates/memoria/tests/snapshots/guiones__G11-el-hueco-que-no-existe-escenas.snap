@@ -1,0 +1,17 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: `codigo` (Vec<i32>) es dueño de la taquilla 08: un estante con [3, 8, 1], 3 de 3 huecos. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 codigo: Vec<i32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: [3, 8, 1], 3 de Some(3), ocupada
+── Paso 3 · línea 3
+   Línea 3: El programa entra en pánico en la línea 3: «index out of bounds: the len is 3 but the index is 5». Aquí se para.
+   bandeja b1 de main
+     c5 codigo: Vec<i32>, vivo, llave l4 de t3
+   taquilla t3 n.º 08: [3, 8, 1], 3 de Some(3), ocupada

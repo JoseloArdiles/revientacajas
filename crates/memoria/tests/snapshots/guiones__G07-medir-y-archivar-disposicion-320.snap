@@ -14,7 +14,7 @@ G07-medir-y-archivar a 320 de ancho, 344 de alto
    c5             casillero nota Vivo                        (18, 62) 284×48 halo
    t3             taquilla 08 «niebla densa» (12 casillas)   (8, 272) 204×64 halo
    l4             llave de la 08                             (266, 72) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 272)
+   k-l4           Llave: (280, 100) → (188, 272)
 ── Paso 3 · línea 11
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×220
    zona-consigna  zona «Consigna (montículo)»                (8, 244) 304×92
@@ -27,7 +27,7 @@ G07-medir-y-archivar a 320 de ancho, 344 de alto
    p6             pase Visita                                (266, 72) 28×28 halo
    l4             llave de la 08                             (266, 168) 28×28
    k-p6           Visita: (294, 86) → (110, 318)
-   k-l4           Llave: (280, 196) → (32, 272)
+   k-l4           Llave: (280, 196) → (188, 272)
 ── Paso 4 · línea 2
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×220
    zona-consigna  zona «Consigna (montículo)»                (8, 244) 304×92
@@ -35,7 +35,7 @@ G07-medir-y-archivar a 320 de ancho, 344 de alto
    c5             casillero nota Vivo                        (18, 62) 284×48
    t3             taquilla 08 «niebla densa» (12 casillas)   (8, 272) 204×64
    l4             llave de la 08                             (266, 72) 28×28
-   k-l4           Llave: (280, 100) → (32, 272)
+   k-l4           Llave: (280, 100) → (188, 272)
 ── Paso 5 · línea 12
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×220
    zona-consigna  zona «Consigna (montículo)»                (8, 244) 304×92
@@ -43,4 +43,4 @@ G07-medir-y-archivar a 320 de ancho, 344 de alto
    c5             casillero nota Vivo                        (18, 62) 284×48 ✕
    t3             taquilla 08 «niebla densa» (12 casillas)   (8, 272) 204×64
    l4             llave de la 08                             (266, 72) 28×28
-   k-l4           Llave: (280, 100) → (32, 272)
+   k-l4           Llave: (280, 100) → (188, 272)

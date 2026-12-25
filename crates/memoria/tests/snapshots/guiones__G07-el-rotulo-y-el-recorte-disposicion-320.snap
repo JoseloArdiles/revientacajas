@@ -26,7 +26,7 @@ G07-el-rotulo-y-el-recorte a 320 de ancho, 438 de alto
    r3             rótulo «Sala 4»                            (18, 396) 64×26
    l6             llave de la 08                             (266, 128) 28×28 halo
    k-r3-0         Rotulo: (294, 86) → (50, 396)
-   k-l6           Llave: (280, 156) → (32, 288)
+   k-l6           Llave: (280, 156) → (156, 288)
 ── Paso 4 · línea 4
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×236
    zona-consigna  zona «Consigna (montículo)»                (8, 260) 304×92
@@ -41,7 +41,7 @@ G07-el-rotulo-y-el-recorte a 320 de ancho, 438 de alto
    l6             llave de la 08                             (266, 128) 28×28
    p8             pase Visita                                (266, 184) 28×28 halo
    k-r3-0         Rotulo: (294, 86) → (50, 396)
-   k-l6           Llave: (280, 156) → (32, 288)
+   k-l6           Llave: (280, 156) → (156, 288)
    k-p8           Visita: (294, 198) → (70, 334)
 ── Paso 5 · línea 5
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×236
@@ -57,7 +57,7 @@ G07-el-rotulo-y-el-recorte a 320 de ancho, 438 de alto
    l6             llave de la 08                             (266, 128) 28×28
    p8             pase Visita                                (266, 184) 28×28
    k-r3-0         Rotulo: (294, 86) → (50, 396)
-   k-l6           Llave: (280, 156) → (32, 288)
+   k-l6           Llave: (280, 156) → (156, 288)
    k-p8           Visita: (294, 198) → (70, 334)
 ── Paso 6 · línea 6
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×236

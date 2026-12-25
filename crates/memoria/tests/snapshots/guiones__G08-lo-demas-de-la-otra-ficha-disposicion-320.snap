@@ -19,7 +19,7 @@ G08-lo-demas-de-la-otra-ficha a 320 de ancho, 420 de alto
    f7             campo botin Some("300")                    (26, 136) 268×26
    t5             taquilla 08 «El Gato» (7 casillas)         (8, 348) 124×64 halo
    l6             llave de la 08                             (270, 113) 20×20 halo
-   k-l6           Llave: (280, 133) → (32, 348)
+   k-l6           Llave: (280, 133) → (108, 348)
 ── Paso 4 · línea 11
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×296
    zona-consigna  zona «Consigna (montículo)»                (8, 320) 304×92
@@ -32,7 +32,7 @@ G08-lo-demas-de-la-otra-ficha a 320 de ancho, 420 de alto
    f10            campo botin Some("0")                      (26, 250) 268×26
    t5             taquilla 08 «El Gato» (7 casillas)         (8, 348) 124×64
    l6             llave de la 08                             (270, 227) 20×20 halo
-   k-l6           Llave: (280, 247) → (32, 348)
+   k-l6           Llave: (280, 247) → (108, 348)
 ── Paso 5 · línea 12
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×296
    zona-consigna  zona «Consigna (montículo)»                (8, 320) 304×92
@@ -45,7 +45,7 @@ G08-lo-demas-de-la-otra-ficha a 320 de ancho, 420 de alto
    f10            campo botin Some("0")                      (26, 250) 268×26
    t5             taquilla 08 «El Gato» (7 casillas)         (8, 348) 124×64
    l6             llave de la 08                             (270, 227) 20×20
-   k-l6           Llave: (280, 247) → (32, 348)
+   k-l6           Llave: (280, 247) → (108, 348)
 ── Paso 6 · línea 13
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×296
    zona-consigna  zona «Consigna (montículo)»                (8, 320) 304×92
@@ -58,7 +58,7 @@ G08-lo-demas-de-la-otra-ficha a 320 de ancho, 420 de alto
    f10            campo botin Some("0")                      (26, 250) 268×26
    t5             taquilla 08 «El Gato» (7 casillas)         (8, 348) 124×64
    l6             llave de la 08                             (270, 227) 20×20
-   k-l6           Llave: (280, 247) → (32, 348)
+   k-l6           Llave: (280, 247) → (108, 348)
 ── Paso 7 · línea 14
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×296
    zona-consigna  zona «Consigna (montículo)»                (8, 320) 304×92

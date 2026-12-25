@@ -108,8 +108,12 @@ pub struct Paso {
     /// La taquilla que habría en esa hipótesis: «¿estante nuevo? [100][250][400]». En discontinuo.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub supuesta: Option<Valor>,
+    /// Lo de `hipotesis` y `supuesta` sí pasa, pero en otra ejecución del mismo programa: es como se
+    /// enseña que las perchas de un `HashMap` no guardan ningún orden.
+    #[serde(default, skip_serializing_if = "es_falso")]
+    pub otra_vez: bool,
 }
-json::campos! { Paso { linea, ops, narracion, hipotesis, supuesta } }
+json::campos! { Paso { linea, ops, narracion, hipotesis, supuesta; otra_vez } }
 
 /// Un pase de visita (`&`) o de obra (`&mut`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -471,6 +475,10 @@ pub enum Op {
     Mover {
         de: String,
         a: String,
+        /// `let a = de + &mas;`: el `+` se queda el texto de la izquierda y le pega detrás una copia
+        /// del de la derecha, que solo mira.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        mas: Option<String>,
         #[serde(default, skip_serializing_if = "es_falso")]
         mutable: bool,
     },
@@ -746,7 +754,7 @@ json::variantes! {
         Entrar { funcion, firma; argumentos }, Volver { valor, a, tipo; mutable, hilos, tubo },
         Entregar { valor, a }, AbrirAmbito, CerrarAmbito, Declarar { variable, tipo, valor, capacidad; mutable },
         Asignar { variable, valor }, Calcular { variable, operador, numero },
-        Mover { de, a; mutable }, Copiar { de, a; mutable },
+        Mover { de, a, mas; mutable }, Copiar { de, a; mutable },
         Clonar { de, a; mutable }, Prestar { de, a, tipo, elemento, tramo, motivo },
         Usar { variable }, Modificar { variable, nuevo, capacidad },
         Empujar { vec, valor, capacidad }, Insertar { mapa, clave, valor },
@@ -857,7 +865,11 @@ impl Op {
                 variable: Some(variable),
                 ..
             } => sitios.push(variable),
-            Op::Mover { de, a, .. } | Op::Copiar { de, a, .. } | Op::Clonar { de, a, .. } => {
+            Op::Mover { de, a, mas, .. } => {
+                sitios.extend([de.as_str(), a]);
+                sitios.extend(mas.as_deref());
+            }
+            Op::Copiar { de, a, .. } | Op::Clonar { de, a, .. } => {
                 sitios.extend([de.as_str(), a]);
             }
             Op::Prestar { de, a, .. } | Op::Sacar { de, a, .. } => {

@@ -14,7 +14,7 @@ G06-dos-puertas-y-un-solo-vigilante a 320 de ancho, 360 de alto
    c5             casillero norte Vivo                       (18, 62) 284×48 halo
    t3             taquilla 08 «cerrada» (7 casillas)         (8, 288) 124×64 halo
    l4             llave de la 08                             (266, 72) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 288)
+   k-l4           Llave: (280, 100) → (108, 288)
 ── Paso 3 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×236
    zona-consigna  zona «Consigna (montículo)»                (8, 260) 304×92
@@ -25,8 +25,8 @@ G06-dos-puertas-y-un-solo-vigilante a 320 de ancho, 360 de alto
    t6             taquilla 09 «abierta» (7 casillas)         (140, 288) 124×64 halo
    l4             llave de la 08                             (266, 72) 28×28
    l7             llave de la 09                             (266, 128) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 288)
-   k-l7           Llave: (280, 156) → (164, 288)
+   k-l4           Llave: (280, 100) → (108, 288)
+   k-l7           Llave: (280, 156) → (240, 288)
 ── Paso 4 · línea 4
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×236
    zona-consigna  zona «Consigna (montículo)»                (8, 260) 304×92
@@ -39,8 +39,8 @@ G06-dos-puertas-y-un-solo-vigilante a 320 de ancho, 360 de alto
    l4             llave de la 08                             (266, 72) 28×28
    l7             llave de la 09                             (266, 128) 28×28
    p9             pase Visita                                (266, 184) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 288)
-   k-l7           Llave: (280, 156) → (164, 288)
+   k-l4           Llave: (280, 100) → (108, 288)
+   k-l7           Llave: (280, 156) → (240, 288)
    k-p9           Visita: (294, 198) → (302, 86)
 ── Paso 5 · línea 5
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×236
@@ -54,8 +54,8 @@ G06-dos-puertas-y-un-solo-vigilante a 320 de ancho, 360 de alto
    l4             llave de la 08                             (266, 72) 28×28
    l7             llave de la 09                             (266, 128) 28×28
    p9             pase Visita                                (266, 184) 28×28
-   k-l4           Llave: (280, 100) → (32, 288)
-   k-l7           Llave: (280, 156) → (164, 288)
+   k-l4           Llave: (280, 100) → (108, 288)
+   k-l7           Llave: (280, 156) → (240, 288)
    k-p9           Visita: (294, 198) → (302, 86)
 ── Paso 6 · línea 6
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×236
@@ -69,8 +69,8 @@ G06-dos-puertas-y-un-solo-vigilante a 320 de ancho, 360 de alto
    l4             llave de la 08                             (266, 72) 28×28
    l7             llave de la 09                             (266, 128) 28×28
    p11            pase Visita                                (266, 184) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 288)
-   k-l7           Llave: (280, 156) → (164, 288)
+   k-l4           Llave: (280, 100) → (108, 288)
+   k-l7           Llave: (280, 156) → (240, 288)
    k-p11          Visita: (294, 198) → (302, 142)
 ── Paso 7 · línea 7
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×236
@@ -84,8 +84,8 @@ G06-dos-puertas-y-un-solo-vigilante a 320 de ancho, 360 de alto
    l4             llave de la 08                             (266, 72) 28×28
    l7             llave de la 09                             (266, 128) 28×28
    p11            pase Visita                                (266, 184) 28×28
-   k-l4           Llave: (280, 100) → (32, 288)
-   k-l7           Llave: (280, 156) → (164, 288)
+   k-l4           Llave: (280, 100) → (108, 288)
+   k-l7           Llave: (280, 156) → (240, 288)
    k-p11          Visita: (294, 198) → (302, 142)
 ── Paso 8 · línea 8
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×236
@@ -99,5 +99,5 @@ G06-dos-puertas-y-un-solo-vigilante a 320 de ancho, 360 de alto
    l4             llave de la 08                             (266, 72) 28×28
    l7             llave de la 09                             (266, 128) 28×28
    p11            pase Visita caducado                       (266, 184) 28×28
-   k-l4           Llave: (280, 100) → (32, 288)
-   k-l7           Llave: (280, 156) → (164, 288)
+   k-l4           Llave: (280, 100) → (108, 288)
+   k-l7           Llave: (280, 156) → (240, 288)

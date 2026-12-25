@@ -14,7 +14,7 @@ G07-de-la-portada-al-cajon a 320 de ancho, 416 de alto
    c5             casillero portada Vivo                     (18, 62) 284×48 halo
    t3             taquilla 08 «humo negro» (10 casillas)     (8, 344) 172×64 halo
    l4             llave de la 08                             (266, 72) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 344)
+   k-l4           Llave: (280, 100) → (156, 344)
 ── Paso 3 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×292
    zona-consigna  zona «Consigna (montículo)»                (8, 316) 304×92
@@ -25,7 +25,7 @@ G07-de-la-portada-al-cajon a 320 de ancho, 416 de alto
    v0-p6          ventanilla Visita                          (12, 364) 68×26
    l4             llave de la 08                             (266, 72) 28×28
    p6             pase Visita                                (266, 128) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 344)
+   k-l4           Llave: (280, 100) → (156, 344)
    k-p6           Visita: (294, 142) → (46, 390)
 ── Paso 4 · línea 4
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×292
@@ -40,9 +40,9 @@ G07-de-la-portada-al-cajon a 320 de ancho, 416 de alto
    l4             llave de la 08                             (266, 72) 28×28
    p6             pase Visita                                (266, 128) 28×28
    l9             llave de la 09                             (266, 184) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 344)
+   k-l4           Llave: (280, 100) → (156, 344)
    k-p6           Visita: (294, 142) → (46, 390)
-   k-l9           Llave: (280, 212) → (212, 344)
+   k-l9           Llave: (280, 212) → (240, 344)
 ── Paso 5 · línea 5
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×292
    zona-consigna  zona «Consigna (montículo)»                (8, 316) 304×92
@@ -57,9 +57,9 @@ G07-de-la-portada-al-cajon a 320 de ancho, 416 de alto
    l4             llave de la 08                             (266, 72) 28×28
    p6             pase Visita                                (266, 128) 28×28
    l9             llave de la 09                             (266, 240) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 344)
+   k-l4           Llave: (280, 100) → (156, 344)
    k-p6           Visita: (294, 142) → (46, 390)
-   k-l9           Llave: (280, 268) → (212, 344)
+   k-l9           Llave: (280, 268) → (240, 344)
 ── Paso 6 · línea 6
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×292
    zona-consigna  zona «Consigna (montículo)»                (8, 316) 304×92
@@ -74,9 +74,9 @@ G07-de-la-portada-al-cajon a 320 de ancho, 416 de alto
    l4             llave de la 08                             (266, 72) 28×28
    p6             pase Visita                                (266, 128) 28×28
    l9             llave de la 09                             (266, 240) 28×28
-   k-l4           Llave: (280, 100) → (32, 344)
+   k-l4           Llave: (280, 100) → (156, 344)
    k-p6           Visita: (294, 142) → (46, 390)
-   k-l9           Llave: (280, 268) → (212, 344)
+   k-l9           Llave: (280, 268) → (240, 344)
 ── Paso 7 · línea 7
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×292
    zona-consigna  zona «Consigna (montículo)»                (8, 316) 304×92

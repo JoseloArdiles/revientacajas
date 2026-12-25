@@ -748,20 +748,24 @@ impl Mesa<'_> {
         let Some(t) = self.e.taquilla(id) else {
             return String::new();
         };
-        let (que, unidad) = match &t.forma {
-            FormaTaquilla::Texto { texto } => (format!("«{texto}»"), "bytes"),
+        let (que, [una, varias]) = match &t.forma {
+            FormaTaquilla::Texto { texto } => (format!("«{texto}»"), ["byte", "bytes"]),
             FormaTaquilla::Estante { .. } => (
                 format!("un estante con {}", self.e.forma_escrita(&t.forma)),
-                "huecos",
+                ["hueco", "huecos"],
             ),
             FormaTaquilla::Guardarropa { .. } => (
                 format!("un guardarropa con {}", self.e.forma_escrita(&t.forma)),
-                "perchas",
+                ["percha", "perchas"],
             ),
         };
         match t.capacidad {
-            Some(c) => format!("{que}, {} de {c} {unidad}", t.ocupado),
-            None => format!("{que}, {} {unidad} (capacidad: suficiente)", t.ocupado),
+            Some(1) => format!("{que}, {} de 1 {una}", t.ocupado),
+            Some(c) => format!("{que}, {} de {c} {varias}", t.ocupado),
+            None => {
+                let unidad = if t.ocupado == 1 { una } else { varias };
+                format!("{que}, {} {unidad} (capacidad: suficiente)", t.ocupado)
+            }
         }
     }
 }

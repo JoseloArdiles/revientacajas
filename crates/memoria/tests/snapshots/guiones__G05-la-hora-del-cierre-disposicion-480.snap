@@ -26,7 +26,7 @@ G05-la-hora-del-cierre a 480 de ancho, 252 de alto
    l4             llave de la 08                             (175, 72) 28×28
    l7             llave de la 09                             (175, 128) 28×28 halo
    k-l4           Llave: (203, 86) → (259, 69)
-   k-l7           Llave: (203, 142) → (343, 69)
+   k-l7           Llave: (203, 142) → (381, 100)
 ── Paso 4 · línea 4
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×236
    zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×236
@@ -38,7 +38,7 @@ G05-la-hora-del-cierre a 480 de ancho, 252 de alto
    t6             taquilla 09 «sal» (3 casillas)             (343, 36) 76×64
    l7             llave de la 09                             (175, 128) 28×28
    l4             llave de la 08                             (175, 184) 28×28 halo
-   k-l7           Llave: (203, 142) → (343, 69)
+   k-l7           Llave: (203, 142) → (381, 100)
    k-l4           Llave: (203, 198) → (259, 69)
 ── Paso 5 · línea 5
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×236
@@ -51,7 +51,7 @@ G05-la-hora-del-cierre a 480 de ancho, 252 de alto
    t6             taquilla 09 «sal» (3 casillas)             (343, 36) 76×64
    l7             llave de la 09                             (175, 128) 28×28
    l4             llave de la 08                             (175, 184) 28×28
-   k-l7           Llave: (203, 142) → (343, 69)
+   k-l7           Llave: (203, 142) → (381, 100)
    k-l4           Llave: (203, 198) → (259, 69)
 ── Paso 6 · línea 6
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×236

@@ -30,6 +30,8 @@ pub struct PasoResuelto {
     pub linea: u16,
     pub narracion: String,
     pub hipotesis: Option<String>,
+    /// Lo de `hipotesis` sí pasa, pero en otra ejecución del mismo programa.
+    pub otra_vez: bool,
     /// La descripción completa y exacta del paso, generada a partir de los cambios. Va en la
     /// descripción accesible del dibujo, aunque la narración del autor tenga humor (6.9.7).
     pub texto_equivalente: String,
@@ -210,6 +212,7 @@ impl<'a> Pasada<'a> {
             linea: paso.linea,
             narracion: paso.narracion.clone(),
             hipotesis: paso.hipotesis.clone(),
+            otra_vez: paso.otra_vez,
             texto_equivalente: texto_equivalente(&self.escena, paso.linea, despues_del_error),
             escena: self.escena.clone(),
             error: error_del_paso,

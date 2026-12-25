@@ -14,7 +14,7 @@ G07-cuatro-maneras-de-recortar a 320 de ancho, 248 de alto
    c5             casillero caja Vivo                        (18, 62) 284×48 halo
    t3             taquilla 08 «oro-12-b» (8 casillas)        (8, 176) 140×64 halo
    l4             llave de la 08                             (266, 72) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 176)
+   k-l4           Llave: (280, 100) → (124, 176)
 ── Paso 3 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×124
    zona-consigna  zona «Consigna (montículo)»                (8, 148) 304×92
@@ -24,7 +24,7 @@ G07-cuatro-maneras-de-recortar a 320 de ancho, 248 de alto
    v0-p6          ventanilla Visita                          (76, 196) 36×26
    l4             llave de la 08                             (266, 72) 28×28
    p6             pase Visita                                (232, 72) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 176)
+   k-l4           Llave: (280, 100) → (124, 176)
 ── Paso 4 · línea 4
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×124
    zona-consigna  zona «Consigna (montículo)»                (8, 148) 304×92
@@ -34,7 +34,7 @@ G07-cuatro-maneras-de-recortar a 320 de ancho, 248 de alto
    v0-p7          ventanilla Visita                          (12, 196) 52×26
    l4             llave de la 08                             (266, 72) 28×28
    p7             pase Visita                                (232, 72) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 176)
+   k-l4           Llave: (280, 100) → (124, 176)
 ── Paso 5 · línea 5
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×124
    zona-consigna  zona «Consigna (montículo)»                (8, 148) 304×92
@@ -44,7 +44,7 @@ G07-cuatro-maneras-de-recortar a 320 de ancho, 248 de alto
    v0-p8          ventanilla Visita                          (124, 196) 20×26
    l4             llave de la 08                             (266, 72) 28×28
    p8             pase Visita                                (232, 72) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 176)
+   k-l4           Llave: (280, 100) → (124, 176)
 ── Paso 6 · línea 6
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×124
    zona-consigna  zona «Consigna (montículo)»                (8, 148) 304×92
@@ -54,7 +54,7 @@ G07-cuatro-maneras-de-recortar a 320 de ancho, 248 de alto
    v0-p9          ventanilla Visita                          (12, 196) 132×26
    l4             llave de la 08                             (266, 72) 28×28
    p9             pase Visita                                (232, 72) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 176)
+   k-l4           Llave: (280, 100) → (124, 176)
 ── Paso 7 · línea 7
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×124
    zona-consigna  zona «Consigna (montículo)»                (8, 148) 304×92

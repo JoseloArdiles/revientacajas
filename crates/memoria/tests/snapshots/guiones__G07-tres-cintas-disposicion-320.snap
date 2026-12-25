@@ -14,7 +14,7 @@ G07-tres-cintas a 320 de ancho, 534 de alto
    c5             casillero cinta Vivo                       (18, 62) 284×48 halo
    t3             taquilla 08 «cámara acorazada» (16 casillas) (8, 384) 284×64 halo
    l4             llave de la 08                             (266, 72) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 384)
+   k-l4           Llave: (280, 100) → (268, 384)
 ── Paso 3 · línea 15
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
    zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
@@ -27,7 +27,7 @@ G07-tres-cintas a 320 de ancho, 534 de alto
    p6             pase Visita                                (266, 72) 28×28 halo
    l4             llave de la 08                             (266, 168) 28×28
    k-p6           Visita: (294, 86) → (150, 430)
-   k-l4           Llave: (280, 196) → (32, 384)
+   k-l4           Llave: (280, 196) → (268, 384)
 ── Paso 4 · línea 2
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
    zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
@@ -44,7 +44,7 @@ G07-tres-cintas a 320 de ancho, 534 de alto
    l4             llave de la 08                             (266, 224) 28×28
    k-p6           Visita: (294, 86) → (150, 430)
    k-p10          Visita: (294, 142) → (150, 430)
-   k-l4           Llave: (280, 252) → (32, 384)
+   k-l4           Llave: (280, 252) → (268, 384)
 ── Paso 5 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
    zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
@@ -62,7 +62,7 @@ G07-tres-cintas a 320 de ancho, 534 de alto
    l4             llave de la 08                             (266, 280) 28×28
    k-p6           Visita: (294, 86) → (150, 430)
    k-p10          Visita: (294, 142) → (150, 430)
-   k-l4           Llave: (280, 308) → (32, 384)
+   k-l4           Llave: (280, 308) → (268, 384)
 ── Paso 6 · línea 4
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
    zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
@@ -80,7 +80,7 @@ G07-tres-cintas a 320 de ancho, 534 de alto
    l4             llave de la 08                             (266, 280) 28×28
    k-p6           Visita: (294, 86) → (150, 430)
    k-p10          Visita: (294, 142) → (150, 430)
-   k-l4           Llave: (280, 308) → (32, 384)
+   k-l4           Llave: (280, 308) → (268, 384)
 ── Paso 7 · línea 5
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
    zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
@@ -98,7 +98,7 @@ G07-tres-cintas a 320 de ancho, 534 de alto
    l4             llave de la 08                             (266, 280) 28×28
    k-p6           Visita: (294, 86) → (150, 430)
    k-p10          Visita: (294, 142) → (150, 430)
-   k-l4           Llave: (280, 308) → (32, 384)
+   k-l4           Llave: (280, 308) → (268, 384)
 ── Paso 8 · línea 8
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
    zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
@@ -116,7 +116,7 @@ G07-tres-cintas a 320 de ancho, 534 de alto
    l4             llave de la 08                             (266, 280) 28×28
    k-p6           Visita: (294, 86) → (150, 430)
    k-p10          Visita: (294, 142) → (150, 430)
-   k-l4           Llave: (280, 308) → (32, 384)
+   k-l4           Llave: (280, 308) → (268, 384)
 ── Paso 9 · línea 5
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
    zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
@@ -134,7 +134,7 @@ G07-tres-cintas a 320 de ancho, 534 de alto
    l4             llave de la 08                             (266, 280) 28×28
    k-p6           Visita: (294, 86) → (150, 430)
    k-p10          Visita: (294, 142) → (150, 430)
-   k-l4           Llave: (280, 308) → (32, 384)
+   k-l4           Llave: (280, 308) → (268, 384)
 ── Paso 10 · línea 6
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
    zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
@@ -144,7 +144,7 @@ G07-tres-cintas a 320 de ancho, 534 de alto
    v0-p13         ventanilla Visita                          (140, 404) 148×26
    l4             llave de la 08                             (266, 72) 28×28
    p13            pase Visita                                (232, 72) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 384)
+   k-l4           Llave: (280, 100) → (268, 384)
 ── Paso 11 · línea 15
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
    zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
@@ -152,7 +152,7 @@ G07-tres-cintas a 320 de ancho, 534 de alto
    c5             casillero cinta Vivo                       (18, 62) 284×48
    t3             taquilla 08 «cámara acorazada» (16 casillas) (8, 384) 284×64
    l4             llave de la 08                             (266, 72) 28×28
-   k-l4           Llave: (280, 100) → (32, 384)
+   k-l4           Llave: (280, 100) → (268, 384)
 ── Paso 12 · línea 16
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
    zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
@@ -165,7 +165,7 @@ G07-tres-cintas a 320 de ancho, 534 de alto
    r14            rótulo «botín»                             (18, 492) 56×26 halo
    l4             llave de la 08                             (266, 168) 28×28
    k-r14-0        Rotulo: (294, 86) → (46, 492)
-   k-l4           Llave: (280, 196) → (32, 384)
+   k-l4           Llave: (280, 196) → (268, 384)
 ── Paso 13 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
    zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
@@ -179,7 +179,7 @@ G07-tres-cintas a 320 de ancho, 534 de alto
    r14            rótulo «botín»                             (18, 492) 56×26
    l4             llave de la 08                             (266, 224) 28×28
    k-r14-0        Rotulo: (294, 86) → (46, 492)
-   k-l4           Llave: (280, 252) → (32, 384)
+   k-l4           Llave: (280, 252) → (268, 384)
 ── Paso 14 · línea 8
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
    zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
@@ -193,7 +193,7 @@ G07-tres-cintas a 320 de ancho, 534 de alto
    r14            rótulo «botín»                             (18, 492) 56×26
    l4             llave de la 08                             (266, 224) 28×28
    k-r14-0        Rotulo: (294, 86) → (46, 492)
-   k-l4           Llave: (280, 252) → (32, 384)
+   k-l4           Llave: (280, 252) → (268, 384)
 ── Paso 15 · línea 4
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
    zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
@@ -207,7 +207,7 @@ G07-tres-cintas a 320 de ancho, 534 de alto
    r14            rótulo «botín»                             (18, 492) 56×26
    l4             llave de la 08                             (266, 224) 28×28
    k-r14-0        Rotulo: (294, 86) → (46, 492)
-   k-l4           Llave: (280, 252) → (32, 384)
+   k-l4           Llave: (280, 252) → (268, 384)
 ── Paso 16 · línea 10
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
    zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
@@ -217,7 +217,7 @@ G07-tres-cintas a 320 de ancho, 534 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 464) 304×62
    r14            rótulo «botín»                             (18, 492) 56×26
    l4             llave de la 08                             (266, 72) 28×28
-   k-l4           Llave: (280, 100) → (32, 384)
+   k-l4           Llave: (280, 100) → (268, 384)
 ── Paso 17 · línea 16
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
    zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
@@ -227,7 +227,7 @@ G07-tres-cintas a 320 de ancho, 534 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 464) 304×62
    r14            rótulo «botín»                             (18, 492) 56×26
    l4             llave de la 08                             (266, 72) 28×28
-   k-l4           Llave: (280, 100) → (32, 384)
+   k-l4           Llave: (280, 100) → (268, 384)
 ── Paso 18 · línea 17
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
    zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
@@ -241,7 +241,7 @@ G07-tres-cintas a 320 de ancho, 534 de alto
    r19            rótulo «»                                  (82, 492) 40×26 halo
    l4             llave de la 08                             (266, 168) 28×28
    k-r19-0        Rotulo: (294, 86) → (102, 492)
-   k-l4           Llave: (280, 196) → (32, 384)
+   k-l4           Llave: (280, 196) → (268, 384)
 ── Paso 19 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
    zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
@@ -256,7 +256,7 @@ G07-tres-cintas a 320 de ancho, 534 de alto
    r19            rótulo «»                                  (82, 492) 40×26
    l4             llave de la 08                             (266, 224) 28×28
    k-r19-0        Rotulo: (294, 86) → (102, 492)
-   k-l4           Llave: (280, 252) → (32, 384)
+   k-l4           Llave: (280, 252) → (268, 384)
 ── Paso 20 · línea 4
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
    zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
@@ -271,7 +271,7 @@ G07-tres-cintas a 320 de ancho, 534 de alto
    r19            rótulo «»                                  (82, 492) 40×26
    l4             llave de la 08                             (266, 224) 28×28
    k-r19-0        Rotulo: (294, 86) → (102, 492)
-   k-l4           Llave: (280, 252) → (32, 384)
+   k-l4           Llave: (280, 252) → (268, 384)
 ── Paso 21 · línea 10
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
    zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
@@ -282,7 +282,7 @@ G07-tres-cintas a 320 de ancho, 534 de alto
    r14            rótulo «botín»                             (18, 492) 56×26
    r19            rótulo «»                                  (82, 492) 40×26
    l4             llave de la 08                             (266, 72) 28×28
-   k-l4           Llave: (280, 100) → (32, 384)
+   k-l4           Llave: (280, 100) → (268, 384)
 ── Paso 22 · línea 17
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
    zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92
@@ -293,7 +293,7 @@ G07-tres-cintas a 320 de ancho, 534 de alto
    r14            rótulo «botín»                             (18, 492) 56×26
    r19            rótulo «»                                  (82, 492) 40×26
    l4             llave de la 08                             (266, 72) 28×28
-   k-l4           Llave: (280, 100) → (32, 384)
+   k-l4           Llave: (280, 100) → (268, 384)
 ── Paso 23 · línea 18
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×332
    zona-consigna  zona «Consigna (montículo)»                (8, 356) 304×92

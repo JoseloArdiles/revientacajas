@@ -23,7 +23,7 @@ G06-firma-sin-dueno a 320 de ancho, 312 de alto
    b1             bandeja de main                            (8, 132) 304×56
    t5             taquilla 08 «llave maestra» (13 casillas)  (8, 240) 220×64 halo
    l6             llave de la 08                             (266, 72) 28×28 halo
-   k-l6           Llave: (280, 100) → (32, 240)
+   k-l6           Llave: (280, 100) → (204, 240)
 ── Paso 5 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×188
    zona-consigna  zona «Consigna (montículo)»                (8, 212) 304×92

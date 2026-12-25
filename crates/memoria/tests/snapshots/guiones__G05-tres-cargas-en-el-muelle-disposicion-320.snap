@@ -14,7 +14,7 @@ G05-tres-cargas-en-el-muelle a 320 de ancho, 391 de alto
    c5             casillero ancla Vivo                       (18, 62) 284×48 halo
    t3             taquilla 08 «hierro» (6 casillas)          (8, 319) 108×64 halo
    l4             llave de la 08                             (266, 72) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 319)
+   k-l4           Llave: (280, 100) → (92, 319)
 ── Paso 3 · línea 3
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×267
    zona-consigna  zona «Consigna (montículo)»                (8, 291) 304×92
@@ -25,8 +25,8 @@ G05-tres-cargas-en-el-muelle a 320 de ancho, 391 de alto
    t6             taquilla 09 «seda» (4 casillas)            (124, 319) 76×64 halo
    l4             llave de la 08                             (266, 72) 28×28
    l7             llave de la 09                             (266, 128) 28×28 halo
-   k-l4           Llave: (280, 100) → (32, 319)
-   k-l7           Llave: (280, 156) → (148, 319)
+   k-l4           Llave: (280, 100) → (92, 319)
+   k-l7           Llave: (280, 156) → (176, 319)
 ── Paso 4 · línea 4
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×267
    zona-consigna  zona «Consigna (montículo)»                (8, 291) 304×92
@@ -38,8 +38,8 @@ G05-tres-cargas-en-el-muelle a 320 de ancho, 391 de alto
    t6             taquilla 09 «seda» (4 casillas)            (124, 319) 76×64
    l4             llave de la 08                             (266, 72) 28×28
    l7             llave de la 09                             (266, 128) 28×28
-   k-l4           Llave: (280, 100) → (32, 319)
-   k-l7           Llave: (280, 156) → (148, 319)
+   k-l4           Llave: (280, 100) → (92, 319)
+   k-l7           Llave: (280, 156) → (176, 319)
 ── Paso 5 · línea 5
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×267
    zona-consigna  zona «Consigna (montículo)»                (8, 291) 304×92
@@ -52,8 +52,8 @@ G05-tres-cargas-en-el-muelle a 320 de ancho, 391 de alto
    t6             taquilla 09 «seda» (4 casillas)            (124, 319) 76×64
    l7             llave de la 09                             (266, 128) 28×28
    l4             llave de la 08                             (256, 206) 28×28 halo
-   k-l7           Llave: (280, 156) → (148, 319)
-   k-l4           Llave: (270, 234) → (32, 319)
+   k-l7           Llave: (280, 156) → (176, 319)
+   k-l4           Llave: (270, 234) → (92, 319)
 ── Paso 6 · línea 6
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×267
    zona-consigna  zona «Consigna (montículo)»                (8, 291) 304×92
@@ -66,8 +66,8 @@ G05-tres-cargas-en-el-muelle a 320 de ancho, 391 de alto
    t6             taquilla 09 «seda» (4 casillas)            (124, 319) 76×64
    l7             llave de la 09                             (266, 128) 28×28
    l4             llave de la 08                             (256, 206) 28×28
-   k-l7           Llave: (280, 156) → (148, 319)
-   k-l4           Llave: (270, 234) → (32, 319)
+   k-l7           Llave: (280, 156) → (176, 319)
+   k-l4           Llave: (270, 234) → (92, 319)
 ── Paso 7 · línea 7
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×267
    zona-consigna  zona «Consigna (montículo)»                (8, 291) 304×92
@@ -77,7 +77,7 @@ G05-tres-cargas-en-el-muelle a 320 de ancho, 391 de alto
    t3             taquilla 08 «» (6 casillas)                (8, 319) 108×64 halo
    t6             taquilla 09 «seda» (4 casillas)            (124, 319) 76×64
    l7             llave de la 09                             (266, 128) 28×28
-   k-l7           Llave: (280, 156) → (148, 319)
+   k-l7           Llave: (280, 156) → (176, 319)
 ── Paso 8 · línea 8
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×267
    zona-consigna  zona «Consigna (montículo)»                (8, 291) 304×92
@@ -90,8 +90,8 @@ G05-tres-cargas-en-el-muelle a 320 de ancho, 391 de alto
    t11            taquilla 10 «sal» (3 casillas)             (208, 319) 76×64 halo
    l7             llave de la 09                             (266, 128) 28×28
    l12            llave de la 10                             (266, 184) 28×28 halo
-   k-l7           Llave: (280, 156) → (148, 319)
-   k-l12          Llave: (280, 212) → (232, 319)
+   k-l7           Llave: (280, 156) → (176, 319)
+   k-l12          Llave: (280, 212) → (260, 319)
 ── Paso 9 · línea 9
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×267
    zona-consigna  zona «Consigna (montículo)»                (8, 291) 304×92
@@ -104,8 +104,8 @@ G05-tres-cargas-en-el-muelle a 320 de ancho, 391 de alto
    t11            taquilla 10 «sal» (3 casillas)             (208, 319) 76×64
    l7             llave de la 09                             (266, 128) 28×28
    l12            llave de la 10                             (266, 184) 28×28
-   k-l7           Llave: (280, 156) → (148, 319)
-   k-l12          Llave: (280, 212) → (232, 319)
+   k-l7           Llave: (280, 156) → (176, 319)
+   k-l12          Llave: (280, 212) → (260, 319)
 ── Paso 10 · línea 10
    zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×267
    zona-consigna  zona «Consigna (montículo)»                (8, 291) 304×92

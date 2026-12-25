@@ -242,7 +242,7 @@
 		{/if}
 		{#if paso.hipotesis}
 			<aside class="hipotesis">
-				<strong>Hipótesis, no pasa:</strong>
+				<strong>{paso.otra_vez ? 'En otra ejecución:' : 'Hipótesis, no pasa:'}</strong>
 				{#each trozos(paso.hipotesis) as t, i (i)}{#if t.codigo}<code>{t.texto}</code
 						>{:else}{t.texto}{/if}{/each}
 			</aside>
