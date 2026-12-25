@@ -1,33 +1,10 @@
-// Los cuatro minijuegos (plan 4.6.4 y 6.9.10), en su banco de pruebas. Los dos primeros están en el contenido; los del
-// casino y la torre llegan con sus paradas, así que aquí se meten en la del puerto.
+// Los cuatro minijuegos (plan 4.6.4 y 6.9.10), en su banco de pruebas. Los tres primeros están en el contenido; el de la
+// torre llega con su parada, así que aquí se mete en la del puerto.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { partidaEnLaParada } from './jugador.ts';
 import { entrarCon, quieta } from './recorrido.ts';
 
-const M3 = {
-	id: 'M3-puertas-del-casino',
-	titulo: 'Las puertas del match',
-	enunciado: 'Elige las puertas y ponlas en orden: cada ficha tiene que caer por la suya.',
-	explicacion: 'El vigilante exige una puerta para cada variante. Y las fichas prueban las puertas de arriba abajo.',
-	juego: {
-		tipo: 'puertas',
-		selector: 'Ficha',
-		variantes: ['Roja(u8)', 'Verde', 'Negra'],
-		puertas: [
-			{ patron: 'Ficha::Roja(7)', da: 100 },
-			{ patron: 'Ficha::Roja(_)', da: 10 },
-			{ patron: 'Ficha::Verde', da: 5 },
-			{ patron: '_', da: 0 }
-		],
-		fichas: [
-			{ valor: 'Ficha::Roja(7)', da: 100 },
-			{ valor: 'Ficha::Roja(3)', da: 10 },
-			{ valor: 'Ficha::Verde', da: 5 },
-			{ valor: 'Ficha::Negra', da: 0 }
-		]
-	}
-};
 const M4 = {
 	id: 'M4-noche-en-la-torre',
 	titulo: 'El turno de guardia',
@@ -68,7 +45,7 @@ test.beforeEach(async ({ page }) => {
 	page.on('pageerror', (e) => {
 		throw e;
 	});
-	await cambiando(page, '05', (d) => d.laminas.minijuegos?.push(M3, M4));
+	await cambiando(page, '05', (d) => d.laminas.minijuegos?.push(M4));
 });
 
 async function abrir(page: Page, cual: string) {
@@ -139,14 +116,15 @@ test.describe('solo con el teclado', () => {
 	});
 
 	test('las puertas del match', async ({ page }) => {
-		await abrir(page, M3.id);
-		await conTeclas(page, 0, 'ArrowDown');
+		await abrir(page, 'M3-puertas-del-casino');
+		// Con la del 7 sola faltan rampas. Las demás, detrás.
+		await conTeclas(page, 3, 'ArrowDown');
 		await expect(estado(page)).toContainText('No compila: artículo E0004');
-		await conTeclas(page, 3, 'ArrowUp');
+		await conTeclas(page, 0, 'ArrowUp');
 		await conTeclas(page, 1, 'ArrowUp');
 		await conTeclas(page, 2, 'ArrowUp');
 		// El comodín va el último: baja dos puestos.
-		await conTeclas(page, 3, 'ArrowDown', 'ArrowDown');
+		await conTeclas(page, 0, 'ArrowDown', 'ArrowDown');
 		await resuelto(page);
 	});
 
@@ -195,10 +173,10 @@ test.describe('con el ratón', () => {
 		}
 		await resuelto(page);
 
-		await abrir(page, M3.id);
-		for (const cual of [0, 1, 2, 3]) {
+		await abrir(page, 'M3-puertas-del-casino');
+		for (const [i, cual] of [3, 1, 2, 0].entries()) {
 			await pieza(page, cual).click();
-			await page.getByRole('button', { name: `Aquí, en el puesto ${cual + 1}` }).click();
+			await page.getByRole('button', { name: `Aquí, en el puesto ${i + 1}` }).click();
 		}
 		await resuelto(page);
 	});
@@ -233,7 +211,7 @@ test.describe('con el ratón', () => {
 for (const tema of ['noche', 'dia']) {
 	test(`se leen bien y sin fallos de accesibilidad (${tema})`, async ({ page }) => {
 		await page.emulateMedia({ colorScheme: tema === 'noche' ? 'dark' : 'light' });
-		for (const cual of ['M1-carga-del-furgon', 'M2-plano-del-archivo', M3.id, M4.id]) {
+		for (const cual of ['M1-carga-del-furgon', 'M2-plano-del-archivo', 'M3-puertas-del-casino', M4.id]) {
 			await abrir(page, cual);
 			// Con una pieza en la mano salen los botones de los sitios.
 			await page.locator('button[data-pieza]').last().click();
@@ -246,7 +224,7 @@ for (const tema of ['noche', 'dia']) {
 
 test('en el móvil cabe a lo ancho y el aviso se queda a la vista', async ({ page }) => {
 	await page.setViewportSize({ width: 360, height: 740 });
-	for (const cual of ['M1-carga-del-furgon', 'M2-plano-del-archivo', M3.id, M4.id]) {
+	for (const cual of ['M1-carga-del-furgon', 'M2-plano-del-archivo', 'M3-puertas-del-casino', M4.id]) {
 		await abrir(page, cual);
 		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 		await expect(estado(page)).toBeInViewport();
