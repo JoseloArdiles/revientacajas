@@ -1,5 +1,5 @@
 <script lang="ts">
-	// El sitio donde pasa una escena (F00 a F11), dibujado como un decorado: el cielo, lo de lejos, lo de en medio y
+	// El sitio donde pasa una escena (F00 a F12), dibujado como un decorado: el cielo, lo de lejos, lo de en medio y
 	// lo de delante. De noche lo encienden las farolas; de día entra la luz por los cristales. Los que aún no tienen
 	// el suyo enseñan la ciudad.
 	//
@@ -512,6 +512,24 @@
 	<text class="tinta destino" x="39" y="40">{destino}</text>
 {/snippet}
 
+<!-- La puerta de una casa gremial, con el centro en x = 0: el arco de ladrillo, las tablas, los herrajes y el llamador. -->
+{#snippet portal()}
+	<path class="ladrillo" d="M-60 440V312A60 46 0 0 1 60 312V440Z" />
+	<path class="llagas" d="M-60 340H-46M-60 374H-46M-60 408H-46M46 340H60M46 374H60M46 408H60M-54 291-42 298M54 291 42 298" />
+	<path class="madera oscura" d="M-46 440V314A46 34 0 0 1 46 314V440Z" />
+	<path class="madera" d="M-41 436V316A41 30 0 0 1 41 316V436Z" />
+	<path class="solapas" d="M-20 291V436M0 286V436M20 291V436" />
+	<path class="hierro" d="M-41 322H16L22 326 16 330H-41ZM-41 408H16L22 412 16 416H-41Z" />
+	<circle class="aro" cx="28" cy="370" r="6.500" />
+	<path class="sillar" d="M-70 436H70V446H-70Z" />
+{/snippet}
+
+<!-- Una insignia de gremio, sin su dibujo: el escudo de latón y, dentro, el esmalte. -->
+{#snippet insignia(esmalte: 'azul' | 'verde' | 'granate')}
+	<path class="oro" d="M-40 166H40V212C40 238 18 252 0 260-18 252-40 238-40 212Z" />
+	<path class={{ azul: 'telegrafo', verde: 'coche', granate: 'terciopelo' }[esmalte]} d="M-34 172H34V211C34 233 15 246 0 253-15 246-34 233-34 211Z" />
+{/snippet}
+
 <svg
 	viewBox="0 0 1200 520"
 	preserveAspectRatio={franja ? 'xMidYMid slice' : 'xMidYMax slice'}
@@ -546,6 +564,22 @@
 			<pattern id="{id}-azulejos" width="44" height="36" patternUnits="userSpaceOnUse" y="10">
 				<path class="azulejo" d="M0 0H44V36H0Z" />
 				<path class="juntas-de-azulejo" d="M0 0H44M0 18H44M11 0V18M33 18V36" />
+			</pattern>
+		{:else if parada === 12}
+			<radialGradient id="{id}-ladrillo" gradientUnits="userSpaceOnUse" cx="600" cy="320" r="640">
+				<stop class="ladrillo-cerca" offset="0" /><stop class="ladrillo-lejos" offset="1" />
+			</radialGradient>
+			<radialGradient id="{id}-cal" gradientUnits="userSpaceOnUse" cx="600" cy="320" r="640">
+				<stop class="cal-cerca" offset="0" /><stop class="cal-lejos" offset="1" />
+			</radialGradient>
+			<radialGradient id="{id}-charco">
+				<stop class="lumbre" offset="0" /><stop class="lumbre fin-lumbre" offset="1" />
+			</radialGradient>
+			<radialGradient id="{id}-lumbre" gradientUnits="userSpaceOnUse" cx="600" cy="320" r="560">
+				<stop class="lumbre" offset="0" /><stop class="lumbre media-lumbre" offset=".34" /><stop class="lumbre fin-lumbre" offset="1" />
+			</radialGradient>
+			<pattern id="{id}-hiladas" width="44" height="24" patternUnits="userSpaceOnUse" y="8">
+				<path class="llagas" d="M0 0H44M0 12H44M11 0V12M33 12V24" />
 			</pattern>
 		{/if}
 	</defs>
@@ -1611,6 +1645,148 @@
 		<text class="tinta menor" x="98" y="472">Correos</text>
 		<!-- De día, el sol que cae del lucernario. -->
 		<path class="rayo del-lucernario" d="M330 52H400L200 520H80ZM470 52H510L390 520H310ZM600 52H690L640 520H500Z" />
+	{:else if parada === 12}
+		<!-- El patio de las casas gremiales: la fragua de los herreros en medio, abierta, y las puertas de los demás oficios. -->
+		<path class="estrellas" d="M40 14h0M118 30h0M196 10h0M286 24h0M352 8h0M842 12h0M930 28h0M1012 8h0M1090 24h0M1168 12h0" />
+		<path class="vapor" d="M676-20C700-34 740-28 734-6 760-16 790 6 768 22 740 36 690 26 676-20Z" />
+		<!-- Los dos lados del patio: la cal, que en algún sitio ha saltado y deja ver el ladrillo, el alero y las ventanas de arriba. -->
+		<path fill="url(#{id}-cal)" d="M0 58H1200V440H0Z" />
+		{#each ['M0 246 22 242 34 250 58 246 70 258 92 262 88 274 100 284 84 298 60 296 48 306 22 300 0 304Z', 'M1200 326 1184 322 1176 332 1164 336 1168 350 1160 360 1172 372 1186 370 1200 376Z'] as d (d)}
+			<path class="ladrillo" {d} /><path fill="url(#{id}-hiladas)" {d} />
+		{/each}
+		<path class="zocalo" d="M0 404H1200V440H0Z" />
+		<path class="sol del-patio" d="M1200 86V440H800V250L964 86Z" />
+		<path class="madera oscura" d="M0 60H400V70H0ZM800 60H1200V70H800Z" />
+		<path class="teja" d="M0 34H392V52H0ZM808 34H1200V52H808Z" />
+		<path class="teja clara" d={serie(48).filter((i) => i < 16 || i > 31).map((i) => `M${i * 25} 50a12.500 13 0 0 0 25 0z`).join('')} />
+		{#each [40, 284, 960] as x (x)}
+			<path class="ladrillo" d="M{x - 7} 88H{x + 67}V96H{x - 7}ZM{x - 9} 152H{x + 69}V161H{x - 9}Z" />
+			<path class="hueco" d="M{x} 96H{x + 60}V152H{x}Z" />
+			<path class="filete" d="M{x + 30} 96V152M{x} 124H{x + 60}" />
+			<path class="postigo" d="M{x - 22} 94H{x - 2}V154H{x - 22}ZM{x + 62} 94H{x + 82}V154H{x + 62}Z" />
+			<path class="solapas" d={[x - 22, x + 62].map((p) => serie(6).map((i) => `M${p + 3} ${102 + i * 9}h14`).join('')).join('')} />
+		{/each}
+		<!-- Los tiestos, que esto también es un patio. -->
+		{#each [[52, 152], [84, 152], [302, 152], [972, 152], [1004, 152]] as const as [x, y] (x)}
+			<path class="palma" d="M{x} {y - 12}C{x - 4} {y - 22} {x - 12} {y - 22} {x - 14} {y - 16}M{x} {y - 12}C{x + 4} {y - 24} {x + 12} {y - 22} {x + 13} {y - 15}M{x} {y - 12}V{y - 26}" />
+			<path class="toldo" d="M{x - 9} {y - 24}a5 5 0 1 1-.1 0zM{x + 8} {y - 26}a5 5 0 1 1-.1 0zM{x} {y - 33}a5 5 0 1 1-.1 0z" />
+			<path class="tiesto" d="M{x - 11} {y - 12}H{x + 11}L{x + 8} {y + 3}H{x - 8}Z" />
+		{/each}
+		<!-- Las puertas, cada una con la insignia de su gremio encima. -->
+		<g transform="translate(200 0)">
+			{@render portal()}
+			{@render insignia('azul')}
+			<g transform="translate(0 208)">
+				<path class="esfera" d="M-15-31-8-32 5 5-2 9ZM15-31 8-32-5 5 2 9Z" />
+				<path class="aro" d="M-3 5-9 14M3 5 9 14M-13 14A7 8 0 1 1-13.100 14ZM13 14A7 8 0 1 1 12.900 14Z" />
+				<circle class="oro" r="3.500" />
+			</g>
+		</g>
+		<g transform="translate(908 0)">
+			{@render portal()}
+			{@render insignia('verde')}
+			<g transform="translate(0 208)">
+				<circle class="aro llave" cy="-19" r="10" />
+				<path class="oro" d="M-4-9H4V34H-4ZM-8-6H8V0H-8ZM4 14H17V20H4ZM4 25H14V32H4Z" />
+			</g>
+		</g>
+		<g transform="translate(1090 0)">
+			{@render portal()}
+			{@render insignia('granate')}
+			<g transform="translate(0 206)">
+				<circle class="oro" r="25" />
+				<circle class="esfera" r="20.500" />
+				<circle class="horas" r="16.500" pathLength="176" />
+				<path class="tirante manecillas" d="M0 0-7-7M0 0 5-13" />
+			</g>
+		</g>
+		<!-- La casa de los herreros: el hastial, la chimenea y su insignia. El arco está abierto, y dentro se ve la fragua. -->
+		<path class="ladrillo" d="M650-20H704V60H650Z" />
+		<path class="sillar" d="M644-20H710V-8H644Z" />
+		<path fill="url(#{id}-ladrillo)" d="M400 122 600 6 800 122V440H400Z" />
+		<path fill="url(#{id}-hiladas)" d="M400 122 600 6 800 122V440H400Z" />
+		<path class="zocalo" d="M400 404H800V440H400Z" />
+		<path class="teja" d="M600-12 378 118V138L600 8 822 138V118Z" />
+		<path class="teja clara" d="M378 130 600 0 822 130V138L600 8 378 138Z" />
+		<path class="sillar" d="M416 440V262A184 134 0 0 1 784 262V440Z" />
+		<path class="llagas" d={[172, 156, 139, 122, 105, 75, 58, 41, 24, 8].map((g) => `M${(600 + 164 * Math.cos((g * Math.PI) / 180)).toFixed(0)} ${(262 - 112 * Math.sin((g * Math.PI) / 180)).toFixed(0)}L${(600 + 184 * Math.cos((g * Math.PI) / 180)).toFixed(0)} ${(262 - 134 * Math.sin((g * Math.PI) / 180)).toFixed(0)}`).join('') + 'M416 300H436M416 340H436M416 380H436M764 300H784M764 340H784M764 380H784'} />
+		<path class="hogar" d="M436 440V262A164 112 0 0 1 764 262V440Z" />
+		<path fill="url(#{id}-lumbre)" d="M436 440V262A164 112 0 0 1 764 262V440Z" />
+		<g transform="translate(600 88)">
+			<path class="oro" d="M-41-42H41V6C41 32 18 46 0 54-18 46-41 32-41 6Z" />
+			<path class="esmaltada" d="M-35-36H35V5C35 27 15 40 0 47-15 40-35 27-35 5Z" />
+			<path class="esfera" d="M-27-16H16C19-16 24-15 29-12 25-3 15 1 8 3V13L15 19V26H-15V19L-8 13V3C-14 2-21 0-23-6H-27Z" />
+		</g>
+		<!-- La campana de la chimenea, con su cincho. -->
+		<path class="campana" d="M572 152H628L632 188C638 214 656 238 688 258H512C544 238 562 214 568 188Z" />
+		<path class="lustre calido" d="M578 158 575 190C569 214 554 236 533 250" />
+		<path class="oro" d="M506 256H694V270H506ZM566 184H634V191H566Z" />
+		<path class="agujeros" d="M517 263H687" />
+		<!-- De una barra, a un lado, las llaves en bruto; al otro, los moldes. -->
+		<path class="tirante" d="M452 212H510M690 212H750" />
+		{#each [[462, 0], [477, 9], [493, 2]] as const as [x, baja] (x)}
+			<g transform="translate({x} {212 + baja})">
+				<path class="tirante fino" d="M0-{baja}V4" />
+				<circle class="aro" cy="10" r="6.500" />
+				<path class="chapa" d="M-2.500 16H2.500V52H-2.500ZM2.500 38H10V51H2.500Z" />
+			</g>
+		{/each}
+		{#each [[708, 0], [737, 6]] as const as [x, baja] (x)}
+			<g transform="translate({x} {212 + baja})">
+				<path class="tirante fino" d="M0-{baja}V6M-10 12 0 3 10 12" />
+				<path class="molde" d="M-12.500 11H12.500V59H-12.500Z" />
+				<path class="hueco" d="M0 17A5.500 5.500 0 0 1 2 27.600V53H-2V27.600A5.500 5.500 0 0 1 0 17ZM2 40H8V51H2Z" />
+			</g>
+		{/each}
+		<!-- El hogar: la obra de ladrillo, el carbón encendido y el fuego. -->
+		<path class="ladrillo" d="M500 356H700V440H500Z" />
+		<path fill="url(#{id}-hiladas)" d="M500 356H700V440H500Z" />
+		<path class="hueco" d="M566 440V404A34 26 0 0 1 634 404V440Z" />
+		<path class="lenna" d="M572 440a9 9 0 0 1 18 0zM590 440a9 9 0 0 1 18 0zM609 440a9 9 0 0 1 18 0zM581 425a9 9 0 0 1 18 0zM600 425a9 9 0 0 1 18 0z" />
+		<g class="fuego">
+			<path class="llama" d="M540 346C524 322 540 306 546 290 554 300 560 302 562 310 566 288 580 282 584 258 600 272 606 286 606 298 614 288 622 284 624 270 640 286 640 304 644 312 650 306 652 302 652 296 664 312 668 330 658 346Z" />
+			<path class="llama media" d="M556 346C546 328 558 320 562 312 570 320 574 322 576 324 580 306 590 300 592 284 604 298 606 312 610 322 616 314 620 310 622 302 634 316 638 332 642 346Z" />
+			<path class="llama viva" d="M574 346C568 334 578 330 582 322 588 330 592 330 594 332 596 322 600 316 602 308 612 320 614 334 626 346Z" />
+		</g>
+		<path class="carbon" d="M528 350C532 338 544 342 550 334 560 340 566 332 576 334 586 326 598 334 606 330 618 328 622 336 632 334 642 332 648 340 656 340 666 340 670 346 672 350Z" />
+		<path class="brasas" d="M541 346H662M556 340H650" />
+		<path class="sillar" d="M490 346H532C534 352 540 354 548 354H652C660 354 666 352 668 346H710V362H490Z" />
+		<!-- El fuelle, con su palo: sopla por la tobera, debajo del carbón. -->
+		<path class="tirante grueso" d="M462 360V440M446 440H480" />
+		<path class="cuero" d="M446 292C438 312 438 336 446 352L510 342V326Z" />
+		<path class="solapas" d="M452 300C446 316 446 330 452 344M464 306C459 318 459 330 464 341M478 314C474 322 474 330 478 338" />
+		<path class="madera clara" d="M438 284 516 322V330L436 294ZM438 360 516 346V338L436 350Z" />
+		<path class="oro" d="M508 322H522V346H508ZM522 329H540V339H522Z" />
+		<path class="tirante grueso" d="M444 288 452 246" />
+		<path class="pavesas chispas" d="M566 246C560 232 572 222 566 206M598 250C608 238 594 226 602 200M636 248C628 232 640 226 634 212M520 300C510 290 514 282 506 274M684 306C694 296 688 286 698 278" />
+		<!-- El suelo: las losas del patio y, encima, la luz del fuego. -->
+		<path class="losa" d="M0 440H1200V520H0Z" />
+		<path class="juntas del-patio" d={'M0 456H1200M0 480H1200' + serie(17).map((i) => i - 8).map((i) => `M${600 + i * 92} 440L${600 + i * 99} 456M${600 + (i + 0.5) * 99} 456L${600 + (i + 0.5) * 109} 480M${600 + i * 109} 480L${600 + i * 126} 520`).join('')} />
+		<path class="sol del-patio" d="M800 440H1200L1010 520H700Z" />
+		<ellipse cx="600" cy="470" rx="460" ry="60" fill="url(#{id}-charco)" />
+		<!-- El carbón, la pala y la tina de templar. -->
+		<path class="carbon" d="M296 452C300 432 316 436 322 420 332 424 338 408 350 412 360 402 370 416 380 414 388 420 392 434 402 436 410 442 412 448 414 452Z" />
+		<path class="tirante" d="M352 416 384 336M376 333 393 339" />
+		<path class="acero claro" d="M344 408 362 415 354 438C346 442 338 438 336 432Z" />
+		<path class="madera" d="M826 392H890L884 462C870 468 846 468 832 462Z" />
+		<path class="hueco" d="M826 392A32 8 0 0 1 890 392 32 8 0 0 1 826 392Z" />
+		<path class="oro" d="M828 408C846 414 870 414 888 408V415C870 421 846 421 828 415ZM831 442C848 448 868 448 885 442V449C868 455 848 455 832 449Z" />
+		<path class="tirante" d="M862 394 896 336M868 394 908 342" />
+		<!-- El yunque, en su tronco, con el martillo encima. -->
+		<path class="madera" d="M706 374H786L792 462C772 472 720 472 700 462Z" />
+		<path class="madera clara" d="M706 374A40 8 0 0 1 786 374 40 8 0 0 1 706 374Z" />
+		<path class="solapas" d="M720 384 716 464M738 386V468M758 386 760 468M774 384 780 462" />
+		<path class="hierro" d="M704 392C724 399 768 399 788 392V401C768 408 724 408 703 401Z" />
+		<path class="yunque" d="M690 314H770C784 314 798 317 810 324 798 336 782 341 768 342 760 344 758 348 758 356L774 367V375H718V367L734 356C734 348 730 344 722 342L690 336Z" />
+		<path class="al-rojo" d="M690 336V314H770C784 314 798 317 810 324M734 356C734 348 730 344 722 342" />
+		<g transform="translate(710 295.500) rotate(104)">
+			<path class="madera clara" d="M-3.500-62H3.500V-4H-3.500Z" />
+			<path class="acero claro" d="M-19-9H15L21-4V8H-19Z" />
+			<path class="acero" d="M-19-9H-12V8H-19Z" />
+		</g>
+		<!-- De noche lo alumbra todo el fuego; de día, la sombra corta de los aleros. -->
+		<rect class="resplandor" width="1200" height="520" fill="url(#{id}-lumbre)" />
+		<path class="mediodia" d="M0 70H400V86H0ZM800 70H1200V86H800ZM400 125 600 8 800 125V142L600 25 400 142Z" />
 	{:else}
 		<!-- La ciudad, con la cúpula del Banco Central al fondo. -->
 		{@render tejados()}
@@ -2360,6 +2536,172 @@
 		fill: none;
 		stroke: light-dark(#2f4d46, #12302a);
 		stroke-width: 3;
+	}
+	/* El Barrio de los Gremios: cal, ladrillo, teja y hierro. De noche no hay más luz que la del fuego: lo de lejos se apaga. */
+	.cal-cerca {
+		stop-color: light-dark(#f3e6cd, #7a4c30);
+	}
+	.cal-lejos {
+		stop-color: light-dark(#ecdcbf, #221817);
+	}
+	.ladrillo {
+		fill: light-dark(#c98f6c, #63341f);
+	}
+	.ladrillo-cerca {
+		stop-color: light-dark(#d9a37f, #7a3f25);
+	}
+	.ladrillo-lejos {
+		stop-color: light-dark(#cf9672, #2a1613);
+	}
+	.llagas {
+		fill: none;
+		stroke: light-dark(rgb(140 80 56 / 0.24), rgb(20 8 6 / 0.34));
+		stroke-width: 2;
+	}
+	.zocalo {
+		fill: light-dark(rgb(140 80 56 / 0.3), rgb(20 8 6 / 0.36));
+	}
+	.sillar {
+		fill: light-dark(#efe1c6, #8a6a4c);
+	}
+	.teja {
+		fill: light-dark(#a9573f, #2b1412);
+	}
+	.teja.clara {
+		fill: light-dark(#c4704f, #431f18);
+	}
+	.postigo {
+		fill: light-dark(#4f8f86, #1f4640);
+	}
+	.tiesto {
+		fill: light-dark(#b5613f, #6a3322);
+	}
+	.losa {
+		fill: light-dark(#d9c6a5, #33241e);
+	}
+	.juntas.del-patio {
+		stroke: light-dark(#b9a27e, #1f1512);
+		stroke-width: 2.5;
+	}
+	.hogar {
+		fill: light-dark(#5b433a, #1a0d0b);
+	}
+	.campana {
+		fill: light-dark(#a0674a, #7a4027);
+	}
+	.lustre.calido {
+		stroke: light-dark(#dba888, #d98a4e);
+		stroke-width: 4;
+	}
+	.cuero {
+		fill: light-dark(#8a4a33, #6a3020);
+	}
+	.molde {
+		fill: light-dark(#d8b98f, #a4774c);
+	}
+	.lenna {
+		fill: light-dark(#cda585, #8a5836);
+	}
+	.carbon {
+		fill: light-dark(#3b3435, #150e0f);
+	}
+	/* De día no hay llama: queda el rescoldo entre el carbón. */
+	.brasas {
+		fill: none;
+		stroke: light-dark(#e8693a, #ff8a3a);
+		stroke-width: 6;
+		stroke-linecap: round;
+		stroke-dasharray: 0 13;
+	}
+	.llama {
+		fill: light-dark(transparent, #ec6a2c);
+	}
+	.llama.media {
+		fill: light-dark(transparent, #ffab3d);
+	}
+	.llama.viva {
+		fill: light-dark(transparent, #fff0b8);
+	}
+	.chispas {
+		stroke: light-dark(transparent, #ffc26a);
+		stroke-dasharray: 0 14;
+	}
+	.lumbre {
+		stop-color: light-dark(rgb(255 140 70 / 0.22), rgb(255 138 48 / 0.5));
+	}
+	.media-lumbre {
+		stop-color: light-dark(rgb(255 140 70 / 0), rgb(255 128 44 / 0.2));
+	}
+	.fin-lumbre {
+		stop-color: light-dark(rgb(255 140 70 / 0), rgb(255 128 44 / 0));
+	}
+	.yunque {
+		fill: light-dark(#5a676c, #3a3a42);
+	}
+	/* El filo que mira al fuego. */
+	.al-rojo {
+		fill: none;
+		stroke: light-dark(#b9c6c9, #ffb469);
+		stroke-width: 3.5;
+		stroke-linejoin: round;
+		stroke-linecap: round;
+	}
+	.sol.del-patio {
+		fill: light-dark(rgb(255 252 232 / 0.6), transparent);
+	}
+	.resplandor {
+		opacity: 0.5;
+	}
+	/*
+	 * El fuego respira con el fuelle, a saltos: tres o cuatro cambios por segundo bastan para que parezca vivo, y así la
+	 * página no se repinta sin parar. `completo` ya cuenta con lo que pide el sistema (`prefers-reduced-motion`). De día
+	 * la fragua está apagada: no hay nada que mover.
+	 */
+	.fuego {
+		transform-origin: 600px 346px;
+	}
+	:global(:root[data-movimiento='completo']) .fuego {
+		animation: respirar 4.8s step-end infinite;
+	}
+	:global(:root[data-tema='dia']) .fuego {
+		animation: none;
+	}
+	@media (prefers-color-scheme: light) {
+		:global(:root:not([data-tema='noche'])) .fuego {
+			animation: none;
+		}
+	}
+	@keyframes respirar {
+		0% {
+			transform: scale(0.98, 0.84);
+		}
+		9% {
+			transform: scale(1, 0.9) skewX(1.5deg);
+		}
+		18% {
+			transform: scale(1.02, 0.98);
+		}
+		27% {
+			transform: scale(1.03, 1.06) skewX(-1.5deg);
+		}
+		36% {
+			transform: scale(1.02, 1.02) skewX(1deg);
+		}
+		46% {
+			transform: scale(1.01, 1.05);
+		}
+		56% {
+			transform: scale(1, 0.97) skewX(-1deg);
+		}
+		68% {
+			transform: scale(0.99, 0.92) skewX(1deg);
+		}
+		80% {
+			transform: scale(0.98, 0.88) skewX(-1.5deg);
+		}
+		91% {
+			transform: scale(0.98, 0.85) skewX(0.5deg);
+		}
 	}
 	/* De noche, la luz de los escaparates en la acera; a mediodía, la sombra corta de toldos, rótulos y cornisas. */
 	.luz {

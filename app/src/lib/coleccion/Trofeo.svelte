@@ -321,6 +321,39 @@
 		<path d="M66.500 101.500H103.500V104H66.500Z" fill="#fff" fill-opacity=".28" />
 		<path class="canto" d="M73 100H77V114H73ZM93 100H97V114H93Z" fill="url(#{id}-laton)" />
 		<path class="canto" d="M60 98.500H67V115H60ZM103 98.500H110V115H103Z" fill="var(--baquelita)" />
+	{:else if cual === 'trofeo_insignia_del_gremio'}
+		<!-- El escudo de la puerta de los cerrajeros: chapa de latón, esmalte de dos colores, la llave y el martillo cruzados, y la cinta con el oficio. -->
+		<path class="canto" d="M22 104H98L103 115H17Z" fill="var(--baquelita)" />
+		<path d="M22.500 104.500H97.500L98.500 107H21.500Z" fill="#fff" fill-opacity=".16" />
+		<path class="canto" d="M52 92H68L73 105H47Z" fill="url(#{id}-laton)" />
+		<path d="M21 11C35 15 50 13 63 6 76 13 91 15 105 11V54C105 77 84 92 63 102 42 92 21 77 21 54Z" fill="var(--metal-sombra)" />
+		<path class="canto" d="M18 8C32 12 47 10 60 3 73 10 88 12 102 8V51C102 75 81 90 60 100 39 90 18 75 18 51Z" fill="url(#{id}-laton)" />
+		<path d="M60 12C49 18 37 19 26 17V51C26 69 42 82 60 91Z" fill="var(--chapa)" />
+		<path d="M60 12C71 18 83 19 94 17V51C94 69 78 82 60 91Z" fill="var(--lacre)" />
+		<path d="M60 12V91" fill="none" stroke="var(--metal)" stroke-width="2.400" />
+		<path d="M60 12C71 18 83 19 94 17V51C94 69 78 82 60 91 42 82 26 69 26 51V17C37 19 49 18 60 12Z" fill="none" stroke="var(--metal-sombra)" stroke-width="1.600" />
+		<!-- El martillo, por detrás; la llave, por delante. -->
+		<g transform="translate(60 49) rotate(-45)">
+			<path class="canto" d="M-3-24H3L4 34H-4Z" fill="var(--tabla)" />
+			<path class="canto" d="M-9-36H6V-33H9A7.500 7.500 0 0 1 9-19H6V-16H-9Z" fill="var(--hierro-luz)" />
+			<path d="M-8.500-35.500H5.500V-31H-8.500Z" fill="#fff" fill-opacity=".35" />
+			<path class="canto" d="M-19-37H-10V-15H-19Z" fill="var(--hierro-claro)" />
+			<path d="M-17-35V-17" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.600" stroke-linecap="round" />
+		</g>
+		<g transform="translate(60 49) rotate(45)">
+			<path class="canto" d="M-3.200-17H3.200V34H-3.200ZM3.200 16H14V21H9V25H14V31H3.200Z" fill="var(--metal-claro)" />
+			<path class="canto" d="M-7-18H7V-13H-7Z" fill="var(--metal-claro)" />
+			<circle cy="-27" r="8.500" fill="none" stroke="var(--metal-sombra)" stroke-width="7.500" />
+			<circle cy="-27" r="8.500" fill="none" stroke="var(--metal-claro)" stroke-width="5.500" />
+			<path d="M-7-31A8.500 8.500 0 0 1 0-35.500M-1.500-12V32" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.600" stroke-linecap="round" />
+		</g>
+		<path d="M18 8C32 12 47 10 60 3 73 10 88 12 102 8V51C102 75 81 90 60 100 39 90 18 75 18 51Z" fill="url(#{id}-luz)" />
+		<path d="M21.500 48V12.500C34 15.500 47 14 59 7.500" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round" />
+		<!-- La cinta, con las puntas dobladas por detrás. -->
+		<path class="canto" d="M4 80 22 84V100L4 97 10 89ZM116 80 98 84V100L116 97 110 89Z" fill="var(--marfil-sombra)" />
+		<path class="canto" d="M13 78Q60 92 107 78V94Q60 108 13 94Z" fill="var(--marfil-esfera)" />
+		<path id="{id}-cinta" d="M13 90.500Q60 104.500 107 90.500" fill="none" />
+		<text class="oficio"><textPath href="#{id}-cinta" startOffset="50%">Cerrajeros</textPath></text>
 	{:else}
 		<path class="canto" d="M34 100H86L92 115H28Z" fill="var(--baquelita)" />
 		<path class="canto" d="M55 74H65V90L74 100H46L55 90Z" fill="url(#{id}-laton)" />
@@ -380,6 +413,9 @@
 	.devuelto {
 		fill: var(--lacre);
 		font-size: 10px;
+	}
+	.oficio {
+		font-size: 14px;
 	}
 	.ocho {
 		font-size: 50px;
