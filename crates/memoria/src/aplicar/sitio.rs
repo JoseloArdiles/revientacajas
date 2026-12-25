@@ -4,6 +4,7 @@
 use super::{Hecho, Mesa};
 use crate::escena::{Contenido, Destino, FormaTaquilla, Id, Lugar};
 use crate::guion::TipoPase;
+use crate::mal::{Mal, mal};
 use crate::texto::Texto;
 use crate::tipos;
 
@@ -256,7 +257,7 @@ impl Mesa<'_> {
     }
 }
 
-fn no_tiene_campo(sitio: &Sitio, campo: &str) -> String {
+fn no_tiene_campo(sitio: &Sitio, campo: &str) -> Mal {
     mal!(
         "`{}`: un `{}` no tiene el campo `{campo}`",
         sitio.escrito,

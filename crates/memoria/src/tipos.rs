@@ -234,13 +234,20 @@ fn aguja(tipo: &str, numero: i64) -> Option<i32> {
 /// El menor y el mayor número que caben en un entero.
 pub(crate) fn tope(tipo: &str) -> Option<(String, String)> {
     let (bytes, signo) = entero(tipo)?;
-    let bits = bytes * 8;
-    Some(if signo {
-        let mitad = 1u128 << (bits - 1);
-        (format!("-{mitad}"), (mitad - 1).to_string())
-    } else {
-        ("0".into(), (u128::MAX >> (128 - bits)).to_string())
-    })
+    let (menor, mayor) = match (bytes, signo) {
+        // Escritos: para pasar uno de 128 bits a texto, el WASM tendría que llevar otra función entera.
+        (16, true) => (
+            "-170141183460469231731687303715884105728".into(),
+            "170141183460469231731687303715884105727".into(),
+        ),
+        (16, false) => ("0".into(), "340282366920938463463374607431768211455".into()),
+        (_, true) => {
+            let mitad = 1u64 << (bytes * 8 - 1);
+            (format!("-{mitad}"), (mitad - 1).to_string())
+        }
+        (_, false) => ("0".into(), (u64::MAX >> (64 - bytes * 8)).to_string()),
+    };
+    Some((menor, mayor))
 }
 
 /// ¿Cabe ese número en el tipo? En los que no son enteros, no hay nada que decir.

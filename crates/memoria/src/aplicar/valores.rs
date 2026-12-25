@@ -7,6 +7,7 @@ use crate::escena::{
     EstadoTaquilla, FormaTaquilla, Id, Pase, Percha, Rotulo, Taquilla,
 };
 use crate::guion::{Prestamo, TipoPase, Valor};
+use crate::mal::{Mal, mal};
 use crate::texto::Texto;
 use crate::tipos;
 
@@ -770,7 +771,7 @@ impl Mesa<'_> {
     }
 }
 
-fn sin_tramo(de: &str, desde: usize, hasta: usize) -> String {
+fn sin_tramo(de: &str, desde: usize, hasta: usize) -> Mal {
     mal!(
         "`{de}` no se puede cortar de {desde} a {hasta}: se sale o parte una letra por la mitad. Si ahí el programa entra en pánico, usa `panico`"
     )

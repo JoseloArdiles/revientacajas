@@ -10,6 +10,7 @@ use serde::{Deserialize, Serialize};
 use crate::aplicar::{Contexto, Fallo, aplicar, suponer};
 use crate::escena::{Clase, ErrorPrestamo, Escena, Id, Modo, Tablero};
 use crate::guion::{Guion, Op, Paso, ResultadoDeclarado, TipoPase};
+use crate::mal::{Mal, mal};
 use crate::vidas::{self, Vidas};
 
 /// Un guion ya resuelto: cada paso con su escena.
@@ -59,12 +60,31 @@ pub struct Cinta {
 
 /// Un guion que el motor no puede resolver: está mal escrito.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg(not(target_arch = "wasm32"))]
 pub struct ErrorGuion {
     /// Paso (desde 1) donde está el problema, si es de un paso.
     pub paso: Option<usize>,
     pub mensaje: String,
 }
 
+/// En la web no puede haber ninguno: ver [`crate::mal`].
+#[cfg(target_arch = "wasm32")]
+pub type ErrorGuion = Mal;
+
+/// En qué paso está y qué le pasa.
+fn error_de_guion(paso: Option<usize>, mensaje: Mal) -> ErrorGuion {
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        ErrorGuion { paso, mensaje }
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        let _ = paso;
+        mensaje
+    }
+}
+
+#[cfg(not(target_arch = "wasm32"))]
 impl std::fmt::Display for ErrorGuion {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self.paso {
@@ -74,6 +94,7 @@ impl std::fmt::Display for ErrorGuion {
     }
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 impl std::error::Error for ErrorGuion {}
 
 /// Resuelve el guion: aplica todos sus pasos y devuelve la escena de cada uno.
@@ -96,10 +117,10 @@ pub fn resolver(guion: &Guion) -> Result<Resuelto, ErrorGuion> {
             escena.con_talleres = clase == Clase::Taller;
         }
         None => {
-            return Err(ErrorGuion {
-                paso: None,
-                mensaje: format!("no existe la escena «{}»", guion.escena),
-            });
+            return Err(error_de_guion(
+                None,
+                mal!("no existe la escena «{}»", guion.escena),
+            ));
         }
     }
     let mut primera = Pasada::nueva(escena.clone(), None);
@@ -150,10 +171,8 @@ impl<'a> Pasada<'a> {
 
     /// Da el paso `k` (desde 0).
     fn dar(&mut self, k: usize, paso: &Paso) -> Result<PasoResuelto, ErrorGuion> {
-        let mal_escrito = |mensaje: String| ErrorGuion {
-            paso: Some(k + 1),
-            mensaje: format!("línea {}: {mensaje}", paso.linea),
-        };
+        let mal_escrito =
+            |mensaje: Mal| error_de_guion(Some(k + 1), mal!("línea {}: {mensaje}", paso.linea));
         self.escena.cambios.clear();
         self.escena.conflicto = None;
         self.escena.aviso = None;

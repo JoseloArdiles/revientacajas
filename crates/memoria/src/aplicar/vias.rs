@@ -12,6 +12,7 @@ use crate::escena::{
     Circuito, ClaseTablero, ClaseTarjeta, Contenido, EstadoTarjeta, Id, Modo, Tarjeta,
 };
 use crate::guion::{Op, Valor};
+use crate::mal::mal;
 use crate::texto::Texto;
 
 /// Con más paradas, el dibujo no se lee.

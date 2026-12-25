@@ -23,6 +23,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::escena::{ErrorPrestamo, Escena};
 use crate::guion::{Guion, Op, Paso, ResultadoDeclarado};
+use crate::mal::{Mal, mal};
 use crate::resolver::{Resuelto, resolver};
 use furgon::Carga;
 use guardia::{DuenoDeTurno, PaseDeGuardia};
@@ -207,7 +208,7 @@ impl Minijuego {
     }
 
     /// Lo que se pinta al abrirlo.
-    pub fn ficha(&self) -> Result<FichaMinijuego, String> {
+    pub fn ficha(&self) -> Result<FichaMinijuego, Mal> {
         let inicio = self.inicio();
         Ok(FichaMinijuego {
             id: self.id.clone(),
@@ -246,10 +247,10 @@ impl Minijuego {
     }
 
     /// Cómo queda todo con esa jugada. Un error es una jugada imposible, que la web no deja hacer.
-    pub fn ver(&self, jugada: &[Option<u8>]) -> Result<VistaMinijuego, String> {
+    pub fn ver(&self, jugada: &[Option<u8>]) -> Result<VistaMinijuego, Mal> {
         let piezas = self.piezas(jugada);
         if piezas.len() != jugada.len() {
-            return Err(format!(
+            return Err(mal!(
                 "{}: hay {} piezas y la jugada coloca {}",
                 self.id,
                 piezas.len(),
@@ -262,7 +263,7 @@ impl Minijuego {
                 Some(sitio) => pieza.sitios.contains(&sitio) || inicial == Some(sitio),
             };
             if !cabe {
-                return Err(format!("{}: ahí no cabe {}", self.id, pieza.nombre));
+                return Err(mal!("{}: ahí no cabe {}", self.id, pieza.nombre));
             }
         }
         let mut programa = match &self.juego {
@@ -286,7 +287,7 @@ impl Minijuego {
             } => guardia::programa(*horas, duenos, pases, jugada),
         };
         let guion = programa.guion();
-        let resuelto = resolver(&guion).map_err(|e| format!("{}: {e}", self.id))?;
+        let resuelto = resolver(&guion).map_err(|e| mal!("{}: {e}", self.id))?;
         let mut vista = VistaMinijuego {
             piezas,
             codigo: guion.codigo,
@@ -507,7 +508,7 @@ pub fn validar_minijuego(minijuego: &Minijuego) -> Vec<String> {
     match minijuego.ver(&minijuego.inicio()) {
         Ok(vista) if vista.resuelto => problemas.push("empieza ya resuelto".into()),
         Ok(_) => {}
-        Err(e) => return vec![e],
+        Err(e) => return vec![e.to_string()],
     }
     let Some(jugadas) = todas_las_jugadas(minijuego) else {
         return vec![format!(
@@ -518,7 +519,7 @@ pub fn validar_minijuego(minijuego: &Minijuego) -> Vec<String> {
     for jugada in jugadas {
         match minijuego.ver(&jugada) {
             Ok(vista) => con_solucion |= vista.resuelto,
-            Err(e) => return vec![e],
+            Err(e) => return vec![e.to_string()],
         }
     }
     if !con_solucion {

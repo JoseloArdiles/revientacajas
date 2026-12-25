@@ -87,7 +87,7 @@ impl MotorLaminas {
     /// Lo que se pinta al abrir un minijuego: el tablero, las piezas y la jugada inicial.
     pub fn minijuego(&self, id: &str) -> Result<Ts<FichaMinijuego>, JsError> {
         let ficha = self.buscar(id)?.ficha();
-        a_ts(ficha.map_err(|e| JsError::new(&e))?)
+        a_ts(ficha.map_err(|e| JsError::new(&e.to_string()))?)
     }
 
     /// Cómo queda el minijuego con esa jugada: dónde está cada pieza, en el orden de `piezas`, y `null`
@@ -98,7 +98,7 @@ impl MotorLaminas {
             .map_err(|_| JsError::new("la jugada no se puede pasar a JSON"))?;
         let jugada: memoria::Jugada = json::leer(&texto)?;
         let vista = self.buscar(id)?.ver(&jugada);
-        a_ts(vista.map_err(|e| JsError::new(&e))?)
+        a_ts(vista.map_err(|e| JsError::new(&e.to_string()))?)
     }
 }
 

@@ -10,6 +10,7 @@ use crate::escena::{
     Aguja, ClaseTablero, ClaseTarjeta, Despacho, EstadoTarjeta, Id, Tablero, Taller, Tarjeta,
 };
 use crate::guion::{ClaseDespacho, Etapa, Exigencia, FormaRampas, Op};
+use crate::mal::mal;
 use crate::patrones::{Patron, Selectores, encaja, etiquetas, faltan, sobra};
 use crate::texto::Texto;
 use crate::tipos;
@@ -261,10 +262,7 @@ impl Mesa<'_> {
     ) -> Hecho {
         self.tablero(ClaseTablero::Rampas, "rampas")?;
         self.apartado(selector);
-        let patrones: Vec<Patron> = puertas
-            .iter()
-            .map(|p| Patron::leer(p))
-            .collect::<Result<_, _>>()?;
+        let patrones: Vec<Patron> = puertas.iter().map(|p| patron(p)).collect::<Hecho<_>>()?;
         self.colocar_rampas(puertas, forma);
         self.e.definiciones.sobre = sobre.into();
         let selectores: Selectores = &self.e.definiciones.selectores;
@@ -314,7 +312,8 @@ impl Mesa<'_> {
     /// `Option` y `Result` no los declara nadie: vienen con Rust. En la mesa, su apartado o su telegrama aparece con el
     /// primero que haya.
     pub(super) fn apartado(&mut self, selector: &str) {
-        if self.tablero(ClaseTablero::Rampas, "rampas").is_err() {
+        let mesa = self.e.tablero.as_ref();
+        if mesa.is_none_or(|t| t.clase != ClaseTablero::Rampas) {
             return;
         }
         let selector = crate::tipos::mirado(selector);
@@ -397,11 +396,11 @@ impl Mesa<'_> {
         self.nadie_baja();
         let puertas = self.e.definiciones.puertas.clone();
         let forma = self.e.definiciones.forma;
-        let ficha = Patron::leer(valor)?;
+        let ficha = patron(valor)?;
         let mut elegida = None;
         let mut portero = None;
         for (n, (escrita, id)) in puertas.iter().enumerate() {
-            let patron = Patron::leer(escrita)?;
+            let patron = patron(escrita)?;
             if !encaja(&patron, &ficha) {
                 self.en_la_rampa(id, EstadoTarjeta::Mal, "no encaja");
                 continue;
@@ -1115,4 +1114,9 @@ fn dentro_de(padre: &str, nombre: &str) -> String {
     } else {
         format!("{padre}::{nombre}")
     }
+}
+
+/// Un patrón de los que escribe el guion.
+fn patron(escrito: &str) -> Hecho<Patron> {
+    Patron::leer(escrito).ok_or_else(|| mal!("hay un patrón vacío"))
 }

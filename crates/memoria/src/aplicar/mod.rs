@@ -17,19 +17,6 @@
 //! Un pase vive desde que se crea hasta su **último uso**, no hasta la `}`. Por eso el guion se
 //! recorre dos veces: ver [`crate::vidas`].
 
-/// Lo que se le dice a quien escribe un guion que no se puede seguir, con `format!`. Lo lee en `cargo
-/// xtask contenido`. A la web solo llegan guiones ya comprobados: ahí estos textos no hacen falta, y sin
-/// ellos el WASM pesa 2 KB menos.
-macro_rules! mal {
-    ($($texto:tt)*) => {
-        if cfg!(target_arch = "wasm32") {
-            String::new()
-        } else {
-            format!($($texto)*)
-        }
-    };
-}
-
 mod comprobar;
 mod sitio;
 mod tablero;
@@ -44,6 +31,7 @@ use crate::escena::{
     FormaTaquilla, Hueco, Id, Linterna, Modo, Percha, Taquilla,
 };
 use crate::guion::{Argumento, Op, Operador, Prestamo, TipoPase, Valor};
+use crate::mal::{Mal, mal};
 use crate::texto::Texto;
 use crate::tipos;
 use crate::vidas::Uso;
@@ -91,11 +79,11 @@ pub enum Fallo {
     },
     /// El guion está mal escrito: una variable que no existe, `mover` un tipo `Copy`...
     /// No es un error del programa sino del autor: lo para la CI.
-    Guion(String),
+    Guion(Mal),
 }
 
 /// Lo que devuelve cada operación. El error es del **guion**, y se cuenta con una frase.
-type Hecho<T = ()> = Result<T, String>;
+type Hecho<T = ()> = Result<T, Mal>;
 
 /// Aplica `op` a una copia de `escena` y devuelve la escena nueva.
 ///
@@ -121,7 +109,7 @@ pub fn aplicar(escena: &Escena, op: &Op, ctx: &Contexto) -> Result<Escena, Box<F
 }
 
 /// La taquilla de una hipótesis: no llega a existir, así que se calcula en una copia.
-pub fn suponer(escena: &Escena, valor: &Valor) -> Result<FormaTaquilla, String> {
+pub fn suponer(escena: &Escena, valor: &Valor) -> Result<FormaTaquilla, Mal> {
     let ctx = Contexto {
         paso: 0,
         linea: 0,
@@ -1243,8 +1231,7 @@ impl Mesa<'_> {
             return Ok(());
         };
         let forma = suponer(&self.e, nuevo).map_err(|_| {
-            "`modificar` necesita un `texto`, una `lista` o un estante de valores sueltos"
-                .to_string()
+            mal!("`modificar` necesita un `texto`, una `lista` o un estante de valores sueltos")
         })?;
         let Some(t) = self.e.taquilla_mut(&taquilla) else {
             return Ok(());

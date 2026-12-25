@@ -37,12 +37,16 @@
 //! # }
 //! ```
 
+// En la web, lo que viene detrás de un error imposible no se ejecuta nunca, y `rustc` avisa: ver `mal.rs`.
+#![cfg_attr(target_arch = "wasm32", allow(unreachable_code))]
+
 pub mod aplicar;
 pub mod codigo;
 pub mod disponer;
 pub mod escena;
 pub mod guion;
 pub mod lamina;
+mod mal;
 pub mod minijuegos;
 pub mod patrones;
 pub mod resolver;

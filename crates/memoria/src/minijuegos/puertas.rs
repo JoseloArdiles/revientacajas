@@ -123,11 +123,11 @@ pub(super) fn juzgar(
     }
     let puestas = puestas(puertas, jugada);
     for ficha in fichas {
-        let Ok(valor) = Patron::leer(&ficha.valor) else {
+        let Some(valor) = Patron::leer(&ficha.valor) else {
             continue;
         };
         let cae = puestas.iter().find(|(_, puerta)| {
-            Patron::leer(&puerta.patron).is_ok_and(|p| !p.condicion && encaja(&p, &valor))
+            Patron::leer(&puerta.patron).is_some_and(|p| !p.condicion && encaja(&p, &valor))
         });
         if let Some((n, puerta)) = cae
             && puerta.da != ficha.da
@@ -143,7 +143,7 @@ pub(super) fn juzgar(
     let selectores = [(selector.to_string(), variantes.to_vec())];
     let mut antes = Vec::new();
     for (n, puerta) in puestas {
-        let Ok(patron) = Patron::leer(&puerta.patron) else {
+        let Some(patron) = Patron::leer(&puerta.patron) else {
             continue;
         };
         if sobra(&antes, &patron, selector, &selectores) {

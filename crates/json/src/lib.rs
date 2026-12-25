@@ -57,14 +57,43 @@ pub fn leer<T: Leer>(texto: &str) -> Result<T, Error> {
     T::leer(&analizar(texto)?)
 }
 
+/// Con `confiada`, en la web no hay errores: este tipo no tiene ningún valor posible, así que el compilador quita todo el
+/// código que solo sirve para devolverlos. Es para un WASM que solo lee lo que ya validó `cargo xtask contenido`. Si
+/// llegara algo estropeado, el programa se para.
+#[cfg(all(target_arch = "wasm32", feature = "confiada"))]
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Error {}
+
+#[cfg(all(target_arch = "wasm32", feature = "confiada"))]
+impl Error {
+    #[cold]
+    #[inline(always)]
+    pub fn nuevo(_: fmt::Arguments<'_>) -> Error {
+        panic!("el JSON está mal escrito")
+    }
+
+    fn en(self, _: &str) -> Error {
+        match self {}
+    }
+}
+
+#[cfg(all(target_arch = "wasm32", feature = "confiada"))]
+impl fmt::Display for Error {
+    fn fmt(&self, _: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match *self {}
+    }
+}
+
 /// Por qué no se ha podido leer un JSON. En español: le puede llegar a quien juega.
 ///
 /// El texto va en una caja para que un `Error` ocupe lo que una dirección. Viaja dentro del `Result` de
 /// cada campo que se lee, y así ese código pesa menos.
+#[cfg(not(all(target_arch = "wasm32", feature = "confiada")))]
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[allow(clippy::box_collection)]
 pub struct Error(Box<String>);
 
+#[cfg(not(all(target_arch = "wasm32", feature = "confiada")))]
 impl Error {
     #[cold]
     #[inline(never)]
@@ -84,6 +113,7 @@ impl Error {
     }
 }
 
+#[cfg(not(all(target_arch = "wasm32", feature = "confiada")))]
 impl fmt::Display for Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(&self.0)

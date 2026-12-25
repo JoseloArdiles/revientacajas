@@ -11,7 +11,8 @@ publish = false
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-json = { path = "../json" }
+# `confiada`: el JSON de los distritos ya lo ha validado `cargo xtask contenido`.
+json = { path = "../json", features = ["confiada"] }
 # Sin el lector de TOML: aquí los guiones llegan en JSON, con su distrito.
 memoria = { path = "../memoria", default-features = false, features = ["ts"] }
 # Los mismos que en `nucleo-web`, con las mismas versiones (plan 6.3.1).

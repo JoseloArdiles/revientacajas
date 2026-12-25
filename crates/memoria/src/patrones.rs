@@ -66,24 +66,24 @@ fn cortar(texto: &str, separador: char) -> Vec<&str> {
 }
 
 impl Patron {
-    /// Lee una puerta tal como se escribe: `Ficha::Roja(n) if n > 3`.
-    pub fn leer(texto: &str) -> Result<Patron, String> {
+    /// Lee una puerta tal como se escribe: `Ficha::Roja(n) if n > 3`. `None`: no hay nada escrito.
+    pub fn leer(texto: &str) -> Option<Patron> {
         let (patron, condicion) = match texto.partido(" if ") {
             Some((patron, _)) => (patron, true),
             None => (texto, false),
         };
-        Ok(Patron {
+        Some(Patron {
             forma: leer_forma(patron.trim())?,
             condicion,
         })
     }
 }
 
-fn leer_forma(texto: &str) -> Result<Forma, String> {
+fn leer_forma(texto: &str) -> Option<Forma> {
     let alternativas = cortar(texto, '|');
     if alternativas.len() > 1 {
-        let formas: Result<_, _> = alternativas.into_iter().map(leer_forma).collect();
-        return Ok(Forma::Una(formas?));
+        let formas: Option<_> = alternativas.into_iter().map(leer_forma).collect();
+        return Some(Forma::Una(formas?));
     }
     // `&patron`, `ref patron` y `nombre @ patron` miran lo mismo que `patron`.
     let texto = texto.trim_start_matches('&').trim();
@@ -93,10 +93,7 @@ fn leer_forma(texto: &str) -> Result<Forma, String> {
         Some((nombre, patron)) if !nombre.contains(['(', '{']) => patron.trim(),
         _ => texto,
     };
-    let primera = texto.chars().next();
-    let Some(primera) = primera else {
-        return Err("un patrón vacío".into());
-    };
+    let primera = texto.chars().next()?;
     if let Some(dentro) = texto.strip_prefix('(').and_then(|t| t.strip_suffix(')')) {
         return variante("", dentro);
     }
@@ -104,7 +101,7 @@ fn leer_forma(texto: &str) -> Result<Forma, String> {
     let fin = texto.find(['(', '{']).unwrap_or(texto.len());
     let (ruta, datos) = (texto.hasta(fin), texto.desde(fin));
     if !es_nombre || ruta.donde("..").is_some() {
-        return Ok(Forma::Suelto(texto.into()));
+        return Some(Forma::Suelto(texto.into()));
     }
     let nombre = ruta.trim().ultimo_nombre();
     if let Some(dentro) = datos.strip_prefix('(').and_then(|t| t.strip_suffix(')')) {
@@ -116,19 +113,19 @@ fn leer_forma(texto: &str) -> Result<Forma, String> {
             if let Some((_, patron)) = campo.split_once(':')
                 && leer_forma(patron.trim())? != Forma::Cualquiera
             {
-                return Ok(Forma::Suelto(texto.into()));
+                return Some(Forma::Suelto(texto.into()));
             }
         }
         return variante(nombre, "..");
     }
     let solo_nombre = ruta.donde("::").is_none() && (es_minuscula(primera) || primera == '_');
     if solo_nombre && !matches!(nombre, "true" | "false") {
-        return Ok(Forma::Cualquiera);
+        return Some(Forma::Cualquiera);
     }
     variante(nombre, "")
 }
 
-fn variante(nombre: &str, dentro: &str) -> Result<Forma, String> {
+fn variante(nombre: &str, dentro: &str) -> Option<Forma> {
     let mut datos = Vec::new();
     let mut resto = false;
     for dato in cortar(dentro, ',') {
@@ -138,7 +135,7 @@ fn variante(nombre: &str, dentro: &str) -> Result<Forma, String> {
             _ => datos.push(leer_forma(dato)?),
         }
     }
-    Ok(Forma::Variante {
+    Some(Forma::Variante {
         nombre: nombre.into(),
         datos,
         resto,
@@ -204,7 +201,8 @@ fn campos_encajan(puerta: &str, ficha: &str) -> bool {
     nombre == suyo
         && pide.iter().all(|(campo, patron)| {
             let valor = lleva.iter().find(|(c, _)| c == campo).map(|(_, v)| *v);
-            let (Ok(patron), Some(Ok(valor))) = (leer_forma(patron), valor.map(leer_forma)) else {
+            let (Some(patron), Some(valor)) = (leer_forma(patron), valor.and_then(leer_forma))
+            else {
                 return false;
             };
             encaja_forma(&patron, &valor)
@@ -225,7 +223,7 @@ fn etiquetar(patron: &str, valor: &str, salen: &mut Vec<(String, String)>) {
     let alternativas = cortar(patron, '|');
     if alternativas.len() > 1 {
         let encaja_con = |p: &&str| match (leer_forma(p), leer_forma(valor)) {
-            (Ok(p), Ok(v)) => encaja_forma(&p, &v),
+            (Some(p), Some(v)) => encaja_forma(&p, &v),
             _ => false,
         };
         if let Some(una) = alternativas.into_iter().find(encaja_con) {
@@ -317,7 +315,7 @@ pub fn sobra(antes: &[Patron], puerta: &Patron, selector: &str, selectores: Sele
     let libres = faltan(antes, selector, selectores);
     !libres
         .iter()
-        .filter_map(|libre| Patron::leer(libre).ok())
+        .filter_map(|libre| Patron::leer(libre))
         .any(|libre| se_cruzan(&libre.forma, &puerta.forma))
 }
 
