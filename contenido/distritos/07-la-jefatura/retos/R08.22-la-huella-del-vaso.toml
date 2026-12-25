@@ -1,0 +1,61 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.22"
+tipo = "predecir_salida"
+titulo = "La huella del vaso"
+nivel = "N1"
+conceptos = ["C08.4", "C02.7"]
+estado = "borrador"
+enunciado = "Alguien ha dejado una huella en un vaso. Su ficha guarda dos números, sin rótulos. ¿Qué imprime este programa?"
+codigo = '''
+struct Huella(u32, u32);
+
+fn main() {
+    let huella = Huella(9, 4);
+    println!("Vaso {}", huella.1);
+    println!("Dedo {}", huella.0);
+}
+'''
+libro = "5.1"
+explicacion = """
+Los campos sin nombre se piden por su posición, como en una [[tupla]]: `huella.0` es el 9 y `huella.1`, el 4. Pero la línea 1 no
+dice cuál es el dedo y cuál el vaso, y se pueden confundir. Por eso, con dos datos parecidos suele convenir un
+[[struct]] con rótulos.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Estos campos no tienen nombre. ¿Qué dice el número que va detrás del punto?" },
+    { herramienta = "rayos_x", texto = "Numera los dos datos de la ficha, empezando por el 0. Después, mira cuál pide cada `println!`.", lineas = [4, 5, 6] },
+    { herramienta = "chuleta", texto = "Con `struct Hora(u32, u32);` y `let cita = Hora(10, 45);`, los minutos son `cita.1`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Vaso 4
+Dedo 9
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+Vaso 9
+Dedo 4
+'''
+malentendido = "la-tupla-empieza-en-uno"
+feedback = "Saldría así si el primero fuera el `.1`. Pero se cuenta desde el 0, y el 9 es `huella.0`."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Vaso 1
+Dedo 0
+'''
+malentendido = "la-posicion-es-el-valor"
+feedback = "El 1 y el 0 dicen qué campo se pide, no lo que lleva dentro. Los datos están en la línea 4."
+
+[porque]
+razones = [
+    { texto = "Detrás del punto va lo que se quiere imprimir", malentendido = "la-posicion-es-el-valor" },
+    { texto = "Se cuenta desde el 1: el `.1` es el primero", malentendido = "la-tupla-empieza-en-uno" },
+    { texto = "Se cuenta desde el 0: el `.1` es el segundo", correcta = true },
+]

@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.36"
+tipo = "opcion_multiple"
+titulo = "El montacargas no baja"
+nivel = "N3"
+conceptos = ["C08.6", "C06.2"]
+estado = "borrador"
+enunciado = "El montacargas está en la planta 3, y el depósito, en la 0. `bajar` baja una planta, y `bajar_dos`, las dos que quedan. Pero el programa no compila. ¿Qué cambio lo arregla?"
+codigo = '''
+struct Montacargas {
+    planta: u32,
+}
+
+impl Montacargas {
+    fn bajar(&mut self) {
+        self.planta -= 1;
+    }
+
+    fn bajar_dos(&self) {
+        self.bajar();
+        self.bajar();
+    }
+}
+
+fn main() {
+    let mut carro = Montacargas { planta: 3 };
+    carro.bajar();
+    carro.bajar_dos();
+    println!("Planta {}", carro.planta);
+}
+'''
+libro = "5.3"
+explicacion = """
+`bajar_dos` no escribe en ningún campo, y parece que le basta con `&self`. Pero llama a `bajar`, que pide un pase de obra. `main` sí puede
+dárselo, porque es dueño y tiene `mut`. `bajar_dos` solo tiene uno de visita: artículo E0596, en las líneas 11 y 12. Lo que necesita un
+[[metodo|método]] lo necesita también quien lo llama.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Para llamar a `bajar` hay que darle un pase de obra. ¿Quién lo tiene, de los dos que lo llaman?" },
+    { herramienta = "rayos_x", texto = "La línea 18 está bien y la 11, no. Las dos llaman a `bajar`: mira qué permiso hay en cada sitio.", lineas = [6, 10, 11, 18] },
+    { herramienta = "chuleta", texto = "Con funciones: si `fn b(n: &mut u32)` cambia `n`, `fn a(n: &u32)` no puede llamar a `b(n)`. Con `fn a(n: &mut u32)`, sí." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0596", linea = 11 }, { codigo = "E0596", linea = 12 }]
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "`bajar_dos`: que pida `&mut self`, como `bajar`"
+correcta = true
+al_acertar = "Eso es: baja llamando a `bajar`, y eso ya es corregir la ficha."
+
+[[opcion_multiple.opciones]]
+texto = "`bajar`: que pida `&self`, como `bajar_dos`"
+malentendido = "todo-metodo-puede-cambiar"
+feedback = "Así `bajar_dos` podría llamarlo. Pero `bajar` escribe en la línea 7, y con un pase de visita no puede: artículo E0594."
+
+[[opcion_multiple.opciones]]
+texto = "`bajar_dos`: que llame a `bajar()`, sin `self.`"
+malentendido = "un-metodo-va-solo"
+feedback = "Un método necesita su ficha también desde dentro. A secas, Rust busca una función suelta que se llame `bajar`: artículo E0425."
+
+[porque]
+razones = [
+    { texto = "Con `&self`, `bajar_dos` movería una copia del montacargas", malentendido = "prestar-copia" },
+    { texto = "Quien tiene un pase de visita no puede dar uno de obra", correcta = true },
+    { texto = "El `mut` de `main` ya vale dentro de todos los métodos", malentendido = "el-mut-del-dueno-se-contagia" },
+]

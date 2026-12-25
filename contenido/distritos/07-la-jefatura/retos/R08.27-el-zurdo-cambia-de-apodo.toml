@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.27"
+tipo = "opcion_multiple"
+titulo = "El Zurdo cambia de apodo"
+nivel = "N3"
+conceptos = ["C08.3", "C05.4"]
+estado = "borrador"
+enunciado = "La ficha nueva del Zurdo se rellena con ayuda de la vieja. Si después de la línea 16 se quiere leer algo más de `vieja`, ¿qué campos se pueden pedir todavía?"
+codigo = '''
+struct Ficha {
+    apodo: String,
+    barrio: String,
+    robos: u32,
+}
+
+fn main() {
+    let vieja = Ficha {
+        apodo: String::from("El Zurdo"),
+        barrio: String::from("Puerto"),
+        robos: 3,
+    };
+    let apodo = String::from("El Largo");
+    let nueva = Ficha { apodo, ..vieja };
+    println!("{}: {}", nueva.apodo, nueva.barrio);
+    println!("Robos: {}", nueva.robos);
+}
+'''
+libro = "5.1"
+explicacion = """
+Hay que mirar dos cosas: qué campos salen de `vieja` y de qué tipo son. El apodo no sale de ahí: la ficha nueva trae el suyo. Los otros
+dos, sí, pero los robos son un número y se fotocopian. Solo `barrio` entrega su llave, y pedírselo a `vieja` sería el artículo
+E0382.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué le falta por escribir a la ficha nueva? De eso, ¿qué tiene llave?" },
+    { herramienta = "rayos_x", texto = "En la línea 14 va escrito un campo. Busca en el formulario de qué tipo son los otros dos.", lineas = [2, 3, 4, 14] },
+    { herramienta = "chuleta", texto = "En `Sala { nombre, ..otra }`, si lo que falta es un `u32` y un `bool`, a `otra` no le pasa nada: se puede usar entera." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+El Largo: Puerto
+Robos: 3
+'''
+
+[opcion_multiple]
+varias = true
+
+[[opcion_multiple.opciones]]
+texto = "`vieja.apodo`"
+correcta = true
+al_acertar = "La ficha nueva trae el suyo: este no se ha tocado."
+
+[[opcion_multiple.opciones]]
+texto = "`vieja.barrio`"
+malentendido = "lo-demas-se-copia"
+feedback = "`..vieja` lo ha sacado de aquí, y un `String` no se fotocopia. Ahora la llave la tiene `nueva.barrio`."
+
+[[opcion_multiple.opciones]]
+texto = "`vieja.robos`"
+correcta = true
+al_acertar = "Es un número: en la nueva hay una fotocopia."
+
+[porque]
+razones = [
+    { texto = "`..vieja` se lleva la ficha entera", malentendido = "lo-demas-se-lleva-la-ficha-entera" },
+    { texto = "`..vieja` toma lo que falta, y solo se mueven los `String`", correcta = true },
+    { texto = "`..vieja` saca copias de los campos, y la otra ficha no cambia", malentendido = "lo-demas-se-copia" },
+]

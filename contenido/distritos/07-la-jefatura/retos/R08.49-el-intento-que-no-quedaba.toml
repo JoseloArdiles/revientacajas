@@ -1,0 +1,104 @@
+#:schema ../../../esquema/reto.schema.json
+# El caso límite del temario: sin preguntar antes, el tercer intento haría `0 - 1` en un `u32`. Con `self.agotada()` a secas saldría lo
+# mismo en este `main`, aunque una caja abierta seguiría gastando intentos: por eso no está entre las propuestas.
+id = "R08.49"
+tipo = "arreglar"
+titulo = "El intento que no quedaba"
+nivel = "N2"
+conceptos = ["C08.8", "C08.6"]
+estado = "borrador"
+enunciado = "El Palanca ha copiado la ficha con prisas. Salen `Hucha: false` y `Fuerte: true`, y llega la inspectora a la línea 20: `attempt to subtract with overflow`. ¿Qué tiene que preguntar la 17 para que salga lo mismo que en el plan?"
+codigo = '''
+struct Caja {
+    codigo: [u8; 3],
+    intentos: u32,
+    abierta: bool,
+}
+
+impl Caja {
+    fn nueva(codigo: [u8; 3], intentos: u32) -> Self {
+        Self {
+            codigo,
+            intentos,
+            abierta: false,
+        }
+    }
+
+    fn probar(&mut self, intento: [u8; 3]) -> bool {
+        if @@pregunta:self.abierta@@ {
+            return self.abierta;
+        }
+        self.intentos -= 1;
+        if intento == self.codigo {
+            self.abierta = true;
+        }
+        self.abierta
+    }
+
+    fn agotada(&self) -> bool {
+        self.intentos == 0
+    }
+
+    fn renovar(self, intentos: u32) -> Self {
+        Self { intentos, ..self }
+    }
+}
+
+fn main() {
+    let mut hucha = Caja::nueva([7, 1, 4], 1);
+    let mut fuerte = Caja::nueva([4, 0, 9], 2);
+    println!("Hucha: {}", hucha.probar([4, 0, 9]));
+    println!("Fuerte: {}", fuerte.probar([4, 0, 9]));
+    println!("Hucha: {}", hucha.probar([7, 1, 4]));
+    let hucha = hucha.renovar(3);
+    println!("Agotada: {}", hucha.agotada());
+}
+'''
+libro = "5.3"
+explicacion = """
+A la hucha le quedaban 0 intentos y la línea 20 le quitaba otro. En un `u32` no cabe el -1, y el programa entra en [[panico|pánico]]. Antes
+de gastar hay que preguntar, y de eso sabe `agotada`. Desde dentro se la llama igual que desde fuera, con una ficha delante del punto: en
+`main` es `hucha`, y aquí, [[self]]. Con `||`, basta con que pase una de las dos cosas para salir sin gastar nada.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos intentos le quedan a la hucha cuando se la prueba por segunda vez? ¿Y qué hace `probar` con ellos?" },
+    { herramienta = "rayos_x", texto = "Hay que salir de `probar` antes de llegar a la línea 20. En cada propuesta, piensa qué contesta para una hucha cerrada y sin intentos.", lineas = [17, 20, 41] },
+    { herramienta = "chuleta", texto = "Si una taza tiene `fn vacia(&self) -> bool`, otro de sus métodos la usa así: `if self.vacia() { return; }`." },
+]
+
+[verificacion]
+resultado = "panico"
+panico = { linea = 20, mensaje = "attempt to subtract with overflow" }
+salida = '''
+Hucha: false
+Fuerte: true
+'''
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Hucha: false
+Fuerte: true
+Hucha: false
+Agotada: false
+'''
+
+[[arreglar.propuestas]]
+zonas = { pregunta = "self.agotada() || self.abierta" }
+correcta = true
+feedback = "Si no queda ningún intento, o la caja ya está abierta, `probar` contesta y no toca la ficha. A la línea 20 solo se llega con algo que gastar."
+
+[[arreglar.propuestas]]
+zonas = { pregunta = "agotada() || self.abierta" }
+malentendido = "un-metodo-va-solo"
+feedback = "Es la pregunta buena, pero no dice a quién se le hace. Un método necesita su ficha también desde dentro: sin `self.` delante, artículo E0425."
+
+[[arreglar.propuestas]]
+zonas = { pregunta = "self.agotada() && self.abierta" }
+malentendido = "la-y-se-conforma-con-una"
+feedback = "Con `&&` tienen que pasar las dos cosas a la vez. La hucha está agotada, pero cerrada: sigue hasta la línea 20 y se detiene otra vez."
+
+[[arreglar.propuestas]]
+zonas = { pregunta = "intento != self.codigo" }
+malentendido = "basta-con-el-caso-de-hoy"
+feedback = "Ya no se detiene, pero ahora fallar sale gratis. La hucha conserva su intento y a la segunda se abre: saldría `Hucha: true`."

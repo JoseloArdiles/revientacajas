@@ -1,0 +1,55 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.36. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.36-el-montacargas-no-baja.toml
+---
+{
+  "reto": "R08.36",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `*self` as mutable, as it is behind a `&` reference",
+          "linea": 11,
+          "columna": 9,
+          "texto": "error[E0596]: cannot borrow `*self` as mutable, as it is behind a `&` reference\n  --> src/main.rs:11:9\n   |\n11 |         self.bajar();\n   |         ^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable\n   |\nhelp: consider changing this to be a mutable reference\n   |\n10 |     fn bajar_dos(&mut self) {\n   |                   +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`self` is a `&` reference, so it cannot be borrowed as mutable",
+              "linea": 11
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `*self` as mutable, as it is behind a `&` reference",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0596]: cannot borrow `*self` as mutable, as it is behind a `&` reference\n  --> src/main.rs:12:9\n   |\n12 |         self.bajar();\n   |         ^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable\n   |\nhelp: consider changing this to be a mutable reference\n   |\n10 |     fn bajar_dos(&mut self) {\n   |                   +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`self` is a `&` reference, so it cannot be borrowed as mutable",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

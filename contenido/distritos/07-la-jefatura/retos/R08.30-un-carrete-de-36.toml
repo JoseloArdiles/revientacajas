@@ -1,0 +1,71 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.30"
+tipo = "compila"
+titulo = "Un carrete de 36"
+nivel = "N2"
+conceptos = ["C08.6", "C08.2"]
+estado = "borrador"
+enunciado = "En la Jefatura cargan la cámara con un carrete de 36 fotos y hacen un retrato. ¿Compila este programa? Si no compila, ¿por qué?"
+codigo = '''
+struct Carrete {
+    fotos: u32,
+}
+
+impl Carrete {
+    fn disparar(&self) {
+        self.fotos -= 1;
+    }
+}
+
+fn main() {
+    let mut carrete = Carrete { fotos: 0 };
+    carrete.fotos = 36;
+    carrete.disparar();
+    println!("Quedan {} fotos", carrete.fotos);
+}
+'''
+libro = "5.3"
+explicacion = """
+Las líneas 7 y 13 escriben en el mismo [[campo]], y solo una puede. `main` es dueño de la ficha y la tiene abierta con `mut`. `disparar`
+la recibe con un pase, y lo que puede hacer lo dice su firma: `&self` es mirar. Artículo E0594. Con `&mut self` quedarían 35.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién quiere cambiar la ficha, y qué permiso tiene cada uno?" },
+    { herramienta = "rayos_x", texto = "En dos líneas se cambia `fotos`. Una está en `main` y la otra, dentro de un método: mira su firma.", lineas = [6, 7, 13] },
+    { herramienta = "chuleta", texto = "`fn encender(&mut self)` puede hacer `self.luz = true;`. `fn encendido(&self) -> bool` solo puede leer `self.luz`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0594", linea = 7 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "A `disparar()` le falta, entre los paréntesis, el carrete"
+malentendido = "self-se-pasa-a-mano"
+feedback = "Ya está dicho: es el que va delante del punto."
+
+[[compila.motivos]]
+texto = "En el `struct`, `fotos` tendría que llevar `mut`"
+malentendido = "mut-en-un-solo-campo"
+feedback = "Un campo no lleva `mut`. El de `carrete` ya abre la ficha entera, y por eso la línea 13 puede escribir."
+
+[[compila.motivos]]
+texto = "`disparar` pide `&self`, y así solo puede mirar"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+Quedan 35 fotos
+'''
+malentendido = "el-mut-del-dueno-se-contagia"
+feedback = "La cuenta es esa, y `carrete` lleva `mut`. Pero ese permiso es de `main`: `disparar` solo tiene el que ha pedido en su firma."
+
+[[compila.salidas]]
+salida = '''
+Quedan 36 fotos
+'''
+malentendido = "prestar-copia"
+feedback = "Sería así si `disparar` gastara una copia. Un `&` lleva hasta la ficha de verdad, y por eso no deja escribir en ella."

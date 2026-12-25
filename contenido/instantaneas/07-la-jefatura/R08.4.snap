@@ -1,6 +1,5 @@
 ---
 source: xtask/src/contenido/instantaneas.rs
-assertion_line: 118
 description: "Lo que dijo rustc de R08.4. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
 input_file: contenido/distritos/07-la-jefatura/retos/R08.4-lupa-boligrafo-o-me-lo-llevo.toml
 ---

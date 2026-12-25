@@ -1,0 +1,94 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.29. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.29-cincuenta-kilos-de-carbon.toml
+---
+{
+  "reto": "R08.29",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0061",
+          "mensaje": "this function takes 2 arguments but 1 argument was supplied",
+          "linea": 12,
+          "columna": 18,
+          "texto": "error[E0061]: this function takes 2 arguments but 1 argument was supplied\n  --> src/main.rs:12:18\n   |\n12 |     let carbon = Saco::nuevo(50);\n   |                  ^^^^^^^^^^^ -- argument #1 of type `&Saco` is missing\n   |\nnote: method defined here\n  --> src/main.rs:6:8\n   |\n 6 |     fn nuevo(&self, kilos: u32) -> Self {\n   |        ^^^^^ -----\nhelp: provide the argument\n   |\n12 |     let carbon = Saco::nuevo(/* &Saco */, 50);\n   |                              ++++++++++++",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "argument #1 of type `&Saco` is missing",
+              "linea": 12
+            },
+            {
+              "clase": "Nota",
+              "original": "method defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "provide the argument"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta alta=Saco::nuevo(&carbon, 50), pide=&self, kilos: u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `carbon` in this scope",
+          "linea": 12,
+          "columna": 31,
+          "texto": "error[E0425]: cannot find value `carbon` in this scope\n  --> src/main.rs:12:31\n   |\n12 |     let carbon = Saco::nuevo(&carbon, 50);\n   |                               ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta alta=Saco::nuevo(50), pide=kilos: u32",
+      "compila": true,
+      "salida": "Carbón: 50 kilos\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta alta=Saco.nuevo(50), pide=kilos: u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0423",
+          "mensaje": "cannot find value `Saco` in this scope",
+          "linea": 12,
+          "columna": 18,
+          "texto": "error[E0423]: cannot find value `Saco` in this scope\n  --> src/main.rs:12:18\n   |\n12 |     let carbon = Saco.nuevo(50);\n   |                  ^^^^\n   |\n   = note: a struct named `Saco` exists in another namespace\nhelp: use the path separator to refer to an item\n   |\n12 -     let carbon = Saco.nuevo(50);\n12 +     let carbon = Saco::nuevo(50);\n   |",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "a struct named `Saco` exists in another namespace"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use the path separator to refer to an item"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

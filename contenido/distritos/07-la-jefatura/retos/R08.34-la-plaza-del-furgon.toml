@@ -1,0 +1,79 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.34"
+tipo = "compila"
+titulo = "La plaza del furgón"
+nivel = "N3"
+conceptos = ["C08.6", "C05.6"]
+estado = "borrador"
+enunciado = "El furgón del Palanca lleva 3 días en el depósito, a 40 monedas cada uno. El Palanca paga y se lo lleva. ¿Compila este programa? Si no compila, ¿por qué?"
+codigo = '''
+struct Furgon {
+    plaza: u32,
+    dias: u32,
+}
+
+impl Furgon {
+    fn retirar(self) -> u32 {
+        self.dias * 40
+    }
+}
+
+fn main() {
+    let furgon = Furgon { plaza: 9, dias: 3 };
+    let plaza = furgon.plaza;
+    let pago = furgon.retirar();
+    println!("Pagado: {pago}");
+    println!("Queda libre la plaza {plaza}");
+}
+'''
+libro = "5.3"
+explicacion = """
+`retirar` pide `self`: se queda la ficha, y desde la línea 16 ya no se puede usar `furgon`. Pero nadie lo usa. El 9 se leyó antes, y un
+número se fotocopia: `plaza` tiene el suyo. Con `furgon.plaza` en la línea 17 sí saldría el artículo E0382. Cuando un método se lleva la
+ficha, lo que haga falta después se lee antes.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué se lleva `retirar`? ¿Se usa eso después de la línea 15?" },
+    { herramienta = "rayos_x", texto = "Mira de qué tipo es `plaza` y en qué momento se lee.", lineas = [2, 14, 15, 17] },
+    { herramienta = "chuleta", texto = "Tras `let hojas = libro.hojas;` y `quemar(libro);`, `println!(\"{hojas}\")` compila si `hojas` es un `u32`. `println!(\"{}\", libro.hojas)`, no." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Pagado: 120
+Queda libre la plaza 9
+'''
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "`plaza` se fue con el furgón, y ya no se puede leer"
+malentendido = "asignar-ata-las-variables"
+feedback = "El furgón sí se fue. Pero `plaza` es otra variable, con su propio 9: no depende de la ficha de la que salió."
+
+[[compila.motivos]]
+texto = "Al sacar `plaza` de la ficha, `retirar` la recibe incompleta"
+malentendido = "leer-un-campo-lo-saca"
+feedback = "Pasaría con un `String`, que entrega su llave. Un número se fotocopia, y la ficha llega entera a la línea 15."
+
+[[compila.motivos]]
+texto = "`retirar` recibe un `Furgon`, y tendría que devolver otro"
+malentendido = "sale-lo-mismo-que-entra"
+feedback = "Se queda uno y entrega un número. Lo que entra y lo que sale tienen cada uno su sitio en la firma."
+
+[[compila.salidas]]
+salida = '''
+Pagado: 120
+Queda libre la plaza 0
+'''
+malentendido = "mover-vacia-el-original"
+feedback = "Compila, y el pago es ese. Pero nada se queda a cero por moverse: `plaza` tiene su 9 desde la línea 14."
+
+[[compila.salidas]]
+salida = '''
+Pagado: 120
+Queda libre la plaza 9
+'''
+correcta = true

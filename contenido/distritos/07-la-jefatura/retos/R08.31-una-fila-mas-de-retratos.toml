@@ -1,0 +1,67 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.31"
+tipo = "predecir_salida"
+titulo = "Una fila más de retratos"
+nivel = "N3"
+conceptos = ["C08.7", "C08.2"]
+estado = "borrador"
+enunciado = "En cada fila del panel van 6 retratos. Se da de alta un panel de 4 filas y después se le añade otra. ¿Qué imprime este programa?"
+codigo = '''
+struct Panel {
+    filas: u32,
+    retratos: u32,
+}
+
+impl Panel {
+    fn nuevo(filas: u32) -> Self {
+        Self {
+            filas,
+            retratos: filas * 6,
+        }
+    }
+}
+
+fn main() {
+    let mut panel = Panel::nuevo(4);
+    panel.filas += 1;
+    println!("Filas: {}", panel.filas);
+    println!("Retratos: {}", panel.retratos);
+}
+'''
+libro = "5.3"
+explicacion = """
+`nuevo` hace la cuenta una sola vez, al rellenar la ficha: 4 por 6. En el [[campo]] queda el 24, no la multiplicación. Corregir `filas`
+solo toca ese renglón, y la ficha acaba diciendo dos cosas que no cuadran. Para que no pase, `retratos` puede ser un método con `&self`
+que haga la cuenta cada vez.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuándo se hace la multiplicación, y cuántas veces? ¿Qué queda escrito en la ficha?" },
+    { herramienta = "rayos_x", texto = "Apunta los dos campos al salir de la ventanilla. Después, mira cuál se corrige.", lineas = [10, 16, 17] },
+    { herramienta = "chuleta", texto = "Con variables sueltas: tras `let mut a = 2;`, `let b = a * 10;` y `a = 3;`, `b` sigue siendo 20." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Filas: 5
+Retratos: 24
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Filas: 5
+Retratos: 30
+'''
+malentendido = "asignar-ata-las-variables"
+feedback = "Con 5 filas tendrían que ser 30, y la ficha se ha quedado atrás. En `retratos` hay un número, el de cuando se dio de alta, y nadie lo ha corregido."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Filas: 4
+Retratos: 24
+'''
+malentendido = "la-ficha-se-queda-como-nacio"
+feedback = "Los retratos están bien. Pero la línea 17 sí corrige un campo: `panel` lleva `mut`, y en `filas` ya pone 5."

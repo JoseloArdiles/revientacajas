@@ -127,6 +127,14 @@ patron = 'const globals cannot be mutable'
 texto = "Una constante no puede ser `mut`."
 
 [[error.mensajes]]
+patron = 'invalid `struct` delimiters or `fn` call arguments'
+texto = "Los nombres con `:` son para rellenar una ficha, no para una llamada."
+
+[[error.mensajes]]
+patron = 'the `Self` constructor can only be used with tuple or unit structs'
+texto = "`Self` es el nombre del tipo, y aquí hace falta una ficha."
+
+[[error.mensajes]]
 patron = 'negative integers cannot be used to index on a `[^`]+`'
 texto = "Un número negativo no vale como posición."
 
@@ -406,6 +414,21 @@ texto = "En Python y en PHP se escribe con palabras. En Rust, con `&&` y `||`."
 [[error.ayudas]]
 patron = 'use `(?P<s>&&|\|\|)` to perform logical (?:con|dis)junction'
 texto = "Sugerencia: escriba `{s}`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'if `(?P<f>[^`]+)` is a struct, use braces as delimiters'
+texto = "Sugerencia: si `{f}` fuera el nombre de una ficha, irían entre llaves."
+valoracion = "a_veces"
+
+[[error.ayudas]]
+patron = 'if `(?P<f>[^`]+)` is a function, use the arguments directly'
+texto = "Sugerencia: `{f}` es una función. Ponga solo los valores, en el orden de su firma."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'you might have meant to refer to the `self` binding of type `[^`]+`'
+texto = "Sugerencia: si quería la ficha, es `self`, con minúscula."
 valoracion = "util"
 
 [[error.arreglos]]
@@ -1416,12 +1439,20 @@ texto = "No encuentro ningún tipo que se llame `{t}`."
 patron = 'cannot find function `(?P<f>[^`]+)` in this scope'
 texto = "No encuentro ninguna función que se llame `{f}`."
 
+[[error.mensajes]]
+patron = 'cannot find function `(?P<f>[^`]+)` in module `(?P<m>[^`]+)`'
+texto = "No encuentro `{f}` con `{m}::` delante."
+
 [[error.etiquetas]]
 patron = 'a label with a similar name exists'
 texto = "Aquí hay una etiqueta con un nombre muy parecido."
 
 [[error.etiquetas]]
 patron = 'not found in this scope'
+texto = "Nadie se llama así por aquí."
+
+[[error.etiquetas]]
+patron = 'not found in `[^`]+`'
 texto = "Nadie se llama así por aquí."
 
 [[error.ayudas]]
@@ -1742,6 +1773,33 @@ coste = "Ninguno."
 
 [[error.arreglos]]
 texto = "Si el bucle tiene que entregar algo, cámbialo por un `loop`, o guárdalo en una variable creada antes."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0573: donde va un tipo hay otra cosa
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0573"
+titulo = "Pones otra cosa donde va el nombre de un tipo"
+articulo = "Artículo E0573: ahí tiene que ir un tipo."
+libro = "5.3"
+
+[[error.mensajes]]
+patron = 'expected type, found module `(?P<v>[^`]+)`'
+texto = "Aquí va un tipo, y `{v}` no lo es."
+
+[[error.etiquetas]]
+patron = 'not a type'
+texto = "Esto no es un tipo."
+
+[[error.ayudas]]
+patron = 'a self type with a similar name exists(?: \(notice the capitalization\))?'
+texto = "Sugerencia: el tipo del `impl` se escribe `Self`, con mayúscula."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Escribe el nombre del tipo. Dentro de un `impl` también vale `Self`, con mayúscula."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------

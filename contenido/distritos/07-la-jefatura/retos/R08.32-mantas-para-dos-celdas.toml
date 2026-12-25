@@ -1,0 +1,75 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.32"
+tipo = "encontrar_bug"
+titulo = "Mantas para dos celdas"
+nivel = "N3"
+conceptos = ["C08.7", "C08.3", "C03.2"]
+estado = "borrador"
+enunciado = "La celda 14 pide 2 mantas, y la celda 15 pide 3. Tiene que salir `Celda 14: 2 mantas` y, debajo, `Celda 15: 3 mantas`, pero el segundo pedido sale cambiado. Toca la línea culpable y arréglala:"
+codigo = '''
+struct Pedido {
+    celda: u32,
+    mantas: u32,
+}
+
+impl Pedido {
+    fn nuevo(mantas: u32, celda: u32) -> Self {
+        Self { celda, mantas }
+    }
+}
+
+fn main() {
+    let uno = Pedido::nuevo(2, 14);
+    let dos = Pedido::nuevo(15, 3);
+    println!("Celda {}: {} mantas", uno.celda, uno.mantas);
+    println!("Celda {}: {} mantas", dos.celda, dos.mantas);
+}
+'''
+libro = "5.3"
+explicacion = """
+En la llamada, los números se reparten por orden, y la firma pide primero las mantas. Los dos son `u32`, así que cambiarlos de sitio
+compila y no avisa nadie. Al rellenar la ficha pasa al revés: cada valor va por su nombre, y el orden da igual. Por eso la línea 8 está
+bien, aunque empiece por la celda.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Dónde cuenta el orden y dónde cuenta el nombre: en una llamada o al rellenar una ficha?" },
+    { herramienta = "rayos_x", texto = "Las dos llamadas dan un número de celda y uno de mantas. Compáralas con lo que pide la firma.", lineas = [7, 13, 14] },
+    { herramienta = "chuleta", texto = "Con `fn nueva(hora: u32, sala: u32)`, `Cita::nueva(9, 2)` es a las 9 en la sala 2, diga lo que diga el orden del `struct`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Celda 14: 2 mantas
+Celda 3: 15 mantas
+'''
+
+[encontrar_bug]
+salida_esperada = '''
+Celda 14: 2 mantas
+Celda 15: 3 mantas
+'''
+lineas_culpables = [14]
+modo_arreglo = "escribir"
+arreglos = [
+    { linea = 14, texto = "    let dos = Pedido::nuevo(3, 15);" },
+    { linea = 14, texto = "    let dos = Pedido { celda: 15, mantas: 3 };", nota = "También vale: con el nombre de cada campo no hay orden que recordar." },
+]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 14
+texto = "    let dos = Pedido::nuevo(celda: 15, mantas: 3);"
+malentendido = "los-argumentos-van-por-nombre"
+feedback = "Los nombres se escriben al rellenar una ficha, entre `{ }`. En una llamada van solo los valores, en el orden de la firma."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 14 }]
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 8
+malentendido = "los-campos-van-por-orden"
+feedback = "No sigue el orden de la firma, y no pasa nada: cada variable va al campo que se llama como ella."
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 16
+malentendido = "el-mensaje-es-lo-que-falla"
+feedback = "Ahí se ve el fallo, pero no nace ahí: imprime lo que pone la ficha, y ya está mal rellenada."

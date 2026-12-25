@@ -1,0 +1,82 @@
+#:schema ../../../esquema/reto.schema.json
+# El montaje de J08: sus cuatro métodos, con el `main` que los usa sobre dos cajas. Los huecos van primero, porque los otros dos pasos
+# ya enseñan las firmas; el arreglo va el último, porque dice lo que tiene que salir. El temario tenía tres métodos: `renovar` se ha
+# añadido para que `self`, sin `&`, sea la respuesta buena en uno.
+id = "J08m"
+tipo = "montaje"
+titulo = "La ficha de la caja"
+nivel = "J"
+conceptos = ["C08.6", "C08.7", "C08.2"]
+estado = "borrador"
+enunciado = "Un formulario y dos cajas, cada una con su ficha. Completa las firmas, di qué sale al probarlas y arregla la copia del Palanca:"
+libro = "5.3"
+explicacion = """
+Un solo formulario, y tres fichas: la de la hucha, la de la caja fuerte y la de la hucha renovada. Cada método dice en su firma si la
+mira, la corrige o se la queda, y el Escribano no deja que haga otra cosa. Así, una caja lleva su propia cuenta, y nadie puede gastar
+un intento sin que quede apuntado.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada paso trae sus pistas. La de la caja entera: ¿sobre qué ficha trabaja cada llamada, y qué le deja escrito?" },
+    { herramienta = "rayos_x", texto = "Las firmas están en las líneas 8, 16, 27 y 31. En `main`, la ficha que recibe cada método es la que va delante del punto.", lineas = [8, 16, 27, 31] },
+    { herramienta = "chuleta", texto = "`Taza::nueva(3)` hace una taza que no existía. `taza.llenar()` trabaja sobre una que ya está en la mesa." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Hucha: false
+Fuerte: true
+Hucha: false
+Agotada: false
+'''
+
+[montaje]
+de = "J08"
+programa = '''
+struct Caja {
+    codigo: [u8; 3],
+    intentos: u32,
+    abierta: bool,
+}
+
+impl Caja {
+    fn nueva(codigo: [u8; 3], intentos: u32) -> Self {
+        Self {
+            codigo,
+            intentos,
+            abierta: false,
+        }
+    }
+
+    fn probar(&mut self, intento: [u8; 3]) -> bool {
+        if self.agotada() || self.abierta {
+            return self.abierta;
+        }
+        self.intentos -= 1;
+        if intento == self.codigo {
+            self.abierta = true;
+        }
+        self.abierta
+    }
+
+    fn agotada(&self) -> bool {
+        self.intentos == 0
+    }
+
+    fn renovar(self, intentos: u32) -> Self {
+        Self { intentos, ..self }
+    }
+}
+
+fn main() {
+    let mut hucha = Caja::nueva([7, 1, 4], 1);
+    let mut fuerte = Caja::nueva([4, 0, 9], 2);
+    println!("Hucha: {}", hucha.probar([4, 0, 9]));
+    println!("Fuerte: {}", fuerte.probar([4, 0, 9]));
+    println!("Hucha: {}", hucha.probar([7, 1, 4]));
+    let hucha = hucha.renovar(3);
+    println!("Agotada: {}", hucha.agotada());
+}
+'''
+pasos = ["R08.47", "R08.48", "R08.49"]
+invitacion = "Renueva la hucha con 0 intentos, en vez de 3, y di qué saldría antes de ejecutarlo. Y en la versión de escritorio, escribe los métodos: el taller los prueba con cajas que no has visto."

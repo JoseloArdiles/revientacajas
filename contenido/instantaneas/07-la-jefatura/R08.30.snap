@@ -1,0 +1,36 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.30. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.30-un-carrete-de-36.toml
+---
+{
+  "reto": "R08.30",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.fotos`, which is behind a `&` reference",
+          "linea": 7,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.fotos`, which is behind a `&` reference\n --> src/main.rs:7:9\n  |\n7 |         self.fotos -= 1;\n  |         ^^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be written to\n  |\nhelp: consider changing this to be a mutable reference\n  |\n6 |     fn disparar(&mut self) {\n  |                  +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`self` is a `&` reference, so it cannot be written to",
+              "linea": 7
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

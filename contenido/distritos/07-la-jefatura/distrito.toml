@@ -20,3 +20,46 @@ etapa_relacionada = "etapa07_struct_caja"
 desbloqueo = { tras = ["06-archivo-municipal"] }
 pestillo = "Un formulario, muchas fichas"
 insignia = "ficha_bien_rellena"
+
+[[cajas]]
+id = "centralita"
+nombre = "La hucha de la centralita"
+aspecto = "hucha"
+clase = "obligatoria"
+intercaladas = 1
+ranuras = [
+    { concepto = "C08.1", nivel = "N1", variantes = ["R08.9", "R08.13", "R08.14"] },
+    { concepto = "C08.2", nivel = "N1", variantes = ["R08.10", "R08.15", "R08.16"] },
+    { concepto = "C08.8", nivel = "N1", variantes = ["R08.11", "R08.17", "R08.18"] },
+    { concepto = "C08.2", nivel = "N2", variantes = ["R08.2", "R08.19", "R08.20"] },
+]
+
+[[cajas]]
+id = "fichas"
+nombre = "El armario de las fichas"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+intercaladas = 2
+ranuras = [
+    { concepto = "C08.4", nivel = "N1", variantes = ["R08.12", "R08.21", "R08.22"] },
+    { concepto = "C08.1", nivel = "N2", variantes = ["R08.7", "R08.23", "R08.24"] },
+    { concepto = "C08.5", nivel = "N2", variantes = ["R08.1", "R08.25", "R08.26"] },
+    { concepto = "C08.3", nivel = "N3", variantes = ["R08.5", "R08.27", "R08.28"] },
+]
+
+[[cajas]]
+id = "deposito"
+nombre = "La caja del depósito"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+intercaladas = 2
+ranuras = [
+    { concepto = "C08.7", nivel = "N2", variantes = ["R08.6", "R08.3", "R08.29"] },
+    { concepto = "C08.6", nivel = "N2", variantes = ["R08.4", "R08.8", "R08.30"] },
+    { concepto = "C08.7", nivel = "N3", variantes = ["R08.31", "R08.32", "R08.33"] },
+    { concepto = "C08.6", nivel = "N3", variantes = ["R08.34", "R08.35", "R08.36"] },
+]
+
+[caja_del_distrito]
+montaje = "J08m"
+reto = "J08"

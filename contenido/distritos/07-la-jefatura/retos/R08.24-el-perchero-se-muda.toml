@@ -1,0 +1,50 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.24"
+tipo = "ordenar"
+titulo = "El perchero se muda"
+nivel = "N2"
+conceptos = ["C08.1", "C05.4"]
+estado = "borrador"
+enunciado = "El perchero de la entrada pasa al pasillo, y alguien cuelga otra gorra. Ordena las líneas para que imprima `Entrada: 4` y, debajo, `Pasillo: 5`. Sobra una:"
+codigo = '''
+struct Perchero {
+    gorras: u32,
+}
+
+fn main() {
+    let entrada = Perchero { gorras: 4 };
+    println!("Entrada: {}", entrada.gorras);
+    let mut pasillo = entrada;
+    pasillo.gorras += 1;
+    println!("Pasillo: {}", pasillo.gorras);
+}
+'''
+libro = "5.1"
+explicacion = """
+`let mut pasillo = entrada;` entrega la ficha entera, aunque dentro solo haya un número. Desde ahí la tiene `pasillo`, y a `entrada`
+ya no se le puede leer nada: sería el artículo E0382. Por eso sus gorras se cuentan antes.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cuando una ficha se da a otra variable, ¿cuál de las dos la puede leer después?" },
+    { herramienta = "rayos_x", texto = "Primero sale un 4 y después, un 5. ¿Qué tiene que pasar entre los dos `println!`?" },
+    { herramienta = "chuleta", texto = "Tras `let nueva = vieja;`, las patas de la mesa son `nueva.patas`. `vieja.patas` ya no compila." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Entrada: 4
+Pasillo: 5
+'''
+
+[ordenar]
+fijas = [1, 2, 3, 5, 6, 11]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "println!(\"Pasillo: {}\", entrada.gorras);"
+sustituye = 10
+malentendido = "una-ficha-de-numeros-se-copia"
+feedback = "El perchero es el mismo, pero su ficha ya la tiene `pasillo`. Un número suelto se habría copiado; un `struct` tuyo, no."
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 10 }]

@@ -1,0 +1,86 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.33"
+tipo = "hueco"
+titulo = "El turno de después"
+nivel = "N3"
+conceptos = ["C08.7", "C08.6"]
+estado = "borrador"
+enunciado = "Cada turno de guardia dura 8 horas. `siguiente` mira un turno y da de alta el que viene después. ¿Qué va en cada hueco, `Self` o `self`?"
+codigo = '''
+struct Turno {
+    hora: u32,
+}
+
+impl Turno {
+    fn nuevo(hora: u32) -> Turno {
+        Turno { hora }
+    }
+
+    fn siguiente(&self) -> @@tipo@@ {
+        @@alta@@::nuevo(@@ficha@@.hora + 8)
+    }
+}
+
+fn main() {
+    let antes = Turno::nuevo(6);
+    let luego = antes.siguiente();
+    println!("{} y {}", antes.hora, luego.hora);
+}
+'''
+libro = "5.3"
+explicacion = """
+Cambia una letra, y son dos cosas distintas. `Self` es el tipo del `impl`: vale donde iría `Turno`, en la firma y delante de `::`. `self`
+es la ficha que va delante del punto, aquí `antes`, y de ella sale la hora. `siguiente` solo la mira: la que entrega es otra, recién
+salida de la ventanilla.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada hueco, ¿hace falta el nombre de un tipo o una ficha con su hora ya puesta?" },
+    { herramienta = "rayos_x", texto = "Mira qué hay detrás de cada hueco: `::` o un punto. Y en la firma, detrás de `->`, lo que va siempre.", lineas = [6, 10, 11] },
+    { herramienta = "chuleta", texto = "En `String::from(\"oro\")` va un tipo delante de `::`. En `apodo.len()` va delante del punto un texto que ya existe." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+6 y 14
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["self", "Self"]
+
+[[hueco.huecos]]
+id = "tipo"
+ancho = 6
+aceptadas = [{ texto = "Self" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "self"
+malentendido = "self-es-el-tipo"
+feedback = "Detrás de `->` va un tipo, y `self` es una ficha. Se entrega un turno, así que hace falta el nombre de su tipo."
+resultado = "no_compila"
+errores = [{ codigo = "E0573", linea = 10 }]
+
+[[hueco.huecos]]
+id = "alta"
+ancho = 6
+aceptadas = [{ texto = "Self" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "self"
+malentendido = "una-ficha-da-de-alta-otra"
+feedback = "Un turno no da de alta otro: `nuevo` es la ventanilla del tipo, y delante de `::` va el tipo."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 11 }]
+
+[[hueco.huecos]]
+id = "ficha"
+ancho = 6
+aceptadas = [{ texto = "self" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "Self"
+malentendido = "self-es-el-tipo"
+feedback = "El formulario en blanco no tiene ninguna hora. La que hay que leer está en la ficha."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 11 }]
