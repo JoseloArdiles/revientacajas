@@ -1,0 +1,9 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: `main` es la puerta a la calle.
+── Paso 2 · línea 2
+   Línea 2: `rand` es otro *crate*, y `Cargo.toml` no lo apunta. Artículo E0433: `rand` es otro *crate*, y `Cargo.toml` no lo apunta.
+   ✕ E0433 en la línea 2, relacionadas [], culpable Some("j2"), piezas []

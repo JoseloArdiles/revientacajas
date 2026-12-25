@@ -1,0 +1,89 @@
+# Guion G10-la-tarjeta-de-visita: `use`, con llaves y con `as` (C10.6). Compila.
+id = "G10-la-tarjeta-de-visita"
+titulo = "La tarjeta de visita: use, con llaves y con as"
+escena = "organigrama"
+codigo = '''
+mod padron {
+    pub fn turno() -> u32 {
+        47
+    }
+
+    pub fn mesa() -> u32 {
+        2
+    }
+}
+
+mod multas {
+    pub fn turno() -> u32 {
+        12
+    }
+}
+
+use multas::turno as turno_multas;
+use padron::{mesa, turno};
+
+fn main() {
+    println!("Turno {}, mesa {}", turno(), mesa());
+    println!("En Multas, turno {}", turno_multas());
+}
+'''
+resultado = { tipo = "compila", salida = "Turno 47, mesa 2\nEn Multas, turno 12\n" }
+lineas_sin_paso = [
+    { linea = 2, motivo = "se pone con su departamento, en la línea 1" },
+    { linea = 3, motivo = "el número sale al pedirlo, en la línea 21" },
+    { linea = 6, motivo = "se pone con su departamento, en la línea 1" },
+    { linea = 7, motivo = "el número sale al pedirlo, en la línea 21" },
+    { linea = 12, motivo = "se pone con su departamento, en la línea 11" },
+    { linea = 13, motivo = "el número sale al pedirlo, en la línea 22" },
+]
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "despacho", ruta = "padron", clase = "modulo" },
+    { op = "despacho", ruta = "padron::turno", clase = "funcion", publico = true },
+    { op = "despacho", ruta = "padron::mesa", clase = "funcion", publico = true },
+]
+narracion = "El Padrón, con dos ventanillas."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "despacho", ruta = "multas", clase = "modulo" },
+    { op = "despacho", ruta = "multas::turno", clase = "funcion", publico = true },
+]
+narracion = "Y Multas, que también tiene su `turno`."
+
+[[paso]]
+linea = 17
+ops = [{ op = "tarjeta_de_visita", ruta = "multas::turno", como = "turno_multas" }]
+narracion = "Una tarjeta con otro nombre. Hace falta: en la línea siguiente llega otro `turno`, y dos iguales no pueden estar juntas."
+
+[[paso]]
+linea = 18
+ops = [
+    { op = "tarjeta_de_visita", ruta = "padron::mesa" },
+    { op = "tarjeta_de_visita", ruta = "padron::turno" },
+]
+narracion = "Con llaves, dos tarjetas de una vez. Los despachos no se han movido de su sitio."
+
+[[paso]]
+linea = 20
+ops = [{ op = "despacho", ruta = "main", clase = "funcion" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 21
+ops = [
+    { op = "visitar", ruta = "turno" },
+    { op = "imprimir", texto = "Turno 47, mesa 2" },
+]
+narracion = "Basta con decir `turno`: la tarjeta sabe el camino. Con `mesa()` pasa lo mismo."
+
+[[paso]]
+linea = 22
+ops = [
+    { op = "visitar", ruta = "turno_multas" },
+    { op = "imprimir", texto = "En Multas, turno 12" },
+]
+narracion = "`turno_multas` es el `turno` de Multas. El nombre nuevo está en la tarjeta, no en la puerta."

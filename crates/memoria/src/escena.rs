@@ -12,7 +12,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::guion::{FormaRampas, TipoPase};
+use crate::guion::{ClaseDespacho, FormaRampas, TipoPase};
 use crate::tipos::{self, Molde};
 use crate::vidas::Uso;
 
@@ -143,8 +143,10 @@ pub(crate) struct Definiciones {
     /// Las estaciones de la cinta, y si ya hay alguien que recoge.
     pub estaciones: Vec<Id>,
     pub en_marcha: bool,
-    /// Cada despacho del organigrama: su ruta y si es público.
+    /// Los despachos del organigrama, con las tarjetas de visita.
     pub despachos: Vec<Despacho>,
+    /// Por dónde se ha ido en este paso, de puerta en puerta. La última, si está cerrada, es donde se para.
+    pub camino: Vec<Id>,
     /// Cada insignia, con los métodos que exige y la línea en la que los pide.
     pub insignias: Vec<(String, Vec<(String, u16)>)>,
     /// Quién lleva cada insignia.
@@ -189,11 +191,13 @@ pub(crate) struct Circuito {
 
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct Despacho {
+    /// Desde la raíz: `banda::Ladron::dinero`.
     pub ruta: String,
-    pub modulo: bool,
-    pub campo: bool,
+    pub clase: ClaseDespacho,
     pub publico: bool,
     pub tarjeta: Id,
+    /// El archivo de un módulo que tiene el suyo, `tienda.rs`, o adónde lleva una tarjeta de visita.
+    pub nota: Option<String>,
 }
 
 /// Ejecución (el programa compila) o revisión (no compila: «Así lo lee el Escribano»).

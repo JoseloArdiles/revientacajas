@@ -308,10 +308,10 @@ fn main() {
 '''
 pasos = [
   [1, [{ op = "despacho", ruta = "banda", clase = "modulo" }]],
-  [2, [{ op = "despacho", ruta = "banda::Caja", clase = "tipo", publico = true }]],
+  [2, [{ op = "despacho", ruta = "banda::Caja", clase = "formulario", publico = true }]],
   [3, [{ op = "despacho", ruta = "banda::Caja::capas", clase = "campo" }]],
   [6, [{ op = "despacho", ruta = "banda::Caja::nueva", clase = "funcion", publico = true }]],
-  [7, [{ op = "visitar", ruta = "banda::Caja::capas", desde = "banda" }]],
+  [7, [{ op = "visitar", ruta = "Caja::capas", desde = "banda" }]],
   [12, [{ op = "visitar", ruta = "banda::Caja::nueva" }]],
   [13, [{ op = "visitar", ruta = "banda::Caja::capas" }]],
 ]
@@ -340,7 +340,156 @@ pasos = [
   [3, [{ op = "despacho", ruta = "banda::taller", clase = "modulo", publico = true }]],
   [4, [{ op = "despacho", ruta = "banda::taller::forjar", clase = "funcion", publico = true }]],
   [10, [{ op = "visitar", ruta = "banda::taller::forjar" }]],
-  [5, [{ op = "visitar", ruta = "banda::plan", desde = "banda::taller" }]],
+  [5, [{ op = "visitar", ruta = "super::plan", desde = "banda::taller" }]],
+]
+
+[[caso]]
+nombre = "la-ruta-empieza-donde-se-escribe"
+espera = "E0433 en la línea 6 (sin relacionadas)"
+escena = "organigrama"
+codigo = '''
+mod ajustes {
+    pub const PRECIO: u32 = 40;
+}
+mod tienda {
+    pub fn precio() -> u32 {
+        ajustes::PRECIO
+    }
+}
+fn main() {
+    println!("{}", tienda::precio());
+}
+'''
+pasos = [
+  [1, [{ op = "despacho", ruta = "ajustes", clase = "modulo" }]],
+  [2, [{ op = "despacho", ruta = "ajustes::PRECIO", clase = "constante", publico = true }]],
+  [4, [{ op = "despacho", ruta = "tienda", clase = "modulo" }]],
+  [6, [{ op = "visitar", ruta = "ajustes::PRECIO", desde = "tienda" }]],
+]
+
+[[caso]]
+nombre = "la-tarjeta-de-visita"
+espera = "compila"
+escena = "organigrama"
+salida = "40 40"
+codigo = '''
+mod ajustes {
+    pub const PRECIO: u32 = 40;
+}
+mod tienda {
+    use crate::ajustes::PRECIO as BASE;
+    pub enum Cosa {
+        Lima,
+    }
+    pub mod rebajas {
+        pub fn precio(_: super::Cosa) -> u32 {
+            super::BASE
+        }
+    }
+    pub fn precio() -> u32 {
+        self::BASE
+    }
+}
+use tienda::rebajas;
+fn main() {
+    let cosa = tienda::Cosa::Lima;
+    println!("{} {}", tienda::precio(), rebajas::precio(cosa));
+}
+'''
+pasos = [
+  [1, [{ op = "despacho", ruta = "ajustes", clase = "modulo" }]],
+  [2, [{ op = "despacho", ruta = "ajustes::PRECIO", clase = "constante", publico = true }]],
+  [4, [{ op = "despacho", ruta = "tienda", clase = "modulo" }]],
+  [5, [{ op = "tarjeta_de_visita", ruta = "crate::ajustes::PRECIO", como = "BASE", desde = "tienda" }]],
+  [6, [{ op = "despacho", ruta = "tienda::Cosa", clase = "selector", publico = true }]],
+  [7, [{ op = "despacho", ruta = "tienda::Cosa::Lima", clase = "variante" }]],
+  [9, [{ op = "despacho", ruta = "tienda::rebajas", clase = "modulo", publico = true }]],
+  [10, [{ op = "despacho", ruta = "tienda::rebajas::precio", clase = "funcion", publico = true }]],
+  [14, [{ op = "despacho", ruta = "tienda::precio", clase = "funcion", publico = true }]],
+  [18, [{ op = "tarjeta_de_visita", ruta = "tienda::rebajas" }]],
+  [19, [{ op = "despacho", ruta = "main", clase = "funcion" }]],
+  [20, [{ op = "visitar", ruta = "tienda::Cosa::Lima" }]],
+  [21, [{ op = "visitar", ruta = "tienda::precio" }]],
+  [15, [{ op = "visitar", ruta = "self::BASE", desde = "tienda" }]],
+  [21, [{ op = "visitar", ruta = "rebajas::precio" }]],
+  [11, [{ op = "visitar", ruta = "super::BASE", desde = "tienda::rebajas" }]],
+  [21, [{ op = "imprimir", texto = "40 40" }]],
+]
+
+[[caso]]
+nombre = "la-tarjeta-de-un-despacho-privado"
+espera = "E0603 en la línea 4 (sin relacionadas)"
+escena = "organigrama"
+codigo = '''
+mod banda {
+    fn plan() {}
+}
+use banda::plan;
+fn main() {
+    plan();
+}
+'''
+pasos = [
+  [1, [{ op = "despacho", ruta = "banda", clase = "modulo" }]],
+  [2, [{ op = "despacho", ruta = "banda::plan", clase = "funcion" }]],
+  [4, [{ op = "tarjeta_de_visita", ruta = "banda::plan" }]],
+]
+
+[[caso]]
+nombre = "el-archivo-sin-dar-de-alta"
+espera = "E0432 en la línea 1 (sin relacionadas)"
+escena = "organigrama"
+codigo = '''
+use tienda::precio;
+fn main() {
+    println!("{}", precio());
+}
+'''
+pasos = [
+  [1, [
+    { op = "despacho", ruta = "tienda", clase = "archivo" },
+    { op = "tarjeta_de_visita", ruta = "tienda::precio" },
+  ]],
+]
+
+[[caso]]
+nombre = "el-archivo-dado-de-alta"
+espera = "compila"
+escena = "organigrama"
+salida = "40"
+codigo = '''
+mod tienda;
+use tienda::precio;
+fn main() {
+    println!("{}", precio());
+}
+'''
+archivos = [{ ruta = "src/tienda.rs", contenido = "pub fn precio() -> u32 {\n    40\n}\n" }]
+pasos = [
+  [1, [
+    { op = "despacho", ruta = "tienda", clase = "archivo" },
+    { op = "despacho", ruta = "tienda", clase = "modulo" },
+    { op = "despacho", ruta = "tienda::precio", clase = "funcion", publico = true },
+  ]],
+  [2, [{ op = "tarjeta_de_visita", ruta = "tienda::precio" }]],
+  [4, [{ op = "visitar", ruta = "precio" }, { op = "imprimir", texto = "40" }]],
+]
+
+[[caso]]
+nombre = "el-edificio-que-no-esta-apuntado"
+espera = "E0433 en la línea 2 (sin relacionadas)"
+escena = "organigrama"
+codigo = '''
+fn main() {
+    println!("{}", rand::random::<u8>());
+}
+'''
+pasos = [
+  [1, [
+    { op = "despacho", ruta = "main", clase = "funcion" },
+    { op = "despacho", ruta = "rand", clase = "edificio" },
+  ]],
+  [2, [{ op = "visitar", ruta = "rand::random" }]],
 ]
 
 [[caso]]

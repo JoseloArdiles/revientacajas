@@ -19,9 +19,9 @@ export function anuncioDelPaso(paso: PasoGuion, total: number): string {
 	return `Paso ${paso.numero} de ${total}, línea ${paso.linea}.${despues} ${quitarComillas(paso.narracion)}`;
 }
 
-/** Las comillas invertidas de Markdown (`botin`) no se leen bien en voz alta: se quitan. */
+/** Las marcas de Markdown (`botin`, *crate*) no se leen bien en voz alta: se quitan. Las del código, como `*r`, se quedan. */
 export function quitarComillas(texto: string): string {
-	return texto.replaceAll('`', '');
+	return texto.replace(/`([^`]*)`|\*([^*`]+)\*/g, '$1$2');
 }
 
 /**

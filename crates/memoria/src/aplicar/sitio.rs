@@ -4,6 +4,7 @@
 use super::{Hecho, Mesa};
 use crate::escena::{Contenido, Destino, FormaTaquilla, Id, Lugar};
 use crate::guion::TipoPase;
+use crate::texto::Texto;
 use crate::tipos;
 
 /// Con qué permiso se llega a un sitio. Decide si se puede cambiar.
@@ -45,7 +46,8 @@ impl Mesa<'_> {
         let sin_estrellas = escrito.trim_start_matches('*');
         let estrellas = escrito.len() - sin_estrellas.len();
         let corte = |texto: &str| texto.find(['.', '[']).unwrap_or(texto.len());
-        let (nombre, mut resto) = sin_estrellas.split_at(corte(sin_estrellas));
+        let fin = corte(sin_estrellas);
+        let (nombre, mut resto) = (sin_estrellas.hasta(fin), sin_estrellas.desde(fin));
         let Some(c) = self.e.buscar(nombre) else {
             return Err(mal!(
                 "`{nombre}` no está declarada en la bandeja actual: falta un `declarar` antes"
@@ -75,7 +77,8 @@ impl Mesa<'_> {
             // `pase.campo` y `pase[0]` pasan solos por el pase, sin escribir el `*`.
             sitio = self.hasta_el_final(sitio)?;
             if let Some(campo) = resto.strip_prefix('.') {
-                let (campo, sigue) = campo.split_at(corte(campo));
+                let fin = corte(campo);
+                let (campo, sigue) = (campo.hasta(fin), campo.desde(fin));
                 self.entrar_en_campo(&mut sitio, campo)?;
                 resto = sigue;
             } else {

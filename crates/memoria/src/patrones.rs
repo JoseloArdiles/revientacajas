@@ -8,6 +8,7 @@
 //! está sin cubrir.
 
 use crate::codigo::{de_nombre, es_minuscula};
+use crate::texto::Texto;
 use crate::tipos;
 
 /// Cada `enum` del programa con sus variantes: `Ficha` y `["Roja(u8)", "Verde"]`.
@@ -54,20 +55,20 @@ fn cortar(texto: &str, separador: char) -> Vec<&str> {
             (None, '(' | '{' | '[') => hondo += 1,
             (None, ')' | '}' | ']') => hondo -= 1,
             (None, _) if letra == separador && hondo == 0 => {
-                trozos.push(texto[inicio..i].trim());
+                trozos.push(texto.hasta(i).desde(inicio).trim());
                 inicio = i + letra.len_utf8();
             }
             _ => {}
         }
     }
-    trozos.push(texto[inicio..].trim());
+    trozos.push(texto.desde(inicio).trim());
     trozos
 }
 
 impl Patron {
     /// Lee una puerta tal como se escribe: `Ficha::Roja(n) if n > 3`.
     pub fn leer(texto: &str) -> Result<Patron, String> {
-        let (patron, condicion) = match texto.split_once(" if ") {
+        let (patron, condicion) = match texto.partido(" if ") {
             Some((patron, _)) => (patron, true),
             None => (texto, false),
         };
@@ -88,7 +89,7 @@ fn leer_forma(texto: &str) -> Result<Forma, String> {
     let texto = texto.trim_start_matches('&').trim();
     let texto = texto.strip_prefix("ref ").unwrap_or(texto);
     let texto = texto.strip_prefix("mut ").unwrap_or(texto);
-    let texto = match texto.split_once(" @ ") {
+    let texto = match texto.partido(" @ ") {
         Some((nombre, patron)) if !nombre.contains(['(', '{']) => patron.trim(),
         _ => texto,
     };
@@ -101,11 +102,11 @@ fn leer_forma(texto: &str) -> Result<Forma, String> {
     }
     let es_nombre = de_nombre(primera) && !primera.is_ascii_digit();
     let fin = texto.find(['(', '{']).unwrap_or(texto.len());
-    let (ruta, datos) = texto.split_at(fin);
-    if !es_nombre || ruta.contains("..") {
+    let (ruta, datos) = (texto.hasta(fin), texto.desde(fin));
+    if !es_nombre || ruta.donde("..").is_some() {
         return Ok(Forma::Suelto(texto.into()));
     }
-    let nombre = ruta.trim().rsplit("::").next().unwrap_or(ruta);
+    let nombre = ruta.trim().ultimo_nombre();
     if let Some(dentro) = datos.strip_prefix('(').and_then(|t| t.strip_suffix(')')) {
         return variante(nombre, dentro);
     }
@@ -120,7 +121,7 @@ fn leer_forma(texto: &str) -> Result<Forma, String> {
         }
         return variante(nombre, "..");
     }
-    let solo_nombre = !ruta.contains("::") && (es_minuscula(primera) || primera == '_');
+    let solo_nombre = ruta.donde("::").is_none() && (es_minuscula(primera) || primera == '_');
     if solo_nombre && !matches!(nombre, "true" | "false") {
         return Ok(Forma::Cualquiera);
     }
@@ -182,7 +183,7 @@ fn encaja_forma(puerta: &Forma, ficha: &Forma) -> bool {
 /// suelto se llama igual que lo que saca: `segundos`.
 fn con_campos(texto: &str) -> Option<(&str, Vec<(&str, &str)>)> {
     let (ruta, dentro) = texto.split_once('{')?;
-    let nombre = ruta.trim().rsplit("::").next()?;
+    let nombre = ruta.trim().ultimo_nombre();
     let dentro = dentro.trim_end().strip_suffix('}')?;
     let campos = cortar(dentro, ',')
         .into_iter()
@@ -213,7 +214,7 @@ fn campos_encajan(puerta: &str, ficha: &str) -> bool {
 /// Lo que sale de la ficha al entrar por la puerta, con la etiqueta que le pone el patrón:
 /// `Probar(codigo)` con `Probar(1234)` saca `codigo`, que es `1234`.
 pub fn etiquetas(puerta: &str, ficha: &str) -> Vec<(String, String)> {
-    let puerta = puerta.split_once(" if ").map_or(puerta, |(p, _)| p);
+    let puerta = puerta.partido(" if ").map_or(puerta, |(p, _)| p);
     let mut salen = Vec::new();
     etiquetar(puerta, ficha, &mut salen);
     salen
@@ -235,7 +236,7 @@ fn etiquetar(patron: &str, valor: &str, salen: &mut Vec<(String, String)>) {
     let patron = patron.trim_start_matches('&').trim();
     let patron = patron.strip_prefix("ref ").unwrap_or(patron);
     let patron = patron.strip_prefix("mut ").unwrap_or(patron);
-    if let Some((nombre, dentro)) = patron.split_once(" @ ")
+    if let Some((nombre, dentro)) = patron.partido(" @ ")
         && !nombre.contains(['(', '{'])
     {
         salen.push((nombre.trim().into(), valor.into()));
@@ -276,7 +277,7 @@ fn en_tramo(tramo: &str, ficha: &str) -> bool {
             None => texto.replace('_', "").parse().ok(),
         }
     };
-    let Some((desde, hasta)) = tramo.split_once("..") else {
+    let Some((desde, hasta)) = tramo.partido("..") else {
         return false;
     };
     let (hasta, incluido) = match hasta.strip_prefix('=') {
@@ -408,7 +409,7 @@ fn casos(filas: Vec<Vec<Forma>>, columnas: &[String], selectores: Selectores) ->
         return sin_cubrir;
     };
     for (nombre, datos) in suyas {
-        let corto = nombre.rsplit("::").next().unwrap_or(&nombre);
+        let corto = nombre.ultimo_nombre();
         let mut quedan = Vec::new();
         for fila in &filas {
             let mut nueva = match &fila[0] {

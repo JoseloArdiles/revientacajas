@@ -12,6 +12,7 @@ use super::{
 use crate::codigo::{de_nombre, es_minuscula};
 use crate::escena::{ClaseTarjeta, Tablero, Tarjeta};
 use crate::guion::FormaRampas;
+use crate::texto::Texto;
 
 /// Lo que ocupa el tubo, a la izquierda de cada rampa.
 const TUBO: i32 = 34;
@@ -74,7 +75,7 @@ impl Plano<'_> {
         let hasta = ficha.map(|f| f.fila);
         let mut parada = None;
         for (n, t) in rampas.iter().enumerate() {
-            let portero = t.titulo.contains(" if ");
+            let portero = t.titulo.donde(" if ").is_some();
             let ancho = dentro.ancho - TUBO - BANDEJA - if portero { PORTERO } else { 0 };
             let titulo = envolver(&t.titulo, ancho / LETRA);
             let detalle = envolver(&t.detalle, ancho / 7);
@@ -157,7 +158,10 @@ impl Plano<'_> {
         let (izquierda, derecha) = (DIAL + 18, zona.ancho - 6);
         let (mut x, mut y) = (izquierda, NOMBRE_SELECTOR + 2);
         let mut posiciones = Vec::new();
-        for texto in molde.detalle.split(" · ") {
+        let mut resto = molde.detalle.as_str();
+        while !resto.is_empty() {
+            let (texto, siguiente) = resto.partido(" · ").unwrap_or((resto, ""));
+            resto = siguiente;
             let ancho = (texto.chars().count() as i32 * LETRA + 18).min(derecha - izquierda);
             if x > izquierda && x + ancho > derecha {
                 x = izquierda;
@@ -196,7 +200,7 @@ impl Plano<'_> {
 
 /// `_`, `else` o un nombre suelto: recoge todo lo que le llegue.
 fn es_resto(patron: &str) -> bool {
-    let patron = patron.split(" if ").next().unwrap_or(patron).trim();
+    let patron = patron.partido(" if ").map_or(patron, |(p, _)| p).trim();
     patron.starts_with(|c: char| es_minuscula(c) || c == '_')
         && patron.chars().all(de_nombre)
         && !matches!(patron, "true" | "false")

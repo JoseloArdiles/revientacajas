@@ -1,0 +1,13 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: `tienda` es privado.
+── Paso 2 · línea 2
+   Línea 2: `tienda::precio_estetoscopio` es privado.
+── Paso 3 · línea 7
+   Línea 7: `main` es la puerta a la calle.
+── Paso 4 · línea 8
+   Línea 8: Artículo E0603: `tienda::precio_estetoscopio` es privado: desde la raíz no se puede pasar.
+   ✕ E0603 en la línea 8, relacionadas [], culpable Some("j2"), piezas []

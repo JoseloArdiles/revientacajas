@@ -12,6 +12,7 @@ use crate::escena::{
     Circuito, ClaseTablero, ClaseTarjeta, Contenido, EstadoTarjeta, Id, Modo, Tarjeta,
 };
 use crate::guion::{Op, Valor};
+use crate::texto::Texto;
 
 /// Con más paradas, el dibujo no se lee.
 const MAXIMO_DE_PARADAS: i64 = 20;
@@ -33,7 +34,7 @@ fn paradas_de(rango: &str) -> Option<Paradas> {
         Some(r) => (r.strip_prefix('(')?.strip_suffix(')')?, true),
         None => (rango, false),
     };
-    let (desde, hasta) = rango.split_once("..")?;
+    let (desde, hasta) = rango.partido("..")?;
     let (hasta, incluido) = match hasta.strip_prefix('=') {
         Some(hasta) => (hasta, true),
         None => (hasta, false),
@@ -104,7 +105,7 @@ impl Mesa<'_> {
     /// salen vuelta a vuelta.
     fn circuito(&mut self, escrito: &str, dadas: &[String], tipo: Option<&str>) -> Hecho {
         self.tablero(ClaseTablero::Vias, "circuito")?;
-        let bucle = match escrito.split_once(": ") {
+        let bucle = match escrito.partido(": ") {
             Some((etiqueta, bucle)) if etiqueta.starts_with('\'') => bucle,
             _ => escrito,
         };
@@ -112,7 +113,7 @@ impl Mesa<'_> {
         let mut rotulos: Vec<String> = dadas.to_vec();
         let mut fuera = None;
         let detalle = if let Some(resto) = bucle.strip_prefix("for ") {
-            let Some((nombre, rango)) = resto.split_once(" in ") else {
+            let Some((nombre, rango)) = resto.partido(" in ") else {
                 return Err(mal!("`circuito`: a «{bucle}» le falta el `in`"));
             };
             variable = Some(nombre.to_string());

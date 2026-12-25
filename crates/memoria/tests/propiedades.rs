@@ -120,6 +120,7 @@ fn guion_al_azar(azar: &mut Azar) -> Guion {
         simplificado: None,
         optimizado: false,
         lineas_sin_paso: Vec::new(),
+        archivos: Vec::new(),
         pasos,
     }
 }

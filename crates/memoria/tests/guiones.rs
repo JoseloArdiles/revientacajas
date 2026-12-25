@@ -305,6 +305,22 @@ fn describir_disposicion(d: &Disposicion, texto: &mut String) {
             ),
             Pieza::Salida { de_largo } => format!("salida del tubo ({de_largo})"),
             Pieza::Ficha { valor } => format!("ficha {valor}"),
+            Pieza::Despacho {
+                despacho,
+                nombre,
+                nota,
+                publico,
+                estado,
+            } => {
+                let publico = if *publico { " pub" } else { "" };
+                let nota = nota.as_ref().map_or(String::new(), |n| format!(" ({n})"));
+                format!("{despacho:?}{publico} {nombre}{nota} {estado:?}")
+            }
+            Pieza::Camino { puntos, cortado } => {
+                let puntos = puntos.iter().map(|p| format!("{},{}", p.x, p.y));
+                let final_ = if *cortado { "✕" } else { "→" };
+                format!("camino {} {final_}", puntos.collect::<Vec<_>>().join(" "))
+            }
             Pieza::Tarjeta {
                 tarjeta, titulo, ..
             } => format!("tarjeta {tarjeta:?} «{}»", titulo.join(" ")),

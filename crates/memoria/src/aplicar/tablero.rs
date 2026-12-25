@@ -11,6 +11,7 @@ use crate::escena::{
 };
 use crate::guion::{ClaseDespacho, Etapa, Exigencia, FormaRampas, Op};
 use crate::patrones::{Patron, Selectores, encaja, etiquetas, faltan, sobra};
+use crate::texto::Texto;
 use crate::tipos;
 
 impl Mesa<'_> {
@@ -57,6 +58,9 @@ impl Mesa<'_> {
                 publico,
             } => self.despacho(ruta, *clase, *publico),
             Op::Visitar { ruta, desde } => self.visitar(ruta, desde),
+            Op::TarjetaDeVisita { ruta, como, desde } => {
+                self.tarjeta_de_visita(ruta, como.as_deref(), desde)
+            }
             Op::Insignia {
                 nombre,
                 exige,
@@ -507,13 +511,13 @@ impl Mesa<'_> {
     /// Gira el selector hasta la posición de `valor`: `Ficha::Roja(7)`, `Some(3)`...
     fn apuntar_aguja(&mut self, valor: &str) {
         let ruta = valor.split(['(', '{', ' ']).next().unwrap_or(valor);
-        let (selector, variante) = match ruta.rsplit_once("::") {
+        let (selector, variante) = match ruta.partido_al_final("::") {
             Some((selector, variante)) => (selector, variante),
             None if matches!(ruta, "Some" | "None") => ("Option", ruta),
             None => return,
         };
         self.e.definiciones.aguja = Some(Aguja {
-            selector: selector.rsplit("::").next().unwrap_or(selector).into(),
+            selector: selector.ultimo_nombre().into(),
             variante: variante.into(),
             valor: valor.into(),
         });
@@ -648,105 +652,210 @@ impl Mesa<'_> {
 
     fn despacho(&mut self, ruta: &str, clase: ClaseDespacho, publico: bool) -> Hecho {
         self.tablero(ClaseTablero::Organigrama, "despacho")?;
-        let hondo = ruta.matches("::").count() as u16;
-        if let Some((padre, _)) = ruta.rsplit_once("::")
-            && !self
-                .e
-                .definiciones
-                .despachos
-                .iter()
-                .any(|d| d.ruta == padre)
+        self.calmar();
+        let publico = publico || clase == ClaseDespacho::Variante;
+        let despachos = &mut self.e.definiciones.despachos;
+        if let Some(d) = despachos.iter_mut().find(|d| d.ruta == ruta) {
+            if (d.clase, clase) != (ClaseDespacho::Archivo, ClaseDespacho::Modulo) {
+                return Err(mal!("`{ruta}` ya está en el organigrama"));
+            }
+            (d.clase, d.publico) = (clase, publico);
+            d.nota = Some(format!("{ruta}.rs"));
+            let tarjeta = d.tarjeta.clone();
+            let frase = format!("`{ruta}.rs` queda dado de alta: ya es el módulo `{ruta}`.");
+            self.cambio(&tarjeta, frase);
+            return Ok(());
+        }
+        if let Some((padre, _)) = ruta.partido_al_final("::")
+            && !despachos.iter().any(|d| d.ruta == padre)
         {
             return Err(mal!("`{ruta}`: falta antes el despacho de `{padre}`"));
         }
-        let que = match clase {
-            ClaseDespacho::Modulo => "módulo",
-            ClaseDespacho::Funcion => "función",
-            ClaseDespacho::Tipo => "tipo",
-            ClaseDespacho::Campo => "campo",
+        let como = match (clase, publico) {
+            (ClaseDespacho::Archivo, _) => "está en la carpeta, sin dar de alta",
+            (ClaseDespacho::Edificio, false) => "es otro *crate*, y `Cargo.toml` no lo apunta",
+            (ClaseDespacho::Edificio, true) => "es otro *crate*, apuntado en `Cargo.toml`",
+            _ if ruta == "main" => "es la puerta a la calle",
+            (_, true) => "es para el público (`pub`)",
+            (_, false) => "es privado",
         };
-        let puerta = if publico {
-            "puerta abierta (`pub`)"
-        } else {
-            "puerta cerrada"
-        };
-        let fila = self.fila_nueva();
+        self.nuevo_despacho(ruta, clase, publico, None, format!("`{ruta}` {como}."));
+        Ok(())
+    }
+
+    fn nuevo_despacho(
+        &mut self,
+        ruta: &str,
+        clase: ClaseDespacho,
+        publico: bool,
+        nota: Option<String>,
+        frase: String,
+    ) {
         let tarjeta = self.tarjeta(
             Tarjeta {
                 id: Id::new(),
                 clase: ClaseTarjeta::Despacho,
-                titulo: ruta.rsplit("::").next().unwrap_or(ruta).into(),
-                detalle: format!("{que} · {puerta}"),
+                titulo: ruta.ultimo_nombre().into(),
+                detalle: String::new(),
                 estado: EstadoTarjeta::Quieta,
-                fila,
-                sangria: hondo,
+                fila: 0,
+                sangria: 0,
             },
-            format!("`{ruta}` ({que}) tiene la {puerta}."),
+            frase,
         );
         self.e.definiciones.despachos.push(Despacho {
             ruta: ruta.into(),
-            modulo: clase == ClaseDespacho::Modulo,
-            campo: clase == ClaseDespacho::Campo,
+            clase,
             publico,
             tarjeta,
+            nota,
         });
+    }
+
+    fn visitar(&mut self, ruta: &str, desde: &str) -> Hecho {
+        self.tablero(ClaseTablero::Organigrama, "visitar")?;
+        if let Some((_, id)) = self.recorrer_ruta(ruta, desde, false)? {
+            let frase = format!("El camino `{ruta}` está abierto hasta el final.");
+            self.cambio(&id, frase);
+        }
         Ok(())
     }
 
-    /// E0603 y E0616: lo privado solo se ve desde su propio despacho y los de dentro.
-    fn visitar(&mut self, ruta: &str, desde: &str) -> Hecho {
-        self.tablero(ClaseTablero::Organigrama, "visitar")?;
-        self.calmar();
-        let mut final_ = None;
-        let mut hasta = 0;
-        while hasta < ruta.len() {
-            hasta = ruta[hasta..].find("::").map_or(ruta.len(), |n| hasta + n);
-            let tramo = &ruta[..hasta];
-            let despachos = &self.e.definiciones.despachos;
-            let Some(d) = despachos.iter().find(|d| d.ruta == tramo).cloned() else {
-                return Err(mal!(
-                    "no hay ningún despacho `{tramo}`: falta un `despacho` antes"
-                ));
-            };
-            // Lo privado se ve en todo el módulo en el que está, aunque esté dentro de un tipo.
-            let padre = tramo
-                .rmatch_indices("::")
-                .map(|(n, _)| &tramo[..n])
-                .find(|p| despachos.iter().any(|d| d.modulo && d.ruta == *p))
-                .unwrap_or("");
-            let dentro = padre.is_empty()
-                || desde == padre
-                || desde
-                    .strip_prefix(padre)
-                    .is_some_and(|r| r.starts_with("::"));
-            if !d.publico && !dentro {
-                self.poner_estado(&d.tarjeta, EstadoTarjeta::Mal);
-                self.cambio(&d.tarjeta, format!("`{tramo}` tiene la puerta cerrada."));
-                let quien = if desde.is_empty() {
-                    "fuera".into()
-                } else {
-                    format!("`{desde}`")
-                };
-                self.falla(
-                    if d.campo { "E0616" } else { "E0603" },
-                    &[],
-                    format!("`{tramo}` es privado: desde {quien} no se puede pasar."),
-                    &d.tarjeta,
-                    Vec::new(),
-                );
-                return Ok(());
-            }
-            final_ = Some(d.tarjeta);
-            hasta += 2;
-        }
-        if let Some(id) = final_ {
-            self.poner_estado(&id, EstadoTarjeta::Activa);
-            self.cambio(
-                &id,
-                format!("Se llega a `{ruta}`: todas las puertas del camino se abren."),
-            );
+    /// `use`: se recorre el camino una vez y queda apuntado. No copia nada.
+    fn tarjeta_de_visita(&mut self, ruta: &str, como: Option<&str>, desde: &str) -> Hecho {
+        self.tablero(ClaseTablero::Organigrama, "tarjeta_de_visita")?;
+        if let Some((entera, _)) = self.recorrer_ruta(ruta, desde, true)? {
+            let nombre = como.unwrap_or(ruta.ultimo_nombre());
+            let frase = format!("En adelante, `{nombre}` es `{entera}`.");
+            let suya = dentro_de(desde, nombre);
+            self.nuevo_despacho(&suya, ClaseDespacho::Visita, false, Some(entera), frase);
         }
         Ok(())
+    }
+
+    /// De puerta en puerta. Devuelve la ruta desde la raíz y la última puerta, o `None` si no se llega.
+    ///
+    /// E0603 y E0616: lo privado solo se ve desde su propio módulo y los de dentro. E0432 y E0433: ahí no hay nada con ese
+    /// nombre.
+    fn recorrer_ruta(
+        &mut self,
+        ruta: &str,
+        desde: &str,
+        en_use: bool,
+    ) -> Hecho<Option<(String, Id)>> {
+        self.calmar();
+        let despachos = self.e.definiciones.despachos.clone();
+        let buscar = |ruta: &str| despachos.iter().find(|d| d.ruta == ruta);
+        // La raíz no tiene despacho: se sale de la puerta a la calle.
+        let puerta = |ruta: &str| buscar(if ruta.is_empty() { "main" } else { ruta });
+        let mut camino: Vec<Id> = Vec::new();
+        camino.extend(puerta(desde).map(|d| d.tarjeta.clone()));
+        let mut aqui = String::from(desde);
+        let mut resto = ruta;
+        let mut final_ = None;
+        while !resto.is_empty() {
+            let (nombre, sigue) = resto.partido("::").unwrap_or((resto, ""));
+            let primero = resto.len() == ruta.len();
+            resto = sigue;
+            match nombre {
+                "self" => continue,
+                "crate" | "super" => {
+                    let padre = aqui.partido_al_final("::").map_or("", |(padre, _)| padre);
+                    aqui = if nombre == "super" { padre } else { "" }.into();
+                    camino.extend(puerta(&aqui).map(|d| d.tarjeta.clone()));
+                    continue;
+                }
+                _ => {}
+            }
+            let entera = dentro_de(&aqui, nombre);
+            // Los otros edificios se ven desde cualquier despacho.
+            let otro = |d: &&Despacho| primero && d.clase == ClaseDespacho::Edificio;
+            let d = buscar(&entera).or_else(|| buscar(nombre).filter(otro));
+            let falta = d.is_none_or(|d| match d.clase {
+                ClaseDespacho::Archivo => true,
+                ClaseDespacho::Edificio => !d.publico,
+                _ => false,
+            });
+            if falta {
+                // Lo que hay con ese nombre en otro sitio, o el despacho desde el que se busca.
+                let Some(d) = d.or_else(|| buscar(nombre).and(puerta(desde))) else {
+                    return Err(mal!(
+                        "no hay ningún despacho `{entera}`: falta un `despacho` antes"
+                    ));
+                };
+                camino.push(d.tarjeta.clone());
+                let motivo = match d.clase {
+                    ClaseDespacho::Archivo => {
+                        format!("`{nombre}.rs` existe, pero falta `mod {nombre};`")
+                    }
+                    ClaseDespacho::Edificio => {
+                        format!("`{nombre}` es otro *crate*, y `Cargo.toml` no lo apunta")
+                    }
+                    _ => format!("dentro de `{desde}` no hay ningún `{nombre}`"),
+                };
+                let codigo = if en_use { "E0432" } else { "E0433" };
+                let id = d.tarjeta.clone();
+                self.no_se_llega(camino, codigo, EstadoTarjeta::Falta, motivo, &id);
+                return Ok(None);
+            }
+            let Some(d) = d else { break };
+            camino.push(d.tarjeta.clone());
+            // Lo privado se ve en todo el módulo en el que está, aunque esté dentro de un tipo.
+            let mut modulo = entera.as_str();
+            loop {
+                modulo = modulo.partido_al_final("::").map_or("", |(padre, _)| padre);
+                if buscar(modulo).is_none_or(|m| m.clase == ClaseDespacho::Modulo) {
+                    break;
+                }
+            }
+            let sobra = desde.strip_prefix(modulo);
+            let es_de_dentro =
+                sobra.is_some_and(|s| modulo.is_empty() || s.is_empty() || s.starts_with("::"));
+            if !d.publico && !es_de_dentro {
+                let quien = if desde.is_empty() { "la raíz" } else { desde };
+                let motivo = format!("`{entera}` es privado: desde {quien} no se puede pasar");
+                let codigo = if d.clase == ClaseDespacho::Campo {
+                    "E0616"
+                } else {
+                    "E0603"
+                };
+                self.no_se_llega(camino, codigo, EstadoTarjeta::Mal, motivo, &d.tarjeta);
+                return Ok(None);
+            }
+            final_ = Some(d.tarjeta.clone());
+            aqui = entera;
+            if d.clase == ClaseDespacho::Visita {
+                // La tarjeta ya sabe el camino.
+                aqui = d.nota.clone().unwrap_or_default();
+                final_ = buscar(&aqui).map(|d| d.tarjeta.clone());
+                camino.extend(final_.clone());
+            } else if d.clase == ClaseDespacho::Edificio {
+                // Lo que hay dentro de otro edificio no se dibuja.
+                aqui = ruta.into();
+                break;
+            }
+        }
+        for id in &camino {
+            self.poner_estado(id, EstadoTarjeta::Activa);
+        }
+        self.e.definiciones.camino = camino;
+        Ok(final_.map(|id| (aqui, id)))
+    }
+
+    fn no_se_llega(
+        &mut self,
+        camino: Vec<Id>,
+        codigo: &str,
+        estado: EstadoTarjeta,
+        motivo: String,
+        donde: &Id,
+    ) {
+        for id in &camino {
+            self.poner_estado(id, EstadoTarjeta::Activa);
+        }
+        self.poner_estado(donde, estado);
+        self.e.definiciones.camino = camino;
+        self.falla(codigo, &[], format!("{motivo}."), donde, Vec::new());
     }
 
     // -----------------------------------------------------------------------------------------
@@ -994,4 +1103,12 @@ fn como_son(sobre: &str, puertas: &[String], forma: FormaRampas, apagadas: &[usi
         ));
     }
     frase
+}
+/// `nombre` dentro del módulo `padre`; vacío, la raíz.
+fn dentro_de(padre: &str, nombre: &str) -> String {
+    if padre.is_empty() {
+        nombre.into()
+    } else {
+        format!("{padre}::{nombre}")
+    }
 }

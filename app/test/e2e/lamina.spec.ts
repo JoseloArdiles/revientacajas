@@ -333,6 +333,37 @@ test('casino: la ficha baja por la primera rampa en la que encaja, y la aguja de
 	await expect(formas).not.toContainText('Portero');
 });
 
+test('ayuntamiento: el camino va de puerta en puerta y se corta en la que está cerrada', async ({ page }) => {
+	/** ¿Está `cual` delante de esa puerta, y no delante de otra? */
+	const enLaPuerta = async (cual: Locator, puerta: Locator) => {
+		const [a, b] = [await cual.boundingBox(), await puerta.boundingBox()];
+		if (!a || !b) return false;
+		const [x, y] = [a.x + a.width / 2, a.y + a.height / 2];
+		return x > b.x && x < b.x + b.width / 3 && y > b.y && y < b.y + b.height;
+	};
+	const despacho = (nombre: string) => page.locator('.nodo.despacho').filter({ hasText: nombre }).last();
+	const camino = page.locator('.nodo.camino');
+
+	await abrir(page, 'G10-la-puerta-cerrada');
+	for (let i = 1; i < 3; i++) await adelante(page).click();
+	await expect(page.locator('.nodo.despacho')).toHaveCount(3);
+	await expect(camino).toHaveCount(0);
+	await adelante(page).click();
+	await expect(camino.locator('.tope')).toHaveCount(1);
+	await expect.poll(() => enLaPuerta(camino.locator('.tope'), despacho('precio_estetoscopio'))).toBe(true);
+
+	const formas = page.locator('details', { hasText: 'Qué significa cada forma' });
+	await formas.locator('summary').click();
+	for (const forma of ['Puerta cerrada', 'Camino cortado']) await expect(formas).toContainText(forma);
+	await expect(formas).not.toContainText('Sobre lacrado');
+
+	// El de dentro sí entra en el despacho de su departamento padre.
+	await abrir(page, 'G10-subir-al-departamento-padre');
+	for (let i = 1; i < 8; i++) await adelante(page).click();
+	await expect(camino.locator('.tope')).toHaveCount(0);
+	await expect.poll(() => enLaPuerta(camino.locator('.punta'), despacho('PRECIO_BASE'))).toBe(true);
+});
+
 test('cocheras: el tranvía va de parada en parada y la tabla de traza se rellena', async ({ page }) => {
 	await abrir(page, 'G04-las-paradas-del-for');
 	const donde = async () => (await page.locator('[data-id="tranvia"]').boundingBox())?.x ?? 0;

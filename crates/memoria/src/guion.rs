@@ -37,6 +37,10 @@ pub struct Guion {
     /// Líneas con código que el guion salta a propósito, cada una con su motivo.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub lineas_sin_paso: Vec<LineaSinPaso>,
+    /// Los demás archivos del programa, para la lámina que da de alta un módulo con `mod tienda;`. Solo los usa la CI,
+    /// que compila el programa entero.
+    #[serde(default, rename = "archivo", skip_serializing)]
+    pub archivos: Vec<ArchivoDelGuion>,
     /// Los pasos, en el orden en que se recorren con la manivela.
     #[serde(rename = "paso")]
     pub pasos: Vec<Paso>,
@@ -44,9 +48,18 @@ pub struct Guion {
 json::campos! {
     Guion {
         id, titulo, escena, codigo, resultado, sonda, simplificado, pasos = "paso";
-        optimizado, lineas_sin_paso
+        optimizado, lineas_sin_paso, archivos
     }
 }
+
+/// `src/tienda.rs` y lo que hay escrito en él.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ArchivoDelGuion {
+    pub ruta: String,
+    pub contenido: String,
+}
+json::campos! { ArchivoDelGuion { ruta, contenido } }
 
 /// Una línea de código sin paso, y por qué.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -340,14 +353,32 @@ json::campos! { Exigencia { metodo, linea } }
 
 /// Qué es cada despacho del organigrama.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(rename_all = "snake_case")]
 pub enum ClaseDespacho {
+    /// Un departamento.
     Modulo,
+    /// `main` es la puerta a la calle.
     Funcion,
-    Tipo,
+    Constante,
+    /// `struct` y `enum`.
+    Formulario,
+    Selector,
     Campo,
+    /// Las de un `enum` se ven siempre que se ve el `enum`.
+    Variante,
+    /// `tienda.rs` antes de que nadie escriba `mod tienda;`: está en la carpeta, pero no en el organigrama.
+    Archivo,
+    /// Otro *crate*: `rand`. Público si está apuntado en `Cargo.toml`.
+    Edificio,
+    /// Una tarjeta de visita. No se pone con `despacho`: la deja `tarjeta_de_visita`.
+    Visita,
 }
-json::nombres! { ClaseDespacho { Modulo, Funcion, Tipo, Campo } }
+json::nombres! {
+    ClaseDespacho {
+        Modulo, Funcion, Constante, Formulario, Selector, Campo, Variante, Archivo, Edificio, Visita
+    }
+}
 
 /// Las cuatro paradas de la máquina del Escribano.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -652,16 +683,25 @@ pub enum Op {
     Acabar,
 
     // -- Escena `organigrama` -----------------------------------------------------------------
-    /// Un despacho: un módulo, una función, un tipo o un campo. `ruta`: `banda::plan`.
+    /// Un despacho: un módulo o algo de dentro. `ruta`: la entera, desde la raíz, como `banda::plan`. El módulo de un
+    /// `archivo` que ya está puesto lo da de alta.
     Despacho {
         ruta: String,
         clase: ClaseDespacho,
         #[serde(default, skip_serializing_if = "es_falso")]
         publico: bool,
     },
-    /// Pedir algo por su ruta, desde un módulo (vacío: la raíz).
+    /// Pedir algo desde un módulo (vacío: la raíz). `ruta`: tal como está escrita, con su `crate::` o su `super::`.
     Visitar {
         ruta: String,
+        #[serde(default, skip_serializing_if = "String::is_empty")]
+        desde: String,
+    },
+    /// `use ruta;` o `use ruta as como;`, dentro del módulo `desde`.
+    TarjetaDeVisita {
+        ruta: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        como: Option<String>,
         #[serde(default, skip_serializing_if = "String::is_empty")]
         desde: String,
     },
@@ -720,6 +760,7 @@ json::variantes! {
         Cinta { de, estaciones }, Arrancar { con }, Pasar { pieza, pasos }, Recoger { resultado },
         Circuito { bucle, tipo; paradas }, Frenar { valor, a, etiqueta }, Saltar { etiqueta }, Acabar,
         Despacho { ruta, clase; publico }, Visitar { ruta; desde },
+        TarjetaDeVisita { ruta, como; desde },
         Insignia { nombre; exige, regala }, Otorgar { insignia, a; metodos },
         Tallar { funcion, tipo, insignias }, Ensayo { nombre, pasa, mensaje },
         Etapa { etapa, texto },

@@ -1,0 +1,39 @@
+# Guion G10-la-puerta-cerrada: lo que no lleva `pub` es privado (C10.3). Es el programa de R10.1. E0603 en la línea 8.
+id = "G10-la-puerta-cerrada"
+titulo = "Una puerta sin letrero: el camino se corta"
+escena = "organigrama"
+codigo = '''
+mod tienda {
+    fn precio_estetoscopio() -> u32 {
+        40
+    }
+}
+
+fn main() {
+    println!("{}", tienda::precio_estetoscopio());
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0603", linea = 8 }] }
+lineas_sin_paso = [
+    { linea = 3, motivo = "no se llega a pedir" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "despacho", ruta = "tienda", clase = "modulo" }]
+narracion = "Un departamento, `tienda`. Está en la entrada del edificio, a la vista de todos."
+
+[[paso]]
+linea = 2
+ops = [{ op = "despacho", ruta = "tienda::precio_estetoscopio", clase = "funcion" }]
+narracion = "Dentro, un despacho. No lleva `pub`, así que su puerta está cerrada para los de fuera."
+
+[[paso]]
+linea = 7
+ops = [{ op = "despacho", ruta = "main", clase = "funcion" }]
+narracion = "`main` está fuera de `tienda`."
+
+[[paso]]
+linea = 8
+ops = [{ op = "visitar", ruta = "tienda::precio_estetoscopio" }]
+narracion = "Hasta `tienda` se llega. La puerta de dentro es privada, y ahí se para: E0603. Con `pub fn` tendría su letrero."

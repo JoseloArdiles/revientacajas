@@ -159,6 +159,7 @@ impl<'a> Pasada<'a> {
         self.escena.hueco = None;
         self.escena.bascula = None;
         self.escena.viajes.clear();
+        self.escena.definiciones.camino.clear();
         for t in &mut self.escena.talleres {
             t.entra.clear();
             // Lo que entregó sigue en el mostrador hasta que termina.

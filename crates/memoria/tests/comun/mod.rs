@@ -4,10 +4,11 @@
 
 use std::path::{Path, PathBuf};
 
-use memoria::guion::{ErrorDeclarado, LineaSinPaso, ResultadoDeclarado};
+use memoria::guion::{ArchivoDelGuion, ErrorDeclarado, LineaSinPaso, ResultadoDeclarado};
 use memoria::{
     Ejecucion, ErrorCompilador, Fin, Guion, Op, Paso, Realidad, Veredicto, leer_toml, validar,
 };
+use taller::compilar::{Archivo, Opciones, compilar_archivos};
 use taller::ejecutar::Ejecutor;
 use taller::{EstadoTaller, FinPrograma, Rustc, buscar_rustc};
 
@@ -102,6 +103,8 @@ struct Caso {
     #[serde(default)]
     optimizado: bool,
     codigo: String,
+    #[serde(default)]
+    archivos: Vec<ArchivoDelGuion>,
     pasos: Vec<(u16, Vec<Op>)>,
 }
 
@@ -154,6 +157,7 @@ impl Caso {
             simplificado: None,
             optimizado: self.optimizado,
             lineas_sin_paso: Vec::new(),
+            archivos: self.archivos,
             pasos: self
                 .pasos
                 .into_iter()
@@ -184,17 +188,17 @@ impl Caso {
 
 /// Compila y ejecuta un guion con el taller: el programa, su sonda y sus ensayos.
 pub fn realidad(rustc: &Rustc, ejecutor: &Ejecutor, guion: &Guion) -> Realidad {
-    let (veredicto, mut programa) = compilar_y_ejecutar(rustc, ejecutor, &guion.codigo);
+    let (veredicto, mut programa) =
+        compilar_y_ejecutar(rustc, ejecutor, &guion.codigo, &guion.archivos);
     if guion.optimizado && programa.is_some() {
         programa = Some(ejecutar_optimizado(rustc, ejecutor, guion));
     }
-    let sonda =
-        guion.sonda.as_ref().map(
-            |codigo| match compilar_y_ejecutar(rustc, ejecutor, codigo) {
-                (_, Some(ejecucion)) => Ok(ejecucion),
-                (veredicto, None) => Err(veredicto.describir()),
-            },
-        );
+    let sonda = guion.sonda.as_ref().map(|codigo| {
+        match compilar_y_ejecutar(rustc, ejecutor, codigo, &[]) {
+            (_, Some(ejecucion)) => Ok(ejecucion),
+            (veredicto, None) => Err(veredicto.describir()),
+        }
+    });
     let ensayos = if guion.escena == "ensayos" {
         let informe = taller::propias::probar(rustc, &guion.codigo);
         let pruebas = informe.pruebas.iter();
@@ -233,8 +237,12 @@ fn compilar_y_ejecutar(
     rustc: &Rustc,
     ejecutor: &Ejecutor,
     codigo: &str,
+    mas: &[ArchivoDelGuion],
 ) -> (Veredicto, Option<Ejecucion>) {
-    let compilado = taller::compilar::compilar(rustc, codigo).expect("el taller funciona");
+    let mut archivos = vec![Archivo::new("src/main.rs", codigo)];
+    archivos.extend(mas.iter().map(|a| Archivo::new(&a.ruta, &a.contenido)));
+    let compilado = compilar_archivos(rustc, &archivos, &Opciones::default());
+    let compilado = compilado.expect("el taller funciona");
     if !compilado.compila {
         return (lo_que_dice(&compilado), None);
     }

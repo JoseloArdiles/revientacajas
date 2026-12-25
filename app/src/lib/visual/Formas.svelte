@@ -14,6 +14,14 @@
 		| 'cajon'
 		| 'apagada'
 		| 'falta'
+		| 'puerta'
+		| 'letrero'
+		| 'sobre'
+		| 'tarjeta'
+		| 'suelto'
+		| 'edificio'
+		| 'camino'
+		| 'cortado'
 		| 'dueno'
 		| 'visita'
 		| 'obra'
@@ -25,7 +33,7 @@
 	export function formasDe(pasos: readonly PasoGuion[]): Forma[] {
 		const salen = new Set<Forma>();
 		for (const { pieza, halo } of pasos.flatMap((p) => p.disposicion.nodos)) {
-			if (halo) salen.add('halo');
+			if (halo && pieza.clase !== 'camino') salen.add('halo');
 			if (pieza.clase === 'pase') salen.add(pieza.tipo);
 			else if (pieza.clase === 'campo' && pieza.movido) salen.add('movido');
 			else if (pieza.clase === 'taquilla' && pieza.estado.estado === 'vaciada') salen.add('vaciada');
@@ -35,6 +43,15 @@
 				if (pieza.valor === '()') salen.add('caja-vacia');
 			} else if (pieza.clase === 'selector') salen.add(pieza.apartado ? 'apartado' : 'selector');
 			else if (pieza.clase === 'ficha') salen.add('ficha');
+			else if (pieza.clase === 'camino') salen.add(pieza.cortado ? 'cortado' : 'camino');
+			else if (pieza.clase === 'despacho') {
+				if (pieza.despacho === 'visita') salen.add('tarjeta');
+				else if (pieza.despacho === 'archivo') salen.add('suelto');
+				else if (pieza.despacho === 'edificio') salen.add('edificio');
+				else if (pieza.despacho !== 'variante' && pieza.publico) salen.add('letrero');
+				else if (pieza.despacho === 'campo') salen.add('sobre');
+				else if (pieza.despacho !== 'variante' && pieza.nombre !== 'main') salen.add('puerta');
+			}
 			else if (pieza.clase === 'rampa') {
 				if (pieza.estado === 'mal') salen.add('no-encaja');
 				if (pieza.estado === 'apagada' || pieza.estado === 'falta') salen.add(pieza.estado);
@@ -104,6 +121,46 @@
 			'falta',
 			'Rampa que falta',
 			'Contorno rojo a trazos y un «?»: hay una posición sin rampa, y el Escribano no deja empezar.'
+		],
+		[
+			'puerta',
+			'Puerta cerrada',
+			'Una puerta con su pomo: es privada. Solo pasa quien trabaja en ese departamento o en uno de los que tiene dentro.'
+		],
+		[
+			'letrero',
+			'Atención al público, `pub`',
+			'Una ventanilla y una chapa que dice `pub`: desde fuera también se puede pedir.'
+		],
+		[
+			'sobre',
+			'Sobre lacrado',
+			'Un campo sin `pub`: el formulario se entrega, pero ese dato va cerrado con lacre.'
+		],
+		[
+			'tarjeta',
+			'Tarjeta de visita, `use`',
+			'Una tarjeta con la ruta entera debajo: desde ese departamento basta con decir el último nombre.'
+		],
+		[
+			'suelto',
+			'Archivo sin dar de alta',
+			'Una hoja a trazos, fuera del edificio: el archivo existe, pero nadie ha escrito su `mod`.'
+		],
+		[
+			'edificio',
+			'Otro edificio',
+			'Una fachada: otro *crate*. A trazos, si no está apuntado en `Cargo.toml`.'
+		],
+		[
+			'camino',
+			'Camino',
+			'Una línea de latón de puerta en puerta: la ruta, nombre a nombre. La flecha es a dónde llega.'
+		],
+		[
+			'cortado',
+			'Camino cortado',
+			'La misma línea con una ✕ al final: esa puerta no se abre, o detrás no hay nada con ese nombre.'
 		],
 		[
 			'dueno',
@@ -189,6 +246,27 @@
 					<path d="M32 11l11 19H21zM32 18v5m0 3v.5" />
 				{:else if forma === 'falta'}
 					<path class="mal" d="M27 17q0 -5 5 -5t5 5q0 3 -5 5v3m0 5v.5" />
+				{:else if forma === 'puerta'}
+					<path d="M24 10h16v24H24z" />
+					<circle class="relleno" cx="36" cy="22" r="1.6" />
+				{:else if forma === 'letrero'}
+					<path d="M14 24v-12h16v12M11 24h22v4H11zM15 28v6M29 28v6" />
+					<rect class="relleno" x="38" y="15" width="16" height="9" rx="2" />
+				{:else if forma === 'sobre'}
+					<path d="M19 13h26v18H19zM19 13l13 10l13 -10" />
+					<circle class="mal lacre" cx="32" cy="23" r="4" />
+				{:else if forma === 'tarjeta'}
+					<path d="M16 13h32v18H16zM21 19h14M21 25h21" />
+				{:else if forma === 'suelto'}
+					<path class="trazos" d="M23 10h12l6 6v18H23z" />
+					<path d="M28 21h8M28 27h8" />
+				{:else if forma === 'edificio'}
+					<path d="M18 19l14 -8l14 8zM21 19v15h22V19M27 23v7M32 23v7M37 23v7" />
+				{:else if forma === 'camino'}
+					<path d="M14 32V14h24M38 9l9 5l-9 5z" />
+				{:else if forma === 'cortado'}
+					<path d="M14 32V14h20" />
+					<path class="mal" d="M39 9l10 10m0 -10l-10 10" />
 				{:else if forma === 'halo'}
 					<rect class="dentro" x="11" y="11" width="42" height="22" rx="3" />
 				{/if}
@@ -230,14 +308,16 @@
 	svg:not(.movido) .caja {
 		fill: var(--pizarra);
 	}
-	:is(.ventanilla, .fotocopia, .salida, .caja-vacia) {
+	:is(.ventanilla, .fotocopia, .salida, .caja-vacia, .camino, .cortado) {
 		--color: var(--laton);
 	}
-	:is(.selector, .apartado, .ficha, .no-encaja, .portero, .cajon) {
+	:is(.selector, .apartado, .ficha, .no-encaja, .portero, .cajon),
+	:is(.puerta, .letrero, .sobre, .tarjeta, .suelto, .edificio) {
 		--color: var(--texto-tenue);
 	}
-	:is(.ventanilla, .fotocopia, .salida, .caja-vacia, .selector, .apartado, .ficha, .no-encaja, .portero, .cajon)
-		.caja {
+	:is(.ventanilla, .fotocopia, .salida, .caja-vacia, .camino, .cortado) .caja,
+	:is(.selector, .apartado, .ficha, .no-encaja, .portero, .cajon) .caja,
+	:is(.puerta, .letrero, .sobre, .tarjeta, .suelto, .edificio) .caja {
 		stroke: var(--borde);
 		stroke-width: 1.5;
 	}
@@ -266,6 +346,14 @@
 	.mal {
 		stroke: var(--error);
 		stroke-width: 3;
+	}
+	.lacre {
+		fill: var(--error);
+		stroke: none;
+	}
+	.trazos {
+		stroke-dasharray: 5 4;
+		stroke-linecap: butt;
 	}
 	.rayas {
 		stroke-width: 5;

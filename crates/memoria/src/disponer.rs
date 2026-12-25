@@ -16,7 +16,8 @@
 //! - **Llaves y pases.** Un icono en el sitio que los guarda; un pase temporal flota junto al
 //!   casillero del dueño. Cada uno con su conector (una curva de Bézier) hasta lo que abre o mira.
 //! - **Tablero.** Las rampas, la cinta, el organigrama... van encima de todo, en filas de tarjetas.
-//! - **Rampas.** El tablero de un `match` tiene su propio dibujo: ver `disponer/rampas.rs`.
+//! - **Rampas y organigrama.** El tablero de un `match` y el de los módulos tienen su propio dibujo: ver
+//!   `disponer/rampas.rs` y `disponer/organigrama.rs`.
 //! - **Talleres.** En la escena `taller`, encima del mostrador, cada función con una ventanilla por
 //!   parámetro a la izquierda y su mostrador de salida a la derecha. Las zonas, una encima de otra, como
 //!   en `molde`. Lo que cambia de sitio en el paso (una fotocopia, el resultado) lleva su cordel.
@@ -36,9 +37,10 @@ use crate::escena::{
     Destino, Escena, EstadoCasillero, EstadoTaquilla, EstadoTarjeta, FormaTaquilla, Id, Pase,
     Tablero,
 };
-use crate::guion::TipoPase;
+use crate::guion::{ClaseDespacho, TipoPase};
 use crate::tipos::{self, Molde};
 
+mod organigrama;
 mod rampas;
 
 /// Ancho de referencia: la columna de la lámina en escritorio.
@@ -283,6 +285,21 @@ pub enum Pieza {
     Ficha {
         valor: String,
     },
+    /// Un despacho del organigrama o un módulo, con sus despachos dentro. El nombre va en la primera fila.
+    Despacho {
+        despacho: ClaseDespacho,
+        nombre: String,
+        /// Debajo del nombre: el archivo de un módulo que tiene el suyo, o adónde lleva una tarjeta de visita.
+        nota: Option<String>,
+        publico: bool,
+        estado: EstadoTarjeta,
+    },
+    /// Por dónde se ha ido para pedir algo, de puerta en puerta.
+    Camino {
+        puntos: Vec<Punto>,
+        /// No se llega: la última puerta está cerrada, o no hay ninguna.
+        cortado: bool,
+    },
     /// Una pieza de un tablero, un aviso o la linterna. El texto ya viene partido en renglones.
     Tarjeta {
         tarjeta: ClaseTarjeta,
@@ -479,6 +496,7 @@ pub fn disponer_con(escena: &Escena, ancho: i32, reserva: Reserva) -> (Disposici
         usa.alto_tablero = match tablero.clase {
             ClaseTablero::Vias => plano.colocar_vias(tablero, zona, reservado),
             ClaseTablero::Rampas => plano.colocar_rampas(tablero, zona, reservado),
+            ClaseTablero::Organigrama => plano.colocar_organigrama(tablero, zona, reservado),
             _ => plano.colocar_tablero(tablero, zona, reservado),
         };
         y += usa.alto_tablero.max(reserva.alto_tablero) + HUECO;
@@ -637,7 +655,7 @@ impl Plano<'_> {
         let titulo = match tablero.clase {
             ClaseTablero::Rampas => "Rampas (match)",
             ClaseTablero::Cinta => "Cinta (iterador)",
-            ClaseTablero::Organigrama => "Organigrama (módulos)",
+            ClaseTablero::Organigrama => "Organigrama",
             ClaseTablero::Insignias => "Insignias (traits)",
             ClaseTablero::Ensayos => "Ensayos (pruebas)",
             ClaseTablero::Maquina => "La máquina del Escribano",

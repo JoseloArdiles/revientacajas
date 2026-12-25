@@ -7,6 +7,8 @@
 
 use rustc_lexer::{FrontmatterAllowed, TokenKind, tokenize};
 
+use crate::texto::Texto;
+
 /// Un nombre escrito en el código.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Nombre {
@@ -25,17 +27,17 @@ pub fn nombres(codigo: &str) -> Vec<Nombre> {
     let mut resto = codigo;
     while !resto.is_empty() {
         let (trozo, largo) = primer_trozo(resto);
-        let (texto, siguiente) = resto.split_at(largo);
+        let (texto, siguiente) = (resto.hasta(largo), resto.desde(largo));
         match trozo {
             Trozo::Nombre => nombres.push(Nombre {
-                texto: texto.trim_start_matches("r#").into(),
+                texto: texto.strip_prefix("r#").unwrap_or(texto).into(),
                 linea,
                 columna,
             }),
             Trozo::Cadena => {
                 for (sitio, nombre) in argumentos_en_linea(texto) {
                     // Una cadena puede seguir en la línea de abajo.
-                    let (l, c) = avanzar(linea, columna, &texto[..sitio]);
+                    let (l, c) = avanzar(linea, columna, texto.hasta(sitio));
                     nombres.push(Nombre {
                         texto: nombre.into(),
                         linea: l,
@@ -93,21 +95,22 @@ fn primer_trozo(codigo: &str) -> (Trozo, usize) {
     }
     if primera == '\'' {
         // `'x'` y `'\n'` son letras; `'a`, la marca de una vida.
-        let mut letras = codigo[1..].chars();
+        let mut letras = codigo.desde(1).chars();
         let escapada = letras.next() == Some('\\');
         return (
             Trozo::Otro,
             if escapada || letras.next() == Some('\'') {
                 hasta_el_cierre(codigo, '\'')
             } else {
-                1 + mientras(&codigo[1..], sigue)
+                1 + mientras(codigo.desde(1), sigue)
             },
         );
     }
     if primera.is_ascii_digit() {
         // Con su sufijo (`5u32`) y sus decimales, pero sin tocar `1..4` ni `2.pow(3)`.
         let largo = mientras(codigo, sigue);
-        let decimales = codigo[largo..]
+        let decimales = codigo
+            .desde(largo)
             .strip_prefix('.')
             .filter(|t| t.starts_with(|c: char| c.is_ascii_digit()))
             .map_or(0, |t| 1 + mientras(t, sigue));
@@ -119,7 +122,7 @@ fn primer_trozo(codigo: &str) -> (Trozo, usize) {
 
     // Una palabra. Pegada a unas comillas, puede ser el principio de una cadena: `r"..."`, `b'x'`...
     let largo = mientras(codigo, sigue);
-    let (palabra, detras) = codigo.split_at(largo);
+    let (palabra, detras) = (codigo.hasta(largo), codigo.desde(largo));
     let trozo = if palabra == "r" {
         Trozo::Cadena
     } else {
@@ -128,16 +131,16 @@ fn primer_trozo(codigo: &str) -> (Trozo, usize) {
     match palabra {
         "r" | "br" | "cr" => {
             let vallas = mientras(detras, |c| c == '#');
-            if let Some(dentro) = detras[vallas..].strip_prefix('"') {
-                let cierre = format!("\"{}", &detras[..vallas]);
-                let fin = dentro.find(&cierre).map_or(codigo.len(), |donde| {
+            if let Some(dentro) = detras.desde(vallas).strip_prefix('"') {
+                let cierre = format!("\"{}", detras.hasta(vallas));
+                let fin = dentro.donde(&cierre).map_or(codigo.len(), |donde| {
                     largo + vallas + 1 + donde + cierre.len()
                 });
                 return (trozo, fin);
             }
             // `r#type`: un nombre que coincide con una palabra de Rust.
-            if palabra == "r" && vallas == 1 && detras[1..].starts_with(sigue) {
-                return (Trozo::Nombre, 2 + mientras(&detras[1..], sigue));
+            if palabra == "r" && vallas == 1 && detras.desde(1).starts_with(sigue) {
+                return (Trozo::Nombre, 2 + mientras(detras.desde(1), sigue));
             }
         }
         "b" | "c" if detras.starts_with('"') => {
@@ -344,7 +347,7 @@ fn argumentos_en_linea(cadena: &str) -> Vec<(usize, &str)> {
         while let Some((i, c)) = letras.next_if(|(_, c)| de_nombre(*c)) {
             fin = i + c.len_utf8();
         }
-        let nombre = &cadena[inicio..fin];
+        let nombre = cadena.hasta(fin).desde(inicio);
         if !nombre.is_empty() && !nombre.starts_with(|c: char| c.is_ascii_digit()) {
             nombres.push((inicio, nombre));
         }

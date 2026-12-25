@@ -7,6 +7,7 @@ use crate::escena::{
     EstadoTaquilla, FormaTaquilla, Id, Pase, Percha, Rotulo, Taquilla,
 };
 use crate::guion::{Prestamo, TipoPase, Valor};
+use crate::texto::Texto;
 use crate::tipos;
 
 /// Un valor ya puesto en la escena, a falta de guardarlo en su sitio.
@@ -773,7 +774,7 @@ fn sin_tramo(de: &str, desde: usize, hasta: usize) -> String {
 
 /// `segundos: u32` → `Some("segundos")` y `u32`; `u32` → `None` y `u32`.
 fn tipo_del_dato(dato: &str) -> (Option<&str>, &str) {
-    match dato.split_once(": ") {
+    match dato.partido(": ") {
         Some((nombre, tipo)) => (Some(nombre.trim()), tipo.trim()),
         None => (None, dato),
     }

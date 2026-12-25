@@ -166,6 +166,7 @@ mod pruebas {
             simplificado: None,
             optimizado: false,
             lineas_sin_paso: Vec::new(),
+            archivos: Vec::new(),
             pasos: pasos.collect(),
         })
         .unwrap()

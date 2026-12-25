@@ -90,7 +90,7 @@ impl Lector<'_> {
                     ("true", Valor::Logico(true)),
                     ("false", Valor::Logico(false)),
                 ] {
-                    if self.texto[self.puesto..].starts_with(palabra) {
+                    if self.resto().starts_with(palabra) {
                         self.puesto += palabra.len();
                         return Ok(valor);
                     }
@@ -180,11 +180,16 @@ impl Lector<'_> {
         }
     }
 
+    /// Lo que queda por leer. Con `get`: cortar con `[..]` trae las tablas de su mensaje de error (6.12.1).
+    fn resto(&self) -> &str {
+        self.texto.get(self.puesto..).unwrap_or_default()
+    }
+
     fn cadena(&mut self) -> Result<String, Error> {
         self.puesto += 1;
         let mut cadena = String::new();
         loop {
-            let resto = &self.texto[self.puesto..];
+            let resto = self.resto();
             // Hasta la comilla o la barra, tal cual. Las dos ocupan un byte: no se parte ninguna letra.
             let fin = resto
                 .bytes()
@@ -192,9 +197,10 @@ impl Lector<'_> {
             let Some(fin) = fin else {
                 return Err(self.mal("hay un texto sin cerrar"));
             };
-            cadena.push_str(&resto[..fin]);
+            cadena.push_str(resto.get(..fin).unwrap_or_default());
+            let ultima = resto.as_bytes()[fin];
             self.puesto += fin + 1;
-            match resto.as_bytes()[fin] {
+            match ultima {
                 b'"' => return Ok(cadena),
                 b'\\' => cadena.push(self.escapada()?),
                 _ => return Err(self.mal("hay un salto de línea dentro de un texto")),
@@ -216,9 +222,7 @@ impl Lector<'_> {
             Some(b'u') => {
                 let mut codigo = self.cuatro_cifras()?;
                 // Las letras que no caben en 16 bits van en dos mitades.
-                if (0xD800..0xDC00).contains(&codigo)
-                    && self.texto[self.puesto..].starts_with("\\u")
-                {
+                if (0xD800..0xDC00).contains(&codigo) && self.resto().starts_with("\\u") {
                     self.puesto += 2;
                     let segunda = self.cuatro_cifras()?;
                     if (0xDC00..0xE000).contains(&segunda) {

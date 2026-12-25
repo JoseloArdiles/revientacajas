@@ -1,0 +1,67 @@
+# Guion G10-subir-al-departamento-padre: `super::`, y el de dentro ve lo de sus antepasados (C10.5). Es el programa de R10.3. Compila.
+id = "G10-subir-al-departamento-padre"
+titulo = "Subir al departamento padre: super::"
+escena = "organigrama"
+codigo = '''
+mod mercado {
+    const PRECIO_BASE: u32 = 80;
+
+    pub mod tuerto {
+        pub fn rebaja() -> u32 {
+            super::PRECIO_BASE / 2
+        }
+    }
+}
+
+use mercado::tuerto;
+
+fn main() {
+    println!("{}", tuerto::rebaja());
+}
+'''
+resultado = { tipo = "compila", salida = "40\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "despacho", ruta = "mercado", clase = "modulo" }]
+narracion = "El departamento `mercado`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "despacho", ruta = "mercado::PRECIO_BASE", clase = "constante" }]
+narracion = "Su precio base, sin `pub`: solo para los de la casa."
+
+[[paso]]
+linea = 4
+ops = [{ op = "despacho", ruta = "mercado::tuerto", clase = "modulo", publico = true }]
+narracion = "Dentro, otro departamento: el puesto del Tuerto. Este sí atiende al público."
+
+[[paso]]
+linea = 5
+ops = [{ op = "despacho", ruta = "mercado::tuerto::rebaja", clase = "funcion", publico = true }]
+narracion = "Y su ventanilla, `rebaja`."
+
+[[paso]]
+linea = 11
+ops = [{ op = "tarjeta_de_visita", ruta = "mercado::tuerto" }]
+narracion = "Una tarjeta de visita: en la entrada, desde ahora basta con decir `tuerto`."
+
+[[paso]]
+linea = 13
+ops = [{ op = "despacho", ruta = "main", clase = "funcion" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 14
+ops = [{ op = "visitar", ruta = "tuerto::rebaja" }]
+narracion = "La tarjeta lleva hasta el puesto, y allí se pide la rebaja. Los dos llevan `pub`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "visitar", ruta = "super::PRECIO_BASE", desde = "mercado::tuerto" }]
+narracion = "`super::` sube a `mercado`. La puerta es privada, pero quien trabaja dentro puede pasar. 80 entre 2 son 40."
+
+[[paso]]
+linea = 14
+ops = [{ op = "imprimir", texto = "40" }]
+narracion = "Desde `main`, en cambio, `mercado::PRECIO_BASE` no se abriría."

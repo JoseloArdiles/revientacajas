@@ -1,0 +1,22 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: `mercado` es privado.
+── Paso 2 · línea 2
+   Línea 2: `mercado::PRECIO_BASE` es privado.
+── Paso 3 · línea 4
+   Línea 4: `mercado::tuerto` es para el público (`pub`).
+── Paso 4 · línea 5
+   Línea 5: `mercado::tuerto::rebaja` es para el público (`pub`).
+── Paso 5 · línea 11
+   Línea 11: En adelante, `tuerto` es `mercado::tuerto`.
+── Paso 6 · línea 13
+   Línea 13: `main` es la puerta a la calle.
+── Paso 7 · línea 14
+   Línea 14: El camino `tuerto::rebaja` está abierto hasta el final.
+── Paso 8 · línea 6
+   Línea 6: El camino `super::PRECIO_BASE` está abierto hasta el final.
+── Paso 9 · línea 14
+   Línea 14: No cambia nada en la memoria.

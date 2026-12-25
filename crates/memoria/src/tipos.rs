@@ -4,6 +4,8 @@
 //! Los tipos llegan escritos como en el programa (`Vec<(i32, bool)>`), así que aquí se leen como
 //! texto. Los tamaños son los de un equipo de 64 bits, que es lo que dice la lámina.
 
+use crate::texto::Texto;
+
 /// Cuánto ocupa un casillero y qué cabe en él. Lo dibuja la escena `molde`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct Molde {
@@ -53,13 +55,13 @@ fn separar(lista: &str) -> Vec<&str> {
             '<' | '(' | '[' => hondo += 1,
             '>' | ')' | ']' => hondo -= 1,
             ',' if hondo == 0 => {
-                trozos.push(lista[inicio..i].trim());
+                trozos.push(lista.hasta(i).desde(inicio).trim());
                 inicio = i + 1;
             }
             _ => {}
         }
     }
-    let ultimo = lista[inicio..].trim();
+    let ultimo = lista.desde(inicio).trim();
     if !ultimo.is_empty() {
         trozos.push(ultimo);
     }
@@ -69,7 +71,8 @@ fn separar(lista: &str) -> Vec<&str> {
 /// Los tipos de dentro: `HashMap<String, i32>` → `String` e `i32`; `(u8, char)` → `u8` y `char`.
 pub(crate) fn partes(tipo: &str) -> Vec<&str> {
     let abre = tipo.find(['<', '(']).unwrap_or(tipo.len());
-    let dentro = tipo[abre..]
+    let dentro = tipo
+        .desde(abre)
         .strip_prefix(['<', '('])
         .and_then(|t| t.strip_suffix(['>', ')']));
     dentro.map(separar).unwrap_or_default()

@@ -15,6 +15,7 @@
 	//   la caja vacía `()`, una caja abierta;
 	// - la báscula: candado si se bloquea, flecha en redondo si da la vuelta, visto si cabe.
 	import type { Nodo } from '#lib/nucleo/laminas.ts';
+	import Organigrama from './Organigrama.svelte';
 	import Rampas from './Rampas.svelte';
 	import Vias from './Vias.svelte';
 
@@ -270,6 +271,8 @@
 	</g>
 {:else if DE_LAS_RAMPAS.has(p.clase)}
 	<Rampas {nodo} />
+{:else if p.clase === 'despacho' || p.clase === 'camino'}
+	<Organigrama {nodo} />
 {:else if p.clase === 'tarjeta' && DE_LAS_VIAS.has(p.tarjeta)}
 	<Vias {nodo} />
 {:else if p.clase === 'tarjeta'}

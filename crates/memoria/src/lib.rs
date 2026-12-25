@@ -46,6 +46,7 @@ pub mod lamina;
 pub mod minijuegos;
 pub mod patrones;
 pub mod resolver;
+mod texto;
 mod tipos;
 pub mod traza;
 pub mod validar;

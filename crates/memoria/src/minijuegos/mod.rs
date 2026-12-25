@@ -469,6 +469,7 @@ impl Programa {
             simplificado: None,
             optimizado: false,
             lineas_sin_paso: Vec::new(),
+            archivos: Vec::new(),
             pasos: self
                 .lineas
                 .iter_mut()

@@ -10,6 +10,7 @@ use serde::{Deserialize, Serialize};
 use super::{ClasePieza, PiezaDeJuego, Programa, VistaMinijuego};
 use crate::escena::{Contenido, Escena, FormaTaquilla};
 use crate::guion::{Op, Valor};
+use crate::texto::Texto;
 use crate::tipos;
 
 /// Las dos puertas del furgón.
@@ -44,7 +45,7 @@ impl Carga {
 
 pub(super) fn programa(cargas: &[Carga]) -> Programa {
     let mut p = Programa::nuevo("memoria");
-    if cargas.iter().any(|c| c.tipo.contains("HashMap")) {
+    if cargas.iter().any(|c| c.tipo.donde("HashMap").is_some()) {
         p.linea("use std::collections::HashMap;", None, Vec::new());
     }
     let entrar = Op::Entrar {

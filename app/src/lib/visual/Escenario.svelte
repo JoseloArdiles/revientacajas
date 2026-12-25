@@ -70,6 +70,26 @@
 		return { duration: nivel === 'reducido' ? 120 : 200 };
 	}
 
+	/** Dónde va la ✕ de la pieza que da el error, desde su esquina de arriba a la derecha. */
+	const CULPABLE: Partial<Record<Nodo['pieza']['clase'], [dx: number, dy: number]>> = {
+		puesto: [4, -14],
+		despacho: [18, 15]
+	};
+	const DESPACHOS = {
+		modulo: 'Departamento',
+		funcion: 'Despacho',
+		constante: 'Placa',
+		formulario: 'Formulario',
+		selector: 'Selector',
+		campo: 'Casilla',
+		variante: 'Posición',
+		archivo: 'Archivo sin dar de alta',
+		edificio: 'Edificio',
+		visita: 'Tarjeta de visita'
+	};
+	/** Los que pueden llevar `pub`. */
+	const DE_PUERTA = new Set(['modulo', 'funcion', 'constante', 'formulario', 'selector', 'campo']);
+
 	function descripcionPieza(n: Nodo): string | undefined {
 		const p = n.pieza;
 		switch (p.clase) {
@@ -103,6 +123,10 @@
 				return `Rampa ${p.titulo.join(' ')}${p.detalle.length > 0 ? `: ${p.detalle.join(' ')}` : ''}`;
 			case 'ficha':
 				return `Ficha ${p.valor}`;
+			case 'despacho':
+				return `${DESPACHOS[p.despacho]} ${p.nombre}${DE_PUERTA.has(p.despacho) ? (p.publico ? ', con atención al público (pub)' : ', solo para la casa') : ''}`;
+			case 'camino':
+				return p.cortado ? 'El camino se corta aquí' : 'El camino de la ruta';
 			default:
 				return undefined;
 		}
@@ -136,8 +160,8 @@
 		>
 			{#if descripcionPieza(n)}<title>{descripcionPieza(n)}</title>{/if}
 			<!-- Una parada de las cocheras no lo lleva: taparía la de al lado, y ya la señala el tranvía. Una rampa, tampoco:
-			     la señala la ficha. -->
-			{#if n.halo && n.pieza.clase !== 'rampa' && !(n.pieza.clase === 'tarjeta' && n.pieza.tarjeta === 'parada')}
+			     la señala la ficha. Ni un camino, que cruza el edificio entero. -->
+			{#if n.halo && n.pieza.clase !== 'rampa' && n.pieza.clase !== 'camino' && !(n.pieza.clase === 'tarjeta' && n.pieza.tarjeta === 'parada')}
 				<rect class="halo" x="-5" y="-5" width={n.ancho + 10} height={n.alto + 10} rx="8" />
 			{/if}
 			{#if n.marca === 'relacionada'}
@@ -158,9 +182,10 @@
 				/>
 			{/if}
 			{#if n.marca === 'culpable'}
-				<!-- En un puesto, más arriba y a la derecha: el rótulo tiene que poder leerse. -->
-				{@const [dx, dy] = n.pieza.clase === 'puesto' ? [4, -14] : [14, -10]}
-				<g class="culpable" transform="translate({n.ancho - dx} {dy})">
+				<!-- En un puesto, más arriba y a la derecha: el rótulo tiene que poder leerse. En un despacho, dentro de su
+				     fila: encima está el letrero del de al lado. -->
+				{@const [dx, dy] = CULPABLE[n.pieza.clase] ?? [14, -10]}
+				<g class="culpable" transform="translate({n.ancho - dx} {dy}) scale({n.pieza.clase === 'despacho' ? 0.7 : 1})">
 					<path d="M-8 -16 L8 -16 L16 -8 L16 8 L8 16 L-8 16 L-16 8 L-16 -8 Z" />
 					<path class="aspa" d="M-6 -6 L6 6 M6 -6 L-6 6" />
 				</g>
