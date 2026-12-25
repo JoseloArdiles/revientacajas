@@ -10,7 +10,7 @@
 	const id = $props.id();
 </script>
 
-<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false" style:--lacre={ESMALTES.esmalte_lacre?.color}>
+<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false" style:--lacre={ESMALTES.esmalte_lacre?.color} style:--telegrafo={ESMALTES.esmalte_azul_telegrafo?.color}>
 	<defs>
 		<linearGradient id="{id}-laton">
 			<stop offset="0" stop-color="var(--metal-medio)" /><stop offset=".24" stop-color="var(--metal-luz)" />
@@ -295,6 +295,32 @@
 			<path class="cordon" d="M57 40C48 32 50 22 58 18M59 40C68 32 66 22 58 18" />
 		</g>
 		<circle class="canto" cx="58" cy="19" r="4" fill="var(--lacre)" />
+	{:else if cual === 'trofeo_telegrama_enmarcado'}
+		<!-- El telegrama que volvió, enmarcado: la franja de aviso, el motivo en tiras pegadas y el sello. Delante, el cartucho en el que vino. -->
+		<path class="canto" d="M4 9H116V113H4Z" fill="url(#{id}-laton)" />
+		<path d="M4 9 13 18V104L4 113ZM4 113 13 104H107L116 113Z" fill="#000" fill-opacity=".2" />
+		<path d="M4.500 9.500H115.500L112 13H8Z" fill="#fff" fill-opacity=".35" />
+		<path class="canto" d="M13 18H107V104H13Z" fill="var(--telegrafo)" />
+		<g transform="rotate(-2 60 58)">
+			<path class="canto" d="M19 25H101V93H19Z" fill="var(--marfil-esfera)" />
+			<path d="M19.500 25.500H100.500V40.500H19.500Z" fill="var(--lacre)" />
+			<path d="M20.500 43.500H100" fill="none" stroke="var(--lacre)" stroke-width="3" stroke-dasharray="4 3.900" />
+			<text class="telegrama" x="60" y="37">Telegrama</text>
+			<!-- Lo que escribe el aparato sale en una tira, que se corta y se pega por renglones. -->
+			<path d="M24 49.500H91V56.500H24ZM24 60.500H82V67.500H24ZM24 71.500H50V78.500H24Z" fill="#fff" stroke="var(--marfil-sombra)" stroke-width=".8" />
+			<path class="renglon" d="M27 53H41M44 53H62M65 53H88M27 64H49M52 64H64M67 64H79M27 75H46" />
+			<path d="M19 25H101V93H19Z" fill="url(#{id}-luz)" />
+			<g transform="rotate(-11 68 76)" fill="none" stroke="var(--lacre)">
+				<rect x="38.500" y="66" width="59" height="20" rx="3" fill="var(--marfil-esfera)" fill-opacity=".72" stroke-width="2.800" />
+				<rect x="41.800" y="69.300" width="52.400" height="13.400" rx="1.500" stroke-width="1" />
+				<text class="devuelto" x="68" y="79.700" stroke="none">Devuelto</text>
+			</g>
+		</g>
+		<path d="M14 19H42L14 63ZM50 19H57L14 86.500V75.500Z" fill="#fff" fill-opacity=".14" />
+		<path class="canto" d="M66 100H104V114H66Z" fill="var(--granate)" />
+		<path d="M66.500 101.500H103.500V104H66.500Z" fill="#fff" fill-opacity=".28" />
+		<path class="canto" d="M73 100H77V114H73ZM93 100H97V114H93Z" fill="url(#{id}-laton)" />
+		<path class="canto" d="M60 98.500H67V115H60ZM103 98.500H110V115H103Z" fill="var(--baquelita)" />
 	{:else}
 		<path class="canto" d="M34 100H86L92 115H28Z" fill="var(--baquelita)" />
 		<path class="canto" d="M55 74H65V90L74 100H46L55 90Z" fill="url(#{id}-laton)" />
@@ -346,6 +372,14 @@
 	.sellado {
 		fill: var(--lacre);
 		font-size: 9px;
+	}
+	.telegrama {
+		fill: var(--marfil-esfera);
+		font-size: 10.5px;
+	}
+	.devuelto {
+		fill: var(--lacre);
+		font-size: 10px;
 	}
 	.ocho {
 		font-size: 50px;

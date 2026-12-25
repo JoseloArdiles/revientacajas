@@ -1,5 +1,5 @@
 <script lang="ts">
-	// El sitio donde pasa una escena (F00 a F10), dibujado como un decorado: el cielo, lo de lejos, lo de en medio y
+	// El sitio donde pasa una escena (F00 a F11), dibujado como un decorado: el cielo, lo de lejos, lo de en medio y
 	// lo de delante. De noche lo encienden las farolas; de día entra la luz por los cristales. Los que aún no tienen
 	// el suyo enseñan la ciudad.
 	//
@@ -87,6 +87,21 @@
 	const CASILLAS = [' l lc l ', 'l cl  lc', 'lc  llcl'].flatMap((fila, f) => [...fila].map((hay, c) => [hay, 48 + c * 38, 214 + f * 36] as const));
 	const conCosa = (cual: string, dibujo: (x: number, y: number) => string) =>
 		CASILLAS.filter(([hay]) => hay === cual).map(([, x, y]) => dibujo(x, y)).join('');
+	/** El clasificador de Correos, cinco filas de nueve: una carta, un fajo, un sobre de avión o nada. */
+	const CLASIFICADOR = ['cf cafc c', 'fcc fa cf', 'c fcc fca', 'fa cf ccf', 'ccf caf c'].flatMap((fila, f) => [...fila].map((hay, c) => [hay, 28 + c * 35, 192 + f * 29] as const));
+	const conCarta = (cuales: string, dibujo: (x: number, y: number) => string) =>
+		CLASIFICADOR.filter(([hay]) => cuales.includes(hay)).map(([, x, y]) => dibujo(x, y)).join('');
+	/** Por dónde van los cuatro tubos neumáticos: el primero, a la izquierda; los demás cruzan el techo, y uno baja a la mesa. */
+	const TUBOS = [
+		'M404 254V142A22 22 0 0 0 382 120H-20',
+		'M437 254V96A22 22 0 0 1 459 74H1220',
+		'M470 254V119A22 22 0 0 1 492 97H1220',
+		'M503 254V142A22 22 0 0 1 525 120H842A22 22 0 0 1 864 142V306'
+	].join('');
+	/** Lo que lleva escrito la cinta del telégrafo, en morse: el nombre de la ciudad. */
+	const HERRUMBRE = ['....', '.', '.-.', '.-.', '..-', '--', '-...', '.-.', '.']
+		.map((letra) => [...letra].map((s, i) => `${s === '.' ? 1.6 : 6} ${i === letra.length - 1 ? 7 : 2.6}`).join(' '))
+		.join(' ');
 </script>
 
 {#snippet farola(x: number, y: number, r: number)}
@@ -466,6 +481,37 @@
 	<path class="solapas" d="M-6 14 0 46 6 14M0 46V{largo}M-15 32-16 {largo}M15 32 16 {largo}" />
 {/snippet}
 
+<!-- Una lámpara de taller, de chapa esmaltada, con el borde en y = 0. -->
+{#snippet industrial(x: number)}
+	<g transform="translate({x} 170)">
+		<path class="luz" d="M-32 0H32L132 270H-132Z" />
+		<path class="hierro" d="M-2-112H2V-34H-2ZM-8-38H8V-26H-8Z" />
+		<path class="bombilla" d="M-13-3H13C13 9 7 13 0 13S-13 9-13-3Z" />
+		<path class="telegrafo" d="M-40 0C-40-17-24-25-11-30H11C24-25 40-17 40 0Z" />
+		<path class="lustre" d="M-31-7C-28-14-21-19-13-22" />
+		<path class="esfera" d="M-41-2H41V3H-41Z" />
+		{@render farola(0, 6, 170)}
+	</g>
+{/snippet}
+
+<!-- Un cartucho de los que viajan por el tubo, echado y con el centro en (0, 0): el cuero, con las letras dentro, y sus dos topes de fieltro. -->
+{#snippet cartucho()}
+	<path class="toldo" d="M-15-5.500H15V5.500H-15Z" />
+	<path class="oro" d="M-7-5.500H-4V5.500H-7ZM4-5.500H7V5.500H4Z" />
+	<path class="baquelita" d="M-20-6.500H-14V6.500H-20ZM14-6.500H20V6.500H14Z" />
+{/snippet}
+
+<!-- Una saca colgada de su bastidor por la boca, con el sitio al que va: 78 de ancho, desde x = 0. -->
+{#snippet saca(destino: string)}
+	<path class="lona" d="M2 4H76C74 50 82 104 74 140 66 156 12 156 4 140-4 104 4 50 2 4Z" />
+	<path class="solapas" d="M18 12C16 60 14 100 20 144M40 14C42 70 36 110 40 148M61 12C64 60 62 104 58 144" />
+	<path class="hueco" d="M2 4A37 8 0 0 1 76 4 37 8 0 0 1 2 4Z" />
+	<path class="ventanilla" d="M2 4A37 8 0 0 0 76 4" />
+	<path class="rotulo" d="M6 23H72V46H6Z" />
+	<path class="casillas" d="M9 26H69V43H9Z" />
+	<text class="tinta destino" x="39" y="40">{destino}</text>
+{/snippet}
+
 <svg
 	viewBox="0 0 1200 520"
 	preserveAspectRatio={franja ? 'xMidYMid slice' : 'xMidYMax slice'}
@@ -478,7 +524,7 @@
 			<stop class="cielo-bajo" offset="1" />
 		</linearGradient>
 		<radialGradient id="{id}-halo">
-			<stop class={['halo', { escaparate: [3, 4, 5, 6, 7, 8, 9, 10].includes(Number(parada)) }]} offset="0" />
+			<stop class={['halo', { escaparate: [3, 4, 5, 6, 7, 8, 9, 10, 11].includes(Number(parada)) }]} offset="0" />
 			<stop class="halo-fin" offset="1" />
 		</radialGradient>
 		{#if parada === 4}
@@ -496,6 +542,11 @@
 			<radialGradient id="{id}-verde">
 				<stop class="verde" offset="0" /><stop class="verde fin-verde" offset="1" />
 			</radialGradient>
+		{:else if parada === 11}
+			<pattern id="{id}-azulejos" width="44" height="36" patternUnits="userSpaceOnUse" y="10">
+				<path class="azulejo" d="M0 0H44V36H0Z" />
+				<path class="juntas-de-azulejo" d="M0 0H44M0 18H44M11 0V18M33 18V36" />
+			</pattern>
 		{/if}
 	</defs>
 	<rect width="1200" height="520" fill="url(#{id}-cielo)" />
@@ -1416,6 +1467,150 @@
 		<path class="oro" d="M916 344V339H928V344ZM930 344V341H942V344Z" />
 		<!-- De día, el sol que entra por la puerta. -->
 		<path class="sol" d="M1024 200H1048L700 520H560ZM1056 196H1092L880 520H740ZM1112 196H1146L1040 520H920ZM1156 200H1176L1170 520H1090Z" />
+	{:else if parada === 11}
+		<!-- La sala de telégrafos de la central de Correos: el clasificador, los tubos neumáticos, la mesa del telégrafo y las sacas. -->
+		<path class="estrellas" d="M318 22h0M394 34h0M452 14h0M537 28h0M640 18h0M702 38h0M765 12h0M838 30h0M893 16h0" />
+		<path class="yeso" fill-rule="evenodd" d="M0 0H1200V136H0ZM250 0H950L918 52H282Z" />
+		<path class="cristal" d="M250 0H950L918 52H282Z" />
+		<path class="tirante" d={serie(11).map((i) => `M${317 + i * 56.6} 0L${340 + i * 52} 52`).join('') + 'M264 24H936'} />
+		<path class="marco" d="M248-4 282 52H918L952-4" />
+		<path class="hierro" d="M0 54H1200V64H0Z" />
+		<path d="M0 136H1200V440H0Z" fill="url(#{id}-azulejos)" />
+		<path class="telegrafo" d="M0 132H1200V142H0ZM0 424H1200V440H0Z" />
+		<path class="tarima" d="M0 440H1200V520H0Z" />
+		<path class="solapas" d={serie(25).map((i) => `M${600 + (i - 12) * 56} 440L${(600 + (i - 12) * 81).toFixed(0)} 520`).join('')} />
+		<!-- Los tubos: el latón, su brillo, los anillos de cada unión y los hierros que los sujetan. -->
+		<path class="hierro" d={[150, 330, 690, 830, 1010, 1150].map((x) => `M${x} 60h7v70h-7z`).join('')} />
+		<path class="tubo" d={TUBOS} />
+		<path class="tubo medio-tubo" d={TUBOS} />
+		<path class="tubo brillo-de-tubo" d={TUBOS} transform="translate(-3 -3)" />
+		<path class="oro" d={[[250, 120], [60, 120], [548, 74], [548, 97], [548, 120], [760, 74], [760, 97], [980, 74], [980, 97], [1104, 74], [1104, 97]].map(([x, y]) => `M${x} ${y! - 11}h9v22h-9z`).join('') + [404, 437, 470, 503].map((x) => `M${x - 11} 158h22v8h-22z`).join('')} />
+		<path class="hierro" d="M390 176H517V183H390Z" />
+		<!-- Dos tramos son de cristal, para ver pasar los cartuchos. -->
+		<path class="vidrio" d="M636 111H746V129H636ZM461 190H479V246H461Z" />
+		<g transform="translate(702 120)">{@render cartucho()}</g>
+		<g transform="translate(470 215) rotate(90)">{@render cartucho()}</g>
+		<path class="oro" d="M628 109H637V131H628ZM745 109H754V131H745ZM459 185H481V192H459ZM459 244H481V251H459Z" />
+		<path class="reflejos" d="M642 115H740M465 195V241" />
+		<!-- El clasificador: en cada casilla, lo que va a un sitio. -->
+		<path class="madera clara" d="M16 178H356V346H16Z" />
+		<path class="madera oscura" d="M10 172H362V181H10Z" />
+		<path class="madera oscura" d={CLASIFICADOR.map(([, x, y]) => `M${x} ${y}h31v23h-31z`).join('')} />
+		<path class="esfera" d={conCarta('f', (x, y) => `M${x + 8} ${y + 23}l3-20h17l-3 20z`)} />
+		<path class="lona" d={conCarta('f', (x, y) => `M${x + 5} ${y + 23}l3-17h17l-3 17z`)} />
+		<path class="rotulo" d={conCarta('cfa', (x, y) => `M${x + 3} ${y + 23}v-14h22v14z`)} />
+		<path class="doblez" d={conCarta('cf', (x, y) => `M${x + 3} ${y + 9}l11 8 11-8`)} />
+		<path class="de-avion" d={conCarta('a', (x, y) => `M${x + 4} ${y + 10}h20v12h-20z`)} />
+		<path class="rotulo" d={CLASIFICADOR.map(([, x, y]) => `M${x + 9} ${y + 24}h13v4h-13z`).join('')} />
+		<path class="madera" d="M10 356H362V440H10Z" />
+		<path class="talla" d="M22 370h100v56H22zM136 370h100v56H136zM250 370h100v56H250z" />
+		<path class="madera clara" d="M0 344H372V357H0Z" />
+		<!-- Encima, los fajos atados y el matasellos con su tampón. -->
+		<path class="rotulo" d="M42 330H92V344H42Z" />
+		<path class="esfera" d="M46 319H94V331H46Z" />
+		<path class="casillas" d="M42 334H92M42 339H92M46 323H94M46 327H94" />
+		<path class="cordon fino" d="M68 319V344" />
+		<path class="hierro" d="M276 335H322V344H276Z" />
+		<path class="toldo" d="M280 332H318V336H280Z" />
+		<path class="oro" d="M333 334H355V344H333ZM340 322H348V336H340Z" />
+		<path class="baquelita" d="M336 304C336 296 352 296 352 304L349 323H339Z" />
+		<!-- La estación de los tubos: las cuatro bocas con su número y la bandeja donde caen los cartuchos. -->
+		<path class="oro" d={[404, 437, 470, 503].map((x) => `M${x - 9} 250h18l5 17h-28z`).join('')} />
+		<path class="telegrafo" d="M382 266H526V330H382Z" />
+		<path class="filete" d="M386 270H522V326H386Z" />
+		{#each [404, 437, 470, 503] as x, i (x)}
+			<circle class="oro" cx={x} cy="289" r="14" />
+			<circle class={i === 1 ? 'hueco' : 'chapa'} cx={x} cy="289" r="10" />
+			<path class={i === 1 ? 'oro' : 'madera oscura'} d={i === 1 ? `M${x - 11} 300h22l3 7h-28z` : `M${x - 5} 287.500h10v3h-10z`} />
+			<path class="rotulo" d="M{x - 8} 309h16v14h-16z" />
+			<text class="tinta chico" {x} y="320.500">{i + 1}</text>
+		{/each}
+		<path class="madera" d="M388 350H520V440H388Z" />
+		<path class="talla" d="M398 364H449V428H398ZM459 364H510V428H459Z" />
+		<g transform="translate(416 328) rotate(-7)">{@render cartucho()}</g>
+		<g transform="translate(466 329) rotate(4)">{@render cartucho()}</g>
+		<path class="chapa" d="M374 334H534L524 352H384Z" />
+		<path class="oro" d="M372 332H536V337H372Z" />
+		<!-- La mesa del telégrafo. -->
+		<path class="madera oscura" d="M610 360H886V440H610Z" />
+		<path class="hueco" d="M700 366H796V440H700Z" />
+		<path class="talla" d="M620 370h70v28h-70zM620 404h70v28h-70zM806 370h70v28h-70zM806 404h70v28h-70z" />
+		<path class="oro" d="M647 382h16v4h-16zM647 416h16v4h-16zM833 382h16v4h-16zM833 416h16v4h-16z" />
+		<path class="madera clara" d="M600 351H896V362H600Z" />
+		<path class="madera oscura" d="M612 170H738V202H612Z" />
+		<path class="filete" d="M617 174H733V198H617Z" />
+		<text class="menor" x="675" y="193">Telégrafos</text>
+		<!-- El reloj de pared. -->
+		<circle class="madera" cx="780" cy="190" r="36" />
+		<circle class="oro" cx="780" cy="190" r="32" />
+		<circle class="esfera" cx="780" cy="190" r="28" />
+		<circle class="horas" cx="780" cy="190" r="23.600" pathLength="176" />
+		<path class="tirante manecillas" d="M780 190 766 180M780 190 790 171" />
+		<circle class="toldo" cx="780" cy="190" r="3.500" />
+		<!-- Los auriculares, en su gancho. -->
+		<path class="oro" d="M653 222H663V230H653Z" />
+		<path class="brazo" d="M636 262C632 224 684 224 680 262" />
+		<path class="baquelita" d="M627 256H641V284H627ZM675 256H689V284H675Z" />
+		<path class="lustre" d="M631 262V276M685 262V276" />
+		<path class="cable" d="M634 284C634 306 648 312 654 322" />
+		<!-- El manipulador: se aprieta el botón, la palanca baja y cierra el circuito. -->
+		<path class="madera" d="M626 342H716V351H626Z" />
+		<path class="oro" d="M664 322H678V342H664ZM632 337H646V342H632ZM698 328H706V342H698Z" />
+		<path class="chapa" d="M638 323 710 331V336L638 328Z" />
+		<circle class="baquelita" cx="671" cy="329" r="4" />
+		<path class="baquelita" d="M629 312H651V318H629ZM636 318H644V326H636Z" />
+		<path class="cable" d="M714 346C722 346 726 340 738 344" />
+		<!-- El receptor: la cinta sale de su carrete, pasa por la rueda que escribe y cae por el hueco de la mesa. -->
+		<path class="oro" d="M785 262H795V300H785Z" />
+		<circle class="cinta" cx="790" cy="262" r="30" />
+		<circle class="casillas" cx="790" cy="262" r="30" />
+		<circle class="casillas" cx="790" cy="262" r="24" />
+		<circle class="casillas" cx="790" cy="262" r="18" />
+		<circle class="madera" cx="790" cy="262" r="10" />
+		<circle class="oro" cx="790" cy="262" r="4" />
+		<path class="tira canto" d="M761 268C758 284 756 296 748 308" />
+		<path class="tira" d="M761 268C758 284 756 296 748 308" />
+		<path class="madera" d="M736 342H838V351H736Z" />
+		<path class="oro" d="M758 296H828V342H758Z" />
+		<path class="hueco" d="M766 303H806V335H766Z" />
+		<circle class="chapa" cx="778" cy="322" r="9" />
+		<circle class="chapa" cx="794" cy="313" r="7" />
+		<circle class="madera oscura" cx="778" cy="322" r="2.500" />
+		<circle class="madera oscura" cx="794" cy="313" r="2" />
+		<path class="madera oscura" d="M815 312H820V328H815ZM811 308H824V313H811Z" />
+		<circle class="toldo" cx="751" cy="312" r="8" />
+		<path class="tira canto" d="M752 304C736 300 728 312 728 330V384C728 410 758 410 756 392 754 378 736 384 740 402 744 424 772 420 776 404" />
+		<path class="tira" d="M752 304C736 300 728 312 728 330V384C728 410 758 410 756 392 754 378 736 384 740 402 744 424 772 420 776 404" />
+		<path class="morse" stroke-dasharray={HERRUMBRE} d="M744 303C734 304 728 314 728 330V384C728 410 758 410 756 392 754 378 736 384 740 402 744 424 772 420 776 404" />
+		<!-- La bandeja del cuarto tubo, con lo que acaba de llegar. -->
+		<path class="oro" d="M855 300H873L878 316H850Z" />
+		<g transform="translate(866 341) rotate(-5)">{@render cartucho()}</g>
+		<path class="chapa" d="M842 341H890L886 351H846Z" />
+		<!-- Los certificados: los paquetes, con su cordel y su lacre, y las sacas, cada una con su destino. -->
+		<path class="madera oscura" d="M978 166H1126V198H978Z" />
+		<path class="filete" d="M983 170H1121V194H983Z" />
+		<text class="menor" x="1052" y="189">Certificados</text>
+		<path class="corcho" d="M932 212H1002V262H932ZM1066 224H1114V262H1066Z" />
+		<path class="estantes" d="M1008 232H1062V262H1008ZM1120 206H1176V262H1120Z" />
+		<path class="cordel" d="M967 212V262M932 236H1002M1035 232V262M1090 224V262M1066 243H1114M1138 206V262M1120 228H1176" />
+		<path class="toldo" d="M967 230a6 6 0 1 1-.1 0zM1138 222a6 6 0 1 1-.1 0zM1035 242a5 5 0 1 1-.1 0z" />
+		<path class="rotulo" d="M978 218h18v12h-18zM1152 238h18v14h-18zM1096 248h14v9h-14z" />
+		<path class="madera clara" d="M920 262H1190V272H920Z" />
+		<path class="hierro" d="M922 272H929V446H922ZM1181 272H1188V446H1181ZM922 282H1188V288H922ZM922 420H1188V426H922Z" />
+		{#each [['Norte', 928], ['Centro', 1016], ['Puerto', 1104]] as const as [destino, x] (destino)}
+			<g transform="translate({x} 286)">{@render saca(destino)}</g>
+		{/each}
+		{#each [190, 566, 926] as x (x)}{@render industrial(x)}{/each}
+		<!-- Una saca llena, en el suelo, esperando a que la repartan. -->
+		<path class="lona" d="M52 404C40 440 34 480 44 502 60 512 140 512 154 502 164 478 156 438 144 404Z" />
+		<path class="rotulo" d="M60 408 66 386 92 392 88 410ZM104 410 110 388 134 394 128 412Z" />
+		<path class="esfera" d="M84 410V384H112V410Z" />
+		<path class="doblez" d="M84 385 98 396 112 385" />
+		<path class="lona" d="M48 404C70 416 126 416 148 404L150 416C126 428 70 428 46 416Z" />
+		<path class="solapas" d="M46 417C70 429 126 429 150 417M62 430C56 456 56 480 62 500M136 430C142 456 142 480 136 500" />
+		<text class="tinta menor" x="98" y="472">Correos</text>
+		<!-- De día, el sol que cae del lucernario. -->
+		<path class="rayo del-lucernario" d="M330 52H400L200 520H80ZM470 52H510L390 520H310ZM600 52H690L640 520H500Z" />
 	{:else}
 		<!-- La ciudad, con la cúpula del Banco Central al fondo. -->
 		{@render tejados()}
@@ -2087,6 +2282,84 @@
 	/* El sol de la mañana, que entra por la puerta giratoria a rebanadas. */
 	.sol {
 		fill: light-dark(rgb(255 243 196 / 0.28), transparent);
+	}
+	/* Correos y Telégrafos: azulejo blanco, latón y azul telégrafo. Es la única sala que es casi un taller. */
+	.yeso {
+		fill: light-dark(#e3e6da, #262b35);
+	}
+	.azulejo {
+		fill: light-dark(#f4f5ee, #454d58);
+	}
+	.juntas-de-azulejo {
+		fill: none;
+		stroke: light-dark(#d5dad3, #353c46);
+		stroke-width: 2;
+	}
+	.telegrafo {
+		fill: light-dark(#3b6ea5, #2f5f93);
+	}
+	.tarima {
+		fill: light-dark(#c39c74, #35261d);
+	}
+	.tubo {
+		fill: none;
+		stroke: light-dark(#7a5a14, #5d4013);
+		stroke-width: 18;
+	}
+	.medio-tubo {
+		stroke: light-dark(#cda03a, #c3923a);
+		stroke-width: 13;
+	}
+	.brillo-de-tubo {
+		stroke: light-dark(#f3dd9a, #f6d88a);
+		stroke-width: 3.5;
+	}
+	.vidrio {
+		fill: light-dark(#e4eef0, #23343c);
+	}
+	.lona {
+		fill: light-dark(#dccda6, #8b7a55);
+	}
+	.doblez {
+		fill: none;
+		stroke: light-dark(#b9ad8e, #8d7f58);
+		stroke-width: 2;
+	}
+	/* El borde a rayas de los sobres de avión. */
+	.de-avion {
+		fill: none;
+		stroke: light-dark(#a6414b, #a83a49);
+		stroke-width: 3;
+		stroke-dasharray: 4 4;
+	}
+	.cordel {
+		fill: none;
+		stroke: light-dark(#7d543e, #e0c48c);
+		stroke-width: 2;
+	}
+	.destino {
+		font-size: 15px;
+	}
+	.del-lucernario {
+		opacity: 0.7;
+	}
+	.manecillas {
+		stroke-width: 3.5;
+		stroke-linecap: round;
+	}
+	.tira {
+		fill: none;
+		stroke: light-dark(#fffbf0, #efe2b8);
+		stroke-width: 9;
+	}
+	.tira.canto {
+		stroke: light-dark(#b9ad8e, #a4946a);
+		stroke-width: 11.5;
+	}
+	.morse {
+		fill: none;
+		stroke: light-dark(#2f4d46, #12302a);
+		stroke-width: 3;
 	}
 	/* De noche, la luz de los escaparates en la acera; a mediodía, la sombra corta de toldos, rótulos y cornisas. */
 	.luz {
