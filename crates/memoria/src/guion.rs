@@ -734,12 +734,33 @@ pub enum Op {
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
         metodos: Vec<String>,
     },
-    /// Una función genérica pide la insignia a un tipo y, si la lleva, talla su copia del molde.
+    /// Una función genérica pide la insignia a un tipo y, si la lleva, talla su copia del molde. Con la oferta colgada, las
+    /// insignias son las que pida ella.
     Tallar {
         funcion: String,
         tipo: String,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
         insignias: Vec<String>,
     },
+    /// Un molde ajustable, como `fn mayor<T: PartialOrd>`, o un estante de `Box<dyn …>`: quién se puede presentar.
+    Oferta {
+        nombre: String,
+        /// Tal como está escrita: lo que se lee en la tarjeta.
+        firma: String,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        pide: Vec<String>,
+    },
+    /// Alguien usa una habilidad: un tipo con insignia, un método suyo; un molde, algo como `>`, que tiene que prometer una de las
+    /// insignias que pide.
+    Trabajar {
+        quien: String,
+        con: String,
+        /// En un molde, la insignia que promete `con`.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        insignia: Option<String>,
+    },
+    /// Un tipo entra en un estante de `Box<dyn …>`.
+    Contratar { en: String, a: String },
 
     // -- Escenas `ensayos` y `maquina` --------------------------------------------------------
     /// Una prueba (`#[test]`): verde o roja.
@@ -773,7 +794,8 @@ json::variantes! {
         Despacho { ruta, clase; publico }, Visitar { ruta; desde },
         TarjetaDeVisita { ruta, como; desde },
         Insignia { nombre; exige, regala }, Otorgar { insignia, a; metodos },
-        Tallar { funcion, tipo, insignias }, Ensayo { nombre, pasa, mensaje },
+        Tallar { funcion, tipo; insignias }, Oferta { nombre, firma; pide },
+        Trabajar { quien, con, insignia }, Contratar { en, a }, Ensayo { nombre, pasa, mensaje },
         Etapa { etapa, texto },
     }
 }

@@ -1,0 +1,10 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: La insignia `Display` exige `fmt`.
+── Paso 2 · línea 5
+   Línea 5: `Peso` se pone la insignia `Display`: sabe hacer todo lo que exige.
+── Paso 3 · línea 13
+   Línea 13: `Peso` hace `fmt` como lo demostró en el examen.

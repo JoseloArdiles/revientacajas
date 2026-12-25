@@ -1,0 +1,11 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se cuelga la oferta de `Par`: vale para cualquier tipo.
+── Paso 2 · línea 7
+   Línea 7: Se talla una copia de `Par` para `i32`.
+── Paso 3 · línea 9
+   Línea 9: Artículo E0308: el molde ya está ajustado a un entero, y `2.5` lleva decimales.
+   ✕ E0308 en la línea 9, relacionadas [], culpable Some("j2"), piezas []

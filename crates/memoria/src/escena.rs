@@ -147,10 +147,8 @@ pub(crate) struct Definiciones {
     pub despachos: Vec<Despacho>,
     /// Por dónde se ha ido en este paso, de puerta en puerta. La última, si está cerrada, es donde se para.
     pub camino: Vec<Id>,
-    /// Cada insignia, con los métodos que exige y la línea en la que los pide.
-    pub insignias: Vec<(String, Vec<(String, u16)>)>,
-    /// Quién lleva cada insignia.
-    pub otorgadas: Vec<(String, String)>,
+    /// Las insignias, quien las lleva, las ofertas de trabajo y las copias talladas.
+    pub gremio: Vec<DelGremio>,
     /// Los bucles abiertos, el de dentro el último.
     pub circuitos: Vec<Circuito>,
     /// La tarjeta en la que está el tranvía. `None`: en la vía principal.
@@ -198,6 +196,48 @@ pub(crate) struct Despacho {
     pub tarjeta: Id,
     /// El archivo de un módulo que tiene el suyo, `tienda.rs`, o adónde lleva una tarjeta de visita.
     pub nota: Option<String>,
+}
+
+/// Una tarjeta del Barrio de los Gremios, con lo que tiene en su lista.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub(crate) struct DelGremio {
+    pub tarjeta: Id,
+    pub clase: ClaseTarjeta,
+    /// El de la insignia, el del tipo que la lleva o el del molde.
+    pub nombre: String,
+    /// Las que lleva un tipo, o las que pide una oferta.
+    pub insignias: Vec<String>,
+    pub lista: Vec<Habilidad>,
+    /// En una insignia, la línea en la que pide cada método. Van los primeros de `lista`.
+    pub lineas: Vec<u16>,
+    /// Una oferta con la forma corta, `&impl Oficio`: el tipo de su copia no se puede escribir.
+    pub en_corto: bool,
+}
+
+/// Un renglón de la lista de una insignia, de un examen o de una oferta.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub struct Habilidad {
+    pub nombre: String,
+    pub como: ComoHabilidad,
+    /// La que se usa en este paso.
+    pub activa: bool,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+#[serde(rename_all = "snake_case")]
+pub enum ComoHabilidad {
+    /// La insignia la pide: la casilla está vacía hasta el examen.
+    Pide,
+    /// Viene hecha con la insignia: un método con cuerpo en el `trait`.
+    DeSerie,
+    /// Demostrada en el examen.
+    Hecha,
+    /// Venía hecha, pero el tipo pone la suya.
+    ASuManera,
+    /// No la ha demostrado, o nadie la ha prometido.
+    Falta,
 }
 
 /// Ejecución (el programa compila) o revisión (no compila: «Así lo lee el Escribano»).
@@ -547,7 +587,7 @@ pub struct Tarjeta {
     pub sangria: u16,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 #[serde(rename_all = "snake_case")]
 pub enum ClaseTarjeta {
@@ -565,11 +605,14 @@ pub enum ClaseTarjeta {
     Insignia,
     /// Alguien que lleva insignias.
     Gremial,
+    /// Un molde ajustable o un estante de `Box<dyn …>`: quién se puede presentar.
+    Oferta,
     /// Una copia del molde ajustable para un tipo.
     Copia,
     Ensayo,
     Etapa,
     /// Un aviso del paso: la aguja de un `if`, la vuelta de un bucle.
+    #[default]
     Aviso,
     /// El tubo neumático de `?`: lo que vuelve por él o, si la función no puede contestar, que no lleva a ninguna parte.
     Tubo,

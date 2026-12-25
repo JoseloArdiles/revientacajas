@@ -1,0 +1,9 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: La insignia `Herramienta` exige `nombre` y `precio`.
+── Paso 2 · línea 8
+   Línea 8: `Ganzua` quiere la insignia `Herramienta`, pero le falta algo. Artículo E0046: para llevar la insignia `Herramienta`, a `Ganzua` le falta `precio`.
+   ✕ E0046 en la línea 8, relacionadas [3], culpable Some("j2"), piezas []

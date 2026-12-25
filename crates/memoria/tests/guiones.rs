@@ -316,6 +316,22 @@ fn describir_disposicion(d: &Disposicion, texto: &mut String) {
                 let nota = nota.as_ref().map_or(String::new(), |n| format!(" ({n})"));
                 format!("{despacho:?}{publico} {nombre}{nota} {estado:?}")
             }
+            Pieza::Gremio {
+                gremio,
+                titulo,
+                nota,
+                lista,
+                estado,
+            } => {
+                let lista = lista.iter().map(|h| {
+                    let activa = if h.activa { "»" } else { "" };
+                    format!(" [{activa}{} {:?}]", h.nombre, h.como)
+                });
+                format!(
+                    "{gremio:?} {titulo} ({nota}) {estado:?}{}",
+                    lista.collect::<String>()
+                )
+            }
             Pieza::Camino { puntos, cortado } => {
                 let puntos = puntos.iter().map(|p| format!("{},{}", p.x, p.y));
                 let final_ = if *cortado { "✕" } else { "→" };

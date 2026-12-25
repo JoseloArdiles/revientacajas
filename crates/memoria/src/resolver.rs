@@ -181,6 +181,8 @@ impl<'a> Pasada<'a> {
         self.escena.bascula = None;
         self.escena.viajes.clear();
         self.escena.definiciones.camino.clear();
+        let gremio = self.escena.definiciones.gremio.iter_mut();
+        gremio.for_each(|g| g.lista.iter_mut().for_each(|h| h.activa = false));
         for t in &mut self.escena.talleres {
             t.entra.clear();
             // Lo que entregó sigue en el mostrador hasta que termina.

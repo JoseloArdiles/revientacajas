@@ -18,6 +18,7 @@
 //! recorre dos veces: ver [`crate::vidas`].
 
 mod comprobar;
+mod gremio;
 mod sitio;
 mod tablero;
 mod valores;
@@ -334,7 +335,8 @@ impl Mesa<'_> {
                     (None, None) if self.hay_vias() => {
                         self.e.definiciones.tranvia.clone().unwrap_or_default()
                     }
-                    (None, None) => String::new(),
+                    // Y en la casa del gremio, lo último que se ha puesto encima de la mesa.
+                    (None, None) => self.el_ultimo_del_gremio(),
                 };
                 self.falla(codigo, relacionadas, mensaje.clone(), &culpable, Vec::new());
                 Ok(())

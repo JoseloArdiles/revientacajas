@@ -25,6 +25,15 @@
 		| 'edificio'
 		| 'camino'
 		| 'cortado'
+		| 'insignia'
+		| 'por-demostrar'
+		| 'demostrada'
+		| 'de-serie'
+		| 'a-su-manera'
+		| 'sin-demostrar'
+		| 'oferta'
+		| 'copia'
+		| 'en-uso'
 		| 'dueno'
 		| 'visita'
 		| 'obra'
@@ -33,6 +42,14 @@
 		| 'libre'
 		| 'percha'
 		| 'halo';
+
+	const DE_HABILIDAD = {
+		pide: 'por-demostrar',
+		de_serie: 'de-serie',
+		hecha: 'demostrada',
+		a_su_manera: 'a-su-manera',
+		falta: 'sin-demostrar'
+	} as const;
 
 	/** Las formas que salen en una lámina, en el orden en que se explican. */
 	export function formasDe(pasos: readonly PasoGuion[]): Forma[] {
@@ -65,6 +82,14 @@
 				else if (pieza.despacho !== 'variante' && pieza.publico) salen.add('letrero');
 				else if (pieza.despacho === 'campo') salen.add('sobre');
 				else if (pieza.despacho !== 'variante' && pieza.nombre !== 'main') salen.add('puerta');
+			}
+			else if (pieza.clase === 'gremio') {
+				if (pieza.gremio === 'insignia' || pieza.gremio === 'oferta' || pieza.gremio === 'copia') salen.add(pieza.gremio);
+				for (const { como, activa } of pieza.lista) {
+					if (activa) salen.add('en-uso');
+					// En una oferta, la casilla marcada ya la explica «Habilidad en uso».
+					if (pieza.gremio !== 'oferta' || como === 'falta') salen.add(DE_HABILIDAD[como]);
+				}
 			}
 			else if (pieza.clase === 'rampa') {
 				if (pieza.estado === 'mal') salen.add('no-encaja');
@@ -192,6 +217,51 @@
 			'La misma línea con una ✕ al final: esa puerta no se abre, o detrás no hay nada con ese nombre.'
 		],
 		[
+			'insignia',
+			'Insignia, `trait`',
+			'Un escudo, y debajo la lista de lo que hay que saber hacer para llevarlo.'
+		],
+		[
+			'por-demostrar',
+			'Habilidad por demostrar',
+			'Una casilla vacía: la insignia la pide, pero no dice cómo se hace.'
+		],
+		[
+			'demostrada',
+			'Habilidad demostrada',
+			'La casilla, marcada: el `impl` de ese tipo trae el método.'
+		],
+		[
+			'de-serie',
+			'Viene con la insignia',
+			'Un escudo dentro de la casilla: el método ya viene hecho en el `trait`, y vale tal cual.'
+		],
+		[
+			'a-su-manera',
+			'A su manera',
+			'La casilla marcada y «a su manera» al lado: el tipo ha puesto su propio método en lugar del que venía hecho.'
+		],
+		[
+			'sin-demostrar',
+			'Lo que falta',
+			'La casilla a trazos y con una ✕: nadie ha demostrado esa habilidad, o nadie la ha prometido.'
+		],
+		[
+			'oferta',
+			'Oferta de trabajo, `<T: …>`',
+			'Un papel colgado de dos clavos: el molde, y la insignia que pide a quien se presente. Debajo, lo que se usa dentro.'
+		],
+		[
+			'copia',
+			'Copia del molde',
+			'Una llave recién cortada: el molde, ajustado a un tipo. Se talla al compilar, una por cada tipo que se usa.'
+		],
+		[
+			'en-uso',
+			'Habilidad en uso',
+			'Un recuadro de latón con su flecha: la que trabaja en este paso.'
+		],
+		[
 			'dueno',
 			'Dueño',
 			'Contorno grueso: la variable tiene un valor y es suyo. Si el valor está en la consigna, lleva además la llave de su taquilla.'
@@ -313,6 +383,29 @@
 				{:else if forma === 'cortado'}
 					<path d="M14 32V14h20" />
 					<path class="mal" d="M39 9l10 10m0 -10l-10 10" />
+				{:else if forma === 'insignia'}
+					<path class="escudo" d="M32 9l11 4v8q0 9 -11 14q-11 -5 -11 -14v-8z" />
+				{:else if forma === 'por-demostrar'}
+					<path d="M23 13h18v18H23z" />
+				{:else if forma === 'demostrada' || forma === 'a-su-manera'}
+					<path d="M23 13h18v18H23z" />
+					<path class="visto" d="M27 22l4 5l8 -12" />
+				{:else if forma === 'de-serie'}
+					<path d="M23 13h18v18H23z" />
+					<path class="escudo" d="M32 15l6 2v4q0 5 -6 8q-6 -3 -6 -8v-4z" />
+				{:else if forma === 'sin-demostrar'}
+					<path class="mal trazos" d="M23 13h18v18H23z" />
+					<path class="mal" d="M28 18l8 8m0 -8l-8 8" />
+				{:else if forma === 'oferta'}
+					<path d="M20 11h24v23H20zM25 18h14M25 23h14M25 28h9" />
+					<circle class="relleno" cx="24" cy="14" r="1.5" />
+					<circle class="relleno" cx="40" cy="14" r="1.5" />
+				{:else if forma === 'copia'}
+					<circle cx="21" cy="22" r="6" />
+					<path d="M27 22h22M43 22v7M48 22v5" />
+				{:else if forma === 'en-uso'}
+					<path d="M20 14h32v16H20z" />
+					<path class="relleno" d="M10 17l8 5l-8 5z" />
 				{:else if forma === 'libre'}
 					<path class="trazos" d="M20 12h24v18H20z" />
 				{:else if forma === 'percha'}
@@ -358,16 +451,18 @@
 	svg:not(.movido) .caja {
 		fill: var(--pizarra);
 	}
-	:is(.ventanilla, .fotocopia, .salida, .caja-vacia, .camino, .cortado, .tubo) {
+	:is(.ventanilla, .fotocopia, .salida, .caja-vacia, .camino, .cortado, .tubo, .copia, .en-uso) {
 		--color: var(--laton);
 	}
 	:is(.selector, .apartado, .telegrama, .sin-salida, .ficha, .no-encaja, .portero, .cajon),
-	:is(.puerta, .letrero, .sobre, .tarjeta, .suelto, .edificio, .libre, .percha) {
+	:is(.puerta, .letrero, .sobre, .tarjeta, .suelto, .edificio, .libre, .percha),
+	:is(.insignia, .por-demostrar, .demostrada, .de-serie, .a-su-manera, .sin-demostrar, .oferta) {
 		--color: var(--texto-tenue);
 	}
-	:is(.ventanilla, .fotocopia, .salida, .caja-vacia, .camino, .cortado, .tubo) .caja,
+	:is(.ventanilla, .fotocopia, .salida, .caja-vacia, .camino, .cortado, .tubo, .copia, .en-uso) .caja,
 	:is(.selector, .apartado, .telegrama, .sin-salida, .ficha, .no-encaja, .portero, .cajon) .caja,
-	:is(.puerta, .letrero, .sobre, .tarjeta, .suelto, .edificio, .libre, .percha) .caja {
+	:is(.puerta, .letrero, .sobre, .tarjeta, .suelto, .edificio, .libre, .percha) .caja,
+	:is(.insignia, .por-demostrar, .demostrada, .de-serie, .a-su-manera, .sin-demostrar, .oferta) .caja {
 		stroke: var(--borde);
 		stroke-width: 1.5;
 	}
@@ -387,6 +482,15 @@
 	.relleno {
 		fill: var(--laton);
 		stroke: none;
+	}
+	.escudo {
+		fill: var(--laton);
+		stroke: var(--placa-canto);
+		stroke-width: 1.5;
+	}
+	.visto {
+		stroke: var(--texto);
+		stroke-width: 3.2;
 	}
 	.canto {
 		stroke-width: 4;

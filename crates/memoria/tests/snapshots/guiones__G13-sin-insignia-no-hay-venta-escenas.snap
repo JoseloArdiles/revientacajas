@@ -1,0 +1,19 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: La insignia `Herramienta` exige `nombre`.
+── Paso 2 · línea 7
+   Línea 7: `Linterna` se pone la insignia `Herramienta`: sabe hacer todo lo que exige.
+── Paso 3 · línea 13
+   Línea 13: Se cuelga la oferta de `anunciar`: solo con la insignia Herramienta.
+── Paso 4 · línea 17
+   Línea 17: Se cuelga la oferta de `anunciar_generico`: solo con la insignia Herramienta.
+── Paso 5 · línea 22
+   Línea 22: Se talla una copia de `anunciar` para `Linterna`.
+── Paso 6 · línea 23
+   Línea 23: Se talla una copia de `anunciar_generico` para `Linterna`.
+── Paso 7 · línea 24
+   Línea 24: `anunciar` no se puede tallar para `i32`. Artículo E0277: `anunciar` pide la insignia `Herramienta` y `i32` no la lleva.
+   ✕ E0277 en la línea 24, relacionadas [], culpable Some("j7"), piezas []

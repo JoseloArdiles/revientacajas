@@ -1,0 +1,39 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G13-la-fotocopia-se-pide a 320 de ancho, 404 de alto
+── Paso 1 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×296
+   zona-consigna  zona «Consigna (montículo)»                (8, 320) 304×76
+── Paso 2 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×296
+   zona-consigna  zona «Consigna (montículo)»                (8, 320) 304×76
+   b2             bandeja de main                            (8, 36) 304×56 halo
+── Paso 3 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×296
+   zona-consigna  zona «Consigna (montículo)»                (8, 320) 304×76
+   b2             bandeja de main                            (8, 36) 304×146
+   c6             casillero caja Vivo                        (18, 62) 284×106 halo
+   f4             campo botin Some("100")                    (26, 110) 268×26
+   f5             campo intentos Some("3")                   (26, 136) 268×26
+── Paso 4 · línea 12
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×296
+   zona-consigna  zona «Consigna (montículo)»                (8, 320) 304×76
+   b2             bandeja de main                            (8, 36) 304×260
+   c6             casillero caja Vivo                        (18, 62) 284×106
+   f4             campo botin Some("100")                    (26, 110) 268×26
+   f5             campo intentos Some("3")                   (26, 136) 268×26
+   c9             casillero otra Vivo                        (18, 176) 284×106 halo
+   f7             campo botin Some("100")                    (26, 224) 268×26
+   f8             campo intentos Some("3")                   (26, 250) 268×26
+── Paso 5 · línea 13
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×296
+   zona-consigna  zona «Consigna (montículo)»                (8, 320) 304×76
+   b2             bandeja de main                            (8, 36) 304×260
+   c6             casillero caja Vivo                        (18, 62) 284×106 halo
+   f4             campo botin Some("100")                    (26, 110) 268×26
+   f5             campo intentos Some("3")                   (26, 136) 268×26
+   c9             casillero otra Vivo                        (18, 176) 284×106 halo
+   f7             campo botin Some("100")                    (26, 224) 268×26
+   f8             campo intentos Some("3")                   (26, 250) 268×26

@@ -1,0 +1,9 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se cuelga la oferta de `mayor`: vale para cualquier tipo.
+── Paso 2 · línea 4
+   Línea 4: Dentro de `mayor` se usa `>`. Artículo E0369: `mayor` usa `>`, pero no pide la insignia que lo promete: `PartialOrd`.
+   ✕ E0369 en la línea 4, relacionadas [], culpable Some("j1"), piezas []

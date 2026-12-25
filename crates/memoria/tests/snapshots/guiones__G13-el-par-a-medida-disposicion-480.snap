@@ -1,0 +1,27 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G13-el-par-a-medida a 480 de ancho, 152 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 464×136
+   j1             Oferta struct Par<T> (vale para cualquier tipo) Quieta (18, 36) 444×46 halo
+── Paso 2 · línea 7
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 464×136
+   j1             Oferta struct Par<T> (vale para cualquier tipo) Quieta (18, 36) 444×46
+   j2             Copia Par<i32> (copia del molde para i32) Bien (18, 90) 218×46 halo
+── Paso 3 · línea 11
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 464×136
+   j1             Oferta struct Par<T> (vale para cualquier tipo) Quieta (18, 36) 444×46
+   j2             Copia Par<i32> (copia del molde para i32) Bien (18, 90) 218×46
+   j3             Copia Par<char> (copia del molde para char) Bien (244, 90) 218×46 halo
+── Paso 4 · línea 15
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 464×136
+   j1             Oferta struct Par<T> (vale para cualquier tipo) Quieta (18, 36) 444×46
+   j2             Copia Par<i32> (copia del molde para i32) Bien (18, 90) 218×46
+   j3             Copia Par<char> (copia del molde para char) Bien (244, 90) 218×46
+── Paso 5 · línea 16
+   zona-tablero   zona «La casa del gremio»                  (8, 8) 464×136
+   j1             Oferta struct Par<T> (vale para cualquier tipo) Quieta (18, 36) 444×46
+   j2             Copia Par<i32> (copia del molde para i32) Bien (18, 90) 218×46
+   j3             Copia Par<char> (copia del molde para char) Bien (244, 90) 218×46

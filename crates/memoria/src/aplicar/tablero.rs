@@ -9,11 +9,10 @@ use super::{Hecho, Mesa};
 use crate::escena::{
     Aguja, ClaseTablero, ClaseTarjeta, Despacho, EstadoTarjeta, Id, Tablero, Taller, Tarjeta,
 };
-use crate::guion::{ClaseDespacho, Etapa, Exigencia, FormaRampas, Op};
+use crate::guion::{ClaseDespacho, Etapa, FormaRampas, Op};
 use crate::mal::mal;
 use crate::patrones::{Patron, Selectores, encaja, etiquetas, faltan, sobra};
 use crate::texto::Texto;
-use crate::tipos;
 
 impl Mesa<'_> {
     pub(super) fn en_el_tablero(&mut self, op: &Op) -> Hecho {
@@ -77,6 +76,17 @@ impl Mesa<'_> {
                 tipo,
                 insignias,
             } => self.tallar(funcion, tipo, insignias),
+            Op::Oferta {
+                nombre,
+                firma,
+                pide,
+            } => self.oferta(nombre, firma, pide),
+            Op::Trabajar {
+                quien,
+                con,
+                insignia,
+            } => self.trabajar(quien, con, insignia.as_deref()),
+            Op::Contratar { en, a } => self.contratar(en, a),
             Op::Ensayo {
                 nombre,
                 pasa,
@@ -121,7 +131,7 @@ impl Mesa<'_> {
         puestas.map(|t| t.fila + 1).max().unwrap_or(0)
     }
 
-    fn poner_estado(&mut self, id: &str, estado: EstadoTarjeta) {
+    pub(super) fn poner_estado(&mut self, id: &str, estado: EstadoTarjeta) {
         let tarjetas = self.e.tablero.iter_mut().flat_map(|t| &mut t.tarjetas);
         if let Some(t) = tarjetas.into_iter().find(|t| t.id == id) {
             t.estado = estado;
@@ -862,139 +872,6 @@ impl Mesa<'_> {
     }
 
     // -----------------------------------------------------------------------------------------
-    // Las insignias
-    // -----------------------------------------------------------------------------------------
-
-    fn insignia(&mut self, nombre: &str, exige: &[Exigencia], regala: &[String]) -> Hecho {
-        self.tablero(ClaseTablero::Insignias, "insignia")?;
-        let exigidos: Vec<String> = exige.iter().map(|e| e.metodo.clone()).collect();
-        let mut detalle = format!("exige {}", en_lista(&exigidos));
-        if exige.is_empty() {
-            detalle = "no exige nada".into();
-        }
-        if !regala.is_empty() {
-            detalle.push_str(&format!("; regala {}", en_lista(regala)));
-        }
-        let fila = self.fila_nueva();
-        let frase = format!("La insignia `{nombre}` {detalle}.");
-        self.tarjeta(
-            Tarjeta {
-                id: Id::new(),
-                clase: ClaseTarjeta::Insignia,
-                titulo: nombre.into(),
-                detalle,
-                estado: EstadoTarjeta::Quieta,
-                fila,
-                sangria: 0,
-            },
-            frase,
-        );
-        let exige = exige.iter().map(|e| (e.metodo.clone(), e.linea)).collect();
-        self.e.definiciones.insignias.push((nombre.into(), exige));
-        Ok(())
-    }
-
-    /// E0046: a la insignia le falta algún método de los que exige.
-    fn otorgar(&mut self, insignia: &str, a: &str, metodos: &[String]) -> Hecho {
-        self.tablero(ClaseTablero::Insignias, "otorgar")?;
-        let exigidos = self.e.definiciones.insignias.iter();
-        let exigidos = exigidos
-            .filter(|(n, _)| n == insignia)
-            .flat_map(|(_, e)| e.clone());
-        let mut faltan = Vec::new();
-        let mut lineas = Vec::new();
-        for (metodo, linea) in exigidos {
-            if !metodos.contains(&metodo) {
-                faltan.push(metodo);
-                lineas.push(linea);
-            }
-        }
-        let bien = faltan.is_empty();
-        let fila = self.fila_nueva();
-        let id = self.tarjeta(
-            Tarjeta {
-                id: Id::new(),
-                clase: ClaseTarjeta::Gremial,
-                titulo: a.into(),
-                detalle: format!("lleva la insignia {insignia}"),
-                estado: if bien {
-                    EstadoTarjeta::Bien
-                } else {
-                    EstadoTarjeta::Mal
-                },
-                fila,
-                sangria: 0,
-            },
-            if bien {
-                format!("`{a}` se pone la insignia `{insignia}`: sabe hacer todo lo que exige.")
-            } else {
-                format!("`{a}` quiere la insignia `{insignia}`, pero le falta algo.")
-            },
-        );
-        self.e
-            .definiciones
-            .otorgadas
-            .push((insignia.into(), a.into()));
-        if !bien {
-            self.falla(
-                "E0046",
-                &lineas,
-                format!(
-                    "para llevar la insignia `{insignia}`, a `{a}` le falta {}.",
-                    en_lista(&faltan)
-                ),
-                &id,
-                Vec::new(),
-            );
-        }
-        Ok(())
-    }
-
-    /// E0277: el molde pide una insignia que el tipo no lleva.
-    fn tallar(&mut self, funcion: &str, tipo: &str, insignias: &[String]) -> Hecho {
-        self.tablero(ClaseTablero::Insignias, "tallar")?;
-        let otorgadas = &self.e.definiciones.otorgadas;
-        let falta = insignias.iter().find(|i| {
-            !otorgadas
-                .iter()
-                .any(|(insignia, a)| insignia == *i && a == tipo)
-                && !tipos::lleva(tipo, i)
-        });
-        let falta = falta.cloned();
-        let fila = self.fila_nueva();
-        let id = self.tarjeta(
-            Tarjeta {
-                id: Id::new(),
-                clase: ClaseTarjeta::Copia,
-                titulo: format!("{funcion}::<{tipo}>"),
-                detalle: format!("copia del molde para {tipo}"),
-                estado: match falta {
-                    Some(_) => EstadoTarjeta::Mal,
-                    None => EstadoTarjeta::Bien,
-                },
-                fila,
-                sangria: 0,
-            },
-            match falta {
-                Some(_) => format!("`{funcion}` no se puede tallar para `{tipo}`."),
-                None => format!(
-                    "Se talla una copia de `{funcion}` para `{tipo}`: lleva las insignias que pide el molde."
-                ),
-            },
-        );
-        if let Some(falta) = falta {
-            self.falla(
-                "E0277",
-                &[],
-                format!("`{funcion}` pide la insignia `{falta}` y `{tipo}` no la lleva."),
-                &id,
-                Vec::new(),
-            );
-        }
-        Ok(())
-    }
-
-    // -----------------------------------------------------------------------------------------
     // Los ensayos y la máquina
     // -----------------------------------------------------------------------------------------
 
@@ -1075,7 +952,7 @@ fn pases_sin_nombre(tipo: &str) -> usize {
 }
 
 /// «`a`», «`a` y `b`», «`a`, `b` y `c`».
-fn en_lista(cosas: &[String]) -> String {
+pub(super) fn en_lista(cosas: &[String]) -> String {
     let entre_comillas: Vec<String> = cosas.iter().map(|c| format!("`{c}`")).collect();
     match entre_comillas.split_last() {
         None => String::new(),

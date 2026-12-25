@@ -73,7 +73,8 @@
 	/** Dónde va la ✕ de la pieza que da el error, desde su esquina de arriba a la derecha. */
 	const CULPABLE: Partial<Record<Nodo['pieza']['clase'], [dx: number, dy: number]>> = {
 		puesto: [4, -14],
-		despacho: [18, 15]
+		despacho: [18, 15],
+		gremio: [16, 17]
 	};
 	const DESPACHOS = {
 		modulo: 'Departamento',
@@ -86,6 +87,19 @@
 		archivo: 'Archivo sin dar de alta',
 		edificio: 'Edificio',
 		visita: 'Tarjeta de visita'
+	};
+	const DEL_GREMIO: Partial<Record<string, string>> = {
+		insignia: 'Insignia',
+		gremial: 'Examen de',
+		oferta: 'Oferta de trabajo',
+		copia: 'Copia del molde'
+	};
+	const HABILIDADES = {
+		pide: 'por demostrar',
+		de_serie: 'viene con la insignia',
+		hecha: 'demostrada',
+		a_su_manera: 'a su manera',
+		falta: 'falta'
 	};
 	/** Los que pueden llevar `pub`. */
 	const DE_PUERTA = new Set(['modulo', 'funcion', 'constante', 'formulario', 'selector', 'campo']);
@@ -127,6 +141,10 @@
 				return `Ficha ${p.valor}`;
 			case 'despacho':
 				return `${DESPACHOS[p.despacho]} ${p.nombre}${DE_PUERTA.has(p.despacho) ? (p.publico ? ', con atención al público (pub)' : ', solo para la casa') : ''}`;
+			case 'gremio': {
+				const lista = p.lista.map((h) => `${h.nombre}, ${HABILIDADES[h.como]}${h.activa ? ' (se usa ahora)' : ''}`);
+				return [`${DEL_GREMIO[p.gremio] ?? 'Tarjeta'} ${p.titulo}`, p.nota, ...lista].filter(Boolean).join('. ');
+			}
 			case 'camino':
 				return p.cortado ? 'El camino se corta aquí' : 'El camino de la ruta';
 			default:
@@ -184,10 +202,10 @@
 				/>
 			{/if}
 			{#if n.marca === 'culpable'}
-				<!-- En un puesto, más arriba y a la derecha: el rótulo tiene que poder leerse. En un despacho, dentro de su
-				     fila: encima está el letrero del de al lado. -->
+				<!-- En un puesto, más arriba y a la derecha: el rótulo tiene que poder leerse. En un despacho y en una
+				     tarjeta del gremio, dentro de su fila: encima está el letrero del de al lado. -->
 				{@const [dx, dy] = CULPABLE[n.pieza.clase] ?? [14, -10]}
-				<g class="culpable" transform="translate({n.ancho - dx} {dy}) scale({n.pieza.clase === 'despacho' ? 0.7 : 1})">
+				<g class="culpable" transform="translate({n.ancho - dx} {dy}) scale({n.pieza.clase in CULPABLE && n.pieza.clase !== 'puesto' ? 0.7 : 1})">
 					<path d="M-8 -16 L8 -16 L16 -8 L16 8 L8 16 L-8 16 L-16 8 L-16 -8 Z" />
 					<path class="aspa" d="M-6 -6 L6 6 M6 -6 L-6 6" />
 				</g>

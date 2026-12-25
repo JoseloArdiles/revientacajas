@@ -590,6 +590,126 @@ pasos = [
 ]
 
 [[caso]]
+nombre = "el-molde-no-promete-comparar"
+espera = "E0369 en la línea 3 (sin relacionadas)"
+escena = "insignias"
+codigo = '''
+fn menor<T>(a: T, b: T) -> T {
+    // Los dos son del mismo tipo, pero no se sabe si se pueden comparar.
+    if a < b { a } else { b }
+}
+fn main() {
+    println!("{}", menor(7, 3));
+}
+'''
+pasos = [
+  [1, [{ op = "oferta", nombre = "menor", firma = "fn menor<T>" }]],
+  [3, [{ op = "trabajar", quien = "menor", con = "<", insignia = "PartialOrd" }]],
+]
+
+[[caso]]
+nombre = "el-molde-no-promete-un-cartel"
+espera = "E0277 en la línea 2 (sin relacionadas)"
+escena = "insignias"
+codigo = '''
+fn anunciar<T>(cosa: T) {
+    println!("Se vende: {}", cosa);
+}
+fn main() {
+    anunciar(7);
+}
+'''
+pasos = [
+  [1, [{ op = "oferta", nombre = "anunciar", firma = "fn anunciar<T>" }]],
+  [2, [{ op = "trabajar", quien = "anunciar", con = "{}", insignia = "Display" }]],
+]
+
+[[caso]]
+nombre = "sin-insignia-no-se-entra-en-el-estante"
+espera = "E0277 en la línea 13 (sin relacionadas)"
+escena = "insignias"
+codigo = '''
+trait Oficio {
+    fn lema(&self) -> String;
+}
+struct Herrero;
+struct Yunque;
+impl Oficio for Herrero {
+    fn lema(&self) -> String {
+        String::from("Al rojo")
+    }
+}
+fn main() {
+    let mut turno: Vec<Box<dyn Oficio>> = vec![Box::new(Herrero)];
+    turno.push(Box::new(Yunque));
+    println!("{}", turno[0].lema());
+}
+'''
+pasos = [
+  [1, [{ op = "insignia", nombre = "Oficio", exige = [{ metodo = "lema", linea = 2 }] }]],
+  [6, [{ op = "otorgar", insignia = "Oficio", a = "Herrero", metodos = ["lema"] }]],
+  [12, [
+    { op = "oferta", nombre = "turno", firma = "turno: Vec<Box<dyn Oficio>>", pide = ["Oficio"] },
+    { op = "contratar", en = "turno", a = "Herrero" },
+  ]],
+  [13, [{ op = "contratar", en = "turno", a = "Yunque" }]],
+]
+
+[[caso]]
+nombre = "cada-uno-a-su-manera"
+espera = "compila"
+escena = "insignias"
+salida = "Abierto\nAl rojo\n"
+codigo = '''
+trait Oficio {
+    fn nombre(&self) -> String;
+    fn lema(&self) -> String {
+        String::from("Abierto")
+    }
+}
+struct Relojero;
+struct Herrero;
+impl Oficio for Relojero {
+    fn nombre(&self) -> String {
+        String::from("relojero")
+    }
+}
+impl Oficio for Herrero {
+    fn nombre(&self) -> String {
+        String::from("herrero")
+    }
+    fn lema(&self) -> String {
+        String::from("Al rojo")
+    }
+}
+fn cartel<T: Oficio>(quien: &T) {
+    println!("{}", quien.lema());
+}
+fn main() {
+    let _ = (Relojero.nombre(), Herrero.nombre());
+    cartel(&Relojero);
+    cartel(&Herrero);
+}
+'''
+pasos = [
+  [1, [{ op = "insignia", nombre = "Oficio", exige = [{ metodo = "nombre", linea = 2 }], regala = ["lema"] }]],
+  [9, [{ op = "otorgar", insignia = "Oficio", a = "Relojero", metodos = ["nombre"] }]],
+  [14, [{ op = "otorgar", insignia = "Oficio", a = "Herrero", metodos = ["nombre", "lema"] }]],
+  [22, [{ op = "oferta", nombre = "cartel", firma = "fn cartel<T: Oficio>", pide = ["Oficio"] }]],
+  [23, [{ op = "trabajar", quien = "cartel", con = "lema", insignia = "Oficio" }]],
+  [27, [
+    { op = "tallar", funcion = "cartel", tipo = "Relojero" },
+    { op = "trabajar", quien = "Relojero", con = "lema" },
+    { op = "imprimir", texto = "Abierto" },
+  ]],
+  [28, [
+    { op = "tallar", funcion = "cartel", tipo = "Herrero" },
+    { op = "trabajar", quien = "Herrero", con = "lema" },
+    { op = "imprimir", texto = "Al rojo" },
+  ]],
+]
+
+[[caso]]
 nombre = "la-maquina-se-para-en-la-revision"
 espera = "E0308 en la línea 1 (sin relacionadas)"
 escena = "maquina"
