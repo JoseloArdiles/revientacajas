@@ -207,6 +207,13 @@
 		/>
 	{/each}
 
+	<!-- En columna, las flechas bajan justo por donde está este título: encima y con reborde, se lee igual. -->
+	{#each cajas as n (n.id)}
+		{#if n.pieza.clase === 'zona'}
+			<text class="titulo-zona" x={n.x + 10} y={n.y + 19}>{n.pieza.titulo}</text>
+		{/if}
+	{/each}
+
 	{#each iconos as n (n.id)}
 		<g
 			class="nodo icono {n.pieza.clase}"
@@ -259,6 +266,16 @@
 	.conector.rotulo {
 		stroke: var(--mem-compartido);
 		stroke-width: 1.5;
+	}
+	.titulo-zona {
+		font-family: var(--fuente-texto);
+		font-size: 14px;
+		font-weight: 600;
+		fill: var(--texto);
+		stroke: var(--pizarra);
+		stroke-width: 4;
+		stroke-linejoin: round;
+		paint-order: stroke;
 	}
 	/* Una fotocopia que entra en un taller, o el resultado que sale: a puntos. */
 	.conector.viaje {

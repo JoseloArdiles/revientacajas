@@ -51,8 +51,8 @@
 </script>
 
 {#if p.clase === 'zona'}
+	<!-- Su título lo pone el escenario, por encima de las flechas. -->
 	<rect class="zona" width={w} height={h} rx="10" />
-	<text class="titulo-zona" x="10" y="19">{p.titulo}</text>
 	{#if p.vacia}
 		<text class="vacia" x="10" y="44">Nada todavía</text>
 	{/if}
