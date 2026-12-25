@@ -3315,7 +3315,7 @@ Las demás:
 | `entregar` | Lo que vale un bloque o una función por su última línea | Ninguno |
 | `decidir`, `vuelta` | Por qué vía sigue un `if`, y qué vuelta del bucle es. Sin `resultado`, la aguja aún no se sabe hacia dónde va: es el semáforo en gris de un `if` que no recibe un `bool` | Ninguno |
 | `circuito`, `frenar`, `saltar`, `acabar` | Un bucle con sus paradas (`loop`, `while` o `for`), `break` (con `valor` y etiqueta), `continue`, y el final de un `while` o un `for` | Ninguno; el guion no compila si la línea no dice de verdad `break`, `continue` o la condición |
-| `rechazar` | El Escribano para por algo que no es de préstamos (E0308, E0425, un `;`...) | El que declara el guion: el motor no lo calcula, y lo confirma `rustc` |
+| `rechazar` | El Escribano para por algo que no es de préstamos (E0308, E0425, un `;`...). Con `tubo`, dibuja el de un `?` que no lleva a ninguna parte | El que declara el guion: el motor no lo calcula, y lo confirma `rustc` |
 | `declarar_formulario`, `declarar_selector` | Un `struct` y un `enum`, con `copia` si llevan `#[derive(Clone, Copy)]` | E0106, si guarda un pase sin `'a` |
 | `rampas` | `match` con sus puertas. Con `forma = "if_let"` o `"let_else"`, una sola puerta y, si lo hay, un `"else"` | E0004, con las variantes que faltan. Una rampa a la que no llega nada sale con su aviso |
 | `cinta`, `arrancar`, `pasar`, `recoger` | Un iterador: se monta, alguien recoge, pasa cada pieza | Ninguno; sin `arrancar`, no se mueve nada |
@@ -7085,3 +7085,24 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 97. **`J11` compara por clave.** Las pruebas de una función que da un `HashMap` nunca lo comparan entero: si fallaran, saldría escrito cada
     vez en un orden distinto. Su programa se aparta del temario en dos nombres y en dónde se parte la firma, para que quepa en 60
     columnas.
+98. **Correos y Telégrafos (parada 11)** tiene su plan de 8 pantallas, once láminas, tres cajas, `J12` y cuatro escenas, con decorado,
+    ambiente y música propios. Como en las anteriores, son 12 ranuras suyas y 1, 2 y 2 mezcladas. Su JSON pesa 34,4 KB de 40.
+    Cambian los títulos de R12.1, R12.4, R12.5, R12.7 y R12.8, porque los del temario daban la respuesta. R12.6 empareja con un
+    hueco de tres fichas, porque no hay un tipo de emparejar. Y dos nombres de los programas se acortan para no pasar de 60 columnas.
+99. **La lámina del telegrama y el tubo (L15).** El `Result` es un telegrama doblado: el que trae un `Err` lleva una franja y el
+    triángulo de aviso, además del color. Cuando `?` devuelve un error, el telegrama vuelve por el tubo a la bandeja de quien
+    llamó; con `rechazar … tubo`, el tubo se dibuja punteado y no lleva a ninguna parte. El tablero de rampas, el de la L12, vale
+    también para `Result<T, E>`. Lo que pide 2.7.12 de atenuar las líneas a las que ya no se llega no está dibujado: lo dice la
+    narración del paso. Con todo esto, el motor de las láminas pesa 117,5 KB de 120: la próxima parada con lámina nueva
+    **tiene que recortar antes** o llevar parte del dibujo a la app.
+100. **`unwrap` se enseña con el telegrama cerrado.** La lámina de R12.2 se para en la línea del `unwrap`, con el telegrama sin
+    abrir: en los rayos X se ve lo que se sabe hasta ahí, y en el paso siguiente, la inspectora.
+101. **`leer_combinacion` contesta con el primer fallo de izquierda a derecha**, y la longitud se mira al final, como en el temario:
+    `"4a"` da `NoEsDigito('a')`, y no `Longitud`. El enunciado de `J12` lo dice, y hay impostores que lo hacen en otro orden.
+102. **El Escribano traduce los E0277 de `?`**: la función que no promete un `Result`, el motivo que no encaja y el `Option` donde iba
+    un `Result`. La ficha del E0277 llegaba ya a los tres arreglos que caben, así que el del trozo de texto y el de los números van juntos.
+103. **En `completar_match` con paleta viaja a la web lo que dice `rustc` de cada combinación de fichas**, y crece muy deprisa: tres
+    huecos y cinco fichas son 125. No conviene pasar de dos huecos y tres fichas.
+104. **El sonido de Correos dice algo de verdad.** El telégrafo del ambiente transmite «HERRUMBRE» en morse, y en la música un motivo
+    va en los violines y vuelve del revés en los violonchelos. Los sonidos sueltos de la tabla de ambientes van dentro del bucle, como en
+    las paradas 8 a 10.
