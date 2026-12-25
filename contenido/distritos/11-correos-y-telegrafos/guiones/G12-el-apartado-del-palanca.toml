@@ -5,7 +5,7 @@ escena = "rampas"
 codigo = '''
 fn main() {
     let telegrama: Option<&str> = None;
-    let texto = telegrama.unwrap(); // el Palanca no mira si hay carta
+    let texto = telegrama.unwrap();
     println!("{texto}");
 }
 '''

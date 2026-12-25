@@ -8,13 +8,13 @@ fn main() {
         let peso = texto.parse::<u32>();
         match peso {
             Ok(gramos) => println!("Pesa {gramos}"),
-            Err(motivo) => println!("Error: {motivo}"),
+            Err(motivo) => println!("No: {motivo}"),
         }
     }
     println!("Cierra la ventanilla");
 }
 '''
-resultado = { tipo = "compila", salida = "Pesa 250\nError: invalid digit found in string\nCierra la ventanilla\n" }
+resultado = { tipo = "compila", salida = "Pesa 250\nNo: invalid digit found in string\nCierra la ventanilla\n" }
 
 [[paso]]
 linea = 1
@@ -76,7 +76,7 @@ narracion = "De ahí no sale ningún número. El telegrama es un `Err` y dentro 
 linea = 6
 ops = [
     { op = "soltar_ficha", valor = "Err(ParseIntError { kind: InvalidDigit })" },
-    { op = "imprimir", texto = "Error: invalid digit found in string" },
+    { op = "imprimir", texto = "No: invalid digit found in string" },
 ]
 narracion = "Baja por la otra rampa. El motivo lo escribió la biblioteca de Rust, y escribe en inglés."
 

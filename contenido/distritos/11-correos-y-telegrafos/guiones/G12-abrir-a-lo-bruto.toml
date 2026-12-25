@@ -24,7 +24,7 @@ linea = 2
 ops = [
     { op = "declarar", variable = "texto", tipo = "&str", valor = { literal = "12a4" } },
 ]
-narracion = "Cuatro letras: tres cifras y una `a`. Para el Escribano es un texto como otro cualquiera."
+narracion = "Lo que ha llegado son cuatro caracteres: tres cifras y una `a`. De momento, es un texto."
 
 [[paso]]
 linea = 3
