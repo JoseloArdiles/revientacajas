@@ -3321,7 +3321,8 @@ Las demás:
 | `cinta`, `arrancar`, `pasar`, `recoger` | Un iterador: se monta, alguien recoge, pasa cada pieza | Ninguno; sin `arrancar`, no se mueve nada |
 | `despacho`, `visitar` | Módulos, funciones, constantes, formularios, selectores, campos y variantes; un `archivo` sin dar de alta (un `modulo` encima lo da de alta) y otro `edificio` (otro *crate*). Se piden por su ruta, escrita como en el código, `desde` donde se está | E0603, E0616, E0433 |
 | `tarjeta_de_visita` | `use`, con `como` si lleva `as`. El camino se recorre una vez y queda apuntado | E0603, E0432 |
-| `insignia`, `otorgar`, `tallar` | `trait`, `impl … for …` y usar un genérico con un tipo | E0046, E0277 |
+| `insignia`, `otorgar`, `trabajar` | `trait`, `impl … for …` y usar una habilidad | E0046; dentro de un molde que no la pide, E0369, E0277 o E0599 |
+| `oferta`, `tallar`, `contratar` | Un genérico (o un estante de `Box<dyn …>`), usarlo con un tipo y meter a alguien en el estante | E0277 |
 | `ensayo` | Una prueba, verde o roja | Ninguno; `rustc` ejecuta la prueba de verdad |
 | `etapa` | Una de las cuatro paradas de la máquina del Escribano | Ninguno |
 
@@ -6562,7 +6563,7 @@ La CI falla si se superan (`cargo xtask presupuesto`, sobre la web ya compilada)
 |---|---|---|
 | Interfaz inicial (Svelte, rutas, tema) | Al abrir | ≤ 100 KB |
 | `nucleo_bg.wasm`: las reglas del juego (incluye el *lexer* de `rustc`) | Durante la portada (precarga) | ≤ 200 KB (hoy, 140,3, con la corrección de todos los tipos de reto. Leer JSON era lo que más pesaba, y se adelgazó con un lector propio, 5.14.1. Los nombres de las funciones, que solo sirven para depurar y pesaban más de 30 KB, ya no van en publicación) |
-| `laminas_bg.wasm`: el motor de las láminas y los minijuegos (`memoria`) | Con la primera lámina o el primer minijuego | ≤ 120 KB [propuesta] (hoy, 119,1, con las láminas de las paradas 1 a 8). Juntos en un solo archivo eran 217,6: por eso se separaron [ME02] |
+| `laminas_bg.wasm`: el motor de las láminas y los minijuegos (`memoria`) | Con la primera lámina o el primer minijuego | ≤ 120 KB [propuesta] (hoy, 113,2, con las láminas de las paradas 1 a 12; 6.15, punto 105). Juntos en un solo archivo eran 217,6: por eso se separaron [ME02] |
 | Fuentes al abrir: Archivo y Besley (subconjunto latino; `woff2`, que ya viene comprimido) | Al abrir | ≤ 90 KB (82,8 sin cursivas [medido en S11]) |
 | Fuentes diferidas: Recursive / Atkinson | Al mostrar el primer código / al activar la lectura fácil | ≤ 40 KB (39,0 recortada, 5.4.3 [medido en S11]) / ≤ 30 KB |
 | Fuente diferida: notas a lápiz (Recursive, `t-lapiz`) [usuario rev. 1.7] | Con la primera lámina que tenga notas | ≤ 25 KB [propuesta] (unos 22 [medido en S11]) |
@@ -6600,7 +6601,7 @@ la mano.
   distinguen tipos ni macros sin reglas propias), o aceptar ese peso. Se decide en AP10 con la portada
   real (S4).
 - **La primera pantalla pesa 287 KB** sin su arte, de los 430 que le quedan sin él [medido, 22-12-2026].
-  Lo que más se acerca a su límite es el WASM de las láminas: 119,1 de 120 KB (6.15, puntos 49 y 82).
+  Lo que más se acerca a su límite es el WASM de las láminas: 113,2 de 120 KB (6.15, puntos 49, 82 y 105).
 - **El glosario tiene un solo término**, `mover`, de los ≈ 120: la colección crecerá al escribirlos.
 - **Las cursivas de Archivo y de Besley no se cargan** (unos 35 y 40 KB [medido en S11]): el navegador
   inclina la redonda [usuario rev. 1.7] (5.4.2).
@@ -7106,3 +7107,29 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 104. **El sonido de Correos dice algo de verdad.** El telégrafo del ambiente transmite «HERRUMBRE» en morse, y en la música un motivo
     va en los violines y vuelve del revés en los violonchelos. Los sonidos sueltos de la tabla de ambientes van dentro del bucle, como en
     las paradas 8 a 10.
+105. **El motor de las láminas da por validado lo que recibe.** En el WASM, el error de un guion mal escrito y el de un JSON mal
+    escrito son tipos sin ningún valor posible, y el compilador quita los caminos que solo servían para devolverlos: de 117,5 a
+    108,8 KB. Si algo llegara mal, el motor se para y la lámina dice que no se ha podido abrir; el motivo lo da `xtask contenido`.
+    La jugada de un minijuego sí se comprueba en la web, porque no sale del contenido. `wasm-opt` sigue sin usarse.
+106. **El Barrio de los Gremios (parada 12)** tiene su plan de 8 pantallas, doce láminas, tres cajas, `J13` y cuatro escenas, con
+    decorado, ambiente y música propios. Como en las anteriores, son 12 ranuras suyas y 1, 2 y 2 mezcladas. Su JSON pesa 37,5 KB de 40.
+    Cambian los títulos de R13.1, R13.2, R13.5 y R13.6, porque los del temario daban la respuesta.
+107. **La lámina de los gremios (L16).** Una insignia es una tarjeta con su lista de habilidades, y cada `impl`, otra con las mismas
+    casillas: demostrada, «viene con la insignia», «a su manera» o sin demostrar. Una oferta colgada es un genérico o un estante
+    de `Box<dyn …>`, y debajo va lo que se usa dentro. Las copias del molde salen al usarlo, y no todas a la vez al compilar: lo aclara la
+    narración. El motor pesa 113,2 KB de 120.
+108. **Las láminas no pintan cursivas ni negritas**: `*trait*` salía con sus asteriscos en tres. Ahora `xtask contenido` lo da por error, y el sello
+    «Simplificado» pinta el código como el resto de los textos.
+109. **Dentro de `fmt`, una ficha equivocada con `println!(f, …)` no se puede declarar**: el E0308 sale en un archivo de la biblioteca
+    estándar. Se deja sin su resultado, con su comentario. Y en los retos de «arreglar», la ficha del Escribano se lee antes de contestar:
+    con E0425 y E0046 su sugerencia es la respuesta entera, así que esos errores van en otros tipos de reto. En R13.17 se deja a
+    propósito, porque el objetivo es seguir esa sugerencia.
+110. **El decorado F12 es el primero que se mueve**: de noche, el fuego de la fragua cambia de forma tres o cuatro veces por segundo. Con el
+    movimiento reducido y de día, no. Su ambiente (fragua, martillo y lima) se sintetiza como los demás, sin la biblioteca de la tabla.
+111. **`xtask contenido` avisa si dos retos se llaman igual.** Había una pareja: R02.2 pasa a «El tasador del mercado». Quedan
+    fuera los que salen de una misma plantilla y la caja del distrito con su montaje.
+112. **`J13` pide elegir qué se exige y qué viene hecho.** Su plantilla trae las tres firmas del *trait* con un `todo!()` dentro y los tres `impl`
+    vacíos, porque las pruebas tienen que compilar desde el principio. `usar` recibe `&mut Caja` en las tres herramientas, aunque dos solo
+    miren: la insignia pide una sola forma. `J13m` tiene 59 líneas, porque un montaje lleva dentro la solución del escritorio letra por letra.
+113. **`derive` y `Copy` se preguntan con «¿Compila?».** E0382 no sirve para «arreglar» un `derive`: la ficha que se ve antes de contestar ya
+    dice que el tipo no es `Copy`. Y `elegir_tipo` no sirve con `Vec` ni con `Option`, porque la verificación escribe cada valor con `{}`.
