@@ -1,0 +1,21 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara el selector `TipoCaja`, con estas posiciones: Hucha · Fuerte · Banco.
+── Paso 2 · línea 7
+   Línea 7: Se declara `fn botin(tipo: TipoCaja) -> u32`.
+── Paso 3 · línea 8
+   Línea 8: `match tipo` pone 2 rampas, de arriba abajo. Artículo E0004: este `match` no tiene rampa para `TipoCaja::Banco`: una ficha así no sabría por dónde bajar.
+   ✕ E0004 en la línea 8, relacionadas [], culpable None, piezas ["j4"]
+── Paso 4 · línea 14
+   (lo que vendría después)
+   Línea 14, lo que vendría después (el programa no llega a existir): Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b5 de main
+── Paso 5 · línea 15
+   (lo que vendría después)
+   Línea 15, lo que vendría después (el programa no llega a existir): Empieza `botin`: su bandeja se pone encima del mostrador. `tipo` (TipoCaja) guarda Banco en la bandeja.
+   bandeja b5 de main
+   bandeja b7 de botin
+     c9 tipo: TipoCaja, vivo, Banco

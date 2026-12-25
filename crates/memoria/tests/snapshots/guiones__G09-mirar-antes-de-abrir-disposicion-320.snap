@@ -2,191 +2,192 @@
 source: crates/memoria/tests/guiones.rs
 expression: texto
 ---
-G09-mirar-antes-de-abrir a 320 de ancho, 922 de alto
+G09-mirar-antes-de-abrir a 320 de ancho, 907 de alto
 ── Paso 1 · línea 1
-   zona-tablero   zona «La mesa del casino»                  (8, 46) 304×311
-   zona-mostrador zona «Mostrador (pila)»                    (8, 365) 304×379
-   zona-consigna  zona «Consigna (montículo)»                (8, 760) 304×76
-   b1             bandeja de main                            (8, 393) 304×56 halo
+   zona-tablero   zona «La mesa del casino»                  (8, 46) 304×296
+   zona-mostrador zona «Mostrador (pila)»                    (8, 350) 304×379
+   zona-consigna  zona «Consigna (montículo)»                (8, 745) 304×76
+   b1             bandeja de main                            (8, 378) 304×56 halo
 ── Paso 2 · línea 2
-   zona-tablero   zona «La mesa del casino»                  (8, 46) 304×311
-   zona-mostrador zona «Mostrador (pila)»                    (8, 365) 304×379
-   zona-consigna  zona «Consigna (montículo)»                (8, 760) 304×76
-   b1             bandeja de main                            (8, 393) 304×224
-   c10            casillero huecos Vivo                      (18, 419) 284×184 halo
-   f3             campo 0 Some("Some")                       (26, 467) 268×26
-   f4             campo 0 None                               (38, 493) 256×26
-   f6             campo 1 Some("None")                       (26, 519) 268×26
-   f7             campo 2 Some("Some")                       (26, 545) 268×26
-   f8             campo 0 None                               (38, 571) 256×26
-   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 852) 304×62
-   r5             rótulo «ganzúa»                            (18, 880) 64×26 halo
-   r9             rótulo «linterna»                          (90, 880) 80×26 halo
-   k-r5-0         Rotulo: (290, 506) → (50, 880)
-   k-r9-1         Rotulo: (290, 584) → (130, 880)
+   zona-tablero   zona «La mesa del casino»                  (8, 46) 304×296
+   zona-mostrador zona «Mostrador (pila)»                    (8, 350) 304×379
+   zona-consigna  zona «Consigna (montículo)»                (8, 745) 304×76
+   b1             bandeja de main                            (8, 378) 304×224
+   c10            casillero huecos Vivo                      (18, 404) 284×184 halo
+   f3             campo 0 Some("Some")                       (26, 452) 268×26
+   f4             campo 0 None                               (38, 478) 256×26
+   f6             campo 1 Some("None")                       (26, 504) 268×26
+   f7             campo 2 Some("Some")                       (26, 530) 268×26
+   f8             campo 0 None                               (38, 556) 256×26
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 837) 304×62
+   r5             rótulo «ganzúa»                            (18, 865) 64×26 halo
+   r9             rótulo «linterna»                          (90, 865) 80×26 halo
+   k-r5-0         Rotulo: (290, 491) → (50, 865)
+   k-r9-1         Rotulo: (290, 569) → (130, 865)
 ── Paso 3 · línea 3
    aviso          tarjeta Aviso «vuelta 1»                   (8, 8) 304×30 halo
-   zona-tablero   zona «La mesa del casino»                  (8, 46) 304×311
-   zona-mostrador zona «Mostrador (pila)»                    (8, 365) 304×379
-   zona-consigna  zona «Consigna (montículo)»                (8, 760) 304×76
-   b1             bandeja de main                            (8, 393) 304×343
-   c10            casillero huecos Vivo                      (18, 419) 284×184
-   f3             campo 0 Some("Some")                       (26, 467) 268×26
-   f4             campo 0 None                               (38, 493) 256×26
-   f6             campo 1 Some("None")                       (26, 519) 268×26
-   f7             campo 2 Some("Some")                       (26, 545) 268×26
-   f8             campo 0 None                               (38, 571) 256×26
-   a11            bloque de la línea 3                       (18, 611) 284×115 halo
-   c13            casillero hueco Vivo [posición 1 de 2]     (28, 633) 264×80 halo
-   f12            campo 0 None                               (36, 681) 248×26
-   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 852) 304×62
-   r5             rótulo «ganzúa»                            (18, 880) 64×26
-   r9             rótulo «linterna»                          (90, 880) 80×26
-   k-r5-0         Rotulo: (290, 506) → (50, 880)
-   k-r9-1         Rotulo: (290, 584) → (130, 880)
-   k-r5-2         Rotulo: (280, 694) → (50, 880)
+   zona-tablero   zona «La mesa del casino»                  (8, 46) 304×296
+   j13            selector Option<&str>: ▸Some(&str) · None  (18, 74) 284×86 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 350) 304×379
+   zona-consigna  zona «Consigna (montículo)»                (8, 745) 304×76
+   b1             bandeja de main                            (8, 378) 304×343
+   c10            casillero huecos Vivo                      (18, 404) 284×184
+   f3             campo 0 Some("Some")                       (26, 452) 268×26
+   f4             campo 0 None                               (38, 478) 256×26
+   f6             campo 1 Some("None")                       (26, 504) 268×26
+   f7             campo 2 Some("Some")                       (26, 530) 268×26
+   f8             campo 0 None                               (38, 556) 256×26
+   a11            bloque de la línea 3                       (18, 596) 284×115 halo
+   c14            casillero hueco Vivo [posición 1 de 2]     (28, 618) 264×80 halo
+   f12            campo 0 None                               (36, 666) 248×26
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 837) 304×62
+   r5             rótulo «ganzúa»                            (18, 865) 64×26
+   r9             rótulo «linterna»                          (90, 865) 80×26
+   k-r5-0         Rotulo: (290, 491) → (50, 865)
+   k-r9-1         Rotulo: (290, 569) → (130, 865)
+   k-r5-2         Rotulo: (280, 679) → (50, 865)
 ── Paso 4 · línea 4
-   zona-tablero   zona «La mesa (if let)»                    (8, 46) 304×311
-   j14            selector Option<&str>: ▸Some(&str) · None  (18, 74) 284×86 halo
+   zona-tablero   zona «La mesa (if let)»                    (8, 46) 304×296
+   j13            selector Option<&str>: ▸Some(&str) · None  (18, 74) 284×86
    boca           boca «if let … = hueco» None               (18, 168) 284×46
    j15            rampa Quieta «Some(nombre)»                (18, 218) 284×54 halo
    j16            rampa Quieta «else»                        (18, 276) 284×54 halo
-   zona-mostrador zona «Mostrador (pila)»                    (8, 365) 304×379
-   zona-consigna  zona «Consigna (montículo)»                (8, 760) 304×76
-   b1             bandeja de main                            (8, 393) 304×343
-   c10            casillero huecos Vivo                      (18, 419) 284×184
-   f3             campo 0 Some("Some")                       (26, 467) 268×26
-   f4             campo 0 None                               (38, 493) 256×26
-   f6             campo 1 Some("None")                       (26, 519) 268×26
-   f7             campo 2 Some("Some")                       (26, 545) 268×26
-   f8             campo 0 None                               (38, 571) 256×26
-   a11            bloque de la línea 3                       (18, 611) 284×115
-   c13            casillero hueco Vivo [posición 1 de 2]     (28, 633) 264×80
-   f12            campo 0 None                               (36, 681) 248×26
-   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 852) 304×62
-   r5             rótulo «ganzúa»                            (18, 880) 64×26
-   r9             rótulo «linterna»                          (90, 880) 80×26
-   k-r5-0         Rotulo: (290, 506) → (50, 880)
-   k-r9-1         Rotulo: (290, 584) → (130, 880)
-   k-r5-2         Rotulo: (280, 694) → (50, 880)
+   zona-mostrador zona «Mostrador (pila)»                    (8, 350) 304×379
+   zona-consigna  zona «Consigna (montículo)»                (8, 745) 304×76
+   b1             bandeja de main                            (8, 378) 304×343
+   c10            casillero huecos Vivo                      (18, 404) 284×184
+   f3             campo 0 Some("Some")                       (26, 452) 268×26
+   f4             campo 0 None                               (38, 478) 256×26
+   f6             campo 1 Some("None")                       (26, 504) 268×26
+   f7             campo 2 Some("Some")                       (26, 530) 268×26
+   f8             campo 0 None                               (38, 556) 256×26
+   a11            bloque de la línea 3                       (18, 596) 284×115
+   c14            casillero hueco Vivo [posición 1 de 2]     (28, 618) 264×80
+   f12            campo 0 None                               (36, 666) 248×26
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 837) 304×62
+   r5             rótulo «ganzúa»                            (18, 865) 64×26
+   r9             rótulo «linterna»                          (90, 865) 80×26
+   k-r5-0         Rotulo: (290, 491) → (50, 865)
+   k-r9-1         Rotulo: (290, 569) → (130, 865)
+   k-r5-2         Rotulo: (280, 679) → (50, 865)
 ── Paso 5 · línea 5
-   zona-tablero   zona «La mesa (if let)»                    (8, 46) 304×311
-   j14            selector Option<&str>: ▸Some(&str) · None  (18, 74) 284×86
+   zona-tablero   zona «La mesa (if let)»                    (8, 46) 304×296
+   j13            selector Option<&str>: ▸Some(&str) · None  (18, 74) 284×86
    boca           boca «if let … = hueco» Some("Some(\"ganzúa\")") (18, 168) 284×46
    j15            rampa Activa «Some(nombre)» sale nombre = "ganzúa" (18, 218) 284×54
    j16            rampa Quieta «else»                        (18, 276) 284×54
    j17            ficha Some("ganzúa")                       (267, 237) 26×26 halo
-   zona-mostrador zona «Mostrador (pila)»                    (8, 365) 304×379
-   zona-consigna  zona «Consigna (montículo)»                (8, 760) 304×76
-   b1             bandeja de main                            (8, 393) 304×343
-   c10            casillero huecos Vivo                      (18, 419) 284×184
-   f3             campo 0 Some("Some")                       (26, 467) 268×26
-   f4             campo 0 None                               (38, 493) 256×26
-   f6             campo 1 Some("None")                       (26, 519) 268×26
-   f7             campo 2 Some("Some")                       (26, 545) 268×26
-   f8             campo 0 None                               (38, 571) 256×26
-   a11            bloque de la línea 3                       (18, 611) 284×115
-   c13            casillero hueco Vivo [posición 1 de 2]     (28, 633) 264×80
-   f12            campo 0 None                               (36, 681) 248×26
-   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 852) 304×62
-   r5             rótulo «ganzúa»                            (18, 880) 64×26
-   r9             rótulo «linterna»                          (90, 880) 80×26
-   k-r5-0         Rotulo: (290, 506) → (50, 880)
-   k-r9-1         Rotulo: (290, 584) → (130, 880)
-   k-r5-2         Rotulo: (280, 694) → (50, 880)
+   zona-mostrador zona «Mostrador (pila)»                    (8, 350) 304×379
+   zona-consigna  zona «Consigna (montículo)»                (8, 745) 304×76
+   b1             bandeja de main                            (8, 378) 304×343
+   c10            casillero huecos Vivo                      (18, 404) 284×184
+   f3             campo 0 Some("Some")                       (26, 452) 268×26
+   f4             campo 0 None                               (38, 478) 256×26
+   f6             campo 1 Some("None")                       (26, 504) 268×26
+   f7             campo 2 Some("Some")                       (26, 530) 268×26
+   f8             campo 0 None                               (38, 556) 256×26
+   a11            bloque de la línea 3                       (18, 596) 284×115
+   c14            casillero hueco Vivo [posición 1 de 2]     (28, 618) 264×80
+   f12            campo 0 None                               (36, 666) 248×26
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 837) 304×62
+   r5             rótulo «ganzúa»                            (18, 865) 64×26
+   r9             rótulo «linterna»                          (90, 865) 80×26
+   k-r5-0         Rotulo: (290, 491) → (50, 865)
+   k-r9-1         Rotulo: (290, 569) → (130, 865)
+   k-r5-2         Rotulo: (280, 679) → (50, 865)
 ── Paso 6 · línea 3
    aviso          tarjeta Aviso «vuelta 2»                   (8, 8) 304×30 halo
-   zona-tablero   zona «La mesa (if let)»                    (8, 46) 304×311
-   j14            selector Option<&str>: Some(&str) · ▸None  (18, 74) 284×86
+   zona-tablero   zona «La mesa (if let)»                    (8, 46) 304×296
+   j13            selector Option<&str>: Some(&str) · ▸None  (18, 74) 284×86
    boca           boca «if let … = hueco» None               (18, 168) 284×46
    j15            rampa Quieta «Some(nombre)»                (18, 218) 284×54
    j16            rampa Quieta «else»                        (18, 276) 284×54
-   zona-mostrador zona «Mostrador (pila)»                    (8, 365) 304×379
-   zona-consigna  zona «Consigna (montículo)»                (8, 760) 304×76
-   b1             bandeja de main                            (8, 393) 304×311
-   c10            casillero huecos Vivo                      (18, 419) 284×184
-   f3             campo 0 Some("Some")                       (26, 467) 268×26
-   f4             campo 0 None                               (38, 493) 256×26
-   f6             campo 1 Some("None")                       (26, 519) 268×26
-   f7             campo 2 Some("Some")                       (26, 545) 268×26
-   f8             campo 0 None                               (38, 571) 256×26
-   a18            bloque de la línea 3                       (18, 611) 284×83 halo
-   c19            casillero hueco Vivo [posición 2 de 2]     (28, 633) 264×48 halo
-   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 852) 304×62
-   r5             rótulo «ganzúa»                            (18, 880) 64×26
-   r9             rótulo «linterna»                          (90, 880) 80×26
-   k-r5-0         Rotulo: (290, 506) → (50, 880)
-   k-r9-1         Rotulo: (290, 584) → (130, 880)
+   zona-mostrador zona «Mostrador (pila)»                    (8, 350) 304×379
+   zona-consigna  zona «Consigna (montículo)»                (8, 745) 304×76
+   b1             bandeja de main                            (8, 378) 304×311
+   c10            casillero huecos Vivo                      (18, 404) 284×184
+   f3             campo 0 Some("Some")                       (26, 452) 268×26
+   f4             campo 0 None                               (38, 478) 256×26
+   f6             campo 1 Some("None")                       (26, 504) 268×26
+   f7             campo 2 Some("Some")                       (26, 530) 268×26
+   f8             campo 0 None                               (38, 556) 256×26
+   a18            bloque de la línea 3                       (18, 596) 284×83 halo
+   c19            casillero hueco Vivo [posición 2 de 2]     (28, 618) 264×48 halo
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 837) 304×62
+   r5             rótulo «ganzúa»                            (18, 865) 64×26
+   r9             rótulo «linterna»                          (90, 865) 80×26
+   k-r5-0         Rotulo: (290, 491) → (50, 865)
+   k-r9-1         Rotulo: (290, 569) → (130, 865)
 ── Paso 7 · línea 7
-   zona-tablero   zona «La mesa (if let)»                    (8, 46) 304×311
-   j14            selector Option<&str>: Some(&str) · ▸None  (18, 74) 284×86
+   zona-tablero   zona «La mesa (if let)»                    (8, 46) 304×296
+   j13            selector Option<&str>: Some(&str) · ▸None  (18, 74) 284×86
    boca           boca «if let … = hueco» Some("None")       (18, 168) 284×46
    j15            rampa Mal «Some(nombre)» no encaja         (18, 218) 284×54
    j16            rampa Activa «else» por aquí               (18, 276) 284×54
    j20            ficha None                                 (267, 295) 26×26 halo
-   zona-mostrador zona «Mostrador (pila)»                    (8, 365) 304×379
-   zona-consigna  zona «Consigna (montículo)»                (8, 760) 304×76
-   b1             bandeja de main                            (8, 393) 304×311
-   c10            casillero huecos Vivo                      (18, 419) 284×184
-   f3             campo 0 Some("Some")                       (26, 467) 268×26
-   f4             campo 0 None                               (38, 493) 256×26
-   f6             campo 1 Some("None")                       (26, 519) 268×26
-   f7             campo 2 Some("Some")                       (26, 545) 268×26
-   f8             campo 0 None                               (38, 571) 256×26
-   a18            bloque de la línea 3                       (18, 611) 284×83
-   c19            casillero hueco Vivo [posición 2 de 2]     (28, 633) 264×48
-   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 852) 304×62
-   r5             rótulo «ganzúa»                            (18, 880) 64×26
-   r9             rótulo «linterna»                          (90, 880) 80×26
-   k-r5-0         Rotulo: (290, 506) → (50, 880)
-   k-r9-1         Rotulo: (290, 584) → (130, 880)
+   zona-mostrador zona «Mostrador (pila)»                    (8, 350) 304×379
+   zona-consigna  zona «Consigna (montículo)»                (8, 745) 304×76
+   b1             bandeja de main                            (8, 378) 304×311
+   c10            casillero huecos Vivo                      (18, 404) 284×184
+   f3             campo 0 Some("Some")                       (26, 452) 268×26
+   f4             campo 0 None                               (38, 478) 256×26
+   f6             campo 1 Some("None")                       (26, 504) 268×26
+   f7             campo 2 Some("Some")                       (26, 530) 268×26
+   f8             campo 0 None                               (38, 556) 256×26
+   a18            bloque de la línea 3                       (18, 596) 284×83
+   c19            casillero hueco Vivo [posición 2 de 2]     (28, 618) 264×48
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 837) 304×62
+   r5             rótulo «ganzúa»                            (18, 865) 64×26
+   r9             rótulo «linterna»                          (90, 865) 80×26
+   k-r5-0         Rotulo: (290, 491) → (50, 865)
+   k-r9-1         Rotulo: (290, 569) → (130, 865)
 ── Paso 8 · línea 3
    aviso          tarjeta Aviso «vuelta 3»                   (8, 8) 304×30 halo
-   zona-tablero   zona «La mesa (if let)»                    (8, 46) 304×311
-   j14            selector Option<&str>: ▸Some(&str) · None  (18, 74) 284×86
+   zona-tablero   zona «La mesa (if let)»                    (8, 46) 304×296
+   j13            selector Option<&str>: ▸Some(&str) · None  (18, 74) 284×86
    boca           boca «if let … = hueco» None               (18, 168) 284×46
    j15            rampa Quieta «Some(nombre)»                (18, 218) 284×54
    j16            rampa Quieta «else»                        (18, 276) 284×54
-   zona-mostrador zona «Mostrador (pila)»                    (8, 365) 304×379
-   zona-consigna  zona «Consigna (montículo)»                (8, 760) 304×76
-   b1             bandeja de main                            (8, 393) 304×343
-   c10            casillero huecos Vivo                      (18, 419) 284×184
-   f3             campo 0 Some("Some")                       (26, 467) 268×26
-   f4             campo 0 None                               (38, 493) 256×26
-   f6             campo 1 Some("None")                       (26, 519) 268×26
-   f7             campo 2 Some("Some")                       (26, 545) 268×26
-   f8             campo 0 None                               (38, 571) 256×26
-   a21            bloque de la línea 3                       (18, 611) 284×115 halo
-   c23            casillero hueco Vivo [posición 1 de 2]     (28, 633) 264×80 halo
-   f22            campo 0 None                               (36, 681) 248×26
-   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 852) 304×62
-   r5             rótulo «ganzúa»                            (18, 880) 64×26
-   r9             rótulo «linterna»                          (90, 880) 80×26
-   k-r5-0         Rotulo: (290, 506) → (50, 880)
-   k-r9-1         Rotulo: (290, 584) → (130, 880)
-   k-r9-2         Rotulo: (280, 694) → (130, 880)
+   zona-mostrador zona «Mostrador (pila)»                    (8, 350) 304×379
+   zona-consigna  zona «Consigna (montículo)»                (8, 745) 304×76
+   b1             bandeja de main                            (8, 378) 304×343
+   c10            casillero huecos Vivo                      (18, 404) 284×184
+   f3             campo 0 Some("Some")                       (26, 452) 268×26
+   f4             campo 0 None                               (38, 478) 256×26
+   f6             campo 1 Some("None")                       (26, 504) 268×26
+   f7             campo 2 Some("Some")                       (26, 530) 268×26
+   f8             campo 0 None                               (38, 556) 256×26
+   a21            bloque de la línea 3                       (18, 596) 284×115 halo
+   c23            casillero hueco Vivo [posición 1 de 2]     (28, 618) 264×80 halo
+   f22            campo 0 None                               (36, 666) 248×26
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 837) 304×62
+   r5             rótulo «ganzúa»                            (18, 865) 64×26
+   r9             rótulo «linterna»                          (90, 865) 80×26
+   k-r5-0         Rotulo: (290, 491) → (50, 865)
+   k-r9-1         Rotulo: (290, 569) → (130, 865)
+   k-r9-2         Rotulo: (280, 679) → (130, 865)
 ── Paso 9 · línea 5
-   zona-tablero   zona «La mesa (if let)»                    (8, 46) 304×311
-   j14            selector Option<&str>: ▸Some(&str) · None  (18, 74) 284×86
+   zona-tablero   zona «La mesa (if let)»                    (8, 46) 304×296
+   j13            selector Option<&str>: ▸Some(&str) · None  (18, 74) 284×86
    boca           boca «if let … = hueco» Some("Some(\"linterna\")") (18, 168) 284×46
-   j15            rampa Activa «Some(nombre)» sale nombre = "linterna" (18, 218) 284×69
-   j16            rampa Quieta «else»                        (18, 291) 284×54
-   j24            ficha Some("linterna")                     (267, 252) 26×26 halo
-   zona-mostrador zona «Mostrador (pila)»                    (8, 365) 304×379
-   zona-consigna  zona «Consigna (montículo)»                (8, 760) 304×76
-   b1             bandeja de main                            (8, 393) 304×343
-   c10            casillero huecos Vivo                      (18, 419) 284×184
-   f3             campo 0 Some("Some")                       (26, 467) 268×26
-   f4             campo 0 None                               (38, 493) 256×26
-   f6             campo 1 Some("None")                       (26, 519) 268×26
-   f7             campo 2 Some("Some")                       (26, 545) 268×26
-   f8             campo 0 None                               (38, 571) 256×26
-   a21            bloque de la línea 3                       (18, 611) 284×115
-   c23            casillero hueco Vivo [posición 1 de 2]     (28, 633) 264×80
-   f22            campo 0 None                               (36, 681) 248×26
-   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 852) 304×62
-   r5             rótulo «ganzúa»                            (18, 880) 64×26
-   r9             rótulo «linterna»                          (90, 880) 80×26
-   k-r5-0         Rotulo: (290, 506) → (50, 880)
-   k-r9-1         Rotulo: (290, 584) → (130, 880)
-   k-r9-2         Rotulo: (280, 694) → (130, 880)
+   j15            rampa Activa «Some(nombre)» sale nombre = "linterna" (18, 218) 284×54
+   j16            rampa Quieta «else»                        (18, 276) 284×54
+   j24            ficha Some("linterna")                     (267, 237) 26×26 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 350) 304×379
+   zona-consigna  zona «Consigna (montículo)»                (8, 745) 304×76
+   b1             bandeja de main                            (8, 378) 304×343
+   c10            casillero huecos Vivo                      (18, 404) 284×184
+   f3             campo 0 Some("Some")                       (26, 452) 268×26
+   f4             campo 0 None                               (38, 478) 256×26
+   f6             campo 1 Some("None")                       (26, 504) 268×26
+   f7             campo 2 Some("Some")                       (26, 530) 268×26
+   f8             campo 0 None                               (38, 556) 256×26
+   a21            bloque de la línea 3                       (18, 596) 284×115
+   c23            casillero hueco Vivo [posición 1 de 2]     (28, 618) 264×80
+   f22            campo 0 None                               (36, 666) 248×26
+   zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 837) 304×62
+   r5             rótulo «ganzúa»                            (18, 865) 64×26
+   r9             rótulo «linterna»                          (90, 865) 80×26
+   k-r5-0         Rotulo: (290, 491) → (50, 865)
+   k-r9-1         Rotulo: (290, 569) → (130, 865)
+   k-r9-2         Rotulo: (280, 679) → (130, 865)

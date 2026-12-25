@@ -14,8 +14,9 @@ use crate::guion::FormaRampas;
 
 /// Lo que ocupa el tubo, a la izquierda de cada rampa.
 const TUBO: i32 = 34;
-/// Lo que ocupa el final de cada rampa: el portero y la bandeja.
-const BANDEJA: i32 = 92;
+/// Lo que ocupa el final de cada rampa, la bandeja, y lo que añade delante su portero.
+const BANDEJA: i32 = 52;
+const PORTERO: i32 = 40;
 const ALTO_RAMPA: i32 = 54;
 /// Un renglón para `match orden` y otro para la ficha que entra.
 const ALTO_BOCA: i32 = 46;
@@ -72,7 +73,8 @@ impl Plano<'_> {
         let hasta = ficha.map(|f| f.fila);
         let mut parada = None;
         for (n, t) in rampas.iter().enumerate() {
-            let ancho = dentro.ancho - TUBO - BANDEJA;
+            let portero = t.titulo.contains(" if ");
+            let ancho = dentro.ancho - TUBO - BANDEJA - if portero { PORTERO } else { 0 };
             let titulo = envolver(&t.titulo, ancho / LETRA);
             let detalle = envolver(&t.detalle, ancho / 7);
             let alto = 21 + 18 * titulo.len() as i32 + 15 * detalle.len() as i32;
@@ -91,7 +93,7 @@ impl Plano<'_> {
             }
             let pieza = Pieza::Rampa {
                 estado: t.estado,
-                portero: t.titulo.contains(" if "),
+                portero,
                 resto: es_resto(&t.titulo),
                 titulo,
                 detalle,

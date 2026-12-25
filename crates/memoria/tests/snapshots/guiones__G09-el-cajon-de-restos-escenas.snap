@@ -1,0 +1,30 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara el selector `TipoCaja`, con estas posiciones: Hucha · Banco.
+── Paso 2 · línea 13
+   Línea 13: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b2 de main
+── Paso 3 · línea 14
+   Línea 14: Empieza `botin`: su bandeja se pone encima del mostrador. `t` (TipoCaja) guarda Hucha en la bandeja.
+   bandeja b2 de main
+   bandeja b4 de botin
+     c6 t: TipoCaja, vivo, Hucha
+── Paso 4 · línea 7
+   Línea 7: `match t` pone 2 rampas, de arriba abajo. A la rampa 2 no llega ninguna ficha: las de encima se las llevan todas. El Escribano avisa.
+   bandeja b2 de main
+   bandeja b4 de botin
+     c6 t: TipoCaja, vivo, Hucha
+── Paso 5 · línea 8
+   Línea 8: `TipoCaja::Hucha` baja por la primera rampa, `_`. Termina `botin`: su bandeja se retira del mostrador.
+   bandeja b2 de main
+── Paso 6 · línea 15
+   Línea 15: Empieza `botin`: su bandeja se pone encima del mostrador. `t` (TipoCaja) guarda Banco en la bandeja. `match t` pone 2 rampas, de arriba abajo. A la rampa 2 no llega ninguna ficha: las de encima se las llevan todas. El Escribano avisa.
+   bandeja b2 de main
+   bandeja b10 de botin
+     c12 t: TipoCaja, vivo, Banco
+── Paso 7 · línea 8
+   Línea 8: `TipoCaja::Banco` baja por la primera rampa, `_`. Termina `botin`: su bandeja se retira del mostrador.
+   bandeja b2 de main

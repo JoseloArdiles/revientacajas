@@ -14,19 +14,19 @@ expression: texto
    bandeja b1 de main
      c10 huecos: [Option<&str>; 3], vivo, [Some("ganzúa"), None, Some("linterna")]
      bloque a11 (línea 3)
-     c13 hueco: Option<&str>, vivo, Some("ganzúa")
+     c14 hueco: Option<&str>, vivo, Some("ganzúa")
 ── Paso 4 · línea 4
    Línea 4: `if let` mira `hueco` y pone una sola rampa, `Some(nombre)`. Lo que no encaje irá al `else`.
    bandeja b1 de main
      c10 huecos: [Option<&str>; 3], vivo, [Some("ganzúa"), None, Some("linterna")]
      bloque a11 (línea 3)
-     c13 hueco: Option<&str>, vivo, Some("ganzúa")
+     c14 hueco: Option<&str>, vivo, Some("ganzúa")
 ── Paso 5 · línea 5
    Línea 5: `Some("ganzúa")` encaja en `Some(nombre)`. Sale `nombre = "ganzúa"`.
    bandeja b1 de main
      c10 huecos: [Option<&str>; 3], vivo, [Some("ganzúa"), None, Some("linterna")]
      bloque a11 (línea 3)
-     c13 hueco: Option<&str>, vivo, Some("ganzúa")
+     c14 hueco: Option<&str>, vivo, Some("ganzúa")
 ── Paso 6 · línea 3
    Línea 3: Se cierra el bloque. Vuelta 2 del bucle. Se abre un bloque dentro de la bandeja. `hueco` (Option<&str>) guarda None en la bandeja. `if let` mira `hueco` y pone una sola rampa, `Some(nombre)`. Lo que no encaje irá al `else`.
    bandeja b1 de main

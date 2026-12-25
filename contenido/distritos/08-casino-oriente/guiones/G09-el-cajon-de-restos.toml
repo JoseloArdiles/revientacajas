@@ -1,0 +1,85 @@
+# Guion G09-el-cajon-de-restos: `_` encima de otro brazo (C09.5). Es el programa de R09.6. Compila, con el aviso
+# «unreachable pattern».
+id = "G09-el-cajon-de-restos"
+titulo = "El cajón de restos, arriba, se lo traga todo"
+escena = "rampas"
+codigo = '''
+enum TipoCaja {
+    Hucha,
+    Banco,
+}
+
+fn botin(t: TipoCaja) -> u32 {
+    match t {
+        _ => 10,
+        TipoCaja::Banco => 1000,
+    }
+}
+
+fn main() {
+    println!("{}", botin(TipoCaja::Hucha));
+    println!("{}", botin(TipoCaja::Banco));
+}
+'''
+resultado = { tipo = "compila", salida = "10\n10\n" }
+lineas_sin_paso = [
+    { linea = 2, motivo = "una posición del selector: se cuentan en la línea 1" },
+    { linea = 3, motivo = "una posición del selector: se cuentan en la línea 1" },
+    { linea = 9, motivo = "a esta rampa no llega ninguna ficha" },
+]
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "declarar_selector", nombre = "TipoCaja", variantes = ["Hucha", "Banco"] },
+]
+narracion = "Un selector con dos posiciones."
+
+[[paso]]
+linea = 13
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 14
+ops = [
+    { op = "entrar", funcion = "botin", firma = 6, argumentos = [
+        { parametro = "t", tipo = "TipoCaja", valor = { variante = { tipo = "TipoCaja", nombre = "Hucha" } } },
+    ] },
+]
+narracion = "Primera llamada, con la aguja en `Hucha`."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "rampas", sobre = "t", selector = "TipoCaja", puertas = ["_", "TipoCaja::Banco"] },
+]
+narracion = "La primera rampa es `_`, el cajón de restos: lo admite todo. A la de `Banco` no llegará ninguna ficha, y el Escribano lo avisa en una nota al margen."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "soltar_ficha", valor = "TipoCaja::Hucha" },
+    { op = "volver", valor = { entero = 10 }, tipo = "u32" },
+    { op = "imprimir", texto = "10" },
+]
+narracion = "La hucha cae en el cajón de restos. Sale un 10."
+
+[[paso]]
+linea = 15
+ops = [
+    { op = "entrar", funcion = "botin", firma = 6, argumentos = [
+        { parametro = "t", tipo = "TipoCaja", valor = { variante = { tipo = "TipoCaja", nombre = "Banco" } } },
+    ] },
+    { op = "rampas", sobre = "t", selector = "TipoCaja", puertas = ["_", "TipoCaja::Banco"] },
+]
+narracion = "Ahora, un `Banco`. Tiene una rampa con su nombre, pero está debajo."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "soltar_ficha", valor = "TipoCaja::Banco" },
+    { op = "volver", valor = { entero = 10 }, tipo = "u32" },
+    { op = "imprimir", texto = "10" },
+]
+narracion = "También encaja en `_`, y ahí se queda. Gana la primera que encaja, no la que mejor encaja: otro 10."

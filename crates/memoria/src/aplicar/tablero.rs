@@ -307,8 +307,11 @@ impl Mesa<'_> {
         Ok(())
     }
 
-    /// El `Option` no lo declara nadie: viene con Rust. Su apartado aparece la primera vez que se mira.
-    fn apartado(&mut self, selector: &str) {
+    /// El `Option` no lo declara nadie: viene con Rust. En la mesa, su apartado aparece con el primero que haya.
+    pub(super) fn apartado(&mut self, selector: &str) {
+        if self.tablero(ClaseTablero::Rampas, "rampas").is_err() {
+            return;
+        }
         let selector = crate::tipos::mirado(selector);
         let Some(dentro) = selector
             .strip_prefix("Option<")

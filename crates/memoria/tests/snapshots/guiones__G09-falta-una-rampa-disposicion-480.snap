@@ -1,0 +1,46 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G09-falta-una-rampa a 480 de ancho, 566 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La mesa del casino»                  (8, 8) 464×354
+   j1             selector enum TipoCaja: Hucha · Fuerte · Banco (18, 36) 444×86 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 370) 213×188
+   zona-consigna  zona «Consigna (montículo)»                (259, 370) 213×188
+── Paso 2 · línea 7
+   zona-tablero   zona «La mesa del casino»                  (8, 8) 464×354
+   j1             selector enum TipoCaja: Hucha · Fuerte · Banco (18, 36) 444×86
+   zona-mostrador zona «Mostrador (pila)»                    (8, 370) 213×188
+   zona-consigna  zona «Consigna (montículo)»                (259, 370) 213×188
+── Paso 3 · línea 8
+   zona-tablero   zona «La mesa (match)»                     (8, 8) 464×354
+   j1             selector enum TipoCaja: Hucha · Fuerte · Banco (18, 36) 444×86
+   boca           boca «match tipo» None                     (18, 130) 444×46
+   j2             rampa Quieta «TipoCaja::Hucha»             (18, 180) 444×54 halo
+   j3             rampa Quieta «TipoCaja::Fuerte»            (18, 238) 444×54 halo
+   j4             rampa Falta «TipoCaja::Banco» sin rampa    (18, 296) 444×54 halo realce
+   zona-mostrador zona «Mostrador (pila)»                    (8, 370) 213×188
+   zona-consigna  zona «Consigna (montículo)»                (259, 370) 213×188
+── Paso 4 · línea 14
+   zona-tablero   zona «La mesa (match)»                     (8, 8) 464×354
+   j1             selector enum TipoCaja: Hucha · Fuerte · Banco (18, 36) 444×86
+   boca           boca «match tipo» None                     (18, 130) 444×46
+   j2             rampa Quieta «TipoCaja::Hucha»             (18, 180) 444×54
+   j3             rampa Quieta «TipoCaja::Fuerte»            (18, 238) 444×54
+   j4             rampa Falta «TipoCaja::Banco» sin rampa    (18, 296) 444×54
+   zona-mostrador zona «Mostrador (pila)»                    (8, 370) 213×188
+   zona-consigna  zona «Consigna (montículo)»                (259, 370) 213×188
+   b5             bandeja de main                            (8, 398) 213×56 halo
+── Paso 5 · línea 15
+   zona-tablero   zona «La mesa (match)»                     (8, 8) 464×354
+   j1             selector enum TipoCaja: Hucha · Fuerte · ▸Banco (18, 36) 444×86
+   boca           boca «match tipo» None                     (18, 130) 444×46
+   j2             rampa Quieta «TipoCaja::Hucha»             (18, 180) 444×54
+   j3             rampa Quieta «TipoCaja::Fuerte»            (18, 238) 444×54
+   j4             rampa Falta «TipoCaja::Banco» sin rampa    (18, 296) 444×54
+   zona-mostrador zona «Mostrador (pila)»                    (8, 370) 213×188
+   zona-consigna  zona «Consigna (montículo)»                (259, 370) 213×188
+   b7             bandeja de botin                           (8, 398) 213×88 halo
+   c9             casillero tipo Vivo [posición 3 de 3]      (18, 424) 193×48 halo
+   b5             bandeja de main                            (8, 494) 213×56

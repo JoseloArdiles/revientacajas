@@ -113,11 +113,15 @@ impl Mesa<'_> {
                     })
                     .collect();
                 let (contenido, _) = self.compuesto(clase, nombre, &con_nombre, &pistas, para)?;
-                self.e.definiciones.aguja = Some(Aguja {
-                    selector: tipo.split('<').next().unwrap_or(tipo).into(),
-                    variante: nombre.clone(),
-                    valor: self.e.escrito(&contenido),
-                });
+                // La aguja sigue al valor de una variable, no a cada uno de los que hay en un *array* o un `struct`.
+                if !para.contains(['[', '.']) {
+                    self.e.definiciones.aguja = Some(Aguja {
+                        selector: tipo.split('<').next().unwrap_or(tipo).into(),
+                        variante: nombre.clone(),
+                        valor: self.e.escrito(&contenido),
+                    });
+                    self.apartado(tipo);
+                }
                 (contenido, tipo.to_string())
             }
             Valor::Navaja(bolsillo) => {

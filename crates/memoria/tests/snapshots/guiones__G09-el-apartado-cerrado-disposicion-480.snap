@@ -1,0 +1,31 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G09-el-apartado-cerrado a 480 de ancho, 278 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La mesa del casino»                  (8, 8) 464×130
+   zona-mostrador zona «Mostrador (pila)»                    (8, 146) 213×124
+   zona-consigna  zona «Consigna (montículo)»                (259, 146) 213×124
+   b1             bandeja de main                            (8, 174) 213×56 halo
+── Paso 2 · línea 2
+   zona-tablero   zona «La mesa del casino»                  (8, 8) 464×130
+   j4             selector Option<u32>: ▸Some(u32) · None    (18, 36) 444×86 halo
+   zona-mostrador zona «Mostrador (pila)»                    (8, 146) 213×124
+   zona-consigna  zona «Consigna (montículo)»                (259, 146) 213×124
+   b1             bandeja de main                            (8, 174) 213×88
+   c5             casillero pista Vivo [posición 1 de 2]     (18, 200) 193×48 halo
+── Paso 3 · línea 3
+   zona-tablero   zona «La mesa del casino»                  (8, 8) 464×130
+   j4             selector Option<u32>: ▸Some(u32) · None    (18, 36) 444×86
+   zona-mostrador zona «Mostrador (pila)»                    (8, 146) 213×124
+   zona-consigna  zona «Consigna (montículo)»                (259, 146) 213×124
+   b1             bandeja de main                            (8, 174) 213×88
+   c5             casillero pista Vivo [posición 1 de 2]     (18, 200) 193×48 halo
+── Paso 4 · línea 3
+   zona-tablero   zona «La mesa del casino»                  (8, 8) 464×130
+   j4             selector Option<u32>: ▸Some(u32) · None    (18, 36) 444×86
+   zona-mostrador zona «Mostrador (pila)»                    (8, 146) 213×124
+   zona-consigna  zona «Consigna (montículo)»                (259, 146) 213×124
+   b1             bandeja de main                            (8, 174) 213×88
+   c5             casillero pista Vivo [posición 1 de 2]     (18, 200) 193×48 ✕

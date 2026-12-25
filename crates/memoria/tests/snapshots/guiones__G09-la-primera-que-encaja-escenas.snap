@@ -3,32 +3,28 @@ source: crates/memoria/tests/guiones.rs
 expression: texto
 ---
 ── Paso 1 · línea 1
-   Línea 1: Se declara el selector `Comando`, con estas posiciones: Probar(u32) · Usar(char) · Huir.
+   Línea 1: Se declara el selector `Orden`, con estas posiciones: Probar(u32) · Usar(char) · Huir.
 ── Paso 2 · línea 16
    Línea 16: Empieza `main`: su bandeja se pone encima del mostrador.
    bandeja b2 de main
 ── Paso 3 · línea 17
-   Línea 17: Empieza `describir`: su bandeja se pone encima del mostrador. `c` (Comando) guarda Usar('s') en la bandeja.
+   Línea 17: Empieza `cumplir`: su bandeja se pone encima del mostrador. `orden` (Orden) guarda Usar('s') en la bandeja.
    bandeja b2 de main
-   bandeja b5 de describir
-     c7 c: Comando, vivo, Usar('s')
+   bandeja b5 de cumplir
+     c7 orden: Orden, vivo, Usar('s')
 ── Paso 4 · línea 8
-   Línea 8: `match c` pone 4 rampas, de arriba abajo.
+   Línea 8: `match orden` pone 4 rampas, de arriba abajo.
    bandeja b2 de main
-   bandeja b5 de describir
-     c7 c: Comando, vivo, Usar('s')
+   bandeja b5 de cumplir
+     c7 orden: Orden, vivo, Usar('s')
 ── Paso 5 · línea 11
-   Línea 11: `Comando::Usar('s')` prueba las rampas de arriba abajo y baja por la 3, `Comando::Usar(otra)`: es la primera en la que encaja. Sale `otra = 's'`. Termina `describir`: su bandeja se retira del mostrador. La taquilla 08 se vacía.
+   Línea 11: `Orden::Usar('s')` prueba las rampas de arriba abajo y baja por la 3, `Orden::Usar(otra)`: es la primera en la que encaja. Sale `otra = 's'`. Termina `cumplir`: su bandeja se retira del mostrador.
    bandeja b2 de main
-   taquilla t13 n.º 08: «No tengo la herramienta s», 25 de Some(25), vaciada en la línea 11
 ── Paso 6 · línea 18
-   Línea 18: Empieza `describir`: su bandeja se pone encima del mostrador. `c` (Comando) guarda Probar(1234) en la bandeja. `match c` pone 4 rampas, de arriba abajo.
+   Línea 18: Empieza `cumplir`: su bandeja se pone encima del mostrador. `orden` (Orden) guarda Probar(1234) en la bandeja. `match orden` pone 4 rampas, de arriba abajo.
    bandeja b2 de main
-   bandeja b16 de describir
-     c18 c: Comando, vivo, Probar(1234)
-   taquilla t13 n.º 08: «No tengo la herramienta s», 25 de Some(25), vaciada en la línea 11
+   bandeja b14 de cumplir
+     c16 orden: Orden, vivo, Probar(1234)
 ── Paso 7 · línea 9
-   Línea 9: `Comando::Probar(1234)` baja por la primera rampa, `Comando::Probar(codigo)`. Sale `codigo = 1234`. Termina `describir`: su bandeja se retira del mostrador. La taquilla 09 se vacía.
+   Línea 9: `Orden::Probar(1234)` baja por la primera rampa, `Orden::Probar(codigo)`. Sale `codigo = 1234`. Termina `cumplir`: su bandeja se retira del mostrador.
    bandeja b2 de main
-   taquilla t13 n.º 08: «No tengo la herramienta s», 25 de Some(25), vaciada en la línea 11
-   taquilla t20 n.º 09: «Pruebo 1234», 11 de Some(11), vaciada en la línea 9

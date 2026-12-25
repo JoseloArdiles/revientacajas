@@ -1,0 +1,30 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 2
+   Línea 2: Se declara el selector `Mensaje`, con estas posiciones: Silencio · Probar(u32) · Sonando { segundos: u32 }.
+── Paso 2 · línea 8
+   Línea 8: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b2 de main
+── Paso 3 · línea 9
+   Línea 9: `uno` (Mensaje) guarda Silencio en la bandeja.
+   bandeja b2 de main
+     c4 uno: Mensaje, vivo, Silencio
+── Paso 4 · línea 10
+   Línea 10: `dos` (Mensaje) guarda Probar(1234) en la bandeja.
+   bandeja b2 de main
+     c4 uno: Mensaje, vivo, Silencio
+     c6 dos: Mensaje, vivo, Probar(1234)
+── Paso 5 · línea 11
+   Línea 11: `tres` (Mensaje) guarda Sonando { segundos: 3 } en la bandeja.
+   bandeja b2 de main
+     c4 uno: Mensaje, vivo, Silencio
+     c6 dos: Mensaje, vivo, Probar(1234)
+     c8 tres: Mensaje, vivo, Sonando { segundos: 3 }
+── Paso 6 · línea 12
+   Línea 12: Se lee `uno`: vale Silencio. Se lee `dos`: vale Probar(1234). Se lee `tres`: vale Sonando { segundos: 3 }.
+   bandeja b2 de main
+     c4 uno: Mensaje, vivo, Silencio
+     c6 dos: Mensaje, vivo, Probar(1234)
+     c8 tres: Mensaje, vivo, Sonando { segundos: 3 }

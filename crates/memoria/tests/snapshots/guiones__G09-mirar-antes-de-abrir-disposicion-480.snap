@@ -27,6 +27,7 @@ G09-mirar-antes-de-abrir a 480 de ancho, 815 de alto
 ── Paso 3 · línea 3
    aviso          tarjeta Aviso «vuelta 1»                   (8, 8) 464×30 halo
    zona-tablero   zona «La mesa del casino»                  (8, 46) 464×296
+   j13            selector Option<&str>: ▸Some(&str) · None  (18, 74) 444×86 halo
    zona-mostrador zona «Mostrador (pila)»                    (8, 350) 213×379
    zona-consigna  zona «Consigna (montículo)»                (259, 350) 213×379
    b1             bandeja de main                            (8, 378) 213×343
@@ -37,7 +38,7 @@ G09-mirar-antes-de-abrir a 480 de ancho, 815 de alto
    f7             campo 2 Some("Some")                       (26, 530) 177×26
    f8             campo 0 None                               (38, 556) 165×26
    a11            bloque de la línea 3                       (18, 596) 193×115 halo
-   c13            casillero hueco Vivo [posición 1 de 2]     (28, 618) 173×80 halo
+   c14            casillero hueco Vivo [posición 1 de 2]     (28, 618) 173×80 halo
    f12            campo 0 None                               (36, 666) 157×26
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 745) 464×62
    r5             rótulo «ganzúa»                            (18, 773) 64×26
@@ -47,7 +48,7 @@ G09-mirar-antes-de-abrir a 480 de ancho, 815 de alto
    k-r5-2         Rotulo: (189, 679) → (50, 773)
 ── Paso 4 · línea 4
    zona-tablero   zona «La mesa (if let)»                    (8, 46) 464×296
-   j14            selector Option<&str>: ▸Some(&str) · None  (18, 74) 444×86 halo
+   j13            selector Option<&str>: ▸Some(&str) · None  (18, 74) 444×86
    boca           boca «if let … = hueco» None               (18, 168) 444×46
    j15            rampa Quieta «Some(nombre)»                (18, 218) 444×54 halo
    j16            rampa Quieta «else»                        (18, 276) 444×54 halo
@@ -61,7 +62,7 @@ G09-mirar-antes-de-abrir a 480 de ancho, 815 de alto
    f7             campo 2 Some("Some")                       (26, 530) 177×26
    f8             campo 0 None                               (38, 556) 165×26
    a11            bloque de la línea 3                       (18, 596) 193×115
-   c13            casillero hueco Vivo [posición 1 de 2]     (28, 618) 173×80
+   c14            casillero hueco Vivo [posición 1 de 2]     (28, 618) 173×80
    f12            campo 0 None                               (36, 666) 157×26
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 745) 464×62
    r5             rótulo «ganzúa»                            (18, 773) 64×26
@@ -71,7 +72,7 @@ G09-mirar-antes-de-abrir a 480 de ancho, 815 de alto
    k-r5-2         Rotulo: (189, 679) → (50, 773)
 ── Paso 5 · línea 5
    zona-tablero   zona «La mesa (if let)»                    (8, 46) 464×296
-   j14            selector Option<&str>: ▸Some(&str) · None  (18, 74) 444×86
+   j13            selector Option<&str>: ▸Some(&str) · None  (18, 74) 444×86
    boca           boca «if let … = hueco» Some("Some(\"ganzúa\")") (18, 168) 444×46
    j15            rampa Activa «Some(nombre)» sale nombre = "ganzúa" (18, 218) 444×54
    j16            rampa Quieta «else»                        (18, 276) 444×54
@@ -86,7 +87,7 @@ G09-mirar-antes-de-abrir a 480 de ancho, 815 de alto
    f7             campo 2 Some("Some")                       (26, 530) 177×26
    f8             campo 0 None                               (38, 556) 165×26
    a11            bloque de la línea 3                       (18, 596) 193×115
-   c13            casillero hueco Vivo [posición 1 de 2]     (28, 618) 173×80
+   c14            casillero hueco Vivo [posición 1 de 2]     (28, 618) 173×80
    f12            campo 0 None                               (36, 666) 157×26
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 745) 464×62
    r5             rótulo «ganzúa»                            (18, 773) 64×26
@@ -97,7 +98,7 @@ G09-mirar-antes-de-abrir a 480 de ancho, 815 de alto
 ── Paso 6 · línea 3
    aviso          tarjeta Aviso «vuelta 2»                   (8, 8) 464×30 halo
    zona-tablero   zona «La mesa (if let)»                    (8, 46) 464×296
-   j14            selector Option<&str>: Some(&str) · ▸None  (18, 74) 444×86
+   j13            selector Option<&str>: Some(&str) · ▸None  (18, 74) 444×86
    boca           boca «if let … = hueco» None               (18, 168) 444×46
    j15            rampa Quieta «Some(nombre)»                (18, 218) 444×54
    j16            rampa Quieta «else»                        (18, 276) 444×54
@@ -119,7 +120,7 @@ G09-mirar-antes-de-abrir a 480 de ancho, 815 de alto
    k-r9-1         Rotulo: (199, 569) → (130, 773)
 ── Paso 7 · línea 7
    zona-tablero   zona «La mesa (if let)»                    (8, 46) 464×296
-   j14            selector Option<&str>: Some(&str) · ▸None  (18, 74) 444×86
+   j13            selector Option<&str>: Some(&str) · ▸None  (18, 74) 444×86
    boca           boca «if let … = hueco» Some("None")       (18, 168) 444×46
    j15            rampa Mal «Some(nombre)» no encaja         (18, 218) 444×54
    j16            rampa Activa «else» por aquí               (18, 276) 444×54
@@ -143,7 +144,7 @@ G09-mirar-antes-de-abrir a 480 de ancho, 815 de alto
 ── Paso 8 · línea 3
    aviso          tarjeta Aviso «vuelta 3»                   (8, 8) 464×30 halo
    zona-tablero   zona «La mesa (if let)»                    (8, 46) 464×296
-   j14            selector Option<&str>: ▸Some(&str) · None  (18, 74) 444×86
+   j13            selector Option<&str>: ▸Some(&str) · None  (18, 74) 444×86
    boca           boca «if let … = hueco» None               (18, 168) 444×46
    j15            rampa Quieta «Some(nombre)»                (18, 218) 444×54
    j16            rampa Quieta «else»                        (18, 276) 444×54
@@ -167,7 +168,7 @@ G09-mirar-antes-de-abrir a 480 de ancho, 815 de alto
    k-r9-2         Rotulo: (189, 679) → (130, 773)
 ── Paso 9 · línea 5
    zona-tablero   zona «La mesa (if let)»                    (8, 46) 464×296
-   j14            selector Option<&str>: ▸Some(&str) · None  (18, 74) 444×86
+   j13            selector Option<&str>: ▸Some(&str) · None  (18, 74) 444×86
    boca           boca «if let … = hueco» Some("Some(\"linterna\")") (18, 168) 444×46
    j15            rampa Activa «Some(nombre)» sale nombre = "linterna" (18, 218) 444×54
    j16            rampa Quieta «else»                        (18, 276) 444×54

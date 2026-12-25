@@ -2,77 +2,73 @@
 source: crates/memoria/tests/guiones.rs
 expression: texto
 ---
-G09-la-primera-que-encaja a 320 de ancho, 826 de alto
+G09-la-primera-que-encaja a 320 de ancho, 716 de alto
 ── Paso 1 · línea 1
    zona-tablero   zona «La mesa del casino»                  (8, 8) 304×412
-   j1             selector enum Comando: Probar(u32) · Usar(char) · Huir (18, 36) 284×86 halo
+   j1             selector enum Orden: Probar(u32) · Usar(char) · Huir (18, 36) 284×86 halo
    zona-mostrador zona «Mostrador (pila)»                    (8, 428) 304×188
    zona-consigna  zona «Consigna (montículo)»                (8, 632) 304×76
 ── Paso 2 · línea 16
    zona-tablero   zona «La mesa del casino»                  (8, 8) 304×412
-   j1             selector enum Comando: Probar(u32) · Usar(char) · Huir (18, 36) 284×86
+   j1             selector enum Orden: Probar(u32) · Usar(char) · Huir (18, 36) 284×86
    zona-mostrador zona «Mostrador (pila)»                    (8, 428) 304×188
    zona-consigna  zona «Consigna (montículo)»                (8, 632) 304×76
    b2             bandeja de main                            (8, 456) 304×56 halo
 ── Paso 3 · línea 17
    zona-tablero   zona «La mesa del casino»                  (8, 8) 304×412
-   j1             selector enum Comando: Probar(u32) · ▸Usar(char) · Huir (18, 36) 284×86
+   j1             selector enum Orden: Probar(u32) · ▸Usar(char) · Huir (18, 36) 284×86
    zona-mostrador zona «Mostrador (pila)»                    (8, 428) 304×188
    zona-consigna  zona «Consigna (montículo)»                (8, 632) 304×76
-   b5             bandeja de describir                       (8, 456) 304×88 halo
-   c7             casillero c Vivo [posición 2 de 3]         (18, 482) 284×48 halo
+   b5             bandeja de cumplir                         (8, 456) 304×88 halo
+   c7             casillero orden Vivo [posición 2 de 3]     (18, 482) 284×48 halo
    b2             bandeja de main                            (8, 552) 304×56
 ── Paso 4 · línea 8
    zona-tablero   zona «La mesa (match)»                     (8, 8) 304×412
-   j1             selector enum Comando: Probar(u32) · ▸Usar(char) · Huir (18, 36) 284×86
-   boca           boca «match c» None                        (18, 130) 284×46
-   j8             rampa Quieta «Comando::Probar(co…»         (18, 180) 284×54 halo
-   j9             rampa Quieta «Comando::Usar('e')»          (18, 238) 284×54 halo
-   j10            rampa Quieta «Comando::Usar(otra)»         (18, 296) 284×54 halo
-   j11            rampa Quieta «Comando::Huir»               (18, 354) 284×54 halo
+   j1             selector enum Orden: Probar(u32) · ▸Usar(char) · Huir (18, 36) 284×86
+   boca           boca «match orden» None                    (18, 130) 284×46
+   j8             rampa Quieta «Orden::Probar(codigo)»       (18, 180) 284×54 halo
+   j9             rampa Quieta «Orden::Usar('e')»            (18, 238) 284×54 halo
+   j10            rampa Quieta «Orden::Usar(otra)»           (18, 296) 284×54 halo
+   j11            rampa Quieta «Orden::Huir»                 (18, 354) 284×54 halo
    zona-mostrador zona «Mostrador (pila)»                    (8, 428) 304×188
    zona-consigna  zona «Consigna (montículo)»                (8, 632) 304×76
-   b5             bandeja de describir                       (8, 456) 304×88
-   c7             casillero c Vivo [posición 2 de 3]         (18, 482) 284×48
+   b5             bandeja de cumplir                         (8, 456) 304×88
+   c7             casillero orden Vivo [posición 2 de 3]     (18, 482) 284×48
    b2             bandeja de main                            (8, 552) 304×56
 ── Paso 5 · línea 11
    zona-tablero   zona «La mesa (match)»                     (8, 8) 304×412
-   j1             selector enum Comando: Probar(u32) · ▸Usar(char) · Huir (18, 36) 284×86
-   boca           boca «match c» Some("Comando::Usar('s')")  (18, 130) 284×46
-   j8             rampa Mal «Comando::Probar(co…» no encaja  (18, 180) 284×54
-   j9             rampa Mal «Comando::Usar('e')» no encaja   (18, 238) 284×54
-   j10            rampa Activa «Comando::Usar(otra)» sale otra = 's' (18, 296) 284×54
-   j11            rampa Quieta «Comando::Huir»               (18, 354) 284×54
-   j12            ficha Comando::Usar('s')                   (267, 315) 26×26 halo
+   j1             selector enum Orden: Probar(u32) · ▸Usar(char) · Huir (18, 36) 284×86
+   boca           boca «match orden» Some("Orden::Usar('s')") (18, 130) 284×46
+   j8             rampa Mal «Orden::Probar(codigo)» no encaja (18, 180) 284×54
+   j9             rampa Mal «Orden::Usar('e')» no encaja     (18, 238) 284×54
+   j10            rampa Activa «Orden::Usar(otra)» sale otra = 's' (18, 296) 284×54
+   j11            rampa Quieta «Orden::Huir»                 (18, 354) 284×54
+   j12            ficha Orden::Usar('s')                     (267, 315) 26×26 halo
    zona-mostrador zona «Mostrador (pila)»                    (8, 428) 304×188
-   zona-consigna  zona «Consigna (montículo)»                (8, 632) 304×114
+   zona-consigna  zona «Consigna (montículo)»                (8, 632) 304×76
    b2             bandeja de main                            (8, 456) 304×56
-   t13            taquilla 08 «» (25 casillas)               (8, 660) 300×86 halo
 ── Paso 6 · línea 18
    zona-tablero   zona «La mesa (match)»                     (8, 8) 304×412
-   j1             selector enum Comando: ▸Probar(u32) · Usar(char) · Huir (18, 36) 284×86
-   boca           boca «match c» None                        (18, 130) 284×46
-   j8             rampa Quieta «Comando::Probar(co…»         (18, 180) 284×54
-   j9             rampa Quieta «Comando::Usar('e')»          (18, 238) 284×54
-   j10            rampa Quieta «Comando::Usar(otra)»         (18, 296) 284×54
-   j11            rampa Quieta «Comando::Huir»               (18, 354) 284×54
+   j1             selector enum Orden: ▸Probar(u32) · Usar(char) · Huir (18, 36) 284×86
+   boca           boca «match orden» None                    (18, 130) 284×46
+   j8             rampa Quieta «Orden::Probar(codigo)»       (18, 180) 284×54
+   j9             rampa Quieta «Orden::Usar('e')»            (18, 238) 284×54
+   j10            rampa Quieta «Orden::Usar(otra)»           (18, 296) 284×54
+   j11            rampa Quieta «Orden::Huir»                 (18, 354) 284×54
    zona-mostrador zona «Mostrador (pila)»                    (8, 428) 304×188
-   zona-consigna  zona «Consigna (montículo)»                (8, 632) 304×114
-   b16            bandeja de describir                       (8, 456) 304×88 halo
-   c18            casillero c Vivo [posición 1 de 3]         (18, 482) 284×48 halo
+   zona-consigna  zona «Consigna (montículo)»                (8, 632) 304×76
+   b14            bandeja de cumplir                         (8, 456) 304×88 halo
+   c16            casillero orden Vivo [posición 1 de 3]     (18, 482) 284×48 halo
    b2             bandeja de main                            (8, 552) 304×56
-   t13            taquilla 08 «» (25 casillas)               (8, 660) 300×86
 ── Paso 7 · línea 9
    zona-tablero   zona «La mesa (match)»                     (8, 8) 304×412
-   j1             selector enum Comando: ▸Probar(u32) · Usar(char) · Huir (18, 36) 284×86
-   boca           boca «match c» Some("Comando::Probar(1234)") (18, 130) 284×46
-   j8             rampa Activa «Comando::Probar(co…» sale codigo = 1234 (18, 180) 284×54
-   j9             rampa Quieta «Comando::Usar('e')»          (18, 238) 284×54
-   j10            rampa Quieta «Comando::Usar(otra)»         (18, 296) 284×54
-   j11            rampa Quieta «Comando::Huir»               (18, 354) 284×54
-   j19            ficha Comando::Probar(1234)                (267, 199) 26×26 halo
+   j1             selector enum Orden: ▸Probar(u32) · Usar(char) · Huir (18, 36) 284×86
+   boca           boca «match orden» Some("Orden::Probar(1234)") (18, 130) 284×46
+   j8             rampa Activa «Orden::Probar(codigo)» sale codigo = 1234 (18, 180) 284×54
+   j9             rampa Quieta «Orden::Usar('e')»            (18, 238) 284×54
+   j10            rampa Quieta «Orden::Usar(otra)»           (18, 296) 284×54
+   j11            rampa Quieta «Orden::Huir»                 (18, 354) 284×54
+   j17            ficha Orden::Probar(1234)                  (267, 199) 26×26 halo
    zona-mostrador zona «Mostrador (pila)»                    (8, 428) 304×188
-   zona-consigna  zona «Consigna (montículo)»                (8, 632) 304×186
+   zona-consigna  zona «Consigna (montículo)»                (8, 632) 304×76
    b2             bandeja de main                            (8, 456) 304×56
-   t13            taquilla 08 «» (25 casillas)               (8, 660) 300×86
-   t20            taquilla 09 «» (11 casillas)               (8, 754) 188×64 halo

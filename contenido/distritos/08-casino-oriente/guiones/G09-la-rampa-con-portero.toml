@@ -13,7 +13,9 @@ fn main() {
     let a = Alarma::Sonando { segundos: 3 };
     let texto = match a {
         Alarma::Apagada => "silencio",
-        Alarma::Sonando { segundos } if segundos > 10 => "¡demasiado tarde!",
+        Alarma::Sonando { segundos } if segundos > 10 => {
+            "¡demasiado tarde!"
+        }
         Alarma::Sonando { .. } => "¡corre!",
         Alarma::Policia => "esposas",
     };
@@ -26,8 +28,9 @@ lineas_sin_paso = [
     { linea = 3, motivo = "una posición del selector: se cuentan en la línea 1" },
     { linea = 4, motivo = "una posición del selector: se cuentan en la línea 1" },
     { linea = 10, motivo = "la alarma no está apagada" },
-    { linea = 11, motivo = "se cuenta en la línea 12: el portero no la deja pasar" },
-    { linea = 13, motivo = "la ficha ya ha bajado por otra rampa" },
+    { linea = 11, motivo = "se cuenta en la línea 14: el portero no la deja pasar" },
+    { linea = 12, motivo = "es lo que entregaría la rampa del portero" },
+    { linea = 15, motivo = "la ficha ya ha bajado por otra rampa" },
 ]
 
 [[paso]]
@@ -63,7 +66,7 @@ ops = [
 narracion = "La segunda rampa tiene portero: `if segundos > 10`. La tercera admite cualquier `Sonando`; los `..` son «lo que lleve dentro, da igual»."
 
 [[paso]]
-linea = 12
+linea = 14
 ops = [
     { op = "soltar_ficha", valor = "Alarma::Sonando { segundos: 3 }", puerta = 3 },
     { op = "entregar", valor = { literal = "¡corre!" }, a = "texto" },
@@ -71,7 +74,7 @@ ops = [
 narracion = "En la segunda encaja, pero 3 no es mayor que 10 y el portero no la deja. Sigue bajando y entra por la tercera."
 
 [[paso]]
-linea = 15
+linea = 17
 ops = [
     { op = "usar", variable = "texto" },
     { op = "imprimir", texto = "¡corre!" },

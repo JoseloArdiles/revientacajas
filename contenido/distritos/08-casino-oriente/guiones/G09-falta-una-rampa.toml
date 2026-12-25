@@ -1,0 +1,66 @@
+# Guion G09-falta-una-rampa: un `match` sin brazo para una de las variantes (C09.3). Es el programa de R09.1. No compila,
+# E0004: el Escribano para en el `match`. Lo de después está para que se vea por qué.
+id = "G09-falta-una-rampa"
+titulo = "Falta una rampa, y la mesa no se abre"
+escena = "rampas"
+codigo = '''
+enum TipoCaja {
+    Hucha,
+    Fuerte,
+    Banco,
+}
+
+fn botin(tipo: TipoCaja) -> u32 {
+    match tipo {
+        TipoCaja::Hucha => 50,
+        TipoCaja::Fuerte => 200,
+    }
+}
+
+fn main() {
+    println!("{}", botin(TipoCaja::Banco));
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0004", linea = 8 }] }
+lineas_sin_paso = [
+    { linea = 2, motivo = "una posición del selector: se cuentan en la línea 1" },
+    { linea = 3, motivo = "una posición del selector: se cuentan en la línea 1" },
+    { linea = 4, motivo = "una posición del selector: se cuentan en la línea 1" },
+    { linea = 9, motivo = "una de las rampas: se ponen en la línea 8" },
+    { linea = 10, motivo = "una de las rampas: se ponen en la línea 8" },
+]
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "declarar_selector", nombre = "TipoCaja", variantes = ["Hucha", "Fuerte", "Banco"] },
+]
+narracion = "Antes de ejecutar nada, el programa se lee entero. Primero, el selector: tiene tres posiciones."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "declarar_funcion", nombre = "botin", parametros = ["tipo: TipoCaja"], retorno = "u32" },
+]
+narracion = "`botin` acepta cualquier `TipoCaja` y promete un número. Tiene que saber qué hacer con las tres."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "rampas", sobre = "tipo", selector = "TipoCaja", puertas = ["TipoCaja::Hucha", "TipoCaja::Fuerte"] },
+]
+narracion = "Tres posiciones y dos rampas. Falta la de `Banco`, y el Escribano no deja abrir la mesa: artículo E0004."
+
+[[paso]]
+linea = 14
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Si lo dejara pasar, `main` empezaría como siempre."
+
+[[paso]]
+linea = 15
+ops = [
+    { op = "entrar", funcion = "botin", firma = 7, argumentos = [
+        { parametro = "tipo", tipo = "TipoCaja", valor = { variante = { tipo = "TipoCaja", nombre = "Banco" } } },
+    ] },
+]
+narracion = "Y llegaría un `Banco` sin ninguna rampa por la que bajar. Por eso se mira antes, y no al ejecutar."

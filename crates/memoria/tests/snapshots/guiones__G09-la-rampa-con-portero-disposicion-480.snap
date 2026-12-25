@@ -36,7 +36,7 @@ G09-la-rampa-con-portero a 480 de ancho, 744 de alto
    c5             casillero a Vivo [posición 2 de 3]         (18, 500) 193×80
    f4             campo segundos Some("3")                   (26, 548) 177×26
    c6             casillero texto SinValor                   (18, 588) 193×48 halo
-── Paso 5 · línea 12
+── Paso 5 · línea 14
    zona-tablero   zona «La mesa (match)»                     (8, 8) 464×430
    j1             selector enum Alarma: Apagada · ▸Sonando { segundos: u32 } · Policia (18, 36) 444×86
    boca           boca «match a» Some("Alarma::Sonando { segundos: 3 }") (18, 130) 444×46
@@ -54,7 +54,7 @@ G09-la-rampa-con-portero a 480 de ancho, 744 de alto
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 674) 464×62
    r12            rótulo «¡corre!»                           (18, 702) 72×26 halo
    k-r12-0        Rotulo: (203, 612) → (54, 702)
-── Paso 6 · línea 15
+── Paso 6 · línea 17
    zona-tablero   zona «La mesa (match)»                     (8, 8) 464×430
    j1             selector enum Alarma: Apagada · ▸Sonando { segundos: u32 } · Policia (18, 36) 444×86
    boca           boca «match a» Some("Alarma::Sonando { segundos: 3 }") (18, 130) 444×46

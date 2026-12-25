@@ -1,0 +1,28 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara el selector `TipoCaja`, con estas posiciones: Hucha · Fuerte · Banco.
+── Paso 2 · línea 7
+   Línea 7: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b2 de main
+── Paso 3 · línea 8
+   Línea 8: `tipo` (TipoCaja) guarda Fuerte en la bandeja.
+   bandeja b2 de main
+     c4 tipo: TipoCaja, vivo, Fuerte
+── Paso 4 · línea 9
+   Línea 9: `botin` (i32) tiene casillero, pero todavía no tiene valor. `match tipo` pone 3 rampas, de arriba abajo.
+   bandeja b2 de main
+     c4 tipo: TipoCaja, vivo, Fuerte
+     c5 botin: i32, sin valor, gancho vacío
+── Paso 5 · línea 11
+   Línea 11: `TipoCaja::Fuerte` prueba las rampas de arriba abajo y baja por la 2, `TipoCaja::Fuerte`: es la primera en la que encaja. `botin` pasa a valer 200.
+   bandeja b2 de main
+     c4 tipo: TipoCaja, vivo, Fuerte
+     c5 botin: i32, vivo, valor 200
+── Paso 6 · línea 14
+   Línea 14: Se lee `botin`: vale 200.
+   bandeja b2 de main
+     c4 tipo: TipoCaja, vivo, Fuerte
+     c5 botin: i32, vivo, valor 200
