@@ -1,0 +1,44 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.31. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.31-sin-reserva.toml
+---
+{
+  "reto": "R09.31",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "`else` clause of `let...else` does not diverge",
+          "linea": 2,
+          "columna": 35,
+          "texto": "error[E0308]: `else` clause of `let...else` does not diverge\n --> src/main.rs:2:35\n  |\n2 |       let Some(mesa) = reserva else {\n  |  ___________________________________^\n3 | |         println!(\"Sin reserva\");\n4 | |     };\n  | |_____^ expected `!`, found `()`\n  |\n  = note:   expected type `!`\n          found unit type `()`\n  = help: try adding a diverging expression, such as `return` or `panic!(..)`\n  = help: ...or use `match` instead of `let...else`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `!`, found `()`",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "  expected type `!`\nfound unit type `()`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try adding a diverging expression, such as `return` or `panic!(..)`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "...or use `match` instead of `let...else`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

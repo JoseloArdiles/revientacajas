@@ -1,0 +1,58 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.38"
+tipo = "predecir_salida"
+titulo = "El apartado 14"
+nivel = "N1"
+conceptos = ["C09.7", "C09.6"]
+estado = "borrador"
+enunciado = "Un crupier mira su apartado de correos antes de irse. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let apartado: Option<u32> = None;
+    if let Some(sala) = apartado {
+        println!("Mañana, sala {sala}");
+    }
+    println!("Buenas noches");
+}
+'''
+libro = "6.3"
+explicacion = """
+`if let` mira si el valor encaja con **un** patrón. `Some(sala)` pide un apartado con carta, y este está vacío. Como no encaja, se salta
+lo que hay entre las llaves, y el programa sigue por la línea 6. No es un error: es justo para lo que sirve. Si hubiera que hacer algo
+con el apartado vacío, se pondría detrás un `else`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Hay un `if`. Si no se cumple lo que pide, ¿qué se hace con lo que va entre las llaves?" },
+    { herramienta = "rayos_x", texto = "Compara lo que hay en el apartado con la forma que se le pide.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Con `let premio = Some(3);`, `if let Some(n) = premio { ... }` sí entra en las llaves, y dentro `n` es 3." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Buenas noches
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+Mañana, sala 0
+Buenas noches
+'''
+malentendido = "none-es-cero"
+feedback = "`None` no es 0: es que no hay ninguna sala. Sin carta no se entra en las llaves, y la línea 4 no se ejecuta."
+
+[[predecir_salida.candidatas]]
+salida = ''
+panico = true
+malentendido = "if-let-tiene-que-encajar"
+feedback = "Se pararía si el apartado se abriera a lo bruto. `if let` mira antes: si no hay carta, sigue adelante."
+
+[porque]
+razones = [
+    { texto = "Si el patrón no encaja, el programa entra en pánico", malentendido = "if-let-tiene-que-encajar" },
+    { texto = "Si no encaja, se salta lo de dentro y sigue", correcta = true },
+    { texto = "Si no hay ninguna carta dentro, `sala` vale 0", malentendido = "none-es-cero" },
+]

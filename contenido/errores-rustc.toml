@@ -59,6 +59,10 @@ patron = 'character literal may only contain one codepoint'
 texto = "Entre comillas simples va un solo carácter."
 
 [[error.mensajes]]
+patron = 'expected `=`, found `==`'
+texto = "Se esperaba un solo `=` y aparecen dos."
+
+[[error.mensajes]]
 patron = 'invalid variable declaration'
 texto = "Así no se crea una variable."
 
@@ -427,6 +431,11 @@ texto = "Sugerencia: `{f}` es una función. Ponga solo los valores, en el orden 
 valoracion = "util"
 
 [[error.ayudas]]
+patron = 'consider using `=` here'
+texto = "Sugerencia: ponga un solo `=`. Aquí no se compara: se mira si el patrón encaja."
+valoracion = "util"
+
+[[error.ayudas]]
 patron = 'you might have meant to refer to the `self` binding of type `[^`]+`'
 texto = "Sugerencia: si quería la ficha, es `self`, con minúscula."
 valoracion = "util"
@@ -438,6 +447,61 @@ coste = "Ninguno."
 [[error.arreglos]]
 texto = "Si la línea parece bien, mira el final de la anterior: muchas veces falta ahí un `;`, una comilla o una llave."
 coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0004: a un `match` le falta un caso
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0004"
+titulo = "A un `match` le falta algún caso"
+articulo = "Artículo E0004: todas las posiciones tienen su rampa, o la mesa no se abre."
+libro = "6.2"
+
+[[error.mensajes]]
+patron = 'non-exhaustive patterns: `(?P<v>[^`]+)` not covered'
+texto = "Falta un caso: `{v}` no tiene ningún brazo."
+
+[[error.mensajes]]
+patron = 'non-exhaustive patterns: `(?P<a>[^`]+)` and `(?P<b>[^`]+)` not covered'
+texto = "Faltan dos casos: ni `{a}` ni `{b}` tienen un brazo."
+
+[[error.etiquetas]]
+patron = 'pattern `(?P<v>[^`]+)` not covered'
+texto = "De todo lo que puede valer esto, `{v}` se queda sin sitio."
+
+[[error.etiquetas]]
+patron = 'patterns `(?P<a>[^`]+)` and `(?P<b>[^`]+)` not covered'
+texto = "De todo lo que puede valer esto, `{a}` y `{b}` se quedan sin sitio."
+
+[[error.etiquetas]]
+patron = 'not covered'
+texto = "Esta es la que falta."
+
+[[error.ayudas]]
+patron = '`(?P<t>[^`]+)` defined here'
+texto = "La lista de `{t}` está aquí."
+
+[[error.ayudas]]
+patron = 'the matched value is of type `(?P<t>[^`]+)`'
+texto = "Lo que cae por las rampas es de tipo `{t}`."
+
+[[error.ayudas]]
+patron = "match arms with guards don't count towards exhaustivity"
+texto = "Un brazo con `if` no cuenta para cubrir los casos: su condición puede no cumplirse."
+
+[[error.ayudas]]
+patron = 'ensure that all possible cases are being handled by adding a match arm with a wildcard pattern(?: or an explicit pattern as shown)?'
+texto = "Sugerencia: añada el brazo que falta. `todo!()` solo guarda el sitio: ponga ahí lo que tenga que hacer."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Añade un brazo para cada variante que falte."
+coste = "Ninguno, y si mañana añades otra, te avisará otra vez."
+
+[[error.arreglos]]
+texto = "Recoge todas las demás con `_`, en el último brazo."
+coste = "Las variantes que añadas después caerán ahí sin que nadie te avise."
 
 # ---------------------------------------------------------------------------------------------
 # E0054: un número no se convierte en un sí o no
@@ -621,6 +685,29 @@ coste = "Ninguno: se entrega la llave y no se copia nada."
 
 [[error.arreglos]]
 texto = "Si ya existía fuera, que la función lo reciba prestado y devuelva un pase hasta él."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0170: un nombre suelto que se llama igual que una variante
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0170"
+titulo = "Un brazo con la variante sin su tipo"
+articulo = "Artículo E0170: un nombre suelto lo recoge todo, aunque se llame como una variante."
+libro = "6.2"
+
+[[error.mensajes]]
+patron = 'pattern binding `(?P<v>[^`]+)` is named the same as one of the variants of the type `(?P<t>[^`]+)`'
+texto = "`{v}`, a secas, es un nombre nuevo. Que haya una variante de `{t}` que se llame igual es una casualidad."
+
+[[error.ayudas]]
+patron = 'to match on the variant, qualify the path'
+texto = "Sugerencia: para hablar de la variante, escriba delante su tipo y `::`."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Escribe el tipo delante de la variante: `Prenda::Paraguas`."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
@@ -816,7 +903,7 @@ valoracion = "util"
 
 [[error.ayudas]]
 patron = 'in format strings you may be able to use `\{:\?\}` \(or `\{:#\?\}` for pretty-print\) instead'
-texto = "Sugerencia: `{:?}` sirve para un `struct` que lleve encima `#[derive(Debug)]`. Si lo que llega es `()`, falta el valor."
+texto = "Sugerencia: pruebe con `{:?}`. Un `struct` necesita encima `#[derive(Debug)]`; si lo que llega es `()`, falta el valor."
 valoracion = "a_veces"
 
 [[error.ayudas]]
@@ -837,7 +924,7 @@ texto = "Escribe los dos números del mismo tipo, `10.0 + 2.5`, o convierte uno 
 coste = "Al convertir de decimal a entero se cortan los decimales; al revés, ninguno."
 
 [[error.arreglos]]
-texto = "Para imprimir un `struct`, ponle encima `#[derive(Debug)]` y usa `{:?}`. Si es `()`, falta el valor: busca un `;` de más."
+texto = "Para imprimir un `struct`, ponle `#[derive(Debug)]` y usa `{:?}`. Si es un `Option`, saca antes lo de dentro. Si es `()`, falta el valor: busca un `;` de más."
 coste = "Ninguno."
 
 [[error.arreglos]]
@@ -904,6 +991,14 @@ texto = "Los moldes no coinciden."
 [[error.mensajes]]
 patron = '`if` and `else` have incompatible types'
 texto = "Las dos ramas de este `if` no entregan el mismo tipo."
+
+[[error.mensajes]]
+patron = '`else` clause of `let...else` does not diverge'
+texto = "El bloque de este `else` no sale de ningún sitio, y tiene que salir."
+
+[[error.etiquetas]]
+patron = 'expected `!`, found (?:`\(\)`|integer)'
+texto = "Este bloque acaba y sigue adelante. El `!` significa «de aquí no se vuelve»."
 
 [[error.etiquetas]]
 patron = 'expected `(?P<e>[^`]+)`, found `\(\)`'
@@ -976,6 +1071,10 @@ texto = "El molde lo fijó esta primera rama."
 [[error.etiquetas]]
 patron = '`if` and `else` have incompatible types'
 texto = "De este `if` tiene que salir un solo tipo, venga de donde venga."
+
+[[error.etiquetas]]
+patron = 'this expression has type `(?P<e>[^`]+)`'
+texto = "Lo que se reparte aquí es de tipo `{e}`."
 
 [[error.etiquetas]]
 patron = 'types differ in mutability'
@@ -1062,9 +1161,18 @@ texto = "Sugerencia: si el taller tiene que entregar ese valor y acabar ahí, po
 valoracion = "util"
 
 [[error.ayudas]]
+patron = 'consider using `Option::expect` to unwrap the `Option<[^`]+>` value, panicking if the value is an `Option::None`'
+texto = "Sugerencia: `expect` saca lo que hay dentro. Compila, pero si el apartado está vacío, el programa entra en pánico."
+valoracion = "a_veces"
+
+[[error.ayudas]]
 patron = 'consider using `Result::expect` to unwrap the `Result<[^`]+>` value, panicking if the value is a `Result::Err`'
 texto = "Sugerencia: añada `expect`, que saca el valor o, si no lo hay, detiene el programa."
 valoracion = "util"
+
+[[error.ayudas]]
+patron = 'expected type `(?P<e>[^`]+)`\s+found enum `(?P<h>Option<[^`]+>)`'
+texto = "Se pide `{e}`, y lo que hay es un `{h}`: un apartado. Primero hay que mirar si lleva algo."
 
 [[error.ayudas]]
 patron = 'expected type `(?P<e>[^`]+)`\s+found enum `(?P<h>[^`]+)`'
@@ -1076,6 +1184,16 @@ texto = "Sugerencia: convertir el `{a}` en `{b}` y detener el programa si no cab
 valoracion = "trampa"
 
 [[error.ayudas]]
+patron = 'try wrapping the pattern in `Some`'
+texto = "Sugerencia: métalo en un `Some`. Eso mira si dentro hay ese valor, no si el apartado está vacío: para eso está `None`."
+valoracion = "trampa"
+
+[[error.ayudas]]
+patron = 'try wrapping the pattern in `(?P<v>[^`]+::[^`]+)`'
+texto = "Sugerencia: nombre también la variante que lleva ese dato, `{v}`."
+valoracion = "util"
+
+[[error.ayudas]]
 patron = 'try wrapping the expression in `(?P<t>[^`]+)`'
 texto = "Sugerencia: rellene un `{t}` con ese valor. Compila, pero antes compruebe que es el dato que se pide."
 valoracion = "a_veces"
@@ -1083,6 +1201,24 @@ valoracion = "a_veces"
 [[error.ayudas]]
 patron = 'consider removing the borrow'
 texto = "Sugerencia: quite el `&` y entregue el valor. Compila, pero su dueño se queda sin la llave."
+valoracion = "a_veces"
+
+[[error.ayudas]]
+patron = 'expected enum `Option<(?P<e>[^`]+)>`\s+found type `(?P<h>[^`]+)`'
+texto = "Se pide un `Option<{e}>`: un apartado, con algo dentro o vacío. Lo que hay es el valor suelto."
+
+[[error.ayudas]]
+patron = '\s*expected type `!`\s+found (?:unit )?type `[^`]+`'
+texto = "Se pide un bloque que salga, y este acaba como cualquier otro."
+
+[[error.ayudas]]
+patron = 'try adding a diverging expression, such as `return` or `panic!\(..\)`'
+texto = "Sugerencia: acabe el bloque con algo que salga de ahí, como `return`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = '\.\.\.or use `match` instead of `let...else`'
+texto = "Sugerencia: con un `match` se puede entregar otro valor en vez de salir."
 valoracion = "a_veces"
 
 [[error.ayudas]]
@@ -1102,7 +1238,7 @@ patron = 'expected struct `(?P<e>[^`]+)`\s+found reference `(?P<h>[^`]+)`'
 texto = "Se pide el valor entero, `{e}`, y lo que llega es un pase, `{h}`."
 
 [[error.arreglos]]
-texto = "Cambia el valor o la anotación para que los dos sean del mismo tipo."
+texto = "Cambia el valor o la anotación para que los dos sean del mismo tipo. Un `Option` se rellena con `Some(7)` y, para sacar el valor, se mira antes si lo hay."
 coste = "Ninguno."
 
 [[error.arreglos]]
@@ -1183,6 +1319,57 @@ valoracion = "util"
 [[error.arreglos]]
 texto = "Pon `*` delante del pase: `*pase += 1` cambia el número que hay al final de la flecha."
 coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0369: una cuenta con algo que no es un número
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0369"
+titulo = "Haces una cuenta con algo que no es un número"
+articulo = "Artículo E0369: con lo que puede faltar no se hacen cuentas."
+libro = "6.1"
+guion = "G09-el-apartado-cerrado"
+
+[[error.mensajes]]
+patron = 'cannot add `(?P<b>[^`]+)` to `Option<(?P<t>[^`]+)>`'
+texto = "A un `Option<{t}>` no se le puede sumar nada: es un apartado, no un número."
+
+[[error.mensajes]]
+patron = 'cannot subtract `(?P<b>[^`]+)` from `Option<(?P<t>[^`]+)>`'
+texto = "A un `Option<{t}>` no se le puede restar nada: es un apartado, no un número."
+
+[[error.mensajes]]
+patron = 'cannot multiply `Option<(?P<t>[^`]+)>` by `(?P<b>[^`]+)`'
+texto = "Un `Option<{t}>` no se puede multiplicar: es un apartado, no un número."
+
+[[error.mensajes]]
+patron = 'cannot divide `Option<(?P<t>[^`]+)>` by `(?P<b>[^`]+)`'
+texto = "Un `Option<{t}>` no se puede dividir: es un apartado, no un número."
+
+[[error.etiquetas]]
+patron = '\{integer\}'
+texto = "Esto es un número entero."
+
+[[error.etiquetas]]
+patron = '(?P<t>Option<.+>)'
+texto = "Esto es un `{t}`: puede llevar algo dentro o estar vacío."
+
+[[error.etiquetas]]
+patron = '`(?P<t>Option<[^`]+>)` is defined in another crate'
+texto = "`Option` viene con Rust. No se le puede enseñar a hacerla."
+
+[[error.ayudas]]
+patron = '`(?P<t>Option<[^`]+>)` does not implement `(?:Add|Sub|Mul|Div|Rem)(?:<[^`]+>)?`'
+texto = "Lo mismo, con nombres de oficio: un `{t}` no sabe hacer esa cuenta."
+
+[[error.arreglos]]
+texto = "Mira antes si hay algo: `if let Some(n) = pista { ... }`. Dentro, `n` ya es el número."
+coste = "Ninguno, y así decides qué hacer cuando está vacío."
+
+[[error.arreglos]]
+texto = "En una prueba rápida, `pista.unwrap() + 1`."
+coste = "Si está vacío, el programa entra en pánico."
 
 # ---------------------------------------------------------------------------------------------
 # E0381: leer lo que aún no tiene valor
@@ -1454,6 +1641,11 @@ texto = "Nadie se llama así por aquí."
 [[error.etiquetas]]
 patron = 'not found in `[^`]+`'
 texto = "Nadie se llama así por aquí."
+
+[[error.ayudas]]
+patron = 'consider importing this (?:unit |tuple |struct )?variant'
+texto = "Sugerencia: la variante se puede traer con `use`. Es más claro escribir delante su `enum` y `::`."
+valoracion = "a_veces"
 
 [[error.ayudas]]
 patron = 'you might have meant to introduce a new binding'
@@ -1741,6 +1933,99 @@ texto = "Devuelve el valor entero: `-> String` en la firma, y al final la variab
 coste = "Ninguno: se entrega la llave y no se copia nada."
 
 # ---------------------------------------------------------------------------------------------
+# E0530: una variante con datos, escrita como si fuera un nombre
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0530"
+titulo = "A una variante con datos le faltan los paréntesis"
+articulo = "Artículo E0530: ese nombre ya es de una variante, y lleva algo dentro."
+libro = "6.2"
+
+[[error.mensajes]]
+patron = 'match bindings cannot shadow tuple variants'
+texto = "Aquí iba un nombre nuevo, y ese ya es de una variante que lleva datos."
+
+[[error.etiquetas]]
+patron = 'cannot be named the same as a tuple variant'
+texto = "Se llama igual que la variante, pero no dice qué hacer con lo que lleva dentro."
+
+[[error.etiquetas]]
+patron = 'the tuple variant `(?P<v>[^`]+)` is defined here'
+texto = "`{v}` se define aquí."
+
+[[error.ayudas]]
+patron = 'try specify the pattern arguments'
+texto = "Sugerencia: ponga los paréntesis y, dentro, un nombre para el dato. Los `..` significan que da igual."
+valoracion = "a_veces"
+
+[[error.arreglos]]
+texto = "Ponle nombre a lo que lleva dentro: `Some(d)`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si no lo vas a usar, `Some(_)`."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0532: en un patrón, una variante con datos sin su compartimento
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0532"
+titulo = "Al patrón le falta el compartimento de la variante"
+articulo = "Artículo E0532: esa variante lleva algo, y la rampa no dice qué hacer con ello."
+libro = "6.2"
+
+[[error.mensajes]]
+patron = 'expected unit struct, unit variant or constant, found tuple variant `(?P<v>[^`]+)`'
+texto = "`{v}` lleva algo dentro, y aquí está escrita a secas."
+
+[[error.etiquetas]]
+patron = '`(?P<v>[^`]+)` defined here'
+texto = "Aquí se dice lo que lleva `{v}`."
+
+[[error.ayudas]]
+patron = 'use the tuple variant pattern syntax instead'
+texto = "Sugerencia: añada los paréntesis. Con un `_` dentro, el dato no se puede usar; con un nombre, sí."
+valoracion = "a_veces"
+
+[[error.arreglos]]
+texto = "Ponle nombre a lo que lleva dentro: `Lata::Llena(n)`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si no lo vas a usar, `Lata::Llena(_)`."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0533: una variante con campos, sin sus campos
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0533"
+titulo = "A la variante le faltan sus campos"
+articulo = "Artículo E0533: una variante con rótulos se rellena entre llaves."
+libro = "6.1"
+
+[[error.mensajes]]
+patron = 'expected value, found struct variant `(?P<v>[^`]+)`'
+texto = "`{v}`, así, todavía no es un valor: le falta lo que lleva dentro."
+
+[[error.etiquetas]]
+patron = 'not a value'
+texto = "Esto está a medio rellenar."
+
+[[error.ayudas]]
+patron = 'you might have meant to create a new value of the struct'
+texto = "Sugerencia: ábrale unas llaves y ponga cada campo con su dato."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Rellena sus campos entre llaves: `Buzon::Paquete { kilos: 2 }`."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
 # E0571: un `break` con valor donde no puede haberlo
 # ---------------------------------------------------------------------------------------------
 
@@ -1941,8 +2226,8 @@ coste = "Ninguno: la taquilla se vacía más tarde."
 
 [[error]]
 codigo = "E0599"
-titulo = "Llamas a un método que ese tipo no tiene"
-articulo = "Artículo E0599: no consta ningún método con ese nombre."
+titulo = "Pides algo que ese tipo no tiene"
+articulo = "Artículo E0599: en ese tipo no consta nada con ese nombre."
 libro = "5.3"
 
 [[error.mensajes]]
@@ -1952,6 +2237,18 @@ texto = "El tipo `{t}` no tiene ningún método `{m}`."
 [[error.mensajes]]
 patron = 'no method named `(?P<m>[^`]+)` found for array `[^`]+` in the current scope'
 texto = "Un array no tiene ningún método `{m}`."
+
+[[error.mensajes]]
+patron = 'no variant(?:, associated function, or constant)? named `(?P<v>[^`]+)` found for enum `(?P<t>[^`]+)` in the current scope'
+texto = "En la lista de `{t}` no hay ninguna posición que se llame `{v}`."
+
+[[error.etiquetas]]
+patron = 'variant(?:, associated function, or constant)? not found in `(?P<t>[^`]+)`'
+texto = "Aquí se pide. En `{t}` no está."
+
+[[error.etiquetas]]
+patron = 'variant(?:, associated function, or constant)? `(?P<v>[^`]+)` not found for this enum'
+texto = "Esta es la lista, y `{v}` no aparece."
 
 [[error.etiquetas]]
 patron = 'method not found in `\[[^`]+; \d+\]`'
@@ -1996,7 +2293,7 @@ texto = "Sugerencia: hay un método con un nombre parecido, `{m}`, pero sirve pa
 valoracion = "trampa"
 
 [[error.arreglos]]
-texto = "Revisa el nombre: en la documentación del tipo están todos sus métodos."
+texto = "Revisa el nombre: las variantes están en su `enum`, y los métodos, en la documentación del tipo."
 coste = "Ninguno."
 
 [[error.arreglos]]
@@ -2194,6 +2491,36 @@ coste = "Ninguno."
 [[error.arreglos]]
 texto = "Si tenía que venir acompañado, junta las dos cosas en una tupla: `(12, true)`."
 coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0618: unos paréntesis detrás de algo que no los lleva
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0618"
+titulo = "Pones paréntesis detrás de algo que no los lleva"
+articulo = "Artículo E0618: entre paréntesis solo se entregan datos a quien los pide."
+libro = "6.1"
+
+[[error.mensajes]]
+patron = 'expected function, found `(?P<t>[^`]+)`'
+texto = "Se le entregan datos a algo que no los pide: es un `{t}` ya hecho."
+
+[[error.etiquetas]]
+patron = '`(?P<v>[^`]+)` defined here'
+texto = "Aquí se define `{v}`."
+
+[[error.etiquetas]]
+patron = 'call expression requires function'
+texto = "Esto se escribe a secas: detrás no va nada."
+
+[[error.arreglos]]
+texto = "Si la variante no lleva datos, quita los paréntesis: `Carta::As`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si tiene que llevar uno, dilo en el `enum`: `As(u32)`."
+coste = "Habrá que darle ese dato siempre que se use."
 
 # ---------------------------------------------------------------------------------------------
 # E0689: un método pedido a un número suelto
@@ -2413,4 +2740,61 @@ coste = "Ninguno."
 
 [[error.arreglos]]
 texto = "Si no tiene que cambiar, quita el `mut`."
+coste = "Ninguno."
+
+[[error]]
+codigo = "unreachable_patterns"
+titulo = "Un brazo al que no llega nada"
+articulo = "Norma `unreachable_patterns`: una rampa por la que no puede bajar ninguna ficha."
+libro = "6.2"
+guion = "G09-el-cajon-de-restos"
+
+[[error.mensajes]]
+patron = 'unreachable pattern'
+texto = "A este brazo no llega ningún valor."
+
+[[error.etiquetas]]
+patron = 'matches any value'
+texto = "Este de aquí lo recoge todo."
+
+[[error.etiquetas]]
+patron = 'matches all the relevant values'
+texto = "Este de aquí ya recoge todos los que podían llegar."
+
+[[error.etiquetas]]
+patron = 'no value can reach this'
+texto = "Aquí no puede llegar nada."
+
+[[error.arreglos]]
+texto = "Pon `_` en el último brazo, debajo de los demás."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si el brazo está repetido, quítalo."
+coste = "Ninguno."
+
+[[error]]
+codigo = "dead_code"
+titulo = "Algo que está escrito y no se usa"
+articulo = "Norma `dead_code`: lo que nadie usa, sobra o se ha olvidado."
+libro = "6.1"
+
+[[error.mensajes]]
+patron = 'variant `(?P<v>[^`]+)` is never constructed'
+texto = "En todo el programa no se crea ningún `{v}`."
+
+[[error.mensajes]]
+patron = 'variants `(?P<a>[^`]+)` and `(?P<b>[^`]+)` are never constructed'
+texto = "En todo el programa no se crea ningún `{a}` ni ningún `{b}`."
+
+[[error.etiquetas]]
+patron = 'variants? in this enum'
+texto = "Está en esta lista."
+
+[[error.arreglos]]
+texto = "Si lo vas a usar más adelante, déjalo: es un aviso, y el programa compila."
+coste = "El aviso sigue saliendo hasta que lo uses."
+
+[[error.arreglos]]
+texto = "Si sobra, quítalo, también de los `match`."
 coste = "Ninguno."

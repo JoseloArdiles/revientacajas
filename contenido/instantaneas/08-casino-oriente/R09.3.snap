@@ -1,0 +1,47 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.3. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.3-sumar-con-el-apartado-cerrado.toml
+---
+{
+  "reto": "R09.3",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0369",
+          "mensaje": "cannot add `{integer}` to `Option<u32>`",
+          "linea": 3,
+          "columna": 27,
+          "texto": "error[E0369]: cannot add `{integer}` to `Option<u32>`\n --> src/main.rs:3:27\n  |\n3 |     let siguiente = pista + 1;\n  |                     ----- ^ - {integer}\n  |                     |\n  |                     Option<u32>\n  |\nnote: `Option<u32>` does not implement `Add<{integer}>`\n --> <biblioteca estándar de Rust>/core/src/option.rs:598:0\n  |\n  = note: `Option<u32>` is defined in another crate",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "Option<u32>",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "{integer}",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "`Option<u32>` does not implement `Add<{integer}>`"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`Option<u32>` is defined in another crate",
+              "linea": 598,
+              "archivo": "<biblioteca estándar de Rust>/core/src/option.rs"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

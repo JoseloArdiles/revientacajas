@@ -1,0 +1,74 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.12"
+tipo = "hueco"
+titulo = "Una silla libre"
+nivel = "N1"
+conceptos = ["C09.6"]
+estado = "borrador"
+enunciado = "En la mesa 3 queda libre la silla 4. En las demás no queda ninguna. ¿Qué entrega la función en cada caso?"
+codigo = '''
+fn silla_libre(mesa: u32) -> Option<u32> {
+    if mesa == 3 { @@hay@@ } else { @@no_hay@@ }
+}
+
+fn main() {
+    println!("{:?}", silla_libre(3));
+    println!("{:?}", silla_libre(5));
+}
+'''
+libro = "6.1"
+explicacion = """
+Un [[option|`Option`]] es un apartado de correos. Con algo dentro, es `Some(4)`; vacío, `None`. La función promete un apartado, y un 4 a secas
+no lo es. Tampoco vale un 0 para decir «no hay»: sería un número como otro cualquiera, y alguien acabaría buscando la silla 0. Con
+`None` no hay confusión posible.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuáles son las dos únicas maneras de estar de un apartado de correos?" },
+    { herramienta = "rayos_x", texto = "La [[firma]] dice qué entrega la función. ¿Es un número, o algo que puede llevar un número?", lineas = [1] },
+    { herramienta = "chuleta", texto = "Si `premio` es de tipo `Option<char>`, puede valer `Some('A')`. Y si no hay premio, se dice sin inventar una letra." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Some(4)
+None
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["0", "Some(4)", "None", "4"]
+
+[[hueco.huecos]]
+id = "hay"
+ancho = 7
+aceptadas = [{ texto = "Some(4)" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "4"
+malentendido = "un-option-es-su-valor"
+feedback = "Ese es el número, pero la función promete un apartado. Para meterlo dentro se escribe `Some(4)`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 2 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "None"
+malentendido = "none-es-cero"
+feedback = "`None` dice que no hay ninguna silla, y en la mesa 3 sí hay una: la 4."
+resultado = "compila"
+salida = '''
+None
+None
+'''
+
+[[hueco.huecos]]
+id = "no_hay"
+ancho = 7
+aceptadas = [{ texto = "None" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "0"
+malentendido = "none-es-cero"
+feedback = "Un 0 es un número, no un apartado vacío. «No hay ninguna» se dice `None`."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 2 }]

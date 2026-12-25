@@ -1,0 +1,58 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.26"
+tipo = "hueco"
+titulo = "Un aviso por megafonía"
+nivel = "N1"
+conceptos = ["C09.7", "C09.6"]
+estado = "borrador"
+enunciado = "Por megafonía a veces llaman a alguien de una mesa, y a veces no. ¿Qué se pone detrás de `if let` para mirar el aviso?"
+codigo = '''
+fn main() {
+    let aviso: Option<u32> = Some(9);
+    if let @@mira@@ {
+        println!("Te llaman de la mesa {mesa}");
+    } else {
+        println!("No es para ti");
+    }
+}
+'''
+libro = "6.3"
+explicacion = """
+Detrás de `if let` van dos cosas con un `=` en medio: a la izquierda, el [[patron|patrón]]; a la derecha, lo que se mira. Se lee «si `aviso`
+encaja en `Some(mesa)`». Aquí encaja, y dentro de las llaves `mesa` es 9. Con un `None` se haría lo del `else`. Es el mismo orden que en
+cualquier `let`: el nombre que se estrena va a la izquierda.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En `let piso = 3;`, ¿a qué lado del `=` va el nombre nuevo? ¿Y a qué lado, lo que ya existe?" },
+    { herramienta = "rayos_x", texto = "`aviso` ya existe. `mesa` no se ha creado en ninguna línea, y el mensaje la necesita.", lineas = [2, 4] },
+    { herramienta = "chuleta", texto = "Si `premio` es un `Option<char>`, con `if let Some(letra) = premio { ... }` se puede usar `letra` dentro de las llaves." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Te llaman de la mesa 9
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["aviso = Some(mesa)", "Some(mesa) = aviso", "Some(mesa) == aviso"]
+
+[[hueco.huecos]]
+id = "mira"
+ancho = 19
+aceptadas = [{ texto = "Some(mesa) = aviso" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "aviso = Some(mesa)"
+malentendido = "el-patron-va-detras-del-igual"
+feedback = "Las piezas son esas, pero al revés. Así `mesa` tendría que existir ya, y nadie la ha creado: artículo E0425."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 3 }, { codigo = "E0425", linea = 4 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "Some(mesa) == aviso"
+malentendido = "comparar-es-guardar"
+feedback = "`==` pregunta si dos cosas son iguales. Aquí se le da nombre a lo que lleva `aviso`, y eso va con un solo `=`."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 3 }]

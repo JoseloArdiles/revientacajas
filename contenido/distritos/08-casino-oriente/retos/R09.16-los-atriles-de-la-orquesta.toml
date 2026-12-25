@@ -1,0 +1,54 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.16"
+tipo = "senalar"
+titulo = "Los atriles de la orquesta"
+nivel = "N1"
+conceptos = ["C09.3"]
+estado = "borrador"
+enunciado = "`atril` dice en qué sitio se sienta cada músico. Falta uno, y el programa no compila:"
+codigo = '''
+enum Musico {
+    Piano,
+    Bajo,
+    Trompeta,
+    Tambor,
+}
+
+fn atril(musico: Musico) -> u32 {
+    match musico {
+        Musico::Tambor => 4,
+        Musico::Piano => 1,
+        Musico::Bajo => 2,
+    }
+}
+
+fn main() {
+    println!("{}", atril(Musico::Piano));
+}
+'''
+libro = "6.2"
+explicacion = """
+En la lista hay cuatro músicos, y en el [[match]], tres rampas: la trompeta no tiene la suya. Es el artículo E0004. `main` solo pregunta por
+el piano, y aun así no compila, porque el Escribano compara las rampas con la lista antes de ejecutar nada. Se arregla con otro
+[[brazo]], el de `Musico::Trompeta`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas posiciones hay en la lista? ¿Y cuántos brazos tiene el `match`?" },
+    { herramienta = "rayos_x", texto = "Están en otro orden que en la lista. Búscalos uno por uno, y quédate con el que no aparezca aquí.", lineas = [10, 11, 12] },
+    { herramienta = "chuleta", texto = "Con `enum Palo { Oros, Copas }` hacen falta dos brazos, el de `Palo::Oros` y el de `Palo::Copas`, en el orden que quieras." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0004", linea = 9 }]
+
+[senalar]
+pregunta = "Toca, en la lista del principio, el músico que se ha quedado sin rampa."
+lineas = [4]
+
+[porque]
+razones = [
+    { texto = "Todas las posiciones necesitan rampa, se usen o no", correcta = true },
+    { texto = "Es el que se pide en `main`: con los demás compilaría", malentendido = "el-match-se-mira-al-ejecutar" },
+    { texto = "Falta la rampa `_`, que siempre cierra un `match`", malentendido = "todo-match-acaba-en-comodin" },
+]

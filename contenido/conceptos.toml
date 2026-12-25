@@ -4,7 +4,7 @@
 # El `nombre` sale del temario, abreviado cuando pasa de 80 caracteres. El nombre de la `llave` está
 # en borrador, salvo el de C05.4, que viene en el plan: se revisa al redactar cada distrito.
 #
-# De los 148 conceptos del temario, aquí están los de las paradas 0, 1, 2, 4, 5 y 6, más los que citan
+# De los 148 conceptos del temario, aquí están los de las paradas 0 a 8, más los que citan
 # sus retos. Los demás se apuntan al redactar su distrito.
 
 # 00-estacion-del-norte
@@ -686,3 +686,93 @@ libro = "5.3"
 llave = "Con punto o con dos puntos"
 prerrequisitos = ["C08.6", "C08.7"]
 guion = "G08-con-punto-o-con-dos-puntos"
+
+[[concepto]]
+id = "C09.1"
+nombre = "Definir un *enum*: un valor es **una** de varias variantes"
+distrito = "08-casino-oriente"
+libro = "6.1"
+llave = "Una posición a la vez"
+prerrequisitos = ["C08.1"]
+guion = "G09-el-selector"
+
+[[concepto]]
+id = "C09.2"
+nombre = "Variantes con datos: `Probar(u32)` y `Sonando { segundos: u32 }`"
+distrito = "08-casino-oriente"
+libro = "6.1"
+llave = "Posición con compartimento"
+prerrequisitos = ["C09.1", "C08.4"]
+guion = "G09-con-compartimento"
+
+[[concepto]]
+id = "C09.3"
+nombre = "`match` exhaustivo: un brazo para cada variante"
+distrito = "08-casino-oriente"
+libro = "6.2"
+llave = "Una rampa por posición"
+prerrequisitos = ["C09.1", "C04.3"]
+guion = "G09-una-rampa-por-posicion"
+
+[[concepto]]
+id = "C09.4"
+nombre = "Patrones que extraen datos y patrones con literales (`Usar('e')`)"
+distrito = "08-casino-oriente"
+libro = "6.2"
+llave = "La primera que encaja"
+prerrequisitos = ["C09.2", "C09.3"]
+guion = "G09-la-primera-que-encaja"
+
+[[concepto]]
+id = "C09.5"
+nombre = "`_`, `..` y el orden de los brazos"
+distrito = "08-casino-oriente"
+libro = "6.2"
+llave = "El cajón de restos"
+prerrequisitos = ["C09.4"]
+guion = "G09-el-cajon-de-restos"
+
+[[concepto]]
+id = "C09.6"
+nombre = "`Option<T>`: `Some(valor)` o `None`"
+distrito = "08-casino-oriente"
+libro = "6.1"
+llave = "El apartado de correos"
+prerrequisitos = ["C09.4"]
+guion = "G09-el-apartado-cerrado"
+
+[[concepto]]
+id = "C09.7"
+nombre = "`if let`: mirar si encaja un solo patrón"
+distrito = "08-casino-oriente"
+libro = "6.3"
+llave = "Mirar antes de abrir"
+prerrequisitos = ["C09.6"]
+guion = "G09-mirar-antes-de-abrir"
+
+[[concepto]]
+id = "C09.8"
+nombre = "`let ... else`: sacar el dato o salir"
+distrito = "08-casino-oriente"
+libro = "6.3"
+llave = "O hay carta o te vas"
+prerrequisitos = ["C09.7", "C03.6"]
+guion = "G09-o-te-vas"
+
+[[concepto]]
+id = "C09.9"
+nombre = "Guardas `if` en los brazos de un `match`"
+distrito = "08-casino-oriente"
+libro = "19.3"
+llave = "La rampa con portero"
+prerrequisitos = ["C09.4", "C04.2"]
+guion = "G09-la-rampa-con-portero"
+
+[[concepto]]
+id = "C09.10"
+nombre = "Métodos en un *enum* (`impl TipoCaja`)"
+distrito = "08-casino-oriente"
+libro = "6.1"
+llave = "Preguntar al selector"
+prerrequisitos = ["C09.3", "C08.6"]
+guion = "G09-una-rampa-por-posicion"

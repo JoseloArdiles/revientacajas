@@ -1,0 +1,46 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.6. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.6-el-cajon-de-restos.toml
+---
+{
+  "reto": "R09.6",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 9,
+          "columna": 9,
+          "texto": "warning: unreachable pattern\n --> src/main.rs:9:9\n  |\n8 |         _ => 10,\n  |         - matches any value\n9 |         TipoCaja::Banco => 1000,\n  |         ^^^^^^^^^^^^^^^ no value can reach this\n  |\n  = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches any value",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "10\n10\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

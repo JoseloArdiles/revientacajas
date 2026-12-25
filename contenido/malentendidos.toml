@@ -1939,3 +1939,243 @@ id = "self-es-el-tipo"
 concepto = "C08.7"
 descripcion = "Cree que `Self` y `self` son lo mismo."
 cuaderno = "`Self` es el tipo del `impl`. `self`, con minúscula, es la ficha que va delante del punto."
+
+[[malentendido]]
+id = "la-variante-es-un-texto"
+concepto = "C09.1"
+descripcion = "Cree que una variante es un texto, y que `TipoCaja::Hucha` es lo mismo que «Hucha»."
+cuaderno = "Una variante es una posición del selector, no un texto: `TipoCaja::Hucha` no es `\"Hucha\"`."
+
+[[malentendido]]
+id = "un-enum-lleva-todas-a-la-vez"
+concepto = "C09.1"
+descripcion = "Cree que un valor de un `enum` lleva todas sus variantes a la vez, como los campos de un `struct`."
+cuaderno = "Un `struct` guarda todos sus campos. Un `enum` está en una sola posición cada vez."
+
+[[malentendido]]
+id = "todas-las-variantes-llevan-lo-mismo"
+concepto = "C09.2"
+descripcion = "Cree que todas las variantes tienen que llevar los mismos datos."
+cuaderno = "Cada variante decide si tiene compartimento y qué cabe en él. Las demás no la imitan."
+
+[[malentendido]]
+id = "cada-variante-es-un-tipo"
+concepto = "C09.2"
+descripcion = "Cree que cada variante es un tipo distinto."
+cuaderno = "Todas las variantes de un `enum` son del mismo tipo: `Carta::Numero(7)` y `Carta::As` son dos cartas."
+
+[[malentendido]]
+id = "el-dato-de-mas-se-ignora"
+concepto = "C09.2"
+descripcion = "Cree que un dato de más en una variante se descarta sin avisar."
+cuaderno = "Si una variante no tiene compartimento, no se le puede dar un dato: no compila."
+
+[[malentendido]]
+id = "la-variante-va-sin-su-tipo"
+concepto = "C09.3"
+descripcion = "Cree que en un patrón basta con el nombre de la variante, sin el tipo."
+cuaderno = "En un patrón, la variante va con su tipo delante: `Prenda::Abrigo`."
+
+[[malentendido]]
+id = "un-match-puede-dejar-huecos"
+concepto = "C09.3"
+descripcion = "Cree que un `match` puede dejar una variante sin brazo."
+cuaderno = "Un `match` tiene un brazo para cada variante. Si falta una, no compila."
+
+[[malentendido]]
+id = "los-brazos-caen-al-siguiente"
+concepto = "C09.4"
+descripcion = "Cree que después de un brazo se ejecutan también los de debajo."
+cuaderno = "De un `match` se sigue un solo brazo: el primero que encaja. Los de debajo no se tocan."
+
+[[malentendido]]
+id = "el-orden-de-los-brazos-da-igual"
+concepto = "C09.5"
+descripcion = "Cree que gana el brazo que mejor encaja, esté donde esté."
+cuaderno = "Los brazos se prueban de arriba abajo, y gana el primero que encaja, aunque otro más abajo encaje mejor."
+
+[[malentendido]]
+id = "el-cajon-de-restos-siempre-vale"
+concepto = "C09.5"
+descripcion = "Cree que `_` siempre es buena idea."
+cuaderno = "`_` también recoge las variantes que añadas mañana, sin avisarte. Mejor nombrarlas, si son pocas."
+
+[[malentendido]]
+id = "un-option-es-su-valor"
+concepto = "C09.6"
+descripcion = "Cree que un `Option<u32>` se puede usar como un `u32`, y al revés."
+cuaderno = "Un `Option<u32>` es un apartado cerrado: puede llevar un `u32` o estar vacío. No es el número."
+
+[[malentendido]]
+id = "none-es-cero"
+concepto = "C09.6"
+descripcion = "Cree que `None` es lo mismo que 0."
+cuaderno = "`None` no es 0: es «no hay nada». Un 0 sí es un número."
+
+[[malentendido]]
+id = "if-let-tiene-que-encajar"
+concepto = "C09.7"
+descripcion = "Cree que el programa se para si el `if let` no encaja."
+cuaderno = "Si un `if let` no encaja, se salta lo de dentro y el programa sigue."
+
+[[malentendido]]
+id = "todo-match-acaba-en-comodin"
+concepto = "C09.3"
+descripcion = "Cree que un `match` tiene que acabar siempre con `_`."
+cuaderno = "`_` no es obligatorio: basta con que cada variante tenga su brazo."
+
+[[malentendido]]
+id = "lo-que-no-encaja-vale-cero"
+concepto = "C09.3"
+descripcion = "Cree que un `match` entrega 0 cuando ningún brazo encaja."
+cuaderno = "Un `match` no se inventa ningún valor. Si a una variante le falta el brazo, no compila."
+
+[[malentendido]]
+id = "el-match-se-mira-al-ejecutar"
+concepto = "C09.3"
+descripcion = "Cree que la falta de un brazo solo se nota al ejecutar, cuando llega ese valor."
+cuaderno = "El Escribano cuenta los brazos de un `match` antes de ejecutar nada, llegue el valor que llegue."
+
+[[malentendido]]
+id = "el-patron-no-mira-el-dato"
+concepto = "C09.4"
+descripcion = "Cree que `Usar('e')` encaja con cualquier `Usar`, lleve la letra que lleve."
+cuaderno = "Un valor escrito dentro de un patrón se compara: `Usar('e')` solo encaja con la `e`."
+
+[[malentendido]]
+id = "un-nombre-suelto-es-el-dato"
+concepto = "C09.4"
+descripcion = "Cree que un nombre suelto en un patrón recoge solo el dato de dentro."
+cuaderno = "Un nombre suelto encaja con todo y se queda el valor entero. Para sacar el dato hace falta `Some(d)`."
+
+[[malentendido]]
+id = "some-va-sin-nombre"
+concepto = "C09.6"
+descripcion = "Cree que en un patrón basta con `Some`, sin decir cómo se llama lo que lleva dentro."
+cuaderno = "`Some` siempre lleva algo dentro. En un patrón hay que decir qué: `Some(d)`, o `Some(_)` si da igual."
+
+[[malentendido]]
+id = "la-cuenta-entra-en-el-apartado"
+concepto = "C09.6"
+descripcion = "Cree que sumar a un `Option` suma a lo que lleva dentro."
+cuaderno = "Con un `Option` no se hacen cuentas. Primero se mira, se saca el número y se suma fuera."
+
+[[malentendido]]
+id = "el-for-se-salta-los-none"
+concepto = "C09.7"
+descripcion = "Cree que un `for` se salta los elementos que son `None`."
+cuaderno = "Un `None` ocupa su sitio en el array, y el `for` da una vuelta también con él."
+
+[[malentendido]]
+id = "el-else-acaba-el-programa"
+concepto = "C09.8"
+descripcion = "Cree que el `else` de un `let ... else` termina el programa entero."
+cuaderno = "El `return` de un `let ... else` sale de su función. Quien la llamó sigue adelante."
+
+[[malentendido]]
+id = "el-portero-no-cuenta"
+concepto = "C09.9"
+descripcion = "Cree que basta con que encaje el patrón, y no mira el `if` que lleva detrás."
+cuaderno = "En un brazo con `if` tienen que cumplirse las dos cosas: que encaje el patrón y que se cumpla la condición."
+
+[[malentendido]]
+id = "sin-portero-se-acaban-las-rampas"
+concepto = "C09.9"
+descripcion = "Cree que cuando no se cumple el `if` de un brazo ya no se prueban los demás de esa variante."
+cuaderno = "Si la condición de un brazo no se cumple, se prueba el brazo siguiente, aunque sea de la misma variante."
+
+[[malentendido]]
+id = "el-portero-decide-solo"
+concepto = "C09.9"
+descripcion = "Cree que basta con que se cumpla el `if` de un brazo, aunque el patrón no encaje."
+cuaderno = "El `if` de un brazo solo se mira si antes ha encajado el patrón."
+
+[[malentendido]]
+id = "la-variante-se-nombra-a-secas"
+concepto = "C09.1"
+descripcion = "Cree que para crear un valor basta con el nombre de la variante, sin el `enum` delante."
+cuaderno = "Una variante se nombra con su `enum` delante: `Telon::Subido`."
+
+[[malentendido]]
+id = "el-compartimento-se-abre-solo"
+concepto = "C09.2"
+descripcion = "Cree que basta con nombrar la variante para poder usar el dato que lleva dentro."
+cuaderno = "Para usar lo que lleva una variante, el patrón le pone nombre: `Lata::Llena(n)`."
+
+[[malentendido]]
+id = "por-la-rampa-cae-solo-el-dato"
+concepto = "C09.4"
+descripcion = "Cree que en el patrón basta con el dato de dentro, sin la variante que lo lleva."
+cuaderno = "Por las rampas cae el valor entero, así que el patrón nombra la variante y el dato: `Usar('e')`, no `'e'`."
+
+[[malentendido]]
+id = "unwrap-siempre-abre"
+concepto = "C09.6"
+descripcion = "Cree que `unwrap()` saca un valor aunque el apartado esté vacío."
+cuaderno = "`unwrap()` abre a lo bruto: con `Some` da lo que hay dentro, y con `None` el programa entra en pánico."
+
+[[malentendido]]
+id = "el-patron-va-detras-del-igual"
+concepto = "C09.7"
+descripcion = "Cree que en un `if let` se escribe primero la variable y después el patrón."
+cuaderno = "En `if let`, el patrón va a la izquierda del `=`, y lo que se mira, a la derecha: `if let Some(n) = pista`."
+
+[[malentendido]]
+id = "if-let-lo-cubre-todo"
+concepto = "C09.7"
+descripcion = "Cree que un `if let` tiene que contar con todas las variantes, como un `match`."
+cuaderno = "`if let` prueba un solo patrón, y lo que no encaja pasa de largo. Una rampa para cada variante solo la pide `match`."
+
+[[malentendido]]
+id = "if-let-solo-con-option"
+concepto = "C09.7"
+descripcion = "Cree que `if let` solo sirve con `Some` y `None`."
+cuaderno = "`if let` prueba un patrón de cualquier `enum`, también de los tuyos."
+
+[[malentendido]]
+id = "el-nombre-del-patron-se-crea-antes"
+concepto = "C09.7"
+descripcion = "Cree que el nombre que aparece en un patrón hay que crearlo antes con `let`."
+cuaderno = "El patrón crea su nombre al encajar, y dura lo que duran las llaves de detrás."
+
+[[malentendido]]
+id = "todos-los-porteros-miran-lo-mismo"
+concepto = "C09.9"
+descripcion = "Cree que el `if` de un brazo sirve igual para cualquier otro brazo."
+cuaderno = "Cada brazo tiene su propio `if`, que mira lo que importa en esa posición."
+
+[[malentendido]]
+id = "la-boca-dice-lo-que-sale"
+concepto = "C09.3"
+descripcion = "Cree que el patrón de un brazo dice la posición a la que se pasa, y no la que llega."
+cuaderno = "En un brazo, a la izquierda de `=>` va lo que llega, y a la derecha, lo que sale."
+
+[[malentendido]]
+id = "el-metodo-no-mira-la-aguja"
+concepto = "C09.10"
+descripcion = "Cree que un método de un `enum` contesta lo mismo en cualquier posición."
+cuaderno = "Un método de un `enum` contesta según la posición del valor que va delante del punto."
+
+[[malentendido]]
+id = "let-else-encierra-el-nombre"
+concepto = "C09.8"
+descripcion = "Cree que el nombre que saca un `let ... else` solo vale entre unas llaves, como el de un `if let`."
+cuaderno = "Lo que saca un `let ... else` queda en su variable para el resto de la función."
+
+[[malentendido]]
+id = "el-else-pone-el-dato"
+concepto = "C09.8"
+descripcion = "Cree que el `else` de un `let ... else` tiene que dar un valor de repuesto."
+cuaderno = "El `else` de un `let ... else` no pone el dato que falta: sale de ahí."
+
+[[malentendido]]
+id = "el-else-sale-solo"
+concepto = "C09.8"
+descripcion = "Cree que el bloque de `else` de un `let ... else` sale de la función por su cuenta."
+cuaderno = "El bloque de un `let ... else` tiene que decir cómo sale: con `return`, `continue` o `break`."
+
+[[malentendido]]
+id = "una-variante-un-brazo"
+concepto = "C09.4"
+descripcion = "Cree que una variante solo puede salir en un brazo."
+cuaderno = "Una variante puede tener varios brazos. Se prueban en orden, como los demás."

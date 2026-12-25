@@ -1,0 +1,172 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.10. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.10-tres-perchas.toml
+---
+{
+  "reto": "R09.10",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "3\n2\n1\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "paleta tres=Paraguas",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0170",
+          "mensaje": "pattern binding `Paraguas` is named the same as one of the variants of the type `Prenda`",
+          "linea": 11,
+          "columna": 9,
+          "texto": "error[E0170]: pattern binding `Paraguas` is named the same as one of the variants of the type `Prenda`\n  --> src/main.rs:11:9\n   |\n11 |         Paraguas => 3,\n   |         ^^^^^^^^ help: to match on the variant, qualify the path: `Prenda::Paraguas`\n   |\n   = note: `#[deny(bindings_with_variant_name)]` on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[deny(bindings_with_variant_name)]` on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "to match on the variant, qualify the path"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `Paraguas`",
+          "linea": 11,
+          "columna": 9,
+          "texto": "warning: unused variable: `Paraguas`\n  --> src/main.rs:11:9\n   |\n11 |         Paraguas => 3,\n   |         ^^^^^^^^\n   |\n   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\nhelp: you might have meant to pattern match on the similarly named variant `Paraguas`\n   |\n11 |         Prenda::Paraguas => 3,\n   |         ++++++++\nhelp: if this is intentional, prefix it with an underscore\n   |\n11 |         _Paraguas => 3,\n   |         +",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to pattern match on the similarly named variant `Paraguas`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "non_snake_case",
+          "mensaje": "variable `Paraguas` should have a snake case name",
+          "linea": 11,
+          "columna": 9,
+          "texto": "warning: variable `Paraguas` should have a snake case name\n  --> src/main.rs:11:9\n   |\n11 |         Paraguas => 3,\n   |         ^^^^^^^^ help: convert the identifier to snake case: `paraguas`\n   |\n   = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "convert the identifier to snake case"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta tres=Prenda::Sombrero",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 11,
+          "columna": 9,
+          "texto": "warning: unreachable pattern\n  --> src/main.rs:11:9\n   |\n10 |         Prenda::Sombrero => 2,\n   |         ---------------- matches all the relevant values\n11 |         Prenda::Sombrero => 3,\n   |         ^^^^^^^^^^^^^^^^ no value can reach this\n   |\n   = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 10
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `Prenda::Paraguas` not covered",
+          "linea": 8,
+          "columna": 11,
+          "texto": "error[E0004]: non-exhaustive patterns: `Prenda::Paraguas` not covered\n  --> src/main.rs:8:11\n   |\n 8 |     match prenda {\n   |           ^^^^^^ pattern `Prenda::Paraguas` not covered\n   |\nnote: `Prenda` defined here\n  --> src/main.rs:1:6\n   |\n 1 | enum Prenda {\n   |      ^^^^^^\n...\n 4 |     Paraguas,\n   |     -------- not covered\n   = note: the matched value is of type `Prenda`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n11 ~         Prenda::Sombrero => 3,\n12 ~         Prenda::Paraguas => todo!(),\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `Prenda::Paraguas` not covered",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "`Prenda` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Prenda`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta tres=\"Paraguas\"",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 11,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:11:9\n   |\n 8 |     match prenda {\n   |           ------ this expression has type `Prenda`\n...\n11 |         \"Paraguas\" => 3,\n   |         ^^^^^^^^^^ expected `Prenda`, found `&str`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Prenda`, found `&str`",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Prenda`",
+              "linea": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

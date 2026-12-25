@@ -1,0 +1,68 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.10"
+tipo = "completar_match"
+titulo = "Tres perchas en el guardarropa"
+nivel = "N1"
+conceptos = ["C09.3"]
+estado = "borrador"
+enunciado = "En el guardarropa cada prenda va a su percha, pero falta una rampa. ¿Qué se pone en el hueco?"
+codigo = '''
+enum Prenda {
+    Abrigo,
+    Sombrero,
+    Paraguas,
+}
+
+fn percha(prenda: Prenda) -> u32 {
+    match prenda {
+        Prenda::Abrigo => 1,
+        Prenda::Sombrero => 2,
+        @@tres@@ => 3,
+    }
+}
+
+fn main() {
+    println!("{}", percha(Prenda::Paraguas));
+    println!("{}", percha(Prenda::Sombrero));
+    println!("{}", percha(Prenda::Abrigo));
+}
+'''
+libro = "6.2"
+explicacion = """
+Un [[match]] necesita una rampa por posición: la prenda prueba las bocas de arriba abajo y entra por la que encaja. En la boca va un
+[[patron|patrón]], y el de una [[variante]] se escribe con su tipo delante: `Prenda::Sombrero`. Lo que hay detrás de `=>` es lo que
+entrega esa rampa. Si falta una, el Escribano no abre la mesa: artículo E0004.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas posiciones tiene el [[enum]]? ¿Y cuántas tienen ya su [[brazo]]?" },
+    { herramienta = "rayos_x", texto = "Estas dos rampas ya están puestas. Fíjate en cómo se escribe la boca de cada una.", lineas = [9, 10] },
+    { herramienta = "chuleta", texto = "Con `enum Lado { Izquierda, Derecha }`: `match lado { Lado::Izquierda => 'I', Lado::Derecha => 'D' }`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+3
+2
+1
+'''
+
+[completar_match]
+modo = "paleta"
+paleta = ["Paraguas", "Prenda::Sombrero", "Prenda::Paraguas", "\"Paraguas\""]
+brazos = [{ id = "tres", aceptadas = ["Prenda::Paraguas"] }]
+
+[[completar_match.fichas]]
+texto = "Paraguas"
+malentendido = "la-variante-va-sin-su-tipo"
+feedback = "Le falta el tipo delante. Así es un nombre nuevo, sin relación con la lista, y por esa rampa entraría cualquier prenda."
+
+[[completar_match.fichas]]
+texto = "\"Paraguas\""
+malentendido = "la-variante-es-un-texto"
+feedback = "Con comillas es un texto, y por las rampas cae una `Prenda`: una posición del selector."
+
+[[completar_match.fichas]]
+texto = "Prenda::Sombrero"
+malentendido = "un-match-puede-dejar-huecos"
+feedback = "El sombrero ya tiene su rampa, una línea más arriba. La prenda que sigue sin sitio es el paraguas: artículo E0004."

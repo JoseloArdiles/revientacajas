@@ -1,0 +1,62 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.24"
+tipo = "completar_match"
+titulo = "La corbata del guardarropa"
+nivel = "N2"
+conceptos = ["C09.3", "C09.4"]
+estado = "borrador"
+enunciado = "Al casino se entra con corbata. A quien viene sin ella le prestan una en el guardarropa. ¿Qué se pone en el hueco?"
+codigo = '''
+enum Visita {
+    Fija,
+    // true, si trae corbata.
+    Nueva(bool),
+}
+
+fn recibir(visita: Visita) {
+    match visita {
+        Visita::Fija => println!("Mesa 1"),
+        Visita::Nueva(true) => println!("Pasa"),
+        @@boca@@ => println!("Toma una"),
+    }
+}
+
+fn main() {
+    recibir(Visita::Nueva(false));
+    recibir(Visita::Fija);
+    recibir(Visita::Nueva(true));
+}
+'''
+libro = "6.2"
+explicacion = """
+Las dos posiciones salen en el [[match]], y aun así faltaba algo: `Nueva(true)` solo admite a quien trae corbata. Un `bool` tiene dos
+casos, y hay que cubrir los dos. También valdría `Visita::Nueva(_)`, porque a esa rampa solo llega quien no ha entrado por la de arriba.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿De cuántas maneras puede llegar alguien a la entrada? Cuéntalas con corbata y sin ella." },
+    { herramienta = "rayos_x", texto = "Estas dos rampas ya están puestas. ¿Quién de los de `main` no cabe por ninguna?", lineas = [9, 10, 16] },
+    { herramienta = "chuleta", texto = "Si `Boton::Luz(bool)` lleva un sí o un no, hacen falta dos rampas: `Boton::Luz(true)` y `Boton::Luz(false)`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Toma una
+Mesa 1
+Pasa
+'''
+
+[completar_match]
+modo = "paleta"
+paleta = ["Visita::Nueva(true)", "false", "Visita::Nueva(false)"]
+brazos = [{ id = "boca", aceptadas = ["Visita::Nueva(false)"] }]
+
+[[completar_match.fichas]]
+texto = "false"
+malentendido = "por-la-rampa-cae-solo-el-dato"
+feedback = "El dato es ese, pero no cae suelto: viene dentro de una `Visita`, y la rampa tiene que nombrarla."
+
+[[completar_match.fichas]]
+texto = "Visita::Nueva(true)"
+malentendido = "un-match-puede-dejar-huecos"
+feedback = "Con corbata ya se entra por la rampa de arriba. Quien viene sin ella sigue sin sitio: artículo E0004."

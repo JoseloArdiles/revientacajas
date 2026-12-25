@@ -1,0 +1,112 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.24. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.24-la-corbata-del-guardarropa.toml
+---
+{
+  "reto": "R09.24",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Toma una\nMesa 1\nPasa\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "paleta boca=Visita::Nueva(true)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 11,
+          "columna": 9,
+          "texto": "warning: unreachable pattern\n  --> src/main.rs:11:9\n   |\n10 |         Visita::Nueva(true) => println!(\"Pasa\"),\n   |         ------------------- matches all the relevant values\n11 |         Visita::Nueva(true) => println!(\"Toma una\"),\n   |         ^^^^^^^^^^^^^^^^^^^ no value can reach this\n   |\n   = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 10
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `Visita::Nueva(false)` not covered",
+          "linea": 8,
+          "columna": 11,
+          "texto": "error[E0004]: non-exhaustive patterns: `Visita::Nueva(false)` not covered\n  --> src/main.rs:8:11\n   |\n 8 |     match visita {\n   |           ^^^^^^ pattern `Visita::Nueva(false)` not covered\n   |\nnote: `Visita` defined here\n  --> src/main.rs:1:6\n   |\n 1 | enum Visita {\n   |      ^^^^^^\n...\n 4 |     Nueva(bool),\n   |     ----- not covered\n   = note: the matched value is of type `Visita`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n11 ~         Visita::Nueva(true) => println!(\"Toma una\"),\n12 ~         Visita::Nueva(false) => todo!(),\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `Visita::Nueva(false)` not covered",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "`Visita` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Visita`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta boca=false",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 11,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:11:9\n   |\n 8 |     match visita {\n   |           ------ this expression has type `Visita`\n...\n11 |         false => println!(\"Toma una\"),\n   |         ^^^^^ expected `Visita`, found `bool`\n   |\nhelp: try wrapping the pattern in `Visita::Nueva`\n   |\n11 |         Visita::Nueva(false) => println!(\"Toma una\"),\n   |         ++++++++++++++     +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Visita`, found `bool`",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Visita`",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the pattern in `Visita::Nueva`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

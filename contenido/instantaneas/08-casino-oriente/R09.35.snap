@@ -1,0 +1,277 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.35. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.35-la-bascula-de-la-salida.toml
+---
+{
+  "reto": "R09.35",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Adelante\nNo lleva saca\n¡Alto!\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "paleta nada=None, pasa=None",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 5,
+          "columna": 9,
+          "texto": "warning: unreachable pattern\n --> src/main.rs:5:9\n  |\n4 |         None => println!(\"Adelante\"),\n  |         ---- matches all the relevant values\n5 |         None => println!(\"No lleva saca\"),\n  |         ^^^^ no value can reach this\n  |\n  = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `Some(_)` not covered",
+          "linea": 2,
+          "columna": 11,
+          "texto": "error[E0004]: non-exhaustive patterns: `Some(_)` not covered\n --> src/main.rs:2:11\n  |\n2 |     match saca {\n  |           ^^^^ pattern `Some(_)` not covered\n  |\nnote: `Option<u32>` defined here\n --> <biblioteca estándar de Rust>/core/src/option.rs:598:0\n ::: <biblioteca estándar de Rust>/core/src/option.rs:606:4\n  |\n  = note: not covered\n  = note: the matched value is of type `Option<u32>`\n  = note: match arms with guards don't count towards exhaustivity\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n  |\n5 ~         None => println!(\"No lleva saca\"),\n6 ~         Some(_) => todo!(),\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `Some(_)` not covered",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "`Option<u32>` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 606,
+              "archivo": "<biblioteca estándar de Rust>/core/src/option.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Option<u32>`"
+            },
+            {
+              "clase": "Nota",
+              "original": "match arms with guards don't count towards exhaustivity"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta nada=_, pasa=None",
+      "compila": true,
+      "salida": "No lleva saca\nAdelante\n¡Alto!\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "paleta nada=Some(_), pasa=None",
+      "compila": true,
+      "salida": "No lleva saca\nAdelante\n¡Alto!\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "paleta nada=None, pasa=_",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 5,
+          "columna": 9,
+          "texto": "warning: unreachable pattern\n --> src/main.rs:5:9\n  |\n4 |         _ => println!(\"Adelante\"),\n  |         - matches any value\n5 |         None => println!(\"No lleva saca\"),\n  |         ^^^^ no value can reach this\n  |\n  = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches any value",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Adelante\nAdelante\n¡Alto!\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "paleta nada=_, pasa=_",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 5,
+          "columna": 9,
+          "texto": "warning: unreachable pattern\n --> src/main.rs:5:9\n  |\n4 |         _ => println!(\"Adelante\"),\n  |         - matches any value\n5 |         _ => println!(\"No lleva saca\"),\n  |         ^ no value can reach this\n  |\n  = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches any value",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Adelante\nAdelante\n¡Alto!\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "paleta nada=Some(_), pasa=_",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 5,
+          "columna": 9,
+          "texto": "warning: unreachable pattern\n --> src/main.rs:5:9\n  |\n4 |         _ => println!(\"Adelante\"),\n  |         - matches any value\n5 |         Some(_) => println!(\"No lleva saca\"),\n  |         ^^^^^^^ no value can reach this\n  |\n  = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches any value",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Adelante\nAdelante\n¡Alto!\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "paleta nada=_, pasa=Some(_)",
+      "compila": true,
+      "salida": "Adelante\nNo lleva saca\n¡Alto!\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "paleta nada=Some(_), pasa=Some(_)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 5,
+          "columna": 9,
+          "texto": "warning: unreachable pattern\n --> src/main.rs:5:9\n  |\n4 |         Some(_) => println!(\"Adelante\"),\n  |         ------- matches all the relevant values\n5 |         Some(_) => println!(\"No lleva saca\"),\n  |         ^^^^^^^ no value can reach this\n  |\n  = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `None` not covered",
+          "linea": 2,
+          "columna": 11,
+          "texto": "error[E0004]: non-exhaustive patterns: `None` not covered\n --> src/main.rs:2:11\n  |\n2 |     match saca {\n  |           ^^^^ pattern `None` not covered\n  |\nnote: `Option<u32>` defined here\n --> <biblioteca estándar de Rust>/core/src/option.rs:598:0\n ::: <biblioteca estándar de Rust>/core/src/option.rs:602:4\n  |\n  = note: not covered\n  = note: the matched value is of type `Option<u32>`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n  |\n5 ~         Some(_) => println!(\"No lleva saca\"),\n6 ~         None => todo!(),\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `None` not covered",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "`Option<u32>` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 602,
+              "archivo": "<biblioteca estándar de Rust>/core/src/option.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Option<u32>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

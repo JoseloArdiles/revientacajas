@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.34"
+tipo = "opcion_multiple"
+titulo = "Un foco de tres colores"
+nivel = "N3"
+conceptos = ["C09.5", "C04.6"]
+estado = "borrador"
+enunciado = "El foco cambia de color según dónde se para la bola. En una rampa, `7 | 17` admite el 7 o el 17. ¿Con qué números se pone azul?"
+codigo = '''
+fn foco(bola: u32) {
+    match bola {
+        7 | 17 => println!("Dorado"),
+        1..=18 => println!("Azul"),
+        _ => println!("Blanco"),
+    }
+}
+
+fn main() {
+    for bola in [0, 1, 7, 18] {
+        foco(bola);
+    }
+}
+'''
+libro = "19.3"
+explicacion = """
+El 1 y el 18 no encajan en `7 | 17` y caen por la segunda rampa: con `..=` entran los dos extremos. El 7 también cabría ahí, pero ya ha caído
+por la primera. Con las dos cambiadas de sitio, el foco no se pondría dorado nunca.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cabe el número en la rampa del azul? ¿Y llega hasta ella, o cae antes por otra?" },
+    { herramienta = "rayos_x", texto = "Prueba cada número en estas dos rampas, por orden. Mira dónde empieza y dónde acaba el rango.", lineas = [3, 4] },
+    { herramienta = "chuleta", texto = "`match n { 2 | 4 => 'a', 1..=4 => 'b', _ => 'c' }`: el 3 entrega `b`; el 4, `a`; y el 5, `c`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Blanco
+Azul
+Dorado
+Azul
+'''
+
+[opcion_multiple]
+varias = true
+orden_fijo = true
+
+[[opcion_multiple.opciones]]
+texto = "Con el 0"
+malentendido = "el-rango-empieza-en-cero"
+feedback = "El rango empieza donde dice, en el 1. El 0 cae en `_`: blanco."
+
+[[opcion_multiple.opciones]]
+texto = "Con el 1"
+correcta = true
+al_acertar = "Es el primero del rango."
+
+[[opcion_multiple.opciones]]
+texto = "Con el 7"
+malentendido = "el-orden-de-los-brazos-da-igual"
+feedback = "Cabe en el rango, sí. Pero antes está `7 | 17`, y ahí se queda: dorado."
+
+[[opcion_multiple.opciones]]
+texto = "Con el 18"
+correcta = true
+al_acertar = "Con `..=`, el último también entra."
+
+[porque]
+razones = [
+    { texto = "Caben en `1..=18`, y con eso basta", malentendido = "el-orden-de-los-brazos-da-igual" },
+    { texto = "`1..=18` es la primera rampa en la que encajan", correcta = true },
+    { texto = "Encajan en dos rampas, y se hacen las dos", malentendido = "los-brazos-caen-al-siguiente" },
+]

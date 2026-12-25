@@ -562,3 +562,129 @@ metafora = "la ventanilla de altas"
 definicion = "Una función de un tipo que no lleva `self`, casi siempre para crear uno. Se llama con `::`: `Caja::nueva(3)`."
 libro = "5.3"
 distrito = "07-la-jefatura"
+
+[[termino]]
+id = "enum"
+termino = "enumeración"
+original = "enum"
+metafora = "un selector rotativo"
+definicion = "Un tipo con unas posiciones fijas. Cada valor está en una, y solo en una: `enum Luz { Apagada, Fuerte }`."
+libro = "6.1"
+distrito = "08-casino-oriente"
+
+[[termino]]
+id = "variante"
+termino = "variante"
+original = "variant"
+metafora = "una posición del selector"
+definicion = "Cada una de las posiciones de un `enum`. Se escribe con su tipo delante, `Luz::Fuerte`, y puede llevar datos."
+libro = "6.1"
+distrito = "08-casino-oriente"
+
+[[termino]]
+id = "match"
+termino = "`match`"
+original = "match"
+metafora = "las rampas clasificadoras"
+definicion = "Elige qué hacer según cómo es un valor. Prueba sus patrones en orden y sigue solo el primero que encaja."
+libro = "6.2"
+distrito = "08-casino-oriente"
+
+[[termino]]
+id = "brazo"
+termino = "brazo"
+original = "arm"
+metafora = "una rampa"
+definicion = "Cada caso de un `match`: un patrón, `=>` y lo que se hace si el valor encaja."
+libro = "6.2"
+distrito = "08-casino-oriente"
+
+[[termino]]
+id = "patron"
+termino = "patrón"
+original = "pattern"
+metafora = "la boca de la rampa"
+definicion = "La forma con la que se compara un valor: `7`, `Luz::Fuerte`, `Some(n)`. Puede ponerle nombre a lo que lleva."
+libro = "6.2"
+distrito = "08-casino-oriente"
+
+[[termino]]
+id = "exhaustivo"
+termino = "exhaustivo"
+original = "exhaustive"
+metafora = "una rampa para cada posición"
+definicion = "Que no se deja ningún caso. Un `match` tiene que serlo: si falta una variante, no compila."
+libro = "6.2"
+distrito = "08-casino-oriente"
+
+[[termino]]
+id = "comodin"
+termino = "comodín"
+original = "wildcard"
+metafora = "el cajón de restos"
+definicion = "El patrón `_`: encaja con cualquier valor y no le pone nombre. Va el último, porque lo recoge todo."
+libro = "6.2"
+distrito = "08-casino-oriente"
+
+[[termino]]
+id = "option"
+termino = "`Option`"
+original = "Option"
+metafora = "un apartado de correos"
+definicion = "Un `enum` para lo que puede faltar: `Some(valor)` si lo hay y `None` si no. Antes de usar el valor, hay que mirar."
+libro = "6.1"
+distrito = "08-casino-oriente"
+
+[[termino]]
+id = "some"
+termino = "`Some`"
+original = "Some"
+metafora = "el apartado con carta"
+definicion = "La variante que lleva el valor dentro: `Some(302)`. Un 302 a secas es otra cosa."
+libro = "6.1"
+distrito = "08-casino-oriente"
+
+[[termino]]
+id = "none"
+termino = "`None`"
+original = "None"
+metafora = "la tarjeta «vacío»"
+definicion = "La variante que dice que no hay ningún valor. No es un 0 ni un texto sin letras."
+libro = "6.1"
+distrito = "08-casino-oriente"
+
+[[termino]]
+id = "unwrap"
+termino = "`unwrap()`"
+original = "unwrap"
+metafora = "abrir el apartado a lo bruto"
+definicion = "Saca el valor sin mirar si lo hay. Con `None`, el programa entra en pánico."
+libro = "6.1"
+distrito = "08-casino-oriente"
+
+[[termino]]
+id = "if-let"
+termino = "`if let`"
+original = "if let"
+metafora = "mirar antes de abrir"
+definicion = "Mira si un valor encaja con un solo patrón. Si encaja, hace lo de dentro; si no, sigue o va al `else`."
+libro = "6.3"
+distrito = "08-casino-oriente"
+
+[[termino]]
+id = "let-else"
+termino = "`let ... else`"
+original = "let else"
+metafora = "o hay carta o te vas"
+definicion = "Saca el dato de un patrón y lo deja en una variable. Si no encaja, el bloque de `else` tiene que salir de ahí."
+libro = "6.3"
+distrito = "08-casino-oriente"
+
+[[termino]]
+id = "guarda"
+termino = "guarda"
+original = "match guard"
+metafora = "el portero de la rampa"
+definicion = "Un `if` detrás de un patrón. Si no se cumple, el valor prueba el brazo siguiente."
+libro = "19.3"
+distrito = "08-casino-oriente"

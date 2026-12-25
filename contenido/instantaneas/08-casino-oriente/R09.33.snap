@@ -1,0 +1,266 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.33. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.33-la-ronda-de-las-cinco.toml
+---
+{
+  "reto": "R09.33",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Hay gente\nPasa la ronda\nA oscuras\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa 2..8 => println!(\"A oscuras\"),",
+      "compila": true,
+      "salida": "Hay gente\nPasa la ronda\nHay gente\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 4←5,5←4",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 5,
+          "columna": 9,
+          "texto": "warning: unreachable pattern\n --> src/main.rs:5:9\n  |\n5 |         2..=8 => println!(\"A oscuras\"),\n  |         ^^^^^ no value can reach this\n  |\nnote: multiple earlier patterns match some of the same values\n --> src/main.rs:5:9\n  |\n3 |         5 => println!(\"Pasa la ronda\"),\n  |         - matches some of the same values\n4 |         _ => println!(\"Hay gente\"),\n  |         - matches some of the same values\n5 |         2..=8 => println!(\"A oscuras\"),\n  |         ^^^^^ collectively making this unreachable\n  = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "multiple earlier patterns match some of the same values"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "collectively making this unreachable",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches some of the same values",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches some of the same values",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Hay gente\nPasa la ronda\nHay gente\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 4,
+          "columna": 9,
+          "texto": "warning: unreachable pattern\n --> src/main.rs:4:9\n  |\n3 |         2..=8 => println!(\"A oscuras\"),\n  |         ----- matches all the relevant values\n4 |         5 => println!(\"Pasa la ronda\"),\n  |         ^ no value can reach this\n  |\n  = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Hay gente\nA oscuras\nA oscuras\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←5,5←3",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 5,
+          "columna": 9,
+          "texto": "warning: unreachable pattern\n --> src/main.rs:5:9\n  |\n5 |         5 => println!(\"Pasa la ronda\"),\n  |         ^ no value can reach this\n  |\nnote: multiple earlier patterns match some of the same values\n --> src/main.rs:5:9\n  |\n3 |         2..=8 => println!(\"A oscuras\"),\n  |         ----- matches some of the same values\n4 |         _ => println!(\"Hay gente\"),\n  |         - matches some of the same values\n5 |         5 => println!(\"Pasa la ronda\"),\n  |         ^ collectively making this unreachable\n  = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "multiple earlier patterns match some of the same values"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "collectively making this unreachable",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches some of the same values",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches some of the same values",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "Hay gente\nA oscuras\nA oscuras\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←5,4←3,5←4",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 4,
+          "columna": 9,
+          "texto": "warning: unreachable pattern\n --> src/main.rs:4:9\n  |\n3 |         _ => println!(\"Hay gente\"),\n  |         - matches any value\n4 |         5 => println!(\"Pasa la ronda\"),\n  |         ^ no value can reach this\n  |\n  = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches any value",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 5,
+          "columna": 9,
+          "texto": "warning: unreachable pattern\n --> src/main.rs:5:9\n  |\n3 |         _ => println!(\"Hay gente\"),\n  |         - matches any value\n4 |         5 => println!(\"Pasa la ronda\"),\n5 |         2..=8 => println!(\"A oscuras\"),\n  |         ^^^^^ no value can reach this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches any value",
+              "linea": 3
+            }
+          ]
+        }
+      ],
+      "salida": "Hay gente\nHay gente\nHay gente\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 3←5,5←3",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 4,
+          "columna": 9,
+          "texto": "warning: unreachable pattern\n --> src/main.rs:4:9\n  |\n3 |         _ => println!(\"Hay gente\"),\n  |         - matches any value\n4 |         2..=8 => println!(\"A oscuras\"),\n  |         ^^^^^ no value can reach this\n  |\n  = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches any value",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 5,
+          "columna": 9,
+          "texto": "warning: unreachable pattern\n --> src/main.rs:5:9\n  |\n3 |         _ => println!(\"Hay gente\"),\n  |         - matches any value\n4 |         2..=8 => println!(\"A oscuras\"),\n5 |         5 => println!(\"Pasa la ronda\"),\n  |         ^ no value can reach this",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches any value",
+              "linea": 3
+            }
+          ]
+        }
+      ],
+      "salida": "Hay gente\nHay gente\nHay gente\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.18. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.18-un-paquete-en-el-buzon.toml
+---
+{
+  "reto": "R09.18",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0533",
+          "mensaje": "expected value, found struct variant `Buzon::Paquete`",
+          "linea": 15,
+          "columna": 11,
+          "texto": "error[E0533]: expected value, found struct variant `Buzon::Paquete`\n  --> src/main.rs:15:11\n   |\n15 |     abrir(Buzon::Paquete);\n   |           ^^^^^^^^^^^^^^ not a value\n   |\nhelp: you might have meant to create a new value of the struct\n   |\n15 -     abrir(Buzon::Paquete);\n15 +     abrir(Buzon::Paquete { kilos: /* value */ };\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not a value",
+              "linea": 15
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to create a new value of the struct"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta hoy=Buzon::Paquete(2)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0533",
+          "mensaje": "expected value, found struct variant `Buzon::Paquete`",
+          "linea": 15,
+          "columna": 11,
+          "texto": "error[E0533]: expected value, found struct variant `Buzon::Paquete`\n  --> src/main.rs:15:11\n   |\n15 |     abrir(Buzon::Paquete(2));\n   |           ^^^^^^^^^^^^^^ not a value\n   |\nhelp: you might have meant to create a new value of the struct\n   |\n15 -     abrir(Buzon::Paquete(2));\n15 +     abrir(Buzon::Paquete { kilos: /* value */ });\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not a value",
+              "linea": 15
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might have meant to create a new value of the struct"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta hoy=Buzon::Paquete { kilos: 2 }",
+      "compila": true,
+      "salida": "Nada\n2 kg\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta hoy=Buzon::Paquete { kilos }",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `kilos` in this scope",
+          "linea": 15,
+          "columna": 28,
+          "texto": "error[E0425]: cannot find value `kilos` in this scope\n  --> src/main.rs:15:28\n   |\n15 |     abrir(Buzon::Paquete { kilos });\n   |                            ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 15
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+#:schema ../../../esquema/reto.schema.json
+# Último paso de J09m: dice lo que tiene que salir. Es la pregunta de qué rampa gana: con portero, el `_` de arriba no se lo traga todo, y
+# `rustc` no avisa de nada. Se escribe porque lo que se ofrece para elegir no enseña qué pasa con cada cambio.
+id = "R09.49"
+tipo = "arreglar"
+titulo = "La policía que no llega"
+nivel = "N2"
+conceptos = ["C09.5", "C09.9", "C09.3"]
+estado = "borrador"
+enunciado = "En la copia del Palanca, la cuenta vuelve a cero con cada ruido y la policía no llega nunca. Hay una rampa que gana cuando no le toca. ¿Qué hay que escribir en lugar del `_`?"
+codigo = '''
+// Debug deja verla con {:?}. PartialEq, compararla con ==.
+#[derive(Debug, PartialEq)]
+enum Alarma {
+    Apagada,
+    Sonando { segundos: u32 },
+    Policia,
+}
+
+impl Alarma {
+    fn avanzar(self, ruido: bool) -> Self {
+        match self {
+            @@boca:_@@ if ruido => {
+                // Empieza la cuenta.
+                Self::Sonando { segundos: 0 }
+            }
+            Self::Apagada => Self::Apagada,
+            Self::Sonando { segundos } if segundos >= 2 => {
+                Self::Policia
+            }
+            Self::Sonando { segundos } => Self::Sonando {
+                segundos: segundos + 1,
+            },
+            Self::Policia => Self::Policia,
+        }
+    }
+}
+
+fn main() {
+    let mut alarma = Alarma::Apagada;
+    for ruido in [false, true, false, true] {
+        alarma = alarma.avanzar(ruido);
+    }
+    println!("{alarma:?}");
+    println!("{:?}", alarma.avanzar(false));
+}
+'''
+libro = "6.2"
+explicacion = """
+Gana la primera rampa que admite la ficha. En la cuarta vuelta la alarma ya suena y hay ruido: `_` admite cualquier posición, el portero dice
+que sí, y la cuenta vuelve a cero. Debajo hay una rampa mejor, pero no llega a probarse. Con `Self::Apagada`, esa boca solo es para la
+alarma apagada.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En la cuarta vuelta la alarma ya suena, y hay ruido. ¿Cuál es la primera rampa que la admite?" },
+    { herramienta = "rayos_x", texto = "Esta rampa pone siempre la cuenta a cero. ¿En qué posición tiene que estar la alarma para empezar a contar?", lineas = [12, 14] },
+    { herramienta = "chuleta", texto = "Con un semáforo, `_ if pulsado => Verde` vale para los tres colores. `Color::Rojo if pulsado => Verde`, solo para el rojo." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Sonando { segundos: 0 }
+Sonando { segundos: 1 }
+'''
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+Sonando { segundos: 2 }
+Policia
+'''
+
+[[arreglar.arreglos]]
+zonas = { boca = "Self::Apagada" }
+recomendado = true
+
+[[arreglar.arreglos]]
+zonas = { boca = "Alarma::Apagada" }
+nota = "También vale: dentro de este `impl`, `Self` y `Alarma` son lo mismo."
+
+[[arreglar.incorrectos]]
+zonas = { boca = "Apagada" }
+malentendido = "la-variante-va-sin-su-tipo"
+feedback = "Es esa posición, pero le falta `Self::` delante. Sin él es un nombre nuevo, y un nombre suelto encaja con todo, igual que `_`."
+
+[[arreglar.incorrectos]]
+zonas = { boca = "Self::Sonando { .. }" }
+malentendido = "la-boca-dice-lo-que-sale"
+feedback = "Eso es lo que entrega la rampa. En la boca va lo que llega: con esta, una alarma apagada no empezaría a sonar nunca."
+
+[[arreglar.incorrectos]]
+zonas = { boca = "Self::Sonando { segundos }" }
+malentendido = "la-boca-dice-lo-que-sale"
+feedback = "Eso es lo que entrega la rampa. En la boca va lo que llega, y para empezar a contar tiene que llegar una alarma apagada."

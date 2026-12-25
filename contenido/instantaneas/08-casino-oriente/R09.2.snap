@@ -1,0 +1,41 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.2. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.2-ordenes-a-la-banda.toml
+---
+{
+  "reto": "R09.2",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "dead_code",
+          "mensaje": "variant `Huir` is never constructed",
+          "linea": 4,
+          "columna": 5,
+          "texto": "warning: variant `Huir` is never constructed\n --> src/main.rs:4:5\n  |\n1 | enum Orden {\n  |      ----- variant in this enum\n...\n4 |     Huir,\n  |     ^^^^\n  |\n  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "variant in this enum",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ],
+      "salida": "No tengo la s\nMarco 1234\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

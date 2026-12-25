@@ -1,0 +1,56 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.25"
+tipo = "arreglar"
+titulo = "La propina del pianista"
+nivel = "N2"
+conceptos = ["C09.6", "C09.3"]
+estado = "borrador"
+enunciado = "El pianista cobra 50 por noche y, si hay propina, se le suma. Tiene que salir `58` y, debajo, `50`, pero no compila. ¿Qué cambio lo arregla?"
+codigo = '''
+fn cobrar(propina: Option<u32>) -> u32 {
+    let extra: u32 = @@extra:propina@@;
+    50 + extra
+}
+
+fn main() {
+    println!("{}", cobrar(Some(8)));
+    println!("{}", cobrar(None));
+}
+'''
+libro = "6.2"
+explicacion = """
+`propina` es un `Option<u32>`, y `extra` pide un `u32`: artículo E0308. Hay que mirar el apartado y decidir qué se hace en los dos casos. Si hay
+propina, el [[match]] saca el número y lo llama `n`. Si no la hay, entrega un 0, y ese 0 lo eliges tú: `None` no lo lleva dentro. `unwrap()`
+no mira antes, y sin propina entra en pánico.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuánto vale `extra` una noche con propina? ¿Y una noche sin ella?" },
+    { herramienta = "rayos_x", texto = "Prueba cada cambio con estas dos noches. No basta con que salga bien la primera.", lineas = [7, 8] },
+    { herramienta = "chuleta", texto = "Si `premio` es un `Option<char>`, `match premio { Some(c) => c, None => '-' }` siempre entrega un `char`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 2 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+58
+50
+'''
+
+[[arreglar.propuestas]]
+zonas = { extra = "propina.unwrap()" }
+malentendido = "unwrap-siempre-abre"
+feedback = "Compila, y la primera noche sale bien. La segunda abre a lo bruto un apartado vacío, y el programa entra en pánico."
+
+[[arreglar.propuestas]]
+zonas = { extra = "match propina { Some(n) => n, None => 0 }" }
+correcta = true
+feedback = "Mira el apartado y, si hay algo, saca el número. Si no, entrega un 0."
+
+[[arreglar.propuestas]]
+zonas = { extra = "if propina == None { 0 } else { propina }" }
+malentendido = "un-option-es-su-valor"
+feedback = "Mirar antes está bien. Pero mirar no saca el número: en el `else`, `propina` sigue siendo un apartado. Artículo E0308."

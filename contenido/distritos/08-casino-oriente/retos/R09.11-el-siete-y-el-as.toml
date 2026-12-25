@@ -1,0 +1,67 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.11"
+tipo = "compila"
+titulo = "El siete y el as"
+nivel = "N1"
+conceptos = ["C09.2"]
+estado = "borrador"
+enunciado = "El crupier reparte dos cartas. ¿Compila este programa? Si no compila, ¿por qué?"
+codigo = '''
+#[derive(Debug)]
+enum Carta {
+    Numero(u32),
+    As,
+}
+
+fn main() {
+    let primera = Carta::Numero(7);
+    let segunda = Carta::As(1);
+    println!("{primera:?} {segunda:?}");
+}
+'''
+libro = "6.1"
+explicacion = """
+Cada [[variante]] decide si lleva algo. `Numero(u32)` tiene un compartimento, y al crear una carta de número hay que llenarlo:
+`Carta::Numero(7)`. `As` no tiene ninguno, así que se escribe a secas: `Carta::As`. No hay dónde meter el 1. Y las dos son del mismo
+tipo, `Carta`, aunque una lleve un número y la otra no.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Tienen todas las posiciones de este selector un compartimento para guardar algo?" },
+    { herramienta = "rayos_x", texto = "Compara las dos posiciones de la lista con las dos cartas de `main`.", lineas = [3, 4, 8, 9] },
+    { herramienta = "chuleta", texto = "Con `enum Aviso { Silencio, Timbre(u32) }`, se escribe `Aviso::Silencio` y `Aviso::Timbre(3)`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0618", linea = 9 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Las dos cartas son de tipos distintos y no se pueden imprimir juntas"
+malentendido = "cada-variante-es-un-tipo"
+feedback = "Las dos son del mismo tipo, `Carta`. Que una lleve un número dentro y la otra no lo decide cada variante."
+
+[[compila.motivos]]
+texto = "`As` no tiene compartimento para guardar un número"
+correcto = true
+
+[[compila.motivos]]
+texto = "A `As` le falta `(u32)`: todas las variantes llevan lo mismo"
+malentendido = "todas-las-variantes-llevan-lo-mismo"
+feedback = "Con `As(u32)` compilaría, pero no es obligatorio: cada variante decide lo que lleva. Lo que sobra aquí es el 1."
+
+[[compila.salidas]]
+salida = '''
+Numero(7) As(1)
+'''
+malentendido = "todas-las-variantes-llevan-lo-mismo"
+feedback = "Para eso, la línea 4 tendría que decir `As(u32)`. Tal como está, `As` no tiene dónde guardar el 1."
+
+[[compila.salidas]]
+salida = '''
+Numero(7) As
+'''
+malentendido = "el-dato-de-mas-se-ignora"
+feedback = "Un dato de más no se tira sin avisar: Rust prefiere que el programa no compile."

@@ -1,0 +1,75 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.20"
+tipo = "compila"
+titulo = "Catorce, a la barra"
+nivel = "N1"
+conceptos = ["C09.6"]
+estado = "borrador"
+enunciado = "En la barra se espera con un número. Al abrir, todavía no han llamado a nadie. ¿Compila este programa? Si no compila, ¿por qué?"
+codigo = '''
+fn main() {
+    let mut turno: Option<u32> = None;
+    println!("{turno:?}");
+    turno = Some(14);
+    println!("{turno:?}");
+}
+'''
+libro = "6.1"
+explicacion = """
+`Option<u32>` es un solo tipo con dos posiciones: `None`, que está vacía, y `Some`, que lleva un número. Por eso `turno` puede pasar de una a
+otra, si se crea con `mut`. El `None` del principio no es un 0 ni un olvido: dice que todavía no hay ningún número. Y `{:?}` escribe el
+[[option|`Option`]] entero, no solo el 14.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué dos cosas puede ser un apartado de correos? ¿Puede cambiar de una a otra?" },
+    { herramienta = "rayos_x", texto = "Lee el tipo de `turno`, y después, lo que se guarda en él en estas dos líneas.", lineas = [2, 4] },
+    { herramienta = "chuleta", texto = "Tras `let mut nota: Option<char> = Some('A');` se puede escribir `nota = None;`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+None
+Some(14)
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`None` y `Some(14)` son de tipos distintos"
+malentendido = "cada-variante-es-un-tipo"
+feedback = "Son dos posiciones del mismo tipo, `Option<u32>`. La aguja puede pasar de una a otra."
+
+[[compila.motivos]]
+texto = "Al principio, `turno` tiene que valer 0, no `None`"
+malentendido = "none-es-cero"
+feedback = "Un 0 diría que han llamado al 0. `None` dice que no han llamado a nadie, y vale para empezar."
+
+[[compila.motivos]]
+texto = "En la línea 4 sobra `Some`: basta con el 14"
+malentendido = "un-option-es-su-valor"
+feedback = "Es al revés: sin `Some` no compilaría. `turno` es un apartado, y el número va dentro."
+
+[[compila.salidas]]
+salida = '''
+None
+14
+'''
+malentendido = "un-option-es-su-valor"
+feedback = "El 14 sigue dentro del apartado, y `{:?}` lo enseña tal cual está: con su `Some`."
+
+[[compila.salidas]]
+salida = '''
+None
+Some(14)
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+0
+Some(14)
+'''
+malentendido = "none-es-cero"
+feedback = "Un apartado vacío no lleva un 0: no lleva nada. Se escribe `None`, y así sale."

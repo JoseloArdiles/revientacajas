@@ -1,0 +1,58 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.7"
+tipo = "predecir_salida"
+titulo = "El precio del estetoscopio"
+nivel = "N2"
+conceptos = ["C09.8", "C09.6"]
+estado = "borrador"
+enunciado = "En la ventanilla de cambio también tasan herramientas, y hay quien pregunta sin decir cuál. ¿Qué imprime este programa?"
+codigo = '''
+fn precio(herramienta: Option<&str>) -> u32 {
+    let Some(nombre) = herramienta else {
+        return 0;
+    };
+    if nombre == "estetoscopio" { 40 } else { 30 }
+}
+
+fn main() {
+    println!("{}", precio(Some("estetoscopio")));
+    println!("{}", precio(None));
+}
+'''
+libro = "6.3"
+explicacion = """
+Con [[let-else|`let ... else`]], si hay algo dentro, queda en `nombre` para el resto de la función: `precio` llega al `if` y entrega 40.
+Si el apartado está vacío, se hace el bloque de `else`, que está obligado a salir: `return 0`. Ese `return` acaba `precio`, y no el
+programa: `main` recibe el 0 y lo escribe.
+"""
+guion = "G09-o-te-vas"
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada llamada, ¿encaja lo que llega con `Some(nombre)`? ¿Qué pasa si no?" },
+    { herramienta = "rayos_x", texto = "Sigue la función dos veces, una por llamada. En una de las dos no se llega al final.", lineas = [2, 3, 5], paso_guion = 2 },
+    { herramienta = "chuleta", texto = "Si una función empieza con `let Some(n) = sala else { return 'x'; };` y recibe un `None`, entrega `'x'` y lo de debajo no se hace." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+40
+0
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+40
+30
+'''
+malentendido = "return-no-corta"
+feedback = "El 40 está bien. Pero con `None` se hace el `return 0`, y la función acaba ahí: al `if` de abajo no se llega."
+
+[[predecir_salida.conocidas]]
+salida = '''
+40
+'''
+malentendido = "el-else-acaba-el-programa"
+feedback = "El `else` sale de `precio`, no del programa. `main` recibe lo que entrega el `return` y también lo escribe."

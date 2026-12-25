@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.9"
+tipo = "opcion_multiple"
+titulo = "La lámpara de araña"
+nivel = "N1"
+conceptos = ["C09.1"]
+estado = "borrador"
+enunciado = "La lámpara del vestíbulo del casino tiene su selector. ¿Qué puede valer una variable de tipo `Lampara`?"
+codigo = '''
+#[derive(Debug)]
+enum Lampara {
+    Apagada,
+    Suave,
+    Fuerte,
+}
+
+fn main() {
+    let mut luz = Lampara::Apagada;
+    println!("{luz:?}");
+    luz = Lampara::Suave;
+    println!("{luz:?}");
+    luz = Lampara::Fuerte;
+    println!("{luz:?}");
+}
+'''
+libro = "6.1"
+explicacion = """
+Un [[enum]] es la lista de las posiciones que existen, y la aguja apunta a **una** cada vez. Aquí la lámpara pasa por las tres, de una
+en una, y puede cambiar porque `luz` lleva `mut`. No se parece a un `struct`, que guarda todos sus campos a la vez. Y una
+[[variante]] tampoco es un texto: `Lampara::Rota` no compila, porque nadie la ha puesto en la lista.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "El mando de un ventilador tiene varias posiciones. ¿En cuántas puede estar la aguja en un momento dado?" },
+    { herramienta = "rayos_x", texto = "Aquí está la lista entera de posiciones. ¿Hay algo que deje añadir otras después?", lineas = [2, 3, 4, 5, 6] },
+    { herramienta = "chuleta", texto = "Con `enum Lado { Izquierda, Derecha }`, una variable de tipo `Lado` vale `Lado::Izquierda` o `Lado::Derecha`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Apagada
+Suave
+Fuerte
+'''
+
+[opcion_multiple]
+varias = false
+orden_fijo = true
+
+[[opcion_multiple.opciones]]
+texto = "Las tres posiciones a la vez, cada una en su renglón"
+malentendido = "un-enum-lleva-todas-a-la-vez"
+feedback = "Así funciona un `struct`, que guarda todos sus campos. La aguja de un `enum` apunta a una sola posición."
+
+[[opcion_multiple.opciones]]
+texto = "Una de esas tres posiciones, y nada más"
+correcta = true
+al_acertar = "Eso es: una cada vez, y siempre de la lista."
+
+[[opcion_multiple.opciones]]
+texto = "Cualquier texto: `\"Suave\"`, `\"Rota\"` o el que haga falta"
+malentendido = "la-variante-es-un-texto"
+feedback = "Se escribe `Lampara::Suave`, sin comillas: no es un texto, es una posición de la lista. Y `Rota` no está en ella."
+
+[porque]
+razones = [
+    { texto = "El `enum` es una lista cerrada, y se está en un solo sitio", correcta = true },
+    { texto = "`Lampara::Suave` es otra manera de escribir el texto `\"Suave\"`", malentendido = "la-variante-es-un-texto" },
+    { texto = "Un `enum` se rellena entero, igual que un formulario", malentendido = "un-enum-lleva-todas-a-la-vez" },
+]

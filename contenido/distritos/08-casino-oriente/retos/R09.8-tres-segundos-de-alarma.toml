@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.8"
+tipo = "predecir_salida"
+titulo = "Tres segundos de alarma"
+nivel = "N3"
+conceptos = ["C09.9", "C09.5"]
+estado = "borrador"
+enunciado = "Suena el timbre de la alarma del casino. ¿Qué imprime este programa?"
+codigo = '''
+enum Alarma {
+    Apagada,
+    Sonando { segundos: u32 },
+    Policia,
+}
+
+fn main() {
+    let a = Alarma::Sonando { segundos: 3 };
+    let texto = match a {
+        Alarma::Apagada => "silencio",
+        Alarma::Sonando { segundos } if segundos > 10 => {
+            "¡demasiado tarde!"
+        }
+        Alarma::Sonando { .. } => "¡corre!",
+        Alarma::Policia => "esposas",
+    };
+    println!("{texto}");
+}
+'''
+libro = "19.3"
+explicacion = """
+El `if` de la segunda rampa es una [[guarda]]: un portero. La alarma encaja en `Sonando { segundos }`, pero 3 no es mayor que 10 y el
+portero no la deja pasar. Entonces prueba la siguiente, `Sonando { .. }`, que admite cualquier alarma que suene: los `..` significan
+«lleve lo que lleve». El aviso del Escribano es por otra cosa: en este programa nadie crea una alarma `Apagada` ni `Policia`.
+"""
+guion = "G09-la-rampa-con-portero"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una rampa con `if` pide dos cosas: que la ficha encaje y que se cumpla la condición. ¿Y si solo se cumple una?" },
+    { herramienta = "rayos_x", texto = "Hay dos rampas para una alarma que suena. Compara lo que pide cada una con lo que lleva `a`.", lineas = [8, 11, 14], paso_guion = 4 },
+    { herramienta = "chuleta", texto = "Con `match 4 { n if n > 9 => \"mucho\", 4 => \"cuatro\", _ => \"otro\" }` sale `cuatro`: la primera encaja, pero su condición no se cumple." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+¡corre!
+'''
+avisos = ["dead_code"]
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+¡demasiado tarde!
+'''
+malentendido = "el-portero-no-cuenta"
+feedback = "La alarma encaja ahí, es verdad. Falta el portero: `segundos > 10`, con 3 segundos, da `false`."
+
+[[predecir_salida.conocidas]]
+salida = '''
+esposas
+'''
+malentendido = "sin-portero-se-acaban-las-rampas"
+feedback = "Has visto que el portero no la deja pasar. Después no se va a la última: prueba la rampa que sigue, y esa encaja."

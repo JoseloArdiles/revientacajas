@@ -1,0 +1,81 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.17. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.17-una-lata-de-caramelos.toml
+---
+{
+  "reto": "R09.17",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "6\n0\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "paleta llena=Lata::Llena",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0532",
+          "mensaje": "expected unit struct, unit variant or constant, found tuple variant `Lata::Llena`",
+          "linea": 9,
+          "columna": 9,
+          "texto": "error[E0532]: expected unit struct, unit variant or constant, found tuple variant `Lata::Llena`\n --> src/main.rs:9:9\n  |\n3 |     Llena(u32),\n  |     ---------- `Lata::Llena` defined here\n...\n9 |         Lata::Llena => n,\n  |         ^^^^^^^^^^^ help: use the tuple variant pattern syntax instead: `Lata::Llena(_)`",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "`Lata::Llena` defined here",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use the tuple variant pattern syntax instead"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `n` in this scope",
+          "linea": 9,
+          "columna": 24,
+          "texto": "error[E0425]: cannot find value `n` in this scope\n --> src/main.rs:9:24\n  |\n9 |         Lata::Llena => n,\n  |                        ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta llena=Lata::Llena(u32)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `n` in this scope",
+          "linea": 9,
+          "columna": 29,
+          "texto": "error[E0425]: cannot find value `n` in this scope\n --> src/main.rs:9:29\n  |\n9 |         Lata::Llena(u32) => n,\n  |                             ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

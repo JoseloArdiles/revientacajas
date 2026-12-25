@@ -1,0 +1,58 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.29"
+tipo = "predecir_salida"
+titulo = "La trompeta con sordina"
+nivel = "N2"
+conceptos = ["C09.10", "C09.3"]
+estado = "borrador"
+enunciado = "La trompeta de la orquesta avisa a la banda con toques cortos y largos. ¿Qué imprime este programa?"
+codigo = '''
+enum Toque {
+    Corto,
+    Largo,
+}
+impl Toque {
+    fn segundos(&self) -> u32 {
+        match self {
+            Self::Corto => 1,
+            Self::Largo => 4,
+        }
+    }
+    fn repetido(&self) -> u32 {
+        self.segundos() * 2
+    }
+}
+
+fn main() {
+    println!("{}", Toque::Largo.repetido());
+    println!("{}", Toque::Corto.segundos());
+}
+'''
+libro = "6.1"
+explicacion = """
+`self` es lo que va delante del punto, y el método contesta según su posición. Un toque largo dura 4 segundos, también cuando quien lo pregunta
+es `repetido`: el doble, 8. Uno corto entra por la otra rampa del mismo [[match]]: 1.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué toque va delante del punto en cada llamada de `main`?" },
+    { herramienta = "rayos_x", texto = "`repetido` llama a otro método con el mismo toque. ¿Por qué rampa cae?", lineas = [8, 9, 13, 18] },
+    { herramienta = "chuleta", texto = "Si `Luz::Roja.codigo()` entrega 7, en otro método suyo `self.codigo() + 1` entrega 8 para una luz roja." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+8
+1
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+2
+1
+'''
+malentendido = "el-metodo-no-mira-la-aguja"
+feedback = "Ese 2 sale de la rampa de `Corto`. Pero a `repetido` lo llama un toque largo, y `self` sigue siendo él dentro de `segundos`."

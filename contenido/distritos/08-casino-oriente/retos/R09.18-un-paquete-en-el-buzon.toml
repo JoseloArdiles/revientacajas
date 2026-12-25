@@ -1,0 +1,62 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.18"
+tipo = "arreglar"
+titulo = "Un paquete en el buzón"
+nivel = "N1"
+conceptos = ["C09.2"]
+estado = "borrador"
+enunciado = "Ayer, el buzón del casino estaba vacío. Hoy ha llegado un paquete de 2 kilos, pero así no compila. ¿Qué hay que entregar en la línea 15?"
+codigo = '''
+enum Buzon {
+    Vacio,
+    Paquete { kilos: u32 },
+}
+
+fn abrir(buzon: Buzon) {
+    match buzon {
+        Buzon::Vacio => println!("Nada"),
+        Buzon::Paquete { kilos } => println!("{kilos} kg"),
+    }
+}
+
+fn main() {
+    abrir(Buzon::Vacio);
+    abrir(@@hoy:Buzon::Paquete@@);
+}
+'''
+libro = "6.1"
+explicacion = """
+`Paquete` tiene un compartimento con rótulo, `kilos`, y hay que llenarlo al crear el valor: entre llaves, como una ficha de la Jefatura.
+Si no, es el artículo E0533. `Vacio` no tiene ninguno y va a secas. De un [[enum]] se rellenan solo los campos de la [[variante]] que se elige.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Todas las posiciones de este selector llevan lo mismo dentro? ¿Qué lleva la de hoy?" },
+    { herramienta = "rayos_x", texto = "Las dos llamadas se parecen mucho. Sus posiciones, en la lista, no.", lineas = [2, 3, 14, 15] },
+    { herramienta = "chuleta", texto = "Con `enum Farol { Roto, Encendido { horas: u32 } }`, uno que lleva 5 horas es `Farol::Encendido { horas: 5 }`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0533", linea = 15 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Nada
+2 kg
+'''
+
+[[arreglar.propuestas]]
+zonas = { hoy = "Buzon::Paquete(2)" }
+malentendido = "los-campos-van-por-orden"
+feedback = "Los paréntesis son para un compartimento sin rótulo. Este lo tiene, y se llena entre llaves, con su nombre."
+
+[[arreglar.propuestas]]
+zonas = { hoy = "Buzon::Paquete { kilos: 2 }" }
+correcta = true
+feedback = "Con su nombre y con su dato, el compartimento queda lleno."
+
+[[arreglar.propuestas]]
+zonas = { hoy = "Buzon::Paquete { kilos }" }
+malentendido = "un-campo-sin-valor-es-cero"
+feedback = "Así se escribe en la rampa, donde `kilos` recoge lo que llega. Al crear el paquete hay que decir cuántos son."

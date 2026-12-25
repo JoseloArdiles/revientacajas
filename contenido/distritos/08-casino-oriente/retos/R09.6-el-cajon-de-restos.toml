@@ -1,0 +1,57 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R09.6"
+tipo = "predecir_salida"
+titulo = "El cajón de restos"
+nivel = "N3"
+conceptos = ["C09.5", "C09.3"]
+estado = "borrador"
+enunciado = "Una hucha y la caja de un banco pasan por las mismas rampas. ¿Qué imprime este programa?"
+codigo = '''
+enum TipoCaja {
+    Hucha,
+    Banco,
+}
+
+fn botin(t: TipoCaja) -> u32 {
+    match t {
+        _ => 10,
+        TipoCaja::Banco => 1000,
+    }
+}
+
+fn main() {
+    println!("{}", botin(TipoCaja::Hucha));
+    println!("{}", botin(TipoCaja::Banco));
+}
+'''
+libro = "6.2"
+explicacion = """
+El [[comodin|cajón de restos]] lo admite todo y está arriba: se queda con las dos cajas, y a la rampa de `Banco` no llega ninguna. El
+programa compila, pero el Escribano deja una nota al margen en la línea 9, «unreachable pattern»: ese [[brazo]] no se usa nunca. Léelas,
+que suelen señalar un despiste. Con `_` en el último lugar, el banco daría 1000.
+"""
+guion = "G09-el-cajon-de-restos"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿En qué orden se prueban las rampas? ¿Con qué encaja un `_`?" },
+    { herramienta = "rayos_x", texto = "Suelta un `Banco` por la primera de estas dos rampas. ¿Llega a la segunda?", lineas = [8, 9], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "`match 5 { n => 'a', 5 => 'b' }` entrega la `a`: un nombre suelto también encaja con todo, y está antes." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+10
+10
+'''
+avisos = ["unreachable_patterns"]
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+10
+1000
+'''
+malentendido = "el-orden-de-los-brazos-da-igual"
+feedback = "Hay una rampa con el nombre de `Banco`, sí. Pero no gana la que mejor encaja, sino la primera, y antes está `_`."

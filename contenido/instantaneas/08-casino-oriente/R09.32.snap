@@ -1,0 +1,127 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.32. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.32-tres-taquillas-y-un-recuento.toml
+---
+{
+  "reto": "R09.32",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Hay 5 bolsas\nHay 8 bolsas\nTodo mirado\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta sale=break;",
+      "compila": true,
+      "salida": "Hay 5 bolsas\nTodo mirado\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta sale=return;",
+      "compila": true,
+      "salida": "Hay 5 bolsas\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta sale=0",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "`else` clause of `let...else` does not diverge",
+          "linea": 4,
+          "columna": 42,
+          "texto": "error[E0308]: `else` clause of `let...else` does not diverge\n --> src/main.rs:4:42\n  |\n4 |           let Some(bolsas) = taquilla else {\n  |  __________________________________________^\n5 | |             0\n6 | |         };\n  | |_________^ expected `!`, found integer\n  |\n  = note: expected type `!`\n             found type `{integer}`\n  = help: try adding a diverging expression, such as `return` or `panic!(..)`\n  = help: ...or use `match` instead of `let...else`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `!`, found integer",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "expected type `!`\n   found type `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try adding a diverging expression, such as `return` or `panic!(..)`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "...or use `match` instead of `let...else`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas sale=break;",
+      "compila": true,
+      "salida": "Hay 5 bolsas\nTodo mirado\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas sale=0",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "`else` clause of `let...else` does not diverge",
+          "linea": 4,
+          "columna": 42,
+          "texto": "error[E0308]: `else` clause of `let...else` does not diverge\n --> src/main.rs:4:42\n  |\n4 |           let Some(bolsas) = taquilla else {\n  |  __________________________________________^\n5 | |             0\n6 | |         };\n  | |_________^ expected `!`, found integer\n  |\n  = note: expected type `!`\n             found type `{integer}`\n  = help: try adding a diverging expression, such as `return` or `panic!(..)`\n  = help: ...or use `match` instead of `let...else`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `!`, found integer",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "expected type `!`\n   found type `{integer}`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try adding a diverging expression, such as `return` or `panic!(..)`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "...or use `match` instead of `let...else`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas sale=continue;",
+      "compila": true,
+      "salida": "Hay 5 bolsas\nHay 8 bolsas\nTodo mirado\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas sale=return;",
+      "compila": true,
+      "salida": "Hay 5 bolsas\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

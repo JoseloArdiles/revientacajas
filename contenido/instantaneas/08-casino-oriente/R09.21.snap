@@ -1,0 +1,127 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R09.21. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/08-casino-oriente/retos/R09.21-la-orquesta-acepta-peticiones.toml
+---
+{
+  "reto": "R09.21",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Esa no\nSuena la 4\nDescanso\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "paleta boca=Peticion::Cancion(n)",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unreachable_patterns",
+          "mensaje": "unreachable pattern",
+          "linea": 9,
+          "columna": 9,
+          "texto": "warning: unreachable pattern\n --> src/main.rs:9:9\n  |\n8 |         Peticion::Cancion(n) => println!(\"Esa no\"),\n  |         -------------------- matches all the relevant values\n9 |         Peticion::Cancion(n) => println!(\"Suena la {n}\"),\n  |         ^^^^^^^^^^^^^^^^^^^^ no value can reach this\n  |\n  = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no value can reach this",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "matches all the relevant values",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `n`",
+          "linea": 8,
+          "columna": 27,
+          "texto": "warning: unused variable: `n`\n --> src/main.rs:8:27\n  |\n8 |         Peticion::Cancion(n) => println!(\"Esa no\"),\n  |                           ^ help: if this is intentional, prefix it with an underscore: `_n`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "Esa no\nEsa no\nDescanso\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "paleta boca=9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 9,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:9\n  |\n7 |     match peticion {\n  |           -------- this expression has type `Peticion`\n8 |         9 => println!(\"Esa no\"),\n  |         ^ expected `Peticion`, found integer\n  |\nhelp: try wrapping the pattern in `Peticion::Cancion`\n  |\n8 |         Peticion::Cancion(9) => println!(\"Esa no\"),\n  |         ++++++++++++++++++ +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Peticion`, found integer",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `Peticion`",
+              "linea": 7
+            },
+            {
+              "clase": "Ayuda",
+              "original": "try wrapping the pattern in `Peticion::Cancion`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "paleta boca=Peticion::Cancion",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0532",
+          "mensaje": "expected unit struct, unit variant or constant, found tuple variant `Peticion::Cancion`",
+          "linea": 8,
+          "columna": 9,
+          "texto": "error[E0532]: expected unit struct, unit variant or constant, found tuple variant `Peticion::Cancion`\n --> src/main.rs:8:9\n  |\n2 |     Cancion(u32),\n  |     ------------ `Peticion::Cancion` defined here\n...\n8 |         Peticion::Cancion => println!(\"Esa no\"),\n  |         ^^^^^^^^^^^^^^^^^ help: use the tuple variant pattern syntax instead: `Peticion::Cancion(_)`",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "`Peticion::Cancion` defined here",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use the tuple variant pattern syntax instead"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
