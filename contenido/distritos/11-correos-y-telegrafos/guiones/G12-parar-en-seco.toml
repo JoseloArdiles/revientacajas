@@ -1,0 +1,51 @@
+# Guion G12-parar-en-seco: `panic!` detiene el programa (C12.1). Compila y entra en pánico.
+id = "G12-parar-en-seco"
+titulo = "Con panic! no se vuelve"
+escena = "memoria"
+codigo = '''
+fn franqueo(gramos: u32) -> u32 {
+    if gramos == 0 {
+        panic!("un paquete no puede pesar 0");
+    }
+    gramos / 10
+}
+
+fn main() {
+    let sellos = franqueo(0);
+    println!("Sellos: {sellos}");
+}
+'''
+resultado = { tipo = "compila", salida = "" }
+lineas_sin_paso = [
+    { linea = 5, motivo = "el programa se ha parado en la línea 3" },
+    { linea = 10, motivo = "`franqueo` no llega a contestar: aquí ya no queda programa" },
+]
+
+[[paso]]
+linea = 8
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "entrar", funcion = "franqueo", firma = 1, argumentos = [
+        { parametro = "gramos", tipo = "u32", valor = { entero = 0 } },
+    ] },
+]
+narracion = "Se pregunta cuántos sellos lleva un paquete de 0 gramos. Eso no lo pesa ninguna báscula."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "gramos" },
+    { op = "decidir", condicion = "gramos == 0", resultado = true },
+]
+narracion = "Si `gramos` es 0, quien escribió el programa se ha equivocado en otra parte."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "panico", mensaje = "un paquete no puede pesar 0", variable = "gramos" },
+]
+narracion = "`panic!` llama a la inspectora y todo se para: ni `franqueo` contesta ni `main` sigue."

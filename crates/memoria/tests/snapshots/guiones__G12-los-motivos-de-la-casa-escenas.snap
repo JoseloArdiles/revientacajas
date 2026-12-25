@@ -1,0 +1,39 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara el selector `Fallo`, con estas posiciones: SinSello · Pesa(u32).
+── Paso 2 · línea 16
+   Línea 16: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b2 de main
+── Paso 3 · línea 17
+   Línea 17: Empieza `admitir`: su bandeja se pone encima del mostrador. `sellos` (u32) guarda 3 en la bandeja. `kilos` (u32) guarda 25 en la bandeja.
+   bandeja b2 de main
+   bandeja b4 de admitir
+     c6 sellos: u32, vivo, valor 3
+     c7 kilos: u32, vivo, valor 25
+── Paso 4 · línea 7
+   Línea 7: Se lee `sellos`: vale 3. La condición `sellos == 0` no se cumple.
+   bandeja b2 de main
+   bandeja b4 de admitir
+     c6 sellos: u32, vivo, valor 3
+     c7 kilos: u32, vivo, valor 25
+── Paso 5 · línea 10
+   Línea 10: Se lee `kilos`: vale 25. La condición `kilos > 20` se cumple.
+   bandeja b2 de main
+   bandeja b4 de admitir
+     c6 sellos: u32, vivo, valor 3
+     c7 kilos: u32, vivo, valor 25
+── Paso 6 · línea 11
+   Línea 11: Termina `admitir`: su bandeja se retira del mostrador. `parte` (Result<u32, Fallo>) guarda Err(Pesa(25)) en la bandeja.
+   bandeja b2 de main
+     c11 parte: Result<u32, Fallo>, vivo, Err(Pesa(25))
+── Paso 7 · línea 18
+   Línea 18: `match parte` pone 3 rampas, de arriba abajo.
+   bandeja b2 de main
+     c11 parte: Result<u32, Fallo>, vivo, Err(Pesa(25))
+── Paso 8 · línea 21
+   Línea 21: `Err(Fallo::Pesa(25))` prueba las rampas de arriba abajo y baja por la 3, `Err(Fallo::Pesa(kilos))`: es la primera en la que encaja. Sale `kilos = 25`.
+   bandeja b2 de main
+     c11 parte: Result<u32, Fallo>, vivo, Err(Pesa(25))

@@ -1,0 +1,34 @@
+# Guion G12-el-apartado-del-palanca: `unwrap()` sobre un `None` (C12.3). Es el programa del Palanca (plan 1.13.7). Pánico.
+id = "G12-el-apartado-del-palanca"
+titulo = "El Palanca abre sin mirar"
+escena = "rampas"
+codigo = '''
+fn main() {
+    let telegrama: Option<&str> = None;
+    let texto = telegrama.unwrap(); // el Palanca no mira si hay carta
+    println!("{texto}");
+}
+'''
+resultado = { tipo = "compila", salida = "" }
+lineas_sin_paso = [
+    { linea = 4, motivo = "el programa se ha parado en la línea 3" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "telegrama", tipo = "Option<&str>", valor = { variante = { tipo = "Option<&str>", nombre = "None" } } },
+]
+narracion = "El apartado está vacío. Se podría mirar con `match` o con `if let`, como en el Casino."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "panico", mensaje = "called `Option::unwrap()` on a `None` value", variable = "telegrama" },
+]
+narracion = "`unwrap` lo abre a lo bruto. Con un `Some`, habría salido lo de dentro. Con un `None`, llega la inspectora."

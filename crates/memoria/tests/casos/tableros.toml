@@ -82,6 +82,22 @@ pasos = [
 ]
 
 [[caso]]
+nombre = "el-telegrama-sin-la-rampa-del-error"
+espera = "E0004 en la línea 3 (sin relacionadas)"
+escena = "rampas"
+codigo = '''
+fn main() {
+    let peso: Result<u32, u8> = Ok(3);
+    match peso {
+        Ok(kilos) => println!("{kilos}"),
+    }
+}
+'''
+pasos = [
+  [3, [{ op = "rampas", sobre = "peso", selector = "Result<u32, u8>", puertas = ["Ok(kilos)"] }]],
+]
+
+[[caso]]
 nombre = "la-condicion-no-cubre"
 espera = "E0004 en la línea 3 (sin relacionadas)"
 escena = "rampas"

@@ -245,7 +245,7 @@ pub enum Pieza {
         valor: Option<String>,
         copia: bool,
     },
-    /// El selector de un `enum` o, si es un `Option`, el apartado de correos.
+    /// El selector de un `enum` o, si viene con Rust, el apartado de correos (`Option`) o el telegrama (`Result`).
     Selector {
         /// `enum Ficha`, `Option<u32>`.
         titulo: String,
@@ -593,6 +593,7 @@ impl Plano<'_> {
     fn colocar_avisos(&mut self, zona: Caja) -> i32 {
         let mut alto = 0;
         if let Some(aviso) = &self.escena.aviso {
+            let mut clase = ClaseTarjeta::Aviso;
             let (titulo, estado) = match aviso {
                 Aviso::Decision {
                     condicion,
@@ -606,16 +607,22 @@ impl Plano<'_> {
                     (format!("¿{condicion}? {respuesta}"), estado)
                 }
                 Aviso::Vuelta { numero } => (format!("vuelta {numero}"), EstadoTarjeta::Activa),
-                Aviso::Tubo { texto } => (
-                    format!("vuelve por el tubo: {texto}"),
-                    EstadoTarjeta::Activa,
-                ),
+                Aviso::Tubo { texto } => {
+                    clase = ClaseTarjeta::Tubo;
+                    if texto.is_empty() {
+                        let cortado = "este tubo no lleva a ninguna parte";
+                        (cortado.into(), EstadoTarjeta::Falta)
+                    } else {
+                        let titulo = format!("vuelve por el tubo: {texto}");
+                        (titulo, EstadoTarjeta::Activa)
+                    }
+                }
             };
             let caja = Caja {
                 y: zona.y + alto,
                 ..zona
             };
-            alto += self.tarjeta("aviso", caja, ClaseTarjeta::Aviso, estado, &titulo, "") + HUECO;
+            alto += self.tarjeta("aviso", caja, clase, estado, &titulo, "") + HUECO;
         }
         if let Some(linterna) = &self.escena.linterna {
             let caja = Caja {
@@ -1068,6 +1075,14 @@ impl Plano<'_> {
             _ => None,
         };
         let posicion = match (&c.contenido, &self.escena.tablero) {
+            (
+                Contenido::Compuesto {
+                    clase: ClaseCompuesto::Telegrama,
+                    titulo,
+                    ..
+                },
+                _,
+            ) => Some((usize::from(titulo == "Err"), 2)),
             (Contenido::Compuesto { clase, titulo, .. }, Some(tablero))
                 if tablero.clase == ClaseTablero::Rampas =>
             {

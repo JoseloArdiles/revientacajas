@@ -4,18 +4,18 @@ expression: texto
 ---
 G09-la-primera-que-encaja a 480 de ancho, 656 de alto
 ── Paso 1 · línea 1
-   zona-tablero   zona «La mesa del casino»                  (8, 8) 464×412
+   zona-tablero   zona «La mesa»                             (8, 8) 464×412
    j1             selector enum Orden: Probar(u32) · Usar(char) · Huir (18, 36) 444×86 halo
    zona-mostrador zona «Mostrador (pila)»                    (8, 428) 213×220
    zona-consigna  zona «Consigna (montículo)»                (259, 428) 213×220
 ── Paso 2 · línea 16
-   zona-tablero   zona «La mesa del casino»                  (8, 8) 464×412
+   zona-tablero   zona «La mesa»                             (8, 8) 464×412
    j1             selector enum Orden: Probar(u32) · Usar(char) · Huir (18, 36) 444×86
    zona-mostrador zona «Mostrador (pila)»                    (8, 428) 213×220
    zona-consigna  zona «Consigna (montículo)»                (259, 428) 213×220
    b2             bandeja de main                            (8, 456) 213×56 halo
 ── Paso 3 · línea 17
-   zona-tablero   zona «La mesa del casino»                  (8, 8) 464×412
+   zona-tablero   zona «La mesa»                             (8, 8) 464×412
    j1             selector enum Orden: Probar(u32) · ▸Usar(char) · Huir (18, 36) 444×86
    zona-mostrador zona «Mostrador (pila)»                    (8, 428) 213×220
    zona-consigna  zona «Consigna (montículo)»                (259, 428) 213×220

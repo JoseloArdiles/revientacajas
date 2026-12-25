@@ -8,6 +8,9 @@
 		| 'caja-vacia'
 		| 'selector'
 		| 'apartado'
+		| 'telegrama'
+		| 'tubo'
+		| 'sin-salida'
 		| 'ficha'
 		| 'no-encaja'
 		| 'portero'
@@ -47,7 +50,12 @@
 				salen.add(pieza.entrada ? 'ventanilla' : 'salida');
 				if (pieza.copia) salen.add('fotocopia');
 				if (pieza.valor === '()') salen.add('caja-vacia');
-			} else if (pieza.clase === 'selector') salen.add(pieza.apartado ? 'apartado' : 'selector');
+			} else if (pieza.clase === 'casillero' && pieza.compuesto === 'telegrama') salen.add('telegrama');
+			else if (pieza.clase === 'tarjeta' && pieza.tarjeta === 'tubo') {
+				salen.add(pieza.estado === 'falta' ? 'sin-salida' : 'tubo');
+			} else if (pieza.clase === 'selector') {
+				salen.add(pieza.titulo.startsWith('Result<') ? 'telegrama' : pieza.apartado ? 'apartado' : 'selector');
+			}
 			else if (pieza.clase === 'ficha') salen.add('ficha');
 			else if (pieza.clase === 'camino') salen.add(pieza.cortado ? 'cortado' : 'camino');
 			else if (pieza.clase === 'despacho') {
@@ -101,6 +109,21 @@
 			'apartado',
 			'Apartado, `Option`',
 			'Un buzón con un papel dentro si es `Some`, y vacío si es `None`. Cerrado, si todavía no se ha mirado.'
+		],
+		[
+			'telegrama',
+			'Telegrama, `Result`',
+			'Con sus renglones si es `Ok`; con una franja a rayas y un triángulo de aviso si es `Err`. Doblado, si todavía no se ha leído.'
+		],
+		[
+			'tubo',
+			'Tubo de `?`',
+			'El error sale por él y vuelve a quien llamó. La función termina ahí.'
+		],
+		[
+			'sin-salida',
+			'Tubo sin salida',
+			'Hay un `?`, pero la firma de la función no promete ninguna respuesta: el error no tiene por dónde volver.'
 		],
 		[
 			'ficha',
@@ -242,6 +265,17 @@
 				{:else if forma === 'apartado'}
 					<path d="M20 12h24v20H20z" />
 					<path class="relleno" d="M26 17h12v10H26z" />
+				{:else if forma === 'telegrama'}
+					<path d="M16 11h32v22H16z" />
+					<path class="mal rayas" d="M17 16h30" />
+					<path d="M21 25h12M21 29h8" />
+				{:else if forma === 'tubo'}
+					<path d="M12 15h40v14H12z" />
+					<path class="relleno" d="M9 12h5v20H9zM50 12h5v20h-5z" />
+					<path d="M32 18v7m-3.5 -3l3.5 3.5l3.5 -3.5" />
+				{:else if forma === 'sin-salida'}
+					<path class="mal trazos" d="M12 15h40v14H12z" />
+					<path d="M9 12v20M55 12v20" />
 				{:else if forma === 'ficha'}
 					<circle cx="32" cy="22" r="12" />
 					<circle class="canto" cx="32" cy="22" r="9" />
@@ -324,15 +358,15 @@
 	svg:not(.movido) .caja {
 		fill: var(--pizarra);
 	}
-	:is(.ventanilla, .fotocopia, .salida, .caja-vacia, .camino, .cortado) {
+	:is(.ventanilla, .fotocopia, .salida, .caja-vacia, .camino, .cortado, .tubo) {
 		--color: var(--laton);
 	}
-	:is(.selector, .apartado, .ficha, .no-encaja, .portero, .cajon),
+	:is(.selector, .apartado, .telegrama, .sin-salida, .ficha, .no-encaja, .portero, .cajon),
 	:is(.puerta, .letrero, .sobre, .tarjeta, .suelto, .edificio, .libre, .percha) {
 		--color: var(--texto-tenue);
 	}
-	:is(.ventanilla, .fotocopia, .salida, .caja-vacia, .camino, .cortado) .caja,
-	:is(.selector, .apartado, .ficha, .no-encaja, .portero, .cajon) .caja,
+	:is(.ventanilla, .fotocopia, .salida, .caja-vacia, .camino, .cortado, .tubo) .caja,
+	:is(.selector, .apartado, .telegrama, .sin-salida, .ficha, .no-encaja, .portero, .cajon) .caja,
 	:is(.puerta, .letrero, .sobre, .tarjeta, .suelto, .edificio, .libre, .percha) .caja {
 		stroke: var(--borde);
 		stroke-width: 1.5;

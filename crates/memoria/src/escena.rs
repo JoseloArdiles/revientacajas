@@ -569,8 +569,10 @@ pub enum ClaseTarjeta {
     Copia,
     Ensayo,
     Etapa,
-    /// Un aviso del paso: la aguja de un `if`, la vuelta de un bucle, el tubo de `?`.
+    /// Un aviso del paso: la aguja de un `if`, la vuelta de un bucle.
     Aviso,
+    /// El tubo neumático de `?`: lo que vuelve por él o, si la función no puede contestar, que no lleva a ninguna parte.
+    Tubo,
     /// Lo que alumbra la inspectora.
     Linterna,
     /// La vía principal de las cocheras, y el tranvía: por dónde va el programa.
@@ -610,7 +612,7 @@ pub enum Aviso {
     Decision { condicion: String, resultado: bool },
     /// Una vuelta de un bucle, contando desde 1.
     Vuelta { numero: u32 },
-    /// Un `Err` o un `None` vuelve con `?` a quien llamó.
+    /// Un `Err` o un `None` vuelve con `?` a quien llamó. Sin texto, no puede volver: la firma no lo promete.
     Tubo { texto: String },
 }
 

@@ -311,23 +311,27 @@ impl Mesa<'_> {
         Ok(())
     }
 
-    /// El `Option` no lo declara nadie: viene con Rust. En la mesa, su apartado aparece con el primero que haya.
+    /// `Option` y `Result` no los declara nadie: vienen con Rust. En la mesa, su apartado o su telegrama aparece con el
+    /// primero que haya.
     pub(super) fn apartado(&mut self, selector: &str) {
         if self.tablero(ClaseTablero::Rampas, "rampas").is_err() {
             return;
         }
         let selector = crate::tipos::mirado(selector);
-        let Some(dentro) = selector
-            .strip_prefix("Option<")
-            .and_then(|s| s.strip_suffix('>'))
-        else {
-            return;
+        let dentro = crate::tipos::partes(selector);
+        let (suyo, detalle) = match dentro.as_slice() {
+            [dato] if selector.starts_with("Option<") => {
+                ("Option<", format!("Some({dato}) · None"))
+            }
+            [dato, motivo] if selector.starts_with("Result<") => {
+                ("Result<", format!("Ok({dato}) · Err({motivo})"))
+            }
+            _ => return,
         };
-        let detalle = format!("Some({dentro}) · None");
         let tarjetas = self.e.tablero.iter_mut().flat_map(|t| &mut t.tarjetas);
         let puesto = tarjetas
             .into_iter()
-            .find(|t| t.clase == ClaseTarjeta::Molde && t.titulo.starts_with("Option<"));
+            .find(|t| t.clase == ClaseTarjeta::Molde && t.titulo.starts_with(suyo));
         match puesto {
             Some(t) => (t.titulo, t.detalle) = (selector.into(), detalle),
             None => self.molde(selector, detalle, String::new()),

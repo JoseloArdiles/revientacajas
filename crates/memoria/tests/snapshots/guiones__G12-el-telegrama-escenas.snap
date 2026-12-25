@@ -1,0 +1,50 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 2
+   Línea 2: Vuelta 1 del bucle. Se abre un bloque dentro de la bandeja. `texto` (&str) mira un rótulo pintado, "250": no ocupa ninguna taquilla y dura todo el programa.
+   bandeja b1 de main
+     bloque a3 (línea 2)
+     c5 texto: &str, vivo, "250"
+── Paso 3 · línea 3
+   Línea 3: `texto` mira su rótulo. `peso` (Result<u32, ParseIntError>) guarda Ok(250) en la bandeja.
+   bandeja b1 de main
+     bloque a3 (línea 2)
+     c5 texto: &str, vivo, "250"
+     c8 peso: Result<u32, ParseIntError>, vivo, Ok(250)
+── Paso 4 · línea 4
+   Línea 4: `match peso` pone 2 rampas, de arriba abajo.
+   bandeja b1 de main
+     bloque a3 (línea 2)
+     c5 texto: &str, vivo, "250"
+     c8 peso: Result<u32, ParseIntError>, vivo, Ok(250)
+── Paso 5 · línea 5
+   Línea 5: `Ok(250)` baja por la primera rampa, `Ok(gramos)`. Sale `gramos = 250`.
+   bandeja b1 de main
+     bloque a3 (línea 2)
+     c5 texto: &str, vivo, "250"
+     c8 peso: Result<u32, ParseIntError>, vivo, Ok(250)
+── Paso 6 · línea 2
+   Línea 2: Se cierra el bloque. Vuelta 2 del bucle. Se abre un bloque dentro de la bandeja. `texto` (&str) mira un rótulo pintado, "mucho": no ocupa ninguna taquilla y dura todo el programa.
+   bandeja b1 de main
+     bloque a12 (línea 2)
+     c14 texto: &str, vivo, "mucho"
+── Paso 7 · línea 3
+   Línea 3: `texto` mira su rótulo. `peso` (Result<u32, ParseIntError>) guarda Err(ParseIntError { kind: InvalidDigit }) en la bandeja. `match peso` pone 2 rampas, de arriba abajo.
+   bandeja b1 de main
+     bloque a12 (línea 2)
+     c14 texto: &str, vivo, "mucho"
+     c17 peso: Result<u32, ParseIntError>, vivo, Err(ParseIntError { kind: InvalidDigit })
+── Paso 8 · línea 6
+   Línea 6: `Err(ParseIntError { kind: InvalidDigit })` prueba las rampas de arriba abajo y baja por la 2, `Err(motivo)`: es la primera en la que encaja. Sale `motivo = ParseIntError { kind: InvalidDigit }`.
+   bandeja b1 de main
+     bloque a12 (línea 2)
+     c14 texto: &str, vivo, "mucho"
+     c17 peso: Result<u32, ParseIntError>, vivo, Err(ParseIntError { kind: InvalidDigit })
+── Paso 9 · línea 9
+   Línea 9: Se cierra el bloque.
+   bandeja b1 de main

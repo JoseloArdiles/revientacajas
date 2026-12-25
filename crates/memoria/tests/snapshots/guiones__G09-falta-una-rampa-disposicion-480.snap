@@ -4,12 +4,12 @@ expression: texto
 ---
 G09-falta-una-rampa a 480 de ancho, 566 de alto
 ── Paso 1 · línea 1
-   zona-tablero   zona «La mesa del casino»                  (8, 8) 464×354
+   zona-tablero   zona «La mesa»                             (8, 8) 464×354
    j1             selector enum TipoCaja: Hucha · Fuerte · Banco (18, 36) 444×86 halo
    zona-mostrador zona «Mostrador (pila)»                    (8, 370) 213×188
    zona-consigna  zona «Consigna (montículo)»                (259, 370) 213×188
 ── Paso 2 · línea 7
-   zona-tablero   zona «La mesa del casino»                  (8, 8) 464×354
+   zona-tablero   zona «La mesa»                             (8, 8) 464×354
    j1             selector enum TipoCaja: Hucha · Fuerte · Banco (18, 36) 444×86
    zona-mostrador zona «Mostrador (pila)»                    (8, 370) 213×188
    zona-consigna  zona «Consigna (montículo)»                (259, 370) 213×188

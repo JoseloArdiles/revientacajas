@@ -50,6 +50,14 @@ export function loQueDiceMontero(mensaje: string): LoDeMontero {
 	if (/char boundary/.test(mensaje)) {
 		return { cita: 'Se ha cortado un texto por la mitad de una letra. Media eñe no es nada.', porque: AL_EJECUTAR };
 	}
+	// `expect` sobre un `Err`: su nota y, detrás, el error tal como lo escribe `{:?}`.
+	const nota = /^(.+): \w*Error\b/s.exec(mensaje)?.[1];
+	if (nota) {
+		return {
+			cita: `Se ha abierto a lo bruto, y dentro había un error. Quien lo programó dejó una nota: «${nota}».`,
+			porque: 'porque si sale bien o mal se sabe al ejecutar; quien escribió `expect` dijo que bien'
+		};
+	}
 	// Con `panic!`, lo ha pedido el propio programa.
 	return {
 		cita: 'El programa se ha parado él solo. Aquí tengo lo que dejó dicho.',

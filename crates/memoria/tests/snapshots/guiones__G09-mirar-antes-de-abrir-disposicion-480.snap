@@ -4,12 +4,12 @@ expression: texto
 ---
 G09-mirar-antes-de-abrir a 480 de ancho, 815 de alto
 ── Paso 1 · línea 1
-   zona-tablero   zona «La mesa del casino»                  (8, 46) 464×296
+   zona-tablero   zona «La mesa»                             (8, 46) 464×296
    zona-mostrador zona «Mostrador (pila)»                    (8, 350) 213×379
    zona-consigna  zona «Consigna (montículo)»                (259, 350) 213×379
    b1             bandeja de main                            (8, 378) 213×56 halo
 ── Paso 2 · línea 2
-   zona-tablero   zona «La mesa del casino»                  (8, 46) 464×296
+   zona-tablero   zona «La mesa»                             (8, 46) 464×296
    zona-mostrador zona «Mostrador (pila)»                    (8, 350) 213×379
    zona-consigna  zona «Consigna (montículo)»                (259, 350) 213×379
    b1             bandeja de main                            (8, 378) 213×224
@@ -26,7 +26,7 @@ G09-mirar-antes-de-abrir a 480 de ancho, 815 de alto
    k-r9-1         Rotulo: (199, 569) → (130, 773)
 ── Paso 3 · línea 3
    aviso          tarjeta Aviso «vuelta 1»                   (8, 8) 464×30 halo
-   zona-tablero   zona «La mesa del casino»                  (8, 46) 464×296
+   zona-tablero   zona «La mesa»                             (8, 46) 464×296
    j13            selector Option<&str>: ▸Some(&str) · None  (18, 74) 444×86 halo
    zona-mostrador zona «Mostrador (pila)»                    (8, 350) 213×379
    zona-consigna  zona «Consigna (montículo)»                (259, 350) 213×379

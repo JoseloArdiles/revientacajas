@@ -4,12 +4,12 @@ expression: texto
 ---
 G09-o-te-vas a 480 de ancho, 674 de alto
 ── Paso 1 · línea 8
-   zona-tablero   zona «La mesa del casino»                  (8, 8) 464×296
+   zona-tablero   zona «La mesa»                             (8, 8) 464×296
    zona-mostrador zona «Mostrador (pila)»                    (8, 312) 213×276
    zona-consigna  zona «Consigna (montículo)»                (259, 312) 213×276
    b1             bandeja de main                            (8, 340) 213×56 halo
 ── Paso 2 · línea 9
-   zona-tablero   zona «La mesa del casino»                  (8, 8) 464×296
+   zona-tablero   zona «La mesa»                             (8, 8) 464×296
    j5             selector Option<&str>: ▸Some(&str) · None  (18, 36) 444×86 halo
    zona-mostrador zona «Mostrador (pila)»                    (8, 312) 213×276
    zona-consigna  zona «Consigna (montículo)»                (259, 312) 213×276

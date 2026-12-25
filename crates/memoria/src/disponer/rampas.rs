@@ -134,7 +134,7 @@ impl Plano<'_> {
             .max(TITULO_ZONA + ALTO_CASILLERO / 2)
             .max(reservado);
         let titulo = match (forma, rampas.is_empty()) {
-            (_, true) => "La mesa del casino",
+            (_, true) => "La mesa",
             (FormaRampas::Match, _) => "La mesa (match)",
             (FormaRampas::IfLet, _) => "La mesa (if let)",
             (FormaRampas::LetElse, _) => "La mesa (let … else)",
@@ -151,7 +151,8 @@ impl Plano<'_> {
     /// El selector de un `enum`: el dial a la izquierda y, a la derecha, sus posiciones, que siguen en el renglón de
     /// abajo si no caben. Devuelve su alto.
     fn colocar_selector(&mut self, molde: &Tarjeta, zona: Caja) -> i32 {
-        let apartado = molde.titulo.starts_with("Option<");
+        // `Option` y `Result` vienen con Rust: el apartado y el telegrama.
+        let apartado = molde.titulo.contains('<');
         let aguja = self.escena.definiciones.aguja.as_ref();
         let suyo = molde.titulo.split('<').next().unwrap_or(&molde.titulo);
         let aguja = aguja.filter(|a| a.selector == suyo);

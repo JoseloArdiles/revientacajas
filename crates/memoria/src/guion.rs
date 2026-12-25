@@ -604,6 +604,9 @@ pub enum Op {
         /// La posición que se pide de un *array*, si es la que no existe.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         elemento: Option<usize>,
+        /// Un `?` donde no se puede contestar: su tubo no lleva a ninguna parte.
+        #[serde(default, skip_serializing_if = "es_falso")]
+        tubo: bool,
     },
 
     // -- Firmas y formularios -----------------------------------------------------------------
@@ -761,7 +764,7 @@ json::variantes! {
         Sacar { de, elemento, clave, a, tipo; mutable }, Recorrer { de, a, tipo, elemento },
         Llamar { variable; una_vez }, Imprimir { texto }, Decidir { condicion, resultado },
         Vuelta { numero }, Panico { mensaje, variable, elemento, tramo },
-        Rechazar { codigo, mensaje, variable, elemento; relacionadas },
+        Rechazar { codigo, mensaje, variable, elemento; relacionadas, tubo },
         DeclararFuncion { nombre; parametros, retorno },
         DeclararFormulario { nombre; campos, copia }, DeclararSelector { nombre, variantes; copia },
         Rampas { sobre, selector, puertas; forma }, SoltarFicha { valor, puerta },

@@ -1,0 +1,49 @@
+# Guion G12-el-motivo-que-no-encaja: `?` con un error de otro tipo (C12.6). Es el programa de R12.7. E0277.
+id = "G12-el-motivo-que-no-encaja"
+titulo = "Un motivo que no encaja en la firma"
+escena = "memoria"
+simplificado = "`?` traduce los errores con el *trait* `From`, que se ve en el Barrio de los Gremios. Aquí es solo un traductor."
+codigo = '''
+fn leer_intentos(texto: &str) -> Result<u32, String> {
+    let n: u32 = texto.trim().parse()?;
+    Ok(n)
+}
+
+fn main() {
+    println!("{:?}", leer_intentos(" 5 "));
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0277", linea = 2 }] }
+lineas_sin_paso = [
+    { linea = 3, motivo = "el Escribano ya ha parado en la línea 2" },
+]
+
+[[paso]]
+linea = 6
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "entrar", funcion = "leer_intentos", firma = 1, argumentos = [
+        { parametro = "texto", tipo = "&str", valor = { literal = " 5 " } },
+    ] },
+]
+narracion = "La firma promete un telegrama. Si algo falla, el motivo será un `String`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "usar", variable = "texto" },
+    { op = "declarar", variable = "n", tipo = "u32" },
+]
+narracion = "`trim` quita los espacios y `parse` contesta. Si falla, su motivo es un `ParseIntError`."
+hipotesis = "Los motivos de `parse` y los de la firma no son del mismo tipo. ¿Quién los traduce?"
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "rechazar", codigo = "E0277", relacionadas = [1], variable = "n", mensaje = "`?` no sabe convertir un `ParseIntError` en el `String` que promete la firma." },
+]
+narracion = "El tubo tiene salida, pero `?` no sabe traducir este motivo. Hay que cambiarlo antes, con `map_err`. Artículo E0277."

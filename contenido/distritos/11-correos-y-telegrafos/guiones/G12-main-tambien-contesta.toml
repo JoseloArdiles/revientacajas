@@ -1,0 +1,48 @@
+# Guion G12-main-tambien-contesta: `main` que devuelve un `Result` (C12.7). Compila.
+id = "G12-main-tambien-contesta"
+titulo = "main también puede contestar"
+escena = "taller"
+codigo = '''
+use std::num::ParseIntError;
+
+fn main() -> Result<(), ParseIntError> {
+    let sacas: u32 = "3".parse()?;
+    println!("Quedan {sacas} sacas");
+    Ok(())
+}
+'''
+resultado = { tipo = "compila", salida = "Quedan 3 sacas\n" }
+lineas_sin_paso = [
+    { linea = 1, motivo = "trae el nombre del error, para poder escribirlo en la firma" },
+]
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "declarar_funcion", nombre = "main", retorno = "Result<(), ParseIntError>" },
+    { op = "entrar", funcion = "main" },
+]
+narracion = "Con la flecha, `main` promete un telegrama. El `()` del `Ok` quiere decir «ha ido bien, y no hay nada más que contar»."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "declarar", variable = "sacas", tipo = "u32", valor = { entero = 3 } },
+]
+narracion = "Ahora el tubo tiene salida, y se puede escribir `?`. Aquí no hace falta: es un `Ok(3)`, y sale el 3."
+hipotesis = "Con «tres» en vez de «3», el programa acabaría aquí y escribiría el error."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "sacas" },
+    { op = "imprimir", texto = "Quedan 3 sacas" },
+]
+narracion = "`sacas` ya es un número normal."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "volver", valor = { variante = { tipo = "Result<(), ParseIntError>", nombre = "Ok", datos = [{ tupla = [] }] } } },
+]
+narracion = "La última línea, sin `;`, es la respuesta: todo bien. Sin ella, la firma no se cumpliría."

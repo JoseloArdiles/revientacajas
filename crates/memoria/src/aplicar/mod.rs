@@ -39,11 +39,12 @@ mod vias;
 pub use comprobar::choque;
 
 use crate::escena::{
-    Ambito, Aviso, Bandeja, Cambio, CampoCompuesto, Casillero, ClaseCompuesto, ComoAcaba,
+    Aguja, Ambito, Aviso, Bandeja, Cambio, CampoCompuesto, Casillero, ClaseCompuesto, ComoAcaba,
     Contenido, Cuenta, Destino, Deuda, ErrorPrestamo, Escena, EstadoCasillero, EstadoTaquilla,
     FormaTaquilla, Hueco, Id, Linterna, Modo, Percha, Taquilla,
 };
 use crate::guion::{Argumento, Op, Operador, Prestamo, TipoPase, Valor};
+use crate::texto::Texto;
 use crate::tipos;
 use crate::vidas::Uso;
 use comprobar::{Acceso, clase};
@@ -326,9 +327,14 @@ impl Mesa<'_> {
                 mensaje,
                 variable,
                 elemento,
+                tubo,
             } => {
                 if self.e.modo == Modo::Ejecucion {
                     return Err(mal!("`rechazar` en un guion que compila"));
+                }
+                if *tubo {
+                    let texto = String::new();
+                    self.e.aviso = Some(Aviso::Tubo { texto });
                 }
                 let culpable = match (variable, elemento) {
                     (Some(v), Some(indice)) => self.abrir_hueco(&self.sitio(v)?, *indice)?,
@@ -639,6 +645,7 @@ impl Mesa<'_> {
             }
             if tubo {
                 let texto = self.e.escrito(&hallado.contenido);
+                self.cambio("aviso", format!("`?` devuelve {texto} a quien llamó."));
                 self.e.aviso = Some(Aviso::Tubo { texto });
             }
             vuelve = Some(hallado);
@@ -1684,6 +1691,14 @@ impl Mesa<'_> {
         tramo: Option<(usize, usize)>,
     ) -> Hecho {
         self.solo_si_compila("panico")?;
+        // Un `unwrap` sobre un `Err`: el telegrama que había en la mesa queda abierto a lo bruto.
+        if mensaje.donde("`Err` value").is_some() {
+            self.e.definiciones.aguja = Some(Aguja {
+                selector: "Result".into(),
+                variante: "Err".into(),
+                valor: "Err".into(),
+            });
+        }
         let mut sobre = None;
         if let Some(variable) = variable {
             let sitio = self.hasta_el_final(self.sitio(variable)?)?;

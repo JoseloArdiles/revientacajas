@@ -1,0 +1,32 @@
+# Guion G12-el-tubo-que-no-va-a-ninguna-parte: `?` en una función que no devuelve nada (C12.5). Es el programa de R12.1. E0277.
+id = "G12-el-tubo-que-no-va-a-ninguna-parte"
+titulo = "Un tubo que no lleva a ninguna parte"
+escena = "memoria"
+codigo = '''
+fn main() {
+    let intentos: u32 = "7".parse()?;
+    println!("{intentos}");
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0277", linea = 2 }] }
+lineas_sin_paso = [
+    { linea = 3, motivo = "el Escribano ya ha parado en la línea 2" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "La firma de `main` no lleva flecha: no promete ninguna respuesta."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "intentos", tipo = "u32" }]
+narracion = "`parse` contesta con un telegrama. Si es `Ok`, `?` saca el número. Si es `Err`, `?` tiene que devolverlo."
+hipotesis = "¿Y a quién se lo devolvería `main`, si su firma no promete nada?"
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "rechazar", codigo = "E0277", relacionadas = [1], tubo = true, mensaje = "aquí no puede ir un `?`: `main` no devuelve ni un `Result` ni un `Option`." },
+]
+narracion = "Da igual que «7» sea un número: el tubo tiene que tener salida antes de empezar. Lo que falta está en la firma, en la línea 1. Artículo E0277."

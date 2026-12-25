@@ -11,6 +11,7 @@ const casos = [
 	['attempt to calculate the remainder with a divisor of zero', /entre cero/],
 	['called `Option::unwrap()` on a `None` value', /no había nada/],
 	['called `Result::unwrap()` on an `Err` value: ParseIntError { kind: Empty }', /había un error/],
+	['El código debe tener solo dígitos: ParseIntError { kind: InvalidDigit }', /una nota: «El código debe tener solo dígitos»/],
 	['la caja no se abre', /lo que dejó dicho/]
 ] as const;
 

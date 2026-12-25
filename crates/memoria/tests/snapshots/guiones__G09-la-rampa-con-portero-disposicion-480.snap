@@ -4,18 +4,18 @@ expression: texto
 ---
 G09-la-rampa-con-portero a 480 de ancho, 744 de alto
 ── Paso 1 · línea 1
-   zona-tablero   zona «La mesa del casino»                  (8, 8) 464×430
+   zona-tablero   zona «La mesa»                             (8, 8) 464×430
    j1             selector enum Alarma: Apagada · Sonando { segundos: u32 } · Policia (18, 36) 444×86 halo
    zona-mostrador zona «Mostrador (pila)»                    (8, 446) 213×212
    zona-consigna  zona «Consigna (montículo)»                (259, 446) 213×212
 ── Paso 2 · línea 7
-   zona-tablero   zona «La mesa del casino»                  (8, 8) 464×430
+   zona-tablero   zona «La mesa»                             (8, 8) 464×430
    j1             selector enum Alarma: Apagada · Sonando { segundos: u32 } · Policia (18, 36) 444×86
    zona-mostrador zona «Mostrador (pila)»                    (8, 446) 213×212
    zona-consigna  zona «Consigna (montículo)»                (259, 446) 213×212
    b2             bandeja de main                            (8, 474) 213×56 halo
 ── Paso 3 · línea 8
-   zona-tablero   zona «La mesa del casino»                  (8, 8) 464×430
+   zona-tablero   zona «La mesa»                             (8, 8) 464×430
    j1             selector enum Alarma: Apagada · ▸Sonando { segundos: u32 } · Policia (18, 36) 444×86
    zona-mostrador zona «Mostrador (pila)»                    (8, 446) 213×212
    zona-consigna  zona «Consigna (montículo)»                (259, 446) 213×212

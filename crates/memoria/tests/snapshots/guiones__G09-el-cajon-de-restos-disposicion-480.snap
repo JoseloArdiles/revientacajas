@@ -4,18 +4,18 @@ expression: texto
 ---
 G09-el-cajon-de-restos a 480 de ancho, 508 de alto
 ── Paso 1 · línea 1
-   zona-tablero   zona «La mesa del casino»                  (8, 8) 464×296
+   zona-tablero   zona «La mesa»                             (8, 8) 464×296
    j1             selector enum TipoCaja: Hucha · Banco      (18, 36) 444×86 halo
    zona-mostrador zona «Mostrador (pila)»                    (8, 312) 213×188
    zona-consigna  zona «Consigna (montículo)»                (259, 312) 213×188
 ── Paso 2 · línea 13
-   zona-tablero   zona «La mesa del casino»                  (8, 8) 464×296
+   zona-tablero   zona «La mesa»                             (8, 8) 464×296
    j1             selector enum TipoCaja: Hucha · Banco      (18, 36) 444×86
    zona-mostrador zona «Mostrador (pila)»                    (8, 312) 213×188
    zona-consigna  zona «Consigna (montículo)»                (259, 312) 213×188
    b2             bandeja de main                            (8, 340) 213×56 halo
 ── Paso 3 · línea 14
-   zona-tablero   zona «La mesa del casino»                  (8, 8) 464×296
+   zona-tablero   zona «La mesa»                             (8, 8) 464×296
    j1             selector enum TipoCaja: ▸Hucha · Banco     (18, 36) 444×86
    zona-mostrador zona «Mostrador (pila)»                    (8, 312) 213×188
    zona-consigna  zona «Consigna (montículo)»                (259, 312) 213×188

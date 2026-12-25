@@ -15,8 +15,11 @@
 	//   mal, con una ✕;
 	// - un taller: cada ventanilla, un arco; el mostrador de salida, una mesa; una fotocopia, dos hojas;
 	//   la caja vacía `()`, una caja abierta;
+	// - un telegrama (`Result`): un papel, con una franja y un triángulo si trae un error; el tubo de `?`, con sus dos bridas, y
+	//   a trazos y con una ✕ si no lleva a ninguna parte;
 	// - la báscula: candado si se bloquea, flecha en redondo si da la vuelta, visto si cabe.
 	import type { Nodo } from '#lib/nucleo/laminas.ts';
+	import { apretado } from './medidas.ts';
 	import Organigrama from './Organigrama.svelte';
 	import Rampas from './Rampas.svelte';
 	import Vias from './Vias.svelte';
@@ -81,7 +84,7 @@
 		<text class="nombre" x="12" y="21"
 			>{p.nombre}{#if mutArriba}<tspan class="tipo">{' · mut'}</tspan>{/if}</text
 		>
-		<text class="tipo" x="12" y="39">{tipo}</text>
+		<text class="tipo" x="12" y="39" textLength={apretado(tipo, 7.2, w - 20)} lengthAdjust="spacingAndGlyphs">{tipo}</text>
 		{#if p.molde && p.tipo === 'char' && p.valor}
 			<!-- Una ficha suelta: un solo carácter. -->
 			<rect class="ficha" x={w - 54} y="7" width="42" height="34" rx="5" />
@@ -91,8 +94,17 @@
 		{/if}
 		{#if p.posicion}
 			{@const [cual, de] = p.posicion}
-			<g transform="translate({w - 26} 24)">
-				{#if p.compuesto === 'apartado'}
+			<!-- Encima de un tipo largo, el dibujo sube al renglón del nombre. -->
+			<g transform="translate({w - 26} {tipo.length * 7.2 > w - 56 ? 16 : 24})">
+				{#if p.compuesto === 'telegrama'}
+					<path class="papel telegrama" d="M-12 -9h24v18h-24z" />
+					{#if cual === 0}
+						<path class="letras" d="M-8 -4h16M-8 0h16M-8 4h9" />
+					{:else}
+						<path class="franja" d="M-12 -6h24" />
+						<path class="alerta" d="M0 -3l6 10h-12z" />
+					{/if}
+				{:else if p.compuesto === 'apartado'}
 					<path class="buzon" d="M-12 -9h24v18h-24z" />
 					{#if cual === 0}<path class="papel" d="M-7 -5h14v10h-14z" />{/if}
 				{:else}
@@ -300,6 +312,22 @@
 	<Organigrama {nodo} />
 {:else if p.clase === 'tarjeta' && DE_LAS_VIAS.has(p.tarjeta)}
 	<Vias {nodo} />
+{:else if p.clase === 'tarjeta' && p.tarjeta === 'tubo'}
+	<!-- El tubo neumático: baja al mostrador de quien llamó o, si la firma no promete nada, se queda sin salida. -->
+	<g class="tubo {p.estado}">
+		<path class="cuerpo-tubo" d="M7 0H{w - 7}V{h}H7z" />
+		{#if p.estado === 'falta'}
+			<path class="aspa" d="M{w - 24} {h / 2 - 5}l10 10m0 -10l-10 10" />
+		{:else}
+			<path class="flecha-tubo" d="M{w - 28} {h / 2 - 5}h8v5h5l-9 9l-9 -9h5z" />
+		{/if}
+		<path class="brida" d="M1.5 -2h7v{h + 4}h-7zM{w - 8.5} -2h7v{h + 4}h-7z" />
+		{#each p.titulo as renglon, i (i)}
+			<text class="letra" x="16" y={18 + 18 * i} textLength={apretado(renglon, 7.8, w - 50)} lengthAdjust="spacingAndGlyphs"
+				>{renglon}</text
+			>
+		{/each}
+	</g>
 {:else if p.clase === 'tarjeta'}
 	<g class="tarjeta {p.estado}">
 		<rect width={w} height={h} rx="5" />
@@ -403,6 +431,27 @@
 	}
 	.punta {
 		fill: var(--laton);
+	}
+	.letras {
+		fill: none;
+		stroke: var(--tinta-esfera);
+		stroke-width: 1.5;
+	}
+	.papel.telegrama {
+		fill: var(--marfil-esfera);
+		stroke: var(--tinta-esfera);
+	}
+	.franja {
+		fill: none;
+		stroke: var(--granate);
+		stroke-width: 5;
+		stroke-dasharray: 4 3;
+	}
+	.alerta {
+		fill: none;
+		stroke: var(--granate);
+		stroke-width: 1.5;
+		stroke-linejoin: round;
 	}
 	.byte {
 		fill: var(--pizarra);
@@ -663,6 +712,24 @@
 	.tarjeta.mal rect {
 		stroke: var(--error);
 		stroke-width: 2.5;
+	}
+	.cuerpo-tubo {
+		fill: var(--esmalte-alto);
+		stroke: var(--laton);
+		stroke-width: 3;
+	}
+	.brida,
+	.flecha-tubo {
+		fill: var(--laton);
+	}
+	.tubo.falta .cuerpo-tubo {
+		fill: none;
+		stroke: var(--error);
+		stroke-width: 2;
+		stroke-dasharray: 5 4;
+	}
+	.tubo.falta .brida {
+		fill: var(--texto-tenue);
 	}
 	.aspa,
 	.visto {

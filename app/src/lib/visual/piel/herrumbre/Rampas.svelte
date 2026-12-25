@@ -1,14 +1,18 @@
 <script lang="ts">
-	// La piel «Herrumbre» de la mesa del casino (lámina L12): `enum`, `Option`, `match`, `if let` y `let … else`.
+	// La piel «Herrumbre» de la mesa de las rampas (láminas L12 y L15): `enum`, `Option`, `Result`, `match`, `if let` y
+	// `let … else`.
 	//
 	// Como en el resto de la lámina, cada estado tiene color, forma y texto:
 	// - un selector: la aguja apunta a la posición del valor, y esa chapa va con el borde grueso;
 	// - un apartado (`Option`): cerrado si todavía no se ha mirado, con un papel dentro si es `Some` y vacío si es
 	//   `None`;
+	// - un telegrama (`Result`): doblado si todavía no se ha leído; abierto, con sus renglones si es `Ok`, y con una franja a
+	//   rayas y un triángulo de aviso si es `Err`;
 	// - una rampa: gruesa si la ficha baja por ella, con una ✕ en la bandeja si no encaja, punteada si falta, y con un
 	//   triángulo de aviso si no le llega ninguna;
 	// - el portero de una condición `if`: la barrera, levantada solo si la deja pasar.
 	import type { Nodo } from '#lib/nucleo/laminas.ts';
+	import { apretado } from './medidas.ts';
 
 	let { nodo }: { nodo: Nodo } = $props();
 	const w = $derived(nodo.ancho);
@@ -28,7 +32,22 @@
 {#if p.clase === 'selector'}
 	<rect class="chapa" width={w} height={h} rx="6" />
 	<text class="nombre" x="10" y="18">{p.titulo}</text>
-	{#if p.apartado}
+	{#if p.titulo.startsWith('Result<')}
+		<g transform="translate(10 30)">
+			<path class="papel telegrama" d="M2 2h54v42h-54z" />
+			{#if p.actual == null}
+				<path class="pliegues" d="M2 2l27 21l27 -21M2 44l20 -26M56 44l-20 -26" />
+			{:else if p.actual === 0}
+				<path class="renglones" d="M9 12h40M9 20h40M9 28h26" />
+			{:else}
+				<path class="franja" d="M3 9h52" />
+				<path class="franja rayada" d="M3 9h52" />
+				<path class="renglones" d="M9 24h20M9 32h16" />
+				<path class="triangulo" d="M44 19l9 17h-18z" />
+				<path class="signo" d="M44 25v5m0 3v.5" />
+			{/if}
+		</g>
+	{:else if p.apartado}
 		<g transform="translate(10 28)">
 			<rect class="buzon" width="54" height="46" rx="4" />
 			{#if p.actual == null}
@@ -77,7 +96,13 @@
 {:else if p.clase === 'boca'}
 	<path class="embudo" d="M0 4h30l-5 16v{h - 16}M0 4l5 16v{h - 16}" />
 	<text class="codigo" x="42" y="18">{p.rotulo}</text>
-	<text class={p.valor ? 'codigo cae' : 'pie'} x="42" y="37">{p.valor ?? 'todavía no cae ninguna ficha'}</text>
+	<text
+		class={p.valor ? 'codigo cae' : 'pie'}
+		x="42"
+		y="37"
+		textLength={apretado(p.valor ?? '', 7.8, w - 46)}
+		lengthAdjust="spacingAndGlyphs">{p.valor ?? 'todavía no cae ninguna ficha'}</text
+	>
 {:else if p.clase === 'rampa'}
 	{@const activa = p.estado === 'activa'}
 	{@const falta = p.estado === 'falta'}
@@ -216,9 +241,26 @@
 		stroke: var(--placa-canto);
 		stroke-width: 1.5;
 	}
-	.renglones {
+	.renglones,
+	.pliegues {
 		stroke: var(--tinta-esfera);
 		stroke-width: 1.5;
+	}
+	.pliegues {
+		opacity: 0.6;
+	}
+	.papel.telegrama {
+		fill: var(--marfil-esfera);
+		stroke: var(--tinta-esfera);
+	}
+	.franja {
+		stroke: var(--marfil-esfera);
+		stroke-width: 9;
+		stroke-linecap: butt;
+	}
+	.franja.rayada {
+		stroke: var(--granate);
+		stroke-dasharray: 6 5;
 	}
 	.posicion {
 		fill: var(--pizarra);
@@ -280,6 +322,14 @@
 		fill: var(--pizarra);
 		stroke: var(--aviso);
 		stroke-width: 2.2;
+	}
+	/* Encima del papel de un telegrama, los colores del papel. */
+	.telegrama ~ .triangulo {
+		fill: none;
+		stroke: var(--granate);
+	}
+	.telegrama ~ .signo {
+		stroke: var(--granate);
 	}
 	.signo {
 		stroke: var(--texto);

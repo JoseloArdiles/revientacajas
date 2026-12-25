@@ -4,18 +4,18 @@ expression: texto
 ---
 G09-una-rampa-por-posicion a 320 de ancho, 650 de alto
 ── Paso 1 · línea 1
-   zona-tablero   zona «La mesa del casino»                  (8, 8) 304×354
+   zona-tablero   zona «La mesa»                             (8, 8) 304×354
    j1             selector enum TipoCaja: Hucha · Fuerte · Banco (18, 36) 284×86 halo
    zona-mostrador zona «Mostrador (pila)»                    (8, 370) 304×180
    zona-consigna  zona «Consigna (montículo)»                (8, 566) 304×76
 ── Paso 2 · línea 7
-   zona-tablero   zona «La mesa del casino»                  (8, 8) 304×354
+   zona-tablero   zona «La mesa»                             (8, 8) 304×354
    j1             selector enum TipoCaja: Hucha · Fuerte · Banco (18, 36) 284×86
    zona-mostrador zona «Mostrador (pila)»                    (8, 370) 304×180
    zona-consigna  zona «Consigna (montículo)»                (8, 566) 304×76
    b2             bandeja de main                            (8, 398) 304×56 halo
 ── Paso 3 · línea 8
-   zona-tablero   zona «La mesa del casino»                  (8, 8) 304×354
+   zona-tablero   zona «La mesa»                             (8, 8) 304×354
    j1             selector enum TipoCaja: Hucha · ▸Fuerte · Banco (18, 36) 284×86
    zona-mostrador zona «Mostrador (pila)»                    (8, 370) 304×180
    zona-consigna  zona «Consigna (montículo)»                (8, 566) 304×76

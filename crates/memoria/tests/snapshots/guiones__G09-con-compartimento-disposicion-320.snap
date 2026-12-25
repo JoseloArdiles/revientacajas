@@ -4,25 +4,25 @@ expression: texto
 ---
 G09-con-compartimento a 320 de ancho, 514 de alto
 ── Paso 1 · línea 2
-   zona-tablero   zona «La mesa del casino»                  (8, 8) 304×130
+   zona-tablero   zona «La mesa»                             (8, 8) 304×130
    j1             selector enum Mensaje: Silencio · Probar(u32) · Sonando { segundos: u32 } (18, 36) 284×86 halo
    zona-mostrador zona «Mostrador (pila)»                    (8, 146) 304×268
    zona-consigna  zona «Consigna (montículo)»                (8, 430) 304×76
 ── Paso 2 · línea 8
-   zona-tablero   zona «La mesa del casino»                  (8, 8) 304×130
+   zona-tablero   zona «La mesa»                             (8, 8) 304×130
    j1             selector enum Mensaje: Silencio · Probar(u32) · Sonando { segundos: u32 } (18, 36) 284×86
    zona-mostrador zona «Mostrador (pila)»                    (8, 146) 304×268
    zona-consigna  zona «Consigna (montículo)»                (8, 430) 304×76
    b2             bandeja de main                            (8, 174) 304×56 halo
 ── Paso 3 · línea 9
-   zona-tablero   zona «La mesa del casino»                  (8, 8) 304×130
+   zona-tablero   zona «La mesa»                             (8, 8) 304×130
    j1             selector enum Mensaje: ▸Silencio · Probar(u32) · Sonando { segundos: u32 } (18, 36) 284×86
    zona-mostrador zona «Mostrador (pila)»                    (8, 146) 304×268
    zona-consigna  zona «Consigna (montículo)»                (8, 430) 304×76
    b2             bandeja de main                            (8, 174) 304×88
    c4             casillero uno Vivo [posición 1 de 3]       (18, 200) 284×48 halo
 ── Paso 4 · línea 10
-   zona-tablero   zona «La mesa del casino»                  (8, 8) 304×130
+   zona-tablero   zona «La mesa»                             (8, 8) 304×130
    j1             selector enum Mensaje: Silencio · ▸Probar(u32) · Sonando { segundos: u32 } (18, 36) 284×86
    zona-mostrador zona «Mostrador (pila)»                    (8, 146) 304×268
    zona-consigna  zona «Consigna (montículo)»                (8, 430) 304×76
@@ -30,7 +30,7 @@ G09-con-compartimento a 320 de ancho, 514 de alto
    c4             casillero uno Vivo [posición 1 de 3]       (18, 200) 284×48
    c6             casillero dos Vivo [posición 2 de 3]       (18, 256) 284×48 halo
 ── Paso 5 · línea 11
-   zona-tablero   zona «La mesa del casino»                  (8, 8) 304×130
+   zona-tablero   zona «La mesa»                             (8, 8) 304×130
    j1             selector enum Mensaje: Silencio · Probar(u32) · ▸Sonando { segundos: u32 } (18, 36) 284×86
    zona-mostrador zona «Mostrador (pila)»                    (8, 146) 304×268
    zona-consigna  zona «Consigna (montículo)»                (8, 430) 304×76
@@ -40,7 +40,7 @@ G09-con-compartimento a 320 de ancho, 514 de alto
    c8             casillero tres Vivo [posición 3 de 3]      (18, 312) 284×80 halo
    f7             campo segundos Some("3")                   (26, 360) 268×26
 ── Paso 6 · línea 12
-   zona-tablero   zona «La mesa del casino»                  (8, 8) 304×130
+   zona-tablero   zona «La mesa»                             (8, 8) 304×130
    j1             selector enum Mensaje: Silencio · Probar(u32) · ▸Sonando { segundos: u32 } (18, 36) 284×86
    zona-mostrador zona «Mostrador (pila)»                    (8, 146) 304×268
    zona-consigna  zona «Consigna (montículo)»                (8, 430) 304×76

@@ -1,0 +1,21 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 3
+   Línea 3: Se declara `fn main() -> Result<(), ParseIntError>`. Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b2 de main
+   taller o1 de main () -> «Result<(), ParseIntError>»: entra [], sale None
+── Paso 2 · línea 4
+   Línea 4: `sacas` (u32) guarda 3 en la bandeja.
+   bandeja b2 de main
+     c4 sacas: u32, vivo, valor 3
+   taller o1 de main () -> «Result<(), ParseIntError>»: entra [], sale None
+── Paso 3 · línea 5
+   Línea 5: Se lee `sacas`: vale 3.
+   bandeja b2 de main
+     c4 sacas: u32, vivo, valor 3
+   taller o1 de main () -> «Result<(), ParseIntError>»: entra [], sale None
+── Paso 4 · línea 6
+   Línea 6: Termina `main`: su bandeja se retira del mostrador.
+   taller o1 de main () -> «Result<(), ParseIntError>»: entra [], sale Some("Ok(())")

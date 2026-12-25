@@ -357,6 +357,23 @@ pasos = [
   [8, [{ op = "cerrar_ambito" }]],
 ]
 
+[[caso]]
+nombre = "un-tubo-que-no-lleva-a-ninguna-parte"
+espera = "E0277 en la línea 2 (relacionadas: 1)"
+codigo = '''
+fn main() {
+    let sellos: u32 = "7".parse()?;
+    println!("{sellos}");
+}
+'''
+pasos = [
+  [1, [{ op = "entrar", funcion = "main" }]],
+  [2, [
+    { op = "declarar", variable = "sellos", tipo = "u32" },
+    { op = "rechazar", codigo = "E0277", relacionadas = [1], tubo = true, mensaje = "`main` no promete ninguna respuesta" },
+  ]],
+]
+
 # La escena `taller`: lo que entra por las ventanillas y lo que queda en el mostrador de salida.
 
 [[caso]]

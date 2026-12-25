@@ -1,0 +1,58 @@
+# Guion G12-del-apartado-al-telegrama: `ok_or` convierte un `Option` en un `Result` (C12.6). Compila.
+id = "G12-del-apartado-al-telegrama"
+titulo = "Del apartado al telegrama, con ok_or"
+escena = "rampas"
+codigo = '''
+fn main() {
+    let lleno: Option<u32> = Some(14);
+    let vacio: Option<u32> = None;
+    let uno = lleno.ok_or("nada en el 3");
+    let otro = vacio.ok_or("nada en el 5");
+    println!("{uno:?} y {otro:?}");
+}
+'''
+resultado = { tipo = "compila", salida = "Ok(14) y Err(\"nada en el 5\")\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar", variable = "lleno", tipo = "Option<u32>", valor = { variante = { tipo = "Option<u32>", nombre = "Some", datos = [{ entero = 14 }] } } },
+]
+narracion = "Un apartado con algo dentro."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "declarar", variable = "vacio", tipo = "Option<u32>", valor = { variante = { tipo = "Option<u32>", nombre = "None" } } },
+]
+narracion = "Y otro vacío. Un `None` dice que no hay nada, pero no dice por qué."
+
+[[paso]]
+linea = 4
+ops = [
+    { op = "usar", variable = "lleno" },
+    { op = "declarar", variable = "uno", valor = { variante = { tipo = "Result<u32, &str>", nombre = "Ok", datos = [{ entero = 14 }] } } },
+]
+narracion = "`ok_or` hace de cada apartado un telegrama. Como había algo, sale un `Ok` con el 14. El motivo no ha hecho falta."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "vacio" },
+    { op = "declarar", variable = "otro", valor = { variante = { tipo = "Result<u32, &str>", nombre = "Err", datos = [{ literal = "nada en el 5" }] } } },
+]
+narracion = "Aquí no había nada, así que sale un `Err` con el motivo que se le ha dado."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "usar", variable = "uno" },
+    { op = "usar", variable = "otro" },
+    { op = "imprimir", texto = "Ok(14) y Err(\"nada en el 5\")" },
+]
+narracion = "Los dos telegramas, con `{:?}`. Ahora sí se les puede poner un `?` en una función que devuelva un `Result`."
