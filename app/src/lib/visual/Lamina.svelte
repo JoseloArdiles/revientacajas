@@ -429,8 +429,11 @@
 		min-height: 2.5em;
 		font-family: var(--fuente-codigo);
 	}
+	/* Una línea larga baja a la siguiente: con barra de desplazamiento, en el móvil empujaría la página entera. */
 	.terminal pre {
 		margin: 0;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
 	}
 	.terminal .vacia {
 		color: var(--texto-tenue);

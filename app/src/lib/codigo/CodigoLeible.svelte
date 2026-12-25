@@ -238,7 +238,8 @@
 						{@const espacios = i === 0 ? sangria(linea) : 0}
 						{#if espacios > 0}<span class="sangria">{trozo.texto.slice(0, espacios)}</span
 							>{/if}{#if trozo.texto.length > espacios}<span class={[trozo.clase, trozo.zona && 'zona']}
-								>{trozo.texto.slice(espacios)}</span
+								>{#each trozo.texto.slice(espacios).split(/(->)/) as parte, n (n)}{#if n % 2}<span class="flecha">{parte}</span
+										>{:else}{parte}{/if}{/each}</span
 							>{/if}
 					{/if}
 				{/each}{#if relacionada}<span class="solo-lector"> (línea relacionada con el error)</span
@@ -435,6 +436,10 @@
 	.partida li::before,
 	.partida li > * {
 		text-indent: 0;
+	}
+	/* Sin esto, el navegador ve un guion y puede partir `->` por la mitad. */
+	.flecha {
+		white-space: nowrap;
 	}
 	.marca {
 		position: absolute;
