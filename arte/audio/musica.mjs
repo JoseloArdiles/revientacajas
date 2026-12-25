@@ -1,4 +1,4 @@
-// La música (plan 5.13.4): once piezas de una sola pista, escritas aquí nota a nota.
+// La música (plan 5.13.4): doce piezas de una sola pista, escritas aquí nota a nota.
 //
 // Todas salen del mismo motivo, el de «El golpe del siglo»: re, la, mi, fa. Son los cuatro números de una combinación,
 // así que va a un lado, vuelve, y se queda en el último: tic, tic, tic y clac. Encaja en casi cualquier acorde de re
@@ -202,6 +202,13 @@ const DE_ACOMPANNAR = ['fa3+la3+re4', 'sol3+sib3+do4 fa3+la3+do4', 'fa3+sib3+re4
 /** El paso de la caja, y el del bombo, que en el cuarto compás entra tarde: siempre hay uno que pierde el paso. */
 const PASO = 'x:1 x:.5*0.45 x:.5*0.6 x:1*0.85 x:.25*0.4 x:.25*0.5 x:.5*0.65';
 const BOMBO = juntos(veces(3, 'x:2 x:2*0.7'), 'x:2 -:.5 x:1.5*0.7', veces(3, 'x:2 x:2*0.7'));
+
+/** La mano izquierda del Gran Hotel: cada acorde, dos toques cortos, y nunca donde se esperan. Cada letra es un compás distinto. */
+const TOQUES = { a: 'A:1*0.9 -:.5 A:1*0.7 -:1.5', b: '-:1.5 A:.5*0.8 -:1.5 A:.5*0.7', c: '-:.5 A:1*0.8 -:2.5', d: 'A:2*0.7 -:2' };
+const deSalon = (dibujo, acordes) =>
+	juntos(...acordes.split(' ').map((acorde, i) => TOQUES[dibujo[i]].replaceAll('A', acorde)));
+/** Las cuatro notas del motivo, desde el bajo de cada acorde: el estante lleno, que va de un sitio a otro. */
+const ESTANTE = 're2 la2 mi2 fa2 | sol2 re3 la2 si2 | do2 sol2 re2 mi2 | fa2 do3 sol2 la2 | sib1 fa2 do2 re2';
 
 /** Un compás de la mano izquierda en El Puerto: el acorde, tres veces, y la última más corta. */
 const pasoLento = (acorde) => `${acorde}:1.5 ${acorde}:1.5*0.7 ${acorde}:1*0.6`;
@@ -912,6 +919,78 @@ export const PIEZAS = {
 				// Al firmar, el tampón y el papel.
 				instrumento: bombo, lado: 0.52, nivel: -27, eco: 0.4, torpe: 0.006,
 				que: juntos(BOMBO, 'x:2 x:1.5*0.7 x:.5*0.4', veces(6, '-:4'), 'x:2 x:2*0.7', 'x:2 x:1*0.45 x:1', veces(2, '-:4'), BOMBO, 'x:2*0.9 x:2*0.7')
+			}
+		]
+	},
+
+	/**
+	 * El Gran Hotel: el trío del salón, piano, contrabajo y escobillas, en la forma de siempre: una parte, la misma, otra
+	 * distinta y vuelta a la primera, ocho compases cada una. La melodía es un estante que se va llenando: el primer compás
+	 * tiene una nota del motivo, re; el segundo, dos, re, la; luego, tres; luego, las cuatro. En el quinto ya no cabe, y el
+	 * estante entero se muda a uno con el doble de sitio. La parte distinta es el ascensor: el bajo sube un piso por compás, el
+	 * piano, con él, y al llegar arriba se paran los dos. Al final el estante lo lleva el bajo, de acorde en acorde, y el piano
+	 * va devolviendo lo suyo: cuatro notas, tres, dos, una. Que es como empieza.
+	 */
+	p10: {
+		nombre: 'p10_musica',
+		subtitulo: 'música: trío de piano, contrabajo y escobillas',
+		ritmo: { ppm: 120, pulsos: 4, compases: 32 },
+		balanceo: 0.64,
+		sala: { cola: 1.3, brillo: 1900 },
+		voces: [
+			{
+				instrumento: piano, lado: 0.6, abre: 0.05, nivel: -20.5, ligado: 0.98, torpe: 0.012,
+				que: `
+					re4:2 -:2 | re4:.5 la4:2 -:1.5 | re4:.5 la4:.5*0.9 mi4:2 -:1 | re4:.5 la4:.5*0.9 mi4:.5 fa4:2 -:.5 |
+					re4:.5*0.9 la4:.5*0.8 mi4:.5*0.9 fa4:1.5*0.9 -:1 | sol4:.5 re5:.5*0.9 la4:.5 sib4:1.5 -:1 |
+					la4:1.5*0.9 sol4:.5*0.7 mi4:1*0.8 do#4:1*0.7 | re4:2.5*0.8 -:1.5 |
+					re5:1.5*0.9 -:.5 do5:.5*0.6 la4:.5*0.6 fa4:1*0.6 | re5:.5*0.9 la5:1.5*0.8 -:.5 fa5:.5*0.6 re5:.5*0.6 si4:.5*0.6 |
+					re5:.5*0.9 la5:.5*0.8 mi5:1.5*0.9 re5:.5*0.6 sib4:.5*0.6 sol4:.5*0.6 | re5:.5*0.9 la5:.5*0.8 mi5:.5*0.9 fa5:1.5*0.9 -:1 |
+					re5:.5*0.9 do5:.5*0.7 la4:1*0.8 fa4:.5*0.7 sol4:1.5*0.8 | sib4:1.5*0.9 sol4:.5*0.7 re5:1.5*0.9 sib4:.5*0.7 |
+					do#5:1*0.9 la4:.5*0.7 sol4:.5*0.7 mi4:1*0.8 sol4:1*0.7 | fa4:2.5*0.8 -:1.5 |
+					-:.5 re4:.5*0.6 fa4:.5*0.7 sib4:2*0.9 -:.5 | -:.5 mi4:.5*0.6 sol4:.5*0.7 do5:2*0.9 -:.5 |
+					-:.5 fa4:.5*0.6 la4:.5*0.7 re5:2*0.9 -:.5 | -:.5 sol4:.5*0.6 sib4:.5*0.7 mi5:2*0.9 -:.5 |
+					-:.5 la4:.5*0.6 do5:.5*0.7 fa5:2*0.9 -:.5 | -:.5 sib4:.5*0.6 re5:.5*0.7 sol5:2*0.9 -:.5 |
+					-:.5 do5:.5*0.6 fa5:.5*0.7 la5:2.5*0.8 | -:2 sol4:.5*0.6 mi4:.5*0.6 do#4:1*0.6 |
+					re4:.5*0.9 la4:.5*0.8 mi4:.5*0.9 fa4:1.5*0.9 -:1 | re4:.5*0.9 la4:.5*0.8 mi4:2*0.9 -:1 | re4:.5*0.9 la4:2*0.9 -:1.5 | re4:2.5*0.9 -:1.5 |
+					-:1 re5:.5*0.8 do5:.5*0.7 la4:1*0.8 fa4:1*0.7 | sol4:1.5*0.8 sib4:.5*0.7 re5:2*0.8 |
+					do#5:1.5*0.8 la4:.5*0.6 mi4:1*0.7 sol4:1*0.6 | la4:1.5*0.6 -:2.5`
+			},
+			{
+				instrumento: piano, lado: 0.44, abre: 0.05, nivel: -25.5, eco: 1.1, ligado: 0.85, torpe: 0.01,
+				que: juntos(
+					deSalon('bcbacbad', 'fa3+la3+do4 fa3+la3+si3 mi3+sib3+re4 la3+do4+re4 fa3+la3+re4 sol3+sib3+re4 sol3+do#4 fa3+la3+do4'),
+					deSalon('acbaabcd', 'fa3+la3+do4 fa3+la3+si3 mi3+sib3+re4 la3+do4+re4 fa3+la3+re4 sol3+sib3+re4 sol3+do#4 la3+re4'),
+					deSalon('dddddddc', 'fa3+sib3 sol3+do4 la3+re4 sib3+mi4 la3+do4 sib3+re4 la3+do4 sol3+do#4'),
+					deSalon('cbcbacac', 'la3+do4 fa3+si3 mi3+sib3 la3+do4 fa3+la3+re4 sol3+sib3+re4 sol3+do#4 sol3+do#4')
+				)
+			},
+			{
+				// A dos por compás, luego andando; en el ascensor, un piso por compás; y al final, el motivo entero en cada uno.
+				instrumento: contrabajo, nivel: -21.5, eco: 0.3, ligado: 0.95,
+				que: `
+					re2:2 la1:1.5*0.9 re2:.5*0.6 | sol1:2 re2:1.5*0.9 sol1:.5*0.6 | do2:2 sol2:1.5*0.9 do2:.5*0.6 | fa2:2 do2:1*0.9 la1:1*0.8 |
+					sib1:2 fa2:1*0.9 re2:1*0.8 | mi2:2 sib1:1*0.9 sol1:1*0.8 | la1:2 mi2:1*0.9 do#2:1*0.8 | re2:2 la1:1*0.9 do2:1*0.8 |
+					re2:1 fa2:1*0.9 la2:1*0.9 fa2:1*0.8 | sol2:1 re2:1*0.9 sol1:1*0.9 si1:1*0.8 | do2:1 re2:1*0.9 mi2:1*0.9 sol2:1*0.8 | fa2:1 la2:1*0.9 do3:1*0.9 la2:1*0.8 |
+					sib2:1 fa2:1*0.9 re2:1*0.9 fa2:1*0.8 | mi2:1 sol2:1*0.9 sib2:1*0.9 sol2:1*0.8 | la2:1 mi2:1*0.9 do#2:1*0.9 la1:1*0.8 | re2:1 la1:1*0.9 re2:1*0.9 la1:1*0.8 |
+					sol1:2.5 sol1:.5*0.6 re2:1*0.8 | la1:2.5 la1:.5*0.6 mi2:1*0.8 | sib1:2.5 sib1:.5*0.6 fa2:1*0.8 | do2:2.5 do2:.5*0.6 sol2:1*0.8 |
+					re2:2.5 re2:.5*0.6 la2:1*0.8 | mi2:2.5 mi2:.5*0.6 sib2:1*0.8 | fa2:3.5 -:.5 | la1:2.5*0.9 -:1.5 |
+					${ESTANTE.replace(/(\w+) (\w+) (\w+) (\w+)/g, '$1:1 $2:1*0.9 $3:1*0.9 $4:1*0.9')} | mi2:1 sib2:1*0.9 sol2:1*0.9 re2:1*0.8 |
+					la1:1 mi2:1*0.9 si1:1*0.9 do#2:1*0.9 | la1:1 mi2:1*0.8 la1:1*0.8 do#2:1*0.7`
+			},
+			{
+				instrumento: barrido, lado: 0.38, nivel: -37, eco: 0.5, torpe: 0.012,
+				que: `${veces(8, 'x:2 x:2*0.8')} | ${veces(8, 'x:1 x:1*0.8 x:1 x:1*0.8')} | ${veces(7, 'x:2 x:2*0.8')} | x:4*0.7 | ${veces(8, 'x:1 x:1*0.8 x:1 x:1*0.8')}`
+			},
+			{
+				// El dos y el cuatro, con su corchea de antes. Con el ascensor parado se quedan solas.
+				instrumento: toque, lado: 0.38, nivel: -32, eco: 0.5, torpe: 0.005,
+				que: juntos(
+					veces(3, '-:1 x:1 -:1 x:1 | -:1 x:1 -:.5 x:.5*0.5 x:1'), '-:1 x:1 -:1 x:1', '-:1 x:1 -:.5 x:.5*0.5 x:.5 x:.5*0.6',
+					veces(3, 'x:1*0.5 x:.5 x:.5*0.5 x:1*0.5 x:.5 x:.5*0.5 | x:1*0.5 x:1 x:1*0.5 x:.5 x:.5*0.5'), 'x:1*0.5 x:.5 x:.5*0.5 x:1*0.5 x:.5 x:.5*0.5', 'x:1*0.5 x:1 x:.5*0.6 x:.5*0.7 x:1*0.8',
+					veces(7, '-:3 x:.5*0.8 x:.5*0.5'), 'x:.5*0.8 x:.5*0.5 -:1 x:.5*0.7 x:.5*0.5 x:.5*0.8 x:.5',
+					veces(3, 'x:1*0.5 x:.5 x:.5*0.5 x:1*0.5 x:.5 x:.5*0.5 | x:1*0.5 x:1 x:1*0.5 x:.5 x:.5*0.5'), 'x:1*0.5 x:.5 x:.5*0.5 x:1*0.5 x:1', 'x:1*0.5 x:1*0.8 -:1 x:1*0.6'
+				)
 			}
 		]
 	}

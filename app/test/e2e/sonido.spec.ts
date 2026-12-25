@@ -720,16 +720,18 @@ test('en el juego, cada sitio tiene su música, y se aparta al leer', async ({ p
 		[6, 'El Archivo Municipal', [36, 66]],
 		[7, 'La Jefatura', [34, 62.5]],
 		[8, 'Casino Oriente', [36, 64]],
-		[9, 'El Ayuntamiento', [36, 65]]
+		[9, 'El Ayuntamiento', [36, 65]],
+		[10, 'Gran Hotel Continental', [36, 64]]
 	] as const) {
 		await page.goto('/plano');
 		await page.getByRole('heading', { level: 1 }).click();
 		pedidos.length = 0;
 		await page.getByRole('link', { name: `Parada ${parada}: ${nombre}` }).click();
 		await expect.poll(bucles, { timeout: 15_000 }).toEqual(duraciones);
-		expect(pedidos.filter((p) => p.startsWith('/audio/p0')).map((p) => p.split('.')[0])).toEqual([
-			`/audio/p0${parada}_ambiente`,
-			`/audio/p0${parada}_musica`
+		const suyo = `/audio/p${String(parada).padStart(2, '0')}`;
+		expect(pedidos.filter((p) => p.startsWith('/audio/p')).map((p) => p.split('.')[0])).toEqual([
+			`${suyo}_ambiente`,
+			`${suyo}_musica`
 		]);
 	}
 	expect(problemas).toEqual([]);

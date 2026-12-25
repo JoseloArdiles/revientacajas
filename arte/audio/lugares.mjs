@@ -3,14 +3,17 @@
 // báscula; en la Calle de los Oficios, una lima y una máquina de coser; en las Cocheras, un tranvía que toma la curva y
 // su campana; en el Puerto, un cabo que se tensa, una grúa y una sirena de niebla; en el Archivo, alguien que pasa
 // páginas, un cajón y un sello; en la Jefatura, un teléfono y una radio; en el Casino, una ruleta, unas fichas y un
-// vaso, y en el Ayuntamiento, una ventanilla que se abre y unos sellos, pero tan flojos que hay que buscarlos.
+// vaso; en el Ayuntamiento, una ventanilla que se abre y unos sellos, y en el Gran Hotel, un ascensor, un timbre y un piano
+// en el salón, pero tan flojos que hay que buscarlos.
 //
 // La lluvia no es ruido: son miles de golpes pequeños. Lo que la distingue del siseo de una radio es que se oyen
 // sueltas las gotas de cerca, cada una en su sitio y con la nota de lo que moja: chapa, cristal, un charco.
+import { hercios, piano } from './instrumentos.mjs';
 import {
 	BARRA,
 	barrer,
 	conForma,
+	COPA,
 	DISCO,
 	eco,
 	EN_BUCLE,
@@ -460,6 +463,99 @@ function turno(azar, donde, cuando, volumen, lado) {
 		const paleta = golpear(azar, [[540, 1, 0.02], [1180, 0.7, 0.012], [2050, 0.3, 0.007]], { blando: 0.6, roce: 0.22, tono: 1900, varia: 0.06 });
 		donde.poner(paleta, cuando + luego, volumen * 0.55 * cuanto, lado);
 	}
+}
+
+/**
+ * El ascensor de reja. Alguien cierra la reja, que traquetea y se aprieta al llegar al tope; arranca el motor, que zumba en
+ * la, como los cables; pasa un piso tras otro, cada vez más lejos, y se para. `sube` son los segundos de viaje. Lo de `aqui`
+ * se oye al lado, y lo de `arriba`, por el hueco.
+ */
+function ascensor(azar, aqui, arriba, cuando, { sube, volumen, lado }) {
+	const reja = (donde, desde, dura, cuanto) => {
+		const tijeras = tirones(azar, dura, (t) => 17 + (30 * t) / dura, 0.3);
+		const laton = resonar(tijeras, [[410, 0.8, 0.034], [830, 1, 0.026], [1420, 0.6, 0.017], [2210, 0.3, 0.01]]);
+		donde.poner(conForma(laton, porPuntos([[0, 0], [dura * 0.2, 0.7], [dura * 0.85, 1], [dura, 0]])), desde, volumen * 0.14 * cuanto, lado);
+		const tope = [[146, 1, 0.13], [305, 0.8, 0.09], [670, 0.45, 0.06], [1260, 0.2, 0.05]];
+		donde.poner(golpear(azar, tope, { blando: 1.3, varia: 0.05 }), desde + dura - 0.02, volumen * cuanto, lado);
+	};
+	reja(aqui, cuando, 0.85, 1);
+	const sale = cuando + 1.7;
+	const rele = (donde, desde, cuanto) =>
+		donde.poner(golpear(azar, [[92, 1, 0.16], [184, 0.9, 0.11], [372, 0.5, 0.06], [790, 0.2, 0.03]], { blando: 2, varia: 0.04 }), desde, volumen * cuanto, lado);
+	rele(aqui, sale, 0.7);
+	// El motor coge su nota al arrancar y la suelta al frenar. Mientras, la cabina se aleja.
+	const nota = porPuntos([[0, 0.55], [0.9, 1], [sube - 0.8, 1], [sube, 0.5]]);
+	const suena = porPuntos([[0, 0], [0.4, 1], [sube * 0.6, 0.7], [sube - 0.5, 0.5], [sube, 0]]);
+	const motor = vacio(sube);
+	let giro = 0;
+	for (let i = 0; i < motor.length; i++) {
+		const t = i / RITMO;
+		giro += (2 * Math.PI * 110 * nota(t)) / RITMO;
+		const late = 1 + 0.16 * Math.sin(2 * Math.PI * 6.3 * t);
+		motor[i] = suena(t) * late * [1, 0.8, 0.5, 0.34, 0.2, 0.12].reduce((s, v, n) => s + v * Math.sin((n + 1) * giro), 0);
+	}
+	aqui.poner(filtrar(motor, 'graves', 620), sale, volumen * 0.13, lado);
+	// Las guías rozan, y en cada piso hay un tope que suena al pasar.
+	aqui.poner(conForma(entreFrecuencias(ruido(azar, sube), 160, 620), suena), sale, volumen * 0.2, lado);
+	for (let t = 1.5; t < sube - 0.7; t += 1.6) {
+		const piso = golpear(azar, [[205, 1, 0.06], [440, 0.7, 0.04], [1010, 0.25, 0.022]], { blando: 1, varia: 0.05 });
+		aqui.poner(piso, sale + t, volumen * 0.55 * suena(t), lado);
+	}
+	rele(arriba, sale + sube - 0.05, 0.9);
+	reja(arriba, sale + sube + 0.9, 0.95, 0.8);
+}
+
+/**
+ * El timbre de recepción: el botón, que baja, y la copa. Uno solo y sin brillo. En la caja, dos seguidos son la alarma, y uno
+ * agudo quiere decir «no compila»: este es más grave que los dos y viene de la otra punta del vestíbulo.
+ */
+function timbre(azar, donde, cuando, volumen, lado) {
+	donde.poner(golpear(azar, [[310, 1, 0.03], [640, 0.5, 0.018]], { blando: 1.2, varia: 0.05 }), cuando, volumen * 0.5, lado);
+	const copa = latiendo(modosDe(698, COPA, 1, 0.8, { baja: 1.5, apaga: 1 }), 0.003);
+	donde.poner(golpear(azar, copa, { blando: 0.9, varia: 0.003 }), cuando + 0.012, volumen, lado);
+}
+
+/** Alguien que cruza la moqueta: del zapato no queda nada, solo el peso, y de vez en cuando una tabla. */
+function pisadas(azar, donde, cuando, cuantas, { cada, volumen, de, a }) {
+	const suela = varias(6, () => golpear(azar, [[74, 1, 0.07], [131, 0.8, 0.05], [246, 0.35, 0.03]], { blando: 7, varia: 0.08 }));
+	const roce = varias(4, () => conForma(entreFrecuencias(ruido(azar, 0.16), 260, 1100), porPuntos([[0, 0], [0.05, 1], [0.16, 0]])));
+	for (let i = 0; i < cuantas; i++) {
+		const [t, lado] = [cuando + i * cada + azar.entre(-0.02, 0.02), de + ((a - de) * i) / Math.max(1, cuantas - 1)];
+		donde.poner(suela[i % 6], t, volumen * azar.entre(0.75, 1), lado);
+		donde.poner(roce[i % 4], t + 0.03, volumen * 0.05 * azar.entre(0.6, 1), lado);
+	}
+}
+
+/** Una maleta que se deja en el suelo: el cuero, lo que lleva dentro y, detrás, el asa que cae. */
+function maleta(azar, donde, cuando, volumen, lado) {
+	donde.poner(golpear(azar, [[82, 1, 0.12], [147, 0.8, 0.08], [266, 0.4, 0.05]], { blando: 6, varia: 0.05 }), cuando, volumen, lado);
+	for (const [luego, cuanto] of [[0.17, 0.3], [0.24, 0.14]]) {
+		donde.poner(golpear(azar, [[520, 1, 0.02], [1130, 0.6, 0.012], [1960, 0.25, 0.007]], { blando: 0.8, varia: 0.08 }), cuando + luego, volumen * cuanto, lado);
+	}
+}
+
+/** Una llave con su chapa, que vuelve al mostrador: la chapa da en la madera y las dos tintinean, muy poco. */
+function llave(azar, donde, cuando, volumen, lado) {
+	donde.poner(golpear(azar, [[230, 1, 0.05], [470, 0.7, 0.03]], { blando: 1.4, varia: 0.05 }), cuando, volumen * 0.7, lado);
+	for (const [luego, cuanto] of [[0, 1], [0.06, 0.55], [0.1, 0.4], [0.19, 0.3]]) {
+		const chapa = modosDe(azar.cerca(1130, 0.1), BARRA, 1, 0.07, { baja: 1.1, apaga: 0.9 });
+		donde.poner(golpear(azar, chapa, { blando: 0.5, varia: 0.03 }), cuando + luego, volumen * 0.5 * cuanto, lado);
+	}
+}
+
+/** La puerta giratoria: entra alguien, y las hojas siguen pasando solas, cada vez más despacio. Sus cepillos barren el aire. */
+function giratoria(azar, donde, cuando, volumen, lado) {
+	for (let i = 0, t = cuando, dura = 0.55; i < 6; i++, t += dura * 0.92, dura *= 1.17) {
+		const aire = barrer(ruido(azar, dura), (x) => 260 + 420 * Math.sin((Math.PI * x) / dura), 0.7);
+		donde.poner(conForma(aire, porPuntos([[0, 0], [dura * 0.45, 1], [dura, 0]])), t, volumen * 0.8 ** i, lado);
+	}
+}
+
+/** Alguien que toca el piano en otra sala. Cada nota es `[cuándo, cuál, cuánto dura, con qué fuerza]`. */
+function pianoLejos(azar, segundos, notas) {
+	const salon = new Lienzo(segundos, EN_BUCLE);
+	for (const [cuando, nota, dura, fuerza = 0.5] of notas) salon.poner(piano(azar, hercios(nota), dura, fuerza), cuando + azar.entre(-0.02, 0.02), fuerza);
+	return salon.datos;
 }
 
 /** Le pone el eco del sitio a todo lo que hay puesto. */
@@ -924,6 +1020,61 @@ export const LUGARES = {
 			s.sumar(eco(junto, { cola: 3.1, brillo: 1300, ...EN_BUCLE }), 0.02);
 			// El aire de la cúpula y, detrás del cristal, la ciudad.
 			s.sumar(cortina(azar, T, 180, 1100, 0.3), 0.024);
+			s.sumar(cortina(azar, T, 70, 230, 0.4), 0.06);
+			return s.canales;
+		}
+	},
+	/**
+	 * El Gran Hotel Continental: un vestíbulo con moqueta, que se come los pasos. En una vuelta llega alguien, llama una vez al
+	 * timbre y le dan su llave; sube en el ascensor, que se oye irse y pararse arriba; el mozo deja una maleta, y al final gira
+	 * la puerta y entra otro. En el salón, detrás de dos paredes, alguien toca el piano para sí: solo cinco notas, las que caben
+	 * en cualquier acorde de la música, porque las dos cosas suenan a la vez.
+	 */
+	p10: {
+		nombre: 'p10_ambiente',
+		subtitulo: 'un piano en el salón; el ascensor de reja sube y se para',
+		opus: '40k',
+		aac: '64k',
+		hacer(azar) {
+			const T = 36;
+			const s = new Sitio(T);
+			// Lo del vestíbulo, a unos pasos: moqueta, cortinas y sillones. Nada chasquea.
+			const sala = new Sitio(T);
+			pisadas(azar, sala, 1.4, 5, { cada: 0.6, volumen: 0.13, de: 0.6, a: 0.34 });
+			hoja(azar, sala, 6.6, 0.1, 0.24);
+			llave(azar, sala, 8.4, 0.14, 0.26);
+			pisadas(azar, sala, 9.4, 5, { cada: 0.62, volumen: 0.13, de: 0.32, a: 0.5 });
+			pisadas(azar, sala, 22.6, 6, { cada: 0.56, volumen: 0.15, de: 0.8, a: 0.42 });
+			maleta(azar, sala, 26.2, 0.13, 0.38);
+			hoja(azar, sala, 28.9, 0.09, 0.22);
+			giratoria(azar, sala, 30.6, 0.1, 0.86);
+			s.sumar(sala.canales.map((c) => filtrar(filtrar(c, 'graves', 2300, EN_BUCLE), 'graves', 3400, EN_BUCLE)), 0.6);
+			// El ascensor, al fondo, y lo que baja por su hueco. Y el timbre, en la otra punta.
+			const [fondo, hueco] = [new Sitio(T), new Sitio(T)];
+			ascensor(azar, fondo, hueco, 12.8, { sube: 6.6, volumen: 0.11, lado: 0.54 });
+			timbre(azar, fondo, 4.9, 0.06, 0.2);
+			s.sumar(fondo.canales.map((c) => filtrar(filtrar(c, 'graves', 1500, EN_BUCLE), 'graves', 2300, EN_BUCLE)), 0.62);
+			s.sumar(hueco.canales.map((c) => filtrar(filtrar(c, 'graves', 620, EN_BUCLE), 'graves', 1000, EN_BUCLE)), 0.6);
+			// Una sala grande, pero llena de tela: el eco se acaba pronto.
+			conEco(s, { cola: 0.95, brillo: 1500 }, 0.34);
+			// El piano del salón. Las paredes le quitan el ataque y dejan la nota.
+			const salon = pianoLejos(azar, T, [
+				[0.6, 'fa2', 3.4, 0.4], [0.9, 'la3', 3, 0.35], [1.2, 'do4', 2.8, 0.35], [2, 'la4', 0.7], [2.6, 'do5', 1.8, 0.55], [4.4, 'sol4', 0.6, 0.45], [5, 'la4', 2.4],
+				[8, 're3', 3.4, 0.4], [8.3, 'fa3', 3, 0.35], [8.6, 'do4', 2.8, 0.35], [9.4, 'fa4', 0.7, 0.45], [10, 'la4', 0.7], [10.6, 're5', 1.7, 0.55], [12.4, 'do5', 0.6, 0.45], [13, 'la4', 2.6, 0.45],
+				[19.8, 'sol2', 3.6, 0.38], [20.1, 're3', 3.2, 0.35], [20.4, 'la3', 3, 0.35], [21.2, 're4', 0.7, 0.45], [21.8, 'la4', 0.7], [22.4, 'sol4', 2, 0.5],
+				[25.4, 'do3', 3.4, 0.4], [25.7, 'sol3', 3, 0.35], [26.6, 're4', 0.7, 0.45], [27.2, 'sol4', 0.7], [27.8, 'do5', 1.7, 0.5], [29.6, 'la4', 0.6, 0.45], [30.2, 'fa4', 3.4, 0.45], [30.4, 'fa2', 3.8, 0.36]
+			]);
+			const detras = filtrar(filtrar(salon, 'graves', 780, EN_BUCLE), 'graves', 1200, EN_BUCLE);
+			s.poner(detras, 0, 0.065, 0.12);
+			s.sumar(eco(detras, { cola: 1.9, brillo: 1300, ...EN_BUCLE }), 0.06);
+			// Cinco personas en los sillones, que hablan bajo, y el aire.
+			const gente = new Sitio(T);
+			for (let i = 0; i < 5; i++) {
+				const [voz, boca] = i % 2 ? [azar.entre(178, 226), 1.16] : [azar.entre(98, 136), 1];
+				charlar(azar, gente, { voz, boca, volumen: azar.entre(0.5, 1), lado: 0.2 + 0.15 * ((i * 2) % 5) });
+			}
+			s.sumar(gente.canales.map((c) => filtrar(filtrar(c, 'graves', 560, EN_BUCLE), 'graves', 950, EN_BUCLE)), 0.018);
+			s.sumar(cortina(azar, T, 180, 1000, 0.3), 0.03);
 			s.sumar(cortina(azar, T, 70, 230, 0.4), 0.06);
 			return s.canales;
 		}

@@ -282,6 +282,23 @@ export const MANIFIESTO: Manifiesto = {
 				pista: { webm: '/audio/p09_musica.54f91b92.webm', m4a: '/audio/p09_musica.63704efd.m4a' },
 				subtitulo: 'música: marcha de tuba y flauta'
 			}
+		},
+		p10: {
+			ambiente: {
+				archivos: {
+					webm: '/audio/p10_ambiente.4ff4ed4d.webm',
+					m4a: '/audio/p10_ambiente.3c7d5e76.m4a'
+				},
+				inicio: 0.1,
+				duracion: 36,
+				subtitulo: 'un piano en el salón; el ascensor de reja sube y se para'
+			},
+			musica: {
+				ritmo: { ppm: 120, pulsos: 4, compases: 32 },
+				inicio: 0.1,
+				pista: { webm: '/audio/p10_musica.e52bc2d7.webm', m4a: '/audio/p10_musica.c24204bf.m4a' },
+				subtitulo: 'música: trío de piano, contrabajo y escobillas'
+			}
 		}
 	}
 };
