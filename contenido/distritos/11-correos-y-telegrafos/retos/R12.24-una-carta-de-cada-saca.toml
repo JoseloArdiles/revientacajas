@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.24"
+tipo = "predecir_salida"
+titulo = "Una carta de cada saca"
+nivel = "N2"
+conceptos = ["C12.1", "C12.2"]
+estado = "borrador"
+enunciado = "Que una saca llegue vacía pasa a diario. Que llegue con más de 50 cartas, nunca: no caben. ¿Qué imprime este programa?"
+codigo = '''
+fn sacar(cartas: u32) -> Result<u32, String> {
+    if cartas == 0 {
+        return Err(String::from("está vacía"));
+    }
+    if cartas > 50 {
+        panic!("en una saca no caben {cartas}");
+    }
+    Ok(cartas - 1)
+}
+
+fn main() {
+    for cartas in [12, 0, 80, 3] {
+        println!("{:?}", sacar(cartas));
+    }
+}
+'''
+libro = "9.3"
+explicacion = """
+Con 0, la función contesta con un [[err|`Err`]]: `main` lo imprime, y el bucle sigue. Con 80 no contesta nadie. Si llega ese número, el programa
+está mal en otra parte, y [[panic|`panic!`]] lo para: ni se imprime esa vuelta ni se llega a la del 3. Que la firma prometa un `Result` no cambia nada.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Aquí hay dos maneras de decir que algo no puede ser. ¿Con cuál de ellas sigue el bucle?" },
+    { herramienta = "rayos_x", texto = "Sigue las cuatro vueltas. ¿En cuál se entra en cada `if`?", lineas = [2, 5, 12] },
+    { herramienta = "chuleta", texto = "Con `{:?}`, un telegrama se imprime entero, comillas incluidas: `Ok(5)`, `Err(\"cerrado\")`. Después de un pánico no se imprime nada." },
+]
+
+[verificacion]
+resultado = "panico"
+salida = '''
+Ok(11)
+Err("está vacía")
+'''
+panico = { linea = 6, mensaje = "en una saca no caben 80" }
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Ok(11)
+Err("está vacía")
+Err("en una saca no caben 80")
+Ok(2)
+'''
+malentendido = "panic-es-un-return"
+feedback = "La saca vacía está bien. Pero `panic!` no hace un `Err` con su mensaje ni vuelve a `main`: el programa se para ahí."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Ok(11)
+Err("está vacía")
+Ok(2)
+'''
+malentendido = "panic-es-un-return"
+feedback = "Con 80 no se salta una vuelta: `panic!` para el programa entero, y a la del 3 no se llega."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Ok(11)
+'''
+panico = true
+malentendido = "un-err-para-el-programa"
+feedback = "Hay un pánico, sí, pero más tarde. Con la saca vacía vuelve un `Err`, `main` lo imprime, y el bucle sigue."

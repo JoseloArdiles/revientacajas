@@ -658,7 +658,7 @@ id = "unwrap"
 termino = "`unwrap()`"
 original = "unwrap"
 metafora = "abrir el apartado a lo bruto"
-definicion = "Saca el valor sin mirar si lo hay. Con `None`, el programa entra en pánico."
+definicion = "Saca el valor sin mirar si lo hay. Si no lo hay, el programa entra en pánico."
 libro = "6.1"
 distrito = "08-casino-oriente"
 
@@ -948,3 +948,111 @@ metafora = "buscar la percha, o colgar una"
 definicion = "Busca una clave en un `HashMap`. Con `.or_insert(0)`, si no está, la guarda con un 0. Da un `&mut` a su valor."
 libro = "8.3"
 distrito = "10-gran-hotel-continental"
+
+[[termino]]
+id = "result"
+termino = "`Result`"
+original = "Result"
+metafora = "un telegrama"
+definicion = "Un `enum` para lo que puede fallar: `Ok(valor)` si ha salido bien y `Err(motivo)` si no. Antes de usarlo, se abre."
+libro = "9.2"
+distrito = "11-correos-y-telegrafos"
+
+[[termino]]
+id = "ok"
+termino = "`Ok`"
+original = "Ok"
+metafora = "el telegrama con lo que se pidió"
+definicion = "La variante de `Result` que lleva el valor: `Ok(250)`. Si no hay nada que entregar, `Ok(())`."
+libro = "9.2"
+distrito = "11-correos-y-telegrafos"
+
+[[termino]]
+id = "err"
+termino = "`Err`"
+original = "Err"
+metafora = "el telegrama con el motivo"
+definicion = "La variante de `Result` que dice por qué no ha podido ser. No detiene nada: es una respuesta más."
+libro = "9.2"
+distrito = "11-correos-y-telegrafos"
+
+[[termino]]
+id = "panic"
+termino = "`panic!`"
+original = "panic!"
+metafora = "llamar tú a la inspectora"
+definicion = "Detiene el programa entero en esa línea, con tu mensaje. Es para fallos que solo pueden venir de un error al programar."
+libro = "9.1"
+distrito = "11-correos-y-telegrafos"
+
+[[termino]]
+id = "expect"
+termino = "`expect`"
+original = "expect"
+metafora = "abrir a lo bruto, con una nota"
+definicion = "Hace lo mismo que `unwrap()`, y si no hay valor añade tu nota al mensaje del pánico. La nota es para quien programa."
+libro = "9.2"
+distrito = "11-correos-y-telegrafos"
+
+[[termino]]
+id = "parse"
+termino = "`parse`"
+original = "parse"
+metafora = "sacar un número de un impreso"
+definicion = "Intenta sacar de un texto otro tipo, casi siempre un número. Contesta con un `Result`, porque puede no salir."
+libro = "9.2"
+distrito = "11-correos-y-telegrafos"
+
+[[termino]]
+id = "parse-int-error"
+termino = "`ParseIntError`"
+original = "ParseIntError"
+metafora = "el motivo que escribe la biblioteca"
+definicion = "El error que da `parse` cuando de un texto no sale un número entero. Se trae con `use std::num::ParseIntError;`."
+libro = "9.2"
+distrito = "11-correos-y-telegrafos"
+
+[[termino]]
+id = "interrogacion"
+termino = "operador `?`"
+original = "question mark operator"
+metafora = "el tubo neumático"
+definicion = "Detrás de un `Result`, saca el valor si es un `Ok`. Si es un `Err`, lo devuelve a quien llamó, y la función acaba ahí."
+libro = "9.2"
+distrito = "11-correos-y-telegrafos"
+
+[[termino]]
+id = "propagar"
+termino = "propagar un error"
+original = "propagate"
+metafora = "devolverlo por el tubo"
+definicion = "Devolver un error a quien llamó a la función, para que decida qué se hace con él."
+libro = "9.2"
+distrito = "11-correos-y-telegrafos"
+
+[[termino]]
+id = "ok-or"
+termino = "`ok_or`"
+original = "ok_or"
+metafora = "de apartado a telegrama"
+definicion = "Convierte un `Option` en un `Result`: `Some(x)` pasa a `Ok(x)`, y `None`, a un `Err` con el motivo que le des."
+libro = "9.2"
+distrito = "11-correos-y-telegrafos"
+
+[[termino]]
+id = "map-err"
+termino = "`map_err`"
+original = "map_err"
+metafora = "cambiar el motivo por otro"
+definicion = "Cambia el error que lleva un `Err` por otro. Un `Ok` pasa sin que nadie lo toque."
+libro = "9.2"
+distrito = "11-correos-y-telegrafos"
+
+[[termino]]
+id = "from"
+termino = "`From`"
+original = "From"
+metafora = "el traductor de telegramas"
+definicion = "Lo que usa `?` para cambiar un error por el que promete la firma. Si no sabe cambiarlo, no compila."
+libro = "9.2"
+distrito = "11-correos-y-telegrafos"

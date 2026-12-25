@@ -1,0 +1,66 @@
+#:schema ../../../esquema/reto.schema.json
+# Parte del `unwrap` y no del `?` a secas: con el `?`, la ficha del Escribano se enseña antes de contestar y ya propone `ok_or`.
+id = "R12.30"
+tipo = "arreglar"
+titulo = "La tarifa de la zona cinco"
+nivel = "N2"
+conceptos = ["C12.6", "C12.5"]
+personaje = "palanca"
+estado = "borrador"
+enunciado = "Cada zona tiene su precio por palabra, y los telegramas son de diez. La zona 5 no existe, y el Palanca abre sin mirar. ¿Qué hay que poner en la línea 2 para que la función conteste con un motivo?"
+codigo = '''
+fn precio(zonas: &[u32], n: usize) -> Result<u32, String> {
+    let monedas = zonas.get(n)@@abrir:.unwrap()@@;
+    Ok(monedas * 10)
+}
+
+fn main() {
+    let zonas = [2, 5, 9];
+    println!("{:?}", precio(&zonas, 1));
+    println!("{:?}", precio(&zonas, 5));
+}
+'''
+libro = "9.2"
+explicacion = """
+`get` da un apartado, y la firma promete un telegrama. A un apartado vacío le falta decir por qué, y eso lo pone [[ok-or|`ok_or`]]: el `None` pasa a
+ser un `Err` con tu motivo. Ese `Err` ya lo puede devolver [[interrogacion|`?`]], y si hay precio, lo saca.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué da `get` si no hay nada en esa posición? ¿Dice por qué?" },
+    { herramienta = "rayos_x", texto = "La firma promete un motivo de tipo `String`. En la línea de debajo, ¿lo pone alguien?", lineas = [1, 2] },
+    { herramienta = "chuleta", texto = "Si `llave` es un `Option<u32>`, `llave.ok_or(\"perdida\")` da `Err(\"perdida\")` cuando está vacío. Detrás ya puede ir un `?`." },
+]
+
+[verificacion]
+resultado = "panico"
+salida = '''
+Ok(50)
+'''
+panico = { linea = 2, mensaje = "called `Option::unwrap()` on a `None` value" }
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Ok(50)
+Err("sin tarifa")
+'''
+
+[[arreglar.propuestas]]
+zonas = { abrir = "?" }
+malentendido = "un-none-trae-su-motivo"
+feedback = "`?` abre un `Option` si la firma promete otro. Esta promete un `Result`, y un `None` no trae ningún motivo."
+
+[[arreglar.propuestas]]
+zonas = { abrir = ".ok_or(\"sin tarifa\")?" }
+correcta = true
+feedback = "Si no hay tarifa, sale el motivo, y `?` lo devuelve."
+
+[[arreglar.propuestas]]
+zonas = { abrir = ".map_err(|_| \"sin tarifa\")?" }
+malentendido = "ok-or-y-map-err-hacen-lo-mismo"
+feedback = "`map_err` cambia un motivo por otro, y un `Option` no trae ninguno. Aquí hay que ponerlo."
+
+[[arreglar.propuestas]]
+zonas = { abrir = ".unwrap_or(&0)" }
+malentendido = "un-valor-inventado-tapa-el-fallo"
+feedback = "Compila, y contesta `Ok(0)`: un telegrama gratis a una zona que no existe. Nadie se enteraría del fallo."

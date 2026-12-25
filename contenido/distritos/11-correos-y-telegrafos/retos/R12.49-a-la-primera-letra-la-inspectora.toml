@@ -1,0 +1,121 @@
+#:schema ../../../esquema/reto.schema.json
+# Último paso de J12m: dice lo que tiene que salir. La zona lleva el punto dentro para que se pueda probar también con un `?` a secas, que es lo
+# primero que se ocurre. El motivo se prepara en su línea, y así la del arreglo es corta y cabe en un móvil.
+id = "R12.49"
+tipo = "arreglar"
+titulo = "A la primera letra, la inspectora"
+nivel = "N2"
+conceptos = ["C12.6", "C12.3", "C12.4"]
+estado = "borrador"
+enunciado = "En la copia del Palanca, la `a` de `4a9` trae a la inspectora, y los tres textos que faltan se quedan sin interrogar. ¿Cómo tiene que quedar la zona marcada?"
+codigo = '''
+#[derive(Debug, PartialEq)]
+enum ErrorCombinacion {
+    Longitud { esperada: usize, recibida: usize },
+    NoEsDigito(char),
+    Repetido(u8),
+}
+
+fn leer_combinacion(
+    texto: &str,
+    longitud: usize,
+) -> Result<Vec<u8>, ErrorCombinacion> {
+    let mut digitos = Vec::new();
+    for c in texto.trim().chars() {
+        let motivo = ErrorCombinacion::NoEsDigito(c);
+        let d = c.to_digit(10)@@abrir:.unwrap()@@ as u8;
+        if digitos.contains(&d) {
+            return Err(ErrorCombinacion::Repetido(d));
+        }
+        digitos.push(d);
+    }
+    if digitos.len() != longitud {
+        return Err(ErrorCombinacion::Longitud {
+            esperada: longitud,
+            recibida: digitos.len(),
+        });
+    }
+    Ok(digitos)
+}
+
+fn main() {
+    for texto in [" 409", "4a9", "449", "40", "ñ12"] {
+        match leer_combinacion(texto, 3) {
+            Ok(digitos) => println!("{digitos:?}"),
+            Err(ErrorCombinacion::NoEsDigito(dato)) => {
+                println!("Sobra: {dato}");
+            }
+            Err(ErrorCombinacion::Repetido(dato)) => {
+                println!("Se repite: {dato}");
+            }
+            Err(ErrorCombinacion::Longitud { .. }) => {
+                println!("Tienen que ser 3");
+            }
+        }
+    }
+}
+'''
+libro = "9.2"
+explicacion = """
+`to_digit(10)` da un `Option<u32>`: con una letra, el apartado está vacío, y [[unwrap|`unwrap()`]] para el programa entero. [[ok-or|`ok_or(motivo)`]]
+lo convierte en un telegrama, y [[interrogacion|`?`]] se lo devuelve a quien preguntó. Si hay dígito, `as u8` lo guarda en un `u8`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Con una `a`, `to_digit(10)` no tiene ningún dígito que dar. ¿Quién tendría que enterarse, para poder seguir?" },
+    { herramienta = "rayos_x", texto = "La firma promete un motivo, y ya está preparado en su línea. El Escribano avisa de que no se usa.", lineas = [11, 14, 15] },
+    { herramienta = "chuleta", texto = "Si `sala` es un `Option<u32>`, `sala.ok_or(\"cerrada\")` da `Ok(4)` con `Some(4)`, y `Err(\"cerrada\")` con `None`." },
+]
+
+[verificacion]
+resultado = "panico"
+avisos = ["unused_variables"]
+salida = '''
+[4, 0, 9]
+'''
+panico = { linea = 15, mensaje = "called `Option::unwrap()` on a `None` value" }
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+[4, 0, 9]
+Sobra: a
+Se repite: 4
+Tienen que ser 3
+Sobra: ñ
+'''
+
+[[arreglar.arreglos]]
+zonas = { abrir = ".ok_or(motivo)?" }
+recomendado = true
+
+[[arreglar.arreglos]]
+zonas = { abrir = ".ok_or(ErrorCombinacion::NoEsDigito(c))?" }
+nota = "También vale. Entonces sobra la línea de `motivo`."
+
+[[arreglar.incorrectos]]
+zonas = { abrir = "?" }
+malentendido = "un-none-trae-su-motivo"
+feedback = "`?` sabe devolver un `Err`, pero esto es un `Option`: un apartado vacío no dice por qué. Antes hay que ponerle el motivo."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 15 }]
+
+[[arreglar.incorrectos]]
+zonas = { abrir = ".ok_or(motivo)" }
+malentendido = "un-result-es-su-valor"
+feedback = "Ya es un telegrama con su motivo, pero sigue cerrado, y `as u8` quiere un número. Falta lo que lo abre o lo devuelve."
+resultado = "no_compila"
+errores = [{ codigo = "E0605", linea = 15 }]
+
+[[arreglar.incorrectos]]
+zonas = { abrir = ".unwrap_or(0)" }
+malentendido = "sin-numero-sale-un-cero"
+feedback = "La inspectora ya no viene, pero la `a` pasa por un 0, y `4a9` se da por bueno. Una letra no es un cero: es un motivo."
+resultado = "compila"
+avisos = ["unused_variables"]
+salida = '''
+[4, 0, 9]
+[4, 0, 9]
+Se repite: 4
+Tienen que ser 3
+[0, 1, 2]
+'''

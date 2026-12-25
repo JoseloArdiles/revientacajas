@@ -1,0 +1,51 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.31"
+tipo = "hueco"
+titulo = "El parte del observatorio"
+nivel = "N2"
+conceptos = ["C12.6", "C12.9"]
+estado = "borrador"
+enunciado = "Del observatorio llega la temperatura. Completa el hueco para que lo que no valga salga con su texto delante: `Err(\"-200: number too small to fit in target type\")`:"
+codigo = '''
+fn grados(texto: &str) -> Result<i8, String> {
+    let leido = texto.parse::<i8>();
+    leido.@@cambiar@@(|e| format!("{texto}: {e}"))
+}
+
+fn main() {
+    println!("{:?}", grados("-12"));
+    println!("{:?}", grados("-200"));
+}
+'''
+libro = "9.2"
+explicacion = """
+`leido` ya es un telegrama. [[map-err|`map_err`]] cambia el motivo: `e` es el de antes, y lo de detrás de las barras, el nuevo. A un `Ok` no lo toca, y
+`-12` sale igual. El motivo dice «demasiado pequeño»: un `i8` empieza en -128. Lo que no decía es qué texto había fallado, y ahora sí.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Lo que da `parse`, ¿trae ya un motivo, o hay que ponérselo?" },
+    { herramienta = "rayos_x", texto = "La firma promete un `String`. Fíjate en qué se hace con `e`: es el motivo que había.", lineas = [1, 3] },
+    { herramienta = "chuleta", texto = "Con `let sala = \"x\".parse::<u8>();`, `sala.map_err(|e| format!(\"Sala: {e}\"))` da `Err(\"Sala: invalid digit found in string\")`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Ok(-12)
+Err("-200: number too small to fit in target type")
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "cambiar"
+ancho = 9
+aceptadas = [{ texto = "map_err" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "ok_or"
+malentendido = "ok-or-y-map-err-hacen-lo-mismo"
+feedback = "`ok_or` le pone motivo a un `Option`. `leido` es un `Result`, y ya trae el suyo: hay que cambiarlo."
+resultado = "no_compila"
+errores = [{ codigo = "E0599", linea = 3 }]

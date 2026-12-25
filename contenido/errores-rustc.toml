@@ -565,6 +565,10 @@ texto = "El argumento {n}, un número entero, sobra."
 patron = 'unexpected argument #(?P<n>\d+) of type `(?P<t>[^`]+)`'
 texto = "El argumento {n}, de tipo `{t}`, sobra."
 
+[[error.etiquetas]]
+patron = 'unexpected argument of type `(?P<t>[^`]+)`'
+texto = "Este argumento, de tipo `{t}`, sobra."
+
 [[error.ayudas]]
 patron = 'provide the arguments?'
 texto = "Sugerencia: entregue lo que falta. Lo que va entre `/*` y `*/` es su tipo: ponga ahí un valor."
@@ -789,6 +793,22 @@ texto = "`{t}` no tiene copia para el taller."
 patron = '`(?:\{integer\}|[iu](?:8|16|32|64|128|size))` is not an iterator'
 texto = "Un número suelto no se puede recorrer con un `for`."
 
+[[error.mensajes]]
+patron = 'the `\?` operator can only be used in an? (?:function|method) that returns `Result` or `Option` \(or another type that implements `FromResidual`\)'
+texto = "Un `?` solo puede ir en una función que devuelva un `Result` o un `Option`."
+
+[[error.mensajes]]
+patron = 'the `\?` operator can only be used on `(?P<a>Result|Option)`s, not `(?P<b>Result|Option)`s, in an? (?:function|method) that returns `(?:Result|Option)`'
+texto = "Esta función devuelve un `{a}`: aquí, un `?` va detrás de un `{a}`, y no de un `{b}`."
+
+[[error.mensajes]]
+patron = "`\\?` couldn't convert the error to `(?P<t>[^`]+)`"
+texto = "El `?` no sabe convertir este error en un `{t}`."
+
+[[error.mensajes]]
+patron = 'the `\?` operator can only be applied to values that implement `Try`'
+texto = "Un `?` solo puede ir detrás de un `Result` o de un `Option`."
+
 [[error.etiquetas]]
 patron = 'no implementation for `\{(?:integer|float)\} (?P<o>[^ `]+) \{(?:integer|float)\}`'
 texto = "Aquí. Un lado es entero y el otro lleva decimales: no hay `{o}` para esa mezcla."
@@ -848,6 +868,46 @@ texto = "Este es el hueco en el que iba."
 [[error.etiquetas]]
 patron = '`(?:\{integer\}|[iu](?:8|16|32|64|128|size))` is not an iterator'
 texto = "Aquí iba algo con varias piezas, y esto es un solo número."
+
+[[error.etiquetas]]
+patron = 'cannot use the `\?` operator in an? (?:function|method) that returns `\(\)`'
+texto = "Este `?` no tiene a quién devolver el error: la función no promete ninguna respuesta."
+
+[[error.etiquetas]]
+patron = 'cannot use the `\?` operator in an? (?:function|method) that returns `(?P<t>[^`]+)`'
+texto = "Este `?` no puede devolver el error: la función promete un `{t}`."
+
+[[error.etiquetas]]
+patron = 'this function should return `Result` or `Option` to accept `\?`'
+texto = "Para que valga un `?`, esta firma tiene que prometer un `Result` o un `Option`."
+
+[[error.etiquetas]]
+patron = 'this function returns an? `(?P<t>Result|Option)`'
+texto = "Esta función promete un `{t}`."
+
+[[error.etiquetas]]
+patron = 'use `\.ok_or\(\.\.\.\)\?` to provide an error compatible with `[^`]+`'
+texto = "Un `Option` no dice por qué está vacío. Con `.ok_or(...)`, delante del `?`, se le pone un motivo."
+
+[[error.etiquetas]]
+patron = 'use `\.ok\(\)\?` if you want to discard the `[^`]+` error information'
+texto = "Con `.ok()`, delante del `?`, queda un `Option`, y el motivo se pierde."
+
+[[error.etiquetas]]
+patron = 'expected `(?P<t>[^`]+)` because of this'
+texto = "Lo pide esta firma: si algo falla, el motivo es un `{t}`."
+
+[[error.etiquetas]]
+patron = "this can't be annotated with `\\?` because it has type `Result<_, (?P<e>[^`]+)>`"
+texto = "Si esto falla, su motivo es un `{e}`."
+
+[[error.etiquetas]]
+patron = 'the trait `From<(?P<a>[^`]+)>` is not implemented for `(?P<b>[^`]+)`'
+texto = "No consta cómo se convierte un `{a}` en un `{b}`."
+
+[[error.etiquetas]]
+patron = 'the `\?` operator cannot be applied to type `(?P<t>[^`]+)`'
+texto = "Esto es un `{t}`: un `?` no tiene aquí nada que abrir."
 
 [[error.ayudas]]
 patron = 'the trait `(?:(?:Add|Sub|Mul|Div|Rem)(?:Assign)?|PartialEq)<[^`]+>` is not implemented for `[^`]+`'
@@ -936,6 +996,27 @@ valoracion = "util"
 patron = 'required for `(?:\{integer\}|[iu](?:8|16|32|64|128|size))` to implement `IntoIterator`'
 texto = "Lo pide el `for`, que necesita algo que recorrer."
 
+[[error.ayudas]]
+patron = 'consider adding return type'
+texto = "Sugerencia: prometa un `Result` en la firma y acabe con `Ok(())`. Ese `Box<dyn std::error::Error>` admite cualquier error; el tipo exacto dice más."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'the question mark operation \(`\?`\) implicitly performs a conversion on the error value using the `From` trait'
+texto = "El `?` intenta traducir el motivo al tipo que promete la firma. Entre estos dos, no sabe."
+
+[[error.ayudas]]
+patron = '(?s)`(?P<t>[^`]+)` implements trait `From<T>`:.*'
+texto = "Lista de lo que sí se convierte en un `{t}`. Ese error no está en ella."
+
+[[error.ayudas]]
+patron = '`(?P<a>[^`]+)` needs to implement `From<[^`]+>`'
+texto = "El `?` no sabe hacer un `{a}` de lo que le llega. Dele un motivo que ya sea un `{a}`."
+
+[[error.ayudas]]
+patron = 'the nightly-only, unstable trait `Try` is not implemented for `(?P<t>[^`]+)`'
+texto = "Lo mismo, con nombres de oficio: un `{t}` no se abre con un `?`."
+
 [[error.etiquetas]]
 patron = 'required by a bound introduced by this call'
 texto = "Lo pide este método."
@@ -945,7 +1026,7 @@ patron = 'required by a bound in `core::slice::<impl \[T\]>::get`'
 texto = "`get` también pide la posición con un `usize`."
 
 [[error.arreglos]]
-texto = "Escribe los dos números del mismo tipo, `10.0 + 2.5`, o convierte uno: `lingotes as f64 * precio`. Una posición es un `usize`: `v[n as usize]`."
+texto = "Dos números, del mismo tipo: `10.0 + 2.5`, o `lingotes as f64 * precio`. Una posición, un `usize`: `v[n as usize]`. Un trozo de texto, un tramo: `&clave[0..1]`."
 coste = "Al convertir de decimal a entero se cortan los decimales; al revés, ninguno."
 
 [[error.arreglos]]
@@ -953,8 +1034,8 @@ texto = "Para imprimir un `struct`, ponle `#[derive(Debug)]` y usa `{:?}`. Si es
 coste = "Ninguno."
 
 [[error.arreglos]]
-texto = "Si querías un trozo de un texto, pide un tramo: `&clave[0..1]`. Cuenta bytes: la `ñ` y las vocales con tilde ocupan dos."
-coste = "Ninguno: un recorte no copia nada."
+texto = "Con un `?`, la firma tiene que prometer un `Result` o un `Option`. Si el motivo es de otro tipo, cámbialo antes con `map_err`."
+coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
 # E0282: un `Vec` o un `HashMap` del que no se sabe qué guarda
@@ -1148,6 +1229,14 @@ texto = "Lo que se reparte aquí es de tipo `{e}`."
 patron = 'types differ in mutability'
 texto = "Los dos son pases, pero uno es de visita y el otro, de obra."
 
+[[error.etiquetas]]
+patron = '`(?P<v>[^`]+)` is interpreted as a unit variant, not a new binding'
+texto = "`{v}` es una variante, y no un nombre nuevo."
+
+[[error.etiquetas]]
+patron = 'unit variant defined here'
+texto = "Esa variante se define aquí."
+
 [[error.ayudas]]
 patron = 'remove this semicolon to return this value'
 texto = "Sugerencia: quite este `;` y el taller entregará el valor."
@@ -1339,6 +1428,31 @@ texto = "Se pide un `Vec`, y esto es un array. A un `Vec` se le pone `vec!` dela
 [[error.ayudas]]
 patron = 'expected struct `(?P<e>HashMap<[^`]+>)`\s+found struct `(?P<h>HashMap<[^`]+>)`'
 texto = "Los dos son un `HashMap`, pero no guardan lo mismo. Se pide `{e}`, y esto es `{h}`."
+
+[[error.ayudas]]
+patron = 'introduce a new binding instead'
+texto = "Sugerencia: poner un nombre nuevo, que lo recoge todo. Compila, pero así no se mira qué ha llegado."
+valoracion = "trampa"
+
+[[error.ayudas]]
+patron = '\s*expected enum `(?P<e>Result<[^`]+>)`\s+found unit type `\(\)`'
+texto = "Se pide un `{e}`, y al final solo hay `()`, la caja vacía. Si todo ha ido bien, se acaba con `Ok(())`."
+
+[[error.ayudas]]
+patron = 'expected enum `(?P<e>Result<[^`]+>)`\s+found type `(?P<h>[^`]+)`'
+texto = "Se pide un `{e}`: un telegrama. Lo que hay es el valor suelto."
+
+[[error.ayudas]]
+patron = 'expected enum `Option<[^`]+>`\s+found enum `Result<[^`]+>`'
+texto = "Se pide un `Option`, un apartado, y esto es un `Result`, un telegrama."
+
+[[error.ayudas]]
+patron = 'expected enum `Result<[^`]+>`\s+found enum `Option<[^`]+>`'
+texto = "Se pide un `Result`, un telegrama, y esto es un `Option`, un apartado."
+
+[[error.ayudas]]
+patron = 'expected enum `Option<(?P<e>[^`]+)>`\s+found struct `(?P<h>[^`]+)`'
+texto = "Se pide un `Option<{e}>`, un apartado, y lo que hay es un `{h}`."
 
 [[error.arreglos]]
 texto = "Cambia el valor o la anotación para que los dos sean del mismo tipo. Un `Option` se rellena con `Some(7)` y, para sacar el valor, se mira antes si lo hay."
@@ -2904,6 +3018,32 @@ valoracion = "a_veces"
 [[error.arreglos]]
 texto = "Si ya sabes qué carácter es, escríbelo entre comillas simples: `'F'`."
 coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0605: un `as` detrás de algo que no es un número
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0605"
+titulo = "`as` no abre lo que hay dentro"
+articulo = "Artículo E0605: `as` cambia un número por otro, y esto no es un número."
+libro = "3.2"
+
+[[error.mensajes]]
+patron = 'non-primitive cast: `(?P<a>.+)` as `(?P<b>[^`]+)`'
+texto = "Un `{a}` no se convierte en `{b}` con `as`."
+
+[[error.etiquetas]]
+patron = 'an `as` expression can be used to convert enum types to numeric types only if the enum type is unit-only or field-less'
+texto = "De un `enum`, `as` solo saca un número si sus variantes no llevan nada dentro. Las de este sí llevan."
+
+[[error.ayudas]]
+patron = 'see https://doc\.rust-lang\.org/reference/items/enumerations\.html#casting for more information'
+texto = "Los detalles, en la referencia de Rust, en inglés."
+
+[[error.arreglos]]
+texto = "Si es un `Result`, saca antes lo de dentro. Con un `?` delante del `as`, el número sale, o el error vuelve a quien llamó."
+coste = "La firma tiene que prometer un `Result`."
 
 # ---------------------------------------------------------------------------------------------
 # E0606: un `as` entre cosas que no se convierten

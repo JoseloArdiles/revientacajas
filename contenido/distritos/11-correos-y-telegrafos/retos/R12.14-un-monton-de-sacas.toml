@@ -1,0 +1,76 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.14"
+tipo = "compila"
+titulo = "Un montón de sacas"
+nivel = "N1"
+conceptos = ["C12.2"]
+estado = "borrador"
+enunciado = "Alguien tenía que contar las sacas, y ha escrito «un montón». ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let sacas = "un montón".parse::<u32>();
+    match sacas {
+        Ok(n) => println!("Bajan {n} sacas"),
+        Err(_) => println!("Se cuentan otra vez"),
+    }
+    println!("Sale el camión");
+}
+'''
+libro = "9.2"
+explicacion = """
+El Escribano no lee el texto: ve que `parse` da un [[result|`Result`]] y que hay una rampa para `Ok` y otra para `Err`. Al ejecutar llega un
+[[err|`Err`]], se imprime lo de su rampa, y el programa sigue detrás del `match`. `Err(_)` es para cuando el motivo no hace falta.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué mira el Escribano, lo que pone en el texto o de qué tipo es cada cosa?" },
+    { herramienta = "rayos_x", texto = "¿De cuántas maneras puede llegar `sacas`? ¿Tiene cada una su rampa? ¿Y qué va detrás del `match`?", lineas = [4, 5, 7] },
+    { herramienta = "chuleta", texto = "`let piso = match \"4\".parse::<u32>() { Ok(p) => p, Err(_) => 0 };` compila, y `piso` es 4." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Se cuentan otra vez
+Sale el camión
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "«un montón» no es un número"
+malentendido = "el-compilador-lo-ve-todo"
+feedback = "No lo es, pero el Escribano solo ve un texto. Si dentro hay un número se sabe al ejecutar, cuando `parse` lo lee."
+
+[[compila.motivos]]
+texto = "En las rampas tienen que ir `Some` y `None`"
+malentendido = "un-result-lleva-some-y-none"
+feedback = "Esas son las de un `Option`. `parse` da un `Result`, y sus variantes son `Ok` y `Err`."
+
+[[compila.motivos]]
+texto = "Nadie ha creado `n` con un `let`"
+malentendido = "el-nombre-del-patron-se-crea-antes"
+feedback = "La crea su rampa: si llega un `Ok`, `n` es el número que trae dentro."
+
+[[compila.salidas]]
+salida = '''
+Se cuentan otra vez
+Sale el camión
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+Se cuentan otra vez
+'''
+panico = true
+malentendido = "un-err-para-el-programa"
+feedback = "Un `Err` no detiene nada. Se imprime lo de su rampa, y el camión sale igual."
+
+[[compila.salidas]]
+salida = '''
+Bajan 0 sacas
+Sale el camión
+'''
+malentendido = "sin-numero-sale-un-cero"
+feedback = "`parse` no se inventa un 0. Si no hay número, contesta con un `Err`, y se baja por la otra rampa."

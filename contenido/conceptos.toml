@@ -4,7 +4,7 @@
 # El `nombre` sale del temario, abreviado cuando pasa de 80 caracteres. El nombre de la `llave` está
 # en borrador, salvo el de C05.4, que viene en el plan: se revisa al redactar cada distrito.
 #
-# De los 148 conceptos del temario, aquí están los de las paradas 0 a 10, más los que citan
+# De los 148 conceptos del temario, aquí están los de las paradas 0 a 11, más los que citan
 # sus retos. Los demás se apuntan al redactar su distrito.
 
 # 00-estacion-del-norte
@@ -942,3 +942,86 @@ libro = "8.3"
 llave = "El abrigo se queda dentro"
 prerrequisitos = ["C11.1", "C11.7", "C05.5"]
 guion = "G11-el-abrigo-se-queda-dentro"
+
+# 11-correos-y-telegrafos
+
+[[concepto]]
+id = "C12.1"
+nombre = "`panic!`: parar el programa cuando el fallo no tiene arreglo"
+distrito = "11-correos-y-telegrafos"
+libro = "9.1"
+llave = "Llamar a la inspectora"
+prerrequisitos = ["C04.1", "C11.2"]
+guion = "G12-parar-en-seco"
+
+[[concepto]]
+id = "C12.2"
+nombre = "`Result<T, E>`: `Ok(valor)` o `Err(motivo)`, y se lee con `match`"
+distrito = "11-correos-y-telegrafos"
+libro = "9.2"
+llave = "Leer el telegrama"
+prerrequisitos = ["C09.4", "C09.6"]
+guion = "G12-el-telegrama"
+
+[[concepto]]
+id = "C12.3"
+nombre = "`unwrap` y `expect`: sacar el valor sin mirar, o parar"
+distrito = "11-correos-y-telegrafos"
+libro = "9.2"
+llave = "Abrir a lo bruto"
+prerrequisitos = ["C12.1", "C12.2"]
+guion = "G12-el-apartado-del-palanca"
+
+[[concepto]]
+id = "C12.4"
+nombre = "El operador `?`: abre un `Ok` y devuelve un `Err` a quien llamó"
+distrito = "11-correos-y-telegrafos"
+libro = "9.2"
+llave = "El tubo neumático"
+prerrequisitos = ["C12.2", "C03.6"]
+guion = "G12-el-tubo"
+
+[[concepto]]
+id = "C12.5"
+nombre = "`?` solo funciona donde se devuelve un `Result` o un `Option`"
+distrito = "11-correos-y-telegrafos"
+libro = "9.2"
+llave = "El tubo a ninguna parte"
+prerrequisitos = ["C12.4", "C03.3"]
+guion = "G12-el-tubo-que-no-va-a-ninguna-parte"
+
+[[concepto]]
+id = "C12.6"
+nombre = "Cambiar el motivo: `ok_or`, `map_err` y `From` (la idea)"
+distrito = "11-correos-y-telegrafos"
+libro = "9.2"
+llave = "Cambiar el motivo"
+prerrequisitos = ["C12.4", "C09.6"]
+guion = "G12-del-apartado-al-telegrama"
+
+[[concepto]]
+id = "C12.7"
+nombre = "`fn main() -> Result<(), E>`: `main` también puede devolver un error"
+distrito = "11-correos-y-telegrafos"
+libro = "9.2"
+llave = "La puerta también contesta"
+prerrequisitos = ["C12.5", "C00.4"]
+guion = "G12-main-tambien-contesta"
+
+[[concepto]]
+id = "C12.8"
+nombre = "Un `enum` propio con los motivos de error"
+distrito = "11-correos-y-telegrafos"
+libro = "9.3"
+llave = "Los motivos de la casa"
+prerrequisitos = ["C12.2", "C09.2"]
+guion = "G12-los-motivos-de-la-casa"
+
+[[concepto]]
+id = "C12.9"
+nombre = "Los mensajes de error de Rust, en inglés; los del sistema, en su idioma"
+distrito = "11-correos-y-telegrafos"
+libro = "9.2"
+llave = "El motivo viene en inglés"
+prerrequisitos = ["C12.2"]
+guion = "G12-el-telegrama"

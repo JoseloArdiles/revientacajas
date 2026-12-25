@@ -1,0 +1,56 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.20"
+tipo = "arreglar"
+titulo = "La casilla de urgente"
+nivel = "N1"
+conceptos = ["C12.9"]
+estado = "borrador"
+enunciado = "En la casilla de urgente han escrito «sí», y el programa imprime el motivo que está copiado en la línea 6. Léelo. ¿Qué había que escribir para que la carta saliera esta noche?"
+codigo = '''
+fn main() {
+    let urgente = @@casilla:"sí"@@.parse::<bool>();
+    match urgente {
+        Ok(true) => println!("Sale esta noche"),
+        Ok(false) => println!("Sale mañana"),
+        // provided string was not `true` or `false`
+        Err(motivo) => println!("{motivo}"),
+    }
+}
+'''
+libro = "9.2"
+explicacion = """
+«El texto recibido no era `true` ni `false`»: el motivo no dice solo que algo ha fallado, sino también qué se esperaba. De los dos, `true` es el
+de la rampa de esta noche. Un [[err|`Err`]] se lee entero, aunque esté en inglés: muchas veces trae ya el arreglo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`provided string` es «el texto recibido», y `was not`, «no era». ¿Qué esperaba el programa?" },
+    { herramienta = "rayos_x", texto = "El motivo nombra dos textos que sí valen. ¿Cuál de ellos baja por la rampa de esta noche?", lineas = [4, 5, 6] },
+    { herramienta = "chuleta", texto = "`\"tres\".parse::<u8>()` da `invalid digit found in string`: «hay una cifra que no vale». Con `\"3\"`, da `Ok(3)`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+provided string was not `true` or `false`
+'''
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Sale esta noche
+'''
+
+[[arreglar.propuestas]]
+zonas = { casilla = "\"true\"" }
+correcta = true
+feedback = "Es uno de los dos textos que nombra el motivo, y el que baja por la primera rampa."
+
+[[arreglar.propuestas]]
+zonas = { casilla = "\"yes\"" }
+malentendido = "todos-los-motivos-dicen-lo-mismo"
+feedback = "No basta con decirlo en inglés. El motivo nombra los dos textos que valen, y `yes` no está: volvería a salir el mismo."
+
+[[arreglar.propuestas]]
+zonas = { casilla = "\"1\"" }
+malentendido = "true-es-un-uno"
+feedback = "En otros sitios, un 1 es un sí. Aquí no: el motivo nombra los dos textos que valen, y el 1 no está."

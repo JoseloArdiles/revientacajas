@@ -1,0 +1,50 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.36. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.36-un-telegrama-que-no-sale-de-casa.toml
+---
+{
+  "reto": "R12.36",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0004",
+          "mensaje": "non-exhaustive patterns: `Err(Fallo::EsAqui)` not covered",
+          "linea": 15,
+          "columna": 11,
+          "texto": "error[E0004]: non-exhaustive patterns: `Err(Fallo::EsAqui)` not covered\n  --> src/main.rs:15:11\n   |\n15 |     match llevar(3) {\n   |           ^^^^^^^^^ pattern `Err(Fallo::EsAqui)` not covered\n   |\nnote: `Result<u32, Fallo>` defined here\n  --> <biblioteca estándar de Rust>/core/src/result.rs:558:0\n  ::: <biblioteca estándar de Rust>/core/src/result.rs:567:4\n   |\n   = note: not covered\n   = note: the matched value is of type `Result<u32, Fallo>`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n17 ~         Err(Fallo::Lejos(km)) => println!(\"¡Son {km} km!\"),\n18 ~         Err(Fallo::EsAqui) => todo!(),\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "pattern `Err(Fallo::EsAqui)` not covered",
+              "linea": 15
+            },
+            {
+              "clase": "Nota",
+              "original": "`Result<u32, Fallo>` defined here"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "not covered",
+              "linea": 567,
+              "archivo": "<biblioteca estándar de Rust>/core/src/result.rs"
+            },
+            {
+              "clase": "Nota",
+              "original": "the matched value is of type `Result<u32, Fallo>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

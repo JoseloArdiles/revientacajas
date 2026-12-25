@@ -1,0 +1,67 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.22"
+tipo = "encontrar_bug"
+titulo = "Una hoja en blanco"
+nivel = "N2"
+conceptos = ["C12.3", "C12.4"]
+personaje = "palanca"
+estado = "borrador"
+enunciado = "Ha llegado una hoja en blanco. `main` sabe qué decir en ese caso, pero el Palanca ha tocado `leer_ruta`, y el programa se para antes. Toca la línea culpable y arréglala:"
+codigo = '''
+use std::num::ParseIntError;
+
+fn leer_ruta(texto: &str) -> Result<u32, ParseIntError> {
+    let ruta: u32 = texto.parse().unwrap();
+    Ok(ruta)
+}
+
+fn main() {
+    match leer_ruta("") {
+        Ok(ruta) => println!("Sale por la ruta {ruta}"),
+        Err(_) => println!("Falta la ruta"),
+    }
+}
+'''
+libro = "9.2"
+explicacion = """
+La firma promete un [[result|`Result`]], pero si el texto está vacío, `unwrap` no contesta: llama a la inspectora. Por eso la rampa del `Err` de
+`main` no se usa nunca. Con [[interrogacion|`?`]], el error vuelve por el tubo a `main`, que ya tiene su frase. Con `expect`, el programa
+se pararía igual.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`main` tiene una rampa para el `Err`. ¿Por qué no le llega ninguno?" },
+    { herramienta = "rayos_x", texto = "La firma promete un telegrama. Si `parse` falla, ¿se llega a entregar?", lineas = [3, 4, 5] },
+    { herramienta = "chuleta", texto = "En una función que promete un `Option`, `let sala = salas.get(4)?;` saca la sala o devuelve `None`, y nada se para." },
+]
+
+[verificacion]
+resultado = "panico"
+salida = ''
+panico = { linea = 4, mensaje = "called `Result::unwrap()` on an `Err` value: ParseIntError { kind: Empty }" }
+
+[encontrar_bug]
+salida_esperada = '''
+Falta la ruta
+'''
+lineas_culpables = [4]
+modo_arreglo = "escribir"
+arreglos = [
+    { linea = 4, texto = "    let ruta: u32 = texto.parse()?;" },
+    { linea = 4, texto = "    let ruta = texto.parse::<u32>()?;" },
+    { linea = 4, texto = "    let ruta: u32 = texto.parse::<u32>()?;" },
+]
+
+[[encontrar_bug.arreglos_incorrectos]]
+linea = 4
+texto = "    let ruta: u32 = texto.parse().unwrap_or(0);"
+malentendido = "un-valor-inventado-tapa-el-fallo"
+feedback = "Ya no se para, pero manda a alguien por la ruta 0, que no existe. `main` tiene que enterarse de que falta."
+resultado = "compila"
+salida = '''
+Sale por la ruta 0
+'''
+
+[[encontrar_bug.lineas_tentadoras]]
+linea = 11
+malentendido = "el-mensaje-es-lo-que-falla"
+feedback = "Esta rampa está bien. Lo que pasa es que no le llega ningún `Err`: mira quién tenía que entregarlo."

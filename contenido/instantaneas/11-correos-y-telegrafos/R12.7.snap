@@ -1,0 +1,50 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.7. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.7-un-cinco-con-espacios.toml
+---
+{
+  "reto": "R12.7",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`?` couldn't convert the error to `String`",
+          "linea": 2,
+          "columna": 38,
+          "texto": "error[E0277]: `?` couldn't convert the error to `String`\n --> src/main.rs:2:38\n  |\n1 | fn leer_intentos(texto: &str) -> Result<u32, String> {\n  |                                  ------------------- expected `String` because of this\n2 |     let n: u32 = texto.trim().parse()?;\n  |                               -------^ the trait `From<ParseIntError>` is not implemented for `String`\n  |                               |\n  |                               this can't be annotated with `?` because it has type `Result<_, ParseIntError>`\n  |\n  = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait\n  = help: `String` implements trait `From<T>`:\n            From<&String>\n            From<&mut str>\n            From<&str>\n            From<Box<str>>\n            From<Cow<'_, str>>\n            From<char>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the trait `From<ParseIntError>` is not implemented for `String`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected `String` because of this",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this can't be annotated with `?` because it has type `Result<_, ParseIntError>`",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "`String` implements trait `From<T>`:\n  From<&String>\n  From<&mut str>\n  From<&str>\n  From<Box<str>>\n  From<Cow<'_, str>>\n  From<char>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

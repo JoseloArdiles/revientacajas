@@ -1,0 +1,61 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.1"
+tipo = "compila"
+titulo = "Siete intentos por el tubo"
+nivel = "N2"
+conceptos = ["C12.5", "C12.4", "C12.7"]
+estado = "borrador"
+enunciado = "En el impreso pone cuántos intentos quedan para abrir la caja. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let intentos: u32 = "7".parse()?;
+    println!("{intentos}");
+}
+'''
+guion = "G12-el-tubo-que-no-va-a-ninguna-parte"
+libro = "9.2"
+explicacion = """
+[[interrogacion|`?`]] no atrapa el error: lo devuelve a quien llamó. Un `main` sin flecha no puede contestar con un `Err`, y el tubo no lleva
+a ninguna parte: artículo E0277, aunque el 7 sea un número. Se arregla en la firma, `fn main() -> Result<(), ParseIntError>`, con
+`use std::num::ParseIntError;` arriba y `Ok(())` en la última línea.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hace `?` cuando lo que llega es un `Err`?" },
+    { herramienta = "rayos_x", texto = "Lee la firma. ¿Qué dice de lo que entrega `main`?", lineas = [1, 2], paso_guion = 1 },
+    { herramienta = "chuleta", texto = "`fn doble(t: &str) -> Result<u32, ParseIntError> { let n: u32 = t.parse()?; Ok(n * 2) }` compila: si falla, hay a quién contárselo." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 2 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "«7» es un número y no puede fallar: el `?` sobra"
+malentendido = "un-result-es-su-valor"
+feedback = "Sin el `?` tampoco compila: `parse` contesta con un `Result` siempre, y en `intentos` solo cabe un `u32`."
+
+[[compila.motivos]]
+texto = "Un `Result` se abre con `match`, y no con un `?`"
+malentendido = "solo-match-abre-el-telegrama"
+feedback = "Aquí valdría un `match`, sí. Pero `?` también abre un `Result`, si la función puede devolver el error."
+
+[[compila.motivos]]
+texto = "Si `parse` fallara, `main` no podría devolver el error"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+7
+'''
+malentendido = "la-interrogacion-vale-en-todas-partes"
+feedback = "Hoy no hay ningún error que devolver. Pero el Escribano quiere saber antes adónde iría, y este `main` no contesta a nadie."
+
+[[compila.salidas]]
+salida = '''
+Ok(7)
+'''
+malentendido = "la-interrogacion-no-abre"
+feedback = "`?` abre el `Ok`, y quedaría el 7. Lo que no tiene arreglo es el otro caso: un `Err` no tendría adónde ir."

@@ -1,0 +1,32 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.2. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.2-abrir-el-telegrama-a-lo-bruto.toml
+---
+{
+  "reto": "R12.2",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "called `Result::unwrap()` on an `Err` value: ParseIntError { kind: InvalidDigit }",
+        "linea": 3,
+        "archivo": "src/main.rs"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "No es un número: invalid digit found in string\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

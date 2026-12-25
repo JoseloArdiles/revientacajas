@@ -1,0 +1,61 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.12. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.12-la-bascula-contesta-en-ingles.toml
+---
+{
+  "reto": "R12.12",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "number too large to fit in target type\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta texto=\"\"",
+      "compila": true,
+      "salida": "cannot parse integer from empty string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta texto=\"8 g\"",
+      "compila": true,
+      "salida": "invalid digit found in string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas texto=\"\"",
+      "compila": true,
+      "salida": "cannot parse integer from empty string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "fichas texto=\"300\"",
+      "compila": true,
+      "salida": "number too large to fit in target type\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas texto=\"8 g\"",
+      "compila": true,
+      "salida": "invalid digit found in string\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

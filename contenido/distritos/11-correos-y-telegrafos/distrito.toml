@@ -1,12 +1,64 @@
 #:schema ../../esquema/distrito.schema.json
-# Parada 11 de la Línea 1 (canon c.1).
+# Parada 11 de la Línea 1 (canon c.1): un `Result` es un telegrama, que trae un valor o el motivo del fallo. Se lee con `match`, se
+# abre a lo bruto con `unwrap` o se devuelve con `?`, por el tubo, a quien llamó. `panic!` es llamar a la inspectora.
 #
-# Solo está apuntada: en el plano sale «Sin servicio todavía», y así las insignias que piden todas las
-# llaves o todos los distritos saben que aún falta.
+# Una hucha y dos cajas fuertes, con cuatro ruedas propias cada una y las mezcladas de paradas anteriores: una en la hucha y dos
+# en cada caja fuerte. La hucha va de leer un telegrama y de lo que pasa al abrirlo a lo bruto; Reparto, de entender los motivos,
+# de cuándo conviene parar y de por dónde vuelve un error; Telégrafos, de dónde se puede poner un `?` y de cambiar el motivo.
+#
+# `publicado = false` hasta que se juegue: en el plano sale «Sin servicio todavía».
 id = "11-correos-y-telegrafos"
 parada = 11
 nombre = "Correos y Telégrafos"
 publicado = false
+capitulos_libro = ["9.1", "9.2", "9.3"]
 capitulos_temario = [12]
+conceptos = ["C12.1", "C12.2", "C12.3", "C12.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9"]
+plan = "plan.md"
+etapa_relacionada = "etapa06_entrada_segura"
 desbloqueo = { tras = ["10-gran-hotel-continental"] }
+pestillo = "El horario de la cámara"
 insignia = "telegrama_devuelto"
+
+[[cajas]]
+id = "sellos"
+nombre = "La hucha de los sellos"
+aspecto = "hucha"
+clase = "obligatoria"
+intercaladas = 1
+ranuras = [
+    { concepto = "C12.2", nivel = "N1", variantes = ["R12.9", "R12.13", "R12.14"] },
+    { concepto = "C12.3", nivel = "N1", variantes = ["R12.10", "R12.15", "R12.16"] },
+    { concepto = "C12.1", nivel = "N1", variantes = ["R12.11", "R12.17", "R12.18"] },
+    { concepto = "C12.2", nivel = "N2", variantes = ["R12.4", "R12.3", "R12.6"] },
+]
+
+[[cajas]]
+id = "reparto"
+nombre = "La caja de Reparto"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+intercaladas = 2
+ranuras = [
+    { concepto = "C12.9", nivel = "N1", variantes = ["R12.12", "R12.19", "R12.20"] },
+    { concepto = "C12.3", nivel = "N2", variantes = ["R12.2", "R12.21", "R12.22"] },
+    { concepto = "C12.1", nivel = "N2", variantes = ["R12.8", "R12.23", "R12.24"] },
+    { concepto = "C12.4", nivel = "N3", variantes = ["R12.25", "R12.26", "R12.27"] },
+]
+
+[[cajas]]
+id = "telegrafos"
+nombre = "La caja de Telégrafos"
+aspecto = "caja_fuerte"
+clase = "obligatoria"
+intercaladas = 2
+ranuras = [
+    { concepto = "C12.5", nivel = "N2", variantes = ["R12.1", "R12.28", "R12.29"] },
+    { concepto = "C12.6", nivel = "N2", variantes = ["R12.5", "R12.30", "R12.31"] },
+    { concepto = "C12.6", nivel = "N3", variantes = ["R12.7", "R12.32", "R12.33"] },
+    { concepto = "C12.8", nivel = "N3", variantes = ["R12.34", "R12.35", "R12.36"] },
+]
+
+[caja_del_distrito]
+montaje = "J12m"
+reto = "J12"

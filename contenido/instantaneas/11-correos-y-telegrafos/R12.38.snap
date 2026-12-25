@@ -1,0 +1,41 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.38. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.38-las-bicicletas-del-alba.toml
+---
+{
+  "reto": "R12.38",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 3,
+          "columna": 14,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:3:14\n  |\n3 | fn main() -> Result<(), ParseIntError> {\n  |    ----      ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<(), ParseIntError>`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n  |\n  = note:   expected enum `Result<(), ParseIntError>`\n          found unit type `()`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Result<(), ParseIntError>`, found `()`",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "  expected enum `Result<(), ParseIntError>`\nfound unit type `()`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

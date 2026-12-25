@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.3"
+tipo = "predecir_salida"
+titulo = "Sumar códigos con cuidado"
+nivel = "N2"
+conceptos = ["C12.2", "C12.4"]
+estado = "borrador"
+enunciado = "Si en un texto hay letras, el motivo de `parse` es `invalid digit found in string`. ¿Qué imprime este programa?"
+codigo = '''
+use std::num::ParseIntError;
+
+fn sumar(a: &str, b: &str) -> Result<u32, ParseIntError> {
+    let x: u32 = a.parse()?;
+    let y: u32 = b.parse()?;
+    Ok(x + y)
+}
+
+fn main() {
+    match sumar("40", "2") {
+        Ok(total) => println!("Total: {total}"),
+        Err(e) => println!("Error: {e}"),
+    }
+    match sumar("40", "dos") {
+        Ok(total) => println!("Total: {total}"),
+        Err(e) => println!("Error: {e}"),
+    }
+}
+'''
+libro = "9.2"
+explicacion = """
+Con `"dos"`, el segundo [[interrogacion|`?`]] devuelve el `Err` por el tubo: `sumar` acaba en la línea 5, y no llega a sumar. `main` lo
+recibe, lo lee con su `match` y sigue. Un [[err|`Err`]] no detiene nada. El motivo viene en inglés porque lo escribe la biblioteca de Rust: a
+quien usa el programa, dale una frase tuya.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En la segunda llamada, ¿qué contesta cada `parse`? ¿Qué hace `?` con eso?" },
+    { herramienta = "rayos_x", texto = "Sigue las dos llamadas. ¿Se llega a la línea 6 las dos veces? ¿Quién recibe lo que sale?", lineas = [5, 6, 14] },
+    { herramienta = "chuleta", texto = "Si una función acaba en `let n: u32 = t.parse()?; Ok(n / 2)`, con `\"8\"` entrega `Ok(4)`, y con `\"ocho\"`, el `Err` de `parse`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Total: 42
+Error: invalid digit found in string
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Total: 42
+'''
+panico = true
+malentendido = "un-err-para-el-programa"
+feedback = "El 42 está bien. Pero un `Err` no detiene nada: vuelve a `main`, y en su `match` hay una rampa para él."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Total: 42
+Total: 40
+'''
+malentendido = "la-interrogacion-atrapa-el-error"
+feedback = "`?` no se salta el texto malo para seguir con el resto: devuelve el error, y la suma no se hace."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Total: 42
+'''
+malentendido = "la-interrogacion-atrapa-el-error"
+feedback = "Falta la segunda respuesta. El error no se pierde por el tubo: llega a `main`, y su `match` lo escribe."

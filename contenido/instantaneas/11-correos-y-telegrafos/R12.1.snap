@@ -1,0 +1,41 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.1. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.1-siete-intentos-por-el-tubo.toml
+---
+{
+  "reto": "R12.1",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)",
+          "linea": 2,
+          "columna": 36,
+          "texto": "error[E0277]: the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)\n --> src/main.rs:2:36\n  |\n1 | fn main() {\n  | --------- this function should return `Result` or `Option` to accept `?`\n2 |     let intentos: u32 = \"7\".parse()?;\n  |                                    ^ cannot use the `?` operator in a function that returns `()`\n  |\nhelp: consider adding return type\n  |\n1 ~ fn main() -> Result<(), Box<dyn std::error::Error>> {\n2 |     let intentos: u32 = \"7\".parse()?;\n3 |     println!(\"{intentos}\");\n4 +     Ok(())\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot use the `?` operator in a function that returns `()`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this function should return `Result` or `Option` to accept `?`",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider adding return type"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

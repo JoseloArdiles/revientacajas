@@ -1,0 +1,68 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.18"
+tipo = "hueco"
+titulo = "Dos rutas y ninguna más"
+nivel = "N1"
+conceptos = ["C12.1"]
+estado = "borrador"
+enunciado = "Solo hay dos rutas. Si el programa pide otra, es que está mal escrito, y tiene que pararse ahí. ¿Qué va en el hueco?"
+codigo = '''
+fn cartera(ruta: u32) -> char {
+    match ruta {
+        1 => 'A',
+        2 => 'B',
+        _ => @@otra@@,
+    }
+}
+
+fn main() {
+    println!("Ruta 2: cartera {}", cartera(2));
+    println!("Ruta 9: cartera {}", cartera(9));
+}
+'''
+libro = "9.1"
+explicacion = """
+Con [[panic|`panic!`]], el fallo se ve donde está, y con tu mensaje en el parte. En esa rampa no hace falta ningún `char`: de un `panic!` no se
+vuelve, y no hay nada que entregar. Con un `'?'`, el programa seguiría como si la ruta 9 existiera.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Con cuál de las fichas no se vuelve a `main`?" },
+    { herramienta = "rayos_x", texto = "Por esta rampa baja lo que no tendría que llegar nunca.", lineas = [5] },
+    { herramienta = "chuleta", texto = "`if mes > 12 { panic!(\"no hay mes {mes}\"); }` para el programa con un 13. Con un 5, sigue." },
+]
+
+[verificacion]
+resultado = "panico"
+salida = '''
+Ruta 2: cartera B
+'''
+panico = { linea = 5, mensaje = "no hay ruta" }
+
+[hueco]
+modo = "fichas"
+fichas = ["'?'", "panic!(\"no hay ruta\")", "return 'A'"]
+
+[[hueco.huecos]]
+id = "otra"
+ancho = 21
+aceptadas = [{ texto = "panic!(\"no hay ruta\")" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "'?'"
+malentendido = "un-valor-inventado-tapa-el-fallo"
+feedback = "El programa sigue, y alguien buscará la cartera `?`. Un valor inventado no arregla el fallo: lo esconde."
+resultado = "compila"
+salida = '''
+Ruta 2: cartera B
+Ruta 9: cartera ?
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "return 'A'"
+malentendido = "panic-es-un-return"
+feedback = "`return` solo sale de `cartera`: el programa sigue, y la ruta 9 se lleva la cartera de la 1."
+resultado = "compila"
+salida = '''
+Ruta 2: cartera B
+Ruta 9: cartera A
+'''

@@ -2726,3 +2726,201 @@ id = "or-insert-ya-apunta-el-primero"
 concepto = "C11.8"
 descripcion = "Cree que en `or_insert` va la primera cantidad, aunque en la misma línea también se sume."
 cuaderno = "Si en la misma línea se suma, en `or_insert` va un 0: la primera cantidad ya la pone el `+=`."
+
+[[malentendido]]
+id = "un-result-es-su-valor"
+concepto = "C12.2"
+descripcion = "Cree que un `Result<u32, _>` se puede usar como un `u32`, sobre todo si se ve que el texto es un número."
+cuaderno = "`parse` da siempre un `Result`, también con `\"7\"`. El número está dentro: primero hay que abrirlo."
+
+[[malentendido]]
+id = "un-err-para-el-programa"
+concepto = "C12.2"
+descripcion = "Cree que un `Err` detiene el programa."
+cuaderno = "Un `Err` es una respuesta más: el programa sigue, y tú decides qué hacer con él. Quien lo detiene es un pánico."
+
+[[malentendido]]
+id = "un-result-lleva-some-y-none"
+concepto = "C12.2"
+descripcion = "Cree que las variantes de un `Result` son `Some` y `None`, como en un `Option`."
+cuaderno = "Un `Option` es `Some` o `None`. Un `Result` es `Ok` o `Err`, y el `Err` dice además por qué."
+
+[[malentendido]]
+id = "panic-es-un-return"
+concepto = "C12.1"
+descripcion = "Cree que `panic!` solo sale de la función, y que quien la llamó sigue."
+cuaderno = "`return` sale de una función, y el programa sigue. `panic!` para el programa entero."
+
+[[malentendido]]
+id = "el-panico-borra-lo-de-antes"
+concepto = "C12.1"
+descripcion = "Cree que si un programa entra en pánico no se ejecuta ni una línea."
+cuaderno = "Un pánico llega con el programa en marcha: lo que hay antes de esa línea ya se ha ejecutado."
+
+[[malentendido]]
+id = "unwrap-siempre-esta-bien"
+concepto = "C12.3"
+descripcion = "Cree que `unwrap` y `expect` son la manera normal de abrir un `Option` o un `Result`."
+cuaderno = "`unwrap` vale en pruebas y borradores. Con lo que escribe otra persona, se lee con `match` o se devuelve con `?`."
+
+[[malentendido]]
+id = "expect-es-para-quien-juega"
+concepto = "C12.3"
+descripcion = "Cree que el mensaje de `expect` es un aviso para quien usa el programa."
+cuaderno = "La nota de `expect` sale en el parte del pánico, y es para quien programa. A los demás se les habla con `println!`."
+
+[[malentendido]]
+id = "sin-numero-sale-un-cero"
+concepto = "C12.3"
+descripcion = "Cree que de un texto que no es un número sale un 0."
+cuaderno = "De un texto que no es un número no sale un 0, sino un `Err`. `unwrap` y `expect` no se inventan el valor."
+
+[[malentendido]]
+id = "la-interrogacion-atrapa-el-error"
+concepto = "C12.4"
+descripcion = "Cree que `?` captura el error, como un `try/catch`, y que la función sigue."
+cuaderno = "`?` no se queda el error: lo devuelve a quien llamó, y la función acaba ahí."
+
+[[malentendido]]
+id = "la-interrogacion-es-un-unwrap"
+concepto = "C12.4"
+descripcion = "Cree que `?` detiene el programa si llega un `Err`."
+cuaderno = "Con un `Err`, `unwrap` para el programa. `?` solo acaba la función: el error vuelve a quien llamó."
+
+[[malentendido]]
+id = "solo-match-abre-el-telegrama"
+concepto = "C12.4"
+descripcion = "Cree que un `Result` solo se puede abrir con un `match`."
+cuaderno = "Un `Result` también lo abre `?`: saca el valor del `Ok` o devuelve el `Err`."
+
+[[malentendido]]
+id = "la-interrogacion-vale-en-todas-partes"
+concepto = "C12.5"
+descripcion = "Cree que `?` se puede usar en cualquier función."
+cuaderno = "`?` tiene que poder devolver el error: la firma de esa función promete un `Result` o un `Option`."
+
+[[malentendido]]
+id = "main-no-devuelve"
+concepto = "C12.7"
+descripcion = "Cree que `main` no puede devolver nada."
+cuaderno = "`main` también puede prometer un `Result` en su firma: `fn main() -> Result<(), ParseIntError>`."
+
+[[malentendido]]
+id = "el-ok-final-se-pone-solo"
+concepto = "C12.7"
+descripcion = "Cree que si todo va bien no hace falta terminar con `Ok(())`."
+cuaderno = "Si la firma promete un `Result`, la última línea lo entrega: `Ok(())` es «ha ido bien, y no hay nada más»."
+
+[[malentendido]]
+id = "la-interrogacion-no-abre"
+concepto = "C12.4"
+descripcion = "Cree que con `?` la variable se queda el `Ok(6)` entero, y no el 6."
+cuaderno = "`?` abre el `Ok`: en la variable queda el valor, no el telegrama."
+
+[[malentendido]]
+id = "todos-los-motivos-dicen-lo-mismo"
+concepto = "C12.9"
+descripcion = "Cree que el mensaje de un `Err` solo dice que algo ha fallado, y que no hace falta leerlo."
+cuaderno = "El motivo dice qué ha pasado: el texto está vacío, hay un carácter que no es una cifra o el número no cabe."
+
+[[malentendido]]
+id = "parse-hace-lo-que-puede"
+concepto = "C12.2"
+descripcion = "Cree que `parse` saca de un texto las cifras que encuentra y no hace caso de lo demás."
+cuaderno = "`parse` pide que todo el texto valga. Con un solo carácter que no sea una cifra, contesta con un `Err`."
+
+[[malentendido]]
+id = "cualquier-fallo-es-panico"
+concepto = "C12.1"
+descripcion = "Cree que ante cualquier fallo lo mejor es parar el programa."
+cuaderno = "Lo que puede pasar un día cualquiera se cuenta con un `Result`. El pánico es para lo que solo pasa si el programa está mal escrito."
+
+[[malentendido]]
+id = "panic-solo-sale-del-bucle"
+concepto = "C12.1"
+descripcion = "Cree que `panic!` sale del bucle, como un `break`, y que el programa sigue detrás."
+cuaderno = "`break` sale del bucle, y el programa sigue detrás. `panic!` para el programa entero."
+
+[[malentendido]]
+id = "un-valor-inventado-tapa-el-fallo"
+concepto = "C12.1"
+descripcion = "Cree que un fallo de programación se arregla entregando un valor cualquiera."
+cuaderno = "Un valor inventado esconde el fallo: el programa sigue, y se nota más tarde y en otro sitio. `panic!` lo enseña donde está."
+
+[[malentendido]]
+id = "un-motivo-vale-por-otro"
+concepto = "C12.6"
+descripcion = "Cree que `?` devuelve cualquier error, sea del tipo que sea."
+cuaderno = "`?` devuelve el motivo que promete la firma. Si el que llega es de otro tipo, se cambia antes con `map_err`."
+
+[[malentendido]]
+id = "or-pone-el-motivo"
+concepto = "C12.6"
+descripcion = "Cree que `or` le pone un motivo de error a un `Option` vacío."
+cuaderno = "`or` cambia un `None` por otro `Option`. Para ponerle un motivo está `ok_or`."
+
+[[malentendido]]
+id = "en-la-rampa-va-el-tipo"
+concepto = "C09.2"
+descripcion = "Cree que en un patrón, entre los paréntesis, va el tipo del dato, como en el `enum`."
+cuaderno = "En el `enum` va el tipo: `Numero(u32)`. En el patrón va un nombre, el que tú quieras: `Carta::Numero(n)`."
+
+[[malentendido]]
+id = "un-none-trae-su-motivo"
+concepto = "C12.6"
+descripcion = "Cree que `?` puede devolver un `None` en una función que promete un `Result`."
+cuaderno = "Un `None` no dice por qué. Si la firma promete un `Result`, antes se le pone un motivo con `ok_or`, y detrás va el `?`."
+
+[[malentendido]]
+id = "los-motivos-salen-en-espanol"
+concepto = "C12.9"
+descripcion = "Cree que el motivo de un `Err` de la biblioteca de Rust sale en el idioma del equipo."
+cuaderno = "Los motivos de `parse` los escribe la biblioteca de Rust, siempre en inglés. Los del sistema sí van en el idioma del equipo."
+
+[[malentendido]]
+id = "un-err-deshace-lo-hecho"
+concepto = "C12.4"
+descripcion = "Cree que si una función acaba con un `Err`, lo que había hecho antes no cuenta."
+cuaderno = "`?` devuelve el error, pero no deshace nada: lo que ya se había impreso se queda."
+
+[[malentendido]]
+id = "el-tubo-va-directo-a-main"
+concepto = "C12.4"
+descripcion = "Cree que `?` manda el error a `main`, sin pasar por las funciones de en medio."
+cuaderno = "`?` devuelve el error a quien llamó, y esa función decide. Si también lleva un `?`, lo devuelve a su vez."
+
+[[malentendido]]
+id = "la-interrogacion-solo-abre-un-result"
+concepto = "C12.5"
+descripcion = "Cree que `?` solo sirve con un `Result`, y que un `Option` hay que convertirlo siempre."
+cuaderno = "`?` también abre un `Option`: saca lo que hay en `Some` o devuelve `None`. La firma tiene que prometer un `Option`."
+
+[[malentendido]]
+id = "ok-or-y-map-err-hacen-lo-mismo"
+concepto = "C12.6"
+descripcion = "Cree que `ok_or` y `map_err` valen igual detrás de un `Option` y de un `Result`."
+cuaderno = "`ok_or` va detrás de un `Option`, que no trae motivo. `map_err`, detrás de un `Result`, que ya trae uno."
+
+[[malentendido]]
+id = "la-interrogacion-no-traduce"
+concepto = "C12.6"
+descripcion = "Cree que `?` solo compila si el motivo es justo del tipo que promete la firma."
+cuaderno = "`?` lleva un traductor: de un `&str` hace un `String`. De un `ParseIntError` no sabe, y entonces hace falta `map_err`."
+
+[[malentendido]]
+id = "el-motivo-nuevo-es-del-tipo-de-antes"
+concepto = "C12.6"
+descripcion = "Cree que `ok_or` y `map_err` solo cambian el texto, y que el tipo sigue siendo el de antes."
+cuaderno = "Detrás de `ok_or` hay un `Result`. Detrás de `map_err`, el motivo es del tipo de lo que hayas puesto tú."
+
+[[malentendido]]
+id = "ok-or-pide-un-err"
+concepto = "C12.6"
+descripcion = "Cree que a `ok_or` hay que darle el motivo metido ya en un `Err`."
+cuaderno = "A `ok_or` se le da el motivo suelto. El `Err` lo pone él, si el apartado está vacío."
+
+[[malentendido]]
+id = "el-motivo-lleva-lo-que-entro"
+concepto = "C12.8"
+descripcion = "Cree que el dato que lleva un motivo es siempre el que ha recibido la función."
+cuaderno = "Un motivo lleva lo que le ponga quien lo crea: `Err(Fallo::Sobran(n - 10))` lleva lo que sobra, y no `n`."

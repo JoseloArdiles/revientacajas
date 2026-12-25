@@ -1,0 +1,76 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.29"
+tipo = "compila"
+titulo = "La inicial sale más barata"
+nivel = "N2"
+conceptos = ["C12.5", "C12.4"]
+estado = "borrador"
+enunciado = "Un telegrama se paga por letras, y la firma se queda en una. ¿Compila este programa?"
+codigo = '''
+fn firmar(nombre: &str) -> Option<String> {
+    let letra = nombre.chars().next()?;
+    Some(format!("{letra}."))
+}
+
+fn main() {
+    println!("{:?}", firmar("Reme"));
+    println!("{:?}", firmar(""));
+}
+'''
+libro = "9.2"
+explicacion = """
+[[interrogacion|`?`]] también abre apartados. Detrás de un [[option|`Option`]], saca lo que hay en `Some`, o devuelve `None` y acaba la función. Solo
+pide que la firma prometa un `Option`, y esta lo promete. A `main` no le llega ningún error: imprime lo que `firmar` ha contestado.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué contesta `next()` si no queda ninguna letra? ¿Y qué puede contestar `firmar`?" },
+    { herramienta = "rayos_x", texto = "Compara lo que hay delante del `?` con lo que promete la firma.", lineas = [1, 2] },
+    { herramienta = "chuleta", texto = "`fn tercero(v: &[u32]) -> Option<u32> { let n = v.get(2)?; Some(*n) }` da `Some(9)` con `[4, 7, 9]`, y `None` con `[4]`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Some("R.")
+None
+'''
+
+[compila]
+
+[[compila.motivos]]
+texto = "Delante del `?` falta un `ok_or`, con su motivo"
+malentendido = "la-interrogacion-solo-abre-un-result"
+feedback = "Haría falta si la firma prometiera un `Result`. Esta promete un `Option`, y un `None` se devuelve sin decir por qué."
+
+[[compila.motivos]]
+texto = "El `None` no puede llegar a `main`, que no promete nada"
+malentendido = "el-tubo-va-directo-a-main"
+feedback = "El `?` está en `firmar`, y cuenta la firma de `firmar`. `main` recibe un `Option` corriente, y lo imprime."
+
+[[compila.motivos]]
+texto = "Con `?`, la firma tiene que prometer un `Result`"
+malentendido = "la-interrogacion-solo-abre-un-result"
+feedback = "Un `Result`, si lo de delante es un `Result`. Aquí es un `Option`, y la firma promete otro."
+
+[[compila.salidas]]
+salida = '''
+Some("R.")
+'''
+panico = true
+malentendido = "la-interrogacion-es-un-unwrap"
+feedback = "Eso haría `unwrap`. Con `?`, si no hay letra, `firmar` acaba y contesta `None`."
+
+[[compila.salidas]]
+salida = '''
+Some("R.")
+None
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+Some("R.")
+Some(".")
+'''
+malentendido = "la-interrogacion-atrapa-el-error"
+feedback = "Sin letra no se sigue adelante: `?` acaba la función en la línea 2, y a la del punto no se llega."

@@ -1,0 +1,339 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.5. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.5-el-primer-digito-del-certificado.toml
+---
+{
+  "reto": "R12.5",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Ok(4)\nErr(\"Vacío\")\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta metodo=expect",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 35,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:35\n  |\n2 |     let d = codigo.first().expect(String::from(\"Vacío\"))?;\n  |                            ------ ^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found `String`\n  |                            |\n  |                            arguments to this method are incorrect\n  |\nnote: method defined here\n --> <biblioteca estándar de Rust>/core/src/option.rs:968:17\nhelp: consider borrowing here\n  |\n2 |     let d = codigo.first().expect(&String::from(\"Vacío\"))?;\n  |                                   +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `String`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this method are incorrect",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "method defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the `?` operator can only be applied to values that implement `Try`",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0277]: the `?` operator can only be applied to values that implement `Try`\n --> src/main.rs:2:13\n  |\n2 |     let d = codigo.first().expect(String::from(\"Vacío\"))?;\n  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `&u8`\n  |\n  = help: the nightly-only, unstable trait `Try` is not implemented for `&u8`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the `?` operator cannot be applied to type `&u8`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the nightly-only, unstable trait `Try` is not implemented for `&u8`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta metodo=unwrap",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0061",
+          "mensaje": "this method takes 0 arguments but 1 argument was supplied",
+          "linea": 2,
+          "columna": 28,
+          "texto": "error[E0061]: this method takes 0 arguments but 1 argument was supplied\n --> src/main.rs:2:28\n  |\n2 |     let d = codigo.first().unwrap(String::from(\"Vacío\"))?;\n  |                            ^^^^^^ --------------------- unexpected argument of type `String`\n  |\nnote: method defined here\n --> <biblioteca estándar de Rust>/core/src/option.rs:1013:17\nhelp: remove the extra argument\n  |\n2 -     let d = codigo.first().unwrap(String::from(\"Vacío\"))?;\n2 +     let d = codigo.first().unwrap()?;\n  |",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected argument of type `String`",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "method defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove the extra argument"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the `?` operator can only be applied to values that implement `Try`",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0277]: the `?` operator can only be applied to values that implement `Try`\n --> src/main.rs:2:13\n  |\n2 |     let d = codigo.first().unwrap(String::from(\"Vacío\"))?;\n  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `&u8`\n  |\n  = help: the nightly-only, unstable trait `Try` is not implemented for `&u8`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the `?` operator cannot be applied to type `&u8`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the nightly-only, unstable trait `Try` is not implemented for `&u8`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta metodo=or",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 31,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:31\n  |\n2 |     let d = codigo.first().or(String::from(\"Vacío\"))?;\n  |                            -- ^^^^^^^^^^^^^^^^^^^^^ expected `Option<&u8>`, found `String`\n  |                            |\n  |                            arguments to this method are incorrect\n  |\n  = note: expected enum `Option<&u8>`\n           found struct `String`\nnote: method defined here\n --> <biblioteca estándar de Rust>/core/src/option.rs:1619:17",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<&u8>`, found `String`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this method are incorrect",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<&u8>`\n found struct `String`"
+            },
+            {
+              "clase": "Nota",
+              "original": "method defined here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`",
+          "linea": 2,
+          "columna": 53,
+          "texto": "error[E0277]: the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`\n --> src/main.rs:2:53\n  |\n1 | fn primer_digito(codigo: &[u8]) -> Result<u8, String> {\n  | ----------------------------------------------------- this function returns a `Result`\n2 |     let d = codigo.first().or(String::from(\"Vacío\"))?;\n  |                                                     ^ use `.ok_or(...)?` to provide an error compatible with `Result<u8, String>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use `.ok_or(...)?` to provide an error compatible with `Result<u8, String>`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this function returns a `Result`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas metodo=unwrap",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0061",
+          "mensaje": "this method takes 0 arguments but 1 argument was supplied",
+          "linea": 2,
+          "columna": 28,
+          "texto": "error[E0061]: this method takes 0 arguments but 1 argument was supplied\n --> src/main.rs:2:28\n  |\n2 |     let d = codigo.first().unwrap(String::from(\"Vacío\"))?;\n  |                            ^^^^^^ --------------------- unexpected argument of type `String`\n  |\nnote: method defined here\n --> <biblioteca estándar de Rust>/core/src/option.rs:1013:17\nhelp: remove the extra argument\n  |\n2 -     let d = codigo.first().unwrap(String::from(\"Vacío\"))?;\n2 +     let d = codigo.first().unwrap()?;\n  |",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected argument of type `String`",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "method defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove the extra argument"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the `?` operator can only be applied to values that implement `Try`",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0277]: the `?` operator can only be applied to values that implement `Try`\n --> src/main.rs:2:13\n  |\n2 |     let d = codigo.first().unwrap(String::from(\"Vacío\"))?;\n  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `&u8`\n  |\n  = help: the nightly-only, unstable trait `Try` is not implemented for `&u8`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the `?` operator cannot be applied to type `&u8`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the nightly-only, unstable trait `Try` is not implemented for `&u8`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas metodo=or",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 31,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:31\n  |\n2 |     let d = codigo.first().or(String::from(\"Vacío\"))?;\n  |                            -- ^^^^^^^^^^^^^^^^^^^^^ expected `Option<&u8>`, found `String`\n  |                            |\n  |                            arguments to this method are incorrect\n  |\n  = note: expected enum `Option<&u8>`\n           found struct `String`\nnote: method defined here\n --> <biblioteca estándar de Rust>/core/src/option.rs:1619:17",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Option<&u8>`, found `String`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this method are incorrect",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "expected enum `Option<&u8>`\n found struct `String`"
+            },
+            {
+              "clase": "Nota",
+              "original": "method defined here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`",
+          "linea": 2,
+          "columna": 53,
+          "texto": "error[E0277]: the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`\n --> src/main.rs:2:53\n  |\n1 | fn primer_digito(codigo: &[u8]) -> Result<u8, String> {\n  | ----------------------------------------------------- this function returns a `Result`\n2 |     let d = codigo.first().or(String::from(\"Vacío\"))?;\n  |                                                     ^ use `.ok_or(...)?` to provide an error compatible with `Result<u8, String>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use `.ok_or(...)?` to provide an error compatible with `Result<u8, String>`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this function returns a `Result`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas metodo=ok_or",
+      "compila": true,
+      "salida": "Ok(4)\nErr(\"Vacío\")\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas metodo=expect",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 35,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:35\n  |\n2 |     let d = codigo.first().expect(String::from(\"Vacío\"))?;\n  |                            ------ ^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found `String`\n  |                            |\n  |                            arguments to this method are incorrect\n  |\nnote: method defined here\n --> <biblioteca estándar de Rust>/core/src/option.rs:968:17\nhelp: consider borrowing here\n  |\n2 |     let d = codigo.first().expect(&String::from(\"Vacío\"))?;\n  |                                   +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&str`, found `String`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this method are incorrect",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "method defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the `?` operator can only be applied to values that implement `Try`",
+          "linea": 2,
+          "columna": 13,
+          "texto": "error[E0277]: the `?` operator can only be applied to values that implement `Try`\n --> src/main.rs:2:13\n  |\n2 |     let d = codigo.first().expect(String::from(\"Vacío\"))?;\n  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `&u8`\n  |\n  = help: the nightly-only, unstable trait `Try` is not implemented for `&u8`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the `?` operator cannot be applied to type `&u8`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the nightly-only, unstable trait `Try` is not implemented for `&u8`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

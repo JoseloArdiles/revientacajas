@@ -1,0 +1,57 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.16"
+tipo = "arreglar"
+titulo = "Hoy escribe nadie"
+nivel = "N1"
+conceptos = ["C12.3"]
+estado = "borrador"
+enunciado = "El programa se para en el apartado vacío. ¿Qué hay que poner en la línea 4 para que ahí imprima `Escribe nadie` y siga con el último?"
+codigo = '''
+fn main() {
+    let apartados = [Some("Ada"), None, Some("Luis")];
+    for apartado in apartados {
+        let firma = @@abrir:apartado.unwrap()@@;
+        println!("Escribe {firma}");
+    }
+}
+'''
+libro = "9.2"
+explicacion = """
+[[unwrap|`unwrap`]] y [[expect|`expect`]] paran el programa si no hay nada dentro. `unwrap_or("nadie")` da el valor o, con el apartado vacío, lo que
+pongas entre paréntesis. Un `match` con sus dos rampas haría lo mismo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un apartado puede estar vacío cualquier día. ¿Qué se guarda entonces en `firma`?" },
+    { herramienta = "rayos_x", texto = "¿Qué llega en la segunda vuelta?", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Con `match` se escribiría así: `match piso { Some(n) => n, None => 1 }` da el piso o, si no hay ninguno, un 1." },
+]
+
+[verificacion]
+resultado = "panico"
+salida = '''
+Escribe Ada
+'''
+panico = { linea = 4, mensaje = "called `Option::unwrap()` on a `None` value" }
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Escribe Ada
+Escribe nadie
+Escribe Luis
+'''
+
+[[arreglar.propuestas]]
+zonas = { abrir = "apartado.expect(\"nadie\")" }
+malentendido = "expect-es-para-quien-juega"
+feedback = "La nota de `expect` no llega a `firma`: sale en el parte del pánico, y el programa se para igual."
+
+[[arreglar.propuestas]]
+zonas = { abrir = "apartado" }
+malentendido = "un-option-es-su-valor"
+feedback = "Así no se para, pero tampoco se abre: `firma` sería el apartado entero, y `{}` no sabe imprimirlo."
+
+[[arreglar.propuestas]]
+zonas = { abrir = "apartado.unwrap_or(\"nadie\")" }
+correcta = true
+feedback = "Si hay firma, sale la firma. Si no, sale `nadie`, y el bucle sigue."

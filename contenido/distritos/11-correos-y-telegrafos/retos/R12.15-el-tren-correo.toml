@@ -1,0 +1,48 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.15"
+tipo = "senalar"
+titulo = "El tren correo"
+nivel = "N1"
+conceptos = ["C12.3"]
+estado = "borrador"
+enunciado = "El Palanca quiere saber de dónde sale el tren correo, y lo abre todo con `unwrap`, sin mirar. ¿Hasta dónde llega el programa?"
+codigo = '''
+fn main() {
+    let hora = "7".parse::<u32>();
+    let tren = Some("Correo del Norte");
+    let anden: Option<u32> = None;
+    println!("Hora: {}", hora.unwrap());
+    println!("Tren: {}", tren.unwrap());
+    println!("Andén: {}", anden.unwrap());
+    println!("Sacas a bordo");
+}
+'''
+libro = "9.2"
+explicacion = """
+[[unwrap|`unwrap`]] saca lo de dentro: el 7 del `Ok` y el nombre del `Some`. En `anden` no hay nada que sacar, y llega la inspectora:
+[[panico|pánico]]. Guardar un `None` no es ningún fallo. El fallo es abrirlo sin mirar.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Se abren a lo bruto un telegrama y dos apartados. ¿Traen algo los tres?" },
+    { herramienta = "rayos_x", texto = "Aquí se ve lo que lleva dentro cada uno.", lineas = [2, 3, 4] },
+    { herramienta = "chuleta", texto = "`Some('B').unwrap()` da `'B'`. `\"doce\".parse::<u32>().unwrap()` para el programa: ahí solo hay un `Err`." },
+]
+
+[verificacion]
+resultado = "panico"
+salida = '''
+Hora: 7
+Tren: Correo del Norte
+'''
+panico = { linea = 7, mensaje = "called `Option::unwrap()` on a `None` value" }
+
+[senalar]
+pregunta = "Toca la línea en la que llega la inspectora."
+lineas = [7]
+
+[porque]
+razones = [
+    { texto = "Un `None`, igual que un `Err`, para el programa en cuanto aparece", malentendido = "un-err-para-el-programa" },
+    { texto = "`unwrap` da un vacío, y el fallo está en imprimirlo", malentendido = "unwrap-siempre-abre" },
+    { texto = "`unwrap` tiene que sacar algo, y ahí no hay nada", correcta = true },
+]

@@ -1,0 +1,60 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.12"
+tipo = "hueco"
+titulo = "La báscula contesta en inglés"
+nivel = "N1"
+conceptos = ["C12.9"]
+estado = "borrador"
+enunciado = "La báscula ha contestado `number too large to fit in target type`. ¿Qué ponía en el impreso?"
+codigo = '''
+fn main() {
+    let impreso = @@texto@@;
+    match impreso.parse::<u8>() {
+        Ok(gramos) => println!("Pesa {gramos}"),
+        Err(motivo) => println!("{motivo}"),
+    }
+}
+'''
+libro = "9.2"
+explicacion = """
+«Un número demasiado grande para el tipo que se busca»: en un `u8` caben del 0 al 255, y 300 se pasa. Cada fallo tiene su motivo.
+`invalid digit found in string` es que hay un carácter que no es una cifra, y `cannot parse integer from empty string`, que no hay nada escrito.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`large` es «grande», y `fit`, «caber». ¿Qué es lo que no cabe?" },
+    { herramienta = "rayos_x", texto = "Entre `<>` va el tipo que se busca. ¿Hasta dónde llega?", lineas = [3] },
+    { herramienta = "chuleta", texto = "`\"-1\".parse::<u8>()` da `invalid digit found in string`: un `u8` no lleva signo, y el `-` no es una cifra." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+number too large to fit in target type
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["\"\"", "\"300\"", "\"8 g\""]
+
+[[hueco.huecos]]
+id = "texto"
+ancho = 5
+aceptadas = [{ texto = "\"300\"" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "\"\""
+malentendido = "todos-los-motivos-dicen-lo-mismo"
+feedback = "Ahí no hay nada escrito, y el motivo sería otro: `empty string` es «texto vacío»."
+resultado = "compila"
+salida = '''
+cannot parse integer from empty string
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "\"8 g\""
+malentendido = "todos-los-motivos-dicen-lo-mismo"
+feedback = "Ahí sobran el espacio y la `g`, y el motivo sería otro: `invalid digit` es «una cifra que no vale»."
+resultado = "compila"
+salida = '''
+invalid digit found in string
+'''

@@ -1,0 +1,23 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.24. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.24-una-carta-de-cada-saca.toml
+---
+{
+  "reto": "R12.24",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Ok(11)\nErr(\"está vacía\")\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "en una saca no caben 80",
+        "linea": 6,
+        "archivo": "src/main.rs"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

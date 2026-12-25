@@ -1,0 +1,45 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.4. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.4-lo-que-pone-en-el-impreso.toml
+---
+{
+  "reto": "R12.4",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:25\n  |\n2 |     let intentos: u32 = \"7\".parse::<u32>();\n  |                   ---   ^^^^^^^^^^^^^^^^^^ expected `u32`, found `Result<u32, ParseIntError>`\n  |                   |\n  |                   expected due to this\n  |\n  = note: expected type `u32`\n             found enum `Result<u32, ParseIntError>`\nhelp: consider using `Result::expect` to unwrap the `Result<u32, ParseIntError>` value, panicking if the value is a `Result::Err`\n  |\n2 |     let intentos: u32 = \"7\".parse::<u32>().expect(\"REASON\");\n  |                                           +++++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `Result<u32, ParseIntError>`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "expected type `u32`\n   found enum `Result<u32, ParseIntError>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using `Result::expect` to unwrap the `Result<u32, ParseIntError>` value, panicking if the value is a `Result::Err`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

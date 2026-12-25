@@ -1,0 +1,66 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.5"
+tipo = "hueco"
+titulo = "El primer dígito del certificado"
+nivel = "N2"
+conceptos = ["C12.6"]
+estado = "borrador"
+enunciado = "Si el código llega sin dígitos, `primer_digito` tiene que devolver el motivo, y el programa, seguir. ¿Qué va en el hueco?"
+codigo = '''
+fn primer_digito(codigo: &[u8]) -> Result<u8, String> {
+    let d = codigo.first().@@metodo@@(String::from("Vacío"))?;
+    Ok(*d)
+}
+
+fn main() {
+    println!("{:?}", primer_digito(&[4, 0, 9]));
+    println!("{:?}", primer_digito(&[]));
+}
+'''
+libro = "9.2"
+explicacion = """
+`first()` da un `Option<&u8>`: un apartado, que está vacío si no hay dígitos. [[ok-or|`ok_or`]] lo convierte en un telegrama: `Some(x)` pasa
+a `Ok(x)`, y `None`, a un `Err` con ese motivo. Detrás, `?` abre el `Ok` o devuelve el `Err`. En `d` queda un pase, y `*d` es el dígito.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué contesta `first()` si no hay ningún dígito? ¿Y qué promete la firma?" },
+    { herramienta = "rayos_x", texto = "Delante del hueco hay un apartado, y detrás, un `?` que necesita un motivo si no hay nada.", lineas = [1, 2] },
+    { herramienta = "chuleta", texto = "Si `sala` es un `Option<u32>`, `sala.ok_or(\"cerrada\")` da `Ok(4)` con `Some(4)`, y `Err(\"cerrada\")` con `None`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Ok(4)
+Err("Vacío")
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["unwrap", "or", "ok_or", "expect"]
+
+[[hueco.huecos]]
+id = "metodo"
+ancho = 6
+aceptadas = [{ texto = "ok_or" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "expect"
+malentendido = "expect-es-para-quien-juega"
+feedback = "También lleva un mensaje, pero es para el parte de la inspectora: sin dígitos, el programa se pararía en vez de seguir."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 2 }, { codigo = "E0277", linea = 2 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "unwrap"
+malentendido = "unwrap-siempre-esta-bien"
+feedback = "`unwrap()` no admite ningún mensaje. Y sin él, un código vacío acabaría en pánico, no en un `Err`."
+resultado = "no_compila"
+errores = [{ codigo = "E0061", linea = 2 }, { codigo = "E0277", linea = 2 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "or"
+malentendido = "or-pone-el-motivo"
+feedback = "`or` cambia un apartado vacío por **otro apartado**. Aquí hace falta un telegrama, con su motivo."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 2 }, { codigo = "E0277", linea = 2 }]

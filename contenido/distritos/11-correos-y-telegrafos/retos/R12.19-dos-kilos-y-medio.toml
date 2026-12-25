@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.19"
+tipo = "predecir_salida"
+titulo = "Dos kilos y medio"
+nivel = "N1"
+conceptos = ["C12.9"]
+estado = "borrador"
+enunciado = "En la etiqueta del paquete pone «2,5», con una coma, y `parse` busca un `f64`. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    match "2,5".parse::<f64>() {
+        Ok(kilos) => println!("Pesa {kilos} kg"),
+        Err(motivo) => println!("{motivo}"),
+    }
+}
+'''
+libro = "9.2"
+explicacion = """
+Es «número con decimales no válido»: en Rust, los decimales van detrás de un punto, y no de una coma. Con `"2.5"` habría salido `Pesa 2.5 kg`.
+El motivo lo escribe la biblioteca de Rust, siempre en inglés. Los del sistema, como un disco lleno, sí salen en el idioma del equipo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En Rust, ¿con qué se separan los decimales? ¿Y quién escribe el motivo cuando `parse` falla?" },
+    { herramienta = "rayos_x", texto = "Decide primero por qué rampa se baja, y después, qué trae dentro.", lineas = [2, 3, 4] },
+    { herramienta = "chuleta", texto = "`\"\".parse::<f64>()` da `cannot parse float from empty string`: no hay nada escrito. `\"0.5\".parse::<f64>()` da `Ok(0.5)`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+invalid float literal
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+Pesa 2.5 kg
+'''
+malentendido = "parse-hace-lo-que-puede"
+feedback = "Una persona lo entiende. `parse` no hace favores: para él, una coma no es un punto, y contesta con un `Err`."
+
+[[predecir_salida.candidatas]]
+salida = '''
+número con decimales no válido
+'''
+malentendido = "los-motivos-salen-en-espanol"
+feedback = "Dice eso mismo, pero en inglés. Rust no traduce sus motivos, aunque tu equipo esté en español."
+
+[[predecir_salida.candidatas]]
+salida = '''
+Pesa 2 kg
+'''
+malentendido = "parse-hace-lo-que-puede"
+feedback = "`parse` no se para en la coma para quedarse con el 2: o vale el texto entero, o no hay número."
+
+[porque]
+razones = [
+    { texto = "Por la coma no hay número, y el motivo sale en el idioma del equipo", malentendido = "los-motivos-salen-en-espanol" },
+    { texto = "`parse` lee hasta la coma, y ahí ya tiene un número", malentendido = "parse-hace-lo-que-puede" },
+    { texto = "Por la coma no hay número, y el motivo lo pone Rust, en inglés", correcta = true },
+]

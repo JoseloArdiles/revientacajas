@@ -1,0 +1,39 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R12.18. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/11-correos-y-telegrafos/retos/R12.18-dos-rutas-y-ninguna-mas.toml
+---
+{
+  "reto": "R12.18",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Ruta 2: cartera B\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "no hay ruta",
+        "linea": 5,
+        "archivo": "src/main.rs"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta otra='?'",
+      "compila": true,
+      "salida": "Ruta 2: cartera B\nRuta 9: cartera ?\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta otra=return 'A'",
+      "compila": true,
+      "salida": "Ruta 2: cartera B\nRuta 9: cartera A\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

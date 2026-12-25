@@ -1,0 +1,53 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.26"
+tipo = "senalar"
+titulo = "Dos oes en un código postal"
+nivel = "N3"
+conceptos = ["C12.4"]
+estado = "borrador"
+enunciado = "En el segundo código postal, alguien ha escrito dos oes donde iban dos ceros. El programa imprime `true`. ¿Por dónde ha pasado el error hasta llegar a `main`?"
+codigo = '''
+use std::num::ParseIntError;
+
+fn postal(texto: &str) -> Result<u32, ParseIntError> {
+    let numero: u32 = texto.parse()?;
+    Ok(numero)
+}
+
+fn tramo(de: &str, a: &str) -> Result<u32, ParseIntError> {
+    let primero = postal(de)?;
+    let ultimo = postal(a)?;
+    Ok(ultimo - primero)
+}
+
+fn main() {
+    println!("{}", tramo("8001", "8OO7").is_err());
+}
+'''
+libro = "9.2"
+explicacion = """
+La primera llamada va bien, y `primero` es 8001. En la segunda, el [[interrogacion|`?`]] de `postal` devuelve el error a quien la ha llamado, que es
+`tramo`. Lo recibe el `?` de la línea 10, y lo devuelve a su vez a `main`. Un error vuelve por donde se llamó, de una función en otra.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién ha llamado a `postal`? A quien haya llamado vuelve su telegrama, y no más lejos." },
+    { herramienta = "rayos_x", texto = "`postal` trabaja dos veces. ¿Qué texto le llega en cada una?", lineas = [9, 10, 15] },
+    { herramienta = "chuleta", texto = "Si `main` llama a `abrir`, y `abrir` a `girar`, un error de `girar` vuelve primero a `abrir`. Con un `?` allí, sigue hasta `main`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+true
+'''
+
+[senalar]
+pregunta = "Toca la línea por la que el error sale de `tramo`."
+lineas = [10]
+
+[porque]
+razones = [
+    { texto = "`postal` se lo devuelve a `tramo`, y ese `?` se lo pasa a `main`", correcta = true },
+    { texto = "El `?` de `postal` lo manda derecho a `main`, y ahí se acaba todo", malentendido = "el-tubo-va-directo-a-main" },
+    { texto = "Ese `?` atrapa el error, y se resta lo que haya", malentendido = "la-interrogacion-atrapa-el-error" },
+]

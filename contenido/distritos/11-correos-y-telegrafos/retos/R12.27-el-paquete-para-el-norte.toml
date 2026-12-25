@@ -1,0 +1,55 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R12.27"
+tipo = "ordenar"
+titulo = "El paquete para el norte"
+nivel = "N3"
+conceptos = ["C12.4", "C12.3"]
+estado = "borrador"
+enunciado = "Primero se cobra, y después sale el paquete. Pero si el pago o la zona están mal escritos, ni se cobra ni sale nada, y el programa sigue. Ordena las líneas de `envio`. Sobra una:"
+codigo = '''
+use std::num::ParseIntError;
+
+fn envio(pago: &str, a: &str) -> Result<(), ParseIntError> {
+    let monedas: u32 = pago.parse()?;
+    let zona: u32 = a.parse()?;
+    println!("Cobrado: {monedas} monedas");
+    println!("Sale hacia la zona {zona}");
+    Ok(())
+}
+
+fn main() {
+    println!("{}", envio("30", "8").is_err());
+    println!("{}", envio("30", "norte").is_err());
+}
+'''
+libro = "9.2"
+explicacion = """
+[[interrogacion|`?`]] acaba la función en su línea: lo de detrás no se ejecuta, y lo de antes ya está hecho. Con «norte», si se cobra antes de mirar
+la zona, el error vuelve a `main`, y las 30 monedas no. Por eso las dos comprobaciones van delante, en el orden que sea.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cuando `?` devuelve un error, ¿qué pasa con lo que ya se había hecho?" },
+    { herramienta = "rayos_x", texto = "En la segunda llamada el pago vale y la zona no. ¿Cuándo hay que enterarse?", lineas = [12, 13] },
+    { herramienta = "chuleta", texto = "En la ventanilla de los cafés: se mira si queda café, se mira si hay taza limpia y, si nada falla, se cobra y se sirve." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Cobrado: 30 monedas
+Sale hacia la zona 8
+false
+true
+'''
+
+[ordenar]
+fijas = [1, 3, 8, 9, 11, 12, 13, 14]
+libres = [[4, 5]]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "let zona: u32 = a.parse().unwrap();"
+sustituye = 5
+malentendido = "unwrap-siempre-esta-bien"
+feedback = "Con «norte», `unwrap` para el programa entero. Aquí se puede devolver el error, y que siga."
+resultado = "panico"

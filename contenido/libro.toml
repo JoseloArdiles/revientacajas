@@ -156,6 +156,24 @@ es = "https://book.rustlang-es.org/ch08-03-hash-maps.html"
 en = "https://doc.rust-lang.org/book/ch08-03-hash-maps.html"
 
 [[seccion]]
+id = "9.1"
+titulo = "Errores irrecuperables con panic!"
+es = "https://book.rustlang-es.org/ch09-01-unrecoverable-errors-with-panic.html"
+en = "https://doc.rust-lang.org/book/ch09-01-unrecoverable-errors-with-panic.html"
+
+[[seccion]]
+id = "9.2"
+titulo = "Errores recuperables con Result"
+es = "https://book.rustlang-es.org/ch09-02-recoverable-errors-with-result.html"
+en = "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html"
+
+[[seccion]]
+id = "9.3"
+titulo = "Cuándo usar panic! y cuándo no"
+es = "https://book.rustlang-es.org/ch09-03-to-panic-or-not-to-panic.html"
+en = "https://doc.rust-lang.org/book/ch09-03-to-panic-or-not-to-panic.html"
+
+[[seccion]]
 id = "19.3"
 titulo = "La sintaxis de los patrones"
 es = "https://book.rustlang-es.org/ch19-03-pattern-syntax.html"
