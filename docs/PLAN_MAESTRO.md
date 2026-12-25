@@ -19120,8 +19120,9 @@ Así un guion no puede contradecirse a sí mismo, que era el punto débil de la 
 **Las diez escenas ya tienen motor** [ME01, ME03, VI03]. `rampas`, `cinta`, `organigrama`, `insignias`, `ensayos`,
 `maquina` y `vias` ponen un **tablero** encima del
 mostrador (`Escena.tablero`), así que un mismo guion puede enseñar a la vez la memoria y las rampas. El
-apartado de `Option` y el telegrama de `Result` no son escenas: son la pieza `tarjeta` de una variante
-de `enum`, y salen en cualquiera.
+apartado de `Option` y el telegrama de `Result` no son escenas: son la pieza de una variante de `enum`, y salen en
+cualquiera. En `rampas`, cada `enum` tiene además su dial, con la aguja en el último valor que se ha creado o soltado, y
+el `Option`, su apartado abierto o cerrado.
 
 ```rust
 // crates/memoria/src/escena.rs (esquema)
@@ -19184,7 +19185,7 @@ el peldaño 5 de la escalera de contribución.
 | `imprimir` | `texto` | Añade una línea a la terminal de la lámina | Error de validación en modo revisión |
 | `declarar_funcion` | `nombre`, `parametros`, `retorno` | Comprueba las reglas de elisión de *lifetimes* | E0106 |
 | `panico` | `mensaje`, y lo que alumbra (`variable`, `elemento`, `tramo`) | Llega la inspectora con la linterna a esta línea | Ninguno (es de ejecución) |
-| `soltar_ficha` | `valor`, `puerta` (solo si depende de un `if`) | Escena `rampas`: la ficha cae por la primera rampa que encaja | Ninguno: E0004 lo da `rampas`, antes de que caiga nada |
+| `soltar_ficha` | `valor`, `puerta` (solo si depende de un `if`) | Escena `rampas`: la ficha cae por la primera rampa que encaja, y se ve lo que sale de su compartimento. Sin `else`, en un `if let` puede seguir de largo | Ninguno: E0004 lo da `rampas`, antes de que caiga nada |
 
 Las demás:
 
@@ -19199,7 +19200,7 @@ Las demás:
 | `circuito`, `frenar`, `saltar`, `acabar` | Un bucle con sus paradas (`loop`, `while` o `for`), `break` (con `valor` y etiqueta), `continue`, y el final de un `while` o un `for` | Ninguno; el guion no compila si la línea no dice de verdad `break`, `continue` o la condición |
 | `rechazar` | El Escribano para por algo que no es de préstamos (E0308, E0425, un `;`...) | El que declara el guion: el motor no lo calcula, y lo confirma `rustc` |
 | `declarar_formulario`, `declarar_selector` | Un `struct` y un `enum`, con `copia` si llevan `#[derive(Clone, Copy)]` | E0106, si guarda un pase sin `'a` |
-| `rampas` | `match` con sus puertas | E0004, con las variantes que faltan |
+| `rampas` | `match` con sus puertas. Con `forma = "if_let"` o `"let_else"`, una sola puerta y, si lo hay, un `"else"` | E0004, con las variantes que faltan. Una rampa a la que no llega nada sale con su aviso |
 | `cinta`, `arrancar`, `pasar`, `recoger` | Un iterador: se monta, alguien recoge, pasa cada pieza | Ninguno; sin `arrancar`, no se mueve nada |
 | `despacho`, `visitar` | Módulos, funciones, tipos y campos, y pedirlos por su ruta | E0603, E0616 |
 | `insignia`, `otorgar`, `tallar` | `trait`, `impl … for …` y usar un genérico con un tipo | E0046, E0277 |

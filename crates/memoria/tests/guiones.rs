@@ -227,6 +227,7 @@ fn describir_disposicion(d: &Disposicion, texto: &mut String) {
                 nombre,
                 estado,
                 molde,
+                posicion,
                 ..
             } => {
                 let pie = molde.as_ref().map_or(String::new(), |m| {
@@ -236,7 +237,10 @@ fn describir_disposicion(d: &Disposicion, texto: &mut String) {
                     });
                     format!(" [{}{regla}]", m.renglones.join(" / "))
                 });
-                format!("casillero {nombre} {estado:?}{pie}")
+                let dial = posicion.map_or(String::new(), |(cual, de)| {
+                    format!(" [posición {} de {de}]", cual + 1)
+                });
+                format!("casillero {nombre} {estado:?}{pie}{dial}")
             }
             Pieza::Taquilla { numero, celdas, .. } => {
                 let letras: String = celdas.iter().map(|c| c.texto.as_str()).collect();
@@ -275,6 +279,32 @@ fn describir_disposicion(d: &Disposicion, texto: &mut String) {
                 let copia = if *copia { " (fotocopia)" } else { "" };
                 format!("{cual} «{rotulo}» {valor:?}{copia}")
             }
+            Pieza::Selector {
+                titulo,
+                posiciones,
+                actual,
+                ..
+            } => {
+                let marcada = |n| if *actual == Some(n) { "▸" } else { "" };
+                let posiciones = posiciones.iter().enumerate();
+                let posiciones: Vec<String> = posiciones
+                    .map(|(n, p)| format!("{}{}", marcada(n), p.texto))
+                    .collect();
+                format!("selector {titulo}: {}", posiciones.join(" · "))
+            }
+            Pieza::Boca { rotulo, valor } => format!("boca «{rotulo}» {valor:?}"),
+            Pieza::Rampa {
+                estado,
+                titulo,
+                detalle,
+                ..
+            } => format!(
+                "rampa {estado:?} «{}» {}",
+                titulo.join(" "),
+                detalle.join(" ")
+            ),
+            Pieza::Salida { de_largo } => format!("salida del tubo ({de_largo})"),
+            Pieza::Ficha { valor } => format!("ficha {valor}"),
             Pieza::Tarjeta {
                 tarjeta, titulo, ..
             } => format!("tarjeta {tarjeta:?} «{}»", titulo.join(" ")),

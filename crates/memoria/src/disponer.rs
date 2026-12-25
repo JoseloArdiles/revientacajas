@@ -16,6 +16,7 @@
 //! - **Llaves y pases.** Un icono en el sitio que los guarda; un pase temporal flota junto al
 //!   casillero del dueño. Cada uno con su conector (una curva de Bézier) hasta lo que abre o mira.
 //! - **Tablero.** Las rampas, la cinta, el organigrama... van encima de todo, en filas de tarjetas.
+//! - **Rampas.** El tablero de un `match` tiene su propio dibujo: ver `disponer/rampas.rs`.
 //! - **Talleres.** En la escena `taller`, encima del mostrador, cada función con una ventanilla por
 //!   parámetro a la izquierda y su mostrador de salida a la derecha. Las zonas, una encima de otra, como
 //!   en `molde`. Lo que cambia de sitio en el paso (una fotocopia, el resultado) lleva su cordel.
@@ -37,6 +38,8 @@ use crate::escena::{
 };
 use crate::guion::TipoPase;
 use crate::tipos::{self, Molde};
+
+mod rampas;
 
 /// Ancho de referencia: la columna de la lámina en escritorio.
 pub const ANCHO_REFERENCIA: i32 = 480;
@@ -168,6 +171,8 @@ pub enum Pieza {
         compuesto: Option<ClaseCompuesto>,
         /// Cuánto ocupa y hasta dónde llega: solo en la escena `molde`.
         molde: Option<PieDeMolde>,
+        /// En la escena `rampas`, a qué posición apunta un valor de un `enum`, desde 0, y cuántas tiene.
+        posicion: Option<(usize, usize)>,
     },
     /// Una pieza de un *array* (`[0]`) o de una tupla (`.0`), en la escena `molde`.
     Casilla {
@@ -237,6 +242,46 @@ pub enum Pieza {
         /// Lo que pasa por él en este paso. `()` es la caja vacía.
         valor: Option<String>,
         copia: bool,
+    },
+    /// El selector de un `enum` o, si es un `Option`, el apartado de correos.
+    Selector {
+        /// `enum Ficha`, `Option<u32>`.
+        titulo: String,
+        apartado: bool,
+        /// Cada posición, con lo que lleva dentro: `Roja(u32)`.
+        posiciones: Vec<Celda>,
+        /// La posición a la que apunta la aguja, desde 0.
+        actual: Option<usize>,
+        /// El valor al que apunta: `Ficha::Roja(7)`.
+        valor: Option<String>,
+    },
+    /// Por donde entra la ficha: `match orden`.
+    Boca {
+        rotulo: String,
+        valor: Option<String>,
+    },
+    /// Una rampa de la mesa. El texto ya viene partido en renglones.
+    Rampa {
+        estado: EstadoTarjeta,
+        titulo: Vec<String>,
+        detalle: Vec<String>,
+        /// Lleva una condición `if`.
+        portero: bool,
+        /// `_`, `else` o un nombre suelto: recoge lo que quede.
+        resto: bool,
+        /// La ficha ha llegado hasta ella por el tubo.
+        recorrida: bool,
+        /// El tubo acaba aquí.
+        ultima: bool,
+    },
+    /// El final del tubo de un `if let` sin `else`.
+    Salida {
+        /// La ficha no ha encajado y sigue por aquí.
+        de_largo: bool,
+    },
+    /// El valor que cae por las rampas.
+    Ficha {
+        valor: String,
     },
     /// Una pieza de un tablero, un aviso o la linterna. El texto ya viene partido en renglones.
     Tarjeta {
@@ -429,11 +474,13 @@ pub fn disponer_con(escena: &Escena, ancho: i32, reserva: Reserva) -> (Disposici
         .tablero
         .as_ref()
         .is_some_and(|t| t.clase == ClaseTablero::Vias);
-    if let Some(tablero) = escena.tablero.as_ref().filter(|_| vias) {
-        usa.alto_tablero = plano.colocar_vias(tablero, entera(y), reserva.alto_tablero);
-        y += usa.alto_tablero.max(reserva.alto_tablero) + HUECO;
-    } else if let Some(tablero) = &escena.tablero {
-        usa.alto_tablero = plano.colocar_tablero(tablero, entera(y), reserva.alto_tablero);
+    if let Some(tablero) = &escena.tablero {
+        let (zona, reservado) = (entera(y), reserva.alto_tablero);
+        usa.alto_tablero = match tablero.clase {
+            ClaseTablero::Vias => plano.colocar_vias(tablero, zona, reservado),
+            ClaseTablero::Rampas => plano.colocar_rampas(tablero, zona, reservado),
+            _ => plano.colocar_tablero(tablero, zona, reservado),
+        };
         y += usa.alto_tablero.max(reserva.alto_tablero) + HUECO;
     }
     if escena.con_talleres {
@@ -994,8 +1041,25 @@ impl Plano<'_> {
             Contenido::Compuesto { clase, .. } => Some(*clase),
             _ => None,
         };
-        // El valor va a la derecha del nombre: tiene lo que quede de ancho.
-        let sobra = caja.ancho / LETRA_GRANDE - c.nombre.chars().count() as i32 - 3;
+        let posicion = match (&c.contenido, &self.escena.tablero) {
+            (Contenido::Compuesto { clase, titulo, .. }, Some(tablero))
+                if tablero.clase == ClaseTablero::Rampas =>
+            {
+                match clase {
+                    ClaseCompuesto::Apartado => Some((usize::from(titulo == "None"), 2)),
+                    ClaseCompuesto::Selector => {
+                        let selectores = &self.escena.definiciones.selectores;
+                        rampas::posicion(selectores, tipos::mirado(&c.tipo), titulo)
+                    }
+                    _ => None,
+                }
+            }
+            _ => None,
+        };
+        // El valor va a la derecha del nombre: tiene lo que quede de ancho. El dial ocupa tres letras.
+        let sobra = caja.ancho / LETRA_GRANDE
+            - c.nombre.chars().count() as i32
+            - if posicion.is_some() { 6 } else { 3 };
         let mut valor = self.en_un_renglon(&c.contenido, sobra);
         let en_fila = Caja {
             y: caja.y + alto,
@@ -1028,6 +1092,7 @@ impl Plano<'_> {
             valor,
             compuesto,
             molde,
+            posicion,
         };
         self.nodos
             .insert(sitio, nodo(&c.id, Caja { alto, ..caja }, pieza));

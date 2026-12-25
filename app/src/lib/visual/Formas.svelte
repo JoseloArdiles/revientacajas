@@ -6,6 +6,14 @@
 		| 'fotocopia'
 		| 'salida'
 		| 'caja-vacia'
+		| 'selector'
+		| 'apartado'
+		| 'ficha'
+		| 'no-encaja'
+		| 'portero'
+		| 'cajon'
+		| 'apagada'
+		| 'falta'
 		| 'dueno'
 		| 'visita'
 		| 'obra'
@@ -25,6 +33,13 @@
 				salen.add(pieza.entrada ? 'ventanilla' : 'salida');
 				if (pieza.copia) salen.add('fotocopia');
 				if (pieza.valor === '()') salen.add('caja-vacia');
+			} else if (pieza.clase === 'selector') salen.add(pieza.apartado ? 'apartado' : 'selector');
+			else if (pieza.clase === 'ficha') salen.add('ficha');
+			else if (pieza.clase === 'rampa') {
+				if (pieza.estado === 'mal') salen.add('no-encaja');
+				if (pieza.estado === 'apagada' || pieza.estado === 'falta') salen.add(pieza.estado);
+				if (pieza.portero) salen.add('portero');
+				if (pieza.resto) salen.add('cajon');
 			} else if (pieza.clase === 'casillero') {
 				if (pieza.estado.estado === 'vivo') salen.add('dueno');
 				if (pieza.estado.estado === 'movido') salen.add('movido');
@@ -53,6 +68,42 @@
 			'caja-vacia',
 			'Caja vacía, `()`',
 			'Una caja abierta y sin nada: lo que queda cuando la última línea acaba en `;`.'
+		],
+		[
+			'selector',
+			'Selector, `enum`',
+			'Un dial con sus posiciones: la aguja apunta siempre a una sola. Entre paréntesis o llaves, lo que lleva dentro cada una.'
+		],
+		[
+			'apartado',
+			'Apartado, `Option`',
+			'Un buzón con un papel dentro si es `Some`, y vacío si es `None`. Cerrado, si todavía no se ha mirado.'
+		],
+		[
+			'ficha',
+			'Ficha',
+			'El valor que se reparte. Baja por el tubo y entra por la primera rampa en la que encaja.'
+		],
+		[
+			'no-encaja',
+			'No encaja',
+			'Una ✕ en la bandeja: la ficha ha probado esa rampa y ha seguido bajando.'
+		],
+		[
+			'portero',
+			'Portero, `if`',
+			'Una barrera en la rampa: además de encajar, tiene que cumplirse la condición. Solo entonces se levanta.'
+		],
+		['cajon', 'Cajón de restos', 'Una caja en vez de una bandeja: recoge todo lo que llegue hasta ella.'],
+		[
+			'apagada',
+			'Rampa sin fichas',
+			'Un triángulo de aviso y el carril a puntos: las rampas de encima se las llevan todas.'
+		],
+		[
+			'falta',
+			'Rampa que falta',
+			'Contorno rojo a trazos y un «?»: hay una posición sin rampa, y el Escribano no deja empezar.'
 		],
 		[
 			'dueno',
@@ -116,6 +167,28 @@
 					<path d="M12 23h40M17 23v13M47 23v13" />
 				{:else if forma === 'caja-vacia'}
 					<path d="M18 19v14h28V19M18 19l-6 -6M46 19l6 -6" />
+				{:else if forma === 'selector'}
+					<circle cx="32" cy="22" r="13" />
+					<path class="relleno" d="M32 12l3.5 8h-7z" />
+				{:else if forma === 'apartado'}
+					<path d="M20 12h24v20H20z" />
+					<path class="relleno" d="M26 17h12v10H26z" />
+				{:else if forma === 'ficha'}
+					<circle cx="32" cy="22" r="12" />
+					<circle class="canto" cx="32" cy="22" r="9" />
+					<circle class="relleno" cx="32" cy="22" r="3.5" />
+				{:else if forma === 'no-encaja'}
+					<path class="bandeja" d="M20 24q1 11 12 11t12 -11" />
+					<path class="mal" d="M27 12l10 10m0 -10l-10 10" />
+				{:else if forma === 'portero'}
+					<path d="M44 34V14M44 22H16" />
+					<path class="mal rayas" d="M44 22H16" />
+				{:else if forma === 'cajon'}
+					<path d="M18 13v20h28V13M18 26h28" />
+				{:else if forma === 'apagada'}
+					<path d="M32 11l11 19H21zM32 18v5m0 3v.5" />
+				{:else if forma === 'falta'}
+					<path class="mal" d="M27 17q0 -5 5 -5t5 5q0 3 -5 5v3m0 5v.5" />
 				{:else if forma === 'halo'}
 					<rect class="dentro" x="11" y="11" width="42" height="22" rx="3" />
 				{/if}
@@ -160,9 +233,44 @@
 	:is(.ventanilla, .fotocopia, .salida, .caja-vacia) {
 		--color: var(--laton);
 	}
-	:is(.ventanilla, .fotocopia, .salida, .caja-vacia) .caja {
+	:is(.selector, .apartado, .ficha, .no-encaja, .portero, .cajon) {
+		--color: var(--texto-tenue);
+	}
+	:is(.ventanilla, .fotocopia, .salida, .caja-vacia, .selector, .apartado, .ficha, .no-encaja, .portero, .cajon)
+		.caja {
 		stroke: var(--borde);
 		stroke-width: 1.5;
+	}
+	.apagada {
+		--color: var(--aviso);
+	}
+	.apagada .caja {
+		stroke: var(--borde);
+		stroke-width: 1.5;
+		stroke-dasharray: 2 4;
+	}
+	.falta .caja {
+		stroke: var(--error);
+		stroke-width: 2;
+		stroke-dasharray: 5 4;
+	}
+	.relleno {
+		fill: var(--laton);
+		stroke: none;
+	}
+	.canto {
+		stroke-width: 4;
+		stroke-dasharray: 4 4;
+		stroke-linecap: butt;
+	}
+	.mal {
+		stroke: var(--error);
+		stroke-width: 3;
+	}
+	.rayas {
+		stroke-width: 5;
+		stroke-dasharray: 4 4;
+		stroke-linecap: butt;
 	}
 	.visita {
 		--color: var(--mem-compartido);

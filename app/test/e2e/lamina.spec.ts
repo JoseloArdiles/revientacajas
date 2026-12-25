@@ -16,7 +16,7 @@
 import { globSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 /** Las narraciones del guion, leídas del propio TOML: la prueba no copia los textos a mano. */
 function narraciones(id: string): string[] {
@@ -301,6 +301,36 @@ test('las cintas de tiempo: una por dueño y otra por pase, con su texto', async
 	await expect(linea(6)).toHaveCount(2);
 	await expect(page.getByText('pase_a: pase de obra, de la línea 3 a la 5.')).toBeVisible();
 	await expect(page.getByText('plano: dueño, de la línea 2 a la 8.')).toBeVisible();
+});
+
+test('casino: la ficha baja por la primera rampa en la que encaja, y la aguja del selector la sigue', async ({ page }) => {
+	await abrir(page, 'G09-la-primera-que-encaja');
+	const ficha = page.locator('.nodo.ficha');
+	const rampa = (patron: string) => page.locator('.nodo.rampa').filter({ hasText: patron });
+	for (let i = 1; i < 4; i++) await adelante(page).click();
+	await expect(page.locator('.nodo.rampa')).toHaveCount(4);
+	await expect(ficha).toHaveCount(0);
+
+	await adelante(page).click();
+	await expect(rampa("Usar('e')")).toContainText('no encaja');
+	await expect(rampa('Usar(otra)')).toContainText("sale otra = 's'");
+	// La ficha está en su bandeja, no en otra.
+	const altura = async (cual: Locator) => {
+		const caja = await cual.boundingBox();
+		return caja ? caja.y + caja.height / 2 : 0;
+	};
+	const lejos = async () => Math.abs((await altura(ficha)) - (await altura(rampa('Usar(otra)'))));
+	await expect.poll(lejos).toBeLessThan(20);
+	await expect(page.locator('.nodo.selector .actual + text')).toHaveText('Usar(char)');
+
+	for (let i = 5; i < 7; i++) await adelante(page).click();
+	await expect(rampa('Probar(codigo)')).toContainText('sale codigo = 1234');
+	await expect(page.locator('.nodo.selector .actual + text')).toHaveText('Probar(u32)');
+
+	const formas = page.locator('details', { hasText: 'Qué significa cada forma' });
+	await formas.locator('summary').click();
+	for (const forma of ['Selector', 'Ficha', 'No encaja']) await expect(formas).toContainText(forma);
+	await expect(formas).not.toContainText('Portero');
 });
 
 test('cocheras: el tranvía va de parada en parada y la tabla de traza se rellena', async ({ page }) => {

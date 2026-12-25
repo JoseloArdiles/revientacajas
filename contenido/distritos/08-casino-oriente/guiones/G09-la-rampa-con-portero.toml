@@ -1,0 +1,79 @@
+# Guion G09-la-rampa-con-portero: una condición `if` en un brazo (C09.9). Es el programa de R09.8. Compila.
+id = "G09-la-rampa-con-portero"
+titulo = "Un portero en la rampa: encajar no basta"
+escena = "rampas"
+codigo = '''
+enum Alarma {
+    Apagada,
+    Sonando { segundos: u32 },
+    Policia,
+}
+
+fn main() {
+    let a = Alarma::Sonando { segundos: 3 };
+    let texto = match a {
+        Alarma::Apagada => "silencio",
+        Alarma::Sonando { segundos } if segundos > 10 => "¡demasiado tarde!",
+        Alarma::Sonando { .. } => "¡corre!",
+        Alarma::Policia => "esposas",
+    };
+    println!("{texto}");
+}
+'''
+resultado = { tipo = "compila", salida = "¡corre!\n" }
+lineas_sin_paso = [
+    { linea = 2, motivo = "una posición del selector: se cuentan en la línea 1" },
+    { linea = 3, motivo = "una posición del selector: se cuentan en la línea 1" },
+    { linea = 4, motivo = "una posición del selector: se cuentan en la línea 1" },
+    { linea = 10, motivo = "la alarma no está apagada" },
+    { linea = 11, motivo = "se cuenta en la línea 12: el portero no la deja pasar" },
+    { linea = 13, motivo = "la ficha ya ha bajado por otra rampa" },
+]
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "declarar_selector", nombre = "Alarma", variantes = ["Apagada", "Sonando { segundos: u32 }", "Policia"] },
+]
+narracion = "El selector de la alarma. La posición `Sonando` lleva dentro los segundos, con su nombre."
+
+[[paso]]
+linea = 7
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "declarar", variable = "a", valor = { variante = { tipo = "Alarma", nombre = "Sonando", datos = [{ entero = 3 }] } } },
+]
+narracion = "La alarma suena desde hace 3 segundos."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "declarar", variable = "texto", tipo = "&str" },
+    { op = "rampas", sobre = "a", selector = "Alarma", puertas = [
+        "Alarma::Apagada",
+        "Alarma::Sonando { segundos } if segundos > 10",
+        "Alarma::Sonando { .. }",
+        "Alarma::Policia",
+    ] },
+]
+narracion = "La segunda rampa tiene portero: `if segundos > 10`. La tercera admite cualquier `Sonando`; los `..` son «lo que lleve dentro, da igual»."
+
+[[paso]]
+linea = 12
+ops = [
+    { op = "soltar_ficha", valor = "Alarma::Sonando { segundos: 3 }", puerta = 3 },
+    { op = "entregar", valor = { literal = "¡corre!" }, a = "texto" },
+]
+narracion = "En la segunda encaja, pero 3 no es mayor que 10 y el portero no la deja. Sigue bajando y entra por la tercera."
+
+[[paso]]
+linea = 15
+ops = [
+    { op = "usar", variable = "texto" },
+    { op = "imprimir", texto = "¡corre!" },
+]
+narracion = "El `match` entero vale lo que hay detrás de la flecha de esa rampa."

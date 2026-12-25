@@ -15,6 +15,7 @@
 	//   la caja vacía `()`, una caja abierta;
 	// - la báscula: candado si se bloquea, flecha en redondo si da la vuelta, visto si cabe.
 	import type { Nodo } from '#lib/nucleo/laminas.ts';
+	import Rampas from './Rampas.svelte';
 	import Vias from './Vias.svelte';
 
 	let { nodo, prefijo }: { nodo: Nodo; prefijo: string } = $props();
@@ -23,6 +24,8 @@
 	const h = $derived(nodo.alto);
 	/** Las tarjetas de las cocheras (L04) tienen su propio dibujo. */
 	const DE_LAS_VIAS = new Set(['via', 'tranvia', 'circuito', 'parada', 'aguja', 'anden']);
+	/** Las de la mesa del casino (L12), también. */
+	const DE_LAS_RAMPAS = new Set(['selector', 'boca', 'rampa', 'salida', 'ficha']);
 	const UNIDADES = { bytes: 'bytes', huecos: 'huecos', perchas: 'perchas' } as const;
 	/** El alto del renglón del nombre: debajo, si es un formulario, van sus campos. */
 	const RENGLON = 48;
@@ -53,6 +56,8 @@
 	{@const movido = p.estado.estado === 'movido'}
 	{@const sinValor = p.estado.estado === 'sin_valor'}
 	{@const tipo = p.mutable ? `${p.tipo} · mut` : p.tipo}
+	<!-- El dial de un `enum` ocupa el final del renglón. -->
+	{@const tope = p.posicion ? w - 34 : w}
 	<g class="casillero" class:movido class:sin-valor={sinValor} class:tapado={p.tapado}>
 		<rect
 			class="cuerpo"
@@ -68,7 +73,19 @@
 			<rect class="ficha" x={w - 54} y="7" width="42" height="34" rx="5" />
 			<text class="valor" x={w - 33} y="30" text-anchor="middle">{p.valor}</text>
 		{:else if p.valor != null}
-			<text class="valor" x={w - 12} y={alturaDelValor(tipo, p.valor, w)} text-anchor="end">{p.valor}</text>
+			<text class="valor" x={tope - 12} y={alturaDelValor(tipo, p.valor, p.posicion ? w - 44 : w)} text-anchor="end">{p.valor}</text>
+		{/if}
+		{#if p.posicion}
+			{@const [cual, de] = p.posicion}
+			<g transform="translate({w - 26} 24)">
+				{#if p.compuesto === 'apartado'}
+					<path class="buzon" d="M-12 -9h24v18h-24z" />
+					{#if cual === 0}<path class="papel" d="M-7 -5h14v10h-14z" />{/if}
+				{:else}
+					<circle class="buzon" r="13" />
+					<path class="punta" d="M0 -10l4 8h-8z" transform="rotate({de < 2 ? 0 : -115 + (230 * cual) / (de - 1)})" />
+				{/if}
+			</g>
 		{/if}
 		{#if p.compuesto}
 			<line class="separa" x1="0" x2={w} y1={RENGLON} y2={RENGLON} />
@@ -251,6 +268,8 @@
 			<text class="letra" x="8" y={h / 2 + 5}>{p.texto}</text>
 		{/each}
 	</g>
+{:else if DE_LAS_RAMPAS.has(p.clase)}
+	<Rampas {nodo} />
 {:else if p.clase === 'tarjeta' && DE_LAS_VIAS.has(p.tarjeta)}
 	<Vias {nodo} />
 {:else if p.clase === 'tarjeta'}
@@ -344,6 +363,18 @@
 		fill: var(--pizarra);
 		stroke: var(--laton);
 		stroke-width: 2;
+	}
+	.buzon {
+		fill: var(--pizarra);
+		stroke: var(--texto-tenue);
+		stroke-width: 1.5;
+	}
+	.papel {
+		fill: var(--placa);
+		stroke: var(--placa-canto);
+	}
+	.punta {
+		fill: var(--laton);
 	}
 	.byte {
 		fill: var(--pizarra);

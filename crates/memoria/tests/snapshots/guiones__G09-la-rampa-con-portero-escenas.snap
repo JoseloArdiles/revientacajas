@@ -1,0 +1,28 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara el selector `Alarma`, con estas posiciones: Apagada · Sonando { segundos: u32 } · Policia.
+── Paso 2 · línea 7
+   Línea 7: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b2 de main
+── Paso 3 · línea 8
+   Línea 8: `a` (Alarma) guarda Sonando { segundos: 3 } en la bandeja.
+   bandeja b2 de main
+     c5 a: Alarma, vivo, Sonando { segundos: 3 }
+── Paso 4 · línea 9
+   Línea 9: `texto` (&str) tiene casillero, pero todavía no tiene valor. `match a` pone 4 rampas, de arriba abajo.
+   bandeja b2 de main
+     c5 a: Alarma, vivo, Sonando { segundos: 3 }
+     c6 texto: &str, sin valor, gancho vacío
+── Paso 5 · línea 12
+   Línea 12: `Alarma::Sonando { segundos: 3 }` prueba las rampas de arriba abajo y baja por la 3, `Alarma::Sonando { .. }`. En la 2 encajaba, pero no se cumple su condición. `texto` pasa a valer "¡corre!".
+   bandeja b2 de main
+     c5 a: Alarma, vivo, Sonando { segundos: 3 }
+     c6 texto: &str, vivo, "¡corre!"
+── Paso 6 · línea 15
+   Línea 15: `texto` mira su rótulo.
+   bandeja b2 de main
+     c5 a: Alarma, vivo, Sonando { segundos: 3 }
+     c6 texto: &str, vivo, "¡corre!"

@@ -152,7 +152,11 @@ fn encaja_forma(puerta: &Forma, ficha: &Forma) -> bool {
     match (puerta, ficha) {
         (Forma::Cualquiera, _) => true,
         (Forma::Una(formas), _) => formas.iter().any(|f| encaja_forma(f, ficha)),
-        (Forma::Suelto(p), Forma::Suelto(f)) => p == f || en_tramo(p, f),
+        (Forma::Suelto(p), Forma::Suelto(f)) => p == f || en_tramo(p, f) || campos_encajan(p, f),
+        // `Sonando { .. }` con la ficha `Sonando { segundos: 3 }`.
+        (Forma::Variante { nombre, .. }, Forma::Suelto(f)) => {
+            con_campos(f).is_some_and(|(suyo, _)| suyo == nombre)
+        }
         (
             Forma::Variante {
                 nombre,
@@ -170,6 +174,95 @@ fn encaja_forma(puerta: &Forma, ficha: &Forma) -> bool {
                 && datos.iter().zip(suyos).all(|(p, f)| encaja_forma(p, f))
         }
         _ => false,
+    }
+}
+
+/// `Alarma::Sonando { segundos: 3, .. }`: su nombre corto y cada campo con lo que pide o lo que lleva. Un campo
+/// suelto se llama igual que lo que saca: `segundos`.
+fn con_campos(texto: &str) -> Option<(&str, Vec<(&str, &str)>)> {
+    let (ruta, dentro) = texto.split_once('{')?;
+    let nombre = ruta.trim().rsplit("::").next()?;
+    let dentro = dentro.trim_end().strip_suffix('}')?;
+    let campos = cortar(dentro, ',')
+        .into_iter()
+        .filter(|c| !matches!(*c, "" | ".."))
+        .map(|c| match c.split_once(':') {
+            Some((campo, pide)) => (campo.trim(), pide.trim()),
+            None => (c, c),
+        });
+    Some((nombre, campos.collect()))
+}
+
+/// Cada campo de la puerta encaja con el de la ficha.
+fn campos_encajan(puerta: &str, ficha: &str) -> bool {
+    let (Some((nombre, pide)), Some((suyo, lleva))) = (con_campos(puerta), con_campos(ficha))
+    else {
+        return false;
+    };
+    nombre == suyo
+        && pide.iter().all(|(campo, patron)| {
+            let valor = lleva.iter().find(|(c, _)| c == campo).map(|(_, v)| *v);
+            let (Ok(patron), Some(Ok(valor))) = (leer_forma(patron), valor.map(leer_forma)) else {
+                return false;
+            };
+            encaja_forma(&patron, &valor)
+        })
+}
+
+/// Lo que sale de la ficha al entrar por la puerta, con la etiqueta que le pone el patrón:
+/// `Probar(codigo)` con `Probar(1234)` saca `codigo`, que es `1234`.
+pub fn etiquetas(puerta: &str, ficha: &str) -> Vec<(String, String)> {
+    let puerta = puerta.split_once(" if ").map_or(puerta, |(p, _)| p);
+    let mut salen = Vec::new();
+    etiquetar(puerta, ficha, &mut salen);
+    salen
+}
+
+fn etiquetar(patron: &str, valor: &str, salen: &mut Vec<(String, String)>) {
+    let (patron, valor) = (patron.trim(), valor.trim());
+    let alternativas = cortar(patron, '|');
+    if alternativas.len() > 1 {
+        let encaja_con = |p: &&str| match (leer_forma(p), leer_forma(valor)) {
+            (Ok(p), Ok(v)) => encaja_forma(&p, &v),
+            _ => false,
+        };
+        if let Some(una) = alternativas.into_iter().find(encaja_con) {
+            etiquetar(una, valor, salen);
+        }
+        return;
+    }
+    let patron = patron.trim_start_matches('&').trim();
+    let patron = patron.strip_prefix("ref ").unwrap_or(patron);
+    let patron = patron.strip_prefix("mut ").unwrap_or(patron);
+    if let Some((nombre, dentro)) = patron.split_once(" @ ")
+        && !nombre.contains(['(', '{'])
+    {
+        salen.push((nombre.trim().into(), valor.into()));
+        return etiquetar(dentro, valor, salen);
+    }
+    if let (Some((_, pide)), Some((_, lleva))) = (con_campos(patron), con_campos(valor)) {
+        for (campo, patron) in pide {
+            if let Some((_, valor)) = lleva.iter().find(|(c, _)| *c == campo) {
+                etiquetar(patron, valor, salen);
+            }
+        }
+        return;
+    }
+    let dentro = |texto: &str| -> Option<Vec<String>> {
+        let (_, dentro) = texto.split_once('(')?;
+        let dentro = dentro.strip_suffix(')')?;
+        Some(cortar(dentro, ',').into_iter().map(String::from).collect())
+    };
+    if let (Some(pide), Some(lleva)) = (dentro(patron), dentro(valor)) {
+        for (patron, valor) in pide.iter().zip(&lleva).take_while(|(p, _)| *p != "..") {
+            etiquetar(patron, valor, salen);
+        }
+        return;
+    }
+    let es_nombre = patron.starts_with(|c: char| c.is_lowercase())
+        && patron.chars().all(|c| c.is_alphanumeric() || c == '_');
+    if es_nombre && !matches!(patron, "true" | "false" | "else") {
+        salen.push((patron.into(), valor.into()));
     }
 }
 
@@ -507,9 +600,55 @@ mod pruebas {
             ("Some(\"a | b\") | None", "Some(\"a | b\")", true),
             ("Ficha::Lisa", "Ficha::Pintada(Color::Rojo)", false),
             ("_", "7", true),
+            ("Ficha::Rara { .. }", "Ficha::Rara { peso: 3 }", true),
+            ("Ficha::Rara { peso }", "Ficha::Rara { peso: 3 }", true),
+            (
+                "Ficha::Rara { peso: 1..=5 }",
+                "Ficha::Rara { peso: 3 }",
+                true,
+            ),
+            (
+                "Ficha::Rara { peso: 4, .. }",
+                "Ficha::Rara { peso: 3 }",
+                false,
+            ),
+            ("Ficha::Lisa", "Ficha::Rara { peso: 3 }", false),
+            ("else", "None", true),
         ] {
             let (p, f) = (Patron::leer(puerta).unwrap(), Patron::leer(ficha).unwrap());
             assert_eq!(encaja(&p, &f), si, "{puerta} con {ficha}");
+        }
+    }
+
+    #[test]
+    fn lo_que_sale_de_la_ficha() {
+        for (puerta, ficha, salen) in [
+            (
+                "Orden::Probar(codigo)",
+                "Orden::Probar(1234)",
+                "codigo = 1234",
+            ),
+            ("Orden::Usar('e')", "Orden::Usar('e')", ""),
+            (
+                "Some(nombre)",
+                "Some(\"lupa, cuerda\")",
+                "nombre = \"lupa, cuerda\"",
+            ),
+            ("Ficha::Doble(a, _)", "Ficha::Doble(3, true)", "a = 3"),
+            ("Ficha::Doble(.., b)", "Ficha::Doble(3, true)", ""),
+            ("(Some(a), b)", "(Some(1), None)", "a = 1; b = None"),
+            ("Rara { peso } if peso > 2", "Rara { peso: 3 }", "peso = 3"),
+            ("Rara { peso: p, .. }", "Rara { peso: 3 }", "p = 3"),
+            ("n @ 1..=5", "3", "n = 3"),
+            ("Some(a) | Otra(a)", "Otra(2)", "a = 2"),
+            ("None", "None", ""),
+            ("_", "7", ""),
+            ("otra", "Ficha::Lisa", "otra = Ficha::Lisa"),
+            ("else", "None", ""),
+        ] {
+            let suyas = etiquetas(puerta, ficha);
+            let escritas: Vec<String> = suyas.iter().map(|(n, v)| format!("{n} = {v}")).collect();
+            assert_eq!(escritas.join("; "), salen, "{puerta} con {ficha}");
         }
     }
 }

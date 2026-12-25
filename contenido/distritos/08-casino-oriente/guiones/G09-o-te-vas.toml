@@ -1,0 +1,69 @@
+# Guion G09-o-te-vas: `let … else` (C09.8). Es el programa de R09.7, con dos llamadas de las tres. Compila.
+id = "G09-o-te-vas"
+titulo = "O sale algo del apartado o se sale de la función"
+escena = "rampas"
+codigo = '''
+fn precio(herramienta: Option<&str>) -> u32 {
+    let Some(nombre) = herramienta else {
+        return 0;
+    };
+    if nombre == "estetoscopio" { 40 } else { 30 }
+}
+
+fn main() {
+    println!("{}", precio(Some("estetoscopio")));
+    println!("{}", precio(None));
+}
+'''
+resultado = { tipo = "compila", salida = "40\n0\n" }
+
+[[paso]]
+linea = 8
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "entrar", funcion = "precio", firma = 1, argumentos = [
+        { parametro = "herramienta", tipo = "Option<&str>", valor = { variante = { tipo = "Option<&str>", nombre = "Some", datos = [{ literal = "estetoscopio" }] } } },
+    ] },
+]
+narracion = "Se pregunta el precio con un apartado que lleva algo dentro."
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "rampas", sobre = "herramienta", selector = "Option<&str>", forma = "let_else", puertas = ["Some(nombre)", "else"] },
+    { op = "soltar_ficha", valor = "Some(\"estetoscopio\")" },
+    { op = "declarar", variable = "nombre", valor = { literal = "estetoscopio" } },
+]
+narracion = "Encaja. `nombre` queda guardado en la función, no entre unas llaves: sirve en todas las líneas que siguen."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "nombre" },
+    { op = "volver", valor = { entero = 40 }, tipo = "u32" },
+    { op = "imprimir", texto = "40" },
+]
+narracion = "La función sigue su camino con `nombre` y entrega 40."
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "entrar", funcion = "precio", firma = 1, argumentos = [
+        { parametro = "herramienta", tipo = "Option<&str>", valor = { variante = { tipo = "Option<&str>", nombre = "None" } } },
+    ] },
+    { op = "rampas", sobre = "herramienta", selector = "Option<&str>", forma = "let_else", puertas = ["Some(nombre)", "else"] },
+]
+narracion = "La segunda pregunta llega con el apartado vacío."
+
+[[paso]]
+linea = 3
+ops = [
+    { op = "soltar_ficha", valor = "None" },
+    { op = "volver", valor = { entero = 0 }, tipo = "u32" },
+    { op = "imprimir", texto = "0" },
+]
+narracion = "No encaja y va al `else`, que tiene que salir de la función: sin `nombre`, lo de abajo no se puede hacer. Entrega 0 y se acabó."

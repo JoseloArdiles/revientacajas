@@ -7,10 +7,10 @@
 
 use super::{Hecho, Mesa};
 use crate::escena::{
-    ClaseTablero, ClaseTarjeta, Despacho, EstadoTarjeta, Id, Tablero, Taller, Tarjeta,
+    Aguja, ClaseTablero, ClaseTarjeta, Despacho, EstadoTarjeta, Id, Tablero, Taller, Tarjeta,
 };
-use crate::guion::{ClaseDespacho, Etapa, Exigencia, Op};
-use crate::patrones::{Patron, Selectores, encaja, faltan};
+use crate::guion::{ClaseDespacho, Etapa, Exigencia, FormaRampas, Op};
+use crate::patrones::{Patron, Selectores, encaja, etiquetas, faltan, sobra};
 use crate::tipos;
 
 impl Mesa<'_> {
@@ -44,7 +44,8 @@ impl Mesa<'_> {
                 sobre,
                 selector,
                 puertas,
-            } => self.rampas(sobre, selector, puertas),
+                forma,
+            } => self.rampas(sobre, selector, puertas, *forma),
             Op::SoltarFicha { valor, puerta } => self.soltar_ficha(valor, *puerta),
             Op::Cinta { de, estaciones } => self.cinta(de, estaciones),
             Op::Arrancar { con } => self.arrancar(con),
@@ -110,7 +111,9 @@ impl Mesa<'_> {
     /// La fila que viene después de la última.
     pub(super) fn fila_nueva(&self) -> u16 {
         let tarjetas = self.e.tablero.iter().flat_map(|t| &t.tarjetas);
-        tarjetas.map(|t| t.fila + 1).max().unwrap_or(0)
+        // La ficha no tiene fila suya: está en la de su rampa.
+        let puestas = tarjetas.filter(|t| t.clase != ClaseTarjeta::Ficha);
+        puestas.map(|t| t.fila + 1).max().unwrap_or(0)
     }
 
     fn poner_estado(&mut self, id: &str, estado: EstadoTarjeta) {
@@ -245,40 +248,39 @@ impl Mesa<'_> {
     // Rampas
     // -----------------------------------------------------------------------------------------
 
-    fn rampas(&mut self, sobre: &str, selector: &str, puertas: &[String]) -> Hecho {
-        let tablero = self.tablero(ClaseTablero::Rampas, "rampas")?;
-        // Un `match` nuevo quita las rampas del anterior.
-        tablero.tarjetas.retain(|t| t.clase == ClaseTarjeta::Molde);
-        let fila = self.fila_nueva();
-        self.cambio(
-            "",
-            format!(
-                "`match {sobre}` pone {} rampas, de arriba abajo.",
-                puertas.len()
-            ),
-        );
-        let mut patrones = Vec::new();
-        let mut colocadas = Vec::new();
-        for (n, puerta) in puertas.iter().enumerate() {
-            patrones.push(Patron::leer(puerta)?);
-            let tarjeta = Tarjeta {
-                id: Id::new(),
-                clase: ClaseTarjeta::Rampa,
-                titulo: puerta.clone(),
-                detalle: format!("rampa {}", n + 1),
-                estado: EstadoTarjeta::Quieta,
-                fila: fila + n as u16,
-                sangria: 0,
-            };
-            let id = self.tarjeta(tarjeta, String::new());
-            colocadas.push((puerta.clone(), id));
-        }
-        self.e.definiciones.puertas = colocadas;
+    fn rampas(
+        &mut self,
+        sobre: &str,
+        selector: &str,
+        puertas: &[String],
+        forma: FormaRampas,
+    ) -> Hecho {
+        self.tablero(ClaseTablero::Rampas, "rampas")?;
+        self.apartado(selector);
+        let patrones: Vec<Patron> = puertas
+            .iter()
+            .map(|p| Patron::leer(p))
+            .collect::<Result<_, _>>()?;
+        self.colocar_rampas(puertas, forma);
+        self.e.definiciones.sobre = sobre.into();
         let selectores: Selectores = &self.e.definiciones.selectores;
-        let faltan = faltan(&patrones, selector, selectores);
+        // Las que no reciben ninguna ficha, porque las de antes se las llevan todas. Ahí `rustc` avisa.
+        let apagadas: Vec<usize> = (0..puertas.len())
+            .filter(|&n| sobra(&patrones[..n], &patrones[n], selector, selectores))
+            .collect();
+        let faltan = match forma {
+            FormaRampas::Match => faltan(&patrones, selector, selectores),
+            _ => Vec::new(),
+        };
+        self.cambio("", como_son(sobre, puertas, forma, &apagadas));
+        for &n in &apagadas {
+            let id = self.e.definiciones.puertas[n].1.clone();
+            self.en_la_rampa(&id, EstadoTarjeta::Apagada, "aquí no llega ninguna ficha");
+        }
         if faltan.is_empty() {
             return Ok(());
         }
+        let fila = self.fila_nueva();
         let mut piezas = Vec::new();
         for (n, falta) in faltan.iter().enumerate() {
             let tarjeta = Tarjeta {
@@ -287,7 +289,7 @@ impl Mesa<'_> {
                 titulo: falta.clone(),
                 detalle: "sin rampa".into(),
                 estado: EstadoTarjeta::Falta,
-                fila: fila + (puertas.len() + n) as u16,
+                fila: fila + n as u16,
                 sangria: 0,
             };
             piezas.push(self.tarjeta(tarjeta, String::new()));
@@ -305,17 +307,92 @@ impl Mesa<'_> {
         Ok(())
     }
 
+    /// El `Option` no lo declara nadie: viene con Rust. Su apartado aparece la primera vez que se mira.
+    fn apartado(&mut self, selector: &str) {
+        let selector = crate::tipos::mirado(selector);
+        let Some(dentro) = selector
+            .strip_prefix("Option<")
+            .and_then(|s| s.strip_suffix('>'))
+        else {
+            return;
+        };
+        let detalle = format!("Some({dentro}) · None");
+        let tarjetas = self.e.tablero.iter_mut().flat_map(|t| &mut t.tarjetas);
+        let puesto = tarjetas
+            .into_iter()
+            .find(|t| t.clase == ClaseTarjeta::Molde && t.titulo.starts_with("Option<"));
+        match puesto {
+            Some(t) => (t.titulo, t.detalle) = (selector.into(), detalle),
+            None => self.molde(selector, detalle, String::new()),
+        }
+    }
+
+    /// Pone las rampas, o vuelve a dejar quietas las que hay si son las mismas: el mismo `match`, otra vez.
+    fn colocar_rampas(&mut self, puertas: &[String], forma: FormaRampas) {
+        let puestas = &self.e.definiciones.puertas;
+        let mismas = self.e.definiciones.forma == forma
+            && puestas.len() == puertas.len()
+            && puestas.iter().zip(puertas).all(|((p, _), q)| p == q);
+        self.e.definiciones.forma = forma;
+        let tarjetas = self.e.tablero.iter_mut().map(|t| &mut t.tarjetas);
+        for tarjetas in tarjetas {
+            tarjetas.retain(|t| match t.clase {
+                ClaseTarjeta::Rampa => mismas,
+                clase => clase == ClaseTarjeta::Molde,
+            });
+        }
+        if mismas {
+            return self.nadie_baja();
+        }
+        let fila = self.fila_nueva();
+        let mut colocadas = Vec::new();
+        for (n, puerta) in puertas.iter().enumerate() {
+            let tarjeta = Tarjeta {
+                id: Id::new(),
+                clase: ClaseTarjeta::Rampa,
+                titulo: puerta.clone(),
+                detalle: String::new(),
+                estado: EstadoTarjeta::Quieta,
+                fila: fila + n as u16,
+                sangria: 0,
+            };
+            let id = self.tarjeta(tarjeta, String::new());
+            colocadas.push((puerta.clone(), id));
+        }
+        self.e.definiciones.puertas = colocadas;
+    }
+
+    /// Las rampas, como antes de soltar nada. Las apagadas siguen apagadas.
+    fn nadie_baja(&mut self) {
+        for t in self.e.tablero.iter_mut().flat_map(|t| &mut t.tarjetas) {
+            let usada = matches!(t.estado, EstadoTarjeta::Activa | EstadoTarjeta::Mal);
+            if t.clase == ClaseTarjeta::Rampa && usada {
+                t.estado = EstadoTarjeta::Quieta;
+                t.detalle.clear();
+            }
+        }
+    }
+
+    fn en_la_rampa(&mut self, id: &str, estado: EstadoTarjeta, detalle: &str) {
+        let tarjetas = self.e.tablero.iter_mut().flat_map(|t| &mut t.tarjetas);
+        if let Some(t) = tarjetas.into_iter().find(|t| t.id == id) {
+            t.estado = estado;
+            t.detalle = detalle.into();
+        }
+    }
+
     fn soltar_ficha(&mut self, valor: &str, puerta: Option<usize>) -> Hecho {
-        self.tablero(ClaseTablero::Rampas, "soltar_ficha")?
-            .tarjetas
-            .retain(|t| t.clase != ClaseTarjeta::Ficha);
-        self.calmar();
+        self.tablero(ClaseTablero::Rampas, "soltar_ficha")?;
+        self.nadie_baja();
         let puertas = self.e.definiciones.puertas.clone();
+        let forma = self.e.definiciones.forma;
         let ficha = Patron::leer(valor)?;
         let mut elegida = None;
+        let mut portero = None;
         for (n, (escrita, id)) in puertas.iter().enumerate() {
             let patron = Patron::leer(escrita)?;
             if !encaja(&patron, &ficha) {
+                self.en_la_rampa(id, EstadoTarjeta::Mal, "no encaja");
                 continue;
             }
             match puerta {
@@ -327,6 +404,12 @@ impl Mesa<'_> {
                             n + 1
                         ));
                     }
+                    portero = Some(n + 1);
+                    self.en_la_rampa(
+                        id,
+                        EstadoTarjeta::Mal,
+                        "encaja, pero el portero no la deja pasar",
+                    );
                     continue;
                 }
                 None if patron.condicion => {
@@ -340,16 +423,70 @@ impl Mesa<'_> {
             elegida = Some((n, escrita.clone(), id.clone()));
             break;
         }
+        self.apuntar_aguja(valor);
         let Some((n, escrita, id)) = elegida else {
-            return Err(mal!("`{valor}` no encaja en ninguna rampa"));
+            if forma == FormaRampas::Match {
+                return Err(mal!("`{valor}` no encaja en ninguna rampa"));
+            }
+            let sola = puertas.first().map_or("", |(p, _)| p);
+            let frase = format!("`{valor}` no encaja en `{sola}`: el programa sigue de largo.");
+            // Por debajo de la última rampa: al final del tubo.
+            self.poner_ficha(valor, u16::MAX, frase);
+            return Ok(());
         };
-        self.poner_estado(&id, EstadoTarjeta::Activa);
+        let salen: Vec<String> = etiquetas(&escrita, valor)
+            .iter()
+            .map(|(nombre, valor)| format!("{nombre} = {valor}"))
+            .collect();
+        let detalle = match salen.is_empty() {
+            true => "por aquí".to_string(),
+            false => format!("sale {}", salen.join(", ")),
+        };
+        self.en_la_rampa(&id, EstadoTarjeta::Activa, &detalle);
+        let mut frase = match (forma, n) {
+            (FormaRampas::Match, 0) => format!("`{valor}` baja por la primera rampa, `{escrita}`."),
+            (FormaRampas::Match, _) => {
+                let baja = format!(
+                    "`{valor}` prueba las rampas de arriba abajo y baja por la {}, `{escrita}`",
+                    n + 1
+                );
+                match portero {
+                    Some(otra) => {
+                        format!("{baja}. En la {otra} encajaba, pero no se cumple su condición.")
+                    }
+                    None => format!("{baja}: es la primera en la que encaja."),
+                }
+            }
+            (_, 0) => format!("`{valor}` encaja en `{escrita}`."),
+            _ => {
+                let sola = puertas.first().map_or("", |(p, _)| p);
+                format!("`{valor}` no encaja en `{sola}`: va al `else`.")
+            }
+        };
+        if !salen.is_empty() {
+            frase.push_str(&format!(" Sale {}.", en_lista(&salen)));
+        }
         let tarjetas = self.e.tablero.iter().flat_map(|t| &t.tarjetas);
         let fila = tarjetas
             .into_iter()
             .find(|t| t.id == id)
             .map_or(0, |t| t.fila);
-        self.cambio(&id, String::new());
+        self.poner_ficha(valor, fila, frase);
+        Ok(())
+    }
+
+    /// La ficha es siempre la misma pieza: así se la ve ir de una rampa a otra.
+    fn poner_ficha(&mut self, valor: &str, fila: u16, frase: String) {
+        let tarjetas = self.e.tablero.iter_mut().flat_map(|t| &mut t.tarjetas);
+        if let Some(t) = tarjetas
+            .into_iter()
+            .find(|t| t.clase == ClaseTarjeta::Ficha)
+        {
+            t.titulo = valor.into();
+            t.fila = fila;
+            let id = t.id.clone();
+            return self.cambio(&id, frase);
+        }
         self.tarjeta(
             Tarjeta {
                 id: Id::new(),
@@ -360,12 +497,23 @@ impl Mesa<'_> {
                 fila,
                 sangria: 0,
             },
-            format!(
-                "`{valor}` baja por la rampa {}, `{escrita}`: es la primera en la que encaja.",
-                n + 1
-            ),
+            frase,
         );
-        Ok(())
+    }
+
+    /// Gira el selector hasta la posición de `valor`: `Ficha::Roja(7)`, `Some(3)`...
+    fn apuntar_aguja(&mut self, valor: &str) {
+        let ruta = valor.split(['(', '{', ' ']).next().unwrap_or(valor);
+        let (selector, variante) = match ruta.rsplit_once("::") {
+            Some((selector, variante)) => (selector, variante),
+            None if matches!(ruta, "Some" | "None") => ("Option", ruta),
+            None => return,
+        };
+        self.e.definiciones.aguja = Some(Aguja {
+            selector: selector.rsplit("::").next().unwrap_or(selector).into(),
+            variante: variante.into(),
+            valor: valor.into(),
+        });
     }
 
     // -----------------------------------------------------------------------------------------
@@ -819,4 +967,28 @@ fn en_lista(cosas: &[String]) -> String {
         Some((ultima, [])) => ultima.clone(),
         Some((ultima, resto)) => format!("{} y {ultima}", resto.join(", ")),
     }
+}
+
+/// «`match caja` pone 3 rampas, de arriba abajo.»
+fn como_son(sobre: &str, puertas: &[String], forma: FormaRampas, apagadas: &[usize]) -> String {
+    let primera = puertas.first().map_or("", String::as_str);
+    let mut frase = match (forma, puertas.len()) {
+        (FormaRampas::Match, 1) => format!("`match {sobre}` pone una sola rampa."),
+        (FormaRampas::Match, n) => format!("`match {sobre}` pone {n} rampas, de arriba abajo."),
+        (_, 1) => format!(
+            "`{}` mira `{sobre}` y pone una sola rampa, `{primera}`.",
+            forma.escrita()
+        ),
+        _ => format!(
+            "`{}` mira `{sobre}` y pone una sola rampa, `{primera}`. Lo que no encaje irá al `else`.",
+            forma.escrita()
+        ),
+    };
+    for n in apagadas {
+        frase.push_str(&format!(
+            " A la rampa {} no llega ninguna ficha: las de encima se las llevan todas. El Escribano avisa.",
+            n + 1
+        ));
+    }
+    frase
 }

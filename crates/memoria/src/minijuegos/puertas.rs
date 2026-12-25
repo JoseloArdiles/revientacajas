@@ -6,7 +6,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::{ClasePieza, PiezaDeJuego, Programa, VistaMinijuego};
-use crate::guion::Op;
+use crate::guion::{FormaRampas, Op};
 use crate::patrones::{Patron, encaja, sobra};
 
 /// Una puerta, con lo que da la ficha que cae por ella.
@@ -85,6 +85,7 @@ pub(super) fn programa(
         sobre: "ficha".into(),
         selector: selector.into(),
         puertas: puestas.iter().map(|(_, q)| q.patron.clone()).collect(),
+        forma: FormaRampas::Match,
     };
     p.linea("match ficha {", None, vec![rampas]);
     for (n, puerta) in puestas {

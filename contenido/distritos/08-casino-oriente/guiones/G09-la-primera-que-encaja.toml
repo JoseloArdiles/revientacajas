@@ -1,0 +1,99 @@
+# Guion G09-la-primera-que-encaja: el orden de las rampas de un `match` (C09.4). Es el programa de R09.2. Compila.
+id = "G09-la-primera-que-encaja"
+titulo = "Gana la primera rampa en la que encaja"
+escena = "rampas"
+codigo = '''
+enum Comando {
+    Probar(u32),
+    Usar(char),
+    Huir,
+}
+
+fn describir(c: Comando) -> String {
+    match c {
+        Comando::Probar(codigo) => format!("Pruebo {codigo}"),
+        Comando::Usar('e') => String::from("Uso el estetoscopio"),
+        Comando::Usar(otra) => format!("No tengo la herramienta {otra}"),
+        Comando::Huir => String::from("¡Me largo!"),
+    }
+}
+
+fn main() {
+    println!("{}", describir(Comando::Usar('s')));
+    println!("{}", describir(Comando::Probar(1234)));
+}
+'''
+resultado = { tipo = "compila", salida = "No tengo la herramienta s\nPruebo 1234\n" }
+lineas_sin_paso = [
+    { linea = 2, motivo = "una posición del selector: se cuentan en la línea 1" },
+    { linea = 3, motivo = "una posición del selector: se cuentan en la línea 1" },
+    { linea = 4, motivo = "una posición del selector: se cuentan en la línea 1" },
+    { linea = 10, motivo = "esta vez no llega ninguna `Usar` con la letra `e`" },
+    { linea = 12, motivo = "`main` no manda huir a nadie" },
+]
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "declarar_selector", nombre = "Comando", variantes = ["Probar(u32)", "Usar(char)", "Huir"] },
+]
+narracion = "El selector `Comando` tiene tres posiciones. `Probar` y `Usar` llevan algo dentro; `Huir`, nada."
+
+[[paso]]
+linea = 16
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 17
+ops = [
+    { op = "entrar", funcion = "describir", firma = 7, argumentos = [
+        { parametro = "c", tipo = "Comando", valor = { variante = { tipo = "Comando", nombre = "Usar", datos = [{ caracter = "s" }] } } },
+    ] },
+]
+narracion = "Se llama a `describir` con la aguja en `Usar` y la letra `s` en su compartimento."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "rampas", sobre = "c", selector = "Comando", puertas = [
+        "Comando::Probar(codigo)",
+        "Comando::Usar('e')",
+        "Comando::Usar(otra)",
+        "Comando::Huir",
+    ] },
+]
+narracion = "El `match` pone una rampa por brazo. Hay dos para `Usar`: la primera solo admite la letra `e`."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "soltar_ficha", valor = "Comando::Usar('s')" },
+    { op = "volver", valor = { texto = "No tengo la herramienta s" } },
+    { op = "imprimir", texto = "No tengo la herramienta s" },
+]
+narracion = "La ficha prueba de arriba abajo. En `Usar('e')` no encaja, porque lleva una `s`. En `Usar(otra)` sí: `otra` es el nombre que recibe la letra."
+
+[[paso]]
+linea = 18
+ops = [
+    { op = "entrar", funcion = "describir", firma = 7, argumentos = [
+        { parametro = "c", tipo = "Comando", valor = { variante = { tipo = "Comando", nombre = "Probar", datos = [{ entero = 1234 }] } } },
+    ] },
+    { op = "rampas", sobre = "c", selector = "Comando", puertas = [
+        "Comando::Probar(codigo)",
+        "Comando::Usar('e')",
+        "Comando::Usar(otra)",
+        "Comando::Huir",
+    ] },
+]
+narracion = "Segunda llamada: la aguja pasa a `Probar`, con un 1234 dentro. Las rampas son las mismas."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "soltar_ficha", valor = "Comando::Probar(1234)" },
+    { op = "volver", valor = { texto = "Pruebo 1234" } },
+    { op = "imprimir", texto = "Pruebo 1234" },
+]
+narracion = "Encaja en la primera y las demás ni se miran. Cada ficha baja por una sola rampa."

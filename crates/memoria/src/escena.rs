@@ -12,7 +12,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::guion::TipoPase;
+use crate::guion::{FormaRampas, TipoPase};
 use crate::tipos::{self, Molde};
 use crate::vidas::Uso;
 
@@ -135,6 +135,11 @@ pub(crate) struct Definiciones {
     pub selectores: Vec<(String, Vec<String>)>,
     /// Las puertas del `match` abierto, con su patrón y su tarjeta.
     pub puertas: Vec<(String, Id)>,
+    pub forma: FormaRampas,
+    /// Lo que mira el `match`: `orden`.
+    pub sobre: String,
+    /// El último valor de un `enum`: es la posición en la que se para la aguja de su selector.
+    pub aguja: Option<Aguja>,
     /// Las estaciones de la cinta, y si ya hay alguien que recoge.
     pub estaciones: Vec<Id>,
     pub en_marcha: bool,
@@ -148,6 +153,17 @@ pub(crate) struct Definiciones {
     pub circuitos: Vec<Circuito>,
     /// La tarjeta en la que está el tranvía. `None`: en la vía principal.
     pub tranvia: Option<Id>,
+}
+
+/// A qué posición apunta un selector.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct Aguja {
+    /// `Ficha`, `Option`...
+    pub selector: String,
+    /// `Roja`, `Some`...
+    pub variante: String,
+    /// El valor entero: `Ficha::Roja(7)`.
+    pub valor: String,
 }
 
 /// Un bucle en marcha.
@@ -578,6 +594,8 @@ pub enum EstadoTarjeta {
     Mal,
     /// Tendría que haber algo y no lo hay: se dibuja punteada.
     Falta,
+    /// Está, pero no sirve de nada: una rampa a la que no llega ninguna ficha.
+    Apagada,
 }
 
 /// Lo que se cuenta solo en este paso.
@@ -1057,6 +1075,12 @@ impl Escena {
                             .iter()
                             .zip(valores())
                             .map(|(c, valor)| format!("{}: {valor}", c.nombre));
+                        format!("{titulo} {{ {} }}", juntos(campos.collect()))
+                    }
+                    // Una variante con nombres en sus datos: `Sonando { segundos: 3 }`.
+                    _ if !campos[0].nombre.starts_with(|c: char| c.is_ascii_digit()) => {
+                        let campos = campos.iter().zip(valores());
+                        let campos = campos.map(|(c, valor)| format!("{}: {valor}", c.nombre));
                         format!("{titulo} {{ {} }}", juntos(campos.collect()))
                     }
                     _ => format!("{titulo}({})", juntos(valores().collect())),

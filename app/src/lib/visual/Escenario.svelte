@@ -97,6 +97,12 @@
 				return `Campo ${p.nombre}`;
 			case 'rotulo':
 				return `${p.celdas.length > 0 ? 'Tramo de cinta' : 'Rótulo'} ${p.texto}`;
+			case 'selector':
+				return `Selector ${p.titulo}${p.valor ? `, en ${p.valor}` : ''}`;
+			case 'rampa':
+				return `Rampa ${p.titulo.join(' ')}${p.detalle.length > 0 ? `: ${p.detalle.join(' ')}` : ''}`;
+			case 'ficha':
+				return `Ficha ${p.valor}`;
 			default:
 				return undefined;
 		}
@@ -129,8 +135,9 @@
 			onpointerleave={seSenala ? () => alSenalar([]) : undefined}
 		>
 			{#if descripcionPieza(n)}<title>{descripcionPieza(n)}</title>{/if}
-			<!-- Una parada de las cocheras no lo lleva: taparía la de al lado, y ya la señala el tranvía. -->
-			{#if n.halo && !(n.pieza.clase === 'tarjeta' && n.pieza.tarjeta === 'parada')}
+			<!-- Una parada de las cocheras no lo lleva: taparía la de al lado, y ya la señala el tranvía. Una rampa, tampoco:
+			     la señala la ficha. -->
+			{#if n.halo && n.pieza.clase !== 'rampa' && !(n.pieza.clase === 'tarjeta' && n.pieza.tarjeta === 'parada')}
 				<rect class="halo" x="-5" y="-5" width={n.ancho + 10} height={n.alto + 10} rx="8" />
 			{/if}
 			{#if n.marca === 'relacionada'}

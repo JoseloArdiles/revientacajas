@@ -3,8 +3,8 @@
 use super::comprobar::{Acceso, clase};
 use super::{Hecho, Mesa};
 use crate::escena::{
-    CampoCompuesto, ClaseCompuesto, Contenido, Destino, Deuda, EstadoCasillero, EstadoTaquilla,
-    FormaTaquilla, Id, Pase, Percha, Rotulo, Taquilla,
+    Aguja, CampoCompuesto, ClaseCompuesto, Contenido, Destino, Deuda, EstadoCasillero,
+    EstadoTaquilla, FormaTaquilla, Id, Pase, Percha, Rotulo, Taquilla,
 };
 use crate::guion::{Prestamo, TipoPase, Valor};
 use crate::tipos;
@@ -102,10 +102,22 @@ impl Mesa<'_> {
                 let tipo = pista
                     .filter(|p| p.starts_with(tipo.as_str()))
                     .unwrap_or(tipo);
-                let pistas = self.datos_de_variante(tipo, nombre);
-                let pistas: Vec<&str> = pistas.iter().map(String::as_str).collect();
-                let con_nombre = numerados(datos);
+                let declarados = self.datos_de_variante(tipo, nombre);
+                // `segundos: u32` si la variante pone nombre a sus datos, o solo `u32`.
+                let pistas: Vec<&str> = declarados.iter().map(|d| tipo_del_dato(d).1).collect();
+                let con_nombre = numerados(datos).into_iter().enumerate();
+                let con_nombre: Vec<(String, &Valor)> = con_nombre
+                    .map(|(n, (numero, valor))| {
+                        let nombre = declarados.get(n).and_then(|d| tipo_del_dato(d).0);
+                        (nombre.map_or(numero, String::from), valor)
+                    })
+                    .collect();
                 let (contenido, _) = self.compuesto(clase, nombre, &con_nombre, &pistas, para)?;
+                self.e.definiciones.aguja = Some(Aguja {
+                    selector: tipo.split('<').next().unwrap_or(tipo).into(),
+                    variante: nombre.clone(),
+                    valor: self.e.escrito(&contenido),
+                });
                 (contenido, tipo.to_string())
             }
             Valor::Navaja(bolsillo) => {
@@ -151,8 +163,13 @@ impl Mesa<'_> {
             .flat_map(|(_, variantes)| variantes)
             .find(|v| v.split(['(', '{', ' ']).next() == Some(nombre))
             .map(|v| {
-                let datos = tipos::partes(v.strip_prefix(nombre).unwrap_or_default());
-                datos.iter().map(ToString::to_string).collect()
+                let datos = v.strip_prefix(nombre).unwrap_or_default().trim();
+                // `Sonando { segundos: u32 }` se separa igual que `Sonando(u32)`.
+                let datos = datos.replace('{', "(").replace('}', ")");
+                tipos::partes(&datos)
+                    .iter()
+                    .map(ToString::to_string)
+                    .collect()
             })
             .unwrap_or_default()
     }
@@ -748,6 +765,14 @@ fn sin_tramo(de: &str, desde: usize, hasta: usize) -> String {
     mal!(
         "`{de}` no se puede cortar de {desde} a {hasta}: se sale o parte una letra por la mitad. Si ahí el programa entra en pánico, usa `panico`"
     )
+}
+
+/// `segundos: u32` → `Some("segundos")` y `u32`; `u32` → `None` y `u32`.
+fn tipo_del_dato(dato: &str) -> (Option<&str>, &str) {
+    match dato.split_once(": ") {
+        Some((nombre, tipo)) => (Some(nombre.trim()), tipo.trim()),
+        None => (None, dato),
+    }
 }
 
 /// `[a, b]` → `("0", a), ("1", b)`: los nombres de los campos de una tupla.

@@ -123,6 +123,98 @@ pasos = [
 ]
 
 [[caso]]
+nombre = "el-cajon-arriba-apaga-las-de-abajo"
+espera = "compila"
+escena = "rampas"
+salida = "10 10\n"
+codigo = '''
+enum Caja {
+    Hucha,
+    Banco,
+}
+fn botin(c: Caja) -> u32 {
+    match c {
+        _ => 10,
+        Caja::Banco => 1000,
+    }
+}
+fn main() {
+    println!("{} {}", botin(Caja::Hucha), botin(Caja::Banco));
+}
+'''
+pasos = [
+  [1, [{ op = "declarar_selector", nombre = "Caja", variantes = ["Hucha", "Banco"] }]],
+  [6, [{ op = "rampas", sobre = "c", selector = "Caja", puertas = ["_", "Caja::Banco"] }]],
+  [7, [{ op = "soltar_ficha", valor = "Caja::Hucha" }, { op = "soltar_ficha", valor = "Caja::Banco" }]],
+  [12, [{ op = "imprimir", texto = "10 10" }]],
+]
+
+[[caso]]
+nombre = "el-portero-y-los-campos-con-nombre"
+espera = "compila"
+escena = "rampas"
+salida = "corre\n"
+codigo = '''
+enum Alarma {
+    Apagada,
+    Sonando { segundos: u32 },
+}
+fn main() {
+    let a = Alarma::Sonando { segundos: 3 };
+    let texto = match a {
+        Alarma::Apagada => "nada",
+        Alarma::Sonando { segundos } if segundos > 10 => "tarde",
+        Alarma::Sonando { .. } => "corre",
+    };
+    println!("{texto}");
+}
+'''
+pasos = [
+  [1, [{ op = "declarar_selector", nombre = "Alarma", variantes = ["Apagada", "Sonando { segundos: u32 }"] }]],
+  [5, [{ op = "entrar", funcion = "main" }]],
+  [6, [{ op = "declarar", variable = "a", valor = { variante = { tipo = "Alarma", nombre = "Sonando", datos = [{ entero = 3 }] } } }]],
+  [7, [{ op = "rampas", sobre = "a", selector = "Alarma", puertas = ["Alarma::Apagada", "Alarma::Sonando { segundos } if segundos > 10", "Alarma::Sonando { .. }"] }]],
+  [10, [{ op = "soltar_ficha", valor = "Alarma::Sonando { segundos: 3 }", puerta = 3 }]],
+  [12, [{ op = "imprimir", texto = "corre" }]],
+]
+
+[[caso]]
+nombre = "if-let-sin-else-y-let-else"
+espera = "compila"
+escena = "rampas"
+salida = "hay 3\n0\n"
+codigo = '''
+fn doble(carta: Option<i32>) -> i32 {
+    let Some(n) = carta else {
+        return 0;
+    };
+    n * 2
+}
+fn main() {
+    for hueco in [Some(3), None] {
+        if let Some(n) = hueco {
+            println!("hay {n}");
+        }
+    }
+    println!("{}", doble(None));
+}
+'''
+pasos = [
+  [9, [
+    { op = "rampas", sobre = "hueco", selector = "Option<i32>", forma = "if_let", puertas = ["Some(n)"] },
+    { op = "soltar_ficha", valor = "Some(3)" },
+    { op = "imprimir", texto = "hay 3" },
+    { op = "rampas", sobre = "hueco", selector = "Option<i32>", forma = "if_let", puertas = ["Some(n)"] },
+    { op = "soltar_ficha", valor = "None" },
+  ]],
+  [2, [
+    { op = "rampas", sobre = "carta", selector = "Option<i32>", forma = "let_else", puertas = ["Some(n)", "else"] },
+    { op = "soltar_ficha", valor = "None" },
+  ]],
+  [13, [{ op = "imprimir", texto = "0" }]],
+]
+
+[[caso]]
 nombre = "la-cinta-perezosa"
 espera = "compila"
 escena = "cinta"

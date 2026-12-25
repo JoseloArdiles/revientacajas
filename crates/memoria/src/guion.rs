@@ -574,8 +574,10 @@ pub enum Op {
         /// El `enum`: `Ficha`, `Option`, `Result` o `bool`.
         selector: String,
         puertas: Vec<String>,
+        #[serde(default, skip_serializing_if = "FormaRampas::es_match")]
+        forma: FormaRampas,
     },
-    /// Una ficha cae por la primera rampa que encaja.
+    /// Una ficha cae por la primera rampa que encaja. En un `if let` sin `else` puede no encajar en ninguna.
     SoltarFicha {
         valor: String,
         /// Cuál es (desde 1), si depende de una condición `if` que el motor no sabe calcular.
@@ -687,13 +689,41 @@ json::variantes! {
         Rechazar { codigo, mensaje, variable, elemento; relacionadas },
         DeclararFuncion { nombre; parametros, retorno },
         DeclararFormulario { nombre; campos, copia }, DeclararSelector { nombre, variantes; copia },
-        Rampas { sobre, selector, puertas }, SoltarFicha { valor, puerta },
+        Rampas { sobre, selector, puertas; forma }, SoltarFicha { valor, puerta },
         Cinta { de, estaciones }, Arrancar { con }, Pasar { pieza, pasos }, Recoger { resultado },
         Circuito { bucle, tipo; paradas }, Frenar { valor, a, etiqueta }, Saltar { etiqueta }, Acabar,
         Despacho { ruta, clase; publico }, Visitar { ruta; desde },
         Insignia { nombre; exige, regala }, Otorgar { insignia, a; metodos },
         Tallar { funcion, tipo, insignias }, Ensayo { nombre, pasa, mensaje },
         Etapa { etapa, texto },
+    }
+}
+
+/// Cómo se reparten las fichas: un `match`, con todas sus rampas, o una sola y, si acaso, un `else`. En las dos
+/// últimas, la segunda puerta se escribe `"else"`.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+#[serde(rename_all = "snake_case")]
+pub enum FormaRampas {
+    #[default]
+    Match,
+    IfLet,
+    LetElse,
+}
+json::nombres! { FormaRampas { Match, IfLet, LetElse } }
+
+impl FormaRampas {
+    fn es_match(&self) -> bool {
+        *self == FormaRampas::Match
+    }
+
+    /// Cómo se escribe en el código.
+    pub fn escrita(self) -> &'static str {
+        match self {
+            FormaRampas::Match => "match",
+            FormaRampas::IfLet => "if let",
+            FormaRampas::LetElse => "let … else",
+        }
     }
 }
 
