@@ -7,6 +7,7 @@
 //! tipo, quedándose con las filas que la aceptan. Si para alguna no queda ninguna fila, ese caso
 //! está sin cubrir.
 
+use crate::codigo::{de_nombre, es_minuscula};
 use crate::tipos;
 
 /// Cada `enum` del programa con sus variantes: `Ficha` y `["Roja(u8)", "Verde"]`.
@@ -98,7 +99,7 @@ fn leer_forma(texto: &str) -> Result<Forma, String> {
     if let Some(dentro) = texto.strip_prefix('(').and_then(|t| t.strip_suffix(')')) {
         return variante("", dentro);
     }
-    let es_nombre = primera.is_alphabetic() || primera == '_';
+    let es_nombre = de_nombre(primera) && !primera.is_ascii_digit();
     let fin = texto.find(['(', '{']).unwrap_or(texto.len());
     let (ruta, datos) = texto.split_at(fin);
     if !es_nombre || ruta.contains("..") {
@@ -119,7 +120,7 @@ fn leer_forma(texto: &str) -> Result<Forma, String> {
         }
         return variante(nombre, "..");
     }
-    let solo_nombre = !ruta.contains("::") && (primera.is_lowercase() || primera == '_');
+    let solo_nombre = !ruta.contains("::") && (es_minuscula(primera) || primera == '_');
     if solo_nombre && !matches!(nombre, "true" | "false") {
         return Ok(Forma::Cualquiera);
     }
@@ -259,8 +260,7 @@ fn etiquetar(patron: &str, valor: &str, salen: &mut Vec<(String, String)>) {
         }
         return;
     }
-    let es_nombre = patron.starts_with(|c: char| c.is_lowercase())
-        && patron.chars().all(|c| c.is_alphanumeric() || c == '_');
+    let es_nombre = patron.starts_with(es_minuscula) && patron.chars().all(de_nombre);
     if es_nombre && !matches!(patron, "true" | "false" | "else") {
         salen.push((patron.into(), valor.into()));
     }

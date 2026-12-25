@@ -9,6 +9,7 @@ use super::{
     ALTO_CASILLERO, Caja, Celda, HUECO, LETRA, Pieza, Plano, RELLENO_BANDEJA, TITULO_ZONA,
     envolver, nodo,
 };
+use crate::codigo::{de_nombre, es_minuscula};
 use crate::escena::{ClaseTarjeta, Tablero, Tarjeta};
 use crate::guion::FormaRampas;
 
@@ -196,9 +197,8 @@ impl Plano<'_> {
 /// `_`, `else` o un nombre suelto: recoge todo lo que le llegue.
 fn es_resto(patron: &str) -> bool {
     let patron = patron.split(" if ").next().unwrap_or(patron).trim();
-    let nombre = |c: char| c.is_alphanumeric() || c == '_';
-    patron.starts_with(|c: char| c.is_lowercase() || c == '_')
-        && patron.chars().all(nombre)
+    patron.starts_with(|c: char| es_minuscula(c) || c == '_')
+        && patron.chars().all(de_nombre)
         && !matches!(patron, "true" | "false")
 }
 

@@ -196,6 +196,30 @@ json::variantes! {
     }
 }
 
+/// Un texto o un carácter entre sus comillas, como se escribe en Rust. `{:?}` hace lo mismo, pero mete en el WASM las tablas
+/// de qué letras se pueden imprimir.
+fn entre(comilla: char, texto: &str) -> String {
+    let mut escrito = String::from(comilla);
+    for letra in texto.chars() {
+        let escape = match letra {
+            '\n' => 'n',
+            '\t' => 't',
+            '\r' => 'r',
+            '\0' => '0',
+            '\\' => '\\',
+            otra if otra == comilla => otra,
+            otra => {
+                escrito.push(otra);
+                continue;
+            }
+        };
+        escrito.push('\\');
+        escrito.push(escape);
+    }
+    escrito.push(comilla);
+    escrito
+}
+
 impl Valor {
     /// Cómo se escribe en Rust: `String::from("oro")`, `vec![100, 250]`, `Some(3)`...
     pub fn codigo(&self) -> String {
@@ -211,11 +235,14 @@ impl Valor {
             Valor::Entero(n) => n.to_string(),
             Valor::Decimal(n) => n.clone(),
             Valor::Booleano(si) => si.to_string(),
-            Valor::Caracter(letra) => format!("{letra:?}"),
-            Valor::Literal(texto) => format!("{texto:?}"),
+            Valor::Caracter(letra) => entre('\'', letra.encode_utf8(&mut [0; 4])),
+            Valor::Literal(texto) => entre('"', texto),
             Valor::Texto(texto) if texto.is_empty() => "String::new()".into(),
-            Valor::Texto(texto) => format!("String::from({texto:?})"),
-            Valor::Lista(numeros) => format!("vec!{numeros:?}"),
+            Valor::Texto(texto) => format!("String::from({})", entre('"', texto)),
+            Valor::Lista(numeros) => {
+                let numeros: Vec<String> = numeros.iter().map(ToString::to_string).collect();
+                format!("vec![{}]", numeros.join(", "))
+            }
             Valor::Estante(valores) => format!("vec![{}]", juntos(valores)),
             Valor::Guardarropa(parejas) => {
                 let parejas = parejas
@@ -844,6 +871,25 @@ linea = 1
 ops = [{ op = "entrar", funcion = "main" }, { op = "declarar", variable = "x", valor = { entero = 5 } }]
 narracion = "Empieza."
 "#;
+
+    #[test]
+    fn los_textos_se_escriben_como_los_escribe_rust() {
+        for texto in [
+            "",
+            "oro",
+            "¡Año 1!",
+            "dos\nlíneas",
+            "\"a\" y 'b'",
+            "C:\\caja\t\r\0",
+        ] {
+            assert_eq!(entre('"', texto), format!("{texto:?}"));
+        }
+        for letra in ['a', 'ñ', '\'', '"', '\\', '\n'] {
+            assert_eq!(Valor::Caracter(letra).codigo(), format!("{letra:?}"));
+        }
+        assert_eq!(Valor::Lista(vec![3, -1]).codigo(), "vec![3, -1]");
+        assert_eq!(Valor::Lista(vec![]).codigo(), "vec![]");
+    }
 
     #[test]
     fn lee_un_guion_minimo() {

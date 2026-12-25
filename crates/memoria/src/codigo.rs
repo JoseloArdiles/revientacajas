@@ -60,9 +60,25 @@ enum Trozo {
     Otro,
 }
 
+// Las letras de los nombres del juego, que están en español. Las funciones de `char` conocen todos los alfabetos, y sus
+// tablas ocupan en el WASM más que todo este archivo.
+
+pub(crate) fn es_minuscula(c: char) -> bool {
+    c.is_ascii_lowercase() || matches!(c, 'á' | 'é' | 'í' | 'ó' | 'ú' | 'ü' | 'ñ')
+}
+
+pub(crate) fn es_mayuscula(c: char) -> bool {
+    c.is_ascii_uppercase() || matches!(c, 'Á' | 'É' | 'Í' | 'Ó' | 'Ú' | 'Ü' | 'Ñ')
+}
+
+/// Lo que puede ir dentro de un nombre.
+pub(crate) fn de_nombre(c: char) -> bool {
+    es_minuscula(c) || es_mayuscula(c) || c.is_ascii_digit() || c == '_'
+}
+
 /// El primer trozo del código, que no está vacío, y cuántos bytes ocupa.
 fn primer_trozo(codigo: &str) -> (Trozo, usize) {
-    let sigue = |c: char| c.is_alphanumeric() || c == '_';
+    let sigue = de_nombre;
     let mientras = |t: &str, vale: fn(char) -> bool| t.find(|c| !vale(c)).unwrap_or(t.len());
     let primera = codigo.chars().next().unwrap_or(' ');
 
@@ -274,11 +290,12 @@ pub fn lineas(codigo: &str) -> Vec<Linea> {
 /// ¿Es esta `{` la de un `struct` con sus campos (`let c = Caja {`), y no la de un bloque
 /// (`impl Caja {`, `-> Caja {`)? Lo dice lo que hay antes de la ruta del tipo.
 fn son_campos(antes: &[&str]) -> bool {
-    let es_ruta = |t: &&str| *t == ":" || t.starts_with(|c: char| c.is_alphabetic() || c == '_');
+    let es_ruta =
+        |t: &&str| *t == ":" || t.starts_with(|c: char| de_nombre(c) && !c.is_ascii_digit());
     let Some(tipo) = antes.last() else {
         return false;
     };
-    if !tipo.starts_with(|c: char| c.is_uppercase()) {
+    if !tipo.starts_with(es_mayuscula) {
         return false;
     }
     let mut k = antes.len() - 1;
@@ -324,7 +341,7 @@ fn argumentos_en_linea(cadena: &str) -> Vec<(usize, &str)> {
             continue;
         };
         let mut fin = inicio;
-        while let Some((i, c)) = letras.next_if(|(_, c)| c.is_alphanumeric() || *c == '_') {
+        while let Some((i, c)) = letras.next_if(|(_, c)| de_nombre(*c)) {
             fin = i + c.len_utf8();
         }
         let nombre = &cadena[inicio..fin];

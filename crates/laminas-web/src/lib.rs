@@ -75,7 +75,7 @@ impl MotorLaminas {
             .ok_or_else(|| JsError::new(&format!("no está cargado el guion «{id}»")))?;
         let resuelto =
             memoria::preparar(guion, ancho).map_err(|e| JsError::new(&format!("{id}: {e}")))?;
-        Ok(resuelto.into_ts()?)
+        a_ts(resuelto)
     }
 
     /// Los identificadores de los minijuegos cargados: `["M1-carga-del-furgon", ...]`.
@@ -87,7 +87,7 @@ impl MotorLaminas {
     /// Lo que se pinta al abrir un minijuego: el tablero, las piezas y la jugada inicial.
     pub fn minijuego(&self, id: &str) -> Result<Ts<FichaMinijuego>, JsError> {
         let ficha = self.buscar(id)?.ficha();
-        Ok(ficha.map_err(|e| JsError::new(&e))?.into_ts()?)
+        a_ts(ficha.map_err(|e| JsError::new(&e))?)
     }
 
     /// Cómo queda el minijuego con esa jugada: dónde está cada pieza, en el orden de `piezas`, y `null`
@@ -98,8 +98,16 @@ impl MotorLaminas {
             .map_err(|_| JsError::new("la jugada no se puede pasar a JSON"))?;
         let jugada: memoria::Jugada = json::leer(&texto)?;
         let vista = self.buscar(id)?.ver(&jugada);
-        Ok(vista.map_err(|e| JsError::new(&e))?.into_ts()?)
+        a_ts(vista.map_err(|e| JsError::new(&e))?)
     }
+}
+
+/// Lo mismo, como lo recibe TypeScript. Escribir estos tipos no falla; si fallara, el motivo exacto obligaría a llevar en el
+/// WASM todos los mensajes de `serde_json`.
+fn a_ts<T: Tsify + Serialize>(valor: T) -> Result<Ts<T>, JsError> {
+    valor
+        .into_ts()
+        .map_err(|_| JsError::new("no se puede pasar a JavaScript"))
 }
 
 impl MotorLaminas {

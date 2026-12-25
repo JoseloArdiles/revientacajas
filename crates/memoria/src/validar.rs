@@ -221,7 +221,7 @@ fn toma_lo_demas(linea: &str, otra: &str) -> bool {
     linea.split("..").skip(1).any(|detras| {
         detras
             .strip_prefix(otra)
-            .is_some_and(|r| !r.starts_with(|c: char| c.is_alphanumeric() || c == '_'))
+            .is_some_and(|r| !r.starts_with(codigo::de_nombre))
     })
 }
 
