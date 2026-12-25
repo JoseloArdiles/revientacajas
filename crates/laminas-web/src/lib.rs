@@ -97,7 +97,11 @@ impl MotorLaminas {
             .map(String::from)
             .map_err(|_| JsError::new("la jugada no se puede pasar a JSON"))?;
         let jugada: memoria::Jugada = json::leer(&texto)?;
-        let vista = self.buscar(id)?.ver(&jugada);
+        let minijuego = self.buscar(id)?;
+        if let Some(motivo) = minijuego.no_cabe(&jugada) {
+            return Err(JsError::new(&motivo));
+        }
+        let vista = minijuego.ver(&jugada);
         a_ts(vista.map_err(|e| JsError::new(&e.to_string()))?)
     }
 }

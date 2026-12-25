@@ -129,7 +129,9 @@ test('el contenido del juego se carga distrito a distrito', () => {
 	expect(escritos.length).toBeGreaterThan(0);
 	expect(laminas.guiones().toSorted()).toEqual(escritos.sort());
 	expect(laminas.guion('G05-mover-string', 320).id).toBe('G05-mover-string');
-	expect(() => laminas.cargar_distrito('{"laminas":{}}')).toThrow(/guiones/);
+	// Este motor no dice qué le pasa al archivo: para que pese menos, da por hecho que lo ha validado `xtask contenido`. Se
+	// para, y la lámina dice que no se ha podido abrir.
+	expect(() => laminas.cargar_distrito('{"laminas":{}}')).toThrow();
 });
 
 // El motor dice qué escena toca, la interfaz la enseña y avisa al terminarla o al saltarla.

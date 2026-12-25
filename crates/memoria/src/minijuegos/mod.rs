@@ -246,26 +246,31 @@ impl Minijuego {
         })
     }
 
-    /// Cómo queda todo con esa jugada. Un error es una jugada imposible, que la web no deja hacer.
-    pub fn ver(&self, jugada: &[Option<u8>]) -> Result<VistaMinijuego, Mal> {
+    /// Por qué no vale esa jugada, si es imposible. No depende de lo que se ha escrito, sino de lo que se toca: hay que
+    /// mirarlo antes de [`ver`](Self::ver), que en la web da por buena la jugada.
+    pub fn no_cabe(&self, jugada: &[Option<u8>]) -> Option<String> {
         let piezas = self.piezas(jugada);
         if piezas.len() != jugada.len() {
-            return Err(mal!(
-                "{}: hay {} piezas y la jugada coloca {}",
-                self.id,
+            return Some(format!(
+                "hay {} piezas y la jugada coloca {}",
                 piezas.len(),
                 jugada.len()
             ));
         }
-        for (pieza, inicial) in piezas.iter().zip(self.inicio()) {
-            let cabe = match pieza.puesta {
-                None => inicial.is_none(),
-                Some(sitio) => pieza.sitios.contains(&sitio) || inicial == Some(sitio),
-            };
-            if !cabe {
-                return Err(mal!("{}: ahí no cabe {}", self.id, pieza.nombre));
-            }
+        let mut puestas = piezas.iter().zip(self.inicio());
+        let mal_puesta = puestas.find(|(pieza, inicial)| match pieza.puesta {
+            None => inicial.is_some(),
+            Some(sitio) => !pieza.sitios.contains(&sitio) && *inicial != Some(sitio),
+        });
+        mal_puesta.map(|(pieza, _)| format!("ahí no cabe {}", pieza.nombre))
+    }
+
+    /// Cómo queda todo con esa jugada. Un error es una jugada imposible, que la web no deja hacer.
+    pub fn ver(&self, jugada: &[Option<u8>]) -> Result<VistaMinijuego, Mal> {
+        if let Some(motivo) = self.no_cabe(jugada) {
+            return Err(mal!("{}: {motivo}", self.id));
         }
+        let piezas = self.piezas(jugada);
         let mut programa = match &self.juego {
             Juego::Furgon { cargas } => furgon::programa(cargas),
             Juego::Reparto {
