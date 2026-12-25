@@ -2902,7 +2902,7 @@ En el guardarropa espera el resguardo número 8.
 - **Escritorio:** escribir `total_por_ladron(golpes: &[(&str, u32)]) -> HashMap<String, u32>`.
 - **Al abrirla:** pestillo 10, la insignia «Resguardo en mano» y el encargo de la etapa 14.
 
-#### Rueda de ejemplo: R11.5 «El `+` que se come el apodo» (¿Compila?, N3, C11.5)
+#### Rueda de ejemplo: R11.5 «El Gato pide habitación» (¿Compila?, N3, C11.5)
 
 ```rust
 fn main() {

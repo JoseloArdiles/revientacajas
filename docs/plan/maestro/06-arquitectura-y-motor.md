@@ -3292,13 +3292,13 @@ el peldaño 5 de la escalera de contribución.
 | `cerrar_ambito` | Ninguno | Cierra el bloque más interno: vacía, **en orden inverso**, las taquillas de los casilleros que aún tienen llave | E0597 |
 | `declarar` | `variable`, `tipo`, `mutable`, `valor` (sin él, `let x;`) | Casillero nuevo; si ya hay uno con ese nombre, el viejo queda tapado | Ninguno |
 | `asignar` | `variable`, `valor` | Cambia el valor o da el primero. No cuenta como uso (6.9.4). Con E0384, un valor de los que se copian no entra: el casillero se queda como estaba | E0384, E0506 |
-| `mover` | `de`, `a`, `mutable` (para `let mut a = b;`) | La llave pasa de `de` a `a`; `de` queda con el gancho vacío y el sello «Movido» | E0382, E0505; error de validación si el tipo es `Copy` |
+| `mover` | `de`, `a`, `mas` (para `let a = de + &mas;`), `mutable` (para `let mut a = b;`) | La llave pasa de `de` a `a`; `de` queda con el gancho vacío y el sello «Movido». Con `mas`, su texto crece con una copia del otro, que solo se mira | E0382, E0505; error de validación si el tipo es `Copy` |
 | `copiar` | `de`, `a` | Fotocopia: los dos valen | E0382; error de validación si el tipo no es `Copy` |
 | `clonar` | `de`, `a` | Taquilla nueva con el mismo contenido y llave nueva; relojito «esto cuesta» | E0382, E0502 |
 | `prestar` | `de`, `a` (sin él, pase temporal), `tipo` (`visita` u `obra`), `elemento` o `tramo` (`&palabra[0..3]`), `motivo` | Crea un pase cuya cinta va desde esta línea hasta su último uso | E0382, E0596, E0499, E0502 |
 | `usar` | `variable` | Mira el valor o usa el pase que guarda. No crea un pase temporal: contaría para el comprobador y lo separaría del prototipo verificado [verificado en S3] | E0382, E0381, E0502 |
 | `modificar` | `variable`, `nuevo`, `capacidad` | Cambia el contenido a través del dueño `mut` o de un pase de obra | E0596, E0502, E0499 |
-| `empujar` | `vec`, `valor`, `capacidad` | Añade al estante; si estaba lleno, **puede** mudarse a otra taquilla | Los de prestar (obra) |
+| `empujar` | `vec`, `valor`, `capacidad` | Añade al estante; si estaba lleno, se muda entero a otra taquilla (con la capacidad que diga la sonda) y la de antes queda vacía | Los de prestar (obra) |
 | `imprimir` | `texto` | Añade una línea a la terminal de la lámina | Error de validación en modo revisión |
 | `declarar_funcion` | `nombre`, `parametros`, `retorno` | Comprueba las reglas de elisión de *lifetimes* | E0106 |
 | `panico` | `mensaje`, y lo que alumbra (`variable`, `elemento`, `tramo`) | Llega la inspectora con la linterna a esta línea | Ninguno (es de ejecución) |
@@ -7056,3 +7056,32 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 89. **«¿Compila este programa?», y nada más.** En 55 retos de todas las paradas, el enunciado seguía con «Si no compila, ¿por
     qué?» casi solo en los que no compilan, y con «Si compila, ¿qué imprime?» en los que sí: se acertaba el lado sin leer el
     código. Se ha quitado, porque la mesa ya pide el porqué o la salida, y `xtask` no deja que vuelva.
+90. **El Gran Hotel Continental (parada 10)** tiene su plan de 8 pantallas, doce láminas, tres cajas, `J11` y cuatro escenas,
+    con decorado, ambiente y música propios. Como en las anteriores, son 12 ranuras suyas y 1, 2 y 2 mezcladas. Su JSON pesa
+    33,3 KB de 40. Cambian cinco títulos del temario, porque daban la respuesta o una pista clara: R11.1 «Un botín más en el
+    estante», R11.2 «La cinta del año», R11.4 «El diario de la banda», R11.5 «El Gato pide habitación» y R11.6 «Los intentos, por
+    diez». Los cuatro N2 de predecir se escriben, como manda 6.6. Y un `Vec` o un `HashMap` del que no se sabe qué guarda da
+    E0282, no E0283.
+91. **La lámina del estante, la cinta y el guardarropa (L14)** es la escena de memoria de siempre con tres piezas nuevas. El estante
+    enseña los huecos libres a trazos; cuando no cabe nada más, `empujar` **se lo lleva entero a otra taquilla** y la de antes
+    queda vacía: así se ve a qué apuntaría un pase viejo. El guardarropa dibuja la clave en
+    una chapa y el valor en su percha. Y `mover` admite `mas`, que es `let a = de + &mas;`: el `+` se queda con la llave de la
+    izquierda y le pega una copia de la derecha.
+92. **«En otra ejecución».** Un paso con `otra_vez = true` dibuja lo de `supuesta` como algo que sí pasa, pero en otra ejecución del
+    mismo programa. Es como se enseña que las perchas de un `HashMap` no guardan ningún orden, sin que la lámina dependa del
+    azar de verdad.
+93. **Las líneas de las láminas no pasan por encima de otra taquilla.** La que va a la segunda taquilla de una fila llega por
+    debajo; la que sale de un estante o de una percha, por el canto más cercano; y en columna, van lo más rectas que se puede.
+    Mejora también las láminas del Puerto y del Archivo. Con todo esto, el motor de las láminas pesa 117,2 KB de 120: la
+    próxima parada con lámina nueva tendrá que recortar antes o llevar parte del dibujo a la app.
+94. **La lámina del plan no enseña la respuesta de una ventanilla.** La de contar letras y bytes usa «piñón», y la de R11.2, «año».
+    Cuando el plan sí enseña el programa de un reto base (como en las paradas 6 a 9), es porque el reto pide decir en qué línea y
+    por qué.
+95. **En los retos de arreglar, lo que dice `rustc` se ve antes de contestar**, con su ayuda, y a veces la ayuda trae escrita la
+    solución (E0507, o un `&mut` que falta). El programa roto se elige para que no pase: R11.18 parte de `precios` a secas, y R11.34, de
+    la variable que ya se entregó.
+96. **Las fichas largas, enteras en el móvil.** Una ficha de 25 letras o más no cabía en su hueco a 390 de ancho y se veía cortada.
+    Ahora ese hueco empieza donde empieza el código y su letra encoge lo justo.
+97. **`J11` compara por clave.** Las pruebas de una función que da un `HashMap` nunca lo comparan entero: si fallaran, saldría escrito cada
+    vez en un orden distinto. Su programa se aparta del temario en dos nombres y en dónde se parte la firma, para que quepa en 60
+    columnas.
