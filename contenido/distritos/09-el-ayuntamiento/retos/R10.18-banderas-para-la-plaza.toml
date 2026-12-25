@@ -1,0 +1,52 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.18"
+tipo = "senalar"
+titulo = "Banderas para la plaza"
+nivel = "N2"
+conceptos = ["C10.3", "C10.5"]
+estado = "borrador"
+enunciado = "En la plaza hay mástiles, y en cada uno, dos banderas. La línea 14 llega a su despacho, pero la 15 se para en una puerta:"
+codigo = '''
+mod protocolo {
+    fn mastiles() -> u32 {
+        4
+    }
+
+    pub mod fiestas {
+        pub fn banderas() -> u32 {
+            super::mastiles() * 2
+        }
+    }
+}
+
+fn main() {
+    println!("{} banderas", protocolo::fiestas::banderas());
+    println!("{} mástiles", protocolo::mastiles());
+}
+'''
+libro = "7.3"
+explicacion = """
+`mastiles` no lleva [[pub|`pub`]], y `main` está fuera de `protocolo`: artículo E0603. `banderas` sí la usa, porque trabaja en un departamento de
+dentro, y no por eso se la abre a los demás. `mod protocolo` tampoco lleva `pub`, pero está en la entrada del edificio, igual que `main`, y
+desde ahí se ve.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué puertas se ven desde `main` sin letrero, y cuáles lo necesitan?" },
+    { herramienta = "rayos_x", texto = "Este camino solo tiene dos puertas. Prueba primero la de fuera y después la de dentro.", lineas = [15] },
+    { herramienta = "chuleta", texto = "En `mod bar { fn receta() {} pub fn carta() { receta() } }`, `carta` usa `receta`, y desde fuera solo se llega a `carta`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0603", linea = 15 }]
+
+[senalar]
+pregunta = "Toca la línea de la puerta en la que se para."
+lineas = [2]
+
+[porque]
+razones = [
+    { texto = "Está cerrada porque `mod protocolo` tampoco lleva `pub`", malentendido = "el-modulo-de-al-lado-lleva-pub" },
+    { texto = "Sin `pub`, ni siquiera `banderas` puede usarla", malentendido = "el-hijo-no-ve-al-padre" },
+    { texto = "Sin `pub`, solo la usan los de dentro de `protocolo`", correcta = true },
+]

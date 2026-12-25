@@ -1,0 +1,47 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.13"
+tipo = "ordenar"
+titulo = "El saludo del conserje"
+nivel = "N1"
+conceptos = ["C10.2"]
+estado = "borrador"
+enunciado = "El conserje tiene su propio departamento, y `main` lo llama. Ordena las líneas para que se imprima `Buenas tardes`. Sobra una:"
+codigo = '''
+mod conserje {
+    pub fn saludar() {
+        println!("Buenas tardes");
+    }
+}
+
+fn main() {
+    conserje::saludar();
+}
+'''
+libro = "7.2"
+explicacion = """
+Un [[modulo|módulo]] se escribe con `mod`, su nombre y unas llaves, y dentro van sus despachos. Este solo tiene uno, `saludar`. `main` está fuera,
+y tiene que decir de qué departamento es: `conserje::saludar()`. A secas, `saludar()` no se encuentra: artículo E0425.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué va dentro de qué: el departamento, el despacho y lo que se hace en él?" },
+    { herramienta = "rayos_x", texto = "`main` ya está abierta. ¿Con cuál de las dos llamadas se sabe de qué departamento es la función?", lineas = [7] },
+    { herramienta = "chuleta", texto = "Con `mod reloj { pub fn sonar() { } }`, desde fuera se escribe `reloj::sonar();`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Buenas tardes
+'''
+
+[ordenar]
+fijas = [4, 5, 7, 9]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "saludar();"
+sustituye = 8
+malentendido = "un-nombre-para-todo-el-edificio"
+feedback = "Cada departamento tiene sus nombres. Desde `main` hay que decir también cuál es: con `::` entre los dos."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 8 }]

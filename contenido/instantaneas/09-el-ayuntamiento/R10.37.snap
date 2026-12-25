@@ -1,0 +1,129 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R10.37. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.37-treinta-y-un-paraguas.toml
+---
+{
+  "reto": "R10.37",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta despacho=paraguas",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0603",
+          "mensaje": "function `paraguas` is private",
+          "linea": 16,
+          "columna": 30,
+          "texto": "error[E0603]: function `paraguas` is private\n  --> src/main.rs:16:30\n   |\n16 |     println!(\"{}\", perdidos::paraguas());\n   |                              ^^^^^^^^ private function\n   |\nnote: the function `paraguas` is defined here\n  --> src/main.rs:2:5\n   |\n 2 |     fn paraguas() -> u32 {\n   |     ^^^^^^^^^^^^^^^^^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "private function",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "the function `paraguas` is defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta despacho=sombreros",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0603",
+          "mensaje": "function `sombreros` is private",
+          "linea": 16,
+          "columna": 30,
+          "texto": "error[E0603]: function `sombreros` is private\n  --> src/main.rs:16:30\n   |\n16 |     println!(\"{}\", perdidos::sombreros());\n   |                              ^^^^^^^^^ private function\n   |\nnote: the function `sombreros` is defined here\n  --> src/main.rs:6:5\n   |\n 6 |     fn sombreros() -> u32 {\n   |     ^^^^^^^^^^^^^^^^^^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "private function",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "the function `sombreros` is defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas despacho=paraguas",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0603",
+          "mensaje": "function `paraguas` is private",
+          "linea": 16,
+          "columna": 30,
+          "texto": "error[E0603]: function `paraguas` is private\n  --> src/main.rs:16:30\n   |\n16 |     println!(\"{}\", perdidos::paraguas());\n   |                              ^^^^^^^^ private function\n   |\nnote: the function `paraguas` is defined here\n  --> src/main.rs:2:5\n   |\n 2 |     fn paraguas() -> u32 {\n   |     ^^^^^^^^^^^^^^^^^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "private function",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "the function `paraguas` is defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas despacho=preguntar",
+      "compila": true,
+      "salida": "39\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas despacho=sombreros",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0603",
+          "mensaje": "function `sombreros` is private",
+          "linea": 16,
+          "columna": 30,
+          "texto": "error[E0603]: function `sombreros` is private\n  --> src/main.rs:16:30\n   |\n16 |     println!(\"{}\", perdidos::sombreros());\n   |                              ^^^^^^^^^ private function\n   |\nnote: the function `sombreros` is defined here\n  --> src/main.rs:6:5\n   |\n 6 |     fn sombreros() -> u32 {\n   |     ^^^^^^^^^^^^^^^^^^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "private function",
+              "linea": 16
+            },
+            {
+              "clase": "Nota",
+              "original": "the function `sombreros` is defined here"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

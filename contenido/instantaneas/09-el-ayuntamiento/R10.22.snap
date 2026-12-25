@@ -1,0 +1,36 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R10.22. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.22-silencio-que-hay-pregon.toml
+---
+{
+  "reto": "R10.22",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0603",
+          "mensaje": "function `leer` is private",
+          "linea": 5,
+          "columna": 13,
+          "texto": "error[E0603]: function `leer` is private\n --> src/main.rs:5:13\n  |\n5 |     pregon::leer();\n  |             ^^^^ private function\n  |\nnote: the function `leer` is defined here\n --> src/pregon.rs:1:1\n  |\n1 | fn leer() {\n  | ^^^^^^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "private function",
+              "linea": 5
+            },
+            {
+              "clase": "Nota",
+              "original": "the function `leer` is defined here"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

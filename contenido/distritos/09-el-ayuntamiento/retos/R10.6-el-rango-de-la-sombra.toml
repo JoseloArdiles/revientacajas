@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.6"
+tipo = "predecir_salida"
+titulo = "El rango de La Sombra"
+nivel = "N2"
+conceptos = ["C10.4", "C10.6"]
+estado = "borrador"
+enunciado = "Los campos de `Ficha` llevan `pub`. Las variantes de `Rango`, no. ¿Qué imprime este programa?"
+codigo = '''
+mod banda {
+    pub enum Rango {
+        Ratero,
+        Leyenda,
+    }
+
+    pub struct Ficha {
+        pub apodo: String,
+        pub rango: Rango,
+    }
+}
+
+use banda::{Ficha, Rango};
+
+fn main() {
+    let ficha = Ficha {
+        apodo: String::from("La Sombra"),
+        rango: Rango::Leyenda,
+    };
+    let texto = match ficha.rango {
+        Rango::Ratero => "ratero",
+        Rango::Leyenda => "leyenda",
+    };
+    println!("{} es {}", ficha.apodo, texto);
+}
+'''
+libro = "7.3"
+explicacion = """
+En un `pub struct`, cada campo decide. En un `pub enum` no hay nada que decidir: se ven todas sus [[variante|variantes]], porque sin verlas nadie
+podría ponerles una rampa. El `use` con llaves hace dos tarjetas de visita de una vez. El aviso del Escribano es por otra cosa: en este
+programa nadie crea un `Ratero`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Si las variantes de un `pub enum` fueran privadas, ¿quién podría usarlo desde fuera?" },
+    { herramienta = "rayos_x", texto = "Mira qué rango lleva la ficha y baja con él por el `match`. Lo que se imprime es `texto`.", lineas = [18, 20, 24] },
+    { herramienta = "chuleta", texto = "Con `mod sellos { pub enum Sello { Azul, Rojo } }`, desde fuera se puede escribir `sellos::Sello::Rojo`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+La Sombra es leyenda
+'''
+avisos = ["dead_code"]
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = ''
+panico = true
+malentendido = "cada-variante-lleva-su-pub"
+feedback = "Con los campos sería así: cada uno decide. Pero un `pub enum` se ve entero, y el programa llega hasta el final."
+
+[[predecir_salida.conocidas]]
+salida = '''
+La Sombra es Leyenda
+'''
+malentendido = "la-variante-es-un-texto"
+feedback = "Solo cambia una letra. `Leyenda` es el nombre de la variante; lo que se imprime es el texto que entrega su rampa, `leyenda`."

@@ -1,0 +1,32 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R10.35. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.35-los-metros-del-solar.toml
+---
+{
+  "reto": "R10.35",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0616",
+          "mensaje": "field `metros` of struct `Solar` is private",
+          "linea": 22,
+          "columna": 38,
+          "texto": "error[E0616]: field `metros` of struct `Solar` is private\n  --> src/main.rs:22:38\n   |\n22 |     println!(\"Mide {} metros\", solar.metros);\n   |                                      ^^^^^^ private field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "private field",
+              "linea": 22
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

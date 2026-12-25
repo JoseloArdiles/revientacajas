@@ -1,0 +1,66 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.29"
+tipo = "predecir_salida"
+titulo = "La tarjeta del Palanca"
+nivel = "N2"
+conceptos = ["C10.6", "C10.2"]
+estado = "borrador"
+enunciado = "El Palanca se ha hecho una tarjeta de visita que pone `alcalde`. ¿Qué imprime este programa?"
+codigo = '''
+mod alcaldia {
+    pub fn atender() {
+        println!("Hoy no recibe");
+    }
+}
+
+mod conserjeria {
+    pub fn atender() {
+        println!("Tercer piso");
+    }
+}
+
+use alcaldia::atender;
+use conserjeria::atender as alcalde;
+
+fn main() {
+    alcalde();
+    atender();
+}
+'''
+libro = "7.4"
+explicacion = """
+Con [[as-en-use|`as`]] se cambia el nombre de la tarjeta, no adónde lleva: `alcalde()` llama a la función `atender` de `conserjeria`, y sale `Tercer
+piso`. La otra tarjeta no lleva `as`, y su nombre es el de la función, `atender`: es la de `alcaldia`. Sin ese `as` habría dos tarjetas iguales,
+y eso no se admite.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué dice adónde lleva una tarjeta: el nombre que se le pone o el camino que tiene escrito?" },
+    { herramienta = "rayos_x", texto = "En cada `use`, separa el camino del nombre con el que se queda la tarjeta.", lineas = [13, 14] },
+    { herramienta = "chuleta", texto = "Con `use bar::pedir as cenar;`, `cenar()` llama a la función `pedir` de `bar`, aunque allí no haya ninguna `cenar`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Tercer piso
+Hoy no recibe
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Hoy no recibe
+Hoy no recibe
+'''
+malentendido = "as-cambia-la-puerta"
+feedback = "La tarjeta pone `alcalde`, pero no la hizo Alcaldía. Mira el camino que lleva escrito: `conserjeria::atender`."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Hoy no recibe
+Tercer piso
+'''
+malentendido = "as-cambia-la-puerta"
+feedback = "Están cambiadas. El nombre de una tarjeta no dice adónde lleva: lo dice el camino que tiene delante de `as`."

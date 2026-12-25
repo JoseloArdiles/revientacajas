@@ -1,0 +1,89 @@
+#:schema ../../../esquema/reto.schema.json
+# El montaje de J10: los tres departamentos en un solo programa, porque en la web no hay carpeta que repartir. Primero van los letreros,
+# porque los otros dos pasos ya los enseñan; el arreglo va el último, porque dice lo que tiene que salir.
+id = "J10m"
+tipo = "montaje"
+titulo = "El organigrama"
+nivel = "J"
+conceptos = ["C10.3", "C10.4", "C10.5"]
+estado = "borrador"
+enunciado = "El programa de la banda, por departamentos y con casi todo cerrado. Pon los letreros que hacen falta y ni uno más, di qué imprime y arregla la copia del Palanca:"
+libro = "7.3"
+explicacion = """
+Tres departamentos, y cada uno enseña solo lo que los demás necesitan. La tienda no sabe cómo se guarda el dinero, ni le hace falta: pide que
+cobren y espera la respuesta. Si mañana `banda` lo guarda de otra manera, en `tienda` no habrá que tocar ni una línea.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada paso trae sus pistas. La de la caja entera: ¿desde qué departamento se usa cada cosa, y por dónde se llega?" },
+    { herramienta = "rayos_x", texto = "En estas líneas se sale de un departamento para ir a otro. Lo que nombran necesita letrero; lo demás, no.", lineas = [16, 35, 36, 39, 42, 52, 53] },
+    { herramienta = "chuleta", texto = "Un bar: `pub fn pedir` atiende a todos, `caja: u32` no lleva letrero, y desde `cine` se llega con `crate::bar::pedir()`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+El Gato compra un estetoscopio. Le quedan 20.
+El Gato no tiene dinero suficiente.
+'''
+
+[montaje]
+de = "J10"
+programa = '''
+mod ajustes {
+    pub const DINERO_INICIAL: u32 = 60;
+    pub const PRECIO_ESTETOSCOPIO: u32 = 40;
+}
+
+mod banda {
+    pub struct Ladron {
+        pub apodo: String,
+        dinero: u32,
+    }
+
+    impl Ladron {
+        pub fn nuevo(apodo: &str) -> Self {
+            Self {
+                apodo: String::from(apodo),
+                dinero: crate::ajustes::DINERO_INICIAL,
+            }
+        }
+
+        pub fn dinero(&self) -> u32 {
+            self.dinero
+        }
+
+        pub fn pagar(&mut self, precio: u32) -> bool {
+            if precio > self.dinero {
+                return false;
+            }
+            self.dinero -= precio;
+            true
+        }
+    }
+}
+
+mod tienda {
+    use crate::ajustes::PRECIO_ESTETOSCOPIO;
+    use crate::banda::Ladron;
+
+    pub fn comprar(cliente: &mut Ladron) -> String {
+        let dice = if cliente.pagar(PRECIO_ESTETOSCOPIO) {
+            format!(
+                "compra un estetoscopio. Le quedan {}.",
+                cliente.dinero()
+            )
+        } else {
+            String::from("no tiene dinero suficiente.")
+        };
+        format!("{} {dice}", cliente.apodo)
+    }
+}
+
+fn main() {
+    let mut gato = banda::Ladron::nuevo("El Gato");
+    println!("{}", tienda::comprar(&mut gato));
+    println!("{}", tienda::comprar(&mut gato));
+}
+'''
+pasos = ["R10.47", "R10.48", "R10.49"]
+invitacion = "Quita un `pub` y di qué artículo va a salir antes de probarlo. Y en la versión de escritorio, reparte el programa: cada departamento, en su propio `.rs`."

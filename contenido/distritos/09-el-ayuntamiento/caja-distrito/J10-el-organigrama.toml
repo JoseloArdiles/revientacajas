@@ -1,0 +1,353 @@
+#:schema ../../../esquema/reto.schema.json
+# Solo en el escritorio, con el taller preparado. En la web, y sin el taller, la caja se abre con J10m. Retira el pestillo 9.
+#
+# Las pruebas de los demás retos miran lo que hace el programa; aquí hay dos que miran cómo está repartido:
+# - La de los tres `.rs` lee `src/main.rs` y busca las tres altas, sin contar lo que haya en los comentarios.
+# - La de `dinero` se la deja a `rustc`. Desde fuera de su módulo, un campo privado no cuenta: Rust sigue buscando en lo que diga `Deref`, y
+#   allí encuentra otro `dinero`, que contesta «cerrado». Si alguien abre el de verdad, contesta ese. El doble se llama `Ladrón` porque, si
+#   desde `tienda` se toca el campo, `rustc` da ese nombre en E0616.
+id = "J10"
+tipo = "escribir"
+titulo = "El organigrama"
+nivel = "J"
+conceptos = ["C10.7", "C10.4", "C10.3"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "Da a cada departamento su `.rs` y deja en `src/main.rs` solo las tres altas. Lo demás no cambia: se empieza con 60; `pagar` cobra si llega, aunque sea justo, y dice `true`; si no llega, no toca el dinero y dice `false`. Y `dinero` sigue cerrado:"
+libro = "7.5"
+explicacion = """
+El programa es el mismo: solo se ha mudado. Cada `mod` con `;` [[dar-de-alta|da de alta]] un `.rs`, y los caminos no cambian, porque `crate::`
+empieza en la entrada esté cada uno donde esté. Tampoco cambian las puertas: `dinero` está cerrado porque no lleva `pub`, y no por estar en otro
+papel.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "De cada departamento, ¿qué se queda en `src/main.rs` y qué se va a su `.rs`?" },
+    { herramienta = "rayos_x", texto = "Si el Escribano no encuentra `Ladron` dentro de `banda`, mira si en `src/banda.rs` has repetido el `mod`: sería una `banda` dentro de otra." },
+    { herramienta = "chuleta", texto = "Con `mod bar;` en `src/main.rs`, todo lo de `src/bar.rs` ya es de `bar`. Allí se pone `pub fn pedir() {}`, sin llaves de `mod` alrededor." },
+]
+
+[[archivo]]
+ruta = "src/ajustes.rs"
+contenido = '''
+pub const DINERO_INICIAL: u32 = 60;
+pub const PRECIO_ESTETOSCOPIO: u32 = 40;
+'''
+plantilla = '''
+// Aquí, lo de dentro de `ajustes`.
+'''
+
+[[archivo]]
+ruta = "src/banda.rs"
+contenido = '''
+pub struct Ladron {
+    pub apodo: String,
+    dinero: u32,
+}
+
+impl Ladron {
+    pub fn nuevo(apodo: &str) -> Self {
+        Self {
+            apodo: String::from(apodo),
+            dinero: crate::ajustes::DINERO_INICIAL,
+        }
+    }
+
+    pub fn dinero(&self) -> u32 {
+        self.dinero
+    }
+
+    pub fn pagar(&mut self, precio: u32) -> bool {
+        if precio > self.dinero {
+            return false;
+        }
+        self.dinero -= precio;
+        true
+    }
+}
+'''
+plantilla = '''
+// Aquí, lo de dentro de `banda`.
+'''
+
+[[archivo]]
+ruta = "src/tienda.rs"
+contenido = '''
+use crate::ajustes::PRECIO_ESTETOSCOPIO;
+use crate::banda::Ladron;
+
+pub fn comprar(cliente: &mut Ladron) -> String {
+    let dice = if cliente.pagar(PRECIO_ESTETOSCOPIO) {
+        format!(
+            "compra un estetoscopio. Le quedan {}.",
+            cliente.dinero()
+        )
+    } else {
+        String::from("no tiene dinero suficiente.")
+    };
+    format!("{} {dice}", cliente.apodo)
+}
+'''
+plantilla = '''
+// Aquí, lo de dentro de `tienda`.
+'''
+
+[verificacion]
+resultado = "pruebas_pasan"
+
+[escribir]
+forma = "funciones"
+firmas = ["mod ajustes;", "mod banda;", "mod tienda;"]
+plantilla = '''
+// Está todo junto. De `main` se ocupa el taller.
+mod ajustes {
+    pub const DINERO_INICIAL: u32 = 60;
+    pub const PRECIO_ESTETOSCOPIO: u32 = 40;
+}
+
+mod banda {
+    pub struct Ladron {
+        pub apodo: String,
+        dinero: u32,
+    }
+
+    impl Ladron {
+        pub fn nuevo(apodo: &str) -> Self {
+            Self {
+                apodo: String::from(apodo),
+                dinero: crate::ajustes::DINERO_INICIAL,
+            }
+        }
+
+        pub fn dinero(&self) -> u32 {
+            self.dinero
+        }
+
+        pub fn pagar(&mut self, precio: u32) -> bool {
+            if precio > self.dinero {
+                return false;
+            }
+            self.dinero -= precio;
+            true
+        }
+    }
+}
+
+mod tienda {
+    use crate::ajustes::PRECIO_ESTETOSCOPIO;
+    use crate::banda::Ladron;
+
+    pub fn comprar(cliente: &mut Ladron) -> String {
+        let dice = if cliente.pagar(PRECIO_ESTETOSCOPIO) {
+            format!(
+                "compra un estetoscopio. Le quedan {}.",
+                cliente.dinero()
+            )
+        } else {
+            String::from("no tiene dinero suficiente.")
+        };
+        format!("{} {dice}", cliente.apodo)
+    }
+}
+'''
+solucion = '''
+mod ajustes;
+mod banda;
+mod tienda;
+'''
+montaje = "J10m"
+
+[[escribir.pruebas]]
+nombre = "El Gato compra un estetoscopio"
+visible = true
+codigo = '''
+let mut gato = banda::Ladron::nuevo("El Gato");
+let dice = tienda::comprar(&mut gato);
+comparar(dice.as_str(), "El Gato compra un estetoscopio. Le quedan 20.");
+'''
+
+[[escribir.pruebas]]
+nombre = "La segunda vez no le llega"
+visible = true
+codigo = '''
+let mut gato = banda::Ladron::nuevo("El Gato");
+tienda::comprar(&mut gato);
+let dice = tienda::comprar(&mut gato);
+comparar(dice.as_str(), "El Gato no tiene dinero suficiente.");
+'''
+
+[[escribir.pruebas]]
+nombre = "Cada departamento tiene su `.rs`, dado de alta en `src/main.rs`"
+visible = false
+codigo = '''
+let main = include_str!("main.rs").split("mod __arnes").next().unwrap_or("");
+let main: String = main.lines().map(|l| l.split("//").next().unwrap_or("")).collect();
+let main: String = main.split_whitespace().collect();
+let mut aparte = vec!["ajustes", "banda", "tienda"];
+aparte.retain(|m| main.contains(&format!("mod{m};")));
+comparar(aparte, vec!["ajustes", "banda", "tienda"]);
+'''
+
+[[escribir.pruebas]]
+nombre = "Desde fuera de `banda`, el campo `dinero` está cerrado"
+visible = false
+codigo = '''
+pub struct Ladrón {
+    dinero: &'static str,
+}
+#[allow(non_local_definitions)]
+impl std::ops::Deref for banda::Ladron {
+    type Target = Ladrón;
+    fn deref(&self) -> &Ladrón {
+        &Ladrón { dinero: "cerrado" }
+    }
+}
+let gato = banda::Ladron::nuevo("El Gato");
+comparar(gato.dinero.to_string().as_str(), "cerrado");
+'''
+
+[[escribir.pruebas]]
+nombre = "Se empieza con 60, y el estetoscopio cuesta 40"
+visible = false
+codigo = '''
+comparar(ajustes::DINERO_INICIAL, 60);
+comparar(ajustes::PRECIO_ESTETOSCOPIO, 40);
+comparar(banda::Ladron::nuevo("Reme").dinero(), 60);
+'''
+
+[[escribir.pruebas]]
+nombre = "Con el dinero justo, se puede pagar"
+visible = false
+codigo = '''
+let mut reme = banda::Ladron::nuevo("Reme");
+comparar(reme.pagar(60), true);
+comparar(reme.dinero(), 0);
+'''
+
+[[escribir.pruebas]]
+nombre = "Si no llega, el dinero no se toca"
+visible = false
+codigo = '''
+let mut palanca = banda::Ladron::nuevo("El Palanca");
+comparar(palanca.pagar(61), false);
+comparar(palanca.dinero(), 60);
+tienda::comprar(&mut palanca);
+tienda::comprar(&mut palanca);
+comparar(palanca.dinero(), 20);
+'''
+
+[[escribir.pruebas]]
+nombre = "Se cobra el precio de cada cosa"
+visible = false
+codigo = '''
+let mut tuerto = banda::Ladron::nuevo("El Tuerto");
+comparar(tuerto.pagar(25), true);
+comparar(tuerto.dinero(), 35);
+comparar(tuerto.pagar(5), true);
+comparar(tuerto.dinero(), 30);
+'''
+
+# Los cinco primeros pasan las pruebas que se ven. Los dos últimos caen ya en una de ellas, y también en alguna oculta.
+[[escribir.impostores]]
+nombre = "Abre `dinero` a todo el mundo"
+codigo = '''
+pub struct Ladron {
+    pub apodo: String,
+    pub dinero: u32,
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Deja `banda` en `src/main.rs`"
+codigo = '''
+mod banda {
+    pub struct Ladron {
+        pub apodo: String,
+        dinero: u32,
+    }
+
+    impl Ladron {
+        pub fn nuevo(apodo: &str) -> Self {
+            Self {
+                apodo: String::from(apodo),
+                dinero: crate::ajustes::DINERO_INICIAL,
+            }
+        }
+
+        pub fn dinero(&self) -> u32 {
+            self.dinero
+        }
+
+        pub fn pagar(&mut self, precio: u32) -> bool {
+            if precio > self.dinero {
+                return false;
+            }
+            self.dinero -= precio;
+            true
+        }
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Con el dinero justo dice que no"
+codigo = '''
+impl Ladron {
+    pub fn pagar(&mut self, precio: u32) -> bool {
+        if precio >= self.dinero {
+            return false;
+        }
+        self.dinero -= precio;
+        true
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Cobra siempre 40"
+codigo = '''
+impl Ladron {
+    pub fn pagar(&mut self, precio: u32) -> bool {
+        if precio > self.dinero {
+            return false;
+        }
+        self.dinero -= crate::ajustes::PRECIO_ESTETOSCOPIO;
+        true
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Si no llega, se queda con lo que hay"
+codigo = '''
+impl Ladron {
+    pub fn pagar(&mut self, precio: u32) -> bool {
+        if precio > self.dinero {
+            self.dinero = 0;
+            return false;
+        }
+        self.dinero -= precio;
+        true
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Deja pagar más de lo que hay"
+codigo = '''
+impl Ladron {
+    pub fn pagar(&mut self, precio: u32) -> bool {
+        self.dinero = self.dinero.saturating_sub(precio);
+        true
+    }
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Dice que cobra, y no cobra"
+codigo = '''
+impl Ladron {
+    pub fn pagar(&mut self, precio: u32) -> bool {
+        precio <= self.dinero
+    }
+}
+'''

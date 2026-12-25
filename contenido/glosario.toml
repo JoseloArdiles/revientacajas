@@ -688,3 +688,173 @@ metafora = "el portero de la rampa"
 definicion = "Un `if` detrás de un patrón. Si no se cumple, el valor prueba el brazo siguiente."
 libro = "19.3"
 distrito = "08-casino-oriente"
+
+[[termino]]
+id = "paquete"
+termino = "paquete"
+original = "package"
+definicion = "Una carpeta con uno o varios *crates* dentro y un `Cargo.toml` que la describe."
+libro = "7.1"
+distrito = "09-el-ayuntamiento"
+
+[[termino]]
+id = "crate"
+termino = "crate"
+original = "crate"
+metafora = "el Ayuntamiento entero"
+definicion = "Lo que se compila de una vez: un programa o una biblioteca. El programa que escribes tú también lo es."
+libro = "7.1"
+distrito = "09-el-ayuntamiento"
+
+[[termino]]
+id = "binario"
+termino = "binario"
+original = "binary crate"
+metafora = "un edificio con puerta a la calle"
+definicion = "Un *crate* que se puede ejecutar. Empieza en `main`, dentro de `src/main.rs`."
+libro = "7.1"
+distrito = "09-el-ayuntamiento"
+
+[[termino]]
+id = "biblioteca"
+termino = "biblioteca"
+original = "library crate"
+metafora = "solo atiende en ventanilla"
+definicion = "Un *crate* sin `main`: no se ejecuta, lo usan otros programas. Empieza en `src/lib.rs`."
+libro = "7.1"
+distrito = "09-el-ayuntamiento"
+
+[[termino]]
+id = "cargo-toml"
+termino = "`Cargo.toml`"
+original = "Cargo.toml"
+metafora = "el papel que describe el paquete"
+definicion = "Dice cómo se llama el paquete, qué versión es y, en `[dependencies]`, qué *crates* de fuera usa."
+libro = "7.1"
+distrito = "09-el-ayuntamiento"
+
+[[termino]]
+id = "modulo"
+termino = "módulo"
+original = "module"
+metafora = "un departamento"
+definicion = "Un trozo de programa con nombre, que se escribe con `mod`. Dentro van funciones, tipos y otros `mod`."
+libro = "7.2"
+distrito = "09-el-ayuntamiento"
+
+[[termino]]
+id = "arbol-de-modulos"
+termino = "árbol de módulos"
+original = "module tree"
+metafora = "el organigrama"
+definicion = "Qué módulo está dentro de cuál. Arriba está la entrada del *crate*, y de ella cuelga todo."
+libro = "7.2"
+distrito = "09-el-ayuntamiento"
+
+[[termino]]
+id = "privado"
+termino = "privado"
+original = "private"
+metafora = "un despacho cerrado"
+definicion = "Lo que solo se usa en su módulo y en los que hay dentro de él. Es lo normal, si no se dice nada."
+libro = "7.3"
+distrito = "09-el-ayuntamiento"
+
+[[termino]]
+id = "publico"
+termino = "público"
+original = "public"
+metafora = "un despacho con letrero"
+definicion = "Lo que lleva `pub`: se puede usar también desde fuera de su módulo."
+libro = "7.3"
+distrito = "09-el-ayuntamiento"
+
+[[termino]]
+id = "pub"
+termino = "`pub`"
+original = "pub"
+metafora = "el letrero «Atención al público»"
+definicion = "Se pone delante de lo que se quiere usar desde fuera: una función, un tipo, un campo o un módulo."
+libro = "7.3"
+distrito = "09-el-ayuntamiento"
+
+[[termino]]
+id = "ruta"
+termino = "ruta"
+original = "path"
+metafora = "el camino por los pasillos"
+definicion = "Cómo se llega a un nombre, de módulo en módulo y con `::` entre uno y otro: `tienda::precio`."
+libro = "7.3"
+distrito = "09-el-ayuntamiento"
+
+[[termino]]
+id = "crate-ruta"
+termino = "`crate::`"
+original = "crate"
+metafora = "la entrada del edificio"
+definicion = "Al principio de una ruta: empieza por arriba del todo, estés en el módulo que estés."
+libro = "7.3"
+distrito = "09-el-ayuntamiento"
+
+[[termino]]
+id = "super"
+termino = "`super::`"
+original = "super"
+metafora = "subir al departamento padre"
+definicion = "Al principio de una ruta: empieza en el módulo de fuera, el que contiene a este."
+libro = "7.3"
+distrito = "09-el-ayuntamiento"
+
+[[termino]]
+id = "self-ruta"
+termino = "`self::`"
+original = "self"
+metafora = "este mismo departamento"
+definicion = "Al principio de una ruta: empieza en el módulo en el que estás. Casi siempre se puede quitar."
+libro = "7.3"
+distrito = "09-el-ayuntamiento"
+
+[[termino]]
+id = "use"
+termino = "`use`"
+original = "use"
+metafora = "una tarjeta de visita"
+definicion = "Deja usar un nombre sin decir cada vez su ruta entera. No copia nada ni abre lo que es privado."
+libro = "7.4"
+distrito = "09-el-ayuntamiento"
+
+[[termino]]
+id = "as-en-use"
+termino = "`as` en un `use`"
+original = "as"
+metafora = "otro nombre en la tarjeta"
+definicion = "Cambia el nombre con el que se usa algo: `use multas::turno as turno_multas;`."
+libro = "7.4"
+distrito = "09-el-ayuntamiento"
+
+[[termino]]
+id = "dar-de-alta"
+termino = "`mod tienda;`"
+original = "mod"
+metafora = "dar de alta el departamento"
+definicion = "Dice que el programa tiene un módulo más, y que lo suyo está en `src/tienda.rs`."
+libro = "7.5"
+distrito = "09-el-ayuntamiento"
+
+[[termino]]
+id = "dependencia"
+termino = "dependencia"
+original = "dependency"
+metafora = "otro edificio"
+definicion = "Un *crate* de fuera que usa tu programa. Se apunta en `Cargo.toml`, debajo de `[dependencies]`."
+libro = "2"
+distrito = "09-el-ayuntamiento"
+
+[[termino]]
+id = "encapsulacion"
+termino = "encapsulación"
+original = "encapsulation"
+metafora = "el sobre lacrado"
+definicion = "Dejar los campos privados y dar métodos para usarlos, y así nadie los deja mal."
+libro = "7.3"
+distrito = "09-el-ayuntamiento"

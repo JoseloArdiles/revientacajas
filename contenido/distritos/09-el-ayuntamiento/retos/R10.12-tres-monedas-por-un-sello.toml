@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.12"
+tipo = "hueco"
+titulo = "Tres monedas por un sello"
+nivel = "N1"
+conceptos = ["C10.1"]
+estado = "borrador"
+enunciado = "En este paquete hay un programa y una biblioteca, `src/lib.rs`, que sabe el precio. ¿Con qué nombre se la llama?"
+codigo = '''
+fn main() {
+    println!("Un sello: {} monedas", @@edificio@@::precio());
+}
+'''
+libro = "7.1"
+explicacion = """
+El programa es un [[crate|*crate*]], y la [[biblioteca]], otro. A otro edificio se va por su nombre, y el de una biblioteca es el de su
+[[paquete]]: lo dice `name`, en `Cargo.toml`. `crate::` no llega, porque empieza en la entrada de este edificio, el [[binario]].
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿El programa y la biblioteca son el mismo edificio, o son dos?" },
+    { herramienta = "rayos_x", texto = "En `src/lib.rs` no dice cómo se llama. Mira en el papel que describe el paquete." },
+    { herramienta = "chuleta", texto = "En un paquete con `name = \"faros\"`, lo que hay en `src/lib.rs` se pide con `faros::` delante." },
+]
+
+[[archivo]]
+ruta = "src/lib.rs"
+biblioteca = "sellos"
+contenido = '''
+pub fn precio() -> u32 {
+    3
+}
+'''
+
+[[archivo]]
+ruta = "Cargo.toml"
+contenido = '''
+[package]
+name = "sellos"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+'''
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Un sello: 3 monedas
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["crate", "lib", "sellos"]
+
+[[hueco.huecos]]
+id = "edificio"
+ancho = 6
+aceptadas = [{ texto = "sellos" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "crate"
+malentendido = "un-paquete-es-un-crate"
+feedback = "`crate::` empieza en la entrada del edificio en el que estás, y ese es el programa. La biblioteca es otro."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 2 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "lib"
+malentendido = "la-biblioteca-se-llama-lib"
+feedback = "Así se llama el papel, no el edificio. Todas las bibliotecas empiezan en un `src/lib.rs`, y cada una tiene su nombre."
+resultado = "no_compila"
+errores = [{ codigo = "E0433", linea = 2 }]

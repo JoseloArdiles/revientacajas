@@ -1,0 +1,36 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R10.1. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.1-preguntar-en-la-tienda.toml
+---
+{
+  "reto": "R10.1",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0603",
+          "mensaje": "function `precio_estetoscopio` is private",
+          "linea": 8,
+          "columna": 28,
+          "texto": "error[E0603]: function `precio_estetoscopio` is private\n --> src/main.rs:8:28\n  |\n8 |     println!(\"{}\", tienda::precio_estetoscopio());\n  |                            ^^^^^^^^^^^^^^^^^^^ private function\n  |\nnote: the function `precio_estetoscopio` is defined here\n --> src/main.rs:2:5\n  |\n2 |     fn precio_estetoscopio() -> u32 {\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "private function",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "the function `precio_estetoscopio` is defined here"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

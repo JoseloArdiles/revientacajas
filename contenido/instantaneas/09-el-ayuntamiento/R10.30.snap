@@ -1,0 +1,114 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R10.30. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.30-la-fachada-del-mercado.toml
+---
+{
+  "reto": "R10.30",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Lavada\nPintada de azul\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada tarjetas={pintar, lavar}",
+      "compila": true,
+      "salida": "Lavada\nPintada de azul\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada tarjetas={lavar, pintar,}",
+      "compila": true,
+      "salida": "Lavada\nPintada de azul\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada tarjetas={pintar, lavar,}",
+      "compila": true,
+      "salida": "Lavada\nPintada de azul\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada tarjetas=*",
+      "compila": true,
+      "salida": "Lavada\nPintada de azul\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta tarjetas=lavar, pintar",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `::`, `;`, or `as`, found `,`",
+          "linea": 11,
+          "columna": 20,
+          "texto": "error: expected one of `::`, `;`, or `as`, found `,`\n  --> src/main.rs:11:20\n   |\n11 | use fachadas::lavar, pintar;\n   |                    ^ expected one of `::`, `;`, or `as`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `::`, `;`, or `as`",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta tarjetas={lavar(), pintar()}",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `,`, `::`, `as`, or `}`, found `(`",
+          "linea": 11,
+          "columna": 21,
+          "texto": "error: expected one of `,`, `::`, `as`, or `}`, found `(`\n  --> src/main.rs:11:21\n   |\n11 | use fachadas::{lavar(), pintar()};\n   |                     ^ expected one of `,`, `::`, `as`, or `}`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `,`, `::`, `as`, or `}`",
+              "linea": 11
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `#`, `*`, `,`, `::`, `;`, `as`, `{`, or `}`, found `(`",
+          "linea": 11,
+          "columna": 21,
+          "texto": "error: expected one of `#`, `*`, `,`, `::`, `;`, `as`, `{`, or `}`, found `(`\n  --> src/main.rs:11:21\n   |\n11 | use fachadas::{lavar(), pintar()};\n   |                     ^ expected one of 8 possible tokens\n   |\n   = note: glob-like brace syntax must be last on the path",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of 8 possible tokens",
+              "linea": 11
+            },
+            {
+              "clase": "Nota",
+              "original": "glob-like brace syntax must be last on the path"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

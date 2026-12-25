@@ -1,0 +1,59 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.35"
+tipo = "senalar"
+titulo = "Los metros del solar"
+nivel = "N3"
+conceptos = ["C10.4", "C10.5"]
+estado = "borrador"
+enunciado = "El campo `metros` no lleva `pub`, y se nombra en varios sitios. En uno de ellos se para el Escribano, y el programa no compila:"
+codigo = '''
+mod catastro {
+    pub struct Solar {
+        pub calle: u32,
+        metros: u32,
+    }
+
+    pub fn medir(calle: u32) -> Solar {
+        Solar { calle, metros: 120 }
+    }
+
+    pub mod tasas {
+        pub fn cobrar(solar: &super::Solar) -> u32 {
+            solar.metros * 2
+        }
+    }
+}
+
+fn main() {
+    let solar = catastro::medir(8);
+    println!("Calle {}", solar.calle);
+    println!("Tasa: {}", catastro::tasas::cobrar(&solar));
+    println!("Mide {} metros", solar.metros);
+}
+'''
+libro = "7.3"
+explicacion = """
+El sobre se abre en todo `catastro`, y no solo en un `impl`: `medir` rellena `metros` en la línea 8. También se abre en `tasas`, que está
+dentro, porque el de dentro entra en lo de sus antepasados. `main` está fuera, y ahí se para: artículo E0616. Lo que sí puede hacer es pedirle la
+tasa a `cobrar`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Dónde se puede usar un campo sin `pub`? Piensa en su departamento y en los que hay dentro de él." },
+    { herramienta = "rayos_x", texto = "Aquí se nombra el campo `metros`. En cada línea, mira si estás dentro o fuera de `catastro`.", lineas = [8, 13, 22] },
+    { herramienta = "chuleta", texto = "Si `Copa` es de `mod bar` y tiene un campo privado, en `bar::cocina` se puede leer. En `mod hotel`, que está al lado, no." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0616", linea = 22 }]
+
+[senalar]
+pregunta = "Toca la línea en la que se para."
+lineas = [22]
+
+[porque]
+razones = [
+    { texto = "`metros` solo se usa en `catastro` y en lo que lleva dentro", correcta = true },
+    { texto = "`metros` solo lo pueden usar los métodos de un `impl Solar`", malentendido = "solo-el-impl-abre-el-sobre" },
+    { texto = "A `mod catastro` le falta `pub`, y con él ya se vería `metros`", malentendido = "el-modulo-de-al-lado-lleva-pub" },
+]

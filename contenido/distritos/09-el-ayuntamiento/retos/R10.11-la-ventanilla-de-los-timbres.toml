@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.11"
+tipo = "compila"
+titulo = "La ventanilla de los timbres"
+nivel = "N1"
+conceptos = ["C10.1"]
+estado = "borrador"
+enunciado = "En el paquete `timbres` hay dos *crates*: uno empieza en `src/main.rs`, y el otro, en `src/lib.rs`. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    println!("Ventanilla de timbres");
+    timbres::avisar();
+}
+'''
+libro = "7.1"
+explicacion = """
+En este [[paquete]] hay dos edificios. `src/main.rs` es un [[binario]]: tiene `main`, la puerta a la calle, y se ejecuta. `src/lib.rs` es una
+[[biblioteca]]: no tiene `main` ni le hace falta, porque solo atiende a otros programas. Se llama como el paquete, y por eso el binario le
+pide `timbres::avisar()`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué clase de *crate* necesita una puerta a la calle, y cuál atiende solo en ventanilla?" },
+    { herramienta = "rayos_x", texto = "Esta línea llama a una función que no está en `src/main.rs`. Búscala en el otro *crate*.", lineas = [3] },
+    { herramienta = "chuleta", texto = "Si el paquete `faros` tiene un `src/lib.rs` con `pub fn encender()`, su `main` puede llamar a `faros::encender()`." },
+]
+
+[[archivo]]
+ruta = "src/lib.rs"
+biblioteca = "timbres"
+contenido = '''
+pub fn avisar() {
+    println!("No quedan");
+}
+'''
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Ventanilla de timbres
+No quedan
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "A `src/lib.rs` le falta su función `main`"
+malentendido = "biblioteca-con-main"
+feedback = "Una biblioteca no la lleva: no tiene puerta a la calle. Se entra por la de `src/main.rs`, y con una basta."
+
+[[compila.motivos]]
+texto = "`timbres` no está apuntado en `Cargo.toml`"
+malentendido = "los-crates-son-de-fuera"
+feedback = "Ahí se apuntan los *crates* de fuera. Esta biblioteca es del mismo paquete, y el binario ya la conoce."
+
+[[compila.motivos]]
+texto = "Falta `mod timbres;`, que da de alta el otro `.rs`"
+malentendido = "mod-da-de-alta-otro-crate"
+feedback = "`mod` da de alta un departamento de este edificio. La biblioteca es otro edificio, y se la llama por su nombre."
+
+[[compila.salidas]]
+salida = '''
+Ventanilla de timbres
+'''
+malentendido = "la-biblioteca-no-se-ejecuta"
+feedback = "Una biblioteca no arranca sola, es verdad. Pero en la línea 3 `main` llama a su función, y entonces sí se ejecuta."
+
+[[compila.salidas]]
+salida = '''
+Ventanilla de timbres
+No quedan
+'''
+correcta = true

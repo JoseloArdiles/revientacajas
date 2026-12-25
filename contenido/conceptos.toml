@@ -4,7 +4,7 @@
 # El `nombre` sale del temario, abreviado cuando pasa de 80 caracteres. El nombre de la `llave` está
 # en borrador, salvo el de C05.4, que viene en el plan: se revisa al redactar cada distrito.
 #
-# De los 148 conceptos del temario, aquí están los de las paradas 0 a 8, más los que citan
+# De los 148 conceptos del temario, aquí están los de las paradas 0 a 9, más los que citan
 # sus retos. Los demás se apuntan al redactar su distrito.
 
 # 00-estacion-del-norte
@@ -776,3 +776,77 @@ libro = "6.1"
 llave = "Preguntar al selector"
 prerrequisitos = ["C09.3", "C08.6"]
 guion = "G09-una-rampa-por-posicion"
+
+# 09-el-ayuntamiento
+
+[[concepto]]
+id = "C10.1"
+nombre = "Paquete, *crate* binario o de biblioteca, y `Cargo.toml`"
+distrito = "09-el-ayuntamiento"
+libro = "7.1"
+llave = "El edificio entero"
+prerrequisitos = ["C00.3", "C03.1"]
+guion = "G10-el-edificio"
+
+[[concepto]]
+id = "C10.2"
+nombre = "`mod` y el árbol de módulos"
+distrito = "09-el-ayuntamiento"
+libro = "7.2"
+llave = "Por departamentos"
+prerrequisitos = ["C10.1"]
+guion = "G10-el-edificio"
+
+[[concepto]]
+id = "C10.3"
+nombre = "Todo es privado por defecto, y `pub` lo abre"
+distrito = "09-el-ayuntamiento"
+libro = "7.3"
+llave = "Cerrado por defecto"
+prerrequisitos = ["C10.2"]
+guion = "G10-la-puerta-cerrada"
+
+[[concepto]]
+id = "C10.4"
+nombre = "`pub struct`: cada campo decide. `pub enum`: se ven todas sus variantes"
+distrito = "09-el-ayuntamiento"
+libro = "7.3"
+llave = "El sobre lacrado"
+prerrequisitos = ["C10.3", "C08.6", "C09.1"]
+guion = "G10-el-sobre-lacrado"
+
+[[concepto]]
+id = "C10.5"
+nombre = "Rutas: `crate::`, `super::` y `self::`. El de dentro ve lo de sus antepasados"
+distrito = "09-el-ayuntamiento"
+libro = "7.3"
+llave = "El camino por los pasillos"
+prerrequisitos = ["C10.3"]
+guion = "G10-subir-al-departamento-padre"
+
+[[concepto]]
+id = "C10.6"
+nombre = "`use`, con llaves y con `as`: nombrar sin decir la ruta entera"
+distrito = "09-el-ayuntamiento"
+libro = "7.4"
+llave = "La tarjeta de visita"
+prerrequisitos = ["C10.5"]
+guion = "G10-la-tarjeta-de-visita"
+
+[[concepto]]
+id = "C10.7"
+nombre = "Módulos en archivos: `mod tienda;` busca `tienda.rs`"
+distrito = "09-el-ayuntamiento"
+libro = "7.5"
+llave = "Dar de alta"
+prerrequisitos = ["C10.2", "C10.6"]
+guion = "G10-dar-de-alta"
+
+[[concepto]]
+id = "C10.8"
+nombre = "Dependencias: `rand` en `[dependencies]` y `cargo add`"
+distrito = "09-el-ayuntamiento"
+libro = "2"
+llave = "El edificio de al lado"
+prerrequisitos = ["C10.1", "C10.6"]
+guion = "G10-otro-edificio"

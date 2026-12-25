@@ -1,0 +1,36 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R10.18. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.18-banderas-para-la-plaza.toml
+---
+{
+  "reto": "R10.18",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0603",
+          "mensaje": "function `mastiles` is private",
+          "linea": 15,
+          "columna": 40,
+          "texto": "error[E0603]: function `mastiles` is private\n  --> src/main.rs:15:40\n   |\n15 |     println!(\"{} mástiles\", protocolo::mastiles());\n   |                                        ^^^^^^^^ private function\n   |\nnote: the function `mastiles` is defined here\n  --> src/main.rs:2:5\n   |\n 2 |     fn mastiles() -> u32 {\n   |     ^^^^^^^^^^^^^^^^^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "private function",
+              "linea": 15
+            },
+            {
+              "clase": "Nota",
+              "original": "the function `mastiles` is defined here"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.21"
+tipo = "arreglar"
+titulo = "Dos apuntes por su cuenta"
+nivel = "N2"
+conceptos = ["C10.4"]
+estado = "borrador"
+enunciado = "El Palanca ha apuntado 2 cosas en el libro del Registro por su cuenta. Tiene que salir `Van 40` y, debajo, `Van 42`, pero no compila. ¿Qué cambio lo arregla?"
+codigo = '''
+mod registro {
+    pub struct Libro {
+        @@campo:apuntes@@: u32,
+    }
+
+    impl Libro {
+        pub fn nuevo() -> Libro {
+            Libro { apuntes: 0 }
+        }
+
+        pub fn apuntar(&mut self, cuantos: u32) {
+            self.apuntes += cuantos;
+            println!("Van {}", self.apuntes);
+        }
+    }
+}
+
+fn main() {
+    let mut libro = registro::Libro::nuevo();
+    libro.apuntar(40);
+    @@sumar:libro.apuntes += 2@@;
+}
+'''
+libro = "7.3"
+explicacion = """
+`apuntes` va en un sobre lacrado, y desde `main` no se toca: artículo E0616. Lo suyo es pedirlo en la ventanilla, `apuntar`, que suma y
+además dice cuántos van. Con el sobre abierto compilaría, pero cualquiera podría cambiar la cuenta sin decir nada. Para evitarlo está la
+[[encapsulacion|encapsulación]].
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién puede cambiar un campo que no lleva `pub`? ¿Y cómo se le pide?" },
+    { herramienta = "rayos_x", texto = "Aquí se hacen dos cosas con el campo. ¿Cuáles tienen que pasar con los 2 apuntes nuevos?", lineas = [12, 13] },
+    { herramienta = "chuleta", texto = "Si `Caja` tiene un campo cerrado, `monedas`, y una `pub fn meter(&mut self, n: u32)`, desde fuera se escribe `caja.meter(5)`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0616", linea = 21 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Van 40
+Van 42
+'''
+
+[[arreglar.propuestas]]
+zonas = { campo = "pub apuntes", sumar = "libro.apuntes += 2" }
+malentendido = "pub-lo-arregla-todo"
+feedback = "Compila, pero solo sale `Van 40`. Con el sobre abierto se suman 2 sin que se entere nadie, y eso es lo que se quería evitar."
+
+[[arreglar.propuestas]]
+zonas = { campo = "apuntes", sumar = "registro::Libro::apuntar(2)" }
+malentendido = "el-tipo-busca-su-ficha"
+feedback = "Es la ventanilla buena, pero no se dice en qué libro. `apuntar` pide un `&mut self`, y se le da con `libro` y un punto."
+
+[[arreglar.propuestas]]
+zonas = { campo = "apuntes", sumar = "libro.apuntar(2)" }
+correcta = true
+feedback = "El libro lo toca el Registro, y nadie se queda sin saber cuántos van."

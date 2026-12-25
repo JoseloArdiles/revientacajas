@@ -235,6 +235,10 @@ patron = 'expected one of (?P<o>`[^`]+`(?:, `[^`]+`)*,? or `[^`]+`)'
 texto = "Aquí se esperaba otra cosa. Lo que vale, separado por comas: {o}."
 
 [[error.etiquetas]]
+patron = 'expected one of \d+ possible tokens'
+texto = "Aquí se esperaba otra cosa."
+
+[[error.etiquetas]]
 patron = 'cannot be mutable'
 texto = "Con `const` no puede ir `mut`."
 
@@ -253,6 +257,11 @@ texto = "Puede que esto no se cierre donde debe..."
 [[error.etiquetas]]
 patron = '\.\.\.as it matches this but it has different indentation'
 texto = "...porque lo que lo cierra es esto, y no está a su misma altura."
+
+[[error.ayudas]]
+patron = 'items are imported using the `use` keyword'
+texto = "Sugerencia: en Rust no hay `import`. `use` acorta un nombre, y `mod` da de alta un módulo."
+valoracion = "a_veces"
 
 [[error.ayudas]]
 patron = 'the type is called'
@@ -439,6 +448,10 @@ valoracion = "util"
 patron = 'you might have meant to refer to the `self` binding of type `[^`]+`'
 texto = "Sugerencia: si quería la ficha, es `self`, con minúscula."
 valoracion = "util"
+
+[[error.ayudas]]
+patron = 'glob-like brace syntax must be last on the path'
+texto = "Las llaves de un `use` van al final de la ruta."
 
 [[error.arreglos]]
 texto = "Ve al sitio que señala la flecha `-->` y compara esa línea con otra parecida que funcione."
@@ -1587,6 +1600,10 @@ patron = 'a struct named `(?P<t>[^`]+)` exists in another namespace'
 texto = "`{t}` es el nombre de un tipo, no una ficha rellena."
 
 [[error.ayudas]]
+patron = 'a module named `(?P<m>[^`]+)` exists in another namespace'
+texto = "`{m}` es un módulo, y a un módulo no se le llama."
+
+[[error.ayudas]]
 patron = 'use the path separator to refer to an item'
 texto = "Sugerencia: detrás del nombre de un tipo va `::`."
 valoracion = "util"
@@ -1627,8 +1644,12 @@ patron = 'cannot find function `(?P<f>[^`]+)` in this scope'
 texto = "No encuentro ninguna función que se llame `{f}`."
 
 [[error.mensajes]]
-patron = 'cannot find function `(?P<f>[^`]+)` in module `(?P<m>[^`]+)`'
+patron = 'cannot find (?:function|value) `(?P<f>[^`]+)` in module `(?P<m>[^`]+)`'
 texto = "No encuentro `{f}` con `{m}::` delante."
+
+[[error.mensajes]]
+patron = 'cannot find (?:function|value) `(?P<f>[^`]+)` in the crate root'
+texto = "No encuentro `{f}` en la entrada del edificio."
 
 [[error.etiquetas]]
 patron = 'a label with a similar name exists'
@@ -1639,8 +1660,12 @@ patron = 'not found in this scope'
 texto = "Nadie se llama así por aquí."
 
 [[error.etiquetas]]
-patron = 'not found in `[^`]+`'
+patron = 'not found in (?:`[^`]+`|the crate root)'
 texto = "Nadie se llama así por aquí."
+
+[[error.etiquetas]]
+patron = 'not accessible'
+texto = "Está aquí, y desde fuera no se llega."
 
 [[error.ayudas]]
 patron = 'consider importing this (?:unit |tuple |struct )?variant'
@@ -1701,6 +1726,29 @@ patron = 'similarly named function `(?P<f>[^`]+)` defined here'
 texto = "La función que más se parece, `{f}`, está aquí."
 
 [[error.ayudas]]
+patron = 'consider importing this function'
+texto = "Sugerencia: hay una función que se llama así en otro módulo. Dé la ruta entera o haga un `use`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider importing this function through its public re-export'
+texto = "Sugerencia: esa función tiene un `use` en otro módulo, y aquí no vale. Haga otro `use` en este."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'function `(?P<r>[^`]+)` exists but is inaccessible'
+texto = "Existe `{r}`, pero no se llega: en ese camino hay una puerta cerrada."
+
+[[error.ayudas]]
+patron = 'consider importing one of these (?:functions|constants)'
+texto = "Sugerencia: ese nombre está en varios módulos. Dé la ruta entera del que quiera."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'if you import `(?P<n>[^`]+)`, refer to it directly'
+texto = "Con ese `use`, basta con escribir `{n}`."
+
+[[error.ayudas]]
 patron = 'consider using the method on `Self`'
 texto = "Sugerencia: hay un método con ese nombre. Póngale `self.` delante."
 valoracion = "util"
@@ -1740,27 +1788,123 @@ texto = "Si ya lo tiene, compara las dos etiquetas letra a letra."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
-# E0433: delante de `::` hay algo que no es un tipo
+# E0432: un `use` que no lleva a ninguna parte
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0432"
+titulo = "El `use` nombra algo que no se encuentra"
+articulo = "Artículo E0432: una tarjeta de visita tiene que llevar a un sitio que conste."
+libro = "7.4"
+
+[[error.mensajes]]
+patron = 'unresolved import `(?P<r>[^`]+)`'
+texto = "Este `use` pide `{r}`, y no lo encuentro."
+
+[[error.etiquetas]]
+patron = 'use of unresolved module or unlinked crate `(?P<m>[^`]+)`'
+texto = "En este programa no consta ningún `{m}`."
+
+[[error.etiquetas]]
+patron = 'no `(?P<n>[^`]+)` in `(?P<m>[^`]+)`'
+texto = "En `{m}` no hay ningún `{n}`."
+
+[[error.etiquetas]]
+patron = 'no external crate `(?P<n>[^`]+)`'
+texto = "En este módulo no hay ningún `{n}`, ni consta otro *crate* con ese nombre."
+
+[[error.etiquetas]]
+patron = 'could not find `(?P<m>[^`]+)` in `self`'
+texto = "En este módulo no hay ningún `{m}`."
+
+[[error.etiquetas]]
+patron = 'no `(?P<n>[^`]+)` in the root'
+texto = "En la entrada del programa no hay ningún `{n}`."
+
+[[error.ayudas]]
+patron = 'to make use of source file .+, use `mod (?P<m>[^`]+)` in this file to declare the module'
+texto = "Sugerencia: `src/{m}.rs` está en la carpeta. Delo de alta aquí, con `mod {m};`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'you might be missing a crate named `(?P<m>[^`]+)`'
+texto = "Sugerencia: si `{m}` es un *crate* de fuera, apúntelo en `Cargo.toml`."
+valoracion = "a_veces"
+
+[[error.ayudas]]
+patron = 'a similar name exists in the module'
+texto = "Sugerencia: en ese módulo hay un nombre muy parecido."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider importing this module instead'
+texto = "Sugerencia: ese módulo está dentro de otro. Dé la ruta entera."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = '`use` statements changed in Rust 2018.*'
+texto = "Desde la edición de 2018, un `use` sin nada delante empieza en su propio módulo. Para empezar en la entrada, `crate::`."
+
+[[error.ayudas]]
+patron = 'a similar path exists'
+texto = "Sugerencia: hay una ruta muy parecida que sí lleva a un sitio."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider importing this (?:struct|constant|function) instead'
+texto = "Sugerencia: eso está en otro módulo. Dé la ruta entera."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Si es un módulo tuyo con su propio `.rs`, dalo de alta: `mod tienda;`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si es un *crate* de fuera, apúntalo en `Cargo.toml` con `cargo add`."
+coste = "Cargo lo descarga y lo compila con tu programa."
+
+[[error.arreglos]]
+texto = "Si está en otro módulo de tu programa, di el camino desde la entrada: `use crate::tienda::precio;`."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0433: delante de `::` hay algo que no se encuentra
 # ---------------------------------------------------------------------------------------------
 
 [[error]]
 codigo = "E0433"
-titulo = "Delante de `::` no hay ningún tipo con ese nombre"
+titulo = "Delante de `::` hay un nombre que no se encuentra"
 articulo = "Artículo E0433: no consta nada que se llame así delante de `::`."
 libro = "5.3"
 
 [[error.mensajes]]
 patron = 'cannot find module or crate `(?P<m>[^`]+)` in this scope'
-texto = "No encuentro ningún tipo que se llame `{m}`."
+texto = "No encuentro a qué se refiere `{m}`."
 
 [[error.etiquetas]]
 patron = 'use of unresolved module or unlinked crate `(?P<m>[^`]+)`'
-texto = "`{m}` no puede ir delante de `::`."
+texto = "Delante de `::` no consta ningún `{m}`."
 
 [[error.ayudas]]
 patron = 'you might be missing a crate named `(?P<m>[^`]+)`'
-texto = "Sugerencia: quizá falte una biblioteca que se llame `{m}`."
+texto = "Sugerencia: si `{m}` es un *crate* de fuera, apúntelo en `Cargo.toml`."
+valoracion = "a_veces"
+
+[[error.ayudas]]
+patron = 'consider importing this module'
+texto = "Sugerencia: ese módulo está en otro sitio. Dé la ruta entera o haga un `use`."
+valoracion = "util"
+
+# Va antes que la general: `src/lib.rs` no es un módulo, sino otro *crate*.
+[[error.ayudas]]
+patron = 'to make use of source file .+, use `mod lib` in this file to declare the module'
+texto = "Sugerencia: con `mod lib;` compila, pero la biblioteca deja de ser otro edificio. Llámela por su nombre."
 valoracion = "trampa"
+
+[[error.ayudas]]
+patron = 'to make use of source file .+, use `mod (?P<m>[^`]+)` in this file to declare the module'
+texto = "Sugerencia: `src/{m}.rs` está en la carpeta. Delo de alta aquí, con `mod {m};`."
+valoracion = "util"
 
 [[error.ayudas]]
 patron = 'a struct with a similar name exists'
@@ -1779,6 +1923,36 @@ coste = "Ninguno."
 [[error.arreglos]]
 texto = "Si querías el tipo, escríbelo como en su `struct`, con mayúscula: `Foto::nueva()`."
 coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si es un módulo tuyo, dalo de alta con `mod`. Si es un *crate* de fuera, apúntalo en `Cargo.toml`."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0451: rellenar desde fuera un campo que es privado
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0451"
+titulo = "Quieres rellenar a mano un campo que es privado"
+articulo = "Artículo E0451: un sobre lacrado solo se rellena en su departamento."
+libro = "7.3"
+
+[[error.mensajes]]
+patron = 'field `(?P<c>[^`]+)` of struct `(?P<t>[^`]+)` is private'
+texto = "El campo `{c}` de `{t}` es privado, y desde aquí no se puede rellenar."
+
+[[error.etiquetas]]
+patron = 'private field'
+texto = "Este sobre está lacrado."
+
+[[error.arreglos]]
+texto = "Pide la ficha a una función pública de su módulo, como `Ladron::nuevo(\"El Gato\")`."
+coste = "Si no la hay, tienes que escribirla."
+
+[[error.arreglos]]
+texto = "Si de verdad lo tienen que rellenar los de fuera, ponle `pub` al campo."
+coste = "Desde entonces lo puede cambiar cualquiera."
 
 # ---------------------------------------------------------------------------------------------
 # E0499: dos pases de obra a la vez
@@ -2088,6 +2262,37 @@ texto = "Escribe el nombre del tipo. Dentro de un `impl` también vale `Self`, c
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
+# E0583: un módulo dado de alta sin su papel
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0583"
+titulo = "Das de alta un módulo que no tiene su `.rs`"
+articulo = "Artículo E0583: se da de alta un departamento, y su papel no aparece."
+libro = "7.5"
+
+[[error.mensajes]]
+patron = 'file not found for module `(?P<m>[^`]+)`'
+texto = "No encuentro el papel del módulo `{m}`."
+
+[[error.ayudas]]
+patron = 'to create the module `(?P<m>[^`]+)`, create file .+'
+texto = "Sugerencia: si el módulo `{m}` es suyo, ponga su código en `src/{m}.rs`."
+valoracion = "a_veces"
+
+[[error.ayudas]]
+patron = 'if there is a `mod (?P<m>[^`]+)` elsewhere in the crate already, import it with `use crate::\.\.\.` instead'
+texto = "Si `{m}` ya está dado de alta en otro sitio del programa, aquí basta con un `use`."
+
+[[error.arreglos]]
+texto = "Si el módulo es tuyo, crea su `.rs`: `mod tienda;` busca `src/tienda.rs`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si es un *crate* de fuera, quita el `mod` y apúntalo en `Cargo.toml` con `cargo add`."
+coste = "Cargo lo descarga y lo compila con tu programa."
+
+# ---------------------------------------------------------------------------------------------
 # E0594: escribir donde no hay permiso
 # ---------------------------------------------------------------------------------------------
 
@@ -2357,6 +2562,40 @@ texto = "Si el programa ya tenía otras funciones, añade `fn main() { }` y llá
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
+# E0603: una puerta cerrada en mitad del camino
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0603"
+titulo = "Quieres usar algo que es privado"
+articulo = "Artículo E0603: en un despacho privado no se entra desde fuera de su departamento."
+libro = "7.3"
+
+[[error.mensajes]]
+patron = '(?:function|constant|module|struct|enum) `(?P<n>[^`]+)` is private'
+texto = "`{n}` es privado, y desde aquí no se puede usar."
+
+[[error.etiquetas]]
+patron = 'private (?:function|constant|module|struct|enum)'
+texto = "Esta puerta está cerrada."
+
+[[error.etiquetas]]
+patron = '(?:function|constant|module|struct|enum) `(?P<n>[^`]+)` is not publicly re-exported'
+texto = "Y `{n}` está detrás de ella."
+
+[[error.ayudas]]
+patron = 'the (?:function|constant|module|struct|enum) `(?P<n>[^`]+)` is defined here'
+texto = "`{n}` se define aquí, y no lleva `pub`."
+
+[[error.arreglos]]
+texto = "Si su módulo ya tiene algo público que hace lo que buscas, usa eso."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si de verdad lo tienen que usar los de fuera, ponle `pub` delante: `pub fn precio()`."
+coste = "Desde entonces lo puede usar todo el programa."
+
+# ---------------------------------------------------------------------------------------------
 # E0604: un número grande no se convierte en un carácter
 # ---------------------------------------------------------------------------------------------
 
@@ -2493,6 +2732,37 @@ texto = "Si tenía que venir acompañado, junta las dos cosas en una tupla: `(12
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
+# E0616: un campo que solo se toca en su módulo
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0616"
+titulo = "Quieres tocar un campo que es privado"
+articulo = "Artículo E0616: un sobre lacrado solo se abre en su departamento."
+libro = "7.3"
+
+[[error.mensajes]]
+patron = 'field `(?P<c>[^`]+)` of struct `(?P<t>[^`]+)` is private'
+texto = "El campo `{c}` de `{t}` es privado, y desde aquí no se puede tocar."
+
+[[error.etiquetas]]
+patron = 'private field'
+texto = "Este sobre está lacrado."
+
+[[error.ayudas]]
+patron = 'a method `(?P<m>[^`]+)` also exists, call it with parentheses'
+texto = "Sugerencia: hay un método que se llama igual. Llámelo con paréntesis: `{m}()`."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Usa un método público de su módulo, que lea el campo o lo cambie con cuidado."
+coste = "Si no lo hay, tienes que escribirlo."
+
+[[error.arreglos]]
+texto = "Si de verdad lo tienen que tocar los de fuera, ponle `pub` al campo."
+coste = "Desde entonces lo puede cambiar cualquiera."
+
+# ---------------------------------------------------------------------------------------------
 # E0618: unos paréntesis detrás de algo que no los lleva
 # ---------------------------------------------------------------------------------------------
 
@@ -2521,6 +2791,36 @@ coste = "Ninguno."
 [[error.arreglos]]
 texto = "Si tiene que llevar uno, dilo en el `enum`: `As(u32)`."
 coste = "Habrá que darle ese dato siempre que se use."
+
+# ---------------------------------------------------------------------------------------------
+# E0624: un método que solo se llama en su módulo
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0624"
+titulo = "Quieres llamar a un método que es privado"
+articulo = "Artículo E0624: una ventanilla sin letrero no atiende a los de fuera."
+libro = "7.3"
+
+[[error.mensajes]]
+patron = '(?:method|associated function) `(?P<m>[^`]+)` is private'
+texto = "`{m}` es privado, y desde aquí no se puede llamar."
+
+[[error.etiquetas]]
+patron = 'private (?:method|associated function) defined here'
+texto = "Se define aquí, y no lleva `pub`."
+
+[[error.etiquetas]]
+patron = 'private (?:method|associated function)'
+texto = "Esta ventanilla está cerrada."
+
+[[error.arreglos]]
+texto = "Si su tipo ya tiene un método público que hace lo que buscas, usa ese."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si de verdad lo tienen que llamar los de fuera, ponle `pub`: `pub fn pagar(…)`. El `pub` del `struct` no vale para sus métodos."
+coste = "Desde entonces lo puede llamar todo el programa."
 
 # ---------------------------------------------------------------------------------------------
 # E0689: un método pedido a un número suelto

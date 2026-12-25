@@ -1,0 +1,36 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R10.28. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.28-la-calle-cortada.toml
+---
+{
+  "reto": "R10.28",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `cortar` in this scope",
+          "linea": 11,
+          "columna": 9,
+          "texto": "error[E0425]: cannot find function `cortar` in this scope\n  --> src/main.rs:11:9\n   |\n11 |         cortar();\n   |         ^^^^^^ not found in this scope\n   |\nhelp: consider importing this function through its public re-export\n   |\n10 +     use crate::cortar;\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 11
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider importing this function through its public re-export"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.3"
+tipo = "predecir_salida"
+titulo = "La rebaja del Tuerto"
+nivel = "N3"
+conceptos = ["C10.5", "C10.6"]
+estado = "borrador"
+enunciado = "El mercado tiene un precio base, y el Tuerto hace su rebaja a partir de él. ¿Qué imprime este programa?"
+codigo = '''
+mod mercado {
+    const PRECIO_BASE: u32 = 80;
+
+    pub mod tuerto {
+        pub fn rebaja() -> u32 {
+            super::PRECIO_BASE / 2
+        }
+    }
+}
+
+use mercado::tuerto;
+
+fn main() {
+    println!("{}", tuerto::rebaja());
+}
+'''
+guion = "G10-subir-al-departamento-padre"
+libro = "7.3"
+explicacion = """
+[[super|`super::`]] sube al departamento padre, `mercado`. `PRECIO_BASE` no lleva `pub`, pero el que trabaja dentro entra en los despachos de sus
+antepasados, y `tuerto` está dentro: 80 entre 2 son 40. Desde `main` no se podría: `mercado::PRECIO_BASE` da el artículo E0603. El `use`
+solo acorta el camino, `mercado::tuerto::rebaja()`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿`tuerto` está dentro o fuera de `mercado`? ¿Cambia eso las puertas que puede abrir?" },
+    { herramienta = "rayos_x", texto = "Este camino no empieza en `tuerto`. ¿A qué departamento sube?", lineas = [2, 4, 6], paso_guion = 7 },
+    { herramienta = "chuleta", texto = "Si en `mod multas` hay una `const TASA: u32 = 9;` y un `mod caja`, dentro de `caja` se llega a ella con `super::TASA`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+40
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = ''
+panico = true
+malentendido = "el-hijo-no-ve-al-padre"
+feedback = "`PRECIO_BASE` es privado, sí, y desde `main` no se podría usar. Pero `tuerto` trabaja dentro de `mercado`, y ahí tiene paso."

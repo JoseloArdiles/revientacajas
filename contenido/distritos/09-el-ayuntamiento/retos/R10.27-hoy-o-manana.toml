@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.27"
+tipo = "opcion_multiple"
+titulo = "Hoy o mañana"
+nivel = "N2"
+conceptos = ["C10.8", "C10.1"]
+estado = "borrador"
+enunciado = "Que un plano se selle hoy depende del azar, y para eso está `rand`. Su línea ya sale en el `Cargo.toml`, pero el programa no compila. ¿Qué hay que cambiar?"
+codigo = '''
+fn main() {
+    let hoy: bool = rand::random();
+    if hoy {
+        println!("Sellado");
+    } else {
+        println!("Falta una póliza");
+    }
+}
+'''
+libro = "2"
+explicacion = """
+En `Cargo.toml`, cada línea cuenta para el apartado que tiene encima. `[package]` describe el [[paquete]]: cómo se llama y qué versión es. Los
+*crates* de fuera se apuntan debajo de `[dependencies]`, y ahí `rand` sí es una [[dependencia]]. `cargo add rand` lo pone directamente en su sitio.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un `Cargo.toml` tiene varios apartados, con su nombre entre corchetes. ¿Para qué sirve cada uno?" },
+    { herramienta = "rayos_x", texto = "`src/main.rs` está bien. Mira el `Cargo.toml` de arriba abajo, y qué título tiene encima cada línea." },
+    { herramienta = "chuleta", texto = "En una lista de la compra con dos títulos, `Fruta` y `Pescado`, unas manzanas apuntadas debajo de `Pescado` no se encuentran." },
+]
+
+[[archivo]]
+ruta = "Cargo.toml"
+contenido = '''
+[package]
+name = "planos"
+version = "0.1.0"
+edition = "2024"
+rand = "0.9"
+
+[dependencies]
+'''
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0433", linea = 2 }]
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "Poner `use rand;` en `src/main.rs`, encima de `fn main`"
+malentendido = "con-use-basta-para-otro-crate"
+feedback = "La ruta `rand::random` ya está entera. Lo que falla es que `rand` no consta, y eso no lo arregla una tarjeta de visita."
+
+[[opcion_multiple.opciones]]
+texto = "Bajar la línea de `rand` hasta debajo de `[dependencies]`"
+correcta = true
+al_acertar = "Debajo de `[package]`, esa línea no le dice a Cargo que necesitas `rand`."
+
+[[opcion_multiple.opciones]]
+texto = "Cambiar `name = \"planos\"` por `name = \"rand\"`"
+malentendido = "el-paquete-se-llama-como-lo-que-usa"
+feedback = "`name` es el nombre de tu paquete, y lo eliges tú. Lo que se usa de fuera se apunta en otro apartado."
+
+[[opcion_multiple.opciones]]
+texto = "Nada en `Cargo.toml`: falta `mod rand;` en `src/main.rs`"
+malentendido = "mod-da-de-alta-otro-crate"
+feedback = "`mod` es para tus departamentos, y buscaría un `src/rand.rs`. `rand` es otro edificio."
+
+[porque]
+razones = [
+    { texto = "Da igual el sitio, pero cada *crate* necesita su `mod`", malentendido = "mod-da-de-alta-otro-crate" },
+    { texto = "Lo de `[package]` describe tu paquete, no lo que usa", correcta = true },
+    { texto = "Un *crate* solo se encuentra si antes hay un `use`", malentendido = "con-use-basta-para-otro-crate" },
+]

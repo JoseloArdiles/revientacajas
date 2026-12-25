@@ -108,6 +108,36 @@ es = "https://book.rustlang-es.org/ch06-03-if-let.html"
 en = "https://doc.rust-lang.org/book/ch06-03-if-let.html"
 
 [[seccion]]
+id = "7.1"
+titulo = "Paquetes y crates"
+es = "https://book.rustlang-es.org/ch07-01-packages-and-crates.html"
+en = "https://doc.rust-lang.org/book/ch07-01-packages-and-crates.html"
+
+[[seccion]]
+id = "7.2"
+titulo = "Módulos para controlar el ámbito y la privacidad"
+es = "https://book.rustlang-es.org/ch07-02-defining-modules-to-control-scope-and-privacy.html"
+en = "https://doc.rust-lang.org/book/ch07-02-defining-modules-to-control-scope-and-privacy.html"
+
+[[seccion]]
+id = "7.3"
+titulo = "Rutas para nombrar un elemento del árbol de módulos"
+es = "https://book.rustlang-es.org/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html"
+en = "https://doc.rust-lang.org/book/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html"
+
+[[seccion]]
+id = "7.4"
+titulo = "Traer rutas al ámbito con use"
+es = "https://book.rustlang-es.org/ch07-04-bringing-paths-into-scope-with-the-use-keyword.html"
+en = "https://doc.rust-lang.org/book/ch07-04-bringing-paths-into-scope-with-the-use-keyword.html"
+
+[[seccion]]
+id = "7.5"
+titulo = "Separar los módulos en archivos distintos"
+es = "https://book.rustlang-es.org/ch07-05-separating-modules-into-different-files.html"
+en = "https://doc.rust-lang.org/book/ch07-05-separating-modules-into-different-files.html"
+
+[[seccion]]
 id = "8.2"
 titulo = "Guardar texto en UTF-8 con String"
 es = "https://book.rustlang-es.org/ch08-02-strings.html"

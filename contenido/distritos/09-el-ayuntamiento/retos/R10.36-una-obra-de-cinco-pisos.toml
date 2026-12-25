@@ -1,0 +1,79 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.36"
+tipo = "compila"
+titulo = "Una obra de cinco pisos"
+nivel = "N3"
+conceptos = ["C10.4", "C09.2"]
+estado = "borrador"
+enunciado = "Visados revisa las obras y, si tienen más de tres pisos, las devuelve. ¿Compila este programa?"
+codigo = '''
+mod visados {
+    pub enum Obra {
+        Devuelta,
+        Visada { sello: u32 },
+    }
+
+    pub fn revisar(pisos: u32) -> Obra {
+        if pisos > 3 {
+            return Obra::Devuelta;
+        }
+        Obra::Visada { sello: 40 + pisos }
+    }
+}
+
+use visados::Obra;
+
+fn main() {
+    match visados::revisar(5) {
+        Obra::Devuelta => println!("A corregir"),
+        Obra::Visada { sello } => println!("Sello {sello}"),
+    }
+}
+'''
+libro = "7.3"
+explicacion = """
+En un `pub struct`, cada campo decide. En un `pub enum` se ve todo: las [[variante|variantes]] y lo que lleva dentro cada una. Por eso `main` puede
+ponerles una rampa a las dos y sacar `sello`, sin más `pub`. Con 5 pisos se entra en el `if`, y `return` entrega `Devuelta` y deja la función.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`sello` está dentro de una variante, no de un `struct`. ¿Se decide igual quién lo ve?" },
+    { herramienta = "rayos_x", texto = "Mira dónde hay un `pub` y qué abre. Después, sigue el 5 hasta su rampa.", lineas = [2, 7, 8, 18] },
+    { herramienta = "chuleta", texto = "Con `mod bar { pub enum Mesa { Libre, Ocupada { sillas: u32 } } }`, desde fuera vale `bar::Mesa::Ocupada { sillas: 4 }`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+A corregir
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`Devuelta` y `Visada` no llevan `pub`"
+malentendido = "cada-variante-lleva-su-pub"
+feedback = "No les hace falta: con `pub enum` se ven todas. Decidir uno a uno es cosa de los campos de un `struct`."
+
+[[compila.motivos]]
+texto = "`sello` es un campo sin `pub`, y `main` lo lee"
+malentendido = "la-variante-tiene-campos-privados"
+feedback = "En un `struct` sería así. Pero lo que va dentro de una variante se ve igual que ella, y ahí ni siquiera se puede escribir `pub`."
+
+[[compila.motivos]]
+texto = "Falta `use visados::revisar;` para poder llamarla"
+malentendido = "sin-use-no-se-llega"
+feedback = "La ruta entera siempre vale, y `visados::revisar` está dicha entera. El `use` de `Obra` solo sirve para no repetirla."
+
+[[compila.salidas]]
+salida = '''
+A corregir
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+Sello 45
+'''
+malentendido = "return-no-corta"
+feedback = "Con `return` se deja la función en ese momento. Una obra de 5 pisos no llega a la línea que pone el sello."

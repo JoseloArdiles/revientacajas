@@ -1,0 +1,66 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.37"
+tipo = "hueco"
+titulo = "Treinta y un paraguas"
+nivel = "N1"
+conceptos = ["C10.3"]
+estado = "borrador"
+enunciado = "En Objetos Perdidos hay tres despachos, y desde `main` solo se puede entrar en uno. ¿En cuál?"
+codigo = '''
+mod perdidos {
+    fn paraguas() -> u32 {
+        31
+    }
+
+    fn sombreros() -> u32 {
+        8
+    }
+
+    pub fn preguntar() -> u32 {
+        paraguas() + sombreros()
+    }
+}
+
+fn main() {
+    println!("{}", perdidos::@@despacho@@());
+}
+'''
+libro = "7.3"
+explicacion = """
+Dentro de un [[modulo|módulo]] todo está cerrado por defecto, aunque se vea en la misma pantalla. Solo `preguntar` lleva el letrero de «Atención al
+público», [[pub|`pub`]]. Desde dentro, `preguntar` sí entra en los otros dos, que son de su departamento, pero no los abre a la calle: artículo E0603.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`main` está fuera del departamento. ¿Qué tiene que llevar una función para atender a los de fuera?" },
+    { herramienta = "rayos_x", texto = "Compara cómo empiezan las tres funciones.", lineas = [2, 6, 10] },
+    { herramienta = "chuleta", texto = "En `mod bar { fn receta() {} pub fn carta() {} }`, desde fuera se puede llamar a `bar::carta()`, y a `receta`, no." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+39
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["paraguas", "preguntar", "sombreros"]
+
+[[hueco.huecos]]
+id = "despacho"
+ancho = 9
+aceptadas = [{ texto = "preguntar" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "paraguas"
+malentendido = "en-el-mismo-archivo-esta-abierto"
+feedback = "Está a la vista en el mismo programa, pero en otro departamento y sin letrero. Para `main`, esa puerta está cerrada."
+resultado = "no_compila"
+errores = [{ codigo = "E0603", linea = 16 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "sombreros"
+malentendido = "lo-publico-abre-lo-que-usa"
+feedback = "`preguntar` la usa por dentro, y eso no la abre. Cada función necesita su propio `pub`."
+resultado = "no_compila"
+errores = [{ codigo = "E0603", linea = 16 }]

@@ -1887,6 +1887,12 @@ descripcion = "Cree que un método que pide `&self` o `&mut self` tiene la ficha
 cuaderno = "`&self` y `&mut self` son pases: la ficha sigue siendo de otro. Solo con `self`, el método se queda con ella."
 
 [[malentendido]]
+id = "en-el-if-solo-se-pregunta"
+concepto = "C08.6"
+descripcion = "Cree que un método llamado en la condición de un `if` solo contesta, y no cambia nada."
+cuaderno = "La condición de un `if` se ejecuta entera. Si el método cambia la ficha, al entrar ya está cambiada."
+
+[[malentendido]]
 id = "lo-demas-pisa-lo-escrito"
 concepto = "C08.3"
 descripcion = "Cree que `..otra` cambia también los campos que se han escrito a mano."
@@ -2179,3 +2185,298 @@ id = "una-variante-un-brazo"
 concepto = "C09.4"
 descripcion = "Cree que una variante solo puede salir en un brazo."
 cuaderno = "Una variante puede tener varios brazos. Se prueban en orden, como los demás."
+
+[[malentendido]]
+id = "los-crates-son-de-fuera"
+concepto = "C10.1"
+descripcion = "Cree que un *crate* es siempre algo que ha hecho otra persona, y que su programa no lo es."
+cuaderno = "Tu programa también es un *crate*. Los de fuera son otros, y se apuntan en `Cargo.toml`."
+
+[[malentendido]]
+id = "cada-archivo-es-un-crate"
+concepto = "C10.1"
+descripcion = "Cree que cada `.rs`, o cada papel de la carpeta, es un *crate*."
+cuaderno = "Un *crate* es todo lo que se compila de una vez, tenga los `.rs` que tenga."
+
+[[malentendido]]
+id = "biblioteca-con-main"
+concepto = "C10.1"
+descripcion = "Cree que una biblioteca y un binario se distinguen por el nombre, y no por su `main`."
+cuaderno = "Un binario tiene `main` y se ejecuta. Una biblioteca no la tiene: la usan otros programas."
+
+[[malentendido]]
+id = "la-biblioteca-no-se-ejecuta"
+concepto = "C10.1"
+descripcion = "Cree que lo que hay en una biblioteca no se ejecuta nunca."
+cuaderno = "Una biblioteca no arranca sola. Sus funciones se ejecutan cuando un programa las llama."
+
+[[malentendido]]
+id = "un-paquete-es-un-crate"
+concepto = "C10.1"
+descripcion = "Cree que `src/main.rs` y `src/lib.rs` son el mismo *crate* porque están en el mismo paquete."
+cuaderno = "El binario y la biblioteca de un paquete son dos *crates*. Del uno al otro se va por su nombre."
+
+[[malentendido]]
+id = "la-biblioteca-se-llama-lib"
+concepto = "C10.1"
+descripcion = "Cree que a una biblioteca se la llama por el nombre de su `.rs`."
+cuaderno = "Una biblioteca se llama como su paquete, y no `lib`. Lo dice `name`, en `Cargo.toml`."
+
+[[malentendido]]
+id = "un-mod-se-ejecuta"
+concepto = "C10.2"
+descripcion = "Cree que lo de un `mod` se ejecuta al leerlo, de arriba abajo."
+cuaderno = "Un `mod` solo dice dónde está cada cosa. Sus funciones se ejecutan cuando alguien las llama."
+
+[[malentendido]]
+id = "un-nombre-para-todo-el-edificio"
+concepto = "C10.2"
+descripcion = "Cree que dos módulos no pueden tener funciones con el mismo nombre, o que la última tapa a la otra."
+cuaderno = "Cada módulo tiene sus nombres. `padron::turno` y `multas::turno` son dos funciones distintas."
+
+[[malentendido]]
+id = "un-mod-no-lleva-otro"
+concepto = "C10.2"
+descripcion = "Cree que un módulo no puede ir dentro de otro."
+cuaderno = "Un módulo puede llevar otros dentro, y esos, otros. Así sale el árbol."
+
+[[malentendido]]
+id = "privado-es-secreto"
+concepto = "C10.3"
+descripcion = "Cree que lo privado es para esconder secretos a otras personas."
+cuaderno = "Privado no esconde nada: evita que otra parte del programa use mal algo sin querer."
+
+[[malentendido]]
+id = "en-el-mismo-archivo-esta-abierto"
+concepto = "C10.3"
+descripcion = "Cree que lo que está en el mismo `.rs` se puede usar aunque no lleve `pub`."
+# lint: permitir codex-archivo (el del disco)
+cuaderno = "Lo que cuenta es el módulo, no el archivo: desde fuera de él, sin `pub` no se entra."
+
+[[malentendido]]
+id = "lo-publico-abre-lo-que-usa"
+concepto = "C10.3"
+descripcion = "Cree que una función privada se abre si la usa otra que lleva `pub`."
+cuaderno = "Cada función lleva su letrero o no lo lleva. Que otra la use por dentro no la abre."
+
+[[malentendido]]
+id = "el-modulo-de-al-lado-lleva-pub"
+concepto = "C10.3"
+descripcion = "Cree que un `mod` escrito en la entrada del programa necesita `pub` para que `main` lo vea."
+cuaderno = "Un módulo se ve desde donde está escrito. Lo que necesita `pub` es lo que lleva dentro."
+
+[[malentendido]]
+id = "pub-lo-arregla-todo"
+concepto = "C10.3"
+descripcion = "Cree que cualquier error de un módulo se arregla poniendo `pub` en algún sitio."
+cuaderno = "`pub` abre algo que ya está en el programa. No da de alta un módulo ni corrige una ruta."
+
+[[malentendido]]
+id = "pub-detras-de-una-puerta-cerrada"
+concepto = "C10.3"
+descripcion = "Cree que una función con `pub` se ve desde fuera aunque su módulo esté cerrado."
+cuaderno = "El camino se para en la primera puerta cerrada. Un `pub` más adentro no la abre."
+
+[[malentendido]]
+id = "abrir-por-si-acaso"
+concepto = "C10.3"
+descripcion = "Cree que conviene poner `pub` a todo, por si hace falta algún día."
+cuaderno = "Se abre solo lo que se usa desde fuera. Lo que se queda cerrado se puede cambiar sin romper nada."
+
+[[malentendido]]
+id = "pub-struct-abre-los-campos"
+concepto = "C10.4"
+descripcion = "Cree que `pub struct` hace públicos todos los campos."
+cuaderno = "`pub struct` deja ver la ficha. Cada campo necesita su propio `pub`."
+
+[[malentendido]]
+id = "pub-struct-abre-los-metodos"
+concepto = "C10.4"
+descripcion = "Cree que los métodos de un `pub struct` ya son públicos."
+cuaderno = "`pub struct` no abre sus métodos. En el `impl`, cada uno lleva su `pub` o no lo lleva."
+
+[[malentendido]]
+id = "el-metodo-se-cierra-con-el-campo"
+concepto = "C10.4"
+descripcion = "Cree que un método que se llama como un campo privado es también privado."
+cuaderno = "El campo `dinero` y el método `dinero()` son dos cosas, y cada una lleva su `pub` o no lo lleva."
+
+[[malentendido]]
+id = "lo-privado-se-queda-igual"
+concepto = "C10.4"
+descripcion = "Cree que cambiar un campo privado desde fuera no da error, pero tampoco cambia nada."
+cuaderno = "Tocar un campo privado desde fuera no se pasa por alto: el programa no compila."
+
+[[malentendido]]
+id = "cada-variante-lleva-su-pub"
+concepto = "C10.4"
+descripcion = "Cree que cada variante de un `pub enum` necesita su propio `pub`."
+cuaderno = "En un `pub enum` se ven todas las variantes. Lo de decidir uno a uno es de los campos de un `struct`."
+
+[[malentendido]]
+id = "la-variante-tiene-campos-privados"
+concepto = "C10.4"
+descripcion = "Cree que los campos de una variante de un `pub enum` son privados si no llevan `pub`."
+cuaderno = "En un `pub enum` se ve todo: sus variantes y lo que lleva dentro cada una."
+
+[[malentendido]]
+id = "solo-el-impl-abre-el-sobre"
+concepto = "C10.4"
+descripcion = "Cree que un campo privado solo lo pueden usar los métodos de su tipo."
+cuaderno = "Un campo privado se puede usar en todo su módulo y en los que lleva dentro, y no solo en su `impl`."
+
+[[malentendido]]
+id = "el-hijo-no-ve-al-padre"
+concepto = "C10.5"
+descripcion = "Cree que un módulo de dentro no puede usar lo privado del que lo contiene."
+cuaderno = "Desde dentro se ve lo privado de todos los módulos de fuera. Al revés, no."
+
+[[malentendido]]
+id = "super-es-este-modulo"
+concepto = "C10.5"
+descripcion = "Cree que `super::` busca en el mismo módulo en el que se escribe."
+cuaderno = "`super::` sube un piso: empieza en el módulo que contiene a este."
+
+[[malentendido]]
+id = "crate-es-el-padre"
+concepto = "C10.5"
+descripcion = "Cree que `crate::` sube un piso, como `super::`."
+cuaderno = "`crate::` empieza en la entrada del edificio, desde cualquier módulo. El que sube un piso es `super::`."
+
+[[malentendido]]
+id = "el-nombre-se-busca-fuera"
+concepto = "C10.5"
+descripcion = "Cree que un nombre que falta en un módulo se sigue buscando en los de fuera."
+cuaderno = "Un nombre se busca en su módulo, y no se sale a buscarlo. Para subir hay que decirlo, con `super::`."
+
+[[malentendido]]
+id = "toda-ruta-empieza-en-la-entrada"
+concepto = "C10.5"
+descripcion = "Cree que cualquier ruta empieza en la entrada del edificio."
+cuaderno = "Sin `crate::` delante, una ruta empieza en el módulo en el que se escribe."
+
+[[malentendido]]
+id = "el-hermano-privado-no-se-ve"
+concepto = "C10.5"
+descripcion = "Cree que un módulo sin `pub` no se ve desde otro que está a su lado, dentro del mismo padre."
+cuaderno = "Dos módulos del mismo padre se ven, lleven `pub` o no. Lo que hay dentro de cada uno sí lo necesita."
+
+[[malentendido]]
+id = "use-copia-el-codigo"
+concepto = "C10.6"
+descripcion = "Cree que `use` copia el código o trae el `.rs` entero."
+cuaderno = "`use` no trae nada: solo deja usar un nombre sin decir su ruta entera."
+
+[[malentendido]]
+id = "use-gasta-la-ruta"
+concepto = "C10.6"
+descripcion = "Cree que la ruta entera deja de valer después de un `use`."
+cuaderno = "Con `use` valen los dos: el nombre corto y la ruta entera. Llevan al mismo sitio."
+
+[[malentendido]]
+id = "use-ejecuta-lo-que-nombra"
+concepto = "C10.6"
+descripcion = "Cree que escribir `use` ya llama a la función que nombra."
+cuaderno = "`use` no llama a nadie. La función se ejecuta con sus paréntesis, cuando toca."
+
+[[malentendido]]
+id = "use-va-detras-del-mod"
+concepto = "C10.6"
+descripcion = "Cree que un `use` solo vale si el módulo está escrito antes."
+cuaderno = "El `use` y el `mod` pueden ir en cualquier orden: el Escribano lee primero todo el programa."
+
+[[malentendido]]
+id = "sin-use-no-se-llega"
+concepto = "C10.6"
+descripcion = "Cree que no se puede usar nada de un módulo si antes no hay un `use`."
+cuaderno = "La ruta entera siempre vale. Un `use` solo sirve para no repetirla."
+
+[[malentendido]]
+id = "as-deja-el-nombre-de-antes"
+concepto = "C10.6"
+descripcion = "Cree que después de un `as` se sigue usando el nombre de antes."
+cuaderno = "Con `as`, en la tarjeta pone el nombre nuevo, y es el que se escribe. El de antes solo vale en la ruta entera."
+
+[[malentendido]]
+id = "el-use-de-uno-vale-para-todos"
+concepto = "C10.6"
+descripcion = "Cree que con el `use` de una función se llega también a las demás de su módulo."
+cuaderno = "En la tarjeta pone lo último del camino, y solo sirve para eso."
+
+[[malentendido]]
+id = "as-cambia-la-puerta"
+concepto = "C10.6"
+descripcion = "Cree que el nombre que se pone con `as` dice a qué módulo lleva la tarjeta."
+cuaderno = "`as` cambia el nombre, y nada más. Adónde lleva lo dice la ruta que tiene delante."
+
+[[malentendido]]
+id = "un-use-con-comas-sueltas"
+concepto = "C10.6"
+descripcion = "Cree que en un `use` se ponen varios nombres con comas, sin llaves."
+cuaderno = "Varios nombres de un mismo módulo van entre llaves: `use padron::{mesa, turno};`."
+
+[[malentendido]]
+id = "el-use-se-salta-el-camino"
+concepto = "C10.6"
+descripcion = "Cree que en un `use` basta con el nombre de lo que se busca, sin los módulos de antes."
+cuaderno = "Un `use` dice el camino entero, puerta a puerta. Solo después basta con el último nombre."
+
+[[malentendido]]
+id = "un-modulo-se-importa"
+concepto = "C10.7"
+descripcion = "Cree que un módulo se trae con `import`, como en otros lenguajes."
+cuaderno = "En Rust no hay `import`. Un módulo se da de alta con `mod`, y `use` acorta su ruta."
+
+[[malentendido]]
+id = "cada-rs-es-un-modulo"
+concepto = "C10.7"
+descripcion = "Cree que un `.rs` es un módulo solo por estar en la carpeta `src`."
+cuaderno = "Un `.rs` no cuenta hasta que alguien lo da de alta con `mod` y su nombre."
+
+[[malentendido]]
+id = "el-rs-repite-su-mod"
+concepto = "C10.7"
+descripcion = "Cree que lo que hay en `tienda.rs` tiene que ir dentro de un `mod tienda { }`."
+cuaderno = "Todo lo que hay en `tienda.rs` ya es del módulo `tienda`. Ahí dentro no se repite el `mod`."
+
+[[malentendido]]
+id = "el-alta-abre-las-puertas"
+concepto = "C10.7"
+descripcion = "Cree que `mod tienda;` hace público todo lo que hay en `tienda.rs`."
+cuaderno = "Dar de alta un módulo no abre sus puertas: cada función necesita su `pub`."
+
+[[malentendido]]
+id = "unas-llaves-vacias-buscan-el-rs"
+concepto = "C10.7"
+descripcion = "Cree que `mod tienda {}` también busca `tienda.rs`."
+cuaderno = "Con llaves, el módulo es lo que hay entre ellas. Para que busque su `.rs`, acaba en `;`: `mod tienda;`."
+
+[[malentendido]]
+id = "se-da-de-alta-el-de-dentro"
+concepto = "C10.7"
+descripcion = "Cree que `mod` da de alta el módulo que se quiere usar, y no el `.rs` en el que está."
+cuaderno = "`mod planos;` da de alta `src/planos.rs`, con todos los módulos que lleve dentro."
+
+[[malentendido]]
+id = "el-crate-viene-con-rust"
+concepto = "C10.8"
+descripcion = "Cree que cualquier *crate* conocido, como `rand`, ya viene con Rust."
+cuaderno = "`rand` no viene con Rust. Hay que apuntarlo en `[dependencies]`."
+
+[[malentendido]]
+id = "mod-da-de-alta-otro-crate"
+concepto = "C10.8"
+descripcion = "Cree que otro *crate* se añade con `mod`, como si fuera un módulo propio."
+cuaderno = "`mod` es para tus módulos. Otro *crate* se apunta en `Cargo.toml`."
+
+[[malentendido]]
+id = "con-use-basta-para-otro-crate"
+concepto = "C10.8"
+descripcion = "Cree que con escribir `use rand` ya se puede usar ese *crate*."
+cuaderno = "`use` solo acorta la ruta. El *crate* tiene que estar apuntado en `Cargo.toml`."
+
+[[malentendido]]
+id = "el-paquete-se-llama-como-lo-que-usa"
+concepto = "C10.8"
+descripcion = "Cree que `name`, en `Cargo.toml`, dice qué *crate* se usa."
+cuaderno = "`name` es el nombre de tu paquete. Lo que usa de fuera va en `[dependencies]`."

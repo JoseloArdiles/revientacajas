@@ -1,0 +1,66 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.8"
+tipo = "predecir_salida"
+titulo = "Dos ventanillas, dos turnos"
+nivel = "N1"
+conceptos = ["C10.2"]
+estado = "borrador"
+enunciado = "En el Padrón van por un número, y en Multas, por otro. ¿Qué imprime este programa?"
+codigo = '''
+mod padron {
+    pub fn turno() -> u32 {
+        12
+    }
+}
+
+mod multas {
+    pub fn turno() -> u32 {
+        80
+    }
+}
+
+fn main() {
+    println!("{} {}", multas::turno(), padron::turno());
+}
+'''
+libro = "7.2"
+explicacion = """
+Cada [[modulo|módulo]] es un departamento con sus propios despachos. Los dos tienen uno que se llama `turno`, y no se confunden: `multas::turno` y
+`padron::turno` son funciones distintas. El orden de los `mod` da igual, porque no se ejecutan: solo dicen dónde está cada cosa.
+Aquí manda la línea de `main`, que pregunta primero en Multas.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Hay dos funciones que se llaman igual. ¿Qué lleva delante cada una cuando se la llama?" },
+    { herramienta = "rayos_x", texto = "Aquí se pregunta en los dos departamentos. ¿En cuál primero?", lineas = [14] },
+    { herramienta = "chuleta", texto = "Con `mod norte` y `mod sur`, y una función `hora` en cada uno, `sur::hora()` llama siempre a la de `sur`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+80 12
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+12 80
+'''
+malentendido = "un-mod-se-ejecuta"
+feedback = "Ese es el orden en que están escritos los `mod`, pero un `mod` no se ejecuta. El orden lo pone `main`."
+
+[[predecir_salida.candidatas]]
+salida = '''
+80 80
+'''
+malentendido = "un-nombre-para-todo-el-edificio"
+feedback = "El segundo `turno` no tapa al primero: cada uno está en su departamento, y siguen siendo dos."
+
+[porque]
+razones = [
+    { texto = "Los `mod` se ejecutan de arriba abajo, según se leen", malentendido = "un-mod-se-ejecuta" },
+    { texto = "El último `turno` escrito es el que vale en todo el programa", malentendido = "un-nombre-para-todo-el-edificio" },
+    { texto = "Cada `turno` es de su módulo, y `main` dice a cuál llama", correcta = true },
+]

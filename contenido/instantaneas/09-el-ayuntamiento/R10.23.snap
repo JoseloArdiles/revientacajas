@@ -1,0 +1,105 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R10.23. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.23-doce-avisos-en-el-tablon.toml
+---
+{
+  "reto": "R10.23",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Avisos: 12\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "aceptada alta=pub mod tablon;",
+      "compila": true,
+      "salida": "Avisos: 12\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta alta=use tablon;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `tablon`",
+          "linea": 1,
+          "columna": 5,
+          "texto": "error[E0432]: unresolved import `tablon`\n --> src/main.rs:1:5\n  |\n1 | use tablon;\n  |     ^^^^^^ no external crate `tablon`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no external crate `tablon`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta alta=import tablon;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found `import`",
+          "linea": 1,
+          "columna": 1,
+          "texto": "error: expected item, found `import`\n --> src/main.rs:1:1\n  |\n1 | import tablon;\n  | ^^^^^^\n  |\nhelp: items are imported using the `use` keyword\n  |\n1 - import tablon;\n1 + use tablon;\n  |",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "items are imported using the `use` keyword"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `tablon`",
+          "linea": 1,
+          "columna": 8,
+          "texto": "error[E0432]: unresolved import `tablon`\n --> src/main.rs:1:8\n  |\n1 | import tablon;\n  |        ^^^^^^ no external crate `tablon`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no external crate `tablon`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta alta=mod tablon {}",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `avisos` in module `tablon`",
+          "linea": 4,
+          "columna": 36,
+          "texto": "error[E0425]: cannot find function `avisos` in module `tablon`\n --> src/main.rs:4:36\n  |\n4 |     println!(\"Avisos: {}\", tablon::avisos());\n  |                                    ^^^^^^ not found in `tablon`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in `tablon`",
+              "linea": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

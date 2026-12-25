@@ -1,0 +1,61 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.16"
+tipo = "arreglar"
+titulo = "Por triplicado"
+nivel = "N1"
+conceptos = ["C10.5"]
+estado = "borrador"
+enunciado = "Una instancia tiene 2 hojas, y Alcaldía pide 3 copias. Tiene que salir `6 hojas`, pero no compila. ¿Cómo se llega a `copias` desde `instancias`?"
+codigo = '''
+mod alcaldia {
+    fn copias() -> u32 {
+        3
+    }
+
+    pub mod instancias {
+        pub fn hojas() -> u32 {
+            2 * @@camino:copias()@@
+        }
+    }
+}
+
+fn main() {
+    println!("{} hojas", alcaldia::instancias::hojas());
+}
+'''
+libro = "7.3"
+explicacion = """
+Un nombre a secas se busca en el departamento en el que estás, y en `instancias` no hay ninguna `copias`: artículo E0425. Hay que decir el
+camino. Con [[crate-ruta|`crate::`]] se empieza en la entrada y se nombran todas las puertas. Con [[super|`super::copias()`]], más corto, se sube
+al padre. Y `copias` no necesita `pub`, porque se la llama desde dentro.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Dónde empieza cada camino: en la entrada del edificio o en `instancias`?" },
+    { herramienta = "rayos_x", texto = "`copias` está en un departamento, y se la llama desde otro que está dentro de él.", lineas = [1, 2, 6, 8] },
+    { herramienta = "chuleta", texto = "Si `fn sello` está en `mod multas`, y `multas`, en la entrada, el camino entero es `crate::multas::sello()`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 8 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+6 hojas
+'''
+
+[[arreglar.propuestas]]
+zonas = { camino = "crate::copias()" }
+malentendido = "crate-es-el-padre"
+feedback = "`crate::` empieza en la entrada del edificio, y allí no hay ninguna `copias`: está dentro de `alcaldia`."
+
+[[arreglar.propuestas]]
+zonas = { camino = "crate::alcaldia::copias()" }
+correcta = true
+feedback = "Desde la entrada, puerta a puerta. `super::copias()` también llega: `alcaldia` es el padre."
+
+[[arreglar.propuestas]]
+zonas = { camino = "alcaldia::copias()" }
+malentendido = "toda-ruta-empieza-en-la-entrada"
+feedback = "Ese camino sale bien desde `main`. Aquí se echa a andar desde `instancias`, que no tiene ninguna `alcaldia` dentro."

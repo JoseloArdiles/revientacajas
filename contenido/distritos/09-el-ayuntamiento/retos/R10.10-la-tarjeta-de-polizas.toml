@@ -1,0 +1,74 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.10"
+tipo = "compila"
+titulo = "La tarjeta de Pólizas"
+nivel = "N1"
+conceptos = ["C10.6"]
+estado = "borrador"
+enunciado = "En Pólizas ponen el sello de goma. ¿Compila este programa?"
+codigo = '''
+use polizas::sellar;
+
+mod polizas {
+    pub fn sellar() {
+        println!("Sellado");
+    }
+}
+
+fn main() {
+    sellar();
+    polizas::sellar();
+}
+'''
+libro = "7.4"
+explicacion = """
+[[use|`use`]] es una tarjeta de visita: no trae ni copia nada, solo deja decir `sellar()` a secas. La función sigue en Pólizas, y la
+[[ruta]] entera también vale. Las dos llamadas llegan al mismo despacho, y por eso sale dos veces `Sellado`. Escribir el `use` no pone
+ningún sello.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Si te dan la tarjeta de un despacho, ¿cambia algo en el despacho?" },
+    { herramienta = "rayos_x", texto = "Cuenta cuántas veces se llama a la función. Una llamada lleva paréntesis.", lineas = [1, 10, 11] },
+    { herramienta = "chuleta", texto = "Con `use multas::pagar;`, tanto `pagar()` como `multas::pagar()` llaman a la función `pagar` de `multas`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Sellado
+Sellado
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Con el `use`, la ruta `polizas::sellar()` ya no vale"
+malentendido = "use-gasta-la-ruta"
+feedback = "La tarjeta no quita el despacho de su sitio. Se puede ir con ella o por el camino de siempre."
+
+[[compila.motivos]]
+texto = "El `use` va antes del `mod`, y `polizas` aún no existe"
+malentendido = "use-va-detras-del-mod"
+feedback = "Con los módulos pasa como con las funciones: el Escribano lee primero todo el programa, y el orden da igual."
+
+[[compila.motivos]]
+texto = "El `use` trae una copia, y ya hay dos `sellar`"
+malentendido = "use-copia-el-codigo"
+feedback = "`use` no copia nada: la función es una, y está en Pólizas. Lo que hay son dos maneras de nombrarla."
+
+[[compila.salidas]]
+salida = '''
+Sellado
+Sellado
+Sellado
+'''
+malentendido = "use-ejecuta-lo-que-nombra"
+feedback = "Las llamadas son dos, las de `main`. El `use` no lleva paréntesis: nombra la función, pero no la llama."
+
+[[compila.salidas]]
+salida = '''
+Sellado
+Sellado
+'''
+correcta = true

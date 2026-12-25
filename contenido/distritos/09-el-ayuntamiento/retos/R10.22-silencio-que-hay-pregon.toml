@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.22"
+tipo = "compila"
+titulo = "Silencio, que hay pregón"
+nivel = "N2"
+conceptos = ["C10.7", "C10.3"]
+estado = "borrador"
+enunciado = "El pregón está en su propio `src/pregon.rs`, y `main` lo manda leer. ¿Compila este programa?"
+codigo = '''
+mod pregon;
+
+fn main() {
+    println!("Silencio");
+    pregon::leer();
+}
+'''
+libro = "7.5"
+explicacion = """
+[[dar-de-alta|`mod pregon;`]] da de alta el departamento, y lo que hay en `src/pregon.rs` pasa a ser lo de dentro. Vale la regla de siempre: está
+cerrado mientras no lleve [[pub|`pub`]], artículo E0603. Da igual que el módulo se escriba entre llaves o en un `.rs` aparte. Lo que falta es
+`pub fn leer()`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Al dar de alta un departamento, ¿se abren también sus puertas?" },
+    { herramienta = "rayos_x", texto = "Haz este camino: primero, `pregon`, que está dado de alta en la línea 1. Después, su función.", lineas = [1, 5] },
+    { herramienta = "chuleta", texto = "Con `mod bar;` en `src/main.rs` y `pub fn menu() {}` en `src/bar.rs`, se puede llamar a `bar::menu()`." },
+]
+
+[[archivo]]
+ruta = "src/pregon.rs"
+contenido = '''
+fn leer() {
+    println!("Mañana, feria");
+}
+'''
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0603", linea = 5 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "A `src/pregon.rs` le falta `mod pregon { }` alrededor"
+malentendido = "el-rs-repite-su-mod"
+feedback = "Todo lo que hay en ese `.rs` ya es de `pregon`. Con otro `mod` dentro, habría un `pregon` dentro de `pregon`."
+
+[[compila.motivos]]
+texto = "Falta `use pregon::leer;` para llegar a la función"
+malentendido = "sin-use-no-se-llega"
+feedback = "`pregon::leer` ya es el camino entero. Un `use` lo acortaría, pero no abre puertas."
+
+[[compila.motivos]]
+texto = "`leer` no lleva `pub`, y se la llama desde otro módulo"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+Silencio
+Mañana, feria
+'''
+malentendido = "el-alta-abre-las-puertas"
+feedback = "Está dado de alta, y por eso se encuentra. Pero encontrar una puerta no es abrirla: `leer` no lleva letrero."
+
+[[compila.salidas]]
+salida = '''
+Silencio
+'''
+panico = true
+malentendido = "primero-se-ejecuta"
+feedback = "No llega ni a pedir silencio. El Escribano sigue los caminos al leer el programa, y no lo deja arrancar."

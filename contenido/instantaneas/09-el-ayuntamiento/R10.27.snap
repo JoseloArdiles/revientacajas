@@ -1,0 +1,36 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R10.27. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.27-hoy-o-manana.toml
+---
+{
+  "reto": "R10.27",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0433",
+          "mensaje": "cannot find module or crate `rand` in this scope",
+          "linea": 2,
+          "columna": 21,
+          "texto": "error[E0433]: cannot find module or crate `rand` in this scope\n --> src/main.rs:2:21\n  |\n2 |     let hoy: bool = rand::random();\n  |                     ^^^^ use of unresolved module or unlinked crate `rand`\n  |\n  = help: you might be missing a crate named `rand`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of unresolved module or unlinked crate `rand`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a crate named `rand`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

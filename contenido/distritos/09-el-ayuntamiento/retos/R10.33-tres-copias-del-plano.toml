@@ -1,0 +1,81 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.33"
+tipo = "hueco"
+titulo = "Tres copias del plano"
+nivel = "N3"
+conceptos = ["C10.7", "C10.6"]
+estado = "borrador"
+enunciado = "El código de Planos está en su propio `.rs`, y `main` necesita lo que hay dentro. ¿Qué se pone en cada hueco?"
+codigo = '''
+mod @@alta@@;
+
+use @@tarjeta@@;
+
+fn main() {
+    println!("Copias: {}", copias::hacer());
+}
+'''
+libro = "7.5"
+explicacion = """
+Son dos cosas distintas. [[dar-de-alta|`mod planos;`]] da de alta `src/planos.rs`, y con él entra todo lo que lleva dentro, también `copias`. La
+tarjeta de visita dice el camino entero, desde la entrada: `use planos::copias;`. A partir de ahí basta con decir `copias::hacer()`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un `mod` acabado en `;` busca un `.rs`. ¿Cuál hay en la carpeta? ¿Y qué camino hace falta después?" },
+    { herramienta = "rayos_x", texto = "Aquí, el camino empieza en `copias`. ¿De qué departamento es?", lineas = [6] },
+    { herramienta = "chuleta", texto = "Con un `pub mod cocina { }` en `src/bar.rs`, `mod bar;` y `use bar::cocina;` dejan decir `cocina::` a secas." },
+]
+
+[[archivo]]
+ruta = "src/planos.rs"
+contenido = '''
+pub mod copias {
+    pub fn hacer() -> u32 {
+        3
+    }
+}
+'''
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Copias: 3
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["copias", "copias::hacer", "planos", "planos::copias"]
+
+[[hueco.huecos]]
+id = "alta"
+ancho = 14
+aceptadas = [{ texto = "planos" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "copias"
+malentendido = "se-da-de-alta-el-de-dentro"
+feedback = "Buscaría un `src/copias.rs`, que no está. `copias` entra con el departamento que lo lleva dentro."
+resultado = "no_compila"
+errores = [
+    { codigo = "E0583", linea = 1 },
+    { codigo = "E0432", linea = 3 },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "planos::copias"
+malentendido = "se-da-de-alta-el-de-dentro"
+feedback = "Un `mod` lleva un nombre, no un camino. El camino es cosa del `use`."
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 1 }]
+
+[[hueco.huecos]]
+id = "tarjeta"
+ancho = 14
+aceptadas = [{ texto = "planos::copias" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "copias"
+malentendido = "el-use-se-salta-el-camino"
+feedback = "En la entrada no consta ningún `copias`: está dentro de otro departamento, y hay que nombrar los dos."
+resultado = "no_compila"
+errores = [{ codigo = "E0432", linea = 3 }]

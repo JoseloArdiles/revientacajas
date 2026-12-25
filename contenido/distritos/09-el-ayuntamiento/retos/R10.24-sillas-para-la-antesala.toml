@@ -1,0 +1,75 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.24"
+tipo = "compila"
+titulo = "Sillas para la antesala"
+nivel = "N3"
+conceptos = ["C10.5", "C10.3"]
+estado = "borrador"
+enunciado = "Para las visitas del alcalde hay sillas en Alcaldía y más en el sótano, y la antesala las cuenta. ¿Compila este programa?"
+codigo = '''
+mod alcaldia {
+    const SILLAS: u32 = 3;
+
+    mod sotano {
+        pub const SILLAS: u32 = 9;
+    }
+
+    pub mod antesala {
+        pub fn contar() -> u32 {
+            super::SILLAS + super::sotano::SILLAS
+        }
+    }
+}
+
+fn main() {
+    println!("{} sillas", alcaldia::antesala::contar());
+}
+'''
+libro = "7.3"
+explicacion = """
+Los dos caminos suben con [[super|`super::`]] a `alcaldia`, el padre. Allí, `antesala` entra en todo, lleve letrero o no: en `SILLAS` y en la
+puerta de `sotano`. Pero no trabaja en el sótano, y para la constante de dentro sí hace falta su [[pub|`pub`]]. Desde `main`, en cambio,
+`alcaldia::sotano` está cerrado.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Al subir de `antesala` a `alcaldia`, ¿qué puertas de ese piso se abren?" },
+    { herramienta = "rayos_x", texto = "Haz los dos caminos por separado. ¿En qué departamento acaba cada uno?", lineas = [2, 5, 10] },
+    { herramienta = "chuleta", texto = "Si `mod cocina` y `mod barra` están dentro de `mod bar`, desde `barra` se llega a una `pub fn menu` de `cocina` con `super::cocina::menu()`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+12 sillas
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`mod sotano` no lleva `pub`, y `antesala` no está dentro"
+malentendido = "el-hermano-privado-no-se-ve"
+feedback = "Los dos están en `alcaldia`. Lo que hay en ese piso lo usan todos los que trabajan en él o más adentro, también `antesala`."
+
+[[compila.motivos]]
+texto = "`super::SILLAS` es privada, y `antesala` no puede usarla"
+malentendido = "el-hijo-no-ve-al-padre"
+feedback = "Es privada para los de fuera. `antesala` está dentro de `alcaldia`, y entra en los despachos de sus antepasados."
+
+[[compila.motivos]]
+texto = "El camino a `sotano` tiene que empezar en `crate::`"
+malentendido = "toda-ruta-empieza-en-la-entrada"
+feedback = "También valdría: `crate::alcaldia::sotano::SILLAS`. Con `super::` se sube un piso y desde allí se baja al sótano."
+
+[[compila.salidas]]
+salida = '''
+12 sillas
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+6 sillas
+'''
+malentendido = "un-nombre-para-todo-el-edificio"
+feedback = "Son dos constantes distintas, aunque se llamen igual. El segundo camino baja al sótano, y allí hay 9."

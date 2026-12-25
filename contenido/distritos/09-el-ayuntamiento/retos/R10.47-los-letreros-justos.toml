@@ -1,0 +1,127 @@
+#:schema ../../../esquema/reto.schema.json
+# Primer paso de J10m: va el primero porque los otros dos ya enseñan los letreros puestos. Se escribe, y no se elige entre fichas, porque
+# `pub dinero` compila e imprime lo mismo: con fichas habría que darlo por bueno, y aquí se trata de no abrir de más.
+id = "R10.47"
+tipo = "hueco"
+titulo = "Los letreros justos"
+nivel = "N2"
+conceptos = ["C10.3", "C10.4"]
+estado = "borrador"
+enunciado = "Cada departamento abre solo lo que se usa desde fuera, y nada más. En el primer hueco va `dinero` o `pub dinero`; en los otros dos, `fn` o `pub fn`. ¿Qué pones en cada uno?"
+codigo = '''
+mod ajustes {
+    pub const DINERO_INICIAL: u32 = 60;
+    pub const PRECIO_ESTETOSCOPIO: u32 = 40;
+}
+
+mod banda {
+    pub struct Ladron {
+        pub apodo: String,
+        @@campo@@: u32,
+    }
+
+    impl Ladron {
+        pub fn nuevo(apodo: &str) -> Self {
+            Self {
+                apodo: String::from(apodo),
+                dinero: crate::ajustes::DINERO_INICIAL,
+            }
+        }
+
+        pub fn dinero(&self) -> u32 {
+            self.dinero
+        }
+
+        @@cobra@@ pagar(&mut self, precio: u32) -> bool {
+            if precio > self.dinero {
+                return false;
+            }
+            self.dinero -= precio;
+            true
+        }
+    }
+}
+
+mod tienda {
+    use crate::ajustes::PRECIO_ESTETOSCOPIO;
+    use crate::banda::Ladron;
+
+    @@vende@@ comprar(cliente: &mut Ladron) -> String {
+        let dice = if cliente.pagar(PRECIO_ESTETOSCOPIO) {
+            format!(
+                "compra un estetoscopio. Le quedan {}.",
+                cliente.dinero()
+            )
+        } else {
+            String::from("no tiene dinero suficiente.")
+        };
+        format!("{} {dice}", cliente.apodo)
+    }
+}
+
+fn main() {
+    let mut gato = banda::Ladron::nuevo("El Gato");
+    println!("{}", tienda::comprar(&mut gato));
+    println!("{}", tienda::comprar(&mut gato));
+}
+'''
+libro = "7.3"
+explicacion = """
+`tienda` llama a `pagar`, y `main`, a `comprar`: las dos se usan desde otro departamento y llevan [[pub|`pub`]]. El `pub` de `pub struct` no
+se lo pone a los métodos: cada uno lleva el suyo. El dinero solo se toca dentro de `banda`, y ahí nadie resta sin mirar antes si llega. Con el
+campo abierto, cualquiera podría saltarse esa cuenta.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "De cada uno, la misma pregunta: ¿lo usa alguien de otro departamento, o solo los de dentro del suyo?" },
+    { herramienta = "rayos_x", texto = "Aquí se usan los tres. Mira en qué `mod` está cada línea, y si es el mismo en el que se define.", lineas = [21, 25, 28, 39, 53] },
+    { herramienta = "chuleta", texto = "En `mod bar { pub fn pedir() { fregar() } fn fregar() {} }`, desde fuera se llama a `pedir`. A `fregar` solo la llaman los de dentro." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+El Gato compra un estetoscopio. Le quedan 20.
+El Gato no tiene dinero suficiente.
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "campo"
+ancho = 10
+aceptadas = [{ texto = "dinero" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "pub dinero"
+malentendido = "abrir-por-si-acaso"
+feedback = "Compila, pero nadie lo necesita: fuera de `banda` se lee con `dinero()` y se gasta con `pagar`. Abierto, `gato.dinero = 1_000_000;` también compilaría."
+resultado = "compila"
+salida = '''
+El Gato compra un estetoscopio. Le quedan 20.
+El Gato no tiene dinero suficiente.
+'''
+
+[[hueco.huecos]]
+id = "cobra"
+ancho = 6
+aceptadas = [{ texto = "pub fn" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "fn"
+malentendido = "pub-struct-abre-los-metodos"
+feedback = "`pagar` se llama en la línea 39, y eso ya es `tienda`: otro departamento. El `pub` de `pub struct` no llega a sus métodos. E0624."
+resultado = "no_compila"
+errores = [{ codigo = "E0624", linea = 39 }]
+
+[[hueco.huecos]]
+id = "vende"
+ancho = 6
+aceptadas = [{ texto = "pub fn" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "fn"
+malentendido = "en-el-mismo-archivo-esta-abierto"
+feedback = "`main` la llama en las líneas 53 y 54, y está fuera de `tienda`. Que esté todo en el mismo `.rs` no cambia nada: sin letrero, no se entra. E0603."
+resultado = "no_compila"
+errores = [{ codigo = "E0603", linea = 53 }, { codigo = "E0603", linea = 54 }]

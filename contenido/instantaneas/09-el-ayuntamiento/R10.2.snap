@@ -1,0 +1,32 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R10.2. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.2-hacerse-millonario-por-la-cara.toml
+---
+{
+  "reto": "R10.2",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0616",
+          "mensaje": "field `dinero` of struct `Ladron` is private",
+          "linea": 23,
+          "columna": 10,
+          "texto": "error[E0616]: field `dinero` of struct `Ladron` is private\n  --> src/main.rs:23:10\n   |\n23 |     gato.dinero = 1_000_000;\n   |          ^^^^^^ private field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "private field",
+              "linea": 23
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

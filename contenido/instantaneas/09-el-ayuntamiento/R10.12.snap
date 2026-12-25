@@ -1,0 +1,121 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R10.12. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.12-tres-monedas-por-un-sello.toml
+---
+{
+  "reto": "R10.12",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Un sello: 3 monedas\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta edificio=crate",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `precio` in the crate root",
+          "linea": 2,
+          "columna": 45,
+          "texto": "error[E0425]: cannot find function `precio` in the crate root\n --> src/main.rs:2:45\n  |\n2 |     println!(\"Un sello: {} monedas\", crate::precio());\n  |                                             ^^^^^^ not found in the crate root",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in the crate root",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta edificio=lib",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0433",
+          "mensaje": "cannot find module or crate `lib` in this scope",
+          "linea": 2,
+          "columna": 38,
+          "texto": "error[E0433]: cannot find module or crate `lib` in this scope\n --> src/main.rs:2:38\n  |\n2 |     println!(\"Un sello: {} monedas\", lib::precio());\n  |                                      ^^^ use of unresolved module or unlinked crate `lib`\n  |\nhelp: to make use of source file src/lib.rs, use `mod lib` in this file to declare the module\n  |\n1 + mod lib;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of unresolved module or unlinked crate `lib`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "to make use of source file src/lib.rs, use `mod lib` in this file to declare the module"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas edificio=crate",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find function `precio` in the crate root",
+          "linea": 2,
+          "columna": 45,
+          "texto": "error[E0425]: cannot find function `precio` in the crate root\n --> src/main.rs:2:45\n  |\n2 |     println!(\"Un sello: {} monedas\", crate::precio());\n  |                                             ^^^^^^ not found in the crate root",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in the crate root",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas edificio=lib",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0433",
+          "mensaje": "cannot find module or crate `lib` in this scope",
+          "linea": 2,
+          "columna": 38,
+          "texto": "error[E0433]: cannot find module or crate `lib` in this scope\n --> src/main.rs:2:38\n  |\n2 |     println!(\"Un sello: {} monedas\", lib::precio());\n  |                                      ^^^ use of unresolved module or unlinked crate `lib`\n  |\nhelp: to make use of source file src/lib.rs, use `mod lib` in this file to declare the module\n  |\n1 + mod lib;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of unresolved module or unlinked crate `lib`",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "to make use of source file src/lib.rs, use `mod lib` in this file to declare the module"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas edificio=sellos",
+      "compila": true,
+      "salida": "Un sello: 3 monedas\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

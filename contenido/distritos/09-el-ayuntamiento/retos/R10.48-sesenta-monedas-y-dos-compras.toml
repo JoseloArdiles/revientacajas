@@ -1,0 +1,111 @@
+#:schema ../../../esquema/reto.schema.json
+# Segundo paso de J10m. Aquí todavía no se ha dicho qué imprime el programa: lo dice R10.49, que por eso va detrás.
+id = "R10.48"
+tipo = "predecir_salida"
+titulo = "Sesenta monedas y dos compras"
+nivel = "N2"
+conceptos = ["C10.4", "C10.5"]
+estado = "borrador"
+enunciado = "Los letreros ya están puestos. El Gato empieza con 60 y entra dos veces a por lo mismo. ¿Qué imprime este programa?"
+codigo = '''
+mod ajustes {
+    pub const DINERO_INICIAL: u32 = 60;
+    pub const PRECIO_ESTETOSCOPIO: u32 = 40;
+}
+
+mod banda {
+    pub struct Ladron {
+        pub apodo: String,
+        dinero: u32,
+    }
+
+    impl Ladron {
+        pub fn nuevo(apodo: &str) -> Self {
+            Self {
+                apodo: String::from(apodo),
+                dinero: crate::ajustes::DINERO_INICIAL,
+            }
+        }
+
+        pub fn dinero(&self) -> u32 {
+            self.dinero
+        }
+
+        pub fn pagar(&mut self, precio: u32) -> bool {
+            if precio > self.dinero {
+                return false;
+            }
+            self.dinero -= precio;
+            true
+        }
+    }
+}
+
+mod tienda {
+    use crate::ajustes::PRECIO_ESTETOSCOPIO;
+    use crate::banda::Ladron;
+
+    pub fn comprar(cliente: &mut Ladron) -> String {
+        let dice = if cliente.pagar(PRECIO_ESTETOSCOPIO) {
+            format!(
+                "compra un estetoscopio. Le quedan {}.",
+                cliente.dinero()
+            )
+        } else {
+            String::from("no tiene dinero suficiente.")
+        };
+        format!("{} {dice}", cliente.apodo)
+    }
+}
+
+fn main() {
+    let mut gato = banda::Ladron::nuevo("El Gato");
+    println!("{}", tienda::comprar(&mut gato));
+    println!("{}", tienda::comprar(&mut gato));
+}
+'''
+libro = "7.3"
+explicacion = """
+`tienda` no toca el dinero: pide que cobren, y `pagar` contesta si ha podido. La primera vez resta 40 y dice `true`; cuando se lee
+`cliente.dinero()`, ya quedan 20. La segunda no llega, y se va antes de restar. Es la [[encapsulacion|encapsulación]]: la cuenta se hace en un
+solo sitio, y a la tienda le basta con la respuesta.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuánto dinero tiene El Gato justo antes de cada compra? ¿Y justo después?" },
+    { herramienta = "rayos_x", texto = "La línea 39 hace la llamada entera antes de elegir rama. Síguela por dentro de `pagar` las dos veces.", lineas = [25, 28, 39, 42] },
+    { herramienta = "chuleta", texto = "Una taza con 5 sorbos y `if taza.beber(4)`: al entrar en el `if` ya queda 1. Con otro `taza.beber(4)`, contesta `false` y sigue quedando 1." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+El Gato compra un estetoscopio. Le quedan 20.
+El Gato no tiene dinero suficiente.
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+El Gato compra un estetoscopio. Le quedan 20.
+El Gato compra un estetoscopio. Le quedan 20.
+'''
+malentendido = "cada-llamada-empieza-de-cero"
+feedback = "La primera línea está bien. Pero es el mismo Gato: la segunda vez entra con 20, y el estetoscopio cuesta 40."
+
+[[predecir_salida.conocidas]]
+salida = '''
+El Gato compra un estetoscopio. Le quedan 60.
+El Gato compra un estetoscopio. Le quedan 60.
+'''
+malentendido = "en-el-if-solo-se-pregunta"
+feedback = "`pagar` no solo contesta: también cobra. Aunque la llamada esté dentro de un `if`, al entrar en la rama ya se han restado los 40."
+
+[[predecir_salida.conocidas]]
+salida = '''
+El Gato compra un estetoscopio. Le quedan 60.
+El Gato no tiene dinero suficiente.
+'''
+malentendido = "en-el-if-solo-se-pregunta"
+feedback = "La segunda línea está bien. En la primera, `pagar` ya ha cobrado cuando se lee `cliente.dinero()`: el `if` hace la llamada entera antes de entrar."

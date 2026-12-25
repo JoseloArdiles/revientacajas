@@ -1,0 +1,98 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R10.47. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.47-los-letreros-justos.toml
+---
+{
+  "reto": "R10.47",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "El Gato compra un estetoscopio. Le quedan 20.\nEl Gato no tiene dinero suficiente.\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta campo=pub dinero",
+      "compila": true,
+      "salida": "El Gato compra un estetoscopio. Le quedan 20.\nEl Gato no tiene dinero suficiente.\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "incorrecta cobra=fn",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0624",
+          "mensaje": "method `pagar` is private",
+          "linea": 39,
+          "columna": 31,
+          "texto": "error[E0624]: method `pagar` is private\n  --> src/main.rs:39:31\n   |\n24 |         fn pagar(&mut self, precio: u32) -> bool {\n   |         ---------------------------------------- private method defined here\n...\n39 |         let dice = if cliente.pagar(PRECIO_ESTETOSCOPIO) {\n   |                               ^^^^^ private method",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "private method",
+              "linea": 39
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "private method defined here",
+              "linea": 24
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta vende=fn",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0603",
+          "mensaje": "function `comprar` is private",
+          "linea": 53,
+          "columna": 28,
+          "texto": "error[E0603]: function `comprar` is private\n  --> src/main.rs:53:28\n   |\n53 |     println!(\"{}\", tienda::comprar(&mut gato));\n   |                            ^^^^^^^ private function\n   |\nnote: the function `comprar` is defined here\n  --> src/main.rs:38:5\n   |\n38 |     fn comprar(cliente: &mut Ladron) -> String {\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "private function",
+              "linea": 53
+            },
+            {
+              "clase": "Nota",
+              "original": "the function `comprar` is defined here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0603",
+          "mensaje": "function `comprar` is private",
+          "linea": 54,
+          "columna": 28,
+          "texto": "error[E0603]: function `comprar` is private\n  --> src/main.rs:54:28\n   |\n54 |     println!(\"{}\", tienda::comprar(&mut gato));\n   |                            ^^^^^^^ private function\n   |\nnote: the function `comprar` is defined here\n  --> src/main.rs:38:5\n   |\n38 |     fn comprar(cliente: &mut Ladron) -> String {\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "private function",
+              "linea": 54
+            },
+            {
+              "clase": "Nota",
+              "original": "the function `comprar` is defined here"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

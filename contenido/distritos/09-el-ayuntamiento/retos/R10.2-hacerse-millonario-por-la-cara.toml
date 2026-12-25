@@ -1,0 +1,82 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.2"
+tipo = "compila"
+titulo = "Hacerse millonario por la cara"
+nivel = "N2"
+conceptos = ["C10.4"]
+estado = "borrador"
+enunciado = "El Gato quiere un millón sin abrir ninguna caja. ¿Compila este programa?"
+codigo = '''
+mod banda {
+    pub struct Ladron {
+        pub apodo: String,
+        dinero: u32,
+    }
+
+    impl Ladron {
+        pub fn nuevo(apodo: &str) -> Ladron {
+            Ladron {
+                apodo: String::from(apodo),
+                dinero: 60,
+            }
+        }
+
+        pub fn dinero(&self) -> u32 {
+            self.dinero
+        }
+    }
+}
+
+fn main() {
+    let mut gato = banda::Ladron::nuevo("El Gato");
+    gato.dinero = 1_000_000;
+    println!("{} {}", gato.apodo, gato.dinero());
+}
+'''
+guion = "G10-el-sobre-lacrado"
+libro = "7.3"
+explicacion = """
+`pub struct` deja ver la ficha, pero **cada campo decide**. `dinero` no lleva `pub`: va en un sobre lacrado, y fuera de `banda` no se
+abre, artículo E0616. No es un secreto, porque el método `dinero()` lo dice en ventanilla. Es para que nadie lo cambie por la cara: si
+El Gato cobra, lo apunta un método de `banda`. Se llama [[encapsulacion|encapsulación]].
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué campos de `Ladron` llevan `pub`? ¿Y qué métodos?" },
+    { herramienta = "rayos_x", texto = "Compara cómo empiezan los dos campos. Después mira cuál de los dos se toca en `main`.", lineas = [3, 4, 23], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con `pub struct Multa { pub numero: u32, pagada: bool }` en otro módulo, `multa.numero` se puede leer. `multa.pagada`, no." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0616", linea = 23 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`gato.dinero()` es tan privado como el campo `dinero`"
+malentendido = "el-metodo-se-cierra-con-el-campo"
+feedback = "Se llaman igual, pero son dos cosas. El método lleva `pub`: es la ventanilla. El que está cerrado es el campo."
+
+[[compila.motivos]]
+texto = "El campo `dinero` no lleva `pub`, y se toca desde fuera"
+correcto = true
+
+[[compila.motivos]]
+texto = "Falta `use banda::Ladron;` para poder llamar a `nuevo`"
+malentendido = "sin-use-no-se-llega"
+feedback = "La ruta entera siempre vale, y `banda::Ladron::nuevo` está dicha entera. Un `use` solo sirve para no repetirla."
+
+[[compila.salidas]]
+salida = '''
+El Gato 1000000
+'''
+malentendido = "pub-struct-abre-los-campos"
+feedback = "El `pub` de `struct` abre la ficha, y no lo que lleva dentro. A `dinero` le falta el suyo."
+
+[[compila.salidas]]
+salida = '''
+El Gato 60
+'''
+malentendido = "lo-privado-se-queda-igual"
+feedback = "El sobre no se queda como estaba sin decir nada. Rust no deja ni intentarlo, y el programa no llega a arrancar."

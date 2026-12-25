@@ -1,0 +1,116 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R10.49. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.49-una-tarjeta-sin-destino.toml
+---
+{
+  "reto": "R10.49",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `self::ajustes`",
+          "linea": 35,
+          "columna": 15,
+          "texto": "error[E0432]: unresolved import `self::ajustes`\n  --> src/main.rs:35:15\n   |\n35 |     use self::ajustes::PRECIO_ESTETOSCOPIO;\n   |               ^^^^^^^ could not find `ajustes` in `self`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "could not find `ajustes` in `self`",
+              "linea": 35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo camino=crate::ajustes",
+      "compila": true,
+      "salida": "El Gato compra un estetoscopio. Le quedan 20.\nEl Gato no tiene dinero suficiente.\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo camino=super::ajustes",
+      "compila": true,
+      "salida": "El Gato compra un estetoscopio. Le quedan 20.\nEl Gato no tiene dinero suficiente.\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto camino=ajustes",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `ajustes`",
+          "linea": 35,
+          "columna": 9,
+          "texto": "error[E0432]: unresolved import `ajustes`\n  --> src/main.rs:35:9\n   |\n35 |     use ajustes::PRECIO_ESTETOSCOPIO;\n   |         ^^^^^^^\n   |\n   = note: `use` statements changed in Rust 2018; read more at <https://doc.rust-lang.org/edition-guide/rust-2018/module-system/path-clarity.html>\nhelp: a similar path exists\n   |\n35 |     use crate::ajustes::PRECIO_ESTETOSCOPIO;\n   |         +++++++",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`use` statements changed in Rust 2018; read more at <https://doc.rust-lang.org/edition-guide/rust-2018/module-system/path-clarity.html>"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "a similar path exists"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto camino=crate",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `crate::PRECIO_ESTETOSCOPIO`",
+          "linea": 35,
+          "columna": 9,
+          "texto": "error[E0432]: unresolved import `crate::PRECIO_ESTETOSCOPIO`\n  --> src/main.rs:35:9\n   |\n35 |     use crate::PRECIO_ESTETOSCOPIO;\n   |         ^^^^^^^-------------------\n   |                |\n   |                no `PRECIO_ESTETOSCOPIO` in the root",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "no `PRECIO_ESTETOSCOPIO` in the root",
+              "linea": 35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto camino=super",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `super::PRECIO_ESTETOSCOPIO`",
+          "linea": 35,
+          "columna": 9,
+          "texto": "error[E0432]: unresolved import `super::PRECIO_ESTETOSCOPIO`\n  --> src/main.rs:35:9\n   |\n35 |     use super::PRECIO_ESTETOSCOPIO;\n   |         ^^^^^^^-------------------\n   |                |\n   |                no `PRECIO_ESTETOSCOPIO` in the root",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "no `PRECIO_ESTETOSCOPIO` in the root",
+              "linea": 35
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,565 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R10.33. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/09-el-ayuntamiento/retos/R10.33-tres-copias-del-plano.toml
+---
+{
+  "reto": "R10.33",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Copias: 3\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta alta=copias",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0583",
+          "mensaje": "file not found for module `copias`",
+          "linea": 1,
+          "columna": 1,
+          "texto": "error[E0583]: file not found for module `copias`\n --> src/main.rs:1:1\n  |\n1 | mod copias;\n  | ^^^^^^^^^^^\n  |\n  = help: to create the module `copias`, create file \"src/copias.rs\" or \"src/copias/mod.rs\"\n  = note: if there is a `mod copias` elsewhere in the crate already, import it with `use crate::...` instead",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "to create the module `copias`, create file \"src/copias.rs\" or \"src/copias/mod.rs\""
+            },
+            {
+              "clase": "Nota",
+              "original": "if there is a `mod copias` elsewhere in the crate already, import it with `use crate::...` instead"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `planos`",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0432]: unresolved import `planos`\n --> src/main.rs:3:5\n  |\n3 | use planos::copias;\n  |     ^^^^^^ use of unresolved module or unlinked crate `planos`\n  |\nhelp: to make use of source file src/planos.rs, use `mod planos` in this file to declare the module\n  |\n1 + mod planos;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of unresolved module or unlinked crate `planos`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "to make use of source file src/planos.rs, use `mod planos` in this file to declare the module"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta alta=planos::copias",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `;` or `{`, found `::`",
+          "linea": 1,
+          "columna": 11,
+          "texto": "error: expected one of `;` or `{`, found `::`\n --> src/main.rs:1:11\n  |\n1 | mod planos::copias;\n  |           ^^ expected one of `;` or `{`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `;` or `{`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta tarjeta=copias",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `copias`",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0432]: unresolved import `copias`\n --> src/main.rs:3:5\n  |\n3 | use copias;\n  |     ^^^^^^ no external crate `copias`\n  |\nhelp: consider importing this module instead\n  |\n3 | use crate::planos::copias;\n  |     +++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no external crate `copias`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider importing this module instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas alta=copias, tarjeta=copias",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0583",
+          "mensaje": "file not found for module `copias`",
+          "linea": 1,
+          "columna": 1,
+          "texto": "error[E0583]: file not found for module `copias`\n --> src/main.rs:1:1\n  |\n1 | mod copias;\n  | ^^^^^^^^^^^\n  |\n  = help: to create the module `copias`, create file \"src/copias.rs\" or \"src/copias/mod.rs\"\n  = note: if there is a `mod copias` elsewhere in the crate already, import it with `use crate::...` instead",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "to create the module `copias`, create file \"src/copias.rs\" or \"src/copias/mod.rs\""
+            },
+            {
+              "clase": "Nota",
+              "original": "if there is a `mod copias` elsewhere in the crate already, import it with `use crate::...` instead"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0255",
+          "mensaje": "the name `copias` is defined multiple times",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0255]: the name `copias` is defined multiple times\n --> src/main.rs:3:5\n  |\n1 | mod copias;\n  | ----------- previous definition of the module `copias` here\n2 |\n3 | use copias;\n  |     ^^^^^^ `copias` reimported here\n  |\n  = note: `copias` must be defined only once in the type namespace of this module\nhelp: you can use `as` to change the binding name of the import\n  |\n3 | use copias as other_copias;\n  |            +++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`copias` reimported here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "previous definition of the module `copias` here",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "`copias` must be defined only once in the type namespace of this module"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you can use `as` to change the binding name of the import"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas alta=copias, tarjeta=copias::hacer",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0583",
+          "mensaje": "file not found for module `copias`",
+          "linea": 1,
+          "columna": 1,
+          "texto": "error[E0583]: file not found for module `copias`\n --> src/main.rs:1:1\n  |\n1 | mod copias;\n  | ^^^^^^^^^^^\n  |\n  = help: to create the module `copias`, create file \"src/copias.rs\" or \"src/copias/mod.rs\"\n  = note: if there is a `mod copias` elsewhere in the crate already, import it with `use crate::...` instead",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "to create the module `copias`, create file \"src/copias.rs\" or \"src/copias/mod.rs\""
+            },
+            {
+              "clase": "Nota",
+              "original": "if there is a `mod copias` elsewhere in the crate already, import it with `use crate::...` instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas alta=copias, tarjeta=planos",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0583",
+          "mensaje": "file not found for module `copias`",
+          "linea": 1,
+          "columna": 1,
+          "texto": "error[E0583]: file not found for module `copias`\n --> src/main.rs:1:1\n  |\n1 | mod copias;\n  | ^^^^^^^^^^^\n  |\n  = help: to create the module `copias`, create file \"src/copias.rs\" or \"src/copias/mod.rs\"\n  = note: if there is a `mod copias` elsewhere in the crate already, import it with `use crate::...` instead",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "to create the module `copias`, create file \"src/copias.rs\" or \"src/copias/mod.rs\""
+            },
+            {
+              "clase": "Nota",
+              "original": "if there is a `mod copias` elsewhere in the crate already, import it with `use crate::...` instead"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `planos`",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0432]: unresolved import `planos`\n --> src/main.rs:3:5\n  |\n3 | use planos;\n  |     ^^^^^^ no external crate `planos`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no external crate `planos`",
+              "linea": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas alta=copias, tarjeta=planos::copias",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0583",
+          "mensaje": "file not found for module `copias`",
+          "linea": 1,
+          "columna": 1,
+          "texto": "error[E0583]: file not found for module `copias`\n --> src/main.rs:1:1\n  |\n1 | mod copias;\n  | ^^^^^^^^^^^\n  |\n  = help: to create the module `copias`, create file \"src/copias.rs\" or \"src/copias/mod.rs\"\n  = note: if there is a `mod copias` elsewhere in the crate already, import it with `use crate::...` instead",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "to create the module `copias`, create file \"src/copias.rs\" or \"src/copias/mod.rs\""
+            },
+            {
+              "clase": "Nota",
+              "original": "if there is a `mod copias` elsewhere in the crate already, import it with `use crate::...` instead"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `planos`",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0432]: unresolved import `planos`\n --> src/main.rs:3:5\n  |\n3 | use planos::copias;\n  |     ^^^^^^ use of unresolved module or unlinked crate `planos`\n  |\nhelp: to make use of source file src/planos.rs, use `mod planos` in this file to declare the module\n  |\n1 + mod planos;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of unresolved module or unlinked crate `planos`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "to make use of source file src/planos.rs, use `mod planos` in this file to declare the module"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas alta=copias::hacer, tarjeta=copias",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `;` or `{`, found `::`",
+          "linea": 1,
+          "columna": 11,
+          "texto": "error: expected one of `;` or `{`, found `::`\n --> src/main.rs:1:11\n  |\n1 | mod copias::hacer;\n  |           ^^ expected one of `;` or `{`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `;` or `{`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas alta=copias::hacer, tarjeta=copias::hacer",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `;` or `{`, found `::`",
+          "linea": 1,
+          "columna": 11,
+          "texto": "error: expected one of `;` or `{`, found `::`\n --> src/main.rs:1:11\n  |\n1 | mod copias::hacer;\n  |           ^^ expected one of `;` or `{`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `;` or `{`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas alta=copias::hacer, tarjeta=planos",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `;` or `{`, found `::`",
+          "linea": 1,
+          "columna": 11,
+          "texto": "error: expected one of `;` or `{`, found `::`\n --> src/main.rs:1:11\n  |\n1 | mod copias::hacer;\n  |           ^^ expected one of `;` or `{`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `;` or `{`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas alta=copias::hacer, tarjeta=planos::copias",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `;` or `{`, found `::`",
+          "linea": 1,
+          "columna": 11,
+          "texto": "error: expected one of `;` or `{`, found `::`\n --> src/main.rs:1:11\n  |\n1 | mod copias::hacer;\n  |           ^^ expected one of `;` or `{`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `;` or `{`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas alta=planos, tarjeta=copias",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `copias`",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0432]: unresolved import `copias`\n --> src/main.rs:3:5\n  |\n3 | use copias;\n  |     ^^^^^^ no external crate `copias`\n  |\nhelp: consider importing this module instead\n  |\n3 | use crate::planos::copias;\n  |     +++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "no external crate `copias`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider importing this module instead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas alta=planos, tarjeta=copias::hacer",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0432",
+          "mensaje": "unresolved import `copias`",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0432]: unresolved import `copias`\n --> src/main.rs:3:5\n  |\n3 | use copias::hacer;\n  |     ^^^^^^ use of unresolved module or unlinked crate `copias`\n  |\n  = help: you might be missing a crate named `copias`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of unresolved module or unlinked crate `copias`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a crate named `copias`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0433",
+          "mensaje": "cannot find module or crate `copias` in this scope",
+          "linea": 6,
+          "columna": 28,
+          "texto": "error[E0433]: cannot find module or crate `copias` in this scope\n --> src/main.rs:6:28\n  |\n6 |     println!(\"Copias: {}\", copias::hacer());\n  |                            ^^^^^^ use of unresolved module or unlinked crate `copias`\n  |\n  = help: you might be missing a crate named `copias`\nhelp: consider importing this module\n  |\n3 + use crate::planos::copias;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of unresolved module or unlinked crate `copias`",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a crate named `copias`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider importing this module"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas alta=planos, tarjeta=planos",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0255",
+          "mensaje": "the name `planos` is defined multiple times",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0255]: the name `planos` is defined multiple times\n --> src/main.rs:3:5\n  |\n1 | mod planos;\n  | ----------- previous definition of the module `planos` here\n2 |\n3 | use planos;\n  |     ^^^^^^ `planos` reimported here\n  |\n  = note: `planos` must be defined only once in the type namespace of this module\nhelp: you can use `as` to change the binding name of the import\n  |\n3 | use planos as other_planos;\n  |            +++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`planos` reimported here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "previous definition of the module `planos` here",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "`planos` must be defined only once in the type namespace of this module"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you can use `as` to change the binding name of the import"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0433",
+          "mensaje": "cannot find module or crate `copias` in this scope",
+          "linea": 6,
+          "columna": 28,
+          "texto": "error[E0433]: cannot find module or crate `copias` in this scope\n --> src/main.rs:6:28\n  |\n6 |     println!(\"Copias: {}\", copias::hacer());\n  |                            ^^^^^^ use of unresolved module or unlinked crate `copias`\n  |\n  = help: you might be missing a crate named `copias`\nhelp: consider importing this module\n  |\n3 + use crate::planos::copias;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of unresolved module or unlinked crate `copias`",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a crate named `copias`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider importing this module"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas alta=planos, tarjeta=planos::copias",
+      "compila": true,
+      "salida": "Copias: 3\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas alta=planos::copias, tarjeta=copias",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `;` or `{`, found `::`",
+          "linea": 1,
+          "columna": 11,
+          "texto": "error: expected one of `;` or `{`, found `::`\n --> src/main.rs:1:11\n  |\n1 | mod planos::copias;\n  |           ^^ expected one of `;` or `{`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `;` or `{`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas alta=planos::copias, tarjeta=copias::hacer",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `;` or `{`, found `::`",
+          "linea": 1,
+          "columna": 11,
+          "texto": "error: expected one of `;` or `{`, found `::`\n --> src/main.rs:1:11\n  |\n1 | mod planos::copias;\n  |           ^^ expected one of `;` or `{`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `;` or `{`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas alta=planos::copias, tarjeta=planos",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `;` or `{`, found `::`",
+          "linea": 1,
+          "columna": 11,
+          "texto": "error: expected one of `;` or `{`, found `::`\n --> src/main.rs:1:11\n  |\n1 | mod planos::copias;\n  |           ^^ expected one of `;` or `{`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `;` or `{`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas alta=planos::copias, tarjeta=planos::copias",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `;` or `{`, found `::`",
+          "linea": 1,
+          "columna": 11,
+          "texto": "error: expected one of `;` or `{`, found `::`\n --> src/main.rs:1:11\n  |\n1 | mod planos::copias;\n  |           ^^ expected one of `;` or `{`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `;` or `{`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

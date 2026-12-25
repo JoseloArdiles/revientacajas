@@ -1,0 +1,76 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R10.5"
+tipo = "compila"
+titulo = "Un código al azar"
+nivel = "N2"
+conceptos = ["C10.8"]
+estado = "borrador"
+enunciado = "Un proyecto nuevo, con su programa y su `Cargo.toml`. ¿Compila este programa?"
+codigo = '''
+use rand::Rng;
+
+fn main() {
+    let codigo = rand::rng().random_range(0..10);
+    println!("{codigo}");
+}
+'''
+libro = "2"
+explicacion = """
+`rand` es otro edificio: no viene con Rust, y en `[dependencies]` no hay nada apuntado. No se encuentra ni en el `use`, artículo E0432, ni
+en la línea 4, E0433. En tu equipo, Cargo propone el arreglo: `cargo add rand`, que apunta la [[dependencia]] en `Cargo.toml`. Aquí se
+compila sin Cargo, y por eso la ayuda es otra.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿`rand` es de este edificio, viene con Rust o es de fuera?" },
+    { herramienta = "rayos_x", texto = "Estas dos líneas piden algo a `rand`. Busca en el `Cargo.toml` dónde se dice qué es.", lineas = [1, 4] },
+    { herramienta = "chuleta", texto = "El *crate* `chrono` sabe de fechas. Antes de escribir `chrono::` en un programa, se apunta con `cargo add chrono`." },
+]
+
+[[archivo]]
+ruta = "Cargo.toml"
+contenido = '''
+[package]
+name = "azar"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+'''
+
+[verificacion]
+resultado = "no_compila"
+errores = [
+    { codigo = "E0432", linea = 1 },
+    { codigo = "E0433", linea = 4 },
+]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`rand` es de fuera, y no está en `[dependencies]`"
+correcto = true
+
+[[compila.motivos]]
+texto = "Falta `mod rand;`, que da de alta a `rand`"
+malentendido = "mod-da-de-alta-otro-crate"
+feedback = "`mod` es para tus departamentos: buscaría un `src/rand.rs`. A otro edificio se va si está apuntado en `Cargo.toml`."
+
+[[compila.motivos]]
+texto = "El `use` es de `Rng`, y a `rand::rng()` le falta el suyo"
+malentendido = "sin-use-no-se-llega"
+feedback = "Una ruta entera no necesita `use`. El problema es el primer nombre del camino, y está en las dos líneas: `rand`."
+
+[[compila.salidas]]
+salida = '''
+7
+'''
+malentendido = "con-use-basta-para-otro-crate"
+feedback = "Un `use` no trae el *crate* de ningún sitio: solo acorta un camino. Y sin apuntar `rand` en `Cargo.toml`, no hay camino."
+
+[[compila.salidas]]
+salida = '''
+10
+'''
+malentendido = "el-rango-incluye-el-final"
+feedback = "No se llega a sortear nada: `rand` no está apuntado en `Cargo.toml`. Y otra cosa: `0..10` se para en el 9."
