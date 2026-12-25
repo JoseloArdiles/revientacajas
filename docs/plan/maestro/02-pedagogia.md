@@ -2549,7 +2549,7 @@ cae cada ficha. Aquí se estrena el minijuego M3 «Las puertas del `match`».
 
 | Idea equivocada | Reto |
 |---|---|
-| Una variante es un texto (`TipoCaja::Hucha` sería `"Hucha"`) | Plan del Jefe |
+| Una variante es un texto (`TipoCaja::Hucha` sería `"Hucha"`) | Plan del Jefe, R09.13 y R09.14 |
 | `Option<u32>` se puede usar como un `u32` | R09.3 |
 | `_` siempre es buena idea | R09.6 (oculta variantes y avisos) |
 | Los brazos «caen» al siguiente, como el `switch` de otros lenguajes | R09.2 |

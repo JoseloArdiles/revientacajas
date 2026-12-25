@@ -3237,8 +3237,9 @@ Así un guion no puede contradecirse a sí mismo, que era el punto débil de la 
 **Las diez escenas ya tienen motor** [ME01, ME03, VI03]. `rampas`, `cinta`, `organigrama`, `insignias`, `ensayos`,
 `maquina` y `vias` ponen un **tablero** encima del
 mostrador (`Escena.tablero`), así que un mismo guion puede enseñar a la vez la memoria y las rampas. El
-apartado de `Option` y el telegrama de `Result` no son escenas: son la pieza `tarjeta` de una variante
-de `enum`, y salen en cualquiera.
+apartado de `Option` y el telegrama de `Result` no son escenas: son la pieza de una variante de `enum`, y salen en
+cualquiera. En `rampas`, cada `enum` tiene además su dial, con la aguja en el último valor que se ha creado o soltado, y
+el `Option`, su apartado abierto o cerrado.
 
 ```rust
 // crates/memoria/src/escena.rs (esquema)
@@ -3301,7 +3302,7 @@ el peldaño 5 de la escalera de contribución.
 | `imprimir` | `texto` | Añade una línea a la terminal de la lámina | Error de validación en modo revisión |
 | `declarar_funcion` | `nombre`, `parametros`, `retorno` | Comprueba las reglas de elisión de *lifetimes* | E0106 |
 | `panico` | `mensaje`, y lo que alumbra (`variable`, `elemento`, `tramo`) | Llega la inspectora con la linterna a esta línea | Ninguno (es de ejecución) |
-| `soltar_ficha` | `valor`, `puerta` (solo si depende de un `if`) | Escena `rampas`: la ficha cae por la primera rampa que encaja | Ninguno: E0004 lo da `rampas`, antes de que caiga nada |
+| `soltar_ficha` | `valor`, `puerta` (solo si depende de un `if`) | Escena `rampas`: la ficha cae por la primera rampa que encaja, y se ve lo que sale de su compartimento. Sin `else`, en un `if let` puede seguir de largo | Ninguno: E0004 lo da `rampas`, antes de que caiga nada |
 
 Las demás:
 
@@ -3316,7 +3317,7 @@ Las demás:
 | `circuito`, `frenar`, `saltar`, `acabar` | Un bucle con sus paradas (`loop`, `while` o `for`), `break` (con `valor` y etiqueta), `continue`, y el final de un `while` o un `for` | Ninguno; el guion no compila si la línea no dice de verdad `break`, `continue` o la condición |
 | `rechazar` | El Escribano para por algo que no es de préstamos (E0308, E0425, un `;`...) | El que declara el guion: el motor no lo calcula, y lo confirma `rustc` |
 | `declarar_formulario`, `declarar_selector` | Un `struct` y un `enum`, con `copia` si llevan `#[derive(Clone, Copy)]` | E0106, si guarda un pase sin `'a` |
-| `rampas` | `match` con sus puertas | E0004, con las variantes que faltan |
+| `rampas` | `match` con sus puertas. Con `forma = "if_let"` o `"let_else"`, una sola puerta y, si lo hay, un `"else"` | E0004, con las variantes que faltan. Una rampa a la que no llega nada sale con su aviso |
 | `cinta`, `arrancar`, `pasar`, `recoger` | Un iterador: se monta, alguien recoge, pasa cada pieza | Ninguno; sin `arrancar`, no se mueve nada |
 | `despacho`, `visitar` | Módulos, funciones, tipos y campos, y pedirlos por su ruta | E0603, E0616 |
 | `insignia`, `otorgar`, `tallar` | `trait`, `impl … for …` y usar un genérico con un tipo | E0046, E0277 |
@@ -3661,9 +3662,9 @@ anterior.
 - **No dan nada ni guardan nada**: el plan no dice qué recompensa tienen ni si cuentan para el dominio.
   Si se decide, es una acción nueva del núcleo.
 - **La pantalla vale para los cuatro** [VI05]: se coge una pieza y se elige un sitio, arrastrando, tocando o con el
-  teclado, y siempre se puede deshacer. Escritos hay dos: `M1-carga-del-furgon` (El Puerto) y
-  `M2-plano-del-archivo` (el Archivo). Un plan del Jefe los pide como una lámina: `:::visual M1-carga-del-furgon`.
-  Faltan M3 y M4; los de `crates/memoria/tests/minijuegos/` sirven de modelo.
+  teclado, y siempre se puede deshacer. Escritos hay tres: `M1-carga-del-furgon` (El Puerto),
+  `M2-plano-del-archivo` (el Archivo) y `M3-puertas-del-casino` (el Casino). Un plan del Jefe los pide como una lámina:
+  `:::visual M1-carga-del-furgon`. Falta M4; el de `crates/memoria/tests/minijuegos/` sirve de modelo.
 
 ### 6.9.11 Tres guiones completos
 
@@ -7005,3 +7006,20 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 77. **Una ficha por artículo.** Cuando el mismo error salía en dos líneas, el resultado repetía la ficha del Escribano
     entera, con los mismos arreglos. Ahora es una sola: dice en qué líneas sale y guarda dentro todos los mensajes de
     `rustc`. Vale para los retos, el plan del Jefe y el taller (`articulos.ts`).
+78. **El Casino Oriente (parada 8)** tiene su plan de 8 pantallas con el minijuego M3, diez láminas, tres cajas, `J09` en tres
+    pasos y cuatro escenas, con decorado, ambiente y música propios. Como en la Jefatura, son 12 ranuras suyas y 1, 2 y 2
+    mezcladas, y no las 14 del canon. Las llaves no van por orden de número: C09.4 cierra la hucha, C09.5 (N3) la ruleta y
+    C09.7 (N1) abre la banca, para que cada caja siga la curva de niveles; solo la banca se aparta de ella, porque empieza con
+    un N1. R09.2, R09.6, R09.7 y R09.8 preguntan lo mismo que en el temario con otros programas. Su JSON pesa 36,5 KB de 40: en
+    un «completar el `match`», cada hueco de más multiplica las combinaciones que hay que compilar y guardar, así que casi todos
+    tienen uno.
+79. **La lámina de las rampas (L12)** es un tablero propio (`rampas`), con `match`, `if let` y `let ... else`. El motor sabe por
+    qué rampa baja la ficha, porque compara el patrón con el valor; lo que dice un portero (`if`) lo escribe el guion, que el
+    motor no hace cuentas. En un `match` no se puede soltar una ficha que no encaja en ninguna rampa: ese programa no compila, y
+    la lámina lo cuenta en pasos grises. A 390 px, los patrones largos bajan de renglón.
+80. **Al arreglar, se cuenta lo que hace el arreglo.** Cuando se elegía entre varias propuestas, el resultado enseñaba siempre
+    el error que había antes, con un «todavía no compila», aunque la elegida compilara o acabara en pánico. Ahora se lee el
+    dictamen de la propuesta (`tipos.ts`). De un cambio que nadie había previsto no se dice nada que no se sepa: se recuerda el
+    error, si lo había. Pasaba en todas las paradas.
+81. **La ayuda que `rustc` escribe junto a la marca** (`^^^ help: use this instead: ...`) se quedaba sin su traducción: no se
+    encontraba su sitio en el mensaje. Había casos en seis paradas (`colocar`, en `crates/taller`).
