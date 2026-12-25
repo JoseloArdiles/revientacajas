@@ -21,7 +21,8 @@
 		[6, 'Archivo Municipal: Sala de recortes', 'p06b'],
 		[7, 'La Jefatura'],
 		[8, 'Casino Oriente'],
-		[9, 'Las que aún no tienen el suyo']
+		[9, 'El Ayuntamiento'],
+		[10, 'Las que aún no tienen el suyo']
 	];
 	const una = $derived(page.url.searchParams.get('parada'));
 	const ensena = $derived(DECORADOS.filter(([p, , sala]) => una === null || (sala ?? `${p}`) === una));

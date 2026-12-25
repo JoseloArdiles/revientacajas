@@ -265,6 +265,23 @@ export const MANIFIESTO: Manifiesto = {
 				pista: { webm: '/audio/p08_musica.fd2e2225.webm', m4a: '/audio/p08_musica.45df16a6.m4a' },
 				subtitulo: 'música: bolero de trompeta con sordina y guitarra española'
 			}
+		},
+		p09: {
+			ambiente: {
+				archivos: {
+					webm: '/audio/p09_ambiente.98295dd6.webm',
+					m4a: '/audio/p09_ambiente.38b20aa7.m4a'
+				},
+				inicio: 0.1,
+				duracion: 36,
+				subtitulo: 'un vestíbulo de mármol; pasos y sellos de goma'
+			},
+			musica: {
+				ritmo: { ppm: 96, pulsos: 4, compases: 26 },
+				inicio: 0.1,
+				pista: { webm: '/audio/p09_musica.54f91b92.webm', m4a: '/audio/p09_musica.63704efd.m4a' },
+				subtitulo: 'música: marcha de tuba y flauta'
+			}
 		}
 	}
 };

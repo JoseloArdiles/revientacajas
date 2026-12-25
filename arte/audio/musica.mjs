@@ -1,4 +1,4 @@
-// La música (plan 5.13.4): diez piezas de una sola pista, escritas aquí nota a nota.
+// La música (plan 5.13.4): once piezas de una sola pista, escritas aquí nota a nota.
 //
 // Todas salen del mismo motivo, el de «El golpe del siglo»: re, la, mi, fa. Son los cuatro números de una combinación,
 // así que va a un lado, vuelve, y se queda en el último: tic, tic, tic y clac. Encaja en casi cualquier acorde de re
@@ -10,11 +10,13 @@
 import {
 	bandoneon,
 	barrido,
+	bombo,
 	caja,
 	casco,
 	clarinete,
 	contrabajo,
 	espanola,
+	flauta,
 	guitarra,
 	hembra,
 	hercios,
@@ -32,6 +34,7 @@ import {
 	toque,
 	trombon,
 	trompeta,
+	tuba,
 	vibrafono,
 	viola,
 	violin,
@@ -178,6 +181,27 @@ const CONTESTA = '-:.5 x:.5*0.6 -:.5 x:.5*0.7 -:.5 x:.5*0.55 x:.5 -:.5 x:.5*0.75
 const VUELTA = ['re3 fa3 la3 re4', 'do3 fa3 la3 re4', 'sib2 fa3 sol3 re4', 'sib2 re3 sol3 sib3', 'do3 mi3 sol3 sib3', 'la2 fa3 la3 do4', 'sib2 fa3 la3 re4', 'la2 mi3 sol3 do#4'];
 /** Lo que hace la mano con cada uno: el bajo, que se queda, y las demás, que suben y bajan. */
 const rasgueo = (acordes, dibujo = '0.123121') => juntos(...acordes.map((a) => arpegio(a, dibujo)));
+
+/** La marcha del Ayuntamiento. El «chin» del segundo pulso y el del cuarto: dos acordes cortos por compás, y `-` es ninguno. */
+const chines = (compases) =>
+	juntos(...compases.map((c) => {
+		const [segundo, cuarto = segundo] = c.split(' ');
+		return `-:1 ${segundo}:.5 -:1.5 ${cuarto}:.5*0.85 -:.5`;
+	}));
+/** El discurso, desde esa octava: siete compases. El octavo es distinto cada vez. */
+const discurso = (o, cuanto = 1) => {
+	const [f, g] = [cuanto, cuanto * 0.8];
+	return `
+	fa${o}:1*${f} fa${o}:.75*${g} sol${o}:.25*${g} la${o}:1.5*${f} -:.5 | sol${o}:1*${f} mi${o}:.75*${g} sol${o}:.25*${g} fa${o}:1.5*${f} -:.5 |
+	re${o}:1*${f} fa${o}:.75*${g} sib${o}:.25*${g} re${o + 1}:1.5*${f} do${o + 1}:.5*${g} | sib${o}:.75*${f} la${o}:.25*${g} sol${o}:1*${f} do${o}:1.5*${f} -:.5 |
+	fa${o}:1*${f} fa${o}:.75*${g} sol${o}:.25*${g} la${o}:1.5*${f} -:.5 | do${o + 1}:1*${f} sib${o}:.75*${g} sol${o}:.25*${g} la${o}:1.5*${f} -:.5 |
+	sib${o}:1*${f} re${o + 1}:.75*${f} do${o + 1}:.25*${g} sib${o}:1*${f} sol${o}:1*${g}`;
+};
+/** Los acordes de esos siete compases. */
+const DE_ACOMPANNAR = ['fa3+la3+re4', 'sol3+sib3+do4 fa3+la3+do4', 'fa3+sib3+re4', 'mi3+sib3+do4', 'fa3+la3+re4', 'sol3+sib3+do4 fa3+la3+do4', 'fa3+sib3+re4 mi3+sib3+do4'];
+/** El paso de la caja, y el del bombo, que en el cuarto compás entra tarde: siempre hay uno que pierde el paso. */
+const PASO = 'x:1 x:.5*0.45 x:.5*0.6 x:1*0.85 x:.25*0.4 x:.25*0.5 x:.5*0.65';
+const BOMBO = juntos(veces(3, 'x:2 x:2*0.7'), 'x:2 -:.5 x:1.5*0.7', veces(3, 'x:2 x:2*0.7'));
 
 /** Un compás de la mano izquierda en El Puerto: el acorde, tres veces, y la última más corta. */
 const pasoLento = (acorde) => `${acorde}:1.5 ${acorde}:1.5*0.7 ${acorde}:1*0.6`;
@@ -809,6 +833,85 @@ export const PIEZAS = {
 			{
 				instrumento: hembra, lado: 0.55, nivel: -33, eco: 0.7, torpe: 0.004,
 				que: `${veces(8, '-:4')} | ${veces(7, '-:3 x:.5 x:.5*0.5')} | -:4 | ${veces(7, '-:3 x:.5*0.9 x:.5*0.45')} | -:4`
+			}
+		]
+	},
+
+	/**
+	 * El Ayuntamiento: la marcha de la banda municipal, que se toma muy en serio. Los pasos de la tuba son las cuatro notas del
+	 * motivo, re, la, mi, fa, y encima la flauta pronuncia un discurso. En medio hay que hacerlo todo por triplicado: la tuba
+	 * rellena el original, el trombón saca la primera copia y la flauta, la segunda, y cada una sale más floja que la de antes,
+	 * como con papel de calco. Se firma, se sella, y la tuba baja la escalera ella sola. Al final vuelven todos, con trompeta.
+	 */
+	p09: {
+		nombre: 'p09_musica',
+		subtitulo: 'música: marcha de tuba y flauta',
+		ritmo: { ppm: 96, pulsos: 4, compases: 26 },
+		sala: { cola: 2.2, brillo: 1900 },
+		voces: [
+			{
+				instrumento: tuba, lado: 0.46, nivel: -20.5, eco: 0.7, ligado: 0.78, torpe: 0.008,
+				que: `
+					re2:1 -:1 la2:1*0.9 -:1 | mi2:1 -:1 fa2:1*0.9 -:1 | sib1:1 -:1 fa2:1*0.9 -:1 | do2:1 -:1 sol2:1*0.9 mi2:1*0.7 |
+					re2:1 -:1 la2:1*0.9 -:1 | mi2:1 -:1 fa2:1*0.9 -:1 | sol2:1 -:1 do2:1*0.9 -:1 | fa2:1 -:1 do2:1*0.9 -:1 |
+					fa2:1 do3:1*0.9 sol2:1 la2:1*0.9 | la2:1.5 sol2:.5*0.8 fa2:1*0.9 -:1 |
+					fa2:1*0.7 -:1 mi2:1*0.65 -:1 | re2:1*0.7 -:1 do2:1*0.65 -:1 |
+					sib1:1*0.65 -:1 do2:1*0.6 -:1 | fa2:1*0.65 -:1 re2:1*0.6 -:1 |
+					sol2:1 -:1 do2:1*0.9 -:1 | fa2:1 -:1 fa1:1*0.9 -:1 |
+					do3:.75 sib2:.25*0.8 la2:1 sol2:.75*0.9 fa2:.25*0.8 mi2:1*0.9 | re2:.5 mi2:.5*0.8 fa2:.5*0.9 sol2:.5*0.8 la2:1 la1:1 |
+					re2:1 -:1 la2:1*0.9 sol2:.5*0.6 fa2:.5*0.6 | mi2:1 -:1 fa2:1*0.9 la2:.5*0.6 do3:.5*0.6 |
+					sib1:1 -:1 fa2:1*0.9 re2:.5*0.6 fa2:.5*0.6 | do2:1 -:1 sol2:1*0.9 mi2:1*0.7 |
+					re2:1 -:1 la2:1*0.9 sol2:.5*0.6 fa2:.5*0.6 | mi2:1 -:1 fa2:1*0.9 la2:.5*0.6 do3:.5*0.6 |
+					sol2:1 -:1 do2:1*0.9 -:1 | fa2:1*0.9 -:1 la1:1*0.9 -:1`
+			},
+			{
+				instrumento: flauta, lado: 0.64, nivel: -24, eco: 1.4, ligado: 0.9, torpe: 0.01,
+				que: `
+					${discurso(4)} | fa4:2.5*0.9 -:1.5 |
+					${veces(4, '-:4')} |
+					fa4:1*0.75 do5:1*0.7 sol4:1*0.75 la4:1*0.7 | la4:1.5*0.75 sol4:.5*0.6 fa4:1*0.7 -:1 |
+					re5:1*0.9 sib4:.75*0.8 sol4:.25*0.7 mi4:1*0.9 sol4:1*0.8 | fa4:1.5*0.9 -:2.5 |
+					${veces(2, '-:4')} |
+					${discurso(5, 0.8)} | fa5:2*0.7 -:2`
+			},
+			{
+				// Los clarinetes ponen el «chin». Donde la banda calla, callan.
+				instrumento: clarinete, lado: 0.3, abre: 0.08, nivel: -26.5, eco: 1, ligado: 0.7, torpe: 0.009,
+				que: juntos(
+					chines([...DE_ACOMPANNAR, 'fa3+la3+do4 mi3+sol3+do4', '- -', '- -', 'la3+do4 sol3+do4', 'la3+re4 la3+do4', 're4+fa4 mi4+sol4', 'la3+do4 la3+re4',
+						'fa3+sib3+re4 mi3+sib3+do4', 'fa3+la3+do4 -', '- -', '- mi3+sol3+do#4']),
+					chines([...DE_ACOMPANNAR, 'fa3+la3+do4 mi3+sol3+do#4'])
+				)
+			},
+			{
+				instrumento: trombon, lado: 0.4, nivel: -24, eco: 1.3, ligado: 0.94, torpe: 0.012,
+				que: `
+					${veces(10, '-:4')} |
+					fa3:1*0.85 do4:1*0.8 sol3:1*0.85 la3:1*0.8 | la3:1.5*0.85 sol3:.5*0.7 fa3:1*0.8 -:1 |
+					${veces(6, '-:4')} |
+					la3:3*0.7 -:1 | sib3:2*0.7 la3:2*0.7 | sib3:3*0.7 -:1 | sib3:2*0.7 sol3:2*0.7 |
+					la3:3*0.75 -:1 | sib3:2*0.75 do4:2*0.75 | re4:2*0.8 do4:2*0.75 | la3:2*0.7 -:2`
+			},
+			{
+				instrumento: trompeta, lado: 0.56, nivel: -24, eco: 1.5, ligado: 0.88, torpe: 0.012,
+				que: `${veces(18, '-:4')} | ${discurso(4)} | fa4:2*0.9 -:2`
+			},
+			{
+				instrumento: caja, lado: 0.7, nivel: -33, eco: 0.6, torpe: 0.004,
+				que: juntos(
+					veces(3, PASO), 'x:1 x:.5*0.45 x:.5*0.6 x:.25*0.4 x:.25*0.45 x:.25*0.5 x:.25*0.55 x:1*0.8',
+					veces(3, PASO), 'x:1 x:.5*0.45 x:.5*0.6 x:1*0.85 -:1',
+					veces(6, 'x:1*0.7 x:.5*0.35 x:.5*0.45 x:1*0.6 x:.5*0.35 x:.5*0.5'),
+					PASO, 'x:1 -:1 x:1*0.35 x:1',
+					veces(2, '-:3 x:.5*0.4 x:.5*0.5'),
+					veces(3, PASO), 'x:1 x:.5*0.45 x:.5*0.6 x:.25*0.4 x:.25*0.45 x:.25*0.5 x:.25*0.55 x:1*0.8',
+					veces(3, PASO), 'x:1 x:.5*0.45 x:.5*0.6 x:1*0.85 -:1'
+				)
+			},
+			{
+				// Al firmar, el tampón y el papel.
+				instrumento: bombo, lado: 0.52, nivel: -27, eco: 0.4, torpe: 0.006,
+				que: juntos(BOMBO, 'x:2 x:1.5*0.7 x:.5*0.4', veces(6, '-:4'), 'x:2 x:2*0.7', 'x:2 x:1*0.45 x:1', veces(2, '-:4'), BOMBO, 'x:2*0.9 x:2*0.7')
 			}
 		]
 	}

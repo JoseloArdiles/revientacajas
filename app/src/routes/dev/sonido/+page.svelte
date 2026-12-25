@@ -48,7 +48,8 @@
 		['p05', 'Del juego: el Puerto'],
 		['p06', 'Del juego: el Archivo Municipal'],
 		['p07', 'Del juego: la Jefatura'],
-		['p08', 'Del juego: el Casino Oriente']
+		['p08', 'Del juego: el Casino Oriente'],
+		['p09', 'Del juego: el Ayuntamiento']
 	];
 
 	let motor = $state.raw<MotorDeSonido | undefined>();

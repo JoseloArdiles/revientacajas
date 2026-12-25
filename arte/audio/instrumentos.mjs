@@ -447,5 +447,51 @@ export function maracas(azar, _, __, fuerza) {
 	return semillas.map((m) => m * fuerza);
 }
 
+// --- Los de la banda municipal --------------------------------------------------------------------------------------
+
+/**
+ * Una tuba. Es el trombón, el doble de largo y mucho más ancho: la nota llega redonda, con un «pom» al empezar, y enseguida
+ * afloja, porque no hay pulmones para tanto tubo. Lo que se oye en un altavoz pequeño son sus armónicos: la campana los
+ * refuerza entre 200 y 500 hercios.
+ */
+export function tuba(azar, nota, dura, fuerza) {
+	const cierra = 0.13;
+	const larga = Math.max(0.2, dura);
+	const forma = porPuntos([[0, 0], [0.04, 0.85], [0.1, 1], [Math.max(0.17, larga * 0.6), 0.76], [larga + cierra, 0]]);
+	const campana = (f) =>
+		(0.32 + Math.exp(-(((f - 260) / 150) ** 2)) + 0.55 * Math.exp(-(((f - 500) / 230) ** 2))) * Math.exp(-f / (430 + 420 * fuerza));
+	const pesos = Array.from({ length: 19 }, (_, n) => n && n ** -0.3 * campana(n * nota));
+	const salida = soplar(larga + cierra, nota * azar.cerca(1, 0.0012), 18, (t) => 1 - 0.016 * Math.exp(-t / 0.035), (n, t) =>
+		pesos[n] * Math.max(0, forma(t)) ** (1 + n * 0.13));
+	const aire = entreFrecuencias(ruido(azar, larga + cierra), 140, 800);
+	return salida.map((m, i) => {
+		const t = i / RITMO;
+		return fuerza * (m + aire[i] * forma(t) * (0.012 + 0.09 * Math.exp(-t / 0.03)));
+	});
+}
+
+/** Una flauta: casi todo es la nota y el aire que se escapa por la boquilla. Si la nota es larga, tiembla un poco. */
+export function flauta(azar, nota, dura, fuerza) {
+	const cierra = 0.09;
+	const larga = Math.max(0.1, dura);
+	const forma = porPuntos([[0, 0], [0.035, 0.8], [0.09, 1], [Math.max(0.1, larga * 0.8), 0.84], [larga + cierra, 0]]);
+	const pesos = [0, 1, 0.2 + 0.25 * fuerza, 0.05 + 0.14 * fuerza, 0.05 * fuerza, 0.02 * fuerza];
+	const fase = azar.entre(0, 6);
+	const vibra = (t) => Math.min(1, Math.max(0, t - 0.28) / 0.4) * Math.sin(2 * Math.PI * 4.9 * t + fase);
+	const salida = soplar(larga + cierra, nota, 5, (t) => 1 - 0.008 * Math.exp(-t / 0.02) + 0.0022 * vibra(t), (n, t) =>
+		pesos[n] * Math.max(0, forma(t)) ** (1 + n * 0.1) * (1 + 0.07 * vibra(t)));
+	const aire = entreFrecuencias(ruido(azar, larga + cierra), nota * 0.9, Math.min(2800, nota * 2.6));
+	return salida.map((m, i) => {
+		const t = i / RITMO;
+		return fuerza * (m + aire[i] * forma(t) * (0.022 + 0.09 * Math.exp(-t / 0.025)));
+	});
+}
+
+/** Un bombo de desfile, tocado con maza de lana: el parche grande, que se mueve entero, y el aire de dentro. */
+export function bombo(azar, _, __, fuerza) {
+	const parche = [[58, 1, 0.5], [92, 0.8, 0.36], [141, 0.55, 0.24], [212, 0.38, 0.16], [334, 0.2, 0.1], [520, 0.07, 0.05]];
+	return golpear(azar, parche, { blando: 4, varia: 0.015 }).map((m) => m * fuerza);
+}
+
 /** Las que no tocan notas. */
-export const PERCUSION = [barrido, toque, tic, tac, martillo, lima, junta, casco, caja, macho, hembra, maracas];
+export const PERCUSION = [barrido, toque, tic, tac, martillo, lima, junta, casco, caja, macho, hembra, maracas, bombo];

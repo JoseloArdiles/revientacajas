@@ -239,6 +239,35 @@
 		<path d="M82 103A13 4.500 0 0 0 108 103M80 96.500A13 4.500 0 0 0 106 96.500M83 89.500A13 4.500 0 0 0 109 89.500" fill="none" stroke="var(--marfil-esfera)" stroke-width="3.600" stroke-dasharray="4 5.200" stroke-dashoffset="-4" />
 		<ellipse class="canto" cx="96" cy="84" rx="13" ry="4.500" fill="var(--tinta-esfera)" />
 		<ellipse cx="96" cy="84" rx="8" ry="2.600" fill="var(--marfil-esfera)" />
+	{:else if cual === 'trofeo_sello_del_ayuntamiento'}
+		<!-- El sello de goma en su tampón, con el mango gastado, y detrás la instancia que acaba de sellar. -->
+		<path class="canto" d="M12 104H109L112 115H8Z" fill="var(--baquelita)" />
+		<path d="M12.500 104.500H108.500L109.500 107H11.500Z" fill="#fff" fill-opacity=".16" />
+		<g transform="rotate(-6 40 104)">
+			<path class="canto" d="M14 12H56L68 24V104H14Z" fill="var(--marfil-esfera)" />
+			<path class="canto" d="M56 12V24H68Z" fill="var(--marfil-sombra)" />
+			<path class="renglon" d="M21 23H48M21 31H60M21 39H60M21 47H52M21 88H50M21 96H44" />
+			<g transform="rotate(-9 38 67)" fill="none" stroke="var(--lacre)">
+				<rect x="16.500" y="56" width="45" height="21" rx="3" stroke-width="2.600" />
+				<rect x="19.500" y="59" width="39" height="15" rx="1.500" stroke-width="1" />
+				<text class="sellado" x="39" y="69.700" stroke="none">Público</text>
+			</g>
+			<path d="M14 12H56L68 24V104H14Z" fill="url(#{id}-luz)" />
+		</g>
+		<g transform="translate(-3)">
+			<path class="canto" d="M46 94H112V105H46Z" fill="var(--chapa)" />
+			<path d="M46 94H112V105H46Z" fill="url(#{id}-luz)" />
+			<path class="canto" d="M50 90H108V95H50Z" fill="var(--lacre-sombra)" />
+			<path class="canto" d="M54 86H104V91H54Z" fill="var(--lacre)" />
+			<path class="canto" d="M54 72H104A3 3 0 0 1 107 75V87H51V75A3 3 0 0 1 54 72Z" fill="var(--tabla)" />
+			<path d="M54 72.500H104A3 3 0 0 1 106.500 75H51.500A3 3 0 0 1 54 72.500Z" fill="#fff" fill-opacity=".28" />
+			<path class="canto" d="M63 77H95V84H63Z" fill="url(#{id}-laton)" />
+			<path class="canto" d="M73 58C73 50 64 45 62 32 60 15 68 6 79 6S98 15 96 32C94 45 85 50 85 58Z" fill="var(--tabla)" />
+			<path d="M73 58C73 50 64 45 62 32 60 15 68 6 79 6S98 15 96 32C94 45 85 50 85 58Z" fill="url(#{id}-luz)" />
+			<path d="M62.500 34Q79 41 95.500 34M64.500 40.500Q79 47 93.500 40.500" fill="none" stroke="var(--tabla-sombra)" stroke-width="2" />
+			<path d="M67.500 26C67 18 70 12.500 76 11" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" />
+			<path class="canto" d="M70 57H88V62H70ZM72 62H86L91 73H67Z" fill="url(#{id}-laton)" />
+		</g>
 	{:else}
 		<path class="canto" d="M34 100H86L92 115H28Z" fill="var(--baquelita)" />
 		<path class="canto" d="M55 74H65V90L74 100H46L55 90Z" fill="url(#{id}-laton)" />
@@ -286,5 +315,9 @@
 	}
 	.grande {
 		font-size: 17px;
+	}
+	.sellado {
+		fill: var(--lacre);
+		font-size: 9px;
 	}
 </style>

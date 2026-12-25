@@ -1,5 +1,5 @@
 <script lang="ts">
-	// El sitio donde pasa una escena (F00 a F08), dibujado como un decorado: el cielo, lo de lejos, lo de en medio y
+	// El sitio donde pasa una escena (F00 a F09), dibujado como un decorado: el cielo, lo de lejos, lo de en medio y
 	// lo de delante. De noche lo encienden las farolas; de día entra la luz por los cristales. Los que aún no tienen
 	// el suyo enseñan la ciudad.
 	//
@@ -56,6 +56,12 @@
 			return serie(27).map((i) => `M${600 + (i - 13 + (f % 2) / 2) * ancho} ${y - alto}l${ancho * 0.3} ${alto}-${ancho * 0.3} ${alto}-${ancho * 0.3}-${alto}z`);
 		})
 		.join('');
+	/** Un balaústre de mármol, de 24 de alto. */
+	const balaustre = (x: number, y: number) => `M${x - 2.5} ${y}c-5 6-5 12 0 17v7h5v-7c5-5 5-11 0-17z`;
+	/** La escalera del Ayuntamiento: dónde empieza cada peldaño, más alto cuanto más cerca, y lo que mide desde el centro. */
+	const PELDANOS = serie(10).map((i) => 326 + 10 * i + 0.55 * i * (i - 1));
+	const tramo = (y: number, arriba = 118, crece = 0.54) => arriba + (y - 326) * crece;
+	const deLadoALado = (y: number, alto: number, ancho: number) => `M${(600 - ancho).toFixed(1)} ${y.toFixed(1)}H${(600 + ancho).toFixed(1)}v${alto}H${(600 - ancho).toFixed(1)}Z`;
 </script>
 
 {#snippet farola(x: number, y: number, r: number)}
@@ -354,6 +360,68 @@
 	<circle class="esfera" cx="-56" cy="21" r="5.500" />
 {/snippet}
 
+<!-- Un aplique de pared, con su tulipa de cristal blanco. -->
+{#snippet aplique(x: number, y: number, tamanno = 1)}
+	<g transform="translate({x} {y}) scale({tamanno})">
+		<path class="oro" d="M-6 4H6V22L0 32-6 22ZM-10-5H10L6 5H-6Z" />
+		<path class="bombilla" d="M-8-5C-17-14-13-25-17-34Q0-40 17-34C13-25 17-14 8-5Z" />
+		<path class="filete" d="M-17-34C-13-25-17-14-8-5M17-34C13-25 17-14 8-5" />
+	</g>
+{/snippet}
+
+<!-- Un ala del Ayuntamiento, la izquierda: los despachos cerrados de la galería, su barandilla y el mostrador de abajo. -->
+{#snippet ala()}
+	{#each [26, 118, 210] as x, i (x)}
+		<path class="marmol pulido" d="M{x - 9} 200V68H{x - 14}V58H{x + 76}V68H{x + 71}V200Z" />
+		<path class="madera oscura" d="M{x} 104H{x + 62}V200H{x}Z" />
+		<path class={i === 1 ? 'ventana' : 'hueco'} d="M{x} 76H{x + 62}V98H{x}Z" />
+		<path class="tirante fino" d="M{x + 31} 76V98M{x + 31} 104V200" />
+		<path class="talla" d="M{x + 6} 140h19v50h-19zM{x + 37} 140h19v50h-19z" />
+		<path class="rotulo" d="M{x + 5} 114H{x + 57}V130H{x + 5}Z" />
+		<circle class="oro" cx={x + 37} cy="158" r="3.5" />
+	{/each}
+	<path class="marmol pulido" d={serie(17).map((i) => balaustre(10 + i * 20, 173)).join('')} />
+	<path class="marmol pulido" d="M0 164H366V174H0ZM0 197H366V206H0Z" />
+	<path class="marmol hondo" d="M0 206H366V213H0Z" />
+	<path class="marmol" d="M0 366H318V440H0Z" />
+	<path class="marmol hondo" d="M0 366H318V372H0ZM0 432H318V440H0ZM44 382h112v42h-112zM184 382h112v42h-112z" />
+	<path class="marmol pulido" d="M16 352H324V366H16Z" />
+	<path class="vetas" d="M0 262C16 270 18 292 36 300M58 392C82 396 96 410 130 414M200 420C224 402 250 408 280 390M306 236C296 252 316 270 306 296" />
+{/snippet}
+
+<!-- Una ventanilla del Ayuntamiento, con lo que atiende puesto en su letrero: 112 de ancho, desde x = 0. -->
+{#snippet taquilla(que: string, abierta: boolean)}
+	<path class="marmol pulido" d="M-10 250H122V352H-10Z" />
+	{#if abierta}
+		<path class="ventana" d="M0 280H112V352H0Z" />
+		<path class="estantes" d="M6 288H40V312H6ZM74 288H106V312H74ZM6 318H34V338H6Z" />
+		<path class="tirante fino" d="M13 288V312M20 288V312M29 288V312M82 288V312M92 288V312M99 288V312M15 318V338M25 318V338" />
+		<path class="filete" d="M38 280V352M76 280V352" />
+		<path class="hueco" d="M44 340H70V352H44Z" />
+		<circle class="ventanilla" cx="57" cy="312" r="9" />
+	{:else}
+		<path class="hueco" d="M0 280H112V352H0Z" />
+		<path class="persiana" d={serie(9).map((n) => `M0 ${285 + n * 8}H112`).join('')} />
+		<path class="rotulo" d="M14 299H98V335H14Z" />
+		<path class="tirante fino" d="M32 299 56 284 80 299" />
+		<text class="tinta letra" x="56" y="313.500">Vuelva</text>
+		<text class="tinta letra" x="56" y="329">mañana</text>
+	{/if}
+	<path class="marco laton" d="M0 280H112V352H0Z" />
+	<path class="cerca" d="M-6 254H118V277H-6Z" />
+	<path class="filete" d="M-3 257H115V274H-3Z" />
+	<text class="letra" x="56" y="271.500">{que}</text>
+{/snippet}
+
+<!-- El tramo de arriba de la escalera, el de la izquierda: del descansillo a la galería, con su barandilla. -->
+{#snippet subida()}
+	<path class="marmol hondo" d="M360 214H378L484 326V440H360Z" />
+	<path class="marmol" d="M360 262 420 326V440H360Z" />
+	<path class="marmol pulido" d="M484 318{serie(10).map(() => 'h-12.200v-11.400').join('')}V222L484 336Z" />
+	<path class="marmol pulido" d={serie(6).map((i) => balaustre(377 + i * 17, 182 + i * 15.9)).join('')} />
+	<path class="pasamanos" d="M360 166 480 278" />
+{/snippet}
+
 <svg
 	viewBox="0 0 1200 520"
 	preserveAspectRatio={franja ? 'xMidYMid slice' : 'xMidYMax slice'}
@@ -366,7 +434,7 @@
 			<stop class="cielo-bajo" offset="1" />
 		</linearGradient>
 		<radialGradient id="{id}-halo">
-			<stop class={['halo', { escaparate: [3, 4, 5, 6, 7, 8].includes(Number(parada)) }]} offset="0" />
+			<stop class={['halo', { escaparate: [3, 4, 5, 6, 7, 8, 9].includes(Number(parada)) }]} offset="0" />
 			<stop class="halo-fin" offset="1" />
 		</radialGradient>
 		{#if parada === 4}
@@ -1065,6 +1133,112 @@
 		<!-- Las arañas. -->
 		<g transform="translate(600 92)">{@render arana()}</g>
 		<g transform="translate(236 196) scale(.86)">{@render arana()}</g>
+	{:else if parada === 9}
+		<!-- El vestíbulo: la cúpula de cristal, la escalera con su reloj, los despachos de arriba y las ventanillas de abajo. -->
+		<path class="cupula" d="M400 0H800V150H400Z" />
+		<path class="estrellas" d="M474 104h.1M524 66h.1M566 112h.1M580 58h.1M628 98h.1M640 44h.1M690 60h.1M686 116h.1M748 108h.1M722 74h.1M438 118h.1" />
+		<path
+			class="nervios"
+			d="M404 138A196 124 0 0 1 796 138M600 14V138{[56, 108, 152, 182].map((r) => `M${600 - r} 138A${r} 124 0 0 1 ${600 + r} 138`).join('')}M419 92Q600 66 781 92M470 44Q600 26 730 44"
+		/>
+		<path class="nervios relleno" d="M572 10H628L622 24H578Z" />
+		<path class="marmol" fill-rule="evenodd" d="M0 0H1200V440H0ZM404 138A196 124 0 0 1 796 138Z" />
+		<path class="moldura" d="M397 138A203 131 0 0 1 803 138" />
+		<path class="marmol pulido" d="M360 138H840V152H360ZM360 166H840V171H360Z" />
+		<path class="marmol hondo" d={serie(24).map((i) => `M${366 + i * 20} 152h10v9h-10z`).join('')} />
+		<path class="marmol pulido" d="M0 26H362V40H0ZM838 26H1200V40H838Z" />
+		<path class="marmol hondo" d={serie(36).map((i) => `M${(i < 18 ? 4 : 484) + i * 20} 40h10v8h-10z`).join('')} />
+		{@render ala()}
+		<g transform="translate(1200) scale(-1 1)">{@render ala()}</g>
+		{#each [[170, 300, 130], [1030, 300, 130], [342, 244, 130], [858, 244, 130]] as const as [x, y, r] (x)}{@render farola(x, y, r)}{/each}
+		{#each [57, 149, 241, 959, 1051, 1143] as x (x)}<text class="tinta chico" {x} y="126">Privado</text>{/each}
+		<!-- El descansillo, con el reloj donde otros ponen un retrato. -->
+		<path class="marmol hondo" d="M508 186H692V318H508Z" />
+		<path class="marmol" d="M514 192H686V318H514Z" />
+		<path class="vetas" d="M520 214C544 220 540 244 556 258M644 300C660 284 672 286 682 270M392 188C404 196 402 204 416 212M806 186C796 196 800 208 786 218" />
+		<path class="marmol pulido" d="M488 180H508V318H488ZM692 180H712V318H692ZM482 171H514V181H482ZM686 171H718V181H686Z" />
+		{@render subida()}
+		<g transform="translate(1200) scale(-1 1)">{@render subida()}</g>
+		{#each [500, 700] as x (x)}
+			{@render farola(x, 234, 120)}
+			{@render aplique(x, 250, 0.9)}
+		{/each}
+		<circle class="oro" cx="600" cy="236" r="38" />
+		<circle class="esfera" cx="600" cy="236" r="33" />
+		<circle class="horas" cx="600" cy="236" r="28" />
+		<path class="tirante grueso" d="M600 236V213M600 236 585 227" />
+		<path class="oro" d="M562 282H638V287H562ZM574 276H626V282H574Z" />
+		<!-- El suelo, con su rosa de mármoles, y la escalera, con su alfombra. -->
+		<path class="marmol hondo" d="M0 440H1200V520H0Z" />
+		<path class="juntas" d="M0 462H1200M0 490H1200{serie(15).map((i) => i - 7).filter((i) => i).map((i) => `M${600 + i * 92} 440L${600 + i * 138} 520`).join('')}" />
+		<ellipse class="marmol" cx="600" cy="478" rx="330" ry="34" />
+		<ellipse class="marmol hondo" cx="600" cy="480" rx="296" ry="28" />
+		<path class="marmol" d="M400 461 600 473 800 461 700 480 800 501 600 488 400 501 500 480Z" />
+		<path class="marmol pulido" d="M600 508 642 489 880 480 642 471H558L320 480 558 489Z" />
+		<path class="marmol" d="M482 318H718L{600 + tramo(456)} 456H{600 - tramo(456)}Z" />
+		<path class="marmol hondo" d={PELDANOS.slice(0, 9).map((y) => deLadoALado(y + 4, 2.5, tramo(y))).join('')} />
+		<path class="marmol pulido" d="{deLadoALado(314, 12, 124)}{PELDANOS.map((y) => deLadoALado(y, 4, tramo(y))).join('')}" />
+		<path class="moqueta" d="M544 314H656L{600 + tramo(460, 56, 0.24)} 460H{600 - tramo(460, 56, 0.24)}Z" />
+		<path class="huella" d={PELDANOS.map((y) => deLadoALado(y, 4, tramo(y, 56, 0.24))).join('')} />
+		<path class="filete" d="{PELDANOS.slice(0, 9).map((y) => `M${(597 - tramo(y, 56, 0.24)).toFixed(1)} ${(y + 6).toFixed(1)}H${(603 + tramo(y, 56, 0.24)).toFixed(1)}`).join('')}M551 314 {608 - tramo(460, 56, 0.24)} 460M649 314 {592 + tramo(460, 56, 0.24)} 460" />
+		{#each [1, -1] as lado (lado)}
+			<g transform="translate(600) scale({lado} 1)">
+				<path class="balaustres" d={serie(7).map((i) => `M${130 + i * 9.5} ${296 + i * 13.5}V${(326 + i * 17.6).toFixed(1)}`).join('')} />
+				<path class="pasamanos" d="M122 280 200 392" />
+				<path class="marmol pulido" d="M110 274H134V326H110ZM107 268H137V276H107ZM184 392H220V464H184ZM178 384H226V394H178ZM178 456H226V466H178Z" />
+				<path class="marmol hondo" d="M192 402H212V448H192Z" />
+				{@render farola(202, 330, 140)}
+				<path class="oro" d="M192 384C194 374 200 374 199 364V352H205V364C204 374 210 374 212 384ZM190 344H214L209 353H195Z" />
+				<circle class="bombilla" cx="202" cy="329" r="16" />
+			</g>
+			<g transform="translate({600 + lado * 202} 486) scale(1 .22)">{@render farola(0, 0, 130)}</g>
+		{/each}
+		<!-- El letrero grande, el número por el que van y las cuatro ventanillas. -->
+		<path class="cerca" d="M26 217H314V247H26Z" />
+		<path class="filete" d="M31 221H309V243H31Z" />
+		<text class="publico" x="170" y="239">Atención al público</text>
+		<path class="cerca" d="M926 217H1134V247H926Z" />
+		<path class="filete" d="M931 221H1129V243H931Z" />
+		<text class="publico" x="984" y="239">Turno</text>
+		{#each ['0', '8', '7'] as cifra, i (i)}
+			<path class="rotulo" d="M{1040 + i * 27} 223h24v18h-24z" />
+			<path class="casillas" d="M{1040 + i * 27} 232h24" />
+			<text class="tinta menor" x={1052 + i * 27} y="239">{cifra}</text>
+		{/each}
+		<g transform="translate(44)">{@render taquilla('Padrón', true)}</g>
+		<g transform="translate(184)">{@render taquilla('Pólizas', true)}</g>
+		<g transform="translate(904)">{@render taquilla('Urbanismo', false)}</g>
+		<g transform="translate(1044)">{@render taquilla('Registro', true)}</g>
+		<!-- Encima de los mostradores: el tampón y su sello, el timbre y las instancias, por triplicado. -->
+		<path class="baquelita" d="M60 344H96V352H60Z" />
+		<path class="toldo" d="M63 341H93V345H63Z" />
+		<path class="madera clara" d="M103 344H127V352H103ZM110 344C113 336 108 334 109 327 110 319 120 319 121 327 122 334 117 336 120 344Z" />
+		<path class="oro" d="M204 352C204 338 230 338 230 352ZM215 333H219V340H215Z" />
+		<path class="rotulo" d="M1056 344H1098V352H1056ZM1060 337H1101V344H1060ZM1054 330H1096V337H1054Z" />
+		<path class="tirante fino" d="M1056 344H1101M1054 337H1101" />
+		<!-- Las dos columnas, de abajo arriba. -->
+		{#each [342, 858] as x (x)}
+			<path class="marmol pulido" d="M{x - 22} 60H{x + 22}V424H{x - 22}ZM{x - 32} 40H{x + 32}L{x + 24} 62H{x - 24}ZM{x - 30} 424H{x + 30}V446H{x - 30}Z" />
+			<path class="estrias" d="M{x - 12} 66V418M{x} 66V418M{x + 12} 66V418M{x - 24} 62H{x + 24}M{x - 30} 432H{x + 30}" />
+			{@render farola(x, 244, 76)}
+			{@render aplique(x, 262)}
+		{/each}
+		{@render aplique(170, 316, 0.8)}
+		{@render aplique(1030, 316, 0.8)}
+		<!-- El banco de esperar, con un paraguas olvidado, y los legajos que nadie ha venido a buscar. -->
+		<path class="madera oscura" d="M58 440H72V484H58ZM258 440H272V484H258Z" />
+		<path class="madera" d="M50 390H280V402H50ZM54 408H276V420H54ZM60 384H72V436H60ZM258 384H270V436H258Z" />
+		<path class="madera clara" d="M44 432H286V443H44Z" />
+		<path class="cerca" d="M218 384 226 392 208 466 204 482 201 465Z" />
+		<path class="tirante doble" d="M223 388 227 370C229 360 217 358 215 367" />
+		{#each [[946, 456, 104], [958, 428, 88], [950, 404, 92]] as const as [x, y, ancho] (y)}
+			<path class="toldo" d="M{x - 4} {y + 18}h{ancho + 8}v8h-{ancho + 8}zM{x - 4} {y - 2}h{ancho + 8}v6h-{ancho + 8}z" />
+			<path class="rotulo" d="M{x} {y + 4}h{ancho}v14h-{ancho}z" />
+			<path class="casillas" d="M{x} {y + 9}h{ancho}M{x} {y + 14}h{ancho}" />
+			<path class="filete" d="M{x + ancho / 2} {y - 2}v28" />
+		{/each}
+		<!-- De día, lo que entra por la cúpula. -->
+		<path class="rayo de-la-cupula" d="M452 138H540L700 520H580ZM566 138H632L836 520H738ZM660 138H690L904 520H866Z" />
 	{:else}
 		<!-- La ciudad, con la cúpula del Banco Central al fondo. -->
 		{@render tejados()}
@@ -1615,6 +1789,78 @@
 		stroke: light-dark(#f4dfc8, #e2ae7c);
 		stroke-width: 3;
 		stroke-linecap: round;
+	}
+	/* El Ayuntamiento: mármol por todas partes, del color de la piedra y no del de la noche, y la alfombra de las visitas. */
+	.marmol {
+		fill: light-dark(#ddd4c2, #3b382f);
+	}
+	.marmol.pulido {
+		fill: light-dark(#f6f0e2, #6f6857);
+	}
+	.marmol.hondo {
+		fill: light-dark(#bfb39b, #28261f);
+	}
+	.vetas,
+	.juntas,
+	.estrias {
+		fill: none;
+		stroke: light-dark(#c9bda6, #4f4a3d);
+		stroke-width: 2;
+		stroke-linecap: round;
+	}
+	.juntas {
+		stroke: light-dark(#ddd4c2, #3b382f);
+		stroke-width: 3;
+	}
+	.estrias {
+		stroke: light-dark(#d3c9b4, #4d4839);
+		stroke-width: 3.5;
+	}
+	.moldura,
+	.pasamanos,
+	.balaustres {
+		fill: none;
+		stroke: light-dark(#f6f0e2, #6f6857);
+		stroke-width: 14;
+	}
+	.pasamanos {
+		stroke-width: 10;
+	}
+	.balaustres {
+		stroke-width: 5;
+	}
+	.cupula {
+		fill: light-dark(#cfe7ee, #14303f);
+	}
+	.estrellas {
+		fill: none;
+		stroke: light-dark(transparent, #f6e3b0);
+		stroke-width: 3.5;
+		stroke-linecap: round;
+	}
+	/* El cobre de fuera, que se ha puesto verde. */
+	.nervios {
+		fill: none;
+		stroke: light-dark(#6ea394, #3f7768);
+		stroke-width: 5;
+	}
+	.nervios.relleno {
+		fill: light-dark(#6ea394, #3f7768);
+	}
+	.moqueta {
+		fill: light-dark(#a6414b, #7a2531);
+	}
+	.publico {
+		font-size: 22px;
+	}
+	.de-la-cupula {
+		opacity: 0.75;
+	}
+	.huella {
+		fill: light-dark(rgb(255 255 255 / 0.2), rgb(255 210 170 / 0.18));
+	}
+	.estantes {
+		fill: light-dark(#b9a27c, #a4682f);
 	}
 	/* De noche, la luz de los escaparates en la acera; a mediodía, la sombra corta de toldos, rótulos y cornisas. */
 	.luz {

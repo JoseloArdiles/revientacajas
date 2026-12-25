@@ -2,8 +2,8 @@
 // no se note que se repite. Nada de silbatos ni de perros aquí: al tercer bucle ya cansan. En el Mercado hay pasos y una
 // báscula; en la Calle de los Oficios, una lima y una máquina de coser; en las Cocheras, un tranvía que toma la curva y
 // su campana; en el Puerto, un cabo que se tensa, una grúa y una sirena de niebla; en el Archivo, alguien que pasa
-// páginas, un cajón y un sello; en la Jefatura, un teléfono y una radio, y en el Casino, una ruleta, unas fichas y un
-// vaso, pero tan flojos que hay que buscarlos.
+// páginas, un cajón y un sello; en la Jefatura, un teléfono y una radio; en el Casino, una ruleta, unas fichas y un
+// vaso, y en el Ayuntamiento, una ventanilla que se abre y unos sellos, pero tan flojos que hay que buscarlos.
 //
 // La lluvia no es ruido: son miles de golpes pequeños. Lo que la distingue del siseo de una radio es que se oyen
 // sueltas las gotas de cerca, cada una en su sitio y con la nota de lo que moja: chapa, cristal, un charco.
@@ -417,6 +417,49 @@ function vaso(azar, sitio, cuando, volumen, lado) {
 	const barra = golpear(azar, [[176, 1, 0.08], [338, 0.6, 0.05], [702, 0.25, 0.025]], { blando: 1.6, varia: 0.05 });
 	sitio.poner(barra, cuando, volumen, lado);
 	sitio.poner(cristal, cuando + 0.004, volumen * 0.5, lado);
+}
+
+/** Alguien que cruza un suelo de mármol: el tacón, que es lo que retumba, y la suela detrás. Va de un lado a otro. */
+function pasos(azar, sitio, cuando, cuantos, { cada, volumen, de, a, lejos }) {
+	const tacon = varias(6, () => golpear(azar, [[186, 0.8, 0.05], [412, 1, 0.034], [905, 0.6, 0.02], [1720, 0.25, 0.01]], { blando: 0.6, roce: 0.16, tono: 1900, varia: 0.05 }));
+	const suela = varias(4, () => golpear(azar, [[148, 1, 0.04], [330, 0.5, 0.025]], { blando: 1.8, roce: 0.08, tono: 1400, varia: 0.06 }));
+	for (let i = 0; i < cuantos; i++) {
+		const camino = i / Math.max(1, cuantos - 1);
+		const t = cuando + i * cada + azar.entre(-0.02, 0.02);
+		const suena = volumen * lejos(camino) * azar.entre(0.8, 1);
+		sitio.poner(tacon[i % 6], t, suena * (i % 2 ? 0.88 : 1), de + (a - de) * camino);
+		sitio.poner(suela[i % 4], t + azar.entre(0.07, 0.09), suena * 0.45, de + (a - de) * camino);
+	}
+}
+
+/** Todo por triplicado: tres veces el tampón y tres veces el papel, y la última con más ganas. */
+function triplicado(azar, donde, cuando, volumen, lado) {
+	for (const [i, cuanto] of [0.8, 0.85, 1].entries()) sello(azar, donde, cuando + i * 0.94, volumen * cuanto, lado);
+}
+
+/** Una ventanilla de guillotina: salta el pestillo, el bastidor sube a tirones, con su cristal temblando, y da arriba. */
+function ventanilla(azar, donde, cuando, volumen, lado) {
+	donde.poner(golpear(azar, [[620, 1, 0.03], [1390, 0.6, 0.018], [2240, 0.25, 0.01]], { blando: 0.5, roce: 0.1, tono: 2000 }), cuando, volumen * 0.5, lado);
+	const dura = 0.8;
+	const guias = tirones(azar, dura, (t) => 42 + 95 * Math.sin((Math.PI * t) / dura), 0.35);
+	const bastidor = resonar(guias, [[174, 1, 0.035], [342, 0.8, 0.026], [655, 0.45, 0.016], [1480, 0.22, 0.02], [2130, 0.1, 0.014]]);
+	donde.poner(conForma(bastidor, porPuntos([[0, 0], [0.2, 0.7], [0.62, 1], [dura, 0]])), cuando + 0.3, volumen * 0.15, lado);
+	const tope = [[118, 1, 0.13], [231, 0.8, 0.09], [447, 0.4, 0.05], [1510, 0.12, 0.05]];
+	donde.poner(golpear(azar, tope, { blando: 1.5, varia: 0.05 }), cuando + 1.07, volumen, lado);
+}
+
+/**
+ * El siguiente: zumba la chicharra y caen las tres paletas del número. No es una campanilla a propósito: en la caja, la
+ * campanilla quiere decir «no compila».
+ */
+function turno(azar, donde, cuando, volumen, lado) {
+	const dura = 0.46;
+	const armadura = resonar(tirones(azar, dura, () => 100, 0.004), [[300, 0.8, 0.012], [610, 1, 0.01], [1120, 0.5, 0.007], [1900, 0.15, 0.004]]);
+	donde.poner(conForma(armadura, porPuntos([[0, 0], [0.03, 1], [dura - 0.06, 0.9], [dura, 0]])), cuando, volumen * 0.2, lado);
+	for (const [luego, cuanto] of [[0.78, 1], [0.9, 0.8], [0.99, 0.9]]) {
+		const paleta = golpear(azar, [[540, 1, 0.02], [1180, 0.7, 0.012], [2050, 0.3, 0.007]], { blando: 0.6, roce: 0.22, tono: 1900, varia: 0.06 });
+		donde.poner(paleta, cuando + luego, volumen * 0.55 * cuanto, lado);
+	}
 }
 
 /** Le pone el eco del sitio a todo lo que hay puesto. */
@@ -835,6 +878,53 @@ export const LUGARES = {
 			// Y los que ya ni se distinguen, en los salones de al lado.
 			s.sumar(cortina(azar, T, 190, 900, 0.35), 0.035);
 			s.sumar(cortina(azar, T, 70, 230, 0.4), 0.03);
+			return s.canales;
+		}
+	},
+	/**
+	 * El Ayuntamiento: un vestíbulo de mármol, donde cada ruido tarda tres segundos en irse. En una vuelta pasa una historia muy
+	 * pequeña: a la derecha se abre una ventanilla, zumba el turno, alguien cruza hasta ella y le sellan lo suyo por
+	 * triplicado. A la izquierda sellan a su ritmo, y otro sube la escalera sin prisa. Los que esperan hablan bajo.
+	 */
+	p09: {
+		nombre: 'p09_ambiente',
+		subtitulo: 'un vestíbulo de mármol; pasos y sellos de goma',
+		opus: '40k',
+		aac: '64k',
+		hacer(azar) {
+			const T = 36;
+			const s = new Sitio(T);
+			// Lo de cerca. El mármol devuelve los chasquidos, pero las ventanillas están a unos pasos.
+			const sala = new Sitio(T);
+			triplicado(azar, sala, 1.2, 0.2, 0.2);
+			ventanilla(azar, sala, 8.3, 0.15, 0.74);
+			turno(azar, sala, 10.7, 0.16, 0.7);
+			pasos(azar, sala, 12.6, 9, { cada: 0.57, volumen: 0.3, de: 0.38, a: 0.72, lejos: () => 1 });
+			hoja(azar, sala, 18.6, 0.075, 0.74);
+			triplicado(azar, sala, 20.1, 0.22, 0.75);
+			triplicado(azar, sala, 31.7, 0.17, 0.22);
+			hoja(azar, sala, 5.7, 0.07, 0.24);
+			s.sumar(sala.canales.map((c) => filtrar(filtrar(c, 'graves', 2500, EN_BUCLE), 'graves', 3800, EN_BUCLE)), 0.62);
+			// La escalera, al fondo: catorce peldaños, cada vez más lejos.
+			const lejos = new Sitio(T);
+			pasos(azar, lejos, 23.4, 14, { cada: 0.63, volumen: 0.26, de: 0.46, a: 0.34, lejos: (camino) => 1 - 0.7 * camino });
+			reloj(azar, lejos, { golpes: 30, caja: [[176, 1, 0.09], [305, 0.7, 0.06], [690, 0.35, 0.03]], volumen: 0.07, lado: 0.5, cojea: 0.015 });
+			s.sumar(lejos.canales.map((c) => filtrar(c, 'graves', 1500, EN_BUCLE)), 0.5);
+			// El eco, que es el sitio: piedra por todas partes y una cúpula encima.
+			conEco(s, { cola: 3.1, brillo: 1800 }, 0.45);
+			// La cola: seis personas que hablan bajo, y la piedra, que las junta.
+			const gente = new Sitio(T);
+			for (let i = 0; i < 6; i++) {
+				const [voz, boca] = i % 2 ? [azar.entre(178, 226), 1.16] : [azar.entre(98, 136), 1];
+				charlar(azar, gente, { voz, boca, volumen: azar.entre(0.5, 1), lado: 0.15 + 0.14 * ((i * 5) % 6) });
+			}
+			const bajo = gente.canales.map((c) => filtrar(filtrar(c, 'graves', 520, EN_BUCLE), 'graves', 900, EN_BUCLE));
+			s.sumar(bajo, 0.011);
+			const junto = bajo[0].map((m, i) => (m + bajo[1][i]) / 2);
+			s.sumar(eco(junto, { cola: 3.1, brillo: 1300, ...EN_BUCLE }), 0.02);
+			// El aire de la cúpula y, detrás del cristal, la ciudad.
+			s.sumar(cortina(azar, T, 180, 1100, 0.3), 0.024);
+			s.sumar(cortina(azar, T, 70, 230, 0.4), 0.06);
 			return s.canales;
 		}
 	}
