@@ -493,5 +493,66 @@ export function bombo(azar, _, __, fuerza) {
 	return golpear(azar, parche, { blando: 4, varia: 0.015 }).map((m) => m * fuerza);
 }
 
+// --- Los de la sala de telégrafos -----------------------------------------------------------------------------------
+
+/** El morse de las letras que hacen falta. */
+const MORSE = { B: '-...', E: '.', H: '....', M: '--', R: '.-.', U: '..-' };
+
+/**
+ * Una palabra en morse, como la da el reglamento: `[cuándo, cuánto]`, contando en puntos. Una raya dura tres; entre dos
+ * señales hay uno de silencio, y entre dos letras, tres.
+ */
+export function enMorse(palabra) {
+	const senales = [];
+	let ahora = 0;
+	for (const letra of palabra) {
+		for (const signo of MORSE[letra]) {
+			const dura = signo === '-' ? 3 : 1;
+			senales.push([ahora, dura]);
+			ahora += dura + 1;
+		}
+		ahora += 2;
+	}
+	return senales;
+}
+
+/**
+ * El manipulador de un telégrafo sobre su tabla. No pita: da un clic al bajar y un clac, más grave, al volver, y por lo que
+ * tarda el segundo se sabe si ha sido un punto o una raya. Así lo leían de oído los telegrafistas de antes.
+ */
+export function manipulador(azar, _, dura, fuerza) {
+	const baja = golpear(azar, [[310, 0.8, 0.05], [642, 1, 0.045], [1180, 0.5, 0.028], [1960, 0.2, 0.014]], { blando: 0.7, roce: 0.08, tono: 1900, varia: 0.012 });
+	const sube = golpear(azar, [[236, 1, 0.06], [488, 0.8, 0.045], [905, 0.35, 0.026]], { blando: 1, varia: 0.012 });
+	const salida = vacio(dura + 0.08);
+	const vuelve = Math.round(dura * RITMO);
+	baja.forEach((m, i) => i < salida.length && (salida[i] += m * fuerza));
+	sube.forEach((m, i) => vuelve + i < salida.length && (salida[vuelve + i] += m * 0.5 * fuerza));
+	return salida;
+}
+
+/**
+ * La familia del violín, ahora con arco. El arco agarra la cuerda y la suelta una vez por vuelta, y por eso lleva todos los
+ * armónicos: la caja decide cuáles se oyen. Son dos que tocan lo mismo sin llegar a ir iguales, y uno lleva la voz. El arco
+ * entra despacio, sin morder: detrás de esto hay alguien leyendo.
+ */
+const arco = ({ madera, brillo }) => (azar, nota, dura, fuerza) => {
+	const cierra = 0.24;
+	const larga = Math.max(0.2, dura);
+	const forma = porPuntos([[0, 0], [0.13, 0.8], [Math.max(0.17, larga * 0.45), 1], [Math.max(0.19, larga * 0.88), 0.82], [larga + cierra, 0]]);
+	const caja = (f) => 0.3 + madera.reduce((s, [en, ancho, cuanto]) => s + cuanto * Math.exp(-(((f - en) / ancho) ** 2)), 0);
+	const pesos = Array.from({ length: 19 }, (_, n) => n && n ** -0.75 * caja(n * nota) * Math.exp(-(n * nota) / (brillo * (0.8 + 0.5 * fuerza))));
+	const salida = vacio(larga + cierra);
+	for (const [volumen, afina] of [[0.75, azar.entre(-0.0008, 0)], [0.3, azar.entre(0.0006, 0.0018)]]) {
+		const [fase, prisa] = [azar.entre(0, 6), azar.entre(4.8, 5.5)];
+		const vibra = (t) => 0.0028 * Math.min(1, Math.max(0, t - 0.35) / 0.6) * Math.sin(2 * Math.PI * prisa * t + fase);
+		const suena = soplar(larga + cierra, nota * (1 + afina), 18, (t) => 1 + vibra(t), (n, t) => pesos[n] * Math.max(0, forma(t)) ** (1 + n * 0.08));
+		suena.forEach((m, i) => (salida[i] += m * volumen));
+	}
+	const crin = entreFrecuencias(ruido(azar, larga + cierra), 500, 2000);
+	return salida.map((m, i) => fuerza * (m + crin[i] * 0.012 * forma(i / RITMO)));
+};
+export const violines = arco({ madera: [[285, 70, 0.6], [470, 140, 0.9], [980, 380, 0.4]], brillo: 1000 });
+export const violonchelos = arco({ madera: [[106, 40, 0.5], [205, 80, 0.9], [370, 140, 0.8], [700, 260, 0.35]], brillo: 720 });
+
 /** Las que no tocan notas. */
-export const PERCUSION = [barrido, toque, tic, tac, martillo, lima, junta, casco, caja, macho, hembra, maracas, bombo];
+export const PERCUSION = [barrido, toque, tic, tac, martillo, lima, junta, casco, caja, macho, hembra, maracas, bombo, manipulador];

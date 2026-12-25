@@ -3,12 +3,12 @@
 // báscula; en la Calle de los Oficios, una lima y una máquina de coser; en las Cocheras, un tranvía que toma la curva y
 // su campana; en el Puerto, un cabo que se tensa, una grúa y una sirena de niebla; en el Archivo, alguien que pasa
 // páginas, un cajón y un sello; en la Jefatura, un teléfono y una radio; en el Casino, una ruleta, unas fichas y un
-// vaso; en el Ayuntamiento, una ventanilla que se abre y unos sellos, y en el Gran Hotel, un ascensor, un timbre y un piano
-// en el salón, pero tan flojos que hay que buscarlos.
+// vaso; en el Ayuntamiento, una ventanilla que se abre y unos sellos; en el Gran Hotel, un ascensor, un timbre y un piano en
+// el salón, y en Correos, un telégrafo y un tubo neumático, pero tan flojos que hay que buscarlos.
 //
 // La lluvia no es ruido: son miles de golpes pequeños. Lo que la distingue del siseo de una radio es que se oyen
 // sueltas las gotas de cerca, cada una en su sitio y con la nota de lo que moja: chapa, cristal, un charco.
-import { hercios, piano } from './instrumentos.mjs';
+import { enMorse, hercios, piano } from './instrumentos.mjs';
 import {
 	BARRA,
 	barrer,
@@ -558,6 +558,80 @@ function pianoLejos(azar, segundos, notas) {
 	return salon.datos;
 }
 
+/**
+ * Una clasificadora: a cada vuelta, una uña empuja una carta, los rodillos se la llevan y cae en su casilla. Da `vueltas`
+ * enteras en el bucle, y a ratos va más llena: entonces se la oye más.
+ */
+function clasificadora(azar, sitio, { vueltas, nota, volumen, lado }) {
+	const cada = sitio.segundos / vueltas;
+	const golpe = (blando, partes) => varias(5, () => golpear(azar, partes.map(([p, v, c]) => [nota * p, v, c]), { blando, roce: 0.1, tono: 1700, varia: 0.04 }));
+	const unna = golpe(1.6, [[1, 1, 0.07], [1.9, 0.7, 0.045], [3.7, 0.3, 0.022]]);
+	const rodillo = golpe(0.7, [[3.1, 0.8, 0.026], [5.6, 1, 0.018], [9.2, 0.4, 0.01]]);
+	const carta = varias(6, () => {
+		const cae = golpear(azar, [[azar.entre(520, 700), 1, 0.012], [azar.entre(1200, 1700), 0.6, 0.007]], { blando: 0.7, roce: 0.35, tono: 1900 });
+		return new Lienzo(0.12).poner(conForma(entreFrecuencias(ruido(azar, 0.07), 600, 2200), porPuntos([[0, 0], [0.05, 0.3], [0.07, 0]]))).poner(cae, 0.06).datos;
+	});
+	const carga = racha(azar, sitio.segundos, 0.7);
+	for (let i = 0; i < vueltas; i++) {
+		const t = i * cada;
+		const suena = volumen * Math.max(0.35, carga(t));
+		sitio.poner(unna[i % 5], t + azar.entre(-0.006, 0.006), suena * azar.entre(0.8, 1), lado);
+		sitio.poner(rodillo[(i * 3) % 5], t + cada * 0.36 + azar.entre(-0.006, 0.006), suena * azar.entre(0.4, 0.6), lado);
+		// No siempre hay carta: por eso no parece una máquina de coser.
+		if (azar.uno() < 0.72) sitio.poner(carta[Math.floor(azar.entre(0, 6))], t + cada * azar.entre(0.55, 0.72), suena * azar.entre(0.3, 0.75), lado + azar.entre(-0.08, 0.08));
+	}
+}
+
+/**
+ * Alguien que transmite. Un punto dura `punto` segundos, y lo demás sale de ahí, pero es una mano: ninguna señal mide justo
+ * lo que tiene que medir. Es un pitido grave, que entra y sale en unos milisegundos para no chasquear. Devuelve cuándo acaba.
+ */
+function transmitir(azar, donde, cuando, palabra, { punto, nota, volumen, lado }) {
+	let acaba = cuando;
+	for (const [desde, cuanto] of enMorse(palabra)) {
+		const dura = cuanto * punto * azar.cerca(1, 0.06);
+		const giro = (2 * Math.PI * hercios(nota)) / RITMO;
+		const onda = vacio(dura).map((_, i) => Math.sin(giro * i) + 0.16 * Math.sin(2 * giro * i) + 0.05 * Math.sin(3 * giro * i));
+		const empieza = cuando + (desde + azar.entre(-0.1, 0.1)) * punto;
+		donde.poner(conForma(onda, porPuntos([[0, 0], [0.012, 1], [dura - 0.016, 0.94], [dura, 0]])), empieza, volumen, lado);
+		acaba = empieza + dura;
+	}
+	return acaba;
+}
+
+/**
+ * Un cartucho que viaja por el tubo neumático: el aire lo empuja, silba grave en el latón y pasa las uniones, y se le oye
+ * cruzar el techo, de `de` a `a`. Si llega aquí, levanta la tapa, cae en su bandeja y el tubo se queda soplando.
+ */
+function porElTubo(azar, sitio, cuando, { viaja, volumen, de, a, llega = true }) {
+	const lado = (t) => ((de + ((a - de) * Math.min(t, viaja)) / viaja) * Math.PI) / 2;
+	const poner = (sonido, luego, cuanto) =>
+		[Math.cos, Math.sin].forEach((parte, i) => sitio.lados[i].poner(conForma(sonido, (t) => parte(lado(t + luego))), cuando + luego, volumen * cuanto));
+	const cerca = llega ? porPuntos([[0, 0], [viaja * 0.5, 0.45], [viaja * 0.92, 1], [viaja, 0]]) : porPuntos([[0, 0], [0.12, 1], [viaja * 0.4, 0.5], [viaja, 0]]);
+	const aire = ruido(azar, viaja);
+	// Dos notas del mismo tubo, que suben y bajan con la prisa que lleva.
+	const prisa = (t) => 0.75 + 0.45 * Math.sin((Math.PI * t) / viaja);
+	for (const [nota, cuanto, q] of [[330, 1, 3], [690, 0.45, 4]]) poner(conForma(barrer(aire, (t) => nota * prisa(t), q), cerca), 0, 1.5 * cuanto);
+	const roza = resonar(tirones(azar, viaja, (t) => 55 * prisa(t), 0.4), [[410, 1, 0.02], [835, 0.7, 0.013], [1430, 0.3, 0.008]]);
+	poner(conForma(roza, cerca), 0, 0.08);
+	for (let t = 0.3; t < viaja - 0.15; t += 0.42) {
+		poner(golpear(azar, [[268, 1, 0.07], [540, 0.6, 0.05], [1090, 0.25, 0.03]], { blando: 1.2, varia: 0.05 }), t, 0.5 * cerca(t));
+	}
+	if (!llega) return;
+	poner(golpear(azar, [[320, 0.8, 0.05], [655, 1, 0.04], [1240, 0.45, 0.025]], { blando: 0.8, roce: 0.08, tono: 1800, varia: 0.04 }), viaja, 0.8);
+	for (const [luego, cuanto] of [[0.2, 1], [0.37, 0.4], [0.47, 0.2]]) {
+		poner(golpear(azar, [[128, 1, 0.11], [251, 0.8, 0.09], [585, 0.4, 0.1], [1015, 0.2, 0.08]], { blando: 1.8, varia: 0.04 }), viaja + luego, cuanto);
+	}
+	poner(conForma(barrer(ruido(azar, 0.9), (t) => 420 - 220 * t, 1.6), porPuntos([[0, 0], [0.06, 0.8], [0.9, 0]])), viaja, 0.55);
+}
+
+/** Una saca llena que alguien deja caer en la tarima: cae entera, y luego se le asientan las cartas. */
+function saca(azar, donde, cuando, volumen, lado) {
+	donde.poner(golpear(azar, [[61, 1, 0.16], [104, 0.9, 0.12], [178, 0.5, 0.07], [330, 0.2, 0.04]], { blando: 7, varia: 0.05 }), cuando, volumen, lado);
+	const lona = conForma(entreFrecuencias(ruido(azar, 0.5), 220, 1300), porPuntos([[0, 0], [0.03, 1], [0.12, 0.35], [0.5, 0]]));
+	donde.poner(lona, cuando, volumen * 0.22, lado);
+}
+
 /** Le pone el eco del sitio a todo lo que hay puesto. */
 function conEco(sitio, opciones, volumen) {
 	const junto = sitio.canales[0].map((m, i) => (m + sitio.canales[1][i]) / 2);
@@ -1076,6 +1150,53 @@ export const LUGARES = {
 			s.sumar(gente.canales.map((c) => filtrar(filtrar(c, 'graves', 560, EN_BUCLE), 'graves', 950, EN_BUCLE)), 0.018);
 			s.sumar(cortina(azar, T, 180, 1000, 0.3), 0.03);
 			s.sumar(cortina(azar, T, 70, 230, 0.4), 0.06);
+			return s.canales;
+		}
+	},
+	/**
+	 * Correos y Telégrafos: una sala que no para. Dos clasificadoras traquetean, cada una a su paso; llega un cartucho por el
+	 * tubo y cae en su bandeja, y otro sale. El telégrafo dice, en morse de verdad, a catorce palabras por minuto:
+	 *
+	 *   .... . .-. .-. ..- -- -... .-. .        HERRUMBRE, el nombre de la ciudad
+	 *   .-.                                     R, «recibido», que contestan desde más lejos
+	 *
+	 * Pita en la, que cabe en casi cualquier acorde de la música: suenan a la vez. Quien no sepa morse no se pierde nada.
+	 */
+	p11: {
+		nombre: 'p11_ambiente',
+		subtitulo: 'clasificadoras que traquetean; un telégrafo, a lo lejos',
+		opus: '40k',
+		aac: '64k',
+		hacer(azar) {
+			const T = 36;
+			const s = new Sitio(T);
+			// Lo de la sala, a unos pasos: las máquinas, los tubos y quien trabaja entre ellos.
+			const sala = new Sitio(T);
+			clasificadora(azar, sala, { vueltas: 101, nota: 148, volumen: 0.1, lado: 0.2 });
+			clasificadora(azar, sala, { vueltas: 77, nota: 121, volumen: 0.085, lado: 0.82 });
+			porElTubo(azar, sala, 15.4, { viaja: 2.9, volumen: 0.15, de: 0.9, a: 0.36 });
+			porElTubo(azar, sala, 27.2, { viaja: 2.2, volumen: 0.1, de: 0.4, a: 0.05, llega: false });
+			hoja(azar, sala, 19.9, 0.1, 0.38);
+			pisadas(azar, sala, 20.8, 5, { cada: 0.58, volumen: 0.15, de: 0.4, a: 0.66 });
+			saca(azar, sala, 24, 0.17, 0.68);
+			pisadas(azar, sala, 30.6, 6, { cada: 0.55, volumen: 0.13, de: 0.7, a: 0.34 });
+			s.sumar(sala.canales.map((c) => filtrar(filtrar(c, 'graves', 2100, EN_BUCLE), 'graves', 3200, EN_BUCLE)), 0.6);
+			// Azulejo hasta arriba y techo de cristal: la sala devuelve bastante, pero está llena de papel.
+			conEco(s, { cola: 1.25, brillo: 1500 }, 0.32);
+			// El telégrafo, por los auriculares que alguien ha dejado en la mesa. Y quien contesta, a muchos kilómetros.
+			const linea = new Sitio(T);
+			const acaba = transmitir(azar, linea, 4.6, 'HERRUMBRE', { punto: 0.086, nota: 'la4', volumen: 1, lado: 0.6 });
+			transmitir(azar, linea, acaba + 0.9, 'R', { punto: 0.1, nota: 'la4', volumen: 0.45, lado: 0.54 });
+			s.sumar(linea.canales.map((c) => entreFrecuencias(c, 260, 1300, EN_BUCLE)), 0.011);
+			const [izquierda, derecha] = linea.canales;
+			s.sumar(eco(izquierda.map((m, i) => (m + derecha[i]) / 2), { cola: 1.1, brillo: 1200, ...EN_BUCLE }), 0.004);
+			// El motor de las cintas, en la, y el aire que sopla en los tubos.
+			const giro = (2 * Math.PI * Math.round(110 * T)) / (T * RITMO);
+			const empuja = racha(azar, T, 0.4);
+			const motor = vacio(T).map((_, i) => empuja(i / RITMO) * (Math.sin(giro * i) + 0.6 * Math.sin(2 * giro * i) + 0.25 * Math.sin(3 * giro * i) + 0.1 * Math.sin(5 * giro * i)));
+			s.poner(motor, 0, 0.0045, 0.5);
+			s.sumar(cortina(azar, T, 240, 1300, 0.35), 0.03);
+			s.sumar(cortina(azar, T, 70, 230, 0.4), 0.07);
 			return s.canales;
 		}
 	}

@@ -1,4 +1,4 @@
-// La música (plan 5.13.4): doce piezas de una sola pista, escritas aquí nota a nota.
+// La música (plan 5.13.4): trece piezas de una sola pista, escritas aquí nota a nota.
 //
 // Todas salen del mismo motivo, el de «El golpe del siglo»: re, la, mi, fa. Son los cuatro números de una combinación,
 // así que va a un lado, vuelve, y se queda en el último: tic, tic, tic y clac. Encaja en casi cualquier acorde de re
@@ -15,6 +15,7 @@ import {
 	casco,
 	clarinete,
 	contrabajo,
+	enMorse,
 	espanola,
 	flauta,
 	guitarra,
@@ -23,6 +24,7 @@ import {
 	junta,
 	lima,
 	macho,
+	manipulador,
 	maracas,
 	marimba,
 	martillo,
@@ -38,7 +40,9 @@ import {
 	vibrafono,
 	viola,
 	violin,
-	violonchelo
+	violines,
+	violonchelo,
+	violonchelos
 } from './instrumentos.mjs';
 import { sonoridad } from './medidas.mjs';
 import { acercar, db, eco, EN_BUCLE, filtrar, Lienzo, Sitio } from './sintesis.mjs';
@@ -209,6 +213,28 @@ const deSalon = (dibujo, acordes) =>
 	juntos(...acordes.split(' ').map((acorde, i) => TOQUES[dibujo[i]].replaceAll('A', acorde)));
 /** Las cuatro notas del motivo, desde el bajo de cada acorde: el estante lleno, que va de un sitio a otro. */
 const ESTANTE = 're2 la2 mi2 fa2 | sol2 re3 la2 si2 | do2 sol2 re2 mi2 | fa2 do3 sol2 la2 | sib1 fa2 do2 re2';
+
+/**
+ * Una palabra en morse, escrita como ritmo: un punto dura una semicorchea y lo demás sale de ahí. Da para esos compases, y
+ * `notas` dice qué se toca en cada uno, en los puntos y en las rayas. «HERRUMBRE» llena cinco y ninguna raya se parte.
+ */
+function alTelegrafo(palabra, compases, notas = () => ['x']) {
+	const senales = enMorse(palabra);
+	return juntos(...Array.from({ length: compases }, (_, compas) => {
+		const [punto, raya = punto] = notas(compas);
+		const escrito = [];
+		let ahora = 0;
+		for (const [cuando, dura] of senales.map(([t, d]) => [t - compas * 16, d]).filter(([t]) => t >= 0 && t < 16)) {
+			if (cuando > ahora) escrito.push(`-:${(cuando - ahora) / 4}`);
+			escrito.push(dura === 3 ? `${raya}:.75` : `${punto}:.25*0.8`);
+			ahora = cuando + dura;
+		}
+		if (ahora < 16) escrito.push(`-:${(16 - ahora) / 4}`);
+		return escrito.join(' ');
+	}));
+}
+/** Lo mismo para la viola: por compás, lo que toca en los puntos y, si es otra cosa, en las rayas. En el sexto calla. */
+const conAcordes = (...acordes) => alTelegrafo('HERRUMBRE', 6, (compas) => (acordes[compas] ?? '').split(' '));
 
 /** Un compás de la mano izquierda en El Puerto: el acorde, tres veces, y la última más corta. */
 const pasoLento = (acorde) => `${acorde}:1.5 ${acorde}:1.5*0.7 ${acorde}:1*0.6`;
@@ -991,6 +1017,70 @@ export const PIEZAS = {
 					veces(7, '-:3 x:.5*0.8 x:.5*0.5'), 'x:.5*0.8 x:.5*0.5 -:1 x:.5*0.7 x:.5*0.5 x:.5*0.8 x:.5',
 					veces(3, 'x:1*0.5 x:.5 x:.5*0.5 x:1*0.5 x:.5 x:.5*0.5 | x:1*0.5 x:1 x:1*0.5 x:.5 x:.5*0.5'), 'x:1*0.5 x:.5 x:.5*0.5 x:1*0.5 x:1', 'x:1*0.5 x:1*0.8 -:1 x:1*0.6'
 				)
+			}
+		]
+	},
+
+	/**
+	 * Correos y Telégrafos: una telegrafista y unas cuerdas. El manipulador dice «HERRUMBRE» en morse, en semicorcheas justas, y
+	 * en el compás que le sobra contestan de lejos con una R: «recibido». Los violines mandan las cuatro notas del motivo y los
+	 * violonchelos las devuelven del revés, fa, mi, la, re: un telegrama que vuelve a quien lo mandó. Luego, al contrario. En
+	 * fa mayor el manipulador descansa y la palabra la lleva la viola, en pizzicato. Al final, el que va y el que vuelve se
+	 * cruzan por el camino, y resulta que encajan. El último acorde pide el primero.
+	 */
+	p11: {
+		nombre: 'p11_musica',
+		subtitulo: 'música: cuerdas y percusión con ritmo de morse',
+		ritmo: { ppm: 90, pulsos: 4, compases: 24 },
+		sala: { cola: 1.7, brillo: 1900 },
+		voces: [
+			{
+				instrumento: violines, lado: 0.32, nivel: -21.5, eco: 1.4, ligado: 1, torpe: 0.012,
+				que: `
+					re4:2 la4:2 | mi4:1 fa4:3*0.9 | -:4 | -:4 | sol4:1 re5:1.5 la4:.5*0.9 sib4:1 | la4:2*0.9 sol4:1*0.8 mi4:1*0.7 |
+					-:4 | -:4 | sib4:3 la4:1*0.8 | re5:2 sol4:2*0.9 | fa4:2*0.9 la4:2 | sol4:2.5*0.8 -:1.5 |
+					fa4:2 do5:2 | sol4:1 la4:3*0.9 | -:4 | -:4 | sib4:1 la4:1*0.8 sol4:1*0.8 re5:1 | do#5:2*0.9 la4:1*0.8 mi4:1*0.7 |
+					re4:2 la4:2 | mi4:2 fa4:2 | sol4:2 re5:2 | la4:2 sib4:2 | fa4:2*0.9 re4:2*0.8 | mi4:2.5*0.7 -:1.5`
+			},
+			{
+				instrumento: violonchelos, lado: 0.68, nivel: -21.5, eco: 1.2, ligado: 1, torpe: 0.012,
+				que: `
+					-:4 | -:4 | fa3:3 mi3:1*0.8 | la3:2 re3:2*0.9 | re3:4*0.6 | do#3:2.5*0.7 -:1.5 |
+					re3:2 la3:2 | mi3:1 fa3:3*0.9 | mi3:4*0.6 | re3:4*0.6 | la2:4*0.6 | mi3:2*0.8 do#3:2*0.7 |
+					do3:4*0.6 | re3:4*0.6 | la3:2 sol3:2 | do4:2 fa3:2*0.9 | re3:4*0.7 | mi3:2*0.8 do#3:2*0.7 |
+					fa3:2 mi3:2 | la3:2 re3:2 | sib3:2 la3:2 | re3:2 sol3:2 | re3:2*0.9 sib2:2*0.8 | do#3:2.5*0.7 -:1.5`
+			},
+			{
+				// La misma palabra: los puntos abajo y las rayas, arriba.
+				instrumento: viola, lado: 0.46, nivel: -24.5, eco: 1.1, ligado: 1.1, torpe: 0.006,
+				que: juntos(
+					veces(6, '-:4'),
+					conAcordes('fa3+la3', 'sib3 sib3+re4', 'sol3+sib3 sol3+mi4', 'sol3+re4 sib3+re4', 'fa3+la3 la3+re4'),
+					conAcordes('la3+do4', 'la3 la3+re4', 're4 fa3+re4', 'la3 la3+do4', 'sol3+sib3 sib3+re4'),
+					conAcordes('la3', 'la3', 're4 sol3+re4', 'sol3+re4 re4', 'fa3+sib3 fa3+re4')
+				)
+			},
+			{
+				instrumento: contrabajo, nivel: -21.5, eco: 0.3, ligado: 0.95,
+				que: `
+					re2:2 la1:2*0.9 | do2:2 la1:2*0.9 | la1:2 do2:2*0.9 | sib1:2 fa2:2*0.9 | mi2:2 sib1:2*0.9 | la1:2 mi2:1*0.9 do#2:1*0.8 |
+					re2:2 fa2:2*0.9 | sib1:2 fa2:2*0.9 | do2:2 sol2:2*0.9 | sol1:2 sib1:2*0.9 | la1:2 re2:2*0.9 | la1:2 do#2:1*0.8 mi2:1*0.8 |
+					fa2:1.5 do2:.5*0.6 la1:2*0.9 | re2:1.5 la1:.5*0.6 re2:2*0.9 | sib1:1.5 fa2:.5*0.6 re2:2*0.9 | do2:1.5 do2:.5*0.6 la1:2*0.9 |
+					sol1:1.5 re2:.5*0.6 sib1:2*0.9 | la1:2 mi2:1*0.9 do#2:1*0.8 |
+					re2:2 la1:2*0.9 | do#2:2 re2:2*0.9 | sol1:2 re2:2*0.9 | fa2:2 sol2:2*0.9 | sib1:2 re2:2*0.9 | la1:2 mi2:1*0.8 la1:1*0.8`
+			},
+			{
+				instrumento: manipulador, lado: 0.42, nivel: -27, eco: 0.7, torpe: 0.004,
+				que: juntos(alTelegrafo('HERRUMBRE', 6), alTelegrafo('HERRUMBRE', 6), veces(6, '-:4'), alTelegrafo('HERRUMBRE', 6))
+			},
+			{
+				// La otra punta de la línea.
+				instrumento: manipulador, lado: 0.8, nivel: -34, eco: 2, torpe: 0.004,
+				que: juntos(veces(5, '-:4'), alTelegrafo('R', 1), veces(5, '-:4'), alTelegrafo('R', 1), veces(11, '-:4'), alTelegrafo('R', 1))
+			},
+			{
+				instrumento: barrido, lado: 0.42, nivel: -38, eco: 0.5, torpe: 0.012,
+				que: juntos(veces(12, 'x:2 x:2*0.8'), veces(6, 'x:1 x:1*0.8 x:1 x:1*0.8'), veces(6, 'x:2 x:2*0.8'))
 			}
 		]
 	}

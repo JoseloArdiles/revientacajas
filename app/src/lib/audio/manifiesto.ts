@@ -299,6 +299,23 @@ export const MANIFIESTO: Manifiesto = {
 				pista: { webm: '/audio/p10_musica.e52bc2d7.webm', m4a: '/audio/p10_musica.c24204bf.m4a' },
 				subtitulo: 'música: trío de piano, contrabajo y escobillas'
 			}
+		},
+		p11: {
+			ambiente: {
+				archivos: {
+					webm: '/audio/p11_ambiente.a09e3550.webm',
+					m4a: '/audio/p11_ambiente.bfbcafcd.m4a'
+				},
+				inicio: 0.1,
+				duracion: 36,
+				subtitulo: 'clasificadoras que traquetean; un telégrafo, a lo lejos'
+			},
+			musica: {
+				ritmo: { ppm: 90, pulsos: 4, compases: 24 },
+				inicio: 0.1,
+				pista: { webm: '/audio/p11_musica.ccab1c0a.webm', m4a: '/audio/p11_musica.68e2c35e.m4a' },
+				subtitulo: 'música: cuerdas y percusión con ritmo de morse'
+			}
 		}
 	}
 };

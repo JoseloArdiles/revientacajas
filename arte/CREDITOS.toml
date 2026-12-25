@@ -154,7 +154,7 @@ patrones = ["app/static/audio/comun_efectos-*"]
 nota = "Sintetizados por arte/audio/generar.mjs, sin ninguna grabación de nadie. Las recetas están en arte/audio/efectos.mjs."
 
 [[propio]]
-titulo = "Los ambientes del despacho, de la estación, del Barrio de los Casilleros, del Mercado, de la Calle de los Oficios, de las Cocheras del Tranvía, del Puerto, del Archivo Municipal, de la Jefatura, del Casino Oriente, del Ayuntamiento y del Gran Hotel Continental"
+titulo = "Los ambientes del despacho, de la estación, del Barrio de los Casilleros, del Mercado, de la Calle de los Oficios, de las Cocheras del Tranvía, del Puerto, del Archivo Municipal, de la Jefatura, del Casino Oriente, del Ayuntamiento, del Gran Hotel Continental y de Correos y Telégrafos"
 autor = "Revientacajas (proyecto)"
 licencia = "CC-BY-SA-4.0"
 seccion = "sonido"
@@ -171,11 +171,12 @@ patrones = [
     "app/static/audio/p08_ambiente.*",
     "app/static/audio/p09_ambiente.*",
     "app/static/audio/p10_ambiente.*",
+    "app/static/audio/p11_ambiente.*",
 ]
 nota = "Sintetizados por arte/audio/generar.mjs, sin ninguna grabación de nadie. Las recetas están en arte/audio/lugares.mjs."
 
 [[propio]]
-titulo = "«El golpe del siglo» y sus arreglos para la estación, el Barrio de los Casilleros, el Mercado, la Calle de los Oficios, las Cocheras del Tranvía, el Puerto, el Archivo Municipal, la Jefatura, el Casino Oriente, el Ayuntamiento y el Gran Hotel Continental"
+titulo = "«El golpe del siglo» y sus arreglos para la estación, el Barrio de los Casilleros, el Mercado, la Calle de los Oficios, las Cocheras del Tranvía, el Puerto, el Archivo Municipal, la Jefatura, el Casino Oriente, el Ayuntamiento, el Gran Hotel Continental y Correos y Telégrafos"
 autor = "Revientacajas (proyecto)"
 licencia = "CC-BY-SA-4.0"
 seccion = "musica"
@@ -192,6 +193,7 @@ patrones = [
     "app/static/audio/p08_musica.*",
     "app/static/audio/p09_musica.*",
     "app/static/audio/p10_musica.*",
+    "app/static/audio/p11_musica.*",
 ]
 nota = "Compuesta y sintetizada en el proyecto, sin ninguna grabación ni biblioteca de instrumentos. Las partituras están en arte/audio/musica.mjs; los instrumentos, en arte/audio/instrumentos.mjs."
 
