@@ -8,5 +8,5 @@ parada = 10
 nombre = "Gran Hotel Continental"
 publicado = false
 capitulos_temario = [11]
-desbloqueo = { tras = ["09-el-ayuntamiento"] }
+desbloqueo = { tras = ["08-casino-oriente"] }
 insignia = "resguardo_en_mano"

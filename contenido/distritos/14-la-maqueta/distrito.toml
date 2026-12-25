@@ -8,5 +8,5 @@ parada = 14
 nombre = "La Maqueta"
 publicado = false
 capitulos_temario = [15]
-desbloqueo = { tras = ["13-torre-del-reloj"] }
+desbloqueo = { tras = ["11-correos-y-telegrafos"] }
 insignia = "ensayo_general"

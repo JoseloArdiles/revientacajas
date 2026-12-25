@@ -8,5 +8,5 @@ parada = 15
 nombre = "La Conservera del Muelle"
 publicado = false
 capitulos_temario = [16]
-desbloqueo = { tras = ["14-la-maqueta"] }
+desbloqueo = { tras = ["13-torre-del-reloj", "14-la-maqueta"] }
 insignia = "la_cinta_arranca"
