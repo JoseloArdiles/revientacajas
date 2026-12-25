@@ -2328,7 +2328,8 @@ llama «maestro» al Jefe, la primera pista del giro final.
 | `println!("{}", ...)` sirve para cualquier `struct` | R08.1 |
 | `caja.nueva(...)` crea otra caja | R08.6 |
 | `..otro` copia todo | R08.5 |
-| Un método modifica la instancia aunque reciba `&self` | R08.4 |
+| Un método modifica la instancia aunque reciba `&self` | R08.4, R08.30 |
+| Después de llamar a un método, la instancia siempre sigue ahí | R08.8 «Quién se llevó la caja» (el R08.7 del temario): señalar la llamada que se la queda, porque su firma pide `self` |
 | Un formulario que solo tiene números se fotocopia al asignarlo (porque «vive en el mostrador» o «es pequeño») | R08.7 «La ficha que no se fotocopia» [nuevo]: ¿Compila? `let otra = caja;` y después `caja.botin`, con `struct Caja { botin: u32, intentos: u32 }`. No compila (E0382): un `struct` propio se mueve aunque solo tenga números. Contraste en la parada 12 con `#[derive(Clone, Copy)]` |
 
 **Errores de `rustc` que enseña.**
@@ -2437,6 +2438,9 @@ fn main() {
 
 Imprime `Se ven 500 monedas` y `Me llevo 500`. **Criterio:** solo mirar, `&self`; cambiar,
 `&mut self`; consumir (después la caja ya no debe usarse), `self`.
+
+En el juego lleva una línea más, `let caja = caja; // ya no cambia`, después de gastar el intento. Sin ella,
+`&mut self` compila también en los otros dos huecos y habría que darlo por bueno.
 
 | Elección | Resultado | Por qué tienta y qué responde el juego |
 |---|---|---|

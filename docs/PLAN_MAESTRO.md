@@ -4800,7 +4800,8 @@ llama «maestro» al Jefe, la primera pista del giro final.
 | `println!("{}", ...)` sirve para cualquier `struct` | R08.1 |
 | `caja.nueva(...)` crea otra caja | R08.6 |
 | `..otro` copia todo | R08.5 |
-| Un método modifica la instancia aunque reciba `&self` | R08.4 |
+| Un método modifica la instancia aunque reciba `&self` | R08.4, R08.30 |
+| Después de llamar a un método, la instancia siempre sigue ahí | R08.8 «Quién se llevó la caja» (el R08.7 del temario): señalar la llamada que se la queda, porque su firma pide `self` |
 | Un formulario que solo tiene números se fotocopia al asignarlo (porque «vive en el mostrador» o «es pequeño») | R08.7 «La ficha que no se fotocopia» [nuevo]: ¿Compila? `let otra = caja;` y después `caja.botin`, con `struct Caja { botin: u32, intentos: u32 }`. No compila (E0382): un `struct` propio se mueve aunque solo tenga números. Contraste en la parada 12 con `#[derive(Clone, Copy)]` |
 
 **Errores de `rustc` que enseña.**
@@ -4909,6 +4910,9 @@ fn main() {
 
 Imprime `Se ven 500 monedas` y `Me llevo 500`. **Criterio:** solo mirar, `&self`; cambiar,
 `&mut self`; consumir (después la caja ya no debe usarse), `self`.
+
+En el juego lleva una línea más, `let caja = caja; // ya no cambia`, después de gastar el intento. Sin ella,
+`&mut self` compila también en los otros dos huecos y habría que darlo por bueno.
 
 | Elección | Resultado | Por qué tienta y qué responde el juego |
 |---|---|---|
@@ -22833,7 +22837,8 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 64. **Límites del dibujo de las láminas**, conocidos y sin resolver: las casillas de una taquilla no llevan número, y las
     letras de dos bytes no llevan grapa; de un literal se señala el rótulo entero y no el trozo; un `&str` que mira un
     literal se rotula como dueño; lo que se cambia con un pase de visita se dibuja como una obra; una lámina que no compila
-    admite un solo error; y una función no puede devolver un trozo de un literal.
+    admite un solo error; y una función no puede devolver un trozo de un literal. De las fichas (parada 7): el formulario
+    en blanco no se dibuja, solo las rellenas; y una ficha sin rótulos sale con el renglón `0`.
 65. **El decorado, el ambiente y la música** de las paradas 5 y 6 son propios, con los generadores de siempre. El
     Archivo tiene un decorado por sala. La tabla de 5.13.2 pide «Grabación propia» para el Archivo: de momento es
     síntesis, como en los demás.
@@ -22867,6 +22872,22 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 73. **Volver a intentarlo tiene que volver a intentarlo.** Si fallaba la descarga del núcleo o la de las láminas, el fallo
     se quedaba guardado y el botón repetía el mismo error hasta recargar la página. Lo que se descarga una sola vez pasa
     ahora por `unaVez` (`descargas.ts`), que no recuerda los fallos, y los cortes de la red se cuentan en español.
+74. **La Jefatura (parada 7)** tiene su plan de 8 pantallas, diez láminas, tres cajas, `J08` en tres pasos y cuatro escenas,
+    con decorado, ambiente y música propios. Cada caja lleva cuatro ranuras suyas y 1, 2 y 2 mezcladas: son 12 y no 14, por
+    lo mismo que en el Archivo (con más, pasarían de 6 ruedas). R08.7 es «La ficha que no se fotocopia», y el R08.7 del
+    temario, **R08.8**. `J08` tiene un método más que el temario, `renovar(self, intentos)`: con los otros tres, `self` no
+    era la respuesta buena en ninguno. En esta parada la lámina de cada reto no es obligatoria: la llevan los que usan el
+    programa de una de las diez. Su JSON pesa 39,4 KB de los 40 que caben: lo que dice `rustc` de cada opción incorrecta
+    también va dentro, así que un reto más obligaría a quitar algo.
+75. **Lo que el Escribano prohíbe no se dibuja hecho.** Al escribir en un campo sin permiso (E0594), la lámina enseñaba el
+    valor nuevo junto a la marca del error. Ahora se queda el que había, como ya pasaba con un casillero lacrado (E0384).
+    Además, un paso puede mover `gato.apodo` en una línea que solo dice `..gato`.
+76. **Treinta líneas para elegir firmas.** El validador ya deja las 30 que pide 2.2.8 en los retos de huecos de C08.6; antes
+    se quedaba en 25. En esos retos no hay lámina mientras se piensa: `paso_guion` no se admite en los huecos, así que los
+    rayos X de R08.4 (2.7.8) señalan líneas en vez de enseñar la lámina.
+77. **Una ficha por artículo.** Cuando el mismo error salía en dos líneas, el resultado repetía la ficha del Escribano
+    entera, con los mismos arreglos. Ahora es una sola: dice en qué líneas sale y guarda dentro todos los mensajes de
+    `rustc`. Vale para los retos, el plan del Jefe y el taller (`articulos.ts`).
 
 ---
 
@@ -23921,7 +23942,7 @@ interfaz solo pinta lo que el núcleo decide.
 |---|---|---|---|---|
 | VI01 | `Escenario.svelte`: dibujo de la disposición, transiciones, manivela, velocidad, vista de tabla, narración. La base viene de S3; faltan las cintas de tiempo en el margen del código, «Reproducir» y «Pausar», la vista de tabla, el enlace código-lámina en los dos sentidos y Ferro. Ya arreglados, tras H0: el dibujo que se salía de su recuadro al avanzar deprisa (S11) y el movimiento reducido del sistema, que ahora empieza en Reducidas, con fundidos (5.7.5) [usuario rev. 1.7]. **Hecho todo** (6.15, punto 34) | 5-8 | ME01, S3 | H0-H1 |
 | VI02 | Láminas L00 a L02. **Hechas** las tres, con sus guiones pequeños y arte provisional | 4-6 | VI01, A204 | H1a-H1 |
-| VI03 | Láminas L03 a L10. **Hechas** todas las que piden las paradas 3 a 6, y P12 a pantalla completa (6.15, puntos 63 y 64) | 10-16 | ME02, ME03 | H2 |
+| VI03 | Láminas L03 a L10. **Hechas** todas las que piden las paradas 3 a 7, y P12 a pantalla completa (6.15, puntos 63 y 64) | 10-16 | ME02, ME03 | H2 |
 | VI04 | Láminas L11 a L19 | 12-20 | ME03 | v0.3-v0.5 |
 | VI05 | Minijuegos M1 a M4 con alternativa de teclado. **Hecha** la pantalla de los cuatro; faltan M3 y M4 | 12-20 | ME04 | H2-v0.5 |
 | VI06 | La linterna de la inspectora Montero (pánicos al ejecutar). **Hecha**: su parte sale en la cerradura, con el panel de Rust y lo que quiere decir | 1-2 | VI01 | H1 |
@@ -23932,8 +23953,8 @@ interfaz solo pinta lo que el núcleo decide.
 |---|---|---|---|---|
 | CO01 | Guía de redacción de retos y plantillas (del temario, de la guía de autoría del motor y del canon) | 2-3 | FP3, S5 | H1a |
 | CO02 | Prólogo: escenas del andén, taquilla, 17 retos (K97 [usuario FP12]), `J00`, diálogos. **Hecho**, sin publicar hasta que lo juegues (6.15, punto 23) | 4-6 | CO01 | H1a |
-| CO03 | **Un distrito:** plan del Jefe, de 25 a 70 retos con distractores y 3 pistas, de 2 a 12 guiones, caja del distrito (web y escritorio), diálogos, glosario y artículos nuevos. **× 15 distritos** (la parada 6 cuenta como uno con dos salas). **Hechas** las paradas 1 a 6, sin publicar todavía (6.15, puntos 27, 30, 53, 55, 60 y 61) | 8-14 por distrito; **120-210** en total | CO01 y las láminas del distrito | H1-v0.5 |
-| CO04 [canon] | `errores-rustc.toml`: las **47** fichas del Escribano con su traducción. Hay 23; `cargo xtask fichas faltan` dice qué falta para los retos que hay | 6-10 | CO01 | H1-v0.5 |
+| CO03 | **Un distrito:** plan del Jefe, de 25 a 70 retos con distractores y 3 pistas, de 2 a 12 guiones, caja del distrito (web y escritorio), diálogos, glosario y artículos nuevos. **× 15 distritos** (la parada 6 cuenta como uno con dos salas). **Hechas** las paradas 1 a 7, sin publicar todavía (6.15, puntos 27, 30, 53, 55, 60, 61 y 74) | 8-14 por distrito; **120-210** en total | CO01 y las láminas del distrito | H1-v0.5 |
+| CO04 [canon] | `errores-rustc.toml`: las **47** fichas del Escribano con su traducción. Hay 44 (38 de errores y 6 de avisos); `cargo xtask fichas faltan` dice qué falta para los retos que hay | 6-10 | CO01 | H1-v0.5 |
 | CO05 [canon] | Glosario: unos **120** términos | 3-5 | CO01 | Continuo |
 | CO06 [canon] | **118** insignias: texto, pista de la silueta y recompensa (las condiciones ya están en sistemas §6) | 3-5 | NR07 | H1-v0.6 |
 | CO07 | Narrativa transversal: pistas sembradas del giro, giro, epílogo, voces de Montero y del Palanca | 4-7 | FP3 | v0.3-v0.6 |
@@ -23976,7 +23997,7 @@ ritmo de producción es **una caja por semana**:
 | A304 | ART-T03: la hucha (H1, la pide el prólogo), la caja del distrito y la cámara de banco (K127) | 3-5 | A301 | H1-H2 |
 | A305 | ART-T04 cerradura de cristal en corte | 2-4 | A301 | H1 |
 | A306 | ART-T09 Ferro: modelo y fotogramas. **Hecho en SVG**, con su andar en CSS, y no como render (6.15, punto 33) | 3-5 | A301 | H1-H2 |
-| A307 [canon] | **19** fondos en noche y día con capas (F00 a F15 con F06a y F06b, Fbanco y Fepi). La hoja de ruta estimaba 16-30 JP para 16. **Hechos** F00 a F05, F06a y F06b en SVG | 19-36 [cálculo] | A308 | H1-v0.6 |
+| A307 [canon] | **19** fondos en noche y día con capas (F00 a F15 con F06a y F06b, Fbanco y Fepi). La hoja de ruta estimaba 16-30 JP para 16. **Hechos** F00 a F05, F06a, F06b y F07 en SVG | 19-36 [cálculo] | A308 | H1-v0.6 |
 | A308 [canon] | Kit modular de ciudad, ciudad axonométrica y renders de las 17 obras de Herrumbre | 8-15 | A301 | H2-v0.5 |
 | A309 | Estuche de terciopelo en 3D | 1-2 | A301 | v0.6 |
 
@@ -23986,7 +24007,7 @@ ritmo de producción es **una caja por semana**:
 |---|---|---|---|---|
 | AU01 | Motor de audio: buses, subtítulos de sonido, mono, modo calma, silencio al perder el foco, bajar al leer. **Hecho** y conectado a Ajustes y a las pantallas; faltan los sonidos sueltos de los ambientes | 3-5 | AP01 | H1a-H1 |
 | AU02 | Efectos: selección CC0, grabación propia, edición, variaciones. **Hechos** los 21 de H1, sintetizados (`arte/audio/generar.mjs`); faltan escucharlos y las grabaciones propias | 5-9 | Ninguna | H1-H2 |
-| AU03 | Ambientes de 17 lugares (bucles de más de 60 s). **Hechos** los de las paradas 0 a 6, en bucles de 20 a 36 segundos | 6-10 | Ninguna | H1-v0.6 |
+| AU03 | Ambientes de 17 lugares (bucles de más de 60 s). **Hechos** los de las paradas 0 a 7, en bucles de 20 a 36 segundos | 6-10 | Ninguna | H1-v0.6 |
 | AU04 | Música del MVP (4 piezas de una capa). **Hechas** las cuatro, y además las de las paradas 4 a 6, sintetizadas; falta escucharlas (6.15, puntos 32 y 65) | 3-6 | U09 | H1 |
 | AU05 | Música de la 1.0 (18 arreglos del motivo, 4 capas) | 20-40, o encargo | U09 | H2-v0.6 |
 | AU06 | Mezcla final y normalización | 2-4 | Ninguna | H4 |

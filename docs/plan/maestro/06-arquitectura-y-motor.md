@@ -6954,7 +6954,8 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 64. **Límites del dibujo de las láminas**, conocidos y sin resolver: las casillas de una taquilla no llevan número, y las
     letras de dos bytes no llevan grapa; de un literal se señala el rótulo entero y no el trozo; un `&str` que mira un
     literal se rotula como dueño; lo que se cambia con un pase de visita se dibuja como una obra; una lámina que no compila
-    admite un solo error; y una función no puede devolver un trozo de un literal.
+    admite un solo error; y una función no puede devolver un trozo de un literal. De las fichas (parada 7): el formulario
+    en blanco no se dibuja, solo las rellenas; y una ficha sin rótulos sale con el renglón `0`.
 65. **El decorado, el ambiente y la música** de las paradas 5 y 6 son propios, con los generadores de siempre. El
     Archivo tiene un decorado por sala. La tabla de 5.13.2 pide «Grabación propia» para el Archivo: de momento es
     síntesis, como en los demás.
@@ -6988,3 +6989,19 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
 73. **Volver a intentarlo tiene que volver a intentarlo.** Si fallaba la descarga del núcleo o la de las láminas, el fallo
     se quedaba guardado y el botón repetía el mismo error hasta recargar la página. Lo que se descarga una sola vez pasa
     ahora por `unaVez` (`descargas.ts`), que no recuerda los fallos, y los cortes de la red se cuentan en español.
+74. **La Jefatura (parada 7)** tiene su plan de 8 pantallas, diez láminas, tres cajas, `J08` en tres pasos y cuatro escenas,
+    con decorado, ambiente y música propios. Cada caja lleva cuatro ranuras suyas y 1, 2 y 2 mezcladas: son 12 y no 14, por
+    lo mismo que en el Archivo (con más, pasarían de 6 ruedas). R08.7 es «La ficha que no se fotocopia», y el R08.7 del
+    temario, **R08.8**. `J08` tiene un método más que el temario, `renovar(self, intentos)`: con los otros tres, `self` no
+    era la respuesta buena en ninguno. En esta parada la lámina de cada reto no es obligatoria: la llevan los que usan el
+    programa de una de las diez. Su JSON pesa 39,4 KB de los 40 que caben: lo que dice `rustc` de cada opción incorrecta
+    también va dentro, así que un reto más obligaría a quitar algo.
+75. **Lo que el Escribano prohíbe no se dibuja hecho.** Al escribir en un campo sin permiso (E0594), la lámina enseñaba el
+    valor nuevo junto a la marca del error. Ahora se queda el que había, como ya pasaba con un casillero lacrado (E0384).
+    Además, un paso puede mover `gato.apodo` en una línea que solo dice `..gato`.
+76. **Treinta líneas para elegir firmas.** El validador ya deja las 30 que pide 2.2.8 en los retos de huecos de C08.6; antes
+    se quedaba en 25. En esos retos no hay lámina mientras se piensa: `paso_guion` no se admite en los huecos, así que los
+    rayos X de R08.4 (2.7.8) señalan líneas en vez de enseñar la lámina.
+77. **Una ficha por artículo.** Cuando el mismo error salía en dos líneas, el resultado repetía la ficha del Escribano
+    entera, con los mismos arreglos. Ahora es una sola: dice en qué líneas sale y guarda dentro todos los mensajes de
+    `rustc`. Vale para los retos, el plan del Jefe y el taller (`articulos.ts`).
