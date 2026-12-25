@@ -5,7 +5,7 @@ titulo = "Pedir una caja nueva a una caja"
 nivel = "N2"
 conceptos = ["C08.7", "C08.8"]
 estado = "borrador"
-enunciado = "En el depósito hacen falta dos cajas. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "En el depósito hacen falta dos cajas. ¿Compila este programa?"
 codigo = '''
 struct Caja {
     botin: u32,

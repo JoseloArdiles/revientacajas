@@ -5,7 +5,7 @@ titulo = "Los viajeros de cada vagón"
 nivel = "N3"
 conceptos = ["C04.7", "C02.8"]
 estado = "borrador"
-enunciado = "Un array guarda los viajeros de tres vagones, y un `for` lo recorre. ¿Compila este programa? Si compila, di cómo acaba:"
+enunciado = "Un array guarda los viajeros de tres vagones, y un `for` lo recorre. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let vagones = [2, 0, 5];

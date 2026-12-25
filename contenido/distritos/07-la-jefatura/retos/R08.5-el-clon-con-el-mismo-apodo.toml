@@ -5,7 +5,7 @@ titulo = "El clon con el mismo apodo"
 nivel = "N3"
 conceptos = ["C08.3", "C05.4"]
 estado = "borrador"
-enunciado = "El Gato ha preparado una ficha falsa, con su apodo y sin botín. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "El Gato ha preparado una ficha falsa, con su apodo y sin botín. ¿Compila este programa?"
 codigo = '''
 #[derive(Debug)]
 struct Ladron {

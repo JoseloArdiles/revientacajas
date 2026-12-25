@@ -5,7 +5,7 @@ titulo = "La plaza del furgón"
 nivel = "N3"
 conceptos = ["C08.6", "C05.6"]
 estado = "borrador"
-enunciado = "El furgón del Palanca lleva 3 días en el depósito, a 40 monedas cada uno. El Palanca paga y se lo lleva. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "El furgón del Palanca lleva 3 días en el depósito, a 40 monedas cada uno. El Palanca paga y se lo lleva. ¿Compila este programa?"
 codigo = '''
 struct Furgon {
     plaza: u32,

@@ -5,7 +5,7 @@ titulo = "La ficha que no se deja imprimir"
 nivel = "N2"
 conceptos = ["C08.5"]
 estado = "borrador"
-enunciado = "En la Jefatura quieren ver en pantalla la ficha del Gato. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "En la Jefatura quieren ver en pantalla la ficha del Gato. ¿Compila este programa?"
 codigo = '''
 struct Ladron {
     apodo: String,

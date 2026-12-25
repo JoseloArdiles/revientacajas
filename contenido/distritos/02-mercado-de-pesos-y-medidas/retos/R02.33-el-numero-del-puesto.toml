@@ -6,7 +6,7 @@ titulo = "El número del puesto"
 nivel = "N2"
 conceptos = ["C02.2", "C02.9"]
 estado = "borrador"
-enunciado = "`parse` saca un número de un texto. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "`parse` saca un número de un texto. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let puesto = "42".parse().expect("un número");

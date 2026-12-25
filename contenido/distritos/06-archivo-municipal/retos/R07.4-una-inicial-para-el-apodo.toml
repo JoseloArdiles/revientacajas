@@ -6,7 +6,7 @@ titulo = "Una inicial para el apodo"
 nivel = "N3"
 conceptos = ["C07.4"]
 estado = "borrador"
-enunciado = "Hay que bordar la inicial del apodo en un pañuelo. ¿Compila este programa? Si compila, ¿cómo acaba?"
+enunciado = "Hay que bordar la inicial del apodo en un pañuelo. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let apodo = String::from("Ñata");

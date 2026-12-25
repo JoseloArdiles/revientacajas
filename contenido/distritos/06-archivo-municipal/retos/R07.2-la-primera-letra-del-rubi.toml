@@ -5,7 +5,7 @@ titulo = "La primera letra del rubí"
 nivel = "N2"
 conceptos = ["C07.5", "C07.4"]
 estado = "borrador"
-enunciado = "La clave es una piedra, y hace falta su primera letra. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "La clave es una piedra, y hace falta su primera letra. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let clave = String::from("rubí");

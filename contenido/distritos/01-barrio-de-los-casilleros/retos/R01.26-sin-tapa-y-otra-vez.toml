@@ -5,7 +5,7 @@ titulo = "Sin tapa y otra vez"
 nivel = "N3"
 conceptos = ["C01.6", "C01.4"]
 estado = "borrador"
-enunciado = "`len()` cuenta las letras de un texto. ¿Compila? Si no, toca la línea que señala el Escribano:"
+enunciado = "`len()` cuenta las letras de un texto. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let codigo = "abrir";

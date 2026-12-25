@@ -5,7 +5,7 @@ titulo = "Comillas simples, comillas dobles"
 nivel = "N2"
 conceptos = ["C02.6", "C02.2"]
 estado = "borrador"
-enunciado = "El tasador apunta el nombre y la inicial de quien vende. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "El tasador apunta el nombre y la inicial de quien vende. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let nombre = "Gata";

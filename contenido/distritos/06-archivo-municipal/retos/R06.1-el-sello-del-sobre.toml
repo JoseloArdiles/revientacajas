@@ -5,7 +5,7 @@ titulo = "El sello del sobre"
 nivel = "N2"
 conceptos = ["C06.1", "C06.2"]
 estado = "borrador"
-enunciado = "Una función pone el sello en un sobre. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "Una función pone el sello en un sobre. ¿Compila este programa?"
 codigo = '''
 fn sellar(sobre: &String) {
     sobre.push_str(" [sellado]");

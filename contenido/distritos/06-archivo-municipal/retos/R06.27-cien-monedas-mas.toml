@@ -6,7 +6,7 @@ titulo = "Cien monedas más"
 nivel = "N2"
 conceptos = ["C06.5", "C06.2"]
 estado = "borrador"
-enunciado = "Hay que añadir 100 monedas al botín con ayuda de `r`. ¿Compila? Si no compila, ¿por qué?"
+enunciado = "Hay que añadir 100 monedas al botín con ayuda de `r`. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let mut botin = 50;

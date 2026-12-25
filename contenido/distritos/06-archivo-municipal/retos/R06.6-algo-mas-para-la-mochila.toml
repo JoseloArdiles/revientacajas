@@ -5,7 +5,7 @@ titulo = "Algo más para la mochila"
 nivel = "N2"
 conceptos = ["C06.2", "C01.4"]
 estado = "borrador"
-enunciado = "Hay que meter una cosa más en la mochila. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "Hay que meter una cosa más en la mochila. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let mochila = String::from("ganzúa");

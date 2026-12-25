@@ -5,7 +5,7 @@ titulo = "Ron en la bodega"
 nivel = "N1"
 conceptos = ["C05.3", "C05.4"]
 estado = "borrador"
-enunciado = "Un barril de ron baja de la cubierta a la bodega. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "Un barril de ron baja de la cubierta a la bodega. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let cubierta = String::from("ron");

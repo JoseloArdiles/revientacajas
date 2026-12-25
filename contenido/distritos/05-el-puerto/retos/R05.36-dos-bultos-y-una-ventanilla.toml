@@ -5,7 +5,7 @@ titulo = "Dos bultos y una ventanilla"
 nivel = "N3"
 conceptos = ["C05.9", "C05.5"]
 estado = "borrador"
-enunciado = "Un farol y un mapa pasan por la misma ventanilla. ¿Compila este programa? Si no compila, toca también la línea que señala el Escribano:"
+enunciado = "Un farol y un mapa pasan por la misma ventanilla. ¿Compila este programa?"
 codigo = '''
 fn pasar(a: String, b: String) -> String {
     println!("Se queda: {a}");

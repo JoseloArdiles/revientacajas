@@ -5,7 +5,7 @@ titulo = "Treinta fichas y un cajón"
 nivel = "N1"
 conceptos = ["C08.4", "C03.2"]
 estado = "borrador"
-enunciado = "En el armario se abren los cajones por su número. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "En el armario se abren los cajones por su número. ¿Compila este programa?"
 codigo = '''
 struct Cajon(u32);
 

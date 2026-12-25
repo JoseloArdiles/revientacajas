@@ -6,7 +6,7 @@ titulo = "Un lápiz y un vistazo"
 nivel = "N3"
 conceptos = ["C06.3", "C06.4"]
 estado = "borrador"
-enunciado = "Dos pases para el mismo plano: uno mira y el otro dibuja. ¿Compila? Si no compila, ¿por qué?"
+enunciado = "Dos pases para el mismo plano: uno mira y el otro dibuja. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let mut plano = String::from("sótano");

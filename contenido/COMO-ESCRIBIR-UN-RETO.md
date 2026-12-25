@@ -163,6 +163,9 @@ motivos es `correcto`: todos llevan su `malentendido` y su `feedback`. Si un pro
 después se detiene con un error, su salida lleva además `panico = true`; vale también para las
 salidas de «¿Qué imprime?».
 
+El enunciado acaba en «¿Compila este programa?», sin «Si no compila, ¿por qué?»: escrito solo en los que no compilan, delata la
+respuesta, y la mesa ya pide el porqué o la salida.
+
 **Cada malentendido tiene que existir** en `contenido/malentendidos.toml`. Busca primero si ya está el
 que necesitas: lo normal es que varios retos compartan el mismo. Si no está, añádelo al final:
 

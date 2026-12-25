@@ -5,7 +5,7 @@ titulo = "La ficha lacrada"
 nivel = "N2"
 conceptos = ["C08.2"]
 estado = "borrador"
-enunciado = "Se ha gastado un intento con esta caja y hay que apuntarlo en su ficha. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "Se ha gastado un intento con esta caja y hay que apuntarlo en su ficha. ¿Compila este programa?"
 codigo = '''
 struct Caja {
     intentos: u32,

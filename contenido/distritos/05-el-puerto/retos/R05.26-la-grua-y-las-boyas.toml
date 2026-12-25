@@ -5,7 +5,7 @@ titulo = "La grúa y las boyas"
 nivel = "N2"
 conceptos = ["C05.3", "C05.4"]
 estado = "borrador"
-enunciado = "La grúa deja las redes en el barco y vuelve al muelle a por otra carga. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "La grúa deja las redes en el barco y vuelve al muelle a por otra carga. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let mut grua = String::from("redes");

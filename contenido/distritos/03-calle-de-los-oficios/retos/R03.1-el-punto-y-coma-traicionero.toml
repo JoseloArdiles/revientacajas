@@ -5,7 +5,7 @@ titulo = "El punto y coma traicionero"
 nivel = "N2"
 conceptos = ["C03.3", "C03.5"]
 estado = "borrador"
-enunciado = "Esta función tiene que devolver el doble del botín. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "Esta función tiene que devolver el doble del botín. ¿Compila este programa?"
 codigo = '''
 fn doble_botin(botin: u32) -> u32 {
     botin * 2;

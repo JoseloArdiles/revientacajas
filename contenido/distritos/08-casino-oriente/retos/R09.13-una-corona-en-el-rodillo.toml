@@ -5,7 +5,7 @@ titulo = "Una corona en el rodillo"
 nivel = "N1"
 conceptos = ["C09.1"]
 estado = "borrador"
-enunciado = "En la tragaperras del vestíbulo da vueltas un rodillo lleno de dibujos. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "En la tragaperras del vestíbulo da vueltas un rodillo lleno de dibujos. ¿Compila este programa?"
 codigo = '''
 #[derive(Debug)]
 enum Dibujo {

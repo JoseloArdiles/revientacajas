@@ -5,7 +5,7 @@ titulo = "El parte del tiempo"
 nivel = "N1"
 conceptos = ["C07.2", "C07.1"]
 estado = "borrador"
-enunciado = "Del parte solo hace falta la última palabra. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "Del parte solo hace falta la última palabra. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let parte = String::from("hoy: niebla");

@@ -5,7 +5,7 @@ titulo = "El plano que cambió de manos"
 nivel = "N2"
 conceptos = ["C05.3", "C05.4"]
 estado = "borrador"
-enunciado = "¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "¿Compila este programa?"
 codigo = '''
 fn main() {
     let plano = String::from("Banco Central, planta 2");

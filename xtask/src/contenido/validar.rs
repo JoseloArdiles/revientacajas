@@ -388,6 +388,7 @@ pub fn validar_reto(
     }
     if let Some(t) = &f.compila {
         validar_compila(t, v, ruta, problemas);
+        no_delata_el_lado(&f.enunciado, ruta, problemas);
     }
     if let Some(t) = &f.hueco {
         validar_hueco(t, &marcadores, ruta, problemas);
@@ -1263,6 +1264,20 @@ fn decir_salida(salida: &Salida) -> String {
     match salida.panico {
         true => format!("{} y se detiene con un error", en_una_linea(&salida.texto)),
         false => en_una_linea(&salida.texto),
+    }
+}
+
+/// «Si no compila, ¿por qué?» se escribe sin querer solo en los que no compilan, y entonces se acierta sin leer el código.
+/// La mesa ya pide el porqué o la salida.
+fn no_delata_el_lado(enunciado: &str, ruta: &str, problemas: &mut Problemas) {
+    let enunciado = enunciado.to_lowercase();
+    let habla_de_que_no = enunciado.contains("si no compila") || enunciado.contains("? si no, ");
+    if habla_de_que_no != enunciado.contains("si compila") {
+        problemas.error(
+            ruta,
+            "enunciado",
+            "solo habla de uno de los dos lados, y eso delata la respuesta: basta con «¿Compila este programa?»",
+        );
     }
 }
 

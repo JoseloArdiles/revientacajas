@@ -5,7 +5,7 @@ titulo = "Dos caminos, dos tipos"
 nivel = "N2"
 conceptos = ["C04.3", "C03.4"]
 estado = "borrador"
-enunciado = "Un `if` puede entregar un valor. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "Un `if` puede entregar un valor. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let alarma = true;

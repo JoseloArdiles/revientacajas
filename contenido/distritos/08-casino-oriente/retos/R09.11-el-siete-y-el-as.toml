@@ -5,7 +5,7 @@ titulo = "El siete y el as"
 nivel = "N1"
 conceptos = ["C09.2"]
 estado = "borrador"
-enunciado = "El crupier reparte dos cartas. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "El crupier reparte dos cartas. ¿Compila este programa?"
 codigo = '''
 #[derive(Debug)]
 enum Carta {

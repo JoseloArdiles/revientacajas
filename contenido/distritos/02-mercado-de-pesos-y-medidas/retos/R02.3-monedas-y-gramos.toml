@@ -5,7 +5,7 @@ titulo = "Monedas y gramos"
 nivel = "N2"
 conceptos = ["C02.4", "C02.2"]
 estado = "borrador"
-enunciado = "Hay diez monedas, y cada una pesa 2.5 gramos. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "Hay diez monedas, y cada una pesa 2.5 gramos. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let monedas = 10;

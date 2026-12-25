@@ -5,7 +5,7 @@ titulo = "El timbre del mostrador"
 nivel = "N1"
 conceptos = ["C08.8", "C08.6"]
 estado = "borrador"
-enunciado = "Alguien llama al timbre de la Jefatura. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "Alguien llama al timbre de la Jefatura. ¿Compila este programa?"
 codigo = '''
 struct Timbre {
     toques: u32,

@@ -5,7 +5,7 @@ titulo = "Sumar con el apartado cerrado"
 nivel = "N2"
 conceptos = ["C09.6"]
 estado = "borrador"
-enunciado = "Reme ha recibido una pista por correo, y la siguiente es un número más. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "Reme ha recibido una pista por correo, y la siguiente es un número más. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let pista: Option<u32> = Some(7);

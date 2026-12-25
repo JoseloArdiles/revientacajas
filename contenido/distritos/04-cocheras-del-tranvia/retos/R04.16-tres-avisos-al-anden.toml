@@ -5,7 +5,7 @@ titulo = "Tres avisos al andén"
 nivel = "N1"
 conceptos = ["C04.6"]
 estado = "borrador"
-enunciado = "Antes de cerrar las puertas hay que avisar tres veces. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "Antes de cerrar las puertas hay que avisar tres veces. ¿Compila este programa?"
 codigo = '''
 fn main() {
     for aviso in 3 {

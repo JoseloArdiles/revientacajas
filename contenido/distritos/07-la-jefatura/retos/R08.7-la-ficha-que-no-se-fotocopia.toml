@@ -5,7 +5,7 @@ titulo = "La ficha que no se fotocopia"
 nivel = "N2"
 conceptos = ["C08.1", "C05.4"]
 estado = "borrador"
-enunciado = "Esta ficha solo guarda números. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "Esta ficha solo guarda números. ¿Compila este programa?"
 codigo = '''
 struct Caja {
     botin: u32,

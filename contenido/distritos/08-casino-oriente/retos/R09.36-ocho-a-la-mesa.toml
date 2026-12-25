@@ -5,7 +5,7 @@ titulo = "Ocho a la mesa"
 nivel = "N3"
 conceptos = ["C09.9", "C09.3"]
 estado = "borrador"
-enunciado = "Para abrir esta mesa hacen falta ocho personas justas. ¿Compila este programa? Si no compila, ¿por qué?"
+enunciado = "Para abrir esta mesa hacen falta ocho personas justas. ¿Compila este programa?"
 codigo = '''
 enum Mesa {
     Cerrada,

@@ -262,6 +262,26 @@ fn el_porque_sobra_en_un_reto_que_no_es_de_elegir() {
     assert!(contiene(&lista, "[porque]: sobra"), "{lista:#?}");
 }
 
+/// Con «Si no compila, ¿por qué?» solo en los que no compilan, se acierta sin leer el código.
+#[test]
+fn el_enunciado_de_compila_no_dice_de_que_lado_cae() {
+    let con = |enunciado: &str| mensajes(&BASE.replace("¿Compila este programa?", enunciado));
+    for mal in [
+        "¿Compila este programa? Si no compila, ¿por qué?",
+        "¿Compila? Si no, toca la línea:",
+        "¿Compila este programa? Si compila, ¿qué imprime?",
+    ] {
+        let lista = con(mal);
+        assert!(
+            contiene(&lista, "solo habla de uno de los dos lados"),
+            "{mal}: {lista:#?}"
+        );
+    }
+    let los_dos =
+        "¿Compila? Si no, toca la línea que señala el Escribano. Si compila, di cómo acaba:";
+    assert!(con(los_dos).is_empty(), "{:#?}", con(los_dos));
+}
+
 /// Si faltaran los motivos cuando el programa compila, quien dijera «No compila» se quedaría sin
 /// segundo paso, y eso ya le diría la respuesta.
 #[test]

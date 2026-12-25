@@ -6,7 +6,7 @@ titulo = "Dos lápices sobre el mismo plano"
 nivel = "N2"
 conceptos = ["C06.3", "C06.2"]
 estado = "borrador"
-enunciado = "Dos dibujantes añaden cada uno un patio al plano. ¿Compila? Si no compila, ¿por qué?"
+enunciado = "Dos dibujantes añaden cada uno un patio al plano. ¿Compila este programa?"
 codigo = '''
 fn main() {
     let mut plano = String::from("planta baja");
