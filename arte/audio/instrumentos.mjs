@@ -599,5 +599,70 @@ export function fuelle(azar, _, dura, fuerza) {
 	return salida;
 }
 
+// --- Los de la torre ------------------------------------------------------------------------------------------------
+
+/**
+ * Una celesta: un piano pequeño que, en vez de cuerdas, lleva láminas de acero, cada una con su caja de madera debajo. El
+ * macillo es de fieltro y la caja solo refuerza la nota: por eso canta como una campanilla y no pincha. Arriba se apaga antes.
+ */
+export function celesta(azar, nota, dura, fuerza) {
+	const cierra = 0.45;
+	const cola = 2.7 * (523 / nota) ** 0.6;
+	const modos = [
+		[nota, 0.68, cola],
+		[nota * 1.0008, 0.32, cola * 0.7],
+		[nota * 2.004, 0.13 * (0.5 + 0.6 * fuerza), cola * 0.3],
+		[nota * 2.76, 0.07 * fuerza, cola * 0.1],
+		[nota * 5.4, 0.02 * fuerza, cola * 0.04]
+	];
+	const lamina = resonar(new Float64Array([1]), modos, dura + cierra);
+	const forma = soltar(dura, cierra);
+	const salida = conForma(lamina, (t) => fuerza * Math.min(1, t / 0.004) * forma(t));
+	const tecla = golpear(azar, [[196, 1, 0.03], [440, 0.5, 0.018], [930, 0.18, 0.01]], { blando: 2, varia: 0.07 });
+	tecla.forEach((m, i) => i < salida.length && (salida[i] += m * 0.08 * fuerza));
+	return salida;
+}
+
+/**
+ * Una campana del carillón, de las que dan los cuartos. Debajo de su nota lleva otra, una octava más abajo, que tarda más en
+ * irse: es lo que hace que suene a bronce y a grande. La tercera menor que tienen las de verdad está quitada: estorbaría a los
+ * acordes. El badajo va forrado.
+ */
+export function carillon(azar, nota, dura, fuerza) {
+	const cierra = 0.9;
+	const cola = 4.2 * (293 / nota) ** 0.4;
+	const modos = [
+		[nota / 2, 0.34, cola * 1.4],
+		[nota, 0.62, cola],
+		[nota * 1.0014, 0.34, cola * 0.8],
+		[nota * 1.5, 0.08, cola * 0.4],
+		[nota * 2.002, 0.36 * (0.5 + 0.6 * fuerza), cola * 0.4],
+		[nota * 3.01, 0.13 * fuerza, cola * 0.18],
+		[nota * 4.2, 0.05 * fuerza, cola * 0.08]
+	];
+	const bronce = resonar(new Float64Array([1]), modos, dura + cierra);
+	const forma = soltar(dura, cierra);
+	const salida = conForma(bronce, (t) => fuerza * Math.min(1, t / 0.007) * forma(t));
+	const badajo = golpear(azar, [[122, 1, 0.07], [263, 0.7, 0.045], [610, 0.3, 0.02]], { blando: 2.6, varia: 0.04 });
+	badajo.forEach((m, i) => i < salida.length && (salida[i] += m * 0.12 * fuerza));
+	return salida;
+}
+
+/**
+ * El áncora del reloj de la torre. Es el mismo escape que el de un reloj de pared, pero pesa lo que una persona: da mucho más
+ * abajo, y entre el diente que cae y el que lo frena pasan tres centésimas, que ya se oyen como dos golpes.
+ */
+const ancora = (base) => (azar, _, __, fuerza) => {
+	const hierro = [[base, 1, 0.12], [base * 1.62, 0.75, 0.08], [base * 2.9, 0.5, 0.045], [base * 5.1, 0.2, 0.02]];
+	const cae = golpear(azar, hierro, { blando: 1.6, roce: 0.05, tono: 1300, varia: 0.012 });
+	const frena = golpear(azar, hierro, { blando: 2.4, varia: 0.012 });
+	const [salida, tarde] = [vacio(0.22), Math.round(0.033 * RITMO)];
+	cae.forEach((m, i) => i < salida.length && (salida[i] += m * fuerza));
+	frena.forEach((m, i) => i + tarde < salida.length && (salida[i + tarde] += m * 0.5 * fuerza));
+	return salida;
+};
+export const ticDeTorre = ancora(165);
+export const tacDeTorre = ancora(131);
+
 /** Las que no tocan notas. */
-export const PERCUSION = [barrido, toque, tic, tac, martillo, lima, junta, casco, caja, macho, hembra, maracas, bombo, manipulador, maza, fuelle];
+export const PERCUSION = [barrido, toque, tic, tac, martillo, lima, junta, casco, caja, macho, hembra, maracas, bombo, manipulador, maza, fuelle, ticDeTorre, tacDeTorre];

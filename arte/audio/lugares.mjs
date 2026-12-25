@@ -4,7 +4,8 @@
 // su campana; en el Puerto, un cabo que se tensa, una grúa y una sirena de niebla; en el Archivo, alguien que pasa
 // páginas, un cajón y un sello; en la Jefatura, un teléfono y una radio; en el Casino, una ruleta, unas fichas y un
 // vaso; en el Ayuntamiento, una ventanilla que se abre y unos sellos; en el Gran Hotel, un ascensor, un timbre y un piano en
-// el salón; en Correos, un telégrafo y un tubo neumático, y en los Gremios, un yunque, pero tan flojos que hay que buscarlos.
+// el salón; en Correos, un telégrafo y un tubo neumático; en los Gremios, un yunque, y en la Torre, unas palomas y una campana,
+// pero tan flojos que hay que buscarlos.
 //
 // La lluvia no es ruido: son miles de golpes pequeños. Lo que la distingue del siseo de una radio es que se oyen
 // sueltas las gotas de cerca, cada una en su sitio y con la nota de lo que moja: chapa, cristal, un charco.
@@ -703,6 +704,81 @@ function martillazos(azar, donde, cuando, golpes, { volumen, lado }) {
 	}
 }
 
+/**
+ * El reloj de la torre. El péndulo mide cuatro metros: da un golpe cada dos segundos. En cada uno cae el áncora, que es lo que
+ * manda; detrás se acomodan las ruedas, primero la de un lado y luego la del otro, y la más grande se queja al avanzar su medio
+ * diente. Entre golpe y golpe se oye pasar la lenteja, que mueve el aire de una punta a la otra.
+ */
+function maquinaria(azar, sitio, { golpes, volumen }) {
+	const cada = sitio.segundos / golpes;
+	const ancora = (base, blando) => golpear(azar, [[83, 0.4, 0.3], [132, 0.45, 0.23], [215, 0.7, 0.17], [378, 1, 0.12], [690, 0.65, 0.07], [1230, 0.22, 0.03]].map(([f, v, c]) => [f * base, v, c]), { blando, roce: 0.05, tono: 1200, varia: 0.012 });
+	const piezas = varias(6, () => golpear(azar, [[176, 0.6, 0.13], [311, 1, 0.11], [655, 0.65, 0.065], [1190, 0.28, 0.035]], { blando: 1.2, varia: 0.07 }));
+	for (let i = 0; i < golpes; i++) {
+		const [vuelve, suena] = [i % 2, volumen * azar.entre(0.92, 1)];
+		const cuando = 0.25 + i * cada + azar.entre(-0.003, 0.003);
+		// A la vuelta suena un poco más abajo: así se sabe cuál es el tic y cuál, el tac.
+		const base = vuelve ? 0.86 : 1;
+		sitio.poner(ancora(base, 2), cuando, suena, 0.5);
+		sitio.poner(ancora(base, 3), cuando + 0.046, suena * 0.5, 0.5);
+		for (const [luego, cuanto, lado] of [[0.11, 0.42, 0.2], [0.19, 0.28, 0.8], [0.3, 0.16, 0.24]]) {
+			sitio.poner(piezas[Math.floor(azar.entre(0, 6))], cuando + azar.cerca(luego, 0.08), suena * cuanto * azar.entre(0.7, 1), lado);
+		}
+		const cede = tirones(azar, 0.62, (t) => 34 - 30 * t, 0.3);
+		const queja = resonar(cede, [[98, 1, 0.09], [164, 0.85, 0.07], [290, 0.5, 0.05], [548, 0.22, 0.03]]);
+		sitio.poner(conForma(queja, porPuntos([[0, 0], [0.12, 1], [0.35, 0.5], [0.62, 0]])), cuando + 0.05, suena * 0.05, 0.22);
+		// La lenteja, por en medio cuando más corre: justo entre dos golpes.
+		const aire = barrer(ruido(azar, cada), (t) => 150 + 190 * Math.sin((Math.PI * t) / cada), 0.8);
+		const [de, a] = vuelve ? [0.75, 0.25] : [0.25, 0.75];
+		[Math.cos, Math.sin].forEach((parte, k) =>
+			sitio.lados[k].poner(conForma(aire, (t) => Math.sin((Math.PI * t) / cada) ** 2 * parte(((de + ((a - de) * t) / cada) * Math.PI) / 2)), cuando, volumen * 0.2));
+	}
+}
+
+/**
+ * Una paloma que arrulla: «cu-curru-cuu». Es casi solo una nota, porque canta con el pico cerrado, y la del medio va ronca, con
+ * el buche temblando. Nunca se queda en un tono: sube y cae.
+ */
+function arrullo(azar, donde, cuando, { nota, volumen, lado }) {
+	for (const [desde, dura, puntos, ronca] of [
+		[0, 0.2, [0.84, 0.94, 0.9], 0], [0.28, 0.66, [0.92, 1.09, 0.94], 0.6], [1.04, 0.38, [0.93, 0.88, 0.78], 0.15]
+	]) {
+		const largo = azar.cerca(dura, 0.06);
+		const tono = porPuntos([[0, puntos[0]], [largo * 0.35, puntos[1]], [largo, puntos[2]]]);
+		const forma = porPuntos([[0, 0], [largo * 0.25, 0.9], [largo * 0.6, 1], [largo, 0]]);
+		let giro = 0;
+		const canta = vacio(largo).map((_, i) => {
+			const t = i / RITMO;
+			giro += (2 * Math.PI * nota * tono(t)) / RITMO;
+			const buche = 1 - ronca * (0.5 + 0.5 * Math.sin(2 * Math.PI * 23 * t));
+			return forma(t) * buche * (Math.sin(giro) + 0.24 * Math.sin(2 * giro) + 0.07 * Math.sin(3 * giro));
+		});
+		const soplo = conForma(entreFrecuencias(ruido(azar, largo), nota * 0.8, nota * 2.2), forma);
+		donde.poner(canta.map((m, i) => m + soplo[i] * 0.16), cuando + desde, volumen, lado);
+	}
+}
+
+/** Una que cambia de viga: las dos primeras palmadas, que dan una con otra, y luego el aire, cada vez más despacio y más lejos. */
+function aleteo(azar, donde, cuando, { palmadas, volumen, de, a }) {
+	const pluma = varias(6, () => conForma(entreFrecuencias(ruido(azar, 0.1), 200, 1500), porPuntos([[0, 0], [0.02, 1], [0.055, 0.35], [0.1, 0]])));
+	for (let i = 0, t = cuando; i < palmadas; i++, t += azar.cerca(0.098 + 0.004 * i, 0.06)) {
+		const camino = i / (palmadas - 1);
+		const [lado, suena] = [de + (a - de) * camino, volumen * (1 - 0.75 * camino) * azar.entre(0.8, 1)];
+		donde.poner(pluma[i % 6], t, suena, lado);
+		if (i < 2) donde.poner(golpear(azar, [[310, 1, 0.02], [720, 0.7, 0.013], [1480, 0.25, 0.007]], { blando: 1, varia: 0.08 }), t, suena * 0.7, lado);
+	}
+}
+
+/**
+ * Una campana grande, en otra torre: un golpe solo, que es un cuarto y no dice qué hora es. Está en re, con su tercera menor, fa,
+ * y su quinta, la: las notas del acorde de casa, porque la música suena encima. Desde tan lejos el golpe no llega, solo lo de después.
+ */
+function campanada(azar, donde, cuando, volumen, lado) {
+	const re = hercios('re3');
+	const bronce = [[re / 2, 0.3, 7], [re, 0.8, 5.5], [re * 1.189, 0.5, 4.2], [re * 1.5, 0.22, 3], [re * 2, 1, 3.6], [re * 3, 0.36, 1.9], [re * 4, 0.16, 1.2]];
+	const toca = golpear(azar, latiendo(bronce, 0.0018), { blando: 4, varia: 0.0008 });
+	donde.poner(conForma(toca, (t) => Math.min(1, t / 0.05)), cuando, volumen, lado);
+}
+
 /** Le pone el eco del sitio a todo lo que hay puesto. */
 function conEco(sitio, opciones, volumen) {
 	const junto = sitio.canales[0].map((m, i) => (m + sitio.canales[1][i]) / 2);
@@ -1308,6 +1384,50 @@ export const LUGARES = {
 			// El aire y, por encima de los tejados, la ciudad.
 			s.sumar(cortina(azar, T, 180, 1100, 0.3), 0.024);
 			s.sumar(cortina(azar, T, 70, 230, 0.4), 0.06);
+			return s.canales;
+		}
+	},
+	/**
+	 * La Torre del Reloj, por dentro: un solo reloj, y es el más grande y el más lento de la ciudad. Da un golpe cada dos segundos,
+	 * dieciocho por vuelta, justo lo que dura medio compás de la música: suenan a la vez, y así no se cruzan nunca. En las vigas
+	 * hay palomas; dos se contestan y una se muda. Una vez por vuelta, a lo lejos, otra campana da un cuarto.
+	 */
+	p13: {
+		nombre: 'p13_ambiente',
+		subtitulo: 'engranajes enormes y un tictac muy grave; palomas en las vigas',
+		opus: '40k',
+		aac: '64k',
+		hacer(azar) {
+			const T = 36;
+			const s = new Sitio(T);
+			// La máquina, a unos pasos. Es hierro engrasado: pesa, pero no chasquea.
+			const reloj = new Sitio(T);
+			maquinaria(azar, reloj, { golpes: 18, volumen: 0.42 });
+			// La cuerda de la pesa cede un poco cada vez que baja.
+			const cuerda = new Lienzo(T, EN_BUCLE);
+			cabo(azar, cuerda, 20.6, 1.7);
+			reloj.poner(cuerda.datos, 0, 0.035, 0.72);
+			s.sumar(reloj.canales.map((c) => filtrar(filtrar(c, 'graves', 1700, EN_BUCLE), 'graves', 2600, EN_BUCLE)), 0.62);
+			// Las palomas, arriba.
+			const vigas = new Sitio(T);
+			arrullo(azar, vigas, 5.2, { nota: 415, volumen: 0.046, lado: 0.2 });
+			arrullo(azar, vigas, 7, { nota: 409, volumen: 0.04, lado: 0.2 });
+			arrullo(azar, vigas, 9.4, { nota: 372, volumen: 0.038, lado: 0.78 });
+			aleteo(azar, vigas, 15.1, { palmadas: 13, volumen: 0.3, de: 0.24, a: 0.66 });
+			arrullo(azar, vigas, 29.3, { nota: 366, volumen: 0.042, lado: 0.74 });
+			arrullo(azar, vigas, 31.2, { nota: 372, volumen: 0.036, lado: 0.74 });
+			s.sumar(vigas.canales.map((c) => filtrar(filtrar(c, 'graves', 1300, EN_BUCLE), 'graves', 2000, EN_BUCLE)), 0.7);
+			// Piedra por los cuatro lados y mucho hueco hacia arriba y hacia abajo.
+			conEco(s, { cola: 2.4, brillo: 1500 }, 0.42);
+			// La otra campana, al otro lado del cristal y de media ciudad.
+			const fuera = new Lienzo(T, EN_BUCLE);
+			campanada(azar, fuera, 23.2, 1);
+			const lejos = filtrar(filtrar(fuera.datos, 'graves', 520, EN_BUCLE), 'graves', 800, EN_BUCLE);
+			s.poner(lejos, 0, 0.042, 0.8);
+			s.sumar(eco(lejos, { cola: 4, brillo: 1000, ...EN_BUCLE }), 0.042);
+			// El viento, que se cuela por la escalera, y la plaza.
+			s.sumar(cortina(azar, T, 160, 900, 0.4), 0.036);
+			s.sumar(cortina(azar, T, 60, 200, 0.5), 0.05);
 			return s.canales;
 		}
 	}

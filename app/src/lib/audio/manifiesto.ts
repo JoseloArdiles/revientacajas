@@ -333,6 +333,23 @@ export const MANIFIESTO: Manifiesto = {
 				pista: { webm: '/audio/p12_musica.388b2e43.webm', m4a: '/audio/p12_musica.5f73fa73.m4a' },
 				subtitulo: 'música: yunques afinados, fuelle y maza de fragua'
 			}
+		},
+		p13: {
+			ambiente: {
+				archivos: {
+					webm: '/audio/p13_ambiente.88f43d68.webm',
+					m4a: '/audio/p13_ambiente.3e2a6701.m4a'
+				},
+				inicio: 0.1,
+				duracion: 36,
+				subtitulo: 'engranajes enormes y un tictac muy grave; palomas en las vigas'
+			},
+			musica: {
+				ritmo: { ppm: 180, pulsos: 12, compases: 16 },
+				inicio: 0.1,
+				pista: { webm: '/audio/p13_musica.0789f412.webm', m4a: '/audio/p13_musica.6ec95215.m4a' },
+				subtitulo: 'música: una celesta sobre el tictac de la torre'
+			}
 		}
 	}
 };

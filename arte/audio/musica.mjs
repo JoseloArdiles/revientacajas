@@ -1,4 +1,4 @@
-// La música (plan 5.13.4): catorce piezas de una sola pista, escritas aquí nota a nota.
+// La música (plan 5.13.4): quince piezas de una sola pista, escritas aquí nota a nota.
 //
 // Todas salen del mismo motivo, el de «El golpe del siglo»: re, la, mi, fa. Son los cuatro números de una combinación,
 // así que va a un lado, vuelve, y se queda en el último: tic, tic, tic y clac. Encaja en casi cualquier acorde de re
@@ -12,7 +12,9 @@ import {
 	barrido,
 	bombo,
 	caja,
+	carillon,
 	casco,
+	celesta,
 	clarinete,
 	contrabajo,
 	enMorse,
@@ -34,7 +36,9 @@ import {
 	PERCUSION,
 	piano,
 	tac,
+	tacDeTorre,
 	tic,
+	ticDeTorre,
 	toque,
 	trombon,
 	trompeta,
@@ -84,10 +88,10 @@ export function leer(texto, { pulsos, compases }) {
 	return notas;
 }
 
-/** Un acorde tocado nota a nota, en corcheas: cada cifra es una de sus notas, y un punto deja sonar la de antes. */
-function arpegio(acorde, dibujo) {
+/** Un acorde tocado nota a nota, a medio pulso si no se dice otra cosa: cada cifra es una de sus notas, y un punto deja sonar la de antes. */
+function arpegio(acorde, dibujo, cada = 0.5) {
 	const notas = acorde.split(' ');
-	return dibujo.match(/\d\.*/g).map((trozo) => `${notas[trozo[0]]}:${trozo.length / 2}`).join(' ');
+	return dibujo.match(/\d\.*/g).map((trozo) => `${notas[trozo[0]]}:${trozo.length * cada}`).join(' ');
 }
 
 const juntos = (...compases) => compases.join(' | ');
@@ -1192,6 +1196,76 @@ export const PIEZAS = {
 				instrumento: fuelle, lado: 0.34, nivel: -33, eco: 0.6, torpe: 0.015,
 				que: `${veces(20, 'x:2.5 x:1.5*0.45')}`
 			}
+		]
+	},
+
+	/**
+	 * La Torre del Reloj: una celesta dentro de un reloj. El tic y el tac van a un golpe por segundo, tres corcheas cada uno, y las
+	 * cuatro notas del motivo son tres dientes y el que encaja: re, la, mi, y fa cae en el golpe. Cada frase va dentro de una nota
+	 * larga de los violonchelos: empieza después y se calla antes. En la segunda parte son dos las que la sostienen, una más corta, y
+	 * la frase acaba con la corta. En la tercera, los violines tienen un la que no se mueve en cuatro compases, como un rótulo en la
+	 * pared, y debajo giran dos ruedas: una da el motivo, tres notas por compás, y tarda cuatro en volver a encajar. Al final, el
+	 * carillón da los cuartos con las mismas notas en otro orden. La última vez solo se oyen tres: la cuarta la pone la vuelta.
+	 */
+	p13: {
+		nombre: 'p13_musica',
+		subtitulo: 'música: una celesta sobre el tictac de la torre',
+		ritmo: { ppm: 180, pulsos: 12, compases: 16 },
+		sala: { cola: 2.3, brillo: 1900 },
+		voces: [
+			{
+				instrumento: celesta, lado: 0.6, abre: 0.05, nivel: -20.5, eco: 1.3, ligado: 1.1, torpe: 0.007,
+				que: `
+					-:3 re5:1 la5:1*0.9 mi5:1*0.95 fa5:3 -:3 | -:5 la5:1*0.7 sol5:1*0.7 re5:2*0.75 -:3 |
+					-:3 sol5:1 re6:1*0.85 la5:1*0.9 sib5:3*0.95 -:3 | -:5 sol5:1*0.7 mi5:1*0.7 do#5:2*0.75 -:3 |
+					-:2 fa5:1*0.9 do6:1*0.85 sol5:1*0.9 la5:2.5 -:4.5 | -:2 mi5:1*0.8 sol5:1*0.75 do6:1*0.8 sol5:2.5*0.85 -:4.5 |
+					-:2 sib5:1*0.9 fa6:1*0.75 do6:1*0.85 re6:2.5*0.9 -:4.5 | -:2 la5:1*0.8 sol5:1*0.75 mi5:1*0.75 do#5:2.5*0.8 -:4.5 |
+					re5:4 la5:4*0.9 mi5:4*0.95 | fa5:4 re5:4*0.9 la5:4*0.9 | mi5:4*0.95 fa5:4 re5:4*0.9 | la5:4*0.9 mi5:4*0.9 fa5:4*0.9 |
+					-:7 re6:1*0.5 la5:1*0.55 -:3 | -:7 fa5:1*0.55 re6:1*0.5 -:3 | -:7 mi5:1*0.55 sol5:1*0.5 -:3 |
+					-:6 re5:1*0.9 la5:1*0.8 mi5:1*0.85 -:3`
+			},
+			{
+				// La rueda pequeña: tres dientes por cada golpe, y encaja en todos.
+				instrumento: celesta, lado: 0.42, abre: 0.06, nivel: -28.5, eco: 1.1, ligado: 1, torpe: 0.006,
+				que: `
+					${veces(8, '-:12')} |
+					${juntos(...['sib3 re4 fa4', 'la3 do4 fa4', 'sol3 sib3 re4', 'la3 do#4 sol4'].map((a) => arpegio(a, '012012012012', 1)))} |
+					${veces(4, '-:12')}`
+			},
+			{
+				// Lo que dura cada cosa. Aquí manda esta voz: las frases de arriba caben dentro de sus notas.
+				instrumento: violonchelos, lado: 0.4, abre: 0.05, nivel: -24.5, eco: 1.2, ligado: 1, torpe: 0.012,
+				que: `
+					re3+la3:11 -:1 | sib2+fa3:11 -:1 | sol2+re3:11 -:1 | la2+mi3:11 -:1 |
+					fa3:11 -:1 | mi3:11 -:1 | re3:11 -:1 | la2+mi3:11 -:1 |
+					sib2+fa3:12*0.8 | do3+fa3:12*0.8 | sol2+re3:12*0.8 | la2+mi3:12*0.8 |
+					re3+la3:12*0.8 | la2+fa3:6*0.8 sib2+fa3:6*0.8 | sol2+fa3:6*0.8 la2+mi3:6*0.8 | la2+sol3:9*0.8 -:3`
+			},
+			{
+				// La otra, la que se acaba antes. Y luego, el la que no se acaba.
+				instrumento: violines, lado: 0.7, abre: 0.04, nivel: -27, eco: 1.3, ligado: 1, torpe: 0.012,
+				que: `
+					${veces(4, '-:12')} |
+					la4:8 -:4 | sol4:8 -:4 | fa4:8 -:4 | sol4:8 -:4 |
+					${veces(4, 'la4:12*0.7')} |
+					${veces(4, '-:12')}`
+			},
+			{
+				instrumento: contrabajo, nivel: -22.5, eco: 0.3, ligado: 0.95, torpe: 0.008,
+				que: `
+					re2:6 la1:6*0.8 | sib1:6 fa2:6*0.8 | sol1:6 re2:6*0.8 | la1:6 mi2:6*0.8 |
+					fa2:4 do2:4*0.8 la1:4*0.8 | mi2:4 sol2:4*0.8 do2:4*0.8 | sib1:4 fa2:4*0.8 re2:4*0.8 | la1:4 mi2:4*0.8 do#2:4*0.8 |
+					sib1:6 fa2:6*0.8 | la1:6 fa2:6*0.8 | sol1:6 re2:6*0.8 | la1:6 mi2:6*0.8 |
+					re2:6 la1:6*0.8 | fa2:6 sib1:6*0.9 | sol1:6 la1:6*0.9 | la1:6 mi2:3*0.8 do#2:3*0.7`
+			},
+			{
+				instrumento: carillon, lado: 0.52, nivel: -21.5, eco: 1.5, ligado: 1.15, torpe: 0.008,
+				que: `
+					${veces(12, '-:12')} |
+					re4:3 la4:3*0.9 mi4:3*0.9 fa4:3*0.95 | mi4:3 fa4:3*0.9 re4:3*0.9 la4:3*0.95 | fa4:3 re4:3*0.9 la4:3*0.9 mi4:3*0.95 | la3:6*0.9 -:6`
+			},
+			{ instrumento: ticDeTorre, lado: 0.5, nivel: -26.5, eco: 0.7, torpe: 0.002, que: veces(16, 'x:6 x:6*0.92') },
+			{ instrumento: tacDeTorre, lado: 0.5, nivel: -27.5, eco: 0.7, torpe: 0.002, que: veces(16, '-:3 x:6 x:3*0.92') }
 		]
 	}
 };
