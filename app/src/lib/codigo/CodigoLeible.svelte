@@ -105,13 +105,47 @@
 	$effect(() => {
 		if (!region || !lista) return;
 		const caja = region;
-		const medir = () => (desborda = caja.scrollWidth > caja.clientWidth);
+		const medir = () => {
+			ajustarHuecos(caja);
+			desborda = caja.scrollWidth > caja.clientWidth;
+		};
 		// Cambia con el ancho de la ventana y también al llegar la fuente del código.
 		const vigia = new ResizeObserver(medir);
 		vigia.observe(caja);
 		vigia.observe(lista);
 		return () => vigia.disconnect();
 	});
+
+	$effect(() => {
+		// Al poner otra ficha o al escribir, el hueco cambia de ancho.
+		void [valores, huecos.resueltos];
+		if (region) ajustarHuecos(region);
+	});
+
+	/**
+	 * En una pantalla estrecha, una ficha larga no cabe ni en un renglón para ella sola: empieza donde empieza el código, sin
+	 * sangría, y su letra encoge lo justo para que se lea entera. Donde se escribe, nunca por debajo de 16 px: un iPhone
+	 * ampliaría la página al tocarlo.
+	 */
+	function ajustarHuecos(caja: HTMLElement) {
+		const minimo = huecos.conFichas || huecos.resueltos ? 0.6 : 0.89;
+		for (const hueco of caja.querySelectorAll<HTMLInputElement>('.hueco')) {
+			hueco.style.fontSize = hueco.style.marginLeft = '';
+			const linea = hueco.closest('li');
+			if (!seParten() || !linea?.firstElementChild) continue;
+			const borde = linea.getBoundingClientRect().right - parseFloat(getComputedStyle(linea).paddingRight) - 2;
+			const { left, top, width, height } = hueco.getBoundingClientRect();
+			if (left + width <= borde) continue;
+			const encoger = (desde: number) => (hueco.style.fontSize = `${Math.min(1, Math.max(minimo, (borde - desde) / width)) * 100}%`);
+			const inicio = linea.firstElementChild.getBoundingClientRect().left;
+			hueco.style.marginLeft = `${Math.min(0, inicio - left)}px`;
+			encoger(Math.min(inicio, left));
+			// Con dos letras delante, ahora cabría en el renglón de arriba, encima de ellas.
+			if (hueco.getBoundingClientRect().top > top - height / 2) continue;
+			hueco.style.marginLeft = '';
+			encoger(left);
+		}
+	}
 
 	const preparado = $derived(prepararCodigo(codigo));
 	const totalLineas = $derived(preparado.lineas.length);
