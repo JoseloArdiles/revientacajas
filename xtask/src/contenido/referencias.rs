@@ -10,6 +10,7 @@ use serde_json::Value;
 
 use super::Problemas;
 use super::catalogos::buscar_ciclo;
+use super::codigo::fichas_significativas;
 use super::compilar::tabla_de_la_traza;
 use super::distrito::Aspecto;
 use super::escribano;
@@ -273,7 +274,7 @@ fn validar_caja_montada(distrito: &Distrito, caja: &CajaMontada, problemas: &mut
         return;
     };
     if let Some(solucion) = &escribir.solucion
-        && !tabla.programa.contains(solucion.trim())
+        && !lleva_dentro(&tabla.programa, solucion, &reto.fuente.archivo)
     {
         problemas.error(
             &montaje.ruta,
@@ -281,6 +282,30 @@ fn validar_caja_montada(distrito: &Distrito, caja: &CajaMontada, problemas: &mut
             format!("tiene que llevar dentro la solución de {id}, letra por letra"),
         );
     }
+}
+
+/// Si el programa de un montaje lleva dentro la solución del reto de escribir. Cuando la solución está repartida en
+/// varios archivos, el montaje la tiene de una pieza: cada `mod tienda;` es allí un `mod tienda { … }` con lo de
+/// `src/tienda.rs`. Entonces cambia la sangría, y se comparan las fichas.
+fn lleva_dentro(programa: &str, solucion: &str, archivos: &[ArchivoExtra]) -> bool {
+    if archivos.is_empty() {
+        return programa.contains(solucion.trim());
+    }
+    let mut entera = solucion.to_string();
+    for archivo in archivos {
+        let modulo = archivo
+            .ruta
+            .trim_start_matches("src/")
+            .trim_end_matches(".rs");
+        entera = entera.replace(
+            &format!("mod {modulo};"),
+            &format!("mod {modulo} {{\n{}}}\n", archivo.contenido),
+        );
+    }
+    let entera = fichas_significativas(&entera);
+    fichas_significativas(programa)
+        .windows(entera.len().max(1))
+        .any(|trozo| trozo == entera)
 }
 
 fn validar_etapa(etapa: &str, repo: &Path, ruta: &str, campo: &str, problemas: &mut Problemas) {
@@ -791,7 +816,34 @@ fn validar_ficha_leida(
 
 #[cfg(test)]
 mod pruebas {
-    use super::lo_que_adelanta;
+    use super::{ArchivoExtra, lleva_dentro, lo_que_adelanta};
+
+    #[test]
+    fn el_montaje_lleva_de_una_pieza_lo_que_la_solucion_reparte_en_archivos() {
+        let solucion = "mod caja;\nmod reloj;\n";
+        let archivo = |ruta: &str, contenido: &str| ArchivoExtra {
+            ruta: ruta.into(),
+            contenido: contenido.into(),
+            plantilla: None,
+            biblioteca: None,
+        };
+        let archivos = [
+            archivo("src/caja.rs", "pub fn abrir() -> u32 {\n    3\n}\n"),
+            archivo("src/reloj.rs", "pub const HORA: u32 = 9;\n"),
+        ];
+        let montado = "mod caja {\n    pub fn abrir() -> u32 {\n        3 // monedas\n    }\n}\n\nmod reloj {\n    pub const HORA: u32 = 9;\n}\n\nfn main() {}\n";
+        assert!(lleva_dentro(montado, solucion, &archivos));
+        assert!(!lleva_dentro(
+            &montado.replace("= 9", "= 8"),
+            solucion,
+            &archivos
+        ));
+        assert!(!lleva_dentro(solucion, solucion, &archivos));
+
+        // De un solo archivo, letra por letra.
+        assert!(lleva_dentro("fn a() {}\nfn main() {}", "fn a() {}\n", &[]));
+        assert!(!lleva_dentro("fn  a() {}", "fn a() {}\n", &[]));
+    }
 
     #[test]
     fn una_narracion_de_antes_de_contestar_no_cuenta_lo_que_viene() {
