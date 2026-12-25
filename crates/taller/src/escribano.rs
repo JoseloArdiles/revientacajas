@@ -315,7 +315,9 @@ fn encaja(mensaje: &str, en: usize, primera: &str, clase: ClaseParte) -> bool {
         ClaseParte::Ayuda => antes.ends_with("help: "),
         ClaseParte::Nota => antes.ends_with("note: "),
     };
-    empieza_bien && (tras.is_empty() || tras.starts_with('\n'))
+    // Una ayuda corta va al lado de la marca, con lo que propone detrás: `^^^ help: use this instead: `otro``.
+    let con_propuesta = clase == ClaseParte::Ayuda && tras.starts_with(": `");
+    empieza_bien && (tras.is_empty() || tras.starts_with('\n') || con_propuesta)
 }
 
 /// El número de la última línea de código dibujada antes de ese sitio: `4 |     println!(...)`.
@@ -453,6 +455,15 @@ mod pruebas {
             assert_eq!(trozo, parte.original);
         }
         assert_eq!(partes[4].en, None);
+    }
+
+    #[test]
+    fn una_ayuda_junto_a_la_marca_tambien_tiene_sitio() {
+        let mensaje =
+            "error: x\n  |\n9 |     Llena => n,\n  |     ^^^^^ help: use this instead: `Llena(_)`";
+        let mut partes = [parte(ClaseParte::Ayuda, "use this instead", None)];
+        colocar(mensaje, &mut partes);
+        assert_eq!(partes[0].en, mensaje.find("use").map(|en| en as u32));
     }
 
     #[test]
