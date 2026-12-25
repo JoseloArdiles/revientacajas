@@ -1,4 +1,4 @@
-// La música (plan 5.13.4): nueve piezas de una sola pista, escritas aquí nota a nota.
+// La música (plan 5.13.4): diez piezas de una sola pista, escritas aquí nota a nota.
 //
 // Todas salen del mismo motivo, el de «El golpe del siglo»: re, la, mi, fa. Son los cuatro números de una combinación,
 // así que va a un lado, vuelve, y se queda en el último: tic, tic, tic y clac. Encaja en casi cualquier acorde de re
@@ -14,10 +14,14 @@ import {
 	casco,
 	clarinete,
 	contrabajo,
+	espanola,
 	guitarra,
+	hembra,
 	hercios,
 	junta,
 	lima,
+	macho,
+	maracas,
 	marimba,
 	martillo,
 	organillo,
@@ -169,6 +173,11 @@ const formulario = (notas, cuanto = 1) => {
 
 /** Y lo que contesta la caja: las corcheas que ese bajo deja libres. */
 const CONTESTA = '-:.5 x:.5*0.6 -:.5 x:.5*0.7 -:.5 x:.5*0.55 x:.5 -:.5 x:.5*0.75 -:.5';
+
+/** Los acordes del bolero del Casino, uno por compás: los de la frase que da la vuelta. */
+const VUELTA = ['re3 fa3 la3 re4', 'do3 fa3 la3 re4', 'sib2 fa3 sol3 re4', 'sib2 re3 sol3 sib3', 'do3 mi3 sol3 sib3', 'la2 fa3 la3 do4', 'sib2 fa3 la3 re4', 'la2 mi3 sol3 do#4'];
+/** Lo que hace la mano con cada uno: el bajo, que se queda, y las demás, que suben y bajan. */
+const rasgueo = (acordes, dibujo = '0.123121') => juntos(...acordes.map((a) => arpegio(a, dibujo)));
 
 /** Un compás de la mano izquierda en El Puerto: el acorde, tres veces, y la última más corta. */
 const pasoLento = (acorde) => `${acorde}:1.5 ${acorde}:1.5*0.7 ${acorde}:1*0.6`;
@@ -726,6 +735,80 @@ export const PIEZAS = {
 					la3+do4:1*0.8 -:2.5 la3+do4:1*0.7 -:.5 | sol3+sib3:1*0.8 -:2.5 sol3+sib3:1*0.7 -:.5 |
 					sib3+re4:1*0.8 -:2.5 sib3+re4:1*0.7 -:.5 | sol3+do#4:1*0.8 -:2.5 sol3:1*0.7 -:.5 |
 					${veces(8, '-:5')}`
+			}
+		]
+	},
+
+	/**
+	 * El Casino Oriente: un bolero. La trompeta tiene las cuatro notas del motivo y ninguna más, y las hace girar: empieza cada
+	 * frase por la siguiente, re, la, mi, fa; la, mi, fa, re; mi, fa, re, la; y cada vez se para en otra. En medio, en fa mayor,
+	 * dos guitarras cantan en terceras y entran los bongós. Luego la rueda se oye girar en la guitarra, que va frenando, y la
+	 * trompeta dice en qué nota ha caído la bola. La última es mi, con la dominante debajo: hay que volver a tirar.
+	 */
+	p08: {
+		nombre: 'p08_musica',
+		subtitulo: 'música: bolero de trompeta con sordina y guitarra española',
+		ritmo: { ppm: 90, pulsos: 4, compases: 24 },
+		sala: { cola: 1.6, brillo: 1800 },
+		voces: [
+			{
+				instrumento: trompeta, lado: 0.42, nivel: -20.5, eco: 1.8, ligado: 0.97, torpe: 0.014,
+				que: `
+					-:.5 re4:1 la4:.5 mi4:2*0.9 | fa4:3 -:1 | -:.5 la4:1 mi4:.5 fa4:2*0.9 | re4:3 -:1 |
+					-:.5 mi4:1 fa4:.5 re4:2*0.9 | la4:3 -:1 | -:.5 fa4:1 re4:.5 la4:2*0.9 | mi4:2.5*0.9 -:1.5 |
+					-:4 | -:4 | -:4 | -:2 re4:1*0.7 la4:1*0.7 |
+					re4:3*0.6 -:1 | -:4 | -:4 | -:4 |
+					-:4 | fa4:3*0.9 -:1 | -:4 | re4:3*0.9 -:1 |
+					-:4 | la4:3*0.9 -:1 | -:4 | mi4:2.5*0.8 -:1.5`
+			},
+			{
+				// La primera guitarra: el acorde, nota a nota, todo el rato.
+				instrumento: espanola, lado: 0.62, abre: 0.05, nivel: -25, eco: 0.9, ligado: 0.92, torpe: 0.007,
+				que: juntos(
+					rasgueo(VUELTA),
+					rasgueo(['re3 fa3 sib3 re4', 'do3 sol3 sib3 do4', 'do3 fa3 la3 do4', 'do3 fa3 la3 re4', 're3 sol3 sib3 re4', 'mi3 sol3 sib3 re4', 'mi3 sol3 la3 do#4']),
+					arpegio('do#3 mi3 sol3 la3', '0.12.1..'),
+					rasgueo(VUELTA.slice(0, 7), '0..12.1.'), arpegio('la2 mi3 sol3 do#4', '0..12...')
+				)
+			},
+			{
+				// La segunda: contesta a la trompeta, canta en terceras y, al final, es la rueda.
+				instrumento: espanola, lado: 0.28, abre: 0.06, nivel: -23.5, eco: 1.2, ligado: 0.94, torpe: 0.009,
+				que: `
+					-:4 | -:2 la4:.5*0.7 do5:.5*0.8 la4:1*0.7 | -:4 | -:2 sol4:.5*0.7 sib4:.5*0.8 sol4:1*0.7 |
+					-:4 | -:2 do5:.5*0.7 fa5:.5*0.8 do5:1*0.7 | -:4 | -:2 sol4:.5*0.7 la4:.5*0.8 do#5:1*0.7 |
+					-:.5 sib4+re5:.5 la4+do5:.5 sol4+sib4:.5 la4+do5:1 sib4+re5:1 | sol4+sib4:3*0.9 -:1 |
+					-:.5 la4+do5:.5 sol4+sib4:.5 fa4+la4:.5 sol4+sib4:1 la4+do5:1 | fa4+la4:2*0.9 -:2 |
+					-:.5 sol4+sib4:.5 fa4+la4:.5 re4+fa4:.5 fa4+la4:1 sol4+sib4:1 | sib4+re5:1.5 sol4+sib4:2.5*0.9 |
+					mi4+sol4:1 la4+do#5:1 sol4+sib4:1*0.9 mi4+sol4:1*0.9 | do#4+mi4:3*0.8 -:1 |
+					re4:.5 la4:.5*0.8 mi4:.5*0.9 fa4:.5*0.8 re4:.5*0.9 la4:.5*0.8 mi4:1*0.8 | fa4:1*0.7 -:3 |
+					la4:.5 mi4:.5*0.8 fa4:.5*0.9 re4:.5*0.8 la4:.5*0.9 mi4:.5*0.8 fa4:1*0.8 | re4:1*0.7 -:3 |
+					mi4:.5 fa4:.5*0.8 re4:.5*0.9 la4:.5*0.8 mi4:.5*0.9 fa4:.5*0.8 re4:1*0.8 | la4:1*0.7 -:3 |
+					fa4:.5 re4:.5*0.8 la4:.5*0.9 mi4:.5*0.8 fa4:.5*0.9 re4:.5*0.8 la4:1*0.8 | mi4:1*0.7 -:3`
+			},
+			{
+				// El paso del bolero: una blanca y dos negras.
+				instrumento: contrabajo, nivel: -22.5, eco: 0.3, ligado: 0.95,
+				que: `
+					re2:2 la1:1*0.8 re2:1*0.8 | do2:2 la1:1*0.8 do2:1*0.8 | sol1:2 re2:1*0.8 sol1:1*0.8 | sol1:2 sib1:1*0.8 re2:1*0.8 |
+					do2:2 sol1:1*0.8 do2:1*0.8 | fa2:2 do2:1*0.8 la1:1*0.8 | sib1:2 fa2:1*0.8 re2:1*0.8 | la1:2 mi2:1*0.8 la1:1*0.8 |
+					sol1:2 re2:1*0.8 sol2:1*0.8 | do2:2 sol1:1*0.8 do2:1*0.8 | fa2:2 do2:1*0.8 fa2:1*0.8 | re2:2 la1:1*0.8 re2:1*0.8 |
+					sol1:2 re2:1*0.8 fa2:1*0.8 | mi2:2 sib1:1*0.8 mi2:1*0.8 | la1:2 mi2:1*0.8 la1:1*0.8 | la1:2 do#2:1*0.8 mi2:1*0.8 |
+					re2:2 la1:1*0.8 re2:1*0.8 | do2:2 la1:1*0.8 do2:1*0.8 | sol1:2 re2:1*0.8 sol1:1*0.8 | sol1:2 sib1:1*0.8 re2:1*0.8 |
+					do2:2 sol1:1*0.8 do2:1*0.8 | fa2:2 do2:1*0.8 la1:1*0.8 | sib1:2 fa2:1*0.8 re2:1*0.8 | la1:3*0.9 do#2:1*0.7`
+			},
+			{
+				instrumento: maracas, lado: 0.7, nivel: -38, eco: 0.5, torpe: 0.004,
+				que: veces(24, 'x:.5 x:.5*0.5 x:.5*0.8 x:.5*0.5 x:.5*0.9 x:.5*0.5 x:.5*0.8 x:.5*0.6')
+			},
+			{
+				// El martillo, que así se llama lo que hacen: el pequeño lleva las corcheas y el grande espera al cuarto pulso.
+				instrumento: macho, lado: 0.55, nivel: -33, eco: 0.7, torpe: 0.004,
+				que: `${veces(8, '-:4')} | ${veces(7, 'x:.5 x:.5*0.4 x:.5*0.6 x:.5*0.4 x:.5*0.85 x:.5*0.4 -:1')} | x:.5 x:.5*0.4 x:.5*0.6 -:2.5 | ${veces(7, 'x:.5*0.9 x:.5*0.35 x:.5*0.5 x:.5*0.35 x:.5*0.75 x:.5*0.35 -:1')} | -:4`
+			},
+			{
+				instrumento: hembra, lado: 0.55, nivel: -33, eco: 0.7, torpe: 0.004,
+				que: `${veces(8, '-:4')} | ${veces(7, '-:3 x:.5 x:.5*0.5')} | -:4 | ${veces(7, '-:3 x:.5*0.9 x:.5*0.45')} | -:4`
 			}
 		]
 	}

@@ -248,6 +248,23 @@ export const MANIFIESTO: Manifiesto = {
 				pista: { webm: '/audio/p07_musica.951d3360.webm', m4a: '/audio/p07_musica.26782e56.m4a' },
 				subtitulo: 'música: contrabajo y caja con escobilla'
 			}
+		},
+		p08: {
+			ambiente: {
+				archivos: {
+					webm: '/audio/p08_ambiente.a7bb53f3.webm',
+					m4a: '/audio/p08_ambiente.337e1264.m4a'
+				},
+				inicio: 0.1,
+				duracion: 36,
+				subtitulo: 'murmullo de sala; la ruleta gira y se para'
+			},
+			musica: {
+				ritmo: { ppm: 90, pulsos: 4, compases: 24 },
+				inicio: 0.1,
+				pista: { webm: '/audio/p08_musica.fd2e2225.webm', m4a: '/audio/p08_musica.45df16a6.m4a' },
+				subtitulo: 'música: bolero de trompeta con sordina y guitarra española'
+			}
 		}
 	}
 };

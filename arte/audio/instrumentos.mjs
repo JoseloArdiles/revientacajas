@@ -404,5 +404,48 @@ export function caja(azar, _, __, fuerza) {
 	return alambres.map((m, i) => fuerza * (m * 0.8 + bordonera[i] * fuerza + (parche[i] ?? 0) * 0.55));
 }
 
+// --- Los del casino -------------------------------------------------------------------------------------------------
+
+/**
+ * Una guitarra española, de cuerdas de tripa y tocada con la yema. Al revés que la de ritmo, que se calla enseguida, deja
+ * cantar cada nota. El aire de la caja refuerza las graves y la tapa, las de en medio.
+ */
+export function espanola(azar, nota, dura, fuerza) {
+	const cierra = 0.2;
+	const caja = (f) =>
+		0.3 + 0.35 * Math.exp(-(((f - 108) / 42) ** 2)) + 0.65 * Math.exp(-(((f - 224) / 85) ** 2)) + 0.5 * Math.exp(-(((f - 430) / 180) ** 2));
+	const modos = [];
+	for (let n = 1; n * nota < 3200; n++) {
+		const f = n * nota * Math.sqrt(1 + 2.5e-5 * n * n);
+		// La yema da a un quinto de la cuerda, cerca de la boca: por eso suena redonda.
+		const yema = Math.abs(Math.sin((Math.PI * n) / 5.2)) + 0.07;
+		const volumen = yema * caja(f) * n ** -0.6 * Math.exp(-(f - nota) / (430 + 430 * fuerza)) * (n % 3 === 2 ? -1 : 1);
+		modos.push([f, volumen * 0.7, 2.7 * (150 / f) ** 0.6], [f * 1.0004, volumen * 0.3, 4 * (150 / f) ** 0.6]);
+	}
+	const cuerda = resonar(new Float64Array([1]), modos, dura + cierra);
+	const forma = soltar(dura, cierra);
+	const salida = conForma(cuerda, (t) => fuerza * Math.min(1, t / 0.005) * forma(t));
+	const roza = conForma(entreFrecuencias(ruido(azar, 0.03), 400, 1900), golpeSeco(0.003, 0.026));
+	roza.forEach((m, i) => i < salida.length && (salida[i] += m * 0.03 * fuerza));
+	const tapa = golpear(azar, [[112, 1, 0.06], [226, 0.7, 0.045], [430, 0.3, 0.03]], { blando: 2.6, varia: 0.05 });
+	tapa.forEach((m, i) => i < salida.length && (salida[i] += m * 0.06 * fuerza));
+	return salida;
+}
+
+/** Un bongó, tocado con la punta de los dedos: el parche, tenso, y la madera, que casi no se oye. */
+const bongo = (base, cola) => (azar, _, __, fuerza) => {
+	const parche = [[base, 1, cola], [base * 1.59, 0.55, cola * 0.6], [base * 2.14, 0.35, cola * 0.45], [base * 2.92, 0.16, cola * 0.3]];
+	return golpear(azar, parche, { blando: 1.1 - 0.4 * fuerza, roce: 0.06, tono: 1500, varia: 0.012 }).map((m) => m * fuerza);
+};
+/** Los dos van juntos: el pequeño es el macho y el grande, la hembra. */
+export const macho = bongo(392, 0.11);
+export const hembra = bongo(247, 0.19);
+
+/** Unas maracas, sin sacudirlas: las semillas corren por dentro y dan todas casi a la vez. */
+export function maracas(azar, _, __, fuerza) {
+	const semillas = conForma(entreFrecuencias(ruido(azar, 0.11), 1100, 3000), porPuntos([[0, 0], [0.018, 0.5], [0.03, 1], [0.05, 0.4], [0.11, 0]]));
+	return semillas.map((m) => m * fuerza);
+}
+
 /** Las que no tocan notas. */
-export const PERCUSION = [barrido, toque, tic, tac, martillo, lima, junta, casco, caja];
+export const PERCUSION = [barrido, toque, tic, tac, martillo, lima, junta, casco, caja, macho, hembra, maracas];

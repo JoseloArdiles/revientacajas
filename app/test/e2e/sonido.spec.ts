@@ -766,5 +766,15 @@ test('en el juego, cada sitio tiene su música, y se aparta al leer', async ({ p
 		'/audio/p07_ambiente',
 		'/audio/p07_musica'
 	]);
+
+	// Y en el Casino, la suya.
+	await page.goto('/plano');
+	await page.getByRole('heading', { level: 1 }).click();
+	await page.getByRole('link', { name: 'Parada 8: Casino Oriente' }).click();
+	await expect.poll(bucles, { timeout: 15_000 }).toEqual([36, 64]);
+	expect(pedidos.filter((p) => p.startsWith('/audio/p08')).map((p) => p.split('.')[0])).toEqual([
+		'/audio/p08_ambiente',
+		'/audio/p08_musica'
+	]);
 	expect(problemas).toEqual([]);
 });

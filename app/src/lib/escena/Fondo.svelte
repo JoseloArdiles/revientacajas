@@ -1,5 +1,5 @@
 <script lang="ts">
-	// El sitio donde pasa una escena (F00 a F07), dibujado como un decorado: el cielo, lo de lejos, lo de en medio y
+	// El sitio donde pasa una escena (F00 a F08), dibujado como un decorado: el cielo, lo de lejos, lo de en medio y
 	// lo de delante. De noche lo encienden las farolas; de día entra la luz por los cristales. Los que aún no tienen
 	// el suyo enseñan la ciudad.
 	//
@@ -37,6 +37,25 @@
 		serie(cuantas)
 			.map((i) => `M${x + i * cae} ${y + i * paso}h${ancho}l${cae * 0.55} ${paso * 0.55}h${-ancho}Z`)
 			.join('');
+	/** Un ventanal del Casino, con el centro en x = 0, y la mitad de lo que mide de ancho a esa altura. */
+	const ARCADA = 'M-56 352V100A56 56 0 0 1 56 100V352Z';
+	const mitad = (y: number) => (y < 100 ? Math.sqrt(56 ** 2 - (100 - y) ** 2) : 56).toFixed(0);
+	/** Los números rojos de la ruleta, y su sitio en el paño: tres filas, y el 1 abajo a la izquierda. */
+	const ROJOS = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36];
+	const casilla = (n: number) => `M${Math.floor((n - 1) / 3) * 20 + 2} ${(2 - ((n - 1) % 3)) * 20 + 2}h16v16h-16z`;
+	/** El dibujo del papel de la pared, a tresbolillo, menos donde lo tapan las cortinas de los dos ventanales. */
+	const PAPEL = serie(6)
+		.flatMap((f) => serie(25).map((c) => [c * 50 + (f % 2) * 25, 44 + f * 52] as const))
+		.filter(([x]) => Math.abs(Math.abs(x - 600) - 195) > 86)
+		.map(([x, y]) => `M${x} ${y}q9 11 0 24q-9-13 0-24z`)
+		.join('');
+	/** El dibujo de la alfombra: cuatro filas de rombos, más grandes cuanto más cerca. */
+	const ROMBOS = [450, 465, 484, 508]
+		.flatMap((y, f) => {
+			const [ancho, alto] = [[52, 5], [66, 7], [84, 9], [108, 12]][f] as [number, number];
+			return serie(27).map((i) => `M${600 + (i - 13 + (f % 2) / 2) * ancho} ${y - alto}l${ancho * 0.3} ${alto}-${ancho * 0.3} ${alto}-${ancho * 0.3}-${alto}z`);
+		})
+		.join('');
 </script>
 
 {#snippet farola(x: number, y: number, r: number)}
@@ -170,7 +189,7 @@
 
 <!-- Unas tijeras cerradas, con las puntas hacia abajo y los ojos en y = 0. -->
 {#snippet tijeras()}
-	<path class="acero" d="M-9 22-1 34 6 92 0 98-7 38ZM9 22 1 34-6 92 0 98 7 38Z" />
+	<path class="filo" d="M-9 22-1 34 6 92 0 98-7 38ZM9 22 1 34-6 92 0 98 7 38Z" />
 	<path class="tirante fino" d="M0 40V92" />
 	<path class="ojos" d="M-12-10A11 14 0 1 1-12.1-10ZM12-10A11 14 0 1 1 11.900-10Z" />
 	<circle class="oro" cy="34" r="4.500" />
@@ -242,6 +261,99 @@
 	<path class="titular" d="M4 44.500H48M56 44.500H70" />
 {/snippet}
 
+<!-- Una lámpara de araña, con los brazos en y = 0: el oro, las cuentas de cristal y una bombilla por brazo. -->
+{#snippet arana()}
+	<path class="oro" d="M-2-240H2V-66H-2ZM-13-58C-13-68-6-72 0-72S13-68 13-58L9-52H-9Z" />
+	<path class="cuentas" d="M-9-53C-20-34-54-30-86-10M9-53C20-34 54-30 86-10M-5-52C-8-32-26-24-50-3M5-52C8-32 26-24 50-3" />
+	<path class="brazo dorado" d="M0 30C-30 46-84 38-86 2M0 30C30 46 84 38 86 2M0 26C-18 38-48 32-50 9M0 26C18 38 48 32 50 9" />
+	<path class="oro" d="M-5-52H5L3-30 9-14 4 4 10 22 0 44-10 22-4 4-9-14-3-30Z" />
+	<path class="cuentas" d="M-86 6Q-70 34-50 13 -28 42 0 34 28 42 50 13 70 34 86 6" />
+	<path class="colgantes" d={[[-86, 12], [-68, 26], [-50, 20], [-26, 38], [0, 48], [26, 38], [50, 20], [68, 26], [86, 12]].map(([x, y]) => `M${x} ${y}l4 7-4 8-4-8z`).join('')} />
+	{#each [[-86, 0], [86, 0], [-50, 7], [50, 7], [0, 10]] as const as [x, y] (x)}
+		<g transform="translate({x} {y})">
+			<path class="oro" d="M-11-6H11C9 2 5 4 0 4S-9 2-11-6Z" />
+			<path class="esfera" d="M-4-22H4V-6H-4Z" />
+			<path class="bombilla" d="M0-44C6-35 7-31 7-28A7 7 0 0 1-7-28C-7-31-6-35 0-44Z" />
+		</g>
+	{/each}
+	{@render farola(0, -20, 175)}
+{/snippet}
+
+<!-- Un ventanal del Casino, con sus cortinas. De noche se ve la ciudad; de día está la persiana echada y no se ve nada. -->
+{#snippet arcada()}
+	<path class="cristal" d={ARCADA} />
+	<path class="tirante" d="M0 44V352M-56 100H56M-56 184H56M-56 268H56" />
+	<path class="echada" d={ARCADA} />
+	<path class="rendijas" d={serie(22).map((i) => 56 + i * 13.5).map((y) => `M-${mitad(y)} ${y}H${mitad(y)}`).join('')} />
+	<path class="marco dorado" d={ARCADA} />
+	<path class="terciopelo" d="M-58 352C-50 316-56 288-66 262-44 214-22 150-16 62L-84 40V352ZM58 352C50 316 56 288 66 262 44 214 22 150 16 62L84 40V352Z" />
+	<path class="pliegues" d="M-74 62C-70 140-76 210-74 250M-56 66C-52 130-62 200-70 250M-38 66C-40 120-54 190-66 250M-76 276V350M-67 280C-64 306-64 330-66 350M74 62C70 140 76 210 74 250M56 66C52 130 62 200 70 250M38 66C40 120 54 190 66 250M76 276V350M67 280C64 306 64 330 66 350" />
+	<path class="oro" d="M-86 254-62 258-64 268-86 266ZM86 254 62 258 64 268 86 266ZM-70 266H-62L-60 290H-72ZM70 266H62L60 290H72Z" />
+	<path class="terciopelo" d="M-92 26H92V56Q76 82 61 60 46 88 30 62 15 90 0 62-15 90-30 62-46 88-61 60-76 82-92 56Z" />
+	<path class="filete grueso" d="M-92 57Q-76 83-61 61-46 89-30 63-15 91 0 63 15 91 30 63 46 89 61 61 76 83 92 57" />
+	<path class="oro" d="M-98 18H98V28H-98Z" />
+{/snippet}
+
+<!-- Una tragaperras, de pie en y = 0, con lo que ha salido en sus tres rodillos. De día la tapa su sábana. -->
+{#snippet tragaperras(salen: ('cereza' | 'campana' | 'siete')[])}
+	<path class="brazo dorado" d="M44-84H56V-126" />
+	<circle class="toldo" cx="56" cy="-132" r="9" />
+	<path class="hueco" d="M-47-10H47V0H-47Z" />
+	<path class="coche" d="M-44-8V-150C-44-182-26-194 0-194S44-182 44-150V-8Z" />
+	<path class="oro" d="M-37-114V-148C-37-176-22-186 0-186S37-176 37-148V-114Z" />
+	<path class="toldo" d="M-31-120V-147C-31-170-19-180 0-180S31-170 31-147V-120Z" />
+	<path class="oro" d="M0-172 6-156 23-155 10-144 14-128 0-137-14-128-10-144-23-155-6-156Z" />
+	<path class="oro" d="M-37-109H37V-65H-37Z" />
+	<path class="rotulo" d="M-32-104H-12V-70H-32ZM-10-104H10V-70H-10ZM12-104H32V-70H12Z" />
+	{#each salen as sale, i (i)}
+		<g transform="translate({(i - 1) * 22} -87)">
+			{#if sale === 'cereza'}
+				<path class="tirante fino" d="M-4 4C-3-4 0-8 4-10 4-4 4 0 4 3" />
+				<path class="toldo" d="M-4 1A5 5 0 1 1-4.100 1ZM4 0A5 5 0 1 1 3.900 0Z" />
+			{:else if sale === 'campana'}
+				<path class="oro" d="M0-10C6-10 7-4 7 1L9 6H-9L-7 1C-7-4-6-10 0-10ZM-3 7H3L0 11Z" />
+			{:else}
+				<path class="siete" d="M-6-8H6L-1 10" />
+			{/if}
+		</g>
+	{/each}
+	<path class="oro" d="M-37-58H37V-46H-37Z" />
+	<path class="hueco" d="M14-55H30V-52H14ZM-30-36H30V-20H-30Z" />
+	<path class="oro" d="M-34-22H34L30-13H-30Z" />
+	<path class="brillo" d="M-39-40V-146C-39-160-35-170-28-177" />
+	<path class="sabana" d="M-52-4C-50-60-52-120-50-150-48-186-28-202 0-202S46-190 54-158C68-150 68-120 66-90L68-6Q58 2 50-5 40 3 28-4 14 4 0-4-14 3-28-4-42 3-52-4Z" />
+	<path class="dobleces" d="M-34-8C-32-60-36-110-30-150M-6-8C-8-50-2-80-6-120M24-8C22-60 30-110 40-160M52-10C50-40 54-80 54-120" />
+{/snippet}
+
+<!-- Un montón de fichas de juego, de pie en y = 0. -->
+{#snippet monton(cuantas: number, color: string)}
+	{@const alto = cuantas * 5}
+	<path class={color} d="M-12 0V{-alto}A12 5.500 0 0 1 12 {-alto}V0A12 5.500 0 0 1-12 0Z" />
+	<path class="cantos" d={serie(cuantas).map((i) => `M-12 ${-i * 5 - 2.5}A12 5.500 0 0 0 12 ${-i * 5 - 2.5}`).join('')} />
+	<ellipse class="rotulo" cy={-alto} rx="7.500" ry="3.200" />
+{/snippet}
+
+<!-- La ruleta, echada: el cuenco de madera, los treinta y siete sitios, la cruz de latón y la bola, que ya ha caído en uno. -->
+{#snippet ruleta()}
+	<path class="madera oscura" d="M-122 0V14C-122 42-66 66 0 66S122 42 122 14V0Z" />
+	<g transform="scale(1 .43)">
+		<circle class="madera clara" r="122" />
+		<circle class="madera oscura" r="110" />
+		<circle class="madera" r="96" />
+		<circle class="sitios" r="75" />
+		<circle class="sitios rojos" r="75" pathLength="37" />
+		<circle class="sitios cero" r="75" pathLength="37" />
+		<circle class="aro" r="87" />
+		<circle class="aro" r="63" />
+		<circle class="madera clara" r="61" />
+		<path class="madera" d="M0 0-43-43A61 61 0 0 1 43-43ZM0 0 43 43A61 61 0 0 1-43 43Z" />
+	</g>
+	<path class="brazo dorado" d="M-30 3 30-15M-30-15 30 3" />
+	<path class="oro" d="M-36 3A6 6 0 1 1-24 3 6 6 0 0 1-36 3ZM24 3A6 6 0 1 1 36 3 6 6 0 0 1 24 3ZM-35-15A5 5 0 1 1-25-15 5 5 0 0 1-35-15ZM25-15A5 5 0 1 1 35-15 5 5 0 0 1 25-15ZM-12 0-5-14-7-26-3-34A6.500 6.500 0 1 1 3-34L7-26 5-14 12 0C8 5-8 5-12 0Z" />
+	<path class="reflejos" d="M-104-20C-84-38-46-48-6-49" />
+	<circle class="esfera" cx="-56" cy="21" r="5.500" />
+{/snippet}
+
 <svg
 	viewBox="0 0 1200 520"
 	preserveAspectRatio={franja ? 'xMidYMid slice' : 'xMidYMax slice'}
@@ -254,7 +366,7 @@
 			<stop class="cielo-bajo" offset="1" />
 		</linearGradient>
 		<radialGradient id="{id}-halo">
-			<stop class={['halo', { escaparate: [3, 4, 5, 6, 7].includes(Number(parada)) }]} offset="0" />
+			<stop class={['halo', { escaparate: [3, 4, 5, 6, 7, 8].includes(Number(parada)) }]} offset="0" />
 			<stop class="halo-fin" offset="1" />
 		</radialGradient>
 		{#if parada === 4}
@@ -894,6 +1006,65 @@
 		<path class="oro" d="M1174 330A5.500 5.500 0 1 1 1174 341 5.500 5.500 0 0 1 1174 330ZM1188 330A5.500 5.500 0 1 1 1188 341 5.500 5.500 0 0 1 1188 330Z" />
 		{@render farola(1180, 314, 44)}
 		<g transform="translate(1094 354) scale(-1 1)">{@render flexo()}</g>
+	{:else if parada === 8}
+		<!-- La sala de juego: las tragaperras, el rincón de la orquesta, los ventanales y la mesa de la ruleta, bajo las arañas. -->
+		{@render tejados()}
+		<path class="luces" d="M368 262h7v10h-7zM384 270h7v10h-7zM420 284h7v10h-7zM762 270h7v10h-7zM800 306h7v10h-7zM816 300h7v10h-7z" />
+		<path class="granate" fill-rule="evenodd" d="M0 0H1200V440H0Z{[405, 795].map((x) => `M${x - 56} 352V100A56 56 0 0 1 ${x + 56} 100V352Z`).join('')}" />
+		<path class="lises" d={PAPEL} />
+		<path class="granate oscuro" d="M0 362H1200V440H0Z" />
+		<path class="filete" d={[[14, 212], [252, 246], [512, 176], [702, 186], [902, 284]].map(([x, ancho]) => `M${x} 376h${ancho}v50h-${ancho}z`).join('')} />
+		<path class="oro" d="M0 356H1200V363H0ZM0 0H1200V7H0Z" />
+		<path class="granate oscuro" d="M0 7H1200V18H0ZM0 434H1200V440H0Z" />
+		{#each [405, 795] as x (x)}<g transform="translate({x})">{@render arcada()}</g>{/each}
+		<path class="alfombra" d="M0 440H1200V520H0Z" />
+		<path class="rombos" d={ROMBOS} />
+		<!-- El rótulo, con sus bombillas. -->
+		{@render farola(970, 212, 170)}
+		<rect class="cerca" x="884" y="170" width="172" height="86" rx="30" />
+		<rect class="bombillas" x="891" y="177" width="158" height="72" rx="23" />
+		<rect class="filete" x="899" y="185" width="142" height="56" rx="15" />
+		<text class="local" x="970" y="210">Casino</text>
+		<text class="local" x="970" y="233">Oriente</text>
+		<!-- Las tragaperras. -->
+		<g transform="translate(66 444)">{@render tragaperras(['cereza', 'campana', 'cereza'])}</g>
+		<g transform="translate(184 444)">{@render tragaperras(['siete', 'cereza', 'siete'])}</g>
+		<!-- El rincón de la orquesta: el contrabajo en su pie y, en el atril, la trompeta con su sordina. -->
+		<path class="madera oscura" d="M492 432H700V446H492Z" />
+		<path class="oro" d="M488 427H704V433H488Z" />
+		<path class="madera clara" d="M606 266H613L615 332C634 330 641 342 636 356 632 368 632 372 640 384 650 402 640 426 610 426S570 402 580 384C588 372 588 368 584 356 579 342 586 330 604 332Z" />
+		<path class="madera oscura" d="M606 250C604 242 616 242 614 250L613 340H607ZM600 386H620V390H600ZM597 360C594 368 599 372 596 380M623 360C626 368 621 372 624 380M606 426H614V430H606Z" />
+		<path class="tirante fino" d="M610 262V388M598 256H622M600 262H620M593 358C588 366 596 372 591 380M627 358C632 366 624 372 629 380" />
+		<path class="brazo dorado" d="M532 384V424M532 414 516 427M532 414 548 427" />
+		<path class="hueco" d="M504 346H560L556 386H508Z" />
+		<path class="filete" d="M510 351H554L551 381H513Z" />
+		<path class="filete grueso" d="M508 334H566M528 334A6.500 6.500 0 0 0 528 347H548A6.500 6.500 0 0 0 548 334" />
+		<path class="oro" d="M488 322C495 330 504 332 514 332V336C504 336 495 338 488 346ZM564 329H569V339H564ZM531 324H535V350H531ZM537 324H541V350H537ZM543 324H547V350H543Z" />
+		<path class="rotulo" d="M489 327V341L478 345V323Z" />
+		<!-- La mesa: el paño verde, con su tablero, y la ruleta en la punta. -->
+		<path class="madera oscura" d="M706 404H734L728 482H712ZM906 410H934L928 486H912ZM1126 410H1154L1148 486H1132Z" />
+		<path class="madera" d="M632 316C634 366 690 386 790 386H1200V424H800C700 424 648 400 632 346Z" />
+		<path class="filete" d="M646 372C672 402 720 412 800 412H1200" />
+		<path class="tapete" d="M1206 264H790C690 264 640 290 640 316S690 370 790 370H1206Z" />
+		<path class="borde" d="M1206 264H790C690 264 640 290 640 316S690 370 790 370H1206" />
+		<g transform="matrix(1 0 .22 .86 922 281)">
+			<path class="toldo" d={ROJOS.map(casilla).join('')} />
+			<path class="negras" d={serie(36).map((i) => i + 1).filter((n) => !ROJOS.includes(n)).map(casilla).join('')} />
+			<path class="rayas" d="M0 0H240V60H0ZM0 20H240M0 40H240M80 0V80M160 0V80M0 60V80H240V60{serie(11).map((i) => `M${20 + i * 20} 0V60`).join('')}M0 0H-14L-22 30-14 60H0" />
+		</g>
+		{#each [[1000, 306, 4, 'toldo'], [1022, 340, 2, 'oro'], [1086, 324, 6, 'negras'], [1144, 300, 3, 'oro'], [1168, 346, 5, 'toldo']] as const as [x, y, cuantas, color] (x)}
+			<g transform="translate({x} {y})">{@render monton(cuantas, color)}</g>
+		{/each}
+		<g transform="translate(770 312)">{@render ruleta()}</g>
+		<!-- Los taburetes. -->
+		{#each [840, 1020, 1190] as x (x)}
+			<path class="brazo dorado" d="M{x} 424V486M{x - 20} 500 {x} 482 {x + 20} 500" />
+			<path class="toldo" d="M{x - 30} 416C{x - 30} 406 {x + 30} 406 {x + 30} 416L{x + 27} 428H{x - 27}Z" />
+			<path class="oro" d="M{x - 28} 426H{x + 28}V431H{x - 28}Z" />
+		{/each}
+		<!-- Las arañas. -->
+		<g transform="translate(600 92)">{@render arana()}</g>
+		<g transform="translate(236 196) scale(.86)">{@render arana()}</g>
 	{:else}
 		<!-- La ciudad, con la cúpula del Banco Central al fondo. -->
 		{@render tejados()}
@@ -1212,7 +1383,7 @@
 	.hilo {
 		stroke-width: 2.5;
 	}
-	.acero {
+	.filo {
 		fill: light-dark(#e4ebe9, #b7cbc8);
 	}
 	.ojos {
@@ -1321,6 +1492,129 @@
 	}
 	.puntos {
 		stroke-width: 1.6;
+	}
+	/* El Casino: terciopelo granate, latón y luz de velas. De día, cerrado: sin luces, la persiana echada y las sábanas puestas. */
+	.granate {
+		fill: light-dark(#cf9f9b, #4c1823);
+	}
+	.granate.oscuro {
+		fill: light-dark(#a9716f, #34101a);
+	}
+	.lises {
+		fill: light-dark(rgb(255 246 230 / 0.25), rgb(217 120 90 / 0.14));
+	}
+	.terciopelo {
+		fill: light-dark(#a6535a, #7d2331);
+	}
+	.pliegues {
+		fill: none;
+		stroke: light-dark(#8c3f48, #561520);
+		stroke-width: 4;
+		stroke-linecap: round;
+	}
+	.marco.dorado {
+		stroke: light-dark(#a47c1e, #b98d35);
+	}
+	.brazo.dorado {
+		stroke: light-dark(#a47c1e, #c99a38);
+	}
+	/* Los cristales de las arañas, y las lamas y las rendijas de la persiana, que de noche está subida. */
+	.cuentas {
+		fill: none;
+		stroke: light-dark(#fffbf0, #ffedc2);
+		stroke-width: 4;
+		stroke-linecap: round;
+		stroke-dasharray: 0 6.5;
+	}
+	.colgantes {
+		fill: light-dark(#f2f6f1, #ffe6a8);
+	}
+	.echada {
+		fill: light-dark(#8d6a52, transparent);
+	}
+	.rendijas {
+		fill: none;
+		stroke: light-dark(#fff3cf, transparent);
+		stroke-width: 2.5;
+	}
+	.alfombra {
+		fill: light-dark(#8f5557, #2a0c16);
+	}
+	.rombos {
+		fill: light-dark(rgb(255 236 200 / 0.22), rgb(217 169 63 / 0.2));
+	}
+	.bombillas {
+		fill: none;
+		stroke: light-dark(#f3ecd8, #ffe6a8);
+		stroke-width: 7;
+		stroke-linecap: round;
+		stroke-dasharray: 0 15;
+	}
+	.local {
+		font-size: 25px;
+	}
+	.siete {
+		fill: none;
+		stroke: light-dark(#a6414b, #7a2531);
+		stroke-width: 4.5;
+	}
+	.sabana {
+		fill: light-dark(#f1e9d9, transparent);
+	}
+	.dobleces {
+		fill: none;
+		stroke: light-dark(#d2c5ae, transparent);
+		stroke-width: 3.5;
+		stroke-linecap: round;
+	}
+	.tapete {
+		fill: light-dark(#3f8a6c, #1f6a50);
+	}
+	.borde {
+		fill: none;
+		stroke: light-dark(#cda585, #8a5836);
+		stroke-width: 12;
+	}
+	.negras {
+		fill: light-dark(#2f4147, #0c1512);
+	}
+	.rayas {
+		fill: none;
+		stroke: light-dark(#f3ecd8, #cfc39c);
+		stroke-width: 1.8;
+	}
+	.cantos {
+		fill: none;
+		stroke: light-dark(#fffbf0, #f6e3b0);
+		stroke-width: 2.5;
+		stroke-dasharray: 4 5;
+		stroke-dashoffset: -3.650;
+	}
+	/* La rueda: treinta y siete sitios, uno rojo y uno negro, y el cero. */
+	.sitios {
+		fill: none;
+		stroke: light-dark(#2f4147, #0c1512);
+		stroke-width: 24;
+	}
+	.sitios.rojos {
+		stroke: light-dark(#b8404f, #b52f40);
+		stroke-dasharray: 1 1;
+		stroke-dashoffset: -1;
+	}
+	.sitios.cero {
+		stroke: light-dark(#3f8a6c, #35b27c);
+		stroke-dasharray: 1 36;
+	}
+	.aro {
+		fill: none;
+		stroke: light-dark(#a47c1e, #d9a93f);
+		stroke-width: 4;
+	}
+	.reflejos {
+		fill: none;
+		stroke: light-dark(#f4dfc8, #e2ae7c);
+		stroke-width: 3;
+		stroke-linecap: round;
 	}
 	/* De noche, la luz de los escaparates en la acera; a mediodía, la sombra corta de toldos, rótulos y cornisas. */
 	.luz {

@@ -215,6 +215,30 @@
 		<text x="60" y="103">Tú</text>
 		<path class="canto" d="M46 108.500H74V112H46Z" fill="url(#{id}-laton)" />
 		<path class="canto" d="M20 95A3 3 0 1 1 20 101 3 3 0 0 1 20 95ZM100 95A3 3 0 1 1 100 101 3 3 0 0 1 100 95Z" fill="var(--hierro-luz)" />
+	{:else if cual === 'trofeo_ficha_del_casino'}
+		<!-- Una ficha de la ruleta, de canto en su pie de latón, y otras tres que se han quedado encima de la peana. -->
+		<path class="canto" d="M14 104H106L110 115H10Z" fill="var(--baquelita)" />
+		<path d="M14.500 104.500H105.500L106.500 107H13.500Z" fill="#fff" fill-opacity=".16" />
+		<path class="canto" d="M36 88H46L50 105H28ZM70 88H80L88 105H66Z" fill="url(#{id}-laton)" />
+		<g transform="rotate(-9 57 55)">
+			<circle class="canto" cx="64" cy="56" r="46" fill="var(--lacre-sombra)" />
+			<circle cx="64" cy="56" r="42.500" fill="none" stroke="var(--marfil-sombra)" stroke-width="6" stroke-dasharray="13 20.379" stroke-dashoffset="6.5" />
+			<circle class="canto" cx="57" cy="55" r="46" fill="var(--lacre)" />
+			<circle cx="57" cy="55" r="39.500" fill="none" stroke="var(--marfil-esfera)" stroke-width="12" stroke-dasharray="13 18.023" stroke-dashoffset="6.5" />
+			<circle cx="57" cy="55" r="33" fill="var(--lacre)" stroke="var(--lacre-sombra)" stroke-width="1.6" />
+			<circle cx="57" cy="55" r="29" fill="none" stroke="var(--marfil-esfera)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0 6.074" />
+			<circle class="canto" cx="57" cy="55" r="24.500" fill="var(--marfil-esfera)" />
+			<path class="canto" d="M57 38 61.2 49.2 73.2 49.7 63.8 57.2 67 68.8 57 62.2 47 68.8 50.2 57.2 40.8 49.7 52.8 49.2Z" fill="url(#{id}-laton)" />
+			<circle cx="57" cy="55" r="46" fill="url(#{id}-luz)" />
+			<path d="M20 40A40 40 0 0 1 40 19" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" />
+		</g>
+		<path class="canto" d="M32 97H82L85 105H29Z" fill="url(#{id}-laton)" />
+		<path class="canto" d="M82 98V104.500A13 4.500 0 0 0 108 104.500V98Z" fill="var(--chapa)" />
+		<path class="canto" d="M80 91V98A13 4.500 0 0 0 106 98V91Z" fill="var(--lacre)" />
+		<path class="canto" d="M83 84V91A13 4.500 0 0 0 109 91V84Z" fill="var(--tinta-esfera)" />
+		<path d="M82 103A13 4.500 0 0 0 108 103M80 96.500A13 4.500 0 0 0 106 96.500M83 89.500A13 4.500 0 0 0 109 89.500" fill="none" stroke="var(--marfil-esfera)" stroke-width="3.600" stroke-dasharray="4 5.200" stroke-dashoffset="-4" />
+		<ellipse class="canto" cx="96" cy="84" rx="13" ry="4.500" fill="var(--tinta-esfera)" />
+		<ellipse cx="96" cy="84" rx="8" ry="2.600" fill="var(--marfil-esfera)" />
 	{:else}
 		<path class="canto" d="M34 100H86L92 115H28Z" fill="var(--baquelita)" />
 		<path class="canto" d="M55 74H65V90L74 100H46L55 90Z" fill="url(#{id}-laton)" />
@@ -229,6 +253,7 @@
 <style>
 	svg {
 		--lacre-sombra: color-mix(in oklab, var(--lacre), black 24%);
+		--marfil-sombra: color-mix(in oklab, var(--marfil-esfera), black 28%);
 		/* Más clara que la del estante: si no, el banco se perdería. */
 		--tabla: color-mix(in oklab, var(--madera), var(--placa) 42%);
 		--tabla-sombra: color-mix(in oklab, var(--madera), var(--placa) 18%);

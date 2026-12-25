@@ -535,7 +535,7 @@ test.describe('los archivos de sonido', () => {
 
 	test('cada parada que ya se juega tiene su ambiente y su música, de una pista', () => {
 		const { lugares } = MANIFIESTO;
-		expect(Object.keys(lugares).toSorted()).toEqual(['p00', 'p01', 'p02', 'p03', 'p04', 'p05', 'p06', 'p07', 'plano']);
+		expect(Object.keys(lugares).toSorted()).toEqual(['p00', 'p01', 'p02', 'p03', 'p04', 'p05', 'p06', 'p07', 'p08', 'plano']);
 		const pistas = Object.entries(lugares).map(([id, { ambiente, musica }]) => {
 			expect(ambiente, id).toBeDefined();
 			expect(musica?.capas, id).toBeUndefined();
@@ -543,7 +543,7 @@ test.describe('los archivos de sonido', () => {
 			return musica?.pista?.webm;
 		});
 		// Ninguna repetida.
-		expect(new Set(pistas).size).toBe(9);
+		expect(new Set(pistas).size).toBe(10);
 	});
 
 	test('las músicas duran de 60 a 90 segundos, en compases de muestras justas y con su repaso delante', () => {
@@ -596,6 +596,7 @@ test.describe('lo que suena según la pantalla', () => {
 		// Las dos salas del Archivo suenan igual: van en la misma dirección.
 		expect(lugarDe(DISTRITO, { id: '6' })).toBe('p06');
 		expect(lugarDe(DISTRITO, { id: '7' })).toBe('p07');
+		expect(lugarDe(DISTRITO, { id: '8' })).toBe('p08');
 		expect(lugarDe(`${DISTRITO}/plan`, { id: '12' })).toBe('p12');
 		expect(lugarDe('/(juego)/plano')).toBe('plano');
 	});

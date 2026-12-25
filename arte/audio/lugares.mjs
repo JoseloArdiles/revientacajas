@@ -2,7 +2,8 @@
 // no se note que se repite. Nada de silbatos ni de perros aquí: al tercer bucle ya cansan. En el Mercado hay pasos y una
 // báscula; en la Calle de los Oficios, una lima y una máquina de coser; en las Cocheras, un tranvía que toma la curva y
 // su campana; en el Puerto, un cabo que se tensa, una grúa y una sirena de niebla; en el Archivo, alguien que pasa
-// páginas, un cajón y un sello, y en la Jefatura, un teléfono y una radio, pero tan flojos que hay que buscarlos.
+// páginas, un cajón y un sello; en la Jefatura, un teléfono y una radio, y en el Casino, una ruleta, unas fichas y un
+// vaso, pero tan flojos que hay que buscarlos.
 //
 // La lluvia no es ruido: son miles de golpes pequeños. Lo que la distingue del siseo de una radio es que se oyen
 // sueltas las gotas de cerca, cada una en su sitio y con la nota de lo que moja: chapa, cristal, un charco.
@@ -324,6 +325,13 @@ function telefono(azar, donde, cuando) {
 /** Lo que resuena en la boca con cada vocal: a, e, i, o, u. */
 const VOCALES = [[720, 1180], [480, 1850], [310, 2150], [510, 900], [340, 760]];
 
+/** Una sílaba cualquiera, en esa nota. En una `boca` más pequeña resuena todo más arriba. */
+function silaba(azar, dura, nota, boca = 1) {
+	const [grave, aguda] = VOCALES[Math.floor(azar.entre(0, 5))];
+	const cuerdas = resonar(tirones(azar, dura, () => nota, 0.012), [[grave * boca, 1, 0.022], [aguda * boca, 0.75, 0.016], [2600, 0.2, 0.01]]);
+	return conForma(cuerdas, porPuntos([[0, 0], [0.025, 1], [dura * 0.6, 0.8], [dura, 0]]));
+}
+
 /**
  * La radio de la policía: el chasquido al abrir, una voz que da un aviso y el chasquido al cerrar. Solo se sabe que alguien
  * habla, no lo que dice: una frase que se entendiera la estaría leyendo también quien lee código.
@@ -338,9 +346,7 @@ function aviso(azar, donde, cuando, silabas) {
 		const dura = azar.entre(0.12, 0.19) * (i === silabas - 1 ? 1.5 : 1);
 		// La frase va cayendo, y cada tres o cuatro sílabas una sube.
 		const nota = voz * (1.12 - (0.22 * i) / silabas) * (i % 4 === 1 ? 1.12 : 1);
-		const [grave, aguda] = VOCALES[Math.floor(azar.entre(0, 5))];
-		const cuerdas = resonar(tirones(azar, dura, () => nota, 0.012), [[grave, 1, 0.022], [aguda, 0.75, 0.016], [2600, 0.2, 0.01]]);
-		donde.poner(conForma(cuerdas, porPuntos([[0, 0], [0.025, 1], [dura * 0.6, 0.8], [dura, 0]])), t, 0.5);
+		donde.poner(silaba(azar, dura, nota), t, 0.5);
 		if (azar.uno() < 0.45) donde.poner(conForma(entreFrecuencias(ruido(azar, 0.05), 1200, 2600), porPuntos([[0, 0], [0.02, 1], [0.05, 0]])), t - 0.03, 0.22);
 		t += dura + azar.entre(0.015, 0.05) + (azar.uno() < 0.14 ? 0.16 : 0);
 	}
@@ -348,6 +354,69 @@ function aviso(azar, donde, cuando, silabas) {
 	const abierto = t + 0.12 - cuando;
 	donde.poner(conForma(entreFrecuencias(ruido(azar, abierto), 700, 2200), porPuntos([[0, 0], [0.05, 1], [abierto - 0.05, 1], [abierto, 0]])), cuando, 0.045);
 	chasquido(t + 0.1, 0.26);
+}
+
+/** Alguien que charla durante todo el bucle: una frase, escucha un rato, y otra. Muchos a la vez son el murmullo de una sala. */
+function charlar(azar, sitio, { voz, boca, volumen, lado }) {
+	// Cada cual empieza en un momento del bucle y le da la vuelta entera: así nadie calla a la vez en la costura.
+	const empieza = azar.entre(0, sitio.segundos);
+	for (let t = empieza; t < empieza + sitio.segundos - 3; t += azar.entre(0.6, 3.4)) {
+		const silabas = Math.round(azar.entre(4, 15));
+		const animo = azar.entre(0.6, 1);
+		for (let i = 0; i < silabas; i++) {
+			const dura = azar.entre(0.1, 0.19) * (i === silabas - 1 ? 1.4 : 1);
+			const nota = voz * (1.12 - (0.2 * i) / silabas) * azar.cerca(1, 0.07);
+			sitio.poner(silaba(azar, dura, nota, boca), t, volumen * animo * azar.entre(0.6, 1), lado);
+			t += dura + azar.entre(0.01, 0.05);
+		}
+	}
+}
+
+/**
+ * Una tirada de ruleta: la bola corre por el canto de madera, cada vuelta un poco más despacio, y se la oye pasar. Al caer
+ * tropieza con los topes de latón, salta de un sitio a otro, cada vez menos, y se queda en uno.
+ */
+function tirada(azar, sitio, cuando, { gira, volumen, lado }) {
+	const [deprisa, despacio] = [1.75, 0.7];
+	const vueltas = (t) => deprisa * t + ((despacio - deprisa) * t * t) / (2 * gira);
+	const madera = resonar(ruido(azar, gira), [[430, 0.5, 0.014], [860, 1, 0.009], [1490, 0.7, 0.006], [2300, 0.25, 0.004]]);
+	const corre = porPuntos([[0, 0], [0.5, 1], [gira * 0.7, 0.75], [gira - 0.15, 0.55], [gira, 0]]);
+	// Dos veces, una por cada lado de la rueda: cuando se aleja del uno, llega al otro.
+	for (const [fase, separa] of [[0, -0.14], [0.5, 0.14]]) {
+		const pasa = (t) => (0.5 + 0.5 * Math.cos(2 * Math.PI * (vueltas(t) + fase))) ** 2;
+		sitio.poner(conForma(madera, (t) => corre(t) * (0.18 + 0.82 * pasa(t))), cuando, volumen * 0.045, lado + separa);
+	}
+	const topes = varias(3, () => golpear(azar, [[640, 0.7, 0.03], [1270, 1, 0.022], [2180, 0.5, 0.013]], { blando: 0.35, roce: 0.15, tono: 2000, varia: 0.06 }));
+	const saltos = varias(6, () => golpear(azar, [[480, 0.8, 0.026], [930, 1, 0.018], [1720, 0.45, 0.01]], { blando: 0.5, roce: 0.12, tono: 1700, varia: 0.09 }));
+	let t = cuando + gira - 0.1;
+	for (const cuanto of [1, 0.75]) {
+		sitio.poner(topes[Math.floor(azar.entre(0, 3))], t, volumen * 1.7 * cuanto, lado + azar.entre(-0.1, 0.1));
+		t += azar.entre(0.16, 0.26);
+	}
+	for (let espera = 0.21, i = 0; espera > 0.034; espera *= azar.entre(0.76, 0.9), i++) {
+		sitio.poner(saltos[i % 6], t, volumen * (0.4 + 5 * espera) * azar.entre(0.7, 1), lado + azar.entre(-0.06, 0.06));
+		t += espera;
+	}
+	sitio.poner(golpear(azar, [[290, 1, 0.05], [560, 0.6, 0.03], [1150, 0.2, 0.012]], { blando: 1.1 }), t + 0.05, volumen, lado);
+}
+
+/** Unas fichas que alguien va dejando caer una sobre otra, en un paño: son de barro, no de metal, y no tintinean. */
+function fichas(azar, sitio, cuando, cuantas, { cada, volumen, lado }) {
+	let t = cuando;
+	for (let i = 0; i < cuantas; i++) {
+		const barro = golpear(azar, [[790, 0.5, 0.014], [1540, 1, 0.011], [2460, 0.6, 0.008]], { blando: 0.4, roce: 0.2, tono: 2200, varia: 0.05 });
+		sitio.poner(barro, t, volumen * azar.entre(0.55, 1), lado);
+		t += azar.cerca(cada, 0.35);
+	}
+	sitio.poner(golpear(azar, [[128, 1, 0.05], [236, 0.6, 0.035]], { blando: 4, varia: 0.05 }), t + 0.05, volumen * 0.6, lado);
+}
+
+/** Un vaso que se deja en la barra, con algo dentro: casi todo es madera. Sin brindis: sonaría a campanilla, y aquí esa avisa. */
+function vaso(azar, sitio, cuando, volumen, lado) {
+	const cristal = golpear(azar, [[1320, 0.6, 0.12], [2110, 0.3, 0.07], [3050, 0.12, 0.04]], { blando: 0.7, varia: 0.05 });
+	const barra = golpear(azar, [[176, 1, 0.08], [338, 0.6, 0.05], [702, 0.25, 0.025]], { blando: 1.6, varia: 0.05 });
+	sitio.poner(barra, cuando, volumen, lado);
+	sitio.poner(cristal, cuando + 0.004, volumen * 0.5, lado);
 }
 
 /** Le pone el eco del sitio a todo lo que hay puesto. */
@@ -725,6 +794,47 @@ export const LUGARES = {
 			// El aire de la sala y, por las rendijas de las persianas, la ciudad.
 			s.sumar(cortina(azar, T, 180, 1500, 0.3), 0.05);
 			s.sumar(cortina(azar, T, 70, 230, 0.4), 0.11);
+			return s.canales;
+		}
+	},
+	/**
+	 * El Casino Oriente, con la sala llena: dieciocho personas que charlan, cada una a lo suyo y todas demasiado lejos para que se
+	 * entienda nada. En la mesa hay dos tiradas por vuelta, una más larga que la otra; entre tirada y tirada se recogen y se
+	 * ponen fichas, y en la barra alguien deja un vaso. Las tragaperras están calladas: las monedas quieren decir otra cosa.
+	 */
+	p08: {
+		nombre: 'p08_ambiente',
+		subtitulo: 'murmullo de sala; la ruleta gira y se para',
+		opus: '40k',
+		aac: '64k',
+		hacer(azar) {
+			const T = 36;
+			const s = new Sitio(T);
+			// La mesa, a unos pasos: el paño, la alfombra y las cortinas se comen lo que chasquea.
+			const mesa = new Sitio(T);
+			tirada(azar, mesa, 3.2, { gira: 6.8, volumen: 0.34, lado: 0.62 });
+			tirada(azar, mesa, 20.4, { gira: 8.3, volumen: 0.3, lado: 0.62 });
+			for (const [cuando, cuantas, cada, volumen, lado] of [
+				[0.9, 5, 0.13, 0.4, 0.72], [12.9, 11, 0.055, 0.34, 0.55], [15.6, 4, 0.16, 0.42, 0.76], [17.8, 7, 0.1, 0.36, 0.48],
+				[31.8, 12, 0.055, 0.34, 0.56], [34.3, 4, 0.15, 0.4, 0.74]
+			]) fichas(azar, mesa, cuando, cuantas, { cada, volumen, lado });
+			s.sumar(mesa.canales.map((c) => filtrar(filtrar(c, 'graves', 2400, EN_BUCLE), 'graves', 3600, EN_BUCLE)), 0.6);
+			// La barra, a la izquierda.
+			for (const [cuando, volumen] of [[7.4, 0.13], [14.6, 0.1], [18.9, 0.14], [29.9, 0.11]]) vaso(azar, s, cuando, volumen, 0.14);
+			conEco(s, { cola: 1, brillo: 1500 }, 0.32);
+			// La gente. De lejos se pierden las consonantes y casi todas las vocales: queda la música de las frases.
+			const gente = new Sitio(T);
+			for (let i = 0; i < 18; i++) {
+				const [voz, boca] = i % 2 ? [azar.entre(178, 226), 1.16] : [azar.entre(98, 136), 1];
+				charlar(azar, gente, { voz, boca, volumen: azar.entre(0.5, 1), lado: 0.08 + (0.84 * ((i * 5) % 18)) / 17 });
+			}
+			const lejos = gente.canales.map((c) => filtrar(filtrar(c, 'graves', 600, EN_BUCLE), 'graves', 1100, EN_BUCLE));
+			s.sumar(lejos, 0.028);
+			const junto = lejos[0].map((m, i) => (m + lejos[1][i]) / 2);
+			s.sumar(eco(junto, { cola: 1.7, brillo: 1300, ...EN_BUCLE }), 0.028);
+			// Y los que ya ni se distinguen, en los salones de al lado.
+			s.sumar(cortina(azar, T, 190, 900, 0.35), 0.035);
+			s.sumar(cortina(azar, T, 70, 230, 0.4), 0.03);
 			return s.canales;
 		}
 	}
