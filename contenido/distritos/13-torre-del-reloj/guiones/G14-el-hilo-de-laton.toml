@@ -1,0 +1,75 @@
+# Guion G14-el-hilo-de-laton: `'a` ata la salida a las dos entradas (C14.3). Compila.
+id = "G14-el-hilo-de-laton"
+titulo = "Atado a dos"
+escena = "memoria"
+codigo = '''
+fn mas_corto<'a>(a: &'a str, b: &'a str) -> &'a str {
+    if a.len() < b.len() { a } else { b }
+}
+
+fn main() {
+    let aviso = String::from("cierra la puerta");
+    let recado = String::from("ven ya");
+    let elegido = mas_corto(&aviso, &recado);
+    println!("{elegido}");
+}
+'''
+resultado = { tipo = "compila", salida = "ven ya\n" }
+sonda = '''
+struct Taquilla(&'static str);
+
+impl Drop for Taquilla {
+    fn drop(&mut self) {
+        println!("vaciada: {}", self.0);
+    }
+}
+
+fn main() {
+    let aviso = Taquilla("aviso");
+    let recado = Taquilla("recado");
+    println!("{} {}", aviso.0, recado.0);
+}
+'''
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "aviso", tipo = "String", valor = { texto = "cierra la puerta" } }]
+narracion = "`aviso` es dueño de su texto. Empieza su cinta."
+
+[[paso]]
+linea = 7
+ops = [{ op = "declarar", variable = "recado", tipo = "String", valor = { texto = "ven ya" } }]
+narracion = "Y `recado`, del suyo."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "entrar", funcion = "mas_corto", firma = 1, argumentos = [
+        { parametro = "a", tipo = "&str", valor = { pase = { de = "aviso", tipo = "visita" } } },
+        { parametro = "b", tipo = "&str", valor = { pase = { de = "recado", tipo = "visita" } } },
+    ] },
+]
+narracion = "La función recibe dos pases. En la firma, los dos llevan el mismo nombre que la salida, `'a`."
+
+[[paso]]
+linea = 2
+ops = [{ op = "volver", valor = { copiar = "b" }, a = "elegido", tipo = "&str", hilos = ["a", "b"] }]
+narracion = "Esta noche sale `b`. La firma no dice cuál, así que el hilo de latón ata `elegido` a las cintas de los dos dueños."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "usar", variable = "elegido" },
+    { op = "imprimir", texto = "ven ya" },
+]
+narracion = "`elegido` se usa mientras siguen aquí `aviso` y `recado`. Cabe en las dos cintas."
+
+[[paso]]
+linea = 10
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se van los dos dueños. A `elegido` ya no lo usaba nadie. El hilo no ha alargado nada: solo dice qué va con qué."

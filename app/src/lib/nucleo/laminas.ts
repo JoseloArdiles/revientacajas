@@ -7,6 +7,7 @@ import { conRed, unaVez } from '#lib/descargas.ts';
 import { distritosDescargados } from './motor.ts';
 
 export type {
+	Cabo,
 	Conector,
 	Disposicion,
 	ErrorPrestamo,

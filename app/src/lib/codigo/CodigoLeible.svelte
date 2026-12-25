@@ -18,6 +18,10 @@
 		sobresale?: number;
 		/** Sigue más abajo, y todavía no se dice hasta dónde. */
 		abierta?: boolean;
+		/** Las cintas a las que la ata una firma: en su primera línea, un hilo de latón va de una a otra. */
+		atadas?: readonly string[];
+		/** La última línea a la que puede llegar, si está atada. */
+		tope?: number;
 	}
 
 	/** Cómo se rellenan los huecos. Sin esto, son campos en los que se escribe sin más. */
@@ -219,14 +223,18 @@
 				style:--sangria={sangria(linea) || undefined}
 			>
 				<!-- Sin espacios entre un bloque y el siguiente: aquí cuentan, y moverían el código (y saldrían al copiarlo). -->
-				{#each cintas as { id, clase, desde, hasta, movido = Infinity, sobresale = Infinity, abierta }, i (id)}
+				{#each cintas as { id, clase, desde, hasta, movido = Infinity, sobresale = Infinity, abierta, atadas, tope }, i (id)}
 					{@const n = linea.numero}
 					{#if n >= desde && n <= hasta}
 						<span
 							class={['cinta', clase, { empieza: n === desde, acaba: n === hasta && !abierta, abierta: n === hasta && abierta, movida: n >= movido, roja: n >= sobresale }]}
 							style:--i={i}
 						></span>
-					{/if}
+					{/if}{#if atadas && n === desde}
+						{@const nudos = [...atadas.map((a) => cintas.findIndex((c) => c.id === a)), i].sort((a, b) => a - b)}
+						<span class="hilo" style:--i={nudos[0]} style:--n={i - (nudos[0] ?? i)}></span
+						>{#each nudos as nudo (nudo)}<span class="hilo nudo" style:--i={nudo}></span>{/each}
+					{/if}{#if n === tope}<span class="hilo tope" style:--i={i}></span>{/if}
 				{/each}{#if marca}<span class="marca"><Icono nombre={ICONOS[marca.clase]} tam={20} /></span
 					>{/if}{#if seleccion && linea.trozos.length > 0}
 					<input
@@ -446,6 +454,31 @@
 		--color: var(--error);
 		background: repeating-linear-gradient(45deg, var(--color) 0 3px, transparent 3px 5px);
 	}
+	/* El hilo de latón de una firma: ata la cinta de lo que sale a las de lo que entró. El tope es el final de la más corta. */
+	.hilo {
+		position: absolute;
+		left: calc(0.4rem + var(--i) * 0.75rem + 3px);
+		top: calc(0.9rem - 1px);
+		width: calc(var(--n) * 0.75rem);
+		height: 3px;
+		background: var(--laton);
+	}
+	.hilo.nudo {
+		left: calc(0.4rem + var(--i) * 0.75rem - 2px);
+		top: calc(0.9rem - 4.5px);
+		box-sizing: border-box;
+		width: 10px;
+		height: 10px;
+		border: 2.5px solid var(--laton);
+		border-radius: 50%;
+		background: var(--pizarra);
+	}
+	.hilo.tope {
+		left: calc(0.4rem + var(--i) * 0.75rem - 3px);
+		top: auto;
+		bottom: 0.2rem;
+		width: 12px;
+	}
 	.nombre {
 		border-radius: 3px;
 	}
@@ -468,6 +501,7 @@
 		overflow-wrap: anywhere;
 	}
 	.partida li::before,
+	.partida li.actual::after,
 	.partida li > * {
 		text-indent: 0;
 	}

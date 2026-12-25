@@ -1,0 +1,28 @@
+# Guion G14-el-chivatazo: un campo que guarda un pase y no lo dice (C14.5). Es el programa de R14.5. E0106.
+id = "G14-el-chivatazo"
+titulo = "Un campo que mira"
+escena = "sellos"
+codigo = '''
+struct Chivatazo {
+    texto: &str,
+}
+
+fn main() {
+    let t = String::from("la caja está en el sótano");
+    let c = Chivatazo { texto: &t };
+    println!("{}", c.texto);
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0106", linea = 2 }] }
+lineas_sin_paso = [
+    { linea = 2, motivo = "el campo sale con la línea 1" },
+    { linea = 5, motivo = "el Escribano ya ha parado en la línea 2" },
+    { linea = 6, motivo = "el Escribano ya ha parado en la línea 2" },
+    { linea = 7, motivo = "el Escribano ya ha parado en la línea 2" },
+    { linea = 8, motivo = "el Escribano ya ha parado en la línea 2" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "declarar_formulario", nombre = "Chivatazo", campos = ["texto: &str"] }]
+narracion = "La ficha guarda un pase, y su anilla está sin hilo. En los campos no hay sellos que lo pongan: artículo E0106. Se anuncia detrás del nombre, `<'a>`, y se usa en el campo, `&'a str`."

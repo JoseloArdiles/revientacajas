@@ -1,0 +1,38 @@
+# Guion G14-la-pista-inventada: devolver un pase a algo fabricado dentro (C14.7). Es el programa de R14.6. E0515.
+id = "G14-la-pista-inventada"
+titulo = "Una pista hecha en casa"
+escena = "memoria"
+codigo = '''
+fn pista_falsa<'a>(_real: &'a str) -> &'a str {
+    let falsa = String::from("el código es 0000");
+    &falsa
+}
+
+fn main() {
+    println!("{}", pista_falsa("4092"));
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0515", linea = 3 }] }
+
+[[paso]]
+linea = 6
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "entrar", funcion = "pista_falsa", firma = 1, argumentos = [{ parametro = "_real", tipo = "&str", valor = { literal = "4092" } }] },
+]
+narracion = "Entra un pase a un rótulo de la pared. La firma dice que lo que salga irá atado a él."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar", variable = "falsa", tipo = "String", valor = { texto = "el código es 0000" } }]
+narracion = "La función fabrica su propio texto. La llave es de `falsa`, en esta bandeja."
+hipotesis = "¿Qué pasará con `falsa` en la línea 4?"
+
+[[paso]]
+linea = 3
+ops = [{ op = "volver", valor = { pase = { de = "falsa", tipo = "visita" } } }]
+narracion = "Al acabar, `falsa` se va y su taquilla se vacía. El pase no llevaría a nada, por muchos `'a` que ponga la firma: artículo E0515. Se devuelve `falsa` entera, con `-> String`."

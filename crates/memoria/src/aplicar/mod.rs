@@ -19,6 +19,7 @@
 
 mod comprobar;
 mod gremio;
+mod sellos;
 mod sitio;
 mod tablero;
 mod valores;

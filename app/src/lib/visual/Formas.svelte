@@ -34,6 +34,10 @@
 		| 'oferta'
 		| 'copia'
 		| 'en-uso'
+		| 'hilo'
+		| 'suelta'
+		| 'sello'
+		| 'sello-no'
 		| 'dueno'
 		| 'visita'
 		| 'obra'
@@ -56,7 +60,10 @@
 		const salen = new Set<Forma>();
 		for (const { pieza, halo } of pasos.flatMap((p) => p.disposicion.nodos)) {
 			if (halo && pieza.clase !== 'camino') salen.add('halo');
-			if (pieza.clase === 'pase') salen.add(pieza.tipo);
+			if (pieza.clase === 'pase') {
+				salen.add(pieza.tipo);
+				if (pieza.hilo) salen.add('hilo');
+			}
 			else if (pieza.clase === 'campo' && pieza.movido) salen.add('movido');
 			else if (pieza.clase === 'taquilla') {
 				if (pieza.estado.estado === 'vaciada') salen.add('vaciada');
@@ -90,6 +97,14 @@
 					// En una oferta, la casilla marcada ya la explica «Habilidad en uso».
 					if (pieza.gremio !== 'oferta' || como === 'falta') salen.add(DE_HABILIDAD[como]);
 				}
+			}
+			else if (pieza.clase === 'firma') {
+				for (const { hilos, sueltos } of [...pieza.cabos, ...(pieza.salida ? [pieza.salida] : [])]) {
+					if (hilos.length > 0) salen.add('hilo');
+					if (sueltos > 0) salen.add('suelta');
+				}
+				if (pieza.sellos.includes('puesto')) salen.add('sello');
+				if (pieza.sellos.includes('no_toca')) salen.add('sello-no');
 			}
 			else if (pieza.clase === 'rampa') {
 				if (pieza.estado === 'mal') salen.add('no-encaja');
@@ -262,6 +277,26 @@
 			'Un recuadro de latón con su flecha: la que trabaja en este paso.'
 		],
 		[
+			'hilo',
+			"Hilo de latón, `'a`",
+			'Une lo que sale con lo que entró. Lo que sale no puede durar más que aquello a lo que está atado.'
+		],
+		[
+			'suelta',
+			'Anilla sin hilo',
+			'A trazos: a ese pase todavía le falta el nombre de su hilo.'
+		],
+		[
+			'sello',
+			'Sello puesto',
+			'Un círculo lleno con su número: esa regla ha puesto los hilos sin que nadie los escriba.'
+		],
+		[
+			'sello-no',
+			'Sello que no toca',
+			'El círculo vacío: con esta firma, esa regla no tiene nada que hacer.'
+		],
+		[
 			'dueno',
 			'Dueño',
 			'Contorno grueso: la variable tiene un valor y es suyo. Si el valor está en la consigna, lleva además la llave de su taquilla.'
@@ -406,6 +441,15 @@
 				{:else if forma === 'en-uso'}
 					<path d="M20 14h32v16H20z" />
 					<path class="relleno" d="M10 17l8 5l-8 5z" />
+				{:else if forma === 'hilo'}
+					<circle cx="17" cy="16" r="5" />
+					<circle cx="47" cy="28" r="5" />
+					<path d="M22 16C32 16 32 28 42 28" />
+				{:else if forma === 'suelta'}
+					<circle class="trazos" cx="32" cy="22" r="8" />
+				{:else if forma === 'sello' || forma === 'sello-no'}
+					<circle class={{ relleno: forma === 'sello' }} cx="32" cy="22" r="11" />
+					<path class="cifra" d="M29 18l4 -2v12" />
 				{:else if forma === 'libre'}
 					<path class="trazos" d="M20 12h24v18H20z" />
 				{:else if forma === 'percha'}
@@ -451,17 +495,17 @@
 	svg:not(.movido) .caja {
 		fill: var(--pizarra);
 	}
-	:is(.ventanilla, .fotocopia, .salida, .caja-vacia, .camino, .cortado, .tubo, .copia, .en-uso) {
+	:is(.ventanilla, .fotocopia, .salida, .caja-vacia, .camino, .cortado, .tubo, .copia, .en-uso, .hilo) {
 		--color: var(--laton);
 	}
 	:is(.selector, .apartado, .telegrama, .sin-salida, .ficha, .no-encaja, .portero, .cajon),
-	:is(.puerta, .letrero, .sobre, .tarjeta, .suelto, .edificio, .libre, .percha),
+	:is(.puerta, .letrero, .sobre, .tarjeta, .suelto, .edificio, .libre, .percha, .suelta, .sello, .sello-no),
 	:is(.insignia, .por-demostrar, .demostrada, .de-serie, .a-su-manera, .sin-demostrar, .oferta) {
 		--color: var(--texto-tenue);
 	}
-	:is(.ventanilla, .fotocopia, .salida, .caja-vacia, .camino, .cortado, .tubo, .copia, .en-uso) .caja,
+	:is(.ventanilla, .fotocopia, .salida, .caja-vacia, .camino, .cortado, .tubo, .copia, .en-uso, .hilo) .caja,
 	:is(.selector, .apartado, .telegrama, .sin-salida, .ficha, .no-encaja, .portero, .cajon) .caja,
-	:is(.puerta, .letrero, .sobre, .tarjeta, .suelto, .edificio, .libre, .percha) .caja,
+	:is(.puerta, .letrero, .sobre, .tarjeta, .suelto, .edificio, .libre, .percha, .suelta, .sello, .sello-no) .caja,
 	:is(.insignia, .por-demostrar, .demostrada, .de-serie, .a-su-manera, .sin-demostrar, .oferta) .caja {
 		stroke: var(--borde);
 		stroke-width: 1.5;
@@ -482,6 +526,9 @@
 	.relleno {
 		fill: var(--laton);
 		stroke: none;
+	}
+	.sello .cifra {
+		stroke: var(--tinta-esfera);
 	}
 	.escudo {
 		fill: var(--laton);

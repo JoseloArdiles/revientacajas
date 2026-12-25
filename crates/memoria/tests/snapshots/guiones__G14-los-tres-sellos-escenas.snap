@@ -1,0 +1,16 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara `fn primera_hora(parte: &str) -> &str`.
+── Paso 2 · línea 1
+   Línea 1: Sello 1: estrenan hilo los pases que entran: `'1`.
+── Paso 3 · línea 1
+   Línea 1: Sello 2: la salida va atada a `parte`.
+── Paso 4 · línea 1
+   Línea 1: Sello 3: a la salida no le falta ningún hilo.
+── Paso 5 · línea 2
+   Línea 2: Sale `parte`, que lleva el hilo de la salida, `'1`.
+── Paso 6 · línea 7
+   Línea 7: No cambia nada en la memoria.

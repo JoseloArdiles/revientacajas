@@ -49,8 +49,16 @@ fn instantaneas_de_las_escenas() {
         for cinta in &resuelto.cintas {
             writeln!(
                 texto,
-                "cinta {} ({:?}, {:?}): líneas {} a {}",
-                cinta.pase, cinta.variable, cinta.tipo, cinta.desde, cinta.hasta
+                "cinta {} ({:?}, {:?}): líneas {} a {}{}",
+                cinta.pase,
+                cinta.variable,
+                cinta.tipo,
+                cinta.desde,
+                cinta.hasta,
+                (cinta.hilo.as_ref()).map_or(String::new(), |hilo| format!(
+                    ", atada con {hilo} a {}",
+                    cinta.atado.join(" y ")
+                ))
             )
             .unwrap();
         }
@@ -330,6 +338,26 @@ fn describir_disposicion(d: &Disposicion, texto: &mut String) {
                 format!(
                     "{gremio:?} {titulo} ({nota}) {estado:?}{}",
                     lista.collect::<String>()
+                )
+            }
+            Pieza::Firma {
+                titulo,
+                cabos,
+                salida,
+                sellos,
+                estado,
+            } => {
+                let cabos = cabos.iter().chain(salida).map(|c| {
+                    let sale = match c.sale {
+                        Some(true) => " sale",
+                        Some(false) => " sale ✕",
+                        None => "",
+                    };
+                    format!(" [{} {}{sale}]", c.texto, c.hilos.join(" "))
+                });
+                format!(
+                    "firma {titulo} {estado:?}{} {sellos:?}",
+                    cabos.collect::<String>()
                 )
             }
             Pieza::Camino { puntos, cortado } => {

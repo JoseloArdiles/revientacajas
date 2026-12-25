@@ -1,0 +1,13 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara `fn mas_largo(a: &str, b: &str) -> &str`.
+── Paso 2 · línea 1
+   Línea 1: Sello 1: estrenan hilo los pases que entran: `'1` y `'2`.
+── Paso 3 · línea 1
+   Línea 1: Sello 2: no toca, porque entran 2 hilos.
+── Paso 4 · línea 1
+   Línea 1: Sello 3: no toca, porque no hay `&self`. Artículo E0106: `fn mas_largo` devuelve un pase, pero recibe 2 y la firma no dice de cuál sale.
+   ✕ E0106 en la línea 1, relacionadas [], culpable Some("j1"), piezas []

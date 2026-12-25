@@ -1,0 +1,111 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G14-elegir-fuera a 320 de ancho, 637 de alto
+── Paso 1 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×419
+   zona-consigna  zona «Consigna (montículo)»                (8, 443) 304×76
+   b1             bandeja de main                            (8, 36) 304×56 halo
+── Paso 2 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×419
+   zona-consigna  zona «Consigna (montículo)»                (8, 443) 304×114
+   b1             bandeja de main                            (8, 36) 304×88
+   c5             casillero plano Vivo                       (18, 62) 284×48 halo
+   t3             taquilla 08 «túnel bajo el banco» (19 casillas) (8, 471) 300×86 halo
+   l4             llave de la 08                             (266, 72) 28×28 halo
+   k-l4           Llave: (280, 100) → (280, 471)
+── Paso 3 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×419
+   zona-consigna  zona «Consigna (montículo)»                (8, 443) 304×114
+   b1             bandeja de main                            (8, 36) 304×144
+   c5             casillero plano Vivo                       (18, 62) 284×48
+   c6             casillero elegido SinValor                 (18, 118) 284×48 halo
+   t3             taquilla 08 «túnel bajo el banco» (19 casillas) (8, 471) 300×86
+   l4             llave de la 08                             (266, 72) 28×28
+   k-l4           Llave: (280, 100) → (280, 471)
+── Paso 4 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×419
+   zona-consigna  zona «Consigna (montículo)»                (8, 443) 304×114
+   b1             bandeja de main                            (8, 36) 304×175
+   c5             casillero plano Vivo                       (18, 62) 284×48
+   c6             casillero elegido SinValor                 (18, 118) 284×48
+   a7             bloque de la línea 8                       (18, 174) 284×27 halo
+   t3             taquilla 08 «túnel bajo el banco» (19 casillas) (8, 471) 300×86
+   l4             llave de la 08                             (266, 72) 28×28
+   k-l4           Llave: (280, 100) → (280, 471)
+── Paso 5 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×419
+   zona-consigna  zona «Consigna (montículo)»                (8, 443) 304×186
+   b1             bandeja de main                            (8, 36) 304×231
+   c5             casillero plano Vivo                       (18, 62) 284×48
+   c6             casillero elegido SinValor                 (18, 118) 284×48
+   a7             bloque de la línea 8                       (18, 174) 284×83
+   c10            casillero rumor Vivo                       (28, 196) 264×48 halo
+   t3             taquilla 08 «túnel bajo el banco» (19 casillas) (8, 471) 300×86
+   t8             taquilla 09 «ventana» (7 casillas)         (8, 565) 124×64 halo
+   l4             llave de la 08                             (266, 72) 28×28
+   l9             llave de la 09                             (256, 206) 28×28 halo
+   k-l4           Llave: (280, 100) → (280, 471)
+   k-l9           Llave: (270, 234) → (108, 565)
+── Paso 6 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×419
+   zona-consigna  zona «Consigna (montículo)»                (8, 443) 304×186
+   b13            bandeja de mas_largo                       (8, 36) 304×144 halo
+   c15            casillero a Vivo                           (18, 62) 284×48 halo
+   c16            casillero b Vivo                           (18, 118) 284×48 halo
+   b1             bandeja de main                            (8, 188) 304×231
+   c5             casillero plano Vivo                       (18, 214) 284×48
+   c6             casillero elegido SinValor                 (18, 270) 284×48
+   a7             bloque de la línea 8                       (18, 326) 284×83
+   c10            casillero rumor Vivo                       (28, 348) 264×48
+   t3             taquilla 08 «túnel bajo el banco» (19 casillas) (8, 471) 300×86
+   t8             taquilla 09 «ventana» (7 casillas)         (8, 565) 124×64
+   p11            pase Visita                                (266, 72) 28×28 halo
+   p12            pase Visita                                (266, 128) 28×28 halo
+   l4             llave de la 08                             (266, 224) 28×28
+   l9             llave de la 09                             (256, 358) 28×28
+   k-p11          Visita: (294, 86) → (302, 238)
+   k-p12          Visita: (294, 142) → (292, 372)
+   k-l4           Llave: (280, 252) → (280, 471)
+   k-l9           Llave: (270, 386) → (108, 565)
+── Paso 7 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×419
+   zona-consigna  zona «Consigna (montículo)»                (8, 443) 304×186
+   b1             bandeja de main                            (8, 36) 304×231
+   c5             casillero plano Vivo                       (18, 62) 284×48
+   c6             casillero elegido Vivo                     (18, 118) 284×48 halo
+   a7             bloque de la línea 8                       (18, 174) 284×83
+   c10            casillero rumor Vivo                       (28, 196) 264×48
+   t3             taquilla 08 «túnel bajo el banco» (19 casillas) (8, 471) 300×86
+   t8             taquilla 09 «ventana» (7 casillas)         (8, 565) 124×64
+   l4             llave de la 08                             (266, 72) 28×28
+   p17            pase Visita                                (266, 128) 28×28
+   l9             llave de la 09                             (256, 206) 28×28
+   k-l4           Llave: (280, 100) → (280, 471)
+   k-p17          Visita: (294, 142) → (302, 86)
+   k-l9           Llave: (270, 234) → (108, 565)
+── Paso 8 · línea 11
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×419
+   zona-consigna  zona «Consigna (montículo)»                (8, 443) 304×186
+   b1             bandeja de main                            (8, 36) 304×144
+   c5             casillero plano Vivo                       (18, 62) 284×48
+   c6             casillero elegido Vivo                     (18, 118) 284×48 realce
+   t3             taquilla 08 «túnel bajo el banco» (19 casillas) (8, 471) 300×86
+   t8             taquilla 09 «» (7 casillas)                (8, 565) 124×64 halo
+   l4             llave de la 08                             (266, 72) 28×28
+   p17            pase Visita                                (266, 128) 28×28 realce
+   k-l4           Llave: (280, 100) → (280, 471)
+   k-p17          Visita: (294, 142) → (302, 86)
+── Paso 9 · línea 12
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×419
+   zona-consigna  zona «Consigna (montículo)»                (8, 443) 304×186
+   b1             bandeja de main                            (8, 36) 304×144
+   c5             casillero plano Vivo                       (18, 62) 284×48
+   c6             casillero elegido Vivo                     (18, 118) 284×48 halo
+   t3             taquilla 08 «túnel bajo el banco» (19 casillas) (8, 471) 300×86
+   t8             taquilla 09 «» (7 casillas)                (8, 565) 124×64
+   l4             llave de la 08                             (266, 72) 28×28
+   p17            pase Visita                                (266, 128) 28×28
+   k-l4           Llave: (280, 100) → (280, 471)
+   k-p17          Visita: (294, 142) → (302, 86)

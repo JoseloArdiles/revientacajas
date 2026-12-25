@@ -8,7 +8,7 @@
 use serde::{Deserialize, Serialize};
 
 use crate::aplicar::{Contexto, Fallo, aplicar, suponer};
-use crate::escena::{Clase, ErrorPrestamo, Escena, Id, Modo, Tablero};
+use crate::escena::{Clase, ErrorPrestamo, Escena, Id, Modo, Pase, Tablero};
 use crate::guion::{Guion, Op, Paso, ResultadoDeclarado, TipoPase};
 use crate::mal::{Mal, mal};
 use crate::vidas::{self, Vidas};
@@ -56,6 +56,12 @@ pub struct Cinta {
     /// E0597: la línea en la que desaparece lo que mira. Desde ahí, la cinta va en rojo.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sobresale: Option<u16>,
+    /// El hilo de latón, si una firma lo ata a otros: `'a`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hilo: Option<String>,
+    /// Los casilleros de los dueños a los que lo ata: tiene que caber en la cinta de todos.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub atado: Vec<Id>,
 }
 
 /// Un guion que el motor no puede resolver: está mal escrito.
@@ -260,9 +266,25 @@ impl<'a> Pasada<'a> {
                 desde: p.desde,
                 hasta: p.ultimo_uso,
                 sobresale: None,
+                hilo: p.hilo.clone(),
+                atado: match p.hilo {
+                    Some(_) => duenos(p),
+                    None => Vec::new(),
+                },
             });
         }
     }
+}
+
+/// De quién es lo que un pase mantiene prestado, sin repetir.
+fn duenos(p: &Pase) -> Vec<Id> {
+    let mut duenos: Vec<Id> = Vec::new();
+    for deuda in p.deudas.iter().filter(|d| !d.lugar.ajeno()) {
+        if !duenos.contains(&deuda.lugar.casillero) {
+            duenos.push(deuda.lugar.casillero.clone());
+        }
+    }
+    duenos
 }
 
 /// Al empezar el paso `k`, los pases cuyo último uso ya pasó caducan: dejan de bloquear. Los

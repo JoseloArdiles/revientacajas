@@ -33,9 +33,9 @@
 use serde::{Deserialize, Serialize};
 
 use crate::escena::{
-    Aviso, Bascula, Casillero, ClaseCompuesto, ClaseTablero, ClaseTarjeta, ComoAcaba, Contenido,
-    Destino, Escena, EstadoCasillero, EstadoTaquilla, EstadoTarjeta, FormaTaquilla, Habilidad, Id,
-    Pase, Tablero,
+    Aviso, Bascula, Cabo, Casillero, ClaseCompuesto, ClaseTablero, ClaseTarjeta, ComoAcaba,
+    Contenido, Destino, Escena, EstadoCasillero, EstadoTaquilla, EstadoTarjeta, FormaTaquilla,
+    Habilidad, Id, Pase, Sello, Tablero,
 };
 use crate::guion::{ClaseDespacho, TipoPase};
 use crate::tipos::{self, Molde};
@@ -43,6 +43,7 @@ use crate::tipos::{self, Molde};
 mod gremio;
 mod organigrama;
 mod rampas;
+mod sellos;
 
 /// Ancho de referencia: la columna de la lámina en escritorio.
 pub const ANCHO_REFERENCIA: i32 = 480;
@@ -304,6 +305,14 @@ pub enum Pieza {
         lista: Vec<Habilidad>,
         estado: EstadoTarjeta,
     },
+    /// Una firma, con el hilo de cada pase y los tres sellos del Escribano (vacío: no hacen falta).
+    Firma {
+        titulo: String,
+        cabos: Vec<Cabo>,
+        salida: Option<Cabo>,
+        sellos: Vec<Sello>,
+        estado: EstadoTarjeta,
+    },
     /// Por dónde se ha ido para pedir algo, de puerta en puerta.
     Camino {
         puntos: Vec<Punto>,
@@ -516,6 +525,7 @@ pub fn disponer_con(escena: &Escena, ancho: i32, reserva: Reserva) -> (Disposici
             ClaseTablero::Rampas => plano.colocar_rampas(tablero, zona, reservado),
             ClaseTablero::Organigrama => plano.colocar_organigrama(tablero, zona, reservado),
             ClaseTablero::Insignias => plano.colocar_gremio(tablero, zona, reservado),
+            ClaseTablero::Sellos => plano.colocar_sellos(tablero, zona, reservado),
             _ => plano.colocar_tablero(tablero, zona, reservado),
         };
         y += usa.alto_tablero.max(reserva.alto_tablero) + HUECO;
@@ -685,7 +695,7 @@ impl Plano<'_> {
             ClaseTablero::Ensayos => "Ensayos (pruebas)",
             ClaseTablero::Maquina => "La máquina del Escribano",
             // Estas tienen su propia disposición: no llegan aquí.
-            ClaseTablero::Vias | ClaseTablero::Insignias => "",
+            ClaseTablero::Vias | ClaseTablero::Insignias | ClaseTablero::Sellos => "",
         };
         let sitio = self.nodos.len();
         let filas = tablero

@@ -1070,3 +1070,167 @@ pasos = [
     { op = "rechazar", codigo = "E0317", mensaje = "sin `else`, esta vía no lleva a ningún valor." },
   ]],
 ]
+
+[[caso]]
+nombre = "el-segundo-sello"
+espera = "compila"
+escena = "sellos"
+salida = "4\n"
+codigo = '''
+fn primera(s: &str) -> &str {
+    &s[..1]
+}
+
+fn main() {
+    let codigo = String::from("4092");
+    println!("{}", primera(&codigo));
+}
+'''
+pasos = [
+  [1, [{ op = "declarar_funcion", nombre = "primera", parametros = ["s: &str"], retorno = "&str" }, { op = "sellar", regla = 1 }]],
+  [1, [{ op = "sellar", regla = 2 }]],
+  [1, [{ op = "sellar", regla = 3 }]],
+  [2, [{ op = "salir", de = "s" }]],
+  [7, [{ op = "imprimir", texto = "4" }]],
+]
+
+[[caso]]
+nombre = "el-tercer-sello"
+espera = "compila"
+escena = "sellos"
+salida = "Nico, 3\n"
+codigo = '''
+struct Farolero {
+    apodo: String,
+}
+
+impl Farolero {
+    fn llamar(&self, _aviso: &str, veces: u8) -> &str {
+        println!("{}, {veces}", self.apodo);
+        &self.apodo
+    }
+}
+
+fn main() {
+    let farolero = Farolero { apodo: String::from("Nico") };
+    farolero.llamar("sube", 3);
+}
+'''
+pasos = [
+  [6, [{ op = "declarar_funcion", nombre = "llamar", parametros = ["&self", "_aviso: &str", "veces: u8"], retorno = "&str" }, { op = "sellar", regla = 1 }]],
+  [6, [{ op = "sellar", regla = 2 }]],
+  [6, [{ op = "sellar", regla = 3 }]],
+  [7, [{ op = "imprimir", texto = "Nico, 3" }]],
+  [8, [{ op = "salir", de = "self" }]],
+]
+
+[[caso]]
+nombre = "tres-sellos-y-la-salida-suelta"
+espera = "E0106 en la línea 1 (sin relacionadas)"
+escena = "sellos"
+codigo = '''
+fn elegir(a: &str, b: &str) -> &str {
+    if a.len() > b.len() { a } else { b }
+}
+
+fn main() {
+    println!("{}", elegir("esfera", "aguja"));
+}
+'''
+pasos = [
+  [1, [{ op = "declarar_funcion", nombre = "elegir", parametros = ["a: &str", "b: &str"], retorno = "&str" }, { op = "sellar", regla = 1 }]],
+  [1, [{ op = "sellar", regla = 2 }]],
+  [1, [{ op = "sellar", regla = 3 }]],
+]
+
+[[caso]]
+nombre = "sellos-sin-nada-que-atar"
+espera = "E0106 en la línea 1 (sin relacionadas)"
+escena = "sellos"
+codigo = '''
+fn crear() -> &str {
+    "doce en punto"
+}
+
+fn main() {
+    println!("{}", crear());
+}
+'''
+pasos = [
+  [1, [{ op = "declarar_funcion", nombre = "crear", parametros = [], retorno = "&str" }, { op = "sellar", regla = 1 }, { op = "sellar", regla = 2 }, { op = "sellar", regla = 3 }]],
+]
+
+[[caso]]
+nombre = "atada-a-self-y-sale-otro"
+espera = "sintaxis en la línea 7 (relacionadas: 6)"
+escena = "sellos"
+codigo = '''
+struct Farolero {
+    apodo: String,
+}
+
+impl Farolero {
+    fn responder(&self, saludo: &str) -> &str {
+        if saludo.is_empty() { &self.apodo } else { saludo }
+    }
+}
+
+fn main() {
+    let farolero = Farolero { apodo: String::from("Nico") };
+    println!("{}", farolero.responder(""));
+}
+'''
+pasos = [
+  [6, [{ op = "declarar_funcion", nombre = "responder", parametros = ["&self", "saludo: &str"], retorno = "&str" }, { op = "sellar", regla = 1 }]],
+  [6, [{ op = "sellar", regla = 2 }]],
+  [6, [{ op = "sellar", regla = 3 }]],
+  [7, [{ op = "salir", de = "self" }]],
+  [7, [{ op = "salir", de = "saludo" }]],
+]
+
+[[caso]]
+nombre = "un-hilo-escrito-y-el-otro-no"
+espera = "E0621 en la línea 2 (sin relacionadas)"
+escena = "sellos"
+codigo = '''
+fn elegir<'a>(a: &'a str, b: &str) -> &'a str {
+    if a.len() > b.len() { a } else { b }
+}
+
+fn main() {
+    println!("{}", elegir("esfera", "aguja"));
+}
+'''
+pasos = [
+  [1, [{ op = "declarar_funcion", nombre = "elegir", parametros = ["a: &'a str", "b: &str"], retorno = "&'a str" }, { op = "sellar", regla = 1 }]],
+  [2, [{ op = "salir", de = "a" }]],
+  [2, [{ op = "salir", de = "b" }]],
+]
+
+[[caso]]
+nombre = "todos-los-hilos-escritos"
+espera = "compila"
+escena = "sellos"
+salida = "Nico\n"
+codigo = '''
+struct Farolero {
+    apodo: String,
+}
+
+impl Farolero {
+    fn responder<'a>(&'a self, saludo: &'a str) -> &'a str {
+        if saludo.is_empty() { &self.apodo } else { saludo }
+    }
+}
+
+fn main() {
+    let farolero = Farolero { apodo: String::from("Nico") };
+    println!("{}", farolero.responder(""));
+}
+'''
+pasos = [
+  [6, [{ op = "declarar_funcion", nombre = "responder", parametros = ["&'a self", "saludo: &'a str"], retorno = "&'a str" }]],
+  [7, [{ op = "salir", de = "self" }]],
+  [7, [{ op = "salir", de = "saludo" }]],
+  [13, [{ op = "imprimir", texto = "Nico" }]],
+]

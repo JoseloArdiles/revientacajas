@@ -33,7 +33,10 @@ export function duracionDelPaso(paso: PasoGuion, velocidad: number): number {
 }
 
 /** Una cinta de tiempo y lo que dice en palabras, para quien no la ve. */
-export type CintaContada = CintaDeTiempo & { variable: string; texto: string };
+export type CintaContada = CintaDeTiempo & { variable: string; texto: string; nudo?: string };
+
+/** «plano», «plano y rumor». */
+const enLista = (nombres: string[]) => nombres.join(', ').replace(/, ([^,]*)$/, ' y $1');
 
 /**
  * Las cintas de tiempo del margen (plan 6.9.7): una por cada pase, hasta su último uso, y otra por cada dueño, hasta
@@ -45,25 +48,28 @@ export function cintasDe({ cintas, duenos, codigo }: GuionResuelto): CintaContad
 	const lineas = (desde: number, hasta: number) =>
 		desde === hasta ? `solo en la línea ${desde}` : `de la línea ${desde} a la ${hasta}`;
 	const conPase = new Set(cintas.map((c) => c.variable));
+	const conCinta = duenos.filter((d) => !conPase.has(d.variable));
 	return [
 		// El casillero que guarda un pase ya tiene la cinta de su pase.
-		...duenos
-			.filter((d) => !conPase.has(d.variable))
-			.map((d): CintaContada => {
-				const hasta = d.hasta ?? ultima;
-				const movido = d.movido ? `, y desde la ${d.movido} ya no tiene su llave` : '';
-				return {
-					id: d.casillero,
-					clase: 'dueno',
-					variable: d.variable,
-					desde: d.desde,
-					hasta,
-					movido: d.movido ?? undefined,
-					texto: `dueño, ${lineas(d.desde, hasta)}${movido}`
-				};
-			}),
-		...cintas.map(({ pase, tipo, variable, desde, hasta, sobresale }): CintaContada => {
+		...conCinta.map((d): CintaContada => {
+			const hasta = d.hasta ?? ultima;
+			const movido = d.movido ? `, y desde la ${d.movido} ya no tiene su llave` : '';
+			return {
+				id: d.casillero,
+				clase: 'dueno',
+				variable: d.variable,
+				desde: d.desde,
+				hasta,
+				movido: d.movido ?? undefined,
+				texto: `dueño, ${lineas(d.desde, hasta)}${movido}`
+			};
+		}),
+		...cintas.map(({ pase, tipo, variable, desde, hasta, sobresale, hilo, atado }): CintaContada => {
 			const colgante = sobresale ? `. Desde la ${sobresale}, lo que mira ya no existe` : '';
+			// El hilo de latón: a quién la ata una firma, y hasta dónde le deja llegar la más corta.
+			const atadas = conCinta.filter((d) => hilo && atado?.includes(d.casillero));
+			const tope = Math.min(...atadas.map((d) => d.hasta ?? ultima));
+			const nudo = atadas.length > 0 ? `, atado con ${hilo} a ${enLista(atadas.map((d) => d.variable))}` : '';
 			return {
 				id: pase,
 				clase: tipo,
@@ -71,7 +77,10 @@ export function cintasDe({ cintas, duenos, codigo }: GuionResuelto): CintaContad
 				desde,
 				hasta,
 				sobresale,
-				texto: `pase de ${tipo}, ${lineas(desde, hasta)}${colgante}`
+				atadas: nudo ? atadas.map((d) => d.casillero) : undefined,
+				tope: nudo ? tope : undefined,
+				nudo,
+				texto: `pase de ${tipo}, ${lineas(desde, hasta)}${nudo && `${nudo}: no puede pasar de la ${tope}`}${colgante}`
 			};
 		})
 	];
@@ -84,7 +93,7 @@ export function cintasDe({ cintas, duenos, codigo }: GuionResuelto): CintaContad
 export function cintasAbiertas(cintas: readonly CintaContada[], linea: number): CintaContada[] {
 	return cintas
 		.filter((c) => c.desde <= linea)
-		.map(({ id, clase, variable, desde, movido }) => ({
+		.map(({ id, clase, variable, desde, movido, atadas, nudo = '' }) => ({
 			id,
 			clase,
 			variable,
@@ -92,7 +101,8 @@ export function cintasAbiertas(cintas: readonly CintaContada[], linea: number): 
 			hasta: linea,
 			movido: movido !== undefined && movido <= linea ? movido : undefined,
 			abierta: true,
-			texto: `${clase === 'dueno' ? 'dueño' : `pase de ${clase}`}, desde la línea ${desde}. ¿Hasta dónde llega?`
+			atadas,
+			texto: `${clase === 'dueno' ? 'dueño' : `pase de ${clase}`}, desde la línea ${desde}${nudo}. ¿Hasta dónde llega?`
 		}));
 }
 

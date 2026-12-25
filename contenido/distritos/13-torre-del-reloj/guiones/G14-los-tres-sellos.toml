@@ -1,0 +1,49 @@
+# Guion G14-los-tres-sellos: con un solo pase de entrada, basta el segundo sello (C14.4). Compila.
+id = "G14-los-tres-sellos"
+titulo = "Los sellos, uno a uno"
+escena = "sellos"
+codigo = '''
+fn primera_hora(parte: &str) -> &str {
+    &parte[..5]
+}
+
+fn main() {
+    let parte = String::from("02:15 todo en orden");
+    println!("{}", primera_hora(&parte));
+}
+'''
+resultado = { tipo = "compila", salida = "02:15\n" }
+lineas_sin_paso = [
+    { linea = 5, motivo = "aquí no se dibuja la bandeja de `main`: lo que importa es la firma" },
+    { linea = 6, motivo = "el texto que se presta" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "declarar_funcion", nombre = "primera_hora", parametros = ["parte: &str"], retorno = "&str" }]
+narracion = "Entra un pase y sale otro. Las dos anillas están sin hilo."
+
+[[paso]]
+linea = 1
+ops = [{ op = "sellar", regla = 1 }]
+narracion = "Primer sello: el pase que entra recibe su hilo. El Escribano lo llama `'1`."
+
+[[paso]]
+linea = 1
+ops = [{ op = "sellar", regla = 2 }]
+narracion = "Segundo sello: solo entra un hilo, así que la salida se ata a él. Ya se sabe de quién es."
+
+[[paso]]
+linea = 1
+ops = [{ op = "sellar", regla = 3 }]
+narracion = "El tercero no hace falta."
+
+[[paso]]
+linea = 2
+ops = [{ op = "salir", de = "parte" }]
+narracion = "El cuerpo cumple: lo que sale es un trozo de `parte`."
+
+[[paso]]
+linea = 7
+ops = [{ op = "imprimir", texto = "02:15" }]
+narracion = "La firma compila sin escribir ni un hilo. Es lo mismo que poner `fn primera_hora<'a>(parte: &'a str) -> &'a str`."

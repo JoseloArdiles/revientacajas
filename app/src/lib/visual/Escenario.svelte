@@ -74,7 +74,8 @@
 	const CULPABLE: Partial<Record<Nodo['pieza']['clase'], [dx: number, dy: number]>> = {
 		puesto: [4, -14],
 		despacho: [18, 15],
-		gremio: [16, 17]
+		gremio: [16, 17],
+		firma: [16, 17]
 	};
 	const DESPACHOS = {
 		modulo: 'Departamento',
@@ -101,6 +102,7 @@
 		a_su_manera: 'a su manera',
 		falta: 'falta'
 	};
+	const SELLOS = { pendiente: 'sin mirar todavía', puesto: 'puesto', no_toca: 'no toca' };
 	/** Los que pueden llevar `pub`. */
 	const DE_PUERTA = new Set(['modulo', 'funcion', 'constante', 'formulario', 'selector', 'campo']);
 
@@ -144,6 +146,14 @@
 			case 'gremio': {
 				const lista = p.lista.map((h) => `${h.nombre}, ${HABILIDADES[h.como]}${h.activa ? ' (se usa ahora)' : ''}`);
 				return [`${DEL_GREMIO[p.gremio] ?? 'Tarjeta'} ${p.titulo}`, p.nota, ...lista].filter(Boolean).join('. ');
+			}
+			case 'firma': {
+				const cabos = [...p.cabos, ...(p.salida ? [p.salida] : [])].map((c) => {
+					const suyo = !c.pase ? 'no es un pase' : c.sueltos > 0 ? 'sin hilo' : `con el hilo ${c.hilos.join(' y ')}`;
+					return `${c.texto}, ${suyo}${c.sale === null ? '' : c.sale ? ' (es lo que sale)' : ' (es lo que sale, y no encaja)'}`;
+				});
+				const sellos = p.sellos.map((s, i) => `Sello ${i + 1}, ${SELLOS[s]}`);
+				return [p.titulo, ...cabos, ...sellos].join('. ');
 			}
 			case 'camino':
 				return p.cortado ? 'El camino se corta aquí' : 'El camino de la ruta';

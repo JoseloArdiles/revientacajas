@@ -1,0 +1,45 @@
+# Guion G14-pintado-en-la-pared: una función que devuelve un rótulo (C14.6). Compila.
+id = "G14-pintado-en-la-pared"
+titulo = "Letras en la pared"
+escena = "memoria"
+codigo = '''
+fn turno(hora: u8) -> &'static str {
+    if hora < 6 { "noche" } else { "mañana" }
+}
+
+fn main() {
+    let rotulo = turno(2);
+    println!("{rotulo}");
+}
+'''
+resultado = { tipo = "compila", salida = "noche\n" }
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [
+    { op = "entrar", funcion = "turno", firma = 1, argumentos = [{ parametro = "hora", tipo = "u8", valor = { entero = 2 } }] },
+]
+narracion = "`turno` recibe un número. No entra ningún pase, y aun así promete devolver uno."
+
+[[paso]]
+linea = 2
+ops = [{ op = "volver", valor = { literal = "noche" }, a = "rotulo", tipo = "&str" }]
+narracion = "Sale un pase a un rótulo pintado en la pared. No es de esta bandeja ni de ninguna: está ahí desde que el programa empieza hasta que acaba. Eso es `'static`."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "usar", variable = "rotulo" },
+    { op = "imprimir", texto = "noche" },
+]
+narracion = "La bandeja de `turno` se fue hace rato, y las letras siguen en su sitio."
+
+[[paso]]
+linea = 8
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va `rotulo`, que solo era un pase. El rótulo se queda en la pared."

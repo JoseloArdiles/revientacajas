@@ -1,0 +1,23 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G14-dos-salidas-posibles a 480 de ancho, 236 de alto
+── Paso 1 · línea 6
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 464×220
+   j1             firma fn presentarse Quieta [&self ] [saludo: &str ] [-> &str ] [Pendiente, Pendiente, Pendiente] (18, 36) 444×184 halo
+── Paso 2 · línea 6
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 464×220
+   j1             firma fn presentarse Quieta [&self '1] [saludo: &str '2] [-> &str ] [Puesto, Pendiente, Pendiente] (18, 36) 444×184 halo
+── Paso 3 · línea 6
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 464×220
+   j1             firma fn presentarse Quieta [&self '1] [saludo: &str '2] [-> &str ] [Puesto, NoToca, Pendiente] (18, 36) 444×184 halo
+── Paso 4 · línea 6
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 464×220
+   j1             firma fn presentarse Quieta [&self '1] [saludo: &str '2] [-> &str '1] [Puesto, NoToca, Puesto] (18, 36) 444×184 halo
+── Paso 5 · línea 8
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 464×220
+   j1             firma fn presentarse Quieta [&self '1 sale] [saludo: &str '2] [-> &str '1] [Puesto, NoToca, Puesto] (18, 36) 444×184 halo
+── Paso 6 · línea 10
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 464×220
+   j1             firma fn presentarse Mal [&self '1 sale] [saludo: &str '2 sale ✕] [-> &str '1] [Puesto, NoToca, Puesto] (18, 36) 444×184 halo ✕

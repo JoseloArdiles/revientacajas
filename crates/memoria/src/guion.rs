@@ -762,6 +762,13 @@ pub enum Op {
     /// Un tipo entra en un estante de `Box<dyn …>`.
     Contratar { en: String, a: String },
 
+    // -- Escena `sellos` ----------------------------------------------------------------------
+    /// El Escribano le pone un sello a la última firma declarada. 1: cada pase que entra, con su propio hilo. 2: si solo
+    /// entra uno, la salida va con él. 3: si está `&self`, va con `self`.
+    Sellar { regla: u8 },
+    /// El cuerpo devuelve lo que entró por ese parámetro: tiene que llevar el mismo hilo que la salida.
+    Salir { de: String },
+
     // -- Escenas `ensayos` y `maquina` --------------------------------------------------------
     /// Una prueba (`#[test]`): verde o roja.
     Ensayo {
@@ -795,7 +802,7 @@ json::variantes! {
         TarjetaDeVisita { ruta, como; desde },
         Insignia { nombre; exige, regala }, Otorgar { insignia, a; metodos },
         Tallar { funcion, tipo; insignias }, Oferta { nombre, firma; pide },
-        Trabajar { quien, con, insignia }, Contratar { en, a }, Ensayo { nombre, pasa, mensaje },
+        Trabajar { quien, con, insignia }, Contratar { en, a }, Sellar { regla }, Salir { de }, Ensayo { nombre, pasa, mensaje },
         Etapa { etapa, texto },
     }
 }
@@ -882,7 +889,8 @@ impl Op {
                 sitios.push(variable);
                 valor.variables(&mut sitios);
             }
-            Op::Usar { variable }
+            Op::Salir { de: variable }
+            | Op::Usar { variable }
             | Op::Calcular { variable, .. }
             | Op::Modificar { variable, .. }
             | Op::Llamar { variable, .. }

@@ -88,7 +88,16 @@ impl Mesa<'_> {
                 let campos: Vec<(String, &Valor)> =
                     campos.iter().map(|(n, v)| (n.clone(), v)).collect();
                 let titulo = tipo.split('<').next().unwrap_or(tipo);
+                // `struct Aviso<'a>`: la ficha va atada a los dueños de lo que miran sus campos.
+                let atada = pistas.iter().any(|p| p.contains('\''));
                 let (contenido, _) = self.compuesto(clase, titulo, &campos, &pistas, para)?;
+                if atada {
+                    let mut suyos = Vec::new();
+                    self.pases_guardados(&contenido, &mut suyos);
+                    for p in self.e.pases.iter_mut().filter(|p| suyos.contains(&p.id)) {
+                        p.hilo = Some("'a".into());
+                    }
+                }
                 (contenido, tipo.clone())
             }
             Valor::Variante {

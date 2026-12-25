@@ -87,6 +87,8 @@ impl Mesa<'_> {
                 insignia,
             } => self.trabajar(quien, con, insignia.as_deref()),
             Op::Contratar { en, a } => self.contratar(en, a),
+            Op::Sellar { regla } => self.sellar(*regla),
+            Op::Salir { de } => self.sale_por(de),
             Op::Ensayo {
                 nombre,
                 pasa,
@@ -185,20 +187,34 @@ impl Mesa<'_> {
                 sale: None,
             });
         }
-        if pases_sin_nombre(retorno) > 0 && !con_self && prestados != 1 {
-            let motivo = if prestados == 0 {
-                "no recibe ningún pase del que pueda salir".to_string()
-            } else {
-                format!("recibe {prestados} y la firma no dice de cuál sale")
-            };
-            self.falla(
-                "E0106",
-                &[],
-                format!("`{nombre}` devuelve un pase, pero {motivo}."),
-                "",
-                Vec::new(),
-            );
+        // Aquí lo decide el último sello.
+        if self.hay_sellos() {
+            self.colgar_firma("fn", nombre, parametros, retorno);
+            return;
         }
+        if pases_sin_nombre(retorno) > 0 && !con_self && prestados != 1 {
+            self.sin_saber_de_quien(nombre, prestados, "");
+        }
+    }
+
+    fn hay_sellos(&self) -> bool {
+        (self.e.tablero.as_ref()).is_some_and(|t| t.clase == ClaseTablero::Sellos)
+    }
+
+    /// E0106: la función devuelve un pase y no se sabe de cuál de los que recibe sale.
+    pub(super) fn sin_saber_de_quien(&mut self, nombre: &str, prestados: usize, culpable: &str) {
+        let motivo = if prestados == 0 {
+            "no recibe ningún pase del que pueda salir".to_string()
+        } else {
+            format!("recibe {prestados} y la firma no dice de cuál sale")
+        };
+        self.falla(
+            "E0106",
+            &[],
+            format!("`{nombre}` devuelve un pase, pero {motivo}."),
+            culpable,
+            Vec::new(),
+        );
     }
 
     fn declarar_formulario(&mut self, nombre: &str, campos: &[String], copia: bool) {
@@ -212,18 +228,25 @@ impl Mesa<'_> {
             .push((limpio, campos.to_vec()));
         let detalle = campos.join(", ");
         let frase = format!("Se declara el formulario `{nombre}`: {detalle}.");
-        self.molde(nombre, detalle, frase);
+        let mut id = Id::new();
+        if self.hay_sellos() {
+            self.cambio("", frase);
+            id = self.colgar_firma("struct", nombre, campos, "");
+        } else {
+            self.molde(nombre, detalle, frase);
+        }
         // E0106: un campo que guarda un pase tiene que decir cuánto dura. `rustfmt` pone cada campo
         // en su línea, detrás de la del nombre.
         for (n, campo) in campos.iter().enumerate() {
             let tipo = campo.split_once(':').map_or("", |(_, t)| t);
             if pases_sin_nombre(tipo) > 0 {
+                self.poner_estado(&id, EstadoTarjeta::Mal);
                 self.falla_en(
                     self.ctx.linea + n as u16 + 1,
                     "E0106",
                     &[],
                     format!("`{nombre}` guarda un pase en `{campo}` y no dice cuánto dura."),
-                    "",
+                    &id,
                     Vec::new(),
                 );
             }
@@ -944,7 +967,7 @@ impl Mesa<'_> {
 }
 
 /// Cuántos `&` de un tipo no llevan su `'a`: `&str` uno, `&'a str` ninguno.
-fn pases_sin_nombre(tipo: &str) -> usize {
+pub(super) fn pases_sin_nombre(tipo: &str) -> usize {
     tipo.split('&')
         .skip(1)
         .filter(|resto| !resto.trim_start().starts_with('\''))

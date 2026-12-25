@@ -19,6 +19,7 @@
 	//   a trazos y con una ✕ si no lleva a ninguna parte;
 	// - la báscula: candado si se bloquea, flecha en redondo si da la vuelta, visto si cabe.
 	import type { Nodo } from '#lib/nucleo/laminas.ts';
+	import Firma from './Firma.svelte';
 	import Gremio from './Gremio.svelte';
 	import { apretado } from './medidas.ts';
 	import Organigrama from './Organigrama.svelte';
@@ -313,6 +314,8 @@
 	<Organigrama {nodo} />
 {:else if p.clase === 'gremio'}
 	<Gremio {nodo} />
+{:else if p.clase === 'firma'}
+	<Firma {nodo} />
 {:else if p.clase === 'tarjeta' && DE_LAS_VIAS.has(p.tarjeta)}
 	<Vias {nodo} />
 {:else if p.clase === 'tarjeta' && p.tarjeta === 'tubo'}

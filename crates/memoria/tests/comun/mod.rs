@@ -283,7 +283,7 @@ fn lo_que_dice(compilado: &taller::compilar::Compilado) -> Veredicto {
         .iter()
         .filter(|d| d.nivel == "error")
         .map(|d| ErrorCompilador {
-            codigo: d.codigo.clone().unwrap_or_else(|| "sin código".into()),
+            codigo: d.codigo.clone().unwrap_or_else(|| "sintaxis".into()),
             linea: d.linea.unwrap_or(0) as u16,
             relacionadas: d.relacionadas.iter().map(|&l| l as u16).collect(),
         })

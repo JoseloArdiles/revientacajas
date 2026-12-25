@@ -80,17 +80,17 @@ impl Mesa<'_> {
                 en_orden.insert(sitio, otra);
             }
         }
-        // Las normas sin número (los *lints*) no son artículos: van por su nombre.
-        let clase = if codigo.starts_with('E') {
-            "Artículo"
-        } else {
-            "Norma"
+        // Las normas sin número (los *lints*) no son artículos: van por su nombre. Y hay errores sin ninguna de las dos cosas.
+        let clase = match codigo.as_bytes()[0] {
+            b'E' => format!("Artículo {codigo}"),
+            b's' if codigo == "sintaxis" => "Sin artículo".into(),
+            _ => format!("Norma {codigo}"),
         };
         self.fallo = Some(ErrorPrestamo {
             codigo: codigo.into(),
             linea,
             relacionadas: en_orden,
-            mensaje: format!("{clase} {codigo}: {mensaje}"),
+            mensaje: format!("{clase}: {mensaje}"),
             culpable: (!culpable.is_empty()).then(|| culpable.into()),
             piezas_relacionadas: piezas,
         });

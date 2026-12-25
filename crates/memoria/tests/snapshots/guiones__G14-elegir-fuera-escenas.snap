@@ -1,0 +1,79 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 5
+   Línea 5: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 6
+   Línea 6: `plano` (String) es dueño de la taquilla 08: «túnel bajo el banco», 20 de 20 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «túnel bajo el banco», 20 de Some(20), ocupada
+── Paso 3 · línea 7
+   Línea 7: `elegido` (&str) tiene casillero, pero todavía no tiene valor.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+     c6 elegido: &str, sin valor, gancho vacío
+   taquilla t3 n.º 08: «túnel bajo el banco», 20 de Some(20), ocupada
+── Paso 4 · línea 8
+   Línea 8: Se abre un bloque dentro de la bandeja.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+     c6 elegido: &str, sin valor, gancho vacío
+     bloque a7 (línea 8)
+   taquilla t3 n.º 08: «túnel bajo el banco», 20 de Some(20), ocupada
+── Paso 5 · línea 9
+   Línea 9: `rumor` (String) es dueño de la taquilla 09: «ventana», 7 de 7 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+     c6 elegido: &str, sin valor, gancho vacío
+     bloque a7 (línea 8)
+     c10 rumor: String, vivo, llave l9 de t8
+   taquilla t3 n.º 08: «túnel bajo el banco», 20 de Some(20), ocupada
+   taquilla t8 n.º 09: «ventana», 7 de Some(7), ocupada
+── Paso 6 · línea 10
+   Línea 10: Empieza `mas_largo`: su bandeja se pone encima del mostrador. `a` recibe un pase de visita sobre `plano`. Su cinta de tiempo empieza aquí. `b` recibe un pase de visita sobre `rumor`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+     c6 elegido: &str, sin valor, gancho vacío
+     bloque a7 (línea 8)
+     c10 rumor: String, vivo, llave l9 de t8
+   bandeja b13 de mas_largo
+     c15 a: &str, vivo, pase p11
+     c16 b: &str, vivo, pase p12
+   taquilla t3 n.º 08: «túnel bajo el banco», 20 de Some(20), ocupada
+   taquilla t8 n.º 09: «ventana», 7 de Some(7), ocupada
+   pase p11 Visita sobre Casillero { casillero: "c5" }, titular Some("c15"), cinta 10-10
+   pase p12 Visita sobre Casillero { casillero: "c10" }, titular Some("c16"), cinta 10-10
+── Paso 7 · línea 2
+   Línea 2: `elegido` recibe una fotocopia de `a`: las dos valen. Termina `mas_largo`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+     c6 elegido: &str, vivo, pase p17
+     bloque a7 (línea 8)
+     c10 rumor: String, vivo, llave l9 de t8
+   taquilla t3 n.º 08: «túnel bajo el banco», 20 de Some(20), ocupada
+   taquilla t8 n.º 09: «ventana», 7 de Some(7), ocupada
+   pase p17 Visita sobre Casillero { casillero: "c5" }, titular Some("c6"), cinta 10-12
+── Paso 8 · línea 11
+   Línea 11: La taquilla 09 se vacía. Se cierra el bloque. Artículo E0597: `rumor` se libera al cerrar el bloque en la línea 11, pero el pase de `elegido` se usa todavía en la línea 12.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+     c6 elegido: &str, vivo, pase p17
+   taquilla t3 n.º 08: «túnel bajo el banco», 20 de Some(20), ocupada
+   taquilla t8 n.º 09: «ventana», 7 de Some(7), vaciada en la línea 11
+   pase p17 Visita sobre Casillero { casillero: "c5" }, titular Some("c6"), cinta 10-12
+   ✕ E0597 en la línea 10, relacionadas [9, 11, 12], culpable Some("c10"), piezas ["p17", "c6"]
+── Paso 9 · línea 12
+   (lo que vendría después)
+   Línea 12, lo que vendría después (el programa no llega a existir): `elegido` usa su pase de visita.
+   bandeja b1 de main
+     c5 plano: String, vivo, llave l4 de t3
+     c6 elegido: &str, vivo, pase p17
+   taquilla t3 n.º 08: «túnel bajo el banco», 20 de Some(20), ocupada
+   taquilla t8 n.º 09: «ventana», 7 de Some(7), vaciada en la línea 11
+   pase p17 Visita sobre Casillero { casillero: "c5" }, titular Some("c6"), cinta 10-12
+cinta p11 (Some("a"), Visita): líneas 10 a 10
+cinta p12 (Some("b"), Visita): líneas 10 a 10
+cinta p17 (Some("elegido"), Visita): líneas 10 a 12, atada con 'a a c5 y c10

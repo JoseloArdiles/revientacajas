@@ -1,0 +1,8 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G14-el-chivatazo a 320 de ancho, 122 de alto
+── Paso 1 · línea 1
+   zona-tablero   zona «La mesa del Escribano»               (8, 8) 304×106
+   j1             firma struct Chivatazo Mal [texto: &str ] [] (18, 36) 284×70 halo ✕

@@ -45,6 +45,7 @@ impl Clase {
             "ensayos" => Clase::Tablero(ClaseTablero::Ensayos),
             "maquina" => Clase::Tablero(ClaseTablero::Maquina),
             "vias" => Clase::Tablero(ClaseTablero::Vias),
+            "sellos" => Clase::Tablero(ClaseTablero::Sellos),
             _ => return None,
         })
     }
@@ -149,6 +150,8 @@ pub(crate) struct Definiciones {
     pub camino: Vec<Id>,
     /// Las insignias, quien las lleva, las ofertas de trabajo y las copias talladas.
     pub gremio: Vec<DelGremio>,
+    /// Las firmas que se sellan en la Torre del Reloj.
+    pub firmas: Vec<Firma>,
     /// Los bucles abiertos, el de dentro el último.
     pub circuitos: Vec<Circuito>,
     /// La tarjeta en la que está el tranvía. `None`: en la vía principal.
@@ -238,6 +241,46 @@ pub enum ComoHabilidad {
     ASuManera,
     /// No la ha demostrado, o nadie la ha prometido.
     Falta,
+}
+
+/// Una firma, o un `struct`, con el hilo de latón (el *lifetime*) de cada pase.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct Firma {
+    pub tarjeta: Id,
+    /// `fn primera`, `struct Aviso<'a>`.
+    pub titulo: String,
+    pub linea: u16,
+    pub cabos: Vec<Cabo>,
+    pub salida: Option<Cabo>,
+    /// Vacío: está escrito todo y no hacen falta.
+    pub sellos: Vec<Sello>,
+}
+
+/// Lo que entra por un parámetro de una firma, o lo que sale.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub struct Cabo {
+    /// Tal como está escrito: `saludo: &str`, `-> &str`.
+    pub texto: String,
+    pub nombre: String,
+    /// `false`: no lleva ningún pase, y no hay nada que atar.
+    pub pase: bool,
+    /// `'a` si está escrito, `'1` si lo pone un sello.
+    pub hilos: Vec<String>,
+    /// Cuántos `&` siguen sin hilo.
+    pub sueltos: usize,
+    /// El cuerpo devuelve lo que entró por aquí, y si lleva el hilo de la salida.
+    pub sale: Option<bool>,
+}
+
+/// Una de las tres reglas de elisión.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+#[serde(rename_all = "snake_case")]
+pub enum Sello {
+    Pendiente,
+    Puesto,
+    NoToca,
 }
 
 /// Ejecución (el programa compila) o revisión (no compila: «Así lo lee el Escribano»).
@@ -571,6 +614,8 @@ pub enum ClaseTablero {
     Maquina,
     /// Los `if` y los bucles: las cocheras del tranvía.
     Vias,
+    /// *Lifetimes*: una firma y los tres sellos del Escribano.
+    Sellos,
 }
 
 /// Una pieza de un tablero.
@@ -628,6 +673,8 @@ pub enum ClaseTarjeta {
     Aguja,
     /// Donde `break` deja el valor de un `loop`.
     Anden,
+    /// La firma de una función, con sus hilos.
+    Firma,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

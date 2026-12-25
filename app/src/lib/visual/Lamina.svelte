@@ -255,10 +255,12 @@
 				<!-- Las normas sin artículo (los *lints*) se llaman por su nombre. -->
 				{#if /^E\d+$/.test(paso.error.codigo)}
 					<strong>Artículo {paso.error.codigo}</strong>, línea {paso.error.linea}:
+				{:else if paso.error.codigo === 'sintaxis'}
+					<strong>Un error sin artículo</strong>, línea {paso.error.linea}:
 				{:else}
 					<strong>Norma <code>{paso.error.codigo}</code></strong>, línea {paso.error.linea}:
 				{/if}
-				{#each trozos(paso.error.mensaje.replace(/^(Artículo|Norma) \w+: /, '')) as t, i (i)}{#if t.codigo}<code
+				{#each trozos(paso.error.mensaje.replace(/^(Artículo \w+|Norma \w+|Sin artículo): /, '')) as t, i (i)}{#if t.codigo}<code
 							>{t.texto}</code
 						>{:else}{t.texto}{/if}{/each}
 			</div>
@@ -378,9 +380,14 @@
 	.sello code {
 		white-space: nowrap;
 	}
+	/*
+	 * Mitad y mitad, salvo que alguna línea del código no quepa en la suya: entonces crece, sin dejar el dibujo en menos de
+	 * 440 px. El ancho del código: 0,6 em por letra, los números, las cintas y el relleno.
+	 */
 	.cuerpo {
+		--codigo: calc((var(--columnas) + 4.5) * 0.675rem * var(--escala-codigo, 1) + var(--cintas) * 0.75rem + 1.5rem);
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		grid-template-columns: max(50% - 12px, min(var(--codigo), 58%, 100% - 464px)) minmax(0, 1fr);
 		gap: 24px;
 		align-items: start;
 	}
@@ -481,20 +488,9 @@
 	.con-tabla {
 		grid-template-columns: minmax(0, 1fr);
 	}
-	/*
-	 * A pantalla completa, el código no necesita más que sus líneas (0,6 em por letra, los números, las cintas y el
-	 * relleno): lo que sobra es para el dibujo.
-	 */
+	/* A pantalla completa, el código no necesita más que sus líneas: lo que sobra es para el dibujo. */
 	.amplia .cuerpo:not(.con-tabla) {
-		grid-template-columns:
-			minmax(
-				min(
-					55cqi,
-					calc((var(--columnas) + 4.5) * 0.675rem * var(--escala-codigo, 1) + var(--cintas) * 0.75rem + 1.5rem)
-				),
-				2fr
-			)
-			minmax(0, 3fr);
+		grid-template-columns: minmax(min(55cqi, var(--codigo)), 2fr) minmax(0, 3fr);
 	}
 	.linea-actual {
 		margin: 0;

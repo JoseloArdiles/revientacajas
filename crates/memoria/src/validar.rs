@@ -31,7 +31,7 @@ pub fn validar(guion: &Guion) -> Vec<String> {
     }
     if Clase::de(&guion.escena).is_none() {
         problemas.push(format!(
-            "escena «{}»: tiene que ser memoria, molde, taller, vias, rampas, cinta, organigrama, insignias, ensayos o maquina",
+            "escena «{}»: tiene que ser memoria, molde, taller, vias, rampas, cinta, organigrama, insignias, sellos, ensayos o maquina",
             guion.escena
         ));
     }
