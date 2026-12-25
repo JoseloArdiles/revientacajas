@@ -2,7 +2,7 @@
 id = "G12-el-motivo-que-no-encaja"
 titulo = "Un motivo que no encaja en la firma"
 escena = "memoria"
-simplificado = "`?` traduce los errores con el *trait* `From`, que se ve en el Barrio de los Gremios. Aquí es solo un traductor."
+simplificado = "`?` traduce unos errores en otros con el `trait` `From`. Aquí es solo un traductor."
 codigo = '''
 fn leer_intentos(texto: &str) -> Result<u32, String> {
     let n: u32 = texto.trim().parse()?;

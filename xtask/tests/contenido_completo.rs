@@ -2733,6 +2733,9 @@ fn los_textos_de_las_laminas() {
     Mini::completo()
         .cambia(GUION, "Empieza `main`.", "Empieza **main**.")
         .dice("G03-mover.toml", "las láminas no tienen negritas");
+    Mini::completo()
+        .cambia(GUION, "Empieza `main`.", "Empieza *main*.")
+        .dice("G03-mover.toml", "ni cursivas");
 }
 
 #[test]

@@ -43,7 +43,7 @@ ops = [
     { op = "despacho", ruta = "padron", clase = "modulo" },
     { op = "despacho", ruta = "padron::turno", clase = "funcion", publico = true },
 ]
-narracion = "El edificio entero es el *crate*: tu programa. Dentro, el departamento `padron`, con un despacho que da turno."
+narracion = "El edificio entero es el «crate»: tu programa. Dentro, el departamento `padron`, con un despacho que da turno."
 
 [[paso]]
 linea = 6

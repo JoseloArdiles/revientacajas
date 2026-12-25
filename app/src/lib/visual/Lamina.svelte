@@ -183,7 +183,10 @@
 				<span class="sello">Modo optimizado: <code>cargo run --release</code></span>
 			{/if}
 			{#if guion.simplificado}
-				<span class="sello">Simplificado: {guion.simplificado}</span>
+				<span class="sello"
+					>Simplificado:
+					{#each trozos(guion.simplificado) as t, i (i)}{#if t.codigo}<code>{t.texto}</code>{:else}{t.texto}{/if}{/each}</span
+				>
 			{/if}
 		</div>
 	</header>
