@@ -1,0 +1,80 @@
+# Guion G08-lo-demas-de-la-otra-ficha: qué hace `..gato` (C08.3). Compila. El campo que no se escribe a mano sale de la otra
+# ficha, y si es un `String` se mueve: en la vieja, solo ese renglón queda con el sello Movido.
+id = "G08-lo-demas-de-la-otra-ficha"
+titulo = "Lo demás, de la otra ficha"
+escena = "memoria"
+codigo = '''
+struct Ladron {
+    apodo: String,
+    botin: u32,
+}
+
+fn main() {
+    let gato = Ladron {
+        apodo: String::from("El Gato"),
+        botin: 300,
+    };
+    let clon = Ladron { botin: 0, ..gato };
+    println!("{}: {}", clon.apodo, clon.botin);
+    println!("Queda: {}", gato.botin);
+}
+'''
+resultado = { tipo = "compila", salida = "El Gato: 0\nQueda: 300\n" }
+lineas_sin_paso = [
+    { linea = 2, motivo = "es un renglón del formulario: sale con la línea 1" },
+    { linea = 3, motivo = "es un renglón del formulario: sale con la línea 1" },
+]
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "declarar_formulario", nombre = "Ladron", campos = ["apodo: String", "botin: u32"] },
+]
+narracion = "Un formulario con dos renglones: un `String` y un número."
+
+[[paso]]
+linea = 6
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "declarar", variable = "gato", valor = { formulario = { tipo = "Ladron", campos = [
+        ["apodo", { texto = "El Gato" }],
+        ["botin", { entero = 300 }],
+    ] } } },
+]
+narracion = "La ficha de `gato`. Es dueña de sus campos: la llave de la taquilla 08 está en el renglón `apodo`."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "declarar", variable = "clon", valor = { formulario = { tipo = "Ladron", campos = [
+        ["apodo", { mover = "gato.apodo" }],
+        ["botin", { entero = 0 }],
+    ] } } },
+]
+narracion = "En la ficha nueva, el 0 va a mano. Lo demás sale de `gato`: es lo que pide `..gato`. Lo que falta es el apodo, un `String`, y entrega su llave."
+
+[[paso]]
+linea = 12
+ops = [
+    { op = "usar", variable = "clon.apodo" },
+    { op = "usar", variable = "clon.botin" },
+    { op = "imprimir", texto = "El Gato: 0" },
+]
+narracion = "`clon` tiene ahora la llave de la 08. No se ha copiado ninguna letra."
+
+[[paso]]
+linea = 13
+ops = [
+    { op = "usar", variable = "gato.botin" },
+    { op = "imprimir", texto = "Queda: 300" },
+]
+narracion = "En la ficha vieja solo hay un renglón con el sello Movido. El botín sigue ahí y se puede leer. La ficha entera, ya no."
+
+[[paso]]
+linea = 14
+ops = [{ op = "cerrar_ambito" }]
+narracion = "`clon` se va y vacía la 08. `gato` ya no tenía ninguna llave."

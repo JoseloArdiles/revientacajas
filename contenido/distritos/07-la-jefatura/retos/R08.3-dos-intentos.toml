@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.3"
+tipo = "predecir_salida"
+titulo = "Dos intentos"
+nivel = "N2"
+conceptos = ["C08.7", "C08.6"]
+estado = "borrador"
+enunciado = "Llega una caja nueva a la mesa y se prueba dos veces. ¿Qué imprime este programa?"
+codigo = '''
+struct Caja {
+    intentos: u32,
+    abierta: bool,
+}
+impl Caja {
+    fn nueva(intentos: u32) -> Caja {
+        Caja {
+            intentos,
+            abierta: false,
+        }
+    }
+    fn probar(&mut self, acierto: bool) {
+        self.intentos -= 1;
+        if acierto {
+            self.abierta = true;
+        }
+    }
+}
+
+fn main() {
+    let mut caja = Caja::nueva(3);
+    caja.probar(false);
+    caja.probar(true);
+    println!("{} {}", caja.intentos, caja.abierta);
+}
+'''
+libro = "5.3"
+explicacion = """
+`Caja::nueva(3)` es la ventanilla: entrega una ficha con 3 intentos, sin abrir. `intentos`, a secas, toma el valor del parámetro.
+Después, cada `probar` recibe un pase de obra (`&mut self`) y escribe en esa misma ficha. La resta está fuera del `if`, así que gastan
+las dos llamadas, también la que acierta: 3, 2, 1. Al volver, los cambios siguen ahí, porque nunca hubo otra ficha.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Con qué ficha se empieza? ¿Cuántas veces se llama a `probar`, y qué hace cada vez?" },
+    { herramienta = "rayos_x", texto = "Apunta los dos campos en un papel y sigue las líneas de `probar` una vez por cada llamada.", lineas = [12, 13, 14, 15, 21, 22] },
+    { herramienta = "chuleta", texto = "Si `Reloj::nuevo(10)` rellena la ficha y `fn pasar(&mut self)` suma 1 a `hora`, tras dos `reloj.pasar();` en `reloj.hora` hay un 12." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+1 true
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+2 true
+'''
+malentendido = "cada-llamada-empieza-de-cero"
+feedback = "El `true` está bien. Pero `probar` resta siempre, también si acierta, y la segunda llamada se encuentra la ficha con 2."
+
+[[predecir_salida.conocidas]]
+salida = '''
+3 false
+'''
+malentendido = "prestar-copia"
+feedback = "Sería así si `probar` trabajara con una copia. Con `&mut self` recibe un pase de obra: escribe en la ficha de `caja`, y ahí se queda."

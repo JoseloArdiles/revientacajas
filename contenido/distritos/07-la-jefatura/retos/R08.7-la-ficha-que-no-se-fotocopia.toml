@@ -1,0 +1,82 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.7"
+tipo = "compila"
+titulo = "La ficha que no se fotocopia"
+nivel = "N2"
+conceptos = ["C08.1", "C05.4"]
+estado = "borrador"
+enunciado = "Esta ficha solo guarda números. ¿Compila este programa? Si no compila, ¿por qué?"
+codigo = '''
+struct Caja {
+    botin: u32,
+    intentos: u32,
+}
+
+fn main() {
+    let caja = Caja {
+        botin: 100,
+        intentos: 3,
+    };
+    let otra = caja;
+    println!("{} {}", caja.botin, otra.intentos);
+}
+'''
+libro = "5.1"
+explicacion = """
+Un `u32` suelto se fotocopia al asignarlo, y esta ficha no lleva otra cosa. Aun así, un [[struct]] tuyo se mueve, por pequeño que
+sea: `let otra = caja;` entrega la ficha, y en la línea 12 a `caja` ya no se le puede leer ni un renglón. Es el artículo E0382. Rust
+no lo copia por su cuenta porque eso lo decide quien escribe el `struct`. Se pide con `#[derive(Clone, Copy)]`, y lo verás más adelante.
+"""
+guion = "G08-la-ficha-que-no-se-fotocopia"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué se da a `otra` en la línea 11: un número, o la ficha en la que está?" },
+    { herramienta = "rayos_x", texto = "Después de la línea 11, busca quién tiene la ficha y a quién se le pide el botín.", lineas = [11, 12], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Un caso parecido que sí compila:", codigo = '''
+struct Turno {
+    horas: u32,
+}
+
+fn main() {
+    let turno = Turno { horas: 8 };
+    let horas = turno.horas; // un número suelto: se copia
+    println!("{} {horas}", turno.horas);
+}
+''', salida = '''
+8 8
+''' },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 12 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Para dar la ficha a `otra`, `caja` tenía que llevar `mut`"
+malentendido = "mut-para-mover"
+feedback = "Dar una ficha no la cambia, y no hace falta `mut`. La línea 11 está bien: lo que falla es lo que se pide después."
+
+[[compila.motivos]]
+texto = "Un `struct` no se puede asignar a otra variable"
+malentendido = "una-ficha-no-cambia-de-variable"
+feedback = "Se puede, y `otra` recibe la ficha con todos sus campos. Lo que no se puede es seguir usando `caja`."
+
+[[compila.motivos]]
+texto = "La ficha pasó a `otra`, y `caja` ya no la tiene"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+100 3
+'''
+malentendido = "una-ficha-de-numeros-se-copia"
+feedback = "Con dos números sueltos sería así, porque se fotocopian. Dentro de un `struct` tuyo van juntos en una ficha, y la ficha se mueve."
+
+[[compila.salidas]]
+salida = '''
+0 3
+'''
+malentendido = "mover-vacia-el-original"
+feedback = "Has visto que la ficha se fue. Pero en `caja` no queda un cero: no queda nada que se pueda leer."

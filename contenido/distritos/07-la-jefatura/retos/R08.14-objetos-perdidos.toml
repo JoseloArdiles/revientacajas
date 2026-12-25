@@ -1,0 +1,62 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.14"
+tipo = "arreglar"
+titulo = "Objetos perdidos"
+nivel = "N1"
+conceptos = ["C08.1"]
+estado = "borrador"
+enunciado = "Un paraguas lleva 30 días en el estante 4. Su ficha está a medias, y el programa no compila. ¿Qué hay que poner entre las llaves?"
+codigo = '''
+struct Objeto {
+    estante: u32,
+    dias: u32,
+}
+
+fn main() {
+    let paraguas = Objeto { @@campos:estante: 4@@ };
+    println!("Estante {}", paraguas.estante);
+    println!("Días: {}", paraguas.dias);
+}
+'''
+libro = "5.1"
+explicacion = """
+Una ficha se rellena entera. Faltaba `dias`, y Rust ni deja un [[campo]] en blanco ni pone un 0 por su cuenta: artículo E0063. El orden,
+en cambio, da igual. `dias` puede ir delante, aunque en el `struct` vaya detrás, porque cada valor lleva el nombre de su campo. Sin
+los nombres no se sabría si el 4 es el estante o son los días.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos renglones tiene el formulario, y cuántos hay rellenos en la ficha?" },
+    { herramienta = "rayos_x", texto = "Cada uno de estos renglones tiene que salir en la ficha, con su nombre y con su dato.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "Con `struct Guante { talla: u32, zurdo: bool }`, una ficha completa es `Guante { talla: 8, zurdo: true }`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0063", linea = 7 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Estante 4
+Días: 30
+'''
+
+[[arreglar.propuestas]]
+zonas = { campos = "estante: 4, dias" }
+malentendido = "un-campo-sin-valor-es-cero"
+feedback = "Un nombre a secas solo vale si hay una variable que se llame igual, y aquí no la hay: artículo E0425. Rust no pone ningún 0."
+
+[[arreglar.propuestas]]
+zonas = { campos = "dias: 30, estante: 4" }
+correcta = true
+feedback = "Están los dos, cada uno con su nombre. El orden no importa."
+
+[[arreglar.propuestas]]
+zonas = { campos = "4, 30" }
+malentendido = "los-campos-van-por-orden"
+feedback = "Van en el orden del `struct`, y parece que basta. Pero al rellenar una ficha con renglones, cada valor lleva delante el nombre de su campo."
+
+[[arreglar.propuestas]]
+zonas = { campos = "estante: 4, dias: u32" }
+malentendido = "el-formulario-lleva-los-valores"
+feedback = "Eso es lo que pone en el formulario: que los días son un número. En la ficha hay que decir cuántos son."

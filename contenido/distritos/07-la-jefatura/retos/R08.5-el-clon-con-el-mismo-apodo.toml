@@ -1,0 +1,74 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.5"
+tipo = "compila"
+titulo = "El clon con el mismo apodo"
+nivel = "N3"
+conceptos = ["C08.3", "C05.4"]
+estado = "borrador"
+enunciado = "El Gato ha preparado una ficha falsa, con su apodo y sin botín. ¿Compila este programa? Si no compila, ¿por qué?"
+codigo = '''
+#[derive(Debug)]
+struct Ladron {
+    apodo: String,
+    botin: u32,
+}
+
+fn main() {
+    let gato = Ladron {
+        apodo: String::from("El Gato"),
+        botin: 300,
+    };
+    let clon = Ladron { botin: 0, ..gato };
+    println!("{gato:?}");
+    println!("{clon:?}");
+}
+'''
+libro = "5.1"
+explicacion = """
+`..gato` rellena con la ficha de `gato` lo que falta por escribir: aquí, el apodo. Es un `String`, así que no se copia: entrega su
+llave al clon. En la ficha vieja queda un renglón con el sello Movido, y `{gato:?}` la pide entera: artículo E0382. El otro renglón
+sigue en su sitio, y `gato.botin` aún se podría leer. Si hacen falta las dos fichas, el clon se rellena con
+`apodo: gato.apodo.clone()`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿De qué tipo es cada campo? ¿Qué le pasa a un valor de ese tipo cuando se da a otro?" },
+    { herramienta = "rayos_x", texto = "En la línea 12 solo se escribe un campo. El otro sale de `gato`: mira cuál es.", lineas = [3, 12] },
+    { herramienta = "chuleta", texto = "Si `sala` tiene un `nombre: String` y un `aforo: u32`, tras `let copia = Sala { aforo: 9, ..sala };` se puede leer `sala.aforo`, pero no `sala.nombre`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 13 }]
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "En la ficha de `clon` falta escribir el campo `apodo`"
+malentendido = "hay-que-escribir-todos-los-campos"
+feedback = "Sin el `..gato` faltaría. Con él, los campos que no escribes salen de la otra ficha, y el apodo es uno de ellos."
+
+[[compila.motivos]]
+texto = "`gato` entregó toda su ficha a `clon`, los dos campos"
+malentendido = "lo-demas-se-lleva-la-ficha-entera"
+feedback = "Solo ha salido el apodo. El botín del clon va escrito a mano, y el de `gato` sigue en su sitio: `gato.botin` se podría leer."
+
+[[compila.motivos]]
+texto = "El apodo de `gato` pasó a `clon`, y su ficha quedó a medias"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+Ladron { apodo: "El Gato", botin: 300 }
+Ladron { apodo: "El Gato", botin: 0 }
+'''
+malentendido = "lo-demas-se-copia"
+feedback = "Saldría así si todos los campos se fotocopiaran. Un `String` no: `..gato` se lleva la llave del apodo."
+
+[[compila.salidas]]
+salida = '''
+Ladron { apodo: "", botin: 300 }
+Ladron { apodo: "El Gato", botin: 0 }
+'''
+malentendido = "mover-vacia-el-original"
+feedback = "Has visto que el apodo se va con el clon. Pero en la ficha vieja no queda un texto vacío: ese renglón ya no se puede leer."

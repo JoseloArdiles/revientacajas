@@ -1,0 +1,74 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.17"
+tipo = "opcion_multiple"
+titulo = "Dos tampones de tinta"
+nivel = "N1"
+conceptos = ["C08.8", "C08.6"]
+estado = "borrador"
+enunciado = "Hay dos tampones en la mesa. En la línea 18, entre los paréntesis no hay nada. ¿Cuál de los dos gasta un uso?"
+codigo = '''
+struct Tampon {
+    usos: u32,
+}
+
+impl Tampon {
+    fn nuevo(usos: u32) -> Tampon {
+        Tampon { usos }
+    }
+
+    fn gastar(&mut self) {
+        self.usos -= 1;
+    }
+}
+
+fn main() {
+    let mut azul = Tampon::nuevo(40);
+    let rojo = Tampon::nuevo(90);
+    azul.gastar();
+    println!("Azul: {}", azul.usos);
+    println!("Rojo: {}", rojo.usos);
+}
+'''
+libro = "5.3"
+explicacion = """
+A una ficha se le habla con un punto, y la que va delante es la que entra en el [[metodo|método]] como [[self|self]]. Por eso no hace
+falta poner nada entre los paréntesis. El azul se queda en 39, y el rojo sigue en 90. En las líneas 16 y 17 pasa otra cosa:
+`Tampon::nuevo` se le pide al tipo, con `::`, porque el tampón todavía no existe.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En una llamada con punto, ¿qué papel hace lo que va delante?" },
+    { herramienta = "rayos_x", texto = "`gastar` trabaja con `self`, y entre los paréntesis de la llamada no hay nada. ¿De dónde sale, entonces, `self`?", lineas = [10, 11, 18] },
+    { herramienta = "chuleta", texto = "En `apodo.len()` los paréntesis también van vacíos, y se mide `apodo`, no cualquier otro texto." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Azul: 39
+Rojo: 90
+'''
+
+[opcion_multiple]
+varias = false
+
+[[opcion_multiple.opciones]]
+texto = "Los dos: `gastar` es de todos los `Tampon`"
+malentendido = "el-metodo-alcanza-a-todas"
+feedback = "Está escrito una sola vez y sirve para todos, es verdad. Pero cada llamada trabaja con una sola ficha: el rojo sigue teniendo 90."
+
+[[opcion_multiple.opciones]]
+texto = "Ninguno: falta decir cuál entre los paréntesis"
+malentendido = "self-se-pasa-a-mano"
+feedback = "Ya está dicho, y por eso van vacíos: `self` es lo que hay delante del punto."
+
+[[opcion_multiple.opciones]]
+texto = "El azul: es el que va delante del punto"
+correcta = true
+al_acertar = "Eso es: la ficha de delante del punto es `self`."
+
+[porque]
+razones = [
+    { texto = "Dentro del método, `self` es la ficha de delante del punto", correcta = true },
+    { texto = "Un método cambia el formulario, y con él, todas sus fichas", malentendido = "el-metodo-alcanza-a-todas" },
+    { texto = "Un método solo ve lo que se le da entre los paréntesis", malentendido = "self-se-pasa-a-mano" },
+]

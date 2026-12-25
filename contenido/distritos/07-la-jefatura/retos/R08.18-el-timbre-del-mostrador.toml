@@ -1,0 +1,79 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.18"
+tipo = "compila"
+titulo = "El timbre del mostrador"
+nivel = "N1"
+conceptos = ["C08.8", "C08.6"]
+estado = "borrador"
+enunciado = "Alguien llama al timbre de la Jefatura. ¿Compila este programa? Si no compila, ¿por qué?"
+codigo = '''
+struct Timbre {
+    toques: u32,
+}
+
+impl Timbre {
+    fn nuevo() -> Timbre {
+        Timbre { toques: 3 }
+    }
+
+    fn sonar(&self) {
+        println!("Toques: {}", self.toques);
+    }
+}
+
+fn main() {
+    let timbre = Timbre::nuevo();
+    Timbre::sonar();
+}
+'''
+libro = "5.3"
+explicacion = """
+`nuevo` no lleva `self`, así que se le pide al tipo: `Timbre::nuevo()`. `sonar` sí lo lleva: es un [[metodo|método]], y necesita un
+timbre con el que trabajar. En la línea 17 solo se dice de qué tipo sería. El Escribano echa en falta un argumento, artículo E0061, y
+ese argumento es `self`. Con un punto ya va dicho: `timbre.sonar()`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Podría haber veinte timbres. ¿Sabe cada función con cuál tiene que trabajar?" },
+    { herramienta = "rayos_x", texto = "Las dos llamadas de `main` se escriben igual. ¿Son iguales las dos firmas?", lineas = [6, 10, 16, 17] },
+    { herramienta = "chuleta", texto = "`String::from(\"oro\")` crea un texto, y ahí no hace falta tener otro. Para medirlo sí: `texto.len()`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0061", linea = 17 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "En la línea 17 hay que escribir `Timbre::sonar(self)`"
+malentendido = "self-se-pasa-a-mano"
+feedback = "Falta la ficha, en eso aciertas. Pero `self` solo existe dentro de un método, y en `main` no hay nada que se llame así. Se pone delante, con un punto."
+
+[[compila.motivos]]
+texto = "En la línea 16, `nuevo` necesita un timbre que ya exista"
+malentendido = "una-ficha-da-de-alta-otra"
+feedback = "`nuevo` no lleva `self`, así que no necesita ninguno: es la ventanilla, y de ahí sale el primero. La línea 16 está bien."
+
+[[compila.motivos]]
+texto = "En la línea 17 no se dice con qué timbre trabaja `sonar`"
+correcto = true
+
+[[compila.motivos]]
+texto = "Detrás de `Timbre` va siempre un punto, y no `::`"
+malentendido = "el-tipo-lleva-punto"
+feedback = "Al revés: `Timbre`, con mayúscula, es el tipo, y detrás de un tipo va `::`. El punto es para `timbre`, con minúscula, que es la ficha."
+
+[[compila.salidas]]
+salida = '''
+Toques: 3
+'''
+malentendido = "el-tipo-busca-su-ficha"
+feedback = "Es lo que imprimiría `timbre.sonar()`. Aunque solo haya un timbre, Rust no lo elige por su cuenta: hay que ponerlo delante del punto."
+
+[[compila.salidas]]
+salida = '''
+Toques: 0
+'''
+malentendido = "el-struct-ya-es-una-ficha"
+feedback = "`Timbre` es el formulario en blanco. No tiene un 0 en `toques`: no tiene nada, y `sonar` necesita una ficha rellena."

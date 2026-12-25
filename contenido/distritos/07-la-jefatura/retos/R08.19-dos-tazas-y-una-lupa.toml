@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.19"
+tipo = "arreglar"
+titulo = "Dos tazas y una lupa"
+nivel = "N2"
+conceptos = ["C08.2", "C01.4"]
+estado = "borrador"
+enunciado = "La inspectora Montero guarda dos tazas en su cajón y saca una lupa. El Escribano no deja apuntarlo: da un error en la línea 8 y otro en la 9. ¿Qué cambio arregla los dos?"
+codigo = '''
+struct Cajon {
+    tazas: u32,
+    lupas: u32,
+}
+
+fn main() {
+    @@ficha:let cajon = Cajon { tazas: 1, lupas: 2 };@@
+    @@taza:cajon.tazas += 2;@@
+    @@lupa:cajon.lupas -= 1;@@
+    println!("Tazas: {}", cajon.tazas);
+    println!("Lupas: {}", cajon.lupas);
+}
+'''
+libro = "5.1"
+explicacion = """
+Es el artículo E0594, y sale dos veces porque se escribe en dos campos. Pero el lacre es uno solo, el de la ficha entera, y se rompe al
+crearla: `let mut cajon`. Desde ahí se puede corregir cualquier renglón. En Rust ningún [[campo]] tiene su propio `mut`. Y guardar la
+cuenta en otra variable compila, pero no corrige nada: en la ficha seguiría habiendo 1 taza y 2 lupas.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Hay dos errores. ¿Hay también dos lacres, o los dos vienen del mismo?" },
+    { herramienta = "rayos_x", texto = "Las líneas 8 y 9 dicen bien qué se quiere cambiar. El permiso para hacerlo se pide antes.", lineas = [7, 8, 9] },
+    { herramienta = "chuleta", texto = "Para cambiar un `u32` suelto se crea con `let mut n = 4;`. En `n = 5;` ya no se escribe `mut`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0594", linea = 8 }, { codigo = "E0594", linea = 9 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Tazas: 3
+Lupas: 1
+'''
+
+[[arreglar.propuestas]]
+zonas = { ficha = "let cajon = Cajon { mut tazas: 1, mut lupas: 2 };", taza = "cajon.tazas += 2;", lupa = "cajon.lupas -= 1;" }
+malentendido = "mut-en-un-solo-campo"
+feedback = "Parece lo más justo: abrir solo lo que va a cambiar. Pero ningún campo tiene su propio `mut`, y así ni siquiera está bien escrito."
+
+[[arreglar.propuestas]]
+zonas = { ficha = "let cajon = Cajon { tazas: 1, lupas: 2 };", taza = "let tazas = cajon.tazas + 2;", lupa = "let lupas = cajon.lupas - 1;" }
+malentendido = "calcular-cambia-el-campo"
+feedback = "Compila, y las cuentas están bien. Pero los resultados se quedan en otras variables. La ficha no se ha tocado: saldrían 1 taza y 2 lupas."
+
+[[arreglar.propuestas]]
+zonas = { ficha = "let mut cajon = Cajon { tazas: 1, lupas: 2 };", taza = "cajon.tazas += 2;", lupa = "cajon.lupas -= 1;" }
+correcta = true
+feedback = "Un solo `mut`, al crear la ficha, y quedan abiertos todos sus renglones."
+
+[[arreglar.propuestas]]
+zonas = { ficha = "let cajon = Cajon { tazas: 1, lupas: 2 };", taza = "cajon = Cajon { tazas: 3, lupas: 1 };", lupa = "" }
+malentendido = "cambiar-sin-mut"
+feedback = "Los números son los buenos. Pero guardar otra ficha en `cajon` también es cambiarla, y sigue sellada: artículo E0384."

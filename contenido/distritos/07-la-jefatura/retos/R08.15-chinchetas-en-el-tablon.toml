@@ -1,0 +1,54 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.15"
+tipo = "senalar"
+titulo = "Chinchetas en el tablón"
+nivel = "N1"
+conceptos = ["C08.2", "C01.5"]
+estado = "borrador"
+enunciado = "El tablón de la Jefatura tiene su propia ficha. De todo lo que hace `main`, solo una línea la corrige:"
+codigo = '''
+struct Tablon {
+    avisos: u32,
+    chinchetas: u32,
+}
+
+fn main() {
+    let mut tablon = Tablon {
+        avisos: 9,
+        chinchetas: 30,
+    };
+    let libres = tablon.chinchetas - tablon.avisos;
+    println!("Sobran {libres} chinchetas");
+    tablon.avisos -= 2;
+    println!("Quedan {} avisos", tablon.avisos);
+}
+'''
+libro = "5.1"
+explicacion = """
+Un [[campo]] se escribe igual para leerlo que para cambiarlo: `tablon.avisos`. Lo que cuenta es qué se hace con él. La línea 11 lee los
+dos, resta y guarda el 21 en otra variable: en la ficha siguen el 9 y el 30. La 13 guarda el resultado en el propio campo, y ahí ya
+pone 7. Las chinchetas siguen siendo 30, porque nadie ha escrito en ese renglón.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué diferencia hay entre leer un dato de una ficha y corregirlo?" },
+    { herramienta = "rayos_x", texto = "En las dos se resta. Mira dónde se guarda el resultado de cada cuenta.", lineas = [11, 13] },
+    { herramienta = "chuleta", texto = "`let dobles = celda.mantas * 2;` solo lee la ficha. `celda.mantas = 3;` escribe en ella." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Sobran 21 chinchetas
+Quedan 7 avisos
+'''
+
+[senalar]
+pregunta = "Toca la línea que cambia un campo de la ficha."
+lineas = [13]
+
+[porque]
+razones = [
+    { texto = "La línea 11 también la cambia: le quita los avisos a las chinchetas", malentendido = "calcular-cambia-el-campo" },
+    { texto = "Es la única que guarda el resultado en un campo", correcta = true },
+    { texto = "Cada vez que se pide un campo, la ficha cambia un poco", malentendido = "leer-tambien-cambia" },
+]

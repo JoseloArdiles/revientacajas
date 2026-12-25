@@ -1,0 +1,204 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.19. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.19-dos-tazas-y-una-lupa.toml
+---
+{
+  "reto": "R08.19",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `cajon.tazas`, as `cajon` is not declared as mutable",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0594]: cannot assign to `cajon.tazas`, as `cajon` is not declared as mutable\n --> src/main.rs:8:5\n  |\n8 |     cajon.tazas += 2;\n  |     ^^^^^^^^^^^^^^^^ cannot assign\n  |\nhelp: consider changing this to be mutable\n  |\n7 |     let mut cajon = Cajon { tazas: 1, lupas: 2 };\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `cajon.lupas`, as `cajon` is not declared as mutable",
+          "linea": 9,
+          "columna": 5,
+          "texto": "error[E0594]: cannot assign to `cajon.lupas`, as `cajon` is not declared as mutable\n --> src/main.rs:9:5\n  |\n9 |     cajon.lupas -= 1;\n  |     ^^^^^^^^^^^^^^^^ cannot assign\n  |\nhelp: consider changing this to be mutable\n  |\n7 |     let mut cajon = Cajon { tazas: 1, lupas: 2 };\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign",
+              "linea": 9
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta ficha=let cajon = Cajon { mut tazas: 1, mut lupas: 2 };, lupa=cajon.lupas -= 1;, taza=cajon.tazas += 2;",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected identifier, found keyword `mut`",
+          "linea": 7,
+          "columna": 25,
+          "texto": "error: expected identifier, found keyword `mut`\n --> src/main.rs:7:25\n  |\n7 |     let cajon = Cajon { mut tazas: 1, mut lupas: 2 };\n  |                 -----   ^^^ expected identifier, found keyword\n  |                 |\n  |                 while parsing this struct",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected identifier, found keyword",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "while parsing this struct",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "expected identifier, found keyword `mut`",
+          "linea": 7,
+          "columna": 39,
+          "texto": "error: expected identifier, found keyword `mut`\n --> src/main.rs:7:39\n  |\n7 |     let cajon = Cajon { mut tazas: 1, mut lupas: 2 };\n  |                 -----                 ^^^ expected identifier, found keyword\n  |                 |\n  |                 while parsing this struct",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected identifier, found keyword",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "while parsing this struct",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta ficha=let cajon = Cajon { tazas: 1, lupas: 2 };, lupa=let lupas = cajon.lupas - 1;, taza=let tazas = cajon.tazas + 2;",
+      "compila": true,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `tazas`",
+          "linea": 8,
+          "columna": 9,
+          "texto": "warning: unused variable: `tazas`\n --> src/main.rs:8:9\n  |\n8 |     let tazas = cajon.tazas + 2;\n  |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_tazas`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_variables",
+          "mensaje": "unused variable: `lupas`",
+          "linea": 9,
+          "columna": 9,
+          "texto": "warning: unused variable: `lupas`\n --> src/main.rs:9:9\n  |\n9 |     let lupas = cajon.lupas - 1;\n  |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_lupas`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "if this is intentional, prefix it with an underscore"
+            }
+          ]
+        }
+      ],
+      "salida": "Tazas: 1\nLupas: 2\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "propuesta ficha=let mut cajon = Cajon { tazas: 1, lupas: 2 };, lupa=cajon.lupas -= 1;, taza=cajon.tazas += 2;",
+      "compila": true,
+      "salida": "Tazas: 3\nLupas: 1\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta ficha=let cajon = Cajon { tazas: 1, lupas: 2 };, lupa=, taza=cajon = Cajon { tazas: 3, lupas: 1 };",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0384",
+          "mensaje": "cannot assign twice to immutable variable `cajon`",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0384]: cannot assign twice to immutable variable `cajon`\n --> src/main.rs:8:5\n  |\n7 |     let cajon = Cajon { tazas: 1, lupas: 2 };\n  |         ----- first assignment to `cajon`\n8 |     cajon = Cajon { tazas: 3, lupas: 1 };\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n7 |     let mut cajon = Cajon { tazas: 1, lupas: 2 };\n  |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign twice to immutable variable",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "first assignment to `cajon`",
+              "linea": 7
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider making this binding mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `cajon` is never read",
+          "linea": 7,
+          "columna": 17,
+          "texto": "warning: value assigned to `cajon` is never read\n --> src/main.rs:7:17\n  |\n7 |     let cajon = Cajon { tazas: 1, lupas: 2 };\n  |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used\n8 |     cajon = Cajon { tazas: 3, lupas: 1 };\n  |     ------------------------------------ `cajon` is overwritten here before the previous value is read\n  |\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "this value is reassigned later and never used",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`cajon` is overwritten here before the previous value is read",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

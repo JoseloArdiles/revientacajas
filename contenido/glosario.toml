@@ -490,3 +490,75 @@ metafora = "lo que ocupa cada letra en la cinta"
 definicion = "Cómo guarda Rust las letras. Una sin tilde ocupa un byte; la `ñ` y las vocales con tilde, dos; un emoji, cuatro."
 libro = "8.2"
 distrito = "06-archivo-municipal"
+
+[[termino]]
+id = "struct"
+termino = "estructura"
+original = "struct"
+metafora = "un formulario en blanco"
+definicion = "Un tipo que defines tú, con varios datos juntos y un nombre para cada uno. Se crea con `struct`."
+libro = "5.1"
+distrito = "07-la-jefatura"
+
+[[termino]]
+id = "instancia"
+termino = "instancia"
+original = "instance"
+metafora = "una ficha rellena"
+definicion = "Un valor de una estructura, con todos sus campos puestos. De un `struct` salen las que hagan falta."
+libro = "5.1"
+distrito = "07-la-jefatura"
+
+[[termino]]
+id = "campo"
+termino = "campo"
+original = "field"
+metafora = "un renglón de la ficha"
+definicion = "Cada dato de una estructura, con su nombre y su tipo. Se pide con un punto: `caja.botin`."
+libro = "5.1"
+distrito = "07-la-jefatura"
+
+[[termino]]
+id = "struct-de-tupla"
+termino = "estructura de tupla"
+original = "tuple struct"
+metafora = "una ficha sin rótulos"
+definicion = "Una estructura con los campos sin nombre: `struct Placa(u32);`. Se piden por su posición, `placa.0`."
+libro = "5.1"
+distrito = "07-la-jefatura"
+
+[[termino]]
+id = "derivar"
+termino = "derivar"
+original = "derive"
+metafora = "que el Escribano rellene esa parte"
+definicion = "Pedir a Rust que escriba por ti algo que un tipo tiene que saber hacer. Se pone encima: `#[derive(Debug)]`."
+libro = "5.2"
+distrito = "07-la-jefatura"
+
+[[termino]]
+id = "metodo"
+termino = "método"
+original = "method"
+metafora = "un sello que se aplica a una ficha"
+definicion = "Una función de un tipo que trabaja sobre una instancia, `self`. Se llama con un punto: `caja.abrir()`."
+libro = "5.3"
+distrito = "07-la-jefatura"
+
+[[termino]]
+id = "self"
+termino = "`self`"
+original = "self"
+metafora = "la ficha que hay encima de la mesa"
+definicion = "Dentro de un método, la instancia sobre la que trabaja. `&self` la mira, `&mut self` la corrige y `self` se la queda."
+libro = "5.3"
+distrito = "07-la-jefatura"
+
+[[termino]]
+id = "funcion-asociada"
+termino = "función asociada"
+original = "associated function"
+metafora = "la ventanilla de altas"
+definicion = "Una función de un tipo que no lleva `self`, casi siempre para crear uno. Se llama con `::`: `Caja::nueva(3)`."
+libro = "5.3"
+distrito = "07-la-jefatura"

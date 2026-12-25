@@ -614,3 +614,75 @@ libro = "4.3"
 llave = "El recorte también es pase"
 prerrequisitos = ["C07.1", "C06.3"]
 guion = "G07-vaciar-con-alguien-mirando"
+
+[[concepto]]
+id = "C08.1"
+nombre = "Definir un `struct` y crear instancias"
+distrito = "07-la-jefatura"
+libro = "5.1"
+llave = "Formulario y ficha"
+prerrequisitos = ["C05.2", "C03.3"]
+guion = "G08-el-formulario-y-la-ficha"
+
+[[concepto]]
+id = "C08.2"
+nombre = "Acceso y modificación de campos; `mut` en toda la instancia"
+distrito = "07-la-jefatura"
+libro = "5.1"
+llave = "El lacre de la ficha"
+prerrequisitos = ["C08.1", "C01.4"]
+guion = "G08-la-ficha-lacrada"
+
+[[concepto]]
+id = "C08.3"
+nombre = "Abreviatura de campos y `..otro`, que mueve los campos que no son `Copy`"
+distrito = "07-la-jefatura"
+libro = "5.1"
+llave = "Lo demás, de la otra ficha"
+prerrequisitos = ["C08.1", "C05.4"]
+guion = "G08-lo-demas-de-la-otra-ficha"
+
+[[concepto]]
+id = "C08.4"
+nombre = "*Tuple structs* (`struct Botin(u32);`) y *unit structs* (`struct Farol;`)"
+distrito = "07-la-jefatura"
+libro = "5.1"
+llave = "Ficha sin rótulos"
+prerrequisitos = ["C08.1"]
+guion = "G08-una-ficha-sin-rotulos"
+
+[[concepto]]
+id = "C08.5"
+nombre = "`#[derive(Debug)]`, `{:?}` y `{:#?}`"
+distrito = "07-la-jefatura"
+libro = "5.2"
+llave = "Ficha para el taller"
+prerrequisitos = ["C08.1"]
+guion = "G08-una-copia-para-el-taller"
+
+[[concepto]]
+id = "C08.6"
+nombre = "`impl` y métodos: `&self`, `&mut self`, `self`"
+distrito = "07-la-jefatura"
+libro = "5.3"
+llave = "Mirar, corregir o entregar"
+prerrequisitos = ["C08.2", "C06.7"]
+guion = "G08-mirar-corregir-o-entregar"
+
+[[concepto]]
+id = "C08.7"
+nombre = "Funciones asociadas y `Self`"
+distrito = "07-la-jefatura"
+libro = "5.3"
+llave = "La ventanilla de altas"
+prerrequisitos = ["C08.1", "C03.3"]
+guion = "G08-la-ventanilla-de-altas"
+
+[[concepto]]
+id = "C08.8"
+nombre = "Llamar: `instancia.metodo()` frente a `Tipo::funcion()`"
+distrito = "07-la-jefatura"
+libro = "5.3"
+llave = "Con punto o con dos puntos"
+prerrequisitos = ["C08.6", "C08.7"]
+guion = "G08-con-punto-o-con-dos-puntos"

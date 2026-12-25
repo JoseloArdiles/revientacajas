@@ -1,0 +1,36 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara el formulario `Botin`: 0: u32.
+── Paso 2 · línea 2
+   Línea 2: Se declara el formulario `Farol`: sin campos.
+── Paso 3 · línea 8
+   Línea 8: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b3 de main
+── Paso 4 · línea 9
+   Línea 9: `saco` (Botin) guarda Botin { 0: 500 } en la bandeja.
+   bandeja b3 de main
+     c6 saco: Botin, vivo, Botin { 0: 500 }
+── Paso 5 · línea 10
+   Línea 10: `farol` (Farol) guarda Farol en la bandeja.
+   bandeja b3 de main
+     c6 saco: Botin, vivo, Botin { 0: 500 }
+     c7 farol: Farol, vivo, Farol
+── Paso 6 · línea 11
+   Línea 11: Empieza `guardar`: su bandeja se pone encima del mostrador. `saco` entrega lo que guarda a `saco`. `saco` ya no se puede usar. `farol` entrega lo que guarda a `_aviso`. `farol` ya no se puede usar.
+   bandeja b3 de main
+     c6 saco: Botin, movido en la línea 11, gancho vacío
+     c7 farol: Farol, movido en la línea 11, gancho vacío
+   bandeja b8 de guardar
+     c10 saco: Botin, vivo, Botin { 0: 500 }
+     c11 _aviso: Farol, vivo, Farol
+── Paso 7 · línea 5
+   Línea 5: Se lee `saco.0`: vale 500.
+   bandeja b3 de main
+     c6 saco: Botin, movido en la línea 11, gancho vacío
+     c7 farol: Farol, movido en la línea 11, gancho vacío
+   bandeja b8 de guardar
+     c10 saco: Botin, vivo, Botin { 0: 500 }
+     c11 _aviso: Farol, vivo, Farol

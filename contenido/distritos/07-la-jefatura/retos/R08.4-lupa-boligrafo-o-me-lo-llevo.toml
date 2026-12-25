@@ -1,0 +1,118 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.4"
+tipo = "hueco"
+titulo = "¿Lupa, bolígrafo o me lo llevo?"
+nivel = "N2"
+conceptos = ["C08.6"]
+estado = "borrador"
+enunciado = "`botin_visible` dice cuánto hay, `gastar_intento` descuenta un intento y `vaciar` acaba con la caja. ¿Qué le basta pedir a cada uno?"
+codigo = '''
+struct Caja {
+    botin: u32,
+    intentos: u32,
+}
+
+impl Caja {
+    fn botin_visible(@@ver@@) -> u32 {
+        self.botin
+    }
+
+    fn gastar_intento(@@gastar@@) {
+        self.intentos -= 1;
+    }
+
+    fn vaciar(@@vaciar@@) -> u32 {
+        self.botin
+    }
+}
+
+fn main() {
+    let mut caja = Caja {
+        botin: 500,
+        intentos: 5,
+    };
+    caja.gastar_intento();
+    let caja = caja; // ya no cambia
+    println!("Se ven {} monedas", caja.botin_visible());
+    println!("Me llevo {}", caja.vaciar());
+}
+'''
+libro = "5.3"
+explicacion = """
+La firma de un [[metodo|método]] dice qué va a hacer con la ficha. `botin_visible` solo mira y le basta un pase de visita: `&self`.
+`gastar_intento` corrige un renglón y necesita uno de obra: `&mut self`. `vaciar` se la lleva: con `self` recibe la llave, y nadie
+puede volver a abrir esa caja. Pide siempre lo justo. La línea 26 deja la ficha en una variable sin `mut`: a partir de ahí se puede mirar
+o entregar, pero no corregir.
+"""
+guion = "G08-mirar-corregir-o-entregar"
+pistas = [
+    { herramienta = "estetoscopio", texto = "Lee el cuerpo de cada método. ¿Cuál de los tres cambia un campo? ¿Después de cuál ya no debería usarse la caja?" },
+    { herramienta = "rayos_x", texto = "Solo una línea de los métodos escribe en la ficha. Y en `main`, mira a qué método se llama en último lugar.", lineas = [12, 28] },
+    { herramienta = "chuleta", texto = "Un `String` hace lo mismo: `texto.len()` solo mira y pide `&self`; `texto.push_str(\"!\")` lo cambia y pide `&mut self`. Quien se queda el valor pide `self`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Se ven 500 monedas
+Me llevo 500
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["&mut self", "self", "&self"]
+
+[[hueco.huecos]]
+id = "ver"
+ancho = 9
+aceptadas = [{ texto = "&self" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&mut self"
+malentendido = "pedir-obra-por-si-acaso"
+feedback = "Para mirar sobra el bolígrafo. Y aquí ni se lo pueden dar: desde la línea 26, `caja` ya no lleva `mut`."
+resultado = "no_compila"
+errores = [{ codigo = "E0596", linea = 27 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "self"
+malentendido = "la-funcion-se-lo-queda-siempre"
+feedback = "Así, echar un vistazo costaría la caja: `botin_visible` se la quedaría, y en la línea 28 ya no habría nada que vaciar."
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 28 }]
+
+[[hueco.huecos]]
+id = "gastar"
+ancho = 9
+aceptadas = [{ texto = "&mut self" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "&self"
+malentendido = "todo-metodo-puede-cambiar"
+feedback = "Con un pase de visita se mira, y la línea 12 corrige un renglón. Falta permiso para escribir: artículo E0594."
+resultado = "no_compila"
+errores = [{ codigo = "E0594", linea = 12 }]
+avisos = ["unused_mut"]
+
+[[hueco.huecos.incorrectas]]
+texto = "self"
+malentendido = "la-funcion-se-lo-queda-siempre"
+feedback = "Para corregir un renglón no hace falta llevarse la caja. Así desaparecería con el primer intento, y en la línea 26 ya no estaría."
+resultado = "no_compila"
+errores = [{ codigo = "E0594", linea = 12 }, { codigo = "E0382", linea = 26 }]
+avisos = ["unused_mut"]
+
+[[hueco.huecos]]
+id = "vaciar"
+ancho = 9
+aceptadas = [
+    { texto = "self" },
+    { texto = "&self", nota = "`vaciar(&self)` compila, pero no dice que la caja se acaba ahí. Con `self`, el Escribano impide usarla después." },
+]
+
+[[hueco.huecos.incorrectas]]
+texto = "&mut self"
+malentendido = "pedir-obra-por-si-acaso"
+feedback = "Con el bolígrafo la caja seguiría siendo de `main`, y quien la vacía se la lleva. Además, `caja` ya no lleva `mut` en la línea 26."
+resultado = "no_compila"
+errores = [{ codigo = "E0596", linea = 28 }]

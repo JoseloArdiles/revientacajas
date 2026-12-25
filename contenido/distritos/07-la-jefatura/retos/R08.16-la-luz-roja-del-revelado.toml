@@ -1,0 +1,50 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.16"
+tipo = "ordenar"
+titulo = "La luz roja del revelado"
+nivel = "N1"
+conceptos = ["C08.2"]
+estado = "borrador"
+enunciado = "Con la luz roja encendida no se puede entrar en el cuarto de las fotos. Ordena las líneas para que imprima `Antes: false` y, debajo, `Ahora: true`. Sobra una:"
+codigo = '''
+struct Luz {
+    roja: bool,
+}
+
+fn main() {
+    let mut luz = Luz { roja: false };
+    println!("Antes: {}", luz.roja);
+    luz.roja = true;
+    println!("Ahora: {}", luz.roja);
+}
+'''
+libro = "5.1"
+explicacion = """
+Primero se rellena la ficha, con la luz apagada. Después se lee el [[campo]], se cambia y se vuelve a leer. Para las dos cosas se escribe
+lo mismo: la ficha, un punto y el campo, `luz.roja`. Con `roja = true;`, a secas, nadie sabe de qué luz se habla. El Escribano busca una
+variable que se llame `roja` y no la encuentra: artículo E0425.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada `println!` enseña lo que pone la ficha en ese momento. ¿Cuándo tiene que cambiar?" },
+    { herramienta = "rayos_x", texto = "Mira cómo se pide el campo en los dos `println!`. ¿Se pide de otra manera para cambiarlo?" },
+    { herramienta = "chuleta", texto = "Tras `let mut grifo = Grifo { abierto: true };`, el grifo se cierra con `grifo.abierto = false;`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Antes: false
+Ahora: true
+'''
+
+[ordenar]
+fijas = [1, 2, 3, 5, 10]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "roja = true;"
+sustituye = 8
+malentendido = "un-campo-va-solo"
+feedback = "Se entiende la idea, pero falta decir de qué ficha: podría haber tres luces. Sin `luz.` delante, Rust busca una variable `roja`, y no hay ninguna."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 8 }]

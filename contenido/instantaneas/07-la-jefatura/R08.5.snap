@@ -1,0 +1,41 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.5. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.5-el-clon-con-el-mismo-apodo.toml
+---
+{
+  "reto": "R08.5",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of partially moved value: `gato`",
+          "linea": 13,
+          "columna": 16,
+          "texto": "error[E0382]: borrow of partially moved value: `gato`\n  --> src/main.rs:13:16\n   |\n12 |     let clon = Ladron { botin: 0, ..gato };\n   |                --------------------------- value partially moved here\n13 |     println!(\"{gato:?}\");\n   |                ^^^^ value borrowed here after partial move\n   |\n   = note: partial move occurs because `gato.apodo` has type `String`, which does not implement the `Copy` trait",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after partial move",
+              "linea": 13
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value partially moved here",
+              "linea": 12
+            },
+            {
+              "clase": "Nota",
+              "original": "partial move occurs because `gato.apodo` has type `String`, which does not implement the `Copy` trait"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.6"
+tipo = "compila"
+titulo = "Pedir una caja nueva a una caja"
+nivel = "N2"
+conceptos = ["C08.7", "C08.8"]
+estado = "borrador"
+enunciado = "En el depósito hacen falta dos cajas. ¿Compila este programa? Si no compila, ¿por qué?"
+codigo = '''
+struct Caja {
+    botin: u32,
+}
+
+impl Caja {
+    fn nueva(botin: u32) -> Caja {
+        Caja { botin }
+    }
+}
+
+fn main() {
+    let caja = Caja::nueva(100);
+    let otra = caja.nueva(200);
+    println!("{} {}", caja.botin, otra.botin);
+}
+'''
+libro = "5.3"
+explicacion = """
+`nueva` está en el `impl`, pero no lleva `self`: no trabaja sobre ninguna ficha. Es una [[funcion-asociada|función asociada]], la
+ventanilla donde se rellenan, y se le pide al tipo: `Caja::nueva(200)`. Un punto hace otra cosa: entrega al método lo que va delante,
+y `nueva` no tiene dónde recibirlo. Es el artículo E0599. La línea 12 está bien, y la 13 se arregla igual.
+"""
+guion = "G08-con-punto-o-con-dos-puntos"
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué necesita una función para que se la pueda llamar con un punto?" },
+    { herramienta = "rayos_x", texto = "Se llama dos veces a `nueva`. Compara lo que va delante, y mira qué pide su firma.", lineas = [6, 12, 13], paso_guion = 4 },
+    { herramienta = "chuleta", texto = "`String::from(\"oro\")` crea un texto, y se le pide al tipo. `texto.len()` mide uno que ya existe, y se le pide a la variable." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0599", linea = 13 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`nueva` no lleva `self`, y se la llama desde una ficha"
+correcto = true
+
+[[compila.motivos]]
+texto = "`nueva` tiene que cambiar `caja`, y esa variable no lleva `mut`"
+malentendido = "nueva-cambia-la-ficha"
+feedback = "Con `mut` saldría el mismo error. `nueva` no cambia ninguna caja: rellena una ficha y la entrega."
+
+[[compila.motivos]]
+texto = "En `Caja { botin }` falta el valor del campo"
+malentendido = "al-campo-le-falta-su-valor"
+feedback = "Está completo: la variable se llama igual que el campo, y entonces basta con escribirlo una vez."
+
+[[compila.salidas]]
+salida = '''
+100 200
+'''
+malentendido = "una-ficha-da-de-alta-otra"
+feedback = "Con `Caja::nueva(200)` saldría eso. A una caja que ya existe no se le puede pedir otra: `nueva` es del tipo."
+
+[[compila.salidas]]
+salida = '''
+200 200
+'''
+malentendido = "nueva-cambia-la-ficha"
+feedback = "`nueva` no vuelve a rellenar `caja`: cada vez que se la llama bien, sale otra ficha. Y aquí no se la llama bien."

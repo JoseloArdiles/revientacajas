@@ -1,0 +1,69 @@
+# Guion G08-una-ficha-sin-rotulos: un `struct` de tupla y otro sin campos (C08.4). Compila.
+# El motor no tiene un dibujo para ellos: el campo sin nombre va en un formulario, con su número, `0`, por rótulo.
+id = "G08-una-ficha-sin-rotulos"
+titulo = "Una ficha sin rótulos"
+escena = "memoria"
+codigo = '''
+struct Botin(u32);
+struct Farol;
+
+fn guardar(saco: Botin, _aviso: Farol) {
+    println!("A salvo: {}", saco.0);
+}
+
+fn main() {
+    let saco = Botin(500);
+    let farol = Farol;
+    guardar(saco, farol);
+}
+'''
+resultado = { tipo = "compila", salida = "A salvo: 500\n" }
+
+[[paso]]
+linea = 1
+ops = [{ op = "declarar_formulario", nombre = "Botin", campos = ["0: u32"] }]
+narracion = "`struct Botin(u32);` es un formulario sin rótulos. Tiene un renglón, y en vez de nombre lleva un número: el 0."
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar_formulario", nombre = "Farol", campos = ["sin campos"] }]
+narracion = "`struct Farol;` no tiene ni renglones. No guarda ningún dato: solo es un tipo con su nombre."
+
+[[paso]]
+linea = 8
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "declarar", variable = "saco", valor = { formulario = { tipo = "Botin", campos = [
+        ["0", { entero = 500 }],
+    ] } } },
+]
+narracion = "La ficha se rellena con paréntesis: `Botin(500)`. Dentro hay un número, pero su tipo es `Botin`, no `u32`."
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "declarar", variable = "farol", valor = { formulario = { tipo = "Farol", campos = [] } } },
+]
+narracion = "Para el farol basta con el nombre: no hay nada que rellenar."
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "entrar", funcion = "guardar", firma = 4, argumentos = [
+        { parametro = "saco", tipo = "Botin", valor = { mover = "saco" } },
+        { parametro = "_aviso", tipo = "Farol", valor = { mover = "farol" } },
+    ] },
+]
+narracion = "`guardar` pide un `Botin` y un `Farol`. Un 500 suelto no serviría, aunque sea el mismo número. Las dos fichas se entregan, como cualquier `struct`."
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "usar", variable = "saco.0" },
+    { op = "imprimir", texto = "A salvo: 500" },
+]
+narracion = "El campo se pide por su posición, `saco.0`, igual que en una tupla."

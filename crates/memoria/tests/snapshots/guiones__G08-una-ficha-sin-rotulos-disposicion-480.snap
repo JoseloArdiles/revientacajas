@@ -1,0 +1,48 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G08-una-ficha-sin-rotulos a 480 de ancho, 386 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×370
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×370
+── Paso 2 · línea 2
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×370
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×370
+── Paso 3 · línea 8
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×370
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×370
+   b3             bandeja de main                            (8, 36) 213×56 halo
+── Paso 4 · línea 9
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×370
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×370
+   b3             bandeja de main                            (8, 36) 213×120
+   c6             casillero saco Vivo                        (18, 62) 193×80 halo
+   f5             campo 0 Some("500")                        (26, 110) 177×26
+── Paso 5 · línea 10
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×370
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×370
+   b3             bandeja de main                            (8, 36) 213×182
+   c6             casillero saco Vivo                        (18, 62) 193×80
+   f5             campo 0 Some("500")                        (26, 110) 177×26
+   c7             casillero farol Vivo                       (18, 150) 193×54 halo
+── Paso 6 · línea 11
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×370
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×370
+   b8             bandeja de guardar                         (8, 36) 213×182 halo
+   c10            casillero saco Vivo                        (18, 62) 193×80 halo
+   f5             campo 0 Some("500")                        (26, 110) 177×26
+   c11            casillero _aviso Vivo                      (18, 150) 193×54 halo
+   b3             bandeja de main                            (8, 226) 213×144
+   c6             casillero saco Movido { linea: 11 }        (18, 252) 193×48 halo
+   c7             casillero farol Movido { linea: 11 }       (18, 308) 193×48 halo
+── Paso 7 · línea 5
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 213×370
+   zona-consigna  zona «Consigna (montículo)»                (259, 8) 213×370
+   b8             bandeja de guardar                         (8, 36) 213×182
+   c10            casillero saco Vivo                        (18, 62) 193×80 halo
+   f5             campo 0 Some("500")                        (26, 110) 177×26
+   c11            casillero _aviso Vivo                      (18, 150) 193×54
+   b3             bandeja de main                            (8, 226) 213×144
+   c6             casillero saco Movido { linea: 11 }        (18, 252) 193×48
+   c7             casillero farol Movido { linea: 11 }       (18, 308) 193×48

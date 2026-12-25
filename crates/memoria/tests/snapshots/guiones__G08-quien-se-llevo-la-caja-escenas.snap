@@ -1,0 +1,30 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara el formulario `Caja`: botin: u32.
+── Paso 2 · línea 11
+   Línea 11: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b2 de main
+── Paso 3 · línea 12
+   Línea 12: `caja` (Caja) guarda Caja { botin: 100 } en la bandeja.
+   bandeja b2 de main
+     c5 caja: Caja, vivo, Caja { botin: 100 }
+── Paso 4 · línea 13
+   Línea 13: Empieza `vaciar`: su bandeja se pone encima del mostrador. `caja` entrega lo que guarda a `self`. `caja` ya no se puede usar.
+   bandeja b2 de main
+     c5 caja: Caja, movido en la línea 13, gancho vacío
+   bandeja b6 de vaciar
+     c8 self: Caja, vivo, Caja { botin: 100 }
+── Paso 5 · línea 7
+   Línea 7: `llevo` recibe una fotocopia de `self.botin`: las dos valen. Termina `vaciar`: su bandeja se retira del mostrador.
+   bandeja b2 de main
+     c5 caja: Caja, movido en la línea 13, gancho vacío
+     c9 llevo: u32, vivo, valor 100
+── Paso 6 · línea 14
+   Línea 14: Se lee `llevo`: vale 100. `caja.botin` quiere mirar, pero no puede. Artículo E0382: `caja` se usa en la línea 14, pero entregó su llave en la línea 13.
+   bandeja b2 de main
+     c5 caja: Caja, movido en la línea 13, gancho vacío
+     c9 llevo: u32, vivo, valor 100
+   ✕ E0382 en la línea 14, relacionadas [12, 13], culpable Some("c5"), piezas ["c9"]

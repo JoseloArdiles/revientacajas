@@ -1,0 +1,131 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.14. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.14-objetos-perdidos.toml
+---
+{
+  "reto": "R08.14",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0063",
+          "mensaje": "missing field `dias` in initializer of `Objeto`",
+          "linea": 7,
+          "columna": 20,
+          "texto": "error[E0063]: missing field `dias` in initializer of `Objeto`\n --> src/main.rs:7:20\n  |\n7 |     let paraguas = Objeto { estante: 4 };\n  |                    ^^^^^^ missing `dias`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "missing `dias`",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta campos=estante: 4, dias",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `dias` in this scope",
+          "linea": 7,
+          "columna": 41,
+          "texto": "error[E0425]: cannot find value `dias` in this scope\n --> src/main.rs:7:41\n  |\n7 |     let paraguas = Objeto { estante: 4, dias };\n  |                                         ^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta campos=dias: 30, estante: 4",
+      "compila": true,
+      "salida": "Estante 4\nDías: 30\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta campos=4, 30",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected identifier, found `4`",
+          "linea": 7,
+          "columna": 29,
+          "texto": "error: expected identifier, found `4`\n --> src/main.rs:7:29\n  |\n7 |     let paraguas = Objeto { 4, 30 };\n  |                    ------   ^ expected identifier\n  |                    |\n  |                    while parsing this struct",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected identifier",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "while parsing this struct",
+              "linea": 7
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "expected identifier, found `30`",
+          "linea": 7,
+          "columna": 32,
+          "texto": "error: expected identifier, found `30`\n --> src/main.rs:7:32\n  |\n7 |     let paraguas = Objeto { 4, 30 };\n  |                    ------      ^^ expected identifier\n  |                    |\n  |                    while parsing this struct",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected identifier",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "while parsing this struct",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta campos=estante: 4, dias: u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0423",
+          "mensaje": "cannot find value `u32` in this scope",
+          "linea": 7,
+          "columna": 47,
+          "texto": "error[E0423]: cannot find value `u32` in this scope\n --> src/main.rs:7:47\n  |\n7 |     let paraguas = Objeto { estante: 4, dias: u32 };\n  |                                               ^^^ not found in this scope\n  |\n  = note: a builtin type named `u32` exists in another namespace",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "a builtin type named `u32` exists in another namespace"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

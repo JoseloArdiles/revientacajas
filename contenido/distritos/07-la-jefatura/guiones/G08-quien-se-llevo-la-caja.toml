@@ -1,0 +1,68 @@
+# Guion G08-quien-se-llevo-la-caja: la lámina de R08.8, con su mismo código. No compila, E0382: un método con `self` se queda la
+# ficha (C08.6).
+id = "G08-quien-se-llevo-la-caja"
+titulo = "Quién se llevó la caja"
+escena = "memoria"
+codigo = '''
+struct Caja {
+    botin: u32,
+}
+
+impl Caja {
+    fn vaciar(self) -> u32 {
+        self.botin
+    }
+}
+
+fn main() {
+    let caja = Caja { botin: 100 };
+    let llevo = caja.vaciar();
+    println!("{llevo} {}", caja.botin);
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0382", linea = 14 }] }
+lineas_sin_paso = [
+    { linea = 2, motivo = "es un renglón del formulario: sale con la línea 1" },
+    { linea = 5, motivo = "solo abre el bloque de los métodos" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "declarar_formulario", nombre = "Caja", campos = ["botin: u32"] }]
+narracion = "El formulario `Caja`, con un renglón."
+
+[[paso]]
+linea = 11
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 12
+ops = [
+    { op = "declarar", variable = "caja", valor = { formulario = { tipo = "Caja", campos = [
+        ["botin", { entero = 100 }],
+    ] } } },
+]
+narracion = "`caja` tiene su ficha, con un 100."
+
+[[paso]]
+linea = 13
+ops = [
+    { op = "entrar", funcion = "vaciar", firma = 6, argumentos = [
+        { parametro = "self", tipo = "Caja", valor = { mover = "caja" } },
+    ] },
+]
+narracion = "La firma dice `self`, sin `&`: el método no pide un pase, pide la ficha. `caja` la entrega aquí y se queda con el sello Movido."
+
+[[paso]]
+linea = 7
+ops = [{ op = "volver", valor = { copiar = "self.botin" }, a = "llevo" }]
+narracion = "Vuelve el número, y lo recibe `llevo`. La ficha no vuelve: se va con la bandeja del método."
+
+[[paso]]
+linea = 14
+ops = [
+    { op = "usar", variable = "llevo" },
+    { op = "usar", variable = "caja.botin" },
+]
+narracion = "Aquí es donde se nota: `caja` ya no tiene ficha que leer. Artículo E0382. El error sale en esta línea, pero la entrega fue en la 13."

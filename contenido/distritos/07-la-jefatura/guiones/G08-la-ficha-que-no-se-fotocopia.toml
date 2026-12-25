@@ -1,0 +1,60 @@
+# Guion G08-la-ficha-que-no-se-fotocopia: la lámina de R08.7, con su mismo código. No compila, E0382: un `struct` se mueve al
+# asignarlo, aunque solo tenga números (C08.1).
+id = "G08-la-ficha-que-no-se-fotocopia"
+titulo = "La ficha que no se fotocopia"
+escena = "memoria"
+codigo = '''
+struct Caja {
+    botin: u32,
+    intentos: u32,
+}
+
+fn main() {
+    let caja = Caja {
+        botin: 100,
+        intentos: 3,
+    };
+    let otra = caja;
+    println!("{} {}", caja.botin, otra.intentos);
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0382", linea = 12 }] }
+lineas_sin_paso = [
+    { linea = 2, motivo = "es un renglón del formulario: sale con la línea 1" },
+    { linea = 3, motivo = "es un renglón del formulario: sale con la línea 1" },
+]
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "declarar_formulario", nombre = "Caja", campos = ["botin: u32", "intentos: u32"] },
+]
+narracion = "Un formulario con dos números."
+
+[[paso]]
+linea = 6
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 7
+ops = [
+    { op = "declarar", variable = "caja", valor = { formulario = { tipo = "Caja", campos = [
+        ["botin", { entero = 100 }],
+        ["intentos", { entero = 3 }],
+    ] } } },
+]
+narracion = "La ficha está entera en la bandeja: son dos números, y en la consigna no hay nada."
+
+[[paso]]
+linea = 11
+ops = [{ op = "mover", de = "caja", a = "otra" }]
+narracion = "Aun así, `caja` entrega la ficha y se queda con el sello Movido. Rust solo fotocopia los tipos que son `Copy`, y un `struct` tuyo no lo es si no se lo pides."
+
+[[paso]]
+linea = 12
+ops = [
+    { op = "usar", variable = "caja.botin" },
+    { op = "usar", variable = "otra.intentos" },
+]
+narracion = "`caja.botin` es un número, pero para leerlo hace falta la ficha, y la tiene `otra`. Artículo E0382."

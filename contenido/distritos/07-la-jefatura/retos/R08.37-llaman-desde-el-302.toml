@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.37"
+tipo = "compila"
+titulo = "Llaman desde el 302"
+nivel = "N1"
+conceptos = ["C08.3", "C08.1"]
+estado = "borrador"
+enunciado = "La centralita apunta una llamada en su ficha. ¿Compila este programa? Si no compila, ¿por qué?"
+codigo = '''
+struct Llamada {
+    numero: u32,
+    minutos: u32,
+}
+
+fn main() {
+    let numero = 302;
+    let llamada = Llamada { numero, minutos: 5 };
+    println!("Número {}", llamada.numero);
+    println!("Minutos {}", llamada.minutos);
+}
+'''
+libro = "5.1"
+explicacion = """
+Un campo se rellena con su nombre y su valor: `numero: numero`. Si el valor está en una variable que se llama igual que el [[campo]],
+basta con escribirlo una vez: `numero`. Es la misma ficha, con menos letras. Con `minutos` no se puede, porque no hay ninguna
+variable que se llame así: ahí van el campo, los dos puntos y el 5.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Hay en `main` algo que se llame igual que el [[campo]] que parece a medias?" },
+    { herramienta = "rayos_x", texto = "Compara el nombre de la variable con el del campo.", lineas = [2, 7] },
+    { herramienta = "chuleta", texto = "Con `let piso = 3;`, da lo mismo `Despacho { piso: piso }` que `Despacho { piso }`: el piso es el 3." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Número 302
+Minutos 5
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "En la línea 8 falta el valor de `numero`"
+malentendido = "al-campo-le-falta-su-valor"
+feedback = "Lo parece, porque el campo de al lado sí lleva dos puntos. Pero hay una variable que se llama igual, y Rust toma el valor de ahí."
+
+[[compila.motivos]]
+texto = "La variable y el campo no pueden llamarse igual"
+malentendido = "el-campo-pide-otro-nombre"
+feedback = "Pueden, y aquí viene bien. No se confunden: la variable es `numero`, y el campo va siempre detrás de un punto, `llamada.numero`."
+
+[[compila.motivos]]
+texto = "En la línea 8 hay que escribir también el tipo"
+malentendido = "el-tipo-se-escribe-siempre"
+feedback = "El tipo ya está en el formulario, en la línea 2. Al rellenar una ficha solo se ponen los valores."
+
+[[compila.salidas]]
+salida = '''
+Número 0
+Minutos 5
+'''
+malentendido = "un-campo-sin-valor-es-cero"
+feedback = "Es verdad que compila. Pero Rust no pone ceros por su cuenta: toma el valor de la variable `numero`, que es 302."
+
+[[compila.salidas]]
+salida = '''
+Número 302
+Minutos 5
+'''
+correcta = true

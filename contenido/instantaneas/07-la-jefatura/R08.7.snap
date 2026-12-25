@@ -1,0 +1,65 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.7. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.7-la-ficha-que-no-se-fotocopia.toml
+---
+{
+  "reto": "R08.7",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `caja`",
+          "linea": 12,
+          "columna": 23,
+          "texto": "error[E0382]: borrow of moved value: `caja`\n  --> src/main.rs:12:23\n   |\n 7 |     let caja = Caja {\n   |         ---- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n...\n11 |     let otra = caja;\n   |                ---- value moved here\n12 |     println!(\"{} {}\", caja.botin, otra.intentos);\n   |                       ^^^^^^^^^^ value borrowed here after move\n   |\nnote: if `Caja` implemented `Clone`, you could clone the value\n  --> src/main.rs:1:1\n   |\n 1 | struct Caja {\n   | ^^^^^^^^^^^ consider implementing `Clone` for this type\n...\n11 |     let otra = caja;\n   |                ---- you could clone this value",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 11
+            },
+            {
+              "clase": "Nota",
+              "original": "if `Caja` implemented `Clone`, you could clone the value"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "consider implementing `Clone` for this type",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "you could clone this value",
+              "linea": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "chuleta",
+      "compila": true,
+      "salida": "8 8\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

@@ -1693,3 +1693,249 @@ id = "los-bytes-son-el-texto"
 concepto = "C07.4"
 descripcion = "Cree que una fila de bytes, `&[u8]`, vale donde se pide un `&str`."
 cuaderno = "`as_bytes` da números, uno por byte. Para tener texto hay que recortar el texto."
+
+[[malentendido]]
+id = "el-struct-ya-es-una-ficha"
+concepto = "C08.1"
+descripcion = "Cree que escribir un `struct` ya crea un valor, con sus campos por poner."
+cuaderno = "Un `struct` es un formulario en blanco. No hay ninguna ficha hasta que alguien lo rellena."
+
+[[malentendido]]
+id = "las-fichas-se-comparten"
+concepto = "C08.1"
+descripcion = "Cree que todas las variables de un mismo `struct` comparten una sola ficha."
+cuaderno = "Cada `Caja { ... }` rellena una ficha nueva, con sus propios datos."
+
+[[malentendido]]
+id = "una-ficha-de-numeros-se-copia"
+concepto = "C08.1"
+descripcion = "Cree que un `struct` que solo tiene números se copia al asignarlo, como los números."
+cuaderno = "Un `struct` tuyo se mueve al asignarlo, aunque dentro solo haya números."
+
+[[malentendido]]
+id = "mut-en-un-solo-campo"
+concepto = "C08.2"
+descripcion = "Cree que se puede poner `mut` a un solo campo del `struct`."
+cuaderno = "El `mut` va en la variable y abre la ficha entera. No se puede abrir un solo campo."
+
+[[malentendido]]
+id = "cambiar-un-campo-borra-los-demas"
+concepto = "C08.2"
+descripcion = "Cree que al cambiar un campo los demás se quedan a cero."
+cuaderno = "Cambiar un campo solo toca ese renglón. Los demás siguen como estaban."
+
+[[malentendido]]
+id = "la-ficha-se-queda-como-nacio"
+concepto = "C08.2"
+descripcion = "Cree que los campos conservan el valor con el que se rellenó la ficha, aunque lleve `mut`."
+cuaderno = "Con `mut`, un campo se cambia como una variable: `caja.intentos = 2;`."
+
+[[malentendido]]
+id = "lo-demas-se-copia"
+concepto = "C08.3"
+descripcion = "Cree que `..otra` copia los campos que faltan, sean del tipo que sean."
+cuaderno = "`..otra` copia los números, pero mueve los `String`: la otra ficha se queda sin ese campo."
+
+[[malentendido]]
+id = "al-campo-le-falta-su-valor"
+concepto = "C08.3"
+descripcion = "Cree que un campo escrito sin dos puntos está a medias y no compila."
+cuaderno = "Si la variable se llama igual que el campo, basta con escribir el nombre una vez."
+
+[[malentendido]]
+id = "un-campo-sin-valor-es-cero"
+concepto = "C08.3"
+descripcion = "Cree que un campo sin dos puntos se queda a cero."
+cuaderno = "Rust no pone ningún cero por su cuenta: `numero`, a secas, toma el valor de la variable `numero`."
+
+[[malentendido]]
+id = "el-campo-pide-otro-nombre"
+concepto = "C08.3"
+descripcion = "Cree que una variable no puede llamarse igual que un campo."
+cuaderno = "Una variable y un campo pueden llamarse igual: el campo se pide siempre detrás de un punto."
+
+[[malentendido]]
+id = "el-tipo-nombra-el-campo"
+concepto = "C08.4"
+descripcion = "Cree que un campo sin nombre se pide por su tipo."
+cuaderno = "Un campo sin rótulo se pide por su posición, desde el 0: `placa.0`."
+
+[[malentendido]]
+id = "toda-ficha-se-imprime"
+concepto = "C08.5"
+descripcion = "Cree que `{}` imprime cualquier `struct`."
+cuaderno = "Rust no sabe cómo presentar tu ficha. Con `#[derive(Debug)]` y `{:?}` la enseña para el taller."
+
+[[malentendido]]
+id = "todo-metodo-puede-cambiar"
+concepto = "C08.6"
+descripcion = "Cree que un método puede cambiar la ficha aunque reciba `&self`."
+cuaderno = "Con `&self`, un método solo mira. Para cambiar la ficha tiene que pedir `&mut self`."
+
+[[malentendido]]
+id = "calcular-cambia-el-campo"
+concepto = "C08.6"
+descripcion = "Cree que hacer una cuenta con un campo cambia ese campo."
+cuaderno = "`self.monedas / 2` hace la cuenta y entrega el resultado. El campo sigue igual."
+
+[[malentendido]]
+id = "self-se-pasa-a-mano"
+concepto = "C08.6"
+descripcion = "Cree que al llamar a un método hay que escribir `self` entre los paréntesis."
+cuaderno = "Al llamar, `self` es lo que va delante del punto: en `caja.ver()` ya está dicho."
+
+[[malentendido]]
+id = "una-ficha-da-de-alta-otra"
+concepto = "C08.8"
+descripcion = "Cree que `caja.nueva(...)` crea otra caja."
+cuaderno = "Las fichas nuevas salen de la ventanilla del tipo, `Caja::nueva(...)`, y no de otra ficha."
+
+[[malentendido]]
+id = "el-tipo-lleva-punto"
+concepto = "C08.8"
+descripcion = "Cree que detrás del nombre de un tipo va un punto."
+cuaderno = "Detrás del nombre de un tipo va `::`, como en `Foto::nueva()`. El punto es para una ficha."
+
+[[malentendido]]
+id = "la-ficha-lleva-dos-puntos"
+concepto = "C08.8"
+descripcion = "Cree que a una ficha también se le habla con `::`."
+cuaderno = "A una ficha se le habla con un punto, `foto.mirar()`. Los `::` son para el nombre de un tipo."
+
+[[malentendido]]
+id = "el-formulario-lleva-los-valores"
+concepto = "C08.1"
+descripcion = "Cree que en el `struct` van los valores, o que en la ficha rellena van los tipos."
+cuaderno = "En el `struct` va el tipo de cada campo, `roto: bool`. En la ficha, su valor: `roto: true`."
+
+[[malentendido]]
+id = "los-campos-van-por-orden"
+concepto = "C08.1"
+descripcion = "Cree que al rellenar una ficha los valores se reparten por orden, sin nombrar cada campo."
+cuaderno = "En una ficha, cada valor va con el nombre de su campo. El orden da igual, pero no puede faltar ninguno."
+
+[[malentendido]]
+id = "un-campo-va-solo"
+concepto = "C08.2"
+descripcion = "Cree que un campo se cambia escribiendo su nombre a secas, sin decir de qué ficha."
+cuaderno = "Un campo se pide siempre a su ficha, con un punto: `luz.roja`. A secas, `roja` sería otra variable."
+
+[[malentendido]]
+id = "el-metodo-alcanza-a-todas"
+concepto = "C08.8"
+descripcion = "Cree que un método trabaja a la vez con todas las fichas de su tipo."
+cuaderno = "Cada llamada trabaja con una sola ficha: la que va delante del punto."
+
+[[malentendido]]
+id = "el-tipo-busca-su-ficha"
+concepto = "C08.8"
+descripcion = "Cree que un método llamado con `::`, sin darle ninguna ficha, usa la que ya existe."
+cuaderno = "Rust no elige una ficha por su cuenta. Para que un método trabaje, se pone delante: `timbre.sonar()`."
+
+[[malentendido]]
+id = "una-ficha-no-cambia-de-variable"
+concepto = "C08.1"
+descripcion = "Cree que un `struct` no se puede dar a otra variable."
+cuaderno = "Una ficha sí se puede dar a otra variable, con todos sus campos. La de antes se queda sin ella."
+
+[[malentendido]]
+id = "hay-que-escribir-todos-los-campos"
+concepto = "C08.3"
+descripcion = "Cree que una ficha tiene que nombrar todos sus campos, aunque lleve `..otra`."
+cuaderno = "Con `..otra` al final, los campos que no escribes salen de la otra ficha."
+
+[[malentendido]]
+id = "lo-demas-se-lleva-la-ficha-entera"
+concepto = "C08.3"
+descripcion = "Cree que `..otra` mueve la ficha entera, también los campos que se han escrito a mano y los que se copian."
+cuaderno = "`..otra` solo toma los campos que faltan. En la otra ficha, los números siguen ahí."
+
+[[malentendido]]
+id = "la-ficha-entera-nunca-sale"
+concepto = "C08.5"
+descripcion = "Cree que un `struct` solo se puede imprimir campo a campo."
+cuaderno = "Una ficha entera sí se puede imprimir: con `#[derive(Debug)]` encima del `struct` y `{:?}`."
+
+[[malentendido]]
+id = "los-tipos-mezclados-no-se-imprimen"
+concepto = "C08.5"
+descripcion = "Cree que un `struct` no se imprime porque sus campos son de tipos distintos."
+cuaderno = "Da igual de qué tipo sean los campos: `{}` no sirve para un `struct` tuyo hasta que alguien escribe cómo se presenta."
+
+[[malentendido]]
+id = "leer-un-campo-lo-saca"
+concepto = "C08.6"
+descripcion = "Cree que leer un número de una ficha lo saca de ella."
+cuaderno = "Leer un campo que es un número no lo gasta: sale una fotocopia y la ficha se queda igual."
+
+[[malentendido]]
+id = "la-marca-es-la-causa"
+concepto = "C08.6"
+descripcion = "Cree que un valor se entrega en la línea que marca el Escribano, y no antes."
+cuaderno = "El error sale donde se pide la ficha que ya no está. La entrega fue antes: busca quién pedía `self`."
+
+[[malentendido]]
+id = "nueva-cambia-la-ficha"
+concepto = "C08.7"
+descripcion = "Cree que llamar a `nueva` vuelve a rellenar una ficha que ya existe."
+cuaderno = "Cada `Caja::nueva(...)` entrega otra ficha. Las que ya había se quedan como estaban."
+
+[[malentendido]]
+id = "entregar-es-mirar"
+concepto = "C08.6"
+descripcion = "Cree que un método que pide `&self` o `&mut self` tiene la ficha entera, igual que con `self`."
+cuaderno = "`&self` y `&mut self` son pases: la ficha sigue siendo de otro. Solo con `self`, el método se queda con ella."
+
+[[malentendido]]
+id = "lo-demas-pisa-lo-escrito"
+concepto = "C08.3"
+descripcion = "Cree que `..otra` cambia también los campos que se han escrito a mano."
+cuaderno = "`..otra` solo rellena los campos que faltan. Los que están escritos se quedan como se han puesto."
+
+[[malentendido]]
+id = "un-metodo-va-solo"
+concepto = "C08.8"
+descripcion = "Cree que un método llama a otro del mismo `impl` por su nombre a secas."
+cuaderno = "Un método se llama siempre sobre una ficha, también desde otro método: `self.agotada()`."
+
+[[malentendido]]
+id = "todo-campo-lleva-rotulo"
+concepto = "C08.4"
+descripcion = "Cree que un `struct` tiene que poner nombre a todos sus campos."
+cuaderno = "Con paréntesis, `struct Placa(u32);`, los campos van sin nombre y se piden por su posición."
+
+[[malentendido]]
+id = "la-ficha-es-su-numero"
+concepto = "C08.4"
+descripcion = "Cree que `struct Placa(u32);` es otro nombre para `u32`, y que donde se pide una cosa vale la otra."
+cuaderno = "Una `Placa` lleva dentro un número, pero es otro tipo: donde se pide una, no vale un `u32`."
+
+[[malentendido]]
+id = "toda-ficha-se-clona"
+concepto = "C08.1"
+descripcion = "Cree que `.clone()` funciona con cualquier `struct`."
+cuaderno = "Un `struct` tuyo no se clona hasta que lo pides con `#[derive(Clone)]`. Para mirarlo basta con un pase."
+
+[[malentendido]]
+id = "derivar-vale-para-todo"
+concepto = "C08.5"
+descripcion = "Cree que con `#[derive(Debug)]` un `struct` se imprime también con `{}`."
+cuaderno = "`#[derive(Debug)]` sirve para `{:?}` y `{:#?}`, los del taller. Con `{}`, la ficha entera sigue sin salir."
+
+[[malentendido]]
+id = "los-tres-formatos-son-iguales"
+concepto = "C08.5"
+descripcion = "Cree que `{}`, `{:?}` y `{:#?}` escriben lo mismo."
+cuaderno = "`{}` es para el público. `{:?}` y `{:#?}` son para el taller: ponen comillas, y el segundo, un renglón por campo."
+
+[[malentendido]]
+id = "toda-funcion-lleva-self"
+concepto = "C08.7"
+descripcion = "Cree que toda función de un `impl` tiene que recibir una ficha."
+cuaderno = "La ventanilla de altas no lleva `self`: cuando se la llama, todavía no hay ninguna ficha."
+
+[[malentendido]]
+id = "self-es-el-tipo"
+concepto = "C08.7"
+descripcion = "Cree que `Self` y `self` son lo mismo."
+cuaderno = "`Self` es el tipo del `impl`. `self`, con minúscula, es la ficha que va delante del punto."

@@ -1,0 +1,1901 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+assertion_line: 118
+description: "Lo que dijo rustc de R08.4. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.4-lupa-boligrafo-o-me-lo-llevo.toml
+---
+{
+  "reto": "R08.4",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Se ven 500 monedas\nMe llevo 500\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta ver=&mut self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `caja` as mutable, as it is not declared as mutable",
+          "linea": 27,
+          "columna": 35,
+          "texto": "error[E0596]: cannot borrow `caja` as mutable, as it is not declared as mutable\n  --> src/main.rs:27:35\n   |\n27 |     println!(\"Se ven {} monedas\", caja.botin_visible());\n   |                                   ^^^^ cannot borrow as mutable\n   |\nhelp: consider changing this to be mutable\n   |\n26 |     let mut caja = caja; // ya no cambia\n   |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 27
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta ver=self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "use of moved value: `caja`",
+          "linea": 28,
+          "columna": 29,
+          "texto": "error[E0382]: use of moved value: `caja`\n  --> src/main.rs:28:29\n   |\n26 |     let caja = caja; // ya no cambia\n   |         ---- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n27 |     println!(\"Se ven {} monedas\", caja.botin_visible());\n   |                                        --------------- `caja` moved due to this method call\n28 |     println!(\"Me llevo {}\", caja.vaciar());\n   |                             ^^^^ value used here after move\n   |\nnote: `Caja::botin_visible` takes ownership of the receiver `self`, which moves `caja`\n  --> src/main.rs:7:22\n   |\n 7 |     fn botin_visible(self) -> u32 {\n   |                      ^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value used here after move",
+              "linea": 28
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`caja` moved due to this method call",
+              "linea": 27
+            },
+            {
+              "clase": "Nota",
+              "original": "`Caja::botin_visible` takes ownership of the receiver `self`, which moves `caja`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta gastar=&self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, which is behind a `&` reference",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, which is behind a `&` reference\n  --> src/main.rs:12:9\n   |\n12 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be written to\n   |\nhelp: consider changing this to be a mutable reference\n   |\n11 |     fn gastar_intento(&mut self) {\n   |                        +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`self` is a `&` reference, so it cannot be written to",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 21,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:21:9\n   |\n21 |     let mut caja = Caja {\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta gastar=self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, as `self` is not declared as mutable",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, as `self` is not declared as mutable\n  --> src/main.rs:12:9\n   |\n12 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ cannot assign\n   |\nhelp: consider changing this to be mutable\n   |\n11 |     fn gastar_intento(mut self) {\n   |                       +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 21,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:21:9\n   |\n21 |     let mut caja = Caja {\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "use of moved value: `caja`",
+          "linea": 26,
+          "columna": 16,
+          "texto": "error[E0382]: use of moved value: `caja`\n  --> src/main.rs:26:16\n   |\n21 |     let mut caja = Caja {\n   |         -------- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n...\n25 |     caja.gastar_intento();\n   |          ---------------- `caja` moved due to this method call\n26 |     let caja = caja; // ya no cambia\n   |                ^^^^ value used here after move\n   |\nnote: `Caja::gastar_intento` takes ownership of the receiver `self`, which moves `caja`\n  --> src/main.rs:11:23\n   |\n11 |     fn gastar_intento(self) {\n   |                       ^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value used here after move",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 21
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`caja` moved due to this method call",
+              "linea": 25
+            },
+            {
+              "clase": "Nota",
+              "original": "`Caja::gastar_intento` takes ownership of the receiver `self`, which moves `caja`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "aceptada vaciar=&self",
+      "compila": true,
+      "salida": "Se ven 500 monedas\nMe llevo 500\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta vaciar=&mut self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `caja` as mutable, as it is not declared as mutable",
+          "linea": 28,
+          "columna": 29,
+          "texto": "error[E0596]: cannot borrow `caja` as mutable, as it is not declared as mutable\n  --> src/main.rs:28:29\n   |\n28 |     println!(\"Me llevo {}\", caja.vaciar());\n   |                             ^^^^ cannot borrow as mutable\n   |\nhelp: consider changing this to be mutable\n   |\n26 |     let mut caja = caja; // ya no cambia\n   |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 28
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=&mut self, vaciar=&mut self, ver=&mut self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `caja` as mutable, as it is not declared as mutable",
+          "linea": 26,
+          "columna": 9,
+          "texto": "error[E0596]: cannot borrow `caja` as mutable, as it is not declared as mutable\n  --> src/main.rs:26:9\n   |\n26 |     let caja = caja; // ya no cambia\n   |         ^^^^ not mutable\n27 |     println!(\"Se ven {} monedas\", caja.botin_visible());\n   |                                   ---- cannot borrow as mutable\n28 |     println!(\"Me llevo {}\", caja.vaciar());\n   |                             ---- cannot borrow as mutable\n   |\nhelp: consider changing this to be mutable\n   |\n26 |     let mut caja = caja; // ya no cambia\n   |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not mutable",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "cannot borrow as mutable",
+              "linea": 27
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "cannot borrow as mutable",
+              "linea": 28
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=&mut self, vaciar=self, ver=&mut self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `caja` as mutable, as it is not declared as mutable",
+          "linea": 27,
+          "columna": 35,
+          "texto": "error[E0596]: cannot borrow `caja` as mutable, as it is not declared as mutable\n  --> src/main.rs:27:35\n   |\n27 |     println!(\"Se ven {} monedas\", caja.botin_visible());\n   |                                   ^^^^ cannot borrow as mutable\n   |\nhelp: consider changing this to be mutable\n   |\n26 |     let mut caja = caja; // ya no cambia\n   |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 27
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=&mut self, vaciar=&self, ver=&mut self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `caja` as mutable, as it is not declared as mutable",
+          "linea": 27,
+          "columna": 35,
+          "texto": "error[E0596]: cannot borrow `caja` as mutable, as it is not declared as mutable\n  --> src/main.rs:27:35\n   |\n27 |     println!(\"Se ven {} monedas\", caja.botin_visible());\n   |                                   ^^^^ cannot borrow as mutable\n   |\nhelp: consider changing this to be mutable\n   |\n26 |     let mut caja = caja; // ya no cambia\n   |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 27
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=self, vaciar=&mut self, ver=&mut self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, as `self` is not declared as mutable",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, as `self` is not declared as mutable\n  --> src/main.rs:12:9\n   |\n12 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ cannot assign\n   |\nhelp: consider changing this to be mutable\n   |\n11 |     fn gastar_intento(mut self) {\n   |                       +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 21,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:21:9\n   |\n21 |     let mut caja = Caja {\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `caja` as mutable, as it is not declared as mutable",
+          "linea": 26,
+          "columna": 9,
+          "texto": "error[E0596]: cannot borrow `caja` as mutable, as it is not declared as mutable\n  --> src/main.rs:26:9\n   |\n26 |     let caja = caja; // ya no cambia\n   |         ^^^^ not mutable\n27 |     println!(\"Se ven {} monedas\", caja.botin_visible());\n   |                                   ---- cannot borrow as mutable\n28 |     println!(\"Me llevo {}\", caja.vaciar());\n   |                             ---- cannot borrow as mutable\n   |\nhelp: consider changing this to be mutable\n   |\n26 |     let mut caja = caja; // ya no cambia\n   |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not mutable",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "cannot borrow as mutable",
+              "linea": 27
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "cannot borrow as mutable",
+              "linea": 28
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "use of moved value: `caja`",
+          "linea": 26,
+          "columna": 16,
+          "texto": "error[E0382]: use of moved value: `caja`\n  --> src/main.rs:26:16\n   |\n21 |     let mut caja = Caja {\n   |         -------- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n...\n25 |     caja.gastar_intento();\n   |          ---------------- `caja` moved due to this method call\n26 |     let caja = caja; // ya no cambia\n   |                ^^^^ value used here after move\n   |\nnote: `Caja::gastar_intento` takes ownership of the receiver `self`, which moves `caja`\n  --> src/main.rs:11:23\n   |\n11 |     fn gastar_intento(self) {\n   |                       ^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value used here after move",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 21
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`caja` moved due to this method call",
+              "linea": 25
+            },
+            {
+              "clase": "Nota",
+              "original": "`Caja::gastar_intento` takes ownership of the receiver `self`, which moves `caja`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=self, vaciar=self, ver=&mut self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, as `self` is not declared as mutable",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, as `self` is not declared as mutable\n  --> src/main.rs:12:9\n   |\n12 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ cannot assign\n   |\nhelp: consider changing this to be mutable\n   |\n11 |     fn gastar_intento(mut self) {\n   |                       +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 21,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:21:9\n   |\n21 |     let mut caja = Caja {\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "use of moved value: `caja`",
+          "linea": 26,
+          "columna": 16,
+          "texto": "error[E0382]: use of moved value: `caja`\n  --> src/main.rs:26:16\n   |\n21 |     let mut caja = Caja {\n   |         -------- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n...\n25 |     caja.gastar_intento();\n   |          ---------------- `caja` moved due to this method call\n26 |     let caja = caja; // ya no cambia\n   |                ^^^^ value used here after move\n   |\nnote: `Caja::gastar_intento` takes ownership of the receiver `self`, which moves `caja`\n  --> src/main.rs:11:23\n   |\n11 |     fn gastar_intento(self) {\n   |                       ^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value used here after move",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 21
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`caja` moved due to this method call",
+              "linea": 25
+            },
+            {
+              "clase": "Nota",
+              "original": "`Caja::gastar_intento` takes ownership of the receiver `self`, which moves `caja`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `caja` as mutable, as it is not declared as mutable",
+          "linea": 27,
+          "columna": 35,
+          "texto": "error[E0596]: cannot borrow `caja` as mutable, as it is not declared as mutable\n  --> src/main.rs:27:35\n   |\n27 |     println!(\"Se ven {} monedas\", caja.botin_visible());\n   |                                   ^^^^ cannot borrow as mutable\n   |\nhelp: consider changing this to be mutable\n   |\n26 |     let mut caja = caja; // ya no cambia\n   |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 27
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=self, vaciar=&self, ver=&mut self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, as `self` is not declared as mutable",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, as `self` is not declared as mutable\n  --> src/main.rs:12:9\n   |\n12 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ cannot assign\n   |\nhelp: consider changing this to be mutable\n   |\n11 |     fn gastar_intento(mut self) {\n   |                       +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 21,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:21:9\n   |\n21 |     let mut caja = Caja {\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "use of moved value: `caja`",
+          "linea": 26,
+          "columna": 16,
+          "texto": "error[E0382]: use of moved value: `caja`\n  --> src/main.rs:26:16\n   |\n21 |     let mut caja = Caja {\n   |         -------- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n...\n25 |     caja.gastar_intento();\n   |          ---------------- `caja` moved due to this method call\n26 |     let caja = caja; // ya no cambia\n   |                ^^^^ value used here after move\n   |\nnote: `Caja::gastar_intento` takes ownership of the receiver `self`, which moves `caja`\n  --> src/main.rs:11:23\n   |\n11 |     fn gastar_intento(self) {\n   |                       ^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value used here after move",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 21
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`caja` moved due to this method call",
+              "linea": 25
+            },
+            {
+              "clase": "Nota",
+              "original": "`Caja::gastar_intento` takes ownership of the receiver `self`, which moves `caja`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `caja` as mutable, as it is not declared as mutable",
+          "linea": 27,
+          "columna": 35,
+          "texto": "error[E0596]: cannot borrow `caja` as mutable, as it is not declared as mutable\n  --> src/main.rs:27:35\n   |\n27 |     println!(\"Se ven {} monedas\", caja.botin_visible());\n   |                                   ^^^^ cannot borrow as mutable\n   |\nhelp: consider changing this to be mutable\n   |\n26 |     let mut caja = caja; // ya no cambia\n   |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 27
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=&self, vaciar=&mut self, ver=&mut self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, which is behind a `&` reference",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, which is behind a `&` reference\n  --> src/main.rs:12:9\n   |\n12 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be written to\n   |\nhelp: consider changing this to be a mutable reference\n   |\n11 |     fn gastar_intento(&mut self) {\n   |                        +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`self` is a `&` reference, so it cannot be written to",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 21,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:21:9\n   |\n21 |     let mut caja = Caja {\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `caja` as mutable, as it is not declared as mutable",
+          "linea": 26,
+          "columna": 9,
+          "texto": "error[E0596]: cannot borrow `caja` as mutable, as it is not declared as mutable\n  --> src/main.rs:26:9\n   |\n26 |     let caja = caja; // ya no cambia\n   |         ^^^^ not mutable\n27 |     println!(\"Se ven {} monedas\", caja.botin_visible());\n   |                                   ---- cannot borrow as mutable\n28 |     println!(\"Me llevo {}\", caja.vaciar());\n   |                             ---- cannot borrow as mutable\n   |\nhelp: consider changing this to be mutable\n   |\n26 |     let mut caja = caja; // ya no cambia\n   |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not mutable",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "cannot borrow as mutable",
+              "linea": 27
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "cannot borrow as mutable",
+              "linea": 28
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=&self, vaciar=self, ver=&mut self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, which is behind a `&` reference",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, which is behind a `&` reference\n  --> src/main.rs:12:9\n   |\n12 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be written to\n   |\nhelp: consider changing this to be a mutable reference\n   |\n11 |     fn gastar_intento(&mut self) {\n   |                        +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`self` is a `&` reference, so it cannot be written to",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 21,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:21:9\n   |\n21 |     let mut caja = Caja {\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `caja` as mutable, as it is not declared as mutable",
+          "linea": 27,
+          "columna": 35,
+          "texto": "error[E0596]: cannot borrow `caja` as mutable, as it is not declared as mutable\n  --> src/main.rs:27:35\n   |\n27 |     println!(\"Se ven {} monedas\", caja.botin_visible());\n   |                                   ^^^^ cannot borrow as mutable\n   |\nhelp: consider changing this to be mutable\n   |\n26 |     let mut caja = caja; // ya no cambia\n   |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 27
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=&self, vaciar=&self, ver=&mut self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, which is behind a `&` reference",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, which is behind a `&` reference\n  --> src/main.rs:12:9\n   |\n12 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be written to\n   |\nhelp: consider changing this to be a mutable reference\n   |\n11 |     fn gastar_intento(&mut self) {\n   |                        +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`self` is a `&` reference, so it cannot be written to",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 21,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:21:9\n   |\n21 |     let mut caja = Caja {\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `caja` as mutable, as it is not declared as mutable",
+          "linea": 27,
+          "columna": 35,
+          "texto": "error[E0596]: cannot borrow `caja` as mutable, as it is not declared as mutable\n  --> src/main.rs:27:35\n   |\n27 |     println!(\"Se ven {} monedas\", caja.botin_visible());\n   |                                   ^^^^ cannot borrow as mutable\n   |\nhelp: consider changing this to be mutable\n   |\n26 |     let mut caja = caja; // ya no cambia\n   |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 27
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=&mut self, vaciar=&mut self, ver=self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `caja`",
+          "linea": 28,
+          "columna": 29,
+          "texto": "error[E0382]: borrow of moved value: `caja`\n  --> src/main.rs:28:29\n   |\n26 |     let caja = caja; // ya no cambia\n   |         ---- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n27 |     println!(\"Se ven {} monedas\", caja.botin_visible());\n   |                                        --------------- `caja` moved due to this method call\n28 |     println!(\"Me llevo {}\", caja.vaciar());\n   |                             ^^^^ value borrowed here after move\n   |\nnote: `Caja::botin_visible` takes ownership of the receiver `self`, which moves `caja`\n  --> src/main.rs:7:22\n   |\n 7 |     fn botin_visible(self) -> u32 {\n   |                      ^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 28
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`caja` moved due to this method call",
+              "linea": 27
+            },
+            {
+              "clase": "Nota",
+              "original": "`Caja::botin_visible` takes ownership of the receiver `self`, which moves `caja`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `caja` as mutable, as it is not declared as mutable",
+          "linea": 28,
+          "columna": 29,
+          "texto": "error[E0596]: cannot borrow `caja` as mutable, as it is not declared as mutable\n  --> src/main.rs:28:29\n   |\n28 |     println!(\"Me llevo {}\", caja.vaciar());\n   |                             ^^^^ cannot borrow as mutable\n   |\nhelp: consider changing this to be mutable\n   |\n26 |     let mut caja = caja; // ya no cambia\n   |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 28
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=&mut self, vaciar=self, ver=self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "use of moved value: `caja`",
+          "linea": 28,
+          "columna": 29,
+          "texto": "error[E0382]: use of moved value: `caja`\n  --> src/main.rs:28:29\n   |\n26 |     let caja = caja; // ya no cambia\n   |         ---- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n27 |     println!(\"Se ven {} monedas\", caja.botin_visible());\n   |                                        --------------- `caja` moved due to this method call\n28 |     println!(\"Me llevo {}\", caja.vaciar());\n   |                             ^^^^ value used here after move\n   |\nnote: `Caja::botin_visible` takes ownership of the receiver `self`, which moves `caja`\n  --> src/main.rs:7:22\n   |\n 7 |     fn botin_visible(self) -> u32 {\n   |                      ^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value used here after move",
+              "linea": 28
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`caja` moved due to this method call",
+              "linea": 27
+            },
+            {
+              "clase": "Nota",
+              "original": "`Caja::botin_visible` takes ownership of the receiver `self`, which moves `caja`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=&mut self, vaciar=&self, ver=self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `caja`",
+          "linea": 28,
+          "columna": 29,
+          "texto": "error[E0382]: borrow of moved value: `caja`\n  --> src/main.rs:28:29\n   |\n26 |     let caja = caja; // ya no cambia\n   |         ---- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n27 |     println!(\"Se ven {} monedas\", caja.botin_visible());\n   |                                        --------------- `caja` moved due to this method call\n28 |     println!(\"Me llevo {}\", caja.vaciar());\n   |                             ^^^^ value borrowed here after move\n   |\nnote: `Caja::botin_visible` takes ownership of the receiver `self`, which moves `caja`\n  --> src/main.rs:7:22\n   |\n 7 |     fn botin_visible(self) -> u32 {\n   |                      ^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 28
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`caja` moved due to this method call",
+              "linea": 27
+            },
+            {
+              "clase": "Nota",
+              "original": "`Caja::botin_visible` takes ownership of the receiver `self`, which moves `caja`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=self, vaciar=&mut self, ver=self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, as `self` is not declared as mutable",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, as `self` is not declared as mutable\n  --> src/main.rs:12:9\n   |\n12 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ cannot assign\n   |\nhelp: consider changing this to be mutable\n   |\n11 |     fn gastar_intento(mut self) {\n   |                       +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 21,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:21:9\n   |\n21 |     let mut caja = Caja {\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "use of moved value: `caja`",
+          "linea": 26,
+          "columna": 16,
+          "texto": "error[E0382]: use of moved value: `caja`\n  --> src/main.rs:26:16\n   |\n21 |     let mut caja = Caja {\n   |         -------- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n...\n25 |     caja.gastar_intento();\n   |          ---------------- `caja` moved due to this method call\n26 |     let caja = caja; // ya no cambia\n   |                ^^^^ value used here after move\n   |\nnote: `Caja::gastar_intento` takes ownership of the receiver `self`, which moves `caja`\n  --> src/main.rs:11:23\n   |\n11 |     fn gastar_intento(self) {\n   |                       ^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value used here after move",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 21
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`caja` moved due to this method call",
+              "linea": 25
+            },
+            {
+              "clase": "Nota",
+              "original": "`Caja::gastar_intento` takes ownership of the receiver `self`, which moves `caja`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `caja`",
+          "linea": 28,
+          "columna": 29,
+          "texto": "error[E0382]: borrow of moved value: `caja`\n  --> src/main.rs:28:29\n   |\n26 |     let caja = caja; // ya no cambia\n   |         ---- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n27 |     println!(\"Se ven {} monedas\", caja.botin_visible());\n   |                                        --------------- `caja` moved due to this method call\n28 |     println!(\"Me llevo {}\", caja.vaciar());\n   |                             ^^^^ value borrowed here after move\n   |\nnote: `Caja::botin_visible` takes ownership of the receiver `self`, which moves `caja`\n  --> src/main.rs:7:22\n   |\n 7 |     fn botin_visible(self) -> u32 {\n   |                      ^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 28
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`caja` moved due to this method call",
+              "linea": 27
+            },
+            {
+              "clase": "Nota",
+              "original": "`Caja::botin_visible` takes ownership of the receiver `self`, which moves `caja`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `caja` as mutable, as it is not declared as mutable",
+          "linea": 28,
+          "columna": 29,
+          "texto": "error[E0596]: cannot borrow `caja` as mutable, as it is not declared as mutable\n  --> src/main.rs:28:29\n   |\n28 |     println!(\"Me llevo {}\", caja.vaciar());\n   |                             ^^^^ cannot borrow as mutable\n   |\nhelp: consider changing this to be mutable\n   |\n26 |     let mut caja = caja; // ya no cambia\n   |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 28
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=self, vaciar=self, ver=self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, as `self` is not declared as mutable",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, as `self` is not declared as mutable\n  --> src/main.rs:12:9\n   |\n12 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ cannot assign\n   |\nhelp: consider changing this to be mutable\n   |\n11 |     fn gastar_intento(mut self) {\n   |                       +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 21,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:21:9\n   |\n21 |     let mut caja = Caja {\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "use of moved value: `caja`",
+          "linea": 26,
+          "columna": 16,
+          "texto": "error[E0382]: use of moved value: `caja`\n  --> src/main.rs:26:16\n   |\n21 |     let mut caja = Caja {\n   |         -------- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n...\n25 |     caja.gastar_intento();\n   |          ---------------- `caja` moved due to this method call\n26 |     let caja = caja; // ya no cambia\n   |                ^^^^ value used here after move\n   |\nnote: `Caja::gastar_intento` takes ownership of the receiver `self`, which moves `caja`\n  --> src/main.rs:11:23\n   |\n11 |     fn gastar_intento(self) {\n   |                       ^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value used here after move",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 21
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`caja` moved due to this method call",
+              "linea": 25
+            },
+            {
+              "clase": "Nota",
+              "original": "`Caja::gastar_intento` takes ownership of the receiver `self`, which moves `caja`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "use of moved value: `caja`",
+          "linea": 28,
+          "columna": 29,
+          "texto": "error[E0382]: use of moved value: `caja`\n  --> src/main.rs:28:29\n   |\n26 |     let caja = caja; // ya no cambia\n   |         ---- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n27 |     println!(\"Se ven {} monedas\", caja.botin_visible());\n   |                                        --------------- `caja` moved due to this method call\n28 |     println!(\"Me llevo {}\", caja.vaciar());\n   |                             ^^^^ value used here after move\n   |\nnote: `Caja::botin_visible` takes ownership of the receiver `self`, which moves `caja`\n  --> src/main.rs:7:22\n   |\n 7 |     fn botin_visible(self) -> u32 {\n   |                      ^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value used here after move",
+              "linea": 28
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`caja` moved due to this method call",
+              "linea": 27
+            },
+            {
+              "clase": "Nota",
+              "original": "`Caja::botin_visible` takes ownership of the receiver `self`, which moves `caja`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=self, vaciar=&self, ver=self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, as `self` is not declared as mutable",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, as `self` is not declared as mutable\n  --> src/main.rs:12:9\n   |\n12 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ cannot assign\n   |\nhelp: consider changing this to be mutable\n   |\n11 |     fn gastar_intento(mut self) {\n   |                       +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 21,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:21:9\n   |\n21 |     let mut caja = Caja {\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "use of moved value: `caja`",
+          "linea": 26,
+          "columna": 16,
+          "texto": "error[E0382]: use of moved value: `caja`\n  --> src/main.rs:26:16\n   |\n21 |     let mut caja = Caja {\n   |         -------- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n...\n25 |     caja.gastar_intento();\n   |          ---------------- `caja` moved due to this method call\n26 |     let caja = caja; // ya no cambia\n   |                ^^^^ value used here after move\n   |\nnote: `Caja::gastar_intento` takes ownership of the receiver `self`, which moves `caja`\n  --> src/main.rs:11:23\n   |\n11 |     fn gastar_intento(self) {\n   |                       ^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value used here after move",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 21
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`caja` moved due to this method call",
+              "linea": 25
+            },
+            {
+              "clase": "Nota",
+              "original": "`Caja::gastar_intento` takes ownership of the receiver `self`, which moves `caja`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `caja`",
+          "linea": 28,
+          "columna": 29,
+          "texto": "error[E0382]: borrow of moved value: `caja`\n  --> src/main.rs:28:29\n   |\n26 |     let caja = caja; // ya no cambia\n   |         ---- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n27 |     println!(\"Se ven {} monedas\", caja.botin_visible());\n   |                                        --------------- `caja` moved due to this method call\n28 |     println!(\"Me llevo {}\", caja.vaciar());\n   |                             ^^^^ value borrowed here after move\n   |\nnote: `Caja::botin_visible` takes ownership of the receiver `self`, which moves `caja`\n  --> src/main.rs:7:22\n   |\n 7 |     fn botin_visible(self) -> u32 {\n   |                      ^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 28
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`caja` moved due to this method call",
+              "linea": 27
+            },
+            {
+              "clase": "Nota",
+              "original": "`Caja::botin_visible` takes ownership of the receiver `self`, which moves `caja`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=&self, vaciar=&mut self, ver=self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, which is behind a `&` reference",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, which is behind a `&` reference\n  --> src/main.rs:12:9\n   |\n12 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be written to\n   |\nhelp: consider changing this to be a mutable reference\n   |\n11 |     fn gastar_intento(&mut self) {\n   |                        +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`self` is a `&` reference, so it cannot be written to",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 21,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:21:9\n   |\n21 |     let mut caja = Caja {\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `caja`",
+          "linea": 28,
+          "columna": 29,
+          "texto": "error[E0382]: borrow of moved value: `caja`\n  --> src/main.rs:28:29\n   |\n26 |     let caja = caja; // ya no cambia\n   |         ---- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n27 |     println!(\"Se ven {} monedas\", caja.botin_visible());\n   |                                        --------------- `caja` moved due to this method call\n28 |     println!(\"Me llevo {}\", caja.vaciar());\n   |                             ^^^^ value borrowed here after move\n   |\nnote: `Caja::botin_visible` takes ownership of the receiver `self`, which moves `caja`\n  --> src/main.rs:7:22\n   |\n 7 |     fn botin_visible(self) -> u32 {\n   |                      ^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 28
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`caja` moved due to this method call",
+              "linea": 27
+            },
+            {
+              "clase": "Nota",
+              "original": "`Caja::botin_visible` takes ownership of the receiver `self`, which moves `caja`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `caja` as mutable, as it is not declared as mutable",
+          "linea": 28,
+          "columna": 29,
+          "texto": "error[E0596]: cannot borrow `caja` as mutable, as it is not declared as mutable\n  --> src/main.rs:28:29\n   |\n28 |     println!(\"Me llevo {}\", caja.vaciar());\n   |                             ^^^^ cannot borrow as mutable\n   |\nhelp: consider changing this to be mutable\n   |\n26 |     let mut caja = caja; // ya no cambia\n   |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 28
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=&self, vaciar=self, ver=self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, which is behind a `&` reference",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, which is behind a `&` reference\n  --> src/main.rs:12:9\n   |\n12 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be written to\n   |\nhelp: consider changing this to be a mutable reference\n   |\n11 |     fn gastar_intento(&mut self) {\n   |                        +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`self` is a `&` reference, so it cannot be written to",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 21,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:21:9\n   |\n21 |     let mut caja = Caja {\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "use of moved value: `caja`",
+          "linea": 28,
+          "columna": 29,
+          "texto": "error[E0382]: use of moved value: `caja`\n  --> src/main.rs:28:29\n   |\n26 |     let caja = caja; // ya no cambia\n   |         ---- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n27 |     println!(\"Se ven {} monedas\", caja.botin_visible());\n   |                                        --------------- `caja` moved due to this method call\n28 |     println!(\"Me llevo {}\", caja.vaciar());\n   |                             ^^^^ value used here after move\n   |\nnote: `Caja::botin_visible` takes ownership of the receiver `self`, which moves `caja`\n  --> src/main.rs:7:22\n   |\n 7 |     fn botin_visible(self) -> u32 {\n   |                      ^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value used here after move",
+              "linea": 28
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`caja` moved due to this method call",
+              "linea": 27
+            },
+            {
+              "clase": "Nota",
+              "original": "`Caja::botin_visible` takes ownership of the receiver `self`, which moves `caja`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=&self, vaciar=&self, ver=self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, which is behind a `&` reference",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, which is behind a `&` reference\n  --> src/main.rs:12:9\n   |\n12 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be written to\n   |\nhelp: consider changing this to be a mutable reference\n   |\n11 |     fn gastar_intento(&mut self) {\n   |                        +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`self` is a `&` reference, so it cannot be written to",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 21,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:21:9\n   |\n21 |     let mut caja = Caja {\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `caja`",
+          "linea": 28,
+          "columna": 29,
+          "texto": "error[E0382]: borrow of moved value: `caja`\n  --> src/main.rs:28:29\n   |\n26 |     let caja = caja; // ya no cambia\n   |         ---- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n27 |     println!(\"Se ven {} monedas\", caja.botin_visible());\n   |                                        --------------- `caja` moved due to this method call\n28 |     println!(\"Me llevo {}\", caja.vaciar());\n   |                             ^^^^ value borrowed here after move\n   |\nnote: `Caja::botin_visible` takes ownership of the receiver `self`, which moves `caja`\n  --> src/main.rs:7:22\n   |\n 7 |     fn botin_visible(self) -> u32 {\n   |                      ^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 28
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`caja` moved due to this method call",
+              "linea": 27
+            },
+            {
+              "clase": "Nota",
+              "original": "`Caja::botin_visible` takes ownership of the receiver `self`, which moves `caja`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=&mut self, vaciar=&mut self, ver=&self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `caja` as mutable, as it is not declared as mutable",
+          "linea": 28,
+          "columna": 29,
+          "texto": "error[E0596]: cannot borrow `caja` as mutable, as it is not declared as mutable\n  --> src/main.rs:28:29\n   |\n28 |     println!(\"Me llevo {}\", caja.vaciar());\n   |                             ^^^^ cannot borrow as mutable\n   |\nhelp: consider changing this to be mutable\n   |\n26 |     let mut caja = caja; // ya no cambia\n   |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 28
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=&mut self, vaciar=self, ver=&self",
+      "compila": true,
+      "salida": "Se ven 500 monedas\nMe llevo 500\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas gastar=&mut self, vaciar=&self, ver=&self",
+      "compila": true,
+      "salida": "Se ven 500 monedas\nMe llevo 500\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas gastar=self, vaciar=&mut self, ver=&self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, as `self` is not declared as mutable",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, as `self` is not declared as mutable\n  --> src/main.rs:12:9\n   |\n12 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ cannot assign\n   |\nhelp: consider changing this to be mutable\n   |\n11 |     fn gastar_intento(mut self) {\n   |                       +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 21,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:21:9\n   |\n21 |     let mut caja = Caja {\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "use of moved value: `caja`",
+          "linea": 26,
+          "columna": 16,
+          "texto": "error[E0382]: use of moved value: `caja`\n  --> src/main.rs:26:16\n   |\n21 |     let mut caja = Caja {\n   |         -------- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n...\n25 |     caja.gastar_intento();\n   |          ---------------- `caja` moved due to this method call\n26 |     let caja = caja; // ya no cambia\n   |                ^^^^ value used here after move\n   |\nnote: `Caja::gastar_intento` takes ownership of the receiver `self`, which moves `caja`\n  --> src/main.rs:11:23\n   |\n11 |     fn gastar_intento(self) {\n   |                       ^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value used here after move",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 21
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`caja` moved due to this method call",
+              "linea": 25
+            },
+            {
+              "clase": "Nota",
+              "original": "`Caja::gastar_intento` takes ownership of the receiver `self`, which moves `caja`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `caja` as mutable, as it is not declared as mutable",
+          "linea": 28,
+          "columna": 29,
+          "texto": "error[E0596]: cannot borrow `caja` as mutable, as it is not declared as mutable\n  --> src/main.rs:28:29\n   |\n28 |     println!(\"Me llevo {}\", caja.vaciar());\n   |                             ^^^^ cannot borrow as mutable\n   |\nhelp: consider changing this to be mutable\n   |\n26 |     let mut caja = caja; // ya no cambia\n   |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 28
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=self, vaciar=self, ver=&self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, as `self` is not declared as mutable",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, as `self` is not declared as mutable\n  --> src/main.rs:12:9\n   |\n12 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ cannot assign\n   |\nhelp: consider changing this to be mutable\n   |\n11 |     fn gastar_intento(mut self) {\n   |                       +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 21,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:21:9\n   |\n21 |     let mut caja = Caja {\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "use of moved value: `caja`",
+          "linea": 26,
+          "columna": 16,
+          "texto": "error[E0382]: use of moved value: `caja`\n  --> src/main.rs:26:16\n   |\n21 |     let mut caja = Caja {\n   |         -------- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n...\n25 |     caja.gastar_intento();\n   |          ---------------- `caja` moved due to this method call\n26 |     let caja = caja; // ya no cambia\n   |                ^^^^ value used here after move\n   |\nnote: `Caja::gastar_intento` takes ownership of the receiver `self`, which moves `caja`\n  --> src/main.rs:11:23\n   |\n11 |     fn gastar_intento(self) {\n   |                       ^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value used here after move",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 21
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`caja` moved due to this method call",
+              "linea": 25
+            },
+            {
+              "clase": "Nota",
+              "original": "`Caja::gastar_intento` takes ownership of the receiver `self`, which moves `caja`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=self, vaciar=&self, ver=&self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, as `self` is not declared as mutable",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, as `self` is not declared as mutable\n  --> src/main.rs:12:9\n   |\n12 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ cannot assign\n   |\nhelp: consider changing this to be mutable\n   |\n11 |     fn gastar_intento(mut self) {\n   |                       +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot assign",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 21,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:21:9\n   |\n21 |     let mut caja = Caja {\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "use of moved value: `caja`",
+          "linea": 26,
+          "columna": 16,
+          "texto": "error[E0382]: use of moved value: `caja`\n  --> src/main.rs:26:16\n   |\n21 |     let mut caja = Caja {\n   |         -------- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n...\n25 |     caja.gastar_intento();\n   |          ---------------- `caja` moved due to this method call\n26 |     let caja = caja; // ya no cambia\n   |                ^^^^ value used here after move\n   |\nnote: `Caja::gastar_intento` takes ownership of the receiver `self`, which moves `caja`\n  --> src/main.rs:11:23\n   |\n11 |     fn gastar_intento(self) {\n   |                       ^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value used here after move",
+              "linea": 26
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 21
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`caja` moved due to this method call",
+              "linea": 25
+            },
+            {
+              "clase": "Nota",
+              "original": "`Caja::gastar_intento` takes ownership of the receiver `self`, which moves `caja`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=&self, vaciar=&mut self, ver=&self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, which is behind a `&` reference",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, which is behind a `&` reference\n  --> src/main.rs:12:9\n   |\n12 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be written to\n   |\nhelp: consider changing this to be a mutable reference\n   |\n11 |     fn gastar_intento(&mut self) {\n   |                        +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`self` is a `&` reference, so it cannot be written to",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 21,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:21:9\n   |\n21 |     let mut caja = Caja {\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0596",
+          "mensaje": "cannot borrow `caja` as mutable, as it is not declared as mutable",
+          "linea": 28,
+          "columna": 29,
+          "texto": "error[E0596]: cannot borrow `caja` as mutable, as it is not declared as mutable\n  --> src/main.rs:28:29\n   |\n28 |     println!(\"Me llevo {}\", caja.vaciar());\n   |                             ^^^^ cannot borrow as mutable\n   |\nhelp: consider changing this to be mutable\n   |\n26 |     let mut caja = caja; // ya no cambia\n   |         +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "cannot borrow as mutable",
+              "linea": 28
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be mutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=&self, vaciar=self, ver=&self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, which is behind a `&` reference",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, which is behind a `&` reference\n  --> src/main.rs:12:9\n   |\n12 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be written to\n   |\nhelp: consider changing this to be a mutable reference\n   |\n11 |     fn gastar_intento(&mut self) {\n   |                        +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`self` is a `&` reference, so it cannot be written to",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 21,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:21:9\n   |\n21 |     let mut caja = Caja {\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas gastar=&self, vaciar=&self, ver=&self",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0594",
+          "mensaje": "cannot assign to `self.intentos`, which is behind a `&` reference",
+          "linea": 12,
+          "columna": 9,
+          "texto": "error[E0594]: cannot assign to `self.intentos`, which is behind a `&` reference\n  --> src/main.rs:12:9\n   |\n12 |         self.intentos -= 1;\n   |         ^^^^^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be written to\n   |\nhelp: consider changing this to be a mutable reference\n   |\n11 |     fn gastar_intento(&mut self) {\n   |                        +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`self` is a `&` reference, so it cannot be written to",
+              "linea": 12
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider changing this to be a mutable reference"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 21,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n  --> src/main.rs:21:9\n   |\n21 |     let mut caja = Caja {\n   |         ----^^^^\n   |         |\n   |         help: remove this `mut`\n   |\n   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

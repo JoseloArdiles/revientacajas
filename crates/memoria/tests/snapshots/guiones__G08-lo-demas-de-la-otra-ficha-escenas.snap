@@ -1,0 +1,35 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara el formulario `Ladron`: apodo: String, botin: u32.
+── Paso 2 · línea 6
+   Línea 6: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b2 de main
+── Paso 3 · línea 7
+   Línea 7: `gato` (Ladron) guarda Ladron { apodo: "El Gato", botin: 300 } en la bandeja. Dentro va la llave de la taquilla 08.
+   bandeja b2 de main
+     c8 gato: Ladron, vivo, Ladron { apodo: "El Gato", botin: 300 }
+   taquilla t5 n.º 08: «El Gato», 7 de Some(7), ocupada
+── Paso 4 · línea 11
+   Línea 11: La llave de la taquilla 08 pasa de `gato.apodo` a `clon.apodo`. `gato.apodo` ya no se puede usar. `clon` (Ladron) guarda Ladron { apodo: "El Gato", botin: 0 } en la bandeja. Dentro va la llave de la taquilla 08.
+   bandeja b2 de main
+     c8 gato: Ladron, vivo, Ladron { apodo: —, botin: 300 }
+     c11 clon: Ladron, vivo, Ladron { apodo: "El Gato", botin: 0 }
+   taquilla t5 n.º 08: «El Gato», 7 de Some(7), ocupada
+── Paso 5 · línea 12
+   Línea 12: `clon.apodo` mira su taquilla, la 08: tiene la llave. Se lee `clon.botin`: vale 0.
+   bandeja b2 de main
+     c8 gato: Ladron, vivo, Ladron { apodo: —, botin: 300 }
+     c11 clon: Ladron, vivo, Ladron { apodo: "El Gato", botin: 0 }
+   taquilla t5 n.º 08: «El Gato», 7 de Some(7), ocupada
+── Paso 6 · línea 13
+   Línea 13: Se lee `gato.botin`: vale 300.
+   bandeja b2 de main
+     c8 gato: Ladron, vivo, Ladron { apodo: —, botin: 300 }
+     c11 clon: Ladron, vivo, Ladron { apodo: "El Gato", botin: 0 }
+   taquilla t5 n.º 08: «El Gato», 7 de Some(7), ocupada
+── Paso 7 · línea 14
+   Línea 14: La taquilla 08 se vacía. Termina `main`: su bandeja se retira del mostrador.
+   taquilla t5 n.º 08: «El Gato», 7 de Some(7), vaciada en la línea 14

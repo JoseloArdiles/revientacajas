@@ -1,12 +1,22 @@
 #:schema ../../esquema/distrito.schema.json
-# Parada 7 de la Línea 1 (canon c.1).
+# Parada 7 de la Línea 1 (canon c.1): las fichas (`struct`) y sus métodos.
 #
-# Solo está apuntada: en el plano sale «Sin servicio todavía», y así las insignias que piden todas las
-# llaves o todos los distritos saben que aún falta.
+# Una hucha y dos cajas fuertes, con cuatro ruedas propias cada una y las mezcladas de paradas anteriores: una en la hucha y dos
+# en cada caja fuerte. La hucha va de leer y corregir una ficha; el armario, de lo que se mueve al pasarla de mano y de cómo
+# enseñarla; el depósito, de quién la consulta, quién la corrige y quién se la lleva.
+#
+# `publicado = false` hasta que se juegue.
 id = "07-la-jefatura"
 parada = 7
 nombre = "La Jefatura"
 publicado = false
+capitulos_libro = ["5.1", "5.2", "5.3"]
 capitulos_temario = [8]
+conceptos = [
+    "C08.1", "C08.2", "C08.3", "C08.4", "C08.5", "C08.6", "C08.7", "C08.8",
+]
+plan = "plan.md"
+etapa_relacionada = "etapa07_struct_caja"
 desbloqueo = { tras = ["06-archivo-municipal"] }
+pestillo = "Un formulario, muchas fichas"
 insignia = "ficha_bien_rellena"

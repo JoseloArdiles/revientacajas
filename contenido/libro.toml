@@ -72,6 +72,18 @@ es = "https://book.rustlang-es.org/ch04-03-slices.html"
 en = "https://doc.rust-lang.org/book/ch04-03-slices.html"
 
 [[seccion]]
+id = "5.1"
+titulo = "Definir e instanciar structs"
+es = "https://book.rustlang-es.org/ch05-01-defining-structs.html"
+en = "https://doc.rust-lang.org/book/ch05-01-defining-structs.html"
+
+[[seccion]]
+id = "5.2"
+titulo = "Un ejemplo de programa que usa structs"
+es = "https://book.rustlang-es.org/ch05-02-example-structs.html"
+en = "https://doc.rust-lang.org/book/ch05-02-example-structs.html"
+
+[[seccion]]
 id = "5.3"
 titulo = "Sintaxis de métodos"
 es = "https://book.rustlang-es.org/ch05-03-method-syntax.html"

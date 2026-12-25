@@ -1,0 +1,56 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.12"
+tipo = "arreglar"
+titulo = "La placa 714"
+nivel = "N1"
+conceptos = ["C08.4"]
+estado = "borrador"
+enunciado = "Esta ficha no tiene rótulos, y la línea 5 pide uno que no existe. Corrígela para que imprima `Placa 714`:"
+codigo = '''
+struct Placa(u32);
+
+fn main() {
+    let placa = Placa(714);
+    println!("Placa {}", placa.@@campo:numero@@);
+}
+'''
+libro = "5.1"
+explicacion = """
+`struct Placa(u32);` dice qué lleva dentro una placa, pero no le pone nombre. Un campo sin rótulo se pide por su posición, desde el 0,
+como en una [[tupla]]: `placa.0`. ¿Y para qué sirve una ficha con un solo número? Para no confundirlo con otro: donde se pide una
+`Placa` no se puede entregar un `u32` cualquiera.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cómo se pedían las piezas de una [[tupla]], que tampoco tienen nombre?" },
+    { herramienta = "rayos_x", texto = "La línea 1 dice qué guarda una `Placa`. ¿Hay algún nombre entre los paréntesis?", lineas = [1] },
+    { herramienta = "chuleta", texto = "Con `struct Sala(char);` y `let sala = Sala('B');`, `sala.0` es la `B`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0609", linea = 5 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+Placa 714
+'''
+
+[[arreglar.arreglos]]
+zonas = { campo = "0" }
+recomendado = true
+nota = "El primer campo está en la posición 0, y aquí no hay más."
+
+[[arreglar.incorrectos]]
+zonas = { campo = "1" }
+malentendido = "la-tupla-empieza-en-uno"
+feedback = "Se pide por su posición, sí. Pero la primera es la 0, y aquí no hay ninguna más."
+resultado = "no_compila"
+errores = [{ codigo = "E0609", linea = 5 }]
+
+[[arreglar.incorrectos]]
+zonas = { campo = "u32" }
+malentendido = "el-tipo-nombra-el-campo"
+feedback = "Es lo que pone entre los paréntesis de la línea 1, pero ahí dice de qué tipo es el campo, no cómo se llama. Se pide por su posición."
+resultado = "no_compila"
+errores = [{ codigo = "E0609", linea = 5 }]

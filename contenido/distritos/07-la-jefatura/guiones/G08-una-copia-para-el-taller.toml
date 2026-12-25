@@ -1,0 +1,83 @@
+# Guion G08-una-copia-para-el-taller: `#[derive(Debug)]`, `{:?}` y `{:#?}` (C08.5). Compila.
+# Los campos son cortos a propósito: a 390 px, una salida de más de 31 letras ensancha la lámina.
+id = "G08-una-copia-para-el-taller"
+titulo = "Una ficha para el taller"
+escena = "memoria"
+codigo = '''
+#[derive(Debug)]
+struct Caja {
+    sala: u32,
+    botin: u32,
+}
+
+fn main() {
+    let caja = Caja {
+        sala: 7,
+        botin: 300,
+    };
+    println!("Hay {}", caja.botin);
+    println!("{caja:?}");
+    println!("{caja:#?}");
+}
+'''
+resultado = { tipo = "compila", salida = """
+Hay 300
+Caja { sala: 7, botin: 300 }
+Caja {
+    sala: 7,
+    botin: 300,
+}
+""" }
+lineas_sin_paso = [
+    { linea = 3, motivo = "es un renglón del formulario: sale con la línea 2" },
+    { linea = 4, motivo = "es un renglón del formulario: sale con la línea 2" },
+]
+
+[[paso]]
+linea = 2
+ops = [
+    { op = "declarar_formulario", nombre = "Caja", campos = ["sala: u32", "botin: u32"] },
+]
+narracion = "Encima del formulario va `#[derive(Debug)]`. Con esa línea, Rust escribe por ti la manera de enseñar la ficha entera."
+
+[[paso]]
+linea = 7
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "declarar", variable = "caja", valor = { formulario = { tipo = "Caja", campos = [
+        ["sala", { entero = 7 }],
+        ["botin", { entero = 300 }],
+    ] } } },
+]
+narracion = "Una ficha con dos campos."
+
+[[paso]]
+linea = 12
+ops = [
+    { op = "usar", variable = "caja.botin" },
+    { op = "imprimir", texto = "Hay 300" },
+]
+narracion = "Con `{}` se imprime un campo, y la frase la pones tú. Un número sabe presentarse solo. La ficha entera, no."
+
+[[paso]]
+linea = 13
+ops = [
+    { op = "usar", variable = "caja" },
+    { op = "imprimir", texto = 'Caja { sala: 7, botin: 300 }' },
+]
+narracion = "Con `{:?}` sale la ficha entera, en una línea: el tipo, los campos y sus valores. Es para quien programa, no para el público."
+
+[[paso]]
+linea = 14
+ops = [
+    { op = "usar", variable = "caja" },
+    { op = "imprimir", texto = 'Caja {' },
+    { op = "imprimir", texto = '    sala: 7,' },
+    { op = "imprimir", texto = '    botin: 300,' },
+    { op = "imprimir", texto = '}' },
+]
+narracion = "Con `{:#?}` dice lo mismo, con un campo por línea. Se agradece cuando hay muchos. Y `caja` sigue en su sitio: enseñarla no gasta nada."

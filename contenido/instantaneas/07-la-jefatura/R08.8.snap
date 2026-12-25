@@ -1,0 +1,46 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R08.8. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/07-la-jefatura/retos/R08.8-quien-se-llevo-la-caja.toml
+---
+{
+  "reto": "R08.8",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `caja`",
+          "linea": 14,
+          "columna": 28,
+          "texto": "error[E0382]: borrow of moved value: `caja`\n  --> src/main.rs:14:28\n   |\n12 |     let caja = Caja { botin: 100 };\n   |         ---- move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait\n13 |     let llevo = caja.vaciar();\n   |                      -------- `caja` moved due to this method call\n14 |     println!(\"{llevo} {}\", caja.botin);\n   |                            ^^^^^^^^^^ value borrowed here after move\n   |\nnote: `Caja::vaciar` takes ownership of the receiver `self`, which moves `caja`\n  --> src/main.rs:6:15\n   |\n 6 |     fn vaciar(self) -> u32 {\n   |               ^^^^",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 14
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `caja` has type `Caja`, which does not implement the `Copy` trait",
+              "linea": 12
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`caja` moved due to this method call",
+              "linea": 13
+            },
+            {
+              "clase": "Nota",
+              "original": "`Caja::vaciar` takes ownership of the receiver `self`, which moves `caja`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

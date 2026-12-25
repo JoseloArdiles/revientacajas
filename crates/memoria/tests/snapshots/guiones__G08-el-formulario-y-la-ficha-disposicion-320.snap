@@ -1,0 +1,75 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G08-el-formulario-y-la-ficha a 320 de ancho, 420 de alto
+── Paso 1 · línea 1
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×296
+   zona-consigna  zona «Consigna (montículo)»                (8, 320) 304×76
+── Paso 2 · línea 6
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×296
+   zona-consigna  zona «Consigna (montículo)»                (8, 320) 304×76
+   b2             bandeja de main                            (8, 36) 304×56 halo
+── Paso 3 · línea 7
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×296
+   zona-consigna  zona «Consigna (montículo)»                (8, 320) 304×92
+   b2             bandeja de main                            (8, 36) 304×146
+   c8             casillero gato Vivo                        (18, 62) 284×106 halo
+   f4             campo apodo None                           (26, 110) 268×26
+   f7             campo botin Some("300")                    (26, 136) 268×26
+   t5             taquilla 08 «El Gato» (7 casillas)         (8, 348) 124×64 halo
+   l6             llave de la 08                             (270, 113) 20×20 halo
+   k-l6           Llave: (280, 133) → (32, 348)
+── Paso 4 · línea 11
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×296
+   zona-consigna  zona «Consigna (montículo)»                (8, 320) 304×92
+   b2             bandeja de main                            (8, 36) 304×260
+   c8             casillero gato Vivo                        (18, 62) 284×106
+   f4             campo apodo None                           (26, 110) 268×26
+   f7             campo botin Some("300")                    (26, 136) 268×26
+   c13            casillero topo Vivo                        (18, 176) 284×106 halo
+   f9             campo apodo None                           (26, 224) 268×26
+   f12            campo botin Some("120")                    (26, 250) 268×26
+   t5             taquilla 08 «El Gato» (7 casillas)         (8, 348) 124×64
+   t10            taquilla 09 «El Topo» (7 casillas)         (140, 348) 124×64 halo
+   l6             llave de la 08                             (270, 113) 20×20
+   l11            llave de la 09                             (270, 227) 20×20 halo
+   k-l6           Llave: (280, 133) → (32, 348)
+   k-l11          Llave: (280, 247) → (164, 348)
+── Paso 5 · línea 15
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×296
+   zona-consigna  zona «Consigna (montículo)»                (8, 320) 304×92
+   b2             bandeja de main                            (8, 36) 304×260
+   c8             casillero gato Vivo                        (18, 62) 284×106 halo
+   f4             campo apodo None                           (26, 110) 268×26
+   f7             campo botin Some("300")                    (26, 136) 268×26
+   c13            casillero topo Vivo                        (18, 176) 284×106
+   f9             campo apodo None                           (26, 224) 268×26
+   f12            campo botin Some("120")                    (26, 250) 268×26
+   t5             taquilla 08 «El Gato» (7 casillas)         (8, 348) 124×64
+   t10            taquilla 09 «El Topo» (7 casillas)         (140, 348) 124×64
+   l6             llave de la 08                             (270, 113) 20×20
+   l11            llave de la 09                             (270, 227) 20×20
+   k-l6           Llave: (280, 133) → (32, 348)
+   k-l11          Llave: (280, 247) → (164, 348)
+── Paso 6 · línea 16
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×296
+   zona-consigna  zona «Consigna (montículo)»                (8, 320) 304×92
+   b2             bandeja de main                            (8, 36) 304×260
+   c8             casillero gato Vivo                        (18, 62) 284×106
+   f4             campo apodo None                           (26, 110) 268×26
+   f7             campo botin Some("300")                    (26, 136) 268×26
+   c13            casillero topo Vivo                        (18, 176) 284×106 halo
+   f9             campo apodo None                           (26, 224) 268×26
+   f12            campo botin Some("120")                    (26, 250) 268×26
+   t5             taquilla 08 «El Gato» (7 casillas)         (8, 348) 124×64
+   t10            taquilla 09 «El Topo» (7 casillas)         (140, 348) 124×64
+   l6             llave de la 08                             (270, 113) 20×20
+   l11            llave de la 09                             (270, 227) 20×20
+   k-l6           Llave: (280, 133) → (32, 348)
+   k-l11          Llave: (280, 247) → (164, 348)
+── Paso 7 · línea 17
+   zona-mostrador zona «Mostrador (pila)»                    (8, 8) 304×296
+   zona-consigna  zona «Consigna (montículo)»                (8, 320) 304×92
+   t5             taquilla 08 «» (7 casillas)                (8, 348) 124×64 halo
+   t10            taquilla 09 «» (7 casillas)                (140, 348) 124×64 halo

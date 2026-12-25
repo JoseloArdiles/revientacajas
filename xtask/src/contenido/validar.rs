@@ -295,7 +295,8 @@ pub fn validar_reto(
         }
     };
     let es_caja = f.nivel == Nivel::J || reto.es_paso;
-    let maximo = codigo::lineas_maximas(capitulo, es_caja);
+    let maximo =
+        codigo::lineas_maximas(capitulo, es_caja).max(if elige_firmas(f) { 30 } else { 0 });
     if let Some(canonico) = &canonico {
         codigo::revisar(canonico, maximo, ruta, "codigo", problemas);
     }
@@ -669,6 +670,12 @@ fn validar_con_red(t: &Escribir, ruta: &str, problemas: &mut Problemas) {
 
 /// Las líneas de `main` que se teclean «con red».
 const MAXIMO_CON_RED: usize = 8;
+
+/// ¿Es de elegir la firma de unos métodos? Hace falta el `struct`, el `impl` y un `main` que lo use, así que se le
+/// dejan 30 líneas (plan maestro, 2.2.8).
+fn elige_firmas(f: &RetoFuente) -> bool {
+    f.tipo == TipoReto::Hueco && f.conceptos.first().is_some_and(|c| c == "C08.6")
+}
 
 fn validar_verificacion(
     v: &Verificacion,

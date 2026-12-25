@@ -143,6 +143,10 @@ patron = 'expected type, found keyword `(?P<h>[^`]+)`'
 texto = "Se esperaba un tipo y aparece `{h}`."
 
 [[error.mensajes]]
+patron = 'expected identifier, found keyword `(?P<h>[^`]+)`'
+texto = "Se esperaba un nombre y aparece `{h}`, que es una palabra reservada."
+
+[[error.mensajes]]
 patron = '`(?P<p>and|or)` is not a logical operator'
 texto = "`{p}` no une condiciones: en Rust se hace con signos."
 
@@ -181,6 +185,14 @@ texto = "Aquí iban los dos puntos y el tipo."
 [[error.etiquetas]]
 patron = 'expected identifier'
 texto = "Aquí iba un nombre."
+
+[[error.etiquetas]]
+patron = 'expected identifier, found keyword'
+texto = "Aquí iba un nombre, y esta palabra no vale como nombre."
+
+[[error.etiquetas]]
+patron = 'while parsing this struct'
+texto = "Mientras leía este `struct`."
 
 [[error.etiquetas]]
 patron = 'unexpected closing delimiter'
@@ -229,6 +241,11 @@ texto = "Puede que esto no se cierre donde debe..."
 [[error.etiquetas]]
 patron = '\.\.\.as it matches this but it has different indentation'
 texto = "...porque lo que lo cierra es esto, y no está a su misma altura."
+
+[[error.ayudas]]
+patron = 'the type is called'
+texto = "Sugerencia: ahí va el nombre de un tipo, no un valor."
+valoracion = "util"
 
 [[error.ayudas]]
 patron = 'the usage of `(?P<m>[^`]+)` is likely invalid in item context'
@@ -467,6 +484,33 @@ texto = "Si a la función le sobra un parámetro, quítalo de la firma y de toda
 coste = "Hay que repasar cada sitio desde el que se la llama."
 
 # ---------------------------------------------------------------------------------------------
+# E0063: una ficha con un renglón sin rellenar
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0063"
+titulo = "Rellenas una ficha y te dejas un campo"
+articulo = "Artículo E0063: la ficha está incompleta."
+libro = "5.1"
+guion = "G08-el-formulario-y-la-ficha"
+
+[[error.mensajes]]
+patron = 'missing fields? (?P<c>`[^`]+`(?:(?:, | and |, and )`[^`]+`)*) in initializer of `(?P<t>[^`]+)`'
+texto = "Falta por rellenar {c}, que está en el formulario `{t}`."
+
+[[error.etiquetas]]
+patron = 'missing (?P<c>`[^`]+`(?:(?:, | and |, and )`[^`]+`)*)'
+texto = "En esta ficha falta {c}."
+
+[[error.arreglos]]
+texto = "Escribe el campo que falta con su valor. Rust no pone ninguno por su cuenta, ni siquiera un 0."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si ya tienes otra ficha igual, acaba con `..otra` y toma de ella lo que falta."
+coste = "Un `String`, o lo que no sea `Copy`, se mueve: la otra ficha lo pierde."
+
+# ---------------------------------------------------------------------------------------------
 # E0067: `+=` sobre algo que no guarda nada
 # ---------------------------------------------------------------------------------------------
 
@@ -611,6 +655,10 @@ patron = "`(?P<t>[^`]+)` doesn't implement `std::fmt::Display`"
 texto = "`{t}` no se puede imprimir así."
 
 [[error.mensajes]]
+patron = "`(?P<t>[^`]+)` doesn't implement `Debug`"
+texto = "`{t}` no tiene copia para el taller."
+
+[[error.mensajes]]
 patron = '`(?:\{integer\}|[iu](?:8|16|32|64|128|size))` is not an iterator'
 texto = "Un número suelto no se puede recorrer con un `for`."
 
@@ -661,6 +709,10 @@ texto = "Un `{t}` sí hace esa cuenta con otro `{t}`."
 [[error.etiquetas]]
 patron = '`(?P<t>[^`]+)` cannot be formatted with the default formatter'
 texto = "Lo que llega aquí es `{t}`, y no sé cómo escribirlo en un texto."
+
+[[error.etiquetas]]
+patron = "`(?P<t>[^`]+)` cannot be formatted using `[^`]+` because it doesn't implement `Debug`"
+texto = "Aquí se pide la copia para el taller de `{t}`, y nadie la ha preparado."
 
 [[error.etiquetas]]
 patron = 'required by this formatting parameter'
@@ -731,9 +783,18 @@ patron = 'the trait `(?:std::fmt::)?Display` is not implemented for `(?P<t>[^`]+
 texto = "Lo mismo, con nombres de oficio: `{t}` no sabe convertirse en texto."
 
 [[error.ayudas]]
+patron = 'the trait `Debug` is not implemented for `(?P<t>[^`]+)`'
+texto = "Lo mismo, con nombres de oficio: a `{t}` le falta `Debug`."
+
+[[error.ayudas]]
+patron = 'consider annotating `(?P<t>[^`]+)` with `#\[derive\(Debug\)\]`'
+texto = "Sugerencia: ponga `#[derive(Debug)]` encima de `{t}`, y la copia la preparo yo."
+valoracion = "util"
+
+[[error.ayudas]]
 patron = 'in format strings you may be able to use `\{:\?\}` \(or `\{:#\?\}` for pretty-print\) instead'
-texto = "Con `{:?}` algunos valores sí se imprimen. Si lo que llega es `()`, no es eso: falta el valor."
-valoracion = "trampa"
+texto = "Sugerencia: `{:?}` sirve para un `struct` que lleve encima `#[derive(Debug)]`. Si lo que llega es `()`, falta el valor."
+valoracion = "a_veces"
 
 [[error.ayudas]]
 patron = 'the trait `Iterator` is not implemented for `(?:\{integer\}|[iu](?:8|16|32|64|128|size))`'
@@ -753,7 +814,7 @@ texto = "Escribe los dos números del mismo tipo, `10.0 + 2.5`, o convierte uno 
 coste = "Al convertir de decimal a entero se cortan los decimales; al revés, ninguno."
 
 [[error.arreglos]]
-texto = "Si lo que no se puede imprimir es `()`, falta el valor: mira si la función o el bloque acaba en un `;` de más."
+texto = "Para imprimir un `struct`, ponle encima `#[derive(Debug)]` y usa `{:?}`. Si es `()`, falta el valor: busca un `;` de más."
 coste = "Ninguno."
 
 [[error.arreglos]]
@@ -992,6 +1053,11 @@ texto = "Sugerencia: convertir el `{a}` en `{b}` y detener el programa si no cab
 valoracion = "trampa"
 
 [[error.ayudas]]
+patron = 'try wrapping the expression in `(?P<t>[^`]+)`'
+texto = "Sugerencia: rellene un `{t}` con ese valor. Compila, pero antes compruebe que es el dato que se pide."
+valoracion = "a_veces"
+
+[[error.ayudas]]
 patron = 'consider removing the borrow'
 texto = "Sugerencia: quite el `&` y entregue el valor. Compila, pero su dueño se queda sin la llave."
 valoracion = "a_veces"
@@ -1149,9 +1215,33 @@ texto = "Se presta `{v}`, pero su llave ya se entregó."
 patron = 'use of moved value: `(?P<v>[^`]+)`'
 texto = "Se usa `{v}`, pero su llave ya se entregó."
 
+[[error.mensajes]]
+patron = 'borrow of partially moved value: `(?P<v>[^`]+)`'
+texto = "Se pide todo lo de `{v}`, pero uno de sus campos ya se entregó."
+
 [[error.etiquetas]]
 patron = 'value moved here'
 texto = "Aquí entregó la llave."
+
+[[error.etiquetas]]
+patron = 'value partially moved here'
+texto = "Aquí entregó uno de sus campos."
+
+[[error.etiquetas]]
+patron = 'value borrowed here after partial move'
+texto = "Y aquí se pide la ficha entera, con un campo de menos."
+
+[[error.etiquetas]]
+patron = '`(?P<v>[^`]+)` moved due to this method call'
+texto = "Aquí `{v}` se entregó a este método."
+
+[[error.etiquetas]]
+patron = 'consider implementing `Clone` for this type'
+texto = "Encima de este iría `#[derive(Clone)]`."
+
+[[error.etiquetas]]
+patron = 'you could clone this value'
+texto = "Y aquí iría el `.clone()`."
 
 [[error.etiquetas]]
 patron = 'value borrowed here after move'
@@ -1163,7 +1253,7 @@ texto = "Y aquí intenta usarlo sin llave."
 
 [[error.etiquetas]]
 patron = 'move occurs because `(?P<v>[^`]+)` has type `(?P<t>[^`]+)`, which does not implement the `Copy` trait'
-texto = "La llave se entrega porque un `{t}` no se fotocopia (no es `Copy`)."
+texto = "La llave se entrega porque el tipo `{t}` no se fotocopia (no es `Copy`)."
 
 [[error.etiquetas]]
 patron = 'this parameter takes ownership of the value'
@@ -1175,12 +1265,29 @@ texto = "Sugerencia: encargue una taquilla gemela con `.clone()`, si el coste le
 valoracion = "a_veces"
 
 [[error.ayudas]]
+patron = '(?:partial )?move occurs because `(?P<c>[^`]+)` has type `(?P<t>[^`]+)`, which does not implement the `Copy` trait'
+texto = "Lo que se entregó es `{c}`: el tipo `{t}` no se fotocopia (no es `Copy`)."
+
+[[error.ayudas]]
+patron = '`(?P<m>[^`]+)` takes ownership of the receiver `self`, which moves `(?P<v>[^`]+)`'
+texto = "El método `{m}` pide `self`, sin `&`: se queda con `{v}`."
+
+[[error.ayudas]]
+patron = 'if `(?P<t>[^`]+)` implemented `Clone`, you could clone the value'
+texto = "Sugerencia: con `#[derive(Clone)]` encima de `{t}`, se podría encargar otra igual."
+valoracion = "a_veces"
+
+[[error.ayudas]]
 patron = "consider changing this parameter type in function `(?P<f>[^`]+)` to borrow instead if owning the value isn't necessary"
 texto = "El taller `{f}` se queda la llave. Si solo necesita mirar, que pida un pase de visita."
 valoracion = "util"
 
 [[error.arreglos]]
 texto = "Presta en vez de entregar: `&botin`, y que quien lo recibe pida `&str` o `&String`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si lo entregó un método, mira su firma: con `self` se lo queda; con `&self` solo lo mira."
 coste = "Ninguno."
 
 [[error.arreglos]]
@@ -1264,6 +1371,15 @@ texto = "Nadie se llama así por aquí."
 [[error.ayudas]]
 patron = 'a macro named `(?P<m>[^`]+)` exists in another namespace'
 texto = "Existe una macro con ese nombre: `{m}!`, con su exclamación."
+
+[[error.ayudas]]
+patron = 'a struct named `(?P<t>[^`]+)` exists in another namespace'
+texto = "`{t}` es el nombre de un tipo, no una ficha rellena."
+
+[[error.ayudas]]
+patron = 'use the path separator to refer to an item'
+texto = "Sugerencia: detrás del nombre de un tipo va `::`."
+valoracion = "util"
 
 [[error.ayudas]]
 patron = 'use `!` to invoke the macro'
@@ -1361,6 +1477,11 @@ valoracion = "util"
 patron = 'similarly named function `(?P<f>[^`]+)` defined here'
 texto = "La función que más se parece, `{f}`, está aquí."
 
+[[error.ayudas]]
+patron = 'consider using the method on `Self`'
+texto = "Sugerencia: hay un método con ese nombre. Póngale `self.` delante."
+valoracion = "util"
+
 [[error.arreglos]]
 texto = "Compara el nombre letra a letra con el de la línea del `let`."
 coste = "Ninguno."
@@ -1393,6 +1514,47 @@ coste = "Ninguno."
 
 [[error.arreglos]]
 texto = "Si ya lo tiene, compara las dos etiquetas letra a letra."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0433: delante de `::` hay algo que no es un tipo
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0433"
+titulo = "Delante de `::` no hay ningún tipo con ese nombre"
+articulo = "Artículo E0433: no consta nada que se llame así delante de `::`."
+libro = "5.3"
+
+[[error.mensajes]]
+patron = 'cannot find module or crate `(?P<m>[^`]+)` in this scope'
+texto = "No encuentro ningún tipo que se llame `{m}`."
+
+[[error.etiquetas]]
+patron = 'use of unresolved module or unlinked crate `(?P<m>[^`]+)`'
+texto = "`{m}` no puede ir delante de `::`."
+
+[[error.ayudas]]
+patron = 'you might be missing a crate named `(?P<m>[^`]+)`'
+texto = "Sugerencia: quizá falte una biblioteca que se llame `{m}`."
+valoracion = "trampa"
+
+[[error.ayudas]]
+patron = 'a struct with a similar name exists'
+texto = "Sugerencia: hay un tipo con un nombre parecido. Mire si cambia la mayúscula."
+valoracion = "a_veces"
+
+[[error.ayudas]]
+patron = 'you may have meant to call an instance method'
+texto = "Sugerencia: si es una ficha rellena, se le habla con un punto."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Si ya tienes el valor, llama al método con un punto: `foto.mirar()`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si querías el tipo, escríbelo como en su `struct`, con mayúscula: `Foto::nueva()`."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
@@ -1478,6 +1640,53 @@ texto = "Si necesitas guardar cómo estaba antes, pide una taquilla gemela: `.cl
 coste = "Una taquilla nueva con una copia de las letras."
 
 # ---------------------------------------------------------------------------------------------
+# E0507: entregar lo que solo se tiene prestado
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0507"
+titulo = "Entregas algo que solo tienes prestado"
+articulo = "Artículo E0507: con un pase no se entrega lo que es de otro."
+libro = "4.2"
+
+[[error.mensajes]]
+patron = 'cannot move out of `(?P<v>[^`]+)` which is behind a (?:mutable|shared) reference'
+texto = "No se puede entregar `{v}`: aquí solo hay un pase, y la llave la tiene otro."
+
+[[error.etiquetas]]
+patron = '`(?P<v>[^`]+)` moved due to this method call'
+texto = "Este método se quedaría con `{v}`."
+
+[[error.etiquetas]]
+patron = 'move occurs because `(?P<v>[^`]+)` has type `(?P<t>[^`]+)`, which does not implement the `Copy` trait'
+texto = "Habría que entregar la llave, porque el tipo `{t}` no se fotocopia (no es `Copy`)."
+
+[[error.etiquetas]]
+patron = 'consider implementing `Clone` for this type'
+texto = "Encima de este iría `#[derive(Clone)]`."
+
+[[error.etiquetas]]
+patron = 'you could clone this value'
+texto = "Y aquí iría el `.clone()`."
+
+[[error.ayudas]]
+patron = '`(?P<m>[^`]+)` takes ownership of the receiver `self`, which moves `(?P<v>[^`]+)`'
+texto = "El método `{m}` pide `self`, sin `&`: se queda con `{v}`."
+
+[[error.ayudas]]
+patron = 'if `(?P<t>[^`]+)` implemented `Clone`, you could clone the value'
+texto = "Sugerencia: con `#[derive(Clone)]` encima de `{t}`, se podría encargar otra igual."
+valoracion = "a_veces"
+
+[[error.arreglos]]
+texto = "Si el método solo mira, que pida `&self` en su firma: así le basta con el pase."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si de verdad se lo queda, pide tú también la llave en tu firma, sin `&`."
+coste = "Quien te llame se queda sin su valor."
+
+# ---------------------------------------------------------------------------------------------
 # E0515: una función devuelve un pase a algo suyo
 # ---------------------------------------------------------------------------------------------
 
@@ -1534,6 +1743,51 @@ coste = "Ninguno."
 [[error.arreglos]]
 texto = "Si el bucle tiene que entregar algo, cámbialo por un `loop`, o guárdalo en una variable creada antes."
 coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0594: escribir donde no hay permiso
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0594"
+titulo = "Escribes en algo que no tienes permiso para cambiar"
+articulo = "Artículo E0594: no se escribe en una ficha lacrada ni con un pase de visita."
+libro = "5.1"
+guion = "G08-la-ficha-lacrada"
+
+[[error.mensajes]]
+patron = 'cannot assign to `(?P<c>[^`]+)`, as `(?P<v>[^`]+)` is not declared as mutable'
+texto = "No se puede cambiar `{c}`: `{v}` no lleva `mut`."
+
+[[error.mensajes]]
+patron = 'cannot assign to `(?P<c>[^`]+)`, which is behind a `&` reference'
+texto = "No se puede cambiar `{c}`: solo hay un pase de visita."
+
+[[error.etiquetas]]
+patron = 'cannot assign'
+texto = "Aquí se quiere escribir."
+
+[[error.etiquetas]]
+patron = '`(?P<v>[^`]+)` is a `&` reference, so it cannot be written to'
+texto = "Aquí se quiere escribir, y `{v}` es un `&`: solo deja mirar."
+
+[[error.ayudas]]
+patron = 'consider changing this to be mutable'
+texto = "Sugerencia: ponga `mut` donde se crea la variable. Vale para la ficha entera."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider changing this to be a mutable reference'
+texto = "Sugerencia: pida aquí un pase de obra. En un método, `&mut self`."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Si la ficha tiene que cambiar, declárala con `let mut`. Un campo suelto no puede llevar `mut`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si es un método el que escribe, que pida `&mut self` en su firma."
+coste = "Quien lo llame necesita la ficha en una variable con `mut`."
 
 # ---------------------------------------------------------------------------------------------
 # E0596: cambiar algo sin permiso: su dueño no es `mut`, o solo se tiene un `&`
@@ -1635,7 +1889,7 @@ libro = "5.3"
 
 [[error.mensajes]]
 patron = 'no method named `(?P<m>[^`]+)` found for (?:struct|enum|type|reference) `(?P<t>[^`]+)` in the current scope'
-texto = "Un `{t}` no tiene ningún método `{m}`."
+texto = "El tipo `{t}` no tiene ningún método `{m}`."
 
 [[error.mensajes]]
 patron = 'no method named `(?P<m>[^`]+)` found for array `[^`]+` in the current scope'
@@ -1649,6 +1903,35 @@ texto = "Aquí se pide. En un array no está."
 patron = 'method not found in `(?P<t>[^`]+)`'
 texto = "Aquí se pide. En `{t}` no está."
 
+[[error.etiquetas]]
+patron = 'this is an associated function, not a method'
+texto = "Esta función no lleva `self`: no se la puede llamar con un punto."
+
+[[error.etiquetas]]
+patron = 'method `(?P<m>[^`]+)` not found for this struct'
+texto = "Entre los métodos de este `struct` no hay ningún `{m}`."
+
+[[error.ayudas]]
+patron = 'found the following associated functions; to be used as methods, functions must have a `self` parameter'
+texto = "Hay una función con ese nombre, pero es de la ventanilla: para ir detrás de un punto tendría que llevar `self`."
+
+[[error.ayudas]]
+patron = 'the candidate is defined in an impl for the type `(?P<t>[^`]+)`'
+texto = "Está aquí, en el `impl` de `{t}`."
+
+[[error.ayudas]]
+patron = 'use associated function syntax instead'
+texto = "Sugerencia: pídala al tipo, con `::`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'items from traits can only be used if the trait is implemented and in scope'
+texto = "Hay métodos que un tipo solo tiene si alguien los ha pedido para él."
+
+[[error.ayudas]]
+patron = 'the following trait defines an item `clone`, perhaps you need to implement it:\s+candidate #1: `Clone`'
+texto = "`clone` es uno de ellos. Se pide con `#[derive(Clone)]` encima del `struct`."
+
 [[error.ayudas]]
 patron = 'there is a method `(?P<m>[^`]+)` with a similar name, but with different arguments'
 texto = "Sugerencia: hay un método con un nombre parecido, `{m}`, pero sirve para otra cosa."
@@ -1656,6 +1939,10 @@ valoracion = "trampa"
 
 [[error.arreglos]]
 texto = "Revisa el nombre: en la documentación del tipo están todos sus métodos."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si es una función sin `self`, como `nueva`, pídela al tipo: `Caja::nueva(200)`."
 coste = "Ninguno."
 
 [[error.arreglos]]
@@ -1814,6 +2101,10 @@ texto = "Esta pieza no existe."
 [[error.ayudas]]
 patron = 'available fields are: (?P<l>.+)'
 texto = "Las piezas que hay son estas: {l}."
+
+[[error.ayudas]]
+patron = 'available field is: `(?P<c>[^`]+)`'
+texto = "Solo hay una, y se llama `{c}`."
 
 [[error.ayudas]]
 patron = 'instead of using tuple indexing, use array indexing'

@@ -1,0 +1,23 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 1
+   Línea 1: Se declara el formulario `Caja`: intentos: u32.
+── Paso 2 · línea 5
+   Línea 5: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b2 de main
+── Paso 3 · línea 6
+   Línea 6: `caja` (Caja) guarda Caja { intentos: 5 } en la bandeja.
+   bandeja b2 de main
+     c5 caja: Caja, vivo, Caja { intentos: 5 }
+── Paso 4 · línea 7
+   Línea 7: El valor nuevo, 4, no entra: `caja.intentos` sigue valiendo 5. Artículo E0594: no se puede cambiar `caja.intentos`: su casillero está lacrado (no es `mut`).
+   bandeja b2 de main
+     c5 caja: Caja, vivo, Caja { intentos: 5 }
+   ✕ E0594 en la línea 7, relacionadas [], culpable Some("c5"), piezas []
+── Paso 5 · línea 8
+   (lo que vendría después)
+   Línea 8, lo que vendría después (el programa no llega a existir): Se lee `caja.intentos`: vale 5.
+   bandeja b2 de main
+     c5 caja: Caja, vivo, Caja { intentos: 5 }

@@ -1,0 +1,73 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R08.11"
+tipo = "hueco"
+titulo = "Una foto de perfil"
+nivel = "N1"
+conceptos = ["C08.8"]
+estado = "borrador"
+enunciado = "Primero se pide una foto nueva y después se mira. Falta un signo en cada llamada de `main`. ¿Cuál va en cada una?"
+codigo = '''
+struct Foto {
+    copias: u32,
+}
+
+impl Foto {
+    fn nueva() -> Foto {
+        Foto { copias: 1 }
+    }
+
+    fn mirar(&self) {
+        println!("Copias: {}", self.copias);
+    }
+}
+
+fn main() {
+    let foto = Foto@@alta@@nueva();
+    foto@@uso@@mirar();
+}
+'''
+libro = "5.3"
+explicacion = """
+En la línea 16 todavía no hay ninguna foto. Se pide en la ventanilla: el nombre del tipo, `::` y la función. `nueva` no lleva `self`,
+porque no trabaja sobre ninguna ficha: es una [[funcion-asociada|función asociada]]. En la 17 ya hay una, `foto`, con minúscula, y se
+le habla con un punto. `mirar` sí lleva `self`: es un [[metodo|método]], y `self` es lo que va delante del punto.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada llamada, mira lo que va delante del hueco. ¿Es el nombre de un tipo o una ficha que ya existe?" },
+    { herramienta = "rayos_x", texto = "De las dos funciones, solo una lleva `self` entre los paréntesis: la que necesita una ficha para trabajar.", lineas = [6, 10] },
+    { herramienta = "chuleta", texto = "`String::from(\"oro\")` crea un texto, y va con el tipo. `texto.len()` mide uno que ya existe, y va con la variable." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Copias: 1
+'''
+
+[hueco]
+modo = "fichas"
+fichas = [".", "::"]
+
+[[hueco.huecos]]
+id = "alta"
+ancho = 2
+aceptadas = [{ texto = "::" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "."
+malentendido = "el-tipo-lleva-punto"
+feedback = "El punto es para una ficha que ya existe, y `Foto`, con mayúscula, es el nombre del tipo: artículo E0423."
+resultado = "no_compila"
+errores = [{ codigo = "E0423", linea = 16 }]
+
+[[hueco.huecos]]
+id = "uso"
+ancho = 2
+aceptadas = [{ texto = "." }]
+
+[[hueco.huecos.incorrectas]]
+texto = "::"
+malentendido = "la-ficha-lleva-dos-puntos"
+feedback = "Delante de `::` va el nombre de un tipo. Aquí hay una ficha, `foto`, y a una ficha se le habla con un punto."
+resultado = "no_compila"
+errores = [{ codigo = "E0433", linea = 17 }]
