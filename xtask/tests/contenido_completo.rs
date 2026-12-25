@@ -2739,6 +2739,17 @@ fn los_textos_de_las_laminas() {
 }
 
 #[test]
+fn dos_retos_no_se_llaman_igual() {
+    // La caja del distrito y su montaje, `J03` y `J03m`, sí: es la misma.
+    let lista = Mini::completo().validado().mensajes();
+    let repetidos = lista.iter().filter(|m| m.contains("ya es el de"));
+    assert_eq!(repetidos.count(), 0, "{lista:#?}");
+    Mini::completo()
+        .cambia(&reto("R03.7"), "La prueba R03.7", "la prueba R03.2")
+        .dice("R03.7-prueba.toml: titulo", "ya es el de R03.2");
+}
+
+#[test]
 fn los_minijuegos() {
     let con = |de: &str, a: &str| {
         Mini::completo()
@@ -3002,7 +3013,7 @@ fn cabecera(id: &str, tipo: &str, nivel: &str, pregunta: &str) -> String {
         r#"#:schema ../../../esquema/reto.schema.json
 id = "{id}"
 tipo = "{tipo}"
-titulo = "Un reto de prueba"
+titulo = "La prueba {id}"
 nivel = "{nivel}"
 conceptos = ["C03.1"]
 estado = "publicado"

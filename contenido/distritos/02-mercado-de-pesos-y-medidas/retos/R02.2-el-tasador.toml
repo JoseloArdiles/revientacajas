@@ -1,7 +1,7 @@
 #:schema ../../../esquema/reto.schema.json
 id = "R02.2"
 tipo = "elegir_tipo"
-titulo = "El tasador"
+titulo = "El tasador del mercado"
 nivel = "N2"
 conceptos = ["C02.1", "C02.4"]
 estado = "borrador"

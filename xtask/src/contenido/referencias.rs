@@ -38,6 +38,25 @@ pub fn validar(contenido: &Contenido, repo: &Path, problemas: &mut Problemas) {
     }
     validar_orden_de_los_distritos(contenido, problemas);
     validar_ranuras(contenido, problemas);
+    avisar_de_titulos_repetidos(contenido, problemas);
+}
+
+/// En el Archivo y en el Cuaderno, un reto se reconoce por su título. Pueden llamarse igual los que salen de una misma plantilla
+/// y la caja del distrito con su montaje, `J05` y `J05m`.
+fn avisar_de_titulos_repetidos(contenido: &Contenido, problemas: &mut Problemas) {
+    let mut vistos: BTreeMap<String, &RetoLeido> = BTreeMap::new();
+    for reto in contenido.distritos.iter().flat_map(|d| &d.retos) {
+        let clave = reto.fuente.titulo.to_lowercase();
+        let Some(otro) = vistos.get(&clave) else {
+            vistos.insert(clave, reto);
+            continue;
+        };
+        let sin_m = |r: &RetoLeido| r.fuente.id.trim_end_matches('m').to_string();
+        if otro.ruta != reto.ruta && sin_m(otro) != sin_m(reto) {
+            let mensaje = format!("«{}» ya es el de {}", reto.fuente.titulo, otro.fuente.id);
+            problemas.aviso(&reto.ruta, "titulo", mensaje);
+        }
+    }
 }
 
 /// El capítulo del temario de un identificador: `R05.51`, `C05.4`, `G05-mover-string`, `J05` y `PL05.1`
