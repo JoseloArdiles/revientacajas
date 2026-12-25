@@ -6561,7 +6561,7 @@ La CI falla si se superan (`cargo xtask presupuesto`, sobre la web ya compilada)
 |---|---|---|
 | Interfaz inicial (Svelte, rutas, tema) | Al abrir | ≤ 100 KB |
 | `nucleo_bg.wasm`: las reglas del juego (incluye el *lexer* de `rustc`) | Durante la portada (precarga) | ≤ 200 KB (hoy, 140,3, con la corrección de todos los tipos de reto. Leer JSON era lo que más pesaba, y se adelgazó con un lector propio, 5.14.1. Los nombres de las funciones, que solo sirven para depurar y pesaban más de 30 KB, ya no van en publicación) |
-| `laminas_bg.wasm`: el motor de las láminas y los minijuegos (`memoria`) | Con la primera lámina o el primer minijuego | ≤ 120 KB [propuesta] (hoy, 115,5, ya con todas las operaciones). Juntos en un solo archivo eran 217,6: por eso se separaron [ME02] |
+| `laminas_bg.wasm`: el motor de las láminas y los minijuegos (`memoria`) | Con la primera lámina o el primer minijuego | ≤ 120 KB [propuesta] (hoy, 119,1, con las láminas de las paradas 1 a 8). Juntos en un solo archivo eran 217,6: por eso se separaron [ME02] |
 | Fuentes al abrir: Archivo y Besley (subconjunto latino; `woff2`, que ya viene comprimido) | Al abrir | ≤ 90 KB (82,8 sin cursivas [medido en S11]) |
 | Fuentes diferidas: Recursive / Atkinson | Al mostrar el primer código / al activar la lectura fácil | ≤ 40 KB (39,0 recortada, 5.4.3 [medido en S11]) / ≤ 30 KB |
 | Fuente diferida: notas a lápiz (Recursive, `t-lapiz`) [usuario rev. 1.7] | Con la primera lámina que tenga notas | ≤ 25 KB [propuesta] (unos 22 [medido en S11]) |
@@ -6599,7 +6599,7 @@ la mano.
   distinguen tipos ni macros sin reglas propias), o aceptar ese peso. Se decide en AP10 con la portada
   real (S4).
 - **La primera pantalla pesa 287 KB** sin su arte, de los 430 que le quedan sin él [medido, 22-12-2026].
-  Lo que más se acerca a su límite es el WASM de las láminas: 117,1 de 120 KB (6.15, punto 49).
+  Lo que más se acerca a su límite es el WASM de las láminas: 119,1 de 120 KB (6.15, puntos 49 y 82).
 - **El glosario tiene un solo término**, `mover`, de los ≈ 120: la colección crecerá al escribirlos.
 - **Las cursivas de Archivo y de Besley no se cargan** (unos 35 y 40 KB [medido en S11]): el navegador
   inclina la redonda [usuario rev. 1.7] (5.4.2).
@@ -7023,3 +7023,8 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     error, si lo había. Pasaba en todas las paradas.
 81. **La ayuda que `rustc` escribe junto a la marca** (`^^^ help: use this instead: ...`) se quedaba sin su traducción: no se
     encontraba su sitio en el mensaje. Había casos en seis paradas (`colocar`, en `crates/taller`).
+82. **El motor de las láminas vuelve a caber.** Con L12 llegó a 122,8 KB y su tope son 120; ahora son 119,1. Salieron las
+    tablas de todos los alfabetos (los nombres de los programas del juego están en español), los mensajes de error de
+    `serde_json`, que nadie llegaba a ver, y el `{:?}` de los textos, que era el recorte apuntado en el punto 49 y dio menos de
+    lo previsto (0,4 KB). La próxima lámina nueva obliga a otro recorte: quedan las tablas que usa Rust para contar que un texto
+    se ha cortado a mitad de una letra (menos de 2 KB), y para quitarlas hay que cambiar todos los `texto[a..b]` por `get`.
