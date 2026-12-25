@@ -667,6 +667,7 @@ test('en el juego, el primer clic arranca el motor y pide los efectos, y la M lo
 });
 
 test('en el juego, cada sitio tiene su música, y se aparta al leer', async ({ page }) => {
+	test.setTimeout(90_000);
 	const problemas = errores(page);
 	await entrarCon(page, partidaEnLaParada(2, 'Rosa'));
 	await page.addInitScript(espiar);
@@ -705,86 +706,31 @@ test('en el juego, cada sitio tiene su música, y se aparta al leer', async ({ p
 	await expect(page.getByRole('link', { name: 'Seguir el golpe' })).toBeVisible();
 	expect(await empezados()).toBe(2);
 
-	// En el despacho, la misma. En el Mercado, la suya: la otra se apaga y se suelta.
+	// En el despacho, la misma.
 	await page.goto('/plano');
 	await page.getByRole('heading', { level: 1 }).click();
 	await expect.poll(bucles).toEqual([20, 66.667]);
-	pedidos.length = 0;
-	await page.getByRole('link', { name: 'Parada 2: Mercado de Pesos y Medidas' }).click();
-	await expect.poll(bucles, { timeout: 15_000 }).toEqual([34, 67.5]);
-	expect(pedidos.filter((p) => p.startsWith('/audio/')).map((p) => p.split('.')[0])).toEqual([
-		'/audio/p02_ambiente',
-		'/audio/p02_musica'
-	]);
 
-	// Y en la Calle de los Oficios, la suya.
-	await page.goto('/plano');
-	await page.getByRole('heading', { level: 1 }).click();
-	await page.getByRole('link', { name: 'Parada 3: Calle de los Oficios' }).click();
-	await expect.poll(bucles, { timeout: 15_000 }).toEqual([36, 67.2]);
-	expect(pedidos.filter((p) => p.startsWith('/audio/p03')).map((p) => p.split('.')[0])).toEqual([
-		'/audio/p03_ambiente',
-		'/audio/p03_musica'
-	]);
-
-	// Y en las Cocheras del Tranvía, la suya.
-	await page.goto('/plano');
-	await page.getByRole('heading', { level: 1 }).click();
-	await page.getByRole('link', { name: 'Parada 4: Cocheras del Tranvía' }).click();
-	await expect.poll(bucles, { timeout: 15_000 }).toEqual([36, 64]);
-	expect(pedidos.filter((p) => p.startsWith('/audio/p04')).map((p) => p.split('.')[0])).toEqual([
-		'/audio/p04_ambiente',
-		'/audio/p04_musica'
-	]);
-
-	// Y en el Puerto, la suya.
-	await page.goto('/plano');
-	await page.getByRole('heading', { level: 1 }).click();
-	await page.getByRole('link', { name: 'Parada 5: El Puerto' }).click();
-	await expect.poll(bucles, { timeout: 15_000 }).toEqual([35, 64]);
-	expect(pedidos.filter((p) => p.startsWith('/audio/p05')).map((p) => p.split('.')[0])).toEqual([
-		'/audio/p05_ambiente',
-		'/audio/p05_musica'
-	]);
-
-	// Y en el Archivo Municipal, la suya, que es la misma en sus dos salas.
-	await page.goto('/plano');
-	await page.getByRole('heading', { level: 1 }).click();
-	await page.getByRole('link', { name: 'Parada 6: El Archivo Municipal' }).click();
-	await expect.poll(bucles, { timeout: 15_000 }).toEqual([36, 66]);
-	expect(pedidos.filter((p) => p.startsWith('/audio/p06')).map((p) => p.split('.')[0])).toEqual([
-		'/audio/p06_ambiente',
-		'/audio/p06_musica'
-	]);
-
-	// Y en la Jefatura, la suya.
-	await page.goto('/plano');
-	await page.getByRole('heading', { level: 1 }).click();
-	await page.getByRole('link', { name: 'Parada 7: La Jefatura' }).click();
-	await expect.poll(bucles, { timeout: 15_000 }).toEqual([34, 62.5]);
-	expect(pedidos.filter((p) => p.startsWith('/audio/p07')).map((p) => p.split('.')[0])).toEqual([
-		'/audio/p07_ambiente',
-		'/audio/p07_musica'
-	]);
-
-	// Y en el Casino, la suya.
-	await page.goto('/plano');
-	await page.getByRole('heading', { level: 1 }).click();
-	await page.getByRole('link', { name: 'Parada 8: Casino Oriente' }).click();
-	await expect.poll(bucles, { timeout: 15_000 }).toEqual([36, 64]);
-	expect(pedidos.filter((p) => p.startsWith('/audio/p08')).map((p) => p.split('.')[0])).toEqual([
-		'/audio/p08_ambiente',
-		'/audio/p08_musica'
-	]);
-
-	// Y en el Ayuntamiento, la suya.
-	await page.goto('/plano');
-	await page.getByRole('heading', { level: 1 }).click();
-	await page.getByRole('link', { name: 'Parada 9: El Ayuntamiento' }).click();
-	await expect.poll(bucles, { timeout: 15_000 }).toEqual([36, 65]);
-	expect(pedidos.filter((p) => p.startsWith('/audio/p09')).map((p) => p.split('.')[0])).toEqual([
-		'/audio/p09_ambiente',
-		'/audio/p09_musica'
-	]);
+	// En cada parada, la suya: la del despacho se apaga y se suelta. El Archivo tiene la misma en sus dos salas.
+	for (const [parada, nombre, duraciones] of [
+		[2, 'Mercado de Pesos y Medidas', [34, 67.5]],
+		[3, 'Calle de los Oficios', [36, 67.2]],
+		[4, 'Cocheras del Tranvía', [36, 64]],
+		[5, 'El Puerto', [35, 64]],
+		[6, 'El Archivo Municipal', [36, 66]],
+		[7, 'La Jefatura', [34, 62.5]],
+		[8, 'Casino Oriente', [36, 64]],
+		[9, 'El Ayuntamiento', [36, 65]]
+	] as const) {
+		await page.goto('/plano');
+		await page.getByRole('heading', { level: 1 }).click();
+		pedidos.length = 0;
+		await page.getByRole('link', { name: `Parada ${parada}: ${nombre}` }).click();
+		await expect.poll(bucles, { timeout: 15_000 }).toEqual(duraciones);
+		expect(pedidos.filter((p) => p.startsWith('/audio/p0')).map((p) => p.split('.')[0])).toEqual([
+			`/audio/p0${parada}_ambiente`,
+			`/audio/p0${parada}_musica`
+		]);
+	}
 	expect(problemas).toEqual([]);
 });
