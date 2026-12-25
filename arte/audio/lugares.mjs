@@ -4,7 +4,7 @@
 // su campana; en el Puerto, un cabo que se tensa, una grúa y una sirena de niebla; en el Archivo, alguien que pasa
 // páginas, un cajón y un sello; en la Jefatura, un teléfono y una radio; en el Casino, una ruleta, unas fichas y un
 // vaso; en el Ayuntamiento, una ventanilla que se abre y unos sellos; en el Gran Hotel, un ascensor, un timbre y un piano en
-// el salón, y en Correos, un telégrafo y un tubo neumático, pero tan flojos que hay que buscarlos.
+// el salón; en Correos, un telégrafo y un tubo neumático, y en los Gremios, un yunque, pero tan flojos que hay que buscarlos.
 //
 // La lluvia no es ruido: son miles de golpes pequeños. Lo que la distingue del siseo de una radio es que se oyen
 // sueltas las gotas de cerca, cada una en su sitio y con la nota de lo que moja: chapa, cristal, un charco.
@@ -632,6 +632,77 @@ function saca(azar, donde, cuando, volumen, lado) {
 	donde.poner(lona, cuando, volumen * 0.22, lado);
 }
 
+/**
+ * Lo que arde: un fondo grave que tiembla, como tiembla la llama, varias veces por segundo y nunca igual. `aviva(t)` dice
+ * cuánto le están soplando en cada momento, y con el aire no solo suena más: también sube.
+ */
+function lumbre(azar, segundos, aviva) {
+	return [0, 1].map(() => {
+		const aire = ruido(azar, segundos);
+		const temblor = filtrar(filtrar(ruido(azar, segundos), 'graves', 7, EN_BUCLE), 'graves', 11, EN_BUCLE);
+		const medio = Math.sqrt(temblor.reduce((s, m) => s + m * m, 0) / temblor.length);
+		const tiembla = (i) => Math.max(0.25, 1 + (0.34 * temblor[i]) / medio);
+		const fondo = entreFrecuencias(aire, 70, 240, EN_BUCLE);
+		const cuerpo = filtrar(entreFrecuencias(aire, 200, 620, EN_BUCLE), 'graves', 520, EN_BUCLE);
+		return fondo.map((m, i) => tiembla(i) * (m * (0.7 + 0.3 * aviva(i / RITMO)) + cuerpo[i] * 0.7 * aviva(i / RITMO)));
+	});
+}
+
+/**
+ * Una vuelta de fuelle: se levanta, y cruje el cuero y se abre la válvula; se deja caer, y sopla por la tobera, despacio, lo
+ * que tarda en vaciarse. Es el paso de quien respira.
+ */
+function soplido(azar, donde, cuando, { levanta, sopla, volumen, lado }) {
+	const cuero = resonar(tirones(azar, levanta, (t) => 20 + (16 * t) / levanta, 0.4), [[178, 1, 0.045], [312, 0.7, 0.03], [596, 0.3, 0.018]]);
+	donde.poner(conForma(cuero, porPuntos([[0, 0], [levanta * 0.35, 1], [levanta * 0.8, 0.5], [levanta, 0]])), cuando, volumen * 0.05, lado);
+	const valvula = golpear(azar, [[152, 1, 0.06], [286, 0.6, 0.04], [610, 0.18, 0.02]], { blando: 3, varia: 0.06 });
+	donde.poner(valvula, cuando + levanta, volumen * 0.2, lado);
+	// Sale por una tobera de hierro y se mete en el carbón: del siseo no queda nada.
+	const aire = filtrar(barrer(ruido(azar, sopla), (t) => 230 + 240 * Math.sin((Math.PI * t) / sopla), 0.9), 'graves', 680);
+	donde.poner(conForma(aire, porPuntos([[0, 0], [sopla * 0.32, 1], [sopla * 0.6, 0.72], [sopla, 0]])), cuando + levanta, volumen, lado);
+}
+
+/** Las brasas: chasquidos muy pequeños que vienen a rachas, y de vez en cuando un carbón que se parte y se asienta. */
+function crepitar(azar, sitio, { porSegundo, volumen, aviva }) {
+	const chispas = varias(24, () =>
+		golpear(azar, [[azar.entre(620, 1500), 1, azar.entre(0.004, 0.01)], [azar.entre(1500, 2900), 0.55, 0.005]], { blando: 0.25, roce: 0.3, tono: 1900 }));
+	const carbones = varias(6, () => golpear(azar, [[azar.entre(240, 380), 1, 0.03], [azar.entre(700, 1100), 0.7, 0.016], [azar.entre(1500, 2200), 0.3, 0.008]], { blando: 0.8, roce: 0.12, tono: 1500 }));
+	const cerca = () => 0.5 + azar.entre(-0.22, 0.22);
+	for (let t = 0; t < sitio.segundos; ) {
+		// Una racha de unas cuantas, muy juntas, y luego un rato de nada.
+		const lado = cerca();
+		for (let quedan = Math.round(azar.entre(1, 7)); quedan > 0; quedan--) {
+			sitio.poner(chispas[Math.floor(azar.entre(0, 24))], t, volumen * (0.15 + 0.85 * azar.uno() ** 3) * (0.6 + 0.4 * aviva(t % sitio.segundos)), lado);
+			t += azar.entre(0.012, 0.09);
+		}
+		t += (azar.entre(0.3, 1.7) * 4) / porSegundo;
+	}
+	for (let t = azar.entre(1, 3); t < sitio.segundos; t += azar.entre(3.2, 6.5)) {
+		const lado = cerca();
+		sitio.poner(carbones[Math.floor(azar.entre(0, 6))], t, volumen * azar.entre(0.9, 1.4), lado);
+		sitio.poner(carbones[Math.floor(azar.entre(0, 6))], t + azar.entre(0.05, 0.14), volumen * azar.entre(0.3, 0.6), lado);
+	}
+}
+
+/**
+ * Unos martillazos. El golpe bueno cae en el hierro caliente, que es blando y casi no suena; lo que canta es el rebote, que
+ * da en el yunque pelado, cada vez más flojo y más seguido. El yunque está en la, con su octava y su quinta: la nota que cabe
+ * en casi cualquier acorde de la música.
+ */
+function martillazos(azar, donde, cuando, golpes, { volumen, lado }) {
+	const hierro = (cuanto) => [[440, 0.7, 0.95], [441.3, 0.42, 0.7], [880, 0.62, 0.6], [1319, 0.34, 0.34], [1862, 0.08, 0.1]].map(([f, v, c]) => [f, v * cuanto, c]);
+	let t = cuando;
+	for (const fuerza of golpes) {
+		const golpe = golpear(azar, [[84, 1, 0.13], [151, 0.8, 0.09], [268, 0.45, 0.06], [530, 0.2, 0.04]], { blando: 4.5, varia: 0.03 });
+		donde.poner(golpe, t, volumen * 0.8 * fuerza, lado);
+		donde.poner(golpear(azar, hierro(1), { blando: 1.2, varia: 0.001 }), t, volumen * 0.2 * fuerza, lado);
+		for (const [luego, cuanto] of [[0.205, 0.42], [0.335, 0.24], [0.42, 0.13], [0.475, 0.07]]) {
+			donde.poner(golpear(azar, hierro(1), { blando: 0.8, varia: 0.001 }), t + azar.cerca(luego, 0.03), volumen * cuanto * fuerza, lado);
+		}
+		t += azar.cerca(1.08, 0.03);
+	}
+}
+
 /** Le pone el eco del sitio a todo lo que hay puesto. */
 function conEco(sitio, opciones, volumen) {
 	const junto = sitio.canales[0].map((m, i) => (m + sitio.canales[1][i]) / 2);
@@ -1197,6 +1268,46 @@ export const LUGARES = {
 			s.poner(motor, 0, 0.0045, 0.5);
 			s.sumar(cortina(azar, T, 240, 1300, 0.35), 0.03);
 			s.sumar(cortina(azar, T, 70, 230, 0.4), 0.07);
+			return s.canales;
+		}
+	},
+	/**
+	 * El Barrio de los Gremios: un patio con la fragua encendida. Alguien le da al fuelle sin prisa, a cuatro segundos y medio la
+	 * vuelta, y el fuego respira con él. Cuando el hierro está a punto lo deja, y se oyen unos martillazos, tres y, más tarde,
+	 * dos; mientras, el fuego baja solo. Las brasas crepitan todo el rato, pero hay que buscarlas.
+	 */
+	p12: {
+		nombre: 'p12_ambiente',
+		subtitulo: 'el fuego respira con el fuelle; un yunque, a lo lejos',
+		opus: '40k',
+		aac: '64k',
+		hacer(azar) {
+			const T = 36;
+			const s = new Sitio(T);
+			// Ocho vueltas caben justas. En la cuarta y en la octava no hay fuelle: quien le daba está en el yunque.
+			const [cada, levanta] = [T / 8, 1.5];
+			const vueltas = [0, 1, 2, 4, 5, 6].map((i) => ({ cuando: i * cada + azar.entre(-0.12, 0.12), sopla: azar.entre(2.4, 2.8), cuanto: azar.entre(0.85, 1) }));
+			// Lo vivo que está el fuego: sube con cada soplido, tarda en bajar y nunca se apaga.
+			const aviva = (t) =>
+				vueltas.reduce((suma, { cuando, sopla, cuanto }) => {
+					const desde = (((t - cuando - levanta) % T) + T) % T;
+					return suma + 0.6 * cuanto * porPuntos([[0, 0], [sopla * 0.45, 1], [sopla, 0.65], [sopla + 5, 0]])(desde);
+				}, 0.55);
+			const taller = new Sitio(T);
+			for (const { cuando, sopla, cuanto } of vueltas) soplido(azar, taller, cuando, { levanta, sopla, volumen: 0.56 * cuanto, lado: 0.36 });
+			crepitar(azar, taller, { porSegundo: 7, volumen: 0.15, aviva });
+			s.sumar(taller.canales.map((c) => filtrar(filtrar(c, 'graves', 2300, EN_BUCLE), 'graves', 3400, EN_BUCLE)), 0.6);
+			// El yunque está al otro lado del patio.
+			const herrero = new Sitio(T);
+			martillazos(azar, herrero, 3 * cada + 0.9, [0.9, 1, 0.8], { volumen: 0.2, lado: 0.7 });
+			martillazos(azar, herrero, 7 * cada + 1.7, [0.9, 0.75], { volumen: 0.2, lado: 0.7 });
+			s.sumar(herrero.canales.map((c) => filtrar(filtrar(c, 'graves', 1800, EN_BUCLE), 'graves', 2700, EN_BUCLE)), 0.62);
+			// Un patio: paredes de ladrillo cerca y el cielo encima, por donde se va la mitad.
+			conEco(s, { cola: 1.05, brillo: 1500 }, 0.34);
+			s.sumar(lumbre(azar, T, aviva), 0.17);
+			// El aire y, por encima de los tejados, la ciudad.
+			s.sumar(cortina(azar, T, 180, 1100, 0.3), 0.024);
+			s.sumar(cortina(azar, T, 70, 230, 0.4), 0.06);
 			return s.canales;
 		}
 	}

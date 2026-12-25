@@ -316,6 +316,23 @@ export const MANIFIESTO: Manifiesto = {
 				pista: { webm: '/audio/p11_musica.ccab1c0a.webm', m4a: '/audio/p11_musica.68e2c35e.m4a' },
 				subtitulo: 'música: cuerdas y percusión con ritmo de morse'
 			}
+		},
+		p12: {
+			ambiente: {
+				archivos: {
+					webm: '/audio/p12_ambiente.36a4d956.webm',
+					m4a: '/audio/p12_ambiente.475745ee.m4a'
+				},
+				inicio: 0.1,
+				duracion: 36,
+				subtitulo: 'el fuego respira con el fuelle; un yunque, a lo lejos'
+			},
+			musica: {
+				ritmo: { ppm: 75, pulsos: 4, compases: 20 },
+				inicio: 0.1,
+				pista: { webm: '/audio/p12_musica.388b2e43.webm', m4a: '/audio/p12_musica.5f73fa73.m4a' },
+				subtitulo: 'música: yunques afinados, fuelle y maza de fragua'
+			}
 		}
 	}
 };

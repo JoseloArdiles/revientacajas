@@ -4,8 +4,10 @@
 // Todos son oscuros a propósito. Esta música acompaña a quien lee código: lo que cansa de un bucle son los ataques
 // secos y lo que pasa de 3000 hercios, así que aquí el piano lleva fieltro y la trompeta, sordina.
 import {
+	barrer,
 	conForma,
 	entreFrecuencias,
+	filtrar,
 	golpear,
 	golpeSeco,
 	porPuntos,
@@ -554,5 +556,48 @@ const arco = ({ madera, brillo }) => (azar, nota, dura, fuerza) => {
 export const violines = arco({ madera: [[285, 70, 0.6], [470, 140, 0.9], [980, 380, 0.4]], brillo: 1000 });
 export const violonchelos = arco({ madera: [[106, 40, 0.5], [205, 80, 0.9], [370, 140, 0.8], [700, 260, 0.35]], brillo: 720 });
 
+// --- Los de la fragua -----------------------------------------------------------------------------------------------
+
+/**
+ * Un yunque afinado. Uno de verdad da un montón de notas que no casan; este las tiene puestas a mano: la suya, su octava y
+ * la quinta de encima. Debajo se oye el tronco en el que está clavado, y por eso no parece una campana. El hierro nunca es
+ * igual por los dos lados: la nota son dos, casi la misma, y late. Se toca con un martillo forrado, que no chasquea.
+ */
+export function yunque(azar, nota, dura, fuerza) {
+	const cierra = 0.7;
+	const cola = 2.3 * (330 / nota) ** 0.5;
+	const modos = [
+		[nota, 0.6, cola],
+		[nota * 1.0018, 0.36, cola * 0.75],
+		[nota * 2.002, 0.3 * (0.55 + 0.6 * fuerza), cola * 0.42],
+		[nota * 2.997, 0.2 * (0.4 + 0.8 * fuerza), cola * 0.24],
+		[nota * 4.21, 0.07 * fuerza, cola * 0.08]
+	];
+	const hierro = resonar(new Float64Array([1]), modos, dura + cierra);
+	const forma = soltar(dura, cierra);
+	const salida = conForma(hierro, (t) => fuerza * Math.min(1, t / 0.0035) * forma(t));
+	const tronco = golpear(azar, [[132, 1, 0.09], [221, 0.8, 0.06], [404, 0.45, 0.035], [1310, 0.16, 0.02], [2090, 0.06, 0.012]], { blando: 1.1, varia: 0.04 });
+	tronco.forEach((m, i) => i < salida.length && (salida[i] += m * 0.24 * fuerza));
+	return salida;
+}
+
+/** La maza de fragua, la grande, en el tronco del yunque: todo peso. El hierro de encima solo tiembla, en re y en la. */
+export function maza(azar, _, __, fuerza) {
+	const madera = golpear(azar, [[55, 0.8, 0.3], [73, 1, 0.34], [112, 0.8, 0.22], [187, 0.5, 0.14], [322, 0.24, 0.08], [540, 0.08, 0.04]], { blando: 4.5, varia: 0.015 });
+	const tiembla = golpear(azar, [[293.7, 0.14, 0.5], [440, 0.09, 0.4]], { blando: 1.6, varia: 0.001 });
+	return Float64Array.from({ length: Math.max(madera.length, tiembla.length) }, (_, i) => fuerza * ((madera[i] ?? 0) + (tiembla[i] ?? 0)));
+}
+
+/** El fuelle: la válvula, que se cierra, y el aire, que sube de tono mientras se aprieta y baja al acabarse. No tiene nota. */
+export function fuelle(azar, _, dura, fuerza) {
+	const sopla = porPuntos([[0, 0], [dura * 0.36, 1], [dura * 0.62, 0.7], [dura * 0.98, 0]]);
+	// Dos veces el filtro: el cuero y el carbón se comen el siseo, que es lo que cansa.
+	const aire = [1000, 1400].reduce((s, hasta) => filtrar(s, 'graves', hasta), barrer(ruido(azar, dura), (t) => 250 + 330 * Math.sin((Math.PI * t) / dura), 0.8));
+	const salida = conForma(aire, (t) => Math.max(0, sopla(t)) ** 1.3 * fuerza);
+	const valvula = golpear(azar, [[168, 1, 0.05], [305, 0.5, 0.035]], { blando: 3.5, varia: 0.05 });
+	valvula.forEach((m, i) => i < salida.length && (salida[i] += m * 0.07 * fuerza));
+	return salida;
+}
+
 /** Las que no tocan notas. */
-export const PERCUSION = [barrido, toque, tic, tac, martillo, lima, junta, casco, caja, macho, hembra, maracas, bombo, manipulador];
+export const PERCUSION = [barrido, toque, tic, tac, martillo, lima, junta, casco, caja, macho, hembra, maracas, bombo, manipulador, maza, fuelle];

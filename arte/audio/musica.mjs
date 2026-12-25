@@ -1,4 +1,4 @@
-// La música (plan 5.13.4): trece piezas de una sola pista, escritas aquí nota a nota.
+// La música (plan 5.13.4): catorce piezas de una sola pista, escritas aquí nota a nota.
 //
 // Todas salen del mismo motivo, el de «El golpe del siglo»: re, la, mi, fa. Son los cuatro números de una combinación,
 // así que va a un lado, vuelve, y se queda en el último: tic, tic, tic y clac. Encaja en casi cualquier acorde de re
@@ -18,6 +18,7 @@ import {
 	enMorse,
 	espanola,
 	flauta,
+	fuelle,
 	guitarra,
 	hembra,
 	hercios,
@@ -28,6 +29,7 @@ import {
 	maracas,
 	marimba,
 	martillo,
+	maza,
 	organillo,
 	PERCUSION,
 	piano,
@@ -42,7 +44,8 @@ import {
 	violin,
 	violines,
 	violonchelo,
-	violonchelos
+	violonchelos,
+	yunque
 } from './instrumentos.mjs';
 import { sonoridad } from './medidas.mjs';
 import { acercar, db, eco, EN_BUCLE, filtrar, Lienzo, Sitio } from './sintesis.mjs';
@@ -235,6 +238,24 @@ function alTelegrafo(palabra, compases, notas = () => ['x']) {
 }
 /** Lo mismo para la viola: por compás, lo que toca en los puntos y, si es otra cosa, en las rayas. En el sexto calla. */
 const conAcordes = (...acordes) => alTelegrafo('HERRUMBRE', 6, (compas) => (acordes[compas] ?? '').split(' '));
+
+/**
+ * El molde de los Gremios: un golpe entero, dos cortos y otro que se queda, que es como se forja. El hueco son las cuatro
+ * notas: cada vez se rellena con otras, y siempre es el mismo compás.
+ */
+const molde = (notas, cuanto = 1) => {
+	const [a, b, c, d] = notas.split(' ');
+	return `${a}:1*${cuanto} ${b}:.5*${cuanto * 0.85} ${c}:.5*${cuanto * 0.8} ${d}:2*${cuanto}`;
+};
+/** El martillo que se deja caer y rebota en esa nota: cada vez más seguido y más flojo. Llena medio compás. */
+const rebote = (nota, cuanto = 1) => `${nota}:1*${0.6 * cuanto} ${nota}:.5*${0.4 * cuanto} ${nota}:.25*${0.28 * cuanto} ${nota}:.25*${0.18 * cuanto}`;
+/** Tres herreros en el mismo hierro: dan por turnos, a corcheas, y en ocho corcheas no caben justas las vueltas. */
+const aTres = (notas, cuanto = 1) => {
+	const [a, b, c] = notas.split(' ');
+	const f = cuanto * 0.75;
+	return [`${a}:1.5*${cuanto} ${a}:1.5*${f} ${a}:1*${f}`, `-:.5 ${b}:1.5*${f} ${b}:1.5*${f} ${b}:.5*${f * 0.8}`, `-:1 ${c}:1.5*${f} ${c}:1.5*${f}`];
+};
+const A_TRES = [aTres('fa4 re4 sib3'), aTres('fa4 do4 la3', 0.95), aTres('sol4 re4 sib3')];
 
 /** Un compás de la mano izquierda en El Puerto: el acorde, tres veces, y la última más corta. */
 const pasoLento = (acorde) => `${acorde}:1.5 ${acorde}:1.5*0.7 ${acorde}:1*0.6`;
@@ -1081,6 +1102,95 @@ export const PIEZAS = {
 			{
 				instrumento: barrido, lado: 0.42, nivel: -38, eco: 0.5, torpe: 0.012,
 				que: juntos(veces(12, 'x:2 x:2*0.8'), veces(6, 'x:1 x:1*0.8 x:1 x:1*0.8'), veces(6, 'x:2 x:2*0.8'))
+			}
+		]
+	},
+
+	/**
+	 * El Barrio de los Gremios: tres yunques, una maza y un fuelle, y dos instrumentos que aprenden el oficio. El motivo entra en un
+	 * molde, el de la forja: uno, dos cortos y uno que se queda. Lo enseñan los yunques, y luego lo llenan el trombón, desde
+	 * sol, y el clarinete, desde fa: el mismo molde con otras notas y otra voz. Después los tres herreros dan por turnos en el
+	 * mismo hierro. Y al final las cuatro notas las toca cada una uno distinto: para tocarlas basta con saber.
+	 */
+	p12: {
+		nombre: 'p12_musica',
+		subtitulo: 'música: yunques afinados, fuelle y maza de fragua',
+		ritmo: { ppm: 75, pulsos: 4, compases: 20 },
+		sala: { cola: 1.5, brillo: 1700 },
+		voces: [
+			{
+				// El maestro, a la derecha.
+				instrumento: yunque, lado: 0.64, nivel: -21, eco: 1, torpe: 0.006,
+				que: `
+					${molde('re4 la4 mi4 fa4')} | -:2 ${rebote('la4')} | ${molde('sib4 fa5 do5 re5', 0.85)} | -:2 ${rebote('mi4')} |
+					-:4 | -:2 ${rebote('sib4', 0.8)} | -:4 | -:2 ${rebote('fa4', 0.8)} |
+					-:4 | -:2 ${rebote('do5', 0.75)} | -:3 la4:.5*0.6 re5:.5*0.5 | -:2 ${rebote('sib4', 0.8)} |
+					${A_TRES[0][0]} | ${A_TRES[1][0]} | ${A_TRES[2][0]} | sol4:1.5*0.9 sol4:1.5*0.7 -:1 |
+					re4:1 -:3 | -:2 ${rebote('la4', 0.8)} | sol4:1*0.9 -:3 | -:4`
+			},
+			{
+				// Un oficial, a la izquierda.
+				instrumento: yunque, lado: 0.3, nivel: -23.5, eco: 1, torpe: 0.007,
+				que: `
+					-:4 | re4:1*0.8 -:.5 re4:.5*0.5 -:2 | -:4 | la3:1*0.8 -:.5 la3:.5*0.5 -:2 |
+					re4:1*0.8 -:.5 re4:.5*0.5 -:2 | -:1 mi4:.5*0.7 mi4:.5*0.5 -:2 | do4:1*0.8 -:.5 do4:.5*0.5 -:2 | -:1 re4:.5*0.7 re4:.5*0.5 -:2 |
+					do4:1*0.8 -:.5 do4:.5*0.5 -:2 | -:1 sol4:.5*0.7 sol4:.5*0.5 -:2 | re4:1*0.8 -:.5 re4:.5*0.5 -:2 | -:1 re4:.5*0.7 re4:.5*0.5 -:2 |
+					${A_TRES[0][1]} | ${A_TRES[1][1]} | ${A_TRES[2][1]} | -:.5 mi4:1.5*0.75 mi4:1*0.6 -:1 |
+					-:4 | re4:1*0.7 -:.5 re4:.5*0.45 -:2 | -:4 | la3:1*0.7 -:.5 la3:.5*0.45 -:2`
+			},
+			{
+				// Y el tercero, en medio, que solo entra cuando el hierro es de los tres.
+				instrumento: yunque, lado: 0.47, nivel: -23.5, eco: 1, torpe: 0.007,
+				que: `
+					${veces(12, '-:4')} |
+					${A_TRES[0][2]} | ${A_TRES[1][2]} | ${A_TRES[2][2]} | -:1 do#4:1.5*0.75 -:1.5 |
+					-:3 fa4:1*0.9 | -:4 | -:3 sib3:1*0.9 | -:4`
+			},
+			{
+				instrumento: trombon, lado: 0.4, nivel: -21.5, eco: 1.4, ligado: 0.97, torpe: 0.012,
+				que: `
+					${veces(4, '-:4')} |
+					${molde('sol3 re4 la3 sib3')} | sib3:1.5*0.8 sol3:.5*0.7 mi3:2*0.8 | ${molde('fa3 do4 sol3 la3')} | sib3:2*0.8 la3:1*0.7 sol3:1*0.7 |
+					${veces(4, '-:4')} |
+					re3:3*0.8 fa3:1*0.7 | la3:3*0.8 fa3:1*0.7 | sib3:2*0.8 sol3:2*0.8 | la3:3*0.8 -:1 |
+					-:1 la3:1 -:2 | fa3:3*0.7 re3:1*0.6 | -:1 re4:1*0.9 -:2 | sol3:2*0.7 mi3:1*0.7 -:1`
+			},
+			{
+				instrumento: clarinete, lado: 0.7, nivel: -22.5, eco: 1.4, ligado: 0.97, torpe: 0.012,
+				que: `
+					${veces(8, '-:4')} |
+					${molde('fa4 do5 sol4 la4')} | ${molde('do4 sol4 re4 mi4', 0.95)} | la4:2*0.9 fa4:1*0.8 re4:1*0.8 | sol4:1.5*0.85 fa4:.5*0.7 re4:2*0.8 |
+					${veces(4, '-:4')} |
+					-:2 mi4:1 -:1 | -:4 | -:2 la4:1*0.9 -:1 | mi4:2*0.7 do#4:1*0.6 -:1`
+			},
+			{
+				// El rescoldo: dos notas que se quedan debajo y casi no se notan.
+				instrumento: violonchelos, lado: 0.56, abre: 0.06, nivel: -27.5, eco: 1.2, ligado: 0.98, torpe: 0.015,
+				que: `
+					re3+la3:4*0.7 | do3+la3:4*0.7 | re3+fa3:4*0.7 | mi3+sol3:4*0.7 |
+					re3+sol3:4*0.8 | do3+sib3:4*0.8 | do3+la3:4*0.8 | re3+fa3:4*0.8 |
+					do3+la3:4*0.8 | do3+sol3:4*0.8 | re3+fa3:4*0.8 | re3+sib3:4*0.8 |
+					re3+sib2:4*0.8 | do3+la2:4*0.8 | re3+sol3:4*0.8 | mi3+sol3:4*0.8 |
+					re3+la3:4*0.7 | re3+fa3:4*0.7 | re3+sol3:4*0.7 | mi3+sol3:3*0.7 -:1`
+			},
+			{
+				instrumento: contrabajo, nivel: -22, eco: 0.3, ligado: 0.93,
+				que: `
+					re2:1.5 re2:.5*0.6 la1:2*0.9 | do2:1.5 do2:.5*0.6 la1:2*0.9 | sib1:1.5 sib1:.5*0.6 fa2:2*0.9 | la1:1.5 la1:.5*0.6 mi2:1*0.9 do#2:1*0.8 |
+					sol1:1.5 sol1:.5*0.6 re2:2*0.9 | do2:1.5 do2:.5*0.6 sol2:1*0.9 mi2:1*0.8 | fa2:1.5 fa2:.5*0.6 do2:2*0.9 | sib1:1.5 sib1:.5*0.6 re2:1*0.9 sib1:1*0.8 |
+					fa2:1.5 fa2:.5*0.6 do2:2*0.9 | mi2:1.5 mi2:.5*0.6 do2:2*0.9 | re2:1.5 re2:.5*0.6 la1:2*0.9 | sol1:1.5 sol1:.5*0.6 re2:1*0.9 sol2:1*0.8 |
+					sib1:1.5 sib1:.5*0.6 fa2:2*0.9 | la1:1.5 la1:.5*0.6 do2:2*0.9 | sol1:1.5 sol1:.5*0.6 re2:2*0.9 | la1:1.5 la1:.5*0.6 mi2:1*0.9 do#2:1*0.8 |
+					re2:2 la1:2*0.9 | sib1:2 fa2:2*0.9 | sol1:2 re2:2*0.9 | la1:2 mi2:1*0.8 la1:1*0.7`
+			},
+			{
+				// El golpe grande, y otro más flojo a la vuelta. Al final, uno por compás.
+				instrumento: maza, lado: 0.5, nivel: -25.5, eco: 0.6, torpe: 0.006,
+				que: `${veces(4, 'x:2 x:2*0.55')} | ${veces(8, 'x:1.5 x:.5*0.4 x:2*0.7')} | ${veces(4, 'x:1.5 x:1.5*0.7 x:1*0.6')} | ${veces(4, 'x:2.5 x:1.5*0.5')}`
+			},
+			{
+				// Aprieta en medio compás y se llena en el otro medio: a tres segundos la vuelta, como quien respira.
+				instrumento: fuelle, lado: 0.34, nivel: -33, eco: 0.6, torpe: 0.015,
+				que: `${veces(20, 'x:2.5 x:1.5*0.45')}`
 			}
 		]
 	}
