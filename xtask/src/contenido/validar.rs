@@ -566,7 +566,7 @@ fn validar_archivos(f: &RetoFuente, ruta: &str, problemas: &mut Problemas) {
             problemas.error(
                 ruta,
                 &campo,
-                "la ruta es `src/<nombre>.rs`, en minúsculas y sin subcarpetas; `src/main.rs` es el `codigo`",
+                "la ruta es `src/<nombre>.rs`, en minúsculas y sin subcarpetas, o `Cargo.toml`; `src/main.rs` es el `codigo`",
             );
         }
         if !rutas.insert(&archivo.ruta) {
@@ -583,6 +583,10 @@ fn validar_archivos(f: &RetoFuente, ruta: &str, problemas: &mut Problemas) {
             ),
             _ => {}
         }
+        if archivo.ruta == MANIFIESTO {
+            validar_manifiesto(&archivo.contenido, ruta, &campo, problemas);
+            continue;
+        }
         codigo::revisar(
             &archivo.contenido,
             codigo::lineas_maximas(0, true),
@@ -592,16 +596,42 @@ fn validar_archivos(f: &RetoFuente, ruta: &str, problemas: &mut Problemas) {
         );
     }
     let escribir = f.tipo == TipoReto::Escribir;
+    let con_manifiesto = f.archivo.iter().any(|a| a.ruta == MANIFIESTO);
+    if con_manifiesto && matches!(f.tipo, TipoReto::Escribir | TipoReto::Encargo) {
+        let mensaje = "el taller compila sin Cargo: `Cargo.toml` no va en los retos de escribir";
+        problemas.error(ruta, "[[archivo]]", mensaje);
+    }
     if !escribir && f.archivo.iter().any(|a| a.plantilla.is_some()) {
         let mensaje = "`plantilla` es solo de los retos de escribir";
         problemas.error(ruta, "[[archivo]]", mensaje);
     }
-    if !f.archivo.is_empty() && f.codigo.is_none() && !escribir {
+    let de_codigo = f.archivo.iter().any(|a| a.ruta != MANIFIESTO);
+    if de_codigo && f.codigo.is_none() && !escribir {
         problemas.error(
             ruta,
             "[[archivo]]",
             "acompañan a un `codigo`, y este reto no lo tiene",
         );
+    }
+}
+
+/// `Cargo.toml` no lo comprueba nadie más: `rustc` no lo lee. Que al menos sea un manifiesto de verdad.
+fn validar_manifiesto(texto: &str, ruta: &str, campo: &str, problemas: &mut Problemas) {
+    let tabla: toml::Table = match toml::from_str(texto) {
+        Ok(tabla) => tabla,
+        Err(error) => {
+            let mensaje = format!("no se puede leer: {}", error.message());
+            problemas.error(ruta, campo, mensaje);
+            return;
+        }
+    };
+    let paquete = tabla.get("package").and_then(toml::Value::as_table);
+    for clave in ["name", "version", "edition"] {
+        let escrita = paquete.and_then(|p| p.get(clave));
+        if escrita.is_none_or(|v| !v.is_str()) {
+            let mensaje = format!("en `[package]` falta `{clave}`, entre comillas");
+            problemas.error(ruta, campo, mensaje);
+        }
     }
 }
 

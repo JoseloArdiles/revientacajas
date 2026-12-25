@@ -28,8 +28,10 @@ pub const PATRON_GUION: &str = r"^G[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$";
 pub const PATRON_SLUG: &str = r"^[a-z0-9]+(-[a-z0-9]+)*$";
 pub const PATRON_LIBRO: &str = r"^[0-9]{1,2}(\.[0-9]{1,2})?$";
 pub const PATRON_DISTRITO: &str = r"^([0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*|banco-central)$";
-/// Un archivo más del programa: `src/tienda.rs`.
-pub const PATRON_ARCHIVO: &str = r"^src/[a-z][a-z0-9_]*\.rs$";
+/// Un archivo más del programa: `src/tienda.rs`. O el `Cargo.toml` del paquete, que solo se enseña.
+pub const PATRON_ARCHIVO: &str = r"^(src/[a-z][a-z0-9_]*\.rs|Cargo\.toml)$";
+/// Lo que describe el paquete. `rustc` no lo lee: aquí se compila sin Cargo.
+pub const MANIFIESTO: &str = "Cargo.toml";
 /// La insignia de terminar un distrito: `una_llave_un_dueno`.
 pub const PATRON_INSIGNIA: &str = r"^[a-z0-9]+(_[a-z0-9]+)*$";
 /// Una etapa del juego de terminal, un archivo de `examples/`: `etapa07_struct_caja`.
@@ -352,7 +354,7 @@ pub struct Anotacion {
 #[serde(deny_unknown_fields)]
 pub struct ArchivoExtra {
     /// Ruta dentro del proyecto: `src/tienda.rs`. Con `src/lib.rs`, el programa se parte en una
-    /// biblioteca y un binario, como hace Cargo.
+    /// biblioteca y un binario, como hace Cargo. `Cargo.toml` solo se enseña: no se compila.
     #[schemars(regex(pattern = PATRON_ARCHIVO))]
     pub ruta: String,
     /// El contenido del archivo, entre `'''`. En un reto de escribir, como lo hizo el Jefe.

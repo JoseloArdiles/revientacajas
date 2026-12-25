@@ -273,7 +273,7 @@ impl CodigoMarcado {
     }
 }
 
-/// Un archivo más del programa, junto a `src/main.rs`.
+/// Un archivo más del programa, junto a `src/main.rs`. `Cargo.toml` solo se enseña: no se compila.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(tsify::Tsify))]
 pub struct ArchivoExtra {

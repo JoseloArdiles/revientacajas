@@ -14,6 +14,7 @@
 	import CodigoLeible, { type Marca } from '#lib/codigo/CodigoLeible.svelte';
 	import { ajustes } from '#lib/estado/ajustes.svelte.ts';
 	import EnVozAlta from '#lib/interfaz/EnVozAlta.svelte';
+	import Icono from '#lib/interfaz/Icono.svelte';
 	import type { LaminaParaPensar, VistaPista, VistaReto } from '#lib/nucleo/motor.ts';
 	import LaminaDelJuego from '#lib/plan/LaminaDelJuego.svelte';
 	import Texto from '#lib/texto/Texto.svelte';
@@ -93,9 +94,12 @@
 		nombre: conZona ? 'Zona' : reto.cuerpo.tipo === 'CompletarMatch' ? 'Brazo' : undefined,
 		alEntrar: (id: string) => (huecoActivo = id)
 	});
-	const alto = $derived(codigo.split('\n').length > LINEAS_QUE_CABEN);
+	const hayCodigo = $derived(!!codigo || reto.archivos.length > 0);
+	/** Todo lo que hay en la ventanilla de código, con los demás archivos del programa si tiene varios. */
+	const renglones = $derived([codigo, ...reto.archivos.map((a) => a.codigo)].join('\n').split('\n'));
+	const alto = $derived(renglones.length > LINEAS_QUE_CABEN);
 	/** Lo que mide su línea más larga, para darle ese sitio. */
-	const columnas = $derived(Math.max(...codigo.split('\n').map((linea) => linea.length)));
+	const columnas = $derived(Math.max(...renglones.map((linea) => linea.length)));
 
 	const seleccion = $derived(
 		borrador.pideLineas && !resuelto
@@ -248,12 +252,19 @@
 <div class="marco">
 	<div
 		bind:this={zona}
-		class={['mesa-de-trabajo', { alto, 'sin-codigo': !codigo, 'con-resultado': !!resultado }]}
+		class={['mesa-de-trabajo', { alto, 'sin-codigo': !hayCodigo, 'con-resultado': !!resultado }]}
 		style:--columnas={columnas || undefined}
 	>
-		{#if codigo}
+		{#if hayCodigo}
 			<div class="codigo">
-				<CodigoLeible {codigo} {marcas} {seleccion} {huecos} bind:valores />
+				{#if codigo}
+					{#if reto.archivos.length > 0}<p class="ruta"><Icono nombre="archivo" />src/main.rs</p>{/if}
+					<CodigoLeible {codigo} {marcas} {seleccion} {huecos} bind:valores />
+				{/if}
+				{#each reto.archivos as { ruta, codigo: suyo } (ruta)}
+					<p class="ruta"><Icono nombre="archivo" />{ruta}</p>
+					<CodigoLeible codigo={suyo.trimEnd()} marcas={[]} etiqueta={`Archivo ${ruta}`} />
+				{/each}
 			</div>
 		{/if}
 
@@ -338,6 +349,18 @@
 	}
 	.lado {
 		display: contents;
+	}
+	/* Con varios archivos, cada uno lleva encima su nombre. */
+	.ruta {
+		display: flex;
+		align-items: center;
+		gap: var(--esp-2);
+		margin: 0 0 var(--esp-2);
+		font-family: var(--fuente-codigo);
+		font-size: 0.9375rem;
+		&:not(:first-child) {
+			margin-top: var(--esp-4);
+		}
 	}
 	.la-lamina {
 		display: grid;

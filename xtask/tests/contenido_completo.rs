@@ -2819,6 +2819,23 @@ fn los_archivos_extra() {
     con("src/lib.rs", "src/otro.rs").dice("[[archivo]]", "`biblioteca` va solo en `src/lib.rs`");
     con("\"herrumbre\"", "\"Mal Nombre\"").dice("[[archivo]]", "no vale como nombre de biblioteca");
 
+    // `Cargo.toml` acompaña al programa, y solo se enseña. Que al menos sea uno de verdad.
+    let manifiesto = |texto: &str| {
+        let extra = format!(
+            "{}\n[[archivo]]\nruta = \"Cargo.toml\"\ncontenido = '''\n{texto}'''\n",
+            MODULO.1
+        );
+        Mini::completo().con(&reto("R03.52"), &con_archivo("R03.52", (MODULO.0, &extra)))
+    };
+    const PAQUETE: &str = "[package]\nname = \"golpe\"\nversion = \"0.1.0\"\nedition = \"2024\"\n";
+    let compilado = manifiesto(&format!("{PAQUETE}\n[dependencies]\n")).validado();
+    assert_eq!(compilado.json(Perfil::Publicacion).len(), 2);
+    manifiesto("[package]\nname = golpe\n").dice("[[archivo]] Cargo.toml", "no se puede leer");
+    manifiesto(&PAQUETE.replace("edition", "edicion")).dice(
+        "[[archivo]] Cargo.toml",
+        "en `[package]` falta `edition`, entre comillas",
+    );
+
     // El nombre de la biblioteca llega hasta el núcleo: el taller lo necesita para compilar.
     let archivos = con("herrumbre", "herrumbre")
         .validado()

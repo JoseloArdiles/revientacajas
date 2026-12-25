@@ -19,7 +19,7 @@ use taller::ejecutar::Ejecutor;
 use taller::{Diagnostico, FinPrograma, Rustc};
 
 use super::cache::Cache;
-use super::fuente::RetoFuente;
+use super::fuente::{MANIFIESTO, RetoFuente};
 
 /// Topes de la ejecución nativa (6.8.3): 5 s y 64 KB de salida.
 const TIEMPO_NATIVO: Duration = Duration::from_secs(5);
@@ -143,7 +143,7 @@ impl Programa {
     /// `codigo` con los archivos que acompañan al reto.
     pub fn del_reto(f: &RetoFuente, codigo: String) -> Programa {
         let mut programa = Programa::suelto(codigo);
-        for archivo in &f.archivo {
+        for archivo in f.archivo.iter().filter(|a| a.ruta != MANIFIESTO) {
             programa
                 .archivos
                 .push((archivo.ruta.clone(), archivo.contenido.clone()));
@@ -309,7 +309,11 @@ pub fn normalizar(d: &Diagnostico) -> Diag {
         nivel: d.nivel.clone(),
         codigo: d.codigo.clone(),
         mensaje: d.mensaje.clone(),
-        archivo: d.archivo.clone().filter(|a| a != "src/main.rs"),
+        archivo: d
+            .archivo
+            .as_deref()
+            .map(normalizar_texto)
+            .filter(|a| a != "src/main.rs"),
         linea: d.linea,
         columna: d.columna,
         texto: normalizar_texto(&d.texto),
@@ -337,7 +341,13 @@ pub fn normalizar_texto(texto: &str) -> String {
     let texto = biblioteca.replace_all(texto, |c: &regex::Captures| {
         format!("<biblioteca estándar de Rust>/{}", c[1].replace('\\', "/"))
     });
-    texto.trim_end().to_string()
+    // En Windows, el archivo que busca un `mod` sale con su barra: `src\tienda.rs`.
+    let propias = regex::Regex::new(r"\bsrc(?:\\\w+)+\.rs\b").expect("patrón válido");
+    propias
+        .replace_all(texto.trim_end(), |c: &regex::Captures| {
+            c[0].replace('\\', "/")
+        })
+        .into_owned()
 }
 
 /// Las opciones de `cargo run` y las de `cargo run --release`.
@@ -583,6 +593,15 @@ mod pruebas {
             limpio.contains("--> <biblioteca estándar de Rust>/core/src/str/mod.rs:1:1"),
             "{limpio}"
         );
+    }
+
+    #[test]
+    fn las_rutas_propias_salen_igual_en_windows_que_en_linux() {
+        assert_eq!(
+            normalizar_texto("source file src\\tienda.rs, or src\\caja\\llave.rs"),
+            "source file src/tienda.rs, or src/caja/llave.rs"
+        );
+        assert_eq!(normalizar_texto("src/main.rs:1:5"), "src/main.rs:1:5");
     }
 
     #[test]

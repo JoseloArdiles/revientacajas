@@ -87,6 +87,23 @@ pistas = [
 Las tres pistas van **siempre** en ese orden y **nunca** dan la respuesta: la validación busca la
 respuesta dentro del estetoscopio y de los rayos X y falla si la encuentra.
 
+**Si el programa tiene más archivos** (de la parada 9 en adelante), cada uno va aparte, después de las pistas. `codigo` es
+siempre `src/main.rs`, y el error que declares tiene que salir ahí:
+
+```toml
+[[archivo]]
+ruta = "src/tienda.rs"           # `src/<nombre>.rs`, sin subcarpetas: se compila junto a `src/main.rs`
+contenido = '''
+pub fn precio() -> u32 {
+    40
+}
+'''
+```
+
+Con `ruta = "Cargo.toml"` el archivo solo se enseña, porque aquí se compila sin Cargo. Sirve para preguntar por el paquete o por
+las dependencias, con un `main` corto en `codigo`. Un programa que use `rand` nunca compila aquí: solo puede enseñar
+su error.
+
 ### 4. Lo que dirá `rustc`: `[verificacion]`
 
 Es la afirmación central del reto. Escribe lo que **crees** que pasará; si te equivocas, la

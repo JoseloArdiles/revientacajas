@@ -19,10 +19,12 @@ use super::Problemas;
 use super::ejecucion::{
     Corrida, Encargo, Entorno, Hecho, Programa, compilar_y_ejecutar, ejecutar_optimizado, formatear,
 };
+use super::fuente::{MANIFIESTO, PATRON_ARCHIVO};
 use super::leer::{Contenido, LaminaLeida};
 use super::referencias::capitulo_de;
 use super::salida::misma_salida;
 use super::textos::{self, TerminoProhibido};
+use super::validar::coincide;
 use super::verificar::en_paralelo;
 
 pub fn validar(contenido: &Contenido, terminos: &[TerminoProhibido], problemas: &mut Problemas) {
@@ -128,6 +130,15 @@ fn validar_guion(leido: &LaminaLeida<Guion>, problemas: &mut Problemas) {
     if !mal_escrito.is_empty() {
         return;
     }
+    for archivo in &leido.lamina.archivos {
+        let campo = format!("[[archivo]] {}", archivo.ruta);
+        if !coincide(PATRON_ARCHIVO, &archivo.ruta)
+            || matches!(archivo.ruta.as_str(), "src/main.rs" | MANIFIESTO)
+        {
+            let mensaje = "en un guion, los demás archivos son `src/<nombre>.rs`";
+            problemas.error(ruta, &campo, mensaje);
+        }
+    }
     let resuelto = match memoria::resolver(&leido.lamina) {
         Ok(resuelto) => resuelto,
         Err(error) => {
@@ -219,7 +230,11 @@ pub fn compilar_guion(entorno: &Entorno, guion: &Guion, nativo: bool) -> Hecho {
     if guion.optimizado {
         ejecutar_optimizado(entorno, &guion.codigo)
     } else {
-        compilar(entorno, &guion.codigo, nativo)
+        let codigo = [("src/main.rs".to_string(), guion.codigo.clone())];
+        let mas = guion.archivos.iter();
+        let mas = mas.map(|a| (a.ruta.clone(), a.contenido.clone()));
+        let programa = Programa::con(codigo.into_iter().chain(mas).collect(), None);
+        compilar_programa(entorno, &programa, nativo)
     }
 }
 
@@ -265,10 +280,16 @@ fn verificar_guion(entorno: &Entorno, guion: &Guion) -> Vec<String> {
             taller.salida.trim_end()
         ));
     }
-    if let Some(rustfmt) = &entorno.rustfmt
-        && formatear(rustfmt, &guion.codigo).is_ok_and(|bueno| bueno != guion.codigo)
-    {
-        fallos.push("el `codigo` no tiene el formato de rustfmt (max_width = 72)".into());
+    if let Some(rustfmt) = &entorno.rustfmt {
+        let archivos = guion.archivos.iter().map(|a| (&a.ruta, &a.contenido));
+        let codigo = "codigo".to_string();
+        for (nombre, codigo) in archivos.chain([(&codigo, &guion.codigo)]) {
+            if formatear(rustfmt, codigo).is_ok_and(|bueno| bueno != *codigo) {
+                fallos.push(format!(
+                    "`{nombre}` no tiene el formato de rustfmt (max_width = 72)"
+                ));
+            }
+        }
     }
     fallos
 }
@@ -300,11 +321,15 @@ fn verificar_jugada(entorno: &Entorno, vista: &memoria::VistaMinijuego) -> Vec<S
 }
 
 fn compilar(entorno: &Entorno, codigo: &str, nativo: bool) -> Hecho {
+    compilar_programa(entorno, &Programa::suelto(codigo.into()), nativo)
+}
+
+fn compilar_programa(entorno: &Entorno, programa: &Programa, nativo: bool) -> Hecho {
     let encargo = Encargo {
         ejecutar: true,
         nativo,
     };
-    compilar_y_ejecutar(entorno, &Programa::suelto(codigo.into()), "", &[], encargo)
+    compilar_y_ejecutar(entorno, programa, "", &[], encargo)
 }
 
 /// Solo cuentan los errores: los avisos, como «unused variable», no cambian el resultado.

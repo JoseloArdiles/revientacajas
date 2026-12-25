@@ -212,7 +212,7 @@ test('de un cambio se cuenta lo que hace el programa con él, y no lo que hacía
 
 test.describe('por qué no eran las demás opciones', () => {
 	type Dicho = Record<string, { estado: string; comentario: string | null }>;
-	const reto = (cuerpo: object) => ({ id: 'R1', cuerpo, fichas: [] }) as unknown as VistaReto;
+	const reto = (cuerpo: object) => ({ id: 'R1', cuerpo, fichas: [], archivos: [] }) as unknown as VistaReto;
 	/** Un motor que ofrece `cuerpo` y de cada opción dice lo suyo. En «¿Compila?», delante va el lado. */
 	const motor = (cuerpo: object, dice: Dicho): Parameters<typeof otrasOpciones>[0] => ({
 		pregunta: () => reto(cuerpo),
@@ -455,7 +455,8 @@ test.describe('lo que se cuenta al probar', () => {
 
 test('al Playground se lleva el programa con sus huecos o su arreglo puestos, y nunca un trozo', () => {
 	const fichas = (...trozos: string[]) => trozos.map((texto) => ({ texto }));
-	const reto = (cuerpo: object, ...trozos: string[]) => ({ cuerpo, fichas: fichas(...trozos) }) as unknown as VistaReto;
+	const reto = (cuerpo: object, ...trozos: string[]) =>
+		({ cuerpo, fichas: fichas(...trozos), archivos: [] }) as unknown as VistaReto;
 	const principio = 'fn main() { let ';
 
 	const hueco = reto({ tipo: 'Hueco', huecos: [{ antes_de: 1 }] }, principio, 'x = 1; }');
@@ -469,6 +470,14 @@ test('al Playground se lleva el programa con sus huecos o su arreglo puestos, y 
 	const escribir = reto({ tipo: 'Escribir' });
 	expect(programaDe(escribir, { tipo: 'Programa', texto: 'fn main() {}' }, undefined)).toBe('fn main() {}');
 	expect(programaDe(reto({ tipo: 'OpcionMultiple' }, 'let x = 1;'), null, undefined)).toBeUndefined();
+
+	// Allí solo cabe un archivo, y con otros *crates*: lo que aquí no compila allí podría compilar.
+	const con = (ruta: string) => ({
+		...reto({ tipo: 'Compila' }, 'fn main() {}'),
+		archivos: [{ ruta, codigo: '' }] as VistaReto['archivos']
+	});
+	expect(programaDe(con('src/tienda.rs'), null, undefined)).toBeUndefined();
+	expect(programaDe(con('Cargo.toml'), null, undefined)).toBeUndefined();
 });
 
 test('los errores del mismo artículo van en una sola ficha, por orden de llegada', () => {

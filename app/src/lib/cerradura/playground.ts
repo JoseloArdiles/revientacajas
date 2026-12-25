@@ -16,13 +16,15 @@ export function enElPlayground(programa: string): string {
 
 /**
  * El programa entero de un reto ya contestado, para llevárselo: el que se ha escrito; el del reto con sus huecos o su
- * arreglo puestos; o el del reto tal cual. `undefined` si no hay ninguno, o si es solo un trozo.
+ * arreglo puestos; o el del reto tal cual. `undefined` si no hay ninguno, si es solo un trozo o si tiene más
+ * archivos: en el Playground cabe uno, y trae sus propios *crates*, no los de este `Cargo.toml`.
  */
 export function programaDe(
-	{ fichas, cuerpo }: VistaReto,
+	{ fichas, archivos, cuerpo }: VistaReto,
 	respuesta: Respuesta | null,
 	solucion: Respuesta | undefined
 ): string | undefined {
+	if (archivos.length > 0) return undefined;
 	let programa = textoDe(fichas);
 	if (respuesta?.tipo === 'Programa') programa = respuesta.texto;
 	else if (solucion?.tipo === 'Programa') programa = solucion.texto;

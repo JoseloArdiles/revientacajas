@@ -597,8 +597,8 @@
           "type": "string"
         },
         "ruta": {
-          "description": "Ruta dentro del proyecto: `src/tienda.rs`. Con `src/lib.rs`, el programa se parte en una\nbiblioteca y un binario, como hace Cargo.",
-          "pattern": "^src/[a-z][a-z0-9_]*\\.rs$",
+          "description": "Ruta dentro del proyecto: `src/tienda.rs`. Con `src/lib.rs`, el programa se parte en una\nbiblioteca y un binario, como hace Cargo. `Cargo.toml` solo se enseña: no se compila.",
+          "pattern": "^(src/[a-z][a-z0-9_]*\\.rs|Cargo\\.toml)$",
           "type": "string"
         }
       },

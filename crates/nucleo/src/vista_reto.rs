@@ -5,7 +5,7 @@ use serde::Serialize;
 
 use crate::baraja::Baraja;
 use crate::contenido::{
-    CodigoMarcado, Cuerpo, Dictamen, ErrorRustc, ModoRespuesta, Reto, RetoId, Salida,
+    ArchivoExtra, CodigoMarcado, Cuerpo, Dictamen, ErrorRustc, ModoRespuesta, Reto, RetoId, Salida,
 };
 use crate::contenido::{Conocida, Linea, TipoPregunta, Vocabulario};
 use crate::evaluar::{ofrecer, ordenar, salida_real, traza};
@@ -19,6 +19,8 @@ pub struct VistaReto {
     pub enunciado: String,
     /// El programa. Vacío si no hay o si la gracia está en ordenarlo.
     pub fichas: Vec<Ficha>,
+    /// Los demás archivos del programa, si tiene más de uno: `src/tienda.rs`, `Cargo.toml`...
+    pub archivos: Vec<ArchivoExtra>,
     pub cuerpo: VistaCuerpo,
 }
 
@@ -248,6 +250,7 @@ impl VistaReto {
             titulo: reto.titulo.clone(),
             enunciado: reto.enunciado.clone(),
             fichas,
+            archivos: reto.archivos.clone(),
             cuerpo,
         }
     }

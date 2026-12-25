@@ -129,7 +129,8 @@ pub fn lineas_maximas(capitulo: u32, es_caja_del_distrito: bool) -> usize {
 pub const COLUMNAS_AVISO: usize = 60;
 pub const COLUMNAS_MAXIMAS: usize = 72;
 
-/// Cosas que no pueden salir en un reto porque cambian entre ejecuciones o equipos (6.8.5).
+/// Cosas que no pueden salir en un reto porque cambian entre ejecuciones o equipos (6.8.5). `rand` no hace falta: aquí se
+/// compila sin Cargo, así que un programa que lo use solo puede enseñar su error.
 const PROHIBIDO_EN_CODIGO: &[(&str, &str)] = &[
     ("std::time", "la hora cambia en cada ejecución"),
     ("SystemTime", "la hora cambia en cada ejecución"),
@@ -138,7 +139,6 @@ const PROHIBIDO_EN_CODIGO: &[(&str, &str)] = &[
         "thread::spawn",
         "los hilos están fuera del temario de la 1.0",
     ),
-    ("rand::", "el azar cambia en cada ejecución"),
     (
         "size_of",
         "el tamaño de los punteros cambia entre 64 bits y el taller (32 bits)",
