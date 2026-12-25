@@ -1,0 +1,44 @@
+# Guion G13-el-molde: una función genérica y las copias que se tallan de ella (C13.1 y C13.9). Compila.
+id = "G13-el-molde"
+titulo = "Un molde y dos copias"
+escena = "insignias"
+codigo = '''
+fn primero<T>(lista: &[T]) -> &T {
+    &lista[0]
+}
+
+fn main() {
+    let pesos = [3, 9, 4];
+    let piezas = ["lima", "yunque"];
+    println!("{}", primero(&pesos));
+    println!("{}", primero(&piezas));
+}
+'''
+resultado = { tipo = "compila", salida = "3\nlima\n" }
+lineas_sin_paso = [
+    { linea = 2, motivo = "coger el primero de una lista vale para cualquier tipo: no hace falta saber nada de `T`" },
+    { linea = 5, motivo = "aquí no se dibuja la bandeja de `main`: lo que importa son los moldes" },
+    { linea = 6, motivo = "una lista de números" },
+    { linea = 7, motivo = "una lista de textos" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "oferta", nombre = "primero", firma = "fn primero<T>" }]
+narracion = "La función es un molde ajustable. `T` es el hueco: todavía no se sabe de qué tipo será."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "tallar", funcion = "primero", tipo = "i32" },
+    { op = "imprimir", texto = "3" },
+]
+narracion = "Aquí la lista es de números. Al compilar, el cerrajero ajusta el molde a `i32` y talla una copia."
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "tallar", funcion = "primero", tipo = "&str" },
+    { op = "imprimir", texto = "lima" },
+]
+narracion = "Con los textos hace falta otra copia, para `&str`. Al ejecutar ya están hechas las dos, y cada llamada usa la suya: no hay que adivinar nada."

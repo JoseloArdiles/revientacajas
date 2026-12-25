@@ -1,0 +1,77 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.36"
+tipo = "hueco"
+titulo = "Lo que trabaja cada cual"
+nivel = "N3"
+conceptos = ["C13.8", "C13.6"]
+estado = "borrador"
+enunciado = "A `turno` le llega la lista de quien trabaja hoy, y dice cuántas horas hace cada cual. ¿Qué va en el hueco?"
+codigo = '''
+trait Oficio {
+    fn horas(&self) -> u32 {
+        8
+    }
+}
+
+struct Tornera;
+struct Vidriero;
+
+impl Oficio for Tornera {}
+
+impl Oficio for Vidriero {
+    fn horas(&self) -> u32 {
+        6
+    }
+}
+
+fn turno(lista: Vec<Box<@@quien@@>>) {
+    for persona in lista {
+        println!("{} horas", persona.horas());
+    }
+}
+
+fn main() {
+    turno(vec![Box::new(Tornera), Box::new(Vidriero)]);
+}
+'''
+libro = "18.2"
+explicacion = """
+[[impl-trait|`impl Oficio`]] es un molde, y en cada llamada se ajusta a **un** tipo: valdría para una lista solo de torneras. Aquí llegan dos
+tipos juntos. Con [[dyn|`dyn Oficio`]] no se dice quién vendrá, sino qué insignia traerá, y caben los dos. La tornera se queda con las 8 horas
+que [[metodo-por-defecto|vienen hechas]], y el vidriero pone las suyas.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos tipos distintos hay en la lista? ¿Y a cuántos se ajusta un molde en cada llamada?" },
+    { herramienta = "rayos_x", texto = "Mira lo que hay dentro de cada `Box`.", lineas = [25] },
+    { herramienta = "chuleta", texto = "En un `Vec<Box<dyn Pieza>>` van juntas una lima y una palanqueta. En un `Vec<Lima>`, solo limas." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+8 horas
+6 horas
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["impl Oficio", "dyn Oficio", "Tornera"]
+
+[[hueco.huecos]]
+id = "quien"
+ancho = 11
+aceptadas = [{ texto = "dyn Oficio" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "impl Oficio"
+malentendido = "impl-y-dyn-son-lo-mismo"
+feedback = "También pide la insignia, pero se ajusta a un solo tipo, el de la primera pieza. El `Vidriero` ya no entra."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 25 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "Tornera"
+malentendido = "un-estante-un-solo-tipo"
+feedback = "Así solo entran torneras, y en la lista hay también un vidriero."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 25 }]

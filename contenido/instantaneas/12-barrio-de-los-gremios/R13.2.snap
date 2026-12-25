@@ -1,0 +1,41 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.2. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.2-el-examen-de-ingreso.toml
+---
+{
+  "reto": "R13.2",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0046",
+          "mensaje": "not all trait items implemented, missing: `precio`",
+          "linea": 8,
+          "columna": 1,
+          "texto": "error[E0046]: not all trait items implemented, missing: `precio`\n --> src/main.rs:8:1\n  |\n3 |     fn precio(&self) -> u32;\n  |     ------------------------ `precio` from trait\n...\n8 | impl Herramienta for Ganzua {\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing `precio` in implementation",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "missing `precio` in implementation",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`precio` from trait",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "implement the missing item: `fn precio(&self) -> u32 { todo!() }`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+#:schema ../../../esquema/reto.schema.json
+# Segundo paso de J13m. Son tres líneas, y cada una enseña una cosa: un precio propio, el que viene hecho y los dígitos que no están. Lo que
+# imprime lo dice R13.49, que por eso va detrás.
+id = "R13.48"
+tipo = "predecir_salida"
+titulo = "Lo que hace cada tecla"
+nivel = "N2"
+conceptos = ["C13.5", "C13.8", "C13.4"]
+estado = "borrador"
+enunciado = "Los tres exámenes están completos. La mochila saca sus herramientas de una en una, y todas se usan con la misma caja. ¿Qué imprime este programa?"
+codigo = '''
+struct Caja {
+    codigo: Vec<u8>,
+    intentos: u32,
+}
+
+trait Herramienta {
+    fn tecla(&self) -> char;
+    fn usar(&self, caja: &mut Caja) -> String;
+    fn precio(&self) -> u32 { 50 }
+}
+
+struct Estetoscopio;
+struct Silenciador;
+struct RayosX;
+
+impl Herramienta for Estetoscopio {
+    fn tecla(&self) -> char { 'e' }
+    fn precio(&self) -> u32 { 40 }
+    fn usar(&self, caja: &mut Caja) -> String {
+        format!("El primer dígito es {}", caja.codigo[0])
+    }
+}
+
+impl Herramienta for Silenciador {
+    fn tecla(&self) -> char { 's' }
+    fn usar(&self, caja: &mut Caja) -> String {
+        caja.intentos += 3;
+        format!("Ahora tienes {} intentos", caja.intentos)
+    }
+}
+
+impl Herramienta for RayosX {
+    fn tecla(&self) -> char { 'r' }
+    fn precio(&self) -> u32 { 70 }
+    fn usar(&self, caja: &mut Caja) -> String {
+        let mut faltan = Vec::new();
+        for d in 0..10 {
+            let esta = caja.codigo.contains(&d);
+            if !esta && faltan.len() < 3 {
+                faltan.push(d.to_string());
+            }
+        }
+        format!("No están: {}", faltan.join(", "))
+    }
+}
+
+fn main() {
+    let mochila: Vec<Box<dyn Herramienta>> = vec![
+        Box::new(Estetoscopio),
+        Box::new(Silenciador),
+        Box::new(RayosX),
+    ];
+    let codigo = vec![0, 1, 4];
+    let mut caja = Caja { codigo, intentos: 5 };
+    for h in &mochila {
+        let dice = h.usar(&mut caja);
+        println!("{} {}: {dice}", h.tecla(), h.precio());
+    }
+}
+'''
+libro = "18.2"
+explicacion = """
+El silenciador no escribe su precio y se queda con el que [[metodo-por-defecto|viene hecho]], 50; los otros dos ponen el suyo. La caja le
+llega con 5 intentos y sale con 8. Los rayos X van del 0 al 9 y apuntan los que no están, hasta tener tres: el 0 y el 1 sí están. `main` hace lo
+mismo con las tres, y cada una responde a su manera.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada línea empieza por una tecla y un precio. ¿Quién no ha escrito el suyo?" },
+    { herramienta = "rayos_x", texto = "De aquí salen el precio que falta, los intentos y los dígitos que se apuntan.", lineas = [9, 27, 39] },
+    { herramienta = "chuleta", texto = "Con el código 3, 0, 2 y 9 intentos saldrían `El primer dígito es 3`, `Ahora tienes 12 intentos` y `No están: 1, 4, 5`." },
+]
+
+[verificacion]
+resultado = "compila"
+rustfmt = false
+motivo_formato = "Los métodos que solo entregan un valor van en una línea: con el formato de rustfmt el programa pasaría de las 60 líneas que caben."
+salida = '''
+e 40: El primer dígito es 0
+s 50: Ahora tienes 8 intentos
+r 70: No están: 2, 3, 5
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+e 40: El primer dígito es 0
+s 0: Ahora tienes 8 intentos
+r 70: No están: 2, 3, 5
+'''
+malentendido = "lo-que-no-se-escribe-sale-vacio"
+feedback = "El silenciador no escribe su precio, pero no por eso vale 0. La insignia ya trae uno hecho: mira su cuerpo."
+
+[[predecir_salida.conocidas]]
+salida = '''
+e 50: El primer dígito es 0
+s 50: Ahora tienes 8 intentos
+r 50: No están: 2, 3, 5
+'''
+malentendido = "lo-que-viene-hecho-no-se-cambia"
+feedback = "Las frases están bien. Pero el estetoscopio y los rayos X escriben su propio `precio`, y entonces manda el suyo."
+
+[[predecir_salida.conocidas]]
+salida = '''
+e 40: El primer dígito es 0
+s 50: Ahora tienes 8 intentos
+r 70: No están: 2, 3, 5, 6, 7, 8, 9
+'''
+malentendido = "la-y-se-conforma-con-una"
+feedback = "Esos no están, es verdad. Pero con `&&` se tienen que cumplir las dos: que el dígito no esté, y que haya menos de tres apuntados."

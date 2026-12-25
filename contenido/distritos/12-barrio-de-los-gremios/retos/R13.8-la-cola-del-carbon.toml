@@ -1,0 +1,65 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.8"
+tipo = "compila"
+titulo = "La cola del carbón"
+nivel = "N1"
+conceptos = ["C13.1"]
+estado = "borrador"
+enunciado = "En la cola del carbón se cuentan los sacos, y también las iniciales de quien espera. ¿Compila este programa?"
+codigo = '''
+fn cuantos(cola: &[T]) -> usize {
+    cola.len()
+}
+
+fn main() {
+    let sacos = [40, 40, 25];
+    let iniciales = ['N', 'R'];
+    println!("{} {}", cuantos(&sacos), cuantos(&iniciales));
+}
+'''
+libro = "10.1"
+explicacion = """
+Falta anunciar el hueco, detrás del nombre: `fn cuantos<T>(cola: &[T])`. Sin ese `<T>`, el Escribano busca un tipo que se llame `T`, y no lo hay:
+artículo E0425. Con él, el programa imprime `3 2`. Los tipos de verdad no se escriben en la función, porque los pone cada llamada: en la
+primera, `T` es `i32`, y en la segunda, `char`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`u32`, `char`, `String`... ¿Es `T` uno de los tipos de Rust?" },
+    { herramienta = "rayos_x", texto = "En esta firma hay una `T`. ¿De dónde sale?", lineas = [1] },
+    { herramienta = "chuleta", texto = "`fn girar<P>(a: P, b: P) -> (P, P)` anuncia su hueco con otra letra, y gira números, letras o textos." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 1 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Una función no puede contar números y también letras"
+malentendido = "una-funcion-para-un-solo-tipo"
+feedback = "Para eso están los genéricos: el molde se ajusta en cada llamada. Aquí lo que falta es anunciar el hueco."
+
+[[compila.motivos]]
+texto = "Nadie ha dicho que `T` sea el hueco de un molde"
+correcto = true
+
+[[compila.motivos]]
+texto = "Falta la lista de los tipos que admite: `<i32, char>`"
+malentendido = "el-molde-lleva-los-tipos-de-hoy"
+feedback = "Algo falta entre `<>`, pero no una lista, sino el nombre del hueco. Los tipos los pone cada llamada."
+
+[[compila.salidas]]
+salida = '''
+3 2
+'''
+malentendido = "la-t-se-entiende-sola"
+feedback = "Eso saldría con `<T>` detrás del nombre. Sin anunciarla, `T` es un tipo que no existe."
+
+[[compila.salidas]]
+salida = '''
+2 1
+'''
+malentendido = "len-es-el-ultimo-hueco"
+feedback = "`len()` cuenta lo que hay, y son tres sacos y dos iniciales. Pero antes hay algo que no deja compilar."

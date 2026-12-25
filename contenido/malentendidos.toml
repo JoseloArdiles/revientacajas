@@ -2924,3 +2924,261 @@ id = "el-motivo-lleva-lo-que-entro"
 concepto = "C12.8"
 descripcion = "Cree que el dato que lleva un motivo es siempre el que ha recibido la función."
 cuaderno = "Un motivo lleva lo que le ponga quien lo crea: `Err(Fallo::Sobran(n - 10))` lleva lo que sobra, y no `n`."
+
+[[malentendido]]
+id = "el-molde-lleva-los-tipos-de-hoy"
+concepto = "C13.1"
+descripcion = "Cree que entre `<>`, detrás del nombre de una función, va la lista de los tipos con los que se usará."
+cuaderno = "Detrás del nombre va el hueco, `<T>`. Los tipos de verdad los pone cada llamada."
+
+[[malentendido]]
+id = "la-t-se-entiende-sola"
+concepto = "C13.1"
+descripcion = "Cree que basta con escribir `T` en una firma para que sea un genérico, sin anunciarla antes."
+cuaderno = "El hueco se anuncia detrás del nombre: `fn cuantos<T>(...)`. Sin eso, `T` es un tipo que no existe."
+
+[[malentendido]]
+id = "una-funcion-para-un-solo-tipo"
+concepto = "C13.1"
+descripcion = "Cree que una función solo puede trabajar con un tipo, y que para otro hay que escribirla otra vez."
+cuaderno = "Un genérico sirve para muchos tipos: en cada llamada, su hueco se ajusta a uno."
+
+[[malentendido]]
+id = "un-generico-acepta-cualquier-cosa"
+concepto = "C13.1"
+descripcion = "Cree que `T` es un tipo más, en el que cabe cualquier cosa."
+cuaderno = "`T` no es un tipo en el que quepa todo: es un hueco, y en cada uso lo ocupa un tipo concreto."
+
+[[malentendido]]
+id = "t-son-dos-tipos-a-la-vez"
+concepto = "C13.2"
+descripcion = "Cree que en un mismo `struct` una `T` puede ser un tipo en un campo y otro en el siguiente."
+cuaderno = "En cada uso, todas las `T` son el mismo tipo. Para dos tipos hacen falta dos letras: `Par<T, U>`."
+
+[[malentendido]]
+id = "un-hueco-por-cada-campo"
+concepto = "C13.2"
+descripcion = "Cree que entre `<>` va el tipo de cada campo del `struct`, sea o no un hueco."
+cuaderno = "Entre `<>` va un tipo por cada hueco del molde. Los campos con su tipo ya puesto no cuentan."
+
+[[malentendido]]
+id = "un-tipo-por-cada-valor"
+concepto = "C13.2"
+descripcion = "Cree que entre `<>` va un tipo por cada valor que se guarda, y no uno por cada hueco."
+cuaderno = "Un `Vec` tiene un solo hueco, lleve un valor o cien: con decimales, es un `Vec<f64>`."
+
+[[malentendido]]
+id = "dos-letras-dos-tipos-distintos"
+concepto = "C13.2"
+descripcion = "Cree que en un `Par<T, U>` los dos huecos tienen que ser de tipos distintos."
+cuaderno = "Dos letras permiten dos tipos, pero no los exigen: un `Par<i32, i32>` vale."
+
+[[malentendido]]
+id = "el-primer-uso-fija-la-t"
+concepto = "C13.2"
+descripcion = "Cree que el primer uso de un genérico decide su `T` para el resto del programa."
+cuaderno = "Cada uso ajusta el molde por su cuenta: en el mismo programa caben un `Par<i32>` y un `Par<char>`."
+
+[[malentendido]]
+id = "con-t-se-puede-todo"
+concepto = "C13.3"
+descripcion = "Cree que con un `T` se puede comparar, sumar o imprimir sin pedir nada."
+cuaderno = "Con un `T` solo se puede hacer lo que pida la firma. Para comparar, `T: PartialOrd`."
+
+[[malentendido]]
+id = "comparar-es-una-sola-insignia"
+concepto = "C13.3"
+descripcion = "Cree que con `PartialEq` ya se puede comparar de cualquier manera, también con `<` y con `>`."
+cuaderno = "Son dos insignias: `PartialEq` es la de `==`, y `PartialOrd`, la de `<` y `>`."
+
+[[malentendido]]
+id = "un-trait-es-una-clase"
+concepto = "C13.4"
+descripcion = "Cree que un *trait* es una clase, y que quien lo implementa hereda de él datos o métodos."
+cuaderno = "Un *trait* es una insignia: dice lo que hay que saber hacer. No da datos ni parentesco."
+
+[[malentendido]]
+id = "el-impl-hace-la-lista"
+concepto = "C13.4"
+descripcion = "Cree que el `impl` decide qué hay que saber hacer para llevar la insignia."
+cuaderno = "La lista la pone el *trait*. El `impl` demuestra lo que hay en ella, ni más ni menos."
+
+[[malentendido]]
+id = "sin-datos-no-hay-metodos"
+concepto = "C13.4"
+descripcion = "Cree que un `struct` sin campos no puede tener métodos ni implementar un *trait*."
+cuaderno = "Un `struct` sin datos también puede llevar insignias y tener métodos."
+
+[[malentendido]]
+id = "lo-que-viene-hecho-se-escribe"
+concepto = "C13.5"
+descripcion = "Cree que el `impl` tiene que escribir también los métodos que el *trait* ya trae hechos."
+cuaderno = "Lo que viene hecho con el *trait* no hay que escribirlo. Se escribe solo para hacerlo de otra manera."
+
+[[malentendido]]
+id = "un-trait-no-lleva-cuerpos"
+concepto = "C13.5"
+descripcion = "Cree que en un *trait* solo puede haber firmas, y nunca un método con su cuerpo."
+cuaderno = "Un *trait* también puede traer un método hecho, con su cuerpo entre llaves."
+
+[[malentendido]]
+id = "lo-que-no-se-escribe-sale-vacio"
+concepto = "C13.5"
+descripcion = "Cree que un método que el `impl` no escribe no hace nada, o da un valor vacío."
+cuaderno = "Un método que el `impl` no escribe hace lo que diga el del *trait*."
+
+[[malentendido]]
+id = "derive-vale-para-cualquier-trait"
+concepto = "C13.7"
+descripcion = "Cree que `#[derive]` sirve para cualquier *trait*, también para `Display`."
+cuaderno = "`#[derive]` hace lo que se puede hacer campo por campo, como `Debug` o `Clone`. `Display` lo escribes tú."
+
+[[malentendido]]
+id = "copy-viene-de-serie"
+concepto = "C13.7"
+descripcion = "Cree que un tipo propio se fotocopia solo si es pequeño o si dentro solo lleva números."
+cuaderno = "`Copy` se pide, con `#[derive(Clone, Copy)]`. No depende del tamaño ni de lo que haya dentro."
+
+[[malentendido]]
+id = "debug-escribe-la-ruta-entera"
+concepto = "C13.7"
+descripcion = "Cree que `{:?}` escribe una variante con el nombre de su `enum` delante, como en el código."
+cuaderno = "`{:?}` escribe solo la variante: `Hucha`, y no `TipoCaja::Hucha`."
+
+[[malentendido]]
+id = "un-mismo-enum-es-igual"
+concepto = "C13.7"
+descripcion = "Cree que dos valores del mismo `enum` son iguales aunque sean variantes distintas."
+cuaderno = "`==` mira la variante, y no solo el `enum`: `Hucha` y `Banco` son distintas."
+
+[[malentendido]]
+id = "el-generico-decide-al-ejecutar"
+concepto = "C13.9"
+descripcion = "Cree que un genérico averigua con qué tipo trabaja mientras el programa se ejecuta."
+cuaderno = "El tipo de cada llamada se sabe al compilar. Al ejecutar, cada copia del molde ya está tallada."
+
+[[malentendido]]
+id = "una-copia-por-llamada"
+concepto = "C13.9"
+descripcion = "Cree que se talla una copia del genérico por cada llamada, y no por cada tipo."
+cuaderno = "Hay una copia por cada tipo. Dos llamadas con números usan la misma."
+
+[[malentendido]]
+id = "la-t-es-un-tipo-que-falta"
+concepto = "C13.1"
+descripcion = "Cree que `T` es el nombre de un tipo que nadie ha definido."
+cuaderno = "`T` no falta en ningún sitio: `<T>` la presenta, y cada uso le pone un tipo."
+
+[[malentendido]]
+id = "la-firma-del-trait-esta-a-medias"
+concepto = "C13.4"
+descripcion = "Cree que a un método de un *trait* que acaba en `;` le falta el cuerpo."
+cuaderno = "En un *trait*, una firma que acaba en `;` es lo que se pide. El cuerpo lo pone cada `impl`."
+
+[[malentendido]]
+id = "el-examen-pide-solo-lo-que-se-usa"
+concepto = "C13.4"
+descripcion = "Cree que basta con implementar los métodos del *trait* que el programa llega a usar."
+cuaderno = "El examen pide todo lo que el *trait* no trae hecho, lo use alguien o no."
+
+[[malentendido]]
+id = "lo-que-viene-hecho-no-se-cambia"
+concepto = "C13.5"
+descripcion = "Cree que el método que trae hecho el *trait* manda siempre, aunque el `impl` escriba el suyo."
+cuaderno = "Si el `impl` escribe el método, manda el suyo. El que trae el *trait* es para quien no lo escribe."
+
+[[malentendido]]
+id = "el-metodo-propio-se-suma"
+concepto = "C13.5"
+descripcion = "Cree que se ejecutan los dos métodos, el que trae el *trait* y el que escribe el `impl`."
+cuaderno = "Se ejecuta uno: el del `impl`, si lo hay, y si no, el que trae el *trait*."
+
+[[malentendido]]
+id = "impl-no-va-en-un-parametro"
+concepto = "C13.6"
+descripcion = "Cree que `impl` solo sirve para abrir un bloque, y que no puede ir en un parámetro."
+cuaderno = "`h: &impl Herramienta` pide una insignia: es la forma corta de `<T: Herramienta>(h: &T)`."
+
+[[malentendido]]
+id = "println-escribe-en-el-cartel"
+concepto = "C13.7"
+descripcion = "Cree que el `println!` que se escribe dentro de `fmt` acaba en su `f`, y no en la pantalla."
+cuaderno = "`println!` escribe siempre en la pantalla. Para escribir en `f` está `write!(f, ...)`."
+
+[[malentendido]]
+id = "solo-se-prestan-variables"
+concepto = "C06.1"
+descripcion = "Cree que solo se puede prestar lo que está guardado en una variable."
+cuaderno = "También se presta un valor suelto: `let n = &42;` compila."
+
+[[malentendido]]
+id = "clone-copia-al-asignar"
+concepto = "C13.7"
+descripcion = "Cree que con la insignia `Clone` ya se copia al asignar, sin llamar a `.clone()`."
+cuaderno = "`Clone` trae `.clone()`, y hay que llamarlo. Para fotocopiarse con `let` hace falta `Copy`."
+
+[[malentendido]]
+id = "partial-eq-hace-dos-iguales"
+concepto = "C13.7"
+descripcion = "Cree que `PartialEq` sirve para sacar un valor igual que otro."
+cuaderno = "`PartialEq` compara con `==` dos valores que ya existen. Para sacar otro están `Clone` y `Copy`."
+
+[[malentendido]]
+id = "la-firma-del-examen-se-cambia"
+concepto = "C13.4"
+descripcion = "Cree que el `impl` puede cambiar la firma que pide el *trait*, si el método hace lo mismo."
+cuaderno = "En el examen va la firma del *trait*, tal cual: los mismos parámetros, los mismos pases y el mismo tipo."
+
+[[malentendido]]
+id = "un-solo-impl-por-tipo"
+concepto = "C13.4"
+descripcion = "Cree que un tipo solo puede tener un bloque `impl`."
+cuaderno = "Un tipo puede tener varios `impl`: el de lo suyo, y otro por cada insignia."
+
+[[malentendido]]
+id = "el-hueco-se-llama-como-la-insignia"
+concepto = "C13.3"
+descripcion = "Cree que la insignia se pide poniendo su nombre entre `<>`, y no ve que así solo da nombre al hueco."
+cuaderno = "`<T: Oficio>` dice dos cosas: el hueco se llama `T`, y se le pide la insignia `Oficio`. `<Oficio>` solo le pone nombre."
+
+[[malentendido]]
+id = "basta-con-una-insignia"
+concepto = "C13.3"
+descripcion = "Cree que basta con llevar una de las insignias que la firma pide con `+`."
+cuaderno = "`T: PartialOrd + Display` pide las dos: con una sola no se entra."
+
+[[malentendido]]
+id = "derive-vale-tambien-para-los-campos"
+concepto = "C13.7"
+descripcion = "Cree que con el `#[derive]` de un `struct` ya llevan la insignia los tipos de sus campos."
+cuaderno = "`#[derive]` examina campo por campo: el tipo de cada uno tiene que llevar ya la insignia."
+
+[[malentendido]]
+id = "un-estante-un-solo-tipo"
+concepto = "C13.8"
+descripcion = "Cree que en un `Vec<Box<dyn Trait>>` todas las piezas tienen que ser del mismo tipo."
+cuaderno = "En un `Vec<Box<dyn Oficio>>` caben tipos distintos: basta con que cada uno lleve la insignia."
+
+[[malentendido]]
+id = "sin-box-tambien-cabe"
+concepto = "C13.8"
+descripcion = "Cree que en un `Vec<Box<dyn Trait>>` se guarda la pieza a secas, sin meterla en un `Box`."
+cuaderno = "En ese estante solo hay llaves. `Box::new(...)` deja la pieza en una taquilla y te da la suya."
+
+[[malentendido]]
+id = "impl-y-dyn-son-lo-mismo"
+concepto = "C13.8"
+descripcion = "Cree que `impl Trait` deja juntar tipos distintos, igual que `dyn Trait`."
+cuaderno = "`impl Oficio` es un solo tipo en cada llamada. Para juntar varios hace falta `dyn Oficio`."
+
+[[malentendido]]
+id = "si-compila-el-examen-esta-bien"
+concepto = "C13.4"
+descripcion = "Cree que el método hace lo que promete su nombre si el `impl` compila."
+cuaderno = "En un examen, el Escribano comprueba las firmas. Que el método haga lo que promete es cosa de quien lo escribe."
+
+[[malentendido]]
+id = "la-insignia-ya-es-un-tipo"
+concepto = "C13.8"
+descripcion = "Cree que el nombre de un *trait* se puede poner a secas donde va un tipo: `Box<Oficio>`."
+cuaderno = "Un *trait* no es un tipo. `dyn Oficio` sí: vale por cualquiera que lleve esa insignia."

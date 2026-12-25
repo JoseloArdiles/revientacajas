@@ -1,0 +1,129 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.9. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.9-lo-que-cabe-en-la-funda.toml
+---
+{
+  "reto": "R13.9",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "R 2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta tipo=T",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `T` in this scope",
+          "linea": 7,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find type `T` in this scope\n --> src/main.rs:7:22\n  |\n7 |     let marca: Funda<T> = Funda {\n  |                      ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta tipo=char, u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0107",
+          "mensaje": "struct takes 1 generic argument but 2 generic arguments were supplied",
+          "linea": 7,
+          "columna": 16,
+          "texto": "error[E0107]: struct takes 1 generic argument but 2 generic arguments were supplied\n --> src/main.rs:7:16\n  |\n7 |     let marca: Funda<char, u32> = Funda {\n  |                ^^^^^     ----- help: remove the unnecessary generic argument\n  |                |\n  |                expected 1 generic argument\n  |\nnote: struct defined here, with 1 generic parameter: `T`\n --> src/main.rs:1:8\n  |\n1 | struct Funda<T> {\n  |        ^^^^^ -",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected 1 generic argument",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "struct defined here, with 1 generic parameter: `T`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove the unnecessary generic argument"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas tipo=char",
+      "compila": true,
+      "salida": "R 2\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas tipo=T",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `T` in this scope",
+          "linea": 7,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find type `T` in this scope\n --> src/main.rs:7:22\n  |\n7 |     let marca: Funda<T> = Funda {\n  |                      ^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas tipo=char, u32",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0107",
+          "mensaje": "struct takes 1 generic argument but 2 generic arguments were supplied",
+          "linea": 7,
+          "columna": 16,
+          "texto": "error[E0107]: struct takes 1 generic argument but 2 generic arguments were supplied\n --> src/main.rs:7:16\n  |\n7 |     let marca: Funda<char, u32> = Funda {\n  |                ^^^^^     ----- help: remove the unnecessary generic argument\n  |                |\n  |                expected 1 generic argument\n  |\nnote: struct defined here, with 1 generic parameter: `T`\n --> src/main.rs:1:8\n  |\n1 | struct Funda<T> {\n  |        ^^^^^ -",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected 1 generic argument",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "struct defined here, with 1 generic parameter: `T`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove the unnecessary generic argument"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

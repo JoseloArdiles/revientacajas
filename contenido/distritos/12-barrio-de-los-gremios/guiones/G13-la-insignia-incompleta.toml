@@ -1,0 +1,45 @@
+# Guion G13-la-insignia-incompleta: a un `impl` le falta un método (C13.4). Es el programa de R13.2. E0046.
+id = "G13-la-insignia-incompleta"
+titulo = "La insignia de las herramientas"
+escena = "insignias"
+codigo = '''
+trait Herramienta {
+    fn nombre(&self) -> String;
+    fn precio(&self) -> u32;
+}
+
+struct Ganzua;
+
+impl Herramienta for Ganzua {
+    fn nombre(&self) -> String {
+        String::from("ganzúa")
+    }
+}
+
+fn main() {
+    println!("{}", Ganzua.nombre());
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0046", linea = 8 }] }
+lineas_sin_paso = [
+    { linea = 2, motivo = "una habilidad de la insignia: sale con la línea 1" },
+    { linea = 3, motivo = "una habilidad de la insignia: sale con la línea 1" },
+    { linea = 6, motivo = "el tipo que se va a examinar" },
+    { linea = 9, motivo = "la firma que pide la insignia" },
+    { linea = 10, motivo = "el Escribano ya ha parado en la línea 8" },
+    { linea = 14, motivo = "el Escribano ya ha parado en la línea 8" },
+    { linea = 15, motivo = "el Escribano ya ha parado en la línea 8" },
+]
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "insignia", nombre = "Herramienta", exige = [{ metodo = "nombre", linea = 2 }, { metodo = "precio", linea = 3 }] },
+]
+narracion = "La insignia pide dos habilidades. Ninguna viene hecha: las dos acaban en punto y coma, sin nada dentro."
+hipotesis = "Quien quiera llevarla tiene que demostrar las dos. ¿Las demuestra?"
+
+[[paso]]
+linea = 8
+ops = [{ op = "otorgar", insignia = "Herramienta", a = "Ganzua", metodos = ["nombre"] }]
+narracion = "En el examen solo está `nombre`. La casilla de `precio` se queda vacía y no hay insignia, aunque `main` no vaya a usarla nunca. Artículo E0046."

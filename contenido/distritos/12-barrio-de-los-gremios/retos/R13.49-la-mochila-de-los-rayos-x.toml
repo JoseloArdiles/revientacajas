@@ -1,0 +1,114 @@
+#:schema ../../../esquema/reto.schema.json
+# Último paso de J13m: dice lo que tiene que salir. La zona es solo lo que va dentro de `Box<>`, para que el arreglo sea corto y no haya que
+# escribir los signos de alrededor. La forma equivocada es la de la última herramienta, y así el Escribano se queja de las dos primeras.
+id = "R13.49"
+tipo = "arreglar"
+titulo = "La mochila de los rayos X"
+nivel = "N2"
+conceptos = ["C13.8", "C13.4"]
+estado = "borrador"
+enunciado = "El Palanca ha cosido la mochila con la forma de los rayos X, y las otras dos herramientas no caben. ¿Cómo tiene que quedar la zona marcada?"
+codigo = '''
+struct Caja {
+    codigo: Vec<u8>,
+    intentos: u32,
+}
+
+trait Herramienta {
+    fn tecla(&self) -> char;
+    fn usar(&self, caja: &mut Caja) -> String;
+    fn precio(&self) -> u32 { 50 }
+}
+
+struct Estetoscopio;
+struct Silenciador;
+struct RayosX;
+
+impl Herramienta for Estetoscopio {
+    fn tecla(&self) -> char { 'e' }
+    fn precio(&self) -> u32 { 40 }
+    fn usar(&self, caja: &mut Caja) -> String {
+        format!("El primer dígito es {}", caja.codigo[0])
+    }
+}
+
+impl Herramienta for Silenciador {
+    fn tecla(&self) -> char { 's' }
+    fn usar(&self, caja: &mut Caja) -> String {
+        caja.intentos += 3;
+        format!("Ahora tienes {} intentos", caja.intentos)
+    }
+}
+
+impl Herramienta for RayosX {
+    fn tecla(&self) -> char { 'r' }
+    fn precio(&self) -> u32 { 70 }
+    fn usar(&self, caja: &mut Caja) -> String {
+        let mut faltan = Vec::new();
+        for d in 0..10 {
+            let esta = caja.codigo.contains(&d);
+            if !esta && faltan.len() < 3 {
+                faltan.push(d.to_string());
+            }
+        }
+        format!("No están: {}", faltan.join(", "))
+    }
+}
+
+fn main() {
+    let mochila: Vec<Box<@@pieza:RayosX@@>> = vec![
+        Box::new(Estetoscopio),
+        Box::new(Silenciador),
+        Box::new(RayosX),
+    ];
+    let codigo = vec![0, 1, 4];
+    let mut caja = Caja { codigo, intentos: 5 };
+    for h in &mochila {
+        let dice = h.usar(&mut caja);
+        println!("{} {}: {dice}", h.tecla(), h.precio());
+    }
+}
+'''
+libro = "18.2"
+explicacion = """
+[[dyn|`dyn Herramienta`]] quiere decir «cualquier tipo que lleve esa insignia». Las tres la llevan, y por eso caben juntas. Como cada una ocupa
+lo suyo, en la mochila no van ellas, sino sus llaves: eso es lo que da [[box|`Box::new`]]. Si mañana llega otra herramienta, se examina y entra:
+`main` no cambia.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Las tres son tipos distintos. ¿Qué tienen en común?" },
+    { herramienta = "rayos_x", texto = "`h` solo hace tres cosas, y las tres se piden en el mismo sitio.", lineas = [6, 56, 57] },
+    { herramienta = "chuleta", texto = "Con `trait Sonar`, un estante para timbres y campanas es `Vec<Box<dyn Sonar>>`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+rustfmt = false
+motivo_formato = "Los métodos que solo entregan un valor van en una línea: con el formato de rustfmt el programa pasaría de las 60 líneas que caben."
+errores = [{ codigo = "E0308", linea = 49 }, { codigo = "E0308", linea = 50 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+e 40: El primer dígito es 0
+s 50: Ahora tienes 8 intentos
+r 70: No están: 2, 3, 5
+'''
+
+[[arreglar.arreglos]]
+zonas = { pieza = "dyn Herramienta" }
+recomendado = true
+
+[[arreglar.incorrectos]]
+zonas = { pieza = "Herramienta" }
+malentendido = "la-insignia-ya-es-un-tipo"
+feedback = "Es la insignia que hace falta, pero una insignia no es un tipo. Con `dyn` delante, vale por cualquiera que la lleve."
+resultado = "no_compila"
+errores = [{ codigo = "E0782", linea = 48 }]
+
+[[arreglar.incorrectos]]
+zonas = { pieza = "Estetoscopio" }
+malentendido = "un-estante-un-solo-tipo"
+feedback = "Ahora caben los estetoscopios, y se quedan fuera las otras dos. Mientras pidas una forma, solo entrará esa."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 50 }, { codigo = "E0308", linea = 51 }]

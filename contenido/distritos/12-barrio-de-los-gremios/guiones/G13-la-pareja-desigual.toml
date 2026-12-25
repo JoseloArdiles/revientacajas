@@ -1,0 +1,43 @@
+# Guion G13-la-pareja-desigual: `T` es un solo tipo en cada uso (C13.2). Es el programa de R13.5. E0308.
+id = "G13-la-pareja-desigual"
+titulo = "Dos pesos en la balanza"
+escena = "insignias"
+codigo = '''
+struct Par<T> {
+    izquierda: T,
+    derecha: T,
+}
+
+fn main() {
+    let p = Par {
+        izquierda: 4,
+        derecha: 2.5,
+    };
+    println!("{} {}", p.izquierda, p.derecha);
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0308", linea = 9 }] }
+lineas_sin_paso = [
+    { linea = 2, motivo = "un campo del molde: sale con la línea 1" },
+    { linea = 3, motivo = "un campo del molde: sale con la línea 1" },
+    { linea = 6, motivo = "aquí no se dibuja la bandeja de `main`" },
+    { linea = 11, motivo = "el Escribano ya ha parado en la línea 9" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "oferta", nombre = "Par", firma = "struct Par<T>" }]
+narracion = "Un molde con un solo hueco, `T`, que sale en los dos campos."
+
+[[paso]]
+linea = 7
+ops = [{ op = "tallar", funcion = "Par", tipo = "i32" }]
+narracion = "El primer campo lleva un `4`. Con eso el molde ya está ajustado: en este `Par`, `T` es un entero."
+hipotesis = "Falta el segundo campo. ¿Qué tipo tiene que llevar?"
+
+[[paso]]
+linea = 9
+ops = [
+    { op = "rechazar", codigo = "E0308", mensaje = "el molde ya está ajustado a un entero, y `2.5` lleva decimales." },
+]
+narracion = "`2.5` no es un entero, y el hueco es el mismo para los dos campos. Artículo E0308. Con `4.0` sí encaja; y si de verdad hacen falta dos tipos, el molde necesita dos huecos: `Par<T, U>`."

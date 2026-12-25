@@ -1056,3 +1056,147 @@ metafora = "el traductor de telegramas"
 definicion = "Lo que usa `?` para cambiar un error por el que promete la firma. Si no sabe cambiarlo, no compila."
 libro = "9.2"
 distrito = "11-correos-y-telegrafos"
+
+[[termino]]
+id = "generico"
+termino = "genérico"
+original = "generic"
+metafora = "un molde ajustable"
+definicion = "Una función o un tipo con un hueco, `<T>`, que en cada uso se ajusta a un tipo."
+libro = "10.1"
+distrito = "12-barrio-de-los-gremios"
+
+[[termino]]
+id = "parametro-de-tipo"
+termino = "parámetro de tipo (`T`)"
+original = "type parameter"
+metafora = "el hueco del molde"
+definicion = "El nombre que se da, entre `<>`, a un tipo que todavía no se sabe. En cada uso es uno solo."
+libro = "10.1"
+distrito = "12-barrio-de-los-gremios"
+
+[[termino]]
+id = "monomorfizacion"
+termino = "monomorfización"
+original = "monomorphization"
+metafora = "tallar una copia por cada tipo"
+definicion = "Hacer, al compilar, una copia de cada genérico por cada tipo con el que se usa."
+libro = "10.1"
+distrito = "12-barrio-de-los-gremios"
+
+[[termino]]
+id = "trait"
+termino = "trait"
+original = "trait"
+metafora = "una insignia de gremio"
+definicion = "La lista de métodos que promete tener quien lo implementa. No da datos ni parentesco."
+libro = "10.2"
+distrito = "12-barrio-de-los-gremios"
+
+[[termino]]
+id = "impl-for"
+termino = "`impl ... for ...`"
+original = "trait implementation"
+metafora = "el examen del gremio"
+definicion = "El bloque en el que un tipo demuestra, método por método, que cumple lo que pide un *trait*."
+libro = "10.2"
+distrito = "12-barrio-de-los-gremios"
+
+[[termino]]
+id = "metodo-por-defecto"
+termino = "método por defecto"
+original = "default implementation"
+metafora = "lo que viene con la insignia"
+definicion = "El que un *trait* ya trae escrito. Se usa ese, si el tipo no pone el suyo."
+libro = "10.2"
+distrito = "12-barrio-de-los-gremios"
+
+[[termino]]
+id = "restriccion"
+termino = "restricción"
+original = "trait bound"
+metafora = "una oferta «solo con la insignia»"
+definicion = "Lo que se le exige a un genérico: con `T: PartialOrd`, solo valen los tipos que se pueden comparar."
+libro = "10.2"
+distrito = "12-barrio-de-los-gremios"
+
+[[termino]]
+id = "where"
+termino = "`where`"
+original = "where clause"
+metafora = "la misma oferta, escrita debajo"
+definicion = "El sitio, detrás de la firma, donde se escribe lo que se le exige a cada `T`, si arriba no cabe."
+libro = "10.2"
+distrito = "12-barrio-de-los-gremios"
+
+[[termino]]
+id = "impl-trait"
+termino = "`impl Trait` en un parámetro"
+original = "impl Trait"
+metafora = "la oferta, en corto"
+definicion = "La forma corta de pedir un tipo que lleve cierta insignia: `quien: &impl Oficio`."
+libro = "10.2"
+distrito = "12-barrio-de-los-gremios"
+
+[[termino]]
+id = "debug"
+termino = "`Debug`"
+original = "Debug"
+metafora = "la copia para el taller"
+definicion = "El *trait* de `{:?}`: enseña lo que hay dentro de un valor, para quien programa."
+libro = "5.2"
+distrito = "12-barrio-de-los-gremios"
+
+[[termino]]
+id = "partial-eq"
+termino = "`PartialEq`"
+original = "PartialEq"
+metafora = "la insignia de «¿son iguales?»"
+definicion = "El *trait* que permite comparar con `==` y con `!=`."
+libro = "10.2"
+distrito = "12-barrio-de-los-gremios"
+
+[[termino]]
+id = "partial-ord"
+termino = "`PartialOrd`"
+original = "PartialOrd"
+metafora = "la insignia de «¿cuál va antes?»"
+definicion = "El *trait* que permite comparar con `<` y con `>`."
+libro = "10.2"
+distrito = "12-barrio-de-los-gremios"
+
+[[termino]]
+id = "display"
+termino = "`Display`"
+original = "Display"
+metafora = "el cartel de la puerta"
+definicion = "El *trait* de `{}`: dice cómo se presenta un valor al público. No se puede derivar: lo escribes tú."
+libro = "10.2"
+distrito = "12-barrio-de-los-gremios"
+
+[[termino]]
+id = "write"
+termino = "`write!`"
+original = "write!"
+metafora = "pintar tu propio cartel"
+definicion = "Se usa como `println!`, pero escribe donde le digas, y no en la pantalla. Es la que hace falta en `Display`."
+libro = "10.2"
+distrito = "12-barrio-de-los-gremios"
+
+[[termino]]
+id = "box"
+termino = "`Box`"
+original = "Box"
+metafora = "una taquilla y su llave"
+definicion = "Deja un valor en el montículo y se queda con su llave. Sirve para que piezas distintas ocupen lo mismo."
+libro = "18.2"
+distrito = "12-barrio-de-los-gremios"
+
+[[termino]]
+id = "dyn"
+termino = "`dyn` (objeto trait)"
+original = "trait object"
+metafora = "contratar sin saber quién vendrá"
+definicion = "Un valor del que solo se sabe qué *trait* cumple. Cómo hace cada cosa se mira al ejecutar."
+libro = "18.2"
+distrito = "12-barrio-de-los-gremios"

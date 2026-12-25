@@ -1,0 +1,89 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.17. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.17-la-boca-del-horno.toml
+---
+{
+  "reto": "R13.17",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0369",
+          "mensaje": "binary operation `<=` cannot be applied to type `&T`",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error[E0369]: binary operation `<=` cannot be applied to type `&T`\n --> src/main.rs:4:18\n  |\n4 |         if pieza <= tope {\n  |            ----- ^^ ---- &T\n  |            |\n  |            &T\n  |\nhelp: consider restricting type parameter `T` with trait `PartialOrd`\n  |\n1 | fn entran<T: std::cmp::PartialOrd>(piezas: &[T], tope: &T) -> usize {\n  |            ++++++++++++++++++++++",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "&T",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "&T",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider restricting type parameter `T` with trait `PartialOrd`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo firma=<T: PartialOrd>",
+      "compila": true,
+      "salida": "2\n1\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo firma=<T: std::cmp::PartialOrd>",
+      "compila": true,
+      "salida": "2\n1\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto firma=<T: PartialEq>",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0369",
+          "mensaje": "binary operation `<=` cannot be applied to type `&T`",
+          "linea": 4,
+          "columna": 18,
+          "texto": "error[E0369]: binary operation `<=` cannot be applied to type `&T`\n --> src/main.rs:4:18\n  |\n4 |         if pieza <= tope {\n  |            ----- ^^ ---- &T\n  |            |\n  |            &T\n  |\nhelp: consider further restricting type parameter `T` with trait `PartialOrd`\n  |\n1 | fn entran<T: PartialEq + std::cmp::PartialOrd>(piezas: &[T], tope: &T) -> usize {\n  |                        ++++++++++++++++++++++",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "&T",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "&T",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider further restricting type parameter `T` with trait `PartialOrd`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

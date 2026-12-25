@@ -1,0 +1,93 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.23"
+tipo = "compila"
+titulo = "El cartel de cada puerta"
+nivel = "N2"
+conceptos = ["C13.5"]
+estado = "borrador"
+enunciado = "En el patio, cada taller cuelga en la puerta su hora de abrir. ¿Compila este programa?"
+codigo = '''
+trait Taller {
+    fn abre(&self) -> u32 {
+        9
+    }
+
+    fn cartel(&self) -> String {
+        format!("Abrimos a las {}", self.abre())
+    }
+}
+
+struct Bisutero;
+struct Herrero;
+
+impl Taller for Bisutero {}
+
+impl Taller for Herrero {
+    fn abre(&self) -> u32 {
+        6
+    }
+}
+
+fn main() {
+    println!("{}", Bisutero.cartel());
+    println!("{}", Herrero.cartel());
+}
+'''
+libro = "10.2"
+explicacion = """
+Con `impl Taller for Bisutero {}` se pide la insignia, y todo lo demás [[metodo-por-defecto|viene hecho]]. `Herrero` solo escribe `abre`, pero su cartel
+también cambia: el `cartel` del `trait` llama a `self.abre()`, y `self` es quien va delante del punto.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué método es obligatorio demostrar aquí? ¿Y quién es `self` en `Herrero.cartel()`?" },
+    { herramienta = "rayos_x", texto = "`cartel` está escrito una sola vez. Mira a quién le pregunta la hora.", lineas = [7, 17] },
+    { herramienta = "chuleta", texto = "Si el `trait` trae `fn propina(&self) -> u32 { 1 }` y `fn total(&self) -> u32 { 5 + self.propina() }`, a quien escriba una `propina` de 3 le sale un `total` de 8." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Abrimos a las 9
+Abrimos a las 6
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "El `impl` de `Bisutero` está vacío: faltan los dos métodos"
+malentendido = "lo-que-viene-hecho-se-escribe"
+feedback = "Los dos traen ya su cuerpo. No queda nada que demostrar, y las llaves vacías bastan."
+
+[[compila.motivos]]
+texto = "`Herrero` no puede escribir `abre`, porque ya viene hecho"
+malentendido = "lo-que-viene-hecho-no-se-cambia"
+feedback = "Puede hacerlo a su manera, y entonces manda el suyo. El del `trait` es para quien no lo escribe."
+
+[[compila.motivos]]
+texto = "En un `trait` van firmas acabadas en `;`, y no cuerpos"
+malentendido = "un-trait-no-lleva-cuerpos"
+feedback = "También caben cuerpos: es lo que se da hecho con la insignia. Y puede venir todo hecho."
+
+[[compila.salidas]]
+salida = '''
+Abrimos a las 9
+Abrimos a las 9
+'''
+malentendido = "lo-que-viene-hecho-no-se-cambia"
+feedback = "`cartel` viene hecho, pero le pregunta la hora a `self`. En la segunda línea es `Herrero`, que ha escrito la suya."
+
+[[compila.salidas]]
+salida = '''
+Abrimos a las 9
+Abrimos a las 6
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+Abrimos a las 0
+Abrimos a las 6
+'''
+malentendido = "lo-que-no-se-escribe-sale-vacio"
+feedback = "Unas llaves vacías no dejan la hora a cero: se usa el cuerpo que trae el `trait`."

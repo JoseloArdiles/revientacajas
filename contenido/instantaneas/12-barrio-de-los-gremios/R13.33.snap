@@ -1,0 +1,50 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.33. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.33-una-lima-y-su-etiqueta.toml
+---
+{
+  "reto": "R13.33",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`T` doesn't implement `std::fmt::Display`",
+          "linea": 9,
+          "columna": 13,
+          "texto": "error[E0277]: `T` doesn't implement `std::fmt::Display`\n --> src/main.rs:9:13\n  |\n9 |     rotular(pieza);\n  |     ------- ^^^^^ the trait `std::fmt::Display` is not implemented for `T`\n  |     |\n  |     required by a bound introduced by this call\n  |\nnote: required by a bound in `rotular`\n --> src/main.rs:3:15\n  |\n3 | fn rotular<P: Display>(pieza: P) {\n  |               ^^^^^^^ required by this bound in `rotular`\nhelp: consider further restricting type parameter `T` with trait `Display`\n  |\n7 | fn guardar<T: Clone + std::fmt::Display>(cajon: &mut Vec<T>, pieza: T) {\n  |                     +++++++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the trait `std::fmt::Display` is not implemented for `T`",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "required by a bound introduced by this call",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "required by a bound in `rotular`"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "required by this bound in `rotular`",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider further restricting type parameter `T` with trait `Display`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

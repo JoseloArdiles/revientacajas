@@ -1,0 +1,81 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.39"
+tipo = "compila"
+titulo = "La campana del patio"
+nivel = "N1"
+conceptos = ["C13.5", "C13.4"]
+estado = "borrador"
+enunciado = "La campana del patio llama a comer a todo el gremio. ¿Compila este programa?"
+codigo = '''
+trait Sonar {
+    fn toque(&self) -> String;
+
+    fn veces(&self) -> u32 {
+        3
+    }
+}
+
+struct Campana;
+
+impl Sonar for Campana {
+    fn toque(&self) -> String {
+        String::from("talán")
+    }
+}
+
+fn main() {
+    println!("Toque: {}", Campana.toque());
+    println!("Veces: {}", Campana.veces());
+}
+'''
+libro = "10.2"
+explicacion = """
+En el [[trait]] hay dos métodos. `toque` acaba en `;`, y el examen tiene que demostrarlo. `veces` ya trae su cuerpo: es un
+[[metodo-por-defecto|método por defecto]], viene con la insignia, y `Campana` lo tiene sin escribir nada. Para que sonara cinco veces, bastaría
+con escribir otro `veces` en el `impl`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "De los dos métodos, ¿cuál hay que demostrar en el examen?" },
+    { herramienta = "rayos_x", texto = "Compara cómo acaban estas dos firmas.", lineas = [2, 4] },
+    { herramienta = "chuleta", texto = "Con `trait Cerrar { fn vueltas(&self) -> u32 { 2 } }`, basta `impl Cerrar for Candado {}` para que `Candado.vueltas()` dé 2." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Toque: talán
+Veces: 3
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "En el `impl` falta escribir `veces`"
+malentendido = "lo-que-viene-hecho-se-escribe"
+feedback = "Faltaría si en el `trait` acabara en `;`. Este ya trae su cuerpo, y viene con la insignia."
+
+[[compila.motivos]]
+texto = "En un `trait` no puede haber un método con cuerpo"
+malentendido = "un-trait-no-lleva-cuerpos"
+feedback = "Puede: es lo que se da hecho a quien lleve la insignia."
+
+[[compila.motivos]]
+texto = "`Campana` no guarda nada, y no puede tener métodos"
+malentendido = "sin-datos-no-hay-metodos"
+feedback = "Un método no necesita campos. Estos dos entregan un valor sin leer nada de `self`."
+
+[[compila.salidas]]
+salida = '''
+Toque: talán
+Veces: 0
+'''
+malentendido = "lo-que-no-se-escribe-sale-vacio"
+feedback = "Que no esté en el `impl` no lo deja a cero: se usa el cuerpo del `trait`."
+
+[[compila.salidas]]
+salida = '''
+Toque: talán
+Veces: 3
+'''
+correcta = true

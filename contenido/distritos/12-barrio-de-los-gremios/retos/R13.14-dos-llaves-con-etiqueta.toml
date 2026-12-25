@@ -1,0 +1,77 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.14"
+tipo = "compila"
+titulo = "Dos llaves con etiqueta"
+nivel = "N2"
+conceptos = ["C13.2"]
+estado = "borrador"
+enunciado = "El cerrajero cuelga dos llaves en el escaparate: la del cajón B y la de la habitación 302. ¿Compila este programa?"
+codigo = '''
+struct Llave<T, U> {
+    abre: T,
+    precio: U,
+}
+
+fn main() {
+    let cajon = Llave {
+        abre: 'B',
+        precio: 12,
+    };
+    let cuarto = Llave {
+        abre: 302,
+        precio: 15,
+    };
+    println!("{}: {} monedas", cajon.abre, cajon.precio);
+    println!("{}: {} monedas", cuarto.abre, cuarto.precio);
+}
+'''
+libro = "10.1"
+explicacion = """
+Cada llave ajusta el molde por su cuenta: la primera es una `Llave<char, i32>`, y la segunda, una `Llave<i32, i32>`. Con dos letras, los campos
+**pueden** ser de tipos distintos, pero nadie los obliga.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué exigen dos letras distintas? ¿Y qué solo permiten?" },
+    { herramienta = "rayos_x", texto = "Mira llave por llave de qué tipo es cada campo, y si le sirve a su hueco.", lineas = [8, 9, 12, 13] },
+    { herramienta = "chuleta", texto = "`Result<T, E>` también lleva dos letras, y un `Result<String, String>` vale: el valor es un texto, y el motivo, otro." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+B: 12 monedas
+302: 15 monedas
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "En la segunda, `T` y `U` son el mismo tipo, y tienen que ser distintos"
+malentendido = "dos-letras-dos-tipos-distintos"
+feedback = "Dos letras permiten dos tipos, pero no los exigen. Si coinciden, no pasa nada."
+
+[[compila.motivos]]
+texto = "`T` ya era `char` en la primera, y en la segunda va un número"
+malentendido = "el-primer-uso-fija-la-t"
+feedback = "`T` no cambia dentro de una llave. Pero son dos, y cada una ajusta el molde a lo suyo."
+
+[[compila.motivos]]
+texto = "Falta escribir los tipos: `let cajon: Llave<char, i32>`"
+malentendido = "sin-anotar-no-hay-tipo"
+feedback = "Se puede escribir, y no hace falta: el Escribano lo deduce de lo que se pone en cada campo."
+
+[[compila.salidas]]
+salida = '''
+'B': 12 monedas
+302: 15 monedas
+'''
+malentendido = "comillas-se-imprimen"
+feedback = "Las comillas son del código. Con `{}` sale la letra sola."
+
+[[compila.salidas]]
+salida = '''
+B: 12 monedas
+302: 15 monedas
+'''
+correcta = true

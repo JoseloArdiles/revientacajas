@@ -1,0 +1,66 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.26"
+tipo = "hueco"
+titulo = "Números y letras en el latón"
+nivel = "N3"
+conceptos = ["C13.4", "C13.6"]
+estado = "borrador"
+enunciado = "La máquina de grabar solo acepta lo que lleve la insignia `Grabar`, y falta un examen. ¿Qué hay que escribir en el hueco para que la última línea sea `Se graba: letra B`?"
+codigo = '''
+trait Grabar {
+    fn marca(&self) -> String;
+}
+
+impl Grabar for u32 {
+    fn marca(&self) -> String {
+        format!("n.º {self}")
+    }
+}
+
+impl @@examen@@ {
+    fn marca(&self) -> String {
+        format!("letra {self}")
+    }
+}
+
+fn sellar(pieza: &impl Grabar) {
+    println!("Se graba: {}", pieza.marca());
+}
+
+fn main() {
+    sellar(&302);
+    sellar(&'B');
+}
+'''
+libro = "10.2"
+explicacion = """
+Una insignia tuya la puede llevar también un tipo de Rust. A `sellar` le llegan un número y una letra, y los dos tienen que llevar `Grabar`. El examen del
+número ya está; el de la letra es `impl Grabar for char`. Sin él, la última llamada sería el artículo E0277.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué tiene que llevar lo que entra en `sellar`? ¿Y quién no lo lleva todavía?" },
+    { herramienta = "rayos_x", texto = "El primer examen sirve para una de las dos llamadas. Mira de qué tipo es lo que llega en la otra.", lineas = [5, 22, 23] },
+    { herramienta = "chuleta", texto = "Con `trait Pesar`, el examen de los decimales es `impl Pesar for f64 { … }`. Desde ahí, `fn tasar(p: &impl Pesar)` acepta `&2.5`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Se graba: n.º 302
+Se graba: letra B
+'''
+
+[hueco]
+modo = "escribir"
+
+[[hueco.huecos]]
+id = "examen"
+ancho = 15
+aceptadas = [{ texto = "Grabar for char" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "Grabar for String"
+malentendido = "char-y-texto-son-lo-mismo"
+feedback = "`'B'` va entre comillas simples. No es un texto, sino una sola letra: otro tipo."
+resultado = "no_compila"
+errores = [{ codigo = "E0277", linea = 23 }]

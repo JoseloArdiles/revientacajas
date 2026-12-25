@@ -1,0 +1,36 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.29. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.29-un-vals-de-treinta-notas.toml
+---
+{
+  "reto": "R13.29",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "`Melodia` doesn't implement `Debug`",
+          "linea": 8,
+          "columna": 5,
+          "texto": "error[E0277]: `Melodia` doesn't implement `Debug`\n --> src/main.rs:8:5\n  |\n6 | #[derive(Debug)]\n  |          ----- in this derive macro expansion\n7 | struct CajaDeMusica {\n8 |     melodia: Melodia,\n  |     ^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Melodia`\n  |\nhelp: consider annotating `Melodia` with `#[derive(Debug)]`\n  |\n1 + #[derive(Debug)]\n2 | enum Melodia {\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "the trait `Debug` is not implemented for `Melodia`",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider annotating `Melodia` with `#[derive(Debug)]`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

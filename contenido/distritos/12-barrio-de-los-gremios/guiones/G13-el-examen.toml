@@ -1,0 +1,59 @@
+# Guion G13-el-examen: un *trait* y un tipo que lo implementa (C13.4). Compila.
+id = "G13-el-examen"
+titulo = "El examen del gremio"
+escena = "insignias"
+codigo = '''
+trait Oficio {
+    fn nombre(&self) -> String;
+    fn sueldo(&self) -> u32;
+}
+
+struct Relojera;
+
+impl Oficio for Relojera {
+    fn nombre(&self) -> String {
+        String::from("relojera")
+    }
+    fn sueldo(&self) -> u32 {
+        30
+    }
+}
+
+fn main() {
+    let ana = Relojera;
+    println!("{}: {}", ana.nombre(), ana.sueldo());
+}
+'''
+resultado = { tipo = "compila", salida = "relojera: 30\n" }
+lineas_sin_paso = [
+    { linea = 2, motivo = "una habilidad de la insignia: sale con la línea 1" },
+    { linea = 3, motivo = "una habilidad de la insignia: sale con la línea 1" },
+    { linea = 6, motivo = "el tipo que se va a examinar" },
+    { linea = 9, motivo = "la firma que pide la insignia" },
+    { linea = 10, motivo = "así lo demuestra" },
+    { linea = 12, motivo = "la firma que pide la insignia" },
+    { linea = 13, motivo = "así lo demuestra" },
+    { linea = 17, motivo = "aquí no se dibuja la bandeja de `main`" },
+    { linea = 18, motivo = "`ana` es una `Relojera`" },
+]
+
+[[paso]]
+linea = 1
+ops = [
+    { op = "insignia", nombre = "Oficio", exige = [{ metodo = "nombre", linea = 2 }, { metodo = "sueldo", linea = 3 }] },
+]
+narracion = "Un `trait` es una insignia con su lista de habilidades. Aquí no se dice cómo se hace nada: solo qué hay que saber hacer, y con qué firma."
+
+[[paso]]
+linea = 8
+ops = [{ op = "otorgar", insignia = "Oficio", a = "Relojera", metodos = ["nombre", "sueldo"] }]
+narracion = "`impl Oficio for Relojera` es el examen. Dentro están los dos métodos, con la firma que pedía la insignia. Aprueba."
+
+[[paso]]
+linea = 19
+ops = [
+    { op = "trabajar", quien = "Relojera", con = "nombre" },
+    { op = "trabajar", quien = "Relojera", con = "sueldo" },
+    { op = "imprimir", texto = "relojera: 30" },
+]
+narracion = "Desde ahora, sus habilidades se usan con un punto, como cualquier otro método."

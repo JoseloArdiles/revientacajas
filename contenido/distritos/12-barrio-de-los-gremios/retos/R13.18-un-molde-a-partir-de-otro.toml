@@ -1,0 +1,66 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.18"
+tipo = "compila"
+titulo = "Un molde a partir de otro"
+nivel = "N1"
+conceptos = ["C13.7", "C05.6"]
+estado = "borrador"
+enunciado = "El aprendiz saca un molde nuevo a partir del viejo, lo ensancha y enseña los dos. ¿Compila este programa?"
+codigo = '''
+#[derive(Clone)]
+struct Molde {
+    ancho: u32,
+}
+
+fn main() {
+    let viejo = Molde { ancho: 8 };
+    let mut nuevo = viejo;
+    nuevo.ancho = 9;
+    println!("{} y {}", viejo.ancho, nuevo.ancho);
+}
+'''
+libro = "10.2"
+explicacion = """
+`let mut nuevo = viejo;` entrega el valor, y `viejo` ya no sirve: artículo E0382. `Clone` trae `.clone()`, pero hay que llamarlo. Para que el `let` dé
+una fotocopia hace falta otra insignia, [[copy|`Copy`]]: con `#[derive(Clone, Copy)]` sale `8 y 9`. Que dentro solo haya un número no cuenta.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué trae la insignia que lleva `Molde`? ¿Se usa en algún sitio?" },
+    { herramienta = "rayos_x", texto = "Sigue a `viejo`: en una línea cambia de manos, y en otra se lee.", lineas = [8, 10] },
+    { herramienta = "chuleta", texto = "Con `let a = 5; let b = a;` valen los dos: el `u32` y el `i32` ya traen `Clone` y también `Copy`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 10 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "A `viejo` le falta `mut` para poder pasar a `nuevo`"
+malentendido = "mut-para-mover"
+feedback = "Para entregar un valor no hace falta. `nuevo` sí lleva `mut`, porque después le cambian el ancho."
+
+[[compila.motivos]]
+texto = "`let` entrega `viejo`: con `Clone` a secas no hay fotocopia"
+correcto = true
+
+[[compila.motivos]]
+texto = "Falta `PartialEq`, para que el nuevo salga igual que el viejo"
+malentendido = "partial-eq-hace-dos-iguales"
+feedback = "`PartialEq` compara con `==` dos moldes que ya existen. No saca otro igual."
+
+[[compila.salidas]]
+salida = '''
+8 y 9
+'''
+malentendido = "clone-copia-al-asignar"
+feedback = "Es lo que saldría con `Copy`. `Clone` trae `.clone()`, y en este programa nadie lo llama."
+
+[[compila.salidas]]
+salida = '''
+9 y 9
+'''
+malentendido = "las-fichas-se-comparten"
+feedback = "Dos variables no comparten un molde: cambiar uno no toca el otro. Y antes hay algo que no deja compilar."

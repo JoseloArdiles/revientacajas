@@ -4,7 +4,7 @@
 # El `nombre` sale del temario, abreviado cuando pasa de 80 caracteres. El nombre de la `llave` está
 # en borrador, salvo el de C05.4, que viene en el plan: se revisa al redactar cada distrito.
 #
-# De los 148 conceptos del temario, aquí están los de las paradas 0 a 11, más los que citan
+# De los 148 conceptos del temario, aquí están los de las paradas 0 a 12, más los que citan
 # sus retos. Los demás se apuntan al redactar su distrito.
 
 # 00-estacion-del-norte
@@ -1025,3 +1025,86 @@ libro = "9.2"
 llave = "El motivo viene en inglés"
 prerrequisitos = ["C12.2"]
 guion = "G12-el-telegrama"
+
+# 12-barrio-de-los-gremios
+
+[[concepto]]
+id = "C13.1"
+nombre = "Funciones genéricas: `fn primero<T>(...)`, una para muchos tipos"
+distrito = "12-barrio-de-los-gremios"
+libro = "10.1"
+llave = "El molde ajustable"
+prerrequisitos = ["C03.3", "C07.6"]
+guion = "G13-el-molde"
+
+[[concepto]]
+id = "C13.2"
+nombre = "`struct` y `enum` genéricos: `Par<T>`, como ya eran `Option<T>` y `Vec<T>`"
+distrito = "12-barrio-de-los-gremios"
+libro = "10.1"
+llave = "Formularios a medida"
+prerrequisitos = ["C13.1", "C08.1", "C09.6"]
+guion = "G13-el-par-a-medida"
+
+[[concepto]]
+id = "C13.3"
+nombre = "Restricciones: `T: PartialOrd`, varias con `+`, y `where`"
+distrito = "12-barrio-de-los-gremios"
+libro = "10.2"
+llave = "Solo con la insignia"
+prerrequisitos = ["C13.1"]
+guion = "G13-solo-con-insignia"
+
+[[concepto]]
+id = "C13.4"
+nombre = "Definir un *trait* e implementarlo: `impl Trait for Tipo`"
+distrito = "12-barrio-de-los-gremios"
+libro = "10.2"
+llave = "El examen del gremio"
+prerrequisitos = ["C08.6"]
+guion = "G13-el-examen"
+
+[[concepto]]
+id = "C13.5"
+nombre = "Métodos por defecto: vienen con el *trait*, y se pueden cambiar"
+distrito = "12-barrio-de-los-gremios"
+libro = "10.2"
+llave = "Viene con la insignia"
+prerrequisitos = ["C13.4"]
+guion = "G13-viene-con-la-insignia"
+
+[[concepto]]
+id = "C13.6"
+nombre = "`&impl Trait` en un parámetro: la forma corta de `<T: Trait>`"
+distrito = "12-barrio-de-los-gremios"
+libro = "10.2"
+llave = "La oferta, en corto"
+prerrequisitos = ["C13.3", "C13.4"]
+guion = "G13-sin-insignia-no-hay-venta"
+
+[[concepto]]
+id = "C13.7"
+nombre = "*Traits* de la biblioteca: `Display`, `Debug`, `Clone`, `Copy`...; `#[derive]`"
+distrito = "12-barrio-de-los-gremios"
+libro = "10.2"
+llave = "Las insignias de la casa"
+prerrequisitos = ["C13.4", "C08.5", "C05.6"]
+guion = "G13-el-cartel-propio"
+
+[[concepto]]
+id = "C13.8"
+nombre = "Objetos *trait*: `Vec<Box<dyn Trait>>` guarda tipos distintos (avance)"
+distrito = "12-barrio-de-los-gremios"
+libro = "18.2"
+llave = "Contratar sin saber a quién"
+prerrequisitos = ["C13.4", "C11.1"]
+guion = "G13-contratar-por-insignia"
+
+[[concepto]]
+id = "C13.9"
+nombre = "Monomorfización: una copia por cada tipo, hecha al compilar"
+distrito = "12-barrio-de-los-gremios"
+libro = "10.1"
+llave = "Una copia por cada tipo"
+prerrequisitos = ["C13.1"]
+guion = "G13-el-molde"

@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.10"
+tipo = "hueco"
+titulo = "La prueba del yunque"
+nivel = "N1"
+conceptos = ["C13.1"]
+estado = "borrador"
+enunciado = "El maestro prueba en el yunque lo que le traigan, una pesa o un sello, y lo devuelve. ¿Qué va en cada hueco de la firma?"
+codigo = '''
+fn probar@@anuncio@@(pieza: T) -> @@vuelve@@ {
+    println!("Aguanta");
+    pieza
+}
+
+fn main() {
+    let pesa = probar(250);
+    let sello = probar('R');
+    println!("{pesa} {sello}");
+}
+'''
+libro = "10.1"
+explicacion = """
+`T` se anuncia una vez, detrás del nombre: `fn probar<T>`. Desde ahí se usa como un tipo más, en lo que entra y en lo que sale. Los tipos de
+verdad no están en la firma, porque los pone cada llamada: en la primera, `T` es un entero, y en la segunda, un `char`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una función, dos llamadas. ¿Se devuelve lo mismo en las dos?" },
+    { herramienta = "rayos_x", texto = "Se devuelve `pieza`. Mira de qué tipo es en la firma.", lineas = [1, 3] },
+    { herramienta = "chuleta", texto = "`fn ultima<P>(fila: &[P]) -> &P` anuncia su hueco, que aquí se llama `P`, y después lo usa dos veces." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Aguanta
+Aguanta
+250 R
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["i32", "<T>", "<i32, char>", "T"]
+
+[[hueco.huecos]]
+id = "anuncio"
+ancho = 11
+aceptadas = [{ texto = "<T>" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "<i32, char>"
+malentendido = "el-molde-lleva-los-tipos-de-hoy"
+feedback = "Son los dos tipos que llegan hoy, pero eso lo dice cada llamada. Aquí se anuncia cómo se llama el hueco."
+
+[[hueco.huecos]]
+id = "vuelve"
+ancho = 5
+aceptadas = [{ texto = "T" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "i32"
+malentendido = "una-funcion-para-un-solo-tipo"
+feedback = "Vale para la pesa. Pero el sello es una letra, y hay que devolverlo tal como llegó."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 3 }]

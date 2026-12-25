@@ -1,0 +1,2482 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.20. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.20-lo-que-aguanta-el-laton.toml
+---
+{
+  "reto": "R13.20",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Se funde a 930 grados\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa fn grados(&mut self) -> u32 {",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0053",
+          "mensaje": "method `grados` has an incompatible type for trait",
+          "linea": 10,
+          "columna": 15,
+          "texto": "error[E0053]: method `grados` has an incompatible type for trait\n  --> src/main.rs:10:15\n   |\n10 |     fn grados(&mut self) -> u32 {\n   |               ^^^^^^^^^ types differ in mutability\n   |\nnote: type in trait\n  --> src/main.rs:2:15\n   |\n 2 |     fn grados(&self) -> u32;\n   |               ^^^^^\n   = note: expected signature `fn(&Laton) -> _`\n              found signature `fn(&mut Laton) -> _`\nhelp: change the self-receiver type to match the trait\n   |\n10 -     fn grados(&mut self) -> u32 {\n10 +     fn grados(&self) -> u32 {\n   |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "types differ in mutability",
+              "linea": 10
+            },
+            {
+              "clase": "Nota",
+              "original": "type in trait"
+            },
+            {
+              "clase": "Nota",
+              "original": "expected signature `fn(&Laton) -> _`\n   found signature `fn(&mut Laton) -> _`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "change the self-receiver type to match the trait"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 9←10,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "non-item in item list",
+          "linea": 11,
+          "columna": 9,
+          "texto": "error: non-item in item list\n  --> src/main.rs:11:9\n   |\n10 | impl Fundir for Laton {\n   |                       - item list starts here\n11 |         1080 - self.zinc * 5\n   |         ^^^^ non-item starts here\n12 |     }\n   |     - item list ends here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "non-item starts here",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list starts here",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list ends here",
+              "linea": 12
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 9,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n --> src/main.rs:9:15\n  |\n9 |     fn grados(&self) -> u32 {\n  |               ^^^^^ not semantically valid as function parameter\n  |\n  = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0046",
+          "mensaje": "not all trait items implemented, missing: `grados`",
+          "linea": 10,
+          "columna": 1,
+          "texto": "error[E0046]: not all trait items implemented, missing: `grados`\n  --> src/main.rs:10:1\n   |\n 2 |     fn grados(&self) -> u32;\n   |     ------------------------ `grados` from trait\n...\n10 | impl Fundir for Laton {\n   | ^^^^^^^^^^^^^^^^^^^^^ missing `grados` in implementation",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "missing `grados` in implementation",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`grados` from trait",
+              "linea": 2
+            },
+            {
+              "clase": "Ayuda",
+              "original": "implement the missing item: `fn grados(&self) -> u32 { todo!() }`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 9,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:9:25\n  |\n9 |     fn grados(&self) -> u32 {\n  |        ------           ^^^ expected `u32`, found `()`\n  |        |\n  |        implicitly returns `()` as its body has no tail or `return` expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,9←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "implementation is not supported in `trait`s or `impl`s",
+          "linea": 2,
+          "columna": 1,
+          "texto": "error: implementation is not supported in `trait`s or `impl`s\n --> src/main.rs:2:1\n  |\n2 | impl Fundir for Laton {\n  | ^^^^^^^^^^^^^^^^^^^^^\n  |\n  = help: consider moving the implementation out to a nearby module scope",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "consider moving the implementation out to a nearby module scope"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "struct is not supported in `trait`s or `impl`s",
+          "linea": 5,
+          "columna": 1,
+          "texto": "error: struct is not supported in `trait`s or `impl`s\n --> src/main.rs:5:1\n  |\n5 | struct Laton {\n  | ^^^^^^^^^^^^\n  |\n  = help: consider moving the struct out to a nearby module scope",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "consider moving the struct out to a nearby module scope"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0428",
+          "mensaje": "the name `grados` is defined multiple times",
+          "linea": 10,
+          "columna": 5,
+          "texto": "error[E0428]: the name `grados` is defined multiple times\n  --> src/main.rs:10:5\n   |\n 9 |     fn grados(&self) -> u32;\n   |     ------------------------ previous definition of the value `grados` here\n10 |     fn grados(&self) -> u32 {\n   |     ^^^^^^^^^^^^^^^^^^^^^^^ `grados` redefined here\n   |\n   = note: `grados` must be defined only once in the value namespace of this trait",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`grados` redefined here",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "previous definition of the value `grados` here",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "`grados` must be defined only once in the value namespace of this trait"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0422",
+          "mensaje": "cannot find struct, variant or union type `Laton` in this scope",
+          "linea": 16,
+          "columna": 17,
+          "texto": "error[E0422]: cannot find struct, variant or union type `Laton` in this scope\n  --> src/main.rs:16:17\n   |\n16 |     let barra = Laton { zinc: 30 };\n   |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 16
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `zinc` on type `&Self`",
+          "linea": 11,
+          "columna": 21,
+          "texto": "error[E0609]: no field `zinc` on type `&Self`\n  --> src/main.rs:11:21\n   |\n 1 | trait Fundir {\n   | ------------ type parameter 'Self' declared here\n...\n11 |         1080 - self.zinc * 5\n   |                     ^^^^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "type parameter 'Self' declared here",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←9,9←10,10←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "implementation is not supported in `trait`s or `impl`s",
+          "linea": 2,
+          "columna": 1,
+          "texto": "error: implementation is not supported in `trait`s or `impl`s\n --> src/main.rs:2:1\n  |\n2 | impl Fundir for Laton {\n  | ^^^^^^^^^^^^^^^^^^^^^\n  |\n  = help: consider moving the implementation out to a nearby module scope",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "consider moving the implementation out to a nearby module scope"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "struct is not supported in `trait`s or `impl`s",
+          "linea": 5,
+          "columna": 1,
+          "texto": "error: struct is not supported in `trait`s or `impl`s\n --> src/main.rs:5:1\n  |\n5 | struct Laton {\n  | ^^^^^^^^^^^^\n  |\n  = help: consider moving the struct out to a nearby module scope",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "consider moving the struct out to a nearby module scope"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "free function without a body",
+          "linea": 10,
+          "columna": 5,
+          "texto": "error: free function without a body\n  --> src/main.rs:10:5\n   |\n10 |     fn grados(&self) -> u32;\n   |     ^^^^^^^^^^^^^^^^^^^^^^^-\n   |                            |\n   |                            help: provide a definition for the function: `{ <body> }`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a definition for the function"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 10,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n  --> src/main.rs:10:15\n   |\n10 |     fn grados(&self) -> u32;\n   |               ^^^^^ not semantically valid as function parameter\n   |\n   = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 10
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0401",
+          "mensaje": "can't use `Self` from outer item",
+          "linea": 1,
+          "columna": 1,
+          "texto": "error[E0401]: can't use `Self` from outer item\n  |\n  = note: nested items are independent from their parent item for everything except for privacy and name resolution",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of `Self` from outer item",
+              "linea": 1
+            },
+            {
+              "clase": "Principal",
+              "original": "can't use `Self` here",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`Self` used in this inner function",
+              "linea": 10
+            },
+            {
+              "clase": "Nota",
+              "original": "nested items are independent from their parent item for everything except for privacy and name resolution"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0422",
+          "mensaje": "cannot find struct, variant or union type `Laton` in this scope",
+          "linea": 16,
+          "columna": 17,
+          "texto": "error[E0422]: cannot find struct, variant or union type `Laton` in this scope\n  --> src/main.rs:16:17\n   |\n16 |     let barra = Laton { zinc: 30 };\n   |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 16
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `zinc` on type `&Self`",
+          "linea": 11,
+          "columna": 21,
+          "texto": "error[E0609]: no field `zinc` on type `&Self`\n  --> src/main.rs:11:21\n   |\n 1 | trait Fundir {\n   | ------------ type parameter 'Self' declared here\n...\n11 |         1080 - self.zinc * 5\n   |                     ^^^^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "type parameter 'Self' declared here",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,9←2,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "struct is not supported in `trait`s or `impl`s",
+          "linea": 5,
+          "columna": 1,
+          "texto": "error: struct is not supported in `trait`s or `impl`s\n --> src/main.rs:5:1\n  |\n5 | struct Laton {\n  | ^^^^^^^^^^^^\n  |\n  = help: consider moving the struct out to a nearby module scope",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "consider moving the struct out to a nearby module scope"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "non-item in item list",
+          "linea": 11,
+          "columna": 9,
+          "texto": "error: non-item in item list\n  --> src/main.rs:11:9\n   |\n10 | impl Fundir for Laton {\n   |                       - item list starts here\n11 |         1080 - self.zinc * 5\n   |         ^^^^ non-item starts here\n12 |     }\n   |     - item list ends here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "non-item starts here",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list starts here",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list ends here",
+              "linea": 12
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "implementation is not supported in `trait`s or `impl`s",
+          "linea": 10,
+          "columna": 1,
+          "texto": "error: implementation is not supported in `trait`s or `impl`s\n  --> src/main.rs:10:1\n   |\n10 | impl Fundir for Laton {\n   | ^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: consider moving the implementation out to a nearby module scope",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "consider moving the implementation out to a nearby module scope"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0428",
+          "mensaje": "the name `grados` is defined multiple times",
+          "linea": 9,
+          "columna": 5,
+          "texto": "error[E0428]: the name `grados` is defined multiple times\n --> src/main.rs:9:5\n  |\n2 |     fn grados(&self) -> u32 {\n  |     ----------------------- previous definition of the value `grados` here\n...\n9 |     fn grados(&self) -> u32;\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^ `grados` redefined here\n  |\n  = note: `grados` must be defined only once in the value namespace of this trait",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`grados` redefined here",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "previous definition of the value `grados` here",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "`grados` must be defined only once in the value namespace of this trait"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0422",
+          "mensaje": "cannot find struct, variant or union type `Laton` in this scope",
+          "linea": 16,
+          "columna": 17,
+          "texto": "error[E0422]: cannot find struct, variant or union type `Laton` in this scope\n  --> src/main.rs:16:17\n   |\n16 |     let barra = Laton { zinc: 30 };\n   |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 16
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 29,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:29\n  |\n2 |       fn grados(&self) -> u32 {\n  |  _____________________________^\n3 | | }\n  | |_^ expected `u32`, found `()`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←10,10←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "struct is not supported in `trait`s or `impl`s",
+          "linea": 5,
+          "columna": 1,
+          "texto": "error: struct is not supported in `trait`s or `impl`s\n --> src/main.rs:5:1\n  |\n5 | struct Laton {\n  | ^^^^^^^^^^^^\n  |\n  = help: consider moving the struct out to a nearby module scope",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "consider moving the struct out to a nearby module scope"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "non-item in item list",
+          "linea": 11,
+          "columna": 9,
+          "texto": "error: non-item in item list\n  --> src/main.rs:11:9\n   |\n 9 | impl Fundir for Laton {\n   |                       - item list starts here\n10 |     fn grados(&self) -> u32;\n11 |         1080 - self.zinc * 5\n   |         ^^^^ non-item starts here\n12 |     }\n   |     - item list ends here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "non-item starts here",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list starts here",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list ends here",
+              "linea": 12
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "implementation is not supported in `trait`s or `impl`s",
+          "linea": 9,
+          "columna": 1,
+          "texto": "error: implementation is not supported in `trait`s or `impl`s\n --> src/main.rs:9:1\n  |\n9 | impl Fundir for Laton {\n  | ^^^^^^^^^^^^^^^^^^^^^\n  |\n  = help: consider moving the implementation out to a nearby module scope",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "consider moving the implementation out to a nearby module scope"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0422",
+          "mensaje": "cannot find struct, variant or union type `Laton` in this scope",
+          "linea": 16,
+          "columna": 17,
+          "texto": "error[E0422]: cannot find struct, variant or union type `Laton` in this scope\n  --> src/main.rs:16:17\n   |\n16 |     let barra = Laton { zinc: 30 };\n   |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 16
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 29,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:29\n  |\n2 |       fn grados(&self) -> u32 {\n  |  _____________________________^\n3 | | }\n  | |_^ expected `u32`, found `()`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←2,2←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "free function without a body",
+          "linea": 1,
+          "columna": 5,
+          "texto": "error: free function without a body\n --> src/main.rs:1:5\n  |\n1 |     fn grados(&self) -> u32;\n  |     ^^^^^^^^^^^^^^^^^^^^^^^-\n  |                            |\n  |                            help: provide a definition for the function: `{ <body> }`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a definition for the function"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 1,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n --> src/main.rs:1:15\n  |\n1 |     fn grados(&self) -> u32;\n  |               ^^^^^ not semantically valid as function parameter\n  |\n  = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0407",
+          "mensaje": "method `grados` is not a member of trait `Fundir`",
+          "linea": 10,
+          "columna": 5,
+          "texto": "error[E0407]: method `grados` is not a member of trait `Fundir`\n  --> src/main.rs:10:5\n   |\n10 | /     fn grados(&self) -> u32 {\n11 | |         1080 - self.zinc * 5\n12 | |     }\n   | |_____^ not a member of trait `Fundir`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not a member of trait `Fundir`",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `grados` found for struct `Laton` in the current scope",
+          "linea": 17,
+          "columna": 44,
+          "texto": "error[E0599]: no method named `grados` found for struct `Laton` in the current scope\n  --> src/main.rs:17:44\n   |\n 5 | struct Laton {\n   | ------------ method `grados` not found for this struct\n...\n17 |     println!(\"Se funde a {} grados\", barra.grados());\n   |                                            ^^^^^^ method not found in `Laton`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "method not found in `Laton`",
+              "linea": 17
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "method `grados` not found for this struct",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←2,2←1,9←10,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "non-item in item list",
+          "linea": 11,
+          "columna": 9,
+          "texto": "error: non-item in item list\n  --> src/main.rs:11:9\n   |\n10 | impl Fundir for Laton {\n   |                       - item list starts here\n11 |         1080 - self.zinc * 5\n   |         ^^^^ non-item starts here\n12 |     }\n   |     - item list ends here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "non-item starts here",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list starts here",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list ends here",
+              "linea": 12
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0428",
+          "mensaje": "the name `grados` is defined multiple times",
+          "linea": 9,
+          "columna": 5,
+          "texto": "error[E0428]: the name `grados` is defined multiple times\n --> src/main.rs:9:5\n  |\n1 |     fn grados(&self) -> u32;\n  |     ------------------------ previous definition of the value `grados` here\n...\n9 |     fn grados(&self) -> u32 {\n  |     ^^^^^^^^^^^^^^^^^^^^^^^ `grados` redefined here\n  |\n  = note: `grados` must be defined only once in the value namespace of this module",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`grados` redefined here",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "previous definition of the value `grados` here",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "`grados` must be defined only once in the value namespace of this module"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "free function without a body",
+          "linea": 1,
+          "columna": 5,
+          "texto": "error: free function without a body\n --> src/main.rs:1:5\n  |\n1 |     fn grados(&self) -> u32;\n  |     ^^^^^^^^^^^^^^^^^^^^^^^-\n  |                            |\n  |                            help: provide a definition for the function: `{ <body> }`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a definition for the function"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 1,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n --> src/main.rs:1:15\n  |\n1 |     fn grados(&self) -> u32;\n  |               ^^^^^ not semantically valid as function parameter\n  |\n  = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 9,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n --> src/main.rs:9:15\n  |\n9 |     fn grados(&self) -> u32 {\n  |               ^^^^^ not semantically valid as function parameter\n  |\n  = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 9,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:9:25\n  |\n9 |     fn grados(&self) -> u32 {\n  |        ------           ^^^ expected `u32`, found `()`\n  |        |\n  |        implicitly returns `()` as its body has no tail or `return` expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 9
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `grados` found for struct `Laton` in the current scope",
+          "linea": 17,
+          "columna": 44,
+          "texto": "error[E0599]: no method named `grados` found for struct `Laton` in the current scope\n  --> src/main.rs:17:44\n   |\n 5 | struct Laton {\n   | ------------ method `grados` not found for this struct\n...\n17 |     println!(\"Se funde a {} grados\", barra.grados());\n   |                                            ^^^^^^ method not found in `Laton`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "method not found in `Laton`",
+              "linea": 17
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "method `grados` not found for this struct",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←2,2←9,9←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "free function without a body",
+          "linea": 1,
+          "columna": 5,
+          "texto": "error: free function without a body\n --> src/main.rs:1:5\n  |\n1 |     fn grados(&self) -> u32;\n  |     ^^^^^^^^^^^^^^^^^^^^^^^-\n  |                            |\n  |                            help: provide a definition for the function: `{ <body> }`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a definition for the function"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 1,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n --> src/main.rs:1:15\n  |\n1 |     fn grados(&self) -> u32;\n  |               ^^^^^ not semantically valid as function parameter\n  |\n  = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `zinc` on type `&Self`",
+          "linea": 11,
+          "columna": 21,
+          "texto": "error[E0609]: no field `zinc` on type `&Self`\n  --> src/main.rs:11:21\n   |\n 9 | trait Fundir {\n   | ------------ type parameter 'Self' declared here\n10 |     fn grados(&self) -> u32 {\n11 |         1080 - self.zinc * 5\n   |                     ^^^^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "type parameter 'Self' declared here",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←2,2←9,9←10,10←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "non-item in item list",
+          "linea": 11,
+          "columna": 9,
+          "texto": "error: non-item in item list\n  --> src/main.rs:11:9\n   |\n10 | trait Fundir {\n   |              - item list starts here\n11 |         1080 - self.zinc * 5\n   |         ^^^^ non-item starts here\n12 |     }\n   |     - item list ends here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "non-item starts here",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list starts here",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list ends here",
+              "linea": 12
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0428",
+          "mensaje": "the name `grados` is defined multiple times",
+          "linea": 9,
+          "columna": 5,
+          "texto": "error[E0428]: the name `grados` is defined multiple times\n --> src/main.rs:9:5\n  |\n1 |     fn grados(&self) -> u32;\n  |     ------------------------ previous definition of the value `grados` here\n...\n9 |     fn grados(&self) -> u32 {\n  |     ^^^^^^^^^^^^^^^^^^^^^^^ `grados` redefined here\n  |\n  = note: `grados` must be defined only once in the value namespace of this module",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`grados` redefined here",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "previous definition of the value `grados` here",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "`grados` must be defined only once in the value namespace of this module"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "free function without a body",
+          "linea": 1,
+          "columna": 5,
+          "texto": "error: free function without a body\n --> src/main.rs:1:5\n  |\n1 |     fn grados(&self) -> u32;\n  |     ^^^^^^^^^^^^^^^^^^^^^^^-\n  |                            |\n  |                            help: provide a definition for the function: `{ <body> }`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a definition for the function"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 1,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n --> src/main.rs:1:15\n  |\n1 |     fn grados(&self) -> u32;\n  |               ^^^^^ not semantically valid as function parameter\n  |\n  = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 9,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n --> src/main.rs:9:15\n  |\n9 |     fn grados(&self) -> u32 {\n  |               ^^^^^ not semantically valid as function parameter\n  |\n  = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0405",
+          "mensaje": "cannot find trait `Fundir` in this scope",
+          "linea": 2,
+          "columna": 6,
+          "texto": "error[E0405]: cannot find trait `Fundir` in this scope\n --> src/main.rs:2:6\n  |\n2 | impl Fundir for Laton {\n  |      ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←2,2←10,9←1,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "non-item in item list",
+          "linea": 11,
+          "columna": 9,
+          "texto": "error: non-item in item list\n  --> src/main.rs:11:9\n   |\n10 | impl Fundir for Laton {\n   |                       - item list starts here\n11 |         1080 - self.zinc * 5\n   |         ^^^^ non-item starts here\n12 |     }\n   |     - item list ends here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "non-item starts here",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list starts here",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list ends here",
+              "linea": 12
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "implementation is not supported in `trait`s or `impl`s",
+          "linea": 10,
+          "columna": 1,
+          "texto": "error: implementation is not supported in `trait`s or `impl`s\n  --> src/main.rs:10:1\n   |\n10 | impl Fundir for Laton {\n   | ^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: consider moving the implementation out to a nearby module scope",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "consider moving the implementation out to a nearby module scope"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0428",
+          "mensaje": "the name `grados` is defined multiple times",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0428]: the name `grados` is defined multiple times\n --> src/main.rs:2:5\n  |\n1 |     fn grados(&self) -> u32;\n  |     ------------------------ previous definition of the value `grados` here\n2 |     fn grados(&self) -> u32 {\n  |     ^^^^^^^^^^^^^^^^^^^^^^^ `grados` redefined here\n  |\n  = note: `grados` must be defined only once in the value namespace of this module",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`grados` redefined here",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "previous definition of the value `grados` here",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "`grados` must be defined only once in the value namespace of this module"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "free function without a body",
+          "linea": 1,
+          "columna": 5,
+          "texto": "error: free function without a body\n --> src/main.rs:1:5\n  |\n1 |     fn grados(&self) -> u32;\n  |     ^^^^^^^^^^^^^^^^^^^^^^^-\n  |                            |\n  |                            help: provide a definition for the function: `{ <body> }`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a definition for the function"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 1,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n --> src/main.rs:1:15\n  |\n1 |     fn grados(&self) -> u32;\n  |               ^^^^^ not semantically valid as function parameter\n  |\n  = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 2,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n --> src/main.rs:2:15\n  |\n2 |     fn grados(&self) -> u32 {\n  |               ^^^^^ not semantically valid as function parameter\n  |\n  = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 2,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:2:25\n  |\n2 |     fn grados(&self) -> u32 {\n  |        ------           ^^^ expected `u32`, found `()`\n  |        |\n  |        implicitly returns `()` as its body has no tail or `return` expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `grados` found for struct `Laton` in the current scope",
+          "linea": 17,
+          "columna": 44,
+          "texto": "error[E0599]: no method named `grados` found for struct `Laton` in the current scope\n  --> src/main.rs:17:44\n   |\n 5 | struct Laton {\n   | ------------ method `grados` not found for this struct\n...\n17 |     println!(\"Se funde a {} grados\", barra.grados());\n   |                                            ^^^^^^ method not found in `Laton`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "method not found in `Laton`",
+              "linea": 17
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "method `grados` not found for this struct",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←2,2←10,10←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "non-item in item list",
+          "linea": 11,
+          "columna": 9,
+          "texto": "error: non-item in item list\n  --> src/main.rs:11:9\n   |\n10 | trait Fundir {\n   |              - item list starts here\n11 |         1080 - self.zinc * 5\n   |         ^^^^ non-item starts here\n12 |     }\n   |     - item list ends here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "non-item starts here",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list starts here",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list ends here",
+              "linea": 12
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "trait is not supported in `trait`s or `impl`s",
+          "linea": 10,
+          "columna": 1,
+          "texto": "error: trait is not supported in `trait`s or `impl`s\n  --> src/main.rs:10:1\n   |\n10 | trait Fundir {\n   | ^^^^^^^^^^^^\n   |\n   = help: consider moving the trait out to a nearby module scope",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "consider moving the trait out to a nearby module scope"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0428",
+          "mensaje": "the name `grados` is defined multiple times",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0428]: the name `grados` is defined multiple times\n --> src/main.rs:2:5\n  |\n1 |     fn grados(&self) -> u32;\n  |     ------------------------ previous definition of the value `grados` here\n2 |     fn grados(&self) -> u32 {\n  |     ^^^^^^^^^^^^^^^^^^^^^^^ `grados` redefined here\n  |\n  = note: `grados` must be defined only once in the value namespace of this module",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`grados` redefined here",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "previous definition of the value `grados` here",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "`grados` must be defined only once in the value namespace of this module"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "free function without a body",
+          "linea": 1,
+          "columna": 5,
+          "texto": "error: free function without a body\n --> src/main.rs:1:5\n  |\n1 |     fn grados(&self) -> u32;\n  |     ^^^^^^^^^^^^^^^^^^^^^^^-\n  |                            |\n  |                            help: provide a definition for the function: `{ <body> }`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a definition for the function"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 1,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n --> src/main.rs:1:15\n  |\n1 |     fn grados(&self) -> u32;\n  |               ^^^^^ not semantically valid as function parameter\n  |\n  = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 2,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n --> src/main.rs:2:15\n  |\n2 |     fn grados(&self) -> u32 {\n  |               ^^^^^ not semantically valid as function parameter\n  |\n  = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0405",
+          "mensaje": "cannot find trait `Fundir` in this scope",
+          "linea": 9,
+          "columna": 6,
+          "texto": "error[E0405]: cannot find trait `Fundir` in this scope\n --> src/main.rs:9:6\n  |\n9 | impl Fundir for Laton {\n  |      ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←9,2←1,9←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "trait is not supported in `trait`s or `impl`s",
+          "linea": 2,
+          "columna": 1,
+          "texto": "error: trait is not supported in `trait`s or `impl`s\n --> src/main.rs:2:1\n  |\n2 | trait Fundir {\n  | ^^^^^^^^^^^^\n  |\n  = help: consider moving the trait out to a nearby module scope",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "consider moving the trait out to a nearby module scope"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "struct is not supported in `trait`s or `impl`s",
+          "linea": 5,
+          "columna": 1,
+          "texto": "error: struct is not supported in `trait`s or `impl`s\n --> src/main.rs:5:1\n  |\n5 | struct Laton {\n  | ^^^^^^^^^^^^\n  |\n  = help: consider moving the struct out to a nearby module scope",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "consider moving the struct out to a nearby module scope"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "associated function in `impl` without body",
+          "linea": 9,
+          "columna": 5,
+          "texto": "error: associated function in `impl` without body\n --> src/main.rs:9:5\n  |\n9 |     fn grados(&self) -> u32;\n  |     ^^^^^^^^^^^^^^^^^^^^^^^-\n  |                            |\n  |                            help: provide a definition for the function: `{ <body> }`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a definition for the function"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0405",
+          "mensaje": "cannot find trait `Fundir` in this scope",
+          "linea": 1,
+          "columna": 6,
+          "texto": "error[E0405]: cannot find trait `Fundir` in this scope\n --> src/main.rs:1:6\n  |\n1 | impl Fundir for Laton {\n  |      ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `Laton` in this scope",
+          "linea": 1,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find type `Laton` in this scope\n --> src/main.rs:1:17\n  |\n1 | impl Fundir for Laton {\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0422",
+          "mensaje": "cannot find struct, variant or union type `Laton` in this scope",
+          "linea": 16,
+          "columna": 17,
+          "texto": "error[E0422]: cannot find struct, variant or union type `Laton` in this scope\n  --> src/main.rs:16:17\n   |\n16 |     let barra = Laton { zinc: 30 };\n   |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←9,2←1,9←10,10←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "trait is not supported in `trait`s or `impl`s",
+          "linea": 2,
+          "columna": 1,
+          "texto": "error: trait is not supported in `trait`s or `impl`s\n --> src/main.rs:2:1\n  |\n2 | trait Fundir {\n  | ^^^^^^^^^^^^\n  |\n  = help: consider moving the trait out to a nearby module scope",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "consider moving the trait out to a nearby module scope"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "struct is not supported in `trait`s or `impl`s",
+          "linea": 5,
+          "columna": 1,
+          "texto": "error: struct is not supported in `trait`s or `impl`s\n --> src/main.rs:5:1\n  |\n5 | struct Laton {\n  | ^^^^^^^^^^^^\n  |\n  = help: consider moving the struct out to a nearby module scope",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "consider moving the struct out to a nearby module scope"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "free function without a body",
+          "linea": 10,
+          "columna": 5,
+          "texto": "error: free function without a body\n  --> src/main.rs:10:5\n   |\n10 |     fn grados(&self) -> u32;\n   |     ^^^^^^^^^^^^^^^^^^^^^^^-\n   |                            |\n   |                            help: provide a definition for the function: `{ <body> }`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a definition for the function"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 10,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n  --> src/main.rs:10:15\n   |\n10 |     fn grados(&self) -> u32;\n   |               ^^^^^ not semantically valid as function parameter\n   |\n   = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 10
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0401",
+          "mensaje": "can't use `Self` from outer item",
+          "linea": 1,
+          "columna": 1,
+          "texto": "error[E0401]: can't use `Self` from outer item\n  |\n  = note: nested items are independent from their parent item for everything except for privacy and name resolution\nhelp: refer to the type directly here instead\n --> src/main.rs:1:1\n  |\n1 | Latonimpl Fundir for Laton {\n  | +++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "use of `Self` from outer item",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`Self` type implicitly declared here, by this `impl`",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`Self` used in this inner function",
+              "linea": 10
+            },
+            {
+              "clase": "Nota",
+              "original": "nested items are independent from their parent item for everything except for privacy and name resolution"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "refer to the type directly here instead"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0405",
+          "mensaje": "cannot find trait `Fundir` in this scope",
+          "linea": 1,
+          "columna": 6,
+          "texto": "error[E0405]: cannot find trait `Fundir` in this scope\n --> src/main.rs:1:6\n  |\n1 | impl Fundir for Laton {\n  |      ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `Laton` in this scope",
+          "linea": 1,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find type `Laton` in this scope\n --> src/main.rs:1:17\n  |\n1 | impl Fundir for Laton {\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0422",
+          "mensaje": "cannot find struct, variant or union type `Laton` in this scope",
+          "linea": 16,
+          "columna": 17,
+          "texto": "error[E0422]: cannot find struct, variant or union type `Laton` in this scope\n  --> src/main.rs:16:17\n   |\n16 |     let barra = Laton { zinc: 30 };\n   |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←9,9←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "associated function in `impl` without body",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error: associated function in `impl` without body\n --> src/main.rs:2:5\n  |\n2 |     fn grados(&self) -> u32;\n  |     ^^^^^^^^^^^^^^^^^^^^^^^-\n  |                            |\n  |                            help: provide a definition for the function: `{ <body> }`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a definition for the function"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0609",
+          "mensaje": "no field `zinc` on type `&Self`",
+          "linea": 11,
+          "columna": 21,
+          "texto": "error[E0609]: no field `zinc` on type `&Self`\n  --> src/main.rs:11:21\n   |\n 9 | trait Fundir {\n   | ------------ type parameter 'Self' declared here\n10 |     fn grados(&self) -> u32 {\n11 |         1080 - self.zinc * 5\n   |                     ^^^^ unknown field",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unknown field",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "type parameter 'Self' declared here",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←9,9←10,10←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "non-item in item list",
+          "linea": 11,
+          "columna": 9,
+          "texto": "error: non-item in item list\n  --> src/main.rs:11:9\n   |\n10 | trait Fundir {\n   |              - item list starts here\n11 |         1080 - self.zinc * 5\n   |         ^^^^ non-item starts here\n12 |     }\n   |     - item list ends here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "non-item starts here",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list starts here",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list ends here",
+              "linea": 12
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "associated function in `impl` without body",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error: associated function in `impl` without body\n --> src/main.rs:2:5\n  |\n2 |     fn grados(&self) -> u32;\n  |     ^^^^^^^^^^^^^^^^^^^^^^^-\n  |                            |\n  |                            help: provide a definition for the function: `{ <body> }`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a definition for the function"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 9,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n --> src/main.rs:9:15\n  |\n9 |     fn grados(&self) -> u32 {\n  |               ^^^^^ not semantically valid as function parameter\n  |\n  = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0405",
+          "mensaje": "cannot find trait `Fundir` in this scope",
+          "linea": 1,
+          "columna": 6,
+          "texto": "error[E0405]: cannot find trait `Fundir` in this scope\n --> src/main.rs:1:6\n  |\n1 | impl Fundir for Laton {\n  |      ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←9,2←10,9←1,10←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "struct is not supported in `trait`s or `impl`s",
+          "linea": 5,
+          "columna": 1,
+          "texto": "error: struct is not supported in `trait`s or `impl`s\n --> src/main.rs:5:1\n  |\n5 | struct Laton {\n  | ^^^^^^^^^^^^\n  |\n  = help: consider moving the struct out to a nearby module scope",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "consider moving the struct out to a nearby module scope"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "non-item in item list",
+          "linea": 11,
+          "columna": 9,
+          "texto": "error: non-item in item list\n  --> src/main.rs:11:9\n   |\n 9 | trait Fundir {\n   |              - item list starts here\n10 |     fn grados(&self) -> u32;\n11 |         1080 - self.zinc * 5\n   |         ^^^^ non-item starts here\n12 |     }\n   |     - item list ends here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "non-item starts here",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list starts here",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list ends here",
+              "linea": 12
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "trait is not supported in `trait`s or `impl`s",
+          "linea": 9,
+          "columna": 1,
+          "texto": "error: trait is not supported in `trait`s or `impl`s\n --> src/main.rs:9:1\n  |\n9 | trait Fundir {\n  | ^^^^^^^^^^^^\n  |\n  = help: consider moving the trait out to a nearby module scope",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "consider moving the trait out to a nearby module scope"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0405",
+          "mensaje": "cannot find trait `Fundir` in this scope",
+          "linea": 1,
+          "columna": 6,
+          "texto": "error[E0405]: cannot find trait `Fundir` in this scope\n --> src/main.rs:1:6\n  |\n1 | impl Fundir for Laton {\n  |      ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `Laton` in this scope",
+          "linea": 1,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find type `Laton` in this scope\n --> src/main.rs:1:17\n  |\n1 | impl Fundir for Laton {\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0422",
+          "mensaje": "cannot find struct, variant or union type `Laton` in this scope",
+          "linea": 16,
+          "columna": 17,
+          "texto": "error[E0422]: cannot find struct, variant or union type `Laton` in this scope\n  --> src/main.rs:16:17\n   |\n16 |     let barra = Laton { zinc: 30 };\n   |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←9,2←10,9←2,10←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "struct is not supported in `trait`s or `impl`s",
+          "linea": 5,
+          "columna": 1,
+          "texto": "error: struct is not supported in `trait`s or `impl`s\n --> src/main.rs:5:1\n  |\n5 | struct Laton {\n  | ^^^^^^^^^^^^\n  |\n  = help: consider moving the struct out to a nearby module scope",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "consider moving the struct out to a nearby module scope"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "non-item in item list",
+          "linea": 11,
+          "columna": 9,
+          "texto": "error: non-item in item list\n  --> src/main.rs:11:9\n   |\n10 | trait Fundir {\n   |              - item list starts here\n11 |         1080 - self.zinc * 5\n   |         ^^^^ non-item starts here\n12 |     }\n   |     - item list ends here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "non-item starts here",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list starts here",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list ends here",
+              "linea": 12
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "trait is not supported in `trait`s or `impl`s",
+          "linea": 10,
+          "columna": 1,
+          "texto": "error: trait is not supported in `trait`s or `impl`s\n  --> src/main.rs:10:1\n   |\n10 | trait Fundir {\n   | ^^^^^^^^^^^^\n   |\n   = help: consider moving the trait out to a nearby module scope",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "consider moving the trait out to a nearby module scope"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "associated function in `impl` without body",
+          "linea": 9,
+          "columna": 5,
+          "texto": "error: associated function in `impl` without body\n --> src/main.rs:9:5\n  |\n9 |     fn grados(&self) -> u32;\n  |     ^^^^^^^^^^^^^^^^^^^^^^^-\n  |                            |\n  |                            help: provide a definition for the function: `{ <body> }`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a definition for the function"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0405",
+          "mensaje": "cannot find trait `Fundir` in this scope",
+          "linea": 1,
+          "columna": 6,
+          "texto": "error[E0405]: cannot find trait `Fundir` in this scope\n --> src/main.rs:1:6\n  |\n1 | impl Fundir for Laton {\n  |      ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `Laton` in this scope",
+          "linea": 1,
+          "columna": 17,
+          "texto": "error[E0425]: cannot find type `Laton` in this scope\n --> src/main.rs:1:17\n  |\n1 | impl Fundir for Laton {\n  |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0422",
+          "mensaje": "cannot find struct, variant or union type `Laton` in this scope",
+          "linea": 16,
+          "columna": 17,
+          "texto": "error[E0422]: cannot find struct, variant or union type `Laton` in this scope\n  --> src/main.rs:16:17\n   |\n16 |     let barra = Laton { zinc: 30 };\n   |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←10,2←1,9←2,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "non-item in item list",
+          "linea": 11,
+          "columna": 9,
+          "texto": "error: non-item in item list\n  --> src/main.rs:11:9\n   |\n10 | impl Fundir for Laton {\n   |                       - item list starts here\n11 |         1080 - self.zinc * 5\n   |         ^^^^ non-item starts here\n12 |     }\n   |     - item list ends here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "non-item starts here",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list starts here",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list ends here",
+              "linea": 12
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 1,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n --> src/main.rs:1:15\n  |\n1 |     fn grados(&self) -> u32 {\n  |               ^^^^^ not semantically valid as function parameter\n  |\n  = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "free function without a body",
+          "linea": 9,
+          "columna": 5,
+          "texto": "error: free function without a body\n --> src/main.rs:9:5\n  |\n9 |     fn grados(&self) -> u32;\n  |     ^^^^^^^^^^^^^^^^^^^^^^^-\n  |                            |\n  |                            help: provide a definition for the function: `{ <body> }`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a definition for the function"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 9,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n --> src/main.rs:9:15\n  |\n9 |     fn grados(&self) -> u32;\n  |               ^^^^^ not semantically valid as function parameter\n  |\n  = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0422",
+          "mensaje": "cannot find struct, variant or union type `Laton` in this scope",
+          "linea": 16,
+          "columna": 17,
+          "texto": "error[E0422]: cannot find struct, variant or union type `Laton` in this scope\n  --> src/main.rs:16:17\n   |\n16 |     let barra = Laton { zinc: 30 };\n   |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 16
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 1,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:1:25\n  |\n1 |     fn grados(&self) -> u32 {\n  |        ------           ^^^ expected `u32`, found `()`\n  |        |\n  |        implicitly returns `()` as its body has no tail or `return` expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←10,2←1,10←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "non-item in item list",
+          "linea": 11,
+          "columna": 9,
+          "texto": "error: non-item in item list\n  --> src/main.rs:11:9\n   |\n 9 | impl Fundir for Laton {\n   |                       - item list starts here\n10 |     fn grados(&self) -> u32;\n11 |         1080 - self.zinc * 5\n   |         ^^^^ non-item starts here\n12 |     }\n   |     - item list ends here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "non-item starts here",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list starts here",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list ends here",
+              "linea": 12
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 1,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n --> src/main.rs:1:15\n  |\n1 |     fn grados(&self) -> u32 {\n  |               ^^^^^ not semantically valid as function parameter\n  |\n  = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "associated function in `impl` without body",
+          "linea": 10,
+          "columna": 5,
+          "texto": "error: associated function in `impl` without body\n  --> src/main.rs:10:5\n   |\n10 |     fn grados(&self) -> u32;\n   |     ^^^^^^^^^^^^^^^^^^^^^^^-\n   |                            |\n   |                            help: provide a definition for the function: `{ <body> }`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a definition for the function"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0407",
+          "mensaje": "method `grados` is not a member of trait `Fundir`",
+          "linea": 10,
+          "columna": 5,
+          "texto": "error[E0407]: method `grados` is not a member of trait `Fundir`\n  --> src/main.rs:10:5\n   |\n10 |     fn grados(&self) -> u32;\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^ not a member of trait `Fundir`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not a member of trait `Fundir`",
+              "linea": 10
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0422",
+          "mensaje": "cannot find struct, variant or union type `Laton` in this scope",
+          "linea": 16,
+          "columna": 17,
+          "texto": "error[E0422]: cannot find struct, variant or union type `Laton` in this scope\n  --> src/main.rs:16:17\n   |\n16 |     let barra = Laton { zinc: 30 };\n   |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 16
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 1,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:1:25\n  |\n1 |     fn grados(&self) -> u32 {\n  |        ------           ^^^ expected `u32`, found `()`\n  |        |\n  |        implicitly returns `()` as its body has no tail or `return` expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←10,9←1,10←9",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "non-item in item list",
+          "linea": 11,
+          "columna": 9,
+          "texto": "error: non-item in item list\n  --> src/main.rs:11:9\n   |\n10 | impl Fundir for Laton {\n   |                       - item list starts here\n11 |         1080 - self.zinc * 5\n   |         ^^^^ non-item starts here\n12 |     }\n   |     - item list ends here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "non-item starts here",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list starts here",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list ends here",
+              "linea": 12
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "implementation is not supported in `trait`s or `impl`s",
+          "linea": 10,
+          "columna": 1,
+          "texto": "error: implementation is not supported in `trait`s or `impl`s\n  --> src/main.rs:10:1\n   |\n10 | impl Fundir for Laton {\n   | ^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: consider moving the implementation out to a nearby module scope",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "consider moving the implementation out to a nearby module scope"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 1,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n --> src/main.rs:1:15\n  |\n1 |     fn grados(&self) -> u32 {\n  |               ^^^^^ not semantically valid as function parameter\n  |\n  = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "free function without a body",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error: free function without a body\n --> src/main.rs:2:5\n  |\n2 |     fn grados(&self) -> u32;\n  |     ^^^^^^^^^^^^^^^^^^^^^^^-\n  |                            |\n  |                            help: provide a definition for the function: `{ <body> }`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a definition for the function"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 2,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n --> src/main.rs:2:15\n  |\n2 |     fn grados(&self) -> u32;\n  |               ^^^^^ not semantically valid as function parameter\n  |\n  = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 1,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:1:25\n  |\n1 |     fn grados(&self) -> u32 {\n  |        ------           ^^^ expected `u32`, found `()`\n  |        |\n  |        implicitly returns `()` as its body has no tail or `return` expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 1
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0599",
+          "mensaje": "no method named `grados` found for struct `Laton` in the current scope",
+          "linea": 17,
+          "columna": 44,
+          "texto": "error[E0599]: no method named `grados` found for struct `Laton` in the current scope\n  --> src/main.rs:17:44\n   |\n 5 | struct Laton {\n   | ------------ method `grados` not found for this struct\n...\n17 |     println!(\"Se funde a {} grados\", barra.grados());\n   |                                            ^^^^^^ method not found in `Laton`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "method not found in `Laton`",
+              "linea": 17
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "method `grados` not found for this struct",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←10,10←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "non-item in item list",
+          "linea": 11,
+          "columna": 9,
+          "texto": "error: non-item in item list\n  --> src/main.rs:11:9\n   |\n10 | trait Fundir {\n   |              - item list starts here\n11 |         1080 - self.zinc * 5\n   |         ^^^^ non-item starts here\n12 |     }\n   |     - item list ends here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "non-item starts here",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list starts here",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list ends here",
+              "linea": 12
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "trait is not supported in `trait`s or `impl`s",
+          "linea": 10,
+          "columna": 1,
+          "texto": "error: trait is not supported in `trait`s or `impl`s\n  --> src/main.rs:10:1\n   |\n10 | trait Fundir {\n   | ^^^^^^^^^^^^\n   |\n   = help: consider moving the trait out to a nearby module scope",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "consider moving the trait out to a nearby module scope"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 1,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n --> src/main.rs:1:15\n  |\n1 |     fn grados(&self) -> u32 {\n  |               ^^^^^ not semantically valid as function parameter\n  |\n  = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "free function without a body",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error: free function without a body\n --> src/main.rs:2:5\n  |\n2 |     fn grados(&self) -> u32;\n  |     ^^^^^^^^^^^^^^^^^^^^^^^-\n  |                            |\n  |                            help: provide a definition for the function: `{ <body> }`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a definition for the function"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 2,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n --> src/main.rs:2:15\n  |\n2 |     fn grados(&self) -> u32;\n  |               ^^^^^ not semantically valid as function parameter\n  |\n  = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 2
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0405",
+          "mensaje": "cannot find trait `Fundir` in this scope",
+          "linea": 9,
+          "columna": 6,
+          "texto": "error[E0405]: cannot find trait `Fundir` in this scope\n --> src/main.rs:9:6\n  |\n9 | impl Fundir for Laton {\n  |      ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←10,2←9,9←1,10←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "non-item in item list",
+          "linea": 11,
+          "columna": 9,
+          "texto": "error: non-item in item list\n  --> src/main.rs:11:9\n   |\n 9 | trait Fundir {\n   |              - item list starts here\n10 |     fn grados(&self) -> u32;\n11 |         1080 - self.zinc * 5\n   |         ^^^^ non-item starts here\n12 |     }\n   |     - item list ends here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "non-item starts here",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list starts here",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list ends here",
+              "linea": 12
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 1,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n --> src/main.rs:1:15\n  |\n1 |     fn grados(&self) -> u32 {\n  |               ^^^^^ not semantically valid as function parameter\n  |\n  = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0422",
+          "mensaje": "cannot find struct, variant or union type `Laton` in this scope",
+          "linea": 16,
+          "columna": 17,
+          "texto": "error[E0422]: cannot find struct, variant or union type `Laton` in this scope\n  --> src/main.rs:16:17\n   |\n16 |     let barra = Laton { zinc: 30 };\n   |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 16
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0046",
+          "mensaje": "not all trait items implemented, missing: `grados`",
+          "linea": 2,
+          "columna": 1,
+          "texto": "error[E0046]: not all trait items implemented, missing: `grados`\n  --> src/main.rs:2:1\n   |\n 2 | impl Fundir for Laton {\n   | ^^^^^^^^^^^^^^^^^^^^^ missing `grados` in implementation\n...\n10 |     fn grados(&self) -> u32;\n   |     ------------------------ `grados` from trait",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "missing `grados` in implementation",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`grados` from trait",
+              "linea": 10
+            },
+            {
+              "clase": "Ayuda",
+              "original": "implement the missing item: `fn grados(&self) -> u32 { todo!() }`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 1,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:1:25\n  |\n1 |     fn grados(&self) -> u32 {\n  |        ------           ^^^ expected `u32`, found `()`\n  |        |\n  |        implicitly returns `()` as its body has no tail or `return` expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←10,2←9,9←2,10←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "non-item in item list",
+          "linea": 11,
+          "columna": 9,
+          "texto": "error: non-item in item list\n  --> src/main.rs:11:9\n   |\n10 | trait Fundir {\n   |              - item list starts here\n11 |         1080 - self.zinc * 5\n   |         ^^^^ non-item starts here\n12 |     }\n   |     - item list ends here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "non-item starts here",
+              "linea": 11
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list starts here",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "item list ends here",
+              "linea": 12
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 1,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n --> src/main.rs:1:15\n  |\n1 |     fn grados(&self) -> u32 {\n  |               ^^^^^ not semantically valid as function parameter\n  |\n  = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "free function without a body",
+          "linea": 9,
+          "columna": 5,
+          "texto": "error: free function without a body\n --> src/main.rs:9:5\n  |\n9 |     fn grados(&self) -> u32;\n  |     ^^^^^^^^^^^^^^^^^^^^^^^-\n  |                            |\n  |                            help: provide a definition for the function: `{ <body> }`",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "provide a definition for the function"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "mensaje": "`self` parameter is only allowed in associated functions",
+          "linea": 9,
+          "columna": 15,
+          "texto": "error: `self` parameter is only allowed in associated functions\n --> src/main.rs:9:15\n  |\n9 |     fn grados(&self) -> u32;\n  |               ^^^^^ not semantically valid as function parameter\n  |\n  = note: associated functions are those in `impl` or `trait` definitions",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not semantically valid as function parameter",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "associated functions are those in `impl` or `trait` definitions"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0422",
+          "mensaje": "cannot find struct, variant or union type `Laton` in this scope",
+          "linea": 16,
+          "columna": 17,
+          "texto": "error[E0422]: cannot find struct, variant or union type `Laton` in this scope\n  --> src/main.rs:16:17\n   |\n16 |     let barra = Laton { zinc: 30 };\n   |                 ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 16
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 1,
+          "columna": 25,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:1:25\n  |\n1 |     fn grados(&self) -> u32 {\n  |        ------           ^^^ expected `u32`, found `()`\n  |        |\n  |        implicitly returns `()` as its body has no tail or `return` expression",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `()`",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

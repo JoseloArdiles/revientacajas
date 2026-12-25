@@ -174,6 +174,24 @@ es = "https://book.rustlang-es.org/ch09-03-to-panic-or-not-to-panic.html"
 en = "https://doc.rust-lang.org/book/ch09-03-to-panic-or-not-to-panic.html"
 
 [[seccion]]
+id = "10.1"
+titulo = "Tipos de datos genéricos"
+es = "https://book.rustlang-es.org/ch10-01-syntax.html"
+en = "https://doc.rust-lang.org/book/ch10-01-syntax.html"
+
+[[seccion]]
+id = "10.2"
+titulo = "Traits: definir un comportamiento compartido"
+es = "https://book.rustlang-es.org/ch10-02-traits.html"
+en = "https://doc.rust-lang.org/book/ch10-02-traits.html"
+
+[[seccion]]
+id = "18.2"
+titulo = "Objetos trait: usar tipos distintos por lo que saben hacer"
+es = "https://book.rustlang-es.org/ch18-02-trait-objects.html"
+en = "https://doc.rust-lang.org/book/ch18-02-trait-objects.html"
+
+[[seccion]]
 id = "19.3"
 titulo = "La sintaxis de los patrones"
 es = "https://book.rustlang-es.org/ch19-03-pattern-syntax.html"

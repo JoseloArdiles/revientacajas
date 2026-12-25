@@ -1,0 +1,184 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.35. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.35-una-lima-y-un-fuelle.toml
+---
+{
+  "reto": "R13.35",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "40 monedas\n15 monedas\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa pedido.push(Fuelle(4));",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 20,
+          "columna": 17,
+          "texto": "error[E0308]: mismatched types\n  --> src/main.rs:20:17\n   |\n20 |     pedido.push(Fuelle(4));\n   |            ---- ^^^^^^^^^ expected `Box<dyn Venta>`, found `Fuelle`\n   |            |\n   |            arguments to this method are incorrect\n   |\n   = note: expected struct `Box<dyn Venta>`\n              found struct `Fuelle`\n   = note: for more on the distinction between the stack and the heap, read https://doc.rust-lang.org/book/ch15-01-box.html, https://doc.rust-lang.org/rust-by-example/std/box.html, and https://doc.rust-lang.org/std/boxed/index.html\nnote: method defined here\n  --> <biblioteca estándar de Rust>/alloc/src/vec/mod.rs:962:11\nhelp: store this in the heap by calling `Box::new`\n   |\n20 |     pedido.push(Box::new(Fuelle(4)));\n   |                 +++++++++         +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Box<dyn Venta>`, found `Fuelle`",
+              "linea": 20
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this method are incorrect",
+              "linea": 20
+            },
+            {
+              "clase": "Nota",
+              "original": "expected struct `Box<dyn Venta>`\n   found struct `Fuelle`"
+            },
+            {
+              "clase": "Nota",
+              "original": "for more on the distinction between the stack and the heap, read https://doc.rust-lang.org/book/ch15-01-box.html, https://doc.rust-lang.org/rust-by-example/std/box.html, and https://doc.rust-lang.org/std/boxed/index.html"
+            },
+            {
+              "clase": "Nota",
+              "original": "method defined here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "store this in the heap by calling `Box::new`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 20←21,21←20",
+      "compila": true,
+      "salida": "15 monedas\n40 monedas\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    },
+    {
+      "nombre": "orden no declarado 19←20,20←19",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pedido` in this scope",
+          "linea": 19,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `pedido` in this scope\n  --> src/main.rs:19:5\n   |\n19 |     pedido.push(Box::new(Fuelle(4)));\n   |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 19
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 19←20,20←21,21←19",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pedido` in this scope",
+          "linea": 19,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `pedido` in this scope\n  --> src/main.rs:19:5\n   |\n19 |     pedido.push(Box::new(Fuelle(4)));\n   |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 19
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pedido` in this scope",
+          "linea": 20,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `pedido` in this scope\n  --> src/main.rs:20:5\n   |\n20 |     pedido.push(Box::new(Lima));\n   |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 19←21,20←19,21←20",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pedido` in this scope",
+          "linea": 19,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `pedido` in this scope\n  --> src/main.rs:19:5\n   |\n19 |     pedido.push(Box::new(Lima));\n   |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 19
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 19←21,21←19",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pedido` in this scope",
+          "linea": 19,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `pedido` in this scope\n  --> src/main.rs:19:5\n   |\n19 |     pedido.push(Box::new(Lima));\n   |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 19
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `pedido` in this scope",
+          "linea": 20,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `pedido` in this scope\n  --> src/main.rs:20:5\n   |\n20 |     pedido.push(Box::new(Fuelle(4)));\n   |     ^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 20
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

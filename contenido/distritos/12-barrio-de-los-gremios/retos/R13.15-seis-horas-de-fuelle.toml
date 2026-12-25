@@ -1,0 +1,57 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.15"
+tipo = "arreglar"
+titulo = "Seis horas de fuelle"
+nivel = "N2"
+conceptos = ["C13.2"]
+estado = "borrador"
+enunciado = "En la hoja de la fragua se apunta quién le da al fuelle y cuántas horas, y el Escribano no la acepta. ¿Qué hay que cambiar en el molde para que imprima `Nati: 6 horas`?"
+codigo = '''
+struct Turno@@huecos:<T>@@ {
+    quien: T,
+    horas: @@horas:T@@,
+}
+
+fn main() {
+    let fuelle = Turno {
+        quien: "Nati",
+        horas: 6,
+    };
+    println!("{}: {} horas", fuelle.quien, fuelle.horas);
+}
+'''
+libro = "10.1"
+explicacion = """
+Con una sola letra, los dos campos son del mismo tipo, y el primero ya ha dicho que `T` es un texto. Hacen falta dos huecos con dos nombres,
+como en `Result<T, E>`: se anuncian entre `<>`, y cada campo usa el suyo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿De cuántos tipos son los datos de esta hoja? ¿Y cuántos huecos tiene el molde?" },
+    { herramienta = "rayos_x", texto = "Mira lo que se pone en cada campo y la letra que le toca.", lineas = [2, 3, 8, 9] },
+    { herramienta = "chuleta", texto = "`struct Saco<A, B> { dentro: A, peso: B }` admite `Saco { dentro: 'R', peso: 2.5 }`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 9 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Nati: 6 horas
+'''
+
+[[arreglar.propuestas]]
+zonas = { huecos = "<T, T>", horas = "T" }
+malentendido = "t-son-dos-tipos-a-la-vez"
+feedback = "Son dos huecos con el mismo nombre, y no se sabría cuál es cuál."
+
+[[arreglar.propuestas]]
+zonas = { huecos = "<T, U>", horas = "U" }
+correcta = true
+feedback = "Dos huecos con dos nombres, y cada campo usa el suyo."
+
+[[arreglar.propuestas]]
+zonas = { huecos = "<T>", horas = "U" }
+malentendido = "la-t-se-entiende-sola"
+feedback = "Las horas ya tienen su letra, pero nadie la ha anunciado: `U` es un tipo que no existe."

@@ -1,0 +1,54 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.28. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.28-el-letrero-del-farolero.toml
+---
+{
+  "reto": "R13.28",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0277",
+          "mensaje": "the trait bound `Farolero: Oficio` is not satisfied",
+          "linea": 19,
+          "columna": 12,
+          "texto": "error[E0277]: the trait bound `Farolero: Oficio` is not satisfied\n  --> src/main.rs:19:12\n   |\n19 |     colgar(&Farolero);\n   |     ------ ^^^^^^^^^ unsatisfied trait bound\n   |     |\n   |     required by a bound introduced by this call\n   |\nhelp: the trait `Oficio` is not implemented for `Farolero`\n  --> src/main.rs:5:1\n   |\n 5 | struct Farolero;\n   | ^^^^^^^^^^^^^^^\nhelp: this trait has no implementations, consider adding one\n  --> src/main.rs:1:1\n   |\n 1 | trait Oficio {\n   | ^^^^^^^^^^^^\nnote: required by a bound in `colgar`\n  --> src/main.rs:13:24\n   |\n13 | fn colgar(quien: &impl Oficio) {\n   |                        ^^^^^^ required by this bound in `colgar`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unsatisfied trait bound",
+              "linea": 19
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "required by a bound introduced by this call",
+              "linea": 19
+            },
+            {
+              "clase": "Ayuda",
+              "original": "the trait `Oficio` is not implemented for `Farolero`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "this trait has no implementations, consider adding one"
+            },
+            {
+              "clase": "Nota",
+              "original": "required by a bound in `colgar`"
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "required by this bound in `colgar`",
+              "linea": 13
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.21"
+tipo = "opcion_multiple"
+titulo = "Un candado que se engrasa"
+nivel = "N2"
+conceptos = ["C13.4", "C08.6"]
+estado = "borrador"
+enunciado = "En el barrio, muchos tipos llevan la insignia `Abrir`. El aprendiz ha añadido `engrasar`, que solo es cosa del candado, y el Escribano no acepta el programa. ¿Dónde tiene que ir?"
+codigo = '''
+trait Abrir {
+    fn vueltas(&self) -> u32;
+}
+
+struct Candado {
+    oxidado: bool,
+}
+
+impl Abrir for Candado {
+    fn vueltas(&self) -> u32 {
+        if self.oxidado { 4 } else { 2 }
+    }
+
+    fn engrasar(&mut self) {
+        self.oxidado = false;
+    }
+}
+
+fn main() {
+    let candado = Candado { oxidado: true };
+    println!("Vueltas: {}", candado.vueltas());
+}
+'''
+libro = "10.2"
+explicacion = """
+`engrasar` no está en la lista de `Abrir`: artículo E0407. En un [[impl-for|examen]] no puede faltar nada, y tampoco sobrar. Lo que solo sabe hacer el
+candado va en un `impl Candado`, como los métodos de la Jefatura. Los dos bloques conviven, y `self` es el mismo candado.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién decide qué va en un examen: la insignia, o quien se presenta?" },
+    { herramienta = "rayos_x", texto = "Busca en la lista del `trait` cada método del examen.", lineas = [2, 10, 14] },
+    { herramienta = "chuleta", texto = "`String` tiene métodos solo suyos, como `push_str`, y además lleva insignias, como `Clone`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0407", linea = 14 }]
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "En otro bloque, sin insignia: `impl Candado { … }`"
+correcta = true
+al_acertar = "Ahí van los métodos que no pide nadie: los que son solo de `Candado`."
+
+[[opcion_multiple.opciones]]
+texto = "En el `trait`, con su firma acabada en `;`"
+malentendido = "el-examen-pide-solo-lo-que-se-usa"
+feedback = "Este programa compilaría. Pero entonces, cada tipo con la insignia `Abrir` tendría que demostrar cómo se engrasa."
+
+[[opcion_multiple.opciones]]
+texto = "En ningún sitio: `Candado` ya tiene su `impl`, y solo cabe uno"
+malentendido = "un-solo-impl-por-tipo"
+feedback = "Puede tener varios: el de lo suyo, y otro por cada insignia."
+
+[porque]
+razones = [
+    { texto = "Un tipo tiene un solo `impl`, y ahí va todo lo que sabe hacer", malentendido = "un-solo-impl-por-tipo" },
+    { texto = "En el examen va lo que pide la insignia, y nada más", correcta = true },
+    { texto = "Lo que se escribe en un `impl` pasa a la lista de la insignia", malentendido = "el-impl-hace-la-lista" },
+]

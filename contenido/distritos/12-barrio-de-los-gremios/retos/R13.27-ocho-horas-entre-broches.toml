@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.27"
+tipo = "opcion_multiple"
+titulo = "Ocho horas entre broches"
+nivel = "N2"
+conceptos = ["C13.6", "C13.3"]
+estado = "borrador"
+enunciado = "El taller de bisutería cobra por horas. La firma de `cobrar` está en la forma corta. ¿Cuál es la larga que pide lo mismo?"
+codigo = '''
+trait Oficio {
+    fn tarifa(&self) -> u32;
+}
+
+struct Bisutera;
+
+impl Oficio for Bisutera {
+    fn tarifa(&self) -> u32 {
+        5
+    }
+}
+
+fn cobrar(quien: &impl Oficio) {
+    println!("Ocho horas: {}", quien.tarifa() * 8);
+}
+
+fn main() {
+    cobrar(&Bisutera);
+}
+'''
+libro = "10.2"
+explicacion = """
+[[impl-trait|`quien: &impl Oficio`]] y `<T: Oficio>(quien: &T)` son la misma oferta: solo con la insignia `Oficio`. En la larga, `T` es el nombre
+del hueco, y detrás de los dos puntos va la [[restriccion|insignia que se le pide]]. Sin ella, dentro del molde no se podría llamar a
+`tarifa`, porque no todos los tipos la tienen: artículo E0599.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "La forma larga dice dos cosas: cómo se llama el hueco y qué insignia se le pide. ¿En qué orden?" },
+    { herramienta = "rayos_x", texto = "Dentro se llama a `tarifa`. ¿Qué tiene que prometer la firma para que se pueda?", lineas = [2, 14] },
+    { herramienta = "chuleta", texto = "`fn pesar(pieza: &impl Balanza)`, en largo, es `fn pesar<P: Balanza>(pieza: &P)`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Ocho horas: 40
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "`fn cobrar<T: Oficio>(quien: &T)`"
+correcta = true
+al_acertar = "Primero, el nombre del hueco, y detrás, la insignia que se le pide."
+
+[[opcion_multiple.opciones]]
+texto = "`fn cobrar<T>(quien: &T)`"
+malentendido = "con-t-se-puede-todo"
+feedback = "Hay un hueco, pero no se le pide nada. Entraría cualquiera, y no todos los tipos saben decir su tarifa."
+
+[[opcion_multiple.opciones]]
+texto = "`fn cobrar<Oficio>(quien: &Oficio)`"
+malentendido = "el-hueco-se-llama-como-la-insignia"
+feedback = "Lo primero entre `<>` es el nombre del hueco. Este se llama `Oficio`, como podría llamarse `T`, y no pide ninguna insignia."
+
+[porque]
+razones = [
+    { texto = "Con las dos solo entra quien haya pasado el examen de `Oficio`", correcta = true },
+    { texto = "Con las dos entra cualquier tipo, y la `Bisutera` también", malentendido = "un-generico-acepta-cualquier-cosa" },
+    { texto = "Con las dos se mira el tipo al ejecutar, cuando se llama", malentendido = "el-generico-decide-al-ejecutar" },
+]

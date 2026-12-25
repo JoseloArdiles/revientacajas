@@ -1,0 +1,80 @@
+# Guion G13-sin-insignia-no-hay-venta: `impl Trait` en un parámetro, y un tipo que no lleva la insignia (C13.6). Es el programa de R13.6. E0277.
+id = "G13-sin-insignia-no-hay-venta"
+titulo = "Las ofertas del Tuerto"
+escena = "insignias"
+codigo = '''
+trait Herramienta {
+    fn nombre(&self) -> String;
+}
+
+struct Linterna;
+
+impl Herramienta for Linterna {
+    fn nombre(&self) -> String {
+        String::from("linterna")
+    }
+}
+
+fn anunciar(h: &impl Herramienta) {
+    println!("El Tuerto vende: {}", h.nombre());
+}
+
+fn anunciar_generico<T: Herramienta>(h: &T) {
+    println!("El Tuerto vende: {}", h.nombre());
+}
+
+fn main() {
+    anunciar(&Linterna);
+    anunciar_generico(&Linterna);
+    anunciar(&42);
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0277", linea = 24 }] }
+lineas_sin_paso = [
+    { linea = 2, motivo = "lo que pide la insignia: sale con la línea 1" },
+    { linea = 5, motivo = "el tipo que se va a examinar" },
+    { linea = 8, motivo = "la firma que pide la insignia" },
+    { linea = 9, motivo = "así lo demuestra" },
+    { linea = 14, motivo = "usa `nombre`, que la insignia promete" },
+    { linea = 18, motivo = "usa `nombre`, que la insignia promete" },
+    { linea = 21, motivo = "aquí no se dibuja la bandeja de `main`" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "insignia", nombre = "Herramienta", exige = [{ metodo = "nombre", linea = 2 }] }]
+narracion = "Una insignia con una sola habilidad: saber decir su nombre."
+
+[[paso]]
+linea = 7
+ops = [{ op = "otorgar", insignia = "Herramienta", a = "Linterna", metodos = ["nombre"] }]
+# lint: permitir linterna-pista
+narracion = "`Linterna` la demuestra y se la lleva."
+
+[[paso]]
+linea = 13
+ops = [{ op = "oferta", nombre = "anunciar", firma = "fn anunciar(h: &impl Herramienta)", pide = ["Herramienta"] }]
+narracion = "`&impl Herramienta` quiere decir «un pase a cualquier cosa que lleve la insignia»."
+
+[[paso]]
+linea = 17
+ops = [
+    { op = "oferta", nombre = "anunciar_generico", firma = "fn anunciar_generico<T: Herramienta>", pide = ["Herramienta"] },
+]
+narracion = "Es la misma oferta con la forma larga, la de `<T: …>`. Piden lo mismo."
+
+[[paso]]
+linea = 22
+ops = [{ op = "tallar", funcion = "anunciar", tipo = "Linterna" }]
+narracion = "Quien lleva la insignia pasa."
+
+[[paso]]
+linea = 23
+ops = [{ op = "tallar", funcion = "anunciar_generico", tipo = "Linterna" }]
+narracion = "Y por la otra puerta, también."
+hipotesis = "Queda una llamada, con un `42`. ¿Quién le ha hecho el examen a un número?"
+
+[[paso]]
+linea = 24
+ops = [{ op = "tallar", funcion = "anunciar", tipo = "i32" }]
+narracion = "Un número no se ha presentado al examen de `Herramienta`: nadie ha escrito cómo se llama un 42. No hay copia para él. Artículo E0277."

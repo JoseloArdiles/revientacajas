@@ -1,0 +1,59 @@
+# Guion G13-la-fotocopia-se-pide: `#[derive(Clone, Copy)]` en un formulario (C13.7). Es R08.7, de la Jefatura, con una línea más. Compila.
+id = "G13-la-fotocopia-se-pide"
+titulo = "La fotocopia se pide"
+escena = "memoria"
+codigo = '''
+#[derive(Clone, Copy)]
+struct Caja {
+    botin: u32,
+    intentos: u32,
+}
+
+fn main() {
+    let caja = Caja {
+        botin: 100,
+        intentos: 3,
+    };
+    let otra = caja;
+    println!("{} {}", caja.botin, otra.intentos);
+}
+'''
+resultado = { tipo = "compila", salida = "100 3\n" }
+lineas_sin_paso = [
+    { linea = 3, motivo = "un renglón del formulario" },
+    { linea = 4, motivo = "un renglón del formulario" },
+]
+
+[[paso]]
+linea = 2
+ops = [{ op = "declarar_formulario", nombre = "Caja", campos = ["botin: u32", "intentos: u32"], copia = true }]
+narracion = "Es la ficha de la Jefatura, con una línea encima: `#[derive(Clone, Copy)]`. Le pide al Escribano esas dos insignias, y él mismo hace el examen, campo por campo."
+
+[[paso]]
+linea = 7
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "declarar", variable = "caja", valor = { formulario = { tipo = "Caja", campos = [
+        ["botin", { entero = 100 }],
+        ["intentos", { entero = 3 }],
+    ] } } },
+]
+narracion = "Dos números en la bandeja."
+
+[[paso]]
+linea = 12
+ops = [{ op = "copiar", de = "caja", a = "otra" }]
+narracion = "El mismo `let otra = caja;` que en la Jefatura dejaba `caja` movida. Ahora `Caja` lleva la insignia `Copy`: `otra` recibe una fotocopia."
+
+[[paso]]
+linea = 13
+ops = [
+    { op = "usar", variable = "caja.botin" },
+    { op = "usar", variable = "otra.intentos" },
+    { op = "imprimir", texto = "100 3" },
+]
+narracion = "Las dos se pueden usar. No es por el tamaño ni porque sean números: es porque se ha pedido."

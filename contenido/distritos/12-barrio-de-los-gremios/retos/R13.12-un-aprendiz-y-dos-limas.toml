@@ -1,0 +1,59 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.12"
+tipo = "opcion_multiple"
+titulo = "Un aprendiz y dos limas"
+nivel = "N1"
+conceptos = ["C13.2"]
+estado = "borrador"
+enunciado = "`Vec` y `Option` ya eran moldes ajustables. En este programa nadie ha escrito su tipo entero. ¿De qué tipo son `limas` y `aprendiz`?"
+codigo = '''
+fn main() {
+    let limas = vec![2.5, 4.0];
+    let aprendiz = Some('N');
+    println!("{} limas", limas.len());
+    if let Some(inicial) = aprendiz {
+        println!("Las afila {inicial}");
+    }
+}
+'''
+libro = "10.1"
+explicacion = """
+`Vec<T>` y `Option<T>` tienen un solo hueco, y lo ocupa el tipo de lo que llevan dentro. Con `2.5`, el `Vec` se ajusta a `f64`; con una letra, el
+`Option` se ajusta a `char`. El Escribano lo deduce al compilar, y por eso casi nunca hay que escribirlo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada molde tiene un hueco. ¿De qué tipo es lo que se ha metido en él?" },
+    { herramienta = "rayos_x", texto = "Mira lo que hay entre los corchetes y lo que hay entre los paréntesis.", lineas = [2, 3] },
+    { herramienta = "chuleta", texto = "`vec![true, false, true]` es un `Vec<bool>`, y `Some(true)`, un `Option<bool>`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+2 limas
+Las afila N
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "`Vec<T>` y `Option<T>`"
+malentendido = "un-generico-acepta-cualquier-cosa"
+feedback = "Así se llaman los moldes sin usar. En `main` ya se ha metido algo en ellos, y con eso el hueco tiene su tipo."
+
+[[opcion_multiple.opciones]]
+texto = "`Vec<f64, f64>` y `Option<char>`"
+malentendido = "un-tipo-por-cada-valor"
+feedback = "El segundo está bien. Pero `Vec` tiene un solo hueco, lleve dos limas o doscientas."
+
+[[opcion_multiple.opciones]]
+texto = "`Vec<f64>` y `Option<char>`"
+correcta = true
+al_acertar = "El hueco de cada molde lo ocupa el tipo de lo que lleva dentro."
+
+[porque]
+razones = [
+    { texto = "Entre `<>` va el tipo de lo que se guarda, una sola vez", correcta = true },
+    { texto = "Entre `<>` va un tipo por cada valor que se guarda", malentendido = "un-tipo-por-cada-valor" },
+    { texto = "Sin escribir el tipo, el hueco no se decide hasta ejecutar", malentendido = "el-generico-decide-al-ejecutar" },
+]

@@ -1,0 +1,83 @@
+# Guion G13-viene-con-la-insignia: un método por defecto: uno lo usa como viene y otro pone el suyo (C13.5). Compila.
+id = "G13-viene-con-la-insignia"
+titulo = "Lo que viene con la insignia"
+escena = "insignias"
+codigo = '''
+trait Oficio {
+    fn nombre(&self) -> String;
+
+    fn saludar(&self) -> String {
+        format!("Taller de {}", self.nombre())
+    }
+}
+
+struct Relojera;
+struct Herrero;
+
+impl Oficio for Relojera {
+    fn nombre(&self) -> String {
+        String::from("relojes")
+    }
+}
+
+impl Oficio for Herrero {
+    fn nombre(&self) -> String {
+        String::from("hierro")
+    }
+
+    fn saludar(&self) -> String {
+        String::from("¡Aparta, que quema!")
+    }
+}
+
+fn main() {
+    println!("{}", Relojera.saludar());
+    println!("{}", Herrero.saludar());
+}
+'''
+resultado = { tipo = "compila", salida = "Taller de relojes\n¡Aparta, que quema!\n" }
+lineas_sin_paso = [
+    { linea = 2, motivo = "lo que pide la insignia: sale con la línea 1" },
+    { linea = 4, motivo = "lo que ya viene hecho: sale con la línea 1" },
+    { linea = 5, motivo = "el cuerpo que trae hecho" },
+    { linea = 9, motivo = "el primer tipo" },
+    { linea = 10, motivo = "el segundo tipo" },
+    { linea = 13, motivo = "la firma que pide la insignia" },
+    { linea = 14, motivo = "así demuestra su nombre" },
+    { linea = 19, motivo = "la firma que pide la insignia" },
+    { linea = 20, motivo = "así demuestra el suyo" },
+    { linea = 23, motivo = "la misma firma que la del que viene hecho" },
+    { linea = 24, motivo = "y así saluda" },
+    { linea = 28, motivo = "aquí no se dibuja la bandeja de `main`" },
+]
+
+[[paso]]
+linea = 1
+ops = [{ op = "insignia", nombre = "Oficio", exige = [{ metodo = "nombre", linea = 2 }], regala = ["saludar"] }]
+narracion = "La insignia pide `nombre`. En cambio, `saludar` lleva su cuerpo entre llaves: ya viene hecho."
+
+[[paso]]
+linea = 12
+ops = [{ op = "otorgar", insignia = "Oficio", a = "Relojera", metodos = ["nombre"] }]
+narracion = "`Relojera` solo demuestra `nombre`. Con eso aprueba: `saludar` le viene con la insignia."
+
+[[paso]]
+linea = 18
+ops = [{ op = "otorgar", insignia = "Oficio", a = "Herrero", metodos = ["nombre", "saludar"] }]
+narracion = "`Herrero` hace las dos. Su `saludar` sustituye al que venía hecho."
+
+[[paso]]
+linea = 29
+ops = [
+    { op = "trabajar", quien = "Relojera", con = "saludar" },
+    { op = "imprimir", texto = "Taller de relojes" },
+]
+narracion = "El saludo que viene hecho llama a `nombre`, y ese sí es el de `Relojera`."
+
+[[paso]]
+linea = 30
+ops = [
+    { op = "trabajar", quien = "Herrero", con = "saludar" },
+    { op = "imprimir", texto = "¡Aparta, que quema!" },
+]
+narracion = "Aquí se usa el de `Herrero`. Del que venía con la insignia no queda nada."

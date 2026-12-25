@@ -1,0 +1,74 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.2"
+tipo = "compila"
+titulo = "El examen de ingreso"
+nivel = "N2"
+conceptos = ["C13.4"]
+estado = "borrador"
+enunciado = "En la casa del gremio van a leer el nombre de una herramienta. ¿Compila este programa?"
+codigo = '''
+trait Herramienta {
+    fn nombre(&self) -> String;
+    fn precio(&self) -> u32;
+}
+
+struct Ganzua;
+
+impl Herramienta for Ganzua {
+    fn nombre(&self) -> String {
+        String::from("ganzúa")
+    }
+}
+
+fn main() {
+    println!("{}", Ganzua.nombre());
+}
+'''
+guion = "G13-la-insignia-incompleta"
+libro = "10.2"
+explicacion = """
+El [[impl-for|examen]] es una promesa completa: hay que demostrar **todos** los métodos que la [[trait|insignia]] no trae hechos. Falta
+`precio`, y el Escribano no la entrega: artículo E0046, aunque nadie llame a ese método. Se arregla con `fn precio(&self) -> u32 { 25 }`
+dentro del `impl`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un `trait` es una lista de lo que hay que saber hacer. ¿Qué pone en esta?" },
+    { herramienta = "rayos_x", texto = "Compara la lista del `trait` con lo que hay en el `impl`.", lineas = [1, 8], paso_guion = 1 },
+    { herramienta = "chuleta", texto = "Si `trait Oficio` pide `fn patio(&self) -> u32;` y `fn cuota(&self) -> u32;`, su `impl Oficio for Herrero` lleva las dos, cada una con su cuerpo." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0046", linea = 8 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "En el `impl` no está todo lo que pide el `trait`"
+correcto = true
+
+[[compila.motivos]]
+texto = "Un `struct` sin campos no puede tener métodos"
+malentendido = "sin-datos-no-hay-metodos"
+feedback = "Un `struct` puede no guardar nada. La insignia es por lo que sabe hacer, y no por los datos que lleva."
+
+[[compila.motivos]]
+texto = "En el `trait`, a los dos métodos les falta el cuerpo"
+malentendido = "la-firma-del-trait-esta-a-medias"
+feedback = "Ahí una firma que acaba en `;` está bien: dice lo que hay que saber hacer. El cuerpo lo pone cada `impl`."
+
+[[compila.salidas]]
+# lint: permitir ganzua
+salida = '''
+ganzúa
+'''
+malentendido = "el-examen-pide-solo-lo-que-se-usa"
+feedback = "Es verdad que `main` no usa `precio`. Pero la insignia se entrega con el examen entero, y no por partes."
+
+[[compila.salidas]]
+salida = '''
+"ganzúa"
+'''
+malentendido = "comillas-se-imprimen"
+feedback = "Las comillas solo dicen dónde empieza y acaba el texto. Y antes de imprimir nada, mira el examen."

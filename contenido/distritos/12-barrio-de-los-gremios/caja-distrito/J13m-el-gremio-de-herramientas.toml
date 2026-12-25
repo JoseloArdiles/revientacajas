@@ -1,0 +1,96 @@
+#:schema ../../../esquema/reto.schema.json
+# El montaje de J13: su insignia y sus tres exámenes, con un `main` que recorre la mochila. Primero va la firma, y el arreglo va el último, porque
+# dice lo que tiene que salir. El programa entero lleva dentro la solución de J13, letra por letra: por eso no puede ser más corto que ella.
+id = "J13m"
+tipo = "montaje"
+titulo = "El gremio de herramientas"
+nivel = "J"
+conceptos = ["C13.4", "C13.5", "C13.8"]
+estado = "borrador"
+enunciado = "Tres herramientas, una insignia y una mochila. Acaba el examen de los rayos X, di qué hace cada una al usarla y arregla la mochila del Palanca:"
+libro = "18.2"
+explicacion = """
+La insignia dice qué se pide: una tecla, usarla con la caja y un precio, que ya viene hecho. Cada herramienta lo cumple a su manera, y la mochila
+solo pregunta por la insignia. La próxima herramienta traerá su examen, y no habrá que tocar ni las otras tres ni `main`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada paso trae sus pistas. La de la caja entera: ¿qué tienen en común tres herramientas que no se parecen en nada?" },
+    { herramienta = "rayos_x", texto = "Aquí está lo que pide la insignia. Lo que acaba en `;` hay que escribirlo en cada examen; lo que lleva cuerpo viene hecho.", lineas = [7, 8, 9] },
+    { herramienta = "chuleta", texto = "Con `trait Sonar { fn nota(&self) -> char; }`, el examen es `impl Sonar for Timbre { … }`, y el estante, `Vec<Box<dyn Sonar>>`." },
+]
+
+[verificacion]
+resultado = "compila"
+rustfmt = false
+motivo_formato = "Los métodos que solo entregan un valor van en una línea: con el formato de rustfmt el programa pasaría de las 60 líneas que caben."
+salida = '''
+e 40: El primer dígito es 0
+s 50: Ahora tienes 8 intentos
+r 70: No están: 2, 3, 5
+'''
+
+[montaje]
+de = "J13"
+programa = '''
+struct Caja {
+    codigo: Vec<u8>,
+    intentos: u32,
+}
+
+trait Herramienta {
+    fn tecla(&self) -> char;
+    fn usar(&self, caja: &mut Caja) -> String;
+    fn precio(&self) -> u32 { 50 }
+}
+
+struct Estetoscopio;
+struct Silenciador;
+struct RayosX;
+
+impl Herramienta for Estetoscopio {
+    fn tecla(&self) -> char { 'e' }
+    fn precio(&self) -> u32 { 40 }
+    fn usar(&self, caja: &mut Caja) -> String {
+        format!("El primer dígito es {}", caja.codigo[0])
+    }
+}
+
+impl Herramienta for Silenciador {
+    fn tecla(&self) -> char { 's' }
+    fn usar(&self, caja: &mut Caja) -> String {
+        caja.intentos += 3;
+        format!("Ahora tienes {} intentos", caja.intentos)
+    }
+}
+
+impl Herramienta for RayosX {
+    fn tecla(&self) -> char { 'r' }
+    fn precio(&self) -> u32 { 70 }
+    fn usar(&self, caja: &mut Caja) -> String {
+        let mut faltan = Vec::new();
+        for d in 0..10 {
+            let esta = caja.codigo.contains(&d);
+            if !esta && faltan.len() < 3 {
+                faltan.push(d.to_string());
+            }
+        }
+        format!("No están: {}", faltan.join(", "))
+    }
+}
+
+fn main() {
+    let mochila: Vec<Box<dyn Herramienta>> = vec![
+        Box::new(Estetoscopio),
+        Box::new(Silenciador),
+        Box::new(RayosX),
+    ];
+    let codigo = vec![0, 1, 4];
+    let mut caja = Caja { codigo, intentos: 5 };
+    for h in &mochila {
+        let dice = h.usar(&mut caja);
+        println!("{} {}: {dice}", h.tecla(), h.precio());
+    }
+}
+'''
+pasos = ["R13.47", "R13.48", "R13.49"]
+invitacion = "Mete otro silenciador en la mochila y di con cuántos intentos acaba la caja. Y en la versión de escritorio, escribe la insignia y sus tres exámenes: el taller los prueba con cajas que no has visto."

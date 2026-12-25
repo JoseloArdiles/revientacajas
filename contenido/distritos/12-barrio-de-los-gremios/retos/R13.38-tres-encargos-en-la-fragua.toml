@@ -1,0 +1,62 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.38"
+tipo = "opcion_multiple"
+titulo = "Tres encargos en la fragua"
+nivel = "N1"
+conceptos = ["C13.9", "C13.1"]
+estado = "borrador"
+enunciado = "`central` se llama tres veces. ¿Cuántas copias de ese molde talla el cerrajero?"
+codigo = '''
+fn central<T>(fila: &[T]) -> &T {
+    &fila[fila.len() / 2]
+}
+
+fn main() {
+    println!("{}", central(&[12, 30, 7]));
+    println!("{}", central(&['N', 'R', 'S']));
+    println!("{}", central(&[5, 8, 9]));
+}
+'''
+libro = "10.1"
+explicacion = """
+Al compilar, el cerrajero mira con qué tipos se usa el molde y talla una copia para cada uno: aquí, `i32` y `char`. La primera llamada y la
+tercera usan la misma. Al ejecutar ya no se pregunta nada, y por eso un [[generico|genérico]] va igual de rápido que dos funciones escritas a mano.
+Es la [[monomorfizacion|monomorfización]].
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué obliga a tallar otra copia: una llamada más, o un tipo más?" },
+    { herramienta = "rayos_x", texto = "Mira qué guarda cada fila.", lineas = [6, 7, 8] },
+    { herramienta = "chuleta", texto = "Si `lista` y `otra` guardan textos, `central(&lista)` y `central(&otra)` usan la misma copia." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+30
+R
+8
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "Una, que al ejecutar mira qué le ha llegado"
+malentendido = "el-generico-decide-al-ejecutar"
+feedback = "Al ejecutar no hay nada que mirar: el tipo de cada llamada ya se sabía al compilar."
+
+[[opcion_multiple.opciones]]
+texto = "Dos, y las talla antes de que el programa empiece"
+correcta = true
+al_acertar = "Una para `i32` y otra para `char`. Las dos llamadas con números usan la misma."
+
+[[opcion_multiple.opciones]]
+texto = "Tres, una por llamada, según van llegando"
+malentendido = "una-copia-por-llamada"
+feedback = "La primera y la tercera llevan números, y les sirve la misma copia. Y al ejecutar ya están todas talladas."
+
+[porque]
+razones = [
+    { texto = "`T` acepta lo que sea, y no se sabe qué es hasta que llega", malentendido = "un-generico-acepta-cualquier-cosa" },
+    { texto = "Cada llamada es un encargo nuevo, y pide su copia", malentendido = "una-copia-por-llamada" },
+    { texto = "Hace falta una por tipo, y los tipos se saben al compilar", correcta = true },
+]

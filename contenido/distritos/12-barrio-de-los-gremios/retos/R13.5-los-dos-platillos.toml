@@ -1,0 +1,69 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.5"
+tipo = "compila"
+titulo = "Los dos platillos"
+nivel = "N2"
+conceptos = ["C13.2"]
+estado = "borrador"
+enunciado = "En la balanza del latón, cada platillo lleva su peso. ¿Compila este programa?"
+codigo = '''
+struct Par<T> {
+    izquierda: T,
+    derecha: T,
+}
+
+fn main() {
+    let p = Par {
+        izquierda: 4,
+        derecha: 2.5,
+    };
+    println!("{} {}", p.izquierda, p.derecha);
+}
+'''
+guion = "G13-la-pareja-desigual"
+libro = "10.1"
+explicacion = """
+[[parametro-de-tipo|`T`]] puede ser cualquier tipo, pero **uno solo** en cada `Par`. Con el 4, el molde se ajusta a un entero, y el 2.5 ya no
+cabe: artículo E0308. Hay dos arreglos: escribir `4.0`, y los dos llevan decimales, o un molde con dos huecos,
+`struct Par<T, U> { izquierda: T, derecha: U }`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas letras hay entre `<` y `>`? ¿A cuántos tipos se ajusta cada `Par`?" },
+    { herramienta = "rayos_x", texto = "Mira los dos campos del formulario y, después, lo que se pone en cada uno.", lineas = [2, 3, 8, 9], paso_guion = 1 },
+    { herramienta = "chuleta", texto = "`Par { izquierda: 'a', derecha: 'z' }` compila: los dos son `char`. Y `Par { izquierda: true, derecha: false }`, también." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 9 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Falta escribir el tipo de `p`: `let p: Par<f64>`"
+malentendido = "sin-anotar-no-hay-tipo"
+feedback = "El tipo se deduce del primer campo. Y con `Par<f64>` tampoco compilaría: entonces sobraría el 4, que es un entero."
+
+[[compila.motivos]]
+texto = "`T` no existe: habría que definirlo en otro `struct`"
+malentendido = "la-t-es-un-tipo-que-falta"
+feedback = "`T` se presenta ahí mismo, en `Par<T>`. Es el hueco del molde, y se rellena al usarlo."
+
+[[compila.motivos]]
+texto = "Cada peso es de un tipo, y solo hay una `T`"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+4 2.5
+'''
+malentendido = "t-son-dos-tipos-a-la-vez"
+feedback = "`T` puede ser cualquier tipo, sí, pero uno en cada `Par`. El 4 ya ha dicho cuál."
+
+[[compila.salidas]]
+salida = '''
+4 2
+'''
+malentendido = "mezclar-enteros-y-decimales"
+feedback = "Has visto que tienen que ser iguales. Pero nadie le quita los decimales a un número si no se pide."

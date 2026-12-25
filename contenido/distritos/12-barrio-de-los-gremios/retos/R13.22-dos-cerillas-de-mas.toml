@@ -1,0 +1,72 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.22"
+tipo = "hueco"
+titulo = "Dos cerillas de más"
+nivel = "N2"
+conceptos = ["C13.5", "C13.4"]
+estado = "borrador"
+enunciado = "Para encender una calle hace falta una cerilla por farol, y dos más por si hay viento. Esa cuenta ya viene hecha con la insignia. ¿Qué va en el hueco?"
+codigo = '''
+trait Encender {
+    fn faroles(&self) -> u32;
+
+    fn cerillas(&self) -> u32 {
+        @@cuantos@@ + 2
+    }
+}
+
+struct Calle {
+    postes: u32,
+}
+
+impl Encender for Calle {
+    fn faroles(&self) -> u32 {
+        self.postes
+    }
+}
+
+fn main() {
+    let mayor = Calle { postes: 12 };
+    let corta = Calle { postes: 3 };
+    println!("{} {}", mayor.cerillas(), corta.cerillas());
+}
+'''
+libro = "10.2"
+explicacion = """
+Un [[metodo-por-defecto|método por defecto]] se escribe sin saber quién lo usará. Solo puede contar con lo que promete la insignia, y por eso llama a
+`self.faroles()`, aunque ahí no tenga cuerpo: lo pone cada tipo en su examen. `Calle` cuenta postes; una plaza contaría otra cosa.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "`cerillas` está escrito dentro del `trait`. ¿Qué se sabe ahí de quien lleve la insignia?" },
+    { herramienta = "rayos_x", texto = "En la lista hay algo que dice cuántos son. ¿Y cómo se llama a un método de uno mismo?", lineas = [2, 5] },
+    { herramienta = "chuleta", texto = "Si `trait Coser` pide `fn botones(&self) -> u32;`, puede traer hecho `fn hilos(&self) -> u32 { self.botones() * 3 }`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+14 5
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["self.postes", "self.faroles()", "faroles()"]
+
+[[hueco.huecos]]
+id = "cuantos"
+ancho = 14
+aceptadas = [{ texto = "self.faroles()" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "self.postes"
+malentendido = "un-trait-es-una-clase"
+feedback = "Los postes son de `Calle`, y el `trait` no conoce los datos de nadie. Solo puede usar lo que él mismo pide."
+resultado = "no_compila"
+errores = [{ codigo = "E0609", linea = 5 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "faroles()"
+malentendido = "un-metodo-va-solo"
+feedback = "A secas, el Escribano busca una función suelta que se llame `faroles`, y no la hay. Falta decir de quién son."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 5 }]

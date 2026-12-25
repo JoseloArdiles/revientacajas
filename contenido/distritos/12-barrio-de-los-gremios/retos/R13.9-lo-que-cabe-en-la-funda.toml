@@ -1,0 +1,61 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.9"
+tipo = "hueco"
+titulo = "Lo que cabe en la funda"
+nivel = "N1"
+conceptos = ["C13.2"]
+estado = "borrador"
+enunciado = "Las fundas del taller se hacen a medida: hay para limas, para llaves y para marcas. ¿De qué tipo es esta?"
+codigo = '''
+struct Funda<T> {
+    pieza: T,
+    broches: u32,
+}
+
+fn main() {
+    let marca: Funda<@@tipo@@> = Funda {
+        pieza: 'R',
+        broches: 2,
+    };
+    println!("{} {}", marca.pieza, marca.broches);
+}
+'''
+libro = "10.1"
+explicacion = """
+`Funda` tiene un solo hueco, `T`, y al usarla lo ocupa un tipo de verdad: el de `pieza`. Aquí hay una letra, así que es una `Funda<char>`. El
+campo `broches` es siempre un `u32`, sea cual sea la funda, y no se dice otra vez. Con `Vec<T>` y `Option<T>` es igual: `Vec<char>`, `Option<char>`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántos huecos tiene la `Funda`? ¿Qué campo lo usa?" },
+    { herramienta = "rayos_x", texto = "El mismo campo, en el formulario y en la ficha. ¿Qué se ha puesto en él?", lineas = [2, 8] },
+    { herramienta = "chuleta", texto = "Con `struct Saco<T> { dentro: T }`, `Saco { dentro: true }` es un `Saco<bool>`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+R 2
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["char", "T", "char, u32"]
+
+[[hueco.huecos]]
+id = "tipo"
+ancho = 9
+aceptadas = [{ texto = "char" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "T"
+malentendido = "un-generico-acepta-cualquier-cosa"
+feedback = "`T` es el nombre del hueco, y solo existe dentro del `struct`. En `main` ya hay que decir qué lo ocupa."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 7 }]
+
+[[hueco.huecos.incorrectas]]
+texto = "char, u32"
+malentendido = "un-hueco-por-cada-campo"
+feedback = "Son los tipos de los dos campos, pero hueco solo hay uno. Lo de `broches` ya está dicho en el `struct`."
+resultado = "no_compila"
+errores = [{ codigo = "E0107", linea = 7 }]

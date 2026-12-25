@@ -1,0 +1,57 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.11"
+tipo = "ordenar"
+titulo = "Un tablero para cada oficio"
+nivel = "N1"
+conceptos = ["C13.1"]
+estado = "borrador"
+enunciado = "Cada oficio estrena su tablero con una pieza: una lima, que se apunta con su largo, o una llave, con lo que abre. Ordena las líneas para que imprima `[20] [\"fragua\"]`. Sobran dos:"
+codigo = '''
+fn estrenar<T>(pieza: T) -> Vec<T> {
+    let mut tablero = Vec::new();
+    tablero.push(pieza);
+    tablero
+}
+
+fn main() {
+    let limas = estrenar(20);
+    let llaves = estrenar("fragua");
+    println!("{limas:?} {llaves:?}");
+}
+'''
+libro = "10.1"
+explicacion = """
+Con `i32`, el tablero solo es para números. Con `T` a secas, el Escribano busca un tipo que se llame así, y no lo hay: artículo E0425. Con `<T>`
+detrás del nombre, `T` es el hueco de un [[generico|molde]]: en la primera llamada es un entero, y en la segunda, un `&str`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué se cuelga en cada llamada? ¿Qué firma vale para las dos?" },
+    { herramienta = "rayos_x", texto = "Hay tres firmas casi iguales. Compara lo que pone justo detrás de `estrenar`." },
+    { herramienta = "chuleta", texto = "`fn vaciar<P>(saco: &mut Vec<P>) { saco.clear(); }` vacía un saco de lo que sea." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+[20] ["fragua"]
+'''
+
+[ordenar]
+fijas = [5, 7, 8, 9, 10, 11]
+exhaustivo = true
+
+[[ordenar.trampas]]
+texto = "fn estrenar(pieza: T) -> Vec<T> {"
+sustituye = 1
+malentendido = "la-t-se-entiende-sola"
+feedback = "`T` no es un tipo de Rust: es un nombre que eliges tú, y hay que anunciarlo antes de usarlo."
+resultado = "no_compila"
+errores = [{ codigo = "E0425", linea = 1 }]
+
+[[ordenar.trampas]]
+texto = "fn estrenar(pieza: i32) -> Vec<i32> {"
+sustituye = 1
+malentendido = "una-funcion-para-un-solo-tipo"
+feedback = "Con la lima funciona. Pero la llave se apunta con un texto, y esta función solo coge números."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 9 }]

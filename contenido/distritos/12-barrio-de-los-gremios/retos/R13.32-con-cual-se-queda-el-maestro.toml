@@ -1,0 +1,75 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.32"
+tipo = "opcion_multiple"
+titulo = "Con cuál se queda el maestro"
+nivel = "N3"
+conceptos = ["C13.3", "C13.1"]
+estado = "borrador"
+enunciado = "El maestro compara dos piezas y dice con cuál se queda. ¿Cuál de estas llamadas se puede poner en la línea 17?"
+codigo = '''
+use std::fmt::Display;
+
+#[derive(PartialEq, PartialOrd)]
+struct Clavo(u32);
+
+fn elegir<T: PartialOrd + Display>(una: T, otra: T) {
+    if una > otra {
+        println!("Me quedo con {una}");
+    } else {
+        println!("Me quedo con {otra}");
+    }
+}
+
+fn main() {
+    println!("{}", Clavo(5) > Clavo(3));
+    elegir(40, 25);
+    // Aquí va otra llamada.
+}
+'''
+libro = "10.2"
+explicacion = """
+Las dos piezas son del mismo tipo, porque en cada llamada `T` es uno solo. Y ese tipo lleva **las dos** insignias de
+la [[restriccion|oferta]]: `PartialOrd`, para `>`, y `Display`, para `{}`. El cerrajero [[monomorfizacion|talla dos copias]] de `elegir`:
+una para enteros y otra para `&str`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuántas insignias pide `elegir`? ¿Y cuántos tipos admite en una misma llamada?" },
+    { herramienta = "rayos_x", texto = "Compara lo que se pide en la firma con lo que lleva `Clavo`.", lineas = [3, 6] },
+    { herramienta = "chuleta", texto = "En `fn iguales<P: PartialEq>(a: P, b: P)` valen `iguales('a', 'b')` e `iguales(1, 2)`, pero no `iguales('a', 2)`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+true
+Me quedo con 40
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "`elegir(Clavo(5), Clavo(3));`"
+malentendido = "basta-con-una-insignia"
+feedback = "Se dejan comparar, como en la línea 15. Pero `elegir` también escribe la pieza con `{}`, y `Clavo` no lleva `Display`."
+
+[[opcion_multiple.opciones]]
+texto = "`elegir(\"lima\", \"clavo\");`"
+correcta = true
+al_acertar = "Son dos `&str`, que se dejan comparar y también escribir."
+
+[[opcion_multiple.opciones]]
+texto = "`elegir(2.5, 7);`"
+malentendido = "t-son-dos-tipos-a-la-vez"
+feedback = "Son dos números, pero uno lleva decimales y el otro es entero. En una misma llamada, `T` no puede ser las dos cosas."
+
+[[opcion_multiple.opciones]]
+texto = "Ninguna: en la línea 16, `T` ya es un entero"
+malentendido = "el-primer-uso-fija-la-t"
+feedback = "Lo es en esa llamada. La siguiente ajusta el molde por su cuenta."
+
+[porque]
+razones = [
+    { texto = "En `T` cabe cualquier cosa, y un texto también", malentendido = "un-generico-acepta-cualquier-cosa" },
+    { texto = "Con dejarse comparar ya se entra en el molde", malentendido = "basta-con-una-insignia" },
+    { texto = "Son del mismo tipo, y lleva las dos insignias", correcta = true },
+]

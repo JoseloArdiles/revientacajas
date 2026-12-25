@@ -119,6 +119,10 @@ patron = 'cannot find macro `(?P<m>[^`]+)` in this scope'
 texto = "No existe ninguna orden que se llame `{m}!`."
 
 [[error.mensajes]]
+patron = 'cannot find derive macro `(?P<m>[^`]+)` in this scope'
+texto = "No hay ningún `#[derive({m})]`: ese examen no lo hago yo."
+
+[[error.mensajes]]
 patron = 'expected item, found `(?P<h>[^`]+)`'
 texto = "Aquí solo puede empezar algo nuevo, como otra función, y aparece `{h}`."
 
@@ -453,6 +457,20 @@ valoracion = "util"
 patron = 'glob-like brace syntax must be last on the path'
 texto = "Las llaves de un `use` van al final de la ruta."
 
+[[error.ayudas]]
+patron = '`(?P<m>[^`]+)` is a trait, not a derive macro'
+texto = "`{m}` sí es una insignia, pero no se consigue con `#[derive]`."
+
+[[error.ayudas]]
+patron = 'consider implementing `Display` for your type manually'
+texto = "Sugerencia: escriba usted el examen, `impl fmt::Display for ...`. Solo usted sabe cómo quiere que se presente."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider implementing `(?P<m>[^`]+)` for your type manually'
+texto = "Sugerencia: escriba usted el examen, `impl {m} for ...`."
+valoracion = "util"
+
 [[error.arreglos]]
 texto = "Ve al sitio que señala la flecha `-->` y compara esa línea con otra parecida que funcione."
 coste = "Ninguno."
@@ -515,6 +533,118 @@ coste = "Ninguno, y si mañana añades otra, te avisará otra vez."
 [[error.arreglos]]
 texto = "Recoge todas las demás con `_`, en el último brazo."
 coste = "Las variantes que añadas después caerán ahí sin que nadie te avise."
+
+# ---------------------------------------------------------------------------------------------
+# E0046: un examen del gremio sin acabar
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0046"
+titulo = "Al examen de una insignia le falta algún método"
+articulo = "Artículo E0046: sin el examen completo no se entrega la insignia."
+libro = "10.2"
+
+[[error.mensajes]]
+patron = 'not all trait items implemented, missing: `(?P<m>[^`]+)`'
+texto = "El examen está sin acabar: falta `{m}`."
+
+[[error.mensajes]]
+patron = 'not all trait items implemented, missing: (?P<m>`[^`]+`(?:, `[^`]+`)+)'
+texto = "El examen está sin acabar. Falta esto: {m}."
+
+[[error.etiquetas]]
+patron = '`(?P<m>[^`]+)` from trait'
+texto = "La insignia pide `{m}`, y no lo trae hecho."
+
+[[error.etiquetas]]
+patron = 'missing (?P<m>`[^`]+`(?:, `[^`]+`)*) in implementation'
+texto = "En este examen no se demuestra {m}."
+
+[[error.ayudas]]
+patron = 'implement the missing item: `(?s:.+)`'
+texto = "Sugerencia: escriba también esa parte. `todo!()` solo guarda el sitio: ahí va lo que tenga que hacer."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Escribe en el `impl` el método que falta, con la misma firma que en el `trait`."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si casi todos lo harían igual, ponle un cuerpo en el `trait`: así ya viene con la insignia."
+coste = "Quien necesite otra cosa tiene que acordarse de escribirla."
+
+# ---------------------------------------------------------------------------------------------
+# E0050: un método con más o menos parámetros de los que pide la insignia
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0050"
+titulo = "El método no recibe lo mismo que pide la insignia"
+articulo = "Artículo E0050: los parámetros no son los que pide la insignia."
+libro = "10.2"
+
+[[error.mensajes]]
+patron = '(?:method|associated function) `(?P<m>[^`]+)` has (?P<h>\d+) parameters? but the declaration in trait `[^`]+` has (?P<p>\d+)'
+texto = "Parámetros de `{m}`, contando `self`: el `trait` pide {p}, y aquí hay {h}."
+
+[[error.etiquetas]]
+patron = 'trait requires (?P<p>\d+) parameters?'
+texto = "Lo que pide la insignia: {p}."
+
+[[error.etiquetas]]
+patron = 'expected (?P<p>\d+) parameters?, found (?P<h>\d+)'
+texto = "Lo que hay en el examen: {h}."
+
+[[error.arreglos]]
+texto = "Copia en el `impl` la firma que hay en el `trait`, tal cual."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si de verdad hace falta otro dato, cambia la firma en el `trait`."
+coste = "Hay que cambiarla también en todos los que lleven la insignia."
+
+# ---------------------------------------------------------------------------------------------
+# E0053: un método con otros tipos de los que pide la insignia
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0053"
+titulo = "La firma del método no es la que pide la insignia"
+articulo = "Artículo E0053: los moldes de la firma no son los que pide la insignia."
+libro = "10.2"
+
+[[error.mensajes]]
+patron = '(?:method|associated function) `(?P<m>[^`]+)` has an incompatible type for trait'
+texto = "La firma de `{m}` no es la que pide el `trait`."
+
+[[error.etiquetas]]
+patron = 'expected `(?P<e>[^`]+)`, found `(?P<h>[^`]+)`'
+texto = "La insignia pide `{e}`, y aquí pone `{h}`."
+
+[[error.etiquetas]]
+patron = 'types differ in mutability'
+texto = "Uno es un pase de visita y el otro, de obra."
+
+[[error.ayudas]]
+patron = 'type in trait'
+texto = "Así está escrito en el `trait`."
+
+[[error.ayudas]]
+patron = 'expected signature `(?P<e>[^`]+)`\s+found signature `(?P<h>[^`]+)`'
+texto = "Las dos firmas enteras: se pide `{e}`, y el examen trae `{h}`."
+
+[[error.ayudas]]
+patron = 'change the (?:output|parameter|self-receiver) type to match the trait'
+texto = "Sugerencia: escríbalo igual que en el `trait`."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Copia en el `impl` la firma que hay en el `trait`, tal cual."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si el tipo que no vale es el del `trait`, cámbialo allí."
+coste = "Hay que cambiarlo también en todos los que lleven la insignia."
 
 # ---------------------------------------------------------------------------------------------
 # E0054: un número no se convierte en un sí o no
@@ -709,6 +839,54 @@ texto = "Si ya existía fuera, que la función lo reciba prestado y devuelva un 
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
+# E0107: un molde ajustable con más o menos tipos que huecos
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0107"
+titulo = "Un molde con más o menos tipos que huecos"
+articulo = "Artículo E0107: a cada hueco del molde le corresponde un tipo, y solo uno."
+libro = "10.1"
+
+[[error.mensajes]]
+patron = '(?:struct|enum) takes (?P<p>\d+) generic arguments? but (?P<h>\d+) generic arguments? (?:was|were) supplied'
+texto = "Huecos del molde: {p}. Tipos que se le dan: {h}."
+
+[[error.mensajes]]
+patron = 'missing generics for (?:struct|enum) `(?P<m>[^`]+)`'
+texto = "`{m}` es un molde ajustable, y no consta a qué tipo se ajusta."
+
+[[error.etiquetas]]
+patron = 'expected (?P<p>\d+) generic arguments?'
+texto = "Tipos que hacen falta entre `<>`: {p}."
+
+[[error.etiquetas]]
+patron = 'supplied (?P<h>\d+) generic arguments?'
+texto = "Tipos que hay: {h}."
+
+[[error.ayudas]]
+patron = '(?:struct|enum) defined here, with \d+ generic parameters?: (?P<h>`[^`]+`(?:, `[^`]+`)*)'
+texto = "El molde se define aquí. Sus huecos: {h}."
+
+[[error.ayudas]]
+patron = 'remove the unnecessary generic arguments?'
+texto = "Sugerencia: quite lo que sobra entre `<>`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'add missing generic arguments?'
+texto = "Sugerencia: escriba entre `<>` el tipo que falta."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Pon entre `<>` un tipo por cada hueco del molde: los que lleva entre `<>` donde se define."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Quita la anotación: casi siempre, los tipos se deducen de lo que hay dentro."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
 # E0170: un nombre suelto que se llama igual que una variante
 # ---------------------------------------------------------------------------------------------
 
@@ -780,6 +958,18 @@ texto = "Un texto no se abre con un solo número."
 [[error.mensajes]]
 patron = 'the size for values of type `(?P<t>[^`]+)` cannot be known at compilation time'
 texto = "No se sabe de antemano cuánto ocupa un `{t}`."
+
+[[error.mensajes]]
+patron = 'the trait bound `\{integer\}: (?P<i>[^`]+)` is not satisfied'
+texto = "Se pide la insignia `{i}`, y un número entero no la lleva."
+
+[[error.mensajes]]
+patron = 'the trait bound `\{float\}: (?P<i>[^`]+)` is not satisfied'
+texto = "Se pide la insignia `{i}`, y un número con decimales no la lleva."
+
+[[error.mensajes]]
+patron = 'the trait bound `(?P<t>[^`]+?): (?P<i>[^`]+)` is not satisfied'
+texto = "Se pide la insignia `{i}`, y `{t}` no la lleva."
 
 [[error.mensajes]]
 patron = "`(?P<t>[^`]+)` doesn't implement `std::fmt::Display`"
@@ -914,6 +1104,14 @@ patron = 'the trait `(?:(?:Add|Sub|Mul|Div|Rem)(?:Assign)?|PartialEq)<[^`]+>` is
 texto = "Lo mismo, con nombres de oficio: ese tipo no sabe hacer esa cuenta con el otro."
 
 [[error.ayudas]]
+patron = 'the following other types implement trait `(?P<i>[^`<]+)`'
+texto = "Quien sí lleva la insignia `{i}` está aquí."
+
+[[error.ayudas]]
+patron = 'the trait `(?P<i>[^`<]+)` is implemented for `(?P<t>[^`]+)`'
+texto = "Quien sí lleva la insignia `{i}` es `{t}`."
+
+[[error.ayudas]]
 patron = 'the following other types implement trait `[^`]+`.*'
 texto = "Lista de los tipos que sí saben hacerla. Es larga, y casi nunca hace falta leerla."
 
@@ -966,6 +1164,10 @@ texto = "Sugerencia: ponga un `&` delante. Un trozo no se guarda suelto: se mira
 valoracion = "util"
 
 [[error.ayudas]]
+patron = 'the trait `(?:std::fmt::)?Display` is not implemented for `(?P<t>[A-Z]\w*)`'
+texto = "`{t}` no sabe presentarse. Se arregla con un `impl fmt::Display for {t}`: se ve en el Barrio de los Gremios."
+
+[[error.ayudas]]
 patron = 'the trait `(?:std::fmt::)?Display` is not implemented for `(?P<t>[^`]+)`'
 texto = "Lo mismo, con nombres de oficio: `{t}` no sabe convertirse en texto."
 
@@ -976,6 +1178,16 @@ texto = "Lo mismo, con nombres de oficio: a `{t}` le falta `Debug`."
 [[error.ayudas]]
 patron = 'consider annotating `(?P<t>[^`]+)` with `#\[derive\(Debug\)\]`'
 texto = "Sugerencia: ponga `#[derive(Debug)]` encima de `{t}`, y la copia la preparo yo."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider annotating `(?P<t>[^`]+)` with `#\[derive\(PartialOrd\)\]`'
+texto = "Sugerencia: ponga encima de `{t}` un `#[derive(PartialEq, PartialOrd)]`. La segunda insignia pide también la primera."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider annotating `(?P<t>[^`]+)` with `#\[derive\((?P<i>[^`]+)\)\]`'
+texto = "Sugerencia: ponga `#[derive({i})]` encima de `{t}`, y el examen lo hago yo."
 valoracion = "util"
 
 [[error.ayudas]]
@@ -1019,22 +1231,86 @@ texto = "Lo mismo, con nombres de oficio: un `{t}` no se abre con un `?`."
 
 [[error.etiquetas]]
 patron = 'required by a bound introduced by this call'
-texto = "Lo pide este método."
+texto = "Lo pide esta llamada."
+
+[[error.etiquetas]]
+patron = 'the trait `(?P<i>[^`]+)` is not implemented for `\{integer\}`'
+texto = "Un número entero no ha pasado el examen de `{i}`."
+
+[[error.etiquetas]]
+patron = 'the trait `(?P<i>[^`]+)` is not implemented for `\{float\}`'
+texto = "Un número con decimales no ha pasado el examen de `{i}`."
+
+[[error.etiquetas]]
+patron = 'the trait `(?P<i>[^`]+)` is not implemented for `(?P<t>[^`]+)`'
+texto = "`{t}` no ha pasado el examen de `{i}`."
+
+[[error.etiquetas]]
+patron = 'unsatisfied trait bound'
+texto = "Esto no lleva la insignia que se pide."
+
+[[error.etiquetas]]
+patron = 'required by this bound in `(?P<f>[^`]+)`'
+texto = "Aquí está la oferta: solo con esta insignia."
+
+# Los tipos de la lista «the following other types implement trait...».
+[[error.etiquetas]]
+patron = '`(?P<t>[^`]+)`'
+texto = "`{t}` sí la lleva."
+
+[[error.etiquetas]]
+patron = "`(?P<t>[^`]+)` doesn't satisfy the trait bound"
+texto = "Esto es `{t}`, y no lleva la insignia que se pide."
+
+[[error.etiquetas]]
+patron = 'no implementation for `(?P<a>[^` ]+) < [^`]+` and `[^`]+ > [^`]+`'
+texto = "Nadie ha dicho cuándo un `{a}` es mayor que otro."
+
+[[error.ayudas]]
+patron = 'required by a bound in `(?P<f>\w+)`'
+texto = "La insignia se pide en la firma de `{f}`."
+
+[[error.ayudas]]
+patron = 'this trait has no implementations, consider adding one'
+texto = "Esta insignia no la lleva nadie todavía. Sugerencia: escriba un examen, `impl ... for ...`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider removing the leading `&`-reference'
+texto = "Sugerencia: quite el `&`. La insignia la lleva el valor, y no el pase."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'required for the cast from `Box<[^`]+>` to `Box<dyn (?P<i>[^`]+)>`'
+texto = "Para entrar como `Box<dyn {i}>`, hay que llevar la insignia `{i}`."
+
+[[error.ayudas]]
+patron = 'required for `&(?P<t>[A-Z])` to implement `(?:std::\w+::)?(?P<i>\w+)`'
+texto = "Un pase `&{t}` lleva la insignia `{i}` solo si también la lleva `{t}`."
+
+[[error.ayudas]]
+patron = 'consider (?:further )?restricting type parameter `(?P<t>[^`]+)` with trait `(?P<i>[^`]+)`'
+texto = "Sugerencia: pida la insignia `{i}` en la firma, detrás de `{t}` y dos puntos."
+valoracion = "util"
 
 [[error.ayudas]]
 patron = 'required by a bound in `core::slice::<impl \[T\]>::get`'
 texto = "`get` también pide la posición con un `usize`."
+
+[[error.ayudas]]
+patron = 'the trait `(?P<i>[^`<]+)` is not implemented for `(?P<t>[^`]+)`'
+texto = "`{t}` no ha pasado el examen de `{i}`: falta su `impl`."
 
 [[error.arreglos]]
 texto = "Dos números, del mismo tipo: `10.0 + 2.5`, o `lingotes as f64 * precio`. Una posición, un `usize`: `v[n as usize]`. Un trozo de texto, un tramo: `&clave[0..1]`."
 coste = "Al convertir de decimal a entero se cortan los decimales; al revés, ninguno."
 
 [[error.arreglos]]
-texto = "Para imprimir un `struct`, ponle `#[derive(Debug)]` y usa `{:?}`. Si es un `Option`, saca antes lo de dentro. Si es `()`, falta el valor: busca un `;` de más."
+texto = "Para imprimir un `struct`, `#[derive(Debug)]` y `{:?}`, o su propio `impl fmt::Display`. De un `Option`, saca lo de dentro. Si es `()`, busca un `;` de más."
 coste = "Ninguno."
 
 [[error.arreglos]]
-texto = "Con un `?`, la firma tiene que prometer un `Result` o un `Option`. Si el motivo es de otro tipo, cámbialo antes con `map_err`."
+texto = "Con un `?`, la firma promete un `Result` o un `Option`, y el motivo se cambia con `map_err`. Si falta una insignia tuya, escribe su `impl`."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
@@ -1180,6 +1456,14 @@ texto = "Se esperaba un número entero y esto lleva decimales."
 [[error.etiquetas]]
 patron = 'expected integer, found `(?P<h>[^`]+)`'
 texto = "Se esperaba un número entero y esto es `{h}`."
+
+[[error.etiquetas]]
+patron = 'expected `(?P<e>[^`]+)`, found type parameter `(?P<t>[^`]+)`'
+texto = "Se esperaba `{e}` y esto es `{t}`, que puede ser cualquier tipo."
+
+[[error.etiquetas]]
+patron = 'found this type parameter'
+texto = "El hueco se anuncia aquí."
 
 [[error.etiquetas]]
 patron = 'expected an array with a size of (?P<e>\d+), found one with a size of (?P<h>\d+)'
@@ -1394,6 +1678,10 @@ texto = "Se pide `{e}`, y este pase lleva hasta un valor de otro tipo."
 patron = 'expected struct `(?P<e>[^`]+)`\s+found reference `(?P<h>[^`]+)`'
 texto = "Se pide el valor entero, `{e}`, y lo que llega es un pase, `{h}`."
 
+[[error.ayudas]]
+patron = '\s*expected type `(?P<e>[^`]+)`\s+found type parameter `(?P<t>[^`]+)`'
+texto = "Se pide `{e}`, y `{t}` se ajusta a lo que traiga cada llamada."
+
 [[error.etiquetas]]
 patron = 'this argument has type `(?P<t>[^`]+)`\.\.\.'
 texto = "Lo primero que se guardó es un `{t}`..."
@@ -1443,6 +1731,10 @@ patron = 'expected enum `(?P<e>Result<[^`]+>)`\s+found type `(?P<h>[^`]+)`'
 texto = "Se pide un `{e}`: un telegrama. Lo que hay es el valor suelto."
 
 [[error.ayudas]]
+patron = 'expected enum `(?P<e>Result<[^`]+>)`\s+found struct `(?P<h>[^`]+)`'
+texto = "Se pide un `{e}`: un telegrama. Lo que hay es un `{h}`."
+
+[[error.ayudas]]
 patron = 'expected enum `Option<[^`]+>`\s+found enum `Result<[^`]+>`'
 texto = "Se pide un `Option`, un apartado, y esto es un `Result`, un telegrama."
 
@@ -1453,6 +1745,19 @@ texto = "Se pide un `Result`, un telegrama, y esto es un `Option`, un apartado."
 [[error.ayudas]]
 patron = 'expected enum `Option<(?P<e>[^`]+)>`\s+found struct `(?P<h>[^`]+)`'
 texto = "Se pide un `Option<{e}>`, un apartado, y lo que hay es un `{h}`."
+
+[[error.ayudas]]
+patron = 'expected struct `Box<dyn (?P<i>[^`>]+)>`\s+found struct `(?P<h>[^`]+)`'
+texto = "Se pide la llave de una taquilla, con cualquier pieza que lleve la insignia `{i}`. Lo que llega es un `{h}` suelto."
+
+[[error.ayudas]]
+patron = 'store this in the heap by calling `Box::new`'
+texto = "Sugerencia: métalo en una taquilla con `Box::new(...)`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'for more on the distinction between the stack and the heap, read .+'
+texto = "La diferencia entre el mostrador y la consigna está en el capítulo 15 del Libro."
 
 [[error.arreglos]]
 texto = "Cambia el valor o la anotación para que los dos sean del mismo tipo. Un `Option` se rellena con `Some(7)` y, para sacar el valor, se mira antes si lo hay."
@@ -1543,10 +1848,55 @@ coste = "Ninguno."
 
 [[error]]
 codigo = "E0369"
-titulo = "Haces una cuenta con algo que no la admite"
-articulo = "Artículo E0369: esa cuenta no vale para estos moldes."
+titulo = "Haces una cuenta o una comparación con algo que no la admite"
+articulo = "Artículo E0369: esa operación no consta para estos moldes."
 libro = "6.1"
 guion = "G09-el-apartado-cerrado"
+
+# Dentro de un molde ajustable, el tipo es una letra sola: `T`, o `&T` si llega prestado.
+[[error.mensajes]]
+patron = 'binary operation `(?P<o>[^`]+)` cannot be applied to type `&?(?P<t>[A-Z])`'
+texto = "Aquí se compara con `{o}`, y a `{t}` no se le ha pedido ninguna insignia de comparar."
+
+[[error.mensajes]]
+patron = 'cannot (?:add|subtract|multiply|divide) `&?[A-Z]` (?:to|from|by) `&?(?P<t>[A-Z])`'
+texto = "Aquí se hace una cuenta, y a `{t}` no se le ha pedido ninguna insignia de hacer cuentas."
+
+[[error.mensajes]]
+patron = 'binary operation `(?P<o>[^`]+)` cannot be applied to type `(?P<t>[^`]+)`'
+texto = "Dos valores de tipo `{t}` no se pueden comparar con `{o}`."
+
+[[error.etiquetas]]
+patron = '&?(?P<t>[A-Z])'
+texto = "Esto es `{t}`: puede ser de cualquier tipo."
+
+[[error.ayudas]]
+patron = 'consider restricting type parameter `(?P<t>[^`]+)` with trait `(?P<i>PartialOrd|PartialEq)`'
+texto = "Sugerencia: pida la insignia en la firma, con `<{t}: {i}>`. El `std::cmp::` de delante no hace falta."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider further restricting type parameter `[^`]+` with trait `(?P<i>[^`]+)`'
+texto = "Sugerencia: pida además la insignia `{i}`, con un `+` detrás de la que ya hay."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider restricting type parameter `(?P<t>[^`]+)` with trait `(?P<i>[^`]+)`'
+texto = "Sugerencia: pida la insignia `{i}` en la firma, detrás de `{t}` y dos puntos."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'an implementation of `(?P<i>[^`]+)` might be missing for `(?P<t>[^`]+)`'
+texto = "A `{t}` le falta la insignia `{i}`, que es la de esta operación."
+
+[[error.etiquetas]]
+patron = 'must implement `(?P<i>[^`]+)`'
+texto = "Tendría que llevar la insignia `{i}`."
+
+[[error.ayudas]]
+patron = 'consider annotating `(?P<t>[^`]+)` with `#\[derive\((?P<i>[^`]+)\)\]`'
+texto = "Sugerencia: ponga `#[derive({i})]` encima de `{t}`, y el examen lo hago yo."
+valoracion = "util"
 
 [[error.mensajes]]
 patron = 'cannot add `(?P<b>[^`]+)` to `Option<(?P<t>[^`]+)>`'
@@ -1631,13 +1981,17 @@ patron = 'create an owned `String` on the left and add a borrow on the right'
 texto = "Sugerencia: haga un `String` con el de la izquierda y preste el de la derecha, con `&`."
 valoracion = "util"
 
-[[error.arreglos]]
-texto = "Mira antes si hay algo: `if let Some(n) = pista { ... }`. Dentro, `n` ya es el número."
-coste = "Ninguno, y así decides qué hacer cuando está vacío."
+[[error.etiquetas]]
+patron = '(?P<t>[A-Z]\w+)'
+texto = "Esto es de tipo `{t}`."
 
 [[error.arreglos]]
-texto = "En una prueba rápida, `pista.unwrap() + 1`."
-coste = "Si está vacío, el programa entra en pánico."
+texto = "Con un `Option`, mira antes si hay algo: `if let Some(n) = pista { ... }`. Dentro, `n` ya es el número."
+coste = "Ninguno. Con `pista.unwrap() + 1`, hay pánico si está vacío."
+
+[[error.arreglos]]
+texto = "En un molde ajustable, pide la insignia en la firma: `<T: PartialOrd>` para `<` y `>`; `<T: PartialEq>` para `==`."
+coste = "Ninguno: el molde ya solo admite a quien la lleva."
 
 [[error.arreglos]]
 texto = "Para pegar dos textos, `format!(\"{uno}{otro}\")`. Con `+`, el de la izquierda tiene que ser un `String`."
@@ -1854,6 +2208,63 @@ texto = "Si es un parámetro, el `mut` va en la firma: `fn gastar(mut botin: u32
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
+# E0403: dos huecos del mismo molde con el mismo nombre
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0403"
+titulo = "Dos huecos con el mismo nombre"
+articulo = "Artículo E0403: cada hueco del molde lleva un nombre distinto."
+libro = "10.1"
+
+[[error.mensajes]]
+patron = "the name `(?P<t>[^`]+)` is already used for a generic parameter in this item's generic parameters"
+texto = "En este molde ya hay un hueco que se llama `{t}`."
+
+[[error.etiquetas]]
+patron = 'first use of `(?P<t>[^`]+)`'
+texto = "Este es el primer `{t}`."
+
+[[error.etiquetas]]
+patron = 'already used'
+texto = "Y este, el segundo."
+
+[[error.arreglos]]
+texto = "Ponle otra letra al segundo, y úsala en su campo: `struct Par<T, U>`."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0407: en el examen hay algo que la insignia no pide
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0407"
+titulo = "Demuestras algo que esa insignia no pide"
+articulo = "Artículo E0407: ese método no está en la lista de la insignia."
+libro = "10.2"
+
+[[error.mensajes]]
+patron = 'method `(?P<m>[^`]+)` is not a member of trait `(?P<i>[^`]+)`'
+texto = "`{m}` no está en la lista de la insignia `{i}`."
+
+[[error.etiquetas]]
+patron = 'not a member of trait `(?P<i>[^`]+)`'
+texto = "Esto no lo pide `{i}`."
+
+[[error.ayudas]]
+patron = 'there is an associated function with a similar name'
+texto = "Sugerencia: en la lista hay un nombre muy parecido. Quizá era ese."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Mira el nombre en el `trait`: en el examen tiene que ser el mismo, letra por letra."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "Si es un método aparte, ponlo en otro bloque, sin el `trait`: `impl Lima { ... }`."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
 # E0423: se llama a algo que no es una función
 # ---------------------------------------------------------------------------------------------
 
@@ -1961,6 +2372,20 @@ texto = "Sugerencia: la variante se puede traer con `use`. Es más claro escribi
 valoracion = "a_veces"
 
 [[error.ayudas]]
+patron = 'you might be missing a type parameter'
+texto = "Sugerencia: si es el hueco de un molde, anúncielo entre `<>`, detrás del nombre."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'a type parameter with a similar name exists'
+texto = "Sugerencia: hay otro hueco que ya está anunciado. Quizá era ese."
+valoracion = "a_veces"
+
+[[error.ayudas]]
+patron = 'similarly named type parameter `(?P<t>[^`]+)` defined here'
+texto = "El otro hueco, `{t}`, se anuncia aquí."
+
+[[error.ayudas]]
 patron = 'you might have meant to introduce a new binding'
 texto = "Sugerencia: si quería crear una variable, póngale `let` delante."
 valoracion = "util"
@@ -2035,6 +2460,11 @@ valoracion = "util"
 [[error.ayudas]]
 patron = 'if you import `(?P<n>[^`]+)`, refer to it directly'
 texto = "Con ese `use`, basta con escribir `{n}`."
+
+[[error.ayudas]]
+patron = 'you might have meant to call the method'
+texto = "Sugerencia: eso es un método. Póngale `self.` delante."
+valoracion = "util"
 
 [[error.ayudas]]
 patron = 'consider using the method on `Self`'
@@ -2823,6 +3253,10 @@ articulo = "Artículo E0599: en ese tipo no consta nada con ese nombre."
 libro = "5.3"
 
 [[error.mensajes]]
+patron = 'no method named `(?P<m>[^`]+)` found for (?:type parameter|reference) `&?(?P<t>[A-Z])` in the current scope'
+texto = "A `{t}` no se le ha pedido ninguna insignia que traiga `{m}`."
+
+[[error.mensajes]]
 patron = 'no method named `(?P<m>[^`]+)` found for (?:struct|enum|type|reference) `(?P<t>[^`]+)` in the current scope'
 texto = "El tipo `{t}` no tiene ningún método `{m}`."
 
@@ -2872,6 +3306,19 @@ texto = "Sugerencia: pídala al tipo, con `::`."
 valoracion = "util"
 
 [[error.ayudas]]
+patron = '`(?P<i>[^`]+)` defines an item `(?P<m>[^`]+)`, perhaps you need to implement it'
+texto = "`{m}` está en la lista de la insignia `{i}`, y este tipo no ha pasado su examen."
+
+[[error.ayudas]]
+patron = 'items from traits can only be used if the type parameter is bounded by the trait'
+texto = "En un molde ajustable solo se puede usar lo que promete la insignia que se pide."
+
+[[error.ayudas]]
+patron = 'the following trait defines an item `(?P<m>[^`]+)`, perhaps you need to restrict type parameter `(?P<t>[^`]+)` with it:'
+texto = "Sugerencia: pida a `{t}`, en la firma, la insignia que trae `{m}`."
+valoracion = "util"
+
+[[error.ayudas]]
 patron = 'items from traits can only be used if the trait is implemented and in scope'
 texto = "Hay métodos que un tipo solo tiene si alguien los ha pedido para él."
 
@@ -2903,7 +3350,7 @@ texto = "Si es una función sin `self`, como `nueva`, pídela al tipo: `Caja::nu
 coste = "Ninguno."
 
 [[error.arreglos]]
-texto = "Si el método es de un trait, tráelo con `use`."
+texto = "Si el método es de un `trait`, a ese tipo le falta su `impl`. Si es de otro módulo, tráelo con `use`."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
@@ -3114,6 +3561,10 @@ texto = "Un valor de tipo `{t}` no tiene ninguna pieza `{c}`."
 [[error.etiquetas]]
 patron = 'unknown field'
 texto = "Esta pieza no existe."
+
+[[error.etiquetas]]
+patron = "type parameter 'Self' declared here"
+texto = "`Self` es quien lleve esta insignia, y aquí no se sabe qué datos tendrá."
 
 [[error.ayudas]]
 patron = 'available fields are: (?P<l>.+)'
@@ -3354,6 +3805,33 @@ texto = "Este texto empieza y no termina."
 [[error.arreglos]]
 texto = "Pon la comilla que falta justo donde acaba el texto."
 coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0782: el nombre de una insignia donde va un tipo
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0782"
+titulo = "Pones una insignia donde va un tipo"
+articulo = "Artículo E0782: una insignia no es un tipo."
+libro = "18.2"
+
+[[error.mensajes]]
+patron = 'expected a type, found a trait'
+texto = "Aquí va un tipo, y esto es una insignia."
+
+[[error.ayudas]]
+patron = 'you can add the `dyn` keyword if you want a trait object'
+texto = "Sugerencia: con `dyn` delante, vale por cualquier tipo que la lleve."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Si ahí puede ir cualquiera que lleve la insignia, pon `dyn` delante. Suelto no cabe: va dentro de un `Box` o detrás de un `&`."
+coste = "Quién es se mira al ejecutar, cada vez que se llama a un método."
+
+[[error.arreglos]]
+texto = "Si siempre va a ser el mismo, pon el nombre de ese tipo."
+coste = "Los demás no entran, aunque lleven la insignia."
 
 # ---------------------------------------------------------------------------------------------
 # Normas sin número: los avisos que deniegan. Van por su nombre

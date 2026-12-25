@@ -1,0 +1,82 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R13.3"
+tipo = "predecir_salida"
+titulo = "La mochila del gremio"
+nivel = "N2"
+conceptos = ["C13.5", "C13.8"]
+estado = "borrador"
+enunciado = "En la mochila van dos herramientas, y cada una se presenta. ¿Qué imprime este programa?"
+codigo = '''
+trait Herramienta {
+    fn nombre(&self) -> String;
+
+    fn describir(&self) -> String {
+        format!("Una herramienta: {}", self.nombre())
+    }
+}
+
+struct Estetoscopio;
+struct Silenciador;
+
+impl Herramienta for Estetoscopio {
+    fn nombre(&self) -> String {
+        String::from("estetoscopio")
+    }
+}
+
+impl Herramienta for Silenciador {
+    fn nombre(&self) -> String {
+        String::from("silenciador")
+    }
+
+    fn describir(&self) -> String {
+        String::from("Shhh...")
+    }
+}
+
+fn main() {
+    let mochila: Vec<Box<dyn Herramienta>> =
+        vec![Box::new(Estetoscopio), Box::new(Silenciador)];
+    for h in &mochila {
+        println!("{}", h.describir());
+    }
+}
+'''
+libro = "10.2"
+explicacion = """
+`describir` [[metodo-por-defecto|viene con la insignia]]: `Estetoscopio` no lo escribe y usa ese; `Silenciador` lo demuestra a su manera, y manda
+el suyo. [[dyn|`Box<dyn Herramienta>`]] es contratar por insignia sin saber quién vendrá: así caben tipos distintos en el mismo estante, y
+al llegar se mira en el libro del gremio cómo hace cada uno las cosas.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué escribe cada herramienta en su examen? ¿Y de dónde sale lo que no escribe?" },
+    { herramienta = "rayos_x", texto = "Compara los dos `impl` con la lista del `trait`.", lineas = [4, 12, 18] },
+    { herramienta = "chuleta", texto = "Si `trait Oficio` trae hecho un `saludo` que da `Buenas`, y solo el relojero escribe el suyo, `Es la hora`, el herrero sigue diciendo `Buenas`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Una herramienta: estetoscopio
+Shhh...
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Una herramienta: estetoscopio
+Una herramienta: silenciador
+'''
+malentendido = "lo-que-viene-hecho-no-se-cambia"
+feedback = "La primera línea está bien. Pero el silenciador escribe su propio `describir`, y entonces manda ese."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Una herramienta: estetoscopio
+Una herramienta: silenciador
+Shhh...
+'''
+malentendido = "el-metodo-propio-se-suma"
+feedback = "El silenciador no hace los dos: si escribe el suyo, el que venía con la insignia ya no se usa."

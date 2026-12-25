@@ -1,0 +1,161 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.47. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.47-la-firma-de-los-rayos-x.toml
+---
+{
+  "reto": "R13.47",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "e 40: El primer dígito es 0\ns 50: Ahora tienes 8 intentos\nr 70: No están: 2, 3, 5\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta caja=caja: &Caja",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0053",
+          "mensaje": "method `usar` has an incompatible type for trait",
+          "linea": 35,
+          "columna": 26,
+          "texto": "error[E0053]: method `usar` has an incompatible type for trait\n  --> src/main.rs:35:26\n   |\n35 |     fn usar(&self, caja: &Caja) -> String {\n   |                          ^^^^^ types differ in mutability\n   |\nnote: type in trait\n  --> src/main.rs:8:26\n   |\n 8 |     fn usar(&self, caja: &mut Caja) -> String;\n   |                          ^^^^^^^^^\n   = note: expected signature `fn(&RayosX, &mut Caja) -> String`\n              found signature `fn(&RayosX, &Caja) -> String`\nhelp: change the parameter type to match the trait\n   |\n35 |     fn usar(&self, caja: &mut crate::Caja) -> String {\n   |                           +++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "types differ in mutability",
+              "linea": 35
+            },
+            {
+              "clase": "Nota",
+              "original": "type in trait"
+            },
+            {
+              "clase": "Nota",
+              "original": "expected signature `fn(&RayosX, &mut Caja) -> String`\n   found signature `fn(&RayosX, &Caja) -> String`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "change the parameter type to match the trait"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta caja=caja: Caja",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0053",
+          "mensaje": "method `usar` has an incompatible type for trait",
+          "linea": 35,
+          "columna": 26,
+          "texto": "error[E0053]: method `usar` has an incompatible type for trait\n  --> src/main.rs:35:26\n   |\n35 |     fn usar(&self, caja: Caja) -> String {\n   |                          ^^^^ expected `&mut Caja`, found `Caja`\n   |\nnote: type in trait\n  --> src/main.rs:8:26\n   |\n 8 |     fn usar(&self, caja: &mut Caja) -> String;\n   |                          ^^^^^^^^^\n   = note: expected signature `fn(&RayosX, &mut Caja) -> String`\n              found signature `fn(&RayosX, Caja) -> String`\nhelp: change the parameter type to match the trait\n   |\n35 |     fn usar(&self, caja: &mut crate::Caja) -> String {\n   |                          ++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&mut Caja`, found `Caja`",
+              "linea": 35
+            },
+            {
+              "clase": "Nota",
+              "original": "type in trait"
+            },
+            {
+              "clase": "Nota",
+              "original": "expected signature `fn(&RayosX, &mut Caja) -> String`\n   found signature `fn(&RayosX, Caja) -> String`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "change the parameter type to match the trait"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas caja=caja: &Caja",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0053",
+          "mensaje": "method `usar` has an incompatible type for trait",
+          "linea": 35,
+          "columna": 26,
+          "texto": "error[E0053]: method `usar` has an incompatible type for trait\n  --> src/main.rs:35:26\n   |\n35 |     fn usar(&self, caja: &Caja) -> String {\n   |                          ^^^^^ types differ in mutability\n   |\nnote: type in trait\n  --> src/main.rs:8:26\n   |\n 8 |     fn usar(&self, caja: &mut Caja) -> String;\n   |                          ^^^^^^^^^\n   = note: expected signature `fn(&RayosX, &mut Caja) -> String`\n              found signature `fn(&RayosX, &Caja) -> String`\nhelp: change the parameter type to match the trait\n   |\n35 |     fn usar(&self, caja: &mut crate::Caja) -> String {\n   |                           +++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "types differ in mutability",
+              "linea": 35
+            },
+            {
+              "clase": "Nota",
+              "original": "type in trait"
+            },
+            {
+              "clase": "Nota",
+              "original": "expected signature `fn(&RayosX, &mut Caja) -> String`\n   found signature `fn(&RayosX, &Caja) -> String`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "change the parameter type to match the trait"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas caja=caja: Caja",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0053",
+          "mensaje": "method `usar` has an incompatible type for trait",
+          "linea": 35,
+          "columna": 26,
+          "texto": "error[E0053]: method `usar` has an incompatible type for trait\n  --> src/main.rs:35:26\n   |\n35 |     fn usar(&self, caja: Caja) -> String {\n   |                          ^^^^ expected `&mut Caja`, found `Caja`\n   |\nnote: type in trait\n  --> src/main.rs:8:26\n   |\n 8 |     fn usar(&self, caja: &mut Caja) -> String;\n   |                          ^^^^^^^^^\n   = note: expected signature `fn(&RayosX, &mut Caja) -> String`\n              found signature `fn(&RayosX, Caja) -> String`\nhelp: change the parameter type to match the trait\n   |\n35 |     fn usar(&self, caja: &mut crate::Caja) -> String {\n   |                          ++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&mut Caja`, found `Caja`",
+              "linea": 35
+            },
+            {
+              "clase": "Nota",
+              "original": "type in trait"
+            },
+            {
+              "clase": "Nota",
+              "original": "expected signature `fn(&RayosX, &mut Caja) -> String`\n   found signature `fn(&RayosX, Caja) -> String`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "change the parameter type to match the trait"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas caja=caja: &mut Caja",
+      "compila": true,
+      "salida": "e 40: El primer dígito es 0\ns 50: Ahora tienes 8 intentos\nr 70: No están: 2, 3, 5\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

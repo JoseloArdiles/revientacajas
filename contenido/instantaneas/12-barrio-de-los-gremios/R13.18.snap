@@ -1,0 +1,46 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.18. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.18-un-molde-a-partir-de-otro.toml
+---
+{
+  "reto": "R13.18",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `viejo`",
+          "linea": 10,
+          "columna": 25,
+          "texto": "error[E0382]: borrow of moved value: `viejo`\n  --> src/main.rs:10:25\n   |\n 7 |     let viejo = Molde { ancho: 8 };\n   |         ----- move occurs because `viejo` has type `Molde`, which does not implement the `Copy` trait\n 8 |     let mut nuevo = viejo;\n   |                     ----- value moved here\n 9 |     nuevo.ancho = 9;\n10 |     println!(\"{} y {}\", viejo.ancho, nuevo.ancho);\n   |                         ^^^^^^^^^^^ value borrowed here after move\n   |\nhelp: consider cloning the value if the performance cost is acceptable\n   |\n 8 |     let mut nuevo = viejo.clone();\n   |                          ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 10
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `viejo` has type `Molde`, which does not implement the `Copy` trait",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 8
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,791 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.11. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.11-un-tablero-para-cada-oficio.toml
+---
+{
+  "reto": "R13.11",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "[20] [\"fragua\"]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa fn estrenar(pieza: T) -> Vec<T> {",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `T` in this scope",
+          "linea": 1,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find type `T` in this scope\n --> src/main.rs:1:20\n  |\n1 | fn estrenar(pieza: T) -> Vec<T> {\n  |                    ^ not found in this scope\n  |\nhelp: you might be missing a type parameter\n  |\n1 | fn estrenar<T>(pieza: T) -> Vec<T> {\n  |            +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a type parameter"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `T` in this scope",
+          "linea": 1,
+          "columna": 30,
+          "texto": "error[E0425]: cannot find type `T` in this scope\n --> src/main.rs:1:30\n  |\n1 | fn estrenar(pieza: T) -> Vec<T> {\n  |                              ^ not found in this scope\n  |\nhelp: you might be missing a type parameter\n  |\n1 | fn estrenar<T>(pieza: T) -> Vec<T> {\n  |            +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a type parameter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "trampa fn estrenar(pieza: i32) -> Vec<i32> {",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 9,
+          "columna": 27,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:9:27\n  |\n9 |     let llaves = estrenar(\"fragua\");\n  |                  -------- ^^^^^^^^ expected `i32`, found `&str`\n  |                  |\n  |                  arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn estrenar(pieza: i32) -> Vec<i32> {\n  |    ^^^^^^^^ ----------",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `i32`, found `&str`",
+              "linea": 9
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this function are incorrect",
+              "linea": 9
+            },
+            {
+              "clase": "Nota",
+              "original": "function defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←4,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found `tablero`",
+          "linea": 3,
+          "columna": 12,
+          "texto": "error: expected `;`, found `tablero`\n --> src/main.rs:3:12\n  |\n3 |     tablero\n  |            ^ help: add `;` here\n4 |     tablero.push(pieza);\n  |     ------- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 1,
+          "columna": 29,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:1:29\n  |\n1 | fn estrenar<T>(pieza: T) -> Vec<T> {\n  |    --------                 ^^^^^^ expected `Vec<T>`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n  |\n  = note: expected struct `Vec<T>`\n          found unit type `()`\nhelp: consider returning the local binding `tablero`\n  |\n4 ~     tablero.push(pieza);\n5 +     tablero\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Vec<T>`, found `()`",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected struct `Vec<T>`\nfound unit type `()`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider returning the local binding `tablero`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `tablero` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `tablero` in this scope\n --> src/main.rs:2:5\n  |\n2 |     tablero.push(pieza);\n  |     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←3,3←4,4←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 3,
+          "columna": 12,
+          "texto": "error: expected `;`, found keyword `let`\n --> src/main.rs:3:12\n  |\n3 |     tablero\n  |            ^ help: add `;` here\n4 |     let mut tablero = Vec::new();\n  |     --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `tablero` in this scope",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `tablero` in this scope\n --> src/main.rs:2:5\n  |\n2 |     tablero.push(pieza);\n  |     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 2
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 1,
+          "columna": 29,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:1:29\n  |\n1 | fn estrenar<T>(pieza: T) -> Vec<T> {\n  |    --------                 ^^^^^^ expected `Vec<T>`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n  |\n  = note: expected struct `Vec<T>`\n          found unit type `()`\nhelp: consider returning the local binding `tablero`\n  |\n4 ~     let mut tablero = Vec::new();\n5 +     tablero\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Vec<T>`, found `()`",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected struct `Vec<T>`\nfound unit type `()`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider returning the local binding `tablero`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,3←2,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found keyword `let`",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error: expected `;`, found keyword `let`\n --> src/main.rs:2:12\n  |\n2 |     tablero\n  |            ^ help: add `;` here\n3 |     let mut tablero = Vec::new();\n  |     --- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 1,
+          "columna": 29,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:1:29\n  |\n1 | fn estrenar<T>(pieza: T) -> Vec<T> {\n  |    --------                 ^^^^^^ expected `Vec<T>`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n  |\n  = note: expected struct `Vec<T>`\n          found unit type `()`\nhelp: consider returning the local binding `tablero`\n  |\n4 ~     tablero.push(pieza);\n5 +     tablero\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Vec<T>`, found `()`",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected struct `Vec<T>`\nfound unit type `()`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider returning the local binding `tablero`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 2←4,4←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected `;`, found `tablero`",
+          "linea": 2,
+          "columna": 12,
+          "texto": "error: expected `;`, found `tablero`\n --> src/main.rs:2:12\n  |\n2 |     tablero\n  |            ^ help: add `;` here\n3 |     tablero.push(pieza);\n  |     ------- unexpected token",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "unexpected token",
+              "linea": 3
+            },
+            {
+              "clase": "Ayuda",
+              "original": "add `;` here"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `tablero` in this scope",
+          "linea": 3,
+          "columna": 5,
+          "texto": "error[E0425]: cannot find value `tablero` in this scope\n --> src/main.rs:3:5\n  |\n3 |     tablero.push(pieza);\n  |     ^^^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 1,
+          "columna": 29,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:1:29\n  |\n1 | fn estrenar<T>(pieza: T) -> Vec<T> {\n  |    --------                 ^^^^^^ expected `Vec<T>`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n  |\n  = note: expected struct `Vec<T>`\n          found unit type `()`\nhelp: consider returning the local binding `tablero`\n  |\n4 ~     let mut tablero = Vec::new();\n5 +     tablero\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `Vec<T>`, found `()`",
+              "linea": 1
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "implicitly returns `()` as its body has no tail or `return` expression",
+              "linea": 1
+            },
+            {
+              "clase": "Nota",
+              "original": "expected struct `Vec<T>`\nfound unit type `()`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider returning the local binding `tablero`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←2,2←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `let`",
+          "linea": 1,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `let`\n --> src/main.rs:1:5\n  |\n1 |     let mut tablero = Vec::new();\n  |     ^^^ `let` cannot be used for global variables\n  |\n  = help: consider using `static` and a `Mutex` instead of `let mut`\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`let` cannot be used for global variables",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using `static` and a `Mutex` instead of `let mut`"
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←2,2←1,3←4,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `let`",
+          "linea": 1,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `let`\n --> src/main.rs:1:5\n  |\n1 |     let mut tablero = Vec::new();\n  |     ^^^ `let` cannot be used for global variables\n  |\n  = help: consider using `static` and a `Mutex` instead of `let mut`\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`let` cannot be used for global variables",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using `static` and a `Mutex` instead of `let mut`"
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←2,2←3,3←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `let`",
+          "linea": 1,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `let`\n --> src/main.rs:1:5\n  |\n1 |     let mut tablero = Vec::new();\n  |     ^^^ `let` cannot be used for global variables\n  |\n  = help: consider using `static` and a `Mutex` instead of `let mut`\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`let` cannot be used for global variables",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using `static` and a `Mutex` instead of `let mut`"
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←2,2←3,3←4,4←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `let`",
+          "linea": 1,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `let`\n --> src/main.rs:1:5\n  |\n1 |     let mut tablero = Vec::new();\n  |     ^^^ `let` cannot be used for global variables\n  |\n  = help: consider using `static` and a `Mutex` instead of `let mut`\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`let` cannot be used for global variables",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using `static` and a `Mutex` instead of `let mut`"
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←2,2←4,3←1,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `let`",
+          "linea": 1,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `let`\n --> src/main.rs:1:5\n  |\n1 |     let mut tablero = Vec::new();\n  |     ^^^ `let` cannot be used for global variables\n  |\n  = help: consider using `static` and a `Mutex` instead of `let mut`\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`let` cannot be used for global variables",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using `static` and a `Mutex` instead of `let mut`"
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←2,2←4,4←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected item, found keyword `let`",
+          "linea": 1,
+          "columna": 5,
+          "texto": "error: expected item, found keyword `let`\n --> src/main.rs:1:5\n  |\n1 |     let mut tablero = Vec::new();\n  |     ^^^ `let` cannot be used for global variables\n  |\n  = help: consider using `static` and a `Mutex` instead of `let mut`\n  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`let` cannot be used for global variables",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using `static` and a `Mutex` instead of `let mut`"
+            },
+            {
+              "clase": "Nota",
+              "original": "for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←3,2←1,3←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `.`",
+          "linea": 1,
+          "columna": 12,
+          "texto": "error: expected one of `!` or `::`, found `.`\n --> src/main.rs:1:12\n  |\n1 |     tablero.push(pieza);\n  |            ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←3,2←1,3←4,4←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `.`",
+          "linea": 1,
+          "columna": 12,
+          "texto": "error: expected one of `!` or `::`, found `.`\n --> src/main.rs:1:12\n  |\n1 |     tablero.push(pieza);\n  |            ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←3,3←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `.`",
+          "linea": 1,
+          "columna": 12,
+          "texto": "error: expected one of `!` or `::`, found `.`\n --> src/main.rs:1:12\n  |\n1 |     tablero.push(pieza);\n  |            ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←3,3←4,4←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `.`",
+          "linea": 1,
+          "columna": 12,
+          "texto": "error: expected one of `!` or `::`, found `.`\n --> src/main.rs:1:12\n  |\n1 |     tablero.push(pieza);\n  |            ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←3,2←4,3←1,4←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `.`",
+          "linea": 1,
+          "columna": 12,
+          "texto": "error: expected one of `!` or `::`, found `.`\n --> src/main.rs:1:12\n  |\n1 |     tablero.push(pieza);\n  |            ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←3,2←4,3←2,4←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `.`",
+          "linea": 1,
+          "columna": 12,
+          "texto": "error: expected one of `!` or `::`, found `.`\n --> src/main.rs:1:12\n  |\n1 |     tablero.push(pieza);\n  |            ^ expected one of `!` or `::`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected one of `!` or `::`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←4,2←1,3←2,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found keyword `fn`",
+          "linea": 2,
+          "columna": 1,
+          "texto": "error: expected one of `!` or `::`, found keyword `fn`\n --> src/main.rs:2:1\n  |\n1 |     tablero\n  |            - expected one of `!` or `::`\n2 | fn estrenar<T>(pieza: T) -> Vec<T> {\n  | ^^ unexpected token",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected token",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected one of `!` or `::`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←4,2←1,4←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found keyword `fn`",
+          "linea": 2,
+          "columna": 1,
+          "texto": "error: expected one of `!` or `::`, found keyword `fn`\n --> src/main.rs:2:1\n  |\n1 |     tablero\n  |            - expected one of `!` or `::`\n2 | fn estrenar<T>(pieza: T) -> Vec<T> {\n  | ^^ unexpected token",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected token",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected one of `!` or `::`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←4,3←1,4←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found keyword `let`",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error: expected one of `!` or `::`, found keyword `let`\n --> src/main.rs:2:5\n  |\n1 |     tablero\n  |            - expected one of `!` or `::`\n2 |     let mut tablero = Vec::new();\n  |     ^^^ unexpected token",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected token",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected one of `!` or `::`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←4,4←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found keyword `let`",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error: expected one of `!` or `::`, found keyword `let`\n --> src/main.rs:2:5\n  |\n1 |     tablero\n  |            - expected one of `!` or `::`\n2 |     let mut tablero = Vec::new();\n  |     ^^^ unexpected token",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected token",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected one of `!` or `::`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←4,2←3,3←1,4←2",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `tablero`",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error: expected one of `!` or `::`, found `tablero`\n --> src/main.rs:2:5\n  |\n1 |     tablero\n  |            - expected one of `!` or `::`\n2 |     tablero.push(pieza);\n  |     ^^^^^^^ unexpected token",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected token",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected one of `!` or `::`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 1←4,2←3,3←2,4←1",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "mensaje": "expected one of `!` or `::`, found `tablero`",
+          "linea": 2,
+          "columna": 5,
+          "texto": "error: expected one of `!` or `::`, found `tablero`\n --> src/main.rs:2:5\n  |\n1 |     tablero\n  |            - expected one of `!` or `::`\n2 |     tablero.push(pieza);\n  |     ^^^^^^^ unexpected token",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "unexpected token",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected one of `!` or `::`",
+              "linea": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

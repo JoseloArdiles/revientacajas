@@ -1,0 +1,36 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R13.8. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/12-barrio-de-los-gremios/retos/R13.8-la-cola-del-carbon.toml
+---
+{
+  "reto": "R13.8",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find type `T` in this scope",
+          "linea": 1,
+          "columna": 20,
+          "texto": "error[E0425]: cannot find type `T` in this scope\n --> src/main.rs:1:20\n  |\n1 | fn cuantos(cola: &[T]) -> usize {\n  |                    ^ not found in this scope\n  |\nhelp: you might be missing a type parameter\n  |\n1 | fn cuantos<T>(cola: &[T]) -> usize {\n  |           +++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 1
+            },
+            {
+              "clase": "Ayuda",
+              "original": "you might be missing a type parameter"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
