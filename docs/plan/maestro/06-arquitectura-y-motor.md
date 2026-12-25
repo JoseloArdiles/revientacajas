@@ -1430,7 +1430,7 @@ y en otro **cómo se pregunta**.
 | `etiquetas` | No | Para insignias y estadísticas |
 | `enunciado` | Sí | ≤ 280 caracteres; termina en `?` o en `:` |
 | `codigo` | Según el tipo | Programa completo (`src/main.rs`); marcadores solo en los tipos que los usan |
-| `[[archivo]]` | No | Archivos adicionales del programa, con `ruta = "src/tienda.rs"` y `contenido = '''...'''` **[canon K82]**. La CI escribe todos los archivos en la carpeta temporal junto a `src/main.rs` (así sale el `help:` real de E0432, que solo aparece si `tienda.rs` existe) y el taller acepta varios archivos del jugador. Si hay un `src/lib.rs`, la CI y el taller lo compilan primero como biblioteca (`rustc --crate-type lib`) y después el binario con `--extern`. La biblioteca se llama `golpe`, como el binario [verificado en S10]; un reto que quiera otro nombre (`use banco::...`) lo dice con `biblioteca = "banco"` en ese `[[archivo]]` [verificado en XT02]. La ruta es siempre `src/<nombre>.rs`, sin subcarpetas. El error que declara un reto tiene que estar en `src/main.rs`, que es lo que se ve |
+| `[[archivo]]` | No | Archivos adicionales del programa, con `ruta = "src/tienda.rs"` y `contenido = '''...'''` **[canon K82]**. La CI escribe todos los archivos en la carpeta temporal junto a `src/main.rs` (así sale el `help:` real de E0432, que solo aparece si `tienda.rs` existe) y el taller acepta varios archivos del jugador. Si hay un `src/lib.rs`, la CI y el taller lo compilan primero como biblioteca (`rustc --crate-type lib`) y después el binario con `--extern`. La biblioteca se llama `golpe`, como el binario [verificado en S10]; un reto que quiera otro nombre (`use banco::...`) lo dice con `biblioteca = "banco"` en ese `[[archivo]]` [verificado en XT02]. La ruta es siempre `src/<nombre>.rs`, sin subcarpetas; o `Cargo.toml`, que solo se enseña. El error que declara un reto tiene que estar en `src/main.rs`, que es lo que se ve |
 | `guion` | No, salvo en los N2 y N3 de las paradas 5, 6 y 13, donde la CI lo exige | El guion usa este mismo código, byte a byte. **Sin `guion`**, la lámina usa el guion canónico del concepto principal (campo `guion` de `conceptos.toml`, uno por llave), sin sincronía de líneas y con el sello «Simplificado»; los rayos X solo resaltan líneas **[canon K96]** |
 | `libro` | Sí | Sección del Libro; ningún texto lleva una URL escrita a mano |
 | `explicacion` | Sí | ≤ 900 caracteres; se muestra **siempre**; explica el porqué |
@@ -3227,7 +3227,7 @@ Así un guion no puede contradecirse a sí mismo, que era el punto débil de la 
 | `molde` | 1, 2 | Tipos, tamaños, mutabilidad, desbordamiento | Casillero con su molde, lacre o tapa, báscula que no marca más |
 | `rampas` | 8 | `enum` y `match` | Selector rotativo, rampas clasificadoras, cajón de restos `_` |
 | `cinta` | 15 | Iteradores perezosos | Cinta transportadora con sus estaciones y quien recoge al final |
-| `organigrama` | 9 | Módulos, `pub`, `use` | Despachos del Ayuntamiento con su ventanilla abierta o cerrada |
+| `organigrama` | 9 | Módulos, `pub`, `use` | Despachos del Ayuntamiento, unos dentro de otros, con su puerta cerrada o su ventanilla (`pub`), y el camino que se sigue hasta uno |
 | `insignias` | 12 | *Traits* y genéricos | Insignias de gremio y moldes tallados para cada tipo |
 | `ensayos` | 14 | `#[test]` | Maqueta con ensayos verdes y rojos |
 | `maquina` | 0 | Del código al ejecutable | Las cuatro paradas de la máquina del Escribano |
@@ -3319,7 +3319,8 @@ Las demás:
 | `declarar_formulario`, `declarar_selector` | Un `struct` y un `enum`, con `copia` si llevan `#[derive(Clone, Copy)]` | E0106, si guarda un pase sin `'a` |
 | `rampas` | `match` con sus puertas. Con `forma = "if_let"` o `"let_else"`, una sola puerta y, si lo hay, un `"else"` | E0004, con las variantes que faltan. Una rampa a la que no llega nada sale con su aviso |
 | `cinta`, `arrancar`, `pasar`, `recoger` | Un iterador: se monta, alguien recoge, pasa cada pieza | Ninguno; sin `arrancar`, no se mueve nada |
-| `despacho`, `visitar` | Módulos, funciones, tipos y campos, y pedirlos por su ruta | E0603, E0616 |
+| `despacho`, `visitar` | Módulos, funciones, constantes, formularios, selectores, campos y variantes; un `archivo` sin dar de alta (un `modulo` encima lo da de alta) y otro `edificio` (otro *crate*). Se piden por su ruta, escrita como en el código, `desde` donde se está | E0603, E0616, E0433 |
+| `tarjeta_de_visita` | `use`, con `como` si lleva `as`. El camino se recorre una vez y queda apuntado | E0603, E0432 |
 | `insignia`, `otorgar`, `tallar` | `trait`, `impl … for …` y usar un genérico con un tipo | E0046, E0277 |
 | `ensayo` | Una prueba, verde o roja | Ninguno; `rustc` ejecuta la prueba de verdad |
 | `etapa` | Una de las cuatro paradas de la máquina del Escribano | Ninguno |
@@ -3556,7 +3557,7 @@ Cada paso de cada guion tiene una instantánea de su disposición a 480 y a 320 
 | 7 | Compilar y ejecutar no se mezclan | Un guion que no compila no puede tener `imprimir` ni `panico` |
 | 8 | Lo hipotético se ve hipotético | Hipótesis y pasos posteriores al error, en discontinuo o en gris y rotulados |
 | 9 | Lo simplificado se declara | Si el guion omite algo, `simplificado` es obligatorio y la lámina lleva el sello «Simplificado» |
-| 10 | El motor no improvisa | Solo existen las 44 operaciones; un caso que no modela no se puede escribir. La única que no calcula nada es `rechazar`, y `rustc` tiene que dar justo ese error |
+| 10 | El motor no improvisa | Solo existen las 45 operaciones; un caso que no modela no se puede escribir. La única que no calcula nada es `rechazar`, y `rustc` tiene que dar justo ese error |
 | 11 | Un cambio visual no pasa desapercibido | Instantáneas de la disposición |
 | 12 | Contraste externo | Antes de publicar los guiones de las paradas 5, 6 y 13, una persona compara su lectura con Aquascope |
 
@@ -7028,3 +7029,30 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     `serde_json`, que nadie llegaba a ver, y el `{:?}` de los textos, que era el recorte apuntado en el punto 49 y dio menos de
     lo previsto (0,4 KB). La próxima lámina nueva obliga a otro recorte: quedan las tablas que usa Rust para contar que un texto
     se ha cortado a mitad de una letra (menos de 2 KB), y para quitarlas hay que cambiar todos los `texto[a..b]` por `get`.
+83. **El Ayuntamiento (parada 9)** tiene su plan de 8 pantallas, siete láminas, tres cajas, `J10` y cuatro escenas, con
+    decorado, ambiente y música propios. Como en las dos anteriores, son 12 ranuras suyas y 1, 2 y 2 mezcladas. Su JSON pesa
+    32,5 KB de 40. Tres detalles no son los del temario: en R10.2 el error está en la línea 23, y no en la 20, porque el formato
+    de los retos parte la línea del constructor; R10.6 da el aviso `dead_code`, y lo explica; y C10.8 enlaza con el capítulo 2
+    del Libro, que es donde se usa `rand`, y no con el 14. `J10m` es un programa de una pieza y `J10` lo reparte en cuatro
+    archivos: `xtask` comprueba que son el mismo sin mirar la sangría.
+84. **La lámina del organigrama (L13)** dibuja los módulos uno dentro de otro, porque es lo que decide quién puede pasar, y el
+    camino por los pasillos, de puerta en puerta. Una ruta se escribe en el guion **como en el código** (`crate::`, `super::`,
+    `self::` o relativa al departamento desde el que se pide), y el motor calcula hasta dónde se llega: E0603, E0616, E0432 y
+    E0433. `use` tiene su operación, `tarjeta_de_visita`, con `como` para el `as`. Un método que se llama igual que un campo se
+    escribe con paréntesis: `banda::Ladron::dinero()`. De otro *crate* solo se dibuja la fachada.
+85. **Un guion puede llevar más archivos** (`[[archivo]]`, como un reto), para que la lámina de `mod tienda;` compile de verdad. Solo
+    los usa la CI: no viajan en el JSON.
+86. **Varios archivos a la vista.** Un reto enseña `src/main.rs` y los demás, cada uno con su nombre encima. También puede
+    enseñar un `Cargo.toml`, que es lo único que se lee y no se compila: así se pregunta por las dependencias sin tener que
+    instalarlas. La regla que prohibía `rand::` en los retos (el azar cambia en cada ejecución) se quitó: aquí se compila sin
+    Cargo, así que un programa con `rand` solo puede enseñar su error. Un reto con más archivos no se puede llevar al Playground
+    oficial: allí cabe uno, y trae `rand` puesto. Y las rutas que escribe `rustc` en Windows (`src\tienda.rs`) se guardan con `/`,
+    para que la CI, que verifica en Linux, diga lo mismo.
+87. **El orden de la línea es el del mapa.** En los archivos de cada parada, el Gran Hotel seguía esperando al Ayuntamiento,
+    La Maqueta a la Torre y La Conservera solo a La Maqueta. Ahora es como en 2.5.2: tras el Casino se abren a la vez el
+    Ayuntamiento y el Gran Hotel; tras Correos, los Gremios y La Maqueta; y La Conservera pide la Torre y La Maqueta.
+88. **El motor de las láminas, en 116,0 KB de 120.** Se hizo el recorte que anunciaba el punto 82: los textos se cortan con un
+    ayudante propio (`crates/memoria/src/texto.rs`) que no puede entrar en pánico a mitad de una letra.
+89. **«¿Compila este programa?», y nada más.** En 55 retos de todas las paradas, el enunciado seguía con «Si no compila, ¿por
+    qué?» casi solo en los que no compilan, y con «Si compila, ¿qué imprime?» en los que sí: se acertaba el lado sin leer el
+    código. Se ha quitado, porque la mesa ya pide el porqué o la salida, y `xtask` no deja que vuelva.

@@ -1257,7 +1257,7 @@ respecto a lo escrito arriba y en el temario detallado:
 
 #### Rueda de ejemplo: R01.2 «El casillero lacrado» (¿Compila?, N2, C01.4)
 
-¿Compila este programa? Si no compila, ¿por qué?
+¿Compila este programa?
 
 ```rust
 fn main() {
