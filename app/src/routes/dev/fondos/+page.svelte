@@ -25,7 +25,8 @@
 		[10, 'Gran Hotel Continental'],
 		[11, 'Correos y Telégrafos'],
 		[12, 'Barrio de los Gremios'],
-		[13, 'Las que aún no tienen el suyo']
+		[13, 'La Torre del Reloj'],
+		[14, 'Las que aún no tienen el suyo']
 	];
 	const una = $derived(page.url.searchParams.get('parada'));
 	const ensena = $derived(DECORADOS.filter(([p, , sala]) => una === null || (sala ?? `${p}`) === una));

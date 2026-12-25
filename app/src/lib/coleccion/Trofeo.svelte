@@ -8,6 +8,13 @@
 	let { cual }: { cual: string } = $props();
 
 	const id = $props.id();
+	/** Un piñón de trece dientes gordos, con el centro ahí: 46 de radio hasta la punta y 37 hasta el fondo. */
+	const dentada = (x: number, y: number) => {
+		const en = (vueltas: number, radio: number) =>
+			`${(x + radio * Math.sin(2 * Math.PI * vueltas)).toFixed(1)} ${(y - radio * Math.cos(2 * Math.PI * vueltas)).toFixed(1)}`;
+		const diente = (i: number) => [[-0.29, 37], [-0.17, 46], [0.17, 46], [0.29, 37]].map(([parte, radio]) => en((i + parte!) / 13, radio!)).join(' ');
+		return `M${Array.from({ length: 13 }, (_, i) => diente(i)).join('L')}Z`;
+	};
 </script>
 
 <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false" style:--lacre={ESMALTES.esmalte_lacre?.color} style:--telegrafo={ESMALTES.esmalte_azul_telegrafo?.color}>
@@ -354,6 +361,28 @@
 		<path class="canto" d="M13 78Q60 92 107 78V94Q60 108 13 94Z" fill="var(--marfil-esfera)" />
 		<path id="{id}-cinta" d="M13 90.500Q60 104.500 107 90.500" fill="none" />
 		<text class="oficio"><textPath href="#{id}-cinta" startOffset="50%">Cerrajeros</textPath></text>
+	{:else if cual === 'trofeo_engranaje_de_la_torre'}
+		<!-- Un piñón macizo de la torre, de pie en su cuna, con el hilo de latón enrollado en el cubo. El cabo sale entre dos dientes y cae en la peana. -->
+		<path class="canto" d="M14 104H106L110 115H10Z" fill="var(--baquelita)" />
+		<path d="M14.500 104.500H105.500L106.500 107H13.500Z" fill="#fff" fill-opacity=".16" />
+		<path class="canto" d="M34 93H46L50 105H26ZM70 93H82L90 105H66Z" fill="url(#{id}-laton)" />
+		<!-- El canto, que es ancho: la misma silueta, corrida poco a poco. -->
+		{#each [6, 4.500, 3, 1.500] as corre (corre)}<path d={dentada(57 + corre, 51 + corre * 0.25)} fill="var(--metal-sombra)" />{/each}
+		<path class="canto" d={dentada(57, 51)} fill="url(#{id}-laton)" />
+		<path d={dentada(57, 51)} fill="url(#{id}-luz)" />
+		<path d="M23 38A36.500 36.500 0 0 1 41 18.200" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.600" stroke-linecap="round" />
+		<!-- Las vueltas del hilo, cada una con su brillo, y el cubo que las sujeta, con el cuadradillo de su eje. -->
+		<circle class="canto" cx="57" cy="51" r="31" fill="var(--bronce)" />
+		<circle cx="57" cy="51" r="21" fill="none" stroke="#000" stroke-opacity=".42" stroke-width="19" />
+		{#each [26.500, 22.400, 18.300, 14.200] as r (r)}
+			<circle cx="57" cy="51" {r} fill="none" stroke="var(--metal-claro)" stroke-width="3" />
+			<path d="M{(57 - r * 0.96).toFixed(1)} {(51 - r * 0.28).toFixed(1)}A{r} {r} 0 0 1 {(57 - r * 0.17).toFixed(1)} {(51 - r * 0.985).toFixed(1)}" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.400" stroke-linecap="round" />
+		{/each}
+		<circle class="canto" cx="57" cy="51" r="11" fill="url(#{id}-laton)" />
+		<circle cx="57" cy="51" r="11" fill="url(#{id}-luz)" />
+		<path class="canto" d="M53 47H61V55H53Z" fill="var(--baquelita)" />
+		<path class="hilo borde" d="M57 24.500C76 23.500 92 32 103.500 44 112 53 104 63 101 72 98 82 108 88 107 97 106 105 92 107 90 100 88.500 94 97 93 99 98" />
+		<path class="hilo" d="M57 24.500C76 23.500 92 32 103.500 44 112 53 104 63 101 72 98 82 108 88 107 97 106 105 92 107 90 100 88.500 94 97 93 99 98" />
 	{:else}
 		<path class="canto" d="M34 100H86L92 115H28Z" fill="var(--baquelita)" />
 		<path class="canto" d="M55 74H65V90L74 100H46L55 90Z" fill="url(#{id}-laton)" />
@@ -419,6 +448,16 @@
 	}
 	.ocho {
 		font-size: 50px;
+	}
+	.hilo {
+		fill: none;
+		stroke: var(--metal-claro);
+		stroke-width: 2.6;
+		stroke-linecap: round;
+	}
+	.hilo.borde {
+		stroke: var(--metal-sombra);
+		stroke-width: 4.8;
 	}
 	.cordon {
 		fill: none;
