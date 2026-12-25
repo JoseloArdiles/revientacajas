@@ -268,6 +268,33 @@
 			<path d="M67.500 26C67 18 70 12.500 76 11" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" />
 			<path class="canto" d="M70 57H88V62H70ZM72 62H86L91 73H67Z" fill="url(#{id}-laton)" />
 		</g>
+	{:else if cual === 'trofeo_resguardo_numero_8'}
+		<!-- La chapa del guardarropa, colgada de su gancho por el cordón, que acaba en una borla. -->
+		<path class="canto" d="M8 104H109L113 115H4Z" fill="var(--baquelita)" />
+		<path d="M8.500 104.500H108.500L109.500 107H7.500Z" fill="#fff" fill-opacity=".16" />
+		<path d="M18 99V34C18 8 56 0 58 17" fill="none" stroke="var(--metal-sombra)" stroke-width="7" stroke-linecap="round" />
+		<path d="M18 99V34C18 8 56 0 58 17" fill="none" stroke="var(--metal-medio)" stroke-width="5" stroke-linecap="round" />
+		<path d="M17 100V34C17.500 20 30 11 42 9.500" fill="none" stroke="var(--metal-luz)" stroke-width="1.600" stroke-linecap="round" />
+		<path class="canto" d="M10 98H26L29 104.500H7Z" fill="url(#{id}-laton)" />
+		<!-- La borla cae por detrás de la chapa. -->
+		<path class="cordon" d="M58 19C78 15 100 26 102 54" />
+		<path class="canto" d="M97 62H107L110 88C105 91 99 91 94 88Z" fill="var(--lacre)" />
+		<path d="M98.500 64 97 88M102 64V89M105.500 64 107 88" fill="none" stroke="var(--lacre-sombra)" stroke-width="1.400" />
+		<path class="canto" d="M96 60H108V65H96Z" fill="url(#{id}-laton)" />
+		<circle class="canto" cx="102" cy="56" r="5" fill="var(--lacre)" />
+		<g transform="rotate(-5 58 17)">
+			<circle cx="60.500" cy="68.500" r="35" fill="var(--metal-sombra)" />
+			<circle class="canto" cx="58" cy="67" r="35" fill="url(#{id}-laton)" />
+			<circle cx="58" cy="67" r="29.500" fill="none" stroke="var(--metal-luz)" stroke-opacity=".8" stroke-width="3" />
+			<circle cx="58" cy="67" r="29.500" fill="none" stroke="var(--metal-sombra)" stroke-width="1.600" />
+			<text class="ocho" x="59" y="86" style:fill="var(--metal-luz)">8</text>
+			<text class="ocho" x="58" y="85">8</text>
+			<circle cx="58" cy="67" r="35" fill="url(#{id}-luz)" />
+			<path d="M30 57A30 30 0 0 1 43 41" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" />
+			<circle cx="58" cy="40" r="4.500" fill="var(--terciopelo)" stroke="var(--metal-sombra)" stroke-width="1.500" />
+			<path class="cordon" d="M57 40C48 32 50 22 58 18M59 40C68 32 66 22 58 18" />
+		</g>
+		<circle class="canto" cx="58" cy="19" r="4" fill="var(--lacre)" />
 	{:else}
 		<path class="canto" d="M34 100H86L92 115H28Z" fill="var(--baquelita)" />
 		<path class="canto" d="M55 74H65V90L74 100H46L55 90Z" fill="url(#{id}-laton)" />
@@ -319,5 +346,14 @@
 	.sellado {
 		fill: var(--lacre);
 		font-size: 9px;
+	}
+	.ocho {
+		font-size: 50px;
+	}
+	.cordon {
+		fill: none;
+		stroke: var(--lacre);
+		stroke-width: 3.4;
+		stroke-linecap: round;
 	}
 </style>

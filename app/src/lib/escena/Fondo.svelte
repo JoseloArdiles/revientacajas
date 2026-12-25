@@ -1,5 +1,5 @@
 <script lang="ts">
-	// El sitio donde pasa una escena (F00 a F09), dibujado como un decorado: el cielo, lo de lejos, lo de en medio y
+	// El sitio donde pasa una escena (F00 a F10), dibujado como un decorado: el cielo, lo de lejos, lo de en medio y
 	// lo de delante. De noche lo encienden las farolas; de día entra la luz por los cristales. Los que aún no tienen
 	// el suyo enseñan la ciudad.
 	//
@@ -62,6 +62,31 @@
 	const PELDANOS = serie(10).map((i) => 326 + 10 * i + 0.55 * i * (i - 1));
 	const tramo = (y: number, arriba = 118, crece = 0.54) => arriba + (y - 326) * crece;
 	const deLadoALado = (y: number, alto: number, ancho: number) => `M${(600 - ancho).toFixed(1)} ${y.toFixed(1)}H${(600 + ancho).toFixed(1)}v${alto}H${(600 - ancho).toFixed(1)}Z`;
+	/** El dibujo de la moqueta del hotel: cuatro filas de abanicos, que se montan como escamas, más grandes cuanto más cerca. */
+	const ABANICOS = [460, 477, 498, 524]
+		.flatMap((y, f) => {
+			const [ancho, alto] = [[50, 9], [62, 12], [78, 16], [98, 20]][f] as [number, number];
+			return serie(26).flatMap((i) => {
+				const x = 600 + (i - 12.5 + (f % 2) / 2) * ancho;
+				return [0.5, 0.31, 0.12].map((r) => `M${(x - ancho * r).toFixed(1)} ${y}a${(ancho * r).toFixed(1)} ${(alto * r * 2).toFixed(1)} 0 0 1 ${(ancho * r * 2).toFixed(1)} 0`);
+			});
+		})
+		.join('');
+	/** La esfera del ascensor: los pisos, de izquierda a derecha, y el ángulo de cada uno. */
+	const PISOS = ['B', '1', '2', '3', '4', '5'].map((piso, i) => [piso, 168 - i * 31.2] as const);
+	/** Dónde cae ese ángulo, a `radio` del centro. */
+	const enArco = (grados: number, radio: number) =>
+		[radio * Math.cos((grados * Math.PI) / 180), -radio * Math.sin((grados * Math.PI) / 180)].map((n) => Number(n.toFixed(1))) as [number, number];
+	/** La reja del ascensor: varillas de arriba abajo y, entre una y otra, las tijeras que la pliegan. */
+	const VARILLAS = serie(9).map((i) => `M${548 + i * 15.5} 240V438`).join('');
+	const TIJERAS = serie(8)
+		.flatMap((i) => serie(4).map((f) => [548 + i * 15.5, 240 + f * 49.5] as const))
+		.map(([x, y]) => `M${x} ${y}l15.5 49.5M${x + 15.5} ${y}l-15.5 49.5`)
+		.join('');
+	/** Las casillas de las llaves, tres filas de ocho: en unas cuelga la llave, en otras espera una carta y el resto están vacías. */
+	const CASILLAS = [' l lc l ', 'l cl  lc', 'lc  llcl'].flatMap((fila, f) => [...fila].map((hay, c) => [hay, 48 + c * 38, 214 + f * 36] as const));
+	const conCosa = (cual: string, dibujo: (x: number, y: number) => string) =>
+		CASILLAS.filter(([hay]) => hay === cual).map(([, x, y]) => dibujo(x, y)).join('');
 </script>
 
 {#snippet farola(x: number, y: number, r: number)}
@@ -422,6 +447,25 @@
 	<path class="pasamanos" d="M360 166 480 278" />
 {/snippet}
 
+<!-- Una araña del hotel, con el aro en y = 0. No lleva brazos: es un saco de cuentas de cristal, con las bombillas dentro. -->
+{#snippet saco()}
+	{@render farola(0, 10, 185)}
+	<path class="oro" d="M-1.500-220H1.500V-60H-1.500ZM-12-62H12L8-52H-8Z" />
+	<path class="gasa" d="M-9-52C-14-28-34-12-58-3H58C34-12 14-28 9-52ZM-58 5H58C52 34 26 50 0 54-26 50-52 34-58 5Z" />
+	<path class="cuentas" d="M-9-50C-14-28-34-12-57-4M9-50C14-28 34-12 57-4M-5-50C-8-28-18-14-31-5M5-50C8-28 18-14 31-5M0-50V-6" />
+	<path class="cuentas" d="M-56 9C-50 34-26 48 0 52 26 48 50 34 56 9M-31 11C-28 32-15 46 0 52 15 46 28 32 31 11M0 11V50" />
+	<path class="oro" d="M-62-5H62L58 6H-58Z" />
+	<path class="colgantes" d={[-54, -36, -18, 0, 18, 36, 54].map((x) => `M${x} 6l4 8-4 9-4-9z`).join('') + 'M0 50l6 9-6 11-6-11z'} />
+	{#each [-44, -22, 0, 22, 44] as x (x)}<circle class="bombilla" cx={x} cy="-12" r="6" />{/each}
+{/snippet}
+
+<!-- Lo que cuelga de una percha, desde la barra, en y = 0: un abrigo o una chaqueta. Lo de abajo lo tapa el mostrador. -->
+{#snippet percha(prenda: string, largo: number)}
+	<path class="filete" d="M0 0C5 2 5 7 0 9V14" />
+	<path class={prenda} d="M0 13C-7 13-19 19-21 26L-24 {largo}H24L21 26C19 19 7 13 0 13Z" />
+	<path class="solapas" d="M-6 14 0 46 6 14M0 46V{largo}M-15 32-16 {largo}M15 32 16 {largo}" />
+{/snippet}
+
 <svg
 	viewBox="0 0 1200 520"
 	preserveAspectRatio={franja ? 'xMidYMid slice' : 'xMidYMax slice'}
@@ -434,7 +478,7 @@
 			<stop class="cielo-bajo" offset="1" />
 		</linearGradient>
 		<radialGradient id="{id}-halo">
-			<stop class={['halo', { escaparate: [3, 4, 5, 6, 7, 8, 9].includes(Number(parada)) }]} offset="0" />
+			<stop class={['halo', { escaparate: [3, 4, 5, 6, 7, 8, 9, 10].includes(Number(parada)) }]} offset="0" />
 			<stop class="halo-fin" offset="1" />
 		</radialGradient>
 		{#if parada === 4}
@@ -1239,6 +1283,139 @@
 		{/each}
 		<!-- De día, lo que entra por la cúpula. -->
 		<path class="rayo de-la-cupula" d="M452 138H540L700 520H580ZM566 138H632L836 520H738ZM660 138H690L904 520H866Z" />
+	{:else if parada === 10}
+		<!-- El vestíbulo del hotel: la recepción, el ascensor de reja, el guardarropa y la puerta giratoria. -->
+		{@render tejados()}
+		<path class="luces" d="M1040 296h9v13h-9zM1062 318h9v13h-9zM1146 300h9v13h-9zM1166 330h9v13h-9z" />
+		<path class="hierro" d="M1078 262H1082V440H1078ZM1072 250H1088L1084 266H1076Z" />
+		{@render farola(1080, 258, 110)}
+		<path class="miel" fill-rule="evenodd" d="M0 0H1200V440H0ZM1010 440V160H1190V440ZM1016 148A84 84 0 0 1 1184 148Z" />
+		<path class="miel rayado" d={serie(25).map((i) => `M${i * 40 + 8} 0h20v352h-20z`).join('')} />
+		<path class="marmol pulido" d="M0 0H1200V20H0Z" />
+		<path class="oro" d="M0 20H1200V25H0Z" />
+		<path class="madera" d="M0 352H1004V440H0Z" />
+		<path class="talla" d={serie(9).map((i) => `M${12 + i * 112} 370h88v52h-88z`).join('')} />
+		<path class="madera clara" d="M0 346H1004V354H0Z" />
+		<path class="madera oscura" d="M0 432H1004V440H0Z" />
+		<path class="alfombra pavo" d="M0 440H1200V520H0Z" />
+		<path class="abanicos" d={ABANICOS} />
+		<path class="oro" d="M0 440H1200V444H0Z" />
+		<!-- La puerta giratoria, con su abanico de cristal encima: por ahí entra el sol. -->
+		<path class="cristal" d="M1016 148A84 84 0 0 1 1184 148ZM1010 160H1190V440H1010Z" />
+		<path class="tirante" d={[36, 63, 90, 117, 144].map((g) => `M${1100 + enArco(g, 28)[0]} ${148 + enArco(g, 28)[1]}L${1100 + enArco(g, 84)[0]} ${148 + enArco(g, 84)[1]}`).join('') + 'M1072 148A28 28 0 0 1 1128 148'} />
+		<path class="marco dorado" d="M1016 154V148A84 84 0 0 1 1184 148V154" />
+		<path class="marmol hondo" d="M1004 438H1196Q1192 466 1100 466T1004 438Z" />
+		<path class="ventanilla" d="M1012 444Q1100 470 1188 444" />
+		<path class="madera clara" fill-rule="evenodd" d="M1096 176V440L1046 452V176ZM1088 188H1055V338H1088ZM1088 352H1055V412L1088 404ZM1104 176V436L1150 428V176ZM1112 188H1142V338H1112ZM1112 352H1142V400L1112 405Z" />
+		<path class="oro" d="M1096 170H1104V442H1096ZM1055 340H1088V348H1055ZM1112 340H1142V348H1112Z" />
+		<path class="madera" d="M1000 170H1015V446H1000ZM1185 170H1200V446H1185ZM1030 170H1035V450H1030ZM1165 170H1170V450H1165Z" />
+		<path class="madera oscura" d="M994 156Q1100 140 1206 156V186Q1100 170 994 186Z" />
+		<path class="filete" d="M994 156Q1100 140 1206 156M994 186Q1100 170 1206 186" />
+		<!-- Las letras del hotel, en la pared, y las arañas. -->
+		<text class="hotel gran" x="610" y="122">Gran Hotel</text>
+		<text class="hotel" x="610" y="151">Continental</text>
+		<g transform="translate(425 92)">{@render saco()}</g>
+		<g transform="translate(795 92)">{@render saco()}</g>
+		<!-- El ascensor: la cabina, encendida, detrás de su reja, y la aguja que dice por qué piso va. -->
+		{@render farola(610, 330, 200)}
+		<path class="madera oscura" d="M502 440V204H518V186H536V168H684V186H702V204H718V440Z" />
+		<path class="filete" d="M508 440V210H524V192H542V174H678V192H696V210H712V440" />
+		<path class="cabina" d="M546 238H674V440H546Z" />
+		<path class="madera clara" d="M546 238H674V262H546ZM546 372H674V380H546Z" />
+		<path class="ventana" d="M574 246H646V254H574Z" />
+		<path class="cristal" d="M572 278H648V356H572Z" />
+		<path class="madera oscura" d="M546 428H674V440H546Z" />
+		<path class="filete" d={TIJERAS} />
+		<path class="filete reja" d="{VARILLAS}M546 338H674" />
+		<path class="marco laton" d="M546 238H674V442H546Z" />
+		<g transform="translate(610 228)">
+			<path class="oro" d="M-50 0A50 50 0 0 1 50 0V5H-50Z" />
+			<path class="rotulo" d="M-45 0A45 45 0 0 1 45 0Z" />
+			{#each PISOS as [piso, grados] (piso)}
+				{@const [x, y] = enArco(grados, 35)}
+				<text class="tinta chico" {x} y={y + 4}>{piso}</text>
+			{/each}
+			<path class="toldo" d="M-3 0 0-27 3 0Z" transform="rotate(12)" />
+			<circle class="oro" r="5" cy="-1" />
+		</g>
+		<path class="oro" d="M689 322H703V356H689Z" />
+		<path class="bombilla" d="M696 327 701 336H691Z" />
+		<path class="hueco" d="M696 351 701 342H691Z" />
+		<!-- La palmera, que está en todos los vestíbulos. -->
+		<path class="palma" d="M466 414C464 360 446 326 420 318M466 414C462 350 452 302 428 282M466 414C466 350 464 300 462 272M466 414C470 350 480 304 500 286M466 414C470 362 484 334 508 326M466 414C458 380 440 362 414 362M466 414C474 382 488 366 512 366" />
+		<path class="oro" d="M442 408H490L484 458H448Z" />
+		<path class="madera oscura" d="M446 418H486V424H446ZM448 456H484V462H448Z" />
+		<!-- La recepción: el casillero de las llaves, su letrero y el mostrador. -->
+		<path class="madera clara" d="M40 206H360V330H40Z" />
+		<path class="madera oscura" d={CASILLAS.map(([, x, y]) => `M${x + 1} ${y}h34v32h-34z`).join('')} />
+		<path class="rotulo" d={conCosa('c', (x, y) => `M${x + 7} ${y + 32}l4-24 18 3-4 21z`)} />
+		<path class="tirante fino" d={conCosa('l', (x, y) => `M${x + 18} ${y}v6`)} />
+		<path class="chapa" fill-rule="evenodd" d={conCosa('l', (x, y) => `M${x + 18} ${y + 4}a5.500 5.500 0 0 1 1.500 10.800v5h4v2.500h-4v2h4v2.500h-4v2h-3V${y + 14.8}a5.500 5.500 0 0 1 1.500-10.800Zm0 3a2.500 2.500 0 0 0 0 5 2.500 2.500 0 0 0 0-5Z`)} />
+		<path class="madera oscura" d="M118 174H282V206H118Z" />
+		<path class="filete" d="M123 178H277V202H123Z" />
+		<text class="menor" x="200" y="196">Recepción</text>
+		{@render farola(78, 296, 110)}
+		<path class="oro" d="M76 306H80V340H76ZM64 339H92V346H64Z" />
+		<path class="bombilla" d="M64 284H92L104 314H52Z" />
+		<path class="filete" d="M52 314H104M64 284H92" />
+		<path class="madera" d="M0 358H418V470H0Z" />
+		<path class="talla" d={serie(4).map((i) => `M${14 + i * 101} 378h87v70h-87z`).join('')} />
+		<path class="madera oscura" d="M0 460H418V472H0Z" />
+		<path class="madera clara" d="M0 346H430V358H0Z" />
+		<path class="oro" d="M0 358H424V362H0Z" />
+		<!-- Encima: el timbre, que es lo primero que busca quien llega, y el libro de huéspedes con su pluma. -->
+		<path class="baquelita" d="M150 340H204V346H150Z" />
+		<path class="oro" d="M155 340C155 317 199 317 199 340ZM175 314H179V325H175Z" />
+		<path class="oro" d="M170 311H184V315H170Z" />
+		<path class="reflejos" d="M161 336C162 330 166 327 171 326" />
+		<path class="toldo" d="M248 341H340V346H248Z" />
+		<path class="rotulo" d="M252 341C262 333 282 333 294 339 306 333 326 333 336 341Z" />
+		<path class="filete" d="M318 334 342 312" />
+		<!-- El equipaje que espera al mozo. -->
+		<path class="coche" d="M34 432H158V500H34Z" />
+		<path class="madera clara" d="M34 452H158V458H34ZM54 432H62V500H54ZM130 432H138V500H130Z" />
+		<path class="oro" d="M34 432H46V442H34ZM146 432H158V442H146ZM34 490H46V500H34ZM146 490H158V500H146ZM88 448H104V464H88Z" />
+		<path class="esmaltada" d="M52 392H142V432H52Z" />
+		<path class="filete" d="M82 392V384H112V392" />
+		<path class="rotulo" d="M62 402H84V416H62ZM108 422A9 9 0 1 1 126 422 9 9 0 0 1 108 422Z" />
+		<path class="madera clara" d="M174 454H236A6 6 0 0 1 242 460V500H168V460A6 6 0 0 1 174 454Z" />
+		<path class="madera oscura" d="M182 454H190V500H182ZM220 454H228V500H220Z" />
+		<path class="filete" d="M193 453V446H217V453M168 474H242" />
+		<!-- El guardarropa: cada cosa, con su resguardo, y los números, en ningún orden. -->
+		<path class="madera clara" d="M734 200H992V356H734Z" />
+		<path class="madera oscura" d="M744 210H982V356H744Z" />
+		{@render farola(863, 250, 130)}
+		<path class="hueco" d="M762 234V214H792V234ZM754 232H800V237H754ZM814 236C814 214 846 214 846 236ZM806 234H854V238H806Z" />
+		<path class="gorra" d="M868 236C866 216 876 212 884 217 892 212 902 216 900 236ZM860 234H908V238H860Z" />
+		<path class="filete" d="M762 230H792M868 231H900" />
+		<path class="marfil" d="M920 214H968V238H920Z" />
+		<path class="solapas" d="M929 219V238M938 219V238M947 219V238M956 219V238" />
+		<path class="toldo" d="M917 211H971V219H917Z" />
+		<path class="madera clara" d="M744 238H982V243H744Z" />
+		<path class="oro" d="M744 249H982V253H744Z" />
+		{#each [[776, 'negras', 110], [822, 'madera clara', 110], [868, 'toldo', 84], [913, 'gorra', 110], [957, 'coche', 72]] as const as [x, prenda, largo] (x)}
+			<g transform="translate({x} 251)">{@render percha(prenda, largo)}</g>
+		{/each}
+		{#each [[822, 23], [868, 5], [913, 41], [957, 12]] as const as [x, numero] (x)}
+			<path class="casillas" d="M{x} 264V286" />
+			<path class="rotulo" d="M{x - 12} 289l6-8h12l6 8v19h-24z" />
+			<text class="tinta chico" {x} y="303">{numero}</text>
+		{/each}
+		<path class="cordon fino" d="M768 266C768 274 772 276 776 282 780 276 784 274 784 266" />
+		<circle class="chapa" cx="776" cy="302" r="20" />
+		<circle class="tirante fino" cx="776" cy="302" r="16" />
+		<text class="tinta" x="776" y="310">8</text>
+		<path class="madera oscura" d="M776 168H950V200H776Z" />
+		<path class="filete" d="M781 172H945V196H781Z" />
+		<text class="menor" x="863" y="190">Guardarropa</text>
+		<path class="madera" d="M734 360H992V440H734Z" />
+		<path class="talla" d="M748 376h106v48h-106zM872 376h106v48h-106z" />
+		<path class="madera clara" d="M724 348H1002V360H724Z" />
+		<path class="oro" d="M728 360H998V363H728Z" />
+		<ellipse class="esfera" cx="930" cy="345" rx="24" ry="4.500" />
+		<path class="oro" d="M916 344V339H928V344ZM930 344V341H942V344Z" />
+		<!-- De día, el sol que entra por la puerta. -->
+		<path class="sol" d="M1024 200H1048L700 520H560ZM1056 196H1092L880 520H740ZM1112 196H1146L1040 520H920ZM1156 200H1176L1170 520H1090Z" />
 	{:else}
 		<!-- La ciudad, con la cúpula del Banco Central al fondo. -->
 		{@render tejados()}
@@ -1861,6 +2038,55 @@
 	}
 	.estantes {
 		fill: light-dark(#b9a27c, #a4682f);
+	}
+	/* El Gran Hotel: papel de rayas de color miel, nogal, latón y una moqueta azul pavo. Ni el terciopelo del Casino ni el mármol del Ayuntamiento. */
+	.miel {
+		fill: light-dark(#eed9a2, #523a1b);
+	}
+	.rayado {
+		fill: light-dark(#e3c680, #604522);
+	}
+	.pavo {
+		fill: light-dark(#3f7f8f, #0f3440);
+	}
+	.abanicos {
+		fill: none;
+		stroke: light-dark(rgb(255 240 200 / 0.42), rgb(217 169 63 / 0.34));
+		stroke-width: 2;
+	}
+	.gasa {
+		fill: light-dark(rgb(255 255 255 / 0.5), rgb(255 230 168 / 0.3));
+	}
+	.hotel {
+		font-size: 29px;
+		fill: light-dark(#8a6512, #ecca76);
+	}
+	.gran {
+		font-size: 18px;
+	}
+	.cabina {
+		fill: light-dark(#c79a5e, #a86f30);
+	}
+	.solapas {
+		fill: none;
+		stroke: light-dark(rgb(20 48 41 / 0.32), rgb(0 0 0 / 0.36));
+		stroke-width: 2;
+	}
+	.chapa {
+		fill: light-dark(#e3b84e, #e9bd55);
+	}
+	.cordon.fino {
+		stroke-width: 3;
+	}
+	.palma {
+		fill: none;
+		stroke: light-dark(#3c7d5c, #23694d);
+		stroke-width: 7;
+		stroke-linecap: round;
+	}
+	/* El sol de la mañana, que entra por la puerta giratoria a rebanadas. */
+	.sol {
+		fill: light-dark(rgb(255 243 196 / 0.28), transparent);
 	}
 	/* De noche, la luz de los escaparates en la acera; a mediodía, la sombra corta de toldos, rótulos y cornisas. */
 	.luz {
