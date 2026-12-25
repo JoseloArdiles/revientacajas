@@ -24,7 +24,7 @@
 	import { enElPlayground, programaDe } from './playground.ts';
 	import type { Relato } from './relato.ts';
 	import SalidaTerminal from './SalidaTerminal.svelte';
-	import { cambiaElPrograma, loQuePasa, type VerLamina } from './tipos.ts';
+	import { cambiaElPrograma, conElCambio, loQuePasa, type VerLamina } from './tipos.ts';
 
 	interface Props {
 		reto: VistaReto;
@@ -205,7 +205,7 @@
 				ficha={motor.ficha_de_error(errores[0]?.codigo ?? '')}
 				acertado={bien && reto.cuerpo.tipo === 'Compila'}
 				desplegado={desplegado && i === 0}
-				todavia={reto.cuerpo.tipo === 'Arreglar' && !!respuesta}
+				todavia={reto.cuerpo.tipo === 'Arreglar' && !!conElCambio(explicacion)}
 			/>
 		{/each}
 	{:else if dictamen?.tipo === 'Panico'}

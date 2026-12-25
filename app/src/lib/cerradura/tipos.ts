@@ -48,6 +48,10 @@ export interface PropsDeReto<T extends VistaCuerpo['tipo']> {
 	alCambiar: (borrador: Borrador) => void;
 }
 
+/** Lo que hace el programa con la propuesta elegida o con lo que se ha escrito, si se compiló al preparar el reto. */
+export const conElCambio = ({ conjunto, partes }: Explicacion): Dictamen | null =>
+	conjunto?.dictamen ?? partes[0]?.dictamen ?? null;
+
 /**
  * Lo que dice `rustc` del programa que hay que explicar. Casi siempre es el del reto. Al arreglar un error es el
  * que ha quedado después del cambio: si aún no compila, ese es el error que hay que mirar ahora. En un `match` que
@@ -55,11 +59,16 @@ export interface PropsDeReto<T extends VistaCuerpo['tipo']> {
  */
 export function loQuePasa(cuerpo: VistaCuerpo, explicacion: Explicacion): Dictamen | null {
 	const bien = explicacion.veredicto.startsWith('Abierta');
-	const conLoPuesto = explicacion.conjunto?.dictamen;
-	if (cuerpo.tipo === 'Arreglar') return bien ? null : (conLoPuesto ?? explicacion.dictamen);
+	if (cuerpo.tipo === 'Arreglar') {
+		const conLoPuesto = conElCambio(explicacion);
+		if (bien || conLoPuesto) return bien ? null : conLoPuesto;
+		// Es un cambio que nadie había previsto, y no se sabe qué hace. Se recuerda el error que había. Si compilaba, su
+		// salida ya se ha visto en el enunciado, y no es la del cambio.
+		return explicacion.dictamen?.tipo === 'Compila' ? null : explicacion.dictamen;
+	}
 	// Primero va la línea y después el arreglo. Lo que hacía el programa ya se ha visto en el enunciado.
 	if (cuerpo.tipo === 'EncontrarBug') return bien ? null : (explicacion.partes[1]?.dictamen ?? null);
-	if (cuerpo.tipo === 'CompletarMatch') return conLoPuesto ?? explicacion.dictamen;
+	if (cuerpo.tipo === 'CompletarMatch') return explicacion.conjunto?.dictamen ?? null;
 	return explicacion.dictamen;
 }
 

@@ -26,9 +26,12 @@ import { enPalabras, pasesDe } from '../../src/lib/cerradura/pases.ts';
 import { programaDe } from '../../src/lib/cerradura/playground.ts';
 import { relato, type LoQueHaPasado } from '../../src/lib/cerradura/relato.ts';
 import { pasosDe } from '../../src/lib/escena/escena.ts';
+import { conElCambio, loQuePasa } from '../../src/lib/cerradura/tipos.ts';
 import type {
+	Dictamen,
 	Escena,
 	Evento,
+	Explicacion,
 	Ficha,
 	Veredicto,
 	VistaCaja,
@@ -182,6 +185,29 @@ test('las zonas que se cambian traen ya lo que hay escrito', () => {
 	const cuerpo = { tipo: 'Arreglar', zonas, arreglos: [], errores: [] } as unknown as VistaCuerpo;
 	expect(alEmpezar(cuerpo)).toEqual({ h0: 'let x' });
 	expect(alEmpezar({ tipo: 'Hueco' } as VistaCuerpo)).toEqual({});
+});
+
+test('de un cambio se cuenta lo que hace el programa con él, y no lo que hacía antes', () => {
+	const compila = (salida: string): Dictamen => ({ tipo: 'Compila', salida });
+	const noCompila: Dictamen = { tipo: 'NoCompila', errores: [] };
+	const explicacion = (e: object) => ({ veredicto: 'Alarma', partes: [], conjunto: null, ...e }) as unknown as Explicacion;
+	const arreglar = { tipo: 'Arreglar' } as VistaCuerpo;
+
+	// Al elegir, el dictamen llega con la propuesta; al escribir, con el conjunto.
+	const elegida = explicacion({ dictamen: noCompila, partes: [{ dictamen: compila('elegida') }] });
+	expect(loQuePasa(arreglar, elegida)).toEqual(compila('elegida'));
+	const escrita = explicacion({ dictamen: noCompila, partes: [{}], conjunto: { dictamen: compila('escrita') } });
+	expect(loQuePasa(arreglar, escrita)).toEqual(compila('escrita'));
+
+	// De un cambio que nadie había previsto no se sabe nada: se recuerda el error, y no la salida de antes.
+	const desconocida = { veredicto: 'Desconocida', partes: [{}], conjunto: { dictamen: null } };
+	expect(conElCambio(explicacion({ ...desconocida, dictamen: noCompila }))).toBeNull();
+	expect(loQuePasa(arreglar, explicacion({ ...desconocida, dictamen: noCompila }))).toEqual(noCompila);
+	expect(loQuePasa(arreglar, explicacion({ ...desconocida, dictamen: compila('de antes') }))).toBeNull();
+
+	const completar = { tipo: 'CompletarMatch' } as VistaCuerpo;
+	expect(loQuePasa(completar, explicacion({ dictamen: compila('la buena') }))).toBeNull();
+	expect(loQuePasa(arreglar, explicacion({ ...elegida, veredicto: 'Abierta' }))).toBeNull();
 });
 
 test.describe('por qué no eran las demás opciones', () => {
