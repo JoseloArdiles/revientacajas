@@ -136,11 +136,18 @@ pub fn validar(guion: &Guion) -> Vec<String> {
             } else {
                 alcance[linea - 1].sentencia
             };
-            let escritas = &variables[linea - 1..usize::from(hasta)];
-            for v in op.variables() {
+            let tramo = linea - 1..usize::from(hasta);
+            let escritas = &variables[tramo.clone()];
+            let nombres = op.variables();
+            for (i, v) in nombres.iter().enumerate() {
                 // El cuerpo de una navaja nombra lo que lleva (`contar.n`), pero no a ella.
-                let de_la_navaja = !matches!(op, Op::Llamar { .. }) && navajas.contains(&v);
-                if !de_la_navaja && !escritas.iter().flatten().any(|x| x == v) {
+                let de_la_navaja = !matches!(op, Op::Llamar { .. }) && navajas.contains(v);
+                // `Ladron { botin: 0, ..gato }` toma `gato.apodo` sin escribir `apodo`.
+                let de_lo_demas = i > 0
+                    && lineas[tramo.clone()]
+                        .iter()
+                        .any(|l| toma_lo_demas(l, nombres[i - 1]));
+                if !de_la_navaja && !de_lo_demas && !escritas.iter().flatten().any(|x| x == v) {
                     problemas.push(format!(
                         "paso {n}: la línea {linea} no menciona `{v}` («{}»)",
                         lineas[linea - 1].trim()
@@ -209,6 +216,15 @@ fn escrito_en_las_vias(op: &Op, vias: bool) -> Option<&str> {
     }
 }
 
+/// ¿Rellena una ficha con lo que falta de `otra`, con `..otra`?
+fn toma_lo_demas(linea: &str, otra: &str) -> bool {
+    linea.split("..").skip(1).any(|detras| {
+        detras
+            .strip_prefix(otra)
+            .is_some_and(|r| !r.starts_with(|c: char| c.is_alphanumeric() || c == '_'))
+    })
+}
+
 /// `G05-mover-string`: G, dos cifras, guion y palabras en minúsculas separadas por guiones.
 fn id_valido(id: &str) -> bool {
     let b = id.as_bytes();
@@ -259,6 +275,19 @@ mod pruebas {
         assert_eq!(v[0], vec!["fn", "main"]);
         assert_eq!(v[1], vec!["let", "botin"]);
         assert_eq!(v[2], vec!["println", "botin", "x"]);
+    }
+
+    #[test]
+    fn lo_que_se_toma_de_otra_ficha() {
+        assert!(toma_lo_demas(
+            "let clon = Ladron { botin: 0, ..gato };",
+            "gato"
+        ));
+        assert!(!toma_lo_demas(
+            "let clon = Ladron { botin: 0, ..gatos };",
+            "gato"
+        ));
+        assert!(!toma_lo_demas("let clon = gato;", "gato"));
     }
 
     #[test]

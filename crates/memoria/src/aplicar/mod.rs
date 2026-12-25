@@ -1032,16 +1032,18 @@ impl Mesa<'_> {
                     self.rellenar(&sitio, linea);
                 }
             }
-            self.permiso_de_asignar(&sitio);
+            // Igual que con un casillero: si no hay permiso, el campo se queda con lo que tenía.
+            no_entra = !self.permiso_de_asignar(&sitio)
+                && self.e.es_copia(&sitio.tipo)
+                && !sitio.tipo.starts_with('&')
+                && !sitio.cortado;
             self.usa(&sitio.raiz);
         }
         self.acceso(&sitio, Acceso::Asignar);
 
         if no_entra {
-            let (nuevo, viejo) = (
-                self.e.escrito(&hallado.contenido),
-                self.e.escrito(&c.contenido),
-            );
+            let habia = self.e.contenido(&sitio.destino).unwrap_or(&c.contenido);
+            let (nuevo, viejo) = (self.e.escrito(&hallado.contenido), self.e.escrito(habia));
             self.cambio(
                 "",
                 format!("El valor nuevo, {nuevo}, no entra: `{variable}` sigue valiendo {viejo}."),
@@ -1094,15 +1096,17 @@ impl Mesa<'_> {
         Ok(())
     }
 
-    /// E0594: cambiar algo de una variable que no es `mut`, o a través de un pase de visita.
-    fn permiso_de_asignar(&mut self, sitio: &Sitio) {
+    /// E0594: cambiar algo de una variable que no es `mut`, o a través de un pase de visita. Dice si se
+    /// puede.
+    fn permiso_de_asignar(&mut self, sitio: &Sitio) -> bool {
         let motivo = match sitio.permiso {
-            Permiso::Abierto | Permiso::Obra => return,
+            Permiso::Abierto | Permiso::Obra => return true,
             Permiso::Lacrado => "su casillero está lacrado (no es `mut`)",
             Permiso::Visita => "solo se tiene un pase de visita: se puede mirar, pero no cambiar",
         };
         let mensaje = format!("no se puede cambiar `{}`: {motivo}.", sitio.escrito);
         self.falla("E0594", &[], mensaje, &sitio.raiz, sitio.pases.clone());
+        false
     }
 
     /// Halo en la pieza en la que está un sitio.
