@@ -1,0 +1,51 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.15"
+tipo = "senalar"
+titulo = "El reparto de los periódicos"
+nivel = "N1"
+conceptos = ["C11.9"]
+estado = "borrador"
+enunciado = "El botones quiere la lista de puertas con periódico siempre igual: `[102, 204, 310]`. Una sola línea se encarga de eso:"
+codigo = '''
+use std::collections::HashMap;
+
+fn main() {
+    let mut prensa = HashMap::new();
+    prensa.insert(310, 2);
+    prensa.insert(102, 1);
+    prensa.insert(204, 1);
+    let mut puertas = Vec::new();
+    for (puerta, _) in &prensa {
+        puertas.push(puerta);
+    }
+    puertas.sort();
+    println!("{puertas:?}");
+}
+'''
+libro = "8.3"
+explicacion = """
+Las perchas no están en ningún orden: el `for` puede empezar hoy por la 310 y mañana por la 102. Por eso las claves pasan a un
+[[vec|`Vec`]], que sí recuerda el orden en que le llegan, y `sort()` las pone de menor a mayor. Desde ahí, la lista sale siempre igual.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "El guardarropa no tiene orden, y el estante sí. ¿Quién pone en orden lo que hay en el estante?" },
+    { herramienta = "rayos_x", texto = "Aquí las claves pasan del guardarropa al estante. ¿Se sabe ya en qué orden llegan?", lineas = [9, 10] },
+    { herramienta = "chuleta", texto = "Si en un `Vec` se guardan `'c'`, `'a'` y `'b'`, se quedan así hasta que alguien los ordena: entonces es `['a', 'b', 'c']`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+[102, 204, 310]
+'''
+
+[senalar]
+pregunta = "Toca la línea que deja las puertas siempre en ese orden."
+lineas = [12]
+
+[porque]
+razones = [
+    { texto = "El `for` pasa por las claves según se guardaron", malentendido = "el-mapa-guarda-el-orden" },
+    { texto = "El `for` da las claves en cualquier orden, y después se ordenan", correcta = true },
+    { texto = "El `for` da las claves de menor a mayor, y el `Vec` las guarda así", malentendido = "el-mapa-ordena-las-claves" },
+]

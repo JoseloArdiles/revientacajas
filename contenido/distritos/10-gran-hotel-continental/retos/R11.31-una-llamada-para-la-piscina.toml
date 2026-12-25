@@ -1,0 +1,57 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.31"
+tipo = "arreglar"
+titulo = "Una llamada para la piscina"
+nivel = "N2"
+conceptos = ["C11.7", "C09.6"]
+estado = "borrador"
+enunciado = "En la centralita, lo que no está en la lista se pasa a Recepción, que es la línea 9. Tiene que salir `bar: 15` y, debajo, `piscina: 9`, pero no compila. ¿Qué cambio lo arregla?"
+codigo = '''
+use std::collections::HashMap;
+
+fn main() {
+    let mut lineas = HashMap::new();
+    lineas.insert("cocina", 12);
+    lineas.insert("bar", 15);
+    for sitio in ["bar", "piscina"] {
+        let numero: u32 = @@pedir:lineas.get(sitio)@@;
+        println!("{sitio}: {numero}");
+    }
+}
+'''
+libro = "8.3"
+explicacion = """
+[[get|`get`]] da un [[option|`Option`]], y `numero` pide un `u32`: artículo E0308. `copied()` cambia el pase que hay dentro por una copia del número.
+`unwrap_or(9)` abre el apartado: da lo que haya o, si está vacío, un 9. Nunca entra en pánico. Un `match` con sus dos rampas haría lo mismo.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Cuánto tiene que valer `numero` cuando `get` contesta `None`?" },
+    { herramienta = "rayos_x", texto = "Prueba cada cambio con los dos sitios por los que se pregunta. ¿Están los dos en la lista?", lineas = [5, 6, 7] },
+    { herramienta = "chuleta", texto = "Si `premio` es un `Option<char>`, `premio.unwrap_or('-')` da la letra de dentro o, si no hay ninguna, el guion." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 8 }]
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+bar: 15
+piscina: 9
+'''
+
+[[arreglar.propuestas]]
+zonas = { pedir = "lineas[sitio]" }
+malentendido = "los-corchetes-del-mapa-preguntan"
+feedback = "Compila, y el bar contesta. Pero los corchetes dan por hecho que la clave está: con la piscina, el programa entra en pánico."
+
+[[arreglar.propuestas]]
+zonas = { pedir = "lineas.get(sitio).copied().unwrap_or(9)" }
+correcta = true
+feedback = "Si hay un número, lo saca. Si no lo hay, pone un 9."
+
+[[arreglar.propuestas]]
+zonas = { pedir = "lineas.get(sitio).copied()" }
+malentendido = "un-option-es-su-valor"
+feedback = "`copied()` hace una copia del número, pero la deja dentro del `Option`. Falta decir qué pasa cuando no hay ninguno."

@@ -2480,3 +2480,249 @@ id = "el-paquete-se-llama-como-lo-que-usa"
 concepto = "C10.8"
 descripcion = "Cree que `name`, en `Cargo.toml`, dice qué *crate* se usa."
 cuaderno = "`name` es el nombre de tu paquete. Lo que usa de fuera va en `[dependencies]`."
+
+[[malentendido]]
+id = "el-hueco-que-falta-da-nada"
+concepto = "C11.2"
+descripcion = "Cree que `v[10]` da «nada», o un `None`, si no hay hueco 10."
+cuaderno = "`v[10]` da por hecho que el hueco existe: si no, el programa se detiene. El que contesta `None` es `v.get(10)`."
+
+[[malentendido]]
+id = "len-cuenta-letras"
+concepto = "C11.6"
+descripcion = "Cree que `len()` cuenta las letras de un texto."
+cuaderno = "En un texto, `len()` cuenta bytes. Las letras se cuentan con `chars().count()`."
+
+[[malentendido]]
+id = "el-mapa-guarda-el-orden"
+concepto = "C11.9"
+descripcion = "Cree que un `HashMap` se recorre en el orden en que se guardaron las cosas."
+cuaderno = "Un `HashMap` no recuerda en qué orden se guardó nada."
+
+[[malentendido]]
+id = "el-mas-no-se-queda-nada"
+concepto = "C11.5"
+descripcion = "Cree que `apodo + &nombre` deja `apodo` como estaba."
+cuaderno = "`+` se queda con el `String` de la izquierda. Para no perderlo, usa `format!`."
+
+[[malentendido]]
+id = "get-da-el-valor"
+concepto = "C11.7"
+descripcion = "Cree que `get` da el valor guardado directamente, sin `Option`."
+cuaderno = "`get` da un `Option`: esa clave puede no estar."
+
+[[malentendido]]
+id = "dos-literales-se-suman"
+concepto = "C11.5"
+descripcion = "Cree que dos textos entre comillas se pueden sumar con `+`."
+cuaderno = "A la izquierda de `+` tiene que haber un `String`, que puede crecer. Dos `&str` no se suman."
+
+[[malentendido]]
+id = "con-hueco-libre-se-puede"
+concepto = "C11.4"
+descripcion = "Cree que con hueco libre se puede hacer `push` aunque alguien tenga un pase de visita."
+cuaderno = "El Escribano no mira si queda sitio: con un pase de visita en uso, no hay `push`."
+
+[[malentendido]]
+id = "asignar-hace-de-push"
+concepto = "C11.1"
+descripcion = "Cree que `v[0] = 5` guarda algo en un `Vec` vacío."
+cuaderno = "`v[0] = 5` cambia algo que ya está guardado. Para guardar algo nuevo está `push`."
+
+[[malentendido]]
+id = "el-escribano-sabe-las-claves"
+concepto = "C11.7"
+descripcion = "Cree que el compilador mira qué claves hay en un `HashMap`."
+cuaderno = "Las claves se guardan al ejecutar. El compilador solo mira de qué tipo son."
+
+[[malentendido]]
+id = "la-clave-que-falta-da-un-vacio"
+concepto = "C11.7"
+descripcion = "Cree que pedir una clave que no está da un texto vacío o un 0."
+cuaderno = "Si la clave no está, `get` da `None`. No se inventa ningún valor."
+
+[[malentendido]]
+id = "get-se-queda-la-clave"
+concepto = "C11.7"
+descripcion = "Cree que a `get` se le entrega la clave, en vez de enseñársela con un `&`."
+cuaderno = "`get` solo mira la clave: por eso se le da con `&`."
+
+[[malentendido]]
+id = "el-mapa-ordena-las-claves"
+concepto = "C11.9"
+descripcion = "Cree que un `HashMap` guarda sus claves ordenadas, o que hay que guardarlas en orden."
+cuaderno = "Un `HashMap` no ordena sus claves, y da igual en qué orden se guarden."
+
+[[malentendido]]
+id = "el-orden-del-mapa-se-repite"
+concepto = "C11.9"
+descripcion = "Cree que el orden de un `HashMap` es raro, pero el mismo en cada ejecución."
+cuaderno = "El orden de un `HashMap` puede cambiar cada vez que se ejecuta el programa."
+
+[[malentendido]]
+id = "push-sirve-para-todo"
+concepto = "C11.5"
+descripcion = "Cree que `push` y `push_str` valen igual para una letra que para un texto."
+cuaderno = "`push` pega una letra, `'A'`. `push_str` pega un texto, `\"bis\"`."
+
+[[malentendido]]
+id = "cada-letra-ocupa-dos"
+concepto = "C11.6"
+descripcion = "Cree que todas las letras de un texto ocupan 2 bytes."
+cuaderno = "Las letras sin tilde ocupan 1 byte. La `ñ` y las vocales con tilde, 2."
+
+[[malentendido]]
+id = "cada-push-es-una-mudanza"
+concepto = "C11.4"
+descripcion = "Cree que un `Vec` se muda de sitio cada vez que se le añade algo."
+cuaderno = "Un `Vec` solo se muda cuando ya no le quedan huecos libres."
+
+[[malentendido]]
+id = "lleno-ya-se-muda"
+concepto = "C11.4"
+descripcion = "Cree que un `Vec` se muda en cuanto se llena, aunque no llegue nada más."
+cuaderno = "Un `Vec` lleno se queda como está. Se muda cuando llega algo que no cabe."
+
+[[malentendido]]
+id = "push-no-toca-el-primero"
+concepto = "C11.4"
+descripcion = "Cree que un `push` no afecta a un pase al primer hueco, porque guarda al final."
+cuaderno = "Para hacer sitio, `push` puede mudar el estante entero, y con él, el primer hueco."
+
+[[malentendido]]
+id = "get-entra-en-panico"
+concepto = "C11.2"
+descripcion = "Cree que `get(i)` entra en pánico si no hay hueco, igual que `[i]`."
+cuaderno = "`get(i)` nunca entra en pánico: si no hay hueco, da `None`."
+
+[[malentendido]]
+id = "or-insert-empieza-de-cero"
+concepto = "C11.8"
+descripcion = "Cree que `or_insert(0)` vuelve a poner el 0 cada vez."
+cuaderno = "`or_insert(0)` pone el 0 solo si la clave no estaba. Si ya estaba, no toca su valor."
+
+[[malentendido]]
+id = "la-primera-vez-no-cuenta"
+concepto = "C11.8"
+descripcion = "Cree que la primera vez solo se guarda la clave, y que se empieza a sumar en la segunda."
+cuaderno = "La primera vez se pone el 0 y, en esa misma línea, el `+= 1` ya le suma."
+
+[[malentendido]]
+id = "el-mas-es-solo-de-numeros"
+concepto = "C11.5"
+descripcion = "Cree que con `+` no se pueden pegar textos de ninguna manera."
+cuaderno = "Con `+` se pega un texto detrás de otro si el de la izquierda es un `String`."
+
+[[malentendido]]
+id = "la-clave-siempre-con-ampersand"
+concepto = "C11.7"
+descripcion = "Cree que a `get` hay que ponerle siempre un `&`, también con un texto entre comillas."
+cuaderno = "Un texto entre comillas ya es un pase: `get(\"suite\")`. Con un número o un `String`, `get(&8)`."
+
+[[malentendido]]
+id = "push-guarda-delante"
+concepto = "C11.1"
+descripcion = "Cree que `push` pone lo nuevo al principio de un `Vec`."
+cuaderno = "`push` guarda siempre al final, detrás de lo que ya había."
+
+[[malentendido]]
+id = "len-es-el-ultimo-hueco"
+concepto = "C11.1"
+descripcion = "Cree que `len()` da el número del último hueco."
+cuaderno = "`len()` cuenta los huecos ocupados. Como se numeran desde el 0, el último es uno menos."
+
+[[malentendido]]
+id = "en-un-vec-se-guarda-con-insert"
+concepto = "C11.1"
+descripcion = "Cree que `insert` guarda algo en un `Vec` igual que en un `HashMap`."
+cuaderno = "En un `HashMap` se guarda con `insert`. En un `Vec`, con `push`, que guarda al final."
+
+[[malentendido]]
+id = "insert-respeta-lo-que-hay"
+concepto = "C11.7"
+descripcion = "Cree que `insert` no hace nada si la clave ya está."
+cuaderno = "Con una clave que ya está, `insert` cambia su valor, y el de antes se pierde."
+
+[[malentendido]]
+id = "insert-repite-la-clave"
+concepto = "C11.7"
+descripcion = "Cree que un `HashMap` puede guardar dos parejas con la misma clave."
+cuaderno = "Cada clave está una sola vez, con un solo valor."
+
+[[malentendido]]
+id = "get-dice-si-esta"
+concepto = "C11.7"
+descripcion = "Cree que `get` contesta con `true` o `false`."
+cuaderno = "`get` da un `Option` con el valor. Quien contesta `true` o `false` es `contains_key`."
+
+[[malentendido]]
+id = "el-mapa-busca-por-el-valor"
+concepto = "C11.7"
+descripcion = "Cree que en un `HashMap` se busca por el valor guardado."
+cuaderno = "En un `HashMap` se busca siempre por la clave."
+
+[[malentendido]]
+id = "pegar-pone-un-espacio"
+concepto = "C11.5"
+descripcion = "Cree que `push_str` separa con un espacio lo que había y lo que pega."
+cuaderno = "`push_str` pega el texto tal cual. Si hace falta un espacio, va dentro de las comillas."
+
+[[malentendido]]
+id = "el-for-solo-mira"
+concepto = "C11.3"
+descripcion = "Cree que `for x in v` solo da pases al `Vec`, y que después se puede seguir usando."
+cuaderno = "`for x in v` se queda con el `Vec`. Para seguir usándolo después, `for x in &v`."
+
+[[malentendido]]
+id = "leer-un-hueco-es-mirarlo"
+concepto = "C11.4"
+descripcion = "Cree que `let a = v[0];` guarda un pase al hueco, y no una copia del número."
+cuaderno = "Sin `&`, `let a = v[0];` copia el número, y nadie se queda mirando el estante."
+
+[[malentendido]]
+id = "un-vec-lleno-no-crece"
+concepto = "C11.4"
+descripcion = "Cree que a un `Vec` hecho con `vec!` no se le puede añadir nada más."
+cuaderno = "Un `Vec` lleno sigue siendo extensible: `push` lo muda a un sitio mayor."
+
+[[malentendido]]
+id = "or-insert-detras-de-get"
+concepto = "C11.8"
+descripcion = "Cree que `or_insert` se puede poner detrás de un `get`."
+cuaderno = "`or_insert` va siempre detrás de `entry(clave)`. `get` solo mira."
+
+[[malentendido]]
+id = "get-saca-el-valor"
+concepto = "C11.7"
+descripcion = "Cree que `get` se lleva lo que encuentra, y que la segunda vez ya no está."
+cuaderno = "`get` solo mira. Lo guardado sigue en su sitio, se pida las veces que se pida."
+
+[[malentendido]]
+id = "los-corchetes-del-mapa-preguntan"
+concepto = "C11.7"
+descripcion = "Cree que `mapa[clave]` no tiene peligro aunque la clave no esté."
+cuaderno = "`mapa[clave]` entra en pánico si la clave no está. El que pregunta sin arriesgar es `get`."
+
+[[malentendido]]
+id = "los-dos-lados-del-mas-son-iguales"
+concepto = "C11.5"
+descripcion = "Cree que `+` pide lo mismo a los dos lados: dos `String`, o dos pases."
+cuaderno = "A la izquierda de `+` va un `String`, que se entrega. A la derecha, un pase, que solo se mira."
+
+[[malentendido]]
+id = "guardar-es-copiar"
+concepto = "C11.10"
+descripcion = "Cree que `push` e `insert` guardan una copia, y que la variable conserva su `String`."
+cuaderno = "Lo que guardas se queda dentro: un `String` entrega su llave al `Vec` o al `HashMap`."
+
+[[malentendido]]
+id = "si-ya-esta-no-se-suma"
+concepto = "C11.8"
+descripcion = "Cree que con una clave que ya está se salta la línea entera, también el `+=`."
+cuaderno = "Si la clave ya está, `or_insert` no toca su valor, pero da el pase igual: con `+=` se suma siempre."
+
+[[malentendido]]
+id = "or-insert-ya-apunta-el-primero"
+concepto = "C11.8"
+descripcion = "Cree que en `or_insert` va la primera cantidad, aunque en la misma línea también se sume."
+cuaderno = "Si en la misma línea se suma, en `or_insert` va un 0: la primera cantidad ya la pone el `+=`."

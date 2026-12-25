@@ -1,0 +1,61 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.25. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.25-la-gramola-del-salon.toml
+---
+{
+  "reto": "R11.25",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 4,
+          "columna": 16,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:4:16\n  |\n4 |         if let Some(disco) = discos[n] {\n  |                ^^^^^^^^^^^   --------- this expression has type `&str`\n  |                |\n  |                expected `str`, found `Option<_>`\n  |\n  = note: expected type `str`\n             found enum `Option<_>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `str`, found `Option<_>`",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this expression has type `&str`",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "expected type `str`\n   found enum `Option<_>`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo pedir=discos.get(n)",
+      "compila": true,
+      "salida": "Suena Bolero\nLa 3 no está\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto pedir=Some(discos[n])",
+      "compila": true,
+      "salida": "Suena Bolero\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "index out of bounds: the len is 3 but the index is 3",
+        "linea": 4,
+        "archivo": "src/main.rs"
+      }
+    }
+  ]
+}

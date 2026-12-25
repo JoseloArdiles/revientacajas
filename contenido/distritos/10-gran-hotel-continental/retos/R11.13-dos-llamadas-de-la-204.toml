@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.13"
+tipo = "predecir_salida"
+titulo = "Dos llamadas de la 204"
+nivel = "N1"
+conceptos = ["C11.7"]
+estado = "borrador"
+enunciado = "En la centralita apuntan a qué hora hay que despertar a cada habitación. ¿Qué imprime este programa?"
+codigo = '''
+use std::collections::HashMap;
+
+fn main() {
+    let mut avisos = HashMap::new();
+    avisos.insert(204, 7);
+    avisos.insert(310, 8);
+    avisos.insert(204, 10);
+    println!("{} avisos", avisos.len());
+    println!("204: {:?}", avisos.get(&204));
+}
+'''
+libro = "8.3"
+explicacion = """
+Cada [[clave]] tiene una sola percha. El 204 ya tenía la suya, así que el último `insert` no cuelga otra: cambia el 7 por un 10, y el 7 se
+pierde. Por eso `len()`, que cuenta parejas, da 2. [[get|`get(&204)`]] contesta con un [[option|`Option`]], y dentro está lo último que se guardó.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En un guardarropa, ¿puede haber dos perchas con el mismo resguardo?" },
+    { herramienta = "rayos_x", texto = "Estas dos líneas usan la misma clave. ¿Qué pasa con lo que colgaba de esa percha?", lineas = [5, 7] },
+    { herramienta = "chuleta", texto = "Con `camas.insert('A', 2);` y después `camas.insert('A', 3);` queda una sola pareja: la `'A'`, con un 3." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+2 avisos
+204: Some(10)
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+2 avisos
+204: Some(7)
+'''
+malentendido = "insert-respeta-lo-que-hay"
+feedback = "Hay dos parejas, sí. Pero `insert` no respeta lo que ya colgaba: deja el valor nuevo en su lugar."
+
+[[predecir_salida.candidatas]]
+salida = '''
+3 avisos
+204: Some(10)
+'''
+malentendido = "insert-repite-la-clave"
+feedback = "El 10 está bien. Pero no quedan dos perchas con el 204: solo hay una, y el 7 ya no está."
+
+[porque]
+razones = [
+    { texto = "Con una clave que ya está, `insert` cambia su valor", correcta = true },
+    { texto = "Con una clave que ya está, `insert` no hace nada", malentendido = "insert-respeta-lo-que-hay" },
+    { texto = "Con una clave que ya está, `insert` guarda otra pareja", malentendido = "insert-repite-la-clave" },
+]

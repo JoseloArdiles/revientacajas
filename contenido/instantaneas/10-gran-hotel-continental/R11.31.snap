@@ -1,0 +1,95 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.31. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.31-una-llamada-para-la-piscina.toml
+---
+{
+  "reto": "R11.31",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 27,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:27\n  |\n8 |         let numero: u32 = lineas.get(sitio);\n  |                     ---   ^^^^^^^^^^^^^^^^^ expected `u32`, found `Option<&{integer}>`\n  |                     |\n  |                     expected due to this\n  |\n  = note: expected type `u32`\n             found enum `Option<&{integer}>`",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `Option<&{integer}>`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "expected type `u32`\n   found enum `Option<&{integer}>`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "propuesta pedir=lineas[sitio]",
+      "compila": true,
+      "salida": "bar: 15\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "no entry found for key",
+        "linea": 8,
+        "archivo": "src/main.rs"
+      }
+    },
+    {
+      "nombre": "propuesta pedir=lineas.get(sitio).copied().unwrap_or(9)",
+      "compila": true,
+      "salida": "bar: 15\npiscina: 9\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "propuesta pedir=lineas.get(sitio).copied()",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 8,
+          "columna": 27,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:8:27\n  |\n8 |         let numero: u32 = lineas.get(sitio).copied();\n  |                     ---   ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `Option<{integer}>`\n  |                     |\n  |                     expected due to this\n  |\n  = note: expected type `u32`\n             found enum `Option<{integer}>`\nhelp: consider using `Option::expect` to unwrap the `Option<{integer}>` value, panicking if the value is an `Option::None`\n  |\n8 |         let numero: u32 = lineas.get(sitio).copied().expect(\"REASON\");\n  |                                                     +++++++++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `u32`, found `Option<{integer}>`",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "expected due to this",
+              "linea": 8
+            },
+            {
+              "clase": "Nota",
+              "original": "expected type `u32`\n   found enum `Option<{integer}>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using `Option::expect` to unwrap the `Option<{integer}>` value, panicking if the value is an `Option::None`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

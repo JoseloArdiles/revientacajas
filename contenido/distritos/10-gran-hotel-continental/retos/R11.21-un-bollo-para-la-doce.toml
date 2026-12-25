@@ -1,0 +1,53 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.21"
+tipo = "arreglar"
+titulo = "Un bollo para la doce"
+nivel = "N1"
+conceptos = ["C11.5"]
+estado = "borrador"
+enunciado = "La habitación 12 ha pedido el desayuno y se acuerda del bollo a última hora. Así no compila. ¿Qué hay que escribir en la línea 3?"
+codigo = '''
+fn main() {
+    let mut pedido = String::from("Dos cafés");
+    @@pegar:pedido.push(' y un bollo')@@;
+    println!("{pedido}");
+}
+'''
+libro = "8.2"
+explicacion = """
+Entre comillas simples va **un** solo carácter, y ` y un bollo` tiene once. Con las dobles ya es un texto, pero [[push|`push`]] solo pega
+caracteres. Para los textos está [[push-str|`push_str`]]. El `+` también pega, pero se queda con la cinta de `pedido` y entrega otra, que
+habría que guardar en una variable.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué se quiere pegar, un carácter suelto o un texto entero? Hay un método para cada cosa." },
+    { herramienta = "rayos_x", texto = "`pedido` se vuelve a usar después. ¿Con cuál de los cambios se queda sin su cinta?", lineas = [4] },
+    { herramienta = "chuleta", texto = "En `nota`, que dice `Sin`: `nota.push('8')` deja `Sin8`, y `nota.push_str(\" azúcar\")`, `Sin azúcar`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "sintaxis", linea = 3 }]
+rustfmt = false
+motivo_formato = "rustfmt no puede leer varias letras entre comillas simples, que es el error del reto"
+
+[arreglar]
+modo = "elegir"
+salida_esperada = '''
+Dos cafés y un bollo
+'''
+
+[[arreglar.propuestas]]
+zonas = { pegar = "pedido.push(\" y un bollo\")" }
+malentendido = "push-sirve-para-todo"
+feedback = "Es lo que propone la ficha, y las comillas ya están bien. Pero `push` pide un solo carácter, y ahora le llega un texto."
+
+[[arreglar.propuestas]]
+zonas = { pegar = "pedido.push_str(\" y un bollo\")" }
+correcta = true
+feedback = "Un texto, detrás de lo que ya había."
+
+[[arreglar.propuestas]]
+zonas = { pegar = "pedido + \" y un bollo\"" }
+malentendido = "el-mas-no-se-queda-nada"
+feedback = "Pega los dos, pero nadie guarda el resultado, y `pedido` ha entregado su cinta: ya no se puede imprimir."

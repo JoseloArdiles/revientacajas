@@ -1,0 +1,66 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.17"
+tipo = "compila"
+titulo = "El buzón de sugerencias"
+nivel = "N2"
+conceptos = ["C11.3", "C05.4"]
+estado = "borrador"
+enunciado = "Alguien lee las notas del buzón y, al final, dice cuántas había. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let notas = vec!["Más mermelada", "Menos piano"];
+    for nota in notas {
+        println!("- {nota}");
+    }
+    println!("{} sugerencias", notas.len());
+}
+'''
+libro = "8.1"
+explicacion = """
+`for nota in notas`, a secas, se queda con el estante entero. Cuando acaba, `notas` ya no se puede usar, y la última línea lo pide otra vez:
+artículo E0382. Para leer basta con pases de visita: `for nota in &notas`. Así las notas siguen en su sitio, y `len()` da 2.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Hay tres maneras de recorrer un estante. ¿Con cuál se entrega?" },
+    { herramienta = "rayos_x", texto = "Fíjate en lo que va detrás de `in` y en lo que se usa al final.", lineas = [3, 6] },
+    { herramienta = "chuleta", texto = "Con `for p in &pisos { ... }`, después se puede escribir `pisos.len()`: el `for` solo ha pedido pases de visita." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 6 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`println!` se queda con cada nota que imprime"
+malentendido = "imprimir-consume"
+feedback = "Imprimir solo mira. Quien se queda con algo está una línea más arriba."
+
+[[compila.motivos]]
+texto = "El `for` se queda con `notas`, que se usa después"
+correcto = true
+
+[[compila.motivos]]
+texto = "A `notas` le falta `mut`, porque el `for` la vacía"
+malentendido = "mut-para-mover"
+feedback = "Para entregar un valor no hace falta `mut`. Con él tampoco compilaría."
+
+[[compila.salidas]]
+salida = '''
+- Más mermelada
+- Menos piano
+2 sugerencias
+'''
+malentendido = "el-for-solo-mira"
+feedback = "Saldría eso con `&notas`, que solo pide pases de visita. Sin el `&`, el `for` se queda con el estante."
+
+[[compila.salidas]]
+salida = '''
+- Más mermelada
+- Menos piano
+0 sugerencias
+'''
+malentendido = "mover-vacia-el-original"
+feedback = "El `for` se lleva las notas, sí. Pero no deja un estante vacío: `notas` ya no se puede usar."

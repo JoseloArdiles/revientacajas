@@ -858,3 +858,93 @@ metafora = "el sobre lacrado"
 definicion = "Dejar los campos privados y dar métodos para usarlos, y así nadie los deja mal."
 libro = "7.3"
 distrito = "09-el-ayuntamiento"
+
+[[termino]]
+id = "vec"
+termino = "`Vec`"
+original = "vector"
+metafora = "un estante que crece"
+definicion = "Una lista de valores del mismo tipo que puede crecer. Los huecos van seguidos y se cuentan desde el 0."
+libro = "8.1"
+distrito = "10-gran-hotel-continental"
+
+[[termino]]
+id = "push"
+termino = "`push`"
+original = "push"
+metafora = "guardar en el hueco siguiente"
+definicion = "Guarda algo al final de un `Vec`, detrás de lo que ya hay. En un `String`, añade una sola letra."
+libro = "8.1"
+distrito = "10-gran-hotel-continental"
+
+[[termino]]
+id = "get"
+termino = "`get`"
+original = "get"
+metafora = "preguntar antes de coger"
+definicion = "Pide un hueco de un `Vec`, o la clave de un `HashMap`, y da un `Option`: `None` si no está."
+libro = "8.1"
+distrito = "10-gran-hotel-continental"
+
+[[termino]]
+id = "capacidad"
+termino = "capacidad"
+original = "capacity"
+metafora = "los huecos que tiene el estante"
+definicion = "Cuántas cosas caben en un `Vec` o en un `String` antes de tener que mudarse a otro sitio mayor."
+libro = "8.1"
+distrito = "10-gran-hotel-continental"
+
+[[termino]]
+id = "push-str"
+termino = "`push_str`"
+original = "push_str"
+metafora = "pegar cinta detrás"
+definicion = "Añade un texto al final de un `String`, detrás de lo que ya había."
+libro = "8.2"
+distrito = "10-gran-hotel-continental"
+
+[[termino]]
+id = "format"
+termino = "`format!`"
+original = "format!"
+metafora = "una cinta nueva"
+definicion = "Se escribe como `println!`, pero en vez de imprimir entrega un `String` nuevo. No se queda con nada."
+libro = "8.2"
+distrito = "10-gran-hotel-continental"
+
+[[termino]]
+id = "hashmap"
+termino = "`HashMap`"
+original = "hash map"
+metafora = "un guardarropa con resguardos"
+definicion = "Un mapa, o diccionario: guarda parejas de clave y valor, y busca por la clave. No tiene ningún orden."
+libro = "8.3"
+distrito = "10-gran-hotel-continental"
+
+[[termino]]
+id = "clave"
+termino = "clave"
+original = "key"
+metafora = "el resguardo"
+definicion = "Lo que se usa para buscar en un `HashMap`. No hay dos iguales."
+libro = "8.3"
+distrito = "10-gran-hotel-continental"
+
+[[termino]]
+id = "valor-de-un-mapa"
+termino = "valor de un `HashMap`"
+original = "value"
+metafora = "el abrigo"
+definicion = "Lo que hay guardado con una clave."
+libro = "8.3"
+distrito = "10-gran-hotel-continental"
+
+[[termino]]
+id = "entry"
+termino = "`entry`"
+original = "entry"
+metafora = "buscar la percha, o colgar una"
+definicion = "Busca una clave en un `HashMap`. Con `.or_insert(0)`, si no está, la guarda con un 0. Da un `&mut` a su valor."
+libro = "8.3"
+distrito = "10-gran-hotel-continental"

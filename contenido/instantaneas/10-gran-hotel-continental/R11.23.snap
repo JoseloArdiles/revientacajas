@@ -1,0 +1,46 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.23. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.23-la-etiqueta-del-senor-ibanez.toml
+---
+{
+  "reto": "R11.23",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Ibáñez: false\nValverde: false\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 2: nombre.chars().count() <= 6",
+      "compila": true,
+      "salida": "Ibáñez: true\nValverde: false\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo linea 2: nombre.chars().count() < 7",
+      "compila": true,
+      "salida": "Ibáñez: true\nValverde: false\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo incorrecto linea 2: nombre.len() <= 8",
+      "compila": true,
+      "salida": "Ibáñez: true\nValverde: true\n",
+      "fin": {
+        "tipo": "termina"
+      }
+    }
+  ]
+}

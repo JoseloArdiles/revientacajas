@@ -71,13 +71,13 @@ export async function leerElPlan(jugador: Jugador, como: Como, paginas: number, 
 	await page.getByRole('link', { name: 'Empezar la primera caja' }).click();
 }
 
-/** Juega una caja de ruedas hasta su resumen. Devuelve los retos que han salido. */
+/** Juega una caja de ruedas hasta su resumen: fallando cada reto una vez, son hasta 4 turnos por rueda. Devuelve los que han salido. */
 export async function abrirCaja(jugador: Jugador, caja: string, como: Como): Promise<Set<string>> {
 	const { page } = jugador;
 	await page.waitForURL(`**/caja/${caja}/rueda/**`);
 	const vistos = new Set<string>();
 	const manivela = jugador.boton('Girar la manivela');
-	for (let i = 0; i < 20; i++) {
+	for (let i = 0; i < 30; i++) {
 		const titulo = await page.locator('#titulo-reto').innerText();
 		const bien = como === 'bien' || vistos.has(titulo);
 		await jugador.contestar(bien);

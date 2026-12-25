@@ -138,10 +138,22 @@ es = "https://book.rustlang-es.org/ch07-05-separating-modules-into-different-fil
 en = "https://doc.rust-lang.org/book/ch07-05-separating-modules-into-different-files.html"
 
 [[seccion]]
+id = "8.1"
+titulo = "Guardar listas de valores con vectores"
+es = "https://book.rustlang-es.org/ch08-01-vectors.html"
+en = "https://doc.rust-lang.org/book/ch08-01-vectors.html"
+
+[[seccion]]
 id = "8.2"
 titulo = "Guardar texto en UTF-8 con String"
 es = "https://book.rustlang-es.org/ch08-02-strings.html"
 en = "https://doc.rust-lang.org/book/ch08-02-strings.html"
+
+[[seccion]]
+id = "8.3"
+titulo = "Guardar claves con sus valores en hash maps"
+es = "https://book.rustlang-es.org/ch08-03-hash-maps.html"
+en = "https://doc.rust-lang.org/book/ch08-03-hash-maps.html"
 
 [[seccion]]
 id = "19.3"

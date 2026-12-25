@@ -1,0 +1,56 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.20"
+tipo = "predecir_salida"
+titulo = "El cartel de la terraza"
+nivel = "N1"
+conceptos = ["C11.5"]
+estado = "borrador"
+enunciado = "Hoy hace viento y alguien completa el cartel de la terraza. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let mut cartel = String::from("Terraza");
+    cartel.push_str("cerrada");
+    cartel.push('!');
+    println!("{cartel}");
+}
+'''
+libro = "8.2"
+explicacion = """
+[[push-str|`push_str`]] pega un texto justo detrás del que hay, y [[push|`push`]], un solo carácter. Ninguno de los dos añade nada más, ni
+siquiera un espacio. Si hace falta, va dentro de las comillas: con `push_str(" cerrada")` saldría `Terraza cerrada!`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Al pegar un trozo de cinta detrás de otro, ¿quién pone el espacio entre las palabras?" },
+    { herramienta = "rayos_x", texto = "Copia lo que hay entre comillas, de arriba abajo, sin levantar el lápiz.", lineas = [2, 3, 4] },
+    { herramienta = "chuleta", texto = "Si `piso` es un `String` que dice `4`, después de `piso.push_str(\"izq\");` dice `4izq`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Terrazacerrada!
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+Terraza cerrada!
+'''
+malentendido = "pegar-pone-un-espacio"
+feedback = "Así se escribiría a mano. Pero `push_str` pega lo que hay entre las comillas, y ahí no hay ningún espacio."
+
+[[predecir_salida.candidatas]]
+salida = '''
+cerrada!
+'''
+malentendido = "push-str-sustituye"
+feedback = "`push_str` no quita lo que había: la cinta crece por el final, y `Terraza` sigue delante."
+
+[porque]
+razones = [
+    { texto = "Cada texto que se pega ocupa el lugar del anterior", malentendido = "push-str-sustituye" },
+    { texto = "Pega detrás lo que hay entre comillas, y nada más", correcta = true },
+    { texto = "Al pegar dos palabras, las separa con un espacio", malentendido = "pegar-pone-un-espacio" },
+]

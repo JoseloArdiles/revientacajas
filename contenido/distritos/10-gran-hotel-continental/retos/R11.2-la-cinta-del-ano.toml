@@ -1,0 +1,48 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.2"
+tipo = "predecir_salida"
+titulo = "La cinta del año"
+nivel = "N2"
+conceptos = ["C11.6"]
+estado = "borrador"
+enunciado = "En la centralita miden la clave del día de dos maneras. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let clave = String::from("año");
+    println!("{} {}", clave.len(), clave.chars().count());
+}
+'''
+guion = "G11-la-cinta-del-ano"
+libro = "8.2"
+explicacion = """
+`len()` cuenta las casillas de la cinta, que son [[byte|bytes]]. La `a` y la `o` ocupan una, y la `ñ`, dos: 4. `chars().count()` va letra
+por letra: 3. Usa `len()` para saber cuánto ocupa un texto. Para comprobar que una palabra tiene tres letras, `chars().count()`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Una de las dos cuentas mide casillas, y la otra, letras. ¿Cuál es `len()`?" },
+    { herramienta = "rayos_x", texto = "Ve letra por letra. ¿Le basta a cada una con una casilla?", lineas = [2], paso_guion = 2 },
+    { herramienta = "chuleta", texto = "Con `\"baúl\"`, `len()` da 5 y `chars().count()` da 4: la `ú` ocupa dos casillas." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+4 3
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+3 3
+'''
+malentendido = "len-cuenta-letras"
+feedback = "El segundo está bien: son las letras. Pero `len()` cuenta casillas, y hay una letra que ocupa dos."
+
+[[predecir_salida.conocidas]]
+salida = '''
+3 4
+'''
+malentendido = "len-cuenta-letras"
+feedback = "Son esos dos números, al revés. `len()` va primero, y es el que cuenta casillas."

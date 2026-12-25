@@ -575,6 +575,10 @@ patron = 'remove the extra arguments?'
 texto = "Sugerencia: quite lo que sobra."
 valoracion = "util"
 
+[[error.etiquetas]]
+patron = 'argument #(?P<n>\d+) is missing'
+texto = "Falta el argumento {n}."
+
 [[error.arreglos]]
 texto = "Cuenta los parámetros de la firma y da un argumento por cada uno, en el mismo orden."
 coste = "Ninguno."
@@ -932,8 +936,16 @@ valoracion = "util"
 patron = 'required for `(?:\{integer\}|[iu](?:8|16|32|64|128|size))` to implement `IntoIterator`'
 texto = "Lo pide el `for`, que necesita algo que recorrer."
 
+[[error.etiquetas]]
+patron = 'required by a bound introduced by this call'
+texto = "Lo pide este método."
+
+[[error.ayudas]]
+patron = 'required by a bound in `core::slice::<impl \[T\]>::get`'
+texto = "`get` también pide la posición con un `usize`."
+
 [[error.arreglos]]
-texto = "Escribe los dos números del mismo tipo, `10.0 + 2.5`, o convierte uno a la vista: `lingotes as f64 * precio`."
+texto = "Escribe los dos números del mismo tipo, `10.0 + 2.5`, o convierte uno: `lingotes as f64 * precio`. Una posición es un `usize`: `v[n as usize]`."
 coste = "Al convertir de decimal a entero se cortan los decimales; al revés, ninguno."
 
 [[error.arreglos]]
@@ -943,6 +955,49 @@ coste = "Ninguno."
 [[error.arreglos]]
 texto = "Si querías un trozo de un texto, pide un tramo: `&clave[0..1]`. Cuenta bytes: la `ñ` y las vocales con tilde ocupan dos."
 coste = "Ninguno: un recorte no copia nada."
+
+# ---------------------------------------------------------------------------------------------
+# E0282: un `Vec` o un `HashMap` del que no se sabe qué guarda
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0282"
+titulo = "Falta decir qué guarda: el Escribano no puede deducirlo"
+articulo = "Artículo E0282: falta un tipo y no hay de dónde sacarlo."
+libro = "8.1"
+
+[[error.mensajes]]
+patron = 'type annotations needed for `Vec<_>`'
+texto = "No sé qué guarda este `Vec`."
+
+[[error.mensajes]]
+patron = 'type annotations needed for `HashMap<_, _>`'
+texto = "No sé qué claves ni qué valores guarda este `HashMap`."
+
+[[error.mensajes]]
+patron = 'type annotations needed for `(?P<t>[^`]+)`'
+texto = "A `{t}` le falta un tipo. El `_` es el hueco."
+
+[[error.mensajes]]
+patron = 'type annotations needed'
+texto = "Hace falta escribir el tipo."
+
+[[error.etiquetas]]
+patron = 'type must be known at this point'
+texto = "Aquí ya hay que saberlo."
+
+[[error.ayudas]]
+patron = 'consider giving `(?P<v>[^`]+)` an explicit type(?:, where the .+ is specified)?'
+texto = "Sugerencia: escriba el tipo de `{v}`, con lo que guarda entre `<` y `>`: `Vec<i32>`, por ejemplo."
+valoracion = "util"
+
+[[error.arreglos]]
+texto = "Guarda algo: con el primer `push`, o el primer `insert`, ya se sabe de qué tipo es."
+coste = "Ninguno."
+
+[[error.arreglos]]
+texto = "O escribe el tipo de la variable: `let v: Vec<i32> = Vec::new();`."
+coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
 # E0284: falta el tipo y no hay de dónde deducirlo
@@ -1250,6 +1305,41 @@ texto = "Se pide `{e}`, y este pase lleva hasta un valor de otro tipo."
 patron = 'expected struct `(?P<e>[^`]+)`\s+found reference `(?P<h>[^`]+)`'
 texto = "Se pide el valor entero, `{e}`, y lo que llega es un pase, `{h}`."
 
+[[error.etiquetas]]
+patron = 'this argument has type `(?P<t>[^`]+)`\.\.\.'
+texto = "Lo primero que se guardó es un `{t}`..."
+
+[[error.etiquetas]]
+patron = '\.\.\. which causes `(?P<v>[^`]+)` to have type `(?P<t>[^`]+)`'
+texto = "... y desde entonces, `{v}` es un `{t}`."
+
+[[error.ayudas]]
+patron = 'you might have meant to use `push_str`'
+texto = "Sugerencia: para pegar un texto está `push_str`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'you might have meant to use `push`'
+texto = "Sugerencia: para guardar una sola cosa está `push`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'use `Option::is_some` to test if the `Option` has a value'
+texto = "Sugerencia: `is_some()` dice si el `Option` lleva algo dentro, con un `true` o un `false`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'expected reference `[^`]+`\s+found struct `(?P<h>[^`]+)`'
+texto = "Se pide un pase, y lo que llega es el valor entero, un `{h}`."
+
+[[error.ayudas]]
+patron = 'expected struct `Vec<[^`]+>`\s+found array `[^`]+`'
+texto = "Se pide un `Vec`, y esto es un array. A un `Vec` se le pone `vec!` delante de los corchetes."
+
+[[error.ayudas]]
+patron = 'expected struct `(?P<e>HashMap<[^`]+>)`\s+found struct `(?P<h>HashMap<[^`]+>)`'
+texto = "Los dos son un `HashMap`, pero no guardan lo mismo. Se pide `{e}`, y esto es `{h}`."
+
 [[error.arreglos]]
 texto = "Cambia el valor o la anotación para que los dos sean del mismo tipo. Un `Option` se rellena con `Some(7)` y, para sacar el valor, se mira antes si lo hay."
 coste = "Ninguno."
@@ -1334,13 +1424,13 @@ texto = "Pon `*` delante del pase: `*pase += 1` cambia el número que hay al fin
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
-# E0369: una cuenta con algo que no es un número
+# E0369: una cuenta con algo que no la admite
 # ---------------------------------------------------------------------------------------------
 
 [[error]]
 codigo = "E0369"
-titulo = "Haces una cuenta con algo que no es un número"
-articulo = "Artículo E0369: con lo que puede faltar no se hacen cuentas."
+titulo = "Haces una cuenta con algo que no la admite"
+articulo = "Artículo E0369: esa cuenta no vale para estos moldes."
 libro = "6.1"
 guion = "G09-el-apartado-cerrado"
 
@@ -1376,6 +1466,57 @@ texto = "`Option` viene con Rust. No se le puede enseñar a hacerla."
 patron = '`(?P<t>Option<[^`]+>)` does not implement `(?:Add|Sub|Mul|Div|Rem)(?:<[^`]+>)?`'
 texto = "Lo mismo, con nombres de oficio: un `{t}` no sabe hacer esa cuenta."
 
+[[error.mensajes]]
+patron = 'cannot add `&(?:str|String)` to `&(?:str|String)`'
+texto = "Estos dos textos no se pueden pegar con `+`: ninguno es un `String` con su llave."
+
+[[error.mensajes]]
+patron = 'cannot add `(?P<b>[^`]+)` to `(?P<a>[^`]+)`'
+texto = "A un `{a}` no se le puede sumar un `{b}`."
+
+[[error.etiquetas]]
+patron = '&str'
+texto = "Esto es un `&str`: solo mira un texto."
+
+[[error.etiquetas]]
+patron = '&String'
+texto = "Esto es un pase a un `String`, y no el `String`."
+
+[[error.etiquetas]]
+patron = 'String'
+texto = "Esto es un `String`."
+
+[[error.etiquetas]]
+patron = 'char'
+texto = "Esto es un solo carácter."
+
+[[error.etiquetas]]
+patron = '`\+` cannot be used to concatenate two `&str` strings'
+texto = "El `+` pega detrás de una cinta que pueda crecer, y aquí no hay ninguna."
+
+[[error.etiquetas]]
+patron = '`\+` cannot be used to concatenate a `&str` with a `String`'
+texto = "El `+` pide el `String` a la izquierda, y aquí está a la derecha."
+
+[[error.ayudas]]
+patron = 'string concatenation requires an owned `String` on the left'
+texto = "Para pegar textos hace falta un `String` a la izquierda, y no un pase."
+
+[[error.ayudas]]
+patron = 'create an owned `String` from a string reference'
+texto = "Sugerencia: haga un `String` con el de la izquierda. `.to_owned()` hace lo mismo que `.to_string()`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'remove the borrow to obtain an owned `String`'
+texto = "Sugerencia: quite el `&` de la izquierda. Compila, pero el `+` se queda con ese `String`."
+valoracion = "a_veces"
+
+[[error.ayudas]]
+patron = 'create an owned `String` on the left and add a borrow on the right'
+texto = "Sugerencia: haga un `String` con el de la izquierda y preste el de la derecha, con `&`."
+valoracion = "util"
+
 [[error.arreglos]]
 texto = "Mira antes si hay algo: `if let Some(n) = pista { ... }`. Dentro, `n` ya es el número."
 coste = "Ninguno, y así decides qué hacer cuando está vacío."
@@ -1383,6 +1524,10 @@ coste = "Ninguno, y así decides qué hacer cuando está vacío."
 [[error.arreglos]]
 texto = "En una prueba rápida, `pista.unwrap() + 1`."
 coste = "Si está vacío, el programa entra en pánico."
+
+[[error.arreglos]]
+texto = "Para pegar dos textos, `format!(\"{uno}{otro}\")`. Con `+`, el de la izquierda tiene que ser un `String`."
+coste = "Un texto nuevo."
 
 # ---------------------------------------------------------------------------------------------
 # E0381: leer lo que aún no tiene valor
@@ -1505,8 +1650,37 @@ patron = "consider changing this parameter type in function `(?P<f>[^`]+)` to bo
 texto = "El taller `{f}` se queda la llave. Si solo necesita mirar, que pida un pase de visita."
 valoracion = "util"
 
+[[error.etiquetas]]
+patron = '`(?P<v>[^`]+)` moved due to this implicit call to `\.into_iter\(\)`'
+texto = "Aquí el `for` se queda con `{v}`."
+
+[[error.etiquetas]]
+patron = '`(?P<v>[^`]+)` moved due to usage in operator'
+texto = "Este signo se queda con `{v}`."
+
+[[error.etiquetas]]
+patron = '`(?P<v>[^`]+)` moved due to usage in operator, in previous iteration of loop'
+texto = "Este signo se quedó con `{v}` en la vuelta anterior."
+
+[[error.etiquetas]]
+patron = 'inside of this loop'
+texto = "Está dentro de este bucle."
+
+[[error.ayudas]]
+patron = 'calling this operator moves the left-hand side'
+texto = "Este signo se queda con lo que tiene a la izquierda."
+
+[[error.ayudas]]
+patron = 'the `for` loop is desugared into .+, which moves `(?P<v>[^`]+)`'
+texto = "Un `for` que recorre `{v}` a secas se lo queda entero."
+
+[[error.ayudas]]
+patron = "consider iterating over a slice of the `[^`]+`'s content to avoid moving into the `for` loop"
+texto = "Sugerencia: ponga un `&` delante. Así el `for` solo mira, y no se queda con nada."
+valoracion = "util"
+
 [[error.arreglos]]
-texto = "Presta en vez de entregar: `&botin`, y que quien lo recibe pida `&str` o `&String`."
+texto = "Presta en vez de entregar: `&botin`, y que quien lo recibe pida `&str` o `&String`. En un `for`, `for x in &lista`."
 coste = "Ninguno."
 
 [[error.arreglos]]
@@ -1514,7 +1688,7 @@ texto = "Si lo entregó un método, mira su firma: con `self` se lo queda; con `
 coste = "Ninguno."
 
 [[error.arreglos]]
-texto = "Encarga una taquilla gemela: `botin.clone()`."
+texto = "Encarga una taquilla gemela: `botin.clone()`. Si es para pegar textos, `format!` no se queda con ninguno."
 coste = "Una taquilla nueva con una copia de las letras."
 
 # ---------------------------------------------------------------------------------------------
@@ -1753,6 +1927,11 @@ patron = 'consider using the method on `Self`'
 texto = "Sugerencia: hay un método con ese nombre. Póngale `self.` delante."
 valoracion = "util"
 
+[[error.ayudas]]
+patron = 'consider importing this struct'
+texto = "Sugerencia: traiga ese tipo con un `use`, en la primera línea."
+valoracion = "util"
+
 [[error.arreglos]]
 texto = "Compara el nombre letra a letra con el de la línea del `let`."
 coste = "Ninguno."
@@ -1916,12 +2095,25 @@ patron = 'you may have meant to call an instance method'
 texto = "Sugerencia: si es una ficha rellena, se le habla con un punto."
 valoracion = "util"
 
+[[error.mensajes]]
+patron = 'cannot find type `(?P<t>[^`]+)` in this scope'
+texto = "No encuentro ningún tipo que se llame `{t}`."
+
+[[error.etiquetas]]
+patron = 'use of undeclared type `(?P<t>[^`]+)`'
+texto = "Nadie ha dicho de dónde sale `{t}`."
+
+[[error.ayudas]]
+patron = 'consider importing this struct'
+texto = "Sugerencia: traiga ese tipo con un `use`, en la primera línea."
+valoracion = "util"
+
 [[error.arreglos]]
 texto = "Si ya tienes el valor, llama al método con un punto: `foto.mirar()`."
 coste = "Ninguno."
 
 [[error.arreglos]]
-texto = "Si querías el tipo, escríbelo como en su `struct`, con mayúscula: `Foto::nueva()`."
+texto = "Si querías el tipo, escríbelo como en su `struct`, con mayúscula. Si es `HashMap`, tráelo con `use std::collections::HashMap;`."
 coste = "Ninguno."
 
 [[error.arreglos]]
@@ -1981,6 +2173,15 @@ texto = "Aquí se pide el segundo, y el primero no ha terminado."
 patron = 'first borrow later used here'
 texto = "Aquí se vuelve a usar el primero: la obra sigue en marcha."
 
+[[error.etiquetas]]
+patron = 'this for loop borrows `(?P<v>[^`]+)` mutably, preventing mutation within its body'
+texto = "Este `for` tiene un pase de obra de `{v}` hasta la última vuelta."
+
+[[error.ayudas]]
+patron = 'consider using an index-based loop instead, or collecting modifications into a separate collection'
+texto = "Sugerencia: apunte los cambios en otro `Vec` y hágalos después del bucle."
+valoracion = "a_veces"
+
 [[error.arreglos]]
 texto = "Acaba con el primer pase antes de pedir el segundo: a menudo basta con cambiar una línea de sitio."
 coste = "Ninguno."
@@ -2027,6 +2228,15 @@ texto = "Aquí se vuelve a usar el de obra: sigue en marcha."
 [[error.etiquetas]]
 patron = 'mutable borrow later used by call'
 texto = "Esta función usa los dos pases a la vez."
+
+[[error.etiquetas]]
+patron = 'this for loop borrows `(?P<v>[^`]+)` immutably, preventing mutation within its body'
+texto = "Este `for` mira `{v}` hasta la última vuelta: dentro no se puede cambiar."
+
+[[error.ayudas]]
+patron = 'consider using an index-based loop instead, or collecting modifications into a separate collection'
+texto = "Sugerencia: apunte los cambios en otro `Vec` y hágalos después del bucle."
+valoracion = "a_veces"
 
 [[error.arreglos]]
 texto = "Acaba con un pase antes de pedir el otro: a menudo basta con cambiar una línea de sitio."
@@ -2075,6 +2285,24 @@ patron = 'if `(?P<t>[^`]+)` implemented `Clone`, you could clone the value'
 texto = "Sugerencia: con `#[derive(Clone)]` encima de `{t}`, se podría encargar otra igual."
 valoracion = "a_veces"
 
+[[error.mensajes]]
+patron = 'cannot move out of index of `(?P<t>[^`]+)`'
+texto = "Con corchetes no se puede sacar nada de un `{t}`: su hueco quedaría vacío."
+
+[[error.etiquetas]]
+patron = 'move occurs because value has type `(?P<t>[^`]+)`, which does not implement the `Copy` trait'
+texto = "Habría que entregar la llave, porque el tipo `{t}` no se fotocopia (no es `Copy`)."
+
+[[error.ayudas]]
+patron = 'consider borrowing here'
+texto = "Sugerencia: ponga un `&` delante. Para mirar basta con un pase."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'consider cloning the value if the performance cost is acceptable'
+texto = "Sugerencia: encargue una taquilla gemela con `.clone()`, si el coste le parece aceptable."
+valoracion = "a_veces"
+
 [[error.arreglos]]
 texto = "Si el método solo mira, que pida `&self` en su firma: así le basta con el pase."
 coste = "Ninguno."
@@ -2082,6 +2310,10 @@ coste = "Ninguno."
 [[error.arreglos]]
 texto = "Si de verdad se lo queda, pide tú también la llave en tu firma, sin `&`."
 coste = "Quien te llame se queda sin su valor."
+
+[[error.arreglos]]
+texto = "Si está en un `Vec`, pide un pase, `&v[0]`, o una copia, `v[0].clone()`."
+coste = "El pase, ninguno. La copia, una taquilla nueva."
 
 # ---------------------------------------------------------------------------------------------
 # E0515: una función devuelve un pase a algo suyo
@@ -2329,6 +2561,43 @@ patron = 'consider changing this to be a mutable reference'
 texto = "Sugerencia: pida aquí un pase de obra. En un método, `&mut self`."
 valoracion = "util"
 
+[[error.mensajes]]
+patron = 'cannot assign to data in an index of `HashMap<[^`]+>`'
+texto = "Con corchetes, un `HashMap` solo se lee."
+
+[[error.etiquetas]]
+patron = 'this iterator yields `&` references'
+texto = "Este `for` da pases de visita."
+
+[[error.ayudas]]
+patron = 'use a mutable iterator instead'
+texto = "Sugerencia: recorra con `&mut`, y cada vuelta dará un pase de obra."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'trait `IndexMut` is required to modify indexed content, but it is not implemented for `[^`]+`'
+texto = "Lo mismo, con nombres de oficio: sus corchetes no dan pases de obra."
+
+[[error.ayudas]]
+patron = 'use `\.insert\(\)` to insert a value into a `[^`]+`'
+texto = "Sugerencia: para guardar un valor está `insert`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'use the entry API to modify a `[^`]+` for more flexibility'
+texto = "Sugerencia: `entry` también vale. Lo corriente es poner detrás `or_insert`."
+valoracion = "a_veces"
+
+[[error.ayudas]]
+patron = 'use `\.get_mut\(\)` to modify an existing key in a `[^`]+`'
+texto = "Sugerencia: si la clave ya está, `get_mut` da un pase de obra a su valor, dentro de un `Option`."
+valoracion = "a_veces"
+
+[[error.ayudas]]
+patron = 'to modify a `[^`]+`, use `\.get_mut\(\)`, `\.insert\(\)` or the entry API'
+texto = "Sugerencia: para cambiarlo están `insert`, `entry` y `get_mut`."
+valoracion = "util"
+
 [[error.arreglos]]
 texto = "Si la ficha tiene que cambiar, declárala con `let mut`. Un campo suelto no puede llevar `mut`."
 coste = "Ninguno."
@@ -2336,6 +2605,10 @@ coste = "Ninguno."
 [[error.arreglos]]
 texto = "Si es un método el que escribe, que pida `&mut self` en su firma."
 coste = "Quien lo llame necesita la ficha en una variable con `mut`."
+
+[[error.arreglos]]
+texto = "En un `for`, recorre con `&mut`. En un `HashMap`, usa `insert` o `*mapa.entry(clave).or_insert(0) += 1`."
+coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------
 # E0596: cambiar algo sin permiso: su dueño no es `mut`, o solo se tiene un `&`
@@ -2496,6 +2769,16 @@ texto = "`clone` es uno de ellos. Se pide con `#[derive(Clone)]` encima del `str
 patron = 'there is a method `(?P<m>[^`]+)` with a similar name, but with different arguments'
 texto = "Sugerencia: hay un método con un nombre parecido, `{m}`, pero sirve para otra cosa."
 valoracion = "trampa"
+
+[[error.ayudas]]
+patron = 'there is a method `(?P<m>[^`]+)` with a similar name'
+texto = "Sugerencia: hay un método con un nombre parecido, `{m}`."
+valoracion = "util"
+
+[[error.ayudas]]
+patron = 'you might have meant to use `(?P<m>[^`]+)`'
+texto = "Sugerencia: quizá buscaba `{m}`."
+valoracion = "util"
 
 [[error.arreglos]]
 texto = "Revisa el nombre: las variantes están en su `enum`, y los métodos, en la documentación del tipo."
@@ -2729,6 +3012,32 @@ coste = "Ninguno."
 
 [[error.arreglos]]
 texto = "Si tenía que venir acompañado, junta las dos cosas en una tupla: `(12, true)`."
+coste = "Ninguno."
+
+# ---------------------------------------------------------------------------------------------
+# E0614: un `*` delante de algo que no es un pase
+# ---------------------------------------------------------------------------------------------
+
+[[error]]
+codigo = "E0614"
+titulo = "Pones un `*` delante de algo que no es un pase"
+articulo = "Artículo E0614: el `*` sigue una flecha, y aquí no hay ninguna."
+libro = "4.2"
+
+[[error.mensajes]]
+patron = 'type `\{integer\}` cannot be dereferenced'
+texto = "Esto ya es un número: no lleva a ningún otro sitio."
+
+[[error.mensajes]]
+patron = 'type `(?P<t>[^`]+)` cannot be dereferenced'
+texto = "Un `{t}` no es un pase: no lleva a ningún otro sitio."
+
+[[error.etiquetas]]
+patron = "can't be dereferenced"
+texto = "Este `*` no tiene ningún pase que seguir."
+
+[[error.arreglos]]
+texto = "Quita el `*`: ya tienes el valor. Con `for i in v`, cada vuelta da lo que hay en el hueco, y no un pase."
 coste = "Ninguno."
 
 # ---------------------------------------------------------------------------------------------

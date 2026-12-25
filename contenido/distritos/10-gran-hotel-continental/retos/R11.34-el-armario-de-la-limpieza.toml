@@ -1,0 +1,63 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.34"
+tipo = "arreglar"
+titulo = "El armario de la limpieza"
+nivel = "N3"
+conceptos = ["C11.10", "C06.1"]
+estado = "borrador"
+enunciado = "Hay que leer lo último que se guardó en el armario. Así no compila. Cambia la zona marcada para que imprima `Lo último: cubo` y, debajo, `Hay 2 cosas`:"
+codigo = '''
+fn main() {
+    let cubo = String::from("cubo");
+    let mut armario = Vec::new();
+    armario.push(String::from("fregona"));
+    armario.push(cubo);
+    let ultimo = @@leer:cubo@@;
+    println!("Lo último: {ultimo}");
+    println!("Hay {} cosas", armario.len());
+}
+'''
+libro = "8.3"
+explicacion = """
+[[push|`push`]] se queda con el `String`: desde ese momento el cubo es del armario, y la variable `cubo` ya no se puede usar. Es el artículo
+E0382. Hay que pedírselo al armario, y para leer basta con un pase de visita: `&armario[1]`. Sin el `&`, querría sacarlo del hueco, y eso
+tampoco se puede.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Después del `push`, ¿de quién es el cubo? ¿A quién hay que pedírselo?" },
+    { herramienta = "rayos_x", texto = "Al final tiene que seguir habiendo dos cosas. ¿Se puede sacar una para leerla?", lineas = [5, 8] },
+    { herramienta = "chuleta", texto = "Si `ficha.nombre` es un `String`, `let n = &ficha.nombre;` lo mira, y la ficha se queda como estaba." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 6 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+Lo último: cubo
+Hay 2 cosas
+'''
+
+[[arreglar.arreglos]]
+zonas = { leer = "&armario[1]" }
+recomendado = true
+
+[[arreglar.arreglos]]
+zonas = { leer = "armario[1].clone()" }
+nota = "También vale. Pero encarga una taquilla gemela, y para leer basta con un pase."
+
+[[arreglar.incorrectos]]
+zonas = { leer = "&cubo" }
+malentendido = "guardar-es-copiar"
+feedback = "Un pase tampoco vale: `cubo` entregó su llave en el `push`, y ya no hay nada que mirar ahí. Ahora la tiene el armario."
+resultado = "no_compila"
+errores = [{ codigo = "E0382", linea = 6 }]
+
+[[arreglar.incorrectos]]
+zonas = { leer = "armario[1]" }
+malentendido = "asignar-copia-string"
+feedback = "Está ahí, sí. Pero un `String` no se fotocopia: así se saca del hueco, y el armario se quedaría con uno vacío. Artículo E0507."
+resultado = "no_compila"
+errores = [{ codigo = "E0507", linea = 6 }]

@@ -149,10 +149,18 @@ pub fn largo(texto: &str, maximo: usize, archivo: &str, campo: &str, problemas: 
     if texto.lines().any(|l| l.trim_start().starts_with('#')) {
         problemas.error(archivo, campo, "tiene un título (#): aquí no van títulos");
     }
-    if texto.contains("![") {
+    if sin_codigo(texto).contains("![") {
         problemas.error(archivo, campo, "tiene una imagen: aquí no van imágenes");
     }
     markdown_comun(texto, archivo, campo, problemas);
+}
+
+/// El texto sin sus trozos de `código`: dentro sí puede haber `<T>`, que no es HTML, o `vec![5]`, que no es una imagen.
+fn sin_codigo(texto: &str) -> String {
+    Regex::new(r"`[^`]*`")
+        .expect("patrón válido")
+        .replace_all(texto, "")
+        .into_owned()
 }
 
 fn markdown_comun(texto: &str, archivo: &str, campo: &str, problemas: &mut Problemas) {
@@ -164,11 +172,7 @@ fn markdown_comun(texto: &str, archivo: &str, campo: &str, problemas: &mut Probl
         );
     }
     let html = Regex::new(r"</?[a-zA-Z][a-zA-Z0-9]*[\s/>]").expect("patrón válido");
-    // Dentro de `código` sí puede haber `<T>`: se quitan los trozos de código antes de mirar.
-    let sin_codigo = Regex::new(r"`[^`]*`")
-        .expect("patrón válido")
-        .replace_all(texto, "");
-    if html.is_match(&sin_codigo) {
+    if html.is_match(&sin_codigo(texto)) {
         problemas.error(archivo, campo, "tiene HTML: aquí solo va Markdown en línea");
     }
     if !texto.matches('`').count().is_multiple_of(2) {
@@ -247,5 +251,14 @@ mod pruebas {
             &mut problemas,
         );
         assert_eq!(problemas.lista.len(), 2);
+    }
+
+    #[test]
+    fn una_macro_no_es_una_imagen() {
+        let mut problemas = Problemas::default();
+        largo("Con `vec![5]` ya va lleno.", 900, "r", "c", &mut problemas);
+        assert!(problemas.lista.is_empty(), "{:?}", problemas.lista);
+        largo("![una caja](caja.png)", 900, "r", "c", &mut problemas);
+        assert_eq!(problemas.lista.len(), 1);
     }
 }

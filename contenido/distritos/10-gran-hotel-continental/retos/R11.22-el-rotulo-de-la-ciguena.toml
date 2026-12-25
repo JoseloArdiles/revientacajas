@@ -1,0 +1,86 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.22"
+tipo = "hueco"
+titulo = "El rótulo de la Cigüeña"
+nivel = "N2"
+conceptos = ["C11.6"]
+estado = "borrador"
+enunciado = "La suite Cigüeña estrena nombre. El teletipo cobra una moneda por casilla, y el pintor, una por letra. ¿Qué va en cada hueco?"
+codigo = '''
+fn main() {
+    let suite = "Cigüeña";
+    println!("Teletipo: {} monedas", suite.@@teletipo@@);
+    println!("Pintor: {} monedas", suite.@@pintor@@);
+}
+'''
+libro = "8.2"
+explicacion = """
+`Cigüeña` tiene 7 letras, y `chars().count()` las cuenta una a una. `len()` cuenta casillas, que son [[byte|bytes]]: la `ü` y la `ñ` ocupan
+dos cada una, y salen 9. No hay una cuenta que pase de lo uno a lo otro, porque depende de qué letras sean.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién cobra por lo que ocupa el nombre, y quién, por lo que se lee?" },
+    { herramienta = "rayos_x", texto = "En este nombre hay dos letras que ocupan más que las otras. ¿A cuál de los dos le importa?", lineas = [2] },
+    { herramienta = "chuleta", texto = "Con `\"búho\"`, `len()` da 5 y `chars().count()` da 4: la `ú` ocupa dos casillas." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Teletipo: 9 monedas
+Pintor: 7 monedas
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["chars().count()", "len() / 2", "len()"]
+
+[[hueco.huecos]]
+id = "teletipo"
+ancho = 15
+aceptadas = [{ texto = "len()" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "chars().count()"
+malentendido = "len-cuenta-letras"
+feedback = "Cuenta letras, y al teletipo le dan igual: cobra por casilla, y hay dos letras que ocupan dos."
+resultado = "compila"
+salida = '''
+Teletipo: 7 monedas
+Pintor: 7 monedas
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "len() / 2"
+malentendido = "cada-letra-ocupa-dos"
+feedback = "`len()` ya da las casillas. Entre dos, cobraría la mitad."
+resultado = "compila"
+salida = '''
+Teletipo: 4 monedas
+Pintor: 7 monedas
+'''
+
+[[hueco.huecos]]
+id = "pintor"
+ancho = 15
+aceptadas = [{ texto = "chars().count()" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "len()"
+malentendido = "len-cuenta-letras"
+feedback = "`len()` cuenta casillas: el pintor cobraría dos veces la `ü` y la `ñ`."
+resultado = "compila"
+salida = '''
+Teletipo: 9 monedas
+Pintor: 9 monedas
+'''
+
+[[hueco.huecos.incorrectas]]
+texto = "len() / 2"
+malentendido = "cada-letra-ocupa-dos"
+feedback = "Saldría bien si todas las letras ocuparan dos casillas. Solo las ocupan la `ü` y la `ñ`."
+resultado = "compila"
+salida = '''
+Teletipo: 9 monedas
+Pintor: 4 monedas
+'''

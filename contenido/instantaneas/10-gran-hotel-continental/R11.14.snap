@@ -1,0 +1,155 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.14. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.14-la-dentadura-perdida.toml
+---
+{
+  "reto": "R11.14",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Aquí está\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta pregunta=get(&40)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 8,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:8\n  |\n7 |     if perdidos.get(&40) {\n  |        ^^^^^^^^^^^^^^^^^ expected `bool`, found `Option<&&str>`\n  |\n  = note: expected type `bool`\n             found enum `Option<&&str>`\nhelp: use `Option::is_some` to test if the `Option` has a value\n  |\n7 |     if perdidos.get(&40).is_some() {\n  |                         ++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `bool`, found `Option<&&str>`",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "expected type `bool`\n   found enum `Option<&&str>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use `Option::is_some` to test if the `Option` has a value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta pregunta=contains_key(\"dentadura\")",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 30,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:30\n  |\n7 |     if perdidos.contains_key(\"dentadura\") {\n  |                 ------------ ^^^^^^^^^^^ expected `&{integer}`, found `&str`\n  |                 |\n  |                 arguments to this method are incorrect\n  |\n  = note: expected reference `&{integer}`\n             found reference `&'static str`\nnote: method defined here\n --> <biblioteca estándar de Rust>/std/src/collections/hash/map.rs:1268:11",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&{integer}`, found `&str`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this method are incorrect",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "expected reference `&{integer}`\n   found reference `&'static str`"
+            },
+            {
+              "clase": "Nota",
+              "original": "method defined here"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas pregunta=get(&40)",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 8,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:8\n  |\n7 |     if perdidos.get(&40) {\n  |        ^^^^^^^^^^^^^^^^^ expected `bool`, found `Option<&&str>`\n  |\n  = note: expected type `bool`\n             found enum `Option<&&str>`\nhelp: use `Option::is_some` to test if the `Option` has a value\n  |\n7 |     if perdidos.get(&40).is_some() {\n  |                         ++++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `bool`, found `Option<&&str>`",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "expected type `bool`\n   found enum `Option<&&str>`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "use `Option::is_some` to test if the `Option` has a value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas pregunta=contains_key(&40)",
+      "compila": true,
+      "salida": "Aquí está\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "fichas pregunta=contains_key(\"dentadura\")",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0308",
+          "mensaje": "mismatched types",
+          "linea": 7,
+          "columna": 30,
+          "texto": "error[E0308]: mismatched types\n --> src/main.rs:7:30\n  |\n7 |     if perdidos.contains_key(\"dentadura\") {\n  |                 ------------ ^^^^^^^^^^^ expected `&{integer}`, found `&str`\n  |                 |\n  |                 arguments to this method are incorrect\n  |\n  = note: expected reference `&{integer}`\n             found reference `&'static str`\nnote: method defined here\n --> <biblioteca estándar de Rust>/std/src/collections/hash/map.rs:1268:11",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "expected `&{integer}`, found `&str`",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "arguments to this method are incorrect",
+              "linea": 7
+            },
+            {
+              "clase": "Nota",
+              "original": "expected reference `&{integer}`\n   found reference `&'static str`"
+            },
+            {
+              "clase": "Nota",
+              "original": "method defined here"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

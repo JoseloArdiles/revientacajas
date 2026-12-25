@@ -1,0 +1,128 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.34. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.34-el-armario-de-la-limpieza.toml
+---
+{
+  "reto": "R11.34",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "use of moved value: `cubo`",
+          "linea": 6,
+          "columna": 18,
+          "texto": "error[E0382]: use of moved value: `cubo`\n --> src/main.rs:6:18\n  |\n2 |     let cubo = String::from(\"cubo\");\n  |         ---- move occurs because `cubo` has type `String`, which does not implement the `Copy` trait\n...\n5 |     armario.push(cubo);\n  |                  ---- value moved here\n6 |     let ultimo = cubo;\n  |                  ^^^^ value used here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n5 |     armario.push(cubo.clone());\n  |                      ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value used here after move",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `cubo` has type `String`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "arreglo leer=&armario[1]",
+      "compila": true,
+      "salida": "Lo último: cubo\nHay 2 cosas\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "arreglo leer=armario[1].clone()",
+      "compila": true,
+      "salida": "Lo último: cubo\nHay 2 cosas\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecto leer=&cubo",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `cubo`",
+          "linea": 6,
+          "columna": 18,
+          "texto": "error[E0382]: borrow of moved value: `cubo`\n --> src/main.rs:6:18\n  |\n2 |     let cubo = String::from(\"cubo\");\n  |         ---- move occurs because `cubo` has type `String`, which does not implement the `Copy` trait\n...\n5 |     armario.push(cubo);\n  |                  ---- value moved here\n6 |     let ultimo = &cubo;\n  |                  ^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n5 |     armario.push(cubo.clone());\n  |                      ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `cubo` has type `String`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 5
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecto leer=armario[1]",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0507",
+          "mensaje": "cannot move out of index of `Vec<String>`",
+          "linea": 6,
+          "columna": 18,
+          "texto": "error[E0507]: cannot move out of index of `Vec<String>`\n --> src/main.rs:6:18\n  |\n6 |     let ultimo = armario[1];\n  |                  ^^^^^^^^^^ move occurs because value has type `String`, which does not implement the `Copy` trait\n  |\nhelp: consider borrowing here\n  |\n6 |     let ultimo = &armario[1];\n  |                  +\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n6 |     let ultimo = armario[1].clone();\n  |                            ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "move occurs because value has type `String`, which does not implement the `Copy` trait",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider borrowing here"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

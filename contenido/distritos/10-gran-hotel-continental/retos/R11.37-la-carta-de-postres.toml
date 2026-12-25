@@ -1,0 +1,54 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.37"
+tipo = "predecir_salida"
+titulo = "La carta de postres"
+nivel = "N1"
+conceptos = ["C11.6"]
+estado = "borrador"
+enunciado = "En la cocina miden los postres para ver si caben en la carta. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let postre = "piña";
+    println!("{}", postre.len());
+}
+'''
+libro = "8.2"
+explicacion = """
+`len()` cuenta las casillas de la cinta, que son [[byte|bytes]]. La `p`, la `i` y la `a` ocupan una cada una, y la `ñ`, dos: 1 + 1 + 2 + 1
+son 5. Para contar las letras se escribe `postre.chars().count()`, que da 4.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué cuenta `len()` en un texto: las letras o las casillas que ocupan?" },
+    { herramienta = "rayos_x", texto = "Mira el postre letra por letra. ¿Hay alguna que ocupe más de una casilla?", lineas = [2] },
+    { herramienta = "chuleta", texto = "`\"té\".len()` es 3: la `t` ocupa una casilla, y la `é`, dos." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+5
+'''
+
+[predecir_salida]
+modo = "elegir"
+
+[[predecir_salida.candidatas]]
+salida = '''
+4
+'''
+malentendido = "len-cuenta-letras"
+feedback = "Son las letras, y con un texto sin tildes ni eñes habría salido bien. Pero `len()` cuenta bytes."
+
+[[predecir_salida.candidatas]]
+salida = '''
+8
+'''
+malentendido = "cada-letra-ocupa-dos"
+feedback = "Eso sería si todas ocuparan dos casillas. Las que no llevan tilde ocupan una."
+
+[porque]
+razones = [
+    { texto = "Cuenta bytes, y la `ñ` ocupa dos", correcta = true },
+    { texto = "Cuenta las letras, y «piña» tiene cuatro", malentendido = "len-cuenta-letras" },
+    { texto = "Cuenta bytes, y todas las letras ocupan dos", malentendido = "cada-letra-ocupa-dos" },
+]

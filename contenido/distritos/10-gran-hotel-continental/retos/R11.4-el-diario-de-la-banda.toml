@@ -1,0 +1,58 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.4"
+tipo = "predecir_salida"
+titulo = "El diario de la banda"
+nivel = "N2"
+conceptos = ["C11.8", "C11.7"]
+estado = "borrador"
+enunciado = "En el diario de la banda, el Jefe apunta quién ha fregado cada día. ¿Qué imprime este programa?"
+codigo = '''
+use std::collections::HashMap;
+
+fn main() {
+    let dias = ["Gato", "Sombra", "Gato", "Gato", "Sombra"];
+    let mut cuenta = HashMap::new();
+    for apodo in dias {
+        *cuenta.entry(apodo).or_insert(0) += 1;
+    }
+    println!("Gato: {}", cuenta["Gato"]);
+    println!("Sombra: {}", cuenta["Sombra"]);
+}
+'''
+libro = "8.3"
+explicacion = """
+[[entry|`entry(apodo)`]] busca la percha de ese apodo, y `or_insert(0)` cuelga una con un 0 **solo si no estaba**. Las dos juntas dan un
+pase de obra para el número: el `*` lo sigue, y `+= 1` suma en la misma percha. Al final se lee por la [[clave]], y da igual en qué orden
+estén. Con una que no esté, `cuenta["Tuerto"]` entraría en pánico.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hace `or_insert(0)` cuando el apodo ya tiene su percha?" },
+    { herramienta = "rayos_x", texto = "Haz una columna por apodo y pon una marca en cada vuelta. ¿Alguna vuelta borra lo que había?", lineas = [4, 7] },
+    { herramienta = "chuleta", texto = "Si `letra` pasa por `'a'`, `'b'` y `'a'`, `*veces.entry(letra).or_insert(0) += 1;` deja la `'a'` en 2 y la `'b'` en 1." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Gato: 3
+Sombra: 2
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+Gato: 1
+Sombra: 1
+'''
+malentendido = "or-insert-empieza-de-cero"
+feedback = "Saldría eso si cada vuelta volviera a poner el 0. `or_insert(0)` solo lo pone cuando no hay percha; si la hay, no toca nada."
+
+[[predecir_salida.conocidas]]
+salida = '''
+Gato: 2
+Sombra: 1
+'''
+malentendido = "la-primera-vez-no-cuenta"
+feedback = "Falta uno en cada cuenta. La primera vez se cuelga la percha con un 0, y en esa misma línea ya se le suma 1."

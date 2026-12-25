@@ -1,0 +1,62 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.1"
+tipo = "compila"
+titulo = "Un botín más en el estante"
+nivel = "N3"
+conceptos = ["C11.4"]
+estado = "borrador"
+enunciado = "Hay que apuntar otro botín y decir cuál fue el primero. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let mut botines = vec![100, 250, 75];
+    let primero = &botines[0];
+    botines.push(500);
+    println!("El primero fue {primero}");
+}
+'''
+guion = "G11-alguien-esta-mirando"
+libro = "8.1"
+explicacion = """
+`primero` es un pase de visita al hueco 0, y `push` pide un pase de obra para el estante **entero**: artículo E0502. Hay un buen motivo:
+si no cupiera nada más, el estante se mudaría, y `primero` apuntaría a donde ya no hay nada. Se arregla sin gastar nada, con el `println!`
+antes del `push`: la visita acaba, y entonces empieza la obra.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Si el estante está lleno, ¿qué tiene que hacer `push` para guardar uno más? ¿Y quién más usa ese estante?" },
+    { herramienta = "rayos_x", texto = "Una visita dura hasta la última línea que la usa. Mira dónde empieza y dónde acaba la de `primero`.", lineas = [3, 4, 5], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Con `let ultimo = &pisos[2];`, este orden vale: `println!(\"{ultimo}\");` y después `pisos.push(7);`. Cuando llega `push`, ya no mira nadie." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0502", linea = 4 }]
+
+[compila]
+pide_linea = true
+
+[[compila.motivos]]
+texto = "El estante está lleno: con un hueco libre sí compilaría"
+malentendido = "con-hueco-libre-se-puede"
+feedback = "La mudanza es el peligro, sí. Pero el Escribano no mira si queda sitio: con diez huecos libres diría lo mismo."
+
+[[compila.motivos]]
+texto = "`push` cambia el estante, y `primero` aún se usa después"
+correcto = true
+
+[[compila.motivos]]
+texto = "`primero` ocupa el estante hasta la `}`, se use o no"
+malentendido = "el-pase-dura-hasta-el-final"
+feedback = "Un pase acaba en su último uso, y no en la `}`. Si `primero` no se usara detrás del `push`, no habría choque."
+
+[[compila.salidas]]
+salida = '''
+El primero fue 100
+'''
+malentendido = "push-no-toca-el-primero"
+feedback = "Es razonable: `push` guarda al final. Pero si no cabe, se muda el estante entero, y `primero` se quedaría mirando el viejo."
+
+[[compila.salidas]]
+salida = ''
+panico = true
+malentendido = "primero-se-ejecuta"
+feedback = "Has visto el peligro. Pero no hace falta esperar a la mudanza: el Escribano ve el choque al leer, y el programa no arranca."

@@ -1,0 +1,50 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.17. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.17-el-buzon-de-sugerencias.toml
+---
+{
+  "reto": "R11.17",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `notas`",
+          "linea": 6,
+          "columna": 32,
+          "texto": "error[E0382]: borrow of moved value: `notas`\n --> src/main.rs:6:32\n  |\n2 |     let notas = vec![\"Más mermelada\", \"Menos piano\"];\n  |         ----- move occurs because `notas` has type `Vec<&str>`, which does not implement the `Copy` trait\n3 |     for nota in notas {\n  |                 ----- `notas` moved due to this implicit call to `.into_iter()`\n...\n6 |     println!(\"{} sugerencias\", notas.len());\n  |                                ^^^^^ value borrowed here after move\n  |\nnote: the `for` loop is desugared into a call to `std::iter::IntoIterator::into_iter`, which takes ownership of the receiver `self`, which moves `notas`\n --> <biblioteca estándar de Rust>/core/src/iter/traits/collect.rs:312:17\nhelp: consider iterating over a slice of the `Vec<&str>`'s content to avoid moving into the `for` loop\n  |\n3 |     for nota in &notas {\n  |                 +",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `notas` has type `Vec<&str>`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`notas` moved due to this implicit call to `.into_iter()`",
+              "linea": 3
+            },
+            {
+              "clase": "Nota",
+              "original": "the `for` loop is desugared into a call to `std::iter::IntoIterator::into_iter`, which takes ownership of the receiver `self`, which moves `notas`"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider iterating over a slice of the `Vec<&str>`'s content to avoid moving into the `for` loop"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

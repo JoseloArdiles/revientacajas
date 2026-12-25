@@ -1,0 +1,45 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.6"
+tipo = "predecir_salida"
+titulo = "Los intentos, por diez"
+nivel = "N2"
+conceptos = ["C11.3", "C06.5"]
+estado = "borrador"
+enunciado = "Los intentos se apuntaron por decenas, y alguien repasa la lista. ¿Qué imprime este programa?"
+codigo = '''
+fn main() {
+    let mut intentos = vec![1, 2, 3];
+    for i in &mut intentos {
+        *i *= 10;
+    }
+    println!("{intentos:?}");
+}
+'''
+guion = "G11-cambiar-en-su-sitio"
+libro = "8.1"
+explicacion = """
+Con `&mut intentos`, cada vuelta da un pase de obra a un hueco. `*i` es lo que hay al final del pase, y `*i *= 10` lo cambia allí mismo, en
+el estante. El `for` solo pidió pases, y por eso `intentos` se puede imprimir después. Con `&intentos` se podría leer, pero no cambiar. Con
+`intentos` a secas, el `for` se quedaría con el estante entero.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En cada vuelta, ¿`i` es un número o un pase que lleva hasta el número?" },
+    { herramienta = "rayos_x", texto = "El `*` sigue el pase hasta el final. ¿Qué hay allí: el hueco del estante o una copia?", lineas = [3, 4], paso_guion = 3 },
+    { herramienta = "chuleta", texto = "Si `pisos` es `vec![5, 6]`, después de `for p in &mut pisos { *p += 1; }` es `[6, 7]`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+[10, 20, 30]
+'''
+
+[predecir_salida]
+modo = "escribir"
+
+[[predecir_salida.conocidas]]
+salida = '''
+[1, 2, 3]
+'''
+malentendido = "prestar-copia"
+feedback = "Quedaría así si `i` fuera una copia de cada número. Con `&mut` es un pase de obra, y `*i` cambia el hueco de verdad."

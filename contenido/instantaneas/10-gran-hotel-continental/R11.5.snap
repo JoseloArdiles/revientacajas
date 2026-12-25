@@ -1,0 +1,46 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.5. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.5-el-gato-pide-habitacion.toml
+---
+{
+  "reto": "R11.5",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `apodo`",
+          "linea": 5,
+          "columna": 28,
+          "texto": "error[E0382]: borrow of moved value: `apodo`\n --> src/main.rs:5:28\n  |\n3 |     let apodo = String::from(\"El \");\n  |         ----- move occurs because `apodo` has type `String`, which does not implement the `Copy` trait\n4 |     let completo = apodo + &nombre;\n  |                    ----- value moved here\n5 |     println!(\"{completo} ({apodo})\");\n  |                            ^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n4 |     let completo = apodo.clone() + &nombre;\n  |                         ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `apodo` has type `String`, which does not implement the `Copy` trait",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

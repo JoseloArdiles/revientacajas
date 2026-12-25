@@ -1,0 +1,42 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.1. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.1-un-botin-mas-en-el-estante.toml
+---
+{
+  "reto": "R11.1",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `botines` as mutable because it is also borrowed as immutable",
+          "linea": 4,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `botines` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let primero = &botines[0];\n  |                    ------- immutable borrow occurs here\n4 |     botines.push(500);\n  |     ^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n5 |     println!(\"El primero fue {primero}\");\n  |                               ------- immutable borrow later used here",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

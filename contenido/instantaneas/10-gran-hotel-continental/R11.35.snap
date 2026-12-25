@@ -1,0 +1,684 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.35. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.35-los-baules-de-la-condesa.toml
+---
+{
+  "reto": "R11.35",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Llega la condesa\nTrae 9 baúles\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa println!(\"Trae {} baúles\", baules[&duena]);",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `duena`",
+          "linea": 8,
+          "columna": 39,
+          "texto": "error[E0382]: borrow of moved value: `duena`\n --> src/main.rs:8:39\n  |\n5 |     let duena = String::from(\"la condesa\");\n  |         ----- move occurs because `duena` has type `String`, which does not implement the `Copy` trait\n6 |     println!(\"Llega {duena}\");\n7 |     baules.insert(duena, 9);\n  |                   ----- value moved here\n8 |     println!(\"Trae {} baúles\", baules[&duena]);\n  |                                       ^^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n7 |     baules.insert(duena.clone(), 9);\n  |                        ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `duena` has type `String`, which does not implement the `Copy` trait",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 7
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 7←8,8←7",
+      "compila": true,
+      "salida": "Llega la condesa\n",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "no entry found for key",
+        "linea": 7,
+        "archivo": "src/main.rs"
+      }
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `duena`",
+          "linea": 7,
+          "columna": 22,
+          "texto": "error[E0382]: borrow of moved value: `duena`\n --> src/main.rs:7:22\n  |\n5 |     let duena = String::from(\"la condesa\");\n  |         ----- move occurs because `duena` has type `String`, which does not implement the `Copy` trait\n6 |     baules.insert(duena, 9);\n  |                   ----- value moved here\n7 |     println!(\"Llega {duena}\");\n  |                      ^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n6 |     baules.insert(duena.clone(), 9);\n  |                        ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 7
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `duena` has type `String`, which does not implement the `Copy` trait",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←7,7←8,8←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `duena`",
+          "linea": 8,
+          "columna": 22,
+          "texto": "error[E0382]: borrow of moved value: `duena`\n --> src/main.rs:8:22\n  |\n5 |     let duena = String::from(\"la condesa\");\n  |         ----- move occurs because `duena` has type `String`, which does not implement the `Copy` trait\n6 |     baules.insert(duena, 9);\n  |                   ----- value moved here\n7 |     println!(\"Trae {} baúles\", baules[\"la condesa\"]);\n8 |     println!(\"Llega {duena}\");\n  |                      ^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n6 |     baules.insert(duena.clone(), 9);\n  |                        ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `duena` has type `String`, which does not implement the `Copy` trait",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 6
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←8,7←6,8←7",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "no entry found for key",
+        "linea": 6,
+        "archivo": "src/main.rs"
+      }
+    },
+    {
+      "nombre": "orden no declarado 6←8,8←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `duena`",
+          "linea": 8,
+          "columna": 22,
+          "texto": "error[E0382]: borrow of moved value: `duena`\n --> src/main.rs:8:22\n  |\n5 |     let duena = String::from(\"la condesa\");\n  |         ----- move occurs because `duena` has type `String`, which does not implement the `Copy` trait\n6 |     println!(\"Trae {} baúles\", baules[\"la condesa\"]);\n7 |     baules.insert(duena, 9);\n  |                   ----- value moved here\n8 |     println!(\"Llega {duena}\");\n  |                      ^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n7 |     baules.insert(duena.clone(), 9);\n  |                        ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `duena` has type `String`, which does not implement the `Copy` trait",
+              "linea": 5
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 7
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 5,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:5:22\n  |\n5 |     println!(\"Llega {duena}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←5,7←8,8←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 5,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:5:22\n  |\n5 |     println!(\"Llega {duena}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 5,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:5:22\n  |\n5 |     println!(\"Llega {duena}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 6,
+          "columna": 19,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:6:19\n  |\n6 |     baules.insert(duena, 9);\n  |                   ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←7,7←8,8←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 5,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:5:22\n  |\n5 |     println!(\"Llega {duena}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 6,
+          "columna": 19,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:6:19\n  |\n6 |     baules.insert(duena, 9);\n  |                   ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←8,7←5,8←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 5,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:5:22\n  |\n5 |     println!(\"Llega {duena}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←6,6←8,8←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 5,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:5:22\n  |\n5 |     println!(\"Llega {duena}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 7,
+          "columna": 19,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:7:19\n  |\n7 |     baules.insert(duena, 9);\n  |                   ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←7,6←5,7←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 5,
+          "columna": 19,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:5:19\n  |\n5 |     baules.insert(duena, 9);\n  |                   ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←7,6←5,7←8,8←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 5,
+          "columna": 19,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:5:19\n  |\n5 |     baules.insert(duena, 9);\n  |                   ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←7,7←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 5,
+          "columna": 19,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:5:19\n  |\n5 |     baules.insert(duena, 9);\n  |                   ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 6,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:6:22\n  |\n6 |     println!(\"Llega {duena}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←7,7←8,8←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 5,
+          "columna": 19,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:5:19\n  |\n5 |     baules.insert(duena, 9);\n  |                   ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 6,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:6:22\n  |\n6 |     println!(\"Llega {duena}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←7,6←8,7←5,8←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 5,
+          "columna": 19,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:5:19\n  |\n5 |     baules.insert(duena, 9);\n  |                   ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←7,6←8,7←6,8←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 5,
+          "columna": 19,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:5:19\n  |\n5 |     baules.insert(duena, 9);\n  |                   ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 5
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 7,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:7:22\n  |\n7 |     println!(\"Llega {duena}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←8,6←5,7←6,8←7",
+      "compila": true,
+      "salida": "",
+      "fin": {
+        "tipo": "panico",
+        "mensaje": "no entry found for key",
+        "linea": 5,
+        "archivo": "src/main.rs"
+      }
+    },
+    {
+      "nombre": "orden no declarado 5←8,6←5,8←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "borrow of moved value: `duena`",
+          "linea": 8,
+          "columna": 22,
+          "texto": "error[E0382]: borrow of moved value: `duena`\n --> src/main.rs:8:22\n  |\n6 |     let duena = String::from(\"la condesa\");\n  |         ----- move occurs because `duena` has type `String`, which does not implement the `Copy` trait\n7 |     baules.insert(duena, 9);\n  |                   ----- value moved here\n8 |     println!(\"Llega {duena}\");\n  |                      ^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n7 |     baules.insert(duena.clone(), 9);\n  |                        ++++++++",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "value borrowed here after move",
+              "linea": 8
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `duena` has type `String`, which does not implement the `Copy` trait",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "value moved here",
+              "linea": 7
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←8,7←5,8←7",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 6,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:6:22\n  |\n6 |     println!(\"Llega {duena}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←8,8←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 6,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:6:22\n  |\n6 |     println!(\"Llega {duena}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 7,
+          "columna": 19,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:7:19\n  |\n7 |     baules.insert(duena, 9);\n  |                   ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←8,6←7,7←5,8←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 6,
+          "columna": 19,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:6:19\n  |\n6 |     baules.insert(duena, 9);\n  |                   ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 5←8,6←7,7←6,8←5",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 6,
+          "columna": 19,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:6:19\n  |\n6 |     baules.insert(duena, 9);\n  |                   ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `duena` in this scope",
+          "linea": 7,
+          "columna": 22,
+          "texto": "error[E0425]: cannot find value `duena` in this scope\n --> src/main.rs:7:22\n  |\n7 |     println!(\"Llega {duena}\");\n  |                      ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 7
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

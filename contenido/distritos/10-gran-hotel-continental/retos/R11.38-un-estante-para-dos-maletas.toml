@@ -1,0 +1,45 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.38"
+tipo = "senalar"
+titulo = "Un estante para dos maletas"
+nivel = "N1"
+conceptos = ["C11.4"]
+estado = "borrador"
+enunciado = "El mozo apunta lo que pesa cada maleta en un estante con dos huecos. Uno de estos pasos obliga al estante a mudarse:"
+codigo = '''
+fn main() {
+    let mut maletas = Vec::with_capacity(2);
+    maletas.push(12);
+    maletas.push(30);
+    maletas[0] = 15;
+    maletas.push(7);
+    println!("{maletas:?}");
+}
+'''
+libro = "8.1"
+explicacion = """
+La [[capacidad]] dice cuántas cosas caben. Las dos primeras llenan los dos huecos, y nadie se mueve. Corregir el peso de la primera no
+gasta otro hueco. La tercera maleta ya no cabe: `push` busca un sitio mayor, lleva allí el estante **entero** y entonces la guarda.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Un estante lleno puede quedarse donde está. ¿Qué lo obliga a cambiar de sitio?" },
+    { herramienta = "rayos_x", texto = "Aquí se dice cuántos huecos tiene. Ve restando uno por cada cosa que se guarda.", lineas = [2] },
+    { herramienta = "chuleta", texto = "Con `Vec::with_capacity(5)`, los cinco primeros `push` caben sin mudanza. El sexto, no." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+[15, 30, 7]
+'''
+
+[senalar]
+pregunta = "Toca la línea en la que el estante se muda a otro mayor."
+lineas = [6]
+
+[porque]
+razones = [
+    { texto = "Se muda en cuanto se llena, para estar preparado", malentendido = "lleno-ya-se-muda" },
+    { texto = "Cada cosa que se guarda pide un estante nuevo", malentendido = "cada-push-es-una-mudanza" },
+    { texto = "Llega una maleta y ya no queda ningún hueco libre", correcta = true },
+]

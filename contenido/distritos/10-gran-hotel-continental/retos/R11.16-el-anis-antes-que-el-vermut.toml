@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.16"
+tipo = "compila"
+titulo = "El anís, antes que el vermut"
+nivel = "N1"
+conceptos = ["C11.9"]
+estado = "borrador"
+enunciado = "En el bar de la terraza quieren la carta por orden alfabético. ¿Compila este programa?"
+codigo = '''
+use std::collections::HashMap;
+
+fn main() {
+    let mut carta = HashMap::new();
+    carta.insert("vermut", 4);
+    carta.insert("anís", 2);
+    carta.sort();
+    println!("{carta:?}");
+}
+'''
+libro = "8.3"
+explicacion = """
+`sort()` ordena lo que hay en un estante, que va del primer hueco al último. En un [[hashmap|`HashMap`]] no hay primera percha ni última, y
+no tiene `sort`: artículo E0599. Para leer la carta por orden, se pasan las claves a un [[vec|`Vec`]] y se ordena ese `Vec`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Para ordenar algo hace falta un primero y un último. ¿Los hay en un guardarropa?" },
+    { herramienta = "rayos_x", texto = "Mira qué es `carta` y qué se le pide después.", lineas = [4, 7] },
+    { herramienta = "chuleta", texto = "Con `let mut v = vec!['b', 'a'];`, `v.sort();` deja `['a', 'b']`. Un `Vec` sí tiene sus cosas en fila." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0599", linea = 7 }]
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "Falta escribir el tipo de `carta`: `HashMap<&str, i32>`"
+malentendido = "sin-anotar-no-hay-tipo"
+feedback = "Se puede escribir, pero no hace falta: con el primer `insert` ya se sabe."
+
+[[compila.motivos]]
+texto = "El anís tiene que guardarse antes que el vermut"
+malentendido = "el-mapa-ordena-las-claves"
+feedback = "Las claves se guardan como se quiera. Un `HashMap` no recuerda cuál llegó antes."
+
+[[compila.motivos]]
+texto = "Un `HashMap` no tiene orden, y tampoco `sort`"
+correcto = true
+
+[[compila.salidas]]
+salida = '''
+{"anís": 2, "vermut": 4}
+'''
+malentendido = "el-mapa-ordena-las-claves"
+feedback = "Es lo que quieren en el bar. Un `Vec` se deja ordenar, pero un `HashMap`, no."
+
+[[compila.salidas]]
+salida = '''
+{"vermut": 4, "anís": 2}
+'''
+malentendido = "el-mapa-guarda-el-orden"
+feedback = "Sin la línea del `sort()` podría salir así, y otro día al revés. Con ella no compila."

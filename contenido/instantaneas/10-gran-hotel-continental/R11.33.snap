@@ -1,0 +1,185 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.33. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.33-los-bultos-de-la-senora-vela.toml
+---
+{
+  "reto": "R11.33",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "Sra. Vela: baúl\nSra. Vela: loro\nSra. Vela: piano\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "incorrecta pegar=duena + bulto",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "use of moved value: `duena`",
+          "linea": 4,
+          "columna": 24,
+          "texto": "error[E0382]: use of moved value: `duena`\n --> src/main.rs:4:24\n  |\n2 |     let duena = String::from(\"Sra. Vela: \");\n  |         ----- move occurs because `duena` has type `String`, which does not implement the `Copy` trait\n3 |     for bulto in [\"baúl\", \"loro\", \"piano\"] {\n  |     -------------------------------------- inside of this loop\n4 |         let etiqueta = duena + bulto;\n  |                        ^^^^^--------\n  |                        |\n  |                        `duena` moved due to usage in operator, in previous iteration of loop\n  |\nnote: calling this operator moves the left-hand side\n --> <biblioteca estándar de Rust>/core/src/ops/arith.rs:91:11\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n4 |         let etiqueta = duena.clone() + bulto;\n  |                             ++++++++",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `duena` has type `String`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "inside of this loop",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`duena` moved due to usage in operator, in previous iteration of loop",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "calling this operator moves the left-hand side"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "incorrecta pegar=&duena + bulto",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0369",
+          "mensaje": "cannot add `&str` to `&String`",
+          "linea": 4,
+          "columna": 31,
+          "texto": "error[E0369]: cannot add `&str` to `&String`\n --> src/main.rs:4:31\n  |\n4 |         let etiqueta = &duena + bulto;\n  |                        ------ ^ ----- &str\n  |                        |      |\n  |                        |      `+` cannot be used to concatenate two `&str` strings\n  |                        &String\n  |\n  = note: string concatenation requires an owned `String` on the left\nhelp: remove the borrow to obtain an owned `String`\n  |\n4 -         let etiqueta = &duena + bulto;\n4 +         let etiqueta = duena + bulto;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`+` cannot be used to concatenate two `&str` strings",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "&String",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "&str",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "string concatenation requires an owned `String` on the left"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove the borrow to obtain an owned `String`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas pegar=duena + bulto",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0382",
+          "mensaje": "use of moved value: `duena`",
+          "linea": 4,
+          "columna": 24,
+          "texto": "error[E0382]: use of moved value: `duena`\n --> src/main.rs:4:24\n  |\n2 |     let duena = String::from(\"Sra. Vela: \");\n  |         ----- move occurs because `duena` has type `String`, which does not implement the `Copy` trait\n3 |     for bulto in [\"baúl\", \"loro\", \"piano\"] {\n  |     -------------------------------------- inside of this loop\n4 |         let etiqueta = duena + bulto;\n  |                        ^^^^^--------\n  |                        |\n  |                        `duena` moved due to usage in operator, in previous iteration of loop\n  |\nnote: calling this operator moves the left-hand side\n --> <biblioteca estándar de Rust>/core/src/ops/arith.rs:91:11\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n4 |         let etiqueta = duena.clone() + bulto;\n  |                             ++++++++",
+          "partes": [
+            {
+              "clase": "Etiqueta",
+              "original": "move occurs because `duena` has type `String`, which does not implement the `Copy` trait",
+              "linea": 2
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "inside of this loop",
+              "linea": 3
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "`duena` moved due to usage in operator, in previous iteration of loop",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "calling this operator moves the left-hand side"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider cloning the value if the performance cost is acceptable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas pegar=&duena + bulto",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0369",
+          "mensaje": "cannot add `&str` to `&String`",
+          "linea": 4,
+          "columna": 31,
+          "texto": "error[E0369]: cannot add `&str` to `&String`\n --> src/main.rs:4:31\n  |\n4 |         let etiqueta = &duena + bulto;\n  |                        ------ ^ ----- &str\n  |                        |      |\n  |                        |      `+` cannot be used to concatenate two `&str` strings\n  |                        &String\n  |\n  = note: string concatenation requires an owned `String` on the left\nhelp: remove the borrow to obtain an owned `String`\n  |\n4 -         let etiqueta = &duena + bulto;\n4 +         let etiqueta = duena + bulto;\n  |",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "`+` cannot be used to concatenate two `&str` strings",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "&String",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "&str",
+              "linea": 4
+            },
+            {
+              "clase": "Nota",
+              "original": "string concatenation requires an owned `String` on the left"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove the borrow to obtain an owned `String`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "fichas pegar=format!(\"{duena}{bulto}\")",
+      "compila": true,
+      "salida": "Sra. Vela: baúl\nSra. Vela: loro\nSra. Vela: piano\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    }
+  ]
+}

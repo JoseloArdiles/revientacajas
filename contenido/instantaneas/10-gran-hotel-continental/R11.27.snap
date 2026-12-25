@@ -1,0 +1,280 @@
+---
+source: xtask/src/contenido/instantaneas.rs
+description: "Lo que dijo rustc de R11.27. Lo genera `cargo xtask contenido --verificar`: no se edita a mano."
+input_file: contenido/distritos/10-gran-hotel-continental/retos/R11.27-el-sombrero-del-pianista.toml
+---
+{
+  "reto": "R11.27",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "trabajos": [
+    {
+      "nombre": "original",
+      "compila": true,
+      "salida": "[5, 20, 3, 15, 2]\n",
+      "fin": {
+        "tipo": "termina"
+      },
+      "ejecuciones_nativas_iguales": 3
+    },
+    {
+      "nombre": "trampa sombrero.push(1);",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "warning",
+          "codigo": "unused_mut",
+          "mensaje": "variable does not need to be mutable",
+          "linea": 3,
+          "columna": 9,
+          "texto": "warning: variable does not need to be mutable\n --> src/main.rs:3:9\n  |\n3 |     let mut extra = 0;\n  |         ----^^^^^\n  |         |\n  |         help: remove this `mut`\n  |\n  = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default"
+            },
+            {
+              "clase": "Ayuda",
+              "original": "remove this `mut`"
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `sombrero` as mutable because it is also borrowed as immutable",
+          "linea": 6,
+          "columna": 13,
+          "texto": "error[E0502]: cannot borrow `sombrero` as mutable because it is also borrowed as immutable\n --> src/main.rs:6:13\n  |\n4 |       for dinero in &sombrero {\n  |       -             ---------\n  |       |             |\n  |       |             immutable borrow occurs here\n  |  _____|             immutable borrow later used here\n  | |\n5 | |         if *dinero >= 10 {\n6 | |             sombrero.push(1);\n  | |             ^^^^^^^^^^^^^^^^ mutable borrow occurs here\n7 | |         }\n8 | |     }\n  | |_____- this for loop borrows `sombrero` immutably, preventing mutation within its body\n  |\n  = help: consider using an index-based loop instead, or collecting modifications into a separate collection",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this for loop borrows `sombrero` immutably, preventing mutation within its body",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using an index-based loop instead, or collecting modifications into a separate collection"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 6←9,9←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0502",
+          "mensaje": "cannot borrow `sombrero` as mutable because it is also borrowed as immutable",
+          "linea": 6,
+          "columna": 5,
+          "texto": "error[E0502]: cannot borrow `sombrero` as mutable because it is also borrowed as immutable\n --> src/main.rs:6:5\n  |\n4 |       for dinero in &sombrero {\n  |       -             ---------\n  |       |             |\n  |       |             immutable borrow occurs here\n  |  _____|             immutable borrow later used here\n  | |\n5 | |         if *dinero >= 10 {\n6 | |     sombrero.push(extra);\n  | |     ^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n7 | |         }\n8 | |     }\n  | |_____- this for loop borrows `sombrero` immutably, preventing mutation within its body\n  |\n  = help: consider using an index-based loop instead, or collecting modifications into a separate collection",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "mutable borrow occurs here",
+              "linea": 6
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow occurs here",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "this for loop borrows `sombrero` immutably, preventing mutation within its body",
+              "linea": 4
+            },
+            {
+              "clase": "Etiqueta",
+              "original": "immutable borrow later used here",
+              "linea": 4
+            },
+            {
+              "clase": "Ayuda",
+              "original": "consider using an index-based loop instead, or collecting modifications into a separate collection"
+            }
+          ]
+        },
+        {
+          "nivel": "warning",
+          "codigo": "unused_assignments",
+          "mensaje": "value assigned to `extra` is never read",
+          "linea": 9,
+          "columna": 13,
+          "texto": "warning: value assigned to `extra` is never read\n --> src/main.rs:9:13\n  |\n9 |             extra += 1;\n  |             ^^^^^^^^^^\n  |\n  = help: maybe it is overwritten before being read?\n  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default",
+          "partes": [
+            {
+              "clase": "Ayuda",
+              "original": "maybe it is overwritten before being read?"
+            },
+            {
+              "clase": "Nota",
+              "original": "`#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,6←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `extra` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `extra` in this scope\n --> src/main.rs:3:13\n  |\n3 |             extra += 1;\n  |             ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `extra` in this scope",
+          "linea": 9,
+          "columna": 19,
+          "texto": "error[E0425]: cannot find value `extra` in this scope\n --> src/main.rs:9:19\n  |\n9 |     sombrero.push(extra);\n  |                   ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←6,6←9,9←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `extra` in this scope",
+          "linea": 3,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `extra` in this scope\n --> src/main.rs:3:13\n  |\n3 |             extra += 1;\n  |             ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `extra` in this scope",
+          "linea": 6,
+          "columna": 19,
+          "texto": "error[E0425]: cannot find value `extra` in this scope\n --> src/main.rs:6:19\n  |\n6 |     sombrero.push(extra);\n  |                   ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←9,6←3,9←6",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `extra` in this scope",
+          "linea": 3,
+          "columna": 19,
+          "texto": "error[E0425]: cannot find value `extra` in this scope\n --> src/main.rs:3:19\n  |\n3 |     sombrero.push(extra);\n  |                   ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `extra` in this scope",
+          "linea": 9,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `extra` in this scope\n --> src/main.rs:9:13\n  |\n9 |             extra += 1;\n  |             ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "orden no declarado 3←9,9←3",
+      "compila": false,
+      "diagnosticos": [
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `extra` in this scope",
+          "linea": 3,
+          "columna": 19,
+          "texto": "error[E0425]: cannot find value `extra` in this scope\n --> src/main.rs:3:19\n  |\n3 |     sombrero.push(extra);\n  |                   ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 3
+            }
+          ]
+        },
+        {
+          "nivel": "error",
+          "codigo": "E0425",
+          "mensaje": "cannot find value `extra` in this scope",
+          "linea": 6,
+          "columna": 13,
+          "texto": "error[E0425]: cannot find value `extra` in this scope\n --> src/main.rs:6:13\n  |\n6 |             extra += 1;\n  |             ^^^^^ not found in this scope",
+          "partes": [
+            {
+              "clase": "Principal",
+              "original": "not found in this scope",
+              "linea": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

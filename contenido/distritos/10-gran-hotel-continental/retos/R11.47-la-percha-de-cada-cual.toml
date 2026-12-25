@@ -1,0 +1,84 @@
+#:schema ../../../esquema/reto.schema.json
+# Primer paso de J11m: va el primero porque los otros dos ya enseñan el programa entero. La clave se escribe aparte, y el `entry` viene puesto,
+# para que la línea y sus fichas quepan en un móvil. El comentario de la firma hace que `rustfmt` la reparta en varias líneas, por lo mismo.
+id = "R11.47"
+tipo = "hueco"
+titulo = "La percha de cada cual"
+nivel = "N2"
+conceptos = ["C11.8", "C11.10", "C11.7"]
+estado = "borrador"
+enunciado = "Cada pareja de la lista dice quién ha contado maletas y cuántas. `total_por_ladron` tiene que dar lo que suma cada cual. Pon las dos fichas que faltan:"
+codigo = '''
+use std::collections::HashMap;
+
+fn total_por_ladron(
+    // Quién ha contado, y cuántos bultos.
+    golpes: &[(&str, u32)],
+) -> HashMap<String, u32> {
+    let mut totales = HashMap::new();
+    for (apodo, bultos) in golpes {
+        let clave = @@clave@@;
+        *totales.entry(clave).@@percha@@ += bultos;
+    }
+    totales
+}
+
+fn main() {
+    let golpes = [("Reme", 9), ("Palanca", 5), ("Reme", 4)];
+    let totales = total_por_ladron(&golpes);
+    println!("Reme: {}", totales["Reme"]);
+    println!("Palanca: {}", totales["Palanca"]);
+    println!("Perchas: {}", totales.len());
+}
+'''
+libro = "8.3"
+explicacion = """
+La línea 6 promete un `HashMap` con claves `String`, y de la lista llega un `&str`, que solo mira un texto de otro. `to_string()` escribe una
+cinta nueva con las mismas letras, y esa sí se puede entregar: [[entry|`entry(clave)`]] se la queda para la percha. La percha nace con un 0
+porque en esa misma línea ya se suma. Así, la primera vez cuenta igual que las demás.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿De qué tipo son las claves de lo que devuelve la función? ¿Y de qué tipo es el nombre que llega en la lista?" },
+    { herramienta = "rayos_x", texto = "Compara lo que entra con lo que sale. Después sigue a Palanca, que está una sola vez: ¿cuánto hay en su percha al acabar la línea 10?", lineas = [5, 6, 10] },
+    { herramienta = "chuleta", texto = "En la compra, `*compra.entry(\"pan\".to_string()).or_insert(0) += 2;` deja el pan en 2 la primera vez, y en 4 la segunda." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Reme: 13
+Palanca: 5
+Perchas: 2
+'''
+
+[hueco]
+modo = "fichas"
+fichas = ["or_insert(*bultos)", "apodo", "or_insert(0)", "apodo.to_string()"]
+
+[[hueco.huecos]]
+id = "clave"
+ancho = 17
+aceptadas = [{ texto = "apodo.to_string()" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "apodo"
+malentendido = "string-y-str-iguales"
+feedback = "Es el nombre, pero solo lo mira: está en la lista. La función promete claves `String`, y aquí saldrían pases (`&&str`, un pase a otro pase)."
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 12 }]
+
+[[hueco.huecos]]
+id = "percha"
+ancho = 18
+aceptadas = [{ texto = "or_insert(0)" }]
+
+[[hueco.huecos.incorrectas]]
+texto = "or_insert(*bultos)"
+malentendido = "or-insert-ya-apunta-el-primero"
+feedback = "La percha nacería ya con los bultos, y detrás viene el `+=`, que los suma otra vez. La primera cantidad de cada cual cuenta doble."
+resultado = "compila"
+salida = '''
+Reme: 22
+Palanca: 10
+Perchas: 2
+'''

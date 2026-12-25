@@ -4,7 +4,7 @@
 # El `nombre` sale del temario, abreviado cuando pasa de 80 caracteres. El nombre de la `llave` está
 # en borrador, salvo el de C05.4, que viene en el plan: se revisa al redactar cada distrito.
 #
-# De los 148 conceptos del temario, aquí están los de las paradas 0 a 9, más los que citan
+# De los 148 conceptos del temario, aquí están los de las paradas 0 a 10, más los que citan
 # sus retos. Los demás se apuntan al redactar su distrito.
 
 # 00-estacion-del-norte
@@ -850,3 +850,95 @@ libro = "2"
 llave = "El edificio de al lado"
 prerrequisitos = ["C10.1", "C10.6"]
 guion = "G10-otro-edificio"
+
+# 10-gran-hotel-continental
+
+[[concepto]]
+id = "C11.1"
+nombre = "`Vec`: crear, `push` y `len`"
+distrito = "10-gran-hotel-continental"
+libro = "8.1"
+llave = "El estante que crece"
+prerrequisitos = ["C05.2", "C06.2"]
+guion = "G11-el-estante"
+
+[[concepto]]
+id = "C11.2"
+nombre = "`[i]` entra en pánico si no hay hueco; `get(i)` da un `Option`"
+distrito = "10-gran-hotel-continental"
+libro = "8.1"
+llave = "El hueco que no existe"
+prerrequisitos = ["C11.1", "C09.6"]
+guion = "G11-el-hueco-que-no-existe"
+
+[[concepto]]
+id = "C11.3"
+nombre = "Recorrer un `Vec` con `&v`, `&mut v` o `v`"
+distrito = "10-gran-hotel-continental"
+libro = "8.1"
+llave = "Mirar, retocar o vaciar"
+prerrequisitos = ["C11.1", "C04.6", "C06.2"]
+guion = "G11-cambiar-en-su-sitio"
+
+[[concepto]]
+id = "C11.4"
+nombre = "Préstamos y `Vec`: el estante se muda al crecer"
+distrito = "10-gran-hotel-continental"
+libro = "8.1"
+llave = "El estante se muda"
+prerrequisitos = ["C11.1", "C06.3"]
+guion = "G11-el-estante-se-muda"
+
+[[concepto]]
+id = "C11.5"
+nombre = "Construir textos: `push_str`, `push`, `+` y `format!`"
+distrito = "10-gran-hotel-continental"
+libro = "8.2"
+llave = "Pegar cinta"
+prerrequisitos = ["C05.2", "C05.4", "C06.1"]
+guion = "G11-el-mas-que-se-come-el-apodo"
+
+[[concepto]]
+id = "C11.6"
+nombre = "`len()` cuenta bytes, y `chars().count()`, letras (`char`)"
+distrito = "10-gran-hotel-continental"
+libro = "8.2"
+llave = "Casillas y letras"
+prerrequisitos = ["C07.4"]
+guion = "G11-letras-y-casillas"
+
+[[concepto]]
+id = "C11.7"
+nombre = "`HashMap`: `insert`, `get` y `contains_key`"
+distrito = "10-gran-hotel-continental"
+libro = "8.3"
+llave = "Un resguardo, un abrigo"
+prerrequisitos = ["C09.6", "C06.2"]
+guion = "G11-el-guardarropa"
+
+[[concepto]]
+id = "C11.8"
+nombre = "`entry(clave).or_insert(valor)`: buscar, y si no está, ponerlo"
+distrito = "10-gran-hotel-continental"
+libro = "8.3"
+llave = "La percha que hacía falta"
+prerrequisitos = ["C11.7", "C06.5"]
+guion = "G11-contar-por-apodo"
+
+[[concepto]]
+id = "C11.9"
+nombre = "Un `HashMap` no guarda ningún orden"
+distrito = "10-gran-hotel-continental"
+libro = "8.3"
+llave = "Perchas sin orden"
+prerrequisitos = ["C11.7"]
+guion = "G11-sin-orden"
+
+[[concepto]]
+id = "C11.10"
+nombre = "Lo que se guarda en un `Vec` o un `HashMap` cambia de dueño"
+distrito = "10-gran-hotel-continental"
+libro = "8.3"
+llave = "El abrigo se queda dentro"
+prerrequisitos = ["C11.1", "C11.7", "C05.5"]
+guion = "G11-el-abrigo-se-queda-dentro"

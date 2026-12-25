@@ -1,0 +1,56 @@
+#:schema ../../../esquema/reto.schema.json
+# El montaje de J11: su `total_por_ladron`, con un `main` que suma tres parejas. Primero van las fichas, porque los otros dos pasos ya
+# las enseñan puestas; el arreglo va el último, porque dice lo que tiene que salir.
+id = "J11m"
+tipo = "montaje"
+titulo = "El inventario del hotel"
+nivel = "J"
+conceptos = ["C11.8", "C11.10", "C11.7"]
+estado = "borrador"
+enunciado = "La banda ha contado las maletas de la consigna, y falta sumar lo de cada cual. Pon las dos fichas que faltan, di qué imprime el programa y arregla la copia del Palanca:"
+libro = "8.3"
+explicacion = """
+En cada vuelta se hace lo mismo: buscar la percha de ese nombre, colgarla con un 0 si falta, y sumar. No hay que preguntar antes si ya había
+salido. Con tres parejas o con tres mil, la función es la misma, y para leer un total basta con el nombre.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "Cada paso trae sus pistas. La de la caja entera: cuando un nombre vuelve a salir, ¿qué pasa con lo que ya tenía en su percha?" },
+    { herramienta = "rayos_x", texto = "Todo pasa en estas tres líneas: de dónde sale la clave, dónde se busca la percha y qué se hace con ella.", lineas = [8, 9, 10] },
+    { herramienta = "chuleta", texto = "En la compra, `*compra.entry(\"pan\".to_string()).or_insert(0) += 2;` deja el pan en 2 la primera vez, y en 4 la segunda." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+Reme: 13
+Palanca: 5
+Perchas: 2
+'''
+
+[montaje]
+de = "J11"
+programa = '''
+use std::collections::HashMap;
+
+fn total_por_ladron(
+    // Quién ha contado, y cuántos bultos.
+    golpes: &[(&str, u32)],
+) -> HashMap<String, u32> {
+    let mut totales = HashMap::new();
+    for (apodo, bultos) in golpes {
+        let clave = apodo.to_string();
+        *totales.entry(clave).or_insert(0) += bultos;
+    }
+    totales
+}
+
+fn main() {
+    let golpes = [("Reme", 9), ("Palanca", 5), ("Reme", 4)];
+    let totales = total_por_ladron(&golpes);
+    println!("Reme: {}", totales["Reme"]);
+    println!("Palanca: {}", totales["Palanca"]);
+    println!("Perchas: {}", totales.len());
+}
+'''
+pasos = ["R11.47", "R11.48", "R11.49"]
+invitacion = "Añade a la lista un nombre que ya esté y di el total antes de probarlo. Y en la versión de escritorio, escribe `total_por_ladron`: el taller la prueba con listas que no has visto."

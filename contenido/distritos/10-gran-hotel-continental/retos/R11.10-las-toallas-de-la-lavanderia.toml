@@ -1,0 +1,70 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.10"
+tipo = "opcion_multiple"
+titulo = "Las toallas de la lavandería"
+nivel = "N1"
+conceptos = ["C11.9"]
+estado = "borrador"
+enunciado = "En la lavandería suman las toallas de cada sitio. ¿Qué se sabe seguro de las vueltas de este `for`?"
+codigo = '''
+use std::collections::HashMap;
+
+fn main() {
+    let mut toallas = HashMap::new();
+    toallas.insert("Terraza", 10);
+    toallas.insert("Ático", 4);
+    toallas.insert("Piscina", 6);
+
+    let mut total = 0;
+    for (_, cuantas) in &toallas {
+        total += cuantas;
+    }
+    println!("{total}");
+}
+'''
+libro = "8.3"
+explicacion = """
+Las perchas de un [[hashmap|`HashMap`]] no están en ningún orden. El `for` pasa por todas, una vez por cada una, pero cuál va primero puede
+cambiar en cada ejecución. Aquí no se nota, porque 10, 4 y 6 suman 20 en cualquier orden. Si el orden importa, se pasan las claves a un
+[[vec|`Vec`]] y se ordena con `sort()`.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "En el guardarropa se busca por el resguardo. ¿Hace falta que las perchas estén en fila y en orden?" },
+    { herramienta = "rayos_x", texto = "Fíjate en qué se hace en cada vuelta. ¿Cambiaría el total si las vueltas fueran al revés?", lineas = [10, 11] },
+    { herramienta = "chuleta", texto = "Un `HashMap` con las claves `'a'` y `'b'` puede empezar hoy por la `'b'` y mañana por la `'a'`." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+20
+'''
+
+[opcion_multiple]
+
+[[opcion_multiple.opciones]]
+texto = "La primera es la de la terraza, que se guardó antes"
+malentendido = "el-mapa-guarda-el-orden"
+feedback = "Un `Vec` sí va del primer hueco al último. Un `HashMap` no recuerda qué se guardó antes."
+
+[[opcion_multiple.opciones]]
+texto = "Van por orden alfabético: Ático, Piscina y Terraza"
+malentendido = "el-mapa-ordena-las-claves"
+feedback = "Así sería en un listín, pero aquí nadie ordena las claves. Puede salir de esa manera un día, por casualidad."
+
+[[opcion_multiple.opciones]]
+texto = "Pasan los tres sitios, una vez cada uno"
+correcta = true
+al_acertar = "Todos, y sin repetir. El orden es lo único que no se promete."
+
+[[opcion_multiple.opciones]]
+texto = "El orden parece raro, pero es el mismo en cada ejecución"
+malentendido = "el-orden-del-mapa-se-repite"
+feedback = "Ejecuta el mismo programa dos veces y puede salir otro orden. No cuentes con ninguno."
+
+[porque]
+razones = [
+    { texto = "Se recorre igual que un `Vec`: del primero al último", malentendido = "el-mapa-guarda-el-orden" },
+    { texto = "Un `HashMap` guarda parejas, y no promete ningún orden", correcta = true },
+    { texto = "Para buscar deprisa, tiene las claves ordenadas", malentendido = "el-mapa-ordena-las-claves" },
+]

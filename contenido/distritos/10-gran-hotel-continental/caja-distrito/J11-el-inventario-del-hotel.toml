@@ -1,0 +1,263 @@
+#:schema ../../../esquema/reto.schema.json
+# Solo en el escritorio, con el taller preparado. En la web, y sin el taller, la caja se abre con J11m. Retira el pestillo 10.
+#
+# Las pruebas nunca comparan el `HashMap` entero: si fallara, saldría escrito cada vez en un orden. Se pregunta por cada clave y por cuántas hay.
+id = "J11"
+tipo = "escribir"
+titulo = "El inventario del hotel"
+nivel = "J"
+conceptos = ["C11.8", "C11.10", "C11.7"]
+plataformas = ["escritorio"]
+estado = "borrador"
+enunciado = "Escribe `total_por_ladron`: cada pareja dice quién ha contado y cuántos bultos. Da el total de cada nombre, también si es 0. Los nombres se guardan tal como llegan, con sus tildes y sus mayúsculas. No se inventa ninguno: sin parejas, sale vacío:"
+libro = "8.3"
+explicacion = """
+[[entry|`entry(...).or_insert(0)`]] encuentra la percha o la cuelga con un 0, y `+=` suma en ella. La [[clave]] es un `String`, que se queda
+dentro del `HashMap`; lo que llega es un `&str`, que solo mira. Por eso hace falta `to_string()`: escribe una cinta nueva, y esa ya se puede
+entregar. Al final, la función entrega el `HashMap` entero, con todas sus claves.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué hay que hacer cuando un nombre sale por primera vez? ¿Y cuando ya había salido? Las dos cosas caben en una línea." },
+    { herramienta = "rayos_x", texto = "La prueba que falla dice qué esperaba y qué ha llegado. Si a alguien le falta parte de la suma, mira qué haces con lo que ya tenía." },
+    { herramienta = "chuleta", texto = "En palabras: un `HashMap` nuevo. Por cada pareja, saca del nombre un `String`, busca su percha, cuélgala con un 0 si falta y súmale los bultos. Al final, entrégalo." },
+]
+
+[verificacion]
+resultado = "pruebas_pasan"
+
+[escribir]
+forma = "funciones"
+firmas = ["fn total_por_ladron(golpes: &[(&str, u32)]) -> HashMap<String, u32>"]
+plantilla = '''
+use std::collections::HashMap;
+
+fn total_por_ladron(
+    // Quién ha contado, y cuántos bultos.
+    golpes: &[(&str, u32)],
+) -> HashMap<String, u32> {
+    todo!()
+}
+'''
+solucion = '''
+use std::collections::HashMap;
+
+fn total_por_ladron(
+    // Quién ha contado, y cuántos bultos.
+    golpes: &[(&str, u32)],
+) -> HashMap<String, u32> {
+    let mut totales = HashMap::new();
+    for (apodo, bultos) in golpes {
+        let clave = apodo.to_string();
+        *totales.entry(clave).or_insert(0) += bultos;
+    }
+    totales
+}
+'''
+montaje = "J11m"
+
+[[escribir.pruebas]]
+nombre = "Si nadie ha contado, sale vacío"
+visible = true
+codigo = '''
+comparar(total_por_ladron(&[]).len(), 0);
+'''
+
+[[escribir.pruebas]]
+nombre = "Suma lo de cada nombre"
+visible = true
+codigo = '''
+let golpes = [("Gato", 100), ("Sombra", 50), ("Gato", 25)];
+let t = total_por_ladron(&golpes);
+comparar(t.len(), 2);
+comparar(t.get("Gato"), Some(&125));
+comparar(t.get("Sombra"), Some(&50));
+comparar(t.get("Tuerto"), None);
+'''
+
+[[escribir.pruebas]]
+nombre = "Un solo nombre, una sola vez"
+visible = false
+codigo = '''
+let t = total_por_ladron(&[("Reme", 8)]);
+comparar(t.get("Reme"), Some(&8));
+comparar(t.len(), 1);
+'''
+
+[[escribir.pruebas]]
+nombre = "Quien sale tres veces suma las tres, aunque repita cantidad"
+visible = false
+codigo = '''
+let golpes =
+    [("Reme", 7), ("Palanca", 2), ("Reme", 7), ("Reme", 1)];
+let t = total_por_ladron(&golpes);
+comparar(t.get("Reme"), Some(&15));
+comparar(t.get("Palanca"), Some(&2));
+'''
+
+[[escribir.pruebas]]
+nombre = "Quien ha contado 0 también sale"
+visible = false
+codigo = '''
+let t = total_por_ladron(&[("Ferro", 0), ("Reme", 3)]);
+comparar(t.get("Ferro"), Some(&0));
+comparar(t.len(), 2);
+'''
+
+[[escribir.pruebas]]
+nombre = "Los nombres se guardan tal como llegan"
+visible = false
+codigo = '''
+let golpes = [("Íñigo", 3), ("Iñigo", 4), ("íñigo", 5), ("Íñigo", 1)];
+let t = total_por_ladron(&golpes);
+comparar(t.get("Íñigo"), Some(&4));
+comparar(t.get("Iñigo"), Some(&4));
+comparar(t.get("íñigo"), Some(&5));
+'''
+
+[[escribir.pruebas]]
+nombre = "No se inventa a nadie"
+visible = false
+codigo = '''
+let t = total_por_ladron(&[("Reme", 6), ("Reme", 2)]);
+comparar(t.len(), 1);
+comparar(t.get("Palanca"), None);
+comparar(t.get(""), None);
+'''
+
+# Los tres primeros pasan las pruebas que se ven. Los demás caen ya en una de ellas, y también en alguna oculta.
+[[escribir.impostores]]
+nombre = "Quien ha contado 0 no sale"
+codigo = '''
+fn total_por_ladron(golpes: &[(&str, u32)]) -> HashMap<String, u32> {
+    let mut totales = HashMap::new();
+    for (apodo, bultos) in golpes {
+        if *bultos > 0 {
+            *totales.entry(apodo.to_string()).or_insert(0) += bultos;
+        }
+    }
+    totales
+}
+'''
+
+[[escribir.impostores]]
+nombre = "No distingue mayúsculas de minúsculas"
+codigo = '''
+fn total_por_ladron(golpes: &[(&str, u32)]) -> HashMap<String, u32> {
+    let mut totales = HashMap::new();
+    for (apodo, bultos) in golpes {
+        let mut clave = apodo.to_string();
+        for otra in totales.keys() {
+            let otra: &String = otra;
+            if otra.to_lowercase() == clave.to_lowercase() {
+                clave = otra.clone();
+                break;
+            }
+        }
+        *totales.entry(clave).or_insert(0) += bultos;
+    }
+    totales
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Si la cantidad se repite, no la suma"
+codigo = '''
+fn total_por_ladron(golpes: &[(&str, u32)]) -> HashMap<String, u32> {
+    let mut totales = HashMap::new();
+    for (apodo, bultos) in golpes {
+        let total = totales.entry(apodo.to_string()).or_insert(0);
+        if *total != *bultos {
+            *total += bultos;
+        }
+    }
+    totales
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Se queda con lo último"
+codigo = '''
+fn total_por_ladron(golpes: &[(&str, u32)]) -> HashMap<String, u32> {
+    let mut totales = HashMap::new();
+    for (apodo, bultos) in golpes {
+        totales.insert(apodo.to_string(), *bultos);
+    }
+    totales
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Se queda con lo primero"
+codigo = '''
+fn total_por_ladron(golpes: &[(&str, u32)]) -> HashMap<String, u32> {
+    let mut totales = HashMap::new();
+    for (apodo, bultos) in golpes {
+        totales.entry(apodo.to_string()).or_insert(*bultos);
+    }
+    totales
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Se queda con la cantidad mayor"
+codigo = '''
+fn total_por_ladron(golpes: &[(&str, u32)]) -> HashMap<String, u32> {
+    let mut totales = HashMap::new();
+    for (apodo, bultos) in golpes {
+        let mayor = totales.entry(apodo.to_string()).or_insert(0);
+        if *bultos > *mayor {
+            *mayor = *bultos;
+        }
+    }
+    totales
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Cuenta las veces, y no los bultos"
+codigo = '''
+fn total_por_ladron(golpes: &[(&str, u32)]) -> HashMap<String, u32> {
+    let mut totales = HashMap::new();
+    for (apodo, _) in golpes {
+        *totales.entry(apodo.to_string()).or_insert(0) += 1;
+    }
+    totales
+}
+'''
+
+[[escribir.impostores]]
+nombre = "La primera vez cuenta doble"
+codigo = '''
+fn total_por_ladron(golpes: &[(&str, u32)]) -> HashMap<String, u32> {
+    let mut totales = HashMap::new();
+    for (apodo, bultos) in golpes {
+        *totales.entry(apodo.to_string()).or_insert(*bultos) += bultos;
+    }
+    totales
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Se salta la primera pareja"
+codigo = '''
+fn total_por_ladron(golpes: &[(&str, u32)]) -> HashMap<String, u32> {
+    let mut totales = HashMap::new();
+    for (apodo, bultos) in golpes.iter().skip(1) {
+        *totales.entry(apodo.to_string()).or_insert(0) += bultos;
+    }
+    totales
+}
+'''
+
+[[escribir.impostores]]
+nombre = "Se deja la última pareja"
+codigo = '''
+fn total_por_ladron(golpes: &[(&str, u32)]) -> HashMap<String, u32> {
+    let mut totales = HashMap::new();
+    let casi_todas = golpes.len().saturating_sub(1);
+    for (apodo, bultos) in golpes.iter().take(casi_todas) {
+        *totales.entry(apodo.to_string()).or_insert(0) += bultos;
+    }
+    totales
+}
+'''

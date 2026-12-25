@@ -1,0 +1,55 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.25"
+tipo = "arreglar"
+titulo = "La gramola del salón"
+nivel = "N2"
+conceptos = ["C11.2", "C09.6"]
+estado = "borrador"
+enunciado = "Alguien le pide a la gramola la 2 y la 3. Corrige la línea 4 para que imprima `Suena Bolero` y, debajo, `La 3 no está`:"
+codigo = '''
+fn main() {
+    let discos = vec!["Vals", "Tango", "Bolero"];
+    for n in [2, 3] {
+        if let Some(disco) = @@pedir:discos[n]@@ {
+            println!("Suena {disco}");
+        } else {
+            println!("La {n} no está");
+        }
+    }
+}
+'''
+libro = "8.1"
+explicacion = """
+`if let Some(disco)` espera un [[option|`Option`]], y `discos[n]` da el texto a secas: artículo E0308. [[get|`discos.get(n)`]] sí contesta con un
+`Option`: `Some("Bolero")` para el 2, y `None` para el 3, que no existe. Así la gramola puede decir que no lo tiene, y seguir.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Quién contesta «aquí hay algo» o «aquí no hay nada»: los corchetes o un método?" },
+    { herramienta = "rayos_x", texto = "Los discos están en los huecos 0, 1 y 2. ¿Qué tiene que pasar en la segunda vuelta?", lineas = [3, 7] },
+    { herramienta = "chuleta", texto = "Con `let pisos = vec!['A', 'B'];`, `pisos.get(0)` da `Some('A')`, y `pisos.get(9)`, `None`." },
+]
+
+[verificacion]
+resultado = "no_compila"
+errores = [{ codigo = "E0308", linea = 4 }]
+
+[arreglar]
+modo = "editar"
+salida_esperada = '''
+Suena Bolero
+La 3 no está
+'''
+
+[[arreglar.arreglos]]
+zonas = { pedir = "discos.get(n)" }
+recomendado = true
+
+[[arreglar.incorrectos]]
+zonas = { pedir = "Some(discos[n])" }
+malentendido = "el-hueco-que-falta-da-nada"
+feedback = "Compila, y suena el Bolero. Pero en la segunda vuelta se abre `discos[3]` antes de llegar al `Some`, y aparece la inspectora."
+resultado = "panico"
+salida = '''
+Suena Bolero
+'''
+panico = { linea = 4, mensaje = "index out of bounds: the len is 3 but the index is 3" }

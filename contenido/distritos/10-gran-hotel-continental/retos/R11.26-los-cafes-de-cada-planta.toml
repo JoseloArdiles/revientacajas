@@ -1,0 +1,64 @@
+#:schema ../../../esquema/reto.schema.json
+id = "R11.26"
+tipo = "compila"
+titulo = "Los cafés de cada planta"
+nivel = "N3"
+conceptos = ["C11.4", "C05.6"]
+estado = "borrador"
+enunciado = "En la cocina apuntan los cafés de cada planta. ¿Compila este programa?"
+codigo = '''
+fn main() {
+    let mut cafes = vec![8, 3];
+    let antes = cafes[0];
+    cafes.push(6);
+    cafes[0] = 9;
+    println!("{antes} y {}", cafes[0]);
+}
+'''
+libro = "8.1"
+explicacion = """
+Un número se fotocopia. Sin `&`, `antes` no mira el estante: tiene su propio 8. Como nadie está mirando, `push` puede mudar el estante, y
+después se puede cambiar el hueco 0. Con `let antes = &cafes[0];` sí habría un pase de visita, y el `push` sería el artículo E0502.
+"""
+pistas = [
+    { herramienta = "estetoscopio", texto = "¿Qué guarda `antes`: un pase para mirar el hueco 0 o el número que había allí?" },
+    { herramienta = "rayos_x", texto = "Mira qué hay a la derecha del `=`. ¿Hay algún `&`?", lineas = [3] },
+    { herramienta = "chuleta", texto = "Con `let mut n = 5;`, `let m = n;` y `n = 7;`, `m` sigue valiendo 5." },
+]
+
+[verificacion]
+resultado = "compila"
+salida = '''
+8 y 9
+'''
+
+[compila]
+pide_linea = false
+
+[[compila.motivos]]
+texto = "`antes` aún mira el hueco 0, y `push` puede mudar el estante"
+malentendido = "leer-un-hueco-es-mirarlo"
+feedback = "Pasaría con `&cafes[0]`. Sin `&` se copia el número, y `antes` ya no necesita el estante."
+
+[[compila.motivos]]
+texto = "`vec![8, 3]` tiene dos huecos, y el 6 ya no cabe"
+malentendido = "un-vec-lleno-no-crece"
+feedback = "Está lleno, sí. Pero es extensible: `push` busca un sitio mayor y se lo lleva todo allí."
+
+[[compila.motivos]]
+texto = "El 8 se ha ido a `antes`, y el hueco 0 se queda vacío"
+malentendido = "los-numeros-se-mueven"
+feedback = "Eso pasaría con una llave. Un número se fotocopia: el 8 sigue en su hueco hasta que llega el 9."
+
+[[compila.salidas]]
+salida = '''
+8 y 9
+'''
+correcta = true
+
+[[compila.salidas]]
+salida = '''
+9 y 9
+'''
+malentendido = "leer-un-hueco-es-mirarlo"
+feedback = "Así sería si `antes` mirara el hueco. Pero tiene una copia, y a la copia no le llega el cambio."
