@@ -35,11 +35,12 @@ test("un hilo `'a` ata la cinta de lo que sale a las de los dos dueños", () => 
 			{ ...dueno, casillero: 'c3', variable: 'elegido', desde: 7, hasta: null }
 		],
 		cintas: [
-			{ pase: 'p1', variable: 'a', tipo: 'visita', desde: 10, hasta: 10 },
-			{ pase: 'p2', variable: 'elegido', tipo: 'visita', desde: 10, hasta: 12, sobresale: 11, hilo: "'a", atado: ['c1', 'c2'] }
+			// Un parámetro que se llama como el dueño no le quita su cinta.
+			{ pase: 'p1', variable: 'rumor', titular: 'c4', tipo: 'visita', desde: 10, hasta: 10 },
+			{ pase: 'p2', variable: 'elegido', titular: 'c3', tipo: 'visita', desde: 10, hasta: 12, sobresale: 11, hilo: "'a", atado: ['c1', 'c2'] }
 		]
 	} as unknown as GuionResuelto);
-	expect(cintas.map((c) => c.variable)).toEqual(['plano', 'rumor', 'a', 'elegido']);
+	expect(cintas.map((c) => c.variable)).toEqual(['plano', 'rumor', 'rumor', 'elegido']);
 	const [, , suelta, atada] = cintas;
 	expect(suelta?.atadas).toBeUndefined();
 	// Puede llegar hasta donde llegue la más corta de las dos.

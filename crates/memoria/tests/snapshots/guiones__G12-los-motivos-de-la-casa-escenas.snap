@@ -34,6 +34,6 @@ expression: texto
    bandeja b2 de main
      c11 parte: Result<u32, Fallo>, vivo, Err(Pesa(25))
 ── Paso 8 · línea 21
-   Línea 21: `Err(Fallo::Pesa(25))` prueba las rampas de arriba abajo y baja por la 3, `Err(Fallo::Pesa(kilos))`: es la primera en la que encaja. Sale `kilos = 25`.
+   Línea 21: `Err(Fallo::Pesa(25))` prueba las rampas de arriba abajo y baja por la 3, `Err(Fallo::Pesa(n))`: es la primera en la que encaja. Sale `n = 25`.
    bandeja b2 de main
      c11 parte: Result<u32, Fallo>, vivo, Err(Pesa(25))

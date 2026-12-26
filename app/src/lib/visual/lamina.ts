@@ -47,8 +47,8 @@ export function cintasDe({ cintas, duenos, codigo }: GuionResuelto): CintaContad
 	const ultima = codigo.trimEnd().split('\n').length;
 	const lineas = (desde: number, hasta: number) =>
 		desde === hasta ? `solo en la línea ${desde}` : `de la línea ${desde} a la ${hasta}`;
-	const conPase = new Set(cintas.map((c) => c.variable));
-	const conCinta = duenos.filter((d) => !conPase.has(d.variable));
+	const conPase = new Set(cintas.map((c) => c.titular));
+	const conCinta = duenos.filter((d) => !conPase.has(d.casillero));
 	return [
 		// El casillero que guarda un pase ya tiene la cinta de su pase.
 		...conCinta.map((d): CintaContada => {

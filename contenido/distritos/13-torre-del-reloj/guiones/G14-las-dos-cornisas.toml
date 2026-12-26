@@ -1,0 +1,84 @@
+# Guion G14-las-dos-cornisas: dos dueños prestados hasta el último uso del resultado (C14.3). Es el programa de R14.28. Compila.
+id = "G14-las-dos-cornisas"
+titulo = "Prestados los dos, hasta aquí"
+escena = "memoria"
+codigo = '''
+fn mayor<'a>(a: &'a u32, b: &'a u32) -> &'a u32 {
+    if a > b { a } else { b }
+}
+
+fn main() {
+    let mut norte = 12;
+    let mut sur = 8;
+    let grupo = mayor(&norte, &sur);
+    // Aquí va otra línea.
+    println!("El grupo mayor es de {grupo}");
+    norte += 1;
+    sur += 1;
+    println!("Ahora hay {norte} y {sur}");
+}
+'''
+resultado = { tipo = "compila", salida = "El grupo mayor es de 12\nAhora hay 13 y 9\n" }
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "norte", tipo = "u32", mutable = true, valor = { entero = 12 } }]
+narracion = "Doce palomas al norte."
+
+[[paso]]
+linea = 7
+ops = [{ op = "declarar", variable = "sur", tipo = "u32", mutable = true, valor = { entero = 8 } }]
+narracion = "Y ocho al sur."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "entrar", funcion = "mayor", firma = 1, argumentos = [
+        { parametro = "a", tipo = "&u32", valor = { pase = { de = "norte", tipo = "visita" } } },
+        { parametro = "b", tipo = "&u32", valor = { pase = { de = "sur", tipo = "visita" } } },
+    ] },
+]
+narracion = "Entran dos pases de visita."
+
+[[paso]]
+linea = 2
+ops = [{ op = "volver", valor = { copiar = "a" }, a = "grupo", tipo = "&u32", hilos = ["a", "b"] }]
+narracion = "Sale el de `norte`, pero la firma ata `grupo` a los dos números."
+hipotesis = "Mientras `grupo` se use, ¿se puede cambiar `sur`?"
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "usar", variable = "grupo" },
+    { op = "imprimir", texto = "El grupo mayor es de 12" },
+]
+narracion = "Último uso de `grupo`. Hasta aquí, los dos números se podían mirar y no cambiar."
+
+[[paso]]
+linea = 11
+ops = [{ op = "asignar", variable = "norte", valor = { entero = 13 } }]
+narracion = "Ya no los mira nadie: `norte` cambia."
+
+[[paso]]
+linea = 12
+ops = [{ op = "asignar", variable = "sur", valor = { entero = 9 } }]
+narracion = "Y `sur`, también."
+
+[[paso]]
+linea = 13
+ops = [
+    { op = "usar", variable = "norte" },
+    { op = "usar", variable = "sur" },
+    { op = "imprimir", texto = "Ahora hay 13 y 9" },
+]
+narracion = "Se leen sus dos valores nuevos."
+
+[[paso]]
+linea = 14
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se van los dos."

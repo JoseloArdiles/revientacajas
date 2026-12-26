@@ -59,7 +59,7 @@ G12-los-motivos-de-la-casa a 480 de ancho, 754 de alto
    boca           boca «match parte» None                    (18, 262) 444×46
    j12            rampa Quieta «Ok(kilos)»                   (18, 312) 444×54 halo
    j13            rampa Quieta «Err(Fallo::SinSello)»        (18, 370) 444×54 halo
-   j14            rampa Quieta «Err(Fallo::Pesa(kilos))»     (18, 428) 444×54 halo
+   j14            rampa Quieta «Err(Fallo::Pesa(n))»         (18, 428) 444×54 halo
    zona-mostrador zona «Mostrador (pila)»                    (8, 502) 213×244
    zona-consigna  zona «Consigna (montículo)»                (259, 502) 213×244
    b2             bandeja de main                            (8, 530) 213×120
@@ -72,7 +72,7 @@ G12-los-motivos-de-la-casa a 480 de ancho, 754 de alto
    boca           boca «match parte» Some("Err(Fallo::Pesa(25))") (18, 262) 444×46
    j12            rampa Mal «Ok(kilos)» no encaja            (18, 312) 444×54
    j13            rampa Mal «Err(Fallo::SinSello)» no encaja (18, 370) 444×54
-   j14            rampa Activa «Err(Fallo::Pesa(kilos))» sale kilos = 25 (18, 428) 444×54
+   j14            rampa Activa «Err(Fallo::Pesa(n))» sale n = 25 (18, 428) 444×54
    j15            ficha Err(Fallo::Pesa(25))                 (427, 447) 26×26 halo
    zona-mostrador zona «Mostrador (pila)»                    (8, 502) 213×244
    zona-consigna  zona «Consigna (montículo)»                (259, 502) 213×244

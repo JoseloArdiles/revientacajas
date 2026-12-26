@@ -1,0 +1,63 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 9
+   Línea 9: Empieza `main`: su bandeja se pone encima del mostrador.
+   bandeja b1 de main
+── Paso 2 · línea 10
+   Línea 10: `ruido` (String) es dueño de la taquilla 08: «02:15 ruido», 11 de 11 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 ruido: String, vivo, llave l4 de t3
+   taquilla t3 n.º 08: «02:15 ruido», 11 de Some(11), ocupada
+── Paso 3 · línea 11
+   Línea 11: `niebla` (String) es dueño de la taquilla 09: «04:30 niebla», 12 de 12 bytes. En la bandeja solo queda la llave.
+   bandeja b1 de main
+     c5 ruido: String, vivo, llave l4 de t3
+     c8 niebla: String, vivo, llave l7 de t6
+   taquilla t3 n.º 08: «02:15 ruido», 11 de Some(11), ocupada
+   taquilla t6 n.º 09: «04:30 niebla», 12 de Some(12), ocupada
+── Paso 4 · línea 12
+   Línea 12: Empieza `antes`: su bandeja se pone encima del mostrador. `a` recibe un pase de visita sobre `ruido`. Su cinta de tiempo empieza aquí. `b` recibe un pase de visita sobre `niebla`. Su cinta de tiempo empieza aquí.
+   bandeja b1 de main
+     c5 ruido: String, vivo, llave l4 de t3
+     c8 niebla: String, vivo, llave l7 de t6
+   bandeja b11 de antes
+     c13 a: &str, vivo, pase p9
+     c14 b: &str, vivo, pase p10
+   taquilla t3 n.º 08: «02:15 ruido», 11 de Some(11), ocupada
+   taquilla t6 n.º 09: «04:30 niebla», 12 de Some(12), ocupada
+   pase p9 Visita sobre Casillero { casillero: "c5" }, titular Some("c13"), cinta 12-12
+   pase p10 Visita sobre Casillero { casillero: "c8" }, titular Some("c14"), cinta 12-12
+── Paso 5 · línea 2
+   Línea 2: `primero` recibe una fotocopia de `a`: las dos valen. Termina `antes`: su bandeja se retira del mostrador.
+   bandeja b1 de main
+     c5 ruido: String, vivo, llave l4 de t3
+     c8 niebla: String, vivo, llave l7 de t6
+     c16 primero: &str, vivo, pase p15
+   taquilla t3 n.º 08: «02:15 ruido», 11 de Some(11), ocupada
+   taquilla t6 n.º 09: «04:30 niebla», 12 de Some(12), ocupada
+   pase p15 Visita sobre Casillero { casillero: "c5" }, titular Some("c16"), cinta 12-14
+── Paso 6 · línea 13
+   Línea 13: Empieza `archivar`: su bandeja se pone encima del mostrador. La llave de la taquilla 09 pasa de `niebla` a `parte`. `niebla` ya no se puede usar. La taquilla 09 se vacía. Termina `archivar`: su bandeja se retira del mostrador. Artículo E0505: `niebla` no puede entregar su llave mientras el pase de `primero` (línea 12) se usa todavía en la línea 14.
+   bandeja b1 de main
+     c5 ruido: String, vivo, llave l4 de t3
+     c8 niebla: String, movido en la línea 13, gancho vacío
+     c16 primero: &str, vivo, pase p15
+   taquilla t3 n.º 08: «02:15 ruido», 11 de Some(11), ocupada
+   taquilla t6 n.º 09: «04:30 niebla», 12 de Some(12), vaciada en la línea 13
+   pase p15 Visita sobre Casillero { casillero: "c5" }, titular Some("c16"), cinta 12-14
+   ✕ E0505 en la línea 13, relacionadas [11, 12, 14], culpable Some("c8"), piezas ["p15", "c16"]
+── Paso 7 · línea 14
+   (lo que vendría después)
+   Línea 14, lo que vendría después (el programa no llega a existir): `primero` usa su pase de visita.
+   bandeja b1 de main
+     c5 ruido: String, vivo, llave l4 de t3
+     c8 niebla: String, movido en la línea 13, gancho vacío
+     c16 primero: &str, vivo, pase p15
+   taquilla t3 n.º 08: «02:15 ruido», 11 de Some(11), ocupada
+   taquilla t6 n.º 09: «04:30 niebla», 12 de Some(12), vaciada en la línea 13
+   pase p15 Visita sobre Casillero { casillero: "c5" }, titular Some("c16"), cinta 12-14
+cinta p9 (Some("a"), Visita): líneas 12 a 12
+cinta p10 (Some("b"), Visita): líneas 12 a 12
+cinta p15 (Some("primero"), Visita): líneas 12 a 14, atada con 'a a c5 y c8

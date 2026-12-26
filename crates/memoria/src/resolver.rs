@@ -50,6 +50,9 @@ pub struct Cinta {
     pub pase: Id,
     /// La variable que lo guarda, o `None` si es un pase temporal.
     pub variable: Option<String>,
+    /// El casillero de esa variable: puede haber dos con el mismo nombre, como un parámetro y la variable que se le presta.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub titular: Option<Id>,
     pub tipo: TipoPase,
     pub desde: u16,
     pub hasta: u16,
@@ -262,6 +265,7 @@ impl<'a> Pasada<'a> {
                     .as_deref()
                     .and_then(|t| self.escena.casillero(t))
                     .map(|c| c.nombre.clone()),
+                titular: p.titular.clone(),
                 tipo: p.tipo,
                 desde: p.desde,
                 hasta: p.ultimo_uso,

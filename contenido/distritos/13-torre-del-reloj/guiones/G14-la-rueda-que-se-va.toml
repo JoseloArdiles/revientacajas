@@ -1,0 +1,61 @@
+# Guion G14-la-rueda-que-se-va: un pase a una ficha que se va antes (C14.2). Es el programa de R14.16. E0597.
+id = "G14-la-rueda-que-se-va"
+titulo = "Una rueda que se va"
+escena = "memoria"
+codigo = '''
+struct Rueda {
+    dientes: u32,
+}
+
+fn main() {
+    let vista;
+    {
+        let rueda = Rueda { dientes: 60 };
+        vista = &rueda;
+    }
+    println!("Dientes: {}", vista.dientes);
+}
+'''
+resultado = { tipo = "no_compila", errores = [{ codigo = "E0597", linea = 9 }] }
+lineas_sin_paso = [
+    { linea = 1, motivo = "la forma de la ficha" },
+    { linea = 2, motivo = "su único campo, un número" },
+]
+
+[[paso]]
+linea = 5
+ops = [{ op = "entrar", funcion = "main" }]
+narracion = "Empieza `main`."
+
+[[paso]]
+linea = 6
+ops = [{ op = "declarar", variable = "vista", tipo = "&Rueda" }]
+narracion = "`vista` es de fuera del bloque. Todavía no mira nada."
+
+[[paso]]
+linea = 7
+ops = [{ op = "abrir_ambito" }]
+narracion = "Se abre un bloque."
+
+[[paso]]
+linea = 8
+ops = [
+    { op = "declarar", variable = "rueda", tipo = "Rueda", valor = { formulario = { tipo = "Rueda", campos = [["dientes", { entero = 60 }]] } } },
+]
+narracion = "`rueda` cabe entera en su casillero: un número no necesita taquilla. Y aun así es del bloque, y su cinta acaba en la línea 10."
+
+[[paso]]
+linea = 9
+ops = [{ op = "asignar", variable = "vista", valor = { pase = { de = "rueda", tipo = "visita" } } }]
+narracion = "`vista` recibe un pase a la ficha."
+hipotesis = "¿Hasta qué línea hace falta ese pase?"
+
+[[paso]]
+linea = 10
+ops = [{ op = "cerrar_ambito" }]
+narracion = "Se va `rueda`, con sus sesenta dientes. El pase no la retiene."
+
+[[paso]]
+linea = 11
+ops = [{ op = "usar", variable = "vista" }]
+narracion = "Aquí se lee a través del pase, y ya no hay rueda. La cinta sobresale una línea: artículo E0597, en el préstamo de la 9."

@@ -11,8 +11,8 @@ G12-el-tubo a 480 de ancho, 450 de alto
    zona-mostrador zona «Mostrador (pila)»                    (8, 64) 213×300
    zona-consigna  zona «Consigna (montículo)»                (259, 64) 213×300
    b5             bandeja de pesar                           (8, 92) 213×144 halo
-   c7             casillero caja Vivo                        (18, 118) 193×48 halo
-   c8             casillero lazo Vivo                        (18, 174) 193×48 halo
+   c7             casillero a Vivo                           (18, 118) 193×48 halo
+   c8             casillero b Vivo                           (18, 174) 193×48 halo
    b1             bandeja de main                            (8, 244) 213×56
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 380) 464×62
    r3             rótulo «300»                               (18, 408) 40×26 halo
@@ -23,8 +23,8 @@ G12-el-tubo a 480 de ancho, 450 de alto
    zona-mostrador zona «Mostrador (pila)»                    (8, 64) 213×300
    zona-consigna  zona «Consigna (montículo)»                (259, 64) 213×300
    b5             bandeja de pesar                           (8, 92) 213×200
-   c7             casillero caja Vivo                        (18, 118) 193×48 halo
-   c8             casillero lazo Vivo                        (18, 174) 193×48
+   c7             casillero a Vivo                           (18, 118) 193×48 halo
+   c8             casillero b Vivo                           (18, 174) 193×48
    c9             casillero carton Vivo                      (18, 230) 193×48 halo
    b1             bandeja de main                            (8, 300) 213×56
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 380) 464×62
@@ -36,8 +36,8 @@ G12-el-tubo a 480 de ancho, 450 de alto
    zona-mostrador zona «Mostrador (pila)»                    (8, 64) 213×300
    zona-consigna  zona «Consigna (montículo)»                (259, 64) 213×300
    b5             bandeja de pesar                           (8, 92) 213×200
-   c7             casillero caja Vivo                        (18, 118) 193×48
-   c8             casillero lazo Vivo                        (18, 174) 193×48 halo
+   c7             casillero a Vivo                           (18, 118) 193×48
+   c8             casillero b Vivo                           (18, 174) 193×48 halo
    c9             casillero carton Vivo                      (18, 230) 193×48
    b1             bandeja de main                            (8, 300) 213×56
    zona-rotulos   zona «Rótulos (literales, duran todo el programa)» (8, 380) 464×62
