@@ -6567,7 +6567,7 @@ La CI falla si se superan (`cargo xtask presupuesto`, sobre la web ya compilada)
 |---|---|---|
 | Interfaz inicial (Svelte, rutas, tema) | Al abrir | ≤ 100 KB |
 | `nucleo_bg.wasm`: las reglas del juego (incluye el *lexer* de `rustc`) | Durante la portada (precarga) | ≤ 200 KB (hoy, 140,3, con la corrección de todos los tipos de reto. Leer JSON era lo que más pesaba, y se adelgazó con un lector propio, 5.14.1. Los nombres de las funciones, que solo sirven para depurar y pesaban más de 30 KB, ya no van en publicación) |
-| `laminas_bg.wasm`: el motor de las láminas y los minijuegos (`memoria`) | Con la primera lámina o el primer minijuego | ≤ 120 KB [propuesta] (hoy, 117,0, con las láminas de las paradas 1 a 14; 6.15, puntos 105, 115 y 123). Juntos en un solo archivo eran 217,6: por eso se separaron [ME02] |
+| `laminas_bg.wasm`: el motor de las láminas y los minijuegos (`memoria`) | Con la primera lámina o el primer minijuego | ≤ 120 KB [propuesta] (hoy, 118,7, con las láminas de las paradas 1 a 15; 6.15, puntos 105, 115, 123 y 129). Juntos en un solo archivo eran 217,6: por eso se separaron [ME02] |
 | Fuentes al abrir: Archivo y Besley (subconjunto latino; `woff2`, que ya viene comprimido) | Al abrir | ≤ 90 KB (82,8 sin cursivas [medido en S11]) |
 | Fuentes diferidas: Recursive / Atkinson | Al mostrar el primer código / al activar la lectura fácil | ≤ 40 KB (39,0 recortada, 5.4.3 [medido en S11]) / ≤ 30 KB |
 | Fuente diferida: notas a lápiz (Recursive, `t-lapiz`) [usuario rev. 1.7] | Con la primera lámina que tenga notas | ≤ 25 KB [propuesta] (unos 22 [medido en S11]) |
@@ -6605,7 +6605,7 @@ la mano.
   distinguen tipos ni macros sin reglas propias), o aceptar ese peso. Se decide en AP10 con la portada
   real (S4).
 - **La primera pantalla pesa 287 KB** sin su arte, de los 430 que le quedan sin él [medido, 22-12-2026].
-  Lo que más se acerca a su límite es el WASM de las láminas: 117,0 de 120 KB (6.15, puntos 49, 82 y 105).
+  Lo que más se acerca a su límite es el WASM de las láminas: 118,7 de 120 KB (6.15, puntos 49, 82 y 105).
 - **El glosario tiene un solo término**, `mover`, de los ≈ 120: la colección crecerá al escribirlos.
 - **Las cursivas de Archivo y de Besley no se cargan** (unos 35 y 40 KB [medido en S11]): el navegador
   inclina la redonda [usuario rev. 1.7] (5.4.2).
@@ -7180,3 +7180,25 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     qué luces se encienden y se arregla la última. Cada explicación dice qué chapuza se escaparía sin esa prueba.
 127. **Decorado, ambiente y música de la 14.** F14 es el almacén con la maqueta bajo el flexo; de día, la luz entra por la claraboya. El ambiente (almacén
     vacío, goteras y tiza) y la música se sintetizan como los demás, en vez de grabarse. Falta que alguien los escuche.
+128. **La Conservera del Muelle (parada 15)** tiene su plan de 8 pantallas, diez láminas, tres cajas, `J16` y cinco escenas, una de ellas secreta, con
+    decorado, ambiente y música propios. Son 14 ranuras suyas (4, 5 y 5) y 1, 2 y 2 mezcladas. No lleva la caja blindada que pide la tabla de 1.3: como
+    en las paradas 10, 11 y 12, falta su contenido. Su JSON pesa 37,5 KB de 40. Cambian cinco títulos del temario (R16.1, R16.3, R16.5, R16.7 y R16.8),
+    que repetían el de una llave o contaban la respuesta. En R16.3 y R16.7 cambian los nombres de dos variables, para
+    que `rustfmt` parta las líneas y quepan junto al dibujo: el error de `rustc` sale en la 3 y en la 7. R16.5 se contesta escribiendo, como piden los
+    N3. En R16.8 la ficha `sum` es `len`, y con `map` no contaría 4, como dice el temario: no compila (E0614).
+129. **La lámina de la cinta (L19)** usa las operaciones que ya había, con dos campos más. `arrancar` lleva `en`, el cartel del carro de `collect`: sin él
+    (`en = "?"`) es el E0283. `pasar` lleva `sigue`, para dejar una lata a medio camino: así se ve que la primera recorre todas las estaciones antes de
+    que entre la segunda. Si nadie recoge, al final hay un hueco que lo dice. De dónde salen las latas se ve en su tarjeta: con pases de visita, con
+    pases de obra o con su llave. Y una *closure* es una ficha en forma de navaja, con lo que usa en el bolsillo. El motor pesa 118,7 KB de 120.
+130. **Un reto del Taller puede prohibir palabras.** `[escribir]` tiene un campo más, `sin_palabras = ["for", "while", "loop"]`. En `J16` hace falta: con
+    un `for` se pasan todas las pruebas, y el reto es escribirlo como una cadena. Solo se mira el código, no los comentarios ni los textos, y el
+    rechazo dice la palabra y la línea. `xtask contenido` exige que el enunciado lo diga y que la solución del Jefe lo cumpla.
+131. **`J16` y sus escenas.** Las tres funciones son las de 2.7.16. La plantilla dice además dos cosas que no se adivinan: que salen todos, también quien
+    lleva 0, y que en un empate se conserva el orden de llegada. De los ocho impostores, uno ordena al revés y le da la vuelta a la lista: solo lo caza
+    la prueba oculta de los empates. En la web, `J16m` tiene tres pasos (`R16.47` a `R16.49`): las dos cuentas cortas, la cadena larga y lo que
+    imprime. El atajo «inseguro» del Palanca (1.9.3) es un papel que pone `unsafe`, y el Escribano explica qué permite esa palabra y qué no. La escena
+    del primo de Ferro aparece con la caja de las estaciones abierta.
+132. **Decorado, ambiente y música de la 15.** F15 es la nave de azulejo, con la caldera, la cinta llena de latas y la etiquetadora bajo
+    fluorescentes verdosos; por el portón del muelle se ven la barca y el gato. De día, las naves están abiertas. De los 19 fondos
+    quedan `Fbanco` y `Fepi`. El ambiente y la música se sintetizan como los demás, y falta que alguien los escuche. `comprobar.mjs --solo p15` mira
+    los de un solo lugar en unos 20 segundos.

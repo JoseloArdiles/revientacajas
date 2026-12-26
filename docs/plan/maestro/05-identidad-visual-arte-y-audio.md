@@ -2339,7 +2339,7 @@ bucle de más de un minuto.
 | 12 Barrio de los Gremios | Fragua, fuelles | Yunque | Sonniss |
 | 13 La Torre del Reloj | Engranajes enormes, tictac grave | Palomas, campanada | Grabación propia; Sonniss |
 | 14 La Maqueta | Almacén vacío | Goteras, tiza | Sintetizado (6.15, punto 127) |
-| 15 La Conservera del Muelle | Cintas transportadoras | Vapor, latas | Sonniss |
+| 15 La Conservera del Muelle | Cintas transportadoras | Vapor, latas | Sintetizado (6.15, punto 132) |
 | ★ Banco Central | Silencio con presión, ventilación | Latido del gran mecanismo | Síntesis |
 
 ### 5.13.3 Efectos de sonido
