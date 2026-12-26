@@ -21,7 +21,8 @@
 	{#each piezas as p, i (i)}
 		{@const definicion = glosario && p.tipo === 'termino' && juego.definiciones.get(p.id)}
 		{#if definicion}<Etiqueta {definicion}>{@render pintar(p.dentro)}</Etiqueta
-			>{:else if p.tipo === 'texto'}{p.texto}{:else if p.tipo === 'codigo'}<code translate="no">{p.texto}</code
+			>{:else if p.tipo === 'texto'}{p.texto}{:else if p.tipo === 'codigo'}<code translate="no"
+				>{#if p.texto.startsWith('#[')}<span class="junto">#[</span>{p.texto.slice(2)}{:else}{p.texto}{/if}</code
 			>{:else if p.tipo === 'fuerte'}<strong>{@render pintar(p.dentro)}</strong
 			>{:else if p.tipo === 'enfasis'}<em>{@render pintar(p.dentro)}</em
 			>{:else if p.tipo === 'enlace'}<a href={p.destino} rel="external">{@render pintar(p.dentro)}</a
@@ -54,6 +55,10 @@
 	}
 	:where(p, pre):last-child {
 		margin-bottom: 0;
+	}
+	/* Si no, el navegador deja la `#` sola al final de un renglón. */
+	.junto {
+		white-space: nowrap;
 	}
 	code {
 		font-size: 0.94em;

@@ -286,6 +286,12 @@ test.describe('las marcas de los textos', () => {
 		expect(enLinea('[[pase-de-obra]]')).toMatchObject([
 			{ id: 'pase-de-obra', dentro: [{ texto: 'pase de obra' }] }
 		]);
+		// Un corchete de Rust no cierra el término.
+		expect(enLinea('Con [[cfg-test|`#[cfg(test)]` y ya]].')).toEqual([
+			{ tipo: 'texto', texto: 'Con ' },
+			{ tipo: 'termino', id: 'cfg-test', dentro: [{ tipo: 'codigo', texto: '#[cfg(test)]' }, { tipo: 'texto', texto: ' y ya' }] },
+			{ tipo: 'texto', texto: '.' }
+		]);
 	});
 
 	test('lo que se queda abierto se ve tal cual', () => {

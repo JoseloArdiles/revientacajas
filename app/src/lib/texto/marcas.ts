@@ -18,10 +18,10 @@ export type Bloque =
 
 /**
  * Lo que puede haber en una línea. El código va el primero porque dentro no hay marcas: en `*p`, el
- * asterisco es de Rust.
+ * asterisco es de Rust. Lo mismo dentro de un término: en `[[cfg-test|`#[cfg(test)]`]]`, el primer `]` es de Rust.
  */
 const MARCAS =
-	/(?<rejas>`+)(?<codigo>[^`]+)\k<rejas>|\[\[(?<id>[^\]|]+)(?:\|(?<como>[^\]]+))?\]\]|\[(?<rotulo>[^\]]+)\]\((?<destino>[^)\s]+)\)|\*\*(?<fuerte>\S(?:.*?\S)?)\*\*|\*(?<enfasis>\S(?:.*?\S)?)\*/gs;
+	/(?<rejas>`+)(?<codigo>[^`]+)\k<rejas>|\[\[(?<id>[^\]|]+)(?:\|(?<como>(?:`[^`]*`|[^\]`])+))?\]\]|\[(?<rotulo>[^\]]+)\]\((?<destino>[^)\s]+)\)|\*\*(?<fuerte>\S(?:.*?\S)?)\*\*|\*(?<enfasis>\S(?:.*?\S)?)\*/gs;
 
 /** Un texto de una línea (o de un párrafo) en piezas. */
 export function enLinea(texto: string): EnLinea[] {

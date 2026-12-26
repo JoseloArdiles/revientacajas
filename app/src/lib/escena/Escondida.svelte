@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Una escena secreta, en la ficha de su distrito. No sale sola ni se anuncia: es alguien que está ahí, y se le puede hacer caso o no.
 	import { juego } from '#lib/estado/juego.svelte.ts';
+	import { explorado } from '#lib/estado/lecturas.ts';
 	import Icono from '#lib/interfaz/Icono.svelte';
 	import type { Parada } from '#lib/nucleo/motor.ts';
 	import Escena from './Escena.svelte';
@@ -15,9 +16,7 @@
 
 	function vista(cual: string) {
 		abierta = false;
-		void juego
-			.jugar({ tipo: 'RegistrarExploracion', exploracion: { tipo: 'Escena', escena: cual } })
-			.catch(console.error);
+		explorado({ tipo: 'Escena', escena: cual });
 	}
 </script>
 

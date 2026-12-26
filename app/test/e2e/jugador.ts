@@ -189,10 +189,11 @@ export class Jugador {
 	}
 
 	private async elegirSalida({ texto, panico = false }: Salida) {
-		const dentro = limpio(texto) || 'No imprime nada';
+		// Tal cual: las comillas de `left == right` son de la salida, y no marcas.
+		const dentro = texto.replace(/\s+/g, ' ').trim() || 'nada';
 		await this.marcar(
 			this.page.locator('.respuesta .opciones label:has(.salida)'),
-			(visto) => visto.replace(/ ?y se detiene.*$/, '') === dentro && /se detiene/.test(visto) === panico,
+			(visto) => visto.replace(/^No (imprime|dice) nada/, 'nada').replace(/ ?y se detiene.*$/, '') === dentro && /se detiene/.test(visto) === panico,
 			dentro
 		);
 	}

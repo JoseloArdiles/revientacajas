@@ -1,6 +1,6 @@
 <script lang="ts">
 	// Lo que imprime el programa y lo que se escribió, lado a lado y línea a línea (T02). Lo distinto va
-	// subrayado, y no solo de otro color.
+	// subrayado, y no solo de otro color. La lista de `cargo test`, que es más ancha, va una debajo de otra.
 	import type { LineaComparada } from '#lib/nucleo/motor.ts';
 	import { conEnsayo } from './ensayo.ts';
 
@@ -27,7 +27,7 @@
 	] as const);
 </script>
 
-<div class="lados">
+<div class={['lados', { apilados: esEnsayo() }]}>
 	{#each LADOS as { lado, titulo, falta } (lado)}
 		<div>
 			<h4>{titulo}</h4>
@@ -52,6 +52,9 @@
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
 		gap: var(--esp-3);
 	}
+	.lados.apilados {
+		grid-template-columns: 1fr;
+	}
 	h4 {
 		margin: 0 0 var(--esp-1);
 		font-family: var(--fuente-texto);
@@ -73,6 +76,7 @@
 		min-height: 1.5em;
 		white-space: pre-wrap;
 		overflow-wrap: anywhere;
+		hyphens: none;
 	}
 	mark {
 		background: var(--error-fondo);

@@ -52,7 +52,7 @@ export function frases(...partes: (string | null | undefined)[]): string {
  */
 export function sinMarcas(texto: string): string {
 	return texto
-		.replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1')
+		.replace(/\[\[(?:[^\]|]*\|)?((?:`[^`]*`|[^\]`])*)\]\]/g, '$1')
 		.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
 		.replace(/`+([^`]*)`+/g, '$1')
 		.replace(/(\*\*|\*)(\S(?:.*?\S)?)\1/g, '$2')

@@ -57,7 +57,7 @@
 </script>
 
 {#if !resuelto}
-	<div class="salidas">
+	<div class={['salidas', { apiladas: esEnsayo() }]}>
 		<div>
 			<h3>{esEnsayo() ? 'cargo test debería decir' : 'Debería imprimir'}</h3>
 			<SalidaTerminal salida={{ texto: cuerpo.salida_esperada, panico: false }} />
@@ -115,6 +115,9 @@
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
 		gap: var(--esp-3);
 		margin-bottom: var(--esp-4);
+	}
+	.salidas.apiladas {
+		grid-template-columns: 1fr;
 	}
 	h3 {
 		margin: 0 0 var(--esp-1);

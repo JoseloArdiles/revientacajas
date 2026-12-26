@@ -106,9 +106,8 @@
 	</p>
 {:else if salida}
 	<p>
-		{#if cuerpo.tipo === 'Compila'}<strong>Sí, compila</strong>, y esto es lo que
-		{:else}Esto es lo que
-		{/if}{esEnsayo() ? 'dice cargo test' : 'imprime'}:
+		{#if cuerpo.tipo === 'Compila'}<strong>Sí, compila</strong>, y esto{:else}Esto{/if} es lo que
+		{esEnsayo() ? 'dice cargo test' : 'imprime'}:
 	</p>
 	<SalidaTerminal {salida} />
 {/if}

@@ -73,6 +73,7 @@ test('un texto del contenido se dice sin sus marcas', () => {
 	expect(textos.sinMarcas('Mira [el Libro](https://book.rustlang-es.org/).\nY *vuelve*.')).toBe(
 		'Mira el Libro. Y vuelve.'
 	);
+	expect(textos.sinMarcas('Con [[cfg-test|`#[cfg(test)]`]], solo al probar')).toBe('Con #[cfg(test)], solo al probar');
 	expect(textos.sinMarcas('2 * 3 * 4 no es una marca')).toBe('2 * 3 * 4 no es una marca');
 });
 
