@@ -1562,6 +1562,10 @@ patron = '`if` and `else` have incompatible types'
 texto = "Las dos ramas de este `if` no entregan el mismo tipo."
 
 [[error.mensajes]]
+patron = '`match` arms have incompatible types'
+texto = "Los brazos de este `match` no entregan el mismo tipo."
+
+[[error.mensajes]]
 patron = '`else` clause of `let...else` does not diverge'
 texto = "El bloque de este `else` no sale de ningún sitio, y tiene que salir."
 
@@ -1648,6 +1652,18 @@ texto = "El molde lo fijó esta primera rama."
 [[error.etiquetas]]
 patron = '`if` and `else` have incompatible types'
 texto = "De este `if` tiene que salir un solo tipo, venga de donde venga."
+
+[[error.etiquetas]]
+patron = '`match` arms have incompatible types'
+texto = "De este `match` tiene que salir un solo tipo, venga de donde venga."
+
+[[error.etiquetas]]
+patron = 'this is found to be of type `(?P<h>[^`]+)`'
+texto = "Este brazo entrega `{h}`."
+
+[[error.etiquetas]]
+patron = 'this and all prior arms are found to be of type `(?P<h>[^`]+)`'
+texto = "Este brazo, y todos los de antes, entregan `{h}`."
 
 [[error.etiquetas]]
 patron = 'this expression has type `(?P<e>[^`]+)`'
