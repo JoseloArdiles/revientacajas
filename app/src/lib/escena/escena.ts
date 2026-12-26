@@ -7,7 +7,7 @@ type De<T extends BloqueEscena['tipo']> = Extract<BloqueEscena, { tipo: T }>;
 export type Tono = De<'Eleccion'>['respuestas'][number]['tono'];
 
 export interface PasoDeEscena {
-	bloque: De<'Dialogo'> | De<'Acotacion'> | De<'Eleccion'>;
+	bloque: De<'Dialogo'> | De<'Acotacion'> | De<'Eleccion'> | De<'Pregunta'>;
 	/** Algo que se puede mirar de cerca mientras tanto. Es una pista del giro, y no se avisa de que lo sea. */
 	detalle?: De<'Detalle'>;
 }
@@ -26,7 +26,7 @@ export function pasosDe({ bloques }: Escena, tono: Tono | undefined): PasoDeEsce
 			if (ultimo) ultimo.detalle = bloque;
 		} else if (bloque.tipo === 'Dialogo') {
 			if (!bloque.si || bloque.si === elegido) pasos.push({ bloque });
-		} else if (bloque.tipo !== 'Pregunta') {
+		} else {
 			pasos.push({ bloque });
 		}
 	}

@@ -103,6 +103,11 @@ class Juego {
 		return this.vista?.paradas.find((p) => p.parada === parada)?.escena_pendiente ?? undefined;
 	}
 
+	/** Una escena secreta que ya se puede encontrar en esa parada. No sale sola. */
+	escenaEscondida(parada: Parada): string | undefined {
+		return this.vista?.paradas.find((p) => p.parada === parada)?.escena_escondida ?? undefined;
+	}
+
 	/** Guarda y suelta la partida. */
 	async cerrar(): Promise<void> {
 		const abierta = this.abierta;

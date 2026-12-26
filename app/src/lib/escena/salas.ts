@@ -12,6 +12,8 @@ export function salaQueToca(cajas: readonly Caja[], cuando?: Escena['cuando']): 
 }
 
 function cajaDe(cajas: readonly Caja[], cuando: Escena['cuando'] | undefined): Caja | undefined {
+	// Una secreta pasa donde la caja que la descubre.
+	if (cuando?.tipo === 'Secreta' && cuando.tras) return cajas.find((c) => c.id === cuando.tras);
 	switch (cuando?.tipo) {
 		case 'AlLlegar':
 			return cajas[0];

@@ -2,6 +2,7 @@
 	// Una escena de diálogo (P04, plan 4.4.4): frases cortas, se avanza a mano y siempre se puede saltar. Va por
 	// encima de la pantalla en la que se está, en un `<dialog>`: el foco no se sale de ella y Escape la salta.
 	import { onMount } from 'svelte';
+	import Pregunta from '#lib/cerradura/Pregunta.svelte';
 	import Bocadillo from '#lib/interfaz/Bocadillo.svelte';
 	import EnVozAlta from '#lib/interfaz/EnVozAlta.svelte';
 	import { PERSONAJES } from '#lib/interfaz/personajes.ts';
@@ -115,11 +116,18 @@
 					{/each}
 					<p class="falta" role="alert">{falta && !tono ? 'Elige una respuesta para seguir.' : ''}</p>
 				</fieldset>
+			{:else if paso?.bloque.tipo === 'Pregunta'}
+				<!-- Aunque no encaje, se puede seguir. -->
+				<Pregunta id={paso.bloque.reto} />
 			{/if}
 
 			<div class="mandos">
 				<!-- svelte-ignore a11y_autofocus -->
-				<button autofocus class="boton boton--principal" onclick={siguiente}>
+				<button
+					autofocus
+					class={['boton', paso?.bloque.tipo === 'Pregunta' ? 'boton--secundario' : 'boton--principal']}
+					onclick={siguiente}
+				>
 					{paso?.bloque.tipo === 'Eleccion' ? 'Contestar' : ultimo ? 'Terminar' : 'Siguiente'}
 				</button>
 				{#if paso?.detalle && !mirado}
@@ -134,14 +142,14 @@
 				<details>
 					<summary>Ver lo que se ha dicho</summary>
 					<ul>
-						{#each dichos as { bloque }, i (i)}
+						{#each dichos.filter((d) => d.bloque.tipo !== 'Pregunta') as { bloque }, i (i)}
 							<li>
 								{#if bloque.tipo === 'Dialogo'}
 									<strong>{PERSONAJES[bloque.quien].nombre}:</strong>
 									<Texto texto={bloque.texto} />
 								{:else if bloque.tipo === 'Acotacion'}
 									<em><Texto texto={bloque.texto} /></em>
-								{:else}
+								{:else if bloque.tipo === 'Eleccion'}
 									<strong>{juego.vista?.perfil.alias ?? 'Tú'}:</strong>
 									<Texto texto={bloque.respuestas.find((r) => r.tono === tono)?.texto ?? ''} />
 								{/if}

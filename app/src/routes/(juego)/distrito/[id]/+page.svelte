@@ -6,6 +6,7 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import Escenas from '#lib/escena/Escenas.svelte';
+	import Escondida from '#lib/escena/Escondida.svelte';
 	import Fondo from '#lib/escena/Fondo.svelte';
 	import { salaQueToca } from '#lib/escena/salas.ts';
 	import { juego } from '#lib/estado/juego.svelte.ts';
@@ -121,6 +122,7 @@
 						<a class="boton boton--secundario" href="/repaso?parada={data.parada}">Repasar aquí</a>
 					{/if}
 				</div>
+				{#if !pendiente}<Escondida parada={data.parada} />{/if}
 				{#if parada?.revision_del_jefe && siguiente?.clase === 'Distrito'}
 					<div class="oferta">
 						<p>El Jefe quiere repasar tus llaves flojas antes del golpe, sin alarmas. Tú decides.</p>
