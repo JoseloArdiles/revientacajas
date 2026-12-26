@@ -17314,7 +17314,7 @@ y en otro **cómo se pregunta**.
 | `enunciado` | Sí | ≤ 280 caracteres; termina en `?` o en `:` |
 | `codigo` | Según el tipo | Programa completo (`src/main.rs`); marcadores solo en los tipos que los usan |
 | `[[archivo]]` | No | Archivos adicionales del programa, con `ruta = "src/tienda.rs"` y `contenido = '''...'''` **[canon K82]**. La CI escribe todos los archivos en la carpeta temporal junto a `src/main.rs` (así sale el `help:` real de E0432, que solo aparece si `tienda.rs` existe) y el taller acepta varios archivos del jugador. Si hay un `src/lib.rs`, la CI y el taller lo compilan primero como biblioteca (`rustc --crate-type lib`) y después el binario con `--extern`. La biblioteca se llama `golpe`, como el binario [verificado en S10]; un reto que quiera otro nombre (`use banco::...`) lo dice con `biblioteca = "banco"` en ese `[[archivo]]` [verificado en XT02]. La ruta es siempre `src/<nombre>.rs`, sin subcarpetas; o `Cargo.toml`, que solo se enseña. El error que declara un reto tiene que estar en `src/main.rs`, que es lo que se ve |
-| `guion` | No, salvo en los N2 y N3 de las paradas 5, 6 y 13, donde la CI lo exige | El guion usa este mismo código, byte a byte. **Sin `guion`**, la lámina usa el guion canónico del concepto principal (campo `guion` de `conceptos.toml`, uno por llave), sin sincronía de líneas y con el sello «Simplificado»; los rayos X solo resaltan líneas **[canon K96]** |
+| `guion` | No, salvo en los N2 y N3 de las paradas 5 y 6, y en los de cintas de la 13 (C14.1, C14.2 y los N3 de C14.3; 6.15, punto 117), donde la CI lo exige | El guion usa este mismo código, byte a byte. **Sin `guion`**, la lámina usa el guion canónico del concepto principal (campo `guion` de `conceptos.toml`, uno por llave), sin sincronía de líneas y con el sello «Simplificado»; los rayos X solo resaltan líneas **[canon K96]** |
 | `libro` | Sí | Sección del Libro; ningún texto lleva una URL escrita a mano |
 | `explicacion` | Sí | ≤ 900 caracteres; se muestra **siempre**; explica el porqué |
 | `[verificacion]` | Sí, salvo los tipos que la heredan (6.6.8) | Lo que dirá `rustc` |
@@ -19547,9 +19547,9 @@ anterior.
 - **No dan nada ni guardan nada**: el plan no dice qué recompensa tienen ni si cuentan para el dominio.
   Si se decide, es una acción nueva del núcleo.
 - **La pantalla vale para los cuatro** [VI05]: se coge una pieza y se elige un sitio, arrastrando, tocando o con el
-  teclado, y siempre se puede deshacer. Escritos hay tres: `M1-carga-del-furgon` (El Puerto),
-  `M2-plano-del-archivo` (el Archivo) y `M3-puertas-del-casino` (el Casino). Un plan del Jefe los pide como una lámina:
-  `:::visual M1-carga-del-furgon`. Falta M4; el de `crates/memoria/tests/minijuegos/` sirve de modelo.
+  teclado, y siempre se puede deshacer. Son `M1-carga-del-furgon` (El Puerto),
+  `M2-plano-del-archivo` (el Archivo), `M3-puertas-del-casino` (el Casino) y `M4-turno-de-guardia` (la Torre del Reloj). Un plan
+  del Jefe los pide como una lámina: `:::visual M1-carga-del-furgon`.
 
 ### 6.9.11 Tres guiones completos
 
@@ -19807,7 +19807,7 @@ opcional, pero el juego promete lámina tras cada fallo, en los rayos X y en el 
 La regla de respaldo: un reto sin `guion` usa el **guion canónico de su concepto principal** (uno
 por llave, campo `guion` de `conceptos.toml`), con su propio ejemplo y no con el código del reto:
 sin sincronía de líneas y con el sello «Simplificado»; los rayos X de ese reto solo resaltan
-líneas. Los retos N2 y N3 de las paradas 5, 6 y 13 (propiedad, préstamos y *lifetimes*) llevan
+líneas. Los retos N2 y N3 de las paradas 5 y 6 (propiedad y préstamos) y los de cintas de la 13 (6.15, punto 117) llevan
 siempre guion propio, y la CI lo exige. La cifra de 69 guiones se recalcula con esta regla al
 repartir los retos (CO10), y el reparto de guiones por parada se lleva a 7.4.1 c.
 
@@ -22446,7 +22446,7 @@ La CI falla si se superan (`cargo xtask presupuesto`, sobre la web ya compilada)
 |---|---|---|
 | Interfaz inicial (Svelte, rutas, tema) | Al abrir | ≤ 100 KB |
 | `nucleo_bg.wasm`: las reglas del juego (incluye el *lexer* de `rustc`) | Durante la portada (precarga) | ≤ 200 KB (hoy, 140,3, con la corrección de todos los tipos de reto. Leer JSON era lo que más pesaba, y se adelgazó con un lector propio, 5.14.1. Los nombres de las funciones, que solo sirven para depurar y pesaban más de 30 KB, ya no van en publicación) |
-| `laminas_bg.wasm`: el motor de las láminas y los minijuegos (`memoria`) | Con la primera lámina o el primer minijuego | ≤ 120 KB [propuesta] (hoy, 113,2, con las láminas de las paradas 1 a 12; 6.15, punto 105). Juntos en un solo archivo eran 217,6: por eso se separaron [ME02] |
+| `laminas_bg.wasm`: el motor de las láminas y los minijuegos (`memoria`) | Con la primera lámina o el primer minijuego | ≤ 120 KB [propuesta] (hoy, 116,5, con las láminas de las paradas 1 a 13; 6.15, puntos 105 y 115). Juntos en un solo archivo eran 217,6: por eso se separaron [ME02] |
 | Fuentes al abrir: Archivo y Besley (subconjunto latino; `woff2`, que ya viene comprimido) | Al abrir | ≤ 90 KB (82,8 sin cursivas [medido en S11]) |
 | Fuentes diferidas: Recursive / Atkinson | Al mostrar el primer código / al activar la lectura fácil | ≤ 40 KB (39,0 recortada, 5.4.3 [medido en S11]) / ≤ 30 KB |
 | Fuente diferida: notas a lápiz (Recursive, `t-lapiz`) [usuario rev. 1.7] | Con la primera lámina que tenga notas | ≤ 25 KB [propuesta] (unos 22 [medido en S11]) |
@@ -22484,7 +22484,7 @@ la mano.
   distinguen tipos ni macros sin reglas propias), o aceptar ese peso. Se decide en AP10 con la portada
   real (S4).
 - **La primera pantalla pesa 287 KB** sin su arte, de los 430 que le quedan sin él [medido, 22-12-2026].
-  Lo que más se acerca a su límite es el WASM de las láminas: 113,2 de 120 KB (6.15, puntos 49, 82 y 105).
+  Lo que más se acerca a su límite es el WASM de las láminas: 116,5 de 120 KB (6.15, puntos 49, 82 y 105).
 - **El glosario tiene un solo término**, `mover`, de los ≈ 120: la colección crecerá al escribirlos.
 - **Las cursivas de Archivo y de Besley no se cargan** (unos 35 y 40 KB [medido en S11]): el navegador
   inclina la redonda [usuario rev. 1.7] (5.4.2).
@@ -23016,6 +23016,25 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     miren: la insignia pide una sola forma. `J13m` tiene 59 líneas, porque un montaje lleva dentro la solución del escritorio letra por letra.
 113. **`derive` y `Copy` se preguntan con «¿Compila?».** E0382 no sirve para «arreglar» un `derive`: la ficha que se ve antes de contestar ya
     dice que el tipo no es `Copy`. Y `elegir_tipo` no sirve con `Vec` ni con `Option`, porque la verificación escribe cada valor con `{}`.
+114. **La Torre del Reloj (parada 13)** tiene su plan de 8 pantallas con el minijuego M4, 19 láminas, tres cajas, `J14` y cuatro escenas, con
+    decorado, ambiente y música propios. Como en las anteriores, son 12 ranuras suyas y 1, 2 y 2 mezcladas. Su JSON pesa 36,8 KB de 40.
+    Cambian los títulos de los ocho retos del temario, porque varios daban la respuesta. En R14.3 y R14.4 se llama a `mas_largo(&plano, &rumor)`,
+    sin `as_str()`, y la nota de R14.2 es más corta: así el código cabe en 60 columnas.
+115. **La lámina del hilo y los sellos (L17).** Hay dos dibujos. En el margen del código, un hilo de latón une la cinta del resultado con las de sus
+    dueños, y una marca dice hasta qué línea puede llegar. Y en la escena `sellos`, la firma va sobre la mesa del Escribano, con una anilla por
+    pase: se ponen los tres sellos de uno en uno y se ve qué anilla queda suelta (E0106) o atada a otro hilo. El motor pesa 116,5 KB de 120.
+116. **El código de las láminas se lee entero.** Dibujo y código iban a mitades, y una firma con hilos se cortaba a 1280. Ahora la columna del
+    código crece hasta el 58 % si alguna línea lo pide, sin dejar el dibujo en menos de 440 px. Vale para todas las paradas.
+117. **Láminas propias en la 13 (cambia K96).** La regla pedía un guion propio en todos los N2 y N3 de las paradas 5, 6 y 13. En la Torre faltarían
+    dieciséis, unos 6 KB más, y no caben en los 40. Se exige donde lo que cuenta es la cinta: C14.1 y C14.2, y los N3 de C14.3. En los demás se lee
+    una firma o un tipo, y usan la lámina de su concepto. En las paradas 5 y 6 no cambia nada.
+118. **Los errores sin número.** «Lifetime may not live long enough» no lleva artículo, y sale en R14.8. En los retos se declara como `sintaxis`, que
+    es como se llaman todos los que no lo llevan. Por eso su ficha de «Para aprender más» ya no dice que sean solo faltas de escritura.
+119. **`J14`.** Su plantilla no puede llevar la firma sin hilos, porque no compila (E0106), y el taller lo exige: trae un `'static` del Palanca, que
+    hay que quitar. Una de sus pruebas lee el resultado cuando la palabra ya no está: es la que distingue atar `contenido` de atar los dos.
+    `lines()` y `contains` no salen en ningún plan, y los explica la propia plantilla.
+120. **Dos cosas para quien escriba láminas.** `xtask contenido` avisa si una línea del código de un guion pasa de 60 columnas. Y si un parámetro se
+    llama igual que una variable de fuera, cada cinta se busca por su casillero, y no por el nombre.
 
 ---
 
@@ -24009,7 +24028,7 @@ interfaz solo pinta lo que el núcleo decide.
 | ME01 | `Escena`, operaciones básicas, `disponer`, instantáneas `insta`, `Sombrear`. **Hecho**, con las sondas de liberación y de capacidad y las operaciones que faltaban en S3 (6.9.3) | 3-5 | NR01, S3 | H0-H1 |
 | ME02 | Comprobador de préstamos completo con `Vida`; pruebas de propiedades. **Hecho**, contrastado con `rustc` en 136 programas escritos y en miles al azar, sin `proptest` (6.9.4). Las láminas van en su propio WASM (6.12.1) | 8-14 | ME01 | H2 |
 | ME03 | Disposición de compuestos (`String`, `Vec` con mudanza, *slices*, `struct`, `enum`, `HashMap`, `Option` y `Result`, iteradores) y operaciones nuevas. **Hecho**: las operaciones y las escenas (6.9.2), que hoy son 44 y diez. La piel dibuja todas las piezas de forma sencilla; su aspecto definitivo es de VI | 6-10 | ME02 | H2-v0.5 |
-| ME04 | Jugadas de minijuego traducidas a operaciones (M1 a M4). **Hecho** el motor, y escritos M1, M2 y M3 (6.9.10); falta M4 | 3-5 | ME02 | H2-v0.5 |
+| ME04 | Jugadas de minijuego traducidas a operaciones (M1 a M4). **Hecho**, con los cuatro escritos (6.9.10) | 3-5 | ME02 | H2-v0.5 |
 
 **Taller (TA):** `crates/taller`, solo escritorio.
 
@@ -24070,9 +24089,9 @@ interfaz solo pinta lo que el núcleo decide.
 |---|---|---|---|---|
 | VI01 | `Escenario.svelte`: dibujo de la disposición, transiciones, manivela, velocidad, vista de tabla, narración. La base viene de S3; faltan las cintas de tiempo en el margen del código, «Reproducir» y «Pausar», la vista de tabla, el enlace código-lámina en los dos sentidos y Ferro. Ya arreglados, tras H0: el dibujo que se salía de su recuadro al avanzar deprisa (S11) y el movimiento reducido del sistema, que ahora empieza en Reducidas, con fundidos (5.7.5) [usuario rev. 1.7]. **Hecho todo** (6.15, punto 34) | 5-8 | ME01, S3 | H0-H1 |
 | VI02 | Láminas L00 a L02. **Hechas** las tres, con sus guiones pequeños y arte provisional | 4-6 | VI01, A204 | H1a-H1 |
-| VI03 | Láminas L03 a L10. **Hechas** todas las que piden las paradas 3 a 12, con L11, L12 (6.15, punto 79), L13 (punto 84), L14 (punto 91), L15 (punto 99) y L16 (punto 107), y P12 a pantalla completa (6.15, puntos 63 y 64) | 10-16 | ME02, ME03 | H2 |
+| VI03 | Láminas L03 a L10. **Hechas** todas las que piden las paradas 3 a 13, con L11, L12 (6.15, punto 79), L13 (punto 84), L14 (punto 91), L15 (punto 99), L16 (punto 107) y L17 (punto 115), y P12 a pantalla completa (6.15, puntos 63 y 64) | 10-16 | ME02, ME03 | H2 |
 | VI04 | Láminas L11 a L19 | 12-20 | ME03 | v0.3-v0.5 |
-| VI05 | Minijuegos M1 a M4 con alternativa de teclado. **Hecha** la pantalla de los cuatro; falta escribir M4 | 12-20 | ME04 | H2-v0.5 |
+| VI05 | Minijuegos M1 a M4 con alternativa de teclado. **Hecho** | 12-20 | ME04 | H2-v0.5 |
 | VI06 | La linterna de la inspectora Montero (pánicos al ejecutar). **Hecha**: su parte sale en la cerradura, con el panel de Rust y lo que quiere decir | 1-2 | VI01 | H1 |
 
 **Contenido (CO):** `contenido/distritos/<distrito>/` (K74).
@@ -24081,9 +24100,9 @@ interfaz solo pinta lo que el núcleo decide.
 |---|---|---|---|---|
 | CO01 | Guía de redacción de retos y plantillas (del temario, de la guía de autoría del motor y del canon) | 2-3 | FP3, S5 | H1a |
 | CO02 | Prólogo: escenas del andén, taquilla, 17 retos (K97 [usuario FP12]), `J00`, diálogos. **Hecho**, sin publicar hasta que lo juegues (6.15, punto 23) | 4-6 | CO01 | H1a |
-| CO03 | **Un distrito:** plan del Jefe, de 25 a 70 retos con distractores y 3 pistas, de 2 a 12 guiones, caja del distrito (web y escritorio), diálogos, glosario y artículos nuevos. **× 15 distritos** (la parada 6 cuenta como uno con dos salas). **Hechas** las paradas 1 a 12, sin publicar todavía (6.15, puntos 27, 30, 53, 55, 60, 61, 74, 78, 83, 90, 98 y 106) | 8-14 por distrito; **120-210** en total | CO01 y las láminas del distrito | H1-v0.5 |
-| CO04 [canon] | `errores-rustc.toml`: las **47** fichas del Escribano con su traducción. Hay ya 69, más de las previstas (61 de errores con número, la de los errores de escritura y 7 de avisos y cuentas); `cargo xtask fichas faltan` dice qué falta para los retos que hay | 6-10 | CO01 | H1-v0.5 |
-| CO05 [canon] | Glosario: unos **120** términos. Hay ya 133 | 3-5 | CO01 | Continuo |
+| CO03 | **Un distrito:** plan del Jefe, de 25 a 70 retos con distractores y 3 pistas, de 2 a 12 guiones, caja del distrito (web y escritorio), diálogos, glosario y artículos nuevos. **× 15 distritos** (la parada 6 cuenta como uno con dos salas). **Hechas** las paradas 1 a 13, sin publicar todavía (6.15, puntos 27, 30, 53, 55, 60, 61, 74, 78, 83, 90, 98, 106 y 114) | 8-14 por distrito; **120-210** en total | CO01 y las láminas del distrito | H1-v0.5 |
+| CO04 [canon] | `errores-rustc.toml`: las **47** fichas del Escribano con su traducción. Hay ya 76, más de las previstas (67 de errores con número, la de los errores de escritura y 7 de avisos y cuentas); `cargo xtask fichas faltan` dice qué falta para los retos que hay | 6-10 | CO01 | H1-v0.5 |
+| CO05 [canon] | Glosario: unos **120** términos. Hay ya 137 | 3-5 | CO01 | Continuo |
 | CO06 [canon] | **118** insignias: texto, pista de la silueta y recompensa (las condiciones ya están en sistemas §6) | 3-5 | NR07 | H1-v0.6 |
 | CO07 | Narrativa transversal: pistas sembradas del giro, giro, epílogo, voces de Montero y del Palanca | 4-7 | FP3 | v0.3-v0.6 |
 | CO08 | Banco Central: 6 fases (escritorio) y montaje guiado (web) | 8-12 | TA05, NR11 | v0.6 |
@@ -24125,7 +24144,7 @@ ritmo de producción es **una caja por semana**:
 | A304 | ART-T03: la hucha (H1, la pide el prólogo), la caja del distrito y la cámara de banco (K127) | 3-5 | A301 | H1-H2 |
 | A305 | ART-T04 cerradura de cristal en corte | 2-4 | A301 | H1 |
 | A306 | ART-T09 Ferro: modelo y fotogramas. **Hecho en SVG**, con su andar en CSS, y no como render (6.15, punto 33) | 3-5 | A301 | H1-H2 |
-| A307 [canon] | **19** fondos en noche y día con capas (F00 a F15 con F06a y F06b, Fbanco y Fepi). La hoja de ruta estimaba 16-30 JP para 16. **Hechos** F00 a F05, F06a, F06b y F07 a F12 en SVG | 19-36 [cálculo] | A308 | H1-v0.6 |
+| A307 [canon] | **19** fondos en noche y día con capas (F00 a F15 con F06a y F06b, Fbanco y Fepi). La hoja de ruta estimaba 16-30 JP para 16. **Hechos** F00 a F05, F06a, F06b y F07 a F13 en SVG | 19-36 [cálculo] | A308 | H1-v0.6 |
 | A308 [canon] | Kit modular de ciudad, ciudad axonométrica y renders de las 17 obras de Herrumbre | 8-15 | A301 | H2-v0.5 |
 | A309 | Estuche de terciopelo en 3D | 1-2 | A301 | v0.6 |
 
@@ -24135,8 +24154,8 @@ ritmo de producción es **una caja por semana**:
 |---|---|---|---|---|
 | AU01 | Motor de audio: buses, subtítulos de sonido, mono, modo calma, silencio al perder el foco, bajar al leer. **Hecho** y conectado a Ajustes y a las pantallas; faltan los sonidos sueltos de los ambientes | 3-5 | AP01 | H1a-H1 |
 | AU02 | Efectos: selección CC0, grabación propia, edición, variaciones. **Hechos** los 21 de H1, sintetizados (`arte/audio/generar.mjs`); faltan escucharlos y las grabaciones propias | 5-9 | Ninguna | H1-H2 |
-| AU03 | Ambientes de 17 lugares (bucles de más de 60 s). **Hechos** los de las paradas 0 a 12, en bucles de 20 a 36 segundos | 6-10 | Ninguna | H1-v0.6 |
-| AU04 | Música del MVP (4 piezas de una capa). **Hechas** las cuatro, y además las de las paradas 4 a 12, sintetizadas; falta escucharlas (6.15, puntos 32 y 65) | 3-6 | U09 | H1 |
+| AU03 | Ambientes de 17 lugares (bucles de más de 60 s). **Hechos** los de las paradas 0 a 13, en bucles de 20 a 36 segundos | 6-10 | Ninguna | H1-v0.6 |
+| AU04 | Música del MVP (4 piezas de una capa). **Hechas** las cuatro, y además las de las paradas 4 a 13, sintetizadas; falta escucharlas (6.15, puntos 32 y 65) | 3-6 | U09 | H1 |
 | AU05 | Música de la 1.0 (18 arreglos del motivo, 4 capas) | 20-40, o encargo | U09 | H2-v0.6 |
 | AU06 | Mezcla final y normalización | 2-4 | Ninguna | H4 |
 

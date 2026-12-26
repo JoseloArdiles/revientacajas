@@ -1431,7 +1431,7 @@ y en otro **cómo se pregunta**.
 | `enunciado` | Sí | ≤ 280 caracteres; termina en `?` o en `:` |
 | `codigo` | Según el tipo | Programa completo (`src/main.rs`); marcadores solo en los tipos que los usan |
 | `[[archivo]]` | No | Archivos adicionales del programa, con `ruta = "src/tienda.rs"` y `contenido = '''...'''` **[canon K82]**. La CI escribe todos los archivos en la carpeta temporal junto a `src/main.rs` (así sale el `help:` real de E0432, que solo aparece si `tienda.rs` existe) y el taller acepta varios archivos del jugador. Si hay un `src/lib.rs`, la CI y el taller lo compilan primero como biblioteca (`rustc --crate-type lib`) y después el binario con `--extern`. La biblioteca se llama `golpe`, como el binario [verificado en S10]; un reto que quiera otro nombre (`use banco::...`) lo dice con `biblioteca = "banco"` en ese `[[archivo]]` [verificado en XT02]. La ruta es siempre `src/<nombre>.rs`, sin subcarpetas; o `Cargo.toml`, que solo se enseña. El error que declara un reto tiene que estar en `src/main.rs`, que es lo que se ve |
-| `guion` | No, salvo en los N2 y N3 de las paradas 5, 6 y 13, donde la CI lo exige | El guion usa este mismo código, byte a byte. **Sin `guion`**, la lámina usa el guion canónico del concepto principal (campo `guion` de `conceptos.toml`, uno por llave), sin sincronía de líneas y con el sello «Simplificado»; los rayos X solo resaltan líneas **[canon K96]** |
+| `guion` | No, salvo en los N2 y N3 de las paradas 5 y 6, y en los de cintas de la 13 (C14.1, C14.2 y los N3 de C14.3; 6.15, punto 117), donde la CI lo exige | El guion usa este mismo código, byte a byte. **Sin `guion`**, la lámina usa el guion canónico del concepto principal (campo `guion` de `conceptos.toml`, uno por llave), sin sincronía de líneas y con el sello «Simplificado»; los rayos X solo resaltan líneas **[canon K96]** |
 | `libro` | Sí | Sección del Libro; ningún texto lleva una URL escrita a mano |
 | `explicacion` | Sí | ≤ 900 caracteres; se muestra **siempre**; explica el porqué |
 | `[verificacion]` | Sí, salvo los tipos que la heredan (6.6.8) | Lo que dirá `rustc` |
@@ -3664,9 +3664,9 @@ anterior.
 - **No dan nada ni guardan nada**: el plan no dice qué recompensa tienen ni si cuentan para el dominio.
   Si se decide, es una acción nueva del núcleo.
 - **La pantalla vale para los cuatro** [VI05]: se coge una pieza y se elige un sitio, arrastrando, tocando o con el
-  teclado, y siempre se puede deshacer. Escritos hay tres: `M1-carga-del-furgon` (El Puerto),
-  `M2-plano-del-archivo` (el Archivo) y `M3-puertas-del-casino` (el Casino). Un plan del Jefe los pide como una lámina:
-  `:::visual M1-carga-del-furgon`. Falta M4; el de `crates/memoria/tests/minijuegos/` sirve de modelo.
+  teclado, y siempre se puede deshacer. Son `M1-carga-del-furgon` (El Puerto),
+  `M2-plano-del-archivo` (el Archivo), `M3-puertas-del-casino` (el Casino) y `M4-turno-de-guardia` (la Torre del Reloj). Un plan
+  del Jefe los pide como una lámina: `:::visual M1-carga-del-furgon`.
 
 ### 6.9.11 Tres guiones completos
 
@@ -3924,7 +3924,7 @@ opcional, pero el juego promete lámina tras cada fallo, en los rayos X y en el 
 La regla de respaldo: un reto sin `guion` usa el **guion canónico de su concepto principal** (uno
 por llave, campo `guion` de `conceptos.toml`), con su propio ejemplo y no con el código del reto:
 sin sincronía de líneas y con el sello «Simplificado»; los rayos X de ese reto solo resaltan
-líneas. Los retos N2 y N3 de las paradas 5, 6 y 13 (propiedad, préstamos y *lifetimes*) llevan
+líneas. Los retos N2 y N3 de las paradas 5 y 6 (propiedad y préstamos) y los de cintas de la 13 (6.15, punto 117) llevan
 siempre guion propio, y la CI lo exige. La cifra de 69 guiones se recalcula con esta regla al
 repartir los retos (CO10), y el reparto de guiones por parada se lleva a 7.4.1 c.
 
@@ -6563,7 +6563,7 @@ La CI falla si se superan (`cargo xtask presupuesto`, sobre la web ya compilada)
 |---|---|---|
 | Interfaz inicial (Svelte, rutas, tema) | Al abrir | ≤ 100 KB |
 | `nucleo_bg.wasm`: las reglas del juego (incluye el *lexer* de `rustc`) | Durante la portada (precarga) | ≤ 200 KB (hoy, 140,3, con la corrección de todos los tipos de reto. Leer JSON era lo que más pesaba, y se adelgazó con un lector propio, 5.14.1. Los nombres de las funciones, que solo sirven para depurar y pesaban más de 30 KB, ya no van en publicación) |
-| `laminas_bg.wasm`: el motor de las láminas y los minijuegos (`memoria`) | Con la primera lámina o el primer minijuego | ≤ 120 KB [propuesta] (hoy, 113,2, con las láminas de las paradas 1 a 12; 6.15, punto 105). Juntos en un solo archivo eran 217,6: por eso se separaron [ME02] |
+| `laminas_bg.wasm`: el motor de las láminas y los minijuegos (`memoria`) | Con la primera lámina o el primer minijuego | ≤ 120 KB [propuesta] (hoy, 116,5, con las láminas de las paradas 1 a 13; 6.15, puntos 105 y 115). Juntos en un solo archivo eran 217,6: por eso se separaron [ME02] |
 | Fuentes al abrir: Archivo y Besley (subconjunto latino; `woff2`, que ya viene comprimido) | Al abrir | ≤ 90 KB (82,8 sin cursivas [medido en S11]) |
 | Fuentes diferidas: Recursive / Atkinson | Al mostrar el primer código / al activar la lectura fácil | ≤ 40 KB (39,0 recortada, 5.4.3 [medido en S11]) / ≤ 30 KB |
 | Fuente diferida: notas a lápiz (Recursive, `t-lapiz`) [usuario rev. 1.7] | Con la primera lámina que tenga notas | ≤ 25 KB [propuesta] (unos 22 [medido en S11]) |
@@ -6601,7 +6601,7 @@ la mano.
   distinguen tipos ni macros sin reglas propias), o aceptar ese peso. Se decide en AP10 con la portada
   real (S4).
 - **La primera pantalla pesa 287 KB** sin su arte, de los 430 que le quedan sin él [medido, 22-12-2026].
-  Lo que más se acerca a su límite es el WASM de las láminas: 113,2 de 120 KB (6.15, puntos 49, 82 y 105).
+  Lo que más se acerca a su límite es el WASM de las láminas: 116,5 de 120 KB (6.15, puntos 49, 82 y 105).
 - **El glosario tiene un solo término**, `mover`, de los ≈ 120: la colección crecerá al escribirlos.
 - **Las cursivas de Archivo y de Besley no se cargan** (unos 35 y 40 KB [medido en S11]): el navegador
   inclina la redonda [usuario rev. 1.7] (5.4.2).
@@ -7133,3 +7133,22 @@ el 16-12-2026 (7.12) y este capítulo ya las incorpora:
     miren: la insignia pide una sola forma. `J13m` tiene 59 líneas, porque un montaje lleva dentro la solución del escritorio letra por letra.
 113. **`derive` y `Copy` se preguntan con «¿Compila?».** E0382 no sirve para «arreglar» un `derive`: la ficha que se ve antes de contestar ya
     dice que el tipo no es `Copy`. Y `elegir_tipo` no sirve con `Vec` ni con `Option`, porque la verificación escribe cada valor con `{}`.
+114. **La Torre del Reloj (parada 13)** tiene su plan de 8 pantallas con el minijuego M4, 19 láminas, tres cajas, `J14` y cuatro escenas, con
+    decorado, ambiente y música propios. Como en las anteriores, son 12 ranuras suyas y 1, 2 y 2 mezcladas. Su JSON pesa 36,8 KB de 40.
+    Cambian los títulos de los ocho retos del temario, porque varios daban la respuesta. En R14.3 y R14.4 se llama a `mas_largo(&plano, &rumor)`,
+    sin `as_str()`, y la nota de R14.2 es más corta: así el código cabe en 60 columnas.
+115. **La lámina del hilo y los sellos (L17).** Hay dos dibujos. En el margen del código, un hilo de latón une la cinta del resultado con las de sus
+    dueños, y una marca dice hasta qué línea puede llegar. Y en la escena `sellos`, la firma va sobre la mesa del Escribano, con una anilla por
+    pase: se ponen los tres sellos de uno en uno y se ve qué anilla queda suelta (E0106) o atada a otro hilo. El motor pesa 116,5 KB de 120.
+116. **El código de las láminas se lee entero.** Dibujo y código iban a mitades, y una firma con hilos se cortaba a 1280. Ahora la columna del
+    código crece hasta el 58 % si alguna línea lo pide, sin dejar el dibujo en menos de 440 px. Vale para todas las paradas.
+117. **Láminas propias en la 13 (cambia K96).** La regla pedía un guion propio en todos los N2 y N3 de las paradas 5, 6 y 13. En la Torre faltarían
+    dieciséis, unos 6 KB más, y no caben en los 40. Se exige donde lo que cuenta es la cinta: C14.1 y C14.2, y los N3 de C14.3. En los demás se lee
+    una firma o un tipo, y usan la lámina de su concepto. En las paradas 5 y 6 no cambia nada.
+118. **Los errores sin número.** «Lifetime may not live long enough» no lleva artículo, y sale en R14.8. En los retos se declara como `sintaxis`, que
+    es como se llaman todos los que no lo llevan. Por eso su ficha de «Para aprender más» ya no dice que sean solo faltas de escritura.
+119. **`J14`.** Su plantilla no puede llevar la firma sin hilos, porque no compila (E0106), y el taller lo exige: trae un `'static` del Palanca, que
+    hay que quitar. Una de sus pruebas lee el resultado cuando la palabra ya no está: es la que distingue atar `contenido` de atar los dos.
+    `lines()` y `contains` no salen en ningún plan, y los explica la propia plantilla.
+120. **Dos cosas para quien escriba láminas.** `xtask contenido` avisa si una línea del código de un guion pasa de 60 columnas. Y si un parámetro se
+    llama igual que una variable de fuera, cada cinta se busca por su casillero, y no por el nombre.
