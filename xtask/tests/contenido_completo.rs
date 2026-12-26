@@ -1015,6 +1015,16 @@ fn un_reto_del_taller_mal_escrito() {
         ),
         (
             "montaje = \"J03m\"",
+            "sin_palabras = [\"for\"]",
+            "tiene que decir que no puede salir `for`",
+        ),
+        (
+            "montaje = \"J03m\"",
+            "sin_palabras = [\"vueltas\"]",
+            "usa `vueltas`, que está en `sin_palabras`",
+        ),
+        (
+            "montaje = \"J03m\"",
             "[escribir.capacidades]\nentorno = { A = \"b\" }",
             "solo un programa",
         ),

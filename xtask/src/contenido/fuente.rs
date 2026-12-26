@@ -1181,6 +1181,9 @@ pub struct Escribir {
     /// Cuántas pruebas `#[test]` tiene que escribir quien juega, como poco.
     #[serde(default)]
     pub pruebas_propias: u8,
+    /// Palabras de Rust que la solución no puede llevar: `["for", "while", "loop"]`. El enunciado tiene que decirlo.
+    #[serde(default)]
+    pub sin_palabras: Vec<String>,
     /// Se pueden añadir archivos propios (`mod pistas;`), como en el proyecto final.
     #[serde(default)]
     pub archivos_libres: bool,

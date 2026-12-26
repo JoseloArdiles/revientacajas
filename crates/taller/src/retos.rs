@@ -113,6 +113,9 @@ pub struct RetoTaller {
     pub pruebas_propias: u8,
     #[serde(default)]
     pub chapuzas: Vec<Chapuza>,
+    /// Palabras de Rust que la solución no puede llevar: `for`, en un reto que va de iteradores (`J16`).
+    #[serde(default)]
+    pub sin_palabras: Vec<String>,
     #[serde(default)]
     pub tiempo_por_prueba_ms: Option<u32>,
 }
@@ -251,6 +254,15 @@ impl RetoTaller {
             return Err(format!("Este reto no lleva el archivo `{}`.", sobra.ruta));
         }
         prefiltro::revisar_archivos(archivos)?;
+        let mut codigos = archivos.iter().map(|a| a.codigo.as_str());
+        if let Some((linea, palabra)) =
+            codigos.find_map(|c| prefiltro::buscar_palabra(c, &self.sin_palabras))
+        {
+            return Err(format!(
+                "**En este reto no puede salir `{palabra}`**, y está en la línea {linea}. Lo pide el \
+                 enunciado: el mismo trabajo se puede hacer de otra manera."
+            ));
+        }
         if self.forma == Forma::Funciones && firmas::trae_main(principal(archivos)) {
             return Err(
                 "**En este reto no escribas `fn main`: las pruebas traen la suya.** Escribe solo \
@@ -578,6 +590,7 @@ fn sin_reto() -> RetoTaller {
         pruebas: Vec::new(),
         pruebas_propias: 0,
         chapuzas: Vec::new(),
+        sin_palabras: Vec::new(),
         tiempo_por_prueba_ms: None,
     }
 }

@@ -45,6 +45,7 @@ fn reto(id: &str, forma: Forma, plantilla: &str, solucion: &str) -> RetoTaller {
         pruebas: Vec::new(),
         pruebas_propias: 0,
         chapuzas: Vec::new(),
+        sin_palabras: Vec::new(),
         tiempo_por_prueba_ms: None,
     }
 }
@@ -208,6 +209,16 @@ fn una_firma_cambiada_se_explica_sin_ensenar_el_arnes() {
     let con_main = format!("{J06_SOLUCION}\nfn main() {{}}\n");
     let rechazo = probar(&mesa, &j06(), &uno(&con_main), 1).rechazo.unwrap();
     assert!(rechazo.contains("no escribas `fn main`"), "{rechazo}");
+
+    // Un reto puede pedir que se haga sin alguna palabra: la solución del Jefe de `J06` lleva un `if`.
+    let sin_if = RetoTaller {
+        sin_palabras: vec!["if".into()],
+        ..j06()
+    };
+    let rechazo = probar(&mesa, &sin_if, &sin_if.solucion(), 1)
+        .rechazo
+        .unwrap();
+    assert!(rechazo.contains("no puede salir `if`"), "{rechazo}");
 }
 
 #[test]

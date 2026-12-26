@@ -148,6 +148,16 @@ fn revisar_tamano(bytes: usize, lineas: usize) -> Result<(), String> {
     Ok(())
 }
 
+/// La primera de esas `palabras` que sale en el código, y en qué línea. En los comentarios y en los textos no cuentan.
+pub fn buscar_palabra<'a>(codigo: &str, palabras: &'a [String]) -> Option<(usize, &'a str)> {
+    let fichas = fichas_utiles(codigo);
+    fichas.iter().find_map(|ficha| {
+        let nombre = nombre_ident(ficha)?;
+        let palabra = palabras.iter().find(|p| *p == nombre)?;
+        Some((ficha.linea, palabra.as_str()))
+    })
+}
+
 /// Lo que se mira ficha a ficha. `modulos`: los nombres que admiten `mod nombre;` sin cuerpo.
 fn revisar_fichas(codigo: &str, modulos: &[&str]) -> Result<(), String> {
     let fichas = fichas_utiles(codigo);
@@ -335,7 +345,7 @@ fn nombre_ident<'a>(ficha: &Ficha<'a>) -> Option<&'a str> {
 
 #[cfg(test)]
 mod pruebas {
-    use super::revisar;
+    use super::{buscar_palabra, revisar};
 
     fn rechaza(codigo: &str) {
         assert!(revisar(codigo).is_err(), "debería rechazar:\n{codigo}");
@@ -354,6 +364,15 @@ mod pruebas {
         rechaza("use std::include_str as leer;\nfn main() {}");
         rechaza("use std::env as e;\nfn main() { let p = e!(\"PATH\"); }");
         rechaza("#[doc = include_str!(\"x\")]\nfn main() {}");
+    }
+
+    #[test]
+    fn busca_palabras_solo_en_el_codigo() {
+        let palabras = ["for".to_string(), "loop".to_string()];
+        let busca = |codigo| buscar_palabra(codigo, &palabras);
+        let codigo = "// Sin for.\nfn f() {\n    for _ in 0..3 {}\n}\n";
+        assert_eq!(busca(codigo), Some((3, "for")));
+        assert_eq!(busca("fn f() { println!(\"for\"); let forma = 1; }"), None);
     }
 
     #[test]

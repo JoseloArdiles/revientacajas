@@ -1249,6 +1249,14 @@
           "description": "«Con red» (paradas 0 a 4): se juzga contra `aceptados`.",
           "type": "boolean"
         },
+        "sin_palabras": {
+          "default": [],
+          "description": "Palabras de Rust que la solución no puede llevar: `[\"for\", \"while\", \"loop\"]`. El enunciado tiene que decirlo.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "solucion": {
           "type": "string"
         },

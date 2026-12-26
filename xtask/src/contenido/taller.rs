@@ -91,6 +91,7 @@ pub fn reto_del_taller(f: &RetoFuente) -> Option<RetoTaller> {
                 codigo: i.codigo.clone(),
             })
             .collect(),
+        sin_palabras: t.sin_palabras.clone(),
         tiempo_por_prueba_ms: t.tiempo_por_prueba_ms,
     })
 }
@@ -176,6 +177,17 @@ pub fn validar_escribir(f: &RetoFuente, t: &Escribir, ruta: &str, problemas: &mu
         ("solucion", reto.solucion()),
     ] {
         validar_codigo(&reto, que, &archivos, ruta, problemas);
+    }
+    for palabra in &t.sin_palabras {
+        if !f.enunciado.contains(&format!("`{palabra}`")) {
+            let mensaje = format!("el enunciado tiene que decir que no puede salir `{palabra}`");
+            problemas.error(ruta, "[escribir].sin_palabras", mensaje);
+        }
+    }
+    let solucion = t.solucion.as_deref().unwrap_or_default();
+    if let Some((linea, palabra)) = prefiltro::buscar_palabra(solucion, &t.sin_palabras) {
+        let mensaje = format!("línea {linea}: usa `{palabra}`, que está en `sin_palabras`");
+        problemas.error(ruta, "[escribir].solucion", mensaje);
     }
     validar_forma(t, ruta, problemas);
     validar_pruebas(t, ruta, problemas);
