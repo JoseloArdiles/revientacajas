@@ -1,0 +1,10 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 9
+   Línea 9: El ensayo `una_cifra_escrita_bien` está en marcha. El ensayo `una_letra_en_la_clave` está en marcha.
+── Paso 2 · línea 10
+   Línea 10: El ensayo `una_cifra_escrita_bien` sale verde.
+── Paso 3 · línea 16
+   Línea 16: El ensayo `una_letra_en_la_clave` sale rojo. Error: "«B» no es una cifra".

@@ -11,6 +11,7 @@ use nucleo::contenido::Salida;
 
 use super::codigo::{self, Marcador};
 use super::distrito::DistritoFuente;
+use super::ensayos;
 use super::fuente::*;
 use super::leer::{Contenido, RetoLeido};
 use super::salida::{en_una_linea, misma_salida};
@@ -728,6 +729,7 @@ fn validar_verificacion(
             "`pruebas_pasan` y `pruebas_fallan` son solo de los retos de escribir",
         );
     }
+    validar_pruebas(v, f, ruta, problemas);
     if f.salida_de.is_some() {
         if f.tipo != TipoReto::PredecirSalida || v.resultado == Resultado::NoCompila {
             let mensaje = "solo en los predecir_salida que se ejecutan: es su respuesta";
@@ -759,6 +761,52 @@ fn validar_verificacion(
                 format!("«{aviso}» no es un nombre de aviso: unused_variables, unused_mut..."),
             );
         }
+    }
+}
+
+/// Un reto que se prueba con `cargo test` (`pruebas = "lista"`).
+fn validar_pruebas(v: &Verificacion, f: &RetoFuente, ruta: &str, problemas: &mut Problemas) {
+    use TipoReto::*;
+    let mut error = |campo: &str, mensaje: &str| problemas.error(ruta, campo, mensaje);
+    if v.pruebas.is_none() {
+        if v.ruta.is_some() || v.se_ve {
+            let mensaje = "`ruta` y `se_ve` van con `pruebas = \"lista\"` o `\"detalle\"`";
+            error("[verificacion].pruebas", mensaje);
+        }
+        return;
+    }
+    if matches!(f.tipo, Escribir | Encargo | ElegirTipo | Traza) {
+        let mensaje = "este tipo de reto no se prueba con `cargo test`";
+        error("[verificacion].pruebas", mensaje);
+    }
+    let codigo = f.codigo.as_deref().unwrap_or_default();
+    if !codigo.contains("#[test]") && f.tipo != Hueco {
+        error("codigo", "con `pruebas` tiene que haber algún `#[test]`");
+    }
+    if v.entrada.is_some() || !v.argumentos.is_empty() {
+        let mensaje = "sobran `entrada` y `argumentos`: a las pruebas no les llegan";
+        error("[verificacion]", mensaje);
+    }
+    // En los demás ya se ve o delataría la respuesta.
+    if v.se_ve && !matches!(f.tipo, OpcionMultiple | Senalar | Arreglar) {
+        let mensaje = "solo en opcion_multiple, senalar y arreglar";
+        error("[verificacion].se_ve", mensaje);
+    }
+    if v.se_ve && v.salida.is_none() {
+        error("[verificacion].se_ve", "no hay `salida` que enseñar");
+    }
+    if v.ruta
+        .as_deref()
+        .is_some_and(|r| !coincide(PATRON_RUTA_DE_PRUEBAS, r))
+    {
+        let mensaje = "es `src/main.rs`, `src/lib.rs` o `tests/<nombre>.rs`";
+        error("[verificacion].ruta", mensaje);
+    }
+    let suya = ensayos::ruta(f).unwrap_or_default();
+    let con_biblioteca = f.archivo.iter().any(|a| a.ruta == "src/lib.rs");
+    if con_biblioteca != suya.starts_with("tests/") {
+        let mensaje = "las pruebas de `tests/` van con un `[[archivo]]` con la `src/lib.rs` que usan, y las demás sin él";
+        error("[verificacion].ruta", mensaje);
     }
 }
 

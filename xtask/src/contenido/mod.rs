@@ -24,6 +24,7 @@ pub mod diferencias;
 pub mod directivas;
 pub mod distrito;
 pub mod ejecucion;
+pub mod ensayos;
 pub mod escena;
 pub mod escribano;
 pub mod esquema;

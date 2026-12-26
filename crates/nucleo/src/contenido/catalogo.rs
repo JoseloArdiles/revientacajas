@@ -351,6 +351,7 @@ impl Catalogo {
                     marcas: Vec::new(),
                 }),
                 archivos: Vec::new(),
+                ensayo: None,
                 dictamen: Some(dictamen),
                 avisos: Vec::new(),
                 pistas: Vec::new(),

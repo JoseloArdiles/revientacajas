@@ -58,6 +58,10 @@ pub enum BloquePlan {
         #[serde(skip_serializing_if = "std::ops::Not::not")]
         #[cfg_attr(feature = "ts", tsify(optional))]
         panico: bool,
+        /// Se prueba con `cargo test`, y `salida` es lo que dice.
+        #[serde(skip_serializing_if = "std::ops::Not::not")]
+        #[cfg_attr(feature = "ts", tsify(optional))]
+        ensayo: bool,
     },
     /// Una lámina con su manivela. O un minijuego, si `guion` es el suyo: `M1-carga-del-furgon`.
     Lamina {
@@ -85,7 +89,7 @@ pub enum BloquePlan {
 }
 json::variantes! {
     BloquePlan {
-        Texto { texto }, Dialogo { quien, texto }, Codigo { codigo, salida; errores, panico },
+        Texto { texto }, Dialogo { quien, texto }, Codigo { codigo, salida; errores, panico, ensayo },
         Lamina { guion, paso }, Pregunta { reto }, Regla { texto }, Escribano { texto },
         Simplificado { texto }, Cuaderno { texto }, Detalle { pista, texto }, Libro { seccion },
         Ferro { objetivo },

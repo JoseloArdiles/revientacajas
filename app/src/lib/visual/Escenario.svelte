@@ -155,6 +155,11 @@
 				const sellos = p.sellos.map((s, i) => `Sello ${i + 1}, ${SELLOS[s]}`);
 				return [p.titulo, ...cabos, ...sellos].join('. ');
 			}
+			case 'tarjeta': {
+				if (p.tarjeta !== 'ensayo') return undefined;
+				const como = p.estado === 'bien' ? 'sale verde' : p.estado === 'mal' ? 'sale rojo' : 'en marcha';
+				return [`Ensayo ${p.titulo.join('')}, ${como}`, ...p.detalle].join('. ');
+			}
 			case 'camino':
 				return p.cortado ? 'El camino se corta aquí' : 'El camino de la ruta';
 			default:

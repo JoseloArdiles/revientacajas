@@ -2082,6 +2082,21 @@
       ],
       "type": "object"
     },
+    "Pruebas": {
+      "description": "Cuánto se cuenta de lo que dice `cargo test`.",
+      "oneOf": [
+        {
+          "const": "lista",
+          "description": "Solo qué pruebas pasan y cuáles no.",
+          "type": "string"
+        },
+        {
+          "const": "detalle",
+          "description": "También el mensaje de las que fallan, con su `left` y su `right`.",
+          "type": "string"
+        }
+      ]
+    },
     "Razon": {
       "additionalProperties": false,
       "description": "Una razón de la pregunta del porqué.",
@@ -2397,6 +2412,10 @@
           "$ref": "#/definitions/PanicoEsperado",
           "description": "Si `panico`: la línea de `panicked at src/main.rs:L:C` y el mensaje."
         },
+        "pruebas": {
+          "$ref": "#/definitions/Pruebas",
+          "description": "El programa se prueba con `cargo test` en vez de ejecutarse. `salida` es lo que dice: una línea\n`test pruebas::suma ... ok` (o `FAILED`) por prueba, por orden alfabético, y con `detalle` también\nel mensaje de cada una que falla."
+        },
         "resultado": {
           "allOf": [
             {
@@ -2410,9 +2429,18 @@
           "description": "Si es `true` (lo normal), el código tiene el formato de `rustfmt` con `max_width = 72`.",
           "type": "boolean"
         },
+        "ruta": {
+          "description": "Con `pruebas`: dónde está el `codigo`. Si no se dice, `src/main.rs` si tiene `main` y, si no,\n`src/lib.rs`. Para las de integración, `tests/robo.rs` y un `[[archivo]]` con `src/lib.rs`.",
+          "pattern": "^(src/(main|lib)|tests/[a-z][a-z0-9_]*)\\.rs$",
+          "type": "string"
+        },
         "salida": {
           "description": "Si `compila` o `panico`: la salida exacta, entre `'''`. En `panico`, lo impreso antes.",
           "type": "string"
+        },
+        "se_ve": {
+          "description": "Con `pruebas`: lo que dice `cargo test` se enseña ya con la pregunta, debajo del código.",
+          "type": "boolean"
         }
       },
       "required": [

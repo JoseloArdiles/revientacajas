@@ -212,7 +212,9 @@
 		<ParteInspectora linea={dictamen.linea} mensaje={dictamen.mensaje} />
 	{:else if dictamen?.tipo === 'Compila' && cambiaElPrograma(reto.cuerpo) && !bien && respuesta}
 		<p>
-			Con {reto.cuerpo.tipo === 'CompletarMatch' ? 'esos patrones' : 'ese cambio'} compila, pero imprime otra cosa:
+			Con {reto.cuerpo.tipo === 'CompletarMatch' ? 'esos patrones' : 'ese cambio'} compila, pero {reto.ensayo
+				? 'cargo test dice'
+				: 'imprime'} otra cosa:
 		</p>
 		<SalidaTerminal salida={{ texto: dictamen.salida }} />
 	{:else if dictamen?.tipo === 'NoTermina'}

@@ -1,0 +1,48 @@
+# Guion G15-la-alarma-que-tiene-que-sonar: dos pruebas que esperan un pánico, y solo llega uno (C15.4).
+id = "G15-la-alarma-que-tiene-que-sonar"
+titulo = "La alarma que tiene que sonar"
+escena = "ensayos"
+codigo = '''
+fn abrir(giros: u32) -> u32 {
+    if giros > 9 {
+        panic!("La rueda se ha roto: demasiados giros");
+    }
+    giros
+}
+
+#[test]
+#[should_panic(expected = "demasiados giros")]
+fn la_rueda_se_rompe() {
+    abrir(12);
+}
+
+#[test]
+#[should_panic(expected = "se ha roto")]
+fn con_nueve_giros_aguanta() {
+    abrir(9);
+}
+'''
+resultado = { tipo = "compila", salida = "" }
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "ensayo", nombre = "la_rueda_se_rompe" },
+    { op = "ensayo", nombre = "con_nueve_giros_aguanta" },
+]
+narracion = "Estos dos ensayos llevan `#[should_panic]`: salen verdes si llega la inspectora."
+
+[[paso]]
+linea = 12
+ops = [
+    { op = "ensayo", nombre = "la_rueda_se_rompe", pasa = true, mensaje = '''panic message: "La rueda se ha roto: demasiados giros"
+expected substring: "demasiados giros"''' },
+]
+narracion = "Con 12 giros hay pánico. Además, su mensaje lleva dentro el trozo que pide `expected`: verde."
+
+[[paso]]
+linea = 18
+ops = [
+    { op = "ensayo", nombre = "con_nueve_giros_aguanta", pasa = false, mensaje = '''note: test did not panic as expected''' },
+]
+narracion = "Con 9 giros la rueda aguanta, y no llega nadie. El ensayo esperaba un pánico que no ha habido: rojo."

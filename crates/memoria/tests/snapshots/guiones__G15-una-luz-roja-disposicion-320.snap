@@ -1,0 +1,21 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G15-una-luz-roja a 320 de ancho, 150 de alto
+── Paso 1 · línea 9
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 304×134
+   j1             tarjeta Ensayo «bonus_con_tres_intentos»   (18, 36) 284×30 halo
+   j2             tarjeta Ensayo «bonus_sin_intentos»        (18, 74) 284×30 halo
+── Paso 2 · línea 11
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 304×134
+   j1             tarjeta Ensayo «bonus_con_tres_intentos»   (18, 36) 284×30 halo
+   j2             tarjeta Ensayo «bonus_sin_intentos»        (18, 74) 284×30
+── Paso 3 · línea 16
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 304×134
+   j1             tarjeta Ensayo «bonus_con_tres_intentos»   (18, 36) 284×30
+   j2             tarjeta Ensayo «bonus_sin_intentos»        (18, 74) 284×60 halo
+── Paso 4 · línea 2
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 304×134
+   j1             tarjeta Ensayo «bonus_con_tres_intentos»   (18, 36) 284×30
+   j2             tarjeta Ensayo «bonus_sin_intentos»        (18, 74) 284×60 halo

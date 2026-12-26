@@ -1,0 +1,17 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G15-la-alarma-que-tiene-que-sonar a 320 de ancho, 210 de alto
+── Paso 1 · línea 10
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 304×194
+   j1             tarjeta Ensayo «la_rueda_se_rompe»         (18, 36) 284×30 halo
+   j2             tarjeta Ensayo «con_nueve_giros_aguanta»   (18, 74) 284×30 halo
+── Paso 2 · línea 12
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 304×194
+   j1             tarjeta Ensayo «la_rueda_se_rompe»         (18, 36) 284×90 halo
+   j2             tarjeta Ensayo «con_nueve_giros_aguanta»   (18, 134) 284×30
+── Paso 3 · línea 18
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 304×194
+   j1             tarjeta Ensayo «la_rueda_se_rompe»         (18, 36) 284×90
+   j2             tarjeta Ensayo «con_nueve_giros_aguanta»   (18, 134) 284×60 halo

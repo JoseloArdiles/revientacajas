@@ -48,7 +48,7 @@
 	<div class="codigo">
 		<CodigoLeible codigo={bloque.codigo} etiqueta="Ejemplo" marcas={marcas.length > 0 ? marcas : undefined} />
 		{#if bloque.salida !== undefined}
-			<p>Esto es lo que imprime:</p>
+			<p>Esto es lo que {#if bloque.ensayo}dice <code translate="no">cargo test</code>{:else}imprime{/if}:</p>
 			<SalidaTerminal salida={{ texto: bloque.salida, panico: bloque.panico }} />
 		{/if}
 		{#each porArticulo(errores) as suyos, i (i)}

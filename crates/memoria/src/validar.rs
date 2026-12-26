@@ -157,6 +157,11 @@ pub fn validar(guion: &Guion) -> Vec<String> {
         }
     }
 
+    // Las pruebas no se recorren línea a línea: empiezan todas a la vez, y de cada una se cuenta cómo acaba.
+    if guion.escena == "ensayos" {
+        return problemas;
+    }
+
     // Cobertura (garantía 5): cada línea con código tiene un paso o un motivo para saltarla. Un paso
     // cubre su sentencia entera, y entrar en una función, la firma.
     let mut cubiertas = vec![false; lineas.len()];

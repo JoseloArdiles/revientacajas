@@ -38,6 +38,9 @@
 		| 'suelta'
 		| 'sello'
 		| 'sello-no'
+		| 'en-marcha'
+		| 'verde'
+		| 'roja'
 		| 'dueno'
 		| 'visita'
 		| 'obra'
@@ -77,6 +80,8 @@
 			} else if (pieza.clase === 'casillero' && pieza.compuesto === 'telegrama') salen.add('telegrama');
 			else if (pieza.clase === 'tarjeta' && pieza.tarjeta === 'tubo') {
 				salen.add(pieza.estado === 'falta' ? 'sin-salida' : 'tubo');
+			} else if (pieza.clase === 'tarjeta' && pieza.tarjeta === 'ensayo') {
+				salen.add(pieza.estado === 'bien' ? 'verde' : pieza.estado === 'mal' ? 'roja' : 'en-marcha');
 			} else if (pieza.clase === 'selector') {
 				salen.add(pieza.titulo.startsWith('Result<') ? 'telegrama' : pieza.apartado ? 'apartado' : 'selector');
 			}
@@ -297,6 +302,17 @@
 			'El círculo vacío: con esta firma, esa regla no tiene nada que hacer.'
 		],
 		[
+			'en-marcha',
+			'Ensayo en marcha',
+			'Tres puntos en la luz: la prueba ha empezado y todavía no ha acabado. Van varias a la vez.'
+		],
+		['verde', 'Ensayo verde, `ok`', 'Una ✓ en la luz: la prueba ha pasado.'],
+		[
+			'roja',
+			'Ensayo rojo, `FAILED`',
+			'Una ✕ en la luz: la prueba ha fallado. Debajo, lo que dice, con lo distinto subrayado.'
+		],
+		[
 			'dueno',
 			'Dueño',
 			'Contorno grueso: la variable tiene un valor y es suyo. Si el valor está en la consigna, lleva además la llave de su taquilla.'
@@ -450,6 +466,15 @@
 				{:else if forma === 'sello' || forma === 'sello-no'}
 					<circle class={{ relleno: forma === 'sello' }} cx="32" cy="22" r="11" />
 					<path class="cifra" d="M29 18l4 -2v12" />
+				{:else if forma === 'en-marcha'}
+					<circle cx="32" cy="22" r="11" />
+					<path d="M27 22h.1M32 22h.1M37 22h.1" />
+				{:else if forma === 'verde'}
+					<circle cx="32" cy="22" r="11" />
+					<path class="visto" d="M27 22l4 5l7 -10" />
+				{:else if forma === 'roja'}
+					<circle class="mal" cx="32" cy="22" r="11" />
+					<path class="mal" d="M28 18l8 8m0 -8l-8 8" />
 				{:else if forma === 'libre'}
 					<path class="trazos" d="M20 12h24v18H20z" />
 				{:else if forma === 'percha'}

@@ -22,6 +22,7 @@
 	// Una respuesta escrita con palabras: «La respuesta» del resultado, y la que se eligió.
 	import CodigoLeible from '#lib/codigo/CodigoLeible.svelte';
 	import Texto from '#lib/texto/Texto.svelte';
+	import { conEnsayo } from './ensayo.ts';
 	import { lineaDeFicha } from './huecos.ts';
 	import SalidaTerminal from './SalidaTerminal.svelte';
 
@@ -32,6 +33,8 @@
 		respuesta: Respuesta;
 	}
 	let { cuerpo, fichas, respuesta }: Props = $props();
+
+	const esEnsayo = conEnsayo();
 
 	const opciones = $derived.by((): string[] => {
 		if (cuerpo.tipo !== 'OpcionMultiple') return [];
@@ -103,8 +106,9 @@
 	</p>
 {:else if salida}
 	<p>
-		{#if cuerpo.tipo === 'Compila'}<strong>Sí, compila</strong>, y esto es lo que imprime:{:else}Esto es
-			lo que imprime:{/if}
+		{#if cuerpo.tipo === 'Compila'}<strong>Sí, compila</strong>, y esto es lo que
+		{:else}Esto es lo que
+		{/if}{esEnsayo() ? 'dice cargo test' : 'imprime'}:
 	</p>
 	<SalidaTerminal {salida} />
 {/if}

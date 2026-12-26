@@ -61,8 +61,11 @@ pub enum CuandoEscena {
     Tras {
         caja: CajaId,
     },
-    /// No sale sola: hay que encontrarla.
-    Secreta,
+    /// No sale sola: hay que encontrarla en la ficha de su distrito, desde que se llega o desde que se abre esa caja.
+    Secreta {
+        #[serde(skip_serializing_if = "Option::is_none")]
+        tras: Option<CajaId>,
+    },
     /// Lo que hay dentro de la cámara del Banco Central. Solo hay una.
     Giro,
     /// Lo que pasa después del reto final. Solo hay una.
@@ -70,7 +73,7 @@ pub enum CuandoEscena {
 }
 json::variantes! {
     CuandoEscena {
-        AlLlegar, AlTerminar, AntesDe { caja }, Tras { caja }, Secreta, Giro, Epilogo,
+        AlLlegar, AlTerminar, AntesDe { caja }, Tras { caja }, Secreta { tras }, Giro, Epilogo,
     }
 }
 
@@ -79,6 +82,7 @@ impl CuandoEscena {
     pub fn caja(&self) -> Option<&CajaId> {
         match self {
             CuandoEscena::AntesDe { caja } | CuandoEscena::Tras { caja } => Some(caja),
+            CuandoEscena::Secreta { tras } => tras.as_ref(),
             _ => None,
         }
     }
@@ -93,7 +97,7 @@ impl CuandoEscena {
             CuandoEscena::AntesDe { .. } => 3,
             CuandoEscena::AlTerminar => 4,
             CuandoEscena::Epilogo => 5,
-            CuandoEscena::Secreta => 6,
+            CuandoEscena::Secreta { .. } => 6,
         }
     }
 }
@@ -212,14 +216,15 @@ mod pruebas {
         }
     }
 
-    fn todos_los_momentos() -> [CuandoEscena; 7] {
+    fn todos_los_momentos() -> [CuandoEscena; 8] {
         let caja = || CajaId("00-estacion-del-norte/taquilla".into());
         [
             CuandoEscena::AlLlegar,
             CuandoEscena::AlTerminar,
             CuandoEscena::AntesDe { caja: caja() },
             CuandoEscena::Tras { caja: caja() },
-            CuandoEscena::Secreta,
+            CuandoEscena::Secreta { tras: None },
+            CuandoEscena::Secreta { tras: Some(caja()) },
             CuandoEscena::Giro,
             CuandoEscena::Epilogo,
         ]
@@ -258,6 +263,6 @@ mod pruebas {
         let preguntas: Vec<&str> = escena.preguntas().map(|r| r.0.as_str()).collect();
         assert_eq!(preguntas, ["R00.1"]);
         assert_eq!(escena.cuando.caja(), Some(&caja));
-        assert_eq!(CuandoEscena::Secreta.caja(), None);
+        assert_eq!(CuandoEscena::Secreta { tras: None }.caja(), None);
     }
 }

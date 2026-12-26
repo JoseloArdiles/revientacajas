@@ -1,0 +1,10 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 10
+   Línea 10: El ensayo `aviso_en_plural` está en marcha. El ensayo `aviso_en_singular` está en marcha.
+── Paso 2 · línea 11
+   Línea 11: El ensayo `aviso_en_plural` sale verde. panic message: "No se puede repartir entre cero ladrones", expected substring: "cero ladrones".
+── Paso 3 · línea 17
+   Línea 17: El ensayo `aviso_en_singular` sale rojo. panic message: "No se puede repartir entre cero ladrones", expected substring: "cero ladrón".

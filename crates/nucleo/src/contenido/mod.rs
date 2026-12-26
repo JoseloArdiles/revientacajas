@@ -31,7 +31,7 @@ pub use indice::{
     Caja, CajaId, ClaseCaja, Concepto, ConceptoId, Malentendido, Ranura, Renombres, SeccionLibro,
 };
 pub use plan::{BloquePlan, PantallaPlan, PlanDelJefe};
-pub use reto::{ArchivoExtra, CodigoMarcado, Marca, Nivel, Personaje, Pista, Plataforma};
+pub use reto::{ArchivoExtra, CodigoMarcado, Ensayo, Marca, Nivel, Personaje, Pista, Plataforma};
 pub use reto::{
     Conocida, Cuerpo, Dictamen, Ejemplo, ErrorRustc, FilaTipos, FilaTraza, Hueco, Linea,
     ModoRespuesta,

@@ -19,6 +19,7 @@
 	//   a trazos y con una ✕ si no lleva a ninguna parte;
 	// - la báscula: candado si se bloquea, flecha en redondo si da la vuelta, visto si cabe.
 	import type { Nodo } from '#lib/nucleo/laminas.ts';
+	import Ensayo from './Ensayo.svelte';
 	import Firma from './Firma.svelte';
 	import Gremio from './Gremio.svelte';
 	import { apretado } from './medidas.ts';
@@ -318,6 +319,8 @@
 	<Firma {nodo} />
 {:else if p.clase === 'tarjeta' && DE_LAS_VIAS.has(p.tarjeta)}
 	<Vias {nodo} />
+{:else if p.clase === 'tarjeta' && p.tarjeta === 'ensayo'}
+	<Ensayo {nodo} />
 {:else if p.clase === 'tarjeta' && p.tarjeta === 'tubo'}
 	<!-- El tubo neumático: baja al mostrador de quien llamó o, si la firma no promete nada, se queda sin salida. -->
 	<g class="tubo {p.estado}">

@@ -26,7 +26,7 @@ impl Partida {
         let mut suyas = catalogo.escenas_de(parada);
         suyas.find(|escena| {
             let sale_sola = match &escena.cuando {
-                CuandoEscena::Secreta => false,
+                CuandoEscena::Secreta { .. } => false,
                 // Presentar una caja que ya se ha abierto no tiene gracia.
                 CuandoEscena::AntesDe { .. } => !self.se_abrio_su_caja(catalogo, escena),
                 _ => true,
@@ -35,17 +35,35 @@ impl Partida {
         })
     }
 
+    /// La que está escondida en una parada y ya se puede encontrar.
+    pub(super) fn escena_escondida<'a>(
+        &self,
+        catalogo: &'a Catalogo,
+        parada: Parada,
+    ) -> Option<&'a Escena> {
+        let mut suyas = catalogo.escenas_de(parada);
+        suyas.find(|escena| {
+            matches!(escena.cuando, CuandoEscena::Secreta { .. })
+                && !self.escena_vista(&escena.id)
+                && self.ha_llegado(catalogo, parada, escena)
+        })
+    }
+
     /// ¿Ha llegado su momento? Cuando llega, ya no se va.
     fn ha_llegado(&self, catalogo: &Catalogo, parada: Parada, escena: &Escena) -> bool {
         match &escena.cuando {
-            CuandoEscena::AlLlegar | CuandoEscena::Secreta => self.parada_abierta(catalogo, parada),
+            CuandoEscena::AlLlegar | CuandoEscena::Secreta { tras: None } => {
+                self.parada_abierta(catalogo, parada)
+            }
             CuandoEscena::AntesDe { caja } => {
                 let se_puede_empezar = catalogo
                     .caja(caja)
                     .is_some_and(|c| !self.bloqueada(catalogo, c));
                 se_puede_empezar || self.se_abrio_su_caja(catalogo, escena)
             }
-            CuandoEscena::Tras { .. } => self.se_abrio_su_caja(catalogo, escena),
+            CuandoEscena::Tras { .. } | CuandoEscena::Secreta { .. } => {
+                self.se_abrio_su_caja(catalogo, escena)
+            }
             CuandoEscena::AlTerminar => self.terminada(parada),
             CuandoEscena::Giro => self.historia.camara_abierta,
             CuandoEscena::Epilogo => self.historia.final_superado,

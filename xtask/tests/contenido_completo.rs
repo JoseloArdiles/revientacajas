@@ -1232,6 +1232,75 @@ fn lo_que_solo_se_ve_con_rustc() {
     );
 }
 
+/// Los retos de La Maqueta no se ejecutan: se pasan sus pruebas, y su salida es la lista de `cargo test`.
+#[test]
+fn un_reto_se_prueba_como_con_cargo_test() {
+    let programa = "fn main() {\n    let vueltas = 1;\n    println!(\"{}\", vueltas * 2);\n}\n";
+    let con_pruebas = |de: &str, a: &str| {
+        Mini::completo()
+            .cambia(&reto("R03.1"), programa, CON_PRUEBAS)
+            .cambia(
+                &reto("R03.1"),
+                "salida = \"2\"",
+                "pruebas = \"lista\"\nsalida = '''\ntest una_vuelta ... FAILED\n'''",
+            )
+            .cambia(&reto("R03.1"), de, a)
+    };
+    con_pruebas("pruebas = \"lista\"\n", "ruta = \"src/lib.rs\"\n")
+        .dice("[verificacion].pruebas", "van con `pruebas = \"lista\"`");
+    con_pruebas("#[test]\n", "").dice("codigo", "algún `#[test]`");
+    con_pruebas(
+        "pruebas = \"lista\"",
+        "pruebas = \"lista\"\nruta = \"tests/robo.rs\"",
+    )
+    .dice("[verificacion].ruta", "van con un `[[archivo]]`");
+
+    // El núcleo sabe que se prueba, y qué archivo es.
+    let catalogo = cargado(con_pruebas("titulo", "titulo"));
+    let suyo = catalogo.reto(&RetoId("R03.1".into())).unwrap();
+    let ensayo = suyo.ensayo.as_ref().unwrap();
+    assert_eq!((ensayo.ruta.as_str(), &ensayo.dice), ("src/lib.rs", &None));
+
+    let Some(entorno) = con_rustc() else {
+        return;
+    };
+    let revisar = |mini: Mini| -> Vec<String> {
+        let mut validado = mini.validado();
+        assert_eq!(
+            validado.problemas.errores(),
+            0,
+            "{:#?}",
+            validado.mensajes()
+        );
+        let distrito = &mut validado.contenido.distritos[0];
+        distrito.retos.retain(|r| r.fuente.id == "R03.1");
+        let opciones = verificar::Opciones {
+            hilos: 4,
+            repo: validado.carpeta.path().to_path_buf(),
+            instantaneas: None,
+        };
+        let resumen = verificar::verificar(&validado.contenido, &entorno, &opciones);
+        let lista = resumen.problemas.lista.iter();
+        lista.map(|p| p.to_string()).collect()
+    };
+    let lista = revisar(con_pruebas("titulo", "titulo"));
+    assert!(lista.is_empty(), "{lista:#?}");
+    let lista = revisar(con_pruebas("vuelta ... FAILED", "vuelta ... ok"));
+    assert_eq!(lista.len(), 1, "{lista:#?}");
+    assert!(lista[0].contains("FAILED"), "{lista:#?}");
+}
+
+const CON_PRUEBAS: &str = "\
+fn doble(vueltas: u32) -> u32 {
+    vueltas * 2
+}
+
+#[test]
+fn una_vuelta() {
+    assert_eq!(doble(1), 3);
+}
+";
+
 // ---------------------------------------------------------------------------------------------
 // Las órdenes de quien escribe retos
 // ---------------------------------------------------------------------------------------------
@@ -1371,6 +1440,7 @@ fn el_plan_del_jefe_llega_en_piezas() {
         salida,
         errores,
         panico: false,
+        ensayo: false,
     } = codigo
     else {
         panic!("{codigo:#?}");
@@ -1616,6 +1686,40 @@ fn el_codigo_del_plan_se_comprueba_con_rustc() {
         assert_eq!(lista.len(), 1, "{lista:#?}");
         assert!(lista[0].contains(mensaje), "«{mensaje}» en {lista:#?}");
     }
+
+    // Un bloque que se prueba con `cargo test`: aquí, con lo que dice entero.
+    let antes = PLAN_DEL_JEFE.split("```rust salida\n").nth(1).unwrap();
+    let antes = antes.split("\n:::pantalla").next().unwrap();
+    let antes = format!("```rust salida\n{antes}");
+    let con = |dice: &str| format!("```rust pruebas\n{CON_PRUEBAS}```\n\n```text\n{dice}```\n");
+    let bien = "\
+running 1 test
+test una_vuelta ... FAILED
+
+failures:
+
+---- una_vuelta stdout ----
+panicked at src/lib.rs:7:5:
+assertion `left == right` failed
+  left: 2
+ right: 3
+
+failures:
+    una_vuelta
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+";
+    let lista = revisar(&antes, &con(bien));
+    assert!(lista.is_empty(), "{lista:#?}");
+    let lista = revisar(&antes, &con("test una_vuelta ... FAILED\n"));
+    assert!(lista.is_empty(), "{lista:#?}");
+    let lista = revisar(&antes, &con("test una_vuelta ... ok\n"));
+    assert_eq!(lista.len(), 1, "{lista:#?}");
+    let plan = plan_de(Mini::completo().cambia(PLAN, &antes, &con(bien)));
+    assert!(matches!(
+        &plan.pantallas[0].bloques[2],
+        BloquePlan::Codigo { ensayo: true, salida: Some(dice), .. } if dice == bien
+    ));
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1730,7 +1834,13 @@ fn cuando_toca_cada_escena() {
     let caja = |id: &str| CajaId(id.into());
     for (escrito, cuando) in [
         ("\"al_terminar\"", CuandoEscena::AlTerminar),
-        ("\"secreta\"", CuandoEscena::Secreta),
+        ("\"secreta\"", CuandoEscena::Secreta { tras: None }),
+        (
+            "{ secreta = \"segunda\" }",
+            CuandoEscena::Secreta {
+                tras: Some(caja("03-calle-de-prueba/segunda")),
+            },
+        ),
         ("\"giro\"", CuandoEscena::Giro),
         ("\"epilogo\"", CuandoEscena::Epilogo),
         (

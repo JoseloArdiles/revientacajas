@@ -898,34 +898,38 @@ impl Mesa<'_> {
     // Los ensayos y la máquina
     // -----------------------------------------------------------------------------------------
 
-    fn ensayo(&mut self, nombre: &str, pasa: bool, mensaje: Option<&str>) -> Hecho {
-        self.tablero(ClaseTablero::Ensayos, "ensayo")?;
+    /// Una prueba empieza o, si ya estaba en marcha, acaba.
+    fn ensayo(&mut self, nombre: &str, pasa: Option<bool>, mensaje: Option<&str>) -> Hecho {
         self.solo_si_compila("ensayo")?;
-        if pasa && mensaje.is_some() {
-            return Err(mal!("`{nombre}` pasa: no hay ningún mensaje de error"));
-        }
-        let fila = self.fila_nueva();
-        let como = match (pasa, mensaje) {
-            (true, _) => "sale bien".into(),
-            (false, Some(m)) => format!("sale mal: {m}"),
-            (false, None) => "sale mal".to_string(),
+        let tablero = self.tablero(ClaseTablero::Ensayos, "ensayo")?;
+        let puesta = tablero.tarjetas.iter().position(|t| t.titulo == nombre);
+        let (estado, como) = match pasa {
+            None => (EstadoTarjeta::Activa, "está en marcha"),
+            Some(true) => (EstadoTarjeta::Bien, "sale verde"),
+            Some(false) => (EstadoTarjeta::Mal, "sale rojo"),
         };
-        self.tarjeta(
-            Tarjeta {
-                id: Id::new(),
-                clase: ClaseTarjeta::Ensayo,
-                titulo: nombre.into(),
-                detalle: mensaje.unwrap_or(if pasa { "bien" } else { "mal" }).into(),
-                estado: if pasa {
-                    EstadoTarjeta::Bien
-                } else {
-                    EstadoTarjeta::Mal
-                },
-                fila,
-                sangria: 0,
-            },
-            format!("El ensayo `{nombre}` {como}."),
-        );
+        let detalle = mensaje.unwrap_or_default().trim_end();
+        let mut frase = format!("El ensayo `{nombre}` {como}.");
+        if !detalle.is_empty() {
+            frase = format!("{frase} {}.", detalle.replace('\n', ", "));
+        }
+        if let Some(tarjeta) = puesta.and_then(|n| tablero.tarjetas.get_mut(n)) {
+            tarjeta.estado = estado;
+            tarjeta.detalle = detalle.into();
+            let id = tarjeta.id.clone();
+            self.cambio(&id, frase);
+            return Ok(());
+        }
+        let tarjeta = Tarjeta {
+            id: Id::new(),
+            clase: ClaseTarjeta::Ensayo,
+            titulo: nombre.into(),
+            detalle: detalle.into(),
+            estado,
+            fila: self.fila_nueva(),
+            sangria: 0,
+        };
+        self.tarjeta(tarjeta, frase);
         Ok(())
     }
 

@@ -25,6 +25,7 @@
 	import * as textos from '#lib/textos.ts';
 	import AlAbrirla from './AlAbrirla.svelte';
 	import { ControlDeCerradura, pistaGratis } from './cerradura.svelte.ts';
+	import { ponEnsayo } from './ensayo.ts';
 	import Mesa from './Mesa.svelte';
 	import Pistas from './Pistas.svelte';
 	import { relato } from './relato.ts';
@@ -80,6 +81,7 @@
 	let botonDePistas = $state<HTMLButtonElement>();
 
 	const foto = $derived(control.foto);
+	ponEnsayo(() => !!foto.reto?.ensayo);
 	const caja = $derived(control.caja.caja);
 	const ronda = $derived(control.caja.ronda);
 	const parada = $derived(juego.vista?.paradas.find((p) => p.parada === caja?.parada));
@@ -481,7 +483,7 @@
 		<Papel tipo="chuleta" etiqueta="Chuleta: un caso parecido">
 			<h2 class="caso">Un caso parecido</h2>
 			<CodigoLeible codigo={chuleta.ejemplo.codigo} etiqueta="Código de la chuleta" />
-			<p>Y esto es lo que imprime:</p>
+			<p>Y esto es lo que {foto.reto?.ensayo ? 'dice cargo test' : 'imprime'}:</p>
 			<SalidaTerminal salida={{ texto: chuleta.ejemplo.salida, panico: false }} />
 		</Papel>
 	{/if}

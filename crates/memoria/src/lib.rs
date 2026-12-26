@@ -72,4 +72,4 @@ pub use minijuegos::{
 pub use resolver::{ErrorGuion, PasoResuelto, Resuelto, resolver};
 pub use traza::{Pregunta, tabla};
 pub use validar::validar;
-pub use verificar::{Ejecucion, ErrorCompilador, Fin, Realidad, Veredicto, verificar};
+pub use verificar::{Ejecucion, EnsayoReal, ErrorCompilador, Fin, Realidad, Veredicto, verificar};

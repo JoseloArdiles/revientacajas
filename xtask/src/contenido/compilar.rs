@@ -22,6 +22,7 @@ use super::Problemas;
 use super::codigo;
 use super::correccion;
 use super::ejecucion::Diag;
+use super::ensayos;
 use super::escribano::Traductor;
 use super::ficha;
 use super::fuente::{self, *};
@@ -100,6 +101,14 @@ pub fn compilar(
                 biblioteca: a.biblioteca.clone(),
             })
             .collect(),
+        ensayo: ensayos::ruta(f).map(|ruta| nc::Ensayo {
+            ruta,
+            dice: f
+                .verificacion
+                .as_ref()
+                .filter(|v| v.se_ve)
+                .and_then(|v| v.salida.clone()),
+        }),
         dictamen,
         avisos: lo_que_dijo.avisos(f),
         pistas: f

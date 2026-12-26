@@ -131,6 +131,25 @@ Los errores se declaran **exactos**: ni falta ni sobra ninguno. Los avisos tambi
 un aviso (`unused_variables`, por ejemplo), o arreglas el código o lo declaras con
 `avisos = ["unused_variables"]` y lo explicas.
 
+**Si el programa se prueba con `cargo test`** (La Maqueta), no se ejecuta: se pasan sus `#[test]`. Entonces `salida`
+es la lista de pruebas, por orden alfabético, como la da `cargo test`:
+
+```toml
+[verificacion]
+resultado = "compila"          # aunque alguna prueba falle
+pruebas = "lista"              # o "detalle": también lo que dice cada una que falla
+salida = '''
+test tests::con_nueve_giros_aguanta ... ok
+test tests::la_rueda_se_rompe - should panic ... FAILED
+'''
+```
+
+Escribe lo que crees que saldrá y pasa `--verificar`: si no es eso, su mensaje trae lo que sale. El código va sin `fn
+main` y en pantalla se llama `src/lib.rs`. Con `se_ve = true`, esa lista se enseña con la pregunta (en opción múltiple,
+señalar y arreglar). Para una prueba de fuera, `ruta = "tests/robo.rs"` y la biblioteca en un `[[archivo]]`. Si quien
+juega completa o monta la prueba, pon `etiquetas = ["prueba-propia"]`: cuenta para una insignia. En un `plan.md`, el
+bloque es ` ```rust pruebas `, seguido de otro ` ```text ` con lo que dice.
+
 ### 5. La tabla del tipo
 
 Para «¿Compila?» (`tipo = "compila"`) van siempre los dos lados, compile o no: 3 o 4 motivos en
@@ -326,7 +345,8 @@ Ni siquiera ha mirado el número: se lo sabe de memoria.
 ```
 
 - **`cuando`** es `"al_llegar"`, `"al_terminar"`, `"secreta"`, `"giro"`, `"epilogo"`, o depende de una caja
-  del distrito, con el `id` que tiene en `distrito.toml`: `{ antes_de = "consigna" }` o `{ tras = "J05" }`.
+  del distrito, con el `id` que tiene en `distrito.toml`: `{ antes_de = "consigna" }`, `{ tras = "J05" }` o
+  `{ secreta = "consigna" }`, que se puede encontrar cuando se abre esa caja.
   Hay un solo `giro` y un solo `epilogo`.
 - **`:::dialogo`** dice quién habla (`jefe`, `reme`, `tuerto`, `palanca`, `montero` o `escribano`) y, si
   quieres, con qué cara: `neutral`, `contento`, `preocupado`, `sorprendido`, `pensativo` o `serio`. Solo el
@@ -339,8 +359,8 @@ Ni siquiera ha mirado el número: se lo sabe de memoria.
 - **`:::pregunta R14.1`** va sola en su línea, sin cierre, y pregunta un reto como los del plan del Jefe: N1,
   del mismo distrito y de los que se responden en la web. No da botín, y aunque no encaje se sigue.
 
-Cada escena sale sola una vez, cuando toca, y se puede volver a ver desde el Cuaderno. Las `secreta` no salen
-solas: hay que encontrarlas. Ninguna impide abrir una caja, así que no cuentes en ellas nada que haga falta
+Cada escena sale sola una vez, cuando toca, y se puede volver a ver desde el Cuaderno. Las secretas no salen
+solas: en la ficha del distrito hay un botón pequeño con su título, hasta que se ven. Ninguna impide abrir una caja, así que no cuentes en ellas nada que haga falta
 para jugar.
 
 Frases cortas: a partir de 40 palabras por bocadillo, avisa. Todo lo comprueba `cargo xtask contenido`.

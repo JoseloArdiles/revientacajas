@@ -4,6 +4,7 @@
 	import type { Snippet } from 'svelte';
 	import { juego } from '#lib/estado/juego.svelte.ts';
 	import type { Motor, Respuesta } from '#lib/nucleo/motor.ts';
+	import { ponEnsayo } from './ensayo.ts';
 	import Mesa from './Mesa.svelte';
 	import { relato } from './relato.ts';
 	import Resultado from './Resultado.svelte';
@@ -36,6 +37,7 @@
 	let mesa = $state<Mesa>();
 
 	const reto = $derived(motor.pregunta(id, semilla));
+	ponEnsayo(() => !!reto?.ensayo);
 
 	async function otraVez() {
 		resuelto = undefined;

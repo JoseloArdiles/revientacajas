@@ -22,6 +22,7 @@
 	import { alEmpezar, conHuecos, conZonas, huecosDe, idDeHueco } from './huecos.ts';
 	import { textoDe } from './orden.ts';
 	import Reto from './Reto.svelte';
+	import SalidaTerminal from './SalidaTerminal.svelte';
 	import { esAtajo } from './teclas.ts';
 	import { loQuePasa, type Borrador, type Resuelto, type VerLamina } from './tipos.ts';
 	import Ventanuco from './Ventanuco.svelte';
@@ -258,13 +259,19 @@
 		{#if hayCodigo}
 			<div class="codigo">
 				{#if codigo}
-					{#if reto.archivos.length > 0}<p class="ruta"><Icono nombre="archivo" />src/main.rs</p>{/if}
+					{#if reto.archivos.length > 0 || reto.ensayo}
+						<p class="ruta"><Icono nombre="archivo" />{reto.ensayo?.ruta ?? 'src/main.rs'}</p>
+					{/if}
 					<CodigoLeible {codigo} {marcas} {seleccion} {huecos} bind:valores />
 				{/if}
 				{#each reto.archivos as { ruta, codigo: suyo } (ruta)}
 					<p class="ruta"><Icono nombre="archivo" />{ruta}</p>
 					<CodigoLeible codigo={suyo.trimEnd()} marcas={[]} etiqueta={`Archivo ${ruta}`} />
 				{/each}
+				{#if reto.ensayo?.dice}
+					<p class="ruta">Lo que dice cargo test</p>
+					<SalidaTerminal salida={{ texto: reto.ensayo.dice }} />
+				{/if}
 			</div>
 		{/if}
 

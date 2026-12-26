@@ -1,0 +1,10 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 6
+   Línea 6: El ensayo `el_cartel_dice_la_hora` está en marcha.
+── Paso 2 · línea 7
+   Línea 7: El ensayo `el_cartel_dice_la_hora` sale rojo. left: "Turno 3 a las 02:15", right: "Turno 3 a las 02:51".
+── Paso 3 · línea 2
+   Línea 2: El ensayo `el_cartel_dice_la_hora` sale rojo. left: "Turno 3 a las 02:15", right: "Turno 3 a las 02:51".

@@ -1,0 +1,50 @@
+pub fn repartir(botin: u32, ladrones: u32) -> (u32, u32) {
+    if ladrones == 0 {
+        panic!("cero ladrones: no hay a quien pagar");
+    }
+    (botin / ladrones, 0)
+}
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+
+    #[test]
+    fn exacto() {
+        assert_eq!(repartir(300, 3), (100, 0));
+    }
+
+    #[test]
+    fn sobra_una() {
+        assert_eq!(repartir(301, 3), (100, 1), "sobra {}", 1);
+    }
+
+    #[test]
+    #[should_panic(expected = "cero ladrones")]
+    fn sin_banda() {
+        repartir(10, 0);
+    }
+
+    #[test]
+    #[should_panic(expected = "cero ladrón")]
+    fn otra_sin_banda() {
+        repartir(10, 0);
+    }
+
+    #[test]
+    #[should_panic]
+    fn no_entra() {
+        repartir(10, 2);
+    }
+
+    #[test]
+    fn con_error() -> Result<(), String> {
+        Err("sin planos".to_string())
+    }
+
+    #[test]
+    fn otra() {
+        assert_ne!(2, 2);
+        assert!(repartir(1, 1).0 > 3);
+    }
+}

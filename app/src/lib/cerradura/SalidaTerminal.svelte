@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Lo que imprime un programa, en una terminal pequeña. Los saltos de línea y los espacios cuentan.
 	import type { Salida } from '#lib/nucleo/motor.ts';
+	import { trozosDeEnsayo } from './ensayo.ts';
 
 	let { salida, mostrarEspacios = false }: { salida: Salida; mostrarEspacios?: boolean } = $props();
 
@@ -11,7 +12,10 @@
 </script>
 
 <span class="salida">
-	{#if texto}<span class="terminal" translate="no">{texto}</span>{:else}<em>No imprime nada</em>{/if}
+	{#if texto}<span class="terminal" translate="no"
+			>{#each trozosDeEnsayo(texto) as { texto: trozo, como }, i (i)}{#if como}<strong class={como}>{trozo}</strong
+					>{:else}{trozo}{/if}{/each}</span
+		>{:else}<em>No imprime nada</em>{/if}
 	{#if salida.panico}<em>y se detiene con un error al ejecutar (pánico)</em>{/if}
 </span>
 
@@ -31,5 +35,11 @@
 		white-space: pre-wrap;
 		overflow-wrap: anywhere;
 		hyphens: none;
+	}
+	.ok {
+		color: var(--exito);
+	}
+	.FAILED {
+		color: var(--error);
 	}
 </style>

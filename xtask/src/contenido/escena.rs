@@ -22,8 +22,8 @@
 //! :::
 //! ````
 //!
-//! `cuando` es `al_llegar`, `al_terminar`, `{ antes_de = "caja" }`, `{ tras = "caja" }`, `secreta`, `giro`
-//! o `epilogo`. Las directivas son `dialogo`, `eleccion`, `acotacion` y `detalle`, que llevan algo dentro, y
+//! `cuando` es `al_llegar`, `al_terminar`, `{ antes_de = "caja" }`, `{ tras = "caja" }`, `secreta`,
+//! `{ secreta = "caja" }` (se puede encontrar cuando se abre esa caja), `giro` o `epilogo`. Las directivas son `dialogo`, `eleccion`, `acotacion` y `detalle`, que llevan algo dentro, y
 //! `pregunta`, que va sola en su línea: `:::pregunta R14.1`.
 
 use std::collections::BTreeMap;
@@ -70,7 +70,7 @@ const EXPRESIONES: [(&str, Expresion); 6] = [
 const MOMENTOS: [(&str, CuandoEscena); 5] = [
     ("al_llegar", CuandoEscena::AlLlegar),
     ("al_terminar", CuandoEscena::AlTerminar),
-    ("secreta", CuandoEscena::Secreta),
+    ("secreta", CuandoEscena::Secreta { tras: None }),
     ("giro", CuandoEscena::Giro),
     ("epilogo", CuandoEscena::Epilogo),
 ];
@@ -184,7 +184,7 @@ pub fn leer(
     let cuando = leer_cuando(cabecera.cuando.get_ref(), distrito).unwrap_or_else(|mensaje| {
         problemas.error(ruta, en_la_linea(linea_de_cuando), mensaje);
         // Da igual cuál: con un error, el contenido no se compila. Así se revisa también el resto.
-        CuandoEscena::Secreta
+        CuandoEscena::Secreta { tras: None }
     });
     let mut lector = Lector {
         lineas,
@@ -221,6 +221,7 @@ fn leer_cuando(valor: &Value, distrito: &str) -> Result<CuandoEscena, String> {
         match momento.as_str() {
             "antes_de" => Some(CuandoEscena::AntesDe { caja }),
             "tras" => Some(CuandoEscena::Tras { caja }),
+            "secreta" => Some(CuandoEscena::Secreta { tras: Some(caja) }),
             _ => None,
         }
     };
@@ -230,7 +231,7 @@ fn leer_cuando(valor: &Value, distrito: &str) -> Result<CuandoEscena, String> {
     suelto.or_else(de_una_caja).ok_or_else(|| {
         let momentos = MOMENTOS.map(|(nombre, _)| format!("\"{nombre}\""));
         format!(
-            "`cuando` es {}, {{ antes_de = \"caja\" }} o {{ tras = \"caja\" }}",
+            "`cuando` es {}, {{ antes_de = \"caja\" }}, {{ tras = \"caja\" }} o {{ secreta = \"caja\" }}",
             momentos.join(", ")
         )
     })

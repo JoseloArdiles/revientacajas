@@ -1,0 +1,10 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 10
+   Línea 10: El ensayo `la_rueda_se_rompe` está en marcha. El ensayo `con_nueve_giros_aguanta` está en marcha.
+── Paso 2 · línea 12
+   Línea 12: El ensayo `la_rueda_se_rompe` sale verde. panic message: "La rueda se ha roto: demasiados giros", expected substring: "demasiados giros".
+── Paso 3 · línea 18
+   Línea 18: El ensayo `con_nueve_giros_aguanta` sale rojo. note: test did not panic as expected.

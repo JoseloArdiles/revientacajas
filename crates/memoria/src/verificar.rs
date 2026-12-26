@@ -23,8 +23,25 @@ pub struct Realidad {
     pub programa: Option<Ejecucion>,
     /// La sonda, si el guion la lleva. `Err`: por qué no se pudo ejecutar.
     pub sonda: Option<Result<Ejecucion, String>>,
-    /// Cada `#[test]` del programa y si pasa, en la escena `ensayos`.
-    pub ensayos: Vec<(String, bool)>,
+    /// Cada `#[test]` del programa, en la escena `ensayos`.
+    pub ensayos: Vec<EnsayoReal>,
+}
+
+/// Un `#[test]` del programa y cómo acaba.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct EnsayoReal {
+    /// Como lo llama `cargo test`, con su módulo: `pruebas::suma`.
+    pub nombre: String,
+    pub pasa: bool,
+    /// Lo que dice `cargo test` de él, para compararlo con lo que enseña el guion. `None`: no se sabe.
+    pub dice: Option<String>,
+}
+
+impl EnsayoReal {
+    /// En el guion basta con el nombre, sin el módulo.
+    fn se_llama(&self, nombre: &str) -> bool {
+        self.nombre == nombre || self.nombre.rsplit("::").next() == Some(nombre)
+    }
 }
 
 /// Lo que imprimió un programa y cómo terminó.
@@ -273,36 +290,56 @@ fn lo_que_imprime(
     }
 }
 
-/// Las operaciones `ensayo` cuentan lo que pasa con cada `#[test]`, sin inventarse ninguno ni
-/// callarse los que salen rojos.
-fn los_ensayos(guion: &Guion, ensayos: &[(String, bool)], problemas: &mut Vec<String>) {
+/// Las operaciones `ensayo` cuentan lo que pasa con cada `#[test]`, sin inventarse ninguno ni lo que
+/// dice, y sin callarse los que salen rojos.
+fn los_ensayos(guion: &Guion, ensayos: &[EnsayoReal], problemas: &mut Vec<String>) {
     let mut contados = Vec::new();
     for (_, op) in operaciones(guion) {
-        let Op::Ensayo { nombre, pasa, .. } = op else {
+        let Op::Ensayo {
+            nombre,
+            pasa,
+            mensaje,
+        } = op
+        else {
             continue;
         };
-        contados.push(nombre);
-        // `cargo test` los llama por su ruta, `pruebas::suma`; en el guion basta con el nombre.
-        match ensayos
-            .iter()
-            .find(|(n, _)| n == nombre || n.rsplit("::").next() == Some(nombre))
-        {
-            Some((_, real)) if real == pasa => {}
-            Some((_, real)) => problemas.push(format!(
-                "el ensayo `{nombre}` sale {} y el guion dice que {}",
-                verde_o_rojo(*real),
-                verde_o_rojo(*pasa)
-            )),
-            None => problemas.push(format!(
+        let Some(real) = ensayos.iter().find(|e| e.se_llama(nombre)) else {
+            problemas.push(format!(
                 "el ensayo `{nombre}` no está entre los `#[test]` del programa"
-            )),
+            ));
+            continue;
+        };
+        // Sin resultado todavía: está en marcha.
+        let Some(pasa) = pasa else { continue };
+        contados.push(nombre);
+        if real.pasa != *pasa {
+            problemas.push(format!(
+                "el ensayo `{nombre}` sale {} y el guion dice que {}",
+                verde_o_rojo(real.pasa),
+                verde_o_rojo(*pasa)
+            ));
+        }
+        let Some(dice) = &real.dice else { continue };
+        for linea in mensaje.iter().flat_map(|m| m.lines()) {
+            // «test did not panic as expected at src/main.rs:16:4»: dónde ya se ve en el código.
+            let sin_lugar =
+                |l: &str| l.split(" at src/").next().unwrap_or(l).trim() == linea.trim();
+            if !dice
+                .lines()
+                .any(|l| l.trim() == linea.trim() || sin_lugar(l))
+            {
+                problemas.push(format!(
+                    "el ensayo `{nombre}` no dice «{}». Dice: «{dice}»",
+                    linea.trim()
+                ));
+            }
         }
     }
-    for (nombre, pasa) in ensayos {
-        let corto = nombre.rsplit("::").next().unwrap_or(nombre);
-        if !pasa && !contados.iter().any(|c| *c == nombre || *c == corto) {
+    for real in ensayos {
+        if !real.pasa && !contados.iter().any(|c| real.se_llama(c)) {
             problemas.push(format!(
-                "el ensayo `{nombre}` sale rojo y el guion no lo cuenta"
+                "el ensayo `{}` sale rojo y el guion no lo cuenta",
+                real.nombre
             ));
         }
     }

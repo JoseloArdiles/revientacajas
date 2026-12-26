@@ -1,0 +1,50 @@
+# Guion G15-cero-ladrones: dos trozos de mensaje, y uno no está (C15.4). Es el programa de R15.3.
+id = "G15-cero-ladrones"
+titulo = "Dos trozos del mismo aviso"
+escena = "ensayos"
+codigo = '''
+fn repartir(botin: u32, ladrones: u32) -> u32 {
+    if ladrones == 0 {
+        panic!("No se puede repartir entre cero ladrones");
+    }
+    botin / ladrones
+}
+
+#[test]
+#[should_panic(expected = "cero ladrones")]
+fn aviso_en_plural() {
+    repartir(100, 0);
+}
+
+#[test]
+#[should_panic(expected = "cero ladrón")]
+fn aviso_en_singular() {
+    repartir(100, 0);
+}
+'''
+resultado = { tipo = "compila", salida = "" }
+
+[[paso]]
+linea = 10
+ops = [
+    { op = "ensayo", nombre = "aviso_en_plural" },
+    { op = "ensayo", nombre = "aviso_en_singular" },
+]
+narracion = "Los dos ensayos reparten entre cero ladrones, y los dos esperan un pánico."
+hipotesis = "¿Qué trozo del mensaje busca cada uno?"
+
+[[paso]]
+linea = 11
+ops = [
+    { op = "ensayo", nombre = "aviso_en_plural", pasa = true, mensaje = '''panic message: "No se puede repartir entre cero ladrones"
+expected substring: "cero ladrones"''' },
+]
+narracion = "El trozo «cero ladrones» está en el mensaje, tal cual. No hace falta que `expected` lo diga entero: verde."
+
+[[paso]]
+linea = 17
+ops = [
+    { op = "ensayo", nombre = "aviso_en_singular", pasa = false, mensaje = '''panic message: "No se puede repartir entre cero ladrones"
+expected substring: "cero ladrón"''' },
+]
+narracion = "Aquí también hay pánico, pero «cero ladrón» no aparece en ese mensaje: rojo. Se mira letra a letra, y la tilde cuenta."

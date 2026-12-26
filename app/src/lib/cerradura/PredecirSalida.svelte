@@ -1,10 +1,12 @@
 <script lang="ts">
 	// T02, predecir la salida. En el nivel 1 se elige entre varias; en los demás, se escribe tal cual.
+	import { conEnsayo } from './ensayo.ts';
 	import Opciones from './Opciones.svelte';
 	import type { PropsDeReto } from './tipos.ts';
 
 	let { cuerpo, resuelto, alCambiar }: PropsDeReto<'PredecirSalida'> = $props();
 
+	const esEnsayo = conEnsayo();
 	let elegida = $state<number | undefined>();
 	let texto = $state('');
 	let panico = $state(false);
@@ -45,7 +47,7 @@
 
 {#if eligiendo}
 	<Opciones
-		etiqueta="Lo que imprime"
+		etiqueta={esEnsayo() ? 'Lo que dice cargo test' : 'Lo que imprime'}
 		grupos={[{ opciones: cuerpo.salidas.map((salida) => ({ salida })) }]}
 		elegidas={elegida === undefined ? [] : [elegida]}
 		alElegir={([cual]) => (elegida = cual)}

@@ -46,6 +46,9 @@ pub struct Reto {
     /// Los demás archivos del programa, si tiene más de uno.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub archivos: Vec<ArchivoExtra>,
+    /// Si no se ejecuta con `cargo run`, sino que se prueba con `cargo test`: la salida es lo que dice.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ensayo: Option<Ensayo>,
     /// Lo que pasa de verdad con `codigo`, con la respuesta canónica en sus huecos.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dictamen: Option<Dictamen>,
@@ -69,7 +72,7 @@ pub struct Reto {
 }
 json::campos! {
     Reto {
-        id, titulo, nivel, conceptos, plataformas, revision, personaje, enunciado, codigo, dictamen,
+        id, titulo, nivel, conceptos, plataformas, revision, personaje, enunciado, codigo, ensayo, dictamen,
         explicacion, libro, guion, cuerpo; etiquetas, archivos, avisos, pistas, porque
     }
 }
@@ -286,6 +289,18 @@ pub struct ArchivoExtra {
     pub biblioteca: Option<String>,
 }
 json::campos! { ArchivoExtra { ruta, codigo, biblioteca } }
+
+/// Un reto que se prueba con `cargo test`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "ts", derive(tsify::Tsify))]
+pub struct Ensayo {
+    /// Dónde está el código: `"src/lib.rs"`, `"tests/robo.rs"`...
+    pub ruta: String,
+    /// Lo que dice `cargo test` del código tal como está, si se enseña con la pregunta.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dice: Option<String>,
+}
+json::campos! { Ensayo { ruta, dice } }
 
 // ---------------------------------------------------------------------------------------------
 // Lo que dijo rustc

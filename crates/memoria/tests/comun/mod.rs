@@ -6,10 +6,12 @@ use std::path::{Path, PathBuf};
 
 use memoria::guion::{ArchivoDelGuion, ErrorDeclarado, LineaSinPaso, ResultadoDeclarado};
 use memoria::{
-    Ejecucion, ErrorCompilador, Fin, Guion, Op, Paso, Realidad, Veredicto, leer_toml, validar,
+    Ejecucion, EnsayoReal, ErrorCompilador, Fin, Guion, Op, Paso, Realidad, Veredicto, leer_toml,
+    validar,
 };
 use taller::compilar::{Archivo, Opciones, compilar_archivos};
 use taller::ejecutar::Ejecutor;
+use taller::propias::{PruebaPropia, ResultadoPropia};
 use taller::{EstadoTaller, FinPrograma, Rustc, buscar_rustc};
 
 /// Lee todos los guiones `.toml` de una carpeta, ordenados por nombre (para que todo sea
@@ -190,7 +192,7 @@ impl Caso {
 /// Compila y ejecuta un guion con el taller: el programa, su sonda y sus ensayos.
 pub fn realidad(rustc: &Rustc, ejecutor: &Ejecutor, guion: &Guion) -> Realidad {
     let (veredicto, mut programa) =
-        compilar_y_ejecutar(rustc, ejecutor, &guion.codigo, &guion.archivos);
+        compilar_y_ejecutar(rustc, ejecutor, &guion.programa(), &guion.archivos);
     if guion.optimizado && programa.is_some() {
         programa = Some(ejecutar_optimizado(rustc, ejecutor, guion));
     }
@@ -203,7 +205,13 @@ pub fn realidad(rustc: &Rustc, ejecutor: &Ejecutor, guion: &Guion) -> Realidad {
     let ensayos = if guion.escena == "ensayos" {
         let informe = taller::propias::probar(rustc, &guion.codigo);
         let pruebas = informe.pruebas.iter();
-        pruebas.map(|(p, r)| (p.nombre.clone(), r.pasa())).collect()
+        let ensayo = |(p, r): &(PruebaPropia, ResultadoPropia)| EnsayoReal {
+            nombre: p.nombre.clone(),
+            pasa: r.pasa(),
+            // Sus mensajes los compara `cargo xtask contenido --verificar`.
+            dice: None,
+        };
+        pruebas.map(ensayo).collect()
     } else {
         Vec::new()
     };

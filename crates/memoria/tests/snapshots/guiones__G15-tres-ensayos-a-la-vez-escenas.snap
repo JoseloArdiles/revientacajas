@@ -1,0 +1,12 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+── Paso 1 · línea 5
+   Línea 5: El ensayo `no_se_corta_ninguna` está en marcha. El ensayo `se_corta_la_mitad` está en marcha. El ensayo `se_cortan_todas` está en marcha.
+── Paso 2 · línea 12
+   Línea 12: El ensayo `se_corta_la_mitad` sale verde.
+── Paso 3 · línea 17
+   Línea 17: El ensayo `se_cortan_todas` sale verde.
+── Paso 4 · línea 7
+   Línea 7: El ensayo `no_se_corta_ninguna` sale verde.

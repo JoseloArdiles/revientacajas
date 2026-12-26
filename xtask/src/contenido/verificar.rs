@@ -18,6 +18,7 @@ use super::Problemas;
 use super::cache::Cache;
 use super::codigo;
 use super::ejecucion::{self, Corrida, Encargo, Entorno, Hecho, Programa};
+use super::ensayos::Ensayo;
 use super::fuente::*;
 use super::instantaneas;
 use super::laminas::{self, Verificadas};
@@ -46,6 +47,9 @@ pub enum Espera {
     NoCompila,
 }
 
+/// El programa, si se prueba, lo que se teclea y sus argumentos: dos trabajos con lo mismo se hacen una vez.
+type LoQueSeHace<'a> = (&'a Programa, Option<&'a Ensayo>, &'a str, &'a [String]);
+
 /// Un programa que hay que compilar para comprobar un reto.
 #[derive(Debug, Clone)]
 pub struct Trabajo {
@@ -54,6 +58,8 @@ pub struct Trabajo {
     /// Dónde está en el TOML, para el mensaje.
     pub campo: String,
     pub programa: Programa,
+    /// Si el reto se prueba con `cargo test`, eso es lo que se hace, y no ejecutar `programa`.
+    pub ensayo: Option<Ensayo>,
     pub entrada: String,
     pub argumentos: Vec<String>,
     pub espera: Espera,
@@ -64,6 +70,19 @@ pub struct Trabajo {
 }
 
 impl Trabajo {
+    fn hacer(&self, entorno: &Entorno, encargo: Encargo) -> Hecho {
+        if let Some(ensayo) = &self.ensayo {
+            return ensayo.hacer(entorno);
+        }
+        ejecucion::compilar_y_ejecutar(
+            entorno,
+            &self.programa,
+            &self.entrada,
+            &self.argumentos,
+            encargo,
+        )
+    }
+
     fn encargo(&self) -> Encargo {
         match &self.espera {
             Espera::Compila | Espera::NoCompila => Encargo {
@@ -187,11 +206,12 @@ pub fn verificar(contenido: &Contenido, entorno: &Entorno, opciones: &Opciones) 
 
     // 7 a 9. Compilar y ejecutar, sin repetir programas iguales.
     let mut unicos: Vec<(&Trabajo, Encargo)> = Vec::new();
-    let mut indice: HashMap<(&Programa, &str, &[String]), usize> = HashMap::new();
+    let mut indice: HashMap<LoQueSeHace, usize> = HashMap::new();
     let mut de_trabajo: Vec<usize> = Vec::new();
     for trabajo in &todos {
         let clave = (
             &trabajo.programa,
+            trabajo.ensayo.as_ref(),
             trabajo.entrada.as_str(),
             trabajo.argumentos.as_slice(),
         );
@@ -208,13 +228,7 @@ pub fn verificar(contenido: &Contenido, entorno: &Entorno, opciones: &Opciones) 
     }
     resumen.compilaciones = unicos.len();
     let hechos = en_paralelo(&unicos, opciones.hilos, |(trabajo, encargo)| {
-        ejecucion::compilar_y_ejecutar(
-            entorno,
-            &trabajo.programa,
-            &trabajo.entrada,
-            &trabajo.argumentos,
-            *encargo,
-        )
+        trabajo.hacer(entorno, *encargo)
     });
     resumen.compilaciones_nativas = hechos.iter().filter(|h| !h.nativo.is_empty()).count();
 
@@ -290,13 +304,7 @@ pub fn verificar(contenido: &Contenido, entorno: &Entorno, opciones: &Opciones) 
 
 /// Compila y, si hace falta, ejecuta uno solo.
 pub fn hacer(entorno: &Entorno, trabajo: &Trabajo) -> Hecho {
-    ejecucion::compilar_y_ejecutar(
-        entorno,
-        &trabajo.programa,
-        &trabajo.entrada,
-        &trabajo.argumentos,
-        trabajo.encargo(),
-    )
+    trabajo.hacer(entorno, trabajo.encargo())
 }
 
 /// Hace `trabajo` con cada cosa, repartidas entre varios hilos. Los resultados salen en su orden.
@@ -349,6 +357,7 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
             Trabajo {
                 nombre,
                 campo,
+                ensayo: Ensayo::del_reto(f, &codigo),
                 programa: Programa::del_reto(f, codigo),
                 entrada: entrada.clone(),
                 argumentos: argumentos.clone(),
@@ -403,6 +412,7 @@ pub fn trabajos(reto: &RetoLeido, problemas: &mut Problemas) -> Vec<Trabajo> {
             // Es otro programa: no lleva los archivos del reto.
             lista.push(Trabajo {
                 programa: Programa::suelto(codigo.clone()),
+                ensayo: trabajo.ensayo.as_ref().map(|e| e.con_otro(codigo)),
                 ..trabajo
             });
         }

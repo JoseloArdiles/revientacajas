@@ -1,0 +1,25 @@
+---
+source: crates/memoria/tests/guiones.rs
+expression: texto
+---
+G15-el-vigilante a 320 de ancho, 150 de alto
+── Paso 1 · línea 16
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 304×134
+   j1             tarjeta Ensayo «codigo_sin_repetidos»      (18, 36) 284×30 halo
+   j2             tarjeta Ensayo «codigo_con_repetidos»      (18, 74) 284×30 halo
+── Paso 2 · línea 23
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 304×134
+   j1             tarjeta Ensayo «codigo_sin_repetidos»      (18, 36) 284×30
+   j2             tarjeta Ensayo «codigo_con_repetidos»      (18, 74) 284×30 halo
+── Paso 3 · línea 18
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 304×134
+   j1             tarjeta Ensayo «codigo_sin_repetidos»      (18, 36) 284×60 halo
+   j2             tarjeta Ensayo «codigo_con_repetidos»      (18, 104) 284×30
+── Paso 4 · línea 4
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 304×134
+   j1             tarjeta Ensayo «codigo_sin_repetidos»      (18, 36) 284×60 halo
+   j2             tarjeta Ensayo «codigo_con_repetidos»      (18, 104) 284×30
+── Paso 5 · línea 3
+   zona-tablero   zona «Ensayos (pruebas)»                   (8, 8) 304×134
+   j1             tarjeta Ensayo «codigo_sin_repetidos»      (18, 36) 284×60 halo
+   j2             tarjeta Ensayo «codigo_con_repetidos»      (18, 104) 284×30

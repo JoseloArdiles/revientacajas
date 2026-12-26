@@ -138,6 +138,9 @@ impl Partida {
             escena_pendiente: self
                 .escena_pendiente(catalogo, parada)
                 .map(|escena| escena.id.clone()),
+            escena_escondida: self
+                .escena_escondida(catalogo, parada)
+                .map(|escena| escena.id.clone()),
             escenas_vistas: catalogo
                 .escenas_de(parada)
                 .filter(|escena| self.escena_vista(&escena.id))

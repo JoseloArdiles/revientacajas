@@ -40,7 +40,7 @@ fn escenas(distrito: &str) -> Vec<Escena> {
             de("a_despedida", AlTerminar, &[]),
             de("b_presentacion", antes_de("01/fuerte"), &[1]),
             de("c_brindis", tras("01/hucha"), &[]),
-            de("d_escondida", Secreta, &[3]),
+            de("d_escondida", Secreta { tras: None }, &[3]),
             de("e_llegada", AlLlegar, &[4]),
         ],
         "02-metro" => vec![de("al_metro", AlLlegar, &[5])],
@@ -202,13 +202,36 @@ fn las_secretas_no_salen_solas_y_piden_la_parada_abierta() {
     );
 
     let (indice, mut archivos) = ciudad_por_partes(|_| {});
-    archivos[1].escenas = vec![de("en_el_tunel", CuandoEscena::Secreta, &[])];
+    archivos[1].escenas = vec![de("en_el_tunel", CuandoEscena::Secreta { tras: None }, &[])];
     ciudad.catalogo = Catalogo::nuevo(indice).unwrap();
     ciudad.catalogo.cargar(archivos.swap_remove(1)).unwrap();
     let error = ciudad.error(escena("en_el_tunel"));
     assert_eq!(error.to_string(), "Esa escena todavía no toca.");
     ciudad.terminar(&[1]);
     ciudad.hacer(escena("en_el_tunel"));
+}
+
+/// Una secreta puede esperar a que se abra una caja. Hasta que se ve, la ficha del distrito dice que está ahí.
+#[test]
+fn una_escena_secreta_se_encuentra_despues_de_su_caja() {
+    let mut ciudad = ciudad();
+    let (indice, mut archivos) = ciudad_por_partes(|_| {});
+    let cuando = CuandoEscena::Secreta {
+        tras: Some(CajaId("01/hucha".into())),
+    };
+    archivos[0].escenas = vec![de("a_solas", cuando, &[])];
+    ciudad.catalogo = Catalogo::nuevo(indice).unwrap();
+    ciudad.catalogo.cargar(archivos.swap_remove(0)).unwrap();
+    assert_eq!(ciudad.parada(UNO).escena_escondida, None);
+    let error = ciudad.error(escena("a_solas"));
+    assert_eq!(error.to_string(), "Esa escena todavía no toca.");
+
+    ciudad.terminar(&[1]);
+    assert_eq!(pendiente(&ciudad, UNO), None);
+    let escondida = ciudad.parada(UNO).escena_escondida;
+    assert_eq!(escondida.as_deref(), Some("a_solas"));
+    ciudad.hacer(escena("a_solas"));
+    assert_eq!(ciudad.parada(UNO).escena_escondida, None);
 }
 
 /// Nunca hace falta descargar otro distrito para saber qué toca.

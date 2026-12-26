@@ -111,6 +111,7 @@ mod pruebas {
             enunciado: String::new(),
             codigo: None,
             archivos: Vec::new(),
+            ensayo: None,
             dictamen: None,
             avisos: Vec::new(),
             pistas: Vec::new(),

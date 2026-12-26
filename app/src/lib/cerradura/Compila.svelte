@@ -2,6 +2,7 @@
 	// T03, ¿compila? Siempre son dos números: el lado del dial (compila o no) y la posición (qué imprime o por
 	// qué no compila). En el nivel 3 hay un tercero: la línea donde el Escribano pondrá la marca, que se toca
 	// en el propio código.
+	import { conEnsayo } from './ensayo.ts';
 	import Opciones from './Opciones.svelte';
 	import type { PropsDeReto } from './tipos.ts';
 
@@ -11,6 +12,7 @@
 	}
 	let { cuerpo, resuelto, alCambiar, linea }: Props = $props();
 
+	const esEnsayo = conEnsayo();
 	let elegida = $state<number | undefined>();
 	const deCompila = $derived(cuerpo.salidas.length);
 	const pideLinea = $derived(cuerpo.pide_linea && elegida !== undefined && elegida >= deCompila);
@@ -49,7 +51,10 @@
 <Opciones
 	etiqueta="Tu respuesta"
 	grupos={[
-		{ titulo: 'Sí, compila, e imprime', opciones: cuerpo.salidas.map((salida) => ({ salida })) },
+		{
+			titulo: esEnsayo() ? 'Sí, compila, y cargo test dice' : 'Sí, compila, e imprime',
+			opciones: cuerpo.salidas.map((salida) => ({ salida }))
+		},
 		{ titulo: 'No compila, porque', opciones: cuerpo.motivos.map((texto) => ({ texto })) }
 	]}
 	elegidas={elegida === undefined ? [] : [elegida]}

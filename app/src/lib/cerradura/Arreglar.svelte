@@ -2,6 +2,7 @@
 	// T06, arreglar el error. El programa no compila y su ficha del Escribano ya está abierta: es el enunciado. En
 	// el nivel 2 se elige el arreglo; en el 3 se escribe, solo dentro de las zonas marcadas del código.
 	import type { Ficha } from '#lib/nucleo/motor.ts';
+	import { conEnsayo } from './ensayo.ts';
 	import type { EnLosHuecos } from './Hueco.svelte';
 	import { arreglosEnPalabras, enOrden } from './huecos.ts';
 	import MensajeRustc from './MensajeRustc.svelte';
@@ -16,6 +17,7 @@
 	}
 	let { cuerpo, resuelto, alCambiar, huecos, fichas }: Props = $props();
 
+	const esEnsayo = conEnsayo();
 	const eligiendo = $derived(cuerpo.modo === 'Elegir');
 	let elegido = $state<number>();
 
@@ -55,7 +57,9 @@
 {#if !resuelto}
 	<!-- Con dos errores, el Escribano entrega dos fichas. -->
 	{#each cuerpo.errores as error, i (i)}<MensajeRustc {error} />{/each}
-	<p class="meta">Cuando esté arreglado, imprimirá:</p>
+	<p class="meta">
+		Cuando esté arreglado, {#if esEnsayo()}<code translate="no">cargo test</code> dirá:{:else}imprimirá:{/if}
+	</p>
 	<SalidaTerminal salida={{ texto: cuerpo.salida_esperada }} />
 {/if}
 

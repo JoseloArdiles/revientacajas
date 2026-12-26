@@ -6,6 +6,8 @@
 //! Los tipos de este archivo son el formato del guion tal como se escribe en TOML (6.9.11). Rechazan
 //! los campos desconocidos: un `varible = "botin"` mal escrito es un error, no un campo ignorado.
 
+use std::borrow::Cow;
+
 use serde::{Deserialize, Serialize};
 
 /// Un guion completo.
@@ -49,6 +51,17 @@ json::campos! {
     Guion {
         id, titulo, escena, codigo, resultado, sonda, simplificado, pasos = "paso";
         optimizado, lineas_sin_paso, archivos
+    }
+}
+
+impl Guion {
+    /// Lo que se compila como `src/main.rs`. A una función con sus pruebas, que en la lámina va suelta, le falta el `main`.
+    pub fn programa(&self) -> Cow<'_, str> {
+        if self.escena == "ensayos" && !self.codigo.contains("fn main(") {
+            Cow::Owned(format!("{}\nfn main() {{}}\n", self.codigo))
+        } else {
+            Cow::Borrowed(&self.codigo)
+        }
     }
 }
 
@@ -770,10 +783,12 @@ pub enum Op {
     Salir { de: String },
 
     // -- Escenas `ensayos` y `maquina` --------------------------------------------------------
-    /// Una prueba (`#[test]`): verde o roja.
+    /// Una prueba (`#[test]`): primero en marcha, sin `pasa`, y después verde o roja. `mensaje` son las líneas que se
+    /// enseñan de lo que dice `cargo test`: `left: 0` y `right: 10`, o `panic message:` y `expected substring:`.
     Ensayo {
         nombre: String,
-        pasa: bool,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pasa: Option<bool>,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         mensaje: Option<String>,
     },

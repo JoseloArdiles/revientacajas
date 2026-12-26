@@ -1,0 +1,49 @@
+# Guion G15-tres-ensayos-a-la-vez: tres pruebas que empiezan juntas y acaban en otro orden (C15.1). Las tres pasan.
+id = "G15-tres-ensayos-a-la-vez"
+titulo = "Tres ensayos a la vez"
+escena = "ensayos"
+codigo = '''
+fn sin_cable(alarmas: u32, cortadas: u32) -> u32 {
+    alarmas - cortadas
+}
+
+#[test]
+fn no_se_corta_ninguna() {
+    assert_eq!(sin_cable(4, 0), 4);
+}
+
+#[test]
+fn se_corta_la_mitad() {
+    assert_eq!(sin_cable(4, 2), 2);
+}
+
+#[test]
+fn se_cortan_todas() {
+    assert_eq!(sin_cable(4, 4), 0);
+}
+'''
+resultado = { tipo = "compila", salida = "" }
+
+[[paso]]
+linea = 5
+ops = [
+    { op = "ensayo", nombre = "no_se_corta_ninguna" },
+    { op = "ensayo", nombre = "se_corta_la_mitad" },
+    { op = "ensayo", nombre = "se_cortan_todas" },
+]
+narracion = "`cargo test` busca las funciones con `#[test]` y las pasa todas a la vez. Cada una enciende su luz."
+
+[[paso]]
+linea = 12
+ops = [{ op = "ensayo", nombre = "se_corta_la_mitad", pasa = true }]
+narracion = "La segunda acaba antes que la primera. Otro día puede ser al revés: ninguna espera a otra."
+
+[[paso]]
+linea = 17
+ops = [{ op = "ensayo", nombre = "se_cortan_todas", pasa = true }]
+narracion = "`sin_cable(4, 4)` da `0`, que es lo que se esperaba: luz verde."
+
+[[paso]]
+linea = 7
+ops = [{ op = "ensayo", nombre = "no_se_corta_ninguna", pasa = true }]
+narracion = "Y la que faltaba. Tres verdes: la función hace lo que piden estos tres ensayos."

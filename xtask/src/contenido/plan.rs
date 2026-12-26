@@ -23,7 +23,9 @@
 //! No hace falta un lector de Markdown: los bloques son pocos y siempre empiezan una línea, y lo que va
 //! dentro de un texto (`**negrita**`, `[[término]]`) lo pinta la interfaz igual que en los retos.
 //!
-//! Todo el código se comprueba con `rustc`: la etiqueta de cada bloque dice qué tiene que pasar.
+//! Todo el código se comprueba con `rustc`: la etiqueta de cada bloque dice qué tiene que pasar. El que va con
+//! `rust pruebas` se prueba con `cargo test`, y detrás lleva lo que dice, en un bloque `text`: solo la lista, con el
+//! detalle de las que fallan o entero, desde `running 2 tests`. Si no compila, `rust pruebas-no-compila E0425@9`.
 
 use std::collections::BTreeSet;
 
@@ -36,6 +38,7 @@ use super::directivas::{
     Lineas, avisar_del_usted, en_la_linea, palabras, personaje, pista, validar_preguntas,
 };
 use super::ejecucion::{Encargo, Entorno, Programa, compilar_y_ejecutar};
+use super::ensayos::{Cuanto, Ensayo};
 use super::fuente::*;
 use super::leer::{Contenido, Distrito};
 use super::textos::{self, TerminoProhibido};
@@ -104,6 +107,8 @@ struct Prueba {
     declarado: Declarado,
     /// Un trozo: se ha metido en un `fn main` y basta con que compile.
     fragmento: bool,
+    /// Se prueba con `cargo test`.
+    ensayo: Option<Ensayo>,
 }
 
 impl PlanLeido {
@@ -327,16 +332,16 @@ impl<'a> Lector<'a> {
         let mut errores = Vec::new();
         let mut salida = None;
         let mut fragmento = false;
+        let ensayo = que.is_some_and(|q| q.starts_with("pruebas"));
         match que {
             Some("compila") => declarado.avisos = Some(Vec::new()),
-            Some("salida") => {
+            Some("salida" | "pruebas") => {
                 declarado.avisos = Some(Vec::new());
                 while self.lineas.mirar().is_some_and(|l| l.trim().is_empty()) {
                     self.lineas.siguiente();
                 }
                 if self.lineas.mirar().map(str::trim_end) != Some("```text") {
-                    let mensaje =
-                        "detrás de un `rust salida` va un bloque `text` con lo que imprime";
+                    let mensaje = "detrás de un `rust salida` va un bloque `text` con lo que imprime, y de un `rust pruebas`, con lo que dice `cargo test`";
                     return self.error(linea, mensaje);
                 }
                 let desde = self.lineas.siguiente().map_or(linea, |(numero, _)| numero);
@@ -346,7 +351,7 @@ impl<'a> Lector<'a> {
                 salida = Some(texto + "\n");
                 declarado.salida.clone_from(&salida);
             }
-            Some("no-compila") => {
+            Some("no-compila" | "pruebas-no-compila") => {
                 declarado.resultado = Some(Resultado::NoCompila);
                 for escrito in partes.by_ref() {
                     let leido = escrito.split_once('@');
@@ -373,7 +378,7 @@ impl<'a> Lector<'a> {
             Some("panico") => declarado.resultado = Some(Resultado::Panico),
             Some("fragmento") => fragmento = true,
             _ => {
-                let mensaje = "falta decir qué pasa con el código: compila, salida, no-compila E0382@5, panico o fragmento";
+                let mensaje = "falta decir qué pasa con el código: compila, salida, no-compila E0382@5, panico, fragmento, pruebas o pruebas-no-compila E0425@9";
                 return self.error(linea, mensaje);
             }
         }
@@ -385,13 +390,20 @@ impl<'a> Lector<'a> {
         } else {
             codigo.clone()
         };
+        let cuanto = match salida.as_deref() {
+            Some(texto) if texto.starts_with("running ") => Cuanto::Completa,
+            Some(texto) if texto.contains("\n---- ") => Cuanto::Detalle,
+            _ => Cuanto::Lista,
+        };
         let bloque = BloquePlan::Codigo {
             codigo,
             salida,
             errores,
             panico: que == Some("panico"),
+            ensayo,
         };
         let prueba = Prueba {
+            ensayo: ensayo.then(|| Ensayo::suelto(&programa, cuanto)),
             programa,
             declarado,
             fragmento,
@@ -645,7 +657,10 @@ fn comprobar(entorno: &Entorno, prueba: &Prueba) -> Vec<String> {
         nativo: prueba.declarado.salida.is_some(),
     };
     let programa = Programa::suelto(prueba.programa.clone());
-    let hecho = compilar_y_ejecutar(entorno, &programa, "", &[], encargo);
+    let hecho = match &prueba.ensayo {
+        Some(ensayo) => ensayo.hacer(entorno),
+        None => compilar_y_ejecutar(entorno, &programa, "", &[], encargo),
+    };
     if let Some(fallo) = hecho.fallo {
         return vec![fallo];
     }

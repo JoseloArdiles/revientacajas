@@ -669,8 +669,12 @@ impl Plano<'_> {
         titulo: &str,
         detalle: &str,
     ) -> i32 {
-        let titulo = envolver(titulo, (caja.ancho - 16) / LETRA);
-        let detalle = envolver(detalle, (caja.ancho - 16) / 7);
+        // Un ensayo lleva su luz a la izquierda, y lo que dice conserva sus líneas.
+        let luz = if clase == ClaseTarjeta::Ensayo { 24 } else { 0 };
+        let titulo = envolver(titulo, (caja.ancho - 16 - luz) / LETRA);
+        let detalle = detalle.lines();
+        let detalle = detalle.flat_map(|l| envolver(l, (caja.ancho - 16 - luz) / 7));
+        let detalle: Vec<String> = detalle.collect();
         let alto = 12 + 18 * titulo.len() as i32 + 15 * detalle.len() as i32;
         self.nodos.push(nodo(
             id,

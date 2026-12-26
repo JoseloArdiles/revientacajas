@@ -2,6 +2,7 @@
 	// T08, encontrar el fallo. El programa compila, pero no hace lo que debería. Primero se toca en el código la
 	// línea que falla; después se elige cómo queda, o se escribe.
 	import type { Ficha } from '#lib/nucleo/motor.ts';
+	import { conEnsayo } from './ensayo.ts';
 	import Opciones from './Opciones.svelte';
 	import { textoDe } from './orden.ts';
 	import SalidaTerminal from './SalidaTerminal.svelte';
@@ -14,6 +15,7 @@
 	}
 	let { cuerpo, resuelto, alCambiar, lineas, fichas }: Props = $props();
 
+	const esEnsayo = conEnsayo();
 	const eligiendo = $derived(cuerpo.modo === 'Elegir');
 	const linea = $derived(lineas[0]);
 	let elegido = $state<number>();
@@ -57,11 +59,11 @@
 {#if !resuelto}
 	<div class="salidas">
 		<div>
-			<h3>Debería imprimir</h3>
+			<h3>{esEnsayo() ? 'cargo test debería decir' : 'Debería imprimir'}</h3>
 			<SalidaTerminal salida={{ texto: cuerpo.salida_esperada, panico: false }} />
 		</div>
 		<div>
-			<h3>Pero imprime</h3>
+			<h3>{esEnsayo() ? 'Pero dice' : 'Pero imprime'}</h3>
 			<SalidaTerminal salida={cuerpo.salida} />
 		</div>
 	</div>

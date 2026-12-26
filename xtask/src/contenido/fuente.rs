@@ -30,6 +30,8 @@ pub const PATRON_LIBRO: &str = r"^[0-9]{1,2}(\.[0-9]{1,2})?$";
 pub const PATRON_DISTRITO: &str = r"^([0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*|banco-central)$";
 /// Un archivo más del programa: `src/tienda.rs`. O el `Cargo.toml` del paquete, que solo se enseña.
 pub const PATRON_ARCHIVO: &str = r"^(src/[a-z][a-z0-9_]*\.rs|Cargo\.toml)$";
+/// El archivo de un reto que se prueba con `cargo test`: el programa, la biblioteca o uno de `tests/`.
+pub const PATRON_RUTA_DE_PRUEBAS: &str = r"^(src/(main|lib)|tests/[a-z][a-z0-9_]*)\.rs$";
 /// Lo que describe el paquete. `rustc` no lo lee: aquí se compila sin Cargo.
 pub const MANIFIESTO: &str = "Cargo.toml";
 /// La insignia de terminar un distrito: `una_llave_un_dueno`.
@@ -398,6 +400,19 @@ pub struct Verificacion {
     /// Argumentos de la línea de órdenes.
     #[serde(default)]
     pub argumentos: Vec<String>,
+    /// El programa se prueba con `cargo test` en vez de ejecutarse. `salida` es lo que dice: una línea
+    /// `test pruebas::suma ... ok` (o `FAILED`) por prueba, por orden alfabético, y con `detalle` también
+    /// el mensaje de cada una que falla.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pruebas: Option<Pruebas>,
+    /// Con `pruebas`: dónde está el `codigo`. Si no se dice, `src/main.rs` si tiene `main` y, si no,
+    /// `src/lib.rs`. Para las de integración, `tests/robo.rs` y un `[[archivo]]` con `src/lib.rs`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schemars(regex(pattern = PATRON_RUTA_DE_PRUEBAS))]
+    pub ruta: Option<String>,
+    /// Con `pruebas`: lo que dice `cargo test` se enseña ya con la pregunta, debajo del código.
+    #[serde(default, skip_serializing_if = "es_falso")]
+    pub se_ve: bool,
     /// Si es `true` (lo normal), se ejecuta 3 veces y la salida tiene que ser la misma.
     #[serde(default = "si")]
     pub determinista: bool,
@@ -407,6 +422,16 @@ pub struct Verificacion {
     /// Si `rustfmt = false`: por qué. «El reto trata del punto y coma que falta».
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub motivo_formato: Option<String>,
+}
+
+/// Cuánto se cuenta de lo que dice `cargo test`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum Pruebas {
+    /// Solo qué pruebas pasan y cuáles no.
+    Lista,
+    /// También el mensaje de las que fallan, con su `left` y su `right`.
+    Detalle,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]

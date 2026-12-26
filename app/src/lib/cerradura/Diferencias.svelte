@@ -2,6 +2,7 @@
 	// Lo que imprime el programa y lo que se escribió, lado a lado y línea a línea (T02). Lo distinto va
 	// subrayado, y no solo de otro color.
 	import type { LineaComparada } from '#lib/nucleo/motor.ts';
+	import { conEnsayo } from './ensayo.ts';
 
 	interface Props {
 		diferencias: LineaComparada[];
@@ -11,8 +12,13 @@
 
 	let { diferencias, elegida = false }: Props = $props();
 
+	const esEnsayo = conEnsayo();
 	const LADOS = $derived([
-		{ lado: 'real', titulo: 'Lo que imprime', falta: 'aquí no imprime nada' },
+		{
+			lado: 'real',
+			titulo: esEnsayo() ? 'Lo que dice cargo test' : 'Lo que imprime',
+			falta: esEnsayo() ? 'aquí no dice nada' : 'aquí no imprime nada'
+		},
 		{
 			lado: 'escrita',
 			titulo: elegida ? 'Lo que elegiste' : 'Lo que escribiste',

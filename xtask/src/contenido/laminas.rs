@@ -12,7 +12,7 @@
 use std::collections::BTreeMap;
 
 use memoria::guion::ResultadoDeclarado;
-use memoria::{Ejecucion, ErrorCompilador, Fin, Guion, Minijuego, Realidad, Veredicto};
+use memoria::{Ejecucion, EnsayoReal, ErrorCompilador, Fin, Guion, Minijuego, Realidad, Veredicto};
 use taller::FinPrograma;
 
 use super::Problemas;
@@ -20,6 +20,7 @@ use super::codigo::COLUMNAS_AVISO;
 use super::ejecucion::{
     Corrida, Encargo, Entorno, Hecho, Programa, compilar_y_ejecutar, ejecutar_optimizado, formatear,
 };
+use super::ensayos;
 use super::fuente::{MANIFIESTO, PATRON_ARCHIVO};
 use super::leer::{Contenido, LaminaLeida};
 use super::referencias::capitulo_de;
@@ -241,7 +242,7 @@ pub fn compilar_guion(entorno: &Entorno, guion: &Guion, nativo: bool) -> Hecho {
     if guion.optimizado {
         ejecutar_optimizado(entorno, &guion.codigo)
     } else {
-        let codigo = [("src/main.rs".to_string(), guion.codigo.clone())];
+        let codigo = [("src/main.rs".to_string(), guion.programa().into_owned())];
         let mas = guion.archivos.iter();
         let mas = mas.map(|a| (a.ruta.clone(), a.contenido.clone()));
         let programa = Programa::con(codigo.into_iter().chain(mas).collect(), None);
@@ -263,9 +264,13 @@ fn verificar_guion(entorno: &Entorno, guion: &Guion) -> Vec<String> {
         }
     });
     let ensayos = if guion.escena == "ensayos" {
-        let informe = taller::propias::probar(&entorno.rustc, &guion.codigo);
-        let pruebas = informe.pruebas.iter();
-        pruebas.map(|(p, r)| (p.nombre.clone(), r.pasa())).collect()
+        let probadas = ensayos::de_un_programa(entorno, &guion.codigo).into_iter();
+        let real = |p: ensayos::Probada| EnsayoReal {
+            nombre: p.nombre,
+            pasa: p.pasa,
+            dice: Some(p.dice.unwrap_or_default()),
+        };
+        probadas.map(real).collect()
     } else {
         Vec::new()
     };
